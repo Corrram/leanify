@@ -30,10 +30,9 @@ built; it is written to be decided on.
 ## The proposal in one paragraph
 
 Let a sentence bind a **type**, with the Mathlib classes that its noun names, as it binds a
-number today; let constants and notation be **polymorphic** over such types; and give the
-terms that use this their Lean meaning by **translating** them to Lean terms, where Lean
-itself finds the instances, instead of by the function `denote`. Everything that is read
-today keeps its core, its `denote` and its `rfl` certificate.
+number today; let constants and notation be **polymorphic** over such types; and extend
+the function `denote` to them, so that every claim keeps the certificate it has today: its
+Lean statement is its meaning, checked by the kernel.
 
 `Let $G$ be a group and let $g,h\in G$. Then $(gh)^{-1}=h^{-1}g^{-1}$.` is then stated as
 
@@ -109,21 +108,39 @@ that is not read, with a finding that names the class.
 
 ## Meaning and certificates
 
+The guarantee of a certificate does not change: **the Lean statement of every claim is the
+meaning of its reading, and the kernel checks that.** No claim gets its statement from a
+program that has to be trusted.
+
 | | Today | With types that are bound |
 | --- | --- | --- |
 | Reading | `compileArticle vocab source = some doc`, checked by the kernel | the same: the compiler stays structural and fuel-bounded |
-| Meaning of a claim | `denote M G claim`, a Lean function | for a claim without bound types: the same. For a claim with them: the Lean term that a translator builds from the compiled term (`Tm → MetaM Expr`), with instances found by Lean |
-| Tie between them | `rfl` | without bound types: `rfl`, as now. With them: the translator is trusted, as the builder of the model is today |
-| What a reader of the certificate reads | Lean definitions over `ℝ` and the fixed types | Mathlib's own statements |
+| Meaning of a claim | `denote M G claim`, a Lean function | the same function, extended: a bound type is a Lean type, and each of its classes an instance that is bound with it |
+| Tie between them | `rfl` | `rfl` |
+| What a reader of the certificate reads | Lean definitions over `ℝ` and the fixed types | Mathlib's own statements, each proved equal to the meaning by the kernel |
 
-The translator is `denote` written once more at the level of terms: about as long (some
-400 lines), structural, and for the terms that both cover it can be checked against
-`denote` by `rfl` on every claim of the test articles. An object-level `denote` for bound
-types would have to carry every instance as an explicit argument and rebuild Mathlib's
-class hierarchy inside the core; that is the alternative this design rejects.
+How `denote` reaches Mathlib's classes without a search:
+
+* `allTy cs body` means `∀ (α : Type) (i₁ : C₁ α) …, body`: the instances are bound as the
+  type is, and the model says which Lean class each class of the vocabulary is.
+* A constant at a type needs an instance of its class (`mul` needs `Mul G` where `Group G`
+  is bound). The compiler writes the path from the bound class to the needed one into the
+  term, by the hierarchy table, and the model gives each line of the table its Lean
+  function (`fun [Group α] => (inferInstance : Monoid α)`). `denote` applies them; it does
+  not look anything up.
+* The statement in Mathlib's words (`∀ (G : Type) [Group G] (g h : G), …`) is written by
+  a program, as the readable statements are today, and is not trusted: the certificate
+  has the theorem that it is the meaning, checked by the kernel.
+
+What this costs beyond the translator that an earlier version of this page proposed:
+`Denote.lean` (389 lines) grows by the types and instances that are bound, and a value
+may now be a type or an instance. Two things have to be found out with the first sentence
+(step 1 below), because they decide whether the tie is `rfl` or needs a short proof: that
+the instance which the table's path builds is the one Mathlib's notation uses, by
+definition, and that the kernel checks the tie in reasonable time.
 
 Definedness does not change: a scheme has its domain as a method has today (`x/y` asks
-`y ≠ 0` in a field), and the condition is translated with the claim.
+`y ≠ 0` in a field), and the condition is part of the meaning.
 
 ## What it costs, by file
 
@@ -136,8 +153,8 @@ Estimates, not measurements.
 | `Elab.lean` | 4373 | the large part. `method`, `callMethod`, `coerce`, `arith`, `relTm` look a type up by equality; each needs the lookup by class beside it. The scheme of a constant is instantiated at its use. Several hundred new lines, and most existing arms untouched because they match fixed types. |
 | `Doc.lean` | 9910 | a binder is `⟨name, ty, pred⟩`; a bound type is a second kind of binder, and every place that wraps binders around a claim (`wrap`, `scopeOf`) must carry it. Mechanical and wide. |
 | `Grammar.lean` | 9979 | none for the binders (`Let $G$ be a group` is a noun phrase already). |
-| `Denote.lean`, `Semantics.lean` | 474 | none. |
-| `Readable.lean`, `Certify.lean` | 809 | the translator, and a second way to state a claim. |
+| `Denote.lean`, `Semantics.lean` | 474 | bound types and their instances as values; the meaning of the two binders and of a constant at a type. The part that needs most care. |
+| `Readable.lean`, `Certify.lean` | 809 | the readable statement of a claim with bound types, and its tie to the meaning. |
 | `Tactic.lean` | 610 | the automatic proofs meet Mathlib's statements directly, without unfolding `denote`: likely simpler, to be seen. |
 | `Library/Structures*.lean` | 2237 | rewritten as tables, some 300 lines; its test articles must read as before. |
 
@@ -176,6 +193,10 @@ $(M,\omega)$`, `a frame $(W,R)$`).
 
 * **More kinds in the one type of elements.** It is what exists; the sample shows it does
   not reach.
+* **A trusted translator** for the claims with bound types: a program that writes their
+  Lean statements, with Lean finding the instances and no kernel-checked tie to the
+  reading. Cheaper, and rejected: a leanified article is guaranteed correct only if no
+  step between its text and its theorems has to be believed.
 * **No core at all**: compile sentences straight to Lean syntax. It would lose the reading
   without Mathlib, the kernel-checked reading and the `rfl` certificates of everything read
   today.
