@@ -72,10 +72,10 @@ of algebraic structures.
 
 | # | Step | Mathlib | Done when |
 | --- | --- | --- | --- |
-| 2.1 | **A ground set of the article.** `Let $V$ be a finite set.` with no kind of element binds a type of the article (as `notions={…}` declares one), with its subsets, `\lvert A\rvert`, `A\cup B`, sums `\sum_{v\in A}w(v)` and functions `w\colon V\to\mathbb{R}`. | `Finset`, `Set.ncard`, `Finset.sum` | The lemma on maximal separations of the 2021 article (`lem:MaximalSeparations`) is read as printed once its notions are defined (2.2). |
+| 2.1 | **A ground set of the article.** Found when this step was begun: `Let $V$ be a finite set.` is read already, with subsets, `\lvert A\rvert`, `A\cup B`, `\sum_{v\in A}w(v)` and `w\colon V\to\mathbb{R}`, as a finite set *of real numbers* (the field `realsets`). The sentences are read; what is left is the meaning: a set of things that are not numbers needs types of the article in the core language, a decision about the core and not a gap of reading. | `Finset`, `Set.ncard`, `Finset.sum` | The lemma on maximal separations of the 2021 article (`lem:MaximalSeparations`) is read as printed once its notions are defined (2.2). |
 | 2.2 | **Notions of the article with a parameter and a complement.** `a $k$-tangle in $G$`, `an orientation $\tau$ of $S$`, `$w$ induces $\tau$`: a defined noun or verb that takes a number before it and an object after `of`/`in`. | none needed | The definitions of the preliminaries of the 2021 article are read. |
 | 2.3 | **Unordered and ordered pairs as objects.** `a separation $s=\{A,B\}$`, `its orientations $(A,B)$ and $(B,A)$`, a set of such pairs, a letter for a pair. | `Sym2`, `Prod` | `Let $s=\{A,B\}$ be a separation of $V$.` binds `s`, `A` and `B`. |
-| 2.4 | **Sets and families indexed by a number.** `let $\mathcal{S}_d$ denote the set of positive definite $d\times d$ matrices`, `\mathbb{S}_{++}^d`, `\mathcal{P}_2(\mathbb{R}^d)`. | n/a | `Let $\Sigma\in\mathbb{S}_{++}^d$.` after such a definition. |
+| 2.4 | **Sets and families indexed by a number.** `let $\mathcal{S}_d$ denote the set of positive definite $d\times d$ matrices`, `\mathbb{S}_{++}^d`, `\mathcal{P}_2(\mathbb{R}^d)`. | n/a | **Partly done:** `For a positive integer $d$, let $\mathcal{S}_d$ denote the set of positive definite $d\times d$ matrices.` and then `$A\in\mathcal{S}_d$`. Still to do: a name with the parameter above it (`\mathbb{S}_{++}^d`), and sets of measures. |
 
 ## Part 3: fields, by what Mathlib has
 

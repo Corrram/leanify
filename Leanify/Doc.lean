@@ -5322,6 +5322,21 @@ def letDenote (b : BindInfo) (sym : MT) (np : List Chunk) : M (List Nat × List 
     | .w t :: rest =>
       if t != w!"the" then fail E.unsupported
       else do
+        -- `the set of positive definite $d\times d$ matrices`: the objects that the plural noun
+        -- phrase describes, for each value of the binder's variable
+        let members : Option (List Chunk) := match rest with
+          | .w s :: .w o :: more =>
+            if [w!"set", w!"class", w!"family", w!"collection"].contains s && o == w!"of" && !more.isEmpty then some more else none
+          | _ => none
+        let st0 ← get
+        let asSet : Option (Tm × Ty) ← match members with
+          | some more =>
+            tryCatch (do
+                let o ← nounPhrase more sc
+                if !o.name.isEmpty then pure none else
+                pure (some (Tm.lam o.ty .tt (holdsAt o.pred (.loc 0)), Ty.fn o.ty .prop))) fun _ => do set st0; pure none
+          | none => pure none
+        if let some r := asSet then pure r else
         let ws := wordsOf rest
         -- a notion of the vocabulary with its arguments (`the copula associated with
         -- $\gamma_{T_w}$`)
