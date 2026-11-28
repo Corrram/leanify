@@ -59,7 +59,8 @@ What it shows, in the order of how much it decides:
    `\hookrightarrow`, `\twoheadrightarrow`), `\oplus`, `\sqcup`. No step of Parts 2 to 4
    below changes this; it is a decision about the core (types with structure, objects that
    depend on other objects, maps between them), and it comes before them for a general
-   article.
+   article. A design for it, with what it costs:
+   [Types with structure in the core](structures-design.md).
 2. **The nouns that are not read are the article's own.** `real operator system`, `bud`,
    `defect`, `persistent space`, `lighthouse`, `canonical $\Sigma$-tree`, beside the general
    `pair`, `triple`, `tuple`, `family`, `preorder`, `transitive relation`. This is step 2.2,
