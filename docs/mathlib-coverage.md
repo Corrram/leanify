@@ -37,6 +37,48 @@ Two lessons carry the plan.
    two other fields; a notation was tied to one type in the compiler). The last kind is
    the cheapest to remove and stands in the way of every new field.
 
+## A random sample (28 November 2026)
+
+The five articles above were chosen near what Leanify already reads. To see the general
+picture, one recent article was drawn at random from each of 25 arXiv categories of
+mathematics (`math.AG` to `math.ST`) and read as printed.
+
+| | Sentences | Read | Results | Results with a sentence read | Results read completely |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 24 articles (one could not be loaded) | 15241 | 118 | 1009 | 27 | 1 |
+
+What it shows, in the order of how much it decides:
+
+1. **The objects are structures, and the core has none.** In most of the 25 the first
+   sentence of a result binds a type with structure: `Let $(M,\omega)$ be a closed symplectic
+   manifold`, `Let $R$ be a graded commutative ring and $M$ a graded $R$-module`, `Let $X$
+   be a locally compact space`, `Let $H$ be a complex Hilbert space`, `Let $\mathfrak F$ be a
+   transitive frame`. The core language has numbers, functions and base types without
+   parameters; a field encodes each structure by hand. The notation that is not read says
+   the same: `\cong` (53 times), the arrows of maps between structures (`\xrightarrow`,
+   `\hookrightarrow`, `\twoheadrightarrow`), `\oplus`, `\sqcup`. No step of Parts 2 to 4
+   below changes this; it is a decision about the core (types with structure, objects that
+   depend on other objects, maps between them), and it comes before them for a general
+   article.
+2. **The nouns that are not read are the article's own.** `real operator system`, `bud`,
+   `defect`, `persistent space`, `lighthouse`, `canonical $\Sigma$-tree`, beside the general
+   `pair`, `triple`, `tuple`, `family`, `preorder`, `transitive relation`. This is step 2.2,
+   for every subject.
+3. **By subject, Mathlib backs about two fifths.** A judgement from the statements, not a
+   check of each notion: in about 10 of the 25 the central objects are Mathlib's (relations
+   and preorders, topological groups, locally compact spaces and measures, Hilbert spaces
+   and C⋆-algebras, graded rings and modules, arithmetic functions, analytic functions on
+   the disc, random walks, finite combinatorics, matrices and expectations); in about 6
+   Mathlib has the surrounding theory and not the objects of the article; in about 7 it
+   has neither (Calabi–Yau threefolds, `(∞,n)`-categories, surfaces of constant mean
+   curvature, discrete integrable systems, boundary integral operators, symplectic
+   topology, spectral zeta functions of polygons).
+
+The aim is that an article is read completely after small edits by its author (`for every
+integer $n\ge1$` where the article has `for $n\ge1$`; a `Throughout` sentence for its
+conventions; references to its displays stay). The sample says that this aim is within reach
+only for the first group of point 3, and for it only after point 1.
+
 ## Part 1: what makes every later step cheap
 
 Status (28 November 2026): 1.2, 1.3, 1.4 and 1.6 are done, 1.1 mostly, 1.5 in part.
