@@ -1,0 +1,4 @@
+tests/TypeSubs/findings.tex:12:1: warning: "normal subgroup" is read with its complement: say which object it is of (a normal subgroup of $X$): sentence not checked; N is then undefined at line 12
+tests/TypeSubs/findings.tex: 0 definitions, 0 claims
+  results: 0 compiled, 2 failed, 0 prose (of 2)
+  all: 0 compiled, 2 failed, 0 prose (of 2)

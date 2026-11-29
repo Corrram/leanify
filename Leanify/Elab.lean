@@ -3272,7 +3272,16 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           | [] =>
             if let some r ← inComplement then return r
             fail E.noun words.flatten
-          | _ => fail E.ambiguous (words.flatten ++ w!" has several meanings")
+          | _ =>
+            -- (several fit: the one whose arguments have the types of the objects as they
+            -- stand, `the order of $G$` of a group and not the orders of its elements)
+            let rec domsOf : Nat → Ty → List Ty
+              | 0, _ => []
+              | k + 1, .fn d c => d :: domsOf k c
+              | _ + 1, _ => []
+            match fits.filter fun n => domsOf ts.length n.ty == ts.map (·.2) with
+            | [n] => return (← applyAll n.value n.ty n.doms ts)
+            | _ => fail E.ambiguous (words.flatten ++ w!" has several meanings")
       -- `\bigcap_n U_n`, `\bigcup_{n=1}^{\infty} A_n`: the elements in every (some) term of the
       -- sequence of sets at the integers `n` from the lower to the upper bound (the natural
       -- numbers for `\bigcap_n`)

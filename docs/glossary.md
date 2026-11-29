@@ -2235,6 +2235,11 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | abelian | said of a type with a multiplication (`$G$ is abelian`): `∀ a b, a * b = b * a` |
 | commutative | said of a type with a multiplication (`$R$ is commutative`): `∀ a b, a * b = b * a` |
 | abelian | of a Lie algebra: `[a,b] = 0` for all `a`, `b` (Mathlib `IsLieAbelian`) |
+| nonabelian | of a group: `a * b ≠ b * a` for some `a`, `b` |
+| non-abelian | as `nonabelian` |
+| noncommutative | of a ring: `a * b ≠ b * a` for some `a`, `b` |
+| of order $x$ | of a group: it has `n` elements (Mathlib `Nat.card G = n`); with `finite` where `n` may be `0` |
+| with $x$ elements | (Mathlib `Nat.card G = n`) |
 | isomorphic to $x$ | of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`) |
 | isomorphic to $x$ | of two rings (Mathlib `Nonempty (R ≃+* S)`) |
 | isomorphic to $x$ | of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`) |
@@ -2274,6 +2279,18 @@ maps `α → β`, between two such types (or from one into the numbers):
 | measurable subset | α → Prop | of a measurable space (Mathlib `MeasurableSet`) |
 | measurable set | α → Prop | (Mathlib `MeasurableSet`) |
 | subalgebra | α → Prop | of an algebra: a subset that is a `Subalgebra K A` of Mathlib |
+| subgroup | α → Prop | of a group, or of a subgroup of it: a subset that is a `Subgroup G` of Mathlib |
+| subring | α → Prop | of a ring: a subset that is a `Subring R` of Mathlib |
+| idempotent | α | an element with `x * x = x` |
+| normal subgroup | α → Prop | of a group `G` (Mathlib `Subgroup.Normal`), or of a subgroup `H` of it: a subgroup inside `H` that the conjugation by every element of `H` keeps |
+| proper subset | α → Prop | a subset of the set, and not all of it |
+| proper subgroup | α → Prop | a subgroup inside the group or subgroup, and not all of it |
+| proper normal subgroup | α → Prop | a normal subgroup, and not all of the group |
+| proper ideal | α → Prop | an ideal, and not all of the ring |
+| ideal | α → Prop | of a ring: an additive subgroup that the multiplication by every element keeps, from both sides (of a commutative ring: Mathlib `Ideal R`); of a subring, with the elements of the subring |
+| prime ideal | α → Prop | of a commutative ring (Mathlib `Ideal.IsPrime`) |
+| maximal ideal | α → Prop | of a commutative ring (Mathlib `Ideal.IsMaximal`) |
+| unit | α | of a ring or a monoid: an element with an inverse (Mathlib `IsUnit`); of a subring, with its inverse in the subring |
 | map | α → β | a map from one type to another, where its signature was stated before: `$f$ is an open map` |
 | function | α → β | as `map` |
 | injection | α → β | (Mathlib `Function.Injective`) |
@@ -2318,6 +2335,24 @@ maps `α → β`, between two such types (or from one into the numbers):
 | cauchy | ℝ → α | of a sequence in a metric space (Mathlib `CauchySeq`) |
 | bounded | ℝ → α | of a sequence in a metric space: its terms lie in a ball (Mathlib `Bornology.IsBounded (Set.range x)`) |
 | with a convergent subsequence | ℝ → α | `x_{φ(n)} → l` for some strictly increasing `φ : ℕ → ℕ` and some point `l` |
+| normal | α → Prop | said of a subset of a group (`$H$ is normal`): a normal subgroup of the whole group (Mathlib `Subgroup.Normal`) |
+| normal in $x$ | α → Prop | of a subgroup: a normal subgroup of `K` |
+| of index $x$ | α → Prop | of a subgroup: its index in the whole group (Mathlib `Subgroup.index`) |
+| of finite index | α → Prop | of a subgroup: finitely many cosets (Mathlib `Subgroup.FiniteIndex`) |
+| of order $x$ | α → Prop | of a subgroup or a subset: it has `n` elements (Mathlib `Set.ncard`) |
+| of order $x$ | α | of an element of a group or a monoid (Mathlib `orderOf`) |
+| of finite order | α | of an element: some positive power of it is `1` (Mathlib `IsOfFinOrder`) |
+| finite | α → Prop | of a subset: it has finitely many elements (Mathlib `Set.Finite`) |
+| infinite | α → Prop | of a subset (Mathlib `Set.Infinite`) |
+| nonempty | α → Prop | of a subset: it has an element (Mathlib `Set.Nonempty`) |
+| cyclic | α → Prop | of a subgroup: one element generates it (Mathlib `Subgroup.zpowers`) |
+| abelian | α → Prop | of a subgroup or a subset: its elements commute |
+| nonzero | α | of an element of a type with a zero: `x ≠ 0` |
+| invertible | α | of an element of a monoid or a ring: it has an inverse (Mathlib `IsUnit`) |
+| idempotent | α | `x * x = x` |
+| nilpotent | α | of an element of a ring: some power of it is `0` (Mathlib `IsNilpotent`) |
+| irreducible | α | of an element: no unit, and a unit is a factor of each of its factorizations in two (Mathlib `Irreducible`) |
+| prime | α | of an element of a commutative ring (Mathlib `Prime`) |
 | measurable | α → β | of a map between measurable spaces (Mathlib `Measurable`) |
 | measurable | α → Prop | of a subset of a measurable space (Mathlib `MeasurableSet`) |
 | linearly independent | α → Prop | of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements) |
@@ -2355,6 +2390,19 @@ maps `α → β`, between two such types (or from one into the numbers):
 | range of $a$ | (α → β) → β → Prop | (Mathlib `Set.range`) |
 | kernel of $a$ | (α → β) → α → Prop | of a homomorphism of groups: the set of the elements that it sends to `1` |
 | kernel of $a$ | (α → β) → α → Prop | of a linear map between two modules or vector spaces: the set of the elements that it sends to `0` |
+| identity of $a$ | (α → Prop) → α | of a group or a monoid: its `1` |
+| identity element of $a$ | (α → Prop) → α | its `1` |
+| neutral element of $a$ | (α → Prop) → α | its `1` |
+| order of $a$ | (α → Prop) → ℝ | of a group or of a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`, `Set.ncard`) |
+| cardinality of $a$ | (α → Prop) → ℝ | (Mathlib `Set.ncard`) |
+| number of elements of $a$ | (α → Prop) → ℝ | (Mathlib `Set.ncard`) |
+| order of $a$ | α → ℝ | of an element of a group or a monoid: the least `n > 0` with `gⁿ = 1`, `0` where there is none (Mathlib `orderOf`) |
+| center of $a$ | (α → Prop) → α → Prop | of a group or of a subgroup: its elements that commute with all its elements (Mathlib `Subgroup.center`, as a set) |
+| centre of $a$ | (α → Prop) → α → Prop | as `center of` |
+| index of $a$ in $b$ | (α → Prop) → (α → Prop) → ℝ | of a subgroup in a group or in a subgroup, also `[G:H]`: `0` where it is infinite (Mathlib `Subgroup.index`, `Subgroup.relIndex`) |
+| subgroup generated by $a$ | (α → Prop) → α → Prop | by a subset of a group (Mathlib `Subgroup.closure`, as a set) |
+| ideal generated by $a$ | (α → Prop) → α → Prop | by a subset of a commutative ring (Mathlib `Ideal.span`, as a set) |
+| commutator of $a$ and $b$ | α → α → α | of two elements of a group, also `[g,h]`: `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`) |
 | join of $a$ and $b$ | α → α → α | of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`) |
 | meet of $a$ and $b$ | α → α → α | their greatest lower bound (Mathlib `a ⊓ b`) |
 | span of $a$ | (α → Prop) → α → Prop | of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set) |
@@ -2371,6 +2419,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\sqcap$ | α | `a\wedge b`, `a\sqcap b` of two elements of a lattice: their meet (Mathlib `a ⊓ b`) |
 | $x^*$ | α | `a^*`, `a^{*}`, `a^\ast` of an element of a ring with a star, such as a C*-algebra (Mathlib `star a`) |
 | $\operatorname{@bracket}$ | α | `[x,y]` of two elements of a Lie algebra: their bracket (Mathlib `⁅x, y⁆`) |
+| $\operatorname{@bracket}$ | α | `[g,h]` of two elements of a group: their commutator `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`) |
+| $\lvert x\rvert$ | α → Prop | `\|G\|`, `\lvert H\rvert` of a group or a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`) |
+| $\operatorname{@bracket}$ | α → Prop | `[G:H]`: the index of a subgroup `H` in a group or a subgroup `G` (Mathlib `Subgroup.index`) |
+| $\operatorname{Z}$ | α → Prop | `Z(G)`: the centre of a group |
+| $\ker$ | α → β | `\ker\varphi` of a map of groups: the elements that it sends to `1` (Mathlib `MonoidHom.ker`, as a set) |
+| $\ker$ | α → β | `\ker\varphi` of a map of rings or of modules: the elements that it sends to `0` (Mathlib `RingHom.ker`, `LinearMap.ker`, as a set) |
+| $\operatorname{im}$ | α → β | `\operatorname{im}\varphi`: the set of the values of a map (Mathlib `Set.range`) |
 | $\operatorname{@inner}$ | α | `\langle x,y\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`) |
 | $\dim$ | α → Prop | `\dim V`, `\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`) |
 | $\le$ | α | `x\le y` (`x\ge y`) in an ordered set |

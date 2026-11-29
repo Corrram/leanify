@@ -110,9 +110,7 @@ theorem proof45 : obligation45 := ⟨trivial, fun _ _ _ _ _ ⟨⟨ψ, hψ⟩, hb
 theorem proof46 : obligation46 := ⟨trivial, fun _ _ _ _ ⟨e⟩ => ⟨e.symm⟩⟩
 theorem proof47 : obligation47 := ⟨trivial, fun _ _ => ⟨RingEquiv.refl _⟩⟩
 /-- The image of a compact space under a homeomorphism onto `Y` is `Y`. -/
-theorem proof48 : obligation48 := ⟨trivial, fun _ _ _ _ ⟨⟨e⟩, hX⟩ => by
-  have h := hX.image e.continuous
-  rwa [Set.image_univ, e.surjective.range_eq] at h⟩
+theorem proof48 : obligation48 := ⟨trivial, fun _ _ _ _ ⟨e⟩ _ => e.compactSpace⟩
 theorem proof49 : obligation49 := ⟨trivial, fun _ _ _ _ ⟨e⟩ => ⟨e.toHomeomorph⟩⟩
 theorem proof50 : obligation50 := ⟨trivial, fun _ _ _ _ _ _ _ _ ⟨e⟩ => ⟨e.symm⟩⟩
 theorem proof51 : obligation51 := ⟨trivial, fun _ _ _ _ _ _ ⟨⟨e⟩, ⟨f⟩⟩ => ⟨e.trans f⟩⟩

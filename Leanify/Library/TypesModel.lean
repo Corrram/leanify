@@ -76,6 +76,16 @@ import Mathlib.Algebra.Module.Projective
 import Mathlib.Topology.Algebra.Ring.Basic
 import Mathlib.Algebra.Algebra.Subalgebra.Basic
 import Mathlib.Algebra.Algebra.Equiv
+import Mathlib.GroupTheory.Index
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Algebra.Group.Commutator
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.Algebra.Ring.Subring.Defs
+import Mathlib.RingTheory.Ideal.Maximal
+import Mathlib.RingTheory.Ideal.Prime
+import Mathlib.RingTheory.Nilpotent.Defs
+import Mathlib.Algebra.Prime.Defs
+import Mathlib.SetTheory.Cardinal.Finite
 
 /-! # The meaning of the field `types`
 
@@ -223,5 +233,105 @@ def LinearIso (α β γ : Type) [Ring γ] [AddCommGroup α] [Module γ α] [AddC
 /-- Two algebras over the same ring are isomorphic (Mathlib's `A ≃ₐ[K] B`). -/
 def AlgIso (α β γ : Type) [CommRing γ] [Ring α] [Algebra γ α] [Ring β] [Algebra γ β] : Prop :=
   Nonempty (α ≃ₐ[γ] β)
+
+/-! Subgroups, ideals and subrings are subsets, as subspaces are: a set of elements `H : Set
+G` that is the set of a `Subgroup G` of Mathlib. So `x ∈ H`, `H ⊆ K`, `H ∩ K` and `φ(H)` are
+said of it as of every set, and a proof takes Mathlib's subgroup out of the hypothesis
+(`obtain ⟨K, rfl⟩ := h`). -/
+
+/-- A subset that is a subgroup. -/
+def IsSubgroup [Group α] (H : Set α) : Prop := ∃ K : Subgroup α, (K : Set α) = H
+/-- `N` is a normal subgroup of `K`: a subgroup inside `K` that the conjugation by every
+element of `K` keeps. Of the whole group it is a normal subgroup of Mathlib
+(`isNormalIn_univ`). -/
+def IsNormalIn [Group α] (K N : Set α) : Prop :=
+  IsSubgroup N ∧ N ⊆ K ∧ ∀ k ∈ K, ∀ n ∈ N, k * n * k⁻¹ ∈ N
+/-- The elements of a set that commute with all its elements: of the whole group, its centre
+(the set of Mathlib's `Subgroup.center`), and of a subgroup, the centre of that subgroup. -/
+def centerOf [Mul α] (S : Set α) : Set α := {z | z ∈ S ∧ ∀ g ∈ S, g * z = z * g}
+/-- The number of elements of a set, `0` where it is infinite (Mathlib's `Set.ncard`): of the
+whole type, its order (`Nat.card`). -/
+noncomputable def cardOf (S : Set α) : ℝ := (S.ncard : ℝ)
+/-- The order of an element, `0` where it is infinite (Mathlib's `orderOf`). -/
+noncomputable def orderOfElt [Monoid α] (x : α) : ℝ := (orderOf x : ℝ)
+/-- The index of the subgroup `H` in the subgroup `K` (in the whole group: Mathlib's
+`Subgroup.index`), `0` where it is infinite. The claim asks that both are subgroups; the
+subgroups are the ones that the sets generate, which are the sets themselves then. -/
+noncomputable def indexIn [Group α] (K H : Set α) : ℝ :=
+  ((Subgroup.closure H).relIndex (Subgroup.closure K) : ℝ)
+/-- The subgroup that a set generates, as a set (Mathlib's `Subgroup.closure`). -/
+def generatedBy [Group α] (S : Set α) : Set α := (Subgroup.closure S : Set α)
+/-- The commutator of two elements of a group (Mathlib's `⁅g, h⁆`, which is this product
+by definition, with `open scoped commutatorElement`). -/
+abbrev commutatorOf [Group α] (g h : α) : α := g * h * g⁻¹ * h⁻¹
+/-- `I` is an ideal of `S`: an additive subgroup inside `S` that the multiplication by every
+element of `S`, from the left and from the right, keeps. Of the whole of a commutative ring
+it is an `Ideal` of Mathlib (`isIdealOf_univ`). -/
+def IsIdealOf [Ring α] (S I : Set α) : Prop :=
+  (∃ J : AddSubgroup α, (J : Set α) = I) ∧ I ⊆ S ∧ ∀ s ∈ S, ∀ a ∈ I, s * a ∈ I ∧ a * s ∈ I
+/-- A prime ideal of `S`, a commutative ring: not all of `S`, and with a product it has a
+factor. -/
+def IsPrimeIdealOf [CommRing α] (S I : Set α) : Prop :=
+  IsIdealOf S I ∧ I ≠ S ∧ ∀ a ∈ S, ∀ b ∈ S, a * b ∈ I → a ∈ I ∨ b ∈ I
+/-- A maximal ideal of `S`: not all of `S`, and no ideal of `S` lies strictly between. -/
+def IsMaximalIdealOf [CommRing α] (S I : Set α) : Prop :=
+  IsIdealOf S I ∧ I ≠ S ∧ ∀ J : Set α, IsIdealOf S J → I ⊆ J → J = I ∨ J = S
+/-- The ideal that a set generates, as a set (Mathlib's `Ideal.span`). -/
+def idealOf [CommRing α] (S : Set α) : Set α := (Ideal.span S : Set α)
+/-- A subset of a ring that is a subring. -/
+def IsSubring [Ring α] (S : Set α) : Prop := ∃ T : Subring α, (T : Set α) = S
+/-- An element of a monoid with an inverse (Mathlib's `IsUnit`). -/
+abbrev IsUnitOf [Monoid α] (x : α) : Prop := IsUnit x
+/-- `x` is a unit of `S`: an element of `S` with an inverse in `S`. Of the whole monoid it is
+Mathlib's `IsUnit` (`isUnitIn_univ`). -/
+def IsUnitIn [Monoid α] (S : Set α) (x : α) : Prop := x ∈ S ∧ ∃ y ∈ S, x * y = 1 ∧ y * x = 1
+/-- An element of a ring some power of which is `0` (Mathlib's `IsNilpotent`). -/
+abbrev IsNilpotentOf [Ring α] (x : α) : Prop := IsNilpotent x
+/-- An irreducible element of a monoid (Mathlib's `Irreducible`). -/
+abbrev IsIrreducibleOf [Monoid α] (x : α) : Prop := Irreducible x
+/-- A prime element of a commutative ring (Mathlib's `Prime`). -/
+abbrev IsPrimeOf [CommRing α] (x : α) : Prop := Prime x
+
+/-- A subset that is the subgroup that one element generates (Mathlib's `Subgroup.zpowers`): a
+cyclic subgroup. -/
+def IsCyclicSet [Group α] (H : Set α) : Prop := ∃ g : α, (Subgroup.zpowers g : Set α) = H
+/-- A set with finitely many elements (Mathlib's `Set.Finite`). -/
+abbrev IsFiniteSet (S : Set α) : Prop := S.Finite
+
+variable {β : Type}
+
+/-- The kernel of a map of groups: the elements that it sends to `1` (of a homomorphism, the
+set of Mathlib's `MonoidHom.ker`). -/
+def kerOf [Group α] [Group β] (f : α → β) : Set α := {x | f x = 1}
+/-- The kernel of a map of additive groups (of rings, of modules): the elements that it sends
+to `0` (the set of Mathlib's `RingHom.ker`, `LinearMap.ker`). -/
+def kerZero [AddCommGroup α] [AddCommGroup β] (f : α → β) : Set α := {x | f x = 0}
+
+/-! Of the whole type, these are Mathlib's notions. -/
+
+theorem isNormalIn_univ [Group α] {N : Set α} :
+    IsNormalIn Set.univ N ↔ ∃ K : Subgroup α, K.Normal ∧ (K : Set α) = N := by
+  constructor
+  · rintro ⟨⟨K, rfl⟩, -, h⟩
+    exact ⟨K, ⟨fun n hn g => h g (Set.mem_univ g) n hn⟩, rfl⟩
+  · rintro ⟨K, hK, rfl⟩
+    exact ⟨⟨K, rfl⟩, Set.subset_univ _, fun k _ n hn => hK.conj_mem n hn k⟩
+
+theorem isUnitIn_univ [Monoid α] {x : α} : IsUnitIn Set.univ x ↔ IsUnit x := by
+  constructor
+  · rintro ⟨-, y, -, h1, h2⟩
+    exact ⟨⟨x, y, h1, h2⟩, rfl⟩
+  · rintro ⟨u, rfl⟩
+    exact ⟨Set.mem_univ _, ↑u⁻¹, Set.mem_univ _, u.mul_inv, u.inv_mul⟩
+
+theorem isIdealOf_univ [CommRing α] {I : Set α} :
+    IsIdealOf Set.univ I ↔ ∃ J : Ideal α, (J : Set α) = I := by
+  constructor
+  · rintro ⟨⟨J, rfl⟩, -, h⟩
+    exact ⟨{ carrier := J, add_mem' := J.add_mem, zero_mem' := J.zero_mem,
+             smul_mem' := fun c x hx => (h c (Set.mem_univ c) x hx).1 }, rfl⟩
+  · rintro ⟨J, rfl⟩
+    exact ⟨⟨J.toAddSubgroup, rfl⟩, Set.subset_univ _,
+      fun s _ a ha => ⟨J.mul_mem_left s ha, J.mul_mem_right s ha⟩⟩
 
 end Leanify.Types

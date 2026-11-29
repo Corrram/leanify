@@ -159,7 +159,9 @@ of structure that Mathlib has as classes are read too (`tests/TypeKinds`): rings
 by a property (integral, principal ideal, Dedekind and unique factorization domains, number
 fields), properties of groups and of topological spaces, topological groups and vector
 spaces, normed algebras and C*-algebras, Lie algebras, lattices and measurable spaces; and a
-noun said of a type that a sentence has bound (`$R$ is an integral domain`). Every class of
+noun said of a type that a sentence has bound (`$R$ is an integral domain`). Subgroups, normal subgroups, ideals and subrings of such a type are read as
+subsets that are the sets of Mathlib's structures, with orders, indices, the centre, kernels
+and units (`tests/TypeSubs`). Every class of
 the vocabulary is checked against Mathlib in `tests/ModelsCheck`: that it is a class, over
 the classes it is said to need, and gives the classes it is said to give.
 

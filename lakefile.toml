@@ -402,6 +402,15 @@ srcDir = "tests"
 globs = ["TypeKinds.+"]
 
 [[lean_lib]]
+# The field types, continued: the subsets of a group and of a ring that Mathlib has as
+# structures (subgroups, normal subgroups, ideals, subrings), the order of a group and of
+# an element, the index, the centre, kernels and units, with their Lean statements compared
+# with the ones written by hand.
+name = "TypeSubs"
+srcDir = "tests"
+globs = ["TypeSubs.+"]
+
+[[lean_lib]]
 # Letters that the running text binds (`Let $G$ be a group.`, `Throughout, $K$ denotes a
 # field.`): a result after it that uses the letter has the binder as a hypothesis, with
 # the Lean statements compared with the ones written by hand.

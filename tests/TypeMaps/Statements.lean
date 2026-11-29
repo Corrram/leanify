@@ -141,7 +141,7 @@ example : claim46 = (∀ (G : Type) [Group G] (H : Type) [Group H], Nonempty (G 
 -- (of rings: an isomorphism of rings)
 example : claim47 = (∀ (R : Type) [Ring R], Nonempty (R ≃+* R)) := rfl
 example : claim48 = (∀ (X : Type) [TopologicalSpace X] (Y : Type) [TopologicalSpace Y],
-    Nonempty (X ≃ₜ Y) ∧ IsCompact (Set.univ : Set X) → IsCompact (Set.univ : Set Y)) := rfl
+    Nonempty (X ≃ₜ Y) → ∀ [CompactSpace X], CompactSpace Y) := rfl
 example : claim49 = (∀ (X : Type) [MetricSpace X] (Y : Type) [MetricSpace Y],
     Nonempty (X ≃ᵢ Y) → Nonempty (X ≃ₜ Y)) := rfl
 -- (of vector spaces over the same field: a linear isomorphism)

@@ -2723,20 +2723,22 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   -- (words, and a formula that is a part of the name: `$C^*$-algebra`)
   let noSlot (ph : Phrase) : Bool := ph.all fun i => match i with | .w _ | .m _ => true | _ => false
   -- the modifiers after the noun, to the end of the phrase (or to its variable)
-  let rec post : Nat → List Chunk → List Modifier → Option (List Modifier × List Chunk)
+  -- (a modifier with a number, `of order $n$`: the formula of the number with it)
+  let rec post : Nat → List Chunk → List (Modifier × Option (List MTok)) → Option (List (Modifier × Option (List MTok)) × List Chunk)
     | 0, cs, acc => some (acc, cs)
     | f + 1, cs, acc =>
       match cs with
       | [] | [.m _] => some (acc, cs)
       | _ =>
-        match G.kindMods.findSome? fun m => if m.prenominal || !noSlot m.phrase then none else
+        match G.kindMods.findSome? fun m => if m.prenominal then none else
             match matchPhrase m.phrase cs with
-            | some (none, r) => some (m, r)
-            | _ => none with
-        | some (m, r) => post f r (acc ++ [m])
+            | some (none, r) => if noSlot m.phrase then some (m, none, r) else none
+            | some (some u, r) => if (Notation.slotTys 1 m.pred).head? == some Ty.real then some (m, some u, r) else none
+            | none => none with
+        | some (m, u, r) => post f r (acc ++ [(m, u)])
         | none => none
   -- the noun at the start of `cs`, with what follows it: the variable and modifiers
-  let nounAt (cs : List Chunk) : Option (Noun × List MTok × List Modifier) :=
+  let nounAt (cs : List Chunk) : Option (Noun × List MTok × List (Modifier × Option (List MTok))) :=
     let cands := G.kinds.filterMap fun n =>
       [n.sing, n.plural].findSome? fun ph => if !noSlot ph then none else
         match matchPhrase ph cs with
@@ -2746,10 +2748,10 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
           | _ => none
         | _ => none
     -- (the noun with the most words: `topological space` before `space`)
-    (cands.foldl (fun (best : Option (Noun × List MTok × List Modifier × Nat)) c => match best with
+    (cands.foldl (fun (best : Option (Noun × List MTok × List (Modifier × Option (List MTok)) × Nat)) c => match best with
       | some b => if c.2.2.2 > b.2.2.2 then some c else best
       | none => some c) none).map fun (n, v, ms, _) => (n, v, ms)
-  let rec pre : Nat → List Chunk → List Modifier → Option (List Modifier × Noun × List MTok × List Modifier)
+  let rec pre : Nat → List Chunk → List Modifier → Option (List Modifier × Noun × List MTok × List (Modifier × Option (List MTok)))
     | 0, _, _ => none
     | f + 1, cs, acc =>
       match nounAt cs with
@@ -2774,7 +2776,15 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
     ((G.kindMods.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal).find?
       (kindModFits V nounCls (.par 0) [.par 1])).getD m
   let pres := pres.map pick
-  let posts := posts.map pick
+  -- (the number of a modifier is read in the scope of the phrase: a number bound before)
+  let mut nums : List Tm := []
+  for (m, u) in posts do
+    if let some u := u then
+      let some mt := Math.parseFormula u | fail E.unsupported
+      let a ← Elab.asReal (← Elab.term 100000 outer none mt)
+      -- (the predicate of a binder is a term of the scope with its variable: one more)
+      nums := nums ++ [Notation.betaApply m.pred [shift 1 0 a]]
+  let posts : List Modifier := (posts.filter (·.2.isNone)).map fun x => pick x.1
   -- the other type: a type in force, of the scope or of the result (or the real numbers,
   -- which the noun names itself)
   let other : Option Ty ← match n.arg, over with
@@ -2792,7 +2802,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       match found with
       | some m => pure (some (Ty.tvar m))
       | none => fail E.finding (w!"$" ++ k ++ w!"$ is no ring or field that the article has bound: bind it first (Let $" ++ k ++ w!"$ be a field.)")
-  let some said := ([n.pred] ++ (pres ++ posts).map (·.pred)).mapM kindParts | fail E.unsupported
+  let some said := ([n.pred] ++ (pres ++ posts).map (·.pred) ++ nums).mapM kindParts | fail E.unsupported
   let cls := ((said.flatMap (·.1)).eraseDups).map fun c => match other with
     | some s => c.instPars [.par 0, s]
     | none => c
@@ -3126,11 +3136,42 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     -- (a complement that the noun may have: the domain's set, if the variable has one)
     -- (a noun with a complement, `normal subgroup of $G$`, needs it: alone, it would say
     -- less than the noun means)
+    -- (said of a subject without the complement, `$H$ is a normal subgroup`, `$x$ is a unit`:
+    -- the subject is an element or a set of elements of a type that the article binds, and
+    -- the noun is said of that type as a whole. In a binder the letter has no type yet, and
+    -- the complement gives it)
+    let whole : M (Option (List Tm × List Chunk)) := do
+      match (← get).subjTyPreset, n.arg with
+      | some t, some (_, .fn (.tvar k) .prop, rel) =>
+        if t != .tvar k && t != .fn (.tvar k) .prop then pure none else
+        let a : Tm := .lam (.tvar k) .tt .tt
+        let r := Notation.betaApply rel [a, .loc 0]
+        if r == Tm.app a (.loc 0) then pure (some ([], rest)) else pure (some ([Tm.lam n.ty .tt r], rest))
+      | _, _ => pure none
     let optional : M (List Tm × List Chunk) := do
-      if n.needsArg then return ← implicit
+      if n.needsArg then
+        let st0 ← get
+        return ← tryCatch implicit fun e => do
+          set st0
+          match ← whole with
+          | some r => pure r
+          | none =>
+            -- (a noun of the sets or elements of a type that the article binds, in a binder
+            -- without the complement: the letter has no type, and the finding says so)
+            match n.arg with
+            | some (ws, .fn (.tvar _) .prop, _) =>
+              let words := n.sing.filterMap fun i => match i with | .w w => some w | _ => none
+              let art : Codes := match words.head? >>= List.head? with
+                | some ch => if [97, 101, 105, 111, 117].contains ch then w!"an " else w!"a "
+                | none => w!"a "
+              let phrase := (words.intersperse [32]).flatten
+              fail E.finding ([34] ++ phrase ++ w!"\" is read with its complement: say which object it is " ++
+                (ws.headD w!"of") ++ w!" (" ++ art ++ phrase ++ [32] ++ (ws.headD w!"of") ++ w!" $X$)")
+            | _ => throw e
       let st0 ← get
       tryCatch implicit fun e => do
         set st0
+        if let some r ← whole then return r
         -- (a complement that is the membership the variable's domain states, `an element
         -- $g\in G$`: nothing more to say, where the domain is read in another scope)
         let some (ws, _, rel) := n.arg | throw e
@@ -8169,7 +8210,14 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     -- a name the article does not define is an adjective of the vocabulary
     let stNow ← get
     let ps ← names.mapM fun n =>
-      if (notionOf stNow n).isSome then notionApp x n else
+      if (notionOf stNow n).isSome then notionApp x n else do
+      -- (what is said of a type is said of its structure, where the vocabulary has the
+      -- words for one: `$K$ is infinite` is the class `Infinite K`)
+      if let (.lam (.tvar _) .tt .tt, .fn (.tvar _) .prop) := x then
+        let st1 ← get
+        let r ← tryCatch (kindProperty x n) fun _ => pure none
+        if let some p := r then return p
+        set st1
       tryCatch (vocabPredicate sc x (nameChunks n)) fun e => do
         if e.code == E.ambiguous then throw e
         -- (`$X$ is Hausdorff`: a class of types, where no adjective of sets has the word)
@@ -8526,6 +8574,14 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
           | [p] => return (if neg then .not p else p)
           | [] => set st0
           | _ => fail E.finding (w!"this numeral is an element of several types that are bound here, and the words are said of the elements of more than one of them: say of which it is one (the neutral element $e$ of $G$)")
+    -- (what is said of a type is said of its structure, where the vocabulary has the words
+    -- for one: `$G$ is infinite` is the class `Infinite G`; the words about a set of its
+    -- elements are for its subsets)
+    if let ((.lam (.tvar _) .tt .tt, .fn (.tvar _) .prop), some ws) := (x, chunkKey np) then
+      let st1 ← get
+      let r ← tryCatch (kindProperty x ws) fun _ => pure none
+      if let some p := r then return (if neg then .not p else p)
+      set st1
     -- words that are not the vocabulary's are prose
     let p ← tryCatch (vocabPredicate sc x np) fun e => do
       let mut res : Option Tm := none
@@ -8688,6 +8744,15 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       let ps ← adjs.mapM fun (a, _) => kindProperty (t, ty) a
       if ps.all (·.isSome) then pure (conjAll (ps.filterMap id)) else throw e
     let stAdj ← get
+    -- (what is said of a type is said of its structure, where the vocabulary has the words
+    -- for one: `$G$ is finite` is the class `Finite G`, and the words about a set of its
+    -- elements, `$H$ is finite`, are for its subsets)
+    let typeFirst : Option Tm ← (do
+      let (.lam (.tvar _) .tt .tt, .fn (.tvar _) .prop) := (t, ty) | return none
+      tryCatch (some <$> ofType ⟨E.type, []⟩) fun _ => do
+        set stAdj
+        pure none)
+    if let some p := typeFirst then return p
     tryCatch (do
     let ps ← adjs.mapM fun (a, on) =>
       match seqKey, on, (if ty == .fn .real .real then seqAdjective t a else none) with

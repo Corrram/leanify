@@ -46,8 +46,8 @@ example : claim17 = (∀ (X : Type) [TopologicalSpace X] (A : Set X), IsClosed (
 example : claim18 = (∀ (X : Type) [TopologicalSpace X] (A : Set X), IsClosed A ↔ IsOpen Aᶜ) := rfl
 example : claim19 = (∀ (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] (K : Set X),
     IsClosed K → IsCompact K) := rfl
-example : claim20 = (∀ (X : Type) [TopologicalSpace X], IsCompact (Set.univ : Set X) →
-    ∀ (K : Set X), IsClosed K → IsCompact K) := rfl
+example : claim20 = (∀ (X : Type) [TopologicalSpace X] [CompactSpace X] (K : Set X),
+    IsClosed K → IsCompact K) := rfl
 
 /-! ## Two topologies on one set: each is a variable, and every notion names the one it means -/
 

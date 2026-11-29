@@ -44,9 +44,7 @@ theorem proof16 : obligation16 := ⟨trivial, fun _ _ => isOpen_univ⟩
 theorem proof17 : obligation17 := ⟨trivial, fun _ _ _ => isClosed_closure⟩
 theorem proof18 : obligation18 := ⟨trivial, fun _ _ _ => isOpen_compl_iff.symm⟩
 theorem proof19 : obligation19 := ⟨trivial, fun _ _ _ _ _ hK => hK.isCompact⟩
-theorem proof20 : obligation20 := ⟨trivial, fun _ _ h _ hK => by
-  have : CompactSpace _ := ⟨h⟩
-  exact hK.isCompact⟩
+theorem proof20 : obligation20 := ⟨trivial, fun _ _ _ _ hK => hK.isCompact⟩
 
 /-! ## Two topologies on one set -/
 

@@ -347,7 +347,31 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ P, w!"#1\\vee #2", w!"Leanify.Types.sup", [cls 81]),                                                    -- 79
   (P ⟶ P ⟶ P, w!"#1\\wedge #2", w!"Leanify.Types.inf", [cls 81]),                                                  -- 80
   -- (the star of a ring with one: the adjoint in a C*-algebra)
-  (P ⟶ P, w!"#^{*}", w!"Leanify.Types.star", [cls 10, cls 93])]                                                     -- 81
+  (P ⟶ P, w!"#^{*}", w!"Leanify.Types.star", [cls 10, cls 93]),                                                    -- 81
+  -- (of the subsets of a group, and of its elements)
+  (SP ⟶ .prop, w!"\\operatorname{Subgroup}", w!"Leanify.Types.IsSubgroup", [cls 4]),                              -- 82
+  (SP ⟶ SP ⟶ .prop, w!"#2\\trianglelefteq #1", w!"Leanify.Types.IsNormalIn", [cls 4]),                            -- 83
+  (SP ⟶ SP, w!"Z(#)", w!"Leanify.Types.centerOf", [cls 0]),                                                        -- 84
+  (SP ⟶ .real, w!"\\lvert #\\rvert", w!"Leanify.Types.cardOf", []),                                                -- 85
+  (P ⟶ .real, w!"\\operatorname{ord}", w!"Leanify.Types.orderOfElt", [cls 3]),                                     -- 86
+  (SP ⟶ SP ⟶ .real, w!"[#1:#2]", w!"Leanify.Types.indexIn", [cls 4]),                                              -- 87
+  (SP ⟶ SP, w!"\\langle #\\rangle", w!"Leanify.Types.generatedBy", [cls 4]),                                       -- 88
+  (P ⟶ P ⟶ P, w!"[#1,#2]", w!"Leanify.Types.commutatorOf", [cls 4]),                                               -- 89
+  -- (of the subsets of a ring, and of its elements)
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Ideal}_{#1}(#2)", w!"Leanify.Types.IsIdealOf", [cls 10]),                   -- 90
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{PrimeIdeal}_{#1}(#2)", w!"Leanify.Types.IsPrimeIdealOf", [cls 11]),         -- 91
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{MaximalIdeal}_{#1}(#2)", w!"Leanify.Types.IsMaximalIdealOf", [cls 11]),     -- 92
+  (SP ⟶ SP, w!"(#)", w!"Leanify.Types.idealOf", [cls 11]),                                                         -- 93
+  (SP ⟶ .prop, w!"\\operatorname{Subring}", w!"Leanify.Types.IsSubring", [cls 10]),                               -- 94
+  (P ⟶ .prop, w!"\\operatorname{Unit}", w!"Leanify.Types.IsUnitOf", [cls 3]),                                     -- 95
+  (P ⟶ .prop, w!"\\operatorname{Nilpotent}", w!"Leanify.Types.IsNilpotentOf", [cls 10]),                          -- 96
+  (P ⟶ .prop, w!"\\operatorname{Irreducible}", w!"Leanify.Types.IsIrreducibleOf", [cls 3]),                       -- 97
+  (P ⟶ .prop, w!"\\operatorname{Prime}", w!"Leanify.Types.IsPrimeOf", [cls 11]),                                  -- 98
+  (SP ⟶ P ⟶ .prop, w!"\\operatorname{Unit}_{#1}(#2)", w!"Leanify.Types.IsUnitIn", [cls 3]),                       -- 99
+  (SP ⟶ .prop, w!"\\operatorname{Cyclic}", w!"Leanify.Types.IsCyclicSet", [cls 4]),                               -- 100
+  (SP ⟶ .prop, w!"\\operatorname{Finite}", w!"Leanify.Types.IsFiniteSet", []),                                    -- 101
+  (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.kerOf", [cls 4, cls 4 Q]),                                                 -- 102
+  (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.kerZero", [cls 24, cls 24 Q])]                                             -- 103
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -427,6 +451,32 @@ def boundNoun (sing plural : Phrase) (rel : B → B → B) (doc : String) : Noun
 
 def subsetNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :=
   { sing, plural, ty := SP, pred := setP body, arg := some ([w!"of"], SP, subOf), doc }
+
+/-- A noun of the elements with a property, with the set they are elements of after `of`
+(`a unit of $R$`). -/
+def elemNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :=
+  { sing, plural, ty := P, pred := close (lamT P (fun _ => tt) body), arg := some ([w!"of", w!"in"], SP, elemOf), doc }
+/-- The whole type as a set, in the entries. -/
+def all : B := lamT P (fun _ => tt) fun _ => tt
+/-- A noun of subsets that means something else in each set it is said of (`a normal subgroup
+of $H$` is normal in `H`): `rel a h` of its complement `a`. Said of a subject without the
+complement (`$N$ is a normal subgroup`), it is said of the whole type. -/
+def relNoun (sing plural : Phrase) (rel : B → B → B) (doc : String) : Noun :=
+  { sing, plural, ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true, doc,
+    arg := some ([w!"of", w!"in"], SP, close <| lamT SP (fun _ => tt) fun a => lamT SP (fun _ => tt) fun h => rel a h) }
+/-- The same of elements (`a unit of $S$`). -/
+def relElemNoun (sing plural : Phrase) (rel : B → B → B) (doc : String) : Noun :=
+  { sing, plural, ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true, doc,
+    arg := some ([w!"of", w!"in"], SP, close <| lamT SP (fun _ => tt) fun a => lamT P (fun _ => tt) fun x => rel a x) }
+/-- An adjective of elements (`an idempotent element of $R$`, `$x$ is nilpotent`). -/
+def elemAdj (p : Phrase) (body : B → B) (doc : String) : Modifier :=
+  { phrase := p, prenominal := true, ty := P, pred := close (lamT P (fun _ => tt) body), doc }
+/-- The whole type as a set. -/
+def univ : Tm := .lam P .tt .tt
+/-- A phrase after a noun of types with a number (`a group of order $v$`): what `stmt` says of
+the number, `loc 1`, about the type. -/
+def kindNum (p : Phrase) (stmt : Tm) (doc : String) : Modifier :=
+  { phrase := p, prenominal := false, ty := .kind 0, doc, pred := .lam .real .tt (.lam (.kind 0) .tt stmt) }
 
 /-- A noun of the sequences of elements of a type, or of a set of them (`a sequence $(x_n)$
 in $X$`): every term is in the set. -/
@@ -669,6 +719,20 @@ def vocab : Vocab where
       { phrase := phrase!"abelian", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (close <| allT P fun a => allT P fun b => eq (k2 76 a b) (lift (.numAt 0 P))),
         doc := "of a Lie algebra: `[a,b] = 0` for all `a`, `b` (Mathlib `IsLieAbelian`)" },
+      -- (a group whose multiplication is not commutative)
+      { phrase := phrase!"nonabelian", prenominal := true, ty := .kind 0,
+        pred := .lam (.kind 0) .tt (close <| not (allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a))),
+        doc := "of a group: `a * b ≠ b * a` for some `a`, `b`" },
+      { phrase := phrase!"non-abelian", prenominal := true, ty := .kind 0,
+        pred := .lam (.kind 0) .tt (close <| not (allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a))),
+        doc := "as `nonabelian`" },
+      { phrase := phrase!"noncommutative", prenominal := true, ty := .kind 0,
+        pred := .lam (.kind 0) .tt (close <| not (allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a))),
+        doc := "of a ring: `a * b ≠ b * a` for some `a`, `b`" },
+      -- (the number of elements of a type, after its noun)
+      kindNum phrase!"of order $v$" (.eq (.app (.constAt 85 [P]) univ) (.loc 1))
+        "of a group: it has `n` elements (Mathlib `Nat.card G = n`); with `finite` where `n` may be `0`",
+      kindNum phrase!"with $v$ elements" (.eq (.app (.constAt 85 [P]) univ) (.loc 1)) "(Mathlib `Nat.card G = n`)",
       -- (of two types: `$G$ is isomorphic to $H$`, `$G$ and $H$ are isomorphic`)
       kindRel phrase!"isomorphic to $v$" 64 "of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`)",
       kindRel phrase!"isomorphic to $v$" 65 "of two rings (Mathlib `Nonempty (R ≃+* S)`)",
@@ -714,6 +778,28 @@ def vocab : Vocab where
       subsetNoun phrase!"measurable subset" phrase!"measurable subsets" (k1 77) "of a measurable space (Mathlib `MeasurableSet`)",
       subsetNoun phrase!"measurable set" phrase!"measurable sets" (k1 77) "(Mathlib `MeasurableSet`)",
       subsetNoun phrase!"subalgebra" phrase!"subalgebras" (kk1 73) "of an algebra: a subset that is a `Subalgebra K A` of Mathlib",
+      -- the subsets of a group and of a ring that Mathlib has as structures
+      subsetNoun phrase!"subgroup" phrase!"subgroups" (k1 82) "of a group, or of a subgroup of it: a subset that is a `Subgroup G` of Mathlib",
+      subsetNoun phrase!"subring" phrase!"subrings" (k1 94) "of a ring: a subset that is a `Subring R` of Mathlib",
+      elemNoun phrase!"idempotent" phrase!"idempotents" (fun x => eq (k2 0 x x) x) "an element with `x * x = x`",
+      relNoun phrase!"normal subgroup" phrase!"normal subgroups" (k2 83)
+        "of a group `G` (Mathlib `Subgroup.Normal`), or of a subgroup `H` of it: a subgroup inside `H` that the conjugation by every element of `H` keeps",
+      -- (`proper` is said of the set that the complement names: not all of it)
+      relNoun phrase!"proper subset" phrase!"proper subsets" (fun a h => and (allT P fun x => imp (app h x) (app a x)) (not (allT P fun x => imp (app a x) (app h x))))
+        "a subset of the set, and not all of it",
+      relNoun phrase!"proper subgroup" phrase!"proper subgroups"
+        (fun a h => and (k1 82 h) (and (allT P fun x => imp (app h x) (app a x)) (not (allT P fun x => imp (app a x) (app h x)))))
+        "a subgroup inside the group or subgroup, and not all of it",
+      relNoun phrase!"proper normal subgroup" phrase!"proper normal subgroups"
+        (fun a h => and (k2 83 a h) (not (allT P fun x => imp (app a x) (app h x)))) "a normal subgroup, and not all of the group",
+      relNoun phrase!"proper ideal" phrase!"proper ideals"
+        (fun a h => and (k2 90 a h) (not (allT P fun x => imp (app a x) (app h x)))) "an ideal, and not all of the ring",
+      relNoun phrase!"ideal" phrase!"ideals" (k2 90)
+        "of a ring: an additive subgroup that the multiplication by every element keeps, from both sides (of a commutative ring: Mathlib `Ideal R`); of a subring, with the elements of the subring",
+      relNoun phrase!"prime ideal" phrase!"prime ideals" (k2 91) "of a commutative ring (Mathlib `Ideal.IsPrime`)",
+      relNoun phrase!"maximal ideal" phrase!"maximal ideals" (k2 92) "of a commutative ring (Mathlib `Ideal.IsMaximal`)",
+      relElemNoun phrase!"unit" phrase!"units" (k2 99)
+        "of a ring or a monoid: an element with an inverse (Mathlib `IsUnit`); of a subring, with its inverse in the subring",
       -- the maps between two types (`$f\colon X\to Y$`; a map into the numbers, `$f\colon X\to\mathbb{R}$`)
       mapNoun phrase!"map" phrase!"maps" (fun _ => tt) "a map from one type to another, where its signature was stated before: `$f$ is an open map`",
       mapNoun phrase!"function" phrase!"functions" (fun _ => tt) "as `map`",
@@ -766,6 +852,38 @@ def vocab : Vocab where
             (and (allR fun n => imp (isNat n) (lt (app p n) (app p (add n (num 1)))))
               (exT P fun l => k2 69 (lamR fun n => app x (app p n)) l)))
         "`x_{φ(n)} → l` for some strictly increasing `φ : ℕ → ℕ` and some point `l`",
+      { phrase := phrase!"normal", prenominal := false, ty := SP, pred := setP (k2 83 all),
+        doc := "said of a subset of a group (`$H$ is normal`): a normal subgroup of the whole group (Mathlib `Subgroup.Normal`)" },
+      { phrase := phrase!"normal in $v$", prenominal := false, ty := SP,
+        pred := close <| lamT SP (fun _ => tt) fun a => lamT SP (fun _ => tt) fun h => k2 83 a h,
+        doc := "of a subgroup: a normal subgroup of `K`" },
+      { phrase := phrase!"of index $v$", prenominal := false, ty := SP,
+        pred := close <| lamR fun n => lamT SP (fun _ => tt) fun h => eq (k2 87 all h) n,
+        doc := "of a subgroup: its index in the whole group (Mathlib `Subgroup.index`)" },
+      { phrase := phrase!"of finite index", prenominal := false, ty := SP,
+        pred := close <| lamT SP (fun _ => tt) fun h => lt (num 0) (k2 87 all h),
+        doc := "of a subgroup: finitely many cosets (Mathlib `Subgroup.FiniteIndex`)" },
+      { phrase := phrase!"of order $v$", prenominal := false, ty := SP,
+        pred := close <| lamR fun n => lamT SP (fun _ => tt) fun h => eq (k1 85 h) n,
+        doc := "of a subgroup or a subset: it has `n` elements (Mathlib `Set.ncard`)" },
+      { phrase := phrase!"of order $v$", prenominal := false, ty := P,
+        pred := close <| lamR fun n => lamT P (fun _ => tt) fun x => eq (k1 86 x) n,
+        doc := "of an element of a group or a monoid (Mathlib `orderOf`)" },
+      { phrase := phrase!"of finite order", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun x => lt (num 0) (k1 86 x),
+        doc := "of an element: some positive power of it is `1` (Mathlib `IsOfFinOrder`)" },
+      preS phrase!"finite" (k1 101) "of a subset: it has finitely many elements (Mathlib `Set.Finite`)",
+      preS phrase!"infinite" (fun h => not (k1 101 h)) "of a subset (Mathlib `Set.Infinite`)",
+      preS phrase!"nonempty" (fun h => exT P fun x => app h x) "of a subset: it has an element (Mathlib `Set.Nonempty`)",
+      preS phrase!"cyclic" (k1 100) "of a subgroup: one element generates it (Mathlib `Subgroup.zpowers`)",
+      preS phrase!"abelian" (fun h => allT P fun a => allT P fun b => imp (and (app h a) (app h b)) (eq (k2 0 a b) (k2 0 b a)))
+        "of a subgroup or a subset: its elements commute",
+      elemAdj phrase!"nonzero" (fun x => not (eq x (lift (.numAt 0 P)))) "of an element of a type with a zero: `x ≠ 0`",
+      elemAdj phrase!"invertible" (k1 95) "of an element of a monoid or a ring: it has an inverse (Mathlib `IsUnit`)",
+      elemAdj phrase!"idempotent" (fun x => eq (k2 0 x x) x) "`x * x = x`",
+      elemAdj phrase!"nilpotent" (k1 96) "of an element of a ring: some power of it is `0` (Mathlib `IsNilpotent`)",
+      elemAdj phrase!"irreducible" (k1 97) "of an element: no unit, and a unit is a factor of each of its factorizations in two (Mathlib `Irreducible`)",
+      elemAdj phrase!"prime" (k1 98) "of an element of a commutative ring (Mathlib `Prime`)",
       mapAdj phrase!"measurable" (kk1 78) "of a map between measurable spaces (Mathlib `Measurable`)",
       preS phrase!"measurable" (k1 77) "of a subset of a measurable space (Mathlib `MeasurableSet`)",
       preS phrase!"linearly independent" (kk1 61) "of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements)",
@@ -811,6 +929,30 @@ def vocab : Vocab where
         doms := [some (mapP fun f => app (lift (.constAt 58 [P, Q, .par 2])) f)],
         doc := "of a linear map between two modules or vector spaces: the set of the elements that it sends to `0`",
         value := close <| lamT PQ (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => eq (app f x) (lift (.numAt 0 Q)) },
+      { name := phrase!"identity of $v$", ty := SP ⟶ P, doc := "of a group or a monoid: its `1`",
+        value := close <| lamT SP (fun _ => tt) fun _ => lift (.numAt 1 P) },
+      { name := phrase!"identity element of $v$", ty := SP ⟶ P, doc := "its `1`",
+        value := close <| lamT SP (fun _ => tt) fun _ => lift (.numAt 1 P) },
+      { name := phrase!"neutral element of $v$", ty := SP ⟶ P, doc := "its `1`",
+        value := close <| lamT SP (fun _ => tt) fun _ => lift (.numAt 1 P) },
+      { name := phrase!"order of $v$", ty := SP ⟶ .real, value := .constAt 85 [P],
+        doc := "of a group or of a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`, `Set.ncard`)" },
+      { name := phrase!"cardinality of $v$", ty := SP ⟶ .real, value := .constAt 85 [P], doc := "(Mathlib `Set.ncard`)" },
+      { name := phrase!"number of elements of $v$", ty := SP ⟶ .real, value := .constAt 85 [P], doc := "(Mathlib `Set.ncard`)" },
+      { name := phrase!"order of $v$", ty := P ⟶ .real, value := .constAt 86 [P],
+        doc := "of an element of a group or a monoid: the least `n > 0` with `gⁿ = 1`, `0` where there is none (Mathlib `orderOf`)" },
+      { name := phrase!"center of $v$", ty := SP ⟶ SP, value := .constAt 84 [P],
+        doc := "of a group or of a subgroup: its elements that commute with all its elements (Mathlib `Subgroup.center`, as a set)" },
+      { name := phrase!"centre of $v$", ty := SP ⟶ SP, value := .constAt 84 [P], doc := "as `center of`" },
+      { name := phrase!"index of $v$ in $v$", ty := SP ⟶ SP ⟶ .real, doms := [some (setP (k1 82)), some (setP (k1 82))],
+        doc := "of a subgroup in a group or in a subgroup, also `[G:H]`: `0` where it is infinite (Mathlib `Subgroup.index`, `Subgroup.relIndex`)",
+        value := close <| lamT SP (fun _ => tt) fun h => lamT SP (fun _ => tt) fun g => k2 87 g h },
+      { name := phrase!"subgroup generated by $v$", ty := SP ⟶ SP, value := .constAt 88 [P],
+        doc := "by a subset of a group (Mathlib `Subgroup.closure`, as a set)" },
+      { name := phrase!"ideal generated by $v$", ty := SP ⟶ SP, value := .constAt 93 [P],
+        doc := "by a subset of a commutative ring (Mathlib `Ideal.span`, as a set)" },
+      { name := phrase!"commutator of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 89 [P],
+        doc := "of two elements of a group, also `[g,h]`: `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`)" },
       { name := phrase!"join of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 79 [P], doc := "of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`)" },
       { name := phrase!"meet of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 80 [P], doc := "their greatest lower bound (Mathlib `a ⊓ b`)" },
       { name := phrase!"span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q],
@@ -827,6 +969,14 @@ def vocab : Vocab where
       { ty := P, op := .fn w!"\\sqcap", const := 80, doc := "`a\\wedge b`, `a\\sqcap b` of two elements of a lattice: their meet (Mathlib `a ⊓ b`)" },
       { ty := P, op := .decor w!"^*", const := 81, doc := "`a^*`, `a^{*}`, `a^\\ast` of an element of a ring with a star, such as a C*-algebra (Mathlib `star a`)" },
       { ty := P, op := .fn w!"@bracket", const := 76, doc := "`[x,y]` of two elements of a Lie algebra: their bracket (Mathlib `⁅x, y⁆`)" },
+      { ty := P, op := .fn w!"@bracket", const := 89, doc := "`[g,h]` of two elements of a group: their commutator `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`)" },
+      { ty := SP, op := .abs, const := 85, doc := "`|G|`, `\\lvert H\\rvert` of a group or a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`)" },
+      { ty := SP, op := .fn w!"@bracket", const := 87, doc := "`[G:H]`: the index of a subgroup `H` in a group or a subgroup `G` (Mathlib `Subgroup.index`)",
+        dom := some (close <| lamT SP (fun _ => tt) fun g => lamT SP (fun _ => tt) fun h => and (k1 82 g) (k1 82 h)) },
+      { ty := SP, op := .fn w!"Z", const := 84, doc := "`Z(G)`: the centre of a group" },
+      { ty := PQ, op := .fn w!"\\ker", const := 102, doc := "`\\ker\\varphi` of a map of groups: the elements that it sends to `1` (Mathlib `MonoidHom.ker`, as a set)" },
+      { ty := PQ, op := .fn w!"\\ker", const := 103, doc := "`\\ker\\varphi` of a map of rings or of modules: the elements that it sends to `0` (Mathlib `RingHom.ker`, `LinearMap.ker`, as a set)" },
+      { ty := PQ, op := .fn w!"im", const := 36, doc := "`\\operatorname{im}\\varphi`: the set of the values of a map (Mathlib `Set.range`)" },
       { ty := P, op := .fn w!"@inner", const := 75, doc := "`\\langle x,y\\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`)" },
       { ty := SP, op := .fn w!"\\dim", const := 63, doc := "`\\dim V`, `\\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`)" },
       { ty := P, op := .le, const := 43, doc := "`x\\le y` (`x\\ge y`) in an ordered set" },

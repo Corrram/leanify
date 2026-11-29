@@ -236,6 +236,38 @@ though the claim does not name them (`Doc.usedBinders`): a binder with a conditi
 objects are of types that are all used. `Let $\varphi\colon G\to H$ be an isomorphism.
 Then $G$ is isomorphic to $H$.` would otherwise claim that any two groups are isomorphic.
 
+### Subgroups, ideals and subrings
+
+A subgroup of a type that the article binds is a **subset**, as a subspace is: `H : Set G`
+with the hypothesis `∃ K : Subgroup G, ↑K = H` (`Leanify.Types.IsSubgroup`). So everything
+that is said of sets is said of it (`g ∈ H`, `H ∩ K`, `H ⊆ K`, `φ(H)`, `|H|`), no type is
+built from a type, and a proof takes Mathlib's subgroup out of the hypothesis (`obtain ⟨K,
+rfl⟩ := h`) and uses its lemmas. `tests/TypeSubs` reads 32 claims so, compares each with the
+statement written by hand and proves each from Mathlib (Lagrange's theorem is
+`Subgroup.index_mul_card`).
+
+* **A noun that means something else in each set is said of the set that the sentence
+  names.** `N` is a normal subgroup *of `H`* when the conjugation by the elements of `H`
+  keeps it (`IsNormalIn H N`), an ideal *of a subring `S`* absorbs the products with the
+  elements of `S` (`IsIdealOf S I`), a unit *of `S`* has its inverse in `S`, a proper
+  subgroup *of `H`* is not all of `H`. Reading these as "a normal subgroup of `G` that lies
+  in `H`" would be another statement. Of the whole type they are Mathlib's notions, by a
+  lemma of the model (`isNormalIn_univ`, `isIdealOf_univ`, `isUnitIn_univ`).
+* **Said of a subject without the complement, the noun is said of the whole type** (`$N$ is
+  a normal subgroup`, `$x$ is a unit`): the subject has a type. In a binder the letter has
+  none yet, and the complement gives it; without one the finding asks for it.
+* **Numbers are Mathlib's**: `|G|` and `the order of $G$` are `Nat.card`, the order of an
+  element `orderOf`, `[G:H]` `Subgroup.index` (`Subgroup.relIndex` in a subgroup), each `0`
+  where it is infinite. `[G:H]` asks that both sets are subgroups (the claim is meaningful
+  if they are). A noun of types takes a number after it (`a group of order $n$`,
+  `Generic.kindMods` with a slot of a real number): the statement `Nat.card G = n` about
+  the type, a hypothesis of the binder.
+* **What is said of a type is said of its structure** where the vocabulary has the words
+  for one (`$G$ is finite`: the class `Finite G`), and the same words of a subset are a
+  property of the set (`$H$ is finite`: `H.Finite`). Before, a word that subsets have too
+  was said of the type as the set of its elements (`IsCompact (Set.univ : Set X)`); now
+  `$X$ is compact` is `CompactSpace X`.
+
 ### Checking while writing stays without Mathlib
 
 `leanify check` decides from the table of classes, by closure, whether a notation is
@@ -329,12 +361,19 @@ nothing: the statements are the same terms, and the comparisons by `rfl` do not 
   entries about maps are read between two types that the article binds, or into `ℝ`.
   (Sequences of elements of a type are read, see below: their notions are the vocabulary's
   own, of the sequence `fun n : ℕ => x n`.)
-* **Types built from types** (`Subgroup G`, `G →* H`, `X × Y`): subsets are sets
-  (`Set X`), with a property where Mathlib has a type.
+* **Types built from types** (`G/N`, `R[x]`, `X × Y`, a field extension `L/K`): subgroups,
+  ideals and subrings are sets with a property (see above), but a quotient, a ring of
+  polynomials and a product are types of their own, and a subgroup is no group that a
+  sentence can speak of as one (`Then $H$ is a group.`).
 * **Types that depend on numbers** (`Fin n → ℝ`, `ZMod n`, matrices): they keep the
   encoding of their fields.
 * **`structures` itself** is as it was: an article that names both fields is read by the
-  one whose words fit.
+  one whose words fit. Of the 502 sentences of its test article, the field `types` reads
+  304 (194 before subgroups, ideals and units were read). The rest waits for the types
+  built from types, for a noun of types inside another noun phrase (`a subgroup of a cyclic
+  group`), for a vector space whose field is not named, and for the words of that field
+  that `types` does not have yet (field extensions, the characteristic, Sylow subgroups,
+  orthonormal sets, contractions).
 
 ## Order of work
 
@@ -352,7 +391,9 @@ nothing: the statements are the same terms, and the comparisons by `rfl` do not 
    type is read at every type with the same structures; notions of a type itself, nouns of
    types that the article defines, classes of Mathlib as properties of a type.
 3. **The field `structures` on this core**, its test articles unchanged in what they
-   read.
+   read. Begun: subgroups, normal subgroups, ideals, subrings and units, orders, indices,
+   the centre, kernels (`tests/TypeSubs`). Next: quotients and polynomial rings as types
+   built from types, a noun of types inside a noun phrase, field extensions.
 4. **Nouns of the sample**, a line each. Done: normed, Banach, inner product and Hilbert
    spaces over the real numbers (`‖x‖`, `c • x`, `inner ℝ x y`, linear maps), and ordered
    sets (`≤`, bounds, least upper bounds, monotone maps); and, with `tests/TypeModules`,

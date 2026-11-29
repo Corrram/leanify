@@ -334,8 +334,15 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
     else if (n.splitOn "#").length > 1 then "".intercalate (n.splitOn "#" |>.intersperse (x.texCore cs gs ls))
     else n ++ "(" ++ x.texCore cs gs ls ++ ")"
   -- a domain predicate applied to an argument: read it about the argument
+  -- (the argument stands where the variable does: one that is no atom, in parentheses, so
+  -- that `x\,x` of `1-e` is not printed `1-e\,1-e`)
   | .app (.app (.lam _ _ (.lam _ _ b)) x) y => b.texCore cs gs (y.texCore cs gs ls :: x.texCore cs gs ls :: ls)
-  | .app (.lam _ _ b) x => b.texCore cs gs (x.texCore cs gs ls :: ls)
+  | .app (.lam _ _ b) x =>
+    -- (a sum or a difference stands where the variable does: in parentheses where the body
+    -- has the variable in a product, so that `x\,x` of `1-e` is not printed `1-e\,1-e`)
+    let probe := b.texCore cs gs ("\u0001" :: ls)
+    let inProduct : Bool := (probe.splitOn "\u0001\\,").length > 1 || (probe.splitOn "\\,\u0001").length > 1
+    b.texCore cs gs ((if inProduct then cwrap 7 x ls else x.texCore cs gs ls) :: ls)
   -- a family applied index by index, the first inside its domain: `B_{r,a}`
   | .app (.guard _ (.app f x)) y => (Tm.app (.app f x) y).texCore cs gs ls
   -- a function of several variables: `f(x,y)` (definedness guards are not shown)
