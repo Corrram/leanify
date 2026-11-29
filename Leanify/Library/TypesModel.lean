@@ -66,6 +66,18 @@ abbrev smulOf {β : Type} [Ring β] [AddCommGroup α] [Module β α] (c : β) (x
 abbrev le [LE α] (x y : α) : Prop := x ≤ y
 abbrev lt [LT α] (x y : α) : Prop := x < y
 
+/-! A sequence of elements of a type is a function of the numbers that is meant at the
+natural numbers, `x 0, x 1, …` (as a sequence of real numbers is in the core): each notion
+is Mathlib's of the sequence `fun n : ℕ => x n`, and says nothing of the other values. -/
+
+/-- The sequence converges to `a` (Mathlib's `Filter.Tendsto` along `atTop`). -/
+def SeqTendsto [TopologicalSpace α] (x : ℝ → α) (a : α) : Prop :=
+  Filter.Tendsto (fun n : ℕ => x (n : ℝ)) Filter.atTop (nhds a)
+/-- A Cauchy sequence of a metric space (Mathlib's `CauchySeq`). -/
+def IsCauchySeq [MetricSpace α] (x : ℝ → α) : Prop := CauchySeq fun n : ℕ => x (n : ℝ)
+/-- The terms of the sequence lie in a ball (Mathlib's `Bornology.IsBounded` of their set). -/
+def SeqBounded [MetricSpace α] (x : ℝ → α) : Prop := Bornology.IsBounded (Set.range fun n : ℕ => x (n : ℝ))
+
 /-! The maps between two types are functions `f : α → β`. A homomorphism is one that is the
 map of a homomorphism of Mathlib, which is a structure of its own there (`G →* H`). -/
 

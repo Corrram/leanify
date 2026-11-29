@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% What is not read of the sequences in a type that a sentence binds, and what it is told (the
+% expected output is findings.check.txt).
+
+% A limit in a type that was bound without a topology.
+
+\begin{lemma}
+Let $G$ be a group and let $(g_n)$ be a sequence in $G$. Then $g_n\to1$.
+\end{lemma}
+
+\begin{lemma}
+Let $X$ be a set and let $(x_n)$ be a sequence in $X$. Then $(x_n)$ is convergent.
+\end{lemma}
+
+% A Cauchy sequence needs a metric.
+
+\begin{lemma}
+Let $X$ be a topological space and let $(x_n)$ be a sequence in $X$. Then $(x_n)$ is Cauchy.
+\end{lemma}
+
+% A limit that is no element of the space.
+
+\begin{lemma}
+Let $X$ be a metric space and let $(x_n)$ be a sequence in $X$. Then $x_n\to2$.
+\end{lemma}
+
+% `if and only if` before a sentence with its own binders.
+
+\begin{lemma}
+Let $X$ be a metric space, let $(x_n)$ be a sequence in $X$ and let $a\in X$. Then $x_n\to a$ if and only if for every $\varepsilon>0$ there is a positive integer $N$ such that $d(x_n,a)<\varepsilon$ for all $n\ge N$.
+\end{lemma}
+
+% A map from the numbers into a type is no sequence, and is not read.
+
+\begin{lemma}
+Let $X$ be a topological space and let $\gamma\colon\mathbb{R}\to X$ be a continuous map. Then $\gamma$ is continuous.
+\end{lemma}
+
+\end{document}

@@ -100,6 +100,8 @@ def seqLimitMT (ts : List MTok) : Option MT := do
       | .sup b e => idx k b <|> idx k e
       | .add x y | .minus x y | .mul x y | .div x y | .frac x y => idx k x <|> idx k y
       | .neg x | .abs x => idx k x
+      -- (`f(x_n)\to f(a)`, `d(x_n,a)\to0`: the term under a function)
+      | .app h xs => idx k h <|> xs.findSome? (idx k)
       | _ => none
   let v ← idx 12 a
   let c ← Math.parseFormula [.cmd w!"infty"]
@@ -7427,7 +7429,11 @@ where
         -- (`For B, if $φ$, then CLAUSES`)
         match punct 44 r with
         | some r' => moreBinders f ((kw [w!"then"] r').getD r') (b :: acc)
-        | none => some (acc.reverse, cs)
+        | none =>
+          -- (`If $φ$, then for every $\varepsilon>0$ there is …`: no comma before `there`)
+          match r with
+          | .w w :: _ => if w == w!"there" then some ((b :: acc).reverse, r) else some (acc.reverse, cs)
+          | _ => some (acc.reverse, cs)
       | none => some (acc.reverse, cs)
 
 /-- A sentence that runs through a list (`Then \begin{enumerate}[(i)] \item $φ$, $ψ$,

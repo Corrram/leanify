@@ -1769,6 +1769,23 @@ def indexedBy (v : Codes) : List MTok → Bool
   | _ :: rest => indexedBy v rest
   | [] => false
 
+/-- The letters whose subscript in the formula mentions `v` (`x` of `x_n`, `x_{n+1}` for
+`n`). -/
+def basesIndexedBy (v : Codes) : Nat → MT → List Codes
+  | 0, _ => []
+  | k + 1, m => match m with
+    | .sub b i =>
+      (match b with | .id x => if (Elab.mtIds 16 i).contains v then [x] else [] | _ => basesIndexedBy v k b) ++
+        basesIndexedBy v k i
+    | .sup b e => basesIndexedBy v k b ++ basesIndexedBy v k e
+    | .app g xs => basesIndexedBy v k g ++ xs.attach.flatMap (fun ⟨x, _⟩ => basesIndexedBy v k x)
+    | .add x y | .minus x y | .mul x y | .div x y | .frac x y => basesIndexedBy v k x ++ basesIndexedBy v k y
+    | .neg x | .abs x => basesIndexedBy v k x
+    | .chain x rs => basesIndexedBy v k x ++ rs.attach.flatMap (fun ⟨(_, y), _⟩ => basesIndexedBy v k y)
+    | .limp x y | .land x y | .lor x y | .liff x y => basesIndexedBy v k x ++ basesIndexedBy v k y
+    | .lnot x => basesIndexedBy v k x
+    | _ => []
+
 /-- `$φ$ [and $ψ$]`: the conditions after `with` in a noun phrase. -/
 def condsOf : Nat → List Chunk → List MT → List MT × List Chunk
   | 0, cs, acc => (acc.reverse, cs)
@@ -7180,6 +7197,23 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let bs ← match d with
       | some d => do declaredInts (← binderInfosRaw.everyIn sc vs d)
       | none => pure []
+    -- (`… for all $n\ge N$` of a letter that the formula has as the index of an infinite
+    -- sequence of the scope, `$d(x_n,a)<\varepsilon$ for all $n\ge N$`: the natural numbers
+    -- from the bound on, as `for all $n$` is every natural number)
+    let stI ← get
+    let oneSided : Bool := match d with
+      | some (.ival lo hi _ _) => Elab.isInfty true hi || Elab.isInfty false lo
+      | _ => false
+    let bs := if !oneSided then bs else bs.map fun b =>
+      let bases := basesIndexedBy b.name 24 f
+      let isSeqIndex := b.ty == .real && !bases.isEmpty && bases.all fun k =>
+        (Elab.lookupLocal sc k).isSome &&
+          stI.infSeqs.any fun (e, n) => n == k && (e == stI.curEnv || stI.curProved == some e)
+      if !isSeqIndex then b else
+      let nat : Tm := .app (.prim .isNat) (.loc 0)
+      { b with pred := some (match b.pred with
+          | some q => .lam .real .tt (.and nat (.app (shift 1 0 q) (.loc 0)))
+          | none => .lam .real .tt nat) }
     let sc' := scopeOf bs ++ sc
     let p ← prop sc' none f
     if !bs.isEmpty && (inequality f).isSome then modify fun st => { st with lastIneq := some (bs, f) }
@@ -8254,6 +8288,9 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       -- with its name)
       let fr := ((dropBoundIndices st0 φ (freeIds 64 [] φ)).filter fun n => (known.contains n || !(st0.globs.zipIdx.any fun (g, i) => g.key == n && !g.family && Elab.visibleIn st0 i)) && !constName n && !st0.vocab.symbols.any (·.sym == n) && !st0.vocab.methods.any (·.op == .fn n)).eraseDups
       let fr := seqFree st0 [] φ fr
+      -- (the sequences and families of the scope whose terms the condition is about, `If
+      -- $a_n\to0$, …`: the condition names no other letter)
+      let fr := (fr ++ subBaseVars st0 [] φ).eraseDups
       -- (`U_1` of a known `U` is a term of that sequence)
       let fr := fr.map fun n =>
         let base := n.takeWhile (· != 95)

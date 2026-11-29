@@ -385,6 +385,14 @@ srcDir = "tests"
 globs = ["Verbs.+"]
 
 [[lean_lib]]
+# The field types, continued: sequences of elements of a type that a sentence binds (`Let
+# $(x_n)$ be a sequence in $X$`), their limits, Cauchy and bounded sequences, with their
+# Lean statements compared with the ones written by hand.
+name = "TypeSeqs"
+srcDir = "tests"
+globs = ["TypeSeqs.+"]
+
+[[lean_lib]]
 # The field types, continued: modules and vector spaces over a ring or a field that the
 # article binds (a class at two types of the article), linear maps, subspaces, spans, bases
 # and the dimension, with their Lean statements compared with the ones written by hand.

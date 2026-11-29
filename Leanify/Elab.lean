@@ -2408,6 +2408,33 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           let seqName := st.infSeqs.any fun (e, k) => k == ln && (e == st.curEnv || st.curProved == some e)
           if seqName && (lookupLocalTy (· == .real) sc ln).isNone then
             if let some (_, .fn _ _) := lookupLocal sc ln then fail E.undefined ln
+        -- (the terms are elements of a type that the article binds, `x_n\to a` in a space: the
+        -- convergence of the vocabulary for the sequence of these terms and the point)
+        let stT ← get
+        let typed ← tryCatch (do
+            let (bt, bty) ← term f ((v, .real) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body
+            match bty with
+            | .tvar k => pure (some (bt, bty, k))
+            | _ => pure none) fun _ => pure none
+        set stT
+        if let some (_, bty, k) := typed then
+          let some (c, _) ← method bty (.fn w!"@tendsto")
+            | fail E.finding (w!"the terms of this sequence are elements of " ++ (← tyName bty) ++ w!", which was bound without a topology: bind it as a topological space or a metric space")
+          let (bt, _) ← term f ((v, .real) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body
+          let (lt, lty) ← term f sc pf l
+          let lt ← if lty == bty then pure lt else
+            match lt with
+            | .num _ => numeralAt lt k
+            | _ => fail E.finding (w!"the limit of a sequence in " ++ (← tyName bty) ++ w!" is an element of it")
+          -- (the sequence itself where the terms are its own, `x_n`; otherwise the function of
+          -- the index, meant at the natural numbers)
+          let fn : Tm := .lam .real (.app (.prim .isNat) (.loc 0)) bt
+          let own (g : Tm) : Tm := if (Tm.shift 1 0 (Tm.subst (.num 0) 0 g)) == g then Tm.subst (.num 0) 0 g else fn
+          let seq : Tm := match bt with
+            | .app g (.loc 0) => own g
+            | .guard _ (.app g (.loc 0)) => own g
+            | _ => fn
+          return (.app (.app c seq) lt, .prop)
         -- (`L` outside, `ε` `loc 0`; then `N`, then the index)
         let lv ← asReal (← term f sc pf l)
         let sc3 : Scope := (v, .real) :: (w!"@N", .real) :: (w!"@e", .real) :: sc
@@ -3572,7 +3599,18 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- `v` for `a=\infty`), within the points where `e` is defined (for an index, the natural
     -- numbers), which accumulate at `a`
     | .chain (.limit v target body) [(.eq, inf)] =>
-      if !(isInfty true inf || isInfty false inf) then chainRest f sc pf (.limit v target body) [(.eq, inf)] else do
+      if !(isInfty true inf || isInfty false inf) then do
+        -- (`\lim_{n\to\infty}x_n=a`, `x_n\to a` as `n\to\infty`, of a sequence of elements of a
+        -- type that the article binds: `x_n\to a`, the convergence of the vocabulary)
+        if isInfty true target && (lookupLocal sc v).isNone then
+          let st0 ← get
+          let typed ← tryCatch (do
+              let (_, bty) ← term f ((v, .real) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body
+              pure (match bty with | .tvar _ => true | _ => false)) fun _ => pure false
+          set st0
+          if typed then return ← term f sc pf (.app (.id w!"@tendsto") [.limit v target body, inf])
+        chainRest f sc pf (.limit v target body) [(.eq, inf)]
+      else do
       if (lookupLocal sc v).isSome then fail E.shadow v
       let up := isInfty true inf
       let toInf := isInfty true target

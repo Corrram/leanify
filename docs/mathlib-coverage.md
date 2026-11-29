@@ -152,7 +152,8 @@ with the classes of Mathlib, maps between them, and definitions of the article t
 for every such type (`A ring $R$ is called reduced if …`, `Every boolean ring is
 reduced.`). What these fields need beyond that are types built from types (`Subgroup G`,
 `G →* H`, quotients) and types that depend on numbers. Modules and vector spaces over a ring
-or a field of the article are read (`tests/TypeModules`).
+or a field of the article are read (`tests/TypeModules`), and sequences of elements of a
+type with their limits (`tests/TypeSeqs`).
 
 ## Part 4: wordings met more than once
 

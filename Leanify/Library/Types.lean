@@ -71,6 +71,9 @@ abbrev Q : Ty := .par 1
 abbrev SQ : Ty := Q ⟶ .prop
 /-- The maps from the one to the other, which such an entry is about. -/
 abbrev PQ : Ty := P ⟶ Q
+/-- The sequences of elements of a type: functions of the numbers, meant at the natural
+numbers (`x_0, x_1, …`). -/
+abbrev SEQ : Ty := .real ⟶ P
 
 /-- The classes, in the order of their indices. -/
 def classes : List TyCon := [
@@ -203,7 +206,11 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (.prop, w!"\\operatorname{Homeomorphic}", w!"Leanify.Types.Homeomorphic", [cls 13, cls 13 Q]),                   -- 66
   (.prop, w!"\\operatorname{Isometric}", w!"Leanify.Types.Isometric", [cls 15, cls 15 Q]),                         -- 67
   (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.LinearIso",
-    [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q])]                               -- 68
+    [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),                              -- 68
+  -- (of the sequences of elements of a type)
+  (SEQ ⟶ P ⟶ .prop, w!"#1\\to #2", w!"Leanify.Types.SeqTendsto", [cls 13]),                                       -- 69
+  (SEQ ⟶ .prop, w!"\\operatorname{Cauchy}", w!"Leanify.Types.IsCauchySeq", [cls 15]),                             -- 70
+  (SEQ ⟶ .prop, w!"\\operatorname{Bounded}", w!"Leanify.Types.SeqBounded", [cls 15])]                             -- 71
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -283,6 +290,20 @@ def boundNoun (sing plural : Phrase) (rel : B → B → B) (doc : String) : Noun
 
 def subsetNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :=
   { sing, plural, ty := SP, pred := setP body, arg := some ([w!"of"], SP, subOf), doc }
+
+/-- A noun of the sequences of elements of a type, or of a set of them (`a sequence $(x_n)$
+in $X$`): every term is in the set. -/
+def seqNoun (sing plural : Phrase) (preps : List Codes) (doc : String) : Noun :=
+  { sing, plural, ty := SEQ, pred := close (lamT SEQ (fun _ => tt) fun _ => tt), seq := true, needsArg := true, doc,
+    arg := some (preps, SP, close <| lamT SP (fun _ => tt) fun a => lamT SEQ (fun _ => tt) fun x =>
+      allR fun n => imp (isNat n) (app a (app x n))) }
+/-- An adjective of such sequences. -/
+def seqAdj (p : Phrase) (prenominal : Bool) (body : B → B) (doc : String) : Modifier :=
+  { phrase := p, prenominal, ty := SEQ, pred := close <| lamT SEQ (fun _ => tt) body, doc }
+/-- A phrase of a sequence with the point it is said about (`convergent to $v$`). -/
+def seqTo (p : Phrase) (doc : String) : Modifier :=
+  { phrase := p, prenominal := false, ty := SEQ, doc,
+    pred := close <| lamT P (fun _ => tt) fun l => lamT SEQ (fun _ => tt) fun x => k2 69 x l }
 
 def vocab : Vocab where
   consts := table.map (·.1)
@@ -377,6 +398,14 @@ def vocab : Vocab where
       boundNoun phrase!"infimum" phrase!"infima" (k2 48) "a greatest lower bound (Mathlib `IsGLB`)",
       boundNoun phrase!"greatest element" phrase!"greatest elements" (k2 49) "an element of the set that is an upper bound of it (Mathlib `IsGreatest`)",
       boundNoun phrase!"least element" phrase!"least elements" (k2 50) "(Mathlib `IsLeast`)",
+      -- the sequences of elements of a type, and their limits
+      seqNoun phrase!"sequence" phrase!"sequences" [w!"in"]
+        "of elements of a type that a sentence binds, or of a subset of it: `Let $(x_n)$ be a sequence in $X$`, a function of the natural numbers (Mathlib `ℕ → X`)",
+      seqNoun phrase!"sequence of elements" phrase!"sequences of elements" [w!"of"] "as `sequence in`",
+      seqNoun phrase!"sequence of points" phrase!"sequences of points" [w!"of", w!"in"] "as `sequence in`",
+      { sing := phrase!"limit", plural := phrase!"limits", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], SEQ, close <| lamT SEQ (fun _ => tt) fun x => lamT P (fun _ => tt) fun a => k2 69 x a),
+        doc := "of a sequence in a topological space: a point that it converges to (Mathlib `Filter.Tendsto x atTop (nhds a)`)" },
       -- the subsets of a module or vector space over the ring or field of its scalars
       subsetNoun phrase!"subspace" phrase!"subspaces" (kk1 59) "of a vector space: a subset that is a `Submodule K V` of Mathlib",
       subsetNoun phrase!"linear subspace" phrase!"linear subspaces" (kk1 59) "(Mathlib `Submodule K V`)",
@@ -418,6 +447,16 @@ def vocab : Vocab where
       mapAdj phrase!"linear" (kk1 56) "of a map between normed spaces over the real numbers (Mathlib `IsLinearMap ℝ`)",
       mapAdj phrase!"linear" (fun f => app (lift (.constAt 58 [P, Q, .par 2])) f)
         "of a map between two modules or vector spaces over the same ring or field `K` (Mathlib `IsLinearMap K`)",
+      seqTo phrase!"convergent to $v$" "of a sequence in a topological space: `x_n → a` (Mathlib `Filter.Tendsto x atTop (nhds a)`)",
+      seqTo phrase!"converging to $v$" "(Mathlib `Filter.Tendsto x atTop (nhds a)`)",
+      seqAdj phrase!"convergent" true (fun x => exT P fun a => k2 69 x a) "converging to some point",
+      seqAdj phrase!"Cauchy" true (k1 70) "of a sequence in a metric space (Mathlib `CauchySeq`)",
+      seqAdj phrase!"bounded" true (k1 71) "of a sequence in a metric space: its terms lie in a ball (Mathlib `Bornology.IsBounded (Set.range x)`)",
+      seqAdj phrase!"with a convergent subsequence" false (fun x => exT (.real ⟶ .real) fun p =>
+          and (allR fun n => imp (isNat n) (isNat (app p n)))
+            (and (allR fun n => imp (isNat n) (lt (app p n) (app p (add n (num 1)))))
+              (exT P fun l => k2 69 (lamR fun n => app x (app p n)) l)))
+        "`x_{φ(n)} → l` for some strictly increasing `φ : ℕ → ℕ` and some point `l`",
       preS phrase!"linearly independent" (kk1 61) "of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements)",
       preS phrase!"bounded above" (k1 51) "of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`)",
       preS phrase!"bounded below" (k1 52) "(Mathlib `BddBelow`)",
@@ -483,6 +522,7 @@ def vocab : Vocab where
       { ty := P, op := .add, const := 3, doc := "`x + y` in a type with an addition" },
       { ty := P, op := .neg, const := 4, doc := "`-x`" },
       { ty := P, op := .sub, const := 5, doc := "`x - y`" },
+      { ty := P, op := .fn w!"@tendsto", const := 69, doc := "`x_n\\to a` for a sequence in a topological space and a point of it (Mathlib `Filter.Tendsto x atTop (nhds a)`)" },
       { ty := P, op := .fn w!"d", const := 23, doc := "`d(x,y)`, the distance of a metric space (Mathlib `dist x y`)" }] }
 
 end Leanify.Types

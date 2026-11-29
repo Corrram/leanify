@@ -2138,6 +2138,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | infimum | α | a greatest lower bound (Mathlib `IsGLB`) |
 | greatest element | α | an element of the set that is an upper bound of it (Mathlib `IsGreatest`) |
 | least element | α | (Mathlib `IsLeast`) |
+| sequence | ℝ → α | of elements of a type that a sentence binds, or of a subset of it: `Let $(x_n)$ be a sequence in $X$`, a function of the natural numbers (Mathlib `ℕ → X`) |
+| sequence of elements | ℝ → α | as `sequence in` |
+| sequence of points | ℝ → α | as `sequence in` |
+| limit | α | of a sequence in a topological space: a point that it converges to (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
 | subspace | α → Prop | of a vector space: a subset that is a `Submodule K V` of Mathlib |
 | linear subspace | α → Prop | (Mathlib `Submodule K V`) |
 | submodule | α → Prop | of a module (Mathlib `Submodule R M`) |
@@ -2177,6 +2181,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | antitone | α → β | `x ≤ y` implies `f y ≤ f x` (Mathlib `Antitone`) |
 | linear | α → β | of a map between normed spaces over the real numbers (Mathlib `IsLinearMap ℝ`) |
 | linear | α → β | of a map between two modules or vector spaces over the same ring or field `K` (Mathlib `IsLinearMap K`) |
+| convergent to $x$ | ℝ → α | of a sequence in a topological space: `x_n → a` (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
+| converging to $x$ | ℝ → α | (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
+| convergent | ℝ → α | converging to some point |
+| cauchy | ℝ → α | of a sequence in a metric space (Mathlib `CauchySeq`) |
+| bounded | ℝ → α | of a sequence in a metric space: its terms lie in a ball (Mathlib `Bornology.IsBounded (Set.range x)`) |
+| with a convergent subsequence | ℝ → α | `x_{φ(n)} → l` for some strictly increasing `φ : ℕ → ℕ` and some point `l` |
 | linearly independent | α → Prop | of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements) |
 | bounded above | α → Prop | of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`) |
 | bounded below | α → Prop | (Mathlib `BddBelow`) |
@@ -2233,6 +2243,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $+$ | α | `x + y` in a type with an addition |
 | $-$ (sign) | α | `-x` |
 | $-$ | α | `x - y` |
+| $\operatorname{@tendsto}$ | α | `x_n\to a` for a sequence in a topological space and a point of it (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
 | $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
 
 | Class | Lean | Gives | Numerals |

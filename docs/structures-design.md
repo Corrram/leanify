@@ -177,6 +177,22 @@ A definition of the article about `V` over `K` is used at `W` over `F`: the type
 definition that no argument names are read from the classes of the ones that are named
 (`Module K V` at `W` is `Module F W`).
 
+### Sequences in a type
+
+A sequence of elements of a type (`Let $(x_n)$ be a sequence in $X$`) is a variable
+`x : ℝ → X`, a function of the numbers that is meant at the natural numbers, as a sequence
+of real numbers is in the core; `x_n` is `x n`, and a claim that names a term asks that its
+index is a natural number. Mathlib's notions of a function `ℝ → X` would speak of its other
+values, so the field has its own constants for sequences, each Mathlib's notion of
+`fun n : ℕ => x n` (`Leanify/Library/TypesModel.lean`): `SeqTendsto x a` (`Filter.Tendsto …
+atTop (nhds a)`, of a topological space), `IsCauchySeq x` (`CauchySeq`, of a metric space),
+`SeqBounded x`. The entries about maps between two types are not read for a sequence: its
+domain is no type of the article. `$x_n\to a$` and `$\lim_{n\to\infty}x_n=a$` of terms
+that are elements of a bound type are `SeqTendsto` of the function of the index (the
+sequence itself where the terms are its own); the function is meant at the natural numbers
+(`Tm.lam` with the domain `isNat`), so it asks nothing of the other indices.
+`tests/TypeSeqs` proves sixteen such claims from Mathlib.
+
 ### What the structure of a type is said to be
 
 `Let $G$ be an abelian group` binds `G` with the class `CommGroup`: the noun gives the
@@ -264,7 +280,7 @@ the audit of what a proof may use.
 
 **What keeps it honest.** It is small (some 300 lines of rules), and
 `tests/Types/Statements.lean`, `tests/TypeMaps/Statements.lean`,
-`tests/TypeDefs/Statements.lean` and `tests/TypeModules/Statements.lean` compare the statement of every claim and definition of
+`tests/TypeDefs/Statements.lean`, `tests/TypeModules/Statements.lean` and `tests/TypeSeqs/Statements.lean` compare the statement of every claim and definition of
 the test articles with the statement written by hand in Mathlib's words, by `rfl`, and prove a number of them by Mathlib's own lemma (`mul_inv_rev`,
 `IsClosed.isCompact`, `dist_triangle`, `continuous_def`).
 
@@ -293,10 +309,10 @@ nothing: the statements are the same terms, and the comparisons by `rfl` do not 
 * **A definition about a structure that the article names** (`Let $\tau$ be a topology on
   $X$. A subset is called …`) takes the structure by its letter, as before, and is not
   read for another one.
-* **Maps from the numbers into a type** (`$\gamma\colon\mathbb{R}\to X$`), and so
-  sequences of elements of a type: a sequence is a function of the numbers that is meant
-  on the natural numbers, and Mathlib's notions of functions would speak of its values
-  elsewhere.
+* **Maps from the numbers into a type** (`$\gamma\colon\mathbb{R}\to X$`, a path): the
+  entries about maps are read between two types that the article binds, or into `ℝ`.
+  (Sequences of elements of a type are read, see below: their notions are the vocabulary's
+  own, of the sequence `fun n : ℕ => x n`.)
 * **Types built from types** (`Subgroup G`, `G →* H`, `X × Y`): subsets are sets
   (`Set X`), with a property where Mathlib has a type.
 * **Types that depend on numbers** (`Fin n → ℝ`, `ZMod n`, matrices): they keep the
