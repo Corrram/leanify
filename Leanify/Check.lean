@@ -587,6 +587,44 @@ def fieldOfNoun (p : String) : Option String :=
     let (h, noun, rest) := Compile.knownHead V [] ws
     if noun && rest.isEmpty && !h.isEmpty then some f else none
 
+/-- The words that the reader names in its rules: every word in a `w!"…"` of its sources
+(the grammar, the document, the terms, the lexer). A word of a sentence that is not among
+them, in no phrase of the vocabulary and no name of the article has no reading. -/
+def grammarWords : Std.HashSet String :=
+  let srcs : List String := [include_str "Grammar.lean", include_str "Doc.lean", include_str "Elab.lean",
+    include_str "Lex.lean", include_str "Math.lean"]
+  srcs.foldl (fun acc src =>
+    ((src.splitOn "w!\"").drop 1).foldl (fun acc part =>
+      let w := (part.takeWhile (· != '"')).toString
+      -- (also the words of a phrase written in one literal)
+      (w.splitOn " ").foldl (fun acc x =>
+        if !x.isEmpty && x.all Char.isAlpha then acc.insert x.toLower else acc) acc) acc) {}
+
+/-- The forms of a word under which a rule or a phrase may have it: itself, and without a
+plural or a verb ending (`trajectories`: `trajectory`; `approaches`: `approach`). -/
+def wordForms (w : String) : List String :=
+  let cut (suffix repl : String) : List String :=
+    if w.endsWith suffix && w.length > suffix.length + 1 then [(w.dropEnd suffix.length).toString ++ repl] else []
+  [w] ++ cut "ies" "y" ++ cut "es" "" ++ cut "s" "" ++ cut "ed" "" ++ cut "ed" "e" ++ cut "ing" "" ++ cut "ing" "e" ++
+    cut "ly" "" ++ (if w.startsWith "non" && w.length > 5 then [(w.drop 3).toString] else [])
+
+/-- The words of the phrases of a vocabulary. -/
+def vocabWords (V : Vocab) : Std.HashSet String :=
+  let ofPhrase (acc : Std.HashSet String) (p : Phrase) : Std.HashSet String :=
+    p.foldl (fun acc i => match i with
+      | .w c => ((Codes.toString c).toLower.splitOn "-").foldl (fun acc x => acc.insert x) (acc.insert (Codes.toString c).toLower)
+      | _ => acc) acc
+  let acc : Std.HashSet String := {}
+  let acc := V.nouns.foldl (fun acc n => ofPhrase (ofPhrase acc n.sing) n.plural) acc
+  let acc := V.mods.foldl (fun acc m => ofPhrase acc m.phrase) acc
+  let acc := V.notions.foldl (fun acc n => ofPhrase acc n.name) acc
+  let acc := V.adjectives.foldl (fun acc a => a.words.foldl (fun acc w => acc.insert (Codes.toString w).toLower) acc) acc
+  let acc := V.generic.kinds.foldl (fun acc n => ofPhrase (ofPhrase acc n.sing) n.plural) acc
+  let acc := V.generic.kindMods.foldl (fun acc m => ofPhrase acc m.phrase) acc
+  let acc := V.generic.nouns.foldl (fun acc n => ofPhrase (ofPhrase acc n.sing) n.plural) acc
+  let acc := V.generic.mods.foldl (fun acc m => ofPhrase acc m.phrase) acc
+  V.generic.notions.foldl (fun acc n => ofPhrase acc n.name) acc
+
 /-- `a, b and c`, with at most `k` items and `…` for the rest. -/
 def fewOf (k : Nat) (xs : List String) : String :=
   let shown := xs.take k
@@ -672,6 +710,17 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     let text := Codes.toString (all.extract a (a + min 90 (b - a))).toList
     let text := text.replace "\n" " "
     if b - a > 90 then text ++ "…" else text
+  -- the words of unread sentences that have no reading: in no rule of the reader, in no
+  -- phrase of the vocabulary and in no name that the article defines
+  let known : Std.HashSet String := (d.names.foldl (fun acc (n : List Codes × Nat) =>
+    n.1.foldl (fun acc w => acc.insert (Codes.toString w).toLower) acc) (vocabWords V))
+  let unknownWords (ss : List Nat) : List String :=
+    (ss.flatMap fun s => ((toks[s]?.getD []).filterMap fun (t : PTok) => match t.tok with
+      | .word w =>
+        let x := (Codes.toString w).toLower
+        if x.length < 3 || !x.all Char.isAlpha then none else
+        if (wordForms x).any (fun y => grammarWords.contains y || known.contains y) then none else some x
+      | _ => none)).eraseDups
   let unknownIn (ss : List Nat) : String :=
     match (ss.flatMap fun s => unknownNotation d (toks[s]?.getD [])).eraseDups with
     | [] => ""
@@ -780,8 +829,14 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
                 | none => ""
               s!"; not read as a noun: {fewOf 2 (ps.map fun p => s!"\"{p}\"")}{field}"
           let hint := unknownIn unread ++ phraseHint
+          -- (the words that have no reading: what stopped the statement, where no notation
+          -- and no noun did)
+          let wordHint := match unknownWords unread with
+            | [] => ""
+            | ws => s!"; no reading for {fewOf 4 (ws.map fun w => s!"\"{w}\"")}"
           let hint := if hint.isEmpty then
-              "; docs/writing.md lists the forms it reads" else hint
+              (if wordHint.isEmpty then "; docs/writing.md lists the forms it reads"
+               else wordHint ++ " (docs/writing.md lists the forms that are read)") else hint
           let mores := String.join (unread.map consequences)
           out := out ++ [s!"{rel}:{l}:{c}: warning: {name} {what}{hint}{mores}"]
       else if !more.isEmpty then

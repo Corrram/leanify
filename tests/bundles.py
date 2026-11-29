@@ -13,6 +13,9 @@ its variables in `[0,1]` and its integrals `\\int_0^1` read on that type: the sa
 mathematics, another Lean statement. For such a pair the findings and the counts are
 compared, not the readings.
 
+The words of an unread statement that have no reading (`no reading for "…"`) are not
+compared: they are the words that the vocabulary does not have, and a bundle has more.
+
 `math`, which has every field, reads some articles differently by design, and for it an article
 passes if it reads at least as many sentences as with its own fields, or if what it does not
 read is a definition of an overloaded notion (`We write $|G|$ for the order of $G$`, where
@@ -59,8 +62,12 @@ def run(r):
     return subprocess.run(r[4], capture_output=True, text=True, encoding='utf-8').stdout.replace('\r\n', '\n')
 with concurrent.futures.ThreadPoolExecutor(int(os.environ.get('JOBS') or os.cpu_count() or 2)) as pool:
     gots = list(pool.map(run, runs))
+# (the words of an unread statement that have no reading depend on the words of the
+# vocabulary, and a bundle has more of them: the reason is not compared)
+reason = re.compile(r'; no reading for [^(]*\(docs/writing\.md lists the forms that are read\)')
 for (art, b, fields, want, _), got in zip(runs, gots):
         n += 1
+        want, got = reason.sub('', want), reason.sub('', got)
         if 'unitsquare' in closure(expand([b])) and 'unitsquare' not in closure(fields):
             brief = lambda t: [l for l in t.splitlines() if ': info: ' not in l]
             if brief(got) == brief(want):
