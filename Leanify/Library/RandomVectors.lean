@@ -60,7 +60,7 @@ def inRange (i n : B) : B := and (isInt i) (and (le (num 1) i) (le i n))
 def inOmega (w : B) : B := and (le (num 0) w) (le w (num 1))
 /-- `ω ↦ f ω` is integrable, and its expectation. -/
 def integ (f : B → B) : B := app2 (prim .integrableOn) (lamR f) (lamR inOmega)
-def expect (f : B → B) : B := app2 (prim .integralOn) (lamR inOmega) (lamR f)
+def expectOf (f : B → B) : B := app2 (prim .integralOn) (lamR inOmega) (lamR f)
 
 /-- The words of the field, with the indices that `o` gives. -/
 def own (o : Offs) : Vocab :=
@@ -108,7 +108,7 @@ def own (o : Offs) : Vocab :=
       doms := [none, dom2 RV fun i x => and (inRange i (dimOf x)) (coordInt x i)],
       doc := "`E[X_i]`, for `1 ≤ i ≤ d` and an integrable coordinate",
       value := close <| lamR fun i => lamT RV (fun x => and (inRange i (dimOf x)) (coordInt x i)) fun x =>
-        expect fun w => coord x i w }
+        expectOf fun w => coord x i w }
   -- every coordinate is square-integrable
   let squareIntegrable (x : B) : B :=
     allR fun i => imp (inRange i (dimOf x)) (integ fun w => mul (coord x i w) (coord x i w))
