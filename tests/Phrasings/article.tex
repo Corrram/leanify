@@ -1,6 +1,8 @@
 \documentclass{article}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \newtheorem{lemma}{Lemma}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\def\bR {\mathbb{R}}
 \begin{document}
 
 % Wordings and notation of everyday mathematical writing that are read as the forms of
@@ -85,6 +87,13 @@ Let $x>0$. Then $\bigg(\frac{x}{2}\bigg)^2\le x^2$.
 
 \begin{lemma}\label{p20}
 Let $A\coloneq\{x\in\mathbb{R}:x>0\}$. Then $1\in A$.
+\end{lemma}
+
+% A paired delimiter of `mathtools`, with its star and its size, and `\def` with a space
+% before its body.
+
+\begin{lemma}\label{p22}
+For all $x,y\in\bR$, $\abs{x+y}\le\abs*{x}+\abs[\big]{y}$.
 \end{lemma}
 
 \begin{lemma}\label{p21}

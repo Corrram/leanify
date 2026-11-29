@@ -551,7 +551,8 @@ fields of the vocabulary and what happens when a word has several meanings.
 1. **Define before use.** The defining sentence of a symbol comes before its
    first use. Its definition is its only meaning, so defining a symbol twice is
    an error. Preamble macros (`\newcommand` and `\renewcommand`, with or
-   without arguments, `\def`, `\DeclareMathOperator`, `\let`) are expanded
+   without arguments, `\def`, `\DeclareMathOperator`, `\DeclarePairedDelimiter` of
+   `mathtools` with its star and its size, `\let`) are expanded
    first. The article's own theorem environments (`\newtheorem{thm}{Theorem}`,
    `\declaretheorem`) are read by their printed names: a claim, a fact or an
    observation as a lemma, a question or a problem as a conjecture.

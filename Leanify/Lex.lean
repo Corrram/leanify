@@ -274,12 +274,16 @@ def readArg (cs : Codes) : Codes × Codes × Nat :=
 def readArgs : Nat → Option Codes → Codes → List Codes × Codes × Nat
   | 0, _, cs => ([], cs, 0)
   | k + 1, some d, cs =>
+    -- (a paired delimiter of `mathtools`, whose default is the marker `*`: `\abs*{x}` and
+    -- `\abs[\Big]{x}` are `\abs{x}`, the star and the size say how large it is printed)
+    let paired := d == [42]
+    let (cs, st) : Codes × Nat := if paired then (match cs with | 42 :: r => (r, 1) | r => (r, 0)) else (cs, 0)
     let (r, sp) := spaces cs
     let (a, r', m) := match r with
-      | 91 :: r1 => let (a, b) := takeWhile (· != 93) r1; (a, b.drop 1, sp + a.length + 2)
-      | _ => (d, cs, 0)
+      | 91 :: r1 => let (a, b) := takeWhile (· != 93) r1; (if paired then [] else a, b.drop 1, sp + a.length + 2)
+      | _ => (if paired then [] else d, cs, 0)
     let (as, r'', m') := readArgs k none r'
-    (a :: as, r'', m + m')
+    (a :: as, r'', st + m + m')
   | k + 1, none, cs =>
     let (a, r, m) := readArg cs
     let (as, r', m') := readArgs k none r
@@ -731,6 +735,8 @@ def macroDef (r : Codes) : Option (Codes × Option Codes × Codes) :=
 /-- The parameters of a `\def`: `#1#2…` up to the body; `none` for delimited parameters. -/
 def defParams : Codes → Nat → Option (Nat × Codes)
   | 123 :: r, n => some (n, 123 :: r)
+  -- (`\def\bR {\mathbb{R}}`: a space before the body)
+  | 32 :: r, n => defParams r n
   | 35 :: d :: r, n => if d == 49 + n then defParams r (n + 1) else none
   | _, _ => none
 
@@ -816,6 +822,26 @@ def macrosAux : Nat → Codes → Macros → Option Macros
           | some (n, 123 :: body) =>
             match group 100000 0 body [] with
             | some (b, r'', _) => macrosAux f r'' (define m (arityMark n ++ b) acc)
+            | none => macrosAux f r' acc
+          | _ => macrosAux f r' acc
+        | none => macrosAux f rest acc
+      else if name == w!"DeclarePairedDelimiter" then
+        -- `\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}` (mathtools): `\abs{x}` is
+        -- `\lvert x\rvert`
+        match csName rest with
+        | some (m, r') =>
+          match (spaces r').1 with
+          | 123 :: b1 =>
+            match group 100000 0 b1 [] with
+            | some (l, r1, _) =>
+              match (spaces r1).1 with
+              | 123 :: b2 =>
+                match group 100000 0 b2 [] with
+                | some (rt, r2, _) =>
+                  let acc := (define m (arityMark 2 ++ l ++ [32, 35, 50, 32] ++ rt) acc).filter (·.1 != m ++ [35])
+                  macrosAux f r2 ((m ++ [35], [42]) :: acc)
+                | none => macrosAux f r' acc
+              | _ => macrosAux f r' acc
             | none => macrosAux f r' acc
           | _ => macrosAux f r' acc
         | none => macrosAux f rest acc
