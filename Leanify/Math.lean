@@ -29,6 +29,8 @@ inductive Rel where
   | equiv
   /-- `X\stackrel{d}{=}Y`: the random variables `X` and `Y` have the same distribution. -/
   | eqd
+  /-- `G\cong H`: two types that the article binds are isomorphic. -/
+  | cong
   deriving DecidableEq, Repr, Lean.ToExpr
 
 inductive MT where
@@ -308,6 +310,7 @@ def relOf : MTok → Option Rel
     else if n == w!"nmid" then some .ndvd
     else if n == w!"equiv" then some .equiv
     else if n == w!"leanifyeqd" then some .eqd
+    else if n == w!"cong" then some .cong
     else none
   | _ => none
 

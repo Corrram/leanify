@@ -6428,35 +6428,14 @@ def kindRelation (sc : Scope) (x : Tm × Ty) (np : List Chunk) : M (Option Tm) :
   let [.m ts] := np.drop words.length | return none
   let phrase : Phrase := (words.map fun c => match c with | .w w => PItem.w w | _ => PItem.w w!"-") ++ [PItem.v]
   let V := (← get).vocab
-  let cands := V.generic.kindMods.filter (·.phrase == phrase)
-  if cands.isEmpty then return none
+  if !(V.generic.kindMods.any (·.phrase == phrase)) then return none
   let said : Codes := ((words.filterMap fun c => match c with | .w w => some w | _ => none).intersperse [32]).flatten
   -- the other type: a letter that a sentence binds as a type
   let some mt := Math.parseFormula ts | return none
   let y ← term F sc none mt
   let (.lam (.tvar b) .tt .tt, .fn (.tvar _) .prop) := y
     | fail E.finding ([34] ++ said ++ w!"\" is said of two types that sentences bind (two groups, two topological spaces), and the object after it is none")
-  -- (of modules: over the ring of the scalars of the first)
-  let scalars : List Ty := (← Elab.classesOf a).filterMap fun c => match c.conApp with
-    | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
-    | _ => none
-  let ofScalars ← match scalars.head? with
-    | some (.tvar k) => Elab.classesOf k
-    | _ => pure []
-  let have_ := (← Elab.classesOf a) ++ (← Elab.classesOf b) ++ ofScalars
-  let fits : List Tm := cands.filterMap fun m => match m.pred with
-    | .lam (.kind _) .tt (.lam (.kind _) .tt body) =>
-      let t := body.instPars ([Ty.tvar a, .tvar b] ++ scalars.take 1)
-      if t.anyTy Ty.hasPar then none
-      else if (V.needsOf t).all (V.givesClass have_) then some t else none
-    | _ => none
-  match fits with
-  | [t] => pure (some t)
-  | [] => fail E.finding ([34] ++ said ++ w!"\" is said of two types with the same kind of structure (" ++
-      ((cands.map fun m => Codes.ofString ((((m.doc.splitOn ":").headD "").splitOn " (").headD "")).intersperse w!"; ").flatten ++ w!"), and " ++ (← Elab.tyName (.tvar a)) ++ w!" and " ++
-      (← Elab.tyName (.tvar b)) ++ w!" were not both bound with one of them")
-  | _ => fail E.finding ([34] ++ said ++ w!"\" has several meanings for " ++ (← Elab.tyName (.tvar a)) ++ w!" and " ++
-      (← Elab.tyName (.tvar b)) ++ w!", which have several kinds of structure: say which is meant with a map (there is an isomorphism of groups $\\varphi\\colon G\\to H$)")
+  Elab.typeRel phrase said a b
 
 /-- Does a phrase of the vocabulary, or a noun of the article, start with the first
 word of `np` (after `a`, `an`, `the`)? Otherwise the words are prose. -/

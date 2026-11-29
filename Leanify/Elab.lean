@@ -1403,7 +1403,46 @@ def memberOf (p : Tm) (x : Tm × Ty) (a : Ty) : M Tm := do
   let x' ← coerce x.1 x.2 a
   pure (.app p x')
 
+/-- A relation of two types that the article binds, by its words (`isomorphic to $v$`, a
+modifier of types with a variable): the statement about the types `a` and `b`, with the
+structures they were bound with. The words have a meaning for each kind of structure (of
+groups, of rings, of modules over the same scalars): the one whose classes both types have,
+if it is one. `none`: the vocabulary has no such words. `said`: the words, for a finding. -/
+def typeRel (phrase : Phrase) (said : Codes) (a b : Nat) : M (Option Tm) := do
+  let V := (← get).vocab
+  let cands := V.generic.kindMods.filter (·.phrase == phrase)
+  if cands.isEmpty then return none
+  -- (of modules: over the ring of the scalars of the first)
+  let scalars : List Ty := (← classesOf a).filterMap fun c => match c.conApp with
+    | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
+    | _ => none
+  let ofScalars ← match scalars.head? with
+    | some (.tvar k) => classesOf k
+    | _ => pure []
+  let have_ := (← classesOf a) ++ (← classesOf b) ++ ofScalars
+  let fits : List Tm := cands.filterMap fun m => match m.pred with
+    | .lam (.kind _) .tt (.lam (.kind _) .tt body) =>
+      let t := body.instPars ([Ty.tvar a, .tvar b] ++ scalars.take 1)
+      if t.anyTy Ty.hasPar then none
+      else if (V.needsOf t).all (V.givesClass have_) then some t else none
+    | _ => none
+  match fits with
+  | [t] => pure (some t)
+  | [] => fail E.finding ([34] ++ said ++ w!"\" is said of two types with the same kind of structure (" ++
+      ((cands.map fun m => Codes.ofString ((((m.doc.splitOn ":").headD "").splitOn " (").headD "")).intersperse w!"; ").flatten ++ w!"), and " ++ (← tyName (.tvar a)) ++ w!" and " ++
+      (← tyName (.tvar b)) ++ w!" were not both bound with one of them")
+  | _ => fail E.finding ([34] ++ said ++ w!"\" has several meanings for " ++ (← tyName (.tvar a)) ++ w!" and " ++
+      (← tyName (.tvar b)) ++ w!", which have several kinds of structure: say which is meant with a map (there is an isomorphism of groups $\\varphi\\colon G\\to H$)")
+
 def relTm (r : Rel) (x y : Tm × Ty) : M Tm := do
+  -- (`G\cong H`: two types that the article binds are isomorphic)
+  if r == .cong then
+    match x, y with
+    | (.lam (.tvar a) .tt .tt, .fn (.tvar _) .prop), (.lam (.tvar b) .tt .tt, .fn (.tvar _) .prop) =>
+      match ← typeRel [PItem.w w!"isomorphic", PItem.w w!"to", PItem.v] w!"isomorphic to" a b with
+      | some t => return t
+      | none => fail E.unsupported
+    | _, _ => fail E.finding (w!"`\\cong` is read between two types that sentences bind (two groups, two rings, two vector spaces over the same field): $G\\cong H$")
   -- (elements of a vocabulary's type: a real number among them is one of them, and
   -- an order is the type's method)
   if (← ownTy x.2) || (← ownTy y.2) then

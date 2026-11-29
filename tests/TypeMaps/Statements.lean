@@ -147,5 +147,8 @@ example : claim49 = (∀ (X : Type) [MetricSpace X] (Y : Type) [MetricSpace Y],
 -- (of vector spaces over the same field: a linear isomorphism)
 example : claim50 = (∀ (K : Type) [Field K] (V : Type) [AddCommGroup V] [Module K V] (W : Type)
     [AddCommGroup W] [Module K W], Nonempty (V ≃ₗ[K] W) → Nonempty (W ≃ₗ[K] V)) := rfl
+-- (`G\cong H`: the same statement in a formula)
+example : claim51 = (∀ (G : Type) [Group G] (H : Type) [Group H] (K : Type) [Group K],
+    Nonempty (G ≃* H) ∧ Nonempty (H ≃* K) → Nonempty (G ≃* K)) := rfl
 
 end TypeMaps.Stated

@@ -184,7 +184,8 @@ constant of type `prop` whose classes are at `par 0` and `par 1` (of modules als
 2`, the ring of the scalars), `Tm.constAt c [G, H]`. Its words are a modifier of types with
 a variable (`isomorphic to $v$` in `Generic.kindMods`), one for each kind of structure that
 the words are said of; the one whose classes both types have is the meaning, and none or
-several are a finding (`Doc.kindRelation`). The Lean meanings are Mathlib's (`Nonempty (G
+several are a finding (`Elab.typeRel`, from the words in `Doc.kindRelation` and from
+`G\cong H` in a formula). The Lean meanings are Mathlib's (`Nonempty (G
 ≃* H)`, `R ≃+* S`, `V ≃ₗ[K] W`, `X ≃ₜ Y`, `X ≃ᵢ Y`); the translator writes the constant at
 its types, as every constant at types, and `tests/TypeMaps/Statements.lean` compares the
 statements with Mathlib's.

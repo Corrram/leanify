@@ -115,5 +115,6 @@ theorem proof48 : obligation48 := ⟨trivial, fun _ _ _ _ ⟨⟨e⟩, hX⟩ => b
   rwa [Set.image_univ, e.surjective.range_eq] at h⟩
 theorem proof49 : obligation49 := ⟨trivial, fun _ _ _ _ ⟨e⟩ => ⟨e.toHomeomorph⟩⟩
 theorem proof50 : obligation50 := ⟨trivial, fun _ _ _ _ _ _ _ _ ⟨e⟩ => ⟨e.symm⟩⟩
+theorem proof51 : obligation51 := ⟨trivial, fun _ _ _ _ _ _ ⟨⟨e⟩, ⟨f⟩⟩ => ⟨e.trans f⟩⟩
 
 end TypeMaps.Proofs

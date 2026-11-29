@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def TypeMaps.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article TypeMaps "article.tex" "fnv1a64:f2be6264d0749141" with TypeMaps.vocabulary
+#leanify_article TypeMaps "article.tex" "fnv1a64:ed42184c61aac866" with TypeMaps.vocabulary
