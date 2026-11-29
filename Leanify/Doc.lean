@@ -1161,8 +1161,10 @@ def assumeAsLet (ts : List PTok) : Option (List PTok) :=
   $χ$` is `If $φ$ and $ψ$, then $χ$`;
 * `such that[,] if $φ$ [and $χ$], then $ψ$` is `such that $φ$ implies $ψ$`;
 * `with equality if and only if $φ$ or $ψ$` has one formula `$φ\lor ψ$` (`and`: `\land`);
-* `for all $x$, $y\in A$ …` is `for all $x,y\in A$ …` where the sentence goes on and the
-  second formula names no letter of the first;
+* `for all $x$, $y\in A$ …` is `for all $x,y\in A$ …`, and `for all integers $m$, $n$ we have`
+  is `for all integers $m,n$ we have`, where the sentence goes on with words that say
+  nothing of the second formula, and that formula names no letter of the first;
+* `Then the following holds: there is …` is `Then there is …`;
 * `a constant $C>0$[,] depending only on $d$ [and $e$][,]` (`which|that depends only on`) is
   `a constant $C=C(d,e)>0$`, whose dependence is checked against the order of the binders. -/
 def statementWordings (ts0 : List PTok) : List PTok :=
@@ -1225,6 +1227,9 @@ def statementWordings (ts0 : List PTok) : List PTok :=
     let after := ts1.drop (if (ts1[i + 2]?.any fun c => isW c [w!"hold", w!"holds"]) then i + 3 else i + 4)
     let j ← after.findIdx? fun p => !p.math && p.tok == .punct 58
     let cond := after.take j
+    -- (`Then the following holds: there is …`: the words after the colon are the claim)
+    let asWords : Bool := (after.drop (j + 1)).head?.any fun p => !p.math && (match p.tok with | .word _ => true | _ => false)
+    if asWords && cond.isEmpty then some (pre ++ after.drop (j + 1)) else
     let (disp, rest) ← displayAt (after.drop (j + 1)) <|>
       ((mathAt (after.drop (j + 1))).map fun (inner, rest) => (dollars inner ((after[j]?.map (·.pos)).getD 0), rest))
     let pos := (ts1[i]?.map (·.pos)).getD 0
@@ -1490,22 +1495,28 @@ def statementWordings (ts0 : List PTok) : List PTok :=
         -- `for all $x$, $y\in A$`: `for all $x,y\in A$`
         let joined : Option (List PTok) :=
           if !isW t (quants ++ [w!"let"]) then none else
-          match mathAt ts with
+          -- (a noun between the quantifier and its letters: `for all integers $m$, $n$`)
+          let noun := ts.takeWhile fun p => !p.math && (match p.tok with | .word _ => true | Tok.punct 45 => true | _ => false)
+          if noun.length > 4 then none else
+          match mathAt (ts.drop noun.length) with
           | some (x, c :: r1) =>
             let names := !x.isEmpty && x.all isName
             if !names || c.math || c.tok != .punct 44 then none else
             (match mathAt r1 with
             | some (y, tail) =>
-              -- (the second formula names its letters before `\in`, none of them
-              -- with a letter of the first; and the sentence goes on: at its end,
-              -- `$y\in A$` could be what is said of every `$x$`)
+              -- (the second formula names its letters, before `\in` if it has one, none of
+              -- them with a letter of the first; and the sentence goes on with words that
+              -- say nothing of `$y$`: at its end, or before a verb, `$y\in A$` or `$y$` could
+              -- be what is said of every `$x$`)
               let ys := y.takeWhile (·.tok != .cmd w!"in")
               let letters (l : List PTok) : List Tok := (l.filter fun p => match p.tok with | .mvar _ | .cmd _ => true | _ => false).map (·.tok)
-              let goesOn : Bool := isW t [w!"let"] || (match tail with
-                | p :: _ => !(!p.math && p.tok == Tok.punct 46) && !isW p [w!"and", w!"or"]
-                | [] => false)
-              if ys.length < y.length && !ys.isEmpty && ys.all isName && !(letters ys).any (letters x).contains && goesOn then
-                some (t :: dollars (x ++ [⟨.msym 44, c.pos, true⟩] ++ y) c.pos ++ tail)
+              let hasSet := ys.length < y.length
+              let goesOn : Bool := match tail with
+                | p :: _ => (isW t [w!"let"] && (hasSet || isW p [w!"be"])) ||
+                    (hasSet && !p.math && p.tok == Tok.punct 44) || (!isW t [w!"let"] && isW p [w!"we", w!"there", w!"one"])
+                | [] => isW t [w!"let"] && hasSet
+              if !ys.isEmpty && ys.all isName && !(letters ys).any (letters x).contains && goesOn then
+                some (t :: noun ++ dollars (x ++ [⟨.msym 44, c.pos, true⟩] ++ y) c.pos ++ tail)
               else none
             | none => none)
           | _ => none

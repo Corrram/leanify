@@ -872,7 +872,7 @@ form they stand for before the sentence is read, so they are read as that form:
 | `Let $x>0$ be given.`, `Let $x>0$ be arbitrary.` | `Let $x>0$.` |
 | `Let $x,y\in A$ be such that $φ$.`, `Let $x,y\in A$ satisfy $φ$.`, `Let $G$ be a group and let $a,b\in G$ be such that $φ$.` | `Let $x,y\in A$ such that $φ$.`, after each binder with its set in a sentence that begins with `Let` |
 | `Suppose $a,b\in G$ satisfy $φ$.` | `Let $a,b\in G$ such that $φ$.` where the letters are not bound |
-| `For all $x$, $y\in A$ we have …`, `Let $x$, $y\in A$.` | `For all $x,y\in A$ we have …`: the letters of one binder in two formulas. Not at the end of a sentence (`For all $x$, $y\in A$.` says `y\in A` of every `x`), and not where the second formula names a letter of the first (`For every $n$, $a_n\in A$ …`) |
+| `For all $x$, $y\in A$ we have …`, `Let $x$, $y\in A$.`, `For all integers $m$, $n$ we have …`, `Let $m$, $n$ be integers.` | `For all $x,y\in A$ we have …`, `For all integers $m,n$ we have …`: the letters of one binder in two formulas. After `for all`, only before `we have`, `there` or a comma: at the end of a sentence or before a verb, the second formula is what is said of every `x` (`For every integer $n$, $m$ divides $mn$.`). And not where the second formula names a letter of the first (`For every $n$, $a_n\in A$ …`) |
 | `for any $x\in A$ and any $y\ge0$`, `Let $x\in A$ and fix $y>0$` | `for every $x\in A$ and every $y\ge0$`, `Let $x\in A$ and let $y>0$` |
 | `a positive constant $C$`, `a nonnegative constant $C$` | `a constant $C>0$`, `a constant $C\ge0$` |
 | `a constant $C>0$ depending only on $d$`, `a constant $C>0$, depending only on $d$ and $e$, such that …`, `a constant $C$ that depends only on $d$` (`which depends only on`) | `a constant $C=C(d)>0$`, `$C=C(d,e)>0$`: the constant with what it may depend on. The reading is refused where the sentence binds another variable before the constant |
@@ -885,6 +885,7 @@ form they stand for before the sentence is read, so they are read as that form:
 | `…, with equality if and only if $x=0$ or $y=0$` | the two formulas as one: equality exactly when `x=0 ∨ y=0` |
 | `…, and equality holds if and only if $φ$` (`occurs`), `… and equality holds if $φ$` | `…, with equality if and only if $φ$`, `…, with equality if $φ$` (after `$a\le b$`: `φ ⇒ a = b`) |
 | `[Then] $x$ satisfies $φ$.`, `$x$ satisfies DISPLAY` of a letter or a list of letters | `[Then] $φ$.` |
+| `Then the following holds: there is …` | `Then there is …`: the words after the colon are the claim |
 | `[Then] the following holds: DISPLAY`, `The following is true: $φ$.`, `The following estimates hold [for any $x\ge1$]: DISPLAY` (`inequalities`, `identities`, `bounds`, `equalities`, `relations`, each also in the singular) | `[For any $x\ge1$,] we have DISPLAY` |
 | `We have DISPLAY for every $x\in A$.` | `For every $x\in A$, we have DISPLAY.` |
 | `$φ$ and, moreover, $ψ$` (`furthermore`, `also`, `additionally`), `… as well` before a comma or the end | `$φ$ and $ψ$`; `as well` says nothing |
