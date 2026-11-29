@@ -262,6 +262,19 @@ A kernel-checked tie for these claims too, by a `denote` that binds types and th
 instances, stays possible and is not needed for anything above: it would replace the
 trust in the translator by a longer proof, and can be built beside it.
 
+### The letters of the article in a statement
+
+A claim keeps the letters of the variables that it binds first (`Claim.vars`: those of the
+result and of the sentence, in the order of the binders), and the translator names these
+variables by them: `∀ (H : Type) [Group H] (a b : H), commutesWith a b → commutesWith b a`
+for `Let $H$ be a group and let $a,b\in H$. If $a$ commutes with $b$, then …`. A Greek
+letter is the Greek letter, a subscript of digits is written low (`x₁`), primes stay. The
+names are those of the article only: a letter that the reading of a sentence made for a noun
+phrase without one (`every element of $H$`) is none, and a variable that a formula binds
+inside the statement has a letter that no claim of the article uses for a variable, so that
+it does not read as one of them. The names say nothing: the statements are the same terms,
+and the comparisons by `rfl` do not see them.
+
 ## What the first version does not do
 
 * **A definition used without an object that names its type** (a function as a value,
@@ -278,8 +291,6 @@ trust in the translator by a longer proof, and can be built beside it.
   (`Set X`), with a property where Mathlib has a type.
 * **Types that depend on numbers** (`Fin n → ℝ`, `ZMod n`, matrices): they keep the
   encoding of their fields.
-* **The names of variables** in the Lean statements are `x`, `y`, `z`, not the article's
-  letters (the types have their letters).
 * **`structures` itself** is as it was: an article that names both fields is read by the
   one whose words fit.
 

@@ -4939,7 +4939,7 @@ that says only that an object of a noun exists which the article does not define
 (`There is a graph $G$.`, `For every graph $G$ there is a tree $T$.`) is not a claim:
 such a kind is assumed to have an element, so the sentence would be verified by the
 assumption. -/
-def emit (c : SentCtx) (body : Tm) (cites : List Codes) : M Nat := do
+def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars : List Codes := []) : M Nat := do
   let st ← get
   if existsOnly (fun k => st.vocab.typeLean[k]?.any fun (n, _) => Vocab.isDeclaredName n) body then
     fail E.finding w!"that such an object exists is not checked: a noun that the article does not define is assumed to have an element"
@@ -4949,14 +4949,14 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) : M Nat := do
     let allCites := (st.proofCites ++ cited.flatten).eraseDups
     let premises := (allCites ++ st.proofSteps).eraseDups
     let refuted := st.envHyps.any (·.contra)
-    let id ← addClaim { sent := c.idx, body := body, role := .step c.ctx.env, cites := cites, premises := premises, refuted := refuted }
+    let id ← addClaim { sent := c.idx, body := body, role := .step c.ctx.env, cites := cites, premises := premises, refuted := refuted, vars := vars }
     modify fun st => { st with proofCites := allCites, proofSteps := st.proofSteps ++ [id], hypUsed := true }
     pure id
   | _ => do
     discard <| cites.mapM citeClaims
     modify fun st => { st with hypUsed := true }
     let refuted := st.envHyps.any (·.contra)
-    addClaim { sent := c.idx, body := body, role := claimRole c, cites := cites, premises := [], refuted := refuted }
+    addClaim { sent := c.idx, body := body, role := claimRole c, cites := cites, premises := [], refuted := refuted, vars := vars }
 
 /-! ## Definition sentences -/
 
@@ -8275,7 +8275,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         -- the remaining clauses are in the scope of the unique element
         let inner ← rest.mapM fun cl' => clauseTm c sx none none cl'.clause
         let body := Tm.ex ty (conjAll ([Tm.app (.glob ni) (.loc 0), cx, sx', uniq] ++ inner))
-        let id ← emit c (wrap allBs body) (cl.cites ++ rest.flatMap (·.cites))
+        let id ← emit c (wrap allBs body) (cl.cites ++ rest.flatMap (·.cites)) (allBs.map (·.name))
         pure [id]
       | .ranges k target => do
         -- the binder of the map's variable (of the clause, or of the sentence) restricts
@@ -8285,7 +8285,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let some b := (cbs ++ allBs).find? (·.name == v) | fail E.referent v
         let outer := (if cbs.isEmpty then allBs else inherited).filter (·.name != v)
         let p ← rangesTm (scopeOf outer) k b target
-        let id ← emit c (wrap outer p) cl.cites
+        let id ← emit c (wrap outer p) cl.cites (outer.map (·.name))
         let ids ← go g rest last
         pure (id :: ids)
       | k => do
@@ -8368,6 +8368,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
             modify fun st => { st with lastIneq := some (outer ++ cbs, f) }
         | _ => pure ()
         let id ← emit c (if gens.isEmpty then wrap (outer ++ cbs) p else wrapMixed order p) cl.cites
+          (if gens.isEmpty then (outer ++ cbs).map (·.name) else [])
         let ids ← go g rest (match rhsOf k with | some r => some r | none => last)
         pure (id :: ids)
   go 16 cls none
@@ -10346,6 +10347,18 @@ def beginDocument (ts : List PTok) : List PTok :=
 def finish (ss : List Sentence) (c : CState) : Doc :=
   let st := c.st
   let claims := closeProofs ss st.claims c.proofs
+  -- (the letters of a claim's variables are those of the article: a letter that the reading
+  -- of a sentence made for a noun phrase without one is none)
+  let letters : List Codes := (ss.flatMap fun s => s.toks.filterMap fun p => match p.tok with
+    | .mvar ch => some [ch]
+    | .cmd nm => some (92 :: nm)
+    | _ => none).eraseDups
+  let base (v : Codes) : Codes := match v with
+    | 92 :: rest => 92 :: rest.takeWhile Lex.isLetter
+    | ch :: _ => [ch]
+    | [] => []
+  let claims := claims.map fun cl =>
+    if cl.vars.isEmpty then cl else { cl with vars := cl.vars.map fun v => if letters.contains (base v) then v else [] }
   ⟨st.globs, st.values, claims, ss.map (fun s => (s.ctx, s.start, s.stop)), c.outcomesRev.reverse,
     st.labels, c.proofs, st.preds ++ st.named ++ st.ops ++ st.classes ++ st.notions ++
       (st.verbs.map fun e => (e.1, e.2.2)) ++ st.prefixed, st.tyVars,

@@ -683,7 +683,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z : K) (s t : V),\n  z • (s + t) = z • s + z • t",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (a : K) (v w : V),\n  a • (v + w) = a • v + a • w",
    "justification": "TypeModules.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -705,7 +705,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (z s : R) (t : M),\n  (z + s) • t = z • t + s • t",
+   "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (r s : R) (m : M),\n  (r + s) • m = r • m + s • m",
    "justification": "TypeModules.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -727,7 +727,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (z : M), 1 • z = z",
+   "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (m : M), 1 • m = m",
    "justification": "TypeModules.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 1,
@@ -749,7 +749,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z s : K) (t : V),\n  (z * s) • t = z • s • t",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (a b : K) (v : V),\n  (a * b) • v = a • b • v",
    "justification": "TypeModules.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 0,
@@ -771,7 +771,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z : V), 0 • z = 0",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (v : V), 0 • v = 0",
    "justification": "TypeModules.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 0,
@@ -792,7 +792,7 @@
    "note": "",
    "module": "TypeModules.Proofs",
    "meaningful": "True",
-   "lean": "∀ (V : Type) [inst : AddCommGroup V] [inst_1 : Module ℝ V] (y : V), 2 • y = y + y",
+   "lean": "∀ (V : Type) [inst : AddCommGroup V] [inst_1 : Module ℝ V] (v : V), 2 • v = v + v",
    "justification": "TypeModules.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 5,
@@ -814,7 +814,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (s : V → W), IsLinearMap K s → s 0 = 0",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (T : V → W), IsLinearMap K T → T 0 = 0",
    "justification": "TypeModules.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 6,
@@ -836,7 +836,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (s : V → W), IsLinearMap K s → ∀ (t : K) (a : V), s (t • a) = t • s a",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (T : V → W), IsLinearMap K T → ∀ (p : K) (q : V), T (p • q) = p • T q",
    "justification": "TypeModules.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 6,
@@ -858,7 +858,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (N : Type)\n  [inst_3 : AddCommGroup N] [inst_4 : Module R N] (s : M → N), IsLinearMap R s → ∀ (t a : M), s (t + a) = s t + s a",
+   "∀ (R : Type) [inst : Ring R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (N : Type)\n  [inst_3 : AddCommGroup N] [inst_4 : Module R N] (f : M → N), IsLinearMap R f → ∀ (p q : M), f (p + q) = f p + f q",
    "justification": "TypeModules.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -881,7 +881,7 @@
    "meaningful":
    "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (s : V → W),\n  IsLinearMap K s → IsLinearMap K s ∧ (Leanify.Types.IsSubspace K (setOf fun t => s t = 0) → ∀ (t : V), IsLinearMap K s)",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (s : V → W),\n  IsLinearMap K s → Leanify.Types.IsSubspace K (setOf fun t => s t = 0)",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (T : V → W),\n  IsLinearMap K T → Leanify.Types.IsSubspace K (setOf fun p => T p = 0)",
    "justification": "TypeModules.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 6,
@@ -904,7 +904,7 @@
    "meaningful":
    "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (s : V → W), IsLinearMap K s → ∀ (t : V), IsLinearMap K s",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (s : V → W),\n  IsLinearMap K s → (Function.Injective s ↔ ∀ (t : V), s t = 0 ↔ t = 0)",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (W : Type)\n  [inst_3 : AddCommGroup W] [inst_4 : Module K W] (T : V → W),\n  IsLinearMap K T → (Function.Injective T ↔ ∀ (p : V), T p = 0 ↔ p = 0)",
    "justification": "TypeModules.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 6,
@@ -927,7 +927,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z : Set V),\n  Leanify.Types.IsSubspace K z → ∀ (s : K), ∀ t ∈ z, ∀ a ∈ z, t + a ∈ z",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (U : Set V),\n  Leanify.Types.IsSubspace K U → ∀ (a : K), ∀ u ∈ U, ∀ w ∈ U, u + w ∈ U",
    "justification": "TypeModules.Proofs.proof11",
    "index": 11,
    "hypothesesOf": 11,
@@ -949,7 +949,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z : Set V),\n  Leanify.Types.IsSubspace K z → ∀ (s : K), ∀ t ∈ z, ∀ a ∈ z, s • t ∈ z",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (U : Set V),\n  Leanify.Types.IsSubspace K U → ∀ (a : K), ∀ u ∈ U, ∀ w ∈ U, a • u ∈ U",
    "justification": "TypeModules.Proofs.proof12",
    "index": 12,
    "hypothesesOf": 11,
@@ -972,7 +972,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z : Set V),\n  Leanify.Types.IsSubspace K z → ∀ (s : Set V), Leanify.Types.IsSubspace K s → Leanify.Types.IsSubspace K (z ∩ s)",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (U : Set V),\n  Leanify.Types.IsSubspace K U → ∀ (t : Set V), Leanify.Types.IsSubspace K t → Leanify.Types.IsSubspace K (U ∩ t)",
    "justification": "TypeModules.Proofs.proof13",
    "index": 13,
    "hypothesesOf": 13,
@@ -994,7 +994,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z : Set V),\n  Leanify.Types.IsSubspace K (Leanify.Types.spanOf K z)",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (S : Set V),\n  Leanify.Types.IsSubspace K (Leanify.Types.spanOf K S)",
    "justification": "TypeModules.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 0,
@@ -1016,7 +1016,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z : Set V),\n  Leanify.Types.IsBasis K z → Leanify.Types.IsLinearIndep K z",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (B : Set V),\n  Leanify.Types.IsBasis K B → Leanify.Types.IsLinearIndep K B",
    "justification": "TypeModules.Proofs.proof15",
    "index": 15,
    "hypothesesOf": 15,
@@ -1038,7 +1038,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z : Set V),\n  Leanify.Types.IsBasis K z → ∀ (s : V), s ∈ Leanify.Types.spanOf K z ↔ True",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (B : Set V),\n  Leanify.Types.IsBasis K B → ∀ (t : V), t ∈ Leanify.Types.spanOf K B ↔ True",
    "justification": "TypeModules.Proofs.proof16",
    "index": 16,
    "hypothesesOf": 15,
@@ -1060,7 +1060,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (z : Set V),\n  Leanify.Types.IsLinearIndep K z → 0 ∉ z",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (S : Set V),\n  Leanify.Types.IsLinearIndep K S → 0 ∉ S",
    "justification": "TypeModules.Proofs.proof17",
    "index": 17,
    "hypothesesOf": 17,
@@ -1083,7 +1083,7 @@
    "module": "TypeModules.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] [Module.Finite K V]\n  (z : Set V), Leanify.Types.IsSubspace K z → Leanify.Types.dimOf K z ≤ Leanify.Types.dimOf K Set.univ",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] [Module.Finite K V]\n  (U : Set V), Leanify.Types.IsSubspace K U → Leanify.Types.dimOf K U ≤ Leanify.Types.dimOf K Set.univ",
    "justification": "TypeModules.Proofs.proof18",
    "index": 18,
    "hypothesesOf": 18,

@@ -125,7 +125,7 @@ def resultStatus (d : Doc) (claims : Array ClaimInfo) (env : Nat) : String := Id
     -- the result's own claims and the steps of its proof
     let steps := (ks ++ ks.flatMap fun k => (d.claims[k]?.map (·.premises)).getD []).eraseDups
     let isStep (k : Nat) : Bool := match (d.claims[k]? : Option Claim) with
-      | some ⟨_, _, Role.step _, _, _, _⟩ => true
+      | some ⟨_, _, Role.step _, _, _, _, _⟩ => true
       | _ => ks.contains k
     return (if steps.any (fun k => isStep k &&
         ((claims.getD k {}).step == "argument" || (claims.getD k {}).hypotheses == "open")) then "argued" else "text")

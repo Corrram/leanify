@@ -363,8 +363,12 @@ syntax (name := leanifySemantics) "#leanify_semantics " ident str (" with " iden
         (mkApp (Lean.mkConst ``Ty.denote) baseE) (toExpr g.ty) (Lean.mkConst name))
   -- the statements that the translator writes: `wellDefinedI` of the definitions and
   -- `meaningfulK`, `claimK` of the claims about types that the article binds
-  let stated (what : String) (t : Tm) : CommandElabM Expr :=
-    try liftTermElabM <| Translate.statement C (Translate.closed C t) catch e =>
+  let stated (what : String) (t : Tm) (vars : List Codes := []) : CommandElabM Expr :=
+    -- (a claim with the letters of the article for the variables it binds first)
+    let shift := (t.freeTvarsVia (C.globs.toList.map (·.2))).length
+    let avoid : List Name := if vars.isEmpty then [] else (d.claims.flatMap fun cl => cl.vars.filterMap Translate.letterName).eraseDups
+    let Cn : Translate.Ctx := { C with names := Translate.claimNames C shift vars, avoid := avoid }
+    try liftTermElabM <| Translate.statement Cn (Translate.closed C t) catch e =>
       throwError "{what} is about a type that the article binds, and its Lean statement could not be \
         written: {e.toMessageData}\nits term: {Translate.showTm t}"
   let mut typedDefProps : Array Expr := #[]
@@ -381,7 +385,7 @@ syntax (name := leanifySemantics) "#leanify_semantics " ident str (" with " iden
       let dn := ns ++ Name.mkSimple s!"meaningful{k}"
       let cn := ns ++ Name.mkSimple s!"claim{k}"
       addDef dn propE (← stated s!"what claim {k} needs to be meaningful" c.body.defined)
-      addDef cn propE (← stated s!"claim {k}" c.body)
+      addDef cn propE (← stated s!"claim {k}" c.body c.vars)
       typedClaimProps := typedClaimProps.push (mkAnd (Lean.mkConst dn) (Lean.mkConst cn))
     else typedClaimProps := typedClaimProps.push (Lean.mkConst ``False)
   if anyTyped then

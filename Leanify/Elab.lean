@@ -83,6 +83,10 @@ structure Claim where
   or the assumption that a contradiction ends): its hypotheses are not meant to hold
   together. For every other claim they should, and the report says whether they do. -/
   refuted : Bool := false
+  /-- The letters of the variables that the body binds first, outermost first (those of the
+  result and of the sentence; an empty one: a variable without a letter of the article). For
+  the Lean statement, which names its variables by them; they say nothing about the claim. -/
+  vars : List Codes := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 structure Err where
@@ -618,7 +622,10 @@ def addClaim (c : Claim) : M Nat := do
         | none => (((st.tyVars[n]?).map (·.2)).getD []).foldr (fun c a => Tm.mkAnd (.inst c) a) .tt
       Tm.all (.kind n) (Tm.mkImp asked (Tm.shift 1 0 acc))) body
   let typed := c.body.typedVia (Tm.defTyped st.values)
-  let c := if typed then { c with body := (closeTypes c.body).dropUniv 4096 } else c
+  -- (the types bound around the claim come before its own variables)
+  let closedBody := (closeTypes c.body).dropUniv 4096
+  let closedVars : List Codes := if c.vars.isEmpty then [] else (c.body.freeTvarsVia tvs).map (fun _ => []) ++ c.vars
+  let c := if typed then { c with body := closedBody, vars := closedVars } else c
   set { st with claims := st.claims ++ [c] }
   pure st.claims.length
 

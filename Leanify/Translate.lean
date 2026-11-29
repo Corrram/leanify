@@ -90,6 +90,12 @@ structure Ctx where
   globs : Array (Expr × List Nat) := #[]
   /-- The Lean types bound for the types of the article, by their numbers. -/
   bound : List (Nat × Expr) := []
+  /-- The letters of the article for the variables that a claim binds first, by the number
+  of variables bound around each (`Claim.vars`). -/
+  names : List (Nat × Name) := []
+  /-- The letters that the claims of the article have for their variables: no name of a
+  variable without a letter (one that a formula binds), which would read as that letter. -/
+  avoid : List Name := []
 
 /-- The names of bound variables, by depth. -/
 def varNames : Array String := #["x", "y", "z", "s", "t", "a", "b", "p", "q", "w", "k", "m"]
@@ -97,6 +103,62 @@ def varNames : Array String := #["x", "y", "z", "s", "t", "a", "b", "p", "q", "w
 def varName (depth : Nat) : Name :=
   if h : depth < varNames.size then Name.mkSimple varNames[depth]
   else Name.mkSimple s!"v{depth - varNames.size + 1}"
+
+/-- The name of the variable bound inside `depth` others: its letter in the article, where
+the claim has it; else one of `varNames` that is no letter of a variable of a claim. -/
+def Ctx.varName (C : Ctx) (depth : Nat) : Name :=
+  match C.names.lookup depth with
+  | some n => n
+  | none =>
+    if C.names.isEmpty && C.avoid.isEmpty then Translate.varName depth else
+    let pool := varNames.toList.filter fun v =>
+      !C.names.any (·.2 == Name.mkSimple v) && !C.avoid.contains (Name.mkSimple v)
+    match pool[depth]? with
+    | some v => Name.mkSimple v
+    | none => Name.mkSimple s!"v{depth + 1}"
+
+/-- A letter of the article as the name of a Lean variable: a Latin letter, a Greek one
+(not `λ`, `Π`, `Σ`, which Lean reads otherwise), with primes or a subscript of digits or of
+one letter. None for another symbol. -/
+def letterName (c : Codes) : Option Name :=
+  let greek : List (String × String) := [("alpha", "α"), ("beta", "β"), ("gamma", "γ"), ("delta", "δ"),
+    ("epsilon", "ε"), ("varepsilon", "ε"), ("zeta", "ζ"), ("eta", "η"), ("theta", "θ"), ("vartheta", "ϑ"),
+    ("iota", "ι"), ("kappa", "κ"), ("mu", "μ"), ("nu", "ν"), ("xi", "ξ"), ("pi", "π"), ("rho", "ρ"),
+    ("varrho", "ρ"), ("sigma", "σ"), ("tau", "τ"), ("upsilon", "υ"), ("phi", "φ"), ("varphi", "φ"),
+    ("chi", "χ"), ("psi", "ψ"), ("omega", "ω"), ("Gamma", "Γ"), ("Delta", "Δ"), ("Theta", "Θ"),
+    ("Lambda", "Λ"), ("Xi", "Ξ"), ("Phi", "Φ"), ("Psi", "Ψ"), ("Omega", "Ω")]
+  -- the letter, its primes, its subscript
+  let (base, rest) : String × List Char := match c.map Char.ofNat with
+    | '\\' :: body =>
+      let nm := body.takeWhile Char.isAlpha
+      ((greek.lookup (String.ofList nm)).getD "", body.drop nm.length)
+    | ch :: more => if ch.isAlpha then (String.ofList [ch], more) else ("", [])
+    | [] => ("", [])
+  if base.isEmpty then none else
+  let primes := rest.takeWhile (· == '\'')
+  let pre := base ++ String.ofList primes
+  match rest.drop primes.length with
+  | [] => some (Name.mkSimple pre)
+  | '_' :: sub =>
+    let sub := match sub with
+      | '{' :: more => if more.getLast? == some '}' then more.dropLast else sub
+      | _ => sub
+    if !sub.isEmpty && sub.all Char.isDigit then
+      some (Name.mkSimple (pre ++ String.ofList (sub.map fun ch => Char.ofNat (0x2080 + (ch.toNat - 48)))))
+    else match sub with
+      | [ch] => if ch.isAlpha then some (Name.mkSimple (pre ++ "_" ++ String.ofList [ch])) else none
+      | _ => none
+  | _ => none
+
+/-- The names of the variables that a claim binds first, from their letters (`shift`: the
+number of types that are bound around the claim here). A letter that is no name, or that
+another variable or a type of the article has, is left out. -/
+def claimNames (C : Ctx) (shift : Nat) (vars : List Codes) : List (Nat × Name) :=
+  let tyNames : List Name := C.tyVars.filterMap fun (k, _) => letterName k
+  (vars.zipIdx.foldl (fun (acc : List (Nat × Name)) (v, i) =>
+    match letterName v with
+    | some n => if acc.any (·.2 == n) || tyNames.contains n then acc else acc ++ [(i + shift, n)]
+    | none => acc) [])
 
 /-- The name of the type `n` of the article: its letter, where that is a Lean identifier. -/
 def typeName (C : Ctx) (n : Nat) : Name :=
@@ -331,7 +393,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkLambdaFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .lam ty d b => do
-    let f ← withVar (varName ls.length) (← tyExpr C ty) fun v => do
+    let f ← withVar (C.varName ls.length) (← tyExpr C ty) fun v => do
       let body ← term C (v :: ls) b
       let f ← mkLambdaFVars #[v] body
       -- (a set given by a condition: `{x | …}`)
@@ -404,19 +466,20 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   -- an instance for the hypotheses after it and the conclusion
   | .imp p q => do
     if (parts p).any (fun x => match x with | .inst _ => true | _ => false) then hyps C ls (parts p) q
-    else mkArrow (← term C ls p) (← term C ls q)
+    -- (a hypothesis binds no variable of the claim's own: its variables have no letters)
+    else mkArrow (← term { C with names := [] } ls p) (← term C ls q)
   | .all (.kind n) b => do
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
-    withVar (varName ls.length) (← tyExpr C ty) fun v => do
+    withVar (C.varName ls.length) (← tyExpr C ty) fun v => do
       mkForallFVars #[v] (← term C (v :: ls) b)
   | .ex (.kind n) b => do
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       let body ← mkLambdaFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
       mkAppM ``Exists #[body]
   | .ex ty b => do
-    withVar (varName ls.length) (← tyExpr C ty) fun v => do
+    withVar (C.varName ls.length) (← tyExpr C ty) fun v => do
       let body ← mkLambdaFVars #[v] (← term C (v :: ls) b)
       mkAppM ``Exists #[body]
   | .guard _ e => term C ls e
@@ -425,7 +488,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     let u ← getLevel T
     let ne ← try synthInstance (mkApp (Lean.mkConst ``Nonempty [u]) T) catch _ =>
       throwError "a description (`the …`) of an element of {T}, which may be empty"
-    withVar (varName ls.length) T fun v => do
+    withVar (C.varName ls.length) T fun v => do
       let p ← mkLambdaFVars #[v] (← term C (v :: ls) b)
       pure (mkApp3 (Lean.mkConst ``Classical.epsilon [u]) T ne p)
   | .numAt n ty => do
@@ -443,7 +506,7 @@ where
       let T ← tyExpr C c
       withLocalDecl (← mkFreshUserName `inst) .instImplicit T fun i => do
         mkForallFVars #[i] (← hyps C ls ps q)
-    | p :: ps, q => do mkArrow (← term C ls p) (← hyps C ls ps q)
+    | p :: ps, q => do mkArrow (← term { C with names := [] } ls p) (← hyps C ls ps q)
   /-- `p₁ ∧ … ∧ pₙ`, a class among the `pᵢ` as `∃` a structure. -/
   conj (C : Ctx) (ls : List Expr) : List Tm → TermElabM Expr
     | [] => pure (Lean.mkConst ``True)
@@ -500,7 +563,7 @@ where
       match ty with
       | .kind _ => term C ls (.lam ty .tt b)
       | _ =>
-        withVar (varName ls.length) (← tyExpr C ty) fun x => do
+        withVar (C.varName ls.length) (← tyExpr C ty) fun x => do
           mkLambdaFVars #[x] (← fn C (x :: ls) b)
     | t => term C ls t
   classes (C : Ctx) (more : List Nat) : List Ty → TermElabM Expr
@@ -557,8 +620,11 @@ open Command in
     logInfo m!"{defName d i} : {ty} :=\n  {val}"
   for k in [0:d.claims.length] do
     let c := d.claims[k]!
+    -- (the claim with the letters of the article for the variables it binds first)
+    let shift := (c.body.freeTvarsVia (C.globs.toList.map (·.2))).length
+    let Cn : Ctx := { C with names := claimNames C shift c.vars, avoid := (d.claims.flatMap fun cl => cl.vars.filterMap letterName).eraseDups }
     let (pd, pc) ← try liftTermElabM do
-        pure (← statement C (closed C c.body.defined), ← statement C (closed C c.body))
+        pure (← statement C (closed C c.body.defined), ← statement Cn (closed C c.body))
       catch e => throwError "claim {k} is not stated: {e.toMessageData}\nits term: {showTm c.body}"
     add (st ++ Name.mkSimple s!"meaningful{k}") prop pd
     add (st ++ Name.mkSimple s!"claim{k}") prop pc
