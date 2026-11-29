@@ -213,6 +213,16 @@ def hasParAt (j : Nat) : Ty → Bool
   | .tapp f a => hasParAt j f || hasParAt j a
   | _ => false
 
+/-- The types that the parameters of `pat` are where `pat` is the type `t` (`par 0 ⟶ prop`
+at `X ⟶ prop`: the parameter `0` is `X`), added to `acc`; `none` if it is not that type. -/
+def parsAt : Ty → Ty → List (Nat × Ty) → Option (List (Nat × Ty))
+  | .par j, t, acc => match acc.lookup j with
+    | some u => if u == t then some acc else none
+    | none => some (acc ++ [(j, t)])
+  | .fn a b, .fn a' b', acc => (parsAt a a' acc).bind (parsAt b b')
+  | .tapp f a, .tapp f' a', acc => (parsAt f f' acc).bind (parsAt a a')
+  | p, t, acc => if p == t then some acc else none
+
 /-- The types that the article binds among the parts of the type. -/
 def tvars : Ty → List Nat
   | .tvar n | .kind n => [n]

@@ -2010,6 +2010,44 @@ def ofFormBody (sc : Scope) (obj : Codes) (e : MT) : M Tm := do
   if pty != .prop then fail E.type
   pure p
 
+/-- The words `cs` begin an entry of the vocabulary that is written for types with a class
+(`open`, of a subset of a topological space; `continuous`, of a map between two) and is not
+read here because a type of the article was bound without that class: the finding that
+says so. `subj` is the type of the object that the words are said of, where it is known;
+else `tys` are the types that the phrase names. Nothing happens if there is no such entry. -/
+def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit := do
+  let st ← get
+  let V := st.vocab
+  let cs := (kw [w!"a"] cs <|> kw [w!"an"] cs <|> kw [w!"the"] cs).getD cs
+  let starts (p : Phrase) : Bool :=
+    if Notation.hasSlots p then (Notation.matchPrefix p cs []).isSome else (matchPhrase p cs).isSome
+  let entries : List (Ty × Tm × Phrase) :=
+    V.generic.mods.map (fun m => (m.ty, m.pred, m.phrase)) ++
+    V.generic.nouns.flatMap (fun n => [(n.ty, n.pred, n.sing), (n.ty, n.pred, n.plural)])
+  let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+  for (ty, pred, phrase) in entries do
+    if starts phrase then
+      -- (a word about maps between two types, where no signature says between which)
+      if subj.isNone && ty.hasParAt 1 then
+        fail E.finding w!"a map between sets or structures of the article is bound with its signature: write $f\\colon X\\to Y$, or `a map $f$ from $X$ to $Y$`"
+      -- (the types at which the entry would be read)
+      let insts : List (List Ty) := match subj with
+        | some t => match Ty.parsAt ty t [] with
+          | some acc => [[(acc.lookup 0).getD (.par 0), (acc.lookup 1).getD (.par 1)]]
+          | none => []
+        | none => tys.map fun k => [Ty.tvar k]
+      for ts in insts do
+        let p := pred.instPars ts
+        if !(p.anyTy Ty.hasPar) then
+          let have_ := ts.flatMap (V.classesAt classes)
+          if let some c := ((V.needsOf p).filter fun c => !V.givesClass have_ c).head? then
+            if let some (k, args) := c.conApp then
+              let cname := ((V.tycons[k]?).map (·.name)).getD w!"structure"
+              let tname ← Elab.tyName (args.getLast?.getD (.par 0))
+              let ws := phrase.filterMap fun i => match i with | .w w => some w | _ => none
+              fail E.finding (quoted ws ++ w!" needs the structure `" ++ cname ++ w!"` on " ++ tname ++ w!", and " ++ tname ++
+                w!" was bound without it: bind it with that structure, or say in which structure that the article names it is meant")
+
 /-- The classes that a predicate of a type asks of it (`fun G : kind 0 => inst (Group (par 0))`),
 or `none` if it says anything else. -/
 def kindClasses (p : Tm) : Option (List Ty) :=
@@ -2108,6 +2146,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   -- a map with its signature between types that the article binds (`a homomorphism
   -- $\varphi\colon G\to H$`): the words of the vocabulary about maps are read between its two
   -- types from here on
+  let mut sigTy : Option Ty := none
   for c in np do
     if let .m ts := c then
       if let some (.sig _ d c') := Math.parseSig ts then
@@ -2119,7 +2158,16 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
             | [(dt, _)] => pure (some (Ty.fn dt ct))
             | _ => pure none) fun _ => pure none
         set st0
-        if let some t := t then Elab.ensureMaps t
+        if let some t := t then
+          Elab.ensureMaps t
+          sigTy := some t
+  -- (the types that the phrase names, for the finding about a word that a type has no class for)
+  let tyVars0 := (← get).tyVars
+  let namedTys : List Nat := (np.filterMap fun c => match c with
+    | .m [.id v] => match lookupLocal outer v with
+      | some (_, .kind k) => some k
+      | _ => (tyVars0.zipIdx.reverse.find? fun (e : (Codes × List Ty) × Nat) => e.1.1 == v).map (·.2)
+    | _ => none)
   -- `fixed` before a noun phrase marks a parameter: the binder is the same without it
   -- (`for every fixed real $c>0$`)
   -- (not the word of a noun, `fixed point`)
@@ -2676,7 +2724,10 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
                 if !((pmAll.take k').all fun (_, ms) => ms.any (·.ty == h'.1)) then fail E.type
                 pure (k', h', nms')) fun _ => do set st2; pure (k, h, nms)
           else pure (k, h, nms)) fun _ => tryK f (k + 1)
-  let (k, (ty, preds, var, r1), nms) ← tryK (pmAll.length + 1) 0
+  let (k, (ty, preds, var, r1), nms) ← tryCatch (tryK (pmAll.length + 1) 0) fun e => do
+    -- (words of the vocabulary for types with a class that a type here was bound without)
+    if e.code == E.noun then lacksClass np sigTy namedTys
+    throw e
   -- (the subject's type chooses the head only, not the nouns of the phrases after it)
   modify fun st => { st with subjTyPreset := none }
   let pmGroups := pmAll.take k
@@ -6209,7 +6260,9 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
             else adjs f r (Notation.betaApply m.pred [d, x.1] :: acc)
           else
           adjs f r ((if Notation.hasSlots m.phrase then Notation.betaApply m.pred (ts ++ [x.1]) else Tm.app m.pred x.1) :: acc)
-        | none => fail E.noun ((wordsOf cs).intersperse [32]).flatten
+        | none => do
+          lacksClass cs (some x.2) []
+          fail E.noun ((wordsOf cs).intersperse [32]).flatten
     let ps ← adjs (cs.length + 1) cs []
     pure (conjAll ps)
 
@@ -7189,7 +7242,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       tryCatch (adjectiveTm sc t ty defDom a on defCod) fun e =>
         if on.isSome then throw e else
         tryCatch (vocabPredicate sc (t, ty) (nameChunks a)) fun e' =>
-          if e'.code == E.ambiguous then throw e' else throw e
+          if e'.code == E.ambiguous || e'.code == E.finding then throw e' else throw e
     pure (conjAll ps)
   | .extremumOf isMax value f s at_ rels => do
     let fm ← match f with

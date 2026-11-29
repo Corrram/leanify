@@ -171,6 +171,13 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `$f(A)$`, `$f^{-1}(B)$`, `$f(X)$`, `the image of $A$ under $f$`, `the preimage of $B$ under $f$` (`inverse image`), `the image of $f$`, `the range of $f$`, `the kernel of $\varphi$` | of a subset `A` of the domain and a subset `B` of the codomain: Mathlib's `f '' A` and `f ⁻¹' B`; `f(X)` of the whole domain; the set of all values (`Set.range f`); the kernel of a homomorphism of groups is the set of the elements that it sends to `1` |
 | `$K=\{1\}$`, `the kernel of $\varphi$ is $\{1\}$`, `Let $A=\{g,h\}$.`, `$g\in\{g,h\}$`, `$\{1,g\}$` | a set given by its elements, of elements of the type; a numeral among them is the element of the type (`1` of a group) |
 
+A word that needs a structure is read where the type was bound with it. Elsewhere the
+finding names the word, the structure and the type: after `Let $X$ be a set`, `$U$ is
+open` and `a continuous map $f\colon X\to Y$` say that `open` (`continuous`) needs the
+structure `topological space` on `X`, which `X` was bound without. Bind the type with the
+structure (`Let $X$ be a topological space`), or name the structure and say in which one
+the word is meant (`open in $\tau$`). `tests/Types/findings.tex` has these findings.
+
 Not read yet with this field: subgroups and other substructures as objects, the statement
 that two structures are isomorphic, sequences of elements of a type, and a notion defined
 for one letter and used for another. The field `structures` reads some of these, in its own

@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% What is not read with the field `types`, and what the finding says: a word that needs a
+% structure which the type was bound without, a map without its signature, an adjective of
+% types that the noun does not carry.
+
+\begin{lemma}\label{no-topology}
+Let $X$ be a set and let $\tau$ be a topology on $X$. Let $U$ be a subset of $X$. Suppose that $U$ is open. Then $U$ is $\tau$-open.
+\end{lemma}
+
+\begin{lemma}\label{no-topology-noun}
+Let $X$ be a set and let $U$ be an open subset of $X$. Then $U$ is $U$.
+\end{lemma}
+
+\begin{lemma}\label{no-product}
+Let $X$ be a set and let $x,y\in X$. Then $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{not-continuous}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a continuous map. Then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{no-signature}
+Let $X$ and $Y$ be sets and let $f$ be a map. Then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{compact-set}
+Let $X$ be a compact set. Then $X$ is $X$.
+\end{lemma}
+
+\begin{lemma}\label{numeral}
+Let $X$ be a set and let $x\in X$. Then $x=1$.
+\end{lemma}
+
+\end{document}

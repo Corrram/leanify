@@ -1,0 +1,12 @@
+tests/Types/findings.tex:12:83: warning: "open" needs the structure `topological space` on $X$, and $X$ was bound without it: bind it with that structure, or say in which structure that the article names it is meant: sentence not checked
+tests/Types/findings.tex:16:1: warning: a map between sets or structures of the article is bound with its signature: write $f\colon X\to Y$, or `a map $f$ from $X$ to $Y$`: sentence not checked; U is then undefined at line 16
+tests/Types/findings.tex:20:38: warning: $\cdot$ has no meaning on $X$ in the vocabulary: sentence not checked
+tests/Types/findings.tex:24:1: warning: "continuous" needs the structure `topological space` on $X$, and $X$ was bound without it: bind it with that structure, or say in which structure that the article names it is meant: sentence not checked
+tests/Types/findings.tex:24:71: warning: f is not defined: sentence not checked
+tests/Types/findings.tex:28:1: warning: a map between sets or structures of the article is bound with its signature: write $f\colon X\to Y$, or `a map $f$ from $X$ to $Y$`: sentence not checked; f is then undefined at line 28
+tests/Types/findings.tex:32:1: warning: `compact` is said of a type with the structure `topological space`, which this noun phrase does not give $X$: sentence not checked; X is then undefined at line 32
+tests/Types/findings.tex:36:36: warning: this number is not an element of $X$: a numeral is an element of a type whose class has it ($1$ in a group; $0$, $1$, $2$, … in a ring): sentence not checked
+tests/Types/findings.tex: 0 definitions, 1 claims
+  results: 5 compiled, 11 failed, 0 prose (of 16)
+  all: 5 compiled, 11 failed, 0 prose (of 16)
+tests/Types/findings.tex: 1 of the 1 claims follows a sentence of its result or proof that is not read: its reading may lack a hypothesis, or keep one that has ended (--claims names it)
