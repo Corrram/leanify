@@ -280,7 +280,8 @@ def modelOfVocab (ns : Name) (V : Vocab) (d : Doc) : CommandElabM Expr := do
     let l := V.constLean.getD i []
     -- (a constant written for every type has no value of one type: its place is kept, and
     -- the translator states the terms that use it)
-    let c ← if generic V.consts[i]! then
+    -- (also a relation of types, whose type is a statement: its types are in its classes)
+    let c ← if generic V.consts[i]! || ((V.constNeeds.lookup i).getD []).any generic then
         pure (mkApp3 (Lean.mkConst ``Ty.default) baseE defaultE (toExpr (V.consts[i]!)))
       else if Vocab.isDeclaredName l then opaqueConst (clean l) V.consts[i]!
       else lean s!"its constant {i} ({Codes.toString (V.constNames.getD i [])})" l

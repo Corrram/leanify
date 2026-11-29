@@ -4379,7 +4379,20 @@ def usedBinders (bs : List BindInfo) (used0 : List Codes) : List BindInfo :=
     let ks := (bs.filter fun b => u.contains b.name).flatMap fun b =>
       b.ty.tvars ++ (match b.pred with | some p => if p.anyTy (fun _ => true) then tvarsIn p else [] | none => [])
     u ++ ((bs.filter fun b => !u.contains b.name && (match b.ty with | .kind k => ks.contains k | _ => false)).map (·.name))
+  -- (a binder with a condition, of objects built from types that are all used, is a
+  -- hypothesis about these types: `let $\varphi\colon G\to H$ be an isomorphism` for a claim
+  -- about `G` and `H`, `let $g\in G$ with $g\ne1$` for a claim about `G`)
+  let aboutTypes (u : List Codes) : List Codes :=
+    let kinds : List Nat := bs.filterMap fun b => match b.ty with
+      | .kind k => if u.contains b.name then some k else none
+      | _ => none
+    let conditioned (b : BindInfo) : Bool := match b.pred with
+      | some (.lam _ .tt .tt) | none => false
+      | some _ => true
+    u ++ ((bs.filter fun b => !u.contains b.name && (match b.ty with | .kind _ => false | _ => true) &&
+      conditioned b && !b.ty.tvars.isEmpty && b.ty.tvars.all kinds.contains).map (·.name))
   let used := typesOf (step (step (step used0)))
+  let used := typesOf (step (step (aboutTypes used)))
   let dependent (b : BindInfo) : Bool := b.pred.any fun p => shift 1 0 p != p
   let lastDep := ((bs.zipIdx.filter fun (b, _) => used.contains b.name && dependent b).map (·.2)).getLast?
   (bs.zipIdx.filter fun (b, i) => used.contains b.name || lastDep.any (i ≤ ·)).map (·.1)
@@ -6403,6 +6416,48 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
             (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
   pure (some (Elab.conjAll (at_.map Tm.inst)))
 
+/-- A relation of two types that the article binds, said of one about the other in words
+(`$G$ is isomorphic to $H$`, `$X$ is homeomorphic to $Y$`): the statement about the two
+types, with the structures they were bound with. The words have a meaning for each kind of
+structure (of groups, of rings, of modules over the same scalars): the one whose classes
+both types have, if it is one. `none`: the words are no such relation, or the subject is no
+type. -/
+def kindRelation (sc : Scope) (x : Tm × Ty) (np : List Chunk) : M (Option Tm) := do
+  let (.lam (.tvar a) .tt .tt, .fn (.tvar _) .prop) := x | return none
+  let words := np.takeWhile fun c => match c with | .w _ | .p 45 => true | _ => false
+  let [.m ts] := np.drop words.length | return none
+  let phrase : Phrase := (words.map fun c => match c with | .w w => PItem.w w | _ => PItem.w w!"-") ++ [PItem.v]
+  let V := (← get).vocab
+  let cands := V.generic.kindMods.filter (·.phrase == phrase)
+  if cands.isEmpty then return none
+  let said : Codes := ((words.filterMap fun c => match c with | .w w => some w | _ => none).intersperse [32]).flatten
+  -- the other type: a letter that a sentence binds as a type
+  let some mt := Math.parseFormula ts | return none
+  let y ← term F sc none mt
+  let (.lam (.tvar b) .tt .tt, .fn (.tvar _) .prop) := y
+    | fail E.finding ([34] ++ said ++ w!"\" is said of two types that sentences bind (two groups, two topological spaces), and the object after it is none")
+  -- (of modules: over the ring of the scalars of the first)
+  let scalars : List Ty := (← Elab.classesOf a).filterMap fun c => match c.conApp with
+    | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
+    | _ => none
+  let ofScalars ← match scalars.head? with
+    | some (.tvar k) => Elab.classesOf k
+    | _ => pure []
+  let have_ := (← Elab.classesOf a) ++ (← Elab.classesOf b) ++ ofScalars
+  let fits : List Tm := cands.filterMap fun m => match m.pred with
+    | .lam (.kind _) .tt (.lam (.kind _) .tt body) =>
+      let t := body.instPars ([Ty.tvar a, .tvar b] ++ scalars.take 1)
+      if t.anyTy Ty.hasPar then none
+      else if (V.needsOf t).all (V.givesClass have_) then some t else none
+    | _ => none
+  match fits with
+  | [t] => pure (some t)
+  | [] => fail E.finding ([34] ++ said ++ w!"\" is said of two types with the same kind of structure (" ++
+      ((cands.map fun m => Codes.ofString ((((m.doc.splitOn ":").headD "").splitOn " (").headD "")).intersperse w!"; ").flatten ++ w!"), and " ++ (← Elab.tyName (.tvar a)) ++ w!" and " ++
+      (← Elab.tyName (.tvar b)) ++ w!" were not both bound with one of them")
+  | _ => fail E.finding ([34] ++ said ++ w!"\" has several meanings for " ++ (← Elab.tyName (.tvar a)) ++ w!" and " ++
+      (← Elab.tyName (.tvar b)) ++ w!", which have several kinds of structure: say which is meant with a map (there is an isomorphism of groups $\\varphi\\colon G\\to H$)")
+
 /-- Does a phrase of the vocabulary, or a noun of the article, start with the first
 word of `np` (after `a`, `an`, `the`)? Otherwise the words are prose. -/
 def knownStart (st : St) (np : List Chunk) : Bool :=
@@ -7653,6 +7708,10 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         if let some ws := words? then
           set st0
           res ← kindProperty x ws
+      -- (`$G$ is isomorphic to $H$`: a relation of two types)
+      if res.isNone then
+        set st0
+        res ← kindRelation sc x np
       match res with
       | some p => pure p
       | none =>

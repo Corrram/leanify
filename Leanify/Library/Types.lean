@@ -38,6 +38,9 @@ table of classes below says, without Mathlib, which notation a type has.
   `isomorphism`; `g\circ f`, `f(A)`, `f^{-1}(B)`, `the image of $A$ under $f$`, `the range
   of $f$`, `the kernel of $\varphi$`. The entries about maps have two type parameters, and
   are read between two types when the article reads a map between them;
+* **two types in a relation**: `$G$ is isomorphic to $H$` (of two groups, of two rings, of
+  two modules or vector spaces over the same scalars), `homeomorphic to`, `isometric to`: a
+  statement about the two types, Mathlib's `Nonempty (G ≃* H)`;
 * **structures that the article names**: `Let $\tau_1$ and $\tau_2$ be topologies on $X$`
   binds two variables of the type `TopologicalSpace X`. What is said then names the one it
   means: `$U$ is $\tau_1$-open`, `$U$ is open in $\tau_1$`, `$\tau_1$ is finer than $\tau_2$`,
@@ -190,7 +193,14 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP, w!"\\operatorname{span}", w!"Leanify.Types.spanOf", [cls 10 Q, cls 24, clsOver 35 Q]),                -- 60
   (SP ⟶ .prop, w!"\\operatorname{LinearIndependent}", w!"Leanify.Types.IsLinearIndep", [cls 10 Q, cls 24, clsOver 35 Q]), -- 61
   (SP ⟶ .prop, w!"\\operatorname{Basis}", w!"Leanify.Types.IsBasis", [cls 10 Q, cls 24, clsOver 35 Q]),           -- 62
-  (SP ⟶ .real, w!"\\dim", w!"Leanify.Types.dimOf", [cls 10 Q, cls 24, clsOver 35 Q])]                             -- 63
+  (SP ⟶ .real, w!"\\dim", w!"Leanify.Types.dimOf", [cls 10 Q, cls 24, clsOver 35 Q]),                            -- 63
+  -- (of two types, `par 0` and `par 1`: a statement about the types themselves)
+  (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.GroupIso", [cls 4, cls 4 Q]),                           -- 64
+  (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.RingIso", [cls 10, cls 10 Q]),                          -- 65
+  (.prop, w!"\\operatorname{Homeomorphic}", w!"Leanify.Types.Homeomorphic", [cls 13, cls 13 Q]),                   -- 66
+  (.prop, w!"\\operatorname{Isometric}", w!"Leanify.Types.Isometric", [cls 15, cls 15 Q]),                         -- 67
+  (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.LinearIso",
+    [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q])]                               -- 68
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -227,6 +237,13 @@ def kindOver (sing plural : Phrase) (cs : List Ty) (doc : String) : Noun :=
 /-- An adjective of such a noun: the type has the class `c` too. -/
 def kindAdj (p : Phrase) (c : Nat) (doc : String) : Modifier :=
   { phrase := p, prenominal := true, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (cls c)) }
+
+/-- A relation of two types, said of one about the other (`isomorphic to $v$`): the constant
+`c`, a statement about the types `par 0` and `par 1` (and, of modules, the ring `par 2` of
+their scalars), which has the classes it needs in its table. -/
+def kindRel (p : Phrase) (c : Nat) (doc : String) (scalars : Bool := false) : Modifier :=
+  { phrase := p, prenominal := false, ty := .kind 0, doc,
+    pred := .lam (.kind 1) .tt (.lam (.kind 0) .tt (.constAt c ([P, Q] ++ (if scalars then [.par 2] else [])))) }
 
 /-- A property of a set of elements. -/
 def setP (body : B → B) : Tm := close <| lamT SP (fun _ => tt) body
@@ -320,7 +337,13 @@ def vocab : Vocab where
         pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)),
         doc := "of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`)" },
       { phrase := phrase!"finite dimensional", prenominal := true, ty := .kind 0,
-        pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)), doc := "(Mathlib `Module.Finite K V`)" }]
+        pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)), doc := "(Mathlib `Module.Finite K V`)" },
+      -- (of two types: `$G$ is isomorphic to $H$`, `$G$ and $H$ are isomorphic`)
+      kindRel phrase!"isomorphic to $v$" 64 "of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`)",
+      kindRel phrase!"isomorphic to $v$" 65 "of two rings (Mathlib `Nonempty (R ≃+* S)`)",
+      kindRel phrase!"isomorphic to $v$" 68 "of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`)" true,
+      kindRel phrase!"homeomorphic to $v$" 66 "of two topological spaces (Mathlib `Nonempty (X ≃ₜ Y)`)",
+      kindRel phrase!"isometric to $v$" 67 "of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`)"]
     nouns := [
       { sing := phrase!"element", plural := phrase!"elements", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt),
         arg := some ([w!"of"], SP, elemOf), doc := "an element of a type that a sentence binds, or of a set of them: `g ∈ G`" },

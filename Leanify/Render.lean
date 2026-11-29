@@ -130,6 +130,10 @@ def typeName (v : String) : String := if v.length == 1 then v.toUpper else v
 reading). -/
 def Tm.eraseAt (t : Tm) : Tm :=
   let rec go : Tm → Tm
+    -- (a constant at types, said of an object: the object shows the type; a relation of types
+    -- keeps them, `\operatorname{Isomorphic}(G,H)`)
+    | .app (.constAt i _) x => .app (.const i) (go x)
+    | .constAt i (t1 :: t2 :: more) => .constAt i (t1 :: t2 :: more)
     | .constAt i _ => .const i
     -- (a definition at other types, said of an object: the object shows the type; a notion
     -- of types keeps its type, `\operatorname{reduced}(R)`)
@@ -452,7 +456,7 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
     "\\forall " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
   | .ex t b => let v := varNames.getD ls.length "v"
     "\\exists " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
-  | .constAt i _ => cs.getD i s!"c_{i}"
+  | .constAt i tys => cs.getD i s!"c_{i}" ++ (if tys.isEmpty then "" else "(" ++ ",".intercalate (tys.map Ty.tex) ++ ")")
   | .numAt n _ => toString n
   -- a structure of a class on a type: `\operatorname{Group}(G)`
   | .inst c => c.tex

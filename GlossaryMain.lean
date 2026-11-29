@@ -218,7 +218,8 @@ def modelsFile : List String :=
       let t := V.consts[i]!
       if !(named l && ok t) then none
       -- (a constant written for every type: for all types, with the classes it needs)
-      else if parCount t > 0 then
+      -- (also a relation of types, whose type is a statement: its types are in its classes)
+      else if (((V.constNeeds.lookup i).getD []).map parCount).foldl max (parCount t) > 0 then
         -- (the type parameters of its type and of the classes it needs: the scalars of a
         -- linear map are in its classes alone)
         let np := (((V.constNeeds.lookup i).getD []).map parCount).foldl max (parCount t)

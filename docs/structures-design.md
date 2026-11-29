@@ -177,6 +177,23 @@ A definition of the article about `V` over `K` is used at `W` over `F`: the type
 definition that no argument names are read from the classes of the ones that are named
 (`Module K V` at `W` is `Module F W`).
 
+### Two types in a relation
+
+`$G$ is isomorphic to $H$` is a statement about the two types, which no object names: a
+constant of type `prop` whose classes are at `par 0` and `par 1` (of modules also at `par
+2`, the ring of the scalars), `Tm.constAt c [G, H]`. Its words are a modifier of types with
+a variable (`isomorphic to $v$` in `Generic.kindMods`), one for each kind of structure that
+the words are said of; the one whose classes both types have is the meaning, and none or
+several are a finding (`Doc.kindRelation`). The Lean meanings are Mathlib's (`Nonempty (G
+≃* H)`, `R ≃+* S`, `V ≃ₗ[K] W`, `X ≃ₜ Y`, `X ≃ᵢ Y`); the translator writes the constant at
+its types, as every constant at types, and `tests/TypeMaps/Statements.lean` compares the
+statements with Mathlib's.
+
+A claim about types keeps the binders of the result that say something about these types
+though the claim does not name them (`Doc.usedBinders`): a binder with a condition whose
+objects are of types that are all used. `Let $\varphi\colon G\to H$ be an isomorphism.
+Then $G$ is isomorphic to $H$.` would otherwise claim that any two groups are isomorphic.
+
 ### Checking while writing stays without Mathlib
 
 `leanify check` decides from the table of classes, by closure, whether a notation is
@@ -253,9 +270,6 @@ trust in the translator by a longer proof, and can be built beside it.
   $X$. A subset is called …`) takes the structure by its letter, as before, and is not
   read for another one.
 * **`There is a trivial group.`**: a type without a letter is read after `every` only.
-* **Two structures said to be isomorphic** (`$G$ and $H$ are isomorphic`, `$X$ is
-  homeomorphic to $Y$`): a statement about the types themselves, which no entry is yet
-  written for. `there is an isomorphism $\varphi\colon G\to H$` says it.
 * **Maps from the numbers into a type** (`$\gamma\colon\mathbb{R}\to X$`), and so
   sequences of elements of a type: a sequence is a function of the numbers that is meant
   on the natural numbers, and Mathlib's notions of functions would speak of its values

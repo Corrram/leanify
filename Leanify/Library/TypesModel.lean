@@ -110,4 +110,21 @@ def IsGroupHom [Group α] [Group β] (f : α → β) : Prop := ∃ φ : α →* 
 /-- `f` is the map of a homomorphism of rings. -/
 def IsRingHom [Ring α] [Ring β] (f : α → β) : Prop := ∃ φ : α →+* β, ⇑φ = f
 
+/-! Of two types: a relation of the types themselves, which no argument names; both are
+written out (`GroupIso G H`). -/
+
+/-- Two groups are isomorphic: there is an isomorphism of groups between them (Mathlib's
+`G ≃* H`). -/
+def GroupIso (α β : Type) [Group α] [Group β] : Prop := Nonempty (α ≃* β)
+/-- Two rings are isomorphic (Mathlib's `R ≃+* S`). -/
+def RingIso (α β : Type) [Ring α] [Ring β] : Prop := Nonempty (α ≃+* β)
+/-- Two topological spaces are homeomorphic (Mathlib's `X ≃ₜ Y`). -/
+def Homeomorphic (α β : Type) [TopologicalSpace α] [TopologicalSpace β] : Prop := Nonempty (α ≃ₜ β)
+/-- Two metric spaces are isometric: there is a bijective isometry between them (Mathlib's
+`X ≃ᵢ Y`). -/
+def Isometric (α β : Type) [MetricSpace α] [MetricSpace β] : Prop := Nonempty (α ≃ᵢ β)
+/-- Two modules over the same ring are isomorphic (Mathlib's `V ≃ₗ[K] W`). -/
+def LinearIso (α β γ : Type) [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] : Prop :=
+  Nonempty (α ≃ₗ[γ] β)
+
 end Leanify.Types

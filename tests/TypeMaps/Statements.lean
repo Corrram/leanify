@@ -131,4 +131,21 @@ example : claim7 := fun _ _ _ _ _ hf _ hK => hK.image hf
 example : claim8 := fun _ _ _ _ _ _ _ hf _ hg => hg.comp hf
 example : claim12 := fun _ _ _ _ _ h => h.injective
 
+/-! ## Two types in a relation (`$G$ is isomorphic to $H$`): a statement about the types
+themselves, with the structures they were bound with; Mathlib's `Nonempty (G ≃* H)` -/
+
+-- (the hypothesis about a map between the two types is kept, though the claim does not name it)
+example : claim45 = (∀ (G : Type) [Group G] (H : Type) [Group H] (φ : G → H),
+    Leanify.Types.IsGroupHom φ ∧ Function.Bijective φ → Nonempty (G ≃* H)) := rfl
+example : claim46 = (∀ (G : Type) [Group G] (H : Type) [Group H], Nonempty (G ≃* H) → Nonempty (H ≃* G)) := rfl
+-- (of rings: an isomorphism of rings)
+example : claim47 = (∀ (R : Type) [Ring R], Nonempty (R ≃+* R)) := rfl
+example : claim48 = (∀ (X : Type) [TopologicalSpace X] (Y : Type) [TopologicalSpace Y],
+    Nonempty (X ≃ₜ Y) ∧ IsCompact (Set.univ : Set X) → IsCompact (Set.univ : Set Y)) := rfl
+example : claim49 = (∀ (X : Type) [MetricSpace X] (Y : Type) [MetricSpace Y],
+    Nonempty (X ≃ᵢ Y) → Nonempty (X ≃ₜ Y)) := rfl
+-- (of vector spaces over the same field: a linear isomorphism)
+example : claim50 = (∀ (K : Type) [Field K] (V : Type) [AddCommGroup V] [Module K V] (W : Type)
+    [AddCommGroup W] [Module K W], Nonempty (V ≃ₗ[K] W) → Nonempty (W ≃ₗ[K] V)) := rfl
+
 end TypeMaps.Stated

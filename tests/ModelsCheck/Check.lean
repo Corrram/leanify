@@ -767,6 +767,11 @@ example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module 
 example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module β) α)], ((α → Prop) → Prop) := @Leanify.Types.IsLinearIndep
 example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module β) α)], ((α → Prop) → Prop) := @Leanify.Types.IsBasis
 example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module β) α)], ((α → Prop) → ℝ) := @Leanify.Types.dimOf
+example : ∀ {α : Type} {β : Type} [(Group α)] [(Group β)], Prop := @Leanify.Types.GroupIso
+example : ∀ {α : Type} {β : Type} [(Ring α)] [(Ring β)], Prop := @Leanify.Types.RingIso
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], Prop := @Leanify.Types.Homeomorphic
+example : ∀ {α : Type} {β : Type} [(MetricSpace α)] [(MetricSpace β)], Prop := @Leanify.Types.Isometric
+example : ∀ {α : Type} {β : Type} {γ : Type} [(Ring γ)] [(AddCommGroup α)] [((Module γ) α)] [(AddCommGroup β)] [((Module γ) β)], Prop := @Leanify.Types.LinearIso
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1

@@ -102,4 +102,18 @@ theorem defined3 : wellDefined3 := trivial
 theorem proof43 : obligation43 := ⟨trivial, fun _ _ _ _ h => h⟩
 theorem proof44 : obligation44 := ⟨trivial, fun _ _ _ => ⟨1, by simp⟩⟩
 
+/-! ## Two types in a relation -/
+
+/-- A bijective homomorphism of groups is an isomorphism. -/
+theorem proof45 : obligation45 := ⟨trivial, fun _ _ _ _ _ ⟨⟨ψ, hψ⟩, hb⟩ =>
+  ⟨MulEquiv.ofBijective ψ (by rw [hψ]; exact hb)⟩⟩
+theorem proof46 : obligation46 := ⟨trivial, fun _ _ _ _ ⟨e⟩ => ⟨e.symm⟩⟩
+theorem proof47 : obligation47 := ⟨trivial, fun _ _ => ⟨RingEquiv.refl _⟩⟩
+/-- The image of a compact space under a homeomorphism onto `Y` is `Y`. -/
+theorem proof48 : obligation48 := ⟨trivial, fun _ _ _ _ ⟨⟨e⟩, hX⟩ => by
+  have h := hX.image e.continuous
+  rwa [Set.image_univ, e.surjective.range_eq] at h⟩
+theorem proof49 : obligation49 := ⟨trivial, fun _ _ _ _ ⟨e⟩ => ⟨e.toHomeomorph⟩⟩
+theorem proof50 : obligation50 := ⟨trivial, fun _ _ _ _ _ _ _ _ ⟨e⟩ => ⟨e.symm⟩⟩
+
 end TypeMaps.Proofs

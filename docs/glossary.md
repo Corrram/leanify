@@ -2109,6 +2109,11 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | complete | of a metric space or a normed space (Mathlib `CompleteSpace`) |
 | finite-dimensional | of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`) |
 | finite dimensional | (Mathlib `Module.Finite K V`) |
+| isomorphic to $x$ | of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`) |
+| isomorphic to $x$ | of two rings (Mathlib `Nonempty (R ≃+* S)`) |
+| isomorphic to $x$ | of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`) |
+| homeomorphic to $x$ | of two topological spaces (Mathlib `Nonempty (X ≃ₜ Y)`) |
+| isometric to $x$ | of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`) |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
