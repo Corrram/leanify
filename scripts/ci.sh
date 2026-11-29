@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # The checks of the repository, as CI runs them: `bash scripts/ci.sh` (all of them), or one
 # part: `build`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
-# rewrites the expected outputs (review the diff before committing it).
+# rewrites the expected outputs (review the diff before committing it). `SHARD=K/N bash
+# scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
+# side); `audit-list` names them.
 #
 # What is checked is read from the repository, so that a new test needs no change here and
 # none in `.github/workflows/lean.yml`, which only calls this script:
@@ -25,6 +27,15 @@ fail() { echo "FAILED: $1" >&2; exit 1; }
 JOBS=${JOBS:-$(nproc 2>/dev/null || echo 2)}
 # `throttle` before each background job keeps at most JOBS of them running.
 throttle() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; done; }
+
+# One part of the articles for a job that runs beside others: `SHARD=2/6` is every sixth
+# article, from the second on (the audit of an article does not depend on the others).
+shard() {
+  if [ -z "${SHARD:-}" ]; then cat; return; fi
+  local k=${SHARD%/*} n=${SHARD#*/}
+  { [ "$k" -ge 1 ] && [ "$k" -le "$n" ]; } 2>/dev/null || fail "SHARD is K/N with 1 <= K <= N, not '$SHARD'"
+  awk -v k="$k" -v n="$n" '(NR - 1) % n == k - 1'
+}
 
 libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify") print $0; lib=0}' lakefile.toml; }
 articles() { for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "$(dirname "$f")/article.tex"; done; }
@@ -229,12 +240,12 @@ audit() {
   group "The kernel evaluates the compiler on the articles (the audit)"
   local out="$TMP/audit" bad=0 a
   rm -rf "$out"; mkdir -p "$out"
-  for a in $(articles); do
+  for a in $(articles | shard); do
     throttle
     { $LEANIFY audit "$a" > "$out/${a//\//_}" 2>&1 || touch "$out/${a//\//_}.failed"; } &
   done
   wait || true
-  for a in $(articles); do
+  for a in $(articles | shard); do
     if [ -e "$out/${a//\//_}.failed" ]; then cat "$out/${a//\//_}"; echo "FAILED: the audit of $a" >&2; bad=1
     else tail -1 "$out/${a//\//_}"; fi
   done
@@ -270,6 +281,7 @@ case "${1:-all}" in
   checks) checks;;
   proofs) proofs;;
   audit) audit;;
+  audit-list) articles | shard;;
   reader) reader;;
   clean) clean;;
   update) UPDATE=1 checks;;

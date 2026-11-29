@@ -221,8 +221,9 @@ These hold for every change. A feature that cannot meet them is not added.
 | `tests/`, `examples/` | test articles, each compiled and audited by the kernel in CI |
 
 A change is finished when `bash scripts/ci.sh` passes. It is what CI runs
-(`.github/workflows/lean.yml` only calls it), and it reads what to check from the
-repository:
+(`.github/workflows/lean.yml` only calls it: the build with the checks in one job, and
+beside it the audit in six jobs, each a part of the articles, `SHARD=K/6 bash
+scripts/ci.sh audit`), and it reads what to check from the repository:
 
 * every `[[lean_lib]]` of `lakefile.toml` builds (the checker, and the certificates
   of the test articles);
