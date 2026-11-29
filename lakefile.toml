@@ -353,6 +353,14 @@ srcDir = "tests"
 globs = ["Types.+"]
 
 [[lean_lib]]
+# The field types, continued: maps between two types that the article binds, normed and inner
+# product spaces over the real numbers, ordered sets, with their Lean statements compared with
+# Mathlib's.
+name = "TypeMaps"
+srcDir = "tests"
+globs = ["TypeMaps.+"]
+
+[[lean_lib]]
 # The field metricspaces: metrics on R, induced topologies, Cauchy sequences, contractions.
 name = "MetricSpaces"
 srcDir = "tests"

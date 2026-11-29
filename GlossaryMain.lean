@@ -224,14 +224,19 @@ def modelsFile : List String :=
         some s!"example : ∀ {pars} {needs}, {leanTy V t} := @{Codes.toString l}"
       else some s!"example : {leanTy V t} := {Codes.toString l}"
     -- the classes: each is one, gives what the table says, and has its numerals
+    -- (a class at the type `α`, with the types it takes before it: `NormedSpace ℝ α`)
+    let at_ (x : TyCon) : String :=
+      " ".intercalate ([Codes.toString x.lean] ++ x.args.map (leanTy V) ++ ["α"])
     let cls := V.tycons.flatMap fun c =>
-      let L := Codes.toString c.lean
-      let needs := " ".intercalate (c.needs.map fun g => "[" ++ ((V.tycons[g]?).map fun x => Codes.toString x.lean).getD "" ++ " α]")
-      [if c.prop then "example {α : Type} " ++ needs ++ " : Prop := " ++ L ++ " α"
-       else "example {α : Type} " ++ needs ++ " : Type := " ++ L ++ " α"] ++
-      (c.gives.map fun g => "example {α : Type} [" ++ L ++ " α] : " ++
-        ((V.tycons[g]?).map fun x => Codes.toString x.lean).getD "" ++ " α := inferInstance") ++
-      (c.numerals.map fun n => "example {α : Type} [" ++ L ++ " α] : α := " ++ toString n)
+      let L := at_ c
+      let needs := " ".intercalate (c.needs.map fun g => "[" ++ ((V.tycons[g]?).map at_).getD "" ++ "]")
+      [if c.prop then "example {α : Type} " ++ needs ++ " : Prop := " ++ L
+       else "example {α : Type} " ++ needs ++ " : Type := " ++ L] ++
+      -- (the binders of a structure of the class: what it needs, then itself)
+      let binders := (if needs.isEmpty then "" else needs ++ " ") ++ "[" ++ L ++ "]"
+      (c.gives.map fun g => "example {α : Type} " ++ binders ++ " : " ++
+        ((V.tycons[g]?).map at_).getD "" ++ " := inferInstance") ++
+      (c.numerals.map fun n => "example {α : Type} " ++ binders ++ " : α := " ++ toString n)
     -- the classes of the other types (`ℝ` is a field)
     let tcs := V.tyClasses.flatMap fun (_, ks) => ks.map fun c => s!"example : {leanTy V c} := inferInstance"
     let cs := cs ++ cls ++ tcs

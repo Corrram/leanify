@@ -1,0 +1,158 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Types with structure, continued (the field `types`): maps between two types that the
+% article binds, sets given by their elements, normed and inner product spaces over the real
+% numbers, and ordered sets. `tests/Types` has the types themselves.
+
+\section{Maps}
+
+\begin{lemma}\label{comp-injective}
+Let $X$, $Y$ and $Z$ be sets, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be injective maps. Then $g\circ f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{bijection}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a bijection. Then $f$ is injective and surjective.
+\end{lemma}
+
+\begin{lemma}\label{image-union}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $A,B\subseteq X$. Then $f(A\cup B)=f(A)\cup f(B)$.
+\end{lemma}
+
+\begin{lemma}\label{preimage-inter}
+Let $X$ and $Y$ be sets and let $f$ be a map from $X$ to $Y$. Let $C$ and $D$ be subsets of $Y$. Then $f^{-1}(C\cap D)=f^{-1}(C)\cap f^{-1}(D)$.
+\end{lemma}
+
+\begin{lemma}\label{image-preimage}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $A\subseteq X$. Let $B$ be the image of $A$ under $f$. Then $A\subseteq f^{-1}(B)$ and $B\subseteq f(X)$.
+\end{lemma}
+
+\begin{lemma}\label{continuous-preimage}
+Let $X$ and $Y$ be topological spaces. A map $f\colon X\to Y$ is continuous if and only if $f^{-1}(V)$ is open for every open subset $V$ of $Y$.
+\end{lemma}
+
+\begin{lemma}\label{compact-image}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a continuous map. Let $K$ be a compact subset of $X$. Then $f(K)$ is compact.
+\end{lemma}
+
+\begin{lemma}\label{comp-continuous}
+Let $X$, $Y$ and $Z$ be topological spaces, and let $f\colon X\to Y$ and $g\colon Y\to Z$ be continuous. Then $g\circ f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{homeomorphism}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a homeomorphism. Then $f$ is continuous and $f$ is an open map.
+\end{lemma}
+
+\begin{lemma}\label{extreme-value}
+Let $X$ be a nonempty compact space and let $f\colon X\to\mathbb{R}$ be a continuous function. Then there is a point $x$ of $X$ such that $f(y)\le f(x)$ for every $y\in X$.
+\end{lemma}
+
+\begin{lemma}\label{isometry}
+Let $X$ and $Y$ be metric spaces and let $f\colon X\to Y$ be an isometry. Then $f$ is injective, and $d(f(x),f(y))=d(x,y)$ for all $x,y\in X$.
+\end{lemma}
+
+\begin{lemma}\label{hom-one}
+Let $G$ and $H$ be groups and let $\varphi\colon G\to H$ be a homomorphism. Then $\varphi(1)=1$ and $\varphi(x^{-1})=\varphi(x)^{-1}$ for every $x\in G$.
+\end{lemma}
+
+\begin{lemma}\label{hom-comp}
+Let $G$, $H$ and $K$ be groups, and let $\varphi\colon G\to H$ and $\psi\colon H\to K$ be homomorphisms. Then $\psi\circ\varphi$ is a homomorphism.
+\end{lemma}
+
+\begin{lemma}\label{kernel}
+Let $G$ and $H$ be groups and let $\varphi$ be a homomorphism from $G$ to $H$. Then $\varphi$ is injective if and only if the kernel of $\varphi$ is $\{1\}$.
+\end{lemma}
+
+\begin{lemma}\label{ring-hom}
+Let $R$ and $S$ be rings and let $\varphi\colon R\to S$ be a ring homomorphism. Then $\varphi(x+y)=\varphi(x)+\varphi(y)$ for all $x,y\in R$.
+\end{lemma}
+
+\section{The scope of a phrase after an equivalence}
+
+\begin{lemma}\label{scope-every}
+Let $a$ be a real number. Then $a\ge 0$ if and only if $a+y\ge y$ for every real number $y$.
+\end{lemma}
+
+\begin{lemma}\label{scope-both}
+Let $a$ and $b$ be real numbers. Then $a+x\le b+x$ if and only if $a\le b$ for every real number $x$.
+\end{lemma}
+
+\section{Sets given by their elements}
+
+\begin{lemma}\label{pair-set}
+Let $G$ be a group and let $g,h\in G$. Let $A=\{g,h\}$. Then $g\in A$ and $h\in A$.
+\end{lemma}
+
+\begin{lemma}\label{trivial-subset}
+Let $G$ be a group and let $A$ be a subset of $G$. Suppose that $A=\{1\}$. Then $1\in A$.
+\end{lemma}
+
+\begin{lemma}\label{real-pair}
+Let $a$ and $b$ be real numbers. Let $B=\{a,b\}$. Then $a\in B$.
+\end{lemma}
+
+\section{Normed and inner product spaces}
+
+\begin{lemma}\label{triangle-norm}
+Let $E$ be a normed space and let $x,y\in E$. Then $\|x+y\|\le\|x\|+\|y\|$.
+\end{lemma}
+
+\begin{lemma}\label{homogeneous}
+Let $E$ be a normed space, let $x\in E$ and let $c$ be a real number. Then $\|cx\|=|c|\,\|x\|$.
+\end{lemma}
+
+\begin{lemma}\label{norm-zero}
+Let $E$ be a normed space and let $x\in E$. Then $\|x\|=0$ if and only if $x=0$.
+\end{lemma}
+
+\begin{lemma}\label{norm-dist}
+Let $E$ be a Banach space and let $x,y\in E$. Then $d(x,y)=\|x-y\|$ and $d(x,0)=\|x\|$.
+\end{lemma}
+
+\begin{lemma}\label{cauchy-schwarz}
+Let $H$ be an inner product space and let $x,y\in H$. Then $|\langle x,y\rangle|\le\|x\|\,\|y\|$ and $\langle x,y\rangle=\langle y,x\rangle$.
+\end{lemma}
+
+\begin{lemma}\label{inner-self}
+Let $H$ be a Hilbert space and let $x\in H$. Then $\langle x,x\rangle=\|x\|^2$.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $E$ and $F$ be normed spaces and let $T\colon E\to F$ be a linear map. Then $T(x+y)=T(x)+T(y)$ for all $x,y\in E$, and $T(2x)=2T(x)$ for every $x\in E$.
+\end{lemma}
+
+\section{Ordered sets}
+
+\begin{lemma}\label{antisymmetric}
+Let $P$ be a partially ordered set and let $x,y\in P$. If $x\le y$ and $y\le x$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{total}
+Let $P$ be a totally ordered set and let $x,y\in P$. Then $x\le y$ or $y\le x$.
+\end{lemma}
+
+\begin{lemma}\label{strict}
+Let $P$ be a partially ordered set and let $x,y\in P$. Then $x<y$ if and only if $x\le y$ and $x\ne y$.
+\end{lemma}
+
+\begin{lemma}\label{lub-unique}
+Let $P$ be a partially ordered set and let $A$ be a subset of $P$. Let $x$ be a least upper bound of $A$ and let $y$ be a least upper bound of $A$. Then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{greatest}
+Let $P$ be a preordered set, let $A\subseteq P$ and let $x$ be a greatest element of $A$. Then $x$ is an upper bound of $A$ and $A$ is bounded above.
+\end{lemma}
+
+\begin{lemma}\label{monotone-comp}
+Let $P$, $Q$ and $R$ be preordered sets, and let $f\colon P\to Q$ and $g\colon Q\to R$ be monotone maps. Then $g\circ f$ is monotone.
+\end{lemma}
+
+\begin{lemma}\label{complete}
+Let $X$ be a complete metric space and let $x,y\in X$. Then $d(x,y)\ge 0$.
+\end{lemma}
+
+\end{document}

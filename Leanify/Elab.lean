@@ -878,6 +878,12 @@ def asReal (p : Tm × Ty) : M Tm := coerce p.1 p.2 .real
 /-- `a op b` with an operand of a vocabulary's type: that type's method `op`, a real
 operand being an element of the type; `a/b` is defined when `b` is not `0`. -/
 def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
+  -- a number times an element of a type that the article binds, which has a multiplication
+  -- by numbers and no product of its own (`cx` in a normed space): the scalar multiple
+  if op == .mul && a.2 == .real then
+    if let .tvar _ := b.2 then
+      if (← method b.2 .mul).isNone && (← method b.2 (.fn w!"@smul")).isSome then
+        return ← callMethod b.2 (.fn w!"@smul") [a.1, b.1]
   let mixed := (← ownTy a.2) && (← ownTy b.2) && a.2 != b.2
   -- an element of one type acting on an element of another (`AX` of a matrix and a random
   -- vector): the method `@act` of the second type for the first
@@ -2829,6 +2835,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           let y ← term f sc pf a2
           if x.2 == y.2 && (← method x.2 (.fn n)).isSome then
             return (← callMethod x.2 (.fn n) [x.1, y.1])
+          -- (a numeral beside an element of a type that the article binds, `d(x,0)`: the
+          -- element of the type)
+          let t := if x.2 == .real then y.2 else x.2
+          if x.2 != y.2 && (x.2 == .real || y.2 == .real) && (match t with | .tvar _ => true | _ => false) &&
+              (← method t (.fn n)).isSome then
+            return (← callMethod t (.fn n) [← coerce x.1 x.2 t, ← coerce y.1 y.2 t])
       -- `the kernel of $\varphi$` (a notion subject): the notion of the vocabulary with these
       -- words and arguments, the types of the arguments deciding between several
       if let .id op := hd then

@@ -203,6 +203,9 @@ Further fields cover other branches of mathematics:
   `a commutative ring`, `a metric space`), and the claim is stated in Lean about every such
   type, `∀ (G : Type) [Group G] …`; notation by the classes of the type (`gh`, `g^{-1}`,
   `a+b`, `0`, `1`, `d(x,y)`); subsets, `open`, `closed`, `compact`, closure and interior;
+  normed, Banach, inner product and Hilbert spaces over the real numbers (`\|x\|`, `cx`,
+  `\langle x,y\rangle`, linear maps); partially and totally ordered sets (`x\le y`, upper
+  bounds, suprema, `bounded above`, monotone maps);
   structures that the article names, `Let $\tau_1$ and $\tau_2$ be topologies on
   $X$` with `open in $\tau_1$`, `$\tau_1$-open`, `finer than $\tau_2$`; and maps between
   two such types or into the numbers (`$f\colon X\to Y$`, `a map from $X$ to $Y$`):

@@ -313,6 +313,9 @@ structure TyCon where
   /-- The numerals that are elements of a type of this class: `[1]` (`One`), `[0]` (`Zero`),
   and `[2]` for every numeral from `2` on (`NatCast`). -/
   numerals : List Nat := []
+  /-- The types that the class takes before the type it is a structure on (`NormedSpace ℝ E`:
+  `[real]`). -/
+  args : List Ty := []
   doc : String := ""
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
@@ -551,6 +554,11 @@ def join (V W : Vocab) : Vocab :=
     tyClasses := V.tyClasses ++ W.tyClasses
     generic := V.generic.append W.generic }
 
+/-- The class `c` at the type `t`: `Group G`, `NormedSpace ℝ E` (with the types that the
+class takes before `t`). -/
+def classAt (V : Vocab) (c : Nat) (t : Ty) : Ty :=
+  .tapp ((((V.tycons[c]?).map (·.args)).getD []).foldl (fun f a => .tapp f a) (.tcon c)) t
+
 /-- The classes that a structure of the class `c` gives on its type, itself among them:
 the classes its entry names, and those that they give. -/
 def classesFrom (V : Vocab) (c : Nat) : List Nat :=
@@ -566,7 +574,10 @@ at its types. -/
 def givesClass (V : Vocab) (have_ : List Ty) (need : Ty) : Bool :=
   match need.conApp with
   | some (c, args) => have_.any fun h => match h.conApp with
-    | some (c', args') => args' == args && (V.classesFrom c').contains c
+    -- (the structure given is on the same type, the last of the arguments, and takes the
+    -- types of its own class before it: `NormedAddCommGroup E` gives `MetricSpace E`)
+    | some (c', args') => args'.getLast? == args.getLast? && (V.classesFrom c').contains c &&
+      (c' == c && args' == args || c' != c && args == (((V.tycons[c]?).map (·.args)).getD []) ++ (args.getLast?.map ([·])).getD [])
     | none => false
   | none => false
 

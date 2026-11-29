@@ -14,7 +14,7 @@ table of classes below says, without Mathlib, which notation a type has.
 
 * nouns of types: `set`, `monoid`, `group`, `abelian group`, `ring`, `commutative ring`,
   `field`, `topological space`, `metric space`; with the adjectives `nonempty`, `finite`,
-  `infinite`, `compact`, `Hausdorff`, `connected`, `discrete`
+  `infinite`, `compact`, `Hausdorff`, `connected`, `discrete`, `complete`
   (`Let $X$ be a compact Hausdorff space`);
 * elements and subsets: `$g\in G$`, `element of $G$`, `point of $X$`, `subset of $X$`,
   `open`/`closed`/`compact`/`dense subset of $X$`;
@@ -22,6 +22,10 @@ table of classes below says, without Mathlib, which notation a type has.
   `-x`, `0` in a ring; `d(x,y)` in a metric space;
 * adjectives of subsets of a space: `open`, `closed`, `compact`, `dense`; notions `closure of
   $A$`, `interior of $A$`;
+* normed spaces and ordered sets: `normed space`, `Banach space`, `inner product space`,
+  `Hilbert space` (over the real numbers) with `\|x\|`, `\langle x,y\rangle`, `cx`, `x+y`,
+  `0`; `partially ordered set`, `totally ordered set` with `x\le y`, `upper bound of $A$`,
+  `supremum of $A$`, `bounded above`; `monotone` and `linear` maps;
 * **maps between two types**, bound with their signature (`$f\colon X\to Y$`, `a map $f$
   from $X$ to $Y$`; into the numbers, `$f\colon X\to\mathbb{R}$`): `injective`,
   `surjective`, `bijective`, `continuous`, `open`, `closed`, `uniformly continuous`; the
@@ -63,7 +67,7 @@ def classes : List TyCon := [
   { name := w!"zero", lean := w!"Zero", numerals := [0] },                                               -- 7
   { name := w!"negation", lean := w!"Neg" },                                                             -- 8
   { name := w!"subtraction", lean := w!"Sub" },                                                          -- 9
-  { name := w!"ring", lean := w!"Ring", gives := [3, 6, 7, 8, 9, 23] },                                  -- 10
+  { name := w!"ring", lean := w!"Ring", gives := [3, 6, 7, 8, 9, 23, 24] },                              -- 10
   { name := w!"commutative ring", lean := w!"CommRing", gives := [10] },                                 -- 11
   { name := w!"field", lean := w!"Field", gives := [11, 2] },                                            -- 12
   { name := w!"topological space", lean := w!"TopologicalSpace" },                                       -- 13
@@ -76,12 +80,25 @@ def classes : List TyCon := [
   { name := w!"nonempty", lean := w!"Nonempty", prop := true },                                          -- 20
   { name := w!"finite", lean := w!"Finite", prop := true },                                              -- 21
   { name := w!"infinite", lean := w!"Infinite", prop := true },                                          -- 22
-  { name := w!"numerals", lean := w!"NatCast", numerals := [2] }]                                        -- 23
+  { name := w!"numerals", lean := w!"NatCast", numerals := [2] },                                        -- 23
+  { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9] },               -- 24
+  { name := w!"norm", lean := w!"Norm" },                                                                -- 25
+  { name := w!"normed group", lean := w!"NormedAddCommGroup", gives := [24, 15, 25] },                   -- 26
+  { name := w!"normed space", lean := w!"NormedSpace", args := [.real], needs := [26] },                 -- 27
+  { name := w!"inner product space", lean := w!"InnerProductSpace", args := [.real], needs := [26], gives := [27] }, -- 28
+  { name := w!"complete", lean := w!"CompleteSpace", needs := [15], prop := true },                      -- 29
+  { name := w!"order", lean := w!"LE" },                                                                 -- 30
+  { name := w!"strict order", lean := w!"LT" },                                                          -- 31
+  { name := w!"preorder", lean := w!"Preorder", gives := [30, 31] },                                     -- 32
+  { name := w!"partial order", lean := w!"PartialOrder", gives := [32] },                                -- 33
+  { name := w!"linear order", lean := w!"LinearOrder", gives := [33] }]                                  -- 34
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
 /-- The topologies on the type. -/
 abbrev TOP : Ty := cls 13
+/-- A class over the real numbers at the type `t`: `NormedSpace ℝ t`. -/
+def clsR (c : Nat) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) .real) t
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
@@ -126,7 +143,27 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ SQ, w!"\\operatorname{range}", w!"Leanify.Types.range", []),                         -- 36
   (PQ ⟶ .prop, w!"\\operatorname{MonoidHom}", w!"Leanify.Types.IsMonoidHom", [cls 3, cls 3 Q]), -- 37
   (PQ ⟶ .prop, w!"\\operatorname{GroupHom}", w!"Leanify.Types.IsGroupHom", [cls 4, cls 4 Q]), -- 38
-  (PQ ⟶ .prop, w!"\\operatorname{RingHom}", w!"Leanify.Types.IsRingHom", [cls 10, cls 10 Q])] -- 39
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom}", w!"Leanify.Types.IsRingHom", [cls 10, cls 10 Q]), -- 39
+  -- (normed and inner product spaces over the real numbers)
+  (P ⟶ .real, w!"\\lVert #\\rVert", w!"Leanify.Types.norm", [cls 25]),                       -- 40
+  (.real ⟶ P ⟶ P, w!"\\cdot", w!"Leanify.Types.smul", [cls 26, clsR 27]),                     -- 41
+  (P ⟶ P ⟶ .real, w!"\\langle #1,#2\\rangle", w!"Leanify.Types.inner", [cls 26, clsR 28]),  -- 42
+  -- (orders)
+  (P ⟶ P ⟶ .prop, w!"#1\\le #2", w!"Leanify.Types.le", [cls 30]),                             -- 43
+  (P ⟶ P ⟶ .prop, w!"#1<#2", w!"Leanify.Types.lt", [cls 31]),                                  -- 44
+  (SP ⟶ SP, w!"\\operatorname{ub}", w!"upperBounds", [cls 30]),                               -- 45
+  (SP ⟶ SP, w!"\\operatorname{lb}", w!"lowerBounds", [cls 30]),                               -- 46
+  (SP ⟶ P ⟶ .prop, w!"\\operatorname{LUB}", w!"IsLUB", [cls 30]),                             -- 47
+  (SP ⟶ P ⟶ .prop, w!"\\operatorname{GLB}", w!"IsGLB", [cls 30]),                             -- 48
+  (SP ⟶ P ⟶ .prop, w!"\\operatorname{Greatest}", w!"IsGreatest", [cls 30]),                   -- 49
+  (SP ⟶ P ⟶ .prop, w!"\\operatorname{Least}", w!"IsLeast", [cls 30]),                         -- 50
+  (SP ⟶ .prop, w!"\\operatorname{BddAbove}", w!"BddAbove", [cls 30]),                         -- 51
+  (SP ⟶ .prop, w!"\\operatorname{BddBelow}", w!"BddBelow", [cls 30]),                         -- 52
+  (PQ ⟶ .prop, w!"\\operatorname{Monotone}", w!"Monotone", [cls 32, cls 32 Q]),               -- 53
+  (PQ ⟶ .prop, w!"\\operatorname{StrictMono}", w!"StrictMono", [cls 32, cls 32 Q]),           -- 54
+  (PQ ⟶ .prop, w!"\\operatorname{Antitone}", w!"Antitone", [cls 32, cls 32 Q]),               -- 55
+  (PQ ⟶ .prop, w!"\\operatorname{Linear}", w!"Leanify.Types.IsLinear",
+    [cls 26, clsR 27, cls 26 Q, clsR 27 Q])]                                                   -- 56
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -151,6 +188,10 @@ def mapNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :=
 def kind (sing plural : Phrase) (cs : List Nat) (doc : String) : Noun :=
   { sing, plural, ty := .kind 0, doc,
     pred := .lam (.kind 0) .tt (cs.foldr (fun c acc => Tm.mkAnd (.inst (cls c)) acc) .tt) }
+/-- A noun of types whose classes are given as they stand (`NormedSpace ℝ α`). -/
+def kindOf (sing plural : Phrase) (cs : List Ty) (doc : String) : Noun :=
+  { sing, plural, ty := .kind 0, doc,
+    pred := .lam (.kind 0) .tt (cs.foldr (fun c acc => Tm.mkAnd (.inst c) acc) .tt) }
 /-- An adjective of such a noun: the type has the class `c` too. -/
 def kindAdj (p : Phrase) (c : Nat) (doc : String) : Modifier :=
   { phrase := p, prenominal := true, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (cls c)) }
@@ -182,6 +223,12 @@ def subOf : Tm := close <| lamT SP (fun _ => tt) fun a => lamT SP (fun _ => tt) 
 /-- The whole type as the set a structure is on: every element is in it. -/
 def onAll : Tm := close <| lamT SP (fun _ => tt) fun a => lamT TOP (fun _ => tt) fun _ => allT P fun x => app a x
 
+/-- A noun of the elements that stand in a relation to a set (`an upper bound of $A$`):
+`rel a x`. -/
+def boundNoun (sing plural : Phrase) (rel : B → B → B) (doc : String) : Noun :=
+  { sing, plural, ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true, doc,
+    arg := some ([w!"of", w!"for"], SP, close <| lamT SP (fun _ => tt) fun a => lamT P (fun _ => tt) fun x => rel a x) }
+
 def subsetNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :=
   { sing, plural, ty := SP, pred := setP body, arg := some ([w!"of"], SP, subOf), doc }
 
@@ -206,7 +253,23 @@ def vocab : Vocab where
       kind phrase!"field" phrase!"fields" [12] "(Mathlib `Field`)",
       kind phrase!"topological space" phrase!"topological spaces" [13] "(Mathlib `TopologicalSpace`)",
       kind phrase!"space" phrase!"spaces" [13] "a topological space, after an adjective of one: `compact Hausdorff space`",
-      kind phrase!"metric space" phrase!"metric spaces" [15] "(Mathlib `MetricSpace`)"]
+      kind phrase!"metric space" phrase!"metric spaces" [15] "(Mathlib `MetricSpace`)",
+      -- (over the real numbers)
+      kindOf phrase!"normed space" phrase!"normed spaces" [cls 26, clsR 27] "over the real numbers (Mathlib `NormedAddCommGroup`, `NormedSpace ℝ`)",
+      kindOf phrase!"real normed space" phrase!"real normed spaces" [cls 26, clsR 27] "(Mathlib `NormedAddCommGroup`, `NormedSpace ℝ`)",
+      kindOf phrase!"normed vector space" phrase!"normed vector spaces" [cls 26, clsR 27] "over the real numbers",
+      kindOf phrase!"banach space" phrase!"banach spaces" [cls 26, clsR 27, cls 29] "a complete normed space over the real numbers (`CompleteSpace`)",
+      kindOf phrase!"real banach space" phrase!"real banach spaces" [cls 26, clsR 27, cls 29] "a complete real normed space",
+      kindOf phrase!"inner product space" phrase!"inner product spaces" [cls 26, clsR 28] "over the real numbers (Mathlib `InnerProductSpace ℝ`)",
+      kindOf phrase!"real inner product space" phrase!"real inner product spaces" [cls 26, clsR 28] "(Mathlib `InnerProductSpace ℝ`)",
+      kindOf phrase!"hilbert space" phrase!"hilbert spaces" [cls 26, clsR 28, cls 29] "a complete inner product space over the real numbers",
+      kindOf phrase!"real hilbert space" phrase!"real hilbert spaces" [cls 26, clsR 28, cls 29] "a complete real inner product space",
+      -- (orders)
+      kind phrase!"preordered set" phrase!"preordered sets" [32] "(Mathlib `Preorder`)",
+      kind phrase!"partially ordered set" phrase!"partially ordered sets" [33] "(Mathlib `PartialOrder`)",
+      kind phrase!"poset" phrase!"posets" [33] "(Mathlib `PartialOrder`)",
+      kind phrase!"totally ordered set" phrase!"totally ordered sets" [34] "(Mathlib `LinearOrder`)",
+      kind phrase!"linearly ordered set" phrase!"linearly ordered sets" [34] "(Mathlib `LinearOrder`)"]
     kindMods := [
       kindAdj phrase!"nonempty" 20 "(Mathlib `Nonempty`)",
       kindAdj phrase!"non-empty" 20 "(Mathlib `Nonempty`)",
@@ -215,7 +278,8 @@ def vocab : Vocab where
       kindAdj phrase!"compact" 16 "(Mathlib `CompactSpace`)",
       kindAdj phrase!"hausdorff" 17 "(Mathlib `T2Space`)",
       kindAdj phrase!"connected" 18 "(Mathlib `ConnectedSpace`)",
-      kindAdj phrase!"discrete" 19 "(Mathlib `DiscreteTopology`)"]
+      kindAdj phrase!"discrete" 19 "(Mathlib `DiscreteTopology`)",
+      kindAdj phrase!"complete" 29 "of a metric space or a normed space (Mathlib `CompleteSpace`)"]
     nouns := [
       { sing := phrase!"element", plural := phrase!"elements", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt),
         arg := some ([w!"of"], SP, elemOf), doc := "an element of a type that a sentence binds, or of a set of them: `g ∈ G`" },
@@ -229,6 +293,15 @@ def vocab : Vocab where
       { sing := phrase!"topology", plural := phrase!"topologies", ty := TOP, pred := close (lamT TOP (fun _ => tt) fun _ => tt),
         arg := some ([w!"on"], SP, onAll), needsArg := true,
         doc := "a topology on a type that a sentence binds, as a variable: `Let $\\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`)" },
+      -- the elements of an ordered set that bound a subset
+      boundNoun phrase!"upper bound" phrase!"upper bounds" (fun a x => app (k1 45 a) x) "of a subset of an ordered set (Mathlib `upperBounds`)",
+      boundNoun phrase!"lower bound" phrase!"lower bounds" (fun a x => app (k1 46 a) x) "(Mathlib `lowerBounds`)",
+      boundNoun phrase!"least upper bound" phrase!"least upper bounds" (k2 47) "(Mathlib `IsLUB`)",
+      boundNoun phrase!"supremum" phrase!"suprema" (k2 47) "a least upper bound (Mathlib `IsLUB`)",
+      boundNoun phrase!"greatest lower bound" phrase!"greatest lower bounds" (k2 48) "(Mathlib `IsGLB`)",
+      boundNoun phrase!"infimum" phrase!"infima" (k2 48) "a greatest lower bound (Mathlib `IsGLB`)",
+      boundNoun phrase!"greatest element" phrase!"greatest elements" (k2 49) "an element of the set that is an upper bound of it (Mathlib `IsGreatest`)",
+      boundNoun phrase!"least element" phrase!"least elements" (k2 50) "(Mathlib `IsLeast`)",
       -- the maps between two types (`$f\colon X\to Y$`; a map into the numbers, `$f\colon X\to\mathbb{R}$`)
       mapNoun phrase!"map" phrase!"maps" (fun _ => tt) "a map from one type to another, where its signature was stated before: `$f$ is an open map`",
       mapNoun phrase!"function" phrase!"functions" (fun _ => tt) "as `map`",
@@ -258,6 +331,13 @@ def vocab : Vocab where
       mapAdj phrase!"open" (kk1 28) "of a map: the image of every open set is open (Mathlib `IsOpenMap`)",
       mapAdj phrase!"closed" (kk1 29) "of a map: the image of every closed set is closed (Mathlib `IsClosedMap`)",
       mapAdj phrase!"uniformly continuous" (kk1 33) "of a map between metric spaces (Mathlib `UniformContinuous`)",
+      mapAdj phrase!"monotone" (kk1 53) "of a map between ordered sets: `x ≤ y` implies `f x ≤ f y` (Mathlib `Monotone`)",
+      mapAdj phrase!"strictly monotone" (kk1 54) "`x < y` implies `f x < f y` (Mathlib `StrictMono`)",
+      mapAdj phrase!"strictly increasing" (kk1 54) "(Mathlib `StrictMono`)",
+      mapAdj phrase!"antitone" (kk1 55) "`x ≤ y` implies `f y ≤ f x` (Mathlib `Antitone`)",
+      mapAdj phrase!"linear" (kk1 56) "of a map between normed spaces over the real numbers (Mathlib `IsLinearMap ℝ`)",
+      preS phrase!"bounded above" (k1 51) "of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`)",
+      preS phrase!"bounded below" (k1 52) "(Mathlib `BddBelow`)",
       preS phrase!"open" (k1 6) "in the topology that the type was bound with (Mathlib `IsOpen`)",
       preS phrase!"closed" (k1 7) "(Mathlib `IsClosed`)",
       preS phrase!"compact" (k1 8) "(Mathlib `IsCompact`)",
@@ -295,6 +375,11 @@ def vocab : Vocab where
         doc := "of a homomorphism of groups: the set of the elements that it sends to `1`",
         value := close <| lamT PQ (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => eq (app f x) (lift (.numAt 1 Q)) }]
     methods := [
+      { ty := P, op := .fn w!"@norm", const := 40, doc := "`\\lVert x\\rVert`, `\\|x\\|`: the norm of a normed space (Mathlib `‖x‖`)" },
+      { ty := P, op := .fn w!"@smul", const := 41, doc := "`cx`, `c\\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`)" },
+      { ty := P, op := .fn w!"@inner", const := 42, doc := "`\\langle x,y\\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`)" },
+      { ty := P, op := .le, const := 43, doc := "`x\\le y` (`x\\ge y`) in an ordered set" },
+      { ty := P, op := .lt, const := 44, doc := "`x<y` (`x>y`)" },
       { ty := PQ, op := .fn w!"@image", const := 34, doc := "`f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`)" },
       { ty := PQ, op := .fn w!"@preimage", const := 35, doc := "`f^{-1}(B)` of a map and a set of elements of its codomain (Mathlib `f ⁻¹' B`)" },
       { ty := P, op := .mul, const := 0, doc := "`x y` in a type with a multiplication (Mathlib `x * y`)" },

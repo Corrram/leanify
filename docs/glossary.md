@@ -2078,6 +2078,20 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | topological space | (Mathlib `TopologicalSpace`) |
 | space | a topological space, after an adjective of one: `compact Hausdorff space` |
 | metric space | (Mathlib `MetricSpace`) |
+| normed space | over the real numbers (Mathlib `NormedAddCommGroup`, `NormedSpace ℝ`) |
+| real normed space | (Mathlib `NormedAddCommGroup`, `NormedSpace ℝ`) |
+| normed vector space | over the real numbers |
+| banach space | a complete normed space over the real numbers (`CompleteSpace`) |
+| real banach space | a complete real normed space |
+| inner product space | over the real numbers (Mathlib `InnerProductSpace ℝ`) |
+| real inner product space | (Mathlib `InnerProductSpace ℝ`) |
+| hilbert space | a complete inner product space over the real numbers |
+| real hilbert space | a complete real inner product space |
+| preordered set | (Mathlib `Preorder`) |
+| partially ordered set | (Mathlib `PartialOrder`) |
+| poset | (Mathlib `PartialOrder`) |
+| totally ordered set | (Mathlib `LinearOrder`) |
+| linearly ordered set | (Mathlib `LinearOrder`) |
 
 | Adjective of such a noun | Meaning |
 | --- | --- |
@@ -2089,6 +2103,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | hausdorff | (Mathlib `T2Space`) |
 | connected | (Mathlib `ConnectedSpace`) |
 | discrete | (Mathlib `DiscreteTopology`) |
+| complete | of a metric space or a normed space (Mathlib `CompleteSpace`) |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -2103,6 +2118,14 @@ maps `α → β`, between two such types (or from one into the numbers):
 | compact subset | α → Prop | (Mathlib `IsCompact`) |
 | dense subset | α → Prop | (Mathlib `Dense`) |
 | topology | TopologicalSpace α | a topology on a type that a sentence binds, as a variable: `Let $\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`) |
+| upper bound | α | of a subset of an ordered set (Mathlib `upperBounds`) |
+| lower bound | α | (Mathlib `lowerBounds`) |
+| least upper bound | α | (Mathlib `IsLUB`) |
+| supremum | α | a least upper bound (Mathlib `IsLUB`) |
+| greatest lower bound | α | (Mathlib `IsGLB`) |
+| infimum | α | a greatest lower bound (Mathlib `IsGLB`) |
+| greatest element | α | an element of the set that is an upper bound of it (Mathlib `IsGreatest`) |
+| least element | α | (Mathlib `IsLeast`) |
 | map | α → β | a map from one type to another, where its signature was stated before: `$f$ is an open map` |
 | function | α → β | as `map` |
 | injection | α → β | (Mathlib `Function.Injective`) |
@@ -2132,6 +2155,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | open | α → β | of a map: the image of every open set is open (Mathlib `IsOpenMap`) |
 | closed | α → β | of a map: the image of every closed set is closed (Mathlib `IsClosedMap`) |
 | uniformly continuous | α → β | of a map between metric spaces (Mathlib `UniformContinuous`) |
+| monotone | α → β | of a map between ordered sets: `x ≤ y` implies `f x ≤ f y` (Mathlib `Monotone`) |
+| strictly monotone | α → β | `x < y` implies `f x < f y` (Mathlib `StrictMono`) |
+| strictly increasing | α → β | (Mathlib `StrictMono`) |
+| antitone | α → β | `x ≤ y` implies `f y ≤ f x` (Mathlib `Antitone`) |
+| linear | α → β | of a map between normed spaces over the real numbers (Mathlib `IsLinearMap ℝ`) |
+| bounded above | α → Prop | of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`) |
+| bounded below | α → Prop | (Mathlib `BddBelow`) |
 | open | α → Prop | in the topology that the type was bound with (Mathlib `IsOpen`) |
 | closed | α → Prop | (Mathlib `IsClosed`) |
 | compact | α → Prop | (Mathlib `IsCompact`) |
@@ -2166,6 +2196,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Notation | On | Meaning |
 | --- | --- | --- |
+| $\operatorname{@norm}$ | α | `\lVert x\rVert`, `\\|x\\|`: the norm of a normed space (Mathlib `‖x‖`) |
+| $\operatorname{@smul}$ | α | `cx`, `c\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`) |
+| $\operatorname{@inner}$ | α | `\langle x,y\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`) |
+| $\le$ | α | `x\le y` (`x\ge y`) in an ordered set |
+| $<$ | α | `x<y` (`x>y`) |
 | $\operatorname{@image}$ | α → β | `f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`) |
 | $\operatorname{@preimage}$ | α → β | `f^{-1}(B)` of a map and a set of elements of its codomain (Mathlib `f ⁻¹' B`) |
 | $\cdot$ | α | `x y` in a type with a multiplication (Mathlib `x * y`) |
@@ -2188,7 +2223,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | zero | `Zero` |  | `0` |
 | negation | `Neg` |  |  |
 | subtraction | `Sub` |  |  |
-| ring | `Ring` | `Monoid`, `Add`, `Zero`, `Neg`, `Sub`, `NatCast` |  |
+| ring | `Ring` | `Monoid`, `Add`, `Zero`, `Neg`, `Sub`, `NatCast`, `AddCommGroup` |  |
 | commutative ring | `CommRing` | `Ring` |  |
 | field | `Field` | `CommRing`, `Inv` |  |
 | topological space | `TopologicalSpace` |  |  |
@@ -2202,6 +2237,17 @@ maps `α → β`, between two such types (or from one into the numbers):
 | finite | `Finite` |  |  |
 | infinite | `Infinite` |  |  |
 | numerals | `NatCast` |  | `2`, `3`, … |
+| additive abelian group | `AddCommGroup` | `Add`, `Zero`, `Neg`, `Sub` |  |
+| norm | `Norm` |  |  |
+| normed group | `NormedAddCommGroup` | `AddCommGroup`, `MetricSpace`, `Norm` |  |
+| normed space | `NormedSpace` |  |  |
+| inner product space | `InnerProductSpace` | `NormedSpace` |  |
+| complete | `CompleteSpace` |  |  |
+| order | `LE` |  |  |
+| strict order | `LT` |  |  |
+| preorder | `Preorder` | `LE`, `LT` |  |
+| partial order | `PartialOrder` | `Preorder` |  |
+| linear order | `LinearOrder` | `PartialOrder` |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

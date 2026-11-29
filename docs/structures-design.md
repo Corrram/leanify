@@ -13,7 +13,8 @@ the core language binds such a type, what is built of it, and what is next.
 ```
 
 which is the statement a reader of Mathlib expects, for every group. The field `types`
-reads it so today, and `tests/Types` goes from the article to a certificate.
+reads it so today, and `tests/Types` and `tests/TypeMaps` go from the article to a
+certificate.
 
 ## Where the core stood
 
@@ -67,7 +68,9 @@ types: the multiplication of `G`), `inst c` (a structure of the class `c` is the
 * **Classes** (`Vocab.tycons`): a name, the Lean class, the classes it gives (`Group`
   gives `Monoid` and `Inv`), the classes it needs to be stated (`CompactSpace` needs a
   topology), whether it is a property, and the numerals it has (`One` has `1`, `NatCast`
-  every numeral from `2`).
+  every numeral from `2`). A class may take types before the type it is a structure on
+  (`NormedSpace ℝ E`: `args := [real]`), and a noun may give several classes: `a normed
+  space` is `NormedAddCommGroup E` and `NormedSpace ℝ E`, as in Mathlib.
 * **Entries written for every type** (`Vocab.generic`): nouns, adjectives, notions and
   notation whose types have the parameter `par 0`. When a sentence binds a type, the
   entries whose constants find their classes on it are read at it
@@ -171,9 +174,10 @@ takes them for exactly the claims that the compiled document marks
 the audit of what a proof may use.
 
 **What keeps it honest.** It is small (some 300 lines of rules), and
-`tests/Types/Statements.lean` compares the statement of every claim of the test article
-with the statement written by hand in Mathlib's words, by `rfl`, and proves a number of
-them by Mathlib's own lemma (`mul_inv_rev`, `IsClosed.isCompact`, `dist_triangle`).
+`tests/Types/Statements.lean` and `tests/TypeMaps/Statements.lean` compare the statement
+of every claim of the two test articles with the statement written by hand in Mathlib's
+words, by `rfl`, and prove a number of them by Mathlib's own lemma (`mul_inv_rev`,
+`IsClosed.isCompact`, `dist_triangle`, `continuous_def`).
 
 A kernel-checked tie for these claims too, by a `denote` that binds types and their
 instances, stays possible and is not needed for anything above: it would replace the
@@ -211,16 +215,18 @@ trust in the translator by a longer proof, and can be built beside it.
 1. **One sentence, end to end.** Done, with the field `types` and `tests/Types`:
    claims and a definition about groups, rings, fields, topological and metric spaces
    and two topologies on one set, from the article to the certificate.
-2. **Maps between two types.** Done: entries with two type parameters, read for the pairs
-   of types that have a map; maps into `ℝ`; the composition, the image and the preimage;
-   homomorphisms of groups, rings and monoids. `tests/Types` has 55 claims now, 19 of them
-   about maps.
+2. **Maps between two types.** Done, with `tests/TypeMaps`: entries with two type
+   parameters, read for the pairs of types that have a map; maps into `ℝ`; the composition,
+   the image and the preimage; homomorphisms of groups, rings and monoids.
 2a. **Definitions for every type**: definitions of the article generalized over their
    types.
 3. **The field `structures` on this core**, its test articles unchanged in what they
    read.
-4. **Nouns of the sample**, a line each: normed, Banach and Hilbert spaces, modules over
-   a ring, graded rings and modules, measurable spaces and measures on a type, orders.
+4. **Nouns of the sample**, a line each. Done: normed, Banach, inner product and Hilbert
+   spaces over the real numbers (`‖x‖`, `c • x`, `inner ℝ x y`, linear maps), and ordered
+   sets (`≤`, bounds, least upper bounds, monotone maps). Next: spaces over the complex
+   numbers, modules over a ring of the article (a class at two bound types), graded rings
+   and modules, measurable spaces and measures on a type, lattices.
    Measured on the sample: the results whose first sentence is read.
 5. **Types that depend on numbers**, and with them vectors, matrices and random vectors
    as Mathlib has them.

@@ -2130,7 +2130,7 @@ def kindPhrase? (np : List Chunk) : M (Option BindInfo) := do
   for a in kept do
     if let some c := conOf a then
       for need in ((V.tycons[c]?).map (·.needs)).getD [] do
-        let needTy : Ty := match a with | .tapp _ x => .tapp (.tcon need) x | _ => .tcon need
+        let needTy : Ty := match a with | .tapp _ x => V.classAt need x | _ => .tcon need
         if !V.givesClass kept needTy then
           fail E.finding (w!"`" ++ name a ++ w!"` is said of a type with the structure `" ++
             (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")

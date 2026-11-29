@@ -10,6 +10,10 @@ import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Topology.Homeomorph.Defs
 import Mathlib.Algebra.Group.Hom.Defs
 import Mathlib.Algebra.Ring.Hom.Defs
+import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Order.Bounds.Defs
+import Mathlib.Order.Monotone.Defs
+import Mathlib.Algebra.Module.LinearMap.Defs
 
 /-! # The meaning of the field `types`
 
@@ -48,6 +52,16 @@ abbrev CompactIn (τ : TopologicalSpace α) : Prop := @CompactSpace α τ
 abbrev ConnectedIn (τ : TopologicalSpace α) : Prop := @ConnectedSpace α τ
 abbrev DiscreteIn (τ : TopologicalSpace α) : Prop := @DiscreteTopology α τ
 
+/-! Normed and inner product spaces are over the real numbers; an order is the type's. -/
+
+noncomputable abbrev norm [Norm α] (x : α) : ℝ := ‖x‖
+/-- `c • x` for a real number `c`. -/
+noncomputable abbrev smul [NormedAddCommGroup α] [NormedSpace ℝ α] (c : ℝ) (x : α) : α := c • x
+/-- The inner product, with real values. -/
+noncomputable abbrev inner [NormedAddCommGroup α] [InnerProductSpace ℝ α] (x y : α) : ℝ := Inner.inner ℝ x y
+abbrev le [LE α] (x y : α) : Prop := x ≤ y
+abbrev lt [LT α] (x y : α) : Prop := x < y
+
 /-! The maps between two types are functions `f : α → β`. A homomorphism is one that is the
 map of a homomorphism of Mathlib, which is a structure of its own there (`G →* H`). -/
 
@@ -61,6 +75,9 @@ abbrev IsIsometry [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := Is
 /-- A uniformly continuous map of metric spaces (Mathlib's `UniformContinuous`, of the
 uniform structures of the metrics). -/
 abbrev IsUniformContinuous [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := UniformContinuous f
+/-- A linear map between normed spaces over the real numbers (Mathlib's `IsLinearMap ℝ`). -/
+abbrev IsLinear [NormedAddCommGroup α] [NormedSpace ℝ α] [NormedAddCommGroup β] [NormedSpace ℝ β]
+    (f : α → β) : Prop := IsLinearMap ℝ f
 /-- `f` is the map of a homomorphism of monoids. -/
 def IsMonoidHom [Monoid α] [Monoid β] (f : α → β) : Prop := ∃ φ : α →* β, ⇑φ = f
 /-- `f` is the map of a homomorphism of groups. -/
