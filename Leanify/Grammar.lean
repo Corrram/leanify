@@ -426,13 +426,28 @@ def boundBinders (ts : List MTok) : Option (List Codes × MT) := do
 
 /-- `S\subseteq A`: a variable that ranges over the subsets of `A`. -/
 def binderSubset (ts : List MTok) : Option (List Codes × MT) := do
+  let isProper (c : Codes) : Bool :=
+    c == w!"subsetneq" || c == w!"subsetneqq" || c == w!"varsubsetneq" || c == w!"varsubsetneqq"
+  let isSub (t : MTok) : Bool := match t with
+    | .cmd c => c == w!"subseteq" || isProper c
+    | _ => false
   match ts with
   | .id v :: .cmd c :: rest =>
-    let proper := c == w!"subsetneq" || c == w!"subsetneqq" || c == w!"varsubsetneq" || c == w!"varsubsetneqq"
+    let proper := isProper c
     if c != w!"subseteq" && !proper then none
     let dom ← Math.parseFormula rest
     some ([v], .app (.id (if proper then w!"@psubsets" else w!"@subsets")) [dom])
-  | _ => none
+  -- several of them, `A,B\subseteq X`
+  | _ =>
+    let k ← ts.findIdx? isSub
+    let proper := match ts[k]? with | some (.cmd c) => isProper c | _ => false
+    let parts := Math.commaParts (k + 1) 0 [] (ts.take k) []
+    if parts.length < 2 then none
+    let names ← parts.mapM fun p => match p with
+      | [.id x] => some x
+      | _ => none
+    let dom ← Math.parseFormula (ts.drop (k + 1))
+    some (names, .app (.id (if proper then w!"@psubsets" else w!"@subsets")) [dom])
 
 /-- A binder: `x\in A`, or a bound on one real variable (`c>0`) or several (`a,b>0`). -/
 def binderMath (ts : List MTok) : Option (List Codes × MT) :=
@@ -616,7 +631,12 @@ def withVarAt (np : List Chunk) (v : Codes) : List Chunk :=
       w!"modulo", w!"dividing", w!"divisible", w!"through", w!"between", w!"without", w!"such", w!"whose", w!"satisfying"]
     match np.findIdx? (fun c => match c with | .w w => takers.contains w | _ => false) with
     | some k =>
-      if k > 0 && (np.take k).all (fun c => match c with | .w _ | .p 45 => true | _ => false) &&
+      -- (the formula of an adjective is among the noun's words: `$\tau$-open subset $x$ of $X$`)
+      let nounWords := (List.range k).all fun i => match (np[i]? : Option Chunk) with
+        | some (.w _) | some (.p 45) => true
+        | some (.m _) => (match (np[i + 1]? : Option Chunk) with | some (.p 45) => true | _ => false)
+        | _ => false
+      if k > 0 && nounWords &&
           (np.drop k).any (fun c => match c with | .m _ => true | _ => false) then
         np.take k ++ [.m [.id v]] ++ np.drop k
       else np ++ [.m [.id v]]
@@ -2709,14 +2729,18 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
     (do
       let (np, r1) ← chunksUntil [w!"is"] r []
       let r2 ← kw [w!"is"] r1
-      -- (`every vertex of $G$ is of even degree`: a modifier that follows its noun)
-      match r2 with
-      | .w w :: _ => if ![w!"of", w!"with", w!"without"].contains w then none
-      | _ => none
+      -- (`every vertex of $G$ is of even degree`: a modifier that follows its noun; or an
+      -- adjective with a formula, `every $\sigma$-open set is $\tau$-open`, `is open in $\tau$`)
       let mod := r2.takeWhile fun (c : Chunk) => match c with
         | .w w => ![w!"and", w!"or", w!"if", w!"then", w!"for", w!"whenever", w!"where", w!"since"].contains w
         | .m _ | .p 45 => true
         | _ => false
+      let withFormula : Bool := match r2 with
+        | .m _ :: .p 45 :: .w _ :: _ => true
+        | _ => false
+      match r2 with
+      | .w w :: _ => if ![w!"of", w!"with", w!"without"].contains w && !withFormula then none
+      | _ => if !withFormula then none
       if mod.isEmpty || !clauseEnd (r2.drop mod.length) then none
       some (.everyMod np mod, r2.drop mod.length))
   | none =>
@@ -3721,14 +3745,123 @@ def countedOf (cs : List Chunk) : Option (Clause × List Chunk) := do
 def clause (cs : List Chunk) : Option (Clause × List Chunk) :=
   countedOf cs <|> clause0 cs
 
+/-- The first of the phrases that the chunks begin with: the rest. -/
+def anyKw (ps : List (List Codes)) (cs : List Chunk) : Option (List Chunk) :=
+  ps.findSome? fun p => kw p cs
+
+/-- `Every NP $x$ is …` as `For every NP $x$, $x$ is …` (`Every cyclic group $G$ is
+abelian.`): the noun phrase ends with its variable. -/
+def everyIsSent (cs : List Chunk) : Option (List Chunk) := do
+  let r ← kw [w!"every"] cs
+  let (np, r1) ← chunksUntilV [w!"is"] r []
+  let _ ← kw [w!"is"] r1
+  -- (the variable: the first formula, after the noun; a modifier may follow it, `every point
+  -- $P$ lying on $\Gamma$ is …`)
+  -- (a formula after a preposition is a complement, `every subgroup of $G$ is normal`: the
+  -- object has a variable of its own)
+  let preps := [w!"of", w!"in", w!"on", w!"over", w!"to", w!"from", w!"with", w!"at", w!"by", w!"for"]
+  -- (a formula before a hyphen is part of an adjective, `every $\tau$-open subset of $X$`: it
+  -- is not the variable of the noun phrase, and the phrase may begin with it)
+  let formulaAt (i : Nat) : Bool := (match np[i]? with | some (.m _) => true | _ => false) &&
+    !(match np[i + 1]? with | some (.p 45) => true | _ => false)
+  let firstFormula : Option Nat := (List.range np.length).find? formulaAt
+  let firstAfterPrep : Bool := match firstFormula with
+    | some (i + 1) => match np[i]? with
+      -- (also after a word that takes an object, `every open set containing $x$`)
+      | some (.w w) => preps.contains w || [w!"containing", w!"than", w!"modulo", w!"dividing", w!"divisible", w!"through",
+          w!"between", w!"without", w!"into", w!"onto", w!"under", w!"except", w!"form"].contains w ||
+          (w.length > 4 && w.drop (w.length - 3) == w!"ing")
+      | _ => false
+    | _ => false
+  let wordHead : Bool := match np with
+    | .w _ :: _ | .m _ :: .p 45 :: .w _ :: _ => true
+    | _ => false
+  let adjFormula : Bool := (List.range np.length).any fun i =>
+    (match np[i]? with | some (.m _) => true | _ => false) && !formulaAt i
+  if firstAfterPrep && wordHead then
+    let v : Codes := w!"ve"
+    -- (with a formula after the complement, `every subgroup of $G$ of order $p$`, the variable
+    -- follows the noun's words: `subgroup $x$ of $G$ of order $p$`)
+    let rec headLen : Nat → List Chunk → Nat
+      | 0, _ => 0
+      | f + 1, cs => match cs with
+        | .w w :: r => if preps.contains w || [w!"that", w!"which", w!"such", w!"whose"].contains w then 0 else headLen f r + 1
+        | .p 45 :: r => headLen f r + 1
+        | .m _ :: .p 45 :: r => headLen f r + 2
+        | _ => 0
+    let k := headLen (np.length + 1) np
+    let afterComp := (np.drop k).drop 2
+    if afterComp.any (fun c => match c with | .m _ => true | _ => false) then
+      return [.w w!"for", .w w!"every"] ++ np.take k ++ [.m [.id v]] ++ np.drop k ++ [.p 44, .m [.id v]] ++ r1
+    return [.w w!"for", .w w!"every"] ++ withVarAt np v ++ [.p 44, .m [.id v]] ++ r1
+  match firstFormula.bind (np[·]?) with
+  | some (.m [.id v]) => some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.id v]] ++ r1)
+  | some (.m [.cmd v]) => some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.cmd v]] ++ r1)
+  -- (`every integer $n\ge2$ is …`: the variable of the condition)
+  | some (.m ts) =>
+    match Math.parseFormula ts with
+    | some (.chain (.id v) (_ :: _)) => some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.id v]] ++ r1)
+    | _ =>
+      -- (`every prime $p\equiv1\pmod4$ is …`: the variable of the congruence)
+      match ts with
+      | .id v :: .cmd e :: _ => if e == w!"equiv" then some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.id v]] ++ r1) else none
+      | _ =>
+        -- (`every integer greater than $1$ is …`: a bound after a comparison, the object has a
+        -- variable of its own)
+        let afterThan := match np.findIdx? (fun c => match c with | .m _ => true | _ => false) with
+          | some (i + 1) => match np[i]? with | some (.w w) => w == w!"than" | _ => false
+          | _ => false
+        if !afterThan then none else
+        let v : Codes := w!"ve"
+        some ([.w w!"for", .w w!"every"] ++ withVarAt np v ++ [.p 44, .m [.id v]] ++ r1)
+  | some _ => none
+  | none =>
+    -- `Every Harshad number is a positive integer.`: a noun after `is a`, of an object
+    -- that the sentence does not name (a variable of its own)
+    let r2 ← kw [w!"is"] r1
+    -- (or an adjective with a formula, `is $2$-colorable`; or any predicate of a noun phrase
+    -- with a relative clause, `every integer that is not prime is …`)
+    let relative := match (withVarAt np w!"ve").getLast? with
+      | some (.m [.id x]) => x != w!"ve"
+      | _ => true
+    -- (or a comparison, `is equal to $2$`, `is at most $n$`)
+    let compares := [[w!"equal", w!"to"], [w!"less", w!"than"], [w!"greater", w!"than"], [w!"at", w!"most"],
+      [w!"at", w!"least"], [w!"not", w!"equal", w!"to"], [w!"different", w!"from"], [w!"smaller", w!"than"],
+      [w!"larger", w!"than"], [w!"bigger", w!"than"]]
+    let _ ← kw [w!"a"] r2 <|> kw [w!"an"] r2 <|> anyKw compares r2 <|> (match r2 with
+      | .m _ :: .p 45 :: .w _ :: _ => some r2
+      -- (any predicate of a noun phrase with such an adjective, `every $\tau$-open set is open
+      -- in $\sigma$`)
+      | _ => if relative || adjFormula then some r2 else none)
+    if np.isEmpty then none
+    let v : Codes := w!"ve"
+    some ([.w w!"for", .w w!"every"] ++ withVarAt np v ++ [.p 44, .m [.id v]] ++ r1)
+
+/-- `every NP is …` as a hypothesis (`Suppose that every $\sigma$-open set is $\tau$-open`, `if
+every subset of $X$ that is open in $\sigma$ is open in $\tau$, then …`), where no form of `clause`
+reads it: the statement about each object of the noun phrase, as `everyIsSent` reads the
+sentence `Every NP is ….` -/
+def everyIsClause (cs : List Chunk) : Option (Clause × List Chunk) := do
+  let out ← everyIsSent cs
+  let body := out.drop 2
+  -- (`NP , $x$ is …`: the noun phrase with its variable, and the clause about it)
+  let k ← (List.range body.length).find? fun i =>
+    match (body[i]? : Option Chunk), (body[i + 1]? : Option Chunk), (body[i + 2]? : Option Chunk) with
+    | some (.p 44), some (.m _), some (.w w) => w == w!"is"
+    | _, _, _ => false
+  let np := body.take k
+  if np.isEmpty then none
+  let (c, r) ← clause0 (body.drop (k + 1))
+  some (.forEveryNP c np, r)
+
 /-- `CLAUSE and CLAUSE [and CLAUSE]`, the hypothesis of `if …, then …`: each clause read on
 its own (`if $f$ is continuous and $g$ is dominated by $f$, then …`). -/
 def andClauses (cs : List Chunk) : Option (Clause × List Chunk) := do
-  let (c, r) ← clause cs
+  let (c, r) ← clause cs <|> everyIsClause cs
   let rec more : Nat → List Chunk → List Clause → List Clause × List Chunk
     | 0, r, acc => (acc.reverse, r)
     | f + 1, r, acc =>
-      match (do let r1 ← kw [w!"and"] r; clause r1) with
+      match (do let r1 ← kw [w!"and"] r; clause r1 <|> everyIsClause r1) with
       | some (c', r2) => more f r2 (c' :: acc)
       | none => (acc.reverse, r)
   let (rest, r') := more 4 r []
@@ -5800,10 +5933,6 @@ def descSent (b : Option Bind) (cs : List Chunk) : Option Sent :=
     let (s, r1) ← formula r
     finish s r1)
 
-/-- The first of the phrases that the chunks begin with: the rest. -/
-def anyKw (ps : List (List Codes)) (cs : List Chunk) : Option (List Chunk) :=
-  ps.findSome? fun p => kw p cs
-
 /-- `Throughout, $p$ and $q$ denote integers.`, `In this paper, the letters $s,t$ always
 denote integers.`, `Here and below, $d$ is an integer.`: a convention about letters. -/
 def lettersSent (cs : List Chunk) : Option Sent := do
@@ -5841,7 +5970,7 @@ of the heading of a case. -/
 def hypClauses : Nat → List Chunk → List Clause → Option (List Clause × List Chunk)
   | 0, _, _ => none
   | f + 1, cs, acc => do
-    let (h, r) ← clause cs
+    let (h, r) ← clause cs <|> everyIsClause cs
     let more (r : List Chunk) : Option (List Chunk) := kw [w!"and", w!"that"] r <|> kw [w!"and"] r
     match more r <|> (punct 44 r >>= more) with
     | some r' => hypClauses f r' (h :: acc)
@@ -6781,82 +6910,6 @@ def everySatisfies (cs : List Chunk) : Option (List Chunk) := do
   let r2 ← kw [w!"satisfies"] r1 <|> kw [w!"obeys"] r1
   some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44] ++ r2)
 
-/-- `Every NP $x$ is …` as `For every NP $x$, $x$ is …` (`Every cyclic group $G$ is
-abelian.`): the noun phrase ends with its variable. -/
-def everyIsSent (cs : List Chunk) : Option (List Chunk) := do
-  let r ← kw [w!"every"] cs
-  let (np, r1) ← chunksUntilV [w!"is"] r []
-  let _ ← kw [w!"is"] r1
-  -- (the variable: the first formula, after the noun; a modifier may follow it, `every point
-  -- $P$ lying on $\Gamma$ is …`)
-  -- (a formula after a preposition is a complement, `every subgroup of $G$ is normal`: the
-  -- object has a variable of its own)
-  let preps := [w!"of", w!"in", w!"on", w!"over", w!"to", w!"from", w!"with", w!"at", w!"by", w!"for"]
-  let firstAfterPrep : Bool := match np.findIdx? (fun c => match c with | .m _ => true | _ => false) with
-    | some (i + 1) => match np[i]? with
-      -- (also after a word that takes an object, `every open set containing $x$`)
-      | some (.w w) => preps.contains w || [w!"containing", w!"than", w!"modulo", w!"dividing", w!"divisible", w!"through",
-          w!"between", w!"without", w!"into", w!"onto", w!"under", w!"except", w!"form"].contains w ||
-          (w.length > 4 && w.drop (w.length - 3) == w!"ing")
-      | _ => false
-    | _ => false
-  if firstAfterPrep && (np.head?.map (fun c => match c with | .w _ => true | _ => false)).getD false then
-    let v : Codes := w!"ve"
-    -- (with a formula after the complement, `every subgroup of $G$ of order $p$`, the variable
-    -- follows the noun's words: `subgroup $x$ of $G$ of order $p$`)
-    let rec headLen : Nat → List Chunk → Nat
-      | 0, _ => 0
-      | f + 1, cs => match cs with
-        | .w w :: r => if preps.contains w || [w!"that", w!"which", w!"such", w!"whose"].contains w then 0 else headLen f r + 1
-        | .p 45 :: r => headLen f r + 1
-        | .m _ :: .p 45 :: r => headLen f r + 2
-        | _ => 0
-    let k := headLen (np.length + 1) np
-    let afterComp := (np.drop k).drop 2
-    if afterComp.any (fun c => match c with | .m _ => true | _ => false) then
-      return [.w w!"for", .w w!"every"] ++ np.take k ++ [.m [.id v]] ++ np.drop k ++ [.p 44, .m [.id v]] ++ r1
-    return [.w w!"for", .w w!"every"] ++ withVarAt np v ++ [.p 44, .m [.id v]] ++ r1
-  match np.find? (fun c => match c with | .m _ => true | _ => false) with
-  | some (.m [.id v]) => some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.id v]] ++ r1)
-  | some (.m [.cmd v]) => some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.cmd v]] ++ r1)
-  -- (`every integer $n\ge2$ is …`: the variable of the condition)
-  | some (.m ts) =>
-    match Math.parseFormula ts with
-    | some (.chain (.id v) (_ :: _)) => some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.id v]] ++ r1)
-    | _ =>
-      -- (`every prime $p\equiv1\pmod4$ is …`: the variable of the congruence)
-      match ts with
-      | .id v :: .cmd e :: _ => if e == w!"equiv" then some ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .m [.id v]] ++ r1) else none
-      | _ =>
-        -- (`every integer greater than $1$ is …`: a bound after a comparison, the object has a
-        -- variable of its own)
-        let afterThan := match np.findIdx? (fun c => match c with | .m _ => true | _ => false) with
-          | some (i + 1) => match np[i]? with | some (.w w) => w == w!"than" | _ => false
-          | _ => false
-        if !afterThan then none else
-        let v : Codes := w!"ve"
-        some ([.w w!"for", .w w!"every"] ++ withVarAt np v ++ [.p 44, .m [.id v]] ++ r1)
-  | some _ => none
-  | none =>
-    -- `Every Harshad number is a positive integer.`: a noun after `is a`, of an object
-    -- that the sentence does not name (a variable of its own)
-    let r2 ← kw [w!"is"] r1
-    -- (or an adjective with a formula, `is $2$-colorable`; or any predicate of a noun phrase
-    -- with a relative clause, `every integer that is not prime is …`)
-    let relative := match (withVarAt np w!"ve").getLast? with
-      | some (.m [.id x]) => x != w!"ve"
-      | _ => true
-    -- (or a comparison, `is equal to $2$`, `is at most $n$`)
-    let compares := [[w!"equal", w!"to"], [w!"less", w!"than"], [w!"greater", w!"than"], [w!"at", w!"most"],
-      [w!"at", w!"least"], [w!"not", w!"equal", w!"to"], [w!"different", w!"from"], [w!"smaller", w!"than"],
-      [w!"larger", w!"than"], [w!"bigger", w!"than"]]
-    let _ ← kw [w!"a"] r2 <|> kw [w!"an"] r2 <|> anyKw compares r2 <|> (match r2 with
-      | .m _ :: .p 45 :: .w _ :: _ => some r2
-      | _ => if relative then some r2 else none)
-    if np.isEmpty then none
-    let v : Codes := w!"ve"
-    some ([.w w!"for", .w w!"every"] ++ withVarAt np v ++ [.p 44, .m [.id v]] ++ r1)
-
 /-- `All NOUNS … are ADJ` (`All eigenvalues of $A$ are real.`, `All primes greater than $2$
 are odd.`) as `Every NOUNS … is ADJ`: each of them (not with words said of them together,
 `distinct`, `pairwise coprime`, `equal`). -/
@@ -6865,7 +6918,11 @@ def allAreSent (cs : List Chunk) : Option (List Chunk) := do
   let r := (kw [w!"the"] r).getD r
   let (np, r1) ← chunksUntilV [w!"are"] r []
   let r2 ← kw [w!"are"] r1
-  if np.isEmpty || !(np.head?.any fun c => match c with | .w _ => true | _ => false) then none
+  -- (it begins with a word, or with the formula of an adjective, `all $\tau$-open sets`)
+  let wordHead : Bool := match np with
+    | .w _ :: _ | .m _ :: .p 45 :: .w _ :: _ => true
+    | _ => false
+  if np.isEmpty || !wordHead then none
   let together := [w!"distinct", w!"equal", w!"consecutive", w!"coprime", w!"pairwise", w!"different", w!"collinear",
     w!"concurrent", w!"disjoint", w!"independent", w!"identically", w!"orthogonal", w!"mutually", w!"relatively",
     w!"same", w!"comparable", w!"congruent", w!"similar", w!"isomorphic", w!"conjugate", w!"equivalent", w!"parallel",

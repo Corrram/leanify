@@ -26,6 +26,9 @@ tests/Types/article.tex:102:47: info: claim 24: \forall X\in \mathrm{Type},\ \op
 tests/Types/article.tex:106:28: info: claim 25: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ d(y,s)\le d(y,z)+d(z,s))
 tests/Types/article.tex:112:21: info: defines \operatorname{central} (central)
 tests/Types/article.tex:116:21: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \operatorname{central}(1)
-tests/Types/article.tex: 1 definitions, 27 claims
-  results: 51 compiled, 0 failed, 0 prose (of 51)
-  all: 51 compiled, 0 failed, 0 prose (of 51)
+tests/Types/article.tex:122:135: info: claim 27: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{TopologicalSpace}(X),\ \forall z\in \operatorname{TopologicalSpace}(X),\ (\forall s\in X\to \mathrm{Prop},\ \operatorname{Open}_{z}(s)\Rightarrow \operatorname{Open}_{y}(s))\Rightarrow y\le z
+tests/Types/article.tex:126:44: info: claim 28: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X,\ y(s)\land z(s)\Rightarrow y(s)
+tests/Types/article.tex:130:65: info: claim 29: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{TopologicalSpace}(X),\ \operatorname{T_2}(y)\Rightarrow (\forall z\in X\to \mathrm{Prop},\ \operatorname{Compact}_{y}(z)\Rightarrow \operatorname{Closed}_{y}(z))
+tests/Types/article.tex: 1 definitions, 30 claims
+  results: 58 compiled, 0 failed, 0 prose (of 58)
+  all: 58 compiled, 0 failed, 0 prose (of 58)

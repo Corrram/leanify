@@ -66,6 +66,15 @@ example : claim25 = (∀ (X : Type) [MetricSpace X] (x y z : X), dist x z ≤ di
 example : @central = fun (G : Type) [Group G] (g : G) => ∀ h : G, g * h = h * g := rfl
 example : claim26 = (∀ (G : Type) [Group G], central (1 : G)) := rfl
 
+/-! ## Wordings: an adjective with a formula in a hypothesis, several subsets, a named
+Hausdorff topology -/
+
+example : claim27 = (∀ (X : Type) (τ₁ τ₂ : TopologicalSpace X),
+    (∀ (U : Set X), IsOpen[τ₂] U → IsOpen[τ₁] U) → τ₁ ≤ τ₂) := rfl
+example : claim28 = (∀ (X : Type) (A B : Set X) (x : X), x ∈ A ∧ x ∈ B → x ∈ A) := rfl
+example : claim29 = (∀ (X : Type) (τ : TopologicalSpace X), @T2Space X τ →
+    ∀ (K : Set X), @IsCompact X τ K → IsClosed[τ] K) := rfl
+
 /-! ## Nothing in these claims can fail to be defined -/
 
 example : meaningful0 = True := rfl
@@ -83,5 +92,7 @@ example : claim21 := fun _ _ _ U hU h => h U hU
 example : claim24 := fun _ _ x y => dist_comm x y
 example : claim25 := fun _ _ x y z => dist_triangle x y z
 example : claim26 := fun _ _ _ => by simp
+example : claim27 := fun _ _ _ h => h
+example : claim29 := fun _ τ h K hK => @IsCompact.isClosed _ τ h K hK
 
 end Types.Stated

@@ -63,4 +63,10 @@ theorem proof25 : obligation25 := ⟨trivial, fun _ _ x y z => dist_triangle x y
 
 theorem proof26 : obligation26 := ⟨trivial, fun _ _ h => by simp⟩
 
+/-! ## Wordings -/
+
+theorem proof27 : obligation27 := ⟨trivial, fun _ _ _ h => h⟩
+theorem proof28 : obligation28 := ⟨trivial, fun _ _ _ _ h => h.1⟩
+theorem proof29 : obligation29 := ⟨trivial, fun _ τ h K hK => @IsCompact.isClosed _ τ h K hK⟩
+
 end Types.Proofs
