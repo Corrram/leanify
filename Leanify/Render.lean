@@ -298,7 +298,16 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
         | _ => none
       if let some s := against then s else
       -- `#1` and `#2` in the name stand for the two arguments
-      if (n.splitOn "#1").length > 1 then (n.replace "#1" (x.texCore cs gs ls)).replace "#2" (y.texCore cs gs ls)
+      if (n.splitOn "#1").length > 1 then
+        -- (an operation written between its arguments, the join and the meet of a lattice: an
+        -- argument that is such an operation is in parentheses, `(a\vee b)\wedge c`)
+        let between : List String := ["#1\\vee #2", "#1\\wedge #2"]
+        let arg (a : Tm) : String :=
+          let t := a.texCore cs gs ls
+          match a with
+          | .app (.app (.const j) _) _ => if between.contains n && between.contains (cs.getD j "") then "(" ++ t ++ ")" else t
+          | _ => t
+        (n.replace "#1" (arg x)).replace "#2" (arg y)
       else (Tm.app (.const i) x).texCore cs gs ls ++ "(" ++ y.texCore cs gs ls ++ ")"
   | .app (.const i) x =>
     let n := cs.getD i s!"c_{i}"

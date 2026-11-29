@@ -2089,6 +2089,57 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | real hilbert space | a complete real inner product space |
 | module | over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`) |
 | vector space | over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$` (Mathlib `AddCommGroup V`, `Module K V`) |
+| semigroup | (Mathlib `Semigroup`) |
+| commutative monoid | (Mathlib `CommMonoid`) |
+| abelian monoid | (Mathlib `CommMonoid`) |
+| division ring | (Mathlib `DivisionRing`) |
+| skew field | (Mathlib `DivisionRing`) |
+| integral domain | a commutative ring without zero divisors, with `0 ≠ 1` (Mathlib `CommRing`, `IsDomain`) |
+| domain | a ring without zero divisors, with `0 ≠ 1` (Mathlib `Ring`, `IsDomain`) |
+| principal ideal domain | (Mathlib `CommRing`, `IsDomain`, `IsPrincipalIdealRing`) |
+| unique factorization domain | (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`) |
+| factorial ring | a unique factorization domain |
+| euclidean domain | (Mathlib `EuclideanDomain`) |
+| local ring | a commutative ring with one maximal ideal (Mathlib `CommRing`, `IsLocalRing`) |
+| polish space | (Mathlib `PolishSpace`) |
+| baire space | (Mathlib `BaireSpace`) |
+| topological group | (Mathlib `Group`, `TopologicalSpace`, `IsTopologicalGroup`) |
+| topological ring | (Mathlib `Ring`, `TopologicalSpace`, `IsTopologicalRing`) |
+| topological vector space | over the real numbers (Mathlib `AddCommGroup`, `Module ℝ`, `TopologicalSpace`, `IsTopologicalAddGroup`, `ContinuousSMul ℝ`) |
+| locally convex space | over the real numbers: a topological vector space that is locally convex (Mathlib `LocallyConvexSpace ℝ`) |
+| measurable space | (Mathlib `MeasurableSpace`) |
+| barrelled space | over the real numbers: a topological vector space that is barrelled (Mathlib `BarrelledSpace ℝ`) |
+| locally compact group | a topological group that is locally compact |
+| compact group | a topological group that is compact |
+| profinite group | a topological group that is compact, Hausdorff and totally disconnected (the conditions of Mathlib's `ProfiniteGrp`) |
+| stone space | a compact, Hausdorff, totally disconnected space (the conditions of Mathlib's `Profinite`) |
+| profinite space | a Stone space |
+| ultrametric space | (Mathlib `MetricSpace`, `IsUltrametricDist`) |
+| number field | (Mathlib `Field`, `NumberField`) |
+| ordered field | a field with a linear order that its operations respect (Mathlib `Field`, `LinearOrder`, `IsStrictOrderedRing`) |
+| dedekind domain | (Mathlib `CommRing`, `IsDedekindDomain`) |
+| discrete valuation ring | (Mathlib `CommRing`, `IsDomain`, `IsDiscreteValuationRing`) |
+| valuation ring | (Mathlib `CommRing`, `IsDomain`, `ValuationRing`) |
+| bézout domain | (Mathlib `CommRing`, `IsDomain`, `IsBezout`) |
+| bezout domain | (Mathlib `CommRing`, `IsDomain`, `IsBezout`) |
+| regular local ring | (Mathlib `CommRing`, `IsRegularLocalRing`) |
+| heyting algebra | (Mathlib `HeytingAlgebra`) |
+| normed ring | (Mathlib `NormedRing`) |
+| normed field | (Mathlib `NormedField`) |
+| normed algebra | over a normed field `K` of the article (Mathlib `NormedRing A`, `NormedAlgebra K A`) |
+| banach algebra | over a normed field `K` of the article: a complete normed algebra |
+| real normed algebra | (Mathlib `NormedRing`, `NormedAlgebra ℝ`) |
+| real banach algebra | a complete real normed algebra |
+| complex normed algebra | (Mathlib `NormedRing`, `NormedAlgebra ℂ`) |
+| complex banach algebra | a complete complex normed algebra |
+| $C^*$-algebra | `$C^*$-algebra`: a complete complex normed algebra with a star for which `‖a* a‖ = ‖a‖²` (Mathlib `NormedRing`, `NormedAlgebra ℂ`, `CompleteSpace`, `StarRing`, `CStarRing`, `StarModule ℂ`) |
+| $C^{*}$-algebra | as `$C^*$-algebra` |
+| lattice | (Mathlib `Lattice`) |
+| distributive lattice | (Mathlib `DistribLattice`) |
+| complete lattice | (Mathlib `CompleteLattice`) |
+| boolean algebra | (Mathlib `BooleanAlgebra`) |
+| lie algebra | over a commutative ring or a field `K` of the article: `a Lie algebra $L$ over $K$` (Mathlib `LieRing L`, `LieAlgebra K L`) |
+| lie ring | (Mathlib `LieRing`) |
 | complex vector space | over the complex numbers (Mathlib `AddCommGroup V`, `Module ℂ V`) |
 | complex normed space | (Mathlib `NormedAddCommGroup`, `NormedSpace ℂ`) |
 | complex banach space | a complete complex normed space |
@@ -2114,10 +2165,76 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | connected | (Mathlib `ConnectedSpace`) |
 | discrete | (Mathlib `DiscreteTopology`) |
 | complete | of a metric space or a normed space (Mathlib `CompleteSpace`) |
+| finitely generated | of a group (Mathlib `Group.FG`) |
+| cyclic | of a group (Mathlib `IsCyclic`) |
+| simple | of a group (Mathlib `IsSimpleGroup`) |
+| nilpotent | of a group (Mathlib `Group.IsNilpotent`) |
+| solvable | of a group (Mathlib `Group.IsSolvable`) |
+| soluble | of a group (Mathlib `Group.IsSolvable`) |
+| finitely presented | of a group (Mathlib `Group.IsFinitelyPresented`) |
+| local | of a ring (Mathlib `IsLocalRing`) |
+| noetherian | of a ring (Mathlib `IsNoetherianRing`) |
+| artinian | of a ring (Mathlib `IsArtinianRing`) |
+| reduced | of a ring: no nilpotent element but `0` (Mathlib `IsReduced`) |
+| simple | of a ring (Mathlib `IsSimpleRing`) |
+| semisimple | of a ring (Mathlib `IsSemisimpleRing`) |
+| algebraically closed | of a field (Mathlib `IsAlgClosed`) |
+| perfect | of a field (Mathlib `PerfectField`) |
+| of characteristic zero | of a ring or a field (Mathlib `CharZero`) |
+| locally compact | (Mathlib `LocallyCompactSpace`) |
+| second countable | (Mathlib `SecondCountableTopology`) |
+| second-countable | (Mathlib `SecondCountableTopology`) |
+| first countable | (Mathlib `FirstCountableTopology`) |
+| first-countable | (Mathlib `FirstCountableTopology`) |
+| separable | of a topological space: a countable dense subset (Mathlib `TopologicalSpace.SeparableSpace`) |
+| normal | of a topological space (Mathlib `NormalSpace`) |
+| regular | of a topological space (Mathlib `RegularSpace`) |
+| totally disconnected | (Mathlib `TotallyDisconnectedSpace`) |
+| path-connected | (Mathlib `PathConnectedSpace`) |
+| path connected | (Mathlib `PathConnectedSpace`) |
+| locally connected | (Mathlib `LocallyConnectedSpace`) |
+| polish | (Mathlib `PolishSpace`) |
+| metrizable | (Mathlib `TopologicalSpace.MetrizableSpace`) |
+| sigma-compact | (Mathlib `SigmaCompactSpace`) |
+| $\sigma$-compact | `$\sigma$-compact` (Mathlib `SigmaCompactSpace`) |
+| lindelöf | (Mathlib `LindelofSpace`) |
+| lindelof | (Mathlib `LindelofSpace`) |
+| paracompact | (Mathlib `ParacompactSpace`) |
+| contractible | (Mathlib `ContractibleSpace`) |
+| simply connected | (Mathlib `SimplyConnectedSpace`) |
+| simply-connected | (Mathlib `SimplyConnectedSpace`) |
+| irreducible | of a topological space (Mathlib `IrreducibleSpace`) |
+| completely regular | (Mathlib `CompletelyRegularSpace`) |
+| ultrametric | of a metric space (Mathlib `IsUltrametricDist`) |
+| countable | (Mathlib `Countable`) |
+| uncountable | (Mathlib `Uncountable`) |
+| nontrivial | more than one element (Mathlib `Nontrivial`) |
+| non-trivial | more than one element (Mathlib `Nontrivial`) |
+| free | of a group (Mathlib `IsFreeGroup`) |
+| torsion-free | of a group (Mathlib `IsMulTorsionFree`) |
+| torsion free | of a group (Mathlib `IsMulTorsionFree`) |
+| archimedean | of an ordered field (Mathlib `Archimedean`) |
+| separably closed | of a field (Mathlib `IsSepClosed`) |
+| integrally closed | of a commutative ring (Mathlib `IsIntegrallyClosed`) |
+| jacobson | of a commutative ring (Mathlib `IsJacobsonRing`) |
+| modular | of a lattice (Mathlib `IsModularLattice`) |
+| densely ordered | of an ordered set (Mathlib `DenselyOrdered`) |
+| proper | of a metric space: its closed balls are compact (Mathlib `ProperSpace`) |
+| bounded | of a metric space (Mathlib `BoundedSpace`) |
+| locally convex | of a topological vector space over the real numbers (Mathlib `LocallyConvexSpace ℝ`) |
+| barrelled | of a topological vector space over the real numbers (Mathlib `BarrelledSpace ℝ`) |
+| nilpotent | of a Lie algebra (Mathlib `LieRing.IsNilpotent`) |
+| solvable | of a Lie algebra (Mathlib `LieAlgebra.IsSolvable`) |
+| free | of a module (Mathlib `Module.Free K V`) |
+| projective | of a module (Mathlib `Module.Projective K V`) |
+| flat | of a module over a commutative ring (Mathlib `Module.Flat K V`) |
+| torsion-free | of a module (Mathlib `Module.IsTorsionFree K V`) |
+| torsion free | of a module (Mathlib `Module.IsTorsionFree K V`) |
 | finite-dimensional | of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`) |
 | finite dimensional | (Mathlib `Module.Finite K V`) |
 | abelian | said of a type with a multiplication (`$G$ is abelian`): `∀ a b, a * b = b * a` |
 | commutative | said of a type with a multiplication (`$R$ is commutative`): `∀ a b, a * b = b * a` |
+| abelian | of a Lie algebra: `[a,b] = 0` for all `a`, `b` (Mathlib `IsLieAbelian`) |
 | isomorphic to $x$ | of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`) |
 | isomorphic to $x$ | of two rings (Mathlib `Nonempty (R ≃+* S)`) |
 | isomorphic to $x$ | of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`) |
@@ -2154,6 +2271,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | linear subspace | α → Prop | (Mathlib `Submodule K V`) |
 | submodule | α → Prop | of a module (Mathlib `Submodule R M`) |
 | basis | α → Prop | a linearly independent subset that spans the space |
+| measurable subset | α → Prop | of a measurable space (Mathlib `MeasurableSet`) |
+| measurable set | α → Prop | (Mathlib `MeasurableSet`) |
 | subalgebra | α → Prop | of an algebra: a subset that is a `Subalgebra K A` of Mathlib |
 | map | α → β | a map from one type to another, where its signature was stated before: `$f$ is an open map` |
 | function | α → β | as `map` |
@@ -2199,6 +2318,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | cauchy | ℝ → α | of a sequence in a metric space (Mathlib `CauchySeq`) |
 | bounded | ℝ → α | of a sequence in a metric space: its terms lie in a ball (Mathlib `Bornology.IsBounded (Set.range x)`) |
 | with a convergent subsequence | ℝ → α | `x_{φ(n)} → l` for some strictly increasing `φ : ℕ → ℕ` and some point `l` |
+| measurable | α → β | of a map between measurable spaces (Mathlib `Measurable`) |
+| measurable | α → Prop | of a subset of a measurable space (Mathlib `MeasurableSet`) |
 | linearly independent | α → Prop | of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements) |
 | bounded above | α → Prop | of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`) |
 | bounded below | α → Prop | (Mathlib `BddBelow`) |
@@ -2234,6 +2355,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | range of $a$ | (α → β) → β → Prop | (Mathlib `Set.range`) |
 | kernel of $a$ | (α → β) → α → Prop | of a homomorphism of groups: the set of the elements that it sends to `1` |
 | kernel of $a$ | (α → β) → α → Prop | of a linear map between two modules or vector spaces: the set of the elements that it sends to `0` |
+| join of $a$ and $b$ | α → α → α | of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`) |
+| meet of $a$ and $b$ | α → α → α | their greatest lower bound (Mathlib `a ⊓ b`) |
 | span of $a$ | (α → Prop) → α → Prop | of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set) |
 | linear span of $a$ | (α → Prop) → α → Prop | (Mathlib `Submodule.span K s`) |
 | dimension of $a$ | (α → Prop) → ℝ | of a vector space or of a subset of one: the dimension of its span, `0` where that is infinite (Mathlib `Module.finrank K`) |
@@ -2244,6 +2367,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{@smul}$ | α | `cx`, `c\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`) |
 | $\operatorname{@smul}$ | α | `cv`, `c\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`) |
 | $\operatorname{@inner}$ | α | `\langle x,y\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`) |
+| $\sqcup$ | α | `a\vee b`, `a\sqcup b` of two elements of a lattice: their join (Mathlib `a ⊔ b`) |
+| $\sqcap$ | α | `a\wedge b`, `a\sqcap b` of two elements of a lattice: their meet (Mathlib `a ⊓ b`) |
+| $x^*$ | α | `a^*`, `a^{*}`, `a^\ast` of an element of a ring with a star, such as a C*-algebra (Mathlib `star a`) |
+| $\operatorname{@bracket}$ | α | `[x,y]` of two elements of a Lie algebra: their bracket (Mathlib `⁅x, y⁆`) |
 | $\operatorname{@inner}$ | α | `\langle x,y\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`) |
 | $\dim$ | α → Prop | `\dim V`, `\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`) |
 | $\le$ | α | `x\le y` (`x\ge y`) in an ordered set |
@@ -2303,10 +2430,98 @@ maps `α → β`, between two such types (or from one into the numbers):
 | normed field | `NormedField` | `Field`, `MetricSpace` |  |
 | normed space | `NormedSpace` | `Module` |  |
 | inner product space | `InnerProductSpace` | `NormedSpace` |  |
+| finitely generated | `Group.FG` |  |  |
+| cyclic | `IsCyclic` |  |  |
+| simple | `IsSimpleGroup` |  |  |
+| nilpotent | `Group.IsNilpotent` |  |  |
+| solvable | `Group.IsSolvable` |  |  |
+| finitely presented | `Group.IsFinitelyPresented` |  |  |
+| domain | `IsDomain` |  |  |
+| local | `IsLocalRing` |  |  |
+| noetherian | `IsNoetherianRing` |  |  |
+| artinian | `IsArtinianRing` |  |  |
+| principal ideal ring | `IsPrincipalIdealRing` |  |  |
+| unique factorization | `UniqueFactorizationMonoid` |  |  |
+| reduced | `IsReduced` |  |  |
+| division ring | `DivisionRing` | `Ring`, `Inv` |  |
+| algebraically closed | `IsAlgClosed` |  |  |
+| perfect | `PerfectField` |  |  |
+| characteristic zero | `CharZero` |  |  |
+| euclidean domain | `EuclideanDomain` | `CommRing` |  |
+| simple | `IsSimpleRing` |  |  |
+| semisimple | `IsSemisimpleRing` |  |  |
+| locally compact | `LocallyCompactSpace` |  |  |
+| second countable | `SecondCountableTopology` |  |  |
+| first countable | `FirstCountableTopology` |  |  |
+| separable | `TopologicalSpace.SeparableSpace` |  |  |
+| normal | `NormalSpace` |  |  |
+| regular | `RegularSpace` |  |  |
+| T1 | `T1Space` |  |  |
+| totally disconnected | `TotallyDisconnectedSpace` |  |  |
+| path-connected | `PathConnectedSpace` |  |  |
+| locally connected | `LocallyConnectedSpace` |  |  |
+| Polish | `PolishSpace` |  |  |
+| metrizable | `TopologicalSpace.MetrizableSpace` |  |  |
+| Baire | `BaireSpace` |  |  |
+| sigma-compact | `SigmaCompactSpace` |  |  |
+| Lindelof | `LindelofSpace` |  |  |
+| proper | `ProperSpace` |  |  |
+| bounded | `BoundedSpace` |  |  |
+| semigroup | `Semigroup` | `Mul` |  |
+| commutative monoid | `CommMonoid` | `Monoid` |  |
+| lattice | `Lattice` | `PartialOrder` |  |
+| distributive lattice | `DistribLattice` | `Lattice` |  |
+| complete lattice | `CompleteLattice` | `Lattice` |  |
+| boolean algebra | `BooleanAlgebra` | `DistribLattice`, `HeytingAlgebra` |  |
+| measurable space | `MeasurableSpace` |  |  |
+| topological group | `IsTopologicalGroup` |  |  |
+| topological ring | `IsTopologicalRing` |  |  |
+| topological additive group | `IsTopologicalAddGroup` |  |  |
+| continuous scalar multiplication | `ContinuousSMul` |  |  |
+| locally convex | `LocallyConvexSpace` |  |  |
+| normed ring | `NormedRing` | `Ring`, `NormedAddCommGroup` |  |
+| normed algebra | `NormedAlgebra` | `Algebra`, `NormedSpace` |  |
+| star ring | `StarRing` |  |  |
+| C*-ring | `CStarRing` |  |  |
+| star module | `StarModule` |  |  |
+| Lie ring | `LieRing` | `AddCommGroup` |  |
+| Lie algebra | `LieAlgebra` | `Module` |  |
+| nilpotent | `LieRing.IsNilpotent` |  |  |
+| solvable | `LieAlgebra.IsSolvable` |  |  |
+| free | `Module.Free` |  |  |
+| projective | `Module.Projective` |  |  |
+| barrelled | `BarrelledSpace` |  |  |
+| number field | `NumberField` |  |  |
+| Dedekind domain | `IsDedekindDomain` |  |  |
+| discrete valuation ring | `IsDiscreteValuationRing` |  |  |
+| valuation ring | `ValuationRing` |  |  |
+| ordered ring | `IsStrictOrderedRing` |  |  |
+| paracompact | `ParacompactSpace` |  |  |
+| contractible | `ContractibleSpace` |  |  |
+| simply connected | `SimplyConnectedSpace` |  |  |
+| irreducible | `IrreducibleSpace` |  |  |
+| completely regular | `CompletelyRegularSpace` |  |  |
+| countable | `Countable` |  |  |
+| uncountable | `Uncountable` |  |  |
+| nontrivial | `Nontrivial` |  |  |
+| free | `IsFreeGroup` |  |  |
+| archimedean | `Archimedean` |  |  |
+| Bézout ring | `IsBezout` |  |  |
+| separably closed | `IsSepClosed` |  |  |
+| modular | `IsModularLattice` |  |  |
+| Jacobson ring | `IsJacobsonRing` |  |  |
+| regular local ring | `IsRegularLocalRing` |  |  |
+| ultrametric | `IsUltrametricDist` |  |  |
+| integrally closed | `IsIntegrallyClosed` |  |  |
+| flat | `Module.Flat` |  |  |
+| torsion-free | `Module.IsTorsionFree` |  |  |
+| torsion-free | `IsMulTorsionFree` |  |  |
+| densely ordered | `DenselyOrdered` |  |  |
+| Heyting algebra | `HeytingAlgebra` | `DistribLattice` |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
-* ℝ: `Field`, `MetricSpace`
+* ℝ: `Field`, `MetricSpace`, `RCLike`
 * $\mathbb{C}$: `RCLike`
 
 ## `metricspaces`

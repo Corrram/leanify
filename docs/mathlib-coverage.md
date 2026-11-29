@@ -154,7 +154,14 @@ reduced.`). What these fields need beyond that are types built from types (`Subg
 `G →* H`, quotients) and types that depend on numbers. Modules and vector spaces over a ring
 or a field of the article are read (`tests/TypeModules`), and sequences of elements of a
 type with their limits (`tests/TypeSeqs`), algebras over a commutative ring or a field, and
-spaces over the complex numbers (`tests/TypeComplex`).
+spaces over the complex numbers (`tests/TypeComplex`). The nouns and adjectives for the kinds
+of structure that Mathlib has as classes are read too (`tests/TypeKinds`): rings and fields
+by a property (integral, principal ideal, Dedekind and unique factorization domains, number
+fields), properties of groups and of topological spaces, topological groups and vector
+spaces, normed algebras and C*-algebras, Lie algebras, lattices and measurable spaces; and a
+noun said of a type that a sentence has bound (`$R$ is an integral domain`). Every class of
+the vocabulary is checked against Mathlib in `tests/ModelsCheck`: that it is a class, over
+the classes it is said to need, and gives the classes it is said to give.
 
 ## Part 4: wordings met more than once
 

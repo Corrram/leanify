@@ -38,6 +38,15 @@ table of classes below says, without Mathlib, which notation a type has.
   `isomorphism`; `g\circ f`, `f(A)`, `f^{-1}(B)`, `the image of $A$ under $f$`, `the range
   of $f$`, `the kernel of $\varphi$`. The entries about maps have two type parameters, and
   are read between two types when the article reads a map between them;
+* **the kinds of structure that Mathlib has as classes**: rings and fields by a property
+  (`integral domain`, `principal ideal domain`, `Dedekind domain`, `number field`), properties
+  of a group (`cyclic`, `nilpotent`, `solvable`, `finitely generated`), of a topological
+  space (`Polish`, `separable`, `normal`, `paracompact`, `$\sigma$-compact`), topological
+  groups and vector spaces, normed algebras and `$C^*$-algebras` with the star `a^*`, Lie
+  algebras with the bracket `[x,y]`, lattices with `join` and `meet`, measurable spaces. A
+  property is a class that is a statement (`prop`), which a binder states as a hypothesis;
+  a noun or an adjective said of a type that a sentence has bound (`$R$ is an integral
+  domain`, `$R$ is noetherian`) states the properties that the binder has not stated;
 * **what the structure of a type is said to be**: `$G$ is abelian`, `$R$ is commutative`, of
   a type with a multiplication: `∀ a b, a * b = b * a` (the nouns `abelian group` and
   `commutative ring` bind a type with the class);
@@ -124,7 +133,108 @@ def classes : List TyCon := [
   { name := w!"real or complex numbers", lean := w!"RCLike", gives := [39] },                            -- 38
   { name := w!"normed field", lean := w!"NormedField", gives := [12, 15] },                              -- 39
   { name := w!"normed space", lean := w!"NormedSpace", args := [.par 1], needs := [26], argNeeds := [39], gives := [35] }, -- 40
-  { name := w!"inner product space", lean := w!"InnerProductSpace", args := [.par 1], needs := [26], argNeeds := [38], gives := [40] }] -- 41
+  { name := w!"inner product space", lean := w!"InnerProductSpace", args := [.par 1], needs := [26], argNeeds := [38], gives := [40] }, -- 41
+  -- (properties of a group)
+  { name := w!"finitely generated", lean := w!"Group.FG", needs := [4], prop := true },                  -- 42
+  { name := w!"cyclic", lean := w!"IsCyclic", needs := [4], prop := true },                              -- 43
+  { name := w!"simple", lean := w!"IsSimpleGroup", needs := [4], prop := true },                         -- 44
+  { name := w!"nilpotent", lean := w!"Group.IsNilpotent", needs := [4], prop := true },                  -- 45
+  { name := w!"solvable", lean := w!"Group.IsSolvable", needs := [4], prop := true },                    -- 46
+  { name := w!"finitely presented", lean := w!"Group.IsFinitelyPresented", needs := [4], prop := true }, -- 47
+  -- (properties of a ring and of a field, and rings with more structure)
+  { name := w!"domain", lean := w!"IsDomain", needs := [10], prop := true },                             -- 48
+  { name := w!"local", lean := w!"IsLocalRing", needs := [10], prop := true },                           -- 49
+  { name := w!"noetherian", lean := w!"IsNoetherianRing", needs := [10], prop := true },                 -- 50
+  { name := w!"artinian", lean := w!"IsArtinianRing", needs := [10], prop := true },                     -- 51
+  { name := w!"principal ideal ring", lean := w!"IsPrincipalIdealRing", needs := [10], prop := true },   -- 52
+  { name := w!"unique factorization", lean := w!"UniqueFactorizationMonoid", needs := [11], prop := true }, -- 53
+  { name := w!"reduced", lean := w!"IsReduced", needs := [10], prop := true },                           -- 54
+  { name := w!"division ring", lean := w!"DivisionRing", gives := [10, 2] },                             -- 55
+  { name := w!"algebraically closed", lean := w!"IsAlgClosed", needs := [12], prop := true },            -- 56
+  { name := w!"perfect", lean := w!"PerfectField", needs := [12], prop := true },                        -- 57
+  { name := w!"characteristic zero", lean := w!"CharZero", needs := [10], prop := true },                -- 58
+  { name := w!"euclidean domain", lean := w!"EuclideanDomain", gives := [11] },                          -- 59
+  { name := w!"simple", lean := w!"IsSimpleRing", needs := [10], prop := true },                         -- 60
+  { name := w!"semisimple", lean := w!"IsSemisimpleRing", needs := [10], prop := true },                 -- 61
+  -- (properties of a topological space)
+  { name := w!"locally compact", lean := w!"LocallyCompactSpace", needs := [13], prop := true },         -- 62
+  { name := w!"second countable", lean := w!"SecondCountableTopology", needs := [13], prop := true },    -- 63
+  { name := w!"first countable", lean := w!"FirstCountableTopology", needs := [13], prop := true },      -- 64
+  { name := w!"separable", lean := w!"TopologicalSpace.SeparableSpace", needs := [13], prop := true },   -- 65
+  { name := w!"normal", lean := w!"NormalSpace", needs := [13], prop := true },                          -- 66
+  { name := w!"regular", lean := w!"RegularSpace", needs := [13], prop := true },                        -- 67
+  { name := w!"T1", lean := w!"T1Space", needs := [13], prop := true },                                  -- 68
+  { name := w!"totally disconnected", lean := w!"TotallyDisconnectedSpace", needs := [13], prop := true }, -- 69
+  { name := w!"path-connected", lean := w!"PathConnectedSpace", needs := [13], prop := true },           -- 70
+  { name := w!"locally connected", lean := w!"LocallyConnectedSpace", needs := [13], prop := true },     -- 71
+  { name := w!"Polish", lean := w!"PolishSpace", needs := [13], prop := true },                          -- 72
+  { name := w!"metrizable", lean := w!"TopologicalSpace.MetrizableSpace", needs := [13], prop := true }, -- 73
+  { name := w!"Baire", lean := w!"BaireSpace", needs := [13], prop := true },                            -- 74
+  { name := w!"sigma-compact", lean := w!"SigmaCompactSpace", needs := [13], prop := true },             -- 75
+  { name := w!"Lindelof", lean := w!"LindelofSpace", needs := [13], prop := true },                      -- 76
+  -- (properties of a metric space)
+  { name := w!"proper", lean := w!"ProperSpace", needs := [15], prop := true },                          -- 77
+  { name := w!"bounded", lean := w!"BoundedSpace", needs := [15], prop := true },                        -- 78
+  -- (more structures)
+  { name := w!"semigroup", lean := w!"Semigroup", gives := [0] },                                        -- 79
+  { name := w!"commutative monoid", lean := w!"CommMonoid", gives := [3] },                              -- 80
+  { name := w!"lattice", lean := w!"Lattice", gives := [33] },                                           -- 81
+  { name := w!"distributive lattice", lean := w!"DistribLattice", gives := [81] },                       -- 82
+  { name := w!"complete lattice", lean := w!"CompleteLattice", gives := [81] },                          -- 83
+  { name := w!"boolean algebra", lean := w!"BooleanAlgebra", gives := [82, 129] },                            -- 84
+  { name := w!"measurable space", lean := w!"MeasurableSpace" },                                         -- 85
+  { name := w!"topological group", lean := w!"IsTopologicalGroup", needs := [13, 4], prop := true },     -- 86
+  { name := w!"topological ring", lean := w!"IsTopologicalRing", needs := [13, 10], prop := true },      -- 87
+  { name := w!"topological additive group", lean := w!"IsTopologicalAddGroup", needs := [13, 24], prop := true }, -- 88
+  -- (topological vector spaces, over the real numbers)
+  { name := w!"continuous scalar multiplication", lean := w!"ContinuousSMul", args := [.real], needs := [13, 35], prop := true }, -- 89
+  { name := w!"locally convex", lean := w!"LocallyConvexSpace", args := [.real], needs := [13, 35], prop := true }, -- 90
+  -- (normed rings and algebras, and what a C*-algebra is made of)
+  { name := w!"normed ring", lean := w!"NormedRing", gives := [10, 26] },                                -- 91
+  { name := w!"normed algebra", lean := w!"NormedAlgebra", args := [.par 1], needs := [91], argNeeds := [39], gives := [37, 40] }, -- 92
+  { name := w!"star ring", lean := w!"StarRing", needs := [10] },                                        -- 93
+  { name := w!"C*-ring", lean := w!"CStarRing", needs := [91, 93], prop := true },                       -- 94
+  { name := w!"star module", lean := w!"StarModule", args := [.par 1], needs := [93, 35], argNeeds := [38], prop := true }, -- 95
+  -- (Lie algebras over a commutative ring or a field of the article)
+  { name := w!"Lie ring", lean := w!"LieRing", gives := [24] },                                          -- 96
+  { name := w!"Lie algebra", lean := w!"LieAlgebra", args := [.par 1], needs := [96], argNeeds := [11], gives := [35] }, -- 97
+  { name := w!"nilpotent", lean := w!"LieRing.IsNilpotent", needs := [96], prop := true },               -- 98
+  { name := w!"solvable", lean := w!"LieAlgebra.IsSolvable", needs := [96], prop := true },              -- 99
+  -- (properties of a module over its scalars)
+  { name := w!"free", lean := w!"Module.Free", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- 100
+  { name := w!"projective", lean := w!"Module.Projective", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- 101
+  -- (more properties: of a topological vector space, of a field and of a commutative ring)
+  { name := w!"barrelled", lean := w!"BarrelledSpace", args := [.real], needs := [13, 35], prop := true }, -- 102
+  { name := w!"number field", lean := w!"NumberField", needs := [12], prop := true },                    -- 103
+  { name := w!"Dedekind domain", lean := w!"IsDedekindDomain", needs := [11], prop := true },            -- 104
+  { name := w!"discrete valuation ring", lean := w!"IsDiscreteValuationRing", needs := [11, 48], prop := true }, -- 105
+  { name := w!"valuation ring", lean := w!"ValuationRing", needs := [11, 48], prop := true },            -- 106
+  { name := w!"ordered ring", lean := w!"IsStrictOrderedRing", needs := [10, 33], prop := true },        -- 107
+  -- (of a topological space)
+  { name := w!"paracompact", lean := w!"ParacompactSpace", needs := [13], prop := true },                -- 108
+  { name := w!"contractible", lean := w!"ContractibleSpace", needs := [13], prop := true },              -- 109
+  { name := w!"simply connected", lean := w!"SimplyConnectedSpace", needs := [13], prop := true },       -- 110
+  { name := w!"irreducible", lean := w!"IrreducibleSpace", needs := [13], prop := true },                -- 111
+  { name := w!"completely regular", lean := w!"CompletelyRegularSpace", needs := [13], prop := true },   -- 112
+  -- (of any type)
+  { name := w!"countable", lean := w!"Countable", prop := true },                                        -- 113
+  { name := w!"uncountable", lean := w!"Uncountable", prop := true },                                    -- 114
+  { name := w!"nontrivial", lean := w!"Nontrivial", prop := true },                                      -- 115
+  -- (of a group, of an ordered group, of a ring, of a lattice, of a metric space)
+  { name := w!"free", lean := w!"IsFreeGroup", needs := [4], prop := true },                             -- 116
+  { name := w!"archimedean", lean := w!"Archimedean", needs := [24, 33], prop := true },                 -- 117
+  { name := w!"Bézout ring", lean := w!"IsBezout", needs := [10], prop := true },                        -- 118
+  { name := w!"separably closed", lean := w!"IsSepClosed", needs := [12], prop := true },                -- 119
+  { name := w!"modular", lean := w!"IsModularLattice", needs := [81], prop := true },                    -- 120
+  { name := w!"Jacobson ring", lean := w!"IsJacobsonRing", needs := [11], prop := true },                -- 121
+  { name := w!"regular local ring", lean := w!"IsRegularLocalRing", needs := [11], prop := true },       -- 122
+  { name := w!"ultrametric", lean := w!"IsUltrametricDist", needs := [14], prop := true },               -- 123
+  { name := w!"integrally closed", lean := w!"IsIntegrallyClosed", needs := [11], prop := true },        -- 124
+  { name := w!"flat", lean := w!"Module.Flat", args := [.par 1], needs := [35], argNeeds := [11], prop := true }, -- 125
+  { name := w!"torsion-free", lean := w!"Module.IsTorsionFree", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- 126
+  { name := w!"torsion-free", lean := w!"IsMulTorsionFree", needs := [3], prop := true },                -- 127
+  { name := w!"densely ordered", lean := w!"DenselyOrdered", needs := [31], prop := true },              -- 128
+  { name := w!"Heyting algebra", lean := w!"HeytingAlgebra", gives := [82] }]                            -- 129
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -229,7 +339,15 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.AlgIso",
     [cls 11 (.par 2), cls 10, clsOver 37 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q]),                              -- 74
   -- (the inner product of an inner product space over the scalars `par 1`, with values there)
-  (P ⟶ P ⟶ Q, w!"\\langle #1,#2\\rangle", w!"Leanify.Types.innerOver", [cls 38 Q, cls 26, clsOver 41 Q])]       -- 75
+  (P ⟶ P ⟶ Q, w!"\\langle #1,#2\\rangle", w!"Leanify.Types.innerOver", [cls 38 Q, cls 26, clsOver 41 Q]),      -- 75
+  -- (the bracket of a Lie algebra; measurable sets and maps; the join and the meet of a lattice)
+  (P ⟶ P ⟶ P, w!"[#1,#2]", w!"Leanify.Types.bracket", [cls 96]),                                                    -- 76
+  (SP ⟶ .prop, w!"\\operatorname{Measurable}", w!"MeasurableSet", [cls 85]),                                       -- 77
+  (PQ ⟶ .prop, w!"\\operatorname{Measurable}", w!"Measurable", [cls 85, cls 85 Q]),                                -- 78
+  (P ⟶ P ⟶ P, w!"#1\\vee #2", w!"Leanify.Types.sup", [cls 81]),                                                    -- 79
+  (P ⟶ P ⟶ P, w!"#1\\wedge #2", w!"Leanify.Types.inf", [cls 81]),                                                  -- 80
+  -- (the star of a ring with one: the adjoint in a C*-algebra)
+  (P ⟶ P, w!"#^{*}", w!"Leanify.Types.star", [cls 10, cls 93])]                                                     -- 81
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -324,6 +442,10 @@ def seqTo (p : Phrase) (doc : String) : Modifier :=
   { phrase := p, prenominal := false, ty := SEQ, doc,
     pred := close <| lamT P (fun _ => tt) fun l => lamT SEQ (fun _ => tt) fun x => k2 69 x l }
 
+/-- `C^*` as it is written before `-algebra`, with and without braces around the star. -/
+def cstar : List MTok := [.id [67], .sym 94, .sym 42]
+def cstarBraced : List MTok := [.id [67], .sym 94, .lb, .sym 42, .rb]
+
 def vocab : Vocab where
   consts := table.map (·.1)
   constNames := table.map (·.2.1)
@@ -333,7 +455,7 @@ def vocab : Vocab where
   tycons := classes
   -- (the numbers, as the codomain of a map of a type that the article binds)
   -- (and the complex numbers, as the scalars of a space over them)
-  tyClasses := [(.real, [cls 12 .real, cls 15 .real]), (C, [cls 38 C])]
+  tyClasses := [(.real, [cls 12 .real, cls 15 .real, cls 38 .real]), (C, [cls 38 C])]
   types := [w!"\\mathbb{C}"]
   typeLean := [(w!"Complex", w!"Leanify.Types.complexZero")]
   generic := {
@@ -362,6 +484,70 @@ def vocab : Vocab where
       -- (over a ring or a field that the article binds; over the real numbers)
       kindOver phrase!"module" phrase!"modules" [cls 24, clsOver 35 Q] "over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`)",
       kindOver phrase!"vector space" phrase!"vector spaces" [cls 24, clsOver 35 Q] "over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$` (Mathlib `AddCommGroup V`, `Module K V`)",
+      -- (groups, rings and fields with more structure or a property)
+      kind phrase!"semigroup" phrase!"semigroups" [79] "(Mathlib `Semigroup`)",
+      kind phrase!"commutative monoid" phrase!"commutative monoids" [80] "(Mathlib `CommMonoid`)",
+      kind phrase!"abelian monoid" phrase!"abelian monoids" [80] "(Mathlib `CommMonoid`)",
+      kind phrase!"division ring" phrase!"division rings" [55] "(Mathlib `DivisionRing`)",
+      kind phrase!"skew field" phrase!"skew fields" [55] "(Mathlib `DivisionRing`)",
+      kind phrase!"integral domain" phrase!"integral domains" [11, 48] "a commutative ring without zero divisors, with `0 ≠ 1` (Mathlib `CommRing`, `IsDomain`)",
+      kind phrase!"domain" phrase!"domains" [10, 48] "a ring without zero divisors, with `0 ≠ 1` (Mathlib `Ring`, `IsDomain`)",
+      kind phrase!"principal ideal domain" phrase!"principal ideal domains" [11, 48, 52] "(Mathlib `CommRing`, `IsDomain`, `IsPrincipalIdealRing`)",
+      kind phrase!"unique factorization domain" phrase!"unique factorization domains" [11, 48, 53] "(Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`)",
+      kind phrase!"factorial ring" phrase!"factorial rings" [11, 48, 53] "a unique factorization domain",
+      kind phrase!"euclidean domain" phrase!"euclidean domains" [59] "(Mathlib `EuclideanDomain`)",
+      kind phrase!"local ring" phrase!"local rings" [11, 49] "a commutative ring with one maximal ideal (Mathlib `CommRing`, `IsLocalRing`)",
+      -- (topological spaces by a property, and spaces with an algebraic structure)
+      kind phrase!"polish space" phrase!"polish spaces" [13, 72] "(Mathlib `PolishSpace`)",
+      kind phrase!"baire space" phrase!"baire spaces" [13, 74] "(Mathlib `BaireSpace`)",
+      kind phrase!"topological group" phrase!"topological groups" [13, 4, 86] "(Mathlib `Group`, `TopologicalSpace`, `IsTopologicalGroup`)",
+      kind phrase!"topological ring" phrase!"topological rings" [13, 10, 87] "(Mathlib `Ring`, `TopologicalSpace`, `IsTopologicalRing`)",
+      kindOf phrase!"topological vector space" phrase!"topological vector spaces" [cls 24, clsOver 35 .real, cls 13, cls 88, clsR 89]
+        "over the real numbers (Mathlib `AddCommGroup`, `Module ℝ`, `TopologicalSpace`, `IsTopologicalAddGroup`, `ContinuousSMul ℝ`)",
+      kindOf phrase!"locally convex space" phrase!"locally convex spaces" [cls 24, clsOver 35 .real, cls 13, cls 88, clsR 89, clsR 90]
+        "over the real numbers: a topological vector space that is locally convex (Mathlib `LocallyConvexSpace ℝ`)",
+      kind phrase!"measurable space" phrase!"measurable spaces" [85] "(Mathlib `MeasurableSpace`)",
+      kindOf phrase!"barrelled space" phrase!"barrelled spaces" [cls 24, clsOver 35 .real, cls 13, cls 88, clsR 89, clsR 102]
+        "over the real numbers: a topological vector space that is barrelled (Mathlib `BarrelledSpace ℝ`)",
+      kind phrase!"locally compact group" phrase!"locally compact groups" [13, 4, 86, 62] "a topological group that is locally compact",
+      kind phrase!"compact group" phrase!"compact groups" [13, 4, 86, 16] "a topological group that is compact",
+      kind phrase!"profinite group" phrase!"profinite groups" [13, 4, 86, 16, 17, 69]
+        "a topological group that is compact, Hausdorff and totally disconnected (the conditions of Mathlib's `ProfiniteGrp`)",
+      kind phrase!"stone space" phrase!"stone spaces" [13, 16, 17, 69] "a compact, Hausdorff, totally disconnected space (the conditions of Mathlib's `Profinite`)",
+      kind phrase!"profinite space" phrase!"profinite spaces" [13, 16, 17, 69] "a Stone space",
+      kind phrase!"ultrametric space" phrase!"ultrametric spaces" [15, 123] "(Mathlib `MetricSpace`, `IsUltrametricDist`)",
+      -- (fields and commutative rings by a property)
+      kind phrase!"number field" phrase!"number fields" [12, 103] "(Mathlib `Field`, `NumberField`)",
+      kind phrase!"ordered field" phrase!"ordered fields" [12, 34, 107] "a field with a linear order that its operations respect (Mathlib `Field`, `LinearOrder`, `IsStrictOrderedRing`)",
+      kind phrase!"dedekind domain" phrase!"dedekind domains" [11, 48, 104] "(Mathlib `CommRing`, `IsDedekindDomain`)",
+      kind phrase!"discrete valuation ring" phrase!"discrete valuation rings" [11, 48, 105] "(Mathlib `CommRing`, `IsDomain`, `IsDiscreteValuationRing`)",
+      kind phrase!"valuation ring" phrase!"valuation rings" [11, 48, 106] "(Mathlib `CommRing`, `IsDomain`, `ValuationRing`)",
+      kind phrase!"bézout domain" phrase!"bézout domains" [11, 48, 118] "(Mathlib `CommRing`, `IsDomain`, `IsBezout`)",
+      kind phrase!"bezout domain" phrase!"bezout domains" [11, 48, 118] "(Mathlib `CommRing`, `IsDomain`, `IsBezout`)",
+      kind phrase!"regular local ring" phrase!"regular local rings" [11, 49, 50, 122] "(Mathlib `CommRing`, `IsRegularLocalRing`)",
+      kind phrase!"heyting algebra" phrase!"heyting algebras" [129] "(Mathlib `HeytingAlgebra`)",
+      -- (normed rings and algebras)
+      kind phrase!"normed ring" phrase!"normed rings" [91] "(Mathlib `NormedRing`)",
+      kind phrase!"normed field" phrase!"normed fields" [39] "(Mathlib `NormedField`)",
+      kindOver phrase!"normed algebra" phrase!"normed algebras" [cls 91, clsOver 92 Q] "over a normed field `K` of the article (Mathlib `NormedRing A`, `NormedAlgebra K A`)",
+      kindOver phrase!"banach algebra" phrase!"banach algebras" [cls 91, clsOver 92 Q, cls 29] "over a normed field `K` of the article: a complete normed algebra",
+      kindOf phrase!"real normed algebra" phrase!"real normed algebras" [cls 91, clsOver 92 .real] "(Mathlib `NormedRing`, `NormedAlgebra ℝ`)",
+      kindOf phrase!"real banach algebra" phrase!"real banach algebras" [cls 91, clsOver 92 .real, cls 29] "a complete real normed algebra",
+      kindOf phrase!"complex normed algebra" phrase!"complex normed algebras" [cls 91, clsOver 92 C] "(Mathlib `NormedRing`, `NormedAlgebra ℂ`)",
+      kindOf phrase!"complex banach algebra" phrase!"complex banach algebras" [cls 91, clsOver 92 C, cls 29] "a complete complex normed algebra",
+      kindOf [PItem.m cstar, PItem.w w!"-", PItem.w w!"algebra"] [PItem.m cstar, PItem.w w!"-", PItem.w w!"algebras"]
+        [cls 91, clsOver 92 C, cls 29, cls 93, cls 94, clsOver 95 C]
+        "`$C^*$-algebra`: a complete complex normed algebra with a star for which `‖a* a‖ = ‖a‖²` (Mathlib `NormedRing`, `NormedAlgebra ℂ`, `CompleteSpace`, `StarRing`, `CStarRing`, `StarModule ℂ`)",
+      kindOf [PItem.m cstarBraced, PItem.w w!"-", PItem.w w!"algebra"] [PItem.m cstarBraced, PItem.w w!"-", PItem.w w!"algebras"]
+        [cls 91, clsOver 92 C, cls 29, cls 93, cls 94, clsOver 95 C] "as `$C^*$-algebra`",
+      -- (lattices)
+      kind phrase!"lattice" phrase!"lattices" [81] "(Mathlib `Lattice`)",
+      kind phrase!"distributive lattice" phrase!"distributive lattices" [82] "(Mathlib `DistribLattice`)",
+      kind phrase!"complete lattice" phrase!"complete lattices" [83] "(Mathlib `CompleteLattice`)",
+      kind phrase!"boolean algebra" phrase!"boolean algebras" [84] "(Mathlib `BooleanAlgebra`)",
+      -- (Lie algebras)
+      kindOver phrase!"lie algebra" phrase!"lie algebras" [cls 96, clsOver 97 Q] "over a commutative ring or a field `K` of the article: `a Lie algebra $L$ over $K$` (Mathlib `LieRing L`, `LieAlgebra K L`)",
+      kind phrase!"lie ring" phrase!"lie rings" [96] "(Mathlib `LieRing`)",
       -- (over the complex numbers)
       kindOf phrase!"complex vector space" phrase!"complex vector spaces" [cls 24, clsOver 35 C] "over the complex numbers (Mathlib `AddCommGroup V`, `Module ℂ V`)",
       kindOf phrase!"complex normed space" phrase!"complex normed spaces" [cls 26, clsOver 40 C] "(Mathlib `NormedAddCommGroup`, `NormedSpace ℂ`)",
@@ -387,6 +573,86 @@ def vocab : Vocab where
       kindAdj phrase!"connected" 18 "(Mathlib `ConnectedSpace`)",
       kindAdj phrase!"discrete" 19 "(Mathlib `DiscreteTopology`)",
       kindAdj phrase!"complete" 29 "of a metric space or a normed space (Mathlib `CompleteSpace`)",
+      -- (of a group)
+      kindAdj phrase!"finitely generated" 42 "of a group (Mathlib `Group.FG`)",
+      kindAdj phrase!"cyclic" 43 "of a group (Mathlib `IsCyclic`)",
+      kindAdj phrase!"simple" 44 "of a group (Mathlib `IsSimpleGroup`)",
+      kindAdj phrase!"nilpotent" 45 "of a group (Mathlib `Group.IsNilpotent`)",
+      kindAdj phrase!"solvable" 46 "of a group (Mathlib `Group.IsSolvable`)",
+      kindAdj phrase!"soluble" 46 "of a group (Mathlib `Group.IsSolvable`)",
+      kindAdj phrase!"finitely presented" 47 "of a group (Mathlib `Group.IsFinitelyPresented`)",
+      -- (of a ring, of a field)
+      kindAdj phrase!"local" 49 "of a ring (Mathlib `IsLocalRing`)",
+      kindAdj phrase!"noetherian" 50 "of a ring (Mathlib `IsNoetherianRing`)",
+      kindAdj phrase!"artinian" 51 "of a ring (Mathlib `IsArtinianRing`)",
+      kindAdj phrase!"reduced" 54 "of a ring: no nilpotent element but `0` (Mathlib `IsReduced`)",
+      kindAdj phrase!"simple" 60 "of a ring (Mathlib `IsSimpleRing`)",
+      kindAdj phrase!"semisimple" 61 "of a ring (Mathlib `IsSemisimpleRing`)",
+      kindAdj phrase!"algebraically closed" 56 "of a field (Mathlib `IsAlgClosed`)",
+      kindAdj phrase!"perfect" 57 "of a field (Mathlib `PerfectField`)",
+      { phrase := phrase!"of characteristic zero", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 58)),
+        doc := "of a ring or a field (Mathlib `CharZero`)" },
+      -- (of a topological space, of a metric space)
+      kindAdj phrase!"locally compact" 62 "(Mathlib `LocallyCompactSpace`)",
+      kindAdj phrase!"second countable" 63 "(Mathlib `SecondCountableTopology`)",
+      kindAdj phrase!"second-countable" 63 "(Mathlib `SecondCountableTopology`)",
+      kindAdj phrase!"first countable" 64 "(Mathlib `FirstCountableTopology`)",
+      kindAdj phrase!"first-countable" 64 "(Mathlib `FirstCountableTopology`)",
+      kindAdj phrase!"separable" 65 "of a topological space: a countable dense subset (Mathlib `TopologicalSpace.SeparableSpace`)",
+      kindAdj phrase!"normal" 66 "of a topological space (Mathlib `NormalSpace`)",
+      kindAdj phrase!"regular" 67 "of a topological space (Mathlib `RegularSpace`)",
+      kindAdj phrase!"totally disconnected" 69 "(Mathlib `TotallyDisconnectedSpace`)",
+      kindAdj phrase!"path-connected" 70 "(Mathlib `PathConnectedSpace`)",
+      kindAdj phrase!"path connected" 70 "(Mathlib `PathConnectedSpace`)",
+      kindAdj phrase!"locally connected" 71 "(Mathlib `LocallyConnectedSpace`)",
+      kindAdj phrase!"polish" 72 "(Mathlib `PolishSpace`)",
+      kindAdj phrase!"metrizable" 73 "(Mathlib `TopologicalSpace.MetrizableSpace`)",
+      kindAdj phrase!"sigma-compact" 75 "(Mathlib `SigmaCompactSpace`)",
+      kindAdj [PItem.m [.cmd w!"sigma"], PItem.w w!"-", PItem.w w!"compact"] 75 "`$\\sigma$-compact` (Mathlib `SigmaCompactSpace`)",
+      kindAdj phrase!"lindelöf" 76 "(Mathlib `LindelofSpace`)",
+      kindAdj phrase!"lindelof" 76 "(Mathlib `LindelofSpace`)",
+      kindAdj phrase!"paracompact" 108 "(Mathlib `ParacompactSpace`)",
+      kindAdj phrase!"contractible" 109 "(Mathlib `ContractibleSpace`)",
+      kindAdj phrase!"simply connected" 110 "(Mathlib `SimplyConnectedSpace`)",
+      kindAdj phrase!"simply-connected" 110 "(Mathlib `SimplyConnectedSpace`)",
+      kindAdj phrase!"irreducible" 111 "of a topological space (Mathlib `IrreducibleSpace`)",
+      kindAdj phrase!"completely regular" 112 "(Mathlib `CompletelyRegularSpace`)",
+      kindAdj phrase!"ultrametric" 123 "of a metric space (Mathlib `IsUltrametricDist`)",
+      -- (of any type)
+      kindAdj phrase!"countable" 113 "(Mathlib `Countable`)",
+      kindAdj phrase!"uncountable" 114 "(Mathlib `Uncountable`)",
+      kindAdj phrase!"nontrivial" 115 "more than one element (Mathlib `Nontrivial`)",
+      kindAdj phrase!"non-trivial" 115 "more than one element (Mathlib `Nontrivial`)",
+      -- (of a group, of an ordered field, of a ring, of a lattice)
+      kindAdj phrase!"free" 116 "of a group (Mathlib `IsFreeGroup`)",
+      kindAdj phrase!"torsion-free" 127 "of a group (Mathlib `IsMulTorsionFree`)",
+      kindAdj phrase!"torsion free" 127 "of a group (Mathlib `IsMulTorsionFree`)",
+      kindAdj phrase!"archimedean" 117 "of an ordered field (Mathlib `Archimedean`)",
+      kindAdj phrase!"separably closed" 119 "of a field (Mathlib `IsSepClosed`)",
+      kindAdj phrase!"integrally closed" 124 "of a commutative ring (Mathlib `IsIntegrallyClosed`)",
+      kindAdj phrase!"jacobson" 121 "of a commutative ring (Mathlib `IsJacobsonRing`)",
+      kindAdj phrase!"modular" 120 "of a lattice (Mathlib `IsModularLattice`)",
+      kindAdj phrase!"densely ordered" 128 "of an ordered set (Mathlib `DenselyOrdered`)",
+      kindAdj phrase!"proper" 77 "of a metric space: its closed balls are compact (Mathlib `ProperSpace`)",
+      kindAdj phrase!"bounded" 78 "of a metric space (Mathlib `BoundedSpace`)",
+      { phrase := phrase!"locally convex", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR 90)),
+        doc := "of a topological vector space over the real numbers (Mathlib `LocallyConvexSpace ℝ`)" },
+      { phrase := phrase!"barrelled", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR 102)),
+        doc := "of a topological vector space over the real numbers (Mathlib `BarrelledSpace ℝ`)" },
+      -- (of a Lie algebra)
+      kindAdj phrase!"nilpotent" 98 "of a Lie algebra (Mathlib `LieRing.IsNilpotent`)",
+      kindAdj phrase!"solvable" 99 "of a Lie algebra (Mathlib `LieAlgebra.IsSolvable`)",
+      -- (of a module over its scalars)
+      { phrase := phrase!"free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 100 Q)),
+        doc := "of a module (Mathlib `Module.Free K V`)" },
+      { phrase := phrase!"projective", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 101 Q)),
+        doc := "of a module (Mathlib `Module.Projective K V`)" },
+      { phrase := phrase!"flat", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 125 Q)),
+        doc := "of a module over a commutative ring (Mathlib `Module.Flat K V`)" },
+      { phrase := phrase!"torsion-free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 126 Q)),
+        doc := "of a module (Mathlib `Module.IsTorsionFree K V`)" },
+      { phrase := phrase!"torsion free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 126 Q)),
+        doc := "of a module (Mathlib `Module.IsTorsionFree K V`)" },
       { phrase := phrase!"finite-dimensional", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)),
         doc := "of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`)" },
@@ -400,6 +666,9 @@ def vocab : Vocab where
       { phrase := phrase!"commutative", prenominal := false, ty := .kind 0,
         pred := .lam (.kind 0) .tt (close <| allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a)),
         doc := "said of a type with a multiplication (`$R$ is commutative`): `∀ a b, a * b = b * a`" },
+      { phrase := phrase!"abelian", prenominal := true, ty := .kind 0,
+        pred := .lam (.kind 0) .tt (close <| allT P fun a => allT P fun b => eq (k2 76 a b) (lift (.numAt 0 P))),
+        doc := "of a Lie algebra: `[a,b] = 0` for all `a`, `b` (Mathlib `IsLieAbelian`)" },
       -- (of two types: `$G$ is isomorphic to $H$`, `$G$ and $H$ are isomorphic`)
       kindRel phrase!"isomorphic to $v$" 64 "of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`)",
       kindRel phrase!"isomorphic to $v$" 65 "of two rings (Mathlib `Nonempty (R ≃+* S)`)",
@@ -442,6 +711,8 @@ def vocab : Vocab where
       subsetNoun phrase!"linear subspace" phrase!"linear subspaces" (kk1 59) "(Mathlib `Submodule K V`)",
       subsetNoun phrase!"submodule" phrase!"submodules" (kk1 59) "of a module (Mathlib `Submodule R M`)",
       subsetNoun phrase!"basis" phrase!"bases" (kk1 62) "a linearly independent subset that spans the space",
+      subsetNoun phrase!"measurable subset" phrase!"measurable subsets" (k1 77) "of a measurable space (Mathlib `MeasurableSet`)",
+      subsetNoun phrase!"measurable set" phrase!"measurable sets" (k1 77) "(Mathlib `MeasurableSet`)",
       subsetNoun phrase!"subalgebra" phrase!"subalgebras" (kk1 73) "of an algebra: a subset that is a `Subalgebra K A` of Mathlib",
       -- the maps between two types (`$f\colon X\to Y$`; a map into the numbers, `$f\colon X\to\mathbb{R}$`)
       mapNoun phrase!"map" phrase!"maps" (fun _ => tt) "a map from one type to another, where its signature was stated before: `$f$ is an open map`",
@@ -495,6 +766,8 @@ def vocab : Vocab where
             (and (allR fun n => imp (isNat n) (lt (app p n) (app p (add n (num 1)))))
               (exT P fun l => k2 69 (lamR fun n => app x (app p n)) l)))
         "`x_{φ(n)} → l` for some strictly increasing `φ : ℕ → ℕ` and some point `l`",
+      mapAdj phrase!"measurable" (kk1 78) "of a map between measurable spaces (Mathlib `Measurable`)",
+      preS phrase!"measurable" (k1 77) "of a subset of a measurable space (Mathlib `MeasurableSet`)",
       preS phrase!"linearly independent" (kk1 61) "of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements)",
       preS phrase!"bounded above" (k1 51) "of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`)",
       preS phrase!"bounded below" (k1 52) "(Mathlib `BddBelow`)",
@@ -538,6 +811,8 @@ def vocab : Vocab where
         doms := [some (mapP fun f => app (lift (.constAt 58 [P, Q, .par 2])) f)],
         doc := "of a linear map between two modules or vector spaces: the set of the elements that it sends to `0`",
         value := close <| lamT PQ (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => eq (app f x) (lift (.numAt 0 Q)) },
+      { name := phrase!"join of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 79 [P], doc := "of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`)" },
+      { name := phrase!"meet of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 80 [P], doc := "their greatest lower bound (Mathlib `a ⊓ b`)" },
       { name := phrase!"span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q],
         doc := "of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set)" },
       { name := phrase!"linear span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q], doc := "(Mathlib `Submodule.span K s`)" },
@@ -548,6 +823,10 @@ def vocab : Vocab where
       { ty := P, op := .fn w!"@smul", const := 41, doc := "`cx`, `c\\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`)" },
       { ty := P, op := .fn w!"@smul", const := 57, doc := "`cv`, `c\\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`)" },
       { ty := P, op := .fn w!"@inner", const := 42, doc := "`\\langle x,y\\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`)" },
+      { ty := P, op := .fn w!"\\sqcup", const := 79, doc := "`a\\vee b`, `a\\sqcup b` of two elements of a lattice: their join (Mathlib `a ⊔ b`)" },
+      { ty := P, op := .fn w!"\\sqcap", const := 80, doc := "`a\\wedge b`, `a\\sqcap b` of two elements of a lattice: their meet (Mathlib `a ⊓ b`)" },
+      { ty := P, op := .decor w!"^*", const := 81, doc := "`a^*`, `a^{*}`, `a^\\ast` of an element of a ring with a star, such as a C*-algebra (Mathlib `star a`)" },
+      { ty := P, op := .fn w!"@bracket", const := 76, doc := "`[x,y]` of two elements of a Lie algebra: their bracket (Mathlib `⁅x, y⁆`)" },
       { ty := P, op := .fn w!"@inner", const := 75, doc := "`\\langle x,y\\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`)" },
       { ty := SP, op := .fn w!"\\dim", const := 63, doc := "`\\dim V`, `\\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`)" },
       { ty := P, op := .le, const := 43, doc := "`x\\le y` (`x\\ge y`) in an ordered set" },

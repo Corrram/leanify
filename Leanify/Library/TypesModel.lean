@@ -1,3 +1,26 @@
+import Mathlib.Analysis.LocallyConvex.Barrelled
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.DedekindDomain.Basic
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.RingTheory.Valuation.ValuationRing
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Topology.Irreducible
+import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+import Mathlib.Algebra.Order.Archimedean.Defs
+import Mathlib.RingTheory.PrincipalIdealDomain
+import Mathlib.FieldTheory.IsSepClosed
+import Mathlib.Order.ModularLattice
+import Mathlib.RingTheory.Jacobson.Ring
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Topology.MetricSpace.Ultra.Basic
+import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+import Mathlib.RingTheory.Flat.Basic
+import Mathlib.Algebra.Module.Torsion.Free
+import Mathlib.Order.Heyting.Basic
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Field.Defs
@@ -16,6 +39,41 @@ import Mathlib.Order.Monotone.Defs
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.GroupTheory.Subgroup.Simple
+import Mathlib.GroupTheory.Finiteness
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.GroupTheory.Solvable
+import Mathlib.GroupTheory.FinitelyPresentedGroup
+import Mathlib.RingTheory.LocalRing.Defs
+import Mathlib.RingTheory.Noetherian.Defs
+import Mathlib.RingTheory.Artinian.Defs
+import Mathlib.RingTheory.Ideal.Span
+import Mathlib.RingTheory.UniqueFactorizationDomain.Defs
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.Perfect
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.RingTheory.SimpleRing.Defs
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.Topology.Bases
+import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.Connected.TotallyDisconnected
+import Mathlib.Topology.Connected.PathConnected
+import Mathlib.Topology.Connected.LocallyConnected
+import Mathlib.Topology.MetricSpace.Polish
+import Mathlib.Topology.Metrizable.Basic
+import Mathlib.Topology.Compactness.SigmaCompact
+import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Topology.MetricSpace.ProperSpace
+import Mathlib.Topology.Algebra.Module.LocallyConvex
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Algebra.Lie.Nilpotent
+import Mathlib.Algebra.Lie.Solvable
+import Mathlib.Order.BooleanAlgebra.Defs
+import Mathlib.Order.CompleteLattice.Defs
+import Mathlib.MeasureTheory.MeasurableSpace.Defs
+import Mathlib.LinearAlgebra.FreeModule.Basic
+import Mathlib.Algebra.Module.Projective
+import Mathlib.Topology.Algebra.Ring.Basic
 import Mathlib.Algebra.Algebra.Subalgebra.Basic
 import Mathlib.Algebra.Algebra.Equiv
 
@@ -71,6 +129,14 @@ noncomputable abbrev innerOver {β : Type} [RCLike β] [NormedAddCommGroup α] [
   Inner.inner β x y
 /-- A complex number, where the compiler asks that the type has one. -/
 def complexZero : ℂ := 0
+/-- The bracket of a Lie ring. -/
+abbrev bracket [LieRing α] (x y : α) : α := ⁅x, y⁆
+/-- The join and the meet of two elements of a lattice. -/
+abbrev sup [Lattice α] (x y : α) : α := x ⊔ y
+abbrev inf [Lattice α] (x y : α) : α := x ⊓ y
+
+/-- The star of an element of a ring with a star (`a^*`). -/
+abbrev star [Ring α] [StarRing α] (x : α) : α := Star.star x
 abbrev le [LE α] (x y : α) : Prop := x ≤ y
 abbrev lt [LT α] (x y : α) : Prop := x < y
 

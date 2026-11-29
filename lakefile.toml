@@ -393,6 +393,15 @@ srcDir = "tests"
 globs = ["TypeComplex.+"]
 
 [[lean_lib]]
+# The field types, continued: the nouns and adjectives for the kinds of structure that
+# Mathlib has (integral domains, Polish spaces, topological groups, C*-algebras, Lie
+# algebras, lattices, measurable spaces), and a noun said of a type that a sentence has
+# bound, with their Lean statements compared with the ones written by hand.
+name = "TypeKinds"
+srcDir = "tests"
+globs = ["TypeKinds.+"]
+
+[[lean_lib]]
 # The field types, continued: sequences of elements of a type that a sentence binds (`Let
 # $(x_n)$ be a sequence in $X$`), their limits, Cauchy and bounded sequences, with their
 # Lean statements compared with the ones written by hand.

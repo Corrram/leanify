@@ -1,0 +1,13 @@
+tests/TypeKinds/findings.tex:14:20: warning: "field" names the structure `field`, which $R$ was bound without: a type has the structures of the noun that binds it (Let $R$ be …): sentence not checked
+tests/TypeKinds/findings.tex:18:20: warning: "integral domain" names the structure `commutative ring`, which $R$ was bound without: a type has the structures of the noun that binds it (Let $R$ be …): sentence not checked
+tests/TypeKinds/findings.tex:22:19: warning: "polish space" names the structure `topological space`, which $X$ was bound without: a type has the structures of the noun that binds it (Let $X$ be …): sentence not checked
+tests/TypeKinds/findings.tex:26:38: warning: "$C^*$-algebra" names the structure `star ring`, which $A$ was bound without: a type has the structures of the noun that binds it (Let $A$ be …): sentence not checked
+tests/TypeKinds/findings.tex:32:21: warning: "noetherian" is said of a type with the structure `ring`, which $G$ was bound without: sentence not checked
+tests/TypeKinds/findings.tex:36:1: warning: a word of this noun phrase is said of a type with the structure `Lie ring`, which this noun phrase does not give $R$: sentence not checked; R is then undefined at line 36
+tests/TypeKinds/findings.tex:40:19: warning: "$\sigma$-compact" is said of a type with the structure `topological space`, which $X$ was bound without: sentence not checked
+tests/TypeKinds/findings.tex:46:39: warning: the bracket of two elements of $R$ has no meaning: $R$ was bound without a bracket (a Lie algebra has one): sentence not checked
+tests/TypeKinds/findings.tex:50:37: warning: the star of an element of $R$ has no meaning: $R$ was bound without a star (a $C^*$-algebra has one), and nothing is named with this star: sentence not checked
+tests/TypeKinds/findings.tex:56:33: warning: "locally convex space" names the structure `module`, which $E$ was bound without: a type has the structures of the noun that binds it (Let $E$ be …): sentence not checked
+tests/TypeKinds/findings.tex: 0 definitions, 0 claims
+  results: 9 compiled, 11 failed, 0 prose (of 20)
+  all: 9 compiled, 11 failed, 0 prose (of 20)

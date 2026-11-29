@@ -242,9 +242,18 @@ def modelsFile : List String :=
       let rec allNeeds : Nat → List Nat → List Nat
         | 0, gs => gs
         | f + 1, gs => (gs.flatMap fun g => allNeeds f (((V.tycons[g]?).map (·.needs)).getD []) ++ [g]).eraseDups
-      let needs := other ++ " ".intercalate ((allNeeds 4 c.needs).map fun g => "[" ++ ((V.tycons[g]?).map at_).getD "" ++ "]")
+      -- (a structure that another of them gives is not bound a second time: `NormedRing α`
+      -- gives the `Ring α` that `StarRing α` needs)
+      let all := allNeeds 4 c.needs
+      let all := all.filter fun g => !(all.any fun h => h != g && (V.classesFrom h).contains g)
+      -- (what a class over the real numbers needs is over them too: `Module ℝ α`)
+      let needAt (x : TyCon) : String :=
+        if x.args.any Ty.hasPar && !c.args.isEmpty && !(c.args.any Ty.hasPar) then at_ { x with args := c.args } else at_ x
+      let needs := other ++ " ".intercalate (all.map fun g => "[" ++ ((V.tycons[g]?).map needAt).getD "" ++ "]")
       [if c.prop then "example {α : Type} " ++ needs ++ " : Prop := " ++ L
        else "example {α : Type} " ++ needs ++ " : Type := " ++ L] ++
+      -- (a property of a type is a class of Lean too: a statement binds it as an instance)
+      (if c.prop then ["example {α : Type} " ++ needs ++ (if needs.isEmpty then "" else " ") ++ "[" ++ L ++ "] : True := trivial"] else []) ++
       -- (the binders of a structure of the class: what it needs, then itself)
       let binders := (if needs.isEmpty then "" else needs ++ " ") ++ "[" ++ L ++ "]"
       (c.gives.map fun g => "example {α : Type} " ++ binders ++ " : " ++

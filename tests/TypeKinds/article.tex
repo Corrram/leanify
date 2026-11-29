@@ -1,0 +1,292 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% The nouns and adjectives of the field `types` for the kinds of structure that Mathlib has
+% (docs/writing.md): a noun binds a type with Mathlib's classes, an adjective adds a property
+% of it, and both are said of a type that a sentence has bound (`$R$ is an integral domain`).
+% Every statement here is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+
+\section{Rings and fields}
+
+\begin{lemma}\label{field-domain}
+Let $K$ be a field. Then $K$ is an integral domain.
+\end{lemma}
+
+\begin{lemma}\label{pid-ufd}
+Let $R$ be a principal ideal domain. Then $R$ is a unique factorization domain.
+\end{lemma}
+
+\begin{lemma}\label{pid-noetherian}
+Let $R$ be a principal ideal domain. Then $R$ is noetherian.
+\end{lemma}
+
+\begin{lemma}\label{domain-reduced}
+Let $R$ be a commutative ring. If $R$ is an integral domain, then $R$ is reduced.
+\end{lemma}
+
+\begin{lemma}\label{euclidean-pid}
+Let $R$ be a euclidean domain. Then $R$ is a principal ideal domain.
+\end{lemma}
+
+\begin{lemma}\label{division-domain}
+Let $D$ be a division ring. Then $D$ is a domain.
+\end{lemma}
+
+\begin{lemma}\label{algclosed-infinite}
+Let $K$ be an algebraically closed field. Then $K$ is infinite.
+\end{lemma}
+
+\begin{lemma}\label{char-zero-perfect}
+Let $K$ be a field of characteristic zero. Then $K$ is perfect.
+\end{lemma}
+
+\begin{lemma}\label{number-field}
+Let $K$ be a number field. Then $K$ is of characteristic zero.
+\end{lemma}
+
+\begin{lemma}\label{ordered-field}
+Let $K$ be an ordered field. Then $K$ is of characteristic zero.
+\end{lemma}
+
+\begin{lemma}\label{dedekind}
+Let $R$ be a Dedekind domain. Then $R$ is noetherian.
+\end{lemma}
+
+\begin{lemma}\label{dvr-local}
+Let $R$ be a discrete valuation ring. Then $R$ is a local ring.
+\end{lemma}
+
+\begin{lemma}\label{dvr-pid}
+Let $R$ be a discrete valuation ring. Then $R$ is a principal ideal domain.
+\end{lemma}
+
+\begin{lemma}\label{dvr-valuation}
+Let $R$ be an integral domain. If $R$ is a discrete valuation ring, then $R$ is a valuation ring.
+\end{lemma}
+
+\begin{lemma}\label{valuation-bezout}
+Let $R$ be a valuation ring. Then $R$ is a B\'ezout domain.
+\end{lemma}
+
+\begin{lemma}\label{regular-local}
+Let $R$ be a regular local ring. Then $R$ is a noetherian ring.
+\end{lemma}
+
+\section{Groups}
+
+\begin{lemma}\label{cyclic-abelian}
+Let $G$ be a cyclic group. Then $G$ is abelian.
+\end{lemma}
+
+\begin{lemma}\label{nilpotent-solvable}
+Let $G$ be a nilpotent group. Then $G$ is solvable.
+\end{lemma}
+
+\begin{lemma}\label{abelian-nilpotent}
+Let $G$ be an abelian group. Then $G$ is nilpotent.
+\end{lemma}
+
+\begin{lemma}\label{finite-fg}
+Let $G$ be a finite group. Then $G$ is finitely generated.
+\end{lemma}
+
+\begin{lemma}\label{abelian-solvable}
+Let $G$ be a group. If $G$ is abelian, then $G$ is solvable.
+\end{lemma}
+
+\begin{lemma}\label{nontrivial}
+Let $G$ be a nontrivial group. Then $G$ is nonempty.
+\end{lemma}
+
+\section{Topological spaces}
+
+\begin{lemma}\label{polish-separable}
+Let $X$ be a Polish space. Then $X$ is separable.
+\end{lemma}
+
+\begin{lemma}\label{compact-t2-normal}
+Let $X$ be a compact Hausdorff space. Then $X$ is normal.
+\end{lemma}
+
+\begin{lemma}\label{second-countable}
+Let $X$ be a second countable topological space. Then $X$ is separable.
+\end{lemma}
+
+\begin{lemma}\label{sigma-compact}
+Let $X$ be a topological space. If $X$ is $\sigma$-compact, then $X$ is Lindel\"of.
+\end{lemma}
+
+\begin{lemma}\label{locally-compact-regular}
+Let $X$ be a locally compact Hausdorff space. Then $X$ is regular.
+\end{lemma}
+
+\begin{lemma}\label{paracompact-normal}
+Let $X$ be a paracompact Hausdorff space. Then $X$ is a normal space.
+\end{lemma}
+
+\begin{lemma}\label{contractible}
+Let $X$ be a contractible topological space. Then $X$ is path-connected.
+\end{lemma}
+
+\begin{lemma}\label{simply-connected}
+Let $X$ be a simply connected topological space. Then $X$ is path connected.
+\end{lemma}
+
+\begin{lemma}\label{compact-proper}
+Let $X$ be a compact metric space. Then $X$ is proper.
+\end{lemma}
+
+\begin{lemma}\label{proper-locally-compact}
+Let $X$ be a proper metric space. Then $X$ is locally compact.
+\end{lemma}
+
+\begin{lemma}\label{compact-polish}
+Let $X$ be a compact metric space. Then $X$ is a Polish space.
+\end{lemma}
+
+\begin{lemma}\label{stone}
+Let $X$ be a Stone space. Then $X$ is totally disconnected.
+\end{lemma}
+
+\section{Topological groups and vector spaces}
+
+\begin{lemma}\label{inverse-continuous}
+Let $G$ be a topological group and let $f\colon G\to G$ be a map with $f(x)=x^{-1}$ for all $x\in G$. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{compact-group}
+Let $G$ be a compact group. Then $G$ is a locally compact group.
+\end{lemma}
+
+\begin{lemma}\label{profinite}
+Let $G$ be a profinite group. Then $G$ is a compact group.
+\end{lemma}
+
+\begin{lemma}\label{locally-convex}
+Let $E$ be a locally convex space. Then $E$ is a topological vector space.
+\end{lemma}
+
+\begin{lemma}\label{barrelled}
+Let $E$ be a Hausdorff barrelled space. Then $E$ is barrelled.
+\end{lemma}
+
+\section{Normed algebras and $C^*$-algebras}
+
+\begin{lemma}\label{banach-algebra}
+Let $A$ be a complex Banach algebra and let $a,b\in A$. Then $\|ab\|\le\|a\|\|b\|$.
+\end{lemma}
+
+\begin{lemma}\label{banach-algebra-over}
+Let $A$ be a Banach algebra over a normed field $K$ and let $a,b\in A$. Then $\|ab\|\le\|a\|\|b\|$.
+\end{lemma}
+
+\begin{lemma}\label{cstar-identity}
+Let $A$ be a $C^*$-algebra and let $a\in A$. Then $\|a^*a\|=\|a\|^2$.
+\end{lemma}
+
+\begin{lemma}\label{star-mul}
+Let $A$ be a $C^{*}$-algebra and let $a,b\in A$. Then $(ab)^*=b^*a^*$.
+\end{lemma}
+
+\begin{lemma}\label{star-star}
+Let $A$ be a $C^*$-algebra and let $a\in A$. Then $(a^{*})^{\ast}=a$.
+\end{lemma}
+
+\begin{lemma}\label{cstar-banach}
+Let $A$ be a $C^*$-algebra. Then $A$ is a complex Banach algebra.
+\end{lemma}
+
+\section{Lie algebras}
+
+\begin{lemma}\label{lie-self}
+Let $L$ be a Lie algebra over a field $K$. For all $x\in L$, $[x,x]=0$.
+\end{lemma}
+
+\begin{lemma}\label{lie-skew}
+Let $L$ be a Lie algebra over a field $K$ and let $x,y\in L$. Then $[x,y]=-[y,x]$.
+\end{lemma}
+
+\begin{lemma}\label{lie-abelian}
+Let $L$ be an abelian Lie algebra over a field $K$. Then $[x,y]=0$ for all $x,y\in L$.
+\end{lemma}
+
+\begin{lemma}\label{lie-ring-abelian}
+Let $L$ be a Lie ring. If $[x,y]=0$ for all $x,y\in L$, then $L$ is abelian.
+\end{lemma}
+
+\section{Lattices}
+
+\begin{lemma}\label{join-comm}
+Let $L$ be a lattice and let $a,b\in L$. Then the join of $a$ and $b$ is the join of $b$ and $a$.
+\end{lemma}
+
+\begin{lemma}\label{meet-comm}
+Let $L$ be a lattice and let $a,b\in L$. Then the meet of $a$ and $b$ is the meet of $b$ and $a$.
+\end{lemma}
+
+\begin{lemma}\label{distributive-modular}
+Let $L$ be a distributive lattice. Then $L$ is modular.
+\end{lemma}
+
+\begin{lemma}\label{boolean-heyting}
+Let $B$ be a Boolean algebra. Then $B$ is a Heyting algebra.
+\end{lemma}
+
+\section{Measurable spaces}
+
+\begin{lemma}\label{measurable-compl}
+Let $X$ be a measurable space and let $A$ be a measurable subset of $X$. Then $X\setminus A$ is measurable.
+\end{lemma}
+
+\begin{lemma}\label{measurable-union}
+Let $X$ be a measurable space and let $A$ and $B$ be measurable subsets of $X$. Then $A\cup B$ is measurable.
+\end{lemma}
+
+\section{Modules}
+
+\begin{lemma}\label{free-projective}
+Let $M$ be a free module over a ring $R$. Then $M$ is projective.
+\end{lemma}
+
+\begin{lemma}\label{projective-flat}
+Let $M$ be a projective module over a commutative ring $R$. Then $M$ is flat.
+\end{lemma}
+
+\section{Sets}
+
+\begin{lemma}\label{finite-countable}
+Let $X$ be a finite set. Then $X$ is countable.
+\end{lemma}
+
+\begin{lemma}\label{uncountable-infinite}
+Let $X$ be an uncountable set. Then $X$ is infinite.
+\end{lemma}
+
+\section{The join and the meet as notation}
+
+\begin{lemma}\label{join-le}
+Let $L$ be a lattice and let $a,b\in L$. If $a\le b$, then $a\vee b=b$.
+\end{lemma}
+
+\begin{lemma}\label{distributive}
+Let $L$ be a distributive lattice and let $a,b,c\in L$. Then $a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c)$.
+\end{lemma}
+
+\begin{lemma}\label{sqcup}
+Let $L$ be a lattice and let $a,b\in L$. Then $a\sqcap b\le a\sqcup b$.
+\end{lemma}
+
+\begin{lemma}\label{min-real}
+Let $s,t\in\mathbb{R}$. Then $s\wedge t\le t$ and $s\vee t=t\vee s$.
+\end{lemma}
+
+\section{An adjective of a type after `is'}
+
+\begin{lemma}\label{irreducible-connected}
+Let $X$ be an irreducible topological space. Then $X$ is connected.
+\end{lemma}
+
+\end{document}

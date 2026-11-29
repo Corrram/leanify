@@ -460,7 +460,7 @@ def startsFactor : MTok → Bool
       n == w!"tbinom" || n == w!"dbinom" || n == w!"widehat"
       || n == w!"hat" || (!(relOf (.cmd n)).isSome && n != w!"mapsto" && n != w!"to" &&
         n != w!"cdot" && n != w!"qquad" && n != w!"quad" && n != w!"times" && n != w!"top" && n != w!"perp" &&
-        n != w!"cup" && n != w!"oplus" && n != w!"cap" && n != w!"circ" && n != w!"setminus" && !wConnectives.contains n && n != w!"rfloor" && n != w!"rceil" &&
+        n != w!"cup" && n != w!"oplus" && n != w!"cap" && n != w!"sqcup" && n != w!"sqcap" && n != w!"circ" && n != w!"setminus" && !wConnectives.contains n && n != w!"rfloor" && n != w!"rceil" &&
         n != w!"approx" && n != w!"ldots" && n != w!"rVert" && n != w!"rangle" && n != w!"pmod" && n != w!"cdots" &&
         n != w!"dots")
   | _ => false
@@ -1157,6 +1157,10 @@ where
       | .cmd [111, 112, 108, 117, 115] :: rest => do
         let (y, rest') ← run g (.product bar) rest
         addRest g bar (.app (.id w!"\\oplus") [x, y]) rest'
+      -- `a\sqcup b`: the join of two elements of a lattice
+      | .cmd [115, 113, 99, 117, 112] :: rest => do
+        let (y, rest') ← run g (.product bar) rest
+        addRest g bar (.app (.id w!"\\sqcup") [x, y]) rest'
       -- `A\setminus B`
       | .cmd [115, 101, 116, 109, 105, 110, 117, 115] :: rest => do
         let (y, rest') ← run g (.product bar) rest
@@ -1180,6 +1184,10 @@ where
       | .cmd [99, 97, 112] :: rest => do
         let (y, rest') ← run g (.factor bar) rest
         mulRest g bar (.app (.id w!"\\cap") [x, y]) rest'
+      -- `a\sqcap b`: the meet of two elements of a lattice
+      | .cmd [115, 113, 99, 97, 112] :: rest => do
+        let (y, rest') ← run g (.factor bar) rest
+        mulRest g bar (.app (.id w!"\\sqcap") [x, y]) rest'
       -- `f\circ g`
       | .cmd [99, 105, 114, 99] :: rest => do
         let (y, rest') ← run g (.factor bar) rest
@@ -1425,9 +1433,15 @@ def logic : Nat → List MTok → Option MT
     -- (a formula in parentheses or braces with connectives inside: `(φ\land ψ)\Rightarrow χ`)
     let grouped : Option MT := (enclosed ts).bind fun inner =>
       if inner.any (isCmdIn wConnectives) then logic f inner else none
+    -- (`\vee` and `\wedge` inside a term, `a\wedge(b\vee c)`, where no statement can stand: the
+    -- join and the meet of two elements, as `\sqcup` and `\sqcap`)
+    let asLattice : Option MT :=
+      if ts.any (fun t => t == .cmd w!"vee" || t == .cmd w!"wedge") then
+        wholeTop (ts.map fun t => if t == .cmd w!"vee" then .cmd w!"sqcup" else if t == .cmd w!"wedge" then .cmd w!"sqcap" else t)
+      else none
     match ts with
     | .cmd n :: rest => if n == w!"neg" || n == w!"lnot" then (logic f rest).map .lnot else wholeTop ts
-    | _ => wholeTop ts <|> grouped
+    | _ => wholeTop ts <|> grouped <|> asLattice
 
 /-- Spellings of number theory: `\mid` separates a set-builder (`\{n\mid n>0\}`) and is
 divisibility elsewhere; a modulus `(\bmod m)`, `(\operatorname{mod} m)` or `\pmod m`

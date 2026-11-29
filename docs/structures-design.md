@@ -360,8 +360,14 @@ nothing: the statements are the same terms, and the comparisons by `rfl` do not 
    types: scalar multiples, linear maps, subspaces, spans, bases, the dimension); sequences
    in a type (`tests/TypeSeqs`); algebras over a commutative ring or a field of the article
    (`Algebra K A`, in `tests/TypeModules`); vector, normed and inner product spaces over the
-   complex numbers (`tests/TypeComplex`). Next: graded rings and modules, measurable spaces
-   and measures on a type, lattices.
+   complex numbers (`tests/TypeComplex`); and, with `tests/TypeKinds`, the kinds of structure
+   that Mathlib has as classes: rings and fields by a property, properties of groups and of
+   topological spaces, topological groups and vector spaces, normed algebras and C*-algebras
+   (`star a`), Lie algebras (`⁅x, y⁆`), lattices, measurable spaces. A property of a type is a
+   class that is a statement (`TyCon.prop`); a binder states it as a hypothesis
+   (`St.tyProps`), and a noun said of a bound type states the properties that the binder has
+   not (`Compile.kindProperty`). Next: graded rings and modules, measures on a type, a real
+   normed space as a space over the field of the real numbers.
    Measured on the sample: the results whose first sentence is read.
 5. **Types that depend on numbers**, and with them vectors, matrices and random vectors
    as Mathlib has them.

@@ -395,6 +395,10 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   `Let $G$ be a group`). The entries of the vocabulary written for every type are read at
   each of them (`Vocab.instancesAt`). -/
   tyVars : List (Codes × List Ty) := []
+  /-- The properties that the binder in force of such a type states of it (`Let $R$ be an
+  integral domain`: `IsDomain R`), by the number of the type: hypotheses of what follows,
+  which a property that needs them may use (`$R$ is a valuation ring`). -/
+  tyProps : List (Nat × List Ty) := []
   /-- The pairs of types between which the article has read a map (`$f\colon X\to Y$`: `X`
   and `Y`; a map into the numbers: `X` and `ℝ`), each with the number of types bound when
   its first map was read, in the order in which they were read. The entries of the
@@ -714,18 +718,21 @@ def isBase : Ty → Bool
 /-- The type that the article binds as the letter `name` with the classes `cls`: the one
 bound so before, or a new one, at which the entries of the vocabulary written for every
 type are read from here on. -/
-def bindType (name : Codes) (cls : List Ty) : M Nat := do
+def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := do
   -- (`cls` are the classes that carry the notation of the type; its properties, `finite`,
   -- `compact`, are hypotheses of the binder and do not make another type)
   let st ← get
   -- (the classes of a new type are stated with its number: `par 0` is the type)
   let at_ (n : Nat) : List Ty := cls.map (Ty.instPars [.tvar n])
-  match (st.tyVars.zipIdx.find? fun ((k, cs), n) => k == name && cs == at_ n) with
-  | some (_, n) => pure n
-  | none =>
-    let n := st.tyVars.length
-    set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := st.vocab.instancesAt (.tvar n) (at_ n) }
-    pure n
+  let n ← match (st.tyVars.zipIdx.find? fun ((k, cs), n) => k == name && cs == at_ n) with
+    | some (_, n) => pure n
+    | none =>
+      let n := st.tyVars.length
+      set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := st.vocab.instancesAt (.tvar n) (at_ n) }
+      pure n
+  -- (the properties are those of this binder: another binder of the letter states its own)
+  modify fun st => { st with tyProps := (n, props.map (Ty.instPars [.tvar n])) :: st.tyProps.filter (·.1 != n) }
+  pure n
 
 /-- A map of the type `t` is read: if it is one from a type that the article binds into
 another such type or into a type with classes of its own (`ℝ`), the entries of the
@@ -753,6 +760,10 @@ def ensureMaps (t : Ty) : M Unit := do
 def classesOf (n : Nat) : M (List Ty) := do
   pure ((((← get).tyVars[n]?).map (·.2)).getD [])
 
+/-- The properties that the binder in force of a type states of it. -/
+def propsOf (n : Nat) : M (List Ty) := do
+  pure (((← get).tyProps.lookup n).getD [])
+
 /-- The interval type of the vocabulary that `t` is, if it is one (`[0,1]` of the field
 `unitsquare`): its elements are numbers. -/
 def intervalOf (t : Ty) : M (Option IntervalType) := do
@@ -778,6 +789,33 @@ def resultTy : Nat → Ty → Ty
   | 0, t => t
   | n + 1, .fn _ b => resultTy n b
   | _, t => t
+
+/-- A formula with `\vee` or `\wedge` between terms, which the formula parser reads between
+statements (`a\vee b=c` as `a ∨ (b = c)`), read with the two as operations that bind closer
+than a relation: `(a ⊔ b) = c`, `c ≤ a ⊓ b`. The operations are `\sqcup` and `\sqcap`,
+which have a meaning on the elements of a lattice. -/
+def latticeMT : Nat → MT → Option MT
+  | 0, _ => none
+  | f + 1, m =>
+    let side (m : MT) : Option (MT × List (Rel × MT)) :=
+      match m with
+      | .lor _ _ | .land _ _ => (latticeMT f m).map fun r => match r with
+        | .chain h rs => (h, rs)
+        | t => (t, [])
+      | .chain h rs => some (h, rs)
+      | t => some (t, [])
+    let mk (h : MT) (rs : List (Rel × MT)) : MT := if rs.isEmpty then h else .chain h rs
+    let both (op : Codes) (a b : MT) : Option MT := do
+      let (h, rs) ← side a
+      let (h', rs') ← side b
+      let join (x y : MT) : MT := .app (.id op) [x, y]
+      match rs.reverse with
+      | [] => some (mk (join h h') rs')
+      | (r, last) :: before => some (mk h (before.reverse ++ [(r, join last h')] ++ rs'))
+    match m with
+    | .lor a b => both w!"\\sqcup" a b
+    | .land a b => both w!"\\sqcap" a b
+    | _ => none
 
 /-- The method `op` of the type `t`: its constant, and the constant's type. -/
 def method (t : Ty) (op : OpKey) : M (Option (Tm × Ty)) := do
@@ -3268,11 +3306,16 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         else
         if op == w!"\\cup" || op == w!"\\times" || op == w!"\\cap" || op == w!"\\setminus" then setOp f sc pf op x y
         -- `U\oplus W`: the direct sum of a vocabulary's type of structures
-        else if op == w!"\\oplus" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone then do
+        else if (op == w!"\\oplus" || op == w!"\\sqcup" || op == w!"\\sqcap") && (lookupLocal sc op).isNone && (← lookupGlob op).isNone then do
+          -- (`a\sqcup b`, `a\sqcap b`: the join and the meet of two elements of a lattice)
           let (a', t) ← term f sc pf x
           let (b', t') ← term f sc pf y
           if t != t' then fail E.type
-          callMethod t (.fn w!"\\oplus") [a', b']
+          -- (of two real numbers: the larger and the smaller, the join and the meet of the
+          -- order of the real line)
+          if t == .real && op != w!"\\oplus" then
+            return (.app (.app (.prim (if op == w!"\\sqcup" then .max else .min)) a') b', .real)
+          callMethod t (.fn op) [a', b']
         -- `\psi\circ\varphi`: the composition of a vocabulary's type of maps
         else if op == w!"\\circ" && (← (do
             let (_, t) ← term f sc pf x
@@ -3433,8 +3476,22 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       | [] => fail E.unsupported
     -- connectives and quantifiers between formulas
     | .lnot x => do pure (.not (← propOf f sc pf x), .prop)
-    | .land x y => do pure (.and (← propOf f sc pf x) (← propOf f sc pf y), .prop)
-    | .lor x y => do pure (.or (← propOf f sc pf x) (← propOf f sc pf y), .prop)
+    -- (`a\wedge b`, `a\vee b` between two statements; between two elements of a lattice, the
+    -- meet and the join: `a\vee b=c`, which the formula is then read as, `(a\vee b)=c`)
+    | .land x y => do
+      let st0 ← get
+      tryCatch (do pure (.and (← propOf f sc pf x) (← propOf f sc pf y), .prop)) fun e => do
+        set st0
+        match latticeMT 16 (.land x y) with
+        | some m => tryCatch (term f sc pf m) fun _ => do set st0; throw e
+        | none => throw e
+    | .lor x y => do
+      let st0 ← get
+      tryCatch (do pure (.or (← propOf f sc pf x) (← propOf f sc pf y), .prop)) fun e => do
+        set st0
+        match latticeMT 16 (.lor x y) with
+        | some m => tryCatch (term f sc pf m) fun _ => do set st0; throw e
+        | none => throw e
     | .limp x y => do pure (.imp (← propOf f sc pf x) (← propOf f sc pf y), .prop)
     | .liff x y => do pure (.iff (← propOf f sc pf x) (← propOf f sc pf y), .prop)
     -- `\forall I\in\mathbb{N}_0^n`: a multi-index, its components `I_1`, …, `I_n`
@@ -3820,6 +3877,22 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       pure (.lam .real .tt (.ex .real (.and m (.eq a (.loc 1)))), .fn .real .prop)
     | .cases rows => casesRows f sc pf rows
     | .interval lo hi => do
+      -- `[x,y]` of two elements of a type that has a bracket (a Lie algebra): their bracket
+      let st0 ← get
+      let both ← tryCatch (some <$> do
+          let a ← term f sc none lo
+          let b ← term f sc none hi
+          pure (a, b)) fun _ => pure none
+      if let some (a, b) := both then
+        if a.2 == b.2 && a.2 != .real && (← method a.2 (.fn w!"@bracket")).isSome &&
+            (((← method a.2 (.fn w!"@bracket")).map (·.2)) == some (.fn a.2 (.fn a.2 a.2))) then
+          return ← callMethod a.2 (.fn w!"@bracket") [a.1, b.1]
+        -- (of two elements of a type that the article binds without a bracket)
+        if let .tvar _ := a.2 then
+          if a.2 == b.2 then
+            fail E.finding (w!"the bracket of two elements of " ++ (← tyName a.2) ++ w!" has no meaning: " ++ (← tyName a.2) ++
+              w!" was bound without a bracket (a Lie algebra has one)")
+      set st0
       -- an interval as a set of real numbers
       let l ← asReal (← term f sc none lo)
       let h ← asReal (← term f sc none hi)
@@ -4009,6 +4082,14 @@ where
             | _ => none
           if let some d := top then
             if (← method t (.decor d)).isSome then return (← callMethod t (.decor d) [z])
+          -- `a^*`, `a^{*}`, `a^\ast`: the star of a type that has one (an element of a
+          -- C*-algebra), where nothing is named `a^*`
+          if (match e with | .id n => n == [42] || n == w!"\\ast" | _ => false) then
+            if (← method t (.decor w!"^*")).isSome then return (← callMethod t (.decor w!"^*") [z])
+            -- (of an element of a type that the article binds without a star)
+            if let .tvar _ := t then
+              fail E.finding (w!"the star of an element of " ++ (← tyName t) ++ w!" has no meaning: " ++ (← tyName t) ++
+                w!" was bound without a star (a $C^*$-algebra has one), and nothing is named with this star")
           -- (a type with an inverse of its own, such as the elements of a group: `g^{-1}` is
           -- the inverse, `g^{-n}` the inverse of `g^n`)
           if (← method t .inv).isSome then

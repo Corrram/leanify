@@ -603,6 +603,15 @@ class takes before `t`). -/
 def classAt (V : Vocab) (c : Nat) (t : Ty) : Ty :=
   .tapp ((((V.tycons[c]?).map (·.args)).getD []).foldl (fun f a => .tapp f a) (.tcon c)) t
 
+/-- The class `need` that a class at the arguments `args` asks for, on the type of that class
+(`t` where it names none): over the scalars of the class itself where it has them
+(`LocallyConvexSpace ℝ E` needs `Module ℝ E`), else over the first of `scalars`. -/
+def needAt (V : Vocab) (need : Nat) (args : List Ty) (t : Ty) (scalars : List Ty) : Ty :=
+  let s := match args with
+    | [s, _] => [s]
+    | _ => scalars.take 1
+  (V.classAt need (args.getLast?.getD t)).instPars ([.par 0] ++ s)
+
 /-- The classes that a structure of the class `c` gives on its type, itself among them:
 the classes its entry names, and those that they give. -/
 def classesFrom (V : Vocab) (c : Nat) : List Nat :=

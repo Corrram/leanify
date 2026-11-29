@@ -1202,7 +1202,13 @@ def matchPhrase : Phrase → List Chunk → Option (Option (List MTok) × List C
   | _, _ => none
 
 /-- The words `ws` joined by spaces, in quotes. -/
-def quoted (ws : List Codes) : Codes := [34] ++ (ws.intersperse [32]).flatten ++ [34]
+def quoted (ws : List Codes) : Codes :=
+  -- (a hyphen joins the words around it: `$C^*$-algebra`)
+  let rec go : List Codes → Codes
+    | a :: h :: rest => if h == w!"-" then a ++ h ++ go rest else a ++ [32] ++ go (h :: rest)
+    | [a] => a
+    | [] => []
+  [34] ++ go ws ++ [34]
 
 /-- The fields of entries, for messages: `core`, `numbers and analysis`. -/
 def fieldsText (fs : List Codes) : Codes :=
@@ -2099,6 +2105,21 @@ def kindExtra (b : BindInfo) : M Tm := do
     | .tt => false
     | _ => true))
 
+/-- Whether the structures `have_` of the type `t` (with the scalars `scalars` of its classes
+over another type) give what a modifier of types asks for: the structures that its classes
+need, and those of the statement it makes. An adjective with several meanings (`simple` of a
+group and of a ring, `nilpotent` of a group and of a Lie algebra) is the one that fits. -/
+def kindModFits (V : Vocab) (have_ : List Ty) (t : Ty) (scalars : List Ty) (m : Modifier) : Bool :=
+  match kindParts m.pred with
+  | none => false
+  | some (cls, others) =>
+    let at_ := cls.map (Ty.instPars ([t] ++ scalars.take 1))
+    (at_.all fun a => match a.conApp with
+      | some (c, args) => (((V.tycons[c]?).map (·.needs)).getD []).all fun need =>
+          V.givesClass have_ (V.needAt need args t scalars)
+      | none => true) &&
+    (others.all fun o => (V.needsOf (o.instPars ([t] ++ scalars.take 1))).all (V.givesClass have_))
+
 /-- A noun phrase whose noun is a noun of types (`a group $G$`, `compact Hausdorff space
 $X$`): the variable is a type that the article binds, with the classes of the noun and its
 modifiers. Of two classes of which one gives the other, the one that gives it is kept (an
@@ -2129,7 +2150,8 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   let own {α : Type} (field : α → Codes) (xs : List α) : List α :=
     xs.filter (field · == w!"this article") ++ xs.filter (field · != w!"this article")
   let G : Generic := { G with kinds := own (·.field) G.kinds, kindMods := own (·.field) G.kindMods }
-  let noSlot (ph : Phrase) : Bool := ph.all fun i => match i with | .w _ => true | _ => false
+  -- (words, and a formula that is a part of the name: `$C^*$-algebra`)
+  let noSlot (ph : Phrase) : Bool := ph.all fun i => match i with | .w _ | .m _ => true | _ => false
   -- the modifiers after the noun, to the end of the phrase (or to its variable)
   let rec post : Nat → List Chunk → List Modifier → Option (List Modifier × List Chunk)
     | 0, cs, acc => some (acc, cs)
@@ -2175,6 +2197,14 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
         | none => none
   let some (pres, n, vts, posts) := pre 8 np [] | return none
   let some v := varName vts | return none
+  -- (an adjective with several meanings: the one whose structures the noun gives)
+  let nounCls : List Ty := ((kindParts n.pred).map (·.1)).getD []
+  let pick (m : Modifier) : Modifier :=
+    if kindModFits V nounCls (.par 0) [.par 1] m then m else
+    ((G.kindMods.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal).find?
+      (kindModFits V nounCls (.par 0) [.par 1])).getD m
+  let pres := pres.map pick
+  let posts := posts.map pick
   -- the other type: a type in force, of the scope or of the result (or the real numbers,
   -- which the noun names itself)
   let other : Option Ty ← match n.arg, over with
@@ -2231,7 +2261,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
             if !V.givesClass (← Elab.classesOf m) (V.classAt need s) then
               fail E.finding (w!"`" ++ name a ++ w!"` is over a type with the structure `" ++
                 (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName s) ++ w!" was bound without")
-  let k ← Elab.bindType v (kept.filter (!isProp ·))
+  let k ← Elab.bindType v (kept.filter (!isProp ·)) (kept.filter isProp)
   let at_ : List Ty := kept.map (Ty.instPars [.tvar k])
   -- (a type over another: the notation between the two, `av` of a scalar and a vector, is
   -- read from here on)
@@ -2244,7 +2274,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   for o in others do
     if let some c := ((V.needsOf o).filter fun c => !V.givesClass at_ c).head? then
       let cname := ((conOf c).bind fun c => (V.tycons[c]?).map (·.name)).getD w!"structure"
-      fail E.finding (w!"a word of this noun phrase is a notion that the article defines for a type with the structure `" ++
+      fail E.finding (w!"a word of this noun phrase is said of a type with the structure `" ++
         cname ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")
   -- (a set has no class: nothing is asked of the type)
   pure (some ⟨v, .kind k, if at_.isEmpty && others.isEmpty then none else
@@ -6425,6 +6455,22 @@ def notionApp (x : Tm × Ty) (name : List Codes) : M Tm := do
   let (t, _) ← applyAll (.glob i) g.ty g.doms [x]
   pure (wrap t)
 
+/-- The words of a phrase of the vocabulary as they are compared with the words of a
+sentence: a formula of the phrase (`$C^*$`-algebra, `$\sigma$`-compact) is one word, written
+between dollar signs. `none`: the phrase has a place for an argument. -/
+def phraseKey (ph : Phrase) : Option (List Codes) := ph.mapM fun i => match i with
+  | .w w => some w
+  | .m ts => some ([36] ++ Grammar.toksName ts ++ [36])
+  | _ => none
+
+/-- The words of a sentence as they are compared with a phrase (`phraseKey`): a formula is
+one word, a hyphen after it another. -/
+def chunkKey (cs : List Chunk) : Option (List Codes) := cs.mapM fun c => match c with
+  | .w w => some w
+  | .m ts => some ([36] ++ Grammar.toksName ts ++ [36])
+  | .p 45 => some w!"-"
+  | _ => none
+
 /-- A property of types that is a class of the vocabulary (`Hausdorff`, `connected`,
 `finite`), said of a type that the article binds, where the vocabulary has no adjective of
 sets for the word: the type has the class (`T2Space X`). `none`: the words are no such
@@ -6433,13 +6479,72 @@ multiplication) is not said so. -/
 def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   let (.lam (.tvar k) .tt .tt, .fn (.tvar _) .prop) := x | return none
   let V := (← get).vocab
+  -- (the words of a phrase, as `name` has them: a formula of the phrase is one word)
+  let key (ph : Phrase) : Option (List Codes) := phraseKey ph
   -- a noun of types that the article defines (`A ring $R$ is called a domain if …`), said of
   -- a type (`$K$ is a domain`): the type has the structures of the noun, and the notion holds
   -- of it. A noun of the vocabulary names structures, and is not said so.
   let nounWords : List Codes := match name with
     | w :: rest => if (w == w!"a" || w == w!"an") && !rest.isEmpty then rest else []
     | [] => []
-  if let some n := V.generic.kinds.find? (fun n => !nounWords.isEmpty && n.sing == nounWords.map PItem.w) then
+  -- (a word that the article defines is the article's, before one of the vocabulary)
+  let ownFirst {α : Type} (field : α → Codes) (xs : List α) : List α :=
+    xs.filter (field · == w!"this article") ++ xs.filter (field · != w!"this article")
+  let haveK ← Elab.classesOf k
+  let scalarsK : List Ty := haveK.filterMap fun c => match c.conApp with
+    | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
+    | _ => none
+  let haveP := haveK ++ (← Elab.propsOf k)
+  let ownNoun := (ownFirst (·.field) V.generic.kinds).find? (fun n => !nounWords.isEmpty && key n.sing == some nounWords)
+  -- a noun of the vocabulary with its adjectives, said of a type that has the structures the
+  -- noun names (`$R$ is an integral domain` of a commutative ring, `$K$ is an algebraically
+  -- closed field` of a field): the properties of the phrase. A noun that names a structure
+  -- which the type was not bound with (`$R$ is a field` of a ring) would be another structure
+  -- on it, and is a finding.
+  if !nounWords.isEmpty && !(ownNoun.any fun n => ((kindParts n.pred).map (·.2)).any (!·.isEmpty)) then
+    let nounAt : Option (Nat × Noun) := (List.range nounWords.length).findSome? fun i =>
+      (V.generic.kinds.find? fun n => n.arg.isNone && key n.sing == some (nounWords.drop i)).map fun n => (i, n)
+    if let some (i, n) := nounAt then
+      let rec adjs : Nat → List Codes → List Modifier → Option (List Modifier)
+        | 0, _, _ => none
+        | _ + 1, [], acc => some acc
+        | f + 1, ws, acc =>
+          let cands := V.generic.kindMods.filter fun m => m.prenominal &&
+            m.phrase.length ≤ ws.length && key m.phrase == some (ws.take m.phrase.length)
+          match cands.foldl (fun (best : Option Modifier) c => match best with
+              | some b => if c.phrase.length > b.phrase.length then some c else best
+              | none => some c) none with
+          | none => none
+          | some m0 =>
+            let m := ((cands.filter (·.phrase == m0.phrase)).find? (kindModFits V haveP (.tvar k) scalarsK)).getD m0
+            adjs f (ws.drop m.phrase.length) (acc ++ [m])
+      if let some ms := adjs 8 (nounWords.take i) [] then
+        if let some parts := ([n.pred] ++ ms.map (·.pred)).mapM kindParts then
+          let cls := ((parts.flatMap (·.1)).map (Ty.instPars ([.tvar k] ++ scalarsK.take 1))).eraseDups
+          let others := (parts.flatMap (·.2)).map (Tm.instPars ([.tvar k] ++ scalarsK.take 1))
+          if !(cls.any Ty.hasPar) then
+            let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycons[c]?).map (·.prop)).getD false
+            let cname (c : Ty) : Codes := ((c.conApp.map (·.1)).bind fun j => (V.tycons[j]?).map (·.name)).getD w!"structure"
+            for c in cls do
+              if !isProp c && !V.givesClass haveK c then
+                fail E.finding (quoted nounWords ++ w!" names the structure `" ++ cname c ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++
+                  w!" was bound without: a type has the structures of the noun that binds it (Let " ++ (← Elab.tyName (.tvar k)) ++ w!" be …)")
+            for a in cls.filter isProp do
+              if let some (c, args) := a.conApp then
+                for need in ((V.tycons[c]?).map (·.needs)).getD [] do
+                  if !V.givesClass (haveP ++ cls) (V.needAt need args (.tvar k) scalarsK) then
+                    fail E.finding (quoted nounWords ++ w!" is said of a type with the structure `" ++
+                      (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
+            for o in others do
+              if let some c := ((V.needsOf o).filter fun c => !V.givesClass haveK c).head? then
+                fail E.finding (quoted nounWords ++ w!" is said of a type with the structure `" ++ cname c ++ w!"`, which " ++
+                  (← Elab.tyName (.tvar k)) ++ w!" was bound without")
+            -- (what the binder of the type states already is not said again, unless the
+            -- phrase says nothing else)
+            let props := cls.filter isProp
+            let more := props.filter (!haveP.contains ·)
+            return some (Elab.conjAll ((if more.isEmpty && others.isEmpty then props else more).map Tm.inst ++ others))
+  if let some n := ownNoun then
     let some (cls, others) := kindParts n.pred | return none
     if others.isEmpty then return none
     let have_ ← Elab.classesOf k
@@ -6448,8 +6553,9 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
       fail E.finding (quoted nounWords ++ w!" is a notion that the article defines for a type with the structure `" ++ cname ++
         w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
     return some (Elab.conjAll (others.map (Tm.instPars [.tvar k])))
-  let words : Phrase := name.map PItem.w
-  let some m := V.generic.kindMods.find? (fun m => m.phrase == words) | return none
+  -- (an adjective with several meanings: the one whose structures the type has)
+  let cands := V.generic.kindMods.filter (fun m => key m.phrase == some name)
+  let some m := (cands.find? (kindModFits V haveP (.tvar k) scalarsK)).orElse (fun _ => cands.head?) | return none
   let some (cls, others) := kindParts m.pred | return none
   -- (a statement about the structure that the type has, `$G$ is abelian` of a type with a
   -- multiplication: the statement at the type, whose structure has what it names)
@@ -6465,8 +6571,8 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   if !others.isEmpty || cls.isEmpty then return none
   let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycons[c]?).map (·.prop)).getD false
   if !cls.all isProp then return none
-  -- (a property of a structure that is there)
-  let have_ ← Elab.classesOf k
+  -- (a property of a structure that is there, or of a property that the binder states)
+  let have_ := haveP
   -- (a property over the other type of the structure, `finite-dimensional` over the scalars
   -- of the vector space)
   let scalars : List Ty := have_.filterMap fun c => match c.conApp with
@@ -6477,7 +6583,7 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   for a in at_ do
     if let some (c, args) := a.conApp then
       for need in ((V.tycons[c]?).map (·.needs)).getD [] do
-        if !V.givesClass have_ ((V.classAt need (args.getLast?.getD (.tvar k))).instPars ([.par 0] ++ scalars.take 1)) then
+        if !V.givesClass have_ (V.needAt need args (.tvar k) scalars) then
           fail E.finding (quoted name ++ w!" is said of a type with the structure `" ++
             (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
   pure (some (Elab.conjAll (at_.map Tm.inst)))
@@ -7878,9 +7984,16 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
                 adjectiveTmCore sc t.1 t.2 none [w!"zero"] none) fun _ => pure none
       -- (`$X$ is not Hausdorff`: a class of types, where no adjective of sets has the word)
       if res.isNone then
-        if let some ws := words? then
+        -- (a formula of the phrase is a word of it: `$X$ is $\sigma$-compact`, `$A$ is a
+        -- $C^*$-algebra`)
+        if let some ws := chunkKey np then
           set st0
           res ← kindProperty x ws
+          -- (`If $R$ is an integral domain, …` about a type bound before: the noun comes
+          -- here without its article)
+          if res.isNone && !(ws.head?.any fun w => w == w!"a" || w == w!"an") then
+            set st0
+            res ← kindProperty x (w!"a" :: ws)
       -- (`$G$ is isomorphic to $H$`: a relation of two types)
       if res.isNone then
         set st0
@@ -7994,6 +8107,15 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let seqKey := match seqKey, t with
       | none, .lam .real .tt (.cases (.app (.prim .isNat) (.loc 0)) _ (.num 0)) => some []
       | k, _ => k
+    -- (of a type that a sentence binds, `$X$ is connected`, where the words are not said of the
+    -- set of its elements: properties of its structure)
+    let ofType (e : Err) : M Tm := do
+      let (.lam (.tvar _) .tt .tt, .fn (.tvar _) .prop) := (t, ty) | throw e
+      if !adjs.all (fun (_, on) => on.isNone) then throw e
+      let ps ← adjs.mapM fun (a, _) => kindProperty (t, ty) a
+      if ps.all (·.isSome) then pure (conjAll (ps.filterMap id)) else throw e
+    let stAdj ← get
+    tryCatch (do
     let ps ← adjs.mapM fun (a, on) =>
       match seqKey, on, (if ty == .fn .real .real then seqAdjective t a else none) with
       | some _, none, some p => pure p
@@ -8013,7 +8135,10 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         if on.isSome then throw e else
         tryCatch (vocabPredicate sc (t, ty) (nameChunks a)) fun e' =>
           if e'.code == E.ambiguous || e'.code == E.finding then throw e' else throw e
-    pure (conjAll ps)
+    pure (conjAll ps)) fun e => do
+      if e.code == E.ambiguous || e.code == E.finding then throw e
+      set stAdj
+      ofType e
   | .extremumOf isMax value f s at_ rels => do
     let fm ← match f with
       | some fm => pure fm
