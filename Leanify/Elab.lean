@@ -372,6 +372,10 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   wordAliases : List (List Codes × List Tok) := []
   /-- The nouns of the article for tuples of objects, the latest first. -/
   tupleNouns : List TupleNoun := []
+  /-- The displays of the article that have a label, each with its tokens (without the label
+  and the final punctuation), the latest first: a later sentence may state one again by
+  its reference (`Suppose that \eqref{l} holds.`). -/
+  displays : List (Codes × List PTok) := []
   /-- The generic constants the article declares (`Throughout, $C$ and $C_m$ denote
   positive constants.`), the latest last. -/
   genericConsts : List GenericConst := []
@@ -3322,6 +3326,24 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           applyAll h hty doms xs
       -- `\gcd(a,b)`, unless the article defines `\gcd`
       | .id op, [x, y] =>
+        -- (a display with a bound after it, `φ,\qquad x>0`: two formulas where its letters
+        -- are bound; where the letter of the bound is not, the bound is the binder of the
+        -- formula)
+        if op == w!"@either" then do
+          -- (the letters of the bound are not bound here: the bound binds them)
+          let vs : List Codes := match y with
+            | .quant _ vs _ _ => vs
+            | _ => []
+          let mut free := !vs.isEmpty
+          for v in vs do
+            if (lookupLocal sc v).isSome || (← lookupGlob v).isSome then free := false
+          if free then term f sc pf y else
+          let st0 ← get
+          tryCatch (term f sc pf x) fun e => do
+            if e.code != E.undefined then throw e
+            set st0
+            term f sc pf y
+        else
         if op == w!"\\gcd" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone then do
           pure (gcdTm (← asReal (← term f sc pf x)) (← asReal (← term f sc pf y)), .real)
         else

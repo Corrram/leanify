@@ -567,22 +567,66 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
     let head := match head.reverse with
       | .sym 44 :: r => r.reverse
       | _ => head
+    -- (the binders and conditions after a display, part by part; `x,y\in A` is one binder)
+    let sideOf (inner : List MTok) (body : MT) : Option MT :=
+      match binderMath inner with
+      | some (vs, dom) => some (.quant true vs dom body)
+      | none =>
+        let parts := (Math.commaParts (inner.length + 1) 0 [] inner []).filter (!·.isEmpty)
+        condParts [] parts body
     match parenInside tail with
     | some inner => do
       -- (a formula in parentheses after a display is never a further claim)
       let body ← Math.parseDisplay head
-      let parts := (Math.commaParts (inner.length + 1) 0 [] inner []).filter (!·.isEmpty)
-      some (← condParts [] parts body, none)
+      some (← sideOf inner body, none)
     | none =>
       match textWords tail with
-      | ([], _) => plain
+      | ([], _) =>
+        -- `φ,\qquad\forall x\in A`: the binder of the formula
+        match tail with
+        | .cmd q :: r =>
+          if q == w!"forall" then (do
+            let body ← Math.parseDisplay head
+            let (vs, dom) ← binderMath r
+            some (.quant true vs dom body, none)) <|> plain
+          else plain
+        | _ =>
+          -- `φ,\qquad x\in A` (`x,y\in A`; `x\in A,\ y\in B`): the binders of the formula. A
+          -- bound alone, `φ,\qquad x>0`, is its binder where `x` is not bound: where it is,
+          -- the display has two formulas (`a\le b,\qquad b\le c`), as it is read first
+          let parts := (Math.commaParts (tail.length + 1) 0 [] tail []).filter (!·.isEmpty)
+          let whole := (binderMath tail).isSome
+          -- (the formula is a statement: a map with its domain, `u\mapsto e,\qquad u\in D`, is
+          -- read as it was)
+          let statement (m : MT) : Bool := match m with
+            | .chain _ rs => !rs.isEmpty
+            | .land _ _ | .lor _ _ | .limp _ _ | .liff _ _ | .lnot _ | .quant .. => true
+            | _ => false
+          let isIn (p : List MTok) : Bool := p.any (· == .cmd w!"in") && (binderMath p).isSome
+          let side : Option MT := (Math.parseDisplay head).bind fun b => if statement b then sideOf tail b else none
+          if tail.isEmpty then plain
+          -- (a membership after the formula is its binder)
+          else if (whole && tail.any (· == .cmd w!"in")) || (!whole && !parts.isEmpty && parts.all isIn) then
+            match side with
+            | some sd => some (sd, none)
+            | none => plain
+          else if whole || (!parts.isEmpty && parts.all fun p => (binderMath p).isSome) then
+            match side, plain with
+            | some sd, some (pl, _) => some (.app (.id w!"@either") [pl, sd], none)
+            | some sd, none => some (sd, none)
+            | none, pl => pl
+          else plain
       | (w :: ws, r) =>
         if r.isEmpty then plain
         else if w == w!"if" || w == w!"whenever" || w == w!"when" then do
           if !ws.isEmpty then none else
           let body ← Math.parseDisplay head
           let c ← Math.parseFormula r
-          some (.limp c body, none)
+          -- (a condition that binds its letter where the letter is not bound: `φ\quad\text{if
+          -- }x\in A`)
+          match binderMath r with
+          | some (vs, dom) => some (.app (.id w!"@either") [.limp c body, .quant true vs dom body], none)
+          | none => some (.limp c body, none)
         else if w == w!"for" then do
           let body ← Math.parseDisplay head
           let ws ← match ws with

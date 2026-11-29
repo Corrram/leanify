@@ -274,15 +274,45 @@ def labelledDisplays : Nat → List PTok → List (Codes × List PTok) → List 
       else labelledDisplays f ts acc
     | _ => labelledDisplays f ts acc
 
-/-- `satisfying \eqref{l}`: the display `l` in place of the reference. -/
+/-- `satisfying \eqref{l}`: the display `l` in place of the reference. Also `satisfies
+\eqref{l}`, `\eqref{l} holds` (`is satisfied`, `is true`: the display alone, `Suppose that
+\eqref{l} holds.` is `Suppose that DISPLAY.`), and `assume|suppose [that] \eqref{l}`. A
+reference after other words (`by \eqref{l}`, `in \eqref{l}`) names the display and is left. -/
 def expandRefs (ds : List (Codes × List PTok)) : Nat → List PTok → List PTok
   | 0, ts => ts
   | f + 1, a :: b :: rest =>
+    let isW (p : PTok) (ws : List Codes) : Bool := !p.math && (match p.tok with
+      | .word v => ws.contains (Grammar.lower v)
+      | _ => false)
+    let spanAt (l : Codes) (pos : Nat) : Option (List PTok) := (ds.lookup l).map fun span => span.map fun p => { p with pos := pos }
+    -- (`\eqref{l} holds`: the words after the reference that only say that it holds)
+    let holds (r : List PTok) : Option (List PTok) := match r with
+      | x :: r1 =>
+        if isW x [w!"holds", w!"hold"] then some r1
+        else if isW x [w!"is", w!"are"] then (match r1 with
+          | y :: r2 => if isW y [w!"satisfied", w!"true", w!"valid", w!"fulfilled"] then some r2 else none
+          | [] => none)
+        else none
+      | [] => none
     match a.tok, b.tok with
-    | .word w, .ref .eqref l =>
-      match (if Grammar.lower w == w!"satisfying" then ds.lookup l else none) with
-      | some span => a :: span.map (fun p => { p with pos := b.pos }) ++ expandRefs ds f rest
-      | none => a :: expandRefs ds f (b :: rest)
+    | .word _, .ref .eqref l =>
+      if isW a [w!"satisfying", w!"satisfies", w!"satisfy"] then
+        match spanAt l b.pos with
+        | some span => a :: span ++ expandRefs ds f rest
+        | none => a :: expandRefs ds f (b :: rest)
+      else match holds rest, spanAt l b.pos with
+        | some r, some span => a :: span ++ expandRefs ds f r
+        | _, sp =>
+          if isW a [w!"assume", w!"suppose", w!"assuming", w!"that"] then
+            match sp with
+            | some span => a :: span ++ expandRefs ds f rest
+            | none => a :: expandRefs ds f (b :: rest)
+          else a :: expandRefs ds f (b :: rest)
+    | .ref .eqref l, _ =>
+      -- (a sentence that begins with the reference: `\eqref{l} holds for …`)
+      match holds (b :: rest), spanAt l a.pos with
+      | some r, some span => span ++ expandRefs ds f r
+      | _, _ => a :: expandRefs ds f (b :: rest)
     | _, _ => a :: expandRefs ds f (b :: rest)
   | _ + 1, ts => ts
 
@@ -1007,6 +1037,63 @@ def standardForms : Nat → Bool → Bool → Option PTok → List PTok → List
       | none, some ts', _ => t :: standardForms f there cond (some t) ts'
       | none, none, some ts' => t :: standardForms f there cond (some t) ts'
       | none, none, none => t :: standardForms f there cond (some t) ts
+
+/-- Other wordings around a formula, as the forms that are read: `a NP $x$ satisfying
+$φ$` is `a NP $x$ with $φ$`, and before a display `such that DISPLAY` (also `with
+DISPLAY`); `The inequality DISPLAY holds [for …]` (`identity`, `equality`, `equation`,
+`estimate`, `bound`, `relation`, `formula`) is `We have DISPLAY [for …]`. The first is for a
+sentence that begins with `Let` (`inLet`): `Let $u$ be a function satisfying DISPLAY.` -/
+def formulaWordings : Nat → Bool → Bool → List PTok → List PTok
+  | 0, _, _, ts => ts
+  | _ + 1, _, _, [] => []
+  | f + 1, start, inLet, t :: ts =>
+    let isW (p : PTok) (ws : List Codes) : Bool := !p.math && (match p.tok with
+      | .word v => ws.contains (Grammar.lower v)
+      | _ => false)
+    let display (p : PTok) : Bool := match p.tok with
+      | .begin e => Lex.wDisplayEnvs.contains e
+      | _ => false
+    -- (the formula or display at the start of `r`: its tokens with its delimiters, and the rest)
+    let formula (r : List PTok) : Option (List PTok × List PTok) := match r with
+      | o :: r1 =>
+        if o.tok == .mopen then
+          let inner := r1.takeWhile (·.tok != .mclose)
+          match r1.drop inner.length with
+          | c :: rest => some (o :: inner ++ [c], rest)
+          | [] => none
+        else match o.tok with
+          | .begin e =>
+            if !Lex.wDisplayEnvs.contains e then none else
+            let inner := r1.takeWhile (·.tok != .finish e)
+            match r1.drop inner.length with
+            | c :: rest => some (o :: inner ++ [c], rest)
+            | [] => none
+          | _ => none
+      | [] => none
+    let kinds : List Codes := [w!"inequality", w!"identity", w!"equality", w!"equation", w!"estimate", w!"bound", w!"relation", w!"formula"]
+    let holdsForm : Option (List PTok) := match ts with
+      | k :: r =>
+        if !(start && isW t [w!"the"] && isW k kinds) then none else
+        match formula r with
+        | some (fm, h :: rest) =>
+          if !isW h [w!"holds", w!"hold"] then none else
+          let rest := match rest with
+            | x :: r' => if isW x [w!"true"] then r' else rest
+            | [] => rest
+          some ([⟨.word w!"we", t.pos, false⟩, ⟨.word w!"have", t.pos, false⟩] ++ fm ++ formulaWordings f false inLet rest)
+        | _ => none
+      | [] => none
+    match holdsForm with
+    | some r => r
+    | none =>
+    match ts with
+    | n :: _ =>
+      if inLet && isW t [w!"satisfying"] && n.tok == .mopen then { t with tok := .word w!"with" } :: formulaWordings f false inLet ts
+      else if inLet && isW t [w!"satisfying", w!"with"] && display n then
+        [⟨.word w!"such", t.pos, false⟩, ⟨.word w!"that", t.pos, false⟩] ++ formulaWordings f false inLet ts
+      else t :: formulaWordings f (start && isW t [w!"then", w!"moreover", w!"hence", w!"thus", w!"also"] || (start && t.tok == .punct 44))
+        (inLet || (start && isW t [w!"let"])) ts
+    | [] => [t]
 
 /-- `$x$ satisfies $φ$`: `$φ$` (the variables are bound); `$a,b\in R$ satisfy $φ$`:
 `$a,b\in R$ and $φ$`. -/
@@ -3816,6 +3903,9 @@ def freeIds : Nat → List Codes → MT → List Codes
       (if bound.contains v then [] else [v]) ++ (if bound.contains k then [] else [k])
     | .hat x | .neg x | .abs x => freeIds f bound x
     -- (the operations on sets are no identifiers: `A\cup(N\times[0,1])`)
+    -- (a display with a bound after it, `φ,\qquad x>0`: where the letter of the bound is not
+    -- bound, the bound binds it; its free letters are those of that reading)
+    | .app (.id [64, 101, 105, 116, 104, 101, 114]) [_, side] => freeIds f bound side
     | .app (.id op) [x, y] =>
       -- (`K[x]`: the letter of the polynomials is no variable)
       if op == w!"@polyring" then freeIds f bound x else
@@ -10327,7 +10417,9 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let st0 := if !useFixed || s.ctx.kind == .text then st0 else
     let inForce := (st0.fixedAt s.ctx.sec).reverse.filter fun b => !st0.envBinders.any (·.name == b.name)
     if inForce.isEmpty then st0 else
-    let ids : List Codes := match Grammar.chunks (s.toks.length + 1) s.toks [] with
+    -- (with the displays that the sentence states again by their reference)
+    let toksX := Notation.expandRefs (Notation.labelledDisplays (s.toks.length + 1) s.toks [] ++ st0.displays) (s.toks.length + 1) s.toks
+    let ids : List Codes := match Grammar.chunks (toksX.length + 1) toksX [] with
       | some cs => (cs.flatMap fun (ch : Chunk) => match ch with
         | .m ts => (match Math.parseFormula ts with
           | some m => freeIds 64 [] m ++ subKeys 64 m
@@ -10351,7 +10443,7 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | f + 1, .w w :: rest, q => boundHere f rest (q || quant.contains (Grammar.lower w))
       | f + 1, .m ts :: rest, q => (if q then varsOf ts else []) ++ boundHere f rest false
       | f + 1, _ :: rest, _ => boundHere f rest false
-    let own : List Codes := match Grammar.chunks (s.toks.length + 1) s.toks [] with
+    let own : List Codes := match Grammar.chunks (toksX.length + 1) toksX [] with
       | some cs => boundHere (cs.length + 1) cs false
       | none => []
     let ids := ids.filter fun n => !own.contains n
@@ -10385,9 +10477,11 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let incomplete (ps : List ProofInfo) : List ProofInfo :=
     ps.map fun p => if p.env == s.ctx.env then { p with complete := false } else p
   -- `satisfying \eqref{l}`, with `l` a display of the same sentence: that display
-  let expanded := Notation.expandRefs (Notation.labelledDisplays (s.toks.length + 1) s.toks [])
-    (s.toks.length + 1) s.toks
-  let s := { s with toks := expanded }
+  -- (also a display of an earlier sentence: `Suppose that \eqref{l} holds.`)
+  let here := Notation.labelledDisplays (s.toks.length + 1) s.toks []
+  let expanded := Notation.expandRefs (here ++ st0.displays) (s.toks.length + 1) s.toks
+  let st0 := if here.isEmpty then st0 else { st0 with displays := here ++ st0.displays.filter fun (l, _) => !here.any (·.1 == l) }
+  let s := { s with toks := Notation.formulaWordings (expanded.length + 1) true false expanded }
   -- the article's notations, in the formulas of later sentences
   -- (a symbol that a result or its proof defines, `h_t`, hides a notation of the article
   -- written with the same letter, `h_C`: in the sentence that defines it and after it)
