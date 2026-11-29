@@ -10674,16 +10674,386 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       let o : Outcome := if e.code == E.prose || thatIsOnly || proofLocal then .prose else .failed e
       { c with st := st0u, idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := incomplete ps }
 
+/-! ## Nouns of the article for tuples
+
+`A dynamical system is a pair $(X,T)$ where $X$ is a compact metric space and $T\colon X\to X$
+is a continuous map.` names a list of binders. A later sentence that binds a tuple by the
+noun, `Let $(Y,S)$ be a dynamical system.`, `For every dynamical system $(Y,S)$, …`, is read
+as the sentence that binds the components one by one, with the names of the tuple in place
+of those of the definition: `Let $Y$ be a compact metric space and let $S\colon Y\to Y$ be a
+continuous map.` The definition is read only if that sentence is read with its own names. -/
+
+namespace Tuples
+
+def isWord (p : PTok) (w : Codes) : Bool :=
+  !p.math && (match p.tok with | .word v => Grammar.lower v == w | _ => false)
+
+/-- The words `ws` at the start of `ts`: the rest. -/
+def words : List Codes → List PTok → Option (List PTok)
+  | [], ts => some ts
+  -- (a hyphen between two words is a word of the name: `self-map`)
+  | w :: ws, t :: ts => if isWord t w || (w == w!"-" && !t.math && t.tok == Tok.punct 45) then words ws ts else none
+  | _ :: _, [] => none
+
+def anyWords (wss : List (List Codes)) (ts : List PTok) : Option (List PTok) :=
+  wss.findSome? fun ws => words ws ts
+
+/-- A formula at the start of `ts`: what is between its dollars, and the rest. -/
+def mathSeg : List PTok → Option (List PTok × List PTok)
+  | t :: ts =>
+    if t.tok != Tok.mopen then none else
+    let inner := ts.takeWhile (·.tok != Tok.mclose)
+    match ts.drop inner.length with
+    | _ :: rest => some (inner, rest)
+    | [] => none
+  | [] => none
+
+/-- The parts of `ts` between its commas outside brackets. -/
+def commaGroups : List PTok → Nat → List Tok → List (List Tok) → List (List Tok)
+  | [], _, cur, acc => (cur.reverse :: acc).reverse
+  | t :: ts, d, cur, acc =>
+    match t.tok with
+    | Tok.msym 44 => if d == 0 then commaGroups ts d [] (cur.reverse :: acc) else commaGroups ts d (t.tok :: cur) acc
+    | Tok.msym 40 | Tok.msym 91 | Tok.lbrace => commaGroups ts (d + 1) (t.tok :: cur) acc
+    | Tok.msym 41 | Tok.msym 93 | Tok.rbrace => commaGroups ts (d - 1) (t.tok :: cur) acc
+    | _ => commaGroups ts d (t.tok :: cur) acc
+
+/-- The names of a tuple `(X,T)`: what is between its parentheses, part by part. -/
+def tupleNames (inner : List PTok) : Option (List (List Tok)) :=
+  match inner, inner.getLast? with
+  | o :: rest, some c =>
+    if o.tok != Tok.msym 40 || c.tok != Tok.msym 41 then none else
+    let gs := commaGroups rest.dropLast 0 [] []
+    if gs.length < 2 || gs.any (·.isEmpty) then none else some gs
+  | _, _ => none
+
+/-- Does the formula `inner` start with the name `n` (the name alone, or the name with a
+signature or an argument after it)? -/
+def startsWith (inner : List PTok) (n : List Tok) : Bool :=
+  (inner.take n.length).map (·.tok) == n &&
+    (match (inner.drop n.length).head? with
+      | none => true
+      | some t => match t.tok with
+        | Tok.msym 58 | Tok.msym 40 => true
+        | Tok.cmd c => c == w!"colon" || c == w!"in"
+        | _ => false)
+
+/-- The words at the start of `ts` (also with a hyphen between them): they, lowered, and the
+rest. -/
+def takeWords : Nat → List PTok → List Codes → List Codes × List PTok
+  | 0, ts, acc => (acc.reverse, ts)
+  | _ + 1, [], acc => (acc.reverse, [])
+  | f + 1, t :: ts, acc =>
+    if t.math then (acc.reverse, t :: ts) else
+    match t.tok with
+    | Tok.word w => takeWords f ts (Grammar.lower w :: acc)
+    | Tok.punct 45 => if acc.isEmpty then (acc.reverse, t :: ts) else takeWords f ts (w!"-" :: acc)
+    | _ => (acc.reverse, t :: ts)
+
+def wordToks (ws : List Codes) (pos : Nat) : List PTok :=
+  ws.map fun w => if w == w!"-" then ⟨Tok.punct 45, pos, false⟩ else ⟨Tok.word w, pos, false⟩
+
+/-- The items of what a definition says of the components, each written as `$c$ is a NP
+[with …]` or `$c\colon …$ satisfies …`: for each component its noun phrase. -/
+def predItems (comps : List (List Tok)) : Nat → List PTok → List (List Tok × List PTok × List PTok × List PTok) →
+    Option (List (List Tok × List PTok × List PTok × List PTok))
+  | 0, _, _ => none
+  | f + 1, ts, acc =>
+    -- (what joins two items)
+    let ts := match ts with
+      | a :: b :: rest => if a.tok == Tok.punct 44 && isWord b w!"and" then rest else if isWord a w!"and" || a.tok == Tok.punct 44 then b :: rest else ts
+      | _ => ts
+    match ts with
+    | [] => some acc.reverse
+    | [t] => if t.tok == Tok.punct 46 then some acc.reverse else none
+    | _ =>
+      match mathSeg ts with
+      | none => none
+      | some (inner, r) =>
+        match comps.find? (startsWith inner) with
+        | none => none
+        | some n =>
+          -- (the tokens up to the next item: a formula that starts with a component, then
+          -- `is` or `satisfies`)
+          let isHead (ts : List PTok) : Bool := match mathSeg ts with
+            | some (i, a :: _) => comps.any (startsWith i) &&
+                (isWord a w!"is" || isWord a w!"satisfies" || i.any (fun (t : PTok) => t.tok == Tok.cmd w!"in"))
+            | _ => false
+          let rec upTo : Nat → List PTok → List PTok → List PTok × List PTok
+            | 0, ts, cur => (cur.reverse, ts)
+            | _ + 1, [], cur => (cur.reverse, [])
+            | g + 1, t :: ts, cur =>
+              if (isWord t w!"and" || t.tok == Tok.punct 44) && (isHead ts || (match ts with
+                  | b :: ts' => isWord b w!"and" && isHead ts'
+                  | [] => false)) then (cur.reverse, t :: ts)
+              else if t.tok == Tok.punct 46 && ts.isEmpty then (cur.reverse, [t])
+              else upTo g ts (t :: cur)
+          let (body, rest) := upTo (r.length + 1) r []
+          let item : Option (List PTok × List PTok) :=
+            match body with
+            -- (`$\rho\in X$`: an element, bound by the formula alone)
+            | [] => if inner.any (fun (t : PTok) => t.tok == Tok.cmd w!"in") then some ([], []) else none
+            | v :: b =>
+              if isWord v w!"is" then
+                let b := (anyWords [[w!"a"], [w!"an"]] b).getD b
+                let (ws, cond) := takeWords (b.length + 1) b []
+                let stop := ws.findIdx? fun w => [w!"with", w!"such", w!"satisfying", w!"where"].contains w
+                let (np, more) := match stop with
+                  | some i => (ws.take i, wordToks (ws.drop i) v.pos ++ cond)
+                  | none => (ws, cond)
+                if np.isEmpty then none else
+                -- (the condition after the noun, as `with …`)
+                let cond := match anyWords [[w!"such", w!"that"], [w!"satisfying"], [w!"with"], [w!"where"]] more with
+                  | some c => if c.isEmpty then [] else wordToks [w!"with"] v.pos ++ c
+                  | none => more
+                if !cond.isEmpty && !(cond.head?.any fun t => isWord t w!"with") then none else
+                some (wordToks np v.pos, cond)
+              else if isWord v w!"satisfies" then
+                -- (a map given by its signature)
+                if inner.any (fun (t : PTok) => t.tok == Tok.msym 58 || t.tok == Tok.cmd w!"colon") && !b.isEmpty then
+                  some (wordToks [w!"map"] v.pos, wordToks [w!"with"] v.pos ++ b)
+                else none
+              else none
+          match item with
+          | none => none
+          | some (np, cond) => predItems comps f rest ((n, np, inner, cond) :: acc)
+
+/-- The items written as noun phrases, `a compact metric space $X$ and a continuous map
+$T\colon X\to X$ [with …]`. -/
+def nounItems (comps : List (List Tok)) : Nat → List PTok → List (List Tok × List PTok × List PTok × List PTok) →
+    Option (List (List Tok × List PTok × List PTok × List PTok))
+  | 0, _, _ => none
+  | f + 1, ts, acc =>
+    let ts := match ts with
+      | a :: b :: rest => if a.tok == Tok.punct 44 && isWord b w!"and" then rest else if isWord a w!"and" || a.tok == Tok.punct 44 then b :: rest else ts
+      | _ => ts
+    match ts with
+    | [] => some acc.reverse
+    | [t] => if t.tok == Tok.punct 46 then some acc.reverse else none
+    | _ =>
+      match anyWords [[w!"a"], [w!"an"]] ts with
+      | none => none
+      | some r =>
+        let (ws, r1) := takeWords (r.length + 1) r []
+        if ws.isEmpty then none else
+        match mathSeg r1 with
+        | none => none
+        | some (inner, r2) =>
+          match comps.find? (startsWith inner) with
+          | none => none
+          | some n =>
+            let isHead (ts : List PTok) : Bool := match anyWords [[w!"a"], [w!"an"]] ts with
+              | some r => (match mathSeg (takeWords (r.length + 1) r []).2 with
+                | some (i, _) => comps.any (startsWith i)
+                | none => false)
+              | none => false
+            let rec upTo : Nat → List PTok → List PTok → List PTok × List PTok
+              | 0, ts, cur => (cur.reverse, ts)
+              | _ + 1, [], cur => (cur.reverse, [])
+              | g + 1, t :: ts, cur =>
+                if (isWord t w!"and" || t.tok == Tok.punct 44) && (isHead ts || (match ts with
+                    | b :: ts' => isWord b w!"and" && isHead ts'
+                    | [] => false)) then (cur.reverse, t :: ts)
+                else if t.tok == Tok.punct 46 && ts.isEmpty then (cur.reverse, [t])
+                else upTo g ts (t :: cur)
+            let (more, rest) := upTo (r2.length + 1) r2 []
+            let pos := (inner.head?.map (·.pos)).getD 0
+            let cond := match anyWords [[w!"such", w!"that"], [w!"satisfying"], [w!"with"]] more with
+              | some c => if c.isEmpty then [] else wordToks [w!"with"] pos ++ c
+              | none => more
+            -- (after the name: a condition, or what the noun takes after its object, `a
+            -- vector space $V$ over $K$`)
+            let tails : List Codes := [w!"with", w!"over", w!"of", w!"on", w!"in", w!"from", w!"to"]
+            if !cond.isEmpty && !(cond.head?.any fun t => tails.any (isWord t)) then none else
+            nounItems comps f rest ((n, wordToks ws pos, inner, cond) :: acc)
+
+def kinds : List (List Codes) := [[w!"pair"], [w!"triple"], [w!"tuple"], [w!"quadruple"], [w!"triplet"]]
+
+/-- The noun for a tuple that a sentence defines, if it is such a definition; or why the
+definition is not read (its form is one for a tuple, and it does not say what each
+component is). -/
+def define? (ts : List PTok) : Option (Sum Codes TupleNoun) := do
+  let r ← anyWords [[w!"a"], [w!"an"]] ts
+  let items (comps : List (List Tok)) (r : List PTok) : Option (List (List Tok × List PTok × List PTok × List PTok)) :=
+    predItems comps (r.length + 1) r [] <|> nounItems comps (r.length + 1) r []
+  let (name, comps, its) ← (do
+      -- `A NAME is a pair $(X,T)$ where|such that|consisting of ITEMS.`
+      let (name, r1) := takeWords (r.length + 1) r []
+      let i ← name.findIdx? (· == w!"is")
+      let nm := name.take i
+      if nm.isEmpty || kinds.contains nm then none
+      let after := (name.drop (i + 1))
+      let after := match after with | a :: rest => if a == w!"a" || a == w!"an" then rest else after | [] => after
+      if !kinds.contains after then none
+      let (inner, r2) ← mathSeg r1
+      let comps ← tupleNames inner
+      let r2 := match r2 with | c :: rest => if c.tok == Tok.punct 44 then rest else r2 | [] => r2
+      let r3 ← anyWords [[w!"where"], [w!"such", w!"that"], [w!"in", w!"which"], [w!"consisting", w!"of"], [w!"with"], [w!"of"]] r2
+      some (nm, comps, items comps r3)) <|>
+    (do
+      -- `A pair $(X,T)$ is called a NAME if ITEMS.`
+      let (kd, r1) := takeWords (r.length + 1) r []
+      if !kinds.contains kd then none
+      let (inner, r2) ← mathSeg r1
+      let comps ← tupleNames inner
+      let r3 ← anyWords [[w!"is", w!"called"], [w!"is", w!"said", w!"to", w!"be"]] r2
+      let r3 := (anyWords [[w!"a"], [w!"an"]] r3).getD r3
+      let (name, r4) := takeWords (r3.length + 1) r3 []
+      let i ← name.findIdx? fun w => [w!"if", w!"when", w!"whenever", w!"provided"].contains w
+      let nm := name.take i
+      if nm.isEmpty then none
+      let tail := name.drop (i + 1)
+      if !(tail.isEmpty || tail == [w!"that"]) then none
+      some (nm, comps, items comps r4)) <|>
+    (do
+      -- `A NAME $(X,T)$ consists of ITEMS.`
+      let (nm, r1) := takeWords (r.length + 1) r []
+      if nm.isEmpty || kinds.contains nm then none
+      let (inner, r2) ← mathSeg r1
+      let comps ← tupleNames inner
+      let r3 ← anyWords [[w!"consists", w!"of"]] r2
+      some (nm, comps, items comps r3))
+  let said : Codes := name.foldl (fun (acc : Codes) w => if acc.isEmpty || w == w!"-" || acc.getLast? == some 45 then acc ++ w else acc ++ [32] ++ w) []
+  let why : Codes := w!"the definition of \"" ++ said ++ w!"\" for a tuple of " ++ (Nat.toDigits 10 comps.length).map Char.toNat ++
+    w!" objects is read where it says what each of them is, one after the other: $X$ is a NP (a NP $X$), $T\\colon X\\to X$ is a NP, $x\\in X$, each with a condition after `with` at most"
+  match its with
+  | none => some (.inl why)
+  | some its =>
+    -- each component has its noun phrase, once
+    if !(comps.all fun n => (its.filter (·.1 == n)).length == 1) || its.length != comps.length then some (.inl why) else
+    -- (the binders in the order in which the definition states them: a map after the spaces
+    -- of its signature)
+    some (.inr { name, comps, parts := its.map fun (_, np, inner, cond) => (np, inner, cond) })
+
+/-- The tokens `ts` of a formula with the names `new` in place of the names `old` (name by
+name), at the position `pos`. -/
+def rename (old new : List (List Tok)) (pos : Nat) : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _ + 1, [] => []
+  | f + 1, t :: ts =>
+    match (old.zip new).find? fun (o, _) => !o.isEmpty && ((t :: ts).take o.length).map (·.tok) == o with
+    | some (o, n) =>
+      (if t.math || t.tok != Tok.mopen then n.map fun k => (⟨k, pos, true⟩ : PTok) else []) ++ rename old new pos f ((t :: ts).drop o.length)
+    | none => { t with pos := pos } :: rename old new pos f ts
+
+def article (ws : List PTok) (pos : Nat) : List PTok :=
+  match ws.head?.map (·.tok) with
+  | some (Tok.word w) => if [97, 101, 105, 111, 117].contains (w.headD 0) then wordToks [w!"an"] pos else wordToks [w!"a"] pos
+  | _ => wordToks [w!"a"] pos
+
+/-- The sentence that binds the components of the noun `n` by `Let`, named `new` in the
+order of its definition: `Let $Y$ be a compact metric space and let $S\colon Y\to Y$ be a
+continuous map`. -/
+def letToks (n : TupleNoun) (new : List (List Tok)) (pos : Nat) : List PTok :=
+  let ren (ts : List PTok) : List PTok := rename n.comps new pos (ts.length + 1) ts
+  let each := n.parts.map fun (np, inner, cond) =>
+    wordToks [w!"let"] pos ++ [⟨Tok.mopen, pos, true⟩] ++ ren inner ++ [⟨Tok.mclose, pos, true⟩] ++
+      (if np.isEmpty then [] else wordToks [w!"be"] pos ++ article np pos ++ np.map (fun (t : PTok) => { t with pos := pos })) ++ ren cond
+  (each.intersperse (wordToks [w!"and"] pos)).flatten
+
+/-- The binders `every NP $Y$ and every NP $S\colon Y\to Y$` of the components. -/
+def quantToks (n : TupleNoun) (q : Codes) (new : List (List Tok)) (pos : Nat) : List PTok :=
+  let ren (ts : List PTok) : List PTok := rename n.comps new pos (ts.length + 1) ts
+  let each := n.parts.map fun (np, inner, cond) =>
+    wordToks [q] pos ++ np.map (fun (t : PTok) => { t with pos := pos }) ++ [⟨Tok.mopen, pos, true⟩] ++ ren inner ++ [⟨Tok.mclose, pos, true⟩] ++ ren cond
+  (each.intersperse (wordToks [w!"and"] pos)).flatten
+
+/-- A sentence with the tuples that it binds by a noun of the article bound component by
+component: `Let $(Y,S)$ be a NAME`, `every|each|any NAME $(Y,S)$`, `all NAMEs $(Y,S)$`. The
+tuple lists its components as the tuple of the definition does. -/
+def expand (nouns : List TupleNoun) : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _ + 1, [] => []
+  | f + 1, t :: ts =>
+    let hit : Option (List PTok × List PTok) := nouns.findSome? fun n =>
+      -- `Let $(Y,S)$ be a NAME`
+      (do
+        let r ← words [w!"let"] (t :: ts)
+        let (inner, r1) ← mathSeg r
+        let new ← tupleNames inner
+        if new.length != n.comps.length then none
+        let r2 ← anyWords [[w!"be", w!"a"], [w!"be", w!"an"]] r1
+        let r3 ← words n.name r2
+        some (letToks n new t.pos, r3)) <|>
+      -- `every NAME $(Y,S)$`
+      (do
+        let (q, r) ← [w!"every", w!"each", w!"any"].findSome? fun q => (words [q] (t :: ts)).map fun r => (q, r)
+        let r1 ← words n.name r
+        let (inner, r2) ← mathSeg r1
+        let new ← tupleNames inner
+        if new.length != n.comps.length then none
+        some (quantToks n q new t.pos, r2)) <|>
+      -- `all NAMEs $(Y,S)$`
+      (do
+        let r ← words [w!"all"] (t :: ts)
+        let plural := match n.name.reverse with
+          | l :: rest => (rest.reverse ++ [l ++ [115]])
+          | [] => []
+        let r1 ← words plural r
+        let (inner, r2) ← mathSeg r1
+        let new ← tupleNames inner
+        if new.length != n.comps.length then none
+        some (quantToks n w!"every" new t.pos, r2))
+    match hit with
+    | some (repl, rest) => repl ++ expand nouns f rest
+    | none => t :: expand nouns f ts
+
+/-- The noun for a tuple whose words the sentence still has (after `expand`): a use of the
+noun that binds no tuple by it. -/
+def mentions (nouns : List TupleNoun) : Nat → List PTok → Option TupleNoun
+  | 0, _ => none
+  | _ + 1, [] => none
+  | f + 1, t :: ts =>
+    match nouns.find? fun n => (words n.name (t :: ts)).isSome with
+    | some n => some n
+    | none => mentions nouns f ts
+
+end Tuples
+
 open Compile in
 /-- Compile one sentence. A letter that the running text has bound and that the sentence
 uses is a variable of its result; where the sentence binds that letter itself (`For every
 group $G$, …` after `Let $G$ be a ring.` in the text), it is read without the one of the
 text. -/
 def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  -- a noun of the article for a tuple (`A dynamical system is a pair $(X,T)$ where …`): the
+  -- definition is read if the sentence that binds its components one by one is, in a
+  -- result of its own, which leaves no trace
+  let tuple : Option (Sum Codes TupleNoun) := if s.ctx.kind == .proof then none else Tuples.define? s.toks
+  match tuple with
+  | some (.inl why) => { c with idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, why⟩ :: c.outcomesRev }
+  | some (.inr n) =>
+    let pos := (s.toks.head?.map (·.pos)).getD 0
+    let probe : Sentence := { s with
+      toks := Tuples.letToks n n.comps pos ++ [⟨Tok.punct 46, pos, false⟩],
+      ctx := { s.ctx with kind := .result w!"lemma", env := Elab.everySection, label := [], proves := [], items := [] } }
+    let r := compileOneWith true envs c probe
+    match r.outcomesRev.head? with
+    | some (.compiled _ _) =>
+      { c with st := { c.st with tupleNouns := n :: c.st.tupleNouns.filter (·.name != n.name) }, idx := c.idx + 1,
+               outcomesRev := .compiled [] [] :: c.outcomesRev }
+    | some o => { c with idx := c.idx + 1, outcomesRev := o :: c.outcomesRev }
+    | none => { c with idx := c.idx + 1, outcomesRev := .prose :: c.outcomesRev }
+  | none =>
+  -- (a tuple bound by such a noun: its components, bound one by one)
+  let s := if c.st.tupleNouns.isEmpty then s else { s with toks := Tuples.expand c.st.tupleNouns (s.toks.length + 1) s.toks }
   let r := compileOneWith true envs c s
-  match r.outcomesRev.head? with
-  | some (.failed e) => if e.code == E.shadow then compileOneWith false envs c s else r
-  | _ => r
+  let r := match r.outcomesRev.head? with
+    | some (.failed e) => if e.code == E.shadow then compileOneWith false envs c s else r
+    | _ => r
+  -- (a noun for a tuple where it binds no tuple: said of a tuple, after `there is`, or
+  -- with another number of components than its definition has)
+  match r.outcomesRev with
+  | .compiled _ _ :: _ => r
+  | _ :: before =>
+    match Tuples.mentions c.st.tupleNouns (s.toks.length + 1) s.toks with
+    | some n =>
+      let name : Codes := (n.name.foldl (fun (acc : Codes) w => if acc.isEmpty || w == w!"-" || acc.getLast? == some 45 then acc ++ w else acc ++ [32] ++ w) [])
+      let msg : Codes := [34] ++ name ++ w!"\" is a noun of the article for a tuple of " ++ (Nat.toDigits 10 n.comps.length).map Char.toNat ++
+        w!" objects. It is read where it binds such a tuple: Let $(X,T)$ be …, For every … $(X,T)$, …; it is not read here"
+      { r with outcomesRev := .failed ⟨E.finding, msg⟩ :: before }
+    | none => r
+  | [] => r
 
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=

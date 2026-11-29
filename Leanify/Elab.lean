@@ -211,6 +211,19 @@ structure Hyp where
   group : Nat := 0
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- A noun of the article for a tuple of objects (`A dynamical system is a pair $(X,T)$
+where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.`): the words
+of the noun, the names of the components as the definition writes them, and for each
+component the noun phrase that binds it: its words, its formula (the name, or the name with
+its signature), and a condition after it (`with …`). A sentence that binds a tuple by the
+noun (`Let $(Y,S)$ be a dynamical system.`) binds its components by these phrases, with the
+names of the tuple in place of those of the definition. -/
+structure TupleNoun where
+  name : List Codes
+  comps : List (List Tok)
+  parts : List (List PTok × List PTok × List PTok)
+  deriving Inhabited, Repr, Lean.ToExpr
+
 structure St where
   /-- The vocabulary of the article. -/
   vocab : Vocab := {}
@@ -357,6 +370,8 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   /-- The article's conventions for words (`Throughout, increasing means
   non-decreasing.`): the words, and the words they stand for. -/
   wordAliases : List (List Codes × List Tok) := []
+  /-- The nouns of the article for tuples of objects, the latest first. -/
+  tupleNouns : List TupleNoun := []
   /-- The generic constants the article declares (`Throughout, $C$ and $C_m$ denote
   positive constants.`), the latest last. -/
   genericConsts : List GenericConst := []

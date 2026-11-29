@@ -410,6 +410,14 @@ srcDir = "tests"
 globs = ["RunningText.+"]
 
 [[lean_lib]]
+# Nouns of the article for tuples (`A dynamical system is a pair $(X,T)$ where …`): a
+# sentence that binds a tuple by the noun binds its components one by one, with the Lean
+# statements compared with the ones written by hand.
+name = "TupleNouns"
+srcDir = "tests"
+globs = ["TupleNouns.+"]
+
+[[lean_lib]]
 # The field types, continued: sequences of elements of a type that a sentence binds (`Let
 # $(x_n)$ be a sequence in $X$`), their limits, Cauchy and bounded sequences, with their
 # Lean statements compared with the ones written by hand.
