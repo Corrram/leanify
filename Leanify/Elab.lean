@@ -230,6 +230,9 @@ structure St where
   ops : List (List Codes × Nat) := []
   /-- Relation phrases, e.g. `supported on the graph`. -/
   preds : List (List Codes × Nat) := []
+  /-- The notions of the article with an object before their name (`$k$-smooth`): the words
+  of the name and the definition. -/
+  prefixed : List (List Codes × Nat) := []
   /-- The verbs that the article defines (`We say that $x$ dominates $y$ if …`): the words as
   after a singular subject (`dominates`, `commutes with`), the words as after `to` (`dominate`),
   and the definition. -/
@@ -1026,7 +1029,7 @@ def globName (i : Nat) : M Codes := do
   let key := ((st.globs[i]?).map (·.key)).getD []
   if !key.isEmpty then return w!"$" ++ key ++ w!"$"
   let verbs : List (List Codes × Nat) := st.verbs.map fun e => (e.1, e.2.2)
-  match (st.notions ++ st.preds ++ st.nouns ++ verbs).find? (·.2 == i) with
+  match (st.notions ++ st.preds ++ st.nouns ++ verbs ++ st.prefixed).find? (·.2 == i) with
   | some (ws, _) => pure ([34] ++ (ws.intersperse [32]).flatten ++ [34])
   | none => pure w!"this notion of the article"
 

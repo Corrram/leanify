@@ -31,6 +31,12 @@ tests/TypeDefs/article.tex:138:75: info: claim 20: \forall X\in \mathrm{Type},\ 
 tests/TypeDefs/article.tex:142:75: info: claim 21: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MetricSpace}(Y)\Rightarrow (\forall z\in X\to Y,\ \operatorname{Isometry}(z)\Rightarrow \operatorname{short}(z)))
 tests/TypeDefs/article.tex:148:51: info: claim 22: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y=z\Rightarrow {y}^{2}={z}^{2})
 tests/TypeDefs/article.tex:152:21: info: claim 23: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall y\in X,\ \neg (y=0)\Rightarrow y\,y^{-1}=1)
-tests/TypeDefs/article.tex: 9 definitions, 24 claims
-  results: 60 compiled, 0 failed, 0 prose (of 60)
-  all: 60 compiled, 0 failed, 0 prose (of 60)
+tests/TypeDefs/article.tex:158:38: info: defines \operatorname{stable} (stable)
+tests/TypeDefs/article.tex:162:38: info: claim 24: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{stable}(y,y))
+tests/TypeDefs/article.tex:162:38: info: claim 25: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{stable}(1,y))
+tests/TypeDefs/article.tex:166:38: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{stable}(z,y)\Rightarrow \operatorname{stable}(z,y^{-1}))
+tests/TypeDefs/article.tex:170:21: info: claim 27: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{stable}(y,1))
+tests/TypeDefs/article.tex:174:49: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{CommGroup}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{stable}(y,z))
+tests/TypeDefs/article.tex: 10 definitions, 29 claims
+  results: 70 compiled, 0 failed, 0 prose (of 70)
+  all: 70 compiled, 0 failed, 0 prose (of 70)

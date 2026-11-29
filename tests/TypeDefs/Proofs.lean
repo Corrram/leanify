@@ -28,6 +28,7 @@ theorem defined5 : wellDefined5 := True.intro
 theorem defined6 : wellDefined6 := True.intro
 theorem defined7 : wellDefined7 := True.intro
 theorem defined8 : wellDefined8 := True.intro
+theorem defined9 : wellDefined9 := True.intro
 
 /-! ## A notion of the elements of a group -/
 
@@ -79,5 +80,13 @@ theorem proof21 : obligation21 := ⟨True.intro, fun _ _ _ _ _ hf x y => (hf.dis
 
 theorem proof22 : obligation22 := ⟨True.intro, fun _ _ _ _ h => by rw [h]⟩
 theorem proof23 : obligation23 := ⟨True.intro, fun _ _ _ hx => mul_inv_cancel₀ hx⟩
+
+/-! ## A notion with an object before its name: `stable g h` is `h * g = g * h` -/
+
+theorem proof24 : obligation24 := ⟨True.intro, fun _ _ _ => rfl⟩
+theorem proof25 : obligation25 := ⟨True.intro, fun _ _ a => by show a * 1 = 1 * a; simp⟩
+theorem proof26 : obligation26 := ⟨True.intro, fun _ _ a x h => (Commute.inv_left (show Commute a x from h)).eq⟩
+theorem proof27 : obligation27 := ⟨True.intro, fun _ _ x => by show 1 * x = x * 1; simp⟩
+theorem proof28 : obligation28 := ⟨True.intro, fun _ _ a b => mul_comm b a⟩
 
 end TypeDefs.Proofs

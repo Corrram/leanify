@@ -101,4 +101,16 @@ example : claim19 := fun _ _ _ h => ⟨h.2.isOpen_compl, h.1.isClosed_compl⟩
 example : claim21 := fun _ _ _ _ _ hf x y => (hf.dist_eq x y).le
 example : claim23 := fun _ _ _ hx => mul_inv_cancel₀ hx
 
+/-! ## A notion with an object before its name (`$h$-stable`): a definition of the subject
+and of that object -/
+
+example : @stable = fun (G : Type) [Group G] (g h : G) => h * g = g * h := rfl
+example : claim24 = (∀ (H : Type) [Group H] (a : H), stable a a) := rfl
+-- (a numeral as the subject: the element of the type of whose elements the words are said)
+example : claim25 = (∀ (H : Type) [Group H] (a : H), stable 1 a) := rfl
+example : claim26 = (∀ (H : Type) [Group H] (a x : H), stable x a → stable x a⁻¹) := rfl
+-- (a numeral as the object before the name)
+example : claim27 = (∀ (H : Type) [Group H] (x : H), stable x 1) := rfl
+example : claim28 = (∀ (A : Type) [CommGroup A] (a b : A), stable a b) := rfl
+
 end TypeDefs.Stated

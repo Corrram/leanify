@@ -19,4 +19,4 @@ set_option maxHeartbeats 0
 def Relations.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select []
 
-#leanify_article Relations "article.tex" "fnv1a64:7bfa2eb0cdfa2677" with Relations.vocabulary
+#leanify_article Relations "article.tex" "fnv1a64:c04f5e3209f84c48" with Relations.vocabulary

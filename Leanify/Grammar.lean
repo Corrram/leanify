@@ -4378,26 +4378,16 @@ def thereIsWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : List 
   match (do
       let (unique, r) ← (kw [w!"exactly", w!"one"] r).map (true, ·) <|> (kw [w!"a", w!"unique"] r).map (true, ·) <|>
         (kw [w!"a"] r).map (false, ·) <|> (kw [w!"an"] r).map (false, ·) <|> (kw [w!"one"] r).map (false, ·)
-      match r with
-      -- `there is a unique $y\in C$ with …`: one variable with its domain
-      | .m ts :: r1 =>
-        if !unique then none else
-        let ([_], _) ← binderMath ts | none
-        match followingProperty r1 <|> kw [w!"such", w!"that"] r1 <|> kw [w!"with"] r1 with
-        | some r2 => do
-          let (c, r4) ← suchThatClauses sub r2
-          some (Clause.existsNP [.m ts] true (some c), r4)
-        | none => if clauseEnd r1 then some (Clause.existsNP [.m ts] true none, r1) else none
-      | .w _ :: _ =>
-        -- the noun phrase ends at `such that` or at the end of the clause
-        let rec upTo : Nat → List Chunk → List Chunk → Option (List Chunk × List Chunk)
-          | 0, _, _ => none
-          | f + 1, cs, acc =>
-            if (kw [w!"such", w!"that"] cs).isSome || (followingProperty cs).isSome || clauseEnd cs then
-              some (acc.reverse, cs) else
-            match cs with
-            | [] => none
-            | c :: rest => upTo f rest (c :: acc)
+      -- the noun phrase ends at `such that` or at the end of the clause
+      let rec upTo : Nat → List Chunk → List Chunk → Option (List Chunk × List Chunk)
+        | 0, _, _ => none
+        | f + 1, cs, acc =>
+          if (kw [w!"such", w!"that"] cs).isSome || (followingProperty cs).isSome || clauseEnd cs then
+            some (acc.reverse, cs) else
+          match cs with
+          | [] => none
+          | c :: rest => upTo f rest (c :: acc)
+      let nounNP : Unit → Option (Clause × List Chunk) := fun _ => do
         let (np, r1) ← upTo (r.length + 1) r []
         -- `an integer $Q(\nu)$`: the variable `Q`, for which `Q(\nu)` stands
         let (np, als) := match np.reverse with
@@ -4412,6 +4402,19 @@ def thereIsWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : List 
           let (c, r4) ← suchThatClauses sub r2
           some (Clause.existsNP np unique (some (wrap c)), r4)
         | none => some (Clause.existsNP np unique none, r1)
+      match r with
+      -- (`there is a $3$-regular graph`: a noun phrase whose first word has a formula before it)
+      | .m _ :: .p 45 :: .w _ :: _ => nounNP ()
+      -- `there is a unique $y\in C$ with …`: one variable with its domain
+      | .m ts :: r1 =>
+        if !unique then none else
+        let ([_], _) ← binderMath ts | none
+        match followingProperty r1 <|> kw [w!"such", w!"that"] r1 <|> kw [w!"with"] r1 with
+        | some r2 => do
+          let (c, r4) ← suchThatClauses sub r2
+          some (Clause.existsNP [.m ts] true (some c), r4)
+        | none => if clauseEnd r1 then some (Clause.existsNP [.m ts] true none, r1) else none
+      | .w _ :: _ => nounNP ()
       | _ => none) with
   | some res => some res
   | none =>
@@ -4968,7 +4971,8 @@ inductive Sent where
   | defNotion (subj : List Chunk) (name : List Codes) (abbr : List Codes) (cond : NotionCond) (noun : Bool)
   /-- `A NP $x$ is called [a] NAME of [a NP] $y$ if COND.`: a notion of two objects, the
   subject and the object after the preposition (`a strict divisor of $n$`, `adjacent to
-  $v$`); a noun after `a`/`an`. -/
+  $v$`); a noun after `a`/`an`. With the preposition `@prefix`: the object stands before
+  the name, `$k$-NAME` (`A positive integer $n$ is called $k$-smooth if …`). -/
   | defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : List Chunk) (cond : NotionCond)
       (noun : Bool)
   /-- `We say that [a NP] $x$ VERBs [WORD] [a NP] $y$ if COND.` (the verb as after a singular
@@ -5300,6 +5304,7 @@ def notionDefWith (notionCond : List Chunk → Option NotionCond) (cs : List Chu
   (do
     let r ← kw [w!"we", w!"call"] cs
     let (np, r1) ← nounVar (article r)
+    if let some sn := prefixed np r1 then return sn
     let (name, abbr, r2) ← nameAbbr r1
     let r3 ← kw [w!"if"] r2
     withCond true false np name abbr r3) <|>
@@ -5327,11 +5332,21 @@ def notionDefWith (notionCond : List Chunk → Option NotionCond) (cs : List Chu
       let cond ← notionCond r4
       if name.isEmpty then none else some (.defRelNotion np name prep onp cond noun)
     if let some sn := rel then return sn
+    if let some sn := (if noun then none else prefixed np r2) then return sn
     let (name, abbr, r3) ← nameAbbr r2
     let r4 ← kw [w!"if"] r3
     withCond named noun np name abbr r4) <|>
   verbDefWith notionCond false cs
 where
+  /-- `… $k$-NAME if COND`: a notion of the subject and of the object before its name
+  (`A positive integer $n$ is called $k$-smooth if …`, for a letter `k` of the result). -/
+  prefixed (np : List Chunk) (r : List Chunk) : Option Sent := do
+    let .m [.id k] :: .p 45 :: r1 := r | none
+    let (name, abbr, r2) ← nameAbbr r1
+    if !abbr.isEmpty then none
+    let r3 ← kw [w!"if"] r2
+    let cond ← notionCond r3
+    some (.defRelNotion np name w!"@prefix" [.m [.id k]] cond false)
   /-- The notion with its condition, or, when the condition is not read, the
   sentence is plainly a definition (`We call`, `is called`) and its subject is a
   noun phrase, the subject alone. -/

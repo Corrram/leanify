@@ -2052,7 +2052,8 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
             if let some (k, args) := c.conApp then
               let cname := ((V.tycons[k]?).map (·.name)).getD w!"structure"
               let tname ← Elab.tyName (args.getLast?.getD (.par 0))
-              let ws := phrase.filterMap fun i => match i with | .w w => some w | _ => none
+              -- (the words of the phrase; of `$v$-NAME`, the name)
+              let ws := (phrase.filterMap fun i => match i with | .w w => some w | _ => none).dropWhile (· == w!"-")
               fail E.finding (quoted ws ++ w!" needs the structure `" ++ cname ++ w!"` on " ++ tname ++ w!", and " ++ tname ++
                 w!" was bound without it: bind it with that structure, or say in which structure that the article names it is meant" ++
                 (if overSame then w!" (of modules and vector spaces, it is said of a map between two over the same ring or field)" else []))
@@ -2231,6 +2232,15 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   -- (a set has no class: nothing is asked of the type)
   pure (some ⟨v, .kind k, if at_.isEmpty && others.isEmpty then none else
     some (.lam (.kind k) .tt (Elab.conjAll (at_.map Tm.inst ++ others)))⟩)
+
+/-- The argument of a variable of a phrase, at the type of that variable: a number as a real
+number, an object of the type, or a numeral as an element of a type that the article binds
+(`conjugate to $1$`, in a group). -/
+def slotArg (v : Tm × Ty) (t : Ty) : M Tm := do
+  if t == .real then Elab.asReal v else if v.2 == t then pure v.1 else
+  match v.2, t with
+  | .real, .tvar k => Elab.numeralAt v.1 k
+  | _, _ => fail E.type
 
 /-- Read a noun phrase (without its determiner). -/
 def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
@@ -2840,7 +2850,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let ts ← (args.zip (Notation.slotTys args.length m.pred)).mapM fun (a, t) => do
       let some mt := Math.parseFormula a | fail E.unsupported
       let v ← Elab.term 100000 sc none mt
-      if t == .real then Elab.asReal v else if v.2 == t then pure v.1 else fail E.type
+      slotArg v t
     pure (Tm.lam ty .tt (Notation.betaApply m.pred (ts ++ [.loc 0])))
   let pms ← pmGroups.mapM fun (cs, ms) => do
     let ms := ms.filter (·.ty == ty)
@@ -4772,7 +4782,7 @@ def vocabOf (sc : Scope) (s : Tm × Ty) (phrase : List Codes) (o : Obj) : M Tm :
       | some mt =>
         let t := (Notation.slotTys 1 m.pred).headD .real
         let v ← term F sc none mt
-        let a ← if t == .real then Elab.asReal v else if v.2 == t then pure v.1 else fail E.type
+        let a ← slotArg v t
         return Notation.betaApply m.pred [a, s.1]
     | none => pure ()
   let target : Phrase := ws.map PItem.w ++ [.w w!"of", .v]
@@ -4783,7 +4793,7 @@ def vocabOf (sc : Scope) (s : Tm × Ty) (phrase : List Codes) (o : Obj) : M Tm :
     let .math mt := o | fail E.noun ((phrase.intersperse [32]).flatten)
     let t := (Notation.slotTys 1 m.pred).headD .real
     let v ← term F sc none mt
-    let a ← if t == .real then Elab.asReal v else if v.2 == t then pure v.1 else fail E.type
+    let a ← slotArg v t
     pure (Notation.betaApply m.pred [a, s.1])
   | none =>
     -- `$H$ is a normal subgroup of $G$`: a noun with a complement
@@ -6167,11 +6177,19 @@ def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : L
   let verbMods : List Modifier := [w!"that", w!"which"].map fun rw =>
     { phrase := [PItem.w rw] ++ third.map PItem.w ++ [PItem.v], prenominal := false, ty := sTy, pred := rel,
       field := w!"this article", doc := "a verb that the article defines" }
+  -- (the object before the name, `$k$-smooth`: a word before its noun and after `is`, `a
+  -- $2$-smooth integer`, `$n$ is $k$-smooth`)
+  let isPrefix := verb.isNone && prep == w!"@prefix"
+  let prefixMod : Modifier :=
+    { phrase := [PItem.v, PItem.w w!"-"] ++ words, prenominal := true, ty := sTy, pred := rel,
+      field := w!"this article", doc := "a notion of two objects that the article defines" }
   modify fun st =>
     let V := st.vocab
     let V : Vocab := if verb.isSome then { V with mods := V.mods ++ verbMods }
+      else if isPrefix then { V with mods := V.mods ++ [prefixMod] }
       else if noun then { V with nouns := V.nouns ++ [nounEntry] } else { V with mods := V.mods ++ [modEntry] }
     if verb.isSome then { st with vocab := V, verbs := st.verbs ++ [(third, bases, i)] }
+    else if isPrefix then { st with vocab := V, prefixed := st.prefixed ++ [(name, i)] }
     else { st with vocab := V, preds := st.preds ++ [(name, i)] }
   -- a notion about one type that the article binds (`conjugate`, of the elements of a group
   -- `G`) is a word for the objects of every type with the same structures: an entry written
@@ -6184,6 +6202,7 @@ def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : L
     if sP.hasPar || tP.hasPar then
       let relP : Tm := .lam tP .tt (.lam sP .tt (.app (.app (.globAt i σ) (.loc 0)) (.loc 1)))
       let G : Generic := if verb.isSome then { mods := verbMods.map fun m => { m with ty := sP, pred := relP } }
+        else if isPrefix then { mods := [{ prefixMod with ty := sP, pred := relP }] }
         else if noun then
           { nouns := [{ nounEntry with ty := sP, pred := Tm.lam sP .tt .tt, arg := some ([prep], tP, relP) }] }
         else { mods := [{ modEntry with ty := sP, pred := relP }] }
@@ -6660,7 +6679,7 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
               for (a, t) in args.zip (Notation.slotTys args.length m.pred) do
                 let some mt := Math.parseFormula a | fail E.unsupported
                 let v ← term F sc none mt
-                if t == .real then let _ ← Elab.asReal v else if v.2 != t then fail E.type
+                let _ ← slotArg v t
               pure true) fun _ => pure false
           set st
           pure ok
@@ -6676,7 +6695,7 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
           let ts ← (args.zip (Notation.slotTys args.length m.pred)).mapM fun (a, t) => do
             let some mt := Math.parseFormula a | fail E.unsupported
             let v ← term F sc none mt
-            if t == .real then Elab.asReal v else if v.2 == t then pure v.1 else fail E.type
+            slotArg v t
           -- (a modifier of maps meant on the domain, and the codomain, of the subject's signature)
           if m.onDomain then
             let some d := subjDom | fail E.type
@@ -7580,6 +7599,26 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       | _ => []
     let singulars := singulars ++ counts
     let st0 ← get
+    -- (a numeral of which the phrase is not said as of a number, `$1$ is conjugate to $h$`: the
+    -- element of the one type in force of whose elements it is said)
+    if let .num _ := x.1 then
+      if x.2 == Ty.real then
+        let direct ← tryCatch (some <$> vocabPredicate sc x np) fun _ => do
+          set st0
+          pure none
+        if direct.isNone then
+          let mut found : List Tm := []
+          for k in (← Elab.typesInForce) do
+            let r ← tryCatch (do
+                let t ← Elab.numeralAt x.1 k
+                some <$> vocabPredicate sc (t, .tvar k) np) fun _ => do
+              set st0
+              pure none
+            if let some p := r then found := found ++ [p]
+          match found with
+          | [p] => return (if neg then .not p else p)
+          | [] => set st0
+          | _ => fail E.finding (w!"this numeral is an element of several types that are bound here, and the words are said of the elements of more than one of them: say of which it is one (the neutral element $e$ of $G$)")
     -- words that are not the vocabulary's are prose
     let p ← tryCatch (vocabPredicate sc x np) fun e => do
       let mut res : Option Tm := none
@@ -10250,7 +10289,7 @@ def finish (ss : List Sentence) (c : CState) : Doc :=
   let claims := closeProofs ss st.claims c.proofs
   ⟨st.globs, st.values, claims, ss.map (fun s => (s.ctx, s.start, s.stop)), c.outcomesRev.reverse,
     st.labels, c.proofs, st.preds ++ st.named ++ st.ops ++ st.classes ++ st.notions ++
-      (st.verbs.map fun e => (e.1, e.2.2)), st.tyVars,
+      (st.verbs.map fun e => (e.1, e.2.2)) ++ st.prefixed, st.tyVars,
     -- (no flags for an article without such types: its document is as before)
     if st.tyVars.isEmpty then [] else Tm.defTyped st.values,
     if st.tyVars.isEmpty then [] else claims.map (·.body.typedVia (Tm.defTyped st.values))⟩

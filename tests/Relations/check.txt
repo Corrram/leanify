@@ -9,6 +9,15 @@ tests/Relations/article.tex:36:53: info: claim 5: \forall x\in \mathbb{R},\ \ope
 tests/Relations/article.tex:40:39: info: claim 6: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0<y\Rightarrow (x\in \mathbb{Z}\land y\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land y=x\,z))\land y<x\Rightarrow 1=0)
 tests/Relations/article.tex:44:32: info: defines \text{small divisor} (smallDivisor)
 tests/Relations/article.tex:48:32: info: claim 7: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow \text{small divisor}(1,x)
-tests/Relations/article.tex: 3 definitions, 8 claims
-  results: 18 compiled, 0 failed, 0 prose (of 18)
-  all: 18 compiled, 0 failed, 0 prose (of 18)
+tests/Relations/article.tex:54:32: info: defines \operatorname{smooth} (smooth)
+tests/Relations/article.tex:58:1: info: claim 8: \operatorname{smooth}(4,2)
+tests/Relations/article.tex:58:1: info: claim 9: \neg \operatorname{smooth}(5,2)
+tests/Relations/article.tex:62:32: info: claim 10: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\forall y\in \mathbb{R},\ (y\in \mathbb{Z}\land 0<y)\land \operatorname{smooth}(y,x)\Rightarrow \operatorname{smooth}(y,x+1))
+tests/Relations/article.tex:66:43: info: claim 11: \forall x\in \mathbb{R},\ (x\in \mathbb{Z}\land 0<x)\land \operatorname{smooth}(x,3)\Rightarrow x\le 9
+tests/Relations/article.tex:70:32: info: claim 12: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\exists y\in \mathbb{R},\ ((y\in \mathbb{Z}\land 0<y)\land \operatorname{smooth}(y,x))\land \top)
+tests/Relations/article.tex:76:34: info: defines \operatorname{near} (near)
+tests/Relations/article.tex:80:1: info: claim 13: \operatorname{near}(1,2)
+tests/Relations/article.tex:80:21: info: claim 14: \forall x\in \mathbb{R},\ \operatorname{close}(x,0)\Rightarrow \operatorname{near}(x,0)
+tests/Relations/article.tex: 5 definitions, 15 claims
+  results: 31 compiled, 0 failed, 0 prose (of 31)
+  all: 31 compiled, 0 failed, 0 prose (of 31)
