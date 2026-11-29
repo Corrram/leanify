@@ -177,6 +177,15 @@ A definition of the article about `V` over `K` is used at `W` over `F`: the type
 definition that no argument names are read from the classes of the ones that are named
 (`Module K V` at `W` is `Module F W`).
 
+### What the structure of a type is said to be
+
+`Let $G$ be an abelian group` binds `G` with the class `CommGroup`: the noun gives the
+structure. `$G$ is abelian`, said of a type that is bound as a group, cannot give it
+another one: it is the statement `∀ a b : G, a * b = b * a` about the multiplication that
+`G` has. Such a word is a modifier of types whose predicate is a statement and no class
+(`abelian`, `commutative` in `Generic.kindMods`), read by `Doc.kindProperty` at a type
+whose structure has what the statement names.
+
 ### Two types in a relation
 
 `$G$ is isomorphic to $H$` is a statement about the two types, which no object names: a

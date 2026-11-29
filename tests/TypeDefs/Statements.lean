@@ -113,4 +113,12 @@ example : claim26 = (∀ (H : Type) [Group H] (a x : H), stable x a → stable x
 example : claim27 = (∀ (H : Type) [Group H] (x : H), stable x 1) := rfl
 example : claim28 = (∀ (A : Type) [CommGroup A] (a b : A), stable a b) := rfl
 
+/-! ## What the structure of a type is said to be (`$G$ is abelian`, `$K$ is commutative`):
+a statement about the multiplication that the type has, not another structure on it -/
+
+example : claim29 = (∀ (G : Type) [Group G], trivial G → ∀ a b : G, a * b = b * a) := rfl
+example : claim30 = (∀ (G : Type) [Group G], (∀ g : G, g ^ 2 = 1) → ∀ a b : G, a * b = b * a) := rfl
+example : claim31 = (∀ (K : Type) [Field K] (a b : K), a * b = b * a) := rfl
+example : claim32 = (∀ (G : Type) [Group G], (¬∀ a b : G, a * b = b * a) → ∃ g : G, ¬g = 1) := rfl
+
 end TypeDefs.Stated

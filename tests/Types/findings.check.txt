@@ -11,7 +11,8 @@ tests/Types/findings.tex:46:38: warning: "isomorphic to" is said of two types th
 tests/Types/findings.tex:50:103: warning: "isomorphic to" is said of two types with the same kind of structure (of two groups; of two rings; of two modules or vector spaces over the same ring or field), and $V$ and $W$ were not both bound with one of them: sentence not checked
 tests/Types/findings.tex:54:28: warning: "homeomorphic to" is said of two types with the same kind of structure (of two topological spaces), and $G$ and $H$ were not both bound with one of them: sentence not checked
 tests/Types/findings.tex:58:40: warning: `\cong` is read between two types that sentences bind (two groups, two rings, two vector spaces over the same field): $G\cong H$: sentence not checked
+tests/Types/findings.tex:64:33: warning: "abelian" is said of a type with the structure `multiplication`, which $X$ was bound without: sentence not checked
 tests/Types/findings.tex: 0 definitions, 1 claims
-  results: 11 compiled, 16 failed, 0 prose (of 27)
-  all: 11 compiled, 16 failed, 0 prose (of 27)
+  results: 12 compiled, 17 failed, 0 prose (of 29)
+  all: 12 compiled, 17 failed, 0 prose (of 29)
 tests/Types/findings.tex: 1 of the 1 claims follows a sentence of its result or proof that is not read: its reading may lack a hypothesis, or keep one that has ended (--claims names it)

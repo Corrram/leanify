@@ -6396,6 +6396,17 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   let words : Phrase := name.map PItem.w
   let some m := V.generic.kindMods.find? (fun m => m.phrase == words) | return none
   let some (cls, others) := kindParts m.pred | return none
+  -- (a statement about the structure that the type has, `$G$ is abelian` of a type with a
+  -- multiplication: the statement at the type, whose structure has what it names)
+  if cls.isEmpty && !others.isEmpty then
+    let have_ ← Elab.classesOf k
+    let ts := others.map (Tm.instPars [.tvar k])
+    for t in ts do
+      if let some c := ((V.needsOf t).filter fun c => !V.givesClass have_ c).head? then
+        let cname := ((c.conApp.map (·.1)).bind fun j => (V.tycons[j]?).map (·.name)).getD w!"structure"
+        fail E.finding (quoted name ++ w!" is said of a type with the structure `" ++ cname ++ w!"`, which " ++
+          (← Elab.tyName (.tvar k)) ++ w!" was bound without")
+    return some (Elab.conjAll ts)
   if !others.isEmpty || cls.isEmpty then return none
   let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycons[c]?).map (·.prop)).getD false
   if !cls.all isProp then return none

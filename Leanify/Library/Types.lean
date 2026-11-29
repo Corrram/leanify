@@ -38,6 +38,9 @@ table of classes below says, without Mathlib, which notation a type has.
   `isomorphism`; `g\circ f`, `f(A)`, `f^{-1}(B)`, `the image of $A$ under $f$`, `the range
   of $f$`, `the kernel of $\varphi$`. The entries about maps have two type parameters, and
   are read between two types when the article reads a map between them;
+* **what the structure of a type is said to be**: `$G$ is abelian`, `$R$ is commutative`, of
+  a type with a multiplication: `∀ a b, a * b = b * a` (the nouns `abelian group` and
+  `commutative ring` bind a type with the class);
 * **two types in a relation**: `$G$ is isomorphic to $H$` (of two groups, of two rings, of
   two modules or vector spaces over the same scalars), `homeomorphic to`, `isometric to`: a
   statement about the two types, Mathlib's `Nonempty (G ≃* H)`;
@@ -338,6 +341,14 @@ def vocab : Vocab where
         doc := "of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`)" },
       { phrase := phrase!"finite dimensional", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)), doc := "(Mathlib `Module.Finite K V`)" },
+      -- (said of a type about the structure it has: `$G$ is abelian`. A type that is bound as
+      -- an `abelian group` has the class `CommGroup`, by the noun)
+      { phrase := phrase!"abelian", prenominal := false, ty := .kind 0,
+        pred := .lam (.kind 0) .tt (close <| allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a)),
+        doc := "said of a type with a multiplication (`$G$ is abelian`): `∀ a b, a * b = b * a`" },
+      { phrase := phrase!"commutative", prenominal := false, ty := .kind 0,
+        pred := .lam (.kind 0) .tt (close <| allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a)),
+        doc := "said of a type with a multiplication (`$R$ is commutative`): `∀ a b, a * b = b * a`" },
       -- (of two types: `$G$ is isomorphic to $H$`, `$G$ and $H$ are isomorphic`)
       kindRel phrase!"isomorphic to $v$" 64 "of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`)",
       kindRel phrase!"isomorphic to $v$" 65 "of two rings (Mathlib `Nonempty (R ≃+* S)`)",

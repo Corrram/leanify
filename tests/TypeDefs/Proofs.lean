@@ -89,4 +89,23 @@ theorem proof26 : obligation26 := ⟨True.intro, fun _ _ a x h => (Commute.inv_l
 theorem proof27 : obligation27 := ⟨True.intro, fun _ _ x => by show 1 * x = x * 1; simp⟩
 theorem proof28 : obligation28 := ⟨True.intro, fun _ _ a b => mul_comm b a⟩
 
+/-! ## What the structure of a type is said to be -/
+
+theorem proof29 : obligation29 := ⟨True.intro, fun _ _ ht a b => by rw [ht a, ht b]⟩
+/-- A group in which every square is `1` is abelian: every element is its own inverse. -/
+theorem proof30 : obligation30 := ⟨True.intro, fun G _ h a b => by
+  have inv : ∀ g : G, g⁻¹ = g := fun g => by
+    have h2 : g * g = 1 := by rw [← pow_two]; exact h g
+    exact (eq_inv_of_mul_eq_one_left h2).symm
+  calc a * b = (a * b)⁻¹ := (inv (a * b)).symm
+    _ = b⁻¹ * a⁻¹ := mul_inv_rev a b
+    _ = b * a := by rw [inv b, inv a]⟩
+theorem proof31 : obligation31 := ⟨True.intro, fun _ _ a b => mul_comm a b⟩
+theorem proof32 : obligation32 := ⟨True.intro, fun _ _ h => by
+  by_contra hne
+  exact h fun a b => by
+    have ha : a = 1 := by by_contra ha; exact hne ⟨a, ha⟩
+    have hb : b = 1 := by by_contra hb; exact hne ⟨b, hb⟩
+    rw [ha, hb]⟩
+
 end TypeDefs.Proofs

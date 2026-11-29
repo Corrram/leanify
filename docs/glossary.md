@@ -2109,6 +2109,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | complete | of a metric space or a normed space (Mathlib `CompleteSpace`) |
 | finite-dimensional | of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`) |
 | finite dimensional | (Mathlib `Module.Finite K V`) |
+| abelian | said of a type with a multiplication (`$G$ is abelian`): `∀ a b, a * b = b * a` |
+| commutative | said of a type with a multiplication (`$R$ is commutative`): `∀ a b, a * b = b * a` |
 | isomorphic to $x$ | of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`) |
 | isomorphic to $x$ | of two rings (Mathlib `Nonempty (R ≃+* S)`) |
 | isomorphic to $x$ | of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`) |

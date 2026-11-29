@@ -37,6 +37,10 @@ tests/TypeDefs/article.tex:162:38: info: claim 25: \forall X\in \mathrm{Type},\ 
 tests/TypeDefs/article.tex:166:38: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{stable}(z,y)\Rightarrow \operatorname{stable}(z,y^{-1}))
 tests/TypeDefs/article.tex:170:21: info: claim 27: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{stable}(y,1))
 tests/TypeDefs/article.tex:174:49: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{CommGroup}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{stable}(y,z))
-tests/TypeDefs/article.tex: 10 definitions, 29 claims
-  results: 70 compiled, 0 failed, 0 prose (of 70)
-  all: 70 compiled, 0 failed, 0 prose (of 70)
+tests/TypeDefs/article.tex:180:1: info: claim 29: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{trivial}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z=z\,y)
+tests/TypeDefs/article.tex:184:21: info: claim 30: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ {y}^{2}=1)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z=z\,y)
+tests/TypeDefs/article.tex:188:21: info: claim 31: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z=z\,y)
+tests/TypeDefs/article.tex:192:21: info: claim 32: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \neg (\forall y\in X,\ \forall z\in X,\ y\,z=z\,y)\Rightarrow (\exists y\in X,\ \neg (y=1))
+tests/TypeDefs/article.tex: 10 definitions, 33 claims
+  results: 77 compiled, 0 failed, 0 prose (of 77)
+  all: 77 compiled, 0 failed, 0 prose (of 77)
