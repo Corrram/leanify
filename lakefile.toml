@@ -376,6 +376,15 @@ srcDir = "tests"
 globs = ["TypeDefs.+"]
 
 [[lean_lib]]
+# The verbs that an article defines (`We say that $x$ dominates $y$ if …`): said of formulas,
+# of every, some and no object of a noun phrase, and of the elements of every type with the
+# structures of the definition, with their Lean statements compared with the ones written by
+# hand.
+name = "Verbs"
+srcDir = "tests"
+globs = ["Verbs.+"]
+
+[[lean_lib]]
 # The field types, continued: modules and vector spaces over a ring or a field that the
 # article binds (a class at two types of the article), linear maps, subspaces, spans, bases
 # and the dimension, with their Lean statements compared with the ones written by hand.

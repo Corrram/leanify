@@ -230,6 +230,10 @@ structure St where
   ops : List (List Codes × Nat) := []
   /-- Relation phrases, e.g. `supported on the graph`. -/
   preds : List (List Codes × Nat) := []
+  /-- The verbs that the article defines (`We say that $x$ dominates $y$ if …`): the words as
+  after a singular subject (`dominates`, `commutes with`), the words as after `to` (`dominate`),
+  and the definition. -/
+  verbs : List (List Codes × List (List Codes) × Nat) := []
   /-- Named objects, e.g. `tent map`. -/
   named : List (List Codes × Nat) := []
   /-- Classes by their plural noun, e.g. `bivariate copulas` (for names). -/
@@ -1021,7 +1025,8 @@ def globName (i : Nat) : M Codes := do
   let st ← get
   let key := ((st.globs[i]?).map (·.key)).getD []
   if !key.isEmpty then return w!"$" ++ key ++ w!"$"
-  match (st.notions ++ st.preds ++ st.nouns).find? (·.2 == i) with
+  let verbs : List (List Codes × Nat) := st.verbs.map fun e => (e.1, e.2.2)
+  match (st.notions ++ st.preds ++ st.nouns ++ verbs).find? (·.2 == i) with
   | some (ws, _) => pure ([34] ++ (ws.intersperse [32]).flatten ++ [34])
   | none => pure w!"this notion of the article"
 

@@ -1903,6 +1903,12 @@ inductive Clause where
   | hasProps (s : MT) (fromLabel : Option Codes) (ms : List MT)
   /-- `$T$ is a function of the first $n$ observations`: a statistic of the terms below `n`. -/
   | firstObs (f n : MT)
+  /-- `$x$ VERBs [WORD] $y$`, `$x$ does not VERB $y$`, `$x$ VERBs`: a verb that the article
+  defines (`We say that $x$ dominates $y$ if …`), said of `s` and, if the verb has one, of
+  its object. `base`: the words are as after `to` (`does not dominate`, `$x$ and $y$
+  dominate`), else as after a singular subject. Whether the article defines the verb is known
+  where the clause is compiled; other words are prose. -/
+  | verb (s : MT) (words : List Codes) (o : Option MT) (neg base : Bool)
   /-- What `stmtAt` stands for, once the proof is known: the clauses `stmt` of the
   statement, under the hypotheses `hyps` of the result that speak about its variable
   `v`, with `v` replaced by `e`. The grammar does not produce it. -/
@@ -3693,9 +3699,146 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
     | _ => none
   | none => none
 
+/-- The words after a formula that are no verb of the article: they go on with the sentence,
+or begin a form of a clause. -/
+def verbStops : List Codes :=
+  [w!"is", w!"are", w!"was", w!"were", w!"be", w!"has", w!"have", w!"does", w!"do", w!"and", w!"or", w!"if",
+   w!"iff", w!"for", w!"where", w!"when", w!"whenever", w!"since", w!"because", w!"as", w!"then", w!"with",
+   w!"such", w!"so", w!"hence", w!"thus", w!"holds", w!"hold", w!"in", w!"on", w!"at", w!"of", w!"to", w!"from",
+   w!"by", w!"over", w!"under", w!"which", w!"that", w!"provided", w!"unless", w!"but", w!"while", w!"whereas",
+   w!"respectively", w!"not", w!"the", w!"a", w!"an", w!"every", w!"each", w!"all", w!"some", w!"no", w!"we",
+   w!"it", w!"there", w!"exists", w!"exist", w!"only", w!"also", w!"can", w!"cannot", w!"must", w!"will", w!"may",
+   -- (the wordings that the lexer replaces, `chunkForms`)
+   w!"converges", w!"diverges", w!"converge", w!"diverge"]
+
+/-- The words that end the words of a verb: what goes on with the sentence (a preposition
+is a word of the verb, `commutes with`). -/
+def verbEnds : List Codes :=
+  [w!"is", w!"are", w!"was", w!"were", w!"be", w!"has", w!"have", w!"does", w!"do", w!"and", w!"or", w!"if",
+   w!"iff", w!"for", w!"where", w!"when", w!"whenever", w!"since", w!"because", w!"then", w!"such", w!"so",
+   w!"hence", w!"thus", w!"which", w!"that", w!"provided", w!"unless", w!"but", w!"while", w!"whereas", w!"not",
+   w!"the", w!"a", w!"an", w!"every", w!"each", w!"all", w!"some", w!"no", w!"only", w!"also"]
+
+/-- The words of a verb at the head of `cs`: up to three, the first no word of `verbStops`,
+none of `verbEnds`. -/
+def verbWords (cs : List Chunk) : Option (List Codes × List Chunk) :=
+  let ws : List Codes := (cs.takeWhile fun (c : Chunk) => match c with
+    | .w w => !verbEnds.contains w
+    | _ => false).filterMap fun (c : Chunk) => match c with | .w w => some w | _ => none
+  match ws with
+  | [] => none
+  | w :: _ => if ws.length > 3 || verbStops.contains w then none else some (ws, cs.drop ws.length)
+
+/-- A noun phrase with its letter: its own, where it stands after the words of its head,
+else `x` there (`upper bound of $A$` as `upper bound $x$ of $A$`). -/
+def npWithLetter (x : Codes) (np : List Chunk) : Option (List Chunk × Codes) := do
+  let stops := [w!"of", w!"in", w!"on", w!"over", w!"to", w!"from", w!"with", w!"at", w!"by", w!"for", w!"that",
+    w!"which", w!"whose", w!"such", w!"containing", w!"dividing", w!"than", w!"modulo", w!"through", w!"between",
+    w!"without", w!"into", w!"onto", w!"under", w!"except"]
+  if !(np.all fun c => match c with | .w _ | .m _ | .p 45 => true | _ => false) then none
+  let front := np.takeWhile fun c => match c with | .w w => !stops.contains w | .p 45 => true | _ => false
+  if front.isEmpty then none
+  match np.drop front.length with
+  | .m [.id y] :: _ => some (np, y)
+  | rest => some (front ++ [.m [.id x]] ++ rest, x)
+
+/-- `$x$ VERBs [WORD] $y$`, `$x$ does not VERB [WORD] $y$`, `$x$ and $y$ VERB [WORD] $z$`,
+and without an object (`$x$ VERBs`): a verb, which the article defines if the clause is to
+be read. The object may be every object or some object of a
+noun phrase (`$a$ VERBs every NP`, `$a$ VERBs a NP`), where the verb is not negated. -/
+def verbClauseWith (relClause : List Chunk → Option Clause) (cs : List Chunk) : Option (Clause × List Chunk) := do
+  let .m ts :: r := cs | none
+  let s ← Math.parseFormula ts
+  let isTerm (m : MT) : Bool := match m with
+    | .chain _ _ | .quant _ _ _ _ | .limp _ _ => false
+    | _ => true
+  if !isTerm s then none
+  -- (a second subject: `$x$ and $y$ VERB $z$`)
+  let (s2, r) : Option MT × List Chunk := match r with
+    | .w a :: .m ts2 :: r' =>
+      if a != w!"and" then (none, r) else
+      match Math.parseFormula ts2 with
+      | some m => if isTerm m then (some m, r') else (none, r)
+      | none => (none, r)
+    | _ => (none, r)
+  let (neg, r1) : Bool × List Chunk := match (if s2.isSome then kw [w!"do", w!"not"] r else kw [w!"does", w!"not"] r) with
+    | some r' => (true, r')
+    | none => (false, r)
+  let (ws, r2) ← verbWords r1
+  let base := neg || s2.isSome
+  -- (the object of a noun phrase: `every NP`, the verb of each; `a NP`, `some NP`: of one)
+  let quantObj : Option (Clause × List Chunk) := do
+    let .w q :: r := r2 | none
+    let univ := q == w!"every" || q == w!"each"
+    if !univ && ![w!"some", w!"a", w!"an"].contains q then none
+    if neg then none
+    let ends := [w!"and", w!"or", w!"if", w!"iff", w!"then", w!"when", w!"whenever", w!"since", w!"because", w!"so",
+      w!"hence", w!"thus", w!"but", w!"while", w!"whereas", w!"is", w!"are", w!"has", w!"have", w!"does", w!"do",
+      w!"not", w!"where", w!"unless", w!"provided"]
+    let npc := r.takeWhile fun c => match c with
+      | .w w => !ends.contains w
+      | .m _ | .p 45 => true
+      | _ => false
+    -- (`every NP that VERBs …`: the noun phrase before `that`, and the clause about its object)
+    let relAt : Option Nat := npc.findIdx? fun c => match c with | .w w => w == w!"that" || w == w!"which" | _ => false
+    let withRel : Option (List Chunk × Codes × Clause) := do
+      let i ← relAt
+      let (np, x) ← npWithLetter w!"\\verbobj" (npc.take i)
+      let rc ← relClause ([.m [.id x]] ++ npc.drop (i + 1) ++ [.p 46])
+      some (np, x, rc)
+    let (np, x, rel) : List Chunk × Codes × Option Clause ← match withRel with
+      | some (np, x, rc) => some (np, x, some rc)
+      | none => (npWithLetter w!"\\verbobj" npc).map fun (np, x) => (np, x, none)
+    let one (sx : MT) : Clause := .verb sx ws (some (.id x)) false base
+    let inner : Clause := match s2 with
+      | some y => .both [one s, one y]
+      | none => one s
+    let c : Clause := match univ, rel with
+      | true, some rc => .forEveryNP (.ifClause rc inner) np
+      | true, none => .forEveryNP inner np
+      | false, some rc => .existsNP np false (some (.both [rc, inner]))
+      | false, none => .existsNP np false (some inner)
+    some (c, r.drop npc.length)
+  if let some res := quantObj then return res
+  let (o, r3) : Option MT × List Chunk ← match r2 with
+    | .m ots :: r3 => do
+      let m ← Math.parseFormula ots
+      if !isTerm m then none
+      some (some m, r3)
+    | _ => some (none, r2)
+  -- (without an object, the clause ends, or the sentence goes on: `$x$ VERBs and …`)
+  let goesOn : Bool := match r3 with
+    | .w w :: _ => [w!"and", w!"or", w!"if", w!"iff", w!"whenever", w!"but"].contains w
+    | _ => false
+  if o.isNone && !clauseEnd r3 && !goesOn then none
+  -- (a second object, at the end of the clause: `$x$ VERBs $y$ and $z$`)
+  let (o2, r3) : Option MT × List Chunk := match o, r3 with
+    | some _, .w a :: .m ts3 :: r4 =>
+      if a != w!"and" || !clauseEnd r4 then (none, r3) else
+      match Math.parseFormula ts3 with
+      | some m => if isTerm m then (some m, r4) else (none, r3)
+      | none => (none, r3)
+    | _, _ => (none, r3)
+  -- (`$x$ and $y$ do not VERB $z$`, `$x$ does not VERB $y$ and $z$`: not both, or neither;
+  -- the sentence does not say which)
+  if neg && (s2.isSome || o2.isSome) then none
+  let subjects := [s] ++ s2.toList
+  let objects : List (Option MT) := [o] ++ (o2.map some).toList
+  match subjects.flatMap fun x => objects.map fun y => Clause.verb x ws y neg base with
+  | [c] => some (c, r3)
+  | cls => some (.both cls, r3)
+
+/-- `verbClauseWith`, the clause after `that` in its object a verb with a formula or nothing
+after it (`$a$ VERBs every NP that VERBs $y$`). -/
+def verbClause (cs : List Chunk) : Option (Clause × List Chunk) :=
+  verbClauseWith (fun rc => match verbClauseWith (fun _ => none) rc with
+    | some (c, r) => if isEnd r then some c else none
+    | none => none) cs
+
 /-- The standard adjectives of a clause alone, unless the vocabulary's reading of the
 whole list (`$S$ is compact and perfect`, `compact` a standard adjective and `perfect`
-one of a field) reads further. -/
+one of a field) reads further. And where the clause is a formula alone that words follow
+which no form of a clause reads (`$x$ dominates $y$`): a verb, for the article to define. -/
 def clause2 (cs : List Chunk) : Option (Clause × List Chunk) :=
   match clause1 cs with
   | some (.adjectives m adjs, r2) =>
@@ -3704,6 +3847,9 @@ def clause2 (cs : List Chunk) : Option (Clause × List Chunk) :=
       | some (c', r') => if r'.length < r2.length then some (c', r') else some (.adjectives m adjs, r2)
       | none => some (.adjectives m adjs, r2)
     else some (.adjectives m adjs, r2)
+  | some (.scoped f [] none none, r2) =>
+    if r2.length + 1 == cs.length then (verbClause cs).orElse fun _ => some (.scoped f [] none none, r2)
+    else some (.scoped f [] none none, r2)
   | r => r
 
 /-- `$G$ is connected and has no cycle`: after a clause about a formula, `and` and a verb go on
@@ -4825,6 +4971,11 @@ inductive Sent where
   $v$`); a noun after `a`/`an`. -/
   | defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : List Chunk) (cond : NotionCond)
       (noun : Bool)
+  /-- `We say that [a NP] $x$ VERBs [WORD] [a NP] $y$ if COND.` (the verb as after a singular
+  subject), `[A NP] $x$ is said to VERB [WORD] [a NP] $y$ if COND.` (`base`: as after `to`),
+  and without an object (`We say that a NP $x$ VERBs if COND.`): a verb that the article
+  defines. -/
+  | defVerb (subj : List Chunk) (words : List Codes) (base : Bool) (obj : Option (List Chunk)) (cond : NotionCond)
   /-- A notion whose condition the grammar does not read (`We call a copula $C$
   \emph{SI} if its Markov kernel can be chosen such that …`): prose, but its noun
   phrase is the subject of the notions that follow (`$C$ is \emph{LTD} if …`). -/
@@ -5120,6 +5271,28 @@ def notionCond (cs : List Chunk) : Option NotionCond :=
     let (c, r1) ← andClauses cs <|> clause cs
     if isEnd r1 then some (NotionCond.clause c) else none)
 
+/-- A verb that the article defines: `We say that [a NOUN] $x$ VERBs [a NOUN] $y$ if COND.`,
+`[A NOUN] $x$ is said to VERB [a NOUN] $y$ if COND.`, and without an object. `plain`: without
+those words, `[A NOUN] $x$ VERBs [a NOUN] $y$ if COND.`, as a definition states it. -/
+def verbDefWith (notionCond : List Chunk → Option NotionCond) (plain : Bool) (cs : List Chunk) : Option Sent := do
+  let article (r : List Chunk) := (kw [w!"a"] r <|> kw [w!"an"] r).getD r
+  let (weSay, r0) : Bool × List Chunk := match kw [w!"we", w!"say", w!"that"] cs with
+    | some r => (true, r)
+    | none => (false, cs)
+  if plain && weSay then none
+  let (np, r1) ← nounVar (article r0)
+  let (base, r2) : Bool × List Chunk ← if weSay || plain then some (false, r1) else (kw [w!"is", w!"said", w!"to"] r1).map (true, ·)
+  let (ws, r3) ← verbWords r2
+  match kw [w!"if"] r3 with
+  | some r4 => do
+    let cond ← notionCond r4
+    some (.defVerb np ws base none cond)
+  | none => do
+    let (onp, r4) ← nounVar (article r3)
+    let r5 ← kw [w!"if"] r4
+    let cond ← notionCond r5
+    some (.defVerb np ws base (some onp) cond)
+
 /-- A notion defined in the text: `We call a NOUN $x$ NAME [(ABBR)] if COND.`,
 `[A NOUN] $x$ is called NAME [(ABBR)] if COND.`, `[A NOUN] $x$ is NAME [(ABBR)] if COND.` -/
 def notionDefWith (notionCond : List Chunk → Option NotionCond) (cs : List Chunk) : Option Sent :=
@@ -5156,7 +5329,8 @@ def notionDefWith (notionCond : List Chunk → Option NotionCond) (cs : List Chu
     if let some sn := rel then return sn
     let (name, abbr, r3) ← nameAbbr r2
     let r4 ← kw [w!"if"] r3
-    withCond named noun np name abbr r4)
+    withCond named noun np name abbr r4) <|>
+  verbDefWith notionCond false cs
 where
   /-- The notion with its condition, or, when the condition is not read, the
   sentence is plainly a definition (`We call`, `is called`) and its subject is a
@@ -7478,6 +7652,7 @@ def notionDefWide (cs : List Chunk) : Option Sent :=
   match notionDefWith (fun r => notionCond r <|> claimCond r) cs with
   | some (.defNotion np name abbr cond noun) => some (.defNotion np name abbr cond noun)
   | some (.defRelNotion np name prep obj cond noun) => some (.defRelNotion np name prep obj cond noun)
+  | some (.defVerb np ws base obj cond) => some (.defVerb np ws base obj cond)
   | _ => none
 
 /-! ## The forms of a definition in words
@@ -7863,7 +8038,14 @@ definition, which keep the words of a name. -/
 def relNotionDef (cs : List Chunk) : Option Sent :=
   match notionDefWide cs with
   | some (.defRelNotion np name prep obj cond noun) => some (.defRelNotion np name prep obj cond noun)
+  | some (.defVerb np ws base obj cond) => some (.defVerb np ws base obj cond)
   | _ => none
+
+/-- In a definition, `[A NP] $x$ VERBs [a NP] $y$ if COND.`: a verb that the article defines
+(`A real number $x$ dominates a real number $y$ if $x\ge y+1$.`). -/
+def verbDefPlain (cs : List Chunk) : Option Sent :=
+  let (_, cs) := marker cs
+  verbDefWith (fun r => notionCond r <|> claimCond r) true cs
 
 /-- A sentence that one of the forms of a definition reads, with its condition: the reading
 of a sentence that is otherwise not read, or whose reading does not compile. -/
@@ -7871,12 +8053,12 @@ def defAlt (s : Sentence) : Option Sent := do
   if s.ctx.kind == .proof then none
   let cs ← chunks (s.toks.length + 1) s.toks []
   let inDef := match s.ctx.kind with | .result e => e.take 3 == w!"def" | _ => false
-  relNotionDef cs <|>
+  relNotionDef cs <|> (if inDef then verbDefPlain cs else none) <|>
   (DefForm.forms inDef cs).findSome? fun f => if f.cond.isEmpty then none else notionDefWide f.canon
 
 /-- A sentence that one of the forms of a definition reads, with its condition. -/
 def defSentence (inDef : Bool) (cs : List Chunk) : Option Sent :=
-  relNotionDef cs <|>
+  relNotionDef cs <|> (if inDef then verbDefPlain cs else none) <|>
   (DefForm.forms inDef cs).findSome? fun f => if f.cond.isEmpty then none else notionDefWide f.canon
 
 /-- `Let $x$, $y$ and $z$ be as in Theorem~\ref{t}.`, `Let $x,y$ be as in \cref{t}.` -/
@@ -9142,7 +9324,7 @@ def postIf (cs : List Chunk) : Option (List Chunk) := do
 
 /-- The readings of `nestedIndef`, one step after another (the last first), as readings of
 the sentence where its own reading does not compile. -/
-def nestedAlts (avoid : List Codes) (s : Sentence) : List Sent := Id.run do
+def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) := []) : List Sent := Id.run do
   if s.ctx.kind == .proof then return []
   let some cs := chunks (s.toks.length + 1) s.toks [] | return []
   let generic := match s.ctx.kind with
@@ -9766,7 +9948,61 @@ def nestedAlts (avoid : List Codes) (s : Sentence) : List Sent := Id.run do
         if let some sn := sentence (lead ++ cs') <|> sentence (lead ++ chunkForms (cs'.length + 1) cs') then acc := acc ++ [sn]
       | none => break
     return acc
-  return out ++ hasSuchThat ++ theSet.toList ++ theNotion.toList ++ inEvery ++ pairs ++ same ++ letPair ++ genericSame ++ anyTwo ++ bothIs ++ contains ++ binderClaim ++ everyV ++ relFree ++ between2 ++ noLargest ++ whoseAlt ++ thereWhose ++ theOfEvery ++ ifFor ++ inWhich ++ everyNoVar ++ everyOn ++ generic' ++ allForm ++
+  -- the verbs that the article defines (`verbs`: their words after a singular subject), said
+  -- of every, of some or of no object of a noun phrase: `Every NP VERBs $y$.` as `For every NP
+  -- $X$, $X$ VERBs $y$.`; `Some NP VERBs $y$.` and `There is a NP that VERBs $y$.` as `There is
+  -- a NP $X$ such that $X$ VERBs $y$.`; `No NP VERBs $y$.` as `There is no NP $X$ such that $X$
+  -- VERBs $y$.`
+  let verbAlts : List Sent := Id.run do
+    if verbs.isEmpty then return []
+    let startsWith (xs : List Chunk) (v : List Codes) : Bool :=
+      !v.isEmpty && v.length ≤ xs.length && (v.zip xs).all fun (w, c) => match c with | .w w' => w == w' | _ => false
+    -- (the verb of the sentence: not one after `that`, the verb of a clause of the noun phrase)
+    let verbAt (xs : List Chunk) : Option Nat :=
+      (List.range xs.length).find? fun i => verbs.any (startsWith (xs.drop i)) &&
+        !(i > 0 && match xs[i - 1]? with | some (.w w) => w == w!"that" || w == w!"which" | _ => false)
+    let withLetter (np : List Chunk) : Option (List Chunk × Codes) := npWithLetter (nestVar avoid cs 0) np
+    let an (np : List Chunk) : Codes := match np with
+      | .w w :: _ => if [97, 101, 105, 111, 117].contains (w.headD 0) then w!"an" else w!"a"
+      | _ => w!"a"
+    let read (cs' : List Chunk) : List Sent := (sentence (lead ++ cs')).toList
+    -- (a verb after `that`: the clause of a noun phrase, `every NP that VERBs $y$`; the noun
+    -- phrase before it, and the clause about its letter, `such that $X$ VERBs $y$`)
+    let relAt (xs : List Chunk) : Option Nat :=
+      (List.range xs.length).find? fun i => i > 0 && verbs.any (startsWith (xs.drop i)) &&
+        (match xs[i - 1]? with | some (.w w) => w == w!"that" || w == w!"which" | _ => false)
+    let subject (np : List Chunk) : Option (List Chunk × Codes × List Chunk) := do
+      match relAt np with
+      | some i =>
+        let (head, x) ← withLetter (np.take (i - 1))
+        some (head, x, [.m [.id x]] ++ np.drop i)
+      | none =>
+        let (head, x) ← withLetter np
+        some (head, x, [])
+    match cs with
+    | .w q0 :: rest =>
+      let q := lower q0
+      if [w!"every", w!"each", w!"any", w!"some", w!"no"].contains q then
+        let some i := verbAt rest | return []
+        let some (np, x, rel) := subject (rest.take i) | return []
+        let vp := [Chunk.m [.id x]] ++ rest.drop i
+        if q == w!"some" || q == w!"no" then
+          let a := if q == w!"no" then q else an np
+          let cond := [Chunk.w w!"such", .w w!"that"] ++ (if rel.isEmpty then [] else rel ++ [.w w!"and"])
+          return read ([.w w!"there", .w w!"is", .w a] ++ np ++ cond ++ vp)
+        -- (`every NP that VERBs $y$ …`: `for every NP $X$, if $X$ VERBs $y$, then $X$ …`)
+        if rel.isEmpty then return read ([.w w!"for", .w w!"every"] ++ np ++ [.p 44] ++ vp)
+        return read ([.w w!"for", .w w!"every"] ++ np ++ [.p 44, .w w!"if"] ++ rel ++ [.p 44, .w w!"then"] ++ vp)
+      -- (`there is a NP that VERBs …`)
+      if q == w!"there" then
+        let .w is :: .w a :: r := rest | return []
+        if !(is == w!"is" || is == w!"exists") || ![w!"a", w!"an", w!"no"].contains a then return []
+        let some i := relAt r | return []
+        let some (np, x) := withLetter (r.take (i - 1)) | return []
+        return read ([.w w!"there", .w is, .w a] ++ np ++ [.w w!"such", .w w!"that", .m [.id x]] ++ r.drop i)
+      return []
+    | _ => return []
+  return out ++ hasSuchThat ++ theSet.toList ++ theNotion.toList ++ inEvery ++ pairs ++ same ++ letPair ++ genericSame ++ anyTwo ++ bothIs ++ contains ++ binderClaim ++ everyV ++ relFree ++ between2 ++ noLargest ++ whoseAlt ++ thereWhose ++ theOfEvery ++ ifFor ++ inWhich ++ everyNoVar ++ everyOn ++ generic' ++ allForm ++ verbAlts ++
     (if generic then ((postIf cs).bind fun c => sentence c <|> sentence (lead ++ c)).toList else [])
 
 /-- The formal restatement of `INFORMAL, that is, FORMAL`, read on its own: the reading of the

@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% What is not read of the verbs that an article defines, and what it is told (the expected
+% output is findings.check.txt).
+
+\begin{definition}
+We say that a real number $x$ dominates a real number $y$ if $x\ge y+1$.
+\end{definition}
+
+\begin{definition}
+We say that a real number $x$ fades if $x=0$.
+\end{definition}
+
+\begin{definition}
+Let $G$ be a group. We say that an element $g\in G$ commutes with an element $h\in G$ if $gh=hg$.
+\end{definition}
+
+% A word that Leanify reads with a meaning of its own is no verb for the article to define.
+
+\begin{definition}
+We say that a real number $x$ vanishes if $x=1$.
+\end{definition}
+
+\begin{definition}
+We say that an integer $x$ divides an integer $y$ if $x=y$.
+\end{definition}
+
+% A verb that no definition has is prose.
+
+\begin{lemma}
+$5$ overwhelms $3$.
+\end{lemma}
+
+% The object that the definition has, or does not have.
+
+\begin{lemma}
+$3$ dominates.
+\end{lemma}
+
+\begin{lemma}
+$0$ fades $1$.
+\end{lemma}
+
+% Not both, or neither: the sentence does not say which.
+
+\begin{lemma}
+$3$ and $4$ do not dominate $1$.
+\end{lemma}
+
+\begin{lemma}
+$3$ does not dominate $4$ and $5$.
+\end{lemma}
+
+\begin{lemma}
+Let $x$ be a real number. Then $x$ does not dominate every real number.
+\end{lemma}
+
+% The verb in another form than the two of the definition.
+
+\begin{lemma}
+$3$ is dominated by $5$.
+\end{lemma}
+
+% A type without the structure of the definition.
+
+\begin{lemma}
+Let $X$ be a topological space and let $x\in X$. Then $x$ commutes with $x$.
+\end{lemma}
+
+% An object of another kind.
+
+\begin{lemma}
+Let $H$ be a group and let $a\in H$. Then $a$ dominates $a$.
+\end{lemma}
+
+\end{document}

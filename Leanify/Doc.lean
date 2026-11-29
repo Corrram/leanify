@@ -4485,6 +4485,8 @@ def clauseMaths : Clause → List MT
   | .firstObs g m => [g, m]
   -- (`$x$ is a minimizer of $f$`: the subject and the object)
   | .pred s _ o => (match s with | .math m => [m] | _ => []) ++ (match o with | .math m => [m] | _ => [])
+  -- (`$x$ dominates $y$`: the subject and the object of a verb)
+  | .verb s _ o _ _ => s :: o.toList
   | _ => []
 
 /-- The formulas of several clauses (structural, so that the kernel evaluates it). -/
@@ -6018,6 +6020,61 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
   modify fun st => { st with notions := st.notions ++ names.map (·, i), nouns := st.nouns ++ asNoun i, notionSubject := some s }
   pure ([i], [])
 
+/-- The form of a verb after a singular subject, from its form after `to`: `dominate` ↦
+`dominates`, `pass` ↦ `passes`, `satisfy` ↦ `satisfies`. -/
+def verbThird (w : Codes) : Codes :=
+  let ends (s : Codes) : Bool := s.length ≤ w.length && w.drop (w.length - s.length) == s
+  let vowel (c : Nat) : Bool := [97, 101, 105, 111, 117].contains c
+  if ends w!"y" && w.length ≥ 2 && !vowel (w.getD (w.length - 2) 97) then w.dropLast ++ w!"ies"
+  else if ends w!"s" || ends w!"x" || ends w!"z" || ends w!"ch" || ends w!"sh" || ends w!"o" then w ++ w!"es"
+  else w ++ w!"s"
+
+/-- The forms after `to` of a verb whose form after a singular subject is `w` (`dominates` ↦
+`dominate`): the words that `verbThird` takes to `w`. None for a word that is no such form. -/
+def verbBases (w : Codes) : List Codes :=
+  let n := w.length
+  let cands : List Codes := (if n > 1 then [w.take (n - 1)] else []) ++ (if n > 2 then [w.take (n - 2)] else []) ++
+    (if n > 3 then [w.take (n - 3) ++ w!"y"] else [])
+  cands.filter fun b => verbThird b == w && b != w!"be" && b != w!"have" && b.length > 1
+
+/-- The place of the verb among the words of a verb of the article: after its adverbs
+(`strictly dominates`; `base`: the words are as after `to`, where a word on `ly` before a
+word that is no preposition is an adverb, `strictly dominate`, and `multiply by` is a verb). -/
+def verbPos (base : Bool) (ws : List Codes) : Nat :=
+  let ly (w : Codes) : Bool := w.length > 3 && w.drop (w.length - 2) == w!"ly"
+  let preps := [w!"with", w!"on", w!"to", w!"from", w!"in", w!"at", w!"by", w!"over", w!"under", w!"into", w!"onto",
+    w!"through", w!"against", w!"above", w!"below", w!"of", w!"for", w!"across", w!"along", w!"around", w!"between",
+    w!"upon", w!"after", w!"before"]
+  if base then
+    match ws with
+    | w :: v :: _ => if ly w && !preps.contains v then 1 else 0
+    | _ => 0
+  else (ws.takeWhile ly).length
+
+/-- The words of a verb of the article as after a singular subject (`dominates`, `commutes
+with`, `strictly dominates`), and as after `to` (`dominate`): from either (`base`: from the
+second); only the verb changes. No second form: the words are no such form. -/
+def verbForms (base : Bool) (ws : List Codes) : List Codes × List (List Codes) :=
+  let k := verbPos base ws
+  match ws[k]? with
+  | none => (ws, [])
+  | some w =>
+    let put (v : Codes) : List Codes := ws.take k ++ [v] ++ ws.drop (k + 1)
+    if base then (put (verbThird w), [ws]) else (ws, (verbBases w).map put)
+
+/-- Are the words of a verb read after a formula as a verb for the article to define? Not a
+word that the grammar reads with a meaning of its own (`vanishes`, `divides`, `converges
+to`), nor one that goes on with the sentence: the article cannot define those. -/
+def verbFree (third : List Codes) (obj : Bool) : Bool :=
+  let cs : List Chunk := [.m [.id w!"x"]] ++ third.map Chunk.w ++ (if obj then [.m [.id w!"y"]] else []) ++ [.p 46]
+  match Grammar.sentence cs with
+  | some (.claims _ _ [cl]) => (match cl.clause with | .verb _ _ _ _ _ => true | _ => false)
+  | _ => false
+
+/-- The finding for a verb that the article cannot define. -/
+def verbTaken (third : List Codes) : Codes :=
+  quoted third ++ w!" after a formula is read with a meaning of its own, or goes on with the sentence, and the article cannot define it as a verb: choose another word, or state the notion with a name (… is called NAME if …)"
+
 /-- `A NP $x$ is called [a] NAME of [a NP] $y$ if COND.`: a notion of two objects, the
 subject `x` and the object `y` after the preposition (a noun phrase with its letter, or a
 letter of the result). It is a definition `λ x y, COND` of the article, and from here on a
@@ -6027,8 +6084,17 @@ is a strict divisor of $6$`), else a phrase after its noun (`$u$ is adjacent to 
 vertex adjacent to $v$`). The condition names the two objects, and types that the result
 binds; another variable of the result in it is not read. -/
 def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : List Chunk) (cond : NotionCond)
-    (clauseBody : Option (Scope → M Tm)) (noun : Bool) : M (List Nat × List Nat) := do
+    (clauseBody : Option (Scope → M Tm)) (noun : Bool) (verb : Option Bool := none) : M (List Nat × List Nat) := do
   let st0 ← get
+  -- a verb (`We say that $x$ dominates $y$ if …`): its words as after a singular subject, and
+  -- as after `to`; only the first word changes
+  let (third, bases) : List Codes × List (List Codes) := match verb with
+    | some base => verbForms base name
+    | none => (name, [])
+  if verb.isSome && bases.isEmpty then
+    fail E.finding (w!"the verb of this definition is read after its subject as after `it` (dominates, commutes with), and " ++
+      quoted name ++ w!" is no such form: write `We say that $x$ dominates $y$ if …` or `$x$ is said to dominate $y$ if …`")
+  if verb.isSome && !verbFree third true then fail E.finding (verbTaken third)
   let env := st0.envBinders
   let outer := scopeOf env
   -- the object: a noun phrase with its letter, or a letter of the result
@@ -6044,8 +6110,19 @@ def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : L
     | np => do pure (← nounPhrase np outer, 1)
   if t.name.isEmpty then fail E.unsupported
   let scT : Scope := (t.name, t.ty) :: outer
-  let s ← nounPhrase subj scT
+  -- (the subject: a noun phrase with its letter, or, as the object, a letter of the result,
+  -- `Let $x$ and $y$ be real numbers. We say that $x$ dominates $y$ if …`)
+  let s ← match subj with
+    | [.m [.id v]] => match env.find? (·.name == v) with
+      | some b =>
+        if (match b.ty with | .kind _ => true | _ => false) then fail E.unsupported
+        if b.pred.any fun q => shift 1 0 q != q then
+          fail E.finding (w!"the subject $" ++ v ++ w!"$ of this notion is bound in the result with a condition that names another variable: state the notion with a noun phrase for its subject (a positive integer $" ++ v ++ w!"$ …)")
+        pure b
+      | none => nounPhrase subj scT
+    | _ => nounPhrase subj scT
   if s.name.isEmpty then fail E.unsupported
+  if s.name == t.name then fail E.finding (w!"the two objects of this notion have the same letter $" ++ s.name ++ w!"$")
   -- (the scope of the condition: the subject `x`, the object `y`, the variables of the result)
   let sc : Scope := (s.name, s.ty) :: scT
   let body ← match cond, clauseBody with
@@ -6085,10 +6162,17 @@ def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : L
   let modEntry : Modifier :=
     { phrase := words ++ [PItem.w prep, PItem.v], prenominal := false, ty := sTy, pred := rel,
       field := w!"this article", doc := "a notion of two objects that the article defines" }
+  -- (a verb after its noun: `a real number that dominates $y$`, `an element which commutes
+  -- with $g$`)
+  let verbMods : List Modifier := [w!"that", w!"which"].map fun rw =>
+    { phrase := [PItem.w rw] ++ third.map PItem.w ++ [PItem.v], prenominal := false, ty := sTy, pred := rel,
+      field := w!"this article", doc := "a verb that the article defines" }
   modify fun st =>
     let V := st.vocab
-    let V : Vocab := if noun then { V with nouns := V.nouns ++ [nounEntry] } else { V with mods := V.mods ++ [modEntry] }
-    { st with vocab := V, preds := st.preds ++ [(name, i)] }
+    let V : Vocab := if verb.isSome then { V with mods := V.mods ++ verbMods }
+      else if noun then { V with nouns := V.nouns ++ [nounEntry] } else { V with mods := V.mods ++ [modEntry] }
+    if verb.isSome then { st with vocab := V, verbs := st.verbs ++ [(third, bases, i)] }
+    else { st with vocab := V, preds := st.preds ++ [(name, i)] }
   -- a notion about one type that the article binds (`conjugate`, of the elements of a group
   -- `G`) is a word for the objects of every type with the same structures: an entry written
   -- for every type, read at the types bound so far and at those bound from here on
@@ -6099,7 +6183,8 @@ def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : L
     let tP := tTy.substTvars σ
     if sP.hasPar || tP.hasPar then
       let relP : Tm := .lam tP .tt (.lam sP .tt (.app (.app (.globAt i σ) (.loc 0)) (.loc 1)))
-      let G : Generic := if noun then
+      let G : Generic := if verb.isSome then { mods := verbMods.map fun m => { m with ty := sP, pred := relP } }
+        else if noun then
           { nouns := [{ nounEntry with ty := sP, pred := Tm.lam sP .tt .tt, arg := some ([prep], tP, relP) }] }
         else { mods := [{ modEntry with ty := sP, pred := relP }] }
       let regs ← Elab.classesOf n
@@ -6107,6 +6192,35 @@ def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : L
       modify fun st => { st with vocab :=
         ({ st.vocab with globNeeds := st.vocab.globNeeds ++ [(i, regs)] }).withGeneric G others }
   pure ([i], [])
+
+/-- `We say that a NP $x$ VERBs if COND.`, `A NP $x$ is said to VERB if COND.`: a verb
+without an object that the article defines, a notion of the objects of the noun phrase
+(`$x$ VERBs`, `$x$ does not VERB`, `a NP that VERBs`). -/
+def defVerb1 (subj : List Chunk) (words : List Codes) (base : Bool) (cond : NotionCond)
+    (clauseBody : Option (Scope → M Tm)) : M (List Nat × List Nat) := do
+  let (third, bases) := verbForms base words
+  if bases.isEmpty then
+    fail E.finding (w!"the verb of this definition is read after its subject as after `it` (vanishes, splits), and " ++
+      quoted words ++ w!" is no such form: write `We say that $x$ vanishes if …` or `$x$ is said to vanish if …`")
+  if !verbFree third false then fail E.finding (verbTaken third)
+  -- the notion, under a name that no sentence has
+  let key : List Codes := w!"@verb" :: third
+  let (ds, cs) ← defNotion subj key [] cond clauseBody false
+  let [i] := ds | fail E.unsupported
+  let st ← get
+  let some g := st.globs[i]? | fail E.unsupported
+  let .fn sTy .prop := g.ty | fail E.finding (w!"a verb that the article defines is said of objects, and the subject of this one is a type: state it as a property (… is called NAME if …)")
+  if (match sTy with | .kind _ => true | _ => false) then
+    fail E.finding (w!"a verb that the article defines is said of objects, and the subject of this one is a type: state it as a property (… is called NAME if …)")
+  let verbMods : List Modifier := [w!"that", w!"which"].map fun rw =>
+    { phrase := [PItem.w rw] ++ third.map PItem.w, prenominal := false, ty := sTy,
+      pred := Tm.lam sTy .tt (.app (.glob i) (.loc 0)),
+      field := w!"this article", doc := "a verb that the article defines" }
+  modify fun st =>
+    let V := st.vocab
+    let V : Vocab := { V with mods := V.mods ++ verbMods }
+    { st with vocab := V, notions := st.notions.filter (·.1 != key), verbs := st.verbs ++ [(third, bases, i)] }
+  pure (ds, cs)
 
 /-- `A NP $f$ belongs to $\mathcal M_\alpha$ if $φ$ for every B`: the class `\mathcal M_\alpha`
 (a family over the parameter `α` of its subscript). The generic constants of `φ` are
@@ -6974,6 +7088,40 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let lhs ← asReal (← term F sc' (some (mt, ty)) fm)
     let rhs ← asReal (← term F sc' (some (.loc 0, ty)) gm)
     pure (.all ty (.imp (holdsAt p (.loc 0)) (.eq lhs rhs)))
+  | .verb s ws o neg base => do
+    -- a verb that the article defines; other words are prose
+    let st ← get
+    let cands := st.verbs.filter fun (third, bases, _) => if base then bases.contains ws else third == ws
+    if cands.isEmpty then fail E.prose ((ws.intersperse [32]).flatten)
+    let x ← subjTerm sc s
+    let y ← match o with
+      | some m => do pure [← term F sc none m]
+      | none => pure []
+    let st1 ← get
+    let mut found : List Tm := []
+    let mut err : Option Err := none
+    for (_, _, i) in cands do
+      let some g := st1.globs[i]? | continue
+      let arity : Nat := match g.ty with | .fn _ (.fn _ .prop) => 2 | _ => 1
+      if arity != 1 + y.length then
+        if err.isNone then
+          err := some ⟨E.finding, (if arity == 2 then w!"the article defines " ++ quoted ws ++ w!" with an object ($x$ " ++ (ws.intersperse [32]).flatten ++ w!" $y$), and here it has none"
+            else w!"the article defines " ++ quoted ws ++ w!" without an object, and here it has one")⟩
+        continue
+      let r : Except Err Tm ← tryCatch (do
+          let (t, _) ← Elab.applyAll (.glob i) g.ty g.doms ([x] ++ y)
+          pure (.ok t)) fun e => do
+        set st1
+        pure (.error e)
+      match r with
+      | .ok t => found := found ++ [t]
+      | .error e => if err.isNone then err := some e
+    match found with
+    | [t] => pure (if neg then .not t else t)
+    | [] => match err with
+      | some e => throw e
+      | none => fail E.type
+    | _ => fail E.ambiguous ((ws.intersperse [32]).flatten)
   | .pred s ph o => do
     let st ← subjectTm sc s
     let st0 ← get
@@ -8610,6 +8758,13 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
       | .clause cl => some fun sc => clauseTm c sc none none cl
       | _ => none
     defRelNotion subj name prep obj cond cb noun
+  | .defVerb subj ws base obj cond =>
+    let cb : Option (Scope → M Tm) := match cond with
+      | .clause cl => some fun sc => clauseTm c sc none none cl
+      | _ => none
+    match obj with
+    | some o => defRelNotion subj ws [] o cond cb false (some base)
+    | none => defVerb1 subj ws base cond cb
   | .defMember subj cls cond binds => defMember subj cls cond binds
   | .notionSubject subj => do
     -- only the running text introduces the subject of later notions
@@ -9859,7 +10014,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
     let ops : List (List Codes × Codes) := st0.ops.filterMap fun (nm, i) => (st0.globs[i]?).map fun g => (nm, g.key)
     (Flex.variants (st0.globs.map (·.key)) ops st0.forPrefixes st0.lastAttained s).filterMap fun (v, x) =>
       (v.mapM fun p => (Grammar.parseSentence p).map (p, ·)).map (·, x)
-  let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult then Grammar.nestedAlts avoidVars s else []
+  let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult then Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1)) else []
   let parsed := match parsed with
     | some p => some p
     | none => if (flex ()).isEmpty && (nestedPre ()).isEmpty then none else some []
@@ -9921,7 +10076,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
             | .result _ => if s.ctx.label.isEmpty then ls else s.ctx.label :: ls
             | _ => ls
           Compile.addLabels ls cs false
-        | .defNotion .. | .defRelNotion .. =>
+        | .defNotion .. | .defRelNotion .. | .defVerb .. =>
           -- the displays of a notion's definition: citing them cites the definition
           let ls := part.toks.filterMap fun p => match p.tok with | .ref .label l => some l | _ => none
           Compile.addLabels ls [] true
@@ -9978,7 +10133,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       | [(_, sn)] => do
         let st ← get
         let alts : List Grammar.Sent := [((undefinedAlt.orElse fun _ => Grammar.thatIsSentence s).orElse
-          fun _ => Grammar.defAlt s).orElse fun _ => Grammar.denoteAlt s].filterMap id ++ Grammar.nestedAlts avoidVars s
+          fun _ => Grammar.defAlt s).orElse fun _ => Grammar.denoteAlt s].filterMap id ++ Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1))
         tryCatch (one s sn toks0 alts) fun e =>
           match partsOf () with
           | some ps@(_ :: _ :: _) => do
@@ -10094,7 +10249,8 @@ def finish (ss : List Sentence) (c : CState) : Doc :=
   let st := c.st
   let claims := closeProofs ss st.claims c.proofs
   ⟨st.globs, st.values, claims, ss.map (fun s => (s.ctx, s.start, s.stop)), c.outcomesRev.reverse,
-    st.labels, c.proofs, st.preds ++ st.named ++ st.ops ++ st.classes ++ st.notions, st.tyVars,
+    st.labels, c.proofs, st.preds ++ st.named ++ st.ops ++ st.classes ++ st.notions ++
+      (st.verbs.map fun e => (e.1, e.2.2)), st.tyVars,
     -- (no flags for an article without such types: its document is as before)
     if st.tyVars.isEmpty then [] else Tm.defTyped st.values,
     if st.tyVars.isEmpty then [] else claims.map (·.body.typedVia (Tm.defTyped st.values))⟩
