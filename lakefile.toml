@@ -402,6 +402,14 @@ srcDir = "tests"
 globs = ["TypeKinds.+"]
 
 [[lean_lib]]
+# Letters that the running text binds (`Let $G$ be a group.`, `Throughout, $K$ denotes a
+# field.`): a result after it that uses the letter has the binder as a hypothesis, with
+# the Lean statements compared with the ones written by hand.
+name = "RunningText"
+srcDir = "tests"
+globs = ["RunningText.+"]
+
+[[lean_lib]]
 # The field types, continued: sequences of elements of a type that a sentence binds (`Let
 # $(x_n)$ be a sequence in $X$`), their limits, Cauchy and bounded sequences, with their
 # Lean statements compared with the ones written by hand.

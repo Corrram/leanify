@@ -32,6 +32,18 @@ structure Context where
   quoted : Bool := false
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
+/-- The name by which a proof finds the result that it proves: the label of the result; of
+a result without a label, a name of its environment, which no label of an article is. -/
+def resultKey (label : Codes) (env : Nat) : Codes :=
+  if label.isEmpty then w!"@result" ++ (Nat.toDigits 10 env).map Char.toNat else label
+
+/-- The name by which a proof finds this result (`resultKey`). -/
+def Context.key (c : Context) : Codes := resultKey c.label c.env
+
+/-- The label of the result that a proof proves, for a report: none for a result without
+a label. -/
+def provesLabel (proves : Codes) : Codes := if proves.take 7 == w!"@result" then [] else proves
+
 structure Sentence where
   ctx : Context
   toks : List PTok
@@ -200,7 +212,8 @@ def go : Nat → List PTok → St → St
         let n := s.envCount + 1
         let quoted := title.any fun p => match p.tok with | .ref .cite _ => true | _ => false
         let c : Context := { kind := .result e, env := n, label := lab, sec := s.sec, quoted }
-        go f rest { s with ctx := c, envCount := n, lastResult := lab }
+        -- (a proof after it proves this result, also where the result has no label)
+        go f rest { s with ctx := c, envCount := n, lastResult := resultKey lab n }
       else if e == w!"@proofsec" then
         let s := flush s
         let (target, rest) := match ts with

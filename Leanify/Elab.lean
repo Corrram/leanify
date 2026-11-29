@@ -756,6 +756,16 @@ def ensureMaps (t : Ty) : M Unit := do
     V.instancesFor [a, b, s] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes s)) V
   set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
 
+/-- The section of a convention of the running text that holds to the end of the article
+(`Throughout, $K$ denotes a field.`): every section. -/
+def everySection : Nat := 1000000000
+
+/-- The variables that the running text has fixed and that are in force in the section
+`sec`: those of the section, and those of a convention of the whole article. The latest
+comes first. -/
+def _root_.Leanify.St.fixedAt (st : St) (sec : Nat) : List BindInfo :=
+  (st.fixed.filter fun (s, _) => s == sec || s == everySection).map (·.2)
+
 /-- The classes of a type that the article binds. -/
 def classesOf (n : Nat) : M (List Ty) := do
   pure ((((← get).tyVars[n]?).map (·.2)).getD [])

@@ -57,7 +57,7 @@ def Doc.quotedClaims (d : Doc) : List Nat :=
     | some c =>
       match c.role, d.sentences[c.sent]? with
       | .statement _, some (ctx, _, _) =>
-        ctx.quoted && c.premises.isEmpty && !(d.proofs.any fun p => p.proves == ctx.label)
+        ctx.quoted && c.premises.isEmpty && !(d.proofs.any fun p => p.proves == ctx.key)
       | _, _ => false
     | none => false
 

@@ -5432,7 +5432,7 @@ def fixedFor (c : SentCtx) (m : MT) : M (Option BindInfo) := do
     | .sup (.sub (.id _) (.id p)) _ => some p
     | _ => none
   match v with
-  | some p => pure (((← get).fixed.find? fun (s, b) => s == c.ctx.sec && b.name == p).map (·.2))
+  | some p => pure (((← get).fixedAt c.ctx.sec).find? fun b => b.name == p)
   | none => pure none
 
 /-- The type of a sequence of points of the vocabulary's interval (`U`, `V` of a sample). -/
@@ -5524,7 +5524,7 @@ def constDefs (c : SentCtx) (b : Option BindInfo) (defs : List MT) (labels : Lis
       -- running text) takes them as implicit parameters
       let st ← get
       let scope : List BindInfo := match c.ctx.kind with
-        | .text => (st.fixed.filter (·.1 == c.ctx.sec)).map (·.2)
+        | .text => (st.fixedAt c.ctx.sec)
         | _ => st.envBinders
       let usesScope := match m with
         | .chain _ [(.defeq, rhs)] =>
@@ -8404,7 +8404,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   -- variable) is a hypothesis: of the first clause when a later clause has its own,
   -- otherwise of every clause
   let st0 ← get
-  let known := st0.envBinders.map (·.name) ++ (st0.fixed.filter (·.1 == c.ctx.sec)).map (·.2.name)
+  let known := st0.envBinders.map (·.name) ++ (st0.fixedAt c.ctx.sec).map (·.name)
   -- (also about the variables of the sentence's binders before it: `For every real $x$,
   -- if $x>0$, then …`)
   let isHyp (known : List Codes) (b : Bind) : Bool := match b with
@@ -8818,7 +8818,7 @@ def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat ×
     else modify fun st => { st with envBinders := st.envBinders ++ bs }
   let st ← get
   let scope := match c.ctx.kind with
-    | .text => (st.fixed.filter (·.1 == c.ctx.sec)).map (·.2)
+    | .text => (st.fixedAt c.ctx.sec)
     | _ => st.envBinders
   let ds ← defs.mapM (inlineDef c scope)
   pure (ds, [])
@@ -8830,7 +8830,7 @@ once where it is made, so that a hypothesis without a reading fails there and no
 every sentence after it. -/
 def checkHyp (c : SentCtx) (h : Clause) : M Unit := do
   let st ← get
-  let fixedNames := (st.fixed.filter (·.1 == c.ctx.sec)).map (·.2.name)
+  let fixedNames := (st.fixedAt c.ctx.sec).map (·.name)
   let r ← tryCatch (do discard <| clauseTm c (scopeOf st.envBinders) none none h; pure none)
     fun e => pure (some e)
   set st
@@ -8856,7 +8856,7 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
     M (List Nat × List Nat) := do
   if c.ctx.kind == .text then fail E.prose
   let st ← get
-  let known := st.envBinders.map (·.name) ++ (st.fixed.filter (·.1 == c.ctx.sec)).map (·.2.name)
+  let known := st.envBinders.map (·.name) ++ (st.fixedAt c.ctx.sec).map (·.name)
   let newVars (b : Bind) : Bool := (bindNames st known [b]).any (!known.contains ·)
   -- (a symbol that the article or the result has defined is no new variable: `Suppose that
   -- $K\subseteq A$.` about the set `K` defined before is a hypothesis)
@@ -9141,6 +9141,15 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     let ids ← claimSentence c topic binds cls
     let n1 := (← get).globs.length
     pure ((List.range (n1 - n0)).map (n0 + ·), ids)
+  | .fixScope wide binds => do
+    -- (a convention that binds letters, in the running text: its letters are fixed to the end
+    -- of the section, or of the article)
+    if c.ctx.kind != .text then assumeIn c binds [] else
+    let bs ← bindersInfos binds []
+    if bs.isEmpty then fail E.unsupported
+    let sec := if wide then Elab.everySection else c.ctx.sec
+    modify fun st => { st with fixed := bs.reverse.map (sec, ·) ++ st.fixed.filter fun (_, x) => !(bs.any (·.name == x.name)) }
+    pure ([], [])
   | .fix b defs labels => do
     -- in a result or a proof, `Fix $c>0$.` is `Let $c>0$.`
     if c.ctx.kind != .text then assumeIn c [b] defs else
@@ -9177,7 +9186,7 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     -- the variables of the section or result, then those of the binder before it
     let st ← get
     let ctx : List BindInfo := match c.ctx.kind with
-      | .text => (st.fixed.filter (·.1 == c.ctx.sec)).map (·.2)
+      | .text => (st.fixedAt c.ctx.sec)
       | _ => st.envBinders
     let own ← match b with
       | some bd => binderInfos bd
@@ -9276,8 +9285,8 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
         -- the variable of the names' subscripts, fixed earlier in the section
         match names.head? with
         | some (.sub (.id _) (.id p)) => do
-          match (← get).fixed.find? (fun (s, x) => s == c.ctx.sec && x.name == p) with
-          | some (_, x) => pure (some x)
+          match ((← get).fixedAt c.ctx.sec).find? (fun x => x.name == p) with
+          | some x => pure (some x)
           | none => fail E.free p
         | _ => pure none
     let (d1, c1) ← match bi, sets with
@@ -9609,7 +9618,7 @@ def noThatIs (s : Sentence) : Sentence :=
 /-- Environment index of each result, by label (for proofs that name their result). -/
 def envTable (ss : List Sentence) : List (Codes × Nat) :=
   ss.filterMap fun s => match s.ctx.kind with
-    | .result _ => some (s.ctx.label, s.ctx.env)
+    | .result _ => some (s.ctx.key, s.ctx.env)
     | _ => none
 
 /-! ## Freer wordings
@@ -10291,7 +10300,7 @@ end Flex
 
 open Compile in
 /-- Compile one sentence. A failing sentence leaves no trace in the state. -/
-def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   -- entering a new environment resets proof-local state
   let st0 := c.st
   let proved : Option Nat := match s.ctx.kind with
@@ -10311,6 +10320,51 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       { st0 with proofEnv := s.ctx.env, proofCites := [], proofSteps := [], topic := Topic.none, envBinders := inheritedBinders, seqs := seqs0,
                  envHyps := inheritedHyps, hypUsed := false }
     else st0
+  -- the letters that the running text has bound and that hold here (`Let $G$ be a group.`
+  -- before the result, in its section; `Throughout, $K$ denotes a field.`), where the
+  -- sentence uses one that the result has not bound: variables of the result, before its
+  -- own, with the types they are about
+  let st0 := if !useFixed || s.ctx.kind == .text then st0 else
+    let inForce := (st0.fixedAt s.ctx.sec).reverse.filter fun b => !st0.envBinders.any (·.name == b.name)
+    if inForce.isEmpty then st0 else
+    let ids : List Codes := match Grammar.chunks (s.toks.length + 1) s.toks [] with
+      | some cs => (cs.flatMap fun (ch : Chunk) => match ch with
+        | .m ts => (match Math.parseFormula ts with
+          | some m => freeIds 64 [] m ++ subKeys 64 m
+          -- (a formula without a reading: its letters)
+          | none => ts.filterMap fun (t : MTok) => match t with | .id n => some n | .cmd n => some (92 :: n) | _ => none)
+        | _ => []).eraseDups
+      | none => []
+    -- (a letter that the sentence binds itself, after `for every`, `there is`, `let`: not the
+    -- one of the text. `For every abelian group $G$, …`, `There is a real number $b$ with …`)
+    let quant : List Codes := [w!"all", w!"every", w!"each", w!"any", w!"some", w!"is", w!"are", w!"exists", w!"exist",
+      w!"let", w!"fix", w!"choose", w!"pick", w!"take", w!"given", w!"no"]
+    let varsOf (ts : List MTok) : List Codes := match Grammar.binderMath ts with
+      | some (vs, _) => vs
+      | none => match Math.parseFormula ts with
+        | some (.id n) => [n]
+        | some (.conj xs) | some (.tuple xs) => xs.filterMap fun (x : MT) => match x with | .id n => some n | _ => none
+        | _ => []
+    let rec boundHere : Nat → List Chunk → Bool → List Codes
+      | 0, _, _ => []
+      | _ + 1, [], _ => []
+      | f + 1, .w w :: rest, q => boundHere f rest (q || quant.contains (Grammar.lower w))
+      | f + 1, .m ts :: rest, q => (if q then varsOf ts else []) ++ boundHere f rest false
+      | f + 1, _ :: rest, _ => boundHere f rest false
+    let own : List Codes := match Grammar.chunks (s.toks.length + 1) s.toks [] with
+      | some cs => boundHere (cs.length + 1) cs false
+      | none => []
+    let ids := ids.filter fun n => !own.contains n
+    let used := usedBinders inForce (ids.filter fun n => inForce.any (·.name == n))
+    -- (the types first, in the order in which the article bound them: a vector space after
+    -- the field of its scalars; then the objects, none of which is about another)
+    let kindOf (b : BindInfo) : Option Nat := match b.ty with | .kind k => some k | _ => none
+    let kinds := (used.filter fun b => (kindOf b).isSome).foldl (fun (acc : List BindInfo) b =>
+      acc.takeWhile (fun a => (kindOf a).getD 0 ≤ (kindOf b).getD 0) ++ [b] ++
+        acc.dropWhile (fun a => (kindOf a).getD 0 ≤ (kindOf b).getD 0)) []
+    let used := kinds ++ used.filter fun b => (kindOf b).isNone
+    if (ids.filter fun n => inForce.any (·.name == n)).isEmpty then st0
+    else { st0 with envBinders := used ++ st0.envBinders }
   -- the hypothesis of a case ends with its item
   let st0 := { st0 with envHyps := st0.envHyps.filter fun h => h.item == 0 || s.ctx.items.contains h.item }
   -- definitions local to a result are visible in it and in its proof
@@ -10620,6 +10674,17 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       let o : Outcome := if e.code == E.prose || thatIsOnly || proofLocal then .prose else .failed e
       { c with st := st0u, idx := c.idx + 1, outcomesRev := o :: c.outcomesRev, proofs := incomplete ps }
 
+open Compile in
+/-- Compile one sentence. A letter that the running text has bound and that the sentence
+uses is a variable of its result; where the sentence binds that letter itself (`For every
+group $G$, …` after `Let $G$ be a ring.` in the text), it is read without the one of the
+text. -/
+def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let r := compileOneWith true envs c s
+  match r.outcomesRev.head? with
+  | some (.failed e) => if e.code == E.shadow then compileOneWith false envs c s else r
+  | _ => r
+
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=
   ss.foldl (compileOne envs) c
@@ -10633,7 +10698,7 @@ def closeProofs (ss : List Sentence) (claims : List Claim) (ps : List ProofInfo)
   claims.map fun cl =>
     match cl.role with
     | .statement env =>
-      let label := (ss.find? (fun s => s.ctx.env == env)).map (·.ctx.label) |>.getD []
+      let label := (ss.find? (fun s => s.ctx.env == env)).map (·.ctx.key) |>.getD []
       match ps.find? (fun p => p.proves == label && p.complete && !p.steps.isEmpty) with
       | some p => { cl with premises := (p.steps ++ p.cites).eraseDups }
       | none => cl

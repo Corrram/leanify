@@ -425,7 +425,7 @@ def rootsOf (d : Doc) (texts : Array (List Char)) : List (Nat × Nat) := Id.run 
         let statement := if ctx.kind == .proof && !ctx.proves.isEmpty then
             (List.range s).filter fun r =>
               let (rc, _, _) := S[r]!
-              (match rc.kind with | .result _ => true | _ => false) && rc.label == ctx.proves &&
+              (match rc.kind with | .result _ => true | _ => false) && rc.key == ctx.proves &&
                 unread r && mentions texts[r]! m
           else []
         -- the latest definition, or the first sentence of the statement that names it
@@ -657,7 +657,7 @@ def Doc.unreadBefore (d : Doc) (s : Nat) : List Nat :=
     -- the statement that a proof proves (as the compiler finds it: `envTable`)
     let proved : Option Nat := if ctx.kind != .proof then none else
       d.sentences.findSome? fun (c, _, _) => match c.kind with
-        | .result _ => if c.label == ctx.proves then some c.env else none
+        | .result _ => if c.key == ctx.proves then some c.env else none
         | _ => none
     (List.range s).filter fun t => match d.sentences[t]?, d.outcomes[t]? with
       | some (c, _, _), o =>
@@ -761,12 +761,12 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
         -- (only for a result whose statement is read: the others are reported themselves)
         let stated := !p.proves.isEmpty && (List.range d.sentences.length).any fun t =>
           let (rc, _, _) := S[t]!
-          (match rc.kind with | .result _ => true | _ => false) && rc.label == p.proves &&
+          (match rc.kind with | .result _ => true | _ => false) && rc.key == p.proves &&
             (match O[t]? with | some (.compiled _ _) => true | _ => false)
         if !derived p && !unread.isEmpty && stated then
           let (pl, pc) := lineColAt starts pa
           let (pfile, pl) := origin pl
-          let name := Codes.toString p.proves
+          let name := if (provesLabel p.proves).isEmpty then "the result before it" else Codes.toString p.proves
           out := out ++ [s!"{pfile}:{pl}:{pc}: info: the proof of {name} is not read completely \
             (Leanify cannot read {unread.length} of its {sents.length} sentences): {name} can be checked, \
             but it is not derived from this proof"]
@@ -937,7 +937,7 @@ def quotedResults (d : Doc) : List String :=
   let envs := (d.sentences.filterMap fun (ctx, _, _) =>
     match ctx.kind with
     | .result n =>
-      if ctx.quoted && !(d.proofs.any fun p => p.proves == ctx.label) then
+      if ctx.quoted && !(d.proofs.any fun p => p.proves == ctx.key) then
         some (ctx.env, s!"{Codes.toString n} {if ctx.label.isEmpty then s!"{ctx.env}" else Codes.toString ctx.label}")
       else none
     | _ => none).eraseDups
@@ -1003,7 +1003,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
       ("index", toJson s), ("file", toJson f1), ("line", toJson l1), ("column", toJson c1),
       ("endFile", toJson f2), ("endLine", toJson l2), ("endColumn", toJson c2),
       ("environment", toJson (kindString ctx.kind)), ("env", toJson ctx.env),
-      ("label", toJson (Codes.toString ctx.label)), ("proves", toJson (Codes.toString ctx.proves)),
+      ("label", toJson (Codes.toString ctx.label)), ("proves", toJson (Codes.toString (provesLabel ctx.proves))),
       ("text", toJson (Codes.toString (all.extract a b).toList))]
     sents := sents.push (Json.mkObj (base ++ o))
   let roleOf (r : Role) : String := match r with
@@ -1016,7 +1016,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
   let defs : List Json := (List.range d.values.length).map fun i =>
     Json.mkObj [("index", toJson i), ("name", toJson (defName d i)), ("symbol", toJson (gs.getD i ""))]
   let proofs : List Json := d.proofs.map fun p =>
-    Json.mkObj [("env", toJson p.env), ("proves", toJson (Codes.toString p.proves)),
+    Json.mkObj [("env", toJson p.env), ("proves", toJson (Codes.toString (provesLabel p.proves))),
       ("complete", toJson (p.complete && !p.steps.isEmpty)), ("steps", toJson p.steps)]
   let rows : List (String × Json) := cov.rows.map fun (k, a, b, p) =>
     (k, Json.mkObj [("compiled", toJson a), ("failed", toJson b), ("prose", toJson p)])

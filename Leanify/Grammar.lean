@@ -5108,6 +5108,12 @@ inductive Sent where
   sentences of the section (its variable names the same object until the section
   ends or the variable is fixed again); the definitions are made under it. -/
   | fix (bind : Bind) (defs : List MT) (labels : List Codes)
+  /-- A convention of the running text that binds letters and says how long it holds:
+  `Throughout, $K$ denotes a field.`, `In this paper, let $G$ be a group.` (`wide`: to the
+  end of the article), `Throughout this section, $X$ is a metric space.`, `We fix a ring
+  $R$.` (to the end of the section). A result after it that uses such a letter and does
+  not bind it has the binder as a hypothesis. -/
+  | fixScope (wide : Bool) (binds : List Bind)
   /-- `Let $x\in A$.` in a result: `x` is bound for the rest of the result. -/
   | assume (bind : Bind)
   /-- Functions given by a value at one point and their derivative:
@@ -10218,6 +10224,54 @@ def thatIsSentence (s : Sentence) : Option Sent := do
   let r ← skipThatIs cs
   sentence0 r
 
+/-- The words at the start of a convention of the article that say how long it holds, and
+the rest: `Throughout,`, `In this paper,`, `From now on,` (to the end of the article: `true`),
+`Throughout this section,`, `In this section,` (to the end of the section). -/
+def scopeLead (cs : List Chunk) : Option (Bool × List Chunk) :=
+  let comma (r : List Chunk) : List Chunk := match r with
+    | .p 44 :: r' => r'
+    | _ => r
+  let lowerFirst : List Chunk := match cs with
+    | .w w :: r => .w (lower w) :: r
+    | _ => cs
+  let sect : List (List Codes) := [
+    [w!"throughout", w!"this", w!"section"], [w!"throughout", w!"the", w!"section"], [w!"in", w!"this", w!"section"],
+    [w!"for", w!"the", w!"rest", w!"of", w!"this", w!"section"], [w!"for", w!"the", w!"rest", w!"of", w!"the", w!"section"]]
+  let wide : List (List Codes) := [
+    [w!"throughout", w!"this", w!"paper"], [w!"throughout", w!"the", w!"paper"], [w!"throughout", w!"this", w!"article"],
+    [w!"throughout", w!"the", w!"article"], [w!"throughout", w!"this", w!"note"], [w!"throughout", w!"the", w!"text"],
+    [w!"in", w!"this", w!"paper"], [w!"in", w!"this", w!"article"], [w!"in", w!"this", w!"note"],
+    [w!"for", w!"the", w!"rest", w!"of", w!"this", w!"paper"], [w!"for", w!"the", w!"rest", w!"of", w!"the", w!"paper"],
+    [w!"for", w!"the", w!"rest", w!"of", w!"this", w!"article"], [w!"for", w!"the", w!"rest", w!"of", w!"the", w!"article"],
+    [w!"from", w!"now", w!"on"], [w!"in", w!"the", w!"sequel"], [w!"in", w!"what", w!"follows"], [w!"henceforth"],
+    [w!"throughout"]]
+  (sect.findSome? fun ws => (kw ws lowerFirst).map fun r => (false, comma r)) <|>
+  (wide.findSome? fun ws => (kw ws lowerFirst).map fun r => (true, comma r))
+
+/-- What a convention that binds letters says, as a sentence `let B.` or `fix B.`: `let B`,
+`fix B`, `we fix B`, `we let B`; `$K$ denotes a field`, `$G$ and $H$ are groups`, `$X$ will
+denote a metric space` (`let $K$ be a field`). -/
+def conventionBody (r : List Chunk) : Option (List Chunk) :=
+  let r : List Chunk := match r with
+    | .w w :: r' => .w (lower w) :: r'
+    | _ => r
+  ((kw [w!"let"] r).map fun _ => r) <|> ((kw [w!"fix"] r).map fun _ => r) <|>
+  ((kw [w!"we", w!"fix"] r).map fun r' => .w w!"fix" :: r') <|>
+  ((kw [w!"we", w!"let"] r).map fun r' => .w w!"let" :: r') <|>
+  ((kw [w!"we", w!"consider"] r).map fun r' => .w w!"fix" :: r') <|> do
+    let letters := r.takeWhile fun c => match c with
+      | .m _ | .p 44 => true
+      | .w w => w == w!"and"
+      | _ => false
+    if !(letters.any fun c => match c with | .m _ => true | _ => false) then none
+    let rest := r.drop letters.length
+    let verbs : List (List Codes) := [
+      [w!"will", w!"always", w!"denote"], [w!"always", w!"denotes"], [w!"always", w!"denote"], [w!"will", w!"denote"],
+      [w!"will", w!"be"], [w!"shall", w!"denote"], [w!"shall", w!"be"], [w!"denotes"], [w!"denote"],
+      [w!"stands", w!"for"], [w!"stand", w!"for"], [w!"is"], [w!"are"]]
+    let np ← verbs.findSome? fun v => kw v rest
+    some ([.w w!"let"] ++ letters ++ [.w w!"be"] ++ np)
+
 def parseSentence (s : Sentence) : Option Sent := do
   match s.toks with
   -- the heading of a case (`\item \emph{…}`)
@@ -10239,9 +10293,50 @@ def parseSentence (s : Sentence) : Option Sent := do
     match defFirst with
     | some d => some d
     | none =>
+    -- (in the running text, a convention that binds letters: `Throughout, $K$ denotes a
+    -- field.`, `We fix a group $G$.`, where the sentence has no other reading)
+    let convention (_ : Unit) : Option Sent :=
+      if s.ctx.kind != .text then none else do
+        let (wide, body) ← match scopeLead cs with
+          | some (w, r) => (conventionBody r).map fun b => (w, b)
+          | none =>
+            let lc : List Chunk := match cs with
+              | .w w :: r => .w (lower w) :: r
+              | _ => cs
+            ((kw [w!"we", w!"fix"] lc).map fun r => (false, Chunk.w w!"fix" :: r)) <|>
+            ((kw [w!"we", w!"let"] lc).map fun r => (false, Chunk.w w!"let" :: r)) <|>
+            ((kw [w!"we", w!"consider"] lc).map fun r => (false, Chunk.w w!"fix" :: r)) <|>
+            ((kw [w!"consider"] lc).map fun r => (false, Chunk.w w!"fix" :: r))
+        -- `fix a NP $x$ and a NP $y$`: each of the noun phrases
+        let rec parts : Nat → List Chunk → List Chunk → List (List Chunk)
+          | 0, _, _ => []
+          | _ + 1, [], acc => [acc.reverse]
+          | f + 1, .w a :: .w b :: rest, acc =>
+            if a == w!"and" && (b == w!"a" || b == w!"an") && !acc.isEmpty then acc.reverse :: parts f (.w b :: rest) []
+            else parts f (.w b :: rest) (.w a :: acc)
+          | f + 1, .p 44 :: .w a :: .w b :: rest, acc =>
+            if a == w!"and" && (b == w!"a" || b == w!"an") && !acc.isEmpty then acc.reverse :: parts f (.w b :: rest) []
+            else parts f (.w a :: .w b :: rest) (.p 44 :: acc)
+          | f + 1, c :: rest, acc => parts f rest (c :: acc)
+        let several : Option Sent := do
+          let r ← kw [w!"fix"] body
+          let ps := parts (r.length + 1) (r.dropLast) []
+          if ps.length < 2 then none else
+          let bs ← ps.mapM fun p => match sentence ([.w w!"fix"] ++ p ++ [.p 46]) with
+            | some (.fix b [] _) => some b
+            | _ => none
+          some (.fixScope wide bs)
+        match several with
+        | some r => some r
+        | none =>
+        match sentence body with
+        | some (.assumeAll bs []) => some (.fixScope wide bs)
+        | some (.assume b) => some (.fixScope wide [b])
+        | some (.fix b [] _) => some (.fixScope wide [b])
+        | _ => none
     match sentence cs with
     | some (.notionSubject np) => (define ()).orElse fun _ => some (.notionSubject np)
-    | none => define ()
+    | none => (convention ()).orElse fun _ => define ()
     | r => r
 
 
