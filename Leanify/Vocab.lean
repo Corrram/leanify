@@ -360,6 +360,14 @@ def append (G H : Generic) : Generic :=
     adjectives := G.adjectives ++ H.adjectives, nouns := G.nouns ++ H.nouns, mods := G.mods ++ H.mods
     notions := G.notions ++ H.notions, methods := G.methods ++ H.methods, symbols := G.symbols ++ H.symbols }
 
+/-- The entries that `H` has after those of `G`, where `H` is `G` with more entries
+(`H = G.append (G.entriesAfter H)`). -/
+def entriesAfter (G H : Generic) : Generic :=
+  { kinds := H.kinds.drop G.kinds.length, kindMods := H.kindMods.drop G.kindMods.length
+    adjectives := H.adjectives.drop G.adjectives.length, nouns := H.nouns.drop G.nouns.length
+    mods := H.mods.drop G.mods.length, notions := H.notions.drop G.notions.length
+    methods := H.methods.drop G.methods.length, symbols := H.symbols.drop G.symbols.length }
+
 end Generic
 
 structure Vocab where
@@ -410,6 +418,10 @@ structure Vocab where
   metric space): an entry written for two types is read between a type that the article
   binds and such a type too (a continuous function `X → ℝ`). -/
   tyClasses : List (Ty × List Ty) := []
+  /-- The classes that a definition of the article about types that it binds is stated with
+  (`central`, of the elements of a group `G`: `Group G`), by the index of the definition, at
+  its own types. The definition is read at the types that have them (`Tm.globAt`). -/
+  globNeeds : List (Nat × List Ty) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace Vocab
@@ -584,7 +596,9 @@ def givesClass (V : Vocab) (have_ : List Ty) (need : Ty) : Bool :=
 /-- The classes that a term needs where it is stated: those of its constants written for
 every type, at the types at which it uses them. -/
 def needsOf (V : Vocab) (t : Tm) : List Ty :=
-  t.constsAt.flatMap fun (i, tys) => ((V.constNeeds.lookup i).getD []).map (Ty.instPars tys)
+  (t.constsAt.flatMap fun (i, tys) => ((V.constNeeds.lookup i).getD []).map (Ty.instPars tys)) ++
+  -- (and those of the article's definitions that it takes at other types)
+  t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
 
 /-- The vocabulary with its entries written for the types `ts` read at these types, whose
 structures are `cls`: each entry with as many type parameters (the last of them occurs in
@@ -649,10 +663,12 @@ def plus (V D : Vocab) : Vocab :=
     notions := V.notions ++ D.notions
     methods := V.methods ++ D.methods
     methodTys := V.methodTys ++ D.methodTys
-    symbols := V.symbols ++ D.symbols }
+    symbols := V.symbols ++ D.symbols
+    generic := V.generic.append D.generic
+    globNeeds := V.globNeeds ++ D.globNeeds }
 
 /-- The entries that `W` has after those of `V`, where `W` is `V` with more types or maps
-read (`W = V.plus (V.entriesAfter W)`). -/
+read, or more words that the article defines (`W = V.plus (V.entriesAfter W)`). -/
 def entriesAfter (V W : Vocab) : Vocab :=
   { adjectives := W.adjectives.drop V.adjectives.length
     nouns := W.nouns.drop V.nouns.length
@@ -660,7 +676,17 @@ def entriesAfter (V W : Vocab) : Vocab :=
     notions := W.notions.drop V.notions.length
     methods := W.methods.drop V.methods.length
     methodTys := W.methodTys.drop V.methodTys.length
-    symbols := W.symbols.drop V.symbols.length }
+    symbols := W.symbols.drop V.symbols.length
+    generic := V.generic.entriesAfter W.generic
+    globNeeds := W.globNeeds.drop V.globNeeds.length }
+
+/-- The vocabulary with entries that the article writes for every type (a notion that it
+defines for the elements of a group `G` is one of the elements of every group): they are
+read at each of the types `tys` bound so far, with the structures of each, as `instancesFor`
+reads them at the types that are bound from here on. -/
+def withGeneric (V : Vocab) (G : Generic) (tys : List (Ty × List Ty)) : Vocab :=
+  let W := tys.foldl (fun (W : Vocab) (e : Ty × List Ty) => ({ W with generic := G }).instancesFor [e.1] e.2) V
+  { W with generic := V.generic.append G }
 
 /-- A reading with the names of the vocabulary's types (`\mathsf{T}_{k}` is the `k`-th). -/
 def texTypes (V : Vocab) (s : String) : String :=

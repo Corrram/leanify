@@ -233,6 +233,36 @@ def tvars : Ty → List Nat
 /-- Whether the type is about a type that the article binds. -/
 def bound (t : Ty) : Bool := !t.tvars.isEmpty
 
+/-- The type with the types `n` that the article binds replaced as `σ` says (`tvar n` by
+`σ n`, and `kind n` by the kind of the type that `σ n` is). -/
+def substTvars (σ : List (Nat × Ty)) : Ty → Ty
+  | .tvar n => (σ.lookup n).getD (.tvar n)
+  | .kind n => match σ.lookup n with
+    | some (.tvar m) => .kind m
+    | _ => .kind n
+  | .fn a b => .fn (substTvars σ a) (substTvars σ b)
+  | .tapp f a => .tapp (substTvars σ f) (substTvars σ a)
+  | t => t
+
+/-- The types that the types `ns` of the pattern `p` are in the type `t`, added to `acc`:
+`G → Prop` is `H → Prop` with `G` as `H`. `none` if `t` is not the pattern at types that the
+article binds, or if a type of the pattern would be two types. A real number where the
+pattern has one of its types says nothing (a numeral is an element of every type that has
+it). -/
+def matchTvars (ns : List Nat) : Ty → Ty → List (Nat × Ty) → Option (List (Nat × Ty))
+  | .tvar n, t, acc =>
+    if ns.contains n then
+      match t with
+      | .tvar m => match acc.lookup n with
+        | some u => if u == .tvar m then some acc else none
+        | none => some (acc ++ [(n, .tvar m)])
+      | .real => some acc
+      | _ => none
+    else if t == .tvar n || t == .real then some acc else none
+  | .fn a b, .fn a' b', acc => (matchTvars ns a a' acc).bind (matchTvars ns b b')
+  | .tapp f a, .tapp f' a', acc => (matchTvars ns f f' acc).bind (matchTvars ns a a')
+  | p, t, acc => if p == t then some acc else none
+
 /-- The class or type constructor at the head of a type and its arguments
 (`TopologicalSpace X`: the constructor and `[X]`). -/
 def conApp : Ty → Option (Nat × List Ty)
@@ -283,6 +313,11 @@ inductive Tm where
   /-- The numeral `n` as an element of the type `t` that the article binds (`1` in a group,
   `0` and `2` in a ring: Lean's `(n : t)`). -/
   | numAt (n : Nat) (t : Ty)
+  /-- The definition `glob i` of the article at other types than those it was made with: a
+  definition about types that the article binds (`central`, of the elements of a group `G`)
+  is one of every such type, and `σ` says which type is in the place of each of its own
+  (`G` is `H`). In Lean it is the same definition, which takes its types as arguments. -/
+  | globAt (i : Nat) (σ : List (Nat × Ty))
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- The type of a term, given the types of vocabulary constants (`cs`), article
@@ -325,6 +360,7 @@ def typeOf (cs gs : List Ty) (ls : List Ty) : Tm → Option Ty
   | .constAt i tys => (cs[i]?).map (Ty.instPars tys)
   | .inst _ => some .prop
   | .numAt _ t => some t
+  | .globAt i σ => (gs[i]?).map (Ty.substTvars σ)
 
 namespace Tm
 
@@ -469,6 +505,12 @@ def mapConst (f : Nat → Nat) : Tm → Tm
   | .the t b => .the t (mapConst f b)
   | t => t
 
+/-- The definition `j` at the types `τ` in the places of its own: the definition itself
+where every type is in its own place. -/
+def mkGlobAt (j : Nat) (τ : List (Nat × Ty)) : Tm :=
+  let τ := τ.filter fun (n, t) => t != .tvar n
+  if τ.isEmpty then .glob j else .globAt j τ
+
 /-- The types inside a term (binder annotations, the types of a constant) changed by `f`. -/
 def mapTy (f : Ty → Ty) : Tm → Tm
   | .app g x => .app (mapTy f g) (mapTy f x)
@@ -497,6 +539,7 @@ def mapTy (f : Ty → Ty) : Tm → Tm
   | .constAt i tys => .constAt i (tys.map f)
   | .inst c => .inst (f c)
   | .numAt n t => .numAt n (f t)
+  | .globAt i σ => .globAt i (σ.map fun (n, t) => (n, f t))
   | t => t
 
 /-- The term with the type parameters of its types replaced by `ts`. -/
@@ -517,6 +560,7 @@ def constsAt : Tm → List (Nat × List Ty)
 /-- Whether a type inside the term (a binder annotation, a type of a constant) is as `p` says. -/
 def anyTy (p : Ty → Bool) : Tm → Bool
   | .constAt _ tys => tys.any p
+  | .globAt _ σ => σ.any fun e => p e.2
   | .inst c | .numAt _ c => p c
   | .app g x => anyTy p g || anyTy p x
   | .lam t d b => p t || anyTy p d || anyTy p b
@@ -532,7 +576,7 @@ def anyTy (p : Ty → Bool) : Tm → Bool
 variable or a constant of such a type. Its Lean statement is written by the translator
 (`Leanify.Translate`); `denote` has no meaning for it. -/
 def typed : Tm → Bool
-  | .constAt _ _ | .inst _ | .numAt _ _ => true
+  | .constAt _ _ | .inst _ | .numAt _ _ | .globAt _ _ => true
   | .app g x => typed g || typed x
   | .lam t d b => t.bound || typed d || typed b
   | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y
@@ -571,7 +615,7 @@ def conjuncts : Tm → List Tm
 
 /-- The syntactic definedness condition of a term (left-to-right, as for TCCs). -/
 def defined : Tm → Tm
-  | .glob _ | .loc _ | .prim _ | .const _ | .num _ | .tt | .constAt _ _ | .inst _ | .numAt _ _ => .tt
+  | .glob _ | .loc _ | .prim _ | .const _ | .num _ | .tt | .constAt _ _ | .inst _ | .numAt _ _ | .globAt _ _ => .tt
   | .undef _ => .not .tt
   -- `ae p` is meaningful as it stands: the compiler applies it to a definedness
   -- condition, whose truth does not depend on a value that is not defined
@@ -621,6 +665,10 @@ it uses (a definition about a type takes the type as an argument in Lean). -/
 def freeTvarsVia (tvs : List (List Nat)) (t : Tm) : List Nat :=
   let rec go (bound : List Nat) : Tm → List Nat
     | .glob i => (tvs.getD i []).filter (!bound.contains ·)
+    -- (a definition at other types: the types in the places of its own)
+    | .globAt i σ => ((tvs.getD i []).flatMap fun n => match σ.lookup n with
+        | some t => t.tvars
+        | none => [n]).filter (!bound.contains ·)
     | .constAt _ tys => (tys.flatMap Ty.tvars).filter (!bound.contains ·)
     | .inst c | .numAt _ c => c.tvars.filter (!bound.contains ·)
     | .app g x => go bound g ++ go bound x
@@ -643,7 +691,7 @@ def freeTvars (t : Tm) : List Nat := freeTvarsVia [] t
 
 /-- The definitions of the article that the term uses. -/
 def globs : Tm → List Nat
-  | .glob i => [i]
+  | .glob i | .globAt i _ => [i]
   | .app g x => globs g ++ globs x
   | .lam _ d b => globs d ++ globs b
   | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y
@@ -658,6 +706,56 @@ of the definitions: those of its own value, and those of the definitions it uses
 are before it). -/
 def defTvars (values : List Tm) : List (List Nat) :=
   values.foldl (fun acc v => acc ++ [freeTvarsVia acc v]) []
+
+/-- The term at other types: the types `n` that the article binds replaced as `σ` says, in
+its binders and constants, and each definition of the article that it uses and that is
+about such a type (`tvs`, by `defTvars`) taken at the types that `σ` says. -/
+def atTypes (tvs : List (List Nat)) (σ : List (Nat × Ty)) : Tm → Tm
+  | .glob j => mkGlobAt j ((tvs.getD j []).filterMap fun n => (σ.lookup n).map fun t => (n, t))
+  | .globAt j τ =>
+    mkGlobAt j ((tvs.getD j []).filterMap fun n => match τ.lookup n with
+      | some t => some (n, t.substTvars σ)
+      | none => (σ.lookup n).map fun t => (n, t))
+  | .app g x => .app (atTypes tvs σ g) (atTypes tvs σ x)
+  | .lam t d b => .lam (t.substTvars σ) (atTypes tvs σ d) (atTypes tvs σ b)
+  | .add x y => .add (atTypes tvs σ x) (atTypes tvs σ y)
+  | .sub x y => .sub (atTypes tvs σ x) (atTypes tvs σ y)
+  | .mul x y => .mul (atTypes tvs σ x) (atTypes tvs σ y)
+  | .div x y => .div (atTypes tvs σ x) (atTypes tvs σ y)
+  | .neg x => .neg (atTypes tvs σ x)
+  | .abs x => .abs (atTypes tvs σ x)
+  | .powNat x n => .powNat (atTypes tvs σ x) n
+  | .cases p v r => .cases (atTypes tvs σ p) (atTypes tvs σ v) (atTypes tvs σ r)
+  | .undef t => .undef (t.substTvars σ)
+  | .eq x y => .eq (atTypes tvs σ x) (atTypes tvs σ y)
+  | .lt x y => .lt (atTypes tvs σ x) (atTypes tvs σ y)
+  | .le x y => .le (atTypes tvs σ x) (atTypes tvs σ y)
+  | .not p => .not (atTypes tvs σ p)
+  | .and p q => .and (atTypes tvs σ p) (atTypes tvs σ q)
+  | .or p q => .or (atTypes tvs σ p) (atTypes tvs σ q)
+  | .imp p q => .imp (atTypes tvs σ p) (atTypes tvs σ q)
+  | .iff p q => .iff (atTypes tvs σ p) (atTypes tvs σ q)
+  | .all t b => .all (t.substTvars σ) (atTypes tvs σ b)
+  | .ex t b => .ex (t.substTvars σ) (atTypes tvs σ b)
+  | .guard p e => .guard (atTypes tvs σ p) (atTypes tvs σ e)
+  | .the t b => .the (t.substTvars σ) (atTypes tvs σ b)
+  | .constAt i tys => .constAt i (tys.map (Ty.substTvars σ))
+  | .inst c => .inst (c.substTvars σ)
+  | .numAt n t => .numAt n (t.substTvars σ)
+  | t => t
+
+/-- The definitions of the article that the term takes at other types than their own, each
+with these types. -/
+def globsAt : Tm → List (Nat × List (Nat × Ty))
+  | .globAt i σ => [(i, σ)]
+  | .app g x => globsAt g ++ globsAt x
+  | .lam _ d b => globsAt d ++ globsAt b
+  | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y
+  | .and x y | .or x y | .imp x y | .iff x y | .guard x y => globsAt x ++ globsAt y
+  | .neg x | .abs x | .powNat x _ | .not x => globsAt x
+  | .cases c v r => globsAt c ++ globsAt v ++ globsAt r
+  | .all _ b | .ex _ b | .the _ b => globsAt b
+  | _ => []
 
 /-- Whether each definition is about types of the article: its value is (`Tm.typed`), or a
 definition that it uses. -/

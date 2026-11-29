@@ -131,6 +131,9 @@ reading). -/
 def Tm.eraseAt (t : Tm) : Tm :=
   let rec go : Tm → Tm
     | .constAt i _ => .const i
+    -- (a definition at other types, said of an object: the object shows the type; a notion
+    -- of types keeps its type, `\operatorname{reduced}(R)`)
+    | .app (.globAt i _) x => .app (.glob i) (go x)
     | .app g x => .app (go g) (go x)
     | .lam t d b => .lam t (go d) (go b)
     | .add x y => .add (go x) (go y)
@@ -158,6 +161,7 @@ def Tm.eraseAt (t : Tm) : Tm :=
 
 partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
   | .glob i => gs.getD i s!"g_{i}"
+  | .globAt i σ => gs.getD i s!"g_{i}" ++ "(" ++ ", ".intercalate (σ.map fun e => e.2.tex) ++ ")"
   | .loc i => ls.getD i s!"v_{i}"
   | .prim p => p.tex
   | .const i => cs.getD i s!"c_{i}"

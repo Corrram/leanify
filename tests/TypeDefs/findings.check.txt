@@ -1,0 +1,10 @@
+tests/TypeDefs/findings.tex:29:50: warning: "central" is defined for $G$ with the structure `group`, and $X$ was bound without it: sentence not checked
+tests/TypeDefs/findings.tex:33:39: warning: $c$ is defined for $G$ with the structure `group`, and $M$ was bound without it: sentence not checked
+tests/TypeDefs/findings.tex:37:33: warning: "boolean" is defined for $R$ with the structure `ring`, and $X$ was bound without it: sentence not checked
+tests/TypeDefs/findings.tex:41:1: warning: a word of this noun phrase is a notion that the article defines for a type with the structure `ring`, which this noun phrase does not give $X$: sentence not checked; X is then undefined at line 41
+tests/TypeDefs/findings.tex:45:21: warning: "domain" is a notion that the article defines for a type with the structure `ring`, which $G$ was bound without: sentence not checked
+tests/TypeDefs/findings.tex:49:28: warning: "central" is said of a number here, which is an element of $G$ and of $H$: name the element by a letter ($e\in H$ with $e=1$): sentence not checked
+tests/TypeDefs/findings.tex:53:34: warning: "boolean" is a notion of types that the article defines: it is said of a type that a sentence binds ($R$ is boolean, a boolean ring $R$): sentence not checked
+tests/TypeDefs/findings.tex: 4 definitions, 0 claims
+  results: 13 compiled, 8 failed, 0 prose (of 21)
+  all: 13 compiled, 8 failed, 0 prose (of 21)

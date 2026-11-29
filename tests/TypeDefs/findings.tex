@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% What is not read of the definitions about types, and what the finding says: a definition
+% said of a type without the structures it was made with, and a numeral that would be an
+% element of two types.
+
+\begin{definition}
+Let $G$ be a group. An element $g\in G$ is called \emph{central} if $gh=hg$ for every $h\in G$.
+\end{definition}
+
+\begin{definition}
+Let $G$ be a group. For $g,h\in G$ we define $c(g,h)=ghg^{-1}h^{-1}$.
+\end{definition}
+
+\begin{definition}
+Let $R$ be a ring. We say that $R$ is \emph{boolean} if $x^2=x$ for every $x\in R$.
+\end{definition}
+
+\begin{definition}
+A ring $R$ is called a \emph{domain} if $xy=0$ implies $x=0$ or $y=0$ for all $x,y\in R$.
+\end{definition}
+
+\begin{lemma}\label{no-group}
+Let $X$ be a topological space and let $x\in X$. Then $x$ is central.
+\end{lemma}
+
+\begin{lemma}\label{no-group-function}
+Let $M$ be a monoid and let $x\in M$. Then $c(x,x)=1$.
+\end{lemma}
+
+\begin{lemma}\label{no-ring}
+Let $X$ be a topological space. Then $X$ is boolean.
+\end{lemma}
+
+\begin{lemma}\label{no-ring-phrase}
+Let $X$ be a boolean metric space. Then $X$ is open.
+\end{lemma}
+
+\begin{lemma}\label{no-ring-noun}
+Let $G$ be a group. Then $G$ is a domain.
+\end{lemma}
+
+\begin{lemma}\label{two-groups}
+Let $G$ and $H$ be groups. Then $1$ is central.
+\end{lemma}
+
+\begin{lemma}\label{of-an-element}
+Let $G$ be a group and $g\in G$. Then $g$ is boolean.
+\end{lemma}
+
+\end{document}

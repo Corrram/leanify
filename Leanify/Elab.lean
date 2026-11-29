@@ -503,7 +503,55 @@ def lookupGlob (key : Codes) : M (Option (Nat × Glob)) := lookupGlobAs false ke
 /-- The definition that the symbol `key` names where it carries a subscript: the family. -/
 def lookupFam (key : Codes) : M (Option (Nat × Glob)) := lookupGlobAs true key
 
+/-- A definition without the types among its parameters. A definition made among the
+variables of a result that binds a type (`Let $G$ be a group. For $g,h\in G$ we define
+$[g,h]=ghg^{-1}h^{-1}$.`) is about that type and takes it with its classes where it is
+stated in Lean (`{G : Type} [Group G]`); in the core it is a term about the type, and it is
+used at every type with the same structures (`Tm.globAt`). What the result asks of the type
+beyond the classes it was bound with (`regs`: `finite`, `compact`) is asked of the first
+argument that is left (`pend`): the definition is meaningful where it holds. A notion of
+the type itself (`A finite group $G$ is called … if …`) is a statement about the type, and
+what is asked of the type is part of it. -/
+def stripKinds (regs : Nat → List Ty) : Ty → List (Option Tm) → Tm → Tm → Ty × List (Option Tm) × Tm
+  | .fn (.kind n) b, ds, .lam (.kind _) dom body, pend =>
+    let asked := ((Tm.subst .tt 0 dom).dropUniv 64).conjuncts.filter fun c => match c with
+      | .inst c => !(regs n).contains c
+      | _ => true
+    let ds' := (ds.drop 1).zipIdx.map fun (p, k) => p.map (Tm.subst .tt (k + 1))
+    stripKinds regs b ds' (Tm.subst .tt 0 body) (asked.foldr Tm.mkAnd pend)
+  | .fn a b, ds, .lam t dom body, pend =>
+    let (b', ds', body') := stripKinds regs b (ds.drop 1) body .tt
+    let d0 : List (Option Tm) :=
+      if pend == .tt then ds.take 1 else
+      [some (match ds.head?.join with
+        | some p => Tm.lam a .tt (Tm.mkAnd pend (.app (Tm.shift 1 0 p) (.loc 0)))
+        | none => Tm.lam a .tt pend)]
+    (.fn a b', d0 ++ ds', .lam t (Tm.mkAnd pend dom) body')
+  -- (a statement about the type: what is asked of the type is part of it)
+  | ty, ds, v, pend => (ty, ds, if ty == .prop then Tm.mkAnd pend v else v)
+
+/-- The parameters of a definition without the types among them (`stripKinds`), with their
+domains written where the parameters that are left are bound. -/
+def dropKinds (bs : List BindInfo) : List BindInfo :=
+  bs.zipIdx.filterMap fun (b, j) => match b.ty with
+    | .kind _ => none
+    | _ =>
+      let ks := (bs.take j).zipIdx.filterMap fun (c, i) => match c.ty with
+        | .kind _ => some i
+        | _ => none
+      some { b with pred := ks.foldl (fun p i => p.map (Tm.subst .tt (j - i))) b.pred }
+
 def addGlob (g : Glob) (v : Tm) : M Nat := do
+  -- (a type that the article binds is no parameter of a definition)
+  let rec kindArg : Ty → Bool
+    | .fn (.kind _) _ => true
+    | .fn _ b => kindArg b
+    | _ => false
+  let (g, v) : Glob × Tm ← (do
+    if !kindArg g.ty then return (g, v)
+    let tyVars := (← get).tyVars
+    let (ty, doms, v') := stripKinds (fun n => ((tyVars[n]?).map (·.2)).getD []) g.ty g.doms v .tt
+    pure ({ g with ty, doms }, v'))
   -- A definition is a closed term, and the domain of its `i`-th argument speaks only about
   -- that argument and the `i` arguments before it. A variable from outside would have no
   -- value in the definition (its conditions would then hold for an empty reason), and
@@ -932,10 +980,88 @@ following domain names `a` by `loc (k+1)`. -/
 def domsAfter (a : Tm) (doms : List (Option Tm)) : List (Option Tm) :=
   doms.zipIdx.map fun (p, k) => p.map (Tm.subst a (k + 1))
 
+/-- The types of the article that are bound where the sentence is read: those of the
+variables of the result and of the running text. -/
+def typesInForce : M (List Nat) := do
+  let st ← get
+  pure ((st.envBinders ++ st.fixed.map (·.2)).filterMap fun b => match b.ty with
+    | .kind m => some m
+    | _ => none).eraseDups
+
+/-- Whether the type `m` of the article has the structures that the definitions about the
+type `n` are stated with: the classes that `n` was bound with, each given by those of `m`. -/
+def hasClassesOf (m n : Nat) : M Bool := do
+  let st ← get
+  let cls (k : Nat) : List Ty := ((st.tyVars[k]?).map (·.2)).getD []
+  pure ((cls n).all fun c => st.vocab.givesClass (cls m) (c.substTvars [(n, .tvar m)]))
+
+/-- The name of the definition `i` of the article, for findings: its symbol, or the words of
+the notion. -/
+def globName (i : Nat) : M Codes := do
+  let st ← get
+  let key := ((st.globs[i]?).map (·.key)).getD []
+  if !key.isEmpty then return w!"$" ++ key ++ w!"$"
+  match (st.notions ++ st.preds ++ st.nouns).find? (·.2 == i) with
+  | some (ws, _) => pure ([34] ++ (ws.intersperse [32]).flatten ++ [34])
+  | none => pure w!"this notion of the article"
+
+/-- The definition `i` of the article, whose type is `ty`, at the types `σ` in the places of
+its own, if they have the structures that it is stated with (else a finding): the term, its
+type and the domains of its arguments there. -/
+def globAt (i : Nat) (ty : Ty) (doms : List (Option Tm)) (σ : List (Nat × Ty)) :
+    M (Tm × Ty × List (Option Tm)) := do
+  let σ := σ.filter fun (n, t) => t != .tvar n
+  if σ.isEmpty then return (.glob i, ty, doms)
+  let st ← get
+  for (n, t) in σ do
+    if let .tvar m := t then
+      if !(← hasClassesOf m n) then
+        let cls (k : Nat) : List Ty := ((st.tyVars[k]?).map (·.2)).getD []
+        let missing := (cls n).filter fun c => !st.vocab.givesClass (cls m) (c.substTvars [(n, .tvar m)])
+        let names := missing.filterMap fun c => c.conApp.bind fun (k, _) => (st.vocab.tycons[k]?).map fun tc => w!"`" ++ tc.name ++ w!"`"
+        fail E.finding ((← globName i) ++ w!" is defined for " ++
+          (← tyName (.tvar n)) ++ w!" with the structure " ++ (names.intersperse w!", ").flatten ++ w!", and " ++ (← tyName t) ++
+          w!" was bound without it")
+  pure (Tm.mkGlobAt i σ, ty.substTvars σ, doms.map (·.map (Tm.atTypes (Tm.defTvars st.values) σ)))
+
+/-- The definition `i` of the article as it is said of arguments of the types `tys`: a
+definition about types that the article binds (`central`, of the elements of a group `G`)
+is said of the objects of every type with the same structures, and the types of the
+arguments say which (`h` in a group `H`: the definition at `H`). A numeral names no type:
+it is an element of the one type in force that has the structures (of `H` in a result
+about `H`), or else of the type of the definition; of two such types, it is not read. -/
+def globAtArgs (i : Nat) (ty : Ty) (doms : List (Option Tm)) (tys : List Ty) :
+    M (Tm × Ty × List (Option Tm)) := do
+  if !ty.bound || tys.isEmpty then return (.glob i, ty, doms)
+  let st ← get
+  let ns := (Tm.defTvars st.values).getD i []
+  if ns.isEmpty then return (.glob i, ty, doms)
+  -- the types of the first arguments, and the types that they are here
+  let rec fit : Ty → List Ty → List (Nat × Ty) → Option (List (Nat × Ty))
+    | .fn a b, t :: ts, acc => (Ty.matchTvars ns a t acc).bind (fit b ts)
+    | _, _, acc => some acc
+  let rec doms' : Ty → List Ty → List Ty
+    | .fn a b, _ :: ts => a :: doms' b ts
+    | _, _ => []
+  let some σ := fit ty tys [] | return (.glob i, ty, doms)
+  -- a type of these arguments that no argument names (numerals only)
+  let open_ := ((doms' ty tys).flatMap Ty.tvars).eraseDups.filter fun n => ns.contains n && (σ.lookup n).isNone
+  let mut σ := σ
+  for n in open_ do
+    let cands ← (← typesInForce).filterM fun m => hasClassesOf m n
+    match cands with
+    | [] => pure ()
+    | [m] => σ := σ ++ [(n, .tvar m)]
+    | m :: m' :: _ =>
+      fail E.finding ((← globName i) ++
+        w!" is said of a number here, which is an element of " ++ (← tyName (.tvar m)) ++ w!" and of " ++ (← tyName (.tvar m')) ++
+        w!": name the element by a letter ($e\\in " ++ (((st.tyVars[m']?).map (·.1)).getD w!"H") ++ w!"$ with $e=1$)")
+  globAt i ty doms σ
+
 /-- Apply a head of type `ty` to arguments, inserting coercions, the domain
 guards of the head's definition, and measurability guards for measures; with the
 domains of the arguments that are left. -/
-def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
+def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
     List (Tm × Ty) → M (Tm × Ty × List (Option Tm))
   | [] => pure (head, ty, doms)
   | (a, aty) :: rest =>
@@ -977,7 +1103,7 @@ def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
       let guarded := match measGuard (← get).vocab.intervals ty a' with
         | some g => Tm.guard g guarded
         | none => guarded
-      applyAllD guarded cod (domsAfter a' (doms.drop 1)) rest
+      applyArgs guarded cod (domsAfter a' (doms.drop 1)) rest
     | _ => do
       let hasMul (t : Ty) : M Bool := do
         pure ((← ownTy t) && ((← get).vocab.methods.any fun m => m.ty == t && m.op == .mul))
@@ -1002,6 +1128,16 @@ def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
         let (t, t') ← arith .mul (head, ty) (a, aty)
         pure (t, t', [])
       else fail E.type
+
+/-- Apply a head of type `ty` to arguments (`applyArgs`); a definition of the article about
+types that it binds is taken at the types of its arguments (`globAtArgs`). -/
+def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) (args : List (Tm × Ty)) :
+    M (Tm × Ty × List (Option Tm)) := do
+  match head with
+  | .glob i =>
+    let (h, ty', doms') ← globAtArgs i ty doms (args.map (·.2))
+    applyArgs h ty' doms' args
+  | _ => applyArgs head ty doms args
 
 def applyAll (head : Tm) (ty : Ty) (doms : List (Option Tm)) (args : List (Tm × Ty)) : M (Tm × Ty) := do
   let (t, ty, _) ← applyAllD head ty doms args

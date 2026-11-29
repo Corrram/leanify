@@ -39,6 +39,12 @@ table of classes below says, without Mathlib, which notation a type has.
   `the closure of $A$ in $\tau_1$`. A topology that a noun binds with the type
   (`Let $X$ be a topological space`) has no name, and `$U$ is open` is about it.
 
+An article adds to these entries: a definition of its own about a type that it binds
+(`An element $g\in G$ is called central if …`, `A ring $R$ is called reduced if …`) is read
+at every type with the same structures (`Tm.globAt`, `Compile.addKindNotion`), and an
+adjective of types that is a property (`Hausdorff`, `connected`, `finite`, `complete`) is
+said of a type after `is` too (`Every compact metric space is complete.`).
+
 The Lean meanings are in `Leanify/Library/TypesModel.lean`: Mathlib's own notions, each
 with the classes it needs. -/
 

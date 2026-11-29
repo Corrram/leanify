@@ -194,7 +194,7 @@ partial def readable (R : RCtx) (ls : List Expr) : Tm → TermElabM Expr
     withLocalDeclD `x (← tyExpr R.model t) fun v => do
       let body ← mkLambdaFVars #[v] (← readable R (v :: ls) b)
       mkAppM ``Exists #[body]
-  | .constAt _ _ | .inst _ | .numAt _ _ =>
+  | .constAt _ _ | .inst _ | .numAt _ _ | .globAt _ _ =>
     throwError "a term about a type that the article binds is stated by the translator, not here"
   | .guard _ e => readable R ls e
   | .the t b => do

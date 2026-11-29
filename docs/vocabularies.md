@@ -260,6 +260,12 @@ Prop`); it is read between two types of an article that has a map between them, 
 one of them into a type that the field gives classes of its own (`Vocab.tyClasses`: `ℝ`
 is a field and a metric space, which `tests/ModelsCheck` checks too).
 
+An article adds entries of this kind itself: a definition about a type that it binds (`A
+ring $R$ is called reduced if …`, a notion of two elements of a group) is a word for every
+type with the same structures. Its entry is written with the definition at the parameter
+(`Tm.globAt i [(n, par 0)]`), and the classes that the definition is stated with are in
+`Vocab.globNeeds`, as `Vocab.constNeeds` has those of a constant.
+
 The article's Lean file imports the modules the vocabulary names (`leanify init`
 writes the imports), and the kernel checks that every named declaration has the
 type the vocabulary gives its constant. A meaning that is an `abbrev` is written

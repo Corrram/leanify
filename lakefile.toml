@@ -368,6 +368,14 @@ srcDir = "tests"
 globs = ["TypeMaps.+"]
 
 [[lean_lib]]
+# The field types, continued: definitions of the article about a type that it binds, read at
+# every type with the same structures; notions of a type itself; with their Lean statements
+# compared with the ones written by hand.
+name = "TypeDefs"
+srcDir = "tests"
+globs = ["TypeDefs.+"]
+
+[[lean_lib]]
 # The field metricspaces: metrics on R, induced topologies, Cauchy sequences, contractions.
 name = "MetricSpaces"
 srcDir = "tests"

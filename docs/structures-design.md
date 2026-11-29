@@ -40,9 +40,10 @@ inductive Ty where
   | tcon (c : Nat) | tapp (f a : Ty)   -- a class at a type: `TopologicalSpace X`
 ```
 
-and three constructions of terms: `constAt i tys` (a constant of the vocabulary at
-types: the multiplication of `G`), `inst c` (a structure of the class `c` is there) and
-`numAt n t` (the numeral `n` as an element of `t`).
+and four constructions of terms: `constAt i tys` (a constant of the vocabulary at
+types: the multiplication of `G`), `inst c` (a structure of the class `c` is there),
+`numAt n t` (the numeral `n` as an element of `t`) and `globAt i σ` (a definition of the
+article at other types than its own: `central` of the elements of `G`, at `H`).
 
 * **A binder of a type is a binder.** `Let $G$ be a group` binds a variable `G` of the
   type `kind n`, with the hypothesis `inst (Group G)`, exactly as `Let $x$ be a positive
@@ -120,6 +121,41 @@ map $f$ from $X$ to $Y$`), and what is said of it is Mathlib's notion of functio
   (`St.subjTyPreset`). `Let $f$ be a map.` has neither and is a finding that asks for the
   signature.
 
+### Definitions for every type
+
+`Let $G$ be a group. An element $g\in G$ is called central if …` is a definition about
+the type `G`. In the core it is a term in which the type is free, `fun g : tvar n => ∀ h :
+tvar n, g * h = h * g`: a type that the result binds is **no parameter** of a definition
+(`Elab.stripKinds`), and what the result asks of it beyond its classes (`finite`) becomes
+part of the domain of the first argument, or of the statement where the definition is a
+notion of the type itself. In Lean the definition takes its types and the classes they
+were bound with as its first arguments (`central : {G : Type} → [Group G] → G → Prop`).
+
+A use at the same type is `glob i`, and at another type `globAt i σ`, where `σ` says which
+type stands for each type of the definition. Which type is read from the objects:
+
+* the types of the arguments are matched with those of the definition (`Ty.matchTvars`:
+  `h : H` where the definition has `g : G` gives `G ↦ H`; a map `g : Y → Z` where it has
+  `f : X → Y` gives `X ↦ Y`, `Y ↦ Z`), where the definition is applied (`Elab.applyAllD`),
+  so that every wording that applies a definition has it;
+* the other type has to have the structures of the definition: each class that the type of
+  the definition was bound with is given by a class of the other type (`Group` by
+  `CommGroup`; `Vocab.givesClass`, the table that `tests/ModelsCheck` checks). Otherwise
+  the finding names the definition, the structure and the type;
+* a numeral names no type: it is an element of the one type in force with the structures,
+  and with two such types the sentence is not read.
+
+In Lean, `globAt i σ` is the same definition at the Lean types of `σ`, and Lean finds the
+classes (`@central H _ h`). A **notion of a type** (`A ring $R$ is called reduced if …`)
+is a definition without arguments, a statement in which the type is free; its Lean
+definition takes the type explicitly (`reduced : (R : Type) → [Ring R] → Prop`), since no
+argument names it. It is a statement about the structure that the type was bound with:
+the classes are instance arguments, and never `∃` a structure. The article's words for
+its definitions are entries of its vocabulary written for every type (`Vocab.generic`,
+with `Vocab.globNeeds` for the classes): a notion of a type is an adjective or a noun of
+types (`a reduced ring`, `a domain`), a notion of two objects a noun or a phrase of the
+objects of every type with the structures.
+
 ### Checking while writing stays without Mathlib
 
 `leanify check` decides from the table of classes, by closure, whether a notation is
@@ -177,9 +213,9 @@ takes them for exactly the claims that the compiled document marks
 the audit of what a proof may use.
 
 **What keeps it honest.** It is small (some 300 lines of rules), and
-`tests/Types/Statements.lean` and `tests/TypeMaps/Statements.lean` compare the statement
-of every claim of the two test articles with the statement written by hand in Mathlib's
-words, by `rfl`, and prove a number of them by Mathlib's own lemma (`mul_inv_rev`,
+`tests/Types/Statements.lean`, `tests/TypeMaps/Statements.lean` and
+`tests/TypeDefs/Statements.lean` compare the statement of every claim and definition of
+the test articles with the statement written by hand in Mathlib's words, by `rfl`, and prove a number of them by Mathlib's own lemma (`mul_inv_rev`,
 `IsClosed.isCompact`, `dist_triangle`, `continuous_def`).
 
 A kernel-checked tie for these claims too, by a `denote` that binds types and their
@@ -188,11 +224,12 @@ trust in the translator by a longer proof, and can be built beside it.
 
 ## What the first version does not do
 
-* **Definitions about a bound type** (`An element $g\in G$ is called central if …`) are
-  about that letter with those classes: they take the type as an argument in Lean
-  (`central : {G : Type} → [Group G] → G → Prop`), and are read where the same letter is
-  bound with the same classes. A notion used for another group `H` needs the definition to
-  be generalized over its type.
+* **A definition used without an object that names its type** (a function as a value,
+  `the map $c$`; a constant of the type) is at the type it was defined with.
+* **A definition about a structure that the article names** (`Let $\tau$ be a topology on
+  $X$. A subset is called …`) takes the structure by its letter, as before, and is not
+  read for another one.
+* **`There is a trivial group.`**: a type without a letter is read after `every` only.
 * **Two structures said to be isomorphic** (`$G$ and $H$ are isomorphic`, `$X$ is
   homeomorphic to $Y$`): a statement about the types themselves, which no entry is yet
   written for. `there is an isomorphism $\varphi\colon G\to H$` says it.
@@ -221,8 +258,9 @@ trust in the translator by a longer proof, and can be built beside it.
 2. **Maps between two types.** Done, with `tests/TypeMaps`: entries with two type
    parameters, read for the pairs of types that have a map; maps into `ℝ`; the composition,
    the image and the preimage; homomorphisms of groups, rings and monoids.
-2a. **Definitions for every type**: definitions of the article generalized over their
-   types.
+2a. **Definitions for every type.** Done, with `tests/TypeDefs`: a definition about a
+   type is read at every type with the same structures; notions of a type itself, nouns of
+   types that the article defines, classes of Mathlib as properties of a type.
 3. **The field `structures` on this core**, its test articles unchanged in what they
    read.
 4. **Nouns of the sample**, a line each. Done: normed, Banach, inner product and Hilbert

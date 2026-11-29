@@ -400,7 +400,7 @@ noncomputable def denote (M : Model) (G : List (Val M.base)) : List (Val M.base)
     some ⟨t, @Classical.epsilon (t.denote M.base) ⟨Ty.default M.default t⟩
       (fun x => Val.prop (denote M G (⟨t, x⟩ :: L) body))⟩
   -- (constants, classes and numerals at types that the article binds)
-  | _, .constAt _ _ | _, .inst _ | _, .numAt _ _ => none
+  | _, .constAt _ _ | _, .inst _ | _, .numAt _ _ | _, .globAt _ _ => none
 
 /-- The values of an article's definitions, evaluated in order. Definition `i`
 is `Tm.glob i`; it may refer only to earlier definitions. `typed` says which definitions

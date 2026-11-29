@@ -23,6 +23,9 @@ by one rule for each construction of the core language:
 * a constant of the vocabulary is the Lean declaration that the vocabulary names, at the
   types of the term; the classes in its signature are found by Lean's instance search among
   the instances that the binders of the claim have bound and Mathlib's own;
+* a definition of the article about types (`central`, of the elements of a group) is a Lean
+  definition that takes these types and their classes as its first arguments, and is used
+  at the types of the term in the same way (`central h` for `h` in an abelian group `H`);
 * everything else (connectives, quantifiers, equality, the arithmetic of real numbers) is
   the Lean construction of the same name.
 
@@ -71,6 +74,7 @@ partial def showTm : Tm → String
   | .guard c e => "(" ++ showTm e ++ " where " ++ showTm c ++ ")"
   | .inst c => "[" ++ showTy c ++ "]"
   | .numAt n t => s!"({n} : {showTy t})"
+  | .globAt i σ => s!"def{i}@{σ.map fun (n, t) => s!"T{n}:=" ++ showTy t}"
 
 /-- A Lean name from its text (`Leanify.Types.mul`). -/
 def nameOf (c : Codes) : Name :=
@@ -281,6 +285,13 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     let some (g, ns) := C.globs[i]? | throwError "the article has no definition number {i}"
     let tys ← ns.mapM fun n => tyExpr C (.tvar n)
     atTypes m!"the definition {g}" g tys
+  -- (a definition about types of the article at other types: the same Lean definition, which
+  -- takes its types as its first arguments; the classes it was stated with are found by
+  -- Lean on the types it is given)
+  | .globAt i σ => do
+    let some (g, ns) := C.globs[i]? | throwError "the article has no definition number {i}"
+    let tys ← ns.mapM fun n => tyExpr C ((σ.lookup n).getD (.tvar n))
+    atTypes m!"the definition {g}" g tys
   | .loc i =>
     match ls[i]? with
     | some v => pure v
@@ -455,7 +466,9 @@ def registered (C : Ctx) (n : Nat) : List Ty := ((C.tyVars[n]?).map (·.2)).getD
 
 /-- The Lean value and type of an article's definition. A definition about types of the
 article takes them, and the classes they were bound with, as its first arguments:
-`fun {G : Type} [Group G] (g : G) => ∀ h, g * h = h * g`. -/
+`fun {G : Type} [Group G] (g : G) => ∀ h, g * h = h * g`. A type that no argument of the
+definition names is written out where the definition is used (a notion of the type itself,
+`fun (R : Type) [Ring R] => ∀ x : R, x ^ 2 = x`: `boolean R`). -/
 partial def definition (C : Ctx) (v : Tm) : TermElabM (Expr × Expr × List Nat) := do
   let ns := v.freeTvarsVia (C.globs.toList.map (·.2))
   let e ← types C ns
@@ -463,10 +476,15 @@ partial def definition (C : Ctx) (v : Tm) : TermElabM (Expr × Expr × List Nat)
   Meta.check e
   pure (e, ← instantiateMVars (← inferType e), ns)
 where
+  /-- The types of the arguments of the definition. -/
+  argTys : Tm → List Ty
+    | .lam ty _ b => ty :: argTys b
+    | _ => []
   types (C : Ctx) : List Nat → TermElabM Expr
     | [] => do instantiateMVars (← fn C [] (betaNorm v))
     | n :: more =>
-      withLocalDecl (typeName C n) .implicit (mkSort (Level.succ Level.zero)) fun α => do
+      let named := (argTys (betaNorm v)).any fun t => t.tvars.contains n
+      withLocalDecl (typeName C n) (if named then .implicit else .default) (mkSort (Level.succ Level.zero)) fun α => do
         let C := { C with bound := (n, α) :: C.bound }
         mkLambdaFVars #[α] (← classes C more (registered C n))
   /-- The value as a function of its arguments (a notion is a predicate `G → Prop`, not the

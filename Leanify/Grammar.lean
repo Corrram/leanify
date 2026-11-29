@@ -3623,6 +3623,15 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
     -- $φ$ [for every $x\in A$] [, with equality only at $x=a$]
     match s with
     | .math f =>
+      -- `$φ$ implies [that] $ψ$`: the statement `φ ⇒ ψ`, with the statements that `and` or `or`
+      -- join to `ψ` without a comma (a clause in words after them is not read)
+      let (f, r) : MT × List Chunk := match (do
+          let r1 ← kw [w!"implies", w!"that"] r <|> kw [w!"implies"] r
+          let (q, r2) ← formulaJoin r1
+          if (kw [w!"and"] r2).isSome || (kw [w!"or"] r2).isSome then none
+          some (MT.limp f q, r2)) with
+        | some res => res
+        | none => (f, r)
       -- `$φ$ for $ψ$`, with a relation `ψ` that is no membership (`for $v\ge\frac12$`)
       match (do
           let r1 ← kw [w!"for"] r
@@ -3671,6 +3680,10 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         some (vs, d, r3)
       let (f, r1) := match second with
         | some (vs, d, r3) => (MT.quant true vs d f, r3)
+        | none => (f, r1)
+      -- (`for every $x\in A$ with $ψ$`, `… such that $ψ$`: of those with `ψ`)
+      let (f, r1) := if vars.isEmpty then (f, r1) else match withConds r1 with
+        | some (ψ, r2) => (MT.limp ψ f, r2)
         | none => (f, r1)
       match punct 44 r1 >>= kw [w!"with", w!"equality", w!"only", w!"at"] with
       | some r2 => do
@@ -5017,11 +5030,45 @@ def nounVar (cs : List Chunk) : Option (List Chunk × List Chunk) :=
     | .p 45 => true
     | _ => false)
   match cs.drop ws.length with
-  | .m [.id v] :: r => some (ws ++ [.m [.id v]], r)
+  | .m [.id v] :: r =>
+    -- (`a subset $A$ of $X$`, `a point $x$ in $X$`: the complement of the noun, after its
+    -- variable)
+    match r with
+    | .w p :: .m ts :: r' =>
+      if !ws.isEmpty && (p == w!"of" || p == w!"in") && (match ts with | [.id _] => true | _ => false) then
+        some (ws ++ [.m [.id v], .w p, .m ts], r')
+      else some (ws ++ [.m [.id v]], r)
+    | _ => some (ws ++ [.m [.id v]], r)
   -- (`an element $g\in G$`: the variable with its domain)
   | .m ts :: r => match binderMath ts with
     | some ([_], _) => if ws.isEmpty then none else some (ws ++ [.m ts], r)
-    | _ => none
+    -- (`a map $f\colon X\to Y$`: the variable with its signature)
+    | _ => match Math.parseSig ts with
+      | some (.sig (.id _) _ _) => if ws.isEmpty then none else some (ws ++ [.m ts], r)
+      | _ => none
+  | _ => none
+
+/-- `nounVar` before a verb, with the complement of the noun after its variable (`a set $S$
+of real numbers is …`, `a function $f$ on $[0,1]$ is …`): the words and formulas from a
+preposition to `is`. -/
+def nounVarIs (cs : List Chunk) : Option (List Chunk × List Chunk) := do
+  let (np, r) ← nounVar cs
+  if (kw [w!"is"] r).isSome then return (np, r)
+  match r with
+  | .w p :: _ =>
+    if ![w!"of", w!"in", w!"on", w!"over", w!"from", w!"with"].contains p then none
+    let comp := r.takeWhile fun c => match c with
+      | .w w => ![w!"is", w!"are", w!"if", w!"and", w!"or", w!"then", w!"called", w!"that", w!"which", w!"such"].contains w
+      | .m _ | .p 45 => true
+      | _ => false
+    let r' := r.drop comp.length
+    if !(comp.length ≤ 6 && (kw [w!"is"] r').isSome) then none
+    -- (a complement in words belongs to the noun, and the variable follows it: `set of real
+    -- numbers $S$`, as a binder has it; a complement that names another object with a noun
+    -- phrase of its own, `of a group $G$`, is not read here)
+    if comp.all (fun c => match c with | .w w => w != w!"a" && w != w!"an" && w != w!"the" | .p 45 => true | _ => false) then
+      some (np.dropLast ++ comp ++ np.drop (np.length - 1), r')
+    else none
   | _ => none
 
 /-- `NAME [(ABBR)]`. -/
@@ -5086,7 +5133,7 @@ def notionDefWith (notionCond : List Chunk → Option NotionCond) (cs : List Chu
   (do
     -- (`We say that a NOUN $x$ is NAME if …`)
     let cs := (kw [w!"we", w!"say", w!"that"] cs).getD cs
-    let (np, r1) ← nounVar (article cs)
+    let (np, r1) ← nounVarIs (article cs)
     let (named, r2) ← ((kw [w!"is", w!"called"] r1 <|> kw [w!"is", w!"said", w!"to", w!"be"] r1).map (true, ·)) <|>
       ((kw [w!"is"] r1).map (false, ·))
     -- (`is called an involution`: the name of a kind of object)

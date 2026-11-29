@@ -146,8 +146,12 @@ the authors' own articles need it.
 | 3.11 | **Set systems and matroids**: families of subsets of a ground set, Hall's theorem, matroids | `SetFamily`, `Hall`, `Matroid` | graphs with their vertices and edges | after 2.1 |
 
 Not on the list: category theory, algebraic geometry, representation theory. Their objects
-are types and structures on types, which the core language (`Ty`: numbers, propositions,
-functions, base types) does not have; they need a decision about the core first.
+are types and structures on types. The core language has these since November 2026
+([Types with structure in the core](structures-design.md)): types that a sentence binds
+with the classes of Mathlib, maps between them, and definitions of the article that hold
+for every such type (`A ring $R$ is called reduced if …`, `Every boolean ring is
+reduced.`). What these fields need beyond that are types built from types (`Subgroup G`,
+`G →* H`, quotients) and types that depend on numbers.
 
 ## Part 4: wordings met more than once
 
@@ -168,6 +172,16 @@ only reason some statement was not read.
 - a noun phrase after `eigenvalues of $K$`, `orthogonal projection onto $E_j$`,
   `block-radius vector`;
 - pronouns for the objects of the sentence before (`their sum`, `its inverse`).
+
+Done (29 November 2026), each for every vocabulary: `$φ$ implies [that] $ψ$` as a claim and
+as the condition of a notion; a condition after the object of a phrase that follows the
+formula (`$φ$ for every $x\in A$ with $ψ$`); the negation of a notion that the article
+defines (`$x$ is not NAME`, `nonNAME`); the subject of a notion with the complement of its
+noun or a signature (`A subset $A$ of $X$ is called …`, `A map $f\colon X\to Y$ is called
+…`, `A set $S$ of real numbers is called …`). And one wrong reading was corrected: a word
+that the article defines and that the core has as an adjective too (`A real number $x$ is
+called positive if $x>5$`) was the core's adjective after `is` (`$3$ is positive` read
+`0<3`); it is the article's notion wherever it is said of an object of that kind.
 
 ## Order of work
 

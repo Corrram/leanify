@@ -2054,15 +2054,29 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
               fail E.finding (quoted ws ++ w!" needs the structure `" ++ cname ++ w!"` on " ++ tname ++ w!", and " ++ tname ++
                 w!" was bound without it: bind it with that structure, or say in which structure that the article names it is meant")
 
-/-- The classes that a predicate of a type asks of it (`fun G : kind 0 => inst (Group (par 0))`),
-or `none` if it says anything else. -/
-def kindClasses (p : Tm) : Option (List Ty) :=
+/-- What a predicate of a type says of it: the classes that it asks (`fun G : kind 0 => inst
+(Group (par 0))`), and what else it says (a notion of types that the article defines, at the
+type); `none` if it is no such predicate. -/
+def kindParts (p : Tm) : Option (List Ty × List Tm) :=
   match p with
   | .lam (.kind _) .tt body =>
-    body.conjuncts.mapM fun c => match c with
-      | .inst t => some t
-      | _ => none
+    some (body.conjuncts.filterMap (fun c => match c with | .inst t => some t | _ => none),
+      body.conjuncts.filter fun c => match c with | .inst _ | .tt => false | _ => true)
   | _ => none
+
+/-- What the binder of a type asks of it beyond the classes that the type was bound with
+(`a finite group $G$`: that `G` is finite). The classes are those of every statement about
+the type; this is a hypothesis of the sentence. -/
+def kindExtra (b : BindInfo) : M Tm := do
+  let .kind n := b.ty | pure .tt
+  let regs ← Elab.classesOf n
+  let asked : List Tm := match b.pred with
+    | some (.lam (.kind _) .tt body) => body.conjuncts
+    | _ => []
+  pure (Elab.conjAll (asked.filter fun c => match c with
+    | .inst c => !regs.contains c
+    | .tt => false
+    | _ => true))
 
 /-- A noun phrase whose noun is a noun of types (`a group $G$`, `compact Hausdorff space
 $X$`): the variable is a type that the article binds, with the classes of the noun and its
@@ -2070,10 +2084,17 @@ modifiers. Of two classes of which one gives the other, the one that gives it is
 abelian group has one multiplication, that of `CommGroup`); two classes that give the same
 class and are not such a pair would be two structures of that class on the type, and are
 refused. `none`: not such a phrase. -/
-def kindPhrase? (np : List Chunk) : M (Option BindInfo) := do
+def kindPhrase? (np : List Chunk) (anon : Bool := false) : M (Option BindInfo) := do
   let V := (← get).vocab
   let G := V.generic
   if G.kinds.isEmpty then return none
+  -- (`every boolean ring`, with `anon`: a type without a letter)
+  let np := if anon && !(np.any fun c => match c with | .m _ | .d _ _ => true | _ => false) then
+    np ++ [.m [.id w!"\\everytype"]] else np
+  -- (a word that the article defines is the article's, before one of the vocabulary)
+  let own {α : Type} (field : α → Codes) (xs : List α) : List α :=
+    xs.filter (field · == w!"this article") ++ xs.filter (field · != w!"this article")
+  let G : Generic := { G with kinds := own (·.field) G.kinds, kindMods := own (·.field) G.kindMods }
   let noSlot (ph : Phrase) : Bool := ph.all fun i => match i with | .w _ => true | _ => false
   -- the modifiers after the noun, to the end of the phrase (or to its variable)
   let rec post : Nat → List Chunk → List Modifier → Option (List Modifier × List Chunk)
@@ -2116,8 +2137,10 @@ def kindPhrase? (np : List Chunk) : M (Option BindInfo) := do
         | none => none
   let some (pres, n, vts, posts) := pre 8 np [] | return none
   let some v := varName vts | return none
-  let some cls := ([n.pred] ++ (pres ++ posts).map (·.pred)).mapM kindClasses | fail E.unsupported
-  let cls := cls.flatten.eraseDups
+  let some said := ([n.pred] ++ (pres ++ posts).map (·.pred)).mapM kindParts | fail E.unsupported
+  let cls := (said.flatMap (·.1)).eraseDups
+  -- (what a word that the article defines says of the type: `a reduced ring $R$`)
+  let others := said.flatMap (·.2)
   let conOf (t : Ty) : Option Nat := t.conApp.map (·.1)
   let gives (a b : Ty) : Bool := a != b && V.givesClass [a] b
   -- (a class that another of the phrase gives is said by it)
@@ -2142,8 +2165,16 @@ def kindPhrase? (np : List Chunk) : M (Option BindInfo) := do
             (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")
   let k ← Elab.bindType v (kept.filter (!isProp ·))
   let at_ : List Ty := kept.map (Ty.instPars [.tvar k])
+  -- a notion of the article is said of a type with the structures that it was defined with
+  let others := others.map (Tm.instPars [.tvar k])
+  for o in others do
+    if let some c := ((V.needsOf o).filter fun c => !V.givesClass at_ c).head? then
+      let cname := ((conOf c).bind fun c => (V.tycons[c]?).map (·.name)).getD w!"structure"
+      fail E.finding (w!"a word of this noun phrase is a notion that the article defines for a type with the structure `" ++
+        cname ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")
   -- (a set has no class: nothing is asked of the type)
-  pure (some ⟨v, .kind k, if at_.isEmpty then none else some (.lam (.kind k) .tt (Elab.conjAll (at_.map Tm.inst)))⟩)
+  pure (some ⟨v, .kind k, if at_.isEmpty && others.isEmpty then none else
+    some (.lam (.kind k) .tt (Elab.conjAll (at_.map Tm.inst ++ others)))⟩)
 
 /-- Read a noun phrase (without its determiner). -/
 def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
@@ -2779,12 +2810,15 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     | none => fail E.type
   let notionPreds ← nms.mapM fun i => do
     let some g := st.globs[i]? | fail E.type
-    match g.ty with
+    -- (a notion about a type that the article binds, of the objects of another type with the
+    -- same structures: `a central element $h$ of $H$`)
+    let (t, gty, _) ← Elab.globAtArgs i g.ty g.doms [ty]
+    match gty with
     | .fn a .prop =>
       if a != ty then fail E.type
       -- the notion is a predicate on its domain (copulas), which the noun phrase
       -- states first
-      else pure (Tm.glob i)
+      else pure t
     | _ => fail E.type
   -- (`a set of real numbers that is bounded above [and closed]`: the adjectives after
   -- `that is`, as modifiers after the noun)
@@ -4252,6 +4286,7 @@ def dropShadowed (env : List BindInfo) (names : List Codes) : List BindInfo := I
 def tvarsIn (t : Tm) : List Nat :=
   let rec go : Tm → List Nat
     | .constAt _ tys => tys.flatMap Ty.tvars
+    | .globAt _ σ => σ.flatMap fun e => e.2.tvars
     | .inst c | .numAt _ c => c.tvars
     | .app g x => go g ++ go x
     | .lam t d b => t.tvars ++ go d ++ go b
@@ -5327,6 +5362,9 @@ def inlineDef (c : SentCtx) (bs : List BindInfo) (m : MT) : M Nat := do
     let value := all.foldr (fun b acc => Tm.lam b.ty (holdsAt b.pred (.loc 0)) acc) v
     let ty := all.foldr (fun b acc => Ty.fn b.ty acc) vty
     let i ← addGlob ⟨key, ty, all.map (·.pred), false, 1⟩ value
+    -- (a type that the result binds is no parameter: the definition is about it, `Elab.stripKinds`)
+    let imp := Elab.dropKinds imp
+    let all := Elab.dropKinds all
     if !imp.isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, imp.map (·.name))] }
     if !all.isEmpty then modify fun st => { st with telescopes := st.telescopes ++ [(i, all)] }
     if localDef c then modify fun st => { st with locals := st.locals ++ [(i, c.ctx.env)] }
@@ -5422,7 +5460,7 @@ def multiDefs (bs0 : List BindInfo) (defs : List MT) (labels : List Codes) (imp 
         fail E.finding (w!"the subscripts of the family " ++ k ++ w!" are the variables of the binder before it, all of them and in its order (For $r\\in[0,1]$ and $g\\in[-r,r]$, set $C_{r,g}\\coloneqq …$)")
       let all := imp ++ bs
       let (i, _) ← recDef { key := k, ty := .real, doms := [], family := true, indices := names.length } all rhs
-      if !imp.isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, imp.map (·.name))] }
+      if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
       ds := ds ++ [i]
     -- `For $s\in[0,1]$ and $u,v\in[0,1]$, set $S_s(u,v)\coloneqq e$`: a family, indexed by
     -- the first variable, of functions of the others. Inside a result or a proof, the
@@ -5434,7 +5472,7 @@ def multiDefs (bs0 : List BindInfo) (defs : List MT) (labels : List Codes) (imp 
           if names != (bs.drop 1).map (·.name) then fail E.unsupported
           let all := imp ++ bs
           let (i, _) ← recDef ⟨k, .real, [], true, 1⟩ all rhs
-          if !imp.isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, imp.map (·.name))] }
+          if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
           ds := ds ++ [i]
           continue
       let names ← args.mapM fun a => match a with | .id n => pure n | _ => fail E.unsupported
@@ -5442,7 +5480,7 @@ def multiDefs (bs0 : List BindInfo) (defs : List MT) (labels : List Codes) (imp 
       let some key := Elab.symKey h | fail E.unsupported
       let all := imp ++ bs
       let (i, _) ← recDef ⟨key, .real, [], false, 1⟩ all rhs
-      if !imp.isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, imp.map (·.name))] }
+      if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
       modify fun st => { st with params := st.params ++ [(i, names)] }
       ds := ds ++ [i]
     | _ => fail E.unsupported
@@ -5795,6 +5833,43 @@ def notionBody (sc : Scope) (cond : NotionCond) : M Tm := do
     pure (wrap bs (← monoTm (scopeOf bs ++ sc) m mono))
   | .clause _ => fail E.unsupported
 
+/-- A notion of types that the article defines (`A ring $R$ is called reduced if …`, `Let
+$R$ be a ring. We say that $R$ is reduced if …`): the definition `i` is a statement about
+the type of its subject `s`, with the classes that the type was bound with, and from here
+on a word of this article for every type with these structures: `a reduced ring $S$`, `$K$
+is reduced` for a field `K`. After `is called a`, it is a noun of types that has the
+classes of the subject's noun (`A ring $R$ is called a domain if …`: `Let $D$ be a
+domain`). -/
+def addKindNotion (i : Nat) (s : BindInfo) (names : List (List Codes)) (noun : Bool) : M Unit := do
+  let .kind n := s.ty | pure ()
+  let st ← get
+  -- (a statement about this type alone)
+  if !(((Tm.defTvars st.values).getD i []).all (· == n)) then return
+  let regs ← Elab.classesOf n
+  let at_ : Tm := .globAt i [(n, .par 0)]
+  let asked : List Tm := match s.pred with
+    | some (.lam (.kind _) .tt body) => body.conjuncts.filterMap fun c => match c with
+      | .inst c => some (Tm.inst (c.substTvars [(n, .par 0)]))
+      | _ => none
+    | _ => []
+  let G : Generic := names.foldl (fun (G : Generic) name =>
+    let words : Phrase := name.map PItem.w
+    let plural : Phrase := (name.dropLast ++ (name.getLast?.map (· ++ [115])).toList).map PItem.w
+    let kindNoun : Noun :=
+      { sing := words, plural := plural, ty := .kind 0, pred := .lam (.kind 0) .tt (Elab.conjAll (asked ++ [at_])),
+        field := w!"this article", doc := "a notion of types that the article defines" }
+    let kindMod : Modifier :=
+      { phrase := words, prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt at_,
+        field := w!"this article", doc := "a notion of types that the article defines" }
+    -- (`a nontrivial group`: not `trivial`)
+    let nonMod : List Modifier := match name with
+      | [w] => [{ kindMod with phrase := [PItem.w (w!"non" ++ w)], pred := .lam (.kind 0) .tt (.not at_) }]
+      | _ => []
+    if noun && !name.contains w!"-" then { G with kinds := G.kinds ++ [kindNoun] }
+    else { G with kindMods := G.kindMods ++ [kindMod] ++ nonMod }) {}
+  modify fun st => { st with vocab := { st.vocab with
+    generic := st.vocab.generic.append G, globNeeds := st.vocab.globNeeds ++ [(i, regs)] } }
+
 /-- `We call a copula $C$ NAME (ABBR) if COND.`: the notion `λ C, COND`, named by
 `NAME` and `ABBR`. -/
 def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
@@ -5826,9 +5901,11 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
         let n := env.length
         let t' := Tm.subst (.loc n) 0 t
         -- (a type that the result binds is not hidden so: the object is an element of it,
-        -- and the notion is one of that type)
-        let ex := env.foldr (fun b acc => match b.ty with
-          | .kind _ => Tm.subst .tt 0 acc
+        -- and the notion is one of that type, with what the result asks of the type beyond
+        -- its classes, `a finite group $G$`)
+        let extras ← env.mapM kindExtra
+        let ex := (env.zip extras).foldr (fun (b, x) acc => match b.ty with
+          | .kind _ => Tm.subst .tt 0 (Tm.mkAnd x acc)
           | _ => Tm.ex b.ty (match b.pred with
             | some q => .and (.app q (.loc 0)) acc
             | none => acc)) t'
@@ -5841,24 +5918,30 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
   -- `Let $G$ be a group. We say that $G$ is NAME if …`: a notion of the objects of that
   -- variable of the result: an object is NAME if it is, for some values of the others
   let envSubj : Option Nat := match subj with
-    | [.m [.id v]] => if st0.notionSubject.any (·.name == v) then none else env.findIdx? (·.name == v)
+    -- (a letter that this result binds is that variable, also where an earlier definition
+    -- had a subject of the same name)
+    | [.m [.id v]] => env.findIdx? (·.name == v)
     | _ => none
   if let some k := envSubj then
     let some b := env[k]? | fail E.unsupported
     let body ← match cond, clauseBody with
       | .clause _, some cb => cb (scopeOf env)
       | _, _ => notionBody (scopeOf env) cond
+    -- (a type as the subject: the notion is a statement about the type, with the classes it
+    -- was bound with; what the result asks beyond them is part of the notion, `addGlob`)
+    let ofType : Bool := match b.ty with | .kind _ => true | _ => false
     let chain := ((List.range env.length).zip env).foldr (fun (jb : Nat × BindInfo) acc =>
         let inner := match jb.2.pred with
           | some q => Tm.and (.app q (.loc 0)) acc
           | none => acc
-        if jb.1 == k then Tm.app (.lam jb.2.ty .tt inner) (.loc k)
+        if jb.1 == k then Tm.app (.lam jb.2.ty .tt (if ofType then acc else inner)) (.loc k)
         else match jb.2.ty with
           | .kind _ => Tm.subst .tt 0 acc
           | _ => Tm.ex jb.2.ty inner) body
-    let i ← addGlob ⟨[], .fn b.ty .prop, [none], false, 1⟩ (.lam b.ty .tt chain)
+    let i ← addGlob ⟨[], .fn b.ty .prop, [none], false, 1⟩ (.lam b.ty (if ofType then holdsAt b.pred (.loc 0) else .tt) chain)
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
     modify fun st => { st with notions := st.notions ++ names.map (·, i) }
+    if ofType then addKindNotion i b names noun
     return ([i], [])
   let s ← match subj with
     | [.m [.id v]] => match (← get).notionSubject with
@@ -5871,6 +5954,11 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
     | _, _ => notionBody (scopeOf [s]) cond
   let i ← addGlob ⟨[], .fn s.ty .prop, [s.pred], false, 1⟩ (.lam s.ty (holdsAt s.pred (.loc 0)) body)
   let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
+  -- (a notion of types, `A ring $R$ is called reduced if …`: a word for types from here on)
+  if let .kind _ := s.ty then
+    modify fun st => { st with notions := st.notions ++ names.map (·, i), notionSubject := some s }
+    addKindNotion i s names noun
+    return ([i], [])
   modify fun st => { st with notions := st.notions ++ names.map (·, i), nouns := st.nouns ++ asNoun i, notionSubject := some s }
   pure ([i], [])
 
@@ -5945,6 +6033,23 @@ def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : L
     let V := st.vocab
     let V : Vocab := if noun then { V with nouns := V.nouns ++ [nounEntry] } else { V with mods := V.mods ++ [modEntry] }
     { st with vocab := V, preds := st.preds ++ [(name, i)] }
+  -- a notion about one type that the article binds (`conjugate`, of the elements of a group
+  -- `G`) is a word for the objects of every type with the same structures: an entry written
+  -- for every type, read at the types bound so far and at those bound from here on
+  let st ← get
+  if let [n] := (Tm.defTvars st.values).getD i [] then
+    let σ : List (Nat × Ty) := [(n, .par 0)]
+    let sP := sTy.substTvars σ
+    let tP := tTy.substTvars σ
+    if sP.hasPar || tP.hasPar then
+      let relP : Tm := .lam tP .tt (.lam sP .tt (.app (.app (.globAt i σ) (.loc 0)) (.loc 1)))
+      let G : Generic := if noun then
+          { nouns := [{ nounEntry with ty := sP, pred := Tm.lam sP .tt .tt, arg := some ([prep], tP, relP) }] }
+        else { mods := [{ modEntry with ty := sP, pred := relP }] }
+      let regs ← Elab.classesOf n
+      let others : List (Ty × List Ty) := (st.tyVars.zipIdx.filter fun (_, m) => m != n).map fun (e, m) => (Ty.tvar m, e.2)
+      modify fun st => { st with vocab :=
+        ({ st.vocab with globNeeds := st.vocab.globNeeds ++ [(i, regs)] }).withGeneric G others }
   pure ([i], [])
 
 /-- `A NP $f$ belongs to $\mathcal M_\alpha$ if $φ$ for every B`: the class `\mathcal M_\alpha`
@@ -6031,13 +6136,77 @@ def defMember (subj : List Chunk) (cls : MT) (cond : MT) (binds : List Grammar.B
   let i ← addGlob ⟨key, ty, (if param.isSome then [none, none] else [none]), param.isSome, 1⟩ value
   pure ([i], [])
 
+/-- The notion of the article that the words name, and whether they negate it: its name, or
+`nonNAME` (also written `non-NAME`) where the article defines `NAME` and no notion of that
+name (`nontrivial`: not `trivial`). -/
+def notionOf (st : St) (name : List Codes) : Option (List Codes × Bool) :=
+  if (st.notions.lookup name).isSome then some (name, false) else
+  match name with
+  | [w] =>
+    if w.take 3 == w!"non" && w.length > 5 && (st.notions.lookup [w.drop 3]).isSome then some ([w.drop 3], true) else none
+  | _ => none
+
 /-- A notion of the article applied to a term. -/
 def notionApp (x : Tm × Ty) (name : List Codes) : M Tm := do
   let st ← get
+  let some (name, neg) := notionOf st name | fail E.prose name.flatten
+  let wrap (p : Tm) : Tm := if neg then .not p else p
   let some i := st.notions.lookup name | fail E.prose name.flatten
   let some g := st.globs[i]? | fail E.noun ((name.intersperse [32]).flatten)
+  -- a notion of types (`A ring $R$ is called reduced if …`), said of a type that the article
+  -- binds (`$K$ is reduced`): the statement about that type, which has the structures that
+  -- the notion was defined with
+  if g.ty == .prop then
+    match x with
+    | (.lam (.tvar k) .tt .tt, .fn (.tvar _) .prop) =>
+      let σ := ((Tm.defTvars st.values).getD i []).map fun n => (n, Ty.tvar k)
+      -- (the type has the structures of the notion, or a finding)
+      let _ ← Elab.globAt i .prop [] σ
+      return wrap (.globAt i σ)
+    | _ => fail E.finding (quoted name ++ w!" is a notion of types that the article defines: it is said of a type that a sentence binds ($R$ is " ++
+        (name.intersperse [32]).flatten ++ w!", a " ++ (name.intersperse [32]).flatten ++ w!" ring $R$)")
   let (t, _) ← applyAll (.glob i) g.ty g.doms [x]
-  pure t
+  pure (wrap t)
+
+/-- A property of types that is a class of the vocabulary (`Hausdorff`, `connected`,
+`finite`), said of a type that the article binds, where the vocabulary has no adjective of
+sets for the word: the type has the class (`T2Space X`). `none`: the words are no such
+property, or the subject is no type. A class that is a structure (`abelian`: another
+multiplication) is not said so. -/
+def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
+  let (.lam (.tvar k) .tt .tt, .fn (.tvar _) .prop) := x | return none
+  let V := (← get).vocab
+  -- a noun of types that the article defines (`A ring $R$ is called a domain if …`), said of
+  -- a type (`$K$ is a domain`): the type has the structures of the noun, and the notion holds
+  -- of it. A noun of the vocabulary names structures, and is not said so.
+  let nounWords : List Codes := match name with
+    | w :: rest => if (w == w!"a" || w == w!"an") && !rest.isEmpty then rest else []
+    | [] => []
+  if let some n := V.generic.kinds.find? (fun n => !nounWords.isEmpty && n.sing == nounWords.map PItem.w) then
+    let some (cls, others) := kindParts n.pred | return none
+    if others.isEmpty then return none
+    let have_ ← Elab.classesOf k
+    if let some c := ((cls.map (Ty.instPars [.tvar k])).filter fun c => !V.givesClass have_ c).head? then
+      let cname := ((c.conApp.map (·.1)).bind fun c => (V.tycons[c]?).map (·.name)).getD w!"structure"
+      fail E.finding (quoted nounWords ++ w!" is a notion that the article defines for a type with the structure `" ++ cname ++
+        w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
+    return some (Elab.conjAll (others.map (Tm.instPars [.tvar k])))
+  let words : Phrase := name.map PItem.w
+  let some m := V.generic.kindMods.find? (fun m => m.phrase == words) | return none
+  let some (cls, others) := kindParts m.pred | return none
+  if !others.isEmpty || cls.isEmpty then return none
+  let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycons[c]?).map (·.prop)).getD false
+  if !cls.all isProp then return none
+  let at_ := cls.map (Ty.instPars [.tvar k])
+  -- (a property of a structure that is there)
+  let have_ ← Elab.classesOf k
+  for a in at_ do
+    if let some (c, args) := a.conApp then
+      for need in ((V.tycons[c]?).map (·.needs)).getD [] do
+        if !V.givesClass have_ (V.classAt need (args.getLast?.getD (.tvar k))) then
+          fail E.finding (quoted name ++ w!" is said of a type with the structure `" ++
+            (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
+  pure (some (Elab.conjAll (at_.map Tm.inst)))
 
 /-- Does a phrase of the vocabulary, or a noun of the article, start with the first
 word of `np` (after `a`, `an`, `the`)? Otherwise the words are prose. -/
@@ -6050,7 +6219,9 @@ def knownStart (st : St) (np : List Chunk) : Bool :=
   | .w w :: _ =>
     let starts (p : Phrase) : Bool := p.head? == some (.w w)
     V.nouns.any (fun n => starts n.sing || starts n.plural) || V.mods.any (fun m => starts m.phrase) ||
-      V.notions.any (fun n => starts n.name) || st.nouns.any (fun (ws, _) => ws.head? == some w)
+      V.notions.any (fun n => starts n.name) || st.nouns.any (fun (ws, _) => ws.head? == some w) ||
+      -- (the nouns and adjectives of types: `$K$ is a domain`, `$X$ is Hausdorff`)
+      V.generic.kinds.any (fun n => starts n.sing) || V.generic.kindMods.any (fun m => starts m.phrase)
   -- (`$1$-Lipschitz`, `$2$-regular`: a modifier that starts with its variable)
   | .m _ :: _ => V.mods.any fun m => match m.phrase.head? with | some .v | some (.f _) => true | _ => false
   | _ => false
@@ -6874,16 +7045,20 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       if let .bigop true v lo hi body := s then
         if let (.guard (.and _ conv) _, _) ← subjTerm sc (.bigop true v lo hi (.abs body)) then
           return conv
-    unless names.all (fun n => (st.notions.lookup n).isSome || knownStart st (nameChunks n)) do fail E.prose
+    unless names.all (fun n => (notionOf st n).isSome || knownStart st (nameChunks n)) do fail E.prose
     let x ← subjTerm sc s
     for n in names do
-      if (st.notions.lookup n).isNone then realOfReal x.2 n
+      if (notionOf st n).isNone then realOfReal x.2 n
     -- a name the article does not define is an adjective of the vocabulary
-    let notions := (← get).notions
+    let stNow ← get
     let ps ← names.mapM fun n =>
-      if (notions.lookup n).isSome then notionApp x n else
-      tryCatch (vocabPredicate sc x (nameChunks n)) fun e =>
-        if e.code == E.ambiguous then throw e else fail E.prose n.flatten
+      if (notionOf stNow n).isSome then notionApp x n else
+      tryCatch (vocabPredicate sc x (nameChunks n)) fun e => do
+        if e.code == E.ambiguous then throw e
+        -- (`$X$ is Hausdorff`: a class of types, where no adjective of sets has the word)
+        match ← kindProperty x n with
+        | some p => pure p
+        | none => fail E.prose n.flatten
     pure (if disj then disjAll ps else conjAll ps)
   | .thereIs b cl => do
     -- (the domains may use the variables bound outside: `there are
@@ -7152,6 +7327,15 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let p ← clauseTm c (scopeOf [b] ++ sc) onVar lastRhs cl
     pure (wrap [b] p)
   | .isA s np neg => do
+    -- (a notion that the article defines, with `not`: `$h$ is not central`)
+    let words? : Option (List Codes) := np.mapM fun c => match c with
+      | .w w => some w
+      | .p 45 => some w!"-"
+      | _ => none
+    if let some ws := words? then
+      if (notionOf (← get) ws).isSome then
+        let p ← notionApp (← subjTerm sc s) ws
+        return (if neg then .not p else p)
     -- (`… is zero` of a number: the standard adjective)
     if (match np with | [.w z] => z == w!"zero" | _ => false) then
       let x ← subjTerm sc s
@@ -7215,6 +7399,11 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
                 let t ← Elab.term 100000 sc none the
                 if t.2 != Ty.real then fail E.type
                 adjectiveTmCore sc t.1 t.2 none [w!"zero"] none) fun _ => pure none
+      -- (`$X$ is not Hausdorff`: a class of types, where no adjective of sets has the word)
+      if res.isNone then
+        if let some ws := words? then
+          set st0
+          res ← kindProperty x ws
       match res with
       | some p => pure p
       | none =>
@@ -7222,20 +7411,31 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         if e.code == E.noun || e.code == E.unsupported then fail E.prose e.detail else throw e
     pure (if neg then .not p else p)
   | .everyIs np names disj => do
-    -- (the noun's complement may be a variable of the scope: `every subgroup of $G$`)
-    let b ← nounPhrase np sc
+    -- (the noun's complement may be a variable of the scope: `every subgroup of $G$`; a noun
+    -- of types without a letter, `every boolean ring`: every type with its classes)
+    let b ← match ← kindPhrase? np true with
+      | some b => pure b
+      | none => nounPhrase np sc
     -- (`every subgroup of $G$`: the object has no name, but the scope needs one)
     let b := if b.name.isEmpty then { b with name := w!"\\everyobj" } else b
     if let some ts := complementOf np then
       modify fun st => { st with complements := (st.curEnv, b.name, ts) :: st.complements.filter (·.2.1 != b.name) }
     let st1 ← get
     for n in names do
-      if (st1.notions.lookup n).isNone then realOfReal b.ty n
+      if (notionOf st1 n).isNone then realOfReal b.ty n
+    -- (what is said of a type is said of it as the set of its elements, or as the type)
+    let x : Tm × Ty := match b.ty with
+      | .kind k => (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
+      | _ => (.loc 0, b.ty)
     -- (notions of the article; or adjectives and nouns of the vocabulary, `Every cyclic group
     -- $G$ is abelian`)
-    let ps ← tryCatch (names.mapM (notionApp (.loc 0, b.ty))) fun e => do
+    let ps ← tryCatch (names.mapM (notionApp x)) fun e => do
       set st1
-      tryCatch (names.mapM fun nm => vocabPredicate ((b.name, b.ty) :: sc) (.loc 0, b.ty) (nameChunks nm))
+      tryCatch (names.mapM fun nm =>
+          tryCatch (vocabPredicate ((b.name, b.ty) :: sc) x (nameChunks nm)) fun e' => do
+            match ← kindProperty x nm with
+            | some p => pure p
+            | none => throw e')
         fun _ => throw e
     pure (wrap [b] (if disj then disjAll ps else conjAll ps))
   | .everyMod np md => do
@@ -7316,7 +7516,17 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let ps ← adjs.mapM fun (a, on) =>
       match seqKey, on, (if ty == .fn .real .real then seqAdjective t a else none) with
       | some _, none, some p => pure p
-      | _, _, _ =>
+      | _, _, _ => do
+      -- a word that the article defines for objects of this kind is the article's notion (`A
+      -- real number $x$ is called positive if $x>5$`: `$3$ is positive` says `3>5`); for an
+      -- object of another kind, the word is as it stands
+      let own : Option Tm ← (do
+        let st0 ← get
+        if on.isSome || (notionOf st0 a).isNone then return none
+        tryCatch (some <$> notionApp (t, ty) a) fun e => do
+          set st0
+          if e.code == E.finding then throw e else pure none)
+      if let some p := own then return p
       -- the standard adjectives, else the vocabulary's (`even` of an integer)
       tryCatch (adjectiveTm sc t ty defDom a on defCod) fun e =>
         if on.isSome then throw e else
@@ -7975,7 +8185,7 @@ def descDef (c : SentCtx) (bs : List BindInfo) (lhs : MT) (kind : DescKind) (np 
   let value := all.foldr (fun b acc => Tm.lam b.ty (holdsAt b.pred (.loc 0)) acc) v
   let ty := all.foldr (fun b acc => Ty.fn b.ty acc) Ty.real
   let i ← addGlob ⟨key, ty, all.map (·.pred), false, 1⟩ value
-  if !imp.isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, imp.map (·.name))] }
+  if !(Elab.dropKinds imp).isEmpty then modify fun st => { st with implicits := st.implicits ++ [(i, (Elab.dropKinds imp).map (·.name))] }
   if localDef c then modify fun st => { st with locals := st.locals ++ [(i, c.ctx.env)] }
   pure ([i], [])
 
