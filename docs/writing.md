@@ -863,6 +863,37 @@ form they stand for before the sentence is read, so they are read as that form:
 | `for every $1\neq g\in G$`, `Let $0<x\in\mathbb{R}$.` | an element of the set with the relation: `g\in G` and `1\neq g`, `x\in\mathbb{R}` and `0<x` |
 | `Let $g$ be an arbitrary element of $G$.`, `a given group`, `a fixed integer` | `Let $g$ be an element of $G$.`: the words say how the object is chosen, not what it is |
 | `a one-to-one map` | `an injective map` (not `one-to-one correspondence`, a bijection) |
+| `Assume $x\ge1$, then $x^2\ge1$.`, `Suppose that $φ$, then $ψ$.` (one sentence) | `If $x\ge1$, then $x^2\ge1$.` |
+| `Assume $a,b\in A$ and $a\ge1$.`, `Suppose that $a\in A$ and that $φ$.` | `Let $a,b\in A$ and assume $a\ge1$.` where the letters are not bound. Where they are, the sentence is a hypothesis about them, as before |
+| `If $φ$, $ψ$, then $χ$.`, `If $φ$, $ψ$ and $ω$, then $χ$.` | `If $φ$ and $ψ$, then $χ$.` |
+| `[Then] $φ$ and $ψ$ imply $χ$.` | `If $φ$ and $ψ$, then $χ$.` |
+| `$φ$ as soon as $ψ$` | `$φ$ whenever $ψ$` |
+| `If $x$ is positive, then so is $y$.`, `If $x$ and $y$ are positive, then so is $xy$.` | `If $x$ is positive, then $y$ is positive.` |
+| `Let $x>0$ be given.`, `Let $x>0$ be arbitrary.` | `Let $x>0$.` |
+| `Let $x,y\in A$ be such that $φ$.`, `Let $x,y\in A$ satisfy $φ$.` | `Let $x,y\in A$ such that $φ$.` |
+| `For all $x$, $y\in A$ we have …`, `Let $x$, $y\in A$.` | `For all $x,y\in A$ we have …`: the letters of one binder in two formulas. Not at the end of a sentence (`For all $x$, $y\in A$.` says `y\in A` of every `x`), and not where the second formula names a letter of the first (`For every $n$, $a_n\in A$ …`) |
+| `for any $x\in A$ and any $y\ge0$`, `Let $x\in A$ and fix $y>0$` | `for every $x\in A$ and every $y\ge0$`, `Let $x\in A$ and let $y>0$` |
+| `a positive constant $C$`, `a nonnegative constant $C$` | `a constant $C>0$`, `a constant $C\ge0$` |
+| `a constant $C>0$ depending only on $d$`, `a constant $C>0$, depending only on $d$ and $e$, such that …`, `a constant $C$ that depends only on $d$` (`which depends only on`) | `a constant $C=C(d)>0$`, `$C=C(d,e)>0$`: the constant with what it may depend on. The reading is refused where the sentence binds another variable before the constant |
+| `… and write $c=e$`, `… and satisfy $φ$` | `… and set $c=e$`, `… with $φ$` |
+| `(1) For any $x\ge1$, …`, `(ii) Let …`, `(a) …` at the start of a sentence | the sentence without the number of the part |
+| `such that if $φ$, then $ψ$`, `such that, if $φ$ and $χ$, then $ψ$` | `such that $φ$ implies $ψ$` (`$φ\land χ$ implies $ψ$`) |
+| `such that for every $x\in A$, we have $φ$` | `such that for every $x\in A$, $φ$` |
+| `…, with equality if and only if $x=0$ or $y=0$` | the two formulas as one: equality exactly when `x=0 ∨ y=0` |
+| `…, and equality holds if and only if $φ$` (`occurs`), `… and equality holds if $φ$` | `…, with equality if and only if $φ$`, `…, with equality if $φ$` (after `$a\le b$`: `φ ⇒ a = b`) |
+| `[Then] $x$ satisfies $φ$.`, `$x$ satisfies DISPLAY` of a letter or a list of letters | `[Then] $φ$.` |
+| `[Then] the following holds: DISPLAY`, `The following is true: $φ$.`, `The following estimates hold [for any $x\ge1$]: DISPLAY` (`inequalities`, `identities`, `bounds`, `equalities`, `relations`, each also in the singular) | `[For any $x\ge1$,] we have DISPLAY` |
+| `We have DISPLAY for every $x\in A$.` | `For every $x\in A$, we have DISPLAY.` |
+| `$φ$ and, moreover, $ψ$` (`furthermore`, `also`, `additionally`), `… as well` before a comma or the end | `$φ$ and $ψ$`; `as well` says nothing |
+| `Under the hypotheses of Theorem~\ref{t}, …` (`With`, `In`; `assumptions`, `conditions`, `setting`, `setup`, also `the same …` and `… and notation`; `Lemma`, `Proposition`, `Corollary`) at the start of a result that binds nothing before | the variables and the hypotheses of that result, and then the rest of the sentence. The result must come before and be read |
+
+Two wordings are refused. `If $x>0$, then $φ$, and if $x<0$,
+then $ψ$.` of a letter `x` that nothing binds: the first `If` binds `x` with its condition, so the
+second would be read under `x>0`. The finding says so; bind `x` before (`Let $x\in\mathbb{R}$.`) or
+write two sentences. And `For every $x$ and every $d$ there is a constant $C>0$ depending only on
+$d$ such that …`: the constant is chosen after `x`, so the sentence says less than its words. The
+finding names the variable; move the binder of `x` after the constant. `tests/StatementForms` has
+the wordings of this table from `Assume $φ$, then` on.
 
 In formulas, `\rightarrow` and `\longrightarrow` are `\to`, `\coloneq` and `\defeq` are
 `\coloneqq`, `\backslash` and `\smallsetminus` are `\setminus`, `\thicksim` is `\sim`,

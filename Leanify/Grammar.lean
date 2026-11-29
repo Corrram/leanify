@@ -4928,6 +4928,20 @@ def clauses : Nat → List Chunk → List CClause → Option (List CClause)
           ([{ cites := [], clause := .iff (.chain x [(.eq, y)]) m }], r3)
         | none => ([], r)
       | _, _ => ([], r)
+    -- `…, with equality if $φ$`: equality in the inequality just stated holds when `φ` does
+    let (extra, r) : List CClause × List Chunk :=
+      if !extra.isEmpty then (extra, r) else
+      let ineq : Option MT := match c.clause with
+        | .fact m => some m
+        | .scoped m [] none none => some m
+        | _ => none
+      match ineq, (punct 44 r <|> some r) >>= kw [w!"with", w!"equality", w!"if"] with
+      | some (.chain x [(rel, y)]), some r' =>
+        if rel != .le && rel != .ge then ([], r) else
+        match formula r' with
+        | some (m, r3) => if isEnd r3 then ([{ cites := [], clause := .ifThen m (.fact (.chain x [(.eq, y)])) }], r3) else ([], r)
+        | none => ([], r)
+      | _, _ => ([], r)
     let acc := extra ++ c :: acc
     -- a reason in words only (`…, since the square root is injective.`) asserts nothing
     -- (and formulas that state nothing: `…, since $W_r$ is the copula of $(U,1-V)$ when …`)

@@ -73,7 +73,7 @@ tests/Statements/article.tex:246:28: info: claim 63: \forall x\in \mathbb{R},\ x
 tests/Statements/article.tex:252:1: info: claim 64: \forall x\in \mathbb{R},\ 2<x\Rightarrow (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x\le y)
 tests/Statements/article.tex:256:1: info: claim 65: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\exists y\in \mathbb{R},\ \forall z\in \mathbb{R},\ z\in \mathbb{Z}\land y\le z\Rightarrow 1\le x\,z)
 tests/Statements/article.tex:260:1: info: claim 66: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\exists y\in \mathbb{R},\ 0<y\land (\exists z\in \mathbb{R},\ y\le x\land x\le z))
-tests/Statements/article.tex:264:1: warning: Q is chosen after x, but its name says it depends only on \nu: list every variable it may depend on, or move the binder of x after the constant: sentence not checked
+tests/Statements/article.tex:264:1: warning: Q is chosen after x, but the sentence says that it depends only on \nu: list every variable it may depend on, or move the binder of x after the constant: sentence not checked
 tests/Statements/article.tex:268:1: warning: Q(…) is a product or a name that states what it depends on: write the product without parentheses, or introduce the name as `there is $Q=Q(…)$`: sentence not checked
 tests/Statements/article.tex:274:1: info: claim 67: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow 1+\sum_{y=2}^{x}y=\frac{x\,(x+1)}{2}
 tests/Statements/article.tex:274:1: info: claim 68: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow {2}^{0}+\sum_{y=1}^{x}{2}^{y}={2}^{x+1}-1

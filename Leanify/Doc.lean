@@ -539,6 +539,9 @@ def standardWords : List (List Codes × List Tok) :=
    ([w!"one", w!"has"], w [w!"we", w!"have"]),
    ([w!"one", w!"gets"], w [w!"we", w!"have"]),
    ([w!"one", w!"obtains"], w [w!"we", w!"have"]),
+   ([w!"as", w!"soon", w!"as"], w [w!"whenever"]),
+   ([w!"and", w!"equality", w!"holds", w!"if"], w [w!"with", w!"equality", w!"if"]),
+   ([w!"and", w!"equality", w!"occurs", w!"if"], w [w!"with", w!"equality", w!"if"]),
    ([w!"there", w!"is", w!"some"], w [w!"there", w!"is", w!"a"]),
    ([w!"there", w!"exists", w!"some"], w [w!"there", w!"exists", w!"a"]),
    -- (`mapping` for `map`; a `family` or a `collection` of objects is a set of them)
@@ -1094,6 +1097,461 @@ def formulaWordings : Nat → Bool → Bool → List PTok → List PTok
       else t :: formulaWordings f (start && isW t [w!"then", w!"moreover", w!"hence", w!"thus", w!"also"] || (start && t.tok == .punct 44))
         (inLet || (start && isW t [w!"let"])) ts
     | [] => [t]
+
+/-- `Assume $a,b\in A$ and $φ$.` where the letters are new: `Let $a,b\in A$ and assume
+$φ$.` It is tried where the sentence has no reading as a hypothesis about letters that
+are bound. -/
+def assumeAsLet (ts : List PTok) : Option (List PTok) :=
+  let isW (p : PTok) (ws : List Codes) : Bool := !p.math && (match p.tok with
+    | .word v => ws.contains (Grammar.lower v)
+    | _ => false)
+  match ts with
+  | a :: rest =>
+    if !isW a [w!"assume", w!"suppose"] then none else
+    let rest := match rest with
+      | b :: r => if isW b [w!"that"] then r else rest
+      | [] => rest
+    (match rest with
+    | o :: r1 =>
+      if o.tok != .mopen then none else
+      let inner := r1.takeWhile (·.tok != .mclose)
+      let names := inner.takeWhile (·.tok != .cmd w!"in")
+      let isName (p : PTok) : Bool := match p.tok with
+        | .mvar _ | .lbrace | .rbrace | .mnum _ => true
+        | .msym k => k == 95 || k == 44 || k == 39
+        | .cmd k => Math.greekNames.contains k
+        | _ => false
+      if names.isEmpty || names.length == inner.length || !names.all isName then none else
+      (match r1.drop inner.length with
+      | c :: n :: tail =>
+        if !isW n [w!"and"] then none else
+        let tail := match tail with
+          | b :: r => if isW b [w!"that"] then r else tail
+          | [] => tail
+        if tail.isEmpty then none else
+        some ([⟨.word w!"Let", a.pos, false⟩, o] ++ inner ++ [c, n, ⟨.word w!"assume", n.pos, false⟩] ++ tail)
+      | _ => none)
+    | [] => none)
+  | [] => none
+
+/-- Other wordings of a statement, as the forms that are read:
+
+* `Assume $φ$, then …` (`Suppose [that] …, then …`, one sentence) is `If $φ$, then …`;
+* `for any $x$ and any $y$` is `for any $x$ and every $y$`;
+* `such that for every $x$, we have $φ$` is `such that for every $x$, $φ$`;
+* `… and fix $B$` is `… and let $B$`; `… and write $c=e$` is `… and set $c=e$`;
+* `are positive numbers and satisfy $φ$` is `are positive numbers with $φ$`;
+* `a positive constant $C$` is `a constant $C>0$` (`nonnegative`: `$C\ge0$`);
+* `and, moreover, $ψ$` (`furthermore`, `also`, `additionally`) is `and $ψ$`, and `as well`
+  before a comma or the end adds nothing;
+* `The following estimates hold [for …]: DISPLAY` (`inequalities`, `identities`, `bounds`,
+  `equalities`, `relations`, each also in the singular) is `[For …,] we have DISPLAY`, and
+  `We have DISPLAY for every $x\in A$.` is `For every $x\in A$, we have DISPLAY.`; `The
+  following holds: DISPLAY` and `The following is true: $φ$` likewise;
+* `(1) For any …`: the number of a part before its sentence is dropped;
+* `Let $x>0$ be given.` (`be arbitrary`) is `Let $x>0$.`; `Let $x,y\in A$ be such that $φ$`
+  (`satisfy $φ$`) is `Let $x,y\in A$ such that $φ$`;
+* `[Then] $x$ satisfies DISPLAY` of letters is `[Then] DISPLAY`;
+* `If $x$ is positive, then so is $y$.` is `If $x$ is positive, then $y$ is positive.`;
+* `If $φ$, $ψ$[ and $χ$], then …` is `If $φ$ and $ψ$ [and $χ$], then …`; `$φ$ and $ψ$ imply
+  $χ$` is `If $φ$ and $ψ$, then $χ$`;
+* `such that[,] if $φ$ [and $χ$], then $ψ$` is `such that $φ$ implies $ψ$`;
+* `with equality if and only if $φ$ or $ψ$` has one formula `$φ\lor ψ$` (`and`: `\land`);
+* `for all $x$, $y\in A$ …` is `for all $x,y\in A$ …` where the sentence goes on and the
+  second formula names no letter of the first;
+* `a constant $C>0$[,] depending only on $d$ [and $e$][,]` (`which|that depends only on`) is
+  `a constant $C=C(d,e)>0$`, whose dependence is checked against the order of the binders. -/
+def statementWordings (ts0 : List PTok) : List PTok :=
+  let isW (p : PTok) (ws : List Codes) : Bool := !p.math && (match p.tok with
+    | .word v => ws.contains (Grammar.lower v)
+    | _ => false)
+  let word (w : Codes) (pos : Nat) : PTok := ⟨.word w, pos, false⟩
+  let quants : List Codes := [w!"every", w!"all", w!"any", w!"each"]
+  -- (the display at the start of `r`, with its delimiters, and the rest)
+  let displayAt (r : List PTok) : Option (List PTok × List PTok) := match r with
+    | o :: r1 => (match o.tok with
+      | .begin e =>
+        if !Lex.wDisplayEnvs.contains e then none else
+        let inner := r1.takeWhile (·.tok != .finish e)
+        (match r1.drop inner.length with
+        | c :: rest => some (o :: inner ++ [c], rest)
+        | [] => none)
+      | _ => none)
+    | [] => none
+  -- (the formula at the start of `r`: what is between its dollars, and the rest)
+  let mathAt (r : List PTok) : Option (List PTok × List PTok) := match r with
+    | o :: r1 =>
+      if o.tok != .mopen then none else
+      let inner := r1.takeWhile (·.tok != .mclose)
+      (match r1.drop inner.length with
+      | _ :: rest => some (inner, rest)
+      | [] => none)
+    | [] => none
+  let dollars (inner : List PTok) (pos : Nat) : List PTok := [⟨.mopen, pos, true⟩] ++ inner ++ [⟨.mclose, pos, true⟩]
+  -- (the letters of a binder, with their indices and commas, and nothing else)
+  let isName (p : PTok) : Bool := match p.tok with
+    | .mvar _ | .lbrace | .rbrace | .mnum _ => true
+    | .msym k => k == 95 || k == 44 || k == 39
+    | .cmd k => Math.greekNames.contains k
+    | _ => false
+  -- `Assume $φ$, then …`
+  let hasThen : Bool := (ts0.zip (ts0.drop 1)).any fun (a, b) => !a.math && a.tok == .punct 44 && isW b [w!"then"]
+  let ts1 : List PTok := match ts0 with
+    | a :: rest =>
+      if isW a [w!"assume", w!"suppose"] && hasThen then
+        let rest := match rest with
+          | b :: r => if isW b [w!"that"] then r else rest
+          | [] => rest
+        word w!"If" a.pos :: rest
+      else ts0
+    | [] => ts0
+  -- `The following estimates hold [for …]: DISPLAY`, `We have DISPLAY for every …`
+  let kinds : List Codes := [w!"estimates", w!"estimate", w!"inequalities", w!"inequality", w!"identities", w!"identity",
+    w!"bounds", w!"bound", w!"equalities", w!"equality", w!"relations", w!"relation"]
+  let endPunct (r : List PTok) : List PTok × List PTok :=
+    match r.reverse with
+    | d :: before => if !d.math && d.tok == .punct 46 then (before.reverse, [d]) else (r, [])
+    | [] => ([], [])
+  let following : Option (List PTok) := do
+    let i ← (List.range ts1.length).find? fun i => match ts1[i]?, ts1[i + 1]?, ts1[i + 2]?, ts1[i + 3]? with
+      | some a, some b, some c, some d => isW a [w!"the"] && isW b [w!"following"] &&
+          ((isW c kinds && isW d [w!"hold", w!"holds"]) || isW c [w!"hold", w!"holds"] || (isW c [w!"is"] && isW d [w!"true"]))
+      | _, _, _, _ => false
+    let pre := ts1.take i
+    let after := ts1.drop (if (ts1[i + 2]?.any fun c => isW c [w!"hold", w!"holds"]) then i + 3 else i + 4)
+    let j ← after.findIdx? fun p => !p.math && p.tok == .punct 58
+    let cond := after.take j
+    let (disp, rest) ← displayAt (after.drop (j + 1)) <|>
+      ((mathAt (after.drop (j + 1))).map fun (inner, rest) => (dollars inner ((after[j]?.map (·.pos)).getD 0), rest))
+    let pos := (ts1[i]?.map (·.pos)).getD 0
+    -- (the condition after `hold`, `for any $x\ge1$`, comes before `we have`)
+    let lead : List PTok := if cond.isEmpty then pre else
+      (pre.reverse.dropWhile fun p => p.tok == .punct 44).reverse ++ (if pre.isEmpty then [] else [⟨.punct 44, pos, false⟩]) ++
+        cond ++ [⟨.punct 44, pos, false⟩]
+    some (lead ++ [word w!"we" pos, word w!"have" pos] ++ disp ++ rest)
+  let ts2 := following.getD ts1
+  let trailing : Option (List PTok) := match ts2 with
+    | a :: b :: r =>
+      if !(isW a [w!"we"] && isW b [w!"have"]) then none else
+      match displayAt r with
+      | some (disp, rest) =>
+        let (cond, dot) := endPunct rest
+        (match cond with
+        | f :: q :: _ =>
+          if isW f [w!"for"] && isW q quants && cond.all (fun p => p.math || p.tok == .mopen || p.tok == .mclose || (match p.tok with
+              | .word _ => true
+              | .punct c => c == 44
+              | _ => false)) then
+            some (cond ++ [⟨.punct 44, a.pos, false⟩, a, b] ++ disp ++ dot)
+          else none
+        | _ => none)
+      | none => none
+    | _ => none
+  let ts3 := trailing.getD ts2
+  -- `(1) For any …`: the number of a part of a result, before its sentence
+  let ts3 : List PTok := match ts3 with
+    | o :: l :: c :: rest =>
+      if !o.math && o.tok == .punct 40 && !c.math && c.tok == .punct 41 && !rest.isEmpty && (match l.tok with
+          | .word w => w.length ≤ 3 && (w.all (fun ch => 48 ≤ ch && ch ≤ 57) || w.all (fun ch => [105, 118, 120].contains ch) || w.length == 1)
+          | _ => false) then rest else ts3
+    | _ => ts3
+  -- `Let $x>0$ be given.` (`be arbitrary`): `Let $x>0$.`
+  let ts3 : List PTok := match ts3 with
+    | l :: rest =>
+      if !isW l [w!"let"] then ts3 else
+      (match mathAt rest with
+      | some (inner, b :: g :: tail) =>
+        if isW b [w!"be"] && isW g [w!"given", w!"arbitrary"] && (tail.head?.all fun p => !p.math && (p.tok == .punct 46 || p.tok == .punct 44)) then
+          l :: dollars inner l.pos ++ tail
+        else ts3
+      | _ => ts3)
+    | [] => ts3
+  -- `Let $x,y\in A$ be such that $φ$.` (`satisfy`, `satisfying`): `Let $x,y\in A$ such that $φ$.`
+  let ts3 : List PTok := match ts3 with
+    | l :: rest =>
+      if !isW l [w!"let"] then ts3 else
+      (match mathAt rest with
+      | some (inner, tail) =>
+        if !inner.any (fun p => p.tok == .cmd w!"in") then ts3 else
+        let such (pos : Nat) : List PTok := [word w!"such" pos, word w!"that" pos]
+        (match tail with
+        | b :: s1 :: t1 :: tail' =>
+          if isW b [w!"be"] && isW s1 [w!"such"] && isW t1 [w!"that"] then l :: dollars inner l.pos ++ such b.pos ++ tail'
+          else if isW b [w!"satisfy", w!"satisfying"] && s1.tok == .mopen then l :: dollars inner l.pos ++ such b.pos ++ (s1 :: t1 :: tail')
+          else ts3
+        | _ => ts3)
+      | none => ts3)
+    | [] => ts3
+  -- `[Then] $x$ satisfies $φ$.`: `[Then] $φ$.`
+  let ts3 : List PTok :=
+    let (lead, body) : List PTok × List PTok := match ts3 with
+      | t :: c :: rest => if isW t [w!"then"] then (if !c.math && c.tok == Tok.punct 44 then ([t], rest) else ([t], c :: rest)) else ([], ts3)
+      | _ => ([], ts3)
+    match mathAt body with
+    | some (x, v :: tail) =>
+      if !x.isEmpty && x.all isName && isW v [w!"satisfies", w!"satisfy"] && ((mathAt tail).isSome || (displayAt tail).isSome) then lead ++ tail
+      else ts3
+    | _ => ts3
+  -- `If $x$ is positive, then so is $y$.`: `If $x$ is positive, then $y$ is positive.`
+  let ts3 : List PTok := match ts3 with
+    | i :: rest =>
+      if !isW i [w!"if"] then ts3 else
+      -- (the subject: `$x$`, or `$x$ and $y$`)
+      let subject : Option (List PTok × List PTok) := match mathAt rest with
+        | some (x, n :: r1) =>
+          if isW n [w!"and"] then
+            (match mathAt r1 with
+            | some (y, r2) => some (dollars x i.pos ++ [n] ++ dollars y n.pos, r2)
+            | none => none)
+          else some (dollars x i.pos, n :: r1)
+        | _ => none
+      (match subject with
+      | some (x, v :: r1) =>
+        if !isW v [w!"is", w!"are"] then ts3 else
+        let adj := r1.takeWhile fun p => !p.math && (match p.tok with | .word _ => true | Tok.punct 45 => true | _ => false)
+        (match r1.drop adj.length with
+        | c :: th :: so :: v2 :: r2 =>
+          if !adj.isEmpty && !c.math && c.tok == Tok.punct 44 && isW th [w!"then"] && isW so [w!"so"] && isW v2 [w!"is", w!"are"] then
+            (match mathAt r2 with
+            | some (y, tail) =>
+              if tail.all (fun p => !p.math && p.tok == Tok.punct 46) then
+                [i] ++ x ++ [v] ++ adj ++ [c, th] ++ dollars y so.pos ++ [v2] ++ adj ++ tail
+              else ts3
+            | none => ts3)
+          else ts3
+        | _ => ts3)
+      | _ => ts3)
+    | [] => ts3
+  -- `If $φ$, $ψ$, then …`: `If $φ$ and $ψ$, then …`
+  let ts3 : List PTok := match ts3 with
+    | i :: rest =>
+      if !isW i [w!"if"] then ts3 else
+      let rec conds : Nat → List PTok → List PTok → Option (List PTok × List PTok)
+        | 0, _, _ => none
+        | f + 1, r, acc =>
+          match mathAt r with
+          | some (inner, c :: r1) =>
+            let acc := acc ++ dollars inner i.pos
+            if !c.math && c.tok == .punct 44 then
+              if (r1.head?.any fun p => isW p [w!"then"]) then some (acc, c :: r1)
+              else if (r1.head?.any fun p => p.tok == .mopen) then conds f r1 (acc ++ [word w!"and" c.pos])
+              else (match r1 with
+                | n :: r2 => if isW n [w!"and"] && (r2.head?.any fun p => p.tok == .mopen) then conds f r2 (acc ++ [n]) else none
+                | [] => none)
+            else if isW c [w!"and"] && (r1.head?.any fun p => p.tok == .mopen) then conds f r1 (acc ++ [c])
+            else none
+          | _ => none
+      (match conds 8 rest [] with
+      | some (cs, tail) => if cs.any (fun p => isW p [w!"and"]) then i :: cs ++ tail else ts3
+      | none => ts3)
+    | [] => ts3
+  -- `[Then] $φ$ and $ψ$ imply $χ$.`: `If $φ$ and $ψ$, then $χ$.`
+  let ts3 : List PTok :=
+    let (lead, body) : List PTok × List PTok := match ts3 with
+      | t :: rest => if isW t [w!"then"] then ([t], rest) else ([], ts3)
+      | [] => ([], ts3)
+    let rec prem : Nat → List PTok → List PTok → Option (List PTok × List PTok)
+      | 0, _, _ => none
+      | f + 1, r, acc =>
+        match mathAt r with
+        | some (inner, c :: r1) =>
+          let acc := acc ++ dollars inner c.pos
+          if isW c [w!"imply"] then some (acc, r1)
+          else if isW c [w!"and"] then prem f r1 (acc ++ [c])
+          else none
+        | _ => none
+    match prem 8 body [] with
+    | some (ps, concl) =>
+      (match mathAt concl with
+      | some (_, _) =>
+        let pos := (body.head?.map (·.pos)).getD 0
+        if ps.any (fun p => isW p [w!"and"]) && !concl.any (fun p => isW p [w!"imply", w!"implies"]) then
+          (if lead.isEmpty then [] else lead ++ [⟨.punct 44, pos, false⟩]) ++ [word w!"if" pos] ++ ps ++
+            [⟨.punct 44, pos, false⟩, word w!"then" pos] ++ concl
+        else ts3
+      | none => ts3)
+    | none => ts3
+  -- `a constant $C>0$[,] depending only on $d$ [and $e$][,]`: `a constant $C=C(d,e)>0$`, the
+  -- form whose dependence is checked against the order of the binders
+  let rec deps : Nat → List PTok → List (List PTok) → Option (List (List PTok) × List PTok)
+    | 0, _, _ => none
+    | f + 1, r, acc =>
+      match mathAt r with
+      | some (d, r1) =>
+        if d.isEmpty || !d.all isName then none else
+        let acc := acc ++ [d]
+        (match r1 with
+        | a :: r2 =>
+          if isW a [w!"and"] && (r2.head?.any fun p => p.tok == .mopen) then deps f r2 acc
+          else if !a.math && a.tok == Tok.punct 44 then
+            (match r2 with
+            | b :: r3 =>
+              if b.tok == .mopen then (match deps f r2 acc with | some x => some x | none => some (acc, r1))
+              else if isW b [w!"and"] && (r3.head?.any fun p => p.tok == .mopen) then deps f r3 acc
+              else some (acc, r1)
+            | [] => some (acc, r1))
+          else some (acc, r1)
+        | [] => some (acc, r1))
+      | none => none
+  let rec dependence : Nat → List PTok → List PTok
+    | 0, ts => ts
+    | _ + 1, [] => []
+    | f + 1, t :: ts =>
+      if t.tok != .mopen then t :: dependence f ts else
+      match mathAt (t :: ts) with
+      | some (inner, rest) =>
+        let (comma, rest1) : Bool × List PTok := match rest with
+          | c :: r => if !c.math && c.tok == Tok.punct 44 then (true, r) else (false, rest)
+          | [] => (false, rest)
+        let after : Option (List PTok) := match rest1 with
+          | a :: b :: c :: d :: r =>
+            if isW a [w!"depending"] && isW b [w!"only"] && isW c [w!"on"] then some (d :: r)
+            else if isW a [w!"which", w!"that"] && isW b [w!"depends"] && isW c [w!"only"] && isW d [w!"on"] then some r
+            else none
+          | _ => none
+        let name := inner.takeWhile fun p => isName p && p.tok != Tok.msym 44
+        let relRest := inner.drop name.length
+        (match after >>= fun r => deps 8 r [] with
+        | some (ds, r2) =>
+          if name.isEmpty || (relRest.head?.any fun p => p.tok == Tok.msym 61) || ds.isEmpty then t :: dependence f ts else
+          let r2 : List PTok := match r2 with
+            | c :: r => if comma && !c.math && c.tok == Tok.punct 44 then r else r2
+            | [] => r2
+          let m (k : Tok) : PTok := ⟨k, t.pos, true⟩
+          let args : List PTok := (ds.intersperse [m (Tok.msym 44)]).flatten
+          dollars (name ++ [m (Tok.msym 61)] ++ name ++ [m (Tok.msym 40)] ++ args ++ [m (Tok.msym 41)] ++ relRest) t.pos ++ dependence f r2
+        | none => t :: dependence f ts)
+      | none => t :: dependence f ts
+  -- the words inside the sentence
+  let rec go : Nat → Bool → List PTok → List PTok
+    | 0, _, ts => ts
+    | _ + 1, _, [] => []
+    | f + 1, such, t :: ts =>
+      match ts with
+      | n :: r =>
+        -- `such that[,] if $φ$, then $ψ$`: `such that $φ$ implies $ψ$`
+        let suchIf : Option (List PTok) :=
+          if !(isW t [w!"such"] && isW n [w!"that"]) then none else
+          let r1 : List PTok := match r with
+            | c :: r' => if !c.math && c.tok == Tok.punct 44 then r' else r
+            | [] => r
+          match r1 with
+          | i :: r2 =>
+            if !isW i [w!"if"] then none else
+            (match mathAt r2 with
+            | some (a, r3) =>
+              -- (`if $φ$ and $ψ$`: one formula)
+              let (a, r3) : List PTok × List PTok := match r3 with
+                | n :: r' =>
+                  if !isW n [w!"and"] then (a, r3) else
+                  (match mathAt r' with
+                  | some (a2, r'') => (a ++ [⟨Tok.cmd w!"land", n.pos, true⟩] ++ a2, r'')
+                  | none => (a, r3))
+                | [] => (a, r3)
+              let r3 : List PTok := match r3 with
+                | c :: r' => if !c.math && c.tok == Tok.punct 44 then r' else r3
+                | [] => r3
+              (match r3 with
+              | th :: r4 =>
+                if !isW th [w!"then"] then none else
+                (match mathAt r4 with
+                | some (b, tail) => some ([t, n] ++ dollars a i.pos ++ [word w!"implies" th.pos] ++ dollars b th.pos ++ tail)
+                | none => none)
+              | [] => none)
+            | none => none)
+          | [] => none
+        -- `with equality if and only if $φ$ or $ψ$`: one formula
+        let eqIff : Option (List PTok) :=
+          if !isW t [w!"equality"] then none else
+          match ts with
+          | a :: b :: c :: d :: r1 =>
+            if !(isW a [w!"if"] && isW b [w!"and"] && isW c [w!"only"] && isW d [w!"if"]) then none else
+            (match mathAt r1 with
+            | some (x, j :: r2) =>
+              if !isW j [w!"or", w!"and"] then none else
+              (match mathAt r2 with
+              | some (y, tail) =>
+                if !(tail.all fun p => !p.math && p.tok == .punct 46) then none else
+                let op : PTok := ⟨.cmd (if isW j [w!"or"] then w!"lor" else w!"land"), j.pos, true⟩
+                some ([t, a, b, c, d] ++ dollars (x ++ [op] ++ y) j.pos ++ tail)
+              | none => none)
+            | _ => none)
+          | _ => none
+        -- `for all $x$, $y\in A$`: `for all $x,y\in A$`
+        let joined : Option (List PTok) :=
+          if !isW t (quants ++ [w!"let"]) then none else
+          match mathAt ts with
+          | some (x, c :: r1) =>
+            let names := !x.isEmpty && x.all isName
+            if !names || c.math || c.tok != .punct 44 then none else
+            (match mathAt r1 with
+            | some (y, tail) =>
+              -- (the second formula names its letters before `\in`, none of them
+              -- with a letter of the first; and the sentence goes on: at its end,
+              -- `$y\in A$` could be what is said of every `$x$`)
+              let ys := y.takeWhile (·.tok != .cmd w!"in")
+              let letters (l : List PTok) : List Tok := (l.filter fun p => match p.tok with | .mvar _ | .cmd _ => true | _ => false).map (·.tok)
+              let goesOn : Bool := isW t [w!"let"] || (match tail with
+                | p :: _ => !(!p.math && p.tok == Tok.punct 46) && !isW p [w!"and", w!"or"]
+                | [] => false)
+              if ys.length < y.length && !ys.isEmpty && ys.all isName && !(letters ys).any (letters x).contains && goesOn then
+                some (t :: dollars (x ++ [⟨.msym 44, c.pos, true⟩] ++ y) c.pos ++ tail)
+              else none
+            | none => none)
+          | _ => none
+        if let some out := suchIf then (out.take 2) ++ go f such (out.drop 2)
+        else if let some out := eqIff then out
+        else if let some out := joined then (out.take 1) ++ go f such (out.drop 1)
+        -- `… as well`: words that add nothing
+        else
+        if isW t [w!"as"] && isW n [w!"well"] && (match r.head? with
+            | some p => !p.math && (p.tok == .punct 46 || p.tok == .punct 44)
+            | none => true) then go f such r
+        -- `and, moreover, $ψ$` (`furthermore`, `also`, `additionally`): `and $ψ$`
+        else if isW t [w!"and"] && (isW n [w!"moreover", w!"furthermore", w!"also", w!"additionally"] ||
+            (!n.math && n.tok == .punct 44 && (r.head?.any fun p => isW p [w!"moreover", w!"furthermore", w!"also", w!"additionally"]))) then
+          let r1 := if isW n [w!"moreover", w!"furthermore", w!"also", w!"additionally"] then r else r.drop 1
+          let r1 := match r1 with
+            | c :: r2 => if !c.math && c.tok == .punct 44 then r2 else r1
+            | [] => r1
+          t :: go f such r1
+        -- `and any $y$`
+        else if isW t [w!"and"] && isW n [w!"any"] then t :: word w!"every" n.pos :: go f such r
+        -- `and fix $B$`
+        else if isW t [w!"and"] && isW n [w!"fix"] then t :: word w!"let" n.pos :: go f such r
+        -- `and write $c=e$` (not `write $A\subset B$ if …`, `write $N$ for …`)
+        else if isW t [w!"and"] && isW n [w!"write"] && (match r with
+            | o :: r1 =>
+              o.tok == .mopen &&
+              (let inner := r1.takeWhile (·.tok != .mclose)
+               inner.any (fun p => p.tok == .msym 61 || p.tok == .cmd w!"coloneqq") &&
+               !((r1.drop (inner.length + 1)).head?.any fun p => isW p [w!"for", w!"if", w!"when", w!"whenever", w!"to"]))
+            | [] => false) then t :: word w!"set" n.pos :: go f such r
+        -- `and satisfy $φ$`
+        else if isW t [w!"and"] && isW n [w!"satisfy", w!"satisfies"] && (r.head?.any fun p => p.tok == .mopen) then
+          word w!"with" t.pos :: go f such r
+        -- `a positive constant $C$`
+        else if isW t [w!"positive", w!"nonnegative"] && isW n [w!"constant"] && (r.head?.any fun p => p.tok == .mopen) then
+          let inner := (r.drop 1).takeWhile (·.tok != .mclose)
+          let plain := !inner.isEmpty && inner.all fun p => match p.tok with
+            | .mvar _ | .mnum _ | .lbrace | .rbrace => true
+            | .msym c => c == 95 || c == 39
+            | .cmd c => Math.greekNames.contains c
+            | _ => false
+          if !plain then t :: go f such ts else
+          let rel : List PTok := if isW t [w!"positive"] then [⟨.msym 62, n.pos, true⟩] else [⟨.cmd w!"ge", n.pos, true⟩]
+          n :: (r.take 1) ++ inner ++ rel ++ [⟨.mnum 0, n.pos, true⟩] ++ go f such (r.drop (inner.length + 1))
+        -- `such that for every $x$ …, we have`
+        else if isW t [w!"such"] && isW n [w!"that"] && (match r with
+            | a :: b :: _ => isW a [w!"for"] && isW b quants
+            | _ => false) then t :: n :: go f true r
+        else if such && isW t [w!"we"] && isW n [w!"have"] then ⟨.punct 44, t.pos, false⟩ :: go f false r
+        else if such && !t.math && t.tok == .punct 44 && isW n [w!"we"] && (r.head?.any fun p => isW p [w!"have"]) then
+          t :: go f false (r.drop 1)
+        else t :: go f (such && !(t.tok == .punct 46 && !t.math)) ts
+      | [] => [t]
+  let out := go (ts3.length + 1) false ts3
+  dependence (out.length + 1) out
 
 /-- `$x$ satisfies $φ$`: `$φ$` (the variables are bound); `$a,b\in R$ satisfy $φ$`:
 `$a,b\in R$ and $φ$`. -/
@@ -7161,7 +7619,7 @@ def checkDependence (sc : Scope) (cl : Clause) : M Unit := do
         if !outer.contains d then fail E.undefined d
       let name := (Elab.symKey nm).getD []
       match outer.find? (!deps.contains ·) with
-      | some v => fail E.finding (name ++ w!" is chosen after " ++ v ++ w!", but its name says it depends only on " ++
+      | some v => fail E.finding (name ++ w!" is chosen after " ++ v ++ w!", but the sentence says that it depends only on " ++
           ((deps.intersperse w!", ").flatten) ++ w!": list every variable it may depend on, or move the binder of " ++ v ++
           w!" after the constant")
       | none => pure ()
@@ -8556,6 +9014,20 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       | some h => (hs ++ [h], ks)
       | none => (hs, ks ++ [b])) (([] : List Clause), ([] : List Bind))
   let binds := keep
+  -- (`If $x>0$, then A, and if $x<0$, then B.` with `x` not bound before: the first `If`
+  -- binds `x` with its condition, and the second would be read under it, about no `x` at
+  -- all. The sentence does not say that: `x` is bound first, or the two are two sentences)
+  for b in binds do
+    if let .ifCond φ := b then
+      if laterIfC cls then
+        let vs := (freeIds 64 [] φ).filter fun n => !known.contains n
+        let later := (cls.drop 1).flatMap fun cl => match cl.clause with
+          | .ifThen ψ _ => freeIds 64 [] ψ
+          | .ifClause h _ => (clauseMaths h).flatMap (freeIds 64 [])
+          | _ => []
+        if let some v := vs.find? later.contains then
+          fail E.finding (w!"the first `If` binds $" ++ v ++ w!"$ with its condition, and a later `if` of the sentence is about $" ++ v ++
+            w!"$ too: it would be read under the first condition. Bind $" ++ v ++ w!"$ before (Let $" ++ v ++ w!"$ be …), or write two sentences")
   let cls := hypCls.foldr (fun h acc =>
     if laterIfC cls then match acc with
       | cl :: rest => { cl with clause := Clause.ifClause h cl.clause } :: rest
@@ -10477,11 +10949,43 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let incomplete (ps : List ProofInfo) : List ProofInfo :=
     ps.map fun p => if p.env == s.ctx.env then { p with complete := false } else p
   -- `satisfying \eqref{l}`, with `l` a display of the same sentence: that display
+  -- `Under the hypotheses of Theorem~\ref{t}, …` (`assumptions`, `conditions`; `In the setting
+  -- of Lemma~\ref{t}, …`), at the start of a result: the variables of `t`, with its hypotheses,
+  -- are those of this result, as after `Let $x$ and $y$ be as in Theorem~\ref{t}.`
+  let underOf : Option (Codes × List PTok) :=
+    if !(match s.ctx.kind with | .result _ => true | _ => false) || !st0.envBinders.isEmpty then none else
+    let lead := s.toks.takeWhile fun p => !p.math && (match p.tok with | .word _ => true | _ => false)
+    let ws := lead.filterMap fun p => match p.tok with | .word w => some (Grammar.lower w) | _ => none
+    let allowed : List Codes := [w!"under", w!"with", w!"in", w!"the", w!"same", w!"hypotheses", w!"assumptions", w!"conditions",
+      w!"setting", w!"setup", w!"and", w!"notation", w!"of", w!"as", w!"theorem", w!"lemma", w!"proposition", w!"corollary"]
+    if ws.isEmpty || ws.length > 12 || !ws.all allowed.contains ||
+        !(ws.head?.any fun w => [w!"under", w!"with", w!"in"].contains w) ||
+        !(ws.any fun w => [w!"hypotheses", w!"assumptions", w!"conditions", w!"setting", w!"setup"].contains w) ||
+        !(ws.getLast?.any fun w => [w!"theorem", w!"lemma", w!"proposition", w!"corollary"].contains w) then none else
+    match s.toks.drop lead.length with
+    | r :: rest => (match r.tok with
+      | .ref .ref l =>
+        let rest := match rest with
+          | c :: r' => if c.tok == .punct 44 then r' else rest
+          | [] => rest
+        if rest.isEmpty then none else some (l, rest)
+      | _ => none)
+    | [] => none
+  let (st0, s) : St × Sentence := match underOf with
+    | some (l, rest) =>
+      match st0.resultEnvs.lookup l with
+      | some e =>
+        let bs := (st0.resultBinders.lookup e).getD []
+        let hyps : List Hyp := ((st0.resultHyps.lookup e).getD []).filter fun (h : Hyp) => h.item == 0 && !h.contra
+        if bs.isEmpty && hyps.isEmpty then (st0, s)
+        else ({ st0 with envBinders := bs, envHyps := st0.envHyps ++ hyps }, { s with toks := rest })
+      | none => (st0, s)
+    | none => (st0, s)
   -- (also a display of an earlier sentence: `Suppose that \eqref{l} holds.`)
   let here := Notation.labelledDisplays (s.toks.length + 1) s.toks []
   let expanded := Notation.expandRefs (here ++ st0.displays) (s.toks.length + 1) s.toks
   let st0 := if here.isEmpty then st0 else { st0 with displays := here ++ st0.displays.filter fun (l, _) => !here.any (·.1 == l) }
-  let s := { s with toks := Notation.formulaWordings (expanded.length + 1) true false expanded }
+  let s := { s with toks := Notation.statementWordings (Notation.formulaWordings (expanded.length + 1) true false expanded) }
   -- the article's notations, in the formulas of later sentences
   -- (a symbol that a result or its proof defines, `h_t`, hides a notation of the article
   -- written with the same letter, `h_C`: in the sentence that defines it and after it)
@@ -11135,6 +11639,15 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   let r := match r.outcomesRev.head? with
     | some (.failed e) => if e.code == E.shadow then compileOneWith false envs c s else r
     | _ => r
+  -- (`Assume $a,b\in A$ and $φ$.` of letters that are not bound: as `Let`)
+  let r := match r.outcomesRev.head?, Notation.assumeAsLet s.toks with
+    | some (.compiled _ _), _ => r
+    | some _, some toks =>
+      let r2 := compileOneWith true envs c { s with toks := toks }
+      (match r2.outcomesRev.head? with
+      | some (.compiled _ _) => r2
+      | _ => r)
+    | _, _ => r
   -- (a noun for a tuple where it binds no tuple: said of a tuple, after `there is`, or
   -- with another number of components than its definition has)
   match r.outcomesRev with

@@ -1,0 +1,225 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+
+% Other wordings of the statements that docs/writing.md lists: each is read as the wording
+% it stands for. The expected reading is check.txt.
+
+\section{Hypotheses}
+
+% `Assume $φ$, then …` in one sentence is `If $φ$, then …`.
+
+\begin{lemma}\label{assumethen}
+Let $x\in\mathbb{R}$. Assume $x\ge1$, then $x^2\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{supposethen}
+Let $x\in\mathbb{R}$. Suppose that $x\ge1$, then $x^2\ge x$.
+\end{lemma}
+
+% `Assume $a,b\in A$ and $φ$.` of letters that are not bound is `Let $a,b\in A$ and assume $φ$.`
+
+\begin{lemma}\label{assumelet}
+Assume $a,b\in\mathbb{R}$ and $a\ge 24$. Then $a+b\ge b$.
+\end{lemma}
+
+\begin{lemma}\label{supposethat}
+Suppose that $a,b\in\mathbb{R}$ and that $a\le b$. Then $b-a\ge0$.
+\end{lemma}
+
+% Of letters that are bound, it is a hypothesis as before.
+
+\begin{lemma}\label{assumebound}
+Let $a,b\in\mathbb{R}$. Assume $a\ge 24$ and $b\ge0$. Then $a+b\ge b$.
+\end{lemma}
+
+% Conditions joined by commas.
+
+\begin{lemma}\label{commas}
+Let $x,y\in\mathbb{R}$. If $x\ge1$, $y\ge1$, then $xy\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{commasand}
+Let $x,y\in\mathbb{R}$. If $x\ge1$, $y\ge1$ and $x\le y$, then $xy\ge1$.
+\end{lemma}
+
+% `$φ$ and $ψ$ imply $χ$`.
+
+\begin{lemma}\label{imply}
+Let $x,y\in\mathbb{R}$. Then $x\le y$ and $y\le x$ imply $x=y$.
+\end{lemma}
+
+% `as soon as` is `whenever`.
+
+\begin{lemma}\label{assoonas}
+Let $x\in\mathbb{R}$. Then $x^2\ge1$ as soon as $x\ge1$.
+\end{lemma}
+
+% `If $x$ is positive, then so is $y$.`
+
+\begin{lemma}\label{sois}
+Let $x\in\mathbb{R}$. If $x$ is positive, then so is $x^2$.
+\end{lemma}
+
+\begin{lemma}\label{soare}
+Let $x,y\in\mathbb{R}$. If $x$ and $y$ are positive, then so is $xy$.
+\end{lemma}
+
+\section{Binders}
+
+% `be given`, `be arbitrary`.
+
+\begin{lemma}\label{given}
+Let $x>0$ be given. Then $x^2>0$.
+\end{lemma}
+
+\begin{lemma}\label{arbitrary}
+Let $x>0$ be arbitrary. Then $x^3>0$.
+\end{lemma}
+
+% `be such that`, `satisfy` after a binder with its set.
+
+\begin{lemma}\label{besuch}
+Let $x,y\in\mathbb{R}$ be such that $x\le y$. Then $y-x\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{satisfy}
+Let $x,y\in\mathbb{R}$ satisfy $x\le y$. Then $x-y\le0$.
+\end{lemma}
+
+% The letters of one binder in two formulas.
+
+\begin{lemma}\label{twoformulas}
+For all $x$, $y\in\mathbb{R}$ we have $x+y=y+x$.
+\end{lemma}
+
+\begin{lemma}\label{twoformulaslet}
+Let $x$, $y\in\mathbb{R}$. Then $xy=yx$.
+\end{lemma}
+
+% `and any`, `and fix`, a positive constant.
+
+\begin{lemma}\label{andany}
+For any $x\in\mathbb{R}$ and any $y\ge0$, we have $x\le x+y$.
+\end{lemma}
+
+\begin{lemma}\label{constant}
+There exists a positive constant $C$ such that for every $x\ge0$, we have $x\le x+C$.
+\end{lemma}
+
+% A constant with what it depends on: `$C=C(d)>0$`.
+
+\begin{lemma}\label{depending}
+Let $d\ge1$. There exists a constant $C>0$ depending only on $d$ such that for every $x\ge0$, we have $x\le x+Cd$.
+\end{lemma}
+
+\begin{lemma}\label{dependingtwo}
+For every $d\ge1$ and $e\ge1$ there is a positive constant $C$, depending only on $d$ and $e$, such that for every $x\ge0$ we have $x\le x+Cde$.
+\end{lemma}
+
+% The number of a part before its sentence.
+
+\begin{lemma}\label{numbered}
+(1) For any $x\in\mathbb{R}$ with $x\ge1$, we have $x^2\ge1$.
+\end{lemma}
+
+\section{Claims}
+
+% `such that if $φ$, then $ψ$`.
+
+\begin{lemma}\label{suchif}
+Let $x\in\mathbb{R}$. There exists $t\ge0$ such that if $x\ge t$, then $x\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{suchifcomma}
+Let $x\in\mathbb{R}$. There exists $t\ge0$ such that, if $x\ge t$ and $x\ge1$, then $x\ge0$.
+\end{lemma}
+
+% The equality case.
+
+\begin{lemma}\label{equalityiff}
+Let $x,y\in\mathbb{R}$ with $x,y\ge0$. Then $xy\ge0$, with equality if and only if $x=0$ or $y=0$.
+\end{lemma}
+
+\begin{lemma}\label{equalityholds}
+Let $x\in\mathbb{R}$. Then $x^2\ge0$, and equality holds if and only if $x=0$.
+\end{lemma}
+
+\begin{lemma}\label{equalityif}
+Let $x\in\mathbb{R}$. Then $x^2\ge0$, with equality if $x=0$.
+\end{lemma}
+
+% `$x$ satisfies φ` of a letter is `φ`.
+
+\begin{lemma}\label{satisfies}
+Let $a\in\mathbb{R}$ with $0<a<1$. Then $a$ satisfies
+\[ a^2<a. \]
+\end{lemma}
+
+% `The following holds:`, `The following estimate holds for …:`, `We have … for every …`.
+
+\begin{lemma}\label{following}
+Let $a\in\mathbb{R}$ with $0<a<1$. Then the following holds:
+\[ a^3<a. \]
+\end{lemma}
+
+\begin{lemma}\label{followingtrue}
+Let $a\in\mathbb{R}$ with $a>1$. The following is true: $a^2>a$.
+\end{lemma}
+
+\begin{lemma}\label{estimates}
+The following estimate holds for any $x\ge1$:
+\[ x^2\ge x. \]
+\end{lemma}
+
+\begin{lemma}\label{trailing}
+We have
+\[ x^2+1>0 \]
+for every $x\in\mathbb{R}$.
+\end{lemma}
+
+% Words that add nothing.
+
+\begin{lemma}\label{moreover}
+Let $x\in\mathbb{R}$. Then $x^2\ge0$ and, moreover, $x^2+1>0$.
+\end{lemma}
+
+\section{The hypotheses of an earlier result}
+
+\begin{theorem}\label{main}
+Let $x,y\in\mathbb{R}$ with $0\le x\le y$. Then $x^2\le y^2$.
+\end{theorem}
+
+\begin{lemma}\label{under}
+Under the hypotheses of Theorem~\ref{main}, we have $x^3\le y^3$.
+\end{lemma}
+
+\begin{lemma}\label{withsame}
+With the same assumptions and notation of Theorem~\ref{main}, $x\,y\ge0$.
+\end{lemma}
+
+\section{What is not read}
+
+% A second `if` about the letter that the first `If` binds would be read under the first
+% condition: a finding.
+
+\begin{lemma}\label{twoifs}
+If $x>0$, then $x^3>0$, and if $x<0$, then $x^3<0$.
+\end{lemma}
+
+% A constant that the sentence chooses after a variable it may not depend on: a finding.
+
+\begin{lemma}\label{dependingafter}
+For every $x\ge0$ and every $d\ge1$ there is a constant $C>0$ depending only on $d$ such that $x\le x+Cd$.
+\end{lemma}
+
+% At the end of the sentence, `$y\in A$` is what is said of every `$x$`: the two formulas
+% are not one binder.
+
+\begin{lemma}\label{notjoined}
+Let $y\in\mathbb{R}$. For all $x$, $y\in\mathbb{R}$.
+\end{lemma}
+
+\end{document}
