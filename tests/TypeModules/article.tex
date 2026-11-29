@@ -1,0 +1,97 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Modules and vector spaces over a ring or a field that the article binds: a class at two
+% types of the article (the field `types`).
+
+\section{Scalars and vectors}
+
+\begin{lemma}\label{distributive}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $a\in K$ and $v,w\in V$. Then $a(v+w)=av+aw$.
+\end{lemma}
+
+\begin{lemma}\label{module}
+Let $R$ be a ring and let $M$ be an $R$-module. Let $r,s\in R$ and $m\in M$. Then $(r+s)m=rm+sm$ and $1m=m$.
+\end{lemma}
+
+\begin{lemma}\label{associative}
+Let $K$ be a field and let $V$ be a $K$-vector space. Let $a,b\in K$ and $v\in V$. Then $(ab)v=a(bv)$ and $0v=0$.
+\end{lemma}
+
+\begin{lemma}\label{real}
+Let $V$ be a real vector space and let $v\in V$. Then $2v=v+v$.
+\end{lemma}
+
+\section{Linear maps}
+
+\begin{lemma}\label{zero}
+Let $K$ be a field and let $V$ and $W$ be vector spaces over $K$. Let $T\colon V\to W$ be a linear map. Then $T(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{homogeneous}
+Let $K$ be a field, let $V$ and $W$ be $K$-vector spaces and let $T\colon V\to W$ be linear. Then $T(av)=aT(v)$ for all $a\in K$ and $v\in V$.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $R$ be a ring, let $M$ and $N$ be modules over $R$ and let $f\colon M\to N$ be linear. Then $f(m+n)=f(m)+f(n)$ for all $m,n\in M$.
+\end{lemma}
+
+\begin{lemma}\label{kernel}
+Let $K$ be a field, let $V$ and $W$ be vector spaces over $K$ and let $T\colon V\to W$ be a linear map. Then the kernel of $T$ is a subspace of $V$.
+\end{lemma}
+
+\begin{lemma}\label{injective}
+Let $K$ be a field, let $V$ and $W$ be vector spaces over $K$ and let $T\colon V\to W$ be a linear map. Then $T$ is injective if and only if the kernel of $T$ is $\{0\}$.
+\end{lemma}
+
+\section{Subspaces, spans and bases}
+
+\begin{lemma}\label{closed}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $U$ be a subspace of $V$, let $a\in K$ and let $u,w\in U$. Then $u+w\in U$ and $au\in U$.
+\end{lemma}
+
+\begin{lemma}\label{intersection}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $U$ and $W$ be subspaces of $V$. Then $U\cap W$ is a subspace of $V$.
+\end{lemma}
+
+\begin{lemma}\label{span}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $S$ be a subset of $V$. Then the span of $S$ is a subspace of $V$.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $B$ be a basis of $V$. Then $B$ is linearly independent.
+\end{lemma}
+
+\begin{lemma}\label{spanning}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $B$ be a basis of $V$. Then the span of $B$ is $V$.
+\end{lemma}
+
+\begin{lemma}\label{nonzero}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $S$ be a linearly independent subset of $V$. Then $0\notin S$.
+\end{lemma}
+
+\section{Dimension}
+
+\begin{lemma}\label{monotone}
+Let $K$ be a field and let $V$ be a finite-dimensional vector space over $K$. Let $U$ be a subspace of $V$. Then $\dim U\le\dim V$.
+\end{lemma}
+
+\begin{lemma}\label{assumed}
+Let $K$ be a field and let $V$ be a vector space over $K$. Suppose that $V$ is finite-dimensional. Then the dimension of $V$ is $\dim V$.
+\end{lemma}
+
+\section{A notion of the article}
+
+\begin{definition}
+Let $K$ be a field and let $V$ be a vector space over $K$. A subset $S$ of $V$ is called \emph{spanning} if the span of $S$ is $V$.
+\end{definition}
+
+\begin{lemma}\label{every-basis}
+Let $F$ be a field and let $W$ be a vector space over $F$. Then every basis of $W$ is spanning.
+\end{lemma}
+
+\end{document}

@@ -40,7 +40,7 @@ translator's statements (`Model.typedClaims`), and `Doc.holds` takes them for ex
 claims that the compiled document marks. What is proved about such a claim is proved by
 the kernel of the statement that the translator wrote; that this statement says what the
 sentence says rests on the translator, as the meaning of a word rests on its field.
-`tests/Types/Statements.lean` (and `tests/TypeMaps/Statements.lean`, `tests/TypeDefs/Statements.lean`) compares its statements with the ones written by hand in
+`tests/Types/Statements.lean` (and `tests/TypeMaps/Statements.lean`, `tests/TypeDefs/Statements.lean`, `tests/TypeModules/Statements.lean`) compares its statements with the ones written by hand in
 Mathlib's words ([Types with structure in the core](structures-design.md)).
 
 An article may use notions that it does not define and quote results that it does not

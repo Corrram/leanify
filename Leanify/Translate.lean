@@ -242,7 +242,9 @@ partial def parts : Tm → List Tm
 
 /-- A core term with its functions applied (`(fun x => φ x) a` is `φ a`) and without the
 marks of where it is defined (`Tm.guard`: definedness is stated apart, as `meaningfulK`).
-Both leave the statement what it is: Lean's own terms are the same up to `β`. -/
+Both leave the statement what it is: Lean's own terms are the same up to `β`. A part that
+is `True` once the marks are gone is left out (`p ∧ True` is `p`; `p → True` and `∀ x, True`
+are `True`): what a subset of the whole type says of its elements, which the marks kept. -/
 partial def betaNorm : Tm → Tm
   | .app f x =>
     match betaNorm f with
@@ -262,11 +264,15 @@ partial def betaNorm : Tm → Tm
   | .lt x y => .lt (betaNorm x) (betaNorm y)
   | .le x y => .le (betaNorm x) (betaNorm y)
   | .not p => .not (betaNorm p)
-  | .and p q => .and (betaNorm p) (betaNorm q)
+  -- (what is `True` once the marks are gone says nothing: `p ∧ True` is `p`, `p → True` and
+  -- `∀ x, True` are `True`; the condition under which a term is defined is stated apart)
+  | .and p q => Tm.mkAnd (betaNorm p) (betaNorm q)
   | .or p q => .or (betaNorm p) (betaNorm q)
-  | .imp p q => .imp (betaNorm p) (betaNorm q)
+  | .imp p q => (match betaNorm q with
+    | .tt => .tt
+    | q' => .imp (betaNorm p) q')
   | .iff p q => .iff (betaNorm p) (betaNorm q)
-  | .all t b => .all t (betaNorm b)
+  | .all t b => Tm.mkAll t (betaNorm b)
   | .ex t b => .ex t (betaNorm b)
   | .the t b => .the t (betaNorm b)
   | t => t

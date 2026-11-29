@@ -2087,6 +2087,9 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | real inner product space | (Mathlib `InnerProductSpace ℝ`) |
 | hilbert space | a complete inner product space over the real numbers |
 | real hilbert space | a complete real inner product space |
+| module | over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`) |
+| vector space | over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$` (Mathlib `AddCommGroup V`, `Module K V`) |
+| real vector space | over the real numbers (Mathlib `AddCommGroup V`, `Module ℝ V`) |
 | preordered set | (Mathlib `Preorder`) |
 | partially ordered set | (Mathlib `PartialOrder`) |
 | poset | (Mathlib `PartialOrder`) |
@@ -2104,6 +2107,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | connected | (Mathlib `ConnectedSpace`) |
 | discrete | (Mathlib `DiscreteTopology`) |
 | complete | of a metric space or a normed space (Mathlib `CompleteSpace`) |
+| finite-dimensional | of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`) |
+| finite dimensional | (Mathlib `Module.Finite K V`) |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -2126,6 +2131,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | infimum | α | a greatest lower bound (Mathlib `IsGLB`) |
 | greatest element | α | an element of the set that is an upper bound of it (Mathlib `IsGreatest`) |
 | least element | α | (Mathlib `IsLeast`) |
+| subspace | α → Prop | of a vector space: a subset that is a `Submodule K V` of Mathlib |
+| linear subspace | α → Prop | (Mathlib `Submodule K V`) |
+| submodule | α → Prop | of a module (Mathlib `Submodule R M`) |
+| basis | α → Prop | a linearly independent subset that spans the space |
 | map | α → β | a map from one type to another, where its signature was stated before: `$f$ is an open map` |
 | function | α → β | as `map` |
 | injection | α → β | (Mathlib `Function.Injective`) |
@@ -2160,6 +2169,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | strictly increasing | α → β | (Mathlib `StrictMono`) |
 | antitone | α → β | `x ≤ y` implies `f y ≤ f x` (Mathlib `Antitone`) |
 | linear | α → β | of a map between normed spaces over the real numbers (Mathlib `IsLinearMap ℝ`) |
+| linear | α → β | of a map between two modules or vector spaces over the same ring or field `K` (Mathlib `IsLinearMap K`) |
+| linearly independent | α → Prop | of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements) |
 | bounded above | α → Prop | of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`) |
 | bounded below | α → Prop | (Mathlib `BddBelow`) |
 | open | α → Prop | in the topology that the type was bound with (Mathlib `IsOpen`) |
@@ -2193,12 +2204,18 @@ maps `α → β`, between two such types (or from one into the numbers):
 | image of $a$ | (α → β) → β → Prop | of a map: the set of its values (Mathlib `Set.range`) |
 | range of $a$ | (α → β) → β → Prop | (Mathlib `Set.range`) |
 | kernel of $a$ | (α → β) → α → Prop | of a homomorphism of groups: the set of the elements that it sends to `1` |
+| kernel of $a$ | (α → β) → α → Prop | of a linear map between two modules or vector spaces: the set of the elements that it sends to `0` |
+| span of $a$ | (α → Prop) → α → Prop | of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set) |
+| linear span of $a$ | (α → Prop) → α → Prop | (Mathlib `Submodule.span K s`) |
+| dimension of $a$ | (α → Prop) → ℝ | of a vector space or of a subset of one: the dimension of its span, `0` where that is infinite (Mathlib `Module.finrank K`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
 | $\operatorname{@norm}$ | α | `\lVert x\rVert`, `\\|x\\|`: the norm of a normed space (Mathlib `‖x‖`) |
 | $\operatorname{@smul}$ | α | `cx`, `c\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`) |
+| $\operatorname{@smul}$ | α | `cv`, `c\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`) |
 | $\operatorname{@inner}$ | α | `\langle x,y\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`) |
+| $\dim$ | α → Prop | `\dim V`, `\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`) |
 | $\le$ | α | `x\le y` (`x\ge y`) in an ordered set |
 | $<$ | α | `x<y` (`x>y`) |
 | $\operatorname{@image}$ | α → β | `f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`) |
@@ -2248,6 +2265,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | preorder | `Preorder` | `LE`, `LT` |  |
 | partial order | `PartialOrder` | `Preorder` |  |
 | linear order | `LinearOrder` | `PartialOrder` |  |
+| module | `Module` |  |  |
+| finite-dimensional | `Module.Finite` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

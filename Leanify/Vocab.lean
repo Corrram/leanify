@@ -314,8 +314,11 @@ structure TyCon where
   and `[2]` for every numeral from `2` on (`NatCast`). -/
   numerals : List Nat := []
   /-- The types that the class takes before the type it is a structure on (`NormedSpace ℝ E`:
-  `[real]`). -/
+  `[real]`). `par 1` is another type of the article (`Module K V`: the ring or field `K`
+  that a module is over), named where the type is bound (`a vector space over $K$`). -/
   args : List Ty := []
+  /-- The classes that such another type has to have (`Module K V` needs `K` to be a ring). -/
+  argNeeds : List Nat := []
   doc : String := ""
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
@@ -616,7 +619,14 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
       tms.all fun t => (V.needsOf (im t)).all (V.givesClass cls)
   let needsConst (i : Nat) : Bool :=
     ((V.constNeeds.lookup i).getD []).all fun c => V.givesClass cls (c.instPars ts)
-  let okMethod (m : Method) : Bool := ok [m.ty] (m.dom.map ([·]) |>.getD []) && needsConst m.const
+  -- (a method is of the types of its constant and of the classes that the constant needs:
+  -- the scalar multiple of a module is notation on the module, and its constant is of the
+  -- module and the ring of the scalars; the dimension is of the module, over that ring)
+  let okMethod (m : Method) : Bool :=
+    (uses ([m.ty, V.consts.getD m.const .prop] ++ (V.constNeeds.lookup m.const).getD []) (m.dom.map ([·]) |>.getD [])) &&
+    !(it m.ty).hasPar && !(it (V.consts.getD m.const .prop)).hasPar &&
+    (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsOf (im t)).all (V.givesClass cls)) &&
+    needsConst m.const
   let G := V.generic
   let methods := G.methods.filter okMethod
   { V with

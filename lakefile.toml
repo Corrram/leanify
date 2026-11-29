@@ -376,6 +376,14 @@ srcDir = "tests"
 globs = ["TypeDefs.+"]
 
 [[lean_lib]]
+# The field types, continued: modules and vector spaces over a ring or a field that the
+# article binds (a class at two types of the article), linear maps, subspaces, spans, bases
+# and the dimension, with their Lean statements compared with the ones written by hand.
+name = "TypeModules"
+srcDir = "tests"
+globs = ["TypeModules.+"]
+
+[[lean_lib]]
 # The field metricspaces: metrics on R, induced topologies, Cauchy sequences, contractions.
 name = "MetricSpaces"
 srcDir = "tests"

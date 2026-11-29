@@ -5,6 +5,9 @@ tests/TypeDefs/findings.tex:41:1: warning: a word of this noun phrase is a notio
 tests/TypeDefs/findings.tex:45:21: warning: "domain" is a notion that the article defines for a type with the structure `ring`, which $G$ was bound without: sentence not checked
 tests/TypeDefs/findings.tex:49:28: warning: "central" is said of a number here, which is an element of $G$ and of $H$: name the element by a letter ($e\in H$ with $e=1$): sentence not checked
 tests/TypeDefs/findings.tex:53:34: warning: "boolean" is a notion of types that the article defines: it is said of a type that a sentence binds ($R$ is boolean, a boolean ring $R$): sentence not checked
+tests/TypeDefs/findings.tex:61:33: warning: Lemma of-the-subsets is only partly checked: Leanify cannot read 1 of its 2 sentences (line 61); docs/writing.md lists the forms it reads
+tests/TypeDefs/findings.tex:65:33: warning: Lemma of-the-points is only partly checked: Leanify cannot read 1 of its 2 sentences (line 65); docs/writing.md lists the forms it reads
+tests/TypeDefs/findings.tex:69:21: warning: Lemma of-the-elements is only partly checked: Leanify cannot read 1 of its 2 sentences (line 69); docs/writing.md lists the forms it reads
 tests/TypeDefs/findings.tex: 4 definitions, 0 claims
-  results: 13 compiled, 8 failed, 0 prose (of 21)
-  all: 13 compiled, 8 failed, 0 prose (of 21)
+  results: 16 compiled, 8 failed, 3 prose (of 27)
+  all: 16 compiled, 8 failed, 3 prose (of 27)

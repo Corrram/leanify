@@ -26,6 +26,11 @@ table of classes below says, without Mathlib, which notation a type has.
   `Hilbert space` (over the real numbers) with `\|x\|`, `\langle x,y\rangle`, `cx`, `x+y`,
   `0`; `partially ordered set`, `totally ordered set` with `x\le y`, `upper bound of $A$`,
   `supremum of $A$`, `bounded above`; `monotone` and `linear` maps;
+* modules and vector spaces **over a ring or a field that the article binds** (`a vector
+  space $V$ over $K$`, `a $K$-vector space`, `an $R$-module $M$`, `a real vector space`): the
+  type has `AddCommGroup V` and `Module K V`, a class at two types of the article; `av` of a
+  scalar and a vector, linear maps between two over the same ring, `subspace`, `span`,
+  `linearly independent`, `basis`, `finite-dimensional`, `\dim V`;
 * **maps between two types**, bound with their signature (`$f\colon X\to Y$`, `a map $f$
   from $X$ to $Y$`; into the numbers, `$f\colon X\to\mathbb{R}$`): `injective`,
   `surjective`, `bijective`, `continuous`, `open`, `closed`, `uniformly continuous`; the
@@ -97,7 +102,10 @@ def classes : List TyCon := [
   { name := w!"strict order", lean := w!"LT" },                                                          -- 31
   { name := w!"preorder", lean := w!"Preorder", gives := [30, 31] },                                     -- 32
   { name := w!"partial order", lean := w!"PartialOrder", gives := [32] },                                -- 33
-  { name := w!"linear order", lean := w!"LinearOrder", gives := [33] }]                                  -- 34
+  { name := w!"linear order", lean := w!"LinearOrder", gives := [33] },                                  -- 34
+  -- (over another type of the article, `par 1`: the ring or field of the scalars)
+  { name := w!"module", lean := w!"Module", args := [.par 1], needs := [24], argNeeds := [10] },         -- 35
+  { name := w!"finite-dimensional", lean := w!"Module.Finite", args := [.par 1], needs := [35], argNeeds := [10], prop := true }] -- 36
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -105,6 +113,8 @@ def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
 abbrev TOP : Ty := cls 13
 /-- A class over the real numbers at the type `t`: `NormedSpace ℝ t`. -/
 def clsR (c : Nat) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) .real) t
+/-- A class over the type `s` of the article at the type `t`: `Module K V`. -/
+def clsOver (c : Nat) (s : Ty) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) s) t
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
@@ -169,7 +179,18 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ .prop, w!"\\operatorname{StrictMono}", w!"StrictMono", [cls 32, cls 32 Q]),           -- 54
   (PQ ⟶ .prop, w!"\\operatorname{Antitone}", w!"Antitone", [cls 32, cls 32 Q]),               -- 55
   (PQ ⟶ .prop, w!"\\operatorname{Linear}", w!"Leanify.Types.IsLinear",
-    [cls 26, clsR 27, cls 26 Q, clsR 27 Q])]                                                   -- 56
+    [cls 26, clsR 27, cls 26 Q, clsR 27 Q]),                                                   -- 56
+  -- (modules over a ring or field of the article: the scalars are the second type, and for
+  -- a map between two modules the third)
+  (Q ⟶ P ⟶ P, w!"\\cdot", w!"Leanify.Types.smulOf", [cls 10 Q, cls 24, clsOver 35 Q]),        -- 57
+  (PQ ⟶ .prop, w!"\\operatorname{Linear}", w!"Leanify.Types.IsLinearOver",
+    [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),          -- 58
+  -- (of the subsets of a module over the ring `par 1`)
+  (SP ⟶ .prop, w!"\\operatorname{Subspace}", w!"Leanify.Types.IsSubspace", [cls 10 Q, cls 24, clsOver 35 Q]),      -- 59
+  (SP ⟶ SP, w!"\\operatorname{span}", w!"Leanify.Types.spanOf", [cls 10 Q, cls 24, clsOver 35 Q]),                -- 60
+  (SP ⟶ .prop, w!"\\operatorname{LinearIndependent}", w!"Leanify.Types.IsLinearIndep", [cls 10 Q, cls 24, clsOver 35 Q]), -- 61
+  (SP ⟶ .prop, w!"\\operatorname{Basis}", w!"Leanify.Types.IsBasis", [cls 10 Q, cls 24, clsOver 35 Q]),           -- 62
+  (SP ⟶ .real, w!"\\dim", w!"Leanify.Types.dimOf", [cls 10 Q, cls 24, clsOver 35 Q])]                             -- 63
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -198,6 +219,11 @@ def kind (sing plural : Phrase) (cs : List Nat) (doc : String) : Noun :=
 def kindOf (sing plural : Phrase) (cs : List Ty) (doc : String) : Noun :=
   { sing, plural, ty := .kind 0, doc,
     pred := .lam (.kind 0) .tt (cs.foldr (fun c acc => Tm.mkAnd (.inst c) acc) .tt) }
+/-- A noun of types over another type of the article, named after `over` or before the noun
+(`a vector space $V$ over $K$`, `an $R$-module $M$`): the other type is `par 1` in the
+classes. -/
+def kindOver (sing plural : Phrase) (cs : List Ty) (doc : String) : Noun :=
+  { kindOf sing plural cs doc with arg := some ([w!"over"], .kind 1, .tt) }
 /-- An adjective of such a noun: the type has the class `c` too. -/
 def kindAdj (p : Phrase) (c : Nat) (doc : String) : Modifier :=
   { phrase := p, prenominal := true, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (cls c)) }
@@ -270,6 +296,10 @@ def vocab : Vocab where
       kindOf phrase!"real inner product space" phrase!"real inner product spaces" [cls 26, clsR 28] "(Mathlib `InnerProductSpace ℝ`)",
       kindOf phrase!"hilbert space" phrase!"hilbert spaces" [cls 26, clsR 28, cls 29] "a complete inner product space over the real numbers",
       kindOf phrase!"real hilbert space" phrase!"real hilbert spaces" [cls 26, clsR 28, cls 29] "a complete real inner product space",
+      -- (over a ring or a field that the article binds; over the real numbers)
+      kindOver phrase!"module" phrase!"modules" [cls 24, clsOver 35 Q] "over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`)",
+      kindOver phrase!"vector space" phrase!"vector spaces" [cls 24, clsOver 35 Q] "over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$` (Mathlib `AddCommGroup V`, `Module K V`)",
+      kindOf phrase!"real vector space" phrase!"real vector spaces" [cls 24, clsOver 35 .real] "over the real numbers (Mathlib `AddCommGroup V`, `Module ℝ V`)",
       -- (orders)
       kind phrase!"preordered set" phrase!"preordered sets" [32] "(Mathlib `Preorder`)",
       kind phrase!"partially ordered set" phrase!"partially ordered sets" [33] "(Mathlib `PartialOrder`)",
@@ -285,7 +315,12 @@ def vocab : Vocab where
       kindAdj phrase!"hausdorff" 17 "(Mathlib `T2Space`)",
       kindAdj phrase!"connected" 18 "(Mathlib `ConnectedSpace`)",
       kindAdj phrase!"discrete" 19 "(Mathlib `DiscreteTopology`)",
-      kindAdj phrase!"complete" 29 "of a metric space or a normed space (Mathlib `CompleteSpace`)"]
+      kindAdj phrase!"complete" 29 "of a metric space or a normed space (Mathlib `CompleteSpace`)",
+      { phrase := phrase!"finite-dimensional", prenominal := true, ty := .kind 0,
+        pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)),
+        doc := "of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`)" },
+      { phrase := phrase!"finite dimensional", prenominal := true, ty := .kind 0,
+        pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)), doc := "(Mathlib `Module.Finite K V`)" }]
     nouns := [
       { sing := phrase!"element", plural := phrase!"elements", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt),
         arg := some ([w!"of"], SP, elemOf), doc := "an element of a type that a sentence binds, or of a set of them: `g ∈ G`" },
@@ -308,6 +343,11 @@ def vocab : Vocab where
       boundNoun phrase!"infimum" phrase!"infima" (k2 48) "a greatest lower bound (Mathlib `IsGLB`)",
       boundNoun phrase!"greatest element" phrase!"greatest elements" (k2 49) "an element of the set that is an upper bound of it (Mathlib `IsGreatest`)",
       boundNoun phrase!"least element" phrase!"least elements" (k2 50) "(Mathlib `IsLeast`)",
+      -- the subsets of a module or vector space over the ring or field of its scalars
+      subsetNoun phrase!"subspace" phrase!"subspaces" (kk1 59) "of a vector space: a subset that is a `Submodule K V` of Mathlib",
+      subsetNoun phrase!"linear subspace" phrase!"linear subspaces" (kk1 59) "(Mathlib `Submodule K V`)",
+      subsetNoun phrase!"submodule" phrase!"submodules" (kk1 59) "of a module (Mathlib `Submodule R M`)",
+      subsetNoun phrase!"basis" phrase!"bases" (kk1 62) "a linearly independent subset that spans the space",
       -- the maps between two types (`$f\colon X\to Y$`; a map into the numbers, `$f\colon X\to\mathbb{R}$`)
       mapNoun phrase!"map" phrase!"maps" (fun _ => tt) "a map from one type to another, where its signature was stated before: `$f$ is an open map`",
       mapNoun phrase!"function" phrase!"functions" (fun _ => tt) "as `map`",
@@ -342,6 +382,9 @@ def vocab : Vocab where
       mapAdj phrase!"strictly increasing" (kk1 54) "(Mathlib `StrictMono`)",
       mapAdj phrase!"antitone" (kk1 55) "`x ≤ y` implies `f y ≤ f x` (Mathlib `Antitone`)",
       mapAdj phrase!"linear" (kk1 56) "of a map between normed spaces over the real numbers (Mathlib `IsLinearMap ℝ`)",
+      mapAdj phrase!"linear" (fun f => app (lift (.constAt 58 [P, Q, .par 2])) f)
+        "of a map between two modules or vector spaces over the same ring or field `K` (Mathlib `IsLinearMap K`)",
+      preS phrase!"linearly independent" (kk1 61) "of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements)",
       preS phrase!"bounded above" (k1 51) "of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`)",
       preS phrase!"bounded below" (k1 52) "(Mathlib `BddBelow`)",
       preS phrase!"open" (k1 6) "in the topology that the type was bound with (Mathlib `IsOpen`)",
@@ -379,11 +422,22 @@ def vocab : Vocab where
       { name := phrase!"range of $v$", ty := PQ ⟶ SQ, value := .constAt 36 [P, Q], doc := "(Mathlib `Set.range`)" },
       { name := phrase!"kernel of $v$", ty := PQ ⟶ SP, doms := [some (mapP (kk1 38))],
         doc := "of a homomorphism of groups: the set of the elements that it sends to `1`",
-        value := close <| lamT PQ (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => eq (app f x) (lift (.numAt 1 Q)) }]
+        value := close <| lamT PQ (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => eq (app f x) (lift (.numAt 1 Q)) },
+      { name := phrase!"kernel of $v$", ty := PQ ⟶ SP,
+        doms := [some (mapP fun f => app (lift (.constAt 58 [P, Q, .par 2])) f)],
+        doc := "of a linear map between two modules or vector spaces: the set of the elements that it sends to `0`",
+        value := close <| lamT PQ (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => eq (app f x) (lift (.numAt 0 Q)) },
+      { name := phrase!"span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q],
+        doc := "of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set)" },
+      { name := phrase!"linear span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q], doc := "(Mathlib `Submodule.span K s`)" },
+      { name := phrase!"dimension of $v$", ty := SP ⟶ .real, value := .constAt 63 [P, Q],
+        doc := "of a vector space or of a subset of one: the dimension of its span, `0` where that is infinite (Mathlib `Module.finrank K`)" }]
     methods := [
       { ty := P, op := .fn w!"@norm", const := 40, doc := "`\\lVert x\\rVert`, `\\|x\\|`: the norm of a normed space (Mathlib `‖x‖`)" },
       { ty := P, op := .fn w!"@smul", const := 41, doc := "`cx`, `c\\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`)" },
+      { ty := P, op := .fn w!"@smul", const := 57, doc := "`cv`, `c\\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`)" },
       { ty := P, op := .fn w!"@inner", const := 42, doc := "`\\langle x,y\\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`)" },
+      { ty := SP, op := .fn w!"\\dim", const := 63, doc := "`\\dim V`, `\\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`)" },
       { ty := P, op := .le, const := 43, doc := "`x\\le y` (`x\\ge y`) in an ordered set" },
       { ty := P, op := .lt, const := 44, doc := "`x<y` (`x>y`)" },
       { ty := PQ, op := .fn w!"@image", const := 34, doc := "`f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`)" },

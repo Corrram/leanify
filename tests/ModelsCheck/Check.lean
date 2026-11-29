@@ -760,6 +760,13 @@ example : ∀ {α : Type} {β : Type} [(Preorder α)] [(Preorder β)], ((α → 
 example : ∀ {α : Type} {β : Type} [(Preorder α)] [(Preorder β)], ((α → β) → Prop) := @StrictMono
 example : ∀ {α : Type} {β : Type} [(Preorder α)] [(Preorder β)], ((α → β) → Prop) := @Antitone
 example : ∀ {α : Type} {β : Type} [(NormedAddCommGroup α)] [((NormedSpace ℝ) α)] [(NormedAddCommGroup β)] [((NormedSpace ℝ) β)], ((α → β) → Prop) := @Leanify.Types.IsLinear
+example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module β) α)], (β → (α → α)) := @Leanify.Types.smulOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(Ring γ)] [(AddCommGroup α)] [((Module γ) α)] [(AddCommGroup β)] [((Module γ) β)], ((α → β) → Prop) := @Leanify.Types.IsLinearOver
+example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module β) α)], ((α → Prop) → Prop) := @Leanify.Types.IsSubspace
+example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module β) α)], ((α → Prop) → (α → Prop)) := @Leanify.Types.spanOf
+example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module β) α)], ((α → Prop) → Prop) := @Leanify.Types.IsLinearIndep
+example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module β) α)], ((α → Prop) → Prop) := @Leanify.Types.IsBasis
+example : ∀ {α : Type} {β : Type} [(Ring β)] [(AddCommGroup α)] [((Module β) α)], ((α → Prop) → ℝ) := @Leanify.Types.dimOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -827,6 +834,8 @@ example {α : Type}  : Type := PartialOrder α
 example {α : Type} [PartialOrder α] : Preorder α := inferInstance
 example {α : Type}  : Type := LinearOrder α
 example {α : Type} [LinearOrder α] : PartialOrder α := inferInstance
+example {α : Type} {β : Type} [Ring β] [AddCommGroup α] : Type := Module β α
+example {α : Type} {β : Type} [Ring β] [AddCommGroup α] [Module β α] : Prop := Module.Finite β α
 example : (Field ℝ) := inferInstance
 example : (MetricSpace ℝ) := inferInstance
 

@@ -156,6 +156,27 @@ with `Vocab.globNeeds` for the classes): a notion of a type is an adjective or a
 types (`a reduced ring`, `a domain`), a notion of two objects a noun or a phrase of the
 objects of every type with the structures.
 
+### A class at two types of the article
+
+`Let $K$ be a field and let $V$ be a vector space over $K$` binds `V` with the classes
+`AddCommGroup V` and `Module K V`: the second is a class over another type that the article
+bound. In the table of classes it is one whose argument before the type is `par 1`
+(`TyCon.args`), with the classes that this other type has to have (`argNeeds`: a ring). The
+noun names the other type after `over` or before itself (`a $K$-vector space`), and the
+class is stated at it where the type is bound. Nothing else changes: the type is the same
+type where it is bound again with the same letter over the same field, a property over the
+field is a class at both (`Module.Finite K V`), and the translator writes `[Module K V]`
+after `[AddCommGroup V]`, with `K` bound before `V`.
+
+Notation between the two types is read like the words about maps: an entry with the two
+parameters `par 0` (the module) and `par 1` (the scalars), read for this pair of types when
+the module is bound (`av` is `a • v`, `\dim V` is over `K`). A map between two modules over
+the same ring has an entry with three parameters, the two modules and the ring
+(`IsLinearMap K T`), read when the map is read and both have a class over the same type.
+A definition of the article about `V` over `K` is used at `W` over `F`: the types of the
+definition that no argument names are read from the classes of the ones that are named
+(`Module K V` at `W` is `Module F W`).
+
 ### Checking while writing stays without Mathlib
 
 `leanify check` decides from the table of classes, by closure, whether a notation is
@@ -197,6 +218,8 @@ one rule for each construction of the core language:
 * a set is a `Set X`, an element of it `x ∈ U`; a set built from sets is written `U ∩ V`,
   `Uᶜ`, `Set.univ` where that is the same set by definition (the translator checks it),
   and `x ↦ g (f x)` is written `g ∘ f` in the same way;
+* a part of a statement that is `True` is left out (`p ∧ True` is `p`; `p → True` and
+  `∀ x, True` are `True`): what a subset of the whole type says of its elements;
 * everything else is the Lean construction of the same name.
 
 It is deterministic, it makes no choice (the compiler has fixed the term) and proves
@@ -213,8 +236,8 @@ takes them for exactly the claims that the compiled document marks
 the audit of what a proof may use.
 
 **What keeps it honest.** It is small (some 300 lines of rules), and
-`tests/Types/Statements.lean`, `tests/TypeMaps/Statements.lean` and
-`tests/TypeDefs/Statements.lean` compare the statement of every claim and definition of
+`tests/Types/Statements.lean`, `tests/TypeMaps/Statements.lean`,
+`tests/TypeDefs/Statements.lean` and `tests/TypeModules/Statements.lean` compare the statement of every claim and definition of
 the test articles with the statement written by hand in Mathlib's words, by `rfl`, and prove a number of them by Mathlib's own lemma (`mul_inv_rev`,
 `IsClosed.isCompact`, `dist_triangle`, `continuous_def`).
 
@@ -265,9 +288,11 @@ trust in the translator by a longer proof, and can be built beside it.
    read.
 4. **Nouns of the sample**, a line each. Done: normed, Banach, inner product and Hilbert
    spaces over the real numbers (`‖x‖`, `c • x`, `inner ℝ x y`, linear maps), and ordered
-   sets (`≤`, bounds, least upper bounds, monotone maps). Next: spaces over the complex
-   numbers, modules over a ring of the article (a class at two bound types), graded rings
-   and modules, measurable spaces and measures on a type, lattices.
+   sets (`≤`, bounds, least upper bounds, monotone maps); and, with `tests/TypeModules`,
+   modules and vector spaces over a ring or a field of the article (a class at two bound
+   types: scalar multiples, linear maps, subspaces, spans, bases, the dimension). Next:
+   spaces over the complex numbers, algebras, graded rings and modules, measurable spaces
+   and measures on a type, lattices.
    Measured on the sample: the results whose first sentence is read.
 5. **Types that depend on numbers**, and with them vectors, matrices and random vectors
    as Mathlib has them.

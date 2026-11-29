@@ -211,7 +211,9 @@ Further fields cover other branches of mathematics:
   two such types or into the numbers (`$f\colon X\to Y$`, `a map from $X$ to $Y$`):
   `injective`, `surjective`, `bijective`, `continuous`, `open`, `closed`, `homeomorphism`,
   `isometry`, `homomorphism` of groups and of rings, `isomorphism`, `g\circ f`, `f(A)`,
-  `f^{-1}(B)`, the image, the range and the kernel. A definition of the article about such
+  `f^{-1}(B)`, the image, the range and the kernel; modules and vector spaces over a ring or
+  a field that the article binds (`a vector space $V$ over $K$`, `an $R$-module $M$`, `av`,
+  linear maps, subspaces, spans, bases, `finite-dimensional`, `\dim V`). A definition of the article about such
   a type is read at every type with the same structures (`central` of the elements of a
   group, `A ring $R$ is called reduced if …`, `Every boolean ring is reduced.`), and a
   property of a type that is a class of Mathlib is said of the type (`Every compact metric

@@ -2031,6 +2031,8 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
     V.generic.mods.map (fun m => (m.ty, m.pred, m.phrase)) ++
     V.generic.nouns.flatMap (fun n => [(n.ty, n.pred, n.sing), (n.ty, n.pred, n.plural)])
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+  -- (a word that is also said of maps between two modules over one ring, a third type)
+  let overSame : Bool := entries.any fun (_, pred, phrase) => starts phrase && pred.anyTy (Ty.hasParAt 2)
   for (ty, pred, phrase) in entries do
     if starts phrase then
       -- (a word about maps between two types, where no signature says between which)
@@ -2052,7 +2054,8 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
               let tname ← Elab.tyName (args.getLast?.getD (.par 0))
               let ws := phrase.filterMap fun i => match i with | .w w => some w | _ => none
               fail E.finding (quoted ws ++ w!" needs the structure `" ++ cname ++ w!"` on " ++ tname ++ w!", and " ++ tname ++
-                w!" was bound without it: bind it with that structure, or say in which structure that the article names it is meant")
+                w!" was bound without it: bind it with that structure, or say in which structure that the article names it is meant" ++
+                (if overSame then w!" (of modules and vector spaces, it is said of a map between two over the same ring or field)" else []))
 
 /-- What a predicate of a type says of it: the classes that it asks (`fun G : kind 0 => inst
 (Group (par 0))`), and what else it says (a notion of types that the article defines, at the
@@ -2084,10 +2087,23 @@ modifiers. Of two classes of which one gives the other, the one that gives it is
 abelian group has one multiplication, that of `CommGroup`); two classes that give the same
 class and are not such a pair would be two structures of that class on the type, and are
 refused. `none`: not such a phrase. -/
-def kindPhrase? (np : List Chunk) (anon : Bool := false) : M (Option BindInfo) := do
+def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) : M (Option BindInfo) := do
   let V := (← get).vocab
   let G := V.generic
   if G.kinds.isEmpty then return none
+  -- a noun of types over another type of the article (`a vector space $V$ over $K$`, `a
+  -- $K$-vector space $V$`, `an $R$-module $M$`): the letter of the other type, apart
+  let preps : List Codes := (G.kinds.flatMap fun n => (n.arg.map (·.1)).getD []).eraseDups
+  let (np, over) : List Chunk × Option Codes := match np with
+    | .m [.id k] :: .p 45 :: rest => (rest, some k)
+    | _ =>
+      match (List.range np.length).find? fun i => i > 0 && (match (np[i]? : Option Chunk), (np[i + 1]? : Option Chunk) with
+          | some (Chunk.w p), some (Chunk.m [.id _]) => preps.contains p
+          | _, _ => false) with
+      | some i => match np[i + 1]? with
+        | some (.m [.id k]) => (np.take i ++ np.drop (i + 2), some k)
+        | _ => (np, none)
+      | none => (np, none)
   -- (`every boolean ring`, with `anon`: a type without a letter)
   let np := if anon && !(np.any fun c => match c with | .m _ | .d _ _ => true | _ => false) then
     np ++ [.m [.id w!"\\everytype"]] else np
@@ -2129,16 +2145,39 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) : M (Option BindInfo) :
       match nounAt cs with
       | some (n, v, ms) => some (acc, n, v, ms)
       | none =>
-        match G.kindMods.findSome? fun m => if !m.prenominal || !noSlot m.phrase then none else
+        -- (the adjective with the most words: `finite-dimensional` before `finite`)
+        let cands := G.kindMods.filterMap fun m => if !m.prenominal || !noSlot m.phrase then none else
             match matchPhrase m.phrase cs with
             | some (none, r) => some (m, r)
-            | _ => none with
+            | _ => none
+        match cands.foldl (fun (best : Option (Modifier × List Chunk)) c => match best with
+            | some b => if c.1.phrase.length > b.1.phrase.length then some c else best
+            | none => some c) none with
         | some (m, r) => pre f r (acc ++ [m])
         | none => none
   let some (pres, n, vts, posts) := pre 8 np [] | return none
   let some v := varName vts | return none
+  -- the other type: a type in force, of the scope or of the result (or the real numbers,
+  -- which the noun names itself)
+  let other : Option Ty ← match n.arg, over with
+    | none, none => pure none
+    | none, some _ => return none
+    | some _, none =>
+      fail E.finding (quoted (n.sing.filterMap fun i => match i with | .w w => some w | _ => none) ++
+        w!" is over a ring or a field that the article binds: name it (… $" ++ v ++ w!"$ over $K$, after `Let $K$ be a field`)")
+    | some _, some k => do
+      let st ← get
+      let found : Option Nat := match Elab.lookupLocal outer k with
+        | some (_, .kind m) => some m
+        | _ => (st.envBinders ++ st.fixed.map (·.2)).findSome? fun b =>
+            if b.name == k then (match b.ty with | .kind m => some m | _ => none) else none
+      match found with
+      | some m => pure (some (Ty.tvar m))
+      | none => fail E.finding (w!"$" ++ k ++ w!"$ is no ring or field that the article has bound: bind it first (Let $" ++ k ++ w!"$ be a field.)")
   let some said := ([n.pred] ++ (pres ++ posts).map (·.pred)).mapM kindParts | fail E.unsupported
-  let cls := (said.flatMap (·.1)).eraseDups
+  let cls := ((said.flatMap (·.1)).eraseDups).map fun c => match other with
+    | some s => c.instPars [.par 0, s]
+    | none => c
   -- (what a word that the article defines says of the type: `a reduced ring $R$`)
   let others := said.flatMap (·.2)
   let conOf (t : Ty) : Option Nat := t.conApp.map (·.1)
@@ -2160,11 +2199,28 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) : M (Option BindInfo) :
     if let some c := conOf a then
       for need in ((V.tycons[c]?).map (·.needs)).getD [] do
         let needTy : Ty := match a with | .tapp _ x => V.classAt need x | _ => .tcon need
+        -- (a class over the other type needs its classes over that type too)
+        let needTy := match a.conApp with
+          | some (_, [s, _]) => needTy.instPars [.par 0, s]
+          | _ => needTy
         if !V.givesClass kept needTy then
           fail E.finding (w!"`" ++ name a ++ w!"` is said of a type with the structure `" ++
             (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")
+      -- (a class over another type: that type has what the class asks of it, a ring)
+      if let (some (_, [s, _]), some (Ty.tvar m)) := (a.conApp, other) then
+        if s == .tvar m then
+          for need in ((V.tycons[c]?).map (·.argNeeds)).getD [] do
+            if !V.givesClass (← Elab.classesOf m) (V.classAt need s) then
+              fail E.finding (w!"`" ++ name a ++ w!"` is over a type with the structure `" ++
+                (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName s) ++ w!" was bound without")
   let k ← Elab.bindType v (kept.filter (!isProp ·))
   let at_ : List Ty := kept.map (Ty.instPars [.tvar k])
+  -- (a type over another: the notation between the two, `av` of a scalar and a vector, is
+  -- read from here on)
+  for c in at_ do
+    if let some (j, [s, _]) := c.conApp then
+      if ((V.tycons[j]?).map (·.args)) == some [.par 1] && s != .tvar k then
+        Elab.ensureMaps (.fn (.tvar k) s)
   -- a notion of the article is said of a type with the structures that it was defined with
   let others := others.map (Tm.instPars [.tvar k])
   for o in others do
@@ -2179,7 +2235,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) : M (Option BindInfo) :
 /-- Read a noun phrase (without its determiner). -/
 def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   -- a noun of types: `a group $G$`
-  if let some b ← kindPhrase? np then return b
+  if let some b ← kindPhrase? np false outer then return b
   -- a map with its signature between types that the article binds (`a homomorphism
   -- $\varphi\colon G\to H$`): the words of the vocabulary about maps are read between its two
   -- types from here on
@@ -6197,13 +6253,19 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   if !others.isEmpty || cls.isEmpty then return none
   let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycons[c]?).map (·.prop)).getD false
   if !cls.all isProp then return none
-  let at_ := cls.map (Ty.instPars [.tvar k])
   -- (a property of a structure that is there)
   let have_ ← Elab.classesOf k
+  -- (a property over the other type of the structure, `finite-dimensional` over the scalars
+  -- of the vector space)
+  let scalars : List Ty := have_.filterMap fun c => match c.conApp with
+    | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
+    | _ => none
+  let at_ := cls.map (Ty.instPars ([.tvar k] ++ scalars.take 1))
+  if at_.any Ty.hasPar then return none
   for a in at_ do
     if let some (c, args) := a.conApp then
       for need in ((V.tycons[c]?).map (·.needs)).getD [] do
-        if !V.givesClass have_ (V.classAt need (args.getLast?.getD (.tvar k))) then
+        if !V.givesClass have_ ((V.classAt need (args.getLast?.getD (.tvar k))).instPars ([.par 0] ++ scalars.take 1)) then
           fail E.finding (quoted name ++ w!" is said of a type with the structure `" ++
             (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
   pure (some (Elab.conjAll (at_.map Tm.inst)))

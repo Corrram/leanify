@@ -9485,6 +9485,12 @@ def nestedAlts (avoid : List Codes) (s : Sentence) : List Sent := Id.run do
       | some (.m ts) => sigName ts
       | _ => none
     if vi == 0 || !((rest.take vi).all fun c => match c with | .w _ | .p 45 => true | _ => false) then none
+    -- (a letter after a preposition is the object of a complement, `every subset of $X$`, and
+    -- not the letter of the noun phrase: the claim is about the subsets, not about `X`)
+    if (match rest[vi - 1]? with
+        | some (.w w) => [w!"of", w!"in", w!"on", w!"over", w!"to", w!"from", w!"with", w!"at", w!"by", w!"for", w!"containing",
+            w!"than", w!"modulo", w!"dividing", w!"through", w!"between", w!"without", w!"into", w!"onto", w!"under", w!"except"].contains w
+        | _ => false) then none
     let ii ← rest.findIdx? fun c => match c with
       | .w w => [w!"is", w!"has", w!"satisfies", w!"divides", w!"lies", w!"belongs", w!"contains", w!"equals"].contains w
       | _ => false

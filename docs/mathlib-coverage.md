@@ -151,7 +151,8 @@ are types and structures on types. The core language has these since November 20
 with the classes of Mathlib, maps between them, and definitions of the article that hold
 for every such type (`A ring $R$ is called reduced if …`, `Every boolean ring is
 reduced.`). What these fields need beyond that are types built from types (`Subgroup G`,
-`G →* H`, quotients) and types that depend on numbers.
+`G →* H`, quotients) and types that depend on numbers. Modules and vector spaces over a ring
+or a field of the article are read (`tests/TypeModules`).
 
 ## Part 4: wordings met more than once
 

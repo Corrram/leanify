@@ -219,7 +219,10 @@ def modelsFile : List String :=
       if !(named l && ok t) then none
       -- (a constant written for every type: for all types, with the classes it needs)
       else if parCount t > 0 then
-        let pars := " ".intercalate ((List.range (parCount t)).map fun j => "{" ++ leanTy V (.par j) ++ " : Type}")
+        -- (the type parameters of its type and of the classes it needs: the scalars of a
+        -- linear map are in its classes alone)
+        let np := (((V.constNeeds.lookup i).getD []).map parCount).foldl max (parCount t)
+        let pars := " ".intercalate ((List.range np).map fun j => "{" ++ leanTy V (.par j) ++ " : Type}")
         let needs := " ".intercalate (((V.constNeeds.lookup i).getD []).map fun c => "[" ++ leanTy V c ++ "]")
         some s!"example : ∀ {pars} {needs}, {leanTy V t} := @{Codes.toString l}"
       else some s!"example : {leanTy V t} := {Codes.toString l}"
@@ -229,7 +232,16 @@ def modelsFile : List String :=
       " ".intercalate ([Codes.toString x.lean] ++ x.args.map (leanTy V) ++ ["α"])
     let cls := V.tycons.flatMap fun c =>
       let L := at_ c
-      let needs := " ".intercalate (c.needs.map fun g => "[" ++ ((V.tycons[g]?).map at_).getD "" ++ "]")
+      -- (a class over another type of the article, `Module β α`: that type and its classes)
+      let other := if c.args.any Ty.hasPar then
+          "{β : Type} " ++ " ".intercalate (c.argNeeds.map fun g => "[" ++ ((V.tycons[g]?).map fun x => Codes.toString x.lean ++ " β").getD "" ++ "]") ++ " "
+        else ""
+      -- (what it needs, with what that needs: `Module.Finite β α` needs `Module β α`, which
+      -- needs `AddCommGroup α`)
+      let rec allNeeds : Nat → List Nat → List Nat
+        | 0, gs => gs
+        | f + 1, gs => (gs.flatMap fun g => allNeeds f (((V.tycons[g]?).map (·.needs)).getD []) ++ [g]).eraseDups
+      let needs := other ++ " ".intercalate ((allNeeds 4 c.needs).map fun g => "[" ++ ((V.tycons[g]?).map at_).getD "" ++ "]")
       [if c.prop then "example {α : Type} " ++ needs ++ " : Prop := " ++ L
        else "example {α : Type} " ++ needs ++ " : Type := " ++ L] ++
       -- (the binders of a structure of the class: what it needs, then itself)

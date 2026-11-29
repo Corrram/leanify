@@ -723,8 +723,17 @@ def ensureMaps (t : Ty) : M Unit := do
   if !bound a then return
   if !(bound b || st.vocab.tyClasses.any fun e => e.1 == b) then return
   if st.tyMaps.any fun e => e.2.1 == a && e.2.2 == b then return
-  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)],
-                vocab := st.vocab.withMaps (st.tyVars.map fun (e : Codes × List Ty) => e.2) a b }
+  let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+  let V := st.vocab.withMaps classes a b
+  -- (two modules over the same ring or field: the entries about the maps between them that
+  -- name the scalars, a third type, are read with it)
+  let scalars (t : Ty) : List Ty := (V.classesAt classes t).filterMap fun c => match c.conApp with
+    | some (k, [s, _]) => if ((V.tycons[k]?).map (·.args)) == some [.par 1] then some s else none
+    | _ => none
+  let common := (scalars a).filter (scalars b).contains
+  let V := common.foldl (fun (V : Vocab) s =>
+    V.instancesFor [a, b, s] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes s)) V
+  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
 
 /-- The classes of a type that the article binds. -/
 def classesOf (n : Nat) : M (List Ty) := do
@@ -926,12 +935,20 @@ def asReal (p : Tm × Ty) : M Tm := coerce p.1 p.2 .real
 /-- `a op b` with an operand of a vocabulary's type: that type's method `op`, a real
 operand being an element of the type; `a/b` is defined when `b` is not `0`. -/
 def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
-  -- a number times an element of a type that the article binds, which has a multiplication
-  -- by numbers and no product of its own (`cx` in a normed space): the scalar multiple
-  if op == .mul && a.2 == .real then
+  -- a scalar times an element of a type that the article binds, which has a multiplication
+  -- by scalars and no product of its own (`cx` in a normed space, `av` in a vector space over
+  -- a field `K` for `a` in `K`): the scalar multiple; a numeral is a scalar
+  if op == .mul && a.2 != b.2 then
     if let .tvar _ := b.2 then
-      if (← method b.2 .mul).isNone && (← method b.2 (.fn w!"@smul")).isSome then
-        return ← callMethod b.2 (.fn w!"@smul") [a.1, b.1]
+      if (← method b.2 .mul).isNone then
+        if let some (_, .fn s _) ← method b.2 (.fn w!"@smul") then
+          if a.2 == s || a.2 == .real then
+            let c ← if a.2 == s then pure a.1 else coerce a.1 a.2 s
+            return ← callMethod b.2 (.fn w!"@smul") [c, b.1]
+          -- (an element of another type of the article before it: no scalar of this one)
+          if let .tvar _ := a.2 then
+            fail E.finding (w!"an element of " ++ (← tyName a.2) ++ w!" stands before an element of " ++ (← tyName b.2) ++
+              w!", whose scalars are the elements of " ++ (← tyName s) ++ w!": the product of the two has no meaning in the vocabulary")
   let mixed := (← ownTy a.2) && (← ownTy b.2) && a.2 != b.2
   -- an element of one type acting on an element of another (`AX` of a matrix and a random
   -- vector): the method `@act` of the second type for the first
@@ -990,10 +1007,13 @@ def typesInForce : M (List Nat) := do
 
 /-- Whether the type `m` of the article has the structures that the definitions about the
 type `n` are stated with: the classes that `n` was bound with, each given by those of `m`. -/
-def hasClassesOf (m n : Nat) : M Bool := do
+def hasClassesOf (m n : Nat) (σ : List (Nat × Ty) := []) : M Bool := do
   let st ← get
   let cls (k : Nat) : List Ty := ((st.tyVars[k]?).map (·.2)).getD []
-  pure ((cls n).all fun c => st.vocab.givesClass (cls m) (c.substTvars [(n, .tvar m)]))
+  -- (a class over another type of the definition, `Module K V`: at the type that is there
+  -- for it, `σ`)
+  let σ := if σ.isEmpty then [(n, Ty.tvar m)] else σ
+  pure ((cls n).all fun c => st.vocab.givesClass (cls m) (c.substTvars σ))
 
 /-- The name of the definition `i` of the article, for findings: its symbol, or the words of
 the notion. -/
@@ -1015,9 +1035,9 @@ def globAt (i : Nat) (ty : Ty) (doms : List (Option Tm)) (σ : List (Nat × Ty))
   let st ← get
   for (n, t) in σ do
     if let .tvar m := t then
-      if !(← hasClassesOf m n) then
+      if !(← hasClassesOf m n σ) then
         let cls (k : Nat) : List Ty := ((st.tyVars[k]?).map (·.2)).getD []
-        let missing := (cls n).filter fun c => !st.vocab.givesClass (cls m) (c.substTvars [(n, .tvar m)])
+        let missing := (cls n).filter fun c => !st.vocab.givesClass (cls m) (c.substTvars σ)
         let names := missing.filterMap fun c => c.conApp.bind fun (k, _) => (st.vocab.tycons[k]?).map fun tc => w!"`" ++ tc.name ++ w!"`"
         fail E.finding ((← globName i) ++ w!" is defined for " ++
           (← tyName (.tvar n)) ++ w!" with the structure " ++ (names.intersperse w!", ").flatten ++ w!", and " ++ (← tyName t) ++
@@ -1044,6 +1064,23 @@ def globAtArgs (i : Nat) (ty : Ty) (doms : List (Option Tm)) (tys : List Ty) :
     | .fn a b, _ :: ts => a :: doms' b ts
     | _, _ => []
   let some σ := fit ty tys [] | return (.glob i, ty, doms)
+  -- the types of the definition that no argument names and the structures of the named ones
+  -- do: the field `K` of a vector space `V` over `K` is the field `F` where `V` is a vector
+  -- space `W` over `F` (the class of the same kind on the other type, at its types)
+  let cls (k : Nat) : List Ty := ((st.tyVars[k]?).map (·.2)).getD []
+  let σ : List (Nat × Ty) := σ.foldl (fun acc (e : Nat × Ty) => match e.2 with
+    | .tvar m =>
+      (cls e.1).foldl (fun acc c => match c.conApp with
+        | some (j, args) =>
+          if args.length < 2 then acc else
+          ((cls m).findSome? fun c' => match c'.conApp with
+            | some (j', args') =>
+              if j' == j && args'.length == args.length then
+                (args.zip args').foldlM (fun a (pq : Ty × Ty) => Ty.matchTvars ns pq.1 pq.2 a) acc
+              else none
+            | none => none).getD acc
+        | none => acc) acc
+    | _ => acc) σ
   -- a type of these arguments that no argument names (numerals only)
   let open_ := ((doms' ty tys).flatMap Ty.tvars).eraseDups.filter fun n => ns.contains n && (σ.lookup n).isNone
   let mut σ := σ
@@ -3339,6 +3376,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         if let some t := symTy then
           let b ← propOf f ((v, t) :: sc) pf' (.quant isAll rest dom body)
           return (if isAll then .all t b else .ex t b, .prop)
+        -- (a type that the article binds, `for all $a\in K$ and $v\in V$`: every element of it)
+        if let .id n := dom then
+          if let some (_, .kind k) := lookupLocal sc n then
+            let b ← propOf f ((v, .tvar k) :: sc) pf' (.quant isAll rest dom body)
+            return (if isAll then .all (.tvar k) b else .ex (.tvar k) b, .prop)
         let elTy : Option Ty ← match dom with
           | .id n => match lookupLocal sc n with
             | some (_, .fn a .prop) => pure (if isBase a then some a else none)

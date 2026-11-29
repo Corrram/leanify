@@ -14,6 +14,8 @@ import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Order.Bounds.Defs
 import Mathlib.Order.Monotone.Defs
 import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.RingTheory.Finiteness.Defs
 
 /-! # The meaning of the field `types`
 
@@ -59,6 +61,8 @@ noncomputable abbrev norm [Norm α] (x : α) : ℝ := ‖x‖
 noncomputable abbrev smul [NormedAddCommGroup α] [NormedSpace ℝ α] (c : ℝ) (x : α) : α := c • x
 /-- The inner product, with real values. -/
 noncomputable abbrev inner [NormedAddCommGroup α] [InnerProductSpace ℝ α] (x y : α) : ℝ := Inner.inner ℝ x y
+/-- The multiple of an element of a module by a scalar of its ring. -/
+abbrev smulOf {β : Type} [Ring β] [AddCommGroup α] [Module β α] (c : β) (x : α) : α := c • x
 abbrev le [LE α] (x y : α) : Prop := x ≤ y
 abbrev lt [LT α] (x y : α) : Prop := x < y
 
@@ -78,6 +82,27 @@ abbrev IsUniformContinuous [MetricSpace α] [MetricSpace β] (f : α → β) : P
 /-- A linear map between normed spaces over the real numbers (Mathlib's `IsLinearMap ℝ`). -/
 abbrev IsLinear [NormedAddCommGroup α] [NormedSpace ℝ α] [NormedAddCommGroup β] [NormedSpace ℝ β]
     (f : α → β) : Prop := IsLinearMap ℝ f
+/-! Of the subsets of a module: the ring of the scalars is written out (`IsSubspace K U`),
+since no argument names it. -/
+
+/-- A subset that is a submodule: a linear subspace. -/
+def IsSubspace (β : Type) [Ring β] [AddCommGroup α] [Module β α] (U : Set α) : Prop :=
+  ∃ p : Submodule β α, (p : Set α) = U
+/-- The span of a subset, as a set. -/
+def spanOf (β : Type) [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Set α := (Submodule.span β s : Set α)
+/-- The elements of a subset are linearly independent. -/
+def IsLinearIndep (β : Type) [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Prop :=
+  LinearIndependent β (fun x : s => (x : α))
+/-- A basis as a subset: linearly independent, and its span is the whole module. -/
+def IsBasis (β : Type) [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Prop :=
+  LinearIndependent β (fun x : s => (x : α)) ∧ Submodule.span β s = ⊤
+/-- The dimension of the span of a subset (of the whole module: of the module); `0` where
+it is infinite, as Mathlib's `Module.finrank`. -/
+noncomputable def dimOf (β : Type) [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : ℝ :=
+  (Module.finrank β (Submodule.span β s) : ℝ)
+/-- A linear map between two modules over the same ring (Mathlib's `IsLinearMap`). -/
+abbrev IsLinearOver {γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β]
+    (f : α → β) : Prop := IsLinearMap γ f
 /-- `f` is the map of a homomorphism of monoids. -/
 def IsMonoidHom [Monoid α] [Monoid β] (f : α → β) : Prop := ∃ φ : α →* β, ⇑φ = f
 /-- `f` is the map of a homomorphism of groups. -/

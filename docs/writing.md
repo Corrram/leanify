@@ -180,6 +180,11 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `$\|x\|$`, `$\|x+y\|\le\|x\|+\|y\|$`, `$cx$`, `$2x$`, `$\langle x,y\rangle$`, `$d(x,0)$`, `$x-y$`, `$0$`; `a linear map $T\colon E\to F$` | the norm, the multiple by a real number (`c • x`), the inner product (`inner ℝ x y`), the distance of the norm; a linear map between normed spaces is Mathlib's `IsLinearMap ℝ T` |
 | `Let $P$ be a partially ordered set.` (`poset`), `a preordered set`, `a totally ordered set` (`linearly ordered`) | the type has Mathlib's `PartialOrder`, `Preorder`, `LinearOrder` |
 | `$x\le y$`, `$x<y$`, `an upper bound of $A$`, `a lower bound`, `a least upper bound of $A$` (`supremum`), `a greatest lower bound` (`infimum`), `a greatest element of $A$`, `a least element`, `$A$ is bounded above` (`below`), `a monotone map $f\colon P\to Q$`, `strictly monotone`, `antitone` | the order of the type; `x ∈ upperBounds A`, `IsLUB A x`, `IsGLB`, `IsGreatest`, `IsLeast`, `BddAbove A`; `Monotone f`, `StrictMono f`, `Antitone f` |
+| `Let $K$ be a field and let $V$ be a vector space over $K$.`, `a $K$-vector space $V$`, `Let $R$ be a ring and let $M$ be an $R$-module.` (`a module over $R$`), `Let $V$ and $W$ be vector spaces over $K$.`, `a real vector space` | **over a ring or a field that the article binds**: the type has Mathlib's `AddCommGroup V` and `Module K V`, a class at two types of the article. The ring or field is bound first, by a sentence or a phrase before (`Let $K$ be a field`); `a vector space $V$` without it is a finding |
+| `$av$`, `$a(v+w)=av+aw$`, `$(r+s)m$`, `$1m=m$`, `$0v=0$`, `$2v$` | a scalar before a vector: `a • v`. A numeral before a vector is a scalar (`(1 : R) • m`, `(0 : K) • v`); an element of another ring is a finding |
+| `a linear map $T\colon V\to W$`, `$T$ is linear`, `the kernel of $T$` | between two modules or vector spaces over the same ring or field: Mathlib's `IsLinearMap K T`; the kernel is `{v | T v = 0}` |
+| `a subspace $U$ of $V$` (`linear subspace`, `submodule`), `the span of $S$` (`linear span`), `$S$ is linearly independent`, `a basis $B$ of $V$` | subsets: a subspace is a subset that is a `Submodule K V` of Mathlib (`∃ p : Submodule K V, ↑p = U`), the span is `Submodule.span K S` as a set, `LinearIndependent K` of the elements, and a basis is a linearly independent subset whose span is the whole space |
+| `a finite-dimensional vector space $V$ over $K$`, `Suppose that $V$ is finite-dimensional.`, `$\dim V$`, `$\dim U$`, `the dimension of $V$` | `[Module.Finite K V]`; the dimension is Mathlib's `Module.finrank K` of the span (of the whole space: of the space), a number that is `0` where the space is not finite-dimensional |
 
 A word that needs a structure is read where the type was bound with it. Elsewhere the
 finding names the word, the structure and the type: after `Let $X$ be a set`, `$U$ is
@@ -195,8 +200,16 @@ structure and the type: `"central" is defined for $G$ with the structure `group`
 was bound without it`. A numeral names no type: `$1$ is central` is said of the one type
 in force that has the structures (of `H` in a result about a group `H`), and with two such
 types (`Let $G$ and $H$ be groups. Then $1$ is central.`) it is not read; name the element
-by a letter (`let $e\in H$ with $e=1$`). `tests/TypeDefs` has these definitions with their
-Lean statements, and `tests/TypeDefs/findings.tex` the findings.
+by a letter (`let $e\in H$ with $e=1$`). A definition about a vector space `V` over a field
+`K` is read at a vector space `W` over a field `F`: the field is read from the structure of
+the space. `tests/TypeDefs` has these definitions with their Lean statements, and
+`tests/TypeDefs/findings.tex` the findings; `tests/TypeModules` has modules and vector
+spaces.
+
+What is said of every object of a noun phrase with a complement is said of these objects:
+`every subset of $X$ is compact` is `∀ A : Set X, IsCompact A`. A word that cannot be said
+of them (`every subset of $X$ is Hausdorff`, `every point of $X$ is compact`) leaves the
+sentence unread; it is not said of `X` instead.
 
 Not read yet with this field: subgroups and other substructures as objects, the statement
 that two structures are isomorphic, sequences of elements of a type, spaces over the complex
