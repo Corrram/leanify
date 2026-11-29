@@ -636,18 +636,31 @@ def classesAt (V : Vocab) (classes : List (List Ty)) : Ty → List Ty
 def withMaps (V : Vocab) (classes : List (List Ty)) (a b : Ty) : Vocab :=
   V.instancesFor [a, b] (V.classesAt classes a ++ V.classesAt classes b)
 
-/-- The vocabulary of an article that has bound the types `tyVars` (the letter and the
-classes of each, in the order in which it bound them) and has read maps between the types
-`tyMaps` (each with the number of types bound when its first map was read, in the order in
-which they were read): the entries written for every type are read at each type, and those
-written for two types between the types of each pair, in the order in which `Elab.bindType`
-and `Elab.ensureMaps` did so. The vocabulary of a compiler state is the article's
-vocabulary with the types and maps read so far. -/
-def withTypes (V : Vocab) (tyVars : List (Codes × List Ty)) (tyMaps : List (Nat × Ty × Ty) := []) : Vocab :=
-  let classes := tyVars.map fun (e : Codes × List Ty) => e.2
-  let maps (k : Nat) (V : Vocab) : Vocab :=
-    (tyMaps.filter fun e => e.1 == k).foldl (fun V (e : Nat × Ty × Ty) => V.withMaps classes e.2.1 e.2.2) V
-  tyVars.zipIdx.foldl (fun V (e : (Codes × List Ty) × Nat) => maps (e.2 + 1) (V.instancesAt (.tvar e.2) e.1.2)) V
+/-- `V` with the entries of `D` after its own: the vocabulary of a compiler state that has
+read more types or maps than the state before it, whose vocabulary is `V`. Reading a type or
+a map only adds entries (`instancesFor`), so the audit writes the vocabulary of each state
+as the one before with the new entries as they stand, and the kernel computes the entries
+of a type once, where the type is bound, and not again in every sentence after it. -/
+def plus (V D : Vocab) : Vocab :=
+  { V with
+    adjectives := V.adjectives ++ D.adjectives
+    nouns := V.nouns ++ D.nouns
+    mods := V.mods ++ D.mods
+    notions := V.notions ++ D.notions
+    methods := V.methods ++ D.methods
+    methodTys := V.methodTys ++ D.methodTys
+    symbols := V.symbols ++ D.symbols }
+
+/-- The entries that `W` has after those of `V`, where `W` is `V` with more types or maps
+read (`W = V.plus (V.entriesAfter W)`). -/
+def entriesAfter (V W : Vocab) : Vocab :=
+  { adjectives := W.adjectives.drop V.adjectives.length
+    nouns := W.nouns.drop V.nouns.length
+    mods := W.mods.drop V.mods.length
+    notions := W.notions.drop V.notions.length
+    methods := W.methods.drop V.methods.length
+    methodTys := W.methodTys.drop V.methodTys.length
+    symbols := W.symbols.drop V.symbols.length }
 
 /-- A reading with the names of the vocabulary's types (`\mathsf{T}_{k}` is the `k`-th). -/
 def texTypes (V : Vocab) (s : String) : String :=

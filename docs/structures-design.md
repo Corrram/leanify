@@ -108,10 +108,13 @@ map $f$ from $X$ to $Y$`), and what is said of it is Mathlib's notion of functio
 * **The entries of a pair are read only when a map of the pair is.** An article that binds
   ten types has a hundred pairs of them, and reading every entry about maps between all of
   them made the kernel's audit of the test article run out of memory. The state of the
-  compiler records the pairs it has read maps between (`St.tyMaps`), each with the number
-  of types bound at that moment, and `Vocab.withTypes` rebuilds the vocabulary of a state
-  from the article's vocabulary, the types and these pairs, in the order in which the
-  compiler read them. So the state that the kernel computes is the state written down.
+  compiler records the pairs it has read maps between (`St.tyMaps`).
+* **In the audit, the entries of a type are computed once.** Binding a type or reading a
+  map only adds entries to the vocabulary of the compiler's state. The audit writes the
+  vocabulary of a state as a constant: the vocabulary of the state before, with the new
+  entries as they stand (`Vocab.plus`). The kernel computes the entries of a type where the
+  sentence binds it, compares them with those written down, and reads them as they stand in
+  every sentence after it.
 * **A noun without a signature is said of a subject**: `$f$ is a homomorphism` is the noun
   of the type of `f`, among the nouns `homomorphism` of all pairs of types
   (`St.subjTyPreset`). `Let $f$ be a map.` has neither and is a finding that asks for the

@@ -99,11 +99,6 @@ def articleVocab (ns : Name) : CoreM Vocab := do
 (so that the vocabulary is not repeated in every literal). -/
 def cstateExpr (vocab : Expr) (c : CState) : Expr :=
   let stE := toExpr { c.st with vocab := {} }
-  -- (with the types that the article has bound so far, at which the entries written for
-  -- every type are read, and the pairs of them between which it has read a map:
-  -- `Vocab.withTypes`)
-  let vocab := if c.st.tyVars.isEmpty then vocab
-    else mkApp3 (Lean.mkConst ``Vocab.withTypes) vocab (toExpr c.st.tyVars) (toExpr c.st.tyMaps)
   let stE := match stE.getAppFn, stE.getAppArgs with
     | f, args => if h : 0 < args.size then mkAppN f (args.set 0 vocab) else stE
   mkApp4 (Lean.mkConst ``CState.mk) stE (toExpr c.idx) (toExpr c.outcomesRev) (toExpr c.proofs)
@@ -330,11 +325,21 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   let cstateTy := Lean.mkConst ``CState
   let mut cs : CState := { st := { vocab := V } }
   defineExpr (ns ++ nm "cstate0") cstateTy (cstateExpr vocabE cs)
+  -- (the vocabulary of the states: the article's, and once sentences have bound types or read
+  -- maps between them, a constant for that vocabulary with the entries read at them, written
+  -- as they stand after the vocabulary before, `Vocab.plus`)
+  let mut vocabNow : Expr := vocabE
   for i in [0:m] do
     let part := (ss.drop (i * size)).take size
     defineLiteral (ns ++ nm s!"sents{i}") part
+    let before := cs.st.vocab
     cs := compileAll envs cs part
-    defineExpr (ns ++ nm s!"cstate{i+1}") cstateTy (cstateExpr vocabE cs)
+    let added := before.entriesAfter cs.st.vocab
+    if added != ({} : Vocab) then
+      defineExpr (ns ++ nm s!"vocab{i+1}") (Lean.mkConst ``Vocab)
+        (mkApp2 (Lean.mkConst ``Vocab.plus) vocabNow (toExpr added))
+      vocabNow := Lean.mkConst (ns ++ nm s!"vocab{i+1}")
+    defineExpr (ns ++ nm s!"cstate{i+1}") cstateTy (cstateExpr vocabNow cs)
     timed s!"sentences chunk {i}" do
       kernelEq (ns ++ nm s!"run{i}")
         (← `(compileAll $(id `envs) $(id (nm s!"cstate{i}")) $(id (nm s!"sents{i}"))))
