@@ -13,7 +13,7 @@ tests/Verbs/article.tex:56:1: info: claim 10: \exists x\in \mathbb{R},\ \operato
 tests/Verbs/article.tex:60:1: info: claim 11: \exists x\in \mathbb{R},\ \operatorname{dominates}(x,7)
 tests/Verbs/article.tex:64:1: info: claim 12: \neg (\exists x\in \mathbb{R},\ (x\in \mathbb{Z}\land x<0)\land \operatorname{dominates}(x,7))
 tests/Verbs/article.tex:68:1: info: claim 13: \exists x\in \mathbb{R},\ (x\in \mathbb{Z}\land 0<x)\land \operatorname{dominates}(3,x)
-tests/Verbs/article.tex:72:1: info: claim 14: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ \top\land \operatorname{dominates}(x,y)
+tests/Verbs/article.tex:72:1: info: claim 14: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ \operatorname{dominates}(x,y)
 tests/Verbs/article.tex:76:1: info: claim 15: \neg (\exists x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \operatorname{dominates}(x,y))
 tests/Verbs/article.tex:80:1: info: claim 16: \forall x\in \mathbb{R},\ \operatorname{dominates}(x,1)\Rightarrow \operatorname{dominates}(x,0)
 tests/Verbs/article.tex:84:1: info: claim 17: \exists x\in \mathbb{R},\ x\in \mathbb{Z}\land \operatorname{dominates}(x,2)\land \operatorname{dominates}(5,x)
@@ -46,6 +46,36 @@ tests/Verbs/article.tex:180:38: info: claim 34: \forall X\in \mathrm{Type},\ \op
 tests/Verbs/article.tex:184:21: info: claim 35: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{splits}(y)\Rightarrow \text{commutes with}(y,1))
 tests/Verbs/article.tex:188:52: info: claim 36: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{centralizes}(1,y))
 tests/Verbs/article.tex:192:40: info: claim 37: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{annihilates}(y,z)\land \neg (y=0)\Rightarrow z=0)
-tests/Verbs/article.tex: 10 definitions, 38 claims
-  results: 65 compiled, 0 failed, 0 prose (of 65)
-  all: 65 compiled, 0 failed, 0 prose (of 65)
+tests/Verbs/article.tex:200:1: info: claim 38: \operatorname{dominates}(5,3)
+tests/Verbs/article.tex:204:1: info: claim 39: \neg \operatorname{dominates}(3,5)
+tests/Verbs/article.tex:208:1: info: claim 40: \forall x\in \mathbb{R},\ \operatorname{dominates}(0,x)\Rightarrow x<0
+tests/Verbs/article.tex:212:1: info: claim 41: \forall x\in \mathbb{R},\ \operatorname{dominates}(x,1)\Rightarrow 0<x
+tests/Verbs/article.tex:216:42: info: claim 42: \forall x\in \mathbb{R},\ \operatorname{dominates}(x,2)\Rightarrow \operatorname{dominates}(x,1)
+tests/Verbs/article.tex:220:46: info: claim 43: \forall x\in \mathbb{R},\ \operatorname{dominates}(x,2)\Rightarrow 2<x
+tests/Verbs/article.tex:224:1: info: claim 44: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow \operatorname{dominates}(x,0)
+tests/Verbs/article.tex:228:27: info: claim 45: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ \operatorname{dominates}(y,x)
+tests/Verbs/article.tex:232:1: info: claim 46: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land x<0\Rightarrow \neg \operatorname{dominates}(x,0)
+tests/Verbs/article.tex:236:1: info: claim 47: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land x<0\Rightarrow \neg \operatorname{dominates}(x,0)
+tests/Verbs/article.tex:240:1: info: claim 48: \exists x\in \mathbb{R},\ \forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0<y\Rightarrow \operatorname{dominates}(y,x)
+tests/Verbs/article.tex:244:38: info: claim 49: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{fixes}(y,1))
+tests/Verbs/article.tex:248:38: info: claim 50: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \text{commutes with}(z,y)\Rightarrow \operatorname{fixes}(y,z))
+tests/Verbs/article.tex:252:21: info: claim 51: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{fixes}(y,1))
+tests/Verbs/article.tex:256:91: info: claim 52: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \text{commutes with}(z,y)\Rightarrow \operatorname{fixes}(y,z))
+tests/Verbs/article.tex:262:27: info: claim 53: \forall x\in \mathbb{R},\ (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0<y\Rightarrow \operatorname{dominates}(y,x))\Rightarrow x\le 0
+tests/Verbs/article.tex:266:27: info: claim 54: \forall x\in \mathbb{R},\ (\exists y\in \mathbb{R},\ (y\in \mathbb{Z}\land 0<y)\land \operatorname{dominates}(y,x))\Rightarrow (\exists y\in \mathbb{R},\ \operatorname{dominates}(y,x))
+tests/Verbs/article.tex:270:27: info: claim 55: \forall x\in \mathbb{R},\ \neg (\exists y\in \mathbb{R},\ (y\in \mathbb{Z}\land 0<y)\land \operatorname{dominates}(y,x))\Rightarrow 0<x
+tests/Verbs/article.tex:274:1: info: claim 56: \neg (\forall x\in \mathbb{R},\ \operatorname{dominates}(x,0))
+tests/Verbs/article.tex:278:1: info: claim 57: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow \operatorname{dominates}(x,0)
+tests/Verbs/article.tex:278:1: info: claim 58: \exists x\in \mathbb{R},\ \operatorname{dominates}(x,7)
+tests/Verbs/article.tex:282:1: info: claim 59: \forall x\in \mathbb{R},\ \operatorname{dominates}(x,1)\Rightarrow 1<x
+tests/Verbs/article.tex:286:1: info: claim 60: \exists x\in \mathbb{R},\ \forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0<y\Rightarrow \operatorname{dominates}(y,x)
+tests/Verbs/article.tex:290:21: info: claim 61: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \operatorname{splits}(1)
+tests/Verbs/article.tex:290:21: info: claim 62: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{splits}(y)\Rightarrow \text{commutes with}(y,1))
+tests/Verbs/article.tex:294:38: info: claim 63: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ (\forall z\in X,\ \text{commutes with}(z,y))\Rightarrow (\forall z\in X,\ \operatorname{fixes}(z,y)))
+tests/Verbs/article.tex:302:1: info: claim 64: \neg \operatorname{dominates}(1,3)\land \neg \operatorname{dominates}(2,3)
+tests/Verbs/article.tex:306:1: info: claim 65: \neg \operatorname{dominates}(1,3)\land \neg \operatorname{dominates}(1,4)
+tests/Verbs/article.tex:310:1: info: claim 66: \neg \operatorname{dominates}(1,3)\land \neg \operatorname{dominates}(1,4)
+tests/Verbs/article.tex:314:1: info: claim 67: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow \neg \operatorname{dominates}(0,x)
+tests/Verbs/article.tex: 10 definitions, 68 claims
+  results: 105 compiled, 0 failed, 0 prose (of 105)
+  all: 105 compiled, 0 failed, 0 prose (of 105)

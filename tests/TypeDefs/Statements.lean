@@ -121,4 +121,17 @@ example : claim30 = (∀ (G : Type) [Group G], (∀ g : G, g ^ 2 = 1) → ∀ a 
 example : claim31 = (∀ (K : Type) [Field K] (a b : K), a * b = b * a) := rfl
 example : claim32 = (∀ (G : Type) [Group G], (¬∀ a b : G, a * b = b * a) → ∃ g : G, ¬g = 1) := rfl
 
+/-! ## A type without a letter (`there is a trivial group`, `there is no null field`): some
+type, or no type, with the classes of the noun -/
+
+example : @null = fun (R : Type) [Ring R] => ∀ x : R, x = 0 := rfl
+example : claim33 = (∃ (G : Type) (_ : Group G), trivial G) := rfl
+-- (`there is a group that is not trivial`)
+example : claim34 = (∃ (G : Type) (_ : Group G), ¬trivial G) := rfl
+example : claim35 = (¬∀ (G : Type) [Group G], trivial G) := rfl
+example : claim36 = (∃ (R : Type) (_ : Ring R), boolean R) := rfl
+example : claim37 = (∃ (R : Type) (_ : Ring R), null R) := rfl
+-- (the ring of a field)
+example : claim38 = (¬∃ (K : Type) (_ : Field K), null K) := rfl
+
 end TypeDefs.Stated

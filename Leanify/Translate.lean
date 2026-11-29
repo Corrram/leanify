@@ -160,12 +160,20 @@ def claimNames (C : Ctx) (shift : Nat) (vars : List Codes) : List (Nat × Name) 
     | some n => if acc.any (·.2 == n) || tyNames.contains n then acc else acc ++ [(i + shift, n)]
     | none => acc) [])
 
-/-- The name of the type `n` of the article: its letter, where that is a Lean identifier. -/
+/-- The name of the type `n` of the article: its letter, where that is a Lean identifier. A
+type without such a letter (`there is a trivial group`, `$G'$`) has a Greek letter, the first
+for the first such type of the article. -/
 def typeName (C : Ctx) (n : Nat) : Name :=
+  let isLetter (k : Codes) : Bool :=
+    let s := Codes.toString k
+    !s.isEmpty && s.all Char.isAlpha
   match C.tyVars[n]? with
   | some (k, _) =>
-    let s := Codes.toString k
-    if !s.isEmpty && s.all Char.isAlpha then Name.mkSimple s else Name.mkSimple s!"T{n}"
+    if isLetter k then Name.mkSimple (Codes.toString k) else
+    let rank := ((C.tyVars.take n).filter fun (k', _) => !isLetter k').length
+    match #["α", "β", "γ", "δ", "ε", "ζ", "η", "θ"][rank]? with
+    | some g => Name.mkSimple g
+    | none => Name.mkSimple s!"T{n}"
   | none => Name.mkSimple s!"T{n}"
 
 /-- A constant by its Lean name, at universe levels that Lean finds. -/

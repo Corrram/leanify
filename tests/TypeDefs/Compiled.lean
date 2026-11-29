@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def TypeDefs.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article TypeDefs "article.tex" "fnv1a64:5966bc9c24ef7a81" with TypeDefs.vocabulary
+#leanify_article TypeDefs "article.tex" "fnv1a64:89fc648dad470617" with TypeDefs.vocabulary

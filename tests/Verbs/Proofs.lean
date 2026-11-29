@@ -70,7 +70,7 @@ theorem proof12 : obligation12 := ⟨True.intro, fun ⟨x, ⟨_, hx⟩, h⟩ => 
   linarith⟩
 theorem proof13 : obligation13 := ⟨True.intro,
   ⟨1, ⟨⟨1, by norm_num⟩, by norm_num⟩, by show (1 : ℝ) + 1 ≤ 3; norm_num⟩⟩
-theorem proof14 : obligation14 := ⟨True.intro, fun x => ⟨x - 1, True.intro, by show x - 1 + 1 ≤ x; linarith⟩⟩
+theorem proof14 : obligation14 := ⟨True.intro, fun x => ⟨x - 1, by show x - 1 + 1 ≤ x; linarith⟩⟩
 theorem proof15 : obligation15 := ⟨True.intro, fun ⟨x, h⟩ => by
   have h : x + 1 ≤ x := h x
   linarith⟩
@@ -119,5 +119,94 @@ theorem proof35 : obligation35 := ⟨True.intro, fun _ _ a _ => by show a * 1 = 
 theorem proof36 : obligation36 := ⟨True.intro, fun _ _ _ a _ => by simp⟩
 /-- A field has no zero divisors. -/
 theorem proof37 : obligation37 := ⟨True.intro, fun _ _ _ _ ⟨h, ha⟩ => (mul_eq_zero.mp h).resolve_left ha⟩
+
+/-! ## The verb in its other forms -/
+
+/-- A positive integer is at least `1`. -/
+theorem one_le_of_isInt {y : ℝ} (hi : Leanify.Prelude.isInt y) (hy : 0 < y) : 1 ≤ y := by
+  obtain ⟨k, hk⟩ := hi
+  subst hk
+  have h0 : (0 : ℤ) < k := by exact_mod_cast hy
+  have h1 : (1 : ℤ) ≤ k := by omega
+  exact_mod_cast h1
+
+theorem proof38 : obligation38 := ⟨True.intro, by show (3 : ℝ) + 1 ≤ 5; norm_num⟩
+theorem proof39 : obligation39 := ⟨True.intro, by show ¬((5 : ℝ) + 1 ≤ 3); norm_num⟩
+theorem proof40 : obligation40 := ⟨True.intro, fun x h => by
+  have h : x + 1 ≤ 0 := h
+  linarith⟩
+theorem proof41 : obligation41 := ⟨True.intro, fun x h => by
+  have h : (1 : ℝ) + 1 ≤ x := h
+  linarith⟩
+theorem proof42 : obligation42 := ⟨True.intro, fun x h => by
+  have h : (2 : ℝ) + 1 ≤ x := h
+  show (1 : ℝ) + 1 ≤ x
+  linarith⟩
+theorem proof43 : obligation43 := ⟨True.intro, fun x h => by
+  have h : (2 : ℝ) + 1 ≤ x := h
+  linarith⟩
+theorem proof44 : obligation44 := ⟨True.intro, fun y ⟨hi, hy⟩ => by
+  show (0 : ℝ) + 1 ≤ y
+  have := one_le_of_isInt hi hy
+  linarith⟩
+theorem proof45 : obligation45 := ⟨True.intro, fun x => ⟨x + 1, by show x + 1 ≤ x + 1; exact le_refl _⟩⟩
+theorem proof46 : obligation46 := ⟨True.intro, fun y ⟨_, hy⟩ h => by
+  have h : (0 : ℝ) + 1 ≤ y := h
+  linarith⟩
+theorem proof47 : obligation47 := ⟨True.intro, fun y ⟨_, hy⟩ h => by
+  have h : (0 : ℝ) + 1 ≤ y := h
+  linarith⟩
+theorem proof48 : obligation48 := ⟨True.intro, ⟨0, fun y ⟨hi, hy⟩ => by
+  show (0 : ℝ) + 1 ≤ y
+  have := one_le_of_isInt hi hy
+  linarith⟩⟩
+theorem proof49 : obligation49 := ⟨True.intro, fun _ _ a => by show a * 1 * a⁻¹ = 1; simp⟩
+/-- `a b a⁻¹ = b` if `b a = a b`. -/
+theorem proof50 : obligation50 := ⟨True.intro, fun _ _ _ _ h => mul_inv_eq_iff_eq_mul.mpr (Eq.symm h)⟩
+theorem proof51 : obligation51 := ⟨True.intro, fun _ _ a => by show a * 1 * a⁻¹ = 1; simp⟩
+theorem proof52 : obligation52 := ⟨True.intro, fun _ _ _ _ h => mul_inv_eq_iff_eq_mul.mpr (Eq.symm h)⟩
+
+/-! ## Every, some and no object in a longer sentence -/
+
+theorem proof53 : obligation53 := ⟨True.intro, fun x h => by
+  have h1 : x + 1 ≤ 1 := h 1 ⟨⟨1, by norm_num⟩, by norm_num⟩
+  linarith⟩
+theorem proof54 : obligation54 := ⟨True.intro, fun _ ⟨y, _, h⟩ => ⟨y, h⟩⟩
+theorem proof55 : obligation55 := ⟨True.intro, fun x h => by
+  by_contra hx
+  exact h ⟨1, ⟨⟨1, by norm_num⟩, by norm_num⟩, by show x + 1 ≤ 1; linarith⟩⟩
+theorem proof56 : obligation56 := ⟨True.intro, fun h => by
+  have h : (0 : ℝ) + 1 ≤ 0 := h 0
+  linarith⟩
+theorem proof57 : obligation57 := ⟨True.intro, fun y ⟨hi, hy⟩ => by
+  show (0 : ℝ) + 1 ≤ y
+  have := one_le_of_isInt hi hy
+  linarith⟩
+theorem proof58 : obligation58 := ⟨True.intro, ⟨8, by show (7 : ℝ) + 1 ≤ 8; norm_num⟩⟩
+theorem proof59 : obligation59 := ⟨True.intro, fun x h => by
+  have h : (1 : ℝ) + 1 ≤ x := h
+  linarith⟩
+theorem proof60 : obligation60 := ⟨True.intro, ⟨0, fun y ⟨hi, hy⟩ => by
+  show (0 : ℝ) + 1 ≤ y
+  have := one_le_of_isInt hi hy
+  linarith⟩⟩
+theorem proof61 : obligation61 := ⟨True.intro, fun H _ => by show (1 : H) ^ 2 = 1; simp⟩
+theorem proof62 : obligation62 := ⟨True.intro, fun _ _ a _ => by show a * 1 = 1 * a; simp⟩
+theorem proof63 : obligation63 := ⟨True.intro, fun _ _ _ h b => mul_inv_eq_iff_eq_mul.mpr (h b)⟩
+
+/-! ## Neither, and not any -/
+
+theorem proof64 : obligation64 := ⟨True.intro, by
+  show ¬((3 : ℝ) + 1 ≤ 1) ∧ ¬((3 : ℝ) + 1 ≤ 2)
+  norm_num⟩
+theorem proof65 : obligation65 := ⟨True.intro, by
+  show ¬((3 : ℝ) + 1 ≤ 1) ∧ ¬((4 : ℝ) + 1 ≤ 1)
+  norm_num⟩
+theorem proof66 : obligation66 := ⟨True.intro, by
+  show ¬((3 : ℝ) + 1 ≤ 1) ∧ ¬((4 : ℝ) + 1 ≤ 1)
+  norm_num⟩
+theorem proof67 : obligation67 := ⟨True.intro, fun y ⟨_, hy⟩ h => by
+  have h : y + 1 ≤ 0 := h
+  linarith⟩
 
 end Verbs.Proofs

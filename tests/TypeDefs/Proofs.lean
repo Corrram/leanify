@@ -1,5 +1,8 @@
 import TypeDefs.Article
 import Mathlib.Algebra.Group.Commute.Basic
+import Mathlib.Algebra.Group.Int.Units
+import Mathlib.Algebra.Group.PUnit
+import Mathlib.Algebra.Ring.PUnit
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Topology.UniformSpace.Compact
 
@@ -107,5 +110,19 @@ theorem proof32 : obligation32 := ⟨True.intro, fun _ _ h => by
     have ha : a = 1 := by by_contra ha; exact hne ⟨a, ha⟩
     have hb : b = 1 := by by_contra hb; exact hne ⟨b, hb⟩
     rw [ha, hb]⟩
+
+/-! ## A type without a letter -/
+
+theorem defined10 : wellDefined10 := True.intro
+/-- The group with one element. -/
+theorem proof33 : obligation33 := ⟨True.intro, ⟨PUnit, inferInstance, fun _ => rfl⟩⟩
+/-- The units of the integers: `-1` is not `1`. -/
+theorem proof34 : obligation34 := ⟨True.intro, ⟨ℤˣ, inferInstance, fun h => absurd (h (-1)) (by decide)⟩⟩
+theorem proof35 : obligation35 := ⟨True.intro, fun h => absurd (h ℤˣ (-1)) (by decide)⟩
+/-- The ring with one element. -/
+theorem proof36 : obligation36 := ⟨True.intro, ⟨PUnit, inferInstance, fun _ => rfl⟩⟩
+theorem proof37 : obligation37 := ⟨True.intro, ⟨PUnit, inferInstance, fun _ => rfl⟩⟩
+/-- In a field `1` is not `0`. -/
+theorem proof38 : obligation38 := ⟨True.intro, fun ⟨_, _, h⟩ => one_ne_zero (h 1)⟩
 
 end TypeDefs.Proofs

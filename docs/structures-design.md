@@ -282,8 +282,9 @@ letter is the Greek letter, a subscript of digits is written low (`x₁`), prime
 names are those of the article only: a letter that the reading of a sentence made for a noun
 phrase without one (`every element of $H$`) is none, and a variable that a formula binds
 inside the statement has a letter that no claim of the article uses for a variable, so that
-it does not read as one of them. The names say nothing: the statements are the same terms,
-and the comparisons by `rfl` do not see them.
+it does not read as one of them. A type without a letter (`There is a trivial group.`,
+`Every boolean ring is reduced.`) has a Greek letter, `∃ α inst, trivial α`. The names say
+nothing: the statements are the same terms, and the comparisons by `rfl` do not see them.
 
 ## What the first version does not do
 
@@ -292,7 +293,6 @@ and the comparisons by `rfl` do not see them.
 * **A definition about a structure that the article names** (`Let $\tau$ be a topology on
   $X$. A subset is called …`) takes the structure by its letter, as before, and is not
   read for another one.
-* **`There is a trivial group.`**: a type without a letter is read after `every` only.
 * **Maps from the numbers into a type** (`$\gamma\colon\mathbb{R}\to X$`), and so
   sequences of elements of a type: a sequence is a function of the numbers that is meant
   on the natural numbers, and Mathlib's notions of functions would speak of its values

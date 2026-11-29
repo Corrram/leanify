@@ -175,7 +175,9 @@ only reason some statement was not read.
 - pronouns for the objects of the sentence before (`their sum`, `its inverse`).
 
 Done (29 November 2026), each for every vocabulary: a verb that the article defines (step
-2.2); `$φ$ implies [that] $ψ$` as a claim and
+2.2), in its forms after `is … by` and on `-ing`, in a clause of a longer sentence, and with
+`neither … nor`, `not … or`, `not … any`; a type without a letter after `there is` (`There is
+a trivial group.`, `There is no null field.`); `$φ$ implies [that] $ψ$` as a claim and
 as the condition of a notion; a condition after the object of a phrase that follows the
 formula (`$φ$ for every $x\in A$ with $ψ$`); the negation of a notion that the article
 defines (`$x$ is not NAME`, `nonNAME`); the subject of a notion with the complement of its

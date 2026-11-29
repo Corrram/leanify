@@ -94,4 +94,57 @@ example : claim36 = (∀ (H : Type) [Group H] (B : Set H), centralizes 1 B) := r
 -- (the ring of a field)
 example : claim37 = (∀ (K : Type) [Field K] (a b : K), annihilates a b ∧ ¬a = 0 → b = 0) := rfl
 
+/-! ## The verb in its other forms: after `is` and before `by` (the subject and the object
+change places), and on `-ing` -/
+
+-- (`$3$ is dominated by $5$`)
+example : claim38 = dominates 5 3 := rfl
+example : claim39 = ¬dominates 3 5 := rfl
+-- (`every real number dominated by $0$`, `every real number dominating $1$`)
+example : claim40 = (∀ x : ℝ, dominates 0 x → x < 0) := rfl
+example : claim41 = (∀ x : ℝ, dominates x 1 → 0 < x) := rfl
+-- (`Let $x$ be a real number dominating $2$`, `… that dominates $2$`: a hypothesis on `x`)
+example : claim42 = (∀ x : ℝ, dominates x 2 → dominates x 1) := rfl
+example : claim43 = (∀ x : ℝ, dominates x 2 → 2 < x) := rfl
+-- (`is dominated by every positive integer`, `by some real number`)
+example : claim44 = (∀ y : ℝ, isInt y ∧ 0 < y → dominates y 0) := rfl
+example : claim45 = (∀ x : ℝ, ∃ y : ℝ, dominates y x) := rfl
+-- (`is not dominated by any negative integer`, `is dominated by no negative integer`: by none)
+example : claim46 = (∀ y : ℝ, isInt y ∧ y < 0 → ¬dominates y 0) := rfl
+example : claim47 = (∀ y : ℝ, isInt y ∧ y < 0 → ¬dominates y 0) := rfl
+-- (`there is a real number dominated by every positive integer`)
+example : claim48 = (∃ x : ℝ, ∀ y : ℝ, isInt y ∧ 0 < y → dominates y x) := rfl
+example : claim49 = (∀ (H : Type) [Group H] (a : H), fixes a 1) := rfl
+-- (`every element of $H$ commuting with $a$ is fixed by $a$`)
+example : claim50 = (∀ (H : Type) [Group H] (a b : H), commutesWith b a → fixes a b) := rfl
+example : claim51 = (∀ (H : Type) [Group H] (a : H), fixes a 1) := rfl
+-- (`let $b$ be an element of $H$ that commutes with $a$`)
+example : claim52 = (∀ (H : Type) [Group H] (a b : H), commutesWith b a → fixes a b) := rfl
+
+/-! ## Every, some and no object in a clause of a longer sentence -/
+
+example : claim53 = (∀ x : ℝ, (∀ y : ℝ, isInt y ∧ 0 < y → dominates y x) → x ≤ 0) := rfl
+example : claim54 = (∀ x : ℝ, (∃ y : ℝ, (isInt y ∧ 0 < y) ∧ dominates y x) → ∃ y : ℝ, dominates y x) := rfl
+example : claim55 = (∀ x : ℝ, (¬∃ y : ℝ, (isInt y ∧ 0 < y) ∧ dominates y x) → 0 < x) := rfl
+-- (`not every real number dominates $0$`)
+example : claim56 = (¬∀ x : ℝ, dominates x 0) := rfl
+-- (two clauses with `and`: two claims)
+example : claim57 = (∀ x : ℝ, isInt x ∧ 0 < x → dominates x 0) := rfl
+example : claim58 = (∃ x : ℝ, dominates x 7) := rfl
+example : claim59 = (∀ x : ℝ, dominates x 1 → 1 < x) := rfl
+example : claim60 = (∃ y : ℝ, ∀ x : ℝ, isInt x ∧ 0 < x → dominates x y) := rfl
+example : claim61 = (∀ (H : Type) [Group H], splits (1 : H)) := rfl
+example : claim62 = (∀ (H : Type) [Group H] (a : H), splits a → commutesWith a 1) := rfl
+example : claim63 = (∀ (H : Type) [Group H] (a : H),
+    (∀ b : H, commutesWith b a) → ∀ b : H, fixes b a) := rfl
+
+/-! ## `not` with a sense that the sentence states: neither of two, none of the objects -/
+
+example : claim64 = (¬dominates 1 3 ∧ ¬dominates 2 3) := rfl
+example : claim65 = (¬dominates 1 3 ∧ ¬dominates 1 4) := rfl
+-- (`does not dominate $3$ or $4$`: neither)
+example : claim66 = (¬dominates 1 3 ∧ ¬dominates 1 4) := rfl
+-- (`does not dominate any positive integer`: none of them)
+example : claim67 = (∀ x : ℝ, isInt x ∧ 0 < x → ¬dominates 0 x) := rfl
+
 end Verbs.Stated
