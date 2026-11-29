@@ -870,7 +870,8 @@ form they stand for before the sentence is read, so they are read as that form:
 | `$φ$ as soon as $ψ$` | `$φ$ whenever $ψ$` |
 | `If $x$ is positive, then so is $y$.`, `If $x$ and $y$ are positive, then so is $xy$.` | `If $x$ is positive, then $y$ is positive.` |
 | `Let $x>0$ be given.`, `Let $x>0$ be arbitrary.` | `Let $x>0$.` |
-| `Let $x,y\in A$ be such that $φ$.`, `Let $x,y\in A$ satisfy $φ$.` | `Let $x,y\in A$ such that $φ$.` |
+| `Let $x,y\in A$ be such that $φ$.`, `Let $x,y\in A$ satisfy $φ$.`, `Let $G$ be a group and let $a,b\in G$ be such that $φ$.` | `Let $x,y\in A$ such that $φ$.`, after each binder with its set in a sentence that begins with `Let` |
+| `Suppose $a,b\in G$ satisfy $φ$.` | `Let $a,b\in G$ such that $φ$.` where the letters are not bound |
 | `For all $x$, $y\in A$ we have …`, `Let $x$, $y\in A$.` | `For all $x,y\in A$ we have …`: the letters of one binder in two formulas. Not at the end of a sentence (`For all $x$, $y\in A$.` says `y\in A` of every `x`), and not where the second formula names a letter of the first (`For every $n$, $a_n\in A$ …`) |
 | `for any $x\in A$ and any $y\ge0$`, `Let $x\in A$ and fix $y>0$` | `for every $x\in A$ and every $y\ge0$`, `Let $x\in A$ and let $y>0$` |
 | `a positive constant $C$`, `a nonnegative constant $C$` | `a constant $C>0$`, `a constant $C\ge0$` |
@@ -878,7 +879,9 @@ form they stand for before the sentence is read, so they are read as that form:
 | `… and write $c=e$`, `… and satisfy $φ$` | `… and set $c=e$`, `… with $φ$` |
 | `(1) For any $x\ge1$, …`, `(ii) Let …`, `(a) …` at the start of a sentence | the sentence without the number of the part |
 | `such that if $φ$, then $ψ$`, `such that, if $φ$ and $χ$, then $ψ$` | `such that $φ$ implies $ψ$` (`$φ\land χ$ implies $ψ$`) |
-| `such that for every $x\in A$, we have $φ$` | `such that for every $x\in A$, $φ$` |
+| `such that for every $x\in A$, we have $φ$`, `such that, for every $x\in A$, we have $φ$` | `such that for every $x\in A$, $φ$` |
+| `such that for every $a\in R$, $ea=a$ and $ae=a$` | the binder that leads the clauses is the binder of each later clause about its letter: `∃ e, ∀ a, e a = a ∧ a e = a`. A later clause that does not name the letter is outside it, as before |
+| `such that $ea=a$ and $ae=a$ for every $a\in R$` | the binder after the last clause is also the binder of the earlier clauses about its letter: `∃ e, (∀ a, e a = a) ∧ (∀ a, a e = a)` |
 | `…, with equality if and only if $x=0$ or $y=0$` | the two formulas as one: equality exactly when `x=0 ∨ y=0` |
 | `…, and equality holds if and only if $φ$` (`occurs`), `… and equality holds if $φ$` | `…, with equality if and only if $φ$`, `…, with equality if $φ$` (after `$a\le b$`: `φ ⇒ a = b`) |
 | `[Then] $x$ satisfies $φ$.`, `$x$ satisfies DISPLAY` of a letter or a list of letters | `[Then] $φ$.` |

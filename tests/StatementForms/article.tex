@@ -89,6 +89,14 @@ Let $x,y\in\mathbb{R}$ be such that $x\le y$. Then $y-x\ge0$.
 Let $x,y\in\mathbb{R}$ satisfy $x\le y$. Then $x-y\le0$.
 \end{lemma}
 
+\begin{lemma}\label{besuchsecond}
+Let $c\ge0$ and let $x,y\in\mathbb{R}$ be such that $x\le y$. Then $x-c\le y$.
+\end{lemma}
+
+\begin{lemma}\label{supposesatisfy}
+Suppose $x,y\in\mathbb{R}$ satisfy $x\le y$. Then $2x\le 2y$.
+\end{lemma}
+
 % The letters of one binder in two formulas.
 
 \begin{lemma}\label{twoformulas}
@@ -135,6 +143,26 @@ Let $x\in\mathbb{R}$. There exists $t\ge0$ such that if $x\ge t$, then $x\ge0$.
 
 \begin{lemma}\label{suchifcomma}
 Let $x\in\mathbb{R}$. There exists $t\ge0$ such that, if $x\ge t$ and $x\ge1$, then $x\ge0$.
+\end{lemma}
+
+% A binder before or after several clauses is the binder of each clause about its letter.
+
+\begin{lemma}\label{leading}
+There exists $e\ge0$ such that, for every $a\in\mathbb{R}$, we have $e\le a^2$ and $e\le a^4$.
+\end{lemma}
+
+\begin{lemma}\label{leadingtwo}
+There exists $e\ge0$ such that for every $a\in\mathbb{R}$ and every $b\in\mathbb{R}$, we have $e\le a^2$ and $e\le b^2$.
+\end{lemma}
+
+\begin{lemma}\label{trailingbinder}
+There exists $e\ge0$ such that $e\le a^2$ and $e\le a^4$ for every $a\in\mathbb{R}$.
+\end{lemma}
+
+% A clause that does not name the letter is outside the binder.
+
+\begin{lemma}\label{outside}
+There exists $e\ge0$ such that $e\le1$ and $e\le a^4$ for every $a\in\mathbb{R}$.
 \end{lemma}
 
 % The equality case.

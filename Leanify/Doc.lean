@@ -1099,8 +1099,8 @@ def formulaWordings : Nat → Bool → Bool → List PTok → List PTok
     | [] => [t]
 
 /-- `Assume $a,b\in A$ and $φ$.` where the letters are new: `Let $a,b\in A$ and assume
-$φ$.` It is tried where the sentence has no reading as a hypothesis about letters that
-are bound. -/
+$φ$.`; `Suppose $a,b\in A$ satisfy $φ$.`: `Let $a,b\in A$ such that $φ$.` It is tried where
+the sentence has no reading as a hypothesis about letters that are bound. -/
 def assumeAsLet (ts : List PTok) : Option (List PTok) :=
   let isW (p : PTok) (ws : List Codes) : Bool := !p.math && (match p.tok with
     | .word v => ws.contains (Grammar.lower v)
@@ -1124,6 +1124,10 @@ def assumeAsLet (ts : List PTok) : Option (List PTok) :=
       if names.isEmpty || names.length == inner.length || !names.all isName then none else
       (match r1.drop inner.length with
       | c :: n :: tail =>
+        -- `Suppose $a,b\in G$ satisfy $φ$.`: `Let $a,b\in G$ such that $φ$.`
+        if isW n [w!"satisfy", w!"satisfies"] && (tail.head?.any fun p => p.tok == .mopen) then
+          some ([⟨.word w!"Let", a.pos, false⟩, o] ++ inner ++ [c, ⟨.word w!"such", n.pos, false⟩, ⟨.word w!"that", n.pos, false⟩] ++ tail)
+        else
         if !isW n [w!"and"] then none else
         let tail := match tail with
           | b :: r => if isW b [w!"that"] then r else tail
@@ -1150,7 +1154,7 @@ def assumeAsLet (ts : List PTok) : Option (List PTok) :=
   following holds: DISPLAY` and `The following is true: $φ$` likewise;
 * `(1) For any …`: the number of a part before its sentence is dropped;
 * `Let $x>0$ be given.` (`be arbitrary`) is `Let $x>0$.`; `Let $x,y\in A$ be such that $φ$`
-  (`satisfy $φ$`) is `Let $x,y\in A$ such that $φ$`;
+  (`satisfy $φ$`) is `Let $x,y\in A$ such that $φ$`, after each binder with its set;
 * `[Then] $x$ satisfies DISPLAY` of letters is `[Then] DISPLAY`;
 * `If $x$ is positive, then so is $y$.` is `If $x$ is positive, then $y$ is positive.`;
 * `If $φ$, $ψ$[ and $χ$], then …` is `If $φ$ and $ψ$ [and $χ$], then …`; `$φ$ and $ψ$ imply
@@ -1266,21 +1270,27 @@ def statementWordings (ts0 : List PTok) : List PTok :=
         else ts3
       | _ => ts3)
     | [] => ts3
-  -- `Let $x,y\in A$ be such that $φ$.` (`satisfy`, `satisfying`): `Let $x,y\in A$ such that $φ$.`
-  let ts3 : List PTok := match ts3 with
-    | l :: rest =>
-      if !isW l [w!"let"] then ts3 else
-      (match mathAt rest with
+  -- `Let $x,y\in A$ be such that $φ$.` (`satisfy`, `satisfying`): `Let $x,y\in A$ such that
+  -- $φ$.`, after each binder with its set in a sentence that begins with `Let`
+  let rec letSuch : Nat → List PTok → List PTok
+    | 0, ts => ts
+    | _ + 1, [] => []
+    | f + 1, t :: ts =>
+      if t.tok != .mopen then t :: letSuch f ts else
+      match mathAt (t :: ts) with
       | some (inner, tail) =>
-        if !inner.any (fun p => p.tok == .cmd w!"in") then ts3 else
+        let names := inner.takeWhile (·.tok != .cmd w!"in")
+        if names.isEmpty || names.length == inner.length || !names.all isName then t :: letSuch f ts else
         let such (pos : Nat) : List PTok := [word w!"such" pos, word w!"that" pos]
         (match tail with
         | b :: s1 :: t1 :: tail' =>
-          if isW b [w!"be"] && isW s1 [w!"such"] && isW t1 [w!"that"] then l :: dollars inner l.pos ++ such b.pos ++ tail'
-          else if isW b [w!"satisfy", w!"satisfying"] && s1.tok == .mopen then l :: dollars inner l.pos ++ such b.pos ++ (s1 :: t1 :: tail')
-          else ts3
-        | _ => ts3)
-      | none => ts3)
+          if isW b [w!"be"] && isW s1 [w!"such"] && isW t1 [w!"that"] then dollars inner t.pos ++ such b.pos ++ letSuch f tail'
+          else if isW b [w!"satisfy", w!"satisfying"] && s1.tok == .mopen then dollars inner t.pos ++ such b.pos ++ letSuch f (s1 :: t1 :: tail')
+          else t :: letSuch f ts
+        | _ => t :: letSuch f ts)
+      | none => t :: letSuch f ts
+  let ts3 : List PTok := match ts3 with
+    | l :: _ => if isW l [w!"let"] then letSuch (ts3.length + 1) ts3 else ts3
     | [] => ts3
   -- `[Then] $x$ satisfies $φ$.`: `[Then] $φ$.`
   let ts3 : List PTok :=
@@ -1545,6 +1555,10 @@ def statementWordings (ts0 : List PTok) : List PTok :=
         else if isW t [w!"such"] && isW n [w!"that"] && (match r with
             | a :: b :: _ => isW a [w!"for"] && isW b quants
             | _ => false) then t :: n :: go f true r
+        -- (`such that, for every …`)
+        else if isW t [w!"such"] && isW n [w!"that"] && (match r with
+            | c :: a :: b :: _ => !c.math && c.tok == Tok.punct 44 && isW a [w!"for"] && isW b quants
+            | _ => false) then t :: n :: go f true (r.drop 1)
         else if such && isW t [w!"we"] && isW n [w!"have"] then ⟨.punct 44, t.pos, false⟩ :: go f false r
         else if such && !t.math && t.tok == .punct 44 && isW n [w!"we"] && (r.head?.any fun p => isW p [w!"have"]) then
           t :: go f false (r.drop 1)

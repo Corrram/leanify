@@ -13,34 +13,40 @@ tests/StatementForms/article.tex:75:21: info: claim 11: \forall x\in \mathbb{R},
 tests/StatementForms/article.tex:79:25: info: claim 12: \forall x\in \mathbb{R},\ 0<x\Rightarrow 0<{x}^{3}
 tests/StatementForms/article.tex:85:47: info: claim 13: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\le y\Rightarrow 0\le y-x
 tests/StatementForms/article.tex:89:42: info: claim 14: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\le y\Rightarrow x-y\le 0
-tests/StatementForms/article.tex:95:1: info: claim 15: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x+y=y+x
-tests/StatementForms/article.tex:99:28: info: claim 16: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\,y=y\,x
-tests/StatementForms/article.tex:105:1: info: claim 17: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0\le y\Rightarrow x\le x+y
-tests/StatementForms/article.tex:109:1: info: claim 18: \exists x\in \mathbb{R},\ 0<x\land (\forall y\in \mathbb{R},\ 0\le y\Rightarrow y\le y+x)
-tests/StatementForms/article.tex:115:14: info: claim 19: \forall x\in \mathbb{R},\ 1\le x\Rightarrow (\exists y\in \mathbb{R},\ 0<y\land (\forall z\in \mathbb{R},\ 0\le z\Rightarrow z\le z+y\,x))
-tests/StatementForms/article.tex:119:1: info: claim 20: \forall x\in \mathbb{R},\ 1\le x\Rightarrow (\forall y\in \mathbb{R},\ 1\le y\Rightarrow (\exists z\in \mathbb{R},\ 0<z\land (\forall s\in \mathbb{R},\ 0\le s\Rightarrow s\le s+z\,x\,y)))
-tests/StatementForms/article.tex:125:1: info: claim 21: \forall x\in \mathbb{R},\ 1\le x\Rightarrow 1\le {x}^{2}
-tests/StatementForms/article.tex:133:23: info: claim 22: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ 0\le y\land (y\le x\Rightarrow 0\le x)
-tests/StatementForms/article.tex:137:23: info: claim 23: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ 0\le y\land (y\le x\land 1\le x\Rightarrow 0\le x)
-tests/StatementForms/article.tex:143:40: info: claim 24: \forall x\in \mathbb{R},\ 0\le x\Rightarrow (\forall y\in \mathbb{R},\ 0\le y\Rightarrow 0\le x\,y)
-tests/StatementForms/article.tex:143:40: info: claim 25: \forall x\in \mathbb{R},\ 0\le x\Rightarrow (\forall y\in \mathbb{R},\ 0\le y\Rightarrow (x\,y=0\Leftrightarrow x=0\lor y=0))
-tests/StatementForms/article.tex:147:23: info: claim 26: \forall x\in \mathbb{R},\ 0\le {x}^{2}
-tests/StatementForms/article.tex:147:23: info: claim 27: \forall x\in \mathbb{R},\ {x}^{2}=0\Leftrightarrow x=0
-tests/StatementForms/article.tex:151:23: info: claim 28: \forall x\in \mathbb{R},\ 0\le {x}^{2}
-tests/StatementForms/article.tex:151:23: info: claim 29: \forall x\in \mathbb{R},\ x=0\Rightarrow {x}^{2}=0
-tests/StatementForms/article.tex:157:36: info: claim 30: \forall x\in \mathbb{R},\ 0<x\land x<1\Rightarrow {x}^{2}<x
-tests/StatementForms/article.tex:164:36: info: claim 31: \forall x\in \mathbb{R},\ 0<x\land x<1\Rightarrow {x}^{3}<x
-tests/StatementForms/article.tex:169:34: info: claim 32: \forall x\in \mathbb{R},\ 1<x\Rightarrow x<{x}^{2}
-tests/StatementForms/article.tex:173:1: info: claim 33: \forall x\in \mathbb{R},\ 1\le x\Rightarrow x\le {x}^{2}
-tests/StatementForms/article.tex:178:1: info: claim 34: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
-tests/StatementForms/article.tex:186:23: info: claim 35: \forall x\in \mathbb{R},\ 0\le {x}^{2}
-tests/StatementForms/article.tex:186:23: info: claim 36: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
-tests/StatementForms/article.tex:192:44: info: claim 37: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0\le x\land x\le y\Rightarrow {x}^{2}\le {y}^{2}
-tests/StatementForms/article.tex:196:1: info: claim 38: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0\le x\land x\le y\Rightarrow {x}^{3}\le {y}^{3}
-tests/StatementForms/article.tex:200:1: info: claim 39: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0\le x\land x\le y\Rightarrow 0\le x\,y
-tests/StatementForms/article.tex:209:1: warning: the first `If` binds $x$ with its condition, and a later `if` of the sentence is about $x$ too: it would be read under the first condition. Bind $x$ before (Let $x$ be …), or write two sentences: sentence not checked
-tests/StatementForms/article.tex:215:1: warning: C is chosen after x, but the sentence says that it depends only on d: list every variable it may depend on, or move the binder of x after the constant: sentence not checked
-tests/StatementForms/article.tex:222:23: info: claim 40: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \top
-tests/StatementForms/article.tex: 0 definitions, 41 claims
-  results: 66 compiled, 2 failed, 0 prose (of 68)
-  all: 66 compiled, 2 failed, 0 prose (of 68)
+tests/StatementForms/article.tex:93:63: info: claim 15: \forall x\in \mathbb{R},\ 0\le x\Rightarrow (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ y\le z\Rightarrow y-x\le z)
+tests/StatementForms/article.tex:97:46: info: claim 16: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\le y\Rightarrow 2\,x\le 2\,y
+tests/StatementForms/article.tex:103:1: info: claim 17: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x+y=y+x
+tests/StatementForms/article.tex:107:28: info: claim 18: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\,y=y\,x
+tests/StatementForms/article.tex:113:1: info: claim 19: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0\le y\Rightarrow x\le x+y
+tests/StatementForms/article.tex:117:1: info: claim 20: \exists x\in \mathbb{R},\ 0<x\land (\forall y\in \mathbb{R},\ 0\le y\Rightarrow y\le y+x)
+tests/StatementForms/article.tex:123:14: info: claim 21: \forall x\in \mathbb{R},\ 1\le x\Rightarrow (\exists y\in \mathbb{R},\ 0<y\land (\forall z\in \mathbb{R},\ 0\le z\Rightarrow z\le z+y\,x))
+tests/StatementForms/article.tex:127:1: info: claim 22: \forall x\in \mathbb{R},\ 1\le x\Rightarrow (\forall y\in \mathbb{R},\ 1\le y\Rightarrow (\exists z\in \mathbb{R},\ 0<z\land (\forall s\in \mathbb{R},\ 0\le s\Rightarrow s\le s+z\,x\,y)))
+tests/StatementForms/article.tex:133:1: info: claim 23: \forall x\in \mathbb{R},\ 1\le x\Rightarrow 1\le {x}^{2}
+tests/StatementForms/article.tex:141:23: info: claim 24: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ 0\le y\land (y\le x\Rightarrow 0\le x)
+tests/StatementForms/article.tex:145:23: info: claim 25: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ 0\le y\land (y\le x\land 1\le x\Rightarrow 0\le x)
+tests/StatementForms/article.tex:151:1: info: claim 26: \exists x\in \mathbb{R},\ 0\le x\land (\forall y\in \mathbb{R},\ x\le {y}^{2}\land x\le {y}^{4})
+tests/StatementForms/article.tex:155:1: info: claim 27: \exists x\in \mathbb{R},\ 0\le x\land (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ x\le {y}^{2}\land x\le {z}^{2})
+tests/StatementForms/article.tex:159:1: info: claim 28: \exists x\in \mathbb{R},\ 0\le x\land (\forall y\in \mathbb{R},\ x\le {y}^{2})\land (\forall y\in \mathbb{R},\ x\le {y}^{4})
+tests/StatementForms/article.tex:165:1: info: claim 29: \exists x\in \mathbb{R},\ 0\le x\land x\le 1\land (\forall y\in \mathbb{R},\ x\le {y}^{4})
+tests/StatementForms/article.tex:171:40: info: claim 30: \forall x\in \mathbb{R},\ 0\le x\Rightarrow (\forall y\in \mathbb{R},\ 0\le y\Rightarrow 0\le x\,y)
+tests/StatementForms/article.tex:171:40: info: claim 31: \forall x\in \mathbb{R},\ 0\le x\Rightarrow (\forall y\in \mathbb{R},\ 0\le y\Rightarrow (x\,y=0\Leftrightarrow x=0\lor y=0))
+tests/StatementForms/article.tex:175:23: info: claim 32: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/StatementForms/article.tex:175:23: info: claim 33: \forall x\in \mathbb{R},\ {x}^{2}=0\Leftrightarrow x=0
+tests/StatementForms/article.tex:179:23: info: claim 34: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/StatementForms/article.tex:179:23: info: claim 35: \forall x\in \mathbb{R},\ x=0\Rightarrow {x}^{2}=0
+tests/StatementForms/article.tex:185:36: info: claim 36: \forall x\in \mathbb{R},\ 0<x\land x<1\Rightarrow {x}^{2}<x
+tests/StatementForms/article.tex:192:36: info: claim 37: \forall x\in \mathbb{R},\ 0<x\land x<1\Rightarrow {x}^{3}<x
+tests/StatementForms/article.tex:197:34: info: claim 38: \forall x\in \mathbb{R},\ 1<x\Rightarrow x<{x}^{2}
+tests/StatementForms/article.tex:201:1: info: claim 39: \forall x\in \mathbb{R},\ 1\le x\Rightarrow x\le {x}^{2}
+tests/StatementForms/article.tex:206:1: info: claim 40: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/StatementForms/article.tex:214:23: info: claim 41: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/StatementForms/article.tex:214:23: info: claim 42: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/StatementForms/article.tex:220:44: info: claim 43: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0\le x\land x\le y\Rightarrow {x}^{2}\le {y}^{2}
+tests/StatementForms/article.tex:224:1: info: claim 44: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0\le x\land x\le y\Rightarrow {x}^{3}\le {y}^{3}
+tests/StatementForms/article.tex:228:1: info: claim 45: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0\le x\land x\le y\Rightarrow 0\le x\,y
+tests/StatementForms/article.tex:237:1: warning: the first `If` binds $x$ with its condition, and a later `if` of the sentence is about $x$ too: it would be read under the first condition. Bind $x$ before (Let $x$ be …), or write two sentences: sentence not checked
+tests/StatementForms/article.tex:243:1: warning: C is chosen after x, but the sentence says that it depends only on d: list every variable it may depend on, or move the binder of x after the constant: sentence not checked
+tests/StatementForms/article.tex:250:23: info: claim 46: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \top
+tests/StatementForms/article.tex: 0 definitions, 47 claims
+  results: 74 compiled, 2 failed, 0 prose (of 76)
+  all: 74 compiled, 2 failed, 0 prose (of 76)

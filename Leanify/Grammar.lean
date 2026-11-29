@@ -4395,17 +4395,50 @@ def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : L
     Option (Clause × List Chunk) := do
   let (c, r) ← underBinder sub cs <|> sub cs
   let (c, r) := everyNPAfter c r
-  let rec more : Nat → List Chunk → List Clause → List Clause × List Chunk
+  -- (each further clause with the chunks it is written in)
+  let rec more : Nat → List Chunk → List (Clause × List Chunk) → List (Clause × List Chunk) × List Chunk
     | 0, r, acc => (acc.reverse, r)
     | f + 1, r, acc =>
       match (do
           let r1 ← kw [w!"and"] r
           let (c', r2) ← underBinder sub r1 <|> sub r1
-          some (everyNPAfter c' r2)) with
-      | some (c', r2) => more f r2 (c' :: acc)
+          let (c', r3) := everyNPAfter c' r2
+          some (c', r1.take (r1.length - r3.length), r3)) with
+      | some (c', span, r2) => more f r2 ((c', span) :: acc)
       | none => (acc.reverse, r)
   let (rest, r') := more 6 r []
-  some (if rest.isEmpty then c else .both (c :: rest), r')
+  -- `for every $a\in R$, $ea=a$ and $ae=a$`: a further clause about a letter of the binder
+  -- that leads the clauses is under that binder too (outside it, the letter would be unbound)
+  let vars : List Codes := match c with
+    | .under (.every vs _) _ => vs
+    | .under (.many bs) _ => bs.flatMap fun b => match b with | .every vs _ => vs | _ => []
+    | _ => []
+  let about (vars : List Codes) (span : List Chunk) : Bool := span.any fun ch =>
+    let toks : List MTok := match ch with
+      | .m ts => ts
+      | .d ts _ => ts
+      | _ => []
+    toks.any fun t => match t with
+      | .id v => vars.contains v
+      | .cmd n => vars.contains ([92] ++ n)
+      | _ => false
+  match c with
+  | .under b c0 =>
+    if rest.any (fun x => about vars x.2) then some (.under b (.both (c0 :: rest.map (·.1))), r')
+    else some (if rest.isEmpty then c else .both (c :: rest.map (·.1)), r')
+  | _ =>
+    -- `$ea=a$ and $ae=a$ for every $a\in R$`: the binder after the last clause is the binder
+    -- of the clauses before it that are about its letter
+    let all : List (Clause × List Chunk) := (c, cs.take (cs.length - r.length)) :: rest
+    match all.getLast? with
+    | some (.scoped _ vs (some dom) _, _) =>
+      let before := all.dropLast
+      if vs.isEmpty || before.isEmpty || !before.any (fun x => about vs x.2) then
+        some (if rest.isEmpty then c else .both (c :: rest.map (·.1)), r')
+      else
+        let wrapped : List Clause := before.map fun x => if about vs x.2 then Clause.under (.every vs dom) x.1 else x.1
+        some (.both (wrapped ++ (all.drop before.length).map (·.1)), r')
+    | _ => some (if rest.isEmpty then c else .both (c :: rest.map (·.1)), r')
 
 /-- `there is|exists [a constant] $C>0$ such that CLAUSE`; `sub` reads the clauses
 after `such that`. -/
