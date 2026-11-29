@@ -2,7 +2,7 @@ tests/TypeSeqs/findings.tex:13:58: warning: the terms of this sequence are eleme
 tests/TypeSeqs/findings.tex:17:56: warning: Lemma "Let $X$ be a set and let $(x_n)$…" is only partly checked: Leanify cannot read 1 of its 2 sentences (line 17); docs/writing.md lists the forms it reads
 tests/TypeSeqs/findings.tex:23:70: warning: Lemma "Let $X$ be a topological space a…" is only partly checked: Leanify cannot read 1 of its 2 sentences (line 23); docs/writing.md lists the forms it reads
 tests/TypeSeqs/findings.tex:29:65: warning: this number is not an element of $X$: a numeral is an element of a type whose class has it ($1$ in a group; $0$, $1$, $2$, … in a ring): sentence not checked
-tests/TypeSeqs/findings.tex:35:79: warning: Lemma "Let $X$ be a metric space, let $…" is only partly checked: Leanify cannot read 1 of its 2 sentences (line 35); docs/writing.md lists the forms it reads
+tests/TypeSeqs/findings.tex:35:79: warning: Lemma "Let $X$ be a metric space, let $…" is only partly checked: Leanify cannot read 1 of its 2 sentences (line 35); a form reads it up to "Then $…$", and none reads it with "if and only if" after that (docs/writing.md lists the forms that are read)
 tests/TypeSeqs/findings.tex:41:1: warning: unknown noun: continuous map: the field structures of the vocabulary has it (\usepackage[vocab=structures]{leanify}): sentence not checked
 tests/TypeSeqs/findings.tex:41:91: warning: \gamma is not defined: sentence not checked
 tests/TypeSeqs/findings.tex: 0 definitions, 0 claims

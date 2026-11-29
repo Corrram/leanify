@@ -9,7 +9,7 @@ tests/Defined/article.tex:28:64: info: claim 3: \forall x\in \mathrm{El}\to \mat
 tests/Defined/article.tex:31:1: info: claim 4: \forall x\in \mathrm{El}\to \mathrm{Prop},\ \operatorname{Group}(x)\land \operatorname{tarski\ monster}(x)\Rightarrow \operatorname{Group}(x)
 tests/Defined/article.tex:31:63: info: claim 5: \forall x\in \mathrm{El}\to \mathrm{Prop},\ \operatorname{Group}(x)\land \operatorname{tarski\ monster}(x)\Rightarrow \neg (\lvert x\rvert=1)
 tests/Defined/article.tex:34:1: warning: Definition "A loop $L$ is said to be \emph{M…" is not checked: Leanify cannot read its statement; no reading for "central", "elementary" (docs/writing.md lists the forms that are read)
-tests/Defined/article.tex:37:1: warning: Definition "If the generating set of a cone …" is not checked: Leanify cannot read any of its 3 sentences; docs/writing.md lists the forms it reads
+tests/Defined/article.tex:37:1: warning: Definition "If the generating set of a cone …" is not checked: Leanify cannot read any of its 3 sentences; no form reads its beginning "If the generating set of …" (docs/writing.md lists the forms that are read)
 tests/Defined/article.tex:40:55: info: claim 6: \forall x\in \mathrm{Loop},\ \operatorname{moufang}(x)\Rightarrow x=x
 tests/Defined/article.tex:40:55: info: claim 7: \forall x\in \mathrm{Loop},\ \operatorname{code}(x)\Rightarrow x=x
 tests/Defined/article.tex:43:23: info: claim 8: \forall x\in \mathrm{El}\to \mathrm{Prop},\ \operatorname{Group}(x)\land \operatorname{monster}(x)\Rightarrow \operatorname{Group}(x)

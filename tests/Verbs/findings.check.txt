@@ -3,9 +3,9 @@ tests/Verbs/findings.tex:30:1: warning: "divides" after a formula is read with a
 tests/Verbs/findings.tex:36:1: warning: Lemma "$5$ overwhelms $3$." is not checked: Leanify cannot read its statement; no reading for "overwhelms" (docs/writing.md lists the forms that are read)
 tests/Verbs/findings.tex:42:1: warning: the article defines "dominates" with an object ($x$ dominates $y$), and here it has none: sentence not checked
 tests/Verbs/findings.tex:46:1: warning: the article defines "fades" without an object, and here it has one: sentence not checked
-tests/Verbs/findings.tex:52:1: warning: Lemma "$3$ and $4$ do not dominate $1$." is not checked: Leanify cannot read its statement; docs/writing.md lists the forms it reads
-tests/Verbs/findings.tex:56:1: warning: Lemma "$3$ does not dominate $4$ and $5…" is not checked: Leanify cannot read its statement; docs/writing.md lists the forms it reads
-tests/Verbs/findings.tex:60:27: warning: Lemma "Let $x$ be a real number." is only partly checked: Leanify cannot read 1 of its 2 sentences (line 60); docs/writing.md lists the forms it reads
+tests/Verbs/findings.tex:52:1: warning: Lemma "$3$ and $4$ do not dominate $1$." is not checked: Leanify cannot read its statement; a form reads it up to "$…$ and $…$", and none reads it with "do not dominate $…$" after that (docs/writing.md lists the forms that are read)
+tests/Verbs/findings.tex:56:1: warning: Lemma "$3$ does not dominate $4$ and $5…" is not checked: Leanify cannot read its statement; a form reads it up to "does not dominate $…$", and none reads it with "and $…$" after that (docs/writing.md lists the forms that are read)
+tests/Verbs/findings.tex:60:27: warning: Lemma "Let $x$ be a real number." is only partly checked: Leanify cannot read 1 of its 2 sentences (line 60); a form reads it up to "$…$ does not dominate", and none reads it with "every real number" after that (docs/writing.md lists the forms that are read)
 tests/Verbs/findings.tex:64:1: warning: Lemma "$3$ is not dominated by every re…" is not checked: Leanify cannot read its statement; docs/writing.md lists the forms it reads
 tests/Verbs/findings.tex:74:1: warning: Lemma "$3$ is outdone by $5$." is not checked: Leanify cannot read its statement; no reading for "outdone" (docs/writing.md lists the forms that are read)
 tests/Verbs/findings.tex:80:50: warning: "commutes with" is defined for $G$ with the structure `group`, and $X$ was bound without it: sentence not checked

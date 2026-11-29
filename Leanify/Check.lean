@@ -834,8 +834,41 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           let wordHint := match unknownWords unread with
             | [] => ""
             | ws => s!"; no reading for {fewOf 4 (ws.map fun w => s!"\"{w}\"")}"
+          -- (every word is known: the place where the reading stops, of the first unread
+          -- sentence. Its longest beginning that is a sentence of a form that is read)
+          let stopHint : String := match unread.head? with
+            | none => ""
+            | some t =>
+              let ts : List PTok := toks[t]?.getD []
+              let ctx := (S[t]!).1
+              let showTok (p : PTok) : Option String := match p.tok with
+                | .word w => some (Codes.toString w)
+                | .mopen => some "$…$"
+                | .begin e => if Lex.wDisplayEnvs.contains e then some "\\[…\\]" else none
+                | _ => none
+              let shown (ps : List PTok) : List String := ps.filterMap fun p => if p.math && p.tok != .mopen then none else showTok p
+              -- (a cut before a word of the text, not inside a formula)
+              let cuts := (List.range ts.length).filter fun k => k > 0 && (match ts[k]? with
+                | some p => !p.math && (match p.tok with | .word _ => true | _ => false)
+                | none => false)
+              let reads (k : Nat) : Bool :=
+                let pre := ts.take k
+                let pre := (pre.reverse.dropWhile fun p => p.tok == .punct 44).reverse
+                (Grammar.parseSentence { ctx, toks := pre ++ [⟨.punct 46, 0, false⟩], start := 0, stop := 0 }).isSome
+              -- (a sentence whose form is read, and not what it says: no place to name)
+              if (Grammar.parseSentence { ctx, toks := ts, start := 0, stop := 0 }).isSome then
+                "; docs/writing.md lists the forms it reads" else
+              match cuts.reverse.find? reads with
+              | some k =>
+                let before := (shown (ts.take k)).reverse.take 4 |>.reverse
+                let after := (shown (ts.drop k)).take 4
+                s!"; a form reads it up to \"{" ".intercalate before}\", and none reads it with \"{" ".intercalate after}\" after that (docs/writing.md lists the forms that are read)"
+              | none =>
+                let first := (shown ts).take 5
+                if first.isEmpty then "; docs/writing.md lists the forms it reads"
+                else s!"; no form reads its beginning \"{" ".intercalate first} …\" (docs/writing.md lists the forms that are read)"
           let hint := if hint.isEmpty then
-              (if wordHint.isEmpty then "; docs/writing.md lists the forms it reads"
+              (if wordHint.isEmpty then stopHint
                else wordHint ++ " (docs/writing.md lists the forms that are read)") else hint
           let mores := String.join (unread.map consequences)
           out := out ++ [s!"{rel}:{l}:{c}: warning: {name} {what}{hint}{mores}"]

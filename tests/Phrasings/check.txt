@@ -22,7 +22,7 @@ tests/Phrasings/article.tex:85:12: info: claim 19: \forall x\in \mathbb{R},\ 0<x
 tests/Phrasings/article.tex:89:1: info: defines A (A)
 tests/Phrasings/article.tex:89:40: info: claim 20: A(1)
 tests/Phrasings/article.tex:96:1: info: claim 21: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \lvert x+y\rvert\le \lvert x\rvert+\lvert y\rvert
-tests/Phrasings/article.tex:100:1: warning: Lemma p21 is not checked: Leanify cannot read its statement; docs/writing.md lists the forms it reads
+tests/Phrasings/article.tex:100:1: warning: Lemma p21 is not checked: Leanify cannot read its statement; no form reads its beginning "If $…$ for any $…$ …" (docs/writing.md lists the forms that are read)
 tests/Phrasings/article.tex: 2 definitions, 22 claims
   results: 33 compiled, 0 failed, 1 prose (of 34)
   all: 33 compiled, 0 failed, 1 prose (of 34)
