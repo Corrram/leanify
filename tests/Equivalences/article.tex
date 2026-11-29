@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% How far the two sides of `if and only if` reach.
+%
+% * `and` and `or` without a comma after the second side belong to it.
+% * A phrase after the second side (`for every …`, `for some …`) binds its object in that
+%   side alone, unless the first side names the object too.
+% * After a comma, a new claim begins.
+% * The sentence of the last lemma is not read on purpose: with `and` on both sides,
+%   nothing says whether the first statement is a claim of its own.
+
+\begin{lemma}\label{and}
+Let $x$ and $y$ be real numbers. Then $x<y$ if and only if $x\le y$ and $x\ne y$.
+\end{lemma}
+
+\begin{lemma}\label{or}
+Let $x$ be a real number. Then $x^2=1$ if and only if $x=1$ or $x=-1$.
+\end{lemma}
+
+\begin{lemma}\label{words}
+Let $x$ and $y$ be real numbers. Then $x<y$ if and only if $x\le y$ and $y-x$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{comma}
+Let $x$ and $y$ be real numbers. Then $xy=0$ if and only if $x=0$ or $y=0$, and $x^2\ge 0$.
+\end{lemma}
+
+\begin{lemma}\label{two}
+Let $x$ and $y$ be real numbers. Then $x\le y$ if and only if $y\ge x$ and $x<y$ if and only if $y>x$.
+\end{lemma}
+
+\begin{lemma}\label{first}
+Let $x$ be a real number. Then $|x|\ge 0$ and $|x|=0$ if and only if $x=0$.
+\end{lemma}
+
+\begin{lemma}\label{every}
+Let $a$ be a real number. Then $a\ge 0$ if and only if $a+y\ge y$ for every real number $y$.
+\end{lemma}
+
+\begin{lemma}\label{some}
+Let $a$ and $b$ be integers. Then $a$ divides $b$ if and only if $b=ka$ for some integer $k$.
+\end{lemma}
+
+\begin{lemma}\label{named}
+Let $a$ and $b$ be real numbers. Then $a+x\le b+x$ if and only if $a\le b$ for every real number $x$.
+\end{lemma}
+
+\begin{lemma}\label{both}
+Let $x$ and $y$ be real numbers. Then $x\ge 0$ and $y\ge 0$ if and only if $x+y\ge 0$ and $xy\ge 0$.
+\end{lemma}
+
+\end{document}

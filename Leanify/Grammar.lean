@@ -124,6 +124,29 @@ def formula (cs : List Chunk) : Option (MT × List Chunk) := do
     let ms ← names.mapM fun n => Math.parseFormula (n ++ suffix)
     some (.conj ms, rest)
 
+
+/-- `$φ$ and $ψ$ [and $χ$]`, `$φ$ or $ψ$`: statements joined by one connective, without a
+comma, as one side of an equivalence (`$x<y$ if and only if $x\le y$ and $x\ne y$`): the
+conjunction or the disjunction. A formula that states nothing (`$x$`, before more words) is
+not joined. -/
+def formulaJoin (cs : List Chunk) : Option (MT × List Chunk) := do
+  let (p, r) ← formula cs
+  let states (m : MT) : Bool := match m with
+    | .chain _ (_ :: _) | .lor _ _ | .land _ _ | .lnot _ | .quant _ _ _ _ => true
+    | _ => false
+  let rec go : Nat → Option Bool → MT → List Chunk → MT × List Chunk
+    | 0, _, p, r => (p, r)
+    | g + 1, kind, p, r =>
+      let step (isAnd : Bool) (r' : List Chunk) : Option (MT × List Chunk) :=
+        if kind.any (· != isAnd) then none else
+        match formula r' with
+        | some (q, r'') => if states q then some (go g (some isAnd) (if isAnd then .land p q else .lor p q) r'') else none
+        | none => none
+      match (kw [w!"and"] r >>= step true) <|> (kw [w!"or"] r >>= step false) with
+      | some res => res
+      | none => (p, r)
+  if states p then some (go 6 none p r) else some (p, r)
+
 def sig (cs : List Chunk) : Option (MT × List Chunk) := do
   let (ts, rest) ← mathChunk cs
   let m ← Math.parseSig ts
@@ -2629,9 +2652,19 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   | none =>
   -- $φ$ if and only if $ψ$
   match (do
+      -- (`$x<y$ if and only if $x\le y$ and $x\ne y$`: `and` and `or` without a comma join
+      -- statements inside the second side of the equivalence)
       let (p, r) ← formula cs
       let r1 ← kw [w!"if", w!"and", w!"only", w!"if"] r
-      let (q, r2) ← formula r1
+      let (q, r2) ← formulaJoin r1
+      let iffAhead (r : List Chunk) : Bool :=
+        let upTo := r.takeWhile fun (c : Chunk) => match c with | .p 44 | .p 46 | .p 59 => false | _ => true
+        (List.range upTo.length).any fun i => (kw [w!"if", w!"and", w!"only", w!"if"] (upTo.drop i)).isSome
+      -- (`$φ$ iff $ψ$ and $χ$ iff $ω$`: two equivalences, as before)
+      let (q, r2) ← if iffAhead r2 then formula r1 else some (q, r2)
+      -- (a clause in words after `and` or `or`, `… and $y$ is positive`: read with the clauses
+      -- of the second side, by `clause0`)
+      if !iffAhead r2 && ((kw [w!"and"] r2).isSome || (kw [w!"or"] r2).isSome) then none
       -- (`$a\ge0$ if and only if $a+y\ge y$ for every real number $y$`: an object that the
       -- words after the second formula bind is bound in it alone, unless the first names it)
       let named (v : Codes) : Bool := (cs.take (cs.length - r.length)).any fun c => match c with
@@ -3731,6 +3764,27 @@ def clause0 (cs : List Chunk) : Option (Clause × List Chunk) :=
         | some (q', r') => more g (Clause.orC q q') r'
         | none => (q, r)
     let (q, r2) := more 6 q r2
+    -- (`… if and only if $G$ is connected and $G$ has no cycle`: `and` and `or` without a comma
+    -- join clauses inside the second side; a clause after them is no claim of its own, and
+    -- what they cannot join leaves the sentence unread)
+    let rec side : Nat → Option Bool → Clause → List Chunk → Option (Clause × List Chunk)
+      | 0, _, q, r => some (q, r)
+      | g + 1, kind, q, r =>
+        if ws != iffW then some (q, r) else
+        -- (another equivalence follows, `… and $C$ if and only if $D$`: a claim of its own)
+        let upTo := r.takeWhile fun (c : Chunk) => match c with | .p 44 | .p 46 | .p 59 => false | _ => true
+        if (List.range upTo.length).any (fun i => (kw iffW (upTo.drop i)).isSome) then some (q, r) else
+        match kw [w!"and"] r, kw [w!"or"] r with
+        | some r', _ =>
+          if kind == some false then none else
+          (clause2E r').bind fun (q', r'') => side g (some true) (match q with
+            | .both qs => Clause.both (qs ++ [q'])
+            | q => Clause.both [q, q']) r''
+        | none, some r' =>
+          if kind == some true then none else
+          (clause2E r').bind fun (q', r'') => side g (some false) (Clause.orC q q') r''
+        | none, none => some (q, r)
+    let (q, r2) ← side 6 none q r2
     -- (`$f$ is continuous if and only if $f^{-1}(V)$ is open for every open subset $V$ of $Y$`:
     -- an object that the words after the second clause bind is bound in that clause alone,
     -- unless the first clause names it too, `$a+x\le b+x$ if and only if $a\le b$ for every
@@ -4542,7 +4596,18 @@ def clauses : Nat → List Chunk → List CClause → Option (List CClause)
           -- `…, with $φ$ for $v\ge\frac12$ and …`: further claims about the same objects
           (match kw [w!"with"] r' with
            | some (.m t :: r'') => some (.m t :: r'')
-           | _ => none)) <|> kw [w!"and"] r
+           | _ => none)) <|>
+        -- (`$φ$ and $ψ$ if and only if $χ$`: the claim `φ`, then the equivalence, as the words
+        -- stand. Where the second side is joined by `and` or `or` too, `$φ$ and $ψ$ if and only
+        -- if $χ$ and $ω$`, nothing says whether `φ` is a claim of its own or a part of the first
+        -- side, and the sentence is not read)
+        (kw [w!"and"] r).bind fun r' =>
+          let upTo := r'.takeWhile fun c => match c with | .p 44 | .p 46 | .p 59 => false | _ => true
+          let iffAt := (List.range upTo.length).find? fun i => (kw [w!"if", w!"and", w!"only", w!"if"] (upTo.drop i)).isSome
+          match iffAt with
+          | some i => if (upTo.drop (i + 4)).any (fun c => match c with | .w w => w == w!"and" || w == w!"or" | _ => false)
+              then none else some r'
+          | none => some r'
       -- `…, and the two reflections satisfy DISPLAY, as well as DISPLAY`: words that only
       -- lead to the next formula
       let lead (r0 : List Chunk) : Option (List Chunk) :=
