@@ -703,6 +703,7 @@ example : (((ℝ → Prop) → Prop) → ((ℝ → ℝ) → (ℝ → Prop))) := 
 
 /-! ## `types` -/
 
+example : Complex := Leanify.Types.complexZero
 example : ∀ {α : Type} [(Mul α)], (α → (α → α)) := @Leanify.Types.mul
 example : ∀ {α : Type} [(Inv α)], (α → α) := @Leanify.Types.inv
 example : ∀ {α : Type} [(Monoid α)], (α → (ℝ → α)) := @Leanify.Types.npow
@@ -775,6 +776,10 @@ example : ∀ {α : Type} {β : Type} {γ : Type} [(Ring γ)] [(AddCommGroup α)
 example : ∀ {α : Type} [(TopologicalSpace α)], ((ℝ → α) → (α → Prop)) := @Leanify.Types.SeqTendsto
 example : ∀ {α : Type} [(MetricSpace α)], ((ℝ → α) → Prop) := @Leanify.Types.IsCauchySeq
 example : ∀ {α : Type} [(MetricSpace α)], ((ℝ → α) → Prop) := @Leanify.Types.SeqBounded
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(Ring α)] [((Algebra γ) α)] [(Ring β)] [((Algebra γ) β)], ((α → β) → Prop) := @Leanify.Types.IsAlgHom
+example : ∀ {α : Type} {β : Type} [(CommRing β)] [(Ring α)] [((Algebra β) α)], ((α → Prop) → Prop) := @Leanify.Types.IsSubalgebra
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(Ring α)] [((Algebra γ) α)] [(Ring β)] [((Algebra γ) β)], Prop := @Leanify.Types.AlgIso
+example : ∀ {α : Type} {β : Type} [(RCLike β)] [(NormedAddCommGroup α)] [((InnerProductSpace β) α)], (α → (α → β)) := @Leanify.Types.innerOver
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -844,8 +849,20 @@ example {α : Type}  : Type := LinearOrder α
 example {α : Type} [LinearOrder α] : PartialOrder α := inferInstance
 example {α : Type} {β : Type} [Ring β] [AddCommGroup α] : Type := Module β α
 example {α : Type} {β : Type} [Ring β] [AddCommGroup α] [Module β α] : Prop := Module.Finite β α
+example {α : Type} {β : Type} [CommRing β] [Ring α] : Type := Algebra β α
+example {α : Type} {β : Type} [CommRing β] [Ring α] [Algebra β α] : Module β α := inferInstance
+example {α : Type}  : Type := RCLike α
+example {α : Type} [RCLike α] : NormedField α := inferInstance
+example {α : Type}  : Type := NormedField α
+example {α : Type} [NormedField α] : Field α := inferInstance
+example {α : Type} [NormedField α] : MetricSpace α := inferInstance
+example {α : Type} {β : Type} [NormedField β] [NormedAddCommGroup α] : Type := NormedSpace β α
+example {α : Type} {β : Type} [NormedField β] [NormedAddCommGroup α] [NormedSpace β α] : Module β α := inferInstance
+example {α : Type} {β : Type} [RCLike β] [NormedAddCommGroup α] : Type := InnerProductSpace β α
+example {α : Type} {β : Type} [RCLike β] [NormedAddCommGroup α] [InnerProductSpace β α] : NormedSpace β α := inferInstance
 example : (Field ℝ) := inferInstance
 example : (MetricSpace ℝ) := inferInstance
+example : (RCLike (Complex)) := inferInstance
 
 /-! ## `orthogonalpolynomials` -/
 

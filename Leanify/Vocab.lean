@@ -440,21 +440,50 @@ def shiftTy (k : Nat) (kc : Nat := 0) : Ty → Ty
 /-- The same shifts inside terms (binder annotations, the types of a constant). -/
 def shiftTm (k : Nat) (kc : Nat := 0) (t : Tm) : Tm := t.mapTy (shiftTy k kc)
 
+/-- The base-type indices of a type renumbered by `ft`, and the indices of its classes
+shifted by `kc`. -/
+def remapTy (ft : Nat → Nat) (kc : Nat := 0) : Ty → Ty
+  | .base i => .base (ft i)
+  | .fn a b => .fn (remapTy ft kc a) (remapTy ft kc b)
+  | .tcon c => .tcon (c + kc)
+  | .tapp f a => .tapp (remapTy ft kc f) (remapTy ft kc a)
+  | t => t
+
+/-- The base type of `V` that is the `i`-th base type of `W`: one with the same name and the
+same Lean type (`\mathbb{C}`, `Complex`, of the fields `complex` and `types`). Two fields
+that declare the same type share it. -/
+def sameType (V W : Vocab) (i : Nat) : Option Nat :=
+  match W.types[i]?, W.typeLean[i]? with
+  | some n, some l =>
+    if l.1.isEmpty then none else
+    (V.types.zipIdx.find? fun (m, j) => m == n && ((V.typeLean[j]?).map (·.1)) == some l.1).map (·.2)
+  | _, _ => none
+
 /-- `V ++ W`: the entries of `W` follow those of `V`; its base types and
 constants are renumbered. -/
 def append (V W : Vocab) : Vocab :=
   let kt := V.types.length
   let kc := V.consts.length
   let ky := V.tycons.length
-  let shiftTy (k : Nat) (t : Ty) : Ty := Vocab.shiftTy k ky t
-  let tm (t : Tm) : Tm := (shiftTm kt ky t).shiftConst kc
+  -- (a type that both declare is one type: the entries of `W` are read at the type of `V`,
+  -- and the other types of `W` follow those of `V`)
+  let shared : Bool := (List.range W.types.length).any fun i => (sameType V W i).isSome
+  let newIdx (i : Nat) : Nat :=
+    if !shared then i + kt else
+    match sameType V W i with
+    | some j => j
+    | none => kt + ((List.range i).filter fun k => (sameType V W k).isNone).length
+  let keep {α : Type} (xs : List α) : List α :=
+    if !shared then xs else (xs.zipIdx.filter fun (_, i) => (sameType V W i).isNone).map (·.1)
+  let shiftTy (_ : Nat) (t : Ty) : Ty := Vocab.remapTy newIdx ky t
+  let tm (t : Tm) : Tm := (t.mapTy (Vocab.remapTy newIdx ky)).shiftConst kc
   -- (a vocabulary that does not name its meanings keeps the place of its constants)
   let pad (xs : List Codes) (n : Nat) : List Codes := xs ++ List.replicate (n - xs.length) []
-  { types := V.types ++ W.types
+  { types := V.types ++ keep W.types
     consts := V.consts ++ W.consts.map (shiftTy kt)
     constNames := pad V.constNames kc ++ W.constNames
     constLean := pad V.constLean kc ++ W.constLean
-    typeLean := V.typeLean ++ List.replicate (kt - V.typeLean.length) ([], []) ++ W.typeLean
+    typeLean := V.typeLean ++ List.replicate (kt - V.typeLean.length) ([], []) ++ keep W.typeLean
     modules := V.modules ++ W.modules.filter (!V.modules.contains ·)
     adjectives := V.adjectives ++ W.adjectives.map fun a => { a with ty := shiftTy kt a.ty, pred := tm a.pred }
     nouns := V.nouns ++ W.nouns.map fun n =>
@@ -592,7 +621,11 @@ def givesClass (V : Vocab) (have_ : List Ty) (need : Ty) : Bool :=
     -- (the structure given is on the same type, the last of the arguments, and takes the
     -- types of its own class before it: `NormedAddCommGroup E` gives `MetricSpace E`)
     | some (c', args') => args'.getLast? == args.getLast? && (V.classesFrom c').contains c &&
-      (c' == c && args' == args || c' != c && args == (((V.tycons[c]?).map (·.args)).getD []) ++ (args.getLast?.map ([·])).getD [])
+      (c' == c && args' == args || c' != c && args == (((V.tycons[c]?).map (·.args)).getD []) ++ (args.getLast?.map ([·])).getD [] ||
+        -- (a class over another type of the article gives the classes over that type that
+        -- its entry names: `Algebra K A` gives `Module K A`)
+        c' != c && args' == args && args.length > 1 &&
+          ((V.tycons[c]?).map (·.args)) == ((V.tycons[c']?).map (·.args)))
     | none => false
   | none => false
 

@@ -2,6 +2,8 @@ import TypeModules.Article
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Algebra.Algebra.Equiv
 
 /-! # Proofs of the definitions and claims of `article.tex`
 
@@ -66,5 +68,24 @@ theorem proof19 : obligation19 := ⟨True.intro, fun _ _ _ _ _ _ => rfl⟩
 
 theorem proof20 : obligation20 := ⟨True.intro, fun F _ _ _ _ B h v =>
   ⟨fun _ => True.intro, fun _ => by show v ∈ Submodule.span F B; rw [h.2]; exact Submodule.mem_top⟩⟩
+
+/-! ## Algebras -/
+
+theorem proof21 : obligation21 := ⟨True.intro, fun _ _ _ _ _ c a b => (smul_mul_assoc c a b).symm⟩
+theorem proof22 : obligation22 := ⟨True.intro, fun _ _ _ _ _ c a b => smul_add c a b⟩
+theorem proof23 : obligation23 := ⟨True.intro, fun _ _ _ _ _ _ _ _ _ ⟨φ, hφ⟩ a b => by
+  subst hφ
+  exact map_mul φ a b⟩
+theorem proof24 : obligation24 := ⟨True.intro, fun _ _ _ _ _ _ _ _ _ ⟨φ, hφ⟩ c a => by
+  subst hφ
+  exact map_smul φ c a⟩
+theorem proof25 : obligation25 := ⟨True.intro, fun _ _ _ _ _ _ ⟨S, hS⟩ => by
+  subst hS
+  exact S.one_mem⟩
+theorem proof26 : obligation26 := ⟨True.intro, fun _ _ _ _ _ a b => mul_comm a b⟩
+theorem proof27 : obligation27 := ⟨True.intro, fun _ _ _ _ _ _ _ _ ⟨e⟩ => ⟨e.symm⟩⟩
+theorem proof28 : obligation28 := ⟨True.intro, fun _ _ _ _ _ _ ⟨S, hS⟩ => by
+  subst hS
+  exact ⟨Subalgebra.toSubmodule S, rfl⟩⟩
 
 end TypeModules.Proofs

@@ -734,6 +734,11 @@ def run : Nat → Mode → List MTok → R
       else if n == w!"widehat" || n == w!"hat" then do
         let (a, r1) ← run f .group rest
         some (.hat a, r1)
+      -- `\overline{z+w}`, `\bar{…}` over a term that is no single symbol: the decoration of
+      -- its value (the conjugate of a complex number), as of a variable
+      else if (n == w!"overline" || n == w!"bar") && (match rest with | .lb :: _ => true | _ => false) then do
+        let (a, r1) ← run f .group rest
+        some (.app (.id ([92] ++ n)) [a], r1)
       else if n == w!"sqrt" then
         match rest with
         | .sym 91 :: r => do

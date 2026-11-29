@@ -80,4 +80,28 @@ example : @spanning = fun (K : Type) [Field K] (V : Type) [AddCommGroup V] [Modu
 example : claim20 = (∀ (F : Type) [Field F] (W : Type) [AddCommGroup W] [Module F W] (B : Set W),
     IsBasis F B → spanning F B) := rfl
 
+/-! ## Algebras over a commutative ring or a field of the article: a ring with the scalars,
+whose scalar multiples are those of the module that the algebra is -/
+
+-- (`$c(ab)$` for `c` in `K`: the scalar multiple of the product)
+example : claim21 = (∀ (K : Type) [Field K] (A : Type) [Ring A] [Algebra K A] (c : K) (a b : A),
+    c • (a * b) = c • a * b) := rfl
+-- (`a $K$-algebra`)
+example : claim22 = (∀ (K : Type) [Field K] (A : Type) [Ring A] [Algebra K A] (c : K) (a b : A),
+    c • (a + b) = c • a + c • b) := rfl
+example : claim23 = (∀ (R : Type) [CommRing R] (A : Type) [Ring A] [Algebra R A] (B : Type) [Ring B] [Algebra R B]
+    (f : A → B), IsAlgHom (γ := R) f → ∀ a b : A, f (a * b) = f a * f b) := rfl
+example : claim24 = (∀ (R : Type) [CommRing R] (A : Type) [Ring A] [Algebra R A] (B : Type) [Ring B] [Algebra R B]
+    (f : A → B), IsAlgHom (γ := R) f → ∀ (c : R) (a : A), f (c • a) = c • f a) := rfl
+example : claim25 = (∀ (K : Type) [Field K] (A : Type) [Ring A] [Algebra K A] (B : Set A),
+    IsSubalgebra K B → (1 : A) ∈ B) := rfl
+-- (`a commutative algebra`)
+example : claim26 = (∀ (K : Type) [Field K] (A : Type) [CommRing A] [Algebra K A] (a b : A), a * b = b * a) := rfl
+-- (`isomorphic` of two algebras: as algebras, the structure that gives their others)
+example : claim27 = (∀ (K : Type) [Field K] (A : Type) [Ring A] [Algebra K A] (B : Type) [Ring B] [Algebra K B],
+    AlgIso A B K → AlgIso B A K) := rfl
+-- (a subalgebra is a subspace of the module that the algebra is)
+example : claim28 = (∀ (K : Type) [Field K] (A : Type) [Ring A] [Algebra K A] (B : Set A),
+    IsSubalgebra K B → IsSubspace K B) := rfl
+
 end TypeModules.Stated

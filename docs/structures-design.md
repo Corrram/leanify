@@ -177,6 +177,22 @@ A definition of the article about `V` over `K` is used at `W` over `F`: the type
 definition that no argument names are read from the classes of the ones that are named
 (`Module K V` at `W` is `Module F W`).
 
+A class over another type gives the classes over that type that its entry names: `Algebra
+K A` gives `Module K A`, `NormedSpace ℂ X` gives `Module ℂ X`, so the words about modules
+are read of an algebra and of a complex normed space, and Lean finds the module where the
+claim is stated.
+
+### The complex numbers as scalars
+
+A space over the complex numbers is bound with a class at the type `ℂ` (`NormedSpace ℂ X`:
+the class of the table whose argument is `par 1`, at the field's base type for `ℂ`, which
+has the classes of the real or complex numbers, `RCLike`). The field `types` declares this
+type, and so does the field `complex`; a type that two fields declare with the same name
+and the same Lean type is one type of the vocabulary that has both (`Vocab.sameType`, in
+`Vocab.append`). So with `types` alone a complex space has its norm, its sequences and its
+subspaces, and with both fields its scalars are complex numbers with their arithmetic, and
+the inner product (`innerOver`, with values in the scalars) is one of them.
+
 ### Sequences in a type
 
 A sequence of elements of a type (`Let $(x_n)$ be a sequence in $X$`) is a variable
@@ -341,8 +357,10 @@ nothing: the statements are the same terms, and the comparisons by `rfl` do not 
    spaces over the real numbers (`‖x‖`, `c • x`, `inner ℝ x y`, linear maps), and ordered
    sets (`≤`, bounds, least upper bounds, monotone maps); and, with `tests/TypeModules`,
    modules and vector spaces over a ring or a field of the article (a class at two bound
-   types: scalar multiples, linear maps, subspaces, spans, bases, the dimension). Next:
-   spaces over the complex numbers, algebras, graded rings and modules, measurable spaces
+   types: scalar multiples, linear maps, subspaces, spans, bases, the dimension); sequences
+   in a type (`tests/TypeSeqs`); algebras over a commutative ring or a field of the article
+   (`Algebra K A`, in `tests/TypeModules`); vector, normed and inner product spaces over the
+   complex numbers (`tests/TypeComplex`). Next: graded rings and modules, measurable spaces
    and measures on a type, lattices.
    Measured on the sample: the results whose first sentence is read.
 5. **Types that depend on numbers**, and with them vectors, matrices and random vectors

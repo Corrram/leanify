@@ -954,6 +954,11 @@ def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
   -- a field `K` for `a` in `K`): the scalar multiple; a numeral is a scalar
   if op == .mul && a.2 != b.2 then
     if let .tvar _ := b.2 then
+      -- (an algebra has a product of its own too: an element of the type of its scalars
+      -- before one of its elements is a scalar, `c(ab)` for `c` in `K`)
+      if (← method b.2 .mul).isSome then
+        if let some (_, .fn s _) ← method b.2 (.fn w!"@smul") then
+          if a.2 == s && s != .real then return ← callMethod b.2 (.fn w!"@smul") [a.1, b.1]
       if (← method b.2 .mul).isNone then
         if let some (_, .fn s _) ← method b.2 (.fn w!"@smul") then
           if a.2 == s || a.2 == .real then
@@ -1426,6 +1431,11 @@ def typeRel (phrase : Phrase) (said : Codes) (a b : Nat) : M (Option Tm) := do
       if t.anyTy Ty.hasPar then none
       else if (V.needsOf t).all (V.givesClass have_) then some t else none
     | _ => none
+  -- (two types with several such structures, of which one gives the others, two algebras
+  -- over a field: the relation of that structure, `isomorphic` as algebras)
+  let fits : List Tm := match fits.filter fun t => fits.all fun u => (V.needsOf u).all (V.givesClass (V.needsOf t)) with
+    | [t] => [t]
+    | _ => fits
   match fits with
   | [t] => pure (some t)
   | [] => fail E.finding ([34] ++ said ++ w!"\" is said of two types with the same kind of structure (" ++
@@ -2396,6 +2406,15 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             | _, _ => false
           if !isArg then return ← term f sc pf (.mul (.id n) a)
     | _ => pure ()
+    -- `\overline{z+w}`: the decoration of a term of a vocabulary's type, its method (the
+    -- conjugate of a complex number)
+    if let .app (.id d) [a] := m then
+      if d == w!"\\overline" || d == w!"\\bar" then
+        if (lookupLocal sc d).isNone && (← lookupGlob d).isNone then
+          let (t, ty) ← term f sc pf a
+          if (← ownTy ty) then
+            if (← method ty (.decor d)).isSome then return ← callMethod ty (.decor d) [t]
+          fail E.finding (w!"a bar over a term is read as the conjugate of a complex number (the field complex), and this term is none")
     -- `a_n\to L` (the marker `@tendsto` of the grammar): for every `ε>0` the terms from some
     -- index on are within `ε` of `L` (as `converging to $L$`; no limit need exist beforehand)
     if let .app (.id tn) [.limit v _ body, l] := m then

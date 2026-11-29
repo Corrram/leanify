@@ -447,7 +447,12 @@ where
       if (acc.2.lookup f).isSome then acc else
       let bases := (includes.lookup f).getD []
       let (V, at_) := bases.foldl (place fuel) acc
-      let here := (V.consts.length, V.types.length, V.intervals.length)
+      -- (the first type of the field: where its own types start, or the type of the
+      -- vocabulary that it shares, `Vocab.sameType`)
+      let firstTy : Nat := match extensions.lookup f, bases.isEmpty, all.lookup f with
+        | none, true, some W => ((Vocab.sameType V W 0).getD V.types.length)
+        | _, _, _ => V.types.length
+      let here := (V.consts.length, firstTy, V.intervals.length)
       let tag := Vocab.tag (f.toList.map Char.toNat)
       match extensions.lookup f, all.lookup f with
       | some own, _ =>

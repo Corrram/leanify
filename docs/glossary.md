@@ -2089,6 +2089,13 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | real hilbert space | a complete real inner product space |
 | module | over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`) |
 | vector space | over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$` (Mathlib `AddCommGroup V`, `Module K V`) |
+| complex vector space | over the complex numbers (Mathlib `AddCommGroup V`, `Module ℂ V`) |
+| complex normed space | (Mathlib `NormedAddCommGroup`, `NormedSpace ℂ`) |
+| complex banach space | a complete complex normed space |
+| complex inner product space | (Mathlib `InnerProductSpace ℂ`) |
+| complex hilbert space | a complete complex inner product space |
+| algebra | over a commutative ring or a field `K` of the article: `an algebra $A$ over $K$`, `a $K$-algebra $A$` (Mathlib `Ring A`, `Algebra K A`) |
+| commutative algebra | (Mathlib `CommRing A`, `Algebra K A`) |
 | real vector space | over the real numbers (Mathlib `AddCommGroup V`, `Module ℝ V`) |
 | preordered set | (Mathlib `Preorder`) |
 | partially ordered set | (Mathlib `PartialOrder`) |
@@ -2114,6 +2121,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | isomorphic to $x$ | of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`) |
 | isomorphic to $x$ | of two rings (Mathlib `Nonempty (R ≃+* S)`) |
 | isomorphic to $x$ | of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`) |
+| isomorphic to $x$ | of two algebras over the same ring or field (Mathlib `Nonempty (A ≃ₐ[K] B)`) |
 | homeomorphic to $x$ | of two topological spaces (Mathlib `Nonempty (X ≃ₜ Y)`) |
 | isometric to $x$ | of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`) |
 
@@ -2146,6 +2154,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | linear subspace | α → Prop | (Mathlib `Submodule K V`) |
 | submodule | α → Prop | of a module (Mathlib `Submodule R M`) |
 | basis | α → Prop | a linearly independent subset that spans the space |
+| subalgebra | α → Prop | of an algebra: a subset that is a `Subalgebra K A` of Mathlib |
 | map | α → β | a map from one type to another, where its signature was stated before: `$f$ is an open map` |
 | function | α → β | as `map` |
 | injection | α → β | (Mathlib `Function.Injective`) |
@@ -2162,6 +2171,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | homomorphism | α → β | of rings: `f` is the map of a `R →+* S` of Mathlib |
 | ring homomorphism | α → β | `f` is the map of a `R →+* S` of Mathlib |
 | isomorphism | α → β | of rings: a bijective homomorphism |
+| algebra homomorphism | α → β | of algebras over the same ring or field `K`: `f` is the map of an `A →ₐ[K] B` of Mathlib |
+| homomorphism of algebras | α → β | `f` is the map of an `A →ₐ[K] B` of Mathlib |
+| algebra isomorphism | α → β | a bijective algebra homomorphism |
 | ring isomorphism | α → β | a bijective ring homomorphism |
 
 | Adjective or phrase | Of | Meaning |
@@ -2232,6 +2244,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{@smul}$ | α | `cx`, `c\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`) |
 | $\operatorname{@smul}$ | α | `cv`, `c\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`) |
 | $\operatorname{@inner}$ | α | `\langle x,y\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`) |
+| $\operatorname{@inner}$ | α | `\langle x,y\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`) |
 | $\dim$ | α → Prop | `\dim V`, `\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`) |
 | $\le$ | α | `x\le y` (`x\ge y`) in an ordered set |
 | $<$ | α | `x<y` (`x>y`) |
@@ -2285,10 +2298,16 @@ maps `α → β`, between two such types (or from one into the numbers):
 | linear order | `LinearOrder` | `PartialOrder` |  |
 | module | `Module` |  |  |
 | finite-dimensional | `Module.Finite` |  |  |
+| algebra | `Algebra` | `Module` |  |
+| real or complex numbers | `RCLike` | `NormedField` |  |
+| normed field | `NormedField` | `Field`, `MetricSpace` |  |
+| normed space | `NormedSpace` | `Module` |  |
+| inner product space | `InnerProductSpace` | `NormedSpace` |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
 * ℝ: `Field`, `MetricSpace`
+* $\mathbb{C}$: `RCLike`
 
 ## `metricspaces`
 

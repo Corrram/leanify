@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def TypeModules.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article TypeModules "article.tex" "fnv1a64:e55ac8537e20c380" with TypeModules.vocabulary
+#leanify_article TypeModules "article.tex" "fnv1a64:b026235b264cb612" with TypeModules.vocabulary

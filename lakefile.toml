@@ -385,6 +385,14 @@ srcDir = "tests"
 globs = ["Verbs.+"]
 
 [[lean_lib]]
+# The field types with the field complex: vector, normed and inner product spaces over the
+# complex numbers, whose scalars are the complex numbers of the field `complex` (one type of
+# the two fields), with their Lean statements compared with the ones written by hand.
+name = "TypeComplex"
+srcDir = "tests"
+globs = ["TypeComplex.+"]
+
+[[lean_lib]]
 # The field types, continued: sequences of elements of a type that a sentence binds (`Let
 # $(x_n)$ be a sequence in $X$`), their limits, Cauchy and bounded sequences, with their
 # Lean statements compared with the ones written by hand.

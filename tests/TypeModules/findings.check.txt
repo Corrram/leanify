@@ -4,6 +4,7 @@ tests/TypeModules/findings.tex:19:1: warning: $F$ is no ring or field that the a
 tests/TypeModules/findings.tex:23:94: warning: an element of $F$ stands before an element of $V$, whose scalars are the elements of $K$: the product of the two has no meaning in the vocabulary: sentence not checked
 tests/TypeModules/findings.tex:27:103: warning: "linear" needs the structure `normed group` on $V$, and $V$ was bound without it: bind it with that structure, or say in which structure that the article names it is meant (of modules and vector spaces, it is said of a map between two over the same ring or field): sentence not checked
 tests/TypeModules/findings.tex:27:141: warning: T is not defined: sentence not checked
+tests/TypeModules/findings.tex:33:1: warning: `algebra` is over a type with the structure `commutative ring`, which $R$ was bound without: sentence not checked; A is then undefined at line 33
 tests/TypeModules/findings.tex: 0 definitions, 0 claims
-  results: 2 compiled, 9 failed, 0 prose (of 11)
-  all: 2 compiled, 9 failed, 0 prose (of 11)
+  results: 2 compiled, 11 failed, 0 prose (of 13)
+  all: 2 compiled, 11 failed, 0 prose (of 13)

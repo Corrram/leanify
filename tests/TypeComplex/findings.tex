@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% What is not read of the spaces over the complex numbers, and what it is told (the expected
+% output is findings.check.txt). This article has the field `types` alone.
+
+% The space itself is read: its norm, its sequences, its subspaces.
+
+\begin{lemma}
+Let $X$ be a complex normed space and let $x,y\in X$. Then $\|x+y\|\le\|x\|+\|y\|$.
+\end{lemma}
+
+% Its scalars are the complex numbers of the field `complex`, which this article has not.
+
+\begin{lemma}
+Let $V$ be a complex vector space, let $v\in V$ and let $c\in\mathbb{C}$. Then $c(v+v)=cv+cv$.
+\end{lemma}
+
+\begin{lemma}
+Let $H$ be a complex Hilbert space and let $x,y\in H$. Then $\langle x+y,x\rangle=\langle x,x\rangle+\langle y,x\rangle$.
+\end{lemma}
+
+\end{document}

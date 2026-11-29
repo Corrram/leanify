@@ -94,4 +94,41 @@ Let $K$ be a field and let $V$ be a vector space over $K$. A subset $S$ of $V$ i
 Let $F$ be a field and let $W$ be a vector space over $F$. Then every basis of $W$ is spanning.
 \end{lemma}
 
+\section{Algebras}
+
+% An algebra over a commutative ring or a field of the article: a ring with the scalars
+% (Mathlib `Ring A`, `Algebra K A`), whose scalar multiples are those of its module.
+
+\begin{lemma}\label{algassoc}
+Let $K$ be a field and let $A$ be an algebra over $K$. Then $c(ab)=(ca)b$ for all $c\in K$ and $a,b\in A$.
+\end{lemma}
+
+\begin{lemma}\label{algadd}
+Let $K$ be a field and let $A$ be a $K$-algebra. Then $c(a+b)=ca+cb$ for all $c\in K$ and $a,b\in A$.
+\end{lemma}
+
+\begin{lemma}\label{alghom}
+Let $R$ be a commutative ring and let $A$ and $B$ be algebras over $R$. Let $f\colon A\to B$ be an algebra homomorphism. Then $f(ab)=f(a)f(b)$ for all $a,b\in A$.
+\end{lemma}
+
+\begin{lemma}\label{alghomsmul}
+Let $R$ be a commutative ring, let $A$ and $B$ be $R$-algebras and let $f\colon A\to B$ be an algebra homomorphism. Then $f(ca)=cf(a)$ for all $c\in R$ and $a\in A$.
+\end{lemma}
+
+\begin{lemma}\label{subalgebra}
+Let $K$ be a field, let $A$ be an algebra over $K$ and let $B$ be a subalgebra of $A$. Then $1\in B$.
+\end{lemma}
+
+\begin{lemma}\label{commalgebra}
+Let $K$ be a field and let $A$ be a commutative algebra over $K$. Then $ab=ba$ for all $a,b\in A$.
+\end{lemma}
+
+\begin{lemma}\label{algiso}
+Let $K$ be a field and let $A$ and $B$ be algebras over $K$. If $A$ is isomorphic to $B$, then $B$ is isomorphic to $A$.
+\end{lemma}
+
+\begin{lemma}\label{subalgebrasubspace}
+Let $K$ be a field and let $A$ be an algebra over $K$. Then every subalgebra of $A$ is a subspace of $A$.
+\end{lemma}
+
 \end{document}

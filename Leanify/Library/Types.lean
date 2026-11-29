@@ -71,6 +71,9 @@ abbrev Q : Ty := .par 1
 abbrev SQ : Ty := Q ⟶ .prop
 /-- The maps from the one to the other, which such an entry is about. -/
 abbrev PQ : Ty := P ⟶ Q
+/-- The complex numbers, as the scalars of a space over them: the field's base type, which
+is the one of the field `complex` where an article reads both (`Vocab.sameType`). -/
+abbrev C : Ty := .base 0
 /-- The sequences of elements of a type: functions of the numbers, meant at the natural
 numbers (`x_0, x_1, …`). -/
 abbrev SEQ : Ty := .real ⟶ P
@@ -114,7 +117,14 @@ def classes : List TyCon := [
   { name := w!"linear order", lean := w!"LinearOrder", gives := [33] },                                  -- 34
   -- (over another type of the article, `par 1`: the ring or field of the scalars)
   { name := w!"module", lean := w!"Module", args := [.par 1], needs := [24], argNeeds := [10] },         -- 35
-  { name := w!"finite-dimensional", lean := w!"Module.Finite", args := [.par 1], needs := [35], argNeeds := [10], prop := true }] -- 36
+  { name := w!"finite-dimensional", lean := w!"Module.Finite", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- 36
+  -- (an algebra over a commutative ring or a field of the article: a ring with the scalars)
+  { name := w!"algebra", lean := w!"Algebra", args := [.par 1], needs := [10], argNeeds := [11], gives := [35] }, -- 37
+  -- (the scalars of a normed or an inner product space over them: the complex numbers)
+  { name := w!"real or complex numbers", lean := w!"RCLike", gives := [39] },                            -- 38
+  { name := w!"normed field", lean := w!"NormedField", gives := [12, 15] },                              -- 39
+  { name := w!"normed space", lean := w!"NormedSpace", args := [.par 1], needs := [26], argNeeds := [39], gives := [35] }, -- 40
+  { name := w!"inner product space", lean := w!"InnerProductSpace", args := [.par 1], needs := [26], argNeeds := [38], gives := [40] }] -- 41
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -210,7 +220,16 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   -- (of the sequences of elements of a type)
   (SEQ ⟶ P ⟶ .prop, w!"#1\\to #2", w!"Leanify.Types.SeqTendsto", [cls 13]),                                       -- 69
   (SEQ ⟶ .prop, w!"\\operatorname{Cauchy}", w!"Leanify.Types.IsCauchySeq", [cls 15]),                             -- 70
-  (SEQ ⟶ .prop, w!"\\operatorname{Bounded}", w!"Leanify.Types.SeqBounded", [cls 15])]                             -- 71
+  (SEQ ⟶ .prop, w!"\\operatorname{Bounded}", w!"Leanify.Types.SeqBounded", [cls 15]),                             -- 71
+  -- (algebras over a commutative ring or a field `par 2` of the article, and their subsets
+  -- over `par 1`)
+  (PQ ⟶ .prop, w!"\\operatorname{AlgHom}", w!"Leanify.Types.IsAlgHom",
+    [cls 11 (.par 2), cls 10, clsOver 37 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q]),                               -- 72
+  (SP ⟶ .prop, w!"\\operatorname{Subalgebra}", w!"Leanify.Types.IsSubalgebra", [cls 11 Q, cls 10, clsOver 37 Q]), -- 73
+  (.prop, w!"\\operatorname{Isomorphic}", w!"Leanify.Types.AlgIso",
+    [cls 11 (.par 2), cls 10, clsOver 37 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q]),                              -- 74
+  -- (the inner product of an inner product space over the scalars `par 1`, with values there)
+  (P ⟶ P ⟶ Q, w!"\\langle #1,#2\\rangle", w!"Leanify.Types.innerOver", [cls 38 Q, cls 26, clsOver 41 Q])]       -- 75
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -313,7 +332,10 @@ def vocab : Vocab where
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classes
   -- (the numbers, as the codomain of a map of a type that the article binds)
-  tyClasses := [(.real, [cls 12 .real, cls 15 .real])]
+  -- (and the complex numbers, as the scalars of a space over them)
+  tyClasses := [(.real, [cls 12 .real, cls 15 .real]), (C, [cls 38 C])]
+  types := [w!"\\mathbb{C}"]
+  typeLean := [(w!"Complex", w!"Leanify.Types.complexZero")]
   generic := {
     kinds := [
       kind phrase!"set" phrase!"sets" [] "a type (Lean `Type`)",
@@ -340,6 +362,14 @@ def vocab : Vocab where
       -- (over a ring or a field that the article binds; over the real numbers)
       kindOver phrase!"module" phrase!"modules" [cls 24, clsOver 35 Q] "over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`)",
       kindOver phrase!"vector space" phrase!"vector spaces" [cls 24, clsOver 35 Q] "over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$` (Mathlib `AddCommGroup V`, `Module K V`)",
+      -- (over the complex numbers)
+      kindOf phrase!"complex vector space" phrase!"complex vector spaces" [cls 24, clsOver 35 C] "over the complex numbers (Mathlib `AddCommGroup V`, `Module ℂ V`)",
+      kindOf phrase!"complex normed space" phrase!"complex normed spaces" [cls 26, clsOver 40 C] "(Mathlib `NormedAddCommGroup`, `NormedSpace ℂ`)",
+      kindOf phrase!"complex banach space" phrase!"complex banach spaces" [cls 26, clsOver 40 C, cls 29] "a complete complex normed space",
+      kindOf phrase!"complex inner product space" phrase!"complex inner product spaces" [cls 26, clsOver 41 C] "(Mathlib `InnerProductSpace ℂ`)",
+      kindOf phrase!"complex hilbert space" phrase!"complex hilbert spaces" [cls 26, clsOver 41 C, cls 29] "a complete complex inner product space",
+      kindOver phrase!"algebra" phrase!"algebras" [cls 10, clsOver 37 Q] "over a commutative ring or a field `K` of the article: `an algebra $A$ over $K$`, `a $K$-algebra $A$` (Mathlib `Ring A`, `Algebra K A`)",
+      kindOver phrase!"commutative algebra" phrase!"commutative algebras" [cls 11, clsOver 37 Q] "(Mathlib `CommRing A`, `Algebra K A`)",
       kindOf phrase!"real vector space" phrase!"real vector spaces" [cls 24, clsOver 35 .real] "over the real numbers (Mathlib `AddCommGroup V`, `Module ℝ V`)",
       -- (orders)
       kind phrase!"preordered set" phrase!"preordered sets" [32] "(Mathlib `Preorder`)",
@@ -374,6 +404,7 @@ def vocab : Vocab where
       kindRel phrase!"isomorphic to $v$" 64 "of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`)",
       kindRel phrase!"isomorphic to $v$" 65 "of two rings (Mathlib `Nonempty (R ≃+* S)`)",
       kindRel phrase!"isomorphic to $v$" 68 "of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`)" true,
+      kindRel phrase!"isomorphic to $v$" 74 "of two algebras over the same ring or field (Mathlib `Nonempty (A ≃ₐ[K] B)`)" true,
       kindRel phrase!"homeomorphic to $v$" 66 "of two topological spaces (Mathlib `Nonempty (X ≃ₜ Y)`)",
       kindRel phrase!"isometric to $v$" 67 "of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`)"]
     nouns := [
@@ -411,6 +442,7 @@ def vocab : Vocab where
       subsetNoun phrase!"linear subspace" phrase!"linear subspaces" (kk1 59) "(Mathlib `Submodule K V`)",
       subsetNoun phrase!"submodule" phrase!"submodules" (kk1 59) "of a module (Mathlib `Submodule R M`)",
       subsetNoun phrase!"basis" phrase!"bases" (kk1 62) "a linearly independent subset that spans the space",
+      subsetNoun phrase!"subalgebra" phrase!"subalgebras" (kk1 73) "of an algebra: a subset that is a `Subalgebra K A` of Mathlib",
       -- the maps between two types (`$f\colon X\to Y$`; a map into the numbers, `$f\colon X\to\mathbb{R}$`)
       mapNoun phrase!"map" phrase!"maps" (fun _ => tt) "a map from one type to another, where its signature was stated before: `$f$ is an open map`",
       mapNoun phrase!"function" phrase!"functions" (fun _ => tt) "as `map`",
@@ -429,6 +461,12 @@ def vocab : Vocab where
       mapNoun phrase!"homomorphism" phrase!"homomorphisms" (kk1 39) "of rings: `f` is the map of a `R →+* S` of Mathlib",
       mapNoun phrase!"ring homomorphism" phrase!"ring homomorphisms" (kk1 39) "`f` is the map of a `R →+* S` of Mathlib",
       mapNoun phrase!"isomorphism" phrase!"isomorphisms" (fun f => and (kk1 39 f) (kk1 26 f)) "of rings: a bijective homomorphism",
+      mapNoun phrase!"algebra homomorphism" phrase!"algebra homomorphisms" (fun f => app (lift (.constAt 72 [P, Q, .par 2])) f)
+        "of algebras over the same ring or field `K`: `f` is the map of an `A →ₐ[K] B` of Mathlib",
+      mapNoun phrase!"homomorphism of algebras" phrase!"homomorphisms of algebras" (fun f => app (lift (.constAt 72 [P, Q, .par 2])) f)
+        "`f` is the map of an `A →ₐ[K] B` of Mathlib",
+      mapNoun phrase!"algebra isomorphism" phrase!"algebra isomorphisms" (fun f => and (app (lift (.constAt 72 [P, Q, .par 2])) f) (kk1 26 f))
+        "a bijective algebra homomorphism",
       mapNoun phrase!"ring isomorphism" phrase!"ring isomorphisms" (fun f => and (kk1 39 f) (kk1 26 f)) "a bijective ring homomorphism"]
     mods := [
       mapAdj phrase!"injective" (kk1 24) "of a map between two types (Mathlib `Function.Injective`)",
@@ -510,6 +548,7 @@ def vocab : Vocab where
       { ty := P, op := .fn w!"@smul", const := 41, doc := "`cx`, `c\\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`)" },
       { ty := P, op := .fn w!"@smul", const := 57, doc := "`cv`, `c\\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`)" },
       { ty := P, op := .fn w!"@inner", const := 42, doc := "`\\langle x,y\\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`)" },
+      { ty := P, op := .fn w!"@inner", const := 75, doc := "`\\langle x,y\\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`)" },
       { ty := SP, op := .fn w!"\\dim", const := 63, doc := "`\\dim V`, `\\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`)" },
       { ty := P, op := .le, const := 43, doc := "`x\\le y` (`x\\ge y`) in an ordered set" },
       { ty := P, op := .lt, const := 44, doc := "`x<y` (`x>y`)" },

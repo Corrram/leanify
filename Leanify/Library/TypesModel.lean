@@ -16,6 +16,8 @@ import Mathlib.Order.Monotone.Defs
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Algebra.Algebra.Equiv
 
 /-! # The meaning of the field `types`
 
@@ -63,6 +65,12 @@ noncomputable abbrev smul [NormedAddCommGroup α] [NormedSpace ℝ α] (c : ℝ)
 noncomputable abbrev inner [NormedAddCommGroup α] [InnerProductSpace ℝ α] (x y : α) : ℝ := Inner.inner ℝ x y
 /-- The multiple of an element of a module by a scalar of its ring. -/
 abbrev smulOf {β : Type} [Ring β] [AddCommGroup α] [Module β α] (c : β) (x : α) : α := c • x
+/-- The inner product of an inner product space over the real or the complex numbers, with
+values in its scalars. -/
+noncomputable abbrev innerOver {β : Type} [RCLike β] [NormedAddCommGroup α] [InnerProductSpace β α] (x y : α) : β :=
+  Inner.inner β x y
+/-- A complex number, where the compiler asks that the type has one. -/
+def complexZero : ℂ := 0
 abbrev le [LE α] (x y : α) : Prop := x ≤ y
 abbrev lt [LT α] (x y : α) : Prop := x < y
 
@@ -122,6 +130,13 @@ def IsGroupHom [Group α] [Group β] (f : α → β) : Prop := ∃ φ : α →* 
 /-- `f` is the map of a homomorphism of rings. -/
 def IsRingHom [Ring α] [Ring β] (f : α → β) : Prop := ∃ φ : α →+* β, ⇑φ = f
 
+/-- `f` is the map of a homomorphism of algebras over the same ring. -/
+def IsAlgHom {γ : Type} [CommRing γ] [Ring α] [Algebra γ α] [Ring β] [Algebra γ β] (f : α → β) : Prop :=
+  ∃ φ : α →ₐ[γ] β, ⇑φ = f
+/-- A subset that is a subalgebra. -/
+def IsSubalgebra (β : Type) [CommRing β] [Ring α] [Algebra β α] (U : Set α) : Prop :=
+  ∃ S : Subalgebra β α, (S : Set α) = U
+
 /-! Of two types: a relation of the types themselves, which no argument names; both are
 written out (`GroupIso G H`). -/
 
@@ -138,5 +153,9 @@ def Isometric (α β : Type) [MetricSpace α] [MetricSpace β] : Prop := Nonempt
 /-- Two modules over the same ring are isomorphic (Mathlib's `V ≃ₗ[K] W`). -/
 def LinearIso (α β γ : Type) [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] : Prop :=
   Nonempty (α ≃ₗ[γ] β)
+
+/-- Two algebras over the same ring are isomorphic (Mathlib's `A ≃ₐ[K] B`). -/
+def AlgIso (α β γ : Type) [CommRing γ] [Ring α] [Algebra γ α] [Ring β] [Algebra γ β] : Prop :=
+  Nonempty (α ≃ₐ[γ] β)
 
 end Leanify.Types
