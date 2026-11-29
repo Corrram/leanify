@@ -22,6 +22,13 @@ table of classes below says, without Mathlib, which notation a type has.
   `-x`, `0` in a ring; `d(x,y)` in a metric space;
 * adjectives of subsets of a space: `open`, `closed`, `compact`, `dense`; notions `closure of
   $A$`, `interior of $A$`;
+* **maps between two types**, bound with their signature (`$f\colon X\to Y$`, `a map $f$
+  from $X$ to $Y$`; into the numbers, `$f\colon X\to\mathbb{R}$`): `injective`,
+  `surjective`, `bijective`, `continuous`, `open`, `closed`, `uniformly continuous`; the
+  nouns `bijection`, `homeomorphism`, `isometry`, `homomorphism` (of groups, of rings),
+  `isomorphism`; `g\circ f`, `f(A)`, `f^{-1}(B)`, `the image of $A$ under $f$`, `the range
+  of $f$`, `the kernel of $\varphi$`. The entries about maps have two type parameters, and
+  are read between two types when the article reads a map between them;
 * **structures that the article names**: `Let $\tau_1$ and $\tau_2$ be topologies on $X$`
   binds two variables of the type `TopologicalSpace X`. What is said then names the one it
   means: `$U$ is $\tau_1$-open`, `$U$ is open in $\tau_1$`, `$\tau_1$ is finer than $\tau_2$`,
@@ -38,6 +45,11 @@ open Build Core
 abbrev P : Ty := .par 0
 /-- Sets of its elements. -/
 abbrev SP : Ty := P ⟶ .prop
+/-- The other type of an entry written for two types, and the sets of its elements. -/
+abbrev Q : Ty := .par 1
+abbrev SQ : Ty := Q ⟶ .prop
+/-- The maps from the one to the other, which such an entry is about. -/
+abbrev PQ : Ty := P ⟶ Q
 
 /-- The classes, in the order of their indices. -/
 def classes : List TyCon := [
@@ -97,12 +109,43 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (TOP ⟶ .prop, w!"\\operatorname{CompactSpace}", w!"Leanify.Types.CompactIn", []),            -- 20
   (TOP ⟶ .prop, w!"\\operatorname{ConnectedSpace}", w!"Leanify.Types.ConnectedIn", []),        -- 21
   (TOP ⟶ .prop, w!"\\operatorname{Discrete}", w!"Leanify.Types.DiscreteIn", []),               -- 22
-  (P ⟶ P ⟶ .real, w!"d(#1,#2)", w!"Leanify.Types.dist", [cls 14])]                            -- 23
+  (P ⟶ P ⟶ .real, w!"d(#1,#2)", w!"Leanify.Types.dist", [cls 14]),                            -- 23
+  -- (of the maps between two types, `par 0 → par 1`)
+  (PQ ⟶ .prop, w!"\\operatorname{Injective}", w!"Function.Injective", []),                   -- 24
+  (PQ ⟶ .prop, w!"\\operatorname{Surjective}", w!"Function.Surjective", []),                 -- 25
+  (PQ ⟶ .prop, w!"\\operatorname{Bijective}", w!"Function.Bijective", []),                   -- 26
+  (PQ ⟶ .prop, w!"\\operatorname{Continuous}", w!"Continuous", [cls 13, cls 13 Q]),          -- 27
+  (PQ ⟶ .prop, w!"\\operatorname{OpenMap}", w!"IsOpenMap", [cls 13, cls 13 Q]),              -- 28
+  (PQ ⟶ .prop, w!"\\operatorname{ClosedMap}", w!"IsClosedMap", [cls 13, cls 13 Q]),          -- 29
+  (PQ ⟶ .prop, w!"\\operatorname{Homeomorph}", w!"IsHomeomorph", [cls 13, cls 13 Q]),        -- 30
+  (PQ ⟶ .prop, w!"\\operatorname{Embedding}", w!"Topology.IsEmbedding", [cls 13, cls 13 Q]), -- 31
+  (PQ ⟶ .prop, w!"\\operatorname{Isometry}", w!"Leanify.Types.IsIsometry", [cls 15, cls 15 Q]), -- 32
+  (PQ ⟶ .prop, w!"\\operatorname{UniformContinuous}", w!"Leanify.Types.IsUniformContinuous", [cls 15, cls 15 Q]), -- 33
+  (PQ ⟶ SP ⟶ SQ, w!"#1(#2)", w!"Set.image", []),                                             -- 34
+  (PQ ⟶ SQ ⟶ SP, w!"#1^{-1}(#2)", w!"Set.preimage", []),                                     -- 35
+  (PQ ⟶ SQ, w!"\\operatorname{range}", w!"Leanify.Types.range", []),                         -- 36
+  (PQ ⟶ .prop, w!"\\operatorname{MonoidHom}", w!"Leanify.Types.IsMonoidHom", [cls 3, cls 3 Q]), -- 37
+  (PQ ⟶ .prop, w!"\\operatorname{GroupHom}", w!"Leanify.Types.IsGroupHom", [cls 4, cls 4 Q]), -- 38
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom}", w!"Leanify.Types.IsRingHom", [cls 10, cls 10 Q])] -- 39
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
 def k1 (i : Nat) (a : B) : B := app (k i) a
 def k2 (i : Nat) (a b : B) : B := app2 (k i) a b
+
+/-- The `i`-th constant at the two types of an entry about maps. -/
+def kk (i : Nat) : B := lift (.constAt i [P, Q])
+def kk1 (i : Nat) (a : B) : B := app (kk i) a
+def kk2 (i : Nat) (a b : B) : B := app2 (kk i) a b
+
+/-- A property of a map from the one type to the other. -/
+def mapP (body : B → B) : Tm := close <| lamT PQ (fun _ => tt) body
+/-- An adjective of such maps (`an injective map`, `$f$ is injective`). -/
+def mapAdj (p : Phrase) (body : B → B) (doc : String) : Modifier :=
+  { phrase := p, prenominal := true, ty := PQ, pred := mapP body, doc }
+/-- A noun of such maps (`a homomorphism $\varphi\colon G\to H$`). -/
+def mapNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :=
+  { sing, plural, ty := PQ, pred := mapP body, doc }
 
 /-- A noun of types: the type has the classes `cs`. -/
 def kind (sing plural : Phrase) (cs : List Nat) (doc : String) : Noun :=
@@ -149,6 +192,8 @@ def vocab : Vocab where
   constNeeds := (table.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classes
+  -- (the numbers, as the codomain of a map of a type that the article binds)
+  tyClasses := [(.real, [cls 12 .real, cls 15 .real])]
   generic := {
     kinds := [
       kind phrase!"set" phrase!"sets" [] "a type (Lean `Type`)",
@@ -183,8 +228,36 @@ def vocab : Vocab where
       subsetNoun phrase!"dense subset" phrase!"dense subsets" (k1 9) "(Mathlib `Dense`)",
       { sing := phrase!"topology", plural := phrase!"topologies", ty := TOP, pred := close (lamT TOP (fun _ => tt) fun _ => tt),
         arg := some ([w!"on"], SP, onAll), needsArg := true,
-        doc := "a topology on a type that a sentence binds, as a variable: `Let $\\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`)" }]
+        doc := "a topology on a type that a sentence binds, as a variable: `Let $\\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`)" },
+      -- the maps between two types (`$f\colon X\to Y$`; a map into the numbers, `$f\colon X\to\mathbb{R}$`)
+      mapNoun phrase!"map" phrase!"maps" (fun _ => tt) "a map from one type to another, where its signature was stated before: `$f$ is an open map`",
+      mapNoun phrase!"function" phrase!"functions" (fun _ => tt) "as `map`",
+      mapNoun phrase!"injection" phrase!"injections" (kk1 24) "(Mathlib `Function.Injective`)",
+      mapNoun phrase!"surjection" phrase!"surjections" (kk1 25) "(Mathlib `Function.Surjective`)",
+      mapNoun phrase!"bijection" phrase!"bijections" (kk1 26) "(Mathlib `Function.Bijective`)",
+      mapNoun phrase!"homeomorphism" phrase!"homeomorphisms" (kk1 30) "of topological spaces (Mathlib `IsHomeomorph`)",
+      mapNoun phrase!"topological embedding" phrase!"topological embeddings" (kk1 31) "(Mathlib `Topology.IsEmbedding`)",
+      mapNoun phrase!"isometry" phrase!"isometries" (kk1 32) "of metric spaces: it keeps the distances (Mathlib `Isometry`)",
+      mapNoun phrase!"monoid homomorphism" phrase!"monoid homomorphisms" (kk1 37)
+        "of monoids: `f` is the map of a `M →* N` of Mathlib (`f 1 = 1` and `f (x * y) = f x * f y`)",
+      mapNoun phrase!"homomorphism" phrase!"homomorphisms" (kk1 38) "of groups: `f` is the map of a `G →* H` of Mathlib",
+      mapNoun phrase!"group homomorphism" phrase!"group homomorphisms" (kk1 38) "`f` is the map of a `G →* H` of Mathlib",
+      mapNoun phrase!"isomorphism" phrase!"isomorphisms" (fun f => and (kk1 38 f) (kk1 26 f)) "of groups: a bijective homomorphism",
+      mapNoun phrase!"group isomorphism" phrase!"group isomorphisms" (fun f => and (kk1 38 f) (kk1 26 f)) "a bijective group homomorphism",
+      mapNoun phrase!"homomorphism" phrase!"homomorphisms" (kk1 39) "of rings: `f` is the map of a `R →+* S` of Mathlib",
+      mapNoun phrase!"ring homomorphism" phrase!"ring homomorphisms" (kk1 39) "`f` is the map of a `R →+* S` of Mathlib",
+      mapNoun phrase!"isomorphism" phrase!"isomorphisms" (fun f => and (kk1 39 f) (kk1 26 f)) "of rings: a bijective homomorphism",
+      mapNoun phrase!"ring isomorphism" phrase!"ring isomorphisms" (fun f => and (kk1 39 f) (kk1 26 f)) "a bijective ring homomorphism"]
     mods := [
+      mapAdj phrase!"injective" (kk1 24) "of a map between two types (Mathlib `Function.Injective`)",
+      mapAdj phrase!"one-to-one" (kk1 24) "(Mathlib `Function.Injective`)",
+      mapAdj phrase!"surjective" (kk1 25) "(Mathlib `Function.Surjective`)",
+      mapAdj phrase!"onto" (kk1 25) "(Mathlib `Function.Surjective`)",
+      mapAdj phrase!"bijective" (kk1 26) "(Mathlib `Function.Bijective`)",
+      mapAdj phrase!"continuous" (kk1 27) "of a map between topological spaces (Mathlib `Continuous`)",
+      mapAdj phrase!"open" (kk1 28) "of a map: the image of every open set is open (Mathlib `IsOpenMap`)",
+      mapAdj phrase!"closed" (kk1 29) "of a map: the image of every closed set is closed (Mathlib `IsClosedMap`)",
+      mapAdj phrase!"uniformly continuous" (kk1 33) "of a map between metric spaces (Mathlib `UniformContinuous`)",
       preS phrase!"open" (k1 6) "in the topology that the type was bound with (Mathlib `IsOpen`)",
       preS phrase!"closed" (k1 7) "(Mathlib `IsClosed`)",
       preS phrase!"compact" (k1 8) "(Mathlib `IsCompact`)",
@@ -209,8 +282,21 @@ def vocab : Vocab where
       { name := phrase!"closure of $v$ in $v$", ty := SP ⟶ TOP ⟶ SP, doc := "in a topology that the article names (Mathlib `@closure _ τ`)",
         value := close <| lamT SP (fun _ => tt) fun a => lamT TOP (fun _ => tt) fun τ => k2 16 τ a },
       { name := phrase!"interior of $v$ in $v$", ty := SP ⟶ TOP ⟶ SP, doc := "(Mathlib `@interior _ τ`)",
-        value := close <| lamT SP (fun _ => tt) fun a => lamT TOP (fun _ => tt) fun τ => k2 17 τ a }]
+        value := close <| lamT SP (fun _ => tt) fun a => lamT TOP (fun _ => tt) fun τ => k2 17 τ a },
+      { name := phrase!"image of $v$ under $v$", ty := SP ⟶ PQ ⟶ SQ, doc := "of a set under a map, also `f(A)` (Mathlib `f '' A`)",
+        value := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => kk2 34 f a },
+      { name := phrase!"preimage of $v$ under $v$", ty := SQ ⟶ PQ ⟶ SP, doc := "also `f^{-1}(B)` (Mathlib `f ⁻¹' B`)",
+        value := close <| lamT SQ (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun f => kk2 35 f b },
+      { name := phrase!"inverse image of $v$ under $v$", ty := SQ ⟶ PQ ⟶ SP, doc := "(Mathlib `f ⁻¹' B`)",
+        value := close <| lamT SQ (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun f => kk2 35 f b },
+      { name := phrase!"image of $v$", ty := PQ ⟶ SQ, value := .constAt 36 [P, Q], doc := "of a map: the set of its values (Mathlib `Set.range`)" },
+      { name := phrase!"range of $v$", ty := PQ ⟶ SQ, value := .constAt 36 [P, Q], doc := "(Mathlib `Set.range`)" },
+      { name := phrase!"kernel of $v$", ty := PQ ⟶ SP, doms := [some (mapP (kk1 38))],
+        doc := "of a homomorphism of groups: the set of the elements that it sends to `1`",
+        value := close <| lamT PQ (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => eq (app f x) (lift (.numAt 1 Q)) }]
     methods := [
+      { ty := PQ, op := .fn w!"@image", const := 34, doc := "`f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`)" },
+      { ty := PQ, op := .fn w!"@preimage", const := 35, doc := "`f^{-1}(B)` of a map and a set of elements of its codomain (Mathlib `f ⁻¹' B`)" },
       { ty := P, op := .mul, const := 0, doc := "`x y` in a type with a multiplication (Mathlib `x * y`)" },
       { ty := P, op := .inv, const := 1, doc := "`x^{-1}` in a type with an inverse (Mathlib `x⁻¹`)" },
       { ty := P, op := .pow, const := 2, doc := "`x^n` for a natural number `n` in a monoid (Mathlib `x ^ n`)",

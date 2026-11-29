@@ -301,6 +301,9 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   is a homomorphism`). -/
   sigDomPreset : Option Tm := none
   sigCodPreset : Option Tm := none
+  /-- The type of the subject of which a noun phrase is said (`$f$ is a homomorphism`), while
+  that noun phrase is read: among several nouns with its words, the one of this type. -/
+  subjTyPreset : Option Ty := none
   /-- The infinite sequences bound by a noun of sequences (`Let $(a_n)$ be a sequence of real
   numbers`): the environment and the name; `a_n` is the term at `n`, and `(a_n)` with an index
   that nothing binds is the sequence. -/
@@ -381,6 +384,11 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   `Let $G$ be a group`). The entries of the vocabulary written for every type are read at
   each of them (`Vocab.instancesAt`). -/
   tyVars : List (Codes × List Ty) := []
+  /-- The pairs of types between which the article has read a map (`$f\colon X\to Y$`: `X`
+  and `Y`; a map into the numbers: `X` and `ℝ`), each with the number of types bound when
+  its first map was read, in the order in which they were read. The entries of the
+  vocabulary about maps are read between the types of a pair from then on. -/
+  tyMaps : List (Nat × Ty × Ty) := []
   deriving Inhabited, Lean.ToExpr
 
 abbrev M := ExceptT Err (StateM St)
@@ -657,6 +665,19 @@ def bindType (name : Codes) (cls : List Ty) : M Nat := do
     set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := st.vocab.instancesAt (.tvar n) (at_ n) }
     pure n
 
+/-- A map of the type `t` is read: if it is one from a type that the article binds into
+another such type or into a type with classes of its own (`ℝ`), the entries of the
+vocabulary about maps are read between these two types from here on (once for each pair). -/
+def ensureMaps (t : Ty) : M Unit := do
+  let .fn a b := t | pure ()
+  let st ← get
+  let bound (u : Ty) : Bool := match u with | .tvar _ => true | _ => false
+  if !bound a then return
+  if !(bound b || st.vocab.tyClasses.any fun e => e.1 == b) then return
+  if st.tyMaps.any fun e => e.2.1 == a && e.2.2 == b then return
+  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)],
+                vocab := st.vocab.withMaps (st.tyVars.map fun (e : Codes × List Ty) => e.2) a b }
+
 /-- The classes of a type that the article binds. -/
 def classesOf (n : Nat) : M (List Ty) := do
   pure ((((← get).tyVars[n]?).map (·.2)).getD [])
@@ -750,21 +771,50 @@ def powLit (t : Ty) (z : Tm) (n : Nat) : M (Tm × Ty) := do
   | .tvar _ => if (← method t .pow).isSome then pure (.powNat z n, t) else callMethod t .pow [z, .num n]
   | _ => callMethod t .pow [z, .num n]
 
+/-- The numerals of a set of numerals given by its elements (`\{0,1\}`: `x = 0 ∨ x = 1`). -/
+def numeralSet : Tm → Option (List Nat)
+  | .eq (.loc 0) (.num n) => some [n]
+  | .or a b => match numeralSet a, numeralSet b with
+    | some xs, some ys => some (xs ++ ys)
+    | _, _ => none
+  | _ => none
+
+/-- A number as an element of the `k`-th type that the article binds: a numeral, where a
+class of the type has it. -/
+def numeralAt (t : Tm) (k : Nat) : M Tm := do
+  let dst : Ty := .tvar k
+  let V := (← get).vocab
+  let have_ ← classesOf k
+  if let .num n := t then
+    let lit := if n ≥ 2 then 2 else n
+    let ok := V.tycons.zipIdx.any fun (c, i) => c.numerals.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
+    if ok then return .numAt n dst
+  fail E.finding (w!"this number is not an element of " ++ (← tyName dst) ++ w!": a numeral is an element of a type whose class has it ($1$ in a group; $0$, $1$, $2$, … in a ring)")
+
+/-- Whether `s` is a set of numerals where the other side `o` is a set of elements of a type
+that the article binds (`\{1\}` beside a subset of a group). -/
+def numeralsFor (s o : Tm × Ty) : Bool :=
+  match s.1, s.2, o.2 with
+  | .lam .real .tt body, .fn .real .prop, .fn (.tvar _) .prop => (numeralSet body).isSome
+  | _, _, _ => false
+
 def coerce (t : Tm) (src dst : Ty) : M Tm := do
   if src == dst then return t
   -- a numeral as an element of a type that the article binds: Lean's numeral of the type,
   -- where a class of the type has it (`1` in a group; `0`, `1`, `2`, … in a ring)
   if let (.real, .tvar k) := (src, dst) then
-    let V := (← get).vocab
-    let have_ ← classesOf k
-    if let .num n := t then
-      let lit := if n ≥ 2 then 2 else n
-      let ok := V.tycons.zipIdx.any fun (c, i) => c.numerals.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
-      if ok then return .numAt n dst
-    fail E.finding (w!"this number is not an element of " ++ (← tyName dst) ++ w!": a numeral is an element of a type whose class has it ($1$ in a group; $0$, $1$, $2$, … in a ring)")
+    return ← numeralAt t k
   -- the empty set as a set of other objects (`A\cap B\neq\emptyset` of subsets of a space)
   if let (.lam .real .tt (.not .tt), .fn .real .prop, .fn d .prop) := (t, src, dst) then
     return .lam d .tt (.not .tt)
+  -- a set of numerals as a set of elements of a type that the article binds (`\{1\}` in a
+  -- group, `\{0,1\}` in a ring): each numeral as an element of the type
+  if let (.lam .real .tt body, .fn .real .prop, .fn (.tvar k) .prop) := (t, src, dst) then
+    if let some ns := numeralSet body then
+      let els ← ns.mapM fun n => numeralAt (.num n) k
+      match els.map fun e => Tm.eq (.loc 0) e with
+      | e :: es => return .lam (.tvar k) .tt (es.foldl (fun acc q => .or acc q) e)
+      | [] => pure ()
   -- a real function as a function on an interval type of the vocabulary (`e_v` of `x\in\mathbb{R}`
   -- as an element of `L^2` on `[0,1]`): its restriction
   if let (.fn .real .real, .fn d .real) := (src, dst) then
@@ -905,6 +955,13 @@ def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
             let applied := Tm.app head sq
             let applied := gs.foldr (fun g acc => Tm.guard g acc) applied
             return (applied, cod, [])
+      -- `f(U)` of a map and a set of elements of its domain: the image, where the vocabulary
+      -- has one for the maps of this type (the maps between two types that the article binds)
+      if aty != dom && aty == .fn dom .prop && rest.isEmpty then
+        ensureMaps ty
+        if (← method ty (.fn w!"@image")).isSome then
+          let (t, t') ← callMethod ty (.fn w!"@image") [head, a]
+          return (t, t', [])
       let a' ← coerce a aty dom
       let applied := Tm.app head a'
       let guarded := match doms.head? with
@@ -1223,6 +1280,10 @@ def relTm (r : Rel) (x y : Tm × Ty) : M Tm := do
   let isEmpty (t : Tm) : Bool := match t with | .lam .real .tt (.not .tt) => true | _ => false
   let x : Tm × Ty ← if x.2 != y.2 && isEmpty x.1 then pure (← coerce x.1 x.2 y.2, y.2) else pure x
   let y : Tm × Ty ← if x.2 != y.2 && isEmpty y.1 then pure (← coerce y.1 y.2 x.2, x.2) else pure y
+  -- (`\{1\}\subseteq K`, `K\ne\{1\}` of a set of elements of a type that the article binds:
+  -- the numerals as elements of the type)
+  let x : Tm × Ty ← if numeralsFor x y then pure (← coerce x.1 x.2 y.2, y.2) else pure x
+  let y : Tm × Ty ← if numeralsFor y x then pure (← coerce y.1 y.2 x.2, x.2) else pure y
   match r with
   | .eq =>
     if x.2 == y.2 then pure (.eq x.1 y.1)
@@ -2255,7 +2316,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         | some (s, sty), .fn a b => if a == sty then pure (.app (.loc i) s, b) else pure (.loc i, t)
         -- (a type that the article binds, where a set is meant: all its elements)
         | _, .kind k => pure (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
-        | _, _ => pure (.loc i, t)
+        | _, _ => do
+          -- (a map between types that the article binds: the vocabulary's words about maps
+          -- are read between its types)
+          ensureMaps t
+          pure (.loc i, t)
       | none =>
         match ← lookupGlob n with
         | some (i, g) => do
@@ -2659,6 +2724,15 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         if (← ownTy t) && (← method t (.fn w!"@preimage")).isSome then
           let (v, _) ← term f sc pf a
           return (← callMethod t (.fn w!"@preimage") [.loc i, v])
+        -- (of a map between two types that the article binds and a set of elements of its
+        -- codomain: Mathlib's preimage)
+        if let .fn _ c := t then
+          ensureMaps t
+          if (← method t (.fn w!"@preimage")).isSome then
+            let (v, vt) ← term f sc pf a
+            if vt != .fn c .prop then
+              fail E.finding (w!"$" ++ fn ++ w!"^{-1}(…)$ is the preimage of a set of elements of the codomain of $" ++ fn ++ w!"$: this is no such set")
+            return (← callMethod t (.fn w!"@preimage") [.loc i, v])
       -- `f^{-1}(a)`: the element of the domain of `f` that `f` sends to `a`
       let (i, g) ← liftO (← lookupGlob fn) E.undefined fn
       match g.ty with
@@ -2922,6 +2996,26 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           let (b', t') ← term f sc pf y
           let b'' ← coerce b' t' t
           callMethod t (.fn w!"\\circ") [a', b'']
+        -- `g\circ f` of maps between types that the article binds (or between one and the
+        -- numbers): `x ↦ g(f(x))`, where the codomain of `f` is the domain of `g`
+        else if op == w!"\\circ" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone && (← (do
+            let st ← get
+            let r ← tryCatch (do
+                let (_, t) ← term f sc pf x
+                let (_, t') ← term f sc pf y
+                let el (u : Ty) : Bool := match u with | .real | .tvar _ => true | _ => false
+                pure (match t, t' with
+                  | .fn b c, .fn a b' => b == b' && el a && el b && el c && (a.bound || b.bound || c.bound)
+                  | _, _ => false)) fun _ => pure false
+            set st
+            pure r)) then do
+          let (a', t) ← term f sc pf x
+          let (b', t') ← term f sc pf y
+          match t, t' with
+          | .fn _ c, .fn a _ => do
+            ensureMaps (.fn a c)
+            pure (.lam a .tt (.app (shift 1 0 a') (.app (shift 1 0 b') (.loc 0))), .fn a c)
+          | _, _ => fail E.type
         -- `f\circ g` of real functions: `x ↦ f(g(x))`
         else if op == w!"\\circ" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone && (← (do
             let st ← get
@@ -3039,6 +3133,13 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           | e :: es => return (.lam ty .tt (es.foldl (fun acc q => .or acc q) e), .fn ty .prop)
           | [] => fail E.unsupported
       | _ => pure ()
+      -- `\{g,h\}`, `\{1,g\}`: the elements of a type that the article binds equal to one of
+      -- the elements (a numeral among them as an element of the type)
+      if let some (_, ty) := els.find? fun e => match e.2 with | .tvar _ => true | _ => false then
+        let ts ← els.mapM fun (t, tt) => coerce t tt ty
+        match ts.map fun t => Tm.eq (.loc 0) (shift 1 0 t) with
+        | e :: es => return (.lam ty .tt (es.foldl (fun acc q => .or acc q) e), .fn ty .prop)
+        | [] => fail E.unsupported
       -- `\{a,b\}`: the numbers equal to one of the elements
       let ts ← xs.mapM fun x => do asReal (← term f sc none x)
       let eqs := ts.map fun t => Tm.eq (.loc 0) (shift 1 0 t)
@@ -3996,6 +4097,10 @@ where
           pure (setEq a.2 a.1 (.lam .real .tt (.eq (.loc 0) (shift 1 0 b.1))), .prop)
         else if b.2 == .fn .real .prop && a.2 == .real then
           pure (setEq b.2 (.lam .real .tt (.eq (.loc 0) (shift 1 0 a.1))) b.1, .prop)
+        -- `K=\{1\}` of a set of elements of a type that the article binds: the numerals as
+        -- elements of the type
+        else if numeralsFor b a then pure (setEq a.2 a.1 (← coerce b.1 b.2 a.2), .prop)
+        else if numeralsFor a b then pure (setEq b.2 (← coerce a.1 a.2 b.2) b.1, .prop)
         else do pure (← relTm .eq a b, .prop)
       | _, _ => do
         let rec pairs : List (Tm × Ty) → List Rel → M (List Tm)
@@ -4349,8 +4454,11 @@ where
         | none, some (p, .fn a .prop) => do let x' ← coerce x.1 x.2 a; pure (.app p x')
         | _, _ =>
         let (i, gl) ← liftO (← lookupGlob n) E.undefined n
-        match gl.ty with
-        | .fn a .prop => memberOf (.glob i) x a
+        -- (a set defined among the variables of a result, `Let $A=\{a,b\}$`: the set of the
+        -- variables of this context)
+        let (p, pty, _) ← withImplicit sc i gl
+        match pty with
+        | .fn a .prop => memberOf p x a
         | _ => fail E.type
       | _ => do
         -- any other set of real numbers: `\{x\in A : …\}`, `A\cup B`, …

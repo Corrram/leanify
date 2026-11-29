@@ -727,6 +727,22 @@ example : ∀ {α : Type} , ((TopologicalSpace α) → Prop) := @Leanify.Types.C
 example : ∀ {α : Type} , ((TopologicalSpace α) → Prop) := @Leanify.Types.ConnectedIn
 example : ∀ {α : Type} , ((TopologicalSpace α) → Prop) := @Leanify.Types.DiscreteIn
 example : ∀ {α : Type} [(Dist α)], (α → (α → ℝ)) := @Leanify.Types.dist
+example : ∀ {α : Type} {β : Type} , ((α → β) → Prop) := @Function.Injective
+example : ∀ {α : Type} {β : Type} , ((α → β) → Prop) := @Function.Surjective
+example : ∀ {α : Type} {β : Type} , ((α → β) → Prop) := @Function.Bijective
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @Continuous
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @IsOpenMap
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @IsClosedMap
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @IsHomeomorph
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @Topology.IsEmbedding
+example : ∀ {α : Type} {β : Type} [(MetricSpace α)] [(MetricSpace β)], ((α → β) → Prop) := @Leanify.Types.IsIsometry
+example : ∀ {α : Type} {β : Type} [(MetricSpace α)] [(MetricSpace β)], ((α → β) → Prop) := @Leanify.Types.IsUniformContinuous
+example : ∀ {α : Type} {β : Type} , ((α → β) → ((α → Prop) → (β → Prop))) := @Set.image
+example : ∀ {α : Type} {β : Type} , ((α → β) → ((β → Prop) → (α → Prop))) := @Set.preimage
+example : ∀ {α : Type} {β : Type} , ((α → β) → (β → Prop)) := @Leanify.Types.range
+example : ∀ {α : Type} {β : Type} [(Monoid α)] [(Monoid β)], ((α → β) → Prop) := @Leanify.Types.IsMonoidHom
+example : ∀ {α : Type} {β : Type} [(Group α)] [(Group β)], ((α → β) → Prop) := @Leanify.Types.IsGroupHom
+example : ∀ {α : Type} {β : Type} [(Ring α)] [(Ring β)], ((α → β) → Prop) := @Leanify.Types.IsRingHom
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -770,6 +786,8 @@ example {α : Type}  : Prop := Finite α
 example {α : Type}  : Prop := Infinite α
 example {α : Type}  : Type := NatCast α
 example {α : Type} [NatCast α] : α := 2
+example : (Field ℝ) := inferInstance
+example : (MetricSpace ℝ) := inferInstance
 
 /-! ## `orthogonalpolynomials` -/
 

@@ -6,6 +6,10 @@ import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Topology.MetricSpace.Isometry
+import Mathlib.Topology.Homeomorph.Defs
+import Mathlib.Algebra.Group.Hom.Defs
+import Mathlib.Algebra.Ring.Hom.Defs
 
 /-! # The meaning of the field `types`
 
@@ -43,5 +47,25 @@ abbrev HausdorffIn (τ : TopologicalSpace α) : Prop := @T2Space α τ
 abbrev CompactIn (τ : TopologicalSpace α) : Prop := @CompactSpace α τ
 abbrev ConnectedIn (τ : TopologicalSpace α) : Prop := @ConnectedSpace α τ
 abbrev DiscreteIn (τ : TopologicalSpace α) : Prop := @DiscreteTopology α τ
+
+/-! The maps between two types are functions `f : α → β`. A homomorphism is one that is the
+map of a homomorphism of Mathlib, which is a structure of its own there (`G →* H`). -/
+
+variable {β : Type}
+
+/-- The set of the values of a map (Mathlib's `Set.range`, with the domain first). -/
+abbrev range (f : α → β) : Set β := Set.range f
+/-- A map of metric spaces that keeps the distances (Mathlib's `Isometry`, which asks for
+less than a metric). -/
+abbrev IsIsometry [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := Isometry f
+/-- A uniformly continuous map of metric spaces (Mathlib's `UniformContinuous`, of the
+uniform structures of the metrics). -/
+abbrev IsUniformContinuous [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := UniformContinuous f
+/-- `f` is the map of a homomorphism of monoids. -/
+def IsMonoidHom [Monoid α] [Monoid β] (f : α → β) : Prop := ∃ φ : α →* β, ⇑φ = f
+/-- `f` is the map of a homomorphism of groups. -/
+def IsGroupHom [Group α] [Group β] (f : α → β) : Prop := ∃ φ : α →* β, ⇑φ = f
+/-- `f` is the map of a homomorphism of rings. -/
+def IsRingHom [Ring α] [Ring β] (f : α → β) : Prop := ∃ φ : α →+* β, ⇑φ = f
 
 end Leanify.Types

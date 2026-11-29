@@ -75,6 +75,44 @@ types: the multiplication of `G`), `inst c` (a structure of the class `c` is the
   elaborator, which look words up by their exact type, read them without a change: a noun
   costs a line.
 * **Constants with their needs** (`Vocab.constNeeds`): `mul` needs `Mul (par 0)`.
+* **Entries written for two types** have the parameters `par 0` and `par 1`: the maps
+  from the one type to the other (`injective`, `continuous`, `homomorphism`, the image and
+  the preimage of a set). They are read between two types of the article **when the
+  article reads a map between them** (`Elab.ensureMaps`: a signature
+  `$f\colon X\to Y$`, a composition `$g\circ f$`, a letter of such a type in a formula),
+  once for each pair, and with the classes of both types. A map into a type that is not
+  bound, with classes of its own (`Vocab.tyClasses`: `ℝ` is a field and a metric space),
+  is read in the same way: `Let $f\colon X\to\mathbb{R}$ be a continuous function`.
+
+### Maps between two types
+
+A map is a function, `f : X → Y`, bound with its signature (`$f\colon X\to Y$`, or `a
+map $f$ from $X$ to $Y$`), and what is said of it is Mathlib's notion of functions:
+
+| The article | Lean |
+| --- | --- |
+| `Let $f\colon X\to Y$ and $g\colon Y\to Z$ be injective maps. Then $g\circ f$ is injective.` | `Function.Injective f → Function.Injective g → Function.Injective (g ∘ f)` |
+| `A map $f\colon X\to Y$ is continuous if and only if $f^{-1}(V)$ is open for every open subset $V$ of $Y$.` | `Continuous f ↔ ∀ V : Set Y, IsOpen V → IsOpen (f ⁻¹' V)` |
+| `Let $K$ be a compact subset of $X$. Then $f(K)$ is compact.` | `IsCompact K → IsCompact (f '' K)` |
+| `Let $\varphi\colon G\to H$ be a homomorphism. Then $\varphi(1)=1$.` | `(∃ ψ : G →* H, ⇑ψ = φ) → φ 1 = 1` |
+| `Let $X$ be a nonempty compact space and let $f\colon X\to\mathbb{R}$ be a continuous function.` | `[TopologicalSpace X] [Nonempty X] [CompactSpace X] (f : X → ℝ), Continuous f → …` |
+
+* **A homomorphism is a map that is the map of one of Mathlib's**, where homomorphisms
+  are structures of their own (`G →* H`, `R →+* S`). The article's `φ` stays a function,
+  so that `φ(x)`, `φ(A)`, `ψ ∘ φ` and `injective` are said of it as of any map, and a
+  proof takes Mathlib's homomorphism out of the hypothesis (`obtain ⟨ψ, rfl⟩ := h`) and
+  uses its lemmas.
+* **The entries of a pair are read only when a map of the pair is.** An article that binds
+  ten types has a hundred pairs of them, and reading every entry about maps between all of
+  them made the kernel's audit of the test article run out of memory. The state of the
+  compiler records the pairs it has read maps between (`St.tyMaps`), each with the number
+  of types bound at that moment, and `Vocab.withTypes` rebuilds the vocabulary of a state
+  from the article's vocabulary, the types and these pairs, in the order in which the
+  compiler read them. So the state that the kernel computes is the state written down.
+* **A noun without a signature is said of a subject**: `$f$ is a homomorphism` is the noun
+  of the type of `f`, among the nouns `homomorphism` of all pairs of types
+  (`St.subjTyPreset`). `Let $f$ be a map.` has neither and is a finding that asks for the
+  signature.
 
 ### Checking while writing stays without Mathlib
 
@@ -115,7 +153,8 @@ one rule for each construction of the core language:
   types of the term, and the classes in its signature are found by Lean among the
   instances that the binders bound and Mathlib's;
 * a set is a `Set X`, an element of it `x ∈ U`; a set built from sets is written `U ∩ V`,
-  `Uᶜ`, `Set.univ` where that is the same set by definition (the translator checks it);
+  `Uᶜ`, `Set.univ` where that is the same set by definition (the translator checks it),
+  and `x ↦ g (f x)` is written `g ∘ f` in the same way;
 * everything else is the Lean construction of the same name.
 
 It is deterministic, it makes no choice (the compiler has fixed the term) and proves
@@ -147,8 +186,13 @@ trust in the translator by a longer proof, and can be built beside it.
   (`central : {G : Type} → [Group G] → G → Prop`), and are read where the same letter is
   bound with the same classes. A notion used for another group `H` needs the definition to
   be generalized over its type.
-* **Maps between two types** (`$\varphi\colon G\to H$` a homomorphism, `$f\colon X\to Y$`
-  continuous): entries with two type parameters are not read yet.
+* **Two structures said to be isomorphic** (`$G$ and $H$ are isomorphic`, `$X$ is
+  homeomorphic to $Y$`): a statement about the types themselves, which no entry is yet
+  written for. `there is an isomorphism $\varphi\colon G\to H$` says it.
+* **Maps from the numbers into a type** (`$\gamma\colon\mathbb{R}\to X$`), and so
+  sequences of elements of a type: a sequence is a function of the numbers that is meant
+  on the natural numbers, and Mathlib's notions of functions would speak of its values
+  elsewhere.
 * **Types built from types** (`Subgroup G`, `G →* H`, `X × Y`): subsets are sets
   (`Set X`), with a property where Mathlib has a type.
 * **Types that depend on numbers** (`Fin n → ℝ`, `ZMod n`, matrices): they keep the
@@ -165,10 +209,14 @@ trust in the translator by a longer proof, and can be built beside it.
    `Certify` and the models are compiled and the test articles certified where the work
    is done.
 1. **One sentence, end to end.** Done, with the field `types` and `tests/Types`:
-   27 claims and a definition about groups, rings, fields, topological and metric spaces
+   claims and a definition about groups, rings, fields, topological and metric spaces
    and two topologies on one set, from the article to the certificate.
-2. **Maps and definitions for every type**: entries with two type parameters, and
-   definitions of the article generalized over their types.
+2. **Maps between two types.** Done: entries with two type parameters, read for the pairs
+   of types that have a map; maps into `ℝ`; the composition, the image and the preimage;
+   homomorphisms of groups, rings and monoids. `tests/Types` has 55 claims now, 19 of them
+   about maps.
+2a. **Definitions for every type**: definitions of the article generalized over their
+   types.
 3. **The field `structures` on this core**, its test articles unchanged in what they
    read.
 4. **Nouns of the sample**, a line each: normed, Banach and Hilbert spaces, modules over

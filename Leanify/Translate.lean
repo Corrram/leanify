@@ -305,8 +305,9 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   | .app f x => do
     let f' ← term C ls f
     let x' ← term C ls x
-    -- (an element of a set that is a variable: `x ∈ U`)
-    if f'.isFVar && (← whnfR (← inferType f')).isAppOfArity `Set 1 then
+    -- (an element of a set: `x ∈ U`, `y ∈ f '' A`; a set given by a condition is that
+    -- condition of the element)
+    if !f'.isLambda && !f'.isAppOf `setOf && (← whnfR (← inferType f')).isAppOfArity `Set 1 then
       mkAppM ``Membership.mem #[f', x']
     else tidy (mkApp f' x')
   | .lam (.kind n) _ b => do
@@ -340,6 +341,10 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
       | .not p => match mem p with
         | some u => some do mkAppM (if (← getEnv).contains `Compl.compl then `Compl.compl else `HasCompl.compl) #[← term C ls u]
         | none => none
+      -- (`x ↦ g (f x)`: the composition `g ∘ f`)
+      | .app u (.app w (.loc 0)) => match free u, free w with
+        | some u, some w => some do mkAppM ``Function.comp #[← term C ls u, ← term C ls w]
+        | _, _ => none
       | _ => none
     match nice with
     | some k =>

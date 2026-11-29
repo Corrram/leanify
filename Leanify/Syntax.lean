@@ -206,6 +206,13 @@ def hasPar : Ty → Bool
   | .tapp f a => hasPar f || hasPar a
   | _ => false
 
+/-- Whether the type has the parameter `par j`. -/
+def hasParAt (j : Nat) : Ty → Bool
+  | .par i => i == j
+  | .fn a b => hasParAt j a || hasParAt j b
+  | .tapp f a => hasParAt j f || hasParAt j a
+  | _ => false
+
 /-- The types that the article binds among the parts of the type. -/
 def tvars : Ty → List Nat
   | .tvar n | .kind n => [n]

@@ -2105,6 +2105,21 @@ def kindPhrase? (np : List Chunk) : M (Option BindInfo) := do
 def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   -- a noun of types: `a group $G$`
   if let some b ← kindPhrase? np then return b
+  -- a map with its signature between types that the article binds (`a homomorphism
+  -- $\varphi\colon G\to H$`): the words of the vocabulary about maps are read between its two
+  -- types from here on
+  for c in np do
+    if let .m ts := c then
+      if let some (.sig _ d c') := Math.parseSig ts then
+        let st0 ← get
+        let t : Option Ty ← tryCatch (do
+            let ds ← domainsOf false d outer
+            let (ct, _) ← domainOf false c' outer
+            match ds with
+            | [(dt, _)] => pure (some (Ty.fn dt ct))
+            | _ => pure none) fun _ => pure none
+        set st0
+        if let some t := t then Elab.ensureMaps t
   -- `fixed` before a noun phrase marks a parameter: the binder is the same without it
   -- (`for every fixed real $c>0$`)
   -- (not the word of a noun, `fixed point`)
@@ -2447,6 +2462,15 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
                 if want != n.ty then fail E.type
           -- (a noun of maps meant on a domain needs one: without a signature, another noun)
           else if n.onDomain && (← get).sigDomPreset.isNone then fail E.type
+          -- (said of a subject, `$f$ is a homomorphism`: the noun of the subject's type)
+          if sigTs.isNone then
+            match (← get).subjTyPreset, n.ty with
+            | some t, _ => if n.ty != t then fail E.type
+            -- (a map between types that the article binds is bound with its signature)
+            | none, .fn (.tvar _) c =>
+              if c != .prop then
+                fail E.finding w!"a map between sets or structures of the article is bound with its signature: write $f\\colon X\\to Y$, or `a map $f$ from $X$ to $Y$`"
+            | none, _ => pure ()
           -- (a variable with a domain, `an element $g\in G$`: the domain's type is the noun's)
           if sigTs.isNone then
             let varTs : Option (List MTok) := match v, r with
@@ -2653,6 +2677,8 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
                 pure (k', h', nms')) fun _ => do set st2; pure (k, h, nms)
           else pure (k, h, nms)) fun _ => tryK f (k + 1)
   let (k, (ty, preds, var, r1), nms) ← tryK (pmAll.length + 1) 0
+  -- (the subject's type chooses the head only, not the nouns of the phrases after it)
+  modify fun st => { st with subjTyPreset := none }
   let pmGroups := pmAll.take k
   -- (a modifier with variables, `on $v$ vertices`: its predicate of their values, which are
   -- formulas in the scope of the binder, as the conditions below)
@@ -5962,6 +5988,8 @@ def realOfReal (ty : Ty) (ws : List Codes) : M Unit := do
 (with its modifiers), or prenominal modifiers alone. The type of `x` decides between
 modifiers with the same words. -/
 def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
+  -- (of a map between types that the article binds: with the vocabulary's words about maps)
+  Elab.ensureMaps x.2
   let V := (← get).vocab
   -- (`$n$ is of the form $2k+1$`: the number is a value of the formula)
   if let some (e, []) := ofFormOf cs then
@@ -6033,7 +6061,8 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
             return Notation.betaApply e.pred [x.1, d]
   -- (the noun phrase is read in the scope of the sentence, `$H$ is a subgroup of $G$`; its
   -- predicate is stated where its variable would be bound, one binder further in)
-  modify fun st => { st with sigDomPreset := subjDom.map (shift 1 0), sigCodPreset := subjCod.map (shift 1 0) }
+  modify fun st => { st with sigDomPreset := subjDom.map (shift 1 0), sigCodPreset := subjCod.map (shift 1 0),
+                             subjTyPreset := some x.2 }
   -- (a modifier of the subject's type with exactly these words is meant, not a noun with
   -- modifiers before it: `$h$ is a subadditive sequence`)
   let exactMod := V.mods.any fun m => m.ty == x.2 && !Notation.hasSlots m.phrase &&
@@ -6057,9 +6086,9 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
     tryPreps [w!"of", w!"in", w!"over"]
   let np ← if exactMod then pure none else tryCatch (some <$> nounPhrase cs sc) fun e => do
     tryCatch (withComp e) fun e => do
-    modify fun st => { st with sigDomPreset := none, sigCodPreset := none }
+    modify fun st => { st with sigDomPreset := none, sigCodPreset := none, subjTyPreset := none }
     if e.code == E.ambiguous then throw e else pure none
-  modify fun st => { st with sigDomPreset := none, sigCodPreset := none }
+  modify fun st => { st with sigDomPreset := none, sigCodPreset := none, subjTyPreset := none }
   let np := np.map fun b => if sc.isEmpty then b else { b with pred := b.pred.map (lowerBy 1) }
   -- (a noun of another type: the words may be modifiers of the subject, below)
   let np := np.filter (·.ty == x.2)

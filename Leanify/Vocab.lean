@@ -403,6 +403,10 @@ structure Vocab where
   the article binds (the multiplication of a group `G`, at `G`): the type and the notation
   of the method, and the types. -/
   methodTys : List (Ty × OpKey × List Ty) := []
+  /-- The classes of the types that are not bound by the article (`ℝ` is a field and a
+  metric space): an entry written for two types is read between a type that the article
+  binds and such a type too (a continuous function `X → ℝ`). -/
+  tyClasses : List (Ty × List Ty) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace Vocab
@@ -447,6 +451,7 @@ def append (V W : Vocab) : Vocab :=
     tycons := V.tycons ++ W.tycons.map fun c =>
       { c with gives := c.gives.map (· + ky), needs := c.needs.map (· + ky) }
     constNeeds := V.constNeeds ++ W.constNeeds.map fun (i, cs) => (i + kc, cs.map (shiftTy kt))
+    tyClasses := V.tyClasses ++ W.tyClasses.map fun (t, cs) => (shiftTy kt t, cs.map (shiftTy kt))
     generic := V.generic.append (W.generic.map (shiftTy kt) tm (· + kc))
     intervals := V.intervals ++ W.intervals.map fun i =>
       { i with ty := shiftTy kt i.ty, val := i.val + kc, point := i.point + kc, integral := i.integral + kc,
@@ -543,6 +548,7 @@ def join (V W : Vocab) : Vocab :=
     intervals := V.intervals ++ W.intervals
     tycons := V.tycons ++ W.tycons
     constNeeds := V.constNeeds ++ W.constNeeds
+    tyClasses := V.tyClasses ++ W.tyClasses
     generic := V.generic.append W.generic }
 
 /-- The classes that a structure of the class `c` gives on its type, itself among them:
@@ -569,35 +575,68 @@ every type, at the types at which it uses them. -/
 def needsOf (V : Vocab) (t : Tm) : List Ty :=
   t.constsAt.flatMap fun (i, tys) => ((V.constNeeds.lookup i).getD []).map (Ty.instPars tys)
 
-/-- The vocabulary with its entries written for every type read at the type `ty` whose
-structures are `cls` (a type that a sentence binds, with the classes of its noun): each
-entry with one type parameter whose constants find the classes they need. They follow
-the other entries, as entries of that type. -/
-def instancesAt (V : Vocab) (ty : Ty) (cls : List Ty) : Vocab :=
-  let G := V.generic.map (Ty.instPars [ty]) (Tm.instPars [ty]) id
+/-- The vocabulary with its entries written for the types `ts` read at these types, whose
+structures are `cls`: each entry with as many type parameters (the last of them occurs in
+it) whose constants find the classes they need. They follow the other entries, as entries
+of these types. -/
+def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
+  let top := ts.length - 1
+  -- (an entry of fewer parameters is read at each type alone, not once more with every other)
+  let uses (tys : List Ty) (tms : List Tm) : Bool :=
+    tys.any (Ty.hasParAt top) || tms.any (Tm.anyTy (Ty.hasParAt top))
+  let it : Ty → Ty := Ty.instPars ts
+  let im : Tm → Tm := Tm.instPars ts
   let ok (tys : List Ty) (tms : List Tm) : Bool :=
-    !tys.any Ty.hasPar && !tms.any (Tm.anyTy Ty.hasPar) &&
-      tms.all fun t => (V.needsOf t).all (V.givesClass cls)
-  let needsConst (i : Nat) (tys : List Ty) : Bool :=
-    ((V.constNeeds.lookup i).getD []).all fun c => V.givesClass cls (c.instPars tys)
-  let okMethod (m : Method) : Bool := ok [m.ty] (m.dom.map ([·]) |>.getD []) && needsConst m.const [ty]
+    uses tys tms && !tys.any (fun t => (it t).hasPar) && !tms.any (fun t => (im t).anyTy Ty.hasPar) &&
+      tms.all fun t => (V.needsOf (im t)).all (V.givesClass cls)
+  let needsConst (i : Nat) : Bool :=
+    ((V.constNeeds.lookup i).getD []).all fun c => V.givesClass cls (c.instPars ts)
+  let okMethod (m : Method) : Bool := ok [m.ty] (m.dom.map ([·]) |>.getD []) && needsConst m.const
+  let G := V.generic
+  let methods := G.methods.filter okMethod
   { V with
-    adjectives := V.adjectives ++ G.adjectives.filter fun a => ok [a.ty] [a.pred]
-    nouns := V.nouns ++ G.nouns.filter fun n =>
-      ok ([n.ty] ++ (n.arg.map fun a => [a.2.1]).getD []) ([n.pred] ++ (n.arg.map fun a => [a.2.2]).getD [])
-    mods := V.mods ++ G.mods.filter fun m => ok [m.ty] [m.pred]
-    notions := V.notions ++ G.notions.filter fun n => ok [n.ty] ([n.value] ++ n.doms.filterMap id)
-    methods := V.methods ++ G.methods.filter okMethod
-    methodTys := V.methodTys ++ (G.methods.filter okMethod).filterMap fun m =>
-      if ((V.consts[m.const]?).map Ty.hasPar).getD false then some (m.ty, m.op, [ty]) else none
-    symbols := V.symbols ++ G.symbols.filter fun s => ok [s.ty] (s.doms.filterMap id) }
+    adjectives := V.adjectives ++ (G.adjectives.filter fun a => ok [a.ty] [a.pred]).map fun a =>
+      { a with ty := it a.ty, pred := im a.pred }
+    nouns := V.nouns ++ (G.nouns.filter fun n =>
+        ok ([n.ty] ++ (n.arg.map fun a => [a.2.1]).getD []) ([n.pred] ++ (n.arg.map fun a => [a.2.2]).getD [])).map fun n =>
+      { n with ty := it n.ty, pred := im n.pred, arg := n.arg.map fun (ws, t, r) => (ws, it t, im r) }
+    mods := V.mods ++ (G.mods.filter fun m => ok [m.ty] [m.pred]).map fun m =>
+      { m with ty := it m.ty, pred := im m.pred }
+    notions := V.notions ++ (G.notions.filter fun n => ok [n.ty] ([n.value] ++ n.doms.filterMap id)).map fun n =>
+      { n with ty := it n.ty, value := im n.value, doms := n.doms.map (·.map im) }
+    methods := V.methods ++ methods.map fun m => { m with ty := it m.ty, dom := m.dom.map im }
+    methodTys := V.methodTys ++ methods.filterMap fun m =>
+      if ((V.consts[m.const]?).map Ty.hasPar).getD false then some (it m.ty, m.op, ts) else none
+    symbols := V.symbols ++ (G.symbols.filter fun s => ok [s.ty] (s.doms.filterMap id)).map fun s =>
+      { s with ty := it s.ty, doms := s.doms.map (·.map im) } }
+
+/-- The entries written for one type, read at the type `ty` whose structures are `cls` (a
+type that a sentence binds, with the classes of its noun). -/
+def instancesAt (V : Vocab) (ty : Ty) (cls : List Ty) : Vocab := V.instancesFor [ty] cls
+
+/-- The classes of a type between which and another the entries about maps are read: of
+a type that the article binds, the classes it was bound with (`classes`, of the types bound
+so far, in their order); of another type, its own (`tyClasses`). -/
+def classesAt (V : Vocab) (classes : List (List Ty)) : Ty → List Ty
+  | .tvar m => classes.getD m []
+  | u => ((V.tyClasses.find? fun e => e.1 == u).map (·.2)).getD []
+
+/-- The entries written for two types, read for the maps from `a` to `b`. -/
+def withMaps (V : Vocab) (classes : List (List Ty)) (a b : Ty) : Vocab :=
+  V.instancesFor [a, b] (V.classesAt classes a ++ V.classesAt classes b)
 
 /-- The vocabulary of an article that has bound the types `tyVars` (the letter and the
-classes of each, in the order in which it bound them): the entries written for every type
-are read at each of them, as `Elab.bindType` does one by one. The vocabulary of a compiler
-state is the article's vocabulary with the types bound so far. -/
-def withTypes (V : Vocab) (tyVars : List (Codes × List Ty)) : Vocab :=
-  tyVars.zipIdx.foldl (fun V ((_, cls), n) => V.instancesAt (.tvar n) cls) V
+classes of each, in the order in which it bound them) and has read maps between the types
+`tyMaps` (each with the number of types bound when its first map was read, in the order in
+which they were read): the entries written for every type are read at each type, and those
+written for two types between the types of each pair, in the order in which `Elab.bindType`
+and `Elab.ensureMaps` did so. The vocabulary of a compiler state is the article's
+vocabulary with the types and maps read so far. -/
+def withTypes (V : Vocab) (tyVars : List (Codes × List Ty)) (tyMaps : List (Nat × Ty × Ty) := []) : Vocab :=
+  let classes := tyVars.map fun (e : Codes × List Ty) => e.2
+  let maps (k : Nat) (V : Vocab) : Vocab :=
+    (tyMaps.filter fun e => e.1 == k).foldl (fun V (e : Nat × Ty × Ty) => V.withMaps classes e.2.1 e.2.2) V
+  tyVars.zipIdx.foldl (fun V (e : (Codes × List Ty) × Nat) => maps (e.2 + 1) (V.instancesAt (.tvar e.2) e.1.2)) V
 
 /-- A reading with the names of the vocabulary's types (`\mathsf{T}_{k}` is the `k`-th). -/
 def texTypes (V : Vocab) (s : String) : String :=

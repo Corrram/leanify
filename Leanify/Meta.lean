@@ -100,9 +100,10 @@ def articleVocab (ns : Name) : CoreM Vocab := do
 def cstateExpr (vocab : Expr) (c : CState) : Expr :=
   let stE := toExpr { c.st with vocab := {} }
   -- (with the types that the article has bound so far, at which the entries written for
-  -- every type are read: `Vocab.withTypes`)
+  -- every type are read, and the pairs of them between which it has read a map:
+  -- `Vocab.withTypes`)
   let vocab := if c.st.tyVars.isEmpty then vocab
-    else mkApp2 (Lean.mkConst ``Vocab.withTypes) vocab (toExpr c.st.tyVars)
+    else mkApp3 (Lean.mkConst ``Vocab.withTypes) vocab (toExpr c.st.tyVars) (toExpr c.st.tyMaps)
   let stE := match stE.getAppFn, stE.getAppArgs with
     | f, args => if h : 0 < args.size then mkAppN f (args.set 0 vocab) else stE
   mkApp4 (Lean.mkConst ``CState.mk) stE (toExpr c.idx) (toExpr c.outcomesRev) (toExpr c.proofs)

@@ -254,6 +254,11 @@ the example. Its constants name Lean declarations with the type as an argument a
 classes they need as instance arguments (`Leanify.Types.mul : {α : Type} → [Mul α] → α → α
 → α`, or Mathlib's own `IsOpen`); `tests/ModelsCheck` checks each at that type, and each
 line of the table of classes (`example {α : Type} [Group α] : Monoid α := inferInstance`).
+An entry about the maps between two types has the two parameters `par 0` and `par 1`
+(`Continuous : {α β : Type} → [TopologicalSpace α] → [TopologicalSpace β] → (α → β) →
+Prop`); it is read between two types of an article that has a map between them, and from
+one of them into a type that the field gives classes of its own (`Vocab.tyClasses`: `ℝ`
+is a field and a metric space, which `tests/ModelsCheck` checks too).
 
 The article's Lean file imports the modules the vocabulary names (`leanify init`
 writes the imports), and the kernel checks that every named declaration has the

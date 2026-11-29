@@ -2090,7 +2090,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | connected | (Mathlib `ConnectedSpace`) |
 | discrete | (Mathlib `DiscreteTopology`) |
 
-The words below are read at every such type `α` whose classes have what they need:
+The words below are read at every such type `α` whose classes have what they need; those about
+maps `α → β`, between two such types (or from one into the numbers):
 
 | Noun | Of | Meaning |
 | --- | --- | --- |
@@ -2102,9 +2103,35 @@ The words below are read at every such type `α` whose classes have what they ne
 | compact subset | α → Prop | (Mathlib `IsCompact`) |
 | dense subset | α → Prop | (Mathlib `Dense`) |
 | topology | TopologicalSpace α | a topology on a type that a sentence binds, as a variable: `Let $\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`) |
+| map | α → β | a map from one type to another, where its signature was stated before: `$f$ is an open map` |
+| function | α → β | as `map` |
+| injection | α → β | (Mathlib `Function.Injective`) |
+| surjection | α → β | (Mathlib `Function.Surjective`) |
+| bijection | α → β | (Mathlib `Function.Bijective`) |
+| homeomorphism | α → β | of topological spaces (Mathlib `IsHomeomorph`) |
+| topological embedding | α → β | (Mathlib `Topology.IsEmbedding`) |
+| isometry | α → β | of metric spaces: it keeps the distances (Mathlib `Isometry`) |
+| monoid homomorphism | α → β | of monoids: `f` is the map of a `M →* N` of Mathlib (`f 1 = 1` and `f (x * y) = f x * f y`) |
+| homomorphism | α → β | of groups: `f` is the map of a `G →* H` of Mathlib |
+| group homomorphism | α → β | `f` is the map of a `G →* H` of Mathlib |
+| isomorphism | α → β | of groups: a bijective homomorphism |
+| group isomorphism | α → β | a bijective group homomorphism |
+| homomorphism | α → β | of rings: `f` is the map of a `R →+* S` of Mathlib |
+| ring homomorphism | α → β | `f` is the map of a `R →+* S` of Mathlib |
+| isomorphism | α → β | of rings: a bijective homomorphism |
+| ring isomorphism | α → β | a bijective ring homomorphism |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
+| injective | α → β | of a map between two types (Mathlib `Function.Injective`) |
+| one-to-one | α → β | (Mathlib `Function.Injective`) |
+| surjective | α → β | (Mathlib `Function.Surjective`) |
+| onto | α → β | (Mathlib `Function.Surjective`) |
+| bijective | α → β | (Mathlib `Function.Bijective`) |
+| continuous | α → β | of a map between topological spaces (Mathlib `Continuous`) |
+| open | α → β | of a map: the image of every open set is open (Mathlib `IsOpenMap`) |
+| closed | α → β | of a map: the image of every closed set is closed (Mathlib `IsClosedMap`) |
+| uniformly continuous | α → β | of a map between metric spaces (Mathlib `UniformContinuous`) |
 | open | α → Prop | in the topology that the type was bound with (Mathlib `IsOpen`) |
 | closed | α → Prop | (Mathlib `IsClosed`) |
 | compact | α → Prop | (Mathlib `IsCompact`) |
@@ -2130,9 +2157,17 @@ The words below are read at every such type `α` whose classes have what they ne
 | interior of $a$ | (α → Prop) → α → Prop | (Mathlib `interior`) |
 | closure of $a$ in $b$ | (α → Prop) → TopologicalSpace α → α → Prop | in a topology that the article names (Mathlib `@closure _ τ`) |
 | interior of $a$ in $b$ | (α → Prop) → TopologicalSpace α → α → Prop | (Mathlib `@interior _ τ`) |
+| image of $a$ under $b$ | (α → Prop) → (α → β) → β → Prop | of a set under a map, also `f(A)` (Mathlib `f '' A`) |
+| preimage of $a$ under $b$ | (β → Prop) → (α → β) → α → Prop | also `f^{-1}(B)` (Mathlib `f ⁻¹' B`) |
+| inverse image of $a$ under $b$ | (β → Prop) → (α → β) → α → Prop | (Mathlib `f ⁻¹' B`) |
+| image of $a$ | (α → β) → β → Prop | of a map: the set of its values (Mathlib `Set.range`) |
+| range of $a$ | (α → β) → β → Prop | (Mathlib `Set.range`) |
+| kernel of $a$ | (α → β) → α → Prop | of a homomorphism of groups: the set of the elements that it sends to `1` |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
+| $\operatorname{@image}$ | α → β | `f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`) |
+| $\operatorname{@preimage}$ | α → β | `f^{-1}(B)` of a map and a set of elements of its codomain (Mathlib `f ⁻¹' B`) |
 | $\cdot$ | α | `x y` in a type with a multiplication (Mathlib `x * y`) |
 | $x^{-1}$ | α | `x^{-1}` in a type with an inverse (Mathlib `x⁻¹`) |
 | $x^n$ | α | `x^n` for a natural number `n` in a monoid (Mathlib `x ^ n`) |
@@ -2167,6 +2202,10 @@ The words below are read at every such type `α` whose classes have what they ne
 | finite | `Finite` |  |  |
 | infinite | `Infinite` |  |  |
 | numerals | `NatCast` |  | `2`, `3`, … |
+
+The other types with such classes, as the codomain of a map of a type that a sentence binds:
+
+* ℝ: `Field`, `MetricSpace`
 
 ## `metricspaces`
 

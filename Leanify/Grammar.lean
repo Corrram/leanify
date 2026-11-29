@@ -2188,6 +2188,84 @@ def untilClauseEnd : Nat → List Chunk → List Chunk → Option (List Chunk ×
     | [] => none
     | c :: r => untilClauseEnd f r (c :: acc)
 
+/-- `CLAUSE for every|all|each NP`: a trailing noun-phrase binder (a binder written as
+a formula, `for every $x\in A$`, belongs to the clause itself). -/
+def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
+  -- `CLAUSE for some NP`: `$n=2k+1$ for some integer $k$`, there is such an object, with the
+  -- clause
+  match (do
+      let r1 ← kw [w!"for", w!"some"] r
+      let .w _ :: _ := r1 | none
+      let (np, r2) ← untilClauseEnd 48 r1 []
+      if np.isEmpty || !(np.any fun ch => match ch with | .m _ => true | _ => false) then none
+      some (Clause.thereIs (.noun np) c, r2)) with
+  | some res => res
+  | none =>
+  -- `CLAUSE for infinitely many NPs $q$`
+  match (do
+      let r1 ← kw [w!"for", w!"infinitely", w!"many"] r
+      let (np, r2) ← untilClauseEnd 48 r1 []
+      if np.isEmpty then none else some (Clause.infinitelyMany np (some c), r2)) with
+  | some res => res
+  | none =>
+  -- `CLAUSE for [all] sufficiently large $n$`
+  match (do
+      let r1 := (kw [w!"for", w!"all"] r <|> kw [w!"for", w!"every"] r <|> kw [w!"for", w!"each"] r).getD
+        ((kw [w!"for"] r).getD [])
+      let (b, r2) ← sufficientBinder r1
+      if clauseEnd r2 then some (Clause.under b c, r2) else none) with
+  | some res => res
+  | none =>
+  -- `CLAUSE for $n$ sufficiently large`, `… if|whenever|provided [that] $n$ is sufficiently large`
+  match (do
+      let r1 ← kw [w!"for"] r <|> kw [w!"if"] r <|> kw [w!"whenever"] r <|>
+        kw [w!"provided", w!"that"] r <|> kw [w!"provided"] r <|> kw [w!"as", w!"long", w!"as"] r
+      let (b, r2) ← postSufficient r1
+      if clauseEnd r2 then some (Clause.under b c, r2) else none) with
+  | some res => res
+  | none =>
+  match kw [w!"for", w!"every"] r <|> kw [w!"for", w!"all"] r <|> kw [w!"for", w!"each"] r <|>
+      kw [w!"for", w!"any"] r with
+  | some r2 =>
+    match r2 with
+    | .w _ :: _ =>
+      match untilClauseEnd 48 r2 [] with
+      | some (np, r3) =>
+        -- `for every NP and every NP`: the first binds first
+        let rec split : Nat → List Chunk → List Chunk → List (List Chunk) → List (List Chunk)
+          | 0, _, cur, acc => (cur.reverse :: acc).reverse
+          | _ + 1, [], cur, acc => (cur.reverse :: acc).reverse
+          | f + 1, .w a :: .w e :: rest, cur, acc =>
+            if a == w!"and" && (e == w!"every" || e == w!"all" || e == w!"each" || e == w!"any") && !cur.isEmpty then
+              split f rest [] (cur.reverse :: acc)
+            else split f (.w e :: rest) (.w a :: cur) acc
+          | f + 1, c0 :: rest, cur, acc => split f rest (c0 :: cur) acc
+        let nps := split (np.length + 1) np [] []
+        -- `each of the ten coefficients $A\in S$`: the words describe the members of `S`
+        let nps := nps.map fun np => match np with
+          | .w o :: .w t :: rest =>
+            if o == w!"of" && t == w!"the" then
+              match rest.dropWhile (fun c => match c with | .w _ => true | _ => false) with
+              | [.m ts] => if (binderMath ts).isSome && rest.length ≥ 2 then [Chunk.m ts] else np
+              | _ => np
+            else np
+          | _ => np
+        (nps.foldr (fun np acc => Clause.forEveryNP acc np) c, r3)
+      | none => (c, r)
+    | _ => (c, r)
+  | none => (c, r)
+
+/-- The letters that a phrase after a clause binds (`for every open subset $V$ of $Y$`, `for
+some integer $k$`): those of the first formula of the noun phrase. -/
+def trailingVars (r : List Chunk) : List Codes :=
+  match kw [w!"for", w!"every"] r <|> kw [w!"for", w!"all"] r <|> kw [w!"for", w!"each"] r <|>
+      kw [w!"for", w!"any"] r <|> kw [w!"for", w!"some"] r with
+  | some (.w w :: rest) =>
+    match (Chunk.w w :: rest).find? fun c => match c with | .m _ => true | _ => false with
+    | some (.m ts) => ts.filterMap fun t => match t with | .id v => some v | _ => none
+    | _ => []
+  | _ => []
+
 /-- `NAME[, NAME] and|or NAME`, ending a clause; `or` makes a disjunction. -/
 def notionList (cs : List Chunk) : Option (List (List Codes) × Bool × List Chunk) := do
   let (n1, r1) := nameWords 8 cs []
@@ -2554,7 +2632,16 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let (p, r) ← formula cs
       let r1 ← kw [w!"if", w!"and", w!"only", w!"if"] r
       let (q, r2) ← formula r1
-      some (Clause.iff p q, r2)) with
+      -- (`$a\ge0$ if and only if $a+y\ge y$ for every real number $y$`: an object that the
+      -- words after the second formula bind is bound in it alone, unless the first names it)
+      let named (v : Codes) : Bool := (cs.take (cs.length - r.length)).any fun c => match c with
+        | .m ts | .d ts _ => ts.contains (.id v)
+        | _ => false
+      let vs := trailingVars r2
+      if vs.isEmpty || vs.any named then some (Clause.iff p q, r2)
+      else
+        let (q', r3) := everyNPAfter (.fact q) r2
+        some (Clause.iffC (.fact p) q', r3)) with
   | some res => some res
   | none =>
   -- equality holds exactly on $S$ | when $φ$; it holds exactly on $S$
@@ -3644,6 +3731,15 @@ def clause0 (cs : List Chunk) : Option (Clause × List Chunk) :=
         | some (q', r') => more g (Clause.orC q q') r'
         | none => (q, r)
     let (q, r2) := more 6 q r2
+    -- (`$f$ is continuous if and only if $f^{-1}(V)$ is open for every open subset $V$ of $Y$`:
+    -- an object that the words after the second clause bind is bound in that clause alone,
+    -- unless the first clause names it too, `$a+x\le b+x$ if and only if $a\le b$ for every
+    -- real number $x$`)
+    let named (v : Codes) : Bool := (cs.take i).any fun c => match c with
+      | .m ts | .d ts _ => ts.contains (.id v)
+      | _ => false
+    let vs := trailingVars r2
+    let (q, r2) := if vs.isEmpty || vs.any named then (q, r2) else everyNPAfter q r2
     some (mk p q, r2)
   let split : Option (Clause × List Chunk) := splitAt iffW .iffC <|> splitAt [w!"or"] .orC
   let hasWord (np : List Chunk) (w : Codes) : Bool := np.any fun c => match c with | .w v => v == w | _ => false
@@ -3866,73 +3962,6 @@ def andClauses (cs : List Chunk) : Option (Clause × List Chunk) := do
       | none => (acc.reverse, r)
   let (rest, r') := more 4 r []
   some (if rest.isEmpty then c else .both (c :: rest), r')
-
-/-- `CLAUSE for every|all|each NP`: a trailing noun-phrase binder (a binder written as
-a formula, `for every $x\in A$`, belongs to the clause itself). -/
-def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
-  -- `CLAUSE for some NP`: `$n=2k+1$ for some integer $k$`, there is such an object, with the
-  -- clause
-  match (do
-      let r1 ← kw [w!"for", w!"some"] r
-      let .w _ :: _ := r1 | none
-      let (np, r2) ← untilClauseEnd 48 r1 []
-      if np.isEmpty || !(np.any fun ch => match ch with | .m _ => true | _ => false) then none
-      some (Clause.thereIs (.noun np) c, r2)) with
-  | some res => res
-  | none =>
-  -- `CLAUSE for infinitely many NPs $q$`
-  match (do
-      let r1 ← kw [w!"for", w!"infinitely", w!"many"] r
-      let (np, r2) ← untilClauseEnd 48 r1 []
-      if np.isEmpty then none else some (Clause.infinitelyMany np (some c), r2)) with
-  | some res => res
-  | none =>
-  -- `CLAUSE for [all] sufficiently large $n$`
-  match (do
-      let r1 := (kw [w!"for", w!"all"] r <|> kw [w!"for", w!"every"] r <|> kw [w!"for", w!"each"] r).getD
-        ((kw [w!"for"] r).getD [])
-      let (b, r2) ← sufficientBinder r1
-      if clauseEnd r2 then some (Clause.under b c, r2) else none) with
-  | some res => res
-  | none =>
-  -- `CLAUSE for $n$ sufficiently large`, `… if|whenever|provided [that] $n$ is sufficiently large`
-  match (do
-      let r1 ← kw [w!"for"] r <|> kw [w!"if"] r <|> kw [w!"whenever"] r <|>
-        kw [w!"provided", w!"that"] r <|> kw [w!"provided"] r <|> kw [w!"as", w!"long", w!"as"] r
-      let (b, r2) ← postSufficient r1
-      if clauseEnd r2 then some (Clause.under b c, r2) else none) with
-  | some res => res
-  | none =>
-  match kw [w!"for", w!"every"] r <|> kw [w!"for", w!"all"] r <|> kw [w!"for", w!"each"] r <|>
-      kw [w!"for", w!"any"] r with
-  | some r2 =>
-    match r2 with
-    | .w _ :: _ =>
-      match untilClauseEnd 48 r2 [] with
-      | some (np, r3) =>
-        -- `for every NP and every NP`: the first binds first
-        let rec split : Nat → List Chunk → List Chunk → List (List Chunk) → List (List Chunk)
-          | 0, _, cur, acc => (cur.reverse :: acc).reverse
-          | _ + 1, [], cur, acc => (cur.reverse :: acc).reverse
-          | f + 1, .w a :: .w e :: rest, cur, acc =>
-            if a == w!"and" && (e == w!"every" || e == w!"all" || e == w!"each" || e == w!"any") && !cur.isEmpty then
-              split f rest [] (cur.reverse :: acc)
-            else split f (.w e :: rest) (.w a :: cur) acc
-          | f + 1, c0 :: rest, cur, acc => split f rest (c0 :: cur) acc
-        let nps := split (np.length + 1) np [] []
-        -- `each of the ten coefficients $A\in S$`: the words describe the members of `S`
-        let nps := nps.map fun np => match np with
-          | .w o :: .w t :: rest =>
-            if o == w!"of" && t == w!"the" then
-              match rest.dropWhile (fun c => match c with | .w _ => true | _ => false) with
-              | [.m ts] => if (binderMath ts).isSome && rest.length ≥ 2 then [Chunk.m ts] else np
-              | _ => np
-            else np
-          | _ => np
-        (nps.foldr (fun np acc => Clause.forEveryNP acc np) c, r3)
-      | none => (c, r)
-    | _ => (c, r)
-  | none => (c, r)
 
 /-- `[,] for every B, CLAUSE` after `such that`: the clause under the binders. -/
 def underBinder (sub : List Chunk → Option (Clause × List Chunk)) (cs : List Chunk) :
@@ -5080,6 +5109,75 @@ def presentedParts (ts : List MTok) : Option (List MTok × List (List MTok)) := 
 
 /-- `$x\in A$`, `$c>0$` (a condition), or `$C$ be a|an NP`: the variable of a `let`. -/
 def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
+  -- `$f\colon X\to Y$ and $g\colon Y\to Z$ be continuous maps`: several maps, each with a
+  -- signature of its own, and each as the words say
+  (do
+    let rec sigChunks : Nat → List Chunk → List (List MTok) → Option (List (List MTok) × List Chunk)
+      | 0, _, _ => none
+      | f + 1, cs, acc => do
+        let (ts, r) ← mathChunk cs
+        let _ ← namesSig ts
+        match ((punct 44 r).map fun r1 => (kw [w!"and"] r1).getD r1) <|> kw [w!"and"] r with
+        | some r1 => match r1 with
+          | .m _ :: _ => sigChunks f r1 (ts :: acc)
+          | _ => none
+        | none => some ((ts :: acc).reverse, r)
+    let (ss, r) ← sigChunks 8 cs []
+    if ss.length < 2 then none
+    let r1 ← kw [w!"be"] r
+    let ws := r1.takeWhile (fun (c : Chunk) => match c with
+      | .w w => ![w!"with", w!"such", w!"and", w!"given", w!"defined", w!"a", w!"an", w!"the"].contains w
+      | .p 45 => true
+      | _ => false)
+    if ws.isEmpty then none
+    -- (each name of a signature with several, `$f,g\colon X\to Y$`)
+    let rec sigNames : List MTok → List MTok → List (List MTok) → List (List MTok)
+      | [], cur, acc => (cur.reverse :: acc).reverse
+      | t :: rest, cur, acc => if t == .sym 44 then sigNames rest [] (cur.reverse :: acc) else sigNames rest (t :: cur) acc
+    let each (ts : List MTok) : List (List MTok) := match ts.findIdx? (· == .sym 58) with
+      | some i => (sigNames (ts.take i) [] []).map fun n => n ++ ts.drop i
+      | none => [ts]
+    let bs := (ss.flatMap each).map fun sg => Bind.noun (ws ++ [.m sg])
+    -- (a condition about them after `with`)
+    match withConds (r1.drop ws.length) with
+    | some (m, r3) => some (.many (bs ++ [.ifCond m]), r3)
+    | none => some (.many bs, r1.drop ws.length)) <|>
+  -- `$\varphi$ be a homomorphism from $G$ to $H$`, `$f$ and $g$ be continuous maps from $X$ to
+  -- $Y$`: the signature in words, `$\varphi\colon G\to H$`
+  (do
+    -- (the names: `$f$`, `$f,g$`, `$f$ and $g$`, each a letter)
+    let namesOf (ts : List MTok) : Option (List MTok) :=
+      let ns := ts.filter (· != .sym 44)
+      if !ns.isEmpty && ns.length * 2 == ts.length + 1 && (ns.all fun t => match t with
+        | .id _ => true
+        | .cmd c => Math.greekNames.contains c
+        | _ => false) then some ns else none
+    let rec letters : Nat → List Chunk → List MTok → Option (List MTok × List Chunk)
+      | 0, _, _ => none
+      | f + 1, cs, acc => do
+        let (ts, r) ← mathChunk cs
+        let ns ← namesOf ts
+        match (punct 44 r >>= kw [w!"and"]) <|> kw [w!"and"] r <|> punct 44 r with
+        | some r1 => match r1 with
+          | .m _ :: _ => letters f r1 (acc ++ ns)
+          | _ => none
+        | none => some (acc ++ ns, r)
+    let (items, r) ← letters 8 cs []
+    let r1 ← kw [w!"be"] r
+    let r1 := (kw [w!"a"] r1 <|> kw [w!"an"] r1).getD r1
+    let ws := r1.takeWhile (fun (c : Chunk) => match c with
+      | .w w => ![w!"from", w!"with", w!"such", w!"and", w!"given", w!"defined", w!"a", w!"an", w!"the", w!"of", w!"on", w!"in", w!"to"].contains w
+      | .p 45 => true
+      | _ => false)
+    if ws.isEmpty then none
+    let r2 ← kw [w!"from"] (r1.drop ws.length)
+    let (a, r3) ← mathChunk r2
+    let r4 ← kw [w!"to"] r3 <|> kw [w!"into"] r3
+    let (b, r5) ← mathChunk r4
+    let bs := items.map fun t => Bind.noun (ws ++ [.m ([t, .sym 58] ++ a ++ [.cmd w!"to"] ++ b)])
+    match bs with
+    | [b] => some (b, r5)
+    | _ => some (.many bs, r5)) <|>
   -- `$\sum_{n=1}^\infty a_n$ be an absolutely convergent series`: the sequence of its terms,
   -- `$(a_n)$ be an absolutely summable sequence` (the series converges where its terms are
   -- summable, from whichever index it starts)

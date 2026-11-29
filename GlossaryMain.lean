@@ -103,7 +103,8 @@ def fieldSection (name : String) (V : Vocab) : List String :=
     ["| Adjective of such a noun | Meaning |", "| --- | --- |"] ++
     G.kindMods.map (fun m => s!"| {cell (phraseText m.phrase)} | {cell m.doc} |") ++ [""]) ++
    (if G.nouns.isEmpty then [] else
-    ["The words below are read at every such type `α` whose classes have what they need:", "",
+    ["The words below are read at every such type `α` whose classes have what they need; those about",
+     "maps `α → β`, between two such types (or from one into the numbers):", "",
      "| Noun | Of | Meaning |", "| --- | --- | --- |"] ++
     G.nouns.map (fun n => s!"| {cell (phraseText n.sing)} | {ty n.ty} | {cell n.doc} |") ++ [""]) ++
    (if G.mods.isEmpty then [] else
@@ -120,7 +121,13 @@ def fieldSection (name : String) (V : Vocab) : List String :=
     V.tycons.map (fun c =>
       let gives := ", ".intercalate (c.gives.map fun g => ((V.tycons[g]?).map fun x => "`" ++ Codes.toString x.lean ++ "`").getD "")
       let nums := ", ".intercalate (c.numerals.map fun n => if n ≥ 2 then "`2`, `3`, …" else s!"`{n}`")
-      s!"| {cell (Codes.toString c.name)} | `{Codes.toString c.lean}` | {gives} | {nums} |") ++ [""]))
+      s!"| {cell (Codes.toString c.name)} | `{Codes.toString c.lean}` | {gives} | {nums} |") ++ [""]) ++
+   (if V.tyClasses.isEmpty then [] else
+    ["The other types with such classes, as the codomain of a map of a type that a sentence binds:", ""] ++
+    V.tyClasses.map (fun (t, tcs) =>
+      "* " ++ tyText V.types t ++ ": " ++ ", ".intercalate (tcs.filterMap fun c => match c.conApp with
+        | some (k, _) => (V.tycons[k]?).map fun x => "`" ++ Codes.toString x.lean ++ "`"
+        | none => none)) ++ [""]))
 
 /-- The tree of the bundles, from `math` down, as nested list items. -/
 partial def bundleTree (b : String) (depth : Nat) : List String :=
@@ -225,7 +232,9 @@ def modelsFile : List String :=
       (c.gives.map fun g => "example {α : Type} [" ++ L ++ " α] : " ++
         ((V.tycons[g]?).map fun x => Codes.toString x.lean).getD "" ++ " α := inferInstance") ++
       (c.numerals.map fun n => "example {α : Type} [" ++ L ++ " α] : α := " ++ toString n)
-    let cs := cs ++ cls
+    -- the classes of the other types (`ℝ` is a field)
+    let tcs := V.tyClasses.flatMap fun (_, ks) => ks.map fun c => s!"example : {leanTy V c} := inferInstance"
+    let cs := cs ++ cls ++ tcs
     -- (a field that comes with another states the other's constants again: once is enough)
     let fresh := (tys ++ cs).filter fun l => !acc.2.contains l
     if fresh.isEmpty then acc else (acc.1 ++ ["", s!"/-! ## `{n}` -/", ""] ++ fresh, acc.2 ++ fresh)) ([], [])
