@@ -147,6 +147,28 @@ article binds as it binds numbers, and modifiers that take numbers:
 | `Let $G=(V,E)$ be a graph.`, `Let $T=(V,E)$ be a tree with $n$ vertices.` | an object named with its parts: `G`, as `Let $G$ be a graph.`, then each letter as the part that the field names for the objects of this kind, in their order (`V` is the vertex set of `G` and `E` its edge set, the pairs of adjacent vertices; `$(u,v)\in E$`). A kind of object for which the field names no parts is not introduced so, and the finding says which parts there are |
 | `Let $G$ be a graph with vertex set $V$.`, `every graph $G$ with vertex set $V$ and edge set $E$`, `a square matrix $A$ with determinant $d$ and trace $t$`, `a group $G$ with center $Z$` | a new letter after the name of a notion of the object (`NAME of $v$` in the vocabulary), at the end of the noun phrase: the letter is that notion of the object, as `let $V$ be the vertex set of $G$` binds it. Read where the phrase has no other reading (`a random variable with mean $\mu$` is the field's modifier) |
 
+Types with structure (the field `types`). A sentence binds a *type* with the classes of
+Mathlib that its noun names, and the Lean statement is about every such type:
+`Let $G$ be a group and let $g,h\in G$. Then $(gh)^{-1}=h^{-1}g^{-1}$.` is
+`∀ (G : Type) [Group G] (g h : G), (g * h)⁻¹ = h⁻¹ * g⁻¹`
+([Types with structure in the core](structures-design.md)). The field is not among those
+of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
+
+| Sentence | Reading |
+| --- | --- |
+| `Let $G$ be a group.`, `For every abelian group $G$, …`, `Let $R$ be a commutative ring.`, `Let $K$ be a field.`, `Let $X$ be a set.` | the letter is a type with the class of the noun (`Group`, `CommGroup`, `CommRing`, `Field`; a set has none). A letter bound again with the same noun is the same type, so every result may begin with `Let $G$ be a group` |
+| `Let $X$ be a compact Hausdorff space.`, `Let $G$ be a finite group.`, `a nonempty set`, `a connected metric space` | an adjective is a property of the type, a hypothesis of the claim (`[CompactSpace X] [T2Space X]`, `[Finite G]`). It is said of a noun that has what it needs: `a compact set` is a finding (a set has no topology) |
+| `let $g,h\in G$`, `let $g$ be an element of $G$`, `for every $x\in X$`, `there exists $e\in G$ such that …` | elements of the type |
+| `$gh$`, `$g^{-1}$`, `$g^2$`, `$g^{-2}$`, `$g^n$`, `$1$` in a group; `$a+b$`, `$a-b$`, `$-a$`, `$0$`, `$2ab$` in a ring; `$d(x,y)$` in a metric space | notation is read by the classes of the type: `$gh$` of two points of a topological space is a finding. A numeral is an element of a type whose class has it (`1` in a group; every numeral in a ring) |
+| `Let $U$ be an open subset of $X$.`, `Let $A\subseteq X$.`, `$U\cap V$ is open`, `$X\setminus A$ is open`, `the closure of $A$ is closed`, `$X$ is compact` | subsets are sets of elements (`Set X`); `open`, `closed`, `compact`, `dense`, the closure and the interior are those of the topology that the type was bound with |
+| `Let $\tau_1$ and $\tau_2$ be topologies on $X$.` | **structures that the article names**: each is a variable (`τ₁ τ₂ : TopologicalSpace X`), and no topology is bound with `X` by this sentence |
+| `$U$ is open in $\tau_1$`, `$U$ is $\tau_1$-open`, `$\tau_1$-closed`, `compact in $\tau$`, `the closure of $A$ in $\tau$`, `$\tau_1$ is finer than $\tau_2$`, `$\tau_1=\tau_2$` | what is said of a named structure names it (`IsOpen[τ₁] U`, `τ₁ ≤ τ₂`). `$U$ is open` alone is about the topology bound with the type, and is not read where there is none |
+| `An element $g\in G$ is called central if $gh=hg$ for every $h\in G$.` (after `Let $G$ be a group.`) | a notion of the elements of the type: in Lean it takes the type and its class (`central : {G : Type} → [Group G] → G → Prop`). It is read where the same letter is bound with the same noun |
+
+Not read yet with this field: maps between two types (`$\varphi\colon G\to H$`), subgroups
+and other substructures as objects, and a notion defined for one letter and used for
+another. The field `structures` reads these, in its own way:
+
 Structures with their elements (the field `structures`):
 
 | Sentence | Reading |

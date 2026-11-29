@@ -291,6 +291,74 @@ structure IntervalType where
   subsetSum : Option Nat := none
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
+/-- A class or a type constructor of the vocabulary (`Group`, `TopologicalSpace`), by its
+Lean name. A class at a type (`Group G`) is what a noun asks of a type that a sentence binds
+(`Let $G$ be a group`), and the type of the structures that a sentence names (`Let $\tau$ be
+a topology on $X$`). -/
+structure TyCon where
+  /-- Its name in readings and findings (`group`). -/
+  name : Codes
+  /-- The Lean class or type (`Group`). -/
+  lean : Codes
+  /-- The classes that a structure of this class gives on the same type (`Group` gives
+  `Monoid`, by their indices): notation that needs one of them is read on a type of this
+  class. Lean finds the structure where the claim is stated; the table says that it will,
+  and `tests/ModelsCheck` checks each line of it. -/
+  gives : List Nat := []
+  /-- The classes that have to be there for this one to be stated (`CompactSpace X` needs a
+  topology on `X`). -/
+  needs : List Nat := []
+  /-- A property of the structures that are there (`CompactSpace`), not a structure. -/
+  prop : Bool := false
+  /-- The numerals that are elements of a type of this class: `[1]` (`One`), `[0]` (`Zero`),
+  and `[2]` for every numeral from `2` on (`NatCast`). -/
+  numerals : List Nat := []
+  doc : String := ""
+  deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
+/-- The entries of a vocabulary that are written for every type: their types have the
+parameter `par 0` where a type that a sentence binds is put. When a sentence binds a type
+(`Let $G$ be a group`), the entries whose constants find their classes on it are read with
+it, as entries of that type. -/
+structure Generic where
+  /-- Nouns whose objects are types (`group`, `topological space`): `ty` is `kind 0`, and
+  `pred` says which classes the noun asks of the type, as a predicate of the variable that
+  is the type (`fun G : kind 0 => inst (Group (par 0))`). -/
+  kinds : List Noun := []
+  /-- Their modifiers (`abelian`, `compact`, `Hausdorff`), in the same form. -/
+  kindMods : List Modifier := []
+  adjectives : List Adjective := []
+  nouns : List Noun := []
+  mods : List Modifier := []
+  notions : List Notion := []
+  methods : List Method := []
+  symbols : List Symbol := []
+  deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
+namespace Generic
+
+/-- The entries with their types changed by `ty`, their terms by `tm` and the indices of
+their constants by `fc`. -/
+def map (ty : Ty → Ty) (tm : Tm → Tm) (fc : Nat → Nat) (G : Generic) : Generic :=
+  let noun (n : Noun) : Noun :=
+    { n with ty := ty n.ty, pred := tm n.pred, arg := n.arg.map fun (ws, t, r) => (ws, ty t, tm r) }
+  let mod (m : Modifier) : Modifier := { m with ty := ty m.ty, pred := tm m.pred }
+  { kinds := G.kinds.map noun
+    kindMods := G.kindMods.map mod
+    adjectives := G.adjectives.map fun a => { a with ty := ty a.ty, pred := tm a.pred }
+    nouns := G.nouns.map noun
+    mods := G.mods.map mod
+    notions := G.notions.map fun n => { n with ty := ty n.ty, value := tm n.value, doms := n.doms.map (·.map tm) }
+    methods := G.methods.map fun m => { m with ty := ty m.ty, const := fc m.const, dom := m.dom.map tm }
+    symbols := G.symbols.map fun s => { s with ty := ty s.ty, const := s.const.map fc, doms := s.doms.map (·.map tm) } }
+
+def append (G H : Generic) : Generic :=
+  { kinds := G.kinds ++ H.kinds, kindMods := G.kindMods ++ H.kindMods
+    adjectives := G.adjectives ++ H.adjectives, nouns := G.nouns ++ H.nouns, mods := G.mods ++ H.mods
+    notions := G.notions ++ H.notions, methods := G.methods ++ H.methods, symbols := G.symbols ++ H.symbols }
+
+end Generic
+
 structure Vocab where
   /-- Names of the base types (for readings). -/
   types : List Codes := []
@@ -323,49 +391,41 @@ structure Vocab where
   symbols : List Symbol := []
   /-- The intervals that are types of the vocabulary. -/
   intervals : List IntervalType := []
+  /-- The classes and type constructors of the vocabulary (`Ty.tcon c` is the `c`-th). -/
+  tycons : List TyCon := []
+  /-- The classes that a constant written for every type needs at its type parameters
+  (the multiplication needs `Mul (par 0)`), by the index of the constant. It is read at a
+  type that has them. -/
+  constNeeds : List (Nat × List Ty) := []
+  /-- The entries written for every type. -/
+  generic : Generic := {}
+  /-- The types at which the constant of a method is meant, for a method read at a type that
+  the article binds (the multiplication of a group `G`, at `G`): the type and the notation
+  of the method, and the types. -/
+  methodTys : List (Ty × OpKey × List Ty) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace Vocab
 
-/-- Shift base-type indices of a type by `k`. -/
-def shiftTy (k : Nat) : Ty → Ty
+/-- Shift the base-type indices of a type by `k` and the indices of its classes by `kc`. -/
+def shiftTy (k : Nat) (kc : Nat := 0) : Ty → Ty
   | .base i => .base (i + k)
-  | .fn a b => .fn (shiftTy k a) (shiftTy k b)
+  | .fn a b => .fn (shiftTy k kc a) (shiftTy k kc b)
+  | .tcon c => .tcon (c + kc)
+  | .tapp f a => .tapp (shiftTy k kc f) (shiftTy k kc a)
   | t => t
 
-/-- Base-type shifts inside terms (binder annotations). -/
-def shiftTm (k : Nat) : Tm → Tm
-  | .lam t d b => .lam (shiftTy k t) (shiftTm k d) (shiftTm k b)
-  | .all t b => .all (shiftTy k t) (shiftTm k b)
-  | .ex t b => .ex (shiftTy k t) (shiftTm k b)
-  | .the t b => .the (shiftTy k t) (shiftTm k b)
-  | .undef t => .undef (shiftTy k t)
-  | .app f x => .app (shiftTm k f) (shiftTm k x)
-  | .add x y => .add (shiftTm k x) (shiftTm k y)
-  | .sub x y => .sub (shiftTm k x) (shiftTm k y)
-  | .mul x y => .mul (shiftTm k x) (shiftTm k y)
-  | .div x y => .div (shiftTm k x) (shiftTm k y)
-  | .neg x => .neg (shiftTm k x)
-  | .abs x => .abs (shiftTm k x)
-  | .powNat x n => .powNat (shiftTm k x) n
-  | .cases p v r => .cases (shiftTm k p) (shiftTm k v) (shiftTm k r)
-  | .eq x y => .eq (shiftTm k x) (shiftTm k y)
-  | .lt x y => .lt (shiftTm k x) (shiftTm k y)
-  | .le x y => .le (shiftTm k x) (shiftTm k y)
-  | .not p => .not (shiftTm k p)
-  | .and p q => .and (shiftTm k p) (shiftTm k q)
-  | .or p q => .or (shiftTm k p) (shiftTm k q)
-  | .imp p q => .imp (shiftTm k p) (shiftTm k q)
-  | .iff p q => .iff (shiftTm k p) (shiftTm k q)
-  | .guard p e => .guard (shiftTm k p) (shiftTm k e)
-  | t => t
+/-- The same shifts inside terms (binder annotations, the types of a constant). -/
+def shiftTm (k : Nat) (kc : Nat := 0) (t : Tm) : Tm := t.mapTy (shiftTy k kc)
 
 /-- `V ++ W`: the entries of `W` follow those of `V`; its base types and
 constants are renumbered. -/
 def append (V W : Vocab) : Vocab :=
   let kt := V.types.length
   let kc := V.consts.length
-  let tm (t : Tm) : Tm := (shiftTm kt t).shiftConst kc
+  let ky := V.tycons.length
+  let shiftTy (k : Nat) (t : Ty) : Ty := Vocab.shiftTy k ky t
+  let tm (t : Tm) : Tm := (shiftTm kt ky t).shiftConst kc
   -- (a vocabulary that does not name its meanings keeps the place of its constants)
   let pad (xs : List Codes) (n : Nat) : List Codes := xs ++ List.replicate (n - xs.length) []
   { types := V.types ++ W.types
@@ -384,6 +444,10 @@ def append (V W : Vocab) : Vocab :=
       { m with ty := shiftTy kt m.ty, const := m.const + kc, dom := m.dom.map tm }
     symbols := V.symbols ++ W.symbols.map fun s =>
       { s with ty := shiftTy kt s.ty, const := s.const.map (· + kc), doms := s.doms.map (·.map tm) }
+    tycons := V.tycons ++ W.tycons.map fun c =>
+      { c with gives := c.gives.map (· + ky), needs := c.needs.map (· + ky) }
+    constNeeds := V.constNeeds ++ W.constNeeds.map fun (i, cs) => (i + kc, cs.map (shiftTy kt))
+    generic := V.generic.append (W.generic.map (shiftTy kt) tm (· + kc))
     intervals := V.intervals ++ W.intervals.map fun i =>
       { i with ty := shiftTy kt i.ty, val := i.val + kc, point := i.point + kc, integral := i.integral + kc,
                integrable := i.integrable + kc, measurable1 := i.measurable1 + kc,
@@ -409,34 +473,11 @@ def append (V W : Vocab) : Vocab :=
 def mapTy (ft : Nat → Nat) : Ty → Ty
   | .base i => .base (ft i)
   | .fn a b => .fn (mapTy ft a) (mapTy ft b)
+  | .tapp f a => .tapp (mapTy ft f) (mapTy ft a)
   | t => t
 
 /-- Base-type indices inside a term (binder annotations) renumbered by `ft`. -/
-def mapTmTy (ft : Nat → Nat) : Tm → Tm
-  | .lam t d b => .lam (mapTy ft t) (mapTmTy ft d) (mapTmTy ft b)
-  | .all t b => .all (mapTy ft t) (mapTmTy ft b)
-  | .ex t b => .ex (mapTy ft t) (mapTmTy ft b)
-  | .the t b => .the (mapTy ft t) (mapTmTy ft b)
-  | .undef t => .undef (mapTy ft t)
-  | .app f x => .app (mapTmTy ft f) (mapTmTy ft x)
-  | .add x y => .add (mapTmTy ft x) (mapTmTy ft y)
-  | .sub x y => .sub (mapTmTy ft x) (mapTmTy ft y)
-  | .mul x y => .mul (mapTmTy ft x) (mapTmTy ft y)
-  | .div x y => .div (mapTmTy ft x) (mapTmTy ft y)
-  | .neg x => .neg (mapTmTy ft x)
-  | .abs x => .abs (mapTmTy ft x)
-  | .powNat x n => .powNat (mapTmTy ft x) n
-  | .cases p v r => .cases (mapTmTy ft p) (mapTmTy ft v) (mapTmTy ft r)
-  | .eq x y => .eq (mapTmTy ft x) (mapTmTy ft y)
-  | .lt x y => .lt (mapTmTy ft x) (mapTmTy ft y)
-  | .le x y => .le (mapTmTy ft x) (mapTmTy ft y)
-  | .not p => .not (mapTmTy ft p)
-  | .and p q => .and (mapTmTy ft p) (mapTmTy ft q)
-  | .or p q => .or (mapTmTy ft p) (mapTmTy ft q)
-  | .imp p q => .imp (mapTmTy ft p) (mapTmTy ft q)
-  | .iff p q => .iff (mapTmTy ft p) (mapTmTy ft q)
-  | .guard p e => .guard (mapTmTy ft p) (mapTmTy ft e)
-  | t => t
+def mapTmTy (ft : Nat → Nat) (t : Tm) : Tm := t.mapTy (mapTy ft)
 
 /-- The entries of `W` with its constants renumbered by `fc` and its types by `ft` (a field
 that is placed in a vocabulary in parts: the fields it builds on, then its own words). -/
@@ -499,11 +540,70 @@ def join (V W : Vocab) : Vocab :=
     notions := V.notions ++ W.notions
     methods := V.methods ++ W.methods
     symbols := V.symbols ++ W.symbols
-    intervals := V.intervals ++ W.intervals }
+    intervals := V.intervals ++ W.intervals
+    tycons := V.tycons ++ W.tycons
+    constNeeds := V.constNeeds ++ W.constNeeds
+    generic := V.generic.append W.generic }
+
+/-- The classes that a structure of the class `c` gives on its type, itself among them:
+the classes its entry names, and those that they give. -/
+def classesFrom (V : Vocab) (c : Nat) : List Nat :=
+  let rec go : Nat → List Nat → List Nat
+    | 0, cs => cs
+    | k + 1, cs =>
+      let more := (cs.flatMap fun c => ((V.tycons[c]?).map (·.gives)).getD []).filter (!cs.contains ·)
+      if more.isEmpty then cs else go k (cs ++ more.eraseDups)
+  go V.tycons.length [c]
+
+/-- Whether the structures `have_` (classes at types) give a structure of the class `need`
+at its types. -/
+def givesClass (V : Vocab) (have_ : List Ty) (need : Ty) : Bool :=
+  match need.conApp with
+  | some (c, args) => have_.any fun h => match h.conApp with
+    | some (c', args') => args' == args && (V.classesFrom c').contains c
+    | none => false
+  | none => false
+
+/-- The classes that a term needs where it is stated: those of its constants written for
+every type, at the types at which it uses them. -/
+def needsOf (V : Vocab) (t : Tm) : List Ty :=
+  t.constsAt.flatMap fun (i, tys) => ((V.constNeeds.lookup i).getD []).map (Ty.instPars tys)
+
+/-- The vocabulary with its entries written for every type read at the type `ty` whose
+structures are `cls` (a type that a sentence binds, with the classes of its noun): each
+entry with one type parameter whose constants find the classes they need. They follow
+the other entries, as entries of that type. -/
+def instancesAt (V : Vocab) (ty : Ty) (cls : List Ty) : Vocab :=
+  let G := V.generic.map (Ty.instPars [ty]) (Tm.instPars [ty]) id
+  let ok (tys : List Ty) (tms : List Tm) : Bool :=
+    !tys.any Ty.hasPar && !tms.any (Tm.anyTy Ty.hasPar) &&
+      tms.all fun t => (V.needsOf t).all (V.givesClass cls)
+  let needsConst (i : Nat) (tys : List Ty) : Bool :=
+    ((V.constNeeds.lookup i).getD []).all fun c => V.givesClass cls (c.instPars tys)
+  let okMethod (m : Method) : Bool := ok [m.ty] (m.dom.map ([·]) |>.getD []) && needsConst m.const [ty]
+  { V with
+    adjectives := V.adjectives ++ G.adjectives.filter fun a => ok [a.ty] [a.pred]
+    nouns := V.nouns ++ G.nouns.filter fun n =>
+      ok ([n.ty] ++ (n.arg.map fun a => [a.2.1]).getD []) ([n.pred] ++ (n.arg.map fun a => [a.2.2]).getD [])
+    mods := V.mods ++ G.mods.filter fun m => ok [m.ty] [m.pred]
+    notions := V.notions ++ G.notions.filter fun n => ok [n.ty] ([n.value] ++ n.doms.filterMap id)
+    methods := V.methods ++ G.methods.filter okMethod
+    methodTys := V.methodTys ++ (G.methods.filter okMethod).filterMap fun m =>
+      if ((V.consts[m.const]?).map Ty.hasPar).getD false then some (m.ty, m.op, [ty]) else none
+    symbols := V.symbols ++ G.symbols.filter fun s => ok [s.ty] (s.doms.filterMap id) }
+
+/-- The vocabulary of an article that has bound the types `tyVars` (the letter and the
+classes of each, in the order in which it bound them): the entries written for every type
+are read at each of them, as `Elab.bindType` does one by one. The vocabulary of a compiler
+state is the article's vocabulary with the types bound so far. -/
+def withTypes (V : Vocab) (tyVars : List (Codes × List Ty)) : Vocab :=
+  tyVars.zipIdx.foldl (fun V ((_, cls), n) => V.instancesAt (.tvar n) cls) V
 
 /-- A reading with the names of the vocabulary's types (`\mathsf{T}_{k}` is the `k`-th). -/
 def texTypes (V : Vocab) (s : String) : String :=
-  V.types.zipIdx.foldl (fun s (n, k) => s.replace s!"\\mathsf\{T}_\{{k}}" (Codes.toString n)) s
+  let s := V.types.zipIdx.foldl (fun s (n, k) => s.replace s!"\\mathsf\{T}_\{{k}}" (Codes.toString n)) s
+  -- (and of its classes: `\mathsf{C}_{c}` is the `c`-th)
+  V.tycons.zipIdx.foldl (fun s (c, k) => s.replace s!"\\mathsf\{C}_\{{k}}" ("\\operatorname{" ++ Codes.toString c.lean ++ "}")) s
 
 /-- The entries of `V`, as the field `f`. -/
 def tag (f : Codes) (V : Vocab) : Vocab :=
@@ -513,7 +613,15 @@ def tag (f : Codes) (V : Vocab) : Vocab :=
            mods := V.mods.map (fun m => { m with field := t m.field }),
            notions := V.notions.map (fun n => { n with field := t n.field }),
            adjectives := V.adjectives.map (fun a => { a with field := t a.field }),
-           symbols := V.symbols.map (fun s => { s with field := t s.field }) }
+           symbols := V.symbols.map (fun s => { s with field := t s.field }),
+           generic := { V.generic with
+             kinds := V.generic.kinds.map (fun n => { n with field := t n.field }),
+             kindMods := V.generic.kindMods.map (fun m => { m with field := t m.field }),
+             nouns := V.generic.nouns.map (fun n => { n with field := t n.field }),
+             mods := V.generic.mods.map (fun m => { m with field := t m.field }),
+             notions := V.generic.notions.map (fun n => { n with field := t n.field }),
+             adjectives := V.generic.adjectives.map (fun a => { a with field := t a.field }),
+             symbols := V.generic.symbols.map (fun s => { s with field := t s.field }) } }
 
 end Vocab
 

@@ -198,6 +198,14 @@ Further fields cover other branches of mathematics:
   perpendicular bisectors, circles and discs as sets of points;
 * `congruences`: `congruent to $b$ modulo $n$`, `coprime to $n$`, quadratic residues and
   the Legendre symbol, primitive roots, inverses modulo `n`;
+* `types` (named by the article; not in `math`): a sentence binds a type with the classes
+  of Mathlib that its noun names (`Let $G$ be a group`, `a compact Hausdorff space $X$`,
+  `a commutative ring`, `a metric space`), and the claim is stated in Lean about every such
+  type, `∀ (G : Type) [Group G] …`; notation by the classes of the type (`gh`, `g^{-1}`,
+  `a+b`, `0`, `1`, `d(x,y)`); subsets, `open`, `closed`, `compact`, closure and interior;
+  and structures that the article names, `Let $\tau_1$ and $\tau_2$ be topologies on
+  $X$` with `open in $\tau_1$`, `$\tau_1$-open`, `finer than $\tau_2$`
+  ([Types with structure in the core](structures-design.md));
 * `structures`: groups, rings, fields, modules and vector spaces, topological and metric
   spaces and ordered sets, with their elements (`Let $G$ be a group and $g,h\in G$.`,
   `gh`, `g^{-1}`, `x+y`, `cv`, `1` and `0` of the structure they meet); substructures named

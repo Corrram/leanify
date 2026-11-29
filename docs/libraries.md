@@ -212,6 +212,12 @@ no words of its own, and an article that names one is read exactly as if it had 
 fields. `lake exe glossary --bundles` checks the tree: every field is in a realm, and no
 phrase has two meanings in a bundle.
 
+One field is in no bundle, by design: [`types`](glossary.md#types) binds a *type* with
+Mathlib's classes where `structures` binds a set of elements (`Let $G$ be a group`), so the
+two read the same words in different ways. An article is read with it where it names it
+(`\usepackage[vocab=types]{leanify}`), and its claims are then stated about every such type
+([Types with structure in the core](structures-design.md)).
+
 ### Words with a meaning in several fields
 
 Fields can read the same words differently. Inside a bundle this is allowed in one case

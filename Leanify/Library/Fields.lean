@@ -32,6 +32,7 @@ import Leanify.Library.Risk
 import Leanify.Library.StochasticOrders
 import Leanify.Library.Finance
 import Leanify.Library.Topologies
+import Leanify.Library.Types
 import Leanify.Library.MetricSpaces
 import Leanify.Library.Approximation
 import Leanify.Library.Iteration
@@ -191,6 +192,7 @@ def all : List (String × Vocab) := [
   ("stochasticorders", StochasticOrders.vocab),
   ("finance", Finance.vocab),
   ("topologies", Topologies.vocab),
+  ("types", Types.vocab),
   ("metricspaces", MetricSpaces.vocab),
   ("approximation", Approximation.vocab),
   ("iteration", Iteration.vocab),
@@ -350,6 +352,12 @@ def bundles : List (String × List String) := [
   ("probability", ["randomvariables", "randomvectors", "distributions", "densities", "information", "channels", "concentration", "classicalprobability", "geometricprobability", "risk", "stochasticorders", "markovchains", "branching", "randomwalks", "poissonprocesses", "extremes", "populationgenetics", "betting"]),
   ("dependence", ["copulas"]),
   ("statistics", ["probability", "samples", "regression", "timeseries", "testing", "bayesian", "diagnostictests", "learning", "surveysampling", "variograms", "dependence"])]
+
+/-- The fields that are in no bundle, and so not in `math`: a field that reads the words of
+another field in another way. `types` binds a type where `structures` binds a set of
+elements (`Let $G$ be a group`); an article is read with it where it names it, and not by
+default. -/
+def apart : List String := ["types"]
 
 /-- The realms: the bundles that `math` names, each a branch of mathematics. -/
 def realms : List String := (bundles.lookup "math").getD []

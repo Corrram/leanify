@@ -12,6 +12,11 @@ def Ty.tex : Ty → String
   | .prop => "\\mathrm{Prop}"
   | .fn a b => (match a with | .fn .. => "(" ++ a.tex ++ ")" | _ => a.tex) ++ "\\to " ++ b.tex
   | .base k => s!"\\mathsf\{T}_\{{k}}"
+  | .tvar n => s!"\\mathsf\{V}_\{{n}}"
+  | .kind _ => "\\mathrm{Type}"
+  | .par j => s!"\\alpha_\{{j}}"
+  | .tcon c => s!"\\mathsf\{C}_\{{c}}"
+  | .tapp f a => f.tex ++ "(" ++ a.tex ++ ")"
 
 def varNames : List String := ["x", "y", "z", "s", "t", "a", "b", "p", "q", "w", "k", "m"] ++
   (List.range 40).map fun i => s!"v_\{{i + 1}}"
@@ -118,92 +123,125 @@ def familyOf (n : String) : Option (String × Nat) :=
   [1, 2, 3, 4].findSome? fun k =>
     if n.endsWith (familyMarkN k) then some ((n.dropEnd (familyMarkN k).length).toString, k) else none
 
-partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
+/-- The name of a type that the article binds, from the name of its variable: a capital. -/
+def typeName (v : String) : String := if v.length == 1 then v.toUpper else v
+
+/-- The term with its constants at types as constants (their types are not shown in a
+reading). -/
+def Tm.eraseAt (t : Tm) : Tm :=
+  let rec go : Tm → Tm
+    | .constAt i _ => .const i
+    | .app g x => .app (go g) (go x)
+    | .lam t d b => .lam t (go d) (go b)
+    | .add x y => .add (go x) (go y)
+    | .sub x y => .sub (go x) (go y)
+    | .mul x y => .mul (go x) (go y)
+    | .div x y => .div (go x) (go y)
+    | .neg x => .neg (go x)
+    | .abs x => .abs (go x)
+    | .powNat x n => .powNat (go x) n
+    | .cases p v r => .cases (go p) (go v) (go r)
+    | .eq x y => .eq (go x) (go y)
+    | .lt x y => .lt (go x) (go y)
+    | .le x y => .le (go x) (go y)
+    | .not p => .not (go p)
+    | .and p q => .and (go p) (go q)
+    | .or p q => .or (go p) (go q)
+    | .imp p q => .imp (go p) (go q)
+    | .iff p q => .iff (go p) (go q)
+    | .all t b => .all t (go b)
+    | .ex t b => .ex t (go b)
+    | .guard p e => .guard (go p) (go e)
+    | .the t b => .the t (go b)
+    | t => t
+  go t
+
+partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
   | .glob i => gs.getD i s!"g_{i}"
   | .loc i => ls.getD i s!"v_{i}"
   | .prim p => p.tex
   | .const i => cs.getD i s!"c_{i}"
   | .app (.app (.app (.prim .finSum) a) b) (.lam _ _ body) =>
     let v := varNames.getD ls.length "k"
-    "\\sum_{" ++ v ++ "=" ++ a.tex cs gs ls ++ "}^{" ++ b.tex cs gs ls ++ "}" ++ (let s := body.tex cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
+    "\\sum_{" ++ v ++ "=" ++ a.texCore cs gs ls ++ "}^{" ++ b.texCore cs gs ls ++ "}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
   | .app (.app (.app (.prim .finProd) a) b) (.lam _ _ body) =>
     let v := varNames.getD ls.length "k"
-    "\\prod_{" ++ v ++ "=" ++ a.tex cs gs ls ++ "}^{" ++ b.tex cs gs ls ++ "}" ++ (let s := body.tex cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
+    "\\prod_{" ++ v ++ "=" ++ a.texCore cs gs ls ++ "}^{" ++ b.texCore cs gs ls ++ "}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
   -- a sum (product) over the elements of a finite set; a set that is written out, as `\{u : φ\}`
   | .app (.app (.prim .sumOn) s) (.lam _ _ body) =>
     let v := varNames.getD ls.length "k"
     let set := match s with
-      | .lam _ _ b => let u := varNames.getD (ls.length + 1) "u"; "\\{" ++ u ++ " : " ++ b.tex cs gs (u :: ls) ++ "\\}"
-      | _ => s.tex cs gs ls
-    "\\sum_{" ++ v ++ "\\in " ++ set ++ "}" ++ (let s := body.tex cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
+      | .lam _ _ b => let u := varNames.getD (ls.length + 1) "u"; "\\{" ++ u ++ " : " ++ b.texCore cs gs (u :: ls) ++ "\\}"
+      | _ => s.texCore cs gs ls
+    "\\sum_{" ++ v ++ "\\in " ++ set ++ "}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
   | .app (.app (.prim .prodOn) s) (.lam _ _ body) =>
     let v := varNames.getD ls.length "k"
     let set := match s with
-      | .lam _ _ b => let u := varNames.getD (ls.length + 1) "u"; "\\{" ++ u ++ " : " ++ b.tex cs gs (u :: ls) ++ "\\}"
-      | _ => s.tex cs gs ls
-    "\\prod_{" ++ v ++ "\\in " ++ set ++ "}" ++ (let s := body.tex cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
+      | .lam _ _ b => let u := varNames.getD (ls.length + 1) "u"; "\\{" ++ u ++ " : " ++ b.texCore cs gs (u :: ls) ++ "\\}"
+      | _ => s.texCore cs gs ls
+    "\\prod_{" ++ v ++ "\\in " ++ set ++ "}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
   | .app (.app (.prim .series) a) (.lam _ _ body) =>
     let v := varNames.getD ls.length "k"
-    "\\sum_{" ++ v ++ "=" ++ a.tex cs gs ls ++ "}^{\\infty}" ++ (let s := body.tex cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
+    "\\sum_{" ++ v ++ "=" ++ a.texCore cs gs ls ++ "}^{\\infty}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s)
   | .app (.app (.prim .seriesConv) a) (.lam _ _ body) =>
     let v := varNames.getD ls.length "k"
-    "\\sum_{" ++ v ++ "=" ++ a.tex cs gs ls ++ "}^{\\infty}" ++ (let s := body.tex cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s) ++ "\\text{ converges}"
+    "\\sum_{" ++ v ++ "=" ++ a.texCore cs gs ls ++ "}^{\\infty}" ++ (let s := body.texCore cs gs (v :: ls); if body.prec < 7 then "(" ++ s ++ ")" else s) ++ "\\text{ converges}"
   | .app (.app (.app (.prim .limAt) a) _) (.lam _ _ body) =>
     let v := varNames.getD ls.length "x"
-    "\\lim_{" ++ v ++ "\\to " ++ a.tex cs gs ls ++ "}" ++ body.tex cs gs (v :: ls)
+    "\\lim_{" ++ v ++ "\\to " ++ a.texCore cs gs ls ++ "}" ++ body.texCore cs gs (v :: ls)
   | .app (.app (.app (.prim .limAtConv) a) _) (.lam _ _ body) =>
     let v := varNames.getD ls.length "x"
-    "\\lim_{" ++ v ++ "\\to " ++ a.tex cs gs ls ++ "}" ++ body.tex cs gs (v :: ls) ++ "\\text{ exists}"
+    "\\lim_{" ++ v ++ "\\to " ++ a.texCore cs gs ls ++ "}" ++ body.texCore cs gs (v :: ls) ++ "\\text{ exists}"
   | .app (.app (.prim .limTop) D) (.lam _ _ body) =>
     let v := varNames.getD ls.length "x"
-    "\\lim_{" ++ v ++ "\\to\\infty" ++ seqDom D v ++ "}" ++ body.tex cs gs (v :: ls)
+    "\\lim_{" ++ v ++ "\\to\\infty" ++ seqDom D v ++ "}" ++ body.texCore cs gs (v :: ls)
   | .app (.app (.prim .limTopConv) D) (.lam _ _ body) =>
     let v := varNames.getD ls.length "x"
-    "\\lim_{" ++ v ++ "\\to\\infty" ++ seqDom D v ++ "}" ++ body.tex cs gs (v :: ls) ++ "\\text{ exists}"
+    "\\lim_{" ++ v ++ "\\to\\infty" ++ seqDom D v ++ "}" ++ body.texCore cs gs (v :: ls) ++ "\\text{ exists}"
   -- for almost every real number
   | .app (.prim .ae) (.lam t _ b) => let v := varNames.getD ls.length "v"
-    "\\text{for almost every }" ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.tex cs gs (v :: ls)
+    "\\text{for almost every }" ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
   | .app (.prim .factorial) x => wrap 9 x ++ "!"
-  | .app (.app (.prim .binom) x) y => "\\binom{" ++ x.tex cs gs ls ++ "}{" ++ y.tex cs gs ls ++ "}"
-  | .app (.guard _ (.app (.prim .binom) x)) y => "\\binom{" ++ x.tex cs gs ls ++ "}{" ++ y.tex cs gs ls ++ "}"
-  | .app (.app (.prim .zpow) x) y => "{" ++ wrap 9 x ++ "}^{" ++ y.tex cs gs ls ++ "}"
-  | .app (.prim .isInt) x => x.tex cs gs ls ++ "\\in \\mathbb{Z}"
-  | .app (.prim .isNat) x => x.tex cs gs ls ++ "\\in \\mathbb{N}"
-  | .app (.prim .floor) x => "\\lfloor " ++ x.tex cs gs ls ++ "\\rfloor"
-  | .app (.prim .ceil) x => "\\lceil " ++ x.tex cs gs ls ++ "\\rceil"
-  | .app (.app (.prim .rpow) x) y => "{" ++ wrap 9 x ++ "}^{" ++ y.tex cs gs ls ++ "}"
-  | .app (.app (.prim .min) x) y => "\\min\\{" ++ x.tex cs gs ls ++ "," ++ y.tex cs gs ls ++ "\\}"
-  | .app (.app (.prim .max) x) y => "\\max\\{" ++ x.tex cs gs ls ++ "," ++ y.tex cs gs ls ++ "\\}"
+  | .app (.app (.prim .binom) x) y => "\\binom{" ++ x.texCore cs gs ls ++ "}{" ++ y.texCore cs gs ls ++ "}"
+  | .app (.guard _ (.app (.prim .binom) x)) y => "\\binom{" ++ x.texCore cs gs ls ++ "}{" ++ y.texCore cs gs ls ++ "}"
+  | .app (.app (.prim .zpow) x) y => "{" ++ wrap 9 x ++ "}^{" ++ y.texCore cs gs ls ++ "}"
+  | .app (.prim .isInt) x => x.texCore cs gs ls ++ "\\in \\mathbb{Z}"
+  | .app (.prim .isNat) x => x.texCore cs gs ls ++ "\\in \\mathbb{N}"
+  | .app (.prim .floor) x => "\\lfloor " ++ x.texCore cs gs ls ++ "\\rfloor"
+  | .app (.prim .ceil) x => "\\lceil " ++ x.texCore cs gs ls ++ "\\rceil"
+  | .app (.app (.prim .rpow) x) y => "{" ++ wrap 9 x ++ "}^{" ++ y.texCore cs gs ls ++ "}"
+  | .app (.app (.prim .min) x) y => "\\min\\{" ++ x.texCore cs gs ls ++ "," ++ y.texCore cs gs ls ++ "\\}"
+  | .app (.app (.prim .max) x) y => "\\max\\{" ++ x.texCore cs gs ls ++ "," ++ y.texCore cs gs ls ++ "\\}"
   | .app (.app (.app (.app (.prim .hasDerivWithin) f) s) x) d =>
-      "(" ++ f.tex cs gs ls ++ ")'(" ++ x.tex cs gs ls ++ ")=" ++ d.tex cs gs ls ++ "\\text{ within }" ++ s.tex cs gs ls
+      "(" ++ f.texCore cs gs ls ++ ")'(" ++ x.texCore cs gs ls ++ ")=" ++ d.texCore cs gs ls ++ "\\text{ within }" ++ s.texCore cs gs ls
   -- a property of a function on a domain: `continuous(f) on {x : …}`
   | .app (.app (.prim .continuousOn) f) (.lam _ _ body) =>
       let v := varNames.getD ls.length "t"
-      Prim.continuousOn.tex ++ "(" ++ f.tex cs gs ls ++ ")\\text{ on }\\{" ++ v ++ ":" ++ body.tex cs gs (v :: ls) ++ "\\}"
+      Prim.continuousOn.tex ++ "(" ++ f.texCore cs gs ls ++ ")\\text{ on }\\{" ++ v ++ ":" ++ body.texCore cs gs (v :: ls) ++ "\\}"
   | .app (.app (.prim .concaveOn) f) (.lam _ _ body) =>
       let v := varNames.getD ls.length "t"
-      Prim.concaveOn.tex ++ "(" ++ f.tex cs gs ls ++ ")\\text{ on }\\{" ++ v ++ ":" ++ body.tex cs gs (v :: ls) ++ "\\}"
+      Prim.concaveOn.tex ++ "(" ++ f.texCore cs gs ls ++ ")\\text{ on }\\{" ++ v ++ ":" ++ body.texCore cs gs (v :: ls) ++ "\\}"
   | .app (.app (.prim .strictMonoOn) f) (.lam _ _ body) =>
       let v := varNames.getD ls.length "t"
-      Prim.strictMonoOn.tex ++ "(" ++ f.tex cs gs ls ++ ")\\text{ on }\\{" ++ v ++ ":" ++ body.tex cs gs (v :: ls) ++ "\\}"
+      Prim.strictMonoOn.tex ++ "(" ++ f.texCore cs gs ls ++ ")\\text{ on }\\{" ++ v ++ ":" ++ body.texCore cs gs (v :: ls) ++ "\\}"
   | .app (.app (.prim (.fnProp k)) f) (.lam _ _ body) =>
       let v := varNames.getD ls.length "t"
-      Prim.tex (.fnProp k) ++ "(" ++ f.tex cs gs ls ++ ")\\text{ on }\\{" ++ v ++ ":" ++ body.tex cs gs (v :: ls) ++ "\\}"
+      Prim.tex (.fnProp k) ++ "(" ++ f.texCore cs gs ls ++ ")\\text{ on }\\{" ++ v ++ ":" ++ body.texCore cs gs (v :: ls) ++ "\\}"
   -- an integral over a ray or the line: over the set of its variable
   | .app (.app (.prim .integralOn) (.lam _ _ cond)) (.lam _ _ body) =>
       let v := varNames.getD ls.length "t"
       let ends : Option (String × String) := match cond with
         | .tt => some ("-\\infty", "\\infty")
-        | .le (.loc 0) c => some ("-\\infty", c.tex cs gs (v :: ls))
-        | .le a (.loc 0) => some (a.tex cs gs (v :: ls), "\\infty")
+        | .le (.loc 0) c => some ("-\\infty", c.texCore cs gs (v :: ls))
+        | .le a (.loc 0) => some (a.texCore cs gs (v :: ls), "\\infty")
         | _ => none
       (match ends with
         | some (a, b) => "\\int_{" ++ a ++ "}^{" ++ b ++ "}"
-        | none => "\\int_{\\{" ++ v ++ ":" ++ cond.tex cs gs (v :: ls) ++ "\\}}") ++
-        body.tex cs gs (v :: ls) ++ "\\,d" ++ v
+        | none => "\\int_{\\{" ++ v ++ ":" ++ cond.texCore cs gs (v :: ls) ++ "\\}}") ++
+        body.texCore cs gs (v :: ls) ++ "\\,d" ++ v
   | .app (.app (.app (.prim .intervalIntegral) a) b) (.lam _ _ body) =>
       let v := varNames.getD ls.length "t"
-      "\\int_{" ++ a.tex cs gs ls ++ "}^{" ++ b.tex cs gs ls ++ "}" ++ body.tex cs gs (v :: ls) ++ "\\,d" ++ v
+      "\\int_{" ++ a.texCore cs gs ls ++ "}^{" ++ b.texCore cs gs ls ++ "}" ++ body.texCore cs gs (v :: ls) ++ "\\,d" ++ v
   -- a constant of the vocabulary named by an operator (a method of a type: `+` on the
   -- complex numbers) is written as that operator: `+`, `-`, `\cdot`, `/` between its
   -- arguments, `^` as a power, `\sum` and `\prod` as sums; `#` in its name stands for
@@ -213,26 +251,30 @@ partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
     let n := cs.getD i s!"c_{i}"
     if n == "\\sum" || n == "\\prod" then
       let v := varNames.getD ls.length "k"
-      n ++ "_{" ++ v ++ "=" ++ a.tex cs gs ls ++ "}^{" ++ b.tex cs gs ls ++ "}" ++ cwrap 7 body (v :: ls)
-    else (Tm.app (.app (.const i) a) b).tex cs gs ls ++ "(" ++ (Tm.lam ty d body).tex cs gs ls ++ ")"
+      n ++ "_{" ++ v ++ "=" ++ a.texCore cs gs ls ++ "}^{" ++ b.texCore cs gs ls ++ "}" ++ cwrap 7 body (v :: ls)
+    else (Tm.app (.app (.const i) a) b).texCore cs gs ls ++ "(" ++ (Tm.lam ty d body).texCore cs gs ls ++ ")"
   | .app (.app (.const i) x) y =>
     let n := cs.getD i s!"c_{i}"
     match n with
     | "+" => cwrap 6 x ls ++ "+" ++ cwrap 7 y ls
     | "-" => cwrap 6 x ls ++ "-" ++ cwrap 7 y ls
     | "\\cdot" => cwrap 7 x ls ++ "\\," ++ cwrap 8 y ls
-    | "/" => "\\frac{" ++ x.tex cs gs ls ++ "}{" ++ y.tex cs gs ls ++ "}"
+    | "/" => "\\frac{" ++ x.texCore cs gs ls ++ "}{" ++ y.texCore cs gs ls ++ "}"
     | "^" =>
       -- (a base that is an operation of the vocabulary, `(gh)^{-1}`, in parentheses)
-      let t := x.tex cs gs ls
+      let t := x.texCore cs gs ls
       -- (also a local that stands for such an operation, the argument of a vocabulary's function)
       let opText := t.contains '+' || t.contains '-' || (t.splitOn "\\,").length > 1 || (t.splitOn "\\frac").length > 1
       let infixBase := match x with
         | .app (.app (.const j) _) _ => ["+", "-", "\\cdot", "/"].contains (cs.getD j "")
         | .loc _ => opText
         | _ => false
-      if infixBase then "(" ++ t ++ ")^{" ++ y.tex cs gs ls ++ "}"
-      else "{" ++ cwrap 9 x ls ++ "}^{" ++ y.tex cs gs ls ++ "}"
+      -- (and a base with a superscript of its own, `(g^{-1})^{2}`)
+      let supBase := match x with
+        | .app (.const j) _ => (cs.getD j "").startsWith "#^"
+        | _ => false
+      if infixBase || supBase then "(" ++ t ++ ")^{" ++ y.texCore cs gs ls ++ "}"
+      else "{" ++ cwrap 9 x ls ++ "}^{" ++ y.texCore cs gs ls ++ "}"
     | _ =>
       -- an integral of the vocabulary against a distribution function
       -- (`\int_{[0,1]^2}`), of a function of two points: over its variables
@@ -241,15 +283,15 @@ partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
           if n.startsWith "\\int" then
             let u := varNames.getD ls.length "u"
             let v := varNames.getD (ls.length + 1) "v"
-            let s := body.tex cs gs (v :: u :: ls)
+            let s := body.texCore cs gs (v :: u :: ls)
             some (n ++ " " ++ (if body.prec < 7 then "(" ++ s ++ ")" else s) ++ "\\,\\mathrm{d}" ++
               cwrap 9 x ls ++ "(" ++ u ++ "," ++ v ++ ")")
           else none
         | _ => none
       if let some s := against then s else
       -- `#1` and `#2` in the name stand for the two arguments
-      if (n.splitOn "#1").length > 1 then (n.replace "#1" (x.tex cs gs ls)).replace "#2" (y.tex cs gs ls)
-      else (Tm.app (.const i) x).tex cs gs ls ++ "(" ++ y.tex cs gs ls ++ ")"
+      if (n.splitOn "#1").length > 1 then (n.replace "#1" (x.texCore cs gs ls)).replace "#2" (y.texCore cs gs ls)
+      else (Tm.app (.const i) x).texCore cs gs ls ++ "(" ++ y.texCore cs gs ls ++ ")"
   | .app (.const i) x =>
     let n := cs.getD i s!"c_{i}"
     -- an integral of the vocabulary (`\int_0^1`), of a function: over its variable
@@ -257,28 +299,28 @@ partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
       | .lam _ _ body =>
         if n.startsWith "\\int" then
           let v := varNames.getD ls.length "v"
-          let s := body.tex cs gs (v :: ls)
+          let s := body.texCore cs gs (v :: ls)
           some (n ++ " " ++ (if body.prec < 7 then "(" ++ s ++ ")" else s) ++ "\\,d" ++ v)
         else none
       | _ => none
     if let some s := integral then s
-    else if n.isEmpty then x.tex cs gs ls
+    else if n.isEmpty then x.texCore cs gs ls
     -- (a numeral as an element of a type is written alone)
-    else if n.startsWith "\\langle #\\rangle" && x.isNumeral then x.tex cs gs ls
+    else if n.startsWith "\\langle #\\rangle" && x.isNumeral then x.texCore cs gs ls
     else if n == "-" then "-" ++ cwrap 8 x ls
     -- (a superscript after the argument, `#^{-1}`: an argument with a superscript or an operation
     -- of its own in parentheses, `(A^{\top})^{-1}`)
     else if n.startsWith "#^" || n.startsWith "#_" then
-      let t := x.tex cs gs ls
-      let t := if x.prec < 9 || t.contains '^' then "(" ++ t ++ ")" else t
+      let t := x.texCore cs gs ls
+      let t := if cprec x < 9 || t.contains '^' then "(" ++ t ++ ")" else t
       "".intercalate (n.splitOn "#" |>.intersperse t)
-    else if (n.splitOn "#").length > 1 then "".intercalate (n.splitOn "#" |>.intersperse (x.tex cs gs ls))
-    else n ++ "(" ++ x.tex cs gs ls ++ ")"
+    else if (n.splitOn "#").length > 1 then "".intercalate (n.splitOn "#" |>.intersperse (x.texCore cs gs ls))
+    else n ++ "(" ++ x.texCore cs gs ls ++ ")"
   -- a domain predicate applied to an argument: read it about the argument
-  | .app (.app (.lam _ _ (.lam _ _ b)) x) y => b.tex cs gs (y.tex cs gs ls :: x.tex cs gs ls :: ls)
-  | .app (.lam _ _ b) x => b.tex cs gs (x.tex cs gs ls :: ls)
+  | .app (.app (.lam _ _ (.lam _ _ b)) x) y => b.texCore cs gs (y.texCore cs gs ls :: x.texCore cs gs ls :: ls)
+  | .app (.lam _ _ b) x => b.texCore cs gs (x.texCore cs gs ls :: ls)
   -- a family applied index by index, the first inside its domain: `B_{r,a}`
-  | .app (.guard _ (.app f x)) y => (Tm.app (.app f x) y).tex cs gs ls
+  | .app (.guard _ (.app f x)) y => (Tm.app (.app f x) y).texCore cs gs ls
   -- a function of several variables: `f(x,y)` (definedness guards are not shown)
   -- a partial derivative of multi-index order at a point: `\partial^{(i,j)}f(x,y)`
   | .app (.app f x) y =>
@@ -293,9 +335,9 @@ partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
       | _ + 1, _, _ => none
     let rec atArgs : Nat → Tm → List Tm → List String → String
       | k + 1, .lam _ _ b, a :: rest, ls' =>
-        let t := a.tex cs gs ls
+        let t := a.texCore cs gs ls
         atArgs k b rest ((if a.prec < 9 then "(" ++ t ++ ")" else t) :: ls')
-      | _, b, rest, ls' => b.tex cs gs ls' ++ String.join (rest.map fun a => "(" ++ a.tex cs gs ls ++ ")")
+      | _, b, rest, ls' => b.texCore cs gs ls' ++ String.join (rest.map fun a => "(" ++ a.texCore cs gs ls ++ ")")
     let viaGuards := match f with | .guard .. | .app (.guard ..) _ => true | _ => false
     match (if viaGuards then lamSpine 16 f [x, y] else none) with
     | some (lm, args) => atArgs (args.length + 1) lm args ls
@@ -305,7 +347,7 @@ partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
       | .app (.const i) w =>
         let n := cs.getD i s!"c_{i}"
         if (n.splitOn "#3").length > 1 then
-          some (((n.replace "#1" (w.tex cs gs ls)).replace "#2" (x.tex cs gs ls)).replace "#3" (y.tex cs gs ls))
+          some (((n.replace "#1" (w.texCore cs gs ls)).replace "#2" (x.texCore cs gs ls)).replace "#3" (y.texCore cs gs ls))
         else none
       | _ => none
     if let some s := three then s else
@@ -319,8 +361,8 @@ partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
       | some (n, F, args) =>
         if n < args.length then
           let v := varNames.getD ls.length "v"
-          some ("\\partial^{(" ++ ",".intercalate ((args.take n).map (·.tex cs gs ls)) ++ ")}" ++
-            F.tex cs gs (v :: ls) ++ "(" ++ ",".intercalate ((args.drop n).map (·.tex cs gs ls)) ++ ")")
+          some ("\\partial^{(" ++ ",".intercalate ((args.take n).map (·.texCore cs gs ls)) ++ ")}" ++
+            F.texCore cs gs (v :: ls) ++ "(" ++ ",".intercalate ((args.drop n).map (·.texCore cs gs ls)) ++ ")")
         else none
       | none => none
     match multi with
@@ -337,38 +379,45 @@ partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
     | some (i, args) =>
       let n := if i ≥ 1000000 then ls.getD (i - 1000000) "?" else gs.getD i s!"g_{i}"
       if n.startsWith "^" || n == "\\widehat" then
-        (Tm.app f x).tex cs gs ls ++ "(" ++ y.tex cs gs ls ++ ")"
+        (Tm.app f x).texCore cs gs ls ++ "(" ++ y.texCore cs gs ls ++ ")"
       -- a family at its index: `S_{s}(u,v)`
       else if let some (base, k) := familyOf n then
-        if args.length < k then n ++ "(" ++ ",".intercalate (args.map (·.tex cs gs ls)) ++ ")" else
+        if args.length < k then n ++ "(" ++ ",".intercalate (args.map (·.texCore cs gs ls)) ++ ")" else
         let rest := args.drop k
-        base ++ "_{" ++ ",".intercalate ((args.take k).map (·.tex cs gs ls)) ++ "}" ++
-          (if rest.isEmpty then "" else "(" ++ ",".intercalate (rest.map (·.tex cs gs ls)) ++ ")")
-      else n ++ "(" ++ ",".intercalate (args.map (·.tex cs gs ls)) ++ ")"
-    | none => (Tm.app f x).tex cs gs ls ++ "(" ++ y.tex cs gs ls ++ ")"
+        base ++ "_{" ++ ",".intercalate ((args.take k).map (·.texCore cs gs ls)) ++ "}" ++
+          (if rest.isEmpty then "" else "(" ++ ",".intercalate (rest.map (·.texCore cs gs ls)) ++ ")")
+      else n ++ "(" ++ ",".intercalate (args.map (·.texCore cs gs ls)) ++ ")"
+    | none => (Tm.app f x).texCore cs gs ls ++ "(" ++ y.texCore cs gs ls ++ ")"
   | .app (.glob i) x =>
     let n := gs.getD i s!"g_{i}"
     if n.startsWith "^" then "{" ++ wrap 9 x ++ "}" ++ n
-    else if n == "\\widehat" then "\\widehat{" ++ x.tex cs gs ls ++ "}"
-    else if n.endsWith familyMark then (n.dropEnd familyMark.length).toString ++ "_{" ++ x.tex cs gs ls ++ "}"
-    else if (familyOf n).isSome then n ++ "(" ++ x.tex cs gs ls ++ ")"
-    else n ++ "(" ++ x.tex cs gs ls ++ ")"
+    else if n == "\\widehat" then "\\widehat{" ++ x.texCore cs gs ls ++ "}"
+    else if n.endsWith familyMark then (n.dropEnd familyMark.length).toString ++ "_{" ++ x.texCore cs gs ls ++ "}"
+    else if (familyOf n).isSome then n ++ "(" ++ x.texCore cs gs ls ++ ")"
+    else n ++ "(" ++ x.texCore cs gs ls ++ ")"
   | .app f x => (match f with
-      | .lam .. => "(" ++ f.tex cs gs ls ++ ")"
-      | _ => f.tex cs gs ls) ++ "(" ++ x.tex cs gs ls ++ ")"
+      | .lam .. => "(" ++ f.texCore cs gs ls ++ ")"
+      | _ => f.texCore cs gs ls) ++ "(" ++ x.texCore cs gs ls ++ ")"
   | .lam t d b =>
     let v := varNames.getD ls.length "v"
-    let dom := match d with | .tt => "" | d => "\\,[" ++ d.tex cs gs (v :: ls) ++ "]"
-    "(" ++ v ++ "\\in " ++ t.tex ++ dom ++ "\\mapsto " ++ b.tex cs gs (v :: ls) ++ ")"
+    let dom := match d with | .tt => "" | d => "\\,[" ++ d.texCore cs gs (v :: ls) ++ "]"
+    "(" ++ v ++ "\\in " ++ t.tex ++ dom ++ "\\mapsto " ++ b.texCore cs gs (v :: ls) ++ ")"
   | .num n => toString n
   | .add x y => wrap 6 x ++ "+" ++ wrapR 7 y
   | .sub x y => wrap 6 x ++ "-" ++ wrapR 7 y
   | .mul x y => wrap 7 x ++ "\\," ++ wrapR 8 y
-  | .div x y => "\\frac{" ++ x.tex cs gs ls ++ "}{" ++ y.tex cs gs ls ++ "}"
+  | .div x y => "\\frac{" ++ x.texCore cs gs ls ++ "}{" ++ y.texCore cs gs ls ++ "}"
   | .neg x => "-" ++ wrap 8 x
-  | .abs x => "\\lvert " ++ x.tex cs gs ls ++ "\\rvert"
-  | .powNat x n => "{" ++ wrap 9 x ++ "}^{" ++ toString n ++ "}"
-  | .cases c v r => "\\begin{cases}" ++ v.tex cs gs ls ++ "&" ++ c.tex cs gs ls ++ "\\\\" ++
+  | .abs x => "\\lvert " ++ x.texCore cs gs ls ++ "\\rvert"
+  | .powNat x n =>
+    -- (a base that is an operation or has a superscript of its own, of a vocabulary's type:
+    -- `(a+b)^{2}`, `(g^{-1})^{2}`)
+    let own := match x with
+      | .app (.const j) _ => (cs.getD j "").startsWith "#^"
+      | _ => cprec x < 9 && x.prec == 9
+    if own then "(" ++ x.texCore cs gs ls ++ ")^{" ++ toString n ++ "}"
+    else "{" ++ wrap 9 x ++ "}^{" ++ toString n ++ "}"
+  | .cases c v r => "\\begin{cases}" ++ v.texCore cs gs ls ++ "&" ++ c.texCore cs gs ls ++ "\\\\" ++
       (cases r) ++ "\\end{cases}"
   | .undef _ => "\\bot"
   | .eq x y => wrap 1 x ++ "=" ++ wrap 1 y
@@ -378,46 +427,55 @@ partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
   -- a finite set: it has a number of elements (the condition of a sum over its elements)
   | .ex .real (.app (.app (.prim .cardIs) s) (.loc 0)) =>
     (match s with
-      | .lam _ _ b => let u := varNames.getD (ls.length + 1) "u"; "\\#\\{" ++ u ++ " : " ++ b.tex cs gs (u :: "" :: ls) ++ "\\}"
-      | _ => "\\#" ++ (let x := s.tex cs gs ("" :: ls); if s.prec < 9 then "(" ++ x ++ ")" else x)) ++ "<\\infty"
+      | .lam _ _ b => let u := varNames.getD (ls.length + 1) "u"; "\\#\\{" ++ u ++ " : " ++ b.texCore cs gs (u :: "" :: ls) ++ "\\}"
+      | _ => "\\#" ++ (let x := s.texCore cs gs ("" :: ls); if s.prec < 9 then "(" ++ x ++ ")" else x)) ++ "<\\infty"
   -- an infinite set: it has no number of elements
   | .not (.ex .real (.app (.app (.prim .cardIs) (.lam _ _ b)) (.loc 0))) =>
     let v := varNames.getD (ls.length + 1) "u"
-    "\\#\\{" ++ v ++ " : " ++ b.tex cs gs (v :: "" :: ls) ++ "\\}=\\infty"
+    "\\#\\{" ++ v ++ " : " ++ b.texCore cs gs (v :: "" :: ls) ++ "\\}=\\infty"
   | .not .tt => "\\bot"
   | .not p => "\\neg " ++ wrap 9 p
   | .and p q => wrap 5 p ++ "\\land " ++ wrap 4 q
   | .or p q => wrap 4 p ++ "\\lor " ++ wrap 3 q
   | .imp p q => wrap 3 p ++ "\\Rightarrow " ++ wrap 2 q
   | .iff p q => wrap 2 p ++ "\\Leftrightarrow " ++ wrap 2 q
+  -- a type that the article binds: a capital letter, which the types of its elements name
+  | .all (.kind n) b => let v := typeName (varNames.getD ls.length "v")
+    "\\forall " ++ v ++ "\\in \\mathrm{Type},\\ " ++ (b.texCore cs gs (v :: ls)).replace (Ty.tex (.tvar n)) v
+  | .ex (.kind n) b => let v := typeName (varNames.getD ls.length "v")
+    "\\exists " ++ v ++ "\\in \\mathrm{Type},\\ " ++ (b.texCore cs gs (v :: ls)).replace (Ty.tex (.tvar n)) v
   | .all t b => let v := varNames.getD ls.length "v"
-    "\\forall " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.tex cs gs (v :: ls)
+    "\\forall " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
   | .ex t b => let v := varNames.getD ls.length "v"
-    "\\exists " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.tex cs gs (v :: ls)
-  | .guard _ e => e.tex cs gs ls
+    "\\exists " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
+  | .constAt i _ => cs.getD i s!"c_{i}"
+  | .numAt n _ => toString n
+  -- a structure of a class on a type: `\operatorname{Group}(G)`
+  | .inst c => c.tex
+  | .guard _ e => e.texCore cs gs ls
   -- the least upper (greatest lower) bound of a set, as `\sup` and `\inf` compile
   | .the .real (.and (.all .real (.imp p (.le (.loc 0) (.loc 1))))
       (.all .real (.imp (.all .real (.imp _ (.le (.loc 0) (.loc 1)))) (.le (.loc 1) (.loc 0))))) =>
     let v := varNames.getD ls.length "v"
-    "\\sup\\{" ++ v ++ "\\in \\mathbb{R} : " ++ p.tex cs gs (v :: "\\_" :: ls) ++ "\\}"
+    "\\sup\\{" ++ v ++ "\\in \\mathbb{R} : " ++ p.texCore cs gs (v :: "\\_" :: ls) ++ "\\}"
   | .the .real (.and (.all .real (.imp p (.le (.loc 1) (.loc 0))))
       (.all .real (.imp (.all .real (.imp _ (.le (.loc 1) (.loc 0)))) (.le (.loc 0) (.loc 1))))) =>
     let v := varNames.getD ls.length "v"
-    "\\inf\\{" ++ v ++ "\\in \\mathbb{R} : " ++ p.tex cs gs (v :: "\\_" :: ls) ++ "\\}"
+    "\\inf\\{" ++ v ++ "\\in \\mathbb{R} : " ++ p.texCore cs gs (v :: "\\_" :: ls) ++ "\\}"
   -- a (partial) derivative: `\frac{d}{ds} f(s,y)|_{s=x}`
   | .the .real (.app (.app (.app (.app (.prim .hasDerivWithin) (.lam _ _ body)) (.lam _ _ .tt)) x) (.loc 0)) =>
     let z := varNames.getD ls.length "z"
     let v := varNames.getD (ls.length + 1) "v"
-    "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ body.tex cs gs (v :: z :: ls) ++
-      "\\big|_{" ++ v ++ "=" ++ x.tex cs gs (z :: ls) ++ "}"
+    "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ body.texCore cs gs (v :: z :: ls) ++
+      "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}"
   -- the partial derivatives of every order of `f`
   | .the _ (.app (.app (.prim (.partialMulti _)) f) (.loc 0)) =>
     let v := varNames.getD ls.length "v"
-    "\\partial^{\\bullet}" ++ f.tex cs gs (v :: ls)
+    "\\partial^{\\bullet}" ++ f.texCore cs gs (v :: ls)
   -- a norm or an integral over `ℝⁿ`
   | .the .real (.app (.app (.prim p) f) (.loc 0)) =>
     let v := varNames.getD ls.length "v"
-    let fs := f.tex cs gs (v :: ls)
+    let fs := f.texCore cs gs (v :: ls)
     match p with
     | .l2NormN _ => "\\lVert " ++ fs ++ "\\rVert_{L^2}"
     | .supNormN _ => "\\lVert " ++ fs ++ "\\rVert_{L^\\infty}"
@@ -426,27 +484,27 @@ partial def Tm.tex (cs gs : List String) (ls : List String) : Tm → String
     | .cardIs => match f with
       | .lam _ _ b =>
         let u := varNames.getD (ls.length + 1) "u"
-        "\\#\\{" ++ u ++ " : " ++ b.tex cs gs (u :: v :: ls) ++ "\\}"
+        "\\#\\{" ++ u ++ " : " ++ b.texCore cs gs (u :: v :: ls) ++ "\\}"
       | _ => "\\#" ++ fs
-    | _ => "\\iota " ++ v ++ "\\in \\mathbb{R}.\\ " ++ (Tm.app (.app (.prim p) f) (.loc 0)).tex cs gs (v :: ls)
+    | _ => "\\iota " ++ v ++ "\\in \\mathbb{R}.\\ " ++ (Tm.app (.app (.prim p) f) (.loc 0)).texCore cs gs (v :: ls)
   -- a derivative within a domain (one-sided at an end point)
   | .the .real (.app (.app (.app (.app (.prim .hasDerivWithin) (.lam _ _ body)) dom) x) (.loc 0)) =>
     let z := varNames.getD ls.length "z"
     let v := varNames.getD (ls.length + 1) "v"
-    "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ body.tex cs gs (v :: z :: ls) ++
-      "\\big|_{" ++ v ++ "=" ++ x.tex cs gs (z :: ls) ++ "}^{" ++ (Tm.app dom (.loc 0)).tex cs gs (v :: z :: ls) ++ "}"
+    "\\tfrac{\\mathrm{d}}{\\mathrm{d}" ++ v ++ "}" ++ body.texCore cs gs (v :: z :: ls) ++
+      "\\big|_{" ++ v ++ "=" ++ x.texCore cs gs (z :: ls) ++ "}^{" ++ (Tm.app dom (.loc 0)).texCore cs gs (v :: z :: ls) ++ "}"
   | .the t b => let v := varNames.getD ls.length "v"
-    "\\iota " ++ v ++ "\\in " ++ t.tex ++ ".\\ " ++ b.tex cs gs (v :: ls)
+    "\\iota " ++ v ++ "\\in " ++ t.tex ++ ".\\ " ++ b.texCore cs gs (v :: ls)
 where
   /-- `t`, parenthesized when it binds more loosely than `p`. -/
   wrap (p : Nat) (t : Tm) : String :=
-    let s := t.tex cs gs ls
+    let s := t.texCore cs gs ls
     if t.prec < p then "(" ++ s ++ ")" else s
   /-- The right operand of a sum, a difference or a product: a negative term is put in
   parentheses, so that `x\,(-y)` is not printed as `x\,-y`, which reads as a difference. -/
   wrapR (p : Nat) (t : Tm) : String :=
     match t with
-    | .neg _ => "(" ++ t.tex cs gs ls ++ ")"
+    | .neg _ => "(" ++ t.texCore cs gs ls ++ ")"
     | _ => wrap p t
   /-- The binding strength of a term, with the constants named by operators. -/
   cprec (t : Tm) : Nat := match t with
@@ -461,13 +519,16 @@ where
     | _ => t.prec
   /-- `t` in the names `ls`, in parentheses if it binds less than `p`. -/
   cwrap (p : Nat) (t : Tm) (ls : List String) : String :=
-    let s := t.tex cs gs ls
+    let s := t.texCore cs gs ls
     if cprec t < p then "(" ++ s ++ ")" else s
   cases : Tm → String
-    | .cases c v r => v.tex cs gs ls ++ "&" ++ c.tex cs gs ls ++ "\\\\" ++ cases r
+    | .cases c v r => v.texCore cs gs ls ++ "&" ++ c.texCore cs gs ls ++ "\\\\" ++ cases r
     | .undef _ => ""
     -- (the value elsewhere)
-    | r => r.tex cs gs ls ++ "&\\text{otherwise}"
+    | r => r.texCore cs gs ls ++ "&\\text{otherwise}"
+
+/-- The reading of a term. -/
+def Tm.tex (cs gs : List String) (ls : List String) (t : Tm) : String := t.eraseAt.texCore cs gs ls
 
 /-- A phrase as text: words separated by spaces, hyphens joined (`left-tail`). -/
 def phraseText (ws : List Codes) : String :=

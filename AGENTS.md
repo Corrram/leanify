@@ -61,7 +61,12 @@ a change may not weaken one of them:
 
 The trusted base is Lean's kernel, Mathlib, the grammar (what a sentence means),
 and the Mathlib meanings of the core language (`Leanify/Denote.lean`) and of the
-vocabulary's constants.
+vocabulary's constants. For a claim about a type that the article binds (`Let $G$ be a
+group`, the field `types`) it is also the translator (`Leanify/Translate.lean`), which
+writes the Lean statement of such a claim: the kernel does not tie that statement to
+`denote`, as it does for every other claim. `tests/Types/Statements.lean` compares its
+statements with the ones written by hand, and a change of the translator has to keep
+that file building.
 
 ## Requirements
 

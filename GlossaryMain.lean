@@ -39,13 +39,24 @@ def phraseText (p : Phrase) (start : Nat := 0) : String := Id.run do
       out := out ++ ["$" ++ s ++ "$"]
   return (" ".intercalate out).replace " - " "-" |>.replace " , " ", " |>.replace " / " "/"
 
-/-- A type, with the names of the field's own types (`B0` without one). -/
-def tyText (ts : List Codes) : Ty → String
+/-- A type, with the names of the field's own types (`B0` without one) and classes. -/
+def tyTextC (ts : List Codes) (cs : List Codes) : Ty → String
   | .real => "ℝ" | .prop => "Prop"
   | .base k => match ts[k]? with
     | some n => "$" ++ Codes.toString n ++ "$"
     | none => s!"B{k}"
-  | .fn a b => (match a with | .fn .. => "(" ++ tyText ts a ++ ")" | _ => tyText ts a) ++ " → " ++ tyText ts b
+  | .fn a b => (match a with | .fn .. => "(" ++ tyTextC ts cs a ++ ")" | _ => tyTextC ts cs a) ++ " → " ++ tyTextC ts cs b
+  -- (an entry written for every type: `α` is the type that a sentence binds)
+  | .par j => ["α", "β", "γ"].getD j s!"α{j}"
+  | .kind _ => "a type"
+  | .tvar n => s!"T{n}"
+  | .tcon c => match cs[c]? with
+    | some n => Codes.toString n
+    | none => s!"C{c}"
+  | .tapp f a => tyTextC ts cs f ++ " " ++ tyTextC ts cs a
+
+/-- A type, with the names of the field's own types. -/
+def tyText (ts : List Codes) (t : Ty) : String := tyTextC ts [] t
 
 /-- A piece of notation on a type (`$+$`). -/
 def opText : OpKey → String
@@ -80,7 +91,36 @@ def fieldSection (name : String) (V : Vocab) : List String :=
     V.symbols.map (fun s => s!"| ${cell (Codes.toString s.sym)}$ | {tyText V.types s.ty} | {cell s.doc} |") ++ [""]) ++
   (if V.methods.isEmpty then [] else
     ["| Notation | On | Meaning |", "| --- | --- | --- |"] ++
-    V.methods.map (fun m => s!"| {cell (opText m.op)} | {tyText V.types m.ty} | {cell m.doc} |") ++ [""])
+    V.methods.map (fun m => s!"| {cell (opText m.op)} | {tyText V.types m.ty} | {cell m.doc} |") ++ [""]) ++
+  -- the entries written for every type: read at each type that a sentence binds
+  (let G := V.generic
+   let cs := V.tycons.map (·.lean)
+   let ty := tyTextC V.types cs
+   (if G.kinds.isEmpty then [] else
+    ["A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the adjectives after them:", "",
+     "| Noun of types | Meaning |", "| --- | --- |"] ++
+    G.kinds.map (fun n => s!"| {cell (phraseText n.sing)} | {cell n.doc} |") ++ [""] ++
+    ["| Adjective of such a noun | Meaning |", "| --- | --- |"] ++
+    G.kindMods.map (fun m => s!"| {cell (phraseText m.phrase)} | {cell m.doc} |") ++ [""]) ++
+   (if G.nouns.isEmpty then [] else
+    ["The words below are read at every such type `α` whose classes have what they need:", "",
+     "| Noun | Of | Meaning |", "| --- | --- | --- |"] ++
+    G.nouns.map (fun n => s!"| {cell (phraseText n.sing)} | {ty n.ty} | {cell n.doc} |") ++ [""]) ++
+   (if G.mods.isEmpty then [] else
+    ["| Adjective or phrase | Of | Meaning |", "| --- | --- | --- |"] ++
+    G.mods.map (fun m => s!"| {cell (phraseText m.phrase)} | {ty m.ty} | {cell m.doc} |") ++ [""]) ++
+   (if G.notions.isEmpty then [] else
+    ["| Notion | Type | Meaning |", "| --- | --- | --- |"] ++
+    G.notions.map (fun n => s!"| {cell (phraseText n.name 1)} | {ty n.ty} | {cell n.doc} |") ++ [""]) ++
+   (if G.methods.isEmpty then [] else
+    ["| Notation | On | Meaning |", "| --- | --- | --- |"] ++
+    G.methods.map (fun m => s!"| {cell (opText m.op)} | {ty m.ty} | {cell m.doc} |") ++ [""]) ++
+   (if V.tycons.isEmpty then [] else
+    ["| Class | Lean | Gives | Numerals |", "| --- | --- | --- | --- |"] ++
+    V.tycons.map (fun c =>
+      let gives := ", ".intercalate (c.gives.map fun g => ((V.tycons[g]?).map fun x => "`" ++ Codes.toString x.lean ++ "`").getD "")
+      let nums := ", ".intercalate (c.numerals.map fun n => if n ≥ 2 then "`2`, `3`, …" else s!"`{n}`")
+      s!"| {cell (Codes.toString c.name)} | `{Codes.toString c.lean}` | {gives} | {nums} |") ++ [""]))
 
 /-- The tree of the bundles, from `math` down, as nested list items. -/
 partial def bundleTree (b : String) (depth : Nat) : List String :=
@@ -117,10 +157,10 @@ def checkBundles : IO UInt32 := do
     for (p, fs) in Fields.bundleCollisions b do
       IO.println s!"{b}: \"{phraseText p}\" has several meanings (in {", ".intercalate (fs.map Codes.toString)})"
       bad := bad + 1
-  -- every field is in `math`
+  -- every field is in `math`, but those that are apart by design (`Fields.apart`)
   let inMath := Fields.expand ["math"]
   let covered (f : String) : Bool :=
-    inMath.contains f || inMath.any fun g => ((Fields.includes.lookup g).getD []).contains f
+    inMath.contains f || Fields.apart.contains f || inMath.any fun g => ((Fields.includes.lookup g).getD []).contains f
   for f in Fields.names do
     unless covered f do
       IO.println s!"math: the field {f} is in no realm"
@@ -137,6 +177,18 @@ def leanTy (V : Vocab) : Ty → String
   | .prop => "Prop"
   | .fn a b => s!"({leanTy V a} → {leanTy V b})"
   | .base k => s!"({Codes.toString (V.typeLean.getD k ([], [])).1})"
+  -- (a constant written for every type: its parameters are the types `α`, `β`)
+  | .par j => ["α", "β", "γ"].getD j s!"α{j}"
+  | .kind _ => "Type"
+  | .tvar n => s!"T{n}"
+  | .tcon c => ((V.tycons[c]?).map fun x => Codes.toString x.lean).getD s!"C{c}"
+  | .tapp f a => s!"({leanTy V f} {leanTy V a})"
+
+/-- The number of type parameters of a type (`par 0`, …, `par (n-1)`). -/
+def parCount : Ty → Nat
+  | .par j => j + 1
+  | .fn a b | .tapp a b => max (parCount a) (parCount b)
+  | _ => 0
 
 /-- `glossary --models`: a Lean file that states, for every field, that each Lean
 declaration the vocabulary names has the type the vocabulary gives its constant, and that
@@ -156,15 +208,34 @@ def modelsFile : List String :=
         | .base k => named (V.typeLean.getD k ([], [])).1
         | .fn a b => ok a && ok b
         | _ => true
-      if named l && ok V.consts[i]! then some s!"example : {leanTy V V.consts[i]!} := {Codes.toString l}" else none
+      let t := V.consts[i]!
+      if !(named l && ok t) then none
+      -- (a constant written for every type: for all types, with the classes it needs)
+      else if parCount t > 0 then
+        let pars := " ".intercalate ((List.range (parCount t)).map fun j => "{" ++ leanTy V (.par j) ++ " : Type}")
+        let needs := " ".intercalate (((V.constNeeds.lookup i).getD []).map fun c => "[" ++ leanTy V c ++ "]")
+        some s!"example : ∀ {pars} {needs}, {leanTy V t} := @{Codes.toString l}"
+      else some s!"example : {leanTy V t} := {Codes.toString l}"
+    -- the classes: each is one, gives what the table says, and has its numerals
+    let cls := V.tycons.flatMap fun c =>
+      let L := Codes.toString c.lean
+      let needs := " ".intercalate (c.needs.map fun g => "[" ++ ((V.tycons[g]?).map fun x => Codes.toString x.lean).getD "" ++ " α]")
+      [if c.prop then "example {α : Type} " ++ needs ++ " : Prop := " ++ L ++ " α"
+       else "example {α : Type} " ++ needs ++ " : Type := " ++ L ++ " α"] ++
+      (c.gives.map fun g => "example {α : Type} [" ++ L ++ " α] : " ++
+        ((V.tycons[g]?).map fun x => Codes.toString x.lean).getD "" ++ " α := inferInstance") ++
+      (c.numerals.map fun n => "example {α : Type} [" ++ L ++ " α] : α := " ++ toString n)
+    let cs := cs ++ cls
     -- (a field that comes with another states the other's constants again: once is enough)
     let fresh := (tys ++ cs).filter fun l => !acc.2.contains l
     if fresh.isEmpty then acc else (acc.1 ++ ["", s!"/-! ## `{n}` -/", ""] ++ fresh, acc.2 ++ fresh)) ([], [])
   modules.map (s!"import {·}") ++
   ["", "/-! # The Lean meanings of the vocabulary have the types the vocabulary gives them",
    "", "Generated by `lake exe glossary --models`; do not edit by hand. For every field: each type",
-   "of the vocabulary with the element named for it, and each constant with its type. -/"] ++
-  checks.1
+   "of the vocabulary with the element named for it, and each constant with its type; for the",
+   "classes of types that a sentence binds: that each is one, what it gives, and its numerals. -/",
+   "", "-- (most of these meanings are not computable: none is compiled)", "noncomputable section"] ++
+  checks.1 ++ ["", "end"]
 
 def main (args : List String) : IO UInt32 := do
   if args == ["--bundles"] then return ← checkBundles

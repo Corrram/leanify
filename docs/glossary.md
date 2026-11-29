@@ -2061,6 +2061,113 @@ except a notion whose meanings take arguments of different types, which the type
 | interior of $a$ in $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → ℝ → Prop | the largest `τ`-open set in `U` (Mathlib `interior`) |
 | boundary of $a$ in $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → ℝ → Prop | the closure without the interior (Mathlib `frontier`) |
 
+## `types`
+
+A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the adjectives after them:
+
+| Noun of types | Meaning |
+| --- | --- |
+| set | a type (Lean `Type`) |
+| monoid | (Mathlib `Monoid`) |
+| group | (Mathlib `Group`) |
+| abelian group | (Mathlib `CommGroup`) |
+| commutative group | (Mathlib `CommGroup`) |
+| ring | with a `1` (Mathlib `Ring`) |
+| commutative ring | (Mathlib `CommRing`) |
+| field | (Mathlib `Field`) |
+| topological space | (Mathlib `TopologicalSpace`) |
+| space | a topological space, after an adjective of one: `compact Hausdorff space` |
+| metric space | (Mathlib `MetricSpace`) |
+
+| Adjective of such a noun | Meaning |
+| --- | --- |
+| nonempty | (Mathlib `Nonempty`) |
+| non-empty | (Mathlib `Nonempty`) |
+| finite | (Mathlib `Finite`) |
+| infinite | (Mathlib `Infinite`) |
+| compact | (Mathlib `CompactSpace`) |
+| hausdorff | (Mathlib `T2Space`) |
+| connected | (Mathlib `ConnectedSpace`) |
+| discrete | (Mathlib `DiscreteTopology`) |
+
+The words below are read at every such type `α` whose classes have what they need:
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| element | α | an element of a type that a sentence binds, or of a set of them: `g ∈ G` |
+| point | α | a point of a space, or of a subset of it: `x ∈ X` |
+| subset | α → Prop | a set of elements of the type |
+| open subset | α → Prop | (Mathlib `IsOpen`) |
+| closed subset | α → Prop | (Mathlib `IsClosed`) |
+| compact subset | α → Prop | (Mathlib `IsCompact`) |
+| dense subset | α → Prop | (Mathlib `Dense`) |
+| topology | TopologicalSpace α | a topology on a type that a sentence binds, as a variable: `Let $\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`) |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| open | α → Prop | in the topology that the type was bound with (Mathlib `IsOpen`) |
+| closed | α → Prop | (Mathlib `IsClosed`) |
+| compact | α → Prop | (Mathlib `IsCompact`) |
+| dense | α → Prop | (Mathlib `Dense`) |
+| $x$-open | α → Prop | open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`) |
+| $x$-closed | α → Prop | (Mathlib `IsClosed[τ]`) |
+| $x$-compact | α → Prop | (Mathlib `@IsCompact _ τ`) |
+| $x$-dense | α → Prop | (Mathlib `@Dense _ τ`) |
+| open in $x$ | α → Prop | (Mathlib `IsOpen[τ]`) |
+| closed in $x$ | α → Prop | (Mathlib `IsClosed[τ]`) |
+| compact in $x$ | α → Prop | (Mathlib `@IsCompact _ τ`) |
+| dense in $x$ | α → Prop | (Mathlib `@Dense _ τ`) |
+| finer than $x$ | TopologicalSpace α | every `σ`-open set is `τ`-open (Mathlib `τ ≤ σ`) |
+| coarser than $x$ | TopologicalSpace α | every `τ`-open set is `σ`-open (Mathlib `σ ≤ τ`) |
+| hausdorff | TopologicalSpace α | (Mathlib `@T2Space _ τ`) |
+| compact | TopologicalSpace α | (Mathlib `@CompactSpace _ τ`) |
+| connected | TopologicalSpace α | (Mathlib `@ConnectedSpace _ τ`) |
+| discrete | TopologicalSpace α | (Mathlib `@DiscreteTopology _ τ`) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| closure of $a$ | (α → Prop) → α → Prop | (Mathlib `closure`) |
+| interior of $a$ | (α → Prop) → α → Prop | (Mathlib `interior`) |
+| closure of $a$ in $b$ | (α → Prop) → TopologicalSpace α → α → Prop | in a topology that the article names (Mathlib `@closure _ τ`) |
+| interior of $a$ in $b$ | (α → Prop) → TopologicalSpace α → α → Prop | (Mathlib `@interior _ τ`) |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| $\cdot$ | α | `x y` in a type with a multiplication (Mathlib `x * y`) |
+| $x^{-1}$ | α | `x^{-1}` in a type with an inverse (Mathlib `x⁻¹`) |
+| $x^n$ | α | `x^n` for a natural number `n` in a monoid (Mathlib `x ^ n`) |
+| $+$ | α | `x + y` in a type with an addition |
+| $-$ (sign) | α | `-x` |
+| $-$ | α | `x - y` |
+| $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
+
+| Class | Lean | Gives | Numerals |
+| --- | --- | --- | --- |
+| multiplication | `Mul` |  |  |
+| one | `One` |  | `1` |
+| inverse | `Inv` |  |  |
+| monoid | `Monoid` | `Mul`, `One` |  |
+| group | `Group` | `Monoid`, `Inv` |  |
+| abelian group | `CommGroup` | `Group` |  |
+| addition | `Add` |  |  |
+| zero | `Zero` |  | `0` |
+| negation | `Neg` |  |  |
+| subtraction | `Sub` |  |  |
+| ring | `Ring` | `Monoid`, `Add`, `Zero`, `Neg`, `Sub`, `NatCast` |  |
+| commutative ring | `CommRing` | `Ring` |  |
+| field | `Field` | `CommRing`, `Inv` |  |
+| topological space | `TopologicalSpace` |  |  |
+| distance | `Dist` |  |  |
+| metric space | `MetricSpace` | `TopologicalSpace`, `Dist` |  |
+| compact | `CompactSpace` |  |  |
+| Hausdorff | `T2Space` |  |  |
+| connected | `ConnectedSpace` |  |  |
+| discrete | `DiscreteTopology` |  |  |
+| nonempty | `Nonempty` |  |  |
+| finite | `Finite` |  |  |
+| infinite | `Infinite` |  |  |
+| numerals | `NatCast` |  | `2`, `3`, … |
+
 ## `metricspaces`
 
 | Noun | Of | Meaning |

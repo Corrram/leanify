@@ -1,0 +1,538 @@
+import Leanify.Meta
+
+/-! # The translator: core terms as Lean statements
+
+A claim about a type that the article binds (`Let $G$ be a group and let $g,h\in G$. Then
+$(gh)^{-1}=h^{-1}g^{-1}$.`) is a core term with a binder of the type, the classes that its
+noun asks as hypotheses, and constants of the vocabulary at the type:
+
+    ∀ G : kind 0, inst (Group G) → ∀ g h : G, inv (mul g h) = mul (inv h) (inv g)
+
+This module writes such a term as the Lean statement that a reader of Mathlib expects,
+
+    ∀ (G : Type) [Group G] (g h : G), (g * h)⁻¹ = h⁻¹ * g⁻¹
+
+by one rule for each construction of the core language:
+
+* a binder of a type is `∀ (G : Type)`; a class asked of it is an instance binder
+  `[Group G]`, in the scope of the binder's body, where Lean finds it;
+* a variable of a class at a type (`τ : TopologicalSpace X`, a structure that the article
+  names) is an ordinary variable. It is **not** an instance: a notion that is about it takes
+  it as an argument (`IsOpen[τ] U`), and a notion without one (`IsOpen U`) is about the
+  structure bound with the type, or is refused if there is none;
+* a constant of the vocabulary is the Lean declaration that the vocabulary names, at the
+  types of the term; the classes in its signature are found by Lean's instance search among
+  the instances that the binders of the claim have bound and Mathlib's own;
+* everything else (connectives, quantifiers, equality, the arithmetic of real numbers) is
+  the Lean construction of the same name.
+
+The translator is a deterministic program. It does not choose between readings (the
+compiler has fixed the term) and it proves nothing; where Lean does not accept what it
+writes (a class that is not there), it reports that and writes no statement. The statement
+of a claim about bound types is what this program writes: unlike the statements of claims
+about the fixed types, which the kernel ties to `denote` by `rfl`, it is trusted. What
+keeps it honest is that it is small, that each rule is the obvious one, and the tests of
+`tests/Types`, which compare its statements with the ones written by hand. -/
+
+namespace Leanify.Translate
+open Lean Meta Elab Term
+
+/-- A core type in a compact form, for messages. -/
+def showTy : Ty → String
+  | .real => "ℝ" | .prop => "Prop" | .fn a b => "(" ++ showTy a ++ " → " ++ showTy b ++ ")"
+  | .base k => s!"base{k}" | .tvar n => s!"T{n}" | .kind n => s!"Type{n}" | .par j => s!"par{j}"
+  | .tcon c => s!"class{c}" | .tapp f a => showTy f ++ " " ++ showTy a
+
+/-- A core term in a compact form, for messages (`#i` is the `i`-th variable around it). -/
+partial def showTm : Tm → String
+  | .glob i => s!"def{i}" | .loc i => s!"#{i}" | .const i => s!"c{i}"
+  | .constAt i tys => s!"c{i}@{tys.map showTy}" | .prim _ => "prim" | .num n => toString n
+  | .app f x => "(" ++ showTm f ++ " " ++ showTm x ++ ")"
+  | .lam t d b => "(fun : " ++ showTy t ++ " | " ++ showTm d ++ " => " ++ showTm b ++ ")"
+  | .all t b => "(∀ : " ++ showTy t ++ ", " ++ showTm b ++ ")"
+  | .ex t b => "(∃ : " ++ showTy t ++ ", " ++ showTm b ++ ")"
+  | .the t b => "(the : " ++ showTy t ++ ", " ++ showTm b ++ ")"
+  | .eq x y => "(" ++ showTm x ++ " = " ++ showTm y ++ ")"
+  | .lt x y => "(" ++ showTm x ++ " < " ++ showTm y ++ ")"
+  | .le x y => "(" ++ showTm x ++ " ≤ " ++ showTm y ++ ")"
+  | .imp x y => "(" ++ showTm x ++ " → " ++ showTm y ++ ")"
+  | .and x y => "(" ++ showTm x ++ " ∧ " ++ showTm y ++ ")"
+  | .or x y => "(" ++ showTm x ++ " ∨ " ++ showTm y ++ ")"
+  | .iff x y => "(" ++ showTm x ++ " ↔ " ++ showTm y ++ ")"
+  | .not x => "¬" ++ showTm x
+  | .add x y => "(" ++ showTm x ++ " + " ++ showTm y ++ ")"
+  | .sub x y => "(" ++ showTm x ++ " - " ++ showTm y ++ ")"
+  | .mul x y => "(" ++ showTm x ++ " * " ++ showTm y ++ ")"
+  | .div x y => "(" ++ showTm x ++ " / " ++ showTm y ++ ")"
+  | .neg x => "-" ++ showTm x | .abs x => "|" ++ showTm x ++ "|"
+  | .powNat x n => showTm x ++ s!"^{n}"
+  | .cases c v r => "(if " ++ showTm c ++ " then " ++ showTm v ++ " else " ++ showTm r ++ ")"
+  | .undef _ => "undefined" | .tt => "True"
+  | .guard c e => "(" ++ showTm e ++ " where " ++ showTm c ++ ")"
+  | .inst c => "[" ++ showTy c ++ "]"
+  | .numAt n t => s!"({n} : {showTy t})"
+
+/-- A Lean name from its text (`Leanify.Types.mul`). -/
+def nameOf (c : Codes) : Name :=
+  ((Codes.toString c).splitOn ".").foldl (fun n s => Name.mkStr n s) Name.anonymous
+
+/-- What the translator knows while it writes a statement. -/
+structure Ctx where
+  vocab : Vocab
+  /-- The types that the article binds, with their letters and classes. -/
+  tyVars : List (Codes × List Ty) := []
+  /-- The article's definitions as Lean constants, each with the types of the article that
+  it is about (its leading arguments, in their order). -/
+  globs : Array (Expr × List Nat) := #[]
+  /-- The Lean types bound for the types of the article, by their numbers. -/
+  bound : List (Nat × Expr) := []
+
+/-- The names of bound variables, by depth. -/
+def varNames : Array String := #["x", "y", "z", "s", "t", "a", "b", "p", "q", "w", "k", "m"]
+
+def varName (depth : Nat) : Name :=
+  if h : depth < varNames.size then Name.mkSimple varNames[depth]
+  else Name.mkSimple s!"v{depth - varNames.size + 1}"
+
+/-- The name of the type `n` of the article: its letter, where that is a Lean identifier. -/
+def typeName (C : Ctx) (n : Nat) : Name :=
+  match C.tyVars[n]? with
+  | some (k, _) =>
+    let s := Codes.toString k
+    if !s.isEmpty && s.all Char.isAlpha then Name.mkSimple s else Name.mkSimple s!"T{n}"
+  | none => Name.mkSimple s!"T{n}"
+
+/-- A constant by its Lean name, at universe levels that Lean finds. -/
+def leanConst (what : String) (c : Codes) : MetaM Expr := do
+  if c.isEmpty then throwError "the vocabulary names no Lean meaning for {what}"
+  let n := nameOf c
+  unless (← getEnv).contains n do
+    throwError "the Lean meaning {n} of {what} is not there: import the module that defines it"
+  mkConstWithFreshMVarLevels n
+
+/-- `e` at the types `tys`: its leading arguments that are types take them in order, and the
+classes between them are found by Lean among the instances in scope. -/
+def atTypes (what : MessageData) (e : Expr) (tys : List Expr) : MetaM Expr := do
+  let mut e := e
+  let mut ty ← inferType e
+  let mut rest := tys
+  let mut fuel := 64
+  while fuel > 0 do
+    fuel := fuel - 1
+    let .forallE _ d b bi ← whnf ty | break
+    if bi.isInstImplicit then
+      let d ← instantiateMVars d
+      let inst ← try synthInstance d catch _ =>
+        throwError "{what} needs {d}, which the types of the claim do not have"
+      e := mkApp e inst
+      ty := b.instantiate1 inst
+    else if (← whnf d).isSort then
+      match rest with
+      | a :: more =>
+        unless ← isDefEq d (← inferType a) do
+          throwError "{what} is not stated for the type {a}"
+        e := mkApp e a
+        ty := b.instantiate1 a
+        rest := more
+      | [] => break
+    else break
+  unless rest.isEmpty do throwError "{what} takes fewer types than the claim gives it"
+  instantiateMVars e
+
+/-- The Lean type of a core type. -/
+partial def tyExpr (C : Ctx) : Ty → MetaM Expr
+  | .real => leanConst "the real numbers" (w!"Real")
+  | .prop => pure (mkSort Level.zero)
+  -- (a set of elements, where Mathlib is there: `Set X`, which is `X → Prop`)
+  | .fn a .prop => do
+    let A ← tyExpr C a
+    if (← getEnv).contains `Set then mkAppOptM `Set #[some A] else mkArrow A (mkSort Level.zero)
+  | .fn a b => do mkArrow (← tyExpr C a) (← tyExpr C b)
+  | .base k => do
+    let (t, _) := C.vocab.typeLean.getD k ([], [])
+    leanConst s!"its type {Codes.toString (C.vocab.types.getD k [])}" t
+  | .tvar n =>
+    match C.bound.lookup n with
+    | some e => pure e
+    | none => throwError "a type of the article (number {n}) is used where no binder of the claim binds it"
+  | .kind _ => pure (mkSort (Level.succ Level.zero))
+  | .par j => throwError "a type parameter (number {j}) of the vocabulary is left in a claim"
+  -- a class at types (`Group G`, `CompactSpace X`): the classes that its own signature asks
+  -- (the topology of `CompactSpace X`) are found among the instances in scope
+  | t@(.tcon _) | t@(.tapp _ _) => do
+    let some (c, args) := t.conApp | throwError "a type that is not a class of the vocabulary at types"
+    let some tc := C.vocab.tycons[c]? | throwError "the vocabulary has no class number {c}"
+    let head ← leanConst s!"the class {Codes.toString tc.name}" tc.lean
+    let as ← args.mapM (tyExpr C)
+    atTypes m!"{head}" head as
+
+/-- A meaning of the vocabulary that is an abbreviation (`Leanify.Types.mul x y` for
+`x * y`) written out, so that the statement has Mathlib's own notation. -/
+def tidy (e : Expr) : MetaM Expr := do
+  let e := e.headBeta
+  match e.getAppFn with
+  | .const n _ =>
+    if n.getRoot == `Leanify && (← isReducible n) then
+      match ← unfoldDefinition? e with
+      | some e' => pure e'.headBeta
+      | none => pure e
+    else pure e
+  | _ => pure e
+
+/-- The names of the Lean meanings of the core prelude (`Leanify.Denote`). -/
+def primName : Prim → Option Name
+  | .hasDerivWithin => some `Leanify.Prelude.hasDerivWithin
+  | .intervalIntegral => some `Leanify.Prelude.intervalIntegral
+  | .intervalIntegrable => some `Leanify.Prelude.intervalIntegrable
+  | .integralOn => some `Leanify.Prelude.integralOn
+  | .integrableOn => some `Leanify.Prelude.integrableOn
+  | .ae => some `Leanify.Prelude.ae
+  | .compact2 => some `Leanify.Prelude.compact2
+  | .convex2 => some `Leanify.Prelude.convex2
+  | .symm2 => some `Leanify.Prelude.symm2
+  | .continuousOn => some `Leanify.Prelude.continuousOn
+  | .concaveOn => some `Leanify.Prelude.concaveOn
+  | .strictMonoOn => some `Leanify.Prelude.strictMonoOn
+  | .fnProp k => some <| match k with
+    | .convex => `Leanify.Prelude.convexOn | .strictConvex => `Leanify.Prelude.strictConvexOn
+    | .strictConcave => `Leanify.Prelude.strictConcaveOn | .strictAnti => `Leanify.Prelude.strictAntiOn
+    | .monotone => `Leanify.Prelude.monotoneOn | .antitone => `Leanify.Prelude.antitoneOn
+    | .bounded => `Leanify.Prelude.boundedOn | .nonneg => `Leanify.Prelude.nonnegOn
+    | .pos => `Leanify.Prelude.posOn | .differentiable => `Leanify.Prelude.differentiableOn
+    | .contDiff => `Leanify.Prelude.contDiffOn | .injective => `Leanify.Prelude.injOn
+    | .lowerSemicont => `Leanify.Prelude.lowerSemicontinuousOn
+    | .upperSemicont => `Leanify.Prelude.upperSemicontinuousOn | .lipschitz => `Leanify.Prelude.lipschitzOn
+  | .setProp k => some <| match k with
+    | .closed => `Leanify.Prelude.closed2 | .isOpen => `Leanify.Prelude.open2
+    | .bounded => `Leanify.Prelude.bounded2 | .connected => `Leanify.Prelude.connected2
+  | .realFn k => some <| match k with
+    | .exp => `Real.exp | .log => `Real.log | .sin => `Real.sin | .cos => `Real.cos | .tan => `Real.tan
+  | .pi => some `Real.pi
+  | .isInt => some `Leanify.Prelude.isInt
+  | .isNat => some `Leanify.Prelude.isNat
+  | .floor => some `Leanify.Prelude.floor
+  | .ceil => some `Leanify.Prelude.ceil
+  | .finSum => some `Leanify.Prelude.finSum
+  | .finProd => some `Leanify.Prelude.finProd
+  | .sumOn => some `Leanify.Prelude.sumOn
+  | .prodOn => some `Leanify.Prelude.prodOn
+  | .series => some `Leanify.Prelude.series
+  | .seriesConv => some `Leanify.Prelude.seriesConv
+  | .limAt => some `Leanify.Prelude.limAt
+  | .limAtConv => some `Leanify.Prelude.limAtConv
+  | .limTop => some `Leanify.Prelude.limTop
+  | .limTopConv => some `Leanify.Prelude.limTopConv
+  | .factorial => some `Leanify.Prelude.factorial
+  | .binom => some `Leanify.Prelude.binom
+  | .zpow => some `Leanify.Prelude.zpow
+  | .cardIs => some `Leanify.Prelude.cardIs
+  | _ => none
+
+/-- The hypotheses of an implication or the parts of a conjunction, one by one, with what
+a noun asks of a type said of the type (`(fun G => inst (Group G)) G` is `inst (Group G)`). -/
+partial def parts : Tm → List Tm
+  | .and p q => parts p ++ parts q
+  | .app (.lam (.kind _) .tt b) x => parts (Tm.subst x 0 b)
+  | .tt => []
+  | p => [p]
+
+/-- A core term with its functions applied (`(fun x => φ x) a` is `φ a`) and without the
+marks of where it is defined (`Tm.guard`: definedness is stated apart, as `meaningfulK`).
+Both leave the statement what it is: Lean's own terms are the same up to `β`. -/
+partial def betaNorm : Tm → Tm
+  | .app f x =>
+    match betaNorm f with
+    | .lam _ _ b => betaNorm (Tm.subst (betaNorm x) 0 b)
+    | f' => .app f' (betaNorm x)
+  | .guard _ e => betaNorm e
+  | .lam t d b => .lam t d (betaNorm b)
+  | .add x y => .add (betaNorm x) (betaNorm y)
+  | .sub x y => .sub (betaNorm x) (betaNorm y)
+  | .mul x y => .mul (betaNorm x) (betaNorm y)
+  | .div x y => .div (betaNorm x) (betaNorm y)
+  | .neg x => .neg (betaNorm x)
+  | .abs x => .abs (betaNorm x)
+  | .powNat x n => .powNat (betaNorm x) n
+  | .cases c v r => .cases (betaNorm c) (betaNorm v) (betaNorm r)
+  | .eq x y => .eq (betaNorm x) (betaNorm y)
+  | .lt x y => .lt (betaNorm x) (betaNorm y)
+  | .le x y => .le (betaNorm x) (betaNorm y)
+  | .not p => .not (betaNorm p)
+  | .and p q => .and (betaNorm p) (betaNorm q)
+  | .or p q => .or (betaNorm p) (betaNorm q)
+  | .imp p q => .imp (betaNorm p) (betaNorm q)
+  | .iff p q => .iff (betaNorm p) (betaNorm q)
+  | .all t b => .all t (betaNorm b)
+  | .ex t b => .ex t (betaNorm b)
+  | .the t b => .the t (betaNorm b)
+  | t => t
+
+/-- A variable of the type `T` in the body `k`. A variable whose type is a class (a
+structure that the article names) is not an instance: Lean does not find it by itself. -/
+def withVar {α : Type} (n : Name) (T : Expr) (k : Expr → TermElabM α) : TermElabM α :=
+  withLocalDeclD n T fun v =>
+    withTheReader Meta.Context
+      (fun c => { c with localInstances := c.localInstances.filter (·.fvar != v) }) (k v)
+
+/-- The Lean expression of a core term; `ls` are the variables bound around it, the nearest
+first. -/
+partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
+  | .glob i => do
+    let some (g, ns) := C.globs[i]? | throwError "the article has no definition number {i}"
+    let tys ← ns.mapM fun n => tyExpr C (.tvar n)
+    atTypes m!"the definition {g}" g tys
+  | .loc i =>
+    match ls[i]? with
+    | some v => pure v
+    | none => throwError "a variable (number {i}) is used where nothing binds it"
+  | .const i => do
+    leanConst s!"its constant {i} ({Codes.toString (C.vocab.constNames.getD i [])})" (C.vocab.constLean.getD i [])
+  | .constAt i tys => do
+    let c ← leanConst s!"its constant {i} ({Codes.toString (C.vocab.constNames.getD i [])})" (C.vocab.constLean.getD i [])
+    let ts ← tys.mapM fun t => tyExpr C t
+    atTypes m!"{c}" c ts
+  | .prim p =>
+    match primName p with
+    | some n => do
+      unless (← getEnv).contains n do throwError "the meaning {n} of the core is not there: import Leanify.Denote"
+      mkConstWithFreshMVarLevels n
+    | none => throwError "a notion of the core for functions of several variables is not translated"
+  | .app (.app (.prim .rpow) x) y => do mkAppM ``HPow.hPow #[← term C ls x, ← term C ls y]
+  | .app (.app (.prim .min) x) y => do mkAppM ``Min.min #[← term C ls x, ← term C ls y]
+  | .app (.app (.prim .max) x) y => do mkAppM ``Max.max #[← term C ls x, ← term C ls y]
+  -- (what a noun asks of a type, said of the type)
+  | .app (.lam (.kind _) .tt b) x => term C ls (Tm.subst x 0 b)
+  | .app f x => do
+    let f' ← term C ls f
+    let x' ← term C ls x
+    -- (an element of a set that is a variable: `x ∈ U`)
+    if f'.isFVar && (← whnfR (← inferType f')).isAppOfArity `Set 1 then
+      mkAppM ``Membership.mem #[f', x']
+    else tidy (mkApp f' x')
+  | .lam (.kind n) _ b => do
+    withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
+      mkLambdaFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
+  | .lam ty d b => do
+    let f ← withVar (varName ls.length) (← tyExpr C ty) fun v => do
+      let body ← term C (v :: ls) b
+      let f ← mkLambdaFVars #[v] body
+      -- (a set given by a condition: `{x | …}`)
+      if (← getEnv).contains `setOf && (← isProp body) then mkAppM `setOf #[f] else pure f
+    -- a set built from sets, in Mathlib's notation (`U ∩ V`, `Uᶜ`, `Set.univ`) where that is
+    -- the same set by definition; else as the condition says it
+    if !(← getEnv).contains `Set.univ || d != .tt then return f
+    let free (u : Tm) : Option Tm := if Tm.shift 1 0 (Tm.subst (.num 0) 0 u) == u then some (Tm.subst (.num 0) 0 u) else none
+    let mem (p : Tm) : Option Tm := match p with
+      | .app u (.loc 0) => free u
+      | _ => none
+    let nice : Option (TermElabM Expr) := match b with
+      | .tt => some do mkAppOptM `Set.univ #[some (← tyExpr C ty)]
+      | .not .tt => some do mkAppOptM ``EmptyCollection.emptyCollection #[some (← tyExpr C (.fn ty .prop)), none]
+      | .and p (.not q) => match mem p, mem q with
+        | some u, some w => some do mkAppM ``SDiff.sdiff #[← term C ls u, ← term C ls w]
+        | _, _ => none
+      | .and p q => match mem p, mem q with
+        | some u, some w => some do mkAppM ``Inter.inter #[← term C ls u, ← term C ls w]
+        | _, _ => none
+      | .or p q => match mem p, mem q with
+        | some u, some w => some do mkAppM ``Union.union #[← term C ls u, ← term C ls w]
+        | _, _ => none
+      | .not p => match mem p with
+        | some u => some do mkAppM (if (← getEnv).contains `Compl.compl then `Compl.compl else `HasCompl.compl) #[← term C ls u]
+        | none => none
+      | _ => none
+    match nice with
+    | some k =>
+      let g? ← try some <$> k catch _ => pure none
+      match g? with
+      | some g => if ← isDefEq f g then pure g else pure f
+      | none => pure f
+    | none => pure f
+  | .num n => do mkNumeral (← tyExpr C .real) n
+  | .add x y => do mkAppM ``HAdd.hAdd #[← term C ls x, ← term C ls y]
+  | .sub x y => do mkAppM ``HSub.hSub #[← term C ls x, ← term C ls y]
+  | .mul x y => do mkAppM ``HMul.hMul #[← term C ls x, ← term C ls y]
+  | .div x y => do mkAppM ``HDiv.hDiv #[← term C ls x, ← term C ls y]
+  | .neg x => do mkAppM ``Neg.neg #[← term C ls x]
+  | .abs x => do mkAppM `abs #[← term C ls x]
+  | .powNat x n => do mkAppM ``HPow.hPow #[← term C ls x, mkNatLit n]
+  | .cases c v r => do
+    let c' ← term C ls c
+    let v' ← term C ls v
+    let r' ← term C ls r
+    let ty ← inferType v'
+    let u ← getLevel ty
+    pure (mkApp5 (Lean.mkConst ``ite [u]) ty c' (mkApp (Lean.mkConst ``Classical.propDecidable) c') v' r')
+  | .undef .real => do mkNumeral (← tyExpr C .real) 0
+  | .undef .prop => pure (Lean.mkConst ``False)
+  | .undef _ => throwError "a value that is not defined, of a type other than the real numbers, is not translated"
+  | .eq x y => do mkEq (← term C ls x) (← term C ls y)
+  | .lt x y => do mkAppM ``LT.lt #[← term C ls x, ← term C ls y]
+  | .le x y => do mkAppM ``LE.le #[← term C ls x, ← term C ls y]
+  | .tt => pure (Lean.mkConst ``True)
+  | .not p => do pure (mkNot (← term C ls p))
+  | .or p q => do pure (mkOr (← term C ls p) (← term C ls q))
+  | .iff p q => do pure (mkIff (← term C ls p) (← term C ls q))
+  -- a conjunction: a class that is among its parts is a structure that there is, and the
+  -- parts after it are about that structure
+  | t@(.and p q) => do
+    if (parts t).any (fun x => match x with | .inst _ => true | _ => false) then conj C ls (parts t)
+    else pure (mkAnd (← term C ls p) (← term C ls q))
+  -- an implication: a class among its hypotheses is every structure of the class, bound as
+  -- an instance for the hypotheses after it and the conclusion
+  | .imp p q => do
+    if (parts p).any (fun x => match x with | .inst _ => true | _ => false) then hyps C ls (parts p) q
+    else mkArrow (← term C ls p) (← term C ls q)
+  | .all (.kind n) b => do
+    withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
+      mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
+  | .all ty b => do
+    withVar (varName ls.length) (← tyExpr C ty) fun v => do
+      mkForallFVars #[v] (← term C (v :: ls) b)
+  | .ex (.kind n) b => do
+    withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
+      let body ← mkLambdaFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
+      mkAppM ``Exists #[body]
+  | .ex ty b => do
+    withVar (varName ls.length) (← tyExpr C ty) fun v => do
+      let body ← mkLambdaFVars #[v] (← term C (v :: ls) b)
+      mkAppM ``Exists #[body]
+  | .guard _ e => term C ls e
+  | .the ty b => do
+    let T ← tyExpr C ty
+    let u ← getLevel T
+    let ne ← try synthInstance (mkApp (Lean.mkConst ``Nonempty [u]) T) catch _ =>
+      throwError "a description (`the …`) of an element of {T}, which may be empty"
+    withVar (varName ls.length) T fun v => do
+      let p ← mkLambdaFVars #[v] (← term C (v :: ls) b)
+      pure (mkApp3 (Lean.mkConst ``Classical.epsilon [u]) T ne p)
+  | .numAt n ty => do
+    let T ← tyExpr C ty
+    try mkNumeral T n catch _ => throwError "the numeral {n} is not an element of {T}"
+  -- a class by itself: there is a structure of it (a property is the property)
+  | .inst c => do
+    let T ← tyExpr C c
+    if ← isProp T then pure T else mkAppM ``Nonempty #[T]
+where
+  /-- `p₁ → … → q`, a class among the `pᵢ` as an instance binder. -/
+  hyps (C : Ctx) (ls : List Expr) : List Tm → Tm → TermElabM Expr
+    | [], q => term C ls q
+    | .inst c :: ps, q => do
+      let T ← tyExpr C c
+      withLocalDecl (← mkFreshUserName `inst) .instImplicit T fun i => do
+        mkForallFVars #[i] (← hyps C ls ps q)
+    | p :: ps, q => do mkArrow (← term C ls p) (← hyps C ls ps q)
+  /-- `p₁ ∧ … ∧ pₙ`, a class among the `pᵢ` as `∃` a structure. -/
+  conj (C : Ctx) (ls : List Expr) : List Tm → TermElabM Expr
+    | [] => pure (Lean.mkConst ``True)
+    | [.inst c] => term C ls (.inst c)
+    | [p] => term C ls p
+    | .inst c :: ps => do
+      let T ← tyExpr C c
+      withLocalDecl (← mkFreshUserName `inst) .instImplicit T fun i => do
+        let body ← mkLambdaFVars #[i] (← conj C ls ps)
+        mkAppM ``Exists #[body]
+    | p :: ps => do pure (mkAnd (← term C ls p) (← conj C ls ps))
+
+/-- The Lean statement of a closed core proposition: what `term` writes, checked by Lean
+to be a well-typed proposition. -/
+def statement (C : Ctx) (t : Tm) : TermElabM Expr := do
+  let e ← term C [] (betaNorm t)
+  let e ← instantiateMVars e
+  if e.hasMVar then throwError "the statement has a part that Lean could not fill in: {e}"
+  Meta.check e
+  unless ← isProp e do throwError "the statement is not a proposition: {e}"
+  pure e
+
+/-- The classes that a definition about types of the article is stated with: those the
+types were first bound with. -/
+def registered (C : Ctx) (n : Nat) : List Ty := ((C.tyVars[n]?).map (·.2)).getD []
+
+/-- The Lean value and type of an article's definition. A definition about types of the
+article takes them, and the classes they were bound with, as its first arguments:
+`fun {G : Type} [Group G] (g : G) => ∀ h, g * h = h * g`. -/
+partial def definition (C : Ctx) (v : Tm) : TermElabM (Expr × Expr × List Nat) := do
+  let ns := v.freeTvarsVia (C.globs.toList.map (·.2))
+  let e ← types C ns
+  if e.hasMVar then throwError "the definition has a part that Lean could not fill in: {e}"
+  Meta.check e
+  pure (e, ← instantiateMVars (← inferType e), ns)
+where
+  types (C : Ctx) : List Nat → TermElabM Expr
+    | [] => do instantiateMVars (← fn C [] (betaNorm v))
+    | n :: more =>
+      withLocalDecl (typeName C n) .implicit (mkSort (Level.succ Level.zero)) fun α => do
+        let C := { C with bound := (n, α) :: C.bound }
+        mkLambdaFVars #[α] (← classes C more (registered C n))
+  /-- The value as a function of its arguments (a notion is a predicate `G → Prop`, not the
+  set of its objects). -/
+  fn (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
+    | .lam ty _ b => do
+      match ty with
+      | .kind _ => term C ls (.lam ty .tt b)
+      | _ =>
+        withVar (varName ls.length) (← tyExpr C ty) fun x => do
+          mkLambdaFVars #[x] (← fn C (x :: ls) b)
+    | t => term C ls t
+  classes (C : Ctx) (more : List Nat) : List Ty → TermElabM Expr
+    | [] => types C more
+    | c :: cs => do
+      withLocalDecl (← mkFreshUserName `inst) .instImplicit (← tyExpr C c) fun i => do
+        mkLambdaFVars #[i] (← classes C more cs)
+
+/-- A core proposition about types of the article that it does not bind (the condition
+under which a definition is well defined): said of every such type with the classes it
+was bound with. -/
+def closed (C : Ctx) (t : Tm) : Tm :=
+  (t.freeTvarsVia (C.globs.toList.map (·.2))).foldr (fun n acc =>
+    Tm.all (.kind n) (Tm.mkImp ((registered C n).foldr (fun c a => Tm.mkAnd (.inst c) a) .tt) (Tm.shift 1 0 acc))) t
+
+/-- The article compiled again here (the literal `Foo.doc` is certified by `Foo.compiled`). -/
+def articleDoc (ns : Name) (rel : String) : Command.CommandElabM (Vocab × Doc) := do
+  let path ← Command.liftCoreM (resolvePath rel)
+  let lines ← readLines path
+  let V ← Command.liftCoreM <| articleVocab ns
+  match compileArticle V lines with
+  | some d => pure (V, d)
+  | none => throwError "the article could not be compiled"
+
+/-- The definitions and claims of an article as the translator states them:
+`Foo.Stated.NAME` for every definition, `Foo.Stated.claimK` and `Foo.Stated.meaningfulK` for
+every claim, and `Foo.Stated.wellDefinedI` for every definition. With `only typed`, the
+claims about types that the article binds alone (the others are stated by
+`#leanify_semantics`, with their kernel-checked tie). Each statement is shown. -/
+syntax (name := leanifyStatements) "#leanify_statements " ident str : command
+
+open Command in
+@[command_elab leanifyStatements] def elabLeanifyStatements : CommandElab := fun stx => do
+  let ns := stx[1].getId
+  let some rel := stx[2].isStrLit? | throwUnsupportedSyntax
+  let (V, d) ← articleDoc ns rel
+  let st := ns ++ `Stated
+  let mut C : Ctx := { vocab := V, tyVars := d.tyVars }
+  let add (name : Name) (type value : Expr) : CommandElabM Unit :=
+    liftCoreM <| addDecl <| Declaration.defnDecl
+      { name, levelParams := [], type, value,
+        hints := ReducibilityHints.regular 0, safety := DefinitionSafety.safe }
+  let prop := mkSort Level.zero
+  for i in [0:d.values.length] do
+    let v := d.values[i]!
+    let name := st ++ Name.mkSimple (defName d i)
+    let (val, ty, tvs) ← try liftTermElabM <| definition C v catch e =>
+      throwError "the definition {defName d i} is not stated: {e.toMessageData}\nits term: {showTm v}"
+    add name ty val
+    C := { C with globs := C.globs.push (Lean.mkConst name, tvs) }
+    let wd ← try liftTermElabM <| statement C (closed C v.defined) catch e =>
+      throwError "the condition under which {defName d i} is well defined is not stated: {e.toMessageData}"
+    add (st ++ Name.mkSimple s!"wellDefined{i}") prop wd
+    logInfo m!"{defName d i} : {ty} :=\n  {val}"
+  for k in [0:d.claims.length] do
+    let c := d.claims[k]!
+    let (pd, pc) ← try liftTermElabM do
+        pure (← statement C (closed C c.body.defined), ← statement C (closed C c.body))
+      catch e => throwError "claim {k} is not stated: {e.toMessageData}\nits term: {showTm c.body}"
+    add (st ++ Name.mkSimple s!"meaningful{k}") prop pd
+    add (st ++ Name.mkSimple s!"claim{k}") prop pc
+    logInfo m!"claim {k}: {pc}"
+
+end Leanify.Translate

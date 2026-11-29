@@ -375,6 +375,12 @@ adjective of maps that is meant on a domain (`homomorphism`, `injective`) is abo
   the distribution function of the first, and whether the first is integrable and its
   distribution function continuous. Its joint law is the variable `\\mathbb{P}` of the result. -/
   randomPair : Option (Nat × Codes × Option Codes × Option Codes × Bool × Bool) := none
+  /-- The types that the article binds (`Let $G$ be a group.`): the letter and the classes
+  of each, in the order in which they were first bound; `Ty.tvar n` is the `n`-th. A letter
+  that is bound again with the same classes is the same type (every result may begin with
+  `Let $G$ be a group`). The entries of the vocabulary written for every type are read at
+  each of them (`Vocab.instancesAt`). -/
+  tyVars : List (Codes × List Ty) := []
   deriving Inhabited, Lean.ToExpr
 
 abbrev M := ExceptT Err (StateM St)
@@ -526,11 +532,30 @@ def addGlob (g : Glob) (v : Tm) : M Nat := do
       pure st.globs.length
     | _, _, _, _, _, _ => fail E.redefined g.key
   | none =>
+    -- (a definition about a type that the article binds: without what the whole type makes
+    -- trivial, as a claim about one, `Tm.dropUniv`)
+    let v := if v.typed then v.dropUniv 4096 else v
     set { st with globs := st.globs ++ [g], values := st.values ++ [v] }
     pure st.globs.length
 
 def addClaim (c : Claim) : M Nat := do
   let st ← get
+  -- (a claim about a type that the article binds: said of every such type, also where no
+  -- formula of the sentence names the type (`Then $gh=hg$.` after `Let $G$ be an abelian
+  -- group and $g,h\in G$`), with the classes of the binder in force or else those the
+  -- type was first bound with; and without the conditions that the whole type makes
+  -- trivial, `Tm.dropUniv`)
+  -- (the types of the claim: those it names, and those of the definitions it uses)
+  let tvs := Tm.defTvars st.values
+  let closeTypes (body : Tm) : Tm :=
+    (body.freeTvarsVia tvs).foldr (fun n acc =>
+      let binder := (st.envBinders ++ st.fixed.map (·.2)).find? fun b => b.ty == .kind n
+      let asked : Tm := match binder with
+        | some b => (b.pred.map fun p => Tm.app p (.loc 0)).getD .tt
+        | none => (((st.tyVars[n]?).map (·.2)).getD []).foldr (fun c a => Tm.mkAnd (.inst c) a) .tt
+      Tm.all (.kind n) (Tm.mkImp asked (Tm.shift 1 0 acc))) body
+  let typed := c.body.typedVia (Tm.defTyped st.values)
+  let c := if typed then { c with body := (closeTypes c.body).dropUniv 4096 } else c
   set { st with claims := st.claims ++ [c] }
   pure st.claims.length
 
@@ -611,10 +636,30 @@ As in Python, where `+` calls the `__add__` of its operands' class, notation mea
 what the type of its operands says: real numbers are the core's, and a vocabulary
 gives notation a meaning on its own types by `methods` (`Vocab.lean`). -/
 
-/-- Whether a type is one of the vocabulary's own. -/
+/-- Whether a type is one of the vocabulary's own, or one that the article binds. -/
 def isBase : Ty → Bool
-  | .base _ => true
+  | .base _ | .tvar _ => true
   | _ => false
+
+/-- The type that the article binds as the letter `name` with the classes `cls`: the one
+bound so before, or a new one, at which the entries of the vocabulary written for every
+type are read from here on. -/
+def bindType (name : Codes) (cls : List Ty) : M Nat := do
+  -- (`cls` are the classes that carry the notation of the type; its properties, `finite`,
+  -- `compact`, are hypotheses of the binder and do not make another type)
+  let st ← get
+  -- (the classes of a new type are stated with its number: `par 0` is the type)
+  let at_ (n : Nat) : List Ty := cls.map (Ty.instPars [.tvar n])
+  match (st.tyVars.zipIdx.find? fun ((k, cs), n) => k == name && cs == at_ n) with
+  | some (_, n) => pure n
+  | none =>
+    let n := st.tyVars.length
+    set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := st.vocab.instancesAt (.tvar n) (at_ n) }
+    pure n
+
+/-- The classes of a type that the article binds. -/
+def classesOf (n : Nat) : M (List Ty) := do
+  pure ((((← get).tyVars[n]?).map (·.2)).getD [])
 
 /-- The interval type of the vocabulary that `t` is, if it is one (`[0,1]` of the field
 `unitsquare`): its elements are numbers. -/
@@ -646,12 +691,16 @@ def resultTy : Nat → Ty → Ty
 def method (t : Ty) (op : OpKey) : M (Option (Tm × Ty)) := do
   let V := (← get).vocab
   pure ((V.methods.find? fun m => m.ty == t && m.op == op).map fun m =>
-    (Tm.const m.const, V.consts.getD m.const .prop))
+    -- (a constant written for every type, at the types of the method)
+    match V.methodTys.find? fun e => e.1 == t && e.2.1 == op with
+    | some (_, _, tys) => (Tm.constAt m.const tys, (V.consts.getD m.const .prop).instPars tys)
+    | none => (Tm.const m.const, V.consts.getD m.const .prop))
 
 /-- The name of a type of the vocabulary, for findings. -/
 def tyName (t : Ty) : M Codes := do
   match t with
   | .base k => pure ((((← get).vocab.types[k]?).map (w!"$" ++ · ++ w!"$")).getD w!"this type")
+  | .tvar n => pure ((((← get).tyVars[n]?).map (w!"$" ++ ·.1 ++ w!"$")).getD w!"this type")
   | _ => pure w!"this type"
 
 /-- What kind of object a type is, for findings (`a set of numbers`, `a number`). -/
@@ -665,6 +714,10 @@ def kindName (t : Ty) : M Codes := do
   | .fn _ (.fn _ .prop) => pure w!"a set of pairs"
   | .fn .real .real => pure w!"a real function"
   | .fn _ _ => pure w!"a function"
+  | .tvar n => pure ((((← get).tyVars[n]?).map (w!"an element of $" ++ ·.1 ++ w!"$")).getD w!"an element of a type of the article")
+  | .kind _ => pure w!"a type of the article"
+  | .par _ => pure w!"an object of any type"
+  | .tcon _ | .tapp _ _ => pure w!"a structure"
 
 /-- The finding for an object of the kind `src` where one of the kind `dst` is expected. -/
 def kindMismatch {α : Type} (src dst : Ty) : M α := do
@@ -690,8 +743,25 @@ def callMethod (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
   | some d => pure (.guard (args.foldl .app d) (args.foldl .app c), resultTy args.length cty)
   | none => pure (args.foldl .app c, resultTy args.length cty)
 
+/-- `z^n` for a numeral `n`, of an element of a type with powers: of a type that the article
+binds, Lean's power with that natural number (`g ^ 2`); else the method of the type. -/
+def powLit (t : Ty) (z : Tm) (n : Nat) : M (Tm × Ty) := do
+  match t with
+  | .tvar _ => if (← method t .pow).isSome then pure (.powNat z n, t) else callMethod t .pow [z, .num n]
+  | _ => callMethod t .pow [z, .num n]
+
 def coerce (t : Tm) (src dst : Ty) : M Tm := do
   if src == dst then return t
+  -- a numeral as an element of a type that the article binds: Lean's numeral of the type,
+  -- where a class of the type has it (`1` in a group; `0`, `1`, `2`, … in a ring)
+  if let (.real, .tvar k) := (src, dst) then
+    let V := (← get).vocab
+    let have_ ← classesOf k
+    if let .num n := t then
+      let lit := if n ≥ 2 then 2 else n
+      let ok := V.tycons.zipIdx.any fun (c, i) => c.numerals.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
+      if ok then return .numAt n dst
+    fail E.finding (w!"this number is not an element of " ++ (← tyName dst) ++ w!": a numeral is an element of a type whose class has it ($1$ in a group; $0$, $1$, $2$, … in a ring)")
   -- the empty set as a set of other objects (`A\cap B\neq\emptyset` of subsets of a space)
   if let (.lam .real .tt (.not .tt), .fn .real .prop, .fn d .prop) := (t, src, dst) then
     return .lam d .tt (.not .tt)
@@ -2183,6 +2253,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       | some (i, t) =>
         match pf, t with
         | some (s, sty), .fn a b => if a == sty then pure (.app (.loc i) s, b) else pure (.loc i, t)
+        -- (a type that the article binds, where a set is meant: all its elements)
+        | _, .kind k => pure (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
         | _, _ => pure (.loc i, t)
       | none =>
         match ← lookupGlob n with
@@ -3539,7 +3611,7 @@ where
           -- the inverse, `g^{-n}` the inverse of `g^n`)
           if (← method t .inv).isSome then
             if let .neg (.num n) := e then
-              let base ← if n == 1 then pure z else do pure (← callMethod t .pow [z, .num n]).1
+              let base ← if n == 1 then pure z else do pure (← powLit t z n).1
               return (← callMethod t .inv [base])
           -- `A^{1/2}`, `A^{-1/2}`: the square root that the type has as a notion (a name that
           -- ends with `square root of $v$`: `matrix square root of $v$`), and its inverse
@@ -3560,8 +3632,8 @@ where
               if (← method t .inv).isSome then return (← callMethod t .inv [r])
               return (← arith .div (.num 1, .real) (r, t))
           match e with
-          | .num n => return (← callMethod t .pow [z, .num n])
-          | .neg (.num n) => return (← arith .div (.num 1, .real) (← callMethod t .pow [z, .num n]))
+          | .num n => return (← powLit t z n)
+          | .neg (.num n) => return (← arith .div (.num 1, .real) (← powLit t z n))
           | _ => do
             let p ← asReal (← term f sc pf e)
             let (r, rty) ← callMethod t .pow [z, p]

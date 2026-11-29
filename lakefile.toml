@@ -345,6 +345,14 @@ srcDir = "tests"
 globs = ["Topologies.+"]
 
 [[lean_lib]]
+# The field types: types with structure that a sentence binds (`Let $G$ be a group`), structures
+# that the article names (`topologies $\tau_1$ and $\tau_2$ on $X$`), and their Lean statements
+# as the translator writes them, compared with Mathlib's.
+name = "Types"
+srcDir = "tests"
+globs = ["Types.+"]
+
+[[lean_lib]]
 # The field metricspaces: metrics on R, induced topologies, Cauchy sequences, contractions.
 name = "MetricSpaces"
 srcDir = "tests"

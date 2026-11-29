@@ -240,7 +240,20 @@ structure Model where
   base : Nat → Type                -- the base types
   default : (k : Nat) → base k     -- an element of each (for totalized terms)
   consts : List (Val base)         -- each constant: its type and its value
+  typedClaims : Nat → Prop         -- the statements of the claims about bound types
+  typedDefs : Nat → Prop           -- and of the definitions about them
 ```
+
+The last two are empty for a vocabulary. `#leanify_semantics` fills them, for an article
+that binds types (`Let $G$ be a group`, the field `types`), with the statements that the
+translator writes ([Types with structure in the core](structures-design.md)).
+
+A field may also have entries written for every type that an article binds
+(`Vocab.generic`, with the classes in `Vocab.tycons`): `Leanify/Library/Types.lean` is
+the example. Its constants name Lean declarations with the type as an argument and the
+classes they need as instance arguments (`Leanify.Types.mul : {α : Type} → [Mul α] → α → α
+→ α`, or Mathlib's own `IsOpen`); `tests/ModelsCheck` checks each at that type, and each
+line of the table of classes (`example {α : Type} [Group α] : Monoid α := inferInstance`).
 
 The article's Lean file imports the modules the vocabulary names (`leanify init`
 writes the imports), and the kernel checks that every named declaration has the
