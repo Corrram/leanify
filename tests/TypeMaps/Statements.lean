@@ -115,6 +115,14 @@ example : claim41 = (∀ (P : Type) [Preorder P] (Q : Type) [Preorder Q] (R : Ty
     Monotone f → ∀ g : Q → R, Monotone g → Monotone (g ∘ f)) := rfl
 example : claim42 = (∀ (X : Type) [MetricSpace X] [CompleteSpace X] (x y : X), 0 ≤ dist x y) := rfl
 
+/-! ## Notions of two objects that the article defines: a noun with a complement and a
+phrase after its noun, each a definition of two elements of the type -/
+
+example : @root = fun (G : Type) [Group G] (g h : G) => g ^ 2 = h := rfl
+example : claim43 = (∀ (G : Type) [Group G] (h g : G), root g h → g ^ 2 = h) := rfl
+example : @conjugate = fun (G : Type) [Group G] (g h : G) => ∃ x : G, x * g * x⁻¹ = h := rfl
+example : claim44 = (∀ (G : Type) [Group G] (g : G), conjugate g g) := rfl
+
 /-! ## And they are the statements that Mathlib proves -/
 
 example : claim0 := fun _ _ _ _ hf _ hg => hg.comp hf

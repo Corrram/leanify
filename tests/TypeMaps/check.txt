@@ -44,6 +44,10 @@ tests/TypeMaps/article.tex:147:91: info: claim 39: \forall X\in \mathrm{Type},\ 
 tests/TypeMaps/article.tex:147:91: info: claim 40: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \forall z\in X,\ \operatorname{Greatest}(y)(z)\Rightarrow \operatorname{BddAbove}(y))
 tests/TypeMaps/article.tex:151:106: info: claim 41: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Preorder}(Y)\Rightarrow (\forall Z\in \mathrm{Type},\ \operatorname{Preorder}(Z)\Rightarrow (\forall s\in X\to Y,\ \operatorname{Monotone}(s)\Rightarrow (\forall t\in Y\to Z,\ \operatorname{Monotone}(t)\Rightarrow \operatorname{Monotone}((a\in X\mapsto t(s(a))))))))
 tests/TypeMaps/article.tex:155:56: info: claim 42: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\land \operatorname{CompleteSpace}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ 0\le d(y,z))
-tests/TypeMaps/article.tex: 2 definitions, 43 claims
-  results: 75 compiled, 0 failed, 0 prose (of 75)
-  all: 75 compiled, 0 failed, 0 prose (of 75)
+tests/TypeMaps/article.tex:161:21: info: defines \operatorname{root} (root)
+tests/TypeMaps/article.tex:165:64: info: claim 43: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{root}(z,y)\Rightarrow {z}^{2}=y)
+tests/TypeMaps/article.tex:169:21: info: defines \operatorname{conjugate} (conjugate)
+tests/TypeMaps/article.tex:173:38: info: claim 44: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{conjugate}(y,y))
+tests/TypeMaps/article.tex: 4 definitions, 45 claims
+  results: 83 compiled, 0 failed, 0 prose (of 83)
+  all: 83 compiled, 0 failed, 0 prose (of 83)

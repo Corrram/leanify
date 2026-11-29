@@ -262,6 +262,13 @@ srcDir = "tests"
 globs = ["Arguments.+"]
 
 [[lean_lib]]
+# Notions of two objects that an article defines (`a strict divisor of $n$`, `close to $y$`),
+# with the core alone (no proofs: the statements are compiled and stated).
+name = "Relations"
+srcDir = "tests"
+globs = ["Relations.+"]
+
+[[lean_lib]]
 # Notions of the running text and the adjectives of the unit-square field, with the
 # model that the vocabulary names (no proofs: the statements are compiled and stated).
 name = "Notions"

@@ -95,4 +95,11 @@ theorem proof40 : obligation40 := ⟨trivial, fun _ _ _ x h => ⟨x, h.2⟩⟩
 theorem proof41 : obligation41 := ⟨trivial, fun _ _ _ _ _ _ _ hf _ hg => hg.comp hf⟩
 theorem proof42 : obligation42 := ⟨trivial, fun _ _ _ _ _ => dist_nonneg⟩
 
+/-! ## Notions of two objects -/
+
+theorem defined2 : wellDefined2 := trivial
+theorem defined3 : wellDefined3 := trivial
+theorem proof43 : obligation43 := ⟨trivial, fun _ _ _ _ h => h⟩
+theorem proof44 : obligation44 := ⟨trivial, fun _ _ _ => ⟨1, by simp⟩⟩
+
 end TypeMaps.Proofs

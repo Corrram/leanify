@@ -4807,6 +4807,11 @@ inductive Sent where
   if COND.`, `$x$ is NAME (ABBR) if COND.`: a notion of the article. `subj` is the noun
   phrase with its variable, or the variable alone (the subject of the previous notion). -/
   | defNotion (subj : List Chunk) (name : List Codes) (abbr : List Codes) (cond : NotionCond) (noun : Bool)
+  /-- `A NP $x$ is called [a] NAME of [a NP] $y$ if COND.`: a notion of two objects, the
+  subject and the object after the preposition (`a strict divisor of $n$`, `adjacent to
+  $v$`); a noun after `a`/`an`. -/
+  | defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : List Chunk) (cond : NotionCond)
+      (noun : Bool)
   /-- A notion whose condition the grammar does not read (`We call a copula $C$
   \emph{SI} if its Markov kernel can be chosen such that …`): prose, but its noun
   phrase is the subject of the notions that follow (`$C$ is \emph{LTD} if …`). -/
@@ -5088,6 +5093,20 @@ def notionDefWith (notionCond : List Chunk → Option NotionCond) (cs : List Chu
     let (noun, r2) := match kw [w!"a"] r2 <|> kw [w!"an"] r2 with
       | some r => (true, r)
       | none => (false, r2)
+    -- (`is called a NAME of a NOUN $y$ if …`: a notion of the subject and another object)
+    let rel : Option Sent := do
+      let preps := [w!"of", w!"in", w!"for", w!"on", w!"over", w!"to", w!"with", w!"from", w!"under", w!"at", w!"modulo"]
+      let ws := r2.takeWhile fun (c : Chunk) => match c with | .w _ | .p 45 => true | _ => false
+      let k ← (List.range ws.length).find? fun i => i > 0 && (match (ws[i]? : Option Chunk) with
+        | some (.w w) => preps.contains w
+        | _ => false)
+      let name := (ws.take k).filterMap fun (c : Chunk) => match c with | .w w => some w | _ => none
+      let prep ← match (ws[k]? : Option Chunk) with | some (.w w) => some w | _ => none
+      let (onp, r3) ← nounVar (article (r2.drop (k + 1)))
+      let r4 ← kw [w!"if"] r3
+      let cond ← notionCond r4
+      if name.isEmpty then none else some (.defRelNotion np name prep onp cond noun)
+    if let some sn := rel then return sn
     let (name, abbr, r3) ← nameAbbr r2
     let r4 ← kw [w!"if"] r3
     withCond named noun np name abbr r4)
@@ -7411,6 +7430,7 @@ def notionDefWide (cs : List Chunk) : Option Sent :=
   let (_, cs) := marker cs
   match notionDefWith (fun r => notionCond r <|> claimCond r) cs with
   | some (.defNotion np name abbr cond noun) => some (.defNotion np name abbr cond noun)
+  | some (.defRelNotion np name prep obj cond noun) => some (.defRelNotion np name prep obj cond noun)
   | _ => none
 
 /-! ## The forms of a definition in words
@@ -7790,16 +7810,26 @@ def shapes (cs0 : List Chunk) : List Shape :=
 
 end DefForm
 
+/-- A notion of two objects with a statement as its condition (`… is called a NAME of a NP
+$y$ if $x$ divides $y$`), as the sentence stands: its object would be lost in the forms of a
+definition, which keep the words of a name. -/
+def relNotionDef (cs : List Chunk) : Option Sent :=
+  match notionDefWide cs with
+  | some (.defRelNotion np name prep obj cond noun) => some (.defRelNotion np name prep obj cond noun)
+  | _ => none
+
 /-- A sentence that one of the forms of a definition reads, with its condition: the reading
 of a sentence that is otherwise not read, or whose reading does not compile. -/
 def defAlt (s : Sentence) : Option Sent := do
   if s.ctx.kind == .proof then none
   let cs ← chunks (s.toks.length + 1) s.toks []
   let inDef := match s.ctx.kind with | .result e => e.take 3 == w!"def" | _ => false
+  relNotionDef cs <|>
   (DefForm.forms inDef cs).findSome? fun f => if f.cond.isEmpty then none else notionDefWide f.canon
 
 /-- A sentence that one of the forms of a definition reads, with its condition. -/
 def defSentence (inDef : Bool) (cs : List Chunk) : Option Sent :=
+  relNotionDef cs <|>
   (DefForm.forms inDef cs).findSome? fun f => if f.cond.isEmpty then none else notionDefWide f.canon
 
 /-- `Let $x$, $y$ and $z$ be as in Theorem~\ref{t}.`, `Let $x,y$ be as in \cref{t}.` -/

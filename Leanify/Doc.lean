@@ -978,6 +978,12 @@ def standardForms : Nat → Bool → Bool → Option PTok → List PTok → List
         if t.tok != .mopen then none
         let pw ← prevWord
         if pw.getLast? != some 115 then none
+        -- (a verb is no plural noun: `$d$ divides $n$ and $d<n$` is two statements)
+        if [w!"divides", w!"equals", w!"exceeds", w!"satisfies", w!"is", w!"has", w!"contains", w!"implies", w!"gives",
+            w!"yields", w!"denotes", w!"dominates", w!"bounds", w!"majorizes", w!"minimizes", w!"maximizes", w!"intersects",
+            w!"meets", w!"covers", w!"generates", w!"fixes", w!"stabilizes", w!"normalizes", w!"centralizes", w!"induces",
+            w!"extends", w!"restricts", w!"lifts", w!"maps", w!"sends", w!"takes", w!"precedes", w!"follows", w!"separates",
+            w!"represents", w!"solves", w!"annihilates", w!"preserves", w!"respects", w!"determines", w!"defines"].contains pw then none
         let a :: c1 :: andW :: o2 :: more := ts | none
         let .mvar _ := a.tok | none
         if c1.tok != .mclose || lw andW != some w!"and" || o2.tok != .mopen then none
@@ -5868,6 +5874,79 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
   modify fun st => { st with notions := st.notions ++ names.map (·, i), nouns := st.nouns ++ asNoun i, notionSubject := some s }
   pure ([i], [])
 
+/-- `A NP $x$ is called [a] NAME of [a NP] $y$ if COND.`: a notion of two objects, the
+subject `x` and the object `y` after the preposition (a noun phrase with its letter, or a
+letter of the result). It is a definition `λ x y, COND` of the article, and from here on a
+word of the vocabulary of this article: after `a`/`an` a noun with a complement (`a strict
+divisor of $n$`, `let $d$ be a strict divisor of $n$`, `every strict divisor of $n$`, `$2$
+is a strict divisor of $6$`), else a phrase after its noun (`$u$ is adjacent to $v$`, `a
+vertex adjacent to $v$`). The condition names the two objects, and types that the result
+binds; another variable of the result in it is not read. -/
+def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : List Chunk) (cond : NotionCond)
+    (clauseBody : Option (Scope → M Tm)) (noun : Bool) : M (List Nat × List Nat) := do
+  let st0 ← get
+  let env := st0.envBinders
+  let outer := scopeOf env
+  -- the object: a noun phrase with its letter, or a letter of the result
+  let (t, tShift) : BindInfo × Nat ← match obj with
+    | [.m [.id v]] => match env.find? (·.name == v) with
+      | some b =>
+        -- (what the result says of the letter is part of the notion where it names no other
+        -- variable of the result)
+        if b.pred.any fun q => shift 1 0 q != q then
+          fail E.finding (w!"the object $" ++ v ++ w!"$ of this notion is bound in the result with a condition that names another variable: state the notion with a noun phrase for its object (… of a positive integer $" ++ v ++ w!"$)")
+        pure (b, 0)
+      | none => fail E.free v
+    | np => do pure (← nounPhrase np outer, 1)
+  if t.name.isEmpty then fail E.unsupported
+  let scT : Scope := (t.name, t.ty) :: outer
+  let s ← nounPhrase subj scT
+  if s.name.isEmpty then fail E.unsupported
+  -- (the scope of the condition: the subject `x`, the object `y`, the variables of the result)
+  let sc : Scope := (s.name, s.ty) :: scT
+  let body ← match cond, clauseBody with
+    | .clause _, some cb => cb sc
+    | _, _ => notionBody sc cond
+  -- `x` is an object of its noun, `y` of its own, and the condition holds
+  let full := Elab.conjAll ((match s.pred with | some q => [Tm.app q (.loc 0)] | none => []) ++
+    (match t.pred with | some q => [Tm.app (shift tShift 0 q) (.loc 1)] | none => []) ++ [body])
+  -- the variables of the result (at 2 and further out): a type that it binds is the type of
+  -- the objects; no other variable may be named
+  let rec close : Nat → List BindInfo → Tm → M Tm
+    | 0, _, acc => pure acc
+    | _ + 1, [], acc => pure acc
+    | f + 1, b :: more, acc => do
+      let acc' := Tm.subst .tt 2 acc
+      match b.ty with
+      | .kind _ => close f more acc'
+      | _ =>
+        if shift 1 2 acc' != acc then
+          fail E.finding (w!"the condition of a notion of two objects names them only, and this one names $" ++ b.name ++
+            w!"$ of the result too: state the notion with the letters of its two objects alone")
+        close f more acc'
+  let core ← close (env.length + 1) env.reverse full
+  -- `λ x y, …`: the condition was read with `x` innermost
+  let value := Tm.lam s.ty .tt (.lam t.ty .tt
+    (Notation.betaApply (.lam t.ty .tt (.lam s.ty .tt core)) [.loc 0, .loc 1]))
+  let i ← addGlob ⟨[], .fn s.ty (.fn t.ty .prop), [none, none], false, 1⟩ value
+  let rel : Tm := .lam t.ty .tt (.lam s.ty .tt (.app (.app (.glob i) (.loc 0)) (.loc 1)))
+  let words : Phrase := name.map PItem.w
+  let plural : Phrase := (name.dropLast ++ (name.getLast?.map (· ++ [115])).toList).map PItem.w
+  let sTy := s.ty
+  let tTy := t.ty
+  -- (the word of the article: the definition says everything, also what kind of object `x` is)
+  let nounEntry : Noun :=
+    { sing := words, plural := plural, ty := sTy, pred := Tm.lam sTy .tt .tt, arg := some ([prep], tTy, rel),
+      needsArg := true, field := w!"this article", doc := "a notion of two objects that the article defines" }
+  let modEntry : Modifier :=
+    { phrase := words ++ [PItem.w prep, PItem.v], prenominal := false, ty := sTy, pred := rel,
+      field := w!"this article", doc := "a notion of two objects that the article defines" }
+  modify fun st =>
+    let V := st.vocab
+    let V : Vocab := if noun then { V with nouns := V.nouns ++ [nounEntry] } else { V with mods := V.mods ++ [modEntry] }
+    { st with vocab := V, preds := st.preds ++ [(name, i)] }
+  pure ([i], [])
+
 /-- `A NP $f$ belongs to $\mathcal M_\alpha$ if $φ$ for every B`: the class `\mathcal M_\alpha`
 (a family over the parameter `α` of its subscript). The generic constants of `φ` are
 placed by their conventions. When `φ` uses quantities that depend on a parameter `ℓ`
@@ -8254,6 +8333,11 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
       | .clause cl => some fun sc => clauseTm c sc none none cl
       | _ => none
     defNotion subj name abbr cond cb noun
+  | .defRelNotion subj name prep obj cond noun =>
+    let cb : Option (Scope → M Tm) := match cond with
+      | .clause cl => some fun sc => clauseTm c sc none none cl
+      | _ => none
+    defRelNotion subj name prep obj cond cb noun
   | .defMember subj cls cond binds => defMember subj cls cond binds
   | .notionSubject subj => do
     -- only the running text introduces the subject of later notions
@@ -9565,7 +9649,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
             | .result _ => if s.ctx.label.isEmpty then ls else s.ctx.label :: ls
             | _ => ls
           Compile.addLabels ls cs false
-        | .defNotion .. =>
+        | .defNotion .. | .defRelNotion .. =>
           -- the displays of a notion's definition: citing them cites the definition
           let ls := part.toks.filterMap fun p => match p.tok with | .ref .label l => some l | _ => none
           Compile.addLabels ls [] true
