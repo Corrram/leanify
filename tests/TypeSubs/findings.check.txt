@@ -5,12 +5,13 @@ tests/TypeSubs/findings.tex:26:21: warning: "vector space" is over a ring or a f
 tests/TypeSubs/findings.tex:32:1: warning: "vector space" is over a ring or a field that the article binds: name it (… $V$ over $K$, after `Let $K$ be a field`): sentence not checked
 tests/TypeSubs/findings.tex:32:58: warning: "vector space" is over a ring or a field that the article binds: name it (… $V$ over $K$, after `Let $K$ be a field`): sentence not checked
 tests/TypeSubs/findings.tex:32:96: warning: f is not defined: sentence not checked; the same at line 69
-tests/TypeSubs/findings.tex:39:54: warning: $G/H$ is read as a quotient where a sentence before, in the same result, has bound $H$ as a normal subgroup of the group $G$ or as an ideal of the commutative ring $G$ (Let $H$ be a normal subgroup of $G$.): the quotient by another subset is no group: sentence not checked
+tests/TypeSubs/findings.tex:39:54: warning: $G/H$ is read as a quotient where a sentence before, in the same result, has bound $H$ as a normal subgroup of the group $G$, as an ideal of the commutative ring $G$ or as an equivalence relation on $G$ (Let $H$ be a normal subgroup of $G$.): the quotient by another subset is no group, and by another relation no set of classes: sentence not checked
 tests/TypeSubs/findings.tex:45:21: warning: type mismatch: a set where a number is expected: sentence not checked
 tests/TypeSubs/findings.tex:52:33: warning: "subset" is read with its complement: say which object it is of (a subset of $X$): sentence not checked
 tests/TypeSubs/findings.tex:56:33: info: defines \operatorname{clopen} (clopen)
 tests/TypeSubs/findings.tex:62:95: warning: an element of the domain of a set is asked here, and this term is not one of the letters bound in that set (Let $a\in A$) or a value of a map into it: sentence not checked
 tests/TypeSubs/findings.tex:69:54: warning: "homomorphism" needs the structure `group` on the subset $H$ as a domain, and the subset $H$ as a domain was bound without it: a subset as the domain or the codomain of a map is read as a domain of its own, with the elements of the subset and without the structure of the type around it (its topology, its operations), and this sentence asks for that structure there. Say it of a map of the whole type where that is meant ($f\colon X\to Y$): sentence not checked
+tests/TypeSubs/findings.tex:75:52: warning: $X/R$ is read as a quotient where a sentence before, in the same result, has bound $R$ as a normal subgroup of the group $X$, as an ideal of the commutative ring $X$ or as an equivalence relation on $X$ (Let $R$ be a normal subgroup of $X$.): the quotient by another subset is no group, and by another relation no set of classes: sentence not checked
 tests/TypeSubs/findings.tex: 1 definitions, 0 claims
-  results: 9 compiled, 14 failed, 0 prose (of 23)
-  all: 9 compiled, 14 failed, 0 prose (of 23)
+  results: 10 compiled, 15 failed, 0 prose (of 25)
+  all: 10 compiled, 15 failed, 0 prose (of 25)

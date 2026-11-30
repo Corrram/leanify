@@ -214,7 +214,12 @@ def simplify : Nat → List PTok → Option (List MTok)
     | .mvar c => (MTok.id [c] :: ·) <$> simplify f ts
     | .mnum d => (MTok.digit d :: ·) <$> simplify f ts
     | .msym c => (MTok.sym c :: ·) <$> simplify f ts
-    | .lbrace => (MTok.lb :: ·) <$> simplify f ts
+    | .lbrace =>
+      -- `{\sim}`: the symbol as a name (a relation that the article binds, `$X/{\sim}$`)
+      (match ts with
+      | ⟨.cmd n, _, _⟩ :: ⟨.rbrace, _, _⟩ :: rest =>
+        if n == w!"sim" then (MTok.id w!"\\sim" :: ·) <$> simplify f rest else (MTok.lb :: ·) <$> simplify f ts
+      | _ => (MTok.lb :: ·) <$> simplify f ts)
     | .rbrace => (MTok.rb :: ·) <$> simplify f ts
     | .csym 123 => (MTok.setl :: ·) <$> simplify f ts
     | .csym 125 => (MTok.setr :: ·) <$> simplify f ts
@@ -1609,6 +1614,8 @@ def chainEllipsis (ts : List MTok) : Option (List MTok × MTok × List MTok) := 
   some (ts.take k, at_ k, ts.drop (k + 3))
 
 def parseFormula (ts : List MTok) : Option MT :=
+  -- (`$\sim$` alone: the symbol as a name, `Let $\sim$ be an equivalence relation on $X$.`)
+  if ts == [.cmd w!"sim"] then some (.id w!"\\sim") else
   let ts := modToks (ts.length + 1) [] (divergenceToks ts)
   let ts := sumEllipses 8 ts
   let plain (ts : List MTok) : Option MT :=

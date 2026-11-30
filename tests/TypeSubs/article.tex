@@ -367,4 +367,41 @@ Let $X$ be a set and let $A$ be a subset of $X$. Let $f\colon A\to X$ be an inje
 Let $X$ be a set and let $A$ be a subset of $X$. Let $f\colon A\to A$ be a map and let $C$ be a subset of $A$. Then $f(C)\subseteq A$.
 \end{lemma}
 
+\section{The quotient by an equivalence relation}
+
+% A relation between the elements of a type is a variable as a subset is; an equivalence
+% relation is Lean's `Equivalence`, and a variable for one is stated as a `Setoid`.
+
+\begin{lemma}\label{relsym}
+Let $X$ be a set and let $R$ be an equivalence relation on $X$. Then $R$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{releq}
+Let $X$ be a set and let $R$ be a relation on $X$. Suppose that $R$ is reflexive, symmetric and transitive. Then $R$ is an equivalence relation.
+\end{lemma}
+
+% `$X/{\sim}$` is the set of the classes: a type built from the type, as `$G/N$` is. The
+% result binds a set with a surjective map from `X` under which two elements have the same
+% value where they are related; `$[x]$` is the value at `x`. The Lean statement has Lean's
+% quotient. Where a result with one equivalence relation writes a class, it means this
+% quotient.
+
+\begin{lemma}\label{relclass}
+Let $X$ be a set and let $\sim$ be an equivalence relation on $X$. Then for all $x,y\in X$ we have $[x]=[y]$ if and only if $x\sim y$.
+\end{lemma}
+
+\begin{lemma}\label{relonto}
+Let $X$ be a set and let $\sim$ be an equivalence relation on $X$. Then for every $q\in X/{\sim}$ there is $x\in X$ with $[x]=q$.
+\end{lemma}
+
+% A map on the classes that is given on representatives.
+
+\begin{lemma}\label{relfactor}
+Let $X$ and $Y$ be sets and let $\sim$ be an equivalence relation on $X$. Let $f\colon X\to Y$ be a map and let $g\colon X/{\sim}\to Y$ be a map with $g([x])=f(x)$ for all $x\in X$. Then for all $x,y\in X$ with $x\sim y$ we have $f(x)=f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{relletter}
+Let $X$ be a set and let $R$ be an equivalence relation on $X$. Let $g\colon X/R\to X/R$ be a map. Then for every $x\in X$ there is $y\in X$ with $g([x])=[y]$.
+\end{lemma}
+
 \end{document}

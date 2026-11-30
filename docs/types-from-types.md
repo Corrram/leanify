@@ -143,9 +143,15 @@ subjects:
    with definitions about maps on it, with the elements and the images of its subsets.
    Open: the wording `the set of all …`, a set of maps, a set of numbers, an element of
    the type that is known to lie in the set.
-2. **Identification.** The quotient of a domain by an equivalence relation that the article
-   states, with the obligation that the relation is one and that what is defined on classes
-   does not depend on the representative. `$G/N$` becomes a case of it.
+2. **Identification.** The quotient of a type by an equivalence relation, with the
+   obligation that the relation is one and that what is defined on classes does not depend
+   on the representative. Begun (below): relations as variables, the quotient by a
+   relation that the result binds as an equivalence relation, classes, maps on the classes
+   that are bound with their values on representatives. Open: a relation that the article
+   defines (`We write $x\sim y$ if …`), whose quotient asks for the proof that it is an
+   equivalence relation; a map that is defined by representatives, with its obligation;
+   the class as a subset; the quotient of a domain of step 1; `$G/N$` as a case of it (the
+   relation `$x^{-1}y\in N$` with the group that the classes are, step 5).
 3. **Pairs and tuples as a domain** (`the set of all pairs $(x,y)$ with …`).
 4. **Operations, relations and notation** that the article declares on such a domain.
 5. **A class of the vocabulary on such a domain**: the topology that a subset has from its
@@ -155,6 +161,17 @@ subjects:
 Outside this plan: recursion on the shape of an object, families of types, categories.
 
 ## Decisions
+
+Built on 2026-11-30, the quotient by an equivalence relation (the first part of step 2),
+in the way of `$G/N$`: `$X/{\sim}$` binds a set `Q` with a surjective map whose relation
+(`relKer`: two elements have the same value) is `\sim`, and the translator writes Lean's
+`Quotient s` with `Quotient.mk s` where the relation is a variable for an equivalence
+relation, which it states as a `Setoid` (`isEquivalence_iff`, `quotientSetoid_built`). As
+with `$G/N$`, the quotient is read only by a relation that the result has bound as an
+equivalence relation: by another relation no such set exists, and a statement about it
+would say nothing. For a relation that the article defines this licence will be an
+obligation of the article (the proof that it is an equivalence relation), which is the
+next part.
 
 Built on 2026-11-30, a set as a domain (the first part of step 1): `$f\colon A\to Y$` and
 `$g\colon X\to B$` for subsets that the result has bound, stated with the subtype

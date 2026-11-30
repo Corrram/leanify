@@ -4622,7 +4622,13 @@ where
       | _, _ => do
         let rec pairs : List (Tm × Ty) → List Rel → M (List Tm)
           | a :: b :: more, r :: rs => do
-            let p ← if r == .eq && isPredTy a.2 && a.2 == b.2 then pure (setEq a.2 a.1 b.1)
+            -- (`x\sim y` for a relation that the article has bound as the symbol)
+            let bound : Option (Nat × Ty × Ty) := if r != .sim then none else match lookupLocal sc w!"\\sim" with
+              | some (i, .fn t1 (.fn t2 .prop)) => some (i, t1, t2)
+              | _ => none
+            let p ← if let some (i, t1, t2) := bound then do
+                pure (Tm.app (.app (.loc i) (← coerce a.1 a.2 t1)) (← coerce b.1 b.2 t2))
+              else if r == .eq && isPredTy a.2 && a.2 == b.2 then pure (setEq a.2 a.1 b.1)
               -- `A\ll B`: `|A|\le CB`; `A\gg B`: `|B|\le CA`
               else if r == .ll then do pure (.le (.abs (← asReal a)) (.mul (← implied) (← asReal b)))
               else if r == .gg then do pure (.le (.abs (← asReal b)) (.mul (← implied) (← asReal a)))

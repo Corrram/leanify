@@ -76,6 +76,8 @@ open Build Core
 abbrev P : Ty := .par 0
 /-- Sets of its elements. -/
 abbrev SP : Ty := P ⟶ .prop
+/-- A relation between the elements of the type. -/
+abbrev RP : Ty := P ⟶ P ⟶ .prop
 /-- The other type of an entry written for two types, and the sets of its elements. -/
 abbrev Q : Ty := .par 1
 abbrev SQ : Ty := Q ⟶ .prop
@@ -257,19 +259,21 @@ def clsOver (c : Nat) (s : Ty) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c)
 (`Vocab.constBuilt`). -/
 def built : List (Nat × Codes) := [
   (111, w!"Leanify.Types.quotientGroup_built"), (112, w!"Leanify.Types.quotientRing_built"),
-  (114, w!"Leanify.Types.subtype_built")]
+  (114, w!"Leanify.Types.subtype_built"), (116, w!"Leanify.Types.quotientSetoid_built")]
 
 /-- What a quotient is taken by (`Vocab.constQuot`): a normal subgroup of the group, an
 ideal of the commutative ring. -/
 def quotientBy : List (Nat × Codes) := [
-  (83, w!"normal subgroup"), (90, w!"ideal"), (91, w!"prime ideal"), (92, w!"maximal ideal")]
+  (83, w!"normal subgroup"), (90, w!"ideal"), (91, w!"prime ideal"), (92, w!"maximal ideal"),
+  (115, w!"equivalence relation")]
 
 /-- The constants that say of a subset that it has a structure, each with the theorem of
 the model that says it in Mathlib's terms (`Vocab.constStruct`). -/
 def structures : List (Nat × Codes) := [
   (82, w!"Leanify.Types.isSubgroup_iff"), (83, w!"Leanify.Types.isNormalIn_univ"),
   (90, w!"Leanify.Types.isIdealOf_univ"), (91, w!"Leanify.Types.isPrimeIdealOf_univ"),
-  (92, w!"Leanify.Types.isMaximalIdealOf_univ"), (94, w!"Leanify.Types.isSubring_iff")]
+  (92, w!"Leanify.Types.isMaximalIdealOf_univ"), (94, w!"Leanify.Types.isSubring_iff"),
+  (115, w!"Leanify.Types.isEquivalence_iff")]
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
@@ -410,7 +414,11 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.quotKerZero", [cls 11, cls 11 Q]),                                        -- 112
   -- (a set of objects as a domain: the inclusion of the domain, and that it is the domain of the set)
   (PQ, w!"\\iota", w!"Leanify.Types.inclOf", [clsOver 132 Q]),                                                    -- 113
-  (PQ ⟶ SQ ⟶ .prop, w!"\\operatorname{Domain}", w!"Leanify.Types.IsDomainOf", [])]                                -- 114
+  (PQ ⟶ SQ ⟶ .prop, w!"\\operatorname{Domain}", w!"Leanify.Types.IsDomainOf", []),                               -- 114
+  -- (relations between the elements of a type: an equivalence relation, and the relation of
+  -- a map, by which the reading of a quotient says what the quotient is taken by)
+  (RP ⟶ .prop, w!"\\operatorname{Equivalence}", w!"Equivalence", []),                                            -- 115
+  (PQ ⟶ RP, w!"\\ker_{\\sim}", w!"Leanify.Types.relKer", [])]                                                     -- 116
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -487,6 +495,16 @@ def onAll : Tm := close <| lamT SP (fun _ => tt) fun a => lamT TOP (fun _ => tt)
 def boundNoun (sing plural : Phrase) (rel : B → B → B) (doc : String) : Noun :=
   { sing, plural, ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true, doc,
     arg := some ([w!"of", w!"for"], SP, close <| lamT SP (fun _ => tt) fun a => lamT P (fun _ => tt) fun x => rel a x) }
+
+/-- A relation on a set (`a relation $R$ on $A$`): between elements of the set. -/
+def relOn : Tm := close <| lamT SP (fun _ => tt) fun a => lamT RP (fun _ => tt) fun r =>
+  allT P fun x => allT P fun y => imp (app2 r x y) (and (app a x) (app a y))
+/-- A noun of the relations between the elements of a type, with the set after `on`. -/
+def relationNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :=
+  { sing, plural, ty := RP, pred := close <| lamT RP (fun _ => tt) body, arg := some ([w!"on"], SP, relOn), doc }
+/-- An adjective of such relations. -/
+def relationAdj (p : Phrase) (body : B → B) (doc : String) : Modifier :=
+  { phrase := p, prenominal := true, ty := RP, pred := close <| lamT RP (fun _ => tt) body, doc }
 
 def subsetNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :=
   { sing, plural, ty := SP, pred := setP body, arg := some ([w!"of"], SP, subOf), doc }
@@ -833,6 +851,8 @@ def vocab : Vocab where
       { sing := phrase!"point", plural := phrase!"points", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt),
         arg := some ([w!"of", w!"in"], SP, elemOf), doc := "a point of a space, or of a subset of it: `x ∈ X`" },
       subsetNoun phrase!"subset" phrase!"subsets" (fun _ => tt) "a set of elements of the type",
+      relationNoun phrase!"relation" phrase!"relations" (fun _ => tt) "a relation between the elements of the type, `$R(x,y)$`; bound as the symbol `\\sim` (`Let $\\sim$ be a relation on $X$.`), it is written `$x\\sim y$`",
+      relationNoun phrase!"equivalence relation" phrase!"equivalence relations" (k1 115) "a relation that is reflexive, symmetric and transitive (Lean `Equivalence`; a variable for one is a `Setoid`)",
       subsetNoun phrase!"open subset" phrase!"open subsets" (k1 6) "(Mathlib `IsOpen`)",
       subsetNoun phrase!"closed subset" phrase!"closed subsets" (k1 7) "(Mathlib `IsClosed`)",
       subsetNoun phrase!"compact subset" phrase!"compact subsets" (k1 8) "(Mathlib `IsCompact`)",
@@ -930,6 +950,10 @@ def vocab : Vocab where
         "a bijective algebra homomorphism",
       mapNoun phrase!"ring isomorphism" phrase!"ring isomorphisms" (fun f => and (kk1 39 f) (kk1 26 f)) "a bijective ring homomorphism"]
     mods := [
+      relationAdj phrase!"reflexive" (fun r => allT P fun x => app2 r x x) "of a relation: `∀ x, R x x`",
+      relationAdj phrase!"symmetric" (fun r => allT P fun x => allT P fun y => imp (app2 r x y) (app2 r y x)) "of a relation: `∀ x y, R x y → R y x`",
+      relationAdj phrase!"transitive" (fun r => allT P fun x => allT P fun y => allT P fun z => imp (app2 r x y) (imp (app2 r y z) (app2 r x z)))
+        "of a relation: `∀ x y z, R x y → R y z → R x z`",
       mapAdj phrase!"injective" (kk1 24) "of a map between two types (Mathlib `Function.Injective`)",
       mapAdj phrase!"one-to-one" (kk1 24) "(Mathlib `Function.Injective`)",
       mapAdj phrase!"surjective" (kk1 25) "(Mathlib `Function.Surjective`)",
@@ -1115,6 +1139,7 @@ def vocab : Vocab where
       { ty := PQ, op := .fn w!"\\ker", const := 102, doc := "`\\ker\\varphi` of a map of groups: the elements that it sends to `1` (Mathlib `MonoidHom.ker`, as a set)" },
       { ty := PQ, op := .fn w!"\\@quot", const := 111, doc := "`$G/N$` for a group `G` and a normal subgroup `N`: the quotient group. The sentence binds a group with a surjective homomorphism from `G` whose kernel is `N`, and the Lean statement has Mathlib's `G ⧸ N` with `QuotientGroup.mk`" },
       { ty := PQ, op := .fn w!"\\@quot", const := 112, doc := "`$R/I$` for a commutative ring `R` and an ideal `I`: the quotient ring. The sentence binds a commutative ring with a surjective ring homomorphism from `R` whose kernel is `I`, and the Lean statement has Mathlib's `R ⧸ I` with `Ideal.Quotient.mk I`" },
+      { ty := PQ, op := .fn w!"\\@relquot", const := 116, doc := "`$X/{\\sim}$` (`$X/R$`) for an equivalence relation on `X`: the set of its classes. The sentence binds a type with a surjective map from `X` under which two elements have the same value where they are related, and the Lean statement has Lean's `Quotient s` with `Quotient.mk s` for the `Setoid` `s` of the relation; `$[x]$` is the class of `x`" },
       { ty := PQ, op := .fn w!"\\ker", const := 103, doc := "`\\ker\\varphi` of a map of rings or of modules: the elements that it sends to `0` (Mathlib `RingHom.ker`, `LinearMap.ker`, as a set)" },
       { ty := PQ, op := .fn w!"im", const := 36, doc := "`\\operatorname{im}\\varphi`: the set of the values of a map (Mathlib `Set.range`)" },
       { ty := P, op := .fn w!"@inner", const := 75, doc := "`\\langle x,y\\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`)" },

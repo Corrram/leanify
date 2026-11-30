@@ -821,6 +821,8 @@ example : ∀ {α : Type} {β : Type} [(Group α)] [(Group β)], ((α → β) �
 example : ∀ {α : Type} {β : Type} [(CommRing α)] [(CommRing β)], ((α → β) → (α → Prop)) := @Leanify.Types.quotKerZero
 example : ∀ {α : Type} {β : Type} [((Leanify.Types.Incl β) α)], (α → β) := @Leanify.Types.inclOf
 example : ∀ {α : Type} {β : Type} , ((α → β) → ((β → Prop) → Prop)) := @Leanify.Types.IsDomainOf
+example : ∀ {α : Type} , ((α → (α → Prop)) → Prop) := @Equivalence
+example : ∀ {α : Type} {β : Type} , ((α → β) → (α → (α → Prop))) := @Leanify.Types.relKer
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -1103,9 +1105,11 @@ example := @Leanify.Types.isIdealOf_univ
 example := @Leanify.Types.isPrimeIdealOf_univ
 example := @Leanify.Types.isMaximalIdealOf_univ
 example := @Leanify.Types.isSubring_iff
+example := @Leanify.Types.isEquivalence_iff
 example := @Leanify.Types.quotientGroup_built
 example := @Leanify.Types.quotientRing_built
 example := @Leanify.Types.subtype_built
+example := @Leanify.Types.quotientSetoid_built
 
 /-! ## `orthogonalpolynomials` -/
 

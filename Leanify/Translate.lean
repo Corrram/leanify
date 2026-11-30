@@ -221,6 +221,10 @@ partial def tyExpr (C : Ctx) : Ty → MetaM Expr
   | .fn a .prop => do
     let A ← tyExpr C a
     if (← getEnv).contains `Set then mkAppOptM `Set #[some A] else mkArrow A (mkSort Level.zero)
+  -- (a relation between the elements of one type: `X → X → Prop`, which `X → Set X` is)
+  | .fn a (.fn b .prop) => do
+    let A ← tyExpr C a
+    if a == b then mkArrow A (← mkArrow A (mkSort Level.zero)) else mkArrow A (← tyExpr C (.fn b .prop))
   | .fn a b => do mkArrow (← tyExpr C a) (← tyExpr C b)
   | .base k => do
     let (t, _) := C.vocab.typeLean.getD k ([], [])
@@ -568,21 +572,27 @@ where
     let (hs, body) := match inner with
       | .imp hp q => (parts hp, q)
       | q => ([], q)
-    -- the hypothesis that says the kernel: `∀ t, c π t ↔ N t`
+    -- the hypothesis that says the kernel: `∀ t, c π t ↔ N t`; of a quotient by a relation,
+    -- the relation of the map: `∀ s t, c π s t ↔ R s t`
     let thmOf : Tm → Codes
       | .all _ (.iff (.app (.app (.constAt i _) (.loc 1)) (.loc 0)) (.app _ (.loc 0))) => C.vocab.constBuilt.getD i []
+      | .all _ (.all _ (.iff (.app (.app (.app (.constAt i _) (.loc 2)) (.loc 1)) (.loc 0)) (.app (.app _ (.loc 1)) (.loc 0)))) =>
+        C.vocab.constBuilt.getD i []
       | _ => []
     let some k := hs.findIdx? (fun h => !(thmOf h).isEmpty) | return none
-    let some (.all _ (.iff _ (.app N (.loc 0)))) := hs[k]? | return none
+    let some (N, two) := (match hs[k]? with
+      | some (.all _ (.iff _ (.app N (.loc 0)))) => some (N, false)
+      | some (.all _ (.all _ (.iff _ (.app (.app N (.loc 1)) (.loc 0))))) => some (N, true)
+      | _ => none) | return none
     let name := thmOf (hs.getD k .tt)
     let domE ← tyExpr C dom
-    -- the subset: a term outside the type, the map and the element
+    -- the subset (the relation): a term outside the type, the map and the elements
     let Ne? ← withLocalDeclD `Q (mkSort (Level.succ Level.zero)) fun q => do
-      withLocalDeclD `p (← mkArrow domE q) fun p => withLocalDeclD `t domE fun t => do
+      withLocalDeclD `p (← mkArrow domE q) fun p => withLocalDeclD `t domE fun t => withLocalDeclD `u domE fun u => do
         try
-          let e ← term { C with names := [], bound := (n, q) :: C.bound } (t :: p :: q :: ls) N
+          let e ← term { C with names := [], bound := (n, q) :: C.bound } ((if two then [u, t] else [t]) ++ p :: q :: ls) N
           let e ← instantiateMVars e
-          if [q, p, t].any (fun v => e.containsFVar v.fvarId!) then pure none else pure (some e)
+          if [q, p, t, u].any (fun v => e.containsFVar v.fvarId!) then pure none else pure (some e)
         catch _ => pure none
     let some Ne := Ne? | return none
     let thm ← leanConst "the theorem of a built type" name
@@ -690,7 +700,10 @@ where
   commutative rings. `all`: the variable is bound by `∀`, and `b` is an implication; else
   by `∃`, and `b` is a conjunction. -/
   structVar (C : Ctx) (ls : List Expr) (ty : Ty) (b : Tm) (all : Bool) : TermElabM (Option Expr) := do
-    let .fn _ .prop := ty | return none
+    -- (a set, or a relation: `Equivalence r` is a `Setoid`)
+    match ty with
+    | .fn _ .prop | .fn _ (.fn _ .prop) => pure ()
+    | _ => return none
     let (ps, q) ← match all, b with
       | true, .imp p q => pure (parts p, q)
       | false, t => pure (parts t, Tm.tt)

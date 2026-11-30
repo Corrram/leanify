@@ -338,6 +338,14 @@ one rule for each construction of the core language:
   quotient. A sentence that binds such a group in words (`Let $Q$ be a group and let
   $\pi\colon G\to Q$ be a surjective homomorphism with $\ker\pi=N$.`) says its claim of
   every such group, and stays so;
+* a variable for an equivalence relation is a `Setoid`, by the rule for sets with a
+  structure (`Equivalence r ↔ ∃ s : Setoid α, s.r = r`, `isEquivalence_iff`); and the
+  type that `$X/{\sim}$` binds is Lean's `Quotient s` with `Quotient.mk s`, by the rule
+  for `$G/N$`: the reading binds a set `Q` and a surjective map `π : X → Q` with the
+  hypothesis that two elements have the same value where they are related, said by a
+  constant that only this notation writes (`relKer`), with the theorem
+  `Function.Surjective (Quotient.mk s) ∧ relKer (Quotient.mk s) = s.r`
+  (`quotientSetoid_built`);
 * the type that a set binds as the domain or the codomain of a map (`$f\colon A\to Y$`,
   [writing](writing.md)) is Lean's subtype. The reading binds a type `S` of the class
   `Incl X S` (a type with a map into `X`, its inclusion `ι`; `X` is the type of the objects

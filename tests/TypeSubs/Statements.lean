@@ -202,4 +202,19 @@ example : claim71 = (∀ (X : Type) (A : Set X) (f : ↥A → X), Function.Injec
 example : claim72 = (∀ (X : Type) (A : Set X) (f : ↥A → ↥A) (C : Set X), (∀ x ∈ C, x ∈ A) →
     ∀ x ∈ Subtype.val '' (f '' {a : ↥A | (a : X) ∈ C}), x ∈ A) := rfl
 
+/-! ## The quotient by an equivalence relation: a variable for an equivalence relation is a
+`Setoid`, `$X/{\sim}$` is Lean's `Quotient`, and `$[x]$` is `Quotient.mk` -/
+
+example : claim73 = (∀ (X : Type) (s : Setoid X) (x y : X), s.r x y → s.r y x) := rfl
+-- (a relation that is not bound as an equivalence relation: a relation)
+example : claim74 = (∀ (X : Type) (R : X → X → Prop),
+    ((∀ x, R x x) ∧ (∀ x y, R x y → R y x) ∧ ∀ x y z, R x y → R y z → R x z) → Equivalence R) := rfl
+example : claim75 = (∀ (X : Type) (s : Setoid X) (x y : X),
+    Quotient.mk s x = Quotient.mk s y ↔ s.r x y) := rfl
+example : claim76 = (∀ (X : Type) (s : Setoid X) (q : Quotient s), ∃ x, Quotient.mk s x = q) := rfl
+example : claim77 = (∀ (X Y : Type) (s : Setoid X) (f : X → Y) (g : Quotient s → Y),
+    (∀ x, g (Quotient.mk s x) = f x) → ∀ x y : X, s.r x y → f x = f y) := rfl
+example : claim78 = (∀ (X : Type) (s : Setoid X) (g : Quotient s → Quotient s) (x : X),
+    ∃ y, g (Quotient.mk s x) = Quotient.mk s y) := rfl
+
 end TypeSubs.Stated

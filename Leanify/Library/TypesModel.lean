@@ -383,6 +383,21 @@ theorem quotientRing_built [CommRing α] (I : Ideal α) :
   ⟨⟨Ideal.Quotient.mk I, rfl⟩, Ideal.Quotient.mk_surjective, by
     ext x; exact Ideal.Quotient.eq_zero_iff_mem⟩
 
+/-- The relation of a map: two elements have the same value. The reading of a quotient by
+an equivalence relation says with it which relation the map of the quotient has. -/
+def relKer {α β : Type} (f : α → β) : α → α → Prop := fun a b => f a = f b
+
+/-- An equivalence relation is the relation of a `Setoid` of Lean. -/
+theorem isEquivalence_iff {α : Type} {r : α → α → Prop} : Equivalence r ↔ ∃ s : Setoid α, s.r = r :=
+  ⟨fun h => ⟨⟨r, h⟩, rfl⟩, fun ⟨s, h⟩ => h ▸ s.iseqv⟩
+
+/-- Lean's quotient by an equivalence relation with its map: the map is onto, and two
+elements have the same class where they are related. -/
+theorem quotientSetoid_built {α : Type} (s : Setoid α) :
+    Function.Surjective (Quotient.mk s) ∧ relKer (Quotient.mk s) = s.r :=
+  ⟨fun q => Quot.exists_rep q,
+   funext fun _ => funext fun _ => propext ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩⟩
+
 /-! Of the whole type, these are Mathlib's notions. -/
 
 theorem isSubgroup_iff [Group α] {H : Set α} : IsSubgroup H ↔ ∃ K : Subgroup α, (K : Set α) = H := Iff.rfl

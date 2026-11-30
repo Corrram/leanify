@@ -250,4 +250,16 @@ theorem proof72 : obligation72 :=
     obtain ⟨a, _, rfl⟩ := hk
     exact a.2⟩
 
+/-! The quotient by an equivalence relation: Lean's lemmas about `Quotient`. -/
+
+theorem proof73 : obligation73 := ⟨True.intro, fun _ s _ _ h => s.iseqv.symm h⟩
+theorem proof74 : obligation74 := ⟨True.intro, fun _ _ h => ⟨h.1, h.2.1 _ _, h.2.2 _ _ _⟩⟩
+theorem proof75 : obligation75 :=
+  ⟨True.intro, fun _ _ _ _ => ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩⟩
+theorem proof76 : obligation76 := ⟨True.intro, fun _ _ q => Quot.exists_rep q⟩
+theorem proof77 : obligation77 :=
+  ⟨True.intro, fun _ _ _ _ g h x y hxy => (h x).symm.trans ((congrArg g (Quotient.sound hxy)).trans (h y))⟩
+theorem proof78 : obligation78 :=
+  ⟨True.intro, fun _ _ g x => (Quot.exists_rep (g (Quotient.mk _ x))).imp fun _ h => h.symm⟩
+
 end TypeSubs.Proofs
