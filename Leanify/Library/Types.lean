@@ -95,16 +95,16 @@ def classes : List TyCon := [
   { name := w!"multiplication", lean := w!"Mul" },                                                       -- 0
   { name := w!"one", lean := w!"One", numerals := [1] },                                                 -- 1
   { name := w!"inverse", lean := w!"Inv" },                                                              -- 2
-  { name := w!"monoid", lean := w!"Monoid", gives := [0, 1] },                                           -- 3
-  { name := w!"group", lean := w!"Group", gives := [3, 2] },                                             -- 4
-  { name := w!"abelian group", lean := w!"CommGroup", gives := [4] },                                    -- 5
+  { name := w!"monoid", lean := w!"Monoid", gives := [0, 1], carried := [.mul] },                                           -- 3
+  { name := w!"group", lean := w!"Group", gives := [3, 2], carried := [.mul] },                                             -- 4
+  { name := w!"abelian group", lean := w!"CommGroup", gives := [4], carried := [.mul] },                                    -- 5
   { name := w!"addition", lean := w!"Add" },                                                             -- 6
   { name := w!"zero", lean := w!"Zero", numerals := [0] },                                               -- 7
   { name := w!"negation", lean := w!"Neg" },                                                             -- 8
   { name := w!"subtraction", lean := w!"Sub" },                                                          -- 9
-  { name := w!"ring", lean := w!"Ring", gives := [3, 6, 7, 8, 9, 23, 24] },                              -- 10
-  { name := w!"commutative ring", lean := w!"CommRing", gives := [10] },                                 -- 11
-  { name := w!"field", lean := w!"Field", gives := [11, 2], asProp := some 130 },                        -- 12
+  { name := w!"ring", lean := w!"Ring", gives := [3, 6, 7, 8, 9, 23, 24], carried := [.add, .mul] },                              -- 10
+  { name := w!"commutative ring", lean := w!"CommRing", gives := [10], carried := [.add, .mul] },                                 -- 11
+  { name := w!"field", lean := w!"Field", gives := [11, 2], asProp := some 130, carried := [.add, .mul] },                        -- 12
   { name := w!"topological space", lean := w!"TopologicalSpace" },                                       -- 13
   { name := w!"distance", lean := w!"Dist" },                                                            -- 14
   { name := w!"metric space", lean := w!"MetricSpace", gives := [13, 14] },                              -- 15
@@ -116,7 +116,7 @@ def classes : List TyCon := [
   { name := w!"finite", lean := w!"Finite", prop := true },                                              -- 21
   { name := w!"infinite", lean := w!"Infinite", prop := true },                                          -- 22
   { name := w!"numerals", lean := w!"NatCast", numerals := [2] },                                        -- 23
-  { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9] },               -- 24
+  { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9], carried := [.add] },               -- 24
   { name := w!"norm", lean := w!"Norm" },                                                                -- 25
   { name := w!"normed group", lean := w!"NormedAddCommGroup", gives := [24, 15, 25] },                   -- 26
   { name := w!"normed space", lean := w!"NormedSpace", args := [.real], needs := [26] },                 -- 27
@@ -124,9 +124,9 @@ def classes : List TyCon := [
   { name := w!"complete", lean := w!"CompleteSpace", needs := [15], prop := true },                      -- 29
   { name := w!"order", lean := w!"LE" },                                                                 -- 30
   { name := w!"strict order", lean := w!"LT" },                                                          -- 31
-  { name := w!"preorder", lean := w!"Preorder", gives := [30, 31] },                                     -- 32
-  { name := w!"partial order", lean := w!"PartialOrder", gives := [32] },                                -- 33
-  { name := w!"linear order", lean := w!"LinearOrder", gives := [33] },                                  -- 34
+  { name := w!"preorder", lean := w!"Preorder", gives := [30, 31], carried := [.le] },                                     -- 32
+  { name := w!"partial order", lean := w!"PartialOrder", gives := [32], carried := [.le] },                                -- 33
+  { name := w!"linear order", lean := w!"LinearOrder", gives := [33], carried := [.le] },                                  -- 34
   -- (over another type of the article, `par 1`: the ring or field of the scalars)
   { name := w!"module", lean := w!"Module", args := [.par 1], needs := [24], argNeeds := [10] },         -- 35
   { name := w!"finite-dimensional", lean := w!"Module.Finite", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- 36
@@ -179,8 +179,8 @@ def classes : List TyCon := [
   { name := w!"proper", lean := w!"ProperSpace", needs := [15], prop := true },                          -- 77
   { name := w!"bounded", lean := w!"BoundedSpace", needs := [15], prop := true },                        -- 78
   -- (more structures)
-  { name := w!"semigroup", lean := w!"Semigroup", gives := [0] },                                        -- 79
-  { name := w!"commutative monoid", lean := w!"CommMonoid", gives := [3] },                              -- 80
+  { name := w!"semigroup", lean := w!"Semigroup", gives := [0], carried := [.mul] },                                        -- 79
+  { name := w!"commutative monoid", lean := w!"CommMonoid", gives := [3], carried := [.mul] },                              -- 80
   { name := w!"lattice", lean := w!"Lattice", gives := [33] },                                           -- 81
   { name := w!"distributive lattice", lean := w!"DistribLattice", gives := [81] },                       -- 82
   { name := w!"complete lattice", lean := w!"CompleteLattice", gives := [81] },                          -- 83
@@ -266,7 +266,13 @@ def built : List (Nat × Codes) := [
   (111, w!"Leanify.Types.quotientGroup_built"), (112, w!"Leanify.Types.quotientRing_built"),
   (114, w!"Leanify.Types.subtype_built"),
   (116, w!"Leanify.Types.quotientSetoid_built Leanify.Types.quotientRel_built"),
-  (121, w!"Leanify.Types.prod_built")]
+  (121, w!"Leanify.Types.prod_built"),
+  -- (the structures that a subset, a subgroup, a subring and a product have from their types:
+  -- what the reading says of the inclusion and of the projections, at Lean's types)
+  (31, w!"Leanify.Types.subtype_embedding"), (32, w!"Leanify.Types.subtype_isometry"),
+  (38, w!"Leanify.Types.subgroup_incl_hom Leanify.Types.prod_fst_hom Leanify.Types.prod_snd_hom"),
+  (39, w!"Leanify.Types.subring_incl_hom Leanify.Types.prod_fst_ringHom Leanify.Types.prod_snd_ringHom"),
+  (122, w!"Leanify.Types.prod_topology")]
 
 /-- What a quotient is taken by (`Vocab.constQuot`): a normal subgroup of the group, an
 ideal of the commutative ring. -/
@@ -433,7 +439,15 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .par 2, w!"\\pi_2", w!"Leanify.Types.sndOf", [prodCls]),                                                  -- 119
   (.par 1 ⟶ .par 2 ⟶ P, w!"(#1,#2)", w!"Leanify.Types.pairOf", [prodCls]),                                        -- 120
   ((P ⟶ .par 1) ⟶ (P ⟶ .par 2) ⟶ (.par 1 ⟶ .par 2 ⟶ P) ⟶ .prop, w!"\\operatorname{Product}",
-    w!"Leanify.Types.IsProductOf", [])]                                                                           -- 121
+    w!"Leanify.Types.IsProductOf", []),                                                                           -- 121
+  -- (the topology of a product: the coarsest for which the two projections are continuous)
+  ((P ⟶ .par 1) ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{ProductTopology}",
+    w!"Leanify.Types.IsProdTopology", [cls 13, cls 13 (.par 1), cls 13 (.par 2)]),                                -- 122
+  -- (a relation that is an order)
+  (RP ⟶ .prop, w!"\\operatorname{Preorder}", w!"Leanify.Types.IsPreorderRel", []),                               -- 123
+  (RP ⟶ .prop, w!"\\operatorname{PartialOrder}", w!"Leanify.Types.IsPartialOrderRel", []),                       -- 124
+  (RP ⟶ .prop, w!"\\operatorname{LinearOrder}", w!"Leanify.Types.IsLinearOrderRel", []),                         -- 125
+  (RP ⟶ .prop, w!"\\operatorname{StrictOrder}", w!"Leanify.Types.IsStrictOrderRel", [])]                         -- 126
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -609,7 +623,11 @@ def vocab : Vocab where
   -- domain; the projections, the pairing and the law of a product)
   constIncl := (List.range table.length).map fun i =>
     if i == 113 then w!"inclusion" else if i == 118 then w!"first" else if i == 119 then w!"second"
-    else if i == 120 then w!"pair" else if i == 121 then w!"product" else []
+    else if i == 120 then w!"pair" else if i == 121 then w!"product" else if i == 114 then w!"domain"
+    -- (the structure of a subset from its type, said of the inclusion; of a subset that
+    -- carries it; and of a product from its factors, said of the two projections)
+    else if i == 31 || i == 32 then w!"induced" else if i == 38 || i == 39 then w!"induced carrier"
+    else if i == 82 || i == 94 then w!"carrier" else if i == 122 then w!"product structure" else []
   constNeeds := (table.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classes
@@ -895,6 +913,11 @@ def vocab : Vocab where
         "of a binary operation (`a neutral element $e$ for $\\star$`): `∀ x, e ⋆ x = x ∧ x ⋆ e = x`",
       operationElem phrase!"identity element" phrase!"identity elements" (fun o e => allT P fun x => and (eq (app2 o e x) x) (eq (app2 o x e) x))
         "(a neutral element)",
+      relationNoun phrase!"preorder" phrase!"preorders" (k1 123) "a relation that is reflexive and transitive (Mathlib `IsPreorder`)",
+      relationNoun phrase!"partial order" phrase!"partial orders" (k1 124) "a preorder that is antisymmetric (Mathlib `IsPartialOrder`): `Let $\\preceq$ be a partial order on $X$.`",
+      relationNoun phrase!"linear order" phrase!"linear orders" (k1 125) "a partial order in which every two elements are comparable (Mathlib `IsLinearOrder`)",
+      relationNoun phrase!"total order" phrase!"total orders" (k1 125) "(a linear order)",
+      relationNoun phrase!"strict partial order" phrase!"strict partial orders" (k1 126) "a relation that is irreflexive and transitive (Mathlib `IsStrictOrder`)",
       relationNoun phrase!"equivalence relation" phrase!"equivalence relations" (k1 115) "a relation that is reflexive, symmetric and transitive (Lean `Equivalence`; a variable for one is a `Setoid`)",
       subsetNoun phrase!"open subset" phrase!"open subsets" (k1 6) "(Mathlib `IsOpen`)",
       subsetNoun phrase!"closed subset" phrase!"closed subsets" (k1 7) "(Mathlib `IsClosed`)",

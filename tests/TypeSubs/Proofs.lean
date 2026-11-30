@@ -341,4 +341,31 @@ theorem proof115 : obligation115 := ⟨True.intro, fun _ _ _ _ => rfl⟩
 theorem proof116 : obligation116 := ⟨True.intro, fun _ _ _ h => (congrArg _ h).trans h⟩
 theorem proof117 : obligation117 := ⟨True.intro, fun _ _ _ _ h => (congrArg _ h).trans h⟩
 
+/-! The structures that a built type has from its types: Mathlib's lemmas about subgroups,
+subspaces and products. -/
+
+theorem proof118 : obligation118 := ⟨True.intro, fun _ _ _ _ ⟨φ, hφ⟩ a b => by
+  subst hφ; exact congrArg Subtype.val (φ.map_mul a b)⟩
+theorem proof119 : obligation119 := ⟨True.intro, fun _ _ _ _ ⟨φ, hφ⟩ => by subst hφ; exact φ.map_one⟩
+theorem proof120 : obligation120 := ⟨True.intro, fun _ _ _ _ ⟨φ, hφ⟩ => by subst hφ; exact φ.map_zero⟩
+theorem proof121 : obligation121 := ⟨True.intro, fun _ _ _ _ _ _ hf g hg => by
+  have : g = fun a => _ := funext hg
+  rw [this]; exact hf.comp continuous_subtype_val⟩
+theorem proof122 : obligation122 := ⟨True.intro, fun _ _ _ _ hf a b => hf.dist_eq a b⟩
+theorem proof123 : obligation123 := ⟨True.intro, fun G _ H _ _ hf => ⟨MonoidHom.fst G H, (funext hf).symm⟩⟩
+theorem proof124 : obligation124 := ⟨True.intro, fun _ _ _ _ p q => mul_comm p q⟩
+theorem proof125 : obligation125 := ⟨True.intro, fun _ _ _ _ p => add_zero p⟩
+theorem proof126 : obligation126 := ⟨True.intro, fun _ _ _ _ f hf => by
+  have : f = Prod.fst := funext hf
+  rw [this]; exact continuous_fst⟩
+
+/-! A structure named with its symbols, and a relation that is an order. -/
+
+theorem proof127 : obligation127 := ⟨True.intro, fun _ _ x y z => mul_assoc x y z⟩
+theorem proof128 : obligation128 := ⟨True.intro, fun _ _ _ _ _ ⟨φ, hφ⟩ x y => by subst hφ; exact φ.map_mul x y⟩
+theorem proof129 : obligation129 := ⟨True.intro, fun _ _ a b c => mul_add a b c⟩
+theorem proof130 : obligation130 := ⟨True.intro, fun _ _ _ _ _ h => le_trans h.1 h.2⟩
+theorem proof131 : obligation131 := ⟨True.intro, fun _ _ h x y hxy => h.antisymm x y hxy.1 hxy.2⟩
+theorem proof132 : obligation132 := ⟨True.intro, fun _ _ h => { refl := h.1, trans := h.2 }⟩
+
 end TypeSubs.Proofs

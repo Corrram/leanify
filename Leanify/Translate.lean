@@ -687,6 +687,37 @@ where
             unless ← given.anyM (fun cj => isDefEq e cj) do keep := keep ++ [h]
         some <$> hyps C' ls' keep body
     under asked
+  /-- Whether a hypothesis of a built type about one of its structures (the inclusion of a
+  domain is an embedding, an isometry, a homomorphism; the projections of a product are
+  homomorphisms, its topology is the product topology: constants with such a role,
+  `Vocab.constIncl`) is what a theorem of the constant says of Lean's type
+  (`Vocab.constBuilt`). -/
+  inducedByTheorem (C : Ctx) (ls : List Expr) (h : Tm) : TermElabM Bool := do
+    let rec head : Tm → Option Nat
+      | .app f _ => head f
+      | .constAt i _ => some i
+      | _ => none
+    let some i := head h | return false
+    unless [w!"induced", w!"induced carrier", w!"product structure"].contains (C.vocab.constIncl.getD i []) do return false
+    let e ← try instantiateMVars (← term { C with names := [] } ls h) catch _ => return false
+    for thmName in ((C.vocab.constBuilt.getD i []).splitOn 32).filter (!·.isEmpty) do
+      let saved ← saveState
+      let ok ← try
+          let thm ← leanConst "the theorem of a built type" thmName
+          let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+          if ← isDefEq stmt e then
+            let mut all := true
+            for m in ms do
+              unless ← m.mvarId!.isAssigned do
+                match ← synthInstance? (← inferType m) with
+                | some inst => unless ← isDefEq m inst do all := false
+                | none => all := false
+            pure all
+          else pure false
+        catch _ => pure false
+      if ok then return true
+      saved.restore
+    return false
   /-- The type that `$X\times Y$` binds, stated as Lean's product. The reading binds a type
   `P` with the class of two projections and a pairing at the two types, and the hypothesis
   that the three make it the product, said by a constant that only this reading writes
@@ -724,7 +755,9 @@ where
         match h with
         | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
         | .tt => pure ()
-        | _ => keep := keep ++ [h]
+        -- (what the reading says of a structure of the type, that it is the one from the
+        -- types it is built from: a theorem about Lean's type, left out)
+        | _ => unless ← inducedByTheorem C' ls' h do keep := keep ++ [h]
     for m in ms do
       unless ← m.mvarId!.isAssigned do return none
     some <$> hyps C' ls' keep body
@@ -739,7 +772,8 @@ where
     let .imp cl body := b | return none
     let ps := parts cl
     let thmOf : Tm → Codes
-      | .app (.app (.constAt i _) _) _ => C.vocab.constBuilt.getD i []
+      | .app (.app (.constAt i _) _) _ =>
+        if C.vocab.constIncl.getD i [] == w!"domain" then C.vocab.constBuilt.getD i [] else []
       | _ => []
     let some k := ps.findIdx? (fun h => !(thmOf h).isEmpty) | return none
     let some (.app _ N) := ps[k]? | return none
@@ -784,7 +818,9 @@ where
         match h with
         | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
         | .tt => pure ()
-        | _ => keep := keep ++ [h]
+        -- (what the reading says of a structure of the type, that it is the one from the
+        -- types it is built from: a theorem about Lean's type, left out)
+        | _ => unless ← inducedByTheorem C' ls' h do keep := keep ++ [h]
     some <$> hyps C' ls' keep body
   /-- A variable for a subset that has a structure, stated as the structure. `∀ H : Set G,
   IsSubgroup H → φ H` is written `∀ H : Subgroup G, φ ↑H`, and `∀ N : Set G, IsNormalIn

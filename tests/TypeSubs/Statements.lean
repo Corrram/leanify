@@ -163,10 +163,11 @@ example : claim62 = (∀ (G : Type) [Group G] (H : Subgroup G) (f : ↥H → ↥
 example : claim63 = (∀ (X : Type) (A : Set X) (a : ↥A) (f : ↥A → ↥A), ((f a : ↥A) : X) ∈ A) := rfl
 
 /-! A definition about a map on a subset: a Lean definition for every type with an inclusion
-into `X` that is the domain of some set, used at the subtype -/
+into `X` that is the domain of some set and has its distances from `X` (the inclusion is an
+isometry), used at the subtype -/
 
-example : @shrinking = fun (X : Type) [MetricSpace X] {S : Type} [Incl X S] (f : S → S) =>
-    ∃ A : Set X, IsDomainOf (inclOf : S → X) A ∧
+example : @shrinking = fun (X : Type) [MetricSpace X] {S : Type} [Incl X S] [MetricSpace S] (f : S → S) =>
+    ∃ A : Set X, (IsDomainOf (inclOf : S → X) A ∧ Isometry (inclOf : S → X)) ∧
       ∀ a b : S, Dist.dist (inclOf (f a) : X) (inclOf (f b)) ≤ Dist.dist (inclOf a : X) (inclOf b) := rfl
 example : claim64 = (∀ (X : Type) [MetricSpace X] (A : Set X) (f : ↥A → ↥A), shrinking X f →
     ∀ a b : ↥A, Dist.dist ((f (f a) : ↥A) : X) (f (f b)) ≤ Dist.dist (a : X) b) := rfl
@@ -330,5 +331,41 @@ result uses comes after the type that an earlier one has taken from the text -/
 
 example : claim116 = (∀ (W : Type) (x : W) (r : W → W), r x = x → r (r x) = x) := rfl
 example : claim117 = (∀ (W : Type) (_ y : W) (r : W → W), r y = y → r (r y) = y) := rfl
+
+/-! ## The structures that a built type has from its types: a subgroup as a type is the
+group `↥H`, a subring the ring `↥S`, a subset of a space has Lean's subspace topology and
+distances, and a product Lean's structures of a product. What the reading says of the
+inclusion and of the projections is a theorem about these types, and is left out -/
+
+example : claim118 = (∀ (G : Type) [Group G] (H : Subgroup G) (f : ↥H → ↥H), IsGroupHom f →
+    ∀ a b : ↥H, ((f (a * b) : ↥H) : G) = ((f a * f b : ↥H) : G)) := rfl
+example : claim119 = (∀ (G : Type) [Group G] (H : Subgroup G) (f : ↥H → G), IsGroupHom f → f 1 = 1) := rfl
+example : claim120 = (∀ (R : Type) [Ring R] (S : Subring R) (f : ↥S → R), IsRingHom f → f 0 = 0) := rfl
+example : claim121 = (∀ (X : Type) [TopologicalSpace X] (Y : Type) [TopologicalSpace Y] (A : Set X)
+    (f : X → Y), Continuous f → ∀ g : ↥A → Y, (∀ a : ↥A, g a = f a) → Continuous g) := rfl
+example : claim122 = (∀ (X : Type) [MetricSpace X] (A : Set X) (f : ↥A → ↥A), Isometry f →
+    ∀ a b : ↥A, Dist.dist ((f a : ↥A) : X) (f b) = Dist.dist (a : X) b) := rfl
+example : claim123 = (∀ (G : Type) [Group G] (H : Type) [Group H] (f : G × H → G),
+    (∀ p : G × H, f p = p.1) → IsGroupHom f) := rfl
+example : claim124 = (∀ (G : Type) [CommGroup G] (H : Type) [CommGroup H] (p q : G × H), p * q = q * p) := rfl
+example : claim125 = (∀ (R : Type) [Ring R] (S : Type) [Ring S] (p : R × S), p + 0 = p) := rfl
+example : claim126 = (∀ (X : Type) [TopologicalSpace X] (Y : Type) [TopologicalSpace Y] (f : X × Y → X),
+    (∀ p : X × Y, f p = p.1) → Continuous f) := rfl
+
+/-! A structure named with the symbols of its notation: the structure, and its own
+operations and order where the symbols stand -/
+
+example : claim127 = (∀ (G : Type) [Group G] (x y z : G), x * y * z = x * (y * z)) := rfl
+example : claim128 = (∀ (G : Type) [Group G] (H : Type) [Group H] (f : G → H), IsGroupHom f →
+    ∀ x y : G, f (x * y) = f x * f y) := rfl
+example : claim129 = (∀ (R : Type) [CommRing R] (a b c : R), a * (b + c) = a * b + a * c) := rfl
+example : claim130 = (∀ (P : Type) [PartialOrder P] (x y z : P), x ≤ y ∧ y ≤ z → x ≤ z) := rfl
+
+/-! A relation that is an order: Mathlib's property of the relation -/
+
+example : claim131 = (∀ (X : Type) (r : X → X → Prop), IsPartialOrder X r →
+    ∀ x y : X, r x y ∧ r y x → x = y) := rfl
+example : claim132 = (∀ (X : Type) (r : X → X → Prop),
+    ((∀ x, r x x) ∧ ∀ x y z, r x y → r y z → r x z) → IsPreorder X r) := rfl
 
 end TypeSubs.Stated

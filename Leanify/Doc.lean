@@ -1279,6 +1279,33 @@ def formulaAt (ts : List PTok) : Option (List PTok × List PTok) :=
     | [] => none)
   | [] => none
 
+/-- `Let $(G,\star)$ be a group.`, `a ring $(R,\oplus,\odot)$`, `a partially ordered set
+$(P,\preceq)$`: a structure named with the symbols of its notation. The sentence with the
+letter alone (`Let $G$ be a group.`), the letter, and the symbols in their order. -/
+def tupleBinder (ts : List PTok) : Option (List PTok × Nat × List Tok) :=
+  let toks := ts.map fun (p : PTok) => p.tok
+  -- (the symbols after the letter, each after a comma, up to the closing parenthesis: with
+  -- the number of tokens read)
+  let rec syms : Nat → List Tok → List Tok → Option (List Tok × Nat)
+    | 0, _, _ => none
+    | f + 1, .msym 44 :: .lbrace :: t :: .rbrace :: rest, acc => (syms f rest (acc ++ [t])).map fun (r, n) => (r, n + 4)
+    | f + 1, .msym 44 :: t :: rest, acc => (syms f rest (acc ++ [t])).map fun (r, n) => (r, n + 2)
+    | _ + 1, .msym 41 :: .mclose :: _, acc => if acc.isEmpty then none else some (acc, 1)
+    | _, _, _ => none
+  (List.range toks.length).findSome? fun i =>
+    match toks.drop i with
+    | .mopen :: .msym 40 :: .mvar x :: rest =>
+      (syms (rest.length + 1) rest []).bind fun (ss, n) =>
+        let symbol (t : Tok) : Bool := match t with
+          | .cmd _ => true
+          | .msym c => c == 43 || c == 42
+          | _ => false
+        if !ss.all symbol then none else
+        match ts[i + 2]? with
+        | some px => some (ts.take (i + 1) ++ [px] ++ ts.drop (i + 3 + n), x, ss)
+        | none => none
+    | _ => none
+
 /-- `For $x\in X$ let $\bar{x}=e$.` (`\tilde x`, `\overline{x}`, …; `set`, `define`, `put`): a
 decoration over the variable of the sentence, defined as a map. The sentence with the
 decoration applied to the variable, `$\bar(x)=e$`, which defines the symbol. -/
@@ -4963,11 +4990,11 @@ if $f(x)=f(y)$.`) uses the variables that the notation's right side names. -/
 def symUses (st : St) (m : MT) : List Codes :=
   let known (v : Codes) : Bool := st.envBinders.any (·.name == v) || st.fixed.any (·.2.name == v)
   (symsOf 64 m).eraseDups.flatMap fun n =>
-    if known n then [n]
-    else if st.globs.zipIdx.any fun (g, i) => g.key == n && Elab.visibleIn st i then []
-    else match st.symMacroFor n with
-      | some c => (namesIn 64 c.body).eraseDups.filter known
-      | none => []
+    if known n then [n] else
+    let defined := st.globs.zipIdx.any fun (g, i) => g.key == n && Elab.visibleIn st i
+    match st.symMacroFor n with
+    | some c => if c.env.isSome || !defined then (namesIn 64 c.body).eraseDups.filter known else []
+    | none => []
 
 /-- The sequences of the scope among the free identifiers `ids` of a formula `m`: the
 term `x_1` of a sequence `x` is `x`; and the variables of the scope whose name has a
@@ -5444,13 +5471,19 @@ def newProduct (ta tb : Ty) : M (Option BindInfo) := do
     | _ => pure [63]
   let name : Codes := w!"\\@P" ++ (← nameOf ta) ++ w!"\\times " ++ (← nameOf tb)
   let cls : Ty := .tapp (.tapp (.tapp (.tcon tc) ta) tb) (.par 0)
-  let k ← Elab.bindType name [cls]
+  -- (with the structures that the product has from its factors, `Elab.inducedOnProduct`)
+  let induced ← Elab.inducedOnProduct ta tb
+  let k ← Elab.bindType name ([cls] ++ induced.map (·.1))
   let P := Ty.tvar k
   Elab.ensureMaps (.fn P ta)
   Elab.ensureMaps (.fn P tb)
   let c (i : Nat) : Tm := .constAt i [P, ta, tb]
+  let says : List Tm := induced.flatMap fun ((ic, i, both) : Ty × Nat × Bool) =>
+    [Tm.inst (ic.instPars [P])] ++
+      (if both then [Tm.app (.app (.constAt i [P, ta, tb]) (c cF)) (c cS)]
+       else [Tm.app (.constAt i [P, ta]) (c cF), Tm.app (.constAt i [P, tb]) (c cS)])
   pure (some ⟨name, .kind k, some (.lam (.kind k) .tt
-    (.and (.inst (cls.instPars [P])) (.app (.app (.app (c cP) (c cF)) (c cS)) (c cM))))⟩)
+    (says.foldl Tm.and (.and (.inst (cls.instPars [P])) (.app (.app (.app (c cP) (c cF)) (c cS)) (c cM)))))⟩)
 
 /-- The binders of the products that the formulas `ms` write and that the binders `known` do
 not have yet: of two types, or of two sets of objects, at least one of them a type of the
@@ -12613,7 +12646,20 @@ def bindDomains (envs : List (Codes × Nat)) (s : Sentence) (c0 : CState) (cands
     if domainBound s c' g then c' else
     let b := compileOneWith true envs c' { s with toks := Notation.domainBinder g pos }
     match b.outcomesRev.head? with
-    | some (.compiled _ _) => { b with idx := c'.idx, outcomesRev := c'.outcomesRev, proofs := c'.proofs }
+    | some (.compiled _ _) =>
+      -- (the structures that the domain has from the type of its objects, with which
+      -- `Elab.bindType` has bound it: the binder says of each that it is the one from that
+      -- type, `Elab.domainInduced`)
+      let name : Codes := 92 :: Notation.domainName g
+      let st := b.st
+      let envBinders := st.envBinders.map fun (bi : BindInfo) =>
+        match bi.name == name, bi.ty, bi.pred with
+        | true, .kind k, some (.lam t d body) =>
+          (match ((Elab.domainInduced k).run.run st).1 with
+          | .ok hs => { bi with pred := some (.lam t d (hs.foldl (fun acc h => if acc.conjuncts.contains h then acc else Tm.and acc h) body)) }
+          | .error _ => bi)
+        | _, _, _ => bi
+      { b with st := { st with envBinders }, idx := c'.idx, outcomesRev := c'.outcomesRev, proofs := c'.proofs }
     | _ => c') c0
 
 open Compile in
@@ -12771,7 +12817,7 @@ def compileOneBody (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
             let has (ws : Codes) : Bool := (List.range (msg.length + 1)).any fun i => ws.isPrefixOf (msg.drop i)
             if has w!"as a domain" && has w!"was bound without it" then
               { r2 with outcomesRev := .failed ⟨E.finding, (msg.takeWhile (· != 58)) ++
-                  w!": a subset as the domain or the codomain of a map is read as a domain of its own, with the elements of the subset and without the structure of the type around it (its topology, its operations), and this sentence asks for that structure there. Say it of a map of the whole type where that is meant ($f\\colon X\\to Y$)"⟩ :: before }
+                  w!": a subset as the domain or the codomain of a map is read as a domain of its own. It has the topology and the distances of the type around it, and its operations where the result has bound it as a subgroup or a subring of that type; this sentence asks for a structure that it does not have so. Say it of a map of the whole type where that is meant ($f\\colon X\\to Y$)"⟩ :: before }
             else r2
           | _ => r2)
   -- (a noun for a tuple where it binds no tuple: said of a tuple, after `there is`, or
@@ -12804,6 +12850,32 @@ def compileOneBody (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
       | none => r
   | [] => r
 
+/-- The notations that a structure named with its symbols gives them (`Let $(G,\star)$ be a
+group.`: `$x\star y$` is the product in `G`): for the classes `cls` of the type and the
+symbols in their order, by the notation that the first class with as many names is written
+with (`TyCon.carried`). A symbol of the vocabulary for that notation (`+`, `\cdot`, `\le`)
+stands for itself. None where a symbol does not fit. -/
+def tupleMacros (V : Vocab) (k : Nat) (cls : List Ty) (ss : List Tok) : Option (List SymMacro) := do
+  let ops ← cls.findSome? fun c => match c.conApp with
+    | some (k, _) => ((V.tycons[k]?).map (·.carried)).bind fun ops => if ops.length == ss.length && !ops.isEmpty then some ops else none
+    | none => none
+  let l : MT := .id w!"\\@slot0"
+  let r : MT := .id w!"\\@slot1"
+  let ms ← (ss.zip ops).mapM fun ((t, op) : Tok × OpKey) =>
+    let own : Bool := match t, op with
+      | .msym 43, .add => true
+      | .msym 42, .mul => true
+      | .cmd c, .mul => c == w!"cdot"
+      | .cmd c, .le => c == w!"le" || c == w!"leq"
+      | _, _ => false
+    if own then some none else
+    match t, op with
+    | .cmd c, .mul => if Math.opSyms.contains c then some (some ({ sym := [92] ++ c, left := w!"\\@slot0", right := w!"\\@slot1", body := .mul l r, on := some k } : SymMacro)) else none
+    | .cmd c, .add => if Math.opSyms.contains c then some (some { sym := [92] ++ c, left := w!"\\@slot0", right := w!"\\@slot1", body := .add l r, on := some k }) else none
+    | .cmd c, .le => if Math.relSyms.contains c then some (some { sym := [92] ++ c, left := w!"\\@slot0", right := w!"\\@slot1", body := .chain l [(.le, r)], on := some k }) else none
+    | _, _ => none
+  pure (ms.filterMap id)
+
 open Compile in
 /-- A sentence, read (`compileOneBody`), also in two forms that define an object by what
 is said of it:
@@ -12823,6 +12895,28 @@ def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
   match r.outcomesRev.head? with
   | some (.compiled _ _) => r
   | _ =>
+    -- (`Let $(G,\star)$ be a group.`: the structure, with its notation for the symbols)
+    -- (every such structure of the sentence, `Let $(G,\star)$ and $(H,\diamond)$ be groups.`)
+    let rec tuples : Nat → List PTok → List (Nat × List Tok) → List PTok × List (Nat × List Tok)
+      | 0, ts, acc => (ts, acc)
+      | f + 1, ts, acc => match Notation.tupleBinder ts with
+        | some (ts', x, ss) => tuples f ts' (acc ++ [(x, ss)])
+        | none => (ts, acc)
+    let (toks, structs) := tuples 4 s.toks []
+    let named : Option CState := if structs.isEmpty then none else
+      let r2 := compileOneBody envs c { s with toks := toks }
+      match r2.outcomesRev.head? with
+      | some (.compiled _ _) =>
+        let bound : List BindInfo := r2.st.envBinders ++ r2.st.fixed.map fun (e : Nat × BindInfo) => e.2
+        let of (xs : Nat × List Tok) : Option (List SymMacro) :=
+          (bound.findSome? fun (b : BindInfo) => match b.ty with
+            | .kind k => if b.name == [xs.1] then some k else none
+            | _ => none).bind fun k =>
+              tupleMacros r2.st.vocab k (((r2.st.tyVars[k]?).map fun (e : Codes × List Ty) => e.2).getD []) xs.2
+        (structs.mapM of).map fun (ms : List (List SymMacro)) =>
+          { r2 with st := { r2.st with symMacros := r2.st.symMacros ++ ms.flatten } }
+      | _ => none
+    if let some r2 := named then r2 else
     match ((Notation.relationDef s.toks).orElse fun _ => Notation.operationDef s.toks).orElse fun _ =>
         Notation.decorDef s.toks with
     | some toks =>

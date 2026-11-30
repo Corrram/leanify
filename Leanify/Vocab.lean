@@ -323,6 +323,12 @@ structure TyCon where
   /-- The numerals that are elements of a type of this class: `[1]` (`One`), `[0]` (`Zero`),
   and `[2]` for every numeral from `2` on (`NatCast`). -/
   numerals : List Nat := []
+  /-- The notation that a structure of this class is written with, in the order in which a
+  sentence names the symbols for it (`Let $(G,\star)$ be a group.`: the multiplication; `a
+  ring $(R,\oplus,\odot)$`: the addition, then the multiplication; `a partially ordered set
+  $(P,\preceq)$`: the order). A symbol without a meaning of its own that stands there is a
+  notation for it. Empty where no sentence names symbols. -/
+  carried : List OpKey := []
   /-- The types that the class takes before the type it is a structure on (`NormedSpace ℝ E`:
   `[real]`). `par 1` is another type of the article (`Module K V`: the ring or field `K`
   that a module is over), named where the type is bound (`a vector space over $K$`). -/
@@ -423,7 +429,14 @@ structure Vocab where
   inclusion, and the class that the constant needs is the class of such types. `first`,
   `second`, `pair`: the two projections and the pairing of the product of two types
   (`$X\times Y$`), whose class is the one that they need; `product`: the statement that the
-  three make a type the product. Empty for the other constants. -/
+  three make a type the product; `domain`: that an inclusion makes a type the domain of a
+  set. A structure that such a type has from the types it is built from: `induced`, said of
+  a map between two types of one class, is said of the inclusion of every domain into a type
+  of that class (an embedding of topological spaces, an isometry); `induced carrier` of the
+  inclusion of a domain whose set a constant of the role `carrier` says to carry the
+  structure (a homomorphism, of a subgroup), and of the two projections of a product;
+  `product structure`, said of two projections, of those of a product (its topology).
+  Empty for the other constants. -/
   constIncl : List Codes := []
   /-- The Lean meaning of each base type: the name of the type and of an element of it
   (`Complex`, `Leanify.Complex.zero`). -/

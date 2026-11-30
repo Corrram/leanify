@@ -383,6 +383,19 @@ theorem quotientRing_built [CommRing α] (I : Ideal α) :
   ⟨⟨Ideal.Quotient.mk I, rfl⟩, Ideal.Quotient.mk_surjective, by
     ext x; exact Ideal.Quotient.eq_zero_iff_mem⟩
 
+/-- The structures of Lean's subtype are those from the type around it: the topology of a
+subset is the one that its inclusion induces, its distances are those of the points, and a
+subgroup or a subring has the operations of the group or the ring. What the reading of a set
+as a domain says of the inclusion, for each structure that it binds the domain with. -/
+theorem subtype_embedding {β : Type} [TopologicalSpace β] (p : β → Prop) :
+    Topology.IsEmbedding (inclOf : Subtype p → β) := Topology.IsEmbedding.subtypeVal
+theorem subtype_isometry {β : Type} [MetricSpace β] (p : β → Prop) :
+    IsIsometry (inclOf : Subtype p → β) := isometry_subtype_coe
+theorem subgroup_incl_hom {β : Type} [Group β] (H : Subgroup β) :
+    IsGroupHom (inclOf : ↥H → β) := ⟨H.subtype, rfl⟩
+theorem subring_incl_hom {β : Type} [Ring β] (S : Subring β) :
+    IsRingHom (inclOf : ↥S → β) := ⟨S.subtype, rfl⟩
+
 /-- A type whose elements are the pairs of an object of `α` and an object of `β`: its two
 projections and its pairing. The product `$X\times Y$` of two types of an article is such a
 type; Lean's `α × β` is one. -/
@@ -412,6 +425,33 @@ def IsProductOf {γ α β : Type} (p₁ : γ → α) (p₂ : γ → β) (m : α 
 theorem prod_built {α β : Type} :
     IsProductOf (fstOf (β := β) : α × β → α) (sndOf (α := α) : α × β → β) (pairOf : α → β → α × β) :=
   ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩
+
+/-- The topology of a type with two projections is the product topology: the coarsest for
+which both projections are continuous. -/
+def IsProdTopology {γ α β : Type} [tγ : TopologicalSpace γ] [TopologicalSpace α] [TopologicalSpace β]
+    (p₁ : γ → α) (p₂ : γ → β) : Prop :=
+  tγ = TopologicalSpace.induced p₁ inferInstance ⊓ TopologicalSpace.induced p₂ inferInstance
+
+/-- The structures of Lean's product are those of its factors: the product topology, and the
+operations of two groups or two rings in each component (the projections are
+homomorphisms). -/
+theorem prod_topology {α β : Type} [TopologicalSpace α] [TopologicalSpace β] :
+    IsProdTopology (fstOf (β := β) : α × β → α) (sndOf (α := α) : α × β → β) := rfl
+theorem prod_fst_hom {α β : Type} [Group α] [Group β] :
+    IsGroupHom (fstOf (β := β) : α × β → α) := ⟨MonoidHom.fst α β, rfl⟩
+theorem prod_snd_hom {α β : Type} [Group α] [Group β] :
+    IsGroupHom (sndOf (α := α) : α × β → β) := ⟨MonoidHom.snd α β, rfl⟩
+theorem prod_fst_ringHom {α β : Type} [Ring α] [Ring β] :
+    IsRingHom (fstOf (β := β) : α × β → α) := ⟨RingHom.fst α β, rfl⟩
+theorem prod_snd_ringHom {α β : Type} [Ring α] [Ring β] :
+    IsRingHom (sndOf (α := α) : α × β → β) := ⟨RingHom.snd α β, rfl⟩
+
+/-- A relation that is a preorder, a partial order, a linear order or a strict partial order
+(Mathlib's `IsPreorder`, `IsPartialOrder`, `IsLinearOrder`, `IsStrictOrder`). -/
+abbrev IsPreorderRel (r : α → α → Prop) : Prop := IsPreorder α r
+abbrev IsPartialOrderRel (r : α → α → Prop) : Prop := IsPartialOrder α r
+abbrev IsLinearOrderRel (r : α → α → Prop) : Prop := IsLinearOrder α r
+abbrev IsStrictOrderRel (r : α → α → Prop) : Prop := IsStrictOrder α r
 
 /-- The relation of a map: two elements have the same value. The reading of a quotient by
 an equivalence relation says with it which relation the map of the quotient has. -/

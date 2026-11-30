@@ -375,6 +375,13 @@ one rule for each construction of the core language:
   is left out. The reading with `P` implies it by taking Lean's product, and every such
   `P` is that product up to a bijection that commutes with the projections. The constants
   are named by the vocabulary by their roles (`Vocab.constIncl`);
+* a structure that a domain or a product has from its types (the topology and the distances
+  of a subset, the operations of a subgroup or a subring, the operations and the topology
+  of a product) is a class of the bound type with the hypothesis that the inclusion, or the
+  projections, carry it (`Topology.IsEmbedding ι`, `IsGroupHom ι`, `IsProdTopology π₁ π₂`).
+  At Lean's type the class is Mathlib's instance, found by synthesis, and the hypothesis
+  is a theorem of the model, with which it is left out; where there is no instance, no
+  statement is written;
 * a part of a statement that is `True` is left out (`p ∧ True` is `p`; `p → True` and
   `∀ x, True` are `True`): what a subset of the whole type says of its elements;
 * everything else is the Lean construction of the same name.

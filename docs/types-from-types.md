@@ -168,11 +168,55 @@ subjects:
    is step 5; operations of other arities; `$x^*$`, `$x'$`.
 5. **A class of the vocabulary on such a domain**: the topology that a subset has from its
    space, a subgroup as a group, a structure that the article shows (its obligations are
-   the axioms of the class).
+   the axioms of the class). Built (below): the structures that a subset as a domain and a
+   product have from their types; a structure named with the symbols of its notation
+   (`Let $(G,\star)$ be a group.`); a relation that is an order. Open: the topology of a
+   quotient by an equivalence relation, and `$G/N$` as a case of that quotient with the
+   group that the classes are; the claim that an operation makes a set a group, a monoid, a
+   ring (stated by Mathlib's structure with that operation), and the structure used after
+   that claim.
 
 Outside this plan: recursion on the shape of an object, families of types, categories.
 
 ## Decisions
+
+Built on 2026-12-01, structures on built types (the first part of step 5).
+
+*What a built type has from its types is in a table.* A constant of the vocabulary that is
+said of maps between two types of one class has a role (`Vocab.constIncl`): `induced` (an
+embedding of topological spaces, an isometry) is said of the inclusion of every domain;
+`induced carrier` (a homomorphism of groups, of rings) of the inclusion of a domain whose
+set the result has bound with a constant of the role `carrier` for that class (a subgroup,
+a subring), and of the two projections of a product; `product structure` (the product
+topology) of the two projections together. A domain or a product is bound with each class
+that such a constant names and that its types have, and with the hypothesis that the
+constant holds. That hypothesis says which structure it is: there is one topology on a
+subset for which the inclusion is an embedding, and one group on a product for which both
+projections are homomorphisms. The reader names no class and no constant; a structure
+without such a constant is not on the built type (a distance on a product, which is the
+article's to choose). A class that another of them gives is not bound a second time (a
+subset of a metric space has its distances, and its topology from them).
+
+*The translator.* A class of a built type is Mathlib's instance at Lean's type (`↥A`, `↥H`
+for a variable for a subgroup, `X × Y`), found by instance synthesis, and each hypothesis
+with one of these roles is a theorem of the model about that type
+(`Leanify.Types.subtype_embedding`, `subgroup_incl_hom`, `prod_topology`, …), with which it
+is left out. Where Lean has no instance (a set that is not a variable for a subgroup), no
+statement is written.
+
+*Operations on elements of a domain.* A variable of a domain is read as the object that it
+is. Of elements of one domain that has the notation itself, an operation with a value in
+the type is the operation of the domain, and its value the object of that element
+(`ι (a * b)`): the two are the same object since the structure is the induced one, and
+the value is then known to lie in the domain, so `$f(ab)$` is read for a map `f` on a
+subgroup.
+
+*A structure named with its symbols* (`Let $(G,\star)$ be a group.`) is the sentence with
+the letter alone, and for each symbol a notation (`Elab.SymMacro`) for the notation that
+the class is written with (`TyCon.carried`: the multiplication of a group; the addition,
+then the multiplication, of a ring; the order). The notation is that of the type: it is
+read between elements of it, or of a subset of it as a domain. A notation that a result
+declares comes before a definition of the article with the same symbol.
 
 Built on 2026-11-30, operations, relations and notation of the article (step 4).
 

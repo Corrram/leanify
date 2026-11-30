@@ -828,6 +828,11 @@ example : ∀ {α : Type} {β : Type} {γ : Type} [(((Leanify.Types.Pairs β) γ
 example : ∀ {α : Type} {β : Type} {γ : Type} [(((Leanify.Types.Pairs β) γ) α)], (α → γ) := @Leanify.Types.sndOf
 example : ∀ {α : Type} {β : Type} {γ : Type} [(((Leanify.Types.Pairs β) γ) α)], (β → (γ → α)) := @Leanify.Types.pairOf
 example : ∀ {α : Type} {β : Type} {γ : Type} , ((α → β) → ((α → γ) → ((β → (γ → α)) → Prop))) := @Leanify.Types.IsProductOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(TopologicalSpace α)] [(TopologicalSpace β)] [(TopologicalSpace γ)], ((α → β) → ((α → γ) → Prop)) := @Leanify.Types.IsProdTopology
+example : ∀ {α : Type} , ((α → (α → Prop)) → Prop) := @Leanify.Types.IsPreorderRel
+example : ∀ {α : Type} , ((α → (α → Prop)) → Prop) := @Leanify.Types.IsPartialOrderRel
+example : ∀ {α : Type} , ((α → (α → Prop)) → Prop) := @Leanify.Types.IsLinearOrderRel
+example : ∀ {α : Type} , ((α → (α → Prop)) → Prop) := @Leanify.Types.IsStrictOrderRel
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -1112,12 +1117,21 @@ example := @Leanify.Types.isPrimeIdealOf_univ
 example := @Leanify.Types.isMaximalIdealOf_univ
 example := @Leanify.Types.isSubring_iff
 example := @Leanify.Types.isEquivalence_iff
+example := @Leanify.Types.subtype_embedding
+example := @Leanify.Types.subtype_isometry
+example := @Leanify.Types.subgroup_incl_hom
+example := @Leanify.Types.prod_fst_hom
+example := @Leanify.Types.prod_snd_hom
+example := @Leanify.Types.subring_incl_hom
+example := @Leanify.Types.prod_fst_ringHom
+example := @Leanify.Types.prod_snd_ringHom
 example := @Leanify.Types.quotientGroup_built
 example := @Leanify.Types.quotientRing_built
 example := @Leanify.Types.subtype_built
 example := @Leanify.Types.quotientSetoid_built
 example := @Leanify.Types.quotientRel_built
 example := @Leanify.Types.prod_built
+example := @Leanify.Types.prod_topology
 
 /-! ## `orthogonalpolynomials` -/
 

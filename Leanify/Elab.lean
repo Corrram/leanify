@@ -208,6 +208,9 @@ structure SymMacro where
   right : Codes
   body : MT
   env : Option Nat := none
+  /-- The type whose notation the symbol is (`Let $(G,\star)$ be a group.`: of `G`), where it
+  is that of one type: between two of its elements, or of a subset of it as a domain. -/
+  on : Option Nat := none
   deriving Repr, Lean.ToExpr, Inhabited
 
 /-- A hypothesis of a result or a proof: `Assume that …`, or the heading of a case. -/
@@ -768,12 +771,72 @@ def isBase : Ty → Bool
   | .base _ | .tvar _ => true
   | _ => false
 
+/-- Whether a term names the constant `i`. -/
+def namesConst (i : Nat) : Nat → Tm → Bool
+  | 0, _ => false
+  | f + 1, t => match t with
+    | .constAt j _ => i == j
+    | .app g x => namesConst i f g || namesConst i f x
+    | .lam _ d b => namesConst i f d || namesConst i f b
+    | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y
+    | .and x y | .or x y | .imp x y | .iff x y | .guard x y => namesConst i f x || namesConst i f y
+    | .neg x | .abs x | .powNat x _ | .not x => namesConst i f x
+    | .all _ b | .ex _ b | .the _ b => namesConst i f b
+    | _ => false
+
+/-- The structures that a set of objects of the type `tx`, as a domain, has from that type:
+each as its class at the new type (`par 0`), with the constant that says of the inclusion
+that the structure is the one from `tx` (`Vocab.constIncl`, the roles `induced` and `induced
+carrier`: the constant is said of a map between two types of one class, `Embedding` of two
+topological spaces, `Isometry`, `GroupHom`). `induced`: of every subset (its topology, its
+distances). `induced carrier`: of a subset that its binder says to be one that carries the
+structure (`setPred` names a constant of the role `carrier` for that class: a subgroup is a
+group, a subring a ring). A class that another of them gives is not a second structure. -/
+def inducedOnDomain (tx : Ty) (setPred : Option Tm) : M (List (Ty × Nat)) := do
+  let st ← get
+  let V := st.vocab
+  let have_ := V.classesAt (st.tyVars.map (·.2)) tx
+  let cands : List (Ty × Nat) := (V.constIncl.zipIdx.filterMap fun ((r, i) : Codes × Nat) =>
+    if r != w!"induced" && r != w!"induced carrier" then none else
+    match (V.constNeeds.lookup i).getD [] with
+    | [c0, c1] =>
+      -- (a class of one type, on both sides: the same structure)
+      match c0.conApp, c1.conApp with
+      | some (c, [.par 0]), some (c', [.par 1]) =>
+        if c != c' || !V.givesClass have_ (c1.instPars [.par 0, tx]) then none else
+        if r == w!"induced" then some (c0, i) else
+        -- (the set carries the structure: its binder says so)
+        let carrier := V.constIncl.zipIdx.any fun ((r', j) : Codes × Nat) => r' == w!"carrier" &&
+          ((V.constNeeds.lookup j).getD []).any (fun n => (n.conApp.map (·.1)) == some c) &&
+          (setPred.any fun p => namesConst j 64 p)
+        if carrier then some (c0, i) else none
+      | _, _ => none
+    | _ => none)
+  pure (cands.filter fun (c, _) => !cands.any fun (d, _) => d != c && V.givesClass [d] c)
+
 /-- The type that the article binds as the letter `name` with the classes `cls`: the one
 bound so before, or a new one, at which the entries of the vocabulary written for every
 type are read from here on. -/
 def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := do
   -- (`cls` are the classes that carry the notation of the type; its properties, `finite`,
   -- `compact`, are hypotheses of the binder and do not make another type)
+  -- (a set as a domain, `Notation.domainName`: with the structures that it has from the type
+  -- of its objects, `inducedOnDomain`)
+  let cls ← match name with
+    | 92 :: 64 :: 83 :: setName => do
+      let st ← get
+      let V := st.vocab
+      let incl : Option Nat := (V.constIncl.findIdx? (· == w!"inclusion")).bind fun i =>
+        (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1)
+      let tx? : Option Ty := cls.findSome? fun c => match c.conApp with
+        | some (c', [s, _]) => if some c' == incl then some s else none
+        | _ => none
+      match tx? with
+      | some tx =>
+        let setPred := ((st.envBinders ++ st.fixed.map (·.2)).find? fun b => b.name == setName).bind (·.pred)
+        pure (cls ++ ((← inducedOnDomain tx setPred).map (·.1)).filter (!cls.contains ·))
+      | none => pure cls
+    | _ => pure cls
   let st ← get
   -- (the classes of a new type are stated with its number: `par 0` is the type)
   let at_ (n : Nat) : List Ty := cls.map (Ty.instPars [.tvar n])
@@ -835,6 +898,22 @@ def domainOf (k : Nat) : M (Option (Nat × Ty)) := do
       if c' == c then return some (i, s)
   return none
 
+/-- The hypotheses that say of a domain (the type number `k`) that its structures are those
+from the type of its objects (`inducedOnDomain`): for each class that it was bound with
+beside the inclusion's, the class and the constant of that class at the inclusion. -/
+def domainInduced (k : Nat) : M (List Tm) := do
+  let some (ci, tx) ← domainOf k | return []
+  let V := (← get).vocab
+  let cls ← classesOf k
+  let mut out : List Tm := []
+  for ((r, i) : Codes × Nat) in V.constIncl.zipIdx do
+    if r == w!"induced" || r == w!"induced carrier" then
+      if let [c0, _] := (V.constNeeds.lookup i).getD [] then
+        let c := c0.instPars [.tvar k]
+        if cls.contains c then
+          out := out ++ [Tm.inst c, .app (.constAt i [.tvar k, tx]) (.constAt ci [.tvar k, tx])]
+  pure out
+
 /-- The constants of a product of two types, by their roles in the vocabulary
 (`Vocab.constIncl`): the two projections, the pairing, and the statement that the three
 make the type the product. -/
@@ -842,6 +921,30 @@ def pairConsts : M (Option (Nat × Nat × Nat × Nat)) := do
   let V := (← get).vocab
   let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
   pure (do some (← at_ w!"first", ← at_ w!"second", ← at_ w!"pair", ← at_ w!"product"))
+
+/-- The structures that the product of the types `ta` and `tb` has from them: each as its
+class at the new type (`par 0`), with the constant that says so of the projections, and
+whether the constant is said of the two together (`Vocab.constIncl`, the role `product
+structure`: the product topology) or of each (the role `induced carrier`: a homomorphism;
+the operations of two groups or two rings in each component). A structure that the
+vocabulary names no such constant for is not one of the product (a distance: the article
+says which). A class that another of them gives is not a second structure. -/
+def inducedOnProduct (ta tb : Ty) : M (List (Ty × Nat × Bool)) := do
+  let st ← get
+  let V := st.vocab
+  let classes := st.tyVars.map (·.2)
+  let has (t : Ty) (c : Ty) : Bool := V.givesClass (V.classesAt classes t) c
+  let cands : List (Ty × Nat × Bool) := V.constIncl.zipIdx.filterMap fun ((r, i) : Codes × Nat) =>
+    match r == w!"product structure", r == w!"induced carrier", (V.constNeeds.lookup i).getD [] with
+    | true, _, [c0, c1, c2] =>
+      if has ta (c1.instPars [.par 0, ta, tb]) && has tb (c2.instPars [.par 0, ta, tb]) then some (c0, i, true) else none
+    | _, true, [c0, c1] =>
+      (match c0.conApp, c1.conApp with
+      | some (c, [.par 0]), some (c', [.par 1]) =>
+        if c == c' && has ta (c1.instPars [.par 0, ta]) && has tb (c1.instPars [.par 0, tb]) then some (c0, i, false) else none
+      | _, _ => none)
+    | _, _, _ => none
+  pure (cands.filter fun (c, _, _) => !cands.any fun (d, _, _) => d != c && V.givesClass [d] c)
 
 /-- The type number `k` that the article binds, as the product of two types (a type with the
 class of the vocabulary's projections): the two types. -/
@@ -959,7 +1062,7 @@ def isProductType (t : Ty) : M Bool := do
 
 /-- What a finding says of a structure that is asked for on a product. -/
 def productPlain : Codes :=
-  w!"the product of two types is read as the type of their pairs, without a structure from its factors (its operations, its topology)"
+  w!"the product of two types has from them the structures that are those of a product whatever the article means (the operations of two groups or of two rings, in each component, and the product topology), and no other: a distance on a product is one that the article names"
 
 /-- What kind of object a type is, for findings (`a set of numbers`, `a number`). -/
 def kindName (t : Ty) : M Codes := do
@@ -995,8 +1098,24 @@ def opName : OpKey → Codes
   | .decor n => w!"$" ++ n ++ w!"$" | .call => w!"an application to a number"
   | .eq => w!"$=$" | .ofRealIn => w!"a number in a set" | .inv => w!"an inverse" | .sig => w!"a signature"
 
+/-- The arguments of an operation on the type `t`, where each is an element of one domain of
+a set of objects of `t` (the inclusion of the domain at an element, `Elab.domainOf`): the
+number of the domain, its inclusion, and the elements. -/
+def domainArgs (t : Ty) (args : List Tm) : M (Option (Nat × Tm × List Tm)) := do
+  let V := (← get).vocab
+  let some ci := V.constIncl.findIdx? (· == w!"inclusion") | return none
+  match args with
+  | .app (.constAt i [.tvar k, t']) _ :: _ =>
+    if i != ci || t' != t then return none
+    let ι : Tm := .constAt ci [.tvar k, t]
+    let inner := args.filterMap fun a => match a with
+      | .app f s => if f == ι then some s else none
+      | _ => none
+    if inner.length == args.length then return some (k, ι, inner) else return none
+  | _ => return none
+
 /-- `op` on elements of `t`, applied to `args`: the method's constant. -/
-def callMethod (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
+def callMethodAt (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
   let some (c, cty) ← method t op
     | fail E.finding (opName op ++ w!" has no meaning on " ++ (← tyName t) ++ w!" in the vocabulary")
   -- (a notation defined on some elements only, such as the product of two matrices of
@@ -1006,11 +1125,31 @@ def callMethod (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
   | some d => pure (.guard (args.foldl .app d) (args.foldl .app c), resultTy args.length cty)
   | none => pure (args.foldl .app c, resultTy args.length cty)
 
+/-- The notation `op` of the type `t` at the arguments. Of elements of one domain of a set of
+objects of `t` that has the notation itself, with a value in `t`, it is the notation of the
+domain, and its value the object that this element is: a domain has a structure only from
+`t` (`inducedOnDomain`), so the two are the same object (the product of two elements of a
+subgroup), and the value is known to be an element of the domain. -/
+def callMethod (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
+  if let some (k, ι, inner) ← domainArgs t args then
+    if (← method (.tvar k) op).isSome then
+      let st0 ← get
+      let (r, rty) ← callMethodAt (.tvar k) op inner
+      if rty == .tvar k then return (.app ι r, t)
+      set st0
+  callMethodAt t op args
+
 /-- `z^n` for a numeral `n`, of an element of a type with powers: of a type that the article
 binds, Lean's power with that natural number (`g ^ 2`); else the method of the type. -/
 def powLit (t : Ty) (z : Tm) (n : Nat) : M (Tm × Ty) := do
   match t with
-  | .tvar _ => if (← method t .pow).isSome then pure (.powNat z n, t) else callMethod t .pow [z, .num n]
+  | .tvar _ =>
+    if (← method t .pow).isSome then
+      -- (of an element of a domain with powers of its own: the power in the domain)
+      if let some (k, ι, [s]) ← domainArgs t [z] then
+        if (← method (.tvar k) .pow).isSome then return (.app ι (.powNat s n), t)
+      pure (.powNat z n, t)
+    else callMethod t .pow [z, .num n]
   | _ => callMethod t .pow [z, .num n]
 
 /-- The numerals of a set of numerals given by its elements (`\{0,1\}`: `x = 0 ∨ x = 1`). -/
@@ -2592,14 +2731,34 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
   -- (a notation of the article for the symbol, where nothing is bound or defined with it:
   -- the latest that is read here)
   let stM ← get
+  -- (a notation that the result or the proof declares comes before a definition of the
+  -- article with the symbol: the result says anew what the symbol is)
   let macroOf (h : Codes) : M (Option SymMacro) := do
-    if (lookupLocal sc h).isSome || (← lookupGlob h).isSome then return none
-    return stM.symMacroFor h
+    if (lookupLocal sc h).isSome then return none
+    match stM.symMacroFor h with
+    | some c => if c.env.isSome || (← lookupGlob h).isNone then return some c else return none
+    | none => return none
+  -- (the notation of one type, `SymMacro.on`: its first term is an element of that type, or
+  -- of a subset of it as a domain)
+  let fits (c : SymMacro) (a : MT) : M Unit := do
+    let some k := c.on | return
+    let st0 ← get
+    let ty ← tryCatch (do pure (some (← T sc pf a).2)) fun _ => pure none
+    set st0
+    let ok ← match ty with
+      | some (.tvar j) => if j == k then pure true else do
+          pure (match ← domainOf j with | some (_, t) => t == .tvar k | none => false)
+      | some _ => pure false
+      | none => pure true
+    unless ok do
+      fail E.finding (w!"$" ++ c.sym ++ w!"$ is the notation of " ++ (← tyName (.tvar k)) ++ w!", and here it stands after a term that is no element of it")
   let expand (c : SymMacro) (a b : MT) : MT := MT.substId c.right b 64 (MT.substId c.left a 64 c.body)
   match m with
   | .app (.id h) [a, b] =>
     if h.head? == some 92 && Math.opSyms.contains (h.drop 1) then
-      if let some c ← macroOf h then return some (← T sc pf (expand c a b))
+      if let some c ← macroOf h then
+        fits c a
+        return some (← T sc pf (expand c a b))
   | .chain x rs =>
     let named (r : Rel) : M (Option SymMacro) := match r with
       | .named n => macroOf n
@@ -2609,9 +2768,9 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
       let rec steps : MT → List (Rel × MT) → M (List MT)
         | _, [] => pure []
         | a, (r, b) :: more => do
-          let here : MT := match ← named r with
-            | some c => expand c a b
-            | none => .chain a [(r, b)]
+          let here : MT ← match ← named r with
+            | some c => do fits c a; pure (expand c a b)
+            | none => pure (.chain a [(r, b)])
           pure (here :: (← steps b more))
       let ms ← steps x rs
       return some (← T sc pf (match ms with | [one] => one | _ => .conj ms))

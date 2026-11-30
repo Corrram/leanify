@@ -2277,11 +2277,19 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 
 | Role | Lean meaning | Theorem |
 | --- | --- | --- |
+| induced | `Topology.IsEmbedding` | `Leanify.Types.subtype_embedding` |
+| induced | `Leanify.Types.IsIsometry` | `Leanify.Types.subtype_isometry` |
+| induced carrier | `Leanify.Types.IsGroupHom` | `Leanify.Types.subgroup_incl_hom`, `Leanify.Types.prod_fst_hom`, `Leanify.Types.prod_snd_hom` |
+| induced carrier | `Leanify.Types.IsRingHom` | `Leanify.Types.subring_incl_hom`, `Leanify.Types.prod_fst_ringHom`, `Leanify.Types.prod_snd_ringHom` |
+| carrier | `Leanify.Types.IsSubgroup` |  |
+| carrier | `Leanify.Types.IsSubring` |  |
 | inclusion | `Leanify.Types.inclOf` |  |
+| domain | `Leanify.Types.IsDomainOf` | `Leanify.Types.subtype_built` |
 | first | `Leanify.Types.fstOf` |  |
 | second | `Leanify.Types.sndOf` |  |
 | pair | `Leanify.Types.pairOf` |  |
 | product | `Leanify.Types.IsProductOf` | `Leanify.Types.prod_built` |
+| product structure | `Leanify.Types.IsProdTopology` | `Leanify.Types.prod_topology` |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -2296,6 +2304,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 | operation | α → α → α | a binary operation |
 | neutral element | α | of a binary operation (`a neutral element $e$ for $\star$`): `∀ x, e ⋆ x = x ∧ x ⋆ e = x` |
 | identity element | α | (a neutral element) |
+| preorder | α → α → Prop | a relation that is reflexive and transitive (Mathlib `IsPreorder`) |
+| partial order | α → α → Prop | a preorder that is antisymmetric (Mathlib `IsPartialOrder`): `Let $\preceq$ be a partial order on $X$.` |
+| linear order | α → α → Prop | a partial order in which every two elements are comparable (Mathlib `IsLinearOrder`) |
+| total order | α → α → Prop | (a linear order) |
+| strict partial order | α → α → Prop | a relation that is irreflexive and transitive (Mathlib `IsStrictOrder`) |
 | equivalence relation | α → α → Prop | a relation that is reflexive, symmetric and transitive (Lean `Equivalence`; a variable for one is a `Setoid`) |
 | open subset | α → Prop | (Mathlib `IsOpen`) |
 | closed subset | α → Prop | (Mathlib `IsClosed`) |

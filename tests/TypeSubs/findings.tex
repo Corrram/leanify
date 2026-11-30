@@ -62,11 +62,11 @@ Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{clopen} if $
 Let $X$ be a set, let $A$ be a subset of $X$ and let $f\colon A\to A$ be a map. Let $x\in X$. Then $f(x)=x$.
 \end{lemma}
 
-% The domain has the elements of the subset and not the structure of the type around it: a
-% homomorphism on a subgroup is not read as a homomorphism of the whole group.
+% A subset that the result has not bound as a subgroup has not the operations of the group:
+% a homomorphism on it is not read.
 
 \begin{lemma}\label{domhom}
-Let $G$ be a group and let $H$ be a subgroup of $G$. Let $f\colon H\to G$ be a homomorphism. Then $f(1)=1$.
+Let $G$ be a group and let $A$ be a subset of $G$. Let $f\colon A\to G$ be a homomorphism. Then $f=f$.
 \end{lemma}
 
 % The set of the classes is that of an equivalence relation.
@@ -88,11 +88,11 @@ Let $X$ be a set and let $p\in X\times X\times X$. Then $p=p$.
 Let $X$ and $Y$ be sets, let $A$ be a subset of $X$ and let $B$ be a subset of $Y$. Let $f\colon A\times B\to X$ be a map. Then $f=f$.
 \end{lemma}
 
-% The product has the pairs and not a structure from its factors: a continuous map on it
-% is not read yet.
+% The product of two metric spaces has their topology and no distance of its own: which
+% distance it has is the article's to say.
 
 \begin{lemma}\label{prodstructure}
-Let $X$ be a topological space and let $f\colon X\times X\to X$ be a continuous map. Then $f=f$.
+Let $X$ be a metric space and let $f\colon X\times X\to X$ be an isometry. Then $f=f$.
 \end{lemma}
 
 % Two operation symbols in a row do not say which operation is applied first.
@@ -121,6 +121,13 @@ Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. We write $x\preceq y$
 
 \begin{lemma}\label{notationgone}
 Let $X$ be a set and let $f\colon X\to X$ be a map. Then $x\preceq f(x)$ for all $x\in X$.
+\end{lemma}
+
+% The symbol of a structure is the notation of that structure: between elements of another
+% type it is not read.
+
+\begin{lemma}\label{namedother}
+Let $(G,\star)$ and $(H,\diamond)$ be groups and let $f\colon G\to H$ be a homomorphism. Then $f(x\star y)=f(x)\star f(y)$ for all $x,y\in G$.
 \end{lemma}
 
 \end{document}
