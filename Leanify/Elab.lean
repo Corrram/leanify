@@ -280,6 +280,12 @@ structure St where
   envHyps : List Hyp := []
   /-- A claim was made since the latest hypothesis. -/
   hypUsed : Bool := false
+  /-- The types that `addClaim` bound in front of a claim: those that the claim's reading
+  reached without their binder among the variables it was read with. -/
+  closedKinds : List Nat := []
+  /-- Whether the sentence that is read writes a product of three or more factors without
+  parentheses (`$X\times Y\times Z$`). -/
+  timesChained : Bool := false
   /-- The letters the article declares to be integers (`Throughout, $p$ and $q$ denote
   integers.`): wherever one of them is bound, it is an integer. -/
   letters : List Codes := []
@@ -648,8 +654,9 @@ def addClaim (c : Claim) : M Nat := do
   -- (the types bound around the claim come before its own variables)
   let closedBody := (closeTypes c.body).dropUniv 4096
   let closedVars : List Codes := if c.vars.isEmpty then [] else (c.body.freeTvarsVia tvs).map (fun _ => []) ++ c.vars
+  let closed := if typed then c.body.freeTvarsVia tvs else []
   let c := if typed then { c with body := closedBody, vars := closedVars } else c
-  set { st with claims := st.claims ++ [c] }
+  set { st with claims := st.claims ++ [c], closedKinds := st.closedKinds ++ closed }
   pure st.claims.length
 
 def globTy (i : Nat) : M Ty := do
@@ -794,11 +801,39 @@ vocabulary's inclusion, `Vocab.constIncl`): the inclusion constant, and the type
 objects. -/
 def domainOf (k : Nat) : M (Option (Nat × Ty)) := do
   let V := (← get).vocab
-  let some i := V.constIncl.findIdx? (!·.isEmpty) | return none
+  let some i := V.constIncl.findIdx? (· == w!"inclusion") | return none
   let some c := (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1) | return none
   for cl in ← classesOf k do
     if let some (c', [s, _]) := cl.conApp then
       if c' == c then return some (i, s)
+  return none
+
+/-- The constants of a product of two types, by their roles in the vocabulary
+(`Vocab.constIncl`): the two projections, the pairing, and the statement that the three
+make the type the product. -/
+def pairConsts : M (Option (Nat × Nat × Nat × Nat)) := do
+  let V := (← get).vocab
+  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  pure (do some (← at_ w!"first", ← at_ w!"second", ← at_ w!"pair", ← at_ w!"product"))
+
+/-- The type number `k` that the article binds, as the product of two types (a type with the
+class of the vocabulary's projections): the two types. -/
+def pairsOf (k : Nat) : M (Option (Ty × Ty)) := do
+  let V := (← get).vocab
+  let some (i, _) ← pairConsts | return none
+  let some c := (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1) | return none
+  for cl in ← classesOf k do
+    if let some (c', [a, b, _]) := cl.conApp then
+      if c' == c then return some (a, b)
+  return none
+
+/-- The product of the types `a` and `b` that the scope has bound (a binder of the scope, or
+of the result), if any. -/
+def productIn (sc : Scope) (a b : Ty) : M (Option Nat) := do
+  let ks : List Nat := (sc.filterMap fun ((_, t) : Local) => match t with | .kind k => some k | _ => none) ++
+    ((← get).envBinders.filterMap fun b => match b.ty with | .kind k => some k | _ => none)
+  for k in ks do
+    if (← pairsOf k) == some (a, b) then return some k
   return none
 
 /-- A variable of the scope that is an element of the domain of a set of sets (`$B\in
@@ -883,9 +918,21 @@ def tyName (t : Ty) : M Codes := do
     match ((← get).tyVars[n]?).map (·.1) with
     -- (the type that a subset is as the domain of a map, `Notation.domainName`)
     | some (92 :: 64 :: 83 :: a) => pure (w!"the subset $" ++ a ++ w!"$ as a domain")
+    -- (the product of two types, `Compile.newProduct`: its name has the two)
+    | some (92 :: 64 :: 80 :: a) => pure (w!"$" ++ a ++ w!"$")
     | some nm => pure (w!"$" ++ nm ++ w!"$")
     | none => pure w!"this type"
   | _ => pure w!"this type"
+
+/-- Whether a type is a product that the reading has bound (`Compile.newProduct`). -/
+def isProductType (t : Ty) : M Bool := do
+  match t with
+  | .tvar n => pure ((((← get).tyVars[n]?).map fun (e : Codes × List Ty) => (w!"\\@P").isPrefixOf e.1).getD false)
+  | _ => pure false
+
+/-- What a finding says of a structure that is asked for on a product. -/
+def productPlain : Codes :=
+  w!"the product of two types is read as the type of their pairs, without a structure from its factors (its operations, its topology)"
 
 /-- What kind of object a type is, for findings (`a set of numbers`, `a number`). -/
 def kindName (t : Ty) : M Codes := do
@@ -901,6 +948,7 @@ def kindName (t : Ty) : M Codes := do
   | .tvar n =>
     match ((← get).tyVars[n]?).map (·.1) with
     | some (92 :: 64 :: 83 :: a) => pure (w!"an element of the subset $" ++ a ++ w!"$ as a domain")
+    | some (92 :: 64 :: 80 :: a) => pure (w!"an element of $" ++ a ++ w!"$")
     | some nm => pure (w!"an element of $" ++ nm ++ w!"$")
     | none => pure w!"an element of a type of the article"
   | .kind _ => pure w!"a type of the article"
@@ -1325,6 +1373,17 @@ def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
 types that it binds is taken at the types of its arguments (`globAtArgs`). -/
 def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) (args : List (Tm × Ty)) :
     M (Tm × Ty × List (Option Tm)) := do
+  -- `f(x,y)` of a map of the product of two types: its value at the pair
+  let args ← match ty, args with
+    | .fn (.tvar k) _, [(a, aty), (b, bty)] =>
+      if aty == .tvar k then pure args else
+      (match ← pairsOf k, ← pairConsts with
+      | some (ta, tb), some (_, _, cM, _) => do
+        let a' ← coerce a aty ta
+        let b' ← coerce b bty tb
+        pure [(Tm.app (.app (.constAt cM [.tvar k, ta, tb]) a') b', Ty.tvar k)]
+      | _, _ => pure args)
+    | _, _ => pure args
   match head with
   | .glob i =>
     let (h, ty', doms') ← globAtArgs i ty doms (args.map (·.2))
@@ -2493,10 +2552,64 @@ def probTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF �
       return none
     | _ => return none
 
+/-- The notation of a product of two types that the scope has bound (`productIn`), read by
+`T`: `$A\times B$` of two sets, or of the types themselves, as the set of the pairs with
+the first component in `A` and the second in `B`; `$(a,b)$` as the pair; `$p_1$`, `$p_2$` of
+a variable for a pair as its components. `none` for any other formula. -/
+def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  let shaped : Bool := match m with
+    | .app (.id op) [_, _] => op == w!"\\times"
+    | .tuple [_, _] => true
+    | .sub _ (.num i) => i == 1 || i == 2
+    | _ => false
+  if !shaped then return none
+  let some (cF, cS, cM, _) ← pairConsts | return none
+  let st0 ← get
+  let r ← tryCatch (do
+      match m with
+      | .app (.id _) [a, b] =>
+        let (at_, aty) ← T sc pf a
+        let (bt, bty) ← T sc pf b
+        let (.fn ta .prop, .fn tb .prop) := (aty, bty) | pure none
+        let some k ← productIn sc ta tb | pure none
+        let P := Ty.tvar k
+        let whole (t : Tm) : Bool := match t with | .lam _ .tt .tt => true | _ => false
+        let inA : Tm := .app (shift 1 0 at_) (.app (.constAt cF [P, ta, tb]) (.loc 0))
+        let inB : Tm := .app (shift 1 0 bt) (.app (.constAt cS [P, ta, tb]) (.loc 0))
+        let body : Tm := if whole at_ && whole bt then .tt else if whole at_ then inB else if whole bt then inA else .and inA inB
+        pure (some (Tm.lam P .tt body, Ty.fn P .prop))
+      | .tuple [a, b] =>
+        let (at_, aty) ← T sc pf a
+        let (bt, bty) ← T sc pf b
+        let some k ← productIn sc aty bty | pure none
+        pure (some (Tm.app (.app (.constAt cM [.tvar k, aty, bty]) at_) bt, Ty.tvar k))
+      | .sub (.id v) (.num i) =>
+        -- (a letter with the subscript as its name is that variable)
+        if (lookupLocal sc (v ++ [95] ++ (Nat.toDigits 10 i).map Char.toNat)).isSome then pure none else
+        if (lookupLocal sc v).isNone then pure none else
+        -- (the variable as the object that it is: an element of a domain of pairs is a pair)
+        let (t, ty) ← T sc pf (.id v)
+        let .tvar k := ty | pure none
+        let some (ta, tb) ← pairsOf k | pure none
+        if i == 1 then pure (some (Tm.app (.constAt cF [.tvar k, ta, tb]) t, ta))
+        else pure (some (Tm.app (.constAt cS [.tvar k, ta, tb]) t, tb))
+      -- (a component of a value that is a pair, `$g(x)_2$`)
+      | .sub (.app h as) (.num i) =>
+        let (t, ty) ← T sc pf (.app h as)
+        let .tvar k := ty | pure none
+        let some (ta, tb) ← pairsOf k | pure none
+        if i == 1 then pure (some (Tm.app (.constAt cF [.tvar k, ta, tb]) t, ta))
+        else pure (some (Tm.app (.constAt cS [.tvar k, ta, tb]) t, tb))
+      | _ => pure none) fun _ => pure none
+  if r.isNone then set st0
+  pure r
+
 /-- Elaborate a formula. Fuel bounds the recursion (kernel-reducible). -/
 def term : Nat → Scope → PF → MT → M (Tm × Ty)
   | 0, _, _, _ => fail E.unsupported
   | f + 1, sc, pf, m0 => do
+    -- (a product of two types of the article, a pair, a component)
+    if let some r ← productTerm (term f) sc pf m0 then return r
     -- `Q(\nu)` for the `Q` of `there is $Q=Q(\nu)$`
     let als : List (Codes × List Codes × MT) := (← get).aliases
     let m : MT := match m0 with

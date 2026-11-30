@@ -383,6 +383,36 @@ theorem quotientRing_built [CommRing α] (I : Ideal α) :
   ⟨⟨Ideal.Quotient.mk I, rfl⟩, Ideal.Quotient.mk_surjective, by
     ext x; exact Ideal.Quotient.eq_zero_iff_mem⟩
 
+/-- A type whose elements are the pairs of an object of `α` and an object of `β`: its two
+projections and its pairing. The product `$X\times Y$` of two types of an article is such a
+type; Lean's `α × β` is one. -/
+class Pairs (α β : Type) (γ : Type) where
+  /-- The first component of a pair. -/
+  fst : γ → α
+  /-- The second component of a pair. -/
+  snd : γ → β
+  /-- The pair of two objects. -/
+  pair : α → β → γ
+
+/-- The first projection of a product. -/
+@[reducible] def fstOf {γ α β : Type} [Pairs α β γ] : γ → α := Pairs.fst β
+/-- The second projection of a product. -/
+@[reducible] def sndOf {γ α β : Type} [Pairs α β γ] : γ → β := Pairs.snd α
+/-- The pairing of a product. -/
+@[reducible] def pairOf {γ α β : Type} [Pairs α β γ] : α → β → γ := Pairs.pair
+
+/-- The type `γ` with the maps `p₁`, `p₂` and `m` is the product of `α` and `β`: a pair has
+its two objects as components, and every element is the pair of its components. -/
+def IsProductOf {γ α β : Type} (p₁ : γ → α) (p₂ : γ → β) (m : α → β → γ) : Prop :=
+  (∀ a b, p₁ (m a b) = a) ∧ (∀ a b, p₂ (m a b) = b) ∧ ∀ c, m (p₁ c) (p₂ c) = c
+
+/-- Lean's product of two types, with its projections and its pairs. -/
+@[reducible] instance prodPairs (α β : Type) : Pairs α β (α × β) := ⟨Prod.fst, Prod.snd, Prod.mk⟩
+
+theorem prod_built {α β : Type} :
+    IsProductOf (fstOf (β := β) : α × β → α) (sndOf (α := α) : α × β → β) (pairOf : α → β → α × β) :=
+  ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩
+
 /-- The relation of a map: two elements have the same value. The reading of a quotient by
 an equivalence relation says with it which relation the map of the quotient has. -/
 def relKer {α β : Type} (f : α → β) : α → α → Prop := fun a b => f a = f b

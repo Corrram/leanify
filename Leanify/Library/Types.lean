@@ -243,7 +243,9 @@ def classes : List TyCon := [
   -- (the separation axiom below `T_1`)
   { name := w!"T0", lean := w!"T0Space", needs := [13], prop := true },                                  -- 131
   -- (a type whose elements are objects of another type: a set of objects as a domain)
-  { name := w!"domain", lean := w!"Leanify.Types.Incl", args := [.par 1] }]                              -- 132
+  { name := w!"domain", lean := w!"Leanify.Types.Incl", args := [.par 1] },                              -- 132
+  -- (the product of two types: a type with two projections and a pairing)
+  { name := w!"product", lean := w!"Leanify.Types.Pairs", args := [.par 1, .par 2] }]                    -- 133
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -254,13 +256,17 @@ def clsR (c : Nat) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) .real) t
 /-- A class over the type `s` of the article at the type `t`: `Module K V`. -/
 def clsOver (c : Nat) (s : Ty) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) s) t
 
+/-- The class of a product of the types `par 1` and `par 2` at the type `par 0`. -/
+def prodCls : Ty := .tapp (.tapp (.tapp (.tcon 133) (.par 1)) (.par 2)) (.par 0)
+
 /-- The constants of types built from types: the kernel of the map of the quotient that
 `$G/N$` binds, with the theorem of the model that gives Mathlib's quotient and its map
 (`Vocab.constBuilt`). -/
 def built : List (Nat × Codes) := [
   (111, w!"Leanify.Types.quotientGroup_built"), (112, w!"Leanify.Types.quotientRing_built"),
   (114, w!"Leanify.Types.subtype_built"),
-  (116, w!"Leanify.Types.quotientSetoid_built Leanify.Types.quotientRel_built")]
+  (116, w!"Leanify.Types.quotientSetoid_built Leanify.Types.quotientRel_built"),
+  (121, w!"Leanify.Types.prod_built")]
 
 /-- What a quotient is taken by (`Vocab.constQuot`): a normal subgroup of the group, an
 ideal of the commutative ring. -/
@@ -420,7 +426,14 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   -- a map, by which the reading of a quotient says what the quotient is taken by)
   (RP ⟶ .prop, w!"\\operatorname{Equivalence}", w!"Equivalence", []),                                            -- 115
   (PQ ⟶ RP, w!"\\ker_{\\sim}", w!"Leanify.Types.relKer", []),                                                    -- 116
-  (RP ⟶ RP, w!"\\operatorname{rel}", w!"Leanify.Types.relOf", [])]                                                -- 117
+  (RP ⟶ RP, w!"\\operatorname{rel}", w!"Leanify.Types.relOf", []),                                               -- 117
+  -- (the product of the types `par 1` and `par 2`, the type `par 0`: its projections, the
+  -- pair of two objects, and that the three make the type the product)
+  (P ⟶ .par 1, w!"\\pi_1", w!"Leanify.Types.fstOf", [prodCls]),                                                  -- 118
+  (P ⟶ .par 2, w!"\\pi_2", w!"Leanify.Types.sndOf", [prodCls]),                                                  -- 119
+  (.par 1 ⟶ .par 2 ⟶ P, w!"(#1,#2)", w!"Leanify.Types.pairOf", [prodCls]),                                        -- 120
+  ((P ⟶ .par 1) ⟶ (P ⟶ .par 2) ⟶ (.par 1 ⟶ .par 2 ⟶ P) ⟶ .prop, w!"\\operatorname{Product}",
+    w!"Leanify.Types.IsProductOf", [])]                                                                           -- 121
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -574,7 +587,11 @@ def vocab : Vocab where
   constStruct := (List.range table.length).map fun i => ((structures.find? (·.1 == i)).map (·.2)).getD []
   constBuilt := (List.range table.length).map fun i => ((built.find? (·.1 == i)).map (·.2)).getD []
   constQuot := (List.range table.length).map fun i => ((quotientBy.find? (·.1 == i)).map (·.2)).getD []
-  constIncl := (List.range table.length).map fun i => if i == 113 then w!"inclusion" else []
+  -- (the roles of the constants of the types that the reading builds: the inclusion of a
+  -- domain; the projections, the pairing and the law of a product)
+  constIncl := (List.range table.length).map fun i =>
+    if i == 113 then w!"inclusion" else if i == 118 then w!"first" else if i == 119 then w!"second"
+    else if i == 120 then w!"pair" else if i == 121 then w!"product" else []
   constNeeds := (table.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classes

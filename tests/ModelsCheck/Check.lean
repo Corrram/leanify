@@ -824,6 +824,10 @@ example : ∀ {α : Type} {β : Type} , ((α → β) → ((β → Prop) → Prop
 example : ∀ {α : Type} , ((α → (α → Prop)) → Prop) := @Equivalence
 example : ∀ {α : Type} {β : Type} , ((α → β) → (α → (α → Prop))) := @Leanify.Types.relKer
 example : ∀ {α : Type} , ((α → (α → Prop)) → (α → (α → Prop))) := @Leanify.Types.relOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(((Leanify.Types.Pairs β) γ) α)], (α → β) := @Leanify.Types.fstOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(((Leanify.Types.Pairs β) γ) α)], (α → γ) := @Leanify.Types.sndOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(((Leanify.Types.Pairs β) γ) α)], (β → (γ → α)) := @Leanify.Types.pairOf
+example : ∀ {α : Type} {β : Type} {γ : Type} , ((α → β) → ((α → γ) → ((β → (γ → α)) → Prop))) := @Leanify.Types.IsProductOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -1096,6 +1100,7 @@ example {α : Type} [Ring α] [Leanify.Types.IsAField α] : True := trivial
 example {α : Type} [TopologicalSpace α] : Prop := T0Space α
 example {α : Type} [TopologicalSpace α] [T0Space α] : True := trivial
 example {α : Type} {β : Type}   : Type := Leanify.Types.Incl β α
+example {α : Type} {β : Type} {γ : Type}   : Type := Leanify.Types.Pairs β γ α
 example : (Field ℝ) := inferInstance
 example : (MetricSpace ℝ) := inferInstance
 example : (RCLike ℝ) := inferInstance
@@ -1112,6 +1117,7 @@ example := @Leanify.Types.quotientRing_built
 example := @Leanify.Types.subtype_built
 example := @Leanify.Types.quotientSetoid_built
 example := @Leanify.Types.quotientRel_built
+example := @Leanify.Types.prod_built
 
 /-! ## `orthogonalpolynomials` -/
 

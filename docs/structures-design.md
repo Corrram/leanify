@@ -366,6 +366,15 @@ one rule for each construction of the core language:
   around every variable and every value of a map whose type is such a domain, and takes
   it off where an element of the domain is asked for; it never puts an object of `X` into
   the domain;
+* the type that `$X\times Y$` binds for two types of the result ([writing](writing.md)) is
+  Lean's product. The reading binds a type `P` of the class `Pairs X Y P` (two projections
+  and a pairing) with the hypothesis that the three make it the product, said by a constant
+  that only this reading writes (`IsProductOf`), with the theorem of the model for
+  `X × Y` with `Prod.fst`, `Prod.snd` and `Prod.mk` (`prod_built`). The statement is
+  written for `X × Y` (`p.1`, `p.2`, `(x, y)`), and the hypothesis that the theorem gives
+  is left out. The reading with `P` implies it by taking Lean's product, and every such
+  `P` is that product up to a bijection that commutes with the projections. The constants
+  are named by the vocabulary by their roles (`Vocab.constIncl`);
 * a part of a statement that is `True` is left out (`p ∧ True` is `p`; `p → True` and
   `∀ x, True` are `True`): what a subset of the whole type says of its elements;
 * everything else is the Lean construction of the same name.

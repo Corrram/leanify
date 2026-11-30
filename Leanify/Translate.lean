@@ -383,11 +383,20 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     let ts ← tys.mapM fun t => tyExpr C t
     let e ← atTypes m!"{c}" c ts
     -- (the inclusion of a domain that is Lean's subtype, as a map: `Subtype.val`)
-    if !(C.vocab.constIncl.getD i []).isEmpty then
+    if C.vocab.constIncl.getD i [] == w!"inclusion" then
       if let some t0 := ts.head? then
         let t0 ← whnf t0
         if t0.isAppOfArity ``Subtype 2 then
           let v ← mkAppOptM ``Subtype.val #[t0.getArg! 0, t0.getArg! 1]
+          if ← isDefEq v e then return v
+    -- (the projections and the pairing of Lean's product, as maps)
+    let role := C.vocab.constIncl.getD i []
+    if role == w!"first" || role == w!"second" || role == w!"pair" then
+      if let some t0 := ts.head? then
+        let t0 ← whnf t0
+        if t0.isAppOfArity ``Prod 2 then
+          let lean : Name := if role == w!"first" then ``Prod.fst else if role == w!"second" then ``Prod.snd else ``Prod.mk
+          let v ← mkAppOptM lean #[t0.getArg! 0, t0.getArg! 1]
           if ← isDefEq v e then return v
     pure e
   | .prim p =>
@@ -407,15 +416,21 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     -- (the object that an element of a domain is: the inclusion of Lean's subtype is
     -- `Subtype.val`, written `↑a`)
     if let .constAt i _ := f then
-      if !(C.vocab.constIncl.getD i []).isEmpty then
+      if C.vocab.constIncl.getD i [] == w!"inclusion" then
         if (← whnf (← inferType x')).isAppOf ``Subtype then
           let v ← mkAppM ``Subtype.val #[x']
+          if ← isDefEq v (mkApp f' x') then return v
+      -- (a component of a pair of Lean's product: `p.1`, `p.2`)
+      let role := C.vocab.constIncl.getD i []
+      if role == w!"first" || role == w!"second" then
+        if (← whnf (← inferType x')).isAppOfArity ``Prod 2 then
+          let v ← mkAppM (if role == w!"first" then ``Prod.fst else ``Prod.snd) #[x']
           if ← isDefEq v (mkApp f' x') then return v
       -- (a constant of the vocabulary that is its argument, a reducible definition: a mark
       -- of the reading, such as the relation that a quotient is taken by)
       if let .const c _ := f'.getAppFn then
         if ← isReducible c then
-          if (← whnfR (mkApp f' x')) == x' then return x' 
+          if (← whnfR (mkApp f' x')) == x' then return x'
     -- (an element of a set: `x ∈ U`, `y ∈ f '' A`; a set given by a condition is that
     -- condition of the element)
     -- (of the set of a structure, `x ∈ ↑H`: of the structure, `x ∈ H`, which is the same
@@ -424,7 +439,15 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
       mkAppM ``Membership.mem #[f'.appArg!, x']
     else if !f'.isLambda && !f'.isAppOf `setOf && (← whnfR (← inferType f')).isAppOfArity `Set 1 then
       mkAppM ``Membership.mem #[f', x']
-    else tidy (mkApp f' x')
+    else
+      -- (the pair of two objects, of Lean's product: `(a, b)`)
+      if let .app (.constAt i _) _ := f then
+        if C.vocab.constIncl.getD i [] == w!"pair" && f'.isApp then
+          let e := mkApp f' x'
+          if (← whnf (← inferType e)).isAppOfArity ``Prod 2 then
+            let v ← mkAppM ``Prod.mk #[f'.appArg!, x']
+            if ← isDefEq v e then return v
+      tidy (mkApp f' x')
   | .lam (.kind n) _ b => do
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkLambdaFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
@@ -507,6 +530,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   | .all (.kind n) b => do
     if let some e ← builtType C ls n b then return e
     if let some e ← builtDomain C ls n b then return e
+    if let some e ← builtProduct C ls n b then return e
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
@@ -663,6 +687,47 @@ where
             unless ← given.anyM (fun cj => isDefEq e cj) do keep := keep ++ [h]
         some <$> hyps C' ls' keep body
     under asked
+  /-- The type that `$X\times Y$` binds, stated as Lean's product. The reading binds a type
+  `P` with the class of two projections and a pairing at the two types, and the hypothesis
+  that the three make it the product, said by a constant that only this reading writes
+  (`Vocab.constBuilt`), with a theorem of the model: `IsProductOf fstOf sndOf pairOf` for
+  `α × β`. The statement is written for `X × Y`: the class is Lean's instance, and the
+  hypothesis, which is the theorem, is left out. -/
+  builtProduct (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
+    let .imp cl body := b | return none
+    let ps := parts cl
+    let thmOf : Tm → Codes
+      | .app (.app (.app (.constAt i _) _) _) _ =>
+        if C.vocab.constIncl.getD i [] == w!"product" then C.vocab.constBuilt.getD i [] else []
+      | _ => []
+    let some k := ps.findIdx? (fun h => !(thmOf h).isEmpty) | return none
+    -- the two types, from the class of the type
+    let some (ta, tb) := ps.findSome? (fun h => match h with
+      | .inst t => (match t.conApp with
+        | some (_, [a, b, .tvar n']) => if n' == n then some (a, b) else none
+        | _ => none)
+      | _ => none) | return none
+    let QT? ← try
+        pure (some (← mkAppM ``Prod #[← tyExpr C ta, ← tyExpr C tb]))
+      catch _ => pure none
+    let some QT := QT? | return none
+    let thm ← leanConst "the theorem of a built type" (thmOf (ps.getD k .tt))
+    let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+    let C' := { C with bound := (n, QT) :: C.bound }
+    let ls' := QT :: ls
+    let mut keep : List Tm := []
+    for (h, j) in ps.zipIdx do
+      if j == k then
+        -- (the hypothesis is what the theorem says of Lean's type)
+        unless ← isDefEq (← term { C' with names := [] } ls' h) stmt do return none
+      else
+        match h with
+        | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
+        | .tt => pure ()
+        | _ => keep := keep ++ [h]
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do return none
+    some <$> hyps C' ls' keep body
   /-- The type that a set as a domain binds, stated as Lean's subtype. The sentence binds a
   type `S` with the class of an inclusion into the type of the objects and the hypothesis
   that this inclusion is injective with the elements of the set `A` as its values, said by

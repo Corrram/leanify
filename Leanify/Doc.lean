@@ -1098,11 +1098,28 @@ def formulaWordings : Nat → Bool → Bool → List PTok → List PTok
         (inLet || (start && isW t [w!"let"])) ts
     | [] => [t]
 
+/-- The characters of the tokens of a type that a quotient is of (a letter; what stands in
+parentheses, `$(X\times Y)/{\sim}$`; the name of a type that the reading has bound), for
+the names of the quotient. -/
+def tokCodes (ts : List Tok) : Codes := ts.flatMap fun t => match t with
+  | .mvar c => [c]
+  | .cmd n => 92 :: n
+  | .msym c => [c]
+  | _ => [63]
+
+/-- The tokens of a type by its name as a binder has it: a letter, or a name with a
+backslash (a type that the reading has bound, such as a product). -/
+def tyToks (name : Codes) : Option (List Tok) :=
+  match name with
+  | [g] => some [.mvar g]
+  | 92 :: rest => if rest.isEmpty then none else some [.cmd rest]
+  | _ => none
+
 /-- The name of the type that `$G/N$` binds (`type`), and of its map: no letter of an
 article, since a command of LaTeX has no `@`. `rel`: of a quotient by an equivalence relation
 (`$X/{\sim}$`), whose name ends with `~`. -/
-def quotName (type : Bool) (g n : Nat) (rel : Bool := false) : Codes :=
-  (if type then w!"@Q" else w!"@q") ++ [g, n] ++ (if rel then [126] else [])
+def quotName (type : Bool) (g : List Tok) (n : Nat) (rel : Bool := false) : Codes :=
+  (if type then w!"@Q" else w!"@q") ++ tokCodes g ++ [n] ++ (if rel then [126] else [])
 
 /-- The name of the map of a type that `$G/N$` binds (`quotName`), with its backslash. -/
 def isQuotMap (name : Codes) : Bool := name.take 3 == w!"\\@q"
@@ -1115,31 +1132,40 @@ number of `∼`). Its name as a binder has it, and its tokens. -/
 def byName (n : Nat) : Codes := if n == 8764 then w!"\\sim" else [n]
 def byToks (n : Nat) : List Tok := if n == 8764 then [.lbrace, .cmd w!"sim", .rbrace] else [.mvar n]
 
-/-- `$G/N$` in a sentence, for two letters, and `$X/{\sim}$` (`$X/\sim$`): the pairs. Not
-inside a larger term that the quotient would be a part of in another way (`G/N_1`, `aG/N`,
-`G/N(x)`). -/
-def quotientPairs (ts : List PTok) : List (Nat × Nat) :=
+/-- The quotients that a sentence writes, `$G/N$` for two letters, `$X/{\sim}$`
+(`$X/\sim$`), and with a type in parentheses, `$(X\times Y)/{\sim}$`: each as the tokens of
+what is divided and what it is divided by. Not inside a larger term that the quotient would
+be a part of in another way (`G/N_1`, `aG/N`, `G/N(x)`, `f(x)/N`). -/
+def quotientPairs (ts : List PTok) : List (List Tok × Nat) :=
+  let toks := ts.map fun (p : PTok) => p.tok
   let glued (t : Option Tok) : Bool := match t with
     | some (.mvar _) | some (.mnum _) | some .rbrace | some .lbrace => true
     | some (.msym c) => c == 41 || c == 40 || c == 94 || c == 95 || c == 47
     | _ => false
-  let rec go (prev : Option Tok) : List PTok → List (Nat × Nat)
-    | [] => []
-    | a :: rest =>
-      let ok (g : Nat) (after : List PTok) : Bool :=
-        a.math && 65 ≤ g && g ≤ 90 && !glued prev && !glued (after.head?.map (·.tok))
-      let hit : Option (Nat × Nat) := match a.tok, rest with
-        | .mvar g, b :: c :: after => (match b.tok, c.tok with
-          | .msym 47, .mvar n => if ok g after then some (g, n) else none
-          | .msym 47, .cmd s => if s == w!"sim" && ok g after then some (g, 8764) else none
-          | .msym 47, .lbrace => (match after with
-            | d :: e :: after' =>
-              if d.tok == .cmd w!"sim" && e.tok == .rbrace && ok g after' then some (g, 8764) else none
-            | _ => none)
-          | _, _ => none)
-        | _, _ => none
-      (match hit with | some p => [p] | none => []) ++ go (some a.tok) rest
-  (go none ts).eraseDups
+  -- (what stands after the slash at `i`: what the quotient is by, and its number of tokens)
+  let by_ (i : Nat) : Option (Nat × Nat) := match toks[i + 1]?, toks[i + 2]?, toks[i + 3]? with
+    | some (.mvar n), _, _ => some (n, 1)
+    | some (.cmd c), _, _ => if c == w!"sim" then some (8764, 1) else none
+    | some .lbrace, some (.cmd c), some .rbrace => if c == w!"sim" then some (8764, 3) else none
+    | _, _, _ => none
+  -- (the tokens in parentheses that end before the slash: back to the one that opens them)
+  let rec back : List Tok → Nat → List Tok → Option (List Tok × List Tok)
+    | [], _, _ => none
+    | t :: more, d, acc =>
+      if t == .msym 41 then back more (d + 1) (t :: acc)
+      else if t == .msym 40 then (if d == 0 then some (acc, more) else back more (d - 1) (t :: acc))
+      else back more d (t :: acc)
+  ((List.range toks.length).filterMap fun i =>
+    if toks[i]? != some (.msym 47) || !(ts[i]?.any fun (p : PTok) => p.math) || i == 0 then none else
+    (by_ i).bind fun ((n, k) : Nat × Nat) =>
+      if glued toks[i + k + 1]? then none else
+      match toks[i - 1]? with
+      | some (.mvar g) =>
+        if 65 ≤ g && g ≤ 90 && !glued (if i ≥ 2 then toks[i - 2]? else none) then some ([Tok.mvar g], n) else none
+      | some (.msym 41) =>
+        (back (toks.take (i - 1)).reverse 0 []).bind fun ((inner, more) : List Tok × List Tok) =>
+          if inner.isEmpty || glued more.head? then none else some (inner, n)
+      | _ => none).eraseDups
 
 /-- `N` is bound as what a quotient is taken by: a part of its condition says so (`quot`:
 `Vocab.constQuot`), of a subset in the whole type (a normal subgroup, an ideal) or of a
@@ -1158,37 +1184,34 @@ def quotientBy (quot : List Codes) (bs : List BindInfo) (n : Nat) : Bool :=
 /-- The equivalence relations among the binders, each with the type that it is on, as
 `quotientPairs` has them: of a type with a capital letter, a relation with a letter or the
 symbol `\sim` (`tyNames`: the letters of the types). -/
-def relationPairs (quot : List Codes) (bs : List BindInfo) (tyNames : List Codes) : List (Nat × Nat) :=
+def relationPairs (quot : List Codes) (bs : List BindInfo) (tyNames : List Codes) : List (List Tok × Nat) :=
   (bs.filterMap fun b =>
     let n? : Option Nat := if b.name == w!"\\sim" then some 8764 else match b.name with
       | [c] => some c
       | _ => none
     match n?, b.ty with
     | some n, .fn (.tvar k) (.fn _ .prop) =>
-      (match tyNames[k]? with
-      | some [g] => if 65 ≤ g && g ≤ 90 && quotientBy quot bs n then some (g, n) else none
-      | _ => none)
+      (match (tyNames[k]?).bind tyToks with
+      | some g => if quotientBy quot bs n then some (g, n) else none
+      | none => none)
     | _, _ => none).eraseDups
 
-/-- The sentence with `$G/N$` as the name of the type that it binds. -/
-def quotientNamed (g n : Nat) (rel : Bool) : Nat → List PTok → List PTok
+/-- The tokens with the name `rep` in the place of each run of the tokens `pat` in a formula. -/
+def replaceToks (pat : List Tok) (rep : Tok) : Nat → List PTok → List PTok
   | 0, ts => ts
   | _, [] => []
   | f + 1, a :: rest =>
-    let name : PTok := ⟨.cmd (quotName true g n rel), a.pos, true⟩
-    let here := a.math && a.tok == .mvar g
-    match rest with
-    | b :: c :: after =>
-      if here && b.tok == .msym 47 && n != 8764 && c.tok == .mvar n then name :: quotientNamed g n rel f after
-      else if here && b.tok == .msym 47 && n == 8764 && c.tok == .cmd w!"sim" then name :: quotientNamed g n rel f after
-      else if here && b.tok == .msym 47 && n == 8764 && c.tok == .lbrace then
-        (match after with
-        | d :: e :: after' =>
-          if d.tok == .cmd w!"sim" && e.tok == .rbrace then name :: quotientNamed g n rel f after'
-          else a :: quotientNamed g n rel f rest
-        | _ => a :: quotientNamed g n rel f rest)
-      else a :: quotientNamed g n rel f rest
-    | _ => a :: quotientNamed g n rel f rest
+    if a.math && !pat.isEmpty && ((a :: rest).take pat.length).map (fun (p : PTok) => p.tok) == pat then
+      { a with tok := rep } :: replaceToks pat rep f (rest.drop (pat.length - 1))
+    else a :: replaceToks pat rep f rest
+
+/-- The sentence with `$G/N$` as the name of the type that it binds. -/
+def quotientNamed (g : List Tok) (n : Nat) (rel : Bool) (ts : List PTok) : List PTok :=
+  let name : Tok := .cmd (quotName true g n rel)
+  let whats : List (List Tok) := [[Tok.msym 40] ++ g ++ [Tok.msym 41]] ++ (match g with | [_] => [g] | _ => [])
+  let bys : List (List Tok) := if n == 8764 then [[Tok.lbrace, Tok.cmd w!"sim", Tok.rbrace], [Tok.cmd w!"sim"]] else [[Tok.mvar n]]
+  (whats.flatMap fun w => bys.map fun b => w ++ [Tok.msym 47] ++ b).foldl
+    (fun (acc : List PTok) (pat : List Tok) => replaceToks pat name (acc.length + 1) acc) ts
 
 /-- The sentence that binds what `$G/N$` is. `kind` `0`: a group with a surjective
 homomorphism from `G` whose kernel is `N`; `1`: a commutative ring with a surjective ring
@@ -1196,14 +1219,14 @@ homomorphism; `2`, of an equivalence relation: a set with a surjective map from 
 which two elements have the same value where they are related. The kernel and the relation
 of the map are said with the vocabulary's own names (`\@quot`, `\@relquot`), by which the
 translator knows the type as the quotient of Mathlib or of Lean. -/
-def quotientBinder (kind : Nat) (g n pos : Nat) : List PTok :=
+def quotientBinder (kind : Nat) (g : List Tok) (n pos : Nat) : List PTok :=
   let w (s : Codes) : PTok := ⟨.word s, pos, false⟩
   let m (t : Tok) : PTok := ⟨t, pos, true⟩
   let q := Tok.cmd (quotName true g n (kind ≥ 2))
   let p := Tok.cmd (quotName false g n (kind ≥ 2))
   [w w!"Let", m .mopen, m q, m .mclose, w w!"be", w w!"a"] ++
   (if kind == 1 then [w w!"commutative", w w!"ring"] else if kind == 0 then [w w!"group"] else [w w!"set"]) ++
-  [w w!"and", w w!"let", m .mopen, m p, m (.msym 58), m (.mvar g), m (.cmd w!"to"), m q, m .mclose,
+  [w w!"and", w w!"let", m .mopen, m p, m (.msym 58)] ++ g.map m ++ [m (.cmd w!"to"), m q, m .mclose,
    w w!"be", w w!"a", w w!"surjective"] ++
   (if kind == 1 then [w w!"ring", w w!"homomorphism"] else if kind == 0 then [w w!"homomorphism"] else [w w!"map"]) ++
   [w w!"with", m .mopen, m (.cmd (if kind ≥ 2 then w!"@relquot" else w!"@quot")), m p, m (.msym 61)] ++
@@ -2384,7 +2407,8 @@ def domainOf (calculus : Bool) (d : MT) (sc : Scope := []) : M (Ty × Option Tm)
       -- class of the article with its parameter (`\mathcal M_\beta`)
       let (p, t) ← Elab.term 100000 sc none d
       match t with
-      | .fn a .prop => pure (a, some p)
+      -- (all of a type that the article binds, `$X\times Y$`: nothing is asked)
+      | .fn a .prop => pure (a, match p with | .lam (.tvar _) .tt .tt => none | _ => some p)
       | _ => fail E.unsupported
 
 /-- The predicate of a sequence whose terms, for the integers from `l` to `h`, satisfy
@@ -2506,7 +2530,19 @@ def domainsOf (calculus : Bool) (d : MT) (sc : Scope := []) : M (List (Ty × Opt
       pure (List.replicate n f)
     else pure [← domainOf calculus d sc]
   | .app (.id t) [a, b] =>
-    if t == w!"\\times" then pure ((← domainsOf calculus a sc) ++ (← domainsOf calculus b sc))
+    if t == w!"\\times" then do
+      -- (the product of two types that the result has bound as a type: one domain, of pairs)
+      let st0 ← get
+      let whole : Option (Ty × Option Tm) ← tryCatch (do
+          let r ← domainOf calculus d sc
+          match r.1 with
+          | .tvar k => if (← Elab.pairsOf k).isSome then pure (some r) else pure none
+          | _ => pure none) fun _ => pure none
+      match whole with
+      | some r => pure [r]
+      | none =>
+        set st0
+        pure ((← domainsOf calculus a sc) ++ (← domainsOf calculus b sc))
     else pure [← domainOf calculus d sc]
   | _ => pure [← domainOf calculus d sc]
 termination_by sizeOf d
@@ -3014,8 +3050,10 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
               let tname ← Elab.tyName (args.getLast?.getD (.par 0))
               -- (the words of the phrase; of `$v$-NAME`, the name)
               let ws := (phrase.filterMap fun i => match i with | .w w => some w | _ => none).dropWhile (· == w!"-")
+              let onProduct ← Elab.isProductType (args.getLast?.getD (.par 0))
               fail E.finding (quoted ws ++ w!" needs the structure `" ++ cname ++ w!"` on " ++ tname ++ w!", and " ++ tname ++
-                w!" was bound without it: bind it with that structure, or say in which structure that the article names it is meant" ++
+                (if onProduct then w!" was bound without it: " ++ Elab.productPlain
+                 else w!" was bound without it: bind it with that structure, or say in which structure that the article names it is meant") ++
                 (if overSame then w!" (of modules and vector spaces, it is said of a map between two over the same ring or field)" else []))
 
 /-- What a predicate of a type says of it: the classes that it asks (`fun G : kind 0 => inst
@@ -3721,7 +3759,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
             -- set is a domain of its own, `compileOne`; see the signature without a noun)
             let bound (t : Ty) : Bool := t.bound
             if (bound dt && dp.isSome) || (bound ct && cp.isSome) then
-              fail E.finding (w!"the domain or the codomain of $" ++ f ++ w!"$ is a subset of a type, and the subset is read as a domain of its own where it is a letter that the result has bound before the map (Let $A$ be a subset of $X$ and let $f\\colon A\\to Y$ be a map.), and its elements where they are bound after the map (Let $a\\in A$.)")
+              fail E.finding (w!"the domain or the codomain of $" ++ f ++ w!"$ is a subset of a type, and the subset is read as a domain of its own where it is a letter that the result has bound before the map (Let $A$ be a subset of $X$ and let $f\\colon A\\to Y$ be a map.), and its elements where they are bound after the map (Let $a\\in A$.); a set that a formula gives, such as the product $A\\times B$ of two subsets, is named first (Let $S=A\\times B$.)")
             -- (a noun of a vocabulary's type of maps: a map of that type)
             if let some (mt, c) ← mapType dt ct then
               if mt != n.ty then fail E.type
@@ -3813,7 +3851,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
                 -- would be another map, and what is said of it would be said of that one)
                 let bound (t : Ty) : Bool := t.bound
                 if (bound dt && dp.isSome) || (bound ct && cp.isSome) then
-                  fail E.finding (w!"the domain or the codomain of $" ++ f ++ w!"$ is a subset of a type, and the subset is read as a domain of its own where it is a letter that the result has bound before the map (Let $A$ be a subset of $X$ and let $f\\colon A\\to Y$ be a map.), and its elements where they are bound after the map (Let $a\\in A$.)")
+                  fail E.finding (w!"the domain or the codomain of $" ++ f ++ w!"$ is a subset of a type, and the subset is read as a domain of its own where it is a letter that the result has bound before the map (Let $A$ be a subset of $X$ and let $f\\colon A\\to Y$ be a map.), and its elements where they are bound after the map (Let $a\\in A$.); a set that a formula gives, such as the product $A\\times B$ of two subsets, is named first (Let $S=A\\times B$.)")
                 -- (a vocabulary's type of maps between these elements: a map of that type)
                 if let some (mt, c) ← mapType dt ct then
                   return ((mt, [mapSigPred mt dt ct c dp cp], some [.id f], r), nms)
@@ -4782,10 +4820,13 @@ def dropBoundIndices (st : St) (m : MT) (free : List Codes) : List Codes :=
     asIndex == 0 || asIndex < (free.filter (· == i)).length
 
 /-- `x_3` as the term of a sequence `x` among the binders `bs` (a variable whose values are
-functions of a real number into a type of the vocabulary): the name `x`. -/
+functions of a real number into a type of the vocabulary): the name `x`. Also `p_1` of an
+element `p` of a type that the article binds, which has no subscripts but its components
+(of a pair), where no binder has the name `p_1` itself. -/
 def termOfSeq (bs : List BindInfo) (n : Codes) : Option Codes :=
+  if bs.any (·.name == n) then none else
   (bs.find? fun b =>
-    (match b.ty with | .fn .real (.base _) => true | _ => false) &&
+    (match b.ty with | .fn .real (.base _) | .tvar _ => true | _ => false) &&
     n.length > b.name.length + 1 && n.take (b.name.length + 1) == b.name ++ [95] &&
     (n.drop (b.name.length + 1)).all fun c => 48 ≤ c && c ≤ 57).map (·.name)
 
@@ -5236,6 +5277,114 @@ def nounBindersImplicit (np : List Chunk) (outer : Scope) : M (List BindInfo) :=
       set st0
       throw e
 
+/-- The products `$A\times B$` that a formula writes, each as its two factors, the inner ones
+first. -/
+def productNodes : Nat → MT → List (MT × MT)
+  | 0, _ => []
+  | f + 1, m =>
+    let inner := (mtChildren m).flatMap (productNodes f)
+    match m with
+    | .app (.id t) [a, b] => if t == w!"\\times" then inner ++ [(a, b)] else inner
+    | _ => inner
+
+/-- A new type that is the product of the types `ta` and `tb`: its binder. The type has the
+class of the vocabulary's projections and pairing at the two types, and the binder says that
+the three make it the product (`Vocab.constIncl`: the constants by their roles). The
+translator states it as Lean's product. None in a vocabulary without these constants. -/
+def newProduct (ta tb : Ty) : M (Option BindInfo) := do
+  let some (cF, cS, cM, cP) ← Elab.pairConsts | return none
+  let V := (← get).vocab
+  let some tc := (((V.constNeeds.lookup cF).getD []).head?.bind (·.conApp)).map (·.1) | return none
+  -- (its name has the names of the two types, for the findings)
+  let nameOf (t : Ty) : M Codes := do
+    match t with
+    | .tvar k => pure ((((← get).tyVars[k]?).map fun (e : Codes × List Ty) => match e.1 with
+        | 92 :: 64 :: 80 :: a => [40] ++ a ++ [41]
+        | nm => nm).getD [63])
+    | .real => pure w!"\\mathbb{R}"
+    | _ => pure [63]
+  let name : Codes := w!"\\@P" ++ (← nameOf ta) ++ w!"\\times " ++ (← nameOf tb)
+  let cls : Ty := .tapp (.tapp (.tapp (.tcon tc) ta) tb) (.par 0)
+  let k ← Elab.bindType name [cls]
+  let P := Ty.tvar k
+  Elab.ensureMaps (.fn P ta)
+  Elab.ensureMaps (.fn P tb)
+  let c (i : Nat) : Tm := .constAt i [P, ta, tb]
+  pure (some ⟨name, .kind k, some (.lam (.kind k) .tt
+    (.and (.inst (cls.instPars [P])) (.app (.app (.app (c cP) (c cF)) (c cS)) (c cM))))⟩)
+
+/-- The binders of the products that the formulas `ms` write and that the binders `known` do
+not have yet: of two types, or of two sets of objects, at least one of them a type of the
+article (a product of sets of numbers is the core's). Each factor is read in the scope of
+`known` and of the products bound before it, so a product of a product is bound after it.
+A product of three without parentheses is not read: its elements are pairs of a pair and an
+object or of an object and a pair, and the printed text does not say which. -/
+def ensureProducts (ms : List MT) (known : List BindInfo) : M (List BindInfo) := do
+  let nodes := ms.flatMap (productNodes 32)
+  if nodes.isEmpty || (← Elab.pairConsts).isNone then return []
+  let mut out : List BindInfo := []
+  for (a, b) in nodes do
+    let sc : Scope := ((known ++ out).map fun (b : BindInfo) => (b.name, b.ty)).reverse
+    let st0 ← get
+    let tys : Option (Ty × Ty) ← tryCatch (do
+        let (ta, _) ← domainOf false a sc
+        let (tb, _) ← domainOf false b sc
+        pure (some (ta, tb))) fun _ => pure none
+    set st0
+    if let some (ta, tb) := tys then
+      if ta.bound || tb.bound then
+        -- (a product of a product, in a sentence that writes three factors in a row)
+        let isProd (m : MT) : Bool := match m with
+          | .app (.id t) [_, _] => t == w!"\\times"
+          | _ => false
+        if (isProd a || isProd b) && (← get).timesChained then
+          fail E.finding w!"a product of three sets is written with parentheses, which say what its elements are: pairs of a pair and an object, $(X\\times Y)\\times Z$, or of an object and a pair, $X\\times (Y\\times Z)$"
+        if (← Elab.productIn sc ta tb).isNone then
+          if let some bi ← newProduct ta tb then out := out ++ [bi]
+  pure out
+
+/-- Whether the formulas among the tokens write a product of three or more factors without
+parentheses (`$X\times Y\times Z$`): two `\times` at one depth of brackets with only
+letters, numerals, decorated letters and bracketed groups between them. -/
+def timesChain (toks : List PTok) : Bool :=
+  let fonts : List Codes := [w!"mathbb", w!"mathcal", w!"mathbf", w!"mathrm", w!"mathfrak", w!"mathscr",
+    w!"overline", w!"tilde", w!"hat", w!"bar", w!"widetilde", w!"widehat", w!"prime"]
+  -- (the state: whether a `\times` is pending at each open depth, the innermost first)
+  let step (acc : Bool × List Bool) (p : PTok) : Bool × List Bool :=
+    let (found, stack) := acc
+    let setTop (b : Bool) : List Bool := match stack with | _ :: r => b :: r | [] => [b]
+    if !p.math then (found, [false]) else
+    match p.tok with
+    | .lbrace => (found, false :: stack)
+    | .rbrace => (found, match stack with | _ :: r => (if r.isEmpty then [false] else r) | [] => [false])
+    | .msym c =>
+      if c == 40 || c == 91 then (found, false :: stack)
+      else if c == 41 || c == 93 then (found, match stack with | _ :: r => (if r.isEmpty then [false] else r) | [] => [false])
+      else if c == 95 || c == 94 then (found, stack)
+      else (found, setTop false)
+    | .mvar _ | .mnum _ => (found, stack)
+    | .cmd n =>
+      if n == w!"times" then (found || stack.head?.getD false, setTop true)
+      else if fonts.contains n || Math.greekNames.contains n then (found, stack)
+      else (found, setTop false)
+    | _ => (found, setTop false)
+  (toks.foldl step (false, [false])).1
+
+/-- The products that a sentence of a result or a proof writes (`$X\times Y$` in a
+signature, a binder or a formula), of types that the result has bound: bound in the result
+before the sentence is read, for the rest of the result. -/
+def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
+  modify fun st => { st with timesChained := timesChain toks }
+  if inText then return
+  if !(toks.any fun (p : PTok) => p.tok == .cmd w!"times") then return
+  let fs := Notation.formulas (toks.length + 1) toks []
+  -- (also the domain of a list of variables, `$p,q\in X\times Y$`)
+  let ms : List MT := fs.filterMap fun (f : List PTok) =>
+    (Math.simplify (f.length + 1) f).bind fun ts =>
+      (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
+  let new ← ensureProducts ms (← get).envBinders
+  if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
+
 /-- The sets that the predicate of a set variable says the variable is a subset of (`a
 subset $C$ of $A$`, `$C\subseteq A$`), each as the number of binders from the variable back
 to that set (`1`: the binder just before it). The predicate is a term of the scope with the
@@ -5324,7 +5473,11 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
     let mut out : List BindInfo := []
     for b in bs do
       match b with
-      | .every vs d => out := out ++ (← everyAfter (before ++ out) vs d)
+      | .every vs d =>
+        -- (a product of types bound before it, `$p,q\in X\times Y$ with …`: bound before
+        -- the variables)
+        out := out ++ (← ensureProducts [d] (before ++ out))
+        out := out ++ (← everyAfter (before ++ out) vs d)
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
       -- part of the domain of the last one
       | .ifCond φ => out ← attachCond before out φ
@@ -5349,6 +5502,21 @@ where
       if tup == w!"@tuplein" then
         let (dt, dty) ← Elab.term 100000 sc none d'
         let n := vs.length
+        -- (a set of elements of the product of two types, `$(x,y)\in X\times Y$`, `$(x,y)\in
+        -- S$`: the two components, the second with the condition that the pair is in the set)
+        if let (.fn (.tvar k) .prop, 2) := (dty, n) then
+          if let (some (ta, tb), some (_, _, cM, _)) := (← Elab.pairsOf k, ← Elab.pairConsts) then
+            -- (`$(a,b)\in A\times B$`: `a` in `A` and `b` in `B`)
+            if let (.app (.id op) [da, db], [v1, v2]) := (d', vs) then
+              if op == w!"\\times" then
+                let (ta', pa) ← domainOf false da sc
+                let (tb', pb) ← domainOf false db sc
+                if ta' == ta && tb' == tb then
+                  return [(⟨v1, ta, pa.map (shift 1 0)⟩ : BindInfo), (⟨v2, tb, pb.map (shift 2 0)⟩ : BindInfo)]
+            let whole : Bool := match dt with | .lam _ .tt .tt => true | _ => false
+            let pair : Tm := .app (.app (.constAt cM [.tvar k, ta, tb]) (.loc 2)) (.loc 0)
+            let p : Option Tm := if whole then none else some (.lam tb .tt (.app (shift 3 0 dt) pair))
+            return (vs.zip [ta, tb]).zipIdx.map fun ((v, ty), i) => (⟨v, ty, if i == 1 then p else none⟩ : BindInfo)
         let (tys, res) := (List.range n).foldl (fun (acc : List Ty × Ty) _ => match acc.2 with
           | .fn a b => (acc.1 ++ [a], b)
           | r => (acc.1, r)) (([] : List Ty), dty)
@@ -5501,10 +5669,13 @@ def usedBinders (bs : List BindInfo) (used0 : List Codes) : List BindInfo :=
     u ++ ((bs.zipIdx.filter fun (b, j) => !u.contains b.name &&
       (bs.zipIdx.any fun (b', i) => i < j && u.contains b'.name && mentions j i)).map (·.1.name))
   -- (the types that the used binders are about are used: `$g\in G$` keeps the group `G`)
-  let typesOf (u : List Codes) : List Codes :=
+  let typesOnce (u : List Codes) : List Codes :=
     let ks := (bs.filter fun b => u.contains b.name).flatMap fun b =>
       b.ty.tvars ++ (match b.pred with | some p => if p.anyTy (fun _ => true) then tvarsIn p else [] | none => [])
     u ++ ((bs.filter fun b => !u.contains b.name && (match b.ty with | .kind k => ks.contains k | _ => false)).map (·.name))
+  -- (a type built from types keeps them: the product `$X\times Y$` its factors, a domain
+  -- the type of its objects, a quotient the type it is a quotient of, to any depth)
+  let typesOf (u : List Codes) : List Codes := bs.foldl (fun u _ => typesOnce u) (typesOnce u)
   -- (a binder with a condition, of objects built from types that are all used, is a
   -- hypothesis about these types: `let $\varphi\colon G\to H$ be an isomorphism` for a claim
   -- about `G` and `H`, `let $g\in G$ with $g\ne1$` for a claim about `G`)
@@ -5547,6 +5718,13 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
     -- with … and $|v|<c$.`)
     fr.any (fun n => out.any (·.name == n)) && fr.all fun n => out.any (·.name == n) || before.any (·.name == n)
   for b in binds do
+    -- (a product of types that the binders before have bound, `Let $X$ and $Y$ be sets and
+    -- let $f\colon X\times Y\to Z$ be a map.`: the product is bound before the binder)
+    let maths : List MT := match b with
+      | .every _ d => [d]
+      | .noun np => (mathsOf np).filterMap fun ts => (Math.parseFormula ts) <|> (Math.parseSig ts)
+      | _ => []
+    out := out ++ (← ensureProducts maths (before ++ out))
     match b with
     | .every vs d =>
       if !vs.isEmpty && vs.all (fun n => out.any (·.name == n)) then
@@ -5818,6 +5996,8 @@ def clauseFree (st : St) (bound : List Codes) (cl : CClause) : List Codes :=
       | .id n => if n.length == 1 then some d else none
       -- (`for every $(x,y)\in K$`: the set of pairs)
       | .app (.id tup) [d'] => if tup == w!"@tuplein" then some d' else none
+      -- (`there is $p\in X\times Y$`: the product of two types or sets bound before)
+      | .app (.id op) [_, _] => if op == w!"\\times" then some d else none
       | _ => none)
   let ids := ms.flatMap fun m => seqFree st bound m (freeIds 64 bound m)
   -- (`R` for `R(C)`, after `a copula $C$ with maximal correlation $R=R(C)$`, uses `C`; not
@@ -7626,8 +7806,11 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
               | none => c
             for c in cls do
               if !isProp c && !V.givesClass haveK c then
-                fail E.finding (quoted nounWords ++ w!" names the structure `" ++ cname c ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++
-                  w!" was bound without: a type has the structures of the noun that binds it (Let " ++ (← Elab.tyName (.tvar k)) ++ w!" be …)")
+                let tname ← Elab.tyName (.tvar k)
+                let onProduct ← Elab.isProductType (.tvar k)
+                fail E.finding (quoted nounWords ++ w!" names the structure `" ++ cname c ++ w!"`, which " ++ tname ++
+                  (if onProduct then w!" was bound without: " ++ Elab.productPlain
+                   else w!" was bound without: a type has the structures of the noun that binds it (Let " ++ tname ++ w!" be …)"))
             for a in cls.filter isProp do
               if let some (c, args) := a.conApp then
                 for need in ((V.tycons[c]?).map (·.needs)).getD [] do
@@ -9508,7 +9691,8 @@ def laterIfC (cls : List CClause) : Bool :=
   (cls.drop 1).any fun cl => match cl.clause with | .ifThen .. | .ifClause .. => true | _ => false
 
 /-- The claims of one sentence. `exactly one` takes the following clauses into its scope. -/
-def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause) : M (List Nat) := do
+def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List CClause)
+    (builtKept : List Codes := []) : M (List Nat) := do
   modify fun st => { st with topic := if topic == .none then st.topic else topic }
   -- (`Hence the statement holds for $n+1$.`)
   let cls ← cls.mapM fun cl => do pure { cl with clause := ← expandStmt c cl.clause }
@@ -9679,7 +9863,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       let free := (cls.flatMap (fun cl => clauseFree st (known ++ clBound) cl)).eraseDups
       -- a variable of the result shadows a definition of the same name
       let free := free.filter fun n => envNames.contains n || !isGlob n
-      usedBinders st.envBinders (free ++ domEnv)
+      usedBinders st.envBinders (free ++ domEnv ++ builtKept)
     else []
   -- (the binders' domains are in the scope of the inherited binders)
   let bs ← bindersInfos binds inherited
@@ -9749,7 +9933,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let free := clauseFree stNow ((scopeOf bs).map (·.1) ++ cbVars ++ own) cl
         -- a domain of the clause's binders may use a variable of the result (`for every $v\in[0,s]$`)
         let domFree := (cbDoms.flatMap (freeIds 64 [])).filter fun n => !(stNow.globs.zipIdx.any fun (g, i) => g.key == n && Elab.visibleIn stNow i)
-        let inh := usedBinders inherited (free ++ domFree)
+        let inh := usedBinders inherited (free ++ domFree ++ builtKept)
         let hasOwn := !cl.binds.isEmpty
         -- (the sentence's binders may depend on any inherited binder)
         let outer := if hasOwn then inh else (if domEnv.isEmpty then inh else inherited) ++ bs ++ onVar.toList
@@ -9834,7 +10018,22 @@ def claimSentence (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : List 
     modify fun st => { st with forGlobs := st.forGlobs ++ (List.range (n1 - n0)).map (n0 + ·) }
     if c.ctx.kind == .text then
       modify fun st => { st with locals := st.locals ++ (List.range (n1 - n0)).map fun k => (n0 + k, c.ctx.env) }
-  claimSentenceCore c topic binds cls
+  -- (a type of the result that is built from its types — a product, a domain, a quotient —
+  -- and that the reading reaches where no formula names it by a variable (`there is
+  -- $p\in X\times Y$`): the claim is read again with that type among its variables, in the
+  -- order of the result, so that the types it is built from are bound before it)
+  let st0 ← get
+  let ids ← claimSentenceCore c topic binds cls
+  let st1 ← get
+  let closed := st1.closedKinds.drop st0.closedKinds.length
+  let kindsOf (bs : List BindInfo) : List Nat := bs.filterMap fun b => match b.ty with | .kind k => some k | _ => none
+  let envKinds := kindsOf st0.envBinders
+  let built := st0.envBinders.filter fun b => match b.ty, b.pred with
+    | .kind k, some p => closed.contains k && (tvarsIn p).any fun j => j != k && envKinds.contains j
+    | _, _ => false
+  if built.isEmpty then pure ids else
+  set st0
+  claimSentenceCore c topic binds cls (built.map (·.name))
 
 /-- The number of quantities that the article has introduced without defining them:
 the definitions whose value is a constant after those of the vocabulary. -/
@@ -11668,6 +11867,8 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let sc : SentCtx := ⟨s.ctx, (envs.lookup s.ctx.proves).getD 0, c.idx⟩
     let one (part : Sentence) (sent : Grammar.Sent) (ptoks0 : List PTok) (alts : List Grammar.Sent) :
         M (List Nat × List Nat) := do
+        -- (the products of types of the result that the sentence writes: bound before it)
+        Compile.bindProducts (s.ctx.kind == EnvKind.text) ptoks0
         let before ← get
         let explicit := ptoks0.any (·.tok == .cmd w!"coloneqq")
         let primary : M (List Nat × List Nat) := match sent with
@@ -12303,21 +12504,20 @@ def compileOneBody (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
           (match Notation.relationPairs c.st.vocab.constQuot inScope (c.st.tyVars.map fun (e : Codes × List Ty) => e.1) with
           | [p] => [p]
           | _ :: _ => []
-          -- (or the relation that the article has defined as the symbol `\sim`, on a type
-          -- with a capital letter)
+          -- (or the relation that the article has defined as the symbol `\sim`)
           | [] =>
             let rec last2 : Nat → Ty → Option Nat
               | _, .fn (.tvar k) (.fn (.tvar k') .prop) => if k == k' then some k else none
               | f + 1, .fn _ b => last2 f b
               | _, _ => none
             (match (c.st.globs.filter fun (gl : Glob) => gl.key == w!"\\sim" && !gl.family).getLast? with
-            | some gl => (match (last2 16 gl.ty).bind fun k => (c.st.tyVars[k]?).map fun (e : Codes × List Ty) => e.1 with
-              | some [g] => if 65 ≤ g && g ≤ 90 then [(g, 8764)] else []
-              | _ => [])
+            | some gl => (match ((last2 16 gl.ty).bind fun k => (c.st.tyVars[k]?).map fun (e : Codes × List Ty) => e.1).bind Notation.tyToks with
+              | some g => [(g, 8764)]
+              | none => [])
             | none => []))
         else pairs
       let pos := (s.toks.head?.map fun (p : PTok) => p.pos).getD 0
-      let has (c' : CState) (g n : Nat) (rel : Bool) : Bool :=
+      let has (c' : CState) (g : List Tok) (n : Nat) (rel : Bool) : Bool :=
         c'.st.proofEnv == s.ctx.env && c'.st.envBinders.any (·.name == 92 :: Notation.quotName true g n rel)
       let c2 := pairs.foldl (fun (c' : CState) (g, n) =>
         if has c' g n false || has c' g n true then c' else
@@ -12330,7 +12530,7 @@ def compileOneBody (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
         (if Notation.quotientBy c.st.vocab.constQuot inScope n then
           ((bound 0).orElse fun _ => bound 1).orElse fun _ => bound 2
          else bound 3).getD c') c
-      let toks := pairs.foldl (fun (ts : List PTok) (g, n) => Notation.quotientNamed g n (has c2 g n true) (ts.length + 1) ts) s.toks
+      let toks := pairs.foldl (fun (ts : List PTok) (g, n) => Notation.quotientNamed g n (has c2 g n true) ts) s.toks
       -- (`$[x]$`: the class of `x`, where the result has one quotient by a relation)
       let toks := match relMaps c2 with
         | [nm] => Notation.classBrackets (.cmd (nm.drop 1)) (toks.length + 1) none toks
@@ -12400,9 +12600,10 @@ def compileOneBody (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
     | none =>
       -- (`$G/N$` that is not read as a quotient)
       match if s.ctx.kind == EnvKind.text || c.st.vocab.constQuot.all (·.isEmpty) then none else (Notation.quotientPairs s.toks).head? with
-      | some (g, n) =>
+      | some (gt, n) =>
         let inScope : List BindInfo := (if c.st.proofEnv == s.ctx.env then c.st.envBinders else []) ++ c.st.fixedAt s.ctx.sec
-        -- (two numbers: a fraction, which failed for a reason of its own)
+        -- (a letter of a type; two numbers are a fraction, which failed for a reason of its own)
+        let g : Nat := match gt with | [Tok.mvar g] => g | _ => 0
         if !(inScope.any fun b => b.name == [g] && (match b.ty with | .kind _ => true | _ => false)) then r else
         if Notation.quotientBy c.st.vocab.constQuot inScope n then r else
         if c.st.globs.any (fun (gl : Glob) => gl.key == Notation.byName n && !gl.family) then r else

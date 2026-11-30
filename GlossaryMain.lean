@@ -109,7 +109,18 @@ def fieldSection (name : String) (V : Vocab) : List String :=
       ["The reading binds a type by itself with the words below (no article can write a word with `@`):", "",
        "| Written by the reading | Meaning |", "| --- | --- |"] ++
       ks.map (fun n => s!"| {cell (phraseText n.sing)} | {cell n.doc} |") ++
-      ms.map (fun m => s!"| {cell (phraseText m.phrase)} | {cell m.doc} |") ++ [""])) ++
+      ms.map (fun m => s!"| {cell (phraseText m.phrase)} | {cell m.doc} |") ++ [""]) ++
+    -- the constants with which the reading builds a type from types, by their roles
+    (let roles := V.constIncl.zipIdx.filter fun ((r, _) : Codes × Nat) => !r.isEmpty
+     if roles.isEmpty then [] else
+      ["The reading builds a type from types with the constants below, each by its role: a set of",
+       "objects as a domain has its `inclusion`; the product `$X\\times Y$` of two types, bound where a",
+       "formula writes it, has its `first` and `second` projection and its `pair`, and `product` says",
+       "that the three make it the product. A theorem of the last column gives Lean's type for it.", "",
+       "| Role | Lean meaning | Theorem |", "| --- | --- | --- |"] ++
+      roles.map (fun ((r, i) : Codes × Nat) =>
+        let thms := (((V.constBuilt[i]?).getD []).splitOn 32).filter (!·.isEmpty)
+        s!"| {Codes.toString r} | `{Codes.toString ((V.constLean[i]?).getD [])}` | {", ".intercalate (thms.map fun t => "`" ++ Codes.toString t ++ "`")} |") ++ [""])) ++
    (if G.nouns.isEmpty then [] else
     ["The words below are read at every such type `α` whose classes have what they need; those about",
      "maps `α → β`, between two such types (or from one into the numbers):", "",
@@ -243,7 +254,9 @@ def modelsFile : List String :=
       let L := at_ c
       -- (a class over another type of the article, `Module β α`: that type and its classes)
       let other := if c.args.any Ty.hasPar then
-          "{β : Type} " ++ " ".intercalate (c.argNeeds.map fun g => "[" ++ ((V.tycons[g]?).map fun x => Codes.toString x.lean ++ " β").getD "" ++ "]") ++ " "
+          -- (every other type that the class takes: `Pairs β γ α` has two)
+          " ".intercalate ((List.range ((c.args.map parCount).foldl max 2 - 1)).map fun j =>
+            "{" ++ leanTy V (.par (j + 1)) ++ " : Type}") ++ " " ++ " ".intercalate (c.argNeeds.map fun g => "[" ++ ((V.tycons[g]?).map fun x => Codes.toString x.lean ++ " β").getD "" ++ "]") ++ " "
         else ""
       -- (what it needs, with what that needs: `Module.Finite β α` needs `Module β α`, which
       -- needs `AddCommGroup α`)

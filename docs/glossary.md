@@ -2270,6 +2270,19 @@ The reading binds a type by itself with the words below (no article can write a 
 | @domain | the domain of a set of objects of another type: a type with its inclusion into that type (`Leanify.Types.Incl`), which the phrase `of @set` names with the set. Where a sentence uses a set `A` of objects of a type of the article as the domain or the codomain of a map (`Let $f\colon A\to Y$ be a map.`), the result binds such a type, and the Lean statement has the subtype `↥A` |
 | of @set $x$ | the set of objects that a domain is the domain of: the type has an inclusion into the type of these objects (the class `Leanify.Types.Incl`), which is injective and whose values are the elements of the set |
 
+The reading builds a type from types with the constants below, each by its role: a set of
+objects as a domain has its `inclusion`; the product `$X\times Y$` of two types, bound where a
+formula writes it, has its `first` and `second` projection and its `pair`, and `product` says
+that the three make it the product. A theorem of the last column gives Lean's type for it.
+
+| Role | Lean meaning | Theorem |
+| --- | --- | --- |
+| inclusion | `Leanify.Types.inclOf` |  |
+| first | `Leanify.Types.fstOf` |  |
+| second | `Leanify.Types.sndOf` |  |
+| pair | `Leanify.Types.pairOf` |  |
+| product | `Leanify.Types.IsProductOf` | `Leanify.Types.prod_built` |
+
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
 
@@ -2638,6 +2651,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | field | `Leanify.Types.IsAField` |  |  |
 | T0 | `T0Space` |  |  |
 | domain | `Leanify.Types.Incl` |  |  |
+| product | `Leanify.Types.Pairs` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

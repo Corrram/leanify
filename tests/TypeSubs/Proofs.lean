@@ -289,4 +289,28 @@ theorem proof84 : obligation84 :=
     obtain ⟨a, rfl⟩ := Quot.exists_rep q
     exact ⟨a, hg a⟩⟩
 
+/-! The product of two types: Lean's `Prod`. -/
+
+theorem proof85 : obligation85 := ⟨True.intro, fun _ _ _ => rfl⟩
+theorem proof86 : obligation86 := ⟨True.intro, fun _ _ x y => ⟨(x, y), rfl, rfl⟩⟩
+theorem proof87 : obligation87 :=
+  ⟨True.intro, fun _ _ _ _ hf _ _ _ _ h => congrArg Prod.fst (hf h)⟩
+theorem proof88 : obligation88 := ⟨True.intro, fun _ _ g x => ⟨(g x).2, rfl⟩⟩
+theorem proof89 : obligation89 := ⟨True.intro, fun _ _ _ _ _ h => h 1 1⟩
+theorem proof90 : obligation90 := ⟨True.intro, fun _ _ x h => ⟨x, h x⟩⟩
+theorem proof91 : obligation91 := ⟨True.intro, fun _ _ _ _ _ h => h.1⟩
+theorem proof92 : obligation92 := ⟨True.intro, fun _ _ _ a _ b _ => dist_comm a b⟩
+theorem proof93 : obligation93 := ⟨True.intro, fun _ _ _ q => ⟨q.1, rfl⟩⟩
+theorem proof94 : obligation94 := ⟨True.intro, fun _ _ _ _ _ h => Quotient.sound h⟩
+theorem proof95 : obligation95 :=
+  ⟨True.intro, fun _ _ f s h => ⟨(s : _ × _).2, by rw [h s]; exact s.2⟩⟩
+
+theorem defined6 : wellDefined6 := True.intro
+theorem defined7 : wellDefined7 := True.intro
+
+theorem proof96 : obligation96 := ⟨True.intro, fun _ _ h x y => h.2 x y⟩
+theorem proof97 : obligation97 := ⟨True.intro, fun _ _ _ _ h => Prod.ext h.1 h.2⟩
+theorem proof98 : obligation98 := ⟨True.intro, fun _ _ h x => ⟨0, h x⟩⟩
+theorem proof99 : obligation99 := ⟨True.intro, fun _ _ _ _ _ h s => by rw [h s]; exact s.2.1⟩
+
 end TypeSubs.Proofs

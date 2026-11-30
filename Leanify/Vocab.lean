@@ -417,10 +417,13 @@ structure Vocab where
   is read where the result has bound `N` so, since the quotient by another subset is no
   group. Empty for the other constants. -/
   constQuot : List Codes := []
-  /-- For the constant that is the inclusion of a domain into the type of its objects
-  (`inclOf`): a word for it. A set of objects that the article uses as a domain (`Let
-  $f\colon A\to Y$ be a map`) is a type with this inclusion; the class that the constant
-  needs is the class of such types. Empty for the other constants. -/
+  /-- For a constant with which the reading builds a type from types: its role. `inclusion`:
+  the inclusion of a domain into the type of its objects (`inclOf`); a set of objects that
+  the article uses as a domain (`Let $f\colon A\to Y$ be a map`) is a type with this
+  inclusion, and the class that the constant needs is the class of such types. `first`,
+  `second`, `pair`: the two projections and the pairing of the product of two types
+  (`$X\times Y$`), whose class is the one that they need; `product`: the statement that the
+  three make a type the product. Empty for the other constants. -/
   constIncl : List Codes := []
   /-- The Lean meaning of each base type: the name of the type and of an element of it
   (`Complex`, `Leanify.Complex.zero`). -/

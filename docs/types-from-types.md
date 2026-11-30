@@ -153,7 +153,12 @@ subjects:
    it is well defined. Open: a relation given in words or as a set of pairs; the class as
    a subset; the quotient of a domain of step 1; `$G/N$` as a case of it (the relation
    `$x^{-1}y\in N$` with the group that the classes are, step 5).
-3. **Pairs and tuples as a domain** (`the set of all pairs $(x,y)$ with …`).
+3. **Pairs as a domain.** The product of two types as a type: its elements, their
+   components, pairs, maps on it and into it, its subsets, and every construction of
+   steps 1 and 2 on it. Built (below) for two types of the result, also a product or the
+   real numbers as a factor. Open: tuples of three and more (now by nesting, with
+   parentheses), the words for the components, a name for a projection, the structure
+   of a product (step 5).
 4. **Operations, relations and notation** that the article declares on such a domain.
 5. **A class of the vocabulary on such a domain**: the topology that a subset has from its
    space, a subgroup as a group, a structure that the article shows (its obligations are
@@ -162,6 +167,46 @@ subjects:
 Outside this plan: recursion on the shape of an object, families of types, categories.
 
 ## Decisions
+
+Built on 2026-11-30, the product of two types (step 3), again in the way of `$G/N$`:
+`$X\times Y$` binds a type `P` of the class `Pairs X Y P` (two projections and a pairing)
+with the hypothesis that the three make it the product (`IsProductOf`: the components of a
+pair are the two objects, and every element is the pair of its components), and the
+translator writes Lean's `X × Y` with `Prod.fst`, `Prod.snd` and `Prod.mk` (`prod_built`).
+What differs from the quotient and the domain:
+
+*No word binds it.* A quotient and a domain are bound by a sentence that the reading puts
+before the one that writes them, which works for a letter. The factors of a product are
+types of any shape (a product, a domain, the real numbers), so the product is bound by the
+reader itself: before a sentence of a result is read, for every `\times` in its formulas
+whose factors are types and of which one is a type of the article, and again where a
+binder of the sentence has just bound the factors. A product is found again by its two
+types, not by its name, so `$X\times Y$` in a later sentence is the same type and
+`$(X\times Y)\times Z$` is the product of that type and `Z`. The constants are found by
+their roles in a table of the vocabulary (`Vocab.constIncl`: `first`, `second`, `pair`,
+`product`, beside the `inclusion` of a domain), so the reader names no constant.
+
+*A claim keeps the types that its types are built from.* A claim is said of the variables
+of the result that it uses. A product is used where no formula names it by a variable
+(`there is $p\in X\times Y$`), and its hypothesis names its factors, which must be bound
+before it. So a built type that the reading of a claim reaches is among the claim's
+variables in the order of the result (the claim is read a second time with it, where the
+first reading did not have it), and a used built type keeps the types it is built from, to
+any depth. This holds for every type whose binder names other types, not for products
+alone.
+
+*Three factors.* `$X\times Y\times Z$` is not read: its elements are pairs of a pair and
+an object or of an object and a pair, the components `$p_1$`, `$p_2$` differ between the
+two, and the printed text does not say which is meant. With parentheses it is read. Tuples
+as a type of their own (with `$p_3$`) are open.
+
+*Quotients of any type.* The quotient was read of a letter (`$X/{\sim}$`). It is now read
+of every type that the result has, written in parentheses (`$(X\times Y)/{\sim}$`), and
+is named by the tokens of that type.
+
+*Sets of numbers stay the core's.* `$[0,1]\times[0,1]$` and a function on it are read as
+before (a function of two real variables): a product is a type of this kind only where one
+factor is a type of the article.
 
 Built on 2026-11-30, the two obligations of step 2.
 
