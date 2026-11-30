@@ -521,6 +521,24 @@ def relationNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :
 def relationAdj (p : Phrase) (body : B → B) (doc : String) : Modifier :=
   { phrase := p, prenominal := true, ty := RP, pred := close <| lamT RP (fun _ => tt) body, doc }
 
+/-- The binary operations on a type. -/
+def OP : Ty := P ⟶ P ⟶ P
+/-- A binary operation on a set (`a binary operation $\star$ on $A$`): the set is closed
+under it. -/
+def opOn : Tm := close <| lamT SP (fun _ => tt) fun a => lamT OP (fun _ => tt) fun o =>
+  allT P fun x => allT P fun y => imp (app a x) (imp (app a y) (app a (app2 o x y)))
+/-- A noun of the binary operations on a type, with the set after `on`. -/
+def operationNoun (sing plural : Phrase) (doc : String) : Noun :=
+  { sing, plural, ty := OP, pred := close <| lamT OP (fun _ => tt) fun _ => tt, arg := some ([w!"on"], SP, opOn), doc }
+/-- An adjective of such operations. -/
+def operationAdj (p : Phrase) (body : B → B) (doc : String) : Modifier :=
+  { phrase := p, prenominal := true, ty := OP, pred := close <| lamT OP (fun _ => tt) body, doc }
+/-- A noun of the elements that stand in a relation to an operation (`a neutral element for
+$\star$`). -/
+def operationElem (sing plural : Phrase) (rel : B → B → B) (doc : String) : Noun :=
+  { sing, plural, ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true, doc,
+    arg := some ([w!"of", w!"for"], OP, close <| lamT OP (fun _ => tt) fun o => lamT P (fun _ => tt) fun e => rel o e) }
+
 def subsetNoun (sing plural : Phrase) (body : B → B) (doc : String) : Noun :=
   { sing, plural, ty := SP, pred := setP body, arg := some ([w!"of"], SP, subOf), doc }
 
@@ -871,6 +889,12 @@ def vocab : Vocab where
         arg := some ([w!"of", w!"in"], SP, elemOf), doc := "a point of a space, or of a subset of it: `x ∈ X`" },
       subsetNoun phrase!"subset" phrase!"subsets" (fun _ => tt) "a set of elements of the type",
       relationNoun phrase!"relation" phrase!"relations" (fun _ => tt) "a relation between the elements of the type, `$R(x,y)$`; bound as the symbol `\\sim` (`Let $\\sim$ be a relation on $X$.`), it is written `$x\\sim y$`",
+      operationNoun phrase!"binary operation" phrase!"binary operations" "a map that gives an element of the type for every two of its elements, `$\\star(x,y)$`; bound as an operation symbol (`Let $\\star$ be a binary operation on $X$.`), it is written `$x\\star y$` (Lean `X → X → X`)",
+      operationNoun phrase!"operation" phrase!"operations" "a binary operation",
+      operationElem phrase!"neutral element" phrase!"neutral elements" (fun o e => allT P fun x => and (eq (app2 o e x) x) (eq (app2 o x e) x))
+        "of a binary operation (`a neutral element $e$ for $\\star$`): `∀ x, e ⋆ x = x ∧ x ⋆ e = x`",
+      operationElem phrase!"identity element" phrase!"identity elements" (fun o e => allT P fun x => and (eq (app2 o e x) x) (eq (app2 o x e) x))
+        "(a neutral element)",
       relationNoun phrase!"equivalence relation" phrase!"equivalence relations" (k1 115) "a relation that is reflexive, symmetric and transitive (Lean `Equivalence`; a variable for one is a `Setoid`)",
       subsetNoun phrase!"open subset" phrase!"open subsets" (k1 6) "(Mathlib `IsOpen`)",
       subsetNoun phrase!"closed subset" phrase!"closed subsets" (k1 7) "(Mathlib `IsClosed`)",
@@ -969,6 +993,12 @@ def vocab : Vocab where
         "a bijective algebra homomorphism",
       mapNoun phrase!"ring isomorphism" phrase!"ring isomorphisms" (fun f => and (kk1 39 f) (kk1 26 f)) "a bijective ring homomorphism"]
     mods := [
+      operationAdj phrase!"associative" (fun o => allT P fun x => allT P fun y => allT P fun z => eq (app2 o (app2 o x y) z) (app2 o x (app2 o y z)))
+        "of a binary operation: `∀ x y z, (x ⋆ y) ⋆ z = x ⋆ (y ⋆ z)`",
+      operationAdj phrase!"commutative" (fun o => allT P fun x => allT P fun y => eq (app2 o x y) (app2 o y x))
+        "of a binary operation: `∀ x y, x ⋆ y = y ⋆ x`",
+      operationAdj phrase!"idempotent" (fun o => allT P fun x => eq (app2 o x x) x)
+        "of a binary operation: `∀ x, x ⋆ x = x`",
       relationAdj phrase!"reflexive" (fun r => allT P fun x => app2 r x x) "of a relation: `∀ x, R x x`",
       relationAdj phrase!"symmetric" (fun r => allT P fun x => allT P fun y => imp (app2 r x y) (app2 r y x)) "of a relation: `∀ x y, R x y → R y x`",
       relationAdj phrase!"transitive" (fun r => allT P fun x => allT P fun y => allT P fun z => imp (app2 r x y) (imp (app2 r y z) (app2 r x z)))

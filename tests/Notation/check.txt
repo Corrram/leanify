@@ -128,7 +128,13 @@ tests/Notation/article.tex:210:1: info: claim 70: \forall x\in \mathbb{R},\ \for
 tests/Notation/article.tex:210:90: info: claim 71: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x<y\Rightarrow x<\frac{x+y}{2}\land \frac{x+y}{2}<y
 tests/Notation/article.tex:210:90: info: claim 71 is meaningful if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x<y\Rightarrow \neg (2=0)\land (x<\frac{x+y}{2}\Rightarrow \neg (2=0))
 tests/Notation/article.tex:210:156: info: claim 72: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ x<y\land y<z\Rightarrow x<z
-tests/Notation/article.tex: 19 definitions, 73 claims
+tests/Notation/article.tex:218:1: info: defines \star (star)
+tests/Notation/article.tex:222:1: info: claim 73: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \star(x,y)=\star(y,x)
+tests/Notation/article.tex:222:1: info: claim 74: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \star(\star(x,y),z)=\star(x,\star(y,z))
+tests/Notation/article.tex:222:109: info: claim 75: \forall x\in \mathbb{R},\ \star(2\,x,0)=2\,x
+tests/Notation/article.tex:222:159: info: claim 76: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \star(x,y)+1=(x+1)\,(y+1)
+tests/Notation/article.tex:227:1: warning: an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\star y)\star z$ or $x\star(y\star z)$: sentence not checked
+tests/Notation/article.tex: 20 definitions, 77 claims
   text: 12 compiled, 0 failed, 10 prose (of 22)
-  results: 60 compiled, 0 failed, 0 prose (of 60)
-  all: 72 compiled, 0 failed, 10 prose (of 82)
+  results: 64 compiled, 1 failed, 0 prose (of 65)
+  all: 76 compiled, 1 failed, 10 prose (of 87)

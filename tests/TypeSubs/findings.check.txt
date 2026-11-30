@@ -15,6 +15,11 @@ tests/TypeSubs/findings.tex:75:52: warning: $X/R$ is read as a quotient where a 
 tests/TypeSubs/findings.tex:81:1: warning: a product of three sets is written with parentheses, which say what its elements are: pairs of a pair and an object, $(X\times Y)\times Z$, or of an object and a pair, $X\times (Y\times Z)$: sentence not checked; p is then undefined at line 81
 tests/TypeSubs/findings.tex:88:85: warning: the domain or the codomain of $f$ is a subset of a type, and the subset is read as a domain of its own where it is a letter that the result has bound before the map (Let $A$ be a subset of $X$ and let $f\colon A\to Y$ be a map.), and its elements where they are bound after the map (Let $a\in A$.); a set that a formula gives, such as the product $A\times B$ of two subsets, is named first (Let $S=A\times B$.): sentence not checked
 tests/TypeSubs/findings.tex:95:1: warning: "continuous" needs the structure `topological space` on $X\times X$, and $X\times X$ was bound without it: the product of two types is read as the type of their pairs, without a structure from its factors (its operations, its topology): sentence not checked
-tests/TypeSubs/findings.tex: 1 definitions, 0 claims
-  results: 11 compiled, 21 failed, 0 prose (of 32)
-  all: 11 compiled, 21 failed, 0 prose (of 32)
+tests/TypeSubs/findings.tex:101:64: warning: an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\star y)\star z$ or $x\star(y\star z)$: sentence not checked
+tests/TypeSubs/findings.tex:108:38: warning: $\star$ is the operation that a sentence binds with it (Let $\star$ be a binary operation on $X$.) or that the article defines (For $x,y\in X$ let $x\star y=…$.), and here it is neither: sentence not checked
+tests/TypeSubs/findings.tex:112:38: warning: $\preceq$ is the relation that a sentence binds with it (Let $\preceq$ be a relation on $X$.) or that the article defines (Define a relation $\preceq$ on $X$ by …), and here it is neither: sentence not checked
+tests/TypeSubs/findings.tex:119:98: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X,\ z(s)=z(s)
+tests/TypeSubs/findings.tex:123:53: warning: $\preceq$ is the relation that a sentence binds with it (Let $\preceq$ be a relation on $X$.) or that the article defines (Define a relation $\preceq$ on $X$ by …), and here it is neither: sentence not checked
+tests/TypeSubs/findings.tex: 1 definitions, 1 claims
+  results: 18 compiled, 25 failed, 0 prose (of 43)
+  all: 18 compiled, 25 failed, 0 prose (of 43)

@@ -313,4 +313,32 @@ theorem proof97 : obligation97 := ⟨True.intro, fun _ _ _ _ h => Prod.ext h.1 h
 theorem proof98 : obligation98 := ⟨True.intro, fun _ _ h x => h x 0⟩
 theorem proof99 : obligation99 := ⟨True.intro, fun _ _ _ _ _ h s => by rw [h s]; exact s.2.1⟩
 
+/-! Operations, relations and notation of the article. -/
+
+theorem defined8 : wellDefined8 := True.intro
+theorem defined9 : wellDefined9 := True.intro
+theorem defined10 : wellDefined10 := True.intro
+theorem defined11 : wellDefined11 := True.intro
+
+theorem proof100 : obligation100 := ⟨True.intro, fun _ _ h x y z w => by rw [h, h]⟩
+theorem proof101 : obligation101 := ⟨True.intro, fun _ _ e he u hu => ((hu e).2).symm.trans (he u).1⟩
+theorem proof102 : obligation102 := ⟨True.intro, fun _ _ hc e he x => ⟨he x, (hc x e).trans (he x)⟩⟩
+theorem proof103 : obligation103 := ⟨True.intro, fun _ _ _ h x => h x x x⟩
+theorem proof104 : obligation104 := ⟨True.intro, fun _ _ _ h g => (h 1 g).trans (mul_one g)⟩
+theorem proof105 : obligation105 := ⟨True.intro, fun _ _ _ h a ha => h _ (h a ha a ha) a ha⟩
+theorem proof106 : obligation106 := ⟨True.intro, fun _ _ _ h _ _ => h _ _⟩
+theorem proof107 : obligation107 := ⟨True.intro, fun _ _ _ h x y => h (x, y)⟩
+theorem proof108 : obligation108 := ⟨True.intro, fun _ _ _ _ _ => rfl⟩
+theorem proof109 : obligation109 := ⟨True.intro, fun _ _ _ _ _ => rfl⟩
+theorem proof110 : obligation110 := ⟨True.intro, fun _ _ h _ _ _ hxy => h _ _ _ hxy.1 hxy.2⟩
+theorem proof111 : obligation111 := ⟨True.intro, fun _ _ q => Quot.exists_rep q⟩
+theorem proof112 : obligation112 := ⟨True.intro, fun _ _ f => sameValue f⟩
+theorem proof113 : obligation113 := ⟨True.intro, fun _ _ _ => rfl⟩
+
+theorem proof114 : obligation114 := ⟨True.intro, fun _ _ _ _ => rfl⟩
+theorem proof115 : obligation115 := ⟨True.intro, fun _ _ _ _ => rfl⟩
+
+theorem proof116 : obligation116 := ⟨True.intro, fun _ _ _ h => (congrArg _ h).trans h⟩
+theorem proof117 : obligation117 := ⟨True.intro, fun _ _ _ _ h => (congrArg _ h).trans h⟩
+
 end TypeSubs.Proofs

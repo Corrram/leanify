@@ -31,6 +31,9 @@ inductive Rel where
   | eqd
   /-- `G\cong H`: two types that the article binds are isomorphic. -/
   | cong
+  /-- `x\preceq y`: a relation symbol without a meaning of its own (`relSyms`), which is the
+  relation that the article binds or defines with it. -/
+  | named (sym : Codes)
   deriving DecidableEq, Repr, Lean.ToExpr
 
 inductive MT where
@@ -185,6 +188,30 @@ def realsSub : List MTok → Option (Codes × List MTok)
 /-- Connectives between formulas, from the loosest. -/
 def wIff : List Codes := [w!"iff", w!"Leftrightarrow", w!"Longleftrightarrow"]
 def wImp : List Codes := [w!"Rightarrow", w!"implies", w!"Longrightarrow"]
+/-- The relation symbols without a meaning of their own: each is the relation that the
+article binds (`Let $\preceq$ be a relation on $X$.`) or defines with it. Each with the number of its character, by which a quotient is named. -/
+def relSymTable : List (Codes × Nat) :=
+  [(w!"preceq", 8828), (w!"succeq", 8829), (w!"prec", 8826), (w!"succ", 8827), (w!"simeq", 8771),
+   (w!"sqsubseteq", 8849), (w!"sqsupseteq", 8850), (w!"sqsubset", 8847), (w!"sqsupset", 8848),
+   (w!"lesssim", 8818), (w!"gtrsim", 8819), (w!"trianglelefteq", 8884), (w!"trianglerighteq", 8885),
+   (w!"vartriangleleft", 8882), (w!"vartriangleright", 8883), (w!"rightsquigarrow", 8669),
+   (w!"smile", 8995), (w!"frown", 8994), (w!"bowtie", 8904), (w!"curlyeqprec", 8926), (w!"curlyeqsucc", 8927)]
+
+/-- Their commands. -/
+def relSyms : List Codes := relSymTable.map (·.1)
+
+/-- The infix operation symbols without a meaning of their own: each is the operation that
+the article binds (`Let $\star$ be a binary operation on $X$.`) or defines with it. -/
+def opSyms : List Codes :=
+  [w!"star", w!"bullet", w!"diamond", w!"odot", w!"boxplus", w!"boxtimes", w!"boxdot", w!"circledast",
+   w!"circledcirc", w!"ominus", w!"oslash", w!"triangleright", w!"triangleleft", w!"bigtriangleup",
+   w!"bigtriangledown", w!"uplus", w!"amalg", w!"wr", w!"ltimes", w!"rtimes", w!"curlywedge", w!"curlyvee",
+   w!"barwedge", w!"veebar", w!"dotplus", w!"divideontimes", w!"lozenge", w!"heartsuit", w!"clubsuit", w!"spadesuit"]
+
+/-- The symbols that are names where they stand alone (`$\sim$`, `${\star}$`): of a relation
+or an operation of the article. -/
+def nameSyms : List Codes := [w!"sim"] ++ relSyms ++ opSyms
+
 def wOr : List Codes := [w!"lor", w!"vee"]
 def wAnd : List Codes := [w!"land", w!"wedge"]
 def wConnectives : List Codes := wIff ++ wImp ++ wOr ++ wAnd ++ [w!"neg", w!"lnot", w!"forall", w!"exists"]
@@ -213,12 +240,19 @@ def simplify : Nat → List PTok → Option (List MTok)
     match t.tok with
     | .mvar c => (MTok.id [c] :: ·) <$> simplify f ts
     | .mnum d => (MTok.digit d :: ·) <$> simplify f ts
-    | .msym c => (MTok.sym c :: ·) <$> simplify f ts
+    | .msym c =>
+      -- (`x^{\star}`, `x_{\star}`: a mark of the name, not the symbol as a name)
+      (match ts with
+      | ⟨.lbrace, _, _⟩ :: ⟨.cmd n, _, _⟩ :: ⟨.rbrace, _, _⟩ :: rest =>
+        if (c == 94 || c == 95) && nameSyms.contains n then
+          ([MTok.sym c, MTok.lb, MTok.cmd n, MTok.rb] ++ ·) <$> simplify f rest
+        else (MTok.sym c :: ·) <$> simplify f ts
+      | _ => (MTok.sym c :: ·) <$> simplify f ts)
     | .lbrace =>
       -- `{\sim}`: the symbol as a name (a relation that the article binds, `$X/{\sim}$`)
       (match ts with
       | ⟨.cmd n, _, _⟩ :: ⟨.rbrace, _, _⟩ :: rest =>
-        if n == w!"sim" then (MTok.id w!"\\sim" :: ·) <$> simplify f rest else (MTok.lb :: ·) <$> simplify f ts
+        if nameSyms.contains n then (MTok.id ([92] ++ n) :: ·) <$> simplify f rest else (MTok.lb :: ·) <$> simplify f ts
       | _ => (MTok.lb :: ·) <$> simplify f ts)
     | .rbrace => (MTok.rb :: ·) <$> simplify f ts
     | .csym 123 => (MTok.setl :: ·) <$> simplify f ts
@@ -318,6 +352,7 @@ def relOf : MTok → Option Rel
     else if n == w!"equiv" then some .equiv
     else if n == w!"leanifyeqd" then some .eqd
     else if n == w!"cong" then some .cong
+    else if relSyms.contains n then some (.named ([92] ++ n))
     else none
   | _ => none
 
@@ -456,6 +491,26 @@ def extrRange (conds : List MT) : Option (Codes × MT) :=
     v?.map fun v => (v, .setOf (.id v) (.id (if indexNames.contains v then w!"\\mathbb{Z}" else w!"\\mathbb{R}")) conds)
   | [], _ => none
 
+/-- A term `x\star y` of an operation symbol of the article (`opSyms`). -/
+def opApp (m : MT) : Bool := match m with
+  | .app (.id s) [_, _] => s.head? == some 92 && opSyms.contains (s.drop 1)
+  | _ => false
+
+/-- Whether the tokens are one group in parentheses, `(…)`. -/
+def parenClosed (ts : List MTok) : Bool :=
+  let rec go : List MTok → Nat → Bool
+    | [], _ => false
+    | t :: rest, d =>
+      let d' := if t == .sym 40 then d + 1 else if t == .sym 41 then d - 1 else d
+      if d' == 0 then rest.isEmpty else go rest d'
+  ts.head? == some (.sym 40) && go ts 0
+
+/-- A term `x\star y` that was read from tokens without parentheses around it, where it is
+an operand of a sum or of another operation symbol: marked (`@opchain`), and not read, since
+the printed text does not say which is applied first. -/
+def markOp (m : MT) (consumed : List MTok) : MT :=
+  if opApp m && !parenClosed consumed then .app (.id w!"@opchain") [m] else m
+
 /-- Tokens that may begin an implicit product factor. -/
 def startsFactor : MTok → Bool
   | .id _ | .digit _ | .lb | .setl => true
@@ -467,7 +522,7 @@ def startsFactor : MTok → Bool
       n == w!"tbinom" || n == w!"dbinom" || n == w!"widehat"
       || n == w!"hat" || (!(relOf (.cmd n)).isSome && n != w!"mapsto" && n != w!"to" &&
         n != w!"cdot" && n != w!"qquad" && n != w!"quad" && n != w!"times" && n != w!"top" && n != w!"perp" &&
-        n != w!"cup" && n != w!"oplus" && n != w!"cap" && n != w!"sqcup" && n != w!"sqcap" && n != w!"circ" && n != w!"setminus" && !wConnectives.contains n && n != w!"rfloor" && n != w!"rceil" &&
+        !opSyms.contains n && n != w!"cup" && n != w!"oplus" && n != w!"cap" && n != w!"sqcup" && n != w!"sqcap" && n != w!"circ" && n != w!"setminus" && !wConnectives.contains n && n != w!"rfloor" && n != w!"rceil" &&
         n != w!"approx" && n != w!"ldots" && n != w!"rVert" && n != w!"rangle" && n != w!"pmod" && n != w!"cdots" &&
         n != w!"dots")
   | _ => false
@@ -559,10 +614,15 @@ def run : Nat → Mode → List MTok → R
     | _ => chainRest f x [] rest
   | f + 1, .additive bar, ts => do
     let (x, rest) ← run f (.product bar) ts
-    addRest f bar x rest
+    let r ← addRest f bar x rest
+    -- (`x\star y+z`: the first operand of a sum, an operation symbol without parentheses)
+    if r.2.length < rest.length && opApp x then addRest f bar (markOp x (ts.take (ts.length - rest.length))) rest
+    else some r
   | f + 1, .product bar, ts => do
     let (x, rest) ← run f (.factor bar) ts
-    mulRest f bar x rest
+    let (x, rest) ← mulRest f bar x rest
+    -- `x\star y`: an operation symbol of the article between two products
+    opRest f bar x rest
   | f + 1, .factor bar, ts =>
     match ts with
     | .sym 45 :: rest => do
@@ -1152,26 +1212,46 @@ where
       match ts with
       | .sym 43 :: rest => do
         let (y, rest') ← run g (.product bar) rest
+        let y := markOp y (rest.take (rest.length - rest'.length))
         addRest g bar (.add x y) rest'
       | .sym 45 :: rest => do
         let (y, rest') ← run g (.product bar) rest
+        let y := markOp y (rest.take (rest.length - rest'.length))
         addRest g bar (.minus x y) rest'
       -- `A\cup B`
       | .cmd [99, 117, 112] :: rest => do
         let (y, rest') ← run g (.product bar) rest
+        let y := markOp y (rest.take (rest.length - rest'.length))
         addRest g bar (.app (.id w!"\\cup") [x, y]) rest'
       -- `U\oplus W`
       | .cmd [111, 112, 108, 117, 115] :: rest => do
         let (y, rest') ← run g (.product bar) rest
+        let y := markOp y (rest.take (rest.length - rest'.length))
         addRest g bar (.app (.id w!"\\oplus") [x, y]) rest'
       -- `a\sqcup b`: the join of two elements of a lattice
       | .cmd [115, 113, 99, 117, 112] :: rest => do
         let (y, rest') ← run g (.product bar) rest
+        let y := markOp y (rest.take (rest.length - rest'.length))
         addRest g bar (.app (.id w!"\\sqcup") [x, y]) rest'
       -- `A\setminus B`
       | .cmd [115, 101, 116, 109, 105, 110, 117, 115] :: rest => do
         let (y, rest') ← run g (.product bar) rest
+        let y := markOp y (rest.take (rest.length - rest'.length))
         addRest g bar (.app (.id w!"\\setminus") [x, y]) rest'
+      | _ => some (x, ts)
+  opRest : Nat → Bool → MT → List MTok → R
+    | 0, _, _, _ => none
+    | g + 1, bar, x, ts =>
+      match ts with
+      | .cmd n :: rest =>
+        if !opSyms.contains n then some (x, ts) else do
+        let (y0, r1) ← run g (.factor bar) rest
+        let (y, r2) ← mulRest g bar y0 r1
+        let node := MT.app (.id ([92] ++ n)) [x, y]
+        -- (another operation symbol after it: two in a row)
+        match r2 with
+        | .cmd m :: _ => if opSyms.contains m then opRest g bar (.app (.id w!"@opchain") [node]) r2 else some (node, r2)
+        | _ => some (node, r2)
       | _ => some (x, ts)
   mulRest : Nat → Bool → MT → List MTok → R
     | 0, _, _, _ => none
@@ -1615,7 +1695,11 @@ def chainEllipsis (ts : List MTok) : Option (List MTok × MTok × List MTok) := 
 
 def parseFormula (ts : List MTok) : Option MT :=
   -- (`$\sim$` alone: the symbol as a name, `Let $\sim$ be an equivalence relation on $X$.`)
-  if ts == [.cmd w!"sim"] then some (.id w!"\\sim") else
+  -- (and every other symbol that is a name where it stands alone, `$\preceq$`, `$\star$`)
+  let lone : Option MT := match ts with
+    | [.cmd n] => if nameSyms.contains n then some (.id ([92] ++ n)) else none
+    | _ => none
+  if lone.isSome then lone else
   let ts := modToks (ts.length + 1) [] (divergenceToks ts)
   let ts := sumEllipses 8 ts
   let plain (ts : List MTok) : Option MT :=

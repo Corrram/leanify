@@ -191,7 +191,24 @@ structure Template where
   argument that uses one of them would be captured, so the notation is not applied
   to it. -/
   binds : List Tok := []
+  /-- The result or proof that declared it, where it is a notation of that one alone (its
+  right side may name the variables of the result): the notation is read there and in the
+  proof of the result. `none`: a notation of the article. -/
+  env : Option Nat := none
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
+/-- A notation for a symbol between two terms (`We write $x\star y$ for $m(x,y)$.`, `We
+write $x\preceq y$ if $f(x)=f(y)$.`), for an operation or a relation symbol without a
+meaning of its own: the symbol, the names that stand for the two terms in `body`, and the
+result or proof that declared it (`Template.env`). Read where the formula grammar has read
+the two terms, so that they are what they are for a symbol that a sentence binds. -/
+structure SymMacro where
+  sym : Codes
+  left : Codes
+  right : Codes
+  body : MT
+  env : Option Nat := none
+  deriving Repr, Lean.ToExpr, Inhabited
 
 /-- A hypothesis of a result or a proof: `Assume that …`, or the heading of a case. -/
 structure Hyp where
@@ -286,6 +303,10 @@ structure St where
   /-- Whether the sentence that is read writes a product of three or more factors without
   parentheses (`$X\times Y\times Z$`). -/
   timesChained : Bool := false
+  /-- The notations of the article for a symbol between two terms. -/
+  symMacros : List SymMacro := []
+  /-- A finding about the sentence that is read, found before its reading began. -/
+  pendingFinding : Option Codes := none
   /-- The letters the article declares to be integers (`Throughout, $p$ and $q$ denote
   integers.`): wherever one of them is bound, it is an integer. -/
   letters : List Codes := []
@@ -633,6 +654,12 @@ def addGlob (g : Glob) (v : Tm) : M Nat := do
     let v := if v.typed then v.dropUniv 4096 else v
     set { st with globs := st.globs ++ [g], values := st.values ++ [v] }
     pure st.globs.length
+
+/-- The notation of the article for the symbol `h` between two terms that is read here: the
+latest of the article, or of the result or proof that is read. -/
+def _root_.Leanify.St.symMacroFor (st : St) (h : Codes) : Option SymMacro :=
+  (st.symMacros.filter fun (c : SymMacro) => c.sym == h &&
+    c.env.all fun e => e == st.curEnv || st.curProved == some e || st.sentEnv == some e).getLast?
 
 def addClaim (c : Claim) : M Nat := do
   let st ← get
@@ -1639,6 +1666,9 @@ def typeRel (phrase : Phrase) (said : Codes) (a b : Nat) : M (Option Tm) := do
       (← tyName (.tvar b)) ++ w!", which have several kinds of structure: say which is meant with a map (there is an isomorphism of groups $\\varphi\\colon G\\to H$)")
 
 def relTm (r : Rel) (x y : Tm × Ty) : M Tm := do
+  -- (a relation symbol without a meaning of its own, where the article gives it none)
+  if let .named n := r then
+    fail E.finding (w!"$" ++ n ++ w!"$ is the relation that a sentence binds with it (Let $" ++ n ++ w!"$ be a relation on $X$.) or that the article defines (Define a relation $" ++ n ++ w!"$ on $X$ by …), and here it is neither")
   -- (`G\cong H`: two types that the article binds are isomorphic)
   if r == .cong then
     match x, y with
@@ -2557,6 +2587,44 @@ def probTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF �
 the first component in `A` and the second in `B`; `$(a,b)$` as the pair; `$p_1$`, `$p_2$` of
 a variable for a pair as its components. `none` for any other formula. -/
 def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  -- (an operation symbol of the article, `Math.opSyms`: two in a row without parentheses, and
+  -- a symbol that the article gives no meaning)
+  -- (a notation of the article for the symbol, where nothing is bound or defined with it:
+  -- the latest that is read here)
+  let stM ← get
+  let macroOf (h : Codes) : M (Option SymMacro) := do
+    if (lookupLocal sc h).isSome || (← lookupGlob h).isSome then return none
+    return stM.symMacroFor h
+  let expand (c : SymMacro) (a b : MT) : MT := MT.substId c.right b 64 (MT.substId c.left a 64 c.body)
+  match m with
+  | .app (.id h) [a, b] =>
+    if h.head? == some 92 && Math.opSyms.contains (h.drop 1) then
+      if let some c ← macroOf h then return some (← T sc pf (expand c a b))
+  | .chain x rs =>
+    let named (r : Rel) : M (Option SymMacro) := match r with
+      | .named n => macroOf n
+      | _ => pure none
+    if ← rs.anyM fun (r, _) => do pure (← named r).isSome then
+      -- (each step of the chain: the notation's statement, or the relation as it is)
+      let rec steps : MT → List (Rel × MT) → M (List MT)
+        | _, [] => pure []
+        | a, (r, b) :: more => do
+          let here : MT := match ← named r with
+            | some c => expand c a b
+            | none => .chain a [(r, b)]
+          pure (here :: (← steps b more))
+      let ms ← steps x rs
+      return some (← T sc pf (match ms with | [one] => one | _ => .conj ms))
+  | _ => pure ()
+  match m with
+  | .app (.id h) [_] =>
+    if h == w!"@opchain" then
+      fail E.finding w!"an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\\star y)\\star z$ or $x\\star(y\\star z)$"
+  | .app (.id h) [_, _] =>
+    if h.head? == some 92 && Math.opSyms.contains (h.drop 1) then
+      if (lookupLocal sc h).isNone && (← lookupGlob h).isNone then
+        fail E.finding (w!"$" ++ h ++ w!"$ is the operation that a sentence binds with it (Let $" ++ h ++ w!"$ be a binary operation on $X$.) or that the article defines (For $x,y\\in X$ let $x" ++ h ++ w!" y=…$.), and here it is neither")
+  | _ => pure ()
   let shaped : Bool := match m with
     | .app (.id op) [_, _] => op == w!"\\times"
     | .tuple [_, _] => true
@@ -2880,9 +2948,15 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
                 return (.lam .real .tt (.app (shift 1 0 h) (.loc 0)), Ty.rfun)
             -- `\overline{z}`, `\bar z` of a variable of a vocabulary's type: its
             -- method for the decoration (the conjugate of a complex number)
-            let decor : Option (Codes × Codes) := [w!"\\overline", w!"\\bar"].findSome? fun p =>
+            let decorOf (ps : List Codes) : Option (Codes × Codes) := ps.findSome? fun p =>
               if n.take (p.length + 1) == p ++ [123] && n.getLast? == some 125 then
                 some (p, (n.drop (p.length + 1)).dropLast) else none
+            -- (a decoration that the article defines, `For $x\in X$ let $\bar{x}=…$.`, over a
+            -- variable: the defined map at the variable)
+            if let some (p, v) := decorOf (Math.decorations.map fun d => [92] ++ d) then
+              if (lookupLocal sc v).isSome && ((lookupLocal sc p).isSome || (← lookupGlob p).isSome) then
+                return ← term f sc pf (.app (.id p) [.id v])
+            let decor : Option (Codes × Codes) := decorOf [w!"\\overline", w!"\\bar"]
             match decor.bind fun (p, v) => (lookupLocal sc v).map (p, ·) with
             | some (p, i, t) =>
               if (← ownTy t) then callMethod t (.decor p) [.loc i] else fail E.undefined n
@@ -4737,11 +4811,18 @@ where
           | a :: b :: more, r :: rs => do
             -- (`x\sim y` for a relation that the article has bound as the symbol)
             -- (… or that it has defined as an object, `Define a relation $\sim$ on $X$ by …`)
-            let bound : Option (Tm × Ty × Ty) ← if r != .sim then pure none else match lookupLocal sc w!"\\sim" with
+            let sym : Option Codes := match r with
+              | .sim => some w!"\\sim"
+              | .named n => some n
+              | _ => none
+            let bound : Option (Tm × Ty × Ty) ← match sym with
+              | none => pure none
+              | some sym =>
+              match lookupLocal sc sym with
               | some (i, .fn t1 (.fn t2 .prop)) => pure (some (Tm.loc i, t1, t2))
               | some _ => pure none
               | none => do
-                match ← lookupGlob w!"\\sim" with
+                match ← lookupGlob sym with
                 | some (i, gl) =>
                   let (p, pty, _) ← withImplicit sc i gl
                   match pty with

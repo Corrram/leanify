@@ -210,4 +210,21 @@ $h_2=5$.
 For all real numbers $x$ and $y$, $||x|-|y||\le|x-y|$ and $\big||x|-|y|\big|\le|x|+|y|$. For all real numbers $a$ and $b$ with $a<b$, $a<\frac{a+b}{2}<b$. For all real numbers $a$, $b$ and $c$ with $a<b<c$, $a<c$.
 \end{lemma}
 
+% An operation symbol without a meaning of its own, defined by the article: an object of the
+% article as a function is. It stands between two products, and takes parentheses in a sum.
+% (The notation `$a\star b$` above is read until here; from here on the symbol is the
+% definition.)
+\begin{definition}\label{def:star}
+For real numbers $x$ and $y$ we define $x\star y\coloneqq x+y+xy$.
+\end{definition}
+
+\begin{lemma}\label{lem:star}
+For all real numbers $x$, $y$ and $z$ we have $x\star y=y\star x$ and $(x\star y)\star z=x\star(y\star z)$. For every real number $x$ we have $2x\star 0=2x$. For all real numbers $x$ and $y$ we have $(x\star y)+1=(x+1)(y+1)$.
+\end{lemma}
+
+% Without parentheses in a sum, or next to another operation symbol, it is not read.
+\begin{lemma}\label{lem:starsum}
+For all real numbers $x$ and $y$ we have $x\star y+1=(x+1)(y+1)$.
+\end{lemma}
+
 \end{document}

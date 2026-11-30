@@ -609,7 +609,7 @@ def relationTok (t : Tok) : Bool :=
   match t with
   | .msym c => c == 61 || c == 60 || c == 62
   | .cmd c => [w!"le", w!"leq", w!"ge", w!"geq", w!"ne", w!"neq", w!"subseteq", w!"supseteq", w!"in", w!"sim", w!"equiv",
-      w!"subsetneq", w!"supsetneq", w!"coloneqq"].contains c
+      w!"subsetneq", w!"supsetneq", w!"coloneqq"].contains c || Math.relSyms.contains c
   | _ => false
 
 /-- `\stackrel{(a)}{\le}`, `\overset{\text{def}}{=}`, `\stackrel{d}{=}`: a relation with an
@@ -1127,10 +1127,17 @@ def isQuotMap (name : Codes) : Bool := name.take 3 == w!"\\@q"
 /-- The name of the map of a quotient by an equivalence relation. -/
 def isRelQuotMap (name : Codes) : Bool := isQuotMap name && name.getLast? == some 126
 
-/-- What a quotient is taken by, in `quotientPairs`: a letter, or the symbol `\sim` (as the
-number of `∼`). Its name as a binder has it, and its tokens. -/
-def byName (n : Nat) : Codes := if n == 8764 then w!"\\sim" else [n]
-def byToks (n : Nat) : List Tok := if n == 8764 then [.lbrace, .cmd w!"sim", .rbrace] else [.mvar n]
+/-- A relation symbol that is a name (`\sim`, and the symbols of `Math.relSyms`) as a number:
+that of its character (`∼` for `\sim`); and back. -/
+def symCode (c : Codes) : Option Nat :=
+  if c == w!"sim" then some 8764 else Math.relSymTable.lookup c
+def symOfCode (n : Nat) : Option Codes :=
+  if n == 8764 then some w!"sim" else (Math.relSymTable.find? fun (e : Codes × Nat) => e.2 == n).map (·.1)
+
+/-- What a quotient is taken by, in `quotientPairs`: a letter, or a relation symbol (as the
+number of its character, `symCode`). Its name as a binder has it, and its tokens. -/
+def byName (n : Nat) : Codes := match symOfCode n with | some c => [92] ++ c | none => [n]
+def byToks (n : Nat) : List Tok := match symOfCode n with | some c => [.lbrace, .cmd c, .rbrace] | none => [.mvar n]
 
 /-- The quotients that a sentence writes, `$G/N$` for two letters, `$X/{\sim}$`
 (`$X/\sim$`), and with a type in parentheses, `$(X\times Y)/{\sim}$`: each as the tokens of
@@ -1145,8 +1152,8 @@ def quotientPairs (ts : List PTok) : List (List Tok × Nat) :=
   -- (what stands after the slash at `i`: what the quotient is by, and its number of tokens)
   let by_ (i : Nat) : Option (Nat × Nat) := match toks[i + 1]?, toks[i + 2]?, toks[i + 3]? with
     | some (.mvar n), _, _ => some (n, 1)
-    | some (.cmd c), _, _ => if c == w!"sim" then some (8764, 1) else none
-    | some .lbrace, some (.cmd c), some .rbrace => if c == w!"sim" then some (8764, 3) else none
+    | some (.cmd c), _, _ => (symCode c).map (·, 1)
+    | some .lbrace, some (.cmd c), some .rbrace => (symCode c).map (·, 3)
     | _, _, _ => none
   -- (the tokens in parentheses that end before the slash: back to the one that opens them)
   let rec back : List Tok → Nat → List Tok → Option (List Tok × List Tok)
@@ -1186,8 +1193,9 @@ def quotientBy (quot : List Codes) (bs : List BindInfo) (n : Nat) : Bool :=
 symbol `\sim` (`tyNames`: the letters of the types). -/
 def relationPairs (quot : List Codes) (bs : List BindInfo) (tyNames : List Codes) : List (List Tok × Nat) :=
   (bs.filterMap fun b =>
-    let n? : Option Nat := if b.name == w!"\\sim" then some 8764 else match b.name with
+    let n? : Option Nat := match b.name with
       | [c] => some c
+      | 92 :: c => symCode c
       | _ => none
     match n?, b.ty with
     | some n, .fn (.tvar k) (.fn _ .prop) =>
@@ -1209,7 +1217,9 @@ def replaceToks (pat : List Tok) (rep : Tok) : Nat → List PTok → List PTok
 def quotientNamed (g : List Tok) (n : Nat) (rel : Bool) (ts : List PTok) : List PTok :=
   let name : Tok := .cmd (quotName true g n rel)
   let whats : List (List Tok) := [[Tok.msym 40] ++ g ++ [Tok.msym 41]] ++ (match g with | [_] => [g] | _ => [])
-  let bys : List (List Tok) := if n == 8764 then [[Tok.lbrace, Tok.cmd w!"sim", Tok.rbrace], [Tok.cmd w!"sim"]] else [[Tok.mvar n]]
+  let bys : List (List Tok) := match symOfCode n with
+    | some c => [[Tok.lbrace, Tok.cmd c, Tok.rbrace], [Tok.cmd c]]
+    | none => [[Tok.mvar n]]
   (whats.flatMap fun w => bys.map fun b => w ++ [Tok.msym 47] ++ b).foldl
     (fun (acc : List PTok) (pat : List Tok) => replaceToks pat name (acc.length + 1) acc) ts
 
@@ -1269,6 +1279,74 @@ def formulaAt (ts : List PTok) : Option (List PTok × List PTok) :=
     | [] => none)
   | [] => none
 
+/-- `For $x\in X$ let $\bar{x}=e$.` (`\tilde x`, `\overline{x}`, …; `set`, `define`, `put`): a
+decoration over the variable of the sentence, defined as a map. The sentence with the
+decoration applied to the variable, `$\bar(x)=e$`, which defines the symbol. -/
+def decorDef (ts : List PTok) : Option (List PTok) := do
+  let isW (p : PTok) (w : Codes) : Bool := !p.math && p.tok == .word w
+  let fo :: rest := ts | none
+  if !(isW fo w!"For" || isW fo w!"for") then none
+  let rest := if rest.head?.any (fun p => isW p w!"all" || isW p w!"every" || isW p w!"each") then rest.drop 1 else rest
+  let (binder, rest) ← formulaAt rest
+  let vars := (binder.takeWhile fun (p : PTok) => p.tok != .cmd w!"in").filterMap fun (p : PTok) =>
+    match p.tok with | .mvar c => some c | _ => none
+  -- (the words up to the formula of the definition, and its first tokens)
+  let pre := rest.takeWhile fun (p : PTok) => p.tok != .mopen
+  if !(pre.any fun p => isW p w!"let" || isW p w!"set" || isW p w!"define" || isW p w!"put" || isW p w!"write") then none
+  let body := rest.drop pre.length
+  let o :: f := body | none
+  let (d, v, after) ← match f with
+    | ⟨.cmd d, _, _⟩ :: ⟨.lbrace, _, _⟩ :: ⟨.mvar v, _, _⟩ :: ⟨.rbrace, _, _⟩ :: after => some (d, v, after)
+    | ⟨.cmd d, _, _⟩ :: ⟨.mvar v, _, _⟩ :: after => some (d, v, after)
+    | _ => none
+  if !Math.decorations.contains d || !vars.contains v then none
+  let eqs := match after.head? with
+    | some p => p.tok == .msym 61 || p.tok == .cmd w!"coloneqq"
+    | none => false
+  if !eqs then none
+  let m (t : Tok) : PTok := ⟨t, o.pos, true⟩
+  some (ts.take (ts.length - body.length) ++ [o, m (.cmd d), m (.msym 40), m (.mvar v), m (.msym 41)] ++ after)
+
+/-- `Define a binary operation $\star$ on $X$ by $x\star y=e$.` (`an operation`; `by
+$m(x,y)=e$` for a letter; with `for all $x,y\in X$` after it or not): the operation as an
+object of the article, a definition of the symbol. The sentence that says the same in a form
+that is read: `For $x,y\in X$ let $x\star y=e$.` -/
+def operationDef (ts : List PTok) : Option (List PTok) := do
+  let isW (p : PTok) (w : Codes) : Bool := !p.math && p.tok == .word w
+  let ts := if ts.head?.any (fun p => isW p w!"We") then ts.drop 1 else ts
+  let d :: a :: rest := ts | none
+  if !((isW d w!"Define" || isW d w!"define") && (isW a w!"a" || isW a w!"an")) then none
+  let rest := if rest.head?.any (fun p => isW p w!"binary") then rest.drop 1 else rest
+  let o :: rest := rest | none
+  if !isW o w!"operation" then none
+  let (name, rest) ← formulaAt rest
+  let on :: rest := rest | none
+  if !isW on w!"on" then none
+  let (carrier, rest) ← formulaAt rest
+  let by_ :: rest := rest | none
+  if !isW by_ w!"by" then none
+  let (f, rest) ← formulaAt rest
+  -- the letters of the two elements
+  let (x, y) ← match (f.take 6).map (fun (p : PTok) => p.tok), name.map (fun (p : PTok) => p.tok) with
+    | .mvar x :: .cmd s :: .mvar y :: .msym 61 :: _, [.cmd s'] => if s == s' && x != y then some (x, y) else none
+    | [.mvar r, .msym 40, .mvar x, .msym 44, .mvar y, .msym 41], [.mvar r'] => if r == r' && x != y then some (x, y) else none
+    | _, _ => none
+  -- (`for all $x,y\in X$` after it says the same again)
+  let rest := match rest with
+    | fo :: more =>
+      if !isW fo w!"for" then rest else
+      let more := if more.head?.any (fun p => isW p w!"all" || isW p w!"every") then more.drop 1 else more
+      (match formulaAt more with
+      | some (_, after) => after
+      | none => rest)
+    | [] => rest
+  if !(rest.all fun (p : PTok) => !p.math && p.tok == .punct 46) then none
+  let pos := d.pos
+  let w (s : Codes) : PTok := ⟨.word s, pos, false⟩
+  let m (t : Tok) : PTok := ⟨t, pos, true⟩
+  some ([w w!"For", m .mopen, m (.mvar x), m (.msym 44), m (.mvar y), m (.cmd w!"in")] ++ carrier ++ [m .mclose, w w!"let", m .mopen] ++ f ++
+    [m .mclose, ⟨.punct 46, pos, false⟩])
+
 /-- `Define a relation $\sim$ on $X$ by $x\sim y$ if and only if $φ$.` (`a relation $R$ …
 by $R(x,y)$ if $φ$`): the relation as an object of the article, a definition of the symbol.
 The sentence that says the same in a form that is read: `For $x\in X$ let
@@ -1287,7 +1365,7 @@ def relationDef (ts : List PTok) : Option (List PTok) := do
   let (lhs, rest) ← formulaAt rest
   -- the letters of the two elements
   let (x, y) ← match lhs.map (fun (p : PTok) => p.tok), name.map (fun (p : PTok) => p.tok) with
-    | [.mvar x, .cmd s, .mvar y], [.cmd s'] => if s == w!"sim" && s' == w!"sim" then some (x, y) else none
+    | [.mvar x, .cmd s, .mvar y], [.cmd s'] => if s == s' && (symCode s).isSome then some (x, y) else none
     | [.mvar r, .msym 40, .mvar x, .msym 44, .mvar y, .msym 41], [.mvar r'] => if r == r' then some (x, y) else none
     | _, _ => none
   -- `if`, `if and only if`, `whenever`
@@ -1304,7 +1382,7 @@ def relationDef (ts : List PTok) : Option (List PTok) := do
   let w (s : Codes) : PTok := ⟨.word s, pos, false⟩
   let m (t : Tok) : PTok := ⟨t, pos, true⟩
   let nameToks : List PTok := match name.map (fun (p : PTok) => p.tok) with
-    | [Tok.cmd _] => [m .lbrace, m (.cmd w!"sim"), m .rbrace]
+    | [Tok.cmd c] => [m .lbrace, m (.cmd c), m .rbrace]
     | _ => name
   some ([w w!"For", m .mopen, m (.mvar x), m (.cmd w!"in")] ++ carrier ++ [m .mclose, w w!"let", m .mopen] ++ nameToks ++
     [m (.msym 40), m (.mvar x), m (.msym 41), m (.msym 61), m (.csym 123), m (.mvar y), m (.cmd w!"in")] ++ carrier ++
@@ -3724,8 +3802,12 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
             | some t, _ => if n.ty != t then fail E.type
             -- (a map between types that the article binds is bound with its signature)
             | none, .fn (.tvar _) c =>
-              -- (a relation between the elements of a type is no map between two)
-              if c != .prop && !Elab.isPredTy n.ty then
+              -- (a relation between the elements of a type is no map between two; nor is a
+              -- noun whose complement names the type, `a binary operation $\\star$ on $X$`)
+              let named : Bool := match n.arg with
+                | some (preps, _, _) => r.any fun ch => match ch with | .w w => preps.contains w | _ => false
+                | none => false
+              if c != .prop && !Elab.isPredTy n.ty && !named then
                 fail E.finding w!"a map between sets or structures of the article is bound with its signature: write $f\\colon X\\to Y$, or `a map $f$ from $X$ to $Y$`"
             | none, _ => pure ()
           -- (a variable with a domain, `an element $g\in G$`: the domain's type is the noun's)
@@ -4856,6 +4938,37 @@ def termOfSeq (bs : List BindInfo) (n : Codes) : Option Codes :=
     n.length > b.name.length + 1 && n.take (b.name.length + 1) == b.name ++ [95] &&
     (n.drop (b.name.length + 1)).all fun c => 48 ≤ c && c ≤ 57).map (·.name)
 
+/-- The operation and relation symbols of a formula that are names (`Math.opSyms`,
+`Math.relSyms`, `\sim`): of `$x\star y$` and of `$x\preceq y$`. -/
+def symsOf : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => (mtChildren m).flatMap (symsOf f) ++ (match m with
+    | .chain _ rs => rs.filterMap fun (r, _) => match r with
+      | .named n => some n
+      | .sim => some w!"\\sim"
+      | _ => none
+    | .app (.id h) [_, _] => if h.head? == some 92 && Math.opSyms.contains (h.drop 1) then [h] else []
+    | _ => [])
+
+/-- The names in a formula. -/
+def namesIn : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m => match m with
+    | .id n => [n]
+    | m => (mtChildren m).flatMap (namesIn f)
+
+/-- The variables that the symbols of a formula use: a symbol that the result or the text
+has bound is that variable, and one with a notation of the article (`We write $x\preceq y$
+if $f(x)=f(y)$.`) uses the variables that the notation's right side names. -/
+def symUses (st : St) (m : MT) : List Codes :=
+  let known (v : Codes) : Bool := st.envBinders.any (·.name == v) || st.fixed.any (·.2.name == v)
+  (symsOf 64 m).eraseDups.flatMap fun n =>
+    if known n then [n]
+    else if st.globs.zipIdx.any fun (g, i) => g.key == n && Elab.visibleIn st i then []
+    else match st.symMacroFor n with
+      | some c => (namesIn 64 c.body).eraseDups.filter known
+      | none => []
+
 /-- The sequences of the scope among the free identifiers `ids` of a formula `m`: the
 term `x_1` of a sequence `x` is `x`; and the variables of the scope whose name has a
 letter as subscript. -/
@@ -4865,7 +4978,7 @@ def seqFree (st : St) (bound : List Codes) (m : MT) (ids : List Codes) : List Co
   let ids := ids.map fun n => (termOfSeq (st.envBinders ++ st.fixed.map (·.2)) n).getD n
   let seqs := (subBases 64 m).filter fun k => st.seqs.any (·.1 == k) && !bound.contains k
   ids.filter (fun n => !seqs.any fun k => k ++ [95] == n.take (k.length + 1)) ++ seqs ++
-    envSubKeys st bound m
+    envSubKeys st bound m ++ symUses st m
 
 /-- A standard constant is not a variable of a condition (`If $x=\frac{\pi}{2}$`, `for
 every $x\in\mathbb{R}$`). -/
@@ -10825,7 +10938,7 @@ def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat
       let slots := (List.range ts.length).map TItem.slot
       let call : List TItem := if slots.isEmpty then [] else
         [.fixed (.msym 40)] ++ (slots.intersperse (.fixed (.msym 44))) ++ [.fixed (.msym 41)]
-      push ⟨pat', .fixed (match letter with | some c => .mvar c | none => .cmd key) :: call, []⟩
+      push ⟨pat', .fixed (match letter with | some c => .mvar c | none => .cmd key) :: call, [], none⟩
       pure ([i], [])
     | none =>
       -- `the set|class of NOUNS`
@@ -10842,7 +10955,7 @@ def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat
           | some k => if st.globs.any (·.key == [92] ++ k) then key else k
           | none => key
         let i ← addGlob ⟨[92] ++ key, .fn n.ty .prop, [], false, 1⟩ n.pred
-        push ⟨pat.map (TItem.fixed ·.tok), [.fixed (.cmd key)], []⟩
+        push ⟨pat.map (TItem.fixed ·.tok), [.fixed (.cmd key)], [], none⟩
         pure ([i], [])
       | none => fail E.noun (((wordsOf rest).intersperse [32]).flatten)
   else
@@ -10862,6 +10975,34 @@ def notationDef (toks : List PTok) (kind : Nat) (rhs : List Chunk) : M (List Nat
       | 92 :: name => some (Tok.cmd name)
       | _ => none).filter (!slots.contains ·)
     let tpl := { tpl with binds }
+    -- (`We write $x\star y$ for …`, `We write $x\preceq y$ if …`, of an operation or a
+    -- relation symbol without a meaning of its own: a notation for the symbol between two
+    -- terms, read where the formula grammar has read the terms, `SymMacro`)
+    -- (a letter of the pattern that the right side does not name is a term too: `We write
+    -- $a\ominus b$ for $r(b)$.`)
+    let side (it : TItem) (other : Nat) : Option Nat := match it with
+      | .slot k => some k
+      | .fixed (.mvar _) => some (other + 1000)
+      | _ => none
+    let symMacro : Option SymMacro := match tpl.pat with
+      | [l, .fixed (.cmd sym), r] =>
+        let slotOf (it : TItem) : Nat := match it with | .slot k => k | _ => 0
+        match side l (slotOf r), side r (slotOf l) with
+        | some a, some b =>
+        if a == b || l == r || !(Math.opSyms.contains sym || Math.relSyms.contains sym) then none else
+        let name (k : Nat) : Codes := w!"@slot" ++ (Nat.toDigits 10 k).map Char.toNat
+        let toks : List PTok := tpl.repl.map fun it => match it with
+          | .fixed t => (⟨t, 0, true⟩ : PTok)
+          | .slot k => ⟨.cmd (name k), 0, true⟩
+        -- (not where the two terms would stand under a binder of the right side)
+        let plain : Bool := !toks.any fun (p : PTok) => p.tok == .csym 123 || p.tok == .cmd w!"mapsto"
+        (if !plain then none else (Math.simplify (toks.length + 1) toks).bind Math.parseFormula).map fun body =>
+          { sym := [92] ++ sym, left := [92] ++ name a, right := [92] ++ name b, body }
+        | _, _ => none
+      | _ => none
+    if let some c := symMacro then
+      modify fun st => { st with symMacros := st.symMacros ++ [c] }
+      return ([], [])
     match tpl.pat, tpl.repl with
     -- `We write $A\subset B$ if $A\subseteq B$`: one relation symbol for another, in
     -- place (the arguments are whatever stands on either side)
@@ -11700,6 +11841,7 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- before the result, in its section; `Throughout, $K$ denotes a field.`), where the
   -- sentence uses one that the result has not bound: variables of the result, before its
   -- own, with the types they are about
+  let st0 := { st0 with pendingFinding := none }
   let st0 := if !useFixed || s.ctx.kind == .text then st0 else
     let inForce := (st0.fixedAt s.ctx.sec).reverse.filter fun b => !st0.envBinders.any (·.name == b.name)
     if inForce.isEmpty then st0 else
@@ -11708,7 +11850,7 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let ids : List Codes := match Grammar.chunks (toksX.length + 1) toksX [] with
       | some cs => (cs.flatMap fun (ch : Chunk) => match ch with
         | .m ts => (match Math.parseFormula ts with
-          | some m => freeIds 64 [] m ++ subKeys 64 m
+          | some m => freeIds 64 [] m ++ subKeys 64 m ++ symUses st0 m
           -- (a formula without a reading: its letters)
           | none => ts.filterMap fun (t : MTok) => match t with | .id n => some n | .cmd n => some (92 :: n) | _ => none)
         | _ => []).eraseDups
@@ -11741,8 +11883,22 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       acc.takeWhile (fun a => (kindOf a).getD 0 ≤ (kindOf b).getD 0) ++ [b] ++
         acc.dropWhile (fun a => (kindOf a).getD 0 ≤ (kindOf b).getD 0)) []
     let used := kinds ++ used.filter fun b => (kindOf b).isNone
-    if (ids.filter fun n => inForce.any (·.name == n)).isEmpty then st0
-    else { st0 with envBinders := used ++ st0.envBinders }
+    if (ids.filter fun n => inForce.any (·.name == n)).isEmpty then st0 else
+    -- (a variable of the text that is about a type which an earlier sentence of the result
+    -- has taken from the text already, `Let $x\in X$. Suppose that $f(x)=x$.` after `Let
+    -- $f\colon X\to X$ be a map` in the text: it comes after that type, so after the
+    -- variables of the result so far. One whose condition names another variable of the
+    -- text by its place cannot be put there: a finding)
+    let kindsIn (bs : List BindInfo) : List Nat := bs.filterMap kindOf
+    let about (b : BindInfo) : List Nat := b.ty.tvars ++ ((b.pred.map tvarsIn).getD [])
+    let late : List BindInfo := used.foldl (fun (acc : List BindInfo) b =>
+      if (about b).any fun k => (kindsIn st0.envBinders).contains k || ((kindsIn acc).contains k && kindOf b != some k)
+      then acc ++ [b] else acc) []
+    let early := used.filter fun b => !late.contains b
+    if late.any (fun b => b.pred.any fun q => shift 1 0 q != q) then
+      { st0 with pendingFinding := some (w!"this sentence uses $" ++ (((late.filter fun b => (kindOf b).isNone).map (·.name)).intersperse w!"$, $").flatten ++
+          w!"$ of the running text, which is about a type and a set that an earlier sentence of the result has taken from the text: say in the first sentence of the result what it is (Let … be …)") }
+    else { st0 with envBinders := early ++ st0.envBinders ++ late }
   -- the hypothesis of a case ends with its item
   let st0 := { st0 with envHyps := st0.envHyps.filter fun h => h.item == 0 || s.ctx.items.contains h.item }
   -- definitions local to a result are visible in it and in its proof
@@ -11812,7 +11968,9 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
         if (rest.isEmpty || rest.head? == some 95) && (e == s.ctx.env || (s.ctx.kind == .proof && e == target))
         then some ch else none
       | _, _ => none)
-  let templates := st0.templates.filter fun t => match t.pat with
+  -- (a notation that a result or a proof declares is one of that result and its proof)
+  let templates := st0.templates.filter fun t =>
+    (t.env.all fun e => e == s.ctx.env || (s.ctx.kind == .proof && e == target)) && match t.pat with
     | .fixed (.mvar ch) :: _ => !hidden.contains ch
     | _ => true
   let toks0 := s.toks
@@ -11893,6 +12051,8 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let sc : SentCtx := ⟨s.ctx, (envs.lookup s.ctx.proves).getD 0, c.idx⟩
     let one (part : Sentence) (sent : Grammar.Sent) (ptoks0 : List PTok) (alts : List Grammar.Sent) :
         M (List Nat × List Nat) := do
+        -- (a finding about the sentence that was found before its reading)
+        if let some msg := (← get).pendingFinding then fail E.finding msg
         -- (the products of types of the result that the sentence writes: bound before it)
         Compile.bindProducts (s.ctx.kind == EnvKind.text) ptoks0
         let before ← get
@@ -12536,9 +12696,11 @@ def compileOneBody (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
               | _, .fn (.tvar k) (.fn (.tvar k') .prop) => if k == k' then some k else none
               | f + 1, .fn _ b => last2 f b
               | _, _ => none
-            (match (c.st.globs.filter fun (gl : Glob) => gl.key == w!"\\sim" && !gl.family).getLast? with
-            | some gl => (match ((last2 16 gl.ty).bind fun k => (c.st.tyVars[k]?).map fun (e : Codes × List Ty) => e.1).bind Notation.tyToks with
-              | some g => [(g, 8764)]
+            (match (c.st.globs.filterMap fun (gl : Glob) => match gl.key with
+                | 92 :: sym => if gl.family then none else (Notation.symCode sym).map (gl, ·)
+                | _ => none).getLast? with
+            | some (gl, n) => (match ((last2 16 gl.ty).bind fun k => (c.st.tyVars[k]?).map fun (e : Codes × List Ty) => e.1).bind Notation.tyToks with
+              | some g => [(g, n)]
               | none => [])
             | none => []))
         else pairs
@@ -12647,7 +12809,9 @@ open Compile in
 is said of it:
 
 * `Define a relation $\sim$ on $X$ by $x\sim y$ if and only if $φ$.`: the relation as an
-  object of the article (`Notation.relationDef`);
+  object of the article (`Notation.relationDef`), and `Define a binary operation $\star$ on $X$
+  by $x\star y=e$.` in the same way (`Notation.operationDef`), and a decoration over a
+  variable, `For $x\in X$ let $\bar{x}=e$.` (`Notation.decorDef`);
 * `Define $g\colon A\to B$ by $φ$ …`: a map with the property `φ`, in a result or a proof.
   The sentence claims that there is such a map (`There is a map $g\colon A\to B$ with
   $φ$ …`): that is the obligation of a definition by a property, such as that a map on the
@@ -12659,7 +12823,8 @@ def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
   match r.outcomesRev.head? with
   | some (.compiled _ _) => r
   | _ =>
-    match Notation.relationDef s.toks with
+    match ((Notation.relationDef s.toks).orElse fun _ => Notation.operationDef s.toks).orElse fun _ =>
+        Notation.decorDef s.toks with
     | some toks =>
       let r2 := compileOneBody envs c { s with toks := toks }
       (match r2.outcomesRev.head? with
@@ -12684,7 +12849,7 @@ open Compile in
 domain or the codomain of a map in a later sentence (`envTable`), the domain of the set is
 bound as soon as the result has bound the set: what the result binds in the set after
 that (`Let $a\in A$.`), before the map too, is an element of the domain. -/
-def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+def compileOneScoped (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   let r := compileOneCore envs c s
   match s.ctx.kind with
   | .result _ =>
@@ -12716,6 +12881,26 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       | none => whole)
     | [] => whole
   | _ => r
+
+/-- A sentence, read (`compileOneScoped`). A notation that a sentence of a theorem, a lemma
+or a proof declares (`We write $x\preceq y$ if $f(x)=f(y)$.`) is a notation of that result
+and its proof: its right side may name their variables, and in another result these letters
+are other objects. A notation of the running text, of a definition, a remark or an example
+is one of the article. -/
+def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let r := compileOneScoped envs c s
+  let ofResult : Bool := match s.ctx.kind with
+    | .proof => true
+    | .result n => ![w!"definition", w!"remark", w!"example"].contains n
+    | .text => false
+  let n0 := c.st.templates.length
+  let m0 := c.st.symMacros.length
+  if !ofResult || (r.st.templates.length ≤ n0 && r.st.symMacros.length ≤ m0) then r else
+  { r with st := { r.st with
+      templates := r.st.templates.take n0 ++
+        (r.st.templates.drop n0).map fun (t : Template) => { t with env := some s.ctx.env },
+      symMacros := r.st.symMacros.take m0 ++
+        (r.st.symMacros.drop m0).map fun (t : SymMacro) => { t with env := some s.ctx.env } } }
 
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=

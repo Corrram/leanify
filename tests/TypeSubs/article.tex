@@ -507,4 +507,83 @@ Let $X$ be a set and let $f\colon X\times\mathbb{R}\to X$ be a map with $f(x,t)=
 Let $X$ and $Y$ be sets, let $A$ be a subset of $X$ and let $B$ be a subset of $Y$. Let $S=A\times B$. Let $f\colon S\to X$ be a map with $f(s)=s_1$ for all $s\in S$. Then $f(s)\in A$ for all $s\in S$.
 \end{lemma}
 
+\section{Operations, relations and notation of the article}
+% A symbol for an operation (`\star`, `\diamond`, `\odot`, …) or for a relation (`\preceq`,
+% `\simeq`, …) has no meaning of its own: it is the operation or the relation that a
+% sentence binds with it, or that the article defines. A binary operation on `X` is a map
+% that takes two elements, written between them; two symbols in a row take parentheses.
+\begin{lemma}\label{opassoc}
+Let $X$ be a set and let $\star$ be an associative binary operation on $X$. Then $((x\star y)\star z)\star w=x\star(y\star(z\star w))$ for all $x,y,z,w\in X$.
+\end{lemma}
+\begin{lemma}\label{opneutral}
+Let $X$ be a set and let $\star$ be a binary operation on $X$. Let $e$ and $u$ be neutral elements of $\star$. Then $e=u$.
+\end{lemma}
+\begin{lemma}\label{opcomm}
+Let $X$ be a set and let $\star$ be a commutative binary operation on $X$. Let $e\in X$ with $e\star x=x$ for all $x\in X$. Then $e$ is a neutral element of $\star$.
+\end{lemma}
+\begin{lemma}\label{optwo}
+Let $X$ be a set and let $\star$ and $\diamond$ be binary operations on $X$. Suppose that $x\star(y\diamond z)=(x\star y)\diamond(x\star z)$ for all $x,y,z\in X$. Then $x\star(x\diamond x)=(x\star x)\diamond(x\star x)$ for all $x\in X$.
+\end{lemma}
+% An operation on a type with a structure, on a subset that is closed under it, and on a
+% type that the result builds.
+\begin{lemma}\label{opgroup}
+Let $G$ be a group and let $\star$ be a binary operation on $G$ with $g\star h=hg$ for all $g,h\in G$. Then $1\star g=g$ for all $g\in G$.
+\end{lemma}
+\begin{lemma}\label{opclosed}
+Let $X$ be a set, let $A$ be a subset of $X$ and let $\star$ be a binary operation on $X$. Suppose that $a\star b\in A$ for all $a,b\in A$. Then $(a\star a)\star a\in A$ for all $a\in A$.
+\end{lemma}
+\begin{lemma}\label{opquotient}
+Let $X$ be a set and let $\sim$ be an equivalence relation on $X$. Let $\star$ be a commutative binary operation on $X/{\sim}$. Then $[x]\star[y]=[y]\star[x]$ for all $x,y\in X$.
+\end{lemma}
+\begin{lemma}\label{opproduct}
+Let $X$ and $Y$ be sets and let $\star$ be an idempotent binary operation on $X\times Y$. Then $(x,y)\star(x,y)=(x,y)$ for all $x\in X$ and $y\in Y$.
+\end{lemma}
+% An operation that the article defines is an object of the article, as a function is.
+\begin{definition}\label{leftop}
+Let $X$ be a set and let $f\colon X\to X$ be a map. For $x,y\in X$ we define $x\odot y\coloneqq f(y)$.
+\end{definition}
+\begin{lemma}\label{opdefined}
+Let $X$ be a set and let $f\colon X\to X$ be a map. Then $x\odot(y\odot z)=f(f(z))$ for all $x,y,z\in X$.
+\end{lemma}
+\begin{lemma}\label{opdefine}
+Let $X$ be a set and let $f\colon X\to X$ be a map. Define a binary operation $\bullet$ on $X$ by $x\bullet y=f(x)$. Then $(x\bullet y)\bullet z=f(f(x))$ for all $x,y,z\in X$.
+\end{lemma}
+% A relation with a symbol of its own, bound or defined, with its quotient.
+\begin{lemma}\label{reltrans}
+Let $X$ be a set and let $\preceq$ be a transitive relation on $X$. Then $x\preceq z$ for all $x,y,z\in X$ with $x\preceq y$ and $y\preceq z$.
+\end{lemma}
+\begin{lemma}\label{relquotient}
+Let $X$ be a set and let $\simeq$ be an equivalence relation on $X$. Then for every $q\in X/{\simeq}$ there is $x\in X$ with $[x]=q$.
+\end{lemma}
+\begin{lemma}\label{reldefined}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. Define a relation $\preceq$ on $X$ by $x\preceq y$ if and only if $f(x)=f(y)$. Then $\preceq$ is an equivalence relation.
+\end{lemma}
+% A decoration over a variable that the article defines is a map.
+\begin{lemma}\label{decoration}
+Let $X$ be a set, let $a\in X$ and let $f\colon X\to X$ be a map. For $x\in X$ let $\tilde{x}=f(f(x))$. Then $\tilde{a}=f(f(a))$.
+\end{lemma}
+
+% A notation that a result declares for a term or for a statement is the term or the
+% statement itself, in that result and in its proof.
+\begin{lemma}\label{notationop}
+Let $X$ be a set and let $m\colon X\times X\to X$ be a map. We write $x\star y$ for $m(x,y)$. Then $x\star y=m(x,y)$ for all $x,y\in X$.
+\end{lemma}
+\begin{lemma}\label{notationrel}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. We write $x\preceq y$ if $f(x)=f(y)$. Then $x\preceq x$ for all $x\in X$.
+\end{lemma}
+
+\section{Variables and notations of the running text}
+% A variable of the running text that a later sentence of a result uses is a variable of the
+% result, after the type that an earlier sentence has taken from the text. A notation of the
+% running text is read in the whole article, with the variables that its right side names.
+
+Let $W$ be a set and let $r\colon W\to W$ be a map. We write $a\ominus b$ for $r(b)$.
+
+\begin{lemma}\label{textvars}
+Let $x\in W$. Suppose that $r(x)=x$. Then $r(r(x))=x$.
+\end{lemma}
+\begin{lemma}\label{textnotation}
+Let $x,y\in W$. Suppose that $x\ominus y=y$. Then $x\ominus(x\ominus y)=y$.
+\end{lemma}
+
 \end{document}

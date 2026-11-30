@@ -95,4 +95,32 @@ Let $X$ and $Y$ be sets, let $A$ be a subset of $X$ and let $B$ be a subset of $
 Let $X$ be a topological space and let $f\colon X\times X\to X$ be a continuous map. Then $f=f$.
 \end{lemma}
 
+% Two operation symbols in a row do not say which operation is applied first.
+
+\begin{lemma}\label{opchain}
+Let $X$ be a set and let $\star$ be a binary operation on $X$. Then $x\star y\star z=x$ for all $x,y,z\in X$.
+\end{lemma}
+
+% A symbol for an operation or a relation that no sentence binds and the article does not
+% define has no meaning.
+
+\begin{lemma}\label{opunbound}
+Let $X$ be a set and let $x,y\in X$. Then $x\star y=x$.
+\end{lemma}
+
+\begin{lemma}\label{relunbound}
+Let $X$ be a set and let $x,y\in X$. Then $x\preceq y$.
+\end{lemma}
+
+% A notation that a lemma declares is one of that lemma: in the next one the symbol has no
+% meaning, and the letters of its right side are other objects.
+
+\begin{lemma}\label{notationlocal}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. We write $x\preceq y$ if $f(x)=f(y)$. Then $x\preceq x$ for all $x\in X$.
+\end{lemma}
+
+\begin{lemma}\label{notationgone}
+Let $X$ be a set and let $f\colon X\to X$ be a map. Then $x\preceq f(x)$ for all $x\in X$.
+\end{lemma}
+
 \end{document}

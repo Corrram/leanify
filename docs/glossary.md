@@ -2292,6 +2292,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | point | α | a point of a space, or of a subset of it: `x ∈ X` |
 | subset | α → Prop | a set of elements of the type |
 | relation | α → α → Prop | a relation between the elements of the type, `$R(x,y)$`; bound as the symbol `\sim` (`Let $\sim$ be a relation on $X$.`), it is written `$x\sim y$` |
+| binary operation | α → α → α | a map that gives an element of the type for every two of its elements, `$\star(x,y)$`; bound as an operation symbol (`Let $\star$ be a binary operation on $X$.`), it is written `$x\star y$` (Lean `X → X → X`) |
+| operation | α → α → α | a binary operation |
+| neutral element | α | of a binary operation (`a neutral element $e$ for $\star$`): `∀ x, e ⋆ x = x ∧ x ⋆ e = x` |
+| identity element | α | (a neutral element) |
 | equivalence relation | α → α → Prop | a relation that is reflexive, symmetric and transitive (Lean `Equivalence`; a variable for one is a `Setoid`) |
 | open subset | α → Prop | (Mathlib `IsOpen`) |
 | closed subset | α → Prop | (Mathlib `IsClosed`) |
@@ -2364,6 +2368,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
+| associative | α → α → α | of a binary operation: `∀ x y z, (x ⋆ y) ⋆ z = x ⋆ (y ⋆ z)` |
+| commutative | α → α → α | of a binary operation: `∀ x y, x ⋆ y = y ⋆ x` |
+| idempotent | α → α → α | of a binary operation: `∀ x, x ⋆ x = x` |
 | reflexive | α → α → Prop | of a relation: `∀ x, R x x` |
 | symmetric | α → α → Prop | of a relation: `∀ x y, R x y → R y x` |
 | transitive | α → α → Prop | of a relation: `∀ x y z, R x y → R y z → R x z` |

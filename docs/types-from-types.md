@@ -160,6 +160,12 @@ subjects:
    parentheses), the words for the components, a name for a projection, the structure
    of a product (step 5).
 4. **Operations, relations and notation** that the article declares on such a domain.
+   Built (below): a binary operation and a relation as a symbol that a sentence binds or
+   that the article defines, on every type of the result; what is said of an operation
+   (associative, commutative, idempotent, a neutral element); a decoration that the
+   article defines; notations that a result declares, read in that result. Open: an
+   order or an addition of the article with the vocabulary's symbols (`\le`, `+`), which
+   is step 5; operations of other arities; `$x^*$`, `$x'$`.
 5. **A class of the vocabulary on such a domain**: the topology that a subset has from its
    space, a subgroup as a group, a structure that the article shows (its obligations are
    the axioms of the class).
@@ -167,6 +173,64 @@ subjects:
 Outside this plan: recursion on the shape of an object, families of types, categories.
 
 ## Decisions
+
+Built on 2026-11-30, operations, relations and notation of the article (step 4).
+
+*A symbol without a meaning.* The formula grammar has two lists of symbols that mean
+nothing by themselves: infix operation symbols (`Math.opSyms`: `\star`, `\bullet`,
+`\odot`, …) and relation symbols (`Math.relSymTable`: `\preceq`, `\simeq`, …, beside
+`\sim`). `$x\star y$` is the symbol applied to two arguments, `$x\preceq y$` a relation of
+a chain, and alone or in braces the symbol is a name (`$\star$`, `${\preceq}$`). The
+elaborator looks the name up as it looks up a letter: a variable of the result, or a
+definition of the article. Nothing about operations is special after that: an operation is
+a map, a relation a predicate, and the quotient, the classes and the `Setoid` of step 2
+are those of any relation symbol. A symbol that names nothing is a finding, never a guess.
+The symbols that the vocabulary reads (`\circ`, `\oplus`, `\otimes`, `\wedge`, `\cdot`,
+`+`, `\le`) keep its meaning.
+
+*Precedence.* An operation symbol stands between two products: `$g\star hk$` is
+`g ⋆ (hk)`. Next to another operation symbol, or as an operand of a sum, a term with an
+operation symbol is read only in parentheses: the parser sees from the tokens whether it
+had them, and marks the term where it had none. The reading does not use associativity
+that the article states, so `$x\star y\star z$` takes parentheses also for an associative
+operation.
+
+*Said of an operation.* `associative`, `commutative`, `idempotent` and `a neutral element
+of $\star$` are written out as their statements about the operation, as `reflexive` is for
+a relation: no class of Mathlib is bound, so nothing is assumed beyond what the words say.
+A structure that the operation gives the set (a monoid, a group) is step 5.
+
+*Defined.* `For $x,y\in X$ we define $x\odot y\coloneqq …$` defines the symbol as a
+function of two arguments, by the reading of a definition, once the symbol is a name; `Define a binary operation
+$\bullet$ on $X$ by …` is rewritten to that form, as `Define a relation … by …` is to a
+definition of the set of related elements. A decoration over the variable of the sentence
+(`For $x\in X$ let $\tilde{x}=…$`) is rewritten to the decoration applied to the variable
+and defines the decoration as a map; over a variable, a decoration with such a definition
+is that map.
+
+*Notations are of the result that declares them.* A notation (`We write $x\preceq y$ if
+$f(x)=f(y)$.`) is a rewriting of tokens, and its right side names variables. Declared in a
+theorem, a lemma or a proof, it was kept for the rest of the article, and in a later result
+its right side was read with whatever that result calls `f`. It is now read in the result
+that declares it and in the proof of that result. Notations of the running text, of a
+definition, a remark or an example are of the article, as before.
+
+*A notation for a symbol between two terms* (`We write $x\star y$ for $m(x,y)$.`, of an
+operation or a relation symbol without a meaning of its own) is no longer a rewriting of
+tokens, which took one token or one group on each side (`$2x\star 0$` was `2(x ⋆ 0)`,
+`$x\star y^2$` was `(x ⋆ y)^2`). It is kept as the formula of its right side
+(`Elab.SymMacro`) and put in where the formula grammar has read the two terms, so they are
+the terms that a bound or a defined symbol has. The variables that its right side names
+count as used by a sentence that writes the symbol (`Compile.symUses`), as the symbol of a
+bound relation does.
+
+*Variables of the text in a result.* A variable of the running text that a sentence of a
+result uses becomes a variable of the result, before its own. Where an earlier sentence of
+the result had taken the type from the text and a later one took a variable about that
+type (`Let $x\in X$. Suppose that $f(x)=x$.` with `X` and `f` of the text), the variable
+stood before its type, which the claim then bound a second time. Such a variable now comes
+after the variables of the result so far; one whose condition names another variable of
+the text by its place is a finding (say in the result what it is).
 
 Built on 2026-11-30, the product of two types (step 3), again in the way of `$G/N$`:
 `$X\times Y$` binds a type `P` of the class `Pairs X Y P` (two projections and a pairing)
