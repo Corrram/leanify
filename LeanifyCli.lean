@@ -204,16 +204,27 @@ def findCompiled (path : System.FilePath) (given : Option String) : IO (Option S
         if ← names (e.path / "Compiled.lean") ("../../" ++ file) then return some (e.path / "Compiled.lean")
   return none
 
+/-- The fields that the preamble of the article names (`\usepackage[vocab={types}]{leanify}`;
+`vocab=core`: none, the core alone), and `math`, every field, where it names none. -/
+def fieldsOfPreamble (path : System.FilePath) : IO (List String) := do
+  let lines : List Codes ← try (fun (s : String) => (s.splitOn "\n").map fun l => l.toList.map Char.toNat) <$> IO.FS.readFile path catch _ => pure []
+  let k := (lines.findIdx? isBeginDocument).getD lines.length
+  let names := (lines.take k).any fun l =>
+    let t := Codes.toString l
+    (t.splitOn "{leanify}").length > 1 && (t.splitOn "vocab=").length > 1
+  return if names then preambleFields lines else ["math"]
+
 /-- The fields an article is read with: those of `--vocab`; without the option, those of
 its certificate if it has Lean files, so that an article keeps the reading it was certified
-with (no `with` in its `#leanify_article`: the core alone); and otherwise `math`. -/
+with (no `with` in its `#leanify_article`: the core alone); otherwise those that its
+preamble names (`\usepackage[vocab={…}]{leanify}`); and otherwise `math`. -/
 def fieldsFor (path : System.FilePath) (opts : List String) : IO (List String) := do
   if opts.contains "--vocab" then return fieldsOf opts
   let compiled? ← try findCompiled path (optArg opts "--lean") catch _ => pure none
-  let some compiled := compiled? | return fieldsOf opts
+  let some compiled := compiled? | fieldsOfPreamble path
   let text ← try IO.FS.readFile compiled catch _ => pure ""
   let some cmd := (text.splitOn "\n").find? fun l => l.trimAsciiStart.toString.startsWith "#leanify_article "
-    | return fieldsOf opts
+    | fieldsOfPreamble path
   match cmd.splitOn " with " with
   | _ :: v :: _ =>
     if (v.splitOn "UnitSquare.withCore").length > 1 then return ["unitsquare"]

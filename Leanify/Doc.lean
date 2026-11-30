@@ -12286,7 +12286,13 @@ def declaredByShape (V : Vocab) (sh : Grammar.DefForm.Shape) : List Declared :=
     let noKind := [w!"theorem", w!"lemma", w!"result", w!"case", w!"condition", w!"property", w!"notion", w!"definition",
       w!"latter", w!"former", w!"above", w!"number", w!"following", w!"object", w!"thing", w!"one", w!"example",
       w!"statement", w!"fact", w!"problem", w!"question", w!"paper", w!"section", w!"proof"].contains (genusW.getLast?.getD [])
-    if genusW.isEmpty || !sh.indefinite || !plain || genusW.length > 3 || taken || noKind then
+    -- (not a noun of the field of types either, `A subset $A$ of $X$ is called …`, `A
+    -- topological space $X$ is called …`: where such a definition is not read, the noun
+    -- stays the vocabulary's, and the sentences that use it are read as before)
+    let ofTypes := (V.generic.kinds ++ V.generic.nouns).any fun k =>
+      let pw := k.sing.filterMap fun it => match it with | .w w => some w | _ => none
+      !pw.isEmpty && pw.length ≤ genusW.length && genusW.drop (genusW.length - pw.length) == pw
+    if genusW.isEmpty || !sh.indefinite || !plain || genusW.length > 3 || taken || noKind || ofTypes then
       -- (without a kind: the name of a kind of object of its own)
       if sh.noun && !isNoun sh.name && sh.genus.isEmpty then [{ words := sh.name }] else []
     else

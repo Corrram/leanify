@@ -2,6 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[vocab=types]{leanify}
 \newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
 \begin{document}
 
 % What the field does not read of subgroups and ideals, with the finding that says why.
@@ -43,5 +44,16 @@ Let $G$ be a group and let $H$ be a subgroup of $G$. Then $|G/H|=[G:H]$.
 \begin{lemma}\label{quotbycenter}
 Let $G$ be a group. If $G/Z(G)$ is cyclic, then $G$ is abelian.
 \end{lemma}
+
+% A definition that is not read does not take its noun from the vocabulary: `subset` stays
+% the noun of the field, and the definition after it is read.
+
+\begin{definition}
+Let $X$ be a topological space. A subset $G$ of $X$ is called \emph{grim} if $G=A$ or $G=B$ for all nonempty compact subsets $A$ and $B$ of $X$ with $G=A\cup B$.
+\end{definition}
+
+\begin{definition}
+Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{clopen} if $A$ is open and closed.
+\end{definition}
 
 \end{document}

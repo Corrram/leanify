@@ -141,4 +141,10 @@ example : claim53 = (∀ (R : Type) [CommRing R] (I : Ideal R),
     IsAField (R ⧸ I) ↔ IsMaximalIdealOf Set.univ (I : Set R)) := rfl
 example : claim54 = (∀ (R : Type) [CommRing R] [IsAField R], IsDomain R) := rfl
 
+/-! ## Separation axioms by their letters, and the closure as a bar -/
+
+example : claim55 = (∀ (X : Type) [TopologicalSpace X] [T1Space X] (x : X), IsClosed ({x} : Set X)) := rfl
+example : claim56 = (∀ (X : Type) [TopologicalSpace X] [T1Space X], T0Space X) := rfl
+example : claim57 = (∀ (X : Type) [TopologicalSpace X] (x : X), x ∈ closure ({x} : Set X)) := rfl
+
 end TypeSubs.Stated

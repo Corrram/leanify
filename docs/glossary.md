@@ -2163,6 +2163,12 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | infinite | (Mathlib `Infinite`) |
 | compact | (Mathlib `CompactSpace`) |
 | hausdorff | (Mathlib `T2Space`) |
+| $T_0$ | `$T_0$`: two points with the same neighbourhoods are equal (Mathlib `T0Space`) |
+| $T_0$ - | `a $T_0$-space` (Mathlib `T0Space`) |
+| $T_1$ | `$T_1$`: the points are closed (Mathlib `T1Space`) |
+| $T_1$ - | `a $T_1$-space` (Mathlib `T1Space`) |
+| $T_2$ | `$T_2$`: Hausdorff (Mathlib `T2Space`) |
+| $T_2$ - | `a $T_2$-space` (Mathlib `T2Space`) |
 | connected | (Mathlib `ConnectedSpace`) |
 | discrete | (Mathlib `DiscreteTopology`) |
 | complete | of a metric space or a normed space (Mathlib `CompleteSpace`) |
@@ -2459,6 +2465,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\lvert x\rvert$ | α → Prop | `\|G\|`, `\lvert H\rvert` of a group or a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`) |
 | $\operatorname{@bracket}$ | α → Prop | `[G:H]`: the index of a subgroup `H` in a group or a subgroup `G` (Mathlib `Subgroup.index`) |
 | $\operatorname{Z}$ | α → Prop | `Z(G)`: the centre of a group |
+| $\overline{x}$ | α → Prop | `\overline{A}` of a subset of a topological space: its closure (Mathlib `closure`) |
 | $\operatorname{char}$ | α → Prop | `\operatorname{char}(K)`: the characteristic of a ring or a field (Mathlib `ringChar`) |
 | $+$ | α → Prop | `I+J` of two subsets of a type with an addition (two ideals, two subspaces): the sums `a + b` (Mathlib `I + J` of sets) |
 | $\cdot$ | α → Prop | `HK` of two subsets of a type with a multiplication (two subgroups): the products `h k` (Mathlib `H * K` of sets) |
@@ -2615,6 +2622,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | densely ordered | `DenselyOrdered` |  |  |
 | Heyting algebra | `HeytingAlgebra` | `DistribLattice` |  |
 | field | `Leanify.Types.IsAField` |  |  |
+| T0 | `T0Space` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

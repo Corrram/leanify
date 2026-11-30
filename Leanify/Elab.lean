@@ -2479,9 +2479,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if d == w!"\\overline" || d == w!"\\bar" then
         if (lookupLocal sc d).isNone && (← lookupGlob d).isNone then
           let (t, ty) ← term f sc pf a
-          if (← ownTy ty) then
+          -- (of a type of the vocabulary, or of a subset of a type that the article binds:
+          -- `\overline{A}`, the closure in a topological space)
+          let setOfBound := match ty with | .fn (.tvar _) .prop => true | _ => false
+          if (← ownTy ty) || setOfBound then
             if (← method ty (.decor d)).isSome then return ← callMethod ty (.decor d) [t]
-          fail E.finding (w!"a bar over a term is read as the conjugate of a complex number (the field complex), and this term is none")
+          fail E.finding (w!"a bar over a term is read as the conjugate of a complex number (the field complex) or as the closure of a subset of a topological space (the field types), and this term is neither")
     -- `a_n\to L` (the marker `@tendsto` of the grammar): for every `ε>0` the terms from some
     -- index on are within `ε` of `L` (as `converging to $L$`; no limit need exist beforehand)
     if let .app (.id tn) [.limit v _ body, l] := m then

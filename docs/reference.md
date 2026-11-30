@@ -53,7 +53,10 @@ if its preamble declared these, to try a list. Then
 come the files the article inputs, and the inputs that were not read (a drawing,
 a missing file). The exit status is 1 if a sentence failed to compile.
 `--vocab unitsquare` adds the vocabulary of probability on the unit
-square ([Vocabularies and models](vocabularies.md)).
+square ([Vocabularies and models](vocabularies.md)). Without `--vocab` the article is read
+with the fields of its certificate, if it has Lean files; else with the fields that its
+preamble names (`\usepackage[vocab={types}]{leanify}`); and with every field if it names
+none.
 
 `--json` prints one JSON object instead, for tools: the findings, every sentence
 with its file, place, text and outcome, the definitions, the claims with their

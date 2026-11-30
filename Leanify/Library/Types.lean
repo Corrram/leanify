@@ -237,7 +237,9 @@ def classes : List TyCon := [
   { name := w!"densely ordered", lean := w!"DenselyOrdered", needs := [31], prop := true },              -- 128
   { name := w!"Heyting algebra", lean := w!"HeytingAlgebra", gives := [82] },                            -- 129
   -- (a ring that is a field: `Field` as a property, `TyCon.asProp`)
-  { name := w!"field", lean := w!"Leanify.Types.IsAField", needs := [10], prop := true }]                -- 130
+  { name := w!"field", lean := w!"Leanify.Types.IsAField", needs := [10], prop := true },                -- 130
+  -- (the separation axiom below `T_1`)
+  { name := w!"T0", lean := w!"T0Space", needs := [13], prop := true }]                                  -- 131
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -667,6 +669,13 @@ def vocab : Vocab where
       kindAdj phrase!"infinite" 22 "(Mathlib `Infinite`)",
       kindAdj phrase!"compact" 16 "(Mathlib `CompactSpace`)",
       kindAdj phrase!"hausdorff" 17 "(Mathlib `T2Space`)",
+      -- (the separation axioms by their letters: `a $T_0$-space`, `$X$ is $T_1$`)
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 0]] 131 "`$T_0$`: two points with the same neighbourhoods are equal (Mathlib `T0Space`)",
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 0], PItem.w w!"-"] 131 "`a $T_0$-space` (Mathlib `T0Space`)",
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 1]] 68 "`$T_1$`: the points are closed (Mathlib `T1Space`)",
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 1], PItem.w w!"-"] 68 "`a $T_1$-space` (Mathlib `T1Space`)",
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 2]] 17 "`$T_2$`: Hausdorff (Mathlib `T2Space`)",
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 2], PItem.w w!"-"] 17 "`a $T_2$-space` (Mathlib `T2Space`)",
       kindAdj phrase!"connected" 18 "(Mathlib `ConnectedSpace`)",
       kindAdj phrase!"discrete" 19 "(Mathlib `DiscreteTopology`)",
       kindAdj phrase!"complete" 29 "of a metric space or a normed space (Mathlib `CompleteSpace`)",
@@ -1083,6 +1092,7 @@ def vocab : Vocab where
       { ty := SP, op := .fn w!"@bracket", const := 87, doc := "`[G:H]`: the index of a subgroup `H` in a group or a subgroup `G` (Mathlib `Subgroup.index`)",
         dom := some (close <| lamT SP (fun _ => tt) fun g => lamT SP (fun _ => tt) fun h => and (k1 82 g) (k1 82 h)) },
       { ty := SP, op := .fn w!"Z", const := 84, doc := "`Z(G)`: the centre of a group" },
+      { ty := SP, op := .decor w!"\\overline", const := 10, doc := "`\\overline{A}` of a subset of a topological space: its closure (Mathlib `closure`)" },
       { ty := SP, op := .fn w!"char", const := 108, doc := "`\\operatorname{char}(K)`: the characteristic of a ring or a field (Mathlib `ringChar`)",
         dom := some (setP (k1 94)) },
       { ty := SP, op := .add, const := 109, doc := "`I+J` of two subsets of a type with an addition (two ideals, two subspaces): the sums `a + b` (Mathlib `I + J` of sets)" },

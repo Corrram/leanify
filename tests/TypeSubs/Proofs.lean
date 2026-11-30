@@ -202,4 +202,8 @@ theorem proof53 : obligation53 := ⟨True.intro, fun _ _ I =>
     exact ⟨(Ideal.Quotient.maximal_ideal_iff_isField_quotient J).mp hJ⟩⟩⟩
 theorem proof54 : obligation54 := ⟨True.intro, fun _ _ h => h.isField.isDomain⟩
 
+theorem proof55 : obligation55 := ⟨True.intro, fun _ _ _ _ => isClosed_singleton⟩
+theorem proof56 : obligation56 := ⟨True.intro, fun _ _ _ => inferInstance⟩
+theorem proof57 : obligation57 := ⟨True.intro, fun _ _ _ => subset_closure rfl⟩
+
 end TypeSubs.Proofs
