@@ -40,4 +40,19 @@ Let $x>0$ and $x<1$. Then $x^2<x$.
 Let $a$ and $b$ be real numbers with $a\ge0$, $b\in[a,1]$. Then $0\le b\le1$.
 \end{lemma}
 
+\section{A condition for all values of two variables}
+
+% `for all $x\in A$ and $t\in B$` after a condition binds both variables: `t` is a letter
+% of the condition that names nothing before.
+
+\begin{lemma}\label{both}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)\le f(x+t^2)$ for all $x\in[0,1]$ and $t\in\mathbb{R}$. Then $f(0)\le f(1)$.
+\end{lemma}
+
+% A letter that is bound before is that variable, and `$c\in[0,1]$` is a condition on it.
+
+\begin{lemma}\label{earliervar}
+Let $c$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)=c$ for all $x\in\mathbb{R}$ and $c\in[0,1]$. Then $f(0)\le1$.
+\end{lemma}
+
 \end{document}

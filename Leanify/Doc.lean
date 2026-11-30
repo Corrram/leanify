@@ -2765,8 +2765,11 @@ def basesIndexedBy (v : Codes) : Nat → MT → List Codes
     | .lnot x => basesIndexedBy v k x
     | _ => []
 
-/-- `$φ$ [and $ψ$]`: the conditions after `with` in a noun phrase. -/
-def condsOf : Nat → List Chunk → List MT → List MT × List Chunk
+/-- `$φ$ [and $ψ$]`: the conditions after `with` in a noun phrase. `fresh`: whether a
+letter names nothing where the phrase is read, so that `$φ$ for all $x\in A$ and $t\in B$`
+with such a `t` in `φ` binds `t` as it binds `x` (a letter that names something there is a
+variable bound before, and `$t\in B$` a condition on it). -/
+def condsOf (fresh : Codes → Bool := fun _ => false) : Nat → List Chunk → List MT → List MT × List Chunk
   | 0, cs, acc => (acc.reverse, cs)
   | f + 1, cs, acc =>
     -- (`with $φ$ and $ψ$ for all $z\in A$`: both for every value)
@@ -2780,7 +2783,7 @@ def condsOf : Nat → List Chunk → List MT → List MT × List Chunk
       | _ => none
     if let some (m, rest) := both then
       match rest with
-      | .w w :: r' => if w == w!"and" then condsOf f r' (m :: acc) else ((m :: acc).reverse, rest)
+      | .w w :: r' => if w == w!"and" then condsOf fresh f r' (m :: acc) else ((m :: acc).reverse, rest)
       | _ => ((m :: acc).reverse, rest)
     else
     -- (`with $a_n\to0$ as $n\to\infty$`: the limit along the index of the term)
@@ -2829,6 +2832,22 @@ def condsOf : Nat → List Chunk → List MT → List MT × List Chunk
               (.quant true [v] (.id (if idx then w!"\\mathbb{N}" else w!"\\mathbb{R}")) m0, r1)
             | none => (m0, r0)
         | _ => (m0, r0)
+      -- (`for all $x\in A$ and $t\in B$`: the second variable of the quantifier, where `t`
+      -- is a letter of the condition that names nothing yet. Read as a condition of its
+      -- own, `$t\in B$` would make `t` a number that the sentence never introduces)
+      let (m, r) : MT × List Chunk := match m, r with
+        | .quant true vs d body, .w a :: .m ts :: r' =>
+          if a != w!"and" then (m, r) else
+          match Grammar.binderMath ts with
+          | some (vs2, d2) =>
+            -- (a letter of the condition: among its tokens)
+            let toks : List MTok := match cs.head? with | some (.m ms) => ms | _ => []
+            let written (v : Codes) : Bool := toks.contains (.id v) || (v.head? == some 92 && toks.contains (.cmd (v.drop 1)))
+            if !vs2.isEmpty && vs2.all (fun v => fresh v && written v && !vs.contains v) then
+              (.quant true vs d (.quant true vs2 d2 body), r')
+            else (m, r)
+          | none => (m, r)
+        | _, _ => (m, r)
       -- `$φ$, $ψ$, or $χ$`: one of them
       match Grammar.orTail 6 r [] with
       | some (tl, r') =>
@@ -2841,8 +2860,8 @@ def condsOf : Nat → List Chunk → List MT → List MT × List Chunk
       -- (not before another binder with `be` left out, `… and $(b_n)$ a sequence with …`)
       | .w w :: .m _ :: .w a :: _ =>
         if w == w!"and" && (a == w!"a" || a == w!"an") then ((m :: acc).reverse, r)
-        else if w == w!"and" then condsOf f (r.drop 1) (m :: acc) else ((m :: acc).reverse, r)
-      | .w w :: r' => if w == w!"and" then condsOf f r' (m :: acc) else ((m :: acc).reverse, r)
+        else if w == w!"and" then condsOf fresh f (r.drop 1) (m :: acc) else ((m :: acc).reverse, r)
+      | .w w :: r' => if w == w!"and" then condsOf fresh f r' (m :: acc) else ((m :: acc).reverse, r)
       | _ => ((m :: acc).reverse, r)
     | none => (acc.reverse, cs)
 
@@ -4140,13 +4159,20 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       | _ => pure r2
     | _ => pure r2
   -- `a copula $C$ with $\rho(C)=0$ [and $\beta(C)=0$]`: conditions on the variable
+  -- (a letter that names nothing here: no variable of the scope, of the result or of the
+  -- running text, no definition, not the noun's own variable)
+  let stC ← get
+  let fresh (v : Codes) : Bool := (Elab.lookupLocal outer v).isNone &&
+    !(stC.envBinders.any (·.name == v)) && !(stC.fixed.any (·.2.name == v)) &&
+    !(stC.globs.zipIdx.any fun (g, i) => g.key == v && Elab.visibleIn stC i) &&
+    !(np.any fun c => match c with | .m [.id u] => u == v | _ => false)
   let (conds, r2) := match r2 with
-    | .w w :: r => if w == w!"with" then condsOf 4 r [] else ([], r2)
+    | .w w :: r => if w == w!"with" then condsOf fresh 4 r [] else ([], r2)
     | _ => ([], r2)
   -- (`a sequence $(a_n)$ such that $a_n\le a_{n+1}$ for all $n$`)
   let (conds, r2) := match conds, r2 with
     | [], .w w :: .w t :: r@(.m _ :: .w f :: _) =>
-      if w == w!"such" && t == w!"that" && f == w!"for" then condsOf 4 r [] else (conds, r2)
+      if w == w!"such" && t == w!"that" && f == w!"for" then condsOf fresh 4 r [] else (conds, r2)
     | _, _ => (conds, r2)
   if !r2.isEmpty then fail E.noun (((wordsOf np).intersperse [32]).flatten)
   let (name, member) ← match var with
@@ -4732,7 +4758,7 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
           let sty : Ty := .fn .real b.ty
           -- (`with $A_{n+1}\subseteq A_n$ for all $n$`: conditions on the terms, stated where
           -- the sequence is bound)
-          let (ms, left) := condsOf 4 condCs []
+          let (ms, left) := condsOf (fun _ => false) 4 condCs []
           if !left.isEmpty then throw e00
           let cs ← ms.mapM fun m => do
             let (p, pty) ← Elab.term 100000 ((v, sty) :: outer) none m

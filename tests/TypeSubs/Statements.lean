@@ -273,8 +273,9 @@ example : @balanced = fun {X P : Type} [Pairs X X P] (f : P → X) =>
       ∀ x y : X, f (pairOf x y) = f (pairOf y x) := rfl
 example : claim96 = (∀ (X : Type) (f : X × X → X), balanced f → ∀ x y : X, f (x, y) = f (y, x)) := rfl
 example : claim97 = (∀ (X Y : Type) (p q : X × Y), p.1 = q.1 ∧ p.2 = q.2 → p = q) := rfl
-example : claim98 = (∀ (X : Type) (f : X × ℝ → X), (∀ x : X, f (x, 0) = x) →
-    ∀ x : X, ∃ t : ℝ, f (x, t) = x) := rfl
+-- (`for all $x\in X$ and $t\in\mathbb{R}$` in the condition of the map: both variables)
+example : claim98 = (∀ (X : Type) (f : X × ℝ → X), (∀ (x : X) (t : ℝ), f (x, t) = x) →
+    ∀ x : X, f (x, 0) = x) := rfl
 example : @S7 = fun {X Y P : Type} [Pairs X Y P] (A : Set X) (B : Set Y) (p : P) =>
     fstOf (β := Y) p ∈ A ∧ sndOf (α := X) p ∈ B := rfl
 example : claim99 = (∀ (X Y : Type) (A : Set X) (B : Set Y) (f : Set.Elem (S7 A B : Set (X × Y)) → X),

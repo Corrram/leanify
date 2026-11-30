@@ -6,6 +6,8 @@ tests/Conditions/article.tex:28:66: info: claim 4: \forall x\in \mathbb{R},\ 0\l
 tests/Conditions/article.tex:32:105: info: claim 5: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0\le y\Rightarrow (\forall z\in \mathbb{R},\ 0\le z\land \lvert y-z\rvert<x\Rightarrow y<z+x))
 tests/Conditions/article.tex:36:22: info: claim 6: \forall x\in \mathbb{R},\ 0<x\land x<1\Rightarrow {x}^{2}<x
 tests/Conditions/article.tex:40:60: info: claim 7: \forall x\in \mathbb{R},\ 0\le x\Rightarrow (\forall y\in \mathbb{R},\ x\le y\land y\le 1\Rightarrow 0\le y\land y\le 1)
-tests/Conditions/article.tex: 0 definitions, 8 claims
-  results: 16 compiled, 0 failed, 0 prose (of 16)
-  all: 16 compiled, 0 failed, 0 prose (of 16)
+tests/Conditions/article.tex:49:118: info: claim 8: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ 0\le z\land z\le 1\Rightarrow (\forall s\in \mathbb{R},\ x(z)\le x(z+{s}^{2})))\Rightarrow x(0)\le x(1)
+tests/Conditions/article.tex:55:134: info: claim 9: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R},\ (\forall t\in \mathbb{R},\ y(t)=x)\land 0\le x\land x\le 1\Rightarrow y(0)\le 1
+tests/Conditions/article.tex: 0 definitions, 10 claims
+  results: 21 compiled, 0 failed, 0 prose (of 21)
+  all: 21 compiled, 0 failed, 0 prose (of 21)

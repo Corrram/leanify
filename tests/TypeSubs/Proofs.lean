@@ -310,7 +310,7 @@ theorem defined7 : wellDefined7 := True.intro
 
 theorem proof96 : obligation96 := ⟨True.intro, fun _ _ h x y => h.2 x y⟩
 theorem proof97 : obligation97 := ⟨True.intro, fun _ _ _ _ h => Prod.ext h.1 h.2⟩
-theorem proof98 : obligation98 := ⟨True.intro, fun _ _ h x => ⟨0, h x⟩⟩
+theorem proof98 : obligation98 := ⟨True.intro, fun _ _ h x => h x 0⟩
 theorem proof99 : obligation99 := ⟨True.intro, fun _ _ _ _ _ h s => by rw [h s]; exact s.2.1⟩
 
 end TypeSubs.Proofs
