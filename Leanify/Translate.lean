@@ -392,6 +392,13 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   | .app f x => do
     let f' ← term C ls f
     let x' ← term C ls x
+    -- (the object that an element of a domain is: the inclusion of Lean's subtype is
+    -- `Subtype.val`, written `↑a`)
+    if let .constAt i _ := f then
+      if !(C.vocab.constIncl.getD i []).isEmpty then
+        if (← whnf (← inferType x')).isAppOf ``Subtype then
+          let v ← mkAppM ``Subtype.val #[x']
+          if ← isDefEq v (mkApp f' x') then return v
     -- (an element of a set: `x ∈ U`, `y ∈ f '' A`; a set given by a condition is that
     -- condition of the element)
     -- (of the set of a structure, `x ∈ ↑H`: of the structure, `x ∈ H`, which is the same
@@ -482,6 +489,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     else mkArrow (← term { C with names := [] } ls p) (← term C ls q)
   | .all (.kind n) b => do
     if let some e ← builtType C ls n b then return e
+    if let some e ← builtDomain C ls n b then return e
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
@@ -605,6 +613,64 @@ where
       | _ =>
         let e ← term { C' with names := [] } ls' h
         unless ← given.anyM (fun cj => isDefEq e cj) do keep := keep ++ [h]
+    some <$> hyps C' ls' keep body
+  /-- The type that a set as a domain binds, stated as Lean's subtype. The sentence binds a
+  type `S` with the class of an inclusion into the type of the objects and the hypothesis
+  that this inclusion is injective with the elements of the set `A` as its values, said by
+  a constant that only this reading writes (`Vocab.constBuilt`), with a theorem of the
+  model: `IsDomainOf inclOf A` for the subtype `↥A`. The statement is written for `↥A`,
+  whose inclusion is `Subtype.val`: the class is Lean's instance, and the hypothesis, which
+  is the theorem, is left out. -/
+  builtDomain (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
+    let .imp cl body := b | return none
+    let ps := parts cl
+    let thmOf : Tm → Codes
+      | .app (.app (.constAt i _) _) _ => C.vocab.constBuilt.getD i []
+      | _ => []
+    let some k := ps.findIdx? (fun h => !(thmOf h).isEmpty) | return none
+    let some (.app _ N) := ps[k]? | return none
+    let name := thmOf (ps.getD k .tt)
+    -- the set: a term outside the type
+    let Ne? ← withLocalDeclD `Q (mkSort (Level.succ Level.zero)) fun q => do
+      try
+        let e ← term { C with names := [], bound := (n, q) :: C.bound } (q :: ls) N
+        let e ← instantiateMVars e
+        if e.containsFVar q.fvarId! then pure none else pure (some e)
+      catch _ => pure none
+    let some Ne := Ne? | return none
+    let thm ← leanConst "the theorem of a built type" name
+    let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+    unless stmt.isApp && stmt.appFn!.isApp do return none
+    unless ← isDefEq stmt.appArg! Ne do return none
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do
+        let some i ← synthInstance? (← inferType m) | return none
+        unless ← isDefEq m i do return none
+    let stmt ← instantiateMVars stmt
+    if stmt.hasMVar then return none
+    -- the inclusion of Lean's type, and that type
+    let ι := stmt.appFn!.appArg!
+    let .forallE _ QT _ _ ← whnf (← inferType ι) | return none
+    -- (of the set of a structure, `↑H` for a subgroup `H`: the structure as a type, `↥H`,
+    -- which is the same type by definition and has Mathlib's instances)
+    let QT ← if Ne.isAppOf `SetLike.coe && Ne.getAppNumArgs == 4 then
+        (do
+          let .app _ β ← whnfR (← inferType Ne) | pure QT
+          let p ← withLocalDeclD `x β fun x => do mkLambdaFVars #[x] (← mkAppM ``Membership.mem #[Ne.appArg!, x])
+          mkAppM ``Subtype #[p])
+      else pure QT
+    let C' := { C with bound := (n, QT) :: C.bound }
+    let ls' := QT :: ls
+    let mut keep : List Tm := []
+    for (h, j) in ps.zipIdx do
+      if j == k then
+        -- (the hypothesis is what the theorem says of Lean's type)
+        unless ← isDefEq (← term { C' with names := [] } ls' h) stmt do return none
+      else
+        match h with
+        | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
+        | .tt => pure ()
+        | _ => keep := keep ++ [h]
     some <$> hyps C' ls' keep body
   /-- A variable for a subset that has a structure, stated as the structure. `∀ H : Set G,
   IsSubgroup H → φ H` is written `∀ H : Subgroup G, φ ↑H`, and `∀ N : Set G, IsNormalIn

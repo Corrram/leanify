@@ -819,6 +819,8 @@ example : ∀ {α : Type} [(Add α)], ((α → Prop) → ((α → Prop) → (α 
 example : ∀ {α : Type} [(Mul α)], ((α → Prop) → ((α → Prop) → (α → Prop))) := @Leanify.Types.setMul
 example : ∀ {α : Type} {β : Type} [(Group α)] [(Group β)], ((α → β) → (α → Prop)) := @Leanify.Types.quotKer
 example : ∀ {α : Type} {β : Type} [(CommRing α)] [(CommRing β)], ((α → β) → (α → Prop)) := @Leanify.Types.quotKerZero
+example : ∀ {α : Type} {β : Type} [((Leanify.Types.Incl β) α)], (α → β) := @Leanify.Types.inclOf
+example : ∀ {α : Type} {β : Type} , ((α → β) → ((β → Prop) → Prop)) := @Leanify.Types.IsDomainOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -1090,6 +1092,7 @@ example {α : Type} [Ring α] : Prop := Leanify.Types.IsAField α
 example {α : Type} [Ring α] [Leanify.Types.IsAField α] : True := trivial
 example {α : Type} [TopologicalSpace α] : Prop := T0Space α
 example {α : Type} [TopologicalSpace α] [T0Space α] : True := trivial
+example {α : Type} {β : Type}   : Type := Leanify.Types.Incl β α
 example : (Field ℝ) := inferInstance
 example : (MetricSpace ℝ) := inferInstance
 example : (RCLike ℝ) := inferInstance
@@ -1102,6 +1105,7 @@ example := @Leanify.Types.isMaximalIdealOf_univ
 example := @Leanify.Types.isSubring_iff
 example := @Leanify.Types.quotientGroup_built
 example := @Leanify.Types.quotientRing_built
+example := @Leanify.Types.subtype_built
 
 /-! ## `orthogonalpolynomials` -/
 

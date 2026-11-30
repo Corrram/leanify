@@ -334,6 +334,28 @@ def IsLipschitz [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := ∃ 
 def IsContraction [MetricSpace α] [MetricSpace β] (f : α → β) : Prop :=
   ∃ K : NNReal, K < 1 ∧ LipschitzWith K f
 
+/-- A type whose elements are objects of another type: its inclusion. A set of objects that
+an article uses as a domain (`Let $f\colon A\to Y$ be a map`, for a subset `A`) is such a
+type; Lean's subtype of the set is one, with `Subtype.val`. -/
+class Incl (β : Type) (α : Type) where
+  /-- The object that an element of the domain is. -/
+  incl : α → β
+
+/-- The inclusion of a domain into the type of its objects. -/
+@[reducible] def inclOf {α β : Type} [Incl β α] : α → β := Incl.incl
+
+/-- The type `α` with the map `ι` is the domain of the set `A`: every element of `A` is
+`ι` of exactly one element of `α`, and of no other object. -/
+def IsDomainOf {α β : Type} (ι : α → β) (A : Set β) : Prop := Function.Injective ι ∧ Set.range ι = A
+
+/-- The elements of a set, as a type: Lean's subtype, with its inclusion (of a set `A`, the
+type `↥A`; of a subgroup `H`, the type `↥H`). -/
+@[reducible] instance subtypeIncl {β : Type} (p : β → Prop) : Incl β (Subtype p) := ⟨Subtype.val⟩
+
+/-- Lean's subtype of a set is its domain: what the reading of a set as a domain binds. -/
+theorem subtype_built {β : Type} (A : Set β) : IsDomainOf (inclOf : ↥A → β) A :=
+  ⟨Subtype.val_injective, Subtype.range_val⟩
+
 /-- A ring that is a field: Mathlib's `IsField`, as a class, so that it is said of a type
 that was bound as a ring (`$R/I$ is a field`). -/
 class IsAField (α : Type) [Ring α] : Prop where

@@ -128,7 +128,42 @@ Not needed: any change to `Ty`, `Tm`, `Denote` or `Readable`.
   are step 5 of the design: they replace encodings that several fields have today.
 * **Families of types** (`G_i`, `\prod_i G_i`, `\bigoplus_i M_i`).
 
+## Objects that an article builds
+
+The same mechanism (a type that the result binds, with a hypothesis that says what it is,
+which the translator states as the Lean construction) is what a custom object of an article
+needs, whatever its subject: the article says which objects there are, when two of them are
+the same, and what it writes for them. The order, each step with tests from several
+subjects:
+
+1. **A set of objects as a domain.** A subset of a type as a type of its own: its elements,
+   maps on it and into it, quantifiers over it, and the object that an element is. Begun
+   (below): a subset that the result has bound, as the domain or the codomain of a map.
+   Open: a set of numbers and a set of sets as a domain, a set that a definition names
+   (`the set of all …`), an element that was bound in the set before the map, the image of
+   a subset.
+2. **Identification.** The quotient of a domain by an equivalence relation that the article
+   states, with the obligation that the relation is one and that what is defined on classes
+   does not depend on the representative. `$G/N$` becomes a case of it.
+3. **Pairs and tuples as a domain** (`the set of all pairs $(x,y)$ with …`).
+4. **Operations, relations and notation** that the article declares on such a domain.
+5. **A class of the vocabulary on such a domain**: the topology that a subset has from its
+   space, a subgroup as a group, a structure that the article shows (its obligations are
+   the axioms of the class).
+
+Outside this plan: recursion on the shape of an object, families of types, categories.
+
 ## Decisions
+
+Built on 2026-11-30, a set as a domain (the first part of step 1): `$f\colon A\to Y$` and
+`$g\colon X\to B$` for subsets that the result has bound, stated with the subtype
+([writing](writing.md), `tests/TypeSubs`). Before it such a map was read as a map of the
+whole type that sends `A` into the codomain, and `injective`, `surjective`, `a
+homomorphism` were said of that map on the whole type: a hypothesis that the article does
+not make, so the statement was weaker than the article's. That reading is gone: where the
+reading with the domain does not read a sentence, the sentence is a finding. The domain
+has no structure yet (step 5), so a continuous map or a homomorphism on a subset is a
+finding for now.
 
 Built on 2026-11-30, quotients: `$G/N$` and `$R/I$` as proposed, with three points that
 the proposal left open. The result binds the type from the sentence that first writes it,

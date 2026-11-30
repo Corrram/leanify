@@ -239,7 +239,9 @@ def classes : List TyCon := [
   -- (a ring that is a field: `Field` as a property, `TyCon.asProp`)
   { name := w!"field", lean := w!"Leanify.Types.IsAField", needs := [10], prop := true },                -- 130
   -- (the separation axiom below `T_1`)
-  { name := w!"T0", lean := w!"T0Space", needs := [13], prop := true }]                                  -- 131
+  { name := w!"T0", lean := w!"T0Space", needs := [13], prop := true },                                  -- 131
+  -- (a type whose elements are objects of another type: a set of objects as a domain)
+  { name := w!"domain", lean := w!"Leanify.Types.Incl", args := [.par 1] }]                              -- 132
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -254,7 +256,8 @@ def clsOver (c : Nat) (s : Ty) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c)
 `$G/N$` binds, with the theorem of the model that gives Mathlib's quotient and its map
 (`Vocab.constBuilt`). -/
 def built : List (Nat × Codes) := [
-  (111, w!"Leanify.Types.quotientGroup_built"), (112, w!"Leanify.Types.quotientRing_built")]
+  (111, w!"Leanify.Types.quotientGroup_built"), (112, w!"Leanify.Types.quotientRing_built"),
+  (114, w!"Leanify.Types.subtype_built")]
 
 /-- What a quotient is taken by (`Vocab.constQuot`): a normal subgroup of the group, an
 ideal of the commutative ring. -/
@@ -404,7 +407,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP ⟶ SP, w!"+", w!"Leanify.Types.setAdd", [cls 6]),                                                        -- 109
   (SP ⟶ SP ⟶ SP, w!"\\cdot", w!"Leanify.Types.setMul", [cls 0]),                                                   -- 110
   (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.quotKer", [cls 4, cls 4 Q]),                                              -- 111
-  (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.quotKerZero", [cls 11, cls 11 Q])]                                        -- 112
+  (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.quotKerZero", [cls 11, cls 11 Q]),                                        -- 112
+  -- (a set of objects as a domain: the inclusion of the domain, and that it is the domain of the set)
+  (PQ, w!"\\iota", w!"Leanify.Types.inclOf", [clsOver 132 Q]),                                                    -- 113
+  (PQ ⟶ SQ ⟶ .prop, w!"\\operatorname{Domain}", w!"Leanify.Types.IsDomainOf", [])]                                -- 114
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -548,6 +554,7 @@ def vocab : Vocab where
   constStruct := (List.range table.length).map fun i => ((structures.find? (·.1 == i)).map (·.2)).getD []
   constBuilt := (List.range table.length).map fun i => ((built.find? (·.1 == i)).map (·.2)).getD []
   constQuot := (List.range table.length).map fun i => ((quotientBy.find? (·.1 == i)).map (·.2)).getD []
+  constIncl := (List.range table.length).map fun i => if i == 113 then w!"inclusion" else []
   constNeeds := (table.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classes
@@ -559,6 +566,9 @@ def vocab : Vocab where
   generic := {
     kinds := [
       kind phrase!"set" phrase!"sets" [] "a type (Lean `Type`)",
+      -- (no word of an article: the reading of a set of objects as a domain writes it,
+      -- `Doc.Notation.domainBinder`)
+      kindOver [PItem.w w!"@domain"] [PItem.w w!"@domains"] [clsOver 132 Q] "the domain of a set of objects of another type: a type with its inclusion into that type (`Leanify.Types.Incl`). Where a sentence uses a subset `A` of a type as the domain or codomain of a map (`Let $f\\colon A\\to Y$ be a map.`), the result binds such a type, and the Lean statement has the subtype `↥A`",
       kind phrase!"monoid" phrase!"monoids" [3] "(Mathlib `Monoid`)",
       kind phrase!"group" phrase!"groups" [4] "(Mathlib `Group`)",
       kind phrase!"abelian group" phrase!"abelian groups" [5] "(Mathlib `CommGroup`)",
@@ -802,6 +812,10 @@ def vocab : Vocab where
       { phrase := phrase!"of positive characteristic", prenominal := false, ty := .kind 0,
         pred := .lam (.kind 0) .tt (.lt (.num 0) (.constAt 104 [P])), doc := "(Mathlib `0 < ringChar R`)" },
       -- (the number of elements of a type, after its noun)
+      -- (with the noun `@domain`: the set that the type is the domain of)
+      { phrase := [PItem.w w!"of", PItem.w w!"@set", PItem.v], prenominal := false, ty := .kind 0,
+        doc := "the set of objects that a domain is the domain of (written by the reading of a set as a domain)",
+        pred := .lam SQ .tt (.lam (.kind 0) .tt (.app (.app (.constAt 114 [P, Q]) (.constAt 113 [P, Q])) (.loc 1))) },
       kindNum phrase!"of order $v$" (.eq (.app (.constAt 85 [P]) univ) (.loc 1))
         "of a group: it has `n` elements (Mathlib `Nat.card G = n`); with `finite` where `n` may be `0`",
       kindNum phrase!"with $v$ elements" (.eq (.app (.constAt 85 [P]) univ) (.loc 1)) "(Mathlib `Nat.card G = n`)",

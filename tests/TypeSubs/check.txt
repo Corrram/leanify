@@ -60,6 +60,11 @@ tests/TypeSubs/article.tex:266:32: info: claim 54: \forall X\in \mathrm{Type},\ 
 tests/TypeSubs/article.tex:272:44: info: claim 55: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{T1Space}(X)\Rightarrow (\forall y\in X,\ \operatorname{Closed}((z\in X\mapsto z=y)))
 tests/TypeSubs/article.tex:276:1: info: claim 56: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{T1Space}(X)\Rightarrow \operatorname{T0Space}(X)
 tests/TypeSubs/article.tex:280:50: info: claim 57: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall y\in X,\ \operatorname{cl}((z\in X\mapsto z=y))(y))
-tests/TypeSubs/article.tex: 0 definitions, 58 claims
-  results: 113 compiled, 0 failed, 0 prose (of 113)
-  all: 113 compiled, 0 failed, 0 prose (of 113)
+tests/TypeSubs/article.tex:292:99: info: claim 58: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to \mathrm{Prop},\ \forall S\in \mathrm{Type},\ \operatorname{Incl}(X)(S)\land \operatorname{Domain}(\iota(S,X))(z)\Rightarrow (\forall t\in S\to Y,\ \operatorname{Injective}(t)\Rightarrow (\forall a\in S,\ \forall b\in S,\ t(a)=t(b)\Rightarrow \iota(a)=\iota(b)))
+tests/TypeSubs/article.tex:296:85: info: claim 59: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Subgroup}(y)\Rightarrow (\forall Z\in \mathrm{Type},\ \operatorname{Incl}(X)(Z)\land \operatorname{Domain}(\iota(Z,X))(y)\Rightarrow (\forall s\in Z\to Z,\ \forall t\in Z,\ y(\iota(s(t))))))
+tests/TypeSubs/article.tex:300:120: info: claim 60: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Compact}(y)\Rightarrow (\forall Z\in \mathrm{Type},\ \operatorname{Incl}(X)(Z)\land \operatorname{Domain}(\iota(Z,X))(y)\Rightarrow (\forall s\in Z\to Z,\ \forall t\in Z,\ y(\iota(s(s(t)))))))
+tests/TypeSubs/article.tex:304:99: info: claim 61: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in Y\to \mathrm{Prop},\ \forall S\in \mathrm{Type},\ \operatorname{Incl}(Y)(S)\land \operatorname{Domain}(\iota(S,Y))(z)\Rightarrow (\forall t\in X\to S,\ \operatorname{Surjective}(t)\Rightarrow (\forall a\in S,\ \exists b\in X,\ \iota(t(b))=\iota(a)))
+tests/TypeSubs/article.tex:308:95: info: claim 62: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Subgroup}(y)\Rightarrow (\forall Z\in \mathrm{Type},\ \operatorname{Incl}(X)(Z)\land \operatorname{Domain}(\iota(Z,X))(y)\Rightarrow (\forall s\in Z\to Z,\ \operatorname{Bijective}(s)\Rightarrow (\forall t\in Z,\ \exists a\in Z,\ \iota(s(a))=\iota(t)))))
+tests/TypeSubs/article.tex: 0 definitions, 63 claims
+  results: 126 compiled, 0 failed, 0 prose (of 126)
+  all: 126 compiled, 0 failed, 0 prose (of 126)

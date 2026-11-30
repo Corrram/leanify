@@ -789,6 +789,18 @@ def _root_.Leanify.St.fixedAt (st : St) (sec : Nat) : List BindInfo :=
 def classesOf (n : Nat) : M (List Ty) := do
   pure ((((← get).tyVars[n]?).map (·.2)).getD [])
 
+/-- A type that the article binds as the domain of a set of objects (the class of the
+vocabulary's inclusion, `Vocab.constIncl`): the inclusion constant, and the type of the
+objects. -/
+def domainOf (k : Nat) : M (Option (Nat × Ty)) := do
+  let V := (← get).vocab
+  let some i := V.constIncl.findIdx? (!·.isEmpty) | return none
+  let some c := (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1) | return none
+  for cl in ← classesOf k do
+    if let some (c', [s, _]) := cl.conApp then
+      if c' == c then return some (i, s)
+  return none
+
 /-- The properties that the binder in force of a type states of it. -/
 def propsOf (n : Nat) : M (List Ty) := do
   pure (((← get).tyProps.lookup n).getD [])
@@ -859,7 +871,12 @@ def method (t : Ty) (op : OpKey) : M (Option (Tm × Ty)) := do
 def tyName (t : Ty) : M Codes := do
   match t with
   | .base k => pure ((((← get).vocab.types[k]?).map (w!"$" ++ · ++ w!"$")).getD w!"this type")
-  | .tvar n => pure ((((← get).tyVars[n]?).map (w!"$" ++ ·.1 ++ w!"$")).getD w!"this type")
+  | .tvar n =>
+    match ((← get).tyVars[n]?).map (·.1) with
+    -- (the type that a subset is as the domain of a map, `Notation.domainName`)
+    | some (92 :: 64 :: 83 :: a) => pure (w!"the subset $" ++ a ++ w!"$ as a domain")
+    | some nm => pure (w!"$" ++ nm ++ w!"$")
+    | none => pure w!"this type"
   | _ => pure w!"this type"
 
 /-- What kind of object a type is, for findings (`a set of numbers`, `a number`). -/
@@ -873,7 +890,11 @@ def kindName (t : Ty) : M Codes := do
   | .fn _ (.fn _ .prop) => pure w!"a set of pairs"
   | .fn .real .real => pure w!"a real function"
   | .fn _ _ => pure w!"a function"
-  | .tvar n => pure ((((← get).tyVars[n]?).map (w!"an element of $" ++ ·.1 ++ w!"$")).getD w!"an element of a type of the article")
+  | .tvar n =>
+    match ((← get).tyVars[n]?).map (·.1) with
+    | some (92 :: 64 :: 83 :: a) => pure (w!"an element of the subset $" ++ a ++ w!"$ as a domain")
+    | some nm => pure (w!"an element of $" ++ nm ++ w!"$")
+    | none => pure w!"an element of a type of the article"
   | .kind _ => pure w!"a type of the article"
   | .par _ => pure w!"an object of any type"
   | .tcon _ | .tapp _ _ => pure w!"a structure"
@@ -938,6 +959,16 @@ def numeralsFor (s o : Tm × Ty) : Bool :=
 
 def coerce (t : Tm) (src dst : Ty) : M Tm := do
   if src == dst then return t
+  -- an object where an element of a domain is asked (`f(a)` for `f\colon A\to Y`): the
+  -- element whose inclusion it is. An object that is not written as one (`f(a\cdot b)`)
+  -- would need a proof that it lies in the set
+  if let .tvar k := dst then
+    if let some (i, s) ← domainOf k then
+      if src == s then
+        match t with
+        | .app (.constAt j _) u => if j == i then return u
+        | _ => pure ()
+        fail E.finding (w!"an element of the domain of a set is asked here, and this term is not one of the letters bound in that set (Let $a\\in A$) or a value of a map into it")
   -- a numeral as an element of a type that the article binds: Lean's numeral of the type,
   -- where a class of the type has it (`1` in a group; `0`, `1`, `2`, … in a ring)
   if let (.real, .tvar k) := (src, dst) then
@@ -1187,7 +1218,11 @@ guards of the head's definition, and measurability guards for measures; with the
 domains of the arguments that are left. -/
 def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
     List (Tm × Ty) → M (Tm × Ty × List (Option Tm))
-  | [] => pure (head, ty, doms)
+  | [] => do
+    -- (a value in the domain of a set, `f(y)` for `f\colon Y\to A`: the object that it is)
+    if let .tvar k := ty then
+      if let some (i, s) ← domainOf k then return (.app (.constAt i [.tvar k, s]) head, s, doms)
+    pure (head, ty, doms)
   | (a, aty) :: rest =>
     match ty with
     | .fn dom cod => do
@@ -2666,6 +2701,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         -- (a type that the article binds, where a set is meant: all its elements)
         | _, .kind k => pure (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
         | _, _ => do
+          -- (an element of the domain of a set, bound by `$a\in A$`: the object that it is)
+          if let .tvar k := t then
+            if let some (ci, s) ← domainOf k then return (.app (.constAt ci [.tvar k, s]) (.loc i), s)
           -- (a map between types that the article binds: the vocabulary's words about maps
           -- are read between its types)
           ensureMaps t

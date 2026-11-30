@@ -338,6 +338,21 @@ one rule for each construction of the core language:
   quotient. A sentence that binds such a group in words (`Let $Q$ be a group and let
   $\pi\colon G\to Q$ be a surjective homomorphism with $\ker\pi=N$.`) says its claim of
   every such group, and stays so;
+* the type that a subset binds as the domain or the codomain of a map (`$f\colon A\to Y$`,
+  [writing](writing.md)) is Lean's subtype. The reading binds a type `S` of the class
+  `Incl X S` (a type with a map into `X`, its inclusion `ι`) with the hypothesis that `ι`
+  is injective and that its values are the elements of `A`; the hypothesis is said by a
+  constant that only this reading writes (`IsDomainOf`, `Vocab.constBuilt`), with a
+  theorem of the model: `IsDomainOf (ι : ↥A → X) A` for the inclusion `Subtype.val`
+  (`subtype_built`). The statement is written for `↥A` (for `↥K` where `A` is the set of a
+  variable `K` for a subgroup, an ideal or a subring, by the rule above), with
+  `Subtype.val` for `ι` (`↑a`), and the hypothesis that the theorem gives is left out. The
+  reading with `S` and `ι` implies it by taking the subtype, and every such `S` is the
+  subtype up to a bijection that commutes with the inclusions. The constant of the
+  inclusion is named by the vocabulary (`Vocab.constIncl`): the elaborator writes it
+  around every variable and every value of a map whose type is such a domain, and takes
+  it off where an element of the domain is asked for; it never puts an object of `X` into
+  the domain;
 * a part of a statement that is `True` is left out (`p ∧ True` is `p`; `p → True` and
   `∀ x, True` are `True`): what a subset of the whole type says of its elements;
 * everything else is the Lean construction of the same name.
@@ -421,8 +436,9 @@ nothing: the statements are the same terms, and the comparisons by `rfl` do not 
 3. **The field `structures` on this core**, its test articles unchanged in what they
    read. Begun: subgroups, normal subgroups, ideals, subrings and units, orders, indices,
    the centre, kernels, the characteristic, sums and products of subsets
-   (`tests/TypeSubs`). Next: quotients and polynomial rings as types built from types
-   ([proposal](types-from-types.md)), field extensions.
+   (`tests/TypeSubs`); quotients of groups and rings, and a subset as the domain of a map,
+   as types built from types ([proposal](types-from-types.md)). Next: polynomial rings,
+   field extensions, and the objects that an article builds (the plan is on that page).
 4. **Nouns of the sample**, a line each. Done: normed, Banach, inner product and Hilbert
    spaces over the real numbers (`‖x‖`, `c • x`, `inner ℝ x y`, linear maps), and ordered
    sets (`≤`, bounds, least upper bounds, monotone maps); and, with `tests/TypeModules`,

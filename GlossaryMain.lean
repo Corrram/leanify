@@ -99,9 +99,17 @@ def fieldSection (name : String) (V : Vocab) : List String :=
    (if G.kinds.isEmpty then [] else
     ["A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the adjectives after them:", "",
      "| Noun of types | Meaning |", "| --- | --- |"] ++
-    G.kinds.map (fun n => s!"| {cell (phraseText n.sing)} | {cell n.doc} |") ++ [""] ++
+    (G.kinds.filter fun (n : Noun) => !(phraseText n.sing).contains '@').map (fun n => s!"| {cell (phraseText n.sing)} | {cell n.doc} |") ++ [""] ++
     ["| Adjective of such a noun | Meaning |", "| --- | --- |"] ++
-    G.kindMods.map (fun m => s!"| {cell (phraseText m.phrase)} | {cell m.doc} |") ++ [""]) ++
+    (G.kindMods.filter fun (m : Modifier) => !(phraseText m.phrase).contains '@').map (fun m => s!"| {cell (phraseText m.phrase)} | {cell m.doc} |") ++ [""] ++
+    -- the words that only the reading writes (a word with `@` is never a word of an article)
+    (let ks := G.kinds.filter fun (n : Noun) => (phraseText n.sing).contains '@'
+     let ms := G.kindMods.filter fun (m : Modifier) => (phraseText m.phrase).contains '@'
+     if ks.isEmpty && ms.isEmpty then [] else
+      ["The reading binds a type by itself with the words below (no article can write a word with `@`):", "",
+       "| Written by the reading | Meaning |", "| --- | --- |"] ++
+      ks.map (fun n => s!"| {cell (phraseText n.sing)} | {cell n.doc} |") ++
+      ms.map (fun m => s!"| {cell (phraseText m.phrase)} | {cell m.doc} |") ++ [""])) ++
    (if G.nouns.isEmpty then [] else
     ["The words below are read at every such type `α` whose classes have what they need; those about",
      "maps `α → β`, between two such types (or from one into the numbers):", "",

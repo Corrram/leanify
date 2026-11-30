@@ -280,4 +280,32 @@ Every $T_1$-space is $T_0$.
 Let $X$ be a topological space and let $x\in X$. Then $x\in\overline{\{x\}}$.
 \end{lemma}
 
+\section{A set as a domain}
+
+% A subset of a type as the domain or the codomain of a map is a domain of its own: the
+% result binds a type with an inclusion whose values are the elements of the set, the map is
+% a map of that type, and a letter bound in the set after it is an element of it. The Lean
+% statement has the subtype. So what is said of the map is said of the map on the set:
+% `injective` is injective on `A`, `surjective` is onto `B`.
+
+\begin{lemma}\label{dominj}
+Let $X$ and $Y$ be sets and let $A$ be a subset of $X$. Let $f\colon A\to Y$ be an injective map. Then for all $a,b\in A$ with $f(a)=f(b)$ we have $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{domself}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Let $f\colon H\to H$ be a map. Then for every $h\in H$ we have $f(h)\in H$.
+\end{lemma}
+
+\begin{lemma}\label{domiterate}
+Let $X$ be a topological space and let $K$ be a compact subset of $X$. Let $f\colon K\to K$ be a map and let $x\in K$. Then $f(f(x))\in K$.
+\end{lemma}
+
+\begin{lemma}\label{domonto}
+Let $X$ and $Y$ be sets, let $B$ be a subset of $Y$ and let $g\colon X\to B$ be a surjective map. Then for every $b\in B$ there is $x\in X$ with $g(x)=b$.
+\end{lemma}
+
+\begin{lemma}\label{dombij}
+Let $G$ be a group, let $H$ be a subgroup of $G$ and let $f\colon H\to H$ be a bijective map. Then for every $h\in H$ there is $k\in H$ with $f(k)=h$.
+\end{lemma}
+
 \end{document}

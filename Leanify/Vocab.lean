@@ -417,6 +417,11 @@ structure Vocab where
   is read where the result has bound `N` so, since the quotient by another subset is no
   group. Empty for the other constants. -/
   constQuot : List Codes := []
+  /-- For the constant that is the inclusion of a domain into the type of its objects
+  (`inclOf`): a word for it. A set of objects that the article uses as a domain (`Let
+  $f\colon A\to Y$ be a map`) is a type with this inclusion; the class that the constant
+  needs is the class of such types. Empty for the other constants. -/
+  constIncl : List Codes := []
   /-- The Lean meaning of each base type: the name of the type and of an element of it
   (`Complex`, `Leanify.Complex.zero`). -/
   typeLean : List (Codes × Codes) := []
@@ -513,6 +518,7 @@ def append (V W : Vocab) : Vocab :=
     constStruct := pad V.constStruct kc ++ W.constStruct
     constBuilt := pad V.constBuilt kc ++ W.constBuilt
     constQuot := pad V.constQuot kc ++ W.constQuot
+    constIncl := pad V.constIncl kc ++ W.constIncl
     typeLean := V.typeLean ++ List.replicate (kt - V.typeLean.length) ([], []) ++ keep W.typeLean
     modules := V.modules ++ W.modules.filter (!V.modules.contains ·)
     adjectives := V.adjectives ++ W.adjectives.map fun a => { a with ty := shiftTy kt a.ty, pred := tm a.pred }
@@ -572,6 +578,7 @@ def remap (fc ft : Nat → Nat) (W : Vocab) : Vocab :=
     constStruct := W.constStruct
     constBuilt := W.constBuilt
     constQuot := W.constQuot
+    constIncl := W.constIncl
     typeLean := W.typeLean
     modules := W.modules
     adjectives := W.adjectives.map fun a => { a with ty := mapTy ft a.ty, pred := tm a.pred }
@@ -620,6 +627,7 @@ def join (V W : Vocab) : Vocab :=
     constStruct := pad V.constStruct V.consts.length ++ W.constStruct
     constBuilt := pad V.constBuilt V.consts.length ++ W.constBuilt
     constQuot := pad V.constQuot V.consts.length ++ W.constQuot
+    constIncl := pad V.constIncl V.consts.length ++ W.constIncl
     typeLean := V.typeLean ++ List.replicate (V.types.length - V.typeLean.length) ([], []) ++ W.typeLean
     modules := V.modules ++ W.modules.filter (!V.modules.contains ·)
     adjectives := V.adjectives ++ W.adjectives

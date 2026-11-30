@@ -147,4 +147,17 @@ example : claim55 = (∀ (X : Type) [TopologicalSpace X] [T1Space X] (x : X), Is
 example : claim56 = (∀ (X : Type) [TopologicalSpace X] [T1Space X], T0Space X) := rfl
 example : claim57 = (∀ (X : Type) [TopologicalSpace X] (x : X), x ∈ closure ({x} : Set X)) := rfl
 
+/-! ## A set as a domain: a map on a subset is a map of the subtype, and an element bound in the
+subset is an element of it; `↑a` is the object that it is -/
+
+example : claim58 = (∀ (X Y : Type) (A : Set X) (f : ↥A → Y), Function.Injective f →
+    ∀ a b : ↥A, f a = f b → (a : X) = b) := rfl
+example : claim59 = (∀ (G : Type) [Group G] (H : Subgroup G) (f : ↥H → ↥H) (h : ↥H), ((f h : ↥H) : G) ∈ H) := rfl
+example : claim60 = (∀ (X : Type) [TopologicalSpace X] (K : Set X), IsCompact K →
+    ∀ (f : ↥K → ↥K) (x : ↥K), ((f (f x) : ↥K) : X) ∈ K) := rfl
+example : claim61 = (∀ (X Y : Type) (B : Set Y) (g : X → ↥B), Function.Surjective g →
+    ∀ b : ↥B, ∃ x, ((g x : ↥B) : Y) = b) := rfl
+example : claim62 = (∀ (G : Type) [Group G] (H : Subgroup G) (f : ↥H → ↥H), Function.Bijective f →
+    ∀ h : ↥H, ∃ k, ((f k : ↥H) : G) = h) := rfl
+
 end TypeSubs.Stated

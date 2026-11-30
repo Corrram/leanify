@@ -206,4 +206,12 @@ theorem proof55 : obligation55 := ⟨True.intro, fun _ _ _ _ => isClosed_singlet
 theorem proof56 : obligation56 := ⟨True.intro, fun _ _ _ => inferInstance⟩
 theorem proof57 : obligation57 := ⟨True.intro, fun _ _ _ => subset_closure rfl⟩
 
+/-! A set as a domain: the statements are about Lean's subtypes. -/
+
+theorem proof58 : obligation58 := ⟨True.intro, fun _ _ _ _ hf _ _ h => congrArg Subtype.val (hf h)⟩
+theorem proof59 : obligation59 := ⟨True.intro, fun _ _ _ f h => (f h).2⟩
+theorem proof60 : obligation60 := ⟨True.intro, fun _ _ _ _ f x => (f (f x)).2⟩
+theorem proof61 : obligation61 := ⟨True.intro, fun _ _ _ _ hg b => (hg b).imp fun _ e => congrArg Subtype.val e⟩
+theorem proof62 : obligation62 := ⟨True.intro, fun _ _ _ _ hf h => (hf.2 h).imp fun _ e => congrArg Subtype.val e⟩
+
 end TypeSubs.Proofs

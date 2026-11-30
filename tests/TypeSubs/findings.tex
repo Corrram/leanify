@@ -56,4 +56,17 @@ Let $X$ be a topological space. A subset $G$ of $X$ is called \emph{grim} if $G=
 Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{clopen} if $A$ is open and closed.
 \end{definition}
 
+% A map on a subset is not applied to an object that is not known to lie in the subset.
+
+\begin{lemma}\label{domoutside}
+Let $X$ be a set, let $A$ be a subset of $X$ and let $f\colon A\to A$ be a map. Let $x\in X$. Then $f(x)=x$.
+\end{lemma}
+
+% The domain has the elements of the subset and not the structure of the type around it: a
+% homomorphism on a subgroup is not read as a homomorphism of the whole group.
+
+\begin{lemma}\label{domhom}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Let $f\colon H\to G$ be a homomorphism. Then $f(1)=1$.
+\end{lemma}
+
 \end{document}
