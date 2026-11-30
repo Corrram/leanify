@@ -159,5 +159,26 @@ example : claim61 = (∀ (X Y : Type) (B : Set Y) (g : X → ↥B), Function.Sur
     ∀ b : ↥B, ∃ x, ((g x : ↥B) : Y) = b) := rfl
 example : claim62 = (∀ (G : Type) [Group G] (H : Subgroup G) (f : ↥H → ↥H), Function.Bijective f →
     ∀ h : ↥H, ∃ k, ((f k : ↥H) : G) = h) := rfl
+-- (an element that is bound in the set before the map: the domain is bound where the set is)
+example : claim63 = (∀ (X : Type) (A : Set X) (a : ↥A) (f : ↥A → ↥A), ((f a : ↥A) : X) ∈ A) := rfl
+
+/-! A definition about a map on a subset: a Lean definition for every type with an inclusion
+into `X` that is the domain of some set, used at the subtype -/
+
+example : @shrinking = fun (X : Type) [MetricSpace X] {S : Type} [Incl X S] (f : S → S) =>
+    ∃ A : Set X, IsDomainOf (inclOf : S → X) A ∧
+      ∀ a b : S, Dist.dist (inclOf (f a) : X) (inclOf (f b)) ≤ Dist.dist (inclOf a : X) (inclOf b) := rfl
+example : claim64 = (∀ (X : Type) [MetricSpace X] (A : Set X) (f : ↥A → ↥A), shrinking X f →
+    ∀ a b : ↥A, Dist.dist ((f (f a) : ↥A) : X) (f (f b)) ≤ Dist.dist (a : X) b) := rfl
+
+/-! A set of sets as a domain, and a set with a Greek name: an element of the domain of a set
+of sets is the set that it is (`↑B`) -/
+
+example : claim65 = (∀ (X : Type) (𝒜 : Set (Set X)) (f : ↥𝒜 → X), Function.Injective f →
+    ∀ B C : ↥𝒜, f B = f C → ∀ x : X, x ∈ (B : Set X) ↔ x ∈ (C : Set X)) := rfl
+example : claim66 = (∀ (X : Type) (𝒜 : Set (Set X)) (f : ↥𝒜 → X) (B : ↥𝒜),
+    (∀ C : ↥𝒜, f C ∈ (C : Set X)) → ∃ x, x ∈ (B : Set X)) := rfl
+example : claim67 = (∀ (X : Type) (Ω : Set X) (u : ↥Ω → ℝ), (∀ x : ↥Ω, 0 ≤ u x) →
+    ∀ x : ↥Ω, 0 < u x + 1) := rfl
 
 end TypeSubs.Stated

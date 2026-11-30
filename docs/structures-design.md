@@ -338,10 +338,11 @@ one rule for each construction of the core language:
   quotient. A sentence that binds such a group in words (`Let $Q$ be a group and let
   $\pi\colon G\to Q$ be a surjective homomorphism with $\ker\pi=N$.`) says its claim of
   every such group, and stays so;
-* the type that a subset binds as the domain or the codomain of a map (`$f\colon A\to Y$`,
+* the type that a set binds as the domain or the codomain of a map (`$f\colon A\to Y$`,
   [writing](writing.md)) is Lean's subtype. The reading binds a type `S` of the class
-  `Incl X S` (a type with a map into `X`, its inclusion `ι`) with the hypothesis that `ι`
-  is injective and that its values are the elements of `A`; the hypothesis is said by a
+  `Incl X S` (a type with a map into `X`, its inclusion `ι`; `X` is the type of the objects
+  of the set, which may be sets themselves) with the hypothesis that `ι` is injective and
+  that its values are the elements of `A`; the hypothesis is said by a
   constant that only this reading writes (`IsDomainOf`, `Vocab.constBuilt`), with a
   theorem of the model: `IsDomainOf (ι : ↥A → X) A` for the inclusion `Subtype.val`
   (`subtype_built`). The statement is written for `↥A` (for `↥K` where `A` is the set of a

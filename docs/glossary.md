@@ -2267,8 +2267,8 @@ The reading binds a type by itself with the words below (no article can write a 
 
 | Written by the reading | Meaning |
 | --- | --- |
-| @domain | the domain of a set of objects of another type: a type with its inclusion into that type (`Leanify.Types.Incl`). Where a sentence uses a subset `A` of a type as the domain or codomain of a map (`Let $f\colon A\to Y$ be a map.`), the result binds such a type, and the Lean statement has the subtype `↥A` |
-| of @set $x$ | the set of objects that a domain is the domain of (written by the reading of a set as a domain) |
+| @domain | the domain of a set of objects of another type: a type with its inclusion into that type (`Leanify.Types.Incl`), which the phrase `of @set` names with the set. Where a sentence uses a set `A` of objects of a type of the article as the domain or the codomain of a map (`Let $f\colon A\to Y$ be a map.`), the result binds such a type, and the Lean statement has the subtype `↥A` |
+| of @set $x$ | the set of objects that a domain is the domain of: the type has an inclusion into the type of these objects (the class `Leanify.Types.Incl`), which is injective and whose values are the elements of the set |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):

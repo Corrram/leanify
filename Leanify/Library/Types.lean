@@ -568,7 +568,7 @@ def vocab : Vocab where
       kind phrase!"set" phrase!"sets" [] "a type (Lean `Type`)",
       -- (no word of an article: the reading of a set of objects as a domain writes it,
       -- `Doc.Notation.domainBinder`)
-      kindOver [PItem.w w!"@domain"] [PItem.w w!"@domains"] [clsOver 132 Q] "the domain of a set of objects of another type: a type with its inclusion into that type (`Leanify.Types.Incl`). Where a sentence uses a subset `A` of a type as the domain or codomain of a map (`Let $f\\colon A\\to Y$ be a map.`), the result binds such a type, and the Lean statement has the subtype `↥A`",
+      kindOf [PItem.w w!"@domain"] [PItem.w w!"@domains"] [] "the domain of a set of objects of another type: a type with its inclusion into that type (`Leanify.Types.Incl`), which the phrase `of @set` names with the set. Where a sentence uses a set `A` of objects of a type of the article as the domain or the codomain of a map (`Let $f\\colon A\\to Y$ be a map.`), the result binds such a type, and the Lean statement has the subtype `↥A`",
       kind phrase!"monoid" phrase!"monoids" [3] "(Mathlib `Monoid`)",
       kind phrase!"group" phrase!"groups" [4] "(Mathlib `Group`)",
       kind phrase!"abelian group" phrase!"abelian groups" [5] "(Mathlib `CommGroup`)",
@@ -814,8 +814,9 @@ def vocab : Vocab where
       -- (the number of elements of a type, after its noun)
       -- (with the noun `@domain`: the set that the type is the domain of)
       { phrase := [PItem.w w!"of", PItem.w w!"@set", PItem.v], prenominal := false, ty := .kind 0,
-        doc := "the set of objects that a domain is the domain of (written by the reading of a set as a domain)",
-        pred := .lam SQ .tt (.lam (.kind 0) .tt (.app (.app (.constAt 114 [P, Q]) (.constAt 113 [P, Q])) (.loc 1))) },
+        doc := "the set of objects that a domain is the domain of: the type has an inclusion into the type of these objects (the class `Leanify.Types.Incl`), which is injective and whose values are the elements of the set",
+        pred := .lam SQ .tt (.lam (.kind 0) .tt (.and (.inst (clsOver 132 Q))
+          (.app (.app (.constAt 114 [P, Q]) (.constAt 113 [P, Q])) (.loc 1)))) },
       kindNum phrase!"of order $v$" (.eq (.app (.constAt 85 [P]) univ) (.loc 1))
         "of a group: it has `n` elements (Mathlib `Nat.card G = n`); with `finite` where `n` may be `0`",
       kindNum phrase!"with $v$ elements" (.eq (.app (.constAt 85 [P]) univ) (.loc 1)) "(Mathlib `Nat.card G = n`)",

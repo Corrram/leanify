@@ -136,12 +136,13 @@ needs, whatever its subject: the article says which objects there are, when two 
 the same, and what it writes for them. The order, each step with tests from several
 subjects:
 
-1. **A set of objects as a domain.** A subset of a type as a type of its own: its elements,
-   maps on it and into it, quantifiers over it, and the object that an element is. Begun
-   (below): a subset that the result has bound, as the domain or the codomain of a map.
-   Open: a set of numbers and a set of sets as a domain, a set that a definition names
-   (`the set of all …`), an element that was bound in the set before the map, the image of
-   a subset.
+1. **A set of objects as a domain.** A set of objects of the article's types as a type of
+   its own: its elements, maps on it and into it, quantifiers over it, and the object that
+   an element is. Built (below) for a set that the result has bound: a subset of a type, a
+   set of such subsets, with definitions about maps on it. Open: a set that a formula or a
+   definition names (`Let $S=\{x\in X:…\}$.`, `the set of all …`), a set of maps, a set
+   of numbers, a subset of the set and the image of one, an element of the type that is
+   known to lie in the set.
 2. **Identification.** The quotient of a domain by an equivalence relation that the article
    states, with the obligation that the relation is one and that what is defined on classes
    does not depend on the representative. `$G/N$` becomes a case of it.
@@ -164,6 +165,19 @@ not make, so the statement was weaker than the article's. That reading is gone: 
 reading with the domain does not read a sentence, the sentence is a finding. The domain
 has no structure yet (step 5), so a continuous map or a homomorphism on a subset is a
 finding for now.
+
+Three points were decided while building. The domain is bound where the result binds the
+set, not where the map comes: the compiler knows from the table of the results
+(`envTable`) which sets a result uses as a domain, so a letter that is bound in the set
+before the map is an element of the domain too (a `Let` that binds the set and more is read
+part by part for that). The class of the inclusion comes with the set and not with a letter
+of a type, so the set may be one of sets (`Incl (Set X) S`). And a definition about a map on
+a set is stated for every type with an inclusion that is the domain of some set
+(`{S : Type} [Incl X S]`), which the claims use at the subtype.
+
+Found on the way: a hypothesis about all elements of a set (`Suppose that $f(B)\in B$ for
+all $B\in\mathcal{A}$.`) was not counted as a hypothesis about the set, so a claim about the
+set that does not name `f` was stated without it (a stronger statement). It is counted now.
 
 Built on 2026-11-30, quotients: `$G/N$` and `$R/I$` as proposed, with three points that
 the proposal left open. The result binds the type from the sentence that first writes it,

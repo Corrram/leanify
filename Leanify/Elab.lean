@@ -801,6 +801,14 @@ def domainOf (k : Nat) : M (Option (Nat × Ty)) := do
       if c' == c then return some (i, s)
   return none
 
+/-- A variable of the scope that is an element of the domain of a set of sets (`$B\in
+\mathcal{A}$` after `$f\colon\mathcal{A}\to X$`), as the set that it is: the term and the type
+of the elements of that set. -/
+def domainSet (sc : Scope) (n : Codes) : M (Option (Tm × Ty)) := do
+  let some (i, .tvar k) := lookupLocal sc n | return none
+  let some (ci, .fn a .prop) ← domainOf k | return none
+  return some (.app (.constAt ci [.tvar k, .fn a .prop]) (.loc i), a)
+
 /-- The properties that the binder in force of a type states of it. -/
 def propsOf (n : Nat) : M (List Ty) := do
   pure (((← get).tyProps.lookup n).getD [])
@@ -4934,6 +4942,10 @@ where
         -- (a set that a sentence binds: `Let $S$ be a compact set`, then `$x\in S$`)
         if let some (i, .fn a .prop) := lookupLocal sc n then
           return ← memberOf (.loc i) x a
+        -- (an element of the domain of a set of sets: the set that it is)
+        match ← domainSet sc n with
+        | some (p, a) => return ← memberOf p x a
+        | none => pure ()
         -- (a type that the article binds, `$1\in R$`, `$gh\in G$`: an element of the type is
         -- in it, and that is all the formula says)
         if let some (_, .kind k) := lookupLocal sc n then

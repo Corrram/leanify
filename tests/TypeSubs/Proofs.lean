@@ -213,5 +213,16 @@ theorem proof59 : obligation59 := ⟨True.intro, fun _ _ _ f h => (f h).2⟩
 theorem proof60 : obligation60 := ⟨True.intro, fun _ _ _ _ f x => (f (f x)).2⟩
 theorem proof61 : obligation61 := ⟨True.intro, fun _ _ _ _ hg b => (hg b).imp fun _ e => congrArg Subtype.val e⟩
 theorem proof62 : obligation62 := ⟨True.intro, fun _ _ _ _ hf h => (hf.2 h).imp fun _ e => congrArg Subtype.val e⟩
+theorem proof63 : obligation63 := ⟨True.intro, fun _ _ a f => (f a).2⟩
+
+/-! The definition asks nothing to be defined. -/
+
+theorem defined0 : wellDefined0 := True.intro
+
+theorem proof64 : obligation64 := ⟨True.intro, fun _ _ _ f ⟨_, _, h⟩ a b => (h (f a) (f b)).trans (h a b)⟩
+
+theorem proof65 : obligation65 := ⟨True.intro, fun _ _ _ hf _ _ h _ => by rw [hf h]⟩
+theorem proof66 : obligation66 := ⟨True.intro, fun _ _ f B h => ⟨f B, h B⟩⟩
+theorem proof67 : obligation67 := ⟨True.intro, fun _ _ _ h x => add_pos_of_nonneg_of_pos (h x) one_pos⟩
 
 end TypeSubs.Proofs

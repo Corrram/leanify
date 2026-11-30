@@ -1167,30 +1167,57 @@ def quotientBinder (ring : Bool) (g n pos : Nat) : List PTok :=
 an article. -/
 def domainName (a : Codes) : Codes := w!"@S" ++ a
 
-/-- The letters that stand where a signature has a type: `$f\colon A\to Y$`, `$g\colon
-Y\to A$`. -/
-def domainLetters (ts : List PTok) : List Nat :=
-  let rec go (prev : Option Tok) : List PTok → List Nat
+/-- The key under which the table of the results (`envTable`) has a set that a result uses as
+a domain: no label of an article (a label has no character `0`). -/
+def domainKey (a : Codes) : Codes := 0 :: a
+
+/-- The name at the head of the tokens of a formula, as a binder has it, with the number of
+its tokens: a letter, a Greek letter, a letter in a font (`\mathcal{A}`). -/
+def nameAt : List PTok → Option (Codes × Nat)
+  | ⟨.mvar g, _, _⟩ :: _ => some ([g], 1)
+  | ⟨.cmd n, _, _⟩ :: ⟨.lbrace, _, _⟩ :: ⟨.mvar c, _, _⟩ :: ⟨.rbrace, _, _⟩ :: _ =>
+    if [w!"mathcal", w!"mathscr", w!"mathfrak", w!"mathbf", w!"mathsf"].contains n then some (92 :: n ++ [123, c, 125], 4) else none
+  | ⟨.cmd n, _, _⟩ :: _ => if Math.greekNames.contains n then some (92 :: n, 1) else none
+  | _ => none
+
+/-- The tokens of such a name. -/
+def nameToks (a : Codes) : List Tok :=
+  match a with
+  | [g] => [.mvar g]
+  | 92 :: rest =>
+    (match rest.reverse with
+    | 125 :: c :: 123 :: font => [.cmd font.reverse, .lbrace, .mvar c, .rbrace]
+    | _ => [.cmd rest])
+  | _ => []
+
+/-- The names that stand where a signature has a type: `$f\colon A\to Y$`, `$g\colon
+Y\to A$`, `$\mu\colon\mathcal{A}\to X$`. -/
+def domainLetters (ts : List PTok) : List Codes :=
+  let rec go (prev : Option Tok) : List PTok → List Codes
     | [] => []
     | a :: rest =>
       let colon (t : Option Tok) : Bool := t == some (.msym 58) || t == some (.cmd w!"colon")
       let arrow (t : Option Tok) : Bool := t == some (.cmd w!"to") || t == some (.cmd w!"rightarrow")
-      let next := rest.head?.map (·.tok)
-      let hit : Option Nat := match a.tok with
-        | .mvar g => if a.math && ((colon prev && arrow next) || (arrow prev && next == some .mclose)) then some g else none
-        | _ => none
-      (match hit with | some g => [g] | none => []) ++ go (some a.tok) rest
+      let hit : Option Codes := if !a.math then none else (nameAt (a :: rest)).bind fun ((nm, k) : Codes × Nat) =>
+        let next := (rest.drop (k - 1)).head?.map (·.tok)
+        if (colon prev && arrow next) || (arrow prev && next == some .mclose) then some nm else none
+      hit.toList ++ go (some a.tok) rest
   (go none ts).eraseDups
 
-/-- The sentence with the set `g` as its domain, where a signature has it as a type. -/
-def domainNamed (g : Nat) : Option Tok → List PTok → List PTok
-  | _, [] => []
-  | prev, a :: rest =>
+/-- The sentence with the set `g` as its domain, where a signature has it as a type (`skip`:
+the tokens of a name that is being replaced). -/
+def domainNamed (g : Codes) : Nat → Option Tok → List PTok → List PTok
+  | _, _, [] => []
+  | skip + 1, prev, _ :: rest => domainNamed g skip prev rest
+  | 0, prev, a :: rest =>
     let colon (t : Option Tok) : Bool := t == some (.msym 58) || t == some (.cmd w!"colon")
     let arrow (t : Option Tok) : Bool := t == some (.cmd w!"to") || t == some (.cmd w!"rightarrow")
-    let next := rest.head?.map (·.tok)
-    let here := a.math && a.tok == .mvar g && ((colon prev && arrow next) || (arrow prev && next == some .mclose))
-    (if here then { a with tok := .cmd (domainName [g]) } else a) :: domainNamed g (some a.tok) rest
+    let here : Option Nat := if !a.math then none else (nameAt (a :: rest)).bind fun ((nm, k) : Codes × Nat) =>
+      let next := (rest.drop (k - 1)).head?.map (·.tok)
+      if nm == g && ((colon prev && arrow next) || (arrow prev && next == some .mclose)) then some k else none
+    match here with
+    | some k => { a with tok := .cmd (domainName g) } :: domainNamed g (k - 1) (some (.cmd (domainName g))) rest
+    | none => a :: domainNamed g 0 (some a.tok) rest
 
 /-- A `Let` sentence whose last `let` binds a map with a set in a type position (`Let $A$ be a
 subset of $X$ and let $f\colon A\to Y$ be a map.`): what stands before that `let`, as a
@@ -1214,14 +1241,32 @@ def splitLetBeforeMap (ts : List PTok) : Option (List PTok × List PTok) :=
       if before.length < 2 then none else
       some (before ++ [⟨.punct 46, pos, false⟩], (⟨.word w!"Let", pos, false⟩ : PTok) :: ts.drop (i + 1))
 
-/-- The sentence that binds the domain of the set `g` of objects of the type `x`: a type
-with its inclusion into `x` whose values are the elements of `g` (the words are the
+/-- A `Let` sentence with further `let`s (`Let $A$ be a subset of $X$, let $a\in A$ and let
+$f\colon A\to A$ be a map.`): its parts, each as a `Let` sentence of its own, which say the
+same one after the other. None where the sentence is not of this form. -/
+def splitLets (ts : List PTok) : List (List PTok) :=
+  let isW (p : PTok) (w : Codes) : Bool := !p.math && p.tok == .word w
+  if !(ts.head?.any fun p => isW p w!"Let") then [] else
+  let body := if ts.getLast?.any (fun (p : PTok) => !p.math && p.tok == .punct 46) then ts.dropLast else ts
+  let rec go (cur : List PTok) (acc : List (List PTok)) : List PTok → List (List PTok)
+    | [] => (cur.reverse :: acc).reverse
+    | p :: rest =>
+      if isW p w!"let" then go [⟨.word w!"Let", p.pos, false⟩] (cur.reverse :: acc) rest else go (p :: cur) acc rest
+  -- (each part without the `and` and the comma before the next `let`, with its period)
+  let clean (part : List PTok) : List PTok :=
+    let b := (part.reverse.dropWhile fun (p : PTok) => isW p w!"and" || (!p.math && p.tok == .punct 44)).reverse
+    b ++ [⟨.punct 46, (b.getLast?.map fun (p : PTok) => p.pos).getD 0, false⟩]
+  let parts := (go [] [] body).map clean
+  if parts.length < 2 || parts.any (·.length < 4) then [] else parts
+
+/-- The sentence that binds the domain of the set `g`: a type with its inclusion into the
+type of the objects of `g`, whose values are the elements of `g` (the words are the
 vocabulary's own, `@domain` and `@set`). -/
-def domainBinder (g : Nat) (x : Tok) (pos : Nat) : List PTok :=
+def domainBinder (g : Codes) (pos : Nat) : List PTok :=
   let w (s : Codes) : PTok := ⟨.word s, pos, false⟩
   let m (t : Tok) : PTok := ⟨t, pos, true⟩
-  [w w!"Let", m .mopen, m (.cmd (domainName [g])), m .mclose, w w!"be", w w!"a", w w!"@domain", w w!"over",
-   m .mopen, m x, m .mclose, w w!"of", w w!"@set", m .mopen, m (.mvar g), m .mclose, ⟨.punct 46, pos, false⟩]
+  [w w!"Let", m .mopen, m (.cmd (domainName g)), m .mclose, w w!"be", w w!"a", w w!"@domain",
+   w w!"of", w w!"@set", m .mopen] ++ (nameToks g).map m ++ [m .mclose, ⟨.punct 46, pos, false⟩]
 
 /-- `Let $V$ be a vector space.`, `For every finite-dimensional vector space $V$, …`: a
 noun of types over another type that names none, in a `Let` or in the binder that opens the
@@ -2137,6 +2182,10 @@ def domainOf (calculus : Bool) (d : MT) (sc : Scope := []) : M (Ty × Option Tm)
       if let some (_, .kind k) := Elab.lookupLocal sc n then pure (.tvar k, none) else
       -- (a set that a sentence binds: `Let $U$ be an open set`, then `there is $x\in U$`)
       if let some (i, .fn a .prop) := Elab.lookupLocal sc n then pure (a, some (.loc i)) else
+      -- (an element of the domain of a set of sets: the set that it is)
+      match ← Elab.domainSet sc n with
+      | some (p, a) => pure (a, some p)
+      | none =>
       match ← lookupGlob n, Elab.builtinConst n with
       | none, some (p, .fn .real .prop) => pure (.real, some p)
       | _, _ =>
@@ -2831,12 +2880,14 @@ def kindParts (p : Tm) : Option (List Ty × List Tm) :=
 
 /-- What the binder of a type asks of it beyond the classes that the type was bound with
 (`a finite group $G$`: that `G` is finite). The classes are those of every statement about
-the type; this is a hypothesis of the sentence. -/
+the type; this is a hypothesis of the sentence. It is a term of the scope with the type
+pushed, as the predicate is (what it says of other variables of the result, `the domain of
+the set $A$`, is said of them there). -/
 def kindExtra (b : BindInfo) : M Tm := do
   let .kind n := b.ty | pure .tt
   let regs ← Elab.classesOf n
   let asked : List Tm := match b.pred with
-    | some (.lam (.kind _) .tt body) => body.conjuncts
+    | some (.lam (.kind _) .tt body) => body.conjuncts.map (Tm.subst .tt 0)
     | _ => []
   pure (Elab.conjAll (asked.filter fun c => match c with
     | .inst c => !regs.contains c
@@ -3514,7 +3565,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
             let [(dt, dp)] := ds | fail E.unsupported
             -- (a subset of a type that the article binds, as the domain or the codomain: the
             -- set is a domain of its own, `compileOne`; see the signature without a noun)
-            let bound (t : Ty) : Bool := match t with | .tvar _ => true | _ => false
+            let bound (t : Ty) : Bool := t.bound
             if (bound dt && dp.isSome) || (bound ct && cp.isSome) then
               fail E.finding (w!"the domain or the codomain of $" ++ f ++ w!"$ is a subset of a type, and the subset is read as a domain of its own where it is a letter that the result has bound before the map (Let $A$ be a subset of $X$ and let $f\\colon A\\to Y$ be a map.), and its elements where they are bound after the map (Let $a\\in A$.)")
             -- (a noun of a vocabulary's type of maps: a map of that type)
@@ -3606,7 +3657,7 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
                 -- (a subset of a type that the article binds, as the domain or the codomain:
                 -- the set is a domain of its own, `compileOne`. A map of the whole type
                 -- would be another map, and what is said of it would be said of that one)
-                let bound (t : Ty) : Bool := match t with | .tvar _ => true | _ => false
+                let bound (t : Ty) : Bool := t.bound
                 if (bound dt && dp.isSome) || (bound ct && cp.isSome) then
                   fail E.finding (w!"the domain or the codomain of $" ++ f ++ w!"$ is a subset of a type, and the subset is read as a domain of its own where it is a letter that the result has bound before the map (Let $A$ be a subset of $X$ and let $f\\colon A\\to Y$ be a map.), and its elements where they are bound after the map (Let $a\\in A$.)")
                 -- (a vocabulary's type of maps between these elements: a map of that type)
@@ -9370,8 +9421,12 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       -- the claim does not use: `Let $g$ be continuous on $[c,d]$ and differentiable on $(c,d)$.
       -- … Let $h$ be differentiable at $x_0$. Then $h$ is continuous at $x_0$.`)
       let envNames := st0.envBinders.map (·.name)
+      -- (a hypothesis about all elements of a set, `… for all $a\in A$`, is about the set too)
+      let over (cl : Clause) : List MT := match cl with
+        | .scoped _ _ d _ => d.toList
+        | _ => []
       let about (h : Hyp) : List Codes :=
-        (((clauseMaths h.clause).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).filter envNames.contains).eraseDups
+        (((clauseMaths h.clause ++ over h.clause).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).filter envNames.contains).eraseDups
       let touches (used : List Codes) (h : Hyp) : Bool :=
         h.heading || h.contra || (about h).isEmpty || (about h).any used.contains
       let rec close : Nat → List Codes → List Codes
@@ -10498,9 +10553,16 @@ def noThatIs (s : Sentence) : Sentence :=
 
 /-- Environment index of each result, by label (for proofs that name their result). -/
 def envTable (ss : List Sentence) : List (Codes × Nat) :=
-  ss.filterMap fun s => match s.ctx.kind with
+  (ss.filterMap fun s => match s.ctx.kind with
     | .result _ => some (s.ctx.key, s.ctx.env)
-    | _ => none
+    | _ => none) ++
+  -- (the sets that a result has as the domain or the codomain of a map, each with the
+  -- result: `compileOne` binds the domain of such a set where the result binds the set, so
+  -- that what is bound in the set before the map is an element of the domain. The key is
+  -- no label)
+  (ss.flatMap fun s => match s.ctx.kind with
+    | .result _ => (Notation.domainLetters s.toks).map fun g => (Notation.domainKey g, s.ctx.env)
+    | _ => [])
 
 /-! ## Freer wordings
 
@@ -11928,11 +11990,39 @@ def mentions (nouns : List TupleNoun) : Nat → List PTok → Option TupleNoun
 end Tuples
 
 open Compile in
+/-- The sets among the letters `gs` that the scope of the sentence `s` has bound as sets of
+objects of a type of the article: subsets of a type that it binds, sets of such subsets, sets
+of maps of it. (A set of numbers is not among them: a function on it is one of numbers.) -/
+def domainCands (s : Sentence) (c0 : CState) (gs : List Codes) : List Codes :=
+  let inScope : List BindInfo := (if c0.st.proofEnv == s.ctx.env then c0.st.envBinders else []) ++ c0.st.fixedAt s.ctx.sec
+  gs.filter fun g =>
+    (inScope.find? fun (b : BindInfo) => b.name == g).any fun (b : BindInfo) => match b.ty with
+      | .fn el .prop => el.bound
+      | _ => false
+
+open Compile in
+/-- Has the result of the sentence `s` bound the domain of the set `g`? -/
+def domainBound (s : Sentence) (c0 : CState) (g : Codes) : Bool :=
+  c0.st.proofEnv == s.ctx.env && c0.st.envBinders.any (fun (b : BindInfo) => b.name == 92 :: Notation.domainName g)
+
+open Compile in
+/-- The state `c0` with the domains of the sets `cands` (`domainCands`) bound in the result
+of the sentence `s`, where it has not bound them yet: the binder of each is read as a
+sentence of its own (`Notation.domainBinder`), which leaves no outcome. -/
+def bindDomains (envs : List (Codes × Nat)) (s : Sentence) (c0 : CState) (cands : List Codes) (pos : Nat) : CState :=
+  cands.foldl (fun (c' : CState) (g : Codes) =>
+    if domainBound s c' g then c' else
+    let b := compileOneWith true envs c' { s with toks := Notation.domainBinder g pos }
+    match b.outcomesRev.head? with
+    | some (.compiled _ _) => { b with idx := c'.idx, outcomesRev := c'.outcomesRev, proofs := c'.proofs }
+    | _ => c') c0
+
+open Compile in
 /-- Compile one sentence. A letter that the running text has bound and that the sentence
 uses is a variable of its result; where the sentence binds that letter itself (`For every
 group $G$, …` after `Let $G$ be a ring.` in the text), it is read without the one of the
 text. -/
-def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   -- a noun of the article for a tuple (`A dynamical system is a pair $(X,T)$ where …`): the
   -- definition is read if the sentence that binds its components one by one is, in a
   -- result of its own, which leaves no trace
@@ -12014,24 +12104,15 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       -- (the reading with the domains, of the tokens `toks` after the state `c0`: none where
       -- no set of the scope stands in a type position)
       let route (c0 : CState) (toks0 : List PTok) : Option CState :=
-        let inScope : List BindInfo := (if c0.st.proofEnv == s.ctx.env then c0.st.envBinders else []) ++ c0.st.fixedAt s.ctx.sec
         -- (the set letters in type positions, each with the letter of the type of its objects)
-        let cands : List (Nat × Tok) := (if s.ctx.kind == EnvKind.text then [] else Notation.domainLetters toks0).filterMap fun g =>
-          (inScope.find? fun (b : BindInfo) => b.name == [g]).bind fun (b : BindInfo) => match b.ty with
-            | .fn (.tvar k) .prop => ((c0.st.tyVars[k]?).map fun (e : Codes × List Ty) => e.1).bind fun (n : Codes) => match n with
-              | [x] => some (g, Tok.mvar x)
-              | 92 :: x => some (g, Tok.cmd x)
-              | _ => none
-            | _ => none
+        let cands : List Codes := domainCands s c0 (if s.ctx.kind == EnvKind.text then [] else Notation.domainLetters toks0)
         if cands.isEmpty then none else
         let pos := (toks0.head?.map fun (p : PTok) => p.pos).getD 0
-        let c2 := cands.foldl (fun (c' : CState) ((g, x) : Nat × Tok) =>
-          if c'.st.proofEnv == s.ctx.env && c'.st.envBinders.any (fun (b : BindInfo) => b.name == 92 :: Notation.domainName [g]) then c' else
-          let b := compileOneWith true envs c' { s with toks := Notation.domainBinder g x pos }
-          match b.outcomesRev.head? with
-          | some (.compiled _ _) => { b with idx := c'.idx, outcomesRev := c'.outcomesRev, proofs := c'.proofs }
-          | _ => c') c0
-        let toks := cands.foldl (fun (ts : List PTok) (e : Nat × Tok) => Notation.domainNamed e.1 none ts) toks0
+        let c2 := bindDomains envs s c0 cands pos
+        -- (the sets whose domain the result has now: none in a vocabulary without the words)
+        let cands := cands.filter (domainBound s c2)
+        if cands.isEmpty then none else
+        let toks := cands.foldl (fun (ts : List PTok) (g : Codes) => Notation.domainNamed g 0 none ts) toks0
         some (compileOneWith true envs c2 { s with toks := toks })
       -- (`Let $A$ be a subset of $X$ and let $f\colon A\to Y$ be a map.`: the set is bound by
       -- the sentence itself. What stands before the `let` of the map is read first, as a
@@ -12084,6 +12165,44 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
         { r with outcomesRev := .failed ⟨E.finding, msg⟩ :: before }
       | none => r
   | [] => r
+
+open Compile in
+/-- A sentence, read (`compileOneCore`). After a sentence of a result that has a set as the
+domain or the codomain of a map in a later sentence (`envTable`), the domain of the set is
+bound as soon as the result has bound the set: what the result binds in the set after
+that (`Let $a\in A$.`), before the map too, is an element of the domain. -/
+def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let r := compileOneCore envs c s
+  match s.ctx.kind with
+  | .result _ =>
+    let gs : List Codes := (envs.filterMap fun ((k, e) : Codes × Nat) => match k with
+      | 0 :: g => if e == s.ctx.env then some g else none
+      | _ => none).eraseDups
+    if gs.isEmpty then r else
+    let pos := (s.toks.getLast?.map fun (p : PTok) => p.pos).getD 0
+    let pending := (domainCands s r gs).filter fun (g : Codes) => !domainBound s r g
+    let whole := bindDomains envs s r pending pos
+    -- (a sentence that binds the set and more after it, `Let $A$ be a subset of $X$ and let
+    -- $a\in A$.`: its parts one after the other, with the domain bound after the part that
+    -- binds the set. Where a part is not read so, the sentence as a whole)
+    match (if pending.isEmpty then [] else Notation.splitLets s.toks).reverse with
+    | last :: before =>
+      let step (st : Option CState) (part : List PTok) : Option CState := st.bind fun (c' : CState) =>
+        let b := compileOneCore envs c' { s with toks := part }
+        match b.outcomesRev.head? with
+        | some (.compiled _ _) =>
+          let b := { b with idx := c'.idx, outcomesRev := c'.outcomesRev, proofs := c'.proofs }
+          some (bindDomains envs s b (domainCands s b gs) pos)
+        | _ => none
+      (match before.reverse.foldl step (some c) with
+      | some c' =>
+        let b := compileOneCore envs c' { s with toks := last }
+        (match b.outcomesRev.head? with
+        | some (.compiled _ _) => bindDomains envs s b (domainCands s b gs) pos
+        | _ => whole)
+      | none => whole)
+    | [] => whole
+  | _ => r
 
 /-- Compile a list of sentences, starting from a compiler state. -/
 def compileAll (envs : List (Codes × Nat)) (c : CState) (ss : List Sentence) : CState :=
