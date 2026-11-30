@@ -2,8 +2,10 @@
 
 This page proposes how the core reads `G/N`, `R/I`, `R[x]`, `X\times Y` and a subgroup
 spoken of as a group. Of it, the second decision below is built (a variable for a set with
-a structure is stated as the structure); the built types are not yet. It was written to be
-decided on: the
+a structure is stated as the structure), and so are the quotients of a group by a normal
+subgroup and of a commutative ring by an ideal ([writing](writing.md), and the rule of the
+translator in the [design](structures-design.md)); `R[x]`, products and a subgroup as a
+group are not yet. It was written to be decided on: the
 [design of types with structure](structures-design.md) stops at these. In the test
 article of `structures` about 20 of the 505 sentences use them, a small part of the 160
 that the field `types` does not read yet; their weight is elsewhere: no article about
@@ -127,6 +129,13 @@ Not needed: any change to `Ty`, `Tm`, `Denote` or `Readable`.
 * **Families of types** (`G_i`, `\prod_i G_i`, `\bigoplus_i M_i`).
 
 ## Decisions
+
+Built on 2026-11-30, quotients: `$G/N$` and `$R/I$` as proposed, with three points that
+the proposal left open. The result binds the type from the sentence that first writes it,
+for the sentences after it too. The quotient is read only by a subset that the result has
+bound as a normal subgroup or an ideal, since by another subset the hypothesis on the map
+cannot hold and the statement would say nothing. And the translator writes Mathlib's
+quotient only by a variable for such a structure; it never takes a normal closure.
 
 Decided on 2026-11-30: the translator's rule is accepted (1); a set with a structure is
 stated as the structure (2), which is built: `tests/TypeSubs` states `∀ (H : Subgroup G)`,

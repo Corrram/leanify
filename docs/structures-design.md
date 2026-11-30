@@ -326,6 +326,18 @@ one rule for each construction of the core language:
   applies where the theorem does, which the translator asks Lean: an ideal of a ring that
   is not commutative stays a set (Mathlib's `Ideal` is a left ideal there), and so does a
   subgroup that is normal in another subgroup;
+* the type that `$G/N$` binds is Mathlib's quotient. The reading binds a type `Q` and a map
+  `π : G → Q` with the hypothesis that `π` is a surjective homomorphism whose kernel is `N`;
+  the kernel is said by a constant that only this notation writes (`quotKer`,
+  `Vocab.constBuilt`), with a theorem of the model, `IsGroupHom mk ∧ Function.Surjective mk
+  ∧ quotKer mk = ↑K` for `mk : G → G ⧸ K` (`quotientGroup_built`, `quotientRing_built`).
+  Where `N` is the set of such a `K` (a variable for a normal subgroup or an ideal, by the
+  rule above), the statement is written for `G ⧸ K` and `mk`: the classes of `Q` are
+  Mathlib's instances, and the hypotheses that the theorem gives are left out. That is
+  what the notation means, and the reading with `Q` and `π` implies it by taking Mathlib's
+  quotient. A sentence that binds such a group in words (`Let $Q$ be a group and let
+  $\pi\colon G\to Q$ be a surjective homomorphism with $\ker\pi=N$.`) says its claim of
+  every such group, and stays so;
 * a part of a statement that is `True` is left out (`p ∧ True` is `p`; `p → True` and
   `∀ x, True` are `True`): what a subset of the whole type says of its elements;
 * everything else is the Lean construction of the same name.

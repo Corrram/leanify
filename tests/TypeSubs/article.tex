@@ -225,4 +225,34 @@ Let $V$ be a vector space, and let $U$ and $W$ be subspaces of $V$. Then $U\cap 
 For every finite-dimensional vector space $V$ and every subspace $W$ of $V$, $0\in W$.
 \end{lemma}
 
+\section{Quotients}
+
+% `$G/N$` is a group with a surjective homomorphism from `G` whose kernel is `N`, which the
+% result binds; the Lean statement has Mathlib's `G ⧸ N`. Of a commutative ring and an
+% ideal in the same way.
+
+\begin{lemma}\label{quotabelian}
+Let $G$ be a group and let $N$ be a normal subgroup of $G$. Then $G/N$ is abelian if and only if $ghg^{-1}h^{-1}\in N$ for all $g,h\in G$.
+\end{lemma}
+
+\begin{lemma}\label{quotdomain}
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then $R/I$ is an integral domain if and only if $I$ is a prime ideal.
+\end{lemma}
+
+\begin{lemma}\label{quotorder}
+Let $G$ be a finite group and let $N$ be a normal subgroup of $G$. Then $|G/N|=[G:N]$.
+\end{lemma}
+
+\begin{lemma}\label{quotofabelian}
+Let $G$ be an abelian group and let $H$ be a normal subgroup of $G$. Then $G/H$ is abelian.
+\end{lemma}
+
+\begin{lemma}\label{quotsubgroup}
+Let $G$ be a group and let $N$ be a normal subgroup of $G$. Let $H$ be a subgroup of $G/N$. Then $1\in H$.
+\end{lemma}
+
+\begin{lemma}\label{quotcyclic}
+Let $G$ be a group and let $N$ be a normal subgroup of $G$. If $G$ is cyclic, then $G/N$ is cyclic.
+\end{lemma}
+
 \end{document}

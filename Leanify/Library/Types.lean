@@ -246,6 +246,17 @@ def clsR (c : Nat) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) .real) t
 /-- A class over the type `s` of the article at the type `t`: `Module K V`. -/
 def clsOver (c : Nat) (s : Ty) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) s) t
 
+/-- The constants of types built from types: the kernel of the map of the quotient that
+`$G/N$` binds, with the theorem of the model that gives Mathlib's quotient and its map
+(`Vocab.constBuilt`). -/
+def built : List (Nat × Codes) := [
+  (111, w!"Leanify.Types.quotientGroup_built"), (112, w!"Leanify.Types.quotientRing_built")]
+
+/-- What a quotient is taken by (`Vocab.constQuot`): a normal subgroup of the group, an
+ideal of the commutative ring. -/
+def quotientBy : List (Nat × Codes) := [
+  (83, w!"normal subgroup"), (90, w!"ideal"), (91, w!"prime ideal"), (92, w!"maximal ideal")]
+
 /-- The constants that say of a subset that it has a structure, each with the theorem of
 the model that says it in Mathlib's terms (`Vocab.constStruct`). -/
 def structures : List (Nat × Codes) := [
@@ -387,7 +398,9 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ .prop, w!"\\operatorname{Contraction}", w!"Leanify.Types.IsContraction", [cls 15, cls 15 Q]),            -- 107
   (SP ⟶ .real, w!"\\operatorname{char}", w!"Leanify.Types.charOn", [cls 10]),                                      -- 108
   (SP ⟶ SP ⟶ SP, w!"+", w!"Leanify.Types.setAdd", [cls 6]),                                                        -- 109
-  (SP ⟶ SP ⟶ SP, w!"\\cdot", w!"Leanify.Types.setMul", [cls 0])]                                                   -- 110
+  (SP ⟶ SP ⟶ SP, w!"\\cdot", w!"Leanify.Types.setMul", [cls 0]),                                                   -- 110
+  (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.quotKer", [cls 4, cls 4 Q]),                                              -- 111
+  (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.quotKerZero", [cls 11, cls 11 Q])]                                        -- 112
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -529,6 +542,8 @@ def vocab : Vocab where
   constNames := table.map (·.2.1)
   constLean := table.map (·.2.2.1)
   constStruct := (List.range table.length).map fun i => ((structures.find? (·.1 == i)).map (·.2)).getD []
+  constBuilt := (List.range table.length).map fun i => ((built.find? (·.1 == i)).map (·.2)).getD []
+  constQuot := (List.range table.length).map fun i => ((quotientBy.find? (·.1 == i)).map (·.2)).getD []
   constNeeds := (table.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classes
@@ -1071,6 +1086,8 @@ def vocab : Vocab where
       { ty := SP, op := .add, const := 109, doc := "`I+J` of two subsets of a type with an addition (two ideals, two subspaces): the sums `a + b` (Mathlib `I + J` of sets)" },
       { ty := SP, op := .mul, const := 110, doc := "`HK` of two subsets of a type with a multiplication (two subgroups): the products `h k` (Mathlib `H * K` of sets)" },
       { ty := PQ, op := .fn w!"\\ker", const := 102, doc := "`\\ker\\varphi` of a map of groups: the elements that it sends to `1` (Mathlib `MonoidHom.ker`, as a set)" },
+      { ty := PQ, op := .fn w!"\\@quot", const := 111, doc := "`$G/N$` for a group `G` and a normal subgroup `N`: the quotient group. The sentence binds a group with a surjective homomorphism from `G` whose kernel is `N`, and the Lean statement has Mathlib's `G ⧸ N` with `QuotientGroup.mk`" },
+      { ty := PQ, op := .fn w!"\\@quot", const := 112, doc := "`$R/I$` for a commutative ring `R` and an ideal `I`: the quotient ring. The sentence binds a commutative ring with a surjective ring homomorphism from `R` whose kernel is `I`, and the Lean statement has Mathlib's `R ⧸ I` with `Ideal.Quotient.mk I`" },
       { ty := PQ, op := .fn w!"\\ker", const := 103, doc := "`\\ker\\varphi` of a map of rings or of modules: the elements that it sends to `0` (Mathlib `RingHom.ker`, `LinearMap.ker`, as a set)" },
       { ty := PQ, op := .fn w!"im", const := 36, doc := "`\\operatorname{im}\\varphi`: the set of the values of a map (Mathlib `Set.range`)" },
       { ty := P, op := .fn w!"@inner", const := 75, doc := "`\\langle x,y\\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`)" },

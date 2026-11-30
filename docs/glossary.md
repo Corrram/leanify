@@ -2463,6 +2463,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $+$ | α → Prop | `I+J` of two subsets of a type with an addition (two ideals, two subspaces): the sums `a + b` (Mathlib `I + J` of sets) |
 | $\cdot$ | α → Prop | `HK` of two subsets of a type with a multiplication (two subgroups): the products `h k` (Mathlib `H * K` of sets) |
 | $\ker$ | α → β | `\ker\varphi` of a map of groups: the elements that it sends to `1` (Mathlib `MonoidHom.ker`, as a set) |
+| $\@quot$ | α → β | `$G/N$` for a group `G` and a normal subgroup `N`: the quotient group. The sentence binds a group with a surjective homomorphism from `G` whose kernel is `N`, and the Lean statement has Mathlib's `G ⧸ N` with `QuotientGroup.mk` |
+| $\@quot$ | α → β | `$R/I$` for a commutative ring `R` and an ideal `I`: the quotient ring. The sentence binds a commutative ring with a surjective ring homomorphism from `R` whose kernel is `I`, and the Lean statement has Mathlib's `R ⧸ I` with `Ideal.Quotient.mk I` |
 | $\ker$ | α → β | `\ker\varphi` of a map of rings or of modules: the elements that it sends to `0` (Mathlib `RingHom.ker`, `LinearMap.ker`, as a set) |
 | $\operatorname{im}$ | α → β | `\operatorname{im}\varphi`: the set of the values of a map (Mathlib `Set.range`) |
 | $\operatorname{@inner}$ | α | `\langle x,y\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`) |

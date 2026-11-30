@@ -481,6 +481,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     -- (a hypothesis binds no variable of the claim's own: its variables have no letters)
     else mkArrow (← term { C with names := [] } ls p) (← term C ls q)
   | .all (.kind n) b => do
+    if let some e ← builtType C ls n b then return e
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
@@ -532,6 +533,79 @@ where
         let body ← mkLambdaFVars #[i] (← conj C ls ps)
         mkAppM ``Exists #[body]
     | p :: ps => do pure (mkAnd (← term C ls p) (← conj C ls ps))
+  /-- The type that `$G/N$` binds, stated as Mathlib's quotient. The sentence binds a type
+  `Q` and a map `π : G → Q`, with the hypothesis that `π` is a surjective homomorphism whose
+  kernel is `N`; the kernel is said by a constant that only this notation writes
+  (`Vocab.constBuilt`), with a theorem of the model: `IsGroupHom mk ∧ Function.Surjective mk
+  ∧ quotKer mk = ↑K` for `mk : G → G ⧸ K`. Where `N` is the set of such a `K`, the statement
+  is written for `G ⧸ K` and `mk`, which is what the notation means: the type and the map
+  stand for the bound ones, the classes of the type are Mathlib's instances, and the
+  hypotheses that the theorem gives are left out. Where `N` is not such a set (no variable
+  for a normal subgroup), or Mathlib has no instance of a class, the statement stays about
+  every such type and map, which says more. -/
+  builtType (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
+    let (cl, rest) := match b with
+      | .imp cl r => (parts cl, r)
+      | r => ([], r)
+    let .all (.fn dom (.tvar n')) inner := rest | return none
+    if n' != n then return none
+    let (hs, body) := match inner with
+      | .imp hp q => (parts hp, q)
+      | q => ([], q)
+    -- the hypothesis that says the kernel: `∀ t, c π t ↔ N t`
+    let thmOf : Tm → Codes
+      | .all _ (.iff (.app (.app (.constAt i _) (.loc 1)) (.loc 0)) (.app _ (.loc 0))) => C.vocab.constBuilt.getD i []
+      | _ => []
+    let some k := hs.findIdx? (fun h => !(thmOf h).isEmpty) | return none
+    let some (.all _ (.iff _ (.app N (.loc 0)))) := hs[k]? | return none
+    let name := thmOf (hs.getD k .tt)
+    let domE ← tyExpr C dom
+    -- the subset: a term outside the type, the map and the element
+    let Ne? ← withLocalDeclD `Q (mkSort (Level.succ Level.zero)) fun q => do
+      withLocalDeclD `p (← mkArrow domE q) fun p => withLocalDeclD `t domE fun t => do
+        try
+          let e ← term { C with names := [], bound := (n, q) :: C.bound } (t :: p :: q :: ls) N
+          let e ← instantiateMVars e
+          if [q, p, t].any (fun v => e.containsFVar v.fvarId!) then pure none else pure (some e)
+        catch _ => pure none
+    let some Ne := Ne? | return none
+    let thm ← leanConst "the theorem of a built type" name
+    let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+    let mut conjs : Array Expr := #[]
+    let mut cur := stmt
+    repeat
+      match cur.and? with
+      | some (a, r) => conjs := conjs.push a; cur := r
+      | none => break
+    let some (_, lhs, rhs) := cur.eq? | return none
+    unless ← isDefEq rhs Ne do return none
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do
+        let some i ← synthInstance? (← inferType m) | return none
+        unless ← isDefEq m i do return none
+    let given ← conjs.mapM (instantiateMVars ·)
+    let lhs ← instantiateMVars lhs
+    if lhs.hasMVar || given.any (·.hasMVar) || !lhs.isApp then return none
+    -- Mathlib's map, and its type
+    let π := lhs.appArg!
+    let .forallE _ _ QT _ ← whnf (← inferType π) | return none
+    if QT.hasLooseBVars then return none
+    let C' := { C with bound := (n, QT) :: C.bound }
+    for c in cl do
+      match c with
+      | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
+      | .tt => pure ()
+      | _ => return none
+    let ls' := π :: QT :: ls
+    let mut keep : List Tm := []
+    for (h, j) in hs.zipIdx do
+      if j == k then continue
+      match h with
+      | .inst _ => keep := keep ++ [h]
+      | _ =>
+        let e ← term { C' with names := [] } ls' h
+        unless ← given.anyM (fun cj => isDefEq e cj) do keep := keep ++ [h]
+    some <$> hyps C' ls' keep body
   /-- A variable for a subset that has a structure, stated as the structure. `∀ H : Set G,
   IsSubgroup H → φ H` is written `∀ H : Subgroup G, φ ↑H`, and `∀ N : Set G, IsNormalIn
   Set.univ N → φ N` is written `∀ (N : Subgroup G) [N.Normal], φ ↑N`; with `∃` and `∧` in

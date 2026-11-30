@@ -1098,6 +1098,71 @@ def formulaWordings : Nat → Bool → Bool → List PTok → List PTok
         (inLet || (start && isW t [w!"let"])) ts
     | [] => [t]
 
+/-- The name of the type that `$G/N$` binds (`type`), and of its map: no letter of an
+article, since a command of LaTeX has no `@`. -/
+def quotName (type : Bool) (g n : Nat) : Codes := (if type then w!"@Q" else w!"@q") ++ [g, n]
+
+/-- The name of the map of a type that `$G/N$` binds (`quotName`), with its backslash. -/
+def isQuotMap (name : Codes) : Bool := name.take 3 == w!"\\@q"
+
+/-- `$G/N$` in a sentence, for two letters: the pairs. Not inside a larger term that the
+quotient would be a part of in another way (`G/N_1`, `aG/N`, `G/N(x)`). -/
+def quotientPairs (ts : List PTok) : List (Nat × Nat) :=
+  let glued (t : Option Tok) : Bool := match t with
+    | some (.mvar _) | some (.mnum _) | some .rbrace | some .lbrace => true
+    | some (.msym c) => c == 41 || c == 40 || c == 94 || c == 95 || c == 47
+    | _ => false
+  let rec go (prev : Option Tok) : List PTok → List (Nat × Nat)
+    | [] => []
+    | a :: rest =>
+      let hit : Option (Nat × Nat) := match a.tok, rest with
+        | .mvar g, b :: c :: after => (match b.tok, c.tok with
+          | .msym 47, .mvar n =>
+            if a.math && 65 ≤ g && g ≤ 90 && !glued prev && !glued (after.head?.map (·.tok)) then some (g, n) else none
+          | _, _ => none)
+        | _, _ => none
+      (match hit with | some p => [p] | none => []) ++ go (some a.tok) rest
+  (go none ts).eraseDups
+
+/-- `N` is bound as what a quotient is taken by: a part of its condition says so of it in
+the whole type (`quot`: `Vocab.constQuot`). -/
+def quotientBy (quot : List Codes) (bs : List BindInfo) (n : Nat) : Bool :=
+  let rec parts : Nat → Tm → List Tm
+    | f + 1, .and a b => parts f a ++ parts f b
+    | _, t => [t]
+  bs.any fun b => b.name == [n] && (match b.pred with
+    | some (.lam _ _ p) => (parts 64 p).any fun h => match h with
+      | .app (.app (.constAt i _) (.lam _ .tt .tt)) (.loc 0) => !(quot.getD i []).isEmpty
+      | _ => false
+    | _ => false)
+
+/-- The sentence with `$G/N$` as the name of the type that it binds. -/
+def quotientNamed (g n : Nat) : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _, [] => []
+  | f + 1, a :: rest => match rest with
+    | b :: c :: after =>
+      if a.math && a.tok == .mvar g && b.tok == .msym 47 && c.tok == .mvar n then
+        ⟨.cmd (quotName true g n), a.pos, true⟩ :: quotientNamed g n f after
+      else a :: quotientNamed g n f rest
+    | _ => a :: quotientNamed g n f rest
+
+/-- The sentence that binds what `$G/N$` is: a group with a surjective homomorphism from `G`
+whose kernel is `N` (`ring`: a commutative ring with a surjective ring homomorphism). The
+kernel is said with the vocabulary's own name for it (`\@quot`), by which the translator
+knows the type as Mathlib's quotient. -/
+def quotientBinder (ring : Bool) (g n pos : Nat) : List PTok :=
+  let w (s : Codes) : PTok := ⟨.word s, pos, false⟩
+  let m (t : Tok) : PTok := ⟨t, pos, true⟩
+  let q := Tok.cmd (quotName true g n)
+  let p := Tok.cmd (quotName false g n)
+  [w w!"Let", m .mopen, m q, m .mclose, w w!"be", w w!"a"] ++
+  (if ring then [w w!"commutative", w w!"ring"] else [w w!"group"]) ++
+  [w w!"and", w w!"let", m .mopen, m p, m (.msym 58), m (.mvar g), m (.cmd w!"to"), m q, m .mclose,
+   w w!"be", w w!"a", w w!"surjective"] ++
+  (if ring then [w w!"ring", w w!"homomorphism"] else [w w!"homomorphism"]) ++
+  [w w!"with", m .mopen, m (.cmd w!"@quot"), m p, m (.msym 61), m (.mvar n), m .mclose, ⟨.punct 46, pos, false⟩]
+
 /-- `Let $V$ be a vector space.`, `For every finite-dimensional vector space $V$, …`: a
 noun of types over another type that names none, in a `Let` or in the binder that opens the
 sentence, is over a type of its own (`… vector space over a field`, `Noun.argDefault`).
@@ -5100,8 +5165,17 @@ def usedBinders (bs : List BindInfo) (used0 : List Codes) : List BindInfo :=
       | some _ => true
     u ++ ((bs.filter fun b => !u.contains b.name && (match b.ty with | .kind _ => false | _ => true) &&
       conditioned b && !b.ty.tvars.isEmpty && b.ty.tvars.all kinds.contains).map (·.name))
+  -- (the map of a type that `$G/N$` binds says what the type is: used where the type is)
+  let builtMaps (u : List Codes) : List Codes :=
+    let kinds : List Nat := bs.filterMap fun b => match b.ty with
+      | .kind k => if u.contains b.name then some k else none
+      | _ => none
+    u ++ ((bs.filter fun b => !u.contains b.name && Notation.isQuotMap b.name && (match b.ty with
+      | .fn _ (.tvar k) => kinds.contains k
+      | _ => false)).map (·.name))
   let used := typesOf (step (step (step used0)))
   let used := typesOf (step (step (aboutTypes used)))
+  let used := typesOf (builtMaps used)
   let dependent (b : BindInfo) : Bool := b.pred.any fun p => shift 1 0 p != p
   let lastDep := ((bs.zipIdx.filter fun (b, _) => used.contains b.name && dependent b).map (·.2)).getLast?
   (bs.zipIdx.filter fun (b, i) => used.contains b.name || lastDep.any (i ≤ ·)).map (·.1)
@@ -11797,6 +11871,32 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       | some (.compiled _ _) => r2
       | _ => r)
     | _, _ => r
+  -- (`$G/N$`: the sentence is about a group with a surjective homomorphism from `G` whose
+  -- kernel is `N`, which the result binds from here on; of rings in the same way. The
+  -- binder is read as a sentence of its own before this one, and leaves no outcome)
+  let r := match r.outcomesRev.head? with
+    | some (.compiled _ _) => r
+    | _ =>
+      let pairs := if s.ctx.kind == EnvKind.text then [] else Notation.quotientPairs s.toks
+      -- (by a subset that the result has bound as a normal subgroup or an ideal: the
+      -- quotient by another subset is no group, and a statement about it would say nothing)
+      let inScope : List BindInfo := (if c.st.proofEnv == s.ctx.env then c.st.envBinders else []) ++ c.st.fixedAt s.ctx.sec
+      let pairs := if pairs.all (fun (_, n) => Notation.quotientBy c.st.vocab.constQuot inScope n) then pairs else []
+      if pairs.isEmpty then r else
+      let pos := (s.toks.head?.map fun (p : PTok) => p.pos).getD 0
+      let c2 := pairs.foldl (fun (c' : CState) (g, n) =>
+        if c'.st.proofEnv == s.ctx.env && c'.st.envBinders.any (·.name == 92 :: Notation.quotName true g n) then c' else
+        let bound (ring : Bool) : Option CState :=
+          let b := compileOneWith true envs c' { s with toks := Notation.quotientBinder ring g n pos }
+          match b.outcomesRev.head? with
+          | some (.compiled _ _) => some { b with idx := c'.idx, outcomesRev := c'.outcomesRev, proofs := c'.proofs }
+          | _ => none
+        ((bound false).orElse fun _ => bound true).getD c') c
+      let toks := pairs.foldl (fun (ts : List PTok) (g, n) => Notation.quotientNamed g n (ts.length + 1) ts) s.toks
+      let r2 := compileOneWith true envs c2 { s with toks := toks }
+      (match r2.outcomesRev.head? with
+      | some (.compiled _ _) => r2
+      | _ => r)
   -- (a noun for a tuple where it binds no tuple: said of a tuple, after `there is`, or
   -- with another number of components than its definition has)
   match r.outcomesRev with
@@ -11808,7 +11908,19 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       let msg : Codes := [34] ++ name ++ w!"\" is a noun of the article for a tuple of " ++ (Nat.toDigits 10 n.comps.length).map Char.toNat ++
         w!" objects. It is read where it binds such a tuple: Let $(X,T)$ be …, For every … $(X,T)$, …; it is not read here"
       { r with outcomesRev := .failed ⟨E.finding, msg⟩ :: before }
-    | none => r
+    | none =>
+      -- (`$G/N$` that is not read as a quotient)
+      match if s.ctx.kind == EnvKind.text || c.st.vocab.constQuot.all (·.isEmpty) then none else (Notation.quotientPairs s.toks).head? with
+      | some (g, n) =>
+        let inScope : List BindInfo := (if c.st.proofEnv == s.ctx.env then c.st.envBinders else []) ++ c.st.fixedAt s.ctx.sec
+        -- (two numbers: a fraction, which failed for a reason of its own)
+        if inScope.any (fun b => (b.name == [g] || b.name == [n]) && b.ty == .real) then r else
+        if Notation.quotientBy c.st.vocab.constQuot inScope n then r else
+        let msg : Codes := [36, g, 47, n, 36] ++ w!" is read as a quotient where a sentence before, in the same result, has bound $" ++ [n] ++
+          w!"$ as a normal subgroup of the group $" ++ [g] ++ w!"$ or as an ideal of the commutative ring $" ++ [g] ++
+          w!"$ (Let $" ++ [n] ++ w!"$ be a normal subgroup of $" ++ [g] ++ w!"$.): the quotient by another subset is no group"
+        { r with outcomesRev := .failed ⟨E.finding, msg⟩ :: before }
+      | none => r
   | [] => r
 
 /-- Compile a list of sentences, starting from a compiler state. -/

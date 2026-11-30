@@ -122,4 +122,17 @@ example : claim45 = (∀ (K : Type) [Field K] (V : Type) [AddCommGroup V] [Modul
 example : claim46 = (∀ (K : Type) [Field K] (V : Type) [AddCommGroup V] [Module K V] [Module.Finite K V]
     (W : Set V), IsSubspace K W → (0 : V) ∈ W) := rfl
 
+/-! ## Quotients: `$G/N$` is Mathlib's `G ⧸ N`, and `$R/I$` is `R ⧸ I` -/
+
+example : claim47 = (∀ (G : Type) [Group G] (N : Subgroup G) [N.Normal],
+    (∀ a b : G ⧸ N, a * b = b * a) ↔ ∀ a b : G, a * b * a⁻¹ * b⁻¹ ∈ N) := rfl
+example : claim48 = (∀ (R : Type) [CommRing R] (I : Ideal R),
+    IsDomain (R ⧸ I) ↔ IsPrimeIdealOf Set.univ (I : Set R)) := rfl
+example : claim49 = (∀ (G : Type) [Group G] [Finite G] (N : Subgroup G) [N.Normal],
+    cardOf (Set.univ : Set (G ⧸ N)) = indexIn Set.univ (N : Set G)) := rfl
+example : claim50 = (∀ (G : Type) [CommGroup G] (H : Subgroup G) [H.Normal] (a b : G ⧸ H), a * b = b * a) := rfl
+example : claim51 = (∀ (G : Type) [Group G] (N : Subgroup G) [N.Normal] (H : Subgroup (G ⧸ N)),
+    (1 : G ⧸ N) ∈ H) := rfl
+example : claim52 = (∀ (G : Type) [Group G] (N : Subgroup G) [N.Normal] [IsCyclic G], IsCyclic (G ⧸ N)) := rfl
+
 end TypeSubs.Stated

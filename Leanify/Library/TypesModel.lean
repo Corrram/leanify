@@ -81,6 +81,8 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Algebra.Group.Commutator
 import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.Algebra.Ring.Subring.Defs
+import Mathlib.GroupTheory.QuotientGroup.Defs
+import Mathlib.RingTheory.Ideal.Quotient.Defs
 import Mathlib.RingTheory.Ideal.Maximal
 import Mathlib.RingTheory.Ideal.Prime
 import Mathlib.RingTheory.Nilpotent.Defs
@@ -331,6 +333,28 @@ def IsLipschitz [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := ∃ 
 /-- A contraction of metric spaces: Lipschitz with a constant less than `1`. -/
 def IsContraction [MetricSpace α] [MetricSpace β] (f : α → β) : Prop :=
   ∃ K : NNReal, K < 1 ∧ LipschitzWith K f
+
+/-- The kernel of the map of a quotient group: `kerOf`, under the name that the reading of
+`$G/N$` uses, so that the type which that reading binds is known from a type which a
+sentence binds in words. -/
+def quotKer [Group α] [Group β] (f : α → β) : Set α := kerOf f
+/-- The kernel of the map of a quotient ring (`quotKer`). -/
+def quotKerZero [CommRing α] [CommRing β] (f : α → β) : Set α := kerZero f
+
+/-- Mathlib's quotient group with its map is a group with a surjective homomorphism whose
+kernel is the subgroup: what the reading of `$G/N$` binds. -/
+theorem quotientGroup_built [Group α] (K : Subgroup α) [K.Normal] :
+    IsGroupHom (QuotientGroup.mk : α → α ⧸ K) ∧ Function.Surjective (QuotientGroup.mk : α → α ⧸ K) ∧
+      quotKer (QuotientGroup.mk : α → α ⧸ K) = (K : Set α) :=
+  ⟨⟨QuotientGroup.mk' K, rfl⟩, QuotientGroup.mk_surjective, by
+    ext x; exact (QuotientGroup.eq_one_iff x)⟩
+
+/-- Mathlib's quotient ring with its map, in the same way. -/
+theorem quotientRing_built [CommRing α] (I : Ideal α) :
+    IsRingHom (Ideal.Quotient.mk I : α → α ⧸ I) ∧ Function.Surjective (Ideal.Quotient.mk I : α → α ⧸ I) ∧
+      quotKerZero (Ideal.Quotient.mk I : α → α ⧸ I) = (I : Set α) :=
+  ⟨⟨Ideal.Quotient.mk I, rfl⟩, Ideal.Quotient.mk_surjective, by
+    ext x; exact Ideal.Quotient.eq_zero_iff_mem⟩
 
 /-! Of the whole type, these are Mathlib's notions. -/
 

@@ -164,4 +164,34 @@ theorem proof46 : obligation46 := ⟨True.intro, fun _ _ _ _ _ _ _ hW => by
   obtain ⟨A, rfl⟩ := hW
   exact A.zero_mem⟩
 
+/-! Quotients: the statements are about Mathlib's `G ⧸ N` and `R ⧸ I`. -/
+
+theorem proof47 : obligation47 := ⟨True.intro, fun G _ N _ => by
+  constructor
+  · intro h a b
+    rw [← QuotientGroup.eq_one_iff]
+    simp only [QuotientGroup.mk_mul, QuotientGroup.mk_inv]
+    rw [mul_inv_eq_one, mul_inv_eq_iff_eq_mul]
+    exact h _ _
+  · intro h x y
+    induction x using QuotientGroup.induction_on with | _ a => ?_
+    induction y using QuotientGroup.induction_on with | _ b => ?_
+    have e := h a b
+    rw [← QuotientGroup.eq_one_iff] at e
+    simp only [QuotientGroup.mk_mul, QuotientGroup.mk_inv] at e
+    rwa [mul_inv_eq_one, mul_inv_eq_iff_eq_mul] at e⟩
+theorem proof48 : obligation48 := ⟨True.intro, fun _ _ I =>
+  (Ideal.Quotient.isDomain_iff_prime I).trans
+    ⟨fun h => isPrimeIdealOf_univ.mpr ⟨I, h, rfl⟩, fun h => by
+      obtain ⟨J, hJ, e⟩ := isPrimeIdealOf_univ.mp h
+      exact SetLike.coe_injective e ▸ hJ⟩⟩
+theorem proof49 : obligation49 := ⟨fun _ _ _ N _ => ⟨⟨⊤, Subgroup.coe_top⟩, ⟨N, rfl⟩⟩, fun G _ _ N _ => by
+  simp only [cardOf, indexIn, Subgroup.closure_eq, Subgroup.closure_univ, Subgroup.relIndex_top_right,
+    Set.ncard_univ]
+  rfl⟩
+theorem proof50 : obligation50 := ⟨True.intro, fun _ _ _ _ a b => mul_comm a b⟩
+theorem proof51 : obligation51 := ⟨True.intro, fun _ _ _ _ H => H.one_mem⟩
+theorem proof52 : obligation52 := ⟨True.intro, fun _ _ N _ _ =>
+  isCyclic_of_surjective (QuotientGroup.mk' N) (QuotientGroup.mk'_surjective N)⟩
+
 end TypeSubs.Proofs

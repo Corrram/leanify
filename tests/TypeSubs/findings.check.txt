@@ -5,6 +5,8 @@ tests/TypeSubs/findings.tex:25:21: warning: "vector space" is over a ring or a f
 tests/TypeSubs/findings.tex:31:1: warning: "vector space" is over a ring or a field that the article binds: name it (… $V$ over $K$, after `Let $K$ be a field`): sentence not checked
 tests/TypeSubs/findings.tex:31:58: warning: "vector space" is over a ring or a field that the article binds: name it (… $V$ over $K$, after `Let $K$ be a field`): sentence not checked
 tests/TypeSubs/findings.tex:31:96: warning: f is not defined: sentence not checked
+tests/TypeSubs/findings.tex:38:54: warning: $G/H$ is read as a quotient where a sentence before, in the same result, has bound $H$ as a normal subgroup of the group $G$ or as an ideal of the commutative ring $G$ (Let $H$ be a normal subgroup of $G$.): the quotient by another subset is no group: sentence not checked
+tests/TypeSubs/findings.tex:44:21: warning: type mismatch: a set where a number is expected: sentence not checked
 tests/TypeSubs/findings.tex: 0 definitions, 0 claims
-  results: 1 compiled, 8 failed, 0 prose (of 9)
-  all: 1 compiled, 8 failed, 0 prose (of 9)
+  results: 3 compiled, 10 failed, 0 prose (of 13)
+  all: 3 compiled, 10 failed, 0 prose (of 13)

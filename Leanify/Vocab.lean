@@ -402,6 +402,17 @@ structure Vocab where
   states a variable with such a hypothesis as the structure itself (`Leanify.Translate`).
   Empty for the other constants. -/
   constStruct : List Codes := []
+  /-- For the constant of a type built from a type (`quotKer π`, the kernel of the map of
+  the quotient that `$G/N$` binds): the name of the theorem that gives Mathlib's type with
+  its map, `IsGroupHom mk ∧ Function.Surjective mk ∧ quotKer mk = ↑K` for `mk : G → G ⧸ K`.
+  The translator states the type that the notation binds as Mathlib's
+  (`Leanify.Translate`). Empty for the other constants. -/
+  constBuilt : List Codes := []
+  /-- For a constant that says of a subset of the whole type what a quotient is taken by
+  (`IsNormalIn Set.univ N`, `IsIdealOf Set.univ I`): its noun (`normal subgroup`). `$G/N$`
+  is read where the result has bound `N` so, since the quotient by another subset is no
+  group. Empty for the other constants. -/
+  constQuot : List Codes := []
   /-- The Lean meaning of each base type: the name of the type and of an element of it
   (`Complex`, `Leanify.Complex.zero`). -/
   typeLean : List (Codes × Codes) := []
@@ -496,6 +507,8 @@ def append (V W : Vocab) : Vocab :=
     constNames := pad V.constNames kc ++ W.constNames
     constLean := pad V.constLean kc ++ W.constLean
     constStruct := pad V.constStruct kc ++ W.constStruct
+    constBuilt := pad V.constBuilt kc ++ W.constBuilt
+    constQuot := pad V.constQuot kc ++ W.constQuot
     typeLean := V.typeLean ++ List.replicate (kt - V.typeLean.length) ([], []) ++ keep W.typeLean
     modules := V.modules ++ W.modules.filter (!V.modules.contains ·)
     adjectives := V.adjectives ++ W.adjectives.map fun a => { a with ty := shiftTy kt a.ty, pred := tm a.pred }
@@ -553,6 +566,8 @@ def remap (fc ft : Nat → Nat) (W : Vocab) : Vocab :=
     constNames := W.constNames
     constLean := W.constLean
     constStruct := W.constStruct
+    constBuilt := W.constBuilt
+    constQuot := W.constQuot
     typeLean := W.typeLean
     modules := W.modules
     adjectives := W.adjectives.map fun a => { a with ty := mapTy ft a.ty, pred := tm a.pred }
@@ -599,6 +614,8 @@ def join (V W : Vocab) : Vocab :=
     constNames := pad V.constNames V.consts.length ++ W.constNames
     constLean := pad V.constLean V.consts.length ++ W.constLean
     constStruct := pad V.constStruct V.consts.length ++ W.constStruct
+    constBuilt := pad V.constBuilt V.consts.length ++ W.constBuilt
+    constQuot := pad V.constQuot V.consts.length ++ W.constQuot
     typeLean := V.typeLean ++ List.replicate (V.types.length - V.typeLean.length) ([], []) ++ W.typeLean
     modules := V.modules ++ W.modules.filter (!V.modules.contains ·)
     adjectives := V.adjectives ++ W.adjectives
