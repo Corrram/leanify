@@ -246,6 +246,13 @@ def clsR (c : Nat) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) .real) t
 /-- A class over the type `s` of the article at the type `t`: `Module K V`. -/
 def clsOver (c : Nat) (s : Ty) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) s) t
 
+/-- The constants that say of a subset that it has a structure, each with the theorem of
+the model that says it in Mathlib's terms (`Vocab.constStruct`). -/
+def structures : List (Nat × Codes) := [
+  (82, w!"Leanify.Types.isSubgroup_iff"), (83, w!"Leanify.Types.isNormalIn_univ"),
+  (90, w!"Leanify.Types.isIdealOf_univ"), (91, w!"Leanify.Types.isPrimeIdealOf_univ"),
+  (92, w!"Leanify.Types.isMaximalIdealOf_univ"), (94, w!"Leanify.Types.isSubring_iff")]
+
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
 def table : List (Ty × Codes × Codes × List Ty) := [
@@ -521,6 +528,7 @@ def vocab : Vocab where
   consts := table.map (·.1)
   constNames := table.map (·.2.1)
   constLean := table.map (·.2.2.1)
+  constStruct := (List.range table.length).map fun i => ((structures.find? (·.1 == i)).map (·.2)).getD []
   constNeeds := (table.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classes

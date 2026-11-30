@@ -240,9 +240,13 @@ Then $G$ is isomorphic to $H$.` would otherwise claim that any two groups are is
 
 A subgroup of a type that the article binds is a **subset**, as a subspace is: `H : Set G`
 with the hypothesis `∃ K : Subgroup G, ↑K = H` (`Leanify.Types.IsSubgroup`). So everything
-that is said of sets is said of it (`g ∈ H`, `H ∩ K`, `H ⊆ K`, `φ(H)`, `|H|`), no type is
-built from a type, and a proof takes Mathlib's subgroup out of the hypothesis (`obtain ⟨K,
-rfl⟩ := h`) and uses its lemmas. `tests/TypeSubs` reads 45 claims so, compares each with the
+that is said of sets is said of it (`g ∈ H`, `H ∩ K`, `H ⊆ K`, `φ(H)`, `|H|`), and no type is
+built from a type. In the Lean statement a variable for a subgroup is Mathlib's (`∀ (H :
+Subgroup G)`, `∀ (N : Subgroup G) [N.Normal]`, `∀ (I : Ideal R)`: a rule of the translator,
+below), so a proof has the subgroup and uses its lemmas; where a set that is not a variable
+is said to be a subgroup (`$H\cap K$ is a subgroup`, `the center of $G$`), the statement
+says it with the constant (`IsSubgroup (↑H ∩ ↑K)`), and a proof gives Mathlib's subgroup
+with that set (`⟨H ⊓ K, rfl⟩`). `tests/TypeSubs` reads 45 claims so, compares each with the
 statement written by hand and proves each from Mathlib (Lagrange's theorem is
 `Subgroup.index_mul_card`).
 
@@ -310,6 +314,18 @@ one rule for each construction of the core language:
 * a set is a `Set X`, an element of it `x ∈ U`; a set built from sets is written `U ∩ V`,
   `Uᶜ`, `Set.univ` where that is the same set by definition (the translator checks it),
   and `x ↦ g (f x)` is written `g ∘ f` in the same way;
+* a variable for a subset that has a structure is a variable for the structure: `∀ H : Set
+  G, IsSubgroup H → φ H` is written `∀ H : Subgroup G, φ ↑H`, and a normal subgroup, a
+  prime or a maximal ideal of the whole type gets Mathlib's class (`∀ (N : Subgroup G)
+  [N.Normal], …`, `∀ (P : Ideal R) [P.IsPrime], …`); `∃ H : Set G, IsSubgroup H ∧ φ H` is
+  written `∃ H : Subgroup G, φ ↑H` in the same way, and `x ∈ ↑H` is written `x ∈ H`. The
+  hypothesis is one that the vocabulary names a theorem of its model for
+  (`Vocab.constStruct`: `isSubgroup_iff`, `isNormalIn_univ`, `isIdealOf_univ`,
+  `isPrimeIdealOf_univ`, `isMaximalIdealOf_univ`, `isSubring_iff`), of the form `c H ↔ ∃ K
+  : S, P K ∧ ↑K = H`; with it the two statements are equivalent by logic alone. The rule
+  applies where the theorem does, which the translator asks Lean: an ideal of a ring that
+  is not commutative stays a set (Mathlib's `Ideal` is a left ideal there), and so does a
+  subgroup that is normal in another subgroup;
 * a part of a statement that is `True` is left out (`p ∧ True` is `p`; `p → True` and
   `∀ x, True` are `True`): what a subset of the whole type says of its elements;
 * everything else is the Lean construction of the same name.

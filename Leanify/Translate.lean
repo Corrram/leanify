@@ -394,7 +394,11 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     let x' ← term C ls x
     -- (an element of a set: `x ∈ U`, `y ∈ f '' A`; a set given by a condition is that
     -- condition of the element)
-    if !f'.isLambda && !f'.isAppOf `setOf && (← whnfR (← inferType f')).isAppOfArity `Set 1 then
+    -- (of the set of a structure, `x ∈ ↑H`: of the structure, `x ∈ H`, which is the same
+    -- by definition)
+    if f'.isAppOf `SetLike.coe && f'.getAppNumArgs == 4 then
+      mkAppM ``Membership.mem #[f'.appArg!, x']
+    else if !f'.isLambda && !f'.isAppOf `setOf && (← whnfR (← inferType f')).isAppOfArity `Set 1 then
       mkAppM ``Membership.mem #[f', x']
     else tidy (mkApp f' x')
   | .lam (.kind n) _ b => do
@@ -480,6 +484,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
+    if let some e ← structVar C ls ty b true then return e
     withVar (C.varName ls.length) (← tyExpr C ty) fun v => do
       mkForallFVars #[v] (← term C (v :: ls) b)
   | .ex (.kind n) b => do
@@ -487,6 +492,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
       let body ← mkLambdaFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
       mkAppM ``Exists #[body]
   | .ex ty b => do
+    if let some e ← structVar C ls ty b false then return e
     withVar (C.varName ls.length) (← tyExpr C ty) fun v => do
       let body ← mkLambdaFVars #[v] (← term C (v :: ls) b)
       mkAppM ``Exists #[body]
@@ -526,6 +532,74 @@ where
         let body ← mkLambdaFVars #[i] (← conj C ls ps)
         mkAppM ``Exists #[body]
     | p :: ps => do pure (mkAnd (← term C ls p) (← conj C ls ps))
+  /-- A variable for a subset that has a structure, stated as the structure. `∀ H : Set G,
+  IsSubgroup H → φ H` is written `∀ H : Subgroup G, φ ↑H`, and `∀ N : Set G, IsNormalIn
+  Set.univ N → φ N` is written `∀ (N : Subgroup G) [N.Normal], φ ↑N`; with `∃` and `∧` in
+  the same way. The hypothesis is one that the vocabulary names a theorem for
+  (`Vocab.constStruct`): `IsSubgroup H ↔ ∃ K : Subgroup G, ↑K = H`. With it the two
+  statements are equivalent by logic alone. The rule applies where the theorem does: an
+  ideal of a ring that is not commutative stays a set, since the theorem is about
+  commutative rings. `all`: the variable is bound by `∀`, and `b` is an implication; else
+  by `∃`, and `b` is a conjunction. -/
+  structVar (C : Ctx) (ls : List Expr) (ty : Ty) (b : Tm) (all : Bool) : TermElabM (Option Expr) := do
+    let .fn _ .prop := ty | return none
+    let (ps, q) ← match all, b with
+      | true, .imp p q => pure (parts p, q)
+      | false, t => pure (parts t, Tm.tt)
+      | _, _ => return none
+    let thmOf : Tm → Codes
+      | .app (.constAt i _) (.loc 0) => C.vocab.constStruct.getD i []
+      | .app (.app (.constAt i _) _) (.loc 0) => C.vocab.constStruct.getD i []
+      | _ => []
+    let some k := ps.findIdx? (fun h => !(thmOf h).isEmpty) | return none
+    let some h := ps[k]? | return none
+    let rest := ps.take k ++ ps.drop (k + 1)
+    let name := C.varName ls.length
+    let S ← tyExpr C ty
+    -- what the theorem says of this hypothesis: the structure, what is asked of it, and
+    -- its set
+    let found ← withLocalDeclD name S fun H => do
+      let hyp ← term { C with names := [] } (H :: ls) h
+      let thm ← leanConst "the theorem of a structure" (thmOf h)
+      let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+      let some (lhs, rhs) := stmt.iff? | return none
+      unless ← isDefEq lhs hyp do return none
+      for m in ms do
+        unless ← m.mvarId!.isAssigned do
+          let some i ← synthInstance? (← inferType m) | return none
+          unless ← isDefEq m i do return none
+      let rhs ← instantiateMVars rhs
+      if rhs.hasMVar || !rhs.isAppOfArity ``Exists 2 then return none
+      let St := rhs.appFn!.appArg!
+      let body := (rhs.appArg!.beta #[.bvar 0])
+      -- `P K ∧ ↑K = H` or `↑K = H`, with the structure as the bound variable `0`
+      let (asked, eqn) := match body.and? with
+        | some (p, e) => (some p, e)
+        | none => (none, body)
+      let some (_, coe, H') := eqn.eq? | return none
+      if H' != H || St.containsFVar H.fvarId! || coe.containsFVar H.fvarId! then return none
+      if let some p := asked then if p.containsFVar H.fvarId! then return none
+      pure (some (St, asked, coe))
+    let some (St, asked, coe) := found | return none
+    withLocalDeclD name St fun K => do
+      let coe := coe.instantiate1 K
+      let inner (C : Ctx) : TermElabM Expr :=
+        if all then hyps C (coe :: ls) rest q else conj C (coe :: ls) rest
+      match asked with
+      | none =>
+        let e ← inner C
+        if all then some <$> mkForallFVars #[K] e else some <$> mkAppM ``Exists #[← mkLambdaFVars #[K] e]
+      | some p =>
+        let p := p.instantiate1 K
+        -- (what is asked of the structure is a class of Mathlib, `N.Normal`: an instance
+        -- for what follows)
+        let cls ← isClass? p
+        withLocalDecl (← mkFreshUserName `inst) (if cls.isSome then .instImplicit else .default) p fun i => do
+          let e ← inner C
+          if all then some <$> mkForallFVars #[K, i] e
+          else if e.containsFVar i.fvarId! then
+            some <$> mkAppM ``Exists #[← mkLambdaFVars #[K] (← mkAppM ``Exists #[← mkLambdaFVars #[i] e])]
+          else some <$> mkAppM ``Exists #[← mkLambdaFVars #[K] (mkAnd p e)]
 
 /-- The Lean statement of a closed core proposition: what `term` writes, checked by Lean
 to be a well-typed proposition. -/

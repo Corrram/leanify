@@ -390,6 +390,12 @@ structure Vocab where
   gives. `#leanify_semantics` builds the model of an article's vocabulary from these
   names, so that a field is data: phrases, types and the names of their meanings. -/
   constLean : List Codes := []
+  /-- For a constant that says of a subset that it has a structure (`IsSubgroup H`,
+  `IsIdealOf S I`): the name of the theorem that says it in Mathlib's terms, `c H ↔ ∃ K :
+  Subgroup α, ↑K = H` or `c Set.univ I ↔ ∃ J : Ideal α, J.IsPrime ∧ ↑J = I`. The translator
+  states a variable with such a hypothesis as the structure itself (`Leanify.Translate`).
+  Empty for the other constants. -/
+  constStruct : List Codes := []
   /-- The Lean meaning of each base type: the name of the type and of an element of it
   (`Complex`, `Leanify.Complex.zero`). -/
   typeLean : List (Codes × Codes) := []
@@ -483,6 +489,7 @@ def append (V W : Vocab) : Vocab :=
     consts := V.consts ++ W.consts.map (shiftTy kt)
     constNames := pad V.constNames kc ++ W.constNames
     constLean := pad V.constLean kc ++ W.constLean
+    constStruct := pad V.constStruct kc ++ W.constStruct
     typeLean := V.typeLean ++ List.replicate (kt - V.typeLean.length) ([], []) ++ keep W.typeLean
     modules := V.modules ++ W.modules.filter (!V.modules.contains ·)
     adjectives := V.adjectives ++ W.adjectives.map fun a => { a with ty := shiftTy kt a.ty, pred := tm a.pred }
@@ -539,6 +546,7 @@ def remap (fc ft : Nat → Nat) (W : Vocab) : Vocab :=
     consts := W.consts.map (mapTy ft)
     constNames := W.constNames
     constLean := W.constLean
+    constStruct := W.constStruct
     typeLean := W.typeLean
     modules := W.modules
     adjectives := W.adjectives.map fun a => { a with ty := mapTy ft a.ty, pred := tm a.pred }
@@ -584,6 +592,7 @@ def join (V W : Vocab) : Vocab :=
     consts := V.consts ++ W.consts
     constNames := pad V.constNames V.consts.length ++ W.constNames
     constLean := pad V.constLean V.consts.length ++ W.constLean
+    constStruct := pad V.constStruct V.consts.length ++ W.constStruct
     typeLean := V.typeLean ++ List.replicate (V.types.length - V.typeLean.length) ([], []) ++ W.typeLean
     modules := V.modules ++ W.modules.filter (!V.modules.contains ·)
     adjectives := V.adjectives ++ W.adjectives

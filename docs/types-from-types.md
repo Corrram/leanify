@@ -1,7 +1,9 @@
 # Types built from types: a proposal
 
 This page proposes how the core reads `G/N`, `R/I`, `R[x]`, `X\times Y` and a subgroup
-spoken of as a group. Nothing of it is built. It is written to be decided on: the
+spoken of as a group. Of it, the second decision below is built (a variable for a set with
+a structure is stated as the structure); the built types are not yet. It was written to be
+decided on: the
 [design of types with structure](structures-design.md) stops at these. In the test
 article of `structures` about 20 of the 505 sentences use them, a small part of the 160
 that the field `types` does not read yet; their weight is elsewhere: no article about
@@ -123,6 +125,12 @@ Not needed: any change to `Ty`, `Tm`, `Denote` or `Readable`.
 * **Families of types** (`G_i`, `\prod_i G_i`, `\bigoplus_i M_i`).
 
 ## Decisions
+
+Decided on 2026-11-30: the translator's rule is accepted (1); a set with a structure is
+stated as the structure (2), which is built: `tests/TypeSubs` states `∀ (H : Subgroup G)`,
+`∀ (N : Subgroup G) [N.Normal]`, `∀ (I : Ideal R)` (the rule is in the
+[design](structures-design.md), under the translator); the order is as proposed (3). A
+vector space whose field is not named is to get a rigorous reading, which is open.
 
 1. **The translator's rule.** Accept that a built type is stated as Mathlib's type by the
    translator, in the same trust as every statement about bound types today?

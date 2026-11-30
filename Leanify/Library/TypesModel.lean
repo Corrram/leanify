@@ -334,6 +334,10 @@ def IsContraction [MetricSpace α] [MetricSpace β] (f : α → β) : Prop :=
 
 /-! Of the whole type, these are Mathlib's notions. -/
 
+theorem isSubgroup_iff [Group α] {H : Set α} : IsSubgroup H ↔ ∃ K : Subgroup α, (K : Set α) = H := Iff.rfl
+
+theorem isSubring_iff [Ring α] {S : Set α} : IsSubring S ↔ ∃ T : Subring α, (T : Set α) = S := Iff.rfl
+
 theorem isNormalIn_univ [Group α] {N : Set α} :
     IsNormalIn Set.univ N ↔ ∃ K : Subgroup α, K.Normal ∧ (K : Set α) = N := by
   constructor
