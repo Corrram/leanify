@@ -259,7 +259,8 @@ def clsOver (c : Nat) (s : Ty) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c)
 (`Vocab.constBuilt`). -/
 def built : List (Nat × Codes) := [
   (111, w!"Leanify.Types.quotientGroup_built"), (112, w!"Leanify.Types.quotientRing_built"),
-  (114, w!"Leanify.Types.subtype_built"), (116, w!"Leanify.Types.quotientSetoid_built")]
+  (114, w!"Leanify.Types.subtype_built"),
+  (116, w!"Leanify.Types.quotientSetoid_built Leanify.Types.quotientRel_built")]
 
 /-- What a quotient is taken by (`Vocab.constQuot`): a normal subgroup of the group, an
 ideal of the commutative ring. -/
@@ -418,7 +419,8 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   -- (relations between the elements of a type: an equivalence relation, and the relation of
   -- a map, by which the reading of a quotient says what the quotient is taken by)
   (RP ⟶ .prop, w!"\\operatorname{Equivalence}", w!"Equivalence", []),                                            -- 115
-  (PQ ⟶ RP, w!"\\ker_{\\sim}", w!"Leanify.Types.relKer", [])]                                                     -- 116
+  (PQ ⟶ RP, w!"\\ker_{\\sim}", w!"Leanify.Types.relKer", []),                                                    -- 116
+  (RP ⟶ RP, w!"\\operatorname{rel}", w!"Leanify.Types.relOf", [])]                                                -- 117
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1139,6 +1141,9 @@ def vocab : Vocab where
       { ty := PQ, op := .fn w!"\\ker", const := 102, doc := "`\\ker\\varphi` of a map of groups: the elements that it sends to `1` (Mathlib `MonoidHom.ker`, as a set)" },
       { ty := PQ, op := .fn w!"\\@quot", const := 111, doc := "`$G/N$` for a group `G` and a normal subgroup `N`: the quotient group. The sentence binds a group with a surjective homomorphism from `G` whose kernel is `N`, and the Lean statement has Mathlib's `G ⧸ N` with `QuotientGroup.mk`" },
       { ty := PQ, op := .fn w!"\\@quot", const := 112, doc := "`$R/I$` for a commutative ring `R` and an ideal `I`: the quotient ring. The sentence binds a commutative ring with a surjective ring homomorphism from `R` whose kernel is `I`, and the Lean statement has Mathlib's `R ⧸ I` with `Ideal.Quotient.mk I`" },
+      { ty := RP, op := .fn w!"\\@eqrel", const := 117,
+        doc := "a relation that the article defines, where `$X/{\\sim}$` is the quotient by it: the claim is meaningful where it is an equivalence relation (Lean `Equivalence`), and the Lean statement has `Quotient ⟨r, h⟩` for a proof `h` of that",
+        dom := some (close <| lamT RP (fun _ => tt) fun r => k1 115 r) },
       { ty := PQ, op := .fn w!"\\@relquot", const := 116, doc := "`$X/{\\sim}$` (`$X/R$`) for an equivalence relation on `X`: the set of its classes. The sentence binds a type with a surjective map from `X` under which two elements have the same value where they are related, and the Lean statement has Lean's `Quotient s` with `Quotient.mk s` for the `Setoid` `s` of the relation; `$[x]$` is the class of `x`" },
       { ty := PQ, op := .fn w!"\\ker", const := 103, doc := "`\\ker\\varphi` of a map of rings or of modules: the elements that it sends to `0` (Mathlib `RingHom.ker`, `LinearMap.ker`, as a set)" },
       { ty := PQ, op := .fn w!"im", const := 36, doc := "`\\operatorname{im}\\varphi`: the set of the values of a map (Mathlib `Set.range`)" },

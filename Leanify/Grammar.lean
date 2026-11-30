@@ -53,6 +53,8 @@ def chunks : Nat → List PTok → List Chunk → Option (List Chunk)
       match Math.simplify (body.length + 1) body with
       | some ms =>
         let (ms, punct) := hoist ms
+        -- (`$\sim$` alone: the symbol as a name, as `${\sim}$` is)
+        let ms := if ms == [MTok.cmd w!"sim"] then [MTok.id w!"\\sim"] else ms
         let acc := Chunk.m ms :: acc
         let acc := match punct with | some c => .p c :: acc | none => acc
         chunks f (ts.drop (body.length + 1)) acc

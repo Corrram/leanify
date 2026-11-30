@@ -398,6 +398,16 @@ theorem quotientSetoid_built {α : Type} (s : Setoid α) :
   ⟨fun q => Quot.exists_rep q,
    funext fun _ => funext fun _ => propext ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩⟩
 
+/-- A relation that the article defines, where a quotient is taken by it: the relation
+itself. The reading writes it with the condition that the relation is an equivalence
+relation, which is then an obligation of the claim. -/
+@[reducible] def relOf {α : Type} (r : α → α → Prop) : α → α → Prop := r
+
+/-- Lean's quotient by a relation that is shown to be an equivalence relation. -/
+theorem quotientRel_built {α : Type} {r : α → α → Prop} (h : Equivalence r) :
+    Function.Surjective (Quotient.mk ⟨r, h⟩) ∧ relKer (Quotient.mk ⟨r, h⟩) = r :=
+  quotientSetoid_built ⟨r, h⟩
+
 /-! Of the whole type, these are Mathlib's notions. -/
 
 theorem isSubgroup_iff [Group α] {H : Set α} : IsSubgroup H ↔ ∃ K : Subgroup α, (K : Set α) = H := Iff.rfl

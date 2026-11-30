@@ -262,4 +262,31 @@ theorem proof77 : obligation77 :=
 theorem proof78 : obligation78 :=
   ⟨True.intro, fun _ _ g x => (Quot.exists_rep (g (Quotient.mk _ x))).imp fun _ h => h.symm⟩
 
+/-! A relation that the article defines. That it is an equivalence relation is a claim of
+the article, and an obligation of every claim about the quotient by it. A map defined on
+the classes by its values on representatives is `Quotient.lift`. -/
+
+theorem defined3 : wellDefined3 := True.intro
+theorem defined4 : wellDefined4 := True.intro
+theorem defined5 : wellDefined5 := True.intro
+
+theorem sameValue {X Y : Type} (f : X → Y) : Equivalence (fun x y : X => f x = f y) :=
+  ⟨fun _ => rfl, fun h => h.symm, fun h k => h.trans k⟩
+
+theorem proof79 : obligation79 := ⟨True.intro, fun _ _ f => sameValue f⟩
+theorem proof80 : obligation80 :=
+  ⟨fun _ _ f _ _ _ _ _ => sameValue f, fun _ _ _ _ _ _ => ⟨fun e => Quotient.exact e, fun e => Quotient.sound e⟩⟩
+theorem proof81 : obligation81 :=
+  ⟨fun _ _ f _ _ _ _ _ => sameValue f, fun _ _ f _ => ⟨Quotient.lift f (fun _ _ e => e), fun _ => rfl⟩⟩
+theorem proof82 : obligation82 :=
+  ⟨fun _ _ f _ _ _ _ _ => sameValue f, fun _ _ _ _ g hg q r e => by
+    obtain ⟨a, rfl⟩ := Quot.exists_rep q
+    obtain ⟨b, rfl⟩ := Quot.exists_rep r
+    exact Quotient.sound ((hg a).symm.trans (e.trans (hg b)))⟩
+theorem proof83 : obligation83 := ⟨True.intro, fun _ _ _ f hf => ⟨Quotient.lift f hf, fun _ => rfl⟩⟩
+theorem proof84 : obligation84 :=
+  ⟨True.intro, fun _ _ _ _ _ hg q _ => by
+    obtain ⟨a, rfl⟩ := Quot.exists_rep q
+    exact ⟨a, hg a⟩⟩
+
 end TypeSubs.Proofs

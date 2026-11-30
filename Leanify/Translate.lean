@@ -411,6 +411,11 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
         if (← whnf (← inferType x')).isAppOf ``Subtype then
           let v ← mkAppM ``Subtype.val #[x']
           if ← isDefEq v (mkApp f' x') then return v
+      -- (a constant of the vocabulary that is its argument, a reducible definition: a mark
+      -- of the reading, such as the relation that a quotient is taken by)
+      if let .const c _ := f'.getAppFn then
+        if ← isReducible c then
+          if (← whnfR (mkApp f' x')) == x' then return x' 
     -- (an element of a set: `x ∈ U`, `y ∈ f '' A`; a set given by a condition is that
     -- condition of the element)
     -- (of the set of a structure, `x ∈ ↑H`: of the structure, `x ∈ H`, which is the same
@@ -595,7 +600,18 @@ where
           if [q, p, t, u].any (fun v => e.containsFVar v.fvarId!) then pure none else pure (some e)
         catch _ => pure none
     let some Ne := Ne? | return none
-    let thm ← leanConst "the theorem of a built type" name
+    -- (the theorems of the constant, in their order: the first that says what this type is)
+    for thmName in (name.splitOn 32).filter (!·.isEmpty) do
+      let saved ← saveState
+      if let some e ← byTheorem C ls n thmName Ne cl hs k body then return some e
+      saved.restore
+    return none
+  /-- The statement by one theorem of a built type (see `builtType`). An argument of the
+  theorem that is a proposition and that nothing gives (`h : Equivalence r`, for the
+  quotient by a relation that the article defines) is a hypothesis of the statement. -/
+  byTheorem (C : Ctx) (ls : List Expr) (n : Nat) (thmName : Codes) (Ne : Expr) (cl hs : List Tm) (k : Nat) (body : Tm) :
+      TermElabM (Option Expr) := do
+    let thm ← leanConst "the theorem of a built type" thmName
     let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
     let mut conjs : Array Expr := #[]
     let mut cur := stmt
@@ -605,33 +621,48 @@ where
       | none => break
     let some (_, lhs, rhs) := cur.eq? | return none
     unless ← isDefEq rhs Ne do return none
+    let mut asked : List Expr := []
     for m in ms do
       unless ← m.mvarId!.isAssigned do
-        let some i ← synthInstance? (← inferType m) | return none
-        unless ← isDefEq m i do return none
-    let given ← conjs.mapM (instantiateMVars ·)
-    let lhs ← instantiateMVars lhs
-    if lhs.hasMVar || given.any (·.hasMVar) || !lhs.isApp then return none
-    -- Mathlib's map, and its type
-    let π := lhs.appArg!
-    let .forallE _ _ QT _ ← whnf (← inferType π) | return none
-    if QT.hasLooseBVars then return none
-    let C' := { C with bound := (n, QT) :: C.bound }
-    for c in cl do
-      match c with
-      | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
-      | .tt => pure ()
-      | _ => return none
-    let ls' := π :: QT :: ls
-    let mut keep : List Tm := []
-    for (h, j) in hs.zipIdx do
-      if j == k then continue
-      match h with
-      | .inst _ => keep := keep ++ [h]
-      | _ =>
-        let e ← term { C' with names := [] } ls' h
-        unless ← given.anyM (fun cj => isDefEq e cj) do keep := keep ++ [h]
-    some <$> hyps C' ls' keep body
+        let T ← instantiateMVars (← inferType m)
+        if (← isClass? T).isSome then
+          let some i ← synthInstance? T | return none
+          unless ← isDefEq m i do return none
+        else if (← isProp T) && !T.hasMVar then asked := asked ++ [m]
+        else return none
+    let rec under : List Expr → TermElabM (Option Expr)
+      | m :: more => do
+        let T ← instantiateMVars (← inferType m)
+        withLocalDeclD `h T fun h => do
+          m.mvarId!.assign h
+          match ← under more with
+          | some e => some <$> mkForallFVars #[h] e
+          | none => pure none
+      | [] => do
+        let given ← conjs.mapM (instantiateMVars ·)
+        let lhs ← instantiateMVars lhs
+        if lhs.hasMVar || given.any (·.hasMVar) || !lhs.isApp then return none
+        -- the map of the construction, and its type
+        let π := lhs.appArg!
+        let .forallE _ _ QT _ ← whnf (← inferType π) | return none
+        if QT.hasLooseBVars then return none
+        let C' := { C with bound := (n, QT) :: C.bound }
+        for c in cl do
+          match c with
+          | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
+          | .tt => pure ()
+          | _ => return none
+        let ls' := π :: QT :: ls
+        let mut keep : List Tm := []
+        for (h, j) in hs.zipIdx do
+          if j == k then continue
+          match h with
+          | .inst _ => keep := keep ++ [h]
+          | _ =>
+            let e ← term { C' with names := [] } ls' h
+            unless ← given.anyM (fun cj => isDefEq e cj) do keep := keep ++ [h]
+        some <$> hyps C' ls' keep body
+    under asked
   /-- The type that a set as a domain binds, stated as Lean's subtype. The sentence binds a
   type `S` with the class of an inclusion into the type of the objects and the hypothesis
   that this inclusion is injective with the elements of the set `A` as its values, said by

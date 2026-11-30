@@ -823,6 +823,7 @@ example : ∀ {α : Type} {β : Type} [((Leanify.Types.Incl β) α)], (α → β
 example : ∀ {α : Type} {β : Type} , ((α → β) → ((β → Prop) → Prop)) := @Leanify.Types.IsDomainOf
 example : ∀ {α : Type} , ((α → (α → Prop)) → Prop) := @Equivalence
 example : ∀ {α : Type} {β : Type} , ((α → β) → (α → (α → Prop))) := @Leanify.Types.relKer
+example : ∀ {α : Type} , ((α → (α → Prop)) → (α → (α → Prop))) := @Leanify.Types.relOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -1110,6 +1111,7 @@ example := @Leanify.Types.quotientGroup_built
 example := @Leanify.Types.quotientRing_built
 example := @Leanify.Types.subtype_built
 example := @Leanify.Types.quotientSetoid_built
+example := @Leanify.Types.quotientRel_built
 
 /-! ## `orthogonalpolynomials` -/
 

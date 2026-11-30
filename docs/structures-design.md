@@ -345,7 +345,11 @@ one rule for each construction of the core language:
   hypothesis that two elements have the same value where they are related, said by a
   constant that only this notation writes (`relKer`), with the theorem
   `Function.Surjective (Quotient.mk s) ∧ relKer (Quotient.mk s) = s.r`
-  (`quotientSetoid_built`);
+  (`quotientSetoid_built`). By a relation that is no such variable (one that the article
+  defines) the second theorem of the constant applies, `quotientRel_built (h : Equivalence
+  r)` for `Quotient ⟨r, h⟩`: its argument `h` is a proposition that nothing gives, and
+  becomes a hypothesis of the statement. The reading asks for the same proposition as what
+  makes the claim meaningful;
 * the type that a set binds as the domain or the codomain of a map (`$f\colon A\to Y$`,
   [writing](writing.md)) is Lean's subtype. The reading binds a type `S` of the class
   `Incl X S` (a type with a map into `X`, its inclusion `ι`; `X` is the type of the objects

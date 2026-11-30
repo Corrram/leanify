@@ -273,7 +273,9 @@ def modelsFile : List String :=
     -- (the translator reads its statement, and applies it where it fits)
     let sts := V.constStruct.filterMap fun c => if named c then some s!"example := @{Codes.toString c}" else none
     -- the theorems of the types built from types: each is there
-    let bts := V.constBuilt.filterMap fun c => if named c then some s!"example := @{Codes.toString c}" else none
+    -- (a constant may have several theorems, in their order)
+    let bts := (V.constBuilt.flatMap fun c => (c.splitOn 32).filter (!·.isEmpty)).filterMap fun c =>
+      if named c then some s!"example := @{Codes.toString c}" else none
     let cs := cs ++ cls ++ tcs ++ sts ++ bts
     -- (a field that comes with another states the other's constants again: once is enough)
     let fresh := (tys ++ cs).filter fun l => !acc.2.contains l

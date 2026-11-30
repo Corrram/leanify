@@ -147,11 +147,12 @@ subjects:
    obligation that the relation is one and that what is defined on classes does not depend
    on the representative. Begun (below): relations as variables, the quotient by a
    relation that the result binds as an equivalence relation, classes, maps on the classes
-   that are bound with their values on representatives. Open: a relation that the article
-   defines (`We write $x\sim y$ if …`), whose quotient asks for the proof that it is an
-   equivalence relation; a map that is defined by representatives, with its obligation;
-   the class as a subset; the quotient of a domain of step 1; `$G/N$` as a case of it (the
-   relation `$x^{-1}y\in N$` with the group that the classes are, step 5).
+   that are bound with their values on representatives; a relation that the article
+   defines as an object, whose quotient asks for the proof that it is an equivalence
+   relation; a map that is defined by its values on representatives, with the claim that
+   it is well defined. Open: a relation given in words or as a set of pairs; the class as
+   a subset; the quotient of a domain of step 1; `$G/N$` as a case of it (the relation
+   `$x^{-1}y\in N$` with the group that the classes are, step 5).
 3. **Pairs and tuples as a domain** (`the set of all pairs $(x,y)$ with …`).
 4. **Operations, relations and notation** that the article declares on such a domain.
 5. **A class of the vocabulary on such a domain**: the topology that a subset has from its
@@ -161,6 +162,29 @@ subjects:
 Outside this plan: recursion on the shape of an object, families of types, categories.
 
 ## Decisions
+
+Built on 2026-11-30, the two obligations of step 2.
+
+*The relation is an equivalence relation.* A relation that the article defines is an
+object (`Define a relation $\sim$ on $X$ by …`, a definition of the symbol), and the
+quotient by it is read with a mark on the relation (`relOf`, the relation itself) that is
+defined where the relation is an equivalence relation. So `Equivalence r` is part of
+`meaningfulK` of every claim about the quotient, and the translator, which finds no
+`Setoid` for the relation, takes the second theorem of the constant
+(`quotientRel_built (h : Equivalence r)`) and states the claim with `h` as a hypothesis and
+`Quotient ⟨r, h⟩`: an argument of a theorem of a built type that is a proposition and that
+nothing gives is a hypothesis of the statement. The obligation is stated under the
+variables of the result, not under its `Suppose` sentences (a claim is meaningful or not
+before its hypotheses are assumed): a relation that is an equivalence relation only under
+such a hypothesis has the hypothesis in a binder (`a map $f$ with …`).
+
+*A map defined by representatives is well defined.* `Define $g\colon A\to B$ by $φ$` is
+read as the claim that there is a map with the property `φ`, followed by a binder of every
+such map. The claim is the obligation, in the place where the article makes it, under the
+hypotheses so far, with a proof of its own (`Quotient.lift`). No description operator and
+no choice is needed: what follows holds for every map with the property, which is more
+than for a chosen one, and where the map is unique (on a quotient it is) it is the same.
+This form is not special to quotients: it is the reading of a definition by a property.
 
 Built on 2026-11-30, the quotient by an equivalence relation (the first part of step 2),
 in the way of `$G/N$`: `$X/{\sim}$` binds a set `Q` with a surjective map whose relation

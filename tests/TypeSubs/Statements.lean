@@ -217,4 +217,24 @@ example : claim77 = (∀ (X Y : Type) (s : Setoid X) (f : X → Y) (g : Quotient
 example : claim78 = (∀ (X : Type) (s : Setoid X) (g : Quotient s → Quotient s) (x : X),
     ∃ y, g (Quotient.mk s x) = Quotient.mk s y) := rfl
 
+/-! A relation that the article defines as an object: a Lean definition. The quotient by it
+takes the proof that it is an equivalence relation, `Quotient ⟨r, h⟩` -/
+
+example : @sim = fun (X Y : Type) (f : X → Y) (x y : X) => f x = f y := rfl
+example : claim79 = (∀ (X Y : Type) (f : X → Y), Equivalence (sim f)) := rfl
+example : claim80 = (∀ (X Y : Type) (f : X → Y) (h : Equivalence (sim4 f)) (x y : X),
+    Quotient.mk ⟨sim4 f, h⟩ x = Quotient.mk ⟨sim4 f, h⟩ y ↔ f x = f y) := rfl
+
+/-! A map that is defined by a property: the claim that there is such a map, and then every
+such map -/
+
+example : claim81 = (∀ (X Y : Type) (f : X → Y) (h : Equivalence (sim5 f)),
+    ∃ g : Quotient ⟨sim5 f, h⟩ → Y, ∀ x, g (Quotient.mk _ x) = f x) := rfl
+example : claim82 = (∀ (X Y : Type) (f : X → Y) (h : Equivalence (sim5 f)) (g : Quotient ⟨sim5 f, h⟩ → Y),
+    (∀ x, g (Quotient.mk _ x) = f x) → Function.Injective g) := rfl
+example : claim83 = (∀ (X Y : Type) (s : Setoid X) (f : X → Y), (∀ x y : X, s.r x y → f x = f y) →
+    ∃ g : Quotient s → Y, ∀ x, g (Quotient.mk s x) = f x) := rfl
+example : claim84 = (∀ (X Y : Type) (s : Setoid X) (f : X → Y) (g : Quotient s → Y),
+    (∀ x, g (Quotient.mk s x) = f x) → ∀ q : Quotient s, (∀ x y : X, s.r x y → f x = f y) → ∃ x, g q = f x) := rfl
+
 end TypeSubs.Stated

@@ -1199,15 +1199,18 @@ translator knows the type as the quotient of Mathlib or of Lean. -/
 def quotientBinder (kind : Nat) (g n pos : Nat) : List PTok :=
   let w (s : Codes) : PTok := ⟨.word s, pos, false⟩
   let m (t : Tok) : PTok := ⟨t, pos, true⟩
-  let q := Tok.cmd (quotName true g n (kind == 2))
-  let p := Tok.cmd (quotName false g n (kind == 2))
+  let q := Tok.cmd (quotName true g n (kind ≥ 2))
+  let p := Tok.cmd (quotName false g n (kind ≥ 2))
   [w w!"Let", m .mopen, m q, m .mclose, w w!"be", w w!"a"] ++
   (if kind == 1 then [w w!"commutative", w w!"ring"] else if kind == 0 then [w w!"group"] else [w w!"set"]) ++
   [w w!"and", w w!"let", m .mopen, m p, m (.msym 58), m (.mvar g), m (.cmd w!"to"), m q, m .mclose,
    w w!"be", w w!"a", w w!"surjective"] ++
   (if kind == 1 then [w w!"ring", w w!"homomorphism"] else if kind == 0 then [w w!"homomorphism"] else [w w!"map"]) ++
-  [w w!"with", m .mopen, m (.cmd (if kind == 2 then w!"@relquot" else w!"@quot")), m p, m (.msym 61)] ++
-  (byToks n).map m ++ [m .mclose, ⟨.punct 46, pos, false⟩]
+  [w w!"with", m .mopen, m (.cmd (if kind ≥ 2 then w!"@relquot" else w!"@quot")), m p, m (.msym 61)] ++
+  -- (`3`: by a relation that the article defines, with the obligation that it is an
+  -- equivalence relation, `\@eqrel`)
+  (if kind == 3 then [m (.cmd w!"@eqrel"), m (.msym 40)] ++ (byToks n).map m ++ [m (.msym 41)] else (byToks n).map m) ++
+  [m .mclose, ⟨.punct 46, pos, false⟩]
 
 /-- `$[x]$` as the class of `x` in a quotient by a relation: `p(x)` for the map `p` of the
 quotient. Not an interval or a pair (`[a,b]`), not an index (`[G:H]`), not after a name
@@ -1231,6 +1234,84 @@ def classBrackets (p : Tok) : Nat → Option Tok → List PTok → List PTok
         else a :: classBrackets p f (some a.tok) rest
       | [] => a :: classBrackets p f (some a.tok) rest
     else a :: classBrackets p f (some a.tok) rest
+
+/-- The formula that the tokens begin with: its tokens, and the tokens after it. -/
+def formulaAt (ts : List PTok) : Option (List PTok × List PTok) :=
+  match ts with
+  | o :: rest =>
+    if o.tok != .mopen then none else
+    let inner := rest.takeWhile fun (p : PTok) => p.tok != .mclose
+    (match rest.drop inner.length with
+    | _ :: after => some (inner, after)
+    | [] => none)
+  | [] => none
+
+/-- `Define a relation $\sim$ on $X$ by $x\sim y$ if and only if $φ$.` (`a relation $R$ …
+by $R(x,y)$ if $φ$`): the relation as an object of the article, a definition of the symbol.
+The sentence that says the same in a form that is read: `For $x\in X$ let
+${\sim}(x)=\{y\in X:φ\}$.` (the elements related to `x`). -/
+def relationDef (ts : List PTok) : Option (List PTok) := do
+  let isW (p : PTok) (w : Codes) : Bool := !p.math && p.tok == .word w
+  let ts := if ts.head?.any (fun p => isW p w!"We") then ts.drop 1 else ts
+  let d :: a :: r :: rest := ts | none
+  if !((isW d w!"Define" || isW d w!"define") && isW a w!"a" && isW r w!"relation") then none
+  let (name, rest) ← formulaAt rest
+  let on :: rest := rest | none
+  if !isW on w!"on" then none
+  let (carrier, rest) ← formulaAt rest
+  let by_ :: rest := rest | none
+  if !isW by_ w!"by" then none
+  let (lhs, rest) ← formulaAt rest
+  -- the letters of the two elements
+  let (x, y) ← match lhs.map (fun (p : PTok) => p.tok), name.map (fun (p : PTok) => p.tok) with
+    | [.mvar x, .cmd s, .mvar y], [.cmd s'] => if s == w!"sim" && s' == w!"sim" then some (x, y) else none
+    | [.mvar r, .msym 40, .mvar x, .msym 44, .mvar y, .msym 41], [.mvar r'] => if r == r' then some (x, y) else none
+    | _, _ => none
+  -- `if`, `if and only if`, `whenever`
+  let rest ← match rest with
+    | i :: a :: o :: i2 :: more =>
+      if isW i w!"if" && isW a w!"and" && isW o w!"only" && isW i2 w!"if" then some more
+      else if isW i w!"if" || isW i w!"whenever" then some (a :: o :: i2 :: more) else none
+    | i :: more => if isW i w!"if" || isW i w!"whenever" then some more else none
+    | [] => none
+  -- the condition: one formula, and the period
+  let (cond, rest) ← formulaAt rest
+  if !(rest.all fun (p : PTok) => !p.math && p.tok == .punct 46) then none
+  let pos := d.pos
+  let w (s : Codes) : PTok := ⟨.word s, pos, false⟩
+  let m (t : Tok) : PTok := ⟨t, pos, true⟩
+  let nameToks : List PTok := match name.map (fun (p : PTok) => p.tok) with
+    | [Tok.cmd _] => [m .lbrace, m (.cmd w!"sim"), m .rbrace]
+    | _ => name
+  some ([w w!"For", m .mopen, m (.mvar x), m (.cmd w!"in")] ++ carrier ++ [m .mclose, w w!"let", m .mopen] ++ nameToks ++
+    [m (.msym 40), m (.mvar x), m (.msym 41), m (.msym 61), m (.csym 123), m (.mvar y), m (.cmd w!"in")] ++ carrier ++
+    [m (.msym 58)] ++ cond ++ [m (.csym 125), m .mclose, ⟨.punct 46, pos, false⟩])
+
+/-- `Define $g\colon A\to B$ by $φ$ …`: a map that the article defines by a property (its
+values on the classes of a quotient, `$g([x])=f(x)$`). The name of the map, and the
+sentence that binds a map with that property: `Let $g\colon A\to B$ be a map with $φ$ …`.
+The sentence also claims that there is such a map: `There is a map $g\colon A\to B$ with
+$φ$ …` (`compileOneCore`). The name, that claim and the binder. -/
+def defineBy (ts : List PTok) : Option (Codes × List PTok × List PTok) := do
+  let isW (p : PTok) (w : Codes) : Bool := !p.math && p.tok == .word w
+  let ts := if ts.head?.any (fun p => isW p w!"We") then ts.drop 1 else ts
+  let d :: rest := ts | none
+  if !(isW d w!"Define" || isW d w!"define") then none
+  let (sig, rest) ← formulaAt rest
+  if !(sig.any (fun (p : PTok) => p.tok == .msym 58 || p.tok == .cmd w!"colon") &&
+      sig.any (fun (p : PTok) => p.tok == .cmd w!"to" || p.tok == .cmd w!"rightarrow")) then none
+  let by_ :: rest := rest | none
+  if !isW by_ w!"by" then none
+  let name : Codes ← match sig.map (fun (p : PTok) => p.tok) with
+    | .mvar g :: _ => some [g]
+    | .cmd n :: .lbrace :: .mvar g :: .rbrace :: _ => if Math.decorations.contains n then some (92 :: n ++ [123, g, 125]) else none
+    | .cmd n :: .mvar g :: _ => if Math.decorations.contains n then some (92 :: n ++ [123, g, 125]) else none
+    | _ => none
+  let pos := d.pos
+  let w (s : Codes) : PTok := ⟨.word s, pos, false⟩
+  let f : List PTok := [⟨.mopen, pos, true⟩] ++ sig ++ [⟨.mclose, pos, true⟩]
+  some (name, [w w!"There", w w!"is", w w!"a", w w!"map"] ++ f ++ [w w!"with"] ++ rest,
+    [w w!"Let"] ++ f ++ [w w!"be", w w!"a", w w!"map", w w!"with"] ++ rest)
 
 /-- The name of the type that is the domain of the set `a` (`domainBinder`): no letter of
 an article. -/
@@ -12153,7 +12234,7 @@ open Compile in
 uses is a variable of its result; where the sentence binds that letter itself (`For every
 group $G$, …` after `Let $G$ be a ring.` in the text), it is read without the one of the
 text. -/
-def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+def compileOneBody (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
   -- a noun of the article for a tuple (`A dynamical system is a pair $(X,T)$ where …`): the
   -- definition is read if the sentence that binds its components one by one is, in a
   -- result of its own, which leaves no trace
@@ -12209,7 +12290,10 @@ def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
       -- (by a subset that the result has bound as a normal subgroup or an ideal: the
       -- quotient by another subset is no group, and a statement about it would say nothing)
       let inScope : List BindInfo := (if c.st.proofEnv == s.ctx.env then c.st.envBinders else []) ++ c.st.fixedAt s.ctx.sec
-      let pairs := if pairs.all (fun (_, n) => Notation.quotientBy c.st.vocab.constQuot inScope n) then pairs else []
+      -- (or by a relation that the article defines as an object: the quotient is meaningful
+      -- where the relation is an equivalence relation, an obligation of the claim)
+      let defined (n : Nat) : Bool := c.st.globs.any fun (gl : Glob) => gl.key == Notation.byName n && !gl.family
+      let pairs := if pairs.all (fun (_, n) => Notation.quotientBy c.st.vocab.constQuot inScope n || defined n) then pairs else []
       -- (`$[x]$` in a result with one equivalence relation and no quotient yet: the class of
       -- `x` in the quotient by that relation, which the result binds here)
       let relMaps (c' : CState) : List Codes := (if c'.st.proofEnv == s.ctx.env then c'.st.envBinders else []).filterMap
@@ -12218,7 +12302,19 @@ def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
       let pairs := if pairs.isEmpty && classes && (relMaps c).isEmpty && s.ctx.kind != EnvKind.text then
           (match Notation.relationPairs c.st.vocab.constQuot inScope (c.st.tyVars.map fun (e : Codes × List Ty) => e.1) with
           | [p] => [p]
-          | _ => [])
+          | _ :: _ => []
+          -- (or the relation that the article has defined as the symbol `\sim`, on a type
+          -- with a capital letter)
+          | [] =>
+            let rec last2 : Nat → Ty → Option Nat
+              | _, .fn (.tvar k) (.fn (.tvar k') .prop) => if k == k' then some k else none
+              | f + 1, .fn _ b => last2 f b
+              | _, _ => none
+            (match (c.st.globs.filter fun (gl : Glob) => gl.key == w!"\\sim" && !gl.family).getLast? with
+            | some gl => (match (last2 16 gl.ty).bind fun k => (c.st.tyVars[k]?).map fun (e : Codes × List Ty) => e.1 with
+              | some [g] => if 65 ≤ g && g ≤ 90 then [(g, 8764)] else []
+              | _ => [])
+            | none => []))
         else pairs
       let pos := (s.toks.head?.map fun (p : PTok) => p.pos).getD 0
       let has (c' : CState) (g n : Nat) (rel : Bool) : Bool :=
@@ -12231,7 +12327,9 @@ def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
           match b.outcomesRev.head? with
           | some (.compiled _ _) => some { b with idx := c'.idx, outcomesRev := c'.outcomesRev, proofs := c'.proofs }
           | _ => none
-        (((bound 0).orElse fun _ => bound 1).orElse fun _ => bound 2).getD c') c
+        (if Notation.quotientBy c.st.vocab.constQuot inScope n then
+          ((bound 0).orElse fun _ => bound 1).orElse fun _ => bound 2
+         else bound 3).getD c') c
       let toks := pairs.foldl (fun (ts : List PTok) (g, n) => Notation.quotientNamed g n (has c2 g n true) (ts.length + 1) ts) s.toks
       -- (`$[x]$`: the class of `x`, where the result has one quotient by a relation)
       let toks := match relMaps c2 with
@@ -12307,6 +12405,7 @@ def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
         -- (two numbers: a fraction, which failed for a reason of its own)
         if !(inScope.any fun b => b.name == [g] && (match b.ty with | .kind _ => true | _ => false)) then r else
         if Notation.quotientBy c.st.vocab.constQuot inScope n then r else
+        if c.st.globs.any (fun (gl : Glob) => gl.key == Notation.byName n && !gl.family) then r else
         let by_ : Codes := Notation.byName n
         let msg : Codes := [36, g, 47] ++ by_ ++ [36] ++ w!" is read as a quotient where a sentence before, in the same result, has bound $" ++ by_ ++
           w!"$ as a normal subgroup of the group $" ++ [g] ++ w!"$, as an ideal of the commutative ring $" ++ [g] ++
@@ -12315,6 +12414,43 @@ def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
         { r with outcomesRev := .failed ⟨E.finding, msg⟩ :: before }
       | none => r
   | [] => r
+
+open Compile in
+/-- A sentence, read (`compileOneBody`), also in two forms that define an object by what
+is said of it:
+
+* `Define a relation $\sim$ on $X$ by $x\sim y$ if and only if $φ$.`: the relation as an
+  object of the article (`Notation.relationDef`);
+* `Define $g\colon A\to B$ by $φ$ …`: a map with the property `φ`, in a result or a proof.
+  The sentence claims that there is such a map (`There is a map $g\colon A\to B$ with
+  $φ$ …`): that is the obligation of a definition by a property, such as that a map on the
+  classes of a quotient is well defined by its values on representatives. The sentences
+  after it are about every map with the property (`Let $g\colon A\to B$ be a map with
+  $φ$ …`): no map is chosen, so nothing depends on which one it is. -/
+def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let r := compileOneBody envs c s
+  match r.outcomesRev.head? with
+  | some (.compiled _ _) => r
+  | _ =>
+    match Notation.relationDef s.toks with
+    | some toks =>
+      let r2 := compileOneBody envs c { s with toks := toks }
+      (match r2.outcomesRev.head? with
+      | some (.compiled _ _) => r2
+      | _ => r)
+    | none =>
+      match (if s.ctx.kind == EnvKind.text then none else Notation.defineBy s.toks) with
+      | none => r
+      | some (_, exists_, binder) =>
+        -- (the claim that there is such a map, under the hypotheses so far; then the map)
+        let r1 := compileOneBody envs c { s with toks := exists_ }
+        match r1.outcomesRev with
+        | .compiled cs1 ds1 :: _ =>
+          let r2 := compileOneBody envs { r1 with idx := c.idx, outcomesRev := c.outcomesRev } { s with toks := binder }
+          (match r2.outcomesRev with
+          | .compiled cs2 ds2 :: _ => { r2 with outcomesRev := .compiled (cs1 ++ cs2) (ds1 ++ ds2) :: c.outcomesRev }
+          | _ => r)
+        | _ => r
 
 open Compile in
 /-- A sentence, read (`compileOneCore`). After a sentence of a result that has a set as the
