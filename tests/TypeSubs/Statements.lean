@@ -81,4 +81,39 @@ same words of a subset of the set (`a finite subgroup`) -/
 example : claim31 = (∀ (G : Type) [Group G] (H : Set G), IsSubgroup H ∧ H.Finite → ∀ [Infinite G],
     IsSubgroup H ∧ ¬∀ g : G, g ∈ H) := rfl
 
+/-! ## A noun of types inside a noun phrase (`of a commutative ring`) is one more type; the words
+about ideals, the characteristic and the number of elements -/
+
+example : claim32 = (∀ (R : Type) [CommRing R] (M : Set R), IsMaximalIdealOf Set.univ M →
+    IsPrimeIdealOf Set.univ M) := rfl
+example : claim33 = (∀ (R : Type) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] (P : Set R),
+    (IsPrimeIdealOf Set.univ P ∧ ∃ x ∈ P, ¬x = 0) → IsMaximalIdealOf Set.univ P) := rfl
+example : claim34 = (∀ (G : Type) [Group G] (H : Set G), (IsSubgroup H ∧ IsSubgroup H ∧ ∀ g ∈ H, g = 1) →
+    IsNormalIn Set.univ H) := rfl
+example : claim35 = (∀ (p : ℝ), Leanify.Prelude.isInt p ∧ 0 < p → ∀ (K : Type) [Field K], charOf K = p →
+    charOn (Set.univ : Set K) = p) := rfl
+example : claim36 = (∀ (G : Type) [Group G], 0 < cardOf (Set.univ : Set G) →
+    Leanify.Prelude.isInt (cardOf (Set.univ : Set G)) → 2 ≤ cardOf (Set.univ : Set G) →
+    (∀ (a b : ℝ), (Leanify.Prelude.isNat a ∧ Leanify.Prelude.isNat b) ∧ a * b = cardOf (Set.univ : Set G) →
+      a = 1 ∨ b = 1) → IsCyclic G) := rfl
+example : claim37 = (∀ (G : Type) [Group G] (g : G), 0 < orderOfElt g ∧ orderOfElt g ≤ 2 → g ^ 2 = 1) := rfl
+
+/-! ## Sums and products of subsets -/
+
+example : claim38 = (∀ (R : Type) [CommRing R] (I : Set R), IsIdealOf Set.univ I → ∀ (J : Set R),
+    IsIdealOf Set.univ J → IsIdealOf Set.univ (setAdd I J)) := rfl
+example : claim39 = (∀ (G : Type) [Group G] (H : Set G), IsSubgroup H → ∀ (N : Set G),
+    IsNormalIn Set.univ N → IsSubgroup (setMul H N)) := rfl
+
+/-! ## Sets and maps -/
+
+example : claim40 = (∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] (S : Set H),
+    IsOrthonormalSet S → ∀ (x y : H), (x ∈ S ∧ y ∈ S) ∧ ¬x = y → inner ℝ x y = 0) := rfl
+example : claim41 = (∀ (X : Type) [MetricSpace X] (Y : Type) [MetricSpace Y] (f : X → Y),
+    IsLipschitz f → UniformContinuous f) := rfl
+example : claim42 = (∀ (X : Type) [MetricSpace X] (f : X → X), IsContraction f → Continuous f) := rfl
+example : claim43 = (∀ (X : Type) [MetricSpace X] (Y : Type) [MetricSpace Y] (f : X → Y),
+    Isometry f → Function.Injective f) := rfl
+example : claim44 = (∀ (G : Type) [Group G] (φ : G → G), IsGroupHom φ ∧ Function.Bijective φ → φ 1 = 1) := rfl
+
 end TypeSubs.Stated

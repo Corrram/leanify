@@ -134,6 +134,9 @@ def Tm.eraseAt (t : Tm) : Tm :=
     -- keeps them, `\operatorname{Isomorphic}(G,H)`)
     | .app (.constAt i _) x => .app (.const i) (go x)
     | .constAt i (t1 :: t2 :: more) => .constAt i (t1 :: t2 :: more)
+    -- (a constant of one type that is said of no object, the characteristic of a ring: the
+    -- type is all that says of which, `\operatorname{char}(K)`)
+    | .constAt i [t] => .constAt i [t]
     | .constAt i _ => .const i
     -- (a definition at other types, said of an object: the object shows the type; a notion
     -- of types keeps its type, `\operatorname{reduced}(R)`)

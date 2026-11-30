@@ -3,6 +3,8 @@ import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.RingTheory.PrincipalIdealDomain
+import Mathlib.Algebra.Group.Subgroup.Pointwise
 
 /-! # Proofs of the claims of `article.tex`
 
@@ -94,16 +96,8 @@ theorem proof19 : obligation19 := ⟨True.intro, fun G _ H _ φ hφ => by
   obtain ⟨ψ, rfl⟩ := hφ
   exact ⟨ψ.range, MonoidHom.coe_range ψ⟩⟩
 theorem proof20 : obligation20 := ⟨True.intro, fun _ _ _ h => h.1⟩
-theorem proof21 : obligation21 := ⟨True.intro, fun R _ M h => by
-  obtain ⟨hI, hne, hmax⟩ := h
-  obtain ⟨J, rfl⟩ := isIdealOf_univ.mp hI
-  have hJ : J.IsMaximal := by
-    rw [Ideal.isMaximal_def]
-    refine ⟨fun h => hne (by rw [h]; rfl), fun K hK => ?_⟩
-    rcases hmax K (isIdealOf_univ.mpr ⟨K, rfl⟩) (SetLike.coe_subset_coe.mpr hK.le) with h | h
-    · exact absurd (SetLike.coe_injective h) hK.ne'
-    · exact SetLike.coe_injective (by rw [h]; rfl)
-  exact ⟨hI, hne, fun a _ b _ hab => hJ.isPrime.mem_or_mem hab⟩⟩
+theorem proof21 : obligation21 := ⟨True.intro, fun _ _ _ h =>
+  isPrimeIdealOf_univ.mpr (let ⟨J, hJ, e⟩ := isMaximalIdealOf_univ.mp h; ⟨J, hJ.isPrime, e⟩)⟩
 theorem proof22 : obligation22 := ⟨True.intro, fun R _ I hI J hJ => by
   obtain ⟨A, rfl⟩ := isIdealOf_univ.mp hI
   obtain ⟨B, rfl⟩ := isIdealOf_univ.mp hJ
@@ -130,5 +124,67 @@ theorem proof30 : obligation30 := ⟨True.intro, fun R _ e h => by
   abel⟩
 theorem proof31 : obligation31 := ⟨True.intro, fun _ _ _ h _ =>
   ⟨h.1, fun hall => Set.infinite_univ (h.2.subset fun g _ => hall g)⟩⟩
+
+theorem proof32 : obligation32 := ⟨True.intro, fun _ _ _ h =>
+  isPrimeIdealOf_univ.mpr (let ⟨J, hJ, e⟩ := isMaximalIdealOf_univ.mp h; ⟨J, hJ.isPrime, e⟩)⟩
+theorem proof33 : obligation33 := ⟨True.intro, fun R _ _ _ P h => by
+  obtain ⟨hp, x, hx, hx0⟩ := h
+  obtain ⟨J, hJ, rfl⟩ := isPrimeIdealOf_univ.mp hp
+  have := hJ
+  refine isMaximalIdealOf_univ.mpr ⟨J, IsPrime.to_maximal_ideal (fun hbot => hx0 ?_), rfl⟩
+  rw [hbot] at hx
+  simpa using hx⟩
+theorem proof34 : obligation34 := ⟨True.intro, fun G _ H h => by
+  obtain ⟨⟨K, rfl⟩, -, h⟩ := h
+  exact isNormalIn_univ.mpr ⟨K, ⟨fun n hn g => by rw [h n hn]; simp⟩, rfl⟩⟩
+theorem proof35 : obligation35 := ⟨fun _ _ _ _ _ => ⟨⊤, Subring.coe_top⟩, fun _ _ _ _ h => h⟩
+theorem proof36 : obligation36 := ⟨True.intro, fun G _ _ _ h2 hfac => by
+  have hc : cardOf (Set.univ : Set G) = (Nat.card G : ℝ) := by simp [cardOf, Set.ncard_univ]
+  rw [hc] at h2 hfac
+  have hp : (Nat.card G).Prime := by
+    rw [Nat.prime_def]
+    refine ⟨by exact_mod_cast h2, fun m ⟨k, hk⟩ => ?_⟩
+    rcases hfac m k ⟨⟨⟨m, rfl⟩, ⟨k, rfl⟩⟩, by exact_mod_cast hk.symm⟩ with h | h
+    · left
+      exact_mod_cast h
+    · right
+      have : k = 1 := by exact_mod_cast h
+      rw [hk, this, mul_one]
+  have := Fact.mk hp
+  exact isCyclic_of_prime_card rfl⟩
+theorem proof37 : obligation37 := ⟨True.intro, fun G _ g h => by
+  have h1 : 0 < orderOf g := by
+    have := h.1
+    simp only [orderOfElt] at this
+    exact_mod_cast this
+  have h2 : orderOf g ≤ 2 := by
+    have := h.2
+    simp only [orderOfElt] at this
+    exact_mod_cast this
+  have hd : orderOf g ∣ 2 := by
+    interval_cases (orderOf g) <;> simp
+  exact orderOf_dvd_iff_pow_eq_one.mp hd⟩
+theorem proof38 : obligation38 := ⟨True.intro, fun R _ I hI J hJ => by
+  obtain ⟨A, rfl⟩ := isIdealOf_univ.mp hI
+  obtain ⟨B, rfl⟩ := isIdealOf_univ.mp hJ
+  exact isIdealOf_univ.mpr ⟨A ⊔ B, by ext x; simp [setAdd, Submodule.mem_sup]⟩⟩
+open Pointwise in
+theorem proof39 : obligation39 := ⟨True.intro, fun G _ H hH N hN => by
+  obtain ⟨A, rfl⟩ := hH
+  obtain ⟨B, hB, rfl⟩ := isNormalIn_univ.mp hN
+  have := hB
+  refine ⟨A ⊔ B, ?_⟩
+  rw [Subgroup.mul_normal]
+  ext x
+  simp [setMul, Set.mem_mul]⟩
+theorem proof40 : obligation40 := ⟨True.intro, fun H _ _ S h x y hxy => by
+  have h' : Orthonormal ℝ (fun z : S => (z : H)) := h
+  exact h'.2 (show (⟨x, hxy.1.1⟩ : S) ≠ ⟨y, hxy.1.2⟩ from fun e => hxy.2 (congrArg Subtype.val e))⟩
+theorem proof41 : obligation41 := ⟨True.intro, fun _ _ _ _ _ ⟨_, hK⟩ => hK.uniformContinuous⟩
+theorem proof42 : obligation42 := ⟨True.intro, fun _ _ _ ⟨_, _, hK⟩ => hK.continuous⟩
+theorem proof43 : obligation43 := ⟨True.intro, fun _ _ _ _ _ h => h.injective⟩
+theorem proof44 : obligation44 := ⟨True.intro, fun G _ φ h => by
+  obtain ⟨⟨ψ, rfl⟩, -⟩ := h
+  exact ψ.map_one⟩
 
 end TypeSubs.Proofs

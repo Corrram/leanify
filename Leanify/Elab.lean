@@ -2840,6 +2840,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         | none => pure (D, fty)
       | none => do
       let a ← term f sc pf x; let b ← term f sc pf y
+      -- (`HK` of two sets of elements of a type that the article binds: the products of their
+      -- elements, where the vocabulary has them; a set is said of no set)
+      if let .fn (.tvar _) .prop := a.2 then
+        if a.2 == b.2 && (← method a.2 .mul).isSome then
+          return ← callMethod a.2 .mul [a.1, b.1]
       if let some r ← applyOp a b then return r
       -- (two real functions, or a number and a real function: the product value by value,
       -- `pq` of two polynomials, `2p`)
@@ -4888,6 +4893,11 @@ where
         -- (a set that a sentence binds: `Let $S$ be a compact set`, then `$x\in S$`)
         if let some (i, .fn a .prop) := lookupLocal sc n then
           return ← memberOf (.loc i) x a
+        -- (a type that the article binds, `$1\in R$`, `$gh\in G$`: an element of the type is
+        -- in it, and that is all the formula says)
+        if let some (_, .kind k) := lookupLocal sc n then
+          let _ ← memberOf (.lam (.tvar k) .tt .tt) x (.tvar k)
+          return .tt
         match ← lookupGlob n, builtinConst n with
         | none, some (p, .fn a .prop) => do let x' ← coerce x.1 x.2 a; pure (.app p x')
         | _, _ =>

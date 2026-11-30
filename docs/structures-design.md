@@ -242,7 +242,7 @@ A subgroup of a type that the article binds is a **subset**, as a subspace is: `
 with the hypothesis `∃ K : Subgroup G, ↑K = H` (`Leanify.Types.IsSubgroup`). So everything
 that is said of sets is said of it (`g ∈ H`, `H ∩ K`, `H ⊆ K`, `φ(H)`, `|H|`), no type is
 built from a type, and a proof takes Mathlib's subgroup out of the hypothesis (`obtain ⟨K,
-rfl⟩ := h`) and uses its lemmas. `tests/TypeSubs` reads 32 claims so, compares each with the
+rfl⟩ := h`) and uses its lemmas. `tests/TypeSubs` reads 45 claims so, compares each with the
 statement written by hand and proves each from Mathlib (Lagrange's theorem is
 `Subgroup.index_mul_card`).
 
@@ -252,7 +252,8 @@ statement written by hand and proves each from Mathlib (Lagrange's theorem is
   elements of `S` (`IsIdealOf S I`), a unit *of `S`* has its inverse in `S`, a proper
   subgroup *of `H`* is not all of `H`. Reading these as "a normal subgroup of `G` that lies
   in `H`" would be another statement. Of the whole type they are Mathlib's notions, by a
-  lemma of the model (`isNormalIn_univ`, `isIdealOf_univ`, `isUnitIn_univ`).
+  lemma of the model (`isNormalIn_univ`, `isIdealOf_univ`, `isPrimeIdealOf_univ`,
+  `isMaximalIdealOf_univ`, `isUnitIn_univ`).
 * **Said of a subject without the complement, the noun is said of the whole type** (`$N$ is
   a normal subgroup`, `$x$ is a unit`): the subject has a type. In a binder the letter has
   none yet, and the complement gives it; without one the finding asks for it.
@@ -369,11 +370,10 @@ nothing: the statements are the same terms, and the comparisons by `rfl` do not 
   encoding of their fields.
 * **`structures` itself** is as it was: an article that names both fields is read by the
   one whose words fit. Of the 502 sentences of its test article, the field `types` reads
-  304 (194 before subgroups, ideals and units were read). The rest waits for the types
-  built from types, for a noun of types inside another noun phrase (`a subgroup of a cyclic
-  group`), for a vector space whose field is not named, and for the words of that field
-  that `types` does not have yet (field extensions, the characteristic, Sylow subgroups,
-  orthonormal sets, contractions).
+  342 (194 before subgroups, ideals and units were read). The rest waits for the types
+  built from types, for a vector space whose field is not named, and for the words of that
+  field that `types` does not have yet (field extensions, Sylow subgroups and `p`-groups,
+  polynomials, fixed points, geodesic spaces).
 
 ## Order of work
 
@@ -392,8 +392,9 @@ nothing: the statements are the same terms, and the comparisons by `rfl` do not 
    types that the article defines, classes of Mathlib as properties of a type.
 3. **The field `structures` on this core**, its test articles unchanged in what they
    read. Begun: subgroups, normal subgroups, ideals, subrings and units, orders, indices,
-   the centre, kernels (`tests/TypeSubs`). Next: quotients and polynomial rings as types
-   built from types, a noun of types inside a noun phrase, field extensions.
+   the centre, kernels, the characteristic, sums and products of subsets
+   (`tests/TypeSubs`). Next: quotients and polynomial rings as types built from types
+   ([proposal](types-from-types.md)), field extensions.
 4. **Nouns of the sample**, a line each. Done: normed, Banach, inner product and Hilbert
    spaces over the real numbers (`‖x‖`, `c • x`, `inner ℝ x y`, linear maps), and ordered
    sets (`≤`, bounds, least upper bounds, monotone maps); and, with `tests/TypeModules`,

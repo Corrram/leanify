@@ -86,6 +86,9 @@ import Mathlib.RingTheory.Ideal.Prime
 import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.Algebra.Prime.Defs
 import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-! # The meaning of the field `types`
 
@@ -307,6 +310,28 @@ def kerOf [Group α] [Group β] (f : α → β) : Set α := {x | f x = 1}
 to `0` (the set of Mathlib's `RingHom.ker`, `LinearMap.ker`). -/
 def kerZero [AddCommGroup α] [AddCommGroup β] (f : α → β) : Set α := {x | f x = 0}
 
+/-- The characteristic of a ring (Mathlib's `ringChar`). The ring is written out, since no
+argument names it. -/
+noncomputable def charOf (α : Type) [Ring α] : ℝ := (ringChar α : ℝ)
+/-- The characteristic of a subring, which is that of the ring: `\operatorname{char}(K)` of
+the whole ring or of a subring of it. The claim asks that the set is a subring. -/
+noncomputable def charOn [Ring α] (_ : Set α) : ℝ := (ringChar α : ℝ)
+/-- The sums `a + b` of an element of the one set and an element of the other: `I + J` of two
+ideals or subspaces (Mathlib's pointwise sum of sets). -/
+def setAdd [Add α] (s t : Set α) : Set α := {x | ∃ a ∈ s, ∃ b ∈ t, a + b = x}
+/-- The products `a * b` of an element of the one set and an element of the other: `HK` of two
+subgroups (Mathlib's pointwise product of sets). -/
+def setMul [Mul α] (s t : Set α) : Set α := {x | ∃ a ∈ s, ∃ b ∈ t, a * b = x}
+/-- The elements of a subset of an inner product space are orthonormal (Mathlib's
+`Orthonormal`, of the family of its elements). -/
+def IsOrthonormalSet [NormedAddCommGroup α] [InnerProductSpace ℝ α] (s : Set α) : Prop :=
+  Orthonormal ℝ (fun x : s => (x : α))
+/-- A Lipschitz map of metric spaces: with some constant (Mathlib's `LipschitzWith`). -/
+def IsLipschitz [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := ∃ K : NNReal, LipschitzWith K f
+/-- A contraction of metric spaces: Lipschitz with a constant less than `1`. -/
+def IsContraction [MetricSpace α] [MetricSpace β] (f : α → β) : Prop :=
+  ∃ K : NNReal, K < 1 ∧ LipschitzWith K f
+
 /-! Of the whole type, these are Mathlib's notions. -/
 
 theorem isNormalIn_univ [Group α] {N : Set α} :
@@ -333,5 +358,40 @@ theorem isIdealOf_univ [CommRing α] {I : Set α} :
   · rintro ⟨J, rfl⟩
     exact ⟨⟨J.toAddSubgroup, rfl⟩, Set.subset_univ _,
       fun s _ a ha => ⟨J.mul_mem_left s ha, J.mul_mem_right s ha⟩⟩
+
+theorem isPrimeIdealOf_univ [CommRing α] {I : Set α} :
+    IsPrimeIdealOf Set.univ I ↔ ∃ J : Ideal α, J.IsPrime ∧ (J : Set α) = I := by
+  constructor
+  · rintro ⟨hI, hne, hmul⟩
+    obtain ⟨J, rfl⟩ := isIdealOf_univ.mp hI
+    exact ⟨J, Ideal.isPrime_iff.mpr ⟨fun h => hne (by rw [h]; rfl),
+      fun {x y} h => hmul x (Set.mem_univ x) y (Set.mem_univ y) h⟩, rfl⟩
+  · rintro ⟨J, hJ, rfl⟩
+    exact ⟨isIdealOf_univ.mpr ⟨J, rfl⟩,
+      fun h => hJ.ne_top ((Ideal.eq_top_iff_one J).mpr (show (1 : α) ∈ (J : Set α) from h ▸ Set.mem_univ 1)),
+      fun a _ b _ h => hJ.mem_or_mem h⟩
+
+theorem isMaximalIdealOf_univ [CommRing α] {I : Set α} :
+    IsMaximalIdealOf Set.univ I ↔ ∃ J : Ideal α, J.IsMaximal ∧ (J : Set α) = I := by
+  constructor
+  · rintro ⟨hI, hne, hmax⟩
+    obtain ⟨J, rfl⟩ := isIdealOf_univ.mp hI
+    refine ⟨J, ?_, rfl⟩
+    rw [Ideal.isMaximal_def]
+    refine ⟨fun h => hne (by rw [h]; rfl), fun K hK => ?_⟩
+    rcases hmax K (isIdealOf_univ.mpr ⟨K, rfl⟩) (SetLike.coe_subset_coe.mpr hK.le) with h | h
+    · exact absurd (SetLike.coe_injective h) hK.ne'
+    · exact SetLike.coe_injective (by rw [h]; rfl)
+  · rintro ⟨J, hJ, rfl⟩
+    refine ⟨isIdealOf_univ.mpr ⟨J, rfl⟩,
+      fun h => hJ.ne_top ((Ideal.eq_top_iff_one J).mpr (show (1 : α) ∈ (J : Set α) from h ▸ Set.mem_univ 1)),
+      fun S hS hle => ?_⟩
+    obtain ⟨K, rfl⟩ := isIdealOf_univ.mp hS
+    by_cases hK : K = ⊤
+    · right
+      rw [hK]
+      rfl
+    · left
+      rw [hJ.eq_of_le hK (SetLike.coe_subset_coe.mp hle)]
 
 end Leanify.Types

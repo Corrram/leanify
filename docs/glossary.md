@@ -2074,6 +2074,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | commutative group | (Mathlib `CommGroup`) |
 | ring | with a `1` (Mathlib `Ring`) |
 | commutative ring | (Mathlib `CommRing`) |
+| unital ring | a ring with a `1`, as every ring here (Mathlib `Ring`) |
 | field | (Mathlib `Field`) |
 | topological space | (Mathlib `TopologicalSpace`) |
 | space | a topological space, after an adjective of one: `compact Hausdorff space` |
@@ -2235,9 +2236,18 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | abelian | said of a type with a multiplication (`$G$ is abelian`): `∀ a b, a * b = b * a` |
 | commutative | said of a type with a multiplication (`$R$ is commutative`): `∀ a b, a * b = b * a` |
 | abelian | of a Lie algebra: `[a,b] = 0` for all `a`, `b` (Mathlib `IsLieAbelian`) |
+| with identity | of a ring: it has a `1`, as every ring here (Mathlib `Monoid`) |
+| with unity | as `with identity` |
+| with $1$ | `a ring with $1$`: as `with identity` |
 | nonabelian | of a group: `a * b ≠ b * a` for some `a`, `b` |
 | non-abelian | as `nonabelian` |
 | noncommutative | of a ring: `a * b ≠ b * a` for some `a`, `b` |
+| of prime order | of a group: finite, with a prime number of elements |
+| of odd order | finite, with an odd number of elements |
+| of even order | finite, with an even number of elements |
+| of squarefree order | finite, with a number of elements that no square but `1` divides (Mathlib `Squarefree`) |
+| of characteristic $x$ | of a ring or a field: its characteristic is `p` (Mathlib `ringChar R = p`) |
+| of positive characteristic | (Mathlib `0 < ringChar R`) |
 | of order $x$ | of a group: it has `n` elements (Mathlib `Nat.card G = n`); with `finite` where `n` may be `0` |
 | with $x$ elements | (Mathlib `Nat.card G = n`) |
 | isomorphic to $x$ | of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`) |
@@ -2290,6 +2300,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | ideal | α → Prop | of a ring: an additive subgroup that the multiplication by every element keeps, from both sides (of a commutative ring: Mathlib `Ideal R`); of a subring, with the elements of the subring |
 | prime ideal | α → Prop | of a commutative ring (Mathlib `Ideal.IsPrime`) |
 | maximal ideal | α → Prop | of a commutative ring (Mathlib `Ideal.IsMaximal`) |
+| orthonormal subset | α → Prop | of an inner product space (Mathlib `Orthonormal`) |
+| orthonormal set | α → Prop | (Mathlib `Orthonormal`) |
 | unit | α | of a ring or a monoid: an element with an inverse (Mathlib `IsUnit`); of a subring, with its inverse in the subring |
 | map | α → β | a map from one type to another, where its signature was stated before: `$f$ is an open map` |
 | function | α → β | as `map` |
@@ -2299,9 +2311,19 @@ maps `α → β`, between two such types (or from one into the numbers):
 | homeomorphism | α → β | of topological spaces (Mathlib `IsHomeomorph`) |
 | topological embedding | α → β | (Mathlib `Topology.IsEmbedding`) |
 | isometry | α → β | of metric spaces: it keeps the distances (Mathlib `Isometry`) |
+| isometric embedding | α → β | a map of metric spaces that keeps the distances (Mathlib `Isometry`) |
+| lipschitz map | α → β | of metric spaces: `d(f x, f y) ≤ K d(x, y)` for some `K` (Mathlib `LipschitzWith`) |
+| lipschitz function | α → β | (Mathlib `LipschitzWith`) |
+| contraction | α → β | of metric spaces: Lipschitz with a constant less than `1` |
+| endomorphism | α → α | of a group: a homomorphism from it to itself |
+| automorphism | α → α | of a group: a bijective homomorphism from it to itself |
 | monoid homomorphism | α → β | of monoids: `f` is the map of a `M →* N` of Mathlib (`f 1 = 1` and `f (x * y) = f x * f y`) |
 | homomorphism | α → β | of groups: `f` is the map of a `G →* H` of Mathlib |
 | group homomorphism | α → β | `f` is the map of a `G →* H` of Mathlib |
+| homomorphism of groups | α → β | `f` is the map of a `G →* H` of Mathlib |
+| isomorphism of groups | α → β | a bijective homomorphism of groups |
+| homomorphism of rings | α → β | `f` is the map of a `R →+* S` of Mathlib |
+| isomorphism of rings | α → β | a bijective homomorphism of rings |
 | isomorphism | α → β | of groups: a bijective homomorphism |
 | group isomorphism | α → β | a bijective group homomorphism |
 | homomorphism | α → β | of rings: `f` is the map of a `R →+* S` of Mathlib |
@@ -2341,7 +2363,20 @@ maps `α → β`, between two such types (or from one into the numbers):
 | of finite index | α → Prop | of a subgroup: finitely many cosets (Mathlib `Subgroup.FiniteIndex`) |
 | of order $x$ | α → Prop | of a subgroup or a subset: it has `n` elements (Mathlib `Set.ncard`) |
 | of order $x$ | α | of an element of a group or a monoid (Mathlib `orderOf`) |
+| of order at most $x$ | α | of an element: of finite order `≤ n` (Mathlib `orderOf`) |
+| of order at most $x$ | α → Prop | of a subgroup or a subset: finite, with at most `n` elements |
 | of finite order | α | of an element: some positive power of it is `1` (Mathlib `IsOfFinOrder`) |
+| prime | α → Prop | said of a subset of a commutative ring (`$I$ is prime`): a prime ideal of the ring |
+| maximal | α → Prop | said of a subset of a commutative ring (`$I$ is maximal`): a maximal ideal of the ring |
+| nonzero | α → Prop | of an ideal or a subset of a type with a zero: it has an element other than `0` |
+| trivial | α → Prop | of a subgroup: its only element is `1` |
+| nontrivial | α → Prop | of a subgroup: it has an element other than `1` |
+| orthonormal | α → Prop | of a subset of an inner product space (Mathlib `Orthonormal`) |
+| orthogonal | α → Prop | of a subset of an inner product space: two different elements have inner product `0` |
+| lipschitz | α → β | of a map between metric spaces (Mathlib `LipschitzWith`, for some constant) |
+| lipschitz continuous | α → β | (Mathlib `LipschitzWith`) |
+| of prime order | α → Prop | of a subgroup or a subset: a prime number of elements |
+| of prime order | α | of an element (Mathlib `orderOf`) |
 | finite | α → Prop | of a subset: it has finitely many elements (Mathlib `Set.Finite`) |
 | infinite | α → Prop | of a subset (Mathlib `Set.Infinite`) |
 | nonempty | α → Prop | of a subset: it has an element (Mathlib `Set.Nonempty`) |
@@ -2390,6 +2425,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | range of $a$ | (α → β) → β → Prop | (Mathlib `Set.range`) |
 | kernel of $a$ | (α → β) → α → Prop | of a homomorphism of groups: the set of the elements that it sends to `1` |
 | kernel of $a$ | (α → β) → α → Prop | of a linear map between two modules or vector spaces: the set of the elements that it sends to `0` |
+| characteristic of $a$ | (α → Prop) → ℝ | of a ring or a field, or of a subring: also `\operatorname{char}(K)` (Mathlib `ringChar`) |
 | identity of $a$ | (α → Prop) → α | of a group or a monoid: its `1` |
 | identity element of $a$ | (α → Prop) → α | its `1` |
 | neutral element of $a$ | (α → Prop) → α | its `1` |
@@ -2423,6 +2459,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\lvert x\rvert$ | α → Prop | `\|G\|`, `\lvert H\rvert` of a group or a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`) |
 | $\operatorname{@bracket}$ | α → Prop | `[G:H]`: the index of a subgroup `H` in a group or a subgroup `G` (Mathlib `Subgroup.index`) |
 | $\operatorname{Z}$ | α → Prop | `Z(G)`: the centre of a group |
+| $\operatorname{char}$ | α → Prop | `\operatorname{char}(K)`: the characteristic of a ring or a field (Mathlib `ringChar`) |
+| $+$ | α → Prop | `I+J` of two subsets of a type with an addition (two ideals, two subspaces): the sums `a + b` (Mathlib `I + J` of sets) |
+| $\cdot$ | α → Prop | `HK` of two subsets of a type with a multiplication (two subgroups): the products `h k` (Mathlib `H * K` of sets) |
 | $\ker$ | α → β | `\ker\varphi` of a map of groups: the elements that it sends to `1` (Mathlib `MonoidHom.ker`, as a set) |
 | $\ker$ | α → β | `\ker\varphi` of a map of rings or of modules: the elements that it sends to `0` (Mathlib `RingHom.ker`, `LinearMap.ker`, as a set) |
 | $\operatorname{im}$ | α → β | `\operatorname{im}\varphi`: the set of the values of a map (Mathlib `Set.range`) |

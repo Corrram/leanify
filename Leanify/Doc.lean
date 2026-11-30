@@ -2700,6 +2700,11 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   let V := (← get).vocab
   let G := V.generic
   if G.kinds.isEmpty then return none
+  -- (`a given group`, `an arbitrary ring`: the words say how the type is chosen, not what it is)
+  let np := match np with
+    | .w w :: c :: rest =>
+      if (w == w!"arbitrary" || w == w!"given" || w == w!"fixed") && (match c with | .w _ => true | _ => false) then c :: rest else np
+    | _ => np
   -- a noun of types over another type of the article (`a vector space $V$ over $K$`, `a
   -- $K$-vector space $V$`, `an $R$-module $M$`): the letter of the other type, apart
   let preps : List Codes := (G.kinds.flatMap fun n => (n.arg.map (·.1)).getD []).eraseDups

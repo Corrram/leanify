@@ -32,6 +32,7 @@ nav:
   - Status and roadmap: roadmap.md
   - Closing the gap to Mathlib: mathlib-coverage.md
   - Types with structure in the core: structures-design.md
+  - "Types built from types: a proposal": types-from-types.md
 
 theme:
   name: material

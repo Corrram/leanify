@@ -1,0 +1,138 @@
+# Types built from types: a proposal
+
+This page proposes how the core reads `G/N`, `R/I`, `R[x]`, `X\times Y` and a subgroup
+spoken of as a group. Nothing of it is built. It is written to be decided on: the
+[design of types with structure](structures-design.md) stops at these. In the test
+article of `structures` about 20 of the 505 sentences use them, a small part of the 160
+that the field `types` does not read yet; their weight is elsewhere: no article about
+groups, rings or modules goes far without a quotient.
+
+## What is asked
+
+| The article | The statement a reader of Mathlib expects |
+| --- | --- |
+| `Let $N$ be a normal subgroup of $G$. Then $G/N$ is abelian if and only if …` | `∀ (G : Type) [Group G] (N : Subgroup G) [N.Normal], (∀ a b : G ⧸ N, a * b = b * a) ↔ …` |
+| `Then $R/I$ is a field if and only if $I$ is a maximal ideal.` | `IsField (R ⧸ I) ↔ I.IsMaximal` |
+| `Let $K$ be a field. Then $K[x]$ is a principal ideal domain.` | `IsPrincipalIdealRing (Polynomial K)` |
+| `Then $G/\ker\varphi$ is isomorphic to $\operatorname{im}\varphi$.` | `Nonempty (G ⧸ φ.ker ≃* φ.range)` |
+| `Then $X\times Y$ is compact.` | `CompactSpace (X × Y)` |
+
+Three things are new in these. A type is **built** (`Polynomial K`, `X × Y`). A type
+**depends on an object** of the article (`G ⧸ N` on `N`). And a subset is **used as a
+type** (`φ.range` as a group).
+
+## Why the core does not have them
+
+The core's types are simple: `tvar n` is the `n`-th type that the article binds, and no
+type contains a term. That is what makes a type the same type in every sentence (terms
+have positions in a scope, types have numbers) and keeps substitution in types trivial.
+`G ⧸ N` contains the term `N`. Putting terms into types would make `Ty` and `Tm` one
+mutual definition: every function of the core that walks a term (some forty, with their
+proofs in `Readable` and `Denote`) would walk types too, and two types would be equal up
+to the equality of terms. That is a rewrite of the core for three notations.
+
+## The proposal: a type that the result defines
+
+**A built type is a type that the result binds, with the object it is built from as its
+definition.** Where a result first writes `G/N`, it binds one more type `Q` with the
+classes that the vocabulary gives it (a group) and its structure map `π : G → Q`, under
+one hypothesis that says what it is: `π` is a surjective homomorphism with kernel `N`.
+Every later `G/N` of the result is that `Q`, and `\bar g`, `gN`, `g+I` is `π g`.
+
+In the core nothing changes. `Q` is a `tvar` like every other, bound by a binder like
+every other; the hypothesis is written with constants that the field has since the last
+step (`IsGroupHom`, `Function.Surjective`, `kerOf`). The reader, the elaborator, the scope
+rules and the audit read it without knowing that it is a quotient.
+
+**In Lean, the translator writes Mathlib's type where the binder has a definition.** A
+binder with a definition is not stated as `∀ (Q : Type) [Group Q] (π : G → Q), …`. The
+translator puts Mathlib's object in its place:
+
+| The article | In the core: a bound type with | In Lean |
+| --- | --- | --- |
+| `G/N`, `the quotient of $G$ by $N$` | `π : G → Q`, a surjective homomorphism with kernel `N` | `G ⧸ Subgroup.normalClosure N`, `QuotientGroup.mk` |
+| `R/I` | `π : R → Q`, a surjective ring homomorphism with kernel `I` | `R ⧸ Ideal.span I`, `Ideal.Quotient.mk` |
+| `V/W` | `π : V → Q`, a surjective linear map with kernel `W` | `V ⧸ Submodule.span K W`, `Submodule.mkQ` |
+| `R[x]`, `the polynomial ring over $R$` | `ι : R → P`, `x : P`, and `IsPolynomialRing ι x` | `Polynomial R`, `Polynomial.C`, `Polynomial.X` |
+| `X\times Y` | `p : P → X`, `q : P → Y`, and `IsProduct p q` | `X × Y`, `Prod.fst`, `Prod.snd` |
+| a subgroup `H` as a group (`$H$ is cyclic`, `$\varphi\colon H\to K$`) | `ι : T → G`, an injective homomorphism with image `H` | `↥(Subgroup.closure H)`, `Subgroup.subtype` |
+
+The set under the quotient is the normal subgroup, the ideal or the subspace that the set
+generates. That is the set itself where it is one, and the claim is meaningful only if it
+is (as `[G:H]` asks today that both are subgroups). So no instance is left to find and
+no choice is made: `Subgroup.normalClosure N` is normal for every `N`.
+
+### What is trusted
+
+The statement of a claim about bound types is already what the translator writes; the
+kernel compares it with nothing. This proposal adds one rule to it: a binder with a
+definition is replaced by Mathlib's object. The core's reading (for every `Q` and `π`
+with the property) implies the Lean statement by taking Mathlib's quotient for `Q`, and
+the model can prove that once for each construction (`quotient_isQuotient : IsGroupHom mk
+∧ Surjective mk ∧ kerOf mk = N`). So the trusted step is an instance of what the core
+read, not a different statement.
+
+`tests/ModelsCheck` gets a line for each rule of the table: that Mathlib has the classes
+the vocabulary says the built type has (`example [Group G] (N : Subgroup G) [N.Normal] :
+Group (G ⧸ N) := inferInstance`), and that the structure map has the property of the
+core's hypothesis.
+
+### What a proof sees
+
+Mathlib's quotient, with Mathlib's lemmas. `Then $G/N$ is abelian if and only if $N$
+contains the commutator subgroup.` is proved about `G ⧸ Subgroup.normalClosure N`, after
+`obtain ⟨K, hK, rfl⟩ := isNormalIn_univ.mp h` and `Subgroup.normalClosure_eq_self`, about
+`G ⧸ K`.
+
+The alternative reading, the universal property alone (`∀ Q π, …`), needs none of the
+translator's rule. It was not chosen because each proof would then have to carry its
+statement along an isomorphism from Mathlib's quotient to an arbitrary one, by hand, and
+because it is not the statement that a reader of Mathlib expects.
+
+## What it costs
+
+1. **The vocabulary** gets a table of constructions: the notation and the words, the kinds
+   of its arguments (a type and a subset; a type; two types), the classes of the built type
+   as a rule of the classes of its arguments (`CommRing R → CommRing R[x]`, `IsDomain R →
+   IsDomain R[x]`), its structure maps with the core's hypothesis, and Mathlib's type and
+   maps. About 40 lines for the six rows above.
+2. **The reader** binds the type where a result first writes the notation, once for the
+   same arguments, and reads the notation as its letter after that. It is the mechanism of
+   the letters of running text (a binder that a sentence adds to its result) and of the
+   nouns for tuples (notation read as binders), which exist.
+3. **The translator** gets the rule above. Some 60 lines.
+4. **Words about the built types**: the degree, the coefficients and the roots of a
+   polynomial, `f(a)` as its value, `monic`; the class of an element (`\bar g`), a coset
+   (`gH`, which is a subset and needs no built type). These are vocabulary.
+
+Not needed: any change to `Ty`, `Tm`, `Denote` or `Readable`.
+
+## What it does not cover
+
+* **Field extensions** are not built types. `Let $K\subseteq L$ be fields` binds the type
+  `L` and a subset `K` that is a subfield, as a subgroup is a subset; `[L:K]` is
+  `Module.finrank` over it. That is vocabulary of the kind of the last step, with one new
+  binder form, and can be done before or after this proposal.
+* **A vector space whose field is not named** (`Let $V$ be a finite-dimensional vector
+  space.`) is a question of reading, not of types: either the finding stays (name the
+  field), or the result binds one field for all its spaces. The second is the convention
+  of linear algebra texts, and it is a guess where two spaces could be over two fields.
+* **Types that depend on numbers** (`\mathbb{Z}/n`, `\mathbb{R}^n`, `M_n(R)`) could use
+  the same mechanism (a bound type with a definition, the number as its argument), and
+  are step 5 of the design: they replace encodings that several fields have today.
+* **Families of types** (`G_i`, `\prod_i G_i`, `\bigoplus_i M_i`).
+
+## Decisions
+
+1. **The translator's rule.** Accept that a built type is stated as Mathlib's type by the
+   translator, in the same trust as every statement about bound types today?
+2. **The binder of the subset.** With the rule, `G ⧸ Subgroup.normalClosure N` is what a
+   statement shows. It could show `G ⧸ N` for `N : Subgroup G` if the translator also
+   stated a set with a structure (`N : Set G` with `∃ K : Subgroup G, K.Normal ∧ ↑K = N`)
+   as the structure itself (`(N : Subgroup G) [N.Normal]`) where the set is a variable of
+   the result. The two statements are equivalent by logic alone, and the second is the one
+   in the first table of this page. It would change the statements of `tests/TypeSubs` too,
+   to the better (`∀ (H : Subgroup G), …`), and makes the translator larger. Do it with
+   this step, later, or not?
+3. **The order.** Quotients of groups and rings first, then `R[x]` with the words about
+   polynomials, then products and subgroups as groups.

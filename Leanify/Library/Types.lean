@@ -1,5 +1,6 @@
 import Leanify.Library.Core
 import Leanify.Library.Build
+import Leanify.Library.Numbers
 
 /-! # Vocabulary: types with structure
 
@@ -371,7 +372,15 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ .prop, w!"\\operatorname{Cyclic}", w!"Leanify.Types.IsCyclicSet", [cls 4]),                               -- 100
   (SP ⟶ .prop, w!"\\operatorname{Finite}", w!"Leanify.Types.IsFiniteSet", []),                                    -- 101
   (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.kerOf", [cls 4, cls 4 Q]),                                                 -- 102
-  (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.kerZero", [cls 24, cls 24 Q])]                                             -- 103
+  (PQ ⟶ SP, w!"\\ker", w!"Leanify.Types.kerZero", [cls 24, cls 24 Q]),                                            -- 103
+  -- (the characteristic of a ring: a number of the type itself, which no argument names)
+  (.real, w!"\\operatorname{char}", w!"Leanify.Types.charOf", [cls 10]),                                           -- 104
+  (SP ⟶ .prop, w!"\\operatorname{Orthonormal}", w!"Leanify.Types.IsOrthonormalSet", [cls 26, clsR 28]),           -- 105
+  (PQ ⟶ .prop, w!"\\operatorname{Lipschitz}", w!"Leanify.Types.IsLipschitz", [cls 15, cls 15 Q]),                 -- 106
+  (PQ ⟶ .prop, w!"\\operatorname{Contraction}", w!"Leanify.Types.IsContraction", [cls 15, cls 15 Q]),            -- 107
+  (SP ⟶ .real, w!"\\operatorname{char}", w!"Leanify.Types.charOn", [cls 10]),                                      -- 108
+  (SP ⟶ SP ⟶ SP, w!"+", w!"Leanify.Types.setAdd", [cls 6]),                                                        -- 109
+  (SP ⟶ SP ⟶ SP, w!"\\cdot", w!"Leanify.Types.setMul", [cls 0])]                                                   -- 110
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -478,6 +487,18 @@ the number, `loc 1`, about the type. -/
 def kindNum (p : Phrase) (stmt : Tm) (doc : String) : Modifier :=
   { phrase := p, prenominal := false, ty := .kind 0, doc, pred := .lam .real .tt (.lam (.kind 0) .tt stmt) }
 
+/-- The number of elements of the whole type, in the entries. -/
+def card : B := k1 85 all
+/-- A phrase after a noun of types about the number of its elements (`a group of prime
+order`): the type is finite and `p` holds of the number. -/
+def kindOrder (ph : Phrase) (p : B → B) (doc : String) : Modifier :=
+  { phrase := ph, prenominal := false, ty := .kind 0, doc,
+    pred := .lam (.kind 0) .tt (close <| and (lt (num 0) card) (p card)) }
+/-- `n` is even, `n` is odd, `n` is divisible by no square but `1`. -/
+def evenB (n : B) : B := exR fun j => and (isInt j) (eq n (mul (num 2) j))
+def oddB (n : B) : B := exR fun j => and (isInt j) (eq n (add (mul (num 2) j) (num 1)))
+def squarefreeB (n : B) : B := allInt fun j => imp (divides (mul j j) n) (eq (mul j j) (num 1))
+
 /-- A noun of the sequences of elements of a type, or of a set of them (`a sequence $(x_n)$
 in $X$`): every term is in the set. -/
 def seqNoun (sing plural : Phrase) (preps : List Codes) (doc : String) : Noun :=
@@ -517,6 +538,7 @@ def vocab : Vocab where
       kind phrase!"commutative group" phrase!"commutative groups" [5] "(Mathlib `CommGroup`)",
       kind phrase!"ring" phrase!"rings" [10] "with a `1` (Mathlib `Ring`)",
       kind phrase!"commutative ring" phrase!"commutative rings" [11] "(Mathlib `CommRing`)",
+      kind phrase!"unital ring" phrase!"unital rings" [10] "a ring with a `1`, as every ring here (Mathlib `Ring`)",
       kind phrase!"field" phrase!"fields" [12] "(Mathlib `Field`)",
       kind phrase!"topological space" phrase!"topological spaces" [13] "(Mathlib `TopologicalSpace`)",
       kind phrase!"space" phrase!"spaces" [13] "a topological space, after an adjective of one: `compact Hausdorff space`",
@@ -719,6 +741,13 @@ def vocab : Vocab where
       { phrase := phrase!"abelian", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (close <| allT P fun a => allT P fun b => eq (k2 76 a b) (lift (.numAt 0 P))),
         doc := "of a Lie algebra: `[a,b] = 0` for all `a`, `b` (Mathlib `IsLieAbelian`)" },
+      -- (`a ring with identity`, `a commutative ring with $1$`: the ring has its `1`, as every
+      -- ring here)
+      { phrase := phrase!"with identity", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 3)),
+        doc := "of a ring: it has a `1`, as every ring here (Mathlib `Monoid`)" },
+      { phrase := phrase!"with unity", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 3)), doc := "as `with identity`" },
+      { phrase := [PItem.w w!"with", PItem.m [.digit 1]], prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 3)),
+        doc := "`a ring with $1$`: as `with identity`" },
       -- (a group whose multiplication is not commutative)
       { phrase := phrase!"nonabelian", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (close <| not (allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a))),
@@ -729,6 +758,15 @@ def vocab : Vocab where
       { phrase := phrase!"noncommutative", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (close <| not (allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a))),
         doc := "of a ring: `a * b ≠ b * a` for some `a`, `b`" },
+      kindOrder phrase!"of prime order" Numbers.isPrime "of a group: finite, with a prime number of elements",
+      kindOrder phrase!"of odd order" oddB "finite, with an odd number of elements",
+      kindOrder phrase!"of even order" evenB "finite, with an even number of elements",
+      kindOrder phrase!"of squarefree order" squarefreeB "finite, with a number of elements that no square but `1` divides (Mathlib `Squarefree`)",
+      -- (the characteristic of a ring or a field)
+      kindNum phrase!"of characteristic $v$" (.eq (.constAt 104 [P]) (.loc 1))
+        "of a ring or a field: its characteristic is `p` (Mathlib `ringChar R = p`)",
+      { phrase := phrase!"of positive characteristic", prenominal := false, ty := .kind 0,
+        pred := .lam (.kind 0) .tt (.lt (.num 0) (.constAt 104 [P])), doc := "(Mathlib `0 < ringChar R`)" },
       -- (the number of elements of a type, after its noun)
       kindNum phrase!"of order $v$" (.eq (.app (.constAt 85 [P]) univ) (.loc 1))
         "of a group: it has `n` elements (Mathlib `Nat.card G = n`); with `finite` where `n` may be `0`",
@@ -798,6 +836,8 @@ def vocab : Vocab where
         "of a ring: an additive subgroup that the multiplication by every element keeps, from both sides (of a commutative ring: Mathlib `Ideal R`); of a subring, with the elements of the subring",
       relNoun phrase!"prime ideal" phrase!"prime ideals" (k2 91) "of a commutative ring (Mathlib `Ideal.IsPrime`)",
       relNoun phrase!"maximal ideal" phrase!"maximal ideals" (k2 92) "of a commutative ring (Mathlib `Ideal.IsMaximal`)",
+      subsetNoun phrase!"orthonormal subset" phrase!"orthonormal subsets" (k1 105) "of an inner product space (Mathlib `Orthonormal`)",
+      subsetNoun phrase!"orthonormal set" phrase!"orthonormal sets" (k1 105) "(Mathlib `Orthonormal`)",
       relElemNoun phrase!"unit" phrase!"units" (k2 99)
         "of a ring or a monoid: an element with an inverse (Mathlib `IsUnit`); of a subring, with its inverse in the subring",
       -- the maps between two types (`$f\colon X\to Y$`; a map into the numbers, `$f\colon X\to\mathbb{R}$`)
@@ -809,10 +849,25 @@ def vocab : Vocab where
       mapNoun phrase!"homeomorphism" phrase!"homeomorphisms" (kk1 30) "of topological spaces (Mathlib `IsHomeomorph`)",
       mapNoun phrase!"topological embedding" phrase!"topological embeddings" (kk1 31) "(Mathlib `Topology.IsEmbedding`)",
       mapNoun phrase!"isometry" phrase!"isometries" (kk1 32) "of metric spaces: it keeps the distances (Mathlib `Isometry`)",
+      mapNoun phrase!"isometric embedding" phrase!"isometric embeddings" (kk1 32) "a map of metric spaces that keeps the distances (Mathlib `Isometry`)",
+      mapNoun phrase!"Lipschitz map" phrase!"Lipschitz maps" (kk1 106) "of metric spaces: `d(f x, f y) ≤ K d(x, y)` for some `K` (Mathlib `LipschitzWith`)",
+      mapNoun phrase!"Lipschitz function" phrase!"Lipschitz functions" (kk1 106) "(Mathlib `LipschitzWith`)",
+      mapNoun phrase!"contraction" phrase!"contractions" (kk1 107) "of metric spaces: Lipschitz with a constant less than `1`",
+      -- (a map of a type into itself)
+      { sing := phrase!"endomorphism", plural := phrase!"endomorphisms", ty := P ⟶ P,
+        pred := close (lamT (P ⟶ P) (fun _ => tt) fun f => app (lift (.constAt 38 [P, P])) f),
+        doc := "of a group: a homomorphism from it to itself" },
+      { sing := phrase!"automorphism", plural := phrase!"automorphisms", ty := P ⟶ P,
+        pred := close (lamT (P ⟶ P) (fun _ => tt) fun f => and (app (lift (.constAt 38 [P, P])) f) (app (lift (.constAt 26 [P, P])) f)),
+        doc := "of a group: a bijective homomorphism from it to itself" },
       mapNoun phrase!"monoid homomorphism" phrase!"monoid homomorphisms" (kk1 37)
         "of monoids: `f` is the map of a `M →* N` of Mathlib (`f 1 = 1` and `f (x * y) = f x * f y`)",
       mapNoun phrase!"homomorphism" phrase!"homomorphisms" (kk1 38) "of groups: `f` is the map of a `G →* H` of Mathlib",
       mapNoun phrase!"group homomorphism" phrase!"group homomorphisms" (kk1 38) "`f` is the map of a `G →* H` of Mathlib",
+      mapNoun phrase!"homomorphism of groups" phrase!"homomorphisms of groups" (kk1 38) "`f` is the map of a `G →* H` of Mathlib",
+      mapNoun phrase!"isomorphism of groups" phrase!"isomorphisms of groups" (fun f => and (kk1 38 f) (kk1 26 f)) "a bijective homomorphism of groups",
+      mapNoun phrase!"homomorphism of rings" phrase!"homomorphisms of rings" (kk1 39) "`f` is the map of a `R →+* S` of Mathlib",
+      mapNoun phrase!"isomorphism of rings" phrase!"isomorphisms of rings" (fun f => and (kk1 39 f) (kk1 26 f)) "a bijective homomorphism of rings",
       mapNoun phrase!"isomorphism" phrase!"isomorphisms" (fun f => and (kk1 38 f) (kk1 26 f)) "of groups: a bijective homomorphism",
       mapNoun phrase!"group isomorphism" phrase!"group isomorphisms" (fun f => and (kk1 38 f) (kk1 26 f)) "a bijective group homomorphism",
       mapNoun phrase!"homomorphism" phrase!"homomorphisms" (kk1 39) "of rings: `f` is the map of a `R →+* S` of Mathlib",
@@ -869,9 +924,36 @@ def vocab : Vocab where
       { phrase := phrase!"of order $v$", prenominal := false, ty := P,
         pred := close <| lamR fun n => lamT P (fun _ => tt) fun x => eq (k1 86 x) n,
         doc := "of an element of a group or a monoid (Mathlib `orderOf`)" },
+      { phrase := phrase!"of order at most $v$", prenominal := false, ty := P,
+        pred := close <| lamR fun n => lamT P (fun _ => tt) fun x => and (lt (num 0) (k1 86 x)) (le (k1 86 x) n),
+        doc := "of an element: of finite order `≤ n` (Mathlib `orderOf`)" },
+      { phrase := phrase!"of order at most $v$", prenominal := false, ty := SP,
+        pred := close <| lamR fun n => lamT SP (fun _ => tt) fun h => and (k1 101 h) (le (k1 85 h) n),
+        doc := "of a subgroup or a subset: finite, with at most `n` elements" },
       { phrase := phrase!"of finite order", prenominal := false, ty := P,
         pred := close <| lamT P (fun _ => tt) fun x => lt (num 0) (k1 86 x),
         doc := "of an element: some positive power of it is `1` (Mathlib `IsOfFinOrder`)" },
+      -- (said of a subset of a commutative ring: an ideal of the whole ring with the property)
+      { phrase := phrase!"prime", prenominal := false, ty := SP, pred := setP (k2 91 all),
+        doc := "said of a subset of a commutative ring (`$I$ is prime`): a prime ideal of the ring" },
+      { phrase := phrase!"maximal", prenominal := false, ty := SP, pred := setP (k2 92 all),
+        doc := "said of a subset of a commutative ring (`$I$ is maximal`): a maximal ideal of the ring" },
+      preS phrase!"nonzero" (fun h => exT P fun x => and (app h x) (not (eq x (lift (.numAt 0 P)))))
+        "of an ideal or a subset of a type with a zero: it has an element other than `0`",
+      preS phrase!"trivial" (fun h => and (k1 82 h) (allT P fun x => imp (app h x) (eq x (lift (.numAt 1 P)))))
+        "of a subgroup: its only element is `1`",
+      preS phrase!"nontrivial" (fun h => and (k1 82 h) (exT P fun x => and (app h x) (not (eq x (lift (.numAt 1 P))))))
+        "of a subgroup: it has an element other than `1`",
+      preS phrase!"orthonormal" (k1 105) "of a subset of an inner product space (Mathlib `Orthonormal`)",
+      preS phrase!"orthogonal" (fun h => allT P fun x => allT P fun y =>
+          imp (and (and (app h x) (app h y)) (not (eq x y))) (eq (k2 42 x y) (num 0)))
+        "of a subset of an inner product space: two different elements have inner product `0`",
+      mapAdj phrase!"Lipschitz" (kk1 106) "of a map between metric spaces (Mathlib `LipschitzWith`, for some constant)",
+      mapAdj phrase!"Lipschitz continuous" (kk1 106) "(Mathlib `LipschitzWith`)",
+      { phrase := phrase!"of prime order", prenominal := false, ty := SP,
+        pred := close <| lamT SP (fun _ => tt) fun h => Numbers.isPrime (k1 85 h), doc := "of a subgroup or a subset: a prime number of elements" },
+      { phrase := phrase!"of prime order", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun x => Numbers.isPrime (k1 86 x), doc := "of an element (Mathlib `orderOf`)" },
       preS phrase!"finite" (k1 101) "of a subset: it has finitely many elements (Mathlib `Set.Finite`)",
       preS phrase!"infinite" (fun h => not (k1 101 h)) "of a subset (Mathlib `Set.Infinite`)",
       preS phrase!"nonempty" (fun h => exT P fun x => app h x) "of a subset: it has an element (Mathlib `Set.Nonempty`)",
@@ -929,6 +1011,8 @@ def vocab : Vocab where
         doms := [some (mapP fun f => app (lift (.constAt 58 [P, Q, .par 2])) f)],
         doc := "of a linear map between two modules or vector spaces: the set of the elements that it sends to `0`",
         value := close <| lamT PQ (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => eq (app f x) (lift (.numAt 0 Q)) },
+      { name := phrase!"characteristic of $v$", ty := SP ⟶ .real, doms := [some (setP (k1 94))], value := .constAt 108 [P],
+        doc := "of a ring or a field, or of a subring: also `\\operatorname{char}(K)` (Mathlib `ringChar`)" },
       { name := phrase!"identity of $v$", ty := SP ⟶ P, doc := "of a group or a monoid: its `1`",
         value := close <| lamT SP (fun _ => tt) fun _ => lift (.numAt 1 P) },
       { name := phrase!"identity element of $v$", ty := SP ⟶ P, doc := "its `1`",
@@ -974,6 +1058,10 @@ def vocab : Vocab where
       { ty := SP, op := .fn w!"@bracket", const := 87, doc := "`[G:H]`: the index of a subgroup `H` in a group or a subgroup `G` (Mathlib `Subgroup.index`)",
         dom := some (close <| lamT SP (fun _ => tt) fun g => lamT SP (fun _ => tt) fun h => and (k1 82 g) (k1 82 h)) },
       { ty := SP, op := .fn w!"Z", const := 84, doc := "`Z(G)`: the centre of a group" },
+      { ty := SP, op := .fn w!"char", const := 108, doc := "`\\operatorname{char}(K)`: the characteristic of a ring or a field (Mathlib `ringChar`)",
+        dom := some (setP (k1 94)) },
+      { ty := SP, op := .add, const := 109, doc := "`I+J` of two subsets of a type with an addition (two ideals, two subspaces): the sums `a + b` (Mathlib `I + J` of sets)" },
+      { ty := SP, op := .mul, const := 110, doc := "`HK` of two subsets of a type with a multiplication (two subgroups): the products `h k` (Mathlib `H * K` of sets)" },
       { ty := PQ, op := .fn w!"\\ker", const := 102, doc := "`\\ker\\varphi` of a map of groups: the elements that it sends to `1` (Mathlib `MonoidHom.ker`, as a set)" },
       { ty := PQ, op := .fn w!"\\ker", const := 103, doc := "`\\ker\\varphi` of a map of rings or of modules: the elements that it sends to `0` (Mathlib `RingHom.ker`, `LinearMap.ker`, as a set)" },
       { ty := PQ, op := .fn w!"im", const := 36, doc := "`\\operatorname{im}\\varphi`: the set of the values of a map (Mathlib `Set.range`)" },
