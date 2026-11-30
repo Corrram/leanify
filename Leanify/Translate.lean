@@ -377,7 +377,15 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   | .constAt i tys => do
     let c ← leanConst s!"its constant {i} ({Codes.toString (C.vocab.constNames.getD i [])})" (C.vocab.constLean.getD i [])
     let ts ← tys.mapM fun t => tyExpr C t
-    atTypes m!"{c}" c ts
+    let e ← atTypes m!"{c}" c ts
+    -- (the inclusion of a domain that is Lean's subtype, as a map: `Subtype.val`)
+    if !(C.vocab.constIncl.getD i []).isEmpty then
+      if let some t0 := ts.head? then
+        let t0 ← whnf t0
+        if t0.isAppOfArity ``Subtype 2 then
+          let v ← mkAppOptM ``Subtype.val #[t0.getArg! 0, t0.getArg! 1]
+          if ← isDefEq v e then return v
+    pure e
   | .prim p =>
     match primName p with
     | some n => do

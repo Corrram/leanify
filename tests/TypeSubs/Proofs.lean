@@ -225,4 +225,29 @@ theorem proof65 : obligation65 := ⟨True.intro, fun _ _ _ hf _ _ h _ => by rw [
 theorem proof66 : obligation66 := ⟨True.intro, fun _ _ f B h => ⟨f B, h B⟩⟩
 theorem proof67 : obligation67 := ⟨True.intro, fun _ _ _ h x => add_pos_of_nonneg_of_pos (h x) one_pos⟩
 
+/-! A set that a formula names: its definition asks nothing, and an element of the subtype has
+the property. -/
+
+theorem defined1 : wellDefined1 := True.intro
+theorem defined2 : wellDefined2 := True.intro
+theorem proof68 : obligation68 := ⟨True.intro, fun _ _ g s => (g s).2⟩
+theorem proof69 : obligation69 := ⟨fun _ _ _ _ hr _ _ => hr, fun _ _ _ _ _ f x => (f x).2⟩
+
+/-! A subset of the set. The image of a subset is meaningful because the subset is in the set:
+every element of it is an element of the subtype. -/
+
+theorem proof70 : obligation70 := ⟨True.intro, fun _ _ f _ _ c _ => (f c).2⟩
+theorem proof71 : obligation71 :=
+  ⟨fun _ _ _ _ _ hC _ hD _ => ⟨fun p hp => ⟨⟨p, hC p hp⟩, rfl⟩, fun _ p hp => ⟨⟨p, hD p hp⟩, rfl⟩⟩,
+   fun _ _ f hf _ hC _ _ h x hx => by
+    obtain ⟨d, hd, e⟩ := h (f ⟨x, hC x hx⟩) ⟨⟨x, hC x hx⟩, hx, rfl⟩
+    have hdx := hf e
+    subst hdx
+    exact hd⟩
+theorem proof72 : obligation72 :=
+  ⟨fun _ _ _ _ hC _ b hb => ⟨⟨b, hC b hb⟩, rfl⟩,
+   fun _ _ _ _ _ k hk => by
+    obtain ⟨a, _, rfl⟩ := hk
+    exact a.2⟩
+
 end TypeSubs.Proofs

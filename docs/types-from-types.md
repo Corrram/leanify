@@ -138,11 +138,11 @@ subjects:
 
 1. **A set of objects as a domain.** A set of objects of the article's types as a type of
    its own: its elements, maps on it and into it, quantifiers over it, and the object that
-   an element is. Built (below) for a set that the result has bound: a subset of a type, a
-   set of such subsets, with definitions about maps on it. Open: a set that a formula or a
-   definition names (`Let $S=\{x\in X:…\}$.`, `the set of all …`), a set of maps, a set
-   of numbers, a subset of the set and the image of one, an element of the type that is
-   known to lie in the set.
+   an element is. Built (below) for a set that the result has bound or that a formula of
+   the result names (`Let $S=\{x\in X:…\}$.`): a subset of a type, a set of such subsets,
+   with definitions about maps on it, with the elements and the images of its subsets.
+   Open: the wording `the set of all …`, a set of maps, a set of numbers, an element of
+   the type that is known to lie in the set.
 2. **Identification.** The quotient of a domain by an equivalence relation that the article
    states, with the obligation that the relation is one and that what is defined on classes
    does not depend on the representative. `$G/N$` becomes a case of it.

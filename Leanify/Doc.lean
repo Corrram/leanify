@@ -3020,6 +3020,8 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
         -- after the variables that its phrase uses, `withoutSlotArgs`)
         let (a, aty) ← Elab.term 100000 outer none mt
         let .fn el .prop := aty | fail E.type
+        -- (objects of the types of the article: a set of numbers is no such set)
+        if !el.bound then fail E.type
         nums := nums ++ [(Notation.betaApply m.pred [shift 1 0 a]).instPars [.par 0, el]]
   let posts : List Modifier := (posts.filter (·.2.isNone)).map fun x => pick x.1
   -- the other type: a type in force, of the scope or of the result (or the real numbers,
@@ -5081,11 +5083,27 @@ def nounBindersImplicit (np : List Chunk) (outer : Scope) : M (List BindInfo) :=
       set st0
       throw e
 
+/-- The sets that the predicate of a set variable says the variable is a subset of (`a
+subset $C$ of $A$`, `$C\subseteq A$`), each as the number of binders from the variable back
+to that set (`1`: the binder just before it). The predicate is a term of the scope with the
+variable pushed. -/
+def subsetsOf (p : Tm) : List Nat :=
+  let rec parts : Nat → Tm → List Nat
+    | 0, _ => []
+    | f + 1, t =>
+      match Notation.headBeta 8 t with
+      | .and a b => parts f a ++ parts f b
+      | .all _ (.imp (.app (.loc 1) (.loc 0)) (.app (.loc (k + 3)) (.loc 0))) => [k + 1]
+      | _ => []
+  match p with
+  | .lam _ .tt body => parts 8 body
+  | _ => []
+
 def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo) :=
   let outer : Scope := (before.map fun b => (b.name, b.ty)).reverse
   match b with
   -- (a multi-index `I\in\mathbb{N}_0^n`: its components `I_1`, …, `I_n`)
-  | .every vs d => everyIn outer vs d
+  | .every vs d => everyIn outer vs d before
   | .noun np => nounBindersImplicit np outer
   | .hyp b => binderInfosRaw b before
   | .on _ => pure []
@@ -5167,9 +5185,10 @@ where
   /-- `Let $x\in(0,1]$ and $e\in[0,x]$`: a domain may use the variables bound
   before it; its predicate is applied where they and the variable are bound. -/
   everyAfter (before : List BindInfo) (vs : List Codes) (d : MT) : M (List BindInfo) :=
-    everyIn (before.map fun b => (b.name, b.ty)).reverse vs d
-  /-- The same, with the domain in the scope `sc` of the binders around it. -/
-  everyIn (sc : Scope) (vs : List Codes) (d : MT) : M (List BindInfo) := do
+    everyIn (before.map fun b => (b.name, b.ty)).reverse vs d before
+  /-- The same, with the domain in the scope `sc` of the binders around it (`known`: these
+  binders, where the caller has them: `sc` is their scope). -/
+  everyIn (sc : Scope) (vs : List Codes) (d : MT) (known : List BindInfo := []) : M (List BindInfo) := do
     -- `(x,y)\in K` (`@tuplein K`): the components of a pair in a set of pairs, a set of the
     -- scope or of the article; each has the type of its place, and the last one carries the
     -- condition that the pair is in `K`
@@ -5197,6 +5216,39 @@ where
           | _ => none
       if let some k := found then
         return vs.map fun v => (⟨v, .tvar k, none⟩ : BindInfo)
+      -- `$c\in C$` for a subset `C` of a set that the result has bound a domain of (`Let $C$
+      -- be a subset of $A$.`): an element of the domain that is in `C`. The binder of `C`
+      -- says that it is such a subset. (The binders up to `C`, and the place of `C` in the
+      -- scope: from the caller's binders, or from those of the result where the scope ends
+      -- with them)
+      let upTo : Option (List BindInfo × Nat) :=
+        match (known.zipIdx.filter fun ((b, _) : BindInfo × Nat) => b.name == a).getLast? with
+        | some (_, i) => some (known.take (i + 1), known.length - 1 - i)
+        | none =>
+          if !known.isEmpty then none else
+          match Elab.lookupLocal sc a, (env.zipIdx.filter fun ((b, _) : BindInfo × Nat) => b.name == a).getLast? with
+          | some (j, _), some (_, i) =>
+            let kn := env.take (i + 1)
+            if (sc.drop j).take (i + 1) == (kn.map fun (b : BindInfo) => (b.name, b.ty)).reverse then some (kn, j) else none
+          | _, _ => none
+      if let some (kn, j) := upTo then
+        if let some cb := kn.getLast? then
+          if let (.fn el .prop, some p) := (cb.ty, cb.pred) then
+            for dist in subsetsOf p do
+              if dist + 1 ≤ kn.length then
+                if let some ab := kn[kn.length - 1 - dist]? then
+                  let dname := 92 :: Notation.domainName ab.name
+                  let dk : Option Nat := (sc.findSome? fun ((n, t) : Local) => match t with
+                      | .kind k => if n == dname then some k else none
+                      | _ => none).orElse fun _ => env.findSome? fun (b : BindInfo) => match b.ty with
+                      | .kind k => if b.name == dname then some k else none
+                      | _ => none
+                  if let some k := dk then
+                    if let some (ci, s) ← Elab.domainOf k then
+                      if s == el && ab.ty == .fn el .prop then
+                        -- (`C` in the scope `sc`, under the variable of the predicate)
+                        let q : Tm := .lam (.tvar k) .tt (.app (.loc (j + 1)) (.app (.constAt ci [.tvar k, el]) (.loc 0)))
+                        return (vs.zipIdx.map fun ((v, n) : Codes × Nat) => (⟨v, .tvar k, some (shift (n + 1) 0 q)⟩ : BindInfo))
     -- a multi-index: its components
     let (vs, d) := match vs, multiIndex d with
       | [v], some (base, n) => ((List.range n).map fun k => v ++ [95] ++ (Nat.toDigits 10 (k + 1)).map Char.toNat, base)
@@ -9585,7 +9637,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let (k, ownBs) ← match k with
           | .scoped f vs (some d) eq =>
             if mayDepend vs then do
-              let bis ← declaredInts (← binderInfosRaw.everyIn (scopeOf (outer ++ cbs)) vs d)
+              let bis ← declaredInts (← binderInfosRaw.everyIn (scopeOf (outer ++ cbs)) vs d (outer ++ cbs))
               pure (Clause.scoped f [] none eq, bis)
             else pure (k, [])
           | .forEveryNP c' np => do
@@ -9744,12 +9796,15 @@ def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat ×
   let envNames := match c.ctx.kind with | .text => [] | _ => st0.envBinders.map (·.name)
   let bNames := bindNames st0 envNames binds
   let domEnv := ((bindMaths binds).flatMap fun m => seqFree st0 bNames m (freeIds 64 bNames m)).filter envNames.contains
-  let bs := (← bindersInfos binds (if domEnv.isEmpty then [] else st0.envBinders))
+  -- (the domain of a set, `Notation.domainBinder`, comes after them too: the set may be one
+  -- that a formula of the result names, with the variables of the result in it)
+  let late := !domEnv.isEmpty || bNames.any fun n => [92, 64, 83].isPrefixOf n
+  let bs := (← bindersInfos binds (if late then st0.envBinders else []))
   match c.ctx.kind with
   | .text =>
     modify fun st => { st with fixed := bs.map (c.ctx.sec, ·) ++ st.fixed.filter fun (_, x) => !(bs.any (·.name == x.name)) }
   | _ =>
-    if domEnv.isEmpty then
+    if !late then
       modify fun st => { st with envBinders := bs ++ dropShadowed st.envBinders (bs.map (·.name)) }
     else modify fun st => { st with envBinders := st.envBinders ++ bs }
   let st ← get
@@ -11996,9 +12051,13 @@ of maps of it. (A set of numbers is not among them: a function on it is one of n
 def domainCands (s : Sentence) (c0 : CState) (gs : List Codes) : List Codes :=
   let inScope : List BindInfo := (if c0.st.proofEnv == s.ctx.env then c0.st.envBinders else []) ++ c0.st.fixedAt s.ctx.sec
   gs.filter fun g =>
-    (inScope.find? fun (b : BindInfo) => b.name == g).any fun (b : BindInfo) => match b.ty with
+    match inScope.find? fun (b : BindInfo) => b.name == g with
+    | some b => (match b.ty with
       | .fn el .prop => el.bound
-      | _ => false
+      | _ => false)
+    -- (a set that a formula names, `Let $S=\{x\in X:f(x)=x\}$.`: a definition of the
+    -- article. The binder of the domain says whether it is a set of such objects)
+    | none => c0.st.globs.any fun (gl : Glob) => gl.key == g && !gl.family
 
 open Compile in
 /-- Has the result of the sentence `s` bound the domain of the set `g`? -/

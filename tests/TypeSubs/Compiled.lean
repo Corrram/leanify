@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def TypeSubs.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article TypeSubs "article.tex" "fnv1a64:6e01999871053764" with TypeSubs.vocabulary
+#leanify_article TypeSubs "article.tex" "fnv1a64:fdef288efeb61e48" with TypeSubs.vocabulary

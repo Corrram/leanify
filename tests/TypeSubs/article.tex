@@ -340,4 +340,31 @@ Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. Let $f\colon 
 Let $X$ be a set and let $\Omega$ be a subset of $X$. Let $u\colon\Omega\to\mathbb{R}$ be a function with $u(x)\ge 0$ for all $x\in\Omega$. Then $u(x)+1>0$ for all $x\in\Omega$.
 \end{lemma}
 
+% The set may be one that a formula of the result names, with the variables of the result
+% in it.
+
+\begin{lemma}\label{domfixed}
+Let $X$ be a set and let $f\colon X\to X$ be a map. Let $S=\{x\in X : f(x)=x\}$. Let $g\colon S\to S$ be a map. Then for every $s\in S$ we have $f(g(s))=g(s)$.
+\end{lemma}
+
+\begin{lemma}\label{domball}
+Let $X$ be a metric space, let $p\in X$ and let $r>0$. Let $B=\{x\in X : d(x,p)<r\}$. Let $f\colon B\to B$ be a map. Then $d(f(x),p)<r$ for all $x\in B$.
+\end{lemma}
+
+% A subset of the set: an element of it is an element of the domain that is in the subset,
+% and its image is the image of these elements. The image is meaningful where the set is a
+% subset of the domain's set.
+
+\begin{lemma}\label{domsubset}
+Let $X$ be a set and let $A$ be a subset of $X$. Let $f\colon A\to A$ be a map and let $C$ be a subset of $A$. Then for every $c\in C$ we have $f(c)\in A$.
+\end{lemma}
+
+\begin{lemma}\label{domimage}
+Let $X$ be a set and let $A$ be a subset of $X$. Let $f\colon A\to X$ be an injective map and let $C$ and $D$ be subsets of $A$. If $f(C)\subseteq f(D)$, then $C\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{domimageself}
+Let $X$ be a set and let $A$ be a subset of $X$. Let $f\colon A\to A$ be a map and let $C$ be a subset of $A$. Then $f(C)\subseteq A$.
+\end{lemma}
+
 \end{document}

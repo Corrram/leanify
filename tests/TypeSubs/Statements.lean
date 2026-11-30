@@ -181,4 +181,25 @@ example : claim66 = (∀ (X : Type) (𝒜 : Set (Set X)) (f : ↥𝒜 → X) (B 
 example : claim67 = (∀ (X : Type) (Ω : Set X) (u : ↥Ω → ℝ), (∀ x : ↥Ω, 0 ≤ u x) →
     ∀ x : ↥Ω, 0 < u x + 1) := rfl
 
+/-! A set that a formula of the result names, as a domain: the subtype of the set that the
+definition gives for the variables of the result -/
+
+example : @S = fun (X : Type) (f : X → X) (x : X) => f x = x := rfl
+example : @B = fun (X : Type) [MetricSpace X] (p : X) (r : ℝ) (x : X) => Dist.dist x p < r := rfl
+example : claim68 = (∀ (X : Type) (f : X → X) (g : Set.Elem (S f) → Set.Elem (S f)) (s : Set.Elem (S f)),
+    f (g s : X) = (g s : X)) := rfl
+example : claim69 = (∀ (X : Type) [MetricSpace X] (p : X) (r : ℝ), 0 < r →
+    ∀ (f : Set.Elem (B p r) → Set.Elem (B p r)) (x : Set.Elem (B p r)), Dist.dist (f x : X) p < r) := rfl
+
+/-! A subset of the set: its elements are the elements of the domain that are in it, and its
+image under the map is the image of these -/
+
+example : claim70 = (∀ (X : Type) (A : Set X) (f : ↥A → ↥A) (C : Set X), (∀ x ∈ C, x ∈ A) →
+    ∀ c : ↥A, (c : X) ∈ C → ((f c : ↥A) : X) ∈ A) := rfl
+example : claim71 = (∀ (X : Type) (A : Set X) (f : ↥A → X), Function.Injective f →
+    ∀ C : Set X, (∀ x ∈ C, x ∈ A) → ∀ D : Set X, (∀ x ∈ D, x ∈ A) →
+    (∀ y ∈ f '' {a : ↥A | (a : X) ∈ C}, y ∈ f '' {a : ↥A | (a : X) ∈ D}) → ∀ x ∈ C, x ∈ D) := rfl
+example : claim72 = (∀ (X : Type) (A : Set X) (f : ↥A → ↥A) (C : Set X), (∀ x ∈ C, x ∈ A) →
+    ∀ x ∈ Subtype.val '' (f '' {a : ↥A | (a : X) ∈ C}), x ∈ A) := rfl
+
 end TypeSubs.Stated

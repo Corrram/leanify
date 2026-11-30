@@ -1261,6 +1261,31 @@ def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
         if (← method ty (.fn w!"@image")).isSome then
           let (t, t') ← callMethod ty (.fn w!"@image") [head, a]
           return (t, t', [])
+      -- `f(C)` of a map on the domain of a set `A` and a set `C` of objects of the type
+      -- around it: the image of the elements of the domain that are in `C`. It is meaningful
+      -- where `C` is a subset of `A`: every object in `C` is an element of the domain
+      if let .tvar k := dom then
+        if let some (ci, .tvar x) ← domainOf k then
+          if aty == .fn (.tvar x) .prop && rest.isEmpty then
+            ensureMaps ty
+            if (← method ty (.fn w!"@image")).isSome then
+              let incl : Tm := .constAt ci [.tvar k, .tvar x]
+              let inC : Tm := .lam (.tvar k) .tt (.app (shift 1 0 a) (.app incl (.loc 0)))
+              let (t, t') ← callMethod ty (.fn w!"@image") [head, inC]
+              let within : Tm := .all (.tvar x) (.imp (.app (shift 1 0 a) (.loc 0))
+                (.ex (.tvar k) (.eq (.app incl (.loc 0)) (.loc 1))))
+              -- (a set of elements of a domain, where the map goes into one: the set of the
+              -- objects that they are)
+              let (t, t') ← match cod with
+                | .tvar k' => do
+                  match ← domainOf k' with
+                  | some (ci', s') =>
+                    let ity : Ty := .fn (.tvar k') s'
+                    ensureMaps ity
+                    callMethod ity (.fn w!"@image") [.constAt ci' [.tvar k', s'], t]
+                  | none => pure (t, t')
+                | _ => pure (t, t')
+              return (.guard within t, t', [])
       let a' ← coerce a aty dom
       let applied := Tm.app head a'
       let guarded := match doms.head? with
