@@ -102,7 +102,7 @@ def classes : List TyCon := [
   { name := w!"subtraction", lean := w!"Sub" },                                                          -- 9
   { name := w!"ring", lean := w!"Ring", gives := [3, 6, 7, 8, 9, 23, 24] },                              -- 10
   { name := w!"commutative ring", lean := w!"CommRing", gives := [10] },                                 -- 11
-  { name := w!"field", lean := w!"Field", gives := [11, 2] },                                            -- 12
+  { name := w!"field", lean := w!"Field", gives := [11, 2], asProp := some 130 },                        -- 12
   { name := w!"topological space", lean := w!"TopologicalSpace" },                                       -- 13
   { name := w!"distance", lean := w!"Dist" },                                                            -- 14
   { name := w!"metric space", lean := w!"MetricSpace", gives := [13, 14] },                              -- 15
@@ -235,7 +235,9 @@ def classes : List TyCon := [
   { name := w!"torsion-free", lean := w!"Module.IsTorsionFree", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- 126
   { name := w!"torsion-free", lean := w!"IsMulTorsionFree", needs := [3], prop := true },                -- 127
   { name := w!"densely ordered", lean := w!"DenselyOrdered", needs := [31], prop := true },              -- 128
-  { name := w!"Heyting algebra", lean := w!"HeytingAlgebra", gives := [82] }]                            -- 129
+  { name := w!"Heyting algebra", lean := w!"HeytingAlgebra", gives := [82] },                            -- 129
+  -- (a ring that is a field: `Field` as a property, `TyCon.asProp`)
+  { name := w!"field", lean := w!"Leanify.Types.IsAField", needs := [10], prop := true }]                -- 130
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t

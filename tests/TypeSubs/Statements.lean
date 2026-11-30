@@ -135,4 +135,10 @@ example : claim51 = (∀ (G : Type) [Group G] (N : Subgroup G) [N.Normal] (H : S
     (1 : G ⧸ N) ∈ H) := rfl
 example : claim52 = (∀ (G : Type) [Group G] (N : Subgroup G) [N.Normal] [IsCyclic G], IsCyclic (G ⧸ N)) := rfl
 
+/-! ## A ring that is a field -/
+
+example : claim53 = (∀ (R : Type) [CommRing R] (I : Ideal R),
+    IsAField (R ⧸ I) ↔ IsMaximalIdealOf Set.univ (I : Set R)) := rfl
+example : claim54 = (∀ (R : Type) [CommRing R] [IsAField R], IsDomain R) := rfl
+
 end TypeSubs.Stated

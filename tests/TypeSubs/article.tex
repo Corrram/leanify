@@ -255,4 +255,15 @@ Let $G$ be a group and let $N$ be a normal subgroup of $G$. Let $H$ be a subgrou
 Let $G$ be a group and let $N$ be a normal subgroup of $G$. If $G$ is cyclic, then $G/N$ is cyclic.
 \end{lemma}
 
+% A commutative ring that is a field: said of a type that was bound as a ring, the noun is
+% the property (Mathlib's `IsField`), and so of a quotient.
+
+\begin{lemma}\label{quotfield}
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then $R/I$ is a field if and only if $I$ is a maximal ideal.
+\end{lemma}
+
+\begin{lemma}\label{ringfield}
+Let $R$ be a commutative ring. If $R$ is a field, then $R$ is an integral domain.
+\end{lemma}
+
 \end{document}

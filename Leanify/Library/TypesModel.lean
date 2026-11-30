@@ -334,6 +334,11 @@ def IsLipschitz [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := ∃ 
 def IsContraction [MetricSpace α] [MetricSpace β] (f : α → β) : Prop :=
   ∃ K : NNReal, K < 1 ∧ LipschitzWith K f
 
+/-- A ring that is a field: Mathlib's `IsField`, as a class, so that it is said of a type
+that was bound as a ring (`$R/I$ is a field`). -/
+class IsAField (α : Type) [Ring α] : Prop where
+  isField : IsField α
+
 /-- The kernel of the map of a quotient group: `kerOf`, under the name that the reading of
 `$G/N$` uses, so that the type which that reading binds is known from a type which a
 sentence binds in words. -/

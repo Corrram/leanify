@@ -194,4 +194,12 @@ theorem proof51 : obligation51 := ⟨True.intro, fun _ _ _ _ H => H.one_mem⟩
 theorem proof52 : obligation52 := ⟨True.intro, fun _ _ N _ _ =>
   isCyclic_of_surjective (QuotientGroup.mk' N) (QuotientGroup.mk'_surjective N)⟩
 
+theorem proof53 : obligation53 := ⟨True.intro, fun _ _ I =>
+  ⟨fun h => isMaximalIdealOf_univ.mpr
+      ⟨I, Ideal.Quotient.maximal_of_isField I h.isField, rfl⟩, fun h => by
+    obtain ⟨J, hJ, e⟩ := isMaximalIdealOf_univ.mp h
+    obtain rfl := SetLike.coe_injective e
+    exact ⟨(Ideal.Quotient.maximal_ideal_iff_isField_quotient J).mp hJ⟩⟩⟩
+theorem proof54 : obligation54 := ⟨True.intro, fun _ _ h => h.isField.isDomain⟩
+
 end TypeSubs.Proofs

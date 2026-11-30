@@ -2614,6 +2614,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | torsion-free | `IsMulTorsionFree` |  |  |
 | densely ordered | `DenselyOrdered` |  |  |
 | Heyting algebra | `HeytingAlgebra` | `DistribLattice` |  |
+| field | `Leanify.Types.IsAField` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

@@ -316,6 +316,10 @@ structure TyCon where
   needs : List Nat := []
   /-- A property of the structures that are there (`CompactSpace`), not a structure. -/
   prop : Bool := false
+  /-- For a structure that is also a property of a weaker structure (`Field`: a ring is a
+  field, Mathlib's `IsField`): the class of that property. `$R$ is a field` is then said of
+  a type that was bound as a ring, and of a quotient (`$R/I$ is a field`). -/
+  asProp : Option Nat := none
   /-- The numerals that are elements of a type of this class: `[1]` (`One`), `[0]` (`Zero`),
   and `[2]` for every numeral from `2` on (`NatCast`). -/
   numerals : List Nat := []
@@ -522,7 +526,7 @@ def append (V W : Vocab) : Vocab :=
     symbols := V.symbols ++ W.symbols.map fun s =>
       { s with ty := shiftTy kt s.ty, const := s.const.map (· + kc), doms := s.doms.map (·.map tm) }
     tycons := V.tycons ++ W.tycons.map fun c =>
-      { c with gives := c.gives.map (· + ky), needs := c.needs.map (· + ky) }
+      { c with gives := c.gives.map (· + ky), needs := c.needs.map (· + ky), asProp := c.asProp.map (· + ky) }
     constNeeds := V.constNeeds ++ W.constNeeds.map fun (i, cs) => (i + kc, cs.map (shiftTy kt))
     tyClasses := V.tyClasses ++ W.tyClasses.map fun (t, cs) => (shiftTy kt t, cs.map (shiftTy kt))
     generic := V.generic.append (W.generic.map (shiftTy kt) tm (· + kc))
@@ -776,7 +780,9 @@ def withGeneric (V : Vocab) (G : Generic) (tys : List (Ty × List Ty)) : Vocab :
 def texTypes (V : Vocab) (s : String) : String :=
   let s := V.types.zipIdx.foldl (fun s (n, k) => s.replace s!"\\mathsf\{T}_\{{k}}" (Codes.toString n)) s
   -- (and of its classes: `\mathsf{C}_{c}` is the `c`-th)
-  V.tycons.zipIdx.foldl (fun s (c, k) => s.replace s!"\\mathsf\{C}_\{{k}}" ("\\operatorname{" ++ Codes.toString c.lean ++ "}")) s
+  -- (by its Lean name; a class of the vocabulary's own model without the namespace)
+  V.tycons.zipIdx.foldl (fun s (c, k) => s.replace s!"\\mathsf\{C}_\{{k}}" ("\\operatorname{" ++
+    (let n := Codes.toString c.lean; if n.startsWith "Leanify.Types." then (n.drop 14).toString else n) ++ "}")) s
 
 /-- The entries of `V`, as the field `f`. -/
 def tag (f : Codes) (V : Vocab) : Vocab :=

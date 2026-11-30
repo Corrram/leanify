@@ -7261,6 +7261,16 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
           if !(cls.any Ty.hasPar) then
             let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycons[c]?).map (·.prop)).getD false
             let cname (c : Ty) : Codes := ((c.conApp.map (·.1)).bind fun j => (V.tycons[j]?).map (·.name)).getD w!"structure"
+            -- (a structure that the type was bound without, which the vocabulary also has as
+            -- a property of the structures that are there: `$R$ is a field` of a ring)
+            let rec asProp (p : Nat) : Ty → Ty
+              | .tapp f a => .tapp (asProp p f) a
+              | .tcon _ => .tcon p
+              | t => t
+            let cls := cls.map fun c => if isProp c || V.givesClass haveK c then c else
+              match (c.conApp.map (·.1)).bind fun j => (V.tycons[j]?).bind (·.asProp) with
+              | some p => asProp p c
+              | none => c
             for c in cls do
               if !isProp c && !V.givesClass haveK c then
                 fail E.finding (quoted nounWords ++ w!" names the structure `" ++ cname c ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++
@@ -11914,7 +11924,7 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
       | some (g, n) =>
         let inScope : List BindInfo := (if c.st.proofEnv == s.ctx.env then c.st.envBinders else []) ++ c.st.fixedAt s.ctx.sec
         -- (two numbers: a fraction, which failed for a reason of its own)
-        if inScope.any (fun b => (b.name == [g] || b.name == [n]) && b.ty == .real) then r else
+        if !(inScope.any fun b => b.name == [g] && (match b.ty with | .kind _ => true | _ => false)) then r else
         if Notation.quotientBy c.st.vocab.constQuot inScope n then r else
         let msg : Codes := [36, g, 47, n, 36] ++ w!" is read as a quotient where a sentence before, in the same result, has bound $" ++ [n] ++
           w!"$ as a normal subgroup of the group $" ++ [g] ++ w!"$ or as an ideal of the commutative ring $" ++ [g] ++
