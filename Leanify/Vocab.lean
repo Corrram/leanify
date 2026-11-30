@@ -49,6 +49,12 @@ structure Noun where
   `arg → ty → Prop` (`fun G H => H ⊆ G`). Nouns with the same words whose complements have
   different types are told apart by the complement. -/
   arg : Option (List Codes × Ty × Tm) := none
+  /-- For a noun of types over another type (`vector space`): the noun of that other type
+  where the phrase names none, in a `Let` or in the binder that opens a sentence (`field`:
+  `Let $V$ be a vector space.` is `Let $V$ be a vector space over a field.`). The space is
+  then over a type of its own, bound for every such type: the statement is about every
+  field, the strongest reading. Empty: the phrase must name the other type. -/
+  argDefault : List Codes := []
   /-- A noun of maps meant on a domain (`homomorphism`): `pred` takes the domain first,
   `(dom → Prop) → ty → Prop`, the domain of the signature that binds the map
   (`$\varphi\colon G\to H$`). -/

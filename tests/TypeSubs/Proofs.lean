@@ -156,5 +156,12 @@ theorem proof43 : obligation43 := ⟨True.intro, fun _ _ _ _ _ h => h.injective�
 theorem proof44 : obligation44 := ⟨True.intro, fun G _ φ h => by
   obtain ⟨⟨ψ, rfl⟩, -⟩ := h
   exact ψ.map_one⟩
+theorem proof45 : obligation45 := ⟨True.intro, fun _ _ _ _ _ _ hU _ hW => by
+  obtain ⟨A, rfl⟩ := hU
+  obtain ⟨B, rfl⟩ := hW
+  exact ⟨A ⊓ B, rfl⟩⟩
+theorem proof46 : obligation46 := ⟨True.intro, fun _ _ _ _ _ _ _ hW => by
+  obtain ⟨A, rfl⟩ := hW
+  exact A.zero_mem⟩
 
 end TypeSubs.Proofs

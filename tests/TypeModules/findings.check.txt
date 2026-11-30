@@ -1,10 +1,10 @@
-tests/TypeModules/findings.tex:11:1: warning: "vector space" is over a ring or a field that the article binds: name it (… $V$ over $K$, after `Let $K$ be a field`): sentence not checked; v is then undefined at line 11
-tests/TypeModules/findings.tex:15:1: warning: `module` is over a type with the structure `ring`, which $X$ was bound without: sentence not checked; V is then undefined at line 15
-tests/TypeModules/findings.tex:19:1: warning: $F$ is no ring or field that the article has bound: bind it first (Let $F$ be a field.): sentence not checked; V is then undefined at line 19
-tests/TypeModules/findings.tex:23:94: warning: an element of $F$ stands before an element of $V$, whose scalars are the elements of $K$: the product of the two has no meaning in the vocabulary: sentence not checked
-tests/TypeModules/findings.tex:27:103: warning: "linear" needs the structure `normed group` on $V$, and $V$ was bound without it: bind it with that structure, or say in which structure that the article names it is meant (of modules and vector spaces, it is said of a map between two over the same ring or field): sentence not checked
-tests/TypeModules/findings.tex:27:141: warning: T is not defined: sentence not checked
-tests/TypeModules/findings.tex:33:1: warning: `algebra` is over a type with the structure `commutative ring`, which $R$ was bound without: sentence not checked; A is then undefined at line 33
+tests/TypeModules/findings.tex:12:1: warning: "vector space" is over a ring or a field that the article binds: name it (… $V$ over $K$, after `Let $K$ be a field`): sentence not checked; v is then undefined at line 12
+tests/TypeModules/findings.tex:16:1: warning: `module` is over a type with the structure `ring`, which $X$ was bound without: sentence not checked; V is then undefined at line 16
+tests/TypeModules/findings.tex:20:1: warning: $F$ is no ring or field that the article has bound: bind it first (Let $F$ be a field.): sentence not checked; V is then undefined at line 20
+tests/TypeModules/findings.tex:24:94: warning: an element of $F$ stands before an element of $V$, whose scalars are the elements of $K$: the product of the two has no meaning in the vocabulary: sentence not checked
+tests/TypeModules/findings.tex:28:103: warning: "linear" needs the structure `normed group` on $V$, and $V$ was bound without it: bind it with that structure, or say in which structure that the article names it is meant (of modules and vector spaces, it is said of a map between two over the same ring or field): sentence not checked
+tests/TypeModules/findings.tex:28:141: warning: T is not defined: sentence not checked
+tests/TypeModules/findings.tex:34:1: warning: `algebra` is over a type with the structure `commutative ring`, which $R$ was bound without: sentence not checked; A is then undefined at line 34
 tests/TypeModules/findings.tex: 0 definitions, 0 claims
   results: 2 compiled, 11 failed, 0 prose (of 13)
   all: 2 compiled, 11 failed, 0 prose (of 13)

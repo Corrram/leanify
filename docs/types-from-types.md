@@ -116,9 +116,11 @@ Not needed: any change to `Ty`, `Tm`, `Denote` or `Readable`.
   `Module.finrank` over it. That is vocabulary of the kind of the last step, with one new
   binder form, and can be done before or after this proposal.
 * **A vector space whose field is not named** (`Let $V$ be a finite-dimensional vector
-  space.`) is a question of reading, not of types: either the finding stays (name the
-  field), or the result binds one field for all its spaces. The second is the convention
-  of linear algebra texts, and it is a guess where two spaces could be over two fields.
+  space.`) is a question of reading, not of types. It is read where one reading implies
+  every other: in a `Let` and in the binder that opens a sentence the space is over a field
+  of its own, so the statement is about every field ([writing](writing.md)). Elsewhere, and
+  for two spaces in one sentence, the finding stays (name the field): one field for all
+  spaces of a result would be a guess.
 * **Types that depend on numbers** (`\mathbb{Z}/n`, `\mathbb{R}^n`, `M_n(R)`) could use
   the same mechanism (a bound type with a definition, the number as its argument), and
   are step 5 of the design: they replace encodings that several fields have today.
@@ -130,7 +132,7 @@ Decided on 2026-11-30: the translator's rule is accepted (1); a set with a struc
 stated as the structure (2), which is built: `tests/TypeSubs` states `∀ (H : Subgroup G)`,
 `∀ (N : Subgroup G) [N.Normal]`, `∀ (I : Ideal R)` (the rule is in the
 [design](structures-design.md), under the translator); the order is as proposed (3). A
-vector space whose field is not named is to get a rigorous reading, which is open.
+vector space whose field is not named has a rigorous reading where there is one (above).
 
 1. **The translator's rule.** Accept that a built type is stated as Mathlib's type by the
    translator, in the same trust as every statement about bound types today?

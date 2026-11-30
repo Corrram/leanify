@@ -1,6 +1,10 @@
 tests/TypeSubs/findings.tex:12:1: warning: "normal subgroup" is read with its complement: say which object it is of (a normal subgroup of $X$): sentence not checked; N is then undefined at line 12
 tests/TypeSubs/findings.tex:18:1: warning: type mismatch: sentence not checked
 tests/TypeSubs/findings.tex:18:78: warning: \varphi is not defined: sentence not checked
+tests/TypeSubs/findings.tex:25:21: warning: "vector space" is over a ring or a field that the article binds: name it (… $V$ over $K$, after `Let $K$ be a field`): sentence not checked
+tests/TypeSubs/findings.tex:31:1: warning: "vector space" is over a ring or a field that the article binds: name it (… $V$ over $K$, after `Let $K$ be a field`): sentence not checked
+tests/TypeSubs/findings.tex:31:58: warning: "vector space" is over a ring or a field that the article binds: name it (… $V$ over $K$, after `Let $K$ be a field`): sentence not checked
+tests/TypeSubs/findings.tex:31:96: warning: f is not defined: sentence not checked
 tests/TypeSubs/findings.tex: 0 definitions, 0 claims
-  results: 0 compiled, 4 failed, 0 prose (of 4)
-  all: 0 compiled, 4 failed, 0 prose (of 4)
+  results: 1 compiled, 8 failed, 0 prose (of 9)
+  all: 1 compiled, 8 failed, 0 prose (of 9)

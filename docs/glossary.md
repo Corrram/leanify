@@ -2089,7 +2089,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | hilbert space | a complete inner product space over the real numbers |
 | real hilbert space | a complete real inner product space |
 | module | over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`) |
-| vector space | over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$` (Mathlib `AddCommGroup V`, `Module K V`) |
+| vector space | over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$`; without one in a `Let` or in the binder that opens a sentence, over a field of its own: `Let $V$ be a vector space.` (Mathlib `AddCommGroup V`, `Module K V`) |
 | semigroup | (Mathlib `Semigroup`) |
 | commutative monoid | (Mathlib `CommMonoid`) |
 | abelian monoid | (Mathlib `CommMonoid`) |

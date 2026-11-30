@@ -1098,6 +1098,49 @@ def formulaWordings : Nat → Bool → Bool → List PTok → List PTok
         (inLet || (start && isW t [w!"let"])) ts
     | [] => [t]
 
+/-- `Let $V$ be a vector space.`, `For every finite-dimensional vector space $V$, …`: a
+noun of types over another type that names none, in a `Let` or in the binder that opens the
+sentence, is over a type of its own (`… vector space over a field`, `Noun.argDefault`).
+That type is bound with the space, for every such type, so the statement is about every
+field: the strongest reading of the sentence, which implies it for the field that the
+author has in mind. It is not read so where the sentence would then say less: in an
+existence, in a hypothesis, or after the binder. `nouns`: the words of each such noun with
+the words of the other. The sentence is read so only where it names the noun once. -/
+def overDefault (nouns : List (List Codes × List Codes)) (ts : List PTok) : Option (List PTok) :=
+  let wordOf (p : PTok) : Option Codes := if p.math then none else match p.tok with
+    | .word v => some (Grammar.lower v)
+    | _ => none
+  let ws := ts.map wordOf
+  let opens : Bool := match ws with
+    | some a :: some b :: _ => a == w!"let" || [w!"every", w!"each", w!"any"].contains a ||
+        (a == w!"for" && [w!"every", w!"each", w!"any", w!"all"].contains b)
+    | some a :: _ => a == w!"let"
+    | _ => false
+  if !opens then none else
+  let isLet := ws.head? == some (some w!"let")
+  nouns.findSome? fun (noun, other) =>
+    if noun.isEmpty || other.isEmpty then none else
+    let at_ (i : Nat) : Bool := (ws.drop i).take noun.length == noun.map some
+    let hits := (List.range ts.length).filter at_
+    match hits with
+    | [i] =>
+      -- (in the binder: before the first comma of a sentence that is no `Let`)
+      let comma := (ts.findIdx? fun p => !p.math && p.tok == .punct 44).getD ts.length
+      if !isLet && i > comma then none else
+      -- (`a $K$-vector space`, `a real vector space`: the other type is named)
+      let before := if i == 0 then none else ts[i - 1]?
+      if before.any (fun p => p.tok == .punct 45 || (wordOf p).any [w!"real", w!"complex", w!"rational"].contains) then none else
+      let j := i + noun.length
+      -- (after the letter of the noun: `every vector space $V$ over a field`)
+      let j := if (ts[j]?).any (·.tok == .mopen) then
+          j + ((ts.drop j).findIdx? (·.tok == .mclose)).getD 0 + 1
+        else j
+      if (ws[j]?).join == some w!"over" then none else
+      let pos := ((ts[j - 1]?).map (·.pos)).getD 0
+      let an : Codes := if (other.head?.bind (·.head?)).any [97, 101, 105, 111, 117].contains then w!"an" else w!"a"
+      some (ts.take j ++ ([w!"over", an] ++ other).map (fun w => (⟨.word w, pos, false⟩ : PTok)) ++ ts.drop j)
+    | _ => none
+
 /-- `Assume $a,b\in A$ and $φ$.` where the letters are new: `Let $a,b\in A$ and assume
 $φ$.`; `Suppose $a,b\in A$ satisfy $φ$.`: `Let $a,b\in A$ such that $φ$.` It is tried where
 the sentence has no reading as a hypothesis about letters that are bound. -/
@@ -11736,6 +11779,17 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
     | _ => r
   -- (`Assume $a,b\in A$ and $φ$.` of letters that are not bound: as `Let`)
   let r := match r.outcomesRev.head?, Notation.assumeAsLet s.toks with
+    | some (.compiled _ _), _ => r
+    | some _, some toks =>
+      let r2 := compileOneWith true envs c { s with toks := toks }
+      (match r2.outcomesRev.head? with
+      | some (.compiled _ _) => r2
+      | _ => r)
+    | _, _ => r
+  -- (`Let $V$ be a vector space.`: over a field of its own)
+  let overs := c.st.vocab.generic.kinds.filterMap fun n => if n.argDefault.isEmpty then none else
+    some (n.sing.filterMap (fun i => match i with | .w w => some w | _ => none), n.argDefault)
+  let r := match r.outcomesRev.head?, (if overs.isEmpty then none else Notation.overDefault overs s.toks) with
     | some (.compiled _ _), _ => r
     | some _, some toks =>
       let r2 := compileOneWith true envs c { s with toks := toks }

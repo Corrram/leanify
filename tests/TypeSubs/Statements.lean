@@ -115,4 +115,11 @@ example : claim43 = (∀ (X : Type) [MetricSpace X] (Y : Type) [MetricSpace Y] (
     Isometry f → Function.Injective f) := rfl
 example : claim44 = (∀ (G : Type) [Group G] (φ : G → G), IsGroupHom φ ∧ Function.Bijective φ → φ 1 = 1) := rfl
 
+/-! ## A vector space whose field is not named: over every field -/
+
+example : claim45 = (∀ (K : Type) [Field K] (V : Type) [AddCommGroup V] [Module K V] (U : Set V),
+    IsSubspace K U → ∀ (W : Set V), IsSubspace K W → IsSubspace K (U ∩ W)) := rfl
+example : claim46 = (∀ (K : Type) [Field K] (V : Type) [AddCommGroup V] [Module K V] [Module.Finite K V]
+    (W : Set V), IsSubspace K W → (0 : V) ∈ W) := rfl
+
 end TypeSubs.Stated

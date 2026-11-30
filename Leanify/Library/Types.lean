@@ -563,7 +563,7 @@ def vocab : Vocab where
       kindOf phrase!"real hilbert space" phrase!"real hilbert spaces" [cls 26, clsR 28, cls 29] "a complete real inner product space",
       -- (over a ring or a field that the article binds; over the real numbers)
       kindOver phrase!"module" phrase!"modules" [cls 24, clsOver 35 Q] "over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`)",
-      kindOver phrase!"vector space" phrase!"vector spaces" [cls 24, clsOver 35 Q] "over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$` (Mathlib `AddCommGroup V`, `Module K V`)",
+      { kindOver phrase!"vector space" phrase!"vector spaces" [cls 24, clsOver 35 Q] "over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$`; without one in a `Let` or in the binder that opens a sentence, over a field of its own: `Let $V$ be a vector space.` (Mathlib `AddCommGroup V`, `Module K V`)" with argDefault := [w!"field"] },
       -- (groups, rings and fields with more structure or a property)
       kind phrase!"semigroup" phrase!"semigroups" [79] "(Mathlib `Semigroup`)",
       kind phrase!"commutative monoid" phrase!"commutative monoids" [80] "(Mathlib `CommMonoid`)",
