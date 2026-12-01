@@ -375,4 +375,22 @@ theorem defined12 : wellDefined12 := True.intro
 theorem proof133 : obligation133 :=
   ⟨fun _ _ _ h _ => ⟨h, fun _ _ => ⟨h, fun _ => h⟩⟩, fun _ _ _ h _ _ _ _ => h _⟩
 
+/-! A notion that the article defines for a relation, an operation, a subset or a map, and
+the words before a noun with its complement. -/
+
+theorem defined13 : wellDefined13 := True.intro
+theorem defined14 : wellDefined14 := True.intro
+theorem defined15 : wellDefined15 := True.intro
+theorem defined16 : wellDefined16 := True.intro
+theorem proof134 : obligation134 := ⟨True.intro, fun _ _ h x hx => h.2 ⟨x, hx⟩⟩
+theorem proof135 : obligation135 := ⟨True.intro, fun _ _ hs hn => ⟨hs, fun ⟨x, hx⟩ => hn x hx⟩⟩
+theorem proof136 : obligation136 := ⟨True.intro, fun _ _ h x => by rw [h x]; exact h x⟩
+theorem proof137 : obligation137 := ⟨True.intro, fun _ _ hA _ hB x =>
+  ⟨fun _ => Classical.byContradiction fun h => hB ⟨x, h⟩, fun _ => Classical.byContradiction fun h => hA ⟨x, h⟩⟩⟩
+theorem proof138 : obligation138 := ⟨True.intro, fun _ _ h => Classical.not_not.mp h⟩
+theorem proof139 : obligation139 := ⟨True.intro, fun _ f h a b hab => by
+  have := congrArg f hab
+  rwa [h a, h b] at this⟩
+theorem proof140 : obligation140 := ⟨True.intro, fun _ _ B => Set.toFinite B⟩
+
 end TypeSubs.Proofs

@@ -4676,11 +4676,37 @@ def compInForms (np : List Chunk) : List (List Chunk) :=
     first :: second
   | _ => []
 
+/-- A noun that the article defines for objects of a noun of the vocabulary (`St.objNouns`),
+as its notion before that noun: `a blob $B$ of $X$` is `a blob subset $B$ of $X$`, and `blobs`
+is `blob subsets`. The first such name among the words of the phrase. -/
+def objNounWords (tbl : List (List Codes × List Codes)) (np : List Chunk) : List Chunk :=
+  if tbl.isEmpty then np else
+  let plural (ws : List Codes) : List Codes := ws.dropLast ++ (ws.getLast?.map (· ++ [115])).toList
+  let wordsAt (i n : Nat) : Option (List Codes) := ((np.drop i).take n).mapM fun c =>
+    match c with | .w w => some w | _ => none
+  let at_ (i : Nat) : Option (List Chunk) := tbl.findSome? fun (name, head) =>
+    let fits (nm : List Codes) : Bool :=
+      wordsAt i nm.length == some nm &&
+      -- (not where the words go on with the noun itself: `a blob subset`)
+      wordsAt (i + nm.length) head.length != some head
+    if fits name then some (np.take i ++ (name ++ head).map Chunk.w ++ np.drop (i + name.length))
+    else if fits (plural name) then some (np.take i ++ (name ++ plural head).map Chunk.w ++ np.drop (i + name.length))
+    else none
+  ((List.range np.length).findSome? at_).getD np
+
+/-- `a blob`, for a noun that the article defines for objects of a noun of the vocabulary
+(`St.objNouns`): the words of its notion, `blob`. Other words as they are. -/
+def objNounName (tbl : List (List Codes × List Codes)) (ws : List Codes) : List Codes :=
+  match ws with
+  | a :: nm => if (a == w!"a" || a == w!"an") && tbl.any (·.1 == nm) then nm else ws
+  | [] => ws
+
 /-- `nounPhrase0`, and `a sequence of dense open subsets of $X$ $(U_n)$`: a function of the
 natural numbers whose terms `U_n` are each as the noun phrase says (its values elsewhere are not
 used). -/
 def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   let st00 ← get
+  let np := objNounWords st00.objNouns np
   -- `continuous $f$` (`Let $f,g$ be continuous.`): words before a letter, without a noun, are of
   -- a number (`every positive $x$`); where they do not fit a number, as `@some` below
   -- (`differentiable $f$ at $x_0$`, `continuous $f$ on $[a,b]$`: the words of a preposition after
@@ -7489,7 +7515,17 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
   if let some (s, ex) := viaEnv then
     let i ← addGlob ⟨[], .fn s.ty .prop, [none], false, 1⟩ (.lam s.ty .tt ex)
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
+    -- (`is called a NAME`: a noun for such objects, which is read as the notion before the
+    -- noun of the subject, `a NAME $B$ of $X$`)
+    let head : List Codes := (subj.takeWhile fun c => match c with | .w _ => true | _ => false).filterMap fun c =>
+      match c with | .w w => some w | _ => none
+    let head := match head with
+      | a :: r => if a == w!"a" || a == w!"an" then r else head
+      | [] => []
+    let objs : List (List Codes × List Codes) :=
+      if noun && !head.isEmpty && !name.contains w!"-" then names.map (·, head) else []
     modify fun st => { st with notions := st.notions ++ names.map (·, i), notionSubject := some s }
+    modify fun st => { st with objNouns := st.objNouns ++ objs }
     return ([i], [])
   -- `Let $G$ be a group. We say that $G$ is NAME if …`: a notion of the objects of that
   -- variable of the result: an object is NAME if it is, for some values of the others
@@ -8081,6 +8117,9 @@ def knownStart (st : St) (np : List Chunk) : Bool :=
     let starts (p : Phrase) : Bool := p.head? == some (.w w)
     V.nouns.any (fun n => starts n.sing || starts n.plural) || V.mods.any (fun m => starts m.phrase) ||
       V.notions.any (fun n => starts n.name) || st.nouns.any (fun (ws, _) => ws.head? == some w) ||
+      st.objNouns.any (fun (ws, _) => ws.head? == some w) ||
+      -- (a notion of the article before a noun: `$B$ is a full subset of $X$`)
+      st.notions.any (fun (ws, _) => ws.head? == some w) ||
       -- (the nouns and adjectives of types: `$K$ is a domain`, `$X$ is Hausdorff`)
       V.generic.kinds.any (fun n => starts n.sing) || V.generic.kindMods.any (fun m => starts m.phrase)
   -- (`$1$-Lipschitz`, `$2$-regular`: a modifier that starts with its variable)
@@ -8153,6 +8192,9 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
   -- (of a map between types that the article binds: with the vocabulary's words about maps)
   Elab.ensureMaps x.2
   let V := (← get).vocab
+  -- (a noun that the article defines for such objects, with its complement: `$B$ is a blob of
+  -- $X$`, the notion before the noun)
+  let cs := objNounWords (← get).objNouns cs
   -- (`$n$ is of the form $2k+1$`: the number is a value of the formula)
   if let some (e, []) := ofFormOf cs then
     if x.2 != .real then fail E.type
@@ -9363,6 +9405,8 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       | .p 45 => some w!"-"
       | _ => none
     if let some ws := words? then
+      -- (or a noun that the article defines for such objects: `$B$ is a blob`)
+      let ws := objNounName (← get).objNouns ws
       if (notionOf (← get) ws).isSome then
         let p ← notionApp (← subjTerm sc s) ws
         return (if neg then .not p else p)

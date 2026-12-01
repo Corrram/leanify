@@ -374,4 +374,22 @@ example : @A = fun (X : Type) (f : X → X) (x : X) => f x = x := rfl
 example : claim133 = (∀ (X : Type) (op : X → X → X) (f : X → X), (∀ x : X, f (f x) = f x) →
     ∀ a : X, A f a → ∀ b : X, A f b → A f (f (op a b))) := rfl
 
+/-! A notion that the article defines for a relation, an operation, a subset or a map: a
+predicate of such objects, and its noun says it of an object of the noun it was defined with -/
+
+example : @graph = fun (V : Type) (r : V → V → Prop) => (∀ x y : V, r x y → r y x) ∧ ¬∃ x, r x x := rfl
+example : claim134 = (∀ (V : Type) (r : V → V → Prop), graph r → ∀ x : V, ¬r x x) := rfl
+example : claim135 = (∀ (V : Type) (r : V → V → Prop), (∀ x y : V, r x y → r y x) → (∀ x : V, ¬r x x) → graph r) := rfl
+example : @flat = fun (V : Type) (op : V → V → V) => ∀ x : V, op x x = x := rfl
+example : claim136 = (∀ (V : Type) (op : V → V → V), flat op → ∀ x : V, op (op x x) x = x) := rfl
+example : @blob = fun (X : Type) (A : Set X) => ¬∃ x, x ∉ A := rfl
+example : claim137 = (∀ (X : Type) (A : Set X), blob A → ∀ B : Set X, blob B → ∀ x : X, x ∈ A ↔ x ∈ B) := rfl
+example : claim138 = (∀ (X : Type) (B : Set X), ¬blob B → ∃ x, x ∉ B) := rfl
+example : @flip = fun (V : Type) (f : V → V) => ∀ x : V, f (f x) = x := rfl
+example : claim139 = (∀ (V : Type) (f : V → V), flip f → Function.Injective f) := rfl
+
+/-! The words before a noun with its complement, said of an object -/
+
+example : claim140 = (∀ (X : Type) [Finite X] (B : Set X), B.Finite) := rfl
+
 end TypeSubs.Stated

@@ -356,6 +356,23 @@ def relOf : MTok → Option Rel
     else none
   | _ => none
 
+/-- A relation symbol with a stroke through it (`\nsim`, `\nleq`, `\npreceq`): the symbol
+that it negates, as `\not` before the symbol does. -/
+def negRel (n : Codes) : Option MTok :=
+  if n == w!"nsim" then some (.cmd w!"sim")
+  else if n == w!"nleq" then some (.cmd w!"le")
+  else if n == w!"ngeq" then some (.cmd w!"ge")
+  else if n == w!"nless" then some (.sym 60)
+  else if n == w!"ngtr" then some (.sym 62)
+  else if n == w!"nprec" then some (.cmd w!"prec")
+  else if n == w!"nsucc" then some (.cmd w!"succ")
+  else if n == w!"npreceq" then some (.cmd w!"preceq")
+  else if n == w!"nsucceq" then some (.cmd w!"succeq")
+  else if n == w!"nsubseteq" then some (.cmd w!"subseteq")
+  else if n == w!"nsupseteq" then some (.cmd w!"supseteq")
+  else if n == w!"ncong" then some (.cmd w!"cong")
+  else none
+
 /-- The tokens up to the next `\|` (`\Vert`) outside brackets, and the rest after it. -/
 def untilVert : Nat → Int → List MTok → List MTok → Option (List MTok × List MTok)
   | 0, _, _, _ => none
@@ -520,7 +537,7 @@ def startsFactor : MTok → Bool
       n == w!"inf" || n == w!"sum" || n == w!"prod" || n == w!"lim" || n == w!"binom" ||
       n == w!"bigcap" || n == w!"bigcup" ||
       n == w!"tbinom" || n == w!"dbinom" || n == w!"widehat"
-      || n == w!"hat" || (!(relOf (.cmd n)).isSome && n != w!"mapsto" && n != w!"to" &&
+      || n == w!"hat" || (!(relOf (.cmd n)).isSome && n != w!"not" && (negRel n).isNone && n != w!"mapsto" && n != w!"to" &&
         n != w!"cdot" && n != w!"qquad" && n != w!"quad" && n != w!"times" && n != w!"top" && n != w!"perp" &&
         !opSyms.contains n && n != w!"cup" && n != w!"oplus" && n != w!"cap" && n != w!"sqcup" && n != w!"sqcap" && n != w!"circ" && n != w!"setminus" && !wConnectives.contains n && n != w!"rfloor" && n != w!"rceil" &&
         n != w!"approx" && n != w!"ldots" && n != w!"rVert" && n != w!"rangle" && n != w!"pmod" && n != w!"cdots" &&
@@ -1116,7 +1133,7 @@ def run : Nat → Mode → List MTok → R
           match m with
           | .app (.id n) _ => if n == w!"@intd" then some (m, r1) else none
           | _ => none
-      else if (relOf (.cmd n)).isSome || n == w!"mapsto" || n == w!"to" || n == w!"qquad" || n == w!"quad" ||
+      else if (relOf (.cmd n)).isSome || n == w!"not" || (negRel n).isSome || n == w!"mapsto" || n == w!"to" || n == w!"qquad" || n == w!"quad" ||
           n == w!"approx" || n == w!"ldots" || wConnectives.contains n || n == w!"rfloor" ||
           n == w!"rceil" then none
       else some (.id ([92] ++ n), rest)
@@ -1186,6 +1203,25 @@ where
     | g + 1, x, acc, ts =>
       match ts with
       | t :: rest =>
+        -- `x\not\sim y`, `x\nsim y`, `x\not\le y`: the relation does not hold (alone, not in a
+        -- chain of relations)
+        let negated : Option (MTok × List MTok) := match t, rest with
+          | .cmd n, r :: rest' =>
+            if n == w!"not" then (if (relOf r).isSome then some (r, rest') else none)
+            else (negRel n).map (·, rest)
+          | _, _ => none
+        if let some (rt, rest1) := negated then
+          if !acc.isEmpty then none else do
+          let r ← relOf rt
+          let (y, rest') ← run g (.additive false) rest1
+          if (rest'.head?.bind relOf).isSome then none
+          let e : MT := match r with
+            | .eq => chainOf x [(.ne, y)]
+            | .mem => chainOf x [(.nmem, y)]
+            | .dvd => chainOf x [(.ndvd, y)]
+            | _ => .lnot (chainOf x [(r, y)])
+          some (e, rest')
+        else
         match relOf t with
         | some r => do
           let (y, rest') ← run g (.additive false) rest

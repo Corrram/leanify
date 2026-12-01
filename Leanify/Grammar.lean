@@ -3670,7 +3670,14 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
                 (a == w!"and" && b != w!"that" && b != w!"so" && b != w!"hence" && b != w!"thus") ||
                 [w!"from", w!"to", w!"at", w!"in", w!"under", w!"over", w!"between", w!"up"].contains a
               | _ => false) then none
-          some (Clause.pred s phrase o, r4)) with
+          -- (or, where the words before `of` are no phrase of their own, the noun phrase with
+          -- its modifiers: `$B$ is a finite subset of $X$`, `… is a blob of $X$`)
+          match s with
+          | .math f =>
+            let np := r1.take (r1.length - r4.length)
+            let (neg, np) := match kw [w!"not"] np with | some r => (true, r) | none => (false, np)
+            some (Clause.firstOf (Clause.pred s phrase o) (Clause.isA f np neg), r4)
+          | _ => some (Clause.pred s phrase o, r4)) with
       | some res => some res
       | none =>
         -- `$X$ is [not] a|an NP`, `$X$ is [not] ADJ`: the vocabulary's nouns and adjectives
@@ -4159,10 +4166,12 @@ def clause0 (cs : List Chunk) : Option (Clause × List Chunk) :=
   -- the words after it have a subject and a verb of their own)
   let beforeAnd : Option (Clause × List Chunk) := do
     let i ← (List.range cs.length).find? fun i => match (cs[i]? : Option Chunk), (cs[i + 1]? : Option Chunk) with
-      | some (.w a), some (.w t) => a == w!"and" && [w!"the", w!"every", w!"each", w!"all"].contains t
+      | some (.w a), some (.w t) => a == w!"and" && [w!"the", w!"every", w!"each", w!"all", w!"there"].contains t
       | _, _ => false
     if i == 0 then none
-    if !((cs.drop (i + 2)).any fun c => match c with | .w v => v == w!"is" || v == w!"are" | _ => false) then none
+    -- (`… and there is|exists …`: a clause of its own)
+    let there := (kw [w!"there"] (cs.drop (i + 1))).isSome
+    if !there && !((cs.drop (i + 2)).any fun c => match c with | .w v => v == w!"is" || v == w!"are" | _ => false) then none
     let (p, r) ← clause2 (cs.take i ++ [.p 46])
     if !(match r with | [] | [.p 46] => true | _ => false) then none
     some (p, cs.drop i)
@@ -4170,7 +4179,7 @@ def clause0 (cs : List Chunk) : Option (Clause × List Chunk) :=
   | some (c, r) =>
     -- (a noun phrase that has swallowed `and` and a clause with its own verb)
     let swallowedAnd := match c with
-      | .isA _ np _ => hasWord np w!"and" && (hasWord np w!"is" || hasWord np w!"are")
+      | .isA _ np _ => hasWord np w!"and" && (hasWord np w!"is" || hasWord np w!"are" || hasWord np w!"there")
       | _ => false
     let andRes := if swallowedAnd then beforeAnd else none
     if andRes.isSome then andRes else
@@ -4178,7 +4187,7 @@ def clause0 (cs : List Chunk) : Option (Clause × List Chunk) :=
     let swallowed := match c with
       | .isA _ np _ => hasWord np w!"or" || (hasWord np w!"only" && hasWord np w!"if")
       -- (`$G$ is Eulerian if and only if every vertex of $G$ …` read as `is WORDS of $G$`)
-      | .pred _ ws _ => ws.contains w!"or" || (ws.contains w!"only" && ws.contains w!"if")
+      | .pred _ ws _ | .firstOf (.pred _ ws _) _ => ws.contains w!"or" || (ws.contains w!"only" && ws.contains w!"if")
       | _ => false
     if (kw iffW r).isSome || (kw [w!"or"] r).isSome || swallowed then split <|> some (c, r) else some (c, r)
   | none => split
@@ -4602,6 +4611,17 @@ def thereIsWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : List 
       let conds := (sat ++ conds).map fun c => if als.isEmpty then c else Clause.aliased als c
       let c := Clause.existsNPs list conds
       some (if none_ then Clause.noneExist c else c, r5)) with
+  | some res => some res
+  | none =>
+  -- `there is no $x\in A$ with $φ$`, `there are no $x,y\in A$ such that CLAUSE`: no element of
+  -- the set is so
+  match (do
+      if !none_ then none
+      let (ts, r1) ← mathChunk r
+      let (vs, d) ← binderMath ts
+      let r2 ← followingProperty r1 <|> kw [w!"such", w!"that"] r1 <|> kw [w!"with"] r1 <|> kw [w!"satisfying"] r1
+      let (c, r4) ← suchThatClauses sub r2
+      some (Clause.noneExist (Clause.thereIs (.every vs d) c), r4)) with
   | some res => some res
   | none =>
   -- (`there is no …` is read only as above, never as an existence)
@@ -5438,11 +5458,11 @@ def nounVar (cs : List Chunk) : Option (List Chunk × List Chunk) :=
     | _ => false)
   match cs.drop ws.length with
   | .m [.id v] :: r =>
-    -- (`a subset $A$ of $X$`, `a point $x$ in $X$`: the complement of the noun, after its
-    -- variable)
+    -- (`a subset $A$ of $X$`, `a point $x$ in $X$`, `a relation $\sim$ on $X$`: the complement
+    -- of the noun, after its variable)
     match r with
     | .w p :: .m ts :: r' =>
-      if !ws.isEmpty && (p == w!"of" || p == w!"in") && (match ts with | [.id _] => true | _ => false) then
+      if !ws.isEmpty && (p == w!"of" || p == w!"in" || p == w!"on") && (match ts with | [.id _] => true | _ => false) then
         some (ws ++ [.m [.id v], .w p, .m ts], r')
       else some (ws ++ [.m [.id v]], r)
     | _ => some (ws ++ [.m [.id v]], r)
@@ -5549,6 +5569,14 @@ def verbDefWith (notionCond : List Chunk → Option NotionCond) (plain : Bool) (
     let cond ← notionCond r5
     some (.defVerb np ws base (some onp) cond)
 
+/-- The chunks after the complement of a subject where it is said again after the name of its
+notion (`A subset $A$ of $X$ is called a blob of $X$ if …`: after `of $X$`): the same
+preposition and the same letter as the subject `np` ends with. -/
+def ownComplement (np : List Chunk) (r : List Chunk) : Option (List Chunk) :=
+  match np.reverse, r with
+  | .m ts :: .w p :: _ :: _, .w p' :: .m ts' :: r' => if p == p' && ts == ts' then some r' else none
+  | _, _ => none
+
 /-- A notion defined in the text: `We call a NOUN $x$ NAME [(ABBR)] if COND.`,
 `[A NOUN] $x$ is called NAME [(ABBR)] if COND.`, `[A NOUN] $x$ is NAME [(ABBR)] if COND.` -/
 def notionDefWith (notionCond : List Chunk → Option NotionCond) (cs : List Chunk) : Option Sent :=
@@ -5580,12 +5608,16 @@ def notionDefWith (notionCond : List Chunk → Option NotionCond) (cs : List Chu
       let name := (ws.take k).filterMap fun (c : Chunk) => match c with | .w w => some w | _ => none
       let prep ← match (ws[k]? : Option Chunk) with | some (.w w) => some w | _ => none
       let (onp, r3) ← nounVar (article (r2.drop (k + 1)))
+      -- (the complement of the subject again, `A relation $\sim$ on $X$ is called a graph on
+      -- $X$ if …`: no other object, a notion of the subject as without it)
+      if (ownComplement np (r2.drop k)).isSome then none
       let r4 ← kw [w!"if"] r3
       let cond ← notionCond r4
       if name.isEmpty then none else some (.defRelNotion np name prep onp cond noun)
     if let some sn := rel then return sn
     if let some sn := (if noun then none else prefixed np r2) then return sn
     let (name, abbr, r3) ← nameAbbr r2
+    let r3 := (ownComplement np r3).getD r3
     let r4 ← kw [w!"if"] r3
     withCond named noun np name abbr r4) <|>
   verbDefWith notionCond false cs
@@ -8471,7 +8503,7 @@ def notBothSent (cs : List Chunk) : Option Sent := do
   | .claims t bs [cl] =>
     if !cl.defs.isEmpty || !cl.forDefs.isEmpty then none
     let simple := match cl.clause with
-      | .adjectives _ _ | .both _ | .notions _ _ false | .isA _ _ false | .pred _ _ _ => true
+      | .adjectives _ _ | .both _ | .notions _ _ false | .isA _ _ false | .pred _ _ _ | .firstOf (.pred _ _ _) _ => true
       | _ => false
     if !simple then none
     some (.claims t bs [{ cl with clause := .noneExist cl.clause }])

@@ -178,7 +178,47 @@ subjects:
 
 Outside this plan: recursion on the shape of an object, families of types, categories.
 
+### What a definition of an object is written with
+
+With the five steps an article can say which objects there are. To state its results about
+objects of its own (a graph as a symmetric relation without loops, its degrees, a
+probability as a quotient of two counts) a preliminaries section also needs, on every type
+of the result and whatever the subject:
+
+6. **A notion of relations, operations, subsets and maps**, and a noun for the objects
+   that have it (`A relation $\sim$ on $V$ is called a graph on $V$ if …`, `Let $\sim$ be a
+   graph on $V$.`). Built (below).
+7. **Sums, products and counts over a finite set of elements of a type** of the result
+   (`$\sum_{w\in N(v)}f(w)$`, `$\lvert N(v)\rvert$`).
+8. **The set of all maps or relations with a property**, as a set that is counted (`the
+   set of all graphs on $V$`).
+9. **An integer interval as a type** (`$V\times\{1,\dots,N\}$`, a map on `\{1,\dots,n\}`).
+
 ## Decisions
+
+Built on 2026-12-01, notions of relations, operations, subsets and maps (step 6).
+
+*A notion of an object of the result's types is a predicate at every type.* `Let $V$ be a
+set. A relation $\sim$ on $V$ is called a graph on $V$ if …` defines `graph : {V : Type} →
+(V → V → Prop) → Prop`, as a notion of the elements of a type is defined (`An element
+$g\in G$ is called central if …`): the subject is read with the variables of the result,
+and the type is not hidden in the notion. Nothing new is trusted: the definition is a
+definition of the article, and the Lean statement has it as one.
+
+*The noun of such a notion stands for the noun of its subject.* After `is called a`, the
+name is a noun for these objects. It has no meaning of its own: `a graph $\sim$ on $V$` is
+read as `a graph relation $\sim$ on $V$`, the notion said of an object of the noun that
+the definition names its subject with, so the name takes every complement and signature
+that this noun takes (`a blob $B$ of $X$`, `a flip $f\colon V\to V$`), and `$\sim$ is a
+graph` says the notion of `\sim`. A name that the vocabulary of another field has (`graph`
+in `graphs`) is the article's where the article defines it.
+
+*`is ADJ NOUN of $X$`.* What is said of an object by a noun with its complement and words
+before it (`$B$ is a finite subset of $X$`) is the noun phrase with its modifiers, where the
+words before `of` are no phrase of the vocabulary themselves.
+
+*Not so.* `there is no $x\in A$ with $φ$` is `¬∃ x ∈ A, φ`; `x\not\sim y`, `x\nsim y`,
+`a\not\le b` are the negation of the one relation.
 
 Built on 2026-12-01, structures on built types (the first part of step 5).
 

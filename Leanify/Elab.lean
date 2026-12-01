@@ -263,6 +263,11 @@ structure St where
   claims : List Claim := []
   /-- Noun phrases naming a predicate (a class). -/
   nouns : List (List Codes × Nat) := []
+  /-- The nouns that the article defines for objects that a noun of the vocabulary names with
+  the variables of the result (`Let $X$ be a set. A subset $A$ of $X$ is called a blob if …`):
+  the words of the name and the words of that noun (`subset`). Such a name is read as its
+  notion before the noun: `a blob $B$ of $X$` is `a blob subset $B$ of $X$`. -/
+  objNouns : List (List Codes × List Codes) := []
   /-- Noun phrases naming an operation, e.g. `survival copula`. -/
   ops : List (List Codes × Nat) := []
   /-- Relation phrases, e.g. `supported on the graph`. -/

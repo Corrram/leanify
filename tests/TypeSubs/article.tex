@@ -649,4 +649,42 @@ Let $X$ be a set and let $\preceq$ be a relation on $X$. Suppose that $\preceq$ 
 Let $X$ be a set, let $\star$ be a binary operation on $X$ and let $f\colon X\to X$ be a map with $f(f(x))=f(x)$ for all $x\in X$. Let $A=\{x\in X:f(x)=x\}$. Then $f(a\star b)\in A$ for all $a,b\in A$.
 \end{lemma}
 
+% A notion that the article defines for a relation, an operation, a subset or a map of the
+% variables of its result; after `is called a`, a noun for such objects, with the complement
+% of the noun that the definition names them with.
+\begin{definition}\label{graphdef}
+Let $V$ be a set. A relation $\sim$ on $V$ is called a \emph{graph} on $V$ if $\sim$ is symmetric and there is no $x\in V$ with $x\sim x$.
+\end{definition}
+\begin{lemma}\label{graphloop}
+Let $V$ be a set and let $\sim$ be a graph on $V$. Then $x\not\sim x$ for all $x\in V$.
+\end{lemma}
+\begin{lemma}\label{graphis}
+Let $V$ be a set and let $\sim$ be a symmetric relation on $V$. Suppose that $x\nsim x$ for all $x\in V$. Then $\sim$ is a graph.
+\end{lemma}
+\begin{definition}\label{flatdef}
+Let $V$ be a set. A binary operation $\star$ on $V$ is called \emph{flat} if $x\star x=x$ for all $x\in V$.
+\end{definition}
+\begin{lemma}\label{flatop}
+Let $V$ be a set and let $\star$ be a flat binary operation on $V$. Then $(x\star x)\star x=x$ for all $x\in V$.
+\end{lemma}
+\begin{definition}\label{blobdef}
+Let $X$ be a set. A subset $A$ of $X$ is called a \emph{blob} if there is no $x\in X$ with $x\notin A$.
+\end{definition}
+\begin{lemma}\label{blobs}
+Let $X$ be a set and let $A,B$ be blobs of $X$. Then $A=B$.
+\end{lemma}
+\begin{lemma}\label{blobis}
+Let $X$ be a set and let $B$ be a subset of $X$. Suppose that $B$ is not a blob of $X$. Then there is an $x\in X$ with $x\notin B$.
+\end{lemma}
+\begin{definition}\label{flipdef}
+Let $V$ be a set. A map $f\colon V\to V$ is called a \emph{flip} if $f(f(x))=x$ for all $x\in V$.
+\end{definition}
+\begin{lemma}\label{flipinj}
+Let $V$ be a set. Then every flip $f\colon V\to V$ is injective.
+\end{lemma}
+% The words before a noun with its complement, said of an object.
+\begin{lemma}\label{finitesubset}
+Let $X$ be a finite set and let $B$ be a subset of $X$. Then $B$ is a finite subset of $X$.
+\end{lemma}
+
 \end{document}
