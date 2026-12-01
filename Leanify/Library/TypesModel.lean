@@ -453,6 +453,13 @@ abbrev IsPartialOrderRel (r : α → α → Prop) : Prop := IsPartialOrder α r
 abbrev IsLinearOrderRel (r : α → α → Prop) : Prop := IsLinearOrder α r
 abbrev IsStrictOrderRel (r : α → α → Prop) : Prop := IsStrictOrder α r
 
+/-- The sum of the real numbers `f x` over the elements `x` of a set (Mathlib's
+`∑ᶠ x ∈ S, f x`). The reading asks that the set is finite. -/
+noncomputable abbrev sumOver (S : Set α) (f : α → ℝ) : ℝ := ∑ᶠ x ∈ S, f x
+/-- The product of the real numbers `f x` over the elements `x` of a set (Mathlib's
+`∏ᶠ x ∈ S, f x`). The reading asks that the set is finite. -/
+noncomputable abbrev prodOver (S : Set α) (f : α → ℝ) : ℝ := ∏ᶠ x ∈ S, f x
+
 /-- The relation of a map: two elements have the same value. The reading of a quotient by
 an equivalence relation says with it which relation the map of the quotient has. -/
 def relKer {α β : Type} (f : α → β) : α → α → Prop := fun a b => f a = f b

@@ -3056,8 +3056,15 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if k == w!"@sumin" || k == w!"@prodin" then
         if (lookupLocal sc v).isSome then fail E.shadow v
         let (s, sty) ← term f sc none dom
+        -- (over a set of elements of a type with this notation, such as a type that the article
+        -- binds: the vocabulary's sum of real numbers over a finite set)
+        if let .fn et .prop := sty then
+          if et != .real && (← method sty (.fn k)).isSome then
+            let sc' : Scope := (v, et) :: sc
+            let b ← asReal (← term f sc' (pf.map fun (s, t) => (shift 1 0 s, t)) body)
+            return ← callMethod sty (.fn k) [s, .lam et (.app (shift 1 0 s) (.loc 0)) b]
         if sty != .fn .real .prop then
-          fail E.finding (w!"a sum or a product over the elements of a set is read for a finite set of real numbers")
+          fail E.finding (w!"a sum or a product over the elements of a set is read for a finite set of real numbers, or of elements of a type that the article binds (with real numbers as its terms)")
         let sc' : Scope := (v, Ty.real) :: sc
         let b ← asReal (← term f sc' (pf.map fun (s, t) => (shift 1 0 s, t)) body)
         let lam := Tm.lam .real (.app (shift 1 0 s) (.loc 0)) b

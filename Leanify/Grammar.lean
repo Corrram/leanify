@@ -5456,16 +5456,22 @@ def nounVar (cs : List Chunk) : Option (List Chunk × List Chunk) :=
     | .w v => !notionStops.contains v
     | .p 45 => true
     | _ => false)
-  match cs.drop ws.length with
-  | .m [.id v] :: r =>
+  -- (a letter, also a Greek one: `a real number $\lambda$`)
+  let letter : Option (MTok × List Chunk) := match cs.drop ws.length with
+    | .m [.id v] :: r => some (.id v, r)
+    | .m [.cmd c] :: r => if Math.greekNames.contains c then some (.cmd c, r) else none
+    | _ => none
+  if let some (v, r) := letter then
     -- (`a subset $A$ of $X$`, `a point $x$ in $X$`, `a relation $\sim$ on $X$`: the complement
     -- of the noun, after its variable)
     match r with
     | .w p :: .m ts :: r' =>
       if !ws.isEmpty && (p == w!"of" || p == w!"in" || p == w!"on") && (match ts with | [.id _] => true | _ => false) then
-        some (ws ++ [.m [.id v], .w p, .m ts], r')
-      else some (ws ++ [.m [.id v]], r)
-    | _ => some (ws ++ [.m [.id v]], r)
+        some (ws ++ [.m [v], .w p, .m ts], r')
+      else some (ws ++ [.m [v]], r)
+    | _ => some (ws ++ [.m [v]], r)
+  else
+  match cs.drop ws.length with
   -- (`an element $g\in G$`: the variable with its domain)
   | .m ts :: r => match binderMath ts with
     | some ([_], _) => if ws.isEmpty then none else some (ws ++ [.m ts], r)

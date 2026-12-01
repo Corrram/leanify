@@ -189,12 +189,35 @@ of the result and whatever the subject:
    that have it (`A relation $\sim$ on $V$ is called a graph on $V$ if …`, `Let $\sim$ be a
    graph on $V$.`). Built (below).
 7. **Sums, products and counts over a finite set of elements of a type** of the result
-   (`$\sum_{w\in N(v)}f(w)$`, `$\lvert N(v)\rvert$`).
+   (`$\sum_{w\in N(v)}f(w)$`, `$\lvert N(v)\rvert$`). Built (below) for real terms. Open:
+   terms in a group or a ring of the article; the largest value over such a set.
 8. **The set of all maps or relations with a property**, as a set that is counted (`the
    set of all graphs on $V$`).
 9. **An integer interval as a type** (`$V\times\{1,\dots,N\}$`, a map on `\{1,\dots,n\}`).
 
 ## Decisions
+
+Built on 2026-12-01, sums and products over a finite set of elements of a type (step 7).
+
+*The sum is Mathlib's `finsum` over the set.* `$\sum_{v\in A}f(v)$` for a set `A` of
+elements of a type of the result is a constant of the vocabulary at that type, whose Lean
+meaning is `∑ᶠ v ∈ A, f v`; over all elements of a type the set is `Set.univ`. Mathlib
+defines this sum for every set, with the value `0` where infinitely many terms are not `0`,
+and an article means nothing by a sum over an infinite set: the notation has a domain, that
+the set is finite, so a claim with it is meaningful only there, as for a sum over a finite
+set of real numbers. The terms are real numbers.
+
+*A property that a result asks of its type is part of a notion defined there.* `Let $V$ be
+a finite set. A graph $\sim$ on $V$ is called $d$-regular if $\lvert N(v)\rvert=d$ for all
+$v\in V$.` A structure of the type (a group) is found in the constants that the definition
+uses, and the notion is one of every type with it. A property (`Finite`, `CompactSpace`) is
+named by no constant, and the definition may need it all the same: `N` is defined for a
+finite `V`. So the property is a conjunct of the notion, `regular r d ↔ Finite V ∧ …`: the
+definition is well defined, since what it needs holds where it says anything, and it claims
+nothing of an infinite `V`. This holds for the three forms of such a definition (the subject
+as a noun phrase, as a variable of the result, and a notion of two objects). Before, the
+property was dropped, and the obligation that the definition is well defined could not be
+proved.
 
 Built on 2026-12-01, notions of relations, operations, subsets and maps (step 6).
 

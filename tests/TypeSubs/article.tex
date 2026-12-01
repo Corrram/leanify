@@ -687,4 +687,52 @@ Let $V$ be a set. Then every flip $f\colon V\to V$ is injective.
 Let $X$ be a finite set and let $B$ be a subset of $X$. Then $B$ is a finite subset of $X$.
 \end{lemma}
 
+% The sum and the product of real numbers over the elements of a finite set of elements of a
+% type, and over all elements of a finite type; the number of elements of such a set. A
+% claim with a sum is meaningful where the set is finite.
+\begin{lemma}\label{sumsubset}
+Let $V$ be a finite set, let $A$ be a subset of $V$ and let $f\colon V\to\mathbb{R}$ be a map. Then $\sum_{v\in A}f(v)\le\sum_{v\in V}|f(v)|$.
+\end{lemma}
+\begin{lemma}\label{sumone}
+Let $V$ be a set and let $A$ be a finite subset of $V$. Then $\sum_{v\in A}1=|A|$ and $\prod_{v\in A}1=1$.
+\end{lemma}
+\begin{lemma}\label{sumproduct}
+Let $X$ and $Y$ be finite sets and let $f\colon X\times Y\to\mathbb{R}$ be a map. Then $\sum_{p\in X\times Y}f(p)=\sum_{x\in X}\sum_{y\in Y}f(x,y)$.
+\end{lemma}
+\begin{lemma}\label{sumgroup}
+Let $G$ be a finite group and let $f\colon G\to\mathbb{R}$ be a map. Then $\sum_{g\in G}f(g)=\sum_{g\in G}f(g^{-1})$.
+\end{lemma}
+% Notions of the article that are written with them: the neighbours of a vertex of a graph,
+% a regular graph, an eigenvalue of a graph.
+\begin{definition}\label{nbdef}
+Let $V$ be a finite set and let $\sim$ be a relation on $V$. For $v\in V$ let $N(v)=\{w\in V:v\sim w\}$.
+\end{definition}
+\begin{definition}\label{regulardef}
+Let $V$ be a finite set and let $d\ge0$ be an integer. A graph $\sim$ on $V$ is called \emph{$d$-regular} if $|N(v)|=d$ for all $v\in V$.
+\end{definition}
+\begin{definition}\label{eigendef}
+Let $V$ be a finite set and let $\sim$ be a graph on $V$. A real number $\lambda$ is called an \emph{eigenvalue} of $\sim$ if there is a map $f\colon V\to\mathbb{R}$ such that $f(v)\neq0$ for some $v\in V$ and $\sum_{w\in N(v)}f(w)=\lambda f(v)$ for all $v\in V$.
+\end{definition}
+\begin{lemma}\label{nbsym}
+Let $V$ be a finite set, let $\sim$ be a graph on $V$ and let $v,w\in V$. Then $w\in N(v)$ if and only if $v\in N(w)$.
+\end{lemma}
+\begin{lemma}\label{degreesum}
+Let $V$ be a finite set, let $d\ge0$ be an integer and let $\sim$ be a $d$-regular graph on $V$. Then $\sum_{v\in V}|N(v)|=d|V|$.
+\end{lemma}
+\begin{lemma}\label{regulareigen}
+Let $V$ be a finite set, let $d\ge0$ be an integer and let $\sim$ be a $d$-regular graph on $V$. Suppose that $V$ is nonempty. Then $d$ is an eigenvalue of $\sim$.
+\end{lemma}
+
+% What the result of a definition asks of its type beyond a structure (that it is finite) is
+% part of the notion, however the definition names its subject.
+\begin{definition}\label{centreddef}
+Let $V$ be a finite set. A map $f\colon V\to\mathbb{R}$ is called \emph{centred} if $\sum_{v\in V}f(v)=0$.
+\end{definition}
+\begin{definition}\label{nulldef}
+Let $V$ be a finite set and let $f\colon V\to\mathbb{R}$ be a map. We say that $f$ is \emph{null} if $\sum_{v\in V}f(v)=0$.
+\end{definition}
+\begin{lemma}\label{centrednull}
+Let $V$ be a finite set and let $f\colon V\to\mathbb{R}$ be a centred map. Then $f$ is null.
+\end{lemma}
+
 \end{document}

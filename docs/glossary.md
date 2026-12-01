@@ -2509,6 +2509,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{@bracket}$ | α | `[g,h]` of two elements of a group: their commutator `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`) |
 | $\lvert x\rvert$ | α → Prop | `\|G\|`, `\lvert H\rvert` of a group or a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`) |
 | $\operatorname{@bracket}$ | α → Prop | `[G:H]`: the index of a subgroup `H` in a group or a subgroup `G` (Mathlib `Subgroup.index`) |
+| $\operatorname{@sumin}$ | α → Prop | `\sum_{x\in A}f(x)` over the elements of a finite set `A` of elements of the type, of real numbers `f(x)` (Mathlib `∑ᶠ x ∈ A, f x`); a claim with it is meaningful where `A` is finite |
+| $\operatorname{@prodin}$ | α → Prop | `\prod_{x\in A}f(x)` over the elements of a finite set `A` of elements of the type (Mathlib `∏ᶠ x ∈ A, f x`); meaningful where `A` is finite |
 | $\operatorname{Z}$ | α → Prop | `Z(G)`: the centre of a group |
 | $\overline{x}$ | α → Prop | `\overline{A}` of a subset of a topological space: its closure (Mathlib `closure`) |
 | $\operatorname{char}$ | α → Prop | `\operatorname{char}(K)`: the characteristic of a ring or a field (Mathlib `ringChar`) |

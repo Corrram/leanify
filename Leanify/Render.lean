@@ -300,6 +300,22 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
           else none
         | _ => none
       if let some s := against then s else
+      -- a sum or a product of the vocabulary over the elements of a set (`\sum_{#1}#2`), of a
+      -- function: over its variable, `\sum_{v\in A}f(v)`
+      let over : Option String := match y with
+        | .lam _ _ body =>
+          if n == "\\sum_{#1}#2" || n == "\\prod_{#1}#2" then
+            let v := varNames.getD ls.length "k"
+            -- (over all elements of a type: the type)
+            let set := match x with
+              | .lam t _ .tt => t.tex
+              | _ => x.texCore cs gs ls
+            let b := body.texCore cs gs (v :: ls)
+            some ((n.replace "#1" (v ++ "\\in " ++ set)).replace "#2"
+              (if body.prec < 7 then "(" ++ b ++ ")" else b))
+          else none
+        | _ => none
+      if let some s := over then s else
       -- `#1` and `#2` in the name stand for the two arguments
       if (n.splitOn "#1").length > 1 then
         -- (an operation written between its arguments, the join and the meet of a lattice: an

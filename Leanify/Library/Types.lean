@@ -447,7 +447,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (RP ⟶ .prop, w!"\\operatorname{Preorder}", w!"Leanify.Types.IsPreorderRel", []),                               -- 123
   (RP ⟶ .prop, w!"\\operatorname{PartialOrder}", w!"Leanify.Types.IsPartialOrderRel", []),                       -- 124
   (RP ⟶ .prop, w!"\\operatorname{LinearOrder}", w!"Leanify.Types.IsLinearOrderRel", []),                         -- 125
-  (RP ⟶ .prop, w!"\\operatorname{StrictOrder}", w!"Leanify.Types.IsStrictOrderRel", [])]                         -- 126
+  (RP ⟶ .prop, w!"\\operatorname{StrictOrder}", w!"Leanify.Types.IsStrictOrderRel", []),                        -- 126
+  -- (the sum and the product of real numbers over the elements of a finite set)
+  (SP ⟶ (P ⟶ .real) ⟶ .real, w!"\\sum_{#1}#2", w!"Leanify.Types.sumOver", []),                                  -- 127
+  (SP ⟶ (P ⟶ .real) ⟶ .real, w!"\\prod_{#1}#2", w!"Leanify.Types.prodOver", [])]                                -- 128
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1202,6 +1205,12 @@ def vocab : Vocab where
       { ty := SP, op := .abs, const := 85, doc := "`|G|`, `\\lvert H\\rvert` of a group or a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`)" },
       { ty := SP, op := .fn w!"@bracket", const := 87, doc := "`[G:H]`: the index of a subgroup `H` in a group or a subgroup `G` (Mathlib `Subgroup.index`)",
         dom := some (close <| lamT SP (fun _ => tt) fun g => lamT SP (fun _ => tt) fun h => and (k1 82 g) (k1 82 h)) },
+      { ty := SP, op := .fn w!"@sumin", const := 127,
+        doc := "`\\sum_{x\\in A}f(x)` over the elements of a finite set `A` of elements of the type, of real numbers `f(x)` (Mathlib `∑ᶠ x ∈ A, f x`); a claim with it is meaningful where `A` is finite",
+        dom := some (close <| lamT SP (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun _ => k1 101 a) },
+      { ty := SP, op := .fn w!"@prodin", const := 128,
+        doc := "`\\prod_{x\\in A}f(x)` over the elements of a finite set `A` of elements of the type (Mathlib `∏ᶠ x ∈ A, f x`); meaningful where `A` is finite",
+        dom := some (close <| lamT SP (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun _ => k1 101 a) },
       { ty := SP, op := .fn w!"Z", const := 84, doc := "`Z(G)`: the centre of a group" },
       { ty := SP, op := .decor w!"\\overline", const := 10, doc := "`\\overline{A}` of a subset of a topological space: its closure (Mathlib `closure`)" },
       { ty := SP, op := .fn w!"char", const := 108, doc := "`\\operatorname{char}(K)`: the characteristic of a ring or a field (Mathlib `ringChar`)",

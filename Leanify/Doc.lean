@@ -3196,19 +3196,24 @@ def kindParts (p : Tm) : Option (List Ty × List Tm) :=
       body.conjuncts.filter fun c => match c with | .inst _ | .tt => false | _ => true)
   | _ => none
 
-/-- What the binder of a type asks of it beyond the classes that the type was bound with
-(`a finite group $G$`: that `G` is finite). The classes are those of every statement about
-the type; this is a hypothesis of the sentence. It is a term of the scope with the type
-pushed, as the predicate is (what it says of other variables of the result, `the domain of
-the set $A$`, is said of them there). -/
+/-- What the binder of a type asks of it beyond its structures (`a finite group $G$`: that
+`G` is finite). The structures are those of every statement about the type, and a definition
+finds the ones it needs in the constants it uses; a property of the type (a class that is
+one, `Finite`, `CompactSpace`) is a hypothesis of the sentence, which no constant names. It
+is a term of the scope with the type pushed, as the predicate is (what it says of other
+variables of the result, `the domain of the set $A$`, is said of them there). -/
 def kindExtra (b : BindInfo) : M Tm := do
   let .kind n := b.ty | pure .tt
   let regs ← Elab.classesOf n
+  let V := (← get).vocab
+  let property (c : Ty) : Bool := match c.conApp with
+    | some (k, _) => ((V.tycons[k]?).map (·.prop)).getD false
+    | none => false
   let asked : List Tm := match b.pred with
     | some (.lam (.kind _) .tt body) => body.conjuncts.map (Tm.subst .tt 0)
     | _ => []
   pure (Elab.conjAll (asked.filter fun c => match c with
-    | .inst c => !regs.contains c
+    | .inst c => !regs.contains c || property c
     | .tt => false
     | _ => true))
 
@@ -7542,13 +7547,17 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
     -- (a type as the subject: the notion is a statement about the type, with the classes it
     -- was bound with; what the result asks beyond them is part of the notion, `addGlob`)
     let ofType : Bool := match b.ty with | .kind _ => true | _ => false
-    let chain := ((List.range env.length).zip env).foldr (fun (jb : Nat × BindInfo) acc =>
+    -- (what the result asks of its other types beyond their structures, `Let $V$ be a finite
+    -- set`: part of the notion, as of a notion of the objects of a noun phrase above)
+    let extras ← env.mapM kindExtra
+    let chain := ((List.range env.length).zip (env.zip extras)).foldr (fun (jbx : Nat × BindInfo × Tm) acc =>
+        let jb : Nat × BindInfo := (jbx.1, jbx.2.1)
         let inner := match jb.2.pred with
           | some q => Tm.and (.app q (.loc 0)) acc
           | none => acc
         if jb.1 == k then Tm.app (.lam jb.2.ty .tt (if ofType then acc else inner)) (.loc k)
         else match jb.2.ty with
-          | .kind _ => Tm.subst .tt 0 acc
+          | .kind _ => Tm.subst .tt 0 (Tm.mkAnd jbx.2.2 acc)
           | _ => Tm.ex jb.2.ty inner) body
     let i ← addGlob ⟨[], .fn b.ty .prop, [none], false, 1⟩ (.lam b.ty (if ofType then holdsAt b.pred (.loc 0) else .tt) chain)
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
@@ -7713,7 +7722,9 @@ def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : L
     | f + 1, b :: more, acc => do
       let acc' := Tm.subst .tt 2 acc
       match b.ty with
-      | .kind _ => close f more acc'
+      -- (what the result asks of the type beyond its structures, `Let $V$ be a finite set`,
+      -- is part of the notion)
+      | .kind _ => do close f more (Tm.subst .tt 2 (Tm.mkAnd (shift 2 0 (← kindExtra b)) acc))
       | _ =>
         if shift 1 2 acc' != acc then
           fail E.finding (w!"the condition of a notion of two objects names them only, and this one names $" ++ b.name ++

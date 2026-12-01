@@ -5,6 +5,9 @@ import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Algebra.Group.Subgroup.Pointwise
+import Mathlib.Algebra.BigOperators.Finprod
+import Mathlib.Data.Set.Card
+import Mathlib.SetTheory.Cardinal.Finite
 
 /-! # Proofs of the claims of `article.tex`
 
@@ -392,5 +395,59 @@ theorem proof139 : obligation139 := ⟨True.intro, fun _ f h a b hab => by
   have := congrArg f hab
   rwa [h a, h b] at this⟩
 theorem proof140 : obligation140 := ⟨True.intro, fun _ _ B => Set.toFinite B⟩
+
+/-! The sum and the product over the elements of a finite set of elements of a type are
+Mathlib's `∑ᶠ x ∈ A, f x` and `∏ᶠ x ∈ A, f x`: a proof turns them into sums over a `Finset`
+(`finsum_mem_eq_finite_toFinset_sum`, `finsum_eq_sum_of_fintype`). A claim with one is
+meaningful where the set is finite. What the result of a definition asks of its type (that
+it is finite) is part of the notion, and a proof takes it out of the notion. -/
+
+theorem defined17 : wellDefined17 := True.intro
+theorem defined18 : wellDefined18 := fun _ _ _ _ _ _ _ => inferInstance
+theorem defined19 : wellDefined19 := fun _ _ _ _ _ _ _ _ => ⟨inferInstance, Set.toFinite _⟩
+theorem proof141 : obligation141 := ⟨fun _ _ y _ => ⟨Set.toFinite y, Set.toFinite _⟩, fun V _ A f => by
+  have := Fintype.ofFinite V
+  classical
+  show ∑ᶠ x ∈ A, f x ≤ ∑ᶠ x ∈ (Set.univ : Set V), |f x|
+  rw [finsum_mem_eq_finite_toFinset_sum _ (Set.toFinite A), finsum_mem_univ, finsum_eq_sum_of_fintype]
+  calc ∑ i ∈ (Set.toFinite A).toFinset, f i ≤ ∑ i ∈ (Set.toFinite A).toFinset, |f i| :=
+        Finset.sum_le_sum fun i _ => le_abs_self _
+    _ ≤ ∑ i, |f i| := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun i _ _ => abs_nonneg _⟩
+theorem proof142 : obligation142 := ⟨fun _ _ h => h, fun V A hA => by
+  show ∑ᶠ _x ∈ A, (1 : ℝ) = cardOf A
+  rw [finsum_mem_eq_finite_toFinset_sum _ hA]
+  simp [cardOf, Set.ncard_eq_toFinset_card A hA]⟩
+theorem proof143 : obligation143 := ⟨fun _ _ h => h, fun V A _ => by
+  show ∏ᶠ _x ∈ A, (1 : ℝ) = 1
+  exact finprod_mem_one A⟩
+theorem proof144 : obligation144 := ⟨fun _ _ _ _ _ => ⟨Set.toFinite _, fun _ => Set.toFinite _, Set.toFinite _⟩, fun X _ Y _ f => by
+  show ∑ᶠ p ∈ (Set.univ : Set (X × Y)), f p = ∑ᶠ x ∈ (Set.univ : Set X), ∑ᶠ y ∈ (Set.univ : Set Y), f (x, y)
+  simp only [finsum_mem_univ]
+  exact finsum_curry f (Set.toFinite _)⟩
+theorem proof145 : obligation145 := ⟨fun _ _ _ _ => ⟨Set.toFinite _, Set.toFinite _⟩, fun G _ _ f => by
+  show ∑ᶠ g ∈ (Set.univ : Set G), f g = ∑ᶠ g ∈ (Set.univ : Set G), f g⁻¹
+  simp only [finsum_mem_univ]
+  exact (finsum_comp_equiv (Equiv.inv G)).symm⟩
+theorem proof146 : obligation146 := ⟨fun _ _ _ _ _ _ => ⟨inferInstance, inferInstance⟩, fun _ _ _ h v w => ⟨h.1 v w, h.1 w v⟩⟩
+theorem proof147 : obligation147 := ⟨fun _ _ _ _ _ _ => ⟨fun _ => inferInstance, Set.toFinite _⟩, fun V _ d _ r hr => by
+  obtain ⟨_, _, _, _, h⟩ := hr.1
+  have := Fintype.ofFinite V
+  show ∑ᶠ v ∈ (Set.univ : Set V), cardOf {w | N r v w} = d * cardOf (Set.univ : Set V)
+  simp only [finsum_mem_univ]
+  rw [finsum_eq_sum_of_fintype]
+  have h' : ∀ v : V, cardOf {w | N r v w} = d := h
+  rw [Finset.sum_congr rfl fun v _ => h' v]
+  simp [cardOf, Set.ncard_univ, Nat.card_eq_fintype_card, mul_comm]⟩
+theorem proof148 : obligation148 := ⟨True.intro, fun V _ d _ r hr _ => by
+  obtain ⟨_, _, _, _, h⟩ := hr.1
+  refine ⟨inferInstance, hr.2, fun _ => 1, ⟨Classical.arbitrary V, one_ne_zero⟩, fun v => ?_⟩
+  have h' : cardOf {w | N r v w} = d := h v
+  show ∑ᶠ _w ∈ {w | N r v w}, (1 : ℝ) = d * 1
+  rw [finsum_mem_eq_finite_toFinset_sum _ (Set.toFinite _), mul_one, ← h']
+  simp [cardOf, Set.ncard_eq_toFinset_card _ (Set.toFinite _)]⟩
+
+theorem defined20 : wellDefined20 := fun _ _ _ => Set.toFinite _
+theorem defined21 : wellDefined21 := fun _ _ _ => Set.toFinite _
+theorem proof149 : obligation149 := ⟨True.intro, fun _ _ _ h => h⟩
 
 end TypeSubs.Proofs

@@ -392,4 +392,37 @@ example : claim139 = (∀ (V : Type) (f : V → V), flip f → Function.Injectiv
 
 example : claim140 = (∀ (X : Type) [Finite X] (B : Set X), B.Finite) := rfl
 
+/-! The sum and the product over the elements of a set of elements of a type: Mathlib's
+`∑ᶠ x ∈ A, f x`, and over all elements of a type the sum over `Set.univ` -/
+
+example : claim141 = (∀ (V : Type) [Finite V] (A : Set V) (f : V → ℝ),
+    ∑ᶠ x ∈ A, f x ≤ ∑ᶠ x ∈ (Set.univ : Set V), |f x|) := rfl
+example : claim142 = (∀ (V : Type) (A : Set V), A.Finite → ∑ᶠ _x ∈ A, (1 : ℝ) = cardOf A) := rfl
+example : claim143 = (∀ (V : Type) (A : Set V), A.Finite → ∏ᶠ _x ∈ A, (1 : ℝ) = 1) := rfl
+example : claim144 = (∀ (X : Type) [Finite X] (Y : Type) [Finite Y] (f : X × Y → ℝ),
+    ∑ᶠ p ∈ (Set.univ : Set (X × Y)), f p =
+      ∑ᶠ x ∈ (Set.univ : Set X), ∑ᶠ y ∈ (Set.univ : Set Y), f (x, y)) := rfl
+example : claim145 = (∀ (G : Type) [Group G] [Finite G] (f : G → ℝ),
+    ∑ᶠ g ∈ (Set.univ : Set G), f g = ∑ᶠ g ∈ (Set.univ : Set G), f g⁻¹) := rfl
+
+/-! Notions of the article that are written with them. What the result of a definition asks
+of its type beyond a structure (that it is finite) is part of the notion -/
+
+example : @N = fun (V : Type) (r : V → V → Prop) (v w : V) => r v w := rfl
+example : @regular = fun (V : Type) (r : V → V → Prop) (d : ℝ) => ∃ _ : Finite V,
+    graph r ∧ Leanify.Prelude.isInt d ∧ 0 ≤ d ∧ ∀ v : V, cardOf {w | N r v w} = d := rfl
+example : @eigenvalue = fun (V : Type) (c : ℝ) (r : V → V → Prop) => ∃ _ : Finite V,
+    graph r ∧ ∃ f : V → ℝ, (∃ v, ¬f v = 0) ∧ ∀ v : V, ∑ᶠ w ∈ {w | N r v w}, f w = c * f v := rfl
+example : claim146 = (∀ (V : Type) [Finite V] (r : V → V → Prop), graph r →
+    ∀ v w : V, N r v w ↔ N r w v) := rfl
+example : claim147 = (∀ (V : Type) [Finite V] (d : ℝ), Leanify.Prelude.isInt d ∧ 0 ≤ d →
+    ∀ r : V → V → Prop, regular r d ∧ graph r →
+      ∑ᶠ v ∈ (Set.univ : Set V), cardOf {w | N r v w} = d * cardOf (Set.univ : Set V)) := rfl
+example : claim148 = (∀ (V : Type) [Finite V] (d : ℝ), Leanify.Prelude.isInt d ∧ 0 ≤ d →
+    ∀ r : V → V → Prop, regular r d ∧ graph r → ∀ [Nonempty V], eigenvalue d r) := rfl
+
+example : @centred = fun (V : Type) (f : V → ℝ) => ∃ _ : Finite V, ∑ᶠ v ∈ (Set.univ : Set V), f v = 0 := rfl
+example : @null = fun (V : Type) (f : V → ℝ) => ∃ _ : Finite V, ∑ᶠ v ∈ (Set.univ : Set V), f v = 0 := rfl
+example : claim149 = (∀ (V : Type) [Finite V] (f : V → ℝ), centred f → null f) := rfl
+
 end TypeSubs.Stated
