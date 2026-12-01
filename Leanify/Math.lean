@@ -928,7 +928,21 @@ def run : Nat → Mode → List MTok → R
         some (match pow with | some e => .sup app e | none => app, r2)
 
       else if n == w!"sum" || n == w!"prod" then
-        (match rest with
+        (do
+          -- `\sum_{i,j=1}^{n} e`: the sum over each of the letters, from the first number to
+          -- the last
+          let .sym 95 :: r := rest | none
+          let (parts, r1) ← subParts r
+          if parts.length < 2 then none
+          let vs ← parts.dropLast.mapM fun p => match p with | [.id v] => some v | _ => none
+          let (lastM, restL) ← run f .top (parts.getLast?.getD [])
+          if !restL.isEmpty then none
+          let .chain (.id vl) [(.eq, lo)] := lastM | none
+          let r2 ← expect (.sym 94) r1
+          let (hi, r3) ← run f .group r2
+          let (body, r4) ← run f (.product false) r3
+          some ((vs ++ [vl]).foldr (fun v acc => MT.bigop (n == w!"sum") v lo hi acc) body, r4))
+        <|> (match rest with
         | .sym 95 :: r => do
           -- `\sum_{j=1}^{3} e`
           let (b, r1) ← run f .group r
@@ -985,6 +999,21 @@ def run : Nat → Mode → List MTok → R
         if n != w!"sum" then none
         let (body, r2) ← run f (.product false) r1
         some (.app (.id w!"@sumsub") [dom, .mapsto (.id v) body], r2))
+      <|> (do
+        -- `\sum_{1\le i\le n} e`, `\sum_{\substack{1\le i\le n\\ φ}} e`, `\sum_{i\in A,\ φ} e`,
+        -- `\sum_{1\le i<j\le n} e`: over the letter of the first condition, with all the
+        -- conditions, as `\max_{…}` (`extrRange`); the set of these indices is finite where
+        -- the sum is defined
+        let .sym 95 :: r := rest | none
+        let (parts, r1) ← subParts r
+        if r1.head? == some (.sym 94) then none
+        let conds ← parts.mapM fun p => do
+          let (m, rest) ← run f .top p
+          if rest.isEmpty then some m else none
+        if (match conds with | [.id _] => true | _ => false) then none
+        let (v, dom) ← extrRange conds
+        let (body, r2) ← run f (.product false) r1
+        some (.app (.id (if n == w!"sum" then w!"@sumin" else w!"@prodin")) [dom, .mapsto (.id v) body], r2))
       else if n == w!"bigcap" || n == w!"bigcup" then
         -- `\bigcap_n U_n`, `\bigcup_{n=1}^{\infty} A_n`, `\bigcap_{n=1}^{N} U_n`: the
         -- intersection (union) of the terms of a sequence over its indices

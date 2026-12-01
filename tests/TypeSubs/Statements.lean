@@ -482,4 +482,18 @@ example : claim162 = (∀ (V : Type) (N : V → V → Prop), (∀ v : V, N v v) 
 example : claim163 = (∀ (V : Type) (a : ℝ → V → V),
     (∀ n : ℝ, Leanify.Prelude.isInt n → Function.Injective (a n)) → Function.Injective (a 0)) := rfl
 
+/-! A map beside an object of its domain: its value; two maps: the composition. An operator
+defined before the object it is applied to is a function of that object and the arguments -/
+
+example : claim164 = (∀ (V : Type) (S T : V → V) (v : V), S (T v) = S (T v)) := rfl
+example : @D = fun (X : Type) (g : X → ℝ) (x : X) => 2 * g x := rfl
+example : claim165 = (∀ (X : Type) (g : X → ℝ) (x : X), D g x = g x + g x) := rfl
+
+/-! A list of binders after a claim, the first outermost; a sum over the elements of a type
+that satisfy a condition -/
+
+example : claim166 = (∀ (H : Type) (N : ℝ), Leanify.Prelude.isInt N ∧ 2 ≤ N →
+    ∀ (u : H → ℝ) (p : H), u p ≤ u p + N) := rfl
+example : claim167 = (∀ (V : Type) [Finite V] (w : V → ℝ), 0 ≤ ∑ᶠ v ∈ {v : V | 0 < w v}, w v) := rfl
+
 end TypeSubs.Stated

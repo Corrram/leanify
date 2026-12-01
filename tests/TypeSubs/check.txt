@@ -212,7 +212,13 @@ tests/TypeSubs/article.tex:795:106: info: claim 161 is meaningful if: \forall X\
 tests/TypeSubs/article.tex:801:84: info: claim 162: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop},\ (\forall s\in X,\ y(s)(s))\Rightarrow (\forall z\in X,\ y(z,z))
 tests/TypeSubs/article.tex:804:88: info: claim 163: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{R}\to X\to X,\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\Rightarrow \operatorname{Injective}(y(s)))\Rightarrow \operatorname{Injective}(y(0))
 tests/TypeSubs/article.tex:804:88: info: claim 163 is meaningful if: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{R}\to X\to X,\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\Rightarrow \operatorname{Injective}(y(s)))\Rightarrow 0\in \mathbb{Z}
-tests/TypeSubs/article.tex: 25 definitions, 164 claims
-  results: 408 compiled, 0 failed, 0 prose (of 408)
+tests/TypeSubs/article.tex:810:73: info: claim 164: \forall X\in \mathrm{Type},\ \forall y\in X\to X,\ \forall z\in X\to X,\ \forall s\in X,\ y(z(s))=y(z(s))
+tests/TypeSubs/article.tex:813:19: info: defines D (D)
+tests/TypeSubs/article.tex:813:98: info: claim 165: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathbb{R},\ \forall z\in X,\ D(y,z)=y(z)+y(z)
+tests/TypeSubs/article.tex:818:19: info: claim 166: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 2\le y\Rightarrow (\forall z\in X\to \mathbb{R},\ \forall s\in X,\ z(s)\le z(s)+y)
+tests/TypeSubs/article.tex:821:68: info: claim 167: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow (\forall y\in X\to \mathbb{R},\ 0\le \sum_{z\in (z\in X\mapsto \top\land 0<y(z))}y(z))
+tests/TypeSubs/article.tex:821:68: info: claim 167 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow (\forall y\in X\to \mathbb{R},\ \operatorname{Finite}((z\in X\mapsto \top\land 0<y(z))))
+tests/TypeSubs/article.tex: 26 definitions, 168 claims
+  results: 417 compiled, 0 failed, 0 prose (of 417)
   text: 2 compiled, 0 failed, 0 prose (of 2)
-  all: 410 compiled, 0 failed, 0 prose (of 410)
+  all: 419 compiled, 0 failed, 0 prose (of 419)

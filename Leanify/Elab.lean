@@ -2865,6 +2865,8 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
   if r.isNone then set st0
   pure r
 
+-- (the compiler needs more than its default budget for a definition of this size)
+set_option maxHeartbeats 800000 in
 /-- Elaborate a formula. Fuel bounds the recursion (kernel-reducible). -/
 def term : Nat → Scope → PF → MT → M (Tm × Ty)
   | 0, _, _, _ => fail E.unsupported
@@ -3084,6 +3086,16 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     if let .app (.id k) [dom, .mapsto (.id v) body] := m then
       if k == w!"@sumin" || k == w!"@prodin" then
         if (lookupLocal sc v).isSome then fail E.shadow v
+        -- (`\sum_{1\le i<j\le n} e`, where the second letter is bound nowhere: the sum over
+        -- both letters, over the first with the second inside. A first letter beyond the
+        -- last number has no second one, an empty sum)
+        if let .setOf (.id a) d0 [.chain lo [(r1, .id a'), (r2, .id b), (r3, hi)]] := dom then
+          let ord (r : Rel) : Bool := r == .le || r == .lt
+          if a == v && a' == v && b != v && ord r1 && ord r2 && ord r3 &&
+              (lookupLocal sc b).isNone && (← lookupGlob b).isNone then
+            let outer := MT.setOf (.id a) d0 [.chain lo [(r1, .id a), (.le, hi)]]
+            let inner := MT.setOf (.id b) d0 [.chain (.id a) [(r2, .id b), (r3, hi)]]
+            return ← term f sc pf (.app (.id k) [outer, .mapsto (.id a) (.app (.id k) [inner, .mapsto (.id b) body])])
         -- (over a set that a map of the result is on, `\sum_{R\in\mathcal{G}}g(R)` for
         -- `g\colon\mathcal{G}\to\mathbb{R}`: over the elements of its domain, as `Let
         -- $R\in\mathcal{G}$.` binds one)
@@ -3323,6 +3335,19 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         if a.2 == b.2 && (← method a.2 .mul).isSome then
           return ← callMethod a.2 .mul [a.1, b.1]
       if let some r ← applyOp a b then return r
+      -- (`Tv`, `(Tg)(x)`: a map of objects that are no numbers beside an object of its domain,
+      -- where a product of the two has no meaning: its value there, as `T(v)`. A set or a
+      -- relation beside an element, `Hg`, is no value)
+      if let .fn d r := a.2 then
+        let pred := match r with | .prop | .fn _ .prop | .fn _ (.fn _ .prop) => true | _ => false
+        if d != .real && b.2 == d && !pred then
+          return ← term f sc pf (.app x [y])
+        -- (`ST` of two maps, the second into the domain of the first, where the values of the
+        -- first have no product of their own: the composition, `STv` is `S(T(v))`)
+        if d != .real && !pred && r != .real then
+          if let .fn e d' := b.2 then
+            if d' == d && (← method r .mul).isNone then
+              return (.lam e .tt (.app (shift 1 0 a.1) (.app (shift 1 0 b.1) (.loc 0))), .fn e r)
       -- (two real functions, or a number and a real function: the product value by value,
       -- `pq` of two polynomials, `2p`)
       if (a.2 == Ty.rfun && b.2 == Ty.rfun) || (a.2 == Ty.rfun && b.2 == .real) || (a.2 == .real && b.2 == Ty.rfun) then
@@ -4883,10 +4908,17 @@ where
           | .num n => pure ((Nat.toDigits 10 n).map Char.toNat)
           | _ => fail E.unsupported
         let k := key ++ w!"^" ++ s
-        let (h, gl) ← liftO (← lookupGlob k) E.undefined k
-        if !gl.family then fail E.unsupported k
-        let a ← term g sc none i
-        applyAllD (.glob h) gl.ty gl.doms [a]
+        match ← lookupGlob k with
+        | some (h, gl) =>
+          if !gl.family then fail E.unsupported k
+          let a ← term g sc none i
+          applyAllD (.glob h) gl.ty gl.doms [a]
+        | none =>
+          -- (`q_n'(x)` of a family that the article defines without a `q'` of its own: the
+          -- derivative of its member, a function)
+          if s != [39] then fail E.undefined k
+          let (t, ty) ← term g sc none hd
+          pure (t, ty, [])
       -- a definition applied to some of its arguments, and the result to the others
       -- (`K_f(t)` for `We write $K_f$ for the moment generating function of $f$.`): the
       -- domains of the arguments that follow come with it

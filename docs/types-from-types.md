@@ -205,8 +205,27 @@ of the result and whatever the subject:
    (below) for elements, subsets, relations and maps, with numbers or the elements of a set
    as indices. Open: indices that a noun of the article says, families of types, a family
    in the running text.
+11. **Operators and sums as articles write them**: a map beside its object (`$Tv$`,
+   `$(Tg)(x)$`), a sum over the elements that a condition says
+   (`$\sum_{\substack{v\in V\\ w(v)>0}}w(v)$`, `$\sum_{1\le i<j\le n}$`), a list of binders
+   after a claim. Built (below).
 
 ## Decisions
+
+Built on 2026-12-01, a map beside its object and sums with conditions (step 11).
+
+*Juxtaposition is a value only where it is no product.* `$Tv$` is `T(v)` where `T` is a map
+of objects that are no numbers and `v` is an object of its domain: a product of the two
+does not exist, so the printed text has one meaning. Two maps side by side are the
+composition under the same test, that the values of the first have no product: for maps of
+a group `$fg$` could be the product of the values, and is not read. A set beside an element
+(`$Hg$`) stays unread: it is a coset, which is another construction.
+
+*A sum with conditions is a sum over a set.* `\sum_{conditions}e` is the sum over the set
+that `\max_{conditions}` is over, by the same rule for its letter, so the two notations
+cannot differ; the sum is defined where that set is finite. In `\sum_{1\le i<j\le n}` the
+second letter is an index where nothing binds it, since the formula has no meaning
+otherwise, and a bound of the first where something does.
 
 Built on 2026-12-01, families of objects (step 10) and the largest value over a set of a
 type (step 7).

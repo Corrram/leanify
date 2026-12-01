@@ -501,4 +501,17 @@ theorem proof161 : obligation161 :=
 theorem proof162 : obligation162 := ⟨True.intro, fun _ _ h => h⟩
 theorem proof163 : obligation163 := ⟨fun _ _ _ => ⟨0, by norm_num⟩, fun _ _ h => h 0 ⟨0, by norm_num⟩⟩
 
+/-! A map beside an object of its domain; an operator defined before its object. -/
+
+theorem proof164 : obligation164 := ⟨True.intro, fun _ _ _ _ => rfl⟩
+theorem defined25 : wellDefined25 := True.intro
+theorem proof165 : obligation165 := ⟨True.intro, fun _ g x => two_mul (g x)⟩
+
+/-! A list of binders after a claim; a sum over the elements with a condition. -/
+
+theorem proof166 : obligation166 :=
+  ⟨True.intro, fun _ _ hN _ _ => le_add_of_nonneg_right (le_trans (by norm_num) hN.2)⟩
+theorem proof167 : obligation167 :=
+  ⟨fun _ _ _ => Set.toFinite _, fun _ _ _ => finsum_nonneg fun _ => finsum_nonneg fun hv => le_of_lt hv⟩
+
 end TypeSubs.Proofs

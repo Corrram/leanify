@@ -123,4 +123,32 @@ For every integer $n\ge1$ let $a_n$ be a real number with $a_n>0$. Then $a_1+a_2
 Let $k\ge1$ be an integer and let $c_i$ be a nonnegative real number for each $i\in\{1,\dots,k\}$. Then $c_1\ge0$.
 \end{lemma}
 
+% A sum over the indices that conditions say (one formula, formulas after commas, or the rows
+% of a `\substack`), over two letters of a chain, and over two letters from one number to
+% another.
+
+\begin{lemma}\label{condsum}
+Let $n\ge1$ be an integer and let $a\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\sum_{\substack{1\le i\le n\\ i\ne 2}}a(i)\le\sum_{1\le i\le n}|a(i)|$.
+\end{lemma}
+
+\begin{lemma}\label{pairsum}
+Let $n\ge1$ be an integer. Then $\sum_{1\le i<j\le n}1\le\sum_{i,j=1}^{n}1$.
+\end{lemma}
+
+% A list of binders after a claim: several letters of one noun, binders after commas.
+
+\begin{lemma}\label{listafter}
+Then $x+n=x+n+m-m$ for all integers $n$ and $m$ and all real numbers $x$.
+\end{lemma}
+
+\begin{lemma}\label{commalist}
+Then $x+y+N\ge x+y$ for all integers $N\ge2$, all real numbers $x$ and all $y\in\mathbb{R}$.
+\end{lemma}
+
+% The derivative of a member of a family that the article defines.
+
+\begin{lemma}\label{familyderivative}
+For $n\in\mathbb{N}$ and $x\in\mathbb{R}$ let $p_n(x)=x^n$. Then $p_2'(x)=2x$ for all $x\in\mathbb{R}$.
+\end{lemma}
+
 \end{document}

@@ -18,9 +18,9 @@ tests/Conditions/article.tex:88:28: info: claim 16: \forall x\in \mathbb{R},\ x\
 tests/Conditions/article.tex:88:28: info: claim 17: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\#\{z : z\in \mathbb{Z}\land 0\le z\land z\le x\})=x+1
 tests/Conditions/article.tex:88:28: info: claim 17 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\exists y\in \mathbb{R},\ \operatorname{card}((z\in \mathbb{R}\mapsto z\in \mathbb{Z}\land 0\le z\land z\le x))(y)\land (\forall z\in \mathbb{R},\ \operatorname{card}((s\in \mathbb{R}\mapsto s\in \mathbb{Z}\land 0\le s\land s\le x))(z)\Rightarrow z=y))
 tests/Conditions/article.tex:92:137: info: claim 18: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 2\le x\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\land 1\le s\land s\le x-1\Rightarrow y(s)<y(s+1))\Rightarrow y(1)<y(2))
-tests/Conditions/article.tex:100:1: info: defines F (F)
-tests/Conditions/article.tex:100:1: info: F is well defined if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow (0<y\land 0\le \log(y))\land \neg (y=0))
-tests/Conditions/article.tex:100:94: info: claim 19: F(1,1)=0
+tests/Conditions/article.tex:100:1: info: defines F_{\cdot} (F)
+tests/Conditions/article.tex:100:1: info: F_{\cdot} is well defined if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow (0<y\land 0\le \log(y))\land \neg (y=0))
+tests/Conditions/article.tex:100:94: info: claim 19: F_{1}(1)=0
 tests/Conditions/article.tex:100:94: info: claim 19 is meaningful if: 0<1\land 1\in \mathbb{Z}\land 0<1
 tests/Conditions/article.tex:104:1: info: defines G (GDef)
 tests/Conditions/article.tex:104:1: info: G is well defined if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow x\in \mathbb{Z}\land (\neg (y=0)\lor 0\le x))
@@ -37,6 +37,16 @@ tests/Conditions/article.tex:119:68: info: claim 23: \forall x\in \mathbb{R}\to 
 tests/Conditions/article.tex:119:68: info: claim 23 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ z\in \mathbb{Z}\land 1\le z\Rightarrow 0<x(z))\Rightarrow (1\in \mathbb{Z}\land 1\le 1)\land 2\in \mathbb{Z}\land 1\le 2
 tests/Conditions/article.tex:123:100: info: claim 24: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\land 1\le s\land s\le x\Rightarrow 0\le y(s))\Rightarrow 0\le y(1))
 tests/Conditions/article.tex:123:100: info: claim 24 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\land 1\le s\land s\le x\Rightarrow 0\le y(s))\Rightarrow 1\in \mathbb{Z}\land 1\le 1\land 1\le x)
-tests/Conditions/article.tex: 4 definitions, 25 claims
-  results: 47 compiled, 0 failed, 0 prose (of 47)
-  all: 47 compiled, 0 failed, 0 prose (of 47)
+tests/Conditions/article.tex:131:83: info: claim 25: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ \sum_{z\in \{s : s\in \mathbb{Z}\land (1\le s\land s\le x)\land \neg (s=2)\}}y(z)\le \sum_{z\in \{s : s\in \mathbb{Z}\land 1\le s\land s\le x\}}\lvert y(z)\rvert)
+tests/Conditions/article.tex:131:83: info: claim 25 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ (\#\{s : s\in \mathbb{Z}\land (1\le s\land s\le x)\land \neg (s=2)\}<\infty)\land (\#\{s : s\in \mathbb{Z}\land 1\le s\land s\le x\}<\infty))
+tests/Conditions/article.tex:135:28: info: claim 26: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow \sum_{y\in \{z : z\in \mathbb{Z}\land 1\le z\land z\le x\}}\sum_{z\in \{s : s\in \mathbb{Z}\land y<s\land s\le x\}}1\le \sum_{y=1}^{x}\sum_{z=1}^{x}1
+tests/Conditions/article.tex:135:28: info: claim 26 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow ((\#\{z : z\in \mathbb{Z}\land 1\le z\land z\le x\}<\infty)\land (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 1\le y\land y\le x\Rightarrow (\#\{s : s\in \mathbb{Z}\land y<s\land s\le x\}<\infty)))\land (1\in \mathbb{Z}\land x\in \mathbb{Z})\land (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 1\le y\land y\le x\Rightarrow 1\in \mathbb{Z}\land x\in \mathbb{Z})
+tests/Conditions/article.tex:141:1: info: claim 27: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\Rightarrow (\forall z\in \mathbb{R},\ z+x=z+x+y-y))
+tests/Conditions/article.tex:145:1: info: claim 28: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 2\le x\Rightarrow (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ y+z\le y+z+x)
+tests/Conditions/article.tex:151:1: info: defines p_{\cdot} (p)
+tests/Conditions/article.tex:151:1: info: p_{\cdot} is well defined if: \forall x\in \mathbb{R},\ x\in \mathbb{N}\Rightarrow (\forall y\in \mathbb{R},\ x\in \mathbb{Z}\land (\neg (y=0)\lor 0\le x))
+tests/Conditions/article.tex:151:61: info: claim 29: \forall x\in \mathbb{R},\ (\tfrac{\mathrm{d}}{\mathrm{d}s}p_{2}(s)\big|_{s=x})=2\,x
+tests/Conditions/article.tex:151:61: info: claim 29 is meaningful if: \forall x\in \mathbb{R},\ (\forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ 2\in \mathbb{N})\land (\exists y\in \mathbb{R},\ ((z\in \mathbb{R}\mapsto p_{2}(z)))'(x)=y\text{ within }(z\in \mathbb{R}\mapsto \top)\land (\forall z\in \mathbb{R},\ ((s\in \mathbb{R}\mapsto p_{2}(s)))'(x)=z\text{ within }(s\in \mathbb{R}\mapsto \top)\Rightarrow z=y))
+tests/Conditions/article.tex: 5 definitions, 30 claims
+  results: 55 compiled, 0 failed, 0 prose (of 55)
+  all: 55 compiled, 0 failed, 0 prose (of 55)

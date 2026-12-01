@@ -804,4 +804,21 @@ Let $V$ be a set. For every $v\in V$ let $N_v$ be a subset of $V$ with $v\in N_v
 Let $V$ be a set and let $a_n\colon V\to V$ be an injective map for every integer $n$. Then $a_0$ is injective.
 \end{lemma}
 
+% A map beside an object of its domain is its value there, and two maps so are their
+% composition. An operator that is defined before the object it is applied to.
+\begin{lemma}\label{juxtapose}
+Let $V$ be a set and let $S\colon V\to V$ and $T\colon V\to V$ be maps. Then $STv=S(Tv)$ for all $v\in V$.
+\end{lemma}
+\begin{lemma}\label{operatordef}
+Let $X$ be a set. For every map $g\colon X\to\mathbb{R}$ and every $x\in X$ let $(Dg)(x)=2g(x)$. Then $(Dg)(x)=g(x)+g(x)$ for all maps $g\colon X\to\mathbb{R}$ and all $x\in X$.
+\end{lemma}
+
+% A list of binders after a claim, and a sum over the elements of a set with a condition.
+\begin{lemma}\label{listafter}
+Let $H$ be a set. Then $u(p)\le u(p)+N$ for all integers $N\ge2$, all maps $u\colon H\to\mathbb{R}$ and all $p\in H$.
+\end{lemma}
+\begin{lemma}\label{condsum}
+Let $V$ be a finite set and let $w\colon V\to\mathbb{R}$ be a map. Then $\sum_{\substack{v\in V\\ w(v)>0}}w(v)\ge 0$.
+\end{lemma}
+
 \end{document}

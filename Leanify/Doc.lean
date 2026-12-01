@@ -1334,50 +1334,31 @@ def decorDef (ts : List PTok) : Option (List PTok) := do
   let m (t : Tok) : PTok := ⟨t, o.pos, true⟩
   some (ts.take (ts.length - body.length) ++ [o, m (.cmd d), m (.msym 40), m (.mvar v), m (.msym 41)] ++ after)
 
-/-- `For $r\in\mathbb{N}$ and $x>0$ let $F_r(x)=e$.` (`set`, `define`, `put`, `write`): a
-function with one of its variables written as a subscript. The sentence with that variable as
-the first argument, `$F(r,x)=e$`, which defines the function, and the notation by which
-`$F_i(a)$` is `$F(i,a)$` from here on. The subscript is one letter that the sentence binds
-before the definition, and the name one letter or command. -/
-def subscriptDef (ts : List PTok) : Option (List PTok × Template) := do
+/-- `For every map $g\colon X\to\mathbb{R}$ and every $x\in X$ let $(Tg)(x)=e$.` (`set`,
+`define`, `put`, `write`; `\coloneqq`): an operator written before the object it is applied to.
+The sentence with the object as the first argument, `$T(g,x)=e$`, which defines the operator;
+`$(Tg)(x)$` is then its value, as a map beside an object of its domain is. The operator and
+the object are one letter or Greek letter each, and the arguments letters between commas. -/
+def operatorDef (ts : List PTok) : Option (List PTok) := do
   let isW (p : PTok) (w : Codes) : Bool := !p.math && p.tok == .word w
   let fo :: _ := ts | none
   if !(isW fo w!"For" || isW fo w!"for") then none
   let k ← ts.findIdx? fun p => isW p w!"let" || isW p w!"set" || isW p w!"define" || isW p w!"put" || isW p w!"write"
-  let vars : List Tok := (ts.take k).filterMap fun (p : PTok) => if !p.math then none else match p.tok with
-    | .mvar c => some (.mvar c)
-    | .cmd n => if Math.greekNames.contains n then some (.cmd n) else none
-    | _ => none
   let post := ts.drop k
   let j ← post.findIdx? fun (p : PTok) => p.tok == .mopen
-  let body := post.drop (j + 1)
-  let name :: us :: rest := body | none
-  let isName := match name.tok with
+  let isName (p : PTok) : Bool := match p.tok with
     | .mvar _ => true
     | .cmd n => Math.greekNames.contains n
     | _ => false
-  if !isName || us.tok != .msym 95 then none
-  -- (the subscript: a letter, also in braces)
-  let (idx, rest) ← match rest with
-    | ⟨.lbrace, _, _⟩ :: i :: ⟨.rbrace, _, _⟩ :: r => some (i, r)
-    | i :: r => some (i, r)
-    | [] => none
-  if !vars.contains idx.tok || idx.tok == name.tok then none
-  let op :: rest := rest | none
-  if op.tok != .msym 40 then none
+  let o1 :: t :: g :: c1 :: o2 :: rest := post.drop (j + 1) | none
+  if !(o1.tok == .msym 40 && isName t && isName g && c1.tok == .msym 41 && o2.tok == .msym 40) then none
   let args := rest.takeWhile fun (p : PTok) => p.tok != .msym 41
   let after := rest.drop (args.length + 1)
-  -- (the arguments: letters between commas)
   let letters := args.filter fun (p : PTok) => p.tok != .msym 44
-  if letters.isEmpty || args.length != 2 * letters.length - 1 ||
-      !(letters.all fun (p : PTok) => vars.contains p.tok) then none
+  if letters.isEmpty || args.length != 2 * letters.length - 1 || !(letters.all isName) then none
   if !(after.head?.any fun (p : PTok) => p.tok == .msym 61 || p.tok == .cmd w!"coloneqq") then none
-  let m (t : Tok) : PTok := ⟨t, name.pos, true⟩
-  let toks := ts.take (k + j + 1) ++ [name, m (.msym 40), idx, m (.msym 44)] ++ args ++ [m (.msym 41)] ++ after
-  let n := letters.length
-  let slots : List TItem := ((List.range n).map fun i => [TItem.slot (i + 1)]).intersperse [TItem.fixed (.msym 44)] |>.flatten
-  some (toks, { pat := [.fixed name.tok, .fixed (.msym 95), .slot 0, .fixed (.msym 40)] ++ slots ++ [.fixed (.msym 41)],
-                repl := [.fixed name.tok, .fixed (.msym 40), .slot 0, .fixed (.msym 44)] ++ slots ++ [.fixed (.msym 41)] })
+  let m (tk : Tok) : PTok := ⟨tk, t.pos, true⟩
+  some (ts.take (k + j + 1) ++ [t, m (.msym 40), g, m (.msym 44)] ++ args ++ [m (.msym 41)] ++ after)
 
 /-- `Define a binary operation $\star$ on $X$ by $x\star y=e$.` (`an operation`; `by
 $m(x,y)=e$` for a letter; with `for all $x,y\in X$` after it or not): the operation as an
@@ -13260,9 +13241,8 @@ is said of it:
 * `Define a relation $\sim$ on $X$ by $x\sim y$ if and only if $φ$.`: the relation as an
   object of the article (`Notation.relationDef`), and `Define a binary operation $\star$ on $X$
   by $x\star y=e$.` in the same way (`Notation.operationDef`), and a decoration over a
-  variable, `For $x\in X$ let $\bar{x}=e$.` (`Notation.decorDef`), and a function with one of
-  its variables as a subscript, `For $r\in\mathbb{N}$ and $x>0$ let $F_r(x)=e$.`
-  (`Notation.subscriptDef`);
+  variable, `For $x\in X$ let $\bar{x}=e$.` (`Notation.decorDef`), and an operator written
+  before the object it is applied to, `For … let $(Tg)(x)=e$.` (`Notation.operatorDef`);
 * `Define $g\colon A\to B$ by $φ$ …`: a map with the property `φ`, in a result or a proof.
   The sentence claims that there is such a map (`There is a map $g\colon A\to B$ with
   $φ$ …`): that is the obligation of a definition by a property, such as that a map on the
@@ -13296,24 +13276,14 @@ def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
           { r2 with st := { r2.st with symMacros := r2.st.symMacros ++ ms.flatten } }
       | _ => none
     if let some r2 := named then r2 else
-    match ((Notation.relationDef s.toks).orElse fun _ => Notation.operationDef s.toks).orElse fun _ =>
-        Notation.decorDef s.toks with
+    match (((Notation.relationDef s.toks).orElse fun _ => Notation.operationDef s.toks).orElse fun _ =>
+        Notation.decorDef s.toks).orElse fun _ => Notation.operatorDef s.toks with
     | some toks =>
       let r2 := compileOneBody envs c { s with toks := toks }
       (match r2.outcomesRev.head? with
       | some (.compiled _ _) => r2
       | _ => r)
     | none =>
-    -- (`For … let $F_r(x)=e$`: the subscript as the first argument, with the notation
-    -- `$F_i(a)$` from here on)
-    let viaFor : Option CState := match Notation.subscriptDef s.toks with
-      | some (toks, tpl) =>
-        let r2 := compileOneBody envs c { s with toks := toks }
-        (match r2.outcomesRev.head? with
-        | some (.compiled _ _) => some { r2 with st := { r2.st with templates := r2.st.templates ++ [tpl] } }
-        | _ => none)
-      | none => none
-    if let some r2 := viaFor then r2 else
       match (if s.ctx.kind == EnvKind.text then none else Notation.defineBy s.toks) with
       | none => r
       | some (_, exists_, binder) =>

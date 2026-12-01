@@ -1566,7 +1566,18 @@ def everyMore : Nat → List Chunk → List Bind → List Bind × List Chunk
       (do let r ← kw [w!"and"] cs; match r with | .m _ :: _ => some r | _ => none) <|>
       -- `For every $k$, every $N$ and every $x$`
       (do let r ← punct 44 cs; kw [w!"every"] r <|> kw [w!"each"] r <|> kw [w!"and", w!"every"] r))
-    match next.bind (fun r => everyOne r <|> everyLead r) with
+    -- `For all integers $N\ge2$, all maps $u$ and all $p\in H$`: where the list goes on or
+    -- the clause begins after the binder (not `For every $n$, all roots of $p_n$ are real.`)
+    let viaAll : Option (Bind × List Chunk) := do
+      let r ← punct 44 cs
+      let r ← kw [w!"all"] r <|> kw [w!"and", w!"all"] r <|> kw [w!"and", w!"each"] r
+      let (b, r') ← everyOne r <|> everyLead r
+      let goesOn := match r' with
+        | .p 44 :: _ => true
+        | .w w :: _ => w == w!"and" || verbAfterBinder w
+        | _ => false
+      if goesOn then some (b, r') else none
+    match (next.bind (fun r => everyOne r <|> everyLead r)) <|> viaAll with
     | some (b, r) => everyMore f r (b :: acc)
     | none => (acc.reverse, cs)
 
@@ -2404,6 +2415,55 @@ def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
   match kw [w!"for", w!"every"] r <|> kw [w!"for", w!"all"] r <|> kw [w!"for", w!"each"] r <|>
       kw [w!"for", w!"any"] r with
   | some r2 =>
+    -- `… for all integers $n$ and $m$`, `… for all integers $N\ge2$, all maps $u$ and all
+    -- $p\in H$`: a list of binders after the clause, as before one (`everyBinders`): several
+    -- letters of one noun, or binders after commas
+    let listed : Option (Clause × List Chunk) := do
+      let .w _ :: _ := r2 | none
+      let (np0, r30) ← untilClauseEnd 48 r2 []
+      let several := (List.range np0.length).any fun i =>
+        match (np0[i]? : Option Chunk), (np0[i + 1]? : Option Chunk), (np0[i + 2]? : Option Chunk) with
+        | some (.m _), some (.w a), some (.m _) => a == w!"and"
+        | _, _, _ => false
+      let quant (w : Codes) : Bool := w == w!"all" || w == w!"every" || w == w!"each"
+      let commaList := match r30 with
+        | .p 44 :: .w a :: .w e :: _ => quant a || (a == w!"and" && quant e)
+        | _ => false
+      -- (binders after a comma inside the phrase, and several letters in one formula)
+      let commaInside := (List.range np0.length).any fun i =>
+        match (np0[i]? : Option Chunk), (np0[i + 1]? : Option Chunk), (np0[i + 2]? : Option Chunk) with
+        | some (.p 44), some (.w a), some (.w e) => quant a || (a == w!"and" && quant e)
+        | some (.w _), some (.m ts), _ => ts.length ≥ 3 && ts.all fun t => match t with
+          | .id _ | .sym 44 => true
+          | .cmd c => Math.greekNames.contains c
+          | _ => false
+        | _, _, _ => false
+      if !(several || commaList || commaInside) then none
+      -- (after a comma, `all` and `each` as `every`)
+      let rec norm : Nat → List Chunk → List Chunk
+        | 0, cs => cs
+        | _, [] => []
+        | f + 1, .p 44 :: .w a :: .w e :: rest =>
+          if a == w!"and" && quant e then .p 44 :: .w a :: .w w!"every" :: norm f rest
+          else if quant a then .p 44 :: .w w!"every" :: norm f (.w e :: rest)
+          else .p 44 :: norm f (.w a :: .w e :: rest)
+        | f + 1, .p 44 :: .w a :: rest =>
+          if quant a then .p 44 :: .w w!"every" :: norm f rest else .p 44 :: norm f (.w a :: rest)
+        | f + 1, c0 :: rest => c0 :: norm f rest
+      let r2n := norm (r2.length + 1) r2
+      -- (at the end of the sentence: as before a comma, where a noun phrase ends)
+      let atEnd : Option (Clause × List Chunk) := do
+        let .p 46 ← r2n.getLast? | none
+        let (b, r3) ← everyBinders (r2n.dropLast ++ [.p 44])
+        if !(match r3 with | [.p 44] => true | _ => false) then none
+        some (Clause.under b c, [.p 46])
+      atEnd <|> (do
+        let (b, r3) ← everyBinders r2n
+        if !clauseEnd r3 then none
+        -- (to the end of the list: no further binder after a comma)
+        if (match r3 with | .p 44 :: .w a :: _ => a == w!"every" | _ => false) then none
+        some (Clause.under b c, r3))
+    if let some res := listed then res else
     match r2 with
     | .w _ :: _ =>
       match untilClauseEnd 48 r2 [] with
@@ -5472,6 +5532,8 @@ def asDefeq : MT → MT
       | .app (.id _) args => args.all fun a => match a with | .id _ => true | _ => false
       -- (a name with a numeral: `$\mathrm{Li}_2(x)=…$`)
       | .app (.sub (.id _) (.num _)) args => args.all fun a => match a with | .id _ => true | _ => false
+      -- (a family of functions: `$F_r(x)=…$`, with the index as the subscript)
+      | .app (.sub (.id _) (.id _)) args => args.all fun a => match a with | .id _ => true | _ => false
       | _ => false
     if ok then .chain lhs [(.defeq, rhs)] else .chain lhs [(.eq, rhs)]
   | m => m
