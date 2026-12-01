@@ -643,4 +643,10 @@ Let $X$ be a set and let $\preceq$ be a partial order on $X$. Then $x=y$ for all
 Let $X$ be a set and let $\preceq$ be a relation on $X$. Suppose that $\preceq$ is reflexive and transitive. Then $\preceq$ is a preorder.
 \end{lemma}
 
+% A set that a result defines among its variables, with its elements: no map is on it, so it
+% is no domain, and an element of it is an object of the type in the set.
+\begin{lemma}\label{fixedpoints}
+Let $X$ be a set, let $\star$ be a binary operation on $X$ and let $f\colon X\to X$ be a map with $f(f(x))=f(x)$ for all $x\in X$. Let $A=\{x\in X:f(x)=x\}$. Then $f(a\star b)\in A$ for all $a,b\in A$.
+\end{lemma}
+
 \end{document}

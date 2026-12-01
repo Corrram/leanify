@@ -2470,7 +2470,13 @@ def domainOf (calculus : Bool) (d : MT) (sc : Scope := []) : M (Ty × Option Tm)
       let (i, g) ← liftO (← lookupGlob n) E.undefined n
       match g.ty with
       | .fn a .prop => pure (a, some (.glob i))
-      | _ => fail E.type n
+      | _ =>
+        -- (a set that a result defines among its variables, `Let $A=\{x\in X:f(x)=x\}$.`:
+        -- the set at these variables)
+        let (t, ty, _) ← tryCatch (Elab.withImplicit sc i g) fun _ => fail E.type n
+        match ty with
+        | .fn a .prop => pure (a, some t)
+        | _ => fail E.type n
     | .sup (.id r) e =>
       -- `u\in\mathbb{R}^n` with the field `vectors`: the vectors of dimension `n`
       let V := (← get).vocab

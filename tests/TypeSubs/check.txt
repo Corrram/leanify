@@ -153,7 +153,10 @@ tests/TypeSubs/article.tex:633:49: info: claim 129: \forall X\in \mathrm{Type},\
 tests/TypeSubs/article.tex:636:47: info: claim 130: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\le z\land z\le s\Rightarrow y\le s)
 tests/TypeSubs/article.tex:640:63: info: claim 131: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop},\ \operatorname{PartialOrder}(y)\Rightarrow (\forall z\in X,\ \forall s\in X,\ y(z,s)\land y(s,z)\Rightarrow z=s)
 tests/TypeSubs/article.tex:643:110: info: claim 132: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop},\ (\forall s\in X,\ y(s,s))\land (\forall s\in X,\ \forall t\in X,\ \forall a\in X,\ y(s,t)\Rightarrow y(t,a)\Rightarrow y(s,a))\Rightarrow \operatorname{Preorder}(y)
-tests/TypeSubs/article.tex: 12 definitions, 133 claims
-  results: 311 compiled, 0 failed, 0 prose (of 311)
+tests/TypeSubs/article.tex:649:132: info: defines A (A)
+tests/TypeSubs/article.tex:649:159: info: claim 133: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to X,\ \forall z\in X\to X,\ (\forall t\in X,\ z(z(t))=z(t))\Rightarrow (\forall s\in X,\ A(z,s)\Rightarrow (\forall t\in X,\ A(z,t)\Rightarrow A(z,z(y(s,t)))))
+tests/TypeSubs/article.tex:649:159: info: claim 133 is meaningful if: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to X,\ \forall z\in X\to X,\ (\forall t\in X,\ z(z(t))=z(t))\Rightarrow (\forall s\in X,\ (\forall a\in X,\ z(z(a))=z(a))\land (A(z,s)\Rightarrow (\forall t\in X,\ (\forall b\in X,\ z(z(b))=z(b))\land (A(z,t)\Rightarrow (\forall b\in X,\ z(z(b))=z(b))))))
+tests/TypeSubs/article.tex: 13 definitions, 134 claims
+  results: 314 compiled, 0 failed, 0 prose (of 314)
   text: 2 compiled, 0 failed, 0 prose (of 2)
-  all: 313 compiled, 0 failed, 0 prose (of 313)
+  all: 316 compiled, 0 failed, 0 prose (of 316)

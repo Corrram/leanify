@@ -368,4 +368,10 @@ example : claim131 = (∀ (X : Type) (r : X → X → Prop), IsPartialOrder X r 
 example : claim132 = (∀ (X : Type) (r : X → X → Prop),
     ((∀ x, r x x) ∧ ∀ x y z, r x y → r y z → r x z) → IsPreorder X r) := rfl
 
+/-! A set that a result defines among its variables, with its elements -/
+
+example : @A = fun (X : Type) (f : X → X) (x : X) => f x = x := rfl
+example : claim133 = (∀ (X : Type) (op : X → X → X) (f : X → X), (∀ x : X, f (f x) = f x) →
+    ∀ a : X, A f a → ∀ b : X, A f b → A f (f (op a b))) := rfl
+
 end TypeSubs.Stated

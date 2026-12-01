@@ -368,4 +368,11 @@ theorem proof130 : obligation130 := ⟨True.intro, fun _ _ _ _ _ h => le_trans h
 theorem proof131 : obligation131 := ⟨True.intro, fun _ _ h x y hxy => h.antisymm x y hxy.1 hxy.2⟩
 theorem proof132 : obligation132 := ⟨True.intro, fun _ _ h => { refl := h.1, trans := h.2 }⟩
 
+/-! A set that a result defines under a hypothesis of the result: the hypothesis is what
+makes a claim about the set meaningful. -/
+
+theorem defined12 : wellDefined12 := True.intro
+theorem proof133 : obligation133 :=
+  ⟨fun _ _ _ h _ => ⟨h, fun _ _ => ⟨h, fun _ => h⟩⟩, fun _ _ _ h _ _ _ _ => h _⟩
+
 end TypeSubs.Proofs
