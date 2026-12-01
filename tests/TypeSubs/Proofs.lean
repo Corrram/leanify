@@ -450,4 +450,23 @@ theorem defined20 : wellDefined20 := fun _ _ _ => Set.toFinite _
 theorem defined21 : wellDefined21 := fun _ _ _ => Set.toFinite _
 theorem proof149 : obligation149 := ⟨True.intro, fun _ _ _ h => h⟩
 
+/-! A set of relations or of maps on a finite type is finite (`Set.toFinite`: the type of the
+relations is finite), and a set of them that the article describes by a condition is a subset
+with fewer elements. A map on such a set is a map on its subtype. -/
+
+theorem proof150 : obligation150 := ⟨True.intro, fun _ _ G _ => Set.toFinite G⟩
+theorem proof151 : obligation151 := ⟨True.intro, fun _ _ h g hg => (h g).mp hg⟩
+theorem proof152 : obligation152 := ⟨True.intro, fun _ _ G _ H hH => by
+  show ((H.ncard : ℕ) : ℝ) ≤ ((G.ncard : ℕ) : ℝ)
+  exact Nat.cast_le.mpr (Set.ncard_le_ncard (fun r hr => ((hH r).mp hr).1) (Set.toFinite G))⟩
+theorem proof153 : obligation153 := ⟨fun _ _ _ _ _ => ⟨Set.toFinite _, Set.toFinite _⟩, fun V _ G _ g => by
+  have := Fintype.ofFinite ↥G
+  show ∑ᶠ r ∈ (Set.univ : Set ↥G), g r ≤ ∑ᶠ r ∈ (Set.univ : Set ↥G), |g r|
+  simp only [finsum_mem_univ]
+  rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]
+  exact Finset.sum_le_sum fun i _ => le_abs_self _⟩
+theorem proof154 : obligation154 := ⟨True.intro, fun _ _ _ _ G _ B hB _ => by
+  show ((B.ncard : ℕ) : ℝ) ≤ ((G.ncard : ℕ) : ℝ)
+  exact Nat.cast_le.mpr (Set.ncard_le_ncard hB (Set.toFinite G))⟩
+
 end TypeSubs.Proofs

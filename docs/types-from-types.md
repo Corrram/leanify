@@ -192,10 +192,29 @@ of the result and whatever the subject:
    (`$\sum_{w\in N(v)}f(w)$`, `$\lvert N(v)\rvert$`). Built (below) for real terms. Open:
    terms in a group or a ring of the article; the largest value over such a set.
 8. **The set of all maps or relations with a property**, as a set that is counted (`the
-   set of all graphs on $V$`).
+   set of all graphs on $V$`). Built (below). Open: a set-builder with words in it
+   (`\{R\in\mathcal{G}:R\text{ is transitive}\}`); the largest value of a function on such a
+   set.
 9. **An integer interval as a type** (`$V\times\{1,\dots,N\}$`, a map on `\{1,\dots,n\}`).
 
 ## Decisions
+
+Built on 2026-12-01, sets of relations, of maps and of subsets (step 8).
+
+*The entries for every type are read at a type of relations or maps.* A set of graphs on
+`V` is a `Set (V → V → Prop)`. What the vocabulary says of a set of elements of every type
+(its number of elements, that it is finite, its subsets, sums over it) is said of it too:
+the entries that are written for every type are read at the type of the relations, of the
+maps, of the subsets, when a set of them first occurs (`Elab.ensureSetOf`), with no
+structure, since such a type has none from the article. Nothing is new in the vocabulary or
+in what is trusted: the constants are the same ones, at another type.
+
+*The elements of a set with a condition.* `the set of all $R\in\mathcal{G}$ such that …` has
+two readings, which say the same. With a formula as its condition it is the set `H` with
+`R ∈ H ↔ R ∈ G ∧ φ`. With a clause in words it is a subset `B` of `G` and the hypothesis
+`∀ R ∈ G, R ∈ B ↔ clause`: the binder of a set cannot contain a clause, and a hypothesis
+can. A statement about `B` under this hypothesis is a statement about the set of these
+elements, since the hypothesis determines `B`.
 
 Built on 2026-12-01, sums and products over a finite set of elements of a type (step 7).
 

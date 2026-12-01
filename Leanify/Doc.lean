@@ -4514,7 +4514,12 @@ def nounPhraseCore (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   if let some (v, members) := setOf then
     if !members.isEmpty && members.all (fun c => match c with | .p 44 | .p 46 => false | _ => true) then
       let b ← nounPhrase1 members outer
-      if !b.name.isEmpty then fail E.unsupported
+      -- (a variable of the members is named with its signature only, `the set of all injective
+      -- maps $f\colon X\to Y$`: no letter of the result)
+      if !b.name.isEmpty && !(members.any fun c => match c with | .m ts => (Math.parseSig ts).isSome | _ => false) then
+        fail E.unsupported
+      -- (a set of relations, of maps, of subsets is a set as one of elements is)
+      Elab.ensureSetOf (.fn b.ty .prop)
       let p := b.pred.getD (.lam b.ty .tt .tt)
       -- (the members' predicate is stated under its own binder: under the set's binder, its
       -- argument and the member, the variables of `outer` are two further out)
@@ -5240,9 +5245,48 @@ def splitNested (np : List Chunk) : Option (List Chunk × List Chunk) := do
   if (rest.drop (ws.length + 1)).isEmpty && !(np.take i).any isMath then none
   some (ws ++ [.m ts], np.take (i + 1) ++ [.m ts] ++ rest.drop (ws.length + 1))
 
+/-- `the set of all $x\in A$ such that $φ$` (`with`, `satisfying`; `… for all $y\in B$`,
+`… for some $y\in B$` after the formula): the set of the elements of `A` that are so, as
+`\{x\in A:φ\}` is. `none`: the noun phrase is not of this form. -/
+def setOfSuch (np : List Chunk) (outer : Scope) : M (Option BindInfo) := do
+  let .w t :: rest := np | return none
+  if t != w!"@the" then return none
+  let some (.m vts) := rest.getLast? | return none
+  let some name := varName vts | return none
+  let some r := Grammar.kw [w!"set", w!"of"] rest.dropLast <|> Grammar.kw [w!"class", w!"of"] rest.dropLast | return none
+  let r := (Grammar.kw [w!"all"] r).getD r
+  let .m ts :: r1 := r | return none
+  let some ([v], d) := Grammar.binderMath ts | return none
+  let some r2 := Grammar.kw [w!"such", w!"that"] r1 <|> Grammar.kw [w!"with"] r1 <|> Grammar.kw [w!"satisfying"] r1
+    | return none
+  let some (m, r3) := Grammar.formula r2 | return none
+  -- (the quantifier after the formula)
+  let some m := (match r3 with
+    | [] => some m
+    | _ => do
+      let (isAll, r4) ← (Grammar.kw [w!"for", w!"all"] r3 <|> Grammar.kw [w!"for", w!"every"] r3 <|>
+          Grammar.kw [w!"for", w!"each"] r3).map (true, ·) <|> (Grammar.kw [w!"for", w!"some"] r3).map (false, ·)
+      let [.m qs] := r4 | none
+      let (ws, e) ← Grammar.binderMath qs
+      some (MT.quant isAll ws e m) : Option MT) | return none
+  if (Elab.lookupLocal outer v).isSome then fail E.shadow v
+  let (ty, p) ← binderDomain [v] d outer
+  let (body, bty) ← Elab.term 100000 ((v, ty) :: outer) none m
+  if bty != .prop then fail E.type
+  -- (the predicate of the set `A` is a term of `outer`: under the member, one further in)
+  let mem : Tm := match p with
+    | some q => .and (.app (shift 1 0 q) (.loc 0)) body
+    | none => body
+  -- (a set of relations, of maps, of subsets is a set as one of elements is)
+  Elab.ensureSetOf (.fn ty .prop)
+  -- (under the set's binder, its argument and the member, the variables of `outer` are two
+  -- further out)
+  return some ⟨name, .fn ty .prop, some (.lam (.fn ty .prop) .tt (.all ty (.iff (.app (.loc 1) (.loc 0)) (shift 2 1 mem))))⟩
+
 /-- The binders of a noun phrase: one, or two for a complement that introduces its own
 object (`a vector space $V$ over a field $K$` binds `K`, then `V`). -/
 def nounBinders (np : List Chunk) (outer : Scope) : M (List BindInfo) := do
+  if let some b ← setOfSuch np outer then return [b]
   match splitNested np with
   | some (inner, main) =>
     -- (the object bound already, by the phrase before in the same binder: `Let $V$ and $W$
@@ -5460,6 +5504,7 @@ parts of `G` (`partsBinders`); and, where the phrase is not read as it stands, o
 that ends with letters for notions of its object (`withNotionsSplit`): the object, then each
 letter as `let $V$ be the vertex set of $G$` binds it. -/
 def nounBindersImplicit (np : List Chunk) (outer : Scope) : M (List BindInfo) := do
+  if let some b ← setOfSuch np outer then return [b]
   if let .w pw :: .m g :: ps := np then
     if pw == w!"@parts" then
       return ← partsBinders g (ps.filterMap fun c => match c with | .m ts => some ts | _ => none) outer
@@ -5998,7 +6043,9 @@ def clauseMaths : Clause → List MT
     | _ => s) :: adjs.filterMap (·.2)
   | .notions s _ _ => [s]
   | .isA s np _ => s :: (mathsOf np).filterMap Math.parseFormula
-  | .thereIs _ c => clauseMaths c
+  -- (with the set of a binder written as a formula, `there is no $x\in A$ with …`: `A` may be
+  -- a set that the result binds)
+  | .thereIs b c => (match b with | .every _ d => [d] | _ => []) ++ clauseMaths c
   | .aliased _ c => clauseMaths c
   | .both cs => clauseMathsAll cs
   | .iffC p q => clauseMaths p ++ clauseMaths q
@@ -6007,7 +6054,10 @@ def clauseMaths : Clause → List MT
   | .infinitelyMany np (some c) => clauseMaths c ++ (mathsOf np).filterMap Math.parseFormula
   | .infinitelyMany np none => (mathsOf np).filterMap Math.parseFormula
   | .solutions _ e _ => [e]
-  | .under _ c => clauseMaths c
+  | .under b c => (match b with
+      | .every _ d => [d]
+      | .many bs => bs.flatMap fun b' => match b' with | .every _ d => [d] | .ifCond φ => [φ] | _ => []
+      | _ => []) ++ clauseMaths c
   | .forEveryNP c np => clauseMaths c ++ (mathsOf np).filterMap Math.parseFormula
   -- (with the sets of a signature, `there is a function $w\colon V\to\mathbb{R}$`: `V` may be
   -- a set that the result binds)
@@ -8202,6 +8252,7 @@ modifiers with the same words. -/
 def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
   -- (of a map between types that the article binds: with the vocabulary's words about maps)
   Elab.ensureMaps x.2
+  Elab.ensureSetOf x.2
   let V := (← get).vocab
   -- (a noun that the article defines for such objects, with its complement: `$B$ is a blob of
   -- $X$`, the notion before the noun)
@@ -12217,7 +12268,9 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
           | some sn' => (p', sn')
           | none => (p, sn)
         let st1 ← get
-        let (d, cl) ← tryCatch (one p sn p.toks []) fun e => do
+        -- (`… and let $B$ be the set of all $x\in A$ such that CLAUSE`: the reading of such a
+        -- set where the part's own reading does not compile)
+        let (d, cl) ← tryCatch (one p sn p.toks (if inResult then Grammar.setSuchAlt p else [])) fun e => do
           set st1
           -- (a part that does not compile may itself be made of sentences: `Assume that
           -- $a>0$ and let $n$ be an integer such that $n>a$.`)

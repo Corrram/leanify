@@ -425,4 +425,20 @@ example : @centred = fun (V : Type) (f : V → ℝ) => ∃ _ : Finite V, ∑ᶠ 
 example : @null = fun (V : Type) (f : V → ℝ) => ∃ _ : Finite V, ∑ᶠ v ∈ (Set.univ : Set V), f v = 0 := rfl
 example : claim149 = (∀ (V : Type) [Finite V] (f : V → ℝ), centred f → null f) := rfl
 
+/-! A set of relations, of maps: a `Set` of Lean of such objects, with its number of elements;
+a map on it is a map on its subtype, and a sum over it a sum over the subtype -/
+
+example : claim150 = (∀ (V : Type) [Finite V] (G : Set (V → V → Prop)),
+    (∀ r : V → V → Prop, r ∈ G ↔ graph r) → G.Finite) := rfl
+example : claim151 = (∀ (V : Type) (F : Set (V → V)), (∀ f : V → V, f ∈ F ↔ Function.Injective f) →
+    ∀ g ∈ F, Function.Injective g) := rfl
+example : claim152 = (∀ (V : Type) [Finite V] (G : Set (V → V → Prop)), (∀ r : V → V → Prop, r ∈ G ↔ True) →
+    ∀ H : Set (V → V → Prop), (∀ r : V → V → Prop, r ∈ H ↔ r ∈ G ∧ ∃ x, r x x) → cardOf H ≤ cardOf G) := rfl
+example : claim153 = (∀ (V : Type) [Finite V] (G : Set (V → V → Prop)), (∀ r : V → V → Prop, r ∈ G ↔ True) →
+    ∀ g : ↥G → ℝ, ∑ᶠ r ∈ (Set.univ : Set ↥G), g r ≤ ∑ᶠ r ∈ (Set.univ : Set ↥G), |g r|) := rfl
+example : claim154 = (∀ (V : Type) [Finite V] (d : ℝ), Leanify.Prelude.isInt d ∧ 0 ≤ d →
+    ∀ G : Set (V → V → Prop), (∀ r : V → V → Prop, r ∈ G ↔ regular r d ∧ graph r) →
+      ∀ B : Set (V → V → Prop), (∀ r ∈ B, r ∈ G) →
+        (∀ r ∈ G, r ∈ B ↔ ∃ c : ℝ, eigenvalue c r ∧ ¬c = d) → cardOf B ≤ cardOf G) := rfl
+
 end TypeSubs.Stated

@@ -2294,6 +2294,24 @@ def untilClauseEnd : Nat → List Chunk → List Chunk → Option (List Chunk ×
     | [] => none
     | c :: r => untilClauseEnd f r (c :: acc)
 
+/-- `$x\in A$ [with $φ$] [and all $y\in B$ …]`: the binders written as formulas after `for
+all`, the first of them outermost, each with its condition. -/
+def mathBinders : Nat → List Chunk → List Bind → Option (List Bind × List Chunk)
+  | 0, _, _ => none
+  | f + 1, cs, acc => do
+    let (ts, r1) ← mathChunk cs
+    let (vs, d) ← binderMath ts
+    let (b, r2) : Bind × List Chunk := match (do
+        let r ← kw [w!"with"] r1 <|> kw [w!"such", w!"that"] r1
+        let (m, r') ← formula r
+        some (m, r')) with
+      | some (φ, r') => (.many [.every vs d, .ifCond φ], r')
+      | none => (.every vs d, r1)
+    match kw [w!"and", w!"all"] r2 <|> kw [w!"and", w!"every"] r2 <|> kw [w!"and", w!"each"] r2 <|>
+        kw [w!"and", w!"for", w!"all"] r2 <|> kw [w!"and", w!"for", w!"every"] r2 with
+    | some r3 => mathBinders f r3 (b :: acc)
+    | none => some ((b :: acc).reverse, r2)
+
 /-- `CLAUSE for every|all|each NP`: a trailing noun-phrase binder (a binder written as
 a formula, `for every $x\in A$`, belongs to the clause itself). -/
 def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
@@ -2358,8 +2376,23 @@ def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
           | _ => np
         (nps.foldr (fun np acc => Clause.forEveryNP acc np) c, r3)
       | none => (c, r)
+    -- `$x$ is positive for all $x\in A$`, `… for all $R\in\mathcal{G}$ and all $x,y\in V$ with
+    -- $R(x,y)$`: binders written as formulas after a clause in words (a formula has its own)
+    | .m _ :: _ =>
+      match mathBinders 4 r2 [] with
+      | some (bs, r3) => if clauseEnd r3 then (bs.foldr (fun b acc => Clause.under b acc) c, r3) else (c, r)
+      | none => (c, r)
     | _ => (c, r)
   | none => (c, r)
+
+/-- The binder that the last formula of a clause ends with (`… or $y\le x$ for all
+$x,y\in A$`): its letters, their set, and the clause without it. -/
+def lastScope : Nat → Clause → Option (List Codes × MT × Clause)
+  | 0, _ => none
+  | f + 1, c => match c with
+    | .scoped m vs (some d) none => if vs.isEmpty then none else some (vs, d, .fact m)
+    | .orC a b => (lastScope f b).map fun (vs, d, b') => (vs, d, .orC a b')
+    | _ => none
 
 /-- The letters that a phrase after a clause binds (`for every open subset $V$ of $Y$`, `for
 some integer $k$`): those of the first formula of the noun phrase. -/
@@ -3773,13 +3806,15 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         let (vs, d) ← binderMath ts <|> bare ts
         if vs.any vars.contains then none
         some (vs, d, r3)
-      let (f, r1) := match second with
-        | some (vs, d, r3) => (MT.quant true vs d f, r3)
-        | none => (f, r1)
-      -- (`for every $x\in A$ with $ψ$`, `… such that $ψ$`: of those with `ψ`)
-      let (f, r1) := if vars.isEmpty then (f, r1) else match withConds r1 with
+      -- (`for every $x\in A$ with $ψ$`, `… such that $ψ$`: of those with `ψ`; after a second
+      -- group the condition is about the letters of both, inside the second)
+      let r1' := match second with | some (_, _, r3) => r3 | none => r1
+      let (f, r1') := if vars.isEmpty then (f, r1') else match withConds r1' with
         | some (ψ, r2) => (MT.limp ψ f, r2)
-        | none => (f, r1)
+        | none => (f, r1')
+      let (f, r1) := match second with
+        | some (vs, d, _) => (MT.quant true vs d f, r1')
+        | none => (f, r1')
       match punct 44 r1 >>= kw [w!"with", w!"equality", w!"only", w!"at"] with
       | some r2 => do
         let (at_, r3) ← formula r2
@@ -4159,7 +4194,11 @@ def clause0 (cs : List Chunk) : Option (Clause × List Chunk) :=
       | _ => false
     let vs := trailingVars r2
     let (q, r2) := if vs.isEmpty || vs.any named then (q, r2) else everyNPAfter q r2
-    some (mk p q, r2)
+    -- (`$x\le y$ or $y\le x$ for all $x,y\in A$`: the binder that the last formula ends with
+    -- binds a letter of the first side too, so it is the binder of both)
+    match lastScope 8 q with
+    | some (bvs, d, q') => if bvs.any named then some (Clause.under (.every bvs d) (mk p q'), r2) else some (mk p q, r2)
+    | none => some (mk p q, r2)
   let split : Option (Clause × List Chunk) := splitAt iffW .iffC <|> splitAt [w!"or"] .orC
   let hasWord (np : List Chunk) (w : Codes) : Bool := np.any fun c => match c with | .w v => v == w | _ => false
   -- (`$x$ is open in $X$ and the preimage of $U$ is open in $X$`: the clause before `and`, where
@@ -9636,6 +9675,34 @@ def postIf (cs : List Chunk) : Option (List Chunk) := do
   if main.any (fun c => match c with | .p 44 => true | _ => false) then none
   some (pre ++ [.w w!"if"] ++ cond ++ [.p 44, .w w!"then"] ++ main ++ stop)
 
+/-- `Let $B$ be the set of all $x\in A$ such that CLAUSE.` (`with`, `for which`, `satisfying`),
+where the condition is no formula: a subset `B` of `A` whose elements are the elements of `A`
+with the clause. A reading of a sentence, or of a part of one (`… and let $B$ be …`), whose
+own reading does not compile. -/
+def setSuchOf (cs : List Chunk) : List Sent := Id.run do
+  let .w l :: .m bts :: .w be :: .w the :: rest := cs | return []
+  if lower l != w!"let" || !(be == w!"be" || be == w!"denote") || the != w!"the" then return []
+  let some r := kw [w!"set", w!"of"] rest <|> kw [w!"class", w!"of"] rest | return []
+  let r := (kw [w!"all"] r).getD r
+  let .m ts :: r1 := r | return []
+  let some ([x], d) := binderMath ts | return []
+  let .id _ :: .cmd mem :: ats := ts | return []
+  if mem != w!"in" || ats.isEmpty then return []
+  let some bm := Math.parseFormula bts | return []
+  let some r2 := kw [w!"such", w!"that"] r1 <|> kw [w!"with"] r1 <|> kw [w!"for", w!"which"] r1 <|> kw [w!"satisfying"] r1
+    | return []
+  let some (cl, r3) := suchThatClauses (fun r => thereIs r <|> clause r) r2 | return []
+  if !isEnd r3 then return []
+  return [Sent.letSuchThatNP [.w w!"subset", .w w!"of", .m ats, .m bts]
+    (Clause.under (.every [x] d) (.iffC (.fact (.chain (.id x) [(.mem, bm)])) cl))]
+
+/-- `setSuchOf` of a sentence that is not in a proof. -/
+def setSuchAlt (s : Sentence) : List Sent :=
+  if s.ctx.kind == .proof then [] else
+  match chunks (s.toks.length + 1) s.toks [] with
+  | some cs => setSuchOf cs
+  | none => []
+
 /-- The readings of `nestedIndef`, one step after another (the last first), as readings of
 the sentence where its own reading does not compile. -/
 def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) := []) : List Sent := Id.run do
@@ -10347,7 +10414,7 @@ def nestedAlts (avoid : List Codes) (s : Sentence) (verbs : List (List Codes) :=
         return read ([.w w!"there", .w is, .w a] ++ np ++ [.w w!"such", .w w!"that", .m [.id x]] ++ r.drop i)
       return []
     | _ => return []
-  return out ++ hasSuchThat ++ theSet.toList ++ theNotion.toList ++ inEvery ++ pairs ++ same ++ letPair ++ genericSame ++ anyTwo ++ bothIs ++ contains ++ binderClaim ++ everyV ++ relFree ++ between2 ++ noLargest ++ whoseAlt ++ thereWhose ++ thereThat ++ theOfEvery ++ ifFor ++ inWhich ++ everyNoVar ++ everyOn ++ generic' ++ allForm ++ verbAlts ++
+  return out ++ setSuchOf cs ++ hasSuchThat ++ theSet.toList ++ theNotion.toList ++ inEvery ++ pairs ++ same ++ letPair ++ genericSame ++ anyTwo ++ bothIs ++ contains ++ binderClaim ++ everyV ++ relFree ++ between2 ++ noLargest ++ whoseAlt ++ thereWhose ++ thereThat ++ theOfEvery ++ ifFor ++ inWhich ++ everyNoVar ++ everyOn ++ generic' ++ allForm ++ verbAlts ++
     (if generic then ((postIf cs).bind fun c => sentence c <|> sentence (lead ++ c)).toList else [])
 
 /-- The formal restatement of `INFORMAL, that is, FORMAL`, read on its own: the reading of the

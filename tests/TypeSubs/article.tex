@@ -735,4 +735,23 @@ Let $V$ be a finite set and let $f\colon V\to\mathbb{R}$ be a map. We say that $
 Let $V$ be a finite set and let $f\colon V\to\mathbb{R}$ be a centred map. Then $f$ is null.
 \end{lemma}
 
+% A set of relations, of maps or of subsets of a type is a set as a set of elements is: it is
+% finite, has a number of elements, subsets, and sums over it. `the set of all` names it by a
+% noun phrase, or by the elements of a set with a condition.
+\begin{lemma}\label{setgraphs}
+Let $V$ be a finite set and let $\mathcal{G}$ be the set of all graphs on $V$. Then $\mathcal{G}$ is finite.
+\end{lemma}
+\begin{lemma}\label{setmaps}
+Let $V$ be a set and let $\mathcal{F}$ be the set of all injective maps $f\colon V\to V$. Then $g$ is injective for all $g\in\mathcal{F}$.
+\end{lemma}
+\begin{lemma}\label{setsuch}
+Let $V$ be a finite set and let $\mathcal{G}$ be the set of all relations on $V$. Let $\mathcal{H}$ be the set of all $R\in\mathcal{G}$ such that $R(x,x)$ for some $x\in V$. Then $|\mathcal{H}|\le|\mathcal{G}|$.
+\end{lemma}
+\begin{lemma}\label{setsum}
+Let $V$ be a finite set and let $\mathcal{G}$ be the set of all relations on $V$. Let $g\colon\mathcal{G}\to\mathbb{R}$ be a map. Then $\sum_{R\in\mathcal{G}}g(R)\le\sum_{R\in\mathcal{G}}|g(R)|$.
+\end{lemma}
+\begin{lemma}\label{setclause}
+Let $V$ be a finite set and let $d\ge0$ be an integer. Let $\mathcal{G}$ be the set of all $d$-regular graphs on $V$ and let $\mathcal{B}$ be the set of all $R\in\mathcal{G}$ such that there is an eigenvalue $\lambda$ of $R$ with $\lambda\neq d$. Then $|\mathcal{B}|\le|\mathcal{G}|$.
+\end{lemma}
+
 \end{document}

@@ -268,6 +268,10 @@ structure St where
   the words of the name and the words of that noun (`subset`). Such a name is read as its
   notion before the noun: `a blob $B$ of $X$` is `a blob subset $B$ of $X$`. -/
   objNouns : List (List Codes × List Codes) := []
+  /-- The types built from the types of the article (the relations on a type, the maps between
+  two, the subsets) at which the entries of the vocabulary for every type are read
+  (`Elab.ensureSetOf`). -/
+  genericAt : List Ty := []
   /-- Noun phrases naming an operation, e.g. `survival copula`. -/
   ops : List (List Codes × Nat) := []
   /-- Relation phrases, e.g. `supported on the graph`. -/
@@ -1036,8 +1040,22 @@ def latticeMT : Nat → MT → Option MT
     | .land a b => both w!"\\sqcap" a b
     | _ => none
 
+/-- A set of objects that are built from the types of the article (a set of relations on a
+type, of maps between two types, of subsets) is a set as a set of elements of a type is: it
+has its number of elements, is finite, has subsets and sums over it. The entries of the
+vocabulary that are written for every type are read at the type of these objects, once, with
+no structure (a type of maps has none from the article). -/
+def ensureSetOf (t : Ty) : M Unit := do
+  let .fn β .prop := t | pure ()
+  let .fn _ _ := β | pure ()
+  if !β.bound then return
+  let st ← get
+  if st.genericAt.contains β then return
+  set { st with genericAt := st.genericAt ++ [β], vocab := st.vocab.instancesAt β [] }
+
 /-- The method `op` of the type `t`: its constant, and the constant's type. -/
 def method (t : Ty) (op : OpKey) : M (Option (Tm × Ty)) := do
+  ensureSetOf t
   let V := (← get).vocab
   pure ((V.methods.find? fun m => m.ty == t && m.op == op).map fun m =>
     -- (a constant written for every type, at the types of the method)
@@ -3055,6 +3073,22 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     if let .app (.id k) [dom, .mapsto (.id v) body] := m then
       if k == w!"@sumin" || k == w!"@prodin" then
         if (lookupLocal sc v).isSome then fail E.shadow v
+        -- (over a set that a map of the result is on, `\sum_{R\in\mathcal{G}}g(R)` for
+        -- `g\colon\mathcal{G}\to\mathbb{R}`: over the elements of its domain, as `Let
+        -- $R\in\mathcal{G}$.` binds one)
+        if let .id a := dom then
+          let name : Codes := 92 :: (w!"@S" ++ a)
+          let envB : List BindInfo := (← get).envBinders
+          let found : Option Nat := (sc.findSome? fun ((n, t) : Local) => match t with
+              | .kind j => if n == name then some j else none
+              | _ => none).orElse fun _ => envB.findSome? fun (b : BindInfo) => match b.ty with
+              | .kind j => if b.name == name then some j else none
+              | _ => none
+          if let some j := found then
+            let et : Ty := .tvar j
+            if (← method (.fn et .prop) (.fn k)).isSome then
+              let b ← asReal (← term f ((v, et) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body)
+              return ← callMethod (.fn et .prop) (.fn k) [.lam et .tt .tt, .lam et .tt b]
         let (s, sty) ← term f sc none dom
         -- (over a set of elements of a type with this notation, such as a type that the article
         -- binds: the vocabulary's sum of real numbers over a finite set)

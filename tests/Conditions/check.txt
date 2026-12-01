@@ -11,6 +11,9 @@ tests/Conditions/article.tex:55:134: info: claim 9: \forall x\in \mathbb{R},\ \f
 tests/Conditions/article.tex:62:27: info: claim 10: \forall x\in \mathbb{R},\ \neg (x+1\le x)
 tests/Conditions/article.tex:62:27: info: claim 11: \forall x\in \mathbb{R},\ \neg (x\le x-1)
 tests/Conditions/article.tex:66:27: info: claim 12: \forall x\in \mathbb{R},\ \neg (\exists y\in \mathbb{R},\ {y}^{2}<x-{x}^{2}-1)
-tests/Conditions/article.tex: 0 definitions, 13 claims
-  results: 25 compiled, 0 failed, 0 prose (of 25)
-  all: 25 compiled, 0 failed, 0 prose (of 25)
+tests/Conditions/article.tex:73:63: info: claim 13: \forall x\in \mathbb{R}\to \mathrm{Prop},\ (\forall z\in \mathbb{R},\ x(z)\Rightarrow \top)\Rightarrow (\forall y\in \mathbb{R},\ x(y)\Rightarrow 0<y)\Rightarrow (\forall y\in \mathbb{R},\ x(y)\Rightarrow 0<y)
+tests/Conditions/article.tex:77:35: info: claim 14: \forall x\in \mathbb{R}\to \mathrm{Prop},\ (\forall z\in \mathbb{R},\ x(z)\Rightarrow \top)\Rightarrow (\forall y\in \mathbb{R},\ x(y)\Rightarrow (\forall z\in \mathbb{R},\ x(z)\Rightarrow y\le z\lor z\le y))
+tests/Conditions/article.tex:81:27: info: claim 15: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ y\le z\Rightarrow y+s\le z+s+{x}^{2}
+tests/Conditions/article.tex: 0 definitions, 16 claims
+  results: 31 compiled, 0 failed, 0 prose (of 31)
+  all: 31 compiled, 0 failed, 0 prose (of 31)
