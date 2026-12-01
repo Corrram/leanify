@@ -222,8 +222,9 @@ a group `$fg$` could be the product of the values, and is not read. A set beside
 (`$Hg$`) stays unread: it is a coset, which is another construction.
 
 *A sum with conditions is a sum over a set.* `\sum_{conditions}e` is the sum over the set
-that `\max_{conditions}` is over, by the same rule for its letter, so the two notations
-cannot differ; the sum is defined where that set is finite. In `\sum_{1\le i<j\le n}` the
+that `\max_{conditions}` is over, with one difference: a letter that inequalities bound is
+an integer whatever its name, since a sum over the real numbers of an interval has no
+meaning (`\sum_{0\le b<d}` is `\sum_{b=0}^{d-1}`). The sum is defined where the set is finite. In `\sum_{1\le i<j\le n}` the
 second letter is an index where nothing binds it, since the formula has no meaning
 otherwise, and a bound of the first where something does.
 

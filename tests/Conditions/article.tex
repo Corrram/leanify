@@ -151,4 +151,15 @@ Then $x+y+N\ge x+y$ for all integers $N\ge2$, all real numbers $x$ and all $y\in
 For $n\in\mathbb{N}$ and $x\in\mathbb{R}$ let $p_n(x)=x^n$. Then $p_2'(x)=2x$ for all $x\in\mathbb{R}$.
 \end{lemma}
 
+% Binders after the clause of an assumption, as after a claim. In a sum, a letter that
+% inequalities bound is an integer whatever its name.
+
+\begin{lemma}\label{supposelist}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(n+m+x)=0$ for all integers $n$ and $m$ and all $x\in\mathbb{R}$. Then $f(1)=0$.
+\end{lemma}
+
+\begin{lemma}\label{sumletter}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\sum_{0\le b<2}f(b)=f(0)+f(1)$.
+\end{lemma}
+
 \end{document}

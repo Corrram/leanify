@@ -1012,6 +1012,11 @@ def run : Nat → Mode → List MTok → R
           if rest.isEmpty then some m else none
         if (match conds with | [.id _] => true | _ => false) then none
         let (v, dom) ← extrRange conds
+        -- (a letter that inequalities bound is an integer whatever its name, as the index of
+        -- `\sum_{b=0}^{d-1}` is: a sum has no other reading)
+        let dom := match conds with
+          | .chain (.id _) [(.mem, _)] :: _ => dom
+          | _ => MT.setOf (.id v) (.id w!"\\mathbb{Z}") conds
         let (body, r2) ← run f (.product false) r1
         some (.app (.id (if n == w!"sum" then w!"@sumin" else w!"@prodin")) [dom, .mapsto (.id v) body], r2))
       else if n == w!"bigcap" || n == w!"bigcup" then

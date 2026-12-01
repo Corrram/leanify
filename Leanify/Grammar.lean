@@ -6884,6 +6884,9 @@ def hypClauses : Nat → List Chunk → List Clause → Option (List Clause × L
   | 0, _, _ => none
   | f + 1, cs, acc => do
     let (h, r) ← clause cs <|> everyIsClause cs
+    -- (`Suppose that $f(n)=0$ for all integers $n$.`: the binders after the clause, as after a
+    -- claim)
+    let (h, r) := everyNPAfter h r
     let more (r : List Chunk) : Option (List Chunk) := kw [w!"and", w!"that"] r <|> kw [w!"and"] r
     match more r <|> (punct 44 r >>= more) with
     | some r' => hypClauses f r' (h :: acc)
