@@ -14,6 +14,10 @@ tests/Conditions/article.tex:66:27: info: claim 12: \forall x\in \mathbb{R},\ \n
 tests/Conditions/article.tex:73:63: info: claim 13: \forall x\in \mathbb{R}\to \mathrm{Prop},\ (\forall z\in \mathbb{R},\ x(z)\Rightarrow \top)\Rightarrow (\forall y\in \mathbb{R},\ x(y)\Rightarrow 0<y)\Rightarrow (\forall y\in \mathbb{R},\ x(y)\Rightarrow 0<y)
 tests/Conditions/article.tex:77:35: info: claim 14: \forall x\in \mathbb{R}\to \mathrm{Prop},\ (\forall z\in \mathbb{R},\ x(z)\Rightarrow \top)\Rightarrow (\forall y\in \mathbb{R},\ x(y)\Rightarrow (\forall z\in \mathbb{R},\ x(z)\Rightarrow y\le z\lor z\le y))
 tests/Conditions/article.tex:81:27: info: claim 15: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ y\le z\Rightarrow y+s\le z+s+{x}^{2}
-tests/Conditions/article.tex: 0 definitions, 16 claims
-  results: 31 compiled, 0 failed, 0 prose (of 31)
-  all: 31 compiled, 0 failed, 0 prose (of 31)
+tests/Conditions/article.tex:88:28: info: claim 16: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 1\le y\land y\le x\Rightarrow y\le x)
+tests/Conditions/article.tex:88:28: info: claim 17: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\#\{z : z\in \mathbb{Z}\land 0\le z\land z\le x\})=x+1
+tests/Conditions/article.tex:88:28: info: claim 17 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\exists y\in \mathbb{R},\ \operatorname{card}((z\in \mathbb{R}\mapsto z\in \mathbb{Z}\land 0\le z\land z\le x))(y)\land (\forall z\in \mathbb{R},\ \operatorname{card}((s\in \mathbb{R}\mapsto s\in \mathbb{Z}\land 0\le s\land s\le x))(z)\Rightarrow z=y))
+tests/Conditions/article.tex:92:137: info: claim 18: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 2\le x\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\land 1\le s\land s\le x-1\Rightarrow y(s)<y(s+1))\Rightarrow y(1)<y(2))
+tests/Conditions/article.tex: 0 definitions, 19 claims
+  results: 35 compiled, 0 failed, 0 prose (of 35)
+  all: 35 compiled, 0 failed, 0 prose (of 35)

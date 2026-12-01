@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def Conditions.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select []
 
-#leanify_article Conditions "article.tex" "fnv1a64:260ac8f03d0095ba" with Conditions.vocabulary
+#leanify_article Conditions "article.tex" "fnv1a64:e63b09f2bb0e2581" with Conditions.vocabulary

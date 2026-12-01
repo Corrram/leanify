@@ -195,9 +195,21 @@ of the result and whatever the subject:
    set of all graphs on $V$`). Built (below). Open: a set-builder with words in it
    (`\{R\in\mathcal{G}:R\text{ is transitive}\}`); the largest value of a function on such a
    set.
-9. **An integer interval as a type** (`$V\times\{1,\dots,N\}$`, a map on `\{1,\dots,n\}`).
+9. **An integer interval** (`$V\times\{1,\dots,N\}$`, a map on `\{1,\dots,n\}`). Built
+   (below) as a set of numbers. Open: the words `injective`, `bijective` of a map whose
+   domain is such a set; a product of two types and such a set as the domain of a map.
 
 ## Decisions
+
+Built on 2026-12-01, the integers from one number to another (step 9).
+
+*An integer interval is a set of numbers, not a type.* `\{1,\dots,n\}` is the set of the
+integers `i` with `1 ≤ i ≤ n`, as `\{i\in\mathbb{Z}:1\le i\le n\}` is. Numbers are real
+numbers in every reading, so nothing depends on `n` in a type: `$V\times\{1,\dots,N\}$`
+is the set of the pairs in `V × ℝ` whose second component is such an integer, a map into
+`\{1,\dots,n\}` is a map into the numbers with these values, and a map on it is a map on
+the numbers that the article means at these integers. With that, the one new thing is the
+notation; every construction for a set of numbers reads it.
 
 Built on 2026-12-01, sets of relations, of maps and of subsets (step 8).
 

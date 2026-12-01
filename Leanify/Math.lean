@@ -616,6 +616,33 @@ def chainOf (x : MT) (rels : List (Rel × MT)) : MT :=
   | [(.eqd, y)] => .app (.id (("@identdist".toList).map Char.toNat)) [x, y]
   | _ => .chain x rels
 
+/-- The tokens of a set in braces up to its closing brace, and the rest after it. -/
+def untilSetr : Nat → Int → List MTok → List MTok → Option (List MTok × List MTok)
+  | 0, _, _, _ => none
+  | _ + 1, _, _, [] => none
+  | f + 1, d, acc, t :: ts =>
+    if d == 0 && t == .setr then some (acc.reverse, ts) else
+    match t with
+    | .lb | .setl | .sym 40 | .sym 91 | .begin _ => untilSetr f (d + 1) (t :: acc) ts
+    | .rb | .setr | .sym 41 | .sym 93 | .finish _ => untilSetr f (d - 1) (t :: acc) ts
+    | _ => untilSetr f d (t :: acc) ts
+
+/-- The parts of a list of tokens between its commas outside brackets. -/
+def topCommas : Nat → Int → List MTok → List MTok → List (List MTok) → List (List MTok)
+  | 0, _, cur, _, acc => (cur.reverse :: acc).reverse
+  | _ + 1, _, cur, [], acc => (cur.reverse :: acc).reverse
+  | f + 1, d, cur, t :: ts, acc =>
+    if d == 0 && t == .sym 44 then topCommas f d [] ts (cur.reverse :: acc) else
+    let d' := match t with
+      | .lb | .setl | .sym 40 | .sym 91 | .begin _ => d + 1
+      | .rb | .setr | .sym 41 | .sym 93 | .finish _ => d - 1
+      | _ => d
+    topCommas f d' (t :: cur) ts acc
+
+/-- The name of the integer that an interval of integers `\{1,\dots,n\}` is the set of: a
+name that no article writes (a command of LaTeX has no `@`). -/
+def intervalVar : Codes := (("\\@i").toList).map Char.toNat
+
 /-- One structurally recursive parser with explicit modes (kernel-reducible). -/
 def run : Nat → Mode → List MTok → R
   | 0, _, _ => none
@@ -792,6 +819,30 @@ def run : Nat → Mode → List MTok → R
       some (x, r2)
     | .setl :: rest =>
       setBuilder f rest <|>
+      (do
+        -- an interval of integers, `\{1,\dots,n\}`, `\{0,1,\ldots,n\}`: the integers from the
+        -- first to the last (a second element, if written, is the one after the first)
+        let (inner, r1) ← untilSetr (rest.length + 1) 0 [] rest
+        let dots (t : MTok) : Bool := t == .cmd w!"dots" || t == .cmd w!"ldots" || t == .cmd w!"cdots" ||
+          t == .cmd w!"dotsc" || t == .cmd w!"dotso"
+        let (first, second, last) ← match topCommas (inner.length + 1) 0 [] inner [] with
+          | [a, [d], b] => if dots d then some (a, none, b) else none
+          | [a, a2, [d], b] => if dots d then some (a, some a2, b) else none
+          | _ => none
+        let (lo, ra) ← run f (.additive false) first
+        let (hi, rb) ← run f (.additive false) last
+        if !ra.isEmpty || !rb.isEmpty then none
+        let next : Bool ← match second with
+          | none => some true
+          | some s2 => do
+            let (m, rc) ← run f (.additive false) s2
+            if !rc.isEmpty then none
+            match lo, m with
+            | .num a, .num b => some (b == a + 1)
+            -- (`\{a,a+1,\dots,b\}`: the first, written again, and `+1`)
+            | _, _ => some (s2 == first ++ [.sym 43, .digit 1])
+        if !next then none
+        some (.setOf (.id intervalVar) (.id w!"\\mathbb{Z}") [.chain lo [(.le, .id intervalVar), (.le, hi)]], r1)) <|>
       (do
         -- a finite set `\{0,2\}`
         let (m, r1) ← run f (.list 125 []) rest

@@ -441,4 +441,15 @@ example : claim154 = (∀ (V : Type) [Finite V] (d : ℝ), Leanify.Prelude.isInt
       ∀ B : Set (V → V → Prop), (∀ r ∈ B, r ∈ G) →
         (∀ r ∈ G, r ∈ B ↔ ∃ c : ℝ, eigenvalue c r ∧ ¬c = d) → cardOf B ≤ cardOf G) := rfl
 
+/-! The integers from one number to another, as a factor of a product, as the codomain and as
+the domain of a map: numbers are real numbers, and the set is a condition on them -/
+
+example : claim155 = (∀ (V : Type) (N : ℝ), Leanify.Prelude.isInt N ∧ 1 ≤ N →
+    ∀ p : V × ℝ, Leanify.Prelude.isInt p.2 ∧ 1 ≤ p.2 ∧ p.2 ≤ N → p.2 ≤ N) := rfl
+example : claim156 = (∀ (V : Type) (n : ℝ), Leanify.Prelude.isInt n ∧ 1 ≤ n →
+    ∀ f : V → ℝ, (∀ v : V, Leanify.Prelude.isInt (f v) ∧ 1 ≤ f v ∧ f v ≤ n) → ∀ v : V, f v ≤ n) := rfl
+example : claim157 = (∀ (V : Type) (n : ℝ), Leanify.Prelude.isInt n ∧ 2 ≤ n →
+    ∀ x : ℝ → V, (∀ i : ℝ, Leanify.Prelude.isInt i ∧ 1 ≤ i ∧ i ≤ n →
+        ∀ j : ℝ, Leanify.Prelude.isInt j ∧ 1 ≤ j ∧ j ≤ n → ¬i = j → ¬x i = x j) → ¬x 1 = x n) := rfl
+
 end TypeSubs.Stated

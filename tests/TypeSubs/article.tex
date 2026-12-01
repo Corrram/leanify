@@ -754,4 +754,17 @@ Let $V$ be a finite set and let $\mathcal{G}$ be the set of all relations on $V$
 Let $V$ be a finite set and let $d\ge0$ be an integer. Let $\mathcal{G}$ be the set of all $d$-regular graphs on $V$ and let $\mathcal{B}$ be the set of all $R\in\mathcal{G}$ such that there is an eigenvalue $\lambda$ of $R$ with $\lambda\neq d$. Then $|\mathcal{B}|\le|\mathcal{G}|$.
 \end{lemma}
 
+% The integers from one number to another as a factor of a product, as the codomain and as
+% the domain of a map: numbers are real numbers, so the product is a set of pairs with a
+% number, and the map takes its values among these integers or is meant at them.
+\begin{lemma}\label{intfactor}
+Let $V$ be a set and let $N\ge1$ be an integer. Let $p\in V\times\{1,\dots,N\}$. Then $p_2\le N$.
+\end{lemma}
+\begin{lemma}\label{intcodomain}
+Let $V$ be a set and let $n\ge1$ be an integer. Let $f\colon V\to\{1,\dots,n\}$ be a map. Then $f(v)\le n$ for all $v\in V$.
+\end{lemma}
+\begin{lemma}\label{intdomain}
+Let $V$ be a set and let $n\ge2$ be an integer. Let $x\colon\{1,\dots,n\}\to V$ be a map with $x(i)\neq x(j)$ for all $i,j\in\{1,\dots,n\}$ with $i\neq j$. Then $x(1)\neq x(n)$.
+\end{lemma}
+
 \end{document}

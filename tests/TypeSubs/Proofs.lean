@@ -469,4 +469,12 @@ theorem proof154 : obligation154 := ⟨True.intro, fun _ _ _ _ G _ B hB _ => by
   show ((B.ncard : ℕ) : ℝ) ≤ ((G.ncard : ℕ) : ℝ)
   exact Nat.cast_le.mpr (Set.ncard_le_ncard hB (Set.toFinite G))⟩
 
+/-! The integers from one number to another: a condition on a real number. -/
+
+theorem proof155 : obligation155 := ⟨True.intro, fun _ _ _ _ h => h.2.2⟩
+theorem proof156 : obligation156 := ⟨True.intro, fun _ _ _ _ h v => (h v).2.2⟩
+theorem proof157 : obligation157 := ⟨True.intro, fun _ n hn _ h =>
+  h 1 ⟨⟨1, by norm_num⟩, le_refl 1, le_trans (by norm_num) hn.2⟩ n ⟨hn.1, le_trans (by norm_num) hn.2, le_refl n⟩
+    (fun e => by have h2 := hn.2; rw [← e] at h2; norm_num at h2)⟩
+
 end TypeSubs.Proofs
