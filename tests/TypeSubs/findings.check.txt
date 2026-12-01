@@ -23,6 +23,7 @@ tests/TypeSubs/findings.tex:123:53: warning: $\preceq$ is the relation that a se
 tests/TypeSubs/findings.tex:130:90: warning: $\star$ is the notation of $G$, and here it stands after a term that is no element of it: sentence not checked
 tests/TypeSubs/findings.tex:137:54: info: defines \operatorname{good} (good)
 tests/TypeSubs/findings.tex:141:38: warning: "good" is defined with $H$ of the result of its definition, and is said of an object with the variable of that name in force: $H$ is not bound here (Let $H$ be …): sentence not checked
+tests/TypeSubs/findings.tex:148:21: warning: the indices of a family are the numbers, or the elements of a set, that a formula or a noun of numbers says of one letter: For every integer $n\ge1$ let $a_n$ be …, For $v\in V$ let $N_v$ be …: sentence not checked; a is then undefined at line 148
 tests/TypeSubs/findings.tex: 2 definitions, 1 claims
-  results: 22 compiled, 27 failed, 0 prose (of 49)
-  all: 22 compiled, 27 failed, 0 prose (of 49)
+  results: 23 compiled, 29 failed, 0 prose (of 52)
+  all: 23 compiled, 29 failed, 0 prose (of 52)

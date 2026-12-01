@@ -18,6 +18,25 @@ tests/Conditions/article.tex:88:28: info: claim 16: \forall x\in \mathbb{R},\ x\
 tests/Conditions/article.tex:88:28: info: claim 17: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\#\{z : z\in \mathbb{Z}\land 0\le z\land z\le x\})=x+1
 tests/Conditions/article.tex:88:28: info: claim 17 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\exists y\in \mathbb{R},\ \operatorname{card}((z\in \mathbb{R}\mapsto z\in \mathbb{Z}\land 0\le z\land z\le x))(y)\land (\forall z\in \mathbb{R},\ \operatorname{card}((s\in \mathbb{R}\mapsto s\in \mathbb{Z}\land 0\le s\land s\le x))(z)\Rightarrow z=y))
 tests/Conditions/article.tex:92:137: info: claim 18: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 2\le x\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\land 1\le s\land s\le x-1\Rightarrow y(s)<y(s+1))\Rightarrow y(1)<y(2))
-tests/Conditions/article.tex: 0 definitions, 19 claims
-  results: 35 compiled, 0 failed, 0 prose (of 35)
-  all: 35 compiled, 0 failed, 0 prose (of 35)
+tests/Conditions/article.tex:100:1: info: defines F (F)
+tests/Conditions/article.tex:100:1: info: F is well defined if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow (0<y\land 0\le \log(y))\land \neg (y=0))
+tests/Conditions/article.tex:100:94: info: claim 19: F(1,1)=0
+tests/Conditions/article.tex:100:94: info: claim 19 is meaningful if: 0<1\land 1\in \mathbb{Z}\land 0<1
+tests/Conditions/article.tex:104:1: info: defines G (GDef)
+tests/Conditions/article.tex:104:1: info: G is well defined if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow x\in \mathbb{Z}\land (\neg (y=0)\lor 0\le x))
+tests/Conditions/article.tex:104:87: info: claim 20: G(2,1)=2
+tests/Conditions/article.tex:104:87: info: claim 20 is meaningful if: 0<1\land 2\in \mathbb{Z}\land 1\le 2
+tests/Conditions/article.tex:108:1: info: defines b_{\cdot} (bDef)
+tests/Conditions/article.tex:108:43: info: claim 21: b_{2}=3
+tests/Conditions/article.tex:108:43: info: claim 21 is meaningful if: 2\in \mathbb{Z}\land 0<2
+tests/Conditions/article.tex:112:1: info: defines Li_2 (Li2)
+tests/Conditions/article.tex:112:1: info: Li_2 is well defined if: \forall x\in \mathbb{R},\ -1<x\land x<1\Rightarrow (1\in \mathbb{Z}\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 1\le y\Rightarrow (y\in \mathbb{Z}\land (\neg (x=0)\lor 0\le y))\land \neg ({y}^{2}=0)))\land (1\in \mathbb{Z}\land \sum_{y=1}^{\infty}\frac{{x}^{y}}{{y}^{2}}\text{ converges})\land (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 1\le y\Rightarrow (y\in \mathbb{Z}\land (\neg (x=0)\lor 0\le y))\land \neg ({y}^{2}=0))
+tests/Conditions/article.tex:112:77: info: claim 22: Li_2(0)=0
+tests/Conditions/article.tex:112:77: info: claim 22 is meaningful if: -1<0\land 0<1
+tests/Conditions/article.tex:119:68: info: claim 23: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ z\in \mathbb{Z}\land 1\le z\Rightarrow 0<x(z))\Rightarrow 0<x(1)+x(2)
+tests/Conditions/article.tex:119:68: info: claim 23 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ z\in \mathbb{Z}\land 1\le z\Rightarrow 0<x(z))\Rightarrow (1\in \mathbb{Z}\land 1\le 1)\land 2\in \mathbb{Z}\land 1\le 2
+tests/Conditions/article.tex:123:100: info: claim 24: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\land 1\le s\land s\le x\Rightarrow 0\le y(s))\Rightarrow 0\le y(1))
+tests/Conditions/article.tex:123:100: info: claim 24 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\land 1\le s\land s\le x\Rightarrow 0\le y(s))\Rightarrow 1\in \mathbb{Z}\land 1\le 1\land 1\le x)
+tests/Conditions/article.tex: 4 definitions, 25 claims
+  results: 47 compiled, 0 failed, 0 prose (of 47)
+  all: 47 compiled, 0 failed, 0 prose (of 47)

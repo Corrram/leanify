@@ -486,4 +486,19 @@ theorem proof158 : obligation158 := ⟨True.intro, fun _ _ H => ⟨⟨H, rfl⟩,
 theorem proof159 : obligation159 := ⟨True.intro, fun _ _ _ h => by rw [h, h]⟩
 theorem proof160 : obligation160 := ⟨True.intro, fun _ _ _ _ _ h p hp => h.2.2 p hp.1 p hp.1 hp.2⟩
 
+/-! The largest value over the elements of a type: it exists, here the value `0`. -/
+
+theorem proof161 : obligation161 :=
+  ⟨fun _ y _ hz => ⟨0, ⟨⟨y, hz y⟩, fun _ ⟨a, ha⟩ => le_of_eq (by rw [← ha, hz a])⟩,
+      fun _ ⟨⟨a, ha⟩, _⟩ => by rw [← ha, hz a]⟩,
+    fun _ h u hu =>
+      have hex : ∃ m : ℝ, (∃ p, u p = m) ∧ ∀ y : ℝ, (∃ q, u q = y) → y ≤ m :=
+        ⟨0, ⟨h, hu h⟩, fun _ ⟨q, hq⟩ => le_of_eq (by rw [← hq, hu q])⟩
+      (Classical.epsilon_spec hex).2 (u h) ⟨h, rfl⟩⟩
+
+/-! A family: a function of the index, defined at the indices. -/
+
+theorem proof162 : obligation162 := ⟨True.intro, fun _ _ h => h⟩
+theorem proof163 : obligation163 := ⟨fun _ _ _ => ⟨0, by norm_num⟩, fun _ _ h => h 0 ⟨0, by norm_num⟩⟩
+
 end TypeSubs.Proofs

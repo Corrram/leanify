@@ -340,6 +340,11 @@ structure St where
   /-- The sequences bound so far (`x_1,\ldots,x_n`): the name and the first and last
   index, for the definedness of their terms `x_i`. -/
   seqs : List (Codes × MT × MT) := []
+  /-- The families that a result binds for the indices of a set (`For every integer $n$ let
+  $a_n$ be …`): the result, the name, the letter of the index and the conditions that say
+  which numbers are indices, formulas of that letter. Its member `a_k` is defined at the
+  indices. -/
+  families : List (Nat × Codes × Codes × List MT) := []
   topic : Topic := .none
   /-- Variables fixed in the running text (`fix $b\in B$`), by section. -/
   fixed : List (Nat × BindInfo) := []
@@ -4376,14 +4381,35 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     | .image e v (.id dom) => do
       -- {e(v) : v ∈ D} as the set y ↦ ∃ v ∈ D, e = y (`D` a set of the sentence, or of the
       -- article)
-      let (d, vty) ← match lookupLocal sc dom with
+      -- (a set that a map of the result is on, `\max_{p\in H}|u(p)|` for `u\colon H\to
+      -- \mathbb{R}`: the elements of its domain, as `Let $p\in H$.` binds one)
+      let name : Codes := 92 :: (w!"@S" ++ dom)
+      let envB : List BindInfo := (← get).envBinders
+      let onDomain : Option Nat := (sc.findSome? fun ((n, t) : Local) => match t with
+          | .kind j => if n == name then some j else none
+          | _ => none).orElse fun _ => envB.findSome? fun (b : BindInfo) => match b.ty with
+          | .kind j => if b.name == name then some j else none
+          | _ => none
+      let (d, vty) ← match onDomain with
+        | some j => pure (Tm.lam (.tvar j) .tt .tt, Ty.tvar j)
+        | none =>
+        match lookupLocal sc dom with
         | some (i, .fn a .prop) => pure (Tm.loc (i + 2), a)
+        -- (a type that the article binds: all its elements)
+        | some (_, .kind k) => pure (Tm.lam (.tvar k) .tt .tt, Ty.tvar k)
         | some _ => fail E.type
         | none => do
-          let (dp, dg) ← liftO (← lookupGlob dom) E.undefined dom
-          match dg.ty with
-          | .fn a .prop => pure (Tm.glob dp, a)
-          | _ => fail E.type
+          match ← lookupGlob dom with
+          | some (dp, dg) =>
+            match dg.ty with
+            | .fn a .prop => pure (Tm.glob dp, a)
+            | _ => fail E.type
+          | none =>
+            -- (a type of the vocabulary, or a set that it names: the set that the symbol is)
+            let (s, sty) ← term f sc none (.id dom)
+            match sty with
+            | .fn a .prop => pure (shift 2 0 s, a)
+            | _ => fail E.type
       if (lookupLocal sc v).isSome then fail E.shadow v
       let sc' := (v, vty) :: (w!"", .real) :: sc
       let a ← asReal (← term f sc' none e)
@@ -4400,6 +4426,21 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let a ← asReal (← term f sc2 none e)
       pure (.lam .real .tt (.ex .real (.and m1 (.ex .real (.and m2 (.eq a (.loc 2)))))), .fn .real .prop)
     | .image e v dom => do
+      -- {e(v) : v ∈ D} for a set D of elements of a type (`\max_{R\in\mathcal{G}\setminus B}
+      -- g(R)`): y ↦ ∃ v ∈ D, e = y
+      let st0 ← get
+      let typed : Option (Tm × Ty) ← tryCatch (do
+          let (s, sty) ← term f sc none dom
+          match sty with
+          | .fn et .prop => pure (if et == .real then none else some (s, et))
+          | _ => pure none) fun _ => do
+        set st0
+        pure none
+      if let some (s, et) := typed then
+        if (lookupLocal sc v).isSome then fail E.shadow v
+        let sc' := (v, et) :: (w!"", .real) :: sc
+        let a ← asReal (← term f sc' none e)
+        return (.lam .real .tt (.ex et (.and (.app (shift 2 0 s) (.loc 0)) (.eq a (.loc 1)))), .fn .real .prop)
       -- {e(v) : v ∈ D} for a set D of real numbers: y ↦ ∃ v ∈ D, e = y
       let sc' := (v, Ty.real) :: (w!"", .real) :: sc
       let m ← member f sc' (.loc 0, .real) dom
@@ -4781,7 +4822,14 @@ where
         -- before parentheses is a factor
         match (symKey hd).bind (lookupLocal sc ·) with
         | some (j, t) => pure (.loc j, t, [])
-        | none =>
+        | none => do
+        -- (a member of a family of the result, `a_n(v)`: defined at the indices, `subTm`)
+        let stF ← get
+        if (lookupLocal sc key).isSome &&
+            stF.families.any (fun (e, k, _, _) => k == key && (e == stF.curEnv || stF.curProved == some e)) then
+          let (t, ty) ← term g sc none hd
+          pure (t, ty, [])
+        else
         match lookupLocal sc key with
         | some (j, .fn .real b) => do
           let a ← asReal (← term g sc none i)
@@ -5314,6 +5362,24 @@ where
               if unbound then return (.loc j, sty)
               let a ← asReal (← term f sc none i)
               return (.guard (.app (.prim .isNat) a) (.app (.loc j) a), et)
+        -- `a_k` for a family `a` that the result binds for the indices of a set (`For every
+        -- integer $n$ let $a_n$ be …`): its member at `k`, defined where `k` is an index;
+        -- `(a_n)` with an index bound nowhere is the family
+        -- (the indices are numbers, or the elements of a type or of a set of them: `For every
+        -- $v\in V$ let $a_v$ be …`)
+        let anyFn (t : Ty) : Bool := match t with | .fn _ _ => true | _ => false
+        if let some (j, .fn it et) := lookupLocalTy anyFn sc key <|> lookupLocal sc key then
+          let stF ← get
+          if let some (_, _, n, conds) := stF.families.find? (fun (e, k, _, _) => k == key && (e == stF.curEnv || stF.curProved == some e)) then
+            let unbound ← match i with
+              | .id v => pure ((lookupLocal sc v).isNone && (← lookupGlob v).isNone)
+              | _ => pure false
+            if unbound then return (.loc j, .fn it et)
+            let (ti, tty) ← term f sc none i
+            let a ← coerce ti tty it
+            let ps ← conds.mapM fun φ => propOf f ((n, it) :: sc) none φ
+            let cond := conjAll ((ps.map (Tm.subst a 0)).filter (· != .tt))
+            return (if cond == .tt then .app (.loc j) a else .guard cond (.app (.loc j) a), et)
         -- `x_i` for a sequence `x` of the scope (`x_1,\ldots,x_n`): its term, defined for
         -- the integers `i` from the first index to the last
         if let some (j, .fn .real et) := lookupLocal sc key then

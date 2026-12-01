@@ -207,7 +207,12 @@ tests/TypeSubs/article.tex:780:67: info: defines \operatorname{anchored} (anchor
 tests/TypeSubs/article.tex:783:97: info: claim 159: \forall X\in \mathrm{Type},\ \forall y\in X\to X,\ \forall z\in X,\ \operatorname{anchored}(z,y)\Rightarrow y(y(z))=z
 tests/TypeSubs/article.tex:786:79: info: defines \operatorname{lift} (lift)
 tests/TypeSubs/article.tex:789:148: info: claim 160: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop},\ \forall z\in \mathbb{R},\ z\in \mathbb{Z}\land 1\le z\Rightarrow (\forall S\in \mathrm{Type},\ \operatorname{Pairs}(X)(\mathbb{R})(S)\land \operatorname{Product}(\pi_1(S,X,\mathbb{R}))(\pi_2(S,X,\mathbb{R}))((#1,#2)(S,X,\mathbb{R}))\Rightarrow (\forall t\in S\to S\to \mathrm{Prop},\ \operatorname{lift}(y,z,t)\Rightarrow (\forall a\in S,\ (\pi_2(a)\in \mathbb{Z}\land 1\le \pi_2(a)\land \pi_2(a)\le z)\land t(a,a)\Rightarrow y(\pi_1(a),\pi_1(a)))))
-tests/TypeSubs/article.tex: 25 definitions, 161 claims
-  results: 401 compiled, 0 failed, 0 prose (of 401)
+tests/TypeSubs/article.tex:795:106: info: claim 161: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in X\to \mathbb{R},\ (\forall t\in X,\ z(t)=0)\Rightarrow z(y)\le (\iota s\in \mathbb{R}.\ (\exists a\in X,\ \top\land z(a)=s)\land (\forall t\in \mathbb{R},\ (\exists b\in X,\ \top\land z(b)=t)\Rightarrow t\le s))
+tests/TypeSubs/article.tex:795:106: info: claim 161 is meaningful if: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in X\to \mathbb{R},\ (\forall t\in X,\ z(t)=0)\Rightarrow (\exists s\in \mathbb{R},\ ((\exists a\in X,\ \top\land z(a)=s)\land (\forall t\in \mathbb{R},\ (\exists b\in X,\ \top\land z(b)=t)\Rightarrow t\le s))\land (\forall t\in \mathbb{R},\ (\exists b\in X,\ \top\land z(b)=t)\land (\forall a\in \mathbb{R},\ (\exists p\in X,\ \top\land z(p)=a)\Rightarrow a\le t)\Rightarrow t=s))
+tests/TypeSubs/article.tex:801:84: info: claim 162: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop},\ (\forall s\in X,\ y(s)(s))\Rightarrow (\forall z\in X,\ y(z,z))
+tests/TypeSubs/article.tex:804:88: info: claim 163: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{R}\to X\to X,\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\Rightarrow \operatorname{Injective}(y(s)))\Rightarrow \operatorname{Injective}(y(0))
+tests/TypeSubs/article.tex:804:88: info: claim 163 is meaningful if: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{R}\to X\to X,\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\Rightarrow \operatorname{Injective}(y(s)))\Rightarrow 0\in \mathbb{Z}
+tests/TypeSubs/article.tex: 25 definitions, 164 claims
+  results: 408 compiled, 0 failed, 0 prose (of 408)
   text: 2 compiled, 0 failed, 0 prose (of 2)
-  all: 403 compiled, 0 failed, 0 prose (of 403)
+  all: 410 compiled, 0 failed, 0 prose (of 410)

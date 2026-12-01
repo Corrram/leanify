@@ -1024,6 +1024,36 @@ def withBind (b : Bind) (cs : List Chunk) : Bind × List Chunk :=
   | some (c, r) => (.many [b, .ifCond c], r)
   | none => (b, cs)
 
+/-- `$x\in A$ with $φ$ and $y\in B$ [with $ψ$]`: binders written as formulas, each with the
+condition after it. After a condition, `and $y\in B$` binds where it is a membership of
+letters that the binders before it do not bind (`with $φ$ and $x\ne a$` is a second
+condition). -/
+def condBinders : Nat → List Codes → List Chunk → List Bind → Option (List Bind × List Chunk)
+  | 0, _, _, _ => none
+  | f + 1, bound, cs, acc => do
+    let (ts, r1) ← mathChunk cs
+    let (vs, d) ← binderMath ts
+    let bound := bound ++ vs
+    let newBinder (r : List Chunk) : Option (List Chunk) := do
+      let r3 ← kw [w!"and"] r
+      let (ts', _) ← mathChunk r3
+      let (vs', _) ← binderMath ts'
+      if !(ts'.contains (.cmd w!"in")) || vs'.any bound.contains then none
+      some r3
+    let (bs, r2) : List Bind × List Chunk := match (do
+        let r ← kw [w!"with"] r1 <|> kw [w!"such", w!"that"] r1
+        let (φ, r') ← formula r
+        some (φ, r')) with
+      | some (φ, r') =>
+        if (newBinder r').isSome then ([.every vs d, .ifCond φ], r') else
+        (match withConds r1 with
+        | some (c, r'') => ([.every vs d, .ifCond c], r'')
+        | none => ([.every vs d, .ifCond φ], r'))
+      | none => ([.every vs d], r1)
+    match newBinder r2 with
+    | some r3 => condBinders f bound r3 (acc ++ bs)
+    | none => some (acc ++ bs, r2)
+
 /-- A chain of smallness conditions `0<a\ll b\ll 1` (also `C^{-1}\ll …`): the variables
 from right to left, each after a threshold `@c…` that is existential (there is a
 threshold such that the claim holds for every value below it). `a\ll b` is `a<c\,b`;
@@ -1193,6 +1223,11 @@ def orTail : Nat → List Chunk → List Chunk → Option (List Chunk × List Ch
     | .p 44 :: .m m :: rest => orTail f rest (.m m :: .p 44 :: acc)
     | _ => none
 
+/-- The verbs that begin the sentence after its binders, with or without a comma before them:
+`For $x\in A$ let …`, `For every integer $n$ we set …`. -/
+def verbAfterBinder (w : Codes) : Bool :=
+  [w!"there", w!"set", w!"define", w!"write", w!"put", w!"let", w!"we", w!"consider"].contains (lower w)
+
 /-- A noun phrase of a binder, up to a comma, `and every|each|all`, `and $…$`, or `there`. -/
 def npUpTo : Nat → List Chunk → List Chunk → List Chunk × List Chunk
   | 0, cs, acc => (acc.reverse, cs)
@@ -1200,7 +1235,9 @@ def npUpTo : Nat → List Chunk → List Chunk → List Chunk × List Chunk
   | f + 1, c :: rest, acc =>
     let stop := match c with
       | .p 44 => true
-      | .w w => w == w!"there"
+      -- (`For every positive integer $n$ let …`: the verb of the sentence after the letter,
+      -- where the comma is left out)
+      | .w w => w == w!"there" || (verbAfterBinder w && (match acc.head? with | some (.m _) => true | _ => false))
       | _ => false
     let andNext := match c, rest with
       | .w a, .w e :: _ => a == w!"and" && (e == w!"every" || e == w!"each" || e == w!"all")
@@ -1671,6 +1708,12 @@ def binder (cs : List Chunk) : Option (Bind × List Chunk) :=
     match kw [w!"for", w!"a"] cs, kw [w!"for", w!"an"] cs with
     | some r, _ | none, some r =>
       let np := r.takeWhile (fun c => match c with | .p 44 => false | _ => true)
+      -- (`For a graph $G$ let …`: up to the verb after the letter, where the comma is left out)
+      let np := match (List.range np.length).find? (fun i => match (np[i]? : Option Chunk), ((if i == 0 then none else np[i - 1]?) : Option Chunk) with
+          | some (.w w), some (.m _) => verbAfterBinder w
+          | _, _ => false) with
+        | some i => np.take i
+        | none => np
       some (.noun np, r.drop np.length)
     | none, none =>
       match kw [w!"for"] cs with
@@ -1689,8 +1732,18 @@ def binder (cs : List Chunk) : Option (Bind × List Chunk) :=
         let (ts, r') ← mathChunk r
         let (vs, dom) ← binderMath ts
         match moreAnd 4 r' [] with
-        | ([], _) => some (withBind (.every vs dom) r')
-        | (bs, r'') => some (.many (.every vs dom :: bs), r'')
+        | ([], _) =>
+          -- `For $x\in A$ with $φ$ and $y\in B$ [with $ψ$]`: each with its condition
+          (match condBinders 4 [] r [] with
+          | some (bs, r'') =>
+            if (bs.filter fun b => match b with | .every _ _ => true | _ => false).length ≥ 2 then some (.many bs, r'')
+            else some (withBind (.every vs dom) r')
+          | none => some (withBind (.every vs dom) r'))
+        | (bs, r'') =>
+          -- `For $x\in A$ and $y\in B$ with $φ$`: a condition on them
+          match withConds r'' with
+          | some (c, r3) => some (.many (.every vs dom :: bs ++ [.ifCond c]), r3)
+          | none => some (.many (.every vs dom :: bs), r'')
       | none =>
         match kw [w!"on"] cs with
         | some r => do
@@ -5240,6 +5293,9 @@ inductive Sent where
   the result is about through its joint law. -/
   | randomVar (y : Codes) (integrable : Bool) (df : Option Codes) (continuous : Bool)
   | uniformVar (z : Codes) (dom : MT)
+  /-- `For B, let $a_n$ be a NP.`, `Let $a_n$ be a NP for every B.`: a family of such objects,
+  one for each index that `B` binds; `obj` binds one of them, named `name`. -/
+  | letFamily (bind : Bind) (name : Codes) (index : Codes) (obj : Bind)
   /-- `For B, [set $X\coloneqq e$ and] let $S$ be NP[, where $sig$ is given by DISPLAY]`. -/
   | defSteps (bind : Bind) (sets : List MT) (sym : MT) (np : List Chunk) (whereDef : Option (MT × MT × List Codes))
   | weSay (subj : List Chunk) (phrase : List Codes) (obj : List Chunk) (cond : MT)
@@ -5414,6 +5470,8 @@ def asDefeq : MT → MT
       | .id _ => true
       | .sub (.id _) _ => true
       | .app (.id _) args => args.all fun a => match a with | .id _ => true | _ => false
+      -- (a name with a numeral: `$\mathrm{Li}_2(x)=…$`)
+      | .app (.sub (.id _) (.num _)) args => args.all fun a => match a with | .id _ => true | _ => false
       | _ => false
     if ok then .chain lhs [(.defeq, rhs)] else .chain lhs [(.eq, rhs)]
   | m => m
@@ -6236,6 +6294,39 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
     match vs with
     | [v] => some (.noun ([.w w!"@some", .m v] ++ phrase), r1.drop phrase.length)
     | _ => some (.many (vs.map fun v => .noun ([.w w!"@some", .m v] ++ phrase)), r1.drop phrase.length))
+
+/-- `a_n`, `a_{n}` at the start of a formula (`$a_n$`, `$a_n\colon V\to V$`): the name, the
+index, and the formula with the name alone. -/
+def familyVar (ts : List MTok) : Option (Codes × Codes × List MTok) :=
+  let name (t : MTok) : Option Codes := match t with
+    | .id a => some a
+    | .cmd c => if Math.greekNames.contains c then some (92 :: c) else none
+    | _ => none
+  match ts with
+  | t :: .sym 95 :: .lb :: .id n :: .rb :: more => (name t).map (·, n, t :: more)
+  | t :: .sym 95 :: .id n :: more => (name t).map (·, n, t :: more)
+  | _ => none
+
+/-- The formulas of `cs` with the name `a` alone where they have `a_n`: one member of the
+family, as the phrase that says what each member is names it. -/
+def unIndex (a n : Codes) (cs : List Chunk) : List Chunk :=
+  let isName (t : MTok) : Bool := match t with
+    | .id b => b == a
+    | .cmd c => 92 :: c == a
+    | _ => false
+  let rec go : Nat → List MTok → List MTok
+    | 0, ts => ts
+    | _, [] => []
+    | f + 1, t :: rest =>
+      if isName t then
+        match rest with
+        | .sym 95 :: .lb :: .id m :: .rb :: more => if m == n then t :: go f more else t :: go f rest
+        | .sym 95 :: .id m :: more => if m == n then t :: go f more else t :: go f rest
+        | _ => t :: go f rest
+      else t :: go f rest
+  cs.map fun c => match c with
+    | .m ts => .m (go (ts.length + 1) ts)
+    | c => c
 
 /-- A binder of a `let` (`letBinderCore`). `$G=(V,E)$ be a graph`: the object `G` as
 `$G$ be a graph`, then its parts, which the vocabulary names for the objects of the noun
@@ -7163,6 +7254,20 @@ def sentenceCore (cs : List Chunk) : Option Sent :=
         | none => cl
       let (bs, ds, r4) ← letMore 6 r3 [] []
       if isEnd r4 && bs.isEmpty then some (.letSuchThat v cl ds) else none) <|>
+    -- `Let $a_n$ be a NP for every|each|all B.`: a family, one such object for each index
+    (do
+      let .m ts :: .w be :: .w art :: _ := r | none
+      if be != w!"be" || !(art == w!"a" || art == w!"an") then none
+      let (a, n, _) ← familyVar ts
+      let k ← ((List.range r.length).filter fun i => match (r[i]? : Option Chunk), (r[i + 1]? : Option Chunk) with
+        | some (.w fo), some (.w ev) => fo == w!"for" && (ev == w!"every" || ev == w!"each" || ev == w!"all")
+        | _, _ => false).getLast?
+      -- (the binder, as before a comma: a noun phrase ends there)
+      let (b, r1) ← binder ((r.drop k).filter (fun c => match c with | .p 46 => false | _ => true) ++ [.p 44])
+      if !(match r1 with | [.p 44] => true | _ => false) then none
+      let (obj, r2) ← letBinder (unIndex a n (r.take k) ++ [.p 46])
+      if !isEnd r2 then none
+      some (.letFamily b a n obj)) <|>
     -- `Let $C$ be a|an NP[, and let …]`, `Let $a,b\in A$, and let $X\coloneqq e$, ….`
     (do
       let (b1, r1) ← letBinder r
@@ -7435,8 +7540,7 @@ where
       let r := match r with
         | .w w :: _ =>
           let w := lower w
-          if [w!"there", w!"set", w!"define", w!"write", w!"put", w!"let", w!"we", w!"consider"].contains w
-          then Chunk.p 44 :: r else r
+          if verbAfterBinder w then Chunk.p 44 :: r else r
         | _ => r
       match (punct 44 r).map fun r1 => (kw [w!"then"] r1).getD r1 with
       | some r1 =>
@@ -7453,6 +7557,14 @@ where
               | .p 46 => false | .w v => v != w!"from" | _ => true)
             let rest := trailer (r4.drop np.length)
             if isEnd rest then some (.letDenote b s np) else none) <|>
+          -- For B, let $a_n$ be a NP.: a family, one such object for each index
+          (do
+            let .m ts :: .w be :: .w art :: _ := r2 | none
+            if be != w!"be" || !(art == w!"a" || art == w!"an") then none
+            let (a, n, _) ← familyVar ts
+            let (obj, r3) ← letBinder (unIndex a n r2)
+            if !isEnd r3 then none
+            some (.letFamily b a n obj)) <|>
           letBe b [] r2 <|>
           -- For B, let $h(k)=e$.: as `set`
           constDefsOf (some b) r2

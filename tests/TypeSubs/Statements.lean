@@ -469,4 +469,17 @@ example : claim160 = (∀ (V : Type) (E : V → V → Prop) (N : ℝ), Leanify.P
     ∀ R : V × ℝ → V × ℝ → Prop, lift E N R →
       ∀ p : V × ℝ, (Leanify.Prelude.isInt p.2 ∧ 1 ≤ p.2 ∧ p.2 ≤ N) ∧ R p p → E p.1 p.1) := rfl
 
+/-! The largest value of a map into the numbers over the elements of a type: the number that
+is a value and is at least every value (`Classical.epsilon`, which the claim needs to exist) -/
+
+example : claim161 = (∀ (H : Type) (h : H) (u : H → ℝ), (∀ p : H, u p = 0) →
+    u h ≤ Classical.epsilon fun m : ℝ => (∃ p, u p = m) ∧ ∀ y : ℝ, (∃ q, u q = y) → y ≤ m) := rfl
+
+/-! A family of objects, one for each index: a function of the index. The indices are the
+elements of a type, or the integers -/
+
+example : claim162 = (∀ (V : Type) (N : V → V → Prop), (∀ v : V, N v v) → ∀ v : V, N v v) := rfl
+example : claim163 = (∀ (V : Type) (a : ℝ → V → V),
+    (∀ n : ℝ, Leanify.Prelude.isInt n → Function.Injective (a n)) → Function.Injective (a 0)) := rfl
+
 end TypeSubs.Stated

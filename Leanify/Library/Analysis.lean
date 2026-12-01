@@ -85,7 +85,11 @@ def vocab : Vocab where
     nounF phrase!"function" phrase!"functions" (fPred fun _ => tt) "a real function on the line (`ℝ → ℝ`)",
     nounF phrase!"real function" phrase!"real functions" (fPred fun _ => tt) "`ℝ → ℝ`",
     nounF phrase!"bijection" phrase!"bijections" (fPred fun f => and (injective f) (surjective f))
-      "of the line (Mathlib `Function.Bijective`)",
+      "of the line (Mathlib `Function.Bijective`); with a signature `$f\\colon A\\to B$`, from `A` onto `B` (`Set.BijOn`)",
+    nounF phrase!"injection" phrase!"injections" (fPred fun f => injective f)
+      "an injective function (Mathlib `Function.Injective`); with a signature `$f\\colon A\\to B$`, on `A` (`Set.InjOn`)",
+    nounF phrase!"surjection" phrase!"surjections" (fPred fun f => surjective f)
+      "a function onto `ℝ` (Mathlib `Function.Surjective`); with a signature `$f\\colon A\\to B$`, onto `B` (`Set.SurjOn`)",
     { sing := phrase!"fixed point", plural := phrase!"fixed points", ty := .real, pred := close (lamR fun _ => tt),
       arg := some ([w!"of"], Ty.rfun, close <| lamT (.real ⟶ .prop) (fun _ => tt) fun d => lamT Ty.rfun (fun _ => tt) fun f =>
         lamR fun x => and (app d x) (eq (app f x) x)), argOnDomain := true,

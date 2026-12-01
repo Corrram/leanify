@@ -1080,7 +1080,9 @@ except a notion whose meanings take arguments of different types, which the type
 | --- | --- | --- |
 | function | ℝ → ℝ | a real function on the line (`ℝ → ℝ`) |
 | real function | ℝ → ℝ | `ℝ → ℝ` |
-| bijection | ℝ → ℝ | of the line (Mathlib `Function.Bijective`) |
+| bijection | ℝ → ℝ | of the line (Mathlib `Function.Bijective`); with a signature `$f\colon A\to B$`, from `A` onto `B` (`Set.BijOn`) |
+| injection | ℝ → ℝ | an injective function (Mathlib `Function.Injective`); with a signature `$f\colon A\to B$`, on `A` (`Set.InjOn`) |
+| surjection | ℝ → ℝ | a function onto `ℝ` (Mathlib `Function.Surjective`); with a signature `$f\colon A\to B$`, onto `B` (`Set.SurjOn`) |
 | fixed point | ℝ | a point `x` of the domain with `f(x) = x` (Mathlib `Function.IsFixedPt`) |
 | zero | ℝ | a point `x` of the domain with `f(x) = 0` |
 | root | ℝ | a zero: a point `x` of the domain with `f(x) = 0` |

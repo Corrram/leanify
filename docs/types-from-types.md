@@ -189,17 +189,44 @@ of the result and whatever the subject:
    that have it (`A relation $\sim$ on $V$ is called a graph on $V$ if …`, `Let $\sim$ be a
    graph on $V$.`). Built (below).
 7. **Sums, products and counts over a finite set of elements of a type** of the result
-   (`$\sum_{w\in N(v)}f(w)$`, `$\lvert N(v)\rvert$`). Built (below) for real terms. Open:
-   terms in a group or a ring of the article; the largest value over such a set.
+   (`$\sum_{w\in N(v)}f(w)$`, `$\lvert N(v)\rvert$`), and the largest and the smallest
+   value over one (`$\max_{p\in H}\lvert u(p)\rvert$`). Built (below) for real terms. Open:
+   terms in a group or a ring of the article.
 8. **The set of all maps or relations with a property**, as a set that is counted (`the
    set of all graphs on $V$`). Built (below). Open: a set-builder with words in it
-   (`\{R\in\mathcal{G}:R\text{ is transitive}\}`); the largest value of a function on such a
-   set.
+   (`\{R\in\mathcal{G}:R\text{ is transitive}\}`).
 9. **An integer interval** (`$V\times\{1,\dots,N\}$`, a map on `\{1,\dots,n\}`). Built
-   (below) as a set of numbers. Open: the words `injective`, `bijective` of a map whose
-   domain is such a set; a product of two types and such a set as the domain of a map.
+   (below) as a set of numbers. A function of numbers on such a set is `injective`,
+   `bijective`, `a bijection` between the sets of its signature (the field `realfunctions`).
+   Open: these words of a map from such a set into a type of the article; a product of a
+   type and such a set as the domain of a map (a family says the same: step 10).
+10. **A family of objects, one for each index** (`For every integer $n$ let
+   $a_n\colon V\to V$ be a map.`, `For every $v\in V$ let $N_v$ be a subset of $V$.`). Built
+   (below) for elements, subsets, relations and maps, with numbers or the elements of a set
+   as indices. Open: indices that a noun of the article says, families of types, a family
+   in the running text.
 
 ## Decisions
+
+Built on 2026-12-01, families of objects (step 10) and the largest value over a set of a
+type (step 7).
+
+*A family is a function of its index.* `For every integer $n\ge1$ let $a_n$ be a NP.` binds
+one variable `a : ℝ → T`, where `T` is the type of one such object (read with the index
+bound), and what the phrase says of one member is a hypothesis at every index. The indices
+are kept as the formulas that say them, so that the member `a_k` is defined exactly there:
+`a_0` of a family for `n\ge1` is a term without a meaning, and the obligation of the claim
+shows it, as `x_{n+1}` of `x_1,\ldots,x_n` does. With the elements of a set as indices
+(`For every $v\in V$ let $N_v$ be …`) the function is of that type and every member is
+defined. The indices are numbers or elements that a formula or a noun of numbers says: a
+noun of the article (`for every subgroup $H$ of $G$`) would make the member at an object
+that is no such thing a value that nothing fixes, with no formula to ask for; it is a
+finding.
+
+*The largest value over a set of a type is the one over its values.* `\max_{p\in H}e` is
+the largest element of the set of the values of `e` at the elements of `H`, a set of real
+numbers, as over a set of numbers: no new constant. It is defined where that set has a
+largest element, which is part of what the claim needs and its proof shows.
 
 Decided and built on 2026-12-01: a notion takes the variables of its result that it names.
 

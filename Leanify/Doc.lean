@@ -1334,6 +1334,51 @@ def decorDef (ts : List PTok) : Option (List PTok) := do
   let m (t : Tok) : PTok := ⟨t, o.pos, true⟩
   some (ts.take (ts.length - body.length) ++ [o, m (.cmd d), m (.msym 40), m (.mvar v), m (.msym 41)] ++ after)
 
+/-- `For $r\in\mathbb{N}$ and $x>0$ let $F_r(x)=e$.` (`set`, `define`, `put`, `write`): a
+function with one of its variables written as a subscript. The sentence with that variable as
+the first argument, `$F(r,x)=e$`, which defines the function, and the notation by which
+`$F_i(a)$` is `$F(i,a)$` from here on. The subscript is one letter that the sentence binds
+before the definition, and the name one letter or command. -/
+def subscriptDef (ts : List PTok) : Option (List PTok × Template) := do
+  let isW (p : PTok) (w : Codes) : Bool := !p.math && p.tok == .word w
+  let fo :: _ := ts | none
+  if !(isW fo w!"For" || isW fo w!"for") then none
+  let k ← ts.findIdx? fun p => isW p w!"let" || isW p w!"set" || isW p w!"define" || isW p w!"put" || isW p w!"write"
+  let vars : List Tok := (ts.take k).filterMap fun (p : PTok) => if !p.math then none else match p.tok with
+    | .mvar c => some (.mvar c)
+    | .cmd n => if Math.greekNames.contains n then some (.cmd n) else none
+    | _ => none
+  let post := ts.drop k
+  let j ← post.findIdx? fun (p : PTok) => p.tok == .mopen
+  let body := post.drop (j + 1)
+  let name :: us :: rest := body | none
+  let isName := match name.tok with
+    | .mvar _ => true
+    | .cmd n => Math.greekNames.contains n
+    | _ => false
+  if !isName || us.tok != .msym 95 then none
+  -- (the subscript: a letter, also in braces)
+  let (idx, rest) ← match rest with
+    | ⟨.lbrace, _, _⟩ :: i :: ⟨.rbrace, _, _⟩ :: r => some (i, r)
+    | i :: r => some (i, r)
+    | [] => none
+  if !vars.contains idx.tok || idx.tok == name.tok then none
+  let op :: rest := rest | none
+  if op.tok != .msym 40 then none
+  let args := rest.takeWhile fun (p : PTok) => p.tok != .msym 41
+  let after := rest.drop (args.length + 1)
+  -- (the arguments: letters between commas)
+  let letters := args.filter fun (p : PTok) => p.tok != .msym 44
+  if letters.isEmpty || args.length != 2 * letters.length - 1 ||
+      !(letters.all fun (p : PTok) => vars.contains p.tok) then none
+  if !(after.head?.any fun (p : PTok) => p.tok == .msym 61 || p.tok == .cmd w!"coloneqq") then none
+  let m (t : Tok) : PTok := ⟨t, name.pos, true⟩
+  let toks := ts.take (k + j + 1) ++ [name, m (.msym 40), idx, m (.msym 44)] ++ args ++ [m (.msym 41)] ++ after
+  let n := letters.length
+  let slots : List TItem := ((List.range n).map fun i => [TItem.slot (i + 1)]).intersperse [TItem.fixed (.msym 44)] |>.flatten
+  some (toks, { pat := [.fixed name.tok, .fixed (.msym 95), .slot 0, .fixed (.msym 40)] ++ slots ++ [.fixed (.msym 41)],
+                repl := [.fixed name.tok, .fixed (.msym 40), .slot 0, .fixed (.msym 44)] ++ slots ++ [.fixed (.msym 41)] })
+
 /-- `Define a binary operation $\star$ on $X$ by $x\star y=e$.` (`an operation`; `by
 $m(x,y)=e$` for a letter; with `for all $x,y\in X$` after it or not): the operation as an
 object of the article, a definition of the symbol. The sentence that says the same in a form
@@ -3807,6 +3852,22 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     | none, _ => pure ([], rest)
   -- a noun's predicate; a noun of maps meant on a domain takes the domain of the signature
   let nounPred (n : Noun) : M Tm := do
+    -- (`a bijection $\sigma\colon A\to B$` of sets of real numbers, `an injection`, `a
+    -- surjection`: as `a bijective function`, between the sets of its signature)
+    if n.ty == .fn .real .real && !n.onDomain then
+      let ws := n.sing.filterMap fun i => match i with | .w w => some w | _ => none
+      let adj : Option (List Codes) :=
+        if ws == [w!"bijection"] then some [w!"bijective"]
+        else if ws == [w!"injection"] then some [w!"injective"]
+        else if ws == [w!"surjection"] then some [w!"surjective"] else none
+      if let some a := adj then
+        let stS ← get
+        if let some c := stS.sigCod then
+          let d := stS.sigDom.getD (.lam .real .tt .tt)
+          if let some body := fnOnto (.loc 0) a (shift 1 0 d) (shift 1 0 c) then return Tm.lam n.ty .tt body
+        if let some d := stS.sigDom then
+          if d != .lam .real .tt .tt then
+            if let some body := fnAdjectiveOnNeg (.loc 0) a (shift 1 0 d) then return Tm.lam n.ty .tt body
     if !n.onDomain then return n.pred
     let some d := (← get).sigDom
       | fail E.finding (w!"a " ++ ((n.sing.filterMap fun i => match i with | .w w => some w | _ => none).intersperse [32]).flatten ++
@@ -10544,6 +10605,40 @@ def descDef (c : SentCtx) (bs : List BindInfo) (lhs : MT) (kind : DescKind) (np 
   if localDef c then modify fun st => { st with locals := st.locals ++ [(i, c.ctx.env)] }
   pure ([i], [])
 
+/-- The conditions that say which numbers are the indices of a family, formulas of the letter
+`n` of the index: of `$n\in A$`, of `integer $n\ge1$`, `natural number $n$`, `positive integer
+$n$`, with the conditions after them. `none`: the binder is of another letter, or of objects
+that are no numbers. -/
+def familyConds (b : Bind) (n : Codes) : Option (List MT) :=
+  let mem (d : MT) : MT := .chain (.id n) [(.mem, d)]
+  let rec go : Nat → Bind → Option (List MT)
+    | 0, _ => none
+    | f + 1, b =>
+      match b with
+      | .every [v] d => if v == n then some [mem d] else none
+      | .ifCond φ => some [φ]
+      | .hyp b => go f b
+      | .many bs => (bs.mapM (go f)).map List.flatten
+      | .noun cs => do
+        let ws ← cs.dropLast.mapM fun c => match c with | .w w => some (Grammar.lower w) | _ => none
+        let .m ts ← cs.getLast? | none
+        let own : List MT ← match Math.parseFormula ts with
+          | some (.id v) => if v == n then some [] else none
+          | some (.chain (.id v) rels) => if v == n then some [MT.chain (.id v) rels] else none
+          | _ => none
+        let int := mem (.id w!"\\mathbb{Z}")
+        let base : List MT ←
+          if ws == [w!"integer"] || ws == [w!"integers"] then some [int]
+          else if ws == [w!"natural", w!"number"] || ws == [w!"natural", w!"numbers"] then some [mem (.id w!"\\mathbb{N}")]
+          else if ws == [w!"positive", w!"integer"] || ws == [w!"positive", w!"integers"] then
+            some [int, .chain (.id n) [(.gt, .num 0)]]
+          else if ws == [w!"nonnegative", w!"integer"] || ws == [w!"nonnegative", w!"integers"] then
+            some [int, .chain (.id n) [(.ge, .num 0)]]
+          else none
+        some (base ++ own)
+      | _ => none
+  go 8 b
+
 /-- `Let B, …, and let DEFS.`: variables of the rest of the result or proof (of the section,
 in the running text), and definitions local to it. -/
 def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat × List Nat) := do
@@ -10874,6 +10969,48 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
     modify fun st => { st with envBinders := st.envBinders ++ [bi], randomPair := some (e, y, some z, df, integ, cont) }
     pure ([], [])
   | .weSay sb ph o cond vs d => weSay sb ph o cond vs d
+  | .letFamily ib a n obj => do
+    -- (a family of the result or proof: `a` is a function of the index, whose value at each
+    -- index is such an object; the type of the objects is that of one of them, read with the
+    -- index bound)
+    if c.ctx.kind == .text then
+      fail E.finding w!"a family of objects, one for each index, is bound in the result or the proof that uses it (For every integer $n$ let $a_n$ be …)"
+    let some conds := familyConds ib n
+      | fail E.finding w!"the indices of a family are the numbers, or the elements of a set, that a formula or a noun of numbers says of one letter: For every integer $n\\ge1$ let $a_n$ be …, For $v\\in V$ let $N_v$ be …"
+    let st0 ← get
+    let before := st0.envBinders
+    if before.any (·.name == a) then fail E.shadow a
+    -- (the type of the indices: the real numbers, or the type of the elements that the binder
+    -- is of, `For every $v\in V$ let $a_v$ be …`)
+    let it : Ty ← match ← tryCatch (some <$> binderInfos ib before) (fun _ => pure none) with
+      | some bis => match bis.getLast? with
+        | some bi => if bi.name == n then pure bi.ty else fail E.unsupported
+        | none => fail E.unsupported
+      | none => pure Ty.real
+    if let .kind _ := it then fail E.unsupported
+    set st0
+    let scN : Scope := (n, it) :: scopeOf before
+    let ps ← conds.mapM fun φ => do
+      let (p, t) ← Elab.term 100000 scN none φ
+      if t != .prop then fail E.type
+      pure p
+    let pn := Elab.conjAll (ps.filter (· != .tt))
+    let nInfo : BindInfo := ⟨n, it, some (.lam it .tt (shift 1 1 pn))⟩
+    let [o] ← bindersInfos [obj] (before ++ [nInfo])
+      | fail E.finding w!"each member of a family is one object of a type that the result has bound before: name a product of sets first (Let $P=X\\times Y$.)"
+    if o.name != a then fail E.unsupported
+    if let .kind _ := o.ty then
+      fail E.finding w!"a family of sets with a structure of their own (groups, spaces) is not read: a family is of elements, subsets or maps of the sets that the result has bound"
+    let member : Tm := .app (.loc 1) (.loc 0)
+    let q : Option Tm := match o.pred with
+      | some (.lam _ .tt .tt) | none => none
+      | some q => some (.app (Tm.subst member 0 (shift 2 2 q)) member)
+    let fam : BindInfo := ⟨a, .fn it o.ty, q.map fun q =>
+      .lam (.fn it o.ty) .tt (.all it (if pn == .tt then q else .imp (shift 2 1 pn) q))⟩
+    let env := (← get).curEnv
+    let others := (← get).families.filter fun (_, k, _, _) => k != a
+    modify fun st => { st with envBinders := before ++ [fam], families := (env, a, n, conds) :: others }
+    pure ([], [])
   | .defSteps b sets sym np whereDef => do
     let [bi] ← binderInfos b | fail E.unsupported
     let mut ds := []
@@ -13123,7 +13260,9 @@ is said of it:
 * `Define a relation $\sim$ on $X$ by $x\sim y$ if and only if $φ$.`: the relation as an
   object of the article (`Notation.relationDef`), and `Define a binary operation $\star$ on $X$
   by $x\star y=e$.` in the same way (`Notation.operationDef`), and a decoration over a
-  variable, `For $x\in X$ let $\bar{x}=e$.` (`Notation.decorDef`);
+  variable, `For $x\in X$ let $\bar{x}=e$.` (`Notation.decorDef`), and a function with one of
+  its variables as a subscript, `For $r\in\mathbb{N}$ and $x>0$ let $F_r(x)=e$.`
+  (`Notation.subscriptDef`);
 * `Define $g\colon A\to B$ by $φ$ …`: a map with the property `φ`, in a result or a proof.
   The sentence claims that there is such a map (`There is a map $g\colon A\to B$ with
   $φ$ …`): that is the obligation of a definition by a property, such as that a map on the
@@ -13165,6 +13304,16 @@ def compileOneCore (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
       | some (.compiled _ _) => r2
       | _ => r)
     | none =>
+    -- (`For … let $F_r(x)=e$`: the subscript as the first argument, with the notation
+    -- `$F_i(a)$` from here on)
+    let viaFor : Option CState := match Notation.subscriptDef s.toks with
+      | some (toks, tpl) =>
+        let r2 := compileOneBody envs c { s with toks := toks }
+        (match r2.outcomesRev.head? with
+        | some (.compiled _ _) => some { r2 with st := { r2.st with templates := r2.st.templates ++ [tpl] } }
+        | _ => none)
+      | none => none
+    if let some r2 := viaFor then r2 else
       match (if s.ctx.kind == EnvKind.text then none else Notation.defineBy s.toks) with
       | none => r
       | some (_, exists_, binder) =>
