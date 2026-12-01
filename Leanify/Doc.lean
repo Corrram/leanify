@@ -3196,6 +3196,40 @@ def kindParts (p : Tm) : Option (List Ty × List Tm) :=
       body.conjuncts.filter fun c => match c with | .inst _ | .tt => false | _ => true)
   | _ => none
 
+/-- The variables of a result that a notion defined in it takes as parameters: the definition
+`i` at the variables of these names in force where the word is used (`Elab.implicitArgs`). A
+finding where one of them is not there: the notion says something of its object only with
+them. -/
+def notionParams (sc : Scope) (i : Nat) (name : List Codes) : M (List (Tm × Ty)) := do
+  let ns := ((← get).implicits.lookup i).getD []
+  if ns.isEmpty then return []
+  tryCatch (Elab.implicitArgs sc i) fun e => do
+    if e.code != E.free then throw e
+    fail E.finding (quoted name ++ w!" is defined with $" ++ ((ns.intersperse w!"$, $").flatten) ++
+      w!"$ of the result of its definition, and is said of an object with the " ++
+      (if ns.length == 1 then w!"variable" else w!"variables") ++ w!" of that name in force: $" ++ e.detail ++
+      w!"$ is not bound here (Let $" ++ e.detail ++ w!"$ be …)")
+
+/-- Whether the variable at the index `k` of its scope occurs in the term. -/
+def occursLoc (k : Nat) (t : Tm) : Bool := shift 1 k (Tm.subst .tt k t) != t
+
+/-- The variables of a result that the notion defined in it names, among `env` (outermost
+first; in the term `t`, the last of them is at the index `0`): those that occur in `t`, and
+those that the binders of such variables name. The types are no such variables. -/
+def notionUses (env : List BindInfo) (t : Tm) : List Bool :=
+  let n := env.length
+  let isVar (j : Nat) : Bool := match (env[j]? : Option BindInfo) with
+    | some b => (match b.ty with | .kind _ => false | _ => true)
+    | none => false
+  let direct : List Bool := (List.range n).map fun j => isVar j && occursLoc (n - 1 - j) t
+  -- (from the last to the first: a binder names earlier variables only; in the predicate of
+  -- the variable `j`, the variable `i < j` is at the index `j - i`)
+  (List.range n).reverse.foldl (fun (used : List Bool) j =>
+    if !(used.getD j false) then used else
+    match ((env[j]? : Option BindInfo).bind fun b => b.pred) with
+    | none => used
+    | some q => (List.range n).map fun i => used.getD i false || (i < j && isVar i && occursLoc (j - i) q)) direct
+
 /-- What the binder of a type asks of it beyond its structures (`a finite group $G$`: that
 `G` is finite). The structures are those of every statement about the type, and a definition
 finds the ones it needs in the constants it uses; a property of the type (a class that is
@@ -4115,7 +4149,13 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let some g := st.globs[i]? | fail E.type
     -- (a notion about a type that the article binds, of the objects of another type with the
     -- same structures: `a central element $h$ of $H$`)
-    let (t, gty, _) ← Elab.globAtArgs i g.ty g.doms [ty]
+    -- (with the variables of its result that the notion was defined with: those of the scope
+    -- of the noun phrase, one binder further out than its own variable)
+    let nm : List Codes := ((st.notions.find? (·.2 == i)).map (·.1)).getD []
+    let ps ← notionParams outer i nm
+    let (t, gty, _) ← Elab.globAtArgs i g.ty g.doms (ps.map (·.2) ++ [ty])
+    let t := ps.foldl (fun acc (a : Tm × Ty) => Tm.app acc (shift 1 0 a.1)) t
+    let gty := ps.foldl (fun (acc : Ty) _ => match acc with | .fn _ b => b | b => b) gty
     match gty with
     | .fn a .prop =>
       if a != ty then fail E.type
@@ -4687,14 +4727,36 @@ def compInForms (np : List Chunk) : List (List Chunk) :=
   | _ => []
 
 /-- A noun that the article defines for objects of a noun of the vocabulary (`St.objNouns`),
-as its notion before that noun: `a blob $B$ of $X$` is `a blob subset $B$ of $X$`, and `blobs`
-is `blob subsets`. The first such name among the words of the phrase. -/
-def objNounWords (tbl : List (List Codes × List Codes)) (np : List Chunk) : List Chunk :=
+where the phrase has no complement after it, with the complement of its definition: `Let $B$
+be a blob.` is `Let $B$ be a blob of $X$.`, of the `X` in force. The complement stands before
+a variable that ends the phrase, as a binder has it. -/
+def objNounComplement (tbl : List (List Codes × List Codes × Option (Codes × List MTok))) (np : List Chunk) : List Chunk :=
   if tbl.isEmpty then np else
   let plural (ws : List Codes) : List Codes := ws.dropLast ++ (ws.getLast?.map (· ++ [115])).toList
   let wordsAt (i n : Nat) : Option (List Codes) := ((np.drop i).take n).mapM fun c =>
     match c with | .w w => some w | _ => none
-  let at_ (i : Nat) : Option (List Chunk) := tbl.findSome? fun (name, head) =>
+  let at_ (i : Nat) : Option (List Chunk) := tbl.findSome? fun (name, _, comp) => do
+    let (p, ts) ← comp
+    if !(wordsAt i name.length == some name || wordsAt i name.length == some (plural name)) then none
+    let r := np.drop (i + name.length)
+    if r.any (fun c => match c with | .w w => w == p | _ => false) then none
+    match r with
+    | [] => some (np.take (i + name.length) ++ [.w p, .m ts])
+    | [.m v] => some (np.take (i + name.length) ++ [.w p, .m ts, .m v])
+    | _ => none
+  ((List.range np.length).findSome? at_).getD np
+
+/-- A noun that the article defines for objects of a noun of the vocabulary (`St.objNouns`),
+as its notion before that noun: `a blob $B$ of $X$` is `a blob subset $B$ of $X$`, and `blobs`
+is `blob subsets`. The first such name among the words of the phrase, with the complement of
+its definition where it has none (`objNounComplement`). -/
+def objNounWords (tbl : List (List Codes × List Codes × Option (Codes × List MTok))) (np : List Chunk) : List Chunk :=
+  if tbl.isEmpty then np else
+  let np := objNounComplement tbl np
+  let plural (ws : List Codes) : List Codes := ws.dropLast ++ (ws.getLast?.map (· ++ [115])).toList
+  let wordsAt (i n : Nat) : Option (List Codes) := ((np.drop i).take n).mapM fun c =>
+    match c with | .w w => some w | _ => none
+  let at_ (i : Nat) : Option (List Chunk) := tbl.findSome? fun (name, head, _) =>
     let fits (nm : List Codes) : Bool :=
       wordsAt i nm.length == some nm &&
       -- (not where the words go on with the noun itself: `a blob subset`)
@@ -4706,7 +4768,7 @@ def objNounWords (tbl : List (List Codes × List Codes)) (np : List Chunk) : Lis
 
 /-- `a blob`, for a noun that the article defines for objects of a noun of the vocabulary
 (`St.objNouns`): the words of its notion, `blob`. Other words as they are. -/
-def objNounName (tbl : List (List Codes × List Codes)) (ws : List Codes) : List Codes :=
+def objNounName (tbl : List (List Codes × List Codes × Option (Codes × List MTok))) (ws : List Codes) : List Codes :=
   match ws with
   | a :: nm => if (a == w!"a" || a == w!"an") && tbl.any (·.1 == nm) then nm else ws
   | [] => ws
@@ -5971,7 +6033,13 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
     -- (it may also use the variables bound before: `Let $c>0$. Let $v$ be a real number
     -- with … and $|v|<c$.`)
     fr.any (fun n => out.any (·.name == n)) && fr.all fun n => out.any (·.name == n) || before.any (·.name == n)
+  let objNouns := (← get).objNouns
   for b in binds do
+    -- (a noun of the article with the complement of its definition, `Let $R$ be a lift.`: the
+    -- complement may name a product, which is bound before the binder)
+    let b := match b with
+      | .noun np => Bind.noun (objNounComplement objNouns np)
+      | b => b
     -- (a product of types that the binders before have bound, `Let $X$ and $Y$ be sets and
     -- let $f\colon X\times Y\to Z$ be a map.`: the product is bound before the binder)
     let maths : List MT := match b with
@@ -6012,6 +6080,15 @@ def implicitVars (st : St) (ids : List Codes) : List Codes :=
         | none => if g.key == n && Elab.visibleIn st i then some i else none
     match find 0 st.globs with
     | some i => (st.implicits.lookup i).getD []
+    | none => []
+
+/-- The variables that the notions of the article named in the sentence were defined with
+(`St.implicits`): a sentence with the word `good` after `Let $H$ be a subgroup of $G$. An
+element $g\in G$ is called good if …` uses `H`. -/
+def notionVars (st : St) : List Codes :=
+  st.notions.flatMap fun (name, i) =>
+    match st.implicits.lookup i with
+    | some ns => if name.all (fun w => w == w!"-" || st.sentWords.contains (Grammar.lower w)) then ns else []
     | none => []
 
 mutual
@@ -6266,7 +6343,7 @@ def clauseFree (st : St) (bound : List Codes) (cl : CClause) : List Codes :=
     ((st.abbrevs.find? fun (e, k, _) => k == n && (e == st.curEnv || st.curProved == some e)).map (·.2.2)).getD []
   let law := lawIds st ms ids
   ids ++ law ++ abbrKeys ++ implicitVars st (ids ++ ms.flatMap (subKeys 64)) ++ ineqFree st cl.clause ++
-    (ms.flatMap (subBaseVars st bound))
+    (ms.flatMap (subBaseVars st bound)) ++ notionVars st
 
 /-- A piecewise formula that no piece covers is `0` there (for integrands). -/
 def zeroElsewhere : Tm → Tm
@@ -7561,14 +7638,36 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
         -- and the notion is one of that type, with what the result asks of the type beyond
         -- its classes, `a finite group $G$`)
         let extras ← env.mapM kindExtra
-        let ex := (env.zip extras).foldr (fun (b, x) acc => match b.ty with
+        -- (a variable of the result that the notion names is a parameter of the notion, the
+        -- variable of that name where the word is used; the others are hidden: for some
+        -- values of them. A parameter is bound here by the variable of the notion, `uses`
+        -- further out: beyond the binders of the variables before it and the object)
+        -- (the variables that the condition names: one that only the noun phrase of the
+        -- object names, `an element $g\in G$`, is hidden as before)
+        let uses := notionUses env (Tm.subst (.loc n) 0 body)
+        let params : List BindInfo := (env.zip uses).filterMap fun (b, u) => if u then some b else none
+        let m := params.length
+        let ex := ((List.range n).zip (env.zip extras)).foldr (fun (kbx : Nat × BindInfo × Tm) acc =>
+          let (k, b, x) := kbx
+          match b.ty with
           | .kind _ => Tm.subst .tt 0 (Tm.mkAnd x acc)
-          | _ => Tm.ex b.ty (match b.pred with
-            | some q => .and (.app q (.loc 0)) acc
-            | none => acc)) t'
-        pure (some (s, ex))
-  if let some (s, ex) := viaEnv then
-    let i ← addGlob ⟨[], .fn s.ty .prop, [none], false, 1⟩ (.lam s.ty .tt ex)
+          | _ =>
+            let inner := match b.pred with
+              | some q => Tm.and (.app q (.loc 0)) acc
+              | none => acc
+            if uses.getD k false then
+              -- (here the `k` variables before this one are still to be bound, the types
+              -- among them too; then the object, then the parameters, the last of them first)
+              let no := ((uses.take k).filter id).length
+              Tm.app (.lam b.ty .tt inner) (.loc (k + 1 + (m - 1 - no)))
+            else Tm.ex b.ty inner) t'
+        pure (some (s, ex, params))
+  if let some (s, ex, params) := viaEnv then
+    let gty : Ty := params.foldr (fun b acc => .fn b.ty acc) (.fn s.ty .prop)
+    let i ← addGlob ⟨[], gty, (params.map fun _ => none) ++ [none], false, 1⟩
+      (params.foldr (fun b acc => .lam b.ty .tt acc) (.lam s.ty .tt ex))
+    if !params.isEmpty then
+      modify fun st => { st with implicits := st.implicits ++ [(i, params.map (·.name))] }
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
     -- (`is called a NAME`: a noun for such objects, which is read as the notion before the
     -- noun of the subject, `a NAME $B$ of $X$`)
@@ -7577,8 +7676,12 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
     let head := match head with
       | a :: r => if a == w!"a" || a == w!"an" then r else head
       | [] => []
-    let objs : List (List Codes × List Codes) :=
-      if noun && !head.isEmpty && !name.contains w!"-" then names.map (·, head) else []
+    -- (with the complement of the noun after its variable, `a relation $R$ on $X$`)
+    let comp : Option (Codes × List MTok) := match subj.dropWhile fun c => match c with | .w _ => true | _ => false with
+      | [.m _, .w p, .m ts] => some (p, ts)
+      | _ => none
+    let objs : List (List Codes × List Codes × Option (Codes × List MTok)) :=
+      if noun && !head.isEmpty && !name.contains w!"-" then names.map (·, head, comp) else []
     modify fun st => { st with notions := st.notions ++ names.map (·, i), notionSubject := some s }
     modify fun st => { st with objNouns := st.objNouns ++ objs }
     return ([i], [])
@@ -7600,6 +7703,13 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
     -- (what the result asks of its other types beyond their structures, `Let $V$ be a finite
     -- set`: part of the notion, as of a notion of the objects of a noun phrase above)
     let extras ← env.mapM kindExtra
+    -- (the other variables of the result that the notion names, or that the binder of its
+    -- subject names, are its parameters, as of a notion of the objects of a noun phrase
+    -- above; not of a notion of types)
+    let uses : List Bool := if ofType then env.map fun _ => false else
+      ((List.range env.length).zip (notionUses env body)).map fun (j, d) => j != k && d
+    let params : List BindInfo := (env.zip uses).filterMap fun (e, u) => if u then some e else none
+    let m := params.length
     let chain := ((List.range env.length).zip (env.zip extras)).foldr (fun (jbx : Nat × BindInfo × Tm) acc =>
         let jb : Nat × BindInfo := (jbx.1, jbx.2.1)
         let inner := match jb.2.pred with
@@ -7608,8 +7718,16 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
         if jb.1 == k then Tm.app (.lam jb.2.ty .tt (if ofType then acc else inner)) (.loc k)
         else match jb.2.ty with
           | .kind _ => Tm.subst .tt 0 (Tm.mkAnd jbx.2.2 acc)
-          | _ => Tm.ex jb.2.ty inner) body
-    let i ← addGlob ⟨[], .fn b.ty .prop, [none], false, 1⟩ (.lam b.ty (if ofType then holdsAt b.pred (.loc 0) else .tt) chain)
+          | _ =>
+            if uses.getD jb.1 false then
+              let no := ((uses.take jb.1).filter id).length
+              Tm.app (.lam jb.2.ty .tt inner) (.loc (jb.1 + 1 + (m - 1 - no)))
+            else Tm.ex jb.2.ty inner) body
+    let gty : Ty := params.foldr (fun e acc => .fn e.ty acc) (.fn b.ty .prop)
+    let i ← addGlob ⟨[], gty, (params.map fun _ => none) ++ [none], false, 1⟩
+      (params.foldr (fun e acc => .lam e.ty .tt acc) (.lam b.ty (if ofType then holdsAt b.pred (.loc 0) else .tt) chain))
+    if !params.isEmpty then
+      modify fun st => { st with implicits := st.implicits ++ [(i, params.map (·.name))] }
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
     modify fun st => { st with notions := st.notions ++ names.map (·, i) }
     if ofType then addKindNotion i b names noun
@@ -7778,7 +7896,7 @@ def defRelNotion (subj : List Chunk) (name : List Codes) (prep : Codes) (obj : L
       | _ =>
         if shift 1 2 acc' != acc then
           fail E.finding (w!"the condition of a notion of two objects names them only, and this one names $" ++ b.name ++
-            w!"$ of the result too: state the notion with the letters of its two objects alone")
+            w!"$ of the result too: state the notion with the letters of its two objects alone, or as a notion of the one object (… is called NAME if …), which takes the other variables of its result where the word is used")
         close f more acc'
   let core ← close (env.length + 1) env.reverse full
   -- `λ x y, …`: the condition was read with `x` innermost
@@ -7978,8 +8096,9 @@ def notionOf (st : St) (name : List Codes) : Option (List Codes × Bool) :=
   | _ => none
 
 /-- A notion of the article applied to a term. -/
-def notionApp (x : Tm × Ty) (name : List Codes) : M Tm := do
+def notionApp (x : Tm × Ty) (name : List Codes) (sc : Scope := []) : M Tm := do
   let st ← get
+  let nameSaid := name
   let some (name, neg) := notionOf st name | fail E.prose name.flatten
   let wrap (p : Tm) : Tm := if neg then .not p else p
   let some i := st.notions.lookup name | fail E.prose name.flatten
@@ -7996,7 +8115,9 @@ def notionApp (x : Tm × Ty) (name : List Codes) : M Tm := do
       return wrap (.globAt i σ)
     | _ => fail E.finding (quoted name ++ w!" is a notion of types that the article defines: it is said of a type that a sentence binds ($R$ is " ++
         (name.intersperse [32]).flatten ++ w!", a " ++ (name.intersperse [32]).flatten ++ w!" ring $R$)")
-  let (t, _) ← applyAll (.glob i) g.ty g.doms [x]
+  -- (with the variables of its result that the notion was defined with, those in force here)
+  let ps ← notionParams sc i nameSaid
+  let (t, _) ← applyAll (.glob i) g.ty g.doms (ps ++ [x])
   pure (wrap t)
 
 /-- The words of a phrase of the vocabulary as they are compared with the words of a
@@ -8178,7 +8299,7 @@ def knownStart (st : St) (np : List Chunk) : Bool :=
     let starts (p : Phrase) : Bool := p.head? == some (.w w)
     V.nouns.any (fun n => starts n.sing || starts n.plural) || V.mods.any (fun m => starts m.phrase) ||
       V.notions.any (fun n => starts n.name) || st.nouns.any (fun (ws, _) => ws.head? == some w) ||
-      st.objNouns.any (fun (ws, _) => ws.head? == some w) ||
+      st.objNouns.any (fun (ws, _, _) => ws.head? == some w) ||
       -- (a notion of the article before a noun: `$B$ is a full subset of $X$`)
       st.notions.any (fun (ws, _) => ws.head? == some w) ||
       -- (the nouns and adjectives of types: `$K$ is a domain`, `$X$ is Hausdorff`)
@@ -9160,7 +9281,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     -- a name the article does not define is an adjective of the vocabulary
     let stNow ← get
     let ps ← names.mapM fun n =>
-      if (notionOf stNow n).isSome then notionApp x n else do
+      if (notionOf stNow n).isSome then notionApp x n sc else do
       -- (what is said of a type is said of its structure, where the vocabulary has the
       -- words for one: `$K$ is infinite` is the class `Infinite K`)
       if let (.lam (.tvar _) .tt .tt, .fn (.tvar _) .prop) := x then
@@ -9470,7 +9591,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       -- (or a noun that the article defines for such objects: `$B$ is a blob`)
       let ws := objNounName (← get).objNouns ws
       if (notionOf (← get) ws).isSome then
-        let p ← notionApp (← subjTerm sc s) ws
+        let p ← notionApp (← subjTerm sc s) ws sc
         return (if neg then .not p else p)
     -- (`… is zero` of a number: the standard adjective)
     if (match np with | [.w z] => z == w!"zero" | _ => false) then
@@ -9604,7 +9725,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       | _ => (.loc 0, b.ty)
     -- (notions of the article; or adjectives and nouns of the vocabulary, `Every cyclic group
     -- $G$ is abelian`)
-    let ps ← tryCatch (names.mapM (notionApp x)) fun e => do
+    let ps ← tryCatch (names.mapM fun nm => notionApp x nm ((b.name, b.ty) :: sc)) fun e => do
       set st1
       tryCatch (names.mapM fun nm =>
           tryCatch (vocabPredicate ((b.name, b.ty) :: sc) x (nameChunks nm)) fun e' => do
@@ -9716,7 +9837,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       let own : Option Tm ← (do
         let st0 ← get
         if on.isSome || (notionOf st0 a).isNone then return none
-        tryCatch (some <$> notionApp (t, ty) a) fun e => do
+        tryCatch (some <$> notionApp (t, ty) a sc) fun e => do
           set st0
           if e.code == E.finding then throw e else pure none)
       if let some p := own then return p
@@ -10429,9 +10550,14 @@ def assumeIn (c : SentCtx) (binds : List Bind) (defs : List MT) : M (List Nat ×
   -- (a domain may use the variables of the result: `Let $n\ge1$. Let $x_1,\ldots,x_n$ be
   -- real numbers.`; these binders come after all of them)
   let st0 ← get
+  -- (a noun of the article with the complement of its definition, `Let $R$ be a lift.`; the
+  -- variables that its notion was defined with are variables of the binder too)
+  let binds := binds.map fun b => match b with
+    | .noun np => Bind.noun (objNounComplement st0.objNouns np)
+    | b => b
   let envNames := match c.ctx.kind with | .text => [] | _ => st0.envBinders.map (·.name)
   let bNames := bindNames st0 envNames binds
-  let domEnv := ((bindMaths binds).flatMap fun m => seqFree st0 bNames m (freeIds 64 bNames m)).filter envNames.contains
+  let domEnv := (((bindMaths binds).flatMap fun m => seqFree st0 bNames m (freeIds 64 bNames m)) ++ notionVars st0).filter envNames.contains
   -- (the domain of a set, `Notation.domainBinder`, comes after them too: the set may be one
   -- that a formula of the result names, with the variables of the result in it)
   let late := !domEnv.isEmpty || bNames.any fun n => [92, 64, 83].isPrefixOf n
@@ -13096,6 +13222,9 @@ and its proof: its right side may name their variables, and in another result th
 are other objects. A notation of the running text, of a definition, a remark or an example
 is one of the article. -/
 def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState :=
+  let c := { c with st := { c.st with sentWords := s.toks.filterMap fun (p : PTok) => match p.tok with
+    | .word w => some (Grammar.lower w)
+    | _ => none } }
   let r := compileOneScoped envs c s
   let ofResult : Bool := match s.ctx.kind with
     | .proof => true

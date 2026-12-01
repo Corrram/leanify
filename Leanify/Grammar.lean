@@ -5505,7 +5505,15 @@ def nounVar (cs : List Chunk) : Option (List Chunk × List Chunk) :=
     -- of the noun, after its variable)
     match r with
     | .w p :: .m ts :: r' =>
-      if !ws.isEmpty && (p == w!"of" || p == w!"in" || p == w!"on") && (match ts with | [.id _] => true | _ => false) then
+      -- (the object of the complement: a letter, or a formula that names one and states
+      -- nothing, `a relation $R$ on $V\times\mathbb{R}$`)
+      let object : Bool := match ts with
+        | [.id _] => true
+        | _ => match Math.parseFormula ts with
+          | some (.chain _ (_ :: _)) | some (.sig ..) | some (.land ..) | some (.lor ..) | some (.limp ..) | some (.liff ..)
+          | some (.lnot _) | some (.quant ..) | none => false
+          | some _ => p == w!"on" || p == w!"of"
+      if !ws.isEmpty && (p == w!"of" || p == w!"in" || p == w!"on") && object then
         some (ws ++ [.m [v], .w p, .m ts], r')
       else some (ws ++ [.m [v]], r)
     | _ => some (ws ++ [.m [v]], r)

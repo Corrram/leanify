@@ -477,4 +477,13 @@ theorem proof157 : obligation157 := ⟨True.intro, fun _ n hn _ h =>
   h 1 ⟨⟨1, by norm_num⟩, le_refl 1, le_trans (by norm_num) hn.2⟩ n ⟨hn.1, le_trans (by norm_num) hn.2, le_refl n⟩
     (fun e => by have h2 := hn.2; rw [← e] at h2; norm_num at h2)⟩
 
+/-! A notion with a variable of its result as a parameter. -/
+
+theorem defined22 : wellDefined22 := True.intro
+theorem defined23 : wellDefined23 := True.intro
+theorem defined24 : wellDefined24 := True.intro
+theorem proof158 : obligation158 := ⟨True.intro, fun _ _ H => ⟨⟨H, rfl⟩, fun h _ => by rw [one_mul, mul_one]⟩⟩
+theorem proof159 : obligation159 := ⟨True.intro, fun _ _ _ h => by rw [h, h]⟩
+theorem proof160 : obligation160 := ⟨True.intro, fun _ _ _ _ _ h p hp => h.2.2 p hp.1 p hp.1 hp.2⟩
+
 end TypeSubs.Proofs

@@ -21,6 +21,8 @@ tests/TypeSubs/findings.tex:112:38: warning: $\preceq$ is the relation that a se
 tests/TypeSubs/findings.tex:119:98: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X,\ z(s)=z(s)
 tests/TypeSubs/findings.tex:123:53: warning: $\preceq$ is the relation that a sentence binds with it (Let $\preceq$ be a relation on $X$.) or that the article defines (Define a relation $\preceq$ on $X$ by …), and here it is neither: sentence not checked
 tests/TypeSubs/findings.tex:130:90: warning: $\star$ is the notation of $G$, and here it stands after a term that is no element of it: sentence not checked
-tests/TypeSubs/findings.tex: 1 definitions, 1 claims
-  results: 19 compiled, 26 failed, 0 prose (of 45)
-  all: 19 compiled, 26 failed, 0 prose (of 45)
+tests/TypeSubs/findings.tex:137:54: info: defines \operatorname{good} (good)
+tests/TypeSubs/findings.tex:141:38: warning: "good" is defined with $H$ of the result of its definition, and is said of an object with the variable of that name in force: $H$ is not bound here (Let $H$ be …): sentence not checked
+tests/TypeSubs/findings.tex: 2 definitions, 1 claims
+  results: 22 compiled, 27 failed, 0 prose (of 49)
+  all: 22 compiled, 27 failed, 0 prose (of 49)

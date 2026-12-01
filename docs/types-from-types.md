@@ -201,6 +201,27 @@ of the result and whatever the subject:
 
 ## Decisions
 
+Decided and built on 2026-12-01: a notion takes the variables of its result that it names.
+
+*Before.* `Let $H$ be a subgroup of $G$. An element $g\in G$ is called good if $gh=hg$
+for all $h\in H$.` was read `good g ↔ ∃ H, …`: good for some subgroup, which every
+element is. A notion of two objects refused a third variable.
+
+*Now.* A variable of the result that the condition of the notion names is a parameter of
+the notion: `good H g`. Where the word is used, the parameter is the variable of that name
+in force, as the variables of a defined function are (`$N(v)$` is `N(\sim,v)` for the
+`\sim` in force); with no such variable bound the sentence is a finding and is not read.
+What the binder of a parameter says of it (`H` is a subgroup) is a conjunct of the notion.
+A variable that the condition does not name is hidden as before; so is one that only the
+noun phrase of the object names (`an element $g\in G$` of a group that is a set of the
+field `structures`), so `Let $h\in H$ be an involution.` still says it of an element of
+another group. The meaning of a notion changes only where its condition names a variable,
+which is where the old reading said less than the article.
+
+*The same letter.* The parameter is found by its letter. A sentence that uses the word
+where another object has that letter is read with that object, as for a defined function;
+its type has to fit, or the sentence is not read.
+
 Built on 2026-12-01, the integers from one number to another (step 9).
 
 *An integer interval is a set of numbers, not a type.* `\{1,\dots,n\}` is the set of the

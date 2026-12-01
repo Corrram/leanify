@@ -201,7 +201,13 @@ tests/TypeSubs/article.tex:754:248: info: claim 154: \forall X\in \mathrm{Type},
 tests/TypeSubs/article.tex:761:82: info: claim 155: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 1\le y\Rightarrow (\forall Z\in \mathrm{Type},\ \operatorname{Pairs}(X)(\mathbb{R})(Z)\land \operatorname{Product}(\pi_1(Z,X,\mathbb{R}))(\pi_2(Z,X,\mathbb{R}))((#1,#2)(Z,X,\mathbb{R}))\Rightarrow (\forall s\in Z,\ \pi_2(s)\in \mathbb{Z}\land 1\le \pi_2(s)\land \pi_2(s)\le y\Rightarrow \pi_2(s)\le y))
 tests/TypeSubs/article.tex:764:91: info: claim 156: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 1\le y\Rightarrow (\forall z\in X\to \mathbb{R},\ (\forall t\in X,\ z(t)\in \mathbb{Z}\land 1\le z(t)\land z(t)\le y)\Rightarrow (\forall s\in X,\ z(s)\le y))
 tests/TypeSubs/article.tex:767:157: info: claim 157: \forall X\in \mathrm{Type},\ \forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 2\le y\Rightarrow (\forall z\in \mathbb{R}\to X,\ (\forall s\in \mathbb{R},\ s\in \mathbb{Z}\land 1\le s\land s\le y\Rightarrow (\forall t\in \mathbb{R},\ t\in \mathbb{Z}\land 1\le t\land t\le y\Rightarrow \neg (s=t)\Rightarrow \neg (z(s)=z(t))))\Rightarrow \neg (z(1)=z(y)))
-tests/TypeSubs/article.tex: 22 definitions, 158 claims
-  results: 387 compiled, 0 failed, 0 prose (of 387)
+tests/TypeSubs/article.tex:774:54: info: defines \operatorname{good} (good)
+tests/TypeSubs/article.tex:777:54: info: claim 158: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Subgroup}(y)\Rightarrow \operatorname{good}(y,1))
+tests/TypeSubs/article.tex:780:67: info: defines \operatorname{anchored} (anchored)
+tests/TypeSubs/article.tex:783:97: info: claim 159: \forall X\in \mathrm{Type},\ \forall y\in X\to X,\ \forall z\in X,\ \operatorname{anchored}(z,y)\Rightarrow y(y(z))=z
+tests/TypeSubs/article.tex:786:79: info: defines \operatorname{lift} (lift)
+tests/TypeSubs/article.tex:789:148: info: claim 160: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop},\ \forall z\in \mathbb{R},\ z\in \mathbb{Z}\land 1\le z\Rightarrow (\forall S\in \mathrm{Type},\ \operatorname{Pairs}(X)(\mathbb{R})(S)\land \operatorname{Product}(\pi_1(S,X,\mathbb{R}))(\pi_2(S,X,\mathbb{R}))((#1,#2)(S,X,\mathbb{R}))\Rightarrow (\forall t\in S\to S\to \mathrm{Prop},\ \operatorname{lift}(y,z,t)\Rightarrow (\forall a\in S,\ (\pi_2(a)\in \mathbb{Z}\land 1\le \pi_2(a)\land \pi_2(a)\le z)\land t(a,a)\Rightarrow y(\pi_1(a),\pi_1(a)))))
+tests/TypeSubs/article.tex: 25 definitions, 161 claims
+  results: 401 compiled, 0 failed, 0 prose (of 401)
   text: 2 compiled, 0 failed, 0 prose (of 2)
-  all: 389 compiled, 0 failed, 0 prose (of 389)
+  all: 403 compiled, 0 failed, 0 prose (of 403)

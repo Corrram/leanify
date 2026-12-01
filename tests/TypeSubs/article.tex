@@ -767,4 +767,26 @@ Let $V$ be a set and let $n\ge1$ be an integer. Let $f\colon V\to\{1,\dots,n\}$ 
 Let $V$ be a set and let $n\ge2$ be an integer. Let $x\colon\{1,\dots,n\}\to V$ be a map with $x(i)\neq x(j)$ for all $i,j\in\{1,\dots,n\}$ with $i\neq j$. Then $x(1)\neq x(n)$.
 \end{lemma}
 
+% A notion that names a variable of its result beside its object takes that variable as a
+% parameter: where the word is used, the variable of that name in force. A noun of the
+% article without its complement has the complement of its definition.
+\begin{definition}\label{gooddef}
+Let $G$ be a group and let $H$ be a subgroup of $G$. An element $g\in G$ is called \emph{good} if $gh=hg$ for all $h\in H$.
+\end{definition}
+\begin{lemma}\label{goodone}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then $1$ is good.
+\end{lemma}
+\begin{definition}\label{anchoreddef}
+Let $X$ be a set, let $f\colon X\to X$ be a map and let $c\in X$. We say that $f$ is \emph{anchored} if $f(c)=c$.
+\end{definition}
+\begin{lemma}\label{anchoredtwice}
+Let $X$ be a set, let $g\colon X\to X$ be a map and let $c\in X$. Suppose that $g$ is anchored. Then $g(g(c))=c$.
+\end{lemma}
+\begin{definition}\label{liftdef}
+Let $V$ be a set, let $E$ be a relation on $V$ and let $N\ge1$ be an integer. A relation $R$ on $V\times\mathbb{R}$ is called a \emph{lift} if $E(p_1,q_1)$ for all $p,q\in V\times\{1,\dots,N\}$ with $R(p,q)$.
+\end{definition}
+\begin{lemma}\label{liftedge}
+Let $V$ be a set, let $E$ be a relation on $V$ and let $N\ge1$ be an integer. Let $R$ be a lift and let $p\in V\times\{1,\dots,N\}$ with $R(p,p)$. Then $E(p_1,p_1)$.
+\end{lemma}
+
 \end{document}

@@ -452,4 +452,21 @@ example : claim157 = (∀ (V : Type) (n : ℝ), Leanify.Prelude.isInt n ∧ 2 �
     ∀ x : ℝ → V, (∀ i : ℝ, Leanify.Prelude.isInt i ∧ 1 ≤ i ∧ i ≤ n →
         ∀ j : ℝ, Leanify.Prelude.isInt j ∧ 1 ≤ j ∧ j ≤ n → ¬i = j → ¬x i = x j) → ¬x 1 = x n) := rfl
 
+/-! A notion with a variable of its result as a parameter: an argument of the definition
+before its object, and a claim has the variable of that name there -/
+
+example : @good = fun (G : Type) [Group G] (H : Set G) (g : G) => IsSubgroup H ∧ ∀ h ∈ H, g * h = h * g := rfl
+example : claim158 = (∀ (G : Type) [Group G] (H : Subgroup G), good (H : Set G) 1) := rfl
+example : @anchored = fun (X : Type) (c : X) (f : X → X) => f c = c := rfl
+example : claim159 = (∀ (X : Type) (g : X → X) (c : X), anchored c g → g (g c) = c) := rfl
+example : @lift = fun {V P : Type} [Pairs V ℝ P] (E : V → V → Prop) (N : ℝ) (R : P → P → Prop) =>
+    (Leanify.Prelude.isInt N ∧ 1 ≤ N) ∧
+      IsProductOf (fstOf (β := ℝ) : P → V) (sndOf (α := V) : P → ℝ) (pairOf : V → ℝ → P) ∧
+        ∀ p : P, Leanify.Prelude.isInt ((Pairs.snd V p : ℝ)) ∧ 1 ≤ (Pairs.snd V p : ℝ) ∧ (Pairs.snd V p : ℝ) ≤ N →
+          ∀ q : P, Leanify.Prelude.isInt ((Pairs.snd V q : ℝ)) ∧ 1 ≤ (Pairs.snd V q : ℝ) ∧ (Pairs.snd V q : ℝ) ≤ N →
+            R p q → E ((Pairs.fst ℝ p : V)) ((Pairs.fst ℝ q : V)) := rfl
+example : claim160 = (∀ (V : Type) (E : V → V → Prop) (N : ℝ), Leanify.Prelude.isInt N ∧ 1 ≤ N →
+    ∀ R : V × ℝ → V × ℝ → Prop, lift E N R →
+      ∀ p : V × ℝ, (Leanify.Prelude.isInt p.2 ∧ 1 ≤ p.2 ∧ p.2 ≤ N) ∧ R p p → E p.1 p.1) := rfl
+
 end TypeSubs.Stated

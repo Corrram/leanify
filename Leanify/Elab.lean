@@ -266,8 +266,14 @@ structure St where
   /-- The nouns that the article defines for objects that a noun of the vocabulary names with
   the variables of the result (`Let $X$ be a set. A subset $A$ of $X$ is called a blob if …`):
   the words of the name and the words of that noun (`subset`). Such a name is read as its
-  notion before the noun: `a blob $B$ of $X$` is `a blob subset $B$ of $X$`. -/
-  objNouns : List (List Codes × List Codes) := []
+  notion before the noun: `a blob $B$ of $X$` is `a blob subset $B$ of $X$`. With them, the
+  complement of the noun in the definition (`of $X$`), which a use without a complement has
+  (`Let $B$ be a blob.`: of the `X` in force there). -/
+  objNouns : List (List Codes × List Codes × Option (Codes × List MTok)) := []
+  /-- The words of the sentence that is being read: a notion of the article that one of them
+  names is said with the variables of its result that it was defined with (`implicits`), so
+  these are variables that the sentence uses. -/
+  sentWords : List Codes := []
   /-- The types built from the types of the article (the relations on a type, the maps between
   two, the subsets) at which the entries of the vocabulary for every type are read
   (`Elab.ensureSetOf`). -/
