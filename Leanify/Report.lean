@@ -8,6 +8,7 @@ import Lean.Data.Json
 compiled, the claims and definitions it produced, their readings and Lean
 statements, and (after `#leanify_certify`) how each claim is verified. Readers,
 editors and CI read this file; it is never an input to a certificate.
+`<article>.leanify.md` says the same to a human reader, in a page: it is written with it.
 
 `sourceHash` pins the article text. Lake does not track files read during
 elaboration, so `#leanify_article` takes the hash of `article.tex` as an
@@ -213,6 +214,89 @@ def statusTex (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc) (cl
   out := out ++ s!"\\leanifysummary\{{d.claims.length}}\{{verified.length - after}}\{{derived}}\{{d.values.length}}\{{compiled}}\{{d.sentences.length}}\n"
   return out
 
+/-- `<article>.leanify.md`: the report for a human reader. It says how many claims the
+article makes and how each kind is verified, what the certificate assumes, and, result by
+result, how much of the statement and of its proof is read and how its claims are
+verified. It is written whenever `<article>.leanify.json` is, from the same data. -/
+def reportMd (rel pin : String) (lines : List (List Nat)) (d : Doc) (claims : Array ClaimInfo)
+    (axioms notDefined : List String) (nDefs nWell : Nat) : String := Id.run do
+  let st (k : Nat) : String := (claims.getD k {}).status
+  let how (s : String) : String :=
+    if s == "text" then "derived in the text" else if s == "companion" then "companion proof"
+    else if s == "quoted" then "quoted, assumed" else if s == "refuted" then "refuted" else "not verified"
+  let kinds : List String := ["text", "companion", "quoted", "refuted"]
+  let known (k : Nat) : Bool := kinds.contains (st k)
+  let all := List.range d.claims.length
+  let count (s : String) (ks : List Nat) : Nat := (ks.filter fun k => st k == s).length
+  let open_ (ks : List Nat) : Nat := (ks.filter fun k => !known k).length
+  let verifiedStr (ks : List Nat) : String :=
+    let parts := (kinds.filterMap fun s => if count s ks == 0 then none else some s!"{count s ks} {how s}") ++
+      (if open_ ks == 0 then [] else [s!"{open_ ks} not verified"])
+    if parts.isEmpty then "none" else String.intercalate ", " parts
+  let sents := List.range d.sentences.length
+  let ctxOf (s : Nat) : Context := (d.sentences[s]!).1
+  let compiled (s : Nat) : Bool := match d.outcomes[s]? with | some (.compiled _ _) => true | _ => false
+  let claimsOf (s : Nat) : List Nat := match d.outcomes[s]? with | some (.compiled _ cs) => cs | _ => []
+  let lineOf (s : Nat) : Nat := (lineCol lines (d.sentences[s]!).2.1).1
+  let inEnv := sents.filter fun s => (ctxOf s).kind != .text
+  let envs := (inEnv.map fun s => (ctxOf s).env).eraseDups
+  let of (e : Nat) : List Nat := inEnv.filter fun s => (ctxOf s).env == e
+  let isProof (e : Nat) : Bool := (of e).any fun s => (ctxOf s).kind == .proof
+  let read (e : Nat) : String := s!"{((of e).filter compiled).length} of {(of e).length}"
+  let cl (e : Nat) : List Nat := (of e).flatMap claimsOf
+  -- each proof with the result before it
+  let rows : List (Nat × Option Nat) := (envs.foldl (fun (acc : List (Nat × Option Nat)) e =>
+    if isProof e then (match acc with | (r, none) :: t => (r, some e) :: t | _ => acc)
+    else (e, none) :: acc) []).reverse
+  let std : List String := ["propext", "Classical.choice", "Quot.sound"]
+  let extra := axioms.filter fun a => !std.contains a
+  let assumed := all.filter fun k => st k == "quoted"
+  let restsOn (q : Nat) : List Nat := all.filter fun k => (claims.getD k {}).rests.contains q
+  let certified : Bool := all.any known
+  let mut out : List String := [s!"# Leanify report: {rel}", "",
+    s!"Written by Leanify {version} for the article with pin `{pin}`, each time the article is compiled or certified. Do not edit.", "",
+    "## Summary", ""]
+  if !certified then
+    out := out ++ [s!"- **Claims:** {all.length} read from the article. None is verified yet: the certificate has not been built."]
+  else
+    out := out ++ [s!"- **Claims:** {all.length} read from the article: {count "text" all} derived in the text from the claims they cite, {count "companion" all} justified by companion proofs, {count "quoted" all} quoted from the literature and assumed, {count "refuted" all} refuted, {open_ all} not verified."]
+  out := out ++ [s!"- **Definitions:** {nDefs}, of which {nWell} are shown to be well defined."]
+  if certified then
+    out := out ++ [s!"- **Axioms of the certificate:** {String.intercalate ", " ((axioms.filter std.contains).map fun a => s!"`{a}`")} (the standard axioms of Lean)" ++
+      (if extra.isEmpty then ". Nothing else is assumed." else s!", and the assumed claims {String.intercalate ", " (extra.map fun a => s!"`{a}`")}.")]
+  if !notDefined.isEmpty then
+    out := out ++ [s!"- **Taken as given, not defined in the article:** {String.intercalate ", " notDefined}."]
+  out := out ++ [s!"- **Sentences:** {(sents.filter compiled).length} of {sents.length} are read. Of the {inEnv.length} sentences of results and proofs, {(inEnv.filter fun s => !compiled s).length} are not read; the other sentences that are not read are running text.", ""]
+  if !assumed.isEmpty then
+    out := out ++ ["## What is assumed", ""]
+    for q in assumed do
+      let s := (d.claims[q]!).sent
+      let lab := Codes.toString (ctxOf s).label
+      let rs := restsOn q
+      out := out ++ [s!"- Claim {q}: {kindString (ctxOf s).kind} `{lab}` (line {lineOf s}), quoted from the literature. " ++
+        (if rs.isEmpty then "No verified claim rests on it." else
+          s!"{rs.length} verified claims rest on it (claims {String.intercalate ", " (rs.map toString)}).")]
+    out := out ++ [""]
+  out := out ++ ["## Results", "",
+    "| Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |",
+    "|---|---|---|---|---|---|---|"]
+  for (e, p) in rows do
+    let first := (of e).head!
+    let lab := ((of e).map fun s => Codes.toString (ctxOf s).label).find? (· != "") |>.getD "—"
+    let rest := if (cl e).any fun k => !(claims.getD k {}).rests.isEmpty then " (rests on an assumed claim)" else ""
+    let (pr, ps) := match p with
+      | some q => (read q, verifiedStr (cl q))
+      | none => ("no proof", "")
+    out := out ++ [s!"| {kindString (ctxOf first).kind} `{lab}` | {lineOf first} | {read e} | {(cl e).length} | {verifiedStr (cl e)}{rest} | {pr} | {ps} |"]
+  let txt := (sents.filter fun s => (ctxOf s).kind == .text).flatMap claimsOf
+  out := out ++ ["", "## Claims in the running text", "",
+    s!"{txt.length} claims are made outside results and proofs: {verifiedStr txt}.", "",
+    "## Sentences of results and proofs that are not read", ""]
+  let unread := inEnv.filter fun s => !compiled s
+  if unread.isEmpty then out := out ++ ["None."]
+  else out := out ++ unread.map fun s => s!"- line {lineOf s} ({kindString (ctxOf s).kind})"
+  return String.intercalate "\n" out ++ "\n"
+
 /-- Write `<article>.leanify.json`. Claims without information are unverified. -/
 def writeReport (ns jn : Name) (rel : String) (d : Doc) (claims : Array ClaimInfo)
     (defs : Array (String × String)) (verified : List Nat) (axioms : List Name) : CommandElabM Unit := do
@@ -287,6 +371,9 @@ def writeReport (ns jn : Name) (rel : String) (d : Doc) (claims : Array ClaimInf
     ("notDefined", toJson (notDefinedHere V d)),
     ("definitions", Json.arr defsJ), ("claims", Json.arr claimsJ), ("sentences", Json.arr sentsJ)]
   IO.FS.writeFile (path.withExtension "leanify.json") (report.pretty 100 ++ "\n")
+  let nWell := ((List.range d.values.length).filter fun i => (defs.getD i ("", "")).1 != "").length
+  IO.FS.writeFile (path.withExtension "leanify.md")
+    (reportMd rel (← recordedPin ns) lines d claims (axioms.map toString) (notDefinedHere V d) d.values.length nWell)
   -- (the sums of the article with either line ending, in either case of the digits: a
   -- checkout may convert the line endings, and the TeX engines differ in the case)
   let text := (← IO.FS.readFile path).replace "\r\n" "\n"

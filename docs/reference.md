@@ -350,7 +350,13 @@ before `#leanify_article`: the literals of a long article need them.
 
 ## The reports
 
-`#leanify_certify` writes two files next to the article.
+`#leanify_certify` writes three files next to the article.
+
+`article.leanify.md` is the report to read: how many claims the article makes and how they
+are verified, what the certificate assumes and which claims rest on it, and a table of the
+results (sentences read, claims, how they are verified, the same for the proof). It is
+rewritten each time the article is compiled or certified, so it is never out of date with
+the JSON file.
 
 `article.leanify.json` records every sentence (position, environment, outcome
 and, if it failed, why), every definition (name, symbol, Lean value,

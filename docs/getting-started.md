@@ -271,7 +271,7 @@ The four files never need to be rewritten by hand except `Proofs.lean`:
 | `Compiled.lean` | `article.tex` compiled to a Lean document, pinned by the hash of its contents. |
 | `Article.lean` | Every definition and claim as ordinary Lean: `f`, `claimK`, `meaningfulK` (every term of claim `K` is defined) and `obligationK` (its premises imply it). |
 | `Proofs.lean` | Your proofs. `init` writes a stub for each. |
-| `Certified.lean` | The certificate. It also writes `article.leanify.json` and `article.leanify.tex`. |
+| `Certified.lean` | The certificate. It also writes `article.leanify.json`, `article.leanify.tex` and `article.leanify.md`, the report to read. |
 
 Each stub states the claim, where it comes from and what it rests on:
 
