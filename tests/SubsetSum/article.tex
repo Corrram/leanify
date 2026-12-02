@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={markov}]{leanify}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+
+\section{Sums over the subsets of the coordinates}
+
+\begin{theorem}\label{thm:parseval}
+Let $F$ be a kernel and let $m$ be such that $F$ depends only on the first $m$ terms.
+Then $\lVert F\rVert^2=\sum_{S\subseteq\{1,\dots,m\}}\lVert F_S\rVert^2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:weights}
+Let $F$ be a kernel, let $r\in[0,1]$ and let $m$ be such that $F$ depends only on the first $m$ terms.
+Then $\sum_{S\subseteq\{1,\ldots,m\}}r^{|S|}\lVert F_S\rVert^2\le\sum_{S\subseteq\{1,\dots,m\}}\lVert F_S\rVert^2$.
+\end{theorem}
+
+\end{document}

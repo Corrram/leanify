@@ -2260,6 +2260,9 @@ def applyOp (a b : Tm × Ty) : M (Option (Tm × Ty)) := do
 def upTo (dom : MT) : Option MT :=
   match dom with
   | .finset [.num 1, .id d, hi] => if d == w!"\\dots" || d == w!"\\ldots" then some hi else none
+  -- (the same set as the parser reads it: the integers from `1` to `m`)
+  | .setOf (.id v) (.id z) [.chain (.num 1) [(.le, .id v'), (.le, hi)]] =>
+    if v == Math.intervalVar && v' == Math.intervalVar && z == w!"\\mathbb{Z}" then some hi else none
   | _ => none
 
 /-- The index `n` of a sequence written by its terms, `(a_n^2)`, `(a_n+b_n)`, `(\sqrt{a_n})`:
