@@ -791,8 +791,11 @@ A paragraph may define several notions, one sentence after the other (`A … is 
 \emph{exponent} of … if …. We say that … \emph{bounds} … if ….`); a notion takes of the
 context what its own sentence names. A
 `definition`, or a lemma about the notions, may stand in the block as an environment too;
-a heading (`\subsection{…}`) is passed over. Text that defines nothing belongs before or
-after the block: inside, it is a definition that is not read, and is reported.
+a heading (`\subsection{…}`) is passed over. A sentence of such a paragraph that defines
+nothing is commentary, as a sentence of the running text between two definitions is:
+it is not read and not reported (`--prose` lists it). The exception is a sentence that
+begins as a context does (`Let …`, `Suppose …`, `Assume …`, `Fix …`, `If …`, `For …`): if
+it is not read, the definitions after it would lack it, and it is reported.
 
 `leanify.sty` defines the environment (it prints its content as it is); an article that
 does not load the package declares it with `\newenvironment{leanifynotions}{}{}`. The block

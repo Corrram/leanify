@@ -33,6 +33,10 @@ structure Context where
   /-- A sentence of the running text that binds letters for the results after it, stated in
   this result (`Standing.expand`): its place in the source is in the text. -/
   standing : Bool := false
+  /-- A sentence of a paragraph of plain text in the notions block
+  (`\begin{leanifynotions}`): the paragraph is read as a definition, and a sentence of it
+  that defines nothing is commentary, as in the running text. -/
+  notions : Bool := false
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- The name by which a proof finds the result that it proves: the label of the result; of
@@ -58,6 +62,9 @@ namespace Segment
 
 def wResults : List Codes := [w!"theorem", w!"lemma", w!"corollary", w!"proposition", w!"definition",
   w!"remark", w!"example", w!"conjecture"]
+/-- The environment that the lexer puts around a paragraph of the notions block
+(`Lex.wrapNotions`). -/
+def wNotion : Codes := w!"leanifynotion"
 def wSkipEnvs : List Codes := [w!"figure", w!"figure*", w!"table", w!"table*", w!"thebibliography",
   w!"tikzpicture", w!"center"]
 
@@ -208,13 +215,16 @@ def go : Nat → List PTok → St → St
     match t.tok with
     | .begin e =>
       if wSkipEnvs.contains e then go f ts { flush s with skipDepth := 1 }
-      else if wResults.contains e then
+      else if wResults.contains e || e == wNotion then
         let s := flush s
         let (title, rest) := skipTitle ts
         let (lab, rest) := labelOf rest
         let n := s.envCount + 1
         let quoted := title.any fun p => match p.tok with | .ref .cite _ => true | _ => false
-        let c : Context := { kind := .result e, env := n, label := lab, sec := s.sec, quoted }
+        -- (a paragraph of the notions block is a definition)
+        let isNotion : Bool := e == wNotion
+        let name : Codes := if isNotion then w!"definition" else e
+        let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion }
         -- (a proof after it proves this result, also where the result has no label)
         go f rest { s with ctx := c, envCount := n, lastResult := resultKey lab n }
       else if e == w!"@proofsec" then
@@ -254,7 +264,7 @@ def go : Nat → List PTok → St → St
     | .finish e =>
       if s.tfae && Lex.wListEnvs.contains e then
         go f ts { flush { s with cur := t :: s.cur } with tfae := false }
-      else if wResults.contains e || e == w!"proof" then
+      else if wResults.contains e || e == w!"proof" || e == wNotion then
         let c : Context := { sec := s.sec }
         go f ts { flush s with ctx := c, items := [] }
       else if Lex.wListEnvs.contains e then go f ts { flush s with items := s.items.drop 1 }

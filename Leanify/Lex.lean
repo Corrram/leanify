@@ -946,8 +946,9 @@ def headingLine (l : Codes) : Bool :=
 
 /-- The paragraphs of the notions block as definitions. A paragraph of plain text (outside
 every environment but displays and lists, and no heading) is read as the statement of a
-definition: `\begin{definition}` and `\end{definition}` are put around its lines, so the
-block needs no environments. The line before the paragraph takes the place of the opening
+definition: `\begin{leanifynotion}` and `\end{leanifynotion}` are put around its lines
+(the segmenter reads this environment as a `definition` in which a sentence that defines
+nothing is commentary), so the block needs no environments. The line before the paragraph takes the place of the opening
 one: the paragraph keeps its offsets. `d` is the number of other environments that are
 open before the paragraph. -/
 def wrapNotions : Nat → List (Nat × List Codes) → List (Nat × List Codes)
@@ -956,7 +957,7 @@ def wrapNotions : Nat → List (Nat × List Codes) → List (Nat × List Codes)
     let ms := (ls.flatMap envMarks).filter fun (_, e) => !notionInlineEnvs.contains e
     let d' := d + (ms.filter (·.1)).length - (ms.filter (!·.1)).length
     if d == 0 && ms.isEmpty && !ls.any headingLine then
-      (off - 19, w!"\\begin{definition}" :: ls ++ [w!"\\end{definition}"]) :: wrapNotions d' rest
+      (off - 22, w!"\\begin{leanifynotion}" :: ls ++ [w!"\\end{leanifynotion}"]) :: wrapNotions d' rest
     else (off, ls) :: wrapNotions d' rest
 
 /-- The paragraph blocks of the body of an article (its lines after `\begin{document}`,

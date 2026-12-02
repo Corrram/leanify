@@ -743,6 +743,16 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
   let stated (ctx : Context) : Bool := match ctx.kind with
     | .result n => !wDiscussion.contains n | _ => false
   let isProse (s : Nat) : Bool := O[s]?.getD .prose == .prose
+  -- a sentence of the notions block that defines nothing is commentary, as a sentence of
+  -- the running text is, unless it begins as a context does (`Let …`, `Suppose …`): one
+  -- that is not read would be missing from the definitions after it
+  let contextStart (t : Nat) : Bool :=
+    match (toks[t]?.getD []).findSome? fun (p : PTok) => match p.tok with
+      | .word w => some (Grammar.lower w) | _ => none with
+    | some w => [w!"let", w!"suppose", w!"assume", w!"fix", w!"if", w!"for", w!"given", w!"when", w!"where",
+        w!"then", w!"throughout"].contains w
+    | none => false
+  let commentary (t : Nat) : Bool := (S[t]!).1.notions && isProse t && !contextStart t
   -- a proof with sentences that are not read, and not reported either (prose, or a
   -- construction of proofs the grammar does not have): its result can be checked, but
   -- it is not derived from the printed proof
@@ -799,8 +809,9 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
       -- a definition of the running text defines symbols of the article
       let defining := ctx.kind == .text && defSigns.any fun d => (String.ofList texts[s]!).contains d
       let more := consequences s
-      if stated ctx then
-        let env := (List.range d.sentences.length).filter fun t => (S[t]!).1.env == ctx.env && !(S[t]!).1.standing
+      if stated ctx && !commentary s then
+        let env := (List.range d.sentences.length).filter fun t => (S[t]!).1.env == ctx.env && !(S[t]!).1.standing &&
+          !commentary t
         let unread := env.filter isProse
         if unread.head? == some s then
           let first := env.headD s
@@ -878,6 +889,8 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
         out := out ++ [s!"{rel}:{l}:{c}: warning: definition not read{unknownIn [s]}{more}"]
       else if prose && defining then
         out := out ++ [s!"{rel}:{l}:{c}: info: definition not read{unknownIn [s]}: {excerpt s}"]
+      else if prose && ctx.notions then
+        out := out ++ [s!"{rel}:{l}:{c}: info: commentary in the notions block (it defines nothing): {excerpt s}"]
       else if prose && ctx.kind != .text then
         out := out ++ [s!"{rel}:{l}:{c}: info: {kindString ctx.kind} sentence not read: {excerpt s}"]
     | .compiled ds ks =>
