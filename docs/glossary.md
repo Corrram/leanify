@@ -2206,6 +2206,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | additive commutative monoid | a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`) |
 | ordered semiring | a semiring with a partial order for which addition is monotone and multiplication by nonnegative elements is monotone (Mathlib `Semiring`, `PartialOrder`, `IsOrderedRing`) |
 | ordered additive monoid | a commutative additive monoid with a partial order for which addition is monotone (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedAddMonoid`) |
+| topological additive monoid | an additive monoid with a topology in which the addition is continuous (Mathlib `ContinuousAdd`) |
+| topological semiring | a semiring with a topology in which the addition and the multiplication are continuous (Mathlib `IsTopologicalSemiring`) |
 | successor order | a preordered set in which every element has a successor (Mathlib `SuccOrder`) |
 | predecessor order | a preordered set in which every element has a predecessor (Mathlib `PredOrder`) |
 | ordered topological space | a topological space with a partial order (Mathlib `TopologicalSpace`, `PartialOrder`) |
@@ -2843,6 +2845,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | additive commutative monoid | `AddCommMonoid` | `AddMonoid` |  |
 | ordered semiring | `IsOrderedRing` |  |  |
 | ordered additive monoid | `IsOrderedAddMonoid` |  |  |
+| topological additive monoid | `ContinuousAdd` |  |  |
+| topological semiring | `IsTopologicalSemiring` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

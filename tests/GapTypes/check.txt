@@ -76,6 +76,8 @@ tests/GapTypes/article.tex:315:51: info: claim 74: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:319:74: info: claim 75: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X,\ y(s)\land \neg z(s)\Rightarrow y \triangle z(s)
 tests/GapTypes/article.tex:323:81: info: claim 76: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\Rightarrow (\forall s\in X,\ 0\le s\Rightarrow y\,s\le z\,s))
 tests/GapTypes/article.tex:327:75: info: claim 77: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedAddMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\Rightarrow (\forall s\in X,\ y+s\le z+s))
-tests/GapTypes/article.tex: 0 definitions, 78 claims
-  results: 156 compiled, 0 failed, 0 prose (of 156)
-  all: 156 compiled, 0 failed, 0 prose (of 156)
+tests/GapTypes/article.tex:331:53: info: claim 78: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Semiring}(X)\land \operatorname{IsTopologicalSemiring}(X)\Rightarrow (\forall y\in X,\ y+0=y)
+tests/GapTypes/article.tex:335:60: info: claim 79: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{AddMonoid}(X)\land \operatorname{ContinuousAdd}(X)\Rightarrow (\forall y\in X,\ y+0=y)
+tests/GapTypes/article.tex: 0 definitions, 80 claims
+  results: 160 compiled, 0 failed, 0 prose (of 160)
+  all: 160 compiled, 0 failed, 0 prose (of 160)
