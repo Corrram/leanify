@@ -47,4 +47,12 @@ theorem proof33 : obligation33 := ⟨True.intro, fun _ _ _ _ _ _ h => h.isClosed
 theorem proof34 : obligation34 := ⟨True.intro, fun _ _ _ _ _ h => h.continuous⟩
 theorem proof35 : obligation35 := ⟨True.intro, fun _ _ _ _ _ h => h.isOpenMap⟩
 
+theorem proof36 : obligation36 := ⟨True.intro, by unfold claim36; intros; assumption⟩
+theorem proof37 : obligation37 := ⟨True.intro, by unfold claim37; intros; assumption⟩
+theorem proof38 : obligation38 := ⟨True.intro, by unfold claim38; intros; assumption⟩
+theorem proof39 : obligation39 := ⟨True.intro, by unfold claim39; trivial⟩
+theorem proof40 : obligation40 := ⟨True.intro, by unfold claim40; intros; exact (by assumption : IsOpen _).measurableSet⟩
+theorem proof41 : obligation41 := ⟨True.intro, by unfold claim41; trivial⟩
+theorem proof42 : obligation42 := ⟨True.intro, by unfold claim42; intros; assumption⟩
+
 end GapTypes.Proofs

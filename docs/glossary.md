@@ -2195,6 +2195,9 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | nontrivially normed field | a normed field with an element of norm other than `0` and `1` (Mathlib `NontriviallyNormedField`) |
 | gcd monoid | a commutative monoid with zero in which every two elements have a greatest common divisor and a least common multiple (Mathlib `GCDMonoid`) |
 | uniform space | (Mathlib `UniformSpace`) |
+| borel space | a topological space with the measurable structure of its Borel sets (Mathlib `BorelSpace`) |
+| standard borel space | a measurable space that is the Borel space of a Polish topology (Mathlib `StandardBorelSpace`) |
+| topological monoid | a monoid with a topology in which the multiplication is continuous (Mathlib `ContinuousMul`) |
 
 | Adjective of such a noun | Meaning |
 | --- | --- |
@@ -2264,6 +2267,9 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | $T_4$ - | `a $T_4$-space` (Mathlib `T4Space`) |
 | quasi-sober | of a topological space: every irreducible closed set has a generic point (Mathlib `QuasiSober`) |
 | well-founded | of an ordered set: every nonempty subset has a minimal element (Mathlib `WellFoundedLT`) |
+| empty | of a type: it has no element (Mathlib `IsEmpty`) |
+| standard borel | of a measurable space (Mathlib `StandardBorelSpace`) |
+| borel | of a topological space with a measurable structure: the measurable sets are the Borel sets (Mathlib `BorelSpace`) |
 | countable | (Mathlib `Countable`) |
 | uncountable | (Mathlib `Uncountable`) |
 | nontrivial | more than one element (Mathlib `Nontrivial`) |
@@ -2288,6 +2294,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | flat | of a module over a commutative ring (Mathlib `Module.Flat K V`) |
 | torsion-free | of a module (Mathlib `Module.IsTorsionFree K V`) |
 | torsion free | of a module (Mathlib `Module.IsTorsionFree K V`) |
+| noetherian | of a module: every submodule is finitely generated (Mathlib `IsNoetherian K V`) |
+| artinian | of a module: every descending chain of submodules is eventually constant (Mathlib `IsArtinian K V`) |
 | finite-dimensional | of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`) |
 | finite dimensional | (Mathlib `Module.Finite K V`) |
 | abelian | said of a type with a multiplication (`$G$ is abelian`): `∀ a b, a * b = b * a` |
@@ -2513,6 +2521,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | totally disconnected | α → Prop | of a subset of a topological space (Mathlib `IsTotallyDisconnected`) |
 | self-adjoint | α | of an element of a ring with a star: `a* = a` (Mathlib `IsSelfAdjoint`) |
 | normal | α | of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`) |
+| maximal | α | of an element of an ordered set: nothing is above it unless equal (Mathlib `IsMax`) |
+| minimal | α | of an element of an ordered set: nothing is below it unless equal (Mathlib `IsMin`) |
 | proper | α → β | of a map between topological spaces (Mathlib `IsProperMap`) |
 | $x$-open | α → Prop | open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`) |
 | $x$-closed | α → Prop | (Mathlib `IsClosed[τ]`) |
@@ -2763,6 +2773,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | normed commutative ring | `NormedCommRing` | `NormedRing`, `CommRing` |  |
 | commutative monoid with zero | `CommMonoidWithZero` | `CommMonoid`, `Zero` |  |
 | GCD monoid | `GCDMonoid` |  |  |
+| noetherian module | `IsNoetherian` |  |  |
+| artinian module | `IsArtinian` |  |  |
+| empty | `IsEmpty` |  |  |
+| standard Borel | `StandardBorelSpace` |  |  |
+| Borel | `BorelSpace` |  |  |
+| topological monoid | `ContinuousMul` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

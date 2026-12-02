@@ -13,6 +13,11 @@
                                               the gate of an item, in one report (below)
     python scripts/mathlib_item.py mark NAME done|stuck|skip [NOTE...]
                                               record the outcome in the ledger
+    python scripts/mathlib_item.py covered [--apply] [--min-words N]
+                                              open rows whose words all occur in one entry of
+                                              docs/glossary.md: read in other words already
+                                              (a hint: words in common are not a reading; `--apply --only NAME,NAME` records the
+                                              rows you have looked at as `skip`, with the entry)
 
 The gate (every stage reports `ok` or `FAIL`, and a failure shows the first lines of what went
 wrong; a stage that fails stops the gate):
@@ -22,7 +27,7 @@ wrong; a stage that fails stops the gate):
   3 models     the glossary and tests/ModelsCheck/Check.lean are regenerated, and Check.lean
                builds: every Lean meaning of the vocabulary is the Mathlib statement (`rfl`)
   4 article    ARTICLE (default: every tests/Gap*/article.tex) is read as its check.txt says
-               (`--accept` rewrites check.txt: look at the diff first), and its library builds,
+               (`--accept` rewrites check.txt and the pin of Compiled.lean: look at the diff first), and its library builds,
                so the kernel checks the proofs of the claims
   5 readings   every other expected output of `ci.sh checks` is unchanged (rule 12 of AGENTS.md)
 
@@ -232,6 +237,9 @@ def cmd_gate(a):
                 print(f"FAIL  4 article    {art} is not read as {d}/check.txt says (--accept to rewrite it); now:")
                 print("\n".join("      " + l[:230] for l in r.stdout.splitlines()[-12:]))
                 return 1
+        if a.accept:
+            r = run([".lake/build/bin/leanify", "prepare", art, "--lean", os.path.join(d, "Compiled.lean")])
+            print(f"ok    4 article    {art}: pin updated" if r.returncode == 0 else "FAIL  prepare\n" + r.stdout[:600])
         lib = os.path.basename(d)
         ok, out = stage(f"4 article    {lib}: certificate builds", [LEAN, "build", lib])
         if not ok:
@@ -249,6 +257,58 @@ def cmd_gate(a):
             if "readings unchanged" in l:
                 print("      " + l)
     return 0 if ok else 1
+
+
+def words_of(name):
+    """The English words of a Lean name: `Nat.fermatNumber` -> fermat number."""
+    last = name.split(".")[-1].replace("'", "").replace("_", " ")
+    ws = re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+", last)
+    ws = [w.lower() for w in ws]
+    stop = {"is", "has", "of", "nat", "int", "real", "the", "a", "on", "at", "with", "to"}
+    return [w for w in ws if w not in stop]
+
+
+def stem(w):
+    return w[:-1] if len(w) > 3 and w.endswith("s") else w
+
+
+def glossary_entries():
+    """(field, phrase words) of every row of the tables of docs/glossary.md."""
+    out, field = [], ""
+    for line in open(os.path.join(ROOT, "docs", "glossary.md"), encoding="utf-8"):
+        m = re.match(r"## `(\w+)`", line)
+        if m:
+            field = m.group(1)
+        elif line.startswith("| ") and not line.startswith(("| ---", "| Noun", "| Adjective", "| Notion", "| Method")):
+            first = line.split("|")[1].strip()
+            ws = re.findall(r"[a-zA-Zäöüß]+", first.lower())
+            if ws:
+                out.append((field, first, {stem(w) for w in ws}))
+    return out
+
+
+def cmd_covered(a):
+    header, rows = read_ledger()
+    entries = glossary_entries()
+    only = set(a.only.split(",")) if a.only else set()
+    n = 0
+    for r in rows:
+        if r["status"] != "open":
+            continue
+        ws = {stem(w) for w in words_of(r["name"])}
+        if len(ws) < a.min_words:
+            continue
+        hit = next(((f, p) for f, p, es in entries if ws <= es and len(es) <= len(ws) + a.slack), None)
+        if not hit:
+            continue
+        n += 1
+        print(f'{r["rank"]:>5} {r["name"]:<38} -> {hit[0]}: {hit[1][:60]}')
+        if a.apply and r["name"] in only:
+            r["status"] = "skip"
+            r["note"] = f"read in other words: field {hit[0]}, `{hit[1][:60]}`"
+    if a.apply:
+        write_ledger(header, rows)
+    print(f"{n} rows listed" + (f", {sum(1 for r in rows if r['name'] in only and r['status'] == 'skip')} recorded as skip" if a.apply else ""))
 
 
 def cmd_mark(a):
@@ -283,6 +343,12 @@ def main():
     g.add_argument("--fast", action="store_true")
     g.add_argument("--accept", action="store_true")
     g.set_defaults(f=cmd_gate)
+    cv = s.add_parser("covered")
+    cv.add_argument("--apply", action="store_true", help="record as skip the rows named by --only")
+    cv.add_argument("--only", help="NAME,NAME: the rows (read the list first: words in common are not a reading)")
+    cv.add_argument("--min-words", type=int, default=1)
+    cv.add_argument("--slack", type=int, default=1, help="words of the entry beyond the row's own")
+    cv.set_defaults(f=cmd_covered)
     m = s.add_parser("mark")
     m.add_argument("name")
     m.add_argument("status", choices=["open", "done", "stuck", "skip"])

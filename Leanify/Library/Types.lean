@@ -268,7 +268,14 @@ def classes : List TyCon := [
   { name := w!"meet-semilattice", lean := w!"SemilatticeInf", gives := [33] },                           -- 150
   { name := w!"normed commutative ring", lean := w!"NormedCommRing", gives := [91, 11] },                -- 151
   { name := w!"commutative monoid with zero", lean := w!"CommMonoidWithZero", gives := [80, 7] },        -- 152
-  { name := w!"GCD monoid", lean := w!"GCDMonoid", needs := [152] }]                                     -- 153
+  { name := w!"GCD monoid", lean := w!"GCDMonoid", needs := [152] },                                    -- 153
+  -- (batch 2 of mathlib-gap/ledger.tsv)
+  { name := w!"noetherian module", lean := w!"IsNoetherian", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- 154
+  { name := w!"artinian module", lean := w!"IsArtinian", args := [.par 1], needs := [35], argNeeds := [10], prop := true },     -- 155
+  { name := w!"empty", lean := w!"IsEmpty", prop := true },                                              -- 156
+  { name := w!"standard Borel", lean := w!"StandardBorelSpace", needs := [85], prop := true },           -- 157
+  { name := w!"Borel", lean := w!"BorelSpace", needs := [13, 85], prop := true },                        -- 158
+  { name := w!"topological monoid", lean := w!"ContinuousMul", needs := [13, 0], prop := true }]        -- 159
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -492,7 +499,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ .prop, w!"\\operatorname{LocalHomeomorph}", w!"IsLocalHomeomorph", [cls 13, cls 13 Q]),                 -- 141
   -- (the greatest common divisor and the least common multiple in a GCD monoid)
   (P ⟶ P ⟶ P, w!"\\gcd", w!"Leanify.Types.gcdOf", [cls 152, cls 153]),                                                -- 142
-  (P ⟶ P ⟶ P, w!"\\operatorname{lcm}", w!"Leanify.Types.lcmOf", [cls 152, cls 153])]                                  -- 143
+  (P ⟶ P ⟶ P, w!"\\operatorname{lcm}", w!"Leanify.Types.lcmOf", [cls 152, cls 153]),                                 -- 143
+  -- (batch 2: maximal and minimal elements)
+  (P ⟶ .prop, w!"\\operatorname{IsMax}", w!"IsMax", [cls 30]),                                                     -- 144
+  (P ⟶ .prop, w!"\\operatorname{IsMin}", w!"IsMin", [cls 30])]                                                     -- 145
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -801,7 +811,10 @@ def vocab : Vocab where
       kind phrase!"normed commutative ring" phrase!"normed commutative rings" [151] "(Mathlib `NormedCommRing`)",
       kind phrase!"nontrivially normed field" phrase!"nontrivially normed fields" [145] "a normed field with an element of norm other than `0` and `1` (Mathlib `NontriviallyNormedField`)",
       kind phrase!"GCD monoid" phrase!"GCD monoids" [152, 153] "a commutative monoid with zero in which every two elements have a greatest common divisor and a least common multiple (Mathlib `GCDMonoid`)",
-      kind phrase!"uniform space" phrase!"uniform spaces" [144] "(Mathlib `UniformSpace`)"]
+      kind phrase!"uniform space" phrase!"uniform spaces" [144] "(Mathlib `UniformSpace`)",
+      kind phrase!"Borel space" phrase!"Borel spaces" [13, 85, 158] "a topological space with the measurable structure of its Borel sets (Mathlib `BorelSpace`)",
+      kind phrase!"standard Borel space" phrase!"standard Borel spaces" [85, 157] "a measurable space that is the Borel space of a Polish topology (Mathlib `StandardBorelSpace`)",
+      kind phrase!"topological monoid" phrase!"topological monoids" [13, 3, 159] "a monoid with a topology in which the multiplication is continuous (Mathlib `ContinuousMul`)"]
     kindMods := [
       kindAdj phrase!"nonempty" 20 "(Mathlib `Nonempty`)",
       kindAdj phrase!"non-empty" 20 "(Mathlib `Nonempty`)",
@@ -874,6 +887,9 @@ def vocab : Vocab where
       kindAdj [PItem.m [.id [84], .sym 95, .digit 4], PItem.w w!"-"] 139 "`a $T_4$-space` (Mathlib `T4Space`)",
       kindAdj phrase!"quasi-sober" 140 "of a topological space: every irreducible closed set has a generic point (Mathlib `QuasiSober`)",
       kindAdj phrase!"well-founded" 141 "of an ordered set: every nonempty subset has a minimal element (Mathlib `WellFoundedLT`)",
+      kindAdj phrase!"empty" 156 "of a type: it has no element (Mathlib `IsEmpty`)",
+      kindAdj phrase!"standard Borel" 157 "of a measurable space (Mathlib `StandardBorelSpace`)",
+      kindAdj phrase!"Borel" 158 "of a topological space with a measurable structure: the measurable sets are the Borel sets (Mathlib `BorelSpace`)",
       -- (of any type)
       kindAdj phrase!"countable" 113 "(Mathlib `Countable`)",
       kindAdj phrase!"uncountable" 114 "(Mathlib `Uncountable`)",
@@ -909,6 +925,10 @@ def vocab : Vocab where
         doc := "of a module (Mathlib `Module.IsTorsionFree K V`)" },
       { phrase := phrase!"torsion free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 126 Q)),
         doc := "of a module (Mathlib `Module.IsTorsionFree K V`)" },
+      { phrase := phrase!"noetherian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 154 Q)),
+        doc := "of a module: every submodule is finitely generated (Mathlib `IsNoetherian K V`)" },
+      { phrase := phrase!"artinian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 155 Q)),
+        doc := "of a module: every descending chain of submodules is eventually constant (Mathlib `IsArtinian K V`)" },
       { phrase := phrase!"finite-dimensional", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)),
         doc := "of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`)" },
@@ -1201,6 +1221,8 @@ def vocab : Vocab where
       preS phrase!"totally disconnected" (k1 133) "of a subset of a topological space (Mathlib `IsTotallyDisconnected`)",
       elemAdj phrase!"self-adjoint" (k1 135) "of an element of a ring with a star: `a* = a` (Mathlib `IsSelfAdjoint`)",
       elemAdj phrase!"normal" (k1 136) "of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`)",
+      elemAdj phrase!"maximal" (k1 144) "of an element of an ordered set: nothing is above it unless equal (Mathlib `IsMax`)",
+      elemAdj phrase!"minimal" (k1 145) "of an element of an ordered set: nothing is below it unless equal (Mathlib `IsMin`)",
       mapAdj phrase!"proper" (kk1 140) "of a map between topological spaces (Mathlib `IsProperMap`)",
       preIn phrase!"$v$-open" (k2 12) "open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`)",
       preIn phrase!"$v$-closed" (k2 13) "(Mathlib `IsClosed[τ]`)",

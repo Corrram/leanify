@@ -34,6 +34,13 @@ tests/GapTypes/article.tex:145:81: info: claim 32: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:149:79: info: claim 33: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow (\forall z\in X\to Y,\ \operatorname{Continuous}(z)\Rightarrow \operatorname{ProperMap}(z)\Rightarrow \operatorname{ClosedMap}(z)))
 tests/GapTypes/article.tex:153:90: info: claim 34: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow (\forall z\in X\to Y,\ \operatorname{LocalHomeomorph}(z)\Rightarrow \operatorname{Continuous}(z)))
 tests/GapTypes/article.tex:153:90: info: claim 35: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow (\forall z\in X\to Y,\ \operatorname{LocalHomeomorph}(z)\Rightarrow \operatorname{OpenMap}(z)))
-tests/GapTypes/article.tex: 0 definitions, 36 claims
-  results: 68 compiled, 0 failed, 0 prose (of 68)
-  all: 68 compiled, 0 failed, 0 prose (of 68)
+tests/GapTypes/article.tex:160:49: info: claim 36: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{IsNoetherian}(X)(Y)\Rightarrow \operatorname{IsNoetherian}(X)(Y))
+tests/GapTypes/article.tex:164:49: info: claim 37: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{IsArtinian}(X)(Y)\Rightarrow \operatorname{IsArtinian}(X)(Y))
+tests/GapTypes/article.tex:168:26: info: claim 38: \forall X\in \mathrm{Type},\ \operatorname{IsEmpty}(X)\Rightarrow \operatorname{IsEmpty}(X)
+tests/GapTypes/article.tex:172:36: info: claim 39: \top
+tests/GapTypes/article.tex:176:58: info: claim 40: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{MeasurableSpace}(X)\land \operatorname{BorelSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Open}(y)\Rightarrow \operatorname{Measurable}(y))
+tests/GapTypes/article.tex:180:34: info: claim 41: \top
+tests/GapTypes/article.tex:184:65: info: claim 42: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X,\ \operatorname{IsMax}(y)\Rightarrow \operatorname{IsMax}(y))
+tests/GapTypes/article.tex: 0 definitions, 43 claims
+  results: 82 compiled, 0 failed, 0 prose (of 82)
+  all: 82 compiled, 0 failed, 0 prose (of 82)

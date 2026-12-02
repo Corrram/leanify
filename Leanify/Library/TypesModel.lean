@@ -22,6 +22,10 @@ import Mathlib.RingTheory.Flat.Basic
 import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.Order.Heyting.Basic
 import Mathlib.Algebra.Group.Basic
+import Mathlib.RingTheory.Noetherian.Defs
+import Mathlib.RingTheory.Artinian.Module
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
