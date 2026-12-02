@@ -22,6 +22,9 @@ import Mathlib.RingTheory.Flat.Basic
 import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.Order.Heyting.Basic
 import Mathlib.Algebra.Group.Basic
+import Mathlib.Order.Defs.Unbundled
+import Mathlib.Topology.Defs.Induced
+import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
@@ -580,5 +583,11 @@ theorem isMaximalIdealOf_univ [CommRing α] {I : Set α} :
       rfl
     · left
       rw [hJ.eq_of_le hK (SetLike.coe_subset_coe.mp hle)]
+
+/-- A subset of an ordered set is directed: every two elements have an upper bound in it. -/
+abbrev IsDirectedSetOf [LE α] (s : α → Prop) : Prop := DirectedOn (· ≤ ·) s
+
+/-- The support of a real function: where it is not zero (Mathlib's `Function.support`). -/
+abbrev supportOf (f : α → ℝ) : α → Prop := Function.support f
 
 end Leanify.Types

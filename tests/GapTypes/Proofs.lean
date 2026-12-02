@@ -55,4 +55,11 @@ theorem proof40 : obligation40 := ⟨True.intro, by unfold claim40; intros; exac
 theorem proof41 : obligation41 := ⟨True.intro, by unfold claim41; trivial⟩
 theorem proof42 : obligation42 := ⟨True.intro, by unfold claim42; intros; assumption⟩
 
+theorem proof43 : obligation43 := ⟨True.intro, fun _ _ _ _ _ h => h.continuous⟩
+theorem proof44 : obligation44 := ⟨True.intro, fun _ _ _ _ _ h => h.measurable⟩
+theorem proof45 : obligation45 := ⟨True.intro, fun _ _ _ h => h⟩
+theorem proof46 : obligation46 := ⟨True.intro, fun _ _ _ h _ ha _ hab => h hab ha⟩
+theorem proof47 : obligation47 := ⟨True.intro, fun _ _ _ h _ ha _ hab => h hab ha⟩
+theorem proof48 : obligation48 := ⟨True.intro, fun _ _ _ h _ ha _ hb => h _ ha _ hb⟩
+
 end GapTypes.Proofs

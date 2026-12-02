@@ -880,6 +880,12 @@ example : ∀ {α : Type} [(CommMonoidWithZero α)] [(GCDMonoid α)], (α → (�
 example : ∀ {α : Type} [(CommMonoidWithZero α)] [(GCDMonoid α)], (α → (α → α)) := @Leanify.Types.lcmOf
 example : ∀ {α : Type} [(LE α)], (α → Prop) := @IsMax
 example : ∀ {α : Type} [(LE α)], (α → Prop) := @IsMin
+example : ∀ {α : Type} [(LE α)], ((α → Prop) → Prop) := @IsUpperSet
+example : ∀ {α : Type} [(LE α)], ((α → Prop) → Prop) := @IsLowerSet
+example : ∀ {α : Type} [(LE α)], ((α → Prop) → Prop) := @Leanify.Types.IsDirectedSetOf
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @Topology.IsInducing
+example : ∀ {α : Type} {β : Type} [(MeasurableSpace α)] [(MeasurableSpace β)], ((α → β) → Prop) := @MeasurableEmbedding
+example : ∀ {α : Type} , ((α → ℝ) → (α → Prop)) := @Leanify.Types.supportOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1

@@ -2400,6 +2400,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | linear subspace | α → Prop | (Mathlib `Submodule K V`) |
 | submodule | α → Prop | of a module (Mathlib `Submodule R M`) |
 | basis | α → Prop | a linearly independent subset that spans the space |
+| upper set | α → Prop | of an ordered set: with each element, every larger one (Mathlib `IsUpperSet`) |
+| lower set | α → Prop | of an ordered set: with each element, every smaller one (Mathlib `IsLowerSet`) |
+| down-set | α → Prop | (a lower set) |
+| up-set | α → Prop | (an upper set) |
 | measurable subset | α → Prop | of a measurable space (Mathlib `MeasurableSet`) |
 | measurable set | α → Prop | (Mathlib `MeasurableSet`) |
 | subalgebra | α → Prop | of an algebra: a subset that is a `Subalgebra K A` of Mathlib |
@@ -2447,6 +2451,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | homomorphism of algebras | α → β | `f` is the map of an `A →ₐ[K] B` of Mathlib |
 | algebra isomorphism | α → β | a bijective algebra homomorphism |
 | ring isomorphism | α → β | a bijective ring homomorphism |
+| inducing map | α → β | of topological spaces: the topology of the domain is induced by the map (Mathlib `Topology.IsInducing`) |
+| measurable embedding | α → β | of measurable spaces: injective, measurable, and measurable sets go to measurable sets (Mathlib `MeasurableEmbedding`) |
 | open embedding | α → β | of topological spaces: an embedding with an open range (Mathlib `Topology.IsOpenEmbedding`) |
 | closed embedding | α → β | of topological spaces: an embedding with a closed range (Mathlib `Topology.IsClosedEmbedding`) |
 | quotient map | α → β | of topological spaces: surjective, and a set is open where its preimage is (Mathlib `Topology.IsQuotientMap`) |
@@ -2528,11 +2534,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | meagre | α → Prop | of a subset of a topological space: contained in a countable union of nowhere dense closed sets (Mathlib `IsMeagre`) |
 | meager | α → Prop | (Mathlib `IsMeagre`) |
 | irreducible | α → Prop | of a subset of a topological space (Mathlib `IsIrreducible`) |
+| directed | α → Prop | of a subset of an ordered set: every two elements have an upper bound in it (Mathlib `DirectedOn (· ≤ ·)`) |
 | totally disconnected | α → Prop | of a subset of a topological space (Mathlib `IsTotallyDisconnected`) |
 | self-adjoint | α | of an element of a ring with a star: `a* = a` (Mathlib `IsSelfAdjoint`) |
 | normal | α | of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`) |
 | maximal | α | of an element of an ordered set: nothing is above it unless equal (Mathlib `IsMax`) |
 | minimal | α | of an element of an ordered set: nothing is below it unless equal (Mathlib `IsMin`) |
+| inducing | α → β | of a map between topological spaces (Mathlib `Topology.IsInducing`) |
 | proper | α → β | of a map between topological spaces (Mathlib `IsProperMap`) |
 | $x$-open | α → Prop | open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`) |
 | $x$-closed | α → Prop | (Mathlib `IsClosed[τ]`) |
@@ -2581,6 +2589,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | span of $a$ | (α → Prop) → α → Prop | of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set) |
 | linear span of $a$ | (α → Prop) → α → Prop | (Mathlib `Submodule.span K s`) |
 | connected component of $a$ | α → α → Prop | of a point of a topological space: the largest connected set that contains it (Mathlib `connectedComponent`) |
+| support of $a$ | (α → ℝ) → α → Prop | of a real function: the points where it is not zero (Mathlib `Function.support`) |
 | greatest common divisor of $a$ and $b$ | α → α → α | of two elements of a GCD monoid (Mathlib `gcd`) |
 | least common multiple of $a$ and $b$ | α → α → α | of two elements of a GCD monoid (Mathlib `lcm`) |
 | dimension of $a$ | (α → Prop) → ℝ | of a vector space or of a subset of one: the dimension of its span, `0` where that is infinite (Mathlib `Module.finrank K`) |

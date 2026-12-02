@@ -502,7 +502,14 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ P, w!"\\operatorname{lcm}", w!"Leanify.Types.lcmOf", [cls 152, cls 153]),                                 -- 143
   -- (batch 2: maximal and minimal elements)
   (P ⟶ .prop, w!"\\operatorname{IsMax}", w!"IsMax", [cls 30]),                                                     -- 144
-  (P ⟶ .prop, w!"\\operatorname{IsMin}", w!"IsMin", [cls 30])]                                                     -- 145
+  (P ⟶ .prop, w!"\\operatorname{IsMin}", w!"IsMin", [cls 30]),                                                     -- 145
+  -- (batch 4: upper and lower sets, directed sets, inducing and measurable embeddings, the support)
+  (SP ⟶ .prop, w!"\\operatorname{UpperSet}", w!"IsUpperSet", [cls 30]),                                           -- 146
+  (SP ⟶ .prop, w!"\\operatorname{LowerSet}", w!"IsLowerSet", [cls 30]),                                           -- 147
+  (SP ⟶ .prop, w!"\\operatorname{Directed}", w!"Leanify.Types.IsDirectedSetOf", [cls 30]),                         -- 148
+  (PQ ⟶ .prop, w!"\\operatorname{Inducing}", w!"Topology.IsInducing", [cls 13, cls 13 Q]),                        -- 149
+  (PQ ⟶ .prop, w!"\\operatorname{MeasurableEmbedding}", w!"MeasurableEmbedding", [cls 85, cls 85 Q]),             -- 150
+  ((P ⟶ .real) ⟶ SP, w!"\\operatorname{supp}", w!"Leanify.Types.supportOf", [])]                                         -- 151                                                     -- 145
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1035,6 +1042,10 @@ def vocab : Vocab where
       subsetNoun phrase!"linear subspace" phrase!"linear subspaces" (kk1 59) "(Mathlib `Submodule K V`)",
       subsetNoun phrase!"submodule" phrase!"submodules" (kk1 59) "of a module (Mathlib `Submodule R M`)",
       subsetNoun phrase!"basis" phrase!"bases" (kk1 62) "a linearly independent subset that spans the space",
+      subsetNoun phrase!"upper set" phrase!"upper sets" (k1 146) "of an ordered set: with each element, every larger one (Mathlib `IsUpperSet`)",
+      subsetNoun phrase!"lower set" phrase!"lower sets" (k1 147) "of an ordered set: with each element, every smaller one (Mathlib `IsLowerSet`)",
+      subsetNoun phrase!"down-set" phrase!"down-sets" (k1 147) "(a lower set)",
+      subsetNoun phrase!"up-set" phrase!"up-sets" (k1 146) "(an upper set)",
       subsetNoun phrase!"measurable subset" phrase!"measurable subsets" (k1 77) "of a measurable space (Mathlib `MeasurableSet`)",
       subsetNoun phrase!"measurable set" phrase!"measurable sets" (k1 77) "(Mathlib `MeasurableSet`)",
       subsetNoun phrase!"subalgebra" phrase!"subalgebras" (kk1 73) "of an algebra: a subset that is a `Subalgebra K A` of Mathlib",
@@ -1102,6 +1113,8 @@ def vocab : Vocab where
       mapNoun phrase!"algebra isomorphism" phrase!"algebra isomorphisms" (fun f => and (app (lift (.constAt 72 [P, Q, .par 2])) f) (kk1 26 f))
         "a bijective algebra homomorphism",
       mapNoun phrase!"ring isomorphism" phrase!"ring isomorphisms" (fun f => and (kk1 39 f) (kk1 26 f)) "a bijective ring homomorphism",
+      mapNoun phrase!"inducing map" phrase!"inducing maps" (kk1 149) "of topological spaces: the topology of the domain is induced by the map (Mathlib `Topology.IsInducing`)",
+      mapNoun phrase!"measurable embedding" phrase!"measurable embeddings" (kk1 150) "of measurable spaces: injective, measurable, and measurable sets go to measurable sets (Mathlib `MeasurableEmbedding`)",
       mapNoun phrase!"open embedding" phrase!"open embeddings" (kk1 137) "of topological spaces: an embedding with an open range (Mathlib `Topology.IsOpenEmbedding`)",
       mapNoun phrase!"closed embedding" phrase!"closed embeddings" (kk1 138) "of topological spaces: an embedding with a closed range (Mathlib `Topology.IsClosedEmbedding`)",
       mapNoun phrase!"quotient map" phrase!"quotient maps" (kk1 139) "of topological spaces: surjective, and a set is open where its preimage is (Mathlib `Topology.IsQuotientMap`)",
@@ -1218,11 +1231,13 @@ def vocab : Vocab where
       preS phrase!"meagre" (k1 131) "of a subset of a topological space: contained in a countable union of nowhere dense closed sets (Mathlib `IsMeagre`)",
       preS phrase!"meager" (k1 131) "(Mathlib `IsMeagre`)",
       preS phrase!"irreducible" (k1 132) "of a subset of a topological space (Mathlib `IsIrreducible`)",
+      preS phrase!"directed" (k1 148) "of a subset of an ordered set: every two elements have an upper bound in it (Mathlib `DirectedOn (· ≤ ·)`)",
       preS phrase!"totally disconnected" (k1 133) "of a subset of a topological space (Mathlib `IsTotallyDisconnected`)",
       elemAdj phrase!"self-adjoint" (k1 135) "of an element of a ring with a star: `a* = a` (Mathlib `IsSelfAdjoint`)",
       elemAdj phrase!"normal" (k1 136) "of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`)",
       elemAdj phrase!"maximal" (k1 144) "of an element of an ordered set: nothing is above it unless equal (Mathlib `IsMax`)",
       elemAdj phrase!"minimal" (k1 145) "of an element of an ordered set: nothing is below it unless equal (Mathlib `IsMin`)",
+      mapAdj phrase!"inducing" (kk1 149) "of a map between topological spaces (Mathlib `Topology.IsInducing`)",
       mapAdj phrase!"proper" (kk1 140) "of a map between topological spaces (Mathlib `IsProperMap`)",
       preIn phrase!"$v$-open" (k2 12) "open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`)",
       preIn phrase!"$v$-closed" (k2 13) "(Mathlib `IsClosed[τ]`)",
@@ -1293,6 +1308,8 @@ def vocab : Vocab where
       { name := phrase!"linear span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q], doc := "(Mathlib `Submodule.span K s`)" },
       { name := phrase!"connected component of $v$", ty := P ⟶ SP, value := .constAt 134 [P],
         doc := "of a point of a topological space: the largest connected set that contains it (Mathlib `connectedComponent`)" },
+      { name := phrase!"support of $v$", ty := (P ⟶ .real) ⟶ SP, value := .constAt 151 [P],
+        doc := "of a real function: the points where it is not zero (Mathlib `Function.support`)" },
       { name := phrase!"greatest common divisor of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 142 [P],
         doc := "of two elements of a GCD monoid (Mathlib `gcd`)" },
       { name := phrase!"least common multiple of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 143 [P],

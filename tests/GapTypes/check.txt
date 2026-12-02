@@ -41,6 +41,12 @@ tests/GapTypes/article.tex:172:36: info: claim 39: \top
 tests/GapTypes/article.tex:176:58: info: claim 40: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{MeasurableSpace}(X)\land \operatorname{BorelSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Open}(y)\Rightarrow \operatorname{Measurable}(y))
 tests/GapTypes/article.tex:180:34: info: claim 41: \top
 tests/GapTypes/article.tex:184:65: info: claim 42: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X,\ \operatorname{IsMax}(y)\Rightarrow \operatorname{IsMax}(y))
-tests/GapTypes/article.tex: 0 definitions, 43 claims
-  results: 82 compiled, 0 failed, 0 prose (of 82)
-  all: 82 compiled, 0 failed, 0 prose (of 82)
+tests/GapTypes/article.tex:191:84: info: claim 43: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow (\forall z\in X\to Y,\ \operatorname{Inducing}(z)\Rightarrow \operatorname{Continuous}(z)))
+tests/GapTypes/article.tex:195:90: info: claim 44: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MeasurableSpace}(Y)\Rightarrow (\forall z\in X\to Y,\ \operatorname{MeasurableEmbedding}(z)\Rightarrow \operatorname{Measurable}(z)))
+tests/GapTypes/article.tex:199:65: info: claim 45: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathbb{R},\ \forall z\in X,\ \operatorname{supp}(y)(z)\Rightarrow \neg (y(z)=0)
+tests/GapTypes/article.tex:203:117: info: claim 46: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{UpperSet}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow (\forall s\in X,\ z\le s\Rightarrow y(s))))
+tests/GapTypes/article.tex:207:116: info: claim 47: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{LowerSet}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow (\forall s\in X,\ s\le z\Rightarrow y(s))))
+tests/GapTypes/article.tex:211:87: info: claim 48: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Directed}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow (\forall s\in X,\ y(s)\Rightarrow (\exists t\in X,\ y(t)\land z\le t\land s\le t))))
+tests/GapTypes/article.tex: 0 definitions, 49 claims
+  results: 96 compiled, 0 failed, 0 prose (of 96)
+  all: 96 compiled, 0 failed, 0 prose (of 96)
