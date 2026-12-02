@@ -34,6 +34,9 @@ open MeasureTheory
   | .prop => Prop
   | .fn a b => a.denote B → b.denote B
   | .base k => B k
+  -- (the types that the article binds have no meaning here: a term about them is stated
+  -- by the translator, `Leanify.Translate`, and `denote` gives it none)
+  | .tvar _ | .kind _ | .par _ | .tcon _ | .tapp _ _ => Unit
 
 /-- A value of every type (used for ill-typed or undefined terms). -/
 def Ty.default {B : Nat → Type} (d : (k : Nat) → B k) : (t : Ty) → t.denote B
@@ -41,6 +44,7 @@ def Ty.default {B : Nat → Type} (d : (k : Nat) → B k) : (t : Ty) → t.denot
   | .prop => False
   | .fn _ b => fun _ => Ty.default d b
   | .base k => d k
+  | .tvar _ | .kind _ | .par _ | .tcon _ | .tapp _ _ => ()
 
 /-- A typed value. -/
 abbrev Val (B : Nat → Type) := Σ t : Ty, t.denote B
@@ -51,9 +55,22 @@ structure Model where
   base : Nat → Type
   default : (k : Nat) → base k
   consts : List (Val base)
+  /-- The Lean statements of the claims about types that the article binds, as the
+  translator writes them (`Leanify.Translate`): `typedClaims k` says that claim `k` is
+  meaningful and holds. `denote` has no meaning for such a claim, and `Doc.holds` takes this
+  statement for it: it is trusted to say what the claim says, where the statement of every
+  other claim is tied to `denote` by the kernel. -/
+  typedClaims : Nat → Prop := fun _ => False
+  /-- Likewise, that definition `i`, one about such types, is well defined. -/
+  typedDefs : Nat → Prop := fun _ => False
 
 /-- The model of an empty vocabulary. -/
-def Model.empty : Model := ⟨fun _ => Unit, fun _ => (), []⟩
+def Model.empty : Model := { base := fun _ => Unit, default := fun _ => (), consts := [] }
+
+/-- A model with the statements of the claims and definitions about types that the article
+binds (`#leanify_semantics` builds it from the model of the vocabulary). -/
+def Model.withTyped (M : Model) (claims defs : List Prop) : Model :=
+  { M with typedClaims := fun k => claims.getD k False, typedDefs := fun i => defs.getD i False }
 
 /-- The base types of a model given as a list of types, each with an element (`Unit`
 beyond the list): what `#leanify_semantics` builds from the names of a vocabulary. -/
@@ -77,6 +94,15 @@ noncomputable def ceil (x : ℝ) : ℝ := ((Int.ceil x : ℤ) : ℝ)
 noncomputable def finSum (a b : ℝ) (f : ℝ → ℝ) : ℝ := Finset.sum (Finset.Icc (Int.ceil a) (Int.floor b)) (fun k : ℤ => f (k : ℝ))
 /-- `∏_{k=a}^{b} f(k)` over the integers `k` with `a ≤ k ≤ b`. -/
 noncomputable def finProd (a b : ℝ) (f : ℝ → ℝ) : ℝ := Finset.prod (Finset.Icc (Int.ceil a) (Int.floor b)) (fun k : ℤ => f (k : ℝ))
+open Classical in
+/-- `∑_{x∈P} f(x)` over the elements of a finite set of real numbers. The compiler asks that
+the set is finite (of an infinite set the value is `0`, and no claim uses it). -/
+noncomputable def sumOn (P : ℝ → Prop) (f : ℝ → ℝ) : ℝ :=
+  if h : {x | P x}.Finite then Finset.sum h.toFinset f else 0
+open Classical in
+/-- `∏_{x∈P} f(x)` over the elements of a finite set of real numbers (as `sumOn`). -/
+noncomputable def prodOn (P : ℝ → Prop) (f : ℝ → ℝ) : ℝ :=
+  if h : {x | P x}.Finite then Finset.prod h.toFinset f else 1
 /-- The partial sums `∑_{n<N} f(a+n)` of the series `∑_{k=a}^∞ f(k)`. -/
 noncomputable def partialSum (a : ℝ) (f : ℝ → ℝ) (N : ℕ) : ℝ :=
   Finset.sum (Finset.range N) (fun n : ℕ => f (((Int.ceil a : ℤ) : ℝ) + (n : ℝ)))
@@ -190,6 +216,8 @@ def partialMulti {B : Nat → Type} (n : Nat) (f : (Ty.fns n).denote B) (g : (Ty
     ((¬ ∀ i : Fin n, ∃ k : ℕ, p (Fin.castAdd n i) = k) → uncurryN (n + n) g p = 0)
 /-- The set `P` is finite and has `r` elements. -/
 def cardIs (P : ℝ → Prop) (r : ℝ) : Prop := {x | P x}.Finite ∧ r = ({x | P x}.ncard : ℝ)
+/-- The set of points of `ℝⁿ` is finite. -/
+def finiteN {B : Nat → Type} (n : Nat) (S : (Ty.setN n).denote B) : Prop := (setOfN n S).Finite
 /-- `f` is integrable on `ℝⁿ` and `∫_{ℝⁿ} f = r`. -/
 def integralN {B : Nat → Type} (n : Nat) (f : (Ty.fns n).denote B) (r : ℝ) : Prop :=
   Integrable (uncurryN n f) volume ∧ ∫ p, uncurryN n f p = r
@@ -251,6 +279,8 @@ noncomputable def Prim.denote {B : Nat → Type} : (p : Prim) → p.ty.denote B
   | .ceil => Prelude.ceil
   | .finSum => Prelude.finSum
   | .finProd => Prelude.finProd
+  | .sumOn => Prelude.sumOn
+  | .prodOn => Prelude.prodOn
   | .series => Prelude.series
   | .seriesConv => Prelude.seriesConv
   | .limAt => Prelude.limAt
@@ -269,6 +299,7 @@ noncomputable def Prim.denote {B : Nat → Type} : (p : Prim) → p.ty.denote B
   | .integralN n => Prelude.integralN n
   | .partialMulti n => Prelude.partialMulti n
   | .cardIs => Prelude.cardIs
+  | .finiteN n => Prelude.finiteN n
 
 /-- Numerals: `0`, `1` and `(n : ℝ)` for larger `n`. -/
 def numVal : Nat → ℝ
@@ -315,6 +346,7 @@ noncomputable def denote (M : Model) (G : List (Val M.base)) : List (Val M.base)
     | some ⟨.fn a b, F⟩, some ⟨a', X⟩ => if h : a' = a then some ⟨b, F (h ▸ X)⟩ else none
     | _, _ => none
   | L, .lam t _ body =>
+    if t.bound then none else
     match typeOf (M.consts.map (·.1)) (G.map (·.1)) (t :: L.map (·.1)) body with
     | some b => some ⟨.fn t b, fun x => Val.cast M.default b (denote M G (⟨t, x⟩ :: L) body)⟩
     | none => none
@@ -340,7 +372,7 @@ noncomputable def denote (M : Model) (G : List (Val M.base)) : List (Val M.base)
     | some ⟨.prop, P⟩, some ⟨a, x⟩, some ⟨b, y⟩ =>
       if h : b = a then some ⟨a, @ite _ P (Classical.propDecidable P) x (h ▸ y)⟩ else none
     | _, _, _ => none
-  | _, .undef t => some ⟨t, Ty.default M.default t⟩
+  | _, .undef t => if t.bound then none else some ⟨t, Ty.default M.default t⟩
   | L, .eq x y =>
     match denote M G L x, denote M G L y with
     | some ⟨a, u⟩, some ⟨b, v⟩ => if h : b = a then some ⟨.prop, u = h ▸ v⟩ else none
@@ -356,20 +388,31 @@ noncomputable def denote (M : Model) (G : List (Val M.base)) : List (Val M.base)
   | L, .or p q => prop2 (denote M G L p) (denote M G L q) (· ∨ ·)
   | L, .imp p q => prop2 (denote M G L p) (denote M G L q) (· → ·)
   | L, .iff p q => prop2 (denote M G L p) (denote M G L q) (· ↔ ·)
-  | L, .all t body => some ⟨.prop, ∀ x : t.denote M.base, Val.prop (denote M G (⟨t, x⟩ :: L) body)⟩
-  | L, .ex t body => some ⟨.prop, ∃ x : t.denote M.base, Val.prop (denote M G (⟨t, x⟩ :: L) body)⟩
+  | L, .all t body =>
+    if t.bound then none else
+    some ⟨.prop, ∀ x : t.denote M.base, Val.prop (denote M G (⟨t, x⟩ :: L) body)⟩
+  | L, .ex t body =>
+    if t.bound then none else
+    some ⟨.prop, ∃ x : t.denote M.base, Val.prop (denote M G (⟨t, x⟩ :: L) body)⟩
   | L, .guard _ e => denote M G L e
   | L, .the t body =>
+    if t.bound then none else
     some ⟨t, @Classical.epsilon (t.denote M.base) ⟨Ty.default M.default t⟩
       (fun x => Val.prop (denote M G (⟨t, x⟩ :: L) body))⟩
+  -- (constants, classes and numerals at types that the article binds)
+  | _, .constAt _ _ | _, .inst _ | _, .numAt _ _ | _, .globAt _ _ => none
 
 /-- The values of an article's definitions, evaluated in order. Definition `i`
-is `Tm.glob i`; it may refer only to earlier definitions. -/
-noncomputable def evalDefs (M : Model) : List (Val M.base) → List Tm → Option (List (Val M.base))
+is `Tm.glob i`; it may refer only to earlier definitions. `typed` says which definitions
+are about types that the article binds (`Doc.typedDefs`). -/
+noncomputable def evalDefs (M : Model) (typed : List Bool) : List (Val M.base) → List Tm → Option (List (Val M.base))
   | G, [] => some G
   | G, d :: ds =>
+    -- (a definition about types that the article binds has no value here: a place is kept
+    -- for it, which no term with a meaning uses)
+    if typed.getD G.length false then evalDefs M typed (G ++ [⟨.prop, False⟩]) ds else
     match denote M G [] d with
-    | some v => evalDefs M (G ++ [v]) ds
+    | some v => evalDefs M typed (G ++ [v]) ds
     | none => none
 
 end Leanify

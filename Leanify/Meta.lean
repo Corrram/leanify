@@ -176,7 +176,12 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   unless unread.isEmpty do
     logWarning m!"{rel}: notions: {String.intercalate ", " (unread.map Codes.toString)} not read: an entry is \
       a noun in words of letters, with its plural in parentheses if it is irregular"
-  let V := V.declare declared
+  -- (and the negations `nonX` of adjectives that its text uses)
+  let negs := Vocab.nonWords (src.drop ((src.findIdx? isBeginDocument).getD src.length))
+  let V := (V.declare declared).negations negs
+  -- (and the notions that it defines in sentences that are not read)
+  let own := definedTerms V src
+  let V := V.declare own
   -- the certificate pins this file alone
   let files ← readSource path
   unless files.inputs.isEmpty do
@@ -193,13 +198,19 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     liftCoreM <| addAndCompile <| Declaration.defnDecl
       { name := n, levelParams := [], type := ty, value := val,
         hints := ReducibilityHints.abbrev, safety := DefinitionSafety.safe }
-  if declared.isEmpty then
+  if declared.isEmpty && negs.isEmpty && own.isEmpty then
     defineLiteral (ns ++ `declared) declared
     defineExpr (ns ++ `vocab) (Lean.mkConst ``Vocab) (Lean.mkConst vocabName)
   else
     compiled (ns ++ `declared) (toTypeExpr (List Declared)) (toExpr declared)
+    compiled (ns ++ `negations) (toTypeExpr (List Codes)) (toExpr negs)
+    compiled (ns ++ `defined) (toTypeExpr (List Declared)) (toExpr own)
     compiled (ns ++ `vocab) (Lean.mkConst ``Vocab)
-      (mkApp2 (Lean.mkConst ``Vocab.declare) (Lean.mkConst vocabName) (Lean.mkConst (ns ++ `declared)))
+      (mkApp2 (Lean.mkConst ``Vocab.declare)
+        (mkApp2 (Lean.mkConst ``Vocab.negations)
+          (mkApp2 (Lean.mkConst ``Vocab.declare) (Lean.mkConst vocabName) (Lean.mkConst (ns ++ `declared)))
+          (Lean.mkConst (ns ++ `negations)))
+        (Lean.mkConst (ns ++ `defined)))
   defineLiteral (ns ++ `source) src
   -- by default, the compiler is run by Lean's evaluator, and that is all
   unless leanify.kernel.get (← getOptions) do
@@ -211,7 +222,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   defineExpr (ns ++ `kernelChecked) (Lean.mkConst ``Bool) (Lean.mkConst ``Bool.true)
   let some k := src.findIdx? isBeginDocument | throwError "the article has no \\begin\{document}"
   let some ms := macrosOf (joinLines (src.take k)) | throwError "the preamble macros could not be read"
-  let bs := blocksOf (src.drop (k + 1)) (linesOffset (src.take (k + 1))) none []
+  let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   defineLiteral (ns ++ `bodyLine) k
   defineLiteral (ns ++ `macros) ms
   -- the blocks, each a constant (its lines)
@@ -235,8 +246,8 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
       (← `((Declared.ofPreamble (List.take $(id `bodyLine) $(id `source))).1)) (← `($(id `declared)))
   timed "paragraphs" do
     kernelEq (ns ++ `paragraphs)
-      (← `(blocksOf (List.drop ($(id `bodyLine) + 1) $(id `source))
-        (linesOffset (List.take ($(id `bodyLine) + 1) $(id `source))) none []))
+      (← `(bodyBlocks (List.drop ($(id `bodyLine) + 1) $(id `source))
+        (linesOffset (List.take ($(id `bodyLine) + 1) $(id `source)))))
       (← `($(id `blocks)))
   if stages ≤ 3 then return
   -- lexing and segmentation, block by block
@@ -298,10 +309,10 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
           (mkApp (Lean.mkConst ``List [Level.zero]) (Lean.mkConst ``Bool)) segTy (c (nm s!"mode{n}")) (c (nm s!"seg{n}"))))
     let ty ← liftTermElabM <| mkEq lhs rhs
     liftCoreM <| addDecl <| Declaration.thmDecl { name := ns ++ `lexSegmented, levelParams := [], type := ty, value := chain }
-  let ss := sss.toList.flatten ++ segFinish seg
+  let ss := Standing.expand (sss.toList.flatten ++ segFinish seg)
   defineLiteral (ns ++ `sentences) ss
   timed "segmentation end" do
-    kernelEq (ns ++ `segFinished) (← `($(id `sentencesRaw) ++ segFinish $(id (nm s!"seg{n}"))))
+    kernelEq (ns ++ `segFinished) (← `(Standing.expand ($(id `sentencesRaw) ++ segFinish $(id (nm s!"seg{n}")))))
       (← `($(id `sentences)))
   if stages ≤ 5 then return
   -- assembly, in chunks of sentences
@@ -314,11 +325,21 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   let cstateTy := Lean.mkConst ``CState
   let mut cs : CState := { st := { vocab := V } }
   defineExpr (ns ++ nm "cstate0") cstateTy (cstateExpr vocabE cs)
+  -- (the vocabulary of the states: the article's, and once sentences have bound types or read
+  -- maps between them, a constant for that vocabulary with the entries read at them, written
+  -- as they stand after the vocabulary before, `Vocab.plus`)
+  let mut vocabNow : Expr := vocabE
   for i in [0:m] do
     let part := (ss.drop (i * size)).take size
     defineLiteral (ns ++ nm s!"sents{i}") part
+    let before := cs.st.vocab
     cs := compileAll envs cs part
-    defineExpr (ns ++ nm s!"cstate{i+1}") cstateTy (cstateExpr vocabE cs)
+    let added := before.entriesAfter cs.st.vocab
+    if added != ({} : Vocab) then
+      defineExpr (ns ++ nm s!"vocab{i+1}") (Lean.mkConst ``Vocab)
+        (mkApp2 (Lean.mkConst ``Vocab.plus) vocabNow (toExpr added))
+      vocabNow := Lean.mkConst (ns ++ nm s!"vocab{i+1}")
+    defineExpr (ns ++ nm s!"cstate{i+1}") cstateTy (cstateExpr vocabNow cs)
     timed s!"sentences chunk {i}" do
       kernelEq (ns ++ nm s!"run{i}")
         (← `(compileAll $(id `envs) $(id (nm s!"cstate{i}")) $(id (nm s!"sents{i}"))))
@@ -388,7 +409,7 @@ syntax (name := leanifyCheck) "#leanify_check " str (" with " ident)? : command
   let V ← liftCoreM <| evalVocab vocabName
   let path ← liftCoreM (resolvePath rel)
   let lines ← readLines path
-  let V := V.forArticle lines
+  let V := V.forArticleRead lines
   match compileArticle V lines with
   | none => throwError "{rel} could not be read (no \\begin\{document}, or unbalanced math)"
   | some d =>

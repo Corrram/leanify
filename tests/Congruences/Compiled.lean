@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def Congruences.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "arithmetic", "congruences"]
 
-#leanify_article Congruences "article.tex" "fnv1a64:3c7b00bbb75b8611" with Congruences.vocabulary
+#leanify_article Congruences "article.tex" "fnv1a64:ff6813e4b0d91dc2" with Congruences.vocabulary

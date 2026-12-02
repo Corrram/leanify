@@ -36,7 +36,8 @@ namespace `J`: `J.definedI : Foo.wellDefinedI` for every definition,
   and the reports name these definitions;
 * has the kernel check `Foo.certificate : Certificate Foo.model Foo.doc Foo.G …` and
   derives `Foo.verifiedK : Foo.meaningfulK ∧ Foo.claimK` from it;
-* writes `<article>.leanify.json`, the per-sentence status for readers and
+* writes `<article>.leanify.md`, the report for a human reader (what is verified, what is
+  assumed, result by result), `<article>.leanify.json`, the per-sentence status for readers and
   editors, and `<article>.leanify.tex`, the status of every labelled result for
   the margin marks of `leanify.sty`. -/
 namespace Leanify

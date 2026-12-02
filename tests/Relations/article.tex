@@ -1,0 +1,83 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Notions of two objects that the article defines: a noun with a complement (`a strict
+% divisor of $n$`) and a phrase after its noun (`close to $y$`). After its definition such
+% a notion is a word of the article: it is read in a claim, in a binder and after `every`.
+
+\begin{definition}
+A positive integer $d$ is called a \emph{strict divisor} of a positive integer $n$ if $d$ divides $n$ and $d<n$.
+\end{definition}
+
+\begin{lemma}\label{two-six}
+The number $2$ is a strict divisor of $6$.
+\end{lemma}
+
+\begin{lemma}\label{one}
+Let $n$ be a positive integer with $n>1$. Then $1$ is a strict divisor of $n$.
+\end{lemma}
+
+\begin{lemma}\label{binder}
+Let $n$ be a positive integer and let $d$ be a strict divisor of $n$. Then $d<n$.
+\end{lemma}
+
+\begin{lemma}\label{every}
+Let $n$ be a positive integer. Then every strict divisor $d$ of $n$ satisfies $2d\le n$.
+\end{lemma}
+
+\begin{definition}
+A real number $x$ is called \emph{close} to a real number $y$ if $|x-y|<1$.
+\end{definition}
+
+\begin{lemma}\label{close}
+Let $x$ be a real number. Then $x$ is close to $x$. Moreover, every real number close to $0$ is less than $1$.
+\end{lemma}
+
+\begin{lemma}\label{verb}
+Let $n$ and $k$ be positive integers. If $n$ divides $k$ and $k<n$, then $1=0$.
+\end{lemma}
+
+\begin{definition}
+Let $n$ be a positive integer. A positive integer $d$ is called a \emph{small divisor} of $n$ if $d$ divides $n$ and $d^2\le n$.
+\end{definition}
+
+\begin{lemma}\label{small}
+Let $m$ be a positive integer. Then $1$ is a small divisor of $m$.
+\end{lemma}
+
+\section{The object before the name}
+
+\begin{definition}
+Let $k$ be a positive integer. A positive integer $n$ is called \emph{$k$-smooth} if $n\le k^2$.
+\end{definition}
+
+\begin{lemma}\label{smooth}
+$4$ is $2$-smooth, and $5$ is not $2$-smooth.
+\end{lemma}
+
+\begin{lemma}\label{smoother}
+Let $k$ be a positive integer. Then every $k$-smooth positive integer is $(k+1)$-smooth.
+\end{lemma}
+
+\begin{lemma}\label{smoothlet}
+Let $n$ be a $3$-smooth positive integer. Then $n\le9$.
+\end{lemma}
+
+\begin{lemma}\label{smooththere}
+Let $k$ be a positive integer. Then there is a $k$-smooth positive integer.
+\end{lemma}
+
+\section{The letters of the result as the two objects}
+
+\begin{definition}
+Let $x$ and $y$ be real numbers. We say that $x$ is \emph{near} to $y$ if $|x-y|<2$.
+\end{definition}
+
+\begin{lemma}\label{near}
+$1$ is near to $2$. Moreover, every real number close to $0$ is near to $0$.
+\end{lemma}
+
+\end{document}

@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # The checks of the repository, as CI runs them: `bash scripts/ci.sh` (all of them), or one
-# part: `build`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
-# rewrites the expected outputs (review the diff before committing it).
+# part: `build`, `quick`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
+# rewrites the expected outputs (review the diff before committing it). `SHARD=K/N bash
+# scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
+# side); `audit-list` names them.
 #
 # What is checked is read from the repository, so that a new test needs no change here and
 # none in `.github/workflows/lean.yml`, which only calls this script:
@@ -21,6 +23,19 @@ TMP=${RUNNER_TEMP:-$(mktemp -d)}
 group() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::group::$1"; else echo "== $1"; fi; }
 endgroup() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::endgroup::"; fi; }
 fail() { echo "FAILED: $1" >&2; exit 1; }
+# The articles are independent of one another: JOBS of them at a time (JOBS=1: one by one).
+JOBS=${JOBS:-$(nproc 2>/dev/null || echo 2)}
+# `throttle` before each background job keeps at most JOBS of them running.
+throttle() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; done; }
+
+# One part of the articles for a job that runs beside others: `SHARD=2/6` is every sixth
+# article, from the second on (the audit of an article does not depend on the others).
+shard() {
+  if [ -z "${SHARD:-}" ]; then cat; return; fi
+  local k=${SHARD%/*} n=${SHARD#*/}
+  { [ "$k" -ge 1 ] && [ "$k" -le "$n" ]; } 2>/dev/null || fail "SHARD is K/N with 1 <= K <= N, not '$SHARD'"
+  awk -v k="$k" -v n="$n" '(NR - 1) % n == k - 1'
+}
 
 libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify") print $0; lib=0}' lakefile.toml; }
 articles() { for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "$(dirname "$f")/article.tex"; done; }
@@ -36,15 +51,44 @@ build() {
   endgroup
 }
 
+# The fast part, for work on the reader: the checker and the glossary are built, every
+# article is read as its expected output says, and the certificates are built of the
+# articles in `examples/` and `tests/` that differ from `BASE` (default: the upstream
+# branch) only. A change of the reader that leaves every expected output as it is changes
+# no certificate's statements; the full run (`all`) still builds them all.
+quick() {
+  group "Build the checker and the glossary"
+  lake build leanify glossary
+  endgroup
+  checks
+  local base=${BASE:-@{upstream}} libs="" d
+  for d in $( { git diff --name-only "$base" -- examples tests 2>/dev/null; git ls-files --others --exclude-standard -- examples tests; } | cut -d/ -f1,2 | sort -u); do
+    if libraries | grep -qx "$(basename "$d")"; then libs="$libs $(basename "$d")"; fi
+  done
+  if [ -n "$libs" ]; then
+    group "Build the certificates of the changed articles:$libs"
+    # shellcheck disable=SC2086
+    lake build $libs
+    endgroup
+  fi
+}
+
 checks() {
   group "The articles are read as their expected outputs say"
-  local bad=0
+  local bad=0 out="$TMP/checks" exp art
+  rm -rf "$out"; mkdir -p "$out"
+  # (read in parallel, compared in order)
   for exp in $(expectations); do
-    local art; art=$(article_of "$exp")
+    art=$(article_of "$exp")
+    throttle
     # shellcheck disable=SC2046
-    $LEANIFY check "$art" $(args_of "$exp") > "$TMP/check.out" 2>&1 || true
-    if [ "${UPDATE:-}" = 1 ]; then cp "$TMP/check.out" "$exp"; echo "wrote $exp"
-    elif diff "$exp" "$TMP/check.out" > "$TMP/check.diff"; then echo "ok   $exp"
+    $LEANIFY check "$art" $(args_of "$exp") > "$out/${exp//\//_}" 2>&1 &
+  done
+  wait || true
+  for exp in $(expectations); do
+    local got="$out/${exp//\//_}"
+    if [ "${UPDATE:-}" = 1 ]; then cp "$got" "$exp"; echo "wrote $exp"
+    elif diff "$exp" "$got" > "$TMP/check.diff"; then echo "ok   $exp"
     else echo "DIFF $exp"; head -20 "$TMP/check.diff"; bad=1; fi
   done
   [ $bad = 0 ] || fail "an article is not read as its check.txt says (bash scripts/ci.sh update rewrites them)"
@@ -90,10 +134,44 @@ checks() {
   [ ! -e "$lone/plain/lean" ] || fail "--no-project made a project"
   endgroup
 
+  group "An article that names no field is read with every field; one with a certificate, with its fields"
+  cp tests/Default/article.tex "$TMP/default.tex"
+  $LEANIFY check "$TMP/default.tex" > "$TMP/default.txt" || fail "an article without fields is not read with all of them"
+  grep -q "all: 7 compiled, 0 failed" "$TMP/default.txt" || fail "the default vocabulary"
+  $LEANIFY check "$TMP/default.tex" --vocab core > "$TMP/default.txt" && fail "vocab=core read the words of fields" || true
+  # (tests/Notation has a certificate with the core alone: `[0,1]` is not a type there)
+  $LEANIFY check tests/Notation/article.tex --claims > "$TMP/default.txt" || true
+  grep -qF 'claim 26: \int_{0}^{1}x' "$TMP/default.txt" || fail "an article with a certificate is not read with its fields"
+  endgroup
+
+  group "The fields that an article needs are found by trying them"
+  $LEANIFY fields tests/Graphs/article.tex --vocab core > "$TMP/fields.txt" || fail "leanify fields"
+  # (the count grows with the article: any number of further sentences)
+  grep -q "^  graphs: [0-9][0-9]* more sentences" "$TMP/fields.txt" || { cat "$TMP/fields.txt"; fail "tests/Graphs: the field graphs is not suggested"; }
+  $LEANIFY fields tests/Graphs/article.tex > "$TMP/fields.txt" || fail "leanify fields"
+  grep -q "with vocab=graphs" "$TMP/fields.txt" || fail "tests/Graphs: the field of the preamble is not read"
+  grep -q "no other field of the vocabulary reads more" "$TMP/fields.txt" || fail "tests/Graphs: a further field is suggested"
+  endgroup
+
+  group "A bundle of fields reads an article as its fields do"
+  lake exe glossary --bundles || fail "two fields of a bundle give a phrase different meanings"
+  $PYTHON tests/bundles.py $LEANIFY > "$TMP/bundles.txt" || { grep -v "^ok" "$TMP/bundles.txt"; fail "a bundle reads a test article differently"; }
+  tail -1 "$TMP/bundles.txt"
+  $LEANIFY fields tests/Information/article.tex --vocab core > "$TMP/fields.txt" || fail "leanify fields"
+  grep -q "the bundle probability has distributions, information" "$TMP/fields.txt" || fail "tests/Information: the bundle is not named"
+  endgroup
+
   group "The glossary of the vocabulary is up to date"
   lake exe glossary > "$TMP/glossary.md"
   if [ "${UPDATE:-}" = 1 ]; then cp "$TMP/glossary.md" docs/glossary.md; echo "wrote docs/glossary.md"
   else diff docs/glossary.md "$TMP/glossary.md" || fail "docs/glossary.md (lake exe glossary > docs/glossary.md)"; fi
+  endgroup
+
+  group "The check of the Lean meanings of the vocabulary is up to date"
+  lake exe glossary --models > "$TMP/models.lean"
+  if [ "${UPDATE:-}" = 1 ]; then cp "$TMP/models.lean" tests/ModelsCheck/Check.lean; echo "wrote tests/ModelsCheck/Check.lean"
+  else diff tests/ModelsCheck/Check.lean "$TMP/models.lean" > /dev/null ||
+    fail "tests/ModelsCheck/Check.lean (lake exe glossary --models > tests/ModelsCheck/Check.lean)"; fi
   endgroup
 
   group "A suggested rewrite of an unread sentence is kept only if the check reads it"
@@ -162,6 +240,16 @@ proofs() {
   grep -q "error: statement (claim 2) is false as stated" "$TMP/refuted.txt" || fail "tests/Refuted: the false statement"
   grep -q "(claim 5) compiled but not verified: it rests on claim 2, which is refuted" "$TMP/refuted.txt" ||
     fail "tests/Refuted: the claim that rests on it"
+  # (in the words of the author: the values at which it fails, and what to do first)
+  if $PYTHON scripts/leanify_status.py tests/Refuted/article.tex > "$TMP/status.txt"; then
+    fail "tests/Refuted: the status says that nothing is left to do"; fi
+  grep -q "the statement is false as Leanify reads it: it fails at x = 1" "$TMP/status.txt" ||
+    fail "tests/Refuted: the status does not name the values at which the theorem fails"
+  grep -q "it uses claim 2, which is false as read. Correct that one first" "$TMP/status.txt" ||
+    fail "tests/Refuted: the status of the claims that rest on the false theorem"
+  $PYTHON scripts/leanify_status.py examples/Demo/article.tex > "$TMP/status.txt" ||
+    { cat "$TMP/status.txt"; fail "examples/Demo: the status of a certified article lists something to do"; }
+  grep -q "Nothing is left to do" "$TMP/status.txt" || fail "examples/Demo: the status"
   $PYTHON - <<'PY' || fail "tests/Refuted: a step justified by companionK is reported as companion"
 import json, sys
 c = json.load(open("tests/Refuted/article.leanify.json"))["claims"][3]
@@ -172,7 +260,25 @@ PY
 
 audit() {
   group "The kernel evaluates the compiler on the articles (the audit)"
-  for a in $(articles); do $LEANIFY audit "$a" | tail -1; done
+  local out="$TMP/audit" bad=0 a
+  rm -rf "$out"; mkdir -p "$out"
+  # The kernel needs up to 4 GB for one article: no more audits at a time than the memory
+  # holds at 5 GB each (a hosted runner that swaps loses its connection, and the job fails
+  # without a message of its own). AUDIT_JOBS sets the number.
+  local mem; mem=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo 2>/dev/null || echo 8)
+  local byMem=$(( mem / 5 )); [ "$byMem" -ge 1 ] || byMem=1
+  local JOBS=${AUDIT_JOBS:-$(( JOBS < byMem ? JOBS : byMem ))}
+  echo "audits at a time: $JOBS (memory: ${mem} GB)"
+  for a in $(articles | shard); do
+    throttle
+    { $LEANIFY audit "$a" > "$out/${a//\//_}" 2>&1 || touch "$out/${a//\//_}.failed"; } &
+  done
+  wait || true
+  for a in $(articles | shard); do
+    if [ -e "$out/${a//\//_}.failed" ]; then cat "$out/${a//\//_}"; echo "FAILED: the audit of $a" >&2; bad=1
+    else tail -1 "$out/${a//\//_}"; fi
+  done
+  [ $bad = 0 ] || fail "the kernel did not confirm the compilation of an article"
   endgroup
 }
 
@@ -189,14 +295,26 @@ clean() {
   endgroup
 }
 
+# The Mathlib side of the vocabulary alone: every Lean declaration that a field names has
+# the type the field gives its constant (`tests/ModelsCheck/Check.lean`, generated). It is
+# part of `build`; alone, it does not build the certificates of the articles.
+models() {
+  group "The Lean meanings of the vocabulary have the types the vocabulary gives them"
+  lake build ModelsCheck
+  endgroup
+}
+
 case "${1:-all}" in
   build) build;;
+  models) models;;
   checks) checks;;
   proofs) proofs;;
   audit) audit;;
+  audit-list) articles | shard;;
   reader) reader;;
   clean) clean;;
+  quick) quick;;
   update) UPDATE=1 checks;;
   all) build; checks; proofs; audit; reader; clean;;
-  *) echo "usage: bash scripts/ci.sh [build|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
+  *) echo "usage: bash scripts/ci.sh [build|quick|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
 esac

@@ -271,7 +271,7 @@ The four files never need to be rewritten by hand except `Proofs.lean`:
 | `Compiled.lean` | `article.tex` compiled to a Lean document, pinned by the hash of its contents. |
 | `Article.lean` | Every definition and claim as ordinary Lean: `f`, `claimK`, `meaningfulK` (every term of claim `K` is defined) and `obligationK` (its premises imply it). |
 | `Proofs.lean` | Your proofs. `init` writes a stub for each. |
-| `Certified.lean` | The certificate. It also writes `article.leanify.json` and `article.leanify.tex`. |
+| `Certified.lean` | The certificate. It also writes `article.leanify.json`, `article.leanify.tex` and `article.leanify.md`, the report to read. |
 
 Each stub states the claim, where it comes from and what it rests on:
 
@@ -390,14 +390,18 @@ a✝ : f x ≤ 2
 ```
 
 The proof gives `f(x) - 2 ≥ 0`, and the theorem claims `f(x) > 2`. At `x = 1`
-the two sides are equal, so the theorem is false as stated. Record that in Lean:
+the two sides are equal, so the theorem is false as stated. Record that in Lean,
+with the value at which it fails:
 
 ```lean
 theorem refute2 : meaningful2 ∧ ¬ claim2 := by
-  refine ⟨by unfold meaningful2; definedness [], fun h => ?_⟩
-  have h1 := h 1 one_pos
-  norm_num [f] at h1
+  -- false as it is read: at x = 1
+  leanify_counter 1
 ```
+
+(`leanify_prove.py` finds such a value by itself: it tries simple values and the
+ends of the ranges of the statement on every claim that no tactic proves, and
+writes `refuteK` for a claim that fails there.)
 
 ```
 info: Note/Certified.lean:12:0: claim 2 is false: Note.refuted2
@@ -497,6 +501,8 @@ verified or is refuted.
 | `… is not defined: sentence not checked` | Define the symbol earlier, or fix the typo. |
 | `unknown notation …` | The grammar does not read this command, and the article does not define it. Write the statement without it, or define it. |
 | `unknown noun: …`, `not read as a noun: "…"` | The statement introduces an object by a noun phrase that is not a notion of the article or of its vocabulary. Define the notion first ([Writing for Leanify](writing.md)), or use the field of the vocabulary that has it (the finding names the field). A noun that Leanify reads where it stands (`an integer`, `there is a constant`) is never named: if the statement has no such finding, something else in it is not read. |
+| `… is not checked: Leanify cannot read its statement; no reading for "trajectory", "approach"` | The statement has words that are in no form of [Writing for Leanify](writing.md), in no phrase of the vocabulary and in no name that the article defines. A word for an object or a property is a notion to define first (or a field to name); a word of the argument (`notice`, `want`) belongs outside the statement. A statement that names no word has known words in a wording that is not read. |
+| `… is not checked: Leanify cannot read its statement; a form reads it up to "The function $…$", and none reads it with "attains its minimum on" after that`, `…; no form reads its beginning "If the generating set of …"` | Every word of the statement is known, and its wording is no form of [Writing for Leanify](writing.md). The first names the longest beginning of the first unread sentence that is a sentence of a form that is read, and the words after it: the wording to change starts there, or is the way the two parts are joined. The second: no form reads how the sentence begins |
 | `nouns without a reading: polynomial, …` (last line of the check) | The article uses nouns of a subject that the vocabulary does not have. Name them in the preamble, `\usepackage[notions={polynomial}]{leanify}`: each is then a kind of object of which nothing is known, and results about it can be quoted from the literature ([Writing for Leanify](writing.md#notions-that-the-article-does-not-define)). |
 | `"positive integer" is read, but not the words after it ("with at least two divisors")` | The noun is known, and the words after it are not a modifier of the vocabulary. State them as a condition (`with $d(n)\ge2$`, `such that …`). |
 | `Theorem … is not checked`, `Lemma … is only partly checked` | Rephrase the sentences with a construction from [Writing for Leanify](writing.md). In a proof, prose is fine: it asserts nothing. |

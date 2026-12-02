@@ -45,4 +45,88 @@ Every symmetric matrix $A$ satisfies $A^\top=A$, and every orthogonal matrix $Q$
 Every nilpotent matrix $A$ satisfies $\det(A)=0$ and $\operatorname{tr}(A)=0$.
 \end{lemma}
 
+\begin{lemma}\label{implicit-size}
+Let $A$ be an $n\times n$ matrix. Then $\det(A^T)=\det A$.
+\end{lemma}
+
+\begin{lemma}\label{real-symmetric}
+Let $A$ be a real symmetric $n\times n$ matrix. Then $A^T=A$.
+\end{lemma}
+
+\begin{lemma}\label{rank-operator}
+Let $m$ and $n$ be positive integers and let $A$ be a real $m\times n$ matrix. Then $\operatorname{rank} A\le m$.
+\end{lemma}
+
+\begin{lemma}\label{plural-invertible}
+Let $A$ and $B$ be invertible $n\times n$ matrices. Then $(AB)^{-1}=B^{-1}A^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{diagonalizable}
+Every real symmetric matrix is orthogonally diagonalizable. Every diagonalizable matrix is square. Let $A$ and $B$ be square matrices such that $B$ is similar to $A$. Then $\det A=\det B$.
+\end{lemma}
+
+\begin{lemma}\label{similar-invariants}
+Similar matrices have the same characteristic polynomial. Let $A$ and $B$ be similar matrices. Then $\det A=\det B$. Let $C$ and $D$ be square matrices. If $C$ and $D$ are similar, then $C$ and $D$ have the same trace.
+\end{lemma}
+
+\begin{lemma}\label{eigen-rank}
+Let $A$ be an $n\times n$ matrix with $n$ distinct eigenvalues. Then $A$ is diagonalizable. Let $B$ be a matrix. Then the row rank of $B$ equals the column rank of $B$.
+\end{lemma}
+
+\begin{lemma}\label{nested-notions}
+Let $A$ be a matrix. Then the rank of $A$ equals the rank of the transpose of $A$. The rank of a matrix equals the rank of its transpose. Let $B$ be an invertible matrix. Then the inverse of the transpose of $B$ equals the transpose of the inverse of $B$. Then the determinant of the inverse of $B$ is the reciprocal of the determinant of $B$.
+\end{lemma}
+
+\begin{lemma}\label{for-all-formula-noun}
+For all $n\times n$ matrices $A$ and $B$, $\det(AB)=\det A\det B$.
+\end{lemma}
+
+\begin{lemma}\label{eigenvalues}
+Every nilpotent matrix has determinant zero. Every nilpotent matrix has trace $0$. Let $A$ be a square matrix and let $\lambda$ be an eigenvalue of $A$. Then $\lambda^2$ is an eigenvalue of $A^2$. Let $B$ be an invertible matrix. Then $0$ is not an eigenvalue of $B$. Let $C$ be an $n\times n$ matrix with $C^2=C$. Then every eigenvalue of $C$ is $0$ or $1$. Let $v$ be an eigenvector of $C$. Then $v$ is an eigenvector of $C^2$.
+\end{lemma}
+
+\begin{lemma}\label{rank-nullity}
+Let $A$ be an $m\times n$ matrix. Then the rank of $A$ plus the nullity of $A$ equals $n$. Let $B$ be an invertible $k\times k$ matrix. Then the nullity of $B$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{values-and-same}
+Every orthogonal matrix has determinant $1$ or $-1$. Let $A$ be a square matrix. Then $A$ and $A^T$ have the same rank. Every symmetric matrix has a real eigenvalue.
+\end{lemma}
+
+\begin{lemma}\label{with-notions}
+Let $A$ be a square matrix with determinant $d$ and trace $t$. Then the determinant of $A^T$ is $d$ and the trace of $A^T$ is $t$.
+\end{lemma}
+
+\begin{lemma}\label{real-of-real}
+Let $A$ be a symmetric matrix and let $\lambda$ be an eigenvalue of $A$. Then $\lambda$ is real.
+\end{lemma}
+
+\section{Square roots}
+
+\begin{lemma}\label{square-root}
+Let $A$ be a positive semidefinite $d\times d$ matrix. Then $A^{1/2}A^{1/2}=A$ and $A^{1/2}$ is positive semidefinite. Moreover, the matrix square root of $A$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{whitening}
+Let $A$ be a positive definite $d\times d$ matrix. Then $A^{-1}$ is positive definite and $A^{-1/2}AA^{-1/2}$ is the $d\times d$ identity matrix.
+\end{lemma}
+
+For positive definite matrices $A$ and $B$, set
+\[ K(A,B)\coloneqq\left(A^{1/2}BA^{1/2}\right)^{1/2}. \]
+
+For positive definite matrices $A$ and $B$, set
+\[ D(A,B)\coloneqq\operatorname{tr}\left(A+B-2\left(A^{1/2}BA^{1/2}\right)^{1/2}\right). \]
+
+\begin{lemma}\label{bures}
+Let $A$ and $B$ be positive definite $d\times d$ matrices. Then $D(A,B)\ge0$, $D(A,A)=0$ and $K(A,B)$ is positive definite.
+\end{lemma}
+
+\section{A set of matrices for every size}
+
+For a positive integer $d$, let $\mathcal{S}_d$ denote the set of positive definite $d\times d$ matrices.
+
+\begin{lemma}\label{indexed-set}
+Let $d$ be a positive integer and let $A\in\mathcal{S}_d$. Then $A$ is invertible and $A^{-1}\in\mathcal{S}_d$.
+\end{lemma}
+
 \end{document}

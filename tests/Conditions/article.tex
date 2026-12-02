@@ -1,0 +1,165 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{A condition on some of the variables}
+
+\begin{lemma}\label{unused}
+Let $a$, $b$ and $c$ be real numbers with $a\ge0$. Then $a+b\ge b$.
+\end{lemma}
+
+\begin{lemma}\label{forall}
+For all real numbers $a,b,c$ with $a\ge0$, we have $a+b\ge b$.
+\end{lemma}
+
+\begin{lemma}\label{conjunction}
+Let $a$ and $b$ be integers with $a\ge0$ and $b\ge0$. Then $a+1>0$.
+\end{lemma}
+
+\section{Lists of conditions}
+
+\begin{lemma}\label{comma}
+Let $a$ and $b$ be real numbers with $a\ge0$, $b\ge0$. Then $a+b\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{list}
+Let $a$ and $b$ be real numbers with $a\ge0$, $b\ge0$ and $a<1$. Then $ab<b+1$.
+\end{lemma}
+
+\begin{lemma}\label{earlier}
+Let $c$ be a positive real number. Let $u$ and $v$ be real numbers with $u\ge0$, $v\ge0$ and $|u-v|<c$. Then $u<v+c$.
+\end{lemma}
+
+\begin{lemma}\label{again}
+Let $x>0$ and $x<1$. Then $x^2<x$.
+\end{lemma}
+
+\begin{lemma}\label{interval}
+Let $a$ and $b$ be real numbers with $a\ge0$, $b\in[a,1]$. Then $0\le b\le1$.
+\end{lemma}
+
+\section{A condition for all values of two variables}
+
+% `for all $x\in A$ and $t\in B$` after a condition binds both variables: `t` is a letter
+% of the condition that names nothing before.
+
+\begin{lemma}\label{both}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)\le f(x+t^2)$ for all $x\in[0,1]$ and $t\in\mathbb{R}$. Then $f(0)\le f(1)$.
+\end{lemma}
+
+% A letter that is bound before is that variable, and `$c\in[0,1]$` is a condition on it.
+
+\begin{lemma}\label{earliervar}
+Let $c$ be a real number. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function with $f(x)=c$ for all $x\in\mathbb{R}$ and $c\in[0,1]$. Then $f(0)\le1$.
+\end{lemma}
+
+% A relation that does not hold: `\not` before its symbol, or the symbol with a stroke; and no
+% element of a set with a property.
+
+\begin{lemma}\label{notrel}
+Let $x$ be a real number. Then $x+1\not\le x$ and $x\nleq x-1$.
+\end{lemma}
+
+\begin{lemma}\label{noelement}
+Let $x$ be a real number. Then there is no $y\in\mathbb{R}$ with $y^2<x-x^2-1$.
+\end{lemma}
+
+% A binder written as a formula after a clause in words; a binder after `or` that binds a
+% letter of both sides; a condition after two groups of binders is about the letters of both.
+
+\begin{lemma}\label{wordsbinder}
+Let $A$ be a set of real numbers with $x>0$ for all $x\in A$. Then $x$ is positive for all $x\in A$.
+\end{lemma}
+
+\begin{lemma}\label{orbinder}
+Let $A$ be a set of real numbers. Then $x\le y$ or $y\le x$ for all $x,y\in A$.
+\end{lemma}
+
+\begin{lemma}\label{twogroups}
+Let $a$ be a real number. Then $x+t\le y+t+a^2$ for all $x,y\in\mathbb{R}$ and all $t\in\mathbb{R}$ with $x\le y$.
+\end{lemma}
+
+% The integers from one number to another, `\{1,\dots,n\}`: a set of numbers, as the set of a
+% binder, with its number of elements, and as the domain of a function.
+
+\begin{lemma}\label{intinterval}
+Let $n\ge1$ be an integer. Then $i\le n$ for all $i\in\{1,\dots,n\}$, and $|\{0,1,\ldots,n\}|=n+1$.
+\end{lemma}
+
+\begin{lemma}\label{intervaldomain}
+Let $n\ge2$ be an integer and let $f\colon\{1,2,\dots,n\}\to\mathbb{R}$ be a function with $f(i)<f(i+1)$ for all $i\in\{1,\dots,n-1\}$. Then $f(1)<f(2)$.
+\end{lemma}
+
+% A definition under binders written in words or each with its condition, with or without a
+% comma before `let`; a function with one of its variables as a subscript; a name with a
+% numeral.
+
+\begin{lemma}\label{subscriptdef}
+For every positive integer $r$ and every real number $x>0$ let $F_r(x)=\frac{\log^r(x)}{x}$. Then $F_1(1)=0$.
+\end{lemma}
+
+\begin{lemma}\label{condbinders}
+For $n\in\mathbb{Z}$ with $n\ge1$ and $x\in\mathbb{R}$ with $x>0$ let $G(n,x)=x^n+1$. Then $G(2,1)=2$.
+\end{lemma}
+
+\begin{lemma}\label{nocomma}
+For a positive integer $n$ let $b_n=n+1$. Then $b_2=3$.
+\end{lemma}
+
+\begin{lemma}\label{numeralname}
+For $x\in(-1,1)$ let $\mathrm{Li}_2(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^2}$. Then $\mathrm{Li}_2(0)=0$.
+\end{lemma}
+
+% A family of numbers, one for each index: a member is defined at the indices that the
+% binder says.
+
+\begin{lemma}\label{family}
+For every integer $n\ge1$ let $a_n$ be a real number with $a_n>0$. Then $a_1+a_2>0$.
+\end{lemma}
+
+\begin{lemma}\label{familyafter}
+Let $k\ge1$ be an integer and let $c_i$ be a nonnegative real number for each $i\in\{1,\dots,k\}$. Then $c_1\ge0$.
+\end{lemma}
+
+% A sum over the indices that conditions say (one formula, formulas after commas, or the rows
+% of a `\substack`), over two letters of a chain, and over two letters from one number to
+% another.
+
+\begin{lemma}\label{condsum}
+Let $n\ge1$ be an integer and let $a\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\sum_{\substack{1\le i\le n\\ i\ne 2}}a(i)\le\sum_{1\le i\le n}|a(i)|$.
+\end{lemma}
+
+\begin{lemma}\label{pairsum}
+Let $n\ge1$ be an integer. Then $\sum_{1\le i<j\le n}1\le\sum_{i,j=1}^{n}1$.
+\end{lemma}
+
+% A list of binders after a claim: several letters of one noun, binders after commas.
+
+\begin{lemma}\label{listafter}
+Then $x+n=x+n+m-m$ for all integers $n$ and $m$ and all real numbers $x$.
+\end{lemma}
+
+\begin{lemma}\label{commalist}
+Then $x+y+N\ge x+y$ for all integers $N\ge2$, all real numbers $x$ and all $y\in\mathbb{R}$.
+\end{lemma}
+
+% The derivative of a member of a family that the article defines.
+
+\begin{lemma}\label{familyderivative}
+For $n\in\mathbb{N}$ and $x\in\mathbb{R}$ let $p_n(x)=x^n$. Then $p_2'(x)=2x$ for all $x\in\mathbb{R}$.
+\end{lemma}
+
+% Binders after the clause of an assumption, as after a claim. In a sum, a letter that
+% inequalities bound is an integer whatever its name.
+
+\begin{lemma}\label{supposelist}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(n+m+x)=0$ for all integers $n$ and $m$ and all $x\in\mathbb{R}$. Then $f(1)=0$.
+\end{lemma}
+
+\begin{lemma}\label{sumletter}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Then $\sum_{0\le b<2}f(b)=f(0)+f(1)$.
+\end{lemma}
+
+\end{document}

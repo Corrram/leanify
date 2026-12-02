@@ -1,0 +1,151 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% What the field does not read of subgroups and ideals, with the finding that says why.
+
+% In a binder the letter has no type yet: the complement gives it.
+
+\begin{lemma}\label{bare}
+Let $G$ be a group and let $N$ be a normal subgroup. Then $N$ is a subgroup of $G$.
+\end{lemma}
+
+% An automorphism is a map of a type into itself.
+
+\begin{lemma}\label{automorphism}
+Let $G$ and $H$ be groups and let $\varphi\colon G\to H$ be an automorphism. Then $\varphi(1)=1$.
+\end{lemma}
+
+% A vector space whose field is not named is over a field of its own only in a `Let` and
+% in the binder that opens a sentence: in a hypothesis the sentence would say less.
+
+\begin{lemma}\label{unnamedhyp}
+Let $K$ be a field. If $V$ is a vector space, then $V$ is a vector space over $K$.
+\end{lemma}
+
+% Two spaces without their fields in one sentence: no common field is guessed.
+
+\begin{lemma}\label{unnamedtwo}
+Let $V$ be a vector space and let $W$ be a vector space. Let $f\colon V\to W$ be a linear map. Then $f(0)=0$.
+\end{lemma}
+
+% A quotient is read by a subset that the result has bound as a normal subgroup or as an
+% ideal: by a subgroup that is not said to be normal it is no group.
+
+\begin{lemma}\label{quotbysubgroup}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then $|G/H|=[G:H]$.
+\end{lemma}
+
+% A quotient by a term that is no letter is not read.
+
+\begin{lemma}\label{quotbycenter}
+Let $G$ be a group. If $G/Z(G)$ is cyclic, then $G$ is abelian.
+\end{lemma}
+
+% A definition that is not read does not take its noun from the vocabulary: `subset` stays
+% the noun of the field, and the definition after it is read.
+
+\begin{definition}
+Let $X$ be a topological space. A subset $G$ of $X$ is called \emph{grim} if $G=A$ or $G=B$ for all nonempty compact subsets $A$ and $B$ of $X$ with $G=A\cup B$.
+\end{definition}
+
+\begin{definition}
+Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{clopen} if $A$ is open and closed.
+\end{definition}
+
+% A map on a subset is not applied to an object that is not known to lie in the subset.
+
+\begin{lemma}\label{domoutside}
+Let $X$ be a set, let $A$ be a subset of $X$ and let $f\colon A\to A$ be a map. Let $x\in X$. Then $f(x)=x$.
+\end{lemma}
+
+% A subset that the result has not bound as a subgroup has not the operations of the group:
+% a homomorphism on it is not read.
+
+\begin{lemma}\label{domhom}
+Let $G$ be a group and let $A$ be a subset of $G$. Let $f\colon A\to G$ be a homomorphism. Then $f=f$.
+\end{lemma}
+
+% The set of the classes is that of an equivalence relation.
+
+\begin{lemma}\label{relnone}
+Let $X$ be a set and let $R$ be a relation on $X$. Then for every $q\in X/R$ we have $q=q$.
+\end{lemma}
+
+% A product of three sets says with parentheses what its elements are.
+
+\begin{lemma}\label{prodthree}
+Let $X$ be a set and let $p\in X\times X\times X$. Then $p=p$.
+\end{lemma}
+
+% The product of two subsets is a set of pairs and not a type: as the domain of a map it
+% has a name (Let $S=A\times B$.).
+
+\begin{lemma}\label{prodsubsets}
+Let $X$ and $Y$ be sets, let $A$ be a subset of $X$ and let $B$ be a subset of $Y$. Let $f\colon A\times B\to X$ be a map. Then $f=f$.
+\end{lemma}
+
+% The product of two metric spaces has their topology and no distance of its own: which
+% distance it has is the article's to say.
+
+\begin{lemma}\label{prodstructure}
+Let $X$ be a metric space and let $f\colon X\times X\to X$ be an isometry. Then $f=f$.
+\end{lemma}
+
+% Two operation symbols in a row do not say which operation is applied first.
+
+\begin{lemma}\label{opchain}
+Let $X$ be a set and let $\star$ be a binary operation on $X$. Then $x\star y\star z=x$ for all $x,y,z\in X$.
+\end{lemma}
+
+% A symbol for an operation or a relation that no sentence binds and the article does not
+% define has no meaning.
+
+\begin{lemma}\label{opunbound}
+Let $X$ be a set and let $x,y\in X$. Then $x\star y=x$.
+\end{lemma}
+
+\begin{lemma}\label{relunbound}
+Let $X$ be a set and let $x,y\in X$. Then $x\preceq y$.
+\end{lemma}
+
+% A notation that a lemma declares is one of that lemma: in the next one the symbol has no
+% meaning, and the letters of its right side are other objects.
+
+\begin{lemma}\label{notationlocal}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. We write $x\preceq y$ if $f(x)=f(y)$. Then $x\preceq x$ for all $x\in X$.
+\end{lemma}
+
+\begin{lemma}\label{notationgone}
+Let $X$ be a set and let $f\colon X\to X$ be a map. Then $x\preceq f(x)$ for all $x\in X$.
+\end{lemma}
+
+% The symbol of a structure is the notation of that structure: between elements of another
+% type it is not read.
+
+\begin{lemma}\label{namedother}
+Let $(G,\star)$ and $(H,\diamond)$ be groups and let $f\colon G\to H$ be a homomorphism. Then $f(x\star y)=f(x)\star f(y)$ for all $x,y\in G$.
+\end{lemma}
+
+% A notion that was defined with a variable of its result is said where a variable of that
+% name is in force.
+
+\begin{definition}\label{gooddef}
+Let $G$ be a group and let $H$ be a subgroup of $G$. An element $g\in G$ is called \emph{good} if $gh=hg$ for all $h\in H$.
+\end{definition}
+
+\begin{lemma}\label{goodnowhere}
+Let $G$ be a group and let $g\in G$. Then $g$ is good.
+\end{lemma}
+
+% The indices of a family are numbers, or the elements of a set, that a formula or a noun of
+% numbers says; a member at a number that is no index is not defined.
+
+\begin{lemma}\label{familynoun}
+Let $G$ be a group. For every subgroup $H$ of $G$ let $a_H$ be an element of $G$. Then $a_G=a_G$.
+\end{lemma}
+
+\end{document}

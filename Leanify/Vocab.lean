@@ -44,6 +44,39 @@ structure Noun where
   field : Codes := []
   /-- Its meaning and Mathlib counterpart, for the glossary. -/
   doc : String := ""
+  /-- A complement that names another object (`subgroup of $G$`, `vector space over
+  $K$`): the words that may introduce it, its type, and the relation, a closed term
+  `arg → ty → Prop` (`fun G H => H ⊆ G`). Nouns with the same words whose complements have
+  different types are told apart by the complement. -/
+  arg : Option (List Codes × Ty × Tm) := none
+  /-- For a noun of types over another type (`vector space`): the noun of that other type
+  where the phrase names none, in a `Let` or in the binder that opens a sentence (`field`:
+  `Let $V$ be a vector space.` is `Let $V$ be a vector space over a field.`). The space is
+  then over a type of its own, bound for every such type: the statement is about every
+  field, the strongest reading. Empty: the phrase must name the other type. -/
+  argDefault : List Codes := []
+  /-- A noun of maps meant on a domain (`homomorphism`): `pred` takes the domain first,
+  `(dom → Prop) → ty → Prop`, the domain of the signature that binds the map
+  (`$\varphi\colon G\to H$`). -/
+  onDomain : Bool := false
+  /-- With `onDomain`, the codomain of the signature too: `pred` takes the domain, the codomain
+  and the map (`isomorphism`, `$\varphi\colon G\to H$`). -/
+  onCodomain : Bool := false
+  /-- A noun of infinite sequences (a function of the natural numbers): its variable may be
+  written `(a_n)`, and `a_n` is its term at `n`. -/
+  seq : Bool := false
+  /-- The noun is read only with its complement (`sequence in $X$`): alone, its words may
+  belong to another phrase (`a subadditive sequence`). -/
+  needsArg : Bool := false
+  /-- The relation of the complement takes the domain of the complement's signature first
+  (a predicate of its points): `fixed point of $f$` for `f\colon[0,1]\to\mathbb{R}` is a
+  point of `[0,1]`. -/
+  argOnDomain : Bool := false
+  /-- The parts that an object of the noun is given by, in the order in which an article
+  names them (`a graph $G=(V,E)$`): the names of notions of the vocabulary, each with the
+  object as its one variable (`vertex set of $v$`, `edge set of $v$`). A noun without parts is
+  not introduced with them. -/
+  parts : List Phrase := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- A modifier restricts a noun of the same type: prenominal adjectives
@@ -55,6 +88,10 @@ structure Modifier where
   pred : Tm
   field : Codes := []
   doc : String := ""
+  /-- A modifier of maps meant on a domain (`injective`): as `Noun.onDomain`. -/
+  onDomain : Bool := false
+  /-- And on the codomain (`surjective`): as `Noun.onCodomain`. -/
+  onCodomain : Bool := false
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- A named notion, for `NAME is denoted by $S$` and `let $S$ denote NAME`. A notion
@@ -94,6 +131,22 @@ inductive OpKey where
   | decor (name : Codes)
   /-- An element applied to a number (`\sigma(i)`): `T → ℝ → U`. -/
   | call
+  /-- `x=y` (and `x\ne y`): `T → T → Prop`, where equality of the type is not Lean's (the
+  elements of algebraic structures, where a numeral `1` is the identity of the structure it
+  is compared with). Without it, `x=y` is Lean's equality. -/
+  | eq
+  /-- A number as an element of a set of elements of the type (`φ(1)` for `φ\colon G\to H`:
+  the identity of `G`): `(T → Prop) → ℝ → T`. A map bound by a signature on such a set
+  takes a number to its value at that element. -/
+  | ofRealIn
+  /-- `x^{-1}`, the inverse, where the type has its own (`x^{-n}` is `(x^n)^{-1}`): `T → T`.
+  Without it, `x^{-1}` is `1/x`. -/
+  | inv
+  /-- The maps of the type between sets of elements of other types (`$\varphi\colon G\to H$`
+  for structures `G` and `H`): `(D → Prop) → (C → Prop) → T → Prop`, that the map has the
+  domain `G` and the codomain `H` and maps the one into the other. A signature on a set of
+  `D` into a set of `C` then binds an element of `T`, which `.call` applies. -/
+  | sig
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- A method: the notation `op` on elements of `ty` is the constant `const`. -/
@@ -133,6 +186,9 @@ structure Adjective where
   ty : Ty
   pred : Tm
   onDomain : Bool := false
+  /-- With `onDomain`, the codomain of a map bound by a signature too: `pred` takes the map,
+  its domain and its codomain (`surjective`). -/
+  onCodomain : Bool := false
   field : Codes := []
   doc : String := ""
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
@@ -241,6 +297,98 @@ structure IntervalType where
   subsetSum : Option Nat := none
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
+/-- A class or a type constructor of the vocabulary (`Group`, `TopologicalSpace`), by its
+Lean name. A class at a type (`Group G`) is what a noun asks of a type that a sentence binds
+(`Let $G$ be a group`), and the type of the structures that a sentence names (`Let $\tau$ be
+a topology on $X$`). -/
+structure TyCon where
+  /-- Its name in readings and findings (`group`). -/
+  name : Codes
+  /-- The Lean class or type (`Group`). -/
+  lean : Codes
+  /-- The classes that a structure of this class gives on the same type (`Group` gives
+  `Monoid`, by their indices): notation that needs one of them is read on a type of this
+  class. Lean finds the structure where the claim is stated; the table says that it will,
+  and `tests/ModelsCheck` checks each line of it. -/
+  gives : List Nat := []
+  /-- The classes that have to be there for this one to be stated (`CompactSpace X` needs a
+  topology on `X`). -/
+  needs : List Nat := []
+  /-- A property of the structures that are there (`CompactSpace`), not a structure. -/
+  prop : Bool := false
+  /-- For a structure that is also a property of a weaker structure (`Field`: a ring is a
+  field, Mathlib's `IsField`): the class of that property. `$R$ is a field` is then said of
+  a type that was bound as a ring, and of a quotient (`$R/I$ is a field`). -/
+  asProp : Option Nat := none
+  /-- The numerals that are elements of a type of this class: `[1]` (`One`), `[0]` (`Zero`),
+  and `[2]` for every numeral from `2` on (`NatCast`). -/
+  numerals : List Nat := []
+  /-- The notation that a structure of this class is written with, in the order in which a
+  sentence names the symbols for it (`Let $(G,\star)$ be a group.`: the multiplication; `a
+  ring $(R,\oplus,\odot)$`: the addition, then the multiplication; `a partially ordered set
+  $(P,\preceq)$`: the order). A symbol without a meaning of its own that stands there is a
+  notation for it. Empty where no sentence names symbols. -/
+  carried : List OpKey := []
+  /-- The types that the class takes before the type it is a structure on (`NormedSpace ℝ E`:
+  `[real]`). `par 1` is another type of the article (`Module K V`: the ring or field `K`
+  that a module is over), named where the type is bound (`a vector space over $K$`). -/
+  args : List Ty := []
+  /-- The classes that such another type has to have (`Module K V` needs `K` to be a ring). -/
+  argNeeds : List Nat := []
+  doc : String := ""
+  deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
+/-- The entries of a vocabulary that are written for every type: their types have the
+parameter `par 0` where a type that a sentence binds is put. When a sentence binds a type
+(`Let $G$ be a group`), the entries whose constants find their classes on it are read with
+it, as entries of that type. -/
+structure Generic where
+  /-- Nouns whose objects are types (`group`, `topological space`): `ty` is `kind 0`, and
+  `pred` says which classes the noun asks of the type, as a predicate of the variable that
+  is the type (`fun G : kind 0 => inst (Group (par 0))`). -/
+  kinds : List Noun := []
+  /-- Their modifiers (`abelian`, `compact`, `Hausdorff`), in the same form. -/
+  kindMods : List Modifier := []
+  adjectives : List Adjective := []
+  nouns : List Noun := []
+  mods : List Modifier := []
+  notions : List Notion := []
+  methods : List Method := []
+  symbols : List Symbol := []
+  deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
+namespace Generic
+
+/-- The entries with their types changed by `ty`, their terms by `tm` and the indices of
+their constants by `fc`. -/
+def map (ty : Ty → Ty) (tm : Tm → Tm) (fc : Nat → Nat) (G : Generic) : Generic :=
+  let noun (n : Noun) : Noun :=
+    { n with ty := ty n.ty, pred := tm n.pred, arg := n.arg.map fun (ws, t, r) => (ws, ty t, tm r) }
+  let mod (m : Modifier) : Modifier := { m with ty := ty m.ty, pred := tm m.pred }
+  { kinds := G.kinds.map noun
+    kindMods := G.kindMods.map mod
+    adjectives := G.adjectives.map fun a => { a with ty := ty a.ty, pred := tm a.pred }
+    nouns := G.nouns.map noun
+    mods := G.mods.map mod
+    notions := G.notions.map fun n => { n with ty := ty n.ty, value := tm n.value, doms := n.doms.map (·.map tm) }
+    methods := G.methods.map fun m => { m with ty := ty m.ty, const := fc m.const, dom := m.dom.map tm }
+    symbols := G.symbols.map fun s => { s with ty := ty s.ty, const := s.const.map fc, doms := s.doms.map (·.map tm) } }
+
+def append (G H : Generic) : Generic :=
+  { kinds := G.kinds ++ H.kinds, kindMods := G.kindMods ++ H.kindMods
+    adjectives := G.adjectives ++ H.adjectives, nouns := G.nouns ++ H.nouns, mods := G.mods ++ H.mods
+    notions := G.notions ++ H.notions, methods := G.methods ++ H.methods, symbols := G.symbols ++ H.symbols }
+
+/-- The entries that `H` has after those of `G`, where `H` is `G` with more entries
+(`H = G.append (G.entriesAfter H)`). -/
+def entriesAfter (G H : Generic) : Generic :=
+  { kinds := H.kinds.drop G.kinds.length, kindMods := H.kindMods.drop G.kindMods.length
+    adjectives := H.adjectives.drop G.adjectives.length, nouns := H.nouns.drop G.nouns.length
+    mods := H.mods.drop G.mods.length, notions := H.notions.drop G.notions.length
+    methods := H.methods.drop G.methods.length, symbols := H.symbols.drop G.symbols.length }
+
+end Generic
+
 structure Vocab where
   /-- Names of the base types (for readings). -/
   types : List Codes := []
@@ -258,6 +406,38 @@ structure Vocab where
   gives. `#leanify_semantics` builds the model of an article's vocabulary from these
   names, so that a field is data: phrases, types and the names of their meanings. -/
   constLean : List Codes := []
+  /-- For a constant that says of a subset that it has a structure (`IsSubgroup H`,
+  `IsIdealOf S I`): the name of the theorem that says it in Mathlib's terms, `c H ↔ ∃ K :
+  Subgroup α, ↑K = H` or `c Set.univ I ↔ ∃ J : Ideal α, J.IsPrime ∧ ↑J = I`. The translator
+  states a variable with such a hypothesis as the structure itself (`Leanify.Translate`).
+  Empty for the other constants. -/
+  constStruct : List Codes := []
+  /-- For the constant of a type built from a type (`quotKer π`, the kernel of the map of
+  the quotient that `$G/N$` binds): the name of the theorem that gives Mathlib's type with
+  its map, `IsGroupHom mk ∧ Function.Surjective mk ∧ quotKer mk = ↑K` for `mk : G → G ⧸ K`.
+  The translator states the type that the notation binds as Mathlib's
+  (`Leanify.Translate`). Empty for the other constants. -/
+  constBuilt : List Codes := []
+  /-- For a constant that says of a subset of the whole type what a quotient is taken by
+  (`IsNormalIn Set.univ N`, `IsIdealOf Set.univ I`): its noun (`normal subgroup`). `$G/N$`
+  is read where the result has bound `N` so, since the quotient by another subset is no
+  group. Empty for the other constants. -/
+  constQuot : List Codes := []
+  /-- For a constant with which the reading builds a type from types: its role. `inclusion`:
+  the inclusion of a domain into the type of its objects (`inclOf`); a set of objects that
+  the article uses as a domain (`Let $f\colon A\to Y$ be a map`) is a type with this
+  inclusion, and the class that the constant needs is the class of such types. `first`,
+  `second`, `pair`: the two projections and the pairing of the product of two types
+  (`$X\times Y$`), whose class is the one that they need; `product`: the statement that the
+  three make a type the product; `domain`: that an inclusion makes a type the domain of a
+  set. A structure that such a type has from the types it is built from: `induced`, said of
+  a map between two types of one class, is said of the inclusion of every domain into a type
+  of that class (an embedding of topological spaces, an isometry); `induced carrier` of the
+  inclusion of a domain whose set a constant of the role `carrier` says to carry the
+  structure (a homomorphism, of a subgroup), and of the two projections of a product;
+  `product structure`, said of two projections, of those of a product (its topology).
+  Empty for the other constants. -/
+  constIncl : List Codes := []
   /-- The Lean meaning of each base type: the name of the type and of an element of it
   (`Complex`, `Leanify.Complex.zero`). -/
   typeLean : List (Codes × Codes) := []
@@ -273,59 +453,93 @@ structure Vocab where
   symbols : List Symbol := []
   /-- The intervals that are types of the vocabulary. -/
   intervals : List IntervalType := []
+  /-- The classes and type constructors of the vocabulary (`Ty.tcon c` is the `c`-th). -/
+  tycons : List TyCon := []
+  /-- The classes that a constant written for every type needs at its type parameters
+  (the multiplication needs `Mul (par 0)`), by the index of the constant. It is read at a
+  type that has them. -/
+  constNeeds : List (Nat × List Ty) := []
+  /-- The entries written for every type. -/
+  generic : Generic := {}
+  /-- The types at which the constant of a method is meant, for a method read at a type that
+  the article binds (the multiplication of a group `G`, at `G`): the type and the notation
+  of the method, and the types. -/
+  methodTys : List (Ty × OpKey × List Ty) := []
+  /-- The classes of the types that are not bound by the article (`ℝ` is a field and a
+  metric space): an entry written for two types is read between a type that the article
+  binds and such a type too (a continuous function `X → ℝ`). -/
+  tyClasses : List (Ty × List Ty) := []
+  /-- The classes that a definition of the article about types that it binds is stated with
+  (`central`, of the elements of a group `G`: `Group G`), by the index of the definition, at
+  its own types. The definition is read at the types that have them (`Tm.globAt`). -/
+  globNeeds : List (Nat × List Ty) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace Vocab
 
-/-- Shift base-type indices of a type by `k`. -/
-def shiftTy (k : Nat) : Ty → Ty
+/-- Shift the base-type indices of a type by `k` and the indices of its classes by `kc`. -/
+def shiftTy (k : Nat) (kc : Nat := 0) : Ty → Ty
   | .base i => .base (i + k)
-  | .fn a b => .fn (shiftTy k a) (shiftTy k b)
+  | .fn a b => .fn (shiftTy k kc a) (shiftTy k kc b)
+  | .tcon c => .tcon (c + kc)
+  | .tapp f a => .tapp (shiftTy k kc f) (shiftTy k kc a)
   | t => t
 
-/-- Base-type shifts inside terms (binder annotations). -/
-def shiftTm (k : Nat) : Tm → Tm
-  | .lam t d b => .lam (shiftTy k t) (shiftTm k d) (shiftTm k b)
-  | .all t b => .all (shiftTy k t) (shiftTm k b)
-  | .ex t b => .ex (shiftTy k t) (shiftTm k b)
-  | .the t b => .the (shiftTy k t) (shiftTm k b)
-  | .undef t => .undef (shiftTy k t)
-  | .app f x => .app (shiftTm k f) (shiftTm k x)
-  | .add x y => .add (shiftTm k x) (shiftTm k y)
-  | .sub x y => .sub (shiftTm k x) (shiftTm k y)
-  | .mul x y => .mul (shiftTm k x) (shiftTm k y)
-  | .div x y => .div (shiftTm k x) (shiftTm k y)
-  | .neg x => .neg (shiftTm k x)
-  | .abs x => .abs (shiftTm k x)
-  | .powNat x n => .powNat (shiftTm k x) n
-  | .cases p v r => .cases (shiftTm k p) (shiftTm k v) (shiftTm k r)
-  | .eq x y => .eq (shiftTm k x) (shiftTm k y)
-  | .lt x y => .lt (shiftTm k x) (shiftTm k y)
-  | .le x y => .le (shiftTm k x) (shiftTm k y)
-  | .not p => .not (shiftTm k p)
-  | .and p q => .and (shiftTm k p) (shiftTm k q)
-  | .or p q => .or (shiftTm k p) (shiftTm k q)
-  | .imp p q => .imp (shiftTm k p) (shiftTm k q)
-  | .iff p q => .iff (shiftTm k p) (shiftTm k q)
-  | .guard p e => .guard (shiftTm k p) (shiftTm k e)
+/-- The same shifts inside terms (binder annotations, the types of a constant). -/
+def shiftTm (k : Nat) (kc : Nat := 0) (t : Tm) : Tm := t.mapTy (shiftTy k kc)
+
+/-- The base-type indices of a type renumbered by `ft`, and the indices of its classes
+shifted by `kc`. -/
+def remapTy (ft : Nat → Nat) (kc : Nat := 0) : Ty → Ty
+  | .base i => .base (ft i)
+  | .fn a b => .fn (remapTy ft kc a) (remapTy ft kc b)
+  | .tcon c => .tcon (c + kc)
+  | .tapp f a => .tapp (remapTy ft kc f) (remapTy ft kc a)
   | t => t
+
+/-- The base type of `V` that is the `i`-th base type of `W`: one with the same name and the
+same Lean type (`\mathbb{C}`, `Complex`, of the fields `complex` and `types`). Two fields
+that declare the same type share it. -/
+def sameType (V W : Vocab) (i : Nat) : Option Nat :=
+  match W.types[i]?, W.typeLean[i]? with
+  | some n, some l =>
+    if l.1.isEmpty then none else
+    (V.types.zipIdx.find? fun (m, j) => m == n && ((V.typeLean[j]?).map (·.1)) == some l.1).map (·.2)
+  | _, _ => none
 
 /-- `V ++ W`: the entries of `W` follow those of `V`; its base types and
 constants are renumbered. -/
 def append (V W : Vocab) : Vocab :=
   let kt := V.types.length
   let kc := V.consts.length
-  let tm (t : Tm) : Tm := (shiftTm kt t).shiftConst kc
+  let ky := V.tycons.length
+  -- (a type that both declare is one type: the entries of `W` are read at the type of `V`,
+  -- and the other types of `W` follow those of `V`)
+  let shared : Bool := (List.range W.types.length).any fun i => (sameType V W i).isSome
+  let newIdx (i : Nat) : Nat :=
+    if !shared then i + kt else
+    match sameType V W i with
+    | some j => j
+    | none => kt + ((List.range i).filter fun k => (sameType V W k).isNone).length
+  let keep {α : Type} (xs : List α) : List α :=
+    if !shared then xs else (xs.zipIdx.filter fun (_, i) => (sameType V W i).isNone).map (·.1)
+  let shiftTy (_ : Nat) (t : Ty) : Ty := Vocab.remapTy newIdx ky t
+  let tm (t : Tm) : Tm := (t.mapTy (Vocab.remapTy newIdx ky)).shiftConst kc
   -- (a vocabulary that does not name its meanings keeps the place of its constants)
   let pad (xs : List Codes) (n : Nat) : List Codes := xs ++ List.replicate (n - xs.length) []
-  { types := V.types ++ W.types
+  { types := V.types ++ keep W.types
     consts := V.consts ++ W.consts.map (shiftTy kt)
     constNames := pad V.constNames kc ++ W.constNames
     constLean := pad V.constLean kc ++ W.constLean
-    typeLean := V.typeLean ++ List.replicate (kt - V.typeLean.length) ([], []) ++ W.typeLean
+    constStruct := pad V.constStruct kc ++ W.constStruct
+    constBuilt := pad V.constBuilt kc ++ W.constBuilt
+    constQuot := pad V.constQuot kc ++ W.constQuot
+    constIncl := pad V.constIncl kc ++ W.constIncl
+    typeLean := V.typeLean ++ List.replicate (kt - V.typeLean.length) ([], []) ++ keep W.typeLean
     modules := V.modules ++ W.modules.filter (!V.modules.contains ·)
     adjectives := V.adjectives ++ W.adjectives.map fun a => { a with ty := shiftTy kt a.ty, pred := tm a.pred }
-    nouns := V.nouns ++ W.nouns.map fun n => { n with ty := shiftTy kt n.ty, pred := tm n.pred }
+    nouns := V.nouns ++ W.nouns.map fun n =>
+      { n with ty := shiftTy kt n.ty, pred := tm n.pred, arg := n.arg.map fun (ws, t, r) => (ws, shiftTy kt t, tm r) }
     mods := V.mods ++ W.mods.map fun m => { m with ty := shiftTy kt m.ty, pred := tm m.pred }
     notions := V.notions ++ W.notions.map fun n =>
       { n with ty := shiftTy kt n.ty, value := tm n.value, doms := n.doms.map (·.map tm) }
@@ -333,6 +547,11 @@ def append (V W : Vocab) : Vocab :=
       { m with ty := shiftTy kt m.ty, const := m.const + kc, dom := m.dom.map tm }
     symbols := V.symbols ++ W.symbols.map fun s =>
       { s with ty := shiftTy kt s.ty, const := s.const.map (· + kc), doms := s.doms.map (·.map tm) }
+    tycons := V.tycons ++ W.tycons.map fun c =>
+      { c with gives := c.gives.map (· + ky), needs := c.needs.map (· + ky), asProp := c.asProp.map (· + ky) }
+    constNeeds := V.constNeeds ++ W.constNeeds.map fun (i, cs) => (i + kc, cs.map (shiftTy kt))
+    tyClasses := V.tyClasses ++ W.tyClasses.map fun (t, cs) => (shiftTy kt t, cs.map (shiftTy kt))
+    generic := V.generic.append (W.generic.map (shiftTy kt) tm (· + kc))
     intervals := V.intervals ++ W.intervals.map fun i =>
       { i with ty := shiftTy kt i.ty, val := i.val + kc, point := i.point + kc, integral := i.integral + kc,
                integrable := i.integrable + kc, measurable1 := i.measurable1 + kc,
@@ -354,11 +573,240 @@ def append (V W : Vocab) : Vocab :=
                hspace := i.hspace.map (· + kc), dependsFirst := i.dependsFirst.map (· + kc),
                isKernel := i.isKernel.map (· + kc), subsetSum := i.subsetSum.map (· + kc) } }
 
+/-- Base-type indices of a type renumbered by `ft`. -/
+def mapTy (ft : Nat → Nat) : Ty → Ty
+  | .base i => .base (ft i)
+  | .fn a b => .fn (mapTy ft a) (mapTy ft b)
+  | .tapp f a => .tapp (mapTy ft f) (mapTy ft a)
+  | t => t
+
+/-- Base-type indices inside a term (binder annotations) renumbered by `ft`. -/
+def mapTmTy (ft : Nat → Nat) (t : Tm) : Tm := t.mapTy (mapTy ft)
+
+/-- The entries of `W` with its constants renumbered by `fc` and its types by `ft` (a field
+that is placed in a vocabulary in parts: the fields it builds on, then its own words). -/
+def remap (fc ft : Nat → Nat) (W : Vocab) : Vocab :=
+  let tm (t : Tm) : Tm := (mapTmTy ft t).mapConst fc
+  { types := W.types
+    consts := W.consts.map (mapTy ft)
+    constNames := W.constNames
+    constLean := W.constLean
+    constStruct := W.constStruct
+    constBuilt := W.constBuilt
+    constQuot := W.constQuot
+    constIncl := W.constIncl
+    typeLean := W.typeLean
+    modules := W.modules
+    adjectives := W.adjectives.map fun a => { a with ty := mapTy ft a.ty, pred := tm a.pred }
+    nouns := W.nouns.map fun n =>
+      { n with ty := mapTy ft n.ty, pred := tm n.pred, arg := n.arg.map fun (ws, t, r) => (ws, mapTy ft t, tm r) }
+    mods := W.mods.map fun m => { m with ty := mapTy ft m.ty, pred := tm m.pred }
+    notions := W.notions.map fun n =>
+      { n with ty := mapTy ft n.ty, value := tm n.value, doms := n.doms.map (·.map tm) }
+    methods := W.methods.map fun m =>
+      { m with ty := mapTy ft m.ty, const := fc m.const, dom := m.dom.map tm }
+    symbols := W.symbols.map fun s =>
+      { s with ty := mapTy ft s.ty, const := s.const.map fc, doms := s.doms.map (·.map tm) }
+    intervals := W.intervals.map fun i =>
+      { i with ty := mapTy ft i.ty, val := fc i.val, point := fc i.point, integral := fc i.integral,
+               integrable := fc i.integrable, measurable1 := fc i.measurable1,
+               measurable2 := fc i.measurable2, lebesgue := fc i.lebesgue,
+               integral2 := i.integral2.map fc, integrable2 := i.integrable2.map fc,
+               ae2 := i.ae2.map fc, markovPower := i.markovPower.map fc,
+               markovDom := i.markovDom.map tm, sampleExp := i.sampleExp.map fc,
+               sampleInt := i.sampleInt.map fc, sampleProb := i.sampleProb.map fc,
+               sampleEvent := i.sampleEvent.map fc, firstObs := i.firstObs.map fc,
+               couplingExp := i.couplingExp.map fc, couplingInt := i.couplingInt.map fc,
+               pairLaw := i.pairLaw.map fc, pairExp := i.pairExp.map fc,
+               pairInt := i.pairInt.map fc, pairAe := i.pairAe.map fc,
+               pairDf := i.pairDf.map fc, pairUniform := i.pairUniform.map fc,
+               memL2 := i.memL2.map fc, memL20 := i.memL20.map fc,
+               inner1 := i.inner1.map fc, norm1 := i.norm1.map fc,
+               innerSeq := i.innerSeq.map fc, normSeq := i.normSeq.map fc,
+               opNorm1 := i.opNorm1.map fc, opNormSeq := i.opNormSeq.map fc,
+               tensor := i.tensor.map fc, opPow := i.opPow.map fc, hoeff := i.hoeff.map fc,
+               hspace := i.hspace.map fc, dependsFirst := i.dependsFirst.map fc,
+               isKernel := i.isKernel.map fc, subsetSum := i.subsetSum.map fc } }
+
 instance : Append Vocab := ⟨append⟩
+
+/-- `V` followed by the entries of `W`, where `W` is written with the indices of the
+result: its constants and types come after those of `V`, and its terms may use those of `V`
+(a field that builds on several fields, wherever they stand in the vocabulary). -/
+def join (V W : Vocab) : Vocab :=
+  let pad (xs : List Codes) (n : Nat) : List Codes := xs ++ List.replicate (n - xs.length) []
+  { V with
+    types := V.types ++ W.types
+    consts := V.consts ++ W.consts
+    constNames := pad V.constNames V.consts.length ++ W.constNames
+    constLean := pad V.constLean V.consts.length ++ W.constLean
+    constStruct := pad V.constStruct V.consts.length ++ W.constStruct
+    constBuilt := pad V.constBuilt V.consts.length ++ W.constBuilt
+    constQuot := pad V.constQuot V.consts.length ++ W.constQuot
+    constIncl := pad V.constIncl V.consts.length ++ W.constIncl
+    typeLean := V.typeLean ++ List.replicate (V.types.length - V.typeLean.length) ([], []) ++ W.typeLean
+    modules := V.modules ++ W.modules.filter (!V.modules.contains ·)
+    adjectives := V.adjectives ++ W.adjectives
+    nouns := V.nouns ++ W.nouns
+    mods := V.mods ++ W.mods
+    notions := V.notions ++ W.notions
+    methods := V.methods ++ W.methods
+    symbols := V.symbols ++ W.symbols
+    intervals := V.intervals ++ W.intervals
+    tycons := V.tycons ++ W.tycons
+    constNeeds := V.constNeeds ++ W.constNeeds
+    tyClasses := V.tyClasses ++ W.tyClasses
+    generic := V.generic.append W.generic }
+
+/-- The class `c` at the type `t`: `Group G`, `NormedSpace ℝ E` (with the types that the
+class takes before `t`). -/
+def classAt (V : Vocab) (c : Nat) (t : Ty) : Ty :=
+  .tapp ((((V.tycons[c]?).map (·.args)).getD []).foldl (fun f a => .tapp f a) (.tcon c)) t
+
+/-- The class `need` that a class at the arguments `args` asks for, on the type of that class
+(`t` where it names none): over the scalars of the class itself where it has them
+(`LocallyConvexSpace ℝ E` needs `Module ℝ E`), else over the first of `scalars`. -/
+def needAt (V : Vocab) (need : Nat) (args : List Ty) (t : Ty) (scalars : List Ty) : Ty :=
+  let s := match args with
+    | [s, _] => [s]
+    | _ => scalars.take 1
+  (V.classAt need (args.getLast?.getD t)).instPars ([.par 0] ++ s)
+
+/-- The classes that a structure of the class `c` gives on its type, itself among them:
+the classes its entry names, and those that they give. -/
+def classesFrom (V : Vocab) (c : Nat) : List Nat :=
+  let rec go : Nat → List Nat → List Nat
+    | 0, cs => cs
+    | k + 1, cs =>
+      let more := (cs.flatMap fun c => ((V.tycons[c]?).map (·.gives)).getD []).filter (!cs.contains ·)
+      if more.isEmpty then cs else go k (cs ++ more.eraseDups)
+  go V.tycons.length [c]
+
+/-- Whether the structures `have_` (classes at types) give a structure of the class `need`
+at its types. -/
+def givesClass (V : Vocab) (have_ : List Ty) (need : Ty) : Bool :=
+  match need.conApp with
+  | some (c, args) => have_.any fun h => match h.conApp with
+    -- (the structure given is on the same type, the last of the arguments, and takes the
+    -- types of its own class before it: `NormedAddCommGroup E` gives `MetricSpace E`)
+    | some (c', args') => args'.getLast? == args.getLast? && (V.classesFrom c').contains c &&
+      (c' == c && args' == args || c' != c && args == (((V.tycons[c]?).map (·.args)).getD []) ++ (args.getLast?.map ([·])).getD [] ||
+        -- (a class over another type of the article gives the classes over that type that
+        -- its entry names: `Algebra K A` gives `Module K A`)
+        c' != c && args' == args && args.length > 1 &&
+          ((V.tycons[c]?).map (·.args)) == ((V.tycons[c']?).map (·.args)))
+    | none => false
+  | none => false
+
+/-- The classes that a term needs where it is stated: those of its constants written for
+every type, at the types at which it uses them. -/
+def needsOf (V : Vocab) (t : Tm) : List Ty :=
+  (t.constsAt.flatMap fun (i, tys) => ((V.constNeeds.lookup i).getD []).map (Ty.instPars tys)) ++
+  -- (and those of the article's definitions that it takes at other types)
+  t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
+
+/-- The vocabulary with its entries written for the types `ts` read at these types, whose
+structures are `cls`: each entry with as many type parameters (the last of them occurs in
+it) whose constants find the classes they need. They follow the other entries, as entries
+of these types. -/
+def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
+  let top := ts.length - 1
+  -- (an entry of fewer parameters is read at each type alone, not once more with every other)
+  let uses (tys : List Ty) (tms : List Tm) : Bool :=
+    tys.any (Ty.hasParAt top) || tms.any (Tm.anyTy (Ty.hasParAt top))
+  let it : Ty → Ty := Ty.instPars ts
+  let im : Tm → Tm := Tm.instPars ts
+  let ok (tys : List Ty) (tms : List Tm) : Bool :=
+    uses tys tms && !tys.any (fun t => (it t).hasPar) && !tms.any (fun t => (im t).anyTy Ty.hasPar) &&
+      tms.all fun t => (V.needsOf (im t)).all (V.givesClass cls)
+  let needsConst (i : Nat) : Bool :=
+    ((V.constNeeds.lookup i).getD []).all fun c => V.givesClass cls (c.instPars ts)
+  -- (a method is of the types of its constant and of the classes that the constant needs:
+  -- the scalar multiple of a module is notation on the module, and its constant is of the
+  -- module and the ring of the scalars; the dimension is of the module, over that ring)
+  let okMethod (m : Method) : Bool :=
+    (uses ([m.ty, V.consts.getD m.const .prop] ++ (V.constNeeds.lookup m.const).getD []) (m.dom.map ([·]) |>.getD [])) &&
+    !(it m.ty).hasPar && !(it (V.consts.getD m.const .prop)).hasPar &&
+    (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsOf (im t)).all (V.givesClass cls)) &&
+    needsConst m.const
+  let G := V.generic
+  let methods := G.methods.filter okMethod
+  { V with
+    adjectives := V.adjectives ++ (G.adjectives.filter fun a => ok [a.ty] [a.pred]).map fun a =>
+      { a with ty := it a.ty, pred := im a.pred }
+    nouns := V.nouns ++ (G.nouns.filter fun n =>
+        ok ([n.ty] ++ (n.arg.map fun a => [a.2.1]).getD []) ([n.pred] ++ (n.arg.map fun a => [a.2.2]).getD [])).map fun n =>
+      { n with ty := it n.ty, pred := im n.pred, arg := n.arg.map fun (ws, t, r) => (ws, it t, im r) }
+    mods := V.mods ++ (G.mods.filter fun m => ok [m.ty] [m.pred]).map fun m =>
+      { m with ty := it m.ty, pred := im m.pred }
+    notions := V.notions ++ (G.notions.filter fun n => ok [n.ty] ([n.value] ++ n.doms.filterMap id)).map fun n =>
+      { n with ty := it n.ty, value := im n.value, doms := n.doms.map (·.map im) }
+    methods := V.methods ++ methods.map fun m => { m with ty := it m.ty, dom := m.dom.map im }
+    methodTys := V.methodTys ++ methods.filterMap fun m =>
+      if ((V.consts[m.const]?).map Ty.hasPar).getD false then some (it m.ty, m.op, ts) else none
+    symbols := V.symbols ++ (G.symbols.filter fun s => ok [s.ty] (s.doms.filterMap id)).map fun s =>
+      { s with ty := it s.ty, doms := s.doms.map (·.map im) } }
+
+/-- The entries written for one type, read at the type `ty` whose structures are `cls` (a
+type that a sentence binds, with the classes of its noun). -/
+def instancesAt (V : Vocab) (ty : Ty) (cls : List Ty) : Vocab := V.instancesFor [ty] cls
+
+/-- The classes of a type between which and another the entries about maps are read: of
+a type that the article binds, the classes it was bound with (`classes`, of the types bound
+so far, in their order); of another type, its own (`tyClasses`). -/
+def classesAt (V : Vocab) (classes : List (List Ty)) : Ty → List Ty
+  | .tvar m => classes.getD m []
+  | u => ((V.tyClasses.find? fun e => e.1 == u).map (·.2)).getD []
+
+/-- The entries written for two types, read for the maps from `a` to `b`. -/
+def withMaps (V : Vocab) (classes : List (List Ty)) (a b : Ty) : Vocab :=
+  V.instancesFor [a, b] (V.classesAt classes a ++ V.classesAt classes b)
+
+/-- `V` with the entries of `D` after its own: the vocabulary of a compiler state that has
+read more types or maps than the state before it, whose vocabulary is `V`. Reading a type or
+a map only adds entries (`instancesFor`), so the audit writes the vocabulary of each state
+as the one before with the new entries as they stand, and the kernel computes the entries
+of a type once, where the type is bound, and not again in every sentence after it. -/
+def plus (V D : Vocab) : Vocab :=
+  { V with
+    adjectives := V.adjectives ++ D.adjectives
+    nouns := V.nouns ++ D.nouns
+    mods := V.mods ++ D.mods
+    notions := V.notions ++ D.notions
+    methods := V.methods ++ D.methods
+    methodTys := V.methodTys ++ D.methodTys
+    symbols := V.symbols ++ D.symbols
+    generic := V.generic.append D.generic
+    globNeeds := V.globNeeds ++ D.globNeeds }
+
+/-- The entries that `W` has after those of `V`, where `W` is `V` with more types or maps
+read, or more words that the article defines (`W = V.plus (V.entriesAfter W)`). -/
+def entriesAfter (V W : Vocab) : Vocab :=
+  { adjectives := W.adjectives.drop V.adjectives.length
+    nouns := W.nouns.drop V.nouns.length
+    mods := W.mods.drop V.mods.length
+    notions := W.notions.drop V.notions.length
+    methods := W.methods.drop V.methods.length
+    methodTys := W.methodTys.drop V.methodTys.length
+    symbols := W.symbols.drop V.symbols.length
+    generic := V.generic.entriesAfter W.generic
+    globNeeds := W.globNeeds.drop V.globNeeds.length }
+
+/-- The vocabulary with entries that the article writes for every type (a notion that it
+defines for the elements of a group `G` is one of the elements of every group): they are
+read at each of the types `tys` bound so far, with the structures of each, as `instancesFor`
+reads them at the types that are bound from here on. -/
+def withGeneric (V : Vocab) (G : Generic) (tys : List (Ty × List Ty)) : Vocab :=
+  let W := tys.foldl (fun (W : Vocab) (e : Ty × List Ty) => ({ W with generic := G }).instancesFor [e.1] e.2) V
+  { W with generic := V.generic.append G }
 
 /-- A reading with the names of the vocabulary's types (`\mathsf{T}_{k}` is the `k`-th). -/
 def texTypes (V : Vocab) (s : String) : String :=
-  V.types.zipIdx.foldl (fun s (n, k) => s.replace s!"\\mathsf\{T}_\{{k}}" (Codes.toString n)) s
+  let s := V.types.zipIdx.foldl (fun s (n, k) => s.replace s!"\\mathsf\{T}_\{{k}}" (Codes.toString n)) s
+  -- (and of its classes: `\mathsf{C}_{c}` is the `c`-th)
+  -- (by its Lean name; a class of the vocabulary's own model without the namespace)
+  V.tycons.zipIdx.foldl (fun s (c, k) => s.replace s!"\\mathsf\{C}_\{{k}}" ("\\operatorname{" ++
+    (let n := Codes.toString c.lean; if n.startsWith "Leanify.Types." then (n.drop 14).toString else n) ++ "}")) s
 
 /-- The entries of `V`, as the field `f`. -/
 def tag (f : Codes) (V : Vocab) : Vocab :=
@@ -368,7 +816,15 @@ def tag (f : Codes) (V : Vocab) : Vocab :=
            mods := V.mods.map (fun m => { m with field := t m.field }),
            notions := V.notions.map (fun n => { n with field := t n.field }),
            adjectives := V.adjectives.map (fun a => { a with field := t a.field }),
-           symbols := V.symbols.map (fun s => { s with field := t s.field }) }
+           symbols := V.symbols.map (fun s => { s with field := t s.field }),
+           generic := { V.generic with
+             kinds := V.generic.kinds.map (fun n => { n with field := t n.field }),
+             kindMods := V.generic.kindMods.map (fun m => { m with field := t m.field }),
+             nouns := V.generic.nouns.map (fun n => { n with field := t n.field }),
+             mods := V.generic.mods.map (fun m => { m with field := t m.field }),
+             notions := V.generic.notions.map (fun n => { n with field := t n.field }),
+             adjectives := V.generic.adjectives.map (fun a => { a with field := t a.field }),
+             symbols := V.generic.symbols.map (fun s => { s with field := t s.field }) } }
 
 end Vocab
 
@@ -392,6 +848,9 @@ structure Declared where
   /-- A word for a real number (`degree`, `distance`: the option `quantities`), not a kind of
   object of its own. -/
   number : Bool := false
+  /-- A noun whose objects these are (`Kripke frame`, a kind of `pair`): the new noun is of
+  that noun's type, with a property that Lean knows nothing of. -/
+  base : List Codes := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace Declared
@@ -460,6 +919,14 @@ def entriesOf (preamble : List Codes) (key : Codes := w!"notions") : List Codes 
         | _ => v
       ((splitTop 0 v [] []).map trim).filter (!·.isEmpty)
 
+/-- The words of a name as it is printed: `left\ -\ tail` is `left-tail`. -/
+def shown (ws : List Codes) : Codes :=
+  let rec go : List Codes → Codes
+    | [] => []
+    | [w] => w
+    | w :: v :: r => if v == [45] then w ++ [45] ++ go r else w ++ [92, 32] ++ go (v :: r)
+  go ws
+
 /-- An entry `words` or `words (plural words)`. -/
 def ofEntry (e : Codes) : Option Declared := do
   let e := trim e
@@ -495,7 +962,8 @@ def pluralOf (d : Declared) : List Codes :=
 
 /-- `finite field` as `FiniteField`. -/
 def ident (ws : List Codes) : Codes :=
-  (ws.map fun w => match w with | c :: r => (if 97 ≤ c && c ≤ 122 then c - 32 else c) :: r | [] => []).flatten
+  -- (words of letters: a hyphen between words is left out)
+  ((ws.filter fun w => !w.isEmpty && w.all fun x => (97 ≤ x && x ≤ 122) || (65 ≤ x && x ≤ 90)).map fun w => match w with | c :: r => (if 97 ≤ c && c ≤ 122 then c - 32 else c) :: r | [] => []).flatten
 
 end Declared
 
@@ -520,6 +988,21 @@ def declareOne (V : Vocab) (d : Declared) : Vocab :=
         sing := ph d.words, plural := ph d.pluralOf, ty := Ty.real,
         pred := Tm.lam .real .tt .tt, field := articleField, doc := "a real number, not defined in the article" }] }
   else
+  -- a noun of the objects of another noun (`base`): of its type, with an opaque property
+  if let some n := (if d.base.isEmpty then none else V.nouns.find? fun n => n.sing == ph d.base) then
+    let c := V.consts.length
+    let pad (xs : List Codes) : List Codes := xs ++ List.replicate (c - xs.length) []
+    { V with
+      consts := V.consts ++ [.fn n.ty .prop]
+      constNames := pad V.constNames ++ [w!"\\operatorname{" ++ Declared.shown d.words ++ w!"}(#)"]
+      constLean := pad V.constLean ++ [[64] ++ Declared.ident d.words]
+      nouns := V.nouns ++ [{
+        sing := ph d.words, plural := ph d.pluralOf, ty := n.ty, arg := n.arg,
+        -- (one of the objects of the noun, with the property)
+        pred := if n.onDomain then Tm.const c else
+          Tm.lam n.ty .tt (.and (.app n.pred (.loc 0)) (.app (.const c) (.loc 0))),
+        field := articleField, doc := "defined in the article in words that are not read" }] }
+  else
   -- the noun at the end, the longest first
   let ending : Option (List Codes × Noun) :=
     (List.range d.words.length).drop 1 |>.findSome? fun p =>
@@ -532,7 +1015,7 @@ def declareOne (V : Vocab) (d : Declared) : Vocab :=
     let nounName := (n.sing.filterMap fun p => match p with | .w w => some w | _ => none)
     { V with
       consts := V.consts ++ [.fn n.ty .prop]
-      constNames := pad V.constNames ++ [w!"\\operatorname{" ++ (adj.intersperse [92, 32]).flatten ++ w!"}(#)"]
+      constNames := pad V.constNames ++ [w!"\\operatorname{" ++ Declared.shown adj ++ w!"}(#)"]
       constLean := pad V.constLean ++ [[64] ++ Declared.ident (adj ++ nounName)]
       mods := V.mods ++ [{
         phrase := ph adj, prenominal := true, ty := n.ty, pred := Tm.const c,
@@ -550,15 +1033,65 @@ def declareOne (V : Vocab) (d : Declared) : Vocab :=
 /-- `V` with the notions that an article declares. -/
 def declare (V : Vocab) (ds : List Declared) : Vocab := ds.foldl declareOne V
 
-/-- The vocabulary an article is read with: `V` and the notions of its preamble. -/
+/-- The words `nonX` and `non-X` of a text (as `nonX`, lower-cased), in order of their
+first use. -/
+def nonWords (src : List Codes) : List Codes :=
+  let letter (c : Nat) : Bool := (65 ≤ c && c ≤ 90) || (97 ≤ c && c ≤ 122)
+  let low (c : Nat) : Nat := if 65 ≤ c && c ≤ 90 then c + 32 else c
+  let rec scan : Nat → Bool → List Nat → List Codes → List Codes
+    | 0, _, _, acc => acc
+    | _ + 1, _, [], acc => acc
+    | f + 1, afterLetter, c :: cs, acc =>
+      if !afterLetter && (c == 110 || c == 78) && cs.take 2 == [111, 110] then
+        let r := cs.drop 2
+        let r := match r with | 45 :: r' => r' | _ => r
+        let x := r.takeWhile letter
+        if x.length ≥ 3 then
+          let w := w!"non" ++ x.map low
+          scan f true (r.drop x.length) (if acc.contains w then acc else acc ++ [w])
+        else scan f true cs acc
+      else scan f (letter c) cs acc
+  src.foldl (fun acc l => scan (l.length + 1) false l acc) []
+
+/-- `V` with the adjectives `nonX` (also written `non-X`) of the words `ws`: the negation of
+each one-word modifier and adjective `X` whose negation the vocabulary does not name
+itself for that type. `positive`, `negative`, `increasing` and `decreasing` are left out: their `non`
+words are no negations (`nonnegative`, `nondecreasing`), and the vocabulary has them where
+they are meant. -/
+def negations (V : Vocab) (ws : List Codes) : Vocab :=
+  let kept := [w!"positive", w!"negative", w!"increasing", w!"decreasing"]
+  if ws.isEmpty then V else
+  let neg (ty : Ty) (p : Tm) : Tm := .lam ty .tt (.not (.app p (.loc 0)))
+  let mods := ws.flatMap fun w =>
+    let x := w.drop 3
+    if kept.contains x then [] else
+    V.mods.filterMap fun m =>
+      -- (not where the vocabulary has the word for that type: `nonnegative`, `nonzero`)
+      if m.phrase == [.w x] && !m.onDomain && !m.onCodomain &&
+          !V.mods.any (fun m' => m'.phrase == [.w w] && m'.ty == m.ty) then
+        some { m with phrase := [.w w], pred := neg m.ty m.pred, doc := s!"not {Codes.toString x}" }
+      else none
+  let adjs := ws.flatMap fun w =>
+    let x := w.drop 3
+    if kept.contains x then [] else
+    V.adjectives.filterMap fun a =>
+      if a.words == [x] && !a.onDomain && !a.onCodomain &&
+          !V.adjectives.any (fun a' => a'.words == [w] && a'.ty == a.ty) then
+        some { a with words := [w], pred := neg a.ty a.pred }
+      else none
+  { V with mods := V.mods ++ mods, adjectives := V.adjectives ++ adjs }
+
+/-- The vocabulary an article is read with: `V` and the notions of its preamble, and the
+negations `nonX` of its adjectives that the article uses. -/
 def forArticle (V : Vocab) (src : List Codes) : Vocab :=
   let k := (src.findIdx? fun l => l.take 16 == w!"\\begin{document}").getD src.length
-  V.declare (Declared.ofPreamble (src.take k)).1
+  (V.declare (Declared.ofPreamble (src.take k)).1).negations (nonWords (src.drop k))
 
 /-- The nouns and adjectives that the article declares (`graph`, `finite graph`). -/
 def declaredPhrases (V : Vocab) : List Codes :=
   let text (p : Phrase) : Codes := ((p.filterMap fun i => match i with | .w w => some w | _ => none).intersperse [32]).flatten
-  let nounOfTy (t : Ty) : Codes := ((V.nouns.find? fun n => n.ty == t && n.field == articleField).map (text ·.sing)).getD
+  -- (the noun of a declared kind of object; of a type of the vocabulary, its first noun)
+  let nounOfTy (t : Ty) : Codes := ((V.nouns.find? fun n => n.ty == t && n.field != articleField).map (text ·.sing)).getD
     (((V.nouns.find? fun n => n.ty == t).map (text ·.sing)).getD [])
   (V.nouns.filter (·.field == articleField)).map (fun n =>
       text n.sing ++ (if n.ty == .real then w!" (a number)" else [])) ++
@@ -604,6 +1137,8 @@ def phraseOf (s : String) : Except String Phrase := do
       | .punct 45 => go f ts (.w [45] :: acc)
       -- a comma (`with vertices $v$, $v$ and $v$`): the word `,`, which matches the comma
       | .punct 44 => go f ts (.w [44] :: acc)
+      -- a slash (`M/M/1 queue`): the word `/`, which matches the slash
+      | .punct 47 => go f ts (.w [47] :: acc)
       | _ => throw s!"unexpected token in phrase {s}"
   go (toks.length + 1) toks []
 

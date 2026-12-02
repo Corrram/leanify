@@ -1,0 +1,6 @@
+tests/RunningText/findings.tex:23:1: warning: G is not defined: sentence not checked
+tests/RunningText/findings.tex:34:1: warning: definition not read; c is then undefined at line 37
+tests/RunningText/findings.tex: 0 definitions, 3 claims
+  text: 2 compiled, 0 failed, 2 prose (of 4)
+  results: 4 compiled, 2 failed, 0 prose (of 6)
+  all: 6 compiled, 2 failed, 2 prose (of 10)

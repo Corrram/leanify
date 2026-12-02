@@ -1,0 +1,98 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Letters that the running text binds (docs/writing.md): a letter bound outside a result
+% holds to the end of its section, or of the article where the sentence says so. A result
+% after it that uses the letter and does not bind it has the binder as a hypothesis.
+
+\section{Letters of a section}
+
+Let $G$ be a group. Fix $b\in(0,1)$.
+
+% A result that uses a letter of the text has its binder.
+
+\begin{lemma}\label{uses-type}
+For all $x\in G$, $xx^{-1}=1$.
+\end{lemma}
+
+\begin{lemma}\label{uses-number}
+We have $b^2<b$.
+\end{lemma}
+
+% Its proof has the letter too.
+
+\begin{proof}
+Since $0<b$ and $b<1$, we have $b^2<b$.
+\end{proof}
+
+% A result that uses none has none.
+
+\begin{lemma}\label{uses-none}
+For every real number $x$, $x^2\ge0$.
+\end{lemma}
+
+% A binder of the result about a type of the text.
+
+\begin{lemma}\label{element}
+Let $g\in G$. Then $g^{-1}g=1$.
+\end{lemma}
+
+% A result that binds the letter has its own: by a sentence, and inside a sentence.
+
+\begin{lemma}\label{own}
+Let $G$ be an abelian group. For all $x,y\in G$, $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{own-inside}
+For every abelian group $G$ and all $x,y\in G$, $xy=yx$.
+\end{lemma}
+
+\section{Conventions}
+
+Throughout, $K$ denotes a field. In this section, $X$ is a metric space. We fix a commutative ring $R$. Throughout this section, let $a>0$ be a real number. We consider a topological space $Y$ and a continuous map $f\colon Y\to Y$. Let $V$ be a vector space over $K$.
+
+\begin{lemma}\label{field}
+For all $x\in K$, $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{metric}
+For all $x,y\in X$, $d(x,y)=d(y,x)$.
+\end{lemma}
+
+\begin{lemma}\label{ring}
+For all $x,y\in R$, $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{number}
+We have $a^2>0$.
+\end{lemma}
+
+\begin{lemma}\label{map}
+The map $f\circ f$ is continuous.
+\end{lemma}
+
+% A type over another one of the text: both binders, the field first.
+
+\begin{lemma}\label{vector-space}
+For all $v\in V$ and all $c\in K$, $c(v+v)=cv+cv$.
+\end{lemma}
+
+% Two letters of the text in one result.
+
+\begin{lemma}\label{two}
+For all $x\in R$ and all $y\in K$, $x+0=x$ and $y+0=y$.
+\end{lemma}
+
+\section{After the section}
+
+% A convention of the article still holds; a letter of the section before does not
+% (findings.tex).
+
+\begin{lemma}\label{still}
+For all $x,y\in K$, $xy=yx$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% What is not read of the nouns for tuples, and what it is told (the expected output is
+% findings.check.txt).
+
+\begin{definition}\label{dynamical-system}
+A dynamical system is a pair $(X,T)$ where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.
+\end{definition}
+
+% A component whose noun phrase is not read: the definition is not read, and says why.
+
+\begin{definition}\label{gizmo}
+A gizmo is a pair $(X,T)$ where $X$ is a frobnicated space and $T\colon X\to X$ is a continuous map.
+\end{definition}
+
+\begin{lemma}\label{use-gizmo}
+Let $(Y,S)$ be a gizmo. Then $S$ is continuous.
+\end{lemma}
+
+% A definition that does not say what each component is.
+
+\begin{definition}\label{widget}
+A widget is a pair $(X,T)$ where $X$ is a metric space.
+\end{definition}
+
+% The noun binds a tuple (`Let`, `For every`). Said of a tuple, or after `there is`, it
+% is not read yet.
+
+\begin{lemma}\label{said-of}
+Let $X$ be a compact metric space and let $T\colon X\to X$ be a continuous map. Then $(X,T)$ is a dynamical system.
+\end{lemma}
+
+\begin{lemma}\label{there-is}
+There is a dynamical system $(X,T)$ such that $T$ is injective.
+\end{lemma}
+
+% A tuple with another number of components than the definition has.
+
+\begin{lemma}\label{arity}
+Let $(X,T,S)$ be a dynamical system. Then $T$ is continuous.
+\end{lemma}
+
+\end{document}

@@ -30,6 +30,19 @@ the three standard axioms: the claims, the definedness of the definitions, the
 refutations, and that the readable statements `Foo.claimK` are the meaning of the
 compiled document `Foo.doc`.
 
+One kind of claim is stated otherwise. A claim about a type that the article binds
+(`Let $G$ be a group`, with the field `types`) has no meaning in `denote`: its Lean
+statement, `∀ (G : Type) [Group G] …`, is written by the translator
+(`Leanify/Translate.lean`), a small deterministic program with one rule for each
+construction of the core language, and the kernel does not tie that statement to the
+compiled document. The certificate says so in one place: the model of the article has the
+translator's statements (`Model.typedClaims`), and `Doc.holds` takes them for exactly the
+claims that the compiled document marks. What is proved about such a claim is proved by
+the kernel of the statement that the translator wrote; that this statement says what the
+sentence says rests on the translator, as the meaning of a word rests on its field.
+`tests/Types/Statements.lean` (and `tests/TypeMaps/Statements.lean`, `tests/TypeDefs/Statements.lean`, `tests/TypeModules/Statements.lean`, `tests/TypeSeqs/Statements.lean`, `tests/TypeComplex/Statements.lean`, `tests/TypeKinds/Statements.lean`, `tests/Verbs/Statements.lean`) compares its statements with the ones written by hand in
+Mathlib's words ([Types with structure in the core](structures-design.md)).
+
 An article may use notions that it does not define and quote results that it does not
 prove ([Writing for Leanify](writing.md#notions-that-the-article-does-not-define)). The
 notions are `opaque` constants of Lean, so nothing is assumed about them beyond their

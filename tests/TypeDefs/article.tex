@@ -1,0 +1,228 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Definitions for every type: a definition of the article about a type that it binds is one
+% of every type with the same structures (the field `types`).
+
+\section{A notion of the elements of a group}
+
+\begin{definition}
+Let $G$ be a group. An element $g\in G$ is called \emph{central} if $gh=hg$ for every $h\in G$.
+\end{definition}
+
+\begin{lemma}\label{one}
+Let $G$ be a group. Then $1$ is central.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $H$ be a group and let $h\in H$ be central. Then $h^{-1}$ is central.
+\end{lemma}
+
+\begin{lemma}\label{abelian}
+Let $A$ be an abelian group and let $a\in A$. Then $a$ is central.
+\end{lemma}
+
+\begin{lemma}\label{image}
+Let $G$ and $H$ be groups, let $\varphi\colon G\to H$ be a surjective homomorphism and let $g\in G$ be central. Then $\varphi(g)$ is central.
+\end{lemma}
+
+\begin{lemma}\label{noncentral}
+Let $H$ be a group and $h\in H$. If $h$ is not central, then $h\ne1$.
+\end{lemma}
+
+\section{Functions of the elements}
+
+\begin{definition}
+Let $G$ be a group. For $g,h\in G$ we define $c(g,h)=ghg^{-1}h^{-1}$.
+\end{definition}
+
+\begin{lemma}\label{commutator}
+Let $H$ be a group and $h\in H$. Then $c(h,h)=1$.
+\end{lemma}
+
+\begin{lemma}\label{commute}
+Let $A$ be an abelian group and $a,b\in A$. Then $c(a,b)=1$.
+\end{lemma}
+
+\begin{definition}
+Let $X$ be a metric space. For $x\in X$ and $r>0$ we define $B(x,r)=\{y\in X: d(x,y)<r\}$.
+\end{definition}
+
+\begin{lemma}\label{ball}
+Let $Y$ be a metric space, $y\in Y$ and $r>0$. Then $y\in B(y,r)$.
+\end{lemma}
+
+\section{Notions of a type}
+
+\begin{definition}
+A group $G$ is called \emph{trivial} if $g=1$ for every $g\in G$.
+\end{definition}
+
+\begin{definition}
+Let $R$ be a ring. We say that $R$ is \emph{boolean} if $x^2=x$ for every $x\in R$.
+\end{definition}
+
+\begin{definition}
+A ring $R$ is called \emph{reduced} if $x^2=0$ implies $x=0$ for every $x\in R$.
+\end{definition}
+
+\begin{definition}
+A ring $R$ is called a \emph{domain} if $xy=0$ implies $x=0$ or $y=0$ for all $x,y\in R$.
+\end{definition}
+
+\begin{lemma}\label{trivial}
+Let $H$ be a trivial group and let $g,h\in H$. Then $g=h$.
+\end{lemma}
+
+\begin{lemma}\label{all-central}
+Let $H$ be a trivial group. Then every element of $H$ is central.
+\end{lemma}
+
+\begin{lemma}\label{nontrivial}
+Let $H$ be a nontrivial group. Then there is $h\in H$ such that $h\ne 1$.
+\end{lemma}
+
+\begin{lemma}\label{boolean}
+Every boolean ring is reduced.
+\end{lemma}
+
+\begin{lemma}\label{cube}
+Let $R$ be a boolean ring. Then $x^3=x$ for every $x\in R$.
+\end{lemma}
+
+\begin{lemma}\label{domain}
+Every domain is reduced.
+\end{lemma}
+
+\begin{lemma}\label{field}
+Let $K$ be a field. Then $K$ is a domain.
+\end{lemma}
+
+\begin{lemma}\label{square}
+Let $D$ be a domain and let $x\in D$ with $x^2=0$. Then $x=0$.
+\end{lemma}
+
+\section{Properties of a type that are classes}
+
+\begin{lemma}\label{hausdorff}
+Every metric space is Hausdorff.
+\end{lemma}
+
+\begin{lemma}\label{complete}
+Every compact metric space is complete.
+\end{lemma}
+
+\begin{lemma}\label{closed}
+Let $X$ be a topological space. Suppose that $X$ is Hausdorff. Then every compact subset of $X$ is closed.
+\end{lemma}
+
+\section{Notions of subsets and of maps}
+
+\begin{definition}
+Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{clopen} if $A$ is open and closed.
+\end{definition}
+
+\begin{lemma}\label{clopen}
+Let $Y$ be a topological space and let $A$ be a clopen subset of $Y$. Then $Y\setminus A$ is clopen.
+\end{lemma}
+
+\begin{definition}
+Let $X$ and $Y$ be metric spaces. A map $f\colon X\to Y$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.
+\end{definition}
+
+\begin{lemma}\label{short}
+Let $Y$ and $Z$ be metric spaces and let $g\colon Y\to Z$ be a short map. Then $g$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{isometry}
+Let $X$ and $Y$ be metric spaces and let $f\colon X\to Y$ be an isometry. Then $f$ is short.
+\end{lemma}
+
+\section{Wordings}
+
+\begin{lemma}\label{implies}
+Let $R$ be a commutative ring and let $x,y\in R$. Then $x=y$ implies $x^2=y^2$.
+\end{lemma}
+
+\begin{lemma}\label{with}
+Let $K$ be a field. Then $xx^{-1}=1$ for every $x\in K$ with $x\ne0$.
+\end{lemma}
+
+\section{A notion with an object before its name}
+
+\begin{definition}
+Let $G$ be a group and let $h\in G$. An element $g\in G$ is called \emph{$h$-stable} if $hg=gh$.
+\end{definition}
+
+\begin{lemma}\label{stable}
+Let $H$ be a group and let $a\in H$. Then $a$ is $a$-stable and $1$ is $a$-stable.
+\end{lemma}
+
+\begin{lemma}\label{stableinverse}
+Let $H$ be a group and let $a\in H$. Then every $a$-stable element of $H$ is $a^{-1}$-stable.
+\end{lemma}
+
+\begin{lemma}\label{stableone}
+Let $H$ be a group. Then every element of $H$ is $1$-stable.
+\end{lemma}
+
+\begin{lemma}\label{stableabelian}
+Let $A$ be an abelian group and let $a,b\in A$. Then $a$ is $b$-stable.
+\end{lemma}
+
+\section{What the structure of a type is said to be}
+
+\begin{lemma}\label{trivialabelian}
+Every trivial group is abelian.
+\end{lemma}
+
+\begin{lemma}\label{squares}
+Let $G$ be a group. If $g^2=1$ for every $g\in G$, then $G$ is abelian.
+\end{lemma}
+
+\begin{lemma}\label{fieldcommutative}
+Let $K$ be a field. Then $K$ is commutative.
+\end{lemma}
+
+\begin{lemma}\label{notabelian}
+Let $G$ be a group. If $G$ is not abelian, then there is $g\in G$ with $g\ne1$.
+\end{lemma}
+
+\section{A type without a letter}
+
+% `there is a trivial group`, `there is no null field`: some type, or no type, with the
+% structure of the noun, and what the words say of it.
+
+\begin{definition}
+A ring $R$ is called \emph{null} if $x=0$ for every $x\in R$.
+\end{definition}
+
+\begin{lemma}\label{thereistrivial}
+There is a trivial group.
+\end{lemma}
+
+\begin{lemma}\label{thereisnontrivial}
+There is a group that is not trivial.
+\end{lemma}
+
+\begin{lemma}\label{noteverytrivial}
+Not every group is trivial.
+\end{lemma}
+
+\begin{lemma}\label{thereisboolean}
+There is a boolean ring.
+\end{lemma}
+
+\begin{lemma}\label{thereisnull}
+There is a null ring.
+\end{lemma}
+
+\begin{lemma}\label{nonullfield}
+There is no null field.
+\end{lemma}
+
+\end{document}

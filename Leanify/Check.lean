@@ -15,9 +15,17 @@ namespace Leanify
 the reading of a version: reports and the PDF name it. -/
 def version : String := "0.9.0"
 
+/-- The text of a file. An article that is not UTF-8 (an older source in Latin-1) is read
+byte by byte, so that its formulas, which are ASCII, are read all the same. -/
+def readText (path : System.FilePath) : IO String := do
+  let b ← IO.FS.readBinFile path
+  match String.fromUTF8? b with
+  | some s => pure s
+  | none => pure (String.ofList (b.toList.map fun c => Char.ofNat c.toNat))
+
 /-- The file contents as lines of code points (CRLF normalized). -/
 def readLines (path : System.FilePath) : IO (List (List Nat)) := do
-  let s ← IO.FS.readFile path
+  let s ← readText path
   let s := s.replace "\r\n" "\n"
   let lines := s.splitOn "\n"
   let lines := if lines.getLast? == some "" then lines.dropLast else lines
@@ -87,7 +95,7 @@ def SourceFiles.push (s : SourceFiles) (l : List Char) (file : String) (n : Nat)
 /-- The lines of a file, numbered from 1 (CRLF normalized); of a file that is a
 document of its own, the lines of its body. -/
 def numberedLines (path : System.FilePath) (body : Bool) : IO (List (List Char × Nat)) := do
-  let s ← IO.FS.readFile path
+  let s ← readText path
   let lines := (s.replace "\r\n" "\n").splitOn "\n"
   let lines := if lines.getLast? == some "" then lines.dropLast else lines
   let ls := (lines.map String.toList).zipIdx.map fun (l, i) => (l, i + 1)
@@ -180,13 +188,20 @@ def structuralCmds : List String :=
   ["le", "leq", "ge", "geq", "in", "coloneqq", "neq", "ne", "frac", "tfrac", "dfrac", "sqrt",
    "min", "max", "int", "hat", "widehat", "cdot", "to", "mapsto", "longmapsto", "times", "top",
    "perp", "cup", "cap", "approx", "ldots", "quad", "qquad", "pm", "mp", "infty",
-   "text", "mathcal", "mathbb", "mathbf", "mathrm", "operatorname", "mathit", "overline", "bar",
+   "text", "mathcal", "mathbb", "mathbf", "mathrm", "operatorname", "mathit", "mathsf", "mathfrak", "mathscr", "mathtt", "boldsymbol", "bm", "overline", "bar",
    "tilde", "underline", "check", "sup", "inf", "sum", "prod", "circ", "exp", "log", "ln", "sin", "cos", "tan", "pi",
    "emptyset", "varnothing", "setminus", "notin", "forall", "exists", "neg", "lnot", "land", "lor",
    "wedge", "vee", "lfloor", "rfloor", "lceil", "rceil", "lim", "binom", "tbinom", "dbinom", "Rightarrow", "implies", "Longrightarrow", "iff", "Leftrightarrow", "Longleftrightarrow", "subseteq", "subseteqq", "supseteq", "supseteqq",
    "mid", "nmid", "divides", "equiv", "pmod", "bmod", "mod", "gcd", "dot", "ddot", "breve", "acute",
    "grave", "vec", "mathring", "widetilde", "widecheck", "overrightarrow", "substack", "#", "ll", "gg", "asymp",
-   "limsup", "liminf", "cdots", "dots"]
+   "limsup", "liminf", "cdots", "dots", "sim"]
+
+/-- Commands that the formula grammar reads besides `structuralCmds`: named functions
+(`Math.wFunctions`) are added where they are used. -/
+def parserCmds : List String :=
+  ["ast", "nabla", "Vert", "lVert", "rVert", "langle", "rangle", "otimes", "div", "uparrow", "downarrow", "perp",
+   "cases", "aligned", "gathered", "split", "subsetneq", "subsetneqq", "supsetneq", "supsetneqq", "varsubsetneq",
+   "varsubsetneqq", "varsupsetneq", "varsupsetneqq", "binom", "notin"]
 
 /-- A symbol written as a command that is not a variable name (a Greek letter):
 notation the article or its vocabulary must define. -/
@@ -410,7 +425,7 @@ def rootsOf (d : Doc) (texts : Array (List Char)) : List (Nat × Nat) := Id.run 
         let statement := if ctx.kind == .proof && !ctx.proves.isEmpty then
             (List.range s).filter fun r =>
               let (rc, _, _) := S[r]!
-              (match rc.kind with | .result _ => true | _ => false) && rc.label == ctx.proves &&
+              (match rc.kind with | .result _ => true | _ => false) && rc.key == ctx.proves &&
                 unread r && mentions texts[r]! m
           else []
         -- the latest definition, or the first sentence of the statement that names it
@@ -442,9 +457,9 @@ def andList : List String → String
 def sentenceToks (src : Source) : Array (List PTok) := Id.run do
   let some k := src.findIdx? isBeginDocument | return #[]
   let some ms := macrosOf (joinLines (src.take k)) | return #[]
-  let bs := blocksOf (src.drop (k + 1)) (linesOffset (src.take (k + 1))) none []
+  let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   match lexSeg ms bs [] {} with
-  | some (ss, _, st) => return ((ss ++ segFinish st).map (·.toks)).toArray
+  | some (ss, _, st) => return ((Standing.expand (ss ++ segFinish st)).map (·.toks)).toArray
   | none => return #[]
 
 /-- The notation of a sentence that neither the grammar nor the article defines:
@@ -452,12 +467,19 @@ commands of its formulas other than Greek letters, the commands the grammar read
 and the symbols the article defines. -/
 def unknownNotation (d : Doc) (toks : List PTok) : List String :=
   let keys := d.globs.map fun g => Codes.toString g.key
+  -- (a relation with a note above it that is read, `\stackrel{d}{=}`, is not unknown)
+  let toks := Notation.annotatedRel (toks.length + 1) toks
   let known (n : String) : Bool :=
-    greekNames.contains n || structuralCmds.contains n || keys.any fun k =>
+    n == "leanifyeqd" || greekNames.contains n || structuralCmds.contains n || parserCmds.contains n ||
+      Math.wFunctions.any (fun w => Codes.toString w == n) || keys.any fun k =>
       let c := "\\" ++ n
       k == c || (k.startsWith c && !((k.toList.drop c.length).head?.any Char.isAlpha))
-  (toks.filterMap fun p => match p.tok with
-    | .cmd n => if p.math && !known (Codes.toString n) then some ("\\" ++ Codes.toString n) else none
+  -- (a decoration after `_` or `^`, `W_\bullet`, `f^\ast`, is a part of a name)
+  let decor (prev : Option PTok) (n : String) : Bool :=
+    ["bullet", "ast", "star", "prime", "dagger", "circ", "natural", "sharp", "flat", "diamond"].contains n &&
+      (prev.any fun q => q.tok == .msym 95 || q.tok == .msym 94)
+  ((toks.zip ((none :: toks.map some).take toks.length)).filterMap fun (p, prev) => match p.tok with
+    | .cmd n => if p.math && !known (Codes.toString n) && !decor prev (Codes.toString n) then some ("\\" ++ Codes.toString n) else none
     | _ => none).eraseDups
 
 /-- The noun phrases with which a sentence introduces objects: the words after `be a`,
@@ -565,6 +587,44 @@ def fieldOfNoun (p : String) : Option String :=
     let (h, noun, rest) := Compile.knownHead V [] ws
     if noun && rest.isEmpty && !h.isEmpty then some f else none
 
+/-- The words that the reader names in its rules: every word in a `w!"…"` of its sources
+(the grammar, the document, the terms, the lexer). A word of a sentence that is not among
+them, in no phrase of the vocabulary and no name of the article has no reading. -/
+def grammarWords : Std.HashSet String :=
+  let srcs : List String := [include_str "Grammar.lean", include_str "Doc.lean", include_str "Elab.lean",
+    include_str "Lex.lean", include_str "Math.lean"]
+  srcs.foldl (fun acc src =>
+    ((src.splitOn "w!\"").drop 1).foldl (fun acc part =>
+      let w := (part.takeWhile (· != '"')).toString
+      -- (also the words of a phrase written in one literal)
+      (w.splitOn " ").foldl (fun acc x =>
+        if !x.isEmpty && x.all Char.isAlpha then acc.insert x.toLower else acc) acc) acc) {}
+
+/-- The forms of a word under which a rule or a phrase may have it: itself, and without a
+plural or a verb ending (`trajectories`: `trajectory`; `approaches`: `approach`). -/
+def wordForms (w : String) : List String :=
+  let cut (suffix repl : String) : List String :=
+    if w.endsWith suffix && w.length > suffix.length + 1 then [(w.dropEnd suffix.length).toString ++ repl] else []
+  [w] ++ cut "ies" "y" ++ cut "es" "" ++ cut "s" "" ++ cut "ed" "" ++ cut "ed" "e" ++ cut "ing" "" ++ cut "ing" "e" ++
+    cut "ly" "" ++ (if w.startsWith "non" && w.length > 5 then [(w.drop 3).toString] else [])
+
+/-- The words of the phrases of a vocabulary. -/
+def vocabWords (V : Vocab) : Std.HashSet String :=
+  let ofPhrase (acc : Std.HashSet String) (p : Phrase) : Std.HashSet String :=
+    p.foldl (fun acc i => match i with
+      | .w c => ((Codes.toString c).toLower.splitOn "-").foldl (fun acc x => acc.insert x) (acc.insert (Codes.toString c).toLower)
+      | _ => acc) acc
+  let acc : Std.HashSet String := {}
+  let acc := V.nouns.foldl (fun acc n => ofPhrase (ofPhrase acc n.sing) n.plural) acc
+  let acc := V.mods.foldl (fun acc m => ofPhrase acc m.phrase) acc
+  let acc := V.notions.foldl (fun acc n => ofPhrase acc n.name) acc
+  let acc := V.adjectives.foldl (fun acc a => a.words.foldl (fun acc w => acc.insert (Codes.toString w).toLower) acc) acc
+  let acc := V.generic.kinds.foldl (fun acc n => ofPhrase (ofPhrase acc n.sing) n.plural) acc
+  let acc := V.generic.kindMods.foldl (fun acc m => ofPhrase acc m.phrase) acc
+  let acc := V.generic.nouns.foldl (fun acc n => ofPhrase (ofPhrase acc n.sing) n.plural) acc
+  let acc := V.generic.mods.foldl (fun acc m => ofPhrase acc m.phrase) acc
+  V.generic.notions.foldl (fun acc n => ofPhrase acc n.name) acc
+
 /-- `a, b and c`, with at most `k` items and `…` for the rest. -/
 def fewOf (k : Nat) (xs : List String) : String :=
   let shown := xs.take k
@@ -597,7 +657,7 @@ def Doc.unreadBefore (d : Doc) (s : Nat) : List Nat :=
     -- the statement that a proof proves (as the compiler finds it: `envTable`)
     let proved : Option Nat := if ctx.kind != .proof then none else
       d.sentences.findSome? fun (c, _, _) => match c.kind with
-        | .result _ => if c.label == ctx.proves then some c.env else none
+        | .result _ => if c.key == ctx.proves then some c.env else none
         | _ => none
     (List.range s).filter fun t => match d.sentences[t]?, d.outcomes[t]? with
       | some (c, _, _), o =>
@@ -650,6 +710,17 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     let text := Codes.toString (all.extract a (a + min 90 (b - a))).toList
     let text := text.replace "\n" " "
     if b - a > 90 then text ++ "…" else text
+  -- the words of unread sentences that have no reading: in no rule of the reader, in no
+  -- phrase of the vocabulary and in no name that the article defines
+  let known : Std.HashSet String := (d.names.foldl (fun acc (n : List Codes × Nat) =>
+    n.1.foldl (fun acc w => acc.insert (Codes.toString w).toLower) acc) (vocabWords V))
+  let unknownWords (ss : List Nat) : List String :=
+    (ss.flatMap fun s => ((toks[s]?.getD []).filterMap fun (t : PTok) => match t.tok with
+      | .word w =>
+        let x := (Codes.toString w).toLower
+        if x.length < 3 || !x.all Char.isAlpha then none else
+        if (wordForms x).any (fun y => grammarWords.contains y || known.contains y) then none else some x
+      | _ => none)).eraseDups
   let unknownIn (ss : List Nat) : String :=
     match (ss.flatMap fun s => unknownNotation d (toks[s]?.getD [])).eraseDups with
     | [] => ""
@@ -672,6 +743,16 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
   let stated (ctx : Context) : Bool := match ctx.kind with
     | .result n => !wDiscussion.contains n | _ => false
   let isProse (s : Nat) : Bool := O[s]?.getD .prose == .prose
+  -- a sentence of the notions block that defines nothing is commentary, as a sentence of
+  -- the running text is, unless it begins as a context does (`Let …`, `Suppose …`): one
+  -- that is not read would be missing from the definitions after it
+  let contextStart (t : Nat) : Bool :=
+    match (toks[t]?.getD []).findSome? fun (p : PTok) => match p.tok with
+      | .word w => some (Grammar.lower w) | _ => none with
+    | some w => [w!"let", w!"suppose", w!"assume", w!"fix", w!"if", w!"for", w!"given", w!"when", w!"where",
+        w!"then", w!"throughout"].contains w
+    | none => false
+  let commentary (t : Nat) : Bool := (S[t]!).1.notions && isProse t && !contextStart t
   -- a proof with sentences that are not read, and not reported either (prose, or a
   -- construction of proofs the grammar does not have): its result can be checked, but
   -- it is not derived from the printed proof
@@ -690,12 +771,12 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
         -- (only for a result whose statement is read: the others are reported themselves)
         let stated := !p.proves.isEmpty && (List.range d.sentences.length).any fun t =>
           let (rc, _, _) := S[t]!
-          (match rc.kind with | .result _ => true | _ => false) && rc.label == p.proves &&
+          (match rc.kind with | .result _ => true | _ => false) && rc.key == p.proves &&
             (match O[t]? with | some (.compiled _ _) => true | _ => false)
         if !derived p && !unread.isEmpty && stated then
           let (pl, pc) := lineColAt starts pa
           let (pfile, pl) := origin pl
-          let name := Codes.toString p.proves
+          let name := if (provesLabel p.proves).isEmpty then "the result before it" else Codes.toString p.proves
           out := out ++ [s!"{pfile}:{pl}:{pc}: info: the proof of {name} is not read completely \
             (Leanify cannot read {unread.length} of its {sents.length} sentences): {name} can be checked, \
             but it is not derived from this proof"]
@@ -703,7 +784,9 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     let (l, c) := lineColAt starts a
     let (rel, l) := origin l
     let o := O[s]?.getD .prose
-    cov := cov.add (resultKind ctx.kind) o
+    -- (a sentence of the standing context that is read is counted once, in the text)
+    if !(ctx.standing && (match o with | .compiled _ _ => true | _ => false)) then
+      cov := cov.add (resultKind ctx.kind) o
     match o with
     | .failed e =>
       if e.code == E.noun && !e.detail.isEmpty then cov := { cov with nouns := Codes.toString e.detail :: cov.nouns }
@@ -726,8 +809,9 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
       -- a definition of the running text defines symbols of the article
       let defining := ctx.kind == .text && defSigns.any fun d => (String.ofList texts[s]!).contains d
       let more := consequences s
-      if stated ctx then
-        let env := (List.range d.sentences.length).filter fun t => (S[t]!).1.env == ctx.env
+      if stated ctx && !commentary s then
+        let env := (List.range d.sentences.length).filter fun t => (S[t]!).1.env == ctx.env && !(S[t]!).1.standing &&
+          !commentary t
         let unread := env.filter isProse
         if unread.head? == some s then
           let first := env.headD s
@@ -758,14 +842,55 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
                 | none => ""
               s!"; not read as a noun: {fewOf 2 (ps.map fun p => s!"\"{p}\"")}{field}"
           let hint := unknownIn unread ++ phraseHint
+          -- (the words that have no reading: what stopped the statement, where no notation
+          -- and no noun did)
+          let wordHint := match unknownWords unread with
+            | [] => ""
+            | ws => s!"; no reading for {fewOf 4 (ws.map fun w => s!"\"{w}\"")}"
+          -- (every word is known: the place where the reading stops, of the first unread
+          -- sentence. Its longest beginning that is a sentence of a form that is read)
+          let stopHint : String := match unread.head? with
+            | none => ""
+            | some t =>
+              let ts : List PTok := toks[t]?.getD []
+              let ctx := (S[t]!).1
+              let showTok (p : PTok) : Option String := match p.tok with
+                | .word w => some (Codes.toString w)
+                | .mopen => some "$…$"
+                | .begin e => if Lex.wDisplayEnvs.contains e then some "\\[…\\]" else none
+                | _ => none
+              let shown (ps : List PTok) : List String := ps.filterMap fun p => if p.math && p.tok != .mopen then none else showTok p
+              -- (a cut before a word of the text, not inside a formula)
+              let cuts := (List.range ts.length).filter fun k => k > 0 && (match ts[k]? with
+                | some p => !p.math && (match p.tok with | .word _ => true | _ => false)
+                | none => false)
+              let reads (k : Nat) : Bool :=
+                let pre := ts.take k
+                let pre := (pre.reverse.dropWhile fun p => p.tok == .punct 44).reverse
+                (Grammar.parseSentence { ctx, toks := pre ++ [⟨.punct 46, 0, false⟩], start := 0, stop := 0 }).isSome
+              -- (a sentence whose form is read, and not what it says: no place to name)
+              if (Grammar.parseSentence { ctx, toks := ts, start := 0, stop := 0 }).isSome then
+                "; docs/writing.md lists the forms it reads" else
+              match cuts.reverse.find? reads with
+              | some k =>
+                let before := (shown (ts.take k)).reverse.take 4 |>.reverse
+                let after := (shown (ts.drop k)).take 4
+                s!"; a form reads it up to \"{" ".intercalate before}\", and none reads it with \"{" ".intercalate after}\" after that (docs/writing.md lists the forms that are read)"
+              | none =>
+                let first := (shown ts).take 5
+                if first.isEmpty then "; docs/writing.md lists the forms it reads"
+                else s!"; no form reads its beginning \"{" ".intercalate first} …\" (docs/writing.md lists the forms that are read)"
           let hint := if hint.isEmpty then
-              "; docs/writing.md lists the forms it reads" else hint
+              (if wordHint.isEmpty then stopHint
+               else wordHint ++ " (docs/writing.md lists the forms that are read)") else hint
           let mores := String.join (unread.map consequences)
           out := out ++ [s!"{rel}:{l}:{c}: warning: {name} {what}{hint}{mores}"]
       else if !more.isEmpty then
         out := out ++ [s!"{rel}:{l}:{c}: warning: definition not read{unknownIn [s]}{more}"]
       else if prose && defining then
         out := out ++ [s!"{rel}:{l}:{c}: info: definition not read{unknownIn [s]}: {excerpt s}"]
+      else if prose && ctx.notions then
+        out := out ++ [s!"{rel}:{l}:{c}: info: commentary in the notions block (it defines nothing): {excerpt s}"]
       else if prose && ctx.kind != .text then
         out := out ++ [s!"{rel}:{l}:{c}: info: {kindString ctx.kind} sentence not read: {excerpt s}"]
     | .compiled ds ks =>
@@ -860,7 +985,7 @@ def quotedResults (d : Doc) : List String :=
   let envs := (d.sentences.filterMap fun (ctx, _, _) =>
     match ctx.kind with
     | .result n =>
-      if ctx.quoted && !(d.proofs.any fun p => p.proves == ctx.label) then
+      if ctx.quoted && !(d.proofs.any fun p => p.proves == ctx.key) then
         some (ctx.env, s!"{Codes.toString n} {if ctx.label.isEmpty then s!"{ctx.env}" else Codes.toString ctx.label}")
       else none
     | _ => none).eraseDups
@@ -900,7 +1025,7 @@ open Lean (Json toJson) in
 /-- The check as JSON, for tools: the findings, every sentence with its place, its
 text and its outcome, the definitions, the claims with their readings, and the proofs. -/
 def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : List String)
-    (cov : Coverage) : Json := Id.run do
+    (cov : Coverage) (taken : List String := []) : Json := Id.run do
   let lines := src.lines.toList
   let all := (joinLines lines).toArray
   let starts := lineStarts lines
@@ -926,7 +1051,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
       ("index", toJson s), ("file", toJson f1), ("line", toJson l1), ("column", toJson c1),
       ("endFile", toJson f2), ("endLine", toJson l2), ("endColumn", toJson c2),
       ("environment", toJson (kindString ctx.kind)), ("env", toJson ctx.env),
-      ("label", toJson (Codes.toString ctx.label)), ("proves", toJson (Codes.toString ctx.proves)),
+      ("label", toJson (Codes.toString ctx.label)), ("proves", toJson (Codes.toString (provesLabel ctx.proves))),
       ("text", toJson (Codes.toString (all.extract a b).toList))]
     sents := sents.push (Json.mkObj (base ++ o))
   let roleOf (r : Role) : String := match r with
@@ -939,7 +1064,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
   let defs : List Json := (List.range d.values.length).map fun i =>
     Json.mkObj [("index", toJson i), ("name", toJson (defName d i)), ("symbol", toJson (gs.getD i ""))]
   let proofs : List Json := d.proofs.map fun p =>
-    Json.mkObj [("env", toJson p.env), ("proves", toJson (Codes.toString p.proves)),
+    Json.mkObj [("env", toJson p.env), ("proves", toJson (Codes.toString (provesLabel p.proves))),
       ("complete", toJson (p.complete && !p.steps.isEmpty)), ("steps", toJson p.steps)]
   let rows : List (String × Json) := cov.rows.map fun (k, a, b, p) =>
     (k, Json.mkObj [("compiled", toJson a), ("failed", toJson b), ("prose", toJson p)])
@@ -949,7 +1074,8 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
     ("sentences", Json.arr sents), ("definitions", Json.arr defs.toArray),
     ("claims", Json.arr claims.toArray), ("proofs", Json.arr proofs.toArray),
     ("coverage", Json.mkObj (rows ++ [("proofsTotal", toJson cov.proofs), ("proofsComplete", toJson cov.complete)])),
-    ("notDefined", toJson (notDefinedHere V d)), ("nounCandidates", toJson (nounCandidates V cov 1000))]
+    ("notDefined", toJson (notDefinedHere V d)), ("takenAsGiven", toJson taken),
+    ("nounCandidates", toJson (nounCandidates V cov 1000))]
 
 /-- Compile the article at `path` natively, with the files it inputs, and print its
 diagnostics (as JSON with `json`). Returns the number of sentences that failed to
@@ -960,6 +1086,12 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
   let lines := src.lines.toList
   -- the notions that the article declares in its preamble (and those of `--notions`)
   let V := (V.forArticle lines).declare extra
+  -- (and those that it defines in sentences that are not read: taken as given)
+  let own := definedTerms V lines
+  let before := V.declaredPhrases.map Codes.toString
+  let V := V.declare own
+  -- (named apart from the notions that the article does not define at all)
+  let ownNames := (V.declaredPhrases.map Codes.toString).filter (!before.contains ·)
   let k := (lines.findIdx? isBeginDocument).getD lines.length
   let bad := (Declared.ofPreamble (lines.take k)).2
   unless bad.isEmpty || json do
@@ -973,7 +1105,9 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
   | some d =>
     let origin (l : Nat) : String × Nat := src.origin[l - 1]?.getD (path.toString, l)
     let (out, cov) := diagnostics V path.toString lines d prose (claims || defined) origin defined
-    if json then IO.println (checkJson V path.toString src d out cov).compress
+    if json then
+      let name (d : Declared) : String := Codes.toString ((d.words.intersperse [32]).flatten) |>.replace " - " "-"
+      IO.println (checkJson V path.toString src d out cov (own.map name)).compress
     else
       for l in out do IO.println l
       IO.println s!"{path}: {d.globs.length} definitions, {d.claims.length} claims\n{cov.render}"
@@ -982,8 +1116,12 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
       | 0 => pure ()
       | 1 => IO.println s!"{path}: 1 of the {d.claims.length} claims follows a sentence of its result or proof that is not read: its reading may lack a hypothesis, or keep one that has ended (--claims names it)"
       | n => IO.println s!"{path}: {n} of the {d.claims.length} claims follow a sentence of their result or proof that is not read: their readings may lack a hypothesis, or keep one that has ended (--claims names them)"
+      -- the notions of definitions that are not read
+      unless own.isEmpty do
+        let name (d : Declared) : String := Codes.toString ((d.words.intersperse [32]).flatten) |>.replace " - " "-"
+        IO.println s!"{path}: defined here in sentences that are not read, and taken as given (what is stated about them is read, and holds whatever they mean): {String.intercalate ", " (own.map name)}"
       -- what the article uses without defining it, and what it could declare so
-      match notDefinedHere V d with
+      match (notDefinedHere V d).filter (!ownNames.contains ·) with
       | [] => pure ()
       | ns => IO.println s!"{path}: not defined here (a kind of object among them is assumed to have an element): {String.intercalate ", " ns}"
       -- the results quoted from the literature, which the article assumes
@@ -999,5 +1137,105 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
       unless src.skipped.isEmpty do
         IO.println s!"{path}: not read: {String.intercalate ", " src.skipped.toList} (input, but not a .tex file of the article)"
     pure (d.outcomes.filter (fun o => match o with | .failed _ => true | _ => false)).length
+
+/-! ## Which fields of the vocabulary an article needs
+
+A field is a library of words and notations (`\usepackage[vocab=markov]{leanify}`). Which
+fields an article needs is not guessed from its words: every field is tried on the
+article, and the fields that make Leanify read more of its sentences are named, the one
+that reads the most first, then the one that adds the most to it, and so on. -/
+
+/-- The sentences of the article that are read with the vocabulary (compiled), by index. -/
+def readWith (V : Vocab) (lines : List (List Nat)) (extra : List Declared) : Option (List Nat) :=
+  (compileArticle (V.forArticleRead lines extra) lines).map fun d =>
+    (d.outcomes.zipIdx.filter fun (o, _) => match o with | .compiled _ _ => true | _ => false).map (·.2)
+
+/-- The fields named by the option `vocab` of `\usepackage[…]{leanify}` in the preamble. -/
+def preambleFields (lines : List (List Nat)) : List String := Id.run do
+  let k := (lines.findIdx? isBeginDocument).getD lines.length
+  for l in lines.take k do
+    let t := Codes.toString l
+    if (t.splitOn "{leanify}").length > 1 then
+      match t.splitOn "vocab=" with
+      | _ :: rest :: _ =>
+        let rest := rest.toList
+        let value := match rest with
+          | '{' :: more => more.takeWhile (· != '}')
+          | _ => rest.takeWhile fun c => c != ',' && c != ']'
+        return ((String.ofList value).splitOn ",").map (fun n => String.ofList (n.toList.filter (· != ' ')))
+          |>.filter fun n => n != "" && n != "core"
+      | _ => pure ()
+  return []
+
+/-- `leanify fields`: the fields that read more of the article than `fs` (the fields it
+names now), greedily, at most `k` of them. -/
+def suggestFields (path : System.FilePath) (given : Option (List String)) (extra : List Declared := [])
+    (k : Nat := 4) : IO Nat := do
+  let src ← readSource path
+  let lines := src.lines.toList
+  let named := given.getD (preambleFields lines)
+  -- (a bundle of the preamble stands for its fields)
+  let now := Fields.expand named
+  let voc (fs : List String) : Vocab :=
+    if fs == ["unitsquare"] then UnitSquare.withCore else if fs.isEmpty then Vocab.core else Fields.select fs
+  match readWith (voc now) lines extra with
+  | none =>
+    IO.eprintln s!"{path}: error: the article could not be read (no \\begin\{document}, or unbalanced math)"
+    pure 1
+  | some base =>
+    let total := ((compileArticle (voc now) lines).map (·.sentences.length)).getD 0
+    let shown (fs : List String) := if fs.isEmpty then "the core vocabulary alone" else s!"vocab={String.intercalate "," fs}"
+    IO.println s!"{path}: {base.length} of {total} sentences are read as mathematics with {shown named}"
+    let mut cur := now
+    let mut have_ := base.length
+    let mut added : List (String × Nat) := []
+    for _ in [0:k] do
+      -- (a field that a named field includes adds nothing)
+      let cands := Fields.names.filter fun f => !cur.contains f &&
+        !(cur.any fun g => ((Fields.includes.lookup g).getD []).contains f)
+      let gains := cands.filterMap fun f =>
+        (readWith (voc (cur ++ [f])) lines extra).map fun r => (f, r.length)
+      match gains.foldl (fun best (f, n) => match best with
+          | some (_, m) => if n > m then some (f, n) else best
+          | none => some (f, n)) none with
+      | some (f, n) =>
+        if n > have_ then
+          added := added ++ [(f, n - have_)]
+          -- (a field that includes fields named so far replaces them)
+          cur := (cur.filter fun g => !((Fields.includes.lookup f).getD []).contains g) ++ [f]
+          have_ := n
+        else break
+      | none => break
+    -- (an article that names no field is read with all of them)
+    if given.isNone && named.isEmpty then
+      IO.println s!"(the article names no field, so it is read with every field, vocab=math; naming the fields \
+        below instead keeps its reading the same when the vocabulary grows)"
+    if added.isEmpty then
+      IO.println s!"{path}: no other field of the vocabulary reads more of it. What is not read is a wording \
+        (docs/writing.md lists the forms that are read) or a notion that no field has \
+        (\\usepackage[notions=\{…}]\{leanify} declares it): `leanify check` names each."
+      pure 0
+    else
+      for (f, n) in added do
+        IO.println s!"  {f}: {n} more sentence{if n == 1 then "" else "s"}"
+      -- (the fields of the article by the names it used, and the new ones)
+      let kept := named.filter fun n => (Fields.expand [n]).any cur.contains
+      let fresh := cur.filter fun f => !(Fields.expand kept).contains f
+      let line := kept ++ fresh
+      IO.println s!"{path}: {have_} of {total} with \\usepackage[vocab=\{{String.intercalate "," line}}]\{leanify}"
+      -- a bundle that has all the new fields and more of the same area
+      -- (the smallest such bundle: a realm before `math`, an area before its realm)
+      let fits := Fields.bundles.filter fun (_, ms) => fresh.length ≥ 2 && fresh.all (Fields.expand ms).contains
+      let fits := fits.mergeSort fun a b => (Fields.expand a.2).length ≤ (Fields.expand b.2).length
+      match fits with
+      | (b, _) :: _ =>
+        if b == "math" then
+          IO.println s!"(these fields are in different realms; vocab=\{{String.intercalate "," (kept ++ [b])}} has them and every other field)"
+        else
+          IO.println s!"(the bundle {b} has {String.intercalate ", " fresh} and the other fields of its area: vocab=\{{String.intercalate "," (kept ++ [b])}})"
+      | [] => pure ()
+      IO.println s!"(a field changes how words are read: compare the readings with `leanify check {path} --vocab \
+        {String.intercalate "," line} --claims`; docs/libraries.md lists the fields)"
+      pure 0
 
 end Leanify

@@ -5,6 +5,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to the same branch replaces the run of the older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 # The checks themselves are in scripts/ci.sh, which reads what to check from the
 # repository (the libraries of lakefile.toml, every check.txt, every compiled article).
 # A new test or a changed option needs no change of this file.
@@ -32,9 +36,28 @@ jobs:
         run: bash scripts/ci.sh checks
       - name: The proofs are verified, standard, and not empty
         run: bash scripts/ci.sh proofs
-      - name: The kernel evaluates the compiler on the articles (the audit)
-        run: bash scripts/ci.sh audit
       - name: Reader tests
         run: bash scripts/ci.sh reader
       - name: Reports and dependency pins are up to date
         run: bash scripts/ci.sh clean
+  # The audit is the longest part (the kernel evaluates the compiler on every article, each
+  # on its own), and it needs the compiler alone, not the certificates. It runs beside the
+  # build, in parts: `SHARD=K/N` of scripts/ci.sh is every N-th article. More parts: a
+  # longer list here and the same number after the slash.
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: leanprover/lean-action@v1
+        with:
+          build: 'true'
+          test: 'false'
+          use-mathlib-cache: 'true'
+      - name: Build the checker
+        run: lake build leanify
+      - name: The kernel evaluates the compiler on the articles (the audit, part ${{ matrix.part }} of 6)
+        run: SHARD=${{ matrix.part }}/6 bash scripts/ci.sh audit

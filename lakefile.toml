@@ -15,6 +15,15 @@ scope = "leanprover-community"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "5ed2965256430c3649e86755f9576b54eca72435"
 
+[[lean_exe]]
+name = "leanify"
+root = "LeanifyCli"
+
+[[lean_exe]]
+# `lake exe glossary > docs/glossary.md`: the glossary of the vocabulary.
+name = "glossary"
+root = "GlossaryMain"
+
 [[lean_lib]]
 name = "Leanify"
 globs = ["Leanify.*"]
@@ -108,13 +117,13 @@ srcDir = "tests"
 globs = ["Special.+"]
 
 [[lean_lib]]
-# The field topology: sets of real numbers by a noun, adjectives of the core and of the field together.
+# The field realsets: sets of real numbers by a noun, adjectives of the core and of the field together.
 name = "Topology"
 srcDir = "tests"
 globs = ["Topology.+"]
 
 [[lean_lib]]
-# The field analysis: real functions by a noun, their properties, `Every NP $x$ is ADJ`.
+# The field realfunctions: real functions by a noun, their properties, `Every NP $x$ is ADJ`.
 name = "Analysis"
 srcDir = "tests"
 globs = ["Analysis.+"]
@@ -142,6 +151,44 @@ globs = ["Congruences.+"]
 name = "Groups"
 srcDir = "tests"
 globs = ["Groups.+"]
+
+[[lean_lib]]
+# The field means: means of two numbers, each with its domain in the value and at each use.
+name = "MeansField"
+srcDir = "tests"
+globs = ["MeansField.+"]
+
+[[lean_lib]]
+# The field densities: probability densities, standard densities with parameters, `M_f(t)`
+# with the domain of `t`.
+name = "Densities"
+srcDir = "tests"
+globs = ["Densities.+"]
+
+[[lean_lib]]
+# The field fourier: Fourier coefficients, partial sums, kernels, transforms.
+name = "Fourier"
+srcDir = "tests"
+globs = ["Fourier.+"]
+
+[[lean_lib]]
+# The field information: entropy and divergences of distributions on ℕ₀.
+name = "Information"
+srcDir = "tests"
+globs = ["Information.+"]
+
+[[lean_lib]]
+# The field optimization: `$x$ is a local minimizer of $f$` (a modifier with a function),
+# extreme values as descriptions, the convex conjugate.
+name = "Optimization"
+srcDir = "tests"
+globs = ["Optimization.+"]
+
+[[lean_lib]]
+# The field dynamics: iterates, fixed and periodic points, the least period.
+name = "Dynamics"
+srcDir = "tests"
+globs = ["Dynamics.+"]
 
 [[lean_lib]]
 # A revised article: changes marked by a conditional (`\newif`), definitions inside the
@@ -215,6 +262,13 @@ srcDir = "tests"
 globs = ["Arguments.+"]
 
 [[lean_lib]]
+# Notions of two objects that an article defines (`a strict divisor of $n$`, `close to $y$`),
+# with the core alone (no proofs: the statements are compiled and stated).
+name = "Relations"
+srcDir = "tests"
+globs = ["Relations.+"]
+
+[[lean_lib]]
 # Notions of the running text and the adjectives of the unit-square field, with the
 # model that the vocabulary names (no proofs: the statements are compiled and stated).
 name = "Notions"
@@ -255,11 +309,856 @@ name = "TacticSteps"
 srcDir = "tests"
 globs = ["TacticSteps"]
 
-[[lean_exe]]
-name = "leanify"
-root = "LeanifyCli"
+[[lean_lib]]
+# The field asymptotics: `$f$ is dominated by $g$`, `of the same order as`, regular variation.
+name = "Asymptotics"
+srcDir = "tests"
+globs = ["Asymptotics.+"]
 
-[[lean_exe]]
-# `lake exe glossary > docs/glossary.md`: the glossary of the vocabulary.
-name = "glossary"
-root = "GlossaryMain"
+[[lean_lib]]
+# The field transforms: Laplace, Mellin and Stieltjes transforms, convolution, defined where integrable.
+name = "Transforms"
+srcDir = "tests"
+globs = ["Transforms.+"]
+
+[[lean_lib]]
+# The field calculus: higher derivatives, Taylor polynomials, arc length, average value, areas.
+name = "CalculusField"
+srcDir = "tests"
+globs = ["CalculusField.+"]
+
+[[lean_lib]]
+# The field risk: survival function, hazard rate, quantiles, value at risk, expected shortfall.
+name = "Risk"
+srcDir = "tests"
+globs = ["Risk.+"]
+
+[[lean_lib]]
+# The field stochasticorders: `$f$ is smaller than $g$ in the likelihood ratio order`.
+name = "StochasticOrders"
+srcDir = "tests"
+globs = ["StochasticOrders.+"]
+
+[[lean_lib]]
+# The field finance: interest, annuities, Black-Scholes prices with five arguments.
+name = "Finance"
+srcDir = "tests"
+globs = ["Finance.+"]
+
+[[lean_lib]]
+# The field topologies: topologies on R, `$\tau$-open`, the cofinite and lower limit topologies.
+name = "Topologies"
+srcDir = "tests"
+globs = ["Topologies.+"]
+
+[[lean_lib]]
+# The field types: types with structure that a sentence binds (`Let $G$ be a group`), structures
+# that the article names (`topologies $\tau_1$ and $\tau_2$ on $X$`), and their Lean statements
+# as the translator writes them, compared with Mathlib's.
+name = "Types"
+srcDir = "tests"
+globs = ["Types.+"]
+
+[[lean_lib]]
+# The field types, continued: maps between two types that the article binds, normed and inner
+# product spaces over the real numbers, ordered sets, with their Lean statements compared with
+# Mathlib's.
+name = "TypeMaps"
+srcDir = "tests"
+globs = ["TypeMaps.+"]
+
+[[lean_lib]]
+# The field types, continued: definitions of the article about a type that it binds, read at
+# every type with the same structures; notions of a type itself; with their Lean statements
+# compared with the ones written by hand.
+name = "TypeDefs"
+srcDir = "tests"
+globs = ["TypeDefs.+"]
+
+[[lean_lib]]
+# The verbs that an article defines (`We say that $x$ dominates $y$ if …`): said of formulas,
+# of every, some and no object of a noun phrase, and of the elements of every type with the
+# structures of the definition, with their Lean statements compared with the ones written by
+# hand.
+name = "Verbs"
+srcDir = "tests"
+globs = ["Verbs.+"]
+
+[[lean_lib]]
+# The field types with the field complex: vector, normed and inner product spaces over the
+# complex numbers, whose scalars are the complex numbers of the field `complex` (one type of
+# the two fields), with their Lean statements compared with the ones written by hand.
+name = "TypeComplex"
+srcDir = "tests"
+globs = ["TypeComplex.+"]
+
+[[lean_lib]]
+# The field types, continued: the nouns and adjectives for the kinds of structure that
+# Mathlib has (integral domains, Polish spaces, topological groups, C*-algebras, Lie
+# algebras, lattices, measurable spaces), and a noun said of a type that a sentence has
+# bound, with their Lean statements compared with the ones written by hand.
+name = "TypeKinds"
+srcDir = "tests"
+globs = ["TypeKinds.+"]
+
+[[lean_lib]]
+# The field types, continued: the subsets of a group and of a ring that Mathlib has as
+# structures (subgroups, normal subgroups, ideals, subrings), the order of a group and of
+# an element, the index, the centre, kernels and units, with their Lean statements compared
+# with the ones written by hand.
+name = "TypeSubs"
+srcDir = "tests"
+globs = ["TypeSubs.+"]
+
+[[lean_lib]]
+# Letters that the running text binds (`Let $G$ be a group.`, `Throughout, $K$ denotes a
+# field.`): a result after it that uses the letter has the binder as a hypothesis, with
+# the Lean statements compared with the ones written by hand.
+name = "RunningText"
+srcDir = "tests"
+globs = ["RunningText.+"]
+
+[[lean_lib]]
+# Nouns of the article for tuples (`A dynamical system is a pair $(X,T)$ where …`): a
+# sentence that binds a tuple by the noun binds its components one by one, with the Lean
+# statements compared with the ones written by hand.
+name = "TupleNouns"
+srcDir = "tests"
+globs = ["TupleNouns.+"]
+
+[[lean_lib]]
+# The field types, continued: sequences of elements of a type that a sentence binds (`Let
+# $(x_n)$ be a sequence in $X$`), their limits, Cauchy and bounded sequences, with their
+# Lean statements compared with the ones written by hand.
+name = "TypeSeqs"
+srcDir = "tests"
+globs = ["TypeSeqs.+"]
+
+[[lean_lib]]
+# The field types, continued: modules and vector spaces over a ring or a field that the
+# article binds (a class at two types of the article), linear maps, subspaces, spans, bases
+# and the dimension, with their Lean statements compared with the ones written by hand.
+name = "TypeModules"
+srcDir = "tests"
+globs = ["TypeModules.+"]
+
+[[lean_lib]]
+# The field metricspaces: metrics on R, induced topologies, Cauchy sequences, contractions.
+name = "MetricSpaces"
+srcDir = "tests"
+globs = ["MetricSpaces.+"]
+
+[[lean_lib]]
+# The field approximation: errors, difference quotients, quadrature rules, interpolation.
+name = "Approximation"
+srcDir = "tests"
+globs = ["Approximation.+"]
+
+[[lean_lib]]
+# The field iteration: Newton's method, fixed-point sequences, orders of convergence.
+name = "Iteration"
+srcDir = "tests"
+globs = ["Iteration.+"]
+
+[[lean_lib]]
+# The field odesolvers: initial value problems, Euler, Heun and Runge-Kutta steps.
+name = "OdeSolvers"
+srcDir = "tests"
+globs = ["OdeSolvers.+"]
+
+[[lean_lib]]
+# The field series: summability, sums of series and power series, limits of sequences.
+name = "Series"
+srcDir = "tests"
+globs = ["Series.+"]
+
+[[lean_lib]]
+# The field integration: L^p norms, essential supremum, improper integrals, integrals on sets.
+name = "Integration"
+srcDir = "tests"
+globs = ["Integration.+"]
+
+[[lean_lib]]
+# The field planegeometry: lines, triangle centres, conics by their foci.
+name = "PlaneGeometry"
+srcDir = "tests"
+globs = ["PlaneGeometry.+"]
+
+[[lean_lib]]
+# The field matrixnorms: matrix norms, condition numbers, diagonal dominance.
+name = "MatrixNorms"
+srcDir = "tests"
+globs = ["MatrixNorms.+"]
+
+[[lean_lib]]
+# The field specialnumbers: kinds of primes and integers, Fermat and Mersenne numbers.
+name = "SpecialNumbers"
+srcDir = "tests"
+globs = ["SpecialNumbers.+"]
+
+[[lean_lib]]
+# The field recurrences: progressions, the Fibonacci and linear recurrences.
+name = "Recurrences"
+srcDir = "tests"
+globs = ["Recurrences.+"]
+
+[[lean_lib]]
+# The field copulas: copula families, measures of concordance and dependence.
+name = "Copulas"
+srcDir = "tests"
+globs = ["Copulas.+"]
+
+[[lean_lib]]
+# More of the field densities: lognormal, Student t, Rayleigh, Gumbel, generalized Pareto, triangular.
+name = "MoreDensities"
+srcDir = "tests"
+globs = ["MoreDensities.+"]
+
+[[lean_lib]]
+# The field orthogonalpolynomials: Legendre, Hermite, Laguerre, Chebyshev.
+name = "OrthogonalPolynomials"
+srcDir = "tests"
+globs = ["OrthogonalPolynomials.+"]
+
+[[lean_lib]]
+# The field counting: subsets, maps, surjections, compositions, lattice paths.
+name = "Counting"
+srcDir = "tests"
+globs = ["Counting.+"]
+
+[[lean_lib]]
+# The field samples: descriptive statistics of the first n terms of a sequence.
+name = "Samples"
+srcDir = "tests"
+globs = ["Samples.+"]
+
+[[lean_lib]]
+# More of the field distributions: geometric, Bernoulli, uniform; variance and generating function.
+name = "MoreDistributions"
+srcDir = "tests"
+globs = ["MoreDistributions.+"]
+
+[[lean_lib]]
+# The field timeseries: autocovariance, moving averages, differences, smoothing.
+name = "TimeSeries"
+srcDir = "tests"
+globs = ["TimeSeries.+"]
+
+[[lean_lib]]
+# The field testing: test statistics, p-values, quantiles, margins of error.
+name = "Testing"
+srcDir = "tests"
+globs = ["Testing.+"]
+
+[[lean_lib]]
+# The field descent: line searches and descent sequences.
+name = "Descent"
+srcDir = "tests"
+globs = ["Descent.+"]
+
+[[lean_lib]]
+# The field functionalequations: Cauchy's and Jensen's equations and inequalities.
+name = "FunctionalEquations"
+srcDir = "tests"
+globs = ["FunctionalEquations.+"]
+
+[[lean_lib]]
+# The field convexity: generalized convexity and Hermite-Hadamard.
+name = "Convexity"
+srcDir = "tests"
+globs = ["Convexity.+"]
+
+[[lean_lib]]
+# The field fractional: fractional integrals and derivatives.
+name = "Fractional"
+srcDir = "tests"
+globs = ["Fractional.+"]
+
+[[lean_lib]]
+# The field utility: expected utility and risk aversion.
+name = "Utility"
+srcDir = "tests"
+globs = ["Utility.+"]
+
+[[lean_lib]]
+# The field markovchains: finite Markov chains by transition matrices.
+name = "MarkovChains"
+srcDir = "tests"
+globs = ["MarkovChains.+"]
+
+[[lean_lib]]
+# The field curves: plane curves, curvature, length and area.
+name = "Curves"
+srcDir = "tests"
+globs = ["Curves.+"]
+
+[[lean_lib]]
+# The field continuedfractions: continued fractions and Diophantine approximation.
+name = "ContinuedFractions"
+srcDir = "tests"
+globs = ["ContinuedFractions.+"]
+
+[[lean_lib]]
+# The field digits: base-b digits of natural numbers.
+name = "Digits"
+srcDir = "tests"
+globs = ["Digits.+"]
+
+[[lean_lib]]
+# The field branching: Galton-Watson processes.
+name = "Branching"
+srcDir = "tests"
+globs = ["Branching.+"]
+
+[[lean_lib]]
+# The field queues: steady-state queueing formulas.
+name = "Queues"
+srcDir = "tests"
+globs = ["Queues.+"]
+
+[[lean_lib]]
+# The field reliability: reliability of systems.
+name = "Reliability"
+srcDir = "tests"
+globs = ["Reliability.+"]
+
+[[lean_lib]]
+# The field codes: binary words and coding bounds.
+name = "Codes"
+srcDir = "tests"
+globs = ["Codes.+"]
+
+[[lean_lib]]
+# The field higherfunctions: higher transcendental functions.
+name = "HigherFunctions"
+srcDir = "tests"
+globs = ["HigherFunctions.+"]
+
+[[lean_lib]]
+# The field summability: summation methods and sequences.
+name = "Summability"
+srcDir = "tests"
+globs = ["Summability.+"]
+
+[[lean_lib]]
+# The field integralequations: linear integral equations.
+name = "IntegralEquations"
+srcDir = "tests"
+globs = ["IntegralEquations.+"]
+
+[[lean_lib]]
+# The field classicalpdes: classical PDEs in one space dimension.
+name = "ClassicalPdes"
+srcDir = "tests"
+globs = ["ClassicalPdes.+"]
+
+[[lean_lib]]
+# The field economics: elasticities, production functions, inequality.
+name = "Economics"
+srcDir = "tests"
+globs = ["Economics.+"]
+
+[[lean_lib]]
+# The field extremes: extreme value theory.
+name = "Extremes"
+srcDir = "tests"
+globs = ["Extremes.+"]
+
+[[lean_lib]]
+# The field games: two-person zero-sum games.
+name = "Games"
+srcDir = "tests"
+globs = ["Games.+"]
+
+[[lean_lib]]
+# The field regression: simple linear regression.
+name = "Regression"
+srcDir = "tests"
+globs = ["Regression.+"]
+
+[[lean_lib]]
+# The field bayesian: conjugate updating.
+name = "Bayesian"
+srcDir = "tests"
+globs = ["Bayesian.+"]
+
+[[lean_lib]]
+# The field majorization: majorization of real vectors.
+name = "Majorization"
+srcDir = "tests"
+globs = ["Majorization.+"]
+
+[[lean_lib]]
+# The field odes: classical ordinary differential equations.
+name = "Odes"
+srcDir = "tests"
+globs = ["Odes.+"]
+
+[[lean_lib]]
+# The field randomwalks: random walks and Brownian motion.
+name = "RandomWalks"
+srcDir = "tests"
+globs = ["RandomWalks.+"]
+
+[[lean_lib]]
+# The field functionsequences: sequences of functions.
+name = "FunctionSequences"
+srcDir = "tests"
+globs = ["FunctionSequences.+"]
+
+[[lean_lib]]
+# The field concentration: tail bounds and sample complexity.
+name = "Concentration"
+srcDir = "tests"
+globs = ["Concentration.+"]
+
+[[lean_lib]]
+# The field channels: channel capacities and rate distortion.
+name = "Channels"
+srcDir = "tests"
+globs = ["Channels.+"]
+
+[[lean_lib]]
+# The field actuarial: life contingencies.
+name = "Actuarial"
+srcDir = "tests"
+globs = ["Actuarial.+"]
+
+[[lean_lib]]
+# The field epidemics: compartmental epidemic models.
+name = "Epidemics"
+srcDir = "tests"
+globs = ["Epidemics.+"]
+
+[[lean_lib]]
+# The field triangles: triangles by their sides, regular polygons.
+name = "Triangles"
+srcDir = "tests"
+globs = ["Triangles.+"]
+
+[[lean_lib]]
+# The field solids: volumes and surface areas.
+name = "Solids"
+srcDir = "tests"
+globs = ["Solids.+"]
+
+[[lean_lib]]
+# The field analyticnumbertheory: the distribution of primes.
+name = "AnalyticNumberTheory"
+srcDir = "tests"
+globs = ["AnalyticNumberTheory.+"]
+
+[[lean_lib]]
+# The field collatz: the 3n+1 map.
+name = "Collatz"
+srcDir = "tests"
+globs = ["Collatz.+"]
+
+[[lean_lib]]
+# The field variations: calculus of variations.
+name = "Variations"
+srcDir = "tests"
+globs = ["Variations.+"]
+
+[[lean_lib]]
+# The field quadratics: quadratic and cubic polynomials by coefficients.
+name = "Quadratics"
+srcDir = "tests"
+globs = ["Quadratics.+"]
+
+[[lean_lib]]
+# The field classicalprobability: classical problems.
+name = "ClassicalProbability"
+srcDir = "tests"
+globs = ["ClassicalProbability.+"]
+
+[[lean_lib]]
+# The field cryptography: RSA and discrete logarithms.
+name = "Cryptography"
+srcDir = "tests"
+globs = ["Cryptography.+"]
+
+[[lean_lib]]
+# The field fractals: self-similar sets.
+name = "Fractals"
+srcDir = "tests"
+globs = ["Fractals.+"]
+
+[[lean_lib]]
+# The field diophantine: Diophantine equations.
+name = "Diophantine"
+srcDir = "tests"
+globs = ["Diophantine.+"]
+
+[[lean_lib]]
+# The field mechanics: classical mechanics.
+name = "Mechanics"
+srcDir = "tests"
+globs = ["Mechanics.+"]
+
+[[lean_lib]]
+# The field inventory: inventory models.
+name = "Inventory"
+srcDir = "tests"
+globs = ["Inventory.+"]
+
+[[lean_lib]]
+# The field algorithms: analysis of algorithms.
+name = "Algorithms"
+srcDir = "tests"
+globs = ["Algorithms.+"]
+
+[[lean_lib]]
+# The field populationgenetics: population genetics.
+name = "PopulationGenetics"
+srcDir = "tests"
+globs = ["PopulationGenetics.+"]
+
+[[lean_lib]]
+# The field waves: waves and optics.
+name = "Waves"
+srcDir = "tests"
+globs = ["Waves.+"]
+
+[[lean_lib]]
+# The field relativity: special relativity.
+name = "Relativity"
+srcDir = "tests"
+globs = ["Relativity.+"]
+
+[[lean_lib]]
+# The standing context of the running text.
+name = "StandingContext"
+srcDir = "tests"
+globs = ["StandingContext.+"]
+
+[[lean_lib]]
+# The notions block of an appendix, read first.
+name = "NotionsFirst"
+srcDir = "tests"
+globs = ["NotionsFirst.+"]
+
+[[lean_lib]]
+# Conditions in binders, with the core vocabulary.
+name = "Conditions"
+srcDir = "tests"
+globs = ["Conditions.+"]
+
+[[lean_lib]]
+# Pairs in sets of pairs, notations for pairs, and sums over the elements of a finite set.
+name = "Pairs"
+srcDir = "tests"
+globs = ["Pairs.+"]
+
+[[lean_lib]]
+# Every Lean declaration that a field of the vocabulary names, with the type the field gives it
+# (generated: `lake exe glossary --models > tests/ModelsCheck/Check.lean`).
+name = "ModelsCheck"
+srcDir = "tests"
+globs = ["ModelsCheck.+"]
+
+[[lean_lib]]
+# The field linearsystems: matrices applied to vectors, the order of vectors, Farkas's lemma.
+name = "LinearSystems"
+srcDir = "tests"
+globs = ["LinearSystems.+"]
+
+[[lean_lib]]
+# The field randomvectors: random vectors, equality in distribution and independence.
+name = "RandomVectors"
+srcDir = "tests"
+globs = ["RandomVectors.+"]
+
+[[lean_lib]]
+# Recursive definitions of sequences, functions and families.
+name = "Recursion"
+srcDir = "tests"
+globs = ["Recursion.+"]
+
+[[lean_lib]]
+# The field populationdynamics: population models.
+name = "PopulationDynamics"
+srcDir = "tests"
+globs = ["PopulationDynamics.+"]
+
+[[lean_lib]]
+# The field circuits: electric circuits.
+name = "Circuits"
+srcDir = "tests"
+globs = ["Circuits.+"]
+
+[[lean_lib]]
+# The field thermodynamics: thermodynamics.
+name = "Thermodynamics"
+srcDir = "tests"
+globs = ["Thermodynamics.+"]
+
+[[lean_lib]]
+# The field sphericalgeometry: geometry on the sphere.
+name = "SphericalGeometry"
+srcDir = "tests"
+globs = ["SphericalGeometry.+"]
+
+[[lean_lib]]
+# The field floatingpoint: floating-point arithmetic.
+name = "FloatingPoint"
+srcDir = "tests"
+globs = ["FloatingPoint.+"]
+
+[[lean_lib]]
+# The field latticepoints: lattice points.
+name = "LatticePoints"
+srcDir = "tests"
+globs = ["LatticePoints.+"]
+
+[[lean_lib]]
+# The field combinatorialgames: impartial games.
+name = "CombinatorialGames"
+srcDir = "tests"
+globs = ["CombinatorialGames.+"]
+
+[[lean_lib]]
+# The field kinetics: chemical kinetics.
+name = "Kinetics"
+srcDir = "tests"
+globs = ["Kinetics.+"]
+
+[[lean_lib]]
+# The field fluids: fluid mechanics.
+name = "Fluids"
+srcDir = "tests"
+globs = ["Fluids.+"]
+
+[[lean_lib]]
+# The field quantum: elementary quantum mechanics.
+name = "Quantum"
+srcDir = "tests"
+globs = ["Quantum.+"]
+
+[[lean_lib]]
+# The field designs: combinatorial designs.
+name = "Designs"
+srcDir = "tests"
+globs = ["Designs.+"]
+
+[[lean_lib]]
+# The field diagnostictests: diagnostic tests and 2x2 tables.
+name = "DiagnosticTests"
+srcDir = "tests"
+globs = ["DiagnosticTests.+"]
+
+[[lean_lib]]
+# The field signals: signals and filters.
+name = "Signals"
+srcDir = "tests"
+globs = ["Signals.+"]
+
+[[lean_lib]]
+# The field voting: voting and apportionment.
+name = "Voting"
+srcDir = "tests"
+globs = ["Voting.+"]
+
+[[lean_lib]]
+# The field materials: mechanics of materials.
+name = "Materials"
+srcDir = "tests"
+globs = ["Materials.+"]
+
+[[lean_lib]]
+# The field astronomy: astronomy.
+name = "Astronomy"
+srcDir = "tests"
+globs = ["Astronomy.+"]
+
+[[lean_lib]]
+# The field electromagnetism: electromagnetism.
+name = "Electromagnetism"
+srcDir = "tests"
+globs = ["Electromagnetism.+"]
+
+[[lean_lib]]
+# The field polyhedra: polyhedra.
+name = "Polyhedra"
+srcDir = "tests"
+globs = ["Polyhedra.+"]
+
+[[lean_lib]]
+# The field betting: betting and odds.
+name = "Betting"
+srcDir = "tests"
+globs = ["Betting.+"]
+
+[[lean_lib]]
+# The field surfaces: surfaces.
+name = "Surfaces"
+srcDir = "tests"
+globs = ["Surfaces.+"]
+
+[[lean_lib]]
+# The field graphcounts: counting in graph theory.
+name = "GraphCounts"
+srcDir = "tests"
+globs = ["GraphCounts.+"]
+
+[[lean_lib]]
+# The field kinematics: kinematics and collisions.
+name = "Kinematics"
+srcDir = "tests"
+globs = ["Kinematics.+"]
+
+[[lean_lib]]
+# The field optics: optics.
+name = "Optics"
+srcDir = "tests"
+globs = ["Optics.+"]
+
+[[lean_lib]]
+# The field pharmacokinetics: pharmacokinetics.
+name = "Pharmacokinetics"
+srcDir = "tests"
+globs = ["Pharmacokinetics.+"]
+
+[[lean_lib]]
+# The field macroeconomics: macroeconomics.
+name = "Macroeconomics"
+srcDir = "tests"
+globs = ["Macroeconomics.+"]
+
+[[lean_lib]]
+# The field acoustics: acoustics.
+name = "Acoustics"
+srcDir = "tests"
+globs = ["Acoustics.+"]
+
+[[lean_lib]]
+# The field ratings: rating systems.
+name = "Ratings"
+srcDir = "tests"
+globs = ["Ratings.+"]
+
+[[lean_lib]]
+# The field learning: machine learning.
+name = "Learning"
+srcDir = "tests"
+globs = ["Learning.+"]
+
+[[lean_lib]]
+# The field calendar: the Gregorian calendar.
+name = "Calendar"
+srcDir = "tests"
+globs = ["Calendar.+"]
+
+[[lean_lib]]
+# The field crystallography: crystallography.
+name = "Crystallography"
+srcDir = "tests"
+globs = ["Crystallography.+"]
+
+[[lean_lib]]
+# The field mapprojections: map projections.
+name = "MapProjections"
+srcDir = "tests"
+globs = ["MapProjections.+"]
+
+[[lean_lib]]
+# The field music: mathematics of music.
+name = "Music"
+srcDir = "tests"
+globs = ["Music.+"]
+
+[[lean_lib]]
+# The field fixedincome: fixed income.
+name = "FixedIncome"
+srcDir = "tests"
+globs = ["FixedIncome.+"]
+
+[[lean_lib]]
+# The field options: options and forwards.
+name = "Options"
+srcDir = "tests"
+globs = ["Options.+"]
+
+[[lean_lib]]
+# The field poissonprocesses: Poisson processes.
+name = "PoissonProcesses"
+srcDir = "tests"
+globs = ["PoissonProcesses.+"]
+
+[[lean_lib]]
+# The field surveysampling: survey sampling.
+name = "SurveySampling"
+srcDir = "tests"
+globs = ["SurveySampling.+"]
+
+[[lean_lib]]
+# The field convergence: convergence acceleration.
+name = "Convergence"
+srcDir = "tests"
+globs = ["Convergence.+"]
+
+[[lean_lib]]
+# The field finitefields: finite fields.
+name = "FiniteFields"
+srcDir = "tests"
+globs = ["FiniteFields.+"]
+
+[[lean_lib]]
+# The field liealgebras: simple Lie algebras.
+name = "LieAlgebras"
+srcDir = "tests"
+globs = ["LieAlgebras.+"]
+
+[[lean_lib]]
+# The field words: words and necklaces.
+name = "Words"
+srcDir = "tests"
+globs = ["Words.+"]
+
+[[lean_lib]]
+# The field orbits: orbital mechanics.
+name = "Orbits"
+srcDir = "tests"
+globs = ["Orbits.+"]
+
+[[lean_lib]]
+# The field variograms: variogram models.
+name = "Variograms"
+srcDir = "tests"
+globs = ["Variograms.+"]
+
+[[lean_lib]]
+# The field traffic: traffic flow.
+name = "Traffic"
+srcDir = "tests"
+globs = ["Traffic.+"]
+
+[[lean_lib]]
+# The field geometricprobability: geometric probability.
+name = "GeometricProbability"
+srcDir = "tests"
+globs = ["GeometricProbability.+"]
+
+[[lean_lib]]
+# The field randomvariables: real random variables, expectations and probabilities.
+name = "RandomVariables"
+srcDir = "tests"
+globs = ["RandomVariables.+"]
+
+[[lean_lib]]
+# The default vocabulary: every field.
+name = "Default"
+srcDir = "tests"
+globs = ["Default.+"]
+
+[[lean_lib]]
+# The notions of definitions that are not read: adjectives and nouns taken as given.
+name = "Defined"
+srcDir = "tests"
+globs = ["Defined.+"]
+
+[[lean_lib]]
+# Groups, rings, fields, vector spaces and spaces with their elements.
+name = "Structures"
+srcDir = "tests"
+globs = ["Structures.+"]

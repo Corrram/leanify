@@ -1,0 +1,554 @@
+import Mathlib.Analysis.LocallyConvex.Barrelled
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.DedekindDomain.Basic
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.RingTheory.Valuation.ValuationRing
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Topology.Irreducible
+import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+import Mathlib.Algebra.Order.Archimedean.Defs
+import Mathlib.RingTheory.PrincipalIdealDomain
+import Mathlib.FieldTheory.IsSepClosed
+import Mathlib.Order.ModularLattice
+import Mathlib.RingTheory.Jacobson.Ring
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.Topology.MetricSpace.Ultra.Basic
+import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+import Mathlib.RingTheory.Flat.Basic
+import Mathlib.Algebra.Module.Torsion.Free
+import Mathlib.Order.Heyting.Basic
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Topology.Separation.Hausdorff
+import Mathlib.Topology.Connected.Basic
+import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Topology.MetricSpace.Isometry
+import Mathlib.Topology.Homeomorph.Defs
+import Mathlib.Algebra.Group.Hom.Defs
+import Mathlib.Algebra.Ring.Hom.Defs
+import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Order.Bounds.Defs
+import Mathlib.Order.Monotone.Defs
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.GroupTheory.Subgroup.Simple
+import Mathlib.GroupTheory.Finiteness
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.GroupTheory.Solvable
+import Mathlib.GroupTheory.FinitelyPresentedGroup
+import Mathlib.RingTheory.LocalRing.Defs
+import Mathlib.RingTheory.Noetherian.Defs
+import Mathlib.RingTheory.Artinian.Defs
+import Mathlib.RingTheory.Ideal.Span
+import Mathlib.RingTheory.UniqueFactorizationDomain.Defs
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.Perfect
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.RingTheory.SimpleRing.Defs
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.Topology.Bases
+import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.Connected.TotallyDisconnected
+import Mathlib.Topology.Connected.PathConnected
+import Mathlib.Topology.Connected.LocallyConnected
+import Mathlib.Topology.MetricSpace.Polish
+import Mathlib.Topology.Metrizable.Basic
+import Mathlib.Topology.Compactness.SigmaCompact
+import Mathlib.Topology.Compactness.Lindelof
+import Mathlib.Topology.MetricSpace.ProperSpace
+import Mathlib.Topology.Algebra.Module.LocallyConvex
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Algebra.Lie.Nilpotent
+import Mathlib.Algebra.Lie.Solvable
+import Mathlib.Order.BooleanAlgebra.Defs
+import Mathlib.Order.CompleteLattice.Defs
+import Mathlib.MeasureTheory.MeasurableSpace.Defs
+import Mathlib.LinearAlgebra.FreeModule.Basic
+import Mathlib.Algebra.Module.Projective
+import Mathlib.Topology.Algebra.Ring.Basic
+import Mathlib.Algebra.Algebra.Subalgebra.Basic
+import Mathlib.Algebra.Algebra.Equiv
+import Mathlib.GroupTheory.Index
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Algebra.Group.Commutator
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.Algebra.Ring.Subring.Defs
+import Mathlib.GroupTheory.QuotientGroup.Defs
+import Mathlib.RingTheory.Ideal.Quotient.Defs
+import Mathlib.RingTheory.Ideal.Maximal
+import Mathlib.RingTheory.Ideal.Prime
+import Mathlib.RingTheory.Nilpotent.Defs
+import Mathlib.Algebra.Prime.Defs
+import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import Mathlib.Topology.MetricSpace.Lipschitz
+
+/-! # The meaning of the field `types`
+
+The constants of the field are written for every type with the classes they need. Each
+is Mathlib's notion: where Mathlib has it as notation (`x * y`) or with the structure as
+an instance (`IsOpen`), the declaration here names it, as an abbreviation that the
+statements of claims write out (`Leanify.Translate.tidy`), so that a claim reads
+`(g * h)⁻¹ = h⁻¹ * g⁻¹` and `IsOpen[τ] U`. -/
+
+namespace Leanify.Types
+
+variable {α : Type}
+
+abbrev mul [Mul α] (x y : α) : α := x * y
+abbrev inv [Inv α] (x : α) : α := x⁻¹
+/-- `x ^ n` for a natural number `n` given as a real number (the claim asks that it is one). -/
+noncomputable abbrev npow [Monoid α] (x : α) (n : ℝ) : α := x ^ ⌊n⌋₊
+abbrev add [Add α] (x y : α) : α := x + y
+abbrev neg [Neg α] (x : α) : α := -x
+abbrev sub [Sub α] (x y : α) : α := x - y
+noncomputable abbrev dist [Dist α] (x y : α) : ℝ := Dist.dist x y
+
+/-! A topology that the article names (`Let $\tau$ be a topology on $X$`) is a variable
+`τ : TopologicalSpace α`, and every notion takes it as an argument. -/
+
+abbrev IsOpenIn (τ : TopologicalSpace α) (U : Set α) : Prop := @IsOpen α τ U
+abbrev IsClosedIn (τ : TopologicalSpace α) (U : Set α) : Prop := @IsClosed α τ U
+abbrev IsCompactIn (τ : TopologicalSpace α) (U : Set α) : Prop := @IsCompact α τ U
+abbrev DenseIn (τ : TopologicalSpace α) (U : Set α) : Prop := @Dense α τ U
+abbrev closureIn (τ : TopologicalSpace α) (U : Set α) : Set α := @closure α τ U
+abbrev interiorIn (τ : TopologicalSpace α) (U : Set α) : Set α := @interior α τ U
+/-- `τ` is finer than `σ`: every `σ`-open set is `τ`-open (Mathlib's order of topologies). -/
+abbrev Finer (τ σ : TopologicalSpace α) : Prop := τ ≤ σ
+abbrev HausdorffIn (τ : TopologicalSpace α) : Prop := @T2Space α τ
+abbrev CompactIn (τ : TopologicalSpace α) : Prop := @CompactSpace α τ
+abbrev ConnectedIn (τ : TopologicalSpace α) : Prop := @ConnectedSpace α τ
+abbrev DiscreteIn (τ : TopologicalSpace α) : Prop := @DiscreteTopology α τ
+
+/-! Normed and inner product spaces are over the real numbers; an order is the type's. -/
+
+noncomputable abbrev norm [Norm α] (x : α) : ℝ := ‖x‖
+/-- `c • x` for a real number `c`. -/
+noncomputable abbrev smul [NormedAddCommGroup α] [NormedSpace ℝ α] (c : ℝ) (x : α) : α := c • x
+/-- The inner product, with real values. -/
+noncomputable abbrev inner [NormedAddCommGroup α] [InnerProductSpace ℝ α] (x y : α) : ℝ := Inner.inner ℝ x y
+/-- The multiple of an element of a module by a scalar of its ring. -/
+abbrev smulOf {β : Type} [Ring β] [AddCommGroup α] [Module β α] (c : β) (x : α) : α := c • x
+/-- The inner product of an inner product space over the real or the complex numbers, with
+values in its scalars. -/
+noncomputable abbrev innerOver {β : Type} [RCLike β] [NormedAddCommGroup α] [InnerProductSpace β α] (x y : α) : β :=
+  Inner.inner β x y
+/-- A complex number, where the compiler asks that the type has one. -/
+def complexZero : ℂ := 0
+/-- The bracket of a Lie ring. -/
+abbrev bracket [LieRing α] (x y : α) : α := ⁅x, y⁆
+/-- The join and the meet of two elements of a lattice. -/
+abbrev sup [Lattice α] (x y : α) : α := x ⊔ y
+abbrev inf [Lattice α] (x y : α) : α := x ⊓ y
+
+/-- The star of an element of a ring with a star (`a^*`). -/
+abbrev star [Ring α] [StarRing α] (x : α) : α := Star.star x
+abbrev le [LE α] (x y : α) : Prop := x ≤ y
+abbrev lt [LT α] (x y : α) : Prop := x < y
+
+/-! A sequence of elements of a type is a function of the numbers that is meant at the
+natural numbers, `x 0, x 1, …` (as a sequence of real numbers is in the core): each notion
+is Mathlib's of the sequence `fun n : ℕ => x n`, and says nothing of the other values. -/
+
+/-- The sequence converges to `a` (Mathlib's `Filter.Tendsto` along `atTop`). -/
+def SeqTendsto [TopologicalSpace α] (x : ℝ → α) (a : α) : Prop :=
+  Filter.Tendsto (fun n : ℕ => x (n : ℝ)) Filter.atTop (nhds a)
+/-- A Cauchy sequence of a metric space (Mathlib's `CauchySeq`). -/
+def IsCauchySeq [MetricSpace α] (x : ℝ → α) : Prop := CauchySeq fun n : ℕ => x (n : ℝ)
+/-- The terms of the sequence lie in a ball (Mathlib's `Bornology.IsBounded` of their set). -/
+def SeqBounded [MetricSpace α] (x : ℝ → α) : Prop := Bornology.IsBounded (Set.range fun n : ℕ => x (n : ℝ))
+
+/-! The maps between two types are functions `f : α → β`. A homomorphism is one that is the
+map of a homomorphism of Mathlib, which is a structure of its own there (`G →* H`). -/
+
+variable {β : Type}
+
+/-- The set of the values of a map (Mathlib's `Set.range`, with the domain first). -/
+abbrev range (f : α → β) : Set β := Set.range f
+/-- A map of metric spaces that keeps the distances (Mathlib's `Isometry`, which asks for
+less than a metric). -/
+abbrev IsIsometry [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := Isometry f
+/-- A uniformly continuous map of metric spaces (Mathlib's `UniformContinuous`, of the
+uniform structures of the metrics). -/
+abbrev IsUniformContinuous [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := UniformContinuous f
+/-- A linear map between normed spaces over the real numbers (Mathlib's `IsLinearMap ℝ`). -/
+abbrev IsLinear [NormedAddCommGroup α] [NormedSpace ℝ α] [NormedAddCommGroup β] [NormedSpace ℝ β]
+    (f : α → β) : Prop := IsLinearMap ℝ f
+/-! Of the subsets of a module: the ring of the scalars is written out (`IsSubspace K U`),
+since no argument names it. -/
+
+/-- A subset that is a submodule: a linear subspace. -/
+def IsSubspace (β : Type) [Ring β] [AddCommGroup α] [Module β α] (U : Set α) : Prop :=
+  ∃ p : Submodule β α, (p : Set α) = U
+/-- The span of a subset, as a set. -/
+def spanOf (β : Type) [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Set α := (Submodule.span β s : Set α)
+/-- The elements of a subset are linearly independent. -/
+def IsLinearIndep (β : Type) [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Prop :=
+  LinearIndependent β (fun x : s => (x : α))
+/-- A basis as a subset: linearly independent, and its span is the whole module. -/
+def IsBasis (β : Type) [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Prop :=
+  LinearIndependent β (fun x : s => (x : α)) ∧ Submodule.span β s = ⊤
+/-- The dimension of the span of a subset (of the whole module: of the module); `0` where
+it is infinite, as Mathlib's `Module.finrank`. -/
+noncomputable def dimOf (β : Type) [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : ℝ :=
+  (Module.finrank β (Submodule.span β s) : ℝ)
+/-- A linear map between two modules over the same ring (Mathlib's `IsLinearMap`). -/
+abbrev IsLinearOver {γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β]
+    (f : α → β) : Prop := IsLinearMap γ f
+/-- `f` is the map of a homomorphism of monoids. -/
+def IsMonoidHom [Monoid α] [Monoid β] (f : α → β) : Prop := ∃ φ : α →* β, ⇑φ = f
+/-- `f` is the map of a homomorphism of groups. -/
+def IsGroupHom [Group α] [Group β] (f : α → β) : Prop := ∃ φ : α →* β, ⇑φ = f
+/-- `f` is the map of a homomorphism of rings. -/
+def IsRingHom [Ring α] [Ring β] (f : α → β) : Prop := ∃ φ : α →+* β, ⇑φ = f
+
+/-- `f` is the map of a homomorphism of algebras over the same ring. -/
+def IsAlgHom {γ : Type} [CommRing γ] [Ring α] [Algebra γ α] [Ring β] [Algebra γ β] (f : α → β) : Prop :=
+  ∃ φ : α →ₐ[γ] β, ⇑φ = f
+/-- A subset that is a subalgebra. -/
+def IsSubalgebra (β : Type) [CommRing β] [Ring α] [Algebra β α] (U : Set α) : Prop :=
+  ∃ S : Subalgebra β α, (S : Set α) = U
+
+/-! Of two types: a relation of the types themselves, which no argument names; both are
+written out (`GroupIso G H`). -/
+
+/-- Two groups are isomorphic: there is an isomorphism of groups between them (Mathlib's
+`G ≃* H`). -/
+def GroupIso (α β : Type) [Group α] [Group β] : Prop := Nonempty (α ≃* β)
+/-- Two rings are isomorphic (Mathlib's `R ≃+* S`). -/
+def RingIso (α β : Type) [Ring α] [Ring β] : Prop := Nonempty (α ≃+* β)
+/-- Two topological spaces are homeomorphic (Mathlib's `X ≃ₜ Y`). -/
+def Homeomorphic (α β : Type) [TopologicalSpace α] [TopologicalSpace β] : Prop := Nonempty (α ≃ₜ β)
+/-- Two metric spaces are isometric: there is a bijective isometry between them (Mathlib's
+`X ≃ᵢ Y`). -/
+def Isometric (α β : Type) [MetricSpace α] [MetricSpace β] : Prop := Nonempty (α ≃ᵢ β)
+/-- Two modules over the same ring are isomorphic (Mathlib's `V ≃ₗ[K] W`). -/
+def LinearIso (α β γ : Type) [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] : Prop :=
+  Nonempty (α ≃ₗ[γ] β)
+
+/-- Two algebras over the same ring are isomorphic (Mathlib's `A ≃ₐ[K] B`). -/
+def AlgIso (α β γ : Type) [CommRing γ] [Ring α] [Algebra γ α] [Ring β] [Algebra γ β] : Prop :=
+  Nonempty (α ≃ₐ[γ] β)
+
+/-! Subgroups, ideals and subrings are subsets, as subspaces are: a set of elements `H : Set
+G` that is the set of a `Subgroup G` of Mathlib. So `x ∈ H`, `H ⊆ K`, `H ∩ K` and `φ(H)` are
+said of it as of every set, and a proof takes Mathlib's subgroup out of the hypothesis
+(`obtain ⟨K, rfl⟩ := h`). -/
+
+/-- A subset that is a subgroup. -/
+def IsSubgroup [Group α] (H : Set α) : Prop := ∃ K : Subgroup α, (K : Set α) = H
+/-- `N` is a normal subgroup of `K`: a subgroup inside `K` that the conjugation by every
+element of `K` keeps. Of the whole group it is a normal subgroup of Mathlib
+(`isNormalIn_univ`). -/
+def IsNormalIn [Group α] (K N : Set α) : Prop :=
+  IsSubgroup N ∧ N ⊆ K ∧ ∀ k ∈ K, ∀ n ∈ N, k * n * k⁻¹ ∈ N
+/-- The elements of a set that commute with all its elements: of the whole group, its centre
+(the set of Mathlib's `Subgroup.center`), and of a subgroup, the centre of that subgroup. -/
+def centerOf [Mul α] (S : Set α) : Set α := {z | z ∈ S ∧ ∀ g ∈ S, g * z = z * g}
+/-- The number of elements of a set, `0` where it is infinite (Mathlib's `Set.ncard`): of the
+whole type, its order (`Nat.card`). -/
+noncomputable def cardOf (S : Set α) : ℝ := (S.ncard : ℝ)
+/-- The order of an element, `0` where it is infinite (Mathlib's `orderOf`). -/
+noncomputable def orderOfElt [Monoid α] (x : α) : ℝ := (orderOf x : ℝ)
+/-- The index of the subgroup `H` in the subgroup `K` (in the whole group: Mathlib's
+`Subgroup.index`), `0` where it is infinite. The claim asks that both are subgroups; the
+subgroups are the ones that the sets generate, which are the sets themselves then. -/
+noncomputable def indexIn [Group α] (K H : Set α) : ℝ :=
+  ((Subgroup.closure H).relIndex (Subgroup.closure K) : ℝ)
+/-- The subgroup that a set generates, as a set (Mathlib's `Subgroup.closure`). -/
+def generatedBy [Group α] (S : Set α) : Set α := (Subgroup.closure S : Set α)
+/-- The commutator of two elements of a group (Mathlib's `⁅g, h⁆`, which is this product
+by definition, with `open scoped commutatorElement`). -/
+abbrev commutatorOf [Group α] (g h : α) : α := g * h * g⁻¹ * h⁻¹
+/-- `I` is an ideal of `S`: an additive subgroup inside `S` that the multiplication by every
+element of `S`, from the left and from the right, keeps. Of the whole of a commutative ring
+it is an `Ideal` of Mathlib (`isIdealOf_univ`). -/
+def IsIdealOf [Ring α] (S I : Set α) : Prop :=
+  (∃ J : AddSubgroup α, (J : Set α) = I) ∧ I ⊆ S ∧ ∀ s ∈ S, ∀ a ∈ I, s * a ∈ I ∧ a * s ∈ I
+/-- A prime ideal of `S`, a commutative ring: not all of `S`, and with a product it has a
+factor. -/
+def IsPrimeIdealOf [CommRing α] (S I : Set α) : Prop :=
+  IsIdealOf S I ∧ I ≠ S ∧ ∀ a ∈ S, ∀ b ∈ S, a * b ∈ I → a ∈ I ∨ b ∈ I
+/-- A maximal ideal of `S`: not all of `S`, and no ideal of `S` lies strictly between. -/
+def IsMaximalIdealOf [CommRing α] (S I : Set α) : Prop :=
+  IsIdealOf S I ∧ I ≠ S ∧ ∀ J : Set α, IsIdealOf S J → I ⊆ J → J = I ∨ J = S
+/-- The ideal that a set generates, as a set (Mathlib's `Ideal.span`). -/
+def idealOf [CommRing α] (S : Set α) : Set α := (Ideal.span S : Set α)
+/-- A subset of a ring that is a subring. -/
+def IsSubring [Ring α] (S : Set α) : Prop := ∃ T : Subring α, (T : Set α) = S
+/-- An element of a monoid with an inverse (Mathlib's `IsUnit`). -/
+abbrev IsUnitOf [Monoid α] (x : α) : Prop := IsUnit x
+/-- `x` is a unit of `S`: an element of `S` with an inverse in `S`. Of the whole monoid it is
+Mathlib's `IsUnit` (`isUnitIn_univ`). -/
+def IsUnitIn [Monoid α] (S : Set α) (x : α) : Prop := x ∈ S ∧ ∃ y ∈ S, x * y = 1 ∧ y * x = 1
+/-- An element of a ring some power of which is `0` (Mathlib's `IsNilpotent`). -/
+abbrev IsNilpotentOf [Ring α] (x : α) : Prop := IsNilpotent x
+/-- An irreducible element of a monoid (Mathlib's `Irreducible`). -/
+abbrev IsIrreducibleOf [Monoid α] (x : α) : Prop := Irreducible x
+/-- A prime element of a commutative ring (Mathlib's `Prime`). -/
+abbrev IsPrimeOf [CommRing α] (x : α) : Prop := Prime x
+
+/-- A subset that is the subgroup that one element generates (Mathlib's `Subgroup.zpowers`): a
+cyclic subgroup. -/
+def IsCyclicSet [Group α] (H : Set α) : Prop := ∃ g : α, (Subgroup.zpowers g : Set α) = H
+/-- A set with finitely many elements (Mathlib's `Set.Finite`). -/
+abbrev IsFiniteSet (S : Set α) : Prop := S.Finite
+
+variable {β : Type}
+
+/-- The kernel of a map of groups: the elements that it sends to `1` (of a homomorphism, the
+set of Mathlib's `MonoidHom.ker`). -/
+def kerOf [Group α] [Group β] (f : α → β) : Set α := {x | f x = 1}
+/-- The kernel of a map of additive groups (of rings, of modules): the elements that it sends
+to `0` (the set of Mathlib's `RingHom.ker`, `LinearMap.ker`). -/
+def kerZero [AddCommGroup α] [AddCommGroup β] (f : α → β) : Set α := {x | f x = 0}
+
+/-- The characteristic of a ring (Mathlib's `ringChar`). The ring is written out, since no
+argument names it. -/
+noncomputable def charOf (α : Type) [Ring α] : ℝ := (ringChar α : ℝ)
+/-- The characteristic of a subring, which is that of the ring: `\operatorname{char}(K)` of
+the whole ring or of a subring of it. The claim asks that the set is a subring. -/
+noncomputable def charOn [Ring α] (_ : Set α) : ℝ := (ringChar α : ℝ)
+/-- The sums `a + b` of an element of the one set and an element of the other: `I + J` of two
+ideals or subspaces (Mathlib's pointwise sum of sets). -/
+def setAdd [Add α] (s t : Set α) : Set α := {x | ∃ a ∈ s, ∃ b ∈ t, a + b = x}
+/-- The products `a * b` of an element of the one set and an element of the other: `HK` of two
+subgroups (Mathlib's pointwise product of sets). -/
+def setMul [Mul α] (s t : Set α) : Set α := {x | ∃ a ∈ s, ∃ b ∈ t, a * b = x}
+/-- The elements of a subset of an inner product space are orthonormal (Mathlib's
+`Orthonormal`, of the family of its elements). -/
+def IsOrthonormalSet [NormedAddCommGroup α] [InnerProductSpace ℝ α] (s : Set α) : Prop :=
+  Orthonormal ℝ (fun x : s => (x : α))
+/-- A Lipschitz map of metric spaces: with some constant (Mathlib's `LipschitzWith`). -/
+def IsLipschitz [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := ∃ K : NNReal, LipschitzWith K f
+/-- A contraction of metric spaces: Lipschitz with a constant less than `1`. -/
+def IsContraction [MetricSpace α] [MetricSpace β] (f : α → β) : Prop :=
+  ∃ K : NNReal, K < 1 ∧ LipschitzWith K f
+
+/-- A type whose elements are objects of another type: its inclusion. A set of objects that
+an article uses as a domain (`Let $f\colon A\to Y$ be a map`, for a subset `A`) is such a
+type; Lean's subtype of the set is one, with `Subtype.val`. -/
+class Incl (β : Type) (α : Type) where
+  /-- The object that an element of the domain is. -/
+  incl : α → β
+
+/-- The inclusion of a domain into the type of its objects. -/
+@[reducible] def inclOf {α β : Type} [Incl β α] : α → β := Incl.incl
+
+/-- The type `α` with the map `ι` is the domain of the set `A`: every element of `A` is
+`ι` of exactly one element of `α`, and of no other object. -/
+def IsDomainOf {α β : Type} (ι : α → β) (A : Set β) : Prop := Function.Injective ι ∧ Set.range ι = A
+
+/-- The elements of a set, as a type: Lean's subtype, with its inclusion (of a set `A`, the
+type `↥A`; of a subgroup `H`, the type `↥H`). -/
+@[reducible] instance subtypeIncl {β : Type} (p : β → Prop) : Incl β (Subtype p) := ⟨Subtype.val⟩
+
+/-- Lean's subtype of a set is its domain: what the reading of a set as a domain binds. -/
+theorem subtype_built {β : Type} (A : Set β) : IsDomainOf (inclOf : ↥A → β) A :=
+  ⟨Subtype.val_injective, Subtype.range_val⟩
+
+/-- A ring that is a field: Mathlib's `IsField`, as a class, so that it is said of a type
+that was bound as a ring (`$R/I$ is a field`). -/
+class IsAField (α : Type) [Ring α] : Prop where
+  isField : IsField α
+
+/-- The kernel of the map of a quotient group: `kerOf`, under the name that the reading of
+`$G/N$` uses, so that the type which that reading binds is known from a type which a
+sentence binds in words. -/
+def quotKer [Group α] [Group β] (f : α → β) : Set α := kerOf f
+/-- The kernel of the map of a quotient ring (`quotKer`). -/
+def quotKerZero [CommRing α] [CommRing β] (f : α → β) : Set α := kerZero f
+
+/-- Mathlib's quotient group with its map is a group with a surjective homomorphism whose
+kernel is the subgroup: what the reading of `$G/N$` binds. -/
+theorem quotientGroup_built [Group α] (K : Subgroup α) [K.Normal] :
+    IsGroupHom (QuotientGroup.mk : α → α ⧸ K) ∧ Function.Surjective (QuotientGroup.mk : α → α ⧸ K) ∧
+      quotKer (QuotientGroup.mk : α → α ⧸ K) = (K : Set α) :=
+  ⟨⟨QuotientGroup.mk' K, rfl⟩, QuotientGroup.mk_surjective, by
+    ext x; exact (QuotientGroup.eq_one_iff x)⟩
+
+/-- Mathlib's quotient ring with its map, in the same way. -/
+theorem quotientRing_built [CommRing α] (I : Ideal α) :
+    IsRingHom (Ideal.Quotient.mk I : α → α ⧸ I) ∧ Function.Surjective (Ideal.Quotient.mk I : α → α ⧸ I) ∧
+      quotKerZero (Ideal.Quotient.mk I : α → α ⧸ I) = (I : Set α) :=
+  ⟨⟨Ideal.Quotient.mk I, rfl⟩, Ideal.Quotient.mk_surjective, by
+    ext x; exact Ideal.Quotient.eq_zero_iff_mem⟩
+
+/-- The structures of Lean's subtype are those from the type around it: the topology of a
+subset is the one that its inclusion induces, its distances are those of the points, and a
+subgroup or a subring has the operations of the group or the ring. What the reading of a set
+as a domain says of the inclusion, for each structure that it binds the domain with. -/
+theorem subtype_embedding {β : Type} [TopologicalSpace β] (p : β → Prop) :
+    Topology.IsEmbedding (inclOf : Subtype p → β) := Topology.IsEmbedding.subtypeVal
+theorem subtype_isometry {β : Type} [MetricSpace β] (p : β → Prop) :
+    IsIsometry (inclOf : Subtype p → β) := isometry_subtype_coe
+theorem subgroup_incl_hom {β : Type} [Group β] (H : Subgroup β) :
+    IsGroupHom (inclOf : ↥H → β) := ⟨H.subtype, rfl⟩
+theorem subring_incl_hom {β : Type} [Ring β] (S : Subring β) :
+    IsRingHom (inclOf : ↥S → β) := ⟨S.subtype, rfl⟩
+
+/-- A type whose elements are the pairs of an object of `α` and an object of `β`: its two
+projections and its pairing. The product `$X\times Y$` of two types of an article is such a
+type; Lean's `α × β` is one. -/
+class Pairs (α β : Type) (γ : Type) where
+  /-- The first component of a pair. -/
+  fst : γ → α
+  /-- The second component of a pair. -/
+  snd : γ → β
+  /-- The pair of two objects. -/
+  pair : α → β → γ
+
+/-- The first projection of a product. -/
+@[reducible] def fstOf {γ α β : Type} [Pairs α β γ] : γ → α := Pairs.fst β
+/-- The second projection of a product. -/
+@[reducible] def sndOf {γ α β : Type} [Pairs α β γ] : γ → β := Pairs.snd α
+/-- The pairing of a product. -/
+@[reducible] def pairOf {γ α β : Type} [Pairs α β γ] : α → β → γ := Pairs.pair
+
+/-- The type `γ` with the maps `p₁`, `p₂` and `m` is the product of `α` and `β`: a pair has
+its two objects as components, and every element is the pair of its components. -/
+def IsProductOf {γ α β : Type} (p₁ : γ → α) (p₂ : γ → β) (m : α → β → γ) : Prop :=
+  (∀ a b, p₁ (m a b) = a) ∧ (∀ a b, p₂ (m a b) = b) ∧ ∀ c, m (p₁ c) (p₂ c) = c
+
+/-- Lean's product of two types, with its projections and its pairs. -/
+@[reducible] instance prodPairs (α β : Type) : Pairs α β (α × β) := ⟨Prod.fst, Prod.snd, Prod.mk⟩
+
+theorem prod_built {α β : Type} :
+    IsProductOf (fstOf (β := β) : α × β → α) (sndOf (α := α) : α × β → β) (pairOf : α → β → α × β) :=
+  ⟨fun _ _ => rfl, fun _ _ => rfl, fun _ => rfl⟩
+
+/-- The topology of a type with two projections is the product topology: the coarsest for
+which both projections are continuous. -/
+def IsProdTopology {γ α β : Type} [tγ : TopologicalSpace γ] [TopologicalSpace α] [TopologicalSpace β]
+    (p₁ : γ → α) (p₂ : γ → β) : Prop :=
+  tγ = TopologicalSpace.induced p₁ inferInstance ⊓ TopologicalSpace.induced p₂ inferInstance
+
+/-- The structures of Lean's product are those of its factors: the product topology, and the
+operations of two groups or two rings in each component (the projections are
+homomorphisms). -/
+theorem prod_topology {α β : Type} [TopologicalSpace α] [TopologicalSpace β] :
+    IsProdTopology (fstOf (β := β) : α × β → α) (sndOf (α := α) : α × β → β) := rfl
+theorem prod_fst_hom {α β : Type} [Group α] [Group β] :
+    IsGroupHom (fstOf (β := β) : α × β → α) := ⟨MonoidHom.fst α β, rfl⟩
+theorem prod_snd_hom {α β : Type} [Group α] [Group β] :
+    IsGroupHom (sndOf (α := α) : α × β → β) := ⟨MonoidHom.snd α β, rfl⟩
+theorem prod_fst_ringHom {α β : Type} [Ring α] [Ring β] :
+    IsRingHom (fstOf (β := β) : α × β → α) := ⟨RingHom.fst α β, rfl⟩
+theorem prod_snd_ringHom {α β : Type} [Ring α] [Ring β] :
+    IsRingHom (sndOf (α := α) : α × β → β) := ⟨RingHom.snd α β, rfl⟩
+
+/-- A relation that is a preorder, a partial order, a linear order or a strict partial order
+(Mathlib's `IsPreorder`, `IsPartialOrder`, `IsLinearOrder`, `IsStrictOrder`). -/
+abbrev IsPreorderRel (r : α → α → Prop) : Prop := IsPreorder α r
+abbrev IsPartialOrderRel (r : α → α → Prop) : Prop := IsPartialOrder α r
+abbrev IsLinearOrderRel (r : α → α → Prop) : Prop := IsLinearOrder α r
+abbrev IsStrictOrderRel (r : α → α → Prop) : Prop := IsStrictOrder α r
+
+/-- The sum of the real numbers `f x` over the elements `x` of a set (Mathlib's
+`∑ᶠ x ∈ S, f x`). The reading asks that the set is finite. -/
+noncomputable abbrev sumOver (S : Set α) (f : α → ℝ) : ℝ := ∑ᶠ x ∈ S, f x
+/-- The product of the real numbers `f x` over the elements `x` of a set (Mathlib's
+`∏ᶠ x ∈ S, f x`). The reading asks that the set is finite. -/
+noncomputable abbrev prodOver (S : Set α) (f : α → ℝ) : ℝ := ∏ᶠ x ∈ S, f x
+
+/-- The relation of a map: two elements have the same value. The reading of a quotient by
+an equivalence relation says with it which relation the map of the quotient has. -/
+def relKer {α β : Type} (f : α → β) : α → α → Prop := fun a b => f a = f b
+
+/-- An equivalence relation is the relation of a `Setoid` of Lean. -/
+theorem isEquivalence_iff {α : Type} {r : α → α → Prop} : Equivalence r ↔ ∃ s : Setoid α, s.r = r :=
+  ⟨fun h => ⟨⟨r, h⟩, rfl⟩, fun ⟨s, h⟩ => h ▸ s.iseqv⟩
+
+/-- Lean's quotient by an equivalence relation with its map: the map is onto, and two
+elements have the same class where they are related. -/
+theorem quotientSetoid_built {α : Type} (s : Setoid α) :
+    Function.Surjective (Quotient.mk s) ∧ relKer (Quotient.mk s) = s.r :=
+  ⟨fun q => Quot.exists_rep q,
+   funext fun _ => funext fun _ => propext ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩⟩
+
+/-- A relation that the article defines, where a quotient is taken by it: the relation
+itself. The reading writes it with the condition that the relation is an equivalence
+relation, which is then an obligation of the claim. -/
+@[reducible] def relOf {α : Type} (r : α → α → Prop) : α → α → Prop := r
+
+/-- Lean's quotient by a relation that is shown to be an equivalence relation. -/
+theorem quotientRel_built {α : Type} {r : α → α → Prop} (h : Equivalence r) :
+    Function.Surjective (Quotient.mk ⟨r, h⟩) ∧ relKer (Quotient.mk ⟨r, h⟩) = r :=
+  quotientSetoid_built ⟨r, h⟩
+
+/-! Of the whole type, these are Mathlib's notions. -/
+
+theorem isSubgroup_iff [Group α] {H : Set α} : IsSubgroup H ↔ ∃ K : Subgroup α, (K : Set α) = H := Iff.rfl
+
+theorem isSubring_iff [Ring α] {S : Set α} : IsSubring S ↔ ∃ T : Subring α, (T : Set α) = S := Iff.rfl
+
+theorem isNormalIn_univ [Group α] {N : Set α} :
+    IsNormalIn Set.univ N ↔ ∃ K : Subgroup α, K.Normal ∧ (K : Set α) = N := by
+  constructor
+  · rintro ⟨⟨K, rfl⟩, -, h⟩
+    exact ⟨K, ⟨fun n hn g => h g (Set.mem_univ g) n hn⟩, rfl⟩
+  · rintro ⟨K, hK, rfl⟩
+    exact ⟨⟨K, rfl⟩, Set.subset_univ _, fun k _ n hn => hK.conj_mem n hn k⟩
+
+theorem isUnitIn_univ [Monoid α] {x : α} : IsUnitIn Set.univ x ↔ IsUnit x := by
+  constructor
+  · rintro ⟨-, y, -, h1, h2⟩
+    exact ⟨⟨x, y, h1, h2⟩, rfl⟩
+  · rintro ⟨u, rfl⟩
+    exact ⟨Set.mem_univ _, ↑u⁻¹, Set.mem_univ _, u.mul_inv, u.inv_mul⟩
+
+theorem isIdealOf_univ [CommRing α] {I : Set α} :
+    IsIdealOf Set.univ I ↔ ∃ J : Ideal α, (J : Set α) = I := by
+  constructor
+  · rintro ⟨⟨J, rfl⟩, -, h⟩
+    exact ⟨{ carrier := J, add_mem' := J.add_mem, zero_mem' := J.zero_mem,
+             smul_mem' := fun c x hx => (h c (Set.mem_univ c) x hx).1 }, rfl⟩
+  · rintro ⟨J, rfl⟩
+    exact ⟨⟨J.toAddSubgroup, rfl⟩, Set.subset_univ _,
+      fun s _ a ha => ⟨J.mul_mem_left s ha, J.mul_mem_right s ha⟩⟩
+
+theorem isPrimeIdealOf_univ [CommRing α] {I : Set α} :
+    IsPrimeIdealOf Set.univ I ↔ ∃ J : Ideal α, J.IsPrime ∧ (J : Set α) = I := by
+  constructor
+  · rintro ⟨hI, hne, hmul⟩
+    obtain ⟨J, rfl⟩ := isIdealOf_univ.mp hI
+    exact ⟨J, Ideal.isPrime_iff.mpr ⟨fun h => hne (by rw [h]; rfl),
+      fun {x y} h => hmul x (Set.mem_univ x) y (Set.mem_univ y) h⟩, rfl⟩
+  · rintro ⟨J, hJ, rfl⟩
+    exact ⟨isIdealOf_univ.mpr ⟨J, rfl⟩,
+      fun h => hJ.ne_top ((Ideal.eq_top_iff_one J).mpr (show (1 : α) ∈ (J : Set α) from h ▸ Set.mem_univ 1)),
+      fun a _ b _ h => hJ.mem_or_mem h⟩
+
+theorem isMaximalIdealOf_univ [CommRing α] {I : Set α} :
+    IsMaximalIdealOf Set.univ I ↔ ∃ J : Ideal α, J.IsMaximal ∧ (J : Set α) = I := by
+  constructor
+  · rintro ⟨hI, hne, hmax⟩
+    obtain ⟨J, rfl⟩ := isIdealOf_univ.mp hI
+    refine ⟨J, ?_, rfl⟩
+    rw [Ideal.isMaximal_def]
+    refine ⟨fun h => hne (by rw [h]; rfl), fun K hK => ?_⟩
+    rcases hmax K (isIdealOf_univ.mpr ⟨K, rfl⟩) (SetLike.coe_subset_coe.mpr hK.le) with h | h
+    · exact absurd (SetLike.coe_injective h) hK.ne'
+    · exact SetLike.coe_injective (by rw [h]; rfl)
+  · rintro ⟨J, hJ, rfl⟩
+    refine ⟨isIdealOf_univ.mpr ⟨J, rfl⟩,
+      fun h => hJ.ne_top ((Ideal.eq_top_iff_one J).mpr (show (1 : α) ∈ (J : Set α) from h ▸ Set.mem_univ 1)),
+      fun S hS hle => ?_⟩
+    obtain ⟨K, rfl⟩ := isIdealOf_univ.mp hS
+    by_cases hK : K = ⊤
+    · right
+      rw [hK]
+      rfl
+    · left
+      rw [hJ.eq_of_le hK (SetLike.coe_subset_coe.mp hle)]
+
+end Leanify.Types

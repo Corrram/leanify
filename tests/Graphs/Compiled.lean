@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def Graphs.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["graphs"]
 
-#leanify_article Graphs "article.tex" "fnv1a64:d89b38e2644e823d" with Graphs.vocabulary
+#leanify_article Graphs "article.tex" "fnv1a64:1da34ac1a9a31162" with Graphs.vocabulary

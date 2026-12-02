@@ -1,0 +1,14 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% The fields that the preamble names are the fields that `leanify check` reads the article
+% with, where the command names none: here `types`, so a topological space is a type.
+
+\begin{lemma}\label{closed}
+Let $X$ be a topological space. If $X$ is Hausdorff, then every compact subset of $X$ is closed.
+\end{lemma}
+
+\end{document}

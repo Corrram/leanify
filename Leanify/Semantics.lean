@@ -13,18 +13,21 @@ namespace Leanify
 
 namespace Doc
 
-noncomputable def env (M : Model) (d : Doc) : Option (List (Val M.base)) := evalDefs M [] d.values
+noncomputable def env (M : Model) (d : Doc) : Option (List (Val M.base)) := evalDefs M d.typedDefs [] d.values
 
 def premisesOf (d : Doc) (k : Nat) : List Nat := (d.claims[k]?.map (·.premises)).getD []
 
+/-- Claim `k` is meaningful and true. A claim about types that the article binds
+(`Doc.typedClaims`) is what the model states for it, the statement that the translator
+wrote; every other claim is the meaning of its term. -/
 noncomputable def holds (M : Model) (d : Doc) (G : List (Val M.base)) (k : Nat) : Prop :=
   match d.claims[k]? with
-  | some c => Val.prop (denote M G [] c.body.sound)
+  | some c => if d.typedClaims.getD k false then M.typedClaims k else Val.prop (denote M G [] c.body.sound)
   | none => False
 
 noncomputable def welldef (M : Model) (d : Doc) (G : List (Val M.base)) (i : Nat) : Prop :=
   match d.values[i]? with
-  | some v => Val.prop (denote M G [] v.defined)
+  | some v => if d.typedDefs.getD i false then M.typedDefs i else Val.prop (denote M G [] v.defined)
   | none => False
 
 /-- Premises of verified claims are verified and of lower rank. -/

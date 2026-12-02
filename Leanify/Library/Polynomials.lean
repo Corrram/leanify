@@ -74,7 +74,27 @@ def vocab : Vocab where
     nounP phrase!"polynomial function" phrase!"polynomial functions",
     nounP phrase!"real polynomial" phrase!"real polynomials"]
   mods := [
+    -- (`$f\colon\mathbb{R}\to\mathbb{R}$ be a polynomial function`: the function of the signature)
+    mod phrase!"polynomial" true polyPred "given by a polynomial with real coefficients (Mathlib `Polynomial.eval`)",
+    -- (the real roots counted as a set: the zero polynomial has infinitely many)
+    mod phrase!"with at most $v$ real roots" false (close <| lamR fun n => lamT Ty.rfun (fun _ => tt) fun f =>
+        exR fun k => and (app2 (prim .cardIs) (lamR fun x => eq (app f x) (num 0)) k) (le k n))
+      "finitely many real roots, at most `n`",
+    mod phrase!"with exactly $v$ real roots" false (close <| lamR fun n => lamT Ty.rfun (fun _ => tt) fun f =>
+        app2 (prim .cardIs) (lamR fun x => eq (app f x) (num 0)) n)
+      "exactly `n` real roots",
+    mod phrase!"with at least $v$ real roots" false (close <| lamR fun n => lamT Ty.rfun (fun _ => tt) fun f =>
+        not (exR fun k => and (app2 (prim .cardIs) (lamR fun x => eq (app f x) (num 0)) k) (lt k n)))
+      "at least `n` real roots (or infinitely many)",
     mod phrase!"monic" true (withPoly monic) "leading coefficient 1 (Mathlib `Polynomial.Monic`)",
+    mod phrase!"with a real root" false (close <| lamT Ty.rfun (fun _ => tt) fun f => and (poly f) (exR fun x => eq (app f x) (num 0)))
+      "`p(x) = 0` for some real `x`",
+    mod phrase!"without real roots" false (close <| lamT Ty.rfun (fun _ => tt) fun f => and (poly f) (allR fun x => not (eq (app f x) (num 0))))
+      "`p(x) ≠ 0` for every real `x` (also `has no real roots`)",
+    mod phrase!"without real root" false (close <| lamT Ty.rfun (fun _ => tt) fun f => and (poly f) (allR fun x => not (eq (app f x) (num 0))))
+      "`p(x) ≠ 0` for every real `x`",
+    mod phrase!"without a real root" false (close <| lamT Ty.rfun (fun _ => tt) fun f => and (poly f) (allR fun x => not (eq (app f x) (num 0))))
+      "`p(x) ≠ 0` for every real `x`",
     mod phrase!"quadratic" true (ofDegree 2) "a polynomial of degree 2",
     mod phrase!"cubic" true (ofDegree 3) "a polynomial of degree 3",
     mod phrase!"quartic" true (ofDegree 4) "a polynomial of degree 4",
@@ -94,6 +114,12 @@ def vocab : Vocab where
     mod phrase!"of degree at most $v$" false (close <| lamR fun n => lamT Ty.rfun (fun _ => tt) fun f =>
         and (poly f) (or (allR fun x => eq (app f x) (num 0)) (le (app (const degree) f) n)))
       "zero, or of degree at most `n`",
+    mod phrase!"of odd degree" false (close <| lamT Ty.rfun (fun _ => tt) fun f =>
+        and (and (poly f) (not (allR fun x => eq (app f x) (num 0)))) (isInt (div (sub (app (const degree) f) (num 1)) (num 2))))
+      "a nonzero polynomial whose degree is odd",
+    mod phrase!"of even degree" false (close <| lamT Ty.rfun (fun _ => tt) fun f =>
+        and (and (poly f) (not (allR fun x => eq (app f x) (num 0)))) (isInt (div (app (const degree) f) (num 2))))
+      "a nonzero polynomial whose degree is even",
     mod phrase!"with real coefficients" false polyPred "a polynomial (Mathlib `Polynomial ℝ`)",
     mod phrase!"with integer coefficients" false (withPoly intCoeffs) "every coefficient is an integer",
     mod phrase!"with rational coefficients" false (withPoly ratCoeffs) "every coefficient is rational"]

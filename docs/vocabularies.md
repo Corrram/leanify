@@ -127,10 +127,32 @@ function`, `triangle-free`), and `$v$th` also matches `$n$-th`.
 
 The variables of a modifier have the types of the first arguments of its predicate: a
 number, or an object (`orthogonal to $v$` in `vectors` takes a vector, `isomorphic to $v$`
-in `groups` a group, `lying on $v$` in `geometry` a set of points). A modifier is also
-stated after `is` (`$x$ is orthogonal to $y$`, `$S$ is of measure zero` as `$S$ is null`),
+in `structures` a group, `lying on $v$` in `geometry` a set of points, `local minimizer of $v$`
+in `optimization` a real function). A modifier is also
+stated after `is` (`$x$ is orthogonal to $y$`, `$S$ is of measure zero` as `$S$ is null`,
+`$x$ is a local minimizer of $f$`),
 and a phrase may have a comma (`with vertices $v$, $v$ and $v$`). The methods
 `fn "@norm"` and `fn "@inner"` of a type are `\lVert x\rVert` and `\langle x,y\rangle`.
+
+The *domains* of a notion's arguments are its `doms`: a predicate of each argument, in
+which the arguments before it may occur (`a < b` for the uniform density on `[a,b]`). The
+same condition belongs in the notion's value, as the domain of the argument's `lamT`: a
+definition made from the notion (`We write $H(x,y)$ for the harmonic mean of $x$ and
+$y$.`) is then well defined on its domain, and each use asks for it. `Build.dom1`,
+`dom2` and `dom3` write such a predicate for an argument that speaks about itself, about the
+argument before it, or about the two before it. A notion whose value is a function may
+give a domain to the argument of that function too (`the moment generating function of
+$f$`, of type `F ⟶ F`, has a domain for `t`): `K_f(t)` after `We write $K_f$ for …` asks
+for it.
+
+The *parts* of a noun (`Noun.parts`) are the notions by which an article names an object
+of the noun together with what it is given by: `graph` has `vertex set of $v$` and `edge
+set of $v$`, so that `Let $G=(V,E)$ be a graph.` binds `G`, then `V` as the vertex set of
+`G` and `E` as its edge set. Each part is the name of a notion of the field with the
+object as its one variable; the letters take the parts in their order, and their number
+has to be that of the parts. A new letter after the name of such a notion at the end of a
+noun phrase is bound in the same way (`a graph $G$ with vertex set $V$`, `a square matrix
+$A$ with determinant $d$`): this needs no `parts`, only the notion.
 
 An *adjective* is a property of objects of one type that a sentence states with
 `$X$ is ADJ [on $A$]`: the unit square's field has `convex`, `concave` and
@@ -218,7 +240,35 @@ structure Model where
   base : Nat → Type                -- the base types
   default : (k : Nat) → base k     -- an element of each (for totalized terms)
   consts : List (Val base)         -- each constant: its type and its value
+  typedClaims : Nat → Prop         -- the statements of the claims about bound types
+  typedDefs : Nat → Prop           -- and of the definitions about them
 ```
+
+The last two are empty for a vocabulary. `#leanify_semantics` fills them, for an article
+that binds types (`Let $G$ be a group`, the field `types`), with the statements that the
+translator writes ([Types with structure in the core](structures-design.md)).
+
+A field may also have entries written for every type that an article binds
+(`Vocab.generic`, with the classes in `Vocab.tycons`): `Leanify/Library/Types.lean` is
+the example. Its constants name Lean declarations with the type as an argument and the
+classes they need as instance arguments (`Leanify.Types.mul : {α : Type} → [Mul α] → α → α
+→ α`, or Mathlib's own `IsOpen`); `tests/ModelsCheck` checks each at that type, and each
+line of the table of classes (`example {α : Type} [Group α] : Monoid α := inferInstance`).
+An entry about the maps between two types has the two parameters `par 0` and `par 1`
+(`Continuous : {α β : Type} → [TopologicalSpace α] → [TopologicalSpace β] → (α → β) →
+Prop`); it is read between two types of an article that has a map between them, and from
+one of them into a type that the field gives classes of its own (`Vocab.tyClasses`: `ℝ`
+is a field and a metric space, which `tests/ModelsCheck` checks too).
+
+A class may be over another type of the article (`Module K V`: `TyCon.args := [par 1]`,
+with `argNeeds` for the classes of that type); the entries between the two types have both
+parameters, and those about maps between two such types a third (`IsLinearMap K T`).
+
+An article adds entries of this kind itself: a definition about a type that it binds (`A
+ring $R$ is called reduced if …`, a notion of two elements of a group) is a word for every
+type with the same structures. Its entry is written with the definition at the parameter
+(`Tm.globAt i [(n, par 0)]`), and the classes that the definition is stated with are in
+`Vocab.globNeeds`, as `Vocab.constNeeds` has those of a constant.
 
 The article's Lean file imports the modules the vocabulary names (`leanify init`
 writes the imports), and the kernel checks that every named declaration has the

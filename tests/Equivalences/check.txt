@@ -1,0 +1,16 @@
+tests/Equivalences/article.tex:16:34: info: claim 0: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x<y\Leftrightarrow x\le y\land \neg (x=y)
+tests/Equivalences/article.tex:20:27: info: claim 1: \forall x\in \mathbb{R},\ {x}^{2}=1\Leftrightarrow x=1\lor x=-1
+tests/Equivalences/article.tex:24:34: info: claim 2: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x<y\Leftrightarrow x\le y\land 0<y-x
+tests/Equivalences/article.tex:28:34: info: claim 3: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\,y=0\Leftrightarrow x=0\lor y=0
+tests/Equivalences/article.tex:28:34: info: claim 4: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/Equivalences/article.tex:32:34: info: claim 5: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\le y\Leftrightarrow x\le y
+tests/Equivalences/article.tex:32:34: info: claim 6: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x<y\Leftrightarrow x<y
+tests/Equivalences/article.tex:36:27: info: claim 7: \forall x\in \mathbb{R},\ 0\le \lvert x\rvert
+tests/Equivalences/article.tex:36:27: info: claim 8: \forall x\in \mathbb{R},\ \lvert x\rvert=0\Leftrightarrow x=0
+tests/Equivalences/article.tex:40:27: info: claim 9: \forall x\in \mathbb{R},\ 0\le x\Leftrightarrow (\forall y\in \mathbb{R},\ y\le x+y)
+tests/Equivalences/article.tex:44:30: info: claim 10: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\Rightarrow (x\in \mathbb{Z}\land y\in \mathbb{Z}\land (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land y=x\,z)\Leftrightarrow (\exists z\in \mathbb{R},\ z\in \mathbb{Z}\land y=z\,x)))
+tests/Equivalences/article.tex:48:34: info: claim 11: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ x+z\le y+z\Leftrightarrow x\le y
+tests/Equivalences/article.tex:52:34: warning: Lemma both is only partly checked: Leanify cannot read 1 of its 2 sentences (line 52); a form reads it up to "and only if $…$", and none reads it with "and $…$" after that (docs/writing.md lists the forms that are read)
+tests/Equivalences/article.tex: 0 definitions, 12 claims
+  results: 19 compiled, 0 failed, 1 prose (of 20)
+  all: 19 compiled, 0 failed, 1 prose (of 20)

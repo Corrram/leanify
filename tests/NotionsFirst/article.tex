@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newenvironment{leanifynotions}{}{}
+\begin{document}
+
+% The notions of the appendix are read first: the lemma uses `facet` and `covered`,
+% which the article defines on its last page. The findings and the readings name the
+% places in the file as they are.
+
+\begin{lemma}\label{coveredall}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v\in V$. Suppose that every $u\in V$ is covered. Then $v$ is covered.
+\end{lemma}
+
+\begin{lemma}\label{smallnofacet}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $s\in K$. If $s$ is small, then $s$ is not a facet.
+\end{lemma}
+
+\begin{lemma}\label{freeornot}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v\in V$. If $v$ is covered, then $v$ is not free.
+\end{lemma}
+
+\appendix
+\section{Notions}
+
+\begin{leanifynotions}
+
+% A paragraph of plain text in the block is read as a definition: no environment is
+% needed, and its sentences may define several notions, one after the other.
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. An element $\sigma$ of $K$ is called a \emph{facet} if there is no $\tau\in K$ with $\sigma\subseteq\tau$ and $\sigma\ne\tau$. An element $\sigma$ of $K$ is called \emph{small} if there is $\tau\in K$ with $\sigma\subseteq\tau$ and $\sigma\ne\tau$.
+
+% An environment in the block is read as it is.
+\begin{definition}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. An element $x$ of $V$ is called \emph{covered} if there is $s\in K$ such that $s$ is a facet and $x\in s$.
+\end{definition}
+
+% A display belongs to its paragraph, and a sentence that defines nothing is commentary,
+% as in the running text.
+The last notion is the opposite one. Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. An element $x$ of $V$ is called \emph{free} if
+\[
+x\notin s
+\]
+for all $s\in K$. Free elements play no part in what follows.
+
+\end{leanifynotions}
+
+\end{document}

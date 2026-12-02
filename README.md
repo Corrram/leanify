@@ -106,9 +106,11 @@ sentences Leanify cannot read, and keeps one only if the check then reads it;
 if Lean accepts it. The check reads an article with the files it inputs
 (`\input`, `\include`, the article's own `.sty` files). Articles about probability on the
 unit square use `--vocab unitsquare` ([Vocabularies and models](docs/vocabularies.md)); other
-branches have fields of their own (`arithmetic`, `combinatorics`, `polynomials`, `graphs`,
-`permutations`, `matrices`, `special`, `topology`, `analysis`, `vectors`, `geometry`,
-`congruences`, `groups`: [The vocabulary](docs/vocabulary.md#fields)).
+subjects have fields of their own, grouped into a tree of bundles ([Libraries](docs/libraries.md)):
+`vocab=math` loads every field, and seven realms load a branch of mathematics,
+`analysis`, `algebra`, `topology`, `numerics`, `stochastic`, `discrete` and `numbertheory`.
+An article that names no field is read with all of them (`vocab=math` is the default; `vocab=core`
+is the core alone). `leanify fields article.tex` names the fields an article uses.
 
 The same source gives the two readable outputs:
 
@@ -171,7 +173,8 @@ The examples are short papers in the usual style, each certified by CI:
 | `tex/leanify.sty` | The check on every compile (with shell escape), the certificate with `certify`, and margin marks with `status` |
 | `docs/`, `mkdocs.yml` | The documentation site, https://corrram.github.io/leanify/ |
 | `scripts/leanify_diagnostics.py` | Findings from the certificate report, for editors and CI |
-| `scripts/leanify_suggest.py`, `scripts/leanify_prove.py` | A hook proposes rewrites of unread sentences, or proofs of open obligations; the checker and Lean decide |
+| `scripts/leanify_suggest.py`, `scripts/leanify_prove.py` | A hook proposes rewrites of unread sentences, or proofs of open obligations; the checker and Lean decide. `leanify_prove.py` also finds values at which an open claim fails |
+| `scripts/leanify_auto.py`, `scripts/leanify_hook.py`, `scripts/leanify_status.py` | From the article to its certificate in one command, with a model behind a ready hook; and where the article stands, in the words of its author |
 
 ## Build
 

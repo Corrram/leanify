@@ -10,6 +10,7 @@ import Mathlib.Combinatorics.SimpleGraph.Metric
 import Mathlib.Combinatorics.SimpleGraph.Diam
 import Mathlib.Combinatorics.SimpleGraph.Girth
 import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
+import Mathlib.Combinatorics.SimpleGraph.Trails
 
 /-! # The meaning of the field `graphs`
 
@@ -76,6 +77,30 @@ def completeBipartite (m n : ℝ) : Graph :=
   ⟨⌊m⌋₊ + ⌊n⌋₊, SimpleGraph.fromRel fun i j => (i : ℕ) < ⌊m⌋₊ ∧ ⌊m⌋₊ ≤ (j : ℕ)⟩
 
 def complement (G : Graph) : Graph := ⟨G.1, G.2ᶜ⟩
+
+/-- `G` is `k`-colorable (Mathlib `SimpleGraph.Colorable`). -/
+def Colorable (k : ℝ) (G : Graph) : Prop := ∃ m : ℕ, (m : ℝ) = k ∧ G.2.Colorable m
+/-- A closed walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`). -/
+def Eulerian (G : Graph) : Prop := ∃ v : Fin G.1, ∃ w : G.2.Walk v v, w.IsEulerian
+/-- A walk through every edge exactly once. -/
+def EulerTrail (G : Graph) : Prop := ∃ u v : Fin G.1, ∃ w : G.2.Walk u v, w.IsEulerian
+/-- A path through every vertex (Mathlib `SimpleGraph.Walk.IsHamiltonian`). -/
+def HamiltonianPath (G : Graph) : Prop := ∃ u v : Fin G.1, ∃ w : G.2.Walk u v, w.IsHamiltonian
+/-- A cycle of odd length. -/
+def OddCycle (G : Graph) : Prop := ∃ v : Fin G.1, ∃ w : G.2.Walk v v, w.IsCycle ∧ Odd w.length
+/-- The number of vertices of odd degree. -/
+def numOddDegree (G : Graph) : ℝ := Nat.card {i : Fin G.1 // ∃ k : ℕ, degree ((i : ℝ) + 1) G = 2 * k + 1}
+/-- The number of vertices of degree `k`. -/
+def numOfDegree (k : ℝ) (G : Graph) : ℝ := Nat.card {i : Fin G.1 // degree ((i : ℝ) + 1) G = k}
+
+/-- The sum of the degrees of the vertices (twice the number of edges, Mathlib
+`SimpleGraph.sum_degrees_eq_twice_card_edges`). -/
+def sumDegrees (G : Graph) : ℝ := ∑ i : Fin G.1, degree ((i : ℝ) + 1) G
+
+/-- `H` is a spanning subgraph of `G`: the same vertices, and every edge of `H` is an edge of
+`G` (Mathlib `SimpleGraph` `≤`). -/
+def SpanningSub (G H : Graph) : Prop :=
+  ∃ h : H.1 = G.1, ∀ i j : Fin H.1, H.2.Adj i j → G.2.Adj (Fin.cast h i) (Fin.cast h j)
 
 end
 

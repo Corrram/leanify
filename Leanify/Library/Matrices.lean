@@ -2,7 +2,8 @@ import Leanify.Library.Core
 
 /-! # Vocabulary: matrices
 
-A matrix is a real `m × n` matrix, for some `m` and `n`: a type of its own (Mathlib's
+A matrix is a real `m × n` matrix, for some `m, n ≥ 1` (an array of entries, as linear algebra
+has it): a type of its own (Mathlib's
 `Matrix (Fin m) (Fin n) ℝ`), so that an article binds matrices as it binds numbers
 (`Let $A$ be an $n\times n$ matrix.`) and writes their algebra: `A+B` and `A-B` (of the same
 size), `AB` (when the columns of `A` are as many as the rows of `B`), `cA` for a number `c`,
@@ -10,13 +11,16 @@ size), `AB` (when the columns of `A` are as many as the rows of `B`), `cA` for a
 `A^\top` (also `A^T`), `\det A`, `\operatorname{tr} A` and `\operatorname{rank} A`. A real number
 is the `1 × 1` matrix: the product of such a matrix with another is the scalar multiple.
 
-* nouns: `matrix`, `real matrix`, `square matrix`;
+* nouns: `matrix`, `real matrix`, `square matrix`; with their matrix, `eigenvalue of $A$`
+  (`real eigenvalue`, a real number) and `eigenvector of $A$` (an `n × 1` matrix);
 * adjectives: `square`, `symmetric`, `skew-symmetric`, `orthogonal`, `invertible`,
   `singular`, `nonsingular`, `positive definite`, `positive semidefinite`, `diagonal`,
   `upper triangular`, `lower triangular`, `nilpotent`, `idempotent`, `stochastic`,
-  `$m\times n$`, `of size $m\times n$`, `of rank $r$`;
+  `diagonalizable`, `orthogonally diagonalizable`, `similar to $B$`, `with $n$ distinct
+  eigenvalues`, `$m\times n$`, `of size
+  $m\times n$`, `of rank $r$`;
 * notions: the numbers of rows and columns, the entry in row `i` and column `j`, the
-  determinant, trace, rank, transpose and inverse, the identity and zero matrices, the
+  determinant, trace, rank, nullity, transpose and inverse, the identity and zero matrices, the
   characteristic polynomial (a real function, `t ↦ det(tI - A)`), the set of (real)
   eigenvalues, and the set of the `m × n` matrices.
 
@@ -65,11 +69,21 @@ def lower : Nat := 32
 def nilpotent : Nat := 33
 def idempotent : Nat := 34
 def stochastic : Nat := 35
+def similar : Nat := 36
+def diagonalizable : Nat := 37
+def orthDiagonalizable : Nat := 38
+def eigenvector : Nat := 39
+def nullity : Nat := 40
+def sqrt : Nat := 41
 end Const
 open Const
 
 def mPred (p : B → B) : Tm := close <| lamT M (fun _ => tt) p
 def squarePred : Tm := .const square
+/-- A matrix as linear algebra has it: at least one row and one column (`m, n ≥ 1`). -/
+def matrixPred : Tm := mPred fun a => and (le (num 1) (app (const rows) a)) (le (num 1) (app (const cols) a))
+/-- A square matrix with at least one row. -/
+def squareMatrixPred : Tm := mPred fun a => and (app (const square) a) (le (num 1) (app (const rows) a))
 def sqDom : Option Tm := some squarePred
 def natDom : Option Tm := some nonnegInt
 
@@ -98,7 +112,7 @@ def vocab : Vocab where
     M ⟶ .real, M ⟶ .real, M ⟶ .real, M ⟶ .prop, M ⟶ M ⟶ .prop, M ⟶ .real ⟶ .real ⟶ .real,
     M ⟶ .real ⟶ .real ⟶ .prop, .real ⟶ M, .real ⟶ .real ⟶ M, M ⟶ Ty.rfun, M ⟶ .real ⟶ .prop,
     M ⟶ .prop, M ⟶ .prop, M ⟶ .prop, M ⟶ .prop, M ⟶ .prop, M ⟶ .prop, M ⟶ .prop, M ⟶ .prop,
-    M ⟶ .prop, M ⟶ .prop, M ⟶ .prop]
+    M ⟶ .prop, M ⟶ .prop, M ⟶ .prop, M ⟶ M ⟶ .prop, M ⟶ .prop, M ⟶ .prop, M ⟶ M ⟶ .prop, M ⟶ .real, M ⟶ M]
   constNames := [w!"\\operatorname{rows}", w!"\\operatorname{cols}", w!"", w!"\\operatorname{Square}",
     w!"\\operatorname{SameSize}(#1,#2)", w!"\\operatorname{Mulable}(#1,#2)", w!"+", w!"-", w!"-", w!"\\cdot", w!"^",
     w!"#^{-1}", w!"#^{\\top}", w!"/", w!"\\det", w!"\\operatorname{tr}", w!"\\operatorname{rank}",
@@ -107,7 +121,8 @@ def vocab : Vocab where
     w!"\\operatorname{Symmetric}", w!"\\operatorname{SkewSymmetric}", w!"\\operatorname{Orthogonal}",
     w!"\\operatorname{PosDef}", w!"\\operatorname{PosSemidef}", w!"\\operatorname{Diagonal}",
     w!"\\operatorname{UpperTriangular}", w!"\\operatorname{LowerTriangular}", w!"\\operatorname{Nilpotent}",
-    w!"\\operatorname{Idempotent}", w!"\\operatorname{Stochastic}"]
+    w!"\\operatorname{Idempotent}", w!"\\operatorname{Stochastic}", w!"#2\\sim #1", w!"\\operatorname{Diagonalizable}",
+    w!"\\operatorname{OrthDiagonalizable}", w!"\\operatorname{Eigenvector}(#1,#2)", w!"\\operatorname{nullity}", w!"#^{1/2}"]
   constLean := [w!"Leanify.Matrices.rows", w!"Leanify.Matrices.cols", w!"Leanify.Matrices.ofReal",
     w!"Leanify.Matrices.Square", w!"Leanify.Matrices.SameSize", w!"Leanify.Matrices.Mulable",
     w!"Leanify.Matrices.add", w!"Leanify.Matrices.sub", w!"Leanify.Matrices.neg", w!"Leanify.Matrices.mul",
@@ -119,15 +134,28 @@ def vocab : Vocab where
     w!"Leanify.Matrices.SkewSymmetric", w!"Leanify.Matrices.Orthogonal", w!"Leanify.Matrices.PosDef",
     w!"Leanify.Matrices.PosSemidef", w!"Leanify.Matrices.Diagonal", w!"Leanify.Matrices.UpperTriangular",
     w!"Leanify.Matrices.LowerTriangular", w!"Leanify.Matrices.Nilpotent", w!"Leanify.Matrices.Idempotent",
-    w!"Leanify.Matrices.Stochastic"]
+    w!"Leanify.Matrices.Stochastic", w!"Leanify.Matrices.Similar", w!"Leanify.Matrices.Diagonalizable",
+    w!"Leanify.Matrices.OrthDiagonalizable", w!"Leanify.Matrices.Eigenvector", w!"Leanify.Matrices.nullity",
+    w!"Leanify.Matrices.sqrt"]
   typeLean := [(w!"Leanify.Matrices.Mat", w!"Leanify.Matrices.Mat.empty")]
   modules := [w!"Leanify.Library.MatricesModel"]
   nouns := [
-    nounM phrase!"matrix" phrase!"matrices" (mPred fun _ => tt) "a real `m × n` matrix (Mathlib `Matrix (Fin m) (Fin n) ℝ`)",
-    nounM phrase!"real matrix" phrase!"real matrices" (mPred fun _ => tt) "(Mathlib `Matrix (Fin m) (Fin n) ℝ`)",
-    nounM phrase!"square matrix" phrase!"square matrices" squarePred "an `n × n` matrix"]
+    nounM phrase!"matrix" phrase!"matrices" matrixPred
+      "a real `m × n` matrix, `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`)",
+    nounM phrase!"real matrix" phrase!"real matrices" matrixPred "`m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`)",
+    nounM phrase!"square matrix" phrase!"square matrices" squareMatrixPred "an `n × n` matrix, `n ≥ 1`",
+    { noun phrase!"eigenvalue" phrase!"eigenvalues" (close <| lamR fun _ => tt)
+        "of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` (Mathlib `Module.End.HasEigenvalue`)" with
+      arg := some ([w!"of"], M, close <| lamT M (fun _ => tt) fun a => lamR fun t => and (app (const square) a) (app2 (const eigenvalue) a t)) },
+    { noun phrase!"real eigenvalue" phrase!"real eigenvalues" (close <| lamR fun _ => tt)
+        "of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0`" with
+      arg := some ([w!"of"], M, close <| lamT M (fun _ => tt) fun a => lamR fun t => and (app (const square) a) (app2 (const eigenvalue) a t)) },
+    { nounM phrase!"eigenvector" phrase!"eigenvectors" (mPred fun _ => tt)
+        "of an `n × n` matrix `A`: a nonzero `n × 1` matrix `v` with `Av = λv` for a real `λ` (Mathlib `Module.End.HasEigenvector`)" with
+      arg := some ([w!"of"], M, close <| lamT M (fun _ => tt) fun a => lamT M (fun _ => tt) fun v => app2 (const eigenvector) a v) }]
   mods := [
     mod phrase!"square" true squarePred "`n × n`",
+    mod phrase!"real" true (mPred fun _ => tt) "a matrix of real numbers (every matrix is)",
     mod phrase!"symmetric" true (.const symmetric) "`Aᵀ = A` (Mathlib `Matrix.IsSymm`)",
     mod phrase!"skew-symmetric" true (.const skewSymmetric) "`Aᵀ = -A`",
     mod phrase!"orthogonal" true (.const orthogonal) "`AᵀA = I`",
@@ -143,6 +171,16 @@ def vocab : Vocab where
     mod phrase!"nilpotent" true (.const nilpotent) "square, `A^k = 0` for some `k` (Mathlib `IsNilpotent`)",
     mod phrase!"idempotent" true (.const idempotent) "square, `A² = A`",
     mod phrase!"stochastic" true (.const stochastic) "square, nonnegative entries, rows summing to `1`",
+    mod phrase!"diagonalizable" true (.const diagonalizable) "`P⁻¹AP` diagonal for an invertible real `P`",
+    mod phrase!"with $v$ distinct eigenvalues" false (close <| lamR fun k => lamT M (fun _ => tt) fun a =>
+        and (app (const square) a) (app2 (prim .cardIs) (lamR fun t => app2 (const eigenvalue) a t) k))
+      "square, with exactly `k` real eigenvalues (Mathlib `Module.End.HasEigenvalue`)",
+    mod phrase!"with $v$ distinct real eigenvalues" false (close <| lamR fun k => lamT M (fun _ => tt) fun a =>
+        and (app (const square) a) (app2 (prim .cardIs) (lamR fun t => app2 (const eigenvalue) a t) k))
+      "square, with exactly `k` real eigenvalues",
+    mod phrase!"orthogonally diagonalizable" true (.const orthDiagonalizable) "`QᵀAQ` diagonal for an orthogonal `Q`",
+    mod phrase!"similar to $v$" false (close <| lamT M (fun _ => tt) fun a => lamT M (fun _ => tt) fun b => app2 (const similar) a b)
+      "`B = P⁻¹AP` for an invertible `P`",
     mod phrase!"$v\\times v$" true ofSize "of size `m × n`",
     mod phrase!"of size $v\\times v$" false ofSize "`m × n`",
     mod phrase!"of order $v$" false ofSizeSq "`n × n`",
@@ -156,6 +194,11 @@ def vocab : Vocab where
     ofM phrase!"determinant of $v$" (.const det) sqDom (M ⟶ .real) "of a square matrix (Mathlib `Matrix.det`)",
     ofM phrase!"trace of $v$" (.const trace) sqDom (M ⟶ .real) "of a square matrix (Mathlib `Matrix.trace`)",
     ofM phrase!"rank of $v$" (.const rank) none (M ⟶ .real) "(Mathlib `Matrix.rank`)",
+    ofM phrase!"column rank of $v$" (.const rank) none (M ⟶ .real) "the dimension of the column space (Mathlib `Matrix.rank`)",
+    ofM phrase!"row rank of $v$" (close <| lamT M (fun _ => tt) fun a => app (const rank) (app (const transpose) a)) none (M ⟶ .real)
+      "the dimension of the row space: the rank of `Aᵀ` (Mathlib `Matrix.rank` of `Aᵀ`)",
+    ofM phrase!"nullity of $v$" (.const nullity) none (M ⟶ .real)
+      "the dimension of the null space `{x : Ax = 0}` (Mathlib `Module.finrank` of `LinearMap.ker`)",
     ofM phrase!"transpose of $v$" (.const transpose) none (M ⟶ M) "`Aᵀ`",
     ofM phrase!"inverse of $v$" (.const inverse) (some (.const invertible)) (M ⟶ M)
       "of an invertible matrix (Mathlib `Matrix.inv`)",
@@ -169,6 +212,8 @@ def vocab : Vocab where
       doms := [natDom, natDom], doc := "the `m × n` matrix of zeros" },
     ofM phrase!"characteristic polynomial of $v$" (.const charpoly) sqDom (M ⟶ Ty.rfun)
       "`t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`)",
+    ofM phrase!"matrix square root of $v$" (.const sqrt) (some (.const posSemidef)) (M ⟶ M)
+      "`A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse",
     ofM phrase!"set of eigenvalues of $v$" eigenvalues sqDom (M ⟶ .real ⟶ .prop)
       "the real `λ` with `Av = λv` for some `v ≠ 0`",
     { name := phrase!"set of $v\\times v$ matrices", value := ofSize, ty := .real ⟶ .real ⟶ M ⟶ .prop,

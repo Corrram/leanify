@@ -1,0 +1,28 @@
+tests/Phrasings/article.tex:13:1: info: claim 0: \forall x\in \mathbb{R},\ 0<x\Rightarrow 0<{x}^{2}
+tests/Phrasings/article.tex:17:1: info: claim 1: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow 0<x\,y)
+tests/Phrasings/article.tex:21:1: info: claim 2: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/Phrasings/article.tex:25:1: info: claim 3: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/Phrasings/article.tex:29:1: info: claim 4: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/Phrasings/article.tex:33:1: info: claim 5: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ x<y
+tests/Phrasings/article.tex:37:16: info: claim 6: \forall x\in \mathbb{R},\ 0<x\Rightarrow 0<{x}^{2}
+tests/Phrasings/article.tex:41:21: info: claim 7: \forall x\in \mathbb{R},\ 0<x\Rightarrow 0<{x}^{2}
+tests/Phrasings/article.tex:45:1: info: claim 8: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/Phrasings/article.tex:49:27: info: claim 9: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/Phrasings/article.tex:53:27: info: claim 10: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/Phrasings/article.tex:57:12: info: claim 11: \forall x\in \mathbb{R},\ 0<x\Rightarrow 0<{x}^{2}
+tests/Phrasings/article.tex:61:12: info: claim 12: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\exists y\in \mathbb{R},\ 0<y\land y<x)
+tests/Phrasings/article.tex:65:1: info: claim 13: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\exists y\in \mathbb{R},\ (y\in \mathbb{Z}\land x\le y)\land y\le x+1)
+tests/Phrasings/article.tex:69:47: info: claim 14: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow 0<x\,y)
+tests/Phrasings/article.tex:73:18: info: claim 15: \forall x\in \mathbb{R},\ {x}^{2}=0\Leftrightarrow x=0
+tests/Phrasings/article.tex:77:25: info: claim 16: \forall x\in \mathbb{R},\ 0\le \lvert x\rvert
+tests/Phrasings/article.tex:77:25: info: claim 17: \forall x\in \mathbb{R},\ \lvert x\rvert=0\Leftrightarrow x=0
+tests/Phrasings/article.tex:81:1: info: defines f (f)
+tests/Phrasings/article.tex:81:70: info: claim 18: f(2)=4
+tests/Phrasings/article.tex:85:12: info: claim 19: \forall x\in \mathbb{R},\ 0<x\Rightarrow {(\frac{x}{2})}^{2}\le {x}^{2}
+tests/Phrasings/article.tex:89:1: info: defines A (A)
+tests/Phrasings/article.tex:89:40: info: claim 20: A(1)
+tests/Phrasings/article.tex:96:1: info: claim 21: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \lvert x+y\rvert\le \lvert x\rvert+\lvert y\rvert
+tests/Phrasings/article.tex:100:1: warning: Lemma p21 is not checked: Leanify cannot read its statement; no form reads its beginning "If $…$ for any $…$ …" (docs/writing.md lists the forms that are read)
+tests/Phrasings/article.tex: 2 definitions, 22 claims
+  results: 33 compiled, 0 failed, 1 prose (of 34)
+  all: 33 compiled, 0 failed, 1 prose (of 34)

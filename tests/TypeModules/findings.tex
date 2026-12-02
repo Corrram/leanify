@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% What is not read of modules and vector spaces, and what the finding says: two vector
+% spaces without their field (one alone is over a field of its own, tests/TypeSubs), over a
+% type that is no ring, over a letter that is not bound.
+
+\begin{lemma}\label{no-field}
+Let $V$ and $W$ be vector spaces and let $v\in V$. Then $v=v$.
+\end{lemma}
+
+\begin{lemma}\label{no-ring}
+Let $X$ be a set and let $V$ be a vector space over $X$. Then $v=v$ for every $v\in V$.
+\end{lemma}
+
+\begin{lemma}\label{unbound}
+Let $V$ be a vector space over $F$. Then $v=v$ for every $v\in V$.
+\end{lemma}
+
+\begin{lemma}\label{other-scalars}
+Let $K$ and $F$ be fields, let $V$ be a vector space over $K$ and let $a\in F$ and $v\in V$. Then $av=v$.
+\end{lemma}
+
+\begin{lemma}\label{not-linear}
+Let $K$ and $F$ be fields, let $V$ be a vector space over $K$ and let $W$ be a vector space over $F$. Let $T\colon V\to W$ be a linear map. Then $T(0)=0$.
+\end{lemma}
+
+% An algebra is over a commutative ring.
+
+\begin{lemma}\label{noncommutative}
+Let $R$ be a ring and let $A$ be an algebra over $R$. Then $a=a$ for every $a\in A$.
+\end{lemma}
+
+\end{document}

@@ -61,7 +61,12 @@ a change may not weaken one of them:
 
 The trusted base is Lean's kernel, Mathlib, the grammar (what a sentence means),
 and the Mathlib meanings of the core language (`Leanify/Denote.lean`) and of the
-vocabulary's constants.
+vocabulary's constants. For a claim about a type that the article binds (`Let $G$ be a
+group`, the field `types`) it is also the translator (`Leanify/Translate.lean`), which
+writes the Lean statement of such a claim: the kernel does not tie that statement to
+`denote`, as it does for every other claim. `tests/Types/Statements.lean` (and `tests/TypeMaps`, `tests/TypeDefs`, `tests/TypeModules`, `tests/TypeSeqs`, `tests/TypeComplex`, `tests/TypeKinds`, `tests/Verbs`) compares its
+statements with the ones written by hand, and a change of the translator has to keep
+that file building.
 
 ## Requirements
 
@@ -207,17 +212,18 @@ These hold for every change. A feature that cannot meet them is not added.
 | `Leanify/Grammar.lean` | the sentence constructions (each with one reading) |
 | `Leanify/Elab.lean`, `Doc.lean` | the readings: formulas and clauses to core terms, the article to a document |
 | `Leanify/Syntax.lean`, `Denote.lean` | the core language and its Mathlib meaning |
-| `Leanify/Vocab.lean`, `Library/` | vocabulary fields (data), the core vocabulary (`Library/Core.lean`), the Lean meanings of the fields' constants, the field registry |
+| `Leanify/Vocab.lean`, `Library/` | vocabulary fields (data), the core vocabulary (`Library/Core.lean`), the Lean meanings of the fields' constants, the field registry. A notion's argument domains go both in `doms` and in its value's `lamT` (`Build.dom1/2/3`), so that a definition made from it is well defined and each use asks for them. `Fields.bundles` is a tree: `math`, its realms (`Fields.realms`) and their areas; every field is in a realm, and a bundle may not contain two fields that give a phrase different meanings, except a notion whose meanings take arguments of different types (`Fields.resolvedByType`; `theMeaningBy` picks by the arguments, a `We write` definition by a noun before its letter), a modifier whose meanings take variables of different types (`dense in $v$` of a set and of a topology), and a noun whose meanings have different complements, one of them none (`vector space over $K$` and `vector space`, `vector in $V$` and `vector`: `Fields.collisions`) (`lake exe glossary --bundles`, `tests/bundles.py`). `Build.dom4` for a domain about three arguments before |
 | `Leanify/Meta.lean`, `Readable.lean`, `Certify.lean` | the commands `#leanify_article` (with the kernel audit), `#leanify_semantics`, `#leanify_certify` |
 | `Leanify/Check.lean`, `LeanifyCli.lean` | `lake exe leanify check/certify/audit/init/prepare/flatten/tex`; `Leanify.version` |
-| `Leanify/Tactic.lean`, `Integers.lean` | `intro_premises`, `definedness`, `leanify_values`, and `leanify_step`, the measure of a standard step (a change of it changes the reports) |
-| `scripts/` | `ci.sh` (the checks of the repository, which CI runs), `leanify_suggest.py`, `leanify_prove.py` (a hook proposes, the checker or Lean decides), `leanify_diagnostics.py` |
+| `Leanify/Tactic.lean`, `Integers.lean` | `intro_premises`, `definedness`, `leanify_values`, `leanify_counter`, and `leanify_step`, the measure of a standard step (a change of it changes the reports) |
+| `scripts/` | `ci.sh` (the checks of the repository, which CI runs), `leanify_suggest.py`, `leanify_prove.py` (a hook proposes, the checker or Lean decides; counterexamples by `leanify_counter`), `leanify_hook.py` (a model behind a hook), `leanify_auto.py` (certify, prove, certify, status), `leanify_status.py` (what is left, for the author), `leanify_diagnostics.py` |
 | `tex/leanify.sty` | the LaTeX package |
 | `tests/`, `examples/` | test articles, each compiled and audited by the kernel in CI |
 
 A change is finished when `bash scripts/ci.sh` passes. It is what CI runs
-(`.github/workflows/lean.yml` only calls it), and it reads what to check from the
-repository:
+(`.github/workflows/lean.yml` only calls it: the build with the checks in one job, and
+beside it the audit in six jobs, each a part of the articles, `SHARD=K/6 bash
+scripts/ci.sh audit`), and it reads what to check from the repository:
 
 * every `[[lean_lib]]` of `lakefile.toml` builds (the checker, and the certificates
   of the test articles);

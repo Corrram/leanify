@@ -1,0 +1,11 @@
+tests/TupleNouns/findings.tex:18:1: warning: unknown noun: frobnicated space: sentence not checked
+tests/TupleNouns/findings.tex:22:1: warning: Lemma use-gizmo is not checked: Leanify cannot read any of its 2 sentences; not read as a noun: "gizmo"
+tests/TupleNouns/findings.tex:22:25: warning: S is not defined: sentence not checked
+tests/TupleNouns/findings.tex:28:1: warning: the definition of "widget" for a tuple of 2 objects is read where it says what each of them is, one after the other: $X$ is a NP (a NP $X$), $T\colon X\to X$ is a NP, $x\in X$, each with a condition after `with` at most: sentence not checked
+tests/TupleNouns/findings.tex:35:81: warning: "dynamical system" is a noun of the article for a tuple of 2 objects. It is read where it binds such a tuple: Let $(X,T)$ be …, For every … $(X,T)$, …; it is not read here: sentence not checked
+tests/TupleNouns/findings.tex:39:1: warning: "dynamical system" is a noun of the article for a tuple of 2 objects. It is read where it binds such a tuple: Let $(X,T)$ be …, For every … $(X,T)$, …; it is not read here: sentence not checked
+tests/TupleNouns/findings.tex:45:1: warning: "dynamical system" is a noun of the article for a tuple of 2 objects. It is read where it binds such a tuple: Let $(X,T)$ be …, For every … $(X,T)$, …; it is not read here: sentence not checked; T is then undefined at line 45
+tests/TupleNouns/findings.tex: 0 definitions, 0 claims
+  results: 2 compiled, 7 failed, 1 prose (of 10)
+  all: 2 compiled, 7 failed, 1 prose (of 10)
+tests/TupleNouns/findings.tex: nouns without a reading: frobnicated space, gizmo (to use a noun without defining it: \usepackage[notions={…}]{leanify}, docs/writing.md)

@@ -5,6 +5,192 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 (`docs/vocabulary.md`). `$x$` is the object a noun or adjective is about;
 `$a$`, `$b$`, … are the arguments of a notion.
 
+## Bundles
+
+A bundle is a name for several fields: `\usepackage[vocab=analysis]{leanify}` reads an
+article with all of them, and `vocab=math` with every field. The realms are the bundles
+that `math` is made of. No two fields of a bundle give a phrase different meanings,
+except a notion whose meanings take arguments of different types, which the types decide
+(`lake exe glossary --bundles` checks this).
+
+* `math`
+  * `analysis`
+    * `realfunctions`
+    * `realsets`
+    * `calculus`
+    * `series`
+    * `integration`
+    * `optimization`
+    * `asymptotics`
+    * `transforms`
+    * `fourier`
+    * `signals`
+    * `dynamics`
+    * `functionalequations`
+    * `convexity`
+    * `fractional`
+    * `summability`
+    * `functionsequences`
+    * `odes`
+    * `epidemics`
+    * `populationdynamics`
+    * `pharmacokinetics`
+    * `variations`
+    * `physics`
+      * `mechanics`
+      * `waves`
+      * `relativity`
+      * `circuits`
+      * `thermodynamics`
+      * `kinetics`
+      * `fluids`
+      * `quantum`
+      * `materials`
+      * `astronomy`
+      * `electromagnetism`
+      * `kinematics`
+      * `optics`
+      * `acoustics`
+      * `music`
+      * `crystallography`
+      * `orbits`
+    * `integralequations`
+    * `classicalpdes`
+    * `elementary`
+      * `special`
+      * `hyperbolic`
+      * `trigonometry`
+      * `means`
+      * `orthogonalpolynomials`
+      * `higherfunctions`
+    * `complex`
+    * `torus`
+  * `algebra`
+    * `linearalgebra`
+      * `vectors`
+      * `matrices`
+      * `majorization`
+      * `linearsystems`
+    * `polynomials`
+    * `quadratics`
+    * `structures`
+    * `finitefields`
+    * `liealgebras`
+  * `topology`
+    * `realsets`
+    * `structures`
+    * `topologies`
+    * `metricspaces`
+    * `geometry`
+    * `planegeometry`
+    * `triangles`
+    * `solids`
+    * `polyhedra`
+    * `sphericalgeometry`
+    * `mapprojections`
+    * `surfaces`
+    * `curves`
+    * `fractals`
+  * `numerics`
+    * `approximation`
+    * `iteration`
+    * `odesolvers`
+    * `matrixnorms`
+    * `descent`
+    * `floatingpoint`
+    * `convergence`
+  * `stochastic`
+    * `statistics`
+      * `probability`
+        * `randomvariables`
+        * `randomvectors`
+        * `distributions`
+        * `densities`
+        * `information`
+        * `channels`
+        * `concentration`
+        * `classicalprobability`
+        * `geometricprobability`
+        * `risk`
+        * `stochasticorders`
+        * `markovchains`
+        * `branching`
+        * `randomwalks`
+        * `poissonprocesses`
+        * `extremes`
+        * `populationgenetics`
+        * `betting`
+      * `samples`
+      * `regression`
+      * `timeseries`
+      * `testing`
+      * `bayesian`
+      * `diagnostictests`
+      * `learning`
+      * `surveysampling`
+      * `variograms`
+      * `dependence`
+        * `copulas`
+    * `finance`
+    * `fixedincome`
+    * `options`
+    * `utility`
+    * `economics`
+    * `macroeconomics`
+    * `games`
+    * `ratings`
+    * `queues`
+    * `reliability`
+    * `actuarial`
+    * `inventory`
+    * `voting`
+    * `traffic`
+  * `discrete`
+    * `combinatorics`
+    * `counting`
+    * `words`
+    * `permutations`
+    * `graphs`
+    * `graphcounts`
+    * `recurrences`
+    * `codes`
+    * `algorithms`
+    * `combinatorialgames`
+    * `designs`
+  * `numbertheory`
+    * `numbers`
+    * `arithmetic`
+    * `congruences`
+    * `specialnumbers`
+    * `analyticnumbertheory`
+    * `continuedfractions`
+    * `digits`
+    * `collatz`
+    * `cryptography`
+    * `diophantine`
+    * `latticepoints`
+    * `calendar`
+
+| Bundle | Made of | Its fields |
+| --- | --- | --- |
+| `math` | `analysis`, `algebra`, `topology`, `numerics`, `stochastic`, `discrete`, `numbertheory` | `realfunctions`, `realsets`, `calculus`, `series`, `integration`, `optimization`, `asymptotics`, `transforms`, `fourier`, `signals`, `dynamics`, `functionalequations`, `convexity`, `fractional`, `summability`, `functionsequences`, `odes`, `epidemics`, `populationdynamics`, `pharmacokinetics`, `variations`, `mechanics`, `waves`, `relativity`, `circuits`, `thermodynamics`, `kinetics`, `fluids`, `quantum`, `materials`, `astronomy`, `electromagnetism`, `kinematics`, `optics`, `acoustics`, `music`, `crystallography`, `orbits`, `integralequations`, `classicalpdes`, `special`, `hyperbolic`, `trigonometry`, `means`, `orthogonalpolynomials`, `higherfunctions`, `complex`, `torus`, `vectors`, `matrices`, `majorization`, `linearsystems`, `polynomials`, `quadratics`, `structures`, `finitefields`, `liealgebras`, `topologies`, `metricspaces`, `geometry`, `planegeometry`, `triangles`, `solids`, `polyhedra`, `sphericalgeometry`, `mapprojections`, `surfaces`, `curves`, `fractals`, `approximation`, `iteration`, `odesolvers`, `matrixnorms`, `descent`, `floatingpoint`, `convergence`, `randomvariables`, `randomvectors`, `distributions`, `densities`, `information`, `channels`, `concentration`, `classicalprobability`, `geometricprobability`, `risk`, `stochasticorders`, `markovchains`, `branching`, `randomwalks`, `poissonprocesses`, `extremes`, `populationgenetics`, `betting`, `samples`, `regression`, `timeseries`, `testing`, `bayesian`, `diagnostictests`, `learning`, `surveysampling`, `variograms`, `copulas`, `finance`, `fixedincome`, `options`, `utility`, `economics`, `macroeconomics`, `games`, `ratings`, `queues`, `reliability`, `actuarial`, `inventory`, `voting`, `traffic`, `combinatorics`, `counting`, `words`, `permutations`, `graphs`, `graphcounts`, `recurrences`, `codes`, `algorithms`, `combinatorialgames`, `designs`, `numbers`, `arithmetic`, `congruences`, `specialnumbers`, `analyticnumbertheory`, `continuedfractions`, `digits`, `collatz`, `cryptography`, `diophantine`, `latticepoints`, `calendar` |
+| `analysis` | `realfunctions`, `realsets`, `calculus`, `series`, `integration`, `optimization`, `asymptotics`, `transforms`, `fourier`, `signals`, `dynamics`, `functionalequations`, `convexity`, `fractional`, `summability`, `functionsequences`, `odes`, `epidemics`, `populationdynamics`, `pharmacokinetics`, `variations`, `physics`, `integralequations`, `classicalpdes`, `elementary`, `complex`, `torus` | `realfunctions`, `realsets`, `calculus`, `series`, `integration`, `optimization`, `asymptotics`, `transforms`, `fourier`, `signals`, `dynamics`, `functionalequations`, `convexity`, `fractional`, `summability`, `functionsequences`, `odes`, `epidemics`, `populationdynamics`, `pharmacokinetics`, `variations`, `mechanics`, `waves`, `relativity`, `circuits`, `thermodynamics`, `kinetics`, `fluids`, `quantum`, `materials`, `astronomy`, `electromagnetism`, `kinematics`, `optics`, `acoustics`, `music`, `crystallography`, `orbits`, `integralequations`, `classicalpdes`, `special`, `hyperbolic`, `trigonometry`, `means`, `orthogonalpolynomials`, `higherfunctions`, `complex`, `torus` |
+| `algebra` | `linearalgebra`, `polynomials`, `quadratics`, `structures`, `finitefields`, `liealgebras` | `vectors`, `matrices`, `majorization`, `linearsystems`, `polynomials`, `quadratics`, `structures`, `finitefields`, `liealgebras` |
+| `topology` | `realsets`, `structures`, `topologies`, `metricspaces`, `geometry`, `planegeometry`, `triangles`, `solids`, `polyhedra`, `sphericalgeometry`, `mapprojections`, `surfaces`, `curves`, `fractals` | `realsets`, `structures`, `topologies`, `metricspaces`, `geometry`, `planegeometry`, `triangles`, `solids`, `polyhedra`, `sphericalgeometry`, `mapprojections`, `surfaces`, `curves`, `fractals` |
+| `numerics` | `approximation`, `iteration`, `odesolvers`, `matrixnorms`, `descent`, `floatingpoint`, `convergence` | `approximation`, `iteration`, `odesolvers`, `matrixnorms`, `descent`, `floatingpoint`, `convergence` |
+| `stochastic` | `statistics`, `finance`, `fixedincome`, `options`, `utility`, `economics`, `macroeconomics`, `games`, `ratings`, `queues`, `reliability`, `actuarial`, `inventory`, `voting`, `traffic` | `randomvariables`, `randomvectors`, `distributions`, `densities`, `information`, `channels`, `concentration`, `classicalprobability`, `geometricprobability`, `risk`, `stochasticorders`, `markovchains`, `branching`, `randomwalks`, `poissonprocesses`, `extremes`, `populationgenetics`, `betting`, `samples`, `regression`, `timeseries`, `testing`, `bayesian`, `diagnostictests`, `learning`, `surveysampling`, `variograms`, `copulas`, `finance`, `fixedincome`, `options`, `utility`, `economics`, `macroeconomics`, `games`, `ratings`, `queues`, `reliability`, `actuarial`, `inventory`, `voting`, `traffic` |
+| `discrete` | `combinatorics`, `counting`, `words`, `permutations`, `graphs`, `graphcounts`, `recurrences`, `codes`, `algorithms`, `combinatorialgames`, `designs` | `combinatorics`, `counting`, `words`, `permutations`, `graphs`, `graphcounts`, `recurrences`, `codes`, `algorithms`, `combinatorialgames`, `designs` |
+| `numbertheory` | `numbers`, `arithmetic`, `congruences`, `specialnumbers`, `analyticnumbertheory`, `continuedfractions`, `digits`, `collatz`, `cryptography`, `diophantine`, `latticepoints`, `calendar` | `numbers`, `arithmetic`, `congruences`, `specialnumbers`, `analyticnumbertheory`, `continuedfractions`, `digits`, `collatz`, `cryptography`, `diophantine`, `latticepoints`, `calendar` |
+| `physics` | `mechanics`, `waves`, `relativity`, `circuits`, `thermodynamics`, `kinetics`, `fluids`, `quantum`, `materials`, `astronomy`, `electromagnetism`, `kinematics`, `optics`, `acoustics`, `music`, `crystallography`, `orbits` | `mechanics`, `waves`, `relativity`, `circuits`, `thermodynamics`, `kinetics`, `fluids`, `quantum`, `materials`, `astronomy`, `electromagnetism`, `kinematics`, `optics`, `acoustics`, `music`, `crystallography`, `orbits` |
+| `elementary` | `special`, `hyperbolic`, `trigonometry`, `means`, `orthogonalpolynomials`, `higherfunctions` | `special`, `hyperbolic`, `trigonometry`, `means`, `orthogonalpolynomials`, `higherfunctions` |
+| `linearalgebra` | `vectors`, `matrices`, `majorization`, `linearsystems` | `vectors`, `matrices`, `majorization`, `linearsystems` |
+| `groups` | `structures` | `structures` |
+| `rings` | `structures` | `structures` |
+| `spaces` | `structures` | `structures` |
+| `probability` | `randomvariables`, `randomvectors`, `distributions`, `densities`, `information`, `channels`, `concentration`, `classicalprobability`, `geometricprobability`, `risk`, `stochasticorders`, `markovchains`, `branching`, `randomwalks`, `poissonprocesses`, `extremes`, `populationgenetics`, `betting` | `randomvariables`, `randomvectors`, `distributions`, `densities`, `information`, `channels`, `concentration`, `classicalprobability`, `geometricprobability`, `risk`, `stochasticorders`, `markovchains`, `branching`, `randomwalks`, `poissonprocesses`, `extremes`, `populationgenetics`, `betting` |
+| `dependence` | `copulas` | `copulas` |
+| `statistics` | `probability`, `samples`, `regression`, `timeseries`, `testing`, `bayesian`, `diagnostictests`, `learning`, `surveysampling`, `variograms`, `dependence` | `randomvariables`, `randomvectors`, `distributions`, `densities`, `information`, `channels`, `concentration`, `classicalprobability`, `geometricprobability`, `risk`, `stochasticorders`, `markovchains`, `branching`, `randomwalks`, `poissonprocesses`, `extremes`, `populationgenetics`, `betting`, `samples`, `regression`, `timeseries`, `testing`, `bayesian`, `diagnostictests`, `learning`, `surveysampling`, `variograms`, `copulas` |
+
 ## `core`
 
 | Noun | Of | Meaning |
@@ -13,12 +199,14 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | real | ℝ | a real number (`ℝ`), as in `for every real $x$` |
 | integer | ℝ | an integer: `x ∈ ℤ` (Mathlib `Int`, as a real number) |
 | nonnegative integer | ℝ | `x ∈ ℤ`, `0 ≤ x` (Mathlib `ℕ`) |
+| non-negative integer | ℝ | a nonnegative integer |
 | positive integer | ℝ | `x ∈ ℤ`, `0 < x` (Mathlib `ℕ+`) |
 | negative integer | ℝ | `x ∈ ℤ`, `x < 0` |
 | natural number | ℝ | with 0, as in Mathlib (`ℕ`) |
 | natural number | ℝ | without 0 (`ℕ+`) |
 | rational number | ℝ | `x ∈ ℚ` (Mathlib `Set.range ((↑) : ℚ → ℝ)`) |
 | irrational number | ℝ | `x ∉ ℚ` (Mathlib `Irrational`) |
+| square root | ℝ | a number `y` with `y² = x` |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -29,11 +217,27 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | negative | ℝ | `x < 0` |
 | nonnegative | ℝ | `x ≥ 0` |
 | nonpositive | ℝ | `x ≤ 0` |
+| greater than or equal to $x$ | ℝ | `x ≥ c` |
+| less than or equal to $x$ | ℝ | `x ≤ c` |
+| greater than $x$ | ℝ | `x > c` |
+| larger than $x$ | ℝ | `x > c` |
+| less than $x$ | ℝ | `x < c` |
+| smaller than $x$ | ℝ | `x < c` |
+| in $x$ | ℝ | `x ∈ S`, of a set `S` of real numbers (`a real number in $(0,1)$`) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| square root of $a$ | ℝ → ℝ | `√x` of a number `x ≥ 0` (Mathlib `Real.sqrt`) |
+| absolute value of $a$ | ℝ → ℝ | `\|x\|` |
+| reciprocal of $a$ | ℝ → ℝ | `1/x` of a number `x ≠ 0` |
+| square of $a$ | ℝ → ℝ | `x²` |
+| cube of $a$ | ℝ → ℝ | `x³` |
 
 ## `unitsquare`
 
 | Noun | Of | Meaning |
 | --- | --- | --- |
+| fixed point | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = x`, of a map `f` of `[0,1]` (Mathlib `Function.IsFixedPt`) |
 | distribution function on $[0,1]^2$ | $[0,1]$ → $[0,1]$ → ℝ | `(u,v) ↦ μ([0,u]×[0,v])` for a probability measure `μ` on `[0,1]²` |
 | probability measure $x$ on $[0,1]^2$ | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | agrees with a probability measure (Mathlib `IsProbabilityMeasure`) on measurable sets |
 | bivariate copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
@@ -50,6 +254,20 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | with bounded density | $[0,1]$ → $[0,1]$ → ℝ | an absolutely continuous function on the square whose density is bounded: `C(u,v) = ∫₀ᵘ∫₀ᵛ c` for a bounded measurable `c` |
 | symmetric | $[0,1]$ → $[0,1]$ → ℝ | a function `C` on the square with `C(u,v) = C(v,u)` for all `u`, `v` (a copula that equals its transpose) |
 | continuous | $[0,1]$ → ℝ | a continuous real function on `[0,1]` (Mathlib `Continuous`) |
+| integrable | $[0,1]$ → ℝ | Lebesgue integrable on `[0,1]` (Mathlib `IntegrableOn`) |
+| uniformly continuous | $[0,1]$ → ℝ | for every `ε > 0` a `δ > 0` with `\|f(x) - f(y)\| < ε` where `\|x - y\| < δ` (Mathlib `UniformContinuous`) |
+| lipschitz | $[0,1]$ → ℝ | `\|f(x) - f(y)\| ≤ L\|x - y\|` for some `L ≥ 0` (Mathlib `LipschitzWith`) |
+| constant | $[0,1]$ → ℝ | `f(x) = f(y)` for all `x`, `y` |
+| bounded | $[0,1]$ → ℝ | `\|f(x)\| ≤ M` for some `M` and all `x` |
+| positive | $[0,1]$ → ℝ | `f(x) > 0` for all `x` |
+| nonnegative | $[0,1]$ → ℝ | `f(x) ≥ 0` for all `x` |
+| increasing | $[0,1]$ → ℝ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| nondecreasing | $[0,1]$ → ℝ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| strictly increasing | $[0,1]$ → ℝ | `f(x) < f(y)` for `x < y` (Mathlib `StrictMono`) |
+| decreasing | $[0,1]$ → ℝ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| nonincreasing | $[0,1]$ → ℝ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| strictly decreasing | $[0,1]$ → ℝ | `f(x) > f(y)` for `x < y` (Mathlib `StrictAnti`) |
+| continuous | $[0,1]$ → $[0,1]$ | a continuous map of `[0,1]` to itself (Mathlib `Continuous`) |
 | continuous | $[0,1]$ → $[0,1]$ → ℝ | a continuous real function on the square `[0,1]²` (Mathlib `Continuous` of the uncurried function) |
 | lebesgue measure preserving | $[0,1]$ → $[0,1]$ | a Borel measurable map `T` of `[0,1]` with `Leb(T⁻¹(B)) = Leb(B)` for every Borel set `B` (Mathlib `MeasurePreserving`) |
 | borel measurable | $[0,1]$ → $[0,1]$ | a Borel measurable map of `[0,1]` (Mathlib `Measurable`) |
@@ -85,6 +303,7 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 
 | Noun | Of | Meaning |
 | --- | --- | --- |
+| fixed point | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = x`, of a map `f` of `[0,1]` (Mathlib `Function.IsFixedPt`) |
 | distribution function on $[0,1]^2$ | $[0,1]$ → $[0,1]$ → ℝ | `(u,v) ↦ μ([0,u]×[0,v])` for a probability measure `μ` on `[0,1]²` |
 | probability measure $x$ on $[0,1]^2$ | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | agrees with a probability measure (Mathlib `IsProbabilityMeasure`) on measurable sets |
 | bivariate copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
@@ -102,6 +321,20 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | with bounded density | $[0,1]$ → $[0,1]$ → ℝ | an absolutely continuous function on the square whose density is bounded: `C(u,v) = ∫₀ᵘ∫₀ᵛ c` for a bounded measurable `c` |
 | symmetric | $[0,1]$ → $[0,1]$ → ℝ | a function `C` on the square with `C(u,v) = C(v,u)` for all `u`, `v` (a copula that equals its transpose) |
 | continuous | $[0,1]$ → ℝ | a continuous real function on `[0,1]` (Mathlib `Continuous`) |
+| integrable | $[0,1]$ → ℝ | Lebesgue integrable on `[0,1]` (Mathlib `IntegrableOn`) |
+| uniformly continuous | $[0,1]$ → ℝ | for every `ε > 0` a `δ > 0` with `\|f(x) - f(y)\| < ε` where `\|x - y\| < δ` (Mathlib `UniformContinuous`) |
+| lipschitz | $[0,1]$ → ℝ | `\|f(x) - f(y)\| ≤ L\|x - y\|` for some `L ≥ 0` (Mathlib `LipschitzWith`) |
+| constant | $[0,1]$ → ℝ | `f(x) = f(y)` for all `x`, `y` |
+| bounded | $[0,1]$ → ℝ | `\|f(x)\| ≤ M` for some `M` and all `x` |
+| positive | $[0,1]$ → ℝ | `f(x) > 0` for all `x` |
+| nonnegative | $[0,1]$ → ℝ | `f(x) ≥ 0` for all `x` |
+| increasing | $[0,1]$ → ℝ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| nondecreasing | $[0,1]$ → ℝ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| strictly increasing | $[0,1]$ → ℝ | `f(x) < f(y)` for `x < y` (Mathlib `StrictMono`) |
+| decreasing | $[0,1]$ → ℝ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| nonincreasing | $[0,1]$ → ℝ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| strictly decreasing | $[0,1]$ → ℝ | `f(x) > f(y)` for `x < y` (Mathlib `StrictAnti`) |
+| continuous | $[0,1]$ → $[0,1]$ | a continuous map of `[0,1]` to itself (Mathlib `Continuous`) |
 | continuous | $[0,1]$ → $[0,1]$ → ℝ | a continuous real function on the square `[0,1]²` (Mathlib `Continuous` of the uncurried function) |
 | lebesgue measure preserving | $[0,1]$ → $[0,1]$ | a Borel measurable map `T` of `[0,1]` with `Leb(T⁻¹(B)) = Leb(B)` for every Borel set `B` (Mathlib `MeasurePreserving`) |
 | borel measurable | $[0,1]$ → $[0,1]$ | a Borel measurable map of `[0,1]` (Mathlib `Measurable`) |
@@ -142,6 +375,7 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 
 | Noun | Of | Meaning |
 | --- | --- | --- |
+| fixed point | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = x`, of a map `f` of `[0,1]` (Mathlib `Function.IsFixedPt`) |
 | distribution function on $[0,1]^2$ | $[0,1]$ → $[0,1]$ → ℝ | `(u,v) ↦ μ([0,u]×[0,v])` for a probability measure `μ` on `[0,1]²` |
 | probability measure $x$ on $[0,1]^2$ | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | agrees with a probability measure (Mathlib `IsProbabilityMeasure`) on measurable sets |
 | bivariate copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
@@ -159,6 +393,20 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | with bounded density | $[0,1]$ → $[0,1]$ → ℝ | an absolutely continuous function on the square whose density is bounded: `C(u,v) = ∫₀ᵘ∫₀ᵛ c` for a bounded measurable `c` |
 | symmetric | $[0,1]$ → $[0,1]$ → ℝ | a function `C` on the square with `C(u,v) = C(v,u)` for all `u`, `v` (a copula that equals its transpose) |
 | continuous | $[0,1]$ → ℝ | a continuous real function on `[0,1]` (Mathlib `Continuous`) |
+| integrable | $[0,1]$ → ℝ | Lebesgue integrable on `[0,1]` (Mathlib `IntegrableOn`) |
+| uniformly continuous | $[0,1]$ → ℝ | for every `ε > 0` a `δ > 0` with `\|f(x) - f(y)\| < ε` where `\|x - y\| < δ` (Mathlib `UniformContinuous`) |
+| lipschitz | $[0,1]$ → ℝ | `\|f(x) - f(y)\| ≤ L\|x - y\|` for some `L ≥ 0` (Mathlib `LipschitzWith`) |
+| constant | $[0,1]$ → ℝ | `f(x) = f(y)` for all `x`, `y` |
+| bounded | $[0,1]$ → ℝ | `\|f(x)\| ≤ M` for some `M` and all `x` |
+| positive | $[0,1]$ → ℝ | `f(x) > 0` for all `x` |
+| nonnegative | $[0,1]$ → ℝ | `f(x) ≥ 0` for all `x` |
+| increasing | $[0,1]$ → ℝ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| nondecreasing | $[0,1]$ → ℝ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| strictly increasing | $[0,1]$ → ℝ | `f(x) < f(y)` for `x < y` (Mathlib `StrictMono`) |
+| decreasing | $[0,1]$ → ℝ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| nonincreasing | $[0,1]$ → ℝ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| strictly decreasing | $[0,1]$ → ℝ | `f(x) > f(y)` for `x < y` (Mathlib `StrictAnti`) |
+| continuous | $[0,1]$ → $[0,1]$ | a continuous map of `[0,1]` to itself (Mathlib `Continuous`) |
 | continuous | $[0,1]$ → $[0,1]$ → ℝ | a continuous real function on the square `[0,1]²` (Mathlib `Continuous` of the uncurried function) |
 | lebesgue measure preserving | $[0,1]$ → $[0,1]$ | a Borel measurable map `T` of `[0,1]` with `Leb(T⁻¹(B)) = Leb(B)` for every Borel set `B` (Mathlib `MeasurePreserving`) |
 | borel measurable | $[0,1]$ → $[0,1]$ | a Borel measurable map of `[0,1]` (Mathlib `Measurable`) |
@@ -210,7 +458,14 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | binomial distribution with parameters $a$ and $b$ | ℝ → ℝ → ℝ → ℝ | `k ↦ C(n,k) p^k (1-p)^{n-k}` for `k ≤ n` (Mathlib `PMF.binomial`) |
 | negative binomial distribution with parameters $a$ and $b$ | ℝ → ℝ → ℝ → ℝ | `k ↦ C(k+r-1,k) p^r (1-p)^k`: failures before the `r`-th success |
 | point mass at $a$ | ℝ → ℝ → ℝ | `k ↦ 1` if `k = m`, else `0` (Mathlib `PMF.pure`) |
+| mean of the distribution $a$ | (ℝ → ℝ) → ℝ | `∑ k x(k)`, defined when the series converges |
 | mean of $a$ | (ℝ → ℝ) → ℝ | `∑ k x(k)`, defined when the series converges |
+| geometric distribution with parameter $a$ | ℝ → ℝ → ℝ | `p(1-p)^k`, the number of failures before the first success; `0 < p ≤ 1` |
+| bernoulli distribution with parameter $a$ | ℝ → ℝ → ℝ | `1 - p` at `0`, `p` at `1`; `0 ≤ p ≤ 1` |
+| discrete uniform distribution on $a$ points | ℝ → ℝ → ℝ | `1/n` at `0, …, n-1`; `n ≥ 1` |
+| hypergeometric distribution with parameters $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ → ℝ | `\binom{K}{k}\binom{N-K}{n-k}/\binom{N}{n}`: `k` marked in a sample of `n` from `N` with `K` marked |
+| variance of the distribution $a$ | (ℝ → ℝ) → ℝ | `∑ k² x(k) - (∑ k x(k))²`, where `∑ k² x(k)` converges |
+| probability generating function of $a$ | (ℝ → ℝ) → ℝ → ℝ | `s ↦ ∑ x(k) s^k`, where the series converges |
 
 ## `numbers`
 
@@ -219,7 +474,19 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | prime number | ℝ | a prime (Mathlib `Nat.Prime`) |
 | prime | ℝ | a prime (Mathlib `Nat.Prime`) |
 | composite number | ℝ | an integer `≥ 2` that is not prime |
+| product of primes | ℝ | `p_1⋯p_k` for primes `p_i`, `k ≥ 1` (Mathlib `Nat.primeFactorsList`) |
+| product of prime numbers | ℝ | `p_1⋯p_k` for primes `p_i`, `k ≥ 1` |
+| sum of two squares | ℝ | `a² + b²` for integers `a`, `b` |
+| sum of three squares | ℝ | `a² + b² + c²` for integers |
+| sum of four squares | ℝ | `a² + b² + c² + d²` for integers |
+| sum of two primes | ℝ | `p + q` for primes `p`, `q` |
+| difference of two squares | ℝ | `a² - b²` for integers `a`, `b` |
 | perfect square | ℝ | `x = k²` for an integer `k` (Mathlib `IsSquare` in `ℤ`) |
+| divisor | ℝ | an integer `d` with `d ∣ n` (Mathlib `Int.instDvd`) |
+| positive divisor | ℝ | a divisor `d ≥ 1` (Mathlib `Nat.divisors`) |
+| prime divisor | ℝ | a prime `p` with `p ∣ n` (Mathlib `Nat.primeFactors`) |
+| prime factor | ℝ | a prime `p` with `p ∣ n` (Mathlib `Nat.primeFactors`) |
+| multiple | ℝ | an integer `m` with `n ∣ m` (Mathlib `Dvd`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -228,6 +495,8 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | prime | ℝ | prime (Mathlib `Nat.Prime`) |
 | composite | ℝ | an integer `≥ 2` that is not prime |
 | squarefree | ℝ | an integer not divisible by the square of an integer other than ±1 (Mathlib `Squarefree`) |
+| divisible by $x$ | ℝ | `d ∣ a` |
+| not divisible by $x$ | ℝ | `d ∤ a` |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -237,7 +506,6 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | quotient of $a$ by $b$ | ℝ → ℝ → ℝ | `⌊a/b⌋` for `b > 0` (Mathlib `Int.ediv`) |
 | integer part of $a$ | ℝ → ℝ | `⌊x⌋` (Mathlib `Int.floor`) |
 | fractional part of $a$ | ℝ → ℝ | `x - ⌊x⌋` (Mathlib `Int.fract`) |
-| absolute value of $a$ | ℝ → ℝ | `\|x\|` |
 
 ## `torus`
 
@@ -263,6 +531,38 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | Noun | Of | Meaning |
 | --- | --- | --- |
 | complex number | $\mathbb{C}$ | a complex number (Mathlib `ℂ`) |
+| entire function | $\mathbb{C}$ → $\mathbb{C}$ | complex differentiable at every point (Mathlib `Differentiable ℂ`) |
+| subset $x$ of $\mathbb{C}$ | $\mathbb{C}$ → Prop | a set of complex numbers |
+| set of complex numbers | $\mathbb{C}$ → Prop | (Mathlib `Set ℂ`) |
+| polynomial with complex coefficients | $\mathbb{C}$ → $\mathbb{C}$ | a polynomial function `z ↦ p(z)` for some `p ∈ ℂ[X]` (Mathlib `Polynomial.eval`) |
+| complex polynomial | $\mathbb{C}$ → $\mathbb{C}$ | a polynomial with complex coefficients (Mathlib `Polynomial ℂ`) |
+| domain in $\mathbb{C}$ | $\mathbb{C}$ → Prop | an open connected set of complex numbers |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| entire | $\mathbb{C}$ → $\mathbb{C}$ | complex differentiable at every point (Mathlib `Differentiable ℂ`) |
+| bounded | $\mathbb{C}$ → $\mathbb{C}$ | `‖f(z)‖ ≤ M` for all `z` |
+| constant | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = f(w)` for all `z`, `w` |
+| nonconstant | $\mathbb{C}$ → $\mathbb{C}$ | not constant |
+| holomorphic on $x$ | $\mathbb{C}$ → $\mathbb{C}$ | complex differentiable at the points of `U` (Mathlib `DifferentiableOn ℂ`) |
+| holomorphic | $\mathbb{C}$ → $\mathbb{C}$ | on the domain of the signature `f\colon U\to\mathbb{C}` (Mathlib `DifferentiableOn ℂ`) |
+| with a root in $x$ | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some `z ∈ U` (also `has a root in $U$`) |
+| with a zero in $x$ | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some `z ∈ U` |
+| with a root | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some complex number `z` |
+| with a complex root | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some complex number `z` (also `has a complex root`) |
+| nonzero | $\mathbb{C}$ | `z ≠ 0` |
+| real | $\mathbb{C}$ | `Im z = 0` |
+| of modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
+| with modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
+| without zeros | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) ≠ 0` for every complex number `z` (also `has no zeros`) |
+| open | $\mathbb{C}$ → Prop | (Mathlib `IsOpen`) |
+| connected | $\mathbb{C}$ → Prop | nonempty, and connected (Mathlib `IsConnected`) |
+
+| Adjective | Of | Meaning |
+| --- | --- | --- |
+| holomorphic [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | on the domain of its signature, or on the set after `on` (Mathlib `DifferentiableOn ℂ`) |
+| bounded [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | `‖f(z)‖ ≤ M` on the domain |
+| constant [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | the same value at any two points of the domain |
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
@@ -286,6 +586,7 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | $\Im$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\operatorname{Im}$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\exp$ | $\mathbb{C}$ | `Complex.exp z` (also `e^{z}`) |
+| $'{x}$ | $\mathbb{C}$ → $\mathbb{C}$ | `f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\colon U\to\mathbb{C}`) |
 | $\sum_{k=a}^{b}$ | $\mathbb{C}$ | `∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |
 | $\prod_{k=a}^{b}$ | $\mathbb{C}$ | `∏ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |
 
@@ -378,7 +679,15 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
+| polynomial | ℝ → ℝ | given by a polynomial with real coefficients (Mathlib `Polynomial.eval`) |
+| with at most $x$ real roots | ℝ → ℝ | finitely many real roots, at most `n` |
+| with exactly $x$ real roots | ℝ → ℝ | exactly `n` real roots |
+| with at least $x$ real roots | ℝ → ℝ | at least `n` real roots (or infinitely many) |
 | monic | ℝ → ℝ | leading coefficient 1 (Mathlib `Polynomial.Monic`) |
+| with a real root | ℝ → ℝ | `p(x) = 0` for some real `x` |
+| without real roots | ℝ → ℝ | `p(x) ≠ 0` for every real `x` (also `has no real roots`) |
+| without real root | ℝ → ℝ | `p(x) ≠ 0` for every real `x` |
+| without a real root | ℝ → ℝ | `p(x) ≠ 0` for every real `x` |
 | quadratic | ℝ → ℝ | a polynomial of degree 2 |
 | cubic | ℝ → ℝ | a polynomial of degree 3 |
 | quartic | ℝ → ℝ | a polynomial of degree 4 |
@@ -390,6 +699,8 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | nonzero | ℝ → ℝ | not the zero polynomial |
 | of degree $x$ | ℝ → ℝ | a nonzero polynomial of degree `n` |
 | of degree at most $x$ | ℝ → ℝ | zero, or of degree at most `n` |
+| of odd degree | ℝ → ℝ | a nonzero polynomial whose degree is odd |
+| of even degree | ℝ → ℝ | a nonzero polynomial whose degree is even |
 | with real coefficients | ℝ → ℝ | a polynomial (Mathlib `Polynomial ℝ`) |
 | with integer coefficients | ℝ → ℝ | every coefficient is an integer |
 | with rational coefficients | ℝ → ℝ | every coefficient is rational |
@@ -419,6 +730,11 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | finite simple graph | $\mathrm{Graph}$ | (Mathlib `SimpleGraph (Fin n)`) |
 | tree | $\mathrm{Graph}$ | connected and acyclic (Mathlib `SimpleGraph.IsTree`) |
 | forest | $\mathrm{Graph}$ | acyclic (Mathlib `SimpleGraph.IsAcyclic`) |
+| spanning subgraph | $\mathrm{Graph}$ | the same vertices, and edges among those of `G` (Mathlib `SimpleGraph` `≤`) |
+| spanning tree | $\mathrm{Graph}$ | a spanning subgraph that is a tree |
+| vertex | ℝ | `v ∈ V(G)` |
+| leaf | ℝ | a vertex of degree `1` |
+| isolated vertex | ℝ | a vertex of degree `0` |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -433,6 +749,72 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | on $x$ vertices | $\mathrm{Graph}$ | with `n` vertices |
 | with $x$ vertices | $\mathrm{Graph}$ | with `n` vertices |
 | with $x$ edges | $\mathrm{Graph}$ | with `m` edges |
+| with $x$ vertices and $a$ edges | $\mathrm{Graph}$ | with `n` vertices and `m` edges |
+| $x$-colorable | $\mathrm{Graph}$ | the vertices can be colored with `k` colors, adjacent ones differently (Mathlib `SimpleGraph.Colorable`) |
+| $x$-colourable | $\mathrm{Graph}$ | (Mathlib `SimpleGraph.Colorable`) |
+| eulerian | $\mathrm{Graph}$ | with a closed walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| with minimum degree at least $x$ | $\mathrm{Graph}$ | `δ(G) ≥ k` (Mathlib `SimpleGraph.minDegree`) |
+| of minimum degree at least $x$ | $\mathrm{Graph}$ | `δ(G) ≥ k` |
+| with maximum degree at most $x$ | $\mathrm{Graph}$ | `Δ(G) ≤ k` (Mathlib `SimpleGraph.maxDegree`) |
+| of maximum degree at most $x$ | $\mathrm{Graph}$ | `Δ(G) ≤ k` |
+| with at least $x$ vertices | $\mathrm{Graph}$ | `\|V(G)\| ≥ n` |
+| on at least $x$ vertices | $\mathrm{Graph}$ | `\|V(G)\| ≥ n` |
+| with at most $x$ vertices | $\mathrm{Graph}$ | `\|V(G)\| ≤ n` |
+| with at least $x$ edges | $\mathrm{Graph}$ | `\|E(G)\| ≥ m` |
+| with at most $x$ edges | $\mathrm{Graph}$ | `\|E(G)\| ≤ m` |
+| with at least $x$ leaves | $\mathrm{Graph}$ | at least `k` vertices of degree `1` |
+| with exactly $x$ leaves | $\mathrm{Graph}$ | `k` vertices of degree `1` |
+| with $x$ leaves | $\mathrm{Graph}$ | `k` vertices of degree `1` |
+| on $x$ vertices with $a$ edges | $\mathrm{Graph}$ | with `n` vertices and `m` edges |
+| with an odd cycle | $\mathrm{Graph}$ | a cycle of odd length |
+| with a cycle of odd length | $\mathrm{Graph}$ | a cycle of odd length |
+| without odd cycles | $\mathrm{Graph}$ | a cycle of odd length |
+| without an odd cycle | $\mathrm{Graph}$ | a cycle of odd length |
+| without odd cycle | $\mathrm{Graph}$ | a cycle of odd length |
+| without cycles of odd length | $\mathrm{Graph}$ | a cycle of odd length |
+| without a cycle of odd length | $\mathrm{Graph}$ | a cycle of odd length |
+| without cycle of odd length | $\mathrm{Graph}$ | a cycle of odd length |
+| with a cycle | $\mathrm{Graph}$ | (Mathlib `SimpleGraph.IsAcyclic`) |
+| without cycles | $\mathrm{Graph}$ | (Mathlib `SimpleGraph.IsAcyclic`) |
+| without a cycle | $\mathrm{Graph}$ | (Mathlib `SimpleGraph.IsAcyclic`) |
+| without cycle | $\mathrm{Graph}$ | (Mathlib `SimpleGraph.IsAcyclic`) |
+| with a triangle | $\mathrm{Graph}$ | three pairwise adjacent vertices (Mathlib `SimpleGraph.CliqueFree 3`) |
+| without triangles | $\mathrm{Graph}$ | three pairwise adjacent vertices (Mathlib `SimpleGraph.CliqueFree 3`) |
+| without a triangle | $\mathrm{Graph}$ | three pairwise adjacent vertices (Mathlib `SimpleGraph.CliqueFree 3`) |
+| without triangle | $\mathrm{Graph}$ | three pairwise adjacent vertices (Mathlib `SimpleGraph.CliqueFree 3`) |
+| with a hamiltonian cycle | $\mathrm{Graph}$ | (Mathlib `SimpleGraph.IsHamiltonian`) |
+| without hamiltonian cycles | $\mathrm{Graph}$ | (Mathlib `SimpleGraph.IsHamiltonian`) |
+| without a hamiltonian cycle | $\mathrm{Graph}$ | (Mathlib `SimpleGraph.IsHamiltonian`) |
+| without hamiltonian cycle | $\mathrm{Graph}$ | (Mathlib `SimpleGraph.IsHamiltonian`) |
+| with a hamiltonian path | $\mathrm{Graph}$ | a path through every vertex (Mathlib `SimpleGraph.Walk.IsHamiltonian`) |
+| without hamiltonian paths | $\mathrm{Graph}$ | a path through every vertex (Mathlib `SimpleGraph.Walk.IsHamiltonian`) |
+| without a hamiltonian path | $\mathrm{Graph}$ | a path through every vertex (Mathlib `SimpleGraph.Walk.IsHamiltonian`) |
+| without hamiltonian path | $\mathrm{Graph}$ | a path through every vertex (Mathlib `SimpleGraph.Walk.IsHamiltonian`) |
+| with an eulerian circuit | $\mathrm{Graph}$ | a closed walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| with an eulerian cycle | $\mathrm{Graph}$ | a closed walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| with an euler circuit | $\mathrm{Graph}$ | a closed walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| with an euler tour | $\mathrm{Graph}$ | a closed walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| without eulerian circuits | $\mathrm{Graph}$ | a closed walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| without an eulerian circuit | $\mathrm{Graph}$ | a closed walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| without eulerian circuit | $\mathrm{Graph}$ | a closed walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| with an eulerian trail | $\mathrm{Graph}$ | a walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| with an eulerian path | $\mathrm{Graph}$ | a walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| with an euler trail | $\mathrm{Graph}$ | a walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| without eulerian trails | $\mathrm{Graph}$ | a walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| without an eulerian trail | $\mathrm{Graph}$ | a walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| without eulerian trail | $\mathrm{Graph}$ | a walk through every edge exactly once (Mathlib `SimpleGraph.Walk.IsEulerian`) |
+| with an isolated vertex | $\mathrm{Graph}$ | a vertex of degree `0` |
+| without isolated vertices | $\mathrm{Graph}$ | a vertex of degree `0` |
+| without an isolated vertex | $\mathrm{Graph}$ | a vertex of degree `0` |
+| without isolated vertex | $\mathrm{Graph}$ | a vertex of degree `0` |
+| of odd degree in $x$ | ℝ | a vertex with an odd number of neighbours |
+| of even degree in $x$ | ℝ | a vertex with an even number of neighbours |
+| with odd degree in $x$ | ℝ | a vertex with an odd number of neighbours (`$v$ has odd degree`) |
+| with even degree in $x$ | ℝ | a vertex with an even number of neighbours (`$v$ has even degree`) |
+| of degree $x$ in $a$ | ℝ | a vertex with `k` neighbours |
+| of degree at least $x$ in $a$ | ℝ | a vertex with at least `k` neighbours (`$v$ has degree at least $k$`) |
+| of degree at most $x$ in $a$ | ℝ | a vertex with at most `k` neighbours (`$v$ has degree at most $k$`) |
+| adjacent to $x$ in $a$ | ℝ | (Mathlib `SimpleGraph.Adj`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -443,6 +825,7 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | set of neighbours of $a$ in $b$ | ℝ → $\mathrm{Graph}$ → ℝ → Prop | the vertices adjacent to a vertex (Mathlib `SimpleGraph.neighborSet`) |
 | set of neighbors of $a$ in $b$ | ℝ → $\mathrm{Graph}$ → ℝ → Prop | the vertices adjacent to a vertex (Mathlib `SimpleGraph.neighborSet`) |
 | adjacency relation of $a$ | $\mathrm{Graph}$ → ℝ → ℝ → Prop | `u ∼ v` (Mathlib `SimpleGraph.Adj`) |
+| edge set of $a$ | $\mathrm{Graph}$ → ℝ → ℝ → Prop | the pairs `(u, v)` of adjacent vertices, each edge in both orders (Mathlib `SimpleGraph.Adj`) |
 | distance between $a$ and $b$ in $c$ | ℝ → ℝ → $\mathrm{Graph}$ → ℝ | the length of a shortest walk, between vertices of one component (Mathlib `SimpleGraph.dist`) |
 | minimum degree of $a$ | $\mathrm{Graph}$ → ℝ | of a graph with a vertex (Mathlib `SimpleGraph.minDegree`) |
 | maximum degree of $a$ | $\mathrm{Graph}$ → ℝ | of a graph with a vertex (Mathlib `SimpleGraph.maxDegree`) |
@@ -460,6 +843,14 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | path graph on $a$ vertices | ℝ → $\mathrm{Graph}$ | `P_n` (Mathlib `SimpleGraph.pathGraph`) |
 | empty graph on $a$ vertices | ℝ → $\mathrm{Graph}$ | no edges (Mathlib `⊥`) |
 | complete bipartite graph $K_{a,b}$ | ℝ → ℝ → $\mathrm{Graph}$ | parts `{1, …, m}` and `{m+1, …, m+n}` |
+| number of vertices of odd degree in $a$ | $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.degree`) |
+| number of vertices of odd degree of $a$ | $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.degree`) |
+| number of vertices of $a$ of odd degree | $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.degree`) |
+| sum of the degrees of the vertices of $a$ | $\mathrm{Graph}$ → ℝ | `∑_v deg(v)` (Mathlib `SimpleGraph.degree`) |
+| sum of the degrees of $a$ | $\mathrm{Graph}$ → ℝ | `∑_v deg(v)` |
+| sum of the vertex degrees of $a$ | $\mathrm{Graph}$ → ℝ | `∑_v deg(v)` |
+| number of leaves of $a$ | $\mathrm{Graph}$ → ℝ | vertices of degree `1` |
+| number of vertices of degree $a$ in $b$ | ℝ → $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.degree`) |
 | complement of $a$ | $\mathrm{Graph}$ → $\mathrm{Graph}$ | the same vertices, the other pairs adjacent (Mathlib `Gᶜ`) |
 
 | Notation | On | Meaning |
@@ -515,13 +906,17 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 
 | Noun | Of | Meaning |
 | --- | --- | --- |
-| matrix | $\mathrm{Mat}$ | a real `m × n` matrix (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
-| real matrix | $\mathrm{Mat}$ | (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
-| square matrix | $\mathrm{Mat}$ | an `n × n` matrix |
+| matrix | $\mathrm{Mat}$ | a real `m × n` matrix, `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| real matrix | $\mathrm{Mat}$ | `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| square matrix | $\mathrm{Mat}$ | an `n × n` matrix, `n ≥ 1` |
+| eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` (Mathlib `Module.End.HasEigenvalue`) |
+| real eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` |
+| eigenvector | $\mathrm{Mat}$ | of an `n × n` matrix `A`: a nonzero `n × 1` matrix `v` with `Av = λv` for a real `λ` (Mathlib `Module.End.HasEigenvector`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
 | square | $\mathrm{Mat}$ | `n × n` |
+| real | $\mathrm{Mat}$ | a matrix of real numbers (every matrix is) |
 | symmetric | $\mathrm{Mat}$ | `Aᵀ = A` (Mathlib `Matrix.IsSymm`) |
 | skew-symmetric | $\mathrm{Mat}$ | `Aᵀ = -A` |
 | orthogonal | $\mathrm{Mat}$ | `AᵀA = I` |
@@ -536,6 +931,11 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | nilpotent | $\mathrm{Mat}$ | square, `A^k = 0` for some `k` (Mathlib `IsNilpotent`) |
 | idempotent | $\mathrm{Mat}$ | square, `A² = A` |
 | stochastic | $\mathrm{Mat}$ | square, nonnegative entries, rows summing to `1` |
+| diagonalizable | $\mathrm{Mat}$ | `P⁻¹AP` diagonal for an invertible real `P` |
+| with $x$ distinct eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues (Mathlib `Module.End.HasEigenvalue`) |
+| with $x$ distinct real eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues |
+| orthogonally diagonalizable | $\mathrm{Mat}$ | `QᵀAQ` diagonal for an orthogonal `Q` |
+| similar to $x$ | $\mathrm{Mat}$ | `B = P⁻¹AP` for an invertible `P` |
 | $x\timesa$ | $\mathrm{Mat}$ | of size `m × n` |
 | of size $x\timesa$ | $\mathrm{Mat}$ | `m × n` |
 | of order $x$ | $\mathrm{Mat}$ | `n × n` |
@@ -549,6 +949,9 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | determinant of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.det`) |
 | trace of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.trace`) |
 | rank of $a$ | $\mathrm{Mat}$ → ℝ | (Mathlib `Matrix.rank`) |
+| column rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the column space (Mathlib `Matrix.rank`) |
+| row rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the row space: the rank of `Aᵀ` (Mathlib `Matrix.rank` of `Aᵀ`) |
+| nullity of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the null space `{x : Ax = 0}` (Mathlib `Module.finrank` of `LinearMap.ker`) |
 | transpose of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `Aᵀ` |
 | inverse of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | of an invertible matrix (Mathlib `Matrix.inv`) |
 | identity matrix of size $a$ | ℝ → $\mathrm{Mat}$ | `I_n` |
@@ -557,6 +960,7 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
 | zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
 | characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
+| matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
 | set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |
 | set of $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
 | set of real $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
@@ -595,14 +999,24 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | $\Gamma$ | ℝ → ℝ | the gamma function, except at `0, -1, -2, …` (Mathlib `Real.Gamma`) |
 | $\zeta$ | ℝ → ℝ | the Riemann zeta function `∑ n^{-s}`, for `s > 1` (Mathlib `riemannZeta`) |
 
-## `topology`
+## `realsets`
 
 | Noun | Of | Meaning |
 | --- | --- | --- |
 | set | ℝ → Prop | a set of real numbers (Mathlib `Set ℝ`) |
 | set of real numbers | ℝ → Prop | (Mathlib `Set ℝ`) |
 | subset $x$ of $\mathbb{R}$ | ℝ → Prop | (Mathlib `Set ℝ`) |
+| set of natural numbers | ℝ → Prop | a subset of `ℕ = {0, 1, 2, …}` (Mathlib `Set ℕ`) |
+| set of positive integers | ℝ → Prop | a subset of `{1, 2, …}` |
+| set of integers | ℝ → Prop | a subset of `ℤ` (Mathlib `Set ℤ`) |
 | null set | ℝ → Prop | of Lebesgue measure zero |
+| interval | ℝ → Prop | every number between two of its numbers is in it (Mathlib `Set.OrdConnected`, `Convex ℝ`): possibly empty, a point or unbounded |
+| subset | ℝ → Prop | a set of real numbers inside another |
+| element | ℝ | a number in a set of real numbers |
+| upper bound | ℝ | a number `u` with `a ≤ u` for every `a` of the set (Mathlib `upperBounds`) |
+| lower bound | ℝ | a number `l` with `l ≤ a` for every `a` of the set (Mathlib `lowerBounds`) |
+| least upper bound | ℝ | an upper bound below every upper bound: the supremum (Mathlib `IsLUB`) |
+| greatest lower bound | ℝ | a lower bound above every lower bound: the infimum (Mathlib `IsGLB`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -614,19 +1028,31 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | bounded below | ℝ → Prop | (Mathlib `BddBelow`) |
 | connected | ℝ → Prop | an interval, possibly empty (Mathlib `IsPreconnected`) |
 | dense | ℝ → Prop | (Mathlib `Dense`) |
+| dense in $x$ | ℝ → Prop | a subset of `B` whose closure contains `B` (`\mathbb{Q}` is dense in `\mathbb{R}`; Mathlib `Dense` in the subspace) |
 | nowhere dense | ℝ → Prop | the closure has empty interior (Mathlib `IsNowhereDense`) |
 | perfect | ℝ → Prop | closed, without isolated points (Mathlib `Perfect`) |
 | discrete | ℝ → Prop | every point is isolated |
 | finite | ℝ → Prop | (Mathlib `Set.Finite`) |
+| with $x$ elements | ℝ → Prop | finite, with `n` elements (Mathlib `Set.ncard`) |
+| union of at most $x$ intervals | ℝ → Prop | the union of `n` intervals, some of which may be empty or equal (Mathlib `Set.OrdConnected`) |
+| nondegenerate | ℝ → Prop | with more than one point (of an interval: of positive length; Mathlib `Set.Nontrivial`) |
+| non-degenerate | ℝ → Prop | with more than one point |
 | infinite | ℝ → Prop | (Mathlib `Set.Infinite`) |
 | countable | ℝ → Prop | finite or countably infinite (Mathlib `Set.Countable`) |
 | uncountable | ℝ → Prop | not countable |
 | nonempty | ℝ → Prop | (Mathlib `Set.Nonempty`) |
 | empty | ℝ → Prop | `∅` |
+| with a least element | ℝ → Prop | an element at most every element (Mathlib `IsLeast`; `$S$ has a least element`) |
+| with a smallest element | ℝ → Prop | (Mathlib `IsLeast`) |
+| with a greatest element | ℝ → Prop | an element at least every element (Mathlib `IsGreatest`; `$S$ has a greatest element`) |
+| with a largest element | ℝ → Prop | (Mathlib `IsGreatest`) |
 | convex | ℝ → Prop | an interval (Mathlib `Convex ℝ`) |
 | measurable | ℝ → Prop | Lebesgue measurable (Mathlib `NullMeasurableSet`) |
 | null | ℝ → Prop | of Lebesgue measure zero |
 | of measure zero | ℝ → Prop | Lebesgue measure zero |
+| of lebesgue measure zero | ℝ → Prop | (Mathlib `MeasureTheory.volume`) |
+| with lebesgue measure zero | ℝ → Prop | (`$S$ has Lebesgue measure zero`) |
+| with measure zero | ℝ → Prop | (`$S$ has measure zero`) |
 | of finite measure | ℝ → Prop | measurable, of finite Lebesgue measure |
 
 | Notion | Type | Meaning |
@@ -645,19 +1071,25 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | measure of $a$ | (ℝ → Prop) → ℝ | the Lebesgue measure, of a measurable set of finite measure |
 | number of elements of $a$ | (ℝ → Prop) → ℝ | of a finite set (Mathlib `Set.ncard`) |
 | cardinality of $a$ | (ℝ → Prop) → ℝ | of a finite set (Mathlib `Set.ncard`) |
+| number of connected components of $a$ | (ℝ → Prop) → ℝ | of a set that is a union of finitely many intervals (Mathlib `connectedComponentIn`) |
 | distance from $a$ to $b$ | ℝ → (ℝ → Prop) → ℝ | `inf {\|x - y\| : y ∈ S}`, for a nonempty set (Mathlib `Metric.infDist`) |
 | cantor set | ℝ → Prop | the middle-thirds Cantor set (Mathlib `cantorSet`) |
 | set of rational numbers | ℝ → Prop | `ℚ ⊆ ℝ` |
 | set of irrational numbers | ℝ → Prop | `ℝ ∖ ℚ` |
 | set of integers | ℝ → Prop | `ℤ ⊆ ℝ` |
 
-## `analysis`
+## `realfunctions`
 
 | Noun | Of | Meaning |
 | --- | --- | --- |
 | function | ℝ → ℝ | a real function on the line (`ℝ → ℝ`) |
 | real function | ℝ → ℝ | `ℝ → ℝ` |
-| bijection | ℝ → ℝ | of the line (Mathlib `Function.Bijective`) |
+| bijection | ℝ → ℝ | of the line (Mathlib `Function.Bijective`); with a signature `$f\colon A\to B$`, from `A` onto `B` (`Set.BijOn`) |
+| injection | ℝ → ℝ | an injective function (Mathlib `Function.Injective`); with a signature `$f\colon A\to B$`, on `A` (`Set.InjOn`) |
+| surjection | ℝ → ℝ | a function onto `ℝ` (Mathlib `Function.Surjective`); with a signature `$f\colon A\to B$`, onto `B` (`Set.SurjOn`) |
+| fixed point | ℝ | a point `x` of the domain with `f(x) = x` (Mathlib `Function.IsFixedPt`) |
+| zero | ℝ | a point `x` of the domain with `f(x) = 0` |
+| root | ℝ | a zero: a point `x` of the domain with `f(x) = 0` |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -670,7 +1102,7 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | continuously differentiable | ℝ → ℝ | (Mathlib `ContDiff ℝ 1`) |
 | smooth | ℝ → ℝ | infinitely differentiable (Mathlib `ContDiff ℝ ⊤`) |
 | infinitely differentiable | ℝ → ℝ | (Mathlib `ContDiff ℝ ⊤`) |
-| analytic | ℝ → ℝ | real analytic at every point (Mathlib `AnalyticOnNhd`) |
+| analytic | ℝ → ℝ | real analytic at every point of the domain of the signature (Mathlib `AnalyticOnNhd`) |
 | bounded | ℝ → ℝ | `\|f\| ≤ M` for some `M` |
 | increasing | ℝ → ℝ | `x ≤ y → f(x) ≤ f(y)` (Mathlib `Monotone`) |
 | nondecreasing | ℝ → ℝ | (Mathlib `Monotone`) |
@@ -679,6 +1111,7 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | strictly increasing | ℝ → ℝ | (Mathlib `StrictMono`) |
 | strictly decreasing | ℝ → ℝ | (Mathlib `StrictAnti`) |
 | monotone | ℝ → ℝ | increasing or decreasing |
+| strictly monotone | ℝ → ℝ | strictly increasing or strictly decreasing (Mathlib `StrictMono`, `StrictAnti`) |
 | convex | ℝ → ℝ | (Mathlib `ConvexOn`) |
 | concave | ℝ → ℝ | (Mathlib `ConcaveOn`) |
 | strictly convex | ℝ → ℝ | (Mathlib `StrictConvexOn`) |
@@ -690,15 +1123,38 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | injective | ℝ → ℝ | (Mathlib `Function.Injective`) |
 | surjective | ℝ → ℝ | onto `ℝ` (Mathlib `Function.Surjective`) |
 | bijective | ℝ → ℝ | (Mathlib `Function.Bijective`) |
+| invertible | ℝ → ℝ | `g(f(x)) = x` and `f(g(y)) = y` for some `g : ℝ → ℝ` |
+| with an inverse | ℝ → ℝ | a two-sided inverse: `g(f(x)) = x` and `f(g(y)) = y` for some `g : ℝ → ℝ` (`$f$ has an inverse`) |
 | constant | ℝ → ℝ | `f(x) = f(y)` |
+| positive | ℝ → ℝ | `f(x) > 0` for every `x` |
+| nonnegative | ℝ → ℝ | `f(x) ≥ 0` for every `x` |
+| negative | ℝ → ℝ | `f(x) < 0` for every `x` |
+| nonpositive | ℝ → ℝ | `f(x) ≤ 0` for every `x` |
+| identically zero | ℝ → ℝ | `f(x) = 0` for every `x` |
+| zero everywhere | ℝ → ℝ | `f(x) = 0` for every `x` |
+| nowhere zero | ℝ → ℝ | `f(x) ≠ 0` for every `x` |
+| continuous at $x$ | ℝ → ℝ | `f(x) → f(c)` as `x → c` (Mathlib `ContinuousAt`) |
+| discontinuous at $x$ | ℝ → ℝ | not continuous at `c` |
+| differentiable at $x$ | ℝ → ℝ | the difference quotients at `c` converge (Mathlib `DifferentiableAt`) |
 | measurable | ℝ → ℝ | (Mathlib `Measurable`) |
 | integrable | ℝ → ℝ | Lebesgue integrable on the line (Mathlib `MeasureTheory.Integrable`) |
 | of bounded variation on $[x,a]$ | ℝ → ℝ | (Mathlib `BoundedVariationOn`) |
+| riemann integrable on $[x,a]$ | ℝ → ℝ | bounded on `[a,b]`, with partitions whose upper and lower sums are arbitrarily close (Darboux) |
 | hölder continuous with exponent $x$ | ℝ → ℝ | `\|f(x) - f(y)\| ≤ C\|x - y\|^α` (Mathlib `HolderWith`) |
 | holder continuous with exponent $x$ | ℝ → ℝ | (Mathlib `HolderWith`) |
 
+| Adjective | Of | Meaning |
+| --- | --- | --- |
+| riemann integrable [on $A$] | ℝ → ℝ | on the domain of the signature, a closed bounded interval up to its end points (Darboux) |
+| analytic [on $A$] | ℝ → ℝ | real analytic at every point of the domain of the signature, or of the set after `on` (Mathlib `AnalyticOnNhd`) |
+| real analytic [on $A$] | ℝ → ℝ | as `analytic` (Mathlib `AnalyticOnNhd`) |
+
 | Notion | Type | Meaning |
 | --- | --- | --- |
+| exponential function | ℝ → ℝ | `exp` (Mathlib `Real.exp`) |
+| sine function | ℝ → ℝ | `sin` (Mathlib `Real.sin`) |
+| cosine function | ℝ → ℝ | `cos` (Mathlib `Real.cos`) |
+| identity function | ℝ → ℝ | `x ↦ x` (Mathlib `id`) |
 | derivative of $a$ | (ℝ → ℝ) → ℝ → ℝ | of a differentiable function (Mathlib `deriv`) |
 | supremum norm of $a$ | (ℝ → ℝ) → ℝ | `sup \|f\|`, of a bounded function |
 | lipschitz constant of $a$ | (ℝ → ℝ) → ℝ | the least `L`, of a Lipschitz function |
@@ -754,6 +1210,8 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | $-$ | $\mathrm{Vec}$ | `x - y`, of the same dimension |
 | $-$ (sign) | $\mathrm{Vec}$ | `-x` |
 | $\cdot$ | $\mathrm{Vec}$ | `cx`, for a vector `c` of dimension 1 (a number) |
+| $\le$ | $\mathrm{Vec}$ | `x\le y`: in every coordinate, of vectors of the same dimension; a number is compared with every coordinate (`x\ge 0`) |
+| $<$ | $\mathrm{Vec}$ | `x<y`: in every coordinate (`x>0`: every coordinate is positive) |
 | $\operatorname{@norm}$ | $\mathrm{Vec}$ | `\lVert x\rVert`, `\\|x\\|`: the Euclidean norm |
 | $\operatorname{@inner}$ | $\mathrm{Vec}$ | `\langle x,y\rangle`: the inner product, of the same dimension |
 
@@ -795,7 +1253,19 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | disc with centre $a$ and radius $b$ | $\mathrm{Point}$ → ℝ → $\mathrm{Point}$ → Prop | `{P : \|PC\| ≤ r}`, `r > 0` |
 | disk with center $a$ and radius $b$ | $\mathrm{Point}$ → ℝ → $\mathrm{Point}$ → Prop | `{P : \|PC\| ≤ r}`, `r > 0` |
 
+| Notation | On | Meaning |
+| --- | --- | --- |
+| $\operatorname{@dist}$ | $\mathrm{Point}$ | `\|AB\|`, the distance between two points |
+| $\operatorname{@collinear}$ | $\mathrm{Point}$ | `collinear` (`non-collinear`) of three points: on one line |
+| $\angle$ | $\mathrm{Point}$ | `\angle ABC`, the angle at `B` between `A` and `C` (in `[0, π]`), for `A ≠ B` and `C ≠ B` |
+
 ## `congruences`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| primitive root | ℝ | an integer whose powers are all units modulo `n` (Mathlib `orderOf` in `ZMod n` is `φ(n)`) |
+| quadratic residue | ℝ | an integer coprime to `n` that is a square modulo `n` (Mathlib `IsSquare` in `ZMod n`) |
+| quadratic nonresidue | ℝ | an integer coprime to `n` that is not a square modulo `n` |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -803,6 +1273,7 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | coprime to $x$ | ℝ | no common divisor but `±1` (Mathlib `IsCoprime`) |
 | relatively prime to $x$ | ℝ | (Mathlib `IsCoprime`) |
 | divisible by $x$ | ℝ | `d ∣ a` |
+| not divisible by $x$ | ℝ | `d ∤ a` |
 | invertible modulo $x$ | ℝ | coprime to `n ≥ 1` (Mathlib `IsUnit` in `ZMod n`) |
 | unit modulo $x$ | ℝ | coprime to `n ≥ 1` (Mathlib `IsUnit` in `ZMod n`) |
 | quadratic residue modulo $x$ | ℝ | coprime to `n`, and a square modulo `n` (Mathlib `IsSquare` in `ZMod n`) |
@@ -818,43 +1289,3859 @@ An article chooses its fields with `\usepackage[vocab={…}]{leanify}`
 | number of primitive roots modulo $a$ | ℝ → ℝ | in `[0, n)` |
 | set of units modulo $a$ | ℝ → ℝ → Prop | the integers in `[0, n)` coprime to `n` (Mathlib `(ZMod n)ˣ`) |
 
-## `groups`
+## `structures`
 
 | Noun | Of | Meaning |
 | --- | --- | --- |
-| group | $\mathrm{Grp}$ | a finite group (Mathlib `Group (Fin n)`) |
-| finite group | $\mathrm{Grp}$ | (Mathlib `Group (Fin n)`) |
+| group | $\mathrm{El}$ → Prop | a group (Mathlib `Group`), written multiplicatively or additively |
+| finite group | $\mathrm{El}$ → Prop | (Mathlib `Group`, `Finite`) |
+| abelian group | $\mathrm{El}$ → Prop | (Mathlib `CommGroup`) |
+| cyclic group | $\mathrm{El}$ → Prop | (Mathlib `IsCyclic`) |
+| subgroup | $\mathrm{El}$ → Prop | a group with the operations of `G` inside `G` (Mathlib `Subgroup`) |
+| normal subgroup | $\mathrm{El}$ → Prop | (Mathlib `Subgroup.Normal`) |
+| proper subgroup | $\mathrm{El}$ → Prop | a subgroup other than `G` |
+| vector | $\mathrm{El}$ | an element of a vector space, with it: `vectors in $V$` (`v ∈ V`) |
+| element | $\mathrm{El}$ | an element of a structure: `g ∈ G` |
+| point | $\mathrm{El}$ | a point of a space (of a subset of it), an element: `x ∈ X` |
+| unit | $\mathrm{El}$ | an invertible element of a ring (Mathlib `IsUnit`) |
+| zero divisor | $\mathrm{El}$ | `ab = 0` for some `b ≠ 0` |
+| polynomial | $\mathrm{El}$ | `polynomial over $R$`: an element of the ring `R[x]` of polynomials over a ring `R` (Mathlib `Polynomial R`); `Let $f\in K[x]$ be a polynomial` is over `K` |
+| irreducible element | $\mathrm{El}$ | not a unit, and a product only of a unit (Mathlib `Irreducible`) |
+| prime element | $\mathrm{El}$ | nonzero, not a unit, dividing a factor of every product it divides (Mathlib `Prime`) |
+| nilpotent element | $\mathrm{El}$ | `aⁿ = 0` for some `n` (Mathlib `IsNilpotent`) |
+| upper bound | $\mathrm{El}$ | `a ≤ b` for every `a` of the set (Mathlib `upperBounds`) |
+| lower bound | $\mathrm{El}$ | (Mathlib `lowerBounds`) |
+| maximal element | $\mathrm{El}$ | nothing in the set is above it (Mathlib `Maximal`) |
+| minimal element | $\mathrm{El}$ | (Mathlib `Minimal`) |
+| greatest element | $\mathrm{El}$ | (Mathlib `IsGreatest`) |
+| least element | $\mathrm{El}$ | (Mathlib `IsLeast`) |
+| ring | $\mathrm{El}$ → Prop | a ring with identity (Mathlib `Ring`) |
+| commutative ring | $\mathrm{El}$ → Prop | (Mathlib `CommRing`) |
+| unital ring | $\mathrm{El}$ → Prop | a ring with identity, as every ring here (Mathlib `Ring`) |
+| ring with identity | $\mathrm{El}$ → Prop | (Mathlib `Ring`) |
+| ring with unity | $\mathrm{El}$ → Prop | (Mathlib `Ring`) |
+| integral domain | $\mathrm{El}$ → Prop | (Mathlib `IsDomain`, commutative) |
+| field | $\mathrm{El}$ → Prop | (Mathlib `Field`) |
+| division ring | $\mathrm{El}$ → Prop | (Mathlib `DivisionRing`) |
+| skew field | $\mathrm{El}$ → Prop | a division ring (Mathlib `DivisionRing`) |
+| principal ideal domain | $\mathrm{El}$ → Prop | (Mathlib `IsPrincipalIdealRing`, `IsDomain`) |
+| euclidean domain | $\mathrm{El}$ → Prop | an integral domain with division with remainder for a norm into `ℕ` (Mathlib `EuclideanDomain`) |
+| unique factorization domain | $\mathrm{El}$ → Prop | (Mathlib `UniqueFactorizationMonoid`) |
+| local ring | $\mathrm{El}$ → Prop | (Mathlib `IsLocalRing`) |
+| algebraically closed field | $\mathrm{El}$ → Prop | (Mathlib `IsAlgClosed`) |
+| perfect field | $\mathrm{El}$ → Prop | (Mathlib `PerfectField`) |
+| subring | $\mathrm{El}$ → Prop | a ring with the operations of `R` inside `R` (Mathlib `Subring`) |
+| subfield | $\mathrm{El}$ → Prop | (Mathlib `Subfield`) |
+| field extension | $\mathrm{El}$ → Prop | a field `L` that has `K` as a subfield |
+| extension | $\mathrm{El}$ → Prop | a field extension |
+| ideal | $\mathrm{El}$ → Prop | a two-sided ideal (Mathlib `Ideal`) |
+| proper ideal | $\mathrm{El}$ → Prop | an ideal other than `R` |
+| prime ideal | $\mathrm{El}$ → Prop | (Mathlib `Ideal.IsPrime`) |
+| maximal ideal | $\mathrm{El}$ → Prop | (Mathlib `Ideal.IsMaximal`) |
+| principal ideal | $\mathrm{El}$ → Prop | (Mathlib `Submodule.IsPrincipal`) |
+| module | $\mathrm{El}$ → Prop | a module over a ring (Mathlib `Module`) |
+| vector space | $\mathrm{El}$ → Prop | a vector space over a field (Mathlib `Module`) |
+| vector space | $\mathrm{El}$ → Prop | over its scalars, some field: `vector space` without `over $K$` (Mathlib `Module K V`) |
+| module | $\mathrm{El}$ → Prop | over its scalars, some ring: `module` without `over $R$` (Mathlib `Module R M`) |
+| vector space over $\mathbb{R}$ | $\mathrm{El}$ → Prop | a real vector space: its scalars are the real numbers (Mathlib `Module ℝ`) |
+| real vector space | $\mathrm{El}$ → Prop | (Mathlib `Module ℝ`) |
+| subspace | $\mathrm{El}$ → Prop | a linear subspace (Mathlib `Submodule`); of a topological or metric space that is no module, a subset with the subspace topology |
+| linear subspace | $\mathrm{El}$ → Prop | (Mathlib `Submodule`) |
+| vector subspace | $\mathrm{El}$ → Prop | (Mathlib `Submodule`) |
+| submodule | $\mathrm{El}$ → Prop | (Mathlib `Submodule`) |
+| topological space | $\mathrm{El}$ → Prop | (Mathlib `TopologicalSpace`) |
+| metric space | $\mathrm{El}$ → Prop | (Mathlib `MetricSpace`) |
+| compact space | $\mathrm{El}$ → Prop | (Mathlib `CompactSpace`) |
+| hausdorff space | $\mathrm{El}$ → Prop | (Mathlib `T2Space`) |
+| compact hausdorff space | $\mathrm{El}$ → Prop | (Mathlib `CompactSpace`, `T2Space`) |
+| complete metric space | $\mathrm{El}$ → Prop | (Mathlib `CompleteSpace`) |
+| space | $\mathrm{El}$ → Prop | a topological space: `space` alone, after the longer nouns (Mathlib `TopologicalSpace`) |
+| polish space | $\mathrm{El}$ → Prop | separable and completely metrizable (Mathlib `PolishSpace`) |
+| geodesic metric space | $\mathrm{El}$ → Prop | any two points are joined by a geodesic, a path parametrized by arc length |
+| geodesic space | $\mathrm{El}$ → Prop | a geodesic metric space |
+| locally closed subset | $\mathrm{El}$ → Prop | the intersection of an open and a closed subset (Mathlib `IsLocallyClosed`) |
+| subset | $\mathrm{El}$ → Prop | a set of elements of `X` |
+| open subset | $\mathrm{El}$ → Prop | open in `X`, of its subspace topology (Mathlib `IsOpen`) |
+| closed subset | $\mathrm{El}$ → Prop | (Mathlib `IsClosed`) |
+| dense subset | $\mathrm{El}$ → Prop | (Mathlib `Dense`) |
+| compact subset | $\mathrm{El}$ → Prop | (Mathlib `IsCompact`) |
+| neighbourhood | $\mathrm{El}$ → Prop | (Mathlib `nhds`) |
+| neighborhood | $\mathrm{El}$ → Prop | (Mathlib `nhds`) |
+| open neighbourhood | $\mathrm{El}$ → Prop | (Mathlib `IsOpen`, `nhds`) |
+| open neighborhood | $\mathrm{El}$ → Prop | (Mathlib `IsOpen`, `nhds`) |
+| partially ordered set | $\mathrm{El}$ → Prop | (Mathlib `PartialOrder`) |
+| poset | $\mathrm{El}$ → Prop | a partially ordered set (Mathlib `PartialOrder`) |
+| totally ordered set | $\mathrm{El}$ → Prop | (Mathlib `LinearOrder`) |
+| linearly ordered set | $\mathrm{El}$ → Prop | (Mathlib `LinearOrder`) |
+| chain | $\mathrm{El}$ → Prop | a totally ordered set (Mathlib `IsChain`) |
+| lattice | $\mathrm{El}$ → Prop | (Mathlib `Lattice`) |
+| complete lattice | $\mathrm{El}$ → Prop | every subset has a least upper bound (Mathlib `CompleteLattice`) |
+| well-ordered set | $\mathrm{El}$ → Prop | (Mathlib `IsWellOrder`) |
+| homomorphism | $\mathrm{Map}$ | `φ(ab) = φ(a)φ(b)` (Mathlib `MonoidHom`) |
+| group homomorphism | $\mathrm{Map}$ | (Mathlib `MonoidHom`) |
+| homomorphism of groups | $\mathrm{Map}$ | (Mathlib `MonoidHom`) |
+| homomorphism of rings | $\mathrm{Map}$ | (Mathlib `RingHom`) |
+| isomorphism of groups | $\mathrm{Map}$ | (Mathlib `MulEquiv`) |
+| ring homomorphism | $\mathrm{Map}$ | (Mathlib `RingHom`) |
+| linear map | $\mathrm{Map}$ | (Mathlib `LinearMap`) |
+| linear transformation | $\mathrm{Map}$ | (Mathlib `LinearMap`) |
+| linear operator | $\mathrm{Map}$ | (Mathlib `LinearMap`) |
+| continuous map | $\mathrm{Map}$ | (Mathlib `ContinuousMap`) |
+| homeomorphism | $\mathrm{Map}$ | (Mathlib `Homeomorph`) |
+| isometry | $\mathrm{Map}$ | `d(f(x),f(y)) = d(x,y)` (Mathlib `Isometry`) |
+| isometric embedding | $\mathrm{Map}$ | a map with `d(f(x),f(y)) = d(x,y)` (Mathlib `Isometry`) |
+| quasi-isometric embedding | $\mathrm{Map}$ | `d(x,y)/L - C ≤ d(f(x),f(y)) ≤ L d(x,y) + C` for some `L ≥ 1`, `C ≥ 0` |
+| quasi-isometry | $\mathrm{Map}$ | a quasi-isometric embedding whose image is within a bounded distance of every point |
+| open map | $\mathrm{Map}$ | the image of an open set is open (Mathlib `IsOpenMap`) |
+| open mapping | $\mathrm{Map}$ | (Mathlib `IsOpenMap`) |
+| monotone map | $\mathrm{Map}$ | (Mathlib `Monotone`) |
+| order-preserving map | $\mathrm{Map}$ | (Mathlib `Monotone`) |
+| bounded linear operator | $\mathrm{Map}$ | (Mathlib `ContinuousLinearMap`) |
+| bounded linear map | $\mathrm{Map}$ | (Mathlib `ContinuousLinearMap`) |
+| continuous linear map | $\mathrm{Map}$ | (Mathlib `ContinuousLinearMap`) |
+| continuous linear operator | $\mathrm{Map}$ | (Mathlib `ContinuousLinearMap`) |
+| injection | $\mathrm{Map}$ | an injective map (Mathlib `Function.Injective`) |
+| surjection | $\mathrm{Map}$ | a map onto its codomain (Mathlib `Function.Surjective`) |
+| bijection | $\mathrm{Map}$ | (Mathlib `Function.Bijective`) |
+| isomorphism | $\mathrm{Map}$ | a bijective homomorphism (Mathlib `MulEquiv`, `RingEquiv`, `LinearEquiv`) |
+| group isomorphism | $\mathrm{Map}$ | (Mathlib `MulEquiv`) |
+| ring isomorphism | $\mathrm{Map}$ | (Mathlib `RingEquiv`) |
+| linear isomorphism | $\mathrm{Map}$ | (Mathlib `LinearEquiv`) |
+| automorphism | $\mathrm{Map}$ | an isomorphism of a structure onto itself (Mathlib `MulAut`) |
+| endomorphism | $\mathrm{Map}$ | a map of a structure into itself (Mathlib `Monoid.End`) |
+| contraction | $\mathrm{Map}$ | Lipschitz with a constant below `1` (Mathlib `ContractingWith`) |
+| uniformly continuous map | $\mathrm{Map}$ | (Mathlib `UniformContinuous`) |
+| normed space | $\mathrm{El}$ → Prop | a real normed vector space (Mathlib `NormedSpace ℝ`) |
+| normed vector space | $\mathrm{El}$ → Prop | (Mathlib `NormedSpace ℝ`) |
+| normed linear space | $\mathrm{El}$ → Prop | (Mathlib `NormedSpace ℝ`) |
+| banach space | $\mathrm{El}$ → Prop | a complete normed space (Mathlib `CompleteSpace`) |
+| inner product space | $\mathrm{El}$ → Prop | (Mathlib `InnerProductSpace ℝ`) |
+| pre-hilbert space | $\mathrm{El}$ → Prop | (Mathlib `InnerProductSpace ℝ`) |
+| hilbert space | $\mathrm{El}$ → Prop | a complete inner product space (Mathlib `InnerProductSpace ℝ`, `CompleteSpace`) |
+| basis | $\mathrm{El}$ → Prop | a linearly independent set spanning `V` (Mathlib `Basis`) |
+| spanning set | $\mathrm{El}$ → Prop | (Mathlib `Submodule.span`) |
+| generating set | $\mathrm{El}$ → Prop | (Mathlib `Submodule.span`) |
+| monoid | $\mathrm{El}$ → Prop | (Mathlib `Monoid`) |
+| commutative monoid | $\mathrm{El}$ → Prop | (Mathlib `CommMonoid`) |
+| semigroup | $\mathrm{El}$ → Prop | (Mathlib `Semigroup`) |
+| cancellative semigroup | $\mathrm{El}$ → Prop | `ab = ac` or `ba = ca` implies `b = c` (Mathlib `IsCancelMul`) |
+| cancellative monoid | $\mathrm{El}$ → Prop | (Mathlib `CancelMonoid`) |
+| commutative semigroup | $\mathrm{El}$ → Prop | (Mathlib `CommSemigroup`) |
+| idempotent | $\mathrm{El}$ | an element `e` with `e² = e` (Mathlib `IsIdempotentElem`) |
+| left identity | $\mathrm{El}$ | `ea = a` for every `a` |
+| right identity | $\mathrm{El}$ | `ae = a` for every `a` |
+| finitely generated group | $\mathrm{El}$ → Prop | (Mathlib `Group.FG`) |
+| finitely generated abelian group | $\mathrm{El}$ → Prop | (Mathlib `AddGroup.FG`) |
+| finitely generated module | $\mathrm{El}$ → Prop | (Mathlib `Module.Finite`) |
+| finite module | $\mathrm{El}$ → Prop | a finitely generated module, as commutative algebra says (`a finite $A$-module`; Mathlib `Module.Finite`) |
+| finitely generated field extension | $\mathrm{El}$ → Prop | (Mathlib `IntermediateField.FG`) |
+| finitely generated extension | $\mathrm{El}$ → Prop | (Mathlib `IntermediateField.FG`) |
+| finite extension | $\mathrm{El}$ → Prop | (Mathlib `FiniteDimensional`) |
+| finite field extension | $\mathrm{El}$ → Prop | (Mathlib `FiniteDimensional`) |
+| algebraic extension | $\mathrm{El}$ → Prop | (Mathlib `Algebra.IsAlgebraic`) |
+| limit point | $\mathrm{El}$ | (Mathlib `AccPt`) |
+| accumulation point | $\mathrm{El}$ | (Mathlib `AccPt`) |
+| isolated point | $\mathrm{El}$ | a point of the set that is not a limit point |
+| eigenvalue | $\mathrm{El}$ | `Tv = λv` for some `v ≠ 0` (Mathlib `Module.End.HasEigenvalue`) |
+| eigenvector | $\mathrm{El}$ | (Mathlib `Module.End.HasEigenvector`) |
+| fixed point | $\mathrm{El}$ | `φ(a) = a` (Mathlib `Function.IsFixedPt`) |
+| sequence | ℝ → $\mathrm{El}$ | a sequence of elements of `X`: a function of the natural numbers |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
-| abelian | $\mathrm{Grp}$ | `ab = ba` (Mathlib `CommGroup`) |
-| commutative | $\mathrm{Grp}$ | `ab = ba` |
-| cyclic | $\mathrm{Grp}$ | generated by one element (Mathlib `IsCyclic`) |
-| simple | $\mathrm{Grp}$ | nontrivial, without proper normal subgroups (Mathlib `IsSimpleGroup`) |
-| solvable | $\mathrm{Grp}$ | (Mathlib `IsSolvable`) |
-| nilpotent | $\mathrm{Grp}$ | (Mathlib `Group.IsNilpotent`) |
-| trivial | $\mathrm{Grp}$ | of order 1 |
-| nontrivial | $\mathrm{Grp}$ | of order at least 2 |
-| of order $x$ | $\mathrm{Grp}$ | with `n` elements |
-| isomorphic to $x$ | $\mathrm{Grp}$ | (Mathlib `MulEquiv`) |
-| $x$-group | $\mathrm{Grp}$ | every element has order a power of `p` (Mathlib `IsPGroup`) |
+| abelian | $\mathrm{El}$ → Prop | any two elements commute (Mathlib `CommGroup`) |
+| commutative | $\mathrm{El}$ → Prop | any two elements commute (Mathlib `CommGroup`, `CommRing`) |
+| cyclic | $\mathrm{El}$ → Prop | generated by one element (Mathlib `IsCyclic`) |
+| simple | $\mathrm{El}$ → Prop | nontrivial, without proper normal subgroups (Mathlib `IsSimpleGroup`) |
+| solvable | $\mathrm{El}$ → Prop | (Mathlib `IsSolvable`) |
+| nilpotent | $\mathrm{El}$ → Prop | (Mathlib `Group.IsNilpotent`) |
+| finite | $\mathrm{El}$ → Prop | with finitely many elements (Mathlib `Finite`) |
+| with $x$ elements | $\mathrm{El}$ → Prop | finite, of order `n` |
+| with at least $x$ elements | $\mathrm{El}$ → Prop | infinite, or of order at least `n` |
+| with at most $x$ elements | $\mathrm{El}$ → Prop | finite, of order at most `n` |
+| with $1$ | $\mathrm{El}$ → Prop | with an identity (every ring is: Mathlib `Ring`) |
+| with identity | $\mathrm{El}$ → Prop | (every ring is: Mathlib `Ring`) |
+| with unity | $\mathrm{El}$ → Prop | (every ring is: Mathlib `Ring`) |
+| with an identity | $\mathrm{El}$ → Prop | (every ring is: Mathlib `Ring`) |
+| infinite | $\mathrm{El}$ → Prop | (Mathlib `Infinite`) |
+| countable | $\mathrm{El}$ → Prop | (Mathlib `Countable`) |
+| trivial | $\mathrm{El}$ → Prop | with one element |
+| nonzero | $\mathrm{El}$ → Prop | with an element other than its zero (`I ≠ 0` of an ideal, a submodule) |
+| nontrivial | $\mathrm{El}$ → Prop | with more than one element |
+| cancellative | $\mathrm{El}$ → Prop | `ab = ac` or `ba = ca` implies `b = c` (Mathlib `IsCancelMul`) |
+| left cancellative | $\mathrm{El}$ → Prop | `ab = ac` implies `b = c` (Mathlib `IsLeftCancelMul`) |
+| right cancellative | $\mathrm{El}$ → Prop | `ba = ca` implies `b = c` (Mathlib `IsRightCancelMul`) |
+| nonzero | $\mathrm{El}$ | `a ≠ 0` |
+| invertible | $\mathrm{El}$ | with an inverse: `ab = ba = 1` for some `b` (Mathlib `IsUnit`) |
+| idempotent | $\mathrm{El}$ | `e² = e` (Mathlib `IsIdempotentElem`) |
+| noetherian | $\mathrm{El}$ → Prop | every ideal is finitely generated (Mathlib `IsNoetherianRing`) |
+| noetherian | $\mathrm{El}$ → Prop | (Mathlib `IsNoetherianRing`) |
+| reduced | $\mathrm{El}$ → Prop | without nonzero nilpotent elements (Mathlib `IsReduced`) |
+| algebraically closed | $\mathrm{El}$ → Prop | (Mathlib `IsAlgClosed`) |
+| perfect | $\mathrm{El}$ → Prop | (Mathlib `PerfectField`) |
+| hausdorff | $\mathrm{El}$ → Prop | (Mathlib `T2Space`) |
+| compact | $\mathrm{El}$ → Prop | (Mathlib `CompactSpace`, `IsCompact`) |
+| connected | $\mathrm{El}$ → Prop | (Mathlib `ConnectedSpace`) |
+| path-connected | $\mathrm{El}$ → Prop | (Mathlib `PathConnectedSpace`) |
+| path connected | $\mathrm{El}$ → Prop | (Mathlib `PathConnectedSpace`) |
+| locally compact | $\mathrm{El}$ → Prop | (Mathlib `LocallyCompactSpace`) |
+| second countable | $\mathrm{El}$ → Prop | (Mathlib `SecondCountableTopology`) |
+| second-countable | $\mathrm{El}$ → Prop | (Mathlib `SecondCountableTopology`) |
+| polish | $\mathrm{El}$ → Prop | (Mathlib `PolishSpace`) |
+| sequentially compact | $\mathrm{El}$ → Prop | every sequence has a convergent subsequence (Mathlib `SeqCompactSpace`) |
+| convex | $\mathrm{El}$ → Prop | of a real vector space: with two points, the segment between them (Mathlib `Convex ℝ`) |
+| nonempty | $\mathrm{El}$ → Prop | with an element (Mathlib `Set.Nonempty`) |
+| orthonormal | $\mathrm{El}$ → Prop | of a subset of an inner product space: `⟪a, a⟫ = 1` and `⟪a, b⟫ = 0` for distinct elements (Mathlib `Orthonormal`) |
+| orthogonal | $\mathrm{El}$ → Prop | of a subset of an inner product space: `⟪a, b⟫ = 0` for distinct elements (Mathlib `Pairwise` of `⟂`) |
+| orthonormal | ℝ → $\mathrm{El}$ | of an inner product space: `⟪e_m, e_n⟫ = 1` if `m = n`, `0` otherwise (Mathlib `Orthonormal`) |
+| geodesic | $\mathrm{El}$ → Prop | any two points are joined by a geodesic |
+| with $x$ as sylow prime in $a$ | $\mathrm{El}$ → Prop | a Sylow `p`-subgroup of `G` for a prime `p`: a `p`-subgroup in no larger one (Mathlib `Sylow`); `Sylow $p$-subgroup of $G$` is read as `subgroup of $G$ with $p$ as Sylow prime` |
+| locally closed in $x$ | $\mathrm{El}$ → Prop | (Mathlib `IsLocallyClosed`) |
+| with generator $x$ | $\mathrm{El}$ → Prop | generated by the element `g`: `G = ⟨g⟩` (Mathlib `Subgroup.zpowers`) |
+| $x$-dimensional | $\mathrm{El}$ → Prop | of dimension `n` over its scalars (Mathlib `Module.finrank`) |
+| second-countable | $\mathrm{El}$ → Prop | (Mathlib `SecondCountableTopology`) |
+| separable | $\mathrm{El}$ → Prop | (Mathlib `SeparableSpace`) |
+| metrizable | $\mathrm{El}$ → Prop | (Mathlib `MetrizableSpace`) |
+| discrete | $\mathrm{El}$ → Prop | (Mathlib `DiscreteTopology`) |
+| regular | $\mathrm{El}$ → Prop | (Mathlib `RegularSpace`) |
+| normal | $\mathrm{El}$ → Prop | (Mathlib `NormalSpace`) |
+| complete | $\mathrm{El}$ → Prop | every Cauchy sequence converges (Mathlib `CompleteSpace`) |
+| totally bounded | $\mathrm{El}$ → Prop | (Mathlib `TotallyBounded`) |
+| bounded | $\mathrm{El}$ → Prop | its distances are bounded (Mathlib `Bornology.IsBounded`) |
+| first countable | $\mathrm{El}$ → Prop | (Mathlib `FirstCountableTopology`) |
+| first-countable | $\mathrm{El}$ → Prop | (Mathlib `FirstCountableTopology`) |
+| totally disconnected | $\mathrm{El}$ → Prop | (Mathlib `TotallyDisconnectedSpace`) |
+| sigma-compact | $\mathrm{El}$ → Prop | (Mathlib `SigmaCompactSpace`) |
+| lindelöf | $\mathrm{El}$ → Prop | (Mathlib `LindelofSpace`) |
+| lindelof | $\mathrm{El}$ → Prop | (Mathlib `LindelofSpace`) |
+| finitely generated | $\mathrm{El}$ → Prop | a finitely generated group (Mathlib `Group.FG`) |
+| algebraic over $x$ | $\mathrm{El}$ | (Mathlib `IsAlgebraic`) |
+| transcendental over $x$ | $\mathrm{El}$ | (Mathlib `Transcendental`) |
+| algebraic over $x$ | $\mathrm{El}$ → Prop | (Mathlib `Algebra.IsAlgebraic`) |
+| finite over $x$ | $\mathrm{El}$ → Prop | (Mathlib `FiniteDimensional`) |
+| open | $\mathrm{El}$ → Prop | (Mathlib `IsOpen`) |
+| totally ordered | $\mathrm{El}$ → Prop | (Mathlib `LinearOrder`) |
+| of prime power order | $\mathrm{El}$ → Prop | `\|S\| = pᵏ` for a prime `p` and `k ≥ 1` (Mathlib `IsPrimePow`) |
+| with prime power order | $\mathrm{El}$ → Prop | (`$F$ has prime power order`) |
+| with chains bounded above | $\mathrm{El}$ → Prop | every subset of comparable elements has an upper bound in it (the hypothesis of Zorn's lemma, Mathlib `zorn_le`); `in which every chain has an upper bound` is read as these words |
+| well-ordered | $\mathrm{El}$ → Prop | (Mathlib `IsWellOrder`) |
+| orthogonal to $x$ | $\mathrm{El}$ | `⟪a, b⟫ = 0` (Mathlib `inner`) |
+| of order $x$ | $\mathrm{El}$ → Prop | with `n` elements (Mathlib `Nat.card`) |
+| of order $x$ | $\mathrm{El}$ | an element of order `n` (Mathlib `orderOf`) |
+| of order at most $x$ | $\mathrm{El}$ | of finite order `≤ n` (Mathlib `orderOf`) |
+| of order at least $x$ | $\mathrm{El}$ | of infinite order or of order `≥ n` (Mathlib `orderOf`) |
+| of finite order | $\mathrm{El}$ | (Mathlib `IsOfFinOrder`) |
+| of infinite order | $\mathrm{El}$ | (Mathlib `IsOfFinOrder`) |
+| of prime order | $\mathrm{El}$ → Prop | finite, with a prime number of elements |
+| of odd order | $\mathrm{El}$ → Prop | finite, with an odd number of elements |
+| of even order | $\mathrm{El}$ → Prop | finite, with an even number of elements |
+| of squarefree order | $\mathrm{El}$ → Prop | finite, with a number of elements divisible by no square but `1` (Mathlib `Squarefree`) |
+| of prime order | $\mathrm{El}$ | (Mathlib `orderOf`) |
+| of odd order | $\mathrm{El}$ | (Mathlib `orderOf`) |
+| of even order | $\mathrm{El}$ | (Mathlib `orderOf`) |
+| of index $x$ in $a$ | $\mathrm{El}$ → Prop | `[G : H] = n`; `of index $n$` after `subgroup of $G$` (Mathlib `Subgroup.index`) |
+| of finite index in $x$ | $\mathrm{El}$ → Prop | finitely many cosets (Mathlib `Subgroup.FiniteIndex`) |
+| of infinite index in $x$ | $\mathrm{El}$ → Prop | infinitely many cosets (Mathlib `Subgroup.index`) |
+| of characteristic $x$ | $\mathrm{El}$ → Prop | (Mathlib `ringChar`) |
+| of positive characteristic | $\mathrm{El}$ → Prop | (Mathlib `ringChar`) |
+| of positive characteristic $x$ | $\mathrm{El}$ → Prop | (Mathlib `ringChar`) |
+| of characteristic zero | $\mathrm{El}$ → Prop | (Mathlib `CharZero`) |
+| homeomorphic to $x$ | $\mathrm{El}$ → Prop | there is a homeomorphism onto it (Mathlib `Homeomorph`) |
+| isometric to $x$ | $\mathrm{El}$ → Prop | there is an isometry onto it (Mathlib `IsometryEquiv`) |
+| quasi-isometric to $x$ | $\mathrm{El}$ → Prop | there is a quasi-isometry to it |
+| isomorphic to $x$ | $\mathrm{El}$ → Prop | (Mathlib `MulEquiv`) |
+| $x$-group | $\mathrm{El}$ → Prop | every element has order a power of `p` (Mathlib `IsPGroup`) |
+| $x$ - | $\mathrm{El}$ → Prop | `a $p$-group`, `a finite $p$-group`: a group whose elements have orders powers of `p` (Mathlib `IsPGroup`) |
+| open in $x$ | $\mathrm{El}$ → Prop | a subset whose points are an open set of the space (of its subspace topology; Mathlib `IsOpen`) |
+| closed in $x$ | $\mathrm{El}$ → Prop | (Mathlib `IsClosed`) |
+| dense in $x$ | $\mathrm{El}$ → Prop | (Mathlib `Dense`) |
+| normal in $x$ | $\mathrm{El}$ → Prop | (Mathlib `Subgroup.Normal`) |
+| prime in $x$ | $\mathrm{El}$ → Prop | a prime ideal of `R`; `$I$ is prime` of an ideal `I` of `R` (Mathlib `Ideal.IsPrime`) |
+| maximal in $x$ | $\mathrm{El}$ → Prop | a maximal ideal of `R`; `$I$ is maximal` (Mathlib `Ideal.IsMaximal`) |
+| principal in $x$ | $\mathrm{El}$ → Prop | a principal ideal of `R`; `$I$ is principal` (Mathlib `Submodule.IsPrincipal`) |
+| proper in $x$ | $\mathrm{El}$ → Prop | an ideal of `R` other than `R`; `$I$ is proper` |
+| of degree $x$ | $\mathrm{El}$ | a nonzero polynomial whose highest coefficient is that of `x^n` (Mathlib `Polynomial.natDegree`) |
+| with at most $x$ roots in $a$ | $\mathrm{El}$ | a polynomial with finitely many roots in `R`, at most `n` (Mathlib `Polynomial.roots`) |
+| with a root in $x$ | $\mathrm{El}$ | `f(a) = 0` for an element `a` of `R` (Mathlib `Polynomial.IsRoot`); also `has a root in $R$` |
+| without a root in $x$ | $\mathrm{El}$ | `f(a) ≠ 0` for every element `a` of `R`; also `has no root in $R$` |
+| without root in $x$ | $\mathrm{El}$ | `f(a) ≠ 0` for every element `a` of `R` (`has no root in $R$`) |
+| without roots in $x$ | $\mathrm{El}$ | `f(a) ≠ 0` for every element `a` of `R` |
+| irreducible over $x$ | $\mathrm{El}$ | an irreducible element of `K[x]` (Mathlib `Irreducible`) |
+| irreducible in $x$ | $\mathrm{El}$ | an irreducible element of `R`; `$a$ is irreducible` of an element `a` of `R` (Mathlib `Irreducible`) |
+| prime in $x$ | $\mathrm{El}$ | a prime element of `R`; `$a$ is prime` of an element `a` of `R` (Mathlib `Prime`) |
+| finite-dimensional over $x$ | $\mathrm{El}$ → Prop | (Mathlib `FiniteDimensional`) |
+| of dimension $x$ over $a$ | $\mathrm{El}$ → Prop | (Mathlib `Module.finrank`) |
+| of dimension $x$ | $\mathrm{El}$ → Prop | finite-dimensional over its scalars, with `n` vectors in a basis (Mathlib `Module.finrank`) |
+| of dimension at most $x$ | $\mathrm{El}$ → Prop | finite-dimensional, of dimension `≤ n` (Mathlib `Module.finrank`) |
+| of dimension at least $x$ | $\mathrm{El}$ → Prop | infinite-dimensional, or of dimension `≥ n` (Mathlib `Module.rank`) |
+| of order at most $x$ | $\mathrm{El}$ → Prop | finite, with at most `n` elements (Mathlib `Nat.card`) |
+| of order at least $x$ | $\mathrm{El}$ → Prop | infinite, or with at least `n` elements |
+| of finite dimension | $\mathrm{El}$ → Prop | (Mathlib `FiniteDimensional`) |
+| injective | $\mathrm{Map}$ | (Mathlib `Function.Injective`) |
+| open | $\mathrm{Map}$ | the image of an open set is open (Mathlib `IsOpenMap`) |
+| quasi-isometric | $\mathrm{Map}$ | a quasi-isometric embedding |
+| surjective | $\mathrm{Map}$ | onto the codomain (Mathlib `Function.Surjective`) |
+| bijective | $\mathrm{Map}$ | (Mathlib `Function.Bijective`) |
+| continuous | $\mathrm{Map}$ | (Mathlib `Continuous`) |
+| linear | $\mathrm{Map}$ | (Mathlib `LinearMap`) |
+| isometric | $\mathrm{Map}$ | (Mathlib `Isometry`) |
+| monotone | $\mathrm{Map}$ | (Mathlib `Monotone`) |
+| order-preserving | $\mathrm{Map}$ | (Mathlib `Monotone`) |
+| bounded linear | $\mathrm{Map}$ | (Mathlib `ContinuousLinearMap`) |
+| contractive | $\mathrm{Map}$ | (Mathlib `ContractingWith`) |
+| uniformly continuous | $\mathrm{Map}$ | (Mathlib `UniformContinuous`) |
+| bounded | $\mathrm{Map}$ | of a linear map, `‖φ(a)‖ ≤ C‖a‖` (a bounded operator); of another map, a bounded range |
+| $x$-lipschitz | $\mathrm{Map}$ | (Mathlib `LipschitzWith`) |
+| finite-dimensional | $\mathrm{El}$ → Prop | over its scalars (Mathlib `FiniteDimensional`) |
+| finite dimensional | $\mathrm{El}$ → Prop | (Mathlib `FiniteDimensional`) |
+| infinite-dimensional | $\mathrm{El}$ → Prop | (Mathlib `FiniteDimensional`) |
+| infinite dimensional | $\mathrm{El}$ → Prop | (Mathlib `FiniteDimensional`) |
+| linearly independent | $\mathrm{El}$ → Prop | (Mathlib `LinearIndependent`) |
+| linearly dependent | $\mathrm{El}$ → Prop | not linearly independent |
+| cauchy | ℝ → $\mathrm{El}$ | (Mathlib `CauchySeq`) |
+| bounded | ℝ → $\mathrm{El}$ | its terms lie in a ball (Mathlib `Bornology.IsBounded (Set.range x)`) |
+| convergent to $x$ | ℝ → $\mathrm{El}$ | (Mathlib `Filter.Tendsto`) |
+| with a convergent subsequence | ℝ → $\mathrm{El}$ | `x_{φ(n)} → l` for some strictly increasing `φ : ℕ → ℕ` and some point `l` |
+| convergent | ℝ → $\mathrm{El}$ | converging to some point (Mathlib `Filter.Tendsto`) |
+| converging to $x$ | ℝ → $\mathrm{El}$ | (Mathlib `Filter.Tendsto`) |
+| continuous | $\mathrm{El}$ → ℝ | a real function on a space (Mathlib `ContinuousOn`) |
+| bounded | $\mathrm{El}$ → ℝ | a real function on a space with `\|f(x)\| ≤ M` for some `M` (Mathlib `BddAbove` of `\|f\|`) |
+| uniformly continuous | $\mathrm{El}$ → ℝ | a real function on a metric space: for every `ε>0` a `δ>0` with `\|f(x)-f(y)\|<ε` where `d(x,y)<δ` (Mathlib `UniformContinuousOn`) |
+| lipschitz | $\mathrm{El}$ → ℝ | a real function on a metric space with `\|f(x)-f(y)\| ≤ K d(x,y)` for some `K ≥ 0` (Mathlib `LipschitzOnWith`) |
+
+| Adjective | Of | Meaning |
+| --- | --- | --- |
+| continuous [on $A$] | $\mathrm{El}$ → ℝ | a real function on a space (Mathlib `ContinuousOn`) |
+| bounded [on $A$] | $\mathrm{El}$ → ℝ | a real function on a space with `\|f(x)\| ≤ M` for some `M` |
+| uniformly continuous [on $A$] | $\mathrm{El}$ → ℝ | a real function on a metric space (Mathlib `UniformContinuousOn`) |
+| Lipschitz [on $A$] | $\mathrm{El}$ → ℝ | a real function on a metric space (Mathlib `LipschitzOnWith`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
-| order of $a$ | $\mathrm{Grp}$ → ℝ | the number of elements (Mathlib `Nat.card`) |
-| exponent of $a$ | $\mathrm{Grp}$ → ℝ | the least `e ≥ 1` with `g^e = 1` for all `g` (Mathlib `Monoid.exponent`) |
-| number of subgroups of $a$ | $\mathrm{Grp}$ → ℝ | (Mathlib `Subgroup`) |
-| number of normal subgroups of $a$ | $\mathrm{Grp}$ → ℝ | (Mathlib `Subgroup.Normal`) |
-| number of conjugacy classes of $a$ | $\mathrm{Grp}$ → ℝ | (Mathlib `ConjClasses`) |
-| order of the centre of $a$ | $\mathrm{Grp}$ → ℝ | (Mathlib `Subgroup.center`) |
-| order of the center of $a$ | $\mathrm{Grp}$ → ℝ | (Mathlib `Subgroup.center`) |
-| number of elements of order $a$ in $b$ | ℝ → $\mathrm{Grp}$ → ℝ | (Mathlib `orderOf`) |
-| number of sylow $a$-subgroups of $b$ | ℝ → $\mathrm{Grp}$ → ℝ | for a prime `p` (Mathlib `Sylow`) |
-| cyclic group of order $a$ | ℝ → $\mathrm{Grp}$ | `C_n` (Mathlib `Multiplicative (ZMod n)`) |
-| symmetric group of degree $a$ | ℝ → $\mathrm{Grp}$ | `S_n` (Mathlib `Equiv.Perm (Fin n)`) |
-| alternating group of degree $a$ | ℝ → $\mathrm{Grp}$ | `A_n` (Mathlib `alternatingGroup`) |
-| dihedral group of order $a$ | ℝ → $\mathrm{Grp}$ | of even order `2n`: the symmetries of the regular `n`-gon (Mathlib `DihedralGroup n`) |
-| klein four-group | $\mathrm{Grp}$ | `C_2 × C_2` |
-| trivial group | $\mathrm{Grp}$ | of order 1 |
-| direct product of $a$ and $b$ | $\mathrm{Grp}$ → $\mathrm{Grp}$ → $\mathrm{Grp}$ | `G × H` (Mathlib `Prod`) |
+| order of $a$ | ($\mathrm{El}$ → Prop) → ℝ | the number of elements (Mathlib `Nat.card`) |
+| order of $a$ | $\mathrm{El}$ → ℝ | of an element (Mathlib `orderOf`) |
+| cardinality of $a$ | ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `Nat.card`) |
+| number of elements of $a$ | ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `Nat.card`) |
+| index of $a$ in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `Subgroup.index`) |
+| centre of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | (Mathlib `Subgroup.center`) |
+| center of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | (Mathlib `Subgroup.center`) |
+| exponent of $a$ | ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `Monoid.exponent`) |
+| number of sylow $a$-subgroups of $b$ | ℝ → ($\mathrm{El}$ → Prop) → ℝ | for a prime `p` (Mathlib `Sylow`) |
+| inverse of $a$ | $\mathrm{El}$ → $\mathrm{El}$ | `g^{-1}`, of an element of a group (Mathlib `Inv`) |
+| identity element of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ | the identity (Mathlib `1`) |
+| identity of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ | (Mathlib `1`) |
+| neutral element of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ | (Mathlib `1`) |
+| zero element of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ | (Mathlib `0`) |
+| characteristic of $a$ | ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `ringChar`) |
+| dimension of $a$ over $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `Module.finrank`) |
+| subgroup generated by $a$ | $\mathrm{El}$ → $\mathrm{El}$ → Prop | the powers `gⁿ`, `n ∈ ℤ` (Mathlib `Subgroup.zpowers`) |
+| cyclic subgroup generated by $a$ | $\mathrm{El}$ → $\mathrm{El}$ → Prop | (Mathlib `Subgroup.zpowers`) |
+| number of subgroups of $a$ | ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `Subgroup`) |
+| number of normal subgroups of $a$ | ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `Subgroup.Normal`) |
+| number of conjugacy classes of $a$ | ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `ConjClasses`) |
+| number of elements of order $a$ in $b$ | ℝ → ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `orderOf`) |
+| order of the centre of $a$ | ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `Subgroup.center`) |
+| order of the center of $a$ | ($\mathrm{El}$ → Prop) → ℝ | (Mathlib `Subgroup.center`) |
+| trivial group | $\mathrm{El}$ → Prop | the group with one element |
+| cyclic group of order $a$ | ℝ → $\mathrm{El}$ → Prop | `C_n` (Mathlib `Multiplicative (ZMod n)`) |
+| symmetric group of degree $a$ | ℝ → $\mathrm{El}$ → Prop | `S_n` (Mathlib `Equiv.Perm (Fin n)`) |
+| alternating group of degree $a$ | ℝ → $\mathrm{El}$ → Prop | `A_n` (Mathlib `alternatingGroup`) |
+| dihedral group of order $a$ | ℝ → $\mathrm{El}$ → Prop | of even order `2n`: the symmetries of the regular `n`-gon (Mathlib `DihedralGroup n`) |
+| klein four-group | $\mathrm{El}$ → Prop | `C_2 × C_2` |
+| direct product of $a$ and $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `G × H` (Mathlib `Prod`) |
+| degree of $a$ | $\mathrm{El}$ → ℝ | of a nonzero polynomial: the highest power of `x` with a nonzero coefficient (Mathlib `Polynomial.natDegree`) |
+| polynomial ring over $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `R[x]`, of a ring `R` (Mathlib `Polynomial R`) |
+| ring of polynomials over $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `R[x]` (Mathlib `Polynomial R`) |
+| diagonal of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the pairs `(x, x)` of `X\times X` (Mathlib `Set.diagonal`) |
+| closure of $a$ @in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `the closure of $A$` of a subset `A` of `X`: the points of `X` whose every open neighbourhood meets `A` (Mathlib `closure`) |
+| interior of $a$ @in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `the interior of $A$` of a subset `A` of `X`: the points of `A` with an open neighbourhood in `A` (Mathlib `interior`) |
+| orthogonal complement of $a$ @in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `the orthogonal complement of $U$`, `U^{\perp}` of a subset `U` of an inner product space `V`: the elements of `V` orthogonal to every element of `U` (Mathlib `Submodule.orthogonal`) |
+| orthogonal complement of $a$ in $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the elements of the inner product space orthogonal to every element of the subset (Mathlib `Submodule.orthogonal`) |
+| commutator subgroup of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the subgroup generated by the commutators `aba⁻¹b⁻¹` (Mathlib `commutator`) |
+| derived subgroup of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the commutator subgroup (Mathlib `commutator`) |
+| quotient of $a$ by $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `G/N`: of a group by a normal subgroup, of a ring by an ideal, of a module by a subspace (Mathlib `G ⧸ N`) |
+| multiplicative group of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | of a field, its nonzero elements with the product; of a ring, its units (Mathlib `Units`) |
+| group of units of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | the invertible elements, with the product (Mathlib `Units`) |
+| unit group of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | (Mathlib `Units`) |
+| product of $a$ and $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `X × Y`, with the product topology (Mathlib `Prod`) |
+| perfection of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | `K^{p^∞} = ⋂ₙ K^{pⁿ}` of a field `K` of characteristic `p > 0`: the elements that are `pⁿ`-th powers for every `n` |
+| dimension of $a$ | ($\mathrm{El}$ → Prop) → ℝ | over its scalars (Mathlib `Module.finrank`) |
+| span of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | (Mathlib `Submodule.span`) |
+| linear span of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{El}$ → Prop | (Mathlib `Submodule.span`) |
+| norm of $a$ | $\mathrm{El}$ → ℝ | in a normed space (Mathlib `norm`) |
+| inner product of $a$ and $b$ | $\mathrm{El}$ → $\mathrm{El}$ → ℝ | (Mathlib `inner`) |
+| kernel of $a$ | $\mathrm{Map}$ → $\mathrm{El}$ → Prop | (Mathlib `MonoidHom.ker`, `LinearMap.ker`) |
+| image of $a$ | $\mathrm{Map}$ → $\mathrm{El}$ → Prop | (Mathlib `MonoidHom.range`, `LinearMap.range`) |
+| image of $a$ under $b$ | ($\mathrm{El}$ → Prop) → $\mathrm{Map}$ → $\mathrm{El}$ → Prop | `φ(K)`, of a set `K` of the domain of a map (Mathlib `Set.image`) |
+| preimage of $a$ under $b$ | ($\mathrm{El}$ → Prop) → $\mathrm{Map}$ → $\mathrm{El}$ → Prop | `φ^{-1}(U)`, the elements of the domain that the map sends into `U` (Mathlib `Set.preimage`) |
+| inverse image of $a$ under $b$ | ($\mathrm{El}$ → Prop) → $\mathrm{Map}$ → $\mathrm{El}$ → Prop | (Mathlib `Set.preimage`) |
+| range of $a$ | $\mathrm{Map}$ → $\mathrm{El}$ → Prop | (Mathlib `LinearMap.range`) |
+| rank of $a$ | $\mathrm{Map}$ → ℝ | (Mathlib `LinearMap.rank`) |
+| nullity of $a$ | $\mathrm{Map}$ → ℝ | the dimension of the kernel |
+| operator norm of $a$ | $\mathrm{Map}$ → ℝ | (Mathlib `ContinuousLinearMap.opNorm`) |
+| domain of $a$ | $\mathrm{Map}$ → $\mathrm{El}$ → Prop | of a map |
+| codomain of $a$ | $\mathrm{Map}$ → $\mathrm{El}$ → Prop | of a map |
+| identity map of $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{Map}$ | (Mathlib `MonoidHom.id`, `LinearMap.id`) |
+| identity map on $a$ | ($\mathrm{El}$ → Prop) → $\mathrm{Map}$ | (Mathlib `id`) |
+| composition of $a$ and $b$ | $\mathrm{Map}$ → $\mathrm{Map}$ → $\mathrm{Map}$ | `ψ ∘ φ` |
+| degree of $a$ over $b$ | ($\mathrm{El}$ → Prop) → ($\mathrm{El}$ → Prop) → ℝ | `[L : K]` (Mathlib `Module.finrank`) |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| a real number | $\mathrm{El}$ | a number as an element: `1` the identity, `0` the zero, `n` the sum of `n` identities |
+| $+$ | $\mathrm{El}$ | `x + y` |
+| $-$ | $\mathrm{El}$ | `x - y` |
+| $\cdot$ | $\mathrm{El}$ | `xy`; a scalar times an element of a module, `c • v` |
+| $/$ | $\mathrm{El}$ | `x y⁻¹`, for an invertible `y` |
+| $-$ (sign) | $\mathrm{El}$ | `-x` |
+| $x^{-1}$ | $\mathrm{El}$ | `x⁻¹`, for an invertible `x` |
+| $x^n$ | $\mathrm{El}$ | `x ^ n` for an integer `n` (`x^{-1}` the inverse), negative for an invertible `x` |
+| $=$ | $\mathrm{El}$ | equality of elements; a numeral is an element of the other side's structure |
+| $\le$ | $\mathrm{El}$ | the order of a partially ordered set |
+| $<$ | $\mathrm{El}$ | `x ≤ y`, `x ≠ y` |
+| a number in a set | $\mathrm{El}$ | a number as an element of a given structure (`φ(1)` for `φ : G → H`) |
+| $\operatorname{@norm}$ | $\mathrm{El}$ | `\lVert x\rVert`: the norm of a normed space |
+| $\operatorname{d}$ | $\mathrm{El}$ | `d(x,y)`: the distance of a metric space, where the article defines no `d` |
+| $\operatorname{@inner}$ | $\mathrm{El}$ | `\langle x,y\rangle`: the inner product of an inner product space |
+| $x(t)$ | $\mathrm{Map}$ | `φ(a)`; a number is that element of the domain (`φ(1)`) |
+| $f\colon A\to B$ | $\mathrm{Map}$ | `φ\colon G\to H` binds a map with domain `G` and codomain `H` |
+| $\circ$ | $\mathrm{Map}$ | `ψ\circ φ` |
+| $=$ | $\mathrm{Map}$ | maps with the same domain and codomain and the same values |
+| $\operatorname{char}$ | $\mathrm{El}$ → Prop | `\operatorname{char}(K)`, the characteristic |
+| $\dim$ | $\mathrm{El}$ → Prop | `\dim V`, the dimension over its scalars |
+| $\lvert x\rvert$ | $\mathrm{El}$ → Prop | `\|G\|`, the number of elements (Mathlib `Nat.card`) |
+| $\operatorname{@bracket}$ | $\mathrm{El}$ → Prop | `[G:H]`, the index of a subgroup; `[L:K]`, the degree of a field extension |
+| $+$ | $\mathrm{El}$ → Prop | `U + W`, the sum of two subspaces of one module: the sums `u + w` (Mathlib `U ⊔ W`) |
+| $/$ | $\mathrm{El}$ → Prop | `G/N`, `R/I`, `V/W`: the quotient of a group by a normal subgroup, of a ring by an ideal, of a module by a subspace (Mathlib `G ⧸ N`), one element for each class |
+| $\oplus$ | $\mathrm{El}$ → Prop | `U \oplus W`, the sum of two subspaces of one module whose only common element is `0` (an internal direct sum); where they have another, it has no element, so that `V = U \oplus W` says that the sum is direct |
+| $\deg$ | $\mathrm{El}$ | `\deg f`, the degree of a nonzero polynomial (Mathlib `Polynomial.natDegree`) |
+| $\operatorname{@polyring}$ | $\mathrm{El}$ → Prop | `R[x]`, the ring of polynomials in one variable over a ring `R` (Mathlib `Polynomial R`): the lists of coefficients, with the sum and the product of polynomials |
+| $\times$ | $\mathrm{El}$ → Prop | `G\times H`, the direct product: pairs, with the operations, the product topology and the maximum metric |
+| $\operatorname{@image}$ | $\mathrm{Map}$ | `φ(K)`: the image of a set `K` of the domain |
+| $\operatorname{@preimage}$ | $\mathrm{Map}$ | `φ^{-1}(U)`: the elements of the domain that `φ` sends into `U` |
+| $\ker$ | $\mathrm{Map}$ | `\ker φ`, the kernel |
+| $\operatorname{im}$ | $\mathrm{Map}$ | `\operatorname{im} φ`, the image |
+| $\operatorname{rank}$ | $\mathrm{Map}$ | `\operatorname{rank} T` |
+| $\operatorname{@norm}$ | $\mathrm{Map}$ | `\\|T\\|`, the operator norm |
+
+## `means`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| arithmetic mean of $a$ and $b$ | ℝ → ℝ → ℝ | `(x + y)/2` |
+| geometric mean of $a$ and $b$ | ℝ → ℝ → ℝ | `√(xy)`, for `x, y ≥ 0` |
+| harmonic mean of $a$ and $b$ | ℝ → ℝ → ℝ | `2xy/(x + y)`, for `x, y > 0` |
+| quadratic mean of $a$ and $b$ | ℝ → ℝ → ℝ | `√((x² + y²)/2)` |
+| root mean square of $a$ and $b$ | ℝ → ℝ → ℝ | `√((x² + y²)/2)` |
+| contraharmonic mean of $a$ and $b$ | ℝ → ℝ → ℝ | `(x² + y²)/(x + y)`, for `x, y > 0` |
+| heronian mean of $a$ and $b$ | ℝ → ℝ → ℝ | `(x + √(xy) + y)/3`, for `x, y ≥ 0` |
+| centroidal mean of $a$ and $b$ | ℝ → ℝ → ℝ | `2(x² + xy + y²)/(3(x + y))`, for `x, y > 0` |
+| logarithmic mean of $a$ and $b$ | ℝ → ℝ → ℝ | `(x - y)/(log x - log y)`, and `x` for `x = y`; for `x, y > 0` |
+| identric mean of $a$ and $b$ | ℝ → ℝ → ℝ | `e^{-1} (x^x / y^y)^{1/(x - y)}`, and `x` for `x = y`; for `x, y > 0` |
+| power mean of order $a$ of $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `((x^p + y^p)/2)^{1/p}`, and `√(xy)` for `p = 0`; for `x, y > 0` |
+| lehmer mean of order $a$ of $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `(x^p + y^p)/(x^{p-1} + y^{p-1})`, for `x, y > 0` |
+
+## `densities`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| probability density | ℝ → ℝ | `f ≥ 0`, integrable, `∫ f = 1` (Mathlib `MeasureTheory.pdf`) |
+| probability density function | ℝ → ℝ | a probability density |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| symmetric | ℝ → ℝ | `f(-x) = f(x)` |
+| symmetric about $x$ | ℝ → ℝ | `f(μ - x) = f(μ + x)` |
+| supported on $[x,a]$ | ℝ → ℝ | `f(x) = 0` outside `[a,b]` |
+| with finite mean | ℝ → ℝ | `x f(x)` is integrable |
+| with finite variance | ℝ → ℝ | `x² f(x)` is integrable |
+| with mean $x$ | ℝ → ℝ | `∫ x f(x) dx = μ` |
+| unimodal | ℝ → ℝ | nondecreasing up to a mode `m`, nonincreasing after it |
+| log-concave | ℝ → ℝ | `f(tx + (1-t)y) ≥ f(x)^t f(y)^{1-t}` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| normal density with mean $a$ and variance $b$ | ℝ → ℝ → ℝ → ℝ | `e^{-(x-μ)²/(2σ²)}/√(2πσ²)`, `σ² > 0` (Mathlib `ProbabilityTheory.gaussianPDFReal`) |
+| density of the normal distribution with mean $a$ and variance $b$ | ℝ → ℝ → ℝ → ℝ | `e^{-(x-μ)²/(2σ²)}/√(2πσ²)`, `σ² > 0` |
+| standard normal density | ℝ → ℝ | `e^{-x²/2}/√(2π)` |
+| density of the exponential distribution with rate $a$ | ℝ → ℝ → ℝ | `λ e^{-λx}` for `x ≥ 0`, `0` else; `λ > 0` (Mathlib `ProbabilityTheory.exponentialPDFReal`) |
+| exponential density with rate $a$ | ℝ → ℝ → ℝ | `λ e^{-λx}` for `x ≥ 0` |
+| density of the uniform distribution on $[a,b]$ | ℝ → ℝ → ℝ → ℝ | `1/(b - a)` on `[a,b]`, `0` else; `a < b` |
+| uniform density on $[a,b]$ | ℝ → ℝ → ℝ → ℝ | `1/(b - a)` on `[a,b]`, `0` else; `a < b` |
+| density of the gamma distribution with shape $a$ and rate $b$ | ℝ → ℝ → ℝ → ℝ | `β^k x^{k-1} e^{-βx}/Γ(k)` for `x > 0`; `k, β > 0` (Mathlib `ProbabilityTheory.gammaPDFReal`) |
+| density of the beta distribution with parameters $a$ and $b$ | ℝ → ℝ → ℝ → ℝ | `x^{a-1}(1-x)^{b-1} Γ(a+b)/(Γ(a)Γ(b))` on `(0,1)`; `a, b > 0` |
+| density of the chi-squared distribution with $a$ degrees of freedom | ℝ → ℝ → ℝ | the gamma density with shape `k/2` and rate `1/2`, `k` a positive integer |
+| density of the cauchy distribution with location $a$ and scale $b$ | ℝ → ℝ → ℝ → ℝ | `1/(πγ(1 + ((x-x₀)/γ)²))`, `γ > 0` |
+| standard cauchy density | ℝ → ℝ | `1/(π(1 + x²))` |
+| density of the laplace distribution with location $a$ and scale $b$ | ℝ → ℝ → ℝ → ℝ | `e^{-\|x-μ\|/b}/(2b)`, `b > 0` |
+| density of the logistic distribution with location $a$ and scale $b$ | ℝ → ℝ → ℝ → ℝ | `e^{-(x-μ)/s}/(s(1 + e^{-(x-μ)/s})²)`, `s > 0` |
+| density of the pareto distribution with scale $a$ and shape $b$ | ℝ → ℝ → ℝ → ℝ | `α x_m^α / x^{α+1}` for `x ≥ x_m`; `x_m, α > 0` |
+| density of the weibull distribution with shape $a$ and scale $b$ | ℝ → ℝ → ℝ → ℝ | `(k/λ)(x/λ)^{k-1} e^{-(x/λ)^k}` for `x > 0`; `k, λ > 0` |
+| density of the lognormal distribution with parameters $a$ and $b$ | ℝ → ℝ → ℝ → ℝ | `e^{-(log x - μ)²/(2σ²)}/(x√(2πσ²))` for `x > 0`; `σ² > 0` |
+| density of the student t distribution with $a$ degrees of freedom | ℝ → ℝ → ℝ | `Γ((ν+1)/2)/(√(νπ) Γ(ν/2)) (1 + x²/ν)^{-(ν+1)/2}`, `ν > 0` |
+| density of the f distribution with $a$ and $b$ degrees of freedom | ℝ → ℝ → ℝ → ℝ | `(d₁/d₂)^{d₁/2} x^{d₁/2-1}(1 + d₁x/d₂)^{-(d₁+d₂)/2}/B(d₁/2, d₂/2)` for `x > 0` |
+| density of the rayleigh distribution with scale $a$ | ℝ → ℝ → ℝ | `(x/σ²) e^{-x²/(2σ²)}` for `x ≥ 0`; `σ > 0` |
+| density of the gumbel distribution with location $a$ and scale $b$ | ℝ → ℝ → ℝ → ℝ | `(1/β) e^{-(z + e^{-z})}`, `z = (x-μ)/β`, `β > 0` |
+| density of the fréchet distribution with shape $a$ and scale $b$ | ℝ → ℝ → ℝ → ℝ | `(α/s)(x/s)^{-1-α} e^{-(x/s)^{-α}}` for `x > 0`; `α, s > 0` |
+| density of the frechet distribution with shape $a$ and scale $b$ | ℝ → ℝ → ℝ → ℝ | the Fréchet density |
+| density of the generalized pareto distribution with scale $a$ and shape $b$ | ℝ → ℝ → ℝ → ℝ | `(1/σ)(1 + ξx/σ)^{-1/ξ-1}` for `x ≥ 0` (`e^{-x/σ}/σ` for `ξ = 0`); `σ > 0`, `ξ ≥ 0` |
+| density of the inverse gaussian distribution with mean $a$ and shape $b$ | ℝ → ℝ → ℝ → ℝ | `√(λ/(2πx³)) e^{-λ(x-μ)²/(2μ²x)}` for `x > 0`; `μ, λ > 0` |
+| density of the erlang distribution with shape $a$ and rate $b$ | ℝ → ℝ → ℝ → ℝ | the gamma density with a positive integer shape `k` |
+| density of the triangular distribution on $[a,b]$ with mode $c$ | ℝ → ℝ → ℝ → ℝ → ℝ | rising linearly from `a` to the mode `c` and falling to `b`; `a < b`, `a ≤ c ≤ b` |
+| distribution function of $a$ | (ℝ → ℝ) → ℝ → ℝ | `x ↦ ∫_{-∞}^{x} f` |
+| mean of the density $a$ | (ℝ → ℝ) → ℝ | `∫ x f(x) dx`, of a density with a finite mean |
+| variance of $a$ | (ℝ → ℝ) → ℝ | `∫ x² f(x) dx - (∫ x f(x) dx)²`, of a density with a finite variance |
+| variance of the density $a$ | (ℝ → ℝ) → ℝ | `∫ x² f(x) dx - (∫ x f(x) dx)²`, of a density with a finite variance |
+| $a$ th moment of $b$ | ℝ → (ℝ → ℝ) → ℝ | `∫ x^k f(x) dx`, where `x^k f(x)` is integrable |
+| moment generating function of $a$ | (ℝ → ℝ) → ℝ → ℝ | `t ↦ ∫ e^{tx} f(x) dx`, at the `t` where `e^{tx} f(x)` is integrable |
+| median of $a$ | (ℝ → ℝ) → ℝ | the `m` with `∫_{-∞}^{m} f = 1/2`, if there is exactly one |
+| median of the density $a$ | (ℝ → ℝ) → ℝ | the `m` with `∫_{-∞}^{m} f = 1/2`, if there is exactly one |
+| skewness of $a$ | (ℝ → ℝ) → ℝ | `∫(x-μ)³f(x)dx/σ³`, of a density with a finite third moment and `σ > 0` |
+| excess kurtosis of $a$ | (ℝ → ℝ) → ℝ | `∫(x-μ)⁴f(x)dx/σ⁴ - 3`, of a density with a finite fourth moment and `σ > 0` |
+| differential entropy of $a$ | (ℝ → ℝ) → ℝ | `-∫ f log f` (`0 log 0 = 0`), where `f log f` is integrable |
+
+## `fourier`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| trigonometric polynomial | ℝ → ℝ | `x ↦ ∑_{n=0}^{N} (a_n cos(nx) + b_n sin(nx))` for some `N` and coefficients |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| $a$ th fourier cosine coefficient of $b$ | ℝ → (ℝ → ℝ) → ℝ | `(1/π) ∫_{-π}^{π} f(x) cos(nx) dx`, of a function integrable on `[-π, π]` (Mathlib `fourierCoeff`, in real form) |
+| $a$ th fourier sine coefficient of $b$ | ℝ → (ℝ → ℝ) → ℝ | `(1/π) ∫_{-π}^{π} f(x) sin(nx) dx`, of a function integrable on `[-π, π]` |
+| $a$ th partial sum of the fourier series of $b$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `a_0/2 + ∑_{n=1}^{N} (a_n cos(nx) + b_n sin(nx))` |
+| $a$ th fejér mean of $b$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `(S_0 f + … + S_N f)/(N + 1)` |
+| $a$ th fejer mean of $b$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `(S_0 f + … + S_N f)/(N + 1)` |
+| dirichlet kernel of order $a$ | ℝ → ℝ → ℝ | `1/2 + ∑_{n=1}^{N} cos(nx)` |
+| fejér kernel of order $a$ | ℝ → ℝ → ℝ | `(D_0 + … + D_N)/(N + 1)` |
+| fejer kernel of order $a$ | ℝ → ℝ → ℝ | `(D_0 + … + D_N)/(N + 1)` |
+| fourier cosine transform of $a$ | (ℝ → ℝ) → ℝ → ℝ | `ξ ↦ ∫ f(x) cos(ξx) dx`, of a function integrable on the line |
+| fourier sine transform of $a$ | (ℝ → ℝ) → ℝ → ℝ | `ξ ↦ ∫ f(x) sin(ξx) dx`, of a function integrable on the line |
+
+## `information`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| entropy of $a$ | (ℝ → ℝ) → ℝ | `-∑ p(k) log p(k)` (`0 log 0 = 0`), where the series converges |
+| shannon entropy of $a$ | (ℝ → ℝ) → ℝ | `-∑ p(k) log p(k)` |
+| rényi entropy of order $a$ of $b$ | ℝ → (ℝ → ℝ) → ℝ | `log(∑ p(k)^α)/(1 - α)`, `α > 0`, `α ≠ 1`, where the series converges |
+| binary entropy of $a$ | ℝ → ℝ | `-t log t - (1-t) log(1-t)`, for `t ∈ [0,1]` (Mathlib `Real.binEntropy`) |
+| kullback-leibler divergence of $a$ from $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ | `∑ p(k) log(p(k)/q(k))`, where `q(k) = 0` only if `p(k) = 0` and the series converges (Mathlib `InformationTheory.klDiv`) |
+| relative entropy of $a$ with respect to $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ | the Kullback–Leibler divergence `D(p‖q)` |
+| chi-squared divergence of $a$ from $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ | `∑ (p(k) - q(k))²/q(k)`, where `q(k) = 0` only if `p(k) = 0` and the series converges |
+| total variation distance between $a$ and $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ | `(1/2) ∑ \|p(k) - q(k)\|` |
+| hellinger distance between $a$ and $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ | `√((1/2) ∑ (√p(k) - √q(k))²)` |
+| bhattacharyya coefficient of $a$ and $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ | `∑ √(p(k) q(k))` |
+
+## `optimization`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| strongly convex | ℝ → ℝ | `f - (μ/2)x²` is convex for some `μ > 0` (Mathlib `StrongConvexOn`) |
+| $x$-strongly convex | ℝ → ℝ | `f - (μ/2)x²` is convex, `μ > 0` (Mathlib `StrongConvexOn`) |
+| $x$-smooth | ℝ → ℝ | differentiable, with an `L`-Lipschitz derivative |
+| coercive | ℝ → ℝ | `f(x) → ∞` as `\|x\| → ∞` |
+| quasiconvex | ℝ → ℝ | `f(tx + (1-t)y) ≤ max(f(x), f(y))` (Mathlib `QuasiconvexOn`) |
+| bounded below | ℝ → ℝ | `m ≤ f(x)` for some `m` (Mathlib `BddBelow (Set.range f)`) |
+| bounded below | ℝ → ℝ | after the noun: `a function $f$ bounded below` |
+| bounded above | ℝ → ℝ | `f(x) ≤ M` for some `M` |
+| bounded above | ℝ → ℝ | after the noun |
+| minimizer of $x$ | ℝ | `f(x) ≤ f(y)` for every `y` (Mathlib `IsMinOn`) |
+| global minimizer of $x$ | ℝ | `f(x) ≤ f(y)` for every `y` |
+| maximizer of $x$ | ℝ | `f(y) ≤ f(x)` for every `y` (Mathlib `IsMaxOn`) |
+| global maximizer of $x$ | ℝ | `f(y) ≤ f(x)` for every `y` |
+| local minimizer of $x$ | ℝ | `f(x) ≤ f(y)` for `y` near `x` (Mathlib `IsLocalMin`) |
+| local maximizer of $x$ | ℝ | `f(y) ≤ f(x)` for `y` near `x` (Mathlib `IsLocalMax`) |
+| strict local minimizer of $x$ | ℝ | `f(x) < f(y)` for `y ≠ x` near `x` |
+| stationary point of $x$ | ℝ | `f'(x) = 0` |
+| minimizer of $x$ on $[a,b]$ | ℝ | `x ∈ [a,b]` and `f(x) ≤ f(y)` for every `y ∈ [a,b]` |
+| maximizer of $x$ on $[a,b]$ | ℝ | `x ∈ [a,b]` and `f(y) ≤ f(x)` for every `y ∈ [a,b]` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| minimum of $a$ | (ℝ → ℝ) → ℝ | the least value of `f`, of a function that attains it |
+| maximum of $a$ | (ℝ → ℝ) → ℝ | the greatest value of `f`, of a function that attains it |
+| infimum of the function $a$ | (ℝ → ℝ) → ℝ | the greatest lower bound of the values, of a function bounded below (Mathlib `iInf`) |
+| supremum of the function $a$ | (ℝ → ℝ) → ℝ | the least upper bound of the values, of a function bounded above (Mathlib `iSup`) |
+| minimum of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | the least value of `f` on `[a,b]`, `a ≤ b`, where it is attained |
+| maximum of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | the greatest value of `f` on `[a,b]`, `a ≤ b`, where it is attained |
+| unique minimizer of $a$ | (ℝ → ℝ) → ℝ | the point where `f` is least, of a function with exactly one such point (Mathlib `argmin`) |
+| set of minimizers of $a$ | (ℝ → ℝ) → ℝ → Prop | `{x : f(x) ≤ f(y) for every y}` |
+| set of maximizers of $a$ | (ℝ → ℝ) → ℝ → Prop | `{x : f(y) ≤ f(x) for every y}` |
+| convex conjugate of $a$ | (ℝ → ℝ) → ℝ → ℝ | `y ↦ sup_x (xy - f(x))`, at the `y` where the supremum is finite (the Legendre–Fenchel transform) |
+| legendre transform of $a$ | (ℝ → ℝ) → ℝ → ℝ | the convex conjugate `y ↦ sup_x (xy - f(x))` |
+| moreau envelope of $a$ with parameter $b$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `y ↦ inf_z (f(z) + (y - z)²/(2λ))`, `λ > 0`, where the infimum is finite |
+| proximal operator of $a$ with parameter $b$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `y ↦ argmin_z (f(z) + (y - z)²/(2λ))`, `λ > 0`, where there is exactly one minimizer |
+
+## `dynamics`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| fixed point of $x$ | ℝ | `f(x) = x` (Mathlib `Function.IsFixedPt`) |
+| periodic point of $x$ | ℝ | `f^n(x) = x` for some `n ≥ 1` (Mathlib `Function.IsPeriodicPt`) |
+| periodic point of $x$ of period $a$ | ℝ | `f^n(x) = x`, `n ≥ 1` (Mathlib `Function.IsPeriodicPt`) |
+| periodic point of $x$ of least period $a$ | ℝ | `f^n(x) = x` and `f^k(x) ≠ x` for `1 ≤ k < n` (Mathlib `Function.minimalPeriod`) |
+| periodic point of $x$ of minimal period $a$ | ℝ | `n` is the least period |
+| periodic point of $x$ of prime period $a$ | ℝ | `n` is the least period |
+| eventually periodic point of $x$ | ℝ | `f^m(x)` is periodic for some `m ≥ 0` |
+| attracting fixed point of $x$ | ℝ | `f(x) = x`, `\|f'(x)\| < 1` |
+| superattracting fixed point of $x$ | ℝ | `f(x) = x`, `f'(x) = 0` |
+| repelling fixed point of $x$ | ℝ | `f(x) = x`, `\|f'(x)\| > 1` |
+| neutral fixed point of $x$ | ℝ | `f(x) = x`, `\|f'(x)\| = 1` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| $a$ th iterate of $b$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `f ∘ … ∘ f`, `n` times; the identity for `n = 0` (Mathlib `Nat.iterate`) |
+| orbit of $a$ under $b$ | ℝ → (ℝ → ℝ) → ℝ → Prop | `{f^n(x) : n ≥ 0}` (Mathlib `Set.range (fun n => f^[n] x)`) |
+| set of fixed points of $a$ | (ℝ → ℝ) → ℝ → Prop | `{x : f(x) = x}` (Mathlib `Function.fixedPoints`) |
+| set of periodic points of $a$ | (ℝ → ℝ) → ℝ → Prop | `{x : f^n(x) = x for some n ≥ 1}` (Mathlib `Function.periodicPts`) |
+| least period of $a$ under $b$ | ℝ → (ℝ → ℝ) → ℝ | the least `n ≥ 1` with `f^n(x) = x`, of a periodic point (Mathlib `Function.minimalPeriod`) |
+| lyapunov exponent of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `lim_{n→∞} (1/n) log \|(f^n)'(x)\|`, where every `f^n` is differentiable at `x` and the limit exists |
+
+## `asymptotics`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| asymptotically equivalent to $x$ | ℝ → ℝ | `f(x)/g(x) → 1` as `x → ∞`: `\|f - g\| ≤ ε\|g\|` eventually, for every `ε > 0` (Mathlib `Asymptotics.IsEquivalent`) |
+| dominated by $x$ | ℝ → ℝ | `\|f\| ≤ C\|g\|` eventually: `f = O(g)` (Mathlib `Asymptotics.IsBigO`) |
+| negligible compared to $x$ | ℝ → ℝ | `\|f\| ≤ ε\|g\|` eventually, for every `ε > 0`: `f = o(g)` (Mathlib `Asymptotics.IsLittleO`) |
+| of the same order as $x$ | ℝ → ℝ | `c\|g\| ≤ \|f\| ≤ C\|g\|` eventually, `c, C > 0`: `f = Θ(g)` (Mathlib `Asymptotics.IsTheta`) |
+| eventually positive | ℝ → ℝ | `f(x) > 0` for all large `x` |
+| bounded at infinity | ℝ → ℝ | `\|f(x)\| ≤ C` for all large `x` |
+| bounded at infinity | ℝ → ℝ | after the noun |
+| of polynomial growth | ℝ → ℝ | `\|f(x)\| ≤ C x^k` for all large `x` |
+| of at most exponential growth | ℝ → ℝ | `\|f(x)\| ≤ C e^{ax}` for all large `x` |
+| slowly varying | ℝ → ℝ | eventually positive, `f(tx)/f(x) → 1` for every `t > 0` (Karamata; Mathlib has no counterpart) |
+| regularly varying with index $x$ | ℝ → ℝ | eventually positive, `f(tx)/f(x) → t^α` for every `t > 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| limit of $a$ at infinity | (ℝ → ℝ) → ℝ | `lim_{x→∞} f(x)`, of a function that has one (Mathlib `Filter.Tendsto f atTop`) |
+| limit of $a$ at minus infinity | (ℝ → ℝ) → ℝ | `lim_{x→-∞} f(x)`, of a function that has one |
+| index of regular variation of $a$ | (ℝ → ℝ) → ℝ | the `α` with `f(tx)/f(x) → t^α`, of a regularly varying function |
+
+## `transforms`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| of exponential order | ℝ → ℝ | `\|f(x)\| ≤ M e^{cx}` for all `x ≥ T`, for some `M`, `c`, `T` |
+| causal | ℝ → ℝ | `f(x) = 0` for `x < 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| laplace transform of $a$ | (ℝ → ℝ) → ℝ → ℝ | `s ↦ ∫_0^∞ e^{-sx} f(x) dx`, at the `s` where the integrand is integrable |
+| mellin transform of $a$ | (ℝ → ℝ) → ℝ → ℝ | `s ↦ ∫_0^∞ x^{s-1} f(x) dx`, at the `s` where the integrand is integrable (Mathlib `mellin`) |
+| stieltjes transform of $a$ | (ℝ → ℝ) → ℝ → ℝ | `s ↦ ∫_0^∞ f(x)/(x+s) dx`, at the `s > 0` where the integrand is integrable |
+| convolution of $a$ and $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `x ↦ ∫ f(y) g(x-y) dy`, at the `x` where the integrand is integrable (Mathlib `convolution`) |
+| cross-correlation of $a$ and $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `x ↦ ∫ f(y) g(y+x) dy`, at the `x` where the integrand is integrable |
+| autocorrelation of $a$ | (ℝ → ℝ) → ℝ → ℝ | `x ↦ ∫ f(y) f(y+x) dy`, where integrable |
+
+## `calculus`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| $x$ times differentiable | ℝ → ℝ | the derivatives of order `k < n` are differentiable (Mathlib `iteratedDeriv`) |
+| twice differentiable | ℝ → ℝ | `f` and `f'` are differentiable |
+| $x$ times continuously differentiable | ℝ → ℝ | of class `C^n` (Mathlib `ContDiff ℝ n`) |
+| twice continuously differentiable | ℝ → ℝ | of class `C²` (Mathlib `ContDiff ℝ 2`) |
+| $x$ times continuously differentiable on $a$ | ℝ → ℝ | of class `C^n` on a set, with the derivatives within the set (Mathlib `ContDiffOn ℝ n`) |
+| antiderivative of $x$ | ℝ → ℝ | `F'(x) = f(x)` for every `x` (Mathlib `HasDerivAt`) |
+| primitive of $x$ | ℝ → ℝ | `F'(x) = f(x)` for every `x` |
+| critical point of $x$ | ℝ | `f'(x) = 0` |
+| inflection point of $x$ | ℝ | `f` is convex on `(x-δ, x]` and concave on `[x, x+δ)`, or the other way round, for some `δ > 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| $a$ th derivative of $b$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `f^{(n)}`, of an `n` times differentiable function (Mathlib `iteratedDeriv`) |
+| $a$ th derivative of $b$ on $c$ | ℝ → (ℝ → ℝ) → (ℝ → Prop) → ℝ → ℝ | the `n`th derivative within a set, of a function of class `C^n` on it (Mathlib `iteratedDerivWithin`) |
+| second derivative of $a$ | (ℝ → ℝ) → ℝ → ℝ | `f''`, of a twice differentiable function |
+| third derivative of $a$ | (ℝ → ℝ) → ℝ → ℝ | `f'''`, of a three times differentiable function |
+| taylor polynomial of degree $a$ of $b$ at $c$ | ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ | `x ↦ ∑_{k=0}^{n} f^{(k)}(a)/k! (x-a)^k` (Mathlib `taylorWithinEval`) |
+| arc length of the graph of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `∫_a^b √(1 + f'(x)²) dx`, `a ≤ b`, of a continuously differentiable function |
+| average value of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(1/(b-a)) ∫_a^b f`, `a < b`, of a function integrable on `[a,b]` |
+| area between the graphs of $a$ and $b$ on $[c,d]$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ | `∫_a^b \|f - g\|`, `a ≤ b`, where `\|f - g\|` is integrable on `[a,b]` |
+| volume of the solid of revolution of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `π ∫_a^b f²`, `a ≤ b`, where `f²` is integrable on `[a,b]` |
+
+## `risk`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| heavy-tailed | ℝ → ℝ | `e^{tx} f(x)` is not integrable on `[0,∞)` for any `t > 0` |
+| light-tailed | ℝ → ℝ | `e^{tx} f(x)` is integrable on `[0,∞)` for some `t > 0` |
+| with increasing failure rate | ℝ → ℝ | `f(x) S(y) ≤ f(y) S(x)` for `x ≤ y`: `f/S` is nondecreasing (IFR) |
+| with decreasing failure rate | ℝ → ℝ | `f(y) S(x) ≤ f(x) S(y)` for `x ≤ y`: `f/S` is nonincreasing (DFR) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| survival function of $a$ | (ℝ → ℝ) → ℝ → ℝ | `x ↦ ∫_x^∞ f`, `1 - F(x)` |
+| hazard rate of $a$ | (ℝ → ℝ) → ℝ → ℝ | `x ↦ f(x)/S(x)`, where `S(x) > 0` |
+| hazard function of $a$ | (ℝ → ℝ) → ℝ → ℝ | `x ↦ f(x)/S(x)`, where `S(x) > 0` |
+| failure rate of $a$ | (ℝ → ℝ) → ℝ → ℝ | `x ↦ f(x)/S(x)`, where `S(x) > 0` |
+| cumulative hazard function of $a$ | (ℝ → ℝ) → ℝ → ℝ | `x ↦ -log S(x)`, where `S(x) > 0` |
+| quantile function of $a$ | (ℝ → ℝ) → ℝ → ℝ | `u ↦ inf {x : F(x) ≥ u}`, `0 < u < 1` (Mathlib `ProbabilityTheory.quantile`) |
+| stop-loss transform of $a$ | (ℝ → ℝ) → ℝ → ℝ | `d ↦ ∫_d^∞ (x-d) f(x) dx`, of a density with a finite mean |
+| mean excess function of $a$ | (ℝ → ℝ) → ℝ → ℝ | `u ↦ ∫_u^∞ (x-u) f(x) dx / S(u)`, of a density with a finite mean, where `S(u) > 0` |
+| value at risk of $a$ at level $b$ | (ℝ → ℝ) → ℝ → ℝ | the `α`-quantile `inf {x : F(x) ≥ α}`, `0 < α < 1` |
+| expected shortfall of $a$ at level $b$ | (ℝ → ℝ) → ℝ → ℝ | `(1/(1-α)) ∫_{VaR_α}^∞ x f(x) dx`, `0 < α < 1`, of a density with a finite mean |
+| tail value at risk of $a$ at level $b$ | (ℝ → ℝ) → ℝ → ℝ | `(1/(1-α)) ∫_{VaR_α}^∞ x f(x) dx`, `0 < α < 1`, of a density with a finite mean |
+| conditional value at risk of $a$ at level $b$ | (ℝ → ℝ) → ℝ → ℝ | `(1/(1-α)) ∫_{VaR_α}^∞ x f(x) dx`, `0 < α < 1`, of a density with a finite mean |
+
+## `stochasticorders`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| stochastically smaller than $x$ | ℝ → ℝ | `S_f(x) ≤ S_g(x)` for every `x` (`f ≤_st g`) |
+| smaller than $x$ in the usual stochastic order | ℝ → ℝ | `S_f(x) ≤ S_g(x)` for every `x` (`f ≤_st g`) |
+| stochastically larger than $x$ | ℝ → ℝ | `S_g(x) ≤ S_f(x)` for every `x` (`g ≤_st f`) |
+| larger than $x$ in the usual stochastic order | ℝ → ℝ | `g ≤_st f` |
+| smaller than $x$ in the hazard rate order | ℝ → ℝ | `S_f(y) S_g(x) ≤ S_f(x) S_g(y)` for `x ≤ y`: `S_g/S_f` is nondecreasing (`f ≤_hr g`) |
+| smaller than $x$ in the likelihood ratio order | ℝ → ℝ | `f(y) g(x) ≤ f(x) g(y)` for `x ≤ y`: `g/f` is nondecreasing (`f ≤_lr g`) |
+| smaller than $x$ in the increasing convex order | ℝ → ℝ | finite means, `π_f(d) ≤ π_g(d)` for every `d` (`f ≤_icx g`) |
+| smaller than $x$ in the convex order | ℝ → ℝ | finite and equal means, `π_f(d) ≤ π_g(d)` for every `d` (`f ≤_cx g`) |
+
+## `finance`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| standard normal distribution function | ℝ → ℝ | `Φ(x) = ∫_{-∞}^x e^{-y²/2}/√(2π) dy` (Mathlib `ProbabilityTheory.gaussianReal`) |
+| present value of $a$ due in $b$ years at the interest rate $c$ | ℝ → ℝ → ℝ → ℝ | `C (1+r)^{-t}`, `r > -1` |
+| future value of $a$ after $b$ years at the interest rate $c$ | ℝ → ℝ → ℝ → ℝ | `C (1+r)^t`, `r > -1` |
+| continuously compounded value of $a$ after $b$ years at the rate $c$ | ℝ → ℝ → ℝ → ℝ | `C e^{rt}` |
+| present value of an annuity paying $a$ for $b$ periods at the interest rate $c$ | ℝ → ℝ → ℝ → ℝ | `C (1 - (1+r)^{-n})/r`, `n` a positive integer, `r > 0` |
+| black-scholes price of a call with strike $a$ and maturity $b$ on a stock with price $c$ and volatility $d$ at the interest rate $e$ | ℝ → ℝ → ℝ → ℝ → ℝ → ℝ | `S Φ(d₁) - K e^{-rT} Φ(d₂)`; `K, T, S, σ > 0` |
+| black-scholes price of a put with strike $a$ and maturity $b$ on a stock with price $c$ and volatility $d$ at the interest rate $e$ | ℝ → ℝ → ℝ → ℝ → ℝ → ℝ | `K e^{-rT} Φ(-d₂) - S Φ(-d₁)`; `K, T, S, σ > 0` |
+| delta of a call with strike $a$ and maturity $b$ on a stock with price $c$ and volatility $d$ at the interest rate $e$ | ℝ → ℝ → ℝ → ℝ → ℝ → ℝ | `Φ(d₁)`, the derivative of the call price in `S`; `K, T, S, σ > 0` |
+
+## `topologies`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| topology $x$ on $\mathbb{R}$ | (ℝ → Prop) → Prop | a family of sets of real numbers with `ℝ`, finite intersections and arbitrary unions (Mathlib `TopologicalSpace ℝ`) |
+| topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | (after `is`: `$\tau$ is a topology on $\mathbb{R}$`) |
+| topology | (ℝ → Prop) → Prop | a topology on `ℝ` |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| $x$-open | ℝ → Prop | `U ∈ τ` (Mathlib `IsOpen`) |
+| $x$-closed | ℝ → Prop | `ℝ ∖ U ∈ τ` (Mathlib `IsClosed`) |
+| $x$-clopen | ℝ → Prop | open and closed (Mathlib `IsClopen`) |
+| $x$-compact | ℝ → Prop | every open cover has a finite subcover (Mathlib `IsCompact`) |
+| $x$-connected | ℝ → Prop | nonempty and not the union of two disjoint relatively open sets (Mathlib `IsConnected`) |
+| $x$-dense | ℝ → Prop | its closure is `ℝ` (Mathlib `Dense`) |
+| open in $x$ | ℝ → Prop | `U ∈ τ` |
+| closed in $x$ | ℝ → Prop | `ℝ ∖ U ∈ τ` |
+| compact in $x$ | ℝ → Prop | (Mathlib `IsCompact`) |
+| connected in $x$ | ℝ → Prop | (Mathlib `IsConnected`) |
+| dense in $x$ | ℝ → Prop | (Mathlib `Dense`) |
+| hausdorff | (ℝ → Prop) → Prop | two distinct points have disjoint neighbourhoods (Mathlib `T2Space`) |
+| discrete | (ℝ → Prop) → Prop | every set is open (Mathlib `DiscreteTopology`) |
+| indiscrete | (ℝ → Prop) → Prop | only `∅` and `ℝ` are open |
+| compact | (ℝ → Prop) → Prop | `ℝ` is compact for `τ` (Mathlib `CompactSpace`) |
+| connected | (ℝ → Prop) → Prop | `ℝ` is connected for `τ` (Mathlib `ConnectedSpace`) |
+| second countable | (ℝ → Prop) → Prop | with a countable basis (Mathlib `SecondCountableTopology`) |
+| second-countable | (ℝ → Prop) → Prop | (Mathlib `SecondCountableTopology`) |
+| separable | (ℝ → Prop) → Prop | with a countable dense set (Mathlib `SeparableSpace`) |
+| metrizable | (ℝ → Prop) → Prop | induced by a metric (Mathlib `MetrizableSpace`) |
+| finer than $x$ | (ℝ → Prop) → Prop | every `σ`-open set is `τ`-open |
+| coarser than $x$ | (ℝ → Prop) → Prop | every `τ`-open set is `σ`-open |
+| strictly finer than $x$ | (ℝ → Prop) → Prop | finer, and not the same |
+| limit point of $x$ in $a$ | ℝ | every open set around `x` meets `U` outside `x` (Mathlib `AccPt`) |
+| isolated point of $x$ in $a$ | ℝ | `x ∈ U` and some open set meets `U` only in `x` |
+| interior point of $x$ in $a$ | ℝ | some open set around `x` lies in `U` (Mathlib `interior`) |
+| continuous from $x$ to $a$ | ℝ → ℝ | preimages of `σ`-open sets are `τ`-open (Mathlib `Continuous`) |
+| open from $x$ to $a$ | ℝ → ℝ | images of `τ`-open sets are `σ`-open (Mathlib `IsOpenMap`) |
+| homeomorphism from $x$ to $a$ | ℝ → ℝ | bijective, continuous and open (Mathlib `Homeomorph`) |
+| convergent to $x$ in $a$ | ℝ → ℝ | `a_n → l` for `τ`, `n ∈ ℕ` (Mathlib `Filter.Tendsto … (nhds l)`) |
+| convergent in $x$ | ℝ → ℝ | `a_n → l` for `τ`, for some `l` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| usual topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | the sets with an interval around each of their points (Mathlib `UniformSpace.toTopologicalSpace`) |
+| standard topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | the usual topology |
+| euclidean topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | the usual topology |
+| discrete topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | every set (Mathlib `⊥`) |
+| indiscrete topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | `∅` and `ℝ` (Mathlib `⊤`) |
+| trivial topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | the indiscrete topology |
+| cofinite topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | `∅` and the sets with a finite complement (Mathlib `CofiniteTopology`) |
+| lower limit topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | generated by the intervals `[a, b)` (the Sorgenfrey line) |
+| topology generated by $a$ | ((ℝ → Prop) → Prop) → (ℝ → Prop) → Prop | the coarsest topology in which the sets of `B` are open (Mathlib `TopologicalSpace.generateFrom`) |
+| subspace topology on $a$ induced by $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → (ℝ → Prop) → Prop | the sets `U ∩ A` with `U` open, as sets of real numbers (Mathlib `TopologicalSpace.induced`) |
+| closure of $a$ in $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → ℝ → Prop | the least `τ`-closed set containing `U` (Mathlib `closure`) |
+| interior of $a$ in $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → ℝ → Prop | the largest `τ`-open set in `U` (Mathlib `interior`) |
+| boundary of $a$ in $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → ℝ → Prop | the closure without the interior (Mathlib `frontier`) |
+
+## `types`
+
+A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the adjectives after them:
+
+| Noun of types | Meaning |
+| --- | --- |
+| set | a type (Lean `Type`) |
+| monoid | (Mathlib `Monoid`) |
+| group | (Mathlib `Group`) |
+| abelian group | (Mathlib `CommGroup`) |
+| commutative group | (Mathlib `CommGroup`) |
+| ring | with a `1` (Mathlib `Ring`) |
+| commutative ring | (Mathlib `CommRing`) |
+| unital ring | a ring with a `1`, as every ring here (Mathlib `Ring`) |
+| field | (Mathlib `Field`) |
+| topological space | (Mathlib `TopologicalSpace`) |
+| space | a topological space, after an adjective of one: `compact Hausdorff space` |
+| metric space | (Mathlib `MetricSpace`) |
+| normed space | over the real numbers (Mathlib `NormedAddCommGroup`, `NormedSpace ℝ`) |
+| real normed space | (Mathlib `NormedAddCommGroup`, `NormedSpace ℝ`) |
+| normed vector space | over the real numbers |
+| banach space | a complete normed space over the real numbers (`CompleteSpace`) |
+| real banach space | a complete real normed space |
+| inner product space | over the real numbers (Mathlib `InnerProductSpace ℝ`) |
+| real inner product space | (Mathlib `InnerProductSpace ℝ`) |
+| hilbert space | a complete inner product space over the real numbers |
+| real hilbert space | a complete real inner product space |
+| module | over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`) |
+| vector space | over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$`; without one in a `Let` or in the binder that opens a sentence, over a field of its own: `Let $V$ be a vector space.` (Mathlib `AddCommGroup V`, `Module K V`) |
+| semigroup | (Mathlib `Semigroup`) |
+| commutative monoid | (Mathlib `CommMonoid`) |
+| abelian monoid | (Mathlib `CommMonoid`) |
+| division ring | (Mathlib `DivisionRing`) |
+| skew field | (Mathlib `DivisionRing`) |
+| integral domain | a commutative ring without zero divisors, with `0 ≠ 1` (Mathlib `CommRing`, `IsDomain`) |
+| domain | a ring without zero divisors, with `0 ≠ 1` (Mathlib `Ring`, `IsDomain`) |
+| principal ideal domain | (Mathlib `CommRing`, `IsDomain`, `IsPrincipalIdealRing`) |
+| unique factorization domain | (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`) |
+| factorial ring | a unique factorization domain |
+| euclidean domain | (Mathlib `EuclideanDomain`) |
+| local ring | a commutative ring with one maximal ideal (Mathlib `CommRing`, `IsLocalRing`) |
+| polish space | (Mathlib `PolishSpace`) |
+| baire space | (Mathlib `BaireSpace`) |
+| topological group | (Mathlib `Group`, `TopologicalSpace`, `IsTopologicalGroup`) |
+| topological ring | (Mathlib `Ring`, `TopologicalSpace`, `IsTopologicalRing`) |
+| topological vector space | over the real numbers (Mathlib `AddCommGroup`, `Module ℝ`, `TopologicalSpace`, `IsTopologicalAddGroup`, `ContinuousSMul ℝ`) |
+| locally convex space | over the real numbers: a topological vector space that is locally convex (Mathlib `LocallyConvexSpace ℝ`) |
+| measurable space | (Mathlib `MeasurableSpace`) |
+| barrelled space | over the real numbers: a topological vector space that is barrelled (Mathlib `BarrelledSpace ℝ`) |
+| locally compact group | a topological group that is locally compact |
+| compact group | a topological group that is compact |
+| profinite group | a topological group that is compact, Hausdorff and totally disconnected (the conditions of Mathlib's `ProfiniteGrp`) |
+| stone space | a compact, Hausdorff, totally disconnected space (the conditions of Mathlib's `Profinite`) |
+| profinite space | a Stone space |
+| ultrametric space | (Mathlib `MetricSpace`, `IsUltrametricDist`) |
+| number field | (Mathlib `Field`, `NumberField`) |
+| ordered field | a field with a linear order that its operations respect (Mathlib `Field`, `LinearOrder`, `IsStrictOrderedRing`) |
+| dedekind domain | (Mathlib `CommRing`, `IsDedekindDomain`) |
+| discrete valuation ring | (Mathlib `CommRing`, `IsDomain`, `IsDiscreteValuationRing`) |
+| valuation ring | (Mathlib `CommRing`, `IsDomain`, `ValuationRing`) |
+| bézout domain | (Mathlib `CommRing`, `IsDomain`, `IsBezout`) |
+| bezout domain | (Mathlib `CommRing`, `IsDomain`, `IsBezout`) |
+| regular local ring | (Mathlib `CommRing`, `IsRegularLocalRing`) |
+| heyting algebra | (Mathlib `HeytingAlgebra`) |
+| normed ring | (Mathlib `NormedRing`) |
+| normed field | (Mathlib `NormedField`) |
+| normed algebra | over a normed field `K` of the article (Mathlib `NormedRing A`, `NormedAlgebra K A`) |
+| banach algebra | over a normed field `K` of the article: a complete normed algebra |
+| real normed algebra | (Mathlib `NormedRing`, `NormedAlgebra ℝ`) |
+| real banach algebra | a complete real normed algebra |
+| complex normed algebra | (Mathlib `NormedRing`, `NormedAlgebra ℂ`) |
+| complex banach algebra | a complete complex normed algebra |
+| $C^*$-algebra | `$C^*$-algebra`: a complete complex normed algebra with a star for which `‖a* a‖ = ‖a‖²` (Mathlib `NormedRing`, `NormedAlgebra ℂ`, `CompleteSpace`, `StarRing`, `CStarRing`, `StarModule ℂ`) |
+| $C^{*}$-algebra | as `$C^*$-algebra` |
+| lattice | (Mathlib `Lattice`) |
+| distributive lattice | (Mathlib `DistribLattice`) |
+| complete lattice | (Mathlib `CompleteLattice`) |
+| boolean algebra | (Mathlib `BooleanAlgebra`) |
+| lie algebra | over a commutative ring or a field `K` of the article: `a Lie algebra $L$ over $K$` (Mathlib `LieRing L`, `LieAlgebra K L`) |
+| lie ring | (Mathlib `LieRing`) |
+| complex vector space | over the complex numbers (Mathlib `AddCommGroup V`, `Module ℂ V`) |
+| complex normed space | (Mathlib `NormedAddCommGroup`, `NormedSpace ℂ`) |
+| complex banach space | a complete complex normed space |
+| complex inner product space | (Mathlib `InnerProductSpace ℂ`) |
+| complex hilbert space | a complete complex inner product space |
+| algebra | over a commutative ring or a field `K` of the article: `an algebra $A$ over $K$`, `a $K$-algebra $A$` (Mathlib `Ring A`, `Algebra K A`) |
+| commutative algebra | (Mathlib `CommRing A`, `Algebra K A`) |
+| real vector space | over the real numbers (Mathlib `AddCommGroup V`, `Module ℝ V`) |
+| preordered set | (Mathlib `Preorder`) |
+| partially ordered set | (Mathlib `PartialOrder`) |
+| poset | (Mathlib `PartialOrder`) |
+| totally ordered set | (Mathlib `LinearOrder`) |
+| linearly ordered set | (Mathlib `LinearOrder`) |
+
+| Adjective of such a noun | Meaning |
+| --- | --- |
+| nonempty | (Mathlib `Nonempty`) |
+| non-empty | (Mathlib `Nonempty`) |
+| finite | (Mathlib `Finite`) |
+| infinite | (Mathlib `Infinite`) |
+| compact | (Mathlib `CompactSpace`) |
+| hausdorff | (Mathlib `T2Space`) |
+| $T_0$ | `$T_0$`: two points with the same neighbourhoods are equal (Mathlib `T0Space`) |
+| $T_0$ - | `a $T_0$-space` (Mathlib `T0Space`) |
+| $T_1$ | `$T_1$`: the points are closed (Mathlib `T1Space`) |
+| $T_1$ - | `a $T_1$-space` (Mathlib `T1Space`) |
+| $T_2$ | `$T_2$`: Hausdorff (Mathlib `T2Space`) |
+| $T_2$ - | `a $T_2$-space` (Mathlib `T2Space`) |
+| connected | (Mathlib `ConnectedSpace`) |
+| discrete | (Mathlib `DiscreteTopology`) |
+| complete | of a metric space or a normed space (Mathlib `CompleteSpace`) |
+| finitely generated | of a group (Mathlib `Group.FG`) |
+| cyclic | of a group (Mathlib `IsCyclic`) |
+| simple | of a group (Mathlib `IsSimpleGroup`) |
+| nilpotent | of a group (Mathlib `Group.IsNilpotent`) |
+| solvable | of a group (Mathlib `Group.IsSolvable`) |
+| soluble | of a group (Mathlib `Group.IsSolvable`) |
+| finitely presented | of a group (Mathlib `Group.IsFinitelyPresented`) |
+| local | of a ring (Mathlib `IsLocalRing`) |
+| noetherian | of a ring (Mathlib `IsNoetherianRing`) |
+| artinian | of a ring (Mathlib `IsArtinianRing`) |
+| reduced | of a ring: no nilpotent element but `0` (Mathlib `IsReduced`) |
+| simple | of a ring (Mathlib `IsSimpleRing`) |
+| semisimple | of a ring (Mathlib `IsSemisimpleRing`) |
+| algebraically closed | of a field (Mathlib `IsAlgClosed`) |
+| perfect | of a field (Mathlib `PerfectField`) |
+| of characteristic zero | of a ring or a field (Mathlib `CharZero`) |
+| locally compact | (Mathlib `LocallyCompactSpace`) |
+| second countable | (Mathlib `SecondCountableTopology`) |
+| second-countable | (Mathlib `SecondCountableTopology`) |
+| first countable | (Mathlib `FirstCountableTopology`) |
+| first-countable | (Mathlib `FirstCountableTopology`) |
+| separable | of a topological space: a countable dense subset (Mathlib `TopologicalSpace.SeparableSpace`) |
+| normal | of a topological space (Mathlib `NormalSpace`) |
+| regular | of a topological space (Mathlib `RegularSpace`) |
+| totally disconnected | (Mathlib `TotallyDisconnectedSpace`) |
+| path-connected | (Mathlib `PathConnectedSpace`) |
+| path connected | (Mathlib `PathConnectedSpace`) |
+| locally connected | (Mathlib `LocallyConnectedSpace`) |
+| polish | (Mathlib `PolishSpace`) |
+| metrizable | (Mathlib `TopologicalSpace.MetrizableSpace`) |
+| sigma-compact | (Mathlib `SigmaCompactSpace`) |
+| $\sigma$-compact | `$\sigma$-compact` (Mathlib `SigmaCompactSpace`) |
+| lindelöf | (Mathlib `LindelofSpace`) |
+| lindelof | (Mathlib `LindelofSpace`) |
+| paracompact | (Mathlib `ParacompactSpace`) |
+| contractible | (Mathlib `ContractibleSpace`) |
+| simply connected | (Mathlib `SimplyConnectedSpace`) |
+| simply-connected | (Mathlib `SimplyConnectedSpace`) |
+| irreducible | of a topological space (Mathlib `IrreducibleSpace`) |
+| completely regular | (Mathlib `CompletelyRegularSpace`) |
+| ultrametric | of a metric space (Mathlib `IsUltrametricDist`) |
+| countable | (Mathlib `Countable`) |
+| uncountable | (Mathlib `Uncountable`) |
+| nontrivial | more than one element (Mathlib `Nontrivial`) |
+| non-trivial | more than one element (Mathlib `Nontrivial`) |
+| free | of a group (Mathlib `IsFreeGroup`) |
+| torsion-free | of a group (Mathlib `IsMulTorsionFree`) |
+| torsion free | of a group (Mathlib `IsMulTorsionFree`) |
+| archimedean | of an ordered field (Mathlib `Archimedean`) |
+| separably closed | of a field (Mathlib `IsSepClosed`) |
+| integrally closed | of a commutative ring (Mathlib `IsIntegrallyClosed`) |
+| jacobson | of a commutative ring (Mathlib `IsJacobsonRing`) |
+| modular | of a lattice (Mathlib `IsModularLattice`) |
+| densely ordered | of an ordered set (Mathlib `DenselyOrdered`) |
+| proper | of a metric space: its closed balls are compact (Mathlib `ProperSpace`) |
+| bounded | of a metric space (Mathlib `BoundedSpace`) |
+| locally convex | of a topological vector space over the real numbers (Mathlib `LocallyConvexSpace ℝ`) |
+| barrelled | of a topological vector space over the real numbers (Mathlib `BarrelledSpace ℝ`) |
+| nilpotent | of a Lie algebra (Mathlib `LieRing.IsNilpotent`) |
+| solvable | of a Lie algebra (Mathlib `LieAlgebra.IsSolvable`) |
+| free | of a module (Mathlib `Module.Free K V`) |
+| projective | of a module (Mathlib `Module.Projective K V`) |
+| flat | of a module over a commutative ring (Mathlib `Module.Flat K V`) |
+| torsion-free | of a module (Mathlib `Module.IsTorsionFree K V`) |
+| torsion free | of a module (Mathlib `Module.IsTorsionFree K V`) |
+| finite-dimensional | of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`) |
+| finite dimensional | (Mathlib `Module.Finite K V`) |
+| abelian | said of a type with a multiplication (`$G$ is abelian`): `∀ a b, a * b = b * a` |
+| commutative | said of a type with a multiplication (`$R$ is commutative`): `∀ a b, a * b = b * a` |
+| abelian | of a Lie algebra: `[a,b] = 0` for all `a`, `b` (Mathlib `IsLieAbelian`) |
+| with identity | of a ring: it has a `1`, as every ring here (Mathlib `Monoid`) |
+| with unity | as `with identity` |
+| with $1$ | `a ring with $1$`: as `with identity` |
+| nonabelian | of a group: `a * b ≠ b * a` for some `a`, `b` |
+| non-abelian | as `nonabelian` |
+| noncommutative | of a ring: `a * b ≠ b * a` for some `a`, `b` |
+| of prime order | of a group: finite, with a prime number of elements |
+| of odd order | finite, with an odd number of elements |
+| of even order | finite, with an even number of elements |
+| of squarefree order | finite, with a number of elements that no square but `1` divides (Mathlib `Squarefree`) |
+| of characteristic $x$ | of a ring or a field: its characteristic is `p` (Mathlib `ringChar R = p`) |
+| of positive characteristic | (Mathlib `0 < ringChar R`) |
+| of order $x$ | of a group: it has `n` elements (Mathlib `Nat.card G = n`); with `finite` where `n` may be `0` |
+| with $x$ elements | (Mathlib `Nat.card G = n`) |
+| isomorphic to $x$ | of two groups: there is an isomorphism of groups between them (Mathlib `Nonempty (G ≃* H)`) |
+| isomorphic to $x$ | of two rings (Mathlib `Nonempty (R ≃+* S)`) |
+| isomorphic to $x$ | of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`) |
+| isomorphic to $x$ | of two algebras over the same ring or field (Mathlib `Nonempty (A ≃ₐ[K] B)`) |
+| homeomorphic to $x$ | of two topological spaces (Mathlib `Nonempty (X ≃ₜ Y)`) |
+| isometric to $x$ | of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`) |
+
+The reading binds a type by itself with the words below (no article can write a word with `@`):
+
+| Written by the reading | Meaning |
+| --- | --- |
+| @domain | the domain of a set of objects of another type: a type with its inclusion into that type (`Leanify.Types.Incl`), which the phrase `of @set` names with the set. Where a sentence uses a set `A` of objects of a type of the article as the domain or the codomain of a map (`Let $f\colon A\to Y$ be a map.`), the result binds such a type, and the Lean statement has the subtype `↥A` |
+| of @set $x$ | the set of objects that a domain is the domain of: the type has an inclusion into the type of these objects (the class `Leanify.Types.Incl`), which is injective and whose values are the elements of the set |
+
+The reading builds a type from types with the constants below, each by its role: a set of
+objects as a domain has its `inclusion`; the product `$X\times Y$` of two types, bound where a
+formula writes it, has its `first` and `second` projection and its `pair`, and `product` says
+that the three make it the product. A theorem of the last column gives Lean's type for it.
+
+| Role | Lean meaning | Theorem |
+| --- | --- | --- |
+| induced | `Topology.IsEmbedding` | `Leanify.Types.subtype_embedding` |
+| induced | `Leanify.Types.IsIsometry` | `Leanify.Types.subtype_isometry` |
+| induced carrier | `Leanify.Types.IsGroupHom` | `Leanify.Types.subgroup_incl_hom`, `Leanify.Types.prod_fst_hom`, `Leanify.Types.prod_snd_hom` |
+| induced carrier | `Leanify.Types.IsRingHom` | `Leanify.Types.subring_incl_hom`, `Leanify.Types.prod_fst_ringHom`, `Leanify.Types.prod_snd_ringHom` |
+| carrier | `Leanify.Types.IsSubgroup` |  |
+| carrier | `Leanify.Types.IsSubring` |  |
+| inclusion | `Leanify.Types.inclOf` |  |
+| domain | `Leanify.Types.IsDomainOf` | `Leanify.Types.subtype_built` |
+| first | `Leanify.Types.fstOf` |  |
+| second | `Leanify.Types.sndOf` |  |
+| pair | `Leanify.Types.pairOf` |  |
+| product | `Leanify.Types.IsProductOf` | `Leanify.Types.prod_built` |
+| product structure | `Leanify.Types.IsProdTopology` | `Leanify.Types.prod_topology` |
+
+The words below are read at every such type `α` whose classes have what they need; those about
+maps `α → β`, between two such types (or from one into the numbers):
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| element | α | an element of a type that a sentence binds, or of a set of them: `g ∈ G` |
+| point | α | a point of a space, or of a subset of it: `x ∈ X` |
+| subset | α → Prop | a set of elements of the type |
+| relation | α → α → Prop | a relation between the elements of the type, `$R(x,y)$`; bound as the symbol `\sim` (`Let $\sim$ be a relation on $X$.`), it is written `$x\sim y$` |
+| binary operation | α → α → α | a map that gives an element of the type for every two of its elements, `$\star(x,y)$`; bound as an operation symbol (`Let $\star$ be a binary operation on $X$.`), it is written `$x\star y$` (Lean `X → X → X`) |
+| operation | α → α → α | a binary operation |
+| neutral element | α | of a binary operation (`a neutral element $e$ for $\star$`): `∀ x, e ⋆ x = x ∧ x ⋆ e = x` |
+| identity element | α | (a neutral element) |
+| preorder | α → α → Prop | a relation that is reflexive and transitive (Mathlib `IsPreorder`) |
+| partial order | α → α → Prop | a preorder that is antisymmetric (Mathlib `IsPartialOrder`): `Let $\preceq$ be a partial order on $X$.` |
+| linear order | α → α → Prop | a partial order in which every two elements are comparable (Mathlib `IsLinearOrder`) |
+| total order | α → α → Prop | (a linear order) |
+| strict partial order | α → α → Prop | a relation that is irreflexive and transitive (Mathlib `IsStrictOrder`) |
+| equivalence relation | α → α → Prop | a relation that is reflexive, symmetric and transitive (Lean `Equivalence`; a variable for one is a `Setoid`) |
+| open subset | α → Prop | (Mathlib `IsOpen`) |
+| closed subset | α → Prop | (Mathlib `IsClosed`) |
+| compact subset | α → Prop | (Mathlib `IsCompact`) |
+| dense subset | α → Prop | (Mathlib `Dense`) |
+| topology | TopologicalSpace α | a topology on a type that a sentence binds, as a variable: `Let $\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`) |
+| upper bound | α | of a subset of an ordered set (Mathlib `upperBounds`) |
+| lower bound | α | (Mathlib `lowerBounds`) |
+| least upper bound | α | (Mathlib `IsLUB`) |
+| supremum | α | a least upper bound (Mathlib `IsLUB`) |
+| greatest lower bound | α | (Mathlib `IsGLB`) |
+| infimum | α | a greatest lower bound (Mathlib `IsGLB`) |
+| greatest element | α | an element of the set that is an upper bound of it (Mathlib `IsGreatest`) |
+| least element | α | (Mathlib `IsLeast`) |
+| sequence | ℝ → α | of elements of a type that a sentence binds, or of a subset of it: `Let $(x_n)$ be a sequence in $X$`, a function of the natural numbers (Mathlib `ℕ → X`) |
+| sequence of elements | ℝ → α | as `sequence in` |
+| sequence of points | ℝ → α | as `sequence in` |
+| limit | α | of a sequence in a topological space: a point that it converges to (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
+| subspace | α → Prop | of a vector space: a subset that is a `Submodule K V` of Mathlib |
+| linear subspace | α → Prop | (Mathlib `Submodule K V`) |
+| submodule | α → Prop | of a module (Mathlib `Submodule R M`) |
+| basis | α → Prop | a linearly independent subset that spans the space |
+| measurable subset | α → Prop | of a measurable space (Mathlib `MeasurableSet`) |
+| measurable set | α → Prop | (Mathlib `MeasurableSet`) |
+| subalgebra | α → Prop | of an algebra: a subset that is a `Subalgebra K A` of Mathlib |
+| subgroup | α → Prop | of a group, or of a subgroup of it: a subset that is a `Subgroup G` of Mathlib |
+| subring | α → Prop | of a ring: a subset that is a `Subring R` of Mathlib |
+| idempotent | α | an element with `x * x = x` |
+| normal subgroup | α → Prop | of a group `G` (Mathlib `Subgroup.Normal`), or of a subgroup `H` of it: a subgroup inside `H` that the conjugation by every element of `H` keeps |
+| proper subset | α → Prop | a subset of the set, and not all of it |
+| proper subgroup | α → Prop | a subgroup inside the group or subgroup, and not all of it |
+| proper normal subgroup | α → Prop | a normal subgroup, and not all of the group |
+| proper ideal | α → Prop | an ideal, and not all of the ring |
+| ideal | α → Prop | of a ring: an additive subgroup that the multiplication by every element keeps, from both sides (of a commutative ring: Mathlib `Ideal R`); of a subring, with the elements of the subring |
+| prime ideal | α → Prop | of a commutative ring (Mathlib `Ideal.IsPrime`) |
+| maximal ideal | α → Prop | of a commutative ring (Mathlib `Ideal.IsMaximal`) |
+| orthonormal subset | α → Prop | of an inner product space (Mathlib `Orthonormal`) |
+| orthonormal set | α → Prop | (Mathlib `Orthonormal`) |
+| unit | α | of a ring or a monoid: an element with an inverse (Mathlib `IsUnit`); of a subring, with its inverse in the subring |
+| map | α → β | a map from one type to another, where its signature was stated before: `$f$ is an open map` |
+| function | α → β | as `map` |
+| injection | α → β | (Mathlib `Function.Injective`) |
+| surjection | α → β | (Mathlib `Function.Surjective`) |
+| bijection | α → β | (Mathlib `Function.Bijective`) |
+| homeomorphism | α → β | of topological spaces (Mathlib `IsHomeomorph`) |
+| topological embedding | α → β | (Mathlib `Topology.IsEmbedding`) |
+| isometry | α → β | of metric spaces: it keeps the distances (Mathlib `Isometry`) |
+| isometric embedding | α → β | a map of metric spaces that keeps the distances (Mathlib `Isometry`) |
+| lipschitz map | α → β | of metric spaces: `d(f x, f y) ≤ K d(x, y)` for some `K` (Mathlib `LipschitzWith`) |
+| lipschitz function | α → β | (Mathlib `LipschitzWith`) |
+| contraction | α → β | of metric spaces: Lipschitz with a constant less than `1` |
+| endomorphism | α → α | of a group: a homomorphism from it to itself |
+| automorphism | α → α | of a group: a bijective homomorphism from it to itself |
+| monoid homomorphism | α → β | of monoids: `f` is the map of a `M →* N` of Mathlib (`f 1 = 1` and `f (x * y) = f x * f y`) |
+| homomorphism | α → β | of groups: `f` is the map of a `G →* H` of Mathlib |
+| group homomorphism | α → β | `f` is the map of a `G →* H` of Mathlib |
+| homomorphism of groups | α → β | `f` is the map of a `G →* H` of Mathlib |
+| isomorphism of groups | α → β | a bijective homomorphism of groups |
+| homomorphism of rings | α → β | `f` is the map of a `R →+* S` of Mathlib |
+| isomorphism of rings | α → β | a bijective homomorphism of rings |
+| isomorphism | α → β | of groups: a bijective homomorphism |
+| group isomorphism | α → β | a bijective group homomorphism |
+| homomorphism | α → β | of rings: `f` is the map of a `R →+* S` of Mathlib |
+| ring homomorphism | α → β | `f` is the map of a `R →+* S` of Mathlib |
+| isomorphism | α → β | of rings: a bijective homomorphism |
+| algebra homomorphism | α → β | of algebras over the same ring or field `K`: `f` is the map of an `A →ₐ[K] B` of Mathlib |
+| homomorphism of algebras | α → β | `f` is the map of an `A →ₐ[K] B` of Mathlib |
+| algebra isomorphism | α → β | a bijective algebra homomorphism |
+| ring isomorphism | α → β | a bijective ring homomorphism |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| associative | α → α → α | of a binary operation: `∀ x y z, (x ⋆ y) ⋆ z = x ⋆ (y ⋆ z)` |
+| commutative | α → α → α | of a binary operation: `∀ x y, x ⋆ y = y ⋆ x` |
+| idempotent | α → α → α | of a binary operation: `∀ x, x ⋆ x = x` |
+| reflexive | α → α → Prop | of a relation: `∀ x, R x x` |
+| symmetric | α → α → Prop | of a relation: `∀ x y, R x y → R y x` |
+| transitive | α → α → Prop | of a relation: `∀ x y z, R x y → R y z → R x z` |
+| injective | α → β | of a map between two types (Mathlib `Function.Injective`) |
+| one-to-one | α → β | (Mathlib `Function.Injective`) |
+| surjective | α → β | (Mathlib `Function.Surjective`) |
+| onto | α → β | (Mathlib `Function.Surjective`) |
+| bijective | α → β | (Mathlib `Function.Bijective`) |
+| continuous | α → β | of a map between topological spaces (Mathlib `Continuous`) |
+| open | α → β | of a map: the image of every open set is open (Mathlib `IsOpenMap`) |
+| closed | α → β | of a map: the image of every closed set is closed (Mathlib `IsClosedMap`) |
+| uniformly continuous | α → β | of a map between metric spaces (Mathlib `UniformContinuous`) |
+| monotone | α → β | of a map between ordered sets: `x ≤ y` implies `f x ≤ f y` (Mathlib `Monotone`) |
+| strictly monotone | α → β | `x < y` implies `f x < f y` (Mathlib `StrictMono`) |
+| strictly increasing | α → β | (Mathlib `StrictMono`) |
+| antitone | α → β | `x ≤ y` implies `f y ≤ f x` (Mathlib `Antitone`) |
+| linear | α → β | of a map between normed spaces over the real numbers (Mathlib `IsLinearMap ℝ`) |
+| linear | α → β | of a map between two modules or vector spaces over the same ring or field `K` (Mathlib `IsLinearMap K`) |
+| convergent to $x$ | ℝ → α | of a sequence in a topological space: `x_n → a` (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
+| converging to $x$ | ℝ → α | (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
+| convergent | ℝ → α | converging to some point |
+| cauchy | ℝ → α | of a sequence in a metric space (Mathlib `CauchySeq`) |
+| bounded | ℝ → α | of a sequence in a metric space: its terms lie in a ball (Mathlib `Bornology.IsBounded (Set.range x)`) |
+| with a convergent subsequence | ℝ → α | `x_{φ(n)} → l` for some strictly increasing `φ : ℕ → ℕ` and some point `l` |
+| normal | α → Prop | said of a subset of a group (`$H$ is normal`): a normal subgroup of the whole group (Mathlib `Subgroup.Normal`) |
+| normal in $x$ | α → Prop | of a subgroup: a normal subgroup of `K` |
+| of index $x$ | α → Prop | of a subgroup: its index in the whole group (Mathlib `Subgroup.index`) |
+| of finite index | α → Prop | of a subgroup: finitely many cosets (Mathlib `Subgroup.FiniteIndex`) |
+| of order $x$ | α → Prop | of a subgroup or a subset: it has `n` elements (Mathlib `Set.ncard`) |
+| of order $x$ | α | of an element of a group or a monoid (Mathlib `orderOf`) |
+| of order at most $x$ | α | of an element: of finite order `≤ n` (Mathlib `orderOf`) |
+| of order at most $x$ | α → Prop | of a subgroup or a subset: finite, with at most `n` elements |
+| of finite order | α | of an element: some positive power of it is `1` (Mathlib `IsOfFinOrder`) |
+| prime | α → Prop | said of a subset of a commutative ring (`$I$ is prime`): a prime ideal of the ring |
+| maximal | α → Prop | said of a subset of a commutative ring (`$I$ is maximal`): a maximal ideal of the ring |
+| nonzero | α → Prop | of an ideal or a subset of a type with a zero: it has an element other than `0` |
+| trivial | α → Prop | of a subgroup: its only element is `1` |
+| nontrivial | α → Prop | of a subgroup: it has an element other than `1` |
+| orthonormal | α → Prop | of a subset of an inner product space (Mathlib `Orthonormal`) |
+| orthogonal | α → Prop | of a subset of an inner product space: two different elements have inner product `0` |
+| lipschitz | α → β | of a map between metric spaces (Mathlib `LipschitzWith`, for some constant) |
+| lipschitz continuous | α → β | (Mathlib `LipschitzWith`) |
+| of prime order | α → Prop | of a subgroup or a subset: a prime number of elements |
+| of prime order | α | of an element (Mathlib `orderOf`) |
+| finite | α → Prop | of a subset: it has finitely many elements (Mathlib `Set.Finite`) |
+| infinite | α → Prop | of a subset (Mathlib `Set.Infinite`) |
+| nonempty | α → Prop | of a subset: it has an element (Mathlib `Set.Nonempty`) |
+| cyclic | α → Prop | of a subgroup: one element generates it (Mathlib `Subgroup.zpowers`) |
+| abelian | α → Prop | of a subgroup or a subset: its elements commute |
+| nonzero | α | of an element of a type with a zero: `x ≠ 0` |
+| invertible | α | of an element of a monoid or a ring: it has an inverse (Mathlib `IsUnit`) |
+| idempotent | α | `x * x = x` |
+| nilpotent | α | of an element of a ring: some power of it is `0` (Mathlib `IsNilpotent`) |
+| irreducible | α | of an element: no unit, and a unit is a factor of each of its factorizations in two (Mathlib `Irreducible`) |
+| prime | α | of an element of a commutative ring (Mathlib `Prime`) |
+| measurable | α → β | of a map between measurable spaces (Mathlib `Measurable`) |
+| measurable | α → Prop | of a subset of a measurable space (Mathlib `MeasurableSet`) |
+| linearly independent | α → Prop | of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements) |
+| bounded above | α → Prop | of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`) |
+| bounded below | α → Prop | (Mathlib `BddBelow`) |
+| open | α → Prop | in the topology that the type was bound with (Mathlib `IsOpen`) |
+| closed | α → Prop | (Mathlib `IsClosed`) |
+| compact | α → Prop | (Mathlib `IsCompact`) |
+| dense | α → Prop | (Mathlib `Dense`) |
+| $x$-open | α → Prop | open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`) |
+| $x$-closed | α → Prop | (Mathlib `IsClosed[τ]`) |
+| $x$-compact | α → Prop | (Mathlib `@IsCompact _ τ`) |
+| $x$-dense | α → Prop | (Mathlib `@Dense _ τ`) |
+| open in $x$ | α → Prop | (Mathlib `IsOpen[τ]`) |
+| closed in $x$ | α → Prop | (Mathlib `IsClosed[τ]`) |
+| compact in $x$ | α → Prop | (Mathlib `@IsCompact _ τ`) |
+| dense in $x$ | α → Prop | (Mathlib `@Dense _ τ`) |
+| finer than $x$ | TopologicalSpace α | every `σ`-open set is `τ`-open (Mathlib `τ ≤ σ`) |
+| coarser than $x$ | TopologicalSpace α | every `τ`-open set is `σ`-open (Mathlib `σ ≤ τ`) |
+| hausdorff | TopologicalSpace α | (Mathlib `@T2Space _ τ`) |
+| compact | TopologicalSpace α | (Mathlib `@CompactSpace _ τ`) |
+| connected | TopologicalSpace α | (Mathlib `@ConnectedSpace _ τ`) |
+| discrete | TopologicalSpace α | (Mathlib `@DiscreteTopology _ τ`) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| closure of $a$ | (α → Prop) → α → Prop | (Mathlib `closure`) |
+| interior of $a$ | (α → Prop) → α → Prop | (Mathlib `interior`) |
+| closure of $a$ in $b$ | (α → Prop) → TopologicalSpace α → α → Prop | in a topology that the article names (Mathlib `@closure _ τ`) |
+| interior of $a$ in $b$ | (α → Prop) → TopologicalSpace α → α → Prop | (Mathlib `@interior _ τ`) |
+| image of $a$ under $b$ | (α → Prop) → (α → β) → β → Prop | of a set under a map, also `f(A)` (Mathlib `f '' A`) |
+| preimage of $a$ under $b$ | (β → Prop) → (α → β) → α → Prop | also `f^{-1}(B)` (Mathlib `f ⁻¹' B`) |
+| inverse image of $a$ under $b$ | (β → Prop) → (α → β) → α → Prop | (Mathlib `f ⁻¹' B`) |
+| image of $a$ | (α → β) → β → Prop | of a map: the set of its values (Mathlib `Set.range`) |
+| range of $a$ | (α → β) → β → Prop | (Mathlib `Set.range`) |
+| kernel of $a$ | (α → β) → α → Prop | of a homomorphism of groups: the set of the elements that it sends to `1` |
+| kernel of $a$ | (α → β) → α → Prop | of a linear map between two modules or vector spaces: the set of the elements that it sends to `0` |
+| characteristic of $a$ | (α → Prop) → ℝ | of a ring or a field, or of a subring: also `\operatorname{char}(K)` (Mathlib `ringChar`) |
+| identity of $a$ | (α → Prop) → α | of a group or a monoid: its `1` |
+| identity element of $a$ | (α → Prop) → α | its `1` |
+| neutral element of $a$ | (α → Prop) → α | its `1` |
+| order of $a$ | (α → Prop) → ℝ | of a group or of a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`, `Set.ncard`) |
+| cardinality of $a$ | (α → Prop) → ℝ | (Mathlib `Set.ncard`) |
+| number of elements of $a$ | (α → Prop) → ℝ | (Mathlib `Set.ncard`) |
+| order of $a$ | α → ℝ | of an element of a group or a monoid: the least `n > 0` with `gⁿ = 1`, `0` where there is none (Mathlib `orderOf`) |
+| center of $a$ | (α → Prop) → α → Prop | of a group or of a subgroup: its elements that commute with all its elements (Mathlib `Subgroup.center`, as a set) |
+| centre of $a$ | (α → Prop) → α → Prop | as `center of` |
+| index of $a$ in $b$ | (α → Prop) → (α → Prop) → ℝ | of a subgroup in a group or in a subgroup, also `[G:H]`: `0` where it is infinite (Mathlib `Subgroup.index`, `Subgroup.relIndex`) |
+| subgroup generated by $a$ | (α → Prop) → α → Prop | by a subset of a group (Mathlib `Subgroup.closure`, as a set) |
+| ideal generated by $a$ | (α → Prop) → α → Prop | by a subset of a commutative ring (Mathlib `Ideal.span`, as a set) |
+| commutator of $a$ and $b$ | α → α → α | of two elements of a group, also `[g,h]`: `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`) |
+| join of $a$ and $b$ | α → α → α | of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`) |
+| meet of $a$ and $b$ | α → α → α | their greatest lower bound (Mathlib `a ⊓ b`) |
+| span of $a$ | (α → Prop) → α → Prop | of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set) |
+| linear span of $a$ | (α → Prop) → α → Prop | (Mathlib `Submodule.span K s`) |
+| dimension of $a$ | (α → Prop) → ℝ | of a vector space or of a subset of one: the dimension of its span, `0` where that is infinite (Mathlib `Module.finrank K`) |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| $\operatorname{@norm}$ | α | `\lVert x\rVert`, `\\|x\\|`: the norm of a normed space (Mathlib `‖x‖`) |
+| $\operatorname{@smul}$ | α | `cx`, `c\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`) |
+| $\operatorname{@smul}$ | α | `cv`, `c\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`) |
+| $\operatorname{@inner}$ | α | `\langle x,y\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`) |
+| $\sqcup$ | α | `a\vee b`, `a\sqcup b` of two elements of a lattice: their join (Mathlib `a ⊔ b`) |
+| $\sqcap$ | α | `a\wedge b`, `a\sqcap b` of two elements of a lattice: their meet (Mathlib `a ⊓ b`) |
+| $x^*$ | α | `a^*`, `a^{*}`, `a^\ast` of an element of a ring with a star, such as a C*-algebra (Mathlib `star a`) |
+| $\operatorname{@bracket}$ | α | `[x,y]` of two elements of a Lie algebra: their bracket (Mathlib `⁅x, y⁆`) |
+| $\operatorname{@bracket}$ | α | `[g,h]` of two elements of a group: their commutator `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`) |
+| $\lvert x\rvert$ | α → Prop | `\|G\|`, `\lvert H\rvert` of a group or a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`) |
+| $\operatorname{@bracket}$ | α → Prop | `[G:H]`: the index of a subgroup `H` in a group or a subgroup `G` (Mathlib `Subgroup.index`) |
+| $\operatorname{@sumin}$ | α → Prop | `\sum_{x\in A}f(x)` over the elements of a finite set `A` of elements of the type, of real numbers `f(x)` (Mathlib `∑ᶠ x ∈ A, f x`); a claim with it is meaningful where `A` is finite |
+| $\operatorname{@prodin}$ | α → Prop | `\prod_{x\in A}f(x)` over the elements of a finite set `A` of elements of the type (Mathlib `∏ᶠ x ∈ A, f x`); meaningful where `A` is finite |
+| $\operatorname{Z}$ | α → Prop | `Z(G)`: the centre of a group |
+| $\overline{x}$ | α → Prop | `\overline{A}` of a subset of a topological space: its closure (Mathlib `closure`) |
+| $\operatorname{char}$ | α → Prop | `\operatorname{char}(K)`: the characteristic of a ring or a field (Mathlib `ringChar`) |
+| $+$ | α → Prop | `I+J` of two subsets of a type with an addition (two ideals, two subspaces): the sums `a + b` (Mathlib `I + J` of sets) |
+| $\cdot$ | α → Prop | `HK` of two subsets of a type with a multiplication (two subgroups): the products `h k` (Mathlib `H * K` of sets) |
+| $\ker$ | α → β | `\ker\varphi` of a map of groups: the elements that it sends to `1` (Mathlib `MonoidHom.ker`, as a set) |
+| $\@quot$ | α → β | `$G/N$` for a group `G` and a normal subgroup `N`: the quotient group. The sentence binds a group with a surjective homomorphism from `G` whose kernel is `N`, and the Lean statement has Mathlib's `G ⧸ N` with `QuotientGroup.mk` |
+| $\@quot$ | α → β | `$R/I$` for a commutative ring `R` and an ideal `I`: the quotient ring. The sentence binds a commutative ring with a surjective ring homomorphism from `R` whose kernel is `I`, and the Lean statement has Mathlib's `R ⧸ I` with `Ideal.Quotient.mk I` |
+| $\@eqrel$ | α → α → Prop | a relation that the article defines, where `$X/{\sim}$` is the quotient by it: the claim is meaningful where it is an equivalence relation (Lean `Equivalence`), and the Lean statement has `Quotient ⟨r, h⟩` for a proof `h` of that |
+| $\@relquot$ | α → β | `$X/{\sim}$` (`$X/R$`) for an equivalence relation on `X`: the set of its classes. The sentence binds a type with a surjective map from `X` under which two elements have the same value where they are related, and the Lean statement has Lean's `Quotient s` with `Quotient.mk s` for the `Setoid` `s` of the relation; `$[x]$` is the class of `x` |
+| $\ker$ | α → β | `\ker\varphi` of a map of rings or of modules: the elements that it sends to `0` (Mathlib `RingHom.ker`, `LinearMap.ker`, as a set) |
+| $\operatorname{im}$ | α → β | `\operatorname{im}\varphi`: the set of the values of a map (Mathlib `Set.range`) |
+| $\operatorname{@inner}$ | α | `\langle x,y\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`) |
+| $\dim$ | α → Prop | `\dim V`, `\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`) |
+| $\le$ | α | `x\le y` (`x\ge y`) in an ordered set |
+| $<$ | α | `x<y` (`x>y`) |
+| $\operatorname{@image}$ | α → β | `f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`) |
+| $\operatorname{@preimage}$ | α → β | `f^{-1}(B)` of a map and a set of elements of its codomain (Mathlib `f ⁻¹' B`) |
+| $\cdot$ | α | `x y` in a type with a multiplication (Mathlib `x * y`) |
+| $x^{-1}$ | α | `x^{-1}` in a type with an inverse (Mathlib `x⁻¹`) |
+| $x^n$ | α | `x^n` for a natural number `n` in a monoid (Mathlib `x ^ n`) |
+| $+$ | α | `x + y` in a type with an addition |
+| $-$ (sign) | α | `-x` |
+| $-$ | α | `x - y` |
+| $\operatorname{@tendsto}$ | α | `x_n\to a` for a sequence in a topological space and a point of it (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
+| $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
+
+| Class | Lean | Gives | Numerals |
+| --- | --- | --- | --- |
+| multiplication | `Mul` |  |  |
+| one | `One` |  | `1` |
+| inverse | `Inv` |  |  |
+| monoid | `Monoid` | `Mul`, `One` |  |
+| group | `Group` | `Monoid`, `Inv` |  |
+| abelian group | `CommGroup` | `Group` |  |
+| addition | `Add` |  |  |
+| zero | `Zero` |  | `0` |
+| negation | `Neg` |  |  |
+| subtraction | `Sub` |  |  |
+| ring | `Ring` | `Monoid`, `Add`, `Zero`, `Neg`, `Sub`, `NatCast`, `AddCommGroup` |  |
+| commutative ring | `CommRing` | `Ring` |  |
+| field | `Field` | `CommRing`, `Inv` |  |
+| topological space | `TopologicalSpace` |  |  |
+| distance | `Dist` |  |  |
+| metric space | `MetricSpace` | `TopologicalSpace`, `Dist` |  |
+| compact | `CompactSpace` |  |  |
+| Hausdorff | `T2Space` |  |  |
+| connected | `ConnectedSpace` |  |  |
+| discrete | `DiscreteTopology` |  |  |
+| nonempty | `Nonempty` |  |  |
+| finite | `Finite` |  |  |
+| infinite | `Infinite` |  |  |
+| numerals | `NatCast` |  | `2`, `3`, … |
+| additive abelian group | `AddCommGroup` | `Add`, `Zero`, `Neg`, `Sub` |  |
+| norm | `Norm` |  |  |
+| normed group | `NormedAddCommGroup` | `AddCommGroup`, `MetricSpace`, `Norm` |  |
+| normed space | `NormedSpace` |  |  |
+| inner product space | `InnerProductSpace` | `NormedSpace` |  |
+| complete | `CompleteSpace` |  |  |
+| order | `LE` |  |  |
+| strict order | `LT` |  |  |
+| preorder | `Preorder` | `LE`, `LT` |  |
+| partial order | `PartialOrder` | `Preorder` |  |
+| linear order | `LinearOrder` | `PartialOrder` |  |
+| module | `Module` |  |  |
+| finite-dimensional | `Module.Finite` |  |  |
+| algebra | `Algebra` | `Module` |  |
+| real or complex numbers | `RCLike` | `NormedField` |  |
+| normed field | `NormedField` | `Field`, `MetricSpace` |  |
+| normed space | `NormedSpace` | `Module` |  |
+| inner product space | `InnerProductSpace` | `NormedSpace` |  |
+| finitely generated | `Group.FG` |  |  |
+| cyclic | `IsCyclic` |  |  |
+| simple | `IsSimpleGroup` |  |  |
+| nilpotent | `Group.IsNilpotent` |  |  |
+| solvable | `Group.IsSolvable` |  |  |
+| finitely presented | `Group.IsFinitelyPresented` |  |  |
+| domain | `IsDomain` |  |  |
+| local | `IsLocalRing` |  |  |
+| noetherian | `IsNoetherianRing` |  |  |
+| artinian | `IsArtinianRing` |  |  |
+| principal ideal ring | `IsPrincipalIdealRing` |  |  |
+| unique factorization | `UniqueFactorizationMonoid` |  |  |
+| reduced | `IsReduced` |  |  |
+| division ring | `DivisionRing` | `Ring`, `Inv` |  |
+| algebraically closed | `IsAlgClosed` |  |  |
+| perfect | `PerfectField` |  |  |
+| characteristic zero | `CharZero` |  |  |
+| euclidean domain | `EuclideanDomain` | `CommRing` |  |
+| simple | `IsSimpleRing` |  |  |
+| semisimple | `IsSemisimpleRing` |  |  |
+| locally compact | `LocallyCompactSpace` |  |  |
+| second countable | `SecondCountableTopology` |  |  |
+| first countable | `FirstCountableTopology` |  |  |
+| separable | `TopologicalSpace.SeparableSpace` |  |  |
+| normal | `NormalSpace` |  |  |
+| regular | `RegularSpace` |  |  |
+| T1 | `T1Space` |  |  |
+| totally disconnected | `TotallyDisconnectedSpace` |  |  |
+| path-connected | `PathConnectedSpace` |  |  |
+| locally connected | `LocallyConnectedSpace` |  |  |
+| Polish | `PolishSpace` |  |  |
+| metrizable | `TopologicalSpace.MetrizableSpace` |  |  |
+| Baire | `BaireSpace` |  |  |
+| sigma-compact | `SigmaCompactSpace` |  |  |
+| Lindelof | `LindelofSpace` |  |  |
+| proper | `ProperSpace` |  |  |
+| bounded | `BoundedSpace` |  |  |
+| semigroup | `Semigroup` | `Mul` |  |
+| commutative monoid | `CommMonoid` | `Monoid` |  |
+| lattice | `Lattice` | `PartialOrder` |  |
+| distributive lattice | `DistribLattice` | `Lattice` |  |
+| complete lattice | `CompleteLattice` | `Lattice` |  |
+| boolean algebra | `BooleanAlgebra` | `DistribLattice`, `HeytingAlgebra` |  |
+| measurable space | `MeasurableSpace` |  |  |
+| topological group | `IsTopologicalGroup` |  |  |
+| topological ring | `IsTopologicalRing` |  |  |
+| topological additive group | `IsTopologicalAddGroup` |  |  |
+| continuous scalar multiplication | `ContinuousSMul` |  |  |
+| locally convex | `LocallyConvexSpace` |  |  |
+| normed ring | `NormedRing` | `Ring`, `NormedAddCommGroup` |  |
+| normed algebra | `NormedAlgebra` | `Algebra`, `NormedSpace` |  |
+| star ring | `StarRing` |  |  |
+| C*-ring | `CStarRing` |  |  |
+| star module | `StarModule` |  |  |
+| Lie ring | `LieRing` | `AddCommGroup` |  |
+| Lie algebra | `LieAlgebra` | `Module` |  |
+| nilpotent | `LieRing.IsNilpotent` |  |  |
+| solvable | `LieAlgebra.IsSolvable` |  |  |
+| free | `Module.Free` |  |  |
+| projective | `Module.Projective` |  |  |
+| barrelled | `BarrelledSpace` |  |  |
+| number field | `NumberField` |  |  |
+| Dedekind domain | `IsDedekindDomain` |  |  |
+| discrete valuation ring | `IsDiscreteValuationRing` |  |  |
+| valuation ring | `ValuationRing` |  |  |
+| ordered ring | `IsStrictOrderedRing` |  |  |
+| paracompact | `ParacompactSpace` |  |  |
+| contractible | `ContractibleSpace` |  |  |
+| simply connected | `SimplyConnectedSpace` |  |  |
+| irreducible | `IrreducibleSpace` |  |  |
+| completely regular | `CompletelyRegularSpace` |  |  |
+| countable | `Countable` |  |  |
+| uncountable | `Uncountable` |  |  |
+| nontrivial | `Nontrivial` |  |  |
+| free | `IsFreeGroup` |  |  |
+| archimedean | `Archimedean` |  |  |
+| Bézout ring | `IsBezout` |  |  |
+| separably closed | `IsSepClosed` |  |  |
+| modular | `IsModularLattice` |  |  |
+| Jacobson ring | `IsJacobsonRing` |  |  |
+| regular local ring | `IsRegularLocalRing` |  |  |
+| ultrametric | `IsUltrametricDist` |  |  |
+| integrally closed | `IsIntegrallyClosed` |  |  |
+| flat | `Module.Flat` |  |  |
+| torsion-free | `Module.IsTorsionFree` |  |  |
+| torsion-free | `IsMulTorsionFree` |  |  |
+| densely ordered | `DenselyOrdered` |  |  |
+| Heyting algebra | `HeytingAlgebra` | `DistribLattice` |  |
+| field | `Leanify.Types.IsAField` |  |  |
+| T0 | `T0Space` |  |  |
+| domain | `Leanify.Types.Incl` |  |  |
+| product | `Leanify.Types.Pairs` |  |  |
+
+The other types with such classes, as the codomain of a map of a type that a sentence binds:
+
+* ℝ: `Field`, `MetricSpace`, `RCLike`
+* $\mathbb{C}$: `RCLike`
+
+## `metricspaces`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| topology $x$ on $\mathbb{R}$ | (ℝ → Prop) → Prop | a family of sets of real numbers with `ℝ`, finite intersections and arbitrary unions (Mathlib `TopologicalSpace ℝ`) |
+| topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | (after `is`: `$\tau$ is a topology on $\mathbb{R}$`) |
+| topology | (ℝ → Prop) → Prop | a topology on `ℝ` |
+| metric $x$ on $\mathbb{R}$ | ℝ → ℝ → ℝ | `d(x,x) = 0`, symmetric, the triangle inequality, `d(x,y) = 0 → x = y` (Mathlib `MetricSpace`) |
+| metric on $\mathbb{R}$ | ℝ → ℝ → ℝ | (after `is`) |
+| metric | ℝ → ℝ → ℝ | a metric on `ℝ` |
+| pseudometric $x$ on $\mathbb{R}$ | ℝ → ℝ → ℝ | a metric that may vanish between distinct points (Mathlib `PseudoMetricSpace`) |
+| pseudometric | ℝ → ℝ → ℝ | a pseudometric on `ℝ` |
+| ultrametric $x$ on $\mathbb{R}$ | ℝ → ℝ → ℝ | a metric with `d(x,z) ≤ max(d(x,y), d(y,z))` (Mathlib `IsUltrametricDist`) |
+| ultrametric | ℝ → ℝ → ℝ | an ultrametric on `ℝ` |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| $x$-open | ℝ → Prop | `U ∈ τ` (Mathlib `IsOpen`) |
+| $x$-closed | ℝ → Prop | `ℝ ∖ U ∈ τ` (Mathlib `IsClosed`) |
+| $x$-clopen | ℝ → Prop | open and closed (Mathlib `IsClopen`) |
+| $x$-compact | ℝ → Prop | every open cover has a finite subcover (Mathlib `IsCompact`) |
+| $x$-connected | ℝ → Prop | nonempty and not the union of two disjoint relatively open sets (Mathlib `IsConnected`) |
+| $x$-dense | ℝ → Prop | its closure is `ℝ` (Mathlib `Dense`) |
+| open in $x$ | ℝ → Prop | `U ∈ τ` |
+| closed in $x$ | ℝ → Prop | `ℝ ∖ U ∈ τ` |
+| compact in $x$ | ℝ → Prop | (Mathlib `IsCompact`) |
+| connected in $x$ | ℝ → Prop | (Mathlib `IsConnected`) |
+| dense in $x$ | ℝ → Prop | (Mathlib `Dense`) |
+| hausdorff | (ℝ → Prop) → Prop | two distinct points have disjoint neighbourhoods (Mathlib `T2Space`) |
+| discrete | (ℝ → Prop) → Prop | every set is open (Mathlib `DiscreteTopology`) |
+| indiscrete | (ℝ → Prop) → Prop | only `∅` and `ℝ` are open |
+| compact | (ℝ → Prop) → Prop | `ℝ` is compact for `τ` (Mathlib `CompactSpace`) |
+| connected | (ℝ → Prop) → Prop | `ℝ` is connected for `τ` (Mathlib `ConnectedSpace`) |
+| second countable | (ℝ → Prop) → Prop | with a countable basis (Mathlib `SecondCountableTopology`) |
+| second-countable | (ℝ → Prop) → Prop | (Mathlib `SecondCountableTopology`) |
+| separable | (ℝ → Prop) → Prop | with a countable dense set (Mathlib `SeparableSpace`) |
+| metrizable | (ℝ → Prop) → Prop | induced by a metric (Mathlib `MetrizableSpace`) |
+| finer than $x$ | (ℝ → Prop) → Prop | every `σ`-open set is `τ`-open |
+| coarser than $x$ | (ℝ → Prop) → Prop | every `τ`-open set is `σ`-open |
+| strictly finer than $x$ | (ℝ → Prop) → Prop | finer, and not the same |
+| limit point of $x$ in $a$ | ℝ | every open set around `x` meets `U` outside `x` (Mathlib `AccPt`) |
+| isolated point of $x$ in $a$ | ℝ | `x ∈ U` and some open set meets `U` only in `x` |
+| interior point of $x$ in $a$ | ℝ | some open set around `x` lies in `U` (Mathlib `interior`) |
+| continuous from $x$ to $a$ | ℝ → ℝ | preimages of `σ`-open sets are `τ`-open (Mathlib `Continuous`) |
+| open from $x$ to $a$ | ℝ → ℝ | images of `τ`-open sets are `σ`-open (Mathlib `IsOpenMap`) |
+| homeomorphism from $x$ to $a$ | ℝ → ℝ | bijective, continuous and open (Mathlib `Homeomorph`) |
+| convergent to $x$ in $a$ | ℝ → ℝ | `a_n → l` for `τ`, `n ∈ ℕ` (Mathlib `Filter.Tendsto … (nhds l)`) |
+| convergent in $x$ | ℝ → ℝ | `a_n → l` for `τ`, for some `l` |
+| complete | ℝ → ℝ → ℝ | every Cauchy sequence converges (Mathlib `CompleteSpace`) |
+| bounded | ℝ → ℝ → ℝ | `d(x,y) ≤ M` for all `x`, `y` (Mathlib `BoundedSpace`) |
+| translation-invariant | ℝ → ℝ → ℝ | `d(x+z, y+z) = d(x,y)` |
+| strongly equivalent to $x$ | ℝ → ℝ → ℝ | `c d ≤ d' ≤ C d` for some `c, C > 0` |
+| equivalent to $x$ | ℝ → ℝ → ℝ | the same open sets |
+| cauchy with respect to $x$ | ℝ → ℝ | `d(a_m, a_n) < ε` for all large natural `m`, `n` (Mathlib `CauchySeq`) |
+| convergent to $x$ with respect to $a$ | ℝ → ℝ | `d(a_n, l) → 0`, `n ∈ ℕ` (Mathlib `Filter.Tendsto`) |
+| convergent with respect to $x$ | ℝ → ℝ | `d(a_n, l) → 0` for some `l` |
+| bounded with respect to $x$ | ℝ → ℝ | the terms `a_n`, `n ∈ ℕ`, lie in a ball |
+| isometry of $x$ | ℝ → ℝ | `d(f(x), f(y)) = d(x,y)` (Mathlib `Isometry`) |
+| contraction with respect to $x$ | ℝ → ℝ | `d(f(x), f(y)) ≤ L d(x,y)` for some `L < 1` (Mathlib `ContractingWith`) |
+| lipschitz with respect to $x$ | ℝ → ℝ | `d(f(x), f(y)) ≤ L d(x,y)` for some `L` (Mathlib `LipschitzWith`) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| usual topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | the sets with an interval around each of their points (Mathlib `UniformSpace.toTopologicalSpace`) |
+| standard topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | the usual topology |
+| euclidean topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | the usual topology |
+| discrete topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | every set (Mathlib `⊥`) |
+| indiscrete topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | `∅` and `ℝ` (Mathlib `⊤`) |
+| trivial topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | the indiscrete topology |
+| cofinite topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | `∅` and the sets with a finite complement (Mathlib `CofiniteTopology`) |
+| lower limit topology on $\mathbb{R}$ | (ℝ → Prop) → Prop | generated by the intervals `[a, b)` (the Sorgenfrey line) |
+| topology generated by $a$ | ((ℝ → Prop) → Prop) → (ℝ → Prop) → Prop | the coarsest topology in which the sets of `B` are open (Mathlib `TopologicalSpace.generateFrom`) |
+| subspace topology on $a$ induced by $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → (ℝ → Prop) → Prop | the sets `U ∩ A` with `U` open, as sets of real numbers (Mathlib `TopologicalSpace.induced`) |
+| closure of $a$ in $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → ℝ → Prop | the least `τ`-closed set containing `U` (Mathlib `closure`) |
+| interior of $a$ in $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → ℝ → Prop | the largest `τ`-open set in `U` (Mathlib `interior`) |
+| boundary of $a$ in $b$ | (ℝ → Prop) → ((ℝ → Prop) → Prop) → ℝ → Prop | the closure without the interior (Mathlib `frontier`) |
+| euclidean metric on $\mathbb{R}$ | ℝ → ℝ → ℝ | `\|x - y\|` (Mathlib `dist`) |
+| usual metric on $\mathbb{R}$ | ℝ → ℝ → ℝ | `\|x - y\|` |
+| discrete metric on $\mathbb{R}$ | ℝ → ℝ → ℝ | `0` if `x = y`, `1` else |
+| standard bounded metric of $a$ | (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ | `min(d(x,y), 1)` |
+| topology induced by $a$ | (ℝ → ℝ → ℝ) → (ℝ → Prop) → Prop | the sets with a ball around each of their points (Mathlib `PseudoMetricSpace.toUniformSpace`) |
+| open ball of radius $a$ about $b$ with respect to $c$ | ℝ → ℝ → (ℝ → ℝ → ℝ) → ℝ → Prop | `{y : d(x,y) < r}` (Mathlib `Metric.ball`) |
+| closed ball of radius $a$ about $b$ with respect to $c$ | ℝ → ℝ → (ℝ → ℝ → ℝ) → ℝ → Prop | `{y : d(x,y) ≤ r}` (Mathlib `Metric.closedBall`) |
+| diameter of $a$ with respect to $b$ | (ℝ → Prop) → (ℝ → ℝ → ℝ) → ℝ | `sup {d(x,y) : x, y ∈ U}`, of a nonempty set with bounded distances (Mathlib `Metric.diam`) |
+| distance from $a$ to $b$ with respect to $c$ | ℝ → (ℝ → Prop) → (ℝ → ℝ → ℝ) → ℝ | `inf {d(x,y) : y ∈ U}`, of a nonempty set (Mathlib `Metric.infDist`) |
+
+## `approximation`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| absolute error of the approximation $a$ of $b$ | ℝ → ℝ → ℝ | `\|x̃ - x\|` |
+| relative error of the approximation $a$ of $b$ | ℝ → ℝ → ℝ | `\|x̃ - x\|/\|x\|`, `x ≠ 0` |
+| condition number of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `\|x f'(x)/f(x)\|`, where `f` is differentiable and `f(x) ≠ 0` |
+| rounding of $a$ to $b$ decimal places | ℝ → ℝ → ℝ | `⌊10^k x + 1/2⌋/10^k` (to nearest, halves up) |
+| machine epsilon of double precision | ℝ | `2^{-52}` (IEEE 754 binary64) |
+| unit roundoff of double precision | ℝ | `2^{-53}` (IEEE 754 binary64) |
+| forward difference quotient of $a$ at $b$ with step $c$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(f(x+h) - f(x))/h`, `h ≠ 0` |
+| backward difference quotient of $a$ at $b$ with step $c$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(f(x) - f(x-h))/h`, `h ≠ 0` |
+| central difference quotient of $a$ at $b$ with step $c$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(f(x+h) - f(x-h))/(2h)`, `h ≠ 0` |
+| second difference quotient of $a$ at $b$ with step $c$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(f(x+h) - 2f(x) + f(x-h))/h²`, `h ≠ 0` |
+| trapezoidal rule for $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(b-a)(f(a) + f(b))/2` |
+| midpoint rule for $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(b-a) f((a+b)/2)` |
+| simpson's rule for $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(b-a)(f(a) + 4f((a+b)/2) + f(b))/6` |
+| trapezoidal rule for $a$ on $[b,c]$ with $d$ subintervals | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `h (f(a)/2 + f(a+h) + … + f(b-h) + f(b)/2)`, `h = (b-a)/n` |
+| midpoint rule for $a$ on $[b,c]$ with $d$ subintervals | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `h ∑_{k<n} f(a + (k + 1/2)h)` |
+| simpson's rule for $a$ on $[b,c]$ with $d$ subintervals | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `(h/3)(f(x_0) + 4f(x_1) + 2f(x_2) + … + 4f(x_{n-1}) + f(x_n))`, `n` even |
+| left riemann sum of $a$ on $[b,c]$ with $d$ subintervals | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `h ∑_{k<n} f(a + kh)` |
+| right riemann sum of $a$ on $[b,c]$ with $d$ subintervals | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `h ∑_{k=1}^{n} f(a + kh)` |
+| linear interpolant of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `x ↦ f(a) + (f(b) - f(a))(x - a)/(b - a)`, `a < b` |
+| interpolation polynomial of degree $a$ of $b$ at equally spaced nodes on $[c,d]$ | ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | the polynomial of degree `≤ n` equal to `f` at `a + k(b-a)/n`, `k = 0, …, n` (Lagrange form) |
+| $a$ th chebyshev node of order $b$ | ℝ → ℝ → ℝ | `cos((2k+1)π/(2n))`, `0 ≤ k < n` |
+
+## `iteration`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| newton sequence for $x$ | ℝ → ℝ | `x_{n+1} = x_n - f(x_n)/f'(x_n)`, `f'(x_n) ≠ 0`, for every `n` |
+| secant sequence for $x$ | ℝ → ℝ | `x_{n+2} = x_{n+1} - f(x_{n+1})(x_{n+1} - x_n)/(f(x_{n+1}) - f(x_n))`, with nonzero denominators |
+| fixed-point sequence of $x$ | ℝ → ℝ | `x_{n+1} = g(x_n)` for every `n` |
+| convergent to $x$ with order $a$ | ℝ → ℝ | `\|x_n - y\| → 0` and `\|x_{n+1} - y\| ≤ C\|x_n - y\|^p` for some `C > 0`, `p ≥ 1` |
+| linearly convergent to $x$ | ℝ → ℝ | `\|x_{n+1} - y\| ≤ c\|x_n - y\|` for some `0 < c < 1` |
+| superlinearly convergent to $x$ | ℝ → ℝ | `\|x_n - y\| → 0` and `\|x_{n+1} - y\| ≤ ε\|x_n - y\|` eventually, for every `ε > 0` |
+| quadratically convergent to $x$ | ℝ → ℝ | `\|x_n - y\| → 0` and `\|x_{n+1} - y\| ≤ C\|x_n - y\|²` |
+| cubically convergent to $x$ | ℝ → ℝ | `\|x_n - y\| → 0` and `\|x_{n+1} - y\| ≤ C\|x_n - y\|³` |
+| contractive | ℝ → ℝ | `\|g(x) - g(y)\| ≤ L\|x - y\|` for some `L < 1` (Mathlib `ContractingWith`) |
+| $x$-contractive | ℝ → ℝ | `\|g(x) - g(y)\| ≤ L\|x - y\|`, `0 ≤ L < 1` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| newton map of $a$ | (ℝ → ℝ) → ℝ → ℝ | `x ↦ x - f(x)/f'(x)`, where `f` is differentiable and `f'(x) ≠ 0` |
+| secant step of $a$ from $b$ and $c$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `x - f(x)(x - y)/(f(x) - f(y))`, `f(x) ≠ f(y)` |
+| relaxation of $a$ with parameter $b$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `x ↦ (1-ω)x + ω g(x)` |
+
+## `odesolvers`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| right-hand side | ℝ → ℝ → ℝ | a real function `f(t, y)` of two real variables |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| lipschitz in the second variable | ℝ → ℝ → ℝ | `\|f(t,y) - f(t,z)\| ≤ L\|y - z\|` for some `L` |
+| lipschitz in the second variable with constant $x$ | ℝ → ℝ → ℝ | `\|f(t,y) - f(t,z)\| ≤ L\|y - z\|` |
+| solution of the differential equation with right-hand side $x$ | ℝ → ℝ | `y'(t) = f(t, y(t))` for every `t` (Mathlib `HasDerivAt`) |
+| solution of the initial value problem with right-hand side $x$ and initial value $a$ at $b$ | ℝ → ℝ | `y'(t) = f(t, y(t))` for every `t` and `y(t_0) = y_0` |
+| solution of the linear equation with constant coefficients $x$ and $a$ | ℝ → ℝ | `y'' + a y' + b y = 0`: `y` and `y'` differentiable everywhere |
+| solution of the linear equation with constant coefficients $x$ and $a$ and forcing $b$ | ℝ → ℝ | `y'' + a y' + b y = h` |
+| solution of the logistic equation with rate $x$ and capacity $a$ | ℝ → ℝ | `y' = r y (1 - y/K)` |
+| euler sequence for $x$ with step size $a$ | ℝ → ℝ | `y_{n+1} = y_n + h f(nh, y_n)` |
+| runge-kutta sequence for $x$ with step size $a$ | ℝ → ℝ | `y_{n+1}` is the classical Runge–Kutta step from `(nh, y_n)` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| euler step of $a$ with step size $b$ | (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `(t, y) ↦ y + h f(t, y)` (explicit Euler) |
+| heun step of $a$ with step size $b$ | (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `(t, y) ↦ y + (h/2)(f(t,y) + f(t+h, y + h f(t,y)))` |
+| midpoint step of $a$ with step size $b$ | (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `(t, y) ↦ y + h f(t + h/2, y + (h/2) f(t,y))` |
+| runge-kutta step of $a$ with step size $b$ | (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | the classical fourth-order Runge–Kutta step |
+
+## `series`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| sequence of real numbers | ℝ → ℝ | `a_0, a_1, …`: a function of the natural numbers (Mathlib `ℕ → ℝ`) |
+| real sequence | ℝ → ℝ | (Mathlib `ℕ → ℝ`) |
+| sequence | ℝ → ℝ | a sequence of real numbers (Mathlib `ℕ → ℝ`) |
+| sequence of positive real numbers | ℝ → ℝ | `a_n > 0` |
+| sequence of nonnegative real numbers | ℝ → ℝ | `a_n ≥ 0` |
+| sequence of integers | ℝ → ℝ | (Mathlib `ℕ → ℤ`) |
+| subsequence | ℝ → ℝ | `n ↦ a_{φ(n)}` for a strictly increasing `φ : ℕ → ℕ` (Mathlib `StrictMono`, `a ∘ φ`) |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| converging to $x$ | ℝ → ℝ | `a_n → l` (Mathlib `Filter.Tendsto`) |
+| convergent | ℝ → ℝ | `a_n → l` for some `l` |
+| divergent | ℝ → ℝ | convergent to no number |
+| with a convergent subsequence | ℝ → ℝ | `a_{φ(n)} → l` for some strictly increasing `φ : ℕ → ℕ` and some `l` |
+| cauchy | ℝ → ℝ | `\|a_m - a_n\| < ε` for all large `m` and `n` (Mathlib `CauchySeq`) |
+| summable | ℝ → ℝ | `∑_{k=0}^∞ a_k` converges (Mathlib `Summable`, for absolute summability) |
+| absolutely summable | ℝ → ℝ | `∑ \|a_k\|` converges (Mathlib `Summable`) |
+| conditionally summable | ℝ → ℝ | `∑ a_k` converges, `∑ \|a_k\|` does not |
+| square-summable | ℝ → ℝ | `∑ a_k²` converges (`ℓ²`) |
+| alternating | ℝ → ℝ | consecutive terms have opposite signs or vanish: `a_k a_{k+1} ≤ 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| sum of the series with terms $a$ | (ℝ → ℝ) → ℝ | `∑_{k=0}^∞ a_k`, where it converges (Mathlib `tsum`) |
+| $a$ th partial sum of the series with terms $b$ | ℝ → (ℝ → ℝ) → ℝ | `∑_{k=0}^{n} a_k` |
+| cauchy product of $a$ and $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `n ↦ ∑_{k=0}^{n} a_k b_{n-k}` |
+| sum of the power series with coefficients $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `∑_{k=0}^∞ a_k x^k`, where it converges (Mathlib `FormalMultilinearSeries.sum`) |
+| radius of convergence of the power series with coefficients $a$ | (ℝ → ℝ) → ℝ | the `R ≥ 0` with `a_k s^k` bounded for `s < R` and unbounded for `s > R`, where it is finite (Mathlib `FormalMultilinearSeries.radius`) |
+| sum of the geometric series with ratio $a$ | ℝ → ℝ | `1/(1-q)`, `\|q\| < 1` |
+| sum of the geometric series with first term $a$ and ratio $b$ | ℝ → ℝ → ℝ | `a/(1-q)`, `\|q\| < 1` |
+| limit of the sequence $a$ | (ℝ → ℝ) → ℝ | `lim_{n→∞} a_n`, where the sequence converges (Mathlib `Filter.Tendsto … atTop`) |
+| limit superior of the sequence $a$ | (ℝ → ℝ) → ℝ | `limsup a_n`, where it is finite (Mathlib `Filter.limsup`) |
+| limit inferior of the sequence $a$ | (ℝ → ℝ) → ℝ | `liminf a_n`, where it is finite (Mathlib `Filter.liminf`) |
+
+## `integration`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| $x$-integrable | ℝ → ℝ | `p ≥ 1` and `\|f\|^p` is integrable on the line (Mathlib `MeasureTheory.Memℒp`) |
+| locally integrable | ℝ → ℝ | integrable on every bounded interval (Mathlib `LocallyIntegrable`) |
+| essentially bounded | ℝ → ℝ | `\|f\| ≤ M` almost everywhere (Mathlib `MeasureTheory.Memℒp f ∞`) |
+| improperly integrable from $x$ to infinity | ℝ → ℝ | locally integrable, and `∫_a^b f` has a limit as `b → ∞` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| $L^a$ norm of $b$ | ℝ → (ℝ → ℝ) → ℝ | `(∫\|f\|^p)^{1/p}`, `p ≥ 1`, of a `p`-integrable function (Mathlib `MeasureTheory.eLpNorm`) |
+| essential supremum of $a$ | (ℝ → ℝ) → ℝ | the least `M` with `\|f\| ≤ M` almost everywhere, of an essentially bounded function (Mathlib `essSup`) |
+| hölder conjugate of $a$ | ℝ → ℝ | `p/(p-1)`, `p > 1` (Mathlib `Real.conjExponent`) |
+| holder conjugate of $a$ | ℝ → ℝ | `p/(p-1)`, `p > 1` |
+| improper integral of $a$ from $b$ to infinity | (ℝ → ℝ) → ℝ → ℝ | `lim_{b→∞} ∫_a^b f`, of a locally integrable function where the limit exists |
+| improper integral of $a$ from minus infinity to $b$ | (ℝ → ℝ) → ℝ → ℝ | `lim_{a→-∞} ∫_a^b f`, where the limit exists |
+| improper integral of $a$ over the real line | (ℝ → ℝ) → ℝ | `lim ∫_a^b f` as `a → -∞` and `b → ∞` independently, where the limit exists |
+| integral of $a$ on the set $b$ | (ℝ → ℝ) → (ℝ → Prop) → ℝ | `∫_S f`, where `f` is integrable on `S` (Mathlib `MeasureTheory.integral` on `S`) |
+
+## `planegeometry`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| point | $\mathrm{Point}$ | a point of the Euclidean plane (`ℝ × ℝ`) |
+| point of the plane | $\mathrm{Point}$ | `ℝ × ℝ` |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| lying on $x$ | $\mathrm{Point}$ | a point of the figure |
+| collinear with $x$ and $a$ | $\mathrm{Point}$ | on a line with them |
+| equidistant from $x$ and $a$ | $\mathrm{Point}$ | `\|PA\| = \|PB\|` |
+| distinct from $x$ | $\mathrm{Point}$ | `P ≠ A` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| point $(a,b)$ | ℝ → ℝ → $\mathrm{Point}$ | with these coordinates |
+| origin | $\mathrm{Point}$ | `(0,0)` |
+| $x$-coordinate of $a$ | $\mathrm{Point}$ → ℝ | the first coordinate |
+| $y$-coordinate of $a$ | $\mathrm{Point}$ → ℝ | the second coordinate |
+| abscissa of $a$ | $\mathrm{Point}$ → ℝ | the first coordinate |
+| ordinate of $a$ | $\mathrm{Point}$ → ℝ | the second coordinate |
+| distance between $a$ and $b$ | $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ | the Euclidean distance |
+| distance from $a$ to $b$ | $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ | the Euclidean distance |
+| midpoint of $a$ and $b$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | `(A + B)/2` |
+| area of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ | `0` for collinear points |
+| perimeter of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ | `\|AB\| + \|BC\| + \|CA\|` |
+| centroid of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | `(A + B + C)/3` |
+| angle at $a$ between $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ | `∠ABC` in `[0, π]`, for `A ≠ B` and `C ≠ B` |
+| slope of the line through $a$ and $b$ | $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ | for points with different first coordinates |
+| line through $a$ and $b$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → Prop | of two distinct points |
+| segment from $a$ to $b$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → Prop | the points between them: `\|AP\| + \|PB\| = \|AB\|` |
+| perpendicular bisector of $a$ and $b$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → Prop | the points equidistant from two distinct points |
+| circle with centre $a$ and radius $b$ | $\mathrm{Point}$ → ℝ → $\mathrm{Point}$ → Prop | `{P : \|PC\| = r}`, `r > 0` |
+| circle with center $a$ and radius $b$ | $\mathrm{Point}$ → ℝ → $\mathrm{Point}$ → Prop | `{P : \|PC\| = r}`, `r > 0` |
+| disc with centre $a$ and radius $b$ | $\mathrm{Point}$ → ℝ → $\mathrm{Point}$ → Prop | `{P : \|PC\| ≤ r}`, `r > 0` |
+| disk with center $a$ and radius $b$ | $\mathrm{Point}$ → ℝ → $\mathrm{Point}$ → Prop | `{P : \|PC\| ≤ r}`, `r > 0` |
+| distance from $a$ to the line through $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ | `2 area(A,B,P)/\|AB\|`, `A ≠ B` |
+| foot of the perpendicular from $a$ to the line through $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | the point of the line nearest to `P`, `A ≠ B` |
+| reflection of $a$ in the line through $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | `2F - P` with `F` the foot of the perpendicular, `A ≠ B` |
+| circumcentre of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | the point equidistant from the vertices, of a triangle that is not degenerate |
+| circumcenter of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | the circumcentre |
+| circumradius of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ | the distance from the circumcentre to a vertex |
+| incentre of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | `(aA + bB + cC)/(a + b + c)` with the side lengths opposite the vertices |
+| incenter of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | the incentre |
+| inradius of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ | `2 area/perimeter` |
+| orthocentre of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | the common point of the altitudes |
+| orthocenter of the triangle with vertices $a$, $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ | the orthocentre |
+| ellipse with foci $a$ and $b$ and semi-major axis $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ → $\mathrm{Point}$ → Prop | `{P : \|PF₁\| + \|PF₂\| = 2a}`, `2a > \|F₁F₂\|` |
+| hyperbola with foci $a$ and $b$ and semi-major axis $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ → $\mathrm{Point}$ → Prop | `{P : \|\|PF₁\| - \|PF₂\|\| = 2a}`, `0 < 2a < \|F₁F₂\|` |
+| parabola with focus $a$ and directrix through $b$ and $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → $\mathrm{Point}$ → Prop | `{P : \|PF\| = dist(P, AB)}`, `F` not on the line `AB` |
+| eccentricity of the ellipse with foci $a$ and $b$ and semi-major axis $c$ | $\mathrm{Point}$ → $\mathrm{Point}$ → ℝ → ℝ | `\|F₁F₂\|/(2a)` |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| $\operatorname{@dist}$ | $\mathrm{Point}$ | `\|AB\|`, the distance between two points |
+| $\operatorname{@collinear}$ | $\mathrm{Point}$ | `collinear` (`non-collinear`) of three points: on one line |
+| $\angle$ | $\mathrm{Point}$ | `\angle ABC`, the angle at `B` between `A` and `C` (in `[0, π]`), for `A ≠ B` and `C ≠ B` |
+
+## `matrixnorms`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| matrix | $\mathrm{Mat}$ | a real `m × n` matrix, `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| real matrix | $\mathrm{Mat}$ | `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| square matrix | $\mathrm{Mat}$ | an `n × n` matrix, `n ≥ 1` |
+| eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` (Mathlib `Module.End.HasEigenvalue`) |
+| real eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` |
+| eigenvector | $\mathrm{Mat}$ | of an `n × n` matrix `A`: a nonzero `n × 1` matrix `v` with `Av = λv` for a real `λ` (Mathlib `Module.End.HasEigenvector`) |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| square | $\mathrm{Mat}$ | `n × n` |
+| real | $\mathrm{Mat}$ | a matrix of real numbers (every matrix is) |
+| symmetric | $\mathrm{Mat}$ | `Aᵀ = A` (Mathlib `Matrix.IsSymm`) |
+| skew-symmetric | $\mathrm{Mat}$ | `Aᵀ = -A` |
+| orthogonal | $\mathrm{Mat}$ | `AᵀA = I` |
+| invertible | $\mathrm{Mat}$ | square, with `det A ≠ 0` |
+| nonsingular | $\mathrm{Mat}$ | square, with `det A ≠ 0` |
+| singular | $\mathrm{Mat}$ | square, with `det A = 0` |
+| positive definite | $\mathrm{Mat}$ | `xᵀAx > 0` for `x ≠ 0`, and symmetric (Mathlib `Matrix.PosDef`) |
+| positive semidefinite | $\mathrm{Mat}$ | `xᵀAx ≥ 0`, and symmetric (Mathlib `Matrix.PosSemidef`) |
+| diagonal | $\mathrm{Mat}$ | square, zero off the diagonal |
+| upper triangular | $\mathrm{Mat}$ | square, zero below the diagonal |
+| lower triangular | $\mathrm{Mat}$ | square, zero above the diagonal |
+| nilpotent | $\mathrm{Mat}$ | square, `A^k = 0` for some `k` (Mathlib `IsNilpotent`) |
+| idempotent | $\mathrm{Mat}$ | square, `A² = A` |
+| stochastic | $\mathrm{Mat}$ | square, nonnegative entries, rows summing to `1` |
+| diagonalizable | $\mathrm{Mat}$ | `P⁻¹AP` diagonal for an invertible real `P` |
+| with $x$ distinct eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues (Mathlib `Module.End.HasEigenvalue`) |
+| with $x$ distinct real eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues |
+| orthogonally diagonalizable | $\mathrm{Mat}$ | `QᵀAQ` diagonal for an orthogonal `Q` |
+| similar to $x$ | $\mathrm{Mat}$ | `B = P⁻¹AP` for an invertible `P` |
+| $x\timesa$ | $\mathrm{Mat}$ | of size `m × n` |
+| of size $x\timesa$ | $\mathrm{Mat}$ | `m × n` |
+| of order $x$ | $\mathrm{Mat}$ | `n × n` |
+| of rank $x$ | $\mathrm{Mat}$ | (Mathlib `Matrix.rank`) |
+| strictly diagonally dominant | $\mathrm{Mat}$ | square, `\|a_ii\| > ∑_{j≠i} \|a_ij\|` in every row |
+| diagonally dominant | $\mathrm{Mat}$ | square, `\|a_ii\| ≥ ∑_{j≠i} \|a_ij\|` in every row |
+| tridiagonal | $\mathrm{Mat}$ | square, `a_ij = 0` for `\|i - j\| > 1` |
+| upper hessenberg | $\mathrm{Mat}$ | square, `a_ij = 0` for `i > j + 1` |
+| entrywise nonnegative | $\mathrm{Mat}$ | `a_ij ≥ 0` |
+| with bandwidth $x$ | $\mathrm{Mat}$ | `a_ij = 0` for `\|i - j\| > k` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| number of rows of $a$ | $\mathrm{Mat}$ → ℝ | `m` |
+| number of columns of $a$ | $\mathrm{Mat}$ → ℝ | `n` |
+| entry of $a$ in row $b$ and column $c$ | $\mathrm{Mat}$ → ℝ → ℝ → ℝ | `A i j`, for `1 ≤ i ≤ m`, `1 ≤ j ≤ n` |
+| determinant of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.det`) |
+| trace of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.trace`) |
+| rank of $a$ | $\mathrm{Mat}$ → ℝ | (Mathlib `Matrix.rank`) |
+| column rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the column space (Mathlib `Matrix.rank`) |
+| row rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the row space: the rank of `Aᵀ` (Mathlib `Matrix.rank` of `Aᵀ`) |
+| nullity of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the null space `{x : Ax = 0}` (Mathlib `Module.finrank` of `LinearMap.ker`) |
+| transpose of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `Aᵀ` |
+| inverse of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | of an invertible matrix (Mathlib `Matrix.inv`) |
+| identity matrix of size $a$ | ℝ → $\mathrm{Mat}$ | `I_n` |
+| identity matrix of order $a$ | ℝ → $\mathrm{Mat}$ | `I_n` |
+| $a\timesb$ identity matrix | ℝ → ℝ → $\mathrm{Mat}$ | `I_n` |
+| $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
+| matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
+| set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |
+| set of $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
+| set of real $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
+| frobenius norm of $a$ | $\mathrm{Mat}$ → ℝ | `√(∑ a_ij²)` (Mathlib `Matrix.frobeniusNorm`) |
+| maximum absolute row sum of $a$ | $\mathrm{Mat}$ → ℝ | `‖A‖_∞ = max_i ∑_j \|a_ij\|` (Mathlib `Matrix.linfty_opNorm`) |
+| maximum absolute column sum of $a$ | $\mathrm{Mat}$ → ℝ | `‖A‖_1 = max_j ∑_i \|a_ij\|` |
+| condition number of $a$ in the frobenius norm | $\mathrm{Mat}$ → ℝ | `‖A‖_F ‖A⁻¹‖_F`, of an invertible matrix |
+| condition number of $a$ in the maximum norm | $\mathrm{Mat}$ → ℝ | `‖A‖_∞ ‖A⁻¹‖_∞`, of an invertible matrix |
+| condition number of $a$ in the column sum norm | $\mathrm{Mat}$ → ℝ | `‖A‖_1 ‖A⁻¹‖_1`, of an invertible matrix |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| a real number | $\mathrm{Mat}$ | a real number `c` as the `1 × 1` matrix `(c)` |
+| $+$ | $\mathrm{Mat}$ | `A + B`, of the same size |
+| $-$ | $\mathrm{Mat}$ | `A - B`, of the same size |
+| $-$ (sign) | $\mathrm{Mat}$ | `-A` |
+| $\cdot$ | $\mathrm{Mat}$ | `AB` (`cA` for a `1 × 1` matrix `c`) |
+| $/$ | $\mathrm{Mat}$ | `A B⁻¹`, for an invertible `B` (`1/A = A⁻¹`) |
+| $x^n$ | $\mathrm{Mat}$ | `A^k` of a square matrix, `k` natural |
+| $x^\top$ | $\mathrm{Mat}$ | `Aᵀ` (also `A^T`, `A^\intercal`) |
+| $\det$ | $\mathrm{Mat}$ | the determinant of a square matrix |
+| $\operatorname{det}$ | $\mathrm{Mat}$ | the determinant of a square matrix |
+| $\operatorname{tr}$ | $\mathrm{Mat}$ | the trace of a square matrix |
+| $\operatorname{rank}$ | $\mathrm{Mat}$ | the rank (Mathlib `Matrix.rank`) |
+| $\operatorname{rk}$ | $\mathrm{Mat}$ | the rank (Mathlib `Matrix.rank`) |
+
+## `specialnumbers`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| perfect cube | ℝ | `m³` for an integer `m` |
+| perfect power | ℝ | `m^k` for integers `m` and `k ≥ 2` |
+| twin prime | ℝ | a prime `p` with `p - 2` or `p + 2` prime |
+| sophie germain prime | ℝ | a prime `p` with `2p + 1` prime |
+| safe prime | ℝ | a prime `p` with `(p - 1)/2` prime |
+| fermat prime | ℝ | a prime of the form `2^{2^n} + 1` |
+| power of two | ℝ | `2^k`, `k ≥ 0` |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| sum of two squares | ℝ | `a² + b²` for integers `a`, `b` |
+| triangular | ℝ | `k(k+1)/2` for some `k ≥ 0` |
+| power of $x$ | ℝ | `b^k`, `k ≥ 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| $a$ th fermat number | ℝ → ℝ | `2^{2^n} + 1` |
+| $a$ th mersenne number | ℝ → ℝ | `2^n - 1` |
+| $a$ th repunit | ℝ → ℝ | `(10^n - 1)/9`: `n` digits `1` |
+| $a$ th square number | ℝ → ℝ | `n²` |
+| $a$ th pentagonal number | ℝ → ℝ | `n(3n-1)/2` |
+| $a$ th tetrahedral number | ℝ → ℝ | `n(n+1)(n+2)/6` |
+| $a$ th square pyramidal number | ℝ → ℝ | `n(n+1)(2n+1)/6` |
+| $a$ th oblong number | ℝ → ℝ | `n(n+1)` |
+
+## `recurrences`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| arithmetic progression with difference $x$ | ℝ → ℝ | `a(n+1) = a(n) + d` for every `n ≥ 0` |
+| geometric progression with ratio $x$ | ℝ → ℝ | `a(n+1) = q a(n)` for every `n ≥ 0` |
+| arithmetic progression | ℝ → ℝ | with some difference |
+| geometric progression | ℝ → ℝ | with some ratio |
+| satisfying the fibonacci recurrence | ℝ → ℝ | `a(n+2) = a(n+1) + a(n)` |
+| solution of the fibonacci recurrence | ℝ → ℝ | `a(n+2) = a(n+1) + a(n)` |
+| solution of the linear recurrence with coefficients $x$ and $a$ | ℝ → ℝ | `a(n+2) = p a(n+1) + q a(n)` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| $a$ th term of the arithmetic progression with first term $b$ and difference $c$ | ℝ → ℝ → ℝ → ℝ | `a + nd` |
+| sum of the first $a$ terms of the arithmetic progression with first term $b$ and difference $c$ | ℝ → ℝ → ℝ → ℝ | `∑_{k=0}^{n-1} (a + kd)` (`n a + n(n-1)d/2`) |
+| $a$ th term of the geometric progression with first term $b$ and ratio $c$ | ℝ → ℝ → ℝ → ℝ | `a qⁿ` |
+| sum of the first $a$ terms of the geometric progression with first term $b$ and ratio $c$ | ℝ → ℝ → ℝ → ℝ | `∑_{k=0}^{n-1} a q^k` (`a(1 - qⁿ)/(1 - q)` for `q ≠ 1`) |
+| larger characteristic root of the recurrence with coefficients $a$ and $b$ | ℝ → ℝ → ℝ | the greatest real root of `x² - px - q`, where it has one (`(p + √(p² + 4q))/2`) |
+| smaller characteristic root of the recurrence with coefficients $a$ and $b$ | ℝ → ℝ → ℝ | the least real root of `x² - px - q`, where it has one (`(p - √(p² + 4q))/2`) |
+
+## `copulas`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| fixed point | $[0,1]$ | a point `x` of `[0,1]` with `f(x) = x`, of a map `f` of `[0,1]` (Mathlib `Function.IsFixedPt`) |
+| distribution function on $[0,1]^2$ | $[0,1]$ → $[0,1]$ → ℝ | `(u,v) ↦ μ([0,u]×[0,v])` for a probability measure `μ` on `[0,1]²` |
+| probability measure $x$ on $[0,1]^2$ | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | agrees with a probability measure (Mathlib `IsProbabilityMeasure`) on measurable sets |
+| bivariate copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
+| copula | $[0,1]$ → $[0,1]$ → ℝ | a distribution function on `[0,1]²` with uniform marginals |
+| coupling | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | a probability measure on `[0,1]²` with uniform marginals: the law of a pair `(X,Z)` of uniform random variables |
+| finite subset $x$ of $[0,1]$ | $[0,1]$ → Prop | a finite set of points of `[0,1]` (Mathlib `Set.Finite`) |
+| borel set | $[0,1]$ → Prop | a Borel subset of `[0,1]` (Mathlib `MeasurableSet`) |
+| sequence $x$ in $[0,1]$ | ℝ → $[0,1]$ | a sequence of points of `[0,1]`: its terms are those at the indices `0, 1, 2, …` |
+| kernel | (ℝ → $[0,1]$) → ℝ | a Borel function of the terms `1, …, m` of a sequence in `[0,1]` for some `m` (a function on `[0,1]^m`), square-integrable for independent uniform terms |
+| statistic | (ℝ → $[0,1]$) → (ℝ → $[0,1]$) → ℝ | a real function of finitely many observations `(U_i,V_i)` of a sample, measurable in them |
+| finite set of positive integers | ℝ → Prop | a finite set of integers `≥ 1` (an index set of the terms of a sequence) |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| with bounded density | $[0,1]$ → $[0,1]$ → ℝ | an absolutely continuous function on the square whose density is bounded: `C(u,v) = ∫₀ᵘ∫₀ᵛ c` for a bounded measurable `c` |
+| symmetric | $[0,1]$ → $[0,1]$ → ℝ | a function `C` on the square with `C(u,v) = C(v,u)` for all `u`, `v` (a copula that equals its transpose) |
+| continuous | $[0,1]$ → ℝ | a continuous real function on `[0,1]` (Mathlib `Continuous`) |
+| integrable | $[0,1]$ → ℝ | Lebesgue integrable on `[0,1]` (Mathlib `IntegrableOn`) |
+| uniformly continuous | $[0,1]$ → ℝ | for every `ε > 0` a `δ > 0` with `\|f(x) - f(y)\| < ε` where `\|x - y\| < δ` (Mathlib `UniformContinuous`) |
+| lipschitz | $[0,1]$ → ℝ | `\|f(x) - f(y)\| ≤ L\|x - y\|` for some `L ≥ 0` (Mathlib `LipschitzWith`) |
+| constant | $[0,1]$ → ℝ | `f(x) = f(y)` for all `x`, `y` |
+| bounded | $[0,1]$ → ℝ | `\|f(x)\| ≤ M` for some `M` and all `x` |
+| positive | $[0,1]$ → ℝ | `f(x) > 0` for all `x` |
+| nonnegative | $[0,1]$ → ℝ | `f(x) ≥ 0` for all `x` |
+| increasing | $[0,1]$ → ℝ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| nondecreasing | $[0,1]$ → ℝ | `f(x) ≤ f(y)` for `x ≤ y` (Mathlib `Monotone`) |
+| strictly increasing | $[0,1]$ → ℝ | `f(x) < f(y)` for `x < y` (Mathlib `StrictMono`) |
+| decreasing | $[0,1]$ → ℝ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| nonincreasing | $[0,1]$ → ℝ | `f(x) ≥ f(y)` for `x ≤ y` (Mathlib `Antitone`) |
+| strictly decreasing | $[0,1]$ → ℝ | `f(x) > f(y)` for `x < y` (Mathlib `StrictAnti`) |
+| continuous | $[0,1]$ → $[0,1]$ | a continuous map of `[0,1]` to itself (Mathlib `Continuous`) |
+| continuous | $[0,1]$ → $[0,1]$ → ℝ | a continuous real function on the square `[0,1]²` (Mathlib `Continuous` of the uncurried function) |
+| lebesgue measure preserving | $[0,1]$ → $[0,1]$ | a Borel measurable map `T` of `[0,1]` with `Leb(T⁻¹(B)) = Leb(B)` for every Borel set `B` (Mathlib `MeasurePreserving`) |
+| borel measurable | $[0,1]$ → $[0,1]$ | a Borel measurable map of `[0,1]` (Mathlib `Measurable`) |
+| borel measurable | $[0,1]$ → $[0,1]$ → ℝ | a Borel measurable real function on the square `[0,1]²` (Mathlib `Measurable` of the uncurried function) |
+| borel measurable | $[0,1]$ → $[0,1]$ → $[0,1]$ | a Borel measurable map of the square `[0,1]²` to `[0,1]` (Mathlib `Measurable` of the uncurried function, as a real function) |
+| borel measurable | $[0,1]$ → ℝ | a Borel measurable real function on `[0,1]` (Mathlib `Measurable`) |
+| with uniform marginals | $[0,1]$ → $[0,1]$ → ℝ | `F(u,1) = u`, `F(1,v) = v` |
+| with uniform marginals | ($[0,1]$ → $[0,1]$ → Prop) → ℝ | `γ([0,u]×[0,1]) = u`, `γ([0,1]×[0,v]) = v` |
+| positively quadrant dependent | $[0,1]$ → $[0,1]$ → ℝ | `C(u,v) ≥ uv` (PQD) |
+| negatively quadrant dependent | $[0,1]$ → $[0,1]$ → ℝ | `C(u,v) ≤ uv` (NQD) |
+| radially symmetric | $[0,1]$ → $[0,1]$ → ℝ | `C(u,v) = u + v - 1 + C(1-u,1-v)`: `(U,V)` and `(1-U,1-V)` have the same law |
+| left tail decreasing | $[0,1]$ → $[0,1]$ → ℝ | `C(u,v)/u` is nonincreasing in `u` (LTD in the first coordinate) |
+| max-stable | $[0,1]$ → $[0,1]$ → ℝ | `C(u^t, v^t) = C(u,v)^t` for every `t > 0`: an extreme-value copula |
+| more concordant than $x$ | $[0,1]$ → $[0,1]$ → ℝ | `C(u,v) ≥ D(u,v)` for all `u`, `v` (the concordance order) |
+
+| Adjective | Of | Meaning |
+| --- | --- | --- |
+| convex [on $A$] | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `ConvexOn ℝ` on the class, for the pointwise vector space structure |
+| concave [on $A$] | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `ConcaveOn ℝ` on the class |
+| lower semicontinuous with respect to uniform convergence [on $A$] | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `LowerSemicontinuousOn` for the topology of uniform convergence on `[0,1]²` |
+| upper semicontinuous with respect to uniform convergence [on $A$] | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `UpperSemicontinuousOn` for the topology of uniform convergence on `[0,1]²` |
+| continuous with respect to uniform convergence [on $A$] | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `ContinuousOn` for the topology of uniform convergence on `[0,1]²` |
+| affine [on $A$] | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `A((1-t)C₁ + tC₂) = (1-t)A(C₁) + tA(C₂)` for the members `C₁`, `C₂` of the class and `t ∈ [0,1]` |
+| convex | ($[0,1]$ → $[0,1]$ → ℝ) → Prop | `Convex ℝ`, for the pointwise vector space structure |
+| compact with respect to uniform convergence | ($[0,1]$ → $[0,1]$ → ℝ) → Prop | `IsCompact` for the topology of uniform convergence on `[0,1]²` |
+| closed with respect to uniform convergence | ($[0,1]$ → $[0,1]$ → ℝ) → Prop | `IsClosed` for the topology of uniform convergence on `[0,1]²` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| lebesgue measure on $[0,1]$ | ($[0,1]$ → Prop) → ℝ | the Lebesgue measure of a subset of `[0,1]` (Mathlib `volume`) |
+| standard normal quantile function | $[0,1]$ → ℝ | `Φ⁻¹(u) = inf {x : u ≤ Φ(x)}` for the standard normal distribution function `Φ` (Mathlib `cdf (gaussianReal 0 1)`): the inverse of `Φ` on `(0,1)` |
+| conditional distribution function of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → $[0,1]$ → $[0,1]$ → ℝ | `h_C(u,v) = P(V ≤ v \| U = u)` for a copula `C`, the distribution function of `(U,V)`: the conditional distribution function of `V` given `U = u`, from the disintegration of the measure of `C` (Mathlib `Measure.condKernel`); a version of `∂₁C` |
+| coupling associated with $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ($[0,1]$ → $[0,1]$ → Prop) → ℝ | the law of `(X,Z) = (1-U,1-V)` for a pair `(U,V)` with the copula `C`: `γ(A) = μ_C{(u,v) : (1-u,1-v) ∈ A}` |
+| copula associated with $a$ | (($[0,1]$ → $[0,1]$ → Prop) → ℝ) → $[0,1]$ → $[0,1]$ → ℝ | the copula of `(U,V) = (1-X,1-Z)` for a pair `(X,Z)` with the coupling `γ`: `C(u,v) = γ{(x,z) : x ≥ 1-u, z ≥ 1-v}` |
+| markov product of $a$ and $b$ | ($[0,1]$ → $[0,1]$ → ℝ) → ($[0,1]$ → $[0,1]$ → ℝ) → $[0,1]$ → $[0,1]$ → ℝ | `(A*B)(u,v) = ∫₀¹ ∂₂A(u,t) ∂₁B(t,v) dt` for copulas `A`, `B` (Darsow, Nguyen and Olsen): the copula of `(X₀,X₂)` for a Markov chain whose steps have the copulas `A` and `B` |
+| markov power of order $a$ of $b$ | ℝ → ($[0,1]$ → $[0,1]$ → ℝ) → $[0,1]$ → $[0,1]$ → ℝ | the Markov product of `k` factors `C`, for an integer `k ≥ 1` and a copula `C`: the copula of `(X₀,X_k)` for a stationary Markov chain whose steps have the copula `C` |
+| markov operator of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ($[0,1]$ → ℝ) → $[0,1]$ → ℝ | `(T_C g)(u) = ∫ g(y) K_C(u, dy)` for a copula `C`, with the conditional distribution `K_C(u,·)` of the second coordinate given the first (Mathlib `Measure.condKernel`): `E[g(V) \| U = u]` |
+| independence copula | $[0,1]$ → $[0,1]$ → ℝ | `Π(u,v) = uv` |
+| product copula | $[0,1]$ → $[0,1]$ → ℝ | `Π(u,v) = uv` |
+| comonotonicity copula | $[0,1]$ → $[0,1]$ → ℝ | `M(u,v) = min(u,v)` |
+| upper fréchet-hoeffding bound | $[0,1]$ → $[0,1]$ → ℝ | `M(u,v) = min(u,v)` |
+| upper frechet-hoeffding bound | $[0,1]$ → $[0,1]$ → ℝ | `M(u,v) = min(u,v)` |
+| countermonotonicity copula | $[0,1]$ → $[0,1]$ → ℝ | `W(u,v) = max(u+v-1, 0)` |
+| lower fréchet-hoeffding bound | $[0,1]$ → $[0,1]$ → ℝ | `W(u,v) = max(u+v-1, 0)` |
+| lower frechet-hoeffding bound | $[0,1]$ → $[0,1]$ → ℝ | `W(u,v) = max(u+v-1, 0)` |
+| clayton copula with parameter $a$ | ℝ → $[0,1]$ → $[0,1]$ → ℝ | `(u^{-θ} + v^{-θ} - 1)^{-1/θ}`, `θ > 0` |
+| gumbel copula with parameter $a$ | ℝ → $[0,1]$ → $[0,1]$ → ℝ | `exp(-((-log u)^θ + (-log v)^θ)^{1/θ})`, `θ ≥ 1` |
+| frank copula with parameter $a$ | ℝ → $[0,1]$ → $[0,1]$ → ℝ | `-(1/θ) log(1 + (e^{-θu} - 1)(e^{-θv} - 1)/(e^{-θ} - 1))`, `θ ≠ 0` |
+| farlie-gumbel-morgenstern copula with parameter $a$ | ℝ → $[0,1]$ → $[0,1]$ → ℝ | `uv(1 + θ(1-u)(1-v))`, `\|θ\| ≤ 1` |
+| fgm copula with parameter $a$ | ℝ → $[0,1]$ → $[0,1]$ → ℝ | the Farlie–Gumbel–Morgenstern copula |
+| ali-mikhail-haq copula with parameter $a$ | ℝ → $[0,1]$ → $[0,1]$ → ℝ | `uv/(1 - θ(1-u)(1-v))`, `-1 ≤ θ < 1` |
+| cuadras-augé copula with parameter $a$ | ℝ → $[0,1]$ → $[0,1]$ → ℝ | `min(u,v)^θ (uv)^{1-θ}`, `0 ≤ θ ≤ 1` |
+| cuadras-auge copula with parameter $a$ | ℝ → $[0,1]$ → $[0,1]$ → ℝ | the Cuadras–Augé copula |
+| marshall-olkin copula with parameters $a$ and $b$ | ℝ → ℝ → $[0,1]$ → $[0,1]$ → ℝ | `min(u^{1-α} v, u v^{1-β})`, `α, β ∈ [0,1]` |
+| gaussian copula with correlation $a$ | ℝ → $[0,1]$ → $[0,1]$ → ℝ | `Φ_ρ(Φ⁻¹(u), Φ⁻¹(v))`, the bivariate normal distribution function with correlation `ρ`, `\|ρ\| < 1` |
+| spearman's rho of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `12∫∫C(u,v) du dv - 3` |
+| kendall's tau of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `4∫C dC - 1` |
+| blomqvist's beta of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `4C(1/2,1/2) - 1` |
+| spearman's footrule of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `6∫C(t,t)dt - 2` |
+| gini's gamma of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `4∫(C(t,t) + C(t,1-t))dt - 2` |
+| chatterjee's xi of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `6∫∫(∂₁C(u,v))² du dv - 2` |
+| lower tail dependence coefficient of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `lim_{t→0⁺} C(t,t)/t`, where it exists |
+| upper tail dependence coefficient of $a$ | ($[0,1]$ → $[0,1]$ → ℝ) → ℝ | `lim_{t→1⁻} (1 - 2t + C(t,t))/(1-t)`, where it exists |
+
+| Symbol | Type | Meaning |
+| --- | --- | --- |
+| $L^2$ | ($[0,1]$ → ℝ) → Prop | the square-integrable functions on `[0,1]`: measurable, with an integrable square (Mathlib `MemLp f 2`) |
+| $L^2_0$ | ($[0,1]$ → ℝ) → Prop | the functions of `L^2` with integral zero |
+
+## `orthogonalpolynomials`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| legendre polynomial of degree $a$ | ℝ → ℝ → ℝ | `P_n`, orthogonal on `[-1,1]`: Mathlib's `Polynomial.shiftedLegendre n` at `(1 - x)/2` |
+| hermite polynomial of degree $a$ | ℝ → ℝ → ℝ | `H_n` (physicists'), orthogonal for `e^{-x²}` |
+| physicists' hermite polynomial of degree $a$ | ℝ → ℝ → ℝ | `H_n` |
+| probabilists' hermite polynomial of degree $a$ | ℝ → ℝ → ℝ | `He_n`, orthogonal for `e^{-x²/2}` (Mathlib `Polynomial.hermite`) |
+| laguerre polynomial of degree $a$ | ℝ → ℝ → ℝ | `L_n`, orthogonal for `e^{-x}` on `[0,∞)` |
+| chebyshev polynomial of the first kind of degree $a$ | ℝ → ℝ → ℝ | `T_n`, `T_n(cos θ) = cos(nθ)` (Mathlib `Polynomial.Chebyshev.T`) |
+| chebyshev polynomial of the second kind of degree $a$ | ℝ → ℝ → ℝ | `U_n`, `U_n(cos θ) sin θ = sin((n+1)θ)` (Mathlib `Polynomial.Chebyshev.U`) |
+
+## `counting`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| number of $a$-element subsets of a set of $b$ elements | ℝ → ℝ → ℝ | the `k`-element subsets of `Fin n` (Mathlib `Finset`; `\\binom{n}{k}`) |
+| number of subsets of a set of $a$ elements | ℝ → ℝ | the subsets of `Fin n` (Mathlib `Finset`; `2^n`) |
+| number of $a$-permutations of $b$ elements | ℝ → ℝ → ℝ | the arrangements of `k` distinct elements of `Fin n` in order (Mathlib `Fin k ↪ Fin n`; `n!/(n-k)!` for `k ≤ n`) |
+| number of permutations of $a$ elements | ℝ → ℝ | the permutations of `Fin n` (Mathlib `Equiv.Perm`; `n!`) |
+| number of $a$-element multisets of $b$ elements | ℝ → ℝ → ℝ | the `k`-element multisets of `Fin n` (Mathlib `Sym`; `\\binom{n+k-1}{k}`) |
+| number of maps from a set of $a$ elements to a set of $b$ elements | ℝ → ℝ → ℝ | the maps `Fin k → Fin n` (`n^k`) |
+| number of injective maps from a set of $a$ elements to a set of $b$ elements | ℝ → ℝ → ℝ | the injective maps `Fin k → Fin n` (Mathlib `Function.Injective`) |
+| number of surjective maps from a set of $a$ elements to a set of $b$ elements | ℝ → ℝ → ℝ | the surjective maps `Fin k → Fin n` (Mathlib `Function.Surjective`) |
+| number of compositions of $a$ into $b$ positive parts | ℝ → ℝ → ℝ | the sequences of `k` positive integers with sum `n` (`\\binom{n-1}{k-1}` for `1 ≤ k ≤ n`) |
+| number of compositions of $a$ into $b$ nonnegative parts | ℝ → ℝ → ℝ | the sequences of `k` nonnegative integers with sum `n` (`\\binom{n+k-1}{k-1}` for `k ≥ 1`) |
+| number of lattice paths from $(0,0)$ to $(a,b)$ | ℝ → ℝ → ℝ | the paths with unit steps right and up: the sequences of `m + n` steps of which `m` go right (`\\binom{m+n}{m}`) |
+| multinomial coefficient of $a$ over $b$, $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | Mathlib `Nat.multinomial` of `a`, `b`, `c` (`n!/(a! b! c!)`), `a + b + c = n` |
+
+## `samples`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| sample mean of the first $a$ terms of $b$ | ℝ → (ℝ → ℝ) → ℝ | `(1/n) ∑_{i=1}^{n} x_i` |
+| sample variance of the first $a$ terms of $b$ | ℝ → (ℝ → ℝ) → ℝ | `(1/(n-1)) ∑ (x_i - x̄)²`, `n ≥ 2` (unbiased) |
+| empirical variance of the first $a$ terms of $b$ | ℝ → (ℝ → ℝ) → ℝ | `(1/n) ∑ (x_i - x̄)²` |
+| sample standard deviation of the first $a$ terms of $b$ | ℝ → (ℝ → ℝ) → ℝ | `√((1/(n-1)) ∑ (x_i - x̄)²)`, `n ≥ 2` |
+| $a$ th sample moment of the first $b$ terms of $c$ | ℝ → ℝ → (ℝ → ℝ) → ℝ | `(1/n) ∑ x_i^k` |
+| empirical distribution function of the first $a$ terms of $b$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `t ↦ #{i ≤ n : x_i ≤ t}/n` |
+| $a$ th order statistic of the first $b$ terms of $c$ | ℝ → ℝ → (ℝ → ℝ) → ℝ | the `k`th smallest of `x_1, …, x_n`, counted with multiplicity; `1 ≤ k ≤ n` |
+| sample median of the first $a$ terms of $b$ | ℝ → (ℝ → ℝ) → ℝ | the middle order statistic (`n` odd), the mean of the two middle ones (`n` even) |
+| range of the first $a$ terms of $b$ | ℝ → (ℝ → ℝ) → ℝ | the largest minus the smallest of `x_1, …, x_n` |
+| sample covariance of the first $a$ terms of $b$ and $c$ | ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ | `(1/(n-1)) ∑ (x_i - x̄)(y_i - ȳ)`, `n ≥ 2` |
+| sample correlation coefficient of the first $a$ terms of $b$ and $c$ | ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ | Pearson's `r`, where neither sample is constant |
+| slope of the least-squares line of $a$ on $b$ for the first $c$ terms | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `∑(x_i - x̄)(y_i - ȳ)/∑(x_i - x̄)²`, where `x_1, …, x_n` are not all equal |
+| intercept of the least-squares line of $a$ on $b$ for the first $c$ terms | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `ȳ - b x̄` with the slope `b`, where `x_1, …, x_n` are not all equal |
+
+## `timeseries`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| autoregressive sequence of order one with coefficient $x$ | ℝ → ℝ | `x(t+1) = φ x(t)` for every `t ≥ 0` |
+| random walk with steps $x$ | ℝ → ℝ | `x(t+1) = x(t) + e(t+1)` for every `t ≥ 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| sample autocovariance at lag $a$ of the first $b$ terms of $c$ | ℝ → ℝ → (ℝ → ℝ) → ℝ | `(1/n) ∑_{t=1}^{n-h} (x_t - x̄)(x_{t+h} - x̄)`, `0 ≤ h < n` |
+| sample autocorrelation at lag $a$ of the first $b$ terms of $c$ | ℝ → ℝ → (ℝ → ℝ) → ℝ | the autocovariance at lag `h` over that at lag `0`, where the terms are not all equal |
+| moving average of order $a$ of $b$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `t ↦ (1/k) ∑_{i=0}^{k-1} x(t-i)` |
+| cumulative sum of $a$ | (ℝ → ℝ) → ℝ → ℝ | `t ↦ ∑_{i=1}^{t} x(i)` |
+| difference sequence of $a$ | (ℝ → ℝ) → ℝ → ℝ | `t ↦ x(t) - x(t-1)` |
+| seasonal difference at lag $a$ of $b$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `t ↦ x(t) - x(t-s)` |
+| exponential smoothing of $a$ with parameter $b$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `t ↦ ∑_{i=0}^{t-1} α(1-α)^i x(t-i) + (1-α)^t x(0)`: `s_t = α x_t + (1-α) s_{t-1}`, `s_0 = x_0`; `0 < α ≤ 1` |
+
+## `testing`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| z-statistic of the first $a$ terms of $b$ for the mean $c$ and the standard deviation $d$ | ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ | `√n (x̄ - μ₀)/σ`, `σ > 0` |
+| t-statistic of the first $a$ terms of $b$ for the mean $c$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `√n (x̄ - μ₀)/s` with the sample standard deviation `s`, where the terms are not all equal |
+| one-sided p-value of $a$ | ℝ → ℝ | `1 - Φ(z)` |
+| two-sided p-value of $a$ | ℝ → ℝ | `2(1 - Φ(\|z\|))` |
+| standard normal quantile of order $a$ | ℝ → ℝ | the `z` with `Φ(z) = α`, `0 < α < 1` |
+| margin of error at confidence level $a$ for $b$ observations with standard deviation $c$ | ℝ → ℝ → ℝ → ℝ | `z_{(1+γ)/2} σ/√n` |
+| chi-squared statistic of $a$ against $b$ over $c$ cells | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `∑_{i=1}^{k} (o_i - e_i)²/e_i`, `e_i > 0` (Pearson) |
+
+## `descent`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| armijo step for $x$ at $a$ in direction $b$ with constant $c$ | ℝ | `t > 0` and `f(x + td) ≤ f(x) + c t f'(x) d`, for a differentiable `f` |
+| wolfe step for $x$ at $a$ in direction $b$ with constants $c$ and $d$ | ℝ | the Armijo condition with `c₁` and `f'(x + td) d ≥ c₂ f'(x) d` |
+| descent direction for $x$ at $a$ | ℝ | `f'(x) d < 0` |
+| gradient descent sequence for $x$ with step size $a$ | ℝ → ℝ | `x_{n+1} = x_n - h f'(x_n)`, for a differentiable `f` |
+| heavy-ball sequence for $x$ with step size $a$ and momentum $b$ | ℝ → ℝ | `x_{n+2} = x_{n+1} - h f'(x_{n+1}) + β(x_{n+1} - x_n)` (Polyak) |
+| proximal point sequence for $x$ with parameter $a$ | ℝ → ℝ | `x_{n+1}` minimizes `f(z) + (z - x_n)²/(2λ)`, `λ > 0` |
+
+## `functionalequations`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| additive | ℝ → ℝ | `f(x+y) = f(x) + f(y)` (Cauchy's equation; Mathlib `AddMonoidHom`) |
+| cauchy-additive | ℝ → ℝ | `f(x+y) = f(x) + f(y)` |
+| subadditive | ℝ → ℝ | `f(x+y) ≤ f(x) + f(y)` |
+| superadditive | ℝ → ℝ | `f(x+y) ≥ f(x) + f(y)` |
+| midpoint convex | ℝ → ℝ | `f((x+y)/2) ≤ (f(x)+f(y))/2` (Jensen-convex) |
+| midpoint concave | ℝ → ℝ | `f((x+y)/2) ≥ (f(x)+f(y))/2` |
+| jensen-affine | ℝ → ℝ | `f((x+y)/2) = (f(x)+f(y))/2` (Jensen's equation) |
+| multiplicative on the reals | ℝ → ℝ | `f(xy) = f(x)f(y)` for all real `x`, `y` |
+| involutive | ℝ → ℝ | `f(f(x)) = x` |
+| idempotent | ℝ → ℝ | `f(f(x)) = f(x)` |
+| homogeneous of degree $x$ | ℝ → ℝ | `f(tx) = t^k f(x)` for `t > 0` |
+| positively homogeneous | ℝ → ℝ | `f(tx) = t f(x)` for `t > 0` |
+| logarithmically additive | ℝ → ℝ | `f(xy) = f(x) + f(y)` for `x, y > 0` |
+| solution of d'alembert's equation | ℝ → ℝ | `f(x+y) + f(x-y) = 2f(x)f(y)` |
+
+## `convexity`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| log-convex | ℝ → ℝ | `f > 0` and `f(tx + (1-t)y) ≤ f(x)^t f(y)^{1-t}`, `log f` convex |
+| harmonically convex | ℝ → ℝ | on `(0,∞)`: `f(xy/(tx + (1-t)y)) ≤ t f(y) + (1-t) f(x)` (İşcan) |
+| harmonically concave | ℝ → ℝ | on `(0,∞)`: `f(xy/(tx + (1-t)y)) ≥ t f(y) + (1-t) f(x)` |
+| geometrically convex | ℝ → ℝ | on `(0,∞)`, positive: `f(x^t y^{1-t}) ≤ f(x)^t f(y)^{1-t}` (multiplicatively convex) |
+| ga-convex | ℝ → ℝ | on `(0,∞)`: `f(x^t y^{1-t}) ≤ t f(x) + (1-t) f(y)` |
+| star-shaped | ℝ → ℝ | on `[0,∞)`: `f(tx) ≤ t f(x)` for `t ∈ [0,1]` |
+| quasiconcave | ℝ → ℝ | `f(tx + (1-t)y) ≥ min(f(x), f(y))` |
+| $x$-convex in the second sense | ℝ → ℝ | on `[0,∞)`, `0 < s ≤ 1`: `f(tx + (1-t)y) ≤ t^s f(x) + (1-t)^s f(y)` (Breckner) |
+| $x$-convex | ℝ → ℝ | for a function `h`: `f ≥ 0`, `f(tx + (1-t)y) ≤ h(t) f(x) + h(1-t) f(y)` for `t ∈ (0,1)` (Varošanec) |
+| p-function | ℝ → ℝ | `f ≥ 0`, `f(tx + (1-t)y) ≤ f(x) + f(y)` (Dragomir, Pečarić, Persson) |
+| godunova-levin function | ℝ → ℝ | `f ≥ 0`, `f(tx + (1-t)y) ≤ f(x)/t + f(y)/(1-t)` for `t ∈ (0,1)` |
+| wright-convex | ℝ → ℝ | `f(x + δ) - f(x)` is nondecreasing in `x` for every `δ > 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| integral mean of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(1/(b-a)) ∫_a^b f`, for `a < b` and `f` integrable on `[a,b]`; `[a,b]` is written as the interval |
+| hermite-hadamard gap of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `(f(a) + f(b))/2 - (1/(b-a)) ∫_a^b f`, nonnegative for a convex `f` |
+| jensen gap of $a$ at $b$ and $c$ with weight $d$ | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `t f(x) + (1-t) f(y) - f(tx + (1-t)y)` |
+
+## `fractional`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| gamma function at $a$ | ℝ → ℝ | `Γ(s) = ∫_0^∞ t^{s-1} e^{-t} dt`, `s > 0` (Mathlib `Real.Gamma`) |
+| left-sided riemann-liouville fractional integral of order $a$ of $b$ from $c$ at $d$ | ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ | `(1/Γ(α)) ∫_a^x (x-t)^{α-1} f(t) dt`, `α > 0`, `x > a`, the integrand integrable |
+| right-sided riemann-liouville fractional integral of order $a$ of $b$ up to $c$ at $d$ | ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ | `(1/Γ(α)) ∫_x^b (t-x)^{α-1} f(t) dt`, `α > 0`, `x < b` |
+| hadamard fractional integral of order $a$ of $b$ from $c$ at $d$ | ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ | `(1/Γ(α)) ∫_a^x (log(x/t))^{α-1} f(t)/t dt`, `α > 0`, `0 < a < x` |
+| riemann-liouville fractional derivative of order $a$ of $b$ from $c$ at $d$ | ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ | `d/dx J^{1-α}_a f(x)`, `0 < α < 1`, where the integral of order `1-α` is differentiable at `x` |
+| caputo fractional derivative of order $a$ of $b$ from $c$ at $d$ | ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ | `(1/Γ(1-α)) ∫_a^x (x-t)^{-α} f'(t) dt`, `0 < α < 1`, `f` differentiable on `[a,x]` |
+| mittag-leffler function with parameter $a$ | ℝ → ℝ → ℝ | `E_α(z) = ∑_{k≥0} z^k/Γ(αk+1)`, `α > 0` (where the series converges, which it does for every `z`) |
+| mittag-leffler function with parameters $a$ and $b$ | ℝ → ℝ → ℝ → ℝ | `E_{α,β}(z) = ∑_{k≥0} z^k/Γ(αk+β)`, `α, β > 0` |
+
+## `utility`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| utility function | ℝ → ℝ | a real function on the line |
+| bernoulli utility function | ℝ → ℝ | a real function on the line |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| risk averse | ℝ → ℝ | concave (Mathlib `ConcaveOn`) |
+| strictly risk averse | ℝ → ℝ | strictly concave |
+| risk seeking | ℝ → ℝ | convex |
+| risk neutral | ℝ → ℝ | affine: `u(x) = a + bx` |
+| with decreasing absolute risk aversion | ℝ → ℝ | twice differentiable, `u' > 0`, and `-u''/u'` nonincreasing (DARA) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| arrow-pratt coefficient of absolute risk aversion of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `-u''(x)/u'(x)`, where `u` is twice differentiable at `x` and `u'(x) ≠ 0` |
+| coefficient of relative risk aversion of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `-x u''(x)/u'(x)` |
+| exponential utility with risk aversion $a$ | ℝ → ℝ → ℝ | `x ↦ (1 - e^{-ax})/a`, `a > 0` (CARA) |
+| power utility with relative risk aversion $a$ | ℝ → ℝ → ℝ | `x ↦ x^{1-γ}/(1-γ)` (for `x > 0`), `γ > 0`, `γ ≠ 1` (CRRA) |
+| expected utility under $a$ of the lottery paying $b$ with probability $c$ and $d$ otherwise | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `p u(x) + (1-p) u(y)` |
+| expected value of the lottery paying $a$ with probability $b$ and $c$ otherwise | ℝ → ℝ → ℝ → ℝ | `p x + (1-p) y` |
+| certainty equivalent under $a$ of the lottery paying $b$ with probability $c$ and $d$ otherwise | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | the `c` with `u(c) = p u(x) + (1-p) u(y)`, for a continuous strictly increasing `u` |
+| risk premium under $a$ of the lottery paying $b$ with probability $c$ and $d$ otherwise | (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `p x + (1-p) y` minus the certainty equivalent |
+
+## `markovchains`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| matrix | $\mathrm{Mat}$ | a real `m × n` matrix, `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| real matrix | $\mathrm{Mat}$ | `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| square matrix | $\mathrm{Mat}$ | an `n × n` matrix, `n ≥ 1` |
+| eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` (Mathlib `Module.End.HasEigenvalue`) |
+| real eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` |
+| eigenvector | $\mathrm{Mat}$ | of an `n × n` matrix `A`: a nonzero `n × 1` matrix `v` with `Av = λv` for a real `λ` (Mathlib `Module.End.HasEigenvector`) |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| square | $\mathrm{Mat}$ | `n × n` |
+| real | $\mathrm{Mat}$ | a matrix of real numbers (every matrix is) |
+| symmetric | $\mathrm{Mat}$ | `Aᵀ = A` (Mathlib `Matrix.IsSymm`) |
+| skew-symmetric | $\mathrm{Mat}$ | `Aᵀ = -A` |
+| orthogonal | $\mathrm{Mat}$ | `AᵀA = I` |
+| invertible | $\mathrm{Mat}$ | square, with `det A ≠ 0` |
+| nonsingular | $\mathrm{Mat}$ | square, with `det A ≠ 0` |
+| singular | $\mathrm{Mat}$ | square, with `det A = 0` |
+| positive definite | $\mathrm{Mat}$ | `xᵀAx > 0` for `x ≠ 0`, and symmetric (Mathlib `Matrix.PosDef`) |
+| positive semidefinite | $\mathrm{Mat}$ | `xᵀAx ≥ 0`, and symmetric (Mathlib `Matrix.PosSemidef`) |
+| diagonal | $\mathrm{Mat}$ | square, zero off the diagonal |
+| upper triangular | $\mathrm{Mat}$ | square, zero below the diagonal |
+| lower triangular | $\mathrm{Mat}$ | square, zero above the diagonal |
+| nilpotent | $\mathrm{Mat}$ | square, `A^k = 0` for some `k` (Mathlib `IsNilpotent`) |
+| idempotent | $\mathrm{Mat}$ | square, `A² = A` |
+| stochastic | $\mathrm{Mat}$ | square, nonnegative entries, rows summing to `1` |
+| diagonalizable | $\mathrm{Mat}$ | `P⁻¹AP` diagonal for an invertible real `P` |
+| with $x$ distinct eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues (Mathlib `Module.End.HasEigenvalue`) |
+| with $x$ distinct real eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues |
+| orthogonally diagonalizable | $\mathrm{Mat}$ | `QᵀAQ` diagonal for an orthogonal `Q` |
+| similar to $x$ | $\mathrm{Mat}$ | `B = P⁻¹AP` for an invertible `P` |
+| $x\timesa$ | $\mathrm{Mat}$ | of size `m × n` |
+| of size $x\timesa$ | $\mathrm{Mat}$ | `m × n` |
+| of order $x$ | $\mathrm{Mat}$ | `n × n` |
+| of rank $x$ | $\mathrm{Mat}$ | (Mathlib `Matrix.rank`) |
+| strictly diagonally dominant | $\mathrm{Mat}$ | square, `\|a_ii\| > ∑_{j≠i} \|a_ij\|` in every row |
+| diagonally dominant | $\mathrm{Mat}$ | square, `\|a_ii\| ≥ ∑_{j≠i} \|a_ij\|` in every row |
+| tridiagonal | $\mathrm{Mat}$ | square, `a_ij = 0` for `\|i - j\| > 1` |
+| upper hessenberg | $\mathrm{Mat}$ | square, `a_ij = 0` for `i > j + 1` |
+| entrywise nonnegative | $\mathrm{Mat}$ | `a_ij ≥ 0` |
+| with bandwidth $x$ | $\mathrm{Mat}$ | `a_ij = 0` for `\|i - j\| > k` |
+| doubly stochastic | $\mathrm{Mat}$ | stochastic, and the columns sum to `1` |
+| irreducible | $\mathrm{Mat}$ | square, and for all states `i`, `j` some `(P^k)_{ij} > 0` with `k ≥ 1` |
+| primitive | $\mathrm{Mat}$ | square, and some power `P^k`, `k ≥ 1`, has positive entries |
+| absorbing state of $x$ | ℝ | a state `i` with `P_{ii} = 1` |
+| stationary distribution of $x$ | ℝ → ℝ | `π_i ≥ 0`, `∑ π_i = 1`, `∑_i π_i P_{ij} = π_j` for the states `1, …, n` |
+| reversible distribution for $x$ | ℝ → ℝ | stationary, and `π_i P_{ij} = π_j P_{ji}` (detailed balance) |
+| probability distribution on $x$ states | ℝ → ℝ | `p_i ≥ 0` for `1 ≤ i ≤ n` and `∑ p_i = 1` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| number of rows of $a$ | $\mathrm{Mat}$ → ℝ | `m` |
+| number of columns of $a$ | $\mathrm{Mat}$ → ℝ | `n` |
+| entry of $a$ in row $b$ and column $c$ | $\mathrm{Mat}$ → ℝ → ℝ → ℝ | `A i j`, for `1 ≤ i ≤ m`, `1 ≤ j ≤ n` |
+| determinant of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.det`) |
+| trace of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.trace`) |
+| rank of $a$ | $\mathrm{Mat}$ → ℝ | (Mathlib `Matrix.rank`) |
+| column rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the column space (Mathlib `Matrix.rank`) |
+| row rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the row space: the rank of `Aᵀ` (Mathlib `Matrix.rank` of `Aᵀ`) |
+| nullity of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the null space `{x : Ax = 0}` (Mathlib `Module.finrank` of `LinearMap.ker`) |
+| transpose of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `Aᵀ` |
+| inverse of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | of an invertible matrix (Mathlib `Matrix.inv`) |
+| identity matrix of size $a$ | ℝ → $\mathrm{Mat}$ | `I_n` |
+| identity matrix of order $a$ | ℝ → $\mathrm{Mat}$ | `I_n` |
+| $a\timesb$ identity matrix | ℝ → ℝ → $\mathrm{Mat}$ | `I_n` |
+| $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
+| matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
+| set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |
+| set of $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
+| set of real $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
+| frobenius norm of $a$ | $\mathrm{Mat}$ → ℝ | `√(∑ a_ij²)` (Mathlib `Matrix.frobeniusNorm`) |
+| maximum absolute row sum of $a$ | $\mathrm{Mat}$ → ℝ | `‖A‖_∞ = max_i ∑_j \|a_ij\|` (Mathlib `Matrix.linfty_opNorm`) |
+| maximum absolute column sum of $a$ | $\mathrm{Mat}$ → ℝ | `‖A‖_1 = max_j ∑_i \|a_ij\|` |
+| condition number of $a$ in the frobenius norm | $\mathrm{Mat}$ → ℝ | `‖A‖_F ‖A⁻¹‖_F`, of an invertible matrix |
+| condition number of $a$ in the maximum norm | $\mathrm{Mat}$ → ℝ | `‖A‖_∞ ‖A⁻¹‖_∞`, of an invertible matrix |
+| condition number of $a$ in the column sum norm | $\mathrm{Mat}$ → ℝ | `‖A‖_1 ‖A⁻¹‖_1`, of an invertible matrix |
+| transition probability from $a$ to $b$ in $c$ steps under $d$ | ℝ → ℝ → ℝ → $\mathrm{Mat}$ → ℝ | `(P^k)_{ij}`, for a square `P` and states `i`, `j` |
+| distribution after $a$ steps under $b$ from $c$ | ℝ → $\mathrm{Mat}$ → (ℝ → ℝ) → ℝ → ℝ | `j ↦ ∑_i μ_i (P^k)_{ij}` |
+| stationary probability of $a$ under $b$ | ℝ → $\mathrm{Mat}$ → ℝ | `π_i` for the stationary distribution `π` of an irreducible stochastic `P` (there is exactly one) |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| a real number | $\mathrm{Mat}$ | a real number `c` as the `1 × 1` matrix `(c)` |
+| $+$ | $\mathrm{Mat}$ | `A + B`, of the same size |
+| $-$ | $\mathrm{Mat}$ | `A - B`, of the same size |
+| $-$ (sign) | $\mathrm{Mat}$ | `-A` |
+| $\cdot$ | $\mathrm{Mat}$ | `AB` (`cA` for a `1 × 1` matrix `c`) |
+| $/$ | $\mathrm{Mat}$ | `A B⁻¹`, for an invertible `B` (`1/A = A⁻¹`) |
+| $x^n$ | $\mathrm{Mat}$ | `A^k` of a square matrix, `k` natural |
+| $x^\top$ | $\mathrm{Mat}$ | `Aᵀ` (also `A^T`, `A^\intercal`) |
+| $\det$ | $\mathrm{Mat}$ | the determinant of a square matrix |
+| $\operatorname{det}$ | $\mathrm{Mat}$ | the determinant of a square matrix |
+| $\operatorname{tr}$ | $\mathrm{Mat}$ | the trace of a square matrix |
+| $\operatorname{rank}$ | $\mathrm{Mat}$ | the rank (Mathlib `Matrix.rank`) |
+| $\operatorname{rk}$ | $\mathrm{Mat}$ | the rank (Mathlib `Matrix.rank`) |
+
+## `curves`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| regular point of the curve with coordinates $x$ and $a$ | ℝ | `x`, `y` differentiable at `t` and `x'(t)² + y'(t)² > 0` |
+| singular point of the curve with coordinates $x$ and $a$ | ℝ | `x'(t) = y'(t) = 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| speed of the curve with coordinates $a$ and $b$ at $c$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `√(x'(t)² + y'(t)²)` |
+| curvature of the curve with coordinates $a$ and $b$ at $c$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | the signed curvature `(x'y'' - y'x'')/(x'² + y'²)^{3/2}` at a regular point |
+| length of the curve with coordinates $a$ and $b$ on $[c,d]$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ | `∫_a^b √(x'² + y'²) dt`, for differentiable `x`, `y` |
+| signed area of the curve with coordinates $a$ and $b$ on $[c,d]$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ | `½ ∫_a^b (x y' - y x') dt` (Green) |
+| curvature of the graph of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `f''(x)/(1 + f'(x)²)^{3/2}` |
+| radius of curvature of the graph of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `(1 + f'(x)²)^{3/2}/\|f''(x)\|`, where `f''(x) ≠ 0` |
+| area enclosed by the polar curve $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `½ ∫_a^b r(θ)² dθ` |
+| length of the polar curve $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `∫_a^b √(r(θ)² + r'(θ)²) dθ` |
+
+## `continuedfractions`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| liouville number | ℝ | a Liouville number (as the adjective) |
+| quadratic irrational | ℝ | a quadratic irrational (as the adjective) |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| badly approximable | ℝ | irrational, and `\|x - p/q\| ≥ c/q²` for all integers `p`, `q ≥ 1`, for some `c > 0` |
+| liouville number | ℝ | irrational, and for every `n` there are `p`, `q ≥ 2` with `0 < \|x - p/q\| < q^{-n}` (Mathlib `Liouville`) |
+| quadratic irrational | ℝ | irrational, and `ax² + bx + c = 0` for integers `a ≠ 0`, `b`, `c` |
+| best approximation of $x$ | ℝ | a rational `p/q`, `q ≥ 1`, with `\|qx - p\| < \|q'x - p'\|` for every other `p'/q'` with `1 ≤ q' ≤ q` (of the second kind) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| $a$ th complete quotient of $b$ | ℝ → ℝ → ℝ | `x_n`: `x_0 = x`, `x_{k+1} = 1/(x_k - ⌊x_k⌋)`, of an irrational `x` |
+| $a$ th partial quotient of $b$ | ℝ → ℝ → ℝ | `a_n = ⌊x_n⌋`, of an irrational `x` |
+| $a$ th convergent of $b$ | ℝ → ℝ → ℝ | `p_n/q_n`, of an irrational `x` |
+| numerator of the $a$ th convergent of $b$ | ℝ → ℝ → ℝ | `p_n` |
+| denominator of the $a$ th convergent of $b$ | ℝ → ℝ → ℝ | `q_n` |
+| value of the continued fraction with partial quotients $a$ up to $b$ | (ℝ → ℝ) → ℝ → ℝ | `[a_0; a_1, …, a_n] = p_n/q_n`, for `a_k > 0` (`1 ≤ k ≤ n`) |
+
+## `digits`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| harshad number | ℝ | a positive integer divisible by the sum of its decimal digits |
+| niven number | ℝ | a Harshad number |
+| narcissistic number | ℝ | the sum of the `L`th powers of its `L` decimal digits |
+| armstrong number | ℝ | a narcissistic number |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| palindrome in base $x$ | ℝ | a positive integer whose base-`b` digits read the same backwards |
+| harshad number | ℝ | a positive integer divisible by the sum of its decimal digits (a Niven number) |
+| narcissistic number | ℝ | a positive integer equal to the sum of the `L`th powers of its `L` decimal digits (an Armstrong number) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| $a$ th digit of $b$ in base $c$ | ℝ → ℝ → ℝ → ℝ | `⌊n/b^k⌋ - b⌊n/b^{k+1}⌋`, the digit of `b^k`, counted from `k = 0` |
+| number of digits of $a$ in base $b$ | ℝ → ℝ → ℝ | the `L` with `b^{L-1} ≤ n < b^L`, for `n ≥ 1` |
+| digit reversal of $a$ in base $b$ | ℝ → ℝ → ℝ | the number with the base-`b` digits of `n` in the reverse order |
+| digital root of $a$ | ℝ → ℝ | `n - 9⌊(n-1)/9⌋`: the repeated decimal digit sum, for `n ≥ 1` |
+| $a$ th repunit in base $b$ | ℝ → ℝ → ℝ | `(b^n - 1)/(b - 1)`, the number with `n` digits `1` |
+
+## `branching`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| subcritical | ℝ → ℝ | a distribution on `ℕ₀` with mean `m < 1` |
+| critical | ℝ → ℝ | a distribution on `ℕ₀` with mean `m = 1` |
+| supercritical | ℝ → ℝ | a distribution on `ℕ₀` with finite mean `m > 1` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| offspring mean of $a$ | (ℝ → ℝ) → ℝ | `m = ∑_k k p(k)`, of a distribution on `ℕ₀` with finite mean |
+| offspring generating function of $a$ | (ℝ → ℝ) → ℝ → ℝ | `s ↦ ∑_k p(k) s^k` (on `[-1,1]`, where the series converges) |
+| expected size of generation $a$ of the branching process with offspring distribution $b$ | ℝ → (ℝ → ℝ) → ℝ | `m^n`, from one ancestor |
+| extinction probability of the branching process with offspring distribution $a$ | (ℝ → ℝ) → ℝ | the least `q ∈ [0,1]` with `G(q) = q` for the offspring generating function `G` |
+
+## `queues`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| traffic intensity of the queue with arrival rate $a$ and service rate $b$ | ℝ → ℝ → ℝ | `ρ = λ/μ` |
+| mean number of customers in the m/m/1 queue with arrival rate $a$ and service rate $b$ | ℝ → ℝ → ℝ | `L = ρ/(1-ρ)` |
+| mean number of customers waiting in the m/m/1 queue with arrival rate $a$ and service rate $b$ | ℝ → ℝ → ℝ | `L_q = ρ²/(1-ρ)` |
+| mean sojourn time in the m/m/1 queue with arrival rate $a$ and service rate $b$ | ℝ → ℝ → ℝ | `W = 1/(μ-λ)` |
+| mean waiting time in the m/m/1 queue with arrival rate $a$ and service rate $b$ | ℝ → ℝ → ℝ | `W_q = ρ/(μ-λ)` |
+| probability of $a$ customers in the m/m/1 queue with arrival rate $b$ and service rate $c$ | ℝ → ℝ → ℝ → ℝ | `(1-ρ)ρ^n`, the stationary distribution |
+| erlang b formula for $a$ servers and offered load $b$ | ℝ → ℝ → ℝ | `(a^n/n!)/∑_{k=0}^{n} a^k/k!`, the blocking probability of M/M/n/n |
+| erlang c formula for $a$ servers and offered load $b$ | ℝ → ℝ → ℝ | the probability of waiting in M/M/n, for an offered load `a < n` |
+| pollaczek-khinchine mean waiting time for arrival rate $a$, mean service time $b$ and second moment $c$ | ℝ → ℝ → ℝ → ℝ | `λ E[S²]/(2(1 - λ E[S]))`, M/G/1 with `λ E[S] < 1` |
+
+## `reliability`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| reliability of the series system of $a$ components with reliability $b$ | ℝ → ℝ → ℝ | `p^n` |
+| reliability of the parallel system of $a$ components with reliability $b$ | ℝ → ℝ → ℝ | `1 - (1-p)^n` |
+| reliability of the $a$-out-of-$b$ system with component reliability $c$ | ℝ → ℝ → ℝ → ℝ | `∑_{i=k}^{n} \binom{n}{i} p^i (1-p)^{n-i}`: at least `k` of `n` independent components work |
+| reliability of the series system of the first $a$ components with reliabilities $b$ | ℝ → (ℝ → ℝ) → ℝ | `∏_{i=1}^{n} p_i` |
+| reliability of the parallel system of the first $a$ components with reliabilities $b$ | ℝ → (ℝ → ℝ) → ℝ | `1 - ∏_{i=1}^{n} (1-p_i)` |
+| reliability of the bridge system with component reliability $a$ | ℝ → ℝ | `2p² + 2p³ - 5p⁴ + 2p⁵`, five components |
+| reliability at time $a$ of a component with failure rate $b$ | ℝ → ℝ → ℝ | `e^{-λt}` |
+| mean time to failure of the series system of $a$ components with failure rate $b$ | ℝ → ℝ → ℝ | `1/(nλ)` |
+| mean time to failure of the parallel system of $a$ components with failure rate $b$ | ℝ → ℝ → ℝ | `(1/λ) ∑_{i=1}^{n} 1/i` |
+| availability with mean time to failure $a$ and mean time to repair $b$ | ℝ → ℝ → ℝ | `MTTF/(MTTF + MTTR)` |
+
+## `codes`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| binary word of length $x$ | ℝ → ℝ | `x_i ∈ {0,1}` for `1 ≤ i ≤ n` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| hamming weight of the first $a$ terms of $b$ | ℝ → (ℝ → ℝ) → ℝ | `#{1 ≤ i ≤ n : x_i ≠ 0}` |
+| hamming distance between the first $a$ terms of $b$ and $c$ | ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ | `#{1 ≤ i ≤ n : x_i ≠ y_i}` |
+| volume of the hamming ball of radius $a$ in dimension $b$ | ℝ → ℝ → ℝ | the binary words of length `n` within Hamming distance `r` of one (Mathlib `hammingDist`; `∑_{i=0}^{r} \binom{n}{i}`) |
+| sphere-packing bound for length $a$ and minimum distance $b$ | ℝ → ℝ → ℝ | `⌊2^n / V(n, ⌊(d-1)/2⌋)⌋` (Hamming bound): no binary code is larger |
+| singleton bound for length $a$ and minimum distance $b$ | ℝ → ℝ → ℝ | `2^{n-d+1}`: no binary code is larger |
+| gilbert-varshamov bound for length $a$ and minimum distance $b$ | ℝ → ℝ → ℝ | `⌈2^n / V(n, d-1)⌉`: some binary code is at least as large |
+| rate of a code of length $a$ with $b$ codewords | ℝ → ℝ → ℝ | `log₂ M / n` |
+
+## `higherfunctions`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| error function at $a$ | ℝ → ℝ | `(2/√π) ∫_0^x e^{-t²} dt` |
+| complementary error function at $a$ | ℝ → ℝ | `1 - erf x` |
+| bessel function of the first kind of order $a$ | ℝ → ℝ → ℝ | `J_n(x) = ∑_{m≥0} (-1)^m (x/2)^{2m+n}/(m!(m+n)!)`, integer order `n ≥ 0` |
+| modified bessel function of the first kind of order $a$ | ℝ → ℝ → ℝ | `I_n(x) = ∑_{m≥0} (x/2)^{2m+n}/(m!(m+n)!)` |
+| lower incomplete gamma function at $a$ and $b$ | ℝ → ℝ → ℝ | `γ(s,x) = ∫_0^x t^{s-1} e^{-t} dt`, `s > 0`, `x ≥ 0` |
+| lambert w function at $a$ | ℝ → ℝ | the principal branch: the `w ≥ -1` with `w e^w = x`, for `x ≥ -1/e` |
+| dilogarithm of $a$ | ℝ → ℝ | `Li₂(x) = ∑_{k≥1} x^k/k²`, `\|x\| ≤ 1` |
+| sine integral of $a$ | ℝ → ℝ | `Si(x) = ∫_0^x (sin t)/t dt` |
+| fresnel sine integral of $a$ | ℝ → ℝ | `S(x) = ∫_0^x sin(t²) dt` |
+| fresnel cosine integral of $a$ | ℝ → ℝ | `C(x) = ∫_0^x cos(t²) dt` |
+| dawson function at $a$ | ℝ → ℝ | `D(x) = e^{-x²} ∫_0^x e^{t²} dt` |
+
+## `summability`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| cesàro summable to $x$ | ℝ → ℝ | `(s_0 + … + s_{n-1})/n → s` for the partial sums `s_j = a_0 + … + a_j` |
+| cesaro summable to $x$ | ℝ → ℝ | Cesàro summable |
+| abel summable to $x$ | ℝ → ℝ | `∑ a_k r^k` converges for `0 < r < 1` and tends to `s` as `r → 1⁻` |
+| convergent to $x$ | ℝ → ℝ | `a_n → l` (Mathlib `Filter.Tendsto`) |
+| null | ℝ → ℝ | `a_n → 0` |
+| eventually nondecreasing | ℝ → ℝ | `a_n ≤ a_{n+1}` for all large `n` |
+| of bounded variation | ℝ → ℝ | `∑ \|a_{k+1} - a_k\|` converges |
+| cauchy | ℝ → ℝ | `\|a_m - a_n\| < ε` for all large `m`, `n` |
+| subadditive sequence | ℝ → ℝ | `a_{m+n} ≤ a_m + a_n` for `m, n ≥ 1` (Fekete) |
+| log-concave sequence | ℝ → ℝ | `a_{k-1} a_{k+1} ≤ a_k²` for `k ≥ 1` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| $a$ th cesàro mean of $b$ | ℝ → (ℝ → ℝ) → ℝ | `(s_0 + … + s_{n-1})/n` for the partial sums `s_j` |
+| $a$ th arithmetic mean of the terms of $b$ | ℝ → (ℝ → ℝ) → ℝ | `(a_0 + … + a_{n-1})/n` |
+| abel sum of $a$ | (ℝ → ℝ) → ℝ | `lim_{r→1⁻} ∑ a_k r^k`, where it exists |
+| $a$ th forward difference of $b$ at $c$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `Δ^n a_m = ∑_{k=0}^{n} (-1)^{n-k} \binom{n}{k} a_{m+k}` |
+
+## `integralequations`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| solution of the volterra integral equation with kernel $x$ and right-hand side $a$ from $b$ | ℝ → ℝ | `y(x) = g(x) + ∫_a^x K(x,t) y(t) dt` for every `x ≥ a` |
+| solution of the fredholm integral equation with kernel $x$, right-hand side $a$ and parameter $b$ on $[c,d]$ | ℝ → ℝ | `y(x) = g(x) + λ ∫_a^b K(x,t) y(t) dt` for every `x ∈ [a,b]` |
+| solution of the homogeneous fredholm integral equation with kernel $x$ and parameter $a$ on $[b,c]$ | ℝ → ℝ | `y(x) = λ ∫_a^b K(x,t) y(t) dt` for every `x ∈ [a,b]` |
+| solution of abel's integral equation with right-hand side $x$ from $a$ | ℝ → ℝ | `∫_a^x y(t)/√(x-t) dt = g(x)` for every `x > a` |
+| symmetric kernel | ℝ → ℝ → ℝ | `K(x,t) = K(t,x)` |
+| kernel of volterra type | ℝ → ℝ → ℝ | `K(x,t) = 0` for `t > x` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| second iterated kernel of $a$ on $[b,c]$ | (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ | `(x,t) ↦ ∫_a^b K(x,s) K(s,t) ds` |
+| integral of $a$ against the kernel $b$ on $[c,d]$ at $e$ | (ℝ → ℝ) → (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `∫_a^b K(x,t) y(t) dt`, the integral operator with kernel `K` applied to `y`, at `x` |
+
+## `classicalpdes`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| solution of the heat equation with diffusivity $x$ | ℝ → ℝ → ℝ | `u_t = k u_{xx}` everywhere |
+| solution of the wave equation with speed $x$ | ℝ → ℝ → ℝ | `u_{tt} = c² u_{xx}` everywhere |
+| solution of the transport equation with speed $x$ | ℝ → ℝ → ℝ | `u_t + c u_x = 0` everywhere |
+| solution of burgers' equation with viscosity $x$ | ℝ → ℝ → ℝ | `u_t + u u_x = ν u_{xx}` everywhere |
+| harmonic | ℝ → ℝ → ℝ | `u_{xx} + u_{yy} = 0` everywhere |
+| solution of laplace's equation | ℝ → ℝ → ℝ | `u_{xx} + u_{yy} = 0` everywhere |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| partial derivative of $a$ in the first variable at $b$ and $c$ | (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ | `∂u/∂x (x,t)`, where it exists |
+| partial derivative of $a$ in the second variable at $b$ and $c$ | (ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ | `∂u/∂t (x,t)`, where it exists |
+| heat kernel with diffusivity $a$ | ℝ → ℝ → ℝ → ℝ | `(x,t) ↦ e^{-x²/(4kt)}/√(4πkt)` for `t > 0` (and `0` for `t ≤ 0`) |
+| d'alembert solution with speed $a$, initial displacement $b$ and initial velocity $c$ | ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ | `(x,t) ↦ (f(x-ct) + f(x+ct))/2 + (1/(2c)) ∫_{x-ct}^{x+ct} g` |
+
+## `economics`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| lorenz curve | ℝ → ℝ | `L(0) = 0`, `L(1) = 1`, nondecreasing and convex on `[0,1]` |
+| elastic at $x$ | ℝ → ℝ | `\|x f'(x)/f(x)\| > 1` |
+| inelastic at $x$ | ℝ → ℝ | `\|x f'(x)/f(x)\| < 1` |
+| unit elastic at $x$ | ℝ → ℝ | `\|x f'(x)/f(x)\| = 1` |
+| linearly homogeneous | ℝ → ℝ → ℝ | `F(tK, tL) = t F(K,L)` for `t > 0` (constant returns to scale) |
+| with constant returns to scale | ℝ → ℝ → ℝ | `F(tK, tL) = t F(K,L)` for `t > 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| elasticity of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `x f'(x)/f(x)` |
+| price elasticity of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `p D'(p)/D(p)` |
+| marginal value of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `f'(x)` |
+| average value of $a$ at $b$ | (ℝ → ℝ) → ℝ → ℝ | `f(x)/x` |
+| cobb-douglas function with exponents $a$ and $b$ | ℝ → ℝ → ℝ → ℝ → ℝ | `(K,L) ↦ K^α L^β` (for `K, L ≥ 0`) |
+| ces function with parameter $a$ and weight $b$ | ℝ → ℝ → ℝ → ℝ → ℝ | `(K,L) ↦ (a K^ρ + (1-a) L^ρ)^{1/ρ}`, `ρ ≠ 0`, `0 < a < 1` |
+| gini coefficient of $a$ | (ℝ → ℝ) → ℝ | `1 - 2 ∫_0^1 L`, of a Lorenz curve |
+| consumer surplus for the demand $a$ at price $b$ up to $c$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `∫_p^P D`, up to the choke price `P` |
+
+## `extremes`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| in the maximum domain of attraction of the gumbel distribution | ℝ → ℝ | `F(a_n x + b_n)^n → exp(-e^{-x})` for some `a_n > 0`, `b_n` |
+| in the maximum domain of attraction of the fréchet distribution with index $x$ | ℝ → ℝ | `F(a_n x + b_n)^n → Φ_α(x)` |
+| in the maximum domain of attraction of the frechet distribution with index $x$ | ℝ → ℝ | the Fréchet case |
+| in the maximum domain of attraction of the weibull distribution with index $x$ | ℝ → ℝ | `F(a_n x + b_n)^n → Ψ_α(x)` |
+| regularly varying in the tail with index $x$ | ℝ → ℝ | `F(t) < 1` and `(1 - F(tx))/(1 - F(t)) → x^{-α}` as `t → ∞`, for `x > 0` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| generalized extreme value distribution function with shape $a$, location $b$ and scale $c$ | ℝ → ℝ → ℝ → ℝ → ℝ | `exp(-(1 + ξ(x-μ)/σ)^{-1/ξ})` on the support, `exp(-e^{-(x-μ)/σ})` for `ξ = 0` |
+| standard gumbel distribution function | ℝ → ℝ | `exp(-e^{-x})` |
+| fréchet distribution function with index $a$ | ℝ → ℝ → ℝ | `exp(-x^{-α})` for `x > 0`, `0` otherwise |
+| frechet distribution function with index $a$ | ℝ → ℝ → ℝ | the Fréchet distribution function |
+| reversed weibull distribution function with index $a$ | ℝ → ℝ → ℝ | `exp(-(-x)^α)` for `x < 0`, `1` otherwise |
+| return level for the return period $a$ with shape $b$, location $c$ and scale $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | the `(1 - 1/T)`-quantile of the GEV distribution |
+| generalized pareto distribution function with shape $a$ and scale $b$ | ℝ → ℝ → ℝ → ℝ | `1 - (1 + ξx/σ)^{-1/ξ}` for `x ≥ 0` on the support, `1 - e^{-x/σ}` for `ξ = 0` |
+| mean excess of the generalized pareto distribution with shape $a$ and scale $b$ | ℝ → ℝ → ℝ | `σ/(1 - ξ)` at `0`, for `ξ < 1` |
+
+## `games`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| optimal strategy for the row player in the zero-sum game with payoffs $x$, $a$, $b$ and $c$ | ℝ | `p ∈ [0,1]` with `min(pa + (1-p)c, pb + (1-p)d)` the value |
+| optimal strategy for the column player in the zero-sum game with payoffs $x$, $a$, $b$ and $c$ | ℝ | `q ∈ [0,1]` with `max(qa + (1-q)b, qc + (1-q)d)` the value |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| value of the zero-sum game with payoffs $a$, $b$, $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `max_p min(pa + (1-p)c, pb + (1-p)d)` over `p ∈ [0,1]` |
+| lower value of the zero-sum game with payoffs $a$, $b$, $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `max(min(a,b), min(c,d))`, in pure strategies |
+| upper value of the zero-sum game with payoffs $a$, $b$, $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `min(max(a,c), max(b,d))`, in pure strategies |
+| expected payoff of the strategies $a$ and $b$ in the zero-sum game with payoffs $c$, $d$, $e$ and $y$ | ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ | `pq a + p(1-q) b + (1-p)q c + (1-p)(1-q) d` |
+
+## `regression`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| fitted value at $a$ of the regression of $b$ on $c$ for the first $d$ terms | ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `b̂₀ + b̂₁ t` for the least-squares line |
+| $a$ th residual of the regression of $b$ on $c$ for the first $d$ terms | ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `y_i - ŷ_i` |
+| residual sum of squares of the regression of $a$ on $b$ for the first $c$ terms | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `∑ (y_i - ŷ_i)²` |
+| total sum of squares of the regression of $a$ on $b$ for the first $c$ terms | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `∑ (y_i - ȳ)²` |
+| explained sum of squares of the regression of $a$ on $b$ for the first $c$ terms | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `∑ (ŷ_i - ȳ)²` |
+| coefficient of determination of the regression of $a$ on $b$ for the first $c$ terms | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `R² = 1 - RSS/TSS` |
+| adjusted coefficient of determination of the regression of $a$ on $b$ for the first $c$ terms | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `1 - (1 - R²)(n-1)/(n-2)` |
+| residual standard error of the regression of $a$ on $b$ for the first $c$ terms | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `√(RSS/(n-2))` |
+| standard error of the slope of the regression of $a$ on $b$ for the first $c$ terms | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `√(RSS/(n-2)) / √(∑ (x_i - x̄)²)` |
+
+## `bayesian`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| posterior mean of the beta prior with parameters $a$ and $b$ after $c$ successes in $d$ trials | ℝ → ℝ → ℝ → ℝ → ℝ | `(a+k)/(a+b+n)` |
+| posterior mode of the beta prior with parameters $a$ and $b$ after $c$ successes in $d$ trials | ℝ → ℝ → ℝ → ℝ → ℝ | `(a+k-1)/(a+b+n-2)`, where both posterior parameters exceed `1` |
+| first posterior parameter of the beta prior with parameters $a$ and $b$ after $c$ successes in $d$ trials | ℝ → ℝ → ℝ → ℝ → ℝ | `a + k` |
+| second posterior parameter of the beta prior with parameters $a$ and $b$ after $c$ successes in $d$ trials | ℝ → ℝ → ℝ → ℝ → ℝ | `b + n - k` |
+| posterior mean of the gamma prior with shape $a$ and rate $b$ after $c$ observations with sum $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `(α+s)/(β+n)`, Poisson data |
+| posterior mean of the normal prior with mean $a$ and variance $b$ after $c$ observations with mean $d$ and variance $e$ | ℝ → ℝ → ℝ → ℝ → ℝ → ℝ | `(μ₀/τ² + n x̄/σ²)/(1/τ² + n/σ²)` |
+| posterior variance of the normal prior with variance $a$ after $b$ observations with variance $c$ | ℝ → ℝ → ℝ → ℝ | `1/(1/τ² + n/σ²)` |
+| posterior probability with prior $a$ and likelihoods $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `P(E\|H)P(H)/(P(E\|H)P(H) + P(E\|¬H)(1-P(H)))`, Bayes' formula |
+| bayes factor with likelihoods $a$ and $b$ | ℝ → ℝ → ℝ | `P(E\|H₁)/P(E\|H₀)` |
+
+## `majorization`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| vector | $\mathrm{Vec}$ | a real vector of some dimension (Mathlib `Fin n → ℝ`) |
+| unit vector | $\mathrm{Vec}$ | of norm 1 |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| nonzero | $\mathrm{Vec}$ | not the zero vector |
+| unit | $\mathrm{Vec}$ | of norm 1 |
+| in $\mathbb{R}^x$ | $\mathrm{Vec}$ | of dimension `n` |
+| in $\mathbb{R}^{x}$ | $\mathrm{Vec}$ | of dimension `n` |
+| of dimension $x$ | $\mathrm{Vec}$ | in `ℝⁿ` |
+| orthogonal to $x$ | $\mathrm{Vec}$ | of the same dimension, with inner product 0 |
+| parallel to $x$ | $\mathrm{Vec}$ | of the same dimension, one a multiple of the other |
+| majorized by $x$ | $\mathrm{Vec}$ | `∑_{i≤k} x_{[i]} ≤ ∑_{i≤k} y_{[i]}` for every `k`, with equality for `k = n` |
+| weakly submajorized by $x$ | $\mathrm{Vec}$ | `∑_{i≤k} x_{[i]} ≤ ∑_{i≤k} y_{[i]}` for every `k` |
+| weakly supermajorized by $x$ | $\mathrm{Vec}$ | `∑_{i≤k} x_{(i)} ≥ ∑_{i≤k} y_{(i)}` for every `k`, the smallest coordinates |
+| decreasingly ordered | $\mathrm{Vec}$ | `x_1 ≥ x_2 ≥ … ≥ x_n` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| dimension of $a$ | $\mathrm{Vec}$ → ℝ | `n`, for a vector in `ℝⁿ` |
+| norm of $a$ | $\mathrm{Vec}$ → ℝ | the Euclidean norm (Mathlib `EuclideanSpace`) |
+| length of $a$ | $\mathrm{Vec}$ → ℝ | the Euclidean norm |
+| inner product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | `∑ xᵢyᵢ`, of vectors of the same dimension (Mathlib `inner`) |
+| dot product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | `∑ xᵢyᵢ`, of vectors of the same dimension |
+| $a$ th coordinate of $b$ | ℝ → $\mathrm{Vec}$ → ℝ | `xᵢ`, for `1 ≤ i ≤ n` |
+| distance between $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | `‖x - y‖`, of vectors of the same dimension |
+| angle between $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | in `[0, π]`, of nonzero vectors of the same dimension (Mathlib `InnerProductGeometry.angle`) |
+| cross product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → $\mathrm{Vec}$ | of vectors of dimension 3 (Mathlib `crossProduct`) |
+| zero vector of dimension $a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| zero vector in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| $a$ th standard basis vector of dimension $b$ | ℝ → ℝ → $\mathrm{Vec}$ | `eᵢ ∈ ℝⁿ`, for `1 ≤ i ≤ n` |
+| sum of the coordinates of $a$ | $\mathrm{Vec}$ → ℝ | `∑ xᵢ` |
+| set of vectors in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
+| set of vectors of dimension $a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
+| $a$ th largest coordinate of $b$ | ℝ → $\mathrm{Vec}$ → ℝ | `x_{[k]}`, `1 ≤ k ≤ n` |
+| sum of the $a$ largest coordinates of $b$ | ℝ → $\mathrm{Vec}$ → ℝ | `∑_{i=1}^{k} x_{[i]}` |
+| positive-part sum of $a$ at $b$ | $\mathrm{Vec}$ → ℝ → ℝ | `∑_i (x_i - t)^+` |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| a real number | $\mathrm{Vec}$ | a real number `c` as the vector `(c)` of dimension 1 |
+| $+$ | $\mathrm{Vec}$ | `x + y`, of the same dimension |
+| $-$ | $\mathrm{Vec}$ | `x - y`, of the same dimension |
+| $-$ (sign) | $\mathrm{Vec}$ | `-x` |
+| $\cdot$ | $\mathrm{Vec}$ | `cx`, for a vector `c` of dimension 1 (a number) |
+| $\le$ | $\mathrm{Vec}$ | `x\le y`: in every coordinate, of vectors of the same dimension; a number is compared with every coordinate (`x\ge 0`) |
+| $<$ | $\mathrm{Vec}$ | `x<y`: in every coordinate (`x>0`: every coordinate is positive) |
+| $\operatorname{@norm}$ | $\mathrm{Vec}$ | `\lVert x\rVert`, `\\|x\\|`: the Euclidean norm |
+| $\operatorname{@inner}$ | $\mathrm{Vec}$ | `\langle x,y\rangle`: the inner product, of the same dimension |
+
+## `odes`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| solution of the first-order linear equation with coefficients $x$ and $a$ | ℝ → ℝ | `y' = a(t) y + b(t)` everywhere |
+| solution of the separable equation with factors $x$ and $a$ | ℝ → ℝ | `y' = g(t) h(y)` everywhere |
+| solution of the bernoulli equation with coefficients $x$ and $a$ and exponent $b$ | ℝ → ℝ | `y' + p(t) y = q(t) y^n` everywhere |
+| solution of the riccati equation with coefficients $x$, $a$ and $b$ | ℝ → ℝ | `y' = p(t) + q(t) y + r(t) y²` everywhere |
+| solution of the second-order linear equation with coefficients $x$ and $a$ | ℝ → ℝ | `y'' + p(t) y' + q(t) y = 0` everywhere |
+| solution of the euler-cauchy equation with coefficients $x$ and $a$ | ℝ → ℝ | `t² y'' + a t y' + b y = 0` for `t > 0` |
+| solution of the harmonic oscillator equation with frequency $x$ | ℝ → ℝ | `y'' + ω² y = 0` everywhere |
+| solution of the damped oscillator equation with damping $x$ and frequency $a$ | ℝ → ℝ | `y'' + 2c y' + ω² y = 0` everywhere |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| wronskian of $a$ and $b$ at $c$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `f(t) g'(t) - f'(t) g(t)` |
+
+## `randomwalks`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| ruin probability from $a$ with target $b$ and up-probability $c$ | ℝ → ℝ → ℝ → ℝ | the probability of reaching `0` before `N` from `k` (`((q/p)^k - (q/p)^N)/(1 - (q/p)^N)`, `1 - k/N` for `p = 1/2`) |
+| probability of reaching the target from $a$ with target $b$ and up-probability $c$ | ℝ → ℝ → ℝ → ℝ | the probability of reaching `N` before `0` from `k` |
+| expected duration from $a$ with target $b$ and up-probability $c$ | ℝ → ℝ → ℝ → ℝ | the expected number of steps until `0` or `N` is reached (`k(N-k)` for `p = 1/2`) |
+| probability of being at $a$ after $b$ steps with up-probability $c$ | ℝ → ℝ → ℝ → ℝ | the probability that the walk from `0` is at `x` after `n` steps (`\binom{n}{(n+x)/2} p^{(n+x)/2} (1-p)^{(n-x)/2}` where `n + x` is even and `\|x\| ≤ n`, `0` otherwise) |
+| probability that brownian motion with drift $a$ and variance $b$ hits $c$ before $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | of `μt + σB_t` reaching `a > 0` before `c < 0` (`(1 - e^{2μb/σ²})/(e^{-2μa/σ²} - e^{2μb/σ²})` for `c = -b`, `b/(a+b)` for `μ = 0`) |
+| expected exit time of brownian motion with variance $a$ from $(b,c)$ | ℝ → ℝ → ℝ → ℝ | of `σB_t` from the interval `(c, a)`, started at `0` (`ab/σ²` for `c = -b`) |
+| transition density of brownian motion with drift $a$ and variance $b$ at time $c$ | ℝ → ℝ → ℝ → ℝ → ℝ | the Gaussian density of `N(μt, σ²t)`, the law of `μt + σB_t` (Mathlib `gaussianPDFReal`; `x ↦ e^{-(x-μt)²/(2σ²t)}/√(2πσ²t)`) |
+
+## `functionsequences`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| pointwise convergent to $x$ on $[a,b]$ | ℝ → ℝ → ℝ | `f(n,x) → g(x)` for every `x ∈ [a,b]` |
+| uniformly convergent to $x$ on $[a,b]$ | ℝ → ℝ → ℝ | `sup_{x∈[a,b]} \|f(n,x) - g(x)\| → 0` |
+| pointwise convergent to $x$ | ℝ → ℝ → ℝ | `f(n,x) → g(x)` for every `x` |
+| uniformly convergent to $x$ | ℝ → ℝ → ℝ | `sup_x \|f(n,x) - g(x)\| → 0` |
+| uniformly cauchy on $[x,a]$ | ℝ → ℝ → ℝ | `\|f(m,x) - f(n,x)\| < ε` for all large `m`, `n` and all `x ∈ [a,b]` |
+| uniformly bounded on $[x,a]$ | ℝ → ℝ → ℝ | `\|f(n,x)\| ≤ M` for all `n` and `x ∈ [a,b]` |
+| equicontinuous on $[x,a]$ | ℝ → ℝ → ℝ | for every `x` and `ε > 0` one `δ > 0` serves every `f_n` |
+| monotonically increasing in the index | ℝ → ℝ → ℝ | `f(n,x) ≤ f(n+1,x)` for all `n` and `x` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| supremum distance between the $a$ th term of $b$ and $c$ on $[d,e]$ | ℝ → (ℝ → ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ | `sup_{x∈[a,b]} \|f(n,x) - g(x)\|`, the least upper bound (where the differences are bounded) |
+| $a$ th partial sum of the series of functions $b$ at $c$ | ℝ → (ℝ → ℝ → ℝ) → ℝ → ℝ | `∑_{k=0}^{n} f(k,x)` |
+
+## `concentration`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| markov bound for the mean $a$ at the level $b$ | ℝ → ℝ → ℝ | `μ/a`: `P(X ≥ a) ≤ μ/a` for `X ≥ 0` |
+| chebyshev bound for the variance $a$ at the deviation $b$ | ℝ → ℝ → ℝ | `σ²/t²`: `P(\|X - μ\| ≥ t) ≤ σ²/t²` |
+| cantelli bound for the variance $a$ at the deviation $b$ | ℝ → ℝ → ℝ | `σ²/(σ² + t²)`: `P(X - μ ≥ t) ≤ σ²/(σ² + t²)` |
+| hoeffding bound for $a$ observations in an interval of length $b$ at the deviation $c$ | ℝ → ℝ → ℝ → ℝ | `2 exp(-2nt²/ℓ²)`: `P(\|X̄ - μ\| ≥ t)` for `n` independent observations in an interval of length `ℓ` |
+| bernstein bound for $a$ observations with variance $b$ and range $c$ at the deviation $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `2 exp(-nt²/(2σ² + 2ℓt/3))`, for `\|X_i - μ\| ≤ ℓ` |
+| chernoff bound for the mean $a$ at the relative deviation $b$ | ℝ → ℝ → ℝ | `exp(-δ²μ/3)`: `P(X ≥ (1+δ)μ)` for a sum of independent Bernoulli variables, `0 < δ ≤ 1` |
+| mcdiarmid bound for $a$ variables with bounded differences $b$ at the deviation $c$ | ℝ → ℝ → ℝ → ℝ | `2 exp(-2t²/(n c²))` |
+| hoeffding sample size for an interval of length $a$, accuracy $b$ and confidence parameter $c$ | ℝ → ℝ → ℝ → ℝ | `⌈ℓ² log(2/δ)/(2ε²)⌉` observations for `P(\|X̄ - μ\| ≥ ε) ≤ δ` |
+| realizable sample complexity of $a$ hypotheses with accuracy $b$ and confidence parameter $c$ | ℝ → ℝ → ℝ → ℝ | `⌈(log k + log(1/δ))/ε⌉`, a consistent learner over a finite class |
+| agnostic sample complexity of $a$ hypotheses with accuracy $b$ and confidence parameter $c$ | ℝ → ℝ → ℝ → ℝ | `⌈(log k + log(2/δ))/(2ε²)⌉`, empirical risk minimization over a finite class |
+
+## `channels`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| binary entropy in bits of $a$ | ℝ → ℝ | `-p log₂ p - (1-p) log₂(1-p)` |
+| capacity of the binary symmetric channel with crossover probability $a$ | ℝ → ℝ | `1 - h(p)` bits per use |
+| capacity of the binary erasure channel with erasure probability $a$ | ℝ → ℝ | `1 - ε` bits per use |
+| capacity of the z-channel with crossover probability $a$ | ℝ → ℝ | `log₂(1 + (1-p) p^{p/(1-p)})`, `0 ≤ p < 1` (`0^0 = 1`) |
+| capacity of the gaussian channel with signal-to-noise ratio $a$ | ℝ → ℝ | `½ log₂(1 + s)` bits per use |
+| capacity of the band-limited gaussian channel with bandwidth $a$ and signal-to-noise ratio $b$ | ℝ → ℝ → ℝ | `W log₂(1 + s)` bits per second (Shannon–Hartley) |
+| rate-distortion function of the bernoulli source with parameter $a$ at distortion $b$ | ℝ → ℝ → ℝ | `h(p) - h(D)` for `D < min(p, 1-p)`, and `0` otherwise |
+| rate-distortion function of the gaussian source with variance $a$ at distortion $b$ | ℝ → ℝ → ℝ | `½ log₂(σ²/D)` for `D < σ²`, and `0` otherwise |
+
+## `actuarial`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| survival function of the gompertz law with parameters $a$ and $b$ | ℝ → ℝ → ℝ → ℝ | `t ↦ exp(-B(c^t - 1)/log c)`, `B > 0`, `c > 1` |
+| survival function of the gompertz-makeham law with parameters $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ → ℝ | `t ↦ exp(-At - B(c^t - 1)/log c)` |
+| force of mortality of the gompertz law with parameters $a$ and $b$ | ℝ → ℝ → ℝ → ℝ | `t ↦ B c^t` |
+| life expectancy with force of mortality $a$ | ℝ → ℝ | `1/μ`, constant force |
+| net single premium of a whole life insurance with force of mortality $a$ and force of interest $b$ | ℝ → ℝ → ℝ | `μ/(μ+δ)`, constant forces |
+| present value of a continuous whole life annuity with force of mortality $a$ and force of interest $b$ | ℝ → ℝ → ℝ | `1/(μ+δ)`, constant forces |
+| present value of a continuous annuity-certain for $a$ years with force of interest $b$ | ℝ → ℝ → ℝ | `(1 - e^{-δn})/δ` |
+| complete expectation of life for the survival function $a$ | (ℝ → ℝ) → ℝ | `∫_0^∞ S(t) dt`, where `S` is integrable |
+| net single premium of an $a$-year pure endowment for the survival function $b$ with force of interest $c$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `e^{-δn} S(n)` |
+
+## `epidemics`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| solution of the sis model with transmission rate $x$ and recovery rate $a$ | ℝ → ℝ | `i' = β i (1 - i) - γ i` everywhere (the infected fraction) |
+| solution of the exponential growth equation with rate $x$ | ℝ → ℝ | `y' = r y` everywhere |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| basic reproduction number of the sir model with transmission rate $a$ and recovery rate $b$ | ℝ → ℝ → ℝ | `R₀ = β/γ` |
+| basic reproduction number of the sir model with transmission rate $a$, recovery rate $b$ and mortality $c$ | ℝ → ℝ → ℝ → ℝ | `R₀ = β/(γ + μ)`, with births and deaths at rate `μ` |
+| herd immunity threshold for the basic reproduction number $a$ | ℝ → ℝ | `1 - 1/R₀`, `R₀ > 1` |
+| final size of the epidemic with basic reproduction number $a$ | ℝ → ℝ | the `z ∈ (0,1)` with `z = 1 - e^{-R₀ z}` (the final size equation), `R₀ > 1` |
+| doubling time for the growth rate $a$ | ℝ → ℝ | `log 2/r` |
+| endemic equilibrium of the sis model with basic reproduction number $a$ | ℝ → ℝ | `1 - 1/R₀`, the infected fraction at equilibrium |
+| critical vaccination coverage for the basic reproduction number $a$ and efficacy $b$ | ℝ → ℝ → ℝ | `(1 - 1/R₀)/e` |
+
+## `triangles`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| semiperimeter of the triangle with sides $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `s = (a + b + c)/2` |
+| area of the triangle with sides $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the Lebesgue measure of a triangle of the plane with these sides (`√(s(s-a)(s-b)(s-c))`, Heron) |
+| angle opposite $a$ in the triangle with sides $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the angle where the sides `a` and `b` meet (Mathlib `EuclideanGeometry.angle`; `cos γ = (a² + b² - c²)/(2ab)`) |
+| inradius of the triangle with sides $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | Mathlib `Affine.Simplex.inradius` (`Δ/s`) |
+| circumradius of the triangle with sides $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | Mathlib `Affine.Simplex.circumradius` (`abc/(4Δ)`) |
+| altitude to $a$ in the triangle with sides $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the height of the vertex opposite `c` (Mathlib `Affine.Simplex.height`; `2Δ/c`) |
+| median to $a$ in the triangle with sides $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the distance from the vertex opposite `c` to the midpoint of `c` (`½ √(2a² + 2b² - c²)`) |
+| bisector of the angle opposite $a$ in the triangle with sides $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the distance from the vertex opposite `c` to the point of `c` on the bisector (`√(ab((a+b)² - c²))/(a+b)`) |
+| interior angle of the regular polygon with $a$ sides of length $b$ | ℝ → ℝ → ℝ | the angle at a vertex between its neighbours (`(n-2)π/n`) |
+| area of the regular polygon with $a$ sides of length $b$ | ℝ → ℝ → ℝ | the Lebesgue measure of the convex hull of its vertices (`n s²/(4 tan(π/n))`) |
+| circumradius of the regular polygon with $a$ sides of length $b$ | ℝ → ℝ → ℝ | the radius of the circle through its vertices (`s/(2 sin(π/n))`) |
+| apothem of the regular polygon with $a$ sides of length $b$ | ℝ → ℝ → ℝ | the distance from its centre to a side, the inradius (`s/(2 tan(π/n))`) |
+| number of diagonals of a convex polygon with $a$ vertices | ℝ → ℝ | the pairs of vertices that are not the ends of a side (`n(n-3)/2`) |
+
+## `solids`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| volume of the ball of radius $a$ in dimension $b$ | ℝ → ℝ → ℝ | the Lebesgue measure of the ball of `ℝ^n` (`π^{n/2} r^n/Γ(n/2 + 1)`) |
+| surface area of the sphere of radius $a$ in dimension $b$ | ℝ → ℝ → ℝ | the `(n-1)`-dimensional Euclidean Hausdorff measure of the sphere in `ℝ^n` (Mathlib `μHE`) (`2π^{n/2} r^{n-1}/Γ(n/2)`) |
+| volume of the cylinder with radius $a$ and height $b$ | ℝ → ℝ → ℝ | the Lebesgue measure of `x₁² + x₂² ≤ r²`, `0 ≤ x₃ ≤ h` (`π r² h`) |
+| surface area of the cylinder with radius $a$ and height $b$ | ℝ → ℝ → ℝ | the area of its boundary, with the two disks (`2π r(r + h)`) |
+| volume of the cone with radius $a$ and height $b$ | ℝ → ℝ → ℝ | the Lebesgue measure of the solid cone (`π r² h/3`) |
+| surface area of the cone with radius $a$ and height $b$ | ℝ → ℝ → ℝ | the area of its boundary, with the base (`π r(r + √(r² + h²))`) |
+| volume of the ellipsoid with semi-axes $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the Lebesgue measure of `(x₁/a)² + (x₂/b)² + (x₃/c)² ≤ 1` (`4π abc/3`) |
+| volume of the torus with radii $a$ and $b$ | ℝ → ℝ → ℝ | the Lebesgue measure of the solid torus, `0 < r < R` (`2π² R r²`) |
+| volume of the regular tetrahedron with edge $a$ | ℝ → ℝ | the Lebesgue measure of the convex hull of its vertices (`a³/(6√2)`) |
+| volume of the regular octahedron with edge $a$ | ℝ → ℝ | the Lebesgue measure of the convex hull of `±(a/√2)eᵢ` (`√2 a³/3`) |
+| volume of the regular dodecahedron with edge $a$ | ℝ → ℝ | the Lebesgue measure of the convex hull of its twenty vertices (`(15 + 7√5) a³/4`) |
+| volume of the regular icosahedron with edge $a$ | ℝ → ℝ | the Lebesgue measure of the convex hull of its twelve vertices (`5(3 + √5) a³/12`) |
+| volume of the standard simplex in dimension $a$ | ℝ → ℝ | the Lebesgue measure of the points with nonnegative coordinates of sum at most `1` (`1/n!`) |
+
+## `analyticnumbertheory`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| von mangoldt function at $a$ | ℝ → ℝ | `Λ(n) = log p` if `n = p^k`, `k ≥ 1`, `0` otherwise (Mathlib `ArithmeticFunction.vonMangoldt`) |
+| first chebyshev function at $a$ | ℝ → ℝ | `ϑ(x) = ∑_{p ≤ x} log p` |
+| second chebyshev function at $a$ | ℝ → ℝ | `ψ(x) = ∑_{n ≤ x} Λ(n)` |
+| offset logarithmic integral at $a$ | ℝ → ℝ | `Li(x) = ∫_2^x dt/log t`, `x ≥ 2` |
+| number of primes up to $a$ congruent to $b$ modulo $c$ | ℝ → ℝ → ℝ → ℝ | `#{p ≤ x prime : p ≡ a (mod q)}` |
+| number of twin prime pairs up to $a$ | ℝ → ℝ | `#{p ≤ x : p and p + 2 prime}` |
+| $a$ th prime gap | ℝ → ℝ | `p_{n+1} - p_n` |
+| sum of the reciprocals of the primes up to $a$ | ℝ → ℝ | `∑_{p ≤ x} 1/p` |
+
+## `collatz`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| with finite total stopping time | ℝ | a positive integer whose trajectory reaches `1` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| collatz map | ℝ → ℝ | `n ↦ n/2` for even `n`, `3n + 1` otherwise |
+| accelerated collatz map | ℝ → ℝ | `n ↦ n/2` for even `n`, `(3n + 1)/2` otherwise |
+| $a$ th collatz iterate of $b$ | ℝ → ℝ → ℝ | `T^k(n)` |
+| total stopping time of $a$ | ℝ → ℝ | the least `k` with `T^k(n) = 1`, where the trajectory reaches `1` |
+| stopping time of $a$ | ℝ → ℝ | the least `k ≥ 1` with `T^k(n) < n`, where there is one |
+| highest point of the first $a$ collatz steps from $b$ | ℝ → ℝ → ℝ | `max_{j ≤ k} T^j(n)` |
+
+## `variations`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| solution of the euler-lagrange equation for $x$ on $[a,b]$ | ℝ → ℝ | `d/dt L_p(t, y, y') = L_y(t, y, y')` on `[a,b]` |
+| minimizer of the action of $x$ on $[a,b]$ with the same endpoint values | ℝ → ℝ | no differentiable `z` with `z(a) = y(a)`, `z(b) = y(b)` has a smaller action |
+| function with endpoint values $x$ and $a$ on $[b,c]$ | ℝ → ℝ | `y(a) = α`, `y(b) = β` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| action of $a$ under $b$ on $[c,d]$ | (ℝ → ℝ) → (ℝ → ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ | `∫_a^b L(t, y(t), y'(t)) dt` |
+| arc-length functional of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `∫_a^b √(1 + y'²)` |
+| dirichlet energy of $a$ on $[b,c]$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `½ ∫_a^b y'²` |
+| hamiltonian of $a$ at $b$, $c$ and $d$ | (ℝ → ℝ → ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ | `p L_p(t, y, p) - L(t, y, p)` |
+
+## `quadratics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| discriminant of the quadratic with coefficients $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `b² - 4ac` |
+| larger root of the quadratic with coefficients $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the greatest real `x` with `ax² + bx + c = 0`, where there is one (`(-b + √(b² - 4ac))/(2a)` for `a > 0`) |
+| smaller root of the quadratic with coefficients $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the least real `x` with `ax² + bx + c = 0`, where there is one (`(-b - √(b² - 4ac))/(2a)` for `a > 0`) |
+| sum of the roots of the quadratic with coefficients $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the sum of the complex roots with multiplicity, a real number (`-b/a`, Vieta) |
+| product of the roots of the quadratic with coefficients $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the product of the complex roots with multiplicity, a real number (`c/a`, Vieta) |
+| vertex of the parabola with coefficients $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the `x` at which `ax² + bx + c` takes its least or its greatest value (`-b/(2a)`) |
+| extreme value of the quadratic with coefficients $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the least value of `ax² + bx + c` for `a > 0`, the greatest for `a < 0` (`c - b²/(4a)`) |
+| number of real roots of the quadratic with coefficients $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the number of elements of the set of the real `x` with `ax² + bx + c = 0` (`2`, `1` or `0` by the sign of `b² - 4ac`) |
+| discriminant of the cubic with coefficients $a$ and $b$ | ℝ → ℝ → ℝ | `-4p³ - 27q²` for `x³ + px + q` |
+| cardano root of the cubic with coefficients $a$ and $b$ | ℝ → ℝ → ℝ | `∛(-q/2 + √Δ') + ∛(-q/2 - √Δ')`, `Δ' = q²/4 + p³/27 ≥ 0`: the real root of `x³ + px + q` |
+
+## `classicalprobability`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| probability of a shared birthday among $a$ people with $b$ days | ℝ → ℝ → ℝ | the share of the assignments `Fin n → Fin d` that are not injective (`1 - ∏_{i=0}^{n-1} (d-i)/d`) |
+| expected number of draws to collect $a$ coupons | ℝ → ℝ | the expectation of the first time every coupon has been drawn, for independent uniform draws (`n H_n`) |
+| ballot probability for $a$ and $b$ votes | ℝ → ℝ → ℝ | the share of the orders of the count in which the winner with `a` votes is ahead throughout (`(a-b)/(a+b)`) |
+| probability of a derangement of $a$ elements | ℝ → ℝ | the share of the permutations without a fixed point (Mathlib `derangements`; `∑_{k=0}^{n} (-1)^k/k!`) |
+| probability that buffon's needle of length $a$ crosses a line with spacing $b$ | ℝ → ℝ → ℝ | for a uniform distance of the centre to the nearest line and a uniform angle (`2ℓ/(π d)` for `ℓ ≤ d`) |
+| optimal cutoff of the secretary problem with $a$ candidates | ℝ → ℝ | the least cutoff `r < n` with the greatest success probability (about `n/e`) |
+| success probability of the secretary problem with $a$ candidates and cutoff $b$ | ℝ → ℝ → ℝ | the share of the orders of the candidates in which rejecting the first `r` and taking the first better one takes the best (`(r/n) ∑_{k=r+1}^{n} 1/(k-1)`) |
+| expected number of runs of heads in $a$ fair tosses | ℝ → ℝ | the mean number of maximal blocks of heads over the `2^n` sequences (`(n+1)/4`) |
+
+## `cryptography`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| residue of $a$ modulo $b$ | ℝ → ℝ → ℝ | `x - n⌊x/n⌋ ∈ {0, …, n-1}` |
+| modular power $a$ to the $b$ modulo $c$ | ℝ → ℝ → ℝ → ℝ | `a^k mod n` |
+| rsa modulus for the primes $a$ and $b$ | ℝ → ℝ → ℝ | `n = pq` |
+| rsa totient for the primes $a$ and $b$ | ℝ → ℝ → ℝ | `(p-1)(q-1)` |
+| rsa decryption exponent for the primes $a$ and $b$ and the encryption exponent $c$ | ℝ → ℝ → ℝ → ℝ | the `d ∈ [1, (p-1)(q-1)]` with `ed ≡ 1 (mod (p-1)(q-1))` |
+| rsa ciphertext of $a$ for the modulus $b$ and the exponent $c$ | ℝ → ℝ → ℝ → ℝ | `m^e mod n` |
+| discrete logarithm of $a$ to the base $b$ modulo $c$ | ℝ → ℝ → ℝ → ℝ | the least `k ≥ 0` with `g^k ≡ h (mod p)`, where there is one |
+| diffie-hellman key for the base $a$, the modulus $b$ and the exponents $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `g^{ab} mod p` |
+
+## `fractals`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| similarity dimension of a self-similar set with $a$ pieces scaled by $b$ | ℝ → ℝ → ℝ | the `s` with `N r^s = 1`: `N` copies of the set, each scaled by `0 < r < 1` (`log N / log(1/r)`) |
+| similarity dimension of a self-similar set with ratios $a$ and $b$ | ℝ → ℝ → ℝ | the `s ≥ 0` with `r₁^s + r₂^s = 1` (Moran's equation), for `0 < r₁, r₂ < 1` |
+| dimension of the middle-thirds cantor set | ℝ | the Hausdorff dimension of Mathlib's `cantorSet` (`log 2 / log 3`) |
+| length of the cantor set after $a$ steps | ℝ → ℝ | the Lebesgue measure of the `n`th stage, Mathlib's `preCantorSet n` (`(2/3)^n`) |
+| number of intervals of the cantor set after $a$ steps | ℝ → ℝ | the connected components of the `n`th stage (`2^n`) |
+| length of the koch curve after $a$ steps | ℝ → ℝ | the length of the polygonal path after `n` steps from a unit segment (`(4/3)^n`) |
+| area of the koch snowflake with side $a$ | ℝ → ℝ | the Lebesgue measure of the snowflake on a triangle with side `s` (`2√3 s²/5`) |
+| area of the sierpinski triangle with side $a$ after $b$ steps | ℝ → ℝ → ℝ | the Lebesgue measure of the `n`th stage (`(√3/4) s² (3/4)^n`) |
+| volume of the menger sponge after $a$ steps | ℝ → ℝ | the Lebesgue measure of the `n`th stage from a unit cube (`(20/27)^n`) |
+
+## `diophantine`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| congruent number | ℝ | a positive integer that is the area of a right triangle with rational sides |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| representable as a sum of two squares | ℝ | a natural number `a² + b²` with integers `a` and `b` |
+| congruent number | ℝ | a positive integer that is the area of a right triangle with rational sides |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| frobenius number of $a$ and $b$ | ℝ → ℝ → ℝ | `ab - a - b`, for coprime `a, b ≥ 2`: the largest integer that is not `ax + by` with natural numbers `x`, `y` (Sylvester) |
+| genus of the numerical semigroup generated by $a$ and $b$ | ℝ → ℝ → ℝ | `(a-1)(b-1)/2`, for coprime `a, b ≥ 2`: the number of natural numbers that are not `ax + by` with natural numbers `x`, `y` |
+| number of representations of $a$ by $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the number of pairs `(x, y)` of natural numbers with `ax + by = n` |
+| number of representations of $a$ as a sum of two squares | ℝ → ℝ | `r₂(n)`: the number of pairs `(a, b)` of integers with `a² + b² = n` |
+| first leg of the pythagorean triple generated by $a$ and $b$ | ℝ → ℝ → ℝ | `m² - n²` (Euclid's formula) |
+| second leg of the pythagorean triple generated by $a$ and $b$ | ℝ → ℝ → ℝ | `2mn` (Euclid's formula) |
+| hypotenuse of the pythagorean triple generated by $a$ and $b$ | ℝ → ℝ → ℝ | `m² + n²` (Euclid's formula) |
+
+## `mechanics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| range of a projectile with speed $a$ and angle $b$ under gravity $c$ | ℝ → ℝ → ℝ → ℝ | `u² sin(2a)/g`, on level ground, for `0 < a < π/2` |
+| maximal height of a projectile with speed $a$ and angle $b$ under gravity $c$ | ℝ → ℝ → ℝ → ℝ | `u² sin²a/(2g)` |
+| time of flight of a projectile with speed $a$ and angle $b$ under gravity $c$ | ℝ → ℝ → ℝ → ℝ | `2u sin a/g`, on level ground |
+| period of a pendulum of length $a$ under gravity $b$ | ℝ → ℝ → ℝ | `2π√(ℓ/g)`, for small oscillations |
+| natural frequency of the oscillator with mass $a$ and spring constant $b$ | ℝ → ℝ → ℝ | `√(k/m)`, the angular frequency of `m x'' + k x = 0` |
+| period of the oscillator with mass $a$ and spring constant $b$ | ℝ → ℝ → ℝ | `2π√(m/k)` |
+| damping ratio of the oscillator with mass $a$, damping $b$ and spring constant $c$ | ℝ → ℝ → ℝ → ℝ | `c/(2√(mk))` for `m x'' + c x' + k x = 0`: underdamped below `1`, critically damped at `1`, overdamped above |
+| kinetic energy of a body of mass $a$ with speed $b$ | ℝ → ℝ → ℝ | `mv²/2` |
+| circular orbital speed at distance $a$ for the gravitational parameter $b$ | ℝ → ℝ → ℝ | `√(μ/r)`, with `μ = GM` |
+| escape velocity at distance $a$ for the gravitational parameter $b$ | ℝ → ℝ → ℝ | `√(2μ/r)`, with `μ = GM` |
+| orbital period for the semi-major axis $a$ and the gravitational parameter $b$ | ℝ → ℝ → ℝ | `2π√(a³/μ)` (Kepler's third law), with `μ = GM` |
+
+## `inventory`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| cost per unit time of ordering $a$ units for demand rate $b$, ordering cost $c$ and holding cost $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `DK/Q + hQ/2`: ordering and holding costs per unit time with lots of `Q` units |
+| economic order quantity for demand rate $a$, ordering cost $b$ and holding cost $c$ | ℝ → ℝ → ℝ → ℝ | `√(2DK/h)` (Harris–Wilson) |
+| minimal cost per unit time for demand rate $a$, ordering cost $b$ and holding cost $c$ | ℝ → ℝ → ℝ → ℝ | `√(2DKh)`: the cost at the economic order quantity |
+| cycle length of ordering $a$ units for demand rate $b$ | ℝ → ℝ → ℝ | `Q/D` |
+| reorder point for demand rate $a$ and lead time $b$ | ℝ → ℝ → ℝ | `DL` |
+| economic order quantity with backorders for demand rate $a$, ordering cost $b$, holding cost $c$ and shortage cost $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `√(2DK/h) √((h+p)/p)` |
+| economic production quantity for demand rate $a$, production rate $b$, setup cost $c$ and holding cost $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `√(2DK/(h(1 - D/P)))`, for a production rate `P > D` |
+| critical fractile for underage cost $a$ and overage cost $b$ | ℝ → ℝ → ℝ | `c_u/(c_u + c_o)` |
+| newsvendor quantity for uniform demand on $[a,b]$ with underage cost $c$ and overage cost $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `a + (b-a) c_u/(c_u + c_o)`: the critical-fractile quantile of the demand |
+| newsvendor quantity for exponential demand with mean $a$, underage cost $b$ and overage cost $c$ | ℝ → ℝ → ℝ → ℝ | `μ log((c_u + c_o)/c_o)` |
+
+## `algorithms`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| number of comparisons of binary search on $a$ elements | ℝ → ℝ | in the worst case, three-way comparisons with the middle key (`⌊log₂ n⌋ + 1`) |
+| number of comparisons of insertion sort on $a$ elements | ℝ → ℝ | in the worst case (`n(n-1)/2`) |
+| number of comparisons of merge sort on $a$ elements | ℝ → ℝ | in the worst case, top-down (`n⌈log₂ n⌉ - 2^{⌈log₂ n⌉} + 1`) |
+| expected number of comparisons of quicksort on $a$ elements | ℝ → ℝ | for a uniformly random order of distinct keys, the first key the pivot (`2(n+1)H_n - 4n`) |
+| lower bound for sorting $a$ elements | ℝ → ℝ | `⌈log₂ n!⌉`: comparisons needed in the worst case by any comparison sort |
+| number of comparisons to find the maximum of $a$ elements | ℝ → ℝ | by a scan, in the worst case (`n - 1`) |
+| number of comparisons to find the maximum and the minimum of $a$ elements | ℝ → ℝ | by a scan in pairs, in the worst case (`⌈3n/2⌉ - 2`) |
+| number of moves of the tower of hanoi with $a$ disks | ℝ → ℝ | the least number of legal moves from one peg to another (`2^n - 1`) |
+| critical exponent for $a$ subproblems with shrinking factor $b$ | ℝ → ℝ → ℝ | `log a / log b` = `log_b a`, for `T(n) = a T(n/b) + f(n)` (master theorem) |
+| number of nodes of a perfect binary tree of height $a$ | ℝ → ℝ | Mathlib `BinaryTree.numNodes` of the perfect tree (`2^{h+1} - 1`) |
+| minimal height of a binary tree with $a$ nodes | ℝ → ℝ | the least height in edges of a Mathlib `BinaryTree` with `n` nodes (`⌊log₂ n⌋`) |
+
+## `populationgenetics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| homozygote frequency for an allele with frequency $a$ | ℝ → ℝ | `p²` (Hardy–Weinberg) |
+| heterozygote frequency for an allele with frequency $a$ | ℝ → ℝ | `2p(1-p)` (Hardy–Weinberg, two alleles) |
+| frequency after selection of an allele with frequency $a$ and relative fitness $b$ | ℝ → ℝ → ℝ | `pr/(pr + 1 - p)`: one generation of haploid selection |
+| fixation probability of a mutant with fitness $a$ in a moran population of size $b$ | ℝ → ℝ → ℝ | `(1 - 1/r)/(1 - 1/r^N)`, and `1/N` for `r = 1`: one mutant among `N` individuals |
+| kimura fixation probability for selection coefficient $a$ and population size $b$ | ℝ → ℝ → ℝ | `(1 - e^{-2s})/(1 - e^{-4Ns})`, and `1/(2N)` for `s = 0` (diffusion approximation, one new mutant) |
+| heterozygosity after $a$ generations in a population of size $b$ with initial heterozygosity $c$ | ℝ → ℝ → ℝ → ℝ | `H(1 - 1/(2N))^t` (Wright–Fisher drift) |
+| effective size of a population with $a$ males and $b$ females | ℝ → ℝ → ℝ | `4N_m N_f/(N_m + N_f)` |
+| equilibrium frequency for the forward mutation rate $a$ and the backward mutation rate $b$ | ℝ → ℝ → ℝ | `ν/(μ + ν)`: the frequency of the allele that mutates away at rate `μ` and back at rate `ν` |
+
+## `waves`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| wavelength for wave speed $a$ and frequency $b$ | ℝ → ℝ → ℝ | `c/f` |
+| doppler frequency for source frequency $a$, wave speed $b$, observer speed $c$ and source speed $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `f (c + u)/(c - w)`: observer and source moving towards each other at speeds `u` and `w` |
+| beat frequency of $a$ and $b$ | ℝ → ℝ → ℝ | `\|f₁ - f₂\|` |
+| frequency of the $a$ th harmonic of a string of length $b$ with wave speed $c$ | ℝ → ℝ → ℝ → ℝ | `nc/(2L)`, with both ends fixed |
+| wave speed on a string with tension $a$ and linear density $b$ | ℝ → ℝ → ℝ | `√(T/μ)` |
+| angle of refraction for the angle of incidence $a$ and the refractive indices $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the `t ∈ [0, π/2]` with `n₁ sin a = n₂ sin t` (Snell's law), short of total internal reflection |
+| critical angle for the refractive indices $a$ and $b$ | ℝ → ℝ → ℝ | `arcsin(n₂/n₁)`, for `n₂ < n₁`: the `t ∈ [0, π/2]` with `sin t = n₂/n₁` |
+| brewster angle for the refractive indices $a$ and $b$ | ℝ → ℝ → ℝ | `arctan(n₂/n₁)`: the `t ∈ (0, π/2)` with `tan t = n₂/n₁` |
+| level in decibels of the power ratio $a$ | ℝ → ℝ | `10 log₁₀ r` |
+| focal length of a thin lens with object distance $a$ and image distance $b$ | ℝ → ℝ → ℝ | `1/(1/d_o + 1/d_i)` (thin lens equation) |
+
+## `relativity`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| lorentz factor of the speed $a$ with the speed of light $b$ | ℝ → ℝ → ℝ | `1/√(1 - v²/c²)`, for `\|v\| < c` |
+| rapidity of the speed $a$ with the speed of light $b$ | ℝ → ℝ → ℝ | `artanh(v/c) = ½ log((c+v)/(c-v))` |
+| redshift factor of the speed $a$ with the speed of light $b$ | ℝ → ℝ → ℝ | `√((c+v)/(c-v))`: the ratio of received to emitted wavelength, source receding at `v` |
+| relativistic sum of the velocities $a$ and $b$ with the speed of light $c$ | ℝ → ℝ → ℝ → ℝ | `(u + v)/(1 + uv/c²)`, for `\|u\|, \|v\| < c` |
+| dilated time of the proper time $a$ at the speed $b$ with the speed of light $c$ | ℝ → ℝ → ℝ → ℝ | `γτ` |
+| contracted length of the proper length $a$ at the speed $b$ with the speed of light $c$ | ℝ → ℝ → ℝ → ℝ | `L/γ` |
+| relativistic energy of the mass $a$ at the speed $b$ with the speed of light $c$ | ℝ → ℝ → ℝ → ℝ | `γmc²` |
+| relativistic momentum of the mass $a$ at the speed $b$ with the speed of light $c$ | ℝ → ℝ → ℝ → ℝ | `γmv` |
+| rest energy of the mass $a$ with the speed of light $b$ | ℝ → ℝ → ℝ | `mc²` |
+
+## `populationdynamics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| exponential population at time $a$ with growth rate $b$ and initial size $c$ | ℝ → ℝ → ℝ → ℝ | `N₀ e^{rt}` |
+| doubling time for the growth rate $a$ | ℝ → ℝ | `log 2 / r` |
+| logistic population at time $a$ with growth rate $b$, carrying capacity $c$ and initial size $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `K N₀ e^{rt}/(K + N₀(e^{rt} - 1))`: the solution of `N' = rN(1 - N/K)`, `N(0) = N₀` |
+| maximum sustainable yield for growth rate $a$ and carrying capacity $b$ | ℝ → ℝ → ℝ | `rK/4`: the largest harvest `rN(1 - N/K)`, at `N = K/2` |
+| equilibrium of the logistic model with growth rate $a$, carrying capacity $b$ and harvesting effort $c$ | ℝ → ℝ → ℝ → ℝ | `K(1 - E/r)`: the positive equilibrium of `N' = rN(1 - N/K) - EN`, for `0 ≤ E < r` |
+| ricker map with growth rate $a$ and carrying capacity $b$ at $c$ | ℝ → ℝ → ℝ → ℝ | `N e^{r(1 - N/K)}` |
+| beverton-holt map with growth rate $a$ and carrying capacity $b$ at $c$ | ℝ → ℝ → ℝ → ℝ | `RN/(1 + (R-1)N/K)` |
+| prey equilibrium of the lotka-volterra system with rates $a$, $b$, $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `γ/δ` for `x' = αx - βxy`, `y' = δxy - γy` with the rates `α`, `β`, `γ`, `δ` |
+| predator equilibrium of the lotka-volterra system with rates $a$, $b$, $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `α/β` for `x' = αx - βxy`, `y' = δxy - γy` with the rates `α`, `β`, `γ`, `δ` |
+
+## `circuits`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| resistance of $a$ and $b$ in series | ℝ → ℝ → ℝ | `R₁ + R₂` |
+| resistance of $a$ and $b$ in parallel | ℝ → ℝ → ℝ | `R₁R₂/(R₁ + R₂)` |
+| power dissipated by the resistance $a$ at the voltage $b$ | ℝ → ℝ → ℝ | `V²/R` |
+| time constant of the rc circuit with resistance $a$ and capacitance $b$ | ℝ → ℝ → ℝ | `RC` |
+| capacitor voltage at time $a$ in the rc circuit with resistance $b$, capacitance $c$ and source voltage $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `V(1 - e^{-t/(RC)})`, charging from `0` |
+| energy stored in the capacitance $a$ at the voltage $b$ | ℝ → ℝ → ℝ | `CV²/2` |
+| energy stored in the inductance $a$ with the current $b$ | ℝ → ℝ → ℝ | `LI²/2` |
+| resonant frequency of the lc circuit with inductance $a$ and capacitance $b$ | ℝ → ℝ → ℝ | `1/(2π√(LC))` |
+| impedance of the series rlc circuit with resistance $a$, inductance $b$ and capacitance $c$ at angular frequency $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `√(R² + (ωL - 1/(ωC))²)` |
+| quality factor of the series rlc circuit with resistance $a$, inductance $b$ and capacitance $c$ | ℝ → ℝ → ℝ → ℝ | `√(L/C)/R` |
+
+## `thermodynamics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| carnot efficiency between the hot temperature $a$ and the cold temperature $b$ | ℝ → ℝ → ℝ | `1 - T_c/T_h`, for `0 < T_c < T_h` |
+| coefficient of performance of a carnot refrigerator between the hot temperature $a$ and the cold temperature $b$ | ℝ → ℝ → ℝ | `T_c/(T_h - T_c)` |
+| pressure of $a$ moles of an ideal gas at temperature $b$ in volume $c$ with gas constant $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `nRT/V` |
+| temperature at time $a$ by newton's law of cooling with ambient temperature $b$, initial temperature $c$ and rate $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `T_a + (T₀ - T_a)e^{-kt}` |
+| entropy change of heating the heat capacity $a$ from temperature $b$ to temperature $c$ | ℝ → ℝ → ℝ → ℝ | `C log(T₂/T₁)`, for a constant heat capacity `C` |
+| power radiated by a black body with area $a$ at temperature $b$ with stefan-boltzmann constant $c$ | ℝ → ℝ → ℝ → ℝ | `σAT⁴` |
+| boltzmann factor of the energy $a$ at temperature $b$ with boltzmann constant $c$ | ℝ → ℝ → ℝ → ℝ | `e^{-E/(kT)}` |
+| mean energy of a two-level system with gap $a$ at temperature $b$ with boltzmann constant $c$ | ℝ → ℝ → ℝ → ℝ | `ε/(e^{ε/(kT)} + 1)` |
+
+## `sphericalgeometry`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| central angle between the points with latitudes $a$ and $b$ and longitudes $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | the angle between the points `(cos φ cos λ, cos φ sin λ, sin φ)` of the unit sphere as vectors, the great-circle distance (`arccos(sin φ₁ sin φ₂ + cos φ₁ cos φ₂ cos(λ₁ - λ₂))`) |
+| chord for the central angle $a$ on a sphere of radius $b$ | ℝ → ℝ → ℝ | the distance between two points of the sphere at that central angle (`2R sin(θ/2)`) |
+| spherical excess of the triangle with angles $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `α + β + γ - π`, for angles in `(0, π)` with `α + β + γ > π` |
+| area of the spherical triangle with angles $a$, $b$ and $c$ on a sphere of radius $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | the Euclidean Hausdorff measure of a spherical triangle with these angles, where there is one (`R²(α + β + γ - π)`, Girard) |
+| area of the spherical cap of height $a$ on a sphere of radius $b$ | ℝ → ℝ → ℝ | the area of the points of the sphere at height at least `R - h` (`2πRh`), for `0 ≤ h ≤ 2R` |
+| volume of the spherical cap of height $a$ on a sphere of radius $b$ | ℝ → ℝ → ℝ | the Lebesgue measure of the points of the ball at height at least `R - h` (`πh²(3R - h)/3`) |
+| solid angle of a cone with half-angle $a$ | ℝ → ℝ | the area of the part of the unit sphere inside the cone (`2π(1 - cos θ)`) |
+
+## `floatingpoint`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| representable with $x$ digits in base $a$ | ℝ | `0`, or `m b^e` with integers `m`, `e` and `\|m\| < b^p`: a number with a `p`-digit significand in base `b` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| machine epsilon for base $a$ and precision $b$ | ℝ → ℝ → ℝ | `b^{1-p}`: the distance from `1` to the next floating-point number |
+| unit roundoff for base $a$ and precision $b$ | ℝ → ℝ → ℝ | `b^{1-p}/2`: the largest relative error of rounding to nearest |
+| largest floating-point number for base $a$, precision $b$ and maximal exponent $c$ | ℝ → ℝ → ℝ → ℝ | `(1 - b^{-p}) b^{e_max + 1}` |
+| smallest positive normal number for base $a$ and minimal exponent $b$ | ℝ → ℝ → ℝ | `b^{e_min}` |
+| smallest positive subnormal number for base $a$, precision $b$ and minimal exponent $c$ | ℝ → ℝ → ℝ → ℝ | `b^{e_min - p + 1}` |
+| number of normal floating-point numbers for base $a$, precision $b$ and exponents from $c$ to $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `2(b-1)b^{p-1}(e_max - e_min + 1)`, with both signs |
+| absolute error of $a$ as an approximation of $b$ | ℝ → ℝ → ℝ | `\|x̂ - x\|` |
+| relative error of $a$ as an approximation of $b$ | ℝ → ℝ → ℝ | `\|x̂ - x\|/\|x\|`, for `x ≠ 0` |
+| rounding of $a$ to $b$ decimal places | ℝ → ℝ → ℝ | `⌊10^d x + 1/2⌋/10^d`: to the nearest multiple of `10^{-d}`, halves up |
+
+## `latticepoints`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| number of lattice points in the disk of radius $a$ | ℝ → ℝ | the number of `(a,b) ∈ ℤ²` with `a² + b² ≤ r²` (Gauss's circle problem) |
+| number of lattice points in the ball of radius $a$ | ℝ → ℝ | the number of `(a,b,c) ∈ ℤ³` with `a² + b² + c² ≤ r²` |
+| number of lattice points on the segment from the origin to the point with coordinates $a$ and $b$ | ℝ → ℝ → ℝ | the points of `ℤ²` on the segment, its ends included (`gcd(a,b) + 1`) |
+| number of visible lattice points in the square of side $a$ | ℝ → ℝ | the `(a,b)` with `1 ≤ a, b ≤ n` with no lattice point strictly between them and the origin (`gcd(a,b) = 1`) |
+| area of a lattice polygon with $a$ interior points and $b$ boundary points | ℝ → ℝ → ℝ | the Lebesgue measure of the region of a simple lattice polygon with these points, where there is one (`I + B/2 - 1`, Pick) |
+
+## `combinatorialgames`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| nim-sum of $a$ and $b$ | ℝ → ℝ → ℝ | `a ⊕ b`: the bitwise exclusive or |
+| nim-sum of $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `a ⊕ b ⊕ c`: `0` exactly for the losing positions of Nim (Bouton) |
+| number of winning moves in the nim position with heaps $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | the moves to a losing position (the heaps `h` with `h ⊕ s < h`, `s = a ⊕ b ⊕ c`, Bouton) |
+| grundy value of a heap of $a$ in the subtraction game with moves up to $b$ | ℝ → ℝ → ℝ | the minimal excludant of the Grundy values after a move taking `1` to `k` tokens (`n mod (k+1)`) |
+| first coordinate of the $a$ th wythoff pair | ℝ → ℝ | `⌊nφ⌋`, `φ = (1 + √5)/2`: the `n`th losing position of Wythoff's game is `(⌊nφ⌋, ⌊nφ²⌋)` |
+| second coordinate of the $a$ th wythoff pair | ℝ → ℝ | `⌊nφ²⌋` |
+
+## `kinetics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| concentration at time $a$ in a zeroth-order reaction with rate constant $b$ and initial concentration $c$ | ℝ → ℝ → ℝ → ℝ | `max(c₀ - kt, 0)` |
+| concentration at time $a$ in a first-order reaction with rate constant $b$ and initial concentration $c$ | ℝ → ℝ → ℝ → ℝ | `c₀e^{-kt}` |
+| concentration at time $a$ in a second-order reaction with rate constant $b$ and initial concentration $c$ | ℝ → ℝ → ℝ → ℝ | `c₀/(1 + kc₀t)` |
+| half-life of a first-order reaction with rate constant $a$ | ℝ → ℝ | `log 2/k` |
+| half-life of a second-order reaction with rate constant $a$ and initial concentration $b$ | ℝ → ℝ → ℝ | `1/(kc₀)` |
+| decay constant for the half-life $a$ | ℝ → ℝ | `log 2/T` |
+| arrhenius rate constant for the prefactor $a$, the activation energy $b$ and the temperature $c$ with gas constant $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `A e^{-E_a/(RT)}` |
+| michaelis-menten rate for the maximal rate $a$, the michaelis constant $b$ and the substrate concentration $c$ | ℝ → ℝ → ℝ → ℝ | `V_max S/(K_M + S)` |
+| ph for the hydrogen ion concentration $a$ | ℝ → ℝ | `-log₁₀ [H⁺]` |
+
+## `fluids`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| reynolds number for density $a$, speed $b$, length $c$ and viscosity $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `ρuL/μ` |
+| froude number for speed $a$, length $b$ and gravity $c$ | ℝ → ℝ → ℝ → ℝ | `u/√(gL)` |
+| hydrostatic pressure at depth $a$ with surface pressure $b$, density $c$ and gravity $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `p₀ + ρgh` |
+| efflux speed from depth $a$ under gravity $b$ | ℝ → ℝ → ℝ | `√(2gh)` (Torricelli's law) |
+| poiseuille flow rate through a pipe of radius $a$ with pressure drop $b$, viscosity $c$ and length $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `πr⁴Δp/(8μL)` |
+| drag force for density $a$, speed $b$, drag coefficient $c$ and area $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `ρu²C_dA/2` |
+| stokes terminal velocity of a sphere of radius $a$ and density $b$ in a fluid of density $c$ and viscosity $d$ under gravity $e$ | ℝ → ℝ → ℝ → ℝ → ℝ → ℝ | `2(ρ_p - ρ_f)gr²/(9μ)`, for slow flow |
+| dynamic pressure for density $a$ and speed $b$ | ℝ → ℝ → ℝ | `ρu²/2` |
+
+## `quantum`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| energy of the $a$ th level of a particle of mass $b$ in a box of length $c$ with planck constant $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `n²h²/(8mL²)` |
+| energy of the $a$ th level of the harmonic oscillator with angular frequency $b$ and reduced planck constant $c$ | ℝ → ℝ → ℝ → ℝ | `ħω(n + 1/2)` |
+| energy of the $a$ th level of the hydrogen atom with rydberg energy $b$ | ℝ → ℝ → ℝ | `-R/n²` |
+| probability density of the $a$ th state of a particle in a box of length $b$ at $c$ | ℝ → ℝ → ℝ → ℝ | `(2/L) sin²(nπx/L)` on `[0, L]` |
+| de broglie wavelength for momentum $a$ with planck constant $b$ | ℝ → ℝ → ℝ | `h/p` |
+| energy of a photon of frequency $a$ with planck constant $b$ | ℝ → ℝ → ℝ | `hf` |
+| wavelength of the hydrogen transition from level $a$ to level $b$ with rydberg constant $c$ | ℝ → ℝ → ℝ → ℝ | `1/(R(1/m² - 1/n²))`, from level `n` down to `m < n` (Rydberg's formula) |
+| compton shift for the scattering angle $a$ with compton wavelength $b$ | ℝ → ℝ → ℝ | `λ_C(1 - cos θ)` |
+
+## `designs`
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| admissible for steiner triple systems | ℝ | a positive integer `v ≡ 1` or `3 (mod 6)`: the orders of Steiner triple systems (Kirkman) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| replication number of a design with $a$ points, block size $b$ and index $c$ | ℝ → ℝ → ℝ → ℝ | the blocks through a point of a 2-`(v,k,λ)` design (`λ(v-1)/(k-1)`) |
+| number of blocks of a design with $a$ points, block size $b$ and index $c$ | ℝ → ℝ → ℝ → ℝ | the blocks of a 2-`(v,k,λ)` design (`λv(v-1)/(k(k-1))`) |
+| number of triples of a steiner triple system of order $a$ | ℝ → ℝ | the blocks of a 2-`(v,3,1)` design, where there is one (`v(v-1)/6`) |
+| number of points of a projective plane of order $a$ | ℝ → ℝ | of Mathlib's `Configuration.ProjectivePlane` of that order, where there is one (`n² + n + 1`) |
+| number of lines of a projective plane of order $a$ | ℝ → ℝ | (`n² + n + 1`) |
+| number of points of an affine plane of order $a$ | ℝ → ℝ | (`n²`) |
+| number of lines of an affine plane of order $a$ | ℝ → ℝ | (`n² + n`) |
+
+## `diagnostictests`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| positive predictive value for sensitivity $a$, specificity $b$ and prevalence $c$ | ℝ → ℝ → ℝ → ℝ | `sp/(sp + (1-c)(1-p))` |
+| negative predictive value for sensitivity $a$, specificity $b$ and prevalence $c$ | ℝ → ℝ → ℝ → ℝ | `c(1-p)/(c(1-p) + (1-s)p)` |
+| accuracy for sensitivity $a$, specificity $b$ and prevalence $c$ | ℝ → ℝ → ℝ → ℝ | `sp + c(1-p)` |
+| positive likelihood ratio for sensitivity $a$ and specificity $b$ | ℝ → ℝ → ℝ | `s/(1-c)` |
+| negative likelihood ratio for sensitivity $a$ and specificity $b$ | ℝ → ℝ → ℝ | `(1-s)/c` |
+| youden index for sensitivity $a$ and specificity $b$ | ℝ → ℝ → ℝ | `s + c - 1` |
+| post-test odds for the pre-test odds $a$ and the likelihood ratio $b$ | ℝ → ℝ → ℝ | `o · LR` |
+| odds ratio of the table with entries $a$, $b$, $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `ad/(bc)` |
+| relative risk of the table with entries $a$, $b$, $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `(a/(a+b))/(c/(c+d))` |
+| number needed to treat for the control event rate $a$ and the treatment event rate $b$ | ℝ → ℝ → ℝ | `1/(r_c - r_t)`: the reciprocal of the absolute risk reduction |
+
+## `signals`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| normalized sinc function | ℝ → ℝ | `x ↦ sin(πx)/(πx)`, and `1` at `0` |
+| rectangular function | ℝ → ℝ | `1` on `\|x\| < 1/2`, `1/2` at `\|x\| = 1/2`, `0` elsewhere |
+| triangular function | ℝ → ℝ | `x ↦ max(1 - \|x\|, 0)` |
+| unit step function | ℝ → ℝ | `1` for `x ≥ 0`, `0` for `x < 0` (Heaviside, with value `1` at `0`) |
+| gaussian pulse of width $a$ | ℝ → ℝ → ℝ | `x ↦ e^{-x²/(2σ²)}` |
+| nyquist rate for the bandwidth $a$ | ℝ → ℝ | `2B`: the sampling rate above which a signal of bandwidth `B` is determined by its samples |
+| signal-to-noise ratio in decibels for signal power $a$ and noise power $b$ | ℝ → ℝ → ℝ | `10 log₁₀(S/N)` |
+| cutoff frequency of the rc filter with resistance $a$ and capacitance $b$ | ℝ → ℝ → ℝ | `1/(2πRC)` |
+| gain of the first-order low-pass filter with cutoff frequency $a$ at frequency $b$ | ℝ → ℝ → ℝ | `1/√(1 + (f/f_c)²)` |
+
+## `voting`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| hare quota for $a$ votes and $b$ seats | ℝ → ℝ → ℝ | `V/S` |
+| droop quota for $a$ votes and $b$ seats | ℝ → ℝ → ℝ | `⌊V/(S+1)⌋ + 1` |
+| majority quota for $a$ votes | ℝ → ℝ | `⌊V/2⌋ + 1` |
+| d'hondt quotient of $a$ votes after $b$ seats | ℝ → ℝ → ℝ | `V/(s+1)` |
+| webster quotient of $a$ votes after $b$ seats | ℝ → ℝ → ℝ | `V/(2s+1)` (Sainte-Laguë) |
+| number of pairwise contests among $a$ candidates | ℝ → ℝ | `n(n-1)/2` |
+| largest borda score with $a$ candidates and $b$ voters | ℝ → ℝ → ℝ | `(n-1)m`: first place on every ballot |
+
+## `materials`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| stress for the force $a$ on the area $b$ | ℝ → ℝ → ℝ | `F/A` |
+| strain for the extension $a$ of the length $b$ | ℝ → ℝ → ℝ | `ΔL/L` |
+| axial stiffness of a rod of length $a$ and cross-section $b$ with young's modulus $c$ | ℝ → ℝ → ℝ → ℝ | `EA/L` |
+| shear modulus for young's modulus $a$ and poisson's ratio $b$ | ℝ → ℝ → ℝ | `E/(2(1+ν))`, for `-1 < ν < 1/2` |
+| bulk modulus for young's modulus $a$ and poisson's ratio $b$ | ℝ → ℝ → ℝ | `E/(3(1-2ν))`, for `-1 < ν < 1/2` |
+| second moment of area of a rectangle of width $a$ and height $b$ | ℝ → ℝ → ℝ | `bh³/12`, about the centroidal axis parallel to the width |
+| second moment of area of a disk of radius $a$ | ℝ → ℝ | `πr⁴/4`, about a diameter |
+| deflection of a cantilever of length $a$ under the end load $b$ with young's modulus $c$ and second moment of area $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `FL³/(3EI)` |
+| midspan deflection of a simply supported beam of length $a$ under the central load $b$ with young's modulus $c$ and second moment of area $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `FL³/(48EI)` |
+| euler buckling load of a pinned column of length $a$ with young's modulus $b$ and second moment of area $c$ | ℝ → ℝ → ℝ → ℝ | `π²EI/L²` |
+
+## `astronomy`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| distance in parsecs for the parallax of $a$ arcseconds | ℝ → ℝ | `1/p` |
+| distance modulus at the distance of $a$ parsecs | ℝ → ℝ | `5 log₁₀(d/10)`: `m - M` |
+| magnitude difference for the flux ratio $a$ | ℝ → ℝ | `-2.5 log₁₀ r`: `m₁ - m₂` for `F₁/F₂ = r` |
+| redshift for the emitted wavelength $a$ and the observed wavelength $b$ | ℝ → ℝ → ℝ | `(λ_o - λ_e)/λ_e` |
+| recession speed at the distance $a$ for the hubble constant $b$ | ℝ → ℝ → ℝ | `H₀d` (Hubble's law) |
+| hubble time for the hubble constant $a$ | ℝ → ℝ | `1/H₀` |
+| schwarzschild radius of the mass $a$ with gravitational constant $b$ and the speed of light $c$ | ℝ → ℝ → ℝ → ℝ | `2GM/c²` |
+| luminosity of a star of radius $a$ and temperature $b$ with stefan-boltzmann constant $c$ | ℝ → ℝ → ℝ → ℝ | `4πR²σT⁴` |
+| peak wavelength at the temperature $a$ with wien's constant $b$ | ℝ → ℝ → ℝ | `b/T` (Wien's displacement law) |
+
+## `electromagnetism`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| coulomb force between the charges $a$ and $b$ at distance $c$ with coulomb constant $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `kq₁q₂/r²`, positive for repulsion |
+| electric field of the point charge $a$ at distance $b$ with coulomb constant $c$ | ℝ → ℝ → ℝ → ℝ | `kq/r²`, the radial component |
+| electric potential of the point charge $a$ at distance $b$ with coulomb constant $c$ | ℝ → ℝ → ℝ → ℝ | `kq/r` |
+| capacitance of a parallel-plate capacitor with area $a$ and separation $b$ with permittivity $c$ | ℝ → ℝ → ℝ → ℝ | `εA/d` |
+| energy density of the electric field $a$ with permittivity $b$ | ℝ → ℝ → ℝ | `εE²/2` |
+| magnetic field of a long wire with current $a$ at distance $b$ with permeability $c$ | ℝ → ℝ → ℝ → ℝ | `μI/(2πr)` |
+| magnetic field inside a solenoid with $a$ turns per unit length and current $b$ with permeability $c$ | ℝ → ℝ → ℝ → ℝ | `μnI` |
+| magnetic force on the charge $a$ with speed $b$ at angle $c$ to the field $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `\|q\|vB sin θ` |
+| cyclotron frequency of the charge $a$ with mass $b$ in the field $c$ | ℝ → ℝ → ℝ → ℝ | `\|q\|B/(2πm)` |
+| larmor radius of the charge $a$ with mass $b$ and speed $c$ in the field $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `mv/(\|q\|B)` |
+
+## `polyhedra`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| euler characteristic of a polyhedron with $a$ vertices, $b$ edges and $c$ faces | ℝ → ℝ → ℝ → ℝ | `V - E + F`, which is `2` for a convex polyhedron |
+| number of vertices of the platonic solid with faces of $a$ sides and $b$ faces at each vertex | ℝ → ℝ → ℝ | its faces of dimension `0` (`4p/(4 - (p-2)(q-2))`) |
+| number of edges of the platonic solid with faces of $a$ sides and $b$ faces at each vertex | ℝ → ℝ → ℝ | its faces of dimension `1` (`2pq/(4 - (p-2)(q-2))`) |
+| number of faces of the platonic solid with faces of $a$ sides and $b$ faces at each vertex | ℝ → ℝ → ℝ | its faces of dimension `2` (`4q/(4 - (p-2)(q-2))`) |
+| dihedral angle of the platonic solid with faces of $a$ sides and $b$ faces at each vertex | ℝ → ℝ → ℝ | the angle between two faces with a common edge (`sin(θ/2) = cos(π/q)/sin(π/p)`) |
+| angle defect of a vertex with face angles summing to $a$ | ℝ → ℝ | `2π - s` |
+
+## `betting`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| probability implied by the decimal odds $a$ | ℝ → ℝ | `1/o` |
+| fair decimal odds for the probability $a$ | ℝ → ℝ | `1/p` |
+| odds in favour for the probability $a$ | ℝ → ℝ | `p/(1-p)` |
+| expected profit of a unit stake at decimal odds $a$ with winning probability $b$ | ℝ → ℝ → ℝ | `po - 1` |
+| kelly fraction for winning probability $a$ and net odds $b$ | ℝ → ℝ → ℝ | `p - (1-p)/b`: negative when the bet is unfavourable |
+| expected logarithmic growth of staking the fraction $a$ at net odds $b$ with winning probability $c$ | ℝ → ℝ → ℝ → ℝ | `p log(1 + bf) + (1-p) log(1 - f)` |
+| bookmaker margin of the decimal odds $a$ and $b$ | ℝ → ℝ → ℝ | `1/o₁ + 1/o₂ - 1` (the overround) |
+
+## `surfaces`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| euler characteristic of the closed orientable surface of genus $a$ | ℝ → ℝ | `2 - 2g` |
+| euler characteristic of the closed nonorientable surface of genus $a$ | ℝ → ℝ | `2 - k`: the connected sum of `k` projective planes |
+| genus of the closed orientable surface with euler characteristic $a$ | ℝ → ℝ | `(2 - χ)/2`, for an even `χ ≤ 2` |
+| total curvature of the closed orientable surface of genus $a$ | ℝ → ℝ | `4π(1 - g)` = `2πχ` (Gauss–Bonnet) |
+| gaussian curvature of the sphere of radius $a$ | ℝ → ℝ | `(LN - M²)/(EG - F²)` at every regular point of the parametrized sphere (`1/R²`) |
+| mean curvature of the sphere of radius $a$ | ℝ → ℝ | `(EN - 2FM + GL)/(2(EG - F²))`, the normal towards the centre (`1/R`) |
+| mean curvature of the cylinder of radius $a$ | ℝ → ℝ | the normal towards the axis (`1/(2R)`) |
+| surface area of the torus with radii $a$ and $b$ | ℝ → ℝ → ℝ | the Euclidean Hausdorff measure of the torus, for the distance `R` from the axis to the centre of the tube and the tube radius `r < R` (`4π²Rr`) |
+| gaussian curvature of the torus with radii $a$ and $b$ at the angle $c$ | ℝ → ℝ → ℝ → ℝ | at the points at the angle `θ` from the outer equator (`cos θ/(r(R + r cos θ))`) |
+
+## `graphcounts`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| number of edges of the complete graph on $a$ vertices | ℝ → ℝ | the edges of `⊤ : SimpleGraph (Fin n)` (`n(n-1)/2`) |
+| number of edges of the complete bipartite graph with parts of sizes $a$ and $b$ | ℝ → ℝ → ℝ | the edges of Mathlib `completeBipartiteGraph (Fin m) (Fin n)` (`mn`) |
+| number of edges of the hypercube of dimension $a$ | ℝ → ℝ | the edges of the graph of the words of `n` bits, adjacent when they differ in one bit (`n2^{n-1}`) |
+| number of labelled graphs on $a$ vertices | ℝ → ℝ | the simple graphs on `Fin n` (Mathlib `SimpleGraph`; `2^{n(n-1)/2}`) |
+| number of spanning trees of the complete graph on $a$ vertices | ℝ → ℝ | the subgraphs of `⊤ : SimpleGraph (Fin n)` with all its vertices that are trees (Mathlib `IsTree`; `n^{n-2}`, Cayley) |
+| number of spanning trees of the complete bipartite graph with parts of sizes $a$ and $b$ | ℝ → ℝ → ℝ | the spanning trees of `completeBipartiteGraph (Fin m) (Fin n)` (`m^{n-1}n^{m-1}`) |
+| number of spanning trees of the cycle on $a$ vertices | ℝ → ℝ | the spanning trees of Mathlib `cycleGraph n` (`n`) |
+| chromatic polynomial of the complete graph on $a$ vertices at $b$ | ℝ → ℝ → ℝ | the polynomial counting the colourings of `⊤ : SimpleGraph (Fin n)` (`k(k-1)⋯(k-n+1)`) |
+| chromatic polynomial of a tree on $a$ vertices at $b$ | ℝ → ℝ → ℝ | the chromatic polynomial that every tree on `Fin n` has (`k(k-1)^{n-1}`) |
+| chromatic polynomial of the cycle on $a$ vertices at $b$ | ℝ → ℝ → ℝ | the polynomial counting the colourings of `cycleGraph n` (`(k-1)^n + (-1)^n(k-1)`) |
+| number of edges of the turán graph on $a$ vertices with $b$ parts | ℝ → ℝ → ℝ | the edges of Mathlib `turanGraph n r`: the largest number of edges of a graph on `n` vertices without `K_{r+1}` (Turán) |
+| binomial bound on the ramsey number for $a$ and $b$ | ℝ → ℝ → ℝ | `\binom{s+t-2}{s-1}`: `R(s,t)` is at most this |
+
+## `kinematics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| displacement after time $a$ with initial velocity $b$ and acceleration $c$ | ℝ → ℝ → ℝ → ℝ | `ut + at²/2` |
+| velocity after time $a$ with initial velocity $b$ and acceleration $c$ | ℝ → ℝ → ℝ → ℝ | `u + at` |
+| stopping distance from speed $a$ at deceleration $b$ | ℝ → ℝ → ℝ | `u²/(2a)` |
+| centripetal acceleration at speed $a$ on a circle of radius $b$ | ℝ → ℝ → ℝ | `v²/r` |
+| period of uniform circular motion at speed $a$ on a circle of radius $b$ | ℝ → ℝ → ℝ | `2πr/v` |
+| velocity of the first body after an elastic collision of masses $a$ and $b$ with velocities $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `((m₁ - m₂)u₁ + 2m₂u₂)/(m₁ + m₂)` |
+| velocity of the second body after an elastic collision of masses $a$ and $b$ with velocities $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `((m₂ - m₁)u₂ + 2m₁u₁)/(m₁ + m₂)` |
+| velocity after a perfectly inelastic collision of masses $a$ and $b$ with velocities $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `(m₁u₁ + m₂u₂)/(m₁ + m₂)` |
+| kinetic energy lost in a perfectly inelastic collision of masses $a$ and $b$ with velocities $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `m₁m₂(u₁ - u₂)²/(2(m₁ + m₂))` |
+
+## `optics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| focal length by the lensmaker's equation for refractive index $a$ and radii $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `1/((n-1)(1/R₁ - 1/R₂))`, with signed radii |
+| image distance of a thin lens of focal length $a$ for the object distance $b$ | ℝ → ℝ → ℝ | `1/(1/f - 1/d_o)` (thin lens equation) |
+| magnification for the object distance $a$ and the image distance $b$ | ℝ → ℝ → ℝ | `-d_i/d_o` |
+| rayleigh angle for the wavelength $a$ and the aperture diameter $b$ | ℝ → ℝ → ℝ | `1.22λ/D` (small angles) |
+| angle of the $a$ th order of a grating for the wavelength $b$ and the spacing $c$ | ℝ → ℝ → ℝ → ℝ | the `θ ∈ [0, π/2]` with `d sin θ = mλ` |
+| angle of the $a$ th minimum of a single slit for the wavelength $b$ and the width $c$ | ℝ → ℝ → ℝ → ℝ | the `θ ∈ [0, π/2]` with `a sin θ = mλ` |
+| bragg angle of order $a$ for the wavelength $b$ and the spacing $c$ | ℝ → ℝ → ℝ → ℝ | the `θ ∈ [0, π/2]` with `2d sin θ = nλ` |
+| transmitted intensity for the intensity $a$ at the polarizer angle $b$ | ℝ → ℝ → ℝ | `I₀cos²θ` (Malus's law) |
+
+## `pharmacokinetics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| concentration at time $a$ after an intravenous dose $b$ with volume of distribution $c$ and elimination rate $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `(D/V)e^{-kt}` |
+| clearance for the elimination rate $a$ and the volume of distribution $b$ | ℝ → ℝ → ℝ | `kV` |
+| elimination half-life for the volume of distribution $a$ and the clearance $b$ | ℝ → ℝ → ℝ | `V log 2/CL` |
+| area under the curve of the dose $a$ with clearance $b$ | ℝ → ℝ → ℝ | `D/CL` |
+| average steady-state concentration of the dose $a$ every $b$ with bioavailability $c$ and clearance $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `FD/(CL τ)` |
+| accumulation factor for the elimination rate $a$ and the dosing interval $b$ | ℝ → ℝ → ℝ | `1/(1 - e^{-kτ})` |
+| loading dose for the target concentration $a$ with volume of distribution $b$ and bioavailability $c$ | ℝ → ℝ → ℝ → ℝ | `CV/F` |
+
+## `macroeconomics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| steady-state capital per worker of the solow model with saving rate $a$, population growth $b$, depreciation $c$ and capital share $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `(s/(n+δ))^{1/(1-α)}` |
+| steady-state output per worker of the solow model with saving rate $a$, population growth $b$, depreciation $c$ and capital share $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `(s/(n+δ))^{α/(1-α)}` |
+| golden-rule saving rate of the solow model with capital share $a$ | ℝ → ℝ | `α`: the saving rate that maximizes steady-state consumption |
+| harrod-domar growth rate for the saving rate $a$ and the capital-output ratio $b$ | ℝ → ℝ → ℝ | `s/v` |
+| real interest rate for the nominal rate $a$ and the inflation rate $b$ | ℝ → ℝ → ℝ | `(1+i)/(1+π) - 1` (Fisher equation) |
+| compound annual growth rate from $a$ to $b$ over $c$ years | ℝ → ℝ → ℝ → ℝ | `(b/a)^{1/n} - 1` |
+| money multiplier for the reserve ratio $a$ | ℝ → ℝ | `1/r` |
+| keynesian multiplier for the marginal propensity to consume $a$ | ℝ → ℝ | `1/(1-c)` |
+| taylor rule rate for the inflation $a$, the target inflation $b$, the output gap $c$ and the neutral real rate $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `r* + π + (π - π*)/2 + y/2` |
+
+## `acoustics`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| speed of sound in an ideal gas with adiabatic index $a$, gas constant $b$, temperature $c$ and molar mass $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `√(γRT/M)` |
+| sound intensity level of the intensity $a$ for the reference intensity $b$ | ℝ → ℝ → ℝ | `10 log₁₀(I/I₀)` in decibels |
+| sound pressure level of the pressure $a$ for the reference pressure $b$ | ℝ → ℝ → ℝ | `20 log₁₀(p/p₀)` in decibels |
+| intensity at distance $a$ from a point source of power $b$ | ℝ → ℝ → ℝ | `P/(4πr²)` |
+| frequency of the $a$ th resonance of a pipe of length $b$ open at both ends with sound speed $c$ | ℝ → ℝ → ℝ → ℝ | `nc/(2L)` |
+| frequency of the $a$ th resonance of a pipe of length $b$ closed at one end with sound speed $c$ | ℝ → ℝ → ℝ → ℝ | `(2n-1)c/(4L)` |
+| sabine reverberation time of a room of volume $a$ with absorption area $b$ | ℝ → ℝ → ℝ | `0.161 V/A` (in seconds, for metres) |
+
+## `ratings`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| elo expected score of a player rated $a$ against a player rated $b$ | ℝ → ℝ → ℝ | `1/(1 + 10^{(R_b - R_a)/400})` |
+| elo update of the rating $a$ with factor $b$ for the score $c$ and the expected score $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `R + K(S - E)` |
+| bradley-terry probability that the strength $a$ beats the strength $b$ | ℝ → ℝ → ℝ | `a/(a+b)` |
+| logistic win probability for the rating difference $a$ with scale $b$ | ℝ → ℝ → ℝ | `1/(1 + e^{-d/s})` |
+| pythagorean expectation for $a$ points scored and $b$ points allowed with exponent $c$ | ℝ → ℝ → ℝ → ℝ | `S^x/(S^x + A^x)` |
+
+## `learning`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| sigmoid function | ℝ → ℝ | `x ↦ 1/(1 + e^{-x})` |
+| rectified linear unit | ℝ → ℝ | `x ↦ max(x, 0)` |
+| softplus function | ℝ → ℝ | `x ↦ log(1 + e^x)` |
+| binary cross-entropy of the prediction $a$ for the label $b$ | ℝ → ℝ → ℝ | `-(y log p + (1-y) log(1-p))` |
+| hinge loss of the score $a$ for the label $b$ | ℝ → ℝ → ℝ | `max(0, 1 - ys)` for a label `y = ±1` |
+| precision for $a$ true positives and $b$ false positives | ℝ → ℝ → ℝ | `TP/(TP + FP)` |
+| recall for $a$ true positives and $b$ false negatives | ℝ → ℝ → ℝ | `TP/(TP + FN)` |
+| f1 score for $a$ true positives, $b$ false positives and $c$ false negatives | ℝ → ℝ → ℝ → ℝ | `2TP/(2TP + FP + FN)` |
+| classification accuracy for $a$ true positives, $b$ true negatives, $c$ false positives and $d$ false negatives | ℝ → ℝ → ℝ → ℝ → ℝ | `(TP + TN)/(TP + TN + FP + FN)` |
+| matthews correlation coefficient for $a$ true positives, $b$ true negatives, $c$ false positives and $d$ false negatives | ℝ → ℝ → ℝ → ℝ → ℝ | `(TP·TN - FP·FN)/√((TP+FP)(TP+FN)(TN+FP)(TN+FN))` |
+
+## `calendar`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| leap year | ℝ | an integer divisible by `4`, and by `400` if it is divisible by `100` |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| leap year | ℝ | divisible by `4`, and by `400` if divisible by `100` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| number of days of the year $a$ | ℝ → ℝ | `366` for a leap year, `365` otherwise |
+| number of days of month $a$ of the year $b$ | ℝ → ℝ → ℝ | `28` to `31` |
+| day of the week of the day $a$ of month $b$ of the year $c$ | ℝ → ℝ → ℝ → ℝ | Zeller's congruence: `0` for Saturday, `1` for Sunday, …, `6` for Friday |
+| number of leap years up to the year $a$ | ℝ → ℝ | `⌊y/4⌋ - ⌊y/100⌋ + ⌊y/400⌋` |
+
+## `crystallography`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| interplanar spacing of the cubic lattice with constant $a$ for the miller indices $b$, $c$ and $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `a/√(h² + k² + l²)` |
+| packing fraction of the simple cubic lattice | ℝ | `π/6` |
+| packing fraction of the body-centred cubic lattice | ℝ | `√3π/8` |
+| packing fraction of the face-centred cubic lattice | ℝ | `√2π/6` |
+| coordination number of the simple cubic lattice | ℝ | `6` |
+| coordination number of the body-centred cubic lattice | ℝ | `8` |
+| coordination number of the face-centred cubic lattice | ℝ | `12` |
+| number of atoms per unit cell of the body-centred cubic lattice | ℝ | `2` |
+| number of atoms per unit cell of the face-centred cubic lattice | ℝ | `4` |
+| nearest-neighbour distance of the body-centred cubic lattice with constant $a$ | ℝ → ℝ | `√3a/2` |
+| nearest-neighbour distance of the face-centred cubic lattice with constant $a$ | ℝ → ℝ | `a/√2` |
+
+## `mapprojections`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| mercator ordinate of the latitude $a$ | ℝ → ℝ | `log tan(π/4 + φ/2)` |
+| mercator scale factor at the latitude $a$ | ℝ → ℝ | `sec φ` |
+| latitude of the mercator ordinate $a$ | ℝ → ℝ | `2 arctan(e^y) - π/2` (the Gudermannian function): the `φ ∈ (-π/2, π/2)` whose Mercator ordinate is `y` |
+| lambert equal-area ordinate of the latitude $a$ | ℝ → ℝ | `sin φ` |
+| sinusoidal abscissa of the point with latitude $a$ and longitude $b$ | ℝ → ℝ → ℝ | `λ cos φ` |
+| stereographic abscissa of the point with latitude $a$ and longitude $b$ | ℝ → ℝ → ℝ | `2 cos φ sin λ/(1 + cos φ cos λ)` |
+| stereographic ordinate of the point with latitude $a$ and longitude $b$ | ℝ → ℝ → ℝ | `2 sin φ/(1 + cos φ cos λ)` |
+
+## `music`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| frequency of the $a$ th piano key | ℝ → ℝ | `440 · 2^{(n-49)/12}`: the 49th key is A4 at 440 Hz |
+| frequency of $a$ semitones above $b$ | ℝ → ℝ → ℝ | `f · 2^{k/12}` (equal temperament) |
+| interval in cents from $a$ to $b$ | ℝ → ℝ → ℝ | `1200 log₂(g/f)` |
+| pythagorean comma | ℝ | `3¹²/2¹⁹`: twelve fifths over seven octaves |
+| syntonic comma | ℝ | `81/80` |
+| ratio of $a$ steps of the equal temperament with $b$ steps per octave | ℝ → ℝ → ℝ | `2^{k/n}` |
+| midi note number of the frequency $a$ | ℝ → ℝ | `69 + 12 log₂(f/440)` |
+
+## `fixedincome`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| price of a bond with face value $a$, coupon rate $b$ and yield $c$ maturing in $d$ periods | ℝ → ℝ → ℝ → ℝ → ℝ | `cF∑_{k=1}^{n}(1+y)^{-k} + F(1+y)^{-n}` |
+| macaulay duration of a bond with face value $a$, coupon rate $b$ and yield $c$ maturing in $d$ periods | ℝ → ℝ → ℝ → ℝ → ℝ | the present-value weighted mean time of the payments, in periods |
+| modified duration of a bond with face value $a$, coupon rate $b$ and yield $c$ maturing in $d$ periods | ℝ → ℝ → ℝ → ℝ → ℝ | `D/(1+y)` |
+| current yield of a bond with face value $a$ and coupon rate $b$ at the price $c$ | ℝ → ℝ → ℝ → ℝ | `cF/P` |
+| value of a perpetuity paying $a$ at the rate $b$ | ℝ → ℝ → ℝ | `C/r` |
+| value of a growing perpetuity paying $a$ at the rate $b$ with growth $c$ | ℝ → ℝ → ℝ → ℝ | `C/(r-g)` (Gordon) |
+| effective annual rate of the nominal rate $a$ compounded $b$ times a year | ℝ → ℝ → ℝ | `(1 + r/m)^m - 1` |
+| payment of a loan of $a$ over $b$ periods at the rate $c$ | ℝ → ℝ → ℝ → ℝ | `Lr/(1 - (1+r)^{-n})` |
+| balance of a loan of $a$ after $b$ payments of $c$ at the rate $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `L(1+r)^k - A((1+r)^k - 1)/r` |
+
+## `options`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| payoff of a call with strike $a$ at the price $b$ | ℝ → ℝ → ℝ | `max(S - K, 0)` |
+| payoff of a put with strike $a$ at the price $b$ | ℝ → ℝ → ℝ | `max(K - S, 0)` |
+| forward price of a stock with price $a$ for maturity $b$ at the rate $c$ | ℝ → ℝ → ℝ → ℝ | `Se^{rT}` |
+| put price by put-call parity for the call price $a$, the stock price $b$, the strike $c$, the maturity $d$ and the rate $e$ | ℝ → ℝ → ℝ → ℝ → ℝ → ℝ | `C - S + Ke^{-rT}` |
+| risk-neutral probability of the binomial model with rate $a$, up factor $b$ and down factor $c$ over a step $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | `(e^{rΔt} - d)/(u - d)` |
+| cox-ross-rubinstein up factor for the volatility $a$ over a step $b$ | ℝ → ℝ → ℝ | `e^{σ√Δt}` |
+| one-step binomial price with values $a$ and $b$ for the risk-neutral probability $c$, the rate $d$ and the step $e$ | ℝ → ℝ → ℝ → ℝ → ℝ → ℝ | `e^{-rΔt}(q f_u + (1-q) f_d)` |
+
+## `poissonprocesses`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| probability of $a$ arrivals by time $b$ at rate $c$ | ℝ → ℝ → ℝ → ℝ | the probability that `N_t = k` (`e^{-λt}(λt)^k/k!`) |
+| probability of an arrival by time $a$ at rate $b$ | ℝ → ℝ → ℝ | the probability that `N_t ≥ 1` (`1 - e^{-λt}`) |
+| expected waiting time for the $a$ th arrival at rate $b$ | ℝ → ℝ → ℝ | the expectation of the `k`th arrival time (`k/λ`, Erlang) |
+| probability that the $a$ th arrival comes after time $b$ at rate $c$ | ℝ → ℝ → ℝ → ℝ | (`∑_{j=0}^{k-1} e^{-λt}(λt)^j/j!`) |
+| rate of the process with rate $a$ thinned with probability $b$ | ℝ → ℝ → ℝ | the mean number of kept arrivals by time `1`, each arrival kept with probability `p` (`pλ`) |
+| mean of the compound poisson sum at time $a$ with rate $b$ and jump mean $c$ | ℝ → ℝ → ℝ → ℝ | the expectation of the sum of independent jumps with mean `μ` at the arrivals by `t` (`λtμ`) |
+| variance of the compound poisson sum at time $a$ with rate $b$, jump mean $c$ and jump variance $d$ | ℝ → ℝ → ℝ → ℝ → ℝ | for every law of the jumps with mean `μ` and variance `σ²` (`λt(σ² + μ²)`) |
+
+## `surveysampling`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| sample size for a proportion $a$ with margin of error $b$ at critical value $c$ | ℝ → ℝ → ℝ → ℝ | `z²p(1-p)/e²` |
+| sample size for a mean with standard deviation $a$ and margin of error $b$ at critical value $c$ | ℝ → ℝ → ℝ → ℝ | `(zσ/e)²` |
+| sample size $a$ corrected for a population of $b$ | ℝ → ℝ → ℝ | `n₀/(1 + (n₀ - 1)/N)` |
+| finite population correction for a sample of $a$ from a population of $b$ | ℝ → ℝ → ℝ | `√((N-n)/(N-1))` |
+| margin of error for a proportion $a$ with sample size $b$ at critical value $c$ | ℝ → ℝ → ℝ → ℝ | `z√(p(1-p)/n)` |
+| design effect of clusters of size $a$ with intraclass correlation $b$ | ℝ → ℝ → ℝ | `1 + (m-1)ρ` |
+| effective sample size of $a$ observations with design effect $b$ | ℝ → ℝ → ℝ | `n/deff` |
+| sampling fraction of a sample of $a$ from a population of $b$ | ℝ → ℝ → ℝ | `n/N` |
+
+## `convergence`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| number of bisection steps for an interval of length $a$ and tolerance $b$ | ℝ → ℝ → ℝ | `⌈log₂(L/ε)⌉`: the steps after which the bracketing interval is shorter than `ε` |
+| number of steps of a contraction with constant $a$ from the error $b$ to the tolerance $c$ | ℝ → ℝ → ℝ → ℝ | `⌈log(ε/e₀)/log q⌉` |
+| richardson extrapolation of the approximations $a$ and $b$ of order $c$ | ℝ → ℝ → ℝ → ℝ | `(2^p A(h/2) - A(h))/(2^p - 1)` for `A(h)` and `A(h/2)` |
+| aitken extrapolation of $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `x - (y-x)²/(z - 2y + x)` (Aitken's Δ²) |
+| estimated order of convergence from the errors $a$, $b$ and $c$ | ℝ → ℝ → ℝ → ℝ | `log(e₂/e₁)/log(e₁/e₀)` |
+| number of correct significant digits of $a$ as an approximation of $b$ | ℝ → ℝ → ℝ | `-log₁₀(\|x̂ - x\|/\|x\|)` |
+
+## `finitefields`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| prime power | ℝ | `p^k` for a prime `p` and an integer `k ≥ 1` |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| prime power | ℝ | `p^k` for a prime `p` and an integer `k ≥ 1` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| order of the general linear group of degree $a$ over the field with $b$ elements | ℝ → ℝ → ℝ | the invertible matrices of order `n` over Mathlib `GaloisField p k`, `q = p^k` (`∏_{k=0}^{n-1}(q^n - q^k)`) |
+| order of the special linear group of degree $a$ over the field with $b$ elements | ℝ → ℝ → ℝ | the matrices of determinant `1` (Mathlib `Matrix.SpecialLinearGroup`; `\|GL_n(F_q)\|/(q-1)`) |
+| number of square matrices of order $a$ over the field with $b$ elements | ℝ → ℝ → ℝ | the matrices `Fin n × Fin n` over `F_q` (`q^{n²}`) |
+| number of $a$-dimensional subspaces of a space of dimension $b$ over the field with $c$ elements | ℝ → ℝ → ℝ → ℝ | the subspaces of `Fin n → F_q` of dimension `k` (the Gaussian binomial coefficient `∏_{i=0}^{k-1}(q^{n-i} - 1)/(q^{i+1} - 1)` for `k ≤ n`) |
+| number of points of the projective space of dimension $a$ over the field with $b$ elements | ℝ → ℝ → ℝ | the lines of `Fin (n+1) → F_q` (Mathlib `Projectivization`; `(q^{n+1} - 1)/(q - 1)`) |
+| number of primitive elements of the field with $a$ elements | ℝ → ℝ | the generators of the multiplicative group of `F_q` (`φ(q - 1)`) |
+
+## `liealgebras`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| dimension of the special linear lie algebra of rank $a$ | ℝ → ℝ | `n² + 2n` (`A_n`) |
+| dimension of the odd orthogonal lie algebra of rank $a$ | ℝ → ℝ | `n(2n+1)` (`B_n`) |
+| dimension of the symplectic lie algebra of rank $a$ | ℝ → ℝ | `n(2n+1)` (`C_n`) |
+| dimension of the even orthogonal lie algebra of rank $a$ | ℝ → ℝ | `n(2n-1)` (`D_n`) |
+| number of positive roots of the special linear lie algebra of rank $a$ | ℝ → ℝ | `n(n+1)/2` |
+| number of positive roots of the odd orthogonal lie algebra of rank $a$ | ℝ → ℝ | `n²` |
+| number of positive roots of the symplectic lie algebra of rank $a$ | ℝ → ℝ | `n²` |
+| number of positive roots of the even orthogonal lie algebra of rank $a$ | ℝ → ℝ | `n(n-1)` |
+| coxeter number of the special linear lie algebra of rank $a$ | ℝ → ℝ | `n+1` |
+| coxeter number of the odd orthogonal lie algebra of rank $a$ | ℝ → ℝ | `2n` |
+| coxeter number of the symplectic lie algebra of rank $a$ | ℝ → ℝ | `2n` |
+| coxeter number of the even orthogonal lie algebra of rank $a$ | ℝ → ℝ | `2n-2` |
+
+## `words`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| number of words of length $a$ over $b$ letters | ℝ → ℝ → ℝ | the words `Fin n → Fin k` (`k^n`) |
+| number of palindromes of length $a$ over $b$ letters | ℝ → ℝ → ℝ | the words of length `n` that read the same backwards (`k^{⌈n/2⌉}`) |
+| number of words of length $a$ over $b$ letters with no two equal adjacent letters | ℝ → ℝ → ℝ | the words of length `n` whose adjacent letters differ (`k(k-1)^{n-1}`) |
+| number of binary words of length $a$ without two consecutive ones | ℝ → ℝ | the words `Fin n → Bool` without two adjacent `true` (`F_{n+2}`) |
+| number of necklaces of length $a$ over $b$ colours | ℝ → ℝ → ℝ | the classes of the cyclic words `ZMod n → Fin k` under rotation (`(1/n)∑_{i=1}^{n} k^{gcd(i,n)}`, Burnside) |
+| number of de bruijn sequences of order $a$ over $b$ letters | ℝ → ℝ → ℝ | the cyclic words of length `k^n` in which every word of length `n` occurs exactly once, up to rotation (`(k!)^{k^{n-1}}/k^n`, BEST) |
+
+## `orbits`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| orbital speed at distance $a$ on an orbit with semi-major axis $b$ for the gravitational parameter $c$ | ℝ → ℝ → ℝ → ℝ | `√(μ(2/r - 1/a))` (vis-viva equation), for `r ≤ 2a` |
+| periapsis distance of an orbit with semi-major axis $a$ and eccentricity $b$ | ℝ → ℝ → ℝ | `a(1-e)` |
+| apoapsis distance of an orbit with semi-major axis $a$ and eccentricity $b$ | ℝ → ℝ → ℝ | `a(1+e)` |
+| specific orbital energy of an orbit with semi-major axis $a$ for the gravitational parameter $b$ | ℝ → ℝ → ℝ | `-μ/(2a)` |
+| first burn of the hohmann transfer from radius $a$ to radius $b$ for the gravitational parameter $c$ | ℝ → ℝ → ℝ → ℝ | `√(μ/r₁)(√(2r₂/(r₁+r₂)) - 1)` |
+| second burn of the hohmann transfer from radius $a$ to radius $b$ for the gravitational parameter $c$ | ℝ → ℝ → ℝ → ℝ | `√(μ/r₂)(1 - √(2r₁/(r₁+r₂)))` |
+| synodic period of the periods $a$ and $b$ | ℝ → ℝ → ℝ | `1/\|1/T₁ - 1/T₂\|` |
+| hill radius of a body of mass $a$ orbiting a mass $b$ at distance $c$ | ℝ → ℝ → ℝ → ℝ | `a(m/(3M))^{1/3}` |
+
+## `variograms`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| spherical variogram with sill $a$ and range $b$ | ℝ → ℝ → ℝ → ℝ | `h ↦ c(3h/(2a) - h³/(2a³))` for `\|h\| ≤ a`, `c` beyond |
+| exponential variogram with sill $a$ and range $b$ | ℝ → ℝ → ℝ → ℝ | `h ↦ c(1 - e^{-\|h\|/a})` |
+| gaussian variogram with sill $a$ and range $b$ | ℝ → ℝ → ℝ → ℝ | `h ↦ c(1 - e^{-h²/a²})` |
+| exponential covariance with sill $a$ and range $b$ | ℝ → ℝ → ℝ → ℝ | `h ↦ c e^{-\|h\|/a}` |
+| power variogram with coefficient $a$ and exponent $b$ | ℝ → ℝ → ℝ → ℝ | `h ↦ c\|h\|^α`, `0 < α < 2` |
+| variogram $a$ with nugget $b$ | (ℝ → ℝ) → ℝ → ℝ → ℝ | `h ↦ c₀ + γ(h)` for `h ≠ 0`, `0` at `0` |
+| practical range of the exponential variogram with range $a$ | ℝ → ℝ | `3a`: the lag where it reaches 95% of the sill |
+
+## `traffic`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| greenshields speed at density $a$ with free-flow speed $b$ and jam density $c$ | ℝ → ℝ → ℝ → ℝ | `v_f(1 - k/k_j)` |
+| greenshields flow at density $a$ with free-flow speed $b$ and jam density $c$ | ℝ → ℝ → ℝ → ℝ | `v_f k(1 - k/k_j)` |
+| capacity of a road with free-flow speed $a$ and jam density $b$ | ℝ → ℝ → ℝ | `v_f k_j/4` (Greenshields) |
+| critical density for the jam density $a$ | ℝ → ℝ | `k_j/2` (Greenshields) |
+| uncongested speed at flow $a$ with free-flow speed $b$ and capacity $c$ | ℝ → ℝ → ℝ → ℝ | `(v_f/2)(1 + √(1 - q/q_max))` (Greenshields) |
+| headway at flow $a$ | ℝ → ℝ | `1/q` |
+| spacing at density $a$ | ℝ → ℝ | `1/k` |
+
+## `geometricprobability`
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| expected distance between two random points in the unit interval | ℝ | `∫₀¹∫₀¹ \|x - y\| dx dy` (which is `1/3`) |
+| expected distance between two random points in the unit square | ℝ | `∫_{[0,1]⁴} \|P - Q\|` (which is `(2 + √2 + 5 log(1 + √2))/15`) |
+| expected distance between two random points in the unit disk | ℝ | `(1/π²)∫_{D×D} \|P - Q\|` (which is `128/(45π)`) |
+| expected area of a triangle with random vertices in the unit square | ℝ | `∫_{[0,1]⁶} area(PQR)` (which is `11/144`) |
+| probability that three random points on a circle form an acute triangle | ℝ | `(2π)^{-3}` times the measure of the angles `(α, β, γ) ∈ [0, 2π)³` whose points form an acute triangle (which is `1/4`) |
+
+## `randomvariables`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| random variable | $\mathrm{RV}$ | a measurable function of the outcome (Mathlib `Measurable`), on `[0,1]` with Lebesgue measure |
+| real random variable | $\mathrm{RV}$ | (Mathlib `Measurable`) |
+| real-valued random variable | $\mathrm{RV}$ | (Mathlib `Measurable`) |
+| event | ℝ → Prop | a set of outcomes, whose probability is `P(A)` |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| nonnegative | $\mathrm{RV}$ | `X ≥ 0` almost surely |
+| non-negative | $\mathrm{RV}$ | `X ≥ 0` almost surely |
+| positive | $\mathrm{RV}$ | `X > 0` almost surely |
+| with values in $x$ | $\mathrm{RV}$ | `X ∈ S` almost surely |
+| integrable | $\mathrm{RV}$ | `𝔼\|X\| < ∞` (Mathlib `Integrable`) |
+| square-integrable | $\mathrm{RV}$ | `𝔼[X²] < ∞` (Mathlib `MemLp X 2`) |
+| bounded | $\mathrm{RV}$ | `\|X\| ≤ c` almost surely, for some `c` |
+| normally distributed | $\mathrm{RV}$ | with a normal distribution |
+| exponentially distributed | $\mathrm{RV}$ | with an exponential distribution |
+| poisson distributed | $\mathrm{RV}$ | with a Poisson distribution |
+| uniformly distributed | $\mathrm{RV}$ | uniform on some `[a,b]` |
+| standard normal | $\mathrm{RV}$ | with the distribution `N(0,1)` |
+| normal | $\mathrm{RV}$ | with a normal distribution `N(μ,σ²)`, `σ² > 0` |
+| gaussian | $\mathrm{RV}$ | with a normal distribution |
+| exponential | $\mathrm{RV}$ | with an exponential distribution |
+| poisson | $\mathrm{RV}$ | with a Poisson distribution |
+| bernoulli | $\mathrm{RV}$ | with values `0` and `1` |
+| binomial | $\mathrm{RV}$ | with a binomial distribution |
+| with finite mean | $\mathrm{RV}$ | `𝔼\|X\| < ∞` |
+| with finite expectation | $\mathrm{RV}$ | `𝔼\|X\| < ∞` |
+| with finite variance | $\mathrm{RV}$ | `𝔼[X²] < ∞` |
+| with finite second moment | $\mathrm{RV}$ | `𝔼[X²] < ∞` |
+| with mean zero | $\mathrm{RV}$ | `𝔼X = 0` |
+| with zero mean | $\mathrm{RV}$ | `𝔼X = 0` |
+| with mean $x$ | $\mathrm{RV}$ | `𝔼X = μ` |
+| with expectation $x$ | $\mathrm{RV}$ | `𝔼X = μ` |
+| with expected value $x$ | $\mathrm{RV}$ | `𝔼X = μ` |
+| with variance $x$ | $\mathrm{RV}$ | `Var X = σ²` |
+| with finite variance $x$ | $\mathrm{RV}$ | `Var X = σ² < ∞` |
+| with finite mean $x$ | $\mathrm{RV}$ | `𝔼X = μ` |
+| with mean $x$ and variance $a$ | $\mathrm{RV}$ | `𝔼X = μ`, `Var X = σ²` |
+| normally distributed with mean $x$ and variance $a$ | $\mathrm{RV}$ | `N(μ,σ²)`, `σ² > 0` |
+| with a normal distribution with mean $x$ and variance $a$ | $\mathrm{RV}$ | `N(μ,σ²)` |
+| with the normal distribution with mean $x$ and variance $a$ | $\mathrm{RV}$ | `N(μ,σ²)` |
+| standard normally distributed | $\mathrm{RV}$ | `N(0,1)` |
+| with a standard normal distribution | $\mathrm{RV}$ | `N(0,1)` |
+| with the standard normal distribution | $\mathrm{RV}$ | `N(0,1)` |
+| exponentially distributed with rate $x$ | $\mathrm{RV}$ | `P(X ≤ t) = 1 - e^{-λt}`, `t ≥ 0` |
+| exponentially distributed with parameter $x$ | $\mathrm{RV}$ | the rate `λ` |
+| with an exponential distribution with rate $x$ | $\mathrm{RV}$ | `P(X ≤ t) = 1 - e^{-λt}` |
+| with an exponential distribution with parameter $x$ | $\mathrm{RV}$ | the rate `λ` |
+| uniformly distributed on $[x,a]$ | $\mathrm{RV}$ | `P(X ≤ t) = (t-a)/(b-a)` on `[a,b]` |
+| with a uniform distribution on $[x,a]$ | $\mathrm{RV}$ | on `[a,b]` |
+| with the uniform distribution on $[x,a]$ | $\mathrm{RV}$ | on `[a,b]` |
+| poisson distributed with parameter $x$ | $\mathrm{RV}$ | `P(X = k) = e^{-λ}λ^k/k!` |
+| poisson distributed with mean $x$ | $\mathrm{RV}$ | `P(X = k) = e^{-λ}λ^k/k!` |
+| with a poisson distribution with parameter $x$ | $\mathrm{RV}$ | `P(X = k) = e^{-λ}λ^k/k!` |
+| with a poisson distribution with mean $x$ | $\mathrm{RV}$ | `P(X = k) = e^{-λ}λ^k/k!` |
+| bernoulli distributed with parameter $x$ | $\mathrm{RV}$ | `P(X = 1) = p`, `P(X = 0) = 1-p` |
+| with a bernoulli distribution with parameter $x$ | $\mathrm{RV}$ | `P(X = 1) = p`, `P(X = 0) = 1-p` |
+| binomially distributed with parameters $x$ and $a$ | $\mathrm{RV}$ | `P(X = k) = C(n,k)pᵏ(1-p)ⁿ⁻ᵏ` |
+| with a binomial distribution with parameters $x$ and $a$ | $\mathrm{RV}$ | `P(X = k) = C(n,k)pᵏ(1-p)ⁿ⁻ᵏ` |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| expectation of $a$ | $\mathrm{RV}$ → ℝ | `𝔼X`, for an integrable `X` |
+| expected value of $a$ | $\mathrm{RV}$ → ℝ | `𝔼X` |
+| standard deviation of $a$ | $\mathrm{RV}$ → ℝ | `√Var X` |
+| probability of $a$ | (ℝ → Prop) → ℝ | `P(A)` |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| $\operatorname{@at}$ | $\mathrm{RV}$ | the value at an outcome, inside `\mathbb{E}[…]` and `P(…)` |
+
+## `randomvectors`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| vector | $\mathrm{Vec}$ | a real vector of some dimension (Mathlib `Fin n → ℝ`) |
+| unit vector | $\mathrm{Vec}$ | of norm 1 |
+| matrix | $\mathrm{Mat}$ | a real `m × n` matrix, `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| real matrix | $\mathrm{Mat}$ | `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| square matrix | $\mathrm{Mat}$ | an `n × n` matrix, `n ≥ 1` |
+| eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` (Mathlib `Module.End.HasEigenvalue`) |
+| real eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` |
+| eigenvector | $\mathrm{Mat}$ | of an `n × n` matrix `A`: a nonzero `n × 1` matrix `v` with `Av = λv` for a real `λ` (Mathlib `Module.End.HasEigenvector`) |
+| complex number | $\mathbb{C}$ | a complex number (Mathlib `ℂ`) |
+| entire function | $\mathbb{C}$ → $\mathbb{C}$ | complex differentiable at every point (Mathlib `Differentiable ℂ`) |
+| subset $x$ of $\mathbb{C}$ | $\mathbb{C}$ → Prop | a set of complex numbers |
+| set of complex numbers | $\mathbb{C}$ → Prop | (Mathlib `Set ℂ`) |
+| polynomial with complex coefficients | $\mathbb{C}$ → $\mathbb{C}$ | a polynomial function `z ↦ p(z)` for some `p ∈ ℂ[X]` (Mathlib `Polynomial.eval`) |
+| complex polynomial | $\mathbb{C}$ → $\mathbb{C}$ | a polynomial with complex coefficients (Mathlib `Polynomial ℂ`) |
+| domain in $\mathbb{C}$ | $\mathbb{C}$ → Prop | an open connected set of complex numbers |
+| random vector | $\mathrm{RVec}$ | a function of the outcome, on `[0,1]` with Lebesgue measure, into the real vectors of one dimension, with measurable coordinates (Mathlib `Measurable`) |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| nonzero | $\mathrm{Vec}$ | not the zero vector |
+| unit | $\mathrm{Vec}$ | of norm 1 |
+| in $\mathbb{R}^x$ | $\mathrm{Vec}$ | of dimension `n` |
+| in $\mathbb{R}^{x}$ | $\mathrm{Vec}$ | of dimension `n` |
+| of dimension $x$ | $\mathrm{Vec}$ | in `ℝⁿ` |
+| orthogonal to $x$ | $\mathrm{Vec}$ | of the same dimension, with inner product 0 |
+| parallel to $x$ | $\mathrm{Vec}$ | of the same dimension, one a multiple of the other |
+| square | $\mathrm{Mat}$ | `n × n` |
+| real | $\mathrm{Mat}$ | a matrix of real numbers (every matrix is) |
+| symmetric | $\mathrm{Mat}$ | `Aᵀ = A` (Mathlib `Matrix.IsSymm`) |
+| skew-symmetric | $\mathrm{Mat}$ | `Aᵀ = -A` |
+| orthogonal | $\mathrm{Mat}$ | `AᵀA = I` |
+| invertible | $\mathrm{Mat}$ | square, with `det A ≠ 0` |
+| nonsingular | $\mathrm{Mat}$ | square, with `det A ≠ 0` |
+| singular | $\mathrm{Mat}$ | square, with `det A = 0` |
+| positive definite | $\mathrm{Mat}$ | `xᵀAx > 0` for `x ≠ 0`, and symmetric (Mathlib `Matrix.PosDef`) |
+| positive semidefinite | $\mathrm{Mat}$ | `xᵀAx ≥ 0`, and symmetric (Mathlib `Matrix.PosSemidef`) |
+| diagonal | $\mathrm{Mat}$ | square, zero off the diagonal |
+| upper triangular | $\mathrm{Mat}$ | square, zero below the diagonal |
+| lower triangular | $\mathrm{Mat}$ | square, zero above the diagonal |
+| nilpotent | $\mathrm{Mat}$ | square, `A^k = 0` for some `k` (Mathlib `IsNilpotent`) |
+| idempotent | $\mathrm{Mat}$ | square, `A² = A` |
+| stochastic | $\mathrm{Mat}$ | square, nonnegative entries, rows summing to `1` |
+| diagonalizable | $\mathrm{Mat}$ | `P⁻¹AP` diagonal for an invertible real `P` |
+| with $x$ distinct eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues (Mathlib `Module.End.HasEigenvalue`) |
+| with $x$ distinct real eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues |
+| orthogonally diagonalizable | $\mathrm{Mat}$ | `QᵀAQ` diagonal for an orthogonal `Q` |
+| similar to $x$ | $\mathrm{Mat}$ | `B = P⁻¹AP` for an invertible `P` |
+| $x\timesa$ | $\mathrm{Mat}$ | of size `m × n` |
+| of size $x\timesa$ | $\mathrm{Mat}$ | `m × n` |
+| of order $x$ | $\mathrm{Mat}$ | `n × n` |
+| of rank $x$ | $\mathrm{Mat}$ | (Mathlib `Matrix.rank`) |
+| entire | $\mathbb{C}$ → $\mathbb{C}$ | complex differentiable at every point (Mathlib `Differentiable ℂ`) |
+| bounded | $\mathbb{C}$ → $\mathbb{C}$ | `‖f(z)‖ ≤ M` for all `z` |
+| constant | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = f(w)` for all `z`, `w` |
+| nonconstant | $\mathbb{C}$ → $\mathbb{C}$ | not constant |
+| holomorphic on $x$ | $\mathbb{C}$ → $\mathbb{C}$ | complex differentiable at the points of `U` (Mathlib `DifferentiableOn ℂ`) |
+| holomorphic | $\mathbb{C}$ → $\mathbb{C}$ | on the domain of the signature `f\colon U\to\mathbb{C}` (Mathlib `DifferentiableOn ℂ`) |
+| with a root in $x$ | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some `z ∈ U` (also `has a root in $U$`) |
+| with a zero in $x$ | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some `z ∈ U` |
+| with a root | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some complex number `z` |
+| with a complex root | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some complex number `z` (also `has a complex root`) |
+| nonzero | $\mathbb{C}$ | `z ≠ 0` |
+| real | $\mathbb{C}$ | `Im z = 0` |
+| of modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
+| with modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
+| without zeros | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) ≠ 0` for every complex number `z` (also `has no zeros`) |
+| open | $\mathbb{C}$ → Prop | (Mathlib `IsOpen`) |
+| connected | $\mathbb{C}$ → Prop | nonempty, and connected (Mathlib `IsConnected`) |
+| $x$-dimensional | $\mathrm{RVec}$ | with values in `ℝᵈ` |
+| in $\mathbb{R}^x$ | $\mathrm{RVec}$ | of dimension `d` |
+| in $\mathbb{R}^{x}$ | $\mathrm{RVec}$ | of dimension `d` |
+| of dimension $x$ | $\mathrm{RVec}$ | with values in `ℝᵈ` |
+| integrable | $\mathrm{RVec}$ | every coordinate is integrable (Mathlib `Integrable`) |
+| independent of $x$ | $\mathrm{RVec}$ | `P(X ≤ s, Y ≤ t) = P(X ≤ s) P(Y ≤ t)` for all vectors `s`, `t`, coordinatewise (Mathlib `IndepFun`) |
+| equal in distribution to $x$ | $\mathrm{RVec}$ | the same dimension and the same joint distribution function (Mathlib `IdentDistrib`) |
+| with the same distribution as $x$ | $\mathrm{RVec}$ | the same dimension and the same joint distribution function |
+| with joint distribution function $x$ | $\mathrm{RVec}$ | `P(X ≤ t) = F(t)` for every vector `t` of the dimension of `X`, coordinatewise (Mathlib `HasLaw`, by the distribution function) |
+| with characteristic function $x$ | $\mathrm{RVec}$ | `E[e^{i⟨t,X⟩}] = φ(t)` for every vector `t` of the dimension of `X` (Mathlib `charFun`) |
+
+| Adjective | Of | Meaning |
+| --- | --- | --- |
+| holomorphic [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | on the domain of its signature, or on the set after `on` (Mathlib `DifferentiableOn ℂ`) |
+| bounded [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | `‖f(z)‖ ≤ M` on the domain |
+| constant [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | the same value at any two points of the domain |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| dimension of $a$ | $\mathrm{Vec}$ → ℝ | `n`, for a vector in `ℝⁿ` |
+| norm of $a$ | $\mathrm{Vec}$ → ℝ | the Euclidean norm (Mathlib `EuclideanSpace`) |
+| length of $a$ | $\mathrm{Vec}$ → ℝ | the Euclidean norm |
+| inner product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | `∑ xᵢyᵢ`, of vectors of the same dimension (Mathlib `inner`) |
+| dot product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | `∑ xᵢyᵢ`, of vectors of the same dimension |
+| $a$ th coordinate of $b$ | ℝ → $\mathrm{Vec}$ → ℝ | `xᵢ`, for `1 ≤ i ≤ n` |
+| distance between $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | `‖x - y‖`, of vectors of the same dimension |
+| angle between $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | in `[0, π]`, of nonzero vectors of the same dimension (Mathlib `InnerProductGeometry.angle`) |
+| cross product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → $\mathrm{Vec}$ | of vectors of dimension 3 (Mathlib `crossProduct`) |
+| zero vector of dimension $a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| zero vector in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| $a$ th standard basis vector of dimension $b$ | ℝ → ℝ → $\mathrm{Vec}$ | `eᵢ ∈ ℝⁿ`, for `1 ≤ i ≤ n` |
+| sum of the coordinates of $a$ | $\mathrm{Vec}$ → ℝ | `∑ xᵢ` |
+| set of vectors in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
+| set of vectors of dimension $a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
+| number of rows of $a$ | $\mathrm{Mat}$ → ℝ | `m` |
+| number of columns of $a$ | $\mathrm{Mat}$ → ℝ | `n` |
+| entry of $a$ in row $b$ and column $c$ | $\mathrm{Mat}$ → ℝ → ℝ → ℝ | `A i j`, for `1 ≤ i ≤ m`, `1 ≤ j ≤ n` |
+| determinant of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.det`) |
+| trace of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.trace`) |
+| rank of $a$ | $\mathrm{Mat}$ → ℝ | (Mathlib `Matrix.rank`) |
+| column rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the column space (Mathlib `Matrix.rank`) |
+| row rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the row space: the rank of `Aᵀ` (Mathlib `Matrix.rank` of `Aᵀ`) |
+| nullity of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the null space `{x : Ax = 0}` (Mathlib `Module.finrank` of `LinearMap.ker`) |
+| transpose of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `Aᵀ` |
+| inverse of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | of an invertible matrix (Mathlib `Matrix.inv`) |
+| identity matrix of size $a$ | ℝ → $\mathrm{Mat}$ | `I_n` |
+| identity matrix of order $a$ | ℝ → $\mathrm{Mat}$ | `I_n` |
+| $a\timesb$ identity matrix | ℝ → ℝ → $\mathrm{Mat}$ | `I_n` |
+| $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
+| matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
+| set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |
+| set of $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
+| set of real $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
+| image of $a$ under $b$ | $\mathrm{Vec}$ → $\mathrm{Mat}$ → $\mathrm{Vec}$ | `Ax`, for a matrix `A` with as many columns as the vector `x` has coordinates (Mathlib `Matrix.mulVec`) |
+| dimension of $a$ | $\mathrm{RVec}$ → ℝ | `d`, for a random vector with values in `ℝᵈ` |
+| characteristic function of $a$ | $\mathrm{RVec}$ → $\mathrm{Vec}$ → $\mathbb{C}$ | `t ↦ E[e^{i⟨t,X⟩}]`, on the vectors of the dimension of `X` (Mathlib `charFun`) |
+| joint distribution function of $a$ | $\mathrm{RVec}$ → $\mathrm{Vec}$ → ℝ | `t ↦ P(X ≤ t)`, coordinatewise, on the vectors of the dimension of `X` |
+| mean vector of $a$ | $\mathrm{RVec}$ → $\mathrm{Vec}$ | `\mathbb{E}[X]`: the vector of the expectations of the coordinates, of an integrable random vector |
+| expectation of $a$ | $\mathrm{RVec}$ → $\mathrm{Vec}$ | `\mathbb{E}[X]`: the vector of the expectations of the coordinates, of an integrable random vector |
+| expected value of $a$ | $\mathrm{RVec}$ → $\mathrm{Vec}$ | `\mathbb{E}[X]`: the vector of the expectations of the coordinates, of an integrable random vector |
+| covariance matrix of $a$ | $\mathrm{RVec}$ → $\mathrm{Mat}$ | `\operatorname{Cov}(X)`: the matrix of the covariances of the coordinates, of a random vector with square-integrable coordinates |
+| mean of the $a$ th coordinate of $b$ | ℝ → $\mathrm{RVec}$ → ℝ | `E[X_i]`, for `1 ≤ i ≤ d` and an integrable coordinate |
+| expectation of the $a$ th coordinate of $b$ | ℝ → $\mathrm{RVec}$ → ℝ | `E[X_i]`, for `1 ≤ i ≤ d` and an integrable coordinate |
+| expected value of the $a$ th coordinate of $b$ | ℝ → $\mathrm{RVec}$ → ℝ | `E[X_i]`, for `1 ≤ i ≤ d` and an integrable coordinate |
+
+| Symbol | Type | Meaning |
+| --- | --- | --- |
+| $\mathbb{C}$ | $\mathbb{C}$ | the complex numbers (Mathlib `ℂ`), as a domain |
+| $\mathrm{i}$ | $\mathbb{C}$ | the imaginary unit (Mathlib `Complex.I`) |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| a real number | $\mathrm{Vec}$ | a real number `c` as the vector `(c)` of dimension 1 |
+| $+$ | $\mathrm{Vec}$ | `x + y`, of the same dimension |
+| $-$ | $\mathrm{Vec}$ | `x - y`, of the same dimension |
+| $-$ (sign) | $\mathrm{Vec}$ | `-x` |
+| $\cdot$ | $\mathrm{Vec}$ | `cx`, for a vector `c` of dimension 1 (a number) |
+| $\le$ | $\mathrm{Vec}$ | `x\le y`: in every coordinate, of vectors of the same dimension; a number is compared with every coordinate (`x\ge 0`) |
+| $<$ | $\mathrm{Vec}$ | `x<y`: in every coordinate (`x>0`: every coordinate is positive) |
+| $\operatorname{@norm}$ | $\mathrm{Vec}$ | `\lVert x\rVert`, `\\|x\\|`: the Euclidean norm |
+| $\operatorname{@inner}$ | $\mathrm{Vec}$ | `\langle x,y\rangle`: the inner product, of the same dimension |
+| a real number | $\mathrm{Mat}$ | a real number `c` as the `1 × 1` matrix `(c)` |
+| $+$ | $\mathrm{Mat}$ | `A + B`, of the same size |
+| $-$ | $\mathrm{Mat}$ | `A - B`, of the same size |
+| $-$ (sign) | $\mathrm{Mat}$ | `-A` |
+| $\cdot$ | $\mathrm{Mat}$ | `AB` (`cA` for a `1 × 1` matrix `c`) |
+| $/$ | $\mathrm{Mat}$ | `A B⁻¹`, for an invertible `B` (`1/A = A⁻¹`) |
+| $x^n$ | $\mathrm{Mat}$ | `A^k` of a square matrix, `k` natural |
+| $x^\top$ | $\mathrm{Mat}$ | `Aᵀ` (also `A^T`, `A^\intercal`) |
+| $\det$ | $\mathrm{Mat}$ | the determinant of a square matrix |
+| $\operatorname{det}$ | $\mathrm{Mat}$ | the determinant of a square matrix |
+| $\operatorname{tr}$ | $\mathrm{Mat}$ | the trace of a square matrix |
+| $\operatorname{rank}$ | $\mathrm{Mat}$ | the rank (Mathlib `Matrix.rank`) |
+| $\operatorname{rk}$ | $\mathrm{Mat}$ | the rank (Mathlib `Matrix.rank`) |
+| a real number | $\mathbb{C}$ | a real number `x` as the complex number `(x : ℂ)` |
+| $+$ | $\mathbb{C}$ | `z + w` |
+| $-$ | $\mathbb{C}$ | `z - w` |
+| $\cdot$ | $\mathbb{C}$ | `z * w` |
+| $/$ | $\mathbb{C}$ | `z / w`, for `w ≠ 0` |
+| $-$ (sign) | $\mathbb{C}$ | `-z` |
+| $x^n$ | $\mathbb{C}$ | `z ^ n`, for a natural number `n` |
+| $\lvert x\rvert$ | $\mathbb{C}$ | the modulus `‖z‖` |
+| $\overline{x}$ | $\mathbb{C}$ | the conjugate `starRingEnd ℂ z` |
+| $\bar{x}$ | $\mathbb{C}$ | the conjugate `starRingEnd ℂ z` |
+| $\Re$ | $\mathbb{C}$ | the real part `z.re` |
+| $\operatorname{Re}$ | $\mathbb{C}$ | the real part `z.re` |
+| $\Im$ | $\mathbb{C}$ | the imaginary part `z.im` |
+| $\operatorname{Im}$ | $\mathbb{C}$ | the imaginary part `z.im` |
+| $\exp$ | $\mathbb{C}$ | `Complex.exp z` (also `e^{z}`) |
+| $'{x}$ | $\mathbb{C}$ → $\mathbb{C}$ | `f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\colon U\to\mathbb{C}`) |
+| $\sum_{k=a}^{b}$ | $\mathbb{C}$ | `∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |
+| $\prod_{k=a}^{b}$ | $\mathbb{C}$ | `∏ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |
+| $\operatorname{@act}$ | $\mathrm{Vec}$ | `Ax`, for a matrix `A` with as many columns as the vector `x` has coordinates (Mathlib `Matrix.mulVec`) |
+| a real number | $\mathrm{RVec}$ | a real number `c` as the constant random vector `(c)` of dimension 1 |
+| $+$ | $\mathrm{RVec}$ | `X + Y`, of the same dimension |
+| $-$ | $\mathrm{RVec}$ | `X - Y`, of the same dimension |
+| $-$ (sign) | $\mathrm{RVec}$ | `-X` |
+| $\cdot$ | $\mathrm{RVec}$ | `cX`, for a random vector `c` of dimension 1 (a number) |
+| $\operatorname{@identdist}$ | $\mathrm{RVec}$ | `X\stackrel{d}{=}Y`, `identically distributed`: the same dimension and the same joint distribution function |
+| $\operatorname{@indep}$ | $\mathrm{RVec}$ | `independent`, of two random vectors: the joint distribution function of the coordinates of both is the product of theirs |
+| $\operatorname{@of}$ | $\mathrm{RVec}$ | a vector `b` as the constant random vector (`X + b`) |
+| $\operatorname{@act}$ | $\mathrm{RVec}$ | `AX`, for a matrix `A` with as many columns as `X` has coordinates: `ω ↦ A X(ω)` |
+| $\operatorname{@expect}$ | $\mathrm{RVec}$ | `\mathbb{E}[X]`, `\mathbb{E}X`: the mean vector, of an integrable random vector |
+| $\operatorname{@cov}$ | $\mathrm{RVec}$ | `\operatorname{Cov}(X)`: the covariance matrix, of a random vector with square-integrable coordinates |
+| $\operatorname{@sim}$ | $\mathrm{RVec}$ | `X\sim F`, for a function `F` of vectors: `F` is the joint distribution function of `X` |
+
+## `linearsystems`
+
+| Noun | Of | Meaning |
+| --- | --- | --- |
+| vector | $\mathrm{Vec}$ | a real vector of some dimension (Mathlib `Fin n → ℝ`) |
+| unit vector | $\mathrm{Vec}$ | of norm 1 |
+| matrix | $\mathrm{Mat}$ | a real `m × n` matrix, `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| real matrix | $\mathrm{Mat}$ | `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
+| square matrix | $\mathrm{Mat}$ | an `n × n` matrix, `n ≥ 1` |
+| eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` (Mathlib `Module.End.HasEigenvalue`) |
+| real eigenvalue | ℝ | of a square matrix `A`: a real `λ` with `Av = λv` for some `v ≠ 0` |
+| eigenvector | $\mathrm{Mat}$ | of an `n × n` matrix `A`: a nonzero `n × 1` matrix `v` with `Av = λv` for a real `λ` (Mathlib `Module.End.HasEigenvector`) |
+
+| Adjective or phrase | Of | Meaning |
+| --- | --- | --- |
+| nonzero | $\mathrm{Vec}$ | not the zero vector |
+| unit | $\mathrm{Vec}$ | of norm 1 |
+| in $\mathbb{R}^x$ | $\mathrm{Vec}$ | of dimension `n` |
+| in $\mathbb{R}^{x}$ | $\mathrm{Vec}$ | of dimension `n` |
+| of dimension $x$ | $\mathrm{Vec}$ | in `ℝⁿ` |
+| orthogonal to $x$ | $\mathrm{Vec}$ | of the same dimension, with inner product 0 |
+| parallel to $x$ | $\mathrm{Vec}$ | of the same dimension, one a multiple of the other |
+| square | $\mathrm{Mat}$ | `n × n` |
+| real | $\mathrm{Mat}$ | a matrix of real numbers (every matrix is) |
+| symmetric | $\mathrm{Mat}$ | `Aᵀ = A` (Mathlib `Matrix.IsSymm`) |
+| skew-symmetric | $\mathrm{Mat}$ | `Aᵀ = -A` |
+| orthogonal | $\mathrm{Mat}$ | `AᵀA = I` |
+| invertible | $\mathrm{Mat}$ | square, with `det A ≠ 0` |
+| nonsingular | $\mathrm{Mat}$ | square, with `det A ≠ 0` |
+| singular | $\mathrm{Mat}$ | square, with `det A = 0` |
+| positive definite | $\mathrm{Mat}$ | `xᵀAx > 0` for `x ≠ 0`, and symmetric (Mathlib `Matrix.PosDef`) |
+| positive semidefinite | $\mathrm{Mat}$ | `xᵀAx ≥ 0`, and symmetric (Mathlib `Matrix.PosSemidef`) |
+| diagonal | $\mathrm{Mat}$ | square, zero off the diagonal |
+| upper triangular | $\mathrm{Mat}$ | square, zero below the diagonal |
+| lower triangular | $\mathrm{Mat}$ | square, zero above the diagonal |
+| nilpotent | $\mathrm{Mat}$ | square, `A^k = 0` for some `k` (Mathlib `IsNilpotent`) |
+| idempotent | $\mathrm{Mat}$ | square, `A² = A` |
+| stochastic | $\mathrm{Mat}$ | square, nonnegative entries, rows summing to `1` |
+| diagonalizable | $\mathrm{Mat}$ | `P⁻¹AP` diagonal for an invertible real `P` |
+| with $x$ distinct eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues (Mathlib `Module.End.HasEigenvalue`) |
+| with $x$ distinct real eigenvalues | $\mathrm{Mat}$ | square, with exactly `k` real eigenvalues |
+| orthogonally diagonalizable | $\mathrm{Mat}$ | `QᵀAQ` diagonal for an orthogonal `Q` |
+| similar to $x$ | $\mathrm{Mat}$ | `B = P⁻¹AP` for an invertible `P` |
+| $x\timesa$ | $\mathrm{Mat}$ | of size `m × n` |
+| of size $x\timesa$ | $\mathrm{Mat}$ | `m × n` |
+| of order $x$ | $\mathrm{Mat}$ | `n × n` |
+| of rank $x$ | $\mathrm{Mat}$ | (Mathlib `Matrix.rank`) |
+
+| Notion | Type | Meaning |
+| --- | --- | --- |
+| dimension of $a$ | $\mathrm{Vec}$ → ℝ | `n`, for a vector in `ℝⁿ` |
+| norm of $a$ | $\mathrm{Vec}$ → ℝ | the Euclidean norm (Mathlib `EuclideanSpace`) |
+| length of $a$ | $\mathrm{Vec}$ → ℝ | the Euclidean norm |
+| inner product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | `∑ xᵢyᵢ`, of vectors of the same dimension (Mathlib `inner`) |
+| dot product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | `∑ xᵢyᵢ`, of vectors of the same dimension |
+| $a$ th coordinate of $b$ | ℝ → $\mathrm{Vec}$ → ℝ | `xᵢ`, for `1 ≤ i ≤ n` |
+| distance between $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | `‖x - y‖`, of vectors of the same dimension |
+| angle between $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → ℝ | in `[0, π]`, of nonzero vectors of the same dimension (Mathlib `InnerProductGeometry.angle`) |
+| cross product of $a$ and $b$ | $\mathrm{Vec}$ → $\mathrm{Vec}$ → $\mathrm{Vec}$ | of vectors of dimension 3 (Mathlib `crossProduct`) |
+| zero vector of dimension $a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| zero vector in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ | `0 ∈ ℝⁿ` |
+| $a$ th standard basis vector of dimension $b$ | ℝ → ℝ → $\mathrm{Vec}$ | `eᵢ ∈ ℝⁿ`, for `1 ≤ i ≤ n` |
+| sum of the coordinates of $a$ | $\mathrm{Vec}$ → ℝ | `∑ xᵢ` |
+| set of vectors in $\mathbb{R}^a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
+| set of vectors of dimension $a$ | ℝ → $\mathrm{Vec}$ → Prop | `ℝⁿ` |
+| number of rows of $a$ | $\mathrm{Mat}$ → ℝ | `m` |
+| number of columns of $a$ | $\mathrm{Mat}$ → ℝ | `n` |
+| entry of $a$ in row $b$ and column $c$ | $\mathrm{Mat}$ → ℝ → ℝ → ℝ | `A i j`, for `1 ≤ i ≤ m`, `1 ≤ j ≤ n` |
+| determinant of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.det`) |
+| trace of $a$ | $\mathrm{Mat}$ → ℝ | of a square matrix (Mathlib `Matrix.trace`) |
+| rank of $a$ | $\mathrm{Mat}$ → ℝ | (Mathlib `Matrix.rank`) |
+| column rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the column space (Mathlib `Matrix.rank`) |
+| row rank of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the row space: the rank of `Aᵀ` (Mathlib `Matrix.rank` of `Aᵀ`) |
+| nullity of $a$ | $\mathrm{Mat}$ → ℝ | the dimension of the null space `{x : Ax = 0}` (Mathlib `Module.finrank` of `LinearMap.ker`) |
+| transpose of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `Aᵀ` |
+| inverse of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | of an invertible matrix (Mathlib `Matrix.inv`) |
+| identity matrix of size $a$ | ℝ → $\mathrm{Mat}$ | `I_n` |
+| identity matrix of order $a$ | ℝ → $\mathrm{Mat}$ | `I_n` |
+| $a\timesb$ identity matrix | ℝ → ℝ → $\mathrm{Mat}$ | `I_n` |
+| $a\timesb$ zero matrix | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| zero matrix of size $a\timesb$ | ℝ → ℝ → $\mathrm{Mat}$ | the `m × n` matrix of zeros |
+| characteristic polynomial of $a$ | $\mathrm{Mat}$ → ℝ → ℝ | `t ↦ det(tI - A)` (Mathlib `Matrix.charpoly`) |
+| matrix square root of $a$ | $\mathrm{Mat}$ → $\mathrm{Mat}$ | `A^{1/2}`: the positive semidefinite `B` with `B² = A`, of a positive semidefinite matrix (Mathlib `CFC.sqrt`); `A^{-1/2}` is its inverse |
+| set of eigenvalues of $a$ | $\mathrm{Mat}$ → ℝ → Prop | the real `λ` with `Av = λv` for some `v ≠ 0` |
+| set of $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
+| set of real $a\timesb$ matrices | ℝ → ℝ → $\mathrm{Mat}$ → Prop | `M_{m×n}(ℝ)` |
+| image of $a$ under $b$ | $\mathrm{Vec}$ → $\mathrm{Mat}$ → $\mathrm{Vec}$ | `Ax`, for a matrix `A` with as many columns as the vector `x` has coordinates (Mathlib `Matrix.mulVec`) |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| a real number | $\mathrm{Vec}$ | a real number `c` as the vector `(c)` of dimension 1 |
+| $+$ | $\mathrm{Vec}$ | `x + y`, of the same dimension |
+| $-$ | $\mathrm{Vec}$ | `x - y`, of the same dimension |
+| $-$ (sign) | $\mathrm{Vec}$ | `-x` |
+| $\cdot$ | $\mathrm{Vec}$ | `cx`, for a vector `c` of dimension 1 (a number) |
+| $\le$ | $\mathrm{Vec}$ | `x\le y`: in every coordinate, of vectors of the same dimension; a number is compared with every coordinate (`x\ge 0`) |
+| $<$ | $\mathrm{Vec}$ | `x<y`: in every coordinate (`x>0`: every coordinate is positive) |
+| $\operatorname{@norm}$ | $\mathrm{Vec}$ | `\lVert x\rVert`, `\\|x\\|`: the Euclidean norm |
+| $\operatorname{@inner}$ | $\mathrm{Vec}$ | `\langle x,y\rangle`: the inner product, of the same dimension |
+| a real number | $\mathrm{Mat}$ | a real number `c` as the `1 × 1` matrix `(c)` |
+| $+$ | $\mathrm{Mat}$ | `A + B`, of the same size |
+| $-$ | $\mathrm{Mat}$ | `A - B`, of the same size |
+| $-$ (sign) | $\mathrm{Mat}$ | `-A` |
+| $\cdot$ | $\mathrm{Mat}$ | `AB` (`cA` for a `1 × 1` matrix `c`) |
+| $/$ | $\mathrm{Mat}$ | `A B⁻¹`, for an invertible `B` (`1/A = A⁻¹`) |
+| $x^n$ | $\mathrm{Mat}$ | `A^k` of a square matrix, `k` natural |
+| $x^\top$ | $\mathrm{Mat}$ | `Aᵀ` (also `A^T`, `A^\intercal`) |
+| $\det$ | $\mathrm{Mat}$ | the determinant of a square matrix |
+| $\operatorname{det}$ | $\mathrm{Mat}$ | the determinant of a square matrix |
+| $\operatorname{tr}$ | $\mathrm{Mat}$ | the trace of a square matrix |
+| $\operatorname{rank}$ | $\mathrm{Mat}$ | the rank (Mathlib `Matrix.rank`) |
+| $\operatorname{rk}$ | $\mathrm{Mat}$ | the rank (Mathlib `Matrix.rank`) |
+| $\operatorname{@act}$ | $\mathrm{Vec}$ | `Ax`, for a matrix `A` with as many columns as the vector `x` has coordinates (Mathlib `Matrix.mulVec`) |
 

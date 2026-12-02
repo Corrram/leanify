@@ -2,6 +2,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage[vocab={numbers,arithmetic}]{leanify}
 \newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
 \begin{document}
 
 \section{Notation}
@@ -41,6 +42,174 @@ $\varphi$ is multiplicative and $\mu$ is multiplicative. Moreover, $\tau(n)\le2\
 
 \begin{lemma}\label{mersenne}
 For every Mersenne prime $p$, $p\,\frac{p+1}{2}$ is a perfect number.
+\end{lemma}
+
+\begin{lemma}\label{prime-factorization}
+Every integer $n\ge2$ is a product of primes.
+\end{lemma}
+
+\begin{lemma}\label{goldbach-ten}
+$10$ is a sum of two primes and $7$ is a difference of two squares.
+\end{lemma}
+
+\begin{lemma}\label{lagrange-seven}
+$7$ is a sum of four squares.
+\end{lemma}
+
+\begin{lemma}\label{not-both-zero}
+Let $a$ and $b$ be integers, not both zero. Then $a^2+b^2>0$.
+\end{lemma}
+
+\begin{lemma}\label{pair-nonzero}
+Let $a,b$ be integers with $(a,b)\neq(0,0)$. Then $a\neq0$ or $b\neq0$.
+\end{lemma}
+
+\begin{lemma}\label{non-zero}
+Let $n$ be a non-zero integer. Then $n^2\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{gcd-lcm}
+For all positive integers $a$ and $b$, $\gcd(a,b)\cdot\operatorname{lcm}(a,b)=ab$.
+\end{lemma}
+
+\begin{lemma}\label{post-if}
+Let $n\ge2$ be an integer. Then $n^2>n$ if $n$ is odd.
+\end{lemma}
+
+\begin{lemma}\label{every-has}
+Every integer $n>1$ has a prime divisor.
+\end{lemma}
+
+\begin{lemma}\label{post-for}
+Let $p$ be a prime. Then $p$ divides $k^p-k$ for $k>0$.
+\end{lemma}
+
+\begin{lemma}\label{written-as}
+Every positive integer $n\ge2$ can be written as a product of primes.
+\end{lemma}
+
+\begin{lemma}\label{either-or}
+Let $n$ be an integer. Then either $n$ is even or $n$ is odd.
+\end{lemma}
+
+\begin{lemma}\label{has-or}
+Let $n\ge2$ be an integer. Then $n$ has a prime factor $p\le\sqrt{n}$ or $n$ is prime.
+\end{lemma}
+
+\begin{lemma}\label{pair}
+Let $(a,b)$ be a pair of integers with $a<b$. Then $a+1\le b$.
+\end{lemma}
+
+\begin{lemma}\label{comparatives-and-sums}
+Every integer greater than $1$ has a prime divisor. Every prime number greater than $2$ is odd. Let $n$ be an integer greater than or equal to $2$. Then $n^2>n$. The square of an odd integer is odd. The sum of two odd integers is even. The difference of two even integers is even.
+\end{lemma}
+
+\begin{lemma}\label{postposed-if}
+Let $n$ be an integer. Then $n^2$ is even if $n$ is even.
+\end{lemma}
+
+\begin{lemma}\label{no-largest}
+There is no largest prime. The square root of $2$ is irrational. For every real number $x$, the absolute value of $x$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{square-reciprocal}
+For every real number $x$, the square of $x$ is nonnegative. Let $y$ be a nonzero real number. Then $1/y$ is the reciprocal of $y$.
+\end{lemma}
+
+\begin{lemma}\label{square-roots}
+There is no rational number whose square is $2$. Every positive real number has a square root. Every negative real number has no square root. An integer whose square is even is even. Every nonnegative real number has a unique nonnegative square root.
+\end{lemma}
+
+\begin{lemma}\label{relative-clauses}
+Every integer greater than $1$ that is not prime has a prime divisor. Every integer that is not prime is not a prime. Let $n$ be an integer greater than $1$ that is not prime. Then $n$ has a divisor $d$ with $1<d<n$. Then $n$ has a divisor $e$ such that $1<e$ and $e^2\le n$. For every integer $m$ that is odd, $m^2$ is odd. Let $k$ be a positive integer. Then $0$ is not a divisor of $k$.
+\end{lemma}
+
+\begin{lemma}\label{numbers-of-objects}
+Let $n$ be a positive integer. Then the number of primes less than $n$ is less than $n$. Then the number of positive divisors of $n$ is at most $n$. Let $N$ be the number of primes less than $n$. Then $N\le n$.
+\end{lemma}
+
+\begin{lemma}\label{two-sequences}
+Let $m$ be a positive integer. For all real numbers $a_1,\ldots,a_m$ and $b_1,\ldots,b_m$, $\left(\sum_{i=1}^m a_ib_i\right)^2\le\left(\sum_{i=1}^m a_i^2\right)\left(\sum_{i=1}^m b_i^2\right)$. Let $c_1,\ldots,c_m$ and $d_1,\ldots,d_m$ be real numbers. Then $\sum_{i=1}^m(c_i+d_i)=\sum_{i=1}^m c_i+\sum_{i=1}^m d_i$.
+\end{lemma}
+
+\begin{lemma}\label{divisor-sums}
+Let $n$ be a positive integer. Then $\sum_{d\mid n}\varphi(d)=n$. Then $\sum_{d\mid n}d\ge n$ and $\prod_{d\mid n}d\ge n$.
+\end{lemma}
+
+\begin{lemma}\label{consecutive}
+The product of two consecutive integers is even. Let $a$, $b$ and $c$ be consecutive integers. Then $3$ divides $a+b+c$.
+\end{lemma}
+
+\begin{lemma}\label{of-the-form}
+There are infinitely many primes of the form $4k+3$. Every prime of the form $4k+1$ is a sum of two squares. Let $n$ be an odd integer. Then $n$ is of the form $2k+1$. For every integer $m$ of the form $4k+3$, $m$ is odd.
+\end{lemma}
+
+\begin{lemma}\label{words-without-noun}
+Let $n$ be odd. Then $n^2$ is odd. Let $m$ be even. Then $4$ divides $m^2$. Let $p$ be prime. Then $p\ge 2$.
+\end{lemma}
+
+\begin{lemma}\label{divisibility-words}
+Let $n$ be an integer. Then $n^3-n$ is divisible by $6$ and $n^3-n$ is a multiple of $6$. Let $m$ be an integer that is not divisible by $3$. Then $m^2-1$ is divisible by $3$. If $p$ is a prime with $p>3$, then $p^2-1$ is divisible by $24$.
+\end{lemma}
+
+\begin{lemma}\label{all-are}
+All primes greater than $2$ are odd. Every even prime is equal to $2$.
+\end{lemma}
+
+\begin{lemma}\label{two-together}
+For every integer $n$, $n$ and $n+1$ are coprime. Any two distinct primes are coprime. Two consecutive integers are coprime.
+\end{lemma}
+
+\begin{lemma}\label{or-lists}
+For every real number $x$, $x<0$, $x=0$ or $x>0$. Let $y$ be a real number. Then $y$ is positive, negative or zero. Then $y$ is positive, $y$ is negative or $y=0$.
+\end{lemma}
+
+\begin{lemma}\label{equality-without-comma}
+For all nonnegative real numbers $a$ and $b$, $\sqrt{ab}\le\frac{a+b}{2}$ with equality if and only if $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{neither-nor}
+The number $1$ is neither prime nor composite. Let $x$ be a real number with $x^2=0$. Then $x$ is neither positive nor negative.
+\end{lemma}
+
+\begin{lemma}\label{condition-of-last-name}
+For every rational number $x$, there are integers $p$ and $q\ne0$ such that $x=\frac{p}{q}$. For all integers $m$ and $n\ge1$, $m^2+n\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{for-some}
+Let $n$ be an odd integer. Then $n^2=8k+1$ for some integer $k$. Let $x$ be a rational number. Then $x=\frac{p}{q}$ for some integers $p$ and $q$ with $q\ne0$.
+\end{lemma}
+
+\begin{lemma}\label{conditions-after}
+Let $n$ be an integer. Then $n$ is odd only if $n^2$ is odd. Then $n^2$ is odd unless $n$ is even. Then $n^2-1$ is divisible by $8$ provided that $n$ is odd.
+\end{lemma}
+
+\begin{lemma}\label{formula-conditions-after}
+Let $x$ be a real number. Then $x>1$ only if $x^2>1$. Then $x^2>0$ unless $x=0$. Then $x^2>0$ provided $x\ne0$.
+\end{lemma}
+
+\begin{definition}\label{named-provided}
+An integer $n$ is called sturdy provided that $n>1$. An integer $n$ is lofty provided that $n>5$.
+\end{definition}
+
+\begin{lemma}\label{conditions-after-names}
+Let $n$ be an integer. Then $n$ is sturdy only if $n>0$. Then $n$ is lofty unless $n\le5$.
+\end{lemma}
+
+\begin{lemma}\label{no-and-not-every}
+No perfect square is negative. No integer $n$ satisfies $n^2=2$. No prime greater than $2$ is even. No integer is both even and odd. Not every integer is even. Not all odd integers are prime.
+\end{lemma}
+
+\begin{lemma}\label{both-and-not-both}
+Let $n$ be an integer. Then $n$ is not both even and odd. Then $n^2+n$ is both even and nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{how-many-of}
+For all real numbers $a$ and $b$, exactly one of $a<b$, $a=b$ and $a>b$ holds. Let $n$ be an integer. Then exactly one of $n$ and $n+1$ is even.
+\end{lemma}
+
+\begin{lemma}\label{how-many-of-terms}
+Let $x$ and $y$ be real numbers with $xy=0$. Then at least one of $x$ and $y$ is zero. Then at most one of $x<0$ and $x>0$ holds. Let $a$ and $b$ be real numbers with $ab>0$. Then neither of $a$ and $b$ is zero. Then each of $a^2$ and $b^2$ is positive.
 \end{lemma}
 
 \end{document}

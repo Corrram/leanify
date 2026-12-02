@@ -1,0 +1,317 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Verbs that the article defines (docs/writing.md): a definition of the article whose name
+% is a verb, said of its subject and, if it has one, of its object.
+
+\section{A verb of two numbers}
+
+\begin{definition}
+We say that a real number $x$ dominates a real number $y$ if $x\ge y+1$.
+\end{definition}
+
+\begin{lemma}\label{five}
+$5$ dominates $3$.
+\end{lemma}
+
+\begin{lemma}\label{not}
+$3$ does not dominate $5$.
+\end{lemma}
+
+\begin{lemma}\label{several}
+$5$ and $6$ dominate $3$ and $4$.
+\end{lemma}
+
+\begin{lemma}\label{transitive}
+Let $x$, $y$ and $z$ be real numbers. If $x$ dominates $y$ and $y$ dominates $z$, then $x$ dominates $z$.
+\end{lemma}
+
+\begin{lemma}\label{iff}
+Let $x$ be a real number. Then $x$ dominates $1$ if and only if $x\ge2$.
+\end{lemma}
+
+\begin{lemma}\label{self}
+Let $x$ be a real number. Then $x$ dominates $x-1$ and $x$ does not dominate $x$.
+\end{lemma}
+
+\section{Every, some and no object}
+
+\begin{lemma}\label{positive}
+Every real number that dominates $1$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{every}
+Every positive integer dominates $0$.
+\end{lemma}
+
+\begin{lemma}\label{object}
+$3$ dominates every negative integer.
+\end{lemma}
+
+\begin{lemma}\label{some}
+Some real number dominates $7$.
+\end{lemma}
+
+\begin{lemma}\label{thereis}
+There is a real number that dominates $7$.
+\end{lemma}
+
+\begin{lemma}\label{no}
+No negative integer dominates $7$.
+\end{lemma}
+
+\begin{lemma}\label{indefinite}
+$3$ dominates a positive integer.
+\end{lemma}
+
+\begin{lemma}\label{both}
+Every real number dominates some real number.
+\end{lemma}
+
+\begin{lemma}\label{none}
+No real number dominates every real number.
+\end{lemma}
+
+\begin{lemma}\label{relative}
+Every real number that dominates $1$ dominates $0$.
+\end{lemma}
+
+\begin{lemma}\label{relativeobject}
+$5$ dominates some integer that dominates $2$.
+\end{lemma}
+
+\begin{lemma}\label{binders}
+For every real number $x$ there is a real number $y$ such that $y$ dominates $x$.
+\end{lemma}
+
+\section{The other forms of the definition}
+
+\begin{definition}
+A real number $x$ is said to beat a real number $y$ if $x\ge y+2$.
+\end{definition}
+
+\begin{definition}
+Let $x$ and $y$ be real numbers. We say that $x$ outdoes $y$ if $x>y$.
+\end{definition}
+
+\begin{definition}
+A real number $x$ strictly dominates a real number $y$ if $x$ dominates $y$ and $x\ne y+1$.
+\end{definition}
+
+\begin{definition}
+We say that a real number $x$ fades if $x=0$.
+\end{definition}
+
+\begin{lemma}\label{beats}
+$5$ beats $3$, and $3$ does not beat $2$.
+\end{lemma}
+
+\begin{lemma}\label{stronger}
+Let $x$ and $y$ be real numbers. If $x$ beats $y$, then $x$ strictly dominates $y$ and $x$ outdoes $y$.
+\end{lemma}
+
+\begin{lemma}\label{strictly}
+$3$ does not strictly dominate $2$.
+\end{lemma}
+
+\begin{lemma}\label{fades}
+$0$ fades and $1$ does not fade.
+\end{lemma}
+
+\begin{lemma}\label{fading}
+Every real number that fades is an integer.
+\end{lemma}
+
+\section{Verbs of the elements of a type}
+
+\begin{definition}
+Let $G$ be a group. We say that an element $g\in G$ commutes with an element $h\in G$ if $gh=hg$.
+\end{definition}
+
+\begin{definition}
+Let $G$ be a group and let $g,h\in G$. We say that $g$ fixes $h$ if $ghg^{-1}=h$.
+\end{definition}
+
+\begin{definition}
+Let $G$ be a group. We say that an element $g\in G$ splits if $g^2=1$.
+\end{definition}
+
+\begin{definition}
+Let $G$ be a group. An element $g\in G$ is said to centralize a subset $A$ of $G$ if $ga=ag$ for every $a\in A$.
+\end{definition}
+
+\begin{definition}
+Let $R$ be a ring. We say that an element $a\in R$ annihilates an element $b\in R$ if $ab=0$.
+\end{definition}
+
+\begin{lemma}\label{reflexive}
+Let $G$ be a group and let $g\in G$. Then $g$ commutes with $g$.
+\end{lemma}
+
+\begin{lemma}\label{symmetric}
+Let $H$ be a group and let $a,b\in H$. If $a$ commutes with $b$, then $b$ commutes with $a$.
+\end{lemma}
+
+\begin{lemma}\label{abelian}
+Let $A$ be an abelian group and let $a,b\in A$. Then $a$ commutes with $b$.
+\end{lemma}
+
+\begin{lemma}\label{one}
+Let $H$ be a group. Every element of $H$ commutes with $1$.
+\end{lemma}
+
+\begin{lemma}\label{central}
+Let $H$ be a group. There is an element of $H$ that commutes with every element of $H$.
+\end{lemma}
+
+\begin{lemma}\label{fixes}
+Let $H$ be a group and let $a,b\in H$. Then $a$ fixes $b$ if and only if $a$ commutes with $b$.
+\end{lemma}
+
+\begin{lemma}\label{fixesall}
+Let $H$ be a group and $a\in H$. If $a$ commutes with every element of $H$, then $a$ fixes every element of $H$.
+\end{lemma}
+
+\begin{lemma}\label{splits}
+Let $H$ be a group and let $a\in H$. If $a$ splits and $a\ne1$, then $a$ does not commute with $a^{-1}$ or $a=a^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{splitting}
+Let $H$ be a group. Every element of $H$ that splits commutes with $1$.
+\end{lemma}
+
+\begin{lemma}\label{centralizes}
+Let $H$ be a group and let $B$ be a subset of $H$. Then $1$ centralizes $B$.
+\end{lemma}
+
+\begin{lemma}\label{field}
+Let $K$ be a field and let $a,b\in K$. If $a$ annihilates $b$ and $a\ne0$, then $b=0$.
+\end{lemma}
+
+\section{The verb in its other forms}
+
+% The form after `is` and before `by`, and the form on `-ing`, of a regular verb.
+
+\begin{lemma}\label{passive}
+$3$ is dominated by $5$.
+\end{lemma}
+
+\begin{lemma}\label{passivenot}
+$5$ is not dominated by $3$.
+\end{lemma}
+
+\begin{lemma}\label{dominated}
+Every real number dominated by $0$ is negative.
+\end{lemma}
+
+\begin{lemma}\label{dominating}
+Every real number dominating $1$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{letdominating}
+Let $x$ be a real number dominating $2$. Then $x$ dominates $1$.
+\end{lemma}
+
+\begin{lemma}\label{letthat}
+Let $x$ be a real number that dominates $2$. Then $x>2$.
+\end{lemma}
+
+\begin{lemma}\label{byevery}
+$0$ is dominated by every positive integer.
+\end{lemma}
+
+\begin{lemma}\label{bysome}
+Let $x$ be a real number. Then $x$ is dominated by some real number.
+\end{lemma}
+
+\begin{lemma}\label{byany}
+$0$ is not dominated by any negative integer.
+\end{lemma}
+
+\begin{lemma}\label{byno}
+$0$ is dominated by no negative integer.
+\end{lemma}
+
+\begin{lemma}\label{theredominated}
+There is a real number dominated by every positive integer.
+\end{lemma}
+
+\begin{lemma}\label{fixed}
+Let $H$ be a group and let $a\in H$. Then $1$ is fixed by $a$.
+\end{lemma}
+
+\begin{lemma}\label{commuting}
+Let $H$ be a group and let $a\in H$. Then every element of $H$ commuting with $a$ is fixed by $a$.
+\end{lemma}
+
+\begin{lemma}\label{fixedbyevery}
+Let $H$ be a group. Then $1$ is fixed by every element of $H$.
+\end{lemma}
+
+\begin{lemma}\label{letcommutes}
+Let $H$ be a group, let $a\in H$ and let $b$ be an element of $H$ that commutes with $a$. Then $a$ fixes $b$.
+\end{lemma}
+
+\section{Every, some and no object in a longer sentence}
+
+\begin{lemma}\label{ifevery}
+Let $x$ be a real number. If every positive integer dominates $x$, then $x\le0$.
+\end{lemma}
+
+\begin{lemma}\label{ifsome}
+Let $x$ be a real number. If some positive integer dominates $x$, then some real number dominates $x$.
+\end{lemma}
+
+\begin{lemma}\label{ifno}
+Let $x$ be a real number. If no positive integer dominates $x$, then $x>0$.
+\end{lemma}
+
+\begin{lemma}\label{notevery}
+Not every real number dominates $0$.
+\end{lemma}
+
+\begin{lemma}\label{everyandsome}
+Every positive integer dominates $0$ and some real number dominates $7$.
+\end{lemma}
+
+\begin{lemma}\label{forevery}
+For every real number $x$ that dominates $1$, $x>1$.
+\end{lemma}
+
+\begin{lemma}\label{suchthatevery}
+There is a real number $y$ such that every positive integer dominates $y$.
+\end{lemma}
+
+\begin{lemma}\label{splitsand}
+Let $H$ be a group. Then $1$ splits, and every element of $H$ that splits commutes with $1$.
+\end{lemma}
+
+\begin{lemma}\label{ifeverycommutes}
+Let $H$ be a group and let $a\in H$. If every element of $H$ commutes with $a$, then $a$ is fixed by every element of $H$.
+\end{lemma}
+
+\section{Neither, and not any}
+
+% `not` with a sense that the sentence states: neither of two, or none of the objects.
+
+\begin{lemma}\label{neither}
+Neither $1$ nor $2$ dominates $3$.
+\end{lemma}
+
+\begin{lemma}\label{neitherobject}
+$1$ dominates neither $3$ nor $4$.
+\end{lemma}
+
+\begin{lemma}\label{notor}
+$1$ does not dominate $3$ or $4$.
+\end{lemma}
+
+\begin{lemma}\label{notany}
+$0$ does not dominate any positive integer.
+\end{lemma}
+
+\end{document}

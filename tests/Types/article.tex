@@ -1,0 +1,133 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Types with structure: a sentence binds a type with the classes of its noun, and the
+% statement in Lean is about every such type (the field `types`).
+
+\section{Groups}
+
+\begin{lemma}\label{inverse}
+Let $G$ be a group and let $g,h\in G$. Then $(gh)^{-1}=h^{-1}g^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{one}
+Let $G$ be a group and let $g$ be an element of $G$. Then $g\cdot 1=g$ and $gg^{-1}=1$.
+\end{lemma}
+
+\begin{lemma}\label{powers}
+Let $G$ be a group and let $g\in G$. Then $g^2=gg$ and $g^{-2}=(g^{-1})^2$.
+\end{lemma}
+
+\begin{lemma}\label{comm}
+Let $G$ be an abelian group and let $g,h\in G$. Then $gh=hg$.
+\end{lemma}
+
+\begin{lemma}\label{every}
+For every group $G$ and every $g\in G$, we have $g^{-1}g=1$.
+\end{lemma}
+
+\begin{lemma}\label{identity}
+Let $G$ be a group. Then there exists $e\in G$ such that $eg=g$ for every $g\in G$.
+\end{lemma}
+
+\begin{lemma}\label{finite}
+Let $G$ be a finite group and let $g\in G$. Then $g\cdot 1=g$.
+\end{lemma}
+
+\begin{lemma}\label{two}
+Let $G$ and $H$ be groups, and let $g\in G$ and $h\in H$. Then $g\cdot 1=g$ and $h\cdot 1=h$.
+\end{lemma}
+
+\section{Rings and fields}
+
+\begin{lemma}\label{binomial}
+Let $R$ be a commutative ring and let $a,b\in R$. Then $(a+b)^2=a^2+2ab+b^2$.
+\end{lemma}
+
+\begin{lemma}\label{distributive}
+Let $R$ be a ring and $a,b\in R$. Then $a(b+1)=ab+a$ and $a-a=0$.
+\end{lemma}
+
+\begin{lemma}\label{field}
+Let $K$ be a field and let $x\in K$ with $x\ne0$. Then $xx^{-1}=1$.
+\end{lemma}
+
+\section{Topological spaces}
+
+\begin{lemma}\label{open}
+Let $X$ be a topological space and let $U$ and $V$ be open subsets of $X$. Then $U\cap V$ is open.
+\end{lemma}
+
+\begin{lemma}\label{whole}
+Let $X$ be a topological space. Then $X$ is open.
+\end{lemma}
+
+\begin{lemma}\label{closure}
+Let $X$ be a topological space and let $A$ be a subset of $X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{complement}
+Let $X$ be a topological space and $A\subseteq X$. Then $A$ is closed if and only if $X\setminus A$ is open.
+\end{lemma}
+
+\begin{lemma}\label{compact}
+Let $X$ be a compact Hausdorff space and let $K$ be a closed subset of $X$. Then $K$ is compact.
+\end{lemma}
+
+\begin{lemma}\label{assumed}
+Let $X$ be a topological space. Suppose that $X$ is compact. Then every closed subset of $X$ is compact.
+\end{lemma}
+
+\section{Two topologies on one set}
+
+\begin{lemma}\label{finer}
+Let $X$ be a set and let $\tau_1$ and $\tau_2$ be topologies on $X$. Suppose that $\tau_1$ is finer than $\tau_2$. Let $U$ be a subset of $X$ that is open in $\tau_2$. Then $U$ is open in $\tau_1$.
+\end{lemma}
+
+\begin{lemma}\label{antisymmetric}
+Let $X$ be a set, and let $\tau_1$ and $\tau_2$ be topologies on $X$. If $\tau_1$ is finer than $\tau_2$ and $\tau_2$ is finer than $\tau_1$, then $\tau_1=\tau_2$.
+\end{lemma}
+
+\begin{lemma}\label{named}
+Let $X$ be a set and let $\tau$ be a topology on $X$. Let $A\subseteq X$. Then the closure of $A$ in $\tau$ is $\tau$-closed.
+\end{lemma}
+
+\section{Metric spaces}
+
+\begin{lemma}\label{symmetric}
+Let $X$ be a metric space and let $x,y\in X$. Then $d(x,y)=d(y,x)$.
+\end{lemma}
+
+\begin{lemma}\label{triangle}
+Let $X$ be a metric space. Then for all $x,y,z\in X$ we have $d(x,z)\le d(x,y)+d(y,z)$.
+\end{lemma}
+
+\section{A notion of the article}
+
+\begin{definition}
+Let $G$ be a group. An element $g\in G$ is called \emph{central} if $gh=hg$ for every $h\in G$.
+\end{definition}
+
+\begin{lemma}\label{central}
+Let $G$ be a group. Then $1$ is central.
+\end{lemma}
+
+\section{Wordings}
+
+\begin{lemma}\label{every-open}
+Let $X$ be a set and let $\tau_1$ and $\tau_2$ be topologies on $X$. Suppose that every $\tau_2$-open subset of $X$ is $\tau_1$-open. Then $\tau_1$ is finer than $\tau_2$.
+\end{lemma}
+
+\begin{lemma}\label{subsets}
+Let $X$ be a set and let $A,B\subseteq X$. Then $A\cap B\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{hausdorff}
+Let $X$ be a set and let $\tau$ be a Hausdorff topology on $X$. Then every $\tau$-compact subset of $X$ is $\tau$-closed.
+\end{lemma}
+
+\end{document}

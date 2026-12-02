@@ -125,10 +125,40 @@ def wDropText : List Codes :=
    w!"normalsize", w!"large", w!"normalfont", w!"itshape", w!"bfseries", w!"upshape"]
 /-- Layout commands that are dropped with their argument: `\color{magenta}`,
 `\marginpar{…}`; of `\textcolor{red}{text}`, the text stays. -/
-def wDropArg : List Codes := [w!"color", w!"textcolor", w!"marginpar", w!"marginnote", w!"pagecolor", w!"footnote"]
+def wDropArg : List Codes := [w!"color", w!"textcolor", w!"marginpar", w!"marginnote", w!"pagecolor", w!"footnote",
+  w!"index"]
 def wDropMath : List Codes :=
   [w!"bigl", w!"bigr", w!"Bigl", w!"Bigr", w!"biggl", w!"biggr", w!"big", w!"Big", w!"left",
-   w!"right", w!"displaystyle", w!"textstyle", w!"limits", w!"nolimits", w!"notag", w!"nonumber"]
+   w!"right", w!"displaystyle", w!"textstyle", w!"limits", w!"nolimits", w!"notag", w!"nonumber",
+   w!"bigg", w!"Bigg", w!"bigm", w!"Bigm", w!"biggm", w!"Biggm", w!"middle", w!"rm", w!"sf", w!"protect",
+   -- (sizes and struts in a formula are layout)
+   w!"large", w!"Large", w!"LARGE", w!"huge", w!"Huge", w!"small", w!"tiny", w!"scriptsize", w!"footnotesize",
+   w!"normalsize", w!"scriptstyle", w!"scriptscriptstyle", w!"strut", w!"mathstrut"]
+
+/-- The old font switches of a formula (`\cal M`, `{\bf x}`, `\Bbb R`) as the font commands
+they stand for (`\mathcal{M}`). -/
+def oldFont (n : Codes) : Option Codes :=
+  if n == w!"cal" then some w!"mathcal"
+  else if n == w!"bf" then some w!"mathbf"
+  else if n == w!"Bbb" then some w!"mathbb"
+  else if n == w!"frak" then some w!"mathfrak"
+  else if n == w!"scr" then some w!"mathscr"
+  else if n == w!"it" || n == w!"mit" then some w!"mathit"
+  else none
+
+/-- A TeX dimension after a spacing command (`\mkern-2mu`, `\kern 1pt`): the text after it
+and its length (`0` and the text itself when there is none). -/
+def dimen (cs : Codes) : Codes × Nat :=
+  let r := cs.dropWhile (· == 32)
+  let a := cs.length - r.length
+  let (r, b) := match r with
+    | 45 :: t => (t, 1)
+    | 43 :: t => (t, 1)
+    | _ => (r, 0)
+  let num := r.takeWhile fun c => isDigit c || c == 46
+  let r := r.drop num.length
+  let unit := (r.takeWhile isLetter).take 2
+  if num.isEmpty then (cs, 0) else (r.drop unit.length, a + b + num.length + unit.length)
 /-- Commands of formulas that are another spelling of a symbol the grammar reads:
 `\colon` is `:`, `\leqslant` is `\le`, `\lvert` is `|`, `\triangleq` is `\coloneqq`. -/
 def mathAlias (n : Codes) : Option Tok :=
@@ -138,6 +168,14 @@ def mathAlias (n : Codes) : Option Tok :=
   else if n == w!"leqslant" || n == w!"leqq" then some (.cmd w!"le")
   else if n == w!"geqslant" || n == w!"geqq" then some (.cmd w!"ge")
   else if n == w!"lvert" || n == w!"rvert" || n == w!"vert" then some (.msym 124)
+  else if n == w!"rightarrow" || n == w!"longrightarrow" then some (.cmd w!"to")
+  else if n == w!"coloneq" || n == w!"defeq" then some (.cmd w!"coloneqq")
+  else if n == w!"backslash" || n == w!"smallsetminus" then some (.cmd w!"setminus")
+  -- (fonts that name a symbol as `\mathcal` and `\mathbb` do, and other spellings of a relation)
+  else if n == w!"EuScript" || n == w!"mathpzc" || n == w!"mathbcal" then some (.cmd w!"mathcal")
+  else if n == w!"mathds" || n == w!"mathbbm" || n == w!"mathbbb" then some (.cmd w!"mathbb")
+  else if n == w!"pmb" then some (.cmd w!"mathbf")
+  else if n == w!"thicksim" then some (.cmd w!"sim")
   else if n == w!"lbrace" then some (.csym 123)
   else if n == w!"rbrace" then some (.csym 125)
   else none
@@ -236,12 +274,16 @@ def readArg (cs : Codes) : Codes × Codes × Nat :=
 def readArgs : Nat → Option Codes → Codes → List Codes × Codes × Nat
   | 0, _, cs => ([], cs, 0)
   | k + 1, some d, cs =>
+    -- (a paired delimiter of `mathtools`, whose default is the marker `*`: `\abs*{x}` and
+    -- `\abs[\Big]{x}` are `\abs{x}`, the star and the size say how large it is printed)
+    let paired := d == [42]
+    let (cs, st) : Codes × Nat := if paired then (match cs with | 42 :: r => (r, 1) | r => (r, 0)) else (cs, 0)
     let (r, sp) := spaces cs
     let (a, r', m) := match r with
-      | 91 :: r1 => let (a, b) := takeWhile (· != 93) r1; (a, b.drop 1, sp + a.length + 2)
-      | _ => (d, cs, 0)
+      | 91 :: r1 => let (a, b) := takeWhile (· != 93) r1; (if paired then [] else a, b.drop 1, sp + a.length + 2)
+      | _ => (if paired then [] else d, cs, 0)
     let (as, r'', m') := readArgs k none r'
-    (a :: as, r'', m + m')
+    (a :: as, r'', st + m + m')
   | k + 1, none, cs =>
     let (a, r, m) := readArg cs
     let (as, r', m') := readArgs k none r
@@ -569,6 +611,54 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
             -- `\vcentcolon=` is `:=`
             if name == w!"vcentcolon" && rest.head? == some 61 then
               emit (.cmd w!"coloneqq") (rest.drop 1) (n + 1) st
+            -- `\smash{x}`, `\smash[b]{x}`, `\ensuremath{x}`: the group; `\mathrlap{x}`, `\mathllap{x}`,
+            -- `\mathclap{x}` (`\rlap`, `\llap`, `\clap`): the group too, typeset without its width
+            else if name == w!"smash" || name == w!"ensuremath" || name == w!"mathrlap" || name == w!"mathllap" ||
+                name == w!"mathclap" || name == w!"rlap" || name == w!"llap" || name == w!"clap" then
+              let (r1, n1) := optArg rest
+              lexAux macros f r1 (pos + n + n1) st out
+            -- `\raisebox{.15\baselineskip}{x}`: the second group
+            else if name == w!"raisebox" then
+              match rest with
+              | 123 :: r =>
+                match group 100000 0 r [] with
+                | some (_, r', k) =>
+                  let (r2, n2) := optArg r'
+                  let (r3, n3) := optArg r2
+                  lexAux macros f r3 (pos + n + 1 + k + n2 + n3) st out
+                | none => none
+              | _ => lexAux macros f rest (pos + n) st out
+            -- `\phantom{x}`, `\vphantom{x}`: nothing (space of the size of `x`)
+            else if name == w!"phantom" || name == w!"vphantom" || name == w!"hphantom" then
+              match rest with
+              | 123 :: r =>
+                match group 100000 0 r [] with
+                | some (_, r', k) => lexAux macros f r' (pos + n + 1 + k) st out
+                | none => none
+              | _ => lexAux macros f rest (pos + n) st out
+            -- `\mkern-2mu`, `\kern1pt`: a space, with its dimension
+            else if name == w!"mkern" || name == w!"kern" || name == w!"mskip" || name == w!"hskip" then
+              let (r1, k1) := dimen rest
+              lexAux macros f r1 (pos + n + k1) st out
+            -- `\cal M`, `{\cal M}`, `\bf x`, `\Bbb R`: the old font switches, as `\mathcal{M}`
+            else if (oldFont name).isSome then
+              let font := (oldFont name).getD name
+              let r := rest.dropWhile (· == 32)
+              let sp := rest.length - r.length
+              match r with
+              | c :: r' =>
+                if isLetter c then
+                  lexAux macros f r' (pos + n + sp + 1) st
+                    (⟨.rbrace, pos, math⟩ :: ⟨.mvar c, pos, math⟩ :: ⟨.lbrace, pos, math⟩ :: ⟨.cmd font, pos, math⟩ :: out)
+                else emit (.cmd font) rest n st
+              | [] => emit (.cmd font) rest n st
+            -- `\not\in`, `\not=`: `\notin`, `\neq`
+            else if name == w!"not" then
+              let r := rest.dropWhile (· == 32)
+              let sp := rest.length - r.length
+              if r.take 3 == w!"\\in" && !((r.drop 3).head?.any isLetter) then emit (.cmd w!"notin") (r.drop 3) (n + sp + 3) st
+              else if r.head? == some 61 then emit (.cmd w!"neq") (r.drop 1) (n + sp + 1) st
+              else emit (.cmd name) rest n st
             -- `\mathrel{:=}`, as many articles define `\defeq`
             else if name == w!"mathrel" && rest.take 4 == w!"{:=}" then
               emit (.cmd w!"coloneqq") (rest.drop 4) (n + 4) st
@@ -645,6 +735,8 @@ def macroDef (r : Codes) : Option (Codes × Option Codes × Codes) :=
 /-- The parameters of a `\def`: `#1#2…` up to the body; `none` for delimited parameters. -/
 def defParams : Codes → Nat → Option (Nat × Codes)
   | 123 :: r, n => some (n, 123 :: r)
+  -- (`\def\bR {\mathbb{R}}`: a space before the body)
+  | 32 :: r, n => defParams r n
   | 35 :: d :: r, n => if d == 49 + n then defParams r (n + 1) else none
   | _, _ => none
 
@@ -733,6 +825,26 @@ def macrosAux : Nat → Codes → Macros → Option Macros
             | none => macrosAux f r' acc
           | _ => macrosAux f r' acc
         | none => macrosAux f rest acc
+      else if name == w!"DeclarePairedDelimiter" then
+        -- `\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}` (mathtools): `\abs{x}` is
+        -- `\lvert x\rvert`
+        match csName rest with
+        | some (m, r') =>
+          match (spaces r').1 with
+          | 123 :: b1 =>
+            match group 100000 0 b1 [] with
+            | some (l, r1, _) =>
+              match (spaces r1).1 with
+              | 123 :: b2 =>
+                match group 100000 0 b2 [] with
+                | some (rt, r2, _) =>
+                  let acc := (define m (arityMark 2 ++ l ++ [32, 35, 50, 32] ++ rt) acc).filter (·.1 != m ++ [35])
+                  macrosAux f r2 ((m ++ [35], [42]) :: acc)
+                | none => macrosAux f r' acc
+              | _ => macrosAux f r' acc
+            | none => macrosAux f r' acc
+          | _ => macrosAux f r' acc
+        | none => macrosAux f rest acc
       else if name == w!"DeclareMathOperator" then
         let r := match rest with | 42 :: r => r | r => r
         match csName r with
@@ -818,6 +930,55 @@ def blocksOf : List Codes → Nat → Option (Nat × List Codes) → List (Nat �
     else match cur with
       | none => blocksOf ls (pos + l.length + 1) (some (pos, [l])) acc
       | some (p, c) => blocksOf ls (pos + l.length + 1) (some (p, c ++ [l])) acc
+
+def isNotionsBegin (l : Codes) : Bool := (w!"\\begin{leanifynotions}").isPrefixOf (l.dropWhile Lex.isSpace)
+def isNotionsEnd (l : Codes) : Bool := (w!"\\end{leanifynotions}").isPrefixOf (l.dropWhile Lex.isSpace)
+
+/-- Environments inside a paragraph that are part of its text: displays and lists. -/
+def notionInlineEnvs : List Codes := [w!"equation", w!"equation*", w!"align", w!"align*", w!"aligned", w!"alignat",
+  w!"alignat*", w!"gather", w!"gather*", w!"gathered", w!"multline", w!"multline*", w!"split", w!"cases",
+  w!"array", w!"matrix", w!"pmatrix", w!"bmatrix", w!"vmatrix", w!"subequations", w!"displaymath", w!"math",
+  w!"enumerate", w!"itemize"]
+
+def headingLine (l : Codes) : Bool :=
+  let t := l.dropWhile Lex.isSpace
+  [w!"\\section", w!"\\subsection", w!"\\subsubsection", w!"\\paragraph"].any fun h => h.isPrefixOf t
+
+/-- The paragraphs of the notions block as definitions. A paragraph of plain text (outside
+every environment but displays and lists, and no heading) is read as the statement of a
+definition: `\begin{leanifynotion}` and `\end{leanifynotion}` are put around its lines
+(the segmenter reads this environment as a `definition` in which a sentence that defines
+nothing is commentary), so the block needs no environments. The line before the paragraph takes the place of the opening
+one: the paragraph keeps its offsets. `d` is the number of other environments that are
+open before the paragraph. -/
+def wrapNotions : Nat → List (Nat × List Codes) → List (Nat × List Codes)
+  | _, [] => []
+  | d, (off, ls) :: rest =>
+    let ms := (ls.flatMap envMarks).filter fun (_, e) => !notionInlineEnvs.contains e
+    let d' := d + (ms.filter (·.1)).length - (ms.filter (!·.1)).length
+    if d == 0 && ms.isEmpty && !ls.any headingLine then
+      (off - 22, w!"\\begin{leanifynotion}" :: ls ++ [w!"\\end{leanifynotion}"]) :: wrapNotions d' rest
+    else (off, ls) :: wrapNotions d' rest
+
+/-- The paragraph blocks of the body of an article (its lines after `\begin{document}`,
+which start at offset `off`), in the order in which they are read. That is the order of
+the article, but for the lines between `\begin{leanifynotions}` and
+`\end{leanifynotions}` (each on a line of its own): they are read first, wherever they
+stand, so that an appendix can define the notions that the article uses from its first
+page on, and their paragraphs of plain text are definitions (`wrapNotions`). Every block
+keeps its offset in the source, so findings name the true place. -/
+def bodyBlocks (ls : List Codes) (off : Nat) : List (Nat × List Codes) :=
+  match ls.findIdx? isNotionsBegin with
+  | none => blocksOf ls off none []
+  | some i =>
+    let after := ls.drop (i + 1)
+    match after.findIdx? isNotionsEnd with
+    | none => blocksOf ls off none []
+    | some j =>
+      let o1 := off + linesOffset (ls.take (i + 1))
+      let o2 := o1 + linesOffset (after.take (j + 1))
+      wrapNotions 0 (blocksOf (after.take j) o1 none []) ++ blocksOf (ls.take i) off none [] ++
+        blocksOf (after.drop (j + 1)) o2 none []
 
 /-- Lex one paragraph block (positions relative to its start), continuing the
 math-mode stack. -/

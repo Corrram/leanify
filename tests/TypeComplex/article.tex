@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Spaces over the complex numbers (docs/writing.md): a vector space, a normed space, an inner
+% product space over `ℂ`, a type that a sentence binds with Mathlib's classes over `ℂ`. Its
+% scalars are the complex numbers of the field `complex`.
+
+\section{Complex vector spaces}
+
+\begin{lemma}\label{smuladd}
+Let $V$ be a complex vector space, let $v\in V$ and let $c\in\mathbb{C}$. Then $c(v+v)=cv+cv$.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $V$ and $W$ be complex vector spaces and let $T\colon V\to W$ be a linear map. Then $T(cv)=cT(v)$ for every $c\in\mathbb{C}$ and every $v\in V$.
+\end{lemma}
+
+\section{Complex normed spaces}
+
+\begin{lemma}\label{normsmul}
+Let $X$ be a complex normed space, let $x\in X$ and let $c$ be a complex number. Then $\|cx\|=|c|\|x\|$.
+\end{lemma}
+
+\begin{lemma}\label{banach}
+Let $X$ be a complex Banach space. Then every Cauchy sequence in $X$ converges.
+\end{lemma}
+
+\begin{lemma}\label{subspace}
+Let $X$ be a complex normed space and let $U$ be a subspace of $X$. Then $0\in U$.
+\end{lemma}
+
+\section{Complex inner product spaces}
+
+\begin{lemma}\label{additive}
+Let $H$ be a complex Hilbert space and let $x,y\in H$. Then $\langle x+y,x\rangle=\langle x,x\rangle+\langle y,x\rangle$.
+\end{lemma}
+
+\begin{lemma}\label{homogeneous}
+Let $H$ be a complex inner product space, let $x,y\in H$ and let $c\in\mathbb{C}$. Then $\langle x,cy\rangle=c\langle x,y\rangle$.
+\end{lemma}
+
+\begin{lemma}\label{conjugate}
+Let $H$ be a complex inner product space and let $x,y\in H$. Then $\langle x,y\rangle=\overline{\langle y,x\rangle}$.
+\end{lemma}
+
+\begin{lemma}\label{cauchyschwarz}
+Let $H$ be a complex inner product space and let $x,y\in H$. Then $|\langle x,y\rangle|\le\|x\|\|y\|$.
+\end{lemma}
+
+\begin{lemma}\label{normsq}
+Let $H$ be a complex inner product space and let $x\in H$. Then $\langle x,x\rangle=\|x\|^2$.
+\end{lemma}
+
+\end{document}

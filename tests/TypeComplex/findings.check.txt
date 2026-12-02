@@ -1,0 +1,5 @@
+tests/TypeComplex/findings.tex:19:1: warning: unknown notation \mathbb{C}: the field complex of the vocabulary reads it (\usepackage[vocab=complex]{leanify}): sentence not checked; c is then undefined at line 19
+tests/TypeComplex/findings.tex:23:56: warning: $+$ has no meaning on $\mathbb{C}$ in the vocabulary: sentence not checked
+tests/TypeComplex/findings.tex: 0 definitions, 1 claims
+  results: 3 compiled, 3 failed, 0 prose (of 6)
+  all: 3 compiled, 3 failed, 0 prose (of 6)

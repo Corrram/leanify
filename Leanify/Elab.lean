@@ -83,6 +83,10 @@ structure Claim where
   or the assumption that a contradiction ends): its hypotheses are not meant to hold
   together. For every other claim they should, and the report says whether they do. -/
   refuted : Bool := false
+  /-- The letters of the variables that the body binds first, outermost first (those of the
+  result and of the sentence; an empty one: a variable without a letter of the article). For
+  the Lean statement, which names its variables by them; they say nothing about the claim. -/
+  vars : List Codes := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 structure Err where
@@ -187,7 +191,27 @@ structure Template where
   argument that uses one of them would be captured, so the notation is not applied
   to it. -/
   binds : List Tok := []
+  /-- The result or proof that declared it, where it is a notation of that one alone (its
+  right side may name the variables of the result): the notation is read there and in the
+  proof of the result. `none`: a notation of the article. -/
+  env : Option Nat := none
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
+/-- A notation for a symbol between two terms (`We write $x\star y$ for $m(x,y)$.`, `We
+write $x\preceq y$ if $f(x)=f(y)$.`), for an operation or a relation symbol without a
+meaning of its own: the symbol, the names that stand for the two terms in `body`, and the
+result or proof that declared it (`Template.env`). Read where the formula grammar has read
+the two terms, so that they are what they are for a symbol that a sentence binds. -/
+structure SymMacro where
+  sym : Codes
+  left : Codes
+  right : Codes
+  body : MT
+  env : Option Nat := none
+  /-- The type whose notation the symbol is (`Let $(G,\star)$ be a group.`: of `G`), where it
+  is that of one type: between two of its elements, or of a subset of it as a domain. -/
+  on : Option Nat := none
+  deriving Repr, Lean.ToExpr, Inhabited
 
 /-- A hypothesis of a result or a proof: `Assume that …`, or the heading of a case. -/
 structure Hyp where
@@ -207,6 +231,19 @@ structure Hyp where
   group : Nat := 0
   deriving Inhabited, Repr, Lean.ToExpr
 
+/-- A noun of the article for a tuple of objects (`A dynamical system is a pair $(X,T)$
+where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.`): the words
+of the noun, the names of the components as the definition writes them, and for each
+component the noun phrase that binds it: its words, its formula (the name, or the name with
+its signature), and a condition after it (`with …`). A sentence that binds a tuple by the
+noun (`Let $(Y,S)$ be a dynamical system.`) binds its components by these phrases, with the
+names of the tuple in place of those of the definition. -/
+structure TupleNoun where
+  name : List Codes
+  comps : List (List Tok)
+  parts : List (List PTok × List PTok × List PTok)
+  deriving Inhabited, Repr, Lean.ToExpr
+
 structure St where
   /-- The vocabulary of the article. -/
   vocab : Vocab := {}
@@ -214,6 +251,9 @@ structure St where
   far: symbols the article may have introduced in words (`e` is in it when it is not
   only the base of a power). -/
   unreadIds : List Codes := []
+  /-- The same, of the sentences of results and proofs, with their environment: they are
+  symbols of that result (and of its proof) only. -/
+  unreadLocal : List (Nat × Codes) := []
   /-- The introductions of the definitions read so far (`For a copula $C$,`), latest first. -/
   forPrefixes : List (List PTok) := []
   /-- The object that the latest sentence says a value is attained by. -/
@@ -223,10 +263,32 @@ structure St where
   claims : List Claim := []
   /-- Noun phrases naming a predicate (a class). -/
   nouns : List (List Codes × Nat) := []
+  /-- The nouns that the article defines for objects that a noun of the vocabulary names with
+  the variables of the result (`Let $X$ be a set. A subset $A$ of $X$ is called a blob if …`):
+  the words of the name and the words of that noun (`subset`). Such a name is read as its
+  notion before the noun: `a blob $B$ of $X$` is `a blob subset $B$ of $X$`. With them, the
+  complement of the noun in the definition (`of $X$`), which a use without a complement has
+  (`Let $B$ be a blob.`: of the `X` in force there). -/
+  objNouns : List (List Codes × List Codes × Option (Codes × List MTok)) := []
+  /-- The words of the sentence that is being read: a notion of the article that one of them
+  names is said with the variables of its result that it was defined with (`implicits`), so
+  these are variables that the sentence uses. -/
+  sentWords : List Codes := []
+  /-- The types built from the types of the article (the relations on a type, the maps between
+  two, the subsets) at which the entries of the vocabulary for every type are read
+  (`Elab.ensureSetOf`). -/
+  genericAt : List Ty := []
   /-- Noun phrases naming an operation, e.g. `survival copula`. -/
   ops : List (List Codes × Nat) := []
   /-- Relation phrases, e.g. `supported on the graph`. -/
   preds : List (List Codes × Nat) := []
+  /-- The notions of the article with an object before their name (`$k$-smooth`): the words
+  of the name and the definition. -/
+  prefixed : List (List Codes × Nat) := []
+  /-- The verbs that the article defines (`We say that $x$ dominates $y$ if …`): the words as
+  after a singular subject (`dominates`, `commutes with`), the words as after `to` (`dominate`),
+  and the definition. -/
+  verbs : List (List Codes × List (List Codes) × Nat) := []
   /-- Named objects, e.g. `tent map`. -/
   named : List (List Codes × Nat) := []
   /-- Classes by their plural noun, e.g. `bivariate copulas` (for names). -/
@@ -253,6 +315,16 @@ structure St where
   envHyps : List Hyp := []
   /-- A claim was made since the latest hypothesis. -/
   hypUsed : Bool := false
+  /-- The types that `addClaim` bound in front of a claim: those that the claim's reading
+  reached without their binder among the variables it was read with. -/
+  closedKinds : List Nat := []
+  /-- Whether the sentence that is read writes a product of three or more factors without
+  parentheses (`$X\times Y\times Z$`). -/
+  timesChained : Bool := false
+  /-- The notations of the article for a symbol between two terms. -/
+  symMacros : List SymMacro := []
+  /-- A finding about the sentence that is read, found before its reading began. -/
+  pendingFinding : Option Codes := none
   /-- The letters the article declares to be integers (`Throughout, $p$ and $q$ denote
   integers.`): wherever one of them is bound, it is an integer. -/
   letters : List Codes := []
@@ -268,6 +340,11 @@ structure St where
   /-- The sequences bound so far (`x_1,\ldots,x_n`): the name and the first and last
   index, for the definedness of their terms `x_i`. -/
   seqs : List (Codes × MT × MT) := []
+  /-- The families that a result binds for the indices of a set (`For every integer $n$ let
+  $a_n$ be …`): the result, the name, the letter of the index and the conditions that say
+  which numbers are indices, formulas of that letter. Its member `a_k` is defined at the
+  indices. -/
+  families : List (Nat × Codes × Codes × List MT) := []
   topic : Topic := .none
   /-- Variables fixed in the running text (`fix $b\in B$`), by section. -/
   fixed : List (Nat × BindInfo) := []
@@ -288,6 +365,36 @@ structure St where
   locals : List (Nat × Nat) := []
   /-- The variables of each result at its end (its proof starts with them). -/
   resultBinders : List (Nat × List BindInfo) := []
+  /-- The domain of the map that the noun phrase being read binds by a signature
+(`$\varphi\colon G\to H$`), as a predicate stated where the variable is bound: what a noun or
+adjective of maps that is meant on a domain (`homomorphism`, `injective`) is about. -/
+  sigDom : Option Tm := none
+  /-- The codomain of that signature, likewise. -/
+  sigCod : Option Tm := none
+  /-- The domain a noun phrase starts with, before any signature (the subject's, in `$\varphi$
+  is a homomorphism`). -/
+  sigDomPreset : Option Tm := none
+  sigCodPreset : Option Tm := none
+  /-- The type of the subject of which a noun phrase is said (`$f$ is a homomorphism`), while
+  that noun phrase is read: among several nouns with its words, the one of this type. -/
+  subjTyPreset : Option Ty := none
+  /-- The infinite sequences bound by a noun of sequences (`Let $(a_n)$ be a sequence of real
+  numbers`): the environment and the name; `a_n` is the term at `n`, and `(a_n)` with an index
+  that nothing binds is the sequence. -/
+  infSeqs : List (Nat × Codes) := []
+  /-- A noun of sequences was read in the current noun phrase. -/
+  pendingSeq : Bool := false
+  /-- The objects bound by a noun with a complement (`Let $H$ be a subgroup of $G$`): the
+  environment, the name and the complement as written. An adjective of the object that the
+  vocabulary has relative to a structure (`normal in $G$`) is said relative to it (`$H$ is
+  normal`). -/
+  complements : List (Nat × Codes × List MTok) := []
+  /-- The triangles bound by `Let $ABC$ be a triangle.`: the environment and the names of the
+  vertices; `\angle A` is the angle of the triangle at `A`. -/
+  triangles : List (Nat × List Codes) := []
+  /-- The domains of the maps bound by a signature: the environment, the map's name and the
+  domain as written (read again where a sentence says that the map is injective). -/
+  sigDoms : List (Nat × Codes × MT × MT) := []
   /-- The environment of the current sentence, and the result its proof proves. -/
   curEnv : Nat := 0
   curProved : Option Nat := none
@@ -313,6 +420,12 @@ structure St where
   /-- The article's conventions for words (`Throughout, increasing means
   non-decreasing.`): the words, and the words they stand for. -/
   wordAliases : List (List Codes × List Tok) := []
+  /-- The nouns of the article for tuples of objects, the latest first. -/
+  tupleNouns : List TupleNoun := []
+  /-- The displays of the article that have a label, each with its tokens (without the label
+  and the final punctuation), the latest first: a later sentence may state one again by
+  its reference (`Suppose that \eqref{l} holds.`). -/
+  displays : List (Codes × List PTok) := []
   /-- The generic constants the article declares (`Throughout, $C$ and $C_m$ denote
   positive constants.`), the latest last. -/
   genericConsts : List GenericConst := []
@@ -345,6 +458,21 @@ structure St where
   the distribution function of the first, and whether the first is integrable and its
   distribution function continuous. Its joint law is the variable `\\mathbb{P}` of the result. -/
   randomPair : Option (Nat × Codes × Option Codes × Option Codes × Bool × Bool) := none
+  /-- The types that the article binds (`Let $G$ be a group.`): the letter and the classes
+  of each, in the order in which they were first bound; `Ty.tvar n` is the `n`-th. A letter
+  that is bound again with the same classes is the same type (every result may begin with
+  `Let $G$ be a group`). The entries of the vocabulary written for every type are read at
+  each of them (`Vocab.instancesAt`). -/
+  tyVars : List (Codes × List Ty) := []
+  /-- The properties that the binder in force of such a type states of it (`Let $R$ be an
+  integral domain`: `IsDomain R`), by the number of the type: hypotheses of what follows,
+  which a property that needs them may use (`$R$ is a valuation ring`). -/
+  tyProps : List (Nat × List Ty) := []
+  /-- The pairs of types between which the article has read a map (`$f\colon X\to Y$`: `X`
+  and `Y`; a map into the numbers: `X` and `ℝ`), each with the number of types bound when
+  its first map was read, in the order in which they were read. The entries of the
+  vocabulary about maps are read between the types of a pair from then on. -/
+  tyMaps : List (Nat × Ty × Ty) := []
   deriving Inhabited, Lean.ToExpr
 
 abbrev M := ExceptT Err (StateM St)
@@ -459,7 +587,55 @@ def lookupGlob (key : Codes) : M (Option (Nat × Glob)) := lookupGlobAs false ke
 /-- The definition that the symbol `key` names where it carries a subscript: the family. -/
 def lookupFam (key : Codes) : M (Option (Nat × Glob)) := lookupGlobAs true key
 
+/-- A definition without the types among its parameters. A definition made among the
+variables of a result that binds a type (`Let $G$ be a group. For $g,h\in G$ we define
+$[g,h]=ghg^{-1}h^{-1}$.`) is about that type and takes it with its classes where it is
+stated in Lean (`{G : Type} [Group G]`); in the core it is a term about the type, and it is
+used at every type with the same structures (`Tm.globAt`). What the result asks of the type
+beyond the classes it was bound with (`regs`: `finite`, `compact`) is asked of the first
+argument that is left (`pend`): the definition is meaningful where it holds. A notion of
+the type itself (`A finite group $G$ is called … if …`) is a statement about the type, and
+what is asked of the type is part of it. -/
+def stripKinds (regs : Nat → List Ty) : Ty → List (Option Tm) → Tm → Tm → Ty × List (Option Tm) × Tm
+  | .fn (.kind n) b, ds, .lam (.kind _) dom body, pend =>
+    let asked := ((Tm.subst .tt 0 dom).dropUniv 64).conjuncts.filter fun c => match c with
+      | .inst c => !(regs n).contains c
+      | _ => true
+    let ds' := (ds.drop 1).zipIdx.map fun (p, k) => p.map (Tm.subst .tt (k + 1))
+    stripKinds regs b ds' (Tm.subst .tt 0 body) (asked.foldr Tm.mkAnd pend)
+  | .fn a b, ds, .lam t dom body, pend =>
+    let (b', ds', body') := stripKinds regs b (ds.drop 1) body .tt
+    let d0 : List (Option Tm) :=
+      if pend == .tt then ds.take 1 else
+      [some (match ds.head?.join with
+        | some p => Tm.lam a .tt (Tm.mkAnd pend (.app (Tm.shift 1 0 p) (.loc 0)))
+        | none => Tm.lam a .tt pend)]
+    (.fn a b', d0 ++ ds', .lam t (Tm.mkAnd pend dom) body')
+  -- (a statement about the type: what is asked of the type is part of it)
+  | ty, ds, v, pend => (ty, ds, if ty == .prop then Tm.mkAnd pend v else v)
+
+/-- The parameters of a definition without the types among them (`stripKinds`), with their
+domains written where the parameters that are left are bound. -/
+def dropKinds (bs : List BindInfo) : List BindInfo :=
+  bs.zipIdx.filterMap fun (b, j) => match b.ty with
+    | .kind _ => none
+    | _ =>
+      let ks := (bs.take j).zipIdx.filterMap fun (c, i) => match c.ty with
+        | .kind _ => some i
+        | _ => none
+      some { b with pred := ks.foldl (fun p i => p.map (Tm.subst .tt (j - i))) b.pred }
+
 def addGlob (g : Glob) (v : Tm) : M Nat := do
+  -- (a type that the article binds is no parameter of a definition)
+  let rec kindArg : Ty → Bool
+    | .fn (.kind _) _ => true
+    | .fn _ b => kindArg b
+    | _ => false
+  let (g, v) : Glob × Tm ← (do
+    if !kindArg g.ty then return (g, v)
+    let tyVars := (← get).tyVars
+    let (ty, doms, v') := stripKinds (fun n => ((tyVars[n]?).map (·.2)).getD []) g.ty g.doms v .tt
+    pure ({ g with ty, doms }, v'))
   -- A definition is a closed term, and the domain of its `i`-th argument speaks only about
   -- that argument and the `i` arguments before it. A variable from outside would have no
   -- value in the definition (its conditions would then hold for an empty reason), and
@@ -496,12 +672,41 @@ def addGlob (g : Glob) (v : Tm) : M Nat := do
       pure st.globs.length
     | _, _, _, _, _, _ => fail E.redefined g.key
   | none =>
+    -- (a definition about a type that the article binds: without what the whole type makes
+    -- trivial, as a claim about one, `Tm.dropUniv`)
+    let v := if v.typed then v.dropUniv 4096 else v
     set { st with globs := st.globs ++ [g], values := st.values ++ [v] }
     pure st.globs.length
 
+/-- The notation of the article for the symbol `h` between two terms that is read here: the
+latest of the article, or of the result or proof that is read. -/
+def _root_.Leanify.St.symMacroFor (st : St) (h : Codes) : Option SymMacro :=
+  (st.symMacros.filter fun (c : SymMacro) => c.sym == h &&
+    c.env.all fun e => e == st.curEnv || st.curProved == some e || st.sentEnv == some e).getLast?
+
 def addClaim (c : Claim) : M Nat := do
   let st ← get
-  set { st with claims := st.claims ++ [c] }
+  -- (a claim about a type that the article binds: said of every such type, also where no
+  -- formula of the sentence names the type (`Then $gh=hg$.` after `Let $G$ be an abelian
+  -- group and $g,h\in G$`), with the classes of the binder in force or else those the
+  -- type was first bound with; and without the conditions that the whole type makes
+  -- trivial, `Tm.dropUniv`)
+  -- (the types of the claim: those it names, and those of the definitions it uses)
+  let tvs := Tm.defTvars st.values
+  let closeTypes (body : Tm) : Tm :=
+    (body.freeTvarsVia tvs).foldr (fun n acc =>
+      let binder := (st.envBinders ++ st.fixed.map (·.2)).find? fun b => b.ty == .kind n
+      let asked : Tm := match binder with
+        | some b => (b.pred.map fun p => Tm.app p (.loc 0)).getD .tt
+        | none => (((st.tyVars[n]?).map (·.2)).getD []).foldr (fun c a => Tm.mkAnd (.inst c) a) .tt
+      Tm.all (.kind n) (Tm.mkImp asked (Tm.shift 1 0 acc))) body
+  let typed := c.body.typedVia (Tm.defTyped st.values)
+  -- (the types bound around the claim come before its own variables)
+  let closedBody := (closeTypes c.body).dropUniv 4096
+  let closedVars : List Codes := if c.vars.isEmpty then [] else (c.body.freeTvarsVia tvs).map (fun _ => []) ++ c.vars
+  let closed := if typed then c.body.freeTvarsVia tvs else []
+  let c := if typed then { c with body := closedBody, vars := closedVars } else c
+  set { st with claims := st.claims ++ [c], closedKinds := st.closedKinds ++ closed }
   pure st.claims.length
 
 def globTy (i : Nat) : M Ty := do
@@ -513,6 +718,11 @@ def globTy (i : Nat) : M Ty := do
 def lookupLocal : Scope → Codes → Option (Nat × Ty)
   | [], _ => none
   | (n, t) :: sc, x => if n == x then some (0, t) else (lookupLocal sc x).map fun (i, t) => (i + 1, t)
+
+/-- The innermost local of the name whose type is as `p` says. -/
+def lookupLocalTy (p : Ty → Bool) : Scope → Codes → Option (Nat × Ty)
+  | [], _ => none
+  | (n, t) :: sc, x => if n == x && p t then some (0, t) else (lookupLocalTy p sc x).map fun (i, t) => (i + 1, t)
 
 /-- Is `h` a number, so that `h(a)` is a product: a bound real variable (`c`, `B_I` of a
 convention), a sequence of real numbers at an index (`x_n`), or a defined real constant
@@ -535,6 +745,28 @@ def numberHead (sc : Scope) (h : MT) : M Bool := do
         | some key => pure ((← lookupGlob key).any fun (_, g) => g.ty == .real)
         | none => pure false
   | _ => pure false
+
+/-- Is `h` a product of numbers written by juxtaposition, so that `h(a)` is a product: a
+number (`numberHead`), a numeral, or such a product before a bracket (`2k(2k+1)`)? Then
+`k(2k+1)(a+b)^3` is `k(2k+1)\cdot(a+b)^3`: the exponent is of the last factor. -/
+def productHead (sc : Scope) : Nat → MT → M Bool
+  | 0, _ => pure false
+  | fuel + 1, h => do
+    if ← numberHead sc h then pure true else
+    match h with
+    | .num _ => pure true
+    | .app g [_] => do
+      if ← productHead sc fuel g then pure true else
+      -- (`f(a)(a+1)^2`: the value of a real function is a number)
+      match g with
+      | .id n =>
+        match lookupLocal sc n with
+        | some (_, .fn _ t) => pure (t == .real)
+        | some _ => pure false
+        | none => pure ((← lookupGlob n).any fun (_, gl) => match gl.ty with | .fn _ t => t == .real | _ => false)
+      | _ => pure false
+    | .mul x y => do pure ((← productHead sc fuel x) && (← productHead sc fuel y))
+    | _ => pure false
 
 /-- Shift free local indices `≥ c` by `k`. -/
 abbrev shift := Tm.shift
@@ -576,10 +808,217 @@ As in Python, where `+` calls the `__add__` of its operands' class, notation mea
 what the type of its operands says: real numbers are the core's, and a vocabulary
 gives notation a meaning on its own types by `methods` (`Vocab.lean`). -/
 
-/-- Whether a type is one of the vocabulary's own. -/
+/-- Whether a type is one of the vocabulary's own, or one that the article binds. -/
 def isBase : Ty → Bool
-  | .base _ => true
+  | .base _ | .tvar _ => true
   | _ => false
+
+/-- Whether a term names the constant `i`. -/
+def namesConst (i : Nat) : Nat → Tm → Bool
+  | 0, _ => false
+  | f + 1, t => match t with
+    | .constAt j _ => i == j
+    | .app g x => namesConst i f g || namesConst i f x
+    | .lam _ d b => namesConst i f d || namesConst i f b
+    | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y
+    | .and x y | .or x y | .imp x y | .iff x y | .guard x y => namesConst i f x || namesConst i f y
+    | .neg x | .abs x | .powNat x _ | .not x => namesConst i f x
+    | .all _ b | .ex _ b | .the _ b => namesConst i f b
+    | _ => false
+
+/-- The structures that a set of objects of the type `tx`, as a domain, has from that type:
+each as its class at the new type (`par 0`), with the constant that says of the inclusion
+that the structure is the one from `tx` (`Vocab.constIncl`, the roles `induced` and `induced
+carrier`: the constant is said of a map between two types of one class, `Embedding` of two
+topological spaces, `Isometry`, `GroupHom`). `induced`: of every subset (its topology, its
+distances). `induced carrier`: of a subset that its binder says to be one that carries the
+structure (`setPred` names a constant of the role `carrier` for that class: a subgroup is a
+group, a subring a ring). A class that another of them gives is not a second structure. -/
+def inducedOnDomain (tx : Ty) (setPred : Option Tm) : M (List (Ty × Nat)) := do
+  let st ← get
+  let V := st.vocab
+  let have_ := V.classesAt (st.tyVars.map (·.2)) tx
+  let cands : List (Ty × Nat) := (V.constIncl.zipIdx.filterMap fun ((r, i) : Codes × Nat) =>
+    if r != w!"induced" && r != w!"induced carrier" then none else
+    match (V.constNeeds.lookup i).getD [] with
+    | [c0, c1] =>
+      -- (a class of one type, on both sides: the same structure)
+      match c0.conApp, c1.conApp with
+      | some (c, [.par 0]), some (c', [.par 1]) =>
+        if c != c' || !V.givesClass have_ (c1.instPars [.par 0, tx]) then none else
+        if r == w!"induced" then some (c0, i) else
+        -- (the set carries the structure: its binder says so)
+        let carrier := V.constIncl.zipIdx.any fun ((r', j) : Codes × Nat) => r' == w!"carrier" &&
+          ((V.constNeeds.lookup j).getD []).any (fun n => (n.conApp.map (·.1)) == some c) &&
+          (setPred.any fun p => namesConst j 64 p)
+        if carrier then some (c0, i) else none
+      | _, _ => none
+    | _ => none)
+  pure (cands.filter fun (c, _) => !cands.any fun (d, _) => d != c && V.givesClass [d] c)
+
+/-- The type that the article binds as the letter `name` with the classes `cls`: the one
+bound so before, or a new one, at which the entries of the vocabulary written for every
+type are read from here on. -/
+def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := do
+  -- (`cls` are the classes that carry the notation of the type; its properties, `finite`,
+  -- `compact`, are hypotheses of the binder and do not make another type)
+  -- (a set as a domain, `Notation.domainName`: with the structures that it has from the type
+  -- of its objects, `inducedOnDomain`)
+  let cls ← match name with
+    | 92 :: 64 :: 83 :: setName => do
+      let st ← get
+      let V := st.vocab
+      let incl : Option Nat := (V.constIncl.findIdx? (· == w!"inclusion")).bind fun i =>
+        (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1)
+      let tx? : Option Ty := cls.findSome? fun c => match c.conApp with
+        | some (c', [s, _]) => if some c' == incl then some s else none
+        | _ => none
+      match tx? with
+      | some tx =>
+        let setPred := ((st.envBinders ++ st.fixed.map (·.2)).find? fun b => b.name == setName).bind (·.pred)
+        pure (cls ++ ((← inducedOnDomain tx setPred).map (·.1)).filter (!cls.contains ·))
+      | none => pure cls
+    | _ => pure cls
+  let st ← get
+  -- (the classes of a new type are stated with its number: `par 0` is the type)
+  let at_ (n : Nat) : List Ty := cls.map (Ty.instPars [.tvar n])
+  let n ← match (st.tyVars.zipIdx.find? fun ((k, cs), n) => k == name && cs == at_ n) with
+    | some (_, n) => pure n
+    | none =>
+      let n := st.tyVars.length
+      set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := st.vocab.instancesAt (.tvar n) (at_ n) }
+      pure n
+  -- (the properties are those of this binder: another binder of the letter states its own)
+  modify fun st => { st with tyProps := (n, props.map (Ty.instPars [.tvar n])) :: st.tyProps.filter (·.1 != n) }
+  pure n
+
+/-- A map of the type `t` is read: if it is one from a type that the article binds into
+another such type or into a type with classes of its own (`ℝ`), the entries of the
+vocabulary about maps are read between these two types from here on (once for each pair). -/
+def ensureMaps (t : Ty) : M Unit := do
+  let .fn a b := t | pure ()
+  let st ← get
+  let bound (u : Ty) : Bool := match u with | .tvar _ => true | _ => false
+  if !bound a then return
+  if !(bound b || st.vocab.tyClasses.any fun e => e.1 == b) then return
+  if st.tyMaps.any fun e => e.2.1 == a && e.2.2 == b then return
+  let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+  let V := st.vocab.withMaps classes a b
+  -- (two modules over the same ring or field: the entries about the maps between them that
+  -- name the scalars, a third type, are read with it)
+  let scalars (t : Ty) : List Ty := (V.classesAt classes t).filterMap fun c => match c.conApp with
+    | some (k, [s, _]) => if ((V.tycons[k]?).map (·.args)) == some [.par 1] then some s else none
+    | _ => none
+  let common := (scalars a).filter (scalars b).contains
+  let V := common.foldl (fun (V : Vocab) s =>
+    V.instancesFor [a, b, s] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes s)) V
+  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
+
+/-- The section of a convention of the running text that holds to the end of the article
+(`Throughout, $K$ denotes a field.`): every section. -/
+def everySection : Nat := 1000000000
+
+/-- The variables that the running text has fixed and that are in force in the section
+`sec`: those of the section, and those of a convention of the whole article. The latest
+comes first. -/
+def _root_.Leanify.St.fixedAt (st : St) (sec : Nat) : List BindInfo :=
+  (st.fixed.filter fun (s, _) => s == sec || s == everySection).map (·.2)
+
+/-- The classes of a type that the article binds. -/
+def classesOf (n : Nat) : M (List Ty) := do
+  pure ((((← get).tyVars[n]?).map (·.2)).getD [])
+
+/-- A type that the article binds as the domain of a set of objects (the class of the
+vocabulary's inclusion, `Vocab.constIncl`): the inclusion constant, and the type of the
+objects. -/
+def domainOf (k : Nat) : M (Option (Nat × Ty)) := do
+  let V := (← get).vocab
+  let some i := V.constIncl.findIdx? (· == w!"inclusion") | return none
+  let some c := (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1) | return none
+  for cl in ← classesOf k do
+    if let some (c', [s, _]) := cl.conApp then
+      if c' == c then return some (i, s)
+  return none
+
+/-- The hypotheses that say of a domain (the type number `k`) that its structures are those
+from the type of its objects (`inducedOnDomain`): for each class that it was bound with
+beside the inclusion's, the class and the constant of that class at the inclusion. -/
+def domainInduced (k : Nat) : M (List Tm) := do
+  let some (ci, tx) ← domainOf k | return []
+  let V := (← get).vocab
+  let cls ← classesOf k
+  let mut out : List Tm := []
+  for ((r, i) : Codes × Nat) in V.constIncl.zipIdx do
+    if r == w!"induced" || r == w!"induced carrier" then
+      if let [c0, _] := (V.constNeeds.lookup i).getD [] then
+        let c := c0.instPars [.tvar k]
+        if cls.contains c then
+          out := out ++ [Tm.inst c, .app (.constAt i [.tvar k, tx]) (.constAt ci [.tvar k, tx])]
+  pure out
+
+/-- The constants of a product of two types, by their roles in the vocabulary
+(`Vocab.constIncl`): the two projections, the pairing, and the statement that the three
+make the type the product. -/
+def pairConsts : M (Option (Nat × Nat × Nat × Nat)) := do
+  let V := (← get).vocab
+  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  pure (do some (← at_ w!"first", ← at_ w!"second", ← at_ w!"pair", ← at_ w!"product"))
+
+/-- The structures that the product of the types `ta` and `tb` has from them: each as its
+class at the new type (`par 0`), with the constant that says so of the projections, and
+whether the constant is said of the two together (`Vocab.constIncl`, the role `product
+structure`: the product topology) or of each (the role `induced carrier`: a homomorphism;
+the operations of two groups or two rings in each component). A structure that the
+vocabulary names no such constant for is not one of the product (a distance: the article
+says which). A class that another of them gives is not a second structure. -/
+def inducedOnProduct (ta tb : Ty) : M (List (Ty × Nat × Bool)) := do
+  let st ← get
+  let V := st.vocab
+  let classes := st.tyVars.map (·.2)
+  let has (t : Ty) (c : Ty) : Bool := V.givesClass (V.classesAt classes t) c
+  let cands : List (Ty × Nat × Bool) := V.constIncl.zipIdx.filterMap fun ((r, i) : Codes × Nat) =>
+    match r == w!"product structure", r == w!"induced carrier", (V.constNeeds.lookup i).getD [] with
+    | true, _, [c0, c1, c2] =>
+      if has ta (c1.instPars [.par 0, ta, tb]) && has tb (c2.instPars [.par 0, ta, tb]) then some (c0, i, true) else none
+    | _, true, [c0, c1] =>
+      (match c0.conApp, c1.conApp with
+      | some (c, [.par 0]), some (c', [.par 1]) =>
+        if c == c' && has ta (c1.instPars [.par 0, ta]) && has tb (c1.instPars [.par 0, tb]) then some (c0, i, false) else none
+      | _, _ => none)
+    | _, _, _ => none
+  pure (cands.filter fun (c, _, _) => !cands.any fun (d, _, _) => d != c && V.givesClass [d] c)
+
+/-- The type number `k` that the article binds, as the product of two types (a type with the
+class of the vocabulary's projections): the two types. -/
+def pairsOf (k : Nat) : M (Option (Ty × Ty)) := do
+  let V := (← get).vocab
+  let some (i, _) ← pairConsts | return none
+  let some c := (((V.constNeeds.lookup i).getD []).head?.bind (·.conApp)).map (·.1) | return none
+  for cl in ← classesOf k do
+    if let some (c', [a, b, _]) := cl.conApp then
+      if c' == c then return some (a, b)
+  return none
+
+/-- The product of the types `a` and `b` that the scope has bound (a binder of the scope, or
+of the result), if any. -/
+def productIn (sc : Scope) (a b : Ty) : M (Option Nat) := do
+  let ks : List Nat := (sc.filterMap fun ((_, t) : Local) => match t with | .kind k => some k | _ => none) ++
+    ((← get).envBinders.filterMap fun b => match b.ty with | .kind k => some k | _ => none)
+  for k in ks do
+    if (← pairsOf k) == some (a, b) then return some k
+  return none
+
+/-- A variable of the scope that is an element of the domain of a set of sets (`$B\in
+\mathcal{A}$` after `$f\colon\mathcal{A}\to X$`), as the set that it is: the term and the type
+of the elements of that set. -/
+def domainSet (sc : Scope) (n : Codes) : M (Option (Tm × Ty)) := do
+  let some (i, .tvar k) := lookupLocal sc n | return none
+  let some (ci, .fn a .prop) ← domainOf k | return none
+  return some (.app (.constAt ci [.tvar k, .fn a .prop]) (.loc i), a)
+
+/-- The properties that the binder in force of a type states of it. -/
+def propsOf (n : Nat) : M (List Ty) := do
+  pure (((← get).tyProps.lookup n).getD [])
 
 /-- The interval type of the vocabulary that `t` is, if it is one (`[0,1]` of the field
 `unitsquare`): its elements are numbers. -/
@@ -607,17 +1046,104 @@ def resultTy : Nat → Ty → Ty
   | n + 1, .fn _ b => resultTy n b
   | _, t => t
 
+/-- A formula with `\vee` or `\wedge` between terms, which the formula parser reads between
+statements (`a\vee b=c` as `a ∨ (b = c)`), read with the two as operations that bind closer
+than a relation: `(a ⊔ b) = c`, `c ≤ a ⊓ b`. The operations are `\sqcup` and `\sqcap`,
+which have a meaning on the elements of a lattice. -/
+def latticeMT : Nat → MT → Option MT
+  | 0, _ => none
+  | f + 1, m =>
+    let side (m : MT) : Option (MT × List (Rel × MT)) :=
+      match m with
+      | .lor _ _ | .land _ _ => (latticeMT f m).map fun r => match r with
+        | .chain h rs => (h, rs)
+        | t => (t, [])
+      | .chain h rs => some (h, rs)
+      | t => some (t, [])
+    let mk (h : MT) (rs : List (Rel × MT)) : MT := if rs.isEmpty then h else .chain h rs
+    let both (op : Codes) (a b : MT) : Option MT := do
+      let (h, rs) ← side a
+      let (h', rs') ← side b
+      let join (x y : MT) : MT := .app (.id op) [x, y]
+      match rs.reverse with
+      | [] => some (mk (join h h') rs')
+      | (r, last) :: before => some (mk h (before.reverse ++ [(r, join last h')] ++ rs'))
+    match m with
+    | .lor a b => both w!"\\sqcup" a b
+    | .land a b => both w!"\\sqcap" a b
+    | _ => none
+
+/-- A set of objects that are built from the types of the article (a set of relations on a
+type, of maps between two types, of subsets) is a set as a set of elements of a type is: it
+has its number of elements, is finite, has subsets and sums over it. The entries of the
+vocabulary that are written for every type are read at the type of these objects, once, with
+no structure (a type of maps has none from the article). -/
+def ensureSetOf (t : Ty) : M Unit := do
+  let .fn β .prop := t | pure ()
+  let .fn _ _ := β | pure ()
+  if !β.bound then return
+  let st ← get
+  if st.genericAt.contains β then return
+  set { st with genericAt := st.genericAt ++ [β], vocab := st.vocab.instancesAt β [] }
+
 /-- The method `op` of the type `t`: its constant, and the constant's type. -/
 def method (t : Ty) (op : OpKey) : M (Option (Tm × Ty)) := do
+  ensureSetOf t
   let V := (← get).vocab
   pure ((V.methods.find? fun m => m.ty == t && m.op == op).map fun m =>
-    (Tm.const m.const, V.consts.getD m.const .prop))
+    -- (a constant written for every type, at the types of the method)
+    match V.methodTys.find? fun e => e.1 == t && e.2.1 == op with
+    | some (_, _, tys) => (Tm.constAt m.const tys, (V.consts.getD m.const .prop).instPars tys)
+    | none => (Tm.const m.const, V.consts.getD m.const .prop))
 
 /-- The name of a type of the vocabulary, for findings. -/
 def tyName (t : Ty) : M Codes := do
   match t with
   | .base k => pure ((((← get).vocab.types[k]?).map (w!"$" ++ · ++ w!"$")).getD w!"this type")
+  | .tvar n =>
+    match ((← get).tyVars[n]?).map (·.1) with
+    -- (the type that a subset is as the domain of a map, `Notation.domainName`)
+    | some (92 :: 64 :: 83 :: a) => pure (w!"the subset $" ++ a ++ w!"$ as a domain")
+    -- (the product of two types, `Compile.newProduct`: its name has the two)
+    | some (92 :: 64 :: 80 :: a) => pure (w!"$" ++ a ++ w!"$")
+    | some nm => pure (w!"$" ++ nm ++ w!"$")
+    | none => pure w!"this type"
   | _ => pure w!"this type"
+
+/-- Whether a type is a product that the reading has bound (`Compile.newProduct`). -/
+def isProductType (t : Ty) : M Bool := do
+  match t with
+  | .tvar n => pure ((((← get).tyVars[n]?).map fun (e : Codes × List Ty) => (w!"\\@P").isPrefixOf e.1).getD false)
+  | _ => pure false
+
+/-- What a finding says of a structure that is asked for on a product. -/
+def productPlain : Codes :=
+  w!"the product of two types has from them the structures that are those of a product whatever the article means (the operations of two groups or of two rings, in each component, and the product topology), and no other: a distance on a product is one that the article names"
+
+/-- What kind of object a type is, for findings (`a set of numbers`, `a number`). -/
+def kindName (t : Ty) : M Codes := do
+  match t with
+  | .real => pure w!"a number"
+  | .prop => pure w!"a statement"
+  | .base k => pure ((((← get).vocab.types[k]?).map (w!"an object of the type $" ++ · ++ w!"$")).getD w!"an object of a type of the vocabulary")
+  | .fn .real .prop => pure w!"a set of numbers"
+  | .fn _ .prop => pure w!"a set"
+  | .fn _ (.fn _ .prop) => pure w!"a set of pairs"
+  | .fn .real .real => pure w!"a real function"
+  | .fn _ _ => pure w!"a function"
+  | .tvar n =>
+    match ((← get).tyVars[n]?).map (·.1) with
+    | some (92 :: 64 :: 83 :: a) => pure (w!"an element of the subset $" ++ a ++ w!"$ as a domain")
+    | some (92 :: 64 :: 80 :: a) => pure (w!"an element of $" ++ a ++ w!"$")
+    | some nm => pure (w!"an element of $" ++ nm ++ w!"$")
+    | none => pure w!"an element of a type of the article"
+  | .kind _ => pure w!"a type of the article"
+  | .par _ => pure w!"an object of any type"
+  | .tcon _ | .tapp _ _ => pure w!"a structure"
+
+/-- The finding for an object of the kind `src` where one of the kind `dst` is expected. -/
+def kindMismatch {α : Type} (src dst : Ty) : M α := do
+  fail E.type ((← kindName src) ++ w!" where " ++ (← kindName dst) ++ w!" is expected")
 
 /-- The notation `op`, for findings. -/
 def opName : OpKey → Codes
@@ -626,9 +1152,26 @@ def opName : OpKey → Codes
   | .abs => w!"$\\lvert\\cdot\\rvert$" | .sum => w!"$\\sum$" | .prod => w!"$\\prod$"
   | .le | .lt => w!"an order ($\\le$, $<$)" | .fn n => w!"$" ++ n ++ w!"$"
   | .decor n => w!"$" ++ n ++ w!"$" | .call => w!"an application to a number"
+  | .eq => w!"$=$" | .ofRealIn => w!"a number in a set" | .inv => w!"an inverse" | .sig => w!"a signature"
+
+/-- The arguments of an operation on the type `t`, where each is an element of one domain of
+a set of objects of `t` (the inclusion of the domain at an element, `Elab.domainOf`): the
+number of the domain, its inclusion, and the elements. -/
+def domainArgs (t : Ty) (args : List Tm) : M (Option (Nat × Tm × List Tm)) := do
+  let V := (← get).vocab
+  let some ci := V.constIncl.findIdx? (· == w!"inclusion") | return none
+  match args with
+  | .app (.constAt i [.tvar k, t']) _ :: _ =>
+    if i != ci || t' != t then return none
+    let ι : Tm := .constAt ci [.tvar k, t]
+    let inner := args.filterMap fun a => match a with
+      | .app f s => if f == ι then some s else none
+      | _ => none
+    if inner.length == args.length then return some (k, ι, inner) else return none
+  | _ => return none
 
 /-- `op` on elements of `t`, applied to `args`: the method's constant. -/
-def callMethod (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
+def callMethodAt (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
   let some (c, cty) ← method t op
     | fail E.finding (opName op ++ w!" has no meaning on " ++ (← tyName t) ++ w!" in the vocabulary")
   -- (a notation defined on some elements only, such as the product of two matrices of
@@ -638,8 +1181,87 @@ def callMethod (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
   | some d => pure (.guard (args.foldl .app d) (args.foldl .app c), resultTy args.length cty)
   | none => pure (args.foldl .app c, resultTy args.length cty)
 
+/-- The notation `op` of the type `t` at the arguments. Of elements of one domain of a set of
+objects of `t` that has the notation itself, with a value in `t`, it is the notation of the
+domain, and its value the object that this element is: a domain has a structure only from
+`t` (`inducedOnDomain`), so the two are the same object (the product of two elements of a
+subgroup), and the value is known to be an element of the domain. -/
+def callMethod (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
+  if let some (k, ι, inner) ← domainArgs t args then
+    if (← method (.tvar k) op).isSome then
+      let st0 ← get
+      let (r, rty) ← callMethodAt (.tvar k) op inner
+      if rty == .tvar k then return (.app ι r, t)
+      set st0
+  callMethodAt t op args
+
+/-- `z^n` for a numeral `n`, of an element of a type with powers: of a type that the article
+binds, Lean's power with that natural number (`g ^ 2`); else the method of the type. -/
+def powLit (t : Ty) (z : Tm) (n : Nat) : M (Tm × Ty) := do
+  match t with
+  | .tvar _ =>
+    if (← method t .pow).isSome then
+      -- (of an element of a domain with powers of its own: the power in the domain)
+      if let some (k, ι, [s]) ← domainArgs t [z] then
+        if (← method (.tvar k) .pow).isSome then return (.app ι (.powNat s n), t)
+      pure (.powNat z n, t)
+    else callMethod t .pow [z, .num n]
+  | _ => callMethod t .pow [z, .num n]
+
+/-- The numerals of a set of numerals given by its elements (`\{0,1\}`: `x = 0 ∨ x = 1`). -/
+def numeralSet : Tm → Option (List Nat)
+  | .eq (.loc 0) (.num n) => some [n]
+  | .or a b => match numeralSet a, numeralSet b with
+    | some xs, some ys => some (xs ++ ys)
+    | _, _ => none
+  | _ => none
+
+/-- A number as an element of the `k`-th type that the article binds: a numeral, where a
+class of the type has it. -/
+def numeralAt (t : Tm) (k : Nat) : M Tm := do
+  let dst : Ty := .tvar k
+  let V := (← get).vocab
+  let have_ ← classesOf k
+  if let .num n := t then
+    let lit := if n ≥ 2 then 2 else n
+    let ok := V.tycons.zipIdx.any fun (c, i) => c.numerals.contains lit && V.givesClass have_ (.tapp (.tcon i) dst)
+    if ok then return .numAt n dst
+  fail E.finding (w!"this number is not an element of " ++ (← tyName dst) ++ w!": a numeral is an element of a type whose class has it ($1$ in a group; $0$, $1$, $2$, … in a ring)")
+
+/-- Whether `s` is a set of numerals where the other side `o` is a set of elements of a type
+that the article binds (`\{1\}` beside a subset of a group). -/
+def numeralsFor (s o : Tm × Ty) : Bool :=
+  match s.1, s.2, o.2 with
+  | .lam .real .tt body, .fn .real .prop, .fn (.tvar _) .prop => (numeralSet body).isSome
+  | _, _, _ => false
+
 def coerce (t : Tm) (src dst : Ty) : M Tm := do
   if src == dst then return t
+  -- an object where an element of a domain is asked (`f(a)` for `f\colon A\to Y`): the
+  -- element whose inclusion it is. An object that is not written as one (`f(a\cdot b)`)
+  -- would need a proof that it lies in the set
+  if let .tvar k := dst then
+    if let some (i, s) ← domainOf k then
+      if src == s then
+        match t with
+        | .app (.constAt j _) u => if j == i then return u
+        | _ => pure ()
+        fail E.finding (w!"an element of the domain of a set is asked here, and this term is not one of the letters bound in that set (Let $a\\in A$) or a value of a map into it")
+  -- a numeral as an element of a type that the article binds: Lean's numeral of the type,
+  -- where a class of the type has it (`1` in a group; `0`, `1`, `2`, … in a ring)
+  if let (.real, .tvar k) := (src, dst) then
+    return ← numeralAt t k
+  -- the empty set as a set of other objects (`A\cap B\neq\emptyset` of subsets of a space)
+  if let (.lam .real .tt (.not .tt), .fn .real .prop, .fn d .prop) := (t, src, dst) then
+    return .lam d .tt (.not .tt)
+  -- a set of numerals as a set of elements of a type that the article binds (`\{1\}` in a
+  -- group, `\{0,1\}` in a ring): each numeral as an element of the type
+  if let (.lam .real .tt body, .fn .real .prop, .fn (.tvar k) .prop) := (t, src, dst) then
+    if let some ns := numeralSet body then
+      let els ← ns.mapM fun n => numeralAt (.num n) k
+      match els.map fun e => Tm.eq (.loc 0) e with
+      | e :: es => return .lam (.tvar k) .tt (es.foldl (fun acc q => .or acc q) e)
+      | [] => pure ()
   -- a real function as a function on an interval type of the vocabulary (`e_v` of `x\in\mathbb{R}`
   -- as an element of `L^2` on `[0,1]`): its restriction
   if let (.fn .real .real, .fn d .real) := (src, dst) then
@@ -678,7 +1300,13 @@ def coerce (t : Tm) (src dst : Ty) : M Tm := do
     | some iv => pure (Tm.app (.const iv.val) t, Ty.real)
     | none => pure (t, src)
   if src == dst then return t
-  if src != .real then fail E.type
+  -- an element of one type of the vocabulary as an element of another, whose method `@of`
+  -- takes it (a vector as the constant random vector, in `X+b`)
+  if isBase src && isBase dst then
+    let V := (← get).vocab
+    if let some m := V.methods.find? fun m => m.ty == dst && m.op == .fn w!"@of" && V.consts.getD m.const .prop == .fn src dst then
+      return .app (.const m.const) t
+  if src != .real then kindMismatch src dst
   match ← intervalOf dst with
   -- a number as an element of an interval type: defined for the numbers of the interval
   | some iv =>
@@ -689,22 +1317,58 @@ def coerce (t : Tm) (src dst : Ty) : M Tm := do
     if isBase dst then
       match ← method dst .ofReal with
       | some (c, _) => pure (.app c t)
-      | none => fail E.type
-    else fail E.type
+      | none => kindMismatch src dst
+    else kindMismatch src dst
 
 def asReal (p : Tm × Ty) : M Tm := coerce p.1 p.2 .real
 
 /-- `a op b` with an operand of a vocabulary's type: that type's method `op`, a real
 operand being an element of the type; `a/b` is defined when `b` is not `0`. -/
 def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
-  let t := if (← ownTy a.2) then a.2 else b.2
+  -- a scalar times an element of a type that the article binds, which has a multiplication
+  -- by scalars and no product of its own (`cx` in a normed space, `av` in a vector space over
+  -- a field `K` for `a` in `K`): the scalar multiple; a numeral is a scalar
+  if op == .mul && a.2 != b.2 then
+    if let .tvar _ := b.2 then
+      -- (an algebra has a product of its own too: an element of the type of its scalars
+      -- before one of its elements is a scalar, `c(ab)` for `c` in `K`)
+      if (← method b.2 .mul).isSome then
+        if let some (_, .fn s _) ← method b.2 (.fn w!"@smul") then
+          if a.2 == s && s != .real then return ← callMethod b.2 (.fn w!"@smul") [a.1, b.1]
+      if (← method b.2 .mul).isNone then
+        if let some (_, .fn s _) ← method b.2 (.fn w!"@smul") then
+          if a.2 == s || a.2 == .real then
+            let c ← if a.2 == s then pure a.1 else coerce a.1 a.2 s
+            return ← callMethod b.2 (.fn w!"@smul") [c, b.1]
+          -- (an element of another type of the article before it: no scalar of this one)
+          if let .tvar _ := a.2 then
+            fail E.finding (w!"an element of " ++ (← tyName a.2) ++ w!" stands before an element of " ++ (← tyName b.2) ++
+              w!", whose scalars are the elements of " ++ (← tyName s) ++ w!": the product of the two has no meaning in the vocabulary")
+  let mixed := (← ownTy a.2) && (← ownTy b.2) && a.2 != b.2
+  -- an element of one type acting on an element of another (`AX` of a matrix and a random
+  -- vector): the method `@act` of the second type for the first
+  if mixed && op == .mul then
+    let V := (← get).vocab
+    if let some m := V.methods.find? fun m => m.ty == b.2 && m.op == .fn w!"@act" && V.consts.getD m.const .prop == .fn a.2 (.fn b.2 b.2) then
+      let r := Tm.app (.app (.const m.const) a.1) b.1
+      return (match m.dom with | some d => .guard (.app (.app d a.1) b.1) r | none => r, b.2)
+  -- (of two types of the vocabulary, the one that takes the elements of the other)
+  let bFirst ← if mixed then tryCatch (do discard <| coerce a.1 a.2 b.2; pure true) (fun _ => pure false) else pure false
+  let t := if (← ownTy a.2) && !bFirst then a.2 else b.2
   let x ← coerce a.1 a.2 t
   let y ← coerce b.1 b.2 t
   let r ← callMethod t op [x, y]
-  if op == .div then
+  -- (a type with an inverse of its own says where division is meant, in the domain of its
+  -- division: a group has no `0` to exclude)
+  let ownInv := (← method t .inv).isSome
+  if op == .div && !ownInv then
     let zero ← coerce (.num 0) .real t
     return (.guard (.not (.eq y zero)) r.1, r.2)
   return r
+
+/-- `\sum a_n` where its bounds matter. -/
+def sumAllMsg : Codes :=
+  w!"a sum without bounds, `\\sum a_n`, is read only as a series of an infinite sequence that converges or diverges (`$\\sum a_n$ converges`, `converges absolutely`); elsewhere write its bounds, `\\sum_{n=0}^{\\infty} a_n`"
 
 /-- The finding for `\mathbb{F}_p` and `\mathbb{Z}/p\mathbb{Z}`. -/
 def finiteField : Codes :=
@@ -728,12 +1392,115 @@ following domain names `a` by `loc (k+1)`. -/
 def domsAfter (a : Tm) (doms : List (Option Tm)) : List (Option Tm) :=
   doms.zipIdx.map fun (p, k) => p.map (Tm.subst a (k + 1))
 
+/-- The types of the article that are bound where the sentence is read: those of the
+variables of the result and of the running text. -/
+def typesInForce : M (List Nat) := do
+  let st ← get
+  pure ((st.envBinders ++ st.fixed.map (·.2)).filterMap fun b => match b.ty with
+    | .kind m => some m
+    | _ => none).eraseDups
+
+/-- Whether the type `m` of the article has the structures that the definitions about the
+type `n` are stated with: the classes that `n` was bound with, each given by those of `m`. -/
+def hasClassesOf (m n : Nat) (σ : List (Nat × Ty) := []) : M Bool := do
+  let st ← get
+  let cls (k : Nat) : List Ty := ((st.tyVars[k]?).map (·.2)).getD []
+  -- (a class over another type of the definition, `Module K V`: at the type that is there
+  -- for it, `σ`)
+  let σ := if σ.isEmpty then [(n, Ty.tvar m)] else σ
+  pure ((cls n).all fun c => st.vocab.givesClass (cls m) (c.substTvars σ))
+
+/-- The name of the definition `i` of the article, for findings: its symbol, or the words of
+the notion. -/
+def globName (i : Nat) : M Codes := do
+  let st ← get
+  let key := ((st.globs[i]?).map (·.key)).getD []
+  if !key.isEmpty then return w!"$" ++ key ++ w!"$"
+  let verbs : List (List Codes × Nat) := st.verbs.map fun e => (e.1, e.2.2)
+  match (st.notions ++ st.preds ++ st.nouns ++ verbs ++ st.prefixed).find? (·.2 == i) with
+  | some (ws, _) => pure ([34] ++ (ws.intersperse [32]).flatten ++ [34])
+  | none => pure w!"this notion of the article"
+
+/-- The definition `i` of the article, whose type is `ty`, at the types `σ` in the places of
+its own, if they have the structures that it is stated with (else a finding): the term, its
+type and the domains of its arguments there. -/
+def globAt (i : Nat) (ty : Ty) (doms : List (Option Tm)) (σ : List (Nat × Ty)) :
+    M (Tm × Ty × List (Option Tm)) := do
+  let σ := σ.filter fun (n, t) => t != .tvar n
+  if σ.isEmpty then return (.glob i, ty, doms)
+  let st ← get
+  for (n, t) in σ do
+    if let .tvar m := t then
+      if !(← hasClassesOf m n σ) then
+        let cls (k : Nat) : List Ty := ((st.tyVars[k]?).map (·.2)).getD []
+        let missing := (cls n).filter fun c => !st.vocab.givesClass (cls m) (c.substTvars σ)
+        let names := missing.filterMap fun c => c.conApp.bind fun (k, _) => (st.vocab.tycons[k]?).map fun tc => w!"`" ++ tc.name ++ w!"`"
+        fail E.finding ((← globName i) ++ w!" is defined for " ++
+          (← tyName (.tvar n)) ++ w!" with the structure " ++ (names.intersperse w!", ").flatten ++ w!", and " ++ (← tyName t) ++
+          w!" was bound without it")
+  pure (Tm.mkGlobAt i σ, ty.substTvars σ, doms.map (·.map (Tm.atTypes (Tm.defTvars st.values) σ)))
+
+/-- The definition `i` of the article as it is said of arguments of the types `tys`: a
+definition about types that the article binds (`central`, of the elements of a group `G`)
+is said of the objects of every type with the same structures, and the types of the
+arguments say which (`h` in a group `H`: the definition at `H`). A numeral names no type:
+it is an element of the one type in force that has the structures (of `H` in a result
+about `H`), or else of the type of the definition; of two such types, it is not read. -/
+def globAtArgs (i : Nat) (ty : Ty) (doms : List (Option Tm)) (tys : List Ty) :
+    M (Tm × Ty × List (Option Tm)) := do
+  if !ty.bound || tys.isEmpty then return (.glob i, ty, doms)
+  let st ← get
+  let ns := (Tm.defTvars st.values).getD i []
+  if ns.isEmpty then return (.glob i, ty, doms)
+  -- the types of the first arguments, and the types that they are here
+  let rec fit : Ty → List Ty → List (Nat × Ty) → Option (List (Nat × Ty))
+    | .fn a b, t :: ts, acc => (Ty.matchTvars ns a t acc).bind (fit b ts)
+    | _, _, acc => some acc
+  let rec doms' : Ty → List Ty → List Ty
+    | .fn a b, _ :: ts => a :: doms' b ts
+    | _, _ => []
+  let some σ := fit ty tys [] | return (.glob i, ty, doms)
+  -- the types of the definition that no argument names and the structures of the named ones
+  -- do: the field `K` of a vector space `V` over `K` is the field `F` where `V` is a vector
+  -- space `W` over `F` (the class of the same kind on the other type, at its types)
+  let cls (k : Nat) : List Ty := ((st.tyVars[k]?).map (·.2)).getD []
+  let σ : List (Nat × Ty) := σ.foldl (fun acc (e : Nat × Ty) => match e.2 with
+    | .tvar m =>
+      (cls e.1).foldl (fun acc c => match c.conApp with
+        | some (j, args) =>
+          if args.length < 2 then acc else
+          ((cls m).findSome? fun c' => match c'.conApp with
+            | some (j', args') =>
+              if j' == j && args'.length == args.length then
+                (args.zip args').foldlM (fun a (pq : Ty × Ty) => Ty.matchTvars ns pq.1 pq.2 a) acc
+              else none
+            | none => none).getD acc
+        | none => acc) acc
+    | _ => acc) σ
+  -- a type of these arguments that no argument names (numerals only)
+  let open_ := ((doms' ty tys).flatMap Ty.tvars).eraseDups.filter fun n => ns.contains n && (σ.lookup n).isNone
+  let mut σ := σ
+  for n in open_ do
+    let cands ← (← typesInForce).filterM fun m => hasClassesOf m n
+    match cands with
+    | [] => pure ()
+    | [m] => σ := σ ++ [(n, .tvar m)]
+    | m :: m' :: _ =>
+      fail E.finding ((← globName i) ++
+        w!" is said of a number here, which is an element of " ++ (← tyName (.tvar m)) ++ w!" and of " ++ (← tyName (.tvar m')) ++
+        w!": name the element by a letter ($e\\in " ++ (((st.tyVars[m']?).map (·.1)).getD w!"H") ++ w!"$ with $e=1$)")
+  globAt i ty doms σ
+
 /-- Apply a head of type `ty` to arguments, inserting coercions, the domain
 guards of the head's definition, and measurability guards for measures; with the
 domains of the arguments that are left. -/
-def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
+def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
     List (Tm × Ty) → M (Tm × Ty × List (Option Tm))
-  | [] => pure (head, ty, doms)
+  | [] => do
+    -- (a value in the domain of a set, `f(y)` for `f\colon Y\to A`: the object that it is)
+    if let .tvar k := ty then
+      if let some (i, s) ← domainOf k then return (.app (.constAt i [.tvar k, s]) head, s, doms)
+    pure (head, ty, doms)
   | (a, aty) :: rest =>
     match ty with
     | .fn dom cod => do
@@ -757,6 +1524,38 @@ def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
             let applied := Tm.app head sq
             let applied := gs.foldr (fun g acc => Tm.guard g acc) applied
             return (applied, cod, [])
+      -- `f(U)` of a map and a set of elements of its domain: the image, where the vocabulary
+      -- has one for the maps of this type (the maps between two types that the article binds)
+      if aty != dom && aty == .fn dom .prop && rest.isEmpty then
+        ensureMaps ty
+        if (← method ty (.fn w!"@image")).isSome then
+          let (t, t') ← callMethod ty (.fn w!"@image") [head, a]
+          return (t, t', [])
+      -- `f(C)` of a map on the domain of a set `A` and a set `C` of objects of the type
+      -- around it: the image of the elements of the domain that are in `C`. It is meaningful
+      -- where `C` is a subset of `A`: every object in `C` is an element of the domain
+      if let .tvar k := dom then
+        if let some (ci, .tvar x) ← domainOf k then
+          if aty == .fn (.tvar x) .prop && rest.isEmpty then
+            ensureMaps ty
+            if (← method ty (.fn w!"@image")).isSome then
+              let incl : Tm := .constAt ci [.tvar k, .tvar x]
+              let inC : Tm := .lam (.tvar k) .tt (.app (shift 1 0 a) (.app incl (.loc 0)))
+              let (t, t') ← callMethod ty (.fn w!"@image") [head, inC]
+              let within : Tm := .all (.tvar x) (.imp (.app (shift 1 0 a) (.loc 0))
+                (.ex (.tvar k) (.eq (.app incl (.loc 0)) (.loc 1))))
+              -- (a set of elements of a domain, where the map goes into one: the set of the
+              -- objects that they are)
+              let (t, t') ← match cod with
+                | .tvar k' => do
+                  match ← domainOf k' with
+                  | some (ci', s') =>
+                    let ity : Ty := .fn (.tvar k') s'
+                    ensureMaps ity
+                    callMethod ity (.fn w!"@image") [.constAt ci' [.tvar k', s'], t]
+                  | none => pure (t, t')
+                | _ => pure (t, t')
+              return (.guard within t, t', [])
       let a' ← coerce a aty dom
       let applied := Tm.app head a'
       let guarded := match doms.head? with
@@ -766,13 +1565,52 @@ def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
       let guarded := match measGuard (← get).vocab.intervals ty a' with
         | some g => Tm.guard g guarded
         | none => guarded
-      applyAllD guarded cod (domsAfter a' (doms.drop 1)) rest
-    | _ =>
+      applyArgs guarded cod (domsAfter a' (doms.drop 1)) rest
+    | _ => do
+      let hasMul (t : Ty) : M Bool := do
+        pure ((← ownTy t) && ((← get).vocab.methods.any fun m => m.ty == t && m.op == .mul))
+      let mulA ← hasMul aty
+      let mulT ← hasMul ty
+      -- a number before an element of a vocabulary's type with a product: `2(v+w)`
+      if ty == .real && rest.isEmpty && mulA then do
+        let h' ← coerce head .real aty
+        let (t, t') ← callMethod aty .mul [h', a]
+        pure (t, t', [])
       -- a real number applied to one argument is a product
-      if ty == .real && rest.isEmpty then do
+      else if ty == .real && rest.isEmpty then do
         let a' ← coerce a aty .real
         pure (.mul head a', .real, [])
+      -- (so is an element of a vocabulary's type with a product, `c(v+w)`, `a(b+1)`)
+      else if rest.isEmpty && (aty == ty || aty == .real) && mulT then do
+        let a' ← coerce a aty ty
+        let (t, t') ← callMethod ty .mul [head, a']
+        pure (t, t', [])
+      -- (and an element of one type acting on one of another: `Q(2y)` of a matrix and a vector)
+      else if rest.isEmpty && (← ownTy ty) && (← ownTy aty) then do
+        let (t, t') ← arith .mul (head, ty) (a, aty)
+        pure (t, t', [])
       else fail E.type
+
+/-- Apply a head of type `ty` to arguments (`applyArgs`); a definition of the article about
+types that it binds is taken at the types of its arguments (`globAtArgs`). -/
+def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) (args : List (Tm × Ty)) :
+    M (Tm × Ty × List (Option Tm)) := do
+  -- `f(x,y)` of a map of the product of two types: its value at the pair
+  let args ← match ty, args with
+    | .fn (.tvar k) _, [(a, aty), (b, bty)] =>
+      if aty == .tvar k then pure args else
+      (match ← pairsOf k, ← pairConsts with
+      | some (ta, tb), some (_, _, cM, _) => do
+        let a' ← coerce a aty ta
+        let b' ← coerce b bty tb
+        pure [(Tm.app (.app (.constAt cM [.tvar k, ta, tb]) a') b', Ty.tvar k)]
+      | _, _ => pure args)
+    | _, _ => pure args
+  match head with
+  | .glob i =>
+    let (h, ty', doms') ← globAtArgs i ty doms (args.map (·.2))
+    applyArgs h ty' doms' args
+  | _ => applyArgs head ty doms args
 
 def applyAll (head : Tm) (ty : Ty) (doms : List (Option Tm)) (args : List (Tm × Ty)) : M (Tm × Ty) := do
   let (t, ty, _) ← applyAllD head ty doms args
@@ -819,6 +1657,16 @@ def gcdTm (a b : Tm) : Tm :=
       (.and (dvdTm (.loc 0) (shift 1 0 a)) (.and (dvdTm (.loc 0) (shift 1 0 b))
         (.all .real (.imp (.and (dvdTm (.loc 0) (shift 2 0 a)) (dvdTm (.loc 0) (shift 2 0 b)))
           (dvdTm (.loc 0) (.loc 1))))))))
+
+/-- `\operatorname{lcm}(a,b)`: the natural number that `a` and `b` divide and that divides
+every common multiple (`\operatorname{lcm}(0,b)=0`); defined for integers. -/
+def lcmTm (a b : Tm) : Tm :=
+  let isInt (t : Tm) : Tm := .app (.prim .isInt) t
+  .guard (.and (isInt a) (isInt b))
+    (.the .real (.and (.app (.prim .isNat) (.loc 0))
+      (.and (dvdTm (shift 1 0 a) (.loc 0)) (.and (dvdTm (shift 1 0 b) (.loc 0))
+        (.all .real (.imp (.and (dvdTm (shift 2 0 a) (.loc 0)) (dvdTm (shift 2 0 b) (.loc 0)))
+          (dvdTm (.loc 1) (.loc 0))))))))
 
 /-- Standard constants and sets: `\pi`, `\emptyset`, `\mathbb{R}` and its rays. -/
 def builtinConst (n : Codes) : Option (Tm × Ty) :=
@@ -966,16 +1814,74 @@ def isPredTy : Ty → Bool
   | .fn _ (.fn _ .prop) => true
   | _ => false
 
+/-- `x ∈ p` for a set `p` of elements of type `a`: a number is the element of the set's own
+structure that it names, where the vocabulary has such numbers (`0\notin B` for a subset of
+a vector space: its zero; `1\in H` for a subgroup: its identity). -/
+def memberOf (p : Tm) (x : Tm × Ty) (a : Ty) : M Tm := do
+  if x.2 == .real && a != .real then
+    if let some (c, _) ← method a .ofRealIn then
+      return .app p (.app (.app c p) x.1)
+  let x' ← coerce x.1 x.2 a
+  pure (.app p x')
+
+/-- A relation of two types that the article binds, by its words (`isomorphic to $v$`, a
+modifier of types with a variable): the statement about the types `a` and `b`, with the
+structures they were bound with. The words have a meaning for each kind of structure (of
+groups, of rings, of modules over the same scalars): the one whose classes both types have,
+if it is one. `none`: the vocabulary has no such words. `said`: the words, for a finding. -/
+def typeRel (phrase : Phrase) (said : Codes) (a b : Nat) : M (Option Tm) := do
+  let V := (← get).vocab
+  let cands := V.generic.kindMods.filter (·.phrase == phrase)
+  if cands.isEmpty then return none
+  -- (of modules: over the ring of the scalars of the first)
+  let scalars : List Ty := (← classesOf a).filterMap fun c => match c.conApp with
+    | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
+    | _ => none
+  let ofScalars ← match scalars.head? with
+    | some (.tvar k) => classesOf k
+    | _ => pure []
+  let have_ := (← classesOf a) ++ (← classesOf b) ++ ofScalars
+  let fits : List Tm := cands.filterMap fun m => match m.pred with
+    | .lam (.kind _) .tt (.lam (.kind _) .tt body) =>
+      let t := body.instPars ([Ty.tvar a, .tvar b] ++ scalars.take 1)
+      if t.anyTy Ty.hasPar then none
+      else if (V.needsOf t).all (V.givesClass have_) then some t else none
+    | _ => none
+  -- (two types with several such structures, of which one gives the others, two algebras
+  -- over a field: the relation of that structure, `isomorphic` as algebras)
+  let fits : List Tm := match fits.filter fun t => fits.all fun u => (V.needsOf u).all (V.givesClass (V.needsOf t)) with
+    | [t] => [t]
+    | _ => fits
+  match fits with
+  | [t] => pure (some t)
+  | [] => fail E.finding ([34] ++ said ++ w!"\" is said of two types with the same kind of structure (" ++
+      ((cands.map fun m => Codes.ofString ((((m.doc.splitOn ":").headD "").splitOn " (").headD "")).intersperse w!"; ").flatten ++ w!"), and " ++ (← tyName (.tvar a)) ++ w!" and " ++
+      (← tyName (.tvar b)) ++ w!" were not both bound with one of them")
+  | _ => fail E.finding ([34] ++ said ++ w!"\" has several meanings for " ++ (← tyName (.tvar a)) ++ w!" and " ++
+      (← tyName (.tvar b)) ++ w!", which have several kinds of structure: say which is meant with a map (there is an isomorphism of groups $\\varphi\\colon G\\to H$)")
+
 def relTm (r : Rel) (x y : Tm × Ty) : M Tm := do
+  -- (a relation symbol without a meaning of its own, where the article gives it none)
+  if let .named n := r then
+    fail E.finding (w!"$" ++ n ++ w!"$ is the relation that a sentence binds with it (Let $" ++ n ++ w!"$ be a relation on $X$.) or that the article defines (Define a relation $" ++ n ++ w!"$ on $X$ by …), and here it is neither")
+  -- (`G\cong H`: two types that the article binds are isomorphic)
+  if r == .cong then
+    match x, y with
+    | (.lam (.tvar a) .tt .tt, .fn (.tvar _) .prop), (.lam (.tvar b) .tt .tt, .fn (.tvar _) .prop) =>
+      match ← typeRel [PItem.w w!"isomorphic", PItem.w w!"to", PItem.v] w!"isomorphic to" a b with
+      | some t => return t
+      | none => fail E.unsupported
+    | _, _ => fail E.finding (w!"`\\cong` is read between two types that sentences bind (two groups, two rings, two vector spaces over the same field): $G\\cong H$")
   -- (elements of a vocabulary's type: a real number among them is one of them, and
   -- an order is the type's method)
   if (← ownTy x.2) || (← ownTy y.2) then
     let t := if (← ownTy x.2) then x.2 else y.2
     let a ← coerce x.1 x.2 t
     let b ← coerce y.1 y.2 t
+    let hasEq := ((← get).vocab.methods.any fun m => m.ty == t && m.op == .eq)
     match r with
-    | .eq => return .eq a b
-    | .ne => return .not (.eq a b)
+    | .eq => if hasEq then return (← callMethod t .eq [a, b]).1 else return .eq a b
+    | .ne => if hasEq then return .not (← callMethod t .eq [a, b]).1 else return .not (.eq a b)
     | .le => return (← callMethod t .le [a, b]).1
     | .lt => return (← callMethod t .lt [a, b]).1
     | .ge => return (← callMethod t .le [b, a]).1
@@ -993,6 +1899,25 @@ def relTm (r : Rel) (x y : Tm × Ty) : M Tm := do
         | .ge => Tm.le (val y.1) (val x.1)
         | _ => Tm.lt (val y.1) (val x.1)
       return tys.foldr (fun t acc => Tm.all t acc) body
+  -- (such a function and a number: at every point, `f\ge0` for `f\colon[0,1]\to\mathbb{R}`)
+  if r == .le || r == .lt || r == .ge || r == .gt then
+    let fnOrd (fx c : Tm × Ty) (flip : Bool) : M (Option Tm) := do
+      match ← pointFn fx.2 with
+      | some tys =>
+        if c.2 != .real then return none
+        let n := tys.length
+        let val := (List.range n).foldl (fun acc i => Tm.app acc (.loc (n - 1 - i))) (Tm.shift n 0 fx.1)
+        let cv := Tm.shift n 0 c.1
+        let (l, rr) := if flip then (cv, val) else (val, cv)
+        let body := match r with
+          | .le => Tm.le l rr
+          | .lt => Tm.lt l rr
+          | .ge => Tm.le rr l
+          | _ => Tm.lt rr l
+        pure (some (tys.foldr (fun t acc => Tm.all t acc) body))
+      | none => pure none
+    if let some t ← fnOrd x y false then return t
+    if let some t ← fnOrd y x true then return t
   -- (set functions on the square of an interval type, such as couplings: equal as measures,
   -- that is, on every measurable set, `\gamma=\gamma_T`)
   if (r == .eq || r == .ne) && x.2 == y.2 then
@@ -1013,6 +1938,14 @@ def relTm (r : Rel) (x y : Tm × Ty) : M Tm := do
       | none => pure none
     if let some t ← fnNum x y then return t
     if let some t ← fnNum y x then return t
+  -- (`A\cap B=\emptyset` of sets of other objects: the empty set of their kind)
+  let isEmpty (t : Tm) : Bool := match t with | .lam .real .tt (.not .tt) => true | _ => false
+  let x : Tm × Ty ← if x.2 != y.2 && isEmpty x.1 then pure (← coerce x.1 x.2 y.2, y.2) else pure x
+  let y : Tm × Ty ← if x.2 != y.2 && isEmpty y.1 then pure (← coerce y.1 y.2 x.2, x.2) else pure y
+  -- (`\{1\}\subseteq K`, `K\ne\{1\}` of a set of elements of a type that the article binds:
+  -- the numerals as elements of the type)
+  let x : Tm × Ty ← if numeralsFor x y then pure (← coerce x.1 x.2 y.2, y.2) else pure x
+  let y : Tm × Ty ← if numeralsFor y x then pure (← coerce y.1 y.2 x.2, x.2) else pure y
   match r with
   | .eq =>
     if x.2 == y.2 then pure (.eq x.1 y.1)
@@ -1030,6 +1963,8 @@ def relTm (r : Rel) (x y : Tm × Ty) : M Tm := do
     pure (.and (.app (.prim .isInt) a) (.and (.app (.prim .isInt) b) (.not (dvdTm a b))))
   | .subset => if isPredTy x.2 && x.2 == y.2 then pure (setSub x.2 x.1 y.1) else fail E.type
   | .supset => if isPredTy x.2 && x.2 == y.2 then pure (setSub x.2 y.1 x.1) else fail E.type
+  | .psubset => if isPredTy x.2 && x.2 == y.2 then pure (.and (setSub x.2 x.1 y.1) (.not (.eq x.1 y.1))) else fail E.type
+  | .psupset => if isPredTy x.2 && x.2 == y.2 then pure (.and (setSub x.2 y.1 x.1) (.not (.eq x.1 y.1))) else fail E.type
   | _ => fail E.unsupported
 
 def conjAll : List Tm → Tm
@@ -1327,10 +2262,639 @@ def upTo (dom : MT) : Option MT :=
   | .finset [.num 1, .id d, hi] => if d == w!"\\dots" || d == w!"\\ldots" then some hi else none
   | _ => none
 
+/-- The index `n` of a sequence written by its terms, `(a_n^2)`, `(a_n+b_n)`, `(\sqrt{a_n})`:
+an expression of numbers and the terms `a_n` of infinite sequences (`isSeq`). `none` when
+the expression is not of that form, `some none` when no such term occurs in it. -/
+def seqTermIndex (isSeq : Codes → Bool) : Nat → MT → Option (Option Codes)
+  | 0, _ => none
+  | f + 1, m =>
+    let both (x y : MT) : Option (Option Codes) := do
+      let a ← seqTermIndex isSeq f x
+      let b ← seqTermIndex isSeq f y
+      match a, b with
+      | some i, some j => if i == j then some (some i) else none
+      | some i, none | none, some i => some (some i)
+      | none, none => some none
+    match m with
+    | .num _ | .id _ => some none
+    | .sub (.id k) (.id i) => some (if isSeq k then some i else none)
+    | .sub _ _ => some none
+    | .sup b e => both b e
+    | .add x y | .minus x y | .mul x y | .div x y | .frac x y => both x y
+    | .neg x | .abs x => seqTermIndex isSeq f x
+    -- (`\bigcap_n U_n` binds its index: a set, not a sequence written by its terms)
+    | .app (.id op) [.id _, _, _, _] =>
+      if op == w!"@bigcap" || op == w!"@bigcup" then some none else none
+    | .app (.id _) args => args.foldlM (fun acc a => do
+        let r ← seqTermIndex isSeq f a
+        match acc, r with
+        | some i, some j => if i == j then some (some i) else none
+        | some i, none | none, some i => some (some i)
+        | none, none => some none) none
+    | _ => none
+
+/-- The index of a sequence written by its terms in the scope (`seqTermIndex`), where it is
+bound nowhere; not for a single term `(a_n)`, which is the sequence. -/
+def seqTermVar (sc : Scope) (m : MT) : M (Option Codes) := do
+  let st ← get
+  if st.infSeqs.isEmpty then return none
+  if let .sub (.id _) (.id _) := m then return none
+  let isSeq (k : Codes) : Bool := (lookupLocal sc k).isSome &&
+    st.infSeqs.any fun (e, n) => n == k && (e == st.curEnv || st.curProved == some e)
+  let some (some i) := seqTermIndex isSeq 40 m | return none
+  if (lookupLocal sc i).isSome || (← lookupGlob i).isSome then return none
+  pure (some i)
+
+/-- `f a₁ … aₙ`, β-reduced where `f` is a λ without a domain. -/
+def betaAll : Tm → List Tm → Tm
+  | .lam _ .tt b, a :: as => betaAll (Tm.subst a 0 b) as
+  | f, as => as.foldl .app f
+
+/-- The value at the outcome `ω` (`@omega`) of each random variable of a formula: the
+variables `rvs` and the terms `X_i` of the sequences `seqs` of random variables, as
+`@at(X, ω)`, so that the formula is a real number (or a condition) about the outcome. -/
+def atOmega (rvs seqs : List Codes) : Nat → MT → MT
+  | 0, m => m
+  | f + 1, m =>
+    let go := atOmega rvs seqs f
+    let at_ (x : MT) : MT := .app (.id w!"@at") [x, .id w!"@omega"]
+    -- (an expectation, a variance or a probability inside is a number: `|X-\mathbb{E}X|`)
+    let whole := [w!"E", w!"\\mathbb{E}", w!"\\operatorname{E}", w!"\\mathrm{E}", w!"@expect", w!"P", w!"\\mathbb{P}",
+      w!"\\Pr", w!"\\operatorname{P}", w!"\\mathrm{P}", w!"@prob", w!"Var", w!"var", w!"\\mathbb{V}", w!"\\operatorname{Var}",
+      w!"\\mathrm{Var}", w!"Cov", w!"cov", w!"\\operatorname{Cov}", w!"\\mathrm{Cov}", w!"@rexp"]
+    let kept : Bool := match m with
+      | .app (.id n) _ | .mul (.id n) _ => whole.contains n
+      | _ => false
+    if kept then m else
+    match m with
+    | .id n => if rvs.contains n then at_ m else m
+    | .sub (.id n) i => if seqs.contains n then at_ m else .sub (.id n) (go i)
+    | .sub b i => .sub (go b) (go i)
+    | .sup b e => .sup (go b) (go e)
+    | .app g as => .app g (as.map go)
+    | .add x y => .add (go x) (go y)
+    | .minus x y => .minus (go x) (go y)
+    | .mul x y => .mul (go x) (go y)
+    | .div x y => .div (go x) (go y)
+    | .frac x y => .frac (go x) (go y)
+    | .neg x => .neg (go x)
+    | .abs x => .abs (go x)
+    | .minm xs => .minm (xs.map go)
+    | .maxm xs => .maxm (xs.map go)
+    | .tuple xs => .tuple (xs.map go)
+    | .chain x rs => .chain (go x) (rs.map fun (r, y) => (r, go y))
+    | .conj xs => .conj (xs.map go)
+    | .land x y => .land (go x) (go y)
+    | .lor x y => .lor (go x) (go y)
+    | .limp x y => .limp (go x) (go y)
+    | .liff x y => .liff (go x) (go y)
+    | .lnot x => .lnot (go x)
+    | .bigop s v lo hi b => .bigop s v (go lo) (go hi) (go b)
+    | _ => m
+
+/-! The notation of the fields that is read apart from `term`, which they call through `T` (`term` with the fuel of the caller): `opTerm` and `probTerm`. -/
+
+/-- A formula that is a proposition, read by `T`. -/
+def propOfWith (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (x : MT) : M Tm := do
+  let (p, t) ← T sc pf x
+  if t == .prop then pure p else fail E.type
+
+/-- The notation of the field `hilbert`: `L^2` and `L^2_0`, `\langle f,g\rangle`, `\lVert f\rVert` of
+a function of the interval or of a kernel, `\lVert T|_{A}\rVert`, `T^{\otimes m}`, the sum over the
+subsets of `\{1,\dots,m\}`, and the Hoeffding components `F_S`, `F_\emptyset`, `F_{\{1,2\}}` of a
+kernel `F`. `none` for any other formula, or without the field. -/
+def opTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF → MT → M (Option (Tm × Ty))
+  | 0, _, _, _ => pure none
+  | f + 1, sc, pf, m => do
+    -- `\lVert x\rVert` and `\langle x,y\rangle` of elements of a type of the vocabulary that
+    -- has them as methods (vectors): the type's norm and inner product
+    let own? (xs : List MT) (key : Codes) : M (Option (Tm × Ty)) := do
+      let st0 ← get
+      let r ← tryCatch (do
+          let ts ← xs.mapM (T sc pf)
+          match ts with
+          | (a, t) :: rest =>
+            if (← ownTy t) && rest.all (·.2 == t) && (← method t (.fn key)).isSome then
+              pure (some (← callMethod t (.fn key) (a :: rest.map (·.1))))
+            else pure none
+          | [] => pure none) (fun _ => pure none)
+      if r.isNone then set st0
+      pure r
+    -- `X\sim F` for an element of a type of the vocabulary that has the method `@sim`
+    -- (a random vector and its distribution function)
+    if let .chain x [(.sim, d)] := m then
+      let st0 ← get
+      let r ← tryCatch (do
+          let (xt, xty) ← T sc pf x
+          let V := (← get).vocab
+          match V.methods.find? fun md => md.ty == xty && md.op == .fn w!"@sim" with
+          | some md =>
+            match V.consts.getD md.const .prop with
+            | .fn _ (.fn want _) =>
+              let (dt, dty) ← T sc pf d
+              pure (some (Tm.app (.app (.const md.const) xt) (← coerce dt dty want), Ty.prop))
+            | _ => pure none
+          | none => pure none) (fun _ => pure none)
+      if r.isNone then set st0
+      if let some r := r then return some r
+    -- `x^\top y` of two elements of a type with an inner product (vectors): `\langle x,y\rangle`
+    if let .mul (.sup x (.id tp)) y := m then
+      if [w!"T", w!"\\top", w!"\\intercal", w!"\\mathsf{T}", w!"\\mathrm{T}", w!"\\mathsf T"].contains tp then
+        if let some r ← own? [x, y] w!"@inner" then return some r
+    -- (`\mathbb{E}X` without brackets)
+    if let .mul (.id n) x := m then
+      if [w!"\\mathbb{E}", w!"\\operatorname{E}", w!"\\mathrm{E}"].contains n && (lookupLocal sc n).isNone && (← lookupGlob n).isNone then
+        if let some r ← own? [x] w!"@expect" then return some r
+    match m with
+    | .app (.id n) [x] =>
+      if n == w!"@norm" then if let some r ← own? [x] w!"@norm" then return some r
+      -- `\mathbb{E}[X]`, `\operatorname{Cov}(X)` of an element of a type that has them as methods
+      -- (a random vector: its mean vector and its covariance matrix)
+      if (lookupLocal sc n).isNone && (← lookupGlob n).isNone then
+        if [w!"E", w!"\\mathbb{E}", w!"\\operatorname{E}", w!"\\mathrm{E}", w!"@expect", w!"@rexp"].contains n then
+          if let some r ← own? [x] w!"@expect" then return some r
+        if [w!"Cov", w!"cov", w!"\\operatorname{Cov}", w!"\\mathrm{Cov}"].contains n then
+          if let some r ← own? [x] w!"@cov" then return some r
+      -- `\angle A` of a vertex of a triangle: the angle of the triangle there
+      if let .id v := x then
+        if n == w!"\\angle" && (lookupLocal sc n).isNone && (← lookupGlob n).isNone then
+          let st ← get
+          let tri := st.triangles.find? fun (e, vs) => vs.contains v && (e == st.curEnv || st.curProved == some e)
+          let some (_, vs) := tri | fail E.finding w!"`\\angle A` with one letter is the angle at a vertex of a triangle bound by `Let $ABC$ be a triangle.`; otherwise write `\\angle BAC`"
+          let others := vs.filter (· != v)
+          let [p, q] := others | fail E.unsupported
+          let (pa, t) ← T sc pf (.id v)
+          let (pp, _) ← T sc pf (.id p)
+          let (pq, _) ← T sc pf (.id q)
+          return some (← callMethod t (.fn w!"\\angle") [pa, pp, pq])
+    | .app (.id n) [x, y] =>
+      if n == w!"@inner" then if let some r ← own? [x, y] w!"@inner" then return some r
+      -- (two random vectors: identically distributed, `X\stackrel{d}{=}Y`, and independent)
+      if n == w!"@identdist" || n == w!"@indep" then if let some r ← own? [x, y] n then return some r
+      -- `$S$ contains $x$`: `x\in S` of an element, `x\subseteq S` of a set of the same
+      -- elements (the types decide)
+      if n == w!"@contains" then
+        let st0 ← get
+        if let some r ← tryCatch (some <$> T sc pf (.chain y [(.mem, x)])) (fun _ => pure none) then
+          if r.2 == .prop then return some r
+        set st0
+        if let some r ← tryCatch (some <$> T sc pf (.chain y [(.subset, x)])) (fun _ => pure none) then
+          if r.2 == .prop then return some r
+        set st0
+        fail E.type
+    | .app (.id n) [x, y, z] =>
+      if n == w!"@collinear" then if let some r ← own? [x, y, z] w!"@collinear" then return some r
+      -- `Let $ABC$ be a triangle.`: three points that are not collinear, the vertices of a
+      -- triangle (for `\angle A`)
+      if n == w!"@triangle" then
+        if let some (p, t) ← own? [x, y, z] w!"@collinear" then
+          if let (.id a, .id b, .id c) := (x, y, z) then
+            modify fun st => { st with triangles := (st.curEnv, [a, b, c]) :: st.triangles }
+          return some (.not p, t)
+    | _ => pure ()
+    let some iv ← hilbertIv | pure none
+    let fn1 := Ty.fn iv.ty .real
+    let seqT := Ty.fn .real iv.ty
+    let kern := Ty.fn seqT .real
+    let rset := Ty.fn .real .prop
+    let free (n : Codes) : M Bool := do
+      pure ((lookupLocal sc n).isNone && (← lookupGlob n).isNone)
+    -- a formula elaborated tentatively: the state is kept only if it is read
+    let try? (x : MT) : M (Option (Tm × Ty)) := do
+      let st0 ← get
+      tryCatch (do let r ← T sc pf x; pure (some r)) (fun _ => do set st0; pure none)
+    let c (k : Option Nat) : M Nat := liftO k E.unsupported
+    let kernelOf (t : Tm) : M Tm := do pure (.app (.const (← c iv.isKernel)) t)
+    match m with
+    -- `\{1,\dots,m\}`: the integers from `1` to `m`
+    | .finset [.num 1, .id d, hi] =>
+      if d != w!"\\dots" && d != w!"\\ldots" then return none
+      let h ← asReal (← T sc pf hi)
+      pure (some (.lam .real .tt (.and (.app (.prim .isInt) (.loc 0))
+        (.and (.le (.num 1) (.loc 0)) (.le (.loc 0) (shift 1 0 h)))), rset))
+    -- `L^2`, `L^2_0`: the classes of square-integrable functions on the interval
+    | .sup (.id [76]) (.num 2) =>
+      if !(← free [76]) then return none
+      pure (some (.const (← c iv.memL2), Ty.fn fn1 .prop))
+    | .sub (.sup (.id [76]) (.num 2)) (.num 0) | .sup (.sub (.id [76]) (.num 0)) (.num 2) =>
+      if !(← free [76]) then return none
+      pure (some (.const (← c iv.memL20), Ty.fn fn1 .prop))
+    -- `\sum_{S\subseteq\{1,\dots,m\}} e`
+    | .app (.id n) [dom, .mapsto (.id v) body] =>
+      if n != w!"@sumsub" then return none
+      let some hi := upTo dom | fail E.finding w!"a sum over sets is over the subsets of $\\{1,\\dots,m\\}$"
+      let kt ← asReal (← T sc pf hi)
+      -- the summand, for a subset `v` of `\{1,…,m\}` (the sum binds its own `v`)
+      let b ← asReal (← T ((v, rset) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body)
+      -- (the summand is asked to be defined only at the subsets of `\{1,…,m\}`)
+      let dom : Tm := .all .real (.imp (.app (.loc 1) (.loc 0))
+        (conjAll [.app (.prim .isInt) (.loc 0), Tm.le (.num 1) (.loc 0), Tm.le (.loc 0) (shift 2 0 kt)]))
+      pure (some (.guard (.app (.prim .isNat) kt) (.app (.app (.const (← c iv.subsetSum)) kt) (.lam rset dom b)), .real))
+    -- `\langle f,g\rangle`
+    | .app (.id n) [x, y] =>
+      if n != w!"@inner" then return none
+      let a ← T sc pf x
+      let b ← T sc pf y
+      match asFn1 iv a, asFn1 iv b with
+      | some ta, some tb =>
+        let l2 ← c iv.memL2
+        pure (some (.guard (.and (.app (.const l2) ta) (.app (.const l2) tb))
+          (.app (.app (.const (← c iv.inner1)) ta) tb), .real))
+      | _, _ =>
+        if a.2 == kern && b.2 == kern then
+          pure (some (.guard (.and (← kernelOf a.1) (← kernelOf b.1))
+            (.app (.app (.const (← c iv.innerSeq)) a.1) b.1), .real))
+        else fail E.type
+    | .app (.id n) [x] =>
+      -- the subsets of a set of numbers (the domain of `S\subseteq A`)
+      if n == w!"@subsets" then
+        let (at_, aty) ← T sc pf x
+        if aty != rset then fail E.type
+        return some (.lam rset .tt (.all .real (.imp (.app (.loc 1) (.loc 0)) (.app (shift 2 0 at_) (.loc 0)))),
+          Ty.fn rset .prop)
+      -- (the proper subsets: the domain of `S\subsetneq A`)
+      if n == w!"@psubsets" then
+        let (at_, aty) ← T sc pf x
+        if aty != rset then fail E.type
+        return some (.lam rset .tt (.and (.all .real (.imp (.app (.loc 1) (.loc 0)) (.app (shift 2 0 at_) (.loc 0))))
+          (.not (.eq (.loc 0) (shift 1 0 at_)))), Ty.fn rset .prop)
+      -- `\lVert f\rVert`, `\lVert T|_{A}\rVert`
+      if n != w!"@norm" then return none
+      match x with
+      | .app (.id r) [op, dom] =>
+        if r != w!"@restrict" then return none
+        let (t, ty) ← T sc pf op
+        let (d, dty) ← T sc pf dom
+        if ty == Ty.fn fn1 fn1 && dty == Ty.fn fn1 .prop then
+          pure (some (.app (.app (.const (← c iv.opNorm1)) t) d, .real))
+        else if ty == Ty.fn kern kern && dty == Ty.fn kern .prop then
+          pure (some (.app (.app (.const (← c iv.opNormSeq)) t) d, .real))
+        else fail E.type
+      | _ =>
+        let some a ← try? x | return none
+        match asFn1 iv a with
+        | some ta =>
+          pure (some (.guard (.app (.const (← c iv.memL2)) ta) (.app (.const (← c iv.norm1)) ta), .real))
+        | none =>
+          if a.2 == kern then
+            pure (some (.guard (← kernelOf a.1) (.app (.const (← c iv.normSeq)) a.1), .real))
+          else return none
+    -- `T^{\otimes m}`
+    | .sup op (.app (.id n) [k]) =>
+      if n != w!"@otimes" then return none
+      let (t, ty) ← T sc pf op
+      if ty != Ty.fn fn1 fn1 then fail E.type
+      let kt ← asReal (← T sc pf k)
+      pure (some (.guard (.app (.prim .isNat) kt) (.app (.app (.const (← c iv.tensor)) t) kt), Ty.fn kern kern))
+    -- `T^k`: a power of an operator on functions of the interval
+    | .sup op k => do
+      let st0 ← get
+      let some (t, ty) ← try? op | return none
+      if ty != Ty.fn fn1 fn1 then set st0; return none
+      let kt ← asReal (← T sc pf k)
+      pure (some (.guard (.app (.prim .isNat) kt) (.app (.app (.const (← c iv.opPow)) t) kt), Ty.fn fn1 fn1))
+    -- `F_S(x)`: a component applied to a sequence
+    | .app (.sub (.id k) i) args => do
+      let some (h, hty) ← opTerm T f sc pf (.sub (.id k) i) | return none
+      let as ← args.mapM (T sc pf)
+      pure (some (← applyAll h hty [] as))
+    -- `F_S`: the component of a kernel `F` for a set `S` of indices
+    | .sub (.id k) i => do
+      match lookupLocal sc k with
+      | some (_, ty) => if ty != kern then return none
+      | none => match ← lookupGlob k with
+        | some (_, g) => if g.ty != kern then return none
+        | none => return none
+      let st? : Option Tm ← match i with
+        | .id e =>
+          if e == w!"\\emptyset" then pure (some (.lam .real .tt (.not .tt))) else
+          match ← try? i with
+          | some (t, ty) => pure (if ty == rset then some t else none)
+          | none => pure none
+        | .finset xs => do
+          let es ← xs.mapM fun e => do
+            let (t, ty) ← T sc pf e
+            coerce t ty .real
+          match es with
+          | [] => pure none
+          | e :: rest => pure (some (.lam .real .tt (rest.foldl (fun acc t => .or acc (.eq (.loc 0) (shift 1 0 t)))
+              (.eq (.loc 0) (shift 1 0 e)))))
+        | _ => pure none
+      let some st := st? | return none
+      let (t, _) ← T sc pf (.id k)
+      pure (some (.app (.app (.const (← c iv.hoeff)) t) st, kern))
+    | _ => pure none
+
+/-- The notation of the field `randomvariables`: `\mathbb{E}[e]`, `P(φ)`, `P(A\mid B)`,
+`\operatorname{Var}(e)`, `\operatorname{Cov}(e,f)` and the collective conditions of
+independence and identical distribution. `none` for any other formula, or without the
+field. -/
+def probTerm (T : Scope → PF → MT → M (Tm × Ty)) : Nat → Scope → PF → MT → M (Option (Tm × Ty))
+  | 0, _, _, _ => pure none
+  | g + 1, sc, pf, m => do
+    let st0 ← get
+    let some meth := st0.vocab.methods.find? (·.op == .fn w!"@at") | return none
+    let rv := meth.ty
+    let ev := meth.const
+    let free (n : Codes) : M Bool := do pure ((lookupLocal sc n).isNone && (← lookupGlob n).isNone)
+    let expNames := [w!"E", w!"\\mathbb{E}", w!"\\operatorname{E}", w!"\\mathrm{E}", w!"@expect"]
+    let probNames := [w!"P", w!"\\mathbb{P}", w!"\\Pr", w!"\\operatorname{P}", w!"\\mathrm{P}", w!"@prob"]
+    let varNames := [w!"Var", w!"var", w!"\\mathbb{V}", w!"\\operatorname{Var}", w!"\\mathrm{Var}"]
+    let covNames := [w!"Cov", w!"cov", w!"\\operatorname{Cov}", w!"\\mathrm{Cov}"]
+    let isName (ns : List Codes) (n : Codes) : M Bool := do
+      if !ns.contains n then return false
+      if n.head? == some 64 then return true
+      free n
+    let rvNames := sc.filterMap fun (n, t) => if t == rv then some n else none
+    let seqNames := sc.filterMap fun (n, t) => if t == .fn .real rv then some n else none
+    let sc1 : Scope := (w!"@omega", .real) :: sc
+    let pf1 : PF := pf.map fun (s, t) => (shift 1 0 s, t)
+    -- the real function of the outcome that `e` is
+    let pw (e : MT) : M Tm := do
+      let r ← T sc1 pf1 (atOmega rvNames seqNames 64 e)
+      pure (.lam .real .tt (← asReal r))
+    -- the set of the outcomes where the condition (or the event) `e` holds
+    let pwSet (e : MT) : M Tm := do
+      let stE ← get
+      tryCatch (do
+          let (p, t) ← T sc1 pf1 (atOmega rvNames seqNames 64 e)
+          if t != .prop then fail E.type
+          pure (Tm.lam .real .tt p)) fun _ => do
+        set stE
+        let (a, t) ← T sc pf e
+        if t != .fn .real .prop then fail E.type
+        pure a
+    let omega : Tm := .lam .real .tt (.and (.le (.num 0) (.loc 0)) (.le (.loc 0) (.num 1)))
+    let integ (fn : Tm) : Tm := .app (.app (.prim .integrableOn) fn) omega
+    let expect (fn : Tm) : Tm := .guard (integ fn) (.app (.app (.prim .integralOn) omega) fn)
+    let prob (set : Tm) : Tm :=
+      .app (.app (.prim .integralOn) (.lam .real .tt (.and (.app omega (.loc 0)) (.app (shift 1 0 set) (.loc 0)))))
+        (.lam .real .tt (.num 1))
+    let condProb (a b : MT) : M Tm := do
+      let sa ← pwSet a
+      let sb ← pwSet b
+      let both : Tm := .lam .real .tt (.and (.app (shift 1 0 sa) (.loc 0)) (.app (shift 1 0 sb) (.loc 0)))
+      pure (.guard (.lt (.num 0) (prob sb)) (.div (prob both) (prob sb)))
+    -- (the collective conditions first: any number of arguments)
+    let collective : Bool := match m with
+      | .app (.id n) _ => [w!"@indep", w!"@identdist", w!"@indepseq", w!"@identdistseq"].contains n
+      | _ => false
+    -- `\mathbb{E}[X^2]<\infty`, `\operatorname{Var}(X)<\infty`: integrable
+    if let .chain (.app (.id n) [e]) [(.lt, .id inf)] := m then
+      if inf == w!"\\infty" then
+        if (← isName expNames n) || (n == w!"@rexp" && !(match st0.randomPair with | some (_, _, some _, _, _, _) => true | _ => false)) then return some (integ (← pw e), .prop)
+        if ← isName varNames n then return some (integ (← pw (.sup e (.num 2))), .prop)
+    -- `X\sim N(\mu,\sigma^2)`, `X\sim\mathrm{Poi}(\lambda)`, `X\sim\mathrm{Bin}(n,p)`,
+    -- `X\sim\mathcal{U}[a,b]`: the modifier of the vocabulary for that distribution
+    if let .chain x [(.sim, d)] := m then
+      let strip (k : Codes) : Codes :=
+        let pre := [w!"\\mathrm{", w!"\\operatorname{", w!"\\mathcal{", w!"\\mathbb{", w!"\\text{", w!"\\textrm{", w!"\\mathsf{"]
+        match pre.find? (fun p => p.isPrefixOf k) with
+        | some p => (k.drop p.length).dropLast
+        | none => k
+      let (hd, args) : MT × List MT := match d with
+        | .app h [.tuple xs] => (h, xs)
+        | .app h [.interval a b] => (h, [a, b])
+        | .app h xs => (h, xs)
+        | .mul h (.interval a b) => (h, [a, b])
+        | .mul h (.tuple xs) => (h, xs)
+        | h => (h, [])
+      let some k := symKey hd | fail E.unsupported
+      let k := strip k
+      let kinds : List (List Codes × List Codes) := [
+        ([w!"N", w!"Normal", w!"Gauss", w!"Gaussian"], [w!"normally", w!"distributed", w!"with", w!"mean", w!"and", w!"variance"]),
+        ([w!"Poi", w!"Pois", w!"Poisson", w!"Po"], [w!"Poisson", w!"distributed", w!"with", w!"parameter"]),
+        ([w!"Bin", w!"Binom", w!"Binomial", w!"B"], [w!"binomially", w!"distributed", w!"with", w!"parameters", w!"and"]),
+        ([w!"Ber", w!"Bern", w!"Bernoulli"], [w!"Bernoulli", w!"distributed", w!"with", w!"parameter"]),
+        ([w!"Exp", w!"Expo", w!"Exponential"], [w!"exponentially", w!"distributed", w!"with", w!"rate"]),
+        ([w!"U", w!"Unif", w!"Uniform"], [w!"uniformly", w!"distributed", w!"on"])]
+      let some (_, words) := kinds.find? (·.1.contains k)
+        | fail E.finding (w!"the distribution " ++ k ++ w!" after \\sim is not one the vocabulary knows (N, Poi, Bin, Ber, Exp, U)")
+      let words0 (p : Phrase) : List Codes := p.filterMap fun i => match i with | .w w => some w | _ => none
+      let some md := st0.vocab.mods.find? (fun md => md.ty == rv && words0 md.phrase == words) | fail E.unsupported
+      let (xt, xty) ← T sc pf x
+      if xty != rv then fail E.type
+      let ats ← args.mapM fun a => do asReal (← T sc pf a)
+      let slots := md.phrase.foldl (fun n i => match i with | .v => n + 1 | .f segs => n + segs.length - 1 | _ => n) 0
+      if ats.length != slots then fail E.type
+      -- (and a random variable, as the noun says)
+      let law := betaAll md.pred (ats ++ [xt])
+      match st0.vocab.nouns.find? (·.ty == rv) with
+      | some nn => return some (.and (betaAll nn.pred [xt]) law, .prop)
+      | none => return some (law, .prop)
+    if !collective then
+      match m with
+      | .app (.id n) [x, w] =>
+        if n == w!"@at" then
+          let (xt, xty) ← T sc pf x
+          if xty != rv then fail E.type
+          let wt ← asReal (← T sc pf w)
+          return some (.app (.app (.const ev) xt) wt, .real)
+        if ← isName covNames n then
+          let a ← pw x
+          let b ← pw w
+          let ab ← pw (.mul x w)
+          return some (.guard (.and (integ a) (.and (integ b) (integ ab)))
+            (.sub (.app (.app (.prim .integralOn) omega) ab)
+              (.mul (.app (.app (.prim .integralOn) omega) a) (.app (.app (.prim .integralOn) omega) b))), .real)
+        pure ()
+      | .app (.id n) [e] =>
+        if (← isName expNames n) || (n == w!"@rexp" && !(match st0.randomPair with | some (_, _, some _, _, _, _) => true | _ => false)) then
+          return some (expect (← pw e), .real)
+        if ← isName probNames n then
+          -- (`P(A\mid B)`, `P(X>s+t\mid X>s)`: the bar splits the chain into two conditions)
+          match e with
+          | .chain x rs =>
+            match rs.findIdx? (·.1 == .dvd) with
+            | some i =>
+              let before := rs.take i
+              let some (_, z) := rs[i]? | return none
+              let after := rs.drop (i + 1)
+              let a : MT := if before.isEmpty then x else .chain x before
+              let b : MT := if after.isEmpty then z else .chain z after
+              return some (← condProb a b, .real)
+            | none => return some (prob (← pwSet e), .real)
+          | _ => return some (prob (← pwSet e), .real)
+        if ← isName varNames n then
+          let fn ← pw e
+          let fn2 ← pw (.sup e (.num 2))
+          return some (.guard (integ fn2) (.sub (.app (.app (.prim .integralOn) omega) fn2)
+            (.mul (.app (.app (.prim .integralOn) omega) fn) (.app (.app (.prim .integralOn) omega) fn))), .real)
+        pure ()
+      | _ => pure ()
+    match m with
+    | .app (.id n) xs =>
+      -- `@indep(X, Y, …)`: the joint distribution function is the product of theirs
+      if n == w!"@indep" && xs.length ≥ 2 then
+        let ts := (List.range xs.length).map fun k => w!"@t" ++ (Nat.toDigits 10 k).map Char.toNat
+        let le (x : MT) (t : Codes) : MT := .chain x [(.le, .id t)]
+        let conds := (xs.zip ts).map fun (x, t) => le x t
+        let joint := conds.drop 1 |>.foldl (fun acc c => MT.land acc c) conds.head!
+        let prod := (conds.map fun c => MT.app (.id w!"@prob") [c])
+        let rhs := prod.drop 1 |>.foldl (fun acc p => MT.mul acc p) prod.head!
+        let body : MT := .chain (.app (.id w!"@prob") [joint]) [(.eq, rhs)]
+        let p ← propOfWith T sc pf (.quant true ts (.id w!"\\mathbb{R}") body)
+        return some (p, .prop)
+      -- `@identdist(X, Y, …)`: the same distribution function
+      if n == w!"@identdist" && xs.length ≥ 2 then
+        let t := w!"@t"
+        let x0 := xs.head!
+        let eqs := (xs.drop 1).map fun x =>
+          MT.chain (.app (.id w!"@prob") [.chain x [(.le, .id t)]]) [(.eq, .app (.id w!"@prob") [.chain x0 [(.le, .id t)]])]
+        let body := eqs.drop 1 |>.foldl (fun acc c => MT.land acc c) eqs.head!
+        let p ← propOfWith T sc pf (.quant true [t] (.id w!"\\mathbb{R}") body)
+        return some (p, .prop)
+      -- `@indepseq(X, lo, hi)`: the terms `X_lo, …, X_hi` are independent;
+      -- `@identdistseq(X, lo, hi)`: they have the distribution function of `X_lo`
+      if (n == w!"@indepseq" || n == w!"@identdistseq") && xs.length == 3 then
+        let [x, lo, hi] := xs | return none
+        let (xt, xty) ← T sc pf x
+        if xty != .fn .real rv then fail E.type
+        let l ← asReal (← T sc pf lo)
+        let h ← asReal (← T sc pf hi)
+        let range (i : Tm) (k : Nat) : Tm := .and (.app (.prim .isInt) i) (.and (.le (shift k 0 l) i) (.le i (shift k 0 h)))
+        -- (in a scope of `k` more binders: `X_i(ω)`)
+        let at_ (k : Nat) (i w : Tm) : Tm := .app (.app (.const ev) (.app (shift k 0 xt) i)) w
+        if n == w!"@indepseq" then
+          -- ∀ t, P(∀ i, X_i ≤ t_i) = ∏_i P(X_i ≤ t_i)
+          -- (scope: t; inside the set: ω, t; inside ∀ i: i, ω, t)
+          let joint : Tm := .lam .real .tt (.all .real (.imp (range (.loc 0) 3)
+            (.le (at_ 3 (.loc 0) (.loc 1)) (.app (.loc 2) (.loc 0)))))
+          let one : Tm := .lam .real .tt (prob (.lam .real .tt (.le (at_ 3 (.loc 1) (.loc 0)) (.app (.loc 2) (.loc 1)))))
+          let fp : Tm := .app (.app (.app (.prim .finProd) (shift 1 0 l)) (shift 1 0 h)) one
+          return some (.all (.fn .real .real) (.eq (prob joint) fp), .prop)
+        else
+          -- ∀ i, ∀ t, P(X_i ≤ t) = P(X_lo ≤ t) (scope: t, i)
+          let pi : Tm := prob (.lam .real .tt (.le (at_ 3 (.loc 2) (.loc 0)) (.loc 1)))
+          let p0 : Tm := prob (.lam .real .tt (.le (at_ 3 (shift 3 0 l) (.loc 0)) (.loc 1)))
+          return some (.all .real (.imp (range (.loc 0) 1) (.all .real (.eq pi p0))), .prop)
+      return none
+    | .mul (.id n) x =>
+      -- `\mathbb{E}X`
+      if (← isName expNames n) && n.head? != some 64 then return some (expect (← pw x), .real)
+      -- `\operatorname{Var}X`: as `\operatorname{Var}(X)`
+      if (← isName varNames n) && n.head? != some 64 then return ← probTerm T g sc pf (.app (.id n) [x])
+      return none
+    | _ => return none
+
+/-- The notation of a product of two types that the scope has bound (`productIn`), read by
+`T`: `$A\times B$` of two sets, or of the types themselves, as the set of the pairs with
+the first component in `A` and the second in `B`; `$(a,b)$` as the pair; `$p_1$`, `$p_2$` of
+a variable for a pair as its components. `none` for any other formula. -/
+def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  -- (an operation symbol of the article, `Math.opSyms`: two in a row without parentheses, and
+  -- a symbol that the article gives no meaning)
+  -- (a notation of the article for the symbol, where nothing is bound or defined with it:
+  -- the latest that is read here)
+  let stM ← get
+  -- (a notation that the result or the proof declares comes before a definition of the
+  -- article with the symbol: the result says anew what the symbol is)
+  let macroOf (h : Codes) : M (Option SymMacro) := do
+    if (lookupLocal sc h).isSome then return none
+    match stM.symMacroFor h with
+    | some c => if c.env.isSome || (← lookupGlob h).isNone then return some c else return none
+    | none => return none
+  -- (the notation of one type, `SymMacro.on`: its first term is an element of that type, or
+  -- of a subset of it as a domain)
+  let fits (c : SymMacro) (a : MT) : M Unit := do
+    let some k := c.on | return
+    let st0 ← get
+    let ty ← tryCatch (do pure (some (← T sc pf a).2)) fun _ => pure none
+    set st0
+    let ok ← match ty with
+      | some (.tvar j) => if j == k then pure true else do
+          pure (match ← domainOf j with | some (_, t) => t == .tvar k | none => false)
+      | some _ => pure false
+      | none => pure true
+    unless ok do
+      fail E.finding (w!"$" ++ c.sym ++ w!"$ is the notation of " ++ (← tyName (.tvar k)) ++ w!", and here it stands after a term that is no element of it")
+  let expand (c : SymMacro) (a b : MT) : MT := MT.substId c.right b 64 (MT.substId c.left a 64 c.body)
+  match m with
+  | .app (.id h) [a, b] =>
+    if h.head? == some 92 && Math.opSyms.contains (h.drop 1) then
+      if let some c ← macroOf h then
+        fits c a
+        return some (← T sc pf (expand c a b))
+  | .chain x rs =>
+    let named (r : Rel) : M (Option SymMacro) := match r with
+      | .named n => macroOf n
+      | _ => pure none
+    if ← rs.anyM fun (r, _) => do pure (← named r).isSome then
+      -- (each step of the chain: the notation's statement, or the relation as it is)
+      let rec steps : MT → List (Rel × MT) → M (List MT)
+        | _, [] => pure []
+        | a, (r, b) :: more => do
+          let here : MT ← match ← named r with
+            | some c => do fits c a; pure (expand c a b)
+            | none => pure (.chain a [(r, b)])
+          pure (here :: (← steps b more))
+      let ms ← steps x rs
+      return some (← T sc pf (match ms with | [one] => one | _ => .conj ms))
+  | _ => pure ()
+  match m with
+  | .app (.id h) [_] =>
+    if h == w!"@opchain" then
+      fail E.finding w!"an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\\star y)\\star z$ or $x\\star(y\\star z)$"
+  | .app (.id h) [_, _] =>
+    if h.head? == some 92 && Math.opSyms.contains (h.drop 1) then
+      if (lookupLocal sc h).isNone && (← lookupGlob h).isNone then
+        fail E.finding (w!"$" ++ h ++ w!"$ is the operation that a sentence binds with it (Let $" ++ h ++ w!"$ be a binary operation on $X$.) or that the article defines (For $x,y\\in X$ let $x" ++ h ++ w!" y=…$.), and here it is neither")
+  | _ => pure ()
+  let shaped : Bool := match m with
+    | .app (.id op) [_, _] => op == w!"\\times"
+    | .tuple [_, _] => true
+    | .sub _ (.num i) => i == 1 || i == 2
+    | _ => false
+  if !shaped then return none
+  let some (cF, cS, cM, _) ← pairConsts | return none
+  let st0 ← get
+  let r ← tryCatch (do
+      match m with
+      | .app (.id _) [a, b] =>
+        let (at_, aty) ← T sc pf a
+        let (bt, bty) ← T sc pf b
+        let (.fn ta .prop, .fn tb .prop) := (aty, bty) | pure none
+        let some k ← productIn sc ta tb | pure none
+        let P := Ty.tvar k
+        let whole (t : Tm) : Bool := match t with | .lam _ .tt .tt => true | _ => false
+        let inA : Tm := .app (shift 1 0 at_) (.app (.constAt cF [P, ta, tb]) (.loc 0))
+        let inB : Tm := .app (shift 1 0 bt) (.app (.constAt cS [P, ta, tb]) (.loc 0))
+        let body : Tm := if whole at_ && whole bt then .tt else if whole at_ then inB else if whole bt then inA else .and inA inB
+        pure (some (Tm.lam P .tt body, Ty.fn P .prop))
+      | .tuple [a, b] =>
+        let (at_, aty) ← T sc pf a
+        let (bt, bty) ← T sc pf b
+        let some k ← productIn sc aty bty | pure none
+        pure (some (Tm.app (.app (.constAt cM [.tvar k, aty, bty]) at_) bt, Ty.tvar k))
+      | .sub (.id v) (.num i) =>
+        -- (a letter with the subscript as its name is that variable)
+        if (lookupLocal sc (v ++ [95] ++ (Nat.toDigits 10 i).map Char.toNat)).isSome then pure none else
+        if (lookupLocal sc v).isNone then pure none else
+        -- (the variable as the object that it is: an element of a domain of pairs is a pair)
+        let (t, ty) ← T sc pf (.id v)
+        let .tvar k := ty | pure none
+        let some (ta, tb) ← pairsOf k | pure none
+        if i == 1 then pure (some (Tm.app (.constAt cF [.tvar k, ta, tb]) t, ta))
+        else pure (some (Tm.app (.constAt cS [.tvar k, ta, tb]) t, tb))
+      -- (a component of a value that is a pair, `$g(x)_2$`)
+      | .sub (.app h as) (.num i) =>
+        let (t, ty) ← T sc pf (.app h as)
+        let .tvar k := ty | pure none
+        let some (ta, tb) ← pairsOf k | pure none
+        if i == 1 then pure (some (Tm.app (.constAt cF [.tvar k, ta, tb]) t, ta))
+        else pure (some (Tm.app (.constAt cS [.tvar k, ta, tb]) t, tb))
+      | _ => pure none) fun _ => pure none
+  if r.isNone then set st0
+  pure r
+
+-- (the compiler needs more than its default budget for a definition of this size)
+set_option maxHeartbeats 800000 in
 /-- Elaborate a formula. Fuel bounds the recursion (kernel-reducible). -/
 def term : Nat → Scope → PF → MT → M (Tm × Ty)
   | 0, _, _, _ => fail E.unsupported
   | f + 1, sc, pf, m0 => do
+    -- (a product of two types of the article, a pair, a component)
+    if let some r ← productTerm (term f) sc pf m0 then return r
     -- `Q(\nu)` for the `Q` of `there is $Q=Q(\nu)$`
     let als : List (Codes × List Codes × MT) := (← get).aliases
     let m : MT := match m0 with
@@ -1350,6 +2914,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- `R` for `R(C)`, after `a copula $C$ with maximal correlation $R=R(C)$`: the letter
     -- alone is the value, and before parentheses other than its own arguments a factor
     let stA ← get
+    -- `(a_n^2)`, `(a_n+b_n)`: the sequence of these terms, `0` at the numbers that are no
+    -- natural numbers (as the sequences of the article)
     let abbr (n : Codes) : Option (List Codes) :=
       if (lookupLocal sc n).isSome then none else
       (stA.abbrevs.find? fun (e, k, _) => k == n && (e == stA.curEnv || stA.curProved == some e)).map (·.2.2)
@@ -1373,16 +2939,239 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             | _, _ => false
           if !isArg then return ← term f sc pf (.mul (.id n) a)
     | _ => pure ()
+    -- `\overline{z+w}`: the decoration of a term of a vocabulary's type, its method (the
+    -- conjugate of a complex number)
+    if let .app (.id d) [a] := m then
+      if d == w!"\\overline" || d == w!"\\bar" then
+        if (lookupLocal sc d).isNone && (← lookupGlob d).isNone then
+          let (t, ty) ← term f sc pf a
+          -- (of a type of the vocabulary, or of a subset of a type that the article binds:
+          -- `\overline{A}`, the closure in a topological space)
+          let setOfBound := match ty with | .fn (.tvar _) .prop => true | _ => false
+          if (← ownTy ty) || setOfBound then
+            if (← method ty (.decor d)).isSome then return ← callMethod ty (.decor d) [t]
+          fail E.finding (w!"a bar over a term is read as the conjugate of a complex number (the field complex) or as the closure of a subset of a topological space (the field types), and this term is neither")
+    -- `a_n\to L` (the marker `@tendsto` of the grammar): for every `ε>0` the terms from some
+    -- index on are within `ε` of `L` (as `converging to $L$`; no limit need exist beforehand)
+    if let .app (.id tn) [.limit v _ body, l] := m then
+      if tn == w!"@tendsto" then
+        if (lookupLocal sc v).isSome then fail E.shadow v
+        -- (`a_n\to a` with no number `a`: the letter of the sequence alone is a number that
+        -- nothing defines, bound where the sentence binds such letters)
+        if let .id ln := l then
+          let st ← get
+          let seqName := st.infSeqs.any fun (e, k) => k == ln && (e == st.curEnv || st.curProved == some e)
+          if seqName && (lookupLocalTy (· == .real) sc ln).isNone then
+            if let some (_, .fn _ _) := lookupLocal sc ln then fail E.undefined ln
+        -- (the terms are elements of a type that the article binds, `x_n\to a` in a space: the
+        -- convergence of the vocabulary for the sequence of these terms and the point)
+        let stT ← get
+        let typed ← tryCatch (do
+            let (bt, bty) ← term f ((v, .real) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body
+            match bty with
+            | .tvar k => pure (some (bt, bty, k))
+            | _ => pure none) fun _ => pure none
+        set stT
+        if let some (_, bty, k) := typed then
+          let some (c, _) ← method bty (.fn w!"@tendsto")
+            | fail E.finding (w!"the terms of this sequence are elements of " ++ (← tyName bty) ++ w!", which was bound without a topology: bind it as a topological space or a metric space")
+          let (bt, _) ← term f ((v, .real) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body
+          let (lt, lty) ← term f sc pf l
+          let lt ← if lty == bty then pure lt else
+            match lt with
+            | .num _ => numeralAt lt k
+            | _ => fail E.finding (w!"the limit of a sequence in " ++ (← tyName bty) ++ w!" is an element of it")
+          -- (the sequence itself where the terms are its own, `x_n`; otherwise the function of
+          -- the index, meant at the natural numbers)
+          let fn : Tm := .lam .real (.app (.prim .isNat) (.loc 0)) bt
+          let own (g : Tm) : Tm := if (Tm.shift 1 0 (Tm.subst (.num 0) 0 g)) == g then Tm.subst (.num 0) 0 g else fn
+          let seq : Tm := match bt with
+            | .app g (.loc 0) => own g
+            | .guard _ (.app g (.loc 0)) => own g
+            | _ => fn
+          return (.app (.app c seq) lt, .prop)
+        -- (`L` outside, `ε` `loc 0`; then `N`, then the index)
+        let lv ← asReal (← term f sc pf l)
+        let sc3 : Scope := (v, .real) :: (w!"@N", .real) :: (w!"@e", .real) :: sc
+        let b ← asReal (← term f sc3 (pf.map fun (s, t) => (shift 3 0 s, t)) body)
+        let idx := Tm.and (.app (.prim .isNat) (.loc 0)) (.le (.loc 1) (.loc 0))
+        let close := Tm.lt (.abs (.sub b (shift 3 0 lv))) (.loc 2)
+        return (.all .real (.imp (.lt (.num 0) (.loc 0))
+          (.ex .real (.all .real (.imp idx (definedAnd b close)))))
+          , .prop)
+    -- `C(D)`, `C^1(D)` (where the article defines no `C`): the real functions continuous
+    -- (continuously differentiable) on the set `D`
+    -- (`C^1([0,1])` is read as a product: the same)
+    let m := match m with
+      | .mul (.sup (.id c) (.num 1)) d => if c == [67] then MT.app (.sup (.id c) (.num 1)) [d] else m
+      | _ => m
+    if let .app h [d] := m then
+      let k? : Option Nat := match h with
+        | .id c => if c == [67] then some 0 else none
+        | .sup (.id c) (.num 1) => if c == [67] then some 1 else none
+        | _ => none
+      if let some k := k? then
+        if (lookupLocal sc [67]).isNone && (← lookupGlob [67]).isNone then
+          -- (`[0,1]` a type of a field: its functions, with the field's `continuous`)
+          if let some iv ← intervalType d then
+            let fty : Ty := .fn iv.ty .real
+            let some md := (← get).vocab.mods.find? (fun md => md.phrase == [.w w!"continuous"] && md.ty == fty && !md.onDomain)
+              | fail E.unsupported
+            if k != 0 then fail E.unsupported
+            return (md.pred, .fn fty .prop)
+          let (dt, dty) ← term f sc pf d
+          if dty == .fn .real .prop then
+            let prop : Prim := if k == 0 then .continuousOn else .fnProp .contDiff
+            return (.lam Ty.rfun .tt (.app (.app (.prim prop) (.loc 0)) (shift 1 0 dt)), .fn Ty.rfun .prop)
+    -- `@family(@A, a, b, …)`, `@familyseq(@A, x, lo, hi)` (of the grammar, for `$v_1,\ldots,v_n$
+    -- are linearly independent`): the terms are distinct, and their set has the vocabulary's
+    -- adjective `A` of sets of their type
+    if let .app (.id fn) (.id adj :: xs) := m then
+      if fn == w!"@family" || fn == w!"@familyseq" then
+        let words : Phrase := ((adj.drop 1).splitOn 32).map PItem.w
+        let adjOf (et : Ty) : M Tm := do
+          let V := (← get).vocab
+          match V.mods.find? (fun md => md.phrase == words && md.ty == .fn et .prop && !md.onDomain) with
+          | some md => pure md.pred
+          | none => fail E.type
+        if fn == w!"@familyseq" then
+          let [x, lo, hi] := xs | fail E.unsupported
+          let (xt, xty) ← term f sc pf x
+          let .fn .real et := xty | fail E.type
+          if !isBase et then fail E.type
+          let l ← asReal (← term f sc pf lo)
+          let h ← asReal (← term f sc pf hi)
+          let range (i : Tm) (k : Nat) : Tm := .and (.app (.prim .isInt) i) (.and (.le (shift k 0 l) i) (.le i (shift k 0 h)))
+          -- (the set: `a` `loc 1`, the index `loc 0`)
+          let set : Tm := .lam et .tt (.ex .real (.and (range (.loc 0) 2) (.eq (.loc 1) (.app (shift 2 0 xt) (.loc 0)))))
+          let distinct : Tm := .all .real (.all .real (.imp (.and (range (.loc 1) 2) (.and (range (.loc 0) 2) (.not (.eq (.loc 1) (.loc 0)))))
+            (.not (.eq (.app (shift 2 0 xt) (.loc 1)) (.app (shift 2 0 xt) (.loc 0))))))
+          return (.and distinct (.app (← adjOf et) set), .prop)
+        else
+          let ts ← xs.mapM (term f sc pf)
+          let some et := ts.head?.map (·.2) | fail E.unsupported
+          if !isBase et || !ts.all (·.2 == et) then fail E.type
+          let eqs := ts.map fun (t, _) => Tm.eq (.loc 0) (shift 1 0 t)
+          let set : Tm := .lam et .tt ((eqs.drop 1).foldl (fun acc e => Tm.or acc e) (eqs.headD (.not .tt)))
+          let pairs := ts.zipIdx.flatMap fun (a, k) => (ts.drop (k + 1)).map fun b => Tm.not (.eq a.1 b.1)
+          return (conjAll (pairs ++ [.app (← adjOf et) set]), .prop)
+    -- `@familyof(@N, X, a, b, …)`, `@familyofseq(@N, X, x, lo, hi)` (of the grammar, for
+    -- `$v_1,\ldots,v_n$ span $V$`): the set of the terms is an object of the vocabulary's noun
+    -- `N` of sets with the complement `X` (`spanning set of $V$`)
+    if let .app (.id fn) (.id nounKey :: x :: xs) := m then
+      if fn == w!"@familyof" || fn == w!"@familyofseq" then
+        let words : Phrase := ((nounKey.drop 1).splitOn 32).map PItem.w
+        let V := (← get).vocab
+        let (xt, xty) ← term f sc pf x
+        let some n := V.nouns.find? (fun n => n.sing == words && (match n.arg with | some (_, aty, _) => aty == xty | none => false))
+          | fail E.type
+        let some (_, _, rel) := n.arg | fail E.type
+        let .fn et .prop := n.ty | fail E.type
+        let set ← if fn == w!"@familyofseq" then do
+            let [y, lo, hi] := xs | fail E.unsupported
+            let (yt, yty) ← term f sc pf y
+            if yty != .fn .real et then fail E.type
+            let l ← asReal (← term f sc pf lo)
+            let h ← asReal (← term f sc pf hi)
+            let range (i : Tm) (k : Nat) : Tm := .and (.app (.prim .isInt) i) (.and (.le (shift k 0 l) i) (.le i (shift k 0 h)))
+            pure (Tm.lam et .tt (.ex .real (.and (range (.loc 0) 2) (.eq (.loc 1) (.app (shift 2 0 yt) (.loc 0))))))
+          else do
+            let ts ← xs.mapM (term f sc pf)
+            if ts.isEmpty || !ts.all (·.2 == et) then fail E.type
+            let eqs := ts.map fun (t, _) => Tm.eq (.loc 0) (shift 1 0 t)
+            pure (Tm.lam et .tt ((eqs.drop 1).foldl (fun acc e => Tm.or acc e) (eqs.headD (.not .tt))))
+        let r := Tm.app (.app rel xt) set
+        return (if n.pred == .lam n.ty .tt .tt then r else .and (.app n.pred set) r, .prop)
     -- the notation of the field `hilbert`
-    if let some r ← opTerm f sc pf m then return r
+    if let some r ← opTerm (term f) f sc pf m then return r
+    -- expectations, probabilities, variances of random variables
+    if let some r ← probTerm (term f) f sc pf m then return r
+    -- (`\sum a_n` without bounds: read only where the start does not matter)
+    if let .app (.id k) _ := m then
+      if k == w!"@sumall" then fail E.finding sumAllMsg
+    -- `\sum_{d\mid n} e`, `\prod_{d\mid n} e`: over the positive divisors of a positive integer
+    -- `n`, the terms at the integers from `1` to `n` that divide it
+    if let .app (.id k) [nm, .mapsto (.id v) body] := m then
+      if k == w!"@sumdiv" || k == w!"@proddiv" then
+        if (lookupLocal sc v).isSome then fail E.shadow v
+        let nt ← asReal (← term f sc none nm)
+        let isInt (t : Tm) : Tm := .app (.prim .isInt) t
+        let sc' : Scope := (v, Ty.real) :: sc
+        let b ← asReal (← term f sc' (pf.map fun (s, t) => (shift 1 0 s, t)) body)
+        let n1 := shift 1 0 nt
+        let lam := Tm.lam .real (.and (isInt (.loc 0)) (.and (.le (.num 1) (.loc 0)) (.le (.loc 0) n1)))
+          (.cases (dvdTm (.loc 0) n1) b (.num (if k == w!"@sumdiv" then 0 else 1)))
+        let p : Prim := if k == w!"@sumdiv" then .finSum else .finProd
+        return (.guard (.and (isInt nt) (.lt (.num 0) nt)) (.app (.app (.app (.prim p) (.num 1)) nt) lam), .real)
+    -- `\sum_{x\in A} e`, `\prod_{x\in A} e`: over the elements of a finite set `A` of real
+    -- numbers; `e` has to be defined at each of them, and `A` finite (an infinite set has no sum)
+    if let .app (.id k) [dom, .mapsto (.id v) body] := m then
+      if k == w!"@sumin" || k == w!"@prodin" then
+        if (lookupLocal sc v).isSome then fail E.shadow v
+        -- (`\sum_{1\le i<j\le n} e`, where the second letter is bound nowhere: the sum over
+        -- both letters, over the first with the second inside. A first letter beyond the
+        -- last number has no second one, an empty sum)
+        if let .setOf (.id a) d0 [.chain lo [(r1, .id a'), (r2, .id b), (r3, hi)]] := dom then
+          let ord (r : Rel) : Bool := r == .le || r == .lt
+          if a == v && a' == v && b != v && ord r1 && ord r2 && ord r3 &&
+              (lookupLocal sc b).isNone && (← lookupGlob b).isNone then
+            let outer := MT.setOf (.id a) d0 [.chain lo [(r1, .id a), (.le, hi)]]
+            let inner := MT.setOf (.id b) d0 [.chain (.id a) [(r2, .id b), (r3, hi)]]
+            return ← term f sc pf (.app (.id k) [outer, .mapsto (.id a) (.app (.id k) [inner, .mapsto (.id b) body])])
+        -- (over a set that a map of the result is on, `\sum_{R\in\mathcal{G}}g(R)` for
+        -- `g\colon\mathcal{G}\to\mathbb{R}`: over the elements of its domain, as `Let
+        -- $R\in\mathcal{G}$.` binds one)
+        if let .id a := dom then
+          let name : Codes := 92 :: (w!"@S" ++ a)
+          let envB : List BindInfo := (← get).envBinders
+          let found : Option Nat := (sc.findSome? fun ((n, t) : Local) => match t with
+              | .kind j => if n == name then some j else none
+              | _ => none).orElse fun _ => envB.findSome? fun (b : BindInfo) => match b.ty with
+              | .kind j => if b.name == name then some j else none
+              | _ => none
+          if let some j := found then
+            let et : Ty := .tvar j
+            if (← method (.fn et .prop) (.fn k)).isSome then
+              let b ← asReal (← term f ((v, et) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body)
+              return ← callMethod (.fn et .prop) (.fn k) [.lam et .tt .tt, .lam et .tt b]
+        let (s, sty) ← term f sc none dom
+        -- (over a set of elements of a type with this notation, such as a type that the article
+        -- binds: the vocabulary's sum of real numbers over a finite set)
+        if let .fn et .prop := sty then
+          if et != .real && (← method sty (.fn k)).isSome then
+            let sc' : Scope := (v, et) :: sc
+            let b ← asReal (← term f sc' (pf.map fun (s, t) => (shift 1 0 s, t)) body)
+            return ← callMethod sty (.fn k) [s, .lam et (.app (shift 1 0 s) (.loc 0)) b]
+        if sty != .fn .real .prop then
+          fail E.finding (w!"a sum or a product over the elements of a set is read for a finite set of real numbers, or of elements of a type that the article binds (with real numbers as its terms)")
+        let sc' : Scope := (v, Ty.real) :: sc
+        let b ← asReal (← term f sc' (pf.map fun (s, t) => (shift 1 0 s, t)) body)
+        let lam := Tm.lam .real (.app (shift 1 0 s) (.loc 0)) b
+        let finite := Tm.ex .real (.app (.app (.prim .cardIs) (shift 1 0 s)) (.loc 0))
+        let p : Prim := if k == w!"@sumin" then .sumOn else .prodOn
+        return (.guard finite (.app (.app (.prim p) s) lam), .real)
     match m with
     | .num n => pure (.num n, .real)
     | .id n => do
-      match lookupLocal sc n with
+      -- (`a_n\to a`: a sequence `(a_n)` and a number `a` of the same letter; the letter alone
+      -- is the number)
+      let st ← get
+      let seqName := st.infSeqs.any fun (e, k) => k == n && (e == st.curEnv || st.curProved == some e)
+      let hit := if seqName then lookupLocalTy (· == .real) sc n <|> lookupLocal sc n else lookupLocal sc n
+      match hit with
       | some (i, t) =>
         match pf, t with
         | some (s, sty), .fn a b => if a == sty then pure (.app (.loc i) s, b) else pure (.loc i, t)
-        | _, _ => pure (.loc i, t)
+        -- (a type that the article binds, where a set is meant: all its elements)
+        | _, .kind k => pure (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
+        | _, _ => do
+          -- (an element of the domain of a set, bound by `$a\in A$`: the object that it is)
+          if let .tvar k := t then
+            if let some (ci, s) ← domainOf k then return (.app (.constAt ci [.tvar k, s]) (.loc i), s)
+          -- (a map between types that the article binds: the vocabulary's words about maps
+          -- are read between its types)
+          ensureMaps t
+          pure (.loc i, t)
       | none =>
         match ← lookupGlob n with
         | some (i, g) => do
@@ -1403,21 +3192,45 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           match builtinConst n with
           | some r => pure r
           | none =>
+            -- `$\sin$`, `\exp\circ f`: a standard function itself, a real function
+            if let some (h, .fn .real .real, _) := builtinFn n then
+              if [w!"\\exp", w!"\\log", w!"\\sin", w!"\\cos", w!"\\tan"].contains n then
+                return (.lam .real .tt (.app (shift 1 0 h) (.loc 0)), Ty.rfun)
             -- `\overline{z}`, `\bar z` of a variable of a vocabulary's type: its
             -- method for the decoration (the conjugate of a complex number)
-            let decor : Option (Codes × Codes) := [w!"\\overline", w!"\\bar"].findSome? fun p =>
+            let decorOf (ps : List Codes) : Option (Codes × Codes) := ps.findSome? fun p =>
               if n.take (p.length + 1) == p ++ [123] && n.getLast? == some 125 then
                 some (p, (n.drop (p.length + 1)).dropLast) else none
+            -- (a decoration that the article defines, `For $x\in X$ let $\bar{x}=…$.`, over a
+            -- variable: the defined map at the variable)
+            if let some (p, v) := decorOf (Math.decorations.map fun d => [92] ++ d) then
+              if (lookupLocal sc v).isSome && ((lookupLocal sc p).isSome || (← lookupGlob p).isSome) then
+                return ← term f sc pf (.app (.id p) [.id v])
+            let decor : Option (Codes × Codes) := decorOf [w!"\\overline", w!"\\bar"]
             match decor.bind fun (p, v) => (lookupLocal sc v).map (p, ·) with
             | some (p, i, t) =>
               if (← ownTy t) then callMethod t (.decor p) [.loc i] else fail E.undefined n
-            | none => fail E.undefined n
+            | none =>
+              -- `e` alone, where nothing names it (as `e^x`): Euler's number `\exp(1)`
+              if n == [101] && !(← get).unreadIds.contains [101] then
+                pure (.app (.prim (.realFn .exp)) (.num 1), .real)
+              -- `i` alone, where nothing names it and the vocabulary has the imaginary unit
+              -- `\mathrm{i}`: that unit (`e^{i\theta}`)
+              else if n == [105] && !(← get).unreadIds.contains [105] then
+                match (← get).vocab.symbols.find? (·.sym == w!"\\mathrm{i}") with
+                | some { const := some i, ty, .. } => pure (.const i, ty)
+                | _ => fail E.undefined n
+              else fail E.undefined n
     -- (with an operand of a vocabulary's type, that type's method)
     | .add x y => do
       let a ← term f sc pf x; let b ← term f sc pf y
       -- (two real functions: their sum, value by value: `e_t+e_{1-t}`)
       if a.2 == Ty.rfun && b.2 == Ty.rfun then
         return (.lam .real .tt (.add (.app (shift 1 0 a.1) (.loc 0)) (.app (shift 1 0 b.1) (.loc 0))), Ty.rfun)
+      -- (two objects of a type of the vocabulary that is not a base type and has a sum of its
+      -- own: the sum `U+W` of two subspaces)
+      if a.2 == b.2 && !isBase a.2 && a.2 != .real && (← method a.2 .add).isSome then
+        return ← callMethod a.2 .add [a.1, b.1]
       if let some r ← pointwise Tm.add false a b then pure r else
       if (← ownTy a.2) || (← ownTy b.2) then arith .add a b
       else pure (.add (← asReal a) (← asReal b), .real)
@@ -1429,6 +3242,45 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if (← ownTy a.2) || (← ownTy b.2) then arith .sub a b
       else pure (.sub (← asReal a) (← asReal b), .real)
     | .mul x y => do
+      -- `\mathbb{E}X\,\mathbb{E}Y`: each expectation of the factor after it, the product of the
+      -- two (the product as written groups `(\mathbb{E}X\,\mathbb{E})Y`)
+      let expOps := [w!"E", w!"\\mathbb{E}", w!"\\operatorname{E}", w!"\\mathrm{E}"]
+      let rec factors : Nat → MT → List MT
+        | 0, m => [m]
+        | k + 1, m => match m with
+          | .mul a b => factors k a ++ factors k b
+          | m => [m]
+      let fs := factors 32 (.mul x y)
+      let isE (m : MT) : Bool := match m with | .id n => expOps.contains n && (lookupLocal sc n).isNone | _ => false
+      if (fs.dropLast.drop 1).any isE then
+        let rec group : Nat → List MT → List MT
+          | 0, ms => ms
+          | _ + 1, [] => []
+          | k + 1, a :: b :: rest => if isE a then MT.app a [b] :: group k rest else a :: group k (b :: rest)
+          | _ + 1, [a] => [a]
+        match group 32 fs with
+        | g0 :: gs => if gs.length + 1 < fs.length then return ← term f sc pf (gs.foldl MT.mul g0)
+        | [] => pure ()
+      -- `\operatorname{rank} T`, `\operatorname{tr} A` without parentheses: the method of
+      -- that name, where the article defines no such symbol
+      -- (`\dim\operatorname{im}T`: the dimension of the image of `T`)
+      if let .app (.id g) [.id n] := x then
+        if (lookupLocal sc n).isNone && (← lookupGlob n).isNone && (← get).vocab.methods.any (·.op == .fn n) then
+          let st0 ← get
+          let r ← tryCatch (some <$> term f sc pf (.app (.id g) [.mul (.id n) y])) fun _ => pure none
+          match r with
+          | some v => return v
+          | none => set st0
+      if let .id n := x then
+        if (lookupLocal sc n).isNone && (← lookupGlob n).isNone && (← get).vocab.methods.any (·.op == .fn n) then
+          let st0 ← get
+          let r ← tryCatch (do
+              let a ← term f sc pf y
+              if (← method a.2 (.fn n)).isSome then pure (some (← callMethod a.2 (.fn n) [a.1])) else pure none)
+            fun _ => pure none
+          match r with
+          | some v => return v
+          | none => set st0
       -- `\Phi^2(C)` for a symbol named `\Phi^2` (a letter with a numeral as superscript,
       -- which the article defined while the letter alone named nothing)
       let named ← match x with
@@ -1499,7 +3351,25 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         | none => pure (D, fty)
       | none => do
       let a ← term f sc pf x; let b ← term f sc pf y
+      -- (`HK` of two sets of elements of a type that the article binds: the products of their
+      -- elements, where the vocabulary has them; a set is said of no set)
+      if let .fn (.tvar _) .prop := a.2 then
+        if a.2 == b.2 && (← method a.2 .mul).isSome then
+          return ← callMethod a.2 .mul [a.1, b.1]
       if let some r ← applyOp a b then return r
+      -- (`Tv`, `(Tg)(x)`: a map of objects that are no numbers beside an object of its domain,
+      -- where a product of the two has no meaning: its value there, as `T(v)`. A set or a
+      -- relation beside an element, `Hg`, is no value)
+      if let .fn d r := a.2 then
+        let pred := match r with | .prop | .fn _ .prop | .fn _ (.fn _ .prop) => true | _ => false
+        if d != .real && b.2 == d && !pred then
+          return ← term f sc pf (.app x [y])
+        -- (`ST` of two maps, the second into the domain of the first, where the values of the
+        -- first have no product of their own: the composition, `STv` is `S(T(v))`)
+        if d != .real && !pred && r != .real then
+          if let .fn e d' := b.2 then
+            if d' == d && (← method r .mul).isNone then
+              return (.lam e .tt (.app (shift 1 0 a.1) (.app (shift 1 0 b.1) (.loc 0))), .fn e r)
       -- (two real functions, or a number and a real function: the product value by value,
       -- `pq` of two polynomials, `2p`)
       if (a.2 == Ty.rfun && b.2 == Ty.rfun) || (a.2 == Ty.rfun && b.2 == .real) || (a.2 == .real && b.2 == Ty.rfun) then
@@ -1515,6 +3385,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- (a quotient ring `\mathbb{Z}/p\mathbb{Z}` is not a set of real numbers)
       if let .id z := x then if z == w!"\\mathbb{Z}" then fail E.finding finiteField
       let a ← term f sc pf x; let b ← term f sc pf y
+      -- (two objects of a type of the vocabulary that is not a base type and has a quotient of
+      -- its own: `G/N`, `R/I`)
+      if a.2 == b.2 && !isBase a.2 && a.2 != .real && (← method a.2 .div).isSome then
+        return ← callMethod a.2 .div [a.1, b.1]
       -- (a function of points divided by a number)
       if (← pointFn a.2).isSome && (← pointFn b.2).isNone then
         if let some r ← pointwise Tm.div true a b then return r
@@ -1527,6 +3401,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       else pure (.neg (← asReal a), .real)
     | .abs x => do
       let st ← get
+      -- `|AB|` of two points: the vocabulary's distance between them
+      if let .mul (.id a) (.id b) := x then
+        if let (some (i, t), some (j, t')) := (lookupLocal sc a, lookupLocal sc b) then
+          if t == t' && t != .real && (← method t (.fn w!"@dist")).isSome then
+            return ← callMethod t (.fn w!"@dist") [.loc i, .loc j]
       match x with
       -- `|u(x,t)|`: the Euclidean norm of the value of a field
       | .app (.id n) _ =>
@@ -1534,7 +3413,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           match ← fieldAt f sc [] x with
           | [v] => pure (.abs v, .real)
           | vs => pure (.app (.app (.prim .rpow) (sumAll (vs.map fun v => Tm.mul v v))) (.div (.num 1) (.num 2)), .real)
-        else do let a ← asReal (← term f sc pf x); pure (.abs a, .real)
+        else do
+          let (a, aty) ← term f sc pf x
+          -- (`|A\cup B|`: the number of elements of a set)
+          if aty == .fn .real .prop then pure (cardTm a, .real)
+          else if (← ownTy aty) || (← method aty .abs).isSome then callMethod aty .abs [a]
+          else do let a ← asReal (a, aty); pure (.abs a, .real)
       | _ => do
         -- `|A|` of a set: its number of elements
         unstatedCount x
@@ -1542,7 +3426,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         if aty == .fn .real .prop then pure (cardTm a, .real)
         -- (of an element of a vocabulary's type: its method, the modulus of a
         -- complex number)
-        else if (← ownTy aty) then callMethod aty .abs [a]
+        else if (← ownTy aty) || (← method aty .abs).isSome then callMethod aty .abs [a]
         else do let a ← asReal (a, aty); pure (.abs a, .real)
     | .minm [x, y] => do
       let a ← asReal (← term f sc pf x); let b ← asReal (← term f sc pf y)
@@ -1555,7 +3439,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     | .maxm (x :: y :: z :: rest) => term f sc pf (.maxm (.maxm [x, y] :: z :: rest))
     -- `v(s-v)^2`: a number before parentheses is a factor, and the exponent is the factor's
     | .sup (.app h [a]) e => do
-      if ← numberHead sc h then term f sc pf (.mul h (.sup a e))
+      if ← productHead sc 8 h then term f sc pf (.mul h (.sup a e))
       else supTerm f sc pf (.app h [a]) e
     | .sup b e => supTerm f sc pf b e
     | .hat x => do
@@ -1710,6 +3594,20 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         pure (.the dty (conjAll (dom ++ [.eq fy.1 (shift 1 0 a')])), dty)
       | _ => fail E.type fn
     | .app (.sup (.id fn) (.neg (.num 1))) [a] => do
+      -- `\varphi^{-1}(U)` of a map of structures and a set: the type's method for the preimage
+      if let some (i, t) := lookupLocal sc fn then
+        if (← ownTy t) && (← method t (.fn w!"@preimage")).isSome then
+          let (v, _) ← term f sc pf a
+          return (← callMethod t (.fn w!"@preimage") [.loc i, v])
+        -- (of a map between two types that the article binds and a set of elements of its
+        -- codomain: Mathlib's preimage)
+        if let .fn _ c := t then
+          ensureMaps t
+          if (← method t (.fn w!"@preimage")).isSome then
+            let (v, vt) ← term f sc pf a
+            if vt != .fn c .prop then
+              fail E.finding (w!"$" ++ fn ++ w!"^{-1}(…)$ is the preimage of a set of elements of the codomain of $" ++ fn ++ w!"$: this is no such set")
+            return (← callMethod t (.fn w!"@preimage") [.loc i, v])
       -- `f^{-1}(a)`: the element of the domain of `f` that `f` sends to `a`
       let (i, g) ← liftO (← lookupGlob fn) E.undefined fn
       match g.ty with
@@ -1723,6 +3621,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- `xz(x+z)`: a number before parentheses is a factor, not a function
     | .app (.id n) [a] =>
       if n == w!"@norm" then normTm f sc pf a none else
+      -- `\pi(1-\cos t)`: the number `π` before parentheses is a factor (no function is
+      -- named `\pi`)
+      if n == w!"\\pi" && (lookupLocal sc n).isNone && (← lookupGlob n).isNone then term f sc pf (.mul (.id n) a) else
       -- `\mathbf 1\{φ\}`: the indicator of a condition, `1` where it holds and `0` elsewhere
       if n == w!"@ind" then do
         let c ← propOf f sc pf a
@@ -1753,7 +3654,19 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         -- permutation): the type's method for it
         else if (← ownTy t) && (← method t .call).isSome then do
           let some (i, _) := lookupLocal sc n | fail E.undefined n
-          let x ← asReal (← term f sc pf a)
+          -- (the argument's type is the method's: a number, or an element of another type,
+          -- `\varphi(g)` for a map of structures)
+          let argTy : Ty := match ← method t .call with
+            | some (_, .fn _ (.fn a' _)) => a'
+            | _ => .real
+          -- (`\varphi(K)` of a set `K` of such elements: its image, the type's method)
+          if argTy != .real then
+            let (v, vt) ← term f sc pf a
+            if vt == .fn argTy .prop then
+              if (← method t (.fn w!"@image")).isSome then return (← callMethod t (.fn w!"@image") [.loc i, v])
+          let x ← if argTy == .real then asReal (← term f sc pf a) else do
+            let (v, vt) ← term f sc pf a
+            coerce v vt argTy
           callMethod t .call [.loc i, x]
         else do
           let (h, hty, doms) ← head f sc (.id n)
@@ -1763,7 +3676,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         -- type: the type's method of that name (`\exp`, `\Re` of a complex number)
         if (← get).vocab.methods.any (·.op == .fn n) && (← lookupGlob n).isNone then
           let at_ ← term f sc pf a
-          if (← ownTy at_.2) then
+          -- (also of a set of such elements, `\dim V` of a vector space)
+          if (← ownTy at_.2) || (← method at_.2 (.fn n)).isSome then
             if (← method at_.2 (.fn n)).isSome then return (← callMethod at_.2 (.fn n) [at_.1])
           let (h, hty, doms) ← head f sc (.id n)
           return (← applyAll h hty doms [at_])
@@ -1777,6 +3691,144 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let xs ← args.mapM (term f sc pf)
         applyAll h hty doms xs
     | .app hd args => do
+      -- `K[x]`: the vocabulary's ring of polynomials over `K` (the letter names no object)
+      if let (.id op, [k, .id _]) := (hd, args) then
+        if op == w!"@polyring" then
+          let (kt, kty) ← term f sc none k
+          return (← callMethod kty (.fn w!"@polyring") [kt])
+      -- `d(x,y)` of two elements of a vocabulary's type, where the article defines no `d`:
+      -- the type's method of that name (the distance of a metric space)
+      if let (.id n, [a1, a2]) := (hd, args) then
+        if (lookupLocal sc n).isNone && (← lookupGlob n).isNone && (← get).vocab.methods.any (·.op == .fn n) then
+          let x ← term f sc pf a1
+          let y ← term f sc pf a2
+          if x.2 == y.2 && (← method x.2 (.fn n)).isSome then
+            return (← callMethod x.2 (.fn n) [x.1, y.1])
+          -- (a numeral beside an element of a type that the article binds, `d(x,0)`: the
+          -- element of the type)
+          let t := if x.2 == .real then y.2 else x.2
+          if x.2 != y.2 && (x.2 == .real || y.2 == .real) && (match t with | .tvar _ => true | _ => false) &&
+              (← method t (.fn n)).isSome then
+            return (← callMethod t (.fn n) [← coerce x.1 x.2 t, ← coerce y.1 y.2 t])
+      -- `the kernel of $\varphi$` (a notion subject): the notion of the vocabulary with these
+      -- words and arguments, the types of the arguments deciding between several
+      if let .id op := hd then
+        if op == w!"@the" then
+          let V := (← get).vocab
+          let pat : List (Option Codes) := args.map fun m => match m with | .text w => some w | _ => none
+          let actual := args.filter fun m => match m with | .text _ => false | _ => true
+          let fitsPat (pat : List (Option Codes)) (n : Notion) : Bool := n.name.length == pat.length && (n.name.zip pat).all fun (it, p) =>
+            match it, p with
+            | .w w, some w' => Grammar.lower w == w'
+            | .v, none => true
+            | _, _ => false
+          let fitsName := fitsPat pat
+          let cands := (V.notions.filter fitsName).foldl (fun acc n => if acc.any (fun m => m.ty == n.ty && m.value == n.value) then acc else acc ++ [n]) []
+          -- (`the closure of $A$`, of a subset `A` of `X`: the notion `closure of $v$ in $v$`, in
+          -- the object of the complement of `A`)
+          let inComplement : M (Option (Tm × Ty)) := do
+            let candsIn := V.notions.filter (fitsPat (pat ++ [some w!"@in", none]))
+            if candsIn.isEmpty then return none
+            let [.id k] := actual | return none
+            let st ← get
+            let some (_, _, cts) := st.complements.find? (fun ((e, n, _) : Nat × Codes × List MTok) =>
+                n == k && (e == st.curEnv || st.curProved == some e)) | return none
+            let some cm := Math.parseFormula cts | return none
+            let ts2 ← (actual ++ [cm]).mapM (term f sc pf)
+            for n in candsIn do
+              let st1 ← get
+              match ← tryCatch (some <$> applyAll n.value n.ty n.doms ts2) (fun _ => pure none) with
+              | some r => return some r
+              | none => set st1
+            return none
+          -- (`the rank of the transpose of $A$`, where no notion has all these words: the inner
+          -- notion, after `the` after a preposition, an argument of the outer one)
+          if cands.isEmpty then
+            -- (`the dimension of the kernel of $T$ plus the dimension of the image of $T$`: a sum
+            -- (difference, product) of two notions)
+            let ops := [(w!"plus", 0), (w!"minus", 1), (w!"times", 2)]
+            let j? := (List.range args.length).find? fun i => match (args[i]? : Option MT), (args[i + 1]? : Option MT) with
+              | some (.text o), some (.text t) => t == w!"the" && ops.any (·.1 == o)
+              | _, _ => false
+            -- (`the maximum degree of $G$ plus $1$`: a notion plus a formula at the end)
+            let j? := j?.orElse fun _ => (List.range args.length).find? fun i => i + 2 == args.length && i > 0 &&
+              (match (args[i]? : Option MT), (args[i + 1]? : Option MT) with
+                | some (.text o), some m => ops.any (·.1 == o) && (match m with | .text _ => false | _ => true)
+                | _, _ => false)
+            if let some j := j? then
+              let some (.text o) := (args[j]? : Option MT) | fail E.unsupported
+              let l := MT.app (.id w!"@the") (args.take j)
+              let r := match args.drop (j + 1) with
+                | [m@(.num _)] | [m@(.id _)] | [m@(.frac _ _)] | [m@(.app _ _)] | [m@(.sup _ _)] | [m@(.sub _ _)] => m
+                | _ => MT.app (.id w!"@the") (args.drop (j + 2))
+              let e : MT := match (ops.find? (·.1 == o)).map (·.2) with
+                | some 0 => .add l r
+                | some 1 => .minus l r
+                | _ => .mul l r
+              let st1 ← get
+              if let some res ← tryCatch (some <$> term f sc pf e) (fun _ => pure none) then return res
+              set st1
+            let preps := [w!"of", w!"between", w!"from", w!"in", w!"on", w!"at", w!"over", w!"to", w!"with", w!"by"]
+            let i? := (List.range args.length).find? fun i => i > 0 && (match (args[i]? : Option MT), (args[i - 1]? : Option MT) with
+              | some (.text t), some (.text p) => t == w!"the" && preps.contains p
+              | _, _ => false)
+            if let some i := i? then
+              let inner := args.drop (i + 1)
+              -- (an inner notion with an argument, or a function by its name, `the derivative
+              -- of the sine function`)
+              let namedFn := inner.length ≥ 2 && (match inner.getLast? with | some (.text w) => w == w!"function" | _ => false) &&
+                inner.all fun m => match m with | .text _ => true | _ => false
+              if (inner.head?.map fun m => match m with | .text _ => true | _ => false).getD false &&
+                  (namedFn || inner.any (fun m => match m with | .text _ => false | _ => true)) then
+                let st1 ← get
+                if let some r ← tryCatch (some <$> term f sc pf (.app (.id w!"@the") (args.take i ++ [.app (.id w!"@the") inner])))
+                    (fun _ => pure none) then
+                  return r
+                set st1
+          -- (words that are no notion of the vocabulary: prose)
+          if cands.isEmpty then
+            if let some r ← inComplement then return r
+            fail E.prose ((pat.filterMap id).intersperse [32]).flatten
+          let ts ← actual.mapM (term f sc pf)
+          let st0 ← get
+          let fits ← cands.filterM fun n => do
+            let ok ← tryCatch (do let _ ← applyAll n.value n.ty n.doms ts; pure true) fun _ => pure false
+            set st0
+            pure ok
+          let words := (pat.filterMap id).intersperse [32]
+          match fits with
+          | [n] => return (← applyAll n.value n.ty n.doms ts)
+          | [] =>
+            if let some r ← inComplement then return r
+            fail E.noun words.flatten
+          | _ =>
+            -- (several fit: the one whose arguments have the types of the objects as they
+            -- stand, `the order of $G$` of a group and not the orders of its elements)
+            let rec domsOf : Nat → Ty → List Ty
+              | 0, _ => []
+              | k + 1, .fn d c => d :: domsOf k c
+              | _ + 1, _ => []
+            match fits.filter fun n => domsOf ts.length n.ty == ts.map (·.2) with
+            | [n] => return (← applyAll n.value n.ty n.doms ts)
+            | _ => fail E.ambiguous (words.flatten ++ w!" has several meanings")
+      -- `\bigcap_n U_n`, `\bigcup_{n=1}^{\infty} A_n`: the elements in every (some) term of the
+      -- sequence of sets at the integers `n` from the lower to the upper bound (the natural
+      -- numbers for `\bigcap_n`)
+      if let (.id op, [.id v, lo, hi, body]) := (hd, args) then
+        if op == w!"@bigcap" || op == w!"@bigcup" then
+          if (lookupLocal sc v).isSome then fail E.shadow v
+          let l ← asReal (← term f sc none lo)
+          let hiInf := match hi with | .id h => h == w!"\\infty" | _ => false
+          let h ← if hiInf then pure none else some <$> asReal (← term f sc none hi)
+          let (bt, bty) ← term f ((v, .real) :: sc) none body
+          let .fn x .prop := bty | fail E.type
+          let lower : Tm := .and (.app (.prim .isInt) (.loc 0)) (.le (shift 1 0 l) (.loc 0))
+          let idx : Tm := match h with
+            | some h => .and lower (.le (.loc 0) (shift 1 0 h))
+            | none => lower
+          let inner := Tm.app (shift 1 1 bt) (.loc 1)
+          let cond := shift 1 1 idx
+          return (.lam x .tt (if op == w!"@bigcap" then .all .real (.imp cond inner) else .ex .real (.and cond inner)), .fn x .prop)
       match hd, args with
       -- `\limsup_{n\to\infty} a_n`, `\liminf_{x\to\infty} f(x)`: the number `L` such that, for
       -- every `ε>0`, the values beyond every `N` exceed `L-ε` somewhere and eventually stay
@@ -1799,16 +3851,96 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             (.all .real (.ex .real (conjAll [beyond, definedAnd e often])))
             (.ex .real (.all .real (.imp beyond (definedAnd e eventually))))))
           pure (.the .real p, .real)
+        -- `\angle ABC` of three points: the vocabulary's angle at `B`
+        else if op == w!"\\angle" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone then do
+          let (pa, t) ← term f sc pf (.id v)
+          let (pb, t') ← term f sc pf a
+          let (pc, t'') ← term f sc pf body
+          if t != t' || t != t'' then fail E.type
+          callMethod t (.fn w!"\\angle") [pb, pa, pc]
         else do
           let (h, hty, doms) ← head f sc hd
           let xs ← args.mapM (term f sc pf)
           applyAll h hty doms xs
       -- `\gcd(a,b)`, unless the article defines `\gcd`
       | .id op, [x, y] =>
+        -- (a display with a bound after it, `φ,\qquad x>0`: two formulas where its letters
+        -- are bound; where the letter of the bound is not, the bound is the binder of the
+        -- formula)
+        if op == w!"@either" then do
+          -- (the letters of the bound are not bound here: the bound binds them)
+          let vs : List Codes := match y with
+            | .quant _ vs _ _ => vs
+            | _ => []
+          let mut free := !vs.isEmpty
+          for v in vs do
+            if (lookupLocal sc v).isSome || (← lookupGlob v).isSome then free := false
+          if free then term f sc pf y else
+          let st0 ← get
+          tryCatch (term f sc pf x) fun e => do
+            if e.code != E.undefined then throw e
+            set st0
+            term f sc pf y
+        else
         if op == w!"\\gcd" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone then do
           pure (gcdTm (← asReal (← term f sc pf x)) (← asReal (← term f sc pf y)), .real)
         else
+        -- `\operatorname{lcm}(a,b)`, unless the article defines `lcm`
+        if (op == w!"lcm" || op == w!"\\lcm") && (lookupLocal sc op).isNone && (← lookupGlob op).isNone then do
+          pure (lcmTm (← asReal (← term f sc pf x)) (← asReal (← term f sc pf y)), .real)
+        else
         if op == w!"\\cup" || op == w!"\\times" || op == w!"\\cap" || op == w!"\\setminus" then setOp f sc pf op x y
+        -- `U\oplus W`: the direct sum of a vocabulary's type of structures
+        else if (op == w!"\\oplus" || op == w!"\\sqcup" || op == w!"\\sqcap") && (lookupLocal sc op).isNone && (← lookupGlob op).isNone then do
+          -- (`a\sqcup b`, `a\sqcap b`: the join and the meet of two elements of a lattice)
+          let (a', t) ← term f sc pf x
+          let (b', t') ← term f sc pf y
+          if t != t' then fail E.type
+          -- (of two real numbers: the larger and the smaller, the join and the meet of the
+          -- order of the real line)
+          if t == .real && op != w!"\\oplus" then
+            return (.app (.app (.prim (if op == w!"\\sqcup" then .max else .min)) a') b', .real)
+          callMethod t (.fn op) [a', b']
+        -- `\psi\circ\varphi`: the composition of a vocabulary's type of maps
+        else if op == w!"\\circ" && (← (do
+            let (_, t) ← term f sc pf x
+            pure ((← ownTy t) && (← method t (.fn w!"\\circ")).isSome))) then do
+          let (a', t) ← term f sc pf x
+          let (b', t') ← term f sc pf y
+          let b'' ← coerce b' t' t
+          callMethod t (.fn w!"\\circ") [a', b'']
+        -- `g\circ f` of maps between types that the article binds (or between one and the
+        -- numbers): `x ↦ g(f(x))`, where the codomain of `f` is the domain of `g`
+        else if op == w!"\\circ" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone && (← (do
+            let st ← get
+            let r ← tryCatch (do
+                let (_, t) ← term f sc pf x
+                let (_, t') ← term f sc pf y
+                let el (u : Ty) : Bool := match u with | .real | .tvar _ => true | _ => false
+                pure (match t, t' with
+                  | .fn b c, .fn a b' => b == b' && el a && el b && el c && (a.bound || b.bound || c.bound)
+                  | _, _ => false)) fun _ => pure false
+            set st
+            pure r)) then do
+          let (a', t) ← term f sc pf x
+          let (b', t') ← term f sc pf y
+          match t, t' with
+          | .fn _ c, .fn a _ => do
+            ensureMaps (.fn a c)
+            pure (.lam a .tt (.app (shift 1 0 a') (.app (shift 1 0 b') (.loc 0))), .fn a c)
+          | _, _ => fail E.type
+        -- `f\circ g` of real functions: `x ↦ f(g(x))`
+        else if op == w!"\\circ" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone && (← (do
+            let st ← get
+            let r ← tryCatch (do
+                let (_, t) ← term f sc pf x
+                let (_, t') ← term f sc pf y
+                pure (t == .fn .real .real && t' == .fn .real .real)) fun _ => pure false
+            set st
+            pure r)) then do
+          let (a', _) ← term f sc pf x
+          let (b', _) ← term f sc pf y
+          pure (.lam .real .tt (.app (shift 1 0 a') (.app (shift 1 0 b') (.loc 0))), .fn .real .real)
         else do
           let (h, hty, doms) ← head f sc hd
           let xs ← args.mapM (term f sc pf)
@@ -1883,6 +4015,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if xs.length != ys.length then fail E.type
       let ps ← (xs.zip ys).mapM fun (a, b) => do relTm .eq (← term f sc pf a) (← term f sc pf b)
       pure (conjAll ps, .prop)
+    -- `(a,b)\neq(0,0)`: pairs, not intervals
+    | .chain (.tuple xs) [(.ne, .tuple ys)] => do
+      if xs.length != ys.length then fail E.type
+      let ps ← (xs.zip ys).mapM fun (a, b) => do relTm .eq (← term f sc pf a) (← term f sc pf b)
+      pure (.not (conjAll ps), .prop)
     -- `(a,b)` as a set: the open interval (as after `\in`)
     | .tuple [a, b] => do
       let sc' : Scope := (w!"@x", Ty.real) :: sc
@@ -1909,6 +4046,13 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           | e :: es => return (.lam ty .tt (es.foldl (fun acc q => .or acc q) e), .fn ty .prop)
           | [] => fail E.unsupported
       | _ => pure ()
+      -- `\{g,h\}`, `\{1,g\}`: the elements of a type that the article binds equal to one of
+      -- the elements (a numeral among them as an element of the type)
+      if let some (_, ty) := els.find? fun e => match e.2 with | .tvar _ => true | _ => false then
+        let ts ← els.mapM fun (t, tt) => coerce t tt ty
+        match ts.map fun t => Tm.eq (.loc 0) (shift 1 0 t) with
+        | e :: es => return (.lam ty .tt (es.foldl (fun acc q => .or acc q) e), .fn ty .prop)
+        | [] => fail E.unsupported
       -- `\{a,b\}`: the numbers equal to one of the elements
       let ts ← xs.mapM fun x => do asReal (← term f sc none x)
       let eqs := ts.map fun t => Tm.eq (.loc 0) (shift 1 0 t)
@@ -1917,8 +4061,22 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       | [] => fail E.unsupported
     -- connectives and quantifiers between formulas
     | .lnot x => do pure (.not (← propOf f sc pf x), .prop)
-    | .land x y => do pure (.and (← propOf f sc pf x) (← propOf f sc pf y), .prop)
-    | .lor x y => do pure (.or (← propOf f sc pf x) (← propOf f sc pf y), .prop)
+    -- (`a\wedge b`, `a\vee b` between two statements; between two elements of a lattice, the
+    -- meet and the join: `a\vee b=c`, which the formula is then read as, `(a\vee b)=c`)
+    | .land x y => do
+      let st0 ← get
+      tryCatch (do pure (.and (← propOf f sc pf x) (← propOf f sc pf y), .prop)) fun e => do
+        set st0
+        match latticeMT 16 (.land x y) with
+        | some m => tryCatch (term f sc pf m) fun _ => do set st0; throw e
+        | none => throw e
+    | .lor x y => do
+      let st0 ← get
+      tryCatch (do pure (.or (← propOf f sc pf x) (← propOf f sc pf y), .prop)) fun e => do
+        set st0
+        match latticeMT 16 (.lor x y) with
+        | some m => tryCatch (term f sc pf m) fun _ => do set st0; throw e
+        | none => throw e
     | .limp x y => do pure (.imp (← propOf f sc pf x) (← propOf f sc pf y), .prop)
     | .liff x y => do pure (.iff (← propOf f sc pf x) (← propOf f sc pf y), .prop)
     -- `\forall I\in\mathbb{N}_0^n`: a multi-index, its components `I_1`, …, `I_n`
@@ -1926,14 +4084,56 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if n < 2 || 8 < n then fail E.unsupported else
       let names := (List.range n).map fun k => v ++ [95] ++ (Nat.toDigits 10 (k + 1)).map Char.toNat
       term f sc pf (names.foldr (fun nm acc => MT.quant isAll [nm] base acc) body)
+    -- `for all $(x,y)\in K$` inside a condition (`@tuplein K`): the components of a pair in a set
+    -- of pairs, each of the kind of its place
+    | .quant isAll vs (.app (.id [64, 116, 117, 112, 108, 101, 105, 110]) [d]) body => do
+      if let some v := vs.find? fun v => (lookupLocal sc v).isSome then fail E.shadow v
+      let (dt, dty) ← term f sc none d
+      let n := vs.length
+      let (tys, res) := (List.range n).foldl (fun (acc : List Ty × Ty) _ => match acc.2 with
+        | .fn a b => (acc.1 ++ [a], b)
+        | r => (acc.1, r)) (([] : List Ty), dty)
+      if tys.length != n || res != .prop then fail E.type
+      let sc' : Scope := (vs.zip tys).reverse ++ sc
+      let b ← propOf f sc' (pf.map fun (s, t) => (shift n 0 s, t)) body
+      let m := (List.range n).foldl (fun acc i => Tm.app acc (.loc (n - 1 - i))) (shift n 0 dt)
+      let inner := if isAll then Tm.imp m b else Tm.and m b
+      pure (tys.foldr (fun t acc => if isAll then Tm.all t acc else Tm.ex t acc) inner, .prop)
     | .quant isAll vs dom body =>
       -- each variable ranges over the real numbers in `dom`
       match vs with
       | [] => do pure (← propOf f sc pf body, .prop)
       | v :: rest => do
         if (lookupLocal sc v).isSome then fail E.shadow v
-        let sc' : Scope := (v, Ty.real) :: sc
         let pf' := pf.map fun (s, t) => (shift 1 0 s, t)
+        -- (a set of elements of a vocabulary's type, `for all $g\in G$` of a group: the
+        -- variable is one of them, not a number)
+        -- (`for all $z\in\mathbb{C}$`: the type that the vocabulary's symbol names, every object
+        -- of it)
+        let symTy : Option Ty ← match dom with
+          | .id n => do
+            if (lookupLocal sc n).isSome then pure none else
+            pure (((← get).vocab.symbols.find? fun sy => sy.sym == n && sy.const.isNone && isBase sy.ty).map (·.ty))
+          | _ => pure none
+        if let some t := symTy then
+          let b ← propOf f ((v, t) :: sc) pf' (.quant isAll rest dom body)
+          return (if isAll then .all t b else .ex t b, .prop)
+        -- (a type that the article binds, `for all $a\in K$ and $v\in V$`: every element of it)
+        if let .id n := dom then
+          if let some (_, .kind k) := lookupLocal sc n then
+            let b ← propOf f ((v, .tvar k) :: sc) pf' (.quant isAll rest dom body)
+            return (if isAll then .all (.tvar k) b else .ex (.tvar k) b, .prop)
+        let elTy : Option Ty ← match dom with
+          | .id n => match lookupLocal sc n with
+            | some (_, .fn a .prop) => pure (if isBase a then some a else none)
+            | _ => pure none
+          | _ => pure none
+        if let some a := elTy then
+          let (d, _) ← term f sc none dom
+          let m := Tm.app (shift 1 0 d) (.loc 0)
+          let b ← propOf f ((v, a) :: sc) pf' (.quant isAll rest dom body)
+          return (if isAll then .all a (.imp m b) else .ex a (.and m b), .prop)
+        let sc' : Scope := (v, Ty.real) :: sc
         let m ← member f sc' (.loc 0, .real) dom
         -- (a letter the article declares to be an integer)
         let m := match declaredInt (← get) v (.loc 0), m with
@@ -1946,6 +4146,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           else .ex .real (if m == .tt then b else .and m b), .prop)
     -- `x\notin A`
     | .chain x [(.nmem, dom)] => do
+      -- (`(a,b)\notin S`: a pair that is not in a set of pairs)
+      if let .tuple xs := x then
+        if xs.length ≥ 2 then
+          let st0 ← get
+          if let some (p, _) ← tryCatch (some <$> term f sc pf (.chain x [(.mem, dom)])) (fun _ => do set st0; pure none) then
+            return (.not p, .prop)
       let a ← term f sc pf x
       pure (.not (← member f sc a dom), .prop)
     -- `A\subseteq B`: every real number in `A` is in `B`
@@ -1976,7 +4182,9 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
               | some a' => pure (a', bty, b, bty)
               | none => pure (a, aty, b, bty) : M (Tm × Ty × Tm × Ty))
           match predArgs aty with
-          | some tys => pure (if aty == bty && 2 ≤ tys.length then some (setSubN tys a b) else none)
+          -- (and sets of elements of a vocabulary's type, `A\subseteq X` in a space: over its
+          -- elements, not over numbers)
+          | some tys => pure (if aty == bty && (2 ≤ tys.length || tys.any (· != .real)) then some (setSubN tys a b) else none)
           | none => pure none) fun _ => pure none
       match sets with
       | some p => pure (p, .prop)
@@ -2005,6 +4213,16 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             Tm.app (.app (.prim (.supportIn s)) slice) (if i.periodic then latticeSet s kt else kt))
         pure (conjAll ps.flatten, .prop)
     | .chain x [(.supset, y)] => do
+      -- (sets of elements of a vocabulary's type: over its elements)
+      let st0 ← get
+      let elems ← tryCatch (do
+          let (a, aty) ← term f sc pf x
+          let (b, bty) ← term f sc pf y
+          match predArgs aty with
+          | some tys => pure (if aty == bty && tys.any (· != .real) then some (setSubN tys b a) else none)
+          | none => pure none) fun _ => pure none
+      if let some p := elems then return (p, .prop)
+      set st0
       let sc' : Scope := (w!"@x", Ty.real) :: sc
       let a ← member f sc' (.loc 0, .real) x
       let b ← member f sc' (.loc 0, .real) y
@@ -2042,7 +4260,18 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- `v` for `a=\infty`), within the points where `e` is defined (for an index, the natural
     -- numbers), which accumulate at `a`
     | .chain (.limit v target body) [(.eq, inf)] =>
-      if !(isInfty true inf || isInfty false inf) then chainRest f sc pf (.limit v target body) [(.eq, inf)] else do
+      if !(isInfty true inf || isInfty false inf) then do
+        -- (`\lim_{n\to\infty}x_n=a`, `x_n\to a` as `n\to\infty`, of a sequence of elements of a
+        -- type that the article binds: `x_n\to a`, the convergence of the vocabulary)
+        if isInfty true target && (lookupLocal sc v).isNone then
+          let st0 ← get
+          let typed ← tryCatch (do
+              let (_, bty) ← term f ((v, .real) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body
+              pure (match bty with | .tvar _ => true | _ => false)) fun _ => pure false
+          set st0
+          if typed then return ← term f sc pf (.app (.id w!"@tendsto") [.limit v target body, inf])
+        chainRest f sc pf (.limit v target body) [(.eq, inf)]
+      else do
       if (lookupLocal sc v).isSome then fail E.shadow v
       let up := isInfty true inf
       let toInf := isInfty true target
@@ -2083,6 +4312,38 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             || (match x with | .app (.id n) _ => (st.fields.lookup n).isSome | _ => false) then
           fieldEq f sc x y
         else chainRest f sc pf x rest
+      -- `f''\ge0`, `f\le g` of real functions: at every point of the domain of the
+      -- signature (of the line, without one)
+      | [(r, y)] =>
+        if !(r == .le || r == .lt || r == .ge || r == .gt) then chainRest f sc pf x rest else
+        let st0 ← get
+        let rec baseName : Nat → MT → Option Codes
+          | 0, _ => none
+          | k + 1, m => match m with
+            | .id n => some n
+            | .sup b _ => baseName k b
+            | .hat b => baseName k b
+            | _ => none
+        let fnRel ← tryCatch (do
+            let a ← term f sc pf x
+            let b ← term f sc pf y
+            let isF (t : Ty) : Bool := t == .fn .real .real
+            if !(isF a.2 || isF b.2) || !(a.2 == .real || isF a.2) || !(b.2 == .real || isF b.2) then return none
+            let dom? : Option MT := (baseName 8 x <|> baseName 8 y).bind fun n =>
+              (st0.sigDoms.find? fun (e, g, _, _) => g == n && (e == st0.curEnv || st0.curProved == some e)).map (·.2.2.1)
+            let val (t : Tm × Ty) : Tm := if t.2 == .real then shift 1 0 t.1 else .app (shift 1 0 t.1) (.loc 0)
+            let body := match r with
+              | .le => Tm.le (val a) (val b)
+              | .lt => Tm.lt (val a) (val b)
+              | .ge => Tm.le (val b) (val a)
+              | _ => Tm.lt (val b) (val a)
+            let inDom ← match dom? with
+              | some d => member f ((w!"@t", .real) :: sc) (.loc 0, .real) d
+              | none => pure .tt
+            pure (some (Tm.all .real (if inDom == .tt then body else .imp inDom body)))) fun _ => pure none
+        match fnRel with
+        | some p => pure (p, .prop)
+        | none => do set st0; chainRest f sc pf x rest
       | _ => chainRest f sc pf x rest
     | .conj xs => do
       let ps ← xs.mapM fun x => do
@@ -2165,12 +4426,41 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let body := Tm.and (.app (.glob dp) (.loc 0)) (.and (.eq a (.loc 2)) (.eq b (.loc 1)))
       pure (.lam .real .tt (.lam .real .tt (.ex vty body)), .fn .real (.fn .real .prop))
     | .image e v (.id dom) => do
-      -- {e(v) : v ∈ D} as the set y ↦ ∃ v ∈ D, e = y
-      let (dp, dg) ← liftO (← lookupGlob dom) E.undefined dom
-      let vty ← match dg.ty with | .fn a .prop => pure a | _ => fail E.type
+      -- {e(v) : v ∈ D} as the set y ↦ ∃ v ∈ D, e = y (`D` a set of the sentence, or of the
+      -- article)
+      -- (a set that a map of the result is on, `\max_{p\in H}|u(p)|` for `u\colon H\to
+      -- \mathbb{R}`: the elements of its domain, as `Let $p\in H$.` binds one)
+      let name : Codes := 92 :: (w!"@S" ++ dom)
+      let envB : List BindInfo := (← get).envBinders
+      let onDomain : Option Nat := (sc.findSome? fun ((n, t) : Local) => match t with
+          | .kind j => if n == name then some j else none
+          | _ => none).orElse fun _ => envB.findSome? fun (b : BindInfo) => match b.ty with
+          | .kind j => if b.name == name then some j else none
+          | _ => none
+      let (d, vty) ← match onDomain with
+        | some j => pure (Tm.lam (.tvar j) .tt .tt, Ty.tvar j)
+        | none =>
+        match lookupLocal sc dom with
+        | some (i, .fn a .prop) => pure (Tm.loc (i + 2), a)
+        -- (a type that the article binds: all its elements)
+        | some (_, .kind k) => pure (Tm.lam (.tvar k) .tt .tt, Ty.tvar k)
+        | some _ => fail E.type
+        | none => do
+          match ← lookupGlob dom with
+          | some (dp, dg) =>
+            match dg.ty with
+            | .fn a .prop => pure (Tm.glob dp, a)
+            | _ => fail E.type
+          | none =>
+            -- (a type of the vocabulary, or a set that it names: the set that the symbol is)
+            let (s, sty) ← term f sc none (.id dom)
+            match sty with
+            | .fn a .prop => pure (shift 2 0 s, a)
+            | _ => fail E.type
+      if (lookupLocal sc v).isSome then fail E.shadow v
       let sc' := (v, vty) :: (w!"", .real) :: sc
       let a ← asReal (← term f sc' none e)
-      pure (.lam .real .tt (.ex vty (.and (.app (.glob dp) (.loc 0)) (.eq a (.loc 1)))), .fn .real .prop)
+      pure (.lam .real .tt (.ex vty (.and (.app d (.loc 0)) (.eq a (.loc 1)))), .fn .real .prop)
     | .image (.image e v d2) u d1 => do
       -- {e(u,v) : u ∈ D₁, v ∈ D₂} for sets of real numbers: y ↦ ∃ u ∈ D₁, ∃ v ∈ D₂, e = y
       -- (`\max_{(u,v)\in[0,1]^2} e`, `\sup_{u,v\in A} e`)
@@ -2183,6 +4473,21 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       let a ← asReal (← term f sc2 none e)
       pure (.lam .real .tt (.ex .real (.and m1 (.ex .real (.and m2 (.eq a (.loc 2)))))), .fn .real .prop)
     | .image e v dom => do
+      -- {e(v) : v ∈ D} for a set D of elements of a type (`\max_{R\in\mathcal{G}\setminus B}
+      -- g(R)`): y ↦ ∃ v ∈ D, e = y
+      let st0 ← get
+      let typed : Option (Tm × Ty) ← tryCatch (do
+          let (s, sty) ← term f sc none dom
+          match sty with
+          | .fn et .prop => pure (if et == .real then none else some (s, et))
+          | _ => pure none) fun _ => do
+        set st0
+        pure none
+      if let some (s, et) := typed then
+        if (lookupLocal sc v).isSome then fail E.shadow v
+        let sc' := (v, et) :: (w!"", .real) :: sc
+        let a ← asReal (← term f sc' none e)
+        return (.lam .real .tt (.ex et (.and (.app (shift 2 0 s) (.loc 0)) (.eq a (.loc 1)))), .fn .real .prop)
       -- {e(v) : v ∈ D} for a set D of real numbers: y ↦ ∃ v ∈ D, e = y
       let sc' := (v, Ty.real) :: (w!"", .real) :: sc
       let m ← member f sc' (.loc 0, .real) dom
@@ -2193,6 +4498,22 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       pure (.lam .real .tt (.ex .real (.and m (.eq a (.loc 1)))), .fn .real .prop)
     | .cases rows => casesRows f sc pf rows
     | .interval lo hi => do
+      -- `[x,y]` of two elements of a type that has a bracket (a Lie algebra): their bracket
+      let st0 ← get
+      let both ← tryCatch (some <$> do
+          let a ← term f sc none lo
+          let b ← term f sc none hi
+          pure (a, b)) fun _ => pure none
+      if let some (a, b) := both then
+        if a.2 == b.2 && a.2 != .real && (← method a.2 (.fn w!"@bracket")).isSome &&
+            (((← method a.2 (.fn w!"@bracket")).map (·.2)) == some (.fn a.2 (.fn a.2 a.2))) then
+          return ← callMethod a.2 (.fn w!"@bracket") [a.1, b.1]
+        -- (of two elements of a type that the article binds without a bracket)
+        if let .tvar _ := a.2 then
+          if a.2 == b.2 then
+            fail E.finding (w!"the bracket of two elements of " ++ (← tyName a.2) ++ w!" has no meaning: " ++ (← tyName a.2) ++
+              w!" was bound without a bracket (a Lie algebra has one)")
+      set st0
       -- an interval as a set of real numbers
       let l ← asReal (← term f sc none lo)
       let h ← asReal (← term f sc none hi)
@@ -2290,157 +4611,6 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       | .setCond .. => fail E.finding w!"a set $\\{x : φ\\}$ needs the set its elements are taken from: $\\{x\\in A : φ\\}$"
       | _ => fail E.unsupported
 where
-  /-- The notation of the field `hilbert`: `L^2` and `L^2_0`, `\langle f,g\rangle`, `\lVert f\rVert` of
-  a function of the interval or of a kernel, `\lVert T|_{A}\rVert`, `T^{\otimes m}`, the sum over the
-  subsets of `\{1,\dots,m\}`, and the Hoeffding components `F_S`, `F_\emptyset`, `F_{\{1,2\}}` of a
-  kernel `F`. `none` for any other formula, or without the field. -/
-  opTerm : Nat → Scope → PF → MT → M (Option (Tm × Ty))
-    | 0, _, _, _ => pure none
-    | f + 1, sc, pf, m => do
-      -- `\lVert x\rVert` and `\langle x,y\rangle` of elements of a type of the vocabulary that
-      -- has them as methods (vectors): the type's norm and inner product
-      let own? (xs : List MT) (key : Codes) : M (Option (Tm × Ty)) := do
-        let st0 ← get
-        let r ← tryCatch (do
-            let ts ← xs.mapM (term f sc pf)
-            match ts with
-            | (a, t) :: rest =>
-              if (← ownTy t) && rest.all (·.2 == t) && (← method t (.fn key)).isSome then
-                pure (some (← callMethod t (.fn key) (a :: rest.map (·.1))))
-              else pure none
-            | [] => pure none) (fun _ => pure none)
-        if r.isNone then set st0
-        pure r
-      match m with
-      | .app (.id n) [x] => if n == w!"@norm" then if let some r ← own? [x] w!"@norm" then return some r
-      | .app (.id n) [x, y] => if n == w!"@inner" then if let some r ← own? [x, y] w!"@inner" then return some r
-      | _ => pure ()
-      let some iv ← hilbertIv | pure none
-      let fn1 := Ty.fn iv.ty .real
-      let seqT := Ty.fn .real iv.ty
-      let kern := Ty.fn seqT .real
-      let rset := Ty.fn .real .prop
-      let free (n : Codes) : M Bool := do
-        pure ((lookupLocal sc n).isNone && (← lookupGlob n).isNone)
-      -- a formula elaborated tentatively: the state is kept only if it is read
-      let try? (x : MT) : M (Option (Tm × Ty)) := do
-        let st0 ← get
-        tryCatch (do let r ← term f sc pf x; pure (some r)) (fun _ => do set st0; pure none)
-      let c (k : Option Nat) : M Nat := liftO k E.unsupported
-      let kernelOf (t : Tm) : M Tm := do pure (.app (.const (← c iv.isKernel)) t)
-      match m with
-      -- `\{1,\dots,m\}`: the integers from `1` to `m`
-      | .finset [.num 1, .id d, hi] =>
-        if d != w!"\\dots" && d != w!"\\ldots" then return none
-        let h ← asReal (← term f sc pf hi)
-        pure (some (.lam .real .tt (.and (.app (.prim .isInt) (.loc 0))
-          (.and (.le (.num 1) (.loc 0)) (.le (.loc 0) (shift 1 0 h)))), rset))
-      -- `L^2`, `L^2_0`: the classes of square-integrable functions on the interval
-      | .sup (.id [76]) (.num 2) =>
-        if !(← free [76]) then return none
-        pure (some (.const (← c iv.memL2), Ty.fn fn1 .prop))
-      | .sub (.sup (.id [76]) (.num 2)) (.num 0) | .sup (.sub (.id [76]) (.num 0)) (.num 2) =>
-        if !(← free [76]) then return none
-        pure (some (.const (← c iv.memL20), Ty.fn fn1 .prop))
-      -- `\sum_{S\subseteq\{1,\dots,m\}} e`
-      | .app (.id n) [dom, .mapsto (.id v) body] =>
-        if n != w!"@sumsub" then return none
-        let some hi := upTo dom | fail E.finding w!"a sum over sets is over the subsets of $\\{1,\\dots,m\\}$"
-        let kt ← asReal (← term f sc pf hi)
-        -- the summand, for a subset `v` of `\{1,…,m\}` (the sum binds its own `v`)
-        let b ← asReal (← term f ((v, rset) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) body)
-        -- (the summand is asked to be defined only at the subsets of `\{1,…,m\}`)
-        let dom : Tm := .all .real (.imp (.app (.loc 1) (.loc 0))
-          (conjAll [.app (.prim .isInt) (.loc 0), Tm.le (.num 1) (.loc 0), Tm.le (.loc 0) (shift 2 0 kt)]))
-        pure (some (.guard (.app (.prim .isNat) kt) (.app (.app (.const (← c iv.subsetSum)) kt) (.lam rset dom b)), .real))
-      -- `\langle f,g\rangle`
-      | .app (.id n) [x, y] =>
-        if n != w!"@inner" then return none
-        let a ← term f sc pf x
-        let b ← term f sc pf y
-        match asFn1 iv a, asFn1 iv b with
-        | some ta, some tb =>
-          let l2 ← c iv.memL2
-          pure (some (.guard (.and (.app (.const l2) ta) (.app (.const l2) tb))
-            (.app (.app (.const (← c iv.inner1)) ta) tb), .real))
-        | _, _ =>
-          if a.2 == kern && b.2 == kern then
-            pure (some (.guard (.and (← kernelOf a.1) (← kernelOf b.1))
-              (.app (.app (.const (← c iv.innerSeq)) a.1) b.1), .real))
-          else fail E.type
-      | .app (.id n) [x] =>
-        -- the subsets of a set of numbers (the domain of `S\subseteq A`)
-        if n == w!"@subsets" then
-          let (at_, aty) ← term f sc pf x
-          if aty != rset then fail E.type
-          return some (.lam rset .tt (.all .real (.imp (.app (.loc 1) (.loc 0)) (.app (shift 2 0 at_) (.loc 0)))),
-            Ty.fn rset .prop)
-        -- `\lVert f\rVert`, `\lVert T|_{A}\rVert`
-        if n != w!"@norm" then return none
-        match x with
-        | .app (.id r) [op, dom] =>
-          if r != w!"@restrict" then return none
-          let (t, ty) ← term f sc pf op
-          let (d, dty) ← term f sc pf dom
-          if ty == Ty.fn fn1 fn1 && dty == Ty.fn fn1 .prop then
-            pure (some (.app (.app (.const (← c iv.opNorm1)) t) d, .real))
-          else if ty == Ty.fn kern kern && dty == Ty.fn kern .prop then
-            pure (some (.app (.app (.const (← c iv.opNormSeq)) t) d, .real))
-          else fail E.type
-        | _ =>
-          let some a ← try? x | return none
-          match asFn1 iv a with
-          | some ta =>
-            pure (some (.guard (.app (.const (← c iv.memL2)) ta) (.app (.const (← c iv.norm1)) ta), .real))
-          | none =>
-            if a.2 == kern then
-              pure (some (.guard (← kernelOf a.1) (.app (.const (← c iv.normSeq)) a.1), .real))
-            else return none
-      -- `T^{\otimes m}`
-      | .sup op (.app (.id n) [k]) =>
-        if n != w!"@otimes" then return none
-        let (t, ty) ← term f sc pf op
-        if ty != Ty.fn fn1 fn1 then fail E.type
-        let kt ← asReal (← term f sc pf k)
-        pure (some (.guard (.app (.prim .isNat) kt) (.app (.app (.const (← c iv.tensor)) t) kt), Ty.fn kern kern))
-      -- `T^k`: a power of an operator on functions of the interval
-      | .sup op k => do
-        let st0 ← get
-        let some (t, ty) ← try? op | return none
-        if ty != Ty.fn fn1 fn1 then set st0; return none
-        let kt ← asReal (← term f sc pf k)
-        pure (some (.guard (.app (.prim .isNat) kt) (.app (.app (.const (← c iv.opPow)) t) kt), Ty.fn fn1 fn1))
-      -- `F_S(x)`: a component applied to a sequence
-      | .app (.sub (.id k) i) args => do
-        let some (h, hty) ← opTerm f sc pf (.sub (.id k) i) | return none
-        let as ← args.mapM (term f sc pf)
-        pure (some (← applyAll h hty [] as))
-      -- `F_S`: the component of a kernel `F` for a set `S` of indices
-      | .sub (.id k) i => do
-        match lookupLocal sc k with
-        | some (_, ty) => if ty != kern then return none
-        | none => match ← lookupGlob k with
-          | some (_, g) => if g.ty != kern then return none
-          | none => return none
-        let st? : Option Tm ← match i with
-          | .id e =>
-            if e == w!"\\emptyset" then pure (some (.lam .real .tt (.not .tt))) else
-            match ← try? i with
-            | some (t, ty) => pure (if ty == rset then some t else none)
-            | none => pure none
-          | .finset xs => do
-            let es ← xs.mapM fun e => do
-              let (t, ty) ← term f sc pf e
-              coerce t ty .real
-            match es with
-            | [] => pure none
-            | e :: rest => pure (some (.lam .real .tt (rest.foldl (fun acc t => .or acc (.eq (.loc 0) (shift 1 0 t)))
-                (.eq (.loc 0) (shift 1 0 e)))))
-          | _ => pure none
-        let some st := st? | return none
-        let (t, _) ← term f sc pf (.id k)
-        pure (some (.app (.app (.const (← c iv.hoeff)) t) st, kern))
-      | _ => pure none
   casesRows : Nat → Scope → PF → List (MT × MT) → M (Tm × Ty)
     | 0, _, _, _ => fail E.unsupported
     | _ + 1, _, _, [] => pure (.undef .real, .real)
@@ -2459,11 +4629,53 @@ where
   supTerm : Nat → Scope → PF → MT → MT → M (Tm × Ty)
     | 0, _, _, _, _ => fail E.unsupported
     | f + 1, sc, pf, b, e => do
+      -- `f'` of a function of a vocabulary's type to itself (a complex function): at each
+      -- point `z` (of the domain of its signature `f\colon U\to\mathbb{C}`), the one `d` that
+      -- the vocabulary's derivative relates to `f` and `z`, defined where there is one
+      if let .id [39] := e then
+        let st0 ← get
+        let r ← tryCatch (some <$> term f sc none b) fun _ => pure none
+        match r with
+        | some (F, .fn a a') =>
+          if a == a' && isBase a then
+            if let some (c, _) ← method (.fn a a) (.decor [39]) then
+              let dom ← match b with
+                | .id n => do
+                  let st ← get
+                  match st.sigDoms.find? (fun (e, g, _, _) => g == n && (e == st.curEnv || st.curProved == some e)) with
+                  | some (_, _, d, _) =>
+                    let (D, dty) ← term f sc none d
+                    if dty == .fn a .prop then pure (Tm.app (shift 1 0 D) (.loc 0)) else pure Tm.tt
+                  | none => pure Tm.tt
+                | _ => pure Tm.tt
+              let dom := match dom with
+                | .app (.lam _ .tt .tt) _ => Tm.tt
+                | d => d
+              return (.lam a dom (.the a (.app (.app (.app c (shift 2 0 F)) (.loc 0)) (.loc 1))), .fn a a)
+          set st0
+        | _ => set st0
       -- `f'` of a real function that a sentence binds (`Let $f$ be a differentiable function`):
       -- its derivative, defined where `f` is differentiable
       if let (.id n, .id [39]) := (b, e) then
         if let some (i, .fn .real .real) := lookupLocal sc n then
           return (partialFn 1 0 (.loc i), Ty.rfun)
+      -- `f''`, `(fg)'`, `(f+g)'`: the derivative of a real function written as an expression
+      -- (of the derivative, of a sum or product of functions), defined where it exists
+      -- (also of a function that the article defines, `F(x)=\int_a^x f(t)\,dt`, where it defines
+      -- no `F'` of its own)
+      let globFn : Bool ← match b with
+        | .id n => do
+          if (lookupLocal sc n).isSome then pure false else
+          match symKey (.sup b e) with
+          | some k => pure (← lookupGlob k).isNone
+          | none => pure true
+        | _ => pure false
+      if (match e with | .id [39] => true | _ => false) && (!(match b with | .id _ => true | _ => false) || globFn) then
+        let st0 ← get
+        let r ← tryCatch (some <$> term f sc pf b) fun _ => pure none
+        match r with
+        | some (d, dty) => if dty == Ty.rfun then return (partialFn 1 0 d, Ty.rfun) else set st0
+        | none => set st0
       -- `e^x` is `\exp(x)`, unless the article names something `e` (a family `e_t`, which
       -- is written with its subscript, does not name the letter alone)
       let isE ← match b with
@@ -2491,9 +4703,41 @@ where
             | _ => none
           if let some d := top then
             if (← method t (.decor d)).isSome then return (← callMethod t (.decor d) [z])
+          -- `a^*`, `a^{*}`, `a^\ast`: the star of a type that has one (an element of a
+          -- C*-algebra), where nothing is named `a^*`
+          if (match e with | .id n => n == [42] || n == w!"\\ast" | _ => false) then
+            if (← method t (.decor w!"^*")).isSome then return (← callMethod t (.decor w!"^*") [z])
+            -- (of an element of a type that the article binds without a star)
+            if let .tvar _ := t then
+              fail E.finding (w!"the star of an element of " ++ (← tyName t) ++ w!" has no meaning: " ++ (← tyName t) ++
+                w!" was bound without a star (a $C^*$-algebra has one), and nothing is named with this star")
+          -- (a type with an inverse of its own, such as the elements of a group: `g^{-1}` is
+          -- the inverse, `g^{-n}` the inverse of `g^n`)
+          if (← method t .inv).isSome then
+            if let .neg (.num n) := e then
+              let base ← if n == 1 then pure z else do pure (← powLit t z n).1
+              return (← callMethod t .inv [base])
+          -- `A^{1/2}`, `A^{-1/2}`: the square root that the type has as a notion (a name that
+          -- ends with `square root of $v$`: `matrix square root of $v$`), and its inverse
+          let half : Option Bool := match e with
+            | .frac (.num 1) (.num 2) | .div (.num 1) (.num 2) => some false
+            | .neg (.frac (.num 1) (.num 2)) | .neg (.div (.num 1) (.num 2)) | .frac (.neg (.num 1)) (.num 2)
+            | .div (.neg (.num 1)) (.num 2) => some true
+            | _ => none
+          if let some inverse := half then
+            let sqrtNotion := (← get).vocab.notions.find? fun nt => nt.ty == .fn t t &&
+              ((nt.name.filterMap fun i => match i with | .w w => some w | _ => none).reverse.take 3) == [w!"of", w!"root", w!"square"]
+            if let some nt := sqrtNotion then
+              let r := Tm.app nt.value z
+              let r := match nt.doms.head? with
+                | some (some d) => Tm.guard (.app d z) r
+                | _ => r
+              if !inverse then return (r, t)
+              if (← method t .inv).isSome then return (← callMethod t .inv [r])
+              return (← arith .div (.num 1, .real) (r, t))
           match e with
-          | .num n => return (← callMethod t .pow [z, .num n])
-          | .neg (.num n) => return (← arith .div (.num 1, .real) (← callMethod t .pow [z, .num n]))
+          | .num n => return (← powLit t z n)
+          | .neg (.num n) => return (← arith .div (.num 1, .real) (← powLit t z n))
           | _ => do
             let p ← asReal (← term f sc pf e)
             let (r, rty) ← callMethod t .pow [z, p]
@@ -2550,6 +4794,14 @@ where
       match e with
       | .id d =>
         if d == w!"\\top" || d == w!"\\perp" then do
+          -- `U^\perp`, where the article defines no `^\perp`: the orthogonal complement of the
+          -- vocabulary (of a subset `U` of an inner product space, in that space)
+          if d == w!"\\perp" && (← lookupGlob (w!"^" ++ d)).isNone then
+            let st0 ← get
+            let r ← tryCatch (some <$> term f sc pf (.app (.id w!"@the")
+              [.text w!"orthogonal", .text w!"complement", .text w!"of", b])) fun _ => pure none
+            if let some res := r then return res
+            set st0
           let (h, g) ← liftO (← lookupGlob (w!"^" ++ d)) E.undefined (w!"^" ++ d)
           let x ← term f sc pf b
           applyAll (.glob h) g.ty g.doms [x]
@@ -2617,7 +4869,14 @@ where
         -- before parentheses is a factor
         match (symKey hd).bind (lookupLocal sc ·) with
         | some (j, t) => pure (.loc j, t, [])
-        | none =>
+        | none => do
+        -- (a member of a family of the result, `a_n(v)`: defined at the indices, `subTm`)
+        let stF ← get
+        if (lookupLocal sc key).isSome &&
+            stF.families.any (fun (e, k, _, _) => k == key && (e == stF.curEnv || stF.curProved == some e)) then
+          let (t, ty) ← term g sc none hd
+          pure (t, ty, [])
+        else
         match lookupLocal sc key with
         | some (j, .fn .real b) => do
           let a ← asReal (← term g sc none i)
@@ -2671,10 +4930,28 @@ where
           | .num n => pure ((Nat.toDigits 10 n).map Char.toNat)
           | _ => fail E.unsupported
         let k := key ++ w!"^" ++ s
-        let (h, gl) ← liftO (← lookupGlob k) E.undefined k
-        if !gl.family then fail E.unsupported k
-        let a ← term g sc none i
-        applyAllD (.glob h) gl.ty gl.doms [a]
+        match ← lookupGlob k with
+        | some (h, gl) =>
+          if !gl.family then fail E.unsupported k
+          let a ← term g sc none i
+          applyAllD (.glob h) gl.ty gl.doms [a]
+        | none =>
+          -- (`q_n'(x)` of a family that the article defines without a `q'` of its own: the
+          -- derivative of its member, a function)
+          if s != [39] then fail E.undefined k
+          let (t, ty) ← term g sc none hd
+          pure (t, ty, [])
+      -- a definition applied to some of its arguments, and the result to the others
+      -- (`K_f(t)` for `We write $K_f$ for the moment generating function of $f$.`): the
+      -- domains of the arguments that follow come with it
+      | .app (.id n) as => do
+        if (lookupLocal sc n).isNone && (← lookupGlob n).isSome then
+          let (h, hty, doms) ← head g sc (.id n)
+          let xs ← as.mapM (term g sc none)
+          applyAllD h hty doms xs
+        else
+          let (t, ty) ← term g sc none hd
+          pure (t, ty, [])
       | _ => do
         let (t, ty) ← term g sc none hd
         pure (t, ty, [])
@@ -2778,6 +5055,30 @@ where
         let (p, _) ← chainRest f ((v, st) :: sc) (pf.map fun (s, t) => (shift 1 0 s, t)) (.app h [.id v]) rest
         pure (.all st p, .prop)
       | _, _ =>
+      -- `(a,b)\in S`: a pair (a triple, …) in a set of pairs, a set of the scope, of the
+      -- article, or one built from such (`A\times B`): `S` holds of the components
+      if let (.tuple xs, [(rel, dom)]) := (x, rest) then
+        let isSet := match dom with | .tuple _ | .interval .. | .ival .. => false | _ => true
+        if isSet && xs.length ≥ 2 && (rel == .mem || rel == .nmem) then
+          let st0 ← get
+          let d ← tryCatch (some <$> term f sc pf dom) fun _ => do set st0; pure none
+          if let some (p, pty) := d then
+            let rec argTys : Nat → Ty → List Ty
+              | 0, _ => []
+              | k + 1, .fn a b => a :: argTys k b
+              | _ + 1, _ => []
+            let rec resTy : Nat → Ty → Ty
+              | 0, t => t
+              | k + 1, .fn _ b => resTy k b
+              | _ + 1, t => t
+            let tys := argTys xs.length pty
+            if tys.length == xs.length && resTy xs.length pty == .prop then
+              let as ← (xs.zip tys).mapM fun (e, t) => do
+                let (v, vt) ← term f sc pf e
+                coerce v vt t
+              let holds := as.foldl Tm.app p
+              return (if rel == .nmem then .not holds else holds, .prop)
+          set st0
       let ts ← (x :: rest.map (·.2)).mapM (term f sc pf)
       let rels := rest.map (·.1)
       if rels.any (· == .mem) then
@@ -2788,6 +5089,22 @@ where
           pure (p, .prop)
         | _, _ => fail E.unsupported
       else
+      -- `\ker\varphi=\{1\}`: a set of elements of a vocabulary's type and a finite set of
+      -- numbers, which are its elements (`1` the identity)
+      let finEls (t : Ty) (xs : List MT) : M Tm := do
+        let es ← xs.mapM fun e => do let (v, vt) ← term f ((w!"", t) :: sc) pf e; coerce v vt t
+        let some m ← method t .eq | fail E.type
+        let mem := es.map fun e => Tm.app (Tm.app m.1 (.loc 0)) e
+        pure (Tm.lam t .tt (mem.foldr (fun p acc => if acc == .not .tt then p else .or p acc) (.not .tt)))
+      match ts, rels, rest with
+      | [a, _], [.eq], [(_, .finset xs)] =>
+        match a.2 with
+        | .fn t .prop =>
+          if (← ownTy t) && (← method t .eq).isSome then
+            return (setEq a.2 a.1 (← finEls t xs), .prop)
+          else pure ()
+        | _ => pure ()
+      | _, _, _ => pure ()
       -- set equality between predicates
       match ts, rels with
       | [a, b], [.eq] =>
@@ -2797,11 +5114,37 @@ where
           pure (setEq a.2 a.1 (.lam .real .tt (.eq (.loc 0) (shift 1 0 b.1))), .prop)
         else if b.2 == .fn .real .prop && a.2 == .real then
           pure (setEq b.2 (.lam .real .tt (.eq (.loc 0) (shift 1 0 a.1))) b.1, .prop)
+        -- `K=\{1\}` of a set of elements of a type that the article binds: the numerals as
+        -- elements of the type
+        else if numeralsFor b a then pure (setEq a.2 a.1 (← coerce b.1 b.2 a.2), .prop)
+        else if numeralsFor a b then pure (setEq b.2 (← coerce a.1 a.2 b.2) b.1, .prop)
         else do pure (← relTm .eq a b, .prop)
       | _, _ => do
         let rec pairs : List (Tm × Ty) → List Rel → M (List Tm)
           | a :: b :: more, r :: rs => do
-            let p ← if r == .eq && isPredTy a.2 && a.2 == b.2 then pure (setEq a.2 a.1 b.1)
+            -- (`x\sim y` for a relation that the article has bound as the symbol)
+            -- (… or that it has defined as an object, `Define a relation $\sim$ on $X$ by …`)
+            let sym : Option Codes := match r with
+              | .sim => some w!"\\sim"
+              | .named n => some n
+              | _ => none
+            let bound : Option (Tm × Ty × Ty) ← match sym with
+              | none => pure none
+              | some sym =>
+              match lookupLocal sc sym with
+              | some (i, .fn t1 (.fn t2 .prop)) => pure (some (Tm.loc i, t1, t2))
+              | some _ => pure none
+              | none => do
+                match ← lookupGlob sym with
+                | some (i, gl) =>
+                  let (p, pty, _) ← withImplicit sc i gl
+                  match pty with
+                  | .fn t1 (.fn t2 .prop) => pure (some (p, t1, t2))
+                  | _ => pure none
+                | none => pure none
+            let p ← if let some (rt, t1, t2) := bound then do
+                pure (Tm.app (.app rt (← coerce a.1 a.2 t1)) (← coerce b.1 b.2 t2))
+              else if r == .eq && isPredTy a.2 && a.2 == b.2 then pure (setEq a.2 a.1 b.1)
               -- `A\ll B`: `|A|\le CB`; `A\gg B`: `|B|\le CA`
               else if r == .ll then do pure (.le (.abs (← asReal a)) (.mul (← implied) (← asReal b)))
               else if r == .gg then do pure (.le (.abs (← asReal b)) (.mul (← implied) (← asReal a)))
@@ -3059,14 +5402,47 @@ where
       | .id key => do
         -- (a finite field is not a set of real numbers)
         if key == w!"\\mathbb{F}" then fail E.finding finiteField
+        -- `a_n` for an infinite sequence `a` (`Let $(a_n)$ be a sequence of real numbers`): its
+        -- term at the natural number `n`; `(a_n)` with an index bound nowhere is the sequence
+        -- (the sequence, also where a number of the same letter is bound: `a_n\to a`)
+        let isFn (t : Ty) : Bool := match t with | .fn .real _ => true | _ => false
+        if let some (j, sty) := lookupLocalTy isFn sc key <|> lookupLocal sc key then
+          let st ← get
+          if st.infSeqs.any (fun (e, k) => k == key && (e == st.curEnv || st.curProved == some e)) then
+            if let .fn .real et := sty then
+              let unbound ← match i with
+                | .id n => pure ((lookupLocal sc n).isNone && (← lookupGlob n).isNone)
+                | _ => pure false
+              if unbound then return (.loc j, sty)
+              let a ← asReal (← term f sc none i)
+              return (.guard (.app (.prim .isNat) a) (.app (.loc j) a), et)
+        -- `a_k` for a family `a` that the result binds for the indices of a set (`For every
+        -- integer $n$ let $a_n$ be …`): its member at `k`, defined where `k` is an index;
+        -- `(a_n)` with an index bound nowhere is the family
+        -- (the indices are numbers, or the elements of a type or of a set of them: `For every
+        -- $v\in V$ let $a_v$ be …`)
+        let anyFn (t : Ty) : Bool := match t with | .fn _ _ => true | _ => false
+        if let some (j, .fn it et) := lookupLocalTy anyFn sc key <|> lookupLocal sc key then
+          let stF ← get
+          if let some (_, _, n, conds) := stF.families.find? (fun (e, k, _, _) => k == key && (e == stF.curEnv || stF.curProved == some e)) then
+            let unbound ← match i with
+              | .id v => pure ((lookupLocal sc v).isNone && (← lookupGlob v).isNone)
+              | _ => pure false
+            if unbound then return (.loc j, .fn it et)
+            let (ti, tty) ← term f sc none i
+            let a ← coerce ti tty it
+            let ps ← conds.mapM fun φ => propOf f ((n, it) :: sc) none φ
+            let cond := conjAll ((ps.map (Tm.subst a 0)).filter (· != .tt))
+            return (if cond == .tt then .app (.loc j) a else .guard cond (.app (.loc j) a), et)
         -- `x_i` for a sequence `x` of the scope (`x_1,\ldots,x_n`): its term, defined for
         -- the integers `i` from the first index to the last
-        if let some (j, .fn .real .real) := lookupLocal sc key then
+        if let some (j, .fn .real et) := lookupLocal sc key then
+          if et == .real || isBase et then
           if let some (_, lo, hi) := (← get).seqs.find? (·.1 == key) then
             let a ← asReal (← term f sc none i)
             let l ← asReal (← term f sc none lo)
             let h ← asReal (← term f sc none hi)
-            return (.guard (conjAll [.app (.prim .isInt) a, .le l a, .le a h]) (.app (.loc j) a), .real)
+            return (.guard (conjAll [.app (.prim .isInt) a, .le l a, .le a h]) (.app (.loc j) a), et)
         -- `U_i` for a sequence of points of a vocabulary's type (a sample, `\mathbb{E}_C[\ldots]`):
         -- its term at the natural number `i`
         if let some (j, .fn .real (.base bt)) := lookupLocal sc key then
@@ -3130,20 +5506,31 @@ where
         if n == w!"\\mathbb{R}" then do let _ ← asReal x; pure .tt else
         -- (a set that a sentence binds: `Let $S$ be a compact set`, then `$x\in S$`)
         if let some (i, .fn a .prop) := lookupLocal sc n then
-          let x' ← coerce x.1 x.2 a
-          return .app (.loc i) x'
+          return ← memberOf (.loc i) x a
+        -- (an element of the domain of a set of sets: the set that it is)
+        match ← domainSet sc n with
+        | some (p, a) => return ← memberOf p x a
+        | none => pure ()
+        -- (a type that the article binds, `$1\in R$`, `$gh\in G$`: an element of the type is
+        -- in it, and that is all the formula says)
+        if let some (_, .kind k) := lookupLocal sc n then
+          let _ ← memberOf (.lam (.tvar k) .tt .tt) x (.tvar k)
+          return .tt
         match ← lookupGlob n, builtinConst n with
         | none, some (p, .fn a .prop) => do let x' ← coerce x.1 x.2 a; pure (.app p x')
         | _, _ =>
         let (i, gl) ← liftO (← lookupGlob n) E.undefined n
-        match gl.ty with
-        | .fn a .prop => do let x' ← coerce x.1 x.2 a; pure (.app (.glob i) x')
+        -- (a set defined among the variables of a result, `Let $A=\{a,b\}$`: the set of the
+        -- variables of this context)
+        let (p, pty, _) ← withImplicit sc i gl
+        match pty with
+        | .fn a .prop => memberOf p x a
         | _ => fail E.type
       | _ => do
         -- any other set of real numbers: `\{x\in A : …\}`, `A\cup B`, …
         let (p, t) ← term g sc none dom
         match t with
-        | .fn a .prop => do let x' ← coerce x.1 x.2 a; pure (.app p x')
+        | .fn a .prop => memberOf p x a
         | _ => fail E.type
   setOf : Nat → Scope → MT → MT → List MT → M (Tm × Ty)
     | 0, _, _, _, _ => fail E.unsupported
@@ -3152,7 +5539,14 @@ where
       | .id v, d => do
         -- (no stated domain: the real numbers)
         let d := if Math.isUnstatedReals d then .id w!"\\mathbb{R}" else d
-        let (ty, pred) ← elemDom g d
+        let st0 ← get
+        let (ty, pred) ← tryCatch (elemDom g d) fun e => do
+          set st0
+          -- (a set of the scope, not of numbers: `1\neq g\in G` for a group `G`)
+          let (p, t) ← tryCatch (term g sc none d) fun _ => do set st0; throw e
+          match t with
+          | .fn a .prop => pure (a, some (.app (shift 1 0 p) (.loc 0)))
+          | _ => do set st0; throw e
         let sc' := (v, ty) :: sc
         let cs ← conds.mapM fun c => do
           let (p, t) ← term g sc' none c

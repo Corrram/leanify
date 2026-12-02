@@ -1,0 +1,84 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Nouns of the article for tuples (docs/writing.md): a definition that says what each
+% component of a pair or a triple is names a list of binders. A sentence that binds a tuple
+% by the noun binds its components one by one, with the names of the tuple in place of
+% those of the definition.
+
+\section{A pair of a space and a map}
+
+\begin{definition}\label{dynamical-system}
+A dynamical system is a pair $(X,T)$ where $X$ is a compact metric space and $T\colon X\to X$ is a continuous map.
+\end{definition}
+
+\begin{lemma}\label{let}
+Let $(Y,S)$ be a dynamical system. Then $S\circ S$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{every}
+For every dynamical system $(X,T)$, the map $T\circ T$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{let-and}
+Let $(Y,S)$ be a dynamical system and let $y\in Y$. Then $d(S(y),S(y))=0$.
+\end{lemma}
+
+\section{Other forms of the definition}
+
+% `A pair … is called a NAME if …`, with an element as a component.
+
+\begin{definition}\label{pointed-space}
+A pair $(X,\rho)$ is called a pointed space if $X$ is a metric space and $\rho\in X$.
+\end{definition}
+
+\begin{lemma}\label{pointed}
+Let $(Z,z)$ be a pointed space. Then $d(z,z)=0$.
+\end{lemma}
+
+% `A NAME $(…)$ consists of …`, a triple.
+
+\begin{definition}\label{flow}
+A flow $(G,X,\varphi)$ consists of a topological group $G$, a topological space $X$ and a continuous map $\varphi\colon X\to X$.
+\end{definition}
+
+\begin{lemma}\label{flows}
+For all flows $(H,Y,\psi)$ and all $h\in H$, the map $\psi\circ\psi$ is continuous and $hh^{-1}=1$.
+\end{lemma}
+
+% A component given by its signature and a condition.
+
+\begin{definition}\label{premetric}
+A pair $(X,\delta)$ is called a weighted set if $X$ is a set and $\delta\colon X\to\mathbb{R}$ satisfies $\delta(x)\ge0$ for all $x\in X$.
+\end{definition}
+
+\begin{lemma}\label{weighted}
+Let $(X,\delta)$ be a weighted set. Then $\delta(x)+1>0$ for all $x\in X$.
+\end{lemma}
+
+% `… consisting of …`, with names of several tokens.
+
+\begin{definition}\label{lie}
+A weighted Lie ring is a pair $(\mathfrak{g},B)$ consisting of a Lie ring $\mathfrak{g}$ and a map $B\colon\mathfrak{g}\to\mathbb{R}$.
+\end{definition}
+
+\begin{lemma}\label{bracket}
+Let $(L,\beta)$ be a weighted Lie ring. For all $x\in L$, $[x,x]=0$.
+\end{lemma}
+
+% The components are bound in the order in which the definition states them: the space
+% before the map, whatever the order of the tuple.
+
+\begin{definition}\label{based-map}
+A self-map is a pair $(f,X)$ where $X$ is a topological space and $f\colon X\to X$ is a continuous map.
+\end{definition}
+
+\begin{lemma}\label{self-map}
+Let $(g,Y)$ be a self-map. Then $g\circ g$ is continuous.
+\end{lemma}
+
+\end{document}

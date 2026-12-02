@@ -1,0 +1,21 @@
+tests/Displays/article.tex:14:1: info: claim 0: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/Displays/article.tex:19:1: info: claim 1: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2\,x\,y\le {x}^{2}+{y}^{2}
+tests/Displays/article.tex:24:1: info: claim 2: \forall x\in \mathbb{R},\ 0\le \lvert x\rvert
+tests/Displays/article.tex:31:1: info: claim 3: \forall x\in \mathbb{R},\ 0<x\Rightarrow 0<\frac{1}{x}
+tests/Displays/article.tex:38:61: info: claim 4: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x\le y\land y\le x\Rightarrow x\le y\land y\le x
+tests/Displays/article.tex:45:1: info: claim 5: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2\,x\,y\le {x}^{2}+{y}^{2}
+tests/Displays/article.tex:50:1: info: claim 6: \forall x\in \mathbb{R},\ 0<{x}^{2}+1
+tests/Displays/article.tex:55:1: info: claim 7: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/Displays/article.tex:62:1: info: claim 8: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 2\,x\,y\le {x}^{2}+{y}^{2}
+tests/Displays/article.tex:72:1: info: claim 9: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall y\in \mathbb{R},\ x(y)\le y)\Rightarrow x(0)\le 0
+tests/Displays/article.tex:78:1: info: claim 10: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall y\in \mathbb{R},\ x(y)\le y)\Rightarrow x(1)\le 1
+tests/Displays/article.tex:82:101: info: claim 11: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ x(z)\le z)\Rightarrow x(2)\le 2
+tests/Displays/article.tex:95:37: info: claim 12: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall y\in \mathbb{R},\ 1\le x(y))\Rightarrow 1\le x(0)
+tests/Displays/article.tex:99:1: info: claim 13: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall y\in \mathbb{R},\ 1\le x(y))\Rightarrow 1\le x(1)
+tests/Displays/article.tex:103:25: info: claim 14: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall y\in \mathbb{R},\ 1\le x(y))\Rightarrow 1\le x(2)
+tests/Displays/article.tex:107:54: info: claim 15: \forall x\in \mathbb{R},\ 4\le {x}^{2}\land 0\le x\Rightarrow 2\le x
+tests/Displays/article.tex:114:54: info: claim 16: \forall x\in \mathbb{R},\ 4\le {x}^{2}\land 0\le x\Rightarrow 2\le x
+tests/Displays/article.tex: 0 definitions, 17 claims
+  results: 25 compiled, 0 failed, 0 prose (of 25)
+  text: 1 compiled, 0 failed, 1 prose (of 2)
+  all: 26 compiled, 0 failed, 1 prose (of 27)

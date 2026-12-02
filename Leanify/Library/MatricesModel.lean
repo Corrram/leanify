@@ -69,6 +69,8 @@ def div (A B : Mat) : Mat := mul A (inverse B)
 def det (A : Mat) : ℝ := (sq A).det
 def trace (A : Mat) : ℝ := (sq A).trace
 def rank (A : Mat) : ℝ := A.2.2.rank
+/-- The dimension of the null space `{x : Ax = 0}` of `A`. -/
+def nullity (A : Mat) : ℝ := (Module.finrank ℝ (LinearMap.ker A.2.2.mulVecLin) : ℝ)
 
 def Invertible (A : Mat) : Prop := Square A ∧ (sq A).det ≠ 0
 /-- `A / B` is defined: `B` is invertible and `A B⁻¹` is defined. -/
@@ -88,11 +90,22 @@ def charpoly (A : Mat) : ℝ → ℝ := fun t => (sq A).charpoly.eval t
 /-- The real eigenvalues. -/
 def Eigenvalue (A : Mat) (μ : ℝ) : Prop := ∃ v : Fin A.1 → ℝ, v ≠ 0 ∧ (sq A).mulVec v = μ • v
 
+/-- `v` is an eigenvector of `A`: a nonzero `n × 1` matrix, for `A` of size `n × n`, with
+`Av = λv` for a real `λ`. -/
+def Eigenvector (A v : Mat) : Prop :=
+  Square A ∧ v.1 = A.1 ∧ v.2.1 = 1 ∧ (∃ i : Fin A.1, at' v i 0 ≠ 0) ∧
+    ∃ μ : ℝ, (sq A).mulVec (fun i : Fin A.1 => at' v i 0) = μ • (fun i : Fin A.1 => at' v i 0)
+
 def Symmetric (A : Mat) : Prop := Square A ∧ (sq A).IsSymm
 def SkewSymmetric (A : Mat) : Prop := Square A ∧ (sq A)ᵀ = -sq A
 def Orthogonal (A : Mat) : Prop := Square A ∧ (sq A)ᵀ * sq A = 1
 def PosDef (A : Mat) : Prop := Square A ∧ (sq A).PosDef
 def PosSemidef (A : Mat) : Prop := Square A ∧ (sq A).PosSemidef
+/-- The square root of a positive semidefinite matrix: the positive semidefinite `B` with
+`BB = A` (there is exactly one: Mathlib's `CFC.sqrt` of the matrix), and the `0 × 0` matrix
+if there is none. -/
+def sqrt (A : Mat) : Mat :=
+  if h : ∃ B : Mat, PosSemidef B ∧ mul B B = A then Classical.choose h else Mat.empty
 def Diagonal (A : Mat) : Prop := Square A ∧ ∀ i j, i ≠ j → at' A i j = 0
 def UpperTriangular (A : Mat) : Prop := Square A ∧ ∀ i j, j < i → at' A i j = 0
 def LowerTriangular (A : Mat) : Prop := Square A ∧ ∀ i j, i < j → at' A i j = 0
@@ -101,6 +114,18 @@ def Idempotent (A : Mat) : Prop := Square A ∧ sq A * sq A = sq A
 /-- Nonnegative entries, and each row sums to `1`. -/
 def Stochastic (A : Mat) : Prop :=
   Square A ∧ (∀ i j, 0 ≤ at' A i j) ∧ ∀ i < A.1, ∑ j ∈ Finset.range A.2.1, at' A i j = 1
+
+/-- `B` is similar to `A`: square matrices of the same size with `B = P⁻¹AP` for an invertible
+`P`. -/
+def Similar (A B : Mat) : Prop :=
+  Square A ∧ SameSize A B ∧ ∃ P : Matrix (Fin A.1) (Fin A.1) ℝ, P.det ≠ 0 ∧ ∀ i j : Fin A.1,
+    at' B i j = (P⁻¹ * sq A * P) i j
+/-- Diagonalizable over the real numbers: `P⁻¹AP` is diagonal for an invertible real `P`. -/
+def Diagonalizable (A : Mat) : Prop :=
+  Square A ∧ ∃ P : Matrix (Fin A.1) (Fin A.1) ℝ, P.det ≠ 0 ∧ ∀ i j : Fin A.1, i ≠ j → (P⁻¹ * sq A * P) i j = 0
+/-- Orthogonally diagonalizable: `QᵀAQ` is diagonal for an orthogonal `Q`. -/
+def OrthDiagonalizable (A : Mat) : Prop :=
+  Square A ∧ ∃ Q : Matrix (Fin A.1) (Fin A.1) ℝ, Qᵀ * Q = 1 ∧ ∀ i j : Fin A.1, i ≠ j → (Qᵀ * sq A * Q) i j = 0
 
 end
 

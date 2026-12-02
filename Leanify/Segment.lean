@@ -30,7 +30,26 @@ structure Context where
   result quoted from the literature. If the article gives no proof of it, it is an
   assumption of the article, and the reports name it as one. -/
   quoted : Bool := false
+  /-- A sentence of the running text that binds letters for the results after it, stated in
+  this result (`Standing.expand`): its place in the source is in the text. -/
+  standing : Bool := false
+  /-- A sentence of a paragraph of plain text in the notions block
+  (`\begin{leanifynotions}`): the paragraph is read as a definition, and a sentence of it
+  that defines nothing is commentary, as in the running text. -/
+  notions : Bool := false
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
+/-- The name by which a proof finds the result that it proves: the label of the result; of
+a result without a label, a name of its environment, which no label of an article is. -/
+def resultKey (label : Codes) (env : Nat) : Codes :=
+  if label.isEmpty then w!"@result" ++ (Nat.toDigits 10 env).map Char.toNat else label
+
+/-- The name by which a proof finds this result (`resultKey`). -/
+def Context.key (c : Context) : Codes := resultKey c.label c.env
+
+/-- The label of the result that a proof proves, for a report: none for a result without
+a label. -/
+def provesLabel (proves : Codes) : Codes := if proves.take 7 == w!"@result" then [] else proves
 
 structure Sentence where
   ctx : Context
@@ -43,6 +62,9 @@ namespace Segment
 
 def wResults : List Codes := [w!"theorem", w!"lemma", w!"corollary", w!"proposition", w!"definition",
   w!"remark", w!"example", w!"conjecture"]
+/-- The environment that the lexer puts around a paragraph of the notions block
+(`Lex.wrapNotions`). -/
+def wNotion : Codes := w!"leanifynotion"
 def wSkipEnvs : List Codes := [w!"figure", w!"figure*", w!"table", w!"table*", w!"thebibliography",
   w!"tikzpicture", w!"center"]
 
@@ -75,9 +97,23 @@ def abbrevBefore : List PTok → Bool
 
 /-- Does the current sentence (latest token first) end with `the following are
 equivalent:`? Its list then belongs to it. -/
+def tfaeIntroEq : List PTok → Bool
+  | ⟨.punct 58, _, false⟩ :: ⟨.word e, _, _⟩ :: ⟨.word a, _, _⟩ :: ⟨.word f, _, _⟩ :: rest =>
+    e == w!"equivalent" && a == w!"are" && (f == w!"following" || f == w!"Following" ||
+      ([w!"statements", w!"conditions", w!"assertions", w!"properties"].contains f &&
+        (match rest with
+          | ⟨.word g, _, _⟩ :: _ => g == w!"following" || g == w!"Following"
+          | _ => false)))
+  | _ => false
+
+/-- Does the current sentence end with `the following are equivalent:` or `exactly one of
+the following statements holds:`? Its list then belongs to it. -/
 def tfaeIntro : List PTok → Bool
-  | ⟨.punct 58, _, false⟩ :: ⟨.word e, _, _⟩ :: ⟨.word a, _, _⟩ :: ⟨.word f, _, _⟩ :: _ =>
-    e == w!"equivalent" && a == w!"are" && (f == w!"following" || f == w!"Following")
+  -- (`exactly one of the following two statements holds:`)
+  | ⟨.punct 58, _, false⟩ :: ⟨.word h, _, _⟩ :: rest =>
+    let ws := (rest.take 8).filterMap fun t => match t.tok with | .word w => some w | _ => none
+    (([w!"holds", w!"occurs", w!"true"].contains h) && ws.contains w!"following" && ws.contains w!"one" &&
+      (ws.contains w!"exactly" || ws.contains w!"Exactly")) || tfaeIntroEq (⟨.punct 58, 0, false⟩ :: ⟨.word h, 0, false⟩ :: rest)
   | _ => false
 
 /-- Does the current sentence (latest token first) run on into a list? It does when it
@@ -179,14 +215,18 @@ def go : Nat → List PTok → St → St
     match t.tok with
     | .begin e =>
       if wSkipEnvs.contains e then go f ts { flush s with skipDepth := 1 }
-      else if wResults.contains e then
+      else if wResults.contains e || e == wNotion then
         let s := flush s
         let (title, rest) := skipTitle ts
         let (lab, rest) := labelOf rest
         let n := s.envCount + 1
         let quoted := title.any fun p => match p.tok with | .ref .cite _ => true | _ => false
-        let c : Context := { kind := .result e, env := n, label := lab, sec := s.sec, quoted }
-        go f rest { s with ctx := c, envCount := n, lastResult := lab }
+        -- (a paragraph of the notions block is a definition)
+        let isNotion : Bool := e == wNotion
+        let name : Codes := if isNotion then w!"definition" else e
+        let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion }
+        -- (a proof after it proves this result, also where the result has no label)
+        go f rest { s with ctx := c, envCount := n, lastResult := resultKey lab n }
       else if e == w!"@proofsec" then
         let s := flush s
         let (target, rest) := match ts with
@@ -224,7 +264,7 @@ def go : Nat → List PTok → St → St
     | .finish e =>
       if s.tfae && Lex.wListEnvs.contains e then
         go f ts { flush { s with cur := t :: s.cur } with tfae := false }
-      else if wResults.contains e || e == w!"proof" then
+      else if wResults.contains e || e == w!"proof" || e == wNotion then
         let c : Context := { sec := s.sec }
         go f ts { flush s with ctx := c, items := [] }
       else if Lex.wListEnvs.contains e then go f ts { flush s with items := s.items.drop 1 }

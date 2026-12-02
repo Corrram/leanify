@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% What is not read of the letters of the running text, and what it is told (the expected
+% output is findings.check.txt).
+
+\section{A section}
+
+Let $G$ be a group. Throughout, $K$ denotes a field.
+
+\begin{lemma}
+For all $x\in G$, $xx^{-1}=1$.
+\end{lemma}
+
+\section{The next section}
+
+% A letter that the text of a section binds holds to the end of that section.
+
+\begin{lemma}
+For all $x\in G$, $xx^{-1}=1$.
+\end{lemma}
+
+% A convention of the article holds here.
+
+\begin{lemma}
+For all $x\in K$, $x+0=x$.
+\end{lemma}
+
+% A convention for a subsection is not read: its letter would hold longer than it says.
+
+Throughout this subsection, let $c>0$ be a real number.
+
+\begin{lemma}
+We have $c^2>0$.
+\end{lemma}
+
+% A convention about a noun is not read: every ring is as the sentence that binds it says.
+
+Throughout the paper, all rings are commutative.
+
+\begin{lemma}
+Let $R$ be a ring. For all $x,y\in R$, $xy=yx$.
+\end{lemma}
+
+\end{document}

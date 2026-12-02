@@ -49,4 +49,110 @@ Let $n$ be a positive integer and let $G$ be a graph on $n$ vertices. Then $\deg
 Let $k$ and $n$ be positive integers. For every $k$-regular graph $G$ on $n$ vertices, $2e(G)=kn$.
 \end{lemma}
 
+\begin{lemma}\label{tree-edges}
+Every tree with $n$ vertices has $n-1$ edges.
+\end{lemma}
+
+\begin{lemma}\label{implicit-counts}
+Let $G$ be a graph with $n$ vertices and $m$ edges. If $G$ is complete, then $2m=n(n-1)$.
+\end{lemma}
+
+\begin{lemma}\label{handshake-odd}
+Let $G$ be a graph. Then the number of vertices of odd degree in $G$ is at most the number of vertices of $G$.
+\end{lemma}
+
+\begin{lemma}\label{euler}
+Let $G$ be a connected graph in which every vertex has even degree. Then $G$ has an Eulerian circuit.
+\end{lemma}
+
+\begin{lemma}\label{bipartite-odd-cycle}
+Every bipartite graph contains no odd cycle.
+\end{lemma}
+
+\begin{lemma}\label{dirac}
+Let $G$ be a graph with $n\ge3$ vertices and minimum degree at least $n/2$. Then $G$ has a Hamiltonian cycle.
+\end{lemma}
+
+\begin{lemma}\label{bipartite-two}
+Every bipartite graph is $2$-colorable.
+\end{lemma}
+
+\begin{lemma}\label{leaf-degree}
+Let $G$ be a tree and let $v$ be a leaf of $G$. Then $v$ has degree $1$.
+\end{lemma}
+
+\begin{lemma}\label{two-leaves}
+Every tree with at least two vertices has at least two leaves.
+\end{lemma}
+
+\begin{lemma}\label{spanning}
+Let $G$ be a connected graph and let $T$ be a spanning tree of $G$. Then $T$ is a tree. Let $H$ be a spanning subgraph of $G$. Then $H$ is a graph.
+\end{lemma}
+
+\begin{lemma}\label{handshake}
+Let $G$ be a graph with $m$ edges. Then the sum of the degrees of the vertices of $G$ is $2m$. Then the number of vertices of $G$ of odd degree is at most $2m$. Then $G$ is bipartite if and only if $G$ has no cycle of odd length. Let $v$ be a vertex of $G$. Then $v$ has even degree or $v$ has odd degree.
+\end{lemma}
+
+\begin{lemma}\label{euler}
+Let $H$ be a connected graph. Then $H$ is Eulerian if and only if every vertex of $H$ has even degree.
+\end{lemma}
+
+\begin{lemma}\label{handshake-parity}
+Every graph has an even number of vertices of odd degree. Let $G$ be a graph. Then the sum of the degrees of the vertices of $G$ is twice the number of edges of $G$.
+\end{lemma}
+
+\begin{lemma}\label{in-which-graph}
+A connected graph in which every vertex has even degree is Eulerian.
+\end{lemma}
+
+\begin{lemma}\label{more-than}
+Let $G$ be a graph with $n$ vertices and more than $n-1$ edges. Then $G$ contains a cycle. Every tree with $m$ vertices has exactly $m-1$ edges.
+\end{lemma}
+
+\begin{lemma}\label{every-with-and}
+Every graph with $n$ vertices and at least $n$ edges contains a cycle. A graph with $m$ vertices and more than $m-1$ edges contains a cycle.
+\end{lemma}
+
+\begin{lemma}\label{notions-in-claims}
+Let $G$ be a graph. Then the chromatic number of $G$ is at most the maximum degree of $G$ plus $1$. Let $n$ be a positive integer. Then the complete graph on $n$ vertices has $n(n-1)/2$ edges.
+\end{lemma}
+
+\begin{lemma}\label{in-every}
+In every tree, the number of edges is the number of vertices minus $1$.
+\end{lemma}
+
+\begin{lemma}\label{elliptic-and-bounds}
+A graph is a tree if and only if it is connected and has no cycle. Every bipartite graph has chromatic number at most $2$. Let $G$ be a graph with $n$ vertices. Then $G$ has chromatic number at most $n$.
+\end{lemma}
+
+\begin{lemma}\label{degree-bounds}
+Let $G$ be a graph in which every vertex has degree at least $2$. Then $G$ contains a cycle.
+\end{lemma}
+
+\section{A graph with its vertex set and its edge set}
+
+\begin{lemma}\label{parts}
+Let $G=(V,E)$ be a graph. Then for all $u,v\in V$ we have $(u,v)\in E$ if and only if $(v,u)\in E$.
+\end{lemma}
+
+\begin{lemma}\label{parts-tree}
+Let $T=(V,E)$ be a tree with $n$ vertices. Then $|V|=n$.
+\end{lemma}
+
+\begin{lemma}\label{parts-degrees}
+Let $G=(V,E)$ be a graph. Then $\sum_{v\in V}\deg_G(v)=2e(G)$.
+\end{lemma}
+
+\begin{lemma}\label{with-vertex-set}
+Let $G$ be a graph with vertex set $V$. Then there exists a function $w\colon V\to\mathbb{N}$ such that $w(v)=\deg_G(v)$ for every $v\in V$.
+\end{lemma}
+
+\begin{lemma}\label{with-both}
+For every graph $G$ with vertex set $V$ and edge set $E$, $u\in V$ for all $(u,v)\in E$.
+\end{lemma}
+
+\begin{lemma}\label{with-numbers}
+Let $G$ be a graph with chromatic number $k$ and clique number $m$. Then $m\le k$.
+\end{lemma}
+
 \end{document}

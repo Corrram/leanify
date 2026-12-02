@@ -1,6 +1,7 @@
 import Leanify.Semantics
 import Leanify.Report
 import Leanify.Tactic
+import Leanify.Translate
 
 /-! # Readable Lean statements for compiled definitions and claims
 
@@ -32,6 +33,7 @@ partial def tyExpr (M : Expr) : Ty → MetaM Expr
       | _ =>
         if e.isAppOfArity ``Sigma.fst 3 then pure (mkAppN e.getAppFn (e.getAppArgs.set! 2 (← whnf e.getAppArgs[2]!)))
         else pure e
+  | t => throwError "a type that the article binds ({Translate.showTy t}) is stated by the translator, not here"
 
 /-- The Lean values of the model's constants, read from its definition. -/
 partial def modelConsts (M : Expr) : MetaM (Array Expr) := do
@@ -102,6 +104,8 @@ def primConst : Prim → Option Name
   | .ceil => some ``Prelude.ceil
   | .finSum => some ``Prelude.finSum
   | .finProd => some ``Prelude.finProd
+  | .sumOn => some ``Prelude.sumOn
+  | .prodOn => some ``Prelude.prodOn
   | .series => some ``Prelude.series
   | .seriesConv => some ``Prelude.seriesConv
   | .limAt => some ``Prelude.limAt
@@ -190,6 +194,8 @@ partial def readable (R : RCtx) (ls : List Expr) : Tm → TermElabM Expr
     withLocalDeclD `x (← tyExpr R.model t) fun v => do
       let body ← mkLambdaFVars #[v] (← readable R (v :: ls) b)
       mkAppM ``Exists #[body]
+  | .constAt _ _ | .inst _ | .numAt _ _ | .globAt _ _ =>
+    throwError "a term about a type that the article binds is stated by the translator, not here"
   | .guard _ e => readable R ls e
   | .the t b => do
     let T ← tyExpr R.model t
@@ -212,6 +218,12 @@ def nativeDoc (ns : Name) (rel : String) : CommandElabM Doc := do
 /-- A Lean name from its text (`Leanify.Torus.smoothT2`). -/
 def nameOfCodes (c : Codes) : Name :=
   ((Codes.toString c).splitOn ".").foldl (fun n s => Name.mkStr n s) Name.anonymous
+
+/-- A type with a parameter or a class: of a constant written for every type. -/
+private def generic : Ty → Bool
+  | .real | .prop | .base _ => false
+  | .fn a b => generic a || generic b
+  | _ => true
 
 /-- The model of a vocabulary, from the names of the Lean meanings of its base types and
 constants (`Vocab.typeLean`, `Vocab.constLean`): the declarations it names must be
@@ -266,7 +278,12 @@ def modelOfVocab (ns : Name) (V : Vocab) (d : Doc) : CommandElabM Expr := do
   let mut cs : Array Expr := #[]
   for i in [0:V.consts.length] do
     let l := V.constLean.getD i []
-    let c ← if Vocab.isDeclaredName l then opaqueConst (clean l) V.consts[i]!
+    -- (a constant written for every type has no value of one type: its place is kept, and
+    -- the translator states the terms that use it)
+    -- (also a relation of types, whose type is a statement: its types are in its classes)
+    let c ← if generic V.consts[i]! || ((V.constNeeds.lookup i).getD []).any generic then
+        pure (mkApp3 (Lean.mkConst ``Ty.default) baseE defaultE (toExpr (V.consts[i]!)))
+      else if Vocab.isDeclaredName l then opaqueConst (clean l) V.consts[i]!
       else lean s!"its constant {i} ({Codes.toString (V.constNames.getD i [])})" l
     cs := cs.push (mkApp4 (Lean.mkConst ``Sigma.mk [Level.zero, Level.zero]) (Lean.mkConst ``Ty)
       (mkApp (Lean.mkConst ``Ty.denote) baseE) (toExpr (V.consts[i]!)) c)
@@ -279,7 +296,8 @@ def modelOfVocab (ns : Name) (V : Vocab) (d : Doc) : CommandElabM Expr := do
     let c ← opaqueConst (defName d i) g.ty
     cs := cs.push (mkApp4 (Lean.mkConst ``Sigma.mk [Level.zero, Level.zero]) (Lean.mkConst ``Ty)
       (mkApp (Lean.mkConst ``Ty.denote) baseE) (toExpr g.ty) c)
-  pure (mkApp3 (Lean.mkConst ``Model.mk) baseE defaultE (listExpr valTy cs.toList))
+  let none_ := Expr.lam `k (Lean.mkConst ``Nat) (Lean.mkConst ``False) .default
+  pure (mkApp5 (Lean.mkConst ``Model.mk) baseE defaultE (listExpr valTy cs.toList) none_ none_)
 
 syntax (name := leanifySemantics) "#leanify_semantics " ident str (" with " ident)? : command
 
@@ -288,40 +306,95 @@ syntax (name := leanifySemantics) "#leanify_semantics " ident str (" with " iden
   let some rel := stx[2].isStrLit? | throwUnsupportedSyntax
   checkFresh ns rel
   let d ← nativeDoc ns rel
+  let V ← liftCoreM <| articleVocab ns
   -- the model of the vocabulary: the one given, or the one its constants name
-  let modelE ← match withClause stx[3] with
+  let vocabModelE ← match withClause stx[3] with
     | some v => do pure (Lean.mkConst (← liftCoreM <| realizeGlobalConstNoOverloadWithInfo v))
     | none => do
-      let V ← liftCoreM <| articleVocab ns
       if V.consts.isEmpty && V.types.isEmpty && (undefinedDefs V d).isEmpty then pure (Lean.mkConst ``Model.empty)
       else modelOfVocab ns V d
+  -- (the claims and definitions about types that the article binds are stated by the
+  -- translator; the model of the article has their statements beside the vocabulary's)
+  let anyTyped := d.typedDefs.any id || d.typedClaims.any id
+  let vocabModelName := if anyTyped then ns ++ `vocabModel else ns ++ `model
   try
     liftCoreM <| addDecl <| Declaration.defnDecl
-      { name := ns ++ `model, levelParams := [], type := Lean.mkConst ``Model, value := modelE,
+      { name := vocabModelName, levelParams := [], type := Lean.mkConst ``Model, value := vocabModelE,
         hints := ReducibilityHints.abbrev, safety := DefinitionSafety.safe }
   catch e =>
     throwError "the model of the vocabulary of {ns} is not well typed: a constant's Lean meaning does not \
       have the type the vocabulary gives it.\n{e.toMessageData}"
+  let M0 := Lean.mkConst vocabModelName
+  let consts ← liftTermElabM <| modelConsts M0
   let M := Lean.mkConst (ns ++ `model)
-  let consts ← liftTermElabM <| modelConsts M
+  let propE := mkSort Level.zero
+  let addDef (name : Name) (type value : Expr) : CommandElabM Unit :=
+    liftCoreM <| addDecl <| Declaration.defnDecl
+      { name, levelParams := [], type, value,
+        hints := ReducibilityHints.regular 0, safety := DefinitionSafety.safe }
   -- definitions as readable constants
-  let mut R : RCtx := ⟨M, consts, #[]⟩
+  let mut R : RCtx := ⟨M0, consts, #[]⟩
+  let mut C : Translate.Ctx := { vocab := V, tyVars := d.tyVars }
   let mut vals : Array Expr := #[]
   let baseE := mkApp (Lean.mkConst ``Model.base) M
   for i in [0:d.values.length] do
     let v := d.values[i]!
     let g := d.globs[i]!
     let name := ns ++ Name.mkSimple (defName d i)
-    let (ty, val) ← liftTermElabM do
-      let ty ← tyExpr M g.ty
-      let val ← readable R [] v
-      pure (ty, val)
+    if d.typedDefs.getD i false then
+      -- a definition about types that the article binds: it takes them as arguments
+      let (val, ty, tvs) ← try liftTermElabM <| Translate.definition C v catch e =>
+        throwError "the definition {defName d i} is about a type that the article binds, and its Lean \
+          statement could not be written: {e.toMessageData}\nits term: {Translate.showTm v}"
+      addDef name ty val
+      C := { C with globs := C.globs.push (Lean.mkConst name, tvs) }
+      R := { R with globs := R.globs.push (Lean.mkConst name) }
+      vals := vals.push (mkApp4 (Lean.mkConst ``Sigma.mk [Level.zero, Level.zero]) (Lean.mkConst ``Ty)
+        (mkApp (Lean.mkConst ``Ty.denote) baseE) (toExpr Ty.prop) (Lean.mkConst ``False))
+    else
+      let (ty, val) ← liftTermElabM do
+        let ty ← tyExpr M0 g.ty
+        let val ← readable R [] v
+        pure (ty, val)
+      addDef name ty val
+      C := { C with globs := C.globs.push (Lean.mkConst name, []) }
+      R := { R with globs := R.globs.push (Lean.mkConst name) }
+      vals := vals.push (mkApp4 (Lean.mkConst ``Sigma.mk [Level.zero, Level.zero]) (Lean.mkConst ``Ty)
+        (mkApp (Lean.mkConst ``Ty.denote) baseE) (toExpr g.ty) (Lean.mkConst name))
+  -- the statements that the translator writes: `wellDefinedI` of the definitions and
+  -- `meaningfulK`, `claimK` of the claims about types that the article binds
+  let stated (what : String) (t : Tm) (vars : List Codes := []) : CommandElabM Expr :=
+    -- (a claim with the letters of the article for the variables it binds first)
+    let shift := (t.freeTvarsVia (C.globs.toList.map (·.2))).length
+    let avoid : List Name := if vars.isEmpty then [] else (d.claims.flatMap fun cl => cl.vars.filterMap Translate.letterName).eraseDups
+    let Cn : Translate.Ctx := { C with names := Translate.claimNames C shift vars, avoid := avoid }
+    try liftTermElabM <| Translate.statement Cn (Translate.closed C t) catch e =>
+      throwError "{what} is about a type that the article binds, and its Lean statement could not be \
+        written: {e.toMessageData}\nits term: {Translate.showTm t}"
+  let mut typedDefProps : Array Expr := #[]
+  for i in [0:d.values.length] do
+    if d.typedDefs.getD i false then
+      let pn := ns ++ Name.mkSimple s!"wellDefined{i}"
+      addDef pn propE (← stated s!"the condition under which {defName d i} is well defined" (d.values[i]!).defined)
+      typedDefProps := typedDefProps.push (Lean.mkConst pn)
+    else typedDefProps := typedDefProps.push (Lean.mkConst ``False)
+  let mut typedClaimProps : Array Expr := #[]
+  for k in [0:d.claims.length] do
+    if d.typedClaims.getD k false then
+      let c := d.claims[k]!
+      let dn := ns ++ Name.mkSimple s!"meaningful{k}"
+      let cn := ns ++ Name.mkSimple s!"claim{k}"
+      addDef dn propE (← stated s!"what claim {k} needs to be meaningful" c.body.defined)
+      addDef cn propE (← stated s!"claim {k}" c.body c.vars)
+      typedClaimProps := typedClaimProps.push (mkAnd (Lean.mkConst dn) (Lean.mkConst cn))
+    else typedClaimProps := typedClaimProps.push (Lean.mkConst ``False)
+  if anyTyped then
     liftCoreM <| addDecl <| Declaration.defnDecl
-      { name, levelParams := [], type := ty, value := val,
-        hints := ReducibilityHints.regular 0, safety := DefinitionSafety.safe }
-    R := { R with globs := R.globs.push (Lean.mkConst name) }
-    vals := vals.push (mkApp4 (Lean.mkConst ``Sigma.mk [Level.zero, Level.zero]) (Lean.mkConst ``Ty)
-      (mkApp (Lean.mkConst ``Ty.denote) baseE) (toExpr g.ty) (Lean.mkConst name))
+      { name := ns ++ `model, levelParams := [], type := Lean.mkConst ``Model,
+        value := mkApp3 (Lean.mkConst ``Model.withTyped) M0
+          (listExpr propE typedClaimProps.toList) (listExpr propE typedDefProps.toList),
+        hints := ReducibilityHints.abbrev, safety := DefinitionSafety.safe }
+  R := { R with model := M }
   -- the environment of definition values
   let valTy := mkApp (Lean.mkConst ``Val) baseE
   let gList := listExpr valTy vals.toList
@@ -338,26 +411,22 @@ syntax (name := leanifySemantics) "#leanify_semantics " ident str (" with " iden
   -- well-definedness of each definition
   for i in [0:d.values.length] do
     let v := d.values[i]!
-    let p ← liftTermElabM do readable R [] v.defined
     let pn := ns ++ Name.mkSimple s!"wellDefined{i}"
-    liftCoreM <| addDecl <| Declaration.defnDecl
-      { name := pn, levelParams := [], type := mkSort Level.zero, value := p,
-        hints := ReducibilityHints.regular 0, safety := DefinitionSafety.safe }
+    unless d.typedDefs.getD i false do
+      let p ← liftTermElabM do readable R [] v.defined
+      addDef pn propE p
     let lhs := mkApp4 (Lean.mkConst ``Doc.welldef) M docE gE (mkNatLit i)
     kernelRefl (ns ++ Name.mkSimple s!"welldef{i}") (mkSort Level.zero) lhs (Lean.mkConst pn)
   -- claims
   for k in [0:d.claims.length] do
     let c := d.claims[k]!
-    let (pd, pc) ← liftTermElabM do
-      pure (← readable R [] c.body.defined, ← readable R [] c.body)
     let dn := ns ++ Name.mkSimple s!"meaningful{k}"
     let cn := ns ++ Name.mkSimple s!"claim{k}"
-    liftCoreM <| addDecl <| Declaration.defnDecl
-      { name := dn, levelParams := [], type := mkSort Level.zero, value := pd,
-        hints := ReducibilityHints.regular 0, safety := DefinitionSafety.safe }
-    liftCoreM <| addDecl <| Declaration.defnDecl
-      { name := cn, levelParams := [], type := mkSort Level.zero, value := pc,
-        hints := ReducibilityHints.regular 0, safety := DefinitionSafety.safe }
+    unless d.typedClaims.getD k false do
+      let (pd, pc) ← liftTermElabM do
+        pure (← readable R [] c.body.defined, ← readable R [] c.body)
+      addDef dn propE pd
+      addDef cn propE pc
     let lhs := mkApp4 (Lean.mkConst ``Doc.holds) M docE gE (mkNatLit k)
     kernelRefl (ns ++ Name.mkSimple s!"holds{k}") (mkSort Level.zero) lhs
       (mkAnd (Lean.mkConst dn) (Lean.mkConst cn))
@@ -367,7 +436,8 @@ syntax (name := leanifySemantics) "#leanify_semantics " ident str (" with " iden
   -- hypothesis that the proof refutes
   for k in [0:d.claims.length] do
     if d.hypsOf k == some k then
-      let p ← liftTermElabM do readable R [] (d.claims[k]!).body.hyps
+      let p ← if d.typedClaims.getD k false then stated s!"the hypotheses of claim {k}" (d.claims[k]!).body.hyps
+        else liftTermElabM do readable R [] (d.claims[k]!).body.hyps
       liftCoreM <| addDecl <| Declaration.defnDecl
         { name := ns ++ Name.mkSimple s!"satisfiable{k}", levelParams := [], type := mkSort Level.zero, value := p,
           hints := ReducibilityHints.regular 0, safety := DefinitionSafety.safe }

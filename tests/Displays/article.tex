@@ -1,0 +1,117 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Displays with what is written after them, and displays stated again by their reference
+% (docs/writing.md). The expected reading is check.txt.
+
+\section{A binder after a display}
+
+% `φ, \qquad x\in A`: the binder of the formula, where its letter is not bound.
+
+\begin{lemma}\label{in}
+We have
+\[ x^2\ge0, \qquad x\in\mathbb{R}. \]
+\end{lemma}
+
+\begin{lemma}\label{two}
+We have
+\[ x^2+y^2\ge2xy, \qquad x,y\in\mathbb{R}. \]
+\end{lemma}
+
+\begin{lemma}\label{forall}
+We have
+\[ |x|\ge0, \qquad \forall x\in\mathbb{R}. \]
+\end{lemma}
+
+% A bound alone: the binder of the formula, where its letter is not bound.
+
+\begin{lemma}\label{bound}
+We have
+\[ \frac1x>0, \qquad x>0. \]
+\end{lemma}
+
+% Where the letters are bound, the display has two formulas.
+
+\begin{lemma}\label{both}
+Let $a$ and $b$ be real numbers with $a\le b$ and $b\le a$. Then
+\[ a\le b, \qquad b\le a. \]
+\end{lemma}
+
+% In parentheses, and in words.
+
+\begin{lemma}\label{paren}
+We have
+\[ x^2+y^2\ge 2xy \quad (x,y\in\mathbb{R}). \]
+\end{lemma}
+
+\begin{lemma}\label{words}
+We have
+\[ x^2+1>0 \qquad\text{for all } x\in\mathbb{R}. \]
+\end{lemma}
+
+\begin{lemma}\label{if}
+We have
+\[ x^2\ge0 \quad\text{if } x\in\mathbb{R}. \]
+\end{lemma}
+
+% `The inequality DISPLAY holds.` is `We have DISPLAY.`
+
+\begin{lemma}\label{holds}
+The inequality
+\[ x^2+y^2\ge 2xy \quad (x,y\in\mathbb{R}) \]
+holds.
+\end{lemma}
+
+\section{A condition of a binder as a display}
+
+\begin{lemma}\label{satisfying}
+Let $u\colon\mathbb{R}\to\mathbb{R}$ be a function satisfying
+\[ u(x)\le x \qquad\text{for all } x\in\mathbb{R}. \]
+Then $u(0)\le0$.
+\end{lemma}
+
+\begin{lemma}\label{with}
+Let $u\colon\mathbb{R}\to\mathbb{R}$ be a function with
+\[ u(x)\le x, \qquad x\in\mathbb{R}. \]
+Then $u(1)\le1$.
+\end{lemma}
+
+\begin{lemma}\label{satisfying-inline}
+Let $u\colon\mathbb{R}\to\mathbb{R}$ be a function satisfying $u(x)\le x$ for all $x\in\mathbb{R}$. Then $u(2)\le2$.
+\end{lemma}
+
+\section{A display stated again by its reference}
+
+Let $h\colon\mathbb{R}\to\mathbb{R}$ be a function. We are interested in the condition
+\begin{equation}\label{eq:good}
+h(x)\ge1 \qquad\text{for all } x\in\mathbb{R}.
+\end{equation}
+
+% The display is about the `h` of the text, which the results have as a variable.
+
+\begin{lemma}\label{suppose}
+Suppose that \eqref{eq:good} holds. Then $h(0)\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{if-holds}
+If \eqref{eq:good} holds, then $h(1)\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{assume}
+Assume \eqref{eq:good}. Then $h(2)\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{conclusion}
+Let $x$ be a real number with $x^2\ge4$ and $x\ge0$. Then
+\begin{equation}\label{eq:two}
+x\ge2.
+\end{equation}
+\end{lemma}
+
+\begin{lemma}\label{again}
+Let $x$ be a real number with $x^2\ge4$ and $x\ge0$. Then \eqref{eq:two} holds.
+\end{lemma}
+
+\end{document}

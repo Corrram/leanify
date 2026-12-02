@@ -1,0 +1,16 @@
+tests/TypeDefs/findings.tex:29:50: warning: "central" is defined for $G$ with the structure `group`, and $X$ was bound without it: sentence not checked
+tests/TypeDefs/findings.tex:33:39: warning: $c$ is defined for $G$ with the structure `group`, and $M$ was bound without it: sentence not checked
+tests/TypeDefs/findings.tex:37:33: warning: "boolean" is defined for $R$ with the structure `ring`, and $X$ was bound without it: sentence not checked
+tests/TypeDefs/findings.tex:41:1: warning: a word of this noun phrase is said of a type with the structure `ring`, which this noun phrase does not give $X$: sentence not checked; X is then undefined at line 41
+tests/TypeDefs/findings.tex:45:21: warning: "domain" is a notion that the article defines for a type with the structure `ring`, which $G$ was bound without: sentence not checked
+tests/TypeDefs/findings.tex:49:28: warning: "central" is said of a number here, which is an element of $G$ and of $H$: name the element by a letter ($e\in H$ with $e=1$): sentence not checked
+tests/TypeDefs/findings.tex:53:34: warning: "boolean" is a notion of types that the article defines: it is said of a type that a sentence binds ($R$ is boolean, a boolean ring $R$): sentence not checked
+tests/TypeDefs/findings.tex:61:33: warning: Lemma of-the-subsets is only partly checked: Leanify cannot read 1 of its 2 sentences (line 61); docs/writing.md lists the forms it reads
+tests/TypeDefs/findings.tex:65:33: warning: Lemma of-the-points is only partly checked: Leanify cannot read 1 of its 2 sentences (line 65); docs/writing.md lists the forms it reads
+tests/TypeDefs/findings.tex:69:21: warning: Lemma of-the-elements is only partly checked: Leanify cannot read 1 of its 2 sentences (line 69); docs/writing.md lists the forms it reads
+tests/TypeDefs/findings.tex:76:1: warning: unbound variable: c: sentence not checked
+tests/TypeDefs/findings.tex:84:28: warning: this numeral is an element of several types that are bound here, and the words are said of the elements of more than one of them: say of which it is one (the neutral element $e$ of $G$): sentence not checked
+tests/TypeDefs/findings.tex:88:50: warning: "stable" needs the structure `group` on $X$, and $X$ was bound without it: bind it with that structure, or say in which structure that the article names it is meant: sentence not checked
+tests/TypeDefs/findings.tex: 5 definitions, 0 claims
+  results: 20 compiled, 11 failed, 3 prose (of 34)
+  all: 20 compiled, 11 failed, 3 prose (of 34)

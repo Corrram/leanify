@@ -1,0 +1,192 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[vocab={realfunctions,series}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Notation}
+
+We write $\Sigma(a)$ for the sum of the series with terms $a$.
+We write $G(q)$ for the sum of the geometric series with ratio $q$.
+We write $R(a)$ for the radius of convergence of the power series with coefficients $a$.
+We write $s_n(a)$ for the $n$th partial sum of the series with terms $a$.
+We write $a\ast b$ for the Cauchy product of $a$ and $b$.
+We write $P_a(x)$ for the sum of the power series with coefficients $a$ at $x$.
+We write $L(a)$ for the limit of the sequence $a$.
+We write $L^+(a)$ for the limit superior of the sequence $a$.
+For every real number $k$, let $g(k)\coloneqq 2^{-k}$.
+For every real number $k$, let $c(k)\coloneqq 1$.
+
+\section{Series}
+
+\begin{lemma}\label{absolute}
+Let $a:\mathbb{R}\to\mathbb{R}$ be a function. If $a$ is absolutely summable, then $a$ is summable.
+\end{lemma}
+
+\begin{lemma}\label{geometric}
+$g$ is summable, $\Sigma(g)=2$ and $G(\frac12)=2$.
+\end{lemma}
+
+\begin{lemma}\label{partial}
+Let $a:\mathbb{R}\to\mathbb{R}$ be a function. Then $s_0(a)=a(0)$ and $(a\ast c)(0)=a(0)$.
+\end{lemma}
+
+\begin{lemma}\label{square}
+Let $a:\mathbb{R}\to\mathbb{R}$ be a function. If $a$ is absolutely summable, then $a$ is square-summable.
+\end{lemma}
+
+\section{Power series and limits}
+
+\begin{lemma}\label{power}
+Let $x$ be a real number with $|x|<1$. Then $P_c(x)=\frac{1}{1-x}$, and $R(c)=1$.
+\end{lemma}
+
+\begin{lemma}\label{limit}
+Let $a:\mathbb{R}\to\mathbb{R}$ be a function. If $a$ is summable, then $L(a)=0$ and $L^+(a)=0$.
+\end{lemma}
+
+\section{Sequences}
+
+\begin{lemma}\label{terms}
+Let $(a_n)$ be a sequence of real numbers with $a_n>0$ for all $n$. Then $a_1>0$.
+\end{lemma}
+
+\begin{lemma}\label{sum-of-null}
+Let $(a_n)$ and $(b_n)$ be sequences of real numbers converging to $0$. Then $(a_n+b_n)$ converges to $0$.
+\end{lemma}
+
+\begin{lemma}\label{monotone-convergence}
+Let $(a_n)$ be a bounded increasing sequence of real numbers. Then $(a_n)$ converges.
+\end{lemma}
+
+\begin{lemma}\label{increasing}
+Let $(a_n)$ be a sequence of real numbers such that $a_n\le a_{n+1}$ for all $n$. Then $(a_n)$ is increasing.
+\end{lemma}
+
+\begin{lemma}\label{on-naturals}
+Let $a\colon\mathbb{N}\to\mathbb{R}$ be a function. If $a$ is strictly increasing, then $a$ is increasing.
+\end{lemma}
+
+\begin{lemma}\label{squares}
+Let $(a_n)$ be a sequence of positive real numbers. Then the sequence $(a_n^2)$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{series-converges}
+Let $a\colon\mathbb{N}\to\mathbb{R}$ be a function such that $\sum_{k=0}^\infty a_k$ converges. Then $a$ is bounded.
+\end{lemma}
+
+\begin{lemma}\label{bolzano-weierstrass}
+Every bounded sequence of real numbers has a convergent subsequence.
+\end{lemma}
+
+\section{Functions on intervals}
+
+\begin{lemma}\label{extreme-value}
+Let $a<b$ be real numbers and let $f\colon[a,b]\to\mathbb{R}$ be a continuous function. Then $f$ attains its maximum on $[a,b]$.
+\end{lemma}
+
+\begin{lemma}\label{continuous-at}
+Let $f$ be a real function continuous at $0$. If $f(0)>0$, then there is $\delta>0$ such that $f(x)>0$ for all $x\in(-\delta,\delta)$.
+\end{lemma}
+
+\begin{lemma}\label{zero-derivative}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function with $f'(x)=0$ for all $x$. Then $f(1)=f(0)$.
+\end{lemma}
+
+\begin{lemma}\label{intermediate-value}
+Let $f\colon[0,1]\to\mathbb{R}$ be continuous with $f(0)<0<f(1)$. Then there is $c\in(0,1)$ with $f(c)=0$.
+\end{lemma}
+
+\begin{lemma}\label{basel-converges}
+The series $\sum_{n=1}^\infty\frac{1}{n^2}$ converges.
+\end{lemma}
+
+\begin{lemma}\label{injective-monotone}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be an injective continuous function. Then $f$ is strictly monotone.
+\end{lemma}
+
+\begin{lemma}\label{even-function}
+Let $f$ be a function such that $f(x)=f(-x)$ for every real number $x$. Then $f(1)=f(-1)$.
+\end{lemma}
+
+\begin{lemma}\label{common-bound}
+If $a,b>0$ and $a+b=1$, then $ab\le\frac14$.
+\end{lemma}
+
+\begin{lemma}\label{implicit-length}
+Let $x_1,\ldots,x_n$ be positive real numbers with $n\ge1$. Then $x_1>0$.
+\end{lemma}
+
+\begin{lemma}\label{suppose-map}
+Suppose $f\colon\mathbb{R}\to\mathbb{R}$ is differentiable and $f'$ is bounded. Then $f$ is Lipschitz.
+\end{lemma}
+
+\begin{lemma}\label{convergent-bounded}
+Every convergent sequence is bounded.
+\end{lemma}
+
+\begin{lemma}\label{bare-limit}
+Let $(a_n)$ be a real sequence with $a_n\to0$. Then $(a_n)$ is bounded.
+\end{lemma}
+
+\begin{lemma}\label{as-limit}
+Let $(b_n)$ be a real sequence with $b_n\to1$ as $n\to\infty$. Then $(b_n)$ is bounded.
+\end{lemma}
+
+\begin{lemma}\label{suppose-term}
+Let $x$ be a real sequence. Suppose that $x_1>0$. Then $x_1\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{let-suppose-terms}
+Let $n\ge1$, let $x_1,\ldots,x_n\in\mathbb{R}$, and suppose that $x_1>0$. Then $x_1\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{every-converges}
+Every bounded monotone sequence converges.
+\end{lemma}
+
+\begin{lemma}\label{sum-of-limits}
+Let $(a_n)$ be a sequence with $a_n\to s$ and $(b_n)$ a sequence with $b_n\to t$. Then $a_n+b_n\to s+t$.
+\end{lemma}
+
+\begin{lemma}\label{bolzano-weierstrass}
+Every bounded sequence of real numbers has a convergent subsequence.
+\end{lemma}
+
+\begin{lemma}\label{absolutely}
+The series $\sum_{n=1}^\infty\frac{1}{n^2}$ converges absolutely.
+\end{lemma}
+
+\begin{lemma}\label{subsequences}
+Every subsequence of a convergent sequence of real numbers converges. Every subsequence of a bounded sequence of real numbers is bounded.
+\end{lemma}
+
+\begin{lemma}\label{bare-series}
+Let $(a_n)$ be a sequence of real numbers such that $\sum a_n$ converges. Then $a_n\to0$. Let $(b_n)$ and $(c_n)$ be sequences of real numbers with $0\le b_n\le c_n$ for all $n$. If $\sum c_n$ converges, then $\sum b_n$ converges. Let $(d_n)$ be a sequence of real numbers such that $\sum_n d_n$ converges absolutely. Then $\sum_n d_n$ converges.
+\end{lemma}
+
+\begin{lemma}\label{sequence-and-limit}
+Let $a$ be a real number and let $(a_n)$ be a sequence of real numbers converging to $a$. Then every subsequence of $(a_n)$ converges to $a$. Every convergent sequence $(u_n)$ of real numbers is bounded. For every sequence $(v_n)$ of real numbers with $v_n\to0$, $(v_n)$ is bounded.
+\end{lemma}
+
+\begin{lemma}\label{converges-if}
+A sequence of real numbers diverges if and only if it is not convergent. Let $(a_n)$ be an increasing sequence of real numbers. Then $(a_n)$ converges if and only if $(a_n)$ is bounded. Let $(b_n)$ be a sequence of real numbers. Then $(b_n)$ converges if $(b_n)$ is increasing and bounded.
+\end{lemma}
+
+\begin{lemma}\label{limit-letter}
+Let $(a_n)$ be a sequence of real numbers with $a_n\to a$. Then $(|a_n|)$ converges to $|a|$. Every Cauchy sequence of real numbers converges.
+\end{lemma}
+
+\begin{lemma}\label{series-binders}
+Let $\sum_{n=1}^\infty a_n$ be an absolutely convergent series. Then $\sum_{n=1}^\infty a_n$ converges. Let $\sum_{n=0}^\infty b_n$ be a convergent series. Then $b_n\to0$.
+\end{lemma}
+
+\begin{lemma}\label{sequence-without-noun}
+Let $a$ be convergent. Then $a$ is a Cauchy sequence.
+\end{lemma}
+
+\begin{lemma}\label{limits-without-bounds}
+Let $(a_n)$ and $(b_n)$ be convergent sequences. Then $\lim(a_n+b_n)=\lim a_n+\lim b_n$. Then $\lim_n 2a_n=2\lim a_n$.
+\end{lemma}
+
+\end{document}

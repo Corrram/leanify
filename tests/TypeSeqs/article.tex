@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Sequences of elements of a type that a sentence binds (docs/writing.md): `Let $(x_n)$ be a
+% sequence in $X$`, a function of the natural numbers, with Mathlib's convergence.
+
+\section{Sequences in a metric space}
+
+\begin{lemma}\label{convergentcauchy}
+Let $X$ be a metric space and let $(x_n)$ be a sequence in $X$. If $(x_n)$ is convergent, then $(x_n)$ is Cauchy.
+\end{lemma}
+
+\begin{lemma}\label{everyconvergent}
+Let $X$ be a metric space. Then every convergent sequence in $X$ is Cauchy.
+\end{lemma}
+
+\begin{lemma}\label{complete}
+Let $X$ be a complete metric space. Then every Cauchy sequence in $X$ converges.
+\end{lemma}
+
+\begin{lemma}\label{cauchybounded}
+Let $X$ be a metric space and let $(x_n)$ be a Cauchy sequence in $X$. Then $(x_n)$ is bounded.
+\end{lemma}
+
+\begin{lemma}\label{subsequence}
+Let $X$ be a compact metric space and let $(x_n)$ be a sequence in $X$. Then $(x_n)$ has a convergent subsequence.
+\end{lemma}
+
+\begin{lemma}\label{distance}
+Let $X$ be a metric space, let $(x_n)$ be a sequence in $X$ and let $a\in X$. Then $(x_n)$ converges to $a$ if and only if $d(x_n,a)\to0$.
+\end{lemma}
+
+\begin{lemma}\label{epsilon}
+Let $X$ be a metric space, let $(x_n)$ be a sequence in $X$ and let $a\in X$. If $x_n\to a$, then for every $\varepsilon>0$ there is a positive integer $N$ such that $d(x_n,a)<\varepsilon$ for all $n\ge N$.
+\end{lemma}
+
+\begin{lemma}\label{banach}
+Let $X$ be a Banach space. Then every Cauchy sequence in $X$ converges.
+\end{lemma}
+
+\section{Limits in a topological space}
+
+\begin{lemma}\label{constant}
+Let $X$ be a topological space, let $(x_n)$ be a sequence in $X$ and let $a\in X$. If $x_n=a$ for every $n$, then $(x_n)$ converges to $a$.
+\end{lemma}
+
+\begin{lemma}\label{unique}
+Let $X$ be a Hausdorff space, let $(x_n)$ be a sequence in $X$ and let $a,b\in X$. If $x_n\to a$ and $x_n\to b$, then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{continuous}
+Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be a continuous map, let $(x_n)$ be a sequence in $X$ and let $a\in X$. If $x_n\to a$, then $f(x_n)\to f(a)$.
+\end{lemma}
+
+\begin{lemma}\label{closed}
+Let $X$ be a topological space, let $A$ be a closed subset of $X$, let $(x_n)$ be a sequence in $A$ and let $a\in X$. If $x_n\to a$ as $n\to\infty$, then $a\in A$.
+\end{lemma}
+
+\begin{lemma}\label{limit}
+Let $X$ be a metric space, let $(x_n)$ be a sequence of points of $X$ and let $a$ be a limit of $(x_n)$. Then $(x_n)$ is Cauchy.
+\end{lemma}
+
+\begin{lemma}\label{lim}
+Let $X$ be a Hausdorff space, let $(x_n)$ be a sequence in $X$ and let $a\in X$. If $\lim_{n\to\infty}x_n=a$, then $(x_n)$ is convergent.
+\end{lemma}
+
+\section{Sequences in a normed space}
+
+\begin{lemma}\label{sum}
+Let $X$ be a normed space, let $(x_n)$ and $(y_n)$ be sequences in $X$ and let $a,b\in X$. If $x_n\to a$ and $y_n\to b$, then $x_n+y_n\to a+b$.
+\end{lemma}
+
+\begin{lemma}\label{norm}
+Let $X$ be a normed space and let $(x_n)$ be a sequence in $X$. If $x_n\to0$, then $\|x_n\|\to0$.
+\end{lemma}
+
+\end{document}
