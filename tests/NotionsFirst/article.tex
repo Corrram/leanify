@@ -13,6 +13,10 @@
 Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v\in V$. Suppose that every $u\in V$ is covered. Then $v$ is covered.
 \end{lemma}
 
+\begin{lemma}\label{smallnofacet}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $s\in K$. If $s$ is small, then $s$ is not a facet.
+\end{lemma}
+
 \begin{lemma}\label{freeornot}
 Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v\in V$. If $v$ is covered, then $v$ is not free.
 \end{lemma}
@@ -22,8 +26,9 @@ Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be
 
 \begin{leanifynotions}
 
-% A paragraph of plain text in the block is one definition: no environment is needed.
-Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. An element $\sigma$ of $K$ is called a \emph{facet} if there is no $\tau\in K$ with $\sigma\subseteq\tau$ and $\sigma\ne\tau$.
+% A paragraph of plain text in the block is read as a definition: no environment is
+% needed, and its sentences may define several notions, one after the other.
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. An element $\sigma$ of $K$ is called a \emph{facet} if there is no $\tau\in K$ with $\sigma\subseteq\tau$ and $\sigma\ne\tau$. An element $\sigma$ of $K$ is called \emph{small} if there is $\tau\in K$ with $\sigma\subseteq\tau$ and $\sigma\ne\tau$.
 
 % An environment in the block is read as it is.
 \begin{definition}

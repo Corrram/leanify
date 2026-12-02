@@ -784,9 +784,12 @@ We write $\lambda(E)$ for the Lebesgue measure of a set $E$.
 
 The lines between `\begin{leanifynotions}` and `\end{leanifynotions}` are read first,
 wherever they stand, and the rest of the article after them, in its order. **Each
-paragraph of plain text in the block is one definition**: it needs no environment (a
+paragraph of plain text in the block is read as a definition**: it needs no environment (a
 display or a list inside the paragraph belongs to it), and its sentences are read as
-those of a `definition` are, the context first (`Let $V$ be …`) and then the notion. A
+those of a `definition` are, the context first (`Let $V$ be …`) and then the notion.
+A paragraph may define several notions, one sentence after the other (`A … is called an
+\emph{exponent} of … if …. We say that … \emph{bounds} … if ….`); a notion takes of the
+context what its own sentence names. A
 `definition`, or a lemma about the notions, may stand in the block as an environment too;
 a heading (`\subsection{…}`) is passed over. Text that defines nothing belongs before or
 after the block: inside, it is a definition that is not read, and is reported.

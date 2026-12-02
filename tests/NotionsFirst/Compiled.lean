@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def NotionsFirst.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article NotionsFirst "article.tex" "fnv1a64:4cfaf54691f248b1" with NotionsFirst.vocabulary
+#leanify_article NotionsFirst "article.tex" "fnv1a64:2e862547a08097b4" with NotionsFirst.vocabulary
