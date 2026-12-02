@@ -536,6 +536,10 @@ except a notion whose meanings take arguments of different types, which the type
 | set of complex numbers | $\mathbb{C}$ → Prop | (Mathlib `Set ℂ`) |
 | polynomial with complex coefficients | $\mathbb{C}$ → $\mathbb{C}$ | a polynomial function `z ↦ p(z)` for some `p ∈ ℂ[X]` (Mathlib `Polynomial.eval`) |
 | complex polynomial | $\mathbb{C}$ → $\mathbb{C}$ | a polynomial with complex coefficients (Mathlib `Polynomial ℂ`) |
+| nontrivial zero $x$ of the riemann zeta function | $\mathbb{C}$ | `ζ(ρ) = 0`, and `ρ` is none of `-2, -4, …` (Mathlib `riemannZeta`, as in `RiemannHypothesis`) |
+| nontrivial zero $x$ of $\zeta$ | $\mathbb{C}$ | a nontrivial zero of the Riemann zeta function |
+| zero $x$ of the riemann zeta function | $\mathbb{C}$ | `ρ ≠ 1` with `ζ(ρ) = 0` |
+| zero $x$ of $\zeta$ | $\mathbb{C}$ | `ρ ≠ 1` with `ζ(ρ) = 0` |
 | domain in $\mathbb{C}$ | $\mathbb{C}$ → Prop | an open connected set of complex numbers |
 
 | Adjective or phrase | Of | Meaning |
@@ -552,6 +556,8 @@ except a notion whose meanings take arguments of different types, which the type
 | with a complex root | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some complex number `z` (also `has a complex root`) |
 | nonzero | $\mathbb{C}$ | `z ≠ 0` |
 | real | $\mathbb{C}$ | `Im z = 0` |
+| on the critical line | $\mathbb{C}$ | `Re z = 1/2` |
+| in the critical strip | $\mathbb{C}$ | `0 < Re z < 1` |
 | of modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
 | with modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
 | without zeros | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) ≠ 0` for every complex number `z` (also `has no zeros`) |
@@ -560,6 +566,7 @@ except a notion whose meanings take arguments of different types, which the type
 
 | Adjective | Of | Meaning |
 | --- | --- | --- |
+| on the critical line | $\mathbb{C}$ | `Re z = 1/2` |
 | holomorphic [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | on the domain of its signature, or on the set after `on` (Mathlib `DifferentiableOn ℂ`) |
 | bounded [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | `‖f(z)‖ ≤ M` on the domain |
 | constant [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | the same value at any two points of the domain |
@@ -586,6 +593,7 @@ except a notion whose meanings take arguments of different types, which the type
 | $\Im$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\operatorname{Im}$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\exp$ | $\mathbb{C}$ | `Complex.exp z` (also `e^{z}`) |
+| $\zeta$ | $\mathbb{C}$ | the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`) |
 | $'{x}$ | $\mathbb{C}$ → $\mathbb{C}$ | `f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\colon U\to\mathbb{C}`) |
 | $\sum_{k=a}^{b}$ | $\mathbb{C}$ | `∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |
 | $\prod_{k=a}^{b}$ | $\mathbb{C}$ | `∏ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |
@@ -4849,6 +4857,10 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | set of complex numbers | $\mathbb{C}$ → Prop | (Mathlib `Set ℂ`) |
 | polynomial with complex coefficients | $\mathbb{C}$ → $\mathbb{C}$ | a polynomial function `z ↦ p(z)` for some `p ∈ ℂ[X]` (Mathlib `Polynomial.eval`) |
 | complex polynomial | $\mathbb{C}$ → $\mathbb{C}$ | a polynomial with complex coefficients (Mathlib `Polynomial ℂ`) |
+| nontrivial zero $x$ of the riemann zeta function | $\mathbb{C}$ | `ζ(ρ) = 0`, and `ρ` is none of `-2, -4, …` (Mathlib `riemannZeta`, as in `RiemannHypothesis`) |
+| nontrivial zero $x$ of $\zeta$ | $\mathbb{C}$ | a nontrivial zero of the Riemann zeta function |
+| zero $x$ of the riemann zeta function | $\mathbb{C}$ | `ρ ≠ 1` with `ζ(ρ) = 0` |
+| zero $x$ of $\zeta$ | $\mathbb{C}$ | `ρ ≠ 1` with `ζ(ρ) = 0` |
 | domain in $\mathbb{C}$ | $\mathbb{C}$ → Prop | an open connected set of complex numbers |
 | random vector | $\mathrm{RVec}$ | a function of the outcome, on `[0,1]` with Lebesgue measure, into the real vectors of one dimension, with measurable coordinates (Mathlib `Measurable`) |
 
@@ -4898,6 +4910,8 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | with a complex root | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) = 0` for some complex number `z` (also `has a complex root`) |
 | nonzero | $\mathbb{C}$ | `z ≠ 0` |
 | real | $\mathbb{C}$ | `Im z = 0` |
+| on the critical line | $\mathbb{C}$ | `Re z = 1/2` |
+| in the critical strip | $\mathbb{C}$ | `0 < Re z < 1` |
 | of modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
 | with modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
 | without zeros | $\mathbb{C}$ → $\mathbb{C}$ | `f(z) ≠ 0` for every complex number `z` (also `has no zeros`) |
@@ -4916,6 +4930,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 
 | Adjective | Of | Meaning |
 | --- | --- | --- |
+| on the critical line | $\mathbb{C}$ | `Re z = 1/2` |
 | holomorphic [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | on the domain of its signature, or on the set after `on` (Mathlib `DifferentiableOn ℂ`) |
 | bounded [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | `‖f(z)‖ ≤ M` on the domain |
 | constant [on $A$] | $\mathbb{C}$ → $\mathbb{C}$ | the same value at any two points of the domain |
@@ -5014,6 +5029,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | $\Im$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\operatorname{Im}$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\exp$ | $\mathbb{C}$ | `Complex.exp z` (also `e^{z}`) |
+| $\zeta$ | $\mathbb{C}$ | the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`) |
 | $'{x}$ | $\mathbb{C}$ → $\mathbb{C}$ | `f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\colon U\to\mathbb{C}`) |
 | $\sum_{k=a}^{b}$ | $\mathbb{C}$ | `∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |
 | $\prod_{k=a}^{b}$ | $\mathbb{C}$ | `∏ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |

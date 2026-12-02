@@ -21,7 +21,12 @@ Mathlib by `Leanify.Complex.model` (`Leanify/Library/ComplexModel.lean`).
 * `z+w`, `z-w`, `zw`, `z/w` (defined for `w\ne0`), `-z`, `z^n` (for a natural number
   `n`), `|z|` (the modulus `‖z‖`), `\overline{z}` and `\bar z` (the conjugate),
   `\operatorname{Re}`, `\Re`, `\operatorname{Im}`, `\Im`, `\exp` and `e^{z}`
-  (`Complex.exp`), and finite sums and products `\sum_{k=a}^{b}`, `\prod_{k=a}^{b}`.
+  (`Complex.exp`), and finite sums and products `\sum_{k=a}^{b}`, `\prod_{k=a}^{b}`;
+* the Riemann zeta function of a complex number, `\zeta(s)` for `s\ne1` (Mathlib
+  `riemannZeta`, the analytic continuation), `zero of $\zeta$`, `nontrivial zero of the
+  Riemann zeta function` (a zero that is none of `-2, -4, …`, as in Mathlib's
+  `RiemannHypothesis`), and complex numbers `on the critical line` (`Re z = 1/2`, also `is on the
+  critical line`) and, after the noun, `in the critical strip` (`0 < Re z < 1`).
 
 There is no order on `ℂ`: `z\le w` is refused with a finding.
 
@@ -60,6 +65,8 @@ def openSet : Nat := 19
 def connectedSet : Nat := 20
 def hasDerivAt : Nat := 21
 def polyC : Nat := 22
+def zeta : Nat := 23
+def nontrivialZero : Nat := 24
 end Const
 open Const in
 
@@ -70,12 +77,12 @@ def vocab : Vocab where
     .real ⟶ .real ⟶ (.real ⟶ C) ⟶ C, .real ⟶ .real ⟶ (.real ⟶ C) ⟶ C,
     (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop,
     (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ .prop, (C ⟶ .prop) ⟶ .prop,
-    (C ⟶ C) ⟶ C ⟶ C ⟶ .prop, (C ⟶ C) ⟶ .prop]
+    (C ⟶ C) ⟶ C ⟶ C ⟶ .prop, (C ⟶ C) ⟶ .prop, C ⟶ C, C ⟶ .prop]
   constNames := [w!"", w!"+", w!"-", w!"\\cdot", w!"/", w!"-", w!"^", w!"\\lvert #\\rvert",
     w!"\\overline{#}", w!"\\operatorname{Re}(#)", w!"\\operatorname{Im}(#)", w!"\\exp(#)",
     w!"\\mathrm{i}", w!"\\sum", w!"\\prod", w!"\\operatorname{Entire}", w!"\\operatorname{Holomorphic}",
     w!"\\operatorname{Bounded}", w!"\\operatorname{Constant}", w!"\\operatorname{Open}", w!"\\operatorname{Connected}",
-    w!"\\operatorname{HasDerivAt}", w!"\\operatorname{Polynomial}"]
+    w!"\\operatorname{HasDerivAt}", w!"\\operatorname{Polynomial}", w!"\\zeta(#)", w!"\\operatorname{NontrivialZero}"]
   constLean := [w!"Leanify.Complex.Lean.ofReal", w!"Leanify.Complex.Lean.add", w!"Leanify.Complex.Lean.sub",
     w!"Leanify.Complex.Lean.mul", w!"Leanify.Complex.Lean.div", w!"Leanify.Complex.Lean.neg",
     w!"Leanify.Complex.powNat", w!"Leanify.Complex.Lean.abs", w!"Leanify.Complex.Lean.conj",
@@ -83,7 +90,7 @@ def vocab : Vocab where
     w!"Leanify.Complex.finSum", w!"Leanify.Complex.finProd", w!"Leanify.Complex.Entire",
     w!"Leanify.Complex.HolomorphicOn", w!"Leanify.Complex.BoundedOn", w!"Leanify.Complex.ConstantOn",
     w!"Leanify.Complex.OpenSet", w!"Leanify.Complex.ConnectedSet", w!"Leanify.Complex.HasDerivAtC",
-    w!"Leanify.Complex.PolyC"]
+    w!"Leanify.Complex.PolyC", w!"Leanify.Complex.zeta", w!"Leanify.Complex.NontrivialZero"]
   typeLean := [(w!"Complex", w!"Leanify.Complex.Lean.zero")]
   modules := [w!"Leanify.Library.ComplexModel"]
   nouns := [
@@ -99,6 +106,17 @@ def vocab : Vocab where
       pred := .const polyC, doc := "a polynomial function `z ↦ p(z)` for some `p ∈ ℂ[X]` (Mathlib `Polynomial.eval`)" },
     { sing := phrase!"complex polynomial", plural := phrase!"complex polynomials", ty := C ⟶ C,
       pred := .const polyC, doc := "a polynomial with complex coefficients (Mathlib `Polynomial ℂ`)" },
+    { sing := phrase!"nontrivial zero $v$ of the Riemann zeta function", plural := phrase!"nontrivial zeros $v$ of the Riemann zeta function",
+      ty := C, pred := .const nontrivialZero,
+      doc := "`ζ(ρ) = 0`, and `ρ` is none of `-2, -4, …` (Mathlib `riemannZeta`, as in `RiemannHypothesis`)" },
+    { sing := phrase!"nontrivial zero $v$ of $\\zeta$", plural := phrase!"nontrivial zeros $v$ of $\\zeta$",
+      ty := C, pred := .const nontrivialZero, doc := "a nontrivial zero of the Riemann zeta function" },
+    { sing := phrase!"zero $v$ of the Riemann zeta function", plural := phrase!"zeros $v$ of the Riemann zeta function", ty := C,
+      pred := close (lamT C (fun _ => tt) fun z => and (ne z (app (const ofReal) (num 1))) (eq (app (const zeta) z) (app (const ofReal) (num 0)))),
+      doc := "`ρ ≠ 1` with `ζ(ρ) = 0`" },
+    { sing := phrase!"zero $v$ of $\\zeta$", plural := phrase!"zeros $v$ of $\\zeta$", ty := C,
+      pred := close (lamT C (fun _ => tt) fun z => and (ne z (app (const ofReal) (num 1))) (eq (app (const zeta) z) (app (const ofReal) (num 0)))),
+      doc := "`ρ ≠ 1` with `ζ(ρ) = 0`" },
     { sing := phrase!"domain in $\\mathbb{C}$", plural := phrase!"domains in $\\mathbb{C}$", ty := C ⟶ .prop,
       pred := close (lamT (C ⟶ .prop) (fun _ => tt) fun u => and (app (const openSet) u) (app (const connectedSet) u)),
       doc := "an open connected set of complex numbers" }]
@@ -138,6 +156,11 @@ def vocab : Vocab where
       pred := close (lamT C (fun _ => tt) fun z => not (eq z (app (const ofReal) (num 0)))), doc := "`z ≠ 0`" },
     { phrase := phrase!"real", prenominal := true, ty := C,
       pred := close (lamT C (fun _ => tt) fun z => eq (app (const im) z) (num 0)), doc := "`Im z = 0`" },
+    { phrase := phrase!"on the critical line", prenominal := false, ty := C,
+      pred := close (lamT C (fun _ => tt) fun z => eq (app (const re) z) (div (num 1) (num 2))), doc := "`Re z = 1/2`" },
+    { phrase := phrase!"in the critical strip", prenominal := false, ty := C,
+      pred := close (lamT C (fun _ => tt) fun z => and (lt (num 0) (app (const re) z)) (lt (app (const re) z) (num 1))),
+      doc := "`0 < Re z < 1`" },
     { phrase := phrase!"of modulus $v$", prenominal := false, ty := C,
       pred := close (lamR fun r => lamT C (fun _ => tt) fun z => eq (app (const abs) z) r), doc := "`|z| = r`" },
     { phrase := phrase!"with modulus $v$", prenominal := false, ty := C,
@@ -149,6 +172,8 @@ def vocab : Vocab where
     { phrase := phrase!"connected", prenominal := true, ty := C ⟶ .prop, pred := .const connectedSet,
       doc := "nonempty, and connected (Mathlib `IsConnected`)" }]
   adjectives := [
+    { words := [w!"on", w!"the", w!"critical", w!"line"], ty := C,
+      pred := close (lamT C (fun _ => tt) fun z => eq (app (const re) z) (div (num 1) (num 2))), doc := "`Re z = 1/2`" },
     { words := [w!"holomorphic"], ty := C ⟶ C, onDomain := true,
       pred := close (lamT (C ⟶ C) (fun _ => tt) fun f => lamT (C ⟶ .prop) (fun _ => tt) fun d => app2 (const holomorphicOn) d f),
       doc := "on the domain of its signature, or on the set after `on` (Mathlib `DifferentiableOn ℂ`)" },
@@ -169,6 +194,8 @@ def vocab : Vocab where
     ⟨C, .fn w!"\\Re", re, "the real part `z.re`", none⟩, ⟨C, .fn w!"Re", re, "the real part `z.re`", none⟩,
     ⟨C, .fn w!"\\Im", im, "the imaginary part `z.im`", none⟩, ⟨C, .fn w!"Im", im, "the imaginary part `z.im`", none⟩,
     ⟨C, .fn w!"\\exp", exp, "`Complex.exp z` (also `e^{z}`)", none⟩,
+    ⟨C, .fn w!"\\zeta", zeta, "the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`)",
+      some (close <| lamT C (fun _ => tt) fun z => not (eq z (app (const ofReal) (num 1))))⟩,
     ⟨C ⟶ C, .decor w!"'", hasDerivAt, "`f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\\colon U\\to\\mathbb{C}`)", none⟩,
     ⟨C, .sum, sum, "`∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k`", none⟩, ⟨C, .prod, prod, "`∏ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k`", none⟩]
   symbols := [

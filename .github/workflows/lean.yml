@@ -1,6 +1,8 @@
 name: Leanify
 on:
+  # (a branch with a pull request is checked once, by the pull request, not by its pushes too)
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -42,8 +44,10 @@ jobs:
         run: bash scripts/ci.sh clean
   # The audit is the longest part (the kernel evaluates the compiler on every article, each
   # on its own), and it needs the compiler alone, not the certificates. It runs beside the
-  # build, in parts: `SHARD=K/N` of scripts/ci.sh is every N-th article. More parts: a
-  # longer list here and the same number after the slash.
+  # build, in parts: `SHARD=K/N` of scripts/ci.sh is every N-th article, from the longest to
+  # the shortest. More parts: a longer list here and the same number after the slash.
+  # An audit that passed is not run again while nothing that it reads has changed
+  # (`audit_keys` of scripts/ci.sh): the cache keeps the keys of the audits that passed.
   audit:
     runs-on: ubuntu-latest
     strategy:
@@ -59,5 +63,17 @@ jobs:
           use-mathlib-cache: 'true'
       - name: Build the checker
         run: lake build leanify
+      - name: The audits that passed before
+        uses: actions/cache/restore@v4
+        with:
+          path: .audit-cache
+          key: audit-${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: audit-${{ matrix.part }}-
       - name: The kernel evaluates the compiler on the articles (the audit, part ${{ matrix.part }} of 6)
-        run: SHARD=${{ matrix.part }}/6 bash scripts/ci.sh audit
+        run: SHARD=${{ matrix.part }}/6 AUDIT_CACHE=.audit-cache bash scripts/ci.sh audit
+      - name: Keep the audits that passed
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .audit-cache
+          key: audit-${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}

@@ -263,7 +263,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "TupleNouns",
- "leanify": "0.9.0",
+ "leanify": "0.10.0",
  "justifications": "TupleNouns.Proofs",
  "definitions": [],
  "claims":

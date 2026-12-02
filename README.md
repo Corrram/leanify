@@ -2,28 +2,36 @@
 
 **[Documentation, tutorial and live demo](https://corrram.github.io/leanify/)**
 
-One LaTeX source, read twice: typeset as the paper you submit, and compiled by
-Lean into kernel-checked statements and proofs.
+**Leanify verifies the paper itself.** It reads the LaTeX source of a mathematical
+article, sentence by sentence, as Lean statements, and Lean's kernel checks them and
+their proofs. What is verified is the text a referee reads, not a formalization that
+someone wrote beside it.
 
-1. **Compile the article as it is**, with `\usepackage{leanify}`: every sentence of a
-   result without a single reading, and every undefined symbol, is a LaTeX warning at its
-   line.
-2. **Remove the ambiguities**, with small edits. The article stays ordinary mathematical
-   English, and you can read what each theorem says formally.
-3. **Have the statements proved**, by you or by a model: Lean accepts a proof or it does
-   not, and a theorem that is false as stated is refuted.
+A formalization today is a second document: the theorems are stated again by hand in
+Lean, and a reader has to trust that the Lean statement says what the paper says.
+Leanify closes that gap.
 
-The first two steps need no knowledge of Lean:
-[quick start](https://corrram.github.io/leanify/quickstart/).
+* **The printed text fixes the meaning.** Every sentence that Leanify reads has exactly
+  one reading, and you can look at it: `leanify check --claims` prints each claim as a
+  formula, and the report has its Lean statement.
+* **It never guesses.** A sentence with two readings, a symbol that is not defined, a
+  condition that is missing: each is a LaTeX warning at its line, and nothing is asserted
+  about that sentence.
+* **Lean decides.** A proof is accepted by the kernel or it is not, a step may use only
+  the results it cites, and a theorem that is false as stated is refuted.
 
-Leanify compiles an ordinary mathematical article, written in good
-mathematical English, to Lean. Every symbol must be defined in the article
-before it is used, every sentence has one fixed reading, and a proof step may
-use only the results it cites. The kernel checks the readable Lean form of
-every definition and claim, every justification and the final certificate; the
-compilation of the file takes a second, and `leanify audit` has the kernel check
-that too. There is no second, hand-written formal version that
-could drift away from the paper.
+The work is three steps, and the first two need no knowledge of Lean
+([quick start](https://corrram.github.io/leanify/quickstart/)).
+
+1. **Compile the article as it is**, with `\usepackage{leanify}`, and see which sentences
+   are read.
+2. **Remove the ambiguities** with small edits. The article stays ordinary mathematical
+   English; notions that Leanify lacks can be defined in an appendix.
+3. **Have the statements proved**, by you or by a model. The certificate comes with a
+   report that says, result by result, what is verified and what is assumed.
+
+The compilation of an article takes a second, and `leanify audit` has the kernel check
+the compiler's work on it too.
 
 ```latex
 Define $f:(0,\infty)\to\mathbb{R}$ by $f(x)\coloneqq x+\frac1x$.
