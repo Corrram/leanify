@@ -170,6 +170,8 @@ example : (((Complex) → Prop) → Prop) := Leanify.Complex.OpenSet
 example : (((Complex) → Prop) → Prop) := Leanify.Complex.ConnectedSet
 example : (((Complex) → (Complex)) → ((Complex) → ((Complex) → Prop))) := Leanify.Complex.HasDerivAtC
 example : (((Complex) → (Complex)) → Prop) := Leanify.Complex.PolyC
+example : ((Complex) → (Complex)) := Leanify.Complex.zeta
+example : ((Complex) → Prop) := Leanify.Complex.NontrivialZero
 
 /-! ## `hyperbolic` -/
 

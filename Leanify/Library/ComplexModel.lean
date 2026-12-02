@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Topology.Connected.Basic
+import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 /-! # The meaning of the complex numbers
 
@@ -47,6 +48,20 @@ def HasDerivAtC (f : ℂ → ℂ) (d z : ℂ) : Prop := HasDerivAt f d z
 /-- A polynomial function with complex coefficients: the evaluation of a polynomial of
 `ℂ[X]` (Mathlib `Polynomial.eval`). -/
 def PolyC (f : ℂ → ℂ) : Prop := ∃ p : Polynomial ℂ, ∀ z, f z = p.eval z
+
+/-! ### The Riemann zeta function -/
+
+/-- The Riemann zeta function of a complex number (Mathlib `riemannZeta`, the analytic
+continuation of `∑ n^{-s}`). Leanify asks that `s ≠ 1`, where it has a pole. -/
+noncomputable def zeta (s : ℂ) : ℂ := riemannZeta s
+/-- A nontrivial zero of the Riemann zeta function: a zero that is none of the trivial
+zeros `-2, -4, …` (and is not `1`, where the function has a pole), as in Mathlib's
+`RiemannHypothesis`. -/
+def NontrivialZero (s : ℂ) : Prop := riemannZeta s = 0 ∧ (¬∃ n : ℕ, s = -2 * (n + 1)) ∧ s ≠ 1
+
+/-- Mathlib's `RiemannHypothesis` says that every nontrivial zero is on the critical line. -/
+theorem riemannHypothesis_iff : RiemannHypothesis ↔ ∀ s, NontrivialZero s → s.re = 1 / 2 :=
+  ⟨fun h s hs => h s hs.1 hs.2.1 hs.2.2, fun h s h0 hn h1 => h s ⟨h0, hn, h1⟩⟩
 
 /-! The meanings of the constants, by name (`Complex.vocab.constLean`). -/
 namespace Lean
@@ -92,6 +107,8 @@ noncomputable def model : Model where
     ⟨(C ⟶ .prop) ⟶ .prop, OpenSet⟩,
     ⟨(C ⟶ .prop) ⟶ .prop, ConnectedSet⟩,
     ⟨(C ⟶ C) ⟶ C ⟶ C ⟶ .prop, HasDerivAtC⟩,
-    ⟨(C ⟶ C) ⟶ .prop, PolyC⟩]
+    ⟨(C ⟶ C) ⟶ .prop, PolyC⟩,
+    ⟨C ⟶ C, zeta⟩,
+    ⟨C ⟶ .prop, NontrivialZero⟩]
 
 end Leanify.Complex

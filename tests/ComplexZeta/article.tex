@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={complex}]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\begin{document}
+
+\section{The zeros of the zeta function}
+
+\begin{conjecture}[Riemann hypothesis]\label{conj:rh}
+For every nontrivial zero $\rho$ of the Riemann zeta function, we have $\operatorname{Re}\rho=\frac12$.
+\end{conjecture}
+
+\begin{conjecture}\label{conj:line}
+Every nontrivial zero of $\zeta$ is on the critical line.
+\end{conjecture}
+
+\begin{theorem}\label{thm:strip}
+For every nontrivial zero $\rho$ of $\zeta$, we have $0<\operatorname{Re}\rho<1$.
+Every zero of $\zeta$ in the critical strip is a nontrivial zero of $\zeta$.
+\end{theorem}
+
+\begin{theorem}\label{thm:nozero}
+For every $s\in\mathbb{C}$ with $\operatorname{Re}s>1$, we have $\zeta(s)\ne0$.
+\end{theorem}
+
+\begin{lemma}\label{lem:box}
+Let $\rho\in\mathbb{C}$ with $\rho\ne1$.
+Suppose that $\zeta(\rho)=0$ and $\frac12<\operatorname{Re}\rho<1$.
+Then $\zeta(1-\rho)=0$.
+\end{lemma}
+
+\begin{lemma}\label{lem:conj}
+Let $\rho$ be a zero of $\zeta$.
+Then $\zeta(1-\rho)=0$ or $\rho$ is real.
+\end{lemma}
+
+\end{document}
