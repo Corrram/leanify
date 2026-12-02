@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:703f81d99a343bdd`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:d6b9f3b182fcc1e9`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 58 read from the article: 0 derived in the text from the claims they cite, 58 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 61 read from the article: 0 derived in the text from the claims they cite, 61 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 115 of 115 are read. Of the 115 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 121 of 121 are read. Of the 121 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -69,6 +69,9 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:703f81d99a343bdd`, e
 | lemma `order-closed` | 239 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `directed-set` | 243 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `strongly-measurable` | 247 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `succ-ge` | 251 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `succ-mono` | 255 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `pred-le` | 259 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

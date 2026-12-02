@@ -674,6 +674,7 @@ except a notion whose meanings take arguments of different types, which the type
 | sum of the digits of $a$ in base $b$ | ℝ → ℝ → ℝ | (Mathlib `(Nat.digits b n).sum`) |
 | primorial of $a$ | ℝ → ℝ | the product of the primes `≤ n` (Mathlib `primorial`) |
 | jacobi symbol of $a$ over $b$ | ℝ → ℝ → ℝ | `(a/n)` for an integer `a` and an odd positive integer `n` (Mathlib `jacobiSym`) |
+| ackermann function of $a$ and $b$ | ℝ → ℝ → ℝ | `A(m, n)` for natural numbers (Mathlib `ack`) |
 | dirichlet convolution of $a$ and $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `(f * g)(n) = ∑_{d ∣ n} f(d) g(n/d)` (Mathlib `ArithmeticFunction` multiplication) |
 
 ## `combinatorics`
@@ -2199,6 +2200,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | join-semilattice | a partially ordered set in which every two elements have a join (Mathlib `SemilatticeSup`) |
 | meet-semilattice | a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`) |
 | directed set | an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`) |
+| successor order | a preordered set in which every element has a successor (Mathlib `SuccOrder`) |
+| predecessor order | a preordered set in which every element has a predecessor (Mathlib `PredOrder`) |
 | ordered topological space | a topological space with a partial order (Mathlib `TopologicalSpace`, `PartialOrder`) |
 | semiring | with a `0` and a `1`, without negatives (Mathlib `Semiring`) |
 | commutative semiring | (Mathlib `CommSemiring`) |
@@ -2598,6 +2601,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | meet of $a$ and $b$ | α → α → α | their greatest lower bound (Mathlib `a ⊓ b`) |
 | span of $a$ | (α → Prop) → α → Prop | of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set) |
 | linear span of $a$ | (α → Prop) → α → Prop | (Mathlib `Submodule.span K s`) |
+| successor of $a$ | α → α | in an order with successors: the least element above, or itself where there is none (Mathlib `Order.succ`) |
+| predecessor of $a$ | α → α | in an order with predecessors: the greatest element below, or itself where there is none (Mathlib `Order.pred`) |
 | connected component of $a$ | α → α → Prop | of a point of a topological space: the largest connected set that contains it (Mathlib `connectedComponent`) |
 | support of $a$ | (α → ℝ) → α → Prop | of a real function: the points where it is not zero (Mathlib `Function.support`) |
 | greatest common divisor of $a$ and $b$ | α → α → α | of two elements of a GCD monoid (Mathlib `gcd`) |
@@ -2813,6 +2818,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | without minimal elements | `NoMinOrder` |  |  |
 | order-closed | `OrderClosedTopology` |  |  |
 | directed | `IsDirectedOrder` |  |  |
+| successor order | `SuccOrder` |  |  |
+| predecessor order | `PredOrder` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

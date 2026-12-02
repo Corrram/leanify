@@ -281,7 +281,9 @@ def classes : List TyCon := [
   { name := w!"without maximal elements", lean := w!"NoMaxOrder", needs := [31], prop := true },        -- 161
   { name := w!"without minimal elements", lean := w!"NoMinOrder", needs := [31], prop := true },        -- 162
   { name := w!"order-closed", lean := w!"OrderClosedTopology", needs := [13, 32], prop := true },      -- 163
-  { name := w!"directed", lean := w!"IsDirectedOrder", needs := [30], prop := true }]                   -- 164
+  { name := w!"directed", lean := w!"IsDirectedOrder", needs := [30], prop := true },
+  { name := w!"successor order", lean := w!"SuccOrder", needs := [32] },                                -- 165
+  { name := w!"predecessor order", lean := w!"PredOrder", needs := [32] }]                              -- 166
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -520,7 +522,9 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{InjOn}", w!"Set.InjOn", []),                                               -- 152
   (PQ ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{SurjOn}", w!"Set.SurjOn", []),                                         -- 153
   (PQ ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{BijOn}", w!"Set.BijOn", []),                                         -- 154
-  (PQ ⟶ .prop, w!"\\operatorname{StronglyMeasurable}", w!"Leanify.Types.IsStronglyMeasurableMap", [cls 85, cls 13 Q])]  -- 155
+  (PQ ⟶ .prop, w!"\\operatorname{StronglyMeasurable}", w!"Leanify.Types.IsStronglyMeasurableMap", [cls 85, cls 13 Q]),  -- 155
+  (P ⟶ P, w!"\\operatorname{succ}", w!"Order.succ", [cls 32, cls 165]),                                           -- 156
+  (P ⟶ P, w!"\\operatorname{pred}", w!"Order.pred", [cls 32, cls 166])]                                           -- 157
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -823,6 +827,8 @@ def vocab : Vocab where
       kind phrase!"join-semilattice" phrase!"join-semilattices" [149] "a partially ordered set in which every two elements have a join (Mathlib `SemilatticeSup`)",
       kind phrase!"meet-semilattice" phrase!"meet-semilattices" [150] "a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`)",
       kind phrase!"directed set" phrase!"directed sets" [30, 164] "an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`)",
+      kind phrase!"successor order" phrase!"successor orders" [32, 165] "a preordered set in which every element has a successor (Mathlib `SuccOrder`)",
+      kind phrase!"predecessor order" phrase!"predecessor orders" [32, 166] "a preordered set in which every element has a predecessor (Mathlib `PredOrder`)",
       kind phrase!"ordered topological space" phrase!"ordered topological spaces" [13, 33] "a topological space with a partial order (Mathlib `TopologicalSpace`, `PartialOrder`)",
       -- (semirings, semifields and rings with more structure)
       kind phrase!"semiring" phrase!"semirings" [142] "with a `0` and a `1`, without negatives (Mathlib `Semiring`)",
@@ -1336,6 +1342,10 @@ def vocab : Vocab where
       { name := phrase!"span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q],
         doc := "of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set)" },
       { name := phrase!"linear span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q], doc := "(Mathlib `Submodule.span K s`)" },
+      { name := phrase!"successor of $v$", ty := P ⟶ P, value := .constAt 156 [P],
+        doc := "in an order with successors: the least element above, or itself where there is none (Mathlib `Order.succ`)" },
+      { name := phrase!"predecessor of $v$", ty := P ⟶ P, value := .constAt 157 [P],
+        doc := "in an order with predecessors: the greatest element below, or itself where there is none (Mathlib `Order.pred`)" },
       { name := phrase!"connected component of $v$", ty := P ⟶ SP, value := .constAt 134 [P],
         doc := "of a point of a topological space: the largest connected set that contains it (Mathlib `connectedComponent`)" },
       { name := phrase!"support of $v$", ty := (P ⟶ .real) ⟶ SP, value := .constAt 151 [P],

@@ -215,6 +215,7 @@ example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.orderMod
 example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.digitSum
 example : (ℝ → ℝ) := Leanify.Arithmetic.primorial
 example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.jacobi
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.ack
 
 /-! ## `combinatorics` -/
 
@@ -890,6 +891,8 @@ example : ∀ {α : Type} {β : Type} , ((α → β) → ((α → Prop) → Prop
 example : ∀ {α : Type} {β : Type} , ((α → β) → ((α → Prop) → ((β → Prop) → Prop))) := @Set.SurjOn
 example : ∀ {α : Type} {β : Type} , ((α → β) → ((α → Prop) → ((β → Prop) → Prop))) := @Set.BijOn
 example : ∀ {α : Type} {β : Type} [(MeasurableSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @Leanify.Types.IsStronglyMeasurableMap
+example : ∀ {α : Type} [(Preorder α)] [(SuccOrder α)], (α → α) := @Order.succ
+example : ∀ {α : Type} [(Preorder α)] [(PredOrder α)], (α → α) := @Order.pred
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -1232,6 +1235,8 @@ example {α : Type} [TopologicalSpace α] [Preorder α] : Prop := OrderClosedTop
 example {α : Type} [TopologicalSpace α] [Preorder α] [OrderClosedTopology α] : True := trivial
 example {α : Type} [LE α] : Prop := IsDirectedOrder α
 example {α : Type} [LE α] [IsDirectedOrder α] : True := trivial
+example {α : Type} [Preorder α] : Type := SuccOrder α
+example {α : Type} [Preorder α] : Type := PredOrder α
 example : (Field ℝ) := inferInstance
 example : (MetricSpace ℝ) := inferInstance
 example : (RCLike ℝ) := inferInstance

@@ -9,6 +9,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.Primorial
 import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+import Mathlib.Computability.Ackermann
 
 /-! # The meaning of the field `arithmetic`
 
@@ -56,5 +57,8 @@ noncomputable def primorial (n : ℝ) : ℝ := (_root_.primorial ⌊n⌋₊ : �
 
 /-- The Jacobi symbol of `a` over `n`. -/
 noncomputable def jacobi (a n : ℝ) : ℝ := (jacobiSym ⌊a⌋ ⌊n⌋₊ : ℝ)
+
+/-- The Ackermann function of two natural numbers. -/
+noncomputable def ack (m n : ℝ) : ℝ := (_root_.ack ⌊m⌋₊ ⌊n⌋₊ : ℝ)
 
 end Leanify.Arithmetic

@@ -70,5 +70,8 @@ theorem proof54 : obligation54 := ⟨True.intro, by unfold claim54; intro X _ _ 
 theorem proof55 : obligation55 := ⟨True.intro, by unfold claim55; intro X _ _ _ a; exact isClosed_Iic⟩
 theorem proof56 : obligation56 := ⟨True.intro, by unfold claim56; intro X _ _ a b; exact directed_of (· ≤ ·) a b⟩
 theorem proof57 : obligation57 := ⟨True.intro, fun _ _ _ _ _ h => h⟩
+theorem proof58 : obligation58 := ⟨True.intro, by unfold claim58; intro X _ _ a; exact Order.le_succ a⟩
+theorem proof59 : obligation59 := ⟨True.intro, by unfold claim59; intro X _ _ a b h; exact Order.succ_le_succ h⟩
+theorem proof60 : obligation60 := ⟨True.intro, by unfold claim60; intro X _ _ a; exact Order.pred_le a⟩
 
 end GapTypes.Proofs

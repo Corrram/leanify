@@ -60,5 +60,9 @@ theorem proof18 : obligation18 := ⟨⟨⟨by norm_num, ⟨15, by norm_num⟩, 7
   unfold claim18 Leanify.Arithmetic.jacobi
   rw [show ⌊(2:ℝ)⌋ = 2 by norm_num, show ⌊(15:ℝ)⌋₊ = 15 by norm_num, jacobiSym.at_two (by decide : Odd 15)]
   simp⟩
+theorem proof19 : obligation19 := ⟨⟨⟨⟨3, by norm_num⟩, by norm_num⟩, ⟨2, by norm_num⟩, by norm_num⟩, by
+  unfold claim19 Leanify.Arithmetic.ack
+  rw [show ⌊(2:ℝ)⌋₊ = 2 by norm_num, show ⌊(3:ℝ)⌋₊ = 3 by norm_num, show _root_.ack 2 3 = 9 by rw [ack_two]]
+  norm_num⟩
 
 end GapNumbers.Proofs

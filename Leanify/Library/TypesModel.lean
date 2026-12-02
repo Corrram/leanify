@@ -117,6 +117,7 @@ import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.IsLocalHomeomorph
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Order.Max
+import Mathlib.Order.SuccPred.Basic
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 
 /-! # The meaning of the field `types`
