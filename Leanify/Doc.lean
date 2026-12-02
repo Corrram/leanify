@@ -6758,6 +6758,12 @@ def defBranch (f : Codes) (aty cty : Ty) : DefPiece → M (Tm × Tm)
     let (v, vty) ← term F [(x, aty)] none rhs
     let cnd ← Elab.term.member F [(x, aty)] (.loc 0, aty) d
     pure (cnd, ← coerce v vty cty)
+  -- (the same piece as a display with its range after it is parsed: the range binds `x`)
+  | .formula (.quant true [x'] d (.chain (.app (.id f') [.id x]) [(.defeq, rhs)])) => do
+    if f != f' || x != x' then fail E.unsupported
+    let (v, vty) ← term F [(x, aty)] none rhs
+    let cnd ← Elab.term.member F [(x, aty)] (.loc 0, aty) d
+    pure (cnd, ← coerce v vty cty)
   -- f(c) := v for a constant c
   | .formula (.chain (.app (.id f') [a]) [(.defeq, rhs)]) => do
     if f != f' then fail E.unsupported
