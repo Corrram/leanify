@@ -1,0 +1,7 @@
+tests/AnalyticOn/article.tex:12:30: info: defines \operatorname{rational} (rational)
+tests/AnalyticOn/article.tex:16:75: info: claim 0: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \operatorname{Convex}(x)\land \operatorname{Open}(x)\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ \operatorname{Analytic}(x)(y)\Rightarrow \operatorname{continuous}(y)(x))
+tests/AnalyticOn/article.tex:20:51: info: claim 1: \forall x\in \mathbb{R}\to \mathbb{R},\ \operatorname{Analytic}((z\in \mathbb{R}\mapsto \top))(x)\Rightarrow \operatorname{continuous}(x)\text{ on }\{y:\top\}
+tests/AnalyticOn/article.tex:24:77: info: claim 2: \forall x\in \mathbb{R}\to \mathrm{Prop},\ \operatorname{Convex}(x)\land \operatorname{Open}(x)\Rightarrow (\forall y\in \mathbb{R}\to \mathbb{R},\ \operatorname{rational}(x,y)\Rightarrow \operatorname{Analytic}(x)(y))
+tests/AnalyticOn/article.tex: 1 definitions, 3 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

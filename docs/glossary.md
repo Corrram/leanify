@@ -1098,7 +1098,7 @@ except a notion whose meanings take arguments of different types, which the type
 | continuously differentiable | ℝ → ℝ | (Mathlib `ContDiff ℝ 1`) |
 | smooth | ℝ → ℝ | infinitely differentiable (Mathlib `ContDiff ℝ ⊤`) |
 | infinitely differentiable | ℝ → ℝ | (Mathlib `ContDiff ℝ ⊤`) |
-| analytic | ℝ → ℝ | real analytic at every point (Mathlib `AnalyticOnNhd`) |
+| analytic | ℝ → ℝ | real analytic at every point of the domain of the signature (Mathlib `AnalyticOnNhd`) |
 | bounded | ℝ → ℝ | `\|f\| ≤ M` for some `M` |
 | increasing | ℝ → ℝ | `x ≤ y → f(x) ≤ f(y)` (Mathlib `Monotone`) |
 | nondecreasing | ℝ → ℝ | (Mathlib `Monotone`) |
@@ -1142,6 +1142,8 @@ except a notion whose meanings take arguments of different types, which the type
 | Adjective | Of | Meaning |
 | --- | --- | --- |
 | riemann integrable [on $A$] | ℝ → ℝ | on the domain of the signature, a closed bounded interval up to its end points (Darboux) |
+| analytic [on $A$] | ℝ → ℝ | real analytic at every point of the domain of the signature, or of the set after `on` (Mathlib `AnalyticOnNhd`) |
+| real analytic [on $A$] | ℝ → ℝ | as `analytic` (Mathlib `AnalyticOnNhd`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |

@@ -387,6 +387,7 @@ example : ((ℝ → ℝ) → (ℝ → ℝ)) := Leanify.Analysis.inverse
 example : ((ℝ → ℝ) → Prop) := Leanify.Analysis.ContinuouslyDifferentiable
 example : (ℝ → (ℝ → ((ℝ → ℝ) → Prop))) := Leanify.Analysis.RiemannOn
 example : ((ℝ → Prop) → ((ℝ → ℝ) → Prop)) := Leanify.Analysis.RiemannOnSet
+example : ((ℝ → Prop) → ((ℝ → ℝ) → Prop)) := Leanify.Analysis.AnalyticOnSet
 
 /-! ## `vectors` -/
 

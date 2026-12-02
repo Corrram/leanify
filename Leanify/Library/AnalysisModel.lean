@@ -45,4 +45,7 @@ def RiemannOn (a b : ℝ) (f : ℝ → ℝ) : Prop :=
 def RiemannOnSet (D : ℝ → Prop) (f : ℝ → ℝ) : Prop :=
   ∃ a b : ℝ, _root_.closure {x | D x} = Set.Icc a b ∧ RiemannOn a b f
 
+/-- Real analytic at every point of a set (given by its membership). -/
+def AnalyticOnSet (D : ℝ → Prop) (f : ℝ → ℝ) : Prop := AnalyticOnNhd ℝ f {x | D x}
+
 end Leanify.Analysis

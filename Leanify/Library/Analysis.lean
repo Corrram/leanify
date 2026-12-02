@@ -48,7 +48,8 @@ def table : List (Ty × Codes × Codes) := [
   (F ⟶ F, w!"#^{-1}", w!"Leanify.Analysis.inverse"),                                              -- 12
   (F ⟶ .prop, w!"\\operatorname{C^1}", w!"Leanify.Analysis.ContinuouslyDifferentiable"),         -- 13
   (.real ⟶ .real ⟶ F ⟶ .prop, w!"\\operatorname{R}", w!"Leanify.Analysis.RiemannOn"),            -- 14
-  ((.real ⟶ .prop) ⟶ F ⟶ .prop, w!"\\operatorname{R}", w!"Leanify.Analysis.RiemannOnSet")]     -- 15
+  ((.real ⟶ .prop) ⟶ F ⟶ .prop, w!"\\operatorname{R}", w!"Leanify.Analysis.RiemannOnSet"),     -- 15
+  ((.real ⟶ .prop) ⟶ F ⟶ .prop, w!"\\operatorname{Analytic}", w!"Leanify.Analysis.AnalyticOnSet")] -- 16
 
 def all : B := lamR fun _ => tt
 def fPred (p : B → B) : Tm := close <| lamT F (fun _ => tt) p
@@ -113,7 +114,9 @@ def vocab : Vocab where
     mod phrase!"continuously differentiable" true (.const 13) "(Mathlib `ContDiff ℝ 1`)",
     mod phrase!"smooth" true (.const 1) "infinitely differentiable (Mathlib `ContDiff ℝ ⊤`)",
     mod phrase!"infinitely differentiable" true (.const 1) "(Mathlib `ContDiff ℝ ⊤`)",
-    mod phrase!"analytic" true (.const 2) "real analytic at every point (Mathlib `AnalyticOnNhd`)",
+    { phrase := phrase!"analytic", prenominal := true, ty := F, onDomain := true,
+      pred := close (lamT (.real ⟶ .prop) (fun _ => tt) fun d => lamT F (fun _ => tt) fun f => app2 (const 16) d f),
+      doc := "real analytic at every point of the domain of the signature (Mathlib `AnalyticOnNhd`)" },
     mod phrase!"bounded" true (fPred fun f => bounded f) "`|f| ≤ M` for some `M`",
     mod phrase!"increasing" true (fnP .monotone) "`x ≤ y → f(x) ≤ f(y)` (Mathlib `Monotone`)",
     mod phrase!"nondecreasing" true (fnP .monotone) "(Mathlib `Monotone`)",
@@ -167,7 +170,13 @@ def vocab : Vocab where
   adjectives := [
     { words := [w!"riemann", w!"integrable"], ty := F, onDomain := true,
       pred := close (lamT F (fun _ => tt) fun f => lamT (.real ⟶ .prop) (fun _ => tt) fun d => app2 (const 15) d f),
-      doc := "on the domain of the signature, a closed bounded interval up to its end points (Darboux)" }]
+      doc := "on the domain of the signature, a closed bounded interval up to its end points (Darboux)" },
+    { words := [w!"analytic"], ty := F, onDomain := true,
+      pred := close (lamT F (fun _ => tt) fun f => lamT (.real ⟶ .prop) (fun _ => tt) fun d => app2 (const 16) d f),
+      doc := "real analytic at every point of the domain of the signature, or of the set after `on` (Mathlib `AnalyticOnNhd`)" },
+    { words := [w!"real", w!"analytic"], ty := F, onDomain := true,
+      pred := close (lamT F (fun _ => tt) fun f => lamT (.real ⟶ .prop) (fun _ => tt) fun d => app2 (const 16) d f),
+      doc := "as `analytic` (Mathlib `AnalyticOnNhd`)" }]
   notions := [
     { name := phrase!"exponential function", value := .prim (.realFn .exp), ty := F, doc := "`exp` (Mathlib `Real.exp`)" },
     { name := phrase!"sine function", value := .prim (.realFn .sin), ty := F, doc := "`sin` (Mathlib `Real.sin`)" },

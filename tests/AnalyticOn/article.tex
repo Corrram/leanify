@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% `analytic` of a function is said on the domain of its signature (Mathlib `AnalyticOnNhd`),
+% and a notion of the article may be the hypothesis or the conclusion beside it. The
+% readings are the test (check.txt).
+
+\begin{definition}
+Let $U$ be an open interval. A function $f\colon U\to\mathbb{R}$ is called \emph{rational} if there are polynomials $P$ and $Q$ such that for all $x\in U$ we have $Q(x)\ne0$ and $f(x)Q(x)=P(x)$.
+\end{definition}
+
+\begin{lemma}\label{ondomain}
+Let $U$ be an open interval and let $f\colon U\to\mathbb{R}$ be analytic. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{online}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be analytic. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{rationalanalytic}
+Let $U$ be an open interval and let $f\colon U\to\mathbb{R}$ be a function. If $f$ is rational, then $f$ is analytic.
+\end{lemma}
+
+\end{document}
