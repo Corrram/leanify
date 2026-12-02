@@ -42,5 +42,11 @@ noncomputable def measure (S : ℝ → Prop) : ℝ := (volume (set S)).toReal
 noncomputable def card (S : ℝ → Prop) : ℝ := (set S).ncard
 noncomputable def distTo (x : ℝ) (S : ℝ → Prop) : ℝ := Metric.infDist x (set S)
 def cantor : ℝ → Prop := fun x => x ∈ cantorSet
+/-- The union of `⌊n⌋₊` intervals (order-connected sets; some may be empty or equal). -/
+def UnionOfIntervals (n : ℝ) (S : ℝ → Prop) : Prop :=
+  ∃ F : Fin ⌊n⌋₊ → Set ℝ, (∀ i, (F i).OrdConnected) ∧ set S = ⋃ i, F i
+/-- The number of connected components of a set (`0` when there are infinitely many). -/
+noncomputable def componentCount (S : ℝ → Prop) : ℝ :=
+  (Set.range fun x : {x // S x} => connectedComponentIn (set S) x.1).ncard
 
 end Leanify.Topology

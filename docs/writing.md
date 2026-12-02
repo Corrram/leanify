@@ -22,7 +22,7 @@ quantities and classes defined earlier in the article.
 
 Formulas are read as they are typeset: `T^0_q` and `T_q^0` are the same symbol,
 `\widehat S_s` is the hat of `S_s`, `\min\{a,b,c\}` takes three arguments, a
-variable before parentheses is a factor (`xz(x+z)`, `v(s-v)^2`; but `Q(x)` with a single
+variable before parentheses is a factor (`xz(x+z)`, `v(s-v)^2`, and with several brackets the exponent is of the last one: `k(2k+1)(a+b)^3` is `k(2k+1)\cdot(a+b)^3`, `f(a)(a+1)^2` is `f(a)\cdot(a+1)^2`; but `Q(x)` with a single
 variable in the parentheses may be a name that states its dependence, and is refused), and
 `\{(x,x):0\le x\le1\}` is the diagonal.
 

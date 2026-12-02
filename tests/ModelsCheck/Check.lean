@@ -368,6 +368,8 @@ example : ((ℝ → Prop) → ℝ) := Leanify.Topology.card
 example : (ℝ → ((ℝ → Prop) → ℝ)) := Leanify.Topology.distTo
 example : (ℝ → Prop) := Leanify.Topology.cantor
 example : ((ℝ → Prop) → Prop) := Leanify.Topology.IsConvex
+example : (ℝ → ((ℝ → Prop) → Prop)) := Leanify.Topology.UnionOfIntervals
+example : ((ℝ → Prop) → ℝ) := Leanify.Topology.componentCount
 
 /-! ## `realfunctions` -/
 
@@ -687,6 +689,8 @@ example : (ℝ → ((ℝ → ℝ) → (ℝ → ℝ))) := Leanify.Dynamics.iterat
 example : (ℝ → ((ℝ → ℝ) → (ℝ → ℝ))) := Leanify.Calculus.nthDeriv
 example : (ℝ → ((ℝ → ℝ) → Prop)) := Leanify.Calculus.TimesContDiff
 example : (ℝ → ((ℝ → ℝ) → Prop)) := Leanify.Calculus.TimesDiff
+example : (ℝ → ((ℝ → Prop) → ((ℝ → ℝ) → Prop))) := Leanify.Calculus.TimesContDiffOn
+example : (ℝ → ((ℝ → ℝ) → ((ℝ → Prop) → (ℝ → ℝ)))) := Leanify.Calculus.nthDerivOn
 
 /-! ## `topologies` -/
 

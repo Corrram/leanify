@@ -57,7 +57,9 @@ def table : List (Ty × Codes × Codes) := [
   (S ⟶ .real, w!"\\#", w!"Leanify.Topology.card"),                                 -- 22
   (.real ⟶ S ⟶ .real, w!"\\operatorname{dist}", w!"Leanify.Topology.distTo"),     -- 23
   (S, w!"\\mathcal{C}", w!"Leanify.Topology.cantor"),                              -- 24
-  (S ⟶ .prop, w!"\\operatorname{Convex}", w!"Leanify.Topology.IsConvex")]         -- 25
+  (S ⟶ .prop, w!"\\operatorname{Convex}", w!"Leanify.Topology.IsConvex"),         -- 25
+  (.real ⟶ S ⟶ .prop, w!"\\operatorname{Intervals}", w!"Leanify.Topology.UnionOfIntervals"), -- 26
+  (S ⟶ .real, w!"\\operatorname{comp}", w!"Leanify.Topology.componentCount")]    -- 27
 
 def sPred (p : B → B) : Tm := close <| lamT S (fun _ => tt) p
 def c1 (i : Nat) (s : B) : B := app (const i) s
@@ -131,6 +133,12 @@ def vocab : Vocab where
     mod phrase!"finite" true (.const 9) "(Mathlib `Set.Finite`)",
     mod phrase!"with $v$ elements" false (close <| lamR fun n => lamT S (fun _ => tt) fun a => app2 (prim .cardIs) a n)
       "finite, with `n` elements (Mathlib `Set.ncard`)",
+    mod phrase!"union of at most $v$ intervals" false (close <| lamR fun n => lamT S (fun _ => tt) fun a => app2 (const 26) n a)
+      "the union of `n` intervals, some of which may be empty or equal (Mathlib `Set.OrdConnected`)",
+    mod phrase!"nondegenerate" true (sPred fun s => exR fun x => exR fun y => and (and (app s x) (app s y)) (lt x y))
+      "with more than one point (of an interval: of positive length; Mathlib `Set.Nontrivial`)",
+    mod phrase!"non-degenerate" true (sPred fun s => exR fun x => exR fun y => and (and (app s x) (app s y)) (lt x y))
+      "with more than one point",
     mod phrase!"infinite" true (sPred fun s => not (c1 9 s)) "(Mathlib `Set.Infinite`)",
     mod phrase!"countable" true (.const 10) "finite or countably infinite (Mathlib `Set.Countable`)",
     mod phrase!"uncountable" true (sPred fun s => not (c1 10 s)) "not countable",
@@ -176,6 +184,9 @@ def vocab : Vocab where
     ofS phrase!"number of elements of $v$" (.const 22) (S ⟶ .real) (some (.const 9))
       "of a finite set (Mathlib `Set.ncard`)",
     ofS phrase!"cardinality of $v$" (.const 22) (S ⟶ .real) (some (.const 9)) "of a finite set (Mathlib `Set.ncard`)",
+    ofS phrase!"number of connected components of $v$" (.const 27) (S ⟶ .real)
+      (some (sPred fun s => exR fun n => app2 (const 26) n s))
+      "of a set that is a union of finitely many intervals (Mathlib `connectedComponentIn`)",
     { name := phrase!"distance from $v$ to $v$", value := .const 23, ty := .real ⟶ S ⟶ .real,
       doms := [none, some (sPred fun s => nonempty s)], doc := "`inf {|x - y| : y ∈ S}`, for a nonempty set (Mathlib `Metric.infDist`)" },
     { name := phrase!"Cantor set", value := .const 24, ty := S, doc := "the middle-thirds Cantor set (Mathlib `cantorSet`)" },

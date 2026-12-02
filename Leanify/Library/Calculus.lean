@@ -78,9 +78,12 @@ def onAB (name : Phrase) (d : B → B → B → B) (body : B → B → B → B) 
     value := close <| lamT F (fun _ => tt) fun f => lamR fun a => lamT .real (fun b => d f a b) fun b => body f a b }
 
 def vocab : Vocab where
-  consts := [.real ⟶ F ⟶ F, .real ⟶ F ⟶ .prop, .real ⟶ F ⟶ .prop]
-  constNames := [w!"#2^{(#1)}", w!"#2\\in C^{#1}", w!"#2\\in \\mathcal{D}^{#1}"]
-  constLean := [w!"Leanify.Calculus.nthDeriv", w!"Leanify.Calculus.TimesContDiff", w!"Leanify.Calculus.TimesDiff"]
+  consts := [.real ⟶ F ⟶ F, .real ⟶ F ⟶ .prop, .real ⟶ F ⟶ .prop,
+    .real ⟶ (.real ⟶ .prop) ⟶ F ⟶ .prop, .real ⟶ F ⟶ (.real ⟶ .prop) ⟶ F]
+  constNames := [w!"#2^{(#1)}", w!"#2\\in C^{#1}", w!"#2\\in \\mathcal{D}^{#1}",
+    w!"\\operatorname{C}", w!"\\operatorname{D}"]
+  constLean := [w!"Leanify.Calculus.nthDeriv", w!"Leanify.Calculus.TimesContDiff", w!"Leanify.Calculus.TimesDiff",
+    w!"Leanify.Calculus.TimesContDiffOn", w!"Leanify.Calculus.nthDerivOn"]
   modules := [w!"Leanify.Library.CalculusModel"]
   mods := [
     adj phrase!"$v$ times differentiable" (close <| lamR fun n => lamT F (fun _ => tt) fun f => diffN n f)
@@ -89,6 +92,9 @@ def vocab : Vocab where
     adj phrase!"$v$ times continuously differentiable" (close <| lamR fun n => lamT F (fun _ => tt) fun f => contDiffN n f)
       "of class `C^n` (Mathlib `ContDiff ℝ n`)",
     adj phrase!"twice continuously differentiable" (fPred fun f => contDiffN (num 2) f) "of class `C²` (Mathlib `ContDiff ℝ 2`)",
+    adj phrase!"$v$ times continuously differentiable on $v$"
+      (close <| lamR fun n => lamT (.real ⟶ .prop) (fun _ => tt) fun a => lamT F (fun _ => tt) fun f => app (app2 (const 3) n a) f)
+      "of class `C^n` on a set, with the derivatives within the set (Mathlib `ContDiffOn ℝ n`)",
     ofFnF phrase!"antiderivative of $v$" (fun f g => allR fun x => hasDeriv g x (app f x))
       "`F'(x) = f(x)` for every `x` (Mathlib `HasDerivAt`)",
     ofFnF phrase!"primitive of $v$" (fun f g => allR fun x => hasDeriv g x (app f x)) "`F'(x) = f(x)` for every `x`",
@@ -100,6 +106,11 @@ def vocab : Vocab where
       doms := [dom1 .real natP, dom2 F fun n f => diffN n f],
       doc := "`f^{(n)}`, of an `n` times differentiable function (Mathlib `iteratedDeriv`)",
       value := close <| lamT .real natP fun n => lamT F (fun f => diffN n f) fun f => nth n f },
+    { name := phrase!"$v$th derivative of $v$ on $v$", ty := .real ⟶ F ⟶ (.real ⟶ .prop) ⟶ F,
+      doms := [dom1 .real natP, none, dom3 (.real ⟶ .prop) fun n f a => app (app2 (const 3) n a) f],
+      doc := "the `n`th derivative within a set, of a function of class `C^n` on it (Mathlib `iteratedDerivWithin`)",
+      value := close <| lamT .real natP fun n => lamT F (fun _ => tt) fun f =>
+        lamT (.real ⟶ .prop) (fun a => app (app2 (const 3) n a) f) fun a => app (app2 (const 4) n f) a },
     derivK phrase!"second derivative of $v$" 2 "`f''`, of a twice differentiable function",
     derivK phrase!"third derivative of $v$" 3 "`f'''`, of a three times differentiable function",
     { name := phrase!"Taylor polynomial of degree $v$ of $v$ at $v$", ty := .real ⟶ F ⟶ .real ⟶ F,

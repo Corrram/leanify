@@ -746,6 +746,28 @@ def numberHead (sc : Scope) (h : MT) : M Bool := do
         | none => pure false
   | _ => pure false
 
+/-- Is `h` a product of numbers written by juxtaposition, so that `h(a)` is a product: a
+number (`numberHead`), a numeral, or such a product before a bracket (`2k(2k+1)`)? Then
+`k(2k+1)(a+b)^3` is `k(2k+1)\cdot(a+b)^3`: the exponent is of the last factor. -/
+def productHead (sc : Scope) : Nat → MT → M Bool
+  | 0, _ => pure false
+  | fuel + 1, h => do
+    if ← numberHead sc h then pure true else
+    match h with
+    | .num _ => pure true
+    | .app g [_] => do
+      if ← productHead sc fuel g then pure true else
+      -- (`f(a)(a+1)^2`: the value of a real function is a number)
+      match g with
+      | .id n =>
+        match lookupLocal sc n with
+        | some (_, .fn _ t) => pure (t == .real)
+        | some _ => pure false
+        | none => pure ((← lookupGlob n).any fun (_, gl) => match gl.ty with | .fn _ t => t == .real | _ => false)
+      | _ => pure false
+    | .mul x y => do pure ((← productHead sc fuel x) && (← productHead sc fuel y))
+    | _ => pure false
+
 /-- Shift free local indices `≥ c` by `k`. -/
 abbrev shift := Tm.shift
 
@@ -3417,7 +3439,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     | .maxm (x :: y :: z :: rest) => term f sc pf (.maxm (.maxm [x, y] :: z :: rest))
     -- `v(s-v)^2`: a number before parentheses is a factor, and the exponent is the factor's
     | .sup (.app h [a]) e => do
-      if ← numberHead sc h then term f sc pf (.mul h (.sup a e))
+      if ← productHead sc 8 h then term f sc pf (.mul h (.sup a e))
       else supTerm f sc pf (.app h [a]) e
     | .sup b e => supTerm f sc pf b e
     | .hat x => do

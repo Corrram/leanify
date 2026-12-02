@@ -1034,6 +1034,9 @@ except a notion whose meanings take arguments of different types, which the type
 | discrete | ℝ → Prop | every point is isolated |
 | finite | ℝ → Prop | (Mathlib `Set.Finite`) |
 | with $x$ elements | ℝ → Prop | finite, with `n` elements (Mathlib `Set.ncard`) |
+| union of at most $x$ intervals | ℝ → Prop | the union of `n` intervals, some of which may be empty or equal (Mathlib `Set.OrdConnected`) |
+| nondegenerate | ℝ → Prop | with more than one point (of an interval: of positive length; Mathlib `Set.Nontrivial`) |
+| non-degenerate | ℝ → Prop | with more than one point |
 | infinite | ℝ → Prop | (Mathlib `Set.Infinite`) |
 | countable | ℝ → Prop | finite or countably infinite (Mathlib `Set.Countable`) |
 | uncountable | ℝ → Prop | not countable |
@@ -1068,6 +1071,7 @@ except a notion whose meanings take arguments of different types, which the type
 | measure of $a$ | (ℝ → Prop) → ℝ | the Lebesgue measure, of a measurable set of finite measure |
 | number of elements of $a$ | (ℝ → Prop) → ℝ | of a finite set (Mathlib `Set.ncard`) |
 | cardinality of $a$ | (ℝ → Prop) → ℝ | of a finite set (Mathlib `Set.ncard`) |
+| number of connected components of $a$ | (ℝ → Prop) → ℝ | of a set that is a union of finitely many intervals (Mathlib `connectedComponentIn`) |
 | distance from $a$ to $b$ | ℝ → (ℝ → Prop) → ℝ | `inf {\|x - y\| : y ∈ S}`, for a nonempty set (Mathlib `Metric.infDist`) |
 | cantor set | ℝ → Prop | the middle-thirds Cantor set (Mathlib `cantorSet`) |
 | set of rational numbers | ℝ → Prop | `ℚ ⊆ ℝ` |
@@ -1941,6 +1945,7 @@ except a notion whose meanings take arguments of different types, which the type
 | twice differentiable | ℝ → ℝ | `f` and `f'` are differentiable |
 | $x$ times continuously differentiable | ℝ → ℝ | of class `C^n` (Mathlib `ContDiff ℝ n`) |
 | twice continuously differentiable | ℝ → ℝ | of class `C²` (Mathlib `ContDiff ℝ 2`) |
+| $x$ times continuously differentiable on $a$ | ℝ → ℝ | of class `C^n` on a set, with the derivatives within the set (Mathlib `ContDiffOn ℝ n`) |
 | antiderivative of $x$ | ℝ → ℝ | `F'(x) = f(x)` for every `x` (Mathlib `HasDerivAt`) |
 | primitive of $x$ | ℝ → ℝ | `F'(x) = f(x)` for every `x` |
 | critical point of $x$ | ℝ | `f'(x) = 0` |
@@ -1949,6 +1954,7 @@ except a notion whose meanings take arguments of different types, which the type
 | Notion | Type | Meaning |
 | --- | --- | --- |
 | $a$ th derivative of $b$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | `f^{(n)}`, of an `n` times differentiable function (Mathlib `iteratedDeriv`) |
+| $a$ th derivative of $b$ on $c$ | ℝ → (ℝ → ℝ) → (ℝ → Prop) → ℝ → ℝ | the `n`th derivative within a set, of a function of class `C^n` on it (Mathlib `iteratedDerivWithin`) |
 | second derivative of $a$ | (ℝ → ℝ) → ℝ → ℝ | `f''`, of a twice differentiable function |
 | third derivative of $a$ | (ℝ → ℝ) → ℝ → ℝ | `f'''`, of a three times differentiable function |
 | taylor polynomial of degree $a$ of $b$ at $c$ | ℝ → (ℝ → ℝ) → ℝ → ℝ → ℝ | `x ↦ ∑_{k=0}^{n} f^{(k)}(a)/k! (x-a)^k` (Mathlib `taylorWithinEval`) |

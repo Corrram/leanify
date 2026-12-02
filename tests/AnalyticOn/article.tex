@@ -24,4 +24,26 @@ Let $f\colon\mathbb{R}\to\mathbb{R}$ be analytic. Then $f$ is continuous.
 Let $U$ be an open interval and let $f\colon U\to\mathbb{R}$ be a function. If $f$ is rational, then $f$ is analytic.
 \end{lemma}
 
+% Sets of real numbers: a union of intervals, the number of connected components, an
+% interval with more than one point; a function of class $C^k$ on a set and its
+% derivatives on the set (fields `realsets`, `calculus`).
+
+\begin{definition}
+We write $\lambda(E)$ for the Lebesgue measure of a set $E$.
+\end{definition}
+
+\begin{lemma}\label{sublevel}
+Let $k\geq1$ be an integer, let $I$ be a nondegenerate compact interval and let $g\colon I\to\mathbb{R}$ be a function. Suppose that $g$ is $k$ times continuously differentiable on $I$. Let $h$ be the $k$th derivative of $g$ on $I$. Let $\lambda_0>0$ and suppose that $|h(x)|\geq\lambda_0$ for all $x\in I$. Then, for every $\varepsilon>0$, the number of connected components of $\{x\in I : |g(x)|\leq\varepsilon\}$ is at most $2k+1$ and $\lambda(\{x\in I : |g(x)|\leq\varepsilon\})\leq 2k(2k+1)\left(\frac{\varepsilon}{\lambda_0}\right)^{1/k}$.
+\end{lemma}
+
+\begin{lemma}\label{fractions}
+Let $R$ and $Q$ be positive integers and let $E$ be a measurable set of real numbers of finite measure. Suppose that $E$ is a union of at most $R$ intervals. Then $\sum_{q=Q}^{2Q-1}\#\{p\in\mathbb{Z} : \gcd(p,q)=1,\ \frac pq\in E\}\leq 4Q^2\lambda(E)+R$.
+\end{lemma}
+
+% The exponent after brackets that are factors is of the last factor:
+% $k(2k+1)(a+b)^3$ is $k(2k+1)\cdot(a+b)^3$, and $f(a)(a+1)^2$ is $f(a)\cdot(a+1)^2$.
+\begin{lemma}\label{lastfactor}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $a$, $b$ and $k$ be positive real numbers. Then $k(2k+1)(a+b)^{3}\geq0$ and $2k(2k+1)\left(\frac ab\right)^{1/k}\geq0$ and $f(a)(a+1)^{2}\geq0$ and $kf(a)^{2}\geq0$ and $f(k(a+1))^{2}\geq0$.
+\end{lemma}
+
 \end{document}
