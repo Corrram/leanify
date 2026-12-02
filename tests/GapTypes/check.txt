@@ -59,6 +59,10 @@ tests/GapTypes/article.tex:247:112: info: claim 57: \forall X\in \mathrm{Type},\
 tests/GapTypes/article.tex:251:48: info: claim 58: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{SuccOrder}(X)\Rightarrow (\forall y\in X,\ y\le \operatorname{succ}(y))
 tests/GapTypes/article.tex:255:60: info: claim 59: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{SuccOrder}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\Rightarrow \operatorname{succ}(y)\le \operatorname{succ}(z))
 tests/GapTypes/article.tex:259:50: info: claim 60: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{PredOrder}(X)\Rightarrow (\forall y\in X,\ \operatorname{pred}(y)\le y)
-tests/GapTypes/article.tex: 0 definitions, 61 claims
-  results: 121 compiled, 0 failed, 0 prose (of 121)
-  all: 121 compiled, 0 failed, 0 prose (of 121)
+tests/GapTypes/article.tex:263:120: info: claim 61: \forall X\in \mathrm{Type},\ \operatorname{AddCommGroup}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{AddThreeAPFree}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow (\forall s\in X,\ y(s)\Rightarrow (\forall t\in X,\ y(t)\land z+t=s+s\Rightarrow z=s))))
+tests/GapTypes/article.tex:267:80: info: claim 62: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(s\in X\mapsto \top)}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow \sqrt{y}(z)))
+tests/GapTypes/article.tex:271:63: info: claim 63: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(s\in X\mapsto \top)}(y)\Rightarrow \operatorname{Ideal}_{(z\in X\mapsto \top)}(\sqrt{y}))
+tests/GapTypes/article.tex:275:80: info: claim 64: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(s\in X\mapsto \top)}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow \operatorname{Jac}(y)(z)))
+tests/GapTypes/article.tex: 0 definitions, 65 claims
+  results: 130 compiled, 0 failed, 0 prose (of 130)
+  all: 130 compiled, 0 failed, 0 prose (of 130)

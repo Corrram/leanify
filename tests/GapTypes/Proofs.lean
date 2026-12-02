@@ -73,5 +73,17 @@ theorem proof57 : obligation57 := ⟨True.intro, fun _ _ _ _ _ h => h⟩
 theorem proof58 : obligation58 := ⟨True.intro, by unfold claim58; intro X _ _ a; exact Order.le_succ a⟩
 theorem proof59 : obligation59 := ⟨True.intro, by unfold claim59; intro X _ _ a b h; exact Order.succ_le_succ h⟩
 theorem proof60 : obligation60 := ⟨True.intro, by unfold claim60; intro X _ _ a; exact Order.pred_le a⟩
+theorem proof61 : obligation61 := ⟨True.intro, by unfold claim61; intro G _ A h a ha b hb c hc; exact h ha hb hc.1 hc.2⟩
+theorem proof62 : obligation62 := ⟨True.intro, by
+  unfold claim62; intro R _ I x hx
+  show x ∈ ((Ideal.span (I : Set R)).radical : Set R)
+  rw [Ideal.span_eq]; exact Ideal.le_radical hx⟩
+theorem proof63 : obligation63 := ⟨True.intro, by
+  unfold claim63; intro R _ I
+  exact Leanify.Types.isIdealOf_univ.mpr ⟨I.radical, by simp [Leanify.Types.radicalOf]⟩⟩
+theorem proof64 : obligation64 := ⟨True.intro, by
+  unfold claim64; intro R _ I x hx
+  show x ∈ ((Ideal.span (I : Set R)).jacobson : Set R)
+  rw [Ideal.span_eq]; exact Ideal.le_jacobson hx⟩
 
 end GapTypes.Proofs

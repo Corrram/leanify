@@ -893,6 +893,9 @@ example : ∀ {α : Type} {β : Type} , ((α → β) → ((α → Prop) → ((β
 example : ∀ {α : Type} {β : Type} [(MeasurableSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @Leanify.Types.IsStronglyMeasurableMap
 example : ∀ {α : Type} [(Preorder α)] [(SuccOrder α)], (α → α) := @Order.succ
 example : ∀ {α : Type} [(Preorder α)] [(PredOrder α)], (α → α) := @Order.pred
+example : ∀ {α : Type} [(AddCommGroup α)], ((α → Prop) → Prop) := @Leanify.Types.IsAddThreeAPFree
+example : ∀ {α : Type} [(CommRing α)], ((α → Prop) → (α → Prop)) := @Leanify.Types.radicalOf
+example : ∀ {α : Type} [(CommRing α)], ((α → Prop) → (α → Prop)) := @Leanify.Types.jacobsonOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
