@@ -24,6 +24,12 @@ root = "LeanifyCli"
 name = "glossary"
 root = "GlossaryMain"
 
+[[lean_exe]]
+# `python scripts/mathlib_gap.py`: what Mathlib has and the vocabulary does not
+# (docs/mathlib-gap.md). The environments are loaded when it runs.
+name = "mathlibgap"
+root = "MathlibGapMain"
+
 [[lean_lib]]
 name = "Leanify"
 globs = ["Leanify.*"]
