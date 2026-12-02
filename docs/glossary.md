@@ -2198,6 +2198,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | complete linear order | a totally ordered set in which every subset has a supremum and an infimum (Mathlib `CompleteLinearOrder`) |
 | join-semilattice | a partially ordered set in which every two elements have a join (Mathlib `SemilatticeSup`) |
 | meet-semilattice | a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`) |
+| directed set | an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`) |
+| ordered topological space | a topological space with a partial order (Mathlib `TopologicalSpace`, `PartialOrder`) |
 | semiring | with a `0` and a `1`, without negatives (Mathlib `Semiring`) |
 | commutative semiring | (Mathlib `CommSemiring`) |
 | semifield | a commutative semiring in which every nonzero element has an inverse (Mathlib `Semifield`) |
@@ -2280,6 +2282,10 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | empty | of a type: it has no element (Mathlib `IsEmpty`) |
 | standard borel | of a measurable space (Mathlib `StandardBorelSpace`) |
 | borel | of a topological space with a measurable structure: the measurable sets are the Borel sets (Mathlib `BorelSpace`) |
+| without zero divisors | of a type with a multiplication and a zero: `a * b = 0` gives `a = 0` or `b = 0` (Mathlib `NoZeroDivisors`) |
+| without maximal elements | of an ordered set: every element has a larger one (Mathlib `NoMaxOrder`) |
+| without minimal elements | of an ordered set: every element has a smaller one (Mathlib `NoMinOrder`) |
+| order-closed | of an ordered topological space: `x ≤ y` is a closed condition on the pair (Mathlib `OrderClosedTopology`) |
 | countable | (Mathlib `Countable`) |
 | uncountable | (Mathlib `Uncountable`) |
 | nontrivial | more than one element (Mathlib `Nontrivial`) |
@@ -2520,6 +2526,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | irreducible | α | of an element: no unit, and a unit is a factor of each of its factorizations in two (Mathlib `Irreducible`) |
 | prime | α | of an element of a commutative ring (Mathlib `Prime`) |
 | measurable | α → β | of a map between measurable spaces (Mathlib `Measurable`) |
+| strongly measurable | α → β | of a map from a measurable space to a topological space: a limit of simple functions (Mathlib `MeasureTheory.StronglyMeasurable`) |
 | measurable | α → Prop | of a subset of a measurable space (Mathlib `MeasurableSet`) |
 | linearly independent | α → Prop | of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements) |
 | bounded above | α → Prop | of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`) |
@@ -2801,6 +2808,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 | standard Borel | `StandardBorelSpace` |  |  |
 | Borel | `BorelSpace` |  |  |
 | topological monoid | `ContinuousMul` |  |  |
+| without zero divisors | `NoZeroDivisors` |  |  |
+| without maximal elements | `NoMaxOrder` |  |  |
+| without minimal elements | `NoMinOrder` |  |  |
+| order-closed | `OrderClosedTopology` |  |  |
+| directed | `IsDirectedOrder` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

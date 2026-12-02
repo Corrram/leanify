@@ -115,6 +115,9 @@ import Mathlib.Algebra.Star.SelfAdjoint
 import Mathlib.Topology.Defs.Induced
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.IsLocalHomeomorph
+import Mathlib.Topology.Order.OrderClosed
+import Mathlib.Order.Max
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 
 /-! # The meaning of the field `types`
 
@@ -589,5 +592,10 @@ abbrev IsDirectedSetOf [LE α] (s : α → Prop) : Prop := DirectedOn (· ≤ ·
 
 /-- The support of a real function: where it is not zero (Mathlib's `Function.support`). -/
 abbrev supportOf (f : α → ℝ) : α → Prop := Function.support f
+
+/-- Strongly measurable, with the measurable space of the domain before the topology of the
+codomain (Mathlib has the topology first). -/
+abbrev IsStronglyMeasurableMap {α β : Type} [MeasurableSpace α] [TopologicalSpace β] (f : α → β) : Prop :=
+  MeasureTheory.StronglyMeasurable f
 
 end Leanify.Types

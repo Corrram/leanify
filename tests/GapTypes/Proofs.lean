@@ -64,5 +64,11 @@ theorem proof48 : obligation48 := ⟨True.intro, fun _ _ _ h _ ha _ hb => h _ ha
 theorem proof49 : obligation49 := ⟨True.intro, fun _ _ _ _ _ ht _ ⟨ha, e⟩ h => h ht ha e⟩
 theorem proof50 : obligation50 := ⟨True.intro, fun _ _ _ _ _ _ hb h => h hb⟩
 theorem proof51 : obligation51 := ⟨True.intro, fun _ _ _ _ _ h => h.injOn⟩
+theorem proof52 : obligation52 := ⟨True.intro, by unfold claim52; intro X _ _ a b h; exact eq_zero_or_eq_zero_of_mul_eq_zero h⟩
+theorem proof53 : obligation53 := ⟨True.intro, by unfold claim53; intro X _ _ a; exact exists_gt a⟩
+theorem proof54 : obligation54 := ⟨True.intro, by unfold claim54; intro X _ _ a; exact exists_lt a⟩
+theorem proof55 : obligation55 := ⟨True.intro, by unfold claim55; intro X _ _ _ a; exact isClosed_Iic⟩
+theorem proof56 : obligation56 := ⟨True.intro, by unfold claim56; intro X _ _ a b; exact directed_of (· ≤ ·) a b⟩
+theorem proof57 : obligation57 := ⟨True.intro, fun _ _ _ _ _ h => h⟩
 
 end GapTypes.Proofs

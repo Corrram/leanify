@@ -275,7 +275,13 @@ def classes : List TyCon := [
   { name := w!"empty", lean := w!"IsEmpty", prop := true },                                              -- 156
   { name := w!"standard Borel", lean := w!"StandardBorelSpace", needs := [85], prop := true },           -- 157
   { name := w!"Borel", lean := w!"BorelSpace", needs := [13, 85], prop := true },                        -- 158
-  { name := w!"topological monoid", lean := w!"ContinuousMul", needs := [13, 0], prop := true }]        -- 159
+  { name := w!"topological monoid", lean := w!"ContinuousMul", needs := [13, 0], prop := true },       -- 159
+  -- (batch 5)
+  { name := w!"without zero divisors", lean := w!"NoZeroDivisors", needs := [0, 7], prop := true },     -- 160
+  { name := w!"without maximal elements", lean := w!"NoMaxOrder", needs := [31], prop := true },        -- 161
+  { name := w!"without minimal elements", lean := w!"NoMinOrder", needs := [31], prop := true },        -- 162
+  { name := w!"order-closed", lean := w!"OrderClosedTopology", needs := [13, 32], prop := true },      -- 163
+  { name := w!"directed", lean := w!"IsDirectedOrder", needs := [30], prop := true }]                   -- 164
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -513,7 +519,8 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   -- (maps on a set: injective on it, into, onto)
   (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{InjOn}", w!"Set.InjOn", []),                                               -- 152
   (PQ ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{SurjOn}", w!"Set.SurjOn", []),                                         -- 153
-  (PQ ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{BijOn}", w!"Set.BijOn", [])]                                         -- 154
+  (PQ ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{BijOn}", w!"Set.BijOn", []),                                         -- 154
+  (PQ ⟶ .prop, w!"\\operatorname{StronglyMeasurable}", w!"Leanify.Types.IsStronglyMeasurableMap", [cls 85, cls 13 Q])]  -- 155
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -815,6 +822,8 @@ def vocab : Vocab where
       kind phrase!"complete linear order" phrase!"complete linear orders" [146] "a totally ordered set in which every subset has a supremum and an infimum (Mathlib `CompleteLinearOrder`)",
       kind phrase!"join-semilattice" phrase!"join-semilattices" [149] "a partially ordered set in which every two elements have a join (Mathlib `SemilatticeSup`)",
       kind phrase!"meet-semilattice" phrase!"meet-semilattices" [150] "a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`)",
+      kind phrase!"directed set" phrase!"directed sets" [30, 164] "an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`)",
+      kind phrase!"ordered topological space" phrase!"ordered topological spaces" [13, 33] "a topological space with a partial order (Mathlib `TopologicalSpace`, `PartialOrder`)",
       -- (semirings, semifields and rings with more structure)
       kind phrase!"semiring" phrase!"semirings" [142] "with a `0` and a `1`, without negatives (Mathlib `Semiring`)",
       kind phrase!"commutative semiring" phrase!"commutative semirings" [143] "(Mathlib `CommSemiring`)",
@@ -901,6 +910,13 @@ def vocab : Vocab where
       kindAdj phrase!"empty" 156 "of a type: it has no element (Mathlib `IsEmpty`)",
       kindAdj phrase!"standard Borel" 157 "of a measurable space (Mathlib `StandardBorelSpace`)",
       kindAdj phrase!"Borel" 158 "of a topological space with a measurable structure: the measurable sets are the Borel sets (Mathlib `BorelSpace`)",
+      { phrase := phrase!"without zero divisors", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 160)),
+        doc := "of a type with a multiplication and a zero: `a * b = 0` gives `a = 0` or `b = 0` (Mathlib `NoZeroDivisors`)" },
+      { phrase := phrase!"without maximal elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 161)),
+        doc := "of an ordered set: every element has a larger one (Mathlib `NoMaxOrder`)" },
+      { phrase := phrase!"without minimal elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 162)),
+        doc := "of an ordered set: every element has a smaller one (Mathlib `NoMinOrder`)" },
+      kindAdj phrase!"order-closed" 163 "of an ordered topological space: `x ≤ y` is a closed condition on the pair (Mathlib `OrderClosedTopology`)",
       -- (of any type)
       kindAdj phrase!"countable" 113 "(Mathlib `Countable`)",
       kindAdj phrase!"uncountable" 114 "(Mathlib `Uncountable`)",
@@ -1221,6 +1237,7 @@ def vocab : Vocab where
       elemAdj phrase!"irreducible" (k1 97) "of an element: no unit, and a unit is a factor of each of its factorizations in two (Mathlib `Irreducible`)",
       elemAdj phrase!"prime" (k1 98) "of an element of a commutative ring (Mathlib `Prime`)",
       mapAdj phrase!"measurable" (kk1 78) "of a map between measurable spaces (Mathlib `Measurable`)",
+      mapAdj phrase!"strongly measurable" (kk1 155) "of a map from a measurable space to a topological space: a limit of simple functions (Mathlib `MeasureTheory.StronglyMeasurable`)",
       preS phrase!"measurable" (k1 77) "of a subset of a measurable space (Mathlib `MeasurableSet`)",
       preS phrase!"linearly independent" (kk1 61) "of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements)",
       preS phrase!"bounded above" (k1 51) "of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`)",
