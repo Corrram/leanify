@@ -39,6 +39,32 @@ shard() {
 
 libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify") print $0; lib=0}' lakefile.toml; }
 articles() { for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "$(dirname "$f")/article.tex"; done; }
+# The articles from the longest to the shortest: every N-th of them (`shard`) is then a part
+# with long and short articles alike, so the parts of the audit take about the same time.
+articles_by_size() { for a in $(articles); do echo "$(wc -c < "$a") $a"; done | sort -k1,1nr -k2,2 | cut -d' ' -f2; }
+
+# The key of the audit of each article of the part: a hash of everything the audit reads,
+# which is the article, its `Compiled.lean`, the sources of Leanify that `Compiled.lean`
+# imports (the compiler and the vocabulary of the article, and what they import), the
+# checker's own source, and the pins of Lean and of the packages. One line per article:
+# `KEY ARTICLE`.
+audit_keys() {
+  $PYTHON - "$@" <<'PY'
+import hashlib, os, re, sys
+def imports(path, seen):
+    for m in re.finditer(r'^import\s+(Leanify(?:\.\w+)*)', open(path, encoding='utf-8').read(), re.M):
+        f = m.group(1).replace('.', '/') + '.lean'
+        if f not in seen and os.path.exists(f):
+            seen.add(f); imports(f, seen)
+for a in sys.argv[1:]:
+    compiled = os.path.join(os.path.dirname(a), 'Compiled.lean')
+    seen = set(); imports(compiled, seen)
+    h = hashlib.sha256()
+    for f in ['lean-toolchain', 'lake-manifest.json', 'LeanifyCli.lean', a, compiled] + sorted(seen):
+        h.update(f.encode() + b'\0' + open(f, 'rb').read() + b'\0')
+    print(h.hexdigest(), a)
+PY
+}
 expectations() { ls examples/*/*check.txt tests/*/*check.txt 2>/dev/null; }
 # the article and the options of an expected output
 article_of() { case "$(basename "$1")" in check.txt) echo "$(dirname "$1")/article.tex";; *) echo "${1%.check.txt}.tex";; esac; }
@@ -269,15 +295,28 @@ audit() {
   local byMem=$(( mem / 5 )); [ "$byMem" -ge 1 ] || byMem=1
   local JOBS=${AUDIT_JOBS:-$(( JOBS < byMem ? JOBS : byMem ))}
   echo "audits at a time: $JOBS (memory: ${mem} GB)"
-  for a in $(articles | shard); do
+  # An audit that passed is not run again while nothing that it reads has changed: with
+  # AUDIT_CACHE set to a folder, a file named by the key of the audit (`audit_keys`) records
+  # that it passed. A failed audit records nothing.
+  local list key skipped=0
+  list=$(audit_keys $(articles_by_size | shard))
+  while read -r key a; do
+    [ -n "$a" ] || continue
+    if [ -n "${AUDIT_CACHE:-}" ] && [ -e "$AUDIT_CACHE/$key" ]; then skipped=$((skipped + 1)); continue; fi
     throttle
     { $LEANIFY audit "$a" > "$out/${a//\//_}" 2>&1 || touch "$out/${a//\//_}.failed"; } &
-  done
+  done <<< "$list"
   wait || true
-  for a in $(articles | shard); do
+  [ -z "${AUDIT_CACHE:-}" ] || mkdir -p "$AUDIT_CACHE"
+  while read -r key a; do
+    [ -n "$a" ] || continue
     if [ -e "$out/${a//\//_}.failed" ]; then cat "$out/${a//\//_}"; echo "FAILED: the audit of $a" >&2; bad=1
-    else tail -1 "$out/${a//\//_}"; fi
-  done
+    elif [ -e "$out/${a//\//_}" ]; then
+      tail -1 "$out/${a//\//_}"
+      [ -z "${AUDIT_CACHE:-}" ] || echo "$a" > "$AUDIT_CACHE/$key"
+    fi
+  done <<< "$list"
+  echo "audits skipped, passed before with the same sources: $skipped"
   [ $bad = 0 ] || fail "the kernel did not confirm the compilation of an article"
   endgroup
 }
@@ -310,7 +349,7 @@ case "${1:-all}" in
   checks) checks;;
   proofs) proofs;;
   audit) audit;;
-  audit-list) articles | shard;;
+  audit-list) articles_by_size | shard;;
   reader) reader;;
   clean) clean;;
   quick) quick;;

@@ -168,3 +168,4 @@ article-reader/
 /tests/Recursion/article.leanify.*
 # the sources of the corpus (python scripts/corpus.py --fetch); its list is committed
 /corpus/*/
+/.audit-cache/
