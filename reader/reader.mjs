@@ -214,10 +214,48 @@ export function coverage(report) {
   };
 }
 
+/**
+ * The source with an article's own marking macros blanked, for display: a macro of
+ * `wrappers` keeps its argument (`\rev{…}`, the colour of a revision), a macro of `dropped`
+ * goes with its argument (`\moved{…}`, a margin note), and a macro of `switches` goes
+ * (`\revon`). Every character keeps its place, so the positions of the report's sentences
+ * still point at their text. A wrapper may span paragraphs and displays, which the reader
+ * does not render as the argument of a command.
+ */
+export function blankMarks(source, {wrappers = [], dropped = [], switches = []} = {}) {
+  if (!wrappers.length && !dropped.length && !switches.length) return source;
+  const out = [...source];
+  const blank = (from, to) => { for (let i = from; i < to; i++) if (out[i] !== '\n') out[i] = ' '; };
+  const close = open => {
+    let depth = 0;
+    for (let i = open; i < source.length; i++) {
+      if (source[i] === '\\') { i++; continue; }
+      if (source[i] === '{') depth++;
+      else if (source[i] === '}' && --depth === 0) return i;
+    }
+    return -1;
+  };
+  const name = list => list.map(n => n.replace(/[^A-Za-z]/g, '')).filter(Boolean).join('|');
+  if (wrappers.length || dropped.length)
+    for (const m of source.matchAll(new RegExp(`\\\\(${name([...wrappers, ...dropped])})\\{`, 'g'))) {
+      // (not where the macro itself is defined)
+      if (/\\(?:re)?newcommand\{?$/.test(source.slice(Math.max(0, m.index - 14), m.index))) continue;
+      const open = m.index + m[0].length - 1, end = close(open);
+      if (end < 0) continue;
+      if (wrappers.includes(m[1])) { blank(m.index, open + 1); blank(end, end + 1); }
+      else blank(m.index, end + 1);
+    }
+  if (switches.length)
+    for (const m of source.matchAll(new RegExp(`\\\\(?:${name(switches)})(?![A-Za-z])`, 'g'))) blank(m.index, m.index + m[0].length);
+  return out.join('');
+}
+
 /** The reading column: the compiled source, with sentence markers. */
 export function renderCompiledArticle({source, bibliography = '', report, config = {}, figureURL = x => x, sourceURL = '', sourceDate = ''}) {
   validateReport(report, source);
-  const article = parseArticle(markSentences(source, report), bibliography, {referenceChoices: config.referenceChoices ?? {}});
+  // (the report is of the source as it is; what is shown has the article's marking macros blanked)
+  const shown = blankMarks(source, config.marks);
+  const article = parseArticle(markSentences(shown, report), bibliography, {referenceChoices: config.referenceChoices ?? {}});
   let html = renderArticle(article, {definitions: config.definitions ?? {}, figureURL, sourceURL, sourceDate, verificationAnchor: 'lm-summary',
     pageReferences: config.pageReferences ?? {}});
   // markers never belong inside attributes (titles, contents links)
