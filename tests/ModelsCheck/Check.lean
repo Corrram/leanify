@@ -901,6 +901,9 @@ example : ∀ {α : Type} [(CommRing α)], ((α → Prop) → ((α → Prop) →
 example : ∀ {α : Type} [(NormedAddCommGroup α)] [((InnerProductSpace ℝ) α)], ((α → Prop) → (α → Prop)) := @Leanify.Types.orthComplementOf
 example : ∀ {α : Type} [(Preorder α)], (α → (α → (α → Prop))) := @Set.Icc
 example : ∀ {α : Type} [(Preorder α)], (α → (α → (α → Prop))) := @Set.Ioo
+example : ∀ {α : Type} [(Monoid α)], (α → (α → Prop)) := @Associated
+example : ∀ {α : Type} , ((α → Prop) → Prop) := @Set.Subsingleton
+example : ∀ {α : Type} , ((α → Prop) → ((α → Prop) → (α → Prop))) := @Leanify.Types.symmDiffOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1

@@ -117,6 +117,7 @@ import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.IsLocalHomeomorph
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Order.Max
+import Mathlib.Order.SymmDiff
 import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Order.SuccPred.Basic
@@ -334,6 +335,8 @@ def idealProdOf [CommRing α] (S T : Set α) : Set α := ((Ideal.span S * Ideal.
 (Mathlib's `Kᗮ`). -/
 def orthComplementOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : Set α :=
   ((Submodule.span ℝ S)ᗮ : Submodule ℝ α)
+/-- The symmetric difference of two sets (Mathlib's `symmDiff`). -/
+def symmDiffOf {α : Type} (S T : Set α) : Set α := symmDiff S T
 /-- A subset of a ring that is a subring. -/
 def IsSubring [Ring α] (S : Set α) : Prop := ∃ T : Subring α, (T : Set α) = S
 /-- An element of a monoid with an inverse (Mathlib's `IsUnit`). -/

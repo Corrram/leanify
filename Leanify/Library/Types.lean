@@ -535,7 +535,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP ⟶ SP, w!"#1 \\cdot #2", w!"Leanify.Types.idealProdOf", [cls 11]),                                -- 162
   (SP ⟶ SP, w!"#^{\\perp}", w!"Leanify.Types.orthComplementOf", [cls 26, clsR 28]),                     -- 163
   (P ⟶ P ⟶ SP, w!"[#1, #2]", w!"Set.Icc", [cls 32]),                                                     -- 164
-  (P ⟶ P ⟶ SP, w!"(#1, #2)", w!"Set.Ioo", [cls 32])]                                                     -- 165
+  (P ⟶ P ⟶ SP, w!"(#1, #2)", w!"Set.Ioo", [cls 32]),                                                    -- 165
+  (P ⟶ P ⟶ .prop, w!"\\sim", w!"Associated", [cls 3]),                                                  -- 166
+  (SP ⟶ .prop, w!"\\operatorname{Subsingleton}", w!"Set.Subsingleton", []),                                -- 167
+  (SP ⟶ SP ⟶ SP, w!"#1 \\triangle #2", w!"Leanify.Types.symmDiffOf", [])]                                 -- 168
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1275,6 +1278,10 @@ def vocab : Vocab where
       preS phrase!"irreducible" (k1 132) "of a subset of a topological space (Mathlib `IsIrreducible`)",
       preS phrase!"progression-free" (k1 158) "of a subset of an additive abelian group: `a + c = b + b` gives `a = b` for `a`, `b`, `c` in it (Mathlib `ThreeAPFree`)",
       preS phrase!"three-term progression-free" (k1 158) "(Mathlib `ThreeAPFree`)",
+      preS phrase!"subsingleton" (k1 167) "of a subset: any two of its elements are equal (Mathlib `Set.Subsingleton`)",
+      { phrase := phrase!"associated to $v$", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 166 a b,
+        doc := "of two elements of a monoid: one is the other times a unit (Mathlib `Associated`)" },
       preS phrase!"directed" (k1 148) "of a subset of an ordered set: every two elements have an upper bound in it (Mathlib `DirectedOn (· ≤ ·)`)",
       preS phrase!"totally disconnected" (k1 133) "of a subset of a topological space (Mathlib `IsTotallyDisconnected`)",
       elemAdj phrase!"self-adjoint" (k1 135) "of an element of a ring with a star: `a* = a` (Mathlib `IsSelfAdjoint`)",
@@ -1366,6 +1373,8 @@ def vocab : Vocab where
         doc := "in a preordered set: the elements between the two, ends included (Mathlib `Set.Icc`)" },
       { name := phrase!"open interval from $v$ to $v$", ty := P ⟶ P ⟶ SP, value := .constAt 165 [P],
         doc := "in a preordered set: the elements strictly between the two (Mathlib `Set.Ioo`)" },
+      { name := phrase!"symmetric difference of $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt 168 [P],
+        doc := "of two subsets: the elements of exactly one of them (Mathlib `symmDiff`)" },
       { name := phrase!"commutator of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 89 [P],
         doc := "of two elements of a group, also `[g,h]`: `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`)" },
       { name := phrase!"join of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 79 [P], doc := "of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`)" },

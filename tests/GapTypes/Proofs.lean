@@ -101,5 +101,10 @@ theorem proof69 : obligation69 := ⟨True.intro, by unfold claim69; intro G _ a;
 theorem proof70 : obligation70 := ⟨True.intro, by unfold claim70; intro M _ a b; exact add_comm a b⟩
 theorem proof71 : obligation71 := ⟨True.intro, by unfold claim71; intro X _ a b h; exact Set.left_mem_Icc.2 h⟩
 theorem proof72 : obligation72 := ⟨True.intro, by unfold claim72; intro X _ a b c h; exact h.1⟩
+theorem proof73 : obligation73 := ⟨True.intro, fun _ _ h _ ha _ hb => h ha hb⟩
+theorem proof74 : obligation74 := ⟨True.intro, by unfold claim74; intro R _ a b h; exact h.symm⟩
+theorem proof75 : obligation75 := ⟨True.intro, by
+  unfold claim75; intro X A B x ⟨hA, hB⟩
+  exact Or.inl ⟨hA, hB⟩⟩
 
 end GapTypes.Proofs

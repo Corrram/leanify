@@ -71,6 +71,9 @@ tests/GapTypes/article.tex:295:48: info: claim 69: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:299:63: info: claim 70: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y+z=z+y)
 tests/GapTypes/article.tex:303:70: info: claim 71: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\Rightarrow [y, z](y))
 tests/GapTypes/article.tex:307:58: info: claim 72: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ (y, z)(s)\Rightarrow y<s)
-tests/GapTypes/article.tex: 0 definitions, 73 claims
-  results: 146 compiled, 0 failed, 0 prose (of 146)
-  all: 146 compiled, 0 failed, 0 prose (of 146)
+tests/GapTypes/article.tex:311:82: info: claim 73: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \operatorname{Subsingleton}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow (\forall s\in X,\ y(s)\Rightarrow z=s))
+tests/GapTypes/article.tex:315:51: info: claim 74: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \sim(y)(z)\Rightarrow \sim(z)(y))
+tests/GapTypes/article.tex:319:74: info: claim 75: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X,\ y(s)\land \neg z(s)\Rightarrow y \triangle z(s)
+tests/GapTypes/article.tex: 0 definitions, 76 claims
+  results: 152 compiled, 0 failed, 0 prose (of 152)
+  all: 152 compiled, 0 failed, 0 prose (of 152)
