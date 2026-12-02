@@ -88,10 +88,10 @@ def run_lean():
     check = os.path.join(ROOT, "tests", "ModelsCheck", "Check.lean")
     with open(check, "w", encoding="utf-8") as f:
         subprocess.run(["lake", "exe", "glossary", "--models"], cwd=ROOT, check=True, stdout=f)
-    exe = os.path.join(".lake", "build", "bin", "mathlibgap")
-    subprocess.run(["lake", "env", exe, "leanify", check, os.path.join(RAW, "leanify.jsonl")],
-                   cwd=ROOT, check=True)
-    subprocess.run(["lake", "env", exe, "mathlib", os.path.join(RAW, "mathlib.jsonl")],
+    # (`lake exe` gives the program the search path of the packages, on every platform)
+    subprocess.run(["lake", "exe", "mathlibgap", "leanify", check,
+                    os.path.join(RAW, "leanify.jsonl")], cwd=ROOT, check=True)
+    subprocess.run(["lake", "exe", "mathlibgap", "mathlib", os.path.join(RAW, "mathlib.jsonl")],
                    cwd=ROOT, check=True)
 
 

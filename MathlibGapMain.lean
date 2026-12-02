@@ -18,7 +18,8 @@ does not (`scripts/mathlib_gap.py` joins it, docs/mathlib-gap.md).
   through its type and value to the Mathlib declarations it is made of. The environment is
   every module of `Leanify`.
 
-Run both under `lake env` (the search path of the packages). The environment is loaded when
+Run both with `lake exe mathlibgap …` from the root of the repository (the search path of the
+packages). The environment is loaded when
 the program runs, so the program itself does not import Mathlib. -/
 
 open Lean Meta
