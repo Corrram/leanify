@@ -773,21 +773,29 @@ first pages. Put them in an appendix instead, between two lines of their own:
 \appendix
 \section{Formal notions}
 \begin{leanifynotions}
-\begin{definition}
+
 Let $V$ be a finite set and let $P$ be the set of all subsets of $V$. A subset $K$ of
 $P$ is called a \emph{complex} if …
-\end{definition}
+
+We write $\lambda(E)$ for the Lebesgue measure of a set $E$.
+
 \end{leanifynotions}
 ```
 
 The lines between `\begin{leanifynotions}` and `\end{leanifynotions}` are read first,
-wherever they stand, and the rest of the article after them, in its order. `leanify.sty`
-defines the environment (it prints its content as it is); an article that does not load
-the package declares it with `\newenvironment{leanifynotions}{}{}`. The block holds whole
-definitions and results, and it cannot use a notion that the article defines outside it:
-that notion is not known yet where the block is read, and the sentence is reported as not
-read. Findings and readings name the places of the file as it is written. There is one
-such block in an article.
+wherever they stand, and the rest of the article after them, in its order. **Each
+paragraph of plain text in the block is one definition**: it needs no environment (a
+display or a list inside the paragraph belongs to it), and its sentences are read as
+those of a `definition` are, the context first (`Let $V$ be …`) and then the notion. A
+`definition`, or a lemma about the notions, may stand in the block as an environment too;
+a heading (`\subsection{…}`) is passed over. Text that defines nothing belongs before or
+after the block: inside, it is a definition that is not read, and is reported.
+
+`leanify.sty` defines the environment (it prints its content as it is); an article that
+does not load the package declares it with `\newenvironment{leanifynotions}{}{}`. The block
+cannot use a notion that the article defines outside it: that notion is not known yet
+where the block is read, and the sentence is reported as not read. Findings and readings
+name the places of the file as it is written. There is one such block in an article.
 
 ## Claims
 

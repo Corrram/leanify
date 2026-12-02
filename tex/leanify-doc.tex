@@ -178,8 +178,9 @@ The option \opt{project=false} leaves the article without a project.
 notion is defined before it is used. Definitions of notions that the reader
 knows and Leanify does not can stand in an appendix, inside
 \verb|\begin{leanifynotions}| \dots\ \verb|\end{leanifynotions}| (each on a line
-of its own): the checker reads this block first, wherever it stands. The
-environment prints its content unchanged.
+of its own): the checker reads this block first, wherever it stands, and
+each paragraph of plain text in it as one definition, so the block needs no
+\texttt{definition} environments. The environment prints its content unchanged.
 
 The package is never silent about an article that it did not check. Without
 shell escape nothing runs, and a warning says so. With shell escape on a machine

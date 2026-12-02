@@ -934,12 +934,38 @@ def blocksOf : List Codes → Nat → Option (Nat × List Codes) → List (Nat �
 def isNotionsBegin (l : Codes) : Bool := (w!"\\begin{leanifynotions}").isPrefixOf (l.dropWhile Lex.isSpace)
 def isNotionsEnd (l : Codes) : Bool := (w!"\\end{leanifynotions}").isPrefixOf (l.dropWhile Lex.isSpace)
 
+/-- Environments inside a paragraph that are part of its text: displays and lists. -/
+def notionInlineEnvs : List Codes := [w!"equation", w!"equation*", w!"align", w!"align*", w!"aligned", w!"alignat",
+  w!"alignat*", w!"gather", w!"gather*", w!"gathered", w!"multline", w!"multline*", w!"split", w!"cases",
+  w!"array", w!"matrix", w!"pmatrix", w!"bmatrix", w!"vmatrix", w!"subequations", w!"displaymath", w!"math",
+  w!"enumerate", w!"itemize"]
+
+def headingLine (l : Codes) : Bool :=
+  let t := l.dropWhile Lex.isSpace
+  [w!"\\section", w!"\\subsection", w!"\\subsubsection", w!"\\paragraph"].any fun h => h.isPrefixOf t
+
+/-- The paragraphs of the notions block as definitions. A paragraph of plain text (outside
+every environment but displays and lists, and no heading) is read as the statement of a
+definition: `\begin{definition}` and `\end{definition}` are put around its lines, so the
+block needs no environments. The line before the paragraph takes the place of the opening
+one: the paragraph keeps its offsets. `d` is the number of other environments that are
+open before the paragraph. -/
+def wrapNotions : Nat → List (Nat × List Codes) → List (Nat × List Codes)
+  | _, [] => []
+  | d, (off, ls) :: rest =>
+    let ms := (ls.flatMap envMarks).filter fun (_, e) => !notionInlineEnvs.contains e
+    let d' := d + (ms.filter (·.1)).length - (ms.filter (!·.1)).length
+    if d == 0 && ms.isEmpty && !ls.any headingLine then
+      (off - 19, w!"\\begin{definition}" :: ls ++ [w!"\\end{definition}"]) :: wrapNotions d' rest
+    else (off, ls) :: wrapNotions d' rest
+
 /-- The paragraph blocks of the body of an article (its lines after `\begin{document}`,
 which start at offset `off`), in the order in which they are read. That is the order of
 the article, but for the lines between `\begin{leanifynotions}` and
 `\end{leanifynotions}` (each on a line of its own): they are read first, wherever they
 stand, so that an appendix can define the notions that the article uses from its first
-page on. Every block keeps its offset in the source, so findings name the true place. -/
+page on, and their paragraphs of plain text are definitions (`wrapNotions`). Every block
+keeps its offset in the source, so findings name the true place. -/
 def bodyBlocks (ls : List Codes) (off : Nat) : List (Nat × List Codes) :=
   match ls.findIdx? isNotionsBegin with
   | none => blocksOf ls off none []
@@ -950,7 +976,7 @@ def bodyBlocks (ls : List Codes) (off : Nat) : List (Nat × List Codes) :=
     | some j =>
       let o1 := off + linesOffset (ls.take (i + 1))
       let o2 := o1 + linesOffset (after.take (j + 1))
-      blocksOf (after.take j) o1 none [] ++ blocksOf (ls.take i) off none [] ++
+      wrapNotions 0 (blocksOf (after.take j) o1 none []) ++ blocksOf (ls.take i) off none [] ++
         blocksOf (after.drop (j + 1)) o2 none []
 
 /-- Lex one paragraph block (positions relative to its start), continuing the
