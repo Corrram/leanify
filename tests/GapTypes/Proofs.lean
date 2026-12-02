@@ -61,5 +61,8 @@ theorem proof45 : obligation45 := ⟨True.intro, fun _ _ _ h => h⟩
 theorem proof46 : obligation46 := ⟨True.intro, fun _ _ _ h _ ha _ hab => h hab ha⟩
 theorem proof47 : obligation47 := ⟨True.intro, fun _ _ _ h _ ha _ hab => h hab ha⟩
 theorem proof48 : obligation48 := ⟨True.intro, fun _ _ _ h _ ha _ hb => h _ ha _ hb⟩
+theorem proof49 : obligation49 := ⟨True.intro, fun _ _ _ _ _ ht _ ⟨ha, e⟩ h => h ht ha e⟩
+theorem proof50 : obligation50 := ⟨True.intro, fun _ _ _ _ _ _ hb h => h hb⟩
+theorem proof51 : obligation51 := ⟨True.intro, fun _ _ _ _ _ h => h.injOn⟩
 
 end GapTypes.Proofs

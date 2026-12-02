@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:45846ab8650c69cb`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:199758cea9d8c7b9`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 49 read from the article: 0 derived in the text from the claims they cite, 49 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 52 read from the article: 0 derived in the text from the claims they cite, 52 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 96 of 96 are read. Of the 96 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 102 of 102 are read. Of the 102 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -60,6 +60,9 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:45846ab8650c69cb`, e
 | lemma `upper-set` | 203 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `lower-set` | 207 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `directed` | 211 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `inj-on` | 215 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `surj-on` | 219 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `bij-on` | 223 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

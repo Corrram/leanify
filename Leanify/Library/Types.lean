@@ -509,7 +509,11 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ .prop, w!"\\operatorname{Directed}", w!"Leanify.Types.IsDirectedSetOf", [cls 30]),                         -- 148
   (PQ ⟶ .prop, w!"\\operatorname{Inducing}", w!"Topology.IsInducing", [cls 13, cls 13 Q]),                        -- 149
   (PQ ⟶ .prop, w!"\\operatorname{MeasurableEmbedding}", w!"MeasurableEmbedding", [cls 85, cls 85 Q]),             -- 150
-  ((P ⟶ .real) ⟶ SP, w!"\\operatorname{supp}", w!"Leanify.Types.supportOf", [])]                                         -- 151                                                     -- 145
+  ((P ⟶ .real) ⟶ SP, w!"\\operatorname{supp}", w!"Leanify.Types.supportOf", []),                                         -- 151
+  -- (maps on a set: injective on it, into, onto)
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{InjOn}", w!"Set.InjOn", []),                                               -- 152
+  (PQ ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{SurjOn}", w!"Set.SurjOn", []),                                         -- 153
+  (PQ ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{BijOn}", w!"Set.BijOn", [])]                                         -- 154
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1237,6 +1241,15 @@ def vocab : Vocab where
       elemAdj phrase!"normal" (k1 136) "of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`)",
       elemAdj phrase!"maximal" (k1 144) "of an element of an ordered set: nothing is above it unless equal (Mathlib `IsMax`)",
       elemAdj phrase!"minimal" (k1 145) "of an element of an ordered set: nothing is below it unless equal (Mathlib `IsMin`)",
+      { phrase := phrase!"injective on $v$", prenominal := false, ty := PQ,
+        pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => kk2 152 f a,
+        doc := "of a map and a set of its domain: injective on the set (Mathlib `Set.InjOn`)" },
+      { phrase := phrase!"surjective from $v$ onto $v$", prenominal := false, ty := PQ,
+        pred := close <| lamT SP (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun f => app (kk2 153 f a) b,
+        doc := "of a map: the second set lies in the image of the first (Mathlib `Set.SurjOn`)" },
+      { phrase := phrase!"bijective from $v$ onto $v$", prenominal := false, ty := PQ,
+        pred := close <| lamT SP (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun f => app (kk2 154 f a) b,
+        doc := "of a map: it maps the first set bijectively onto the second (Mathlib `Set.BijOn`)" },
       mapAdj phrase!"inducing" (kk1 149) "of a map between topological spaces (Mathlib `Topology.IsInducing`)",
       mapAdj phrase!"proper" (kk1 140) "of a map between topological spaces (Mathlib `IsProperMap`)",
       preIn phrase!"$v$-open" (k2 12) "open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`)",

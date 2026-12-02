@@ -47,6 +47,9 @@ tests/GapTypes/article.tex:199:65: info: claim 45: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:203:117: info: claim 46: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{UpperSet}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow (\forall s\in X,\ z\le s\Rightarrow y(s))))
 tests/GapTypes/article.tex:207:116: info: claim 47: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{LowerSet}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow (\forall s\in X,\ s\le z\Rightarrow y(s))))
 tests/GapTypes/article.tex:211:87: info: claim 48: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Directed}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow (\forall s\in X,\ y(s)\Rightarrow (\exists t\in X,\ y(t)\land z\le t\land s\le t))))
-tests/GapTypes/article.tex: 0 definitions, 49 claims
-  results: 96 compiled, 0 failed, 0 prose (of 96)
-  all: 96 compiled, 0 failed, 0 prose (of 96)
+tests/GapTypes/article.tex:215:99: info: claim 49: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop},\ \forall t\in X,\ s(t)\Rightarrow (\forall a\in X,\ s(a)\land z(t)=z(a)\Rightarrow \operatorname{InjOn}(z)(s)\Rightarrow t=a)
+tests/GapTypes/article.tex:219:96: info: claim 50: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop},\ \forall t\in Y\to \mathrm{Prop},\ \forall a\in Y,\ t(a)\Rightarrow \operatorname{SurjOn}(z)(s)(t)\Rightarrow (\exists b\in X,\ s(b)\land z(b)=a)
+tests/GapTypes/article.tex:223:79: info: claim 51: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop},\ \forall t\in Y\to \mathrm{Prop},\ \operatorname{BijOn}(z)(s)(t)\Rightarrow \operatorname{InjOn}(z)(s)
+tests/GapTypes/article.tex: 0 definitions, 52 claims
+  results: 102 compiled, 0 failed, 0 prose (of 102)
+  all: 102 compiled, 0 failed, 0 prose (of 102)

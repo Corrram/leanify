@@ -9899,8 +9899,19 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       if let some p := own then return p
       -- the standard adjectives, else the vocabulary's (`even` of an integer)
       tryCatch (adjectiveTm sc t ty defDom a on defCod) fun e =>
-        if on.isSome then throw e else
-        tryCatch (vocabPredicate sc (t, ty) (nameChunks a)) fun e' =>
+        -- (`$f$ is injective on $A$`: the vocabulary's modifier `injective on $v$`, of the
+        -- set that follows `on`)
+        let viaOn : M Tm := do
+          let some o := on | throw e
+          Elab.ensureMaps ty
+          Elab.ensureSetOf ty
+          let ph : Phrase := (a.map PItem.w) ++ [PItem.w w!"on", PItem.v]
+          let ms := (← get).vocab.mods.filter fun m => !m.prenominal && m.ty == ty && m.phrase == ph
+          let [m] := ms | throw e
+          let some (_, st) := (Notation.slotTys 1 m.pred).head?.map (fun st => ((), st)) | throw e
+          let arg ← slotArg (← term F sc none o) st
+          pure (Notation.betaApply m.pred [arg, t])
+        tryCatch (if on.isSome then viaOn else vocabPredicate sc (t, ty) (nameChunks a)) fun e' =>
           if e'.code == E.ambiguous || e'.code == E.finding then throw e' else throw e
     pure (conjAll ps)) fun e => do
       if e.code == E.ambiguous || e.code == E.finding then throw e

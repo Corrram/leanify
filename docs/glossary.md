@@ -2540,6 +2540,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | normal | α | of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`) |
 | maximal | α | of an element of an ordered set: nothing is above it unless equal (Mathlib `IsMax`) |
 | minimal | α | of an element of an ordered set: nothing is below it unless equal (Mathlib `IsMin`) |
+| injective on $x$ | α → β | of a map and a set of its domain: injective on the set (Mathlib `Set.InjOn`) |
+| surjective from $x$ onto $a$ | α → β | of a map: the second set lies in the image of the first (Mathlib `Set.SurjOn`) |
+| bijective from $x$ onto $a$ | α → β | of a map: it maps the first set bijectively onto the second (Mathlib `Set.BijOn`) |
 | inducing | α → β | of a map between topological spaces (Mathlib `Topology.IsInducing`) |
 | proper | α → β | of a map between topological spaces (Mathlib `IsProperMap`) |
 | $x$-open | α → Prop | open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`) |

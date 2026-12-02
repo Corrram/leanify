@@ -84,3 +84,9 @@ Known limits met by the first batch: `For every nonnegative integer $n$, the $n$
 positive` is not read (name the term first: `We write $c_n$ for the $n$th central binomial
 coefficient`); `$T_4$ space` is not read, `$T_4$-space` is; a noun that a field has in two
 readings (the clash above) needs the other field's reading to be kept.
+
+A modifier of a map with a set after it works in the noun phrase (`a map injective on $A$`) and
+as a predicate (`$f$ is injective on $A$`, `surjective from $A$ onto $B$`): write it as a record
+with `prenominal := false` and the sets as lambda binders (see `injective on $v$` in `Types.lean`).
+There are no verbs: `$f$ maps $A$ into $B$`, `$a$ commutes with $b$` are not read, and a
+participle with two objects (`mapping $A$ into $B$`) is not either; mark such rows `stuck`.
