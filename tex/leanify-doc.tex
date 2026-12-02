@@ -247,9 +247,32 @@ that the text has ended.
 \section{Requirements}
 
 The package needs LaTeX 2022-06-01 or newer, \pkg{mathtools} and \pkg{amssymb}.
-Checking and the status marks need the Lean toolchain and the Leanify Lean
-package in the article's Lake project; typesetting does not. Installation and
-a step-by-step tutorial are at \url{https://corrram.github.io/leanify/}.
+Typesetting needs nothing else. Checking and the status marks need two
+programs on the \texttt{PATH} of the compiler, on Linux, macOS or Windows:
+\begin{itemize}
+\item \textbf{Lean}, installed with \texttt{elan}, the installer of the Lean
+  project (\url{https://github.com/leanprover/elan}; on macOS and Linux one
+  command in a terminal, on Windows an installer). It provides \texttt{lean}
+  and \texttt{lake}. No Lean version has to be chosen: the project of the
+  article names it in the file \texttt{lean-toolchain}, and \texttt{elan}
+  fetches that version when it is first used.
+\item \textbf{The checker} \texttt{leanify}, a single program. Each release
+  at \url{https://github.com/Corrram/leanify/releases} has it for Linux, macOS
+  and Windows (\texttt{leanify-linux-x86\_64}, \texttt{leanify-macos-arm64},
+  \texttt{leanify-windows-x86\_64.exe}): download the one for your system,
+  rename it to \texttt{leanify}, make it executable (\texttt{chmod +x}) and put it
+  in a folder on the \texttt{PATH}. (It can also be built from a checkout of
+  the repository with \texttt{lake build leanify}.)
+\end{itemize}
+No Lake project has to be written by hand. The first compile with shell escape
+(\texttt{pdflatex -shell-escape article.tex}) makes the folder \texttt{lean}
+next to the article, as Section~\ref{sec:check} describes: a
+\texttt{lakefile.toml} that requires the Leanify package of the checker, and a
+\texttt{lean-toolchain}. A certificate (\opt{certify}, or \texttt{leanify
+certify article.tex}) also needs mathlib, which Lake fetches with its compiled
+files the first time; this takes a few minutes and about 6\,GB of disk space,
+once. The steps one at a time, with the files written out, are at
+\url{https://corrram.github.io/leanify/getting-started/}.
 
 \section{Licence}
 
