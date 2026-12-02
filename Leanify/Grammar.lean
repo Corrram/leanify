@@ -5049,7 +5049,17 @@ def cclause (cs : List Chunk) : Option (CClause × List Chunk) :=
           -- (`if there is $\mu\in\Gamma$ such that $\mu(K)=1$, then …`: an existence as a
           -- hypothesis)
           let comma (x : Clause × List Chunk) : Bool := match x.2 with | .p 44 :: _ => true | _ => false
-          let (h, rest) ← (andClauses r).filter comma <|> (thereIs r).filter comma <|> quantHyp r <|> andClauses r <|> thereIs r
+          -- (each reading is made once: the kernel audit evaluates this without sharing)
+          let ac := andClauses r
+          let (h, rest) ← match ac with
+            | some x => if comma x then some x else
+              (match thereIs r with
+                | some y => if comma y then some y else (quantHyp r <|> some x)
+                | none => quantHyp r <|> some x)
+            | none =>
+              (match thereIs r with
+                | some y => if comma y then some y else (quantHyp r <|> some y)
+                | none => quantHyp r)
           let r' ← punct 44 rest
           some (h, (kw [w!"then"] r').getD r')) with
       | some (h, r) => (some h, r)
@@ -6925,8 +6935,10 @@ def hypClauses : Nat → List Chunk → List Clause → Option (List Clause × L
     -- (a clause that stops inside the hypothesis is no reading of it: then the hypothesis
     -- with its binders first, or an existence)
     let goesOn (r : List Chunk) : Bool := clauseEnd r || (match r with | .w w :: _ => w == w!"and" || w == w!"for" | _ => false)
-    let (h, r) ← ((clause cs <|> everyIsClause cs).filter fun x => goesOn x.2) <|> quantHyp cs <|> thereIs cs <|>
-      clause cs <|> everyIsClause cs
+    -- (each reading is made once: the kernel audit evaluates this without sharing)
+    let (h, r) ← match clause cs <|> everyIsClause cs with
+      | some x => if goesOn x.2 then some x else (quantHyp cs <|> thereIs cs <|> some x)
+      | none => quantHyp cs <|> thereIs cs
     -- (`Suppose that $f(n)=0$ for all integers $n$.`: the binders after the clause, as after a
     -- claim)
     let (h, r) := everyNPAfter h r

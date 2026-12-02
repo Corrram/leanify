@@ -262,6 +262,13 @@ audit() {
   group "The kernel evaluates the compiler on the articles (the audit)"
   local out="$TMP/audit" bad=0 a
   rm -rf "$out"; mkdir -p "$out"
+  # The kernel needs up to 4 GB for one article: no more audits at a time than the memory
+  # holds at 5 GB each (a hosted runner that swaps loses its connection, and the job fails
+  # without a message of its own). AUDIT_JOBS sets the number.
+  local mem; mem=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo 2>/dev/null || echo 8)
+  local byMem=$(( mem / 5 )); [ "$byMem" -ge 1 ] || byMem=1
+  local JOBS=${AUDIT_JOBS:-$(( JOBS < byMem ? JOBS : byMem ))}
+  echo "audits at a time: $JOBS (memory: ${mem} GB)"
   for a in $(articles | shard); do
     throttle
     { $LEANIFY audit "$a" > "$out/${a//\//_}" 2>&1 || touch "$out/${a//\//_}.failed"; } &
