@@ -99,5 +99,7 @@ theorem proof67 : obligation67 := ⟨True.intro, by
 theorem proof68 : obligation68 := ⟨True.intro, by unfold claim68; intro M _ a; exact add_zero a⟩
 theorem proof69 : obligation69 := ⟨True.intro, by unfold claim69; intro G _ a; exact add_neg_cancel a⟩
 theorem proof70 : obligation70 := ⟨True.intro, by unfold claim70; intro M _ a b; exact add_comm a b⟩
+theorem proof71 : obligation71 := ⟨True.intro, by unfold claim71; intro X _ a b h; exact Set.left_mem_Icc.2 h⟩
+theorem proof72 : obligation72 := ⟨True.intro, by unfold claim72; intro X _ a b c h; exact h.1⟩
 
 end GapTypes.Proofs

@@ -533,7 +533,9 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP, w!"\\operatorname{Jac}(#)", w!"Leanify.Types.jacobsonOf", [cls 11]),                          -- 160
   (SP ⟶ SP ⟶ SP, w!"#1 + #2", w!"Leanify.Types.idealSumOf", [cls 11]),                                      -- 161
   (SP ⟶ SP ⟶ SP, w!"#1 \\cdot #2", w!"Leanify.Types.idealProdOf", [cls 11]),                                -- 162
-  (SP ⟶ SP, w!"#^{\\perp}", w!"Leanify.Types.orthComplementOf", [cls 26, clsR 28])]                      -- 163
+  (SP ⟶ SP, w!"#^{\\perp}", w!"Leanify.Types.orthComplementOf", [cls 26, clsR 28]),                     -- 163
+  (P ⟶ P ⟶ SP, w!"[#1, #2]", w!"Set.Icc", [cls 32]),                                                     -- 164
+  (P ⟶ P ⟶ SP, w!"(#1, #2)", w!"Set.Ioo", [cls 32])]                                                     -- 165
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1360,6 +1362,10 @@ def vocab : Vocab where
         doc := "of two subsets of a commutative ring: the product of the ideals they generate (Mathlib `I * J`, as a set)" },
       { name := phrase!"orthogonal complement of $v$", ty := SP ⟶ SP, value := .constAt 163 [P],
         doc := "of a subset of a real inner product space: the vectors orthogonal to all of it (Mathlib `Kᗮ` of its span)" },
+      { name := phrase!"closed interval from $v$ to $v$", ty := P ⟶ P ⟶ SP, value := .constAt 164 [P],
+        doc := "in a preordered set: the elements between the two, ends included (Mathlib `Set.Icc`)" },
+      { name := phrase!"open interval from $v$ to $v$", ty := P ⟶ P ⟶ SP, value := .constAt 165 [P],
+        doc := "in a preordered set: the elements strictly between the two (Mathlib `Set.Ioo`)" },
       { name := phrase!"commutator of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 89 [P],
         doc := "of two elements of a group, also `[g,h]`: `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`)" },
       { name := phrase!"join of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 79 [P], doc := "of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`)" },

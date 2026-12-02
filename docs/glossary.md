@@ -2607,6 +2607,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sum of the ideals $a$ and $b$ | (α → Prop) → (α → Prop) → α → Prop | of two subsets of a commutative ring: the sum of the ideals they generate (Mathlib `I ⊔ J`, as a set) |
 | product of the ideals $a$ and $b$ | (α → Prop) → (α → Prop) → α → Prop | of two subsets of a commutative ring: the product of the ideals they generate (Mathlib `I * J`, as a set) |
 | orthogonal complement of $a$ | (α → Prop) → α → Prop | of a subset of a real inner product space: the vectors orthogonal to all of it (Mathlib `Kᗮ` of its span) |
+| closed interval from $a$ to $b$ | α → α → α → Prop | in a preordered set: the elements between the two, ends included (Mathlib `Set.Icc`) |
+| open interval from $a$ to $b$ | α → α → α → Prop | in a preordered set: the elements strictly between the two (Mathlib `Set.Ioo`) |
 | commutator of $a$ and $b$ | α → α → α | of two elements of a group, also `[g,h]`: `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`) |
 | join of $a$ and $b$ | α → α → α | of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`) |
 | meet of $a$ and $b$ | α → α → α | their greatest lower bound (Mathlib `a ⊓ b`) |
