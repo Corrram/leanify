@@ -96,5 +96,8 @@ theorem proof66 : obligation66 := ⟨True.intro, by
 theorem proof67 : obligation67 := ⟨True.intro, by
   unfold claim67; intro E _ _ S x y hy hx
   exact (Submodule.mem_orthogonal _ _).1 hx y (Submodule.subset_span hy)⟩
+theorem proof68 : obligation68 := ⟨True.intro, by unfold claim68; intro M _ a; exact add_zero a⟩
+theorem proof69 : obligation69 := ⟨True.intro, by unfold claim69; intro G _ a; exact add_neg_cancel a⟩
+theorem proof70 : obligation70 := ⟨True.intro, by unfold claim70; intro M _ a b; exact add_comm a b⟩
 
 end GapTypes.Proofs

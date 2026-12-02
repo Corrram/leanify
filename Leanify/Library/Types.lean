@@ -283,7 +283,10 @@ def classes : List TyCon := [
   { name := w!"order-closed", lean := w!"OrderClosedTopology", needs := [13, 32], prop := true },      -- 163
   { name := w!"directed", lean := w!"IsDirectedOrder", needs := [30], prop := true },
   { name := w!"successor order", lean := w!"SuccOrder", needs := [32] },                                -- 165
-  { name := w!"predecessor order", lean := w!"PredOrder", needs := [32] }]                              -- 166
+  { name := w!"predecessor order", lean := w!"PredOrder", needs := [32] },                              -- 166
+  { name := w!"additive monoid", lean := w!"AddMonoid", gives := [6, 7], carried := [.add] },           -- 167
+  { name := w!"additive group", lean := w!"AddGroup", gives := [167, 8, 9], carried := [.add] },        -- 168
+  { name := w!"additive commutative monoid", lean := w!"AddCommMonoid", gives := [167], carried := [.add] }] -- 169
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -834,6 +837,9 @@ def vocab : Vocab where
       kind phrase!"meet-semilattice" phrase!"meet-semilattices" [150] "a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`)",
       kind phrase!"directed set" phrase!"directed sets" [30, 164] "an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`)",
       kind phrase!"additive abelian group" phrase!"additive abelian groups" [24] "a type with `+`, `0` and `-` that satisfy the laws of an abelian group (Mathlib `AddCommGroup`)",
+      kind phrase!"additive monoid" phrase!"additive monoids" [167] "a type with an associative `+` and a `0` (Mathlib `AddMonoid`)",
+      kind phrase!"additive group" phrase!"additive groups" [168] "a type with `+`, `0` and `-` that satisfy the laws of a group (Mathlib `AddGroup`)",
+      kind phrase!"additive commutative monoid" phrase!"additive commutative monoids" [169] "a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`)",
       kind phrase!"successor order" phrase!"successor orders" [32, 165] "a preordered set in which every element has a successor (Mathlib `SuccOrder`)",
       kind phrase!"predecessor order" phrase!"predecessor orders" [32, 166] "a preordered set in which every element has a predecessor (Mathlib `PredOrder`)",
       kind phrase!"ordered topological space" phrase!"ordered topological spaces" [13, 33] "a topological space with a partial order (Mathlib `TopologicalSpace`, `PartialOrder`)",

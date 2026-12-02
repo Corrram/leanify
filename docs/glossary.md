@@ -2201,6 +2201,9 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | meet-semilattice | a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`) |
 | directed set | an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`) |
 | additive abelian group | a type with `+`, `0` and `-` that satisfy the laws of an abelian group (Mathlib `AddCommGroup`) |
+| additive monoid | a type with an associative `+` and a `0` (Mathlib `AddMonoid`) |
+| additive group | a type with `+`, `0` and `-` that satisfy the laws of a group (Mathlib `AddGroup`) |
+| additive commutative monoid | a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`) |
 | successor order | a preordered set in which every element has a successor (Mathlib `SuccOrder`) |
 | predecessor order | a preordered set in which every element has a predecessor (Mathlib `PredOrder`) |
 | ordered topological space | a topological space with a partial order (Mathlib `TopologicalSpace`, `PartialOrder`) |
@@ -2828,6 +2831,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | directed | `IsDirectedOrder` |  |  |
 | successor order | `SuccOrder` |  |  |
 | predecessor order | `PredOrder` |  |  |
+| additive monoid | `AddMonoid` | `Add`, `Zero` |  |
+| additive group | `AddGroup` | `AddMonoid`, `Neg`, `Sub` |  |
+| additive commutative monoid | `AddCommMonoid` | `AddMonoid` |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
