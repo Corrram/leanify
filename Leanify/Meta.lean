@@ -222,7 +222,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   defineExpr (ns ++ `kernelChecked) (Lean.mkConst ``Bool) (Lean.mkConst ``Bool.true)
   let some k := src.findIdx? isBeginDocument | throwError "the article has no \\begin\{document}"
   let some ms := macrosOf (joinLines (src.take k)) | throwError "the preamble macros could not be read"
-  let bs := blocksOf (src.drop (k + 1)) (linesOffset (src.take (k + 1))) none []
+  let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   defineLiteral (ns ++ `bodyLine) k
   defineLiteral (ns ++ `macros) ms
   -- the blocks, each a constant (its lines)
@@ -246,8 +246,8 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
       (← `((Declared.ofPreamble (List.take $(id `bodyLine) $(id `source))).1)) (← `($(id `declared)))
   timed "paragraphs" do
     kernelEq (ns ++ `paragraphs)
-      (← `(blocksOf (List.drop ($(id `bodyLine) + 1) $(id `source))
-        (linesOffset (List.take ($(id `bodyLine) + 1) $(id `source))) none []))
+      (← `(bodyBlocks (List.drop ($(id `bodyLine) + 1) $(id `source))
+        (linesOffset (List.take ($(id `bodyLine) + 1) $(id `source)))))
       (← `($(id `blocks)))
   if stages ≤ 3 then return
   -- lexing and segmentation, block by block

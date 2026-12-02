@@ -761,6 +761,33 @@ sentences that use it. Its subject still counts: after `We call a NOUN $F$
 \emph{NAME} if its Markov kernel can be chosen such that …`, the sentence `$F$
 is \emph{RM} if …` defines RM for NOUNS.
 
+## Notions in an appendix
+
+Leanify reads an article in order: a notion is defined before the first sentence that
+uses it. Where the article uses notions that Leanify does not know and that the reader
+does (a measure, a category, a simplicial complex), their definitions would fill the
+first pages. Put them in an appendix instead, between two lines of their own:
+
+```latex
+\appendix
+\section{Formal notions}
+\begin{leanifynotions}
+\begin{definition}
+Let $V$ be a finite set and let $P$ be the set of all subsets of $V$. A subset $K$ of
+$P$ is called a \emph{complex} if …
+\end{definition}
+\end{leanifynotions}
+```
+
+The lines between `\begin{leanifynotions}` and `\end{leanifynotions}` are read first,
+wherever they stand, and the rest of the article after them, in its order. `leanify.sty`
+defines the environment (it prints its content as it is); an article that does not load
+the package declares it with `\newenvironment{leanifynotions}{}{}`. The block holds whole
+definitions and results, and it cannot use a notion that the article defines outside it:
+that notion is not known yet where the block is read, and the sentence is reported as not
+read. Findings and readings name the places of the file as it is written. There is one
+such block in an article.
+
 ## Claims
 
 A claim sentence is an optional discourse marker ("Hence", "In particular",

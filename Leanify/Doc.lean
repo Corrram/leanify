@@ -13448,7 +13448,7 @@ vocabulary `V`: the preamble supplies the macros, the paragraphs after
 def compileArticle (V : Vocab) (src : Source) : Option Doc := do
   let k ← src.findIdx? isBeginDocument
   let ms ← macrosOf (joinLines (src.take k))
-  let bs := blocksOf (src.drop (k + 1)) (linesOffset (src.take (k + 1))) none []
+  let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   let (ss, _, s) ← lexSeg ms bs [] {}
   some (assemble V (ss ++ segFinish s))
 
@@ -13625,7 +13625,7 @@ end DefinedTerms
 def sentencesOf (src : Source) : Option (List Sentence) := do
   let k ← src.findIdx? isBeginDocument
   let ms ← macrosOf (joinLines (src.take k))
-  let bs := blocksOf (src.drop (k + 1)) (linesOffset (src.take (k + 1))) none []
+  let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   let (ss, _, s) ← lexSeg ms bs [] {}
   some (ss ++ segFinish s)
 
@@ -13800,7 +13800,7 @@ theorem compileArticle_eq {V : Vocab} {src : Source} {k : Nat} {ms : Macros} {bs
     {ss ss' : List Sentence} {m : List Bool} {s : Segment.St} {d : Doc}
     (h0 : src.findIdx? isBeginDocument = some k)
     (h1 : macrosOf (joinLines (src.take k)) = some ms)
-    (h2 : blocksOf (src.drop (k + 1)) (linesOffset (src.take (k + 1))) none [] = bs)
+    (h2 : bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1))) = bs)
     (h3 : lexSeg ms bs [] {} = some (ss, m, s)) (h4 : ss ++ segFinish s = ss') (h5 : assemble V ss' = d) :
     compileArticle V src = some d := by
   simp [compileArticle, h0, h1, h2, h3, h4, h5]

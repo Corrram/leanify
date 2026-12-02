@@ -1,0 +1,6 @@
+tests/NotionsFirst/article.tex:21:99: info: defines \operatorname{facet} (facet)
+tests/NotionsFirst/article.tex:24:99: info: defines \operatorname{covered} (covered)
+tests/NotionsFirst/article.tex:13:153: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow (\forall y\in (X\to \mathrm{Prop})\to \mathrm{Prop},\ (\forall s\in X\to \mathrm{Prop},\ y(s)\Leftrightarrow \top)\Rightarrow (\forall z\in (X\to \mathrm{Prop})\to \mathrm{Prop},\ (\forall t\in X\to \mathrm{Prop},\ z(t)\Rightarrow y(t))\Rightarrow (\forall s\in X,\ (\forall t\in X,\ \operatorname{covered}(y,z,t))\Rightarrow \operatorname{covered}(y,z,s))))
+tests/NotionsFirst/article.tex: 2 definitions, 1 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

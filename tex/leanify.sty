@@ -108,6 +108,9 @@
 % The Lean module whose #leanify_certify checks this article.
 \newcommand*\leanifymodule[1]{\gdef\leanify@module{#1}}
 \newcommand*\leanify@module{}
+% Notions that the article needs and Leanify does not know: the checker reads this
+% block first, wherever it stands (an appendix), so the article can use them before.
+\newenvironment{leanifynotions}{}{}
 
 % Entries of the status file.
 \newcommand*\leanifystatus[2]{\expandafter\gdef\csname leanify@st@#1\endcsname{#2}}

@@ -457,7 +457,7 @@ def andList : List String → String
 def sentenceToks (src : Source) : Array (List PTok) := Id.run do
   let some k := src.findIdx? isBeginDocument | return #[]
   let some ms := macrosOf (joinLines (src.take k)) | return #[]
-  let bs := blocksOf (src.drop (k + 1)) (linesOffset (src.take (k + 1))) none []
+  let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   match lexSeg ms bs [] {} with
   | some (ss, _, st) => return ((ss ++ segFinish st).map (·.toks)).toArray
   | none => return #[]

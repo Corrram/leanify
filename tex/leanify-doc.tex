@@ -174,6 +174,13 @@ article go there when its certificate is first built, by the option
 \opt{certify} or by \texttt{leanify certify}, from the article as it is then.
 The option \opt{project=false} leaves the article without a project.
 
+\paragraph{Notions in an appendix.} Leanify reads an article in order, so a
+notion is defined before it is used. Definitions of notions that the reader
+knows and Leanify does not can stand in an appendix, inside
+\verb|\begin{leanifynotions}| \dots\ \verb|\end{leanifynotions}| (each on a line
+of its own): the checker reads this block first, wherever it stands. The
+environment prints its content unchanged.
+
 The package is never silent about an article that it did not check. Without
 shell escape nothing runs, and a warning says so. With shell escape on a machine
 where the checker does not run, a warning says what to install. If the article

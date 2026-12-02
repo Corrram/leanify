@@ -931,6 +931,28 @@ def blocksOf : List Codes → Nat → Option (Nat × List Codes) → List (Nat �
       | none => blocksOf ls (pos + l.length + 1) (some (pos, [l])) acc
       | some (p, c) => blocksOf ls (pos + l.length + 1) (some (p, c ++ [l])) acc
 
+def isNotionsBegin (l : Codes) : Bool := (w!"\\begin{leanifynotions}").isPrefixOf (l.dropWhile Lex.isSpace)
+def isNotionsEnd (l : Codes) : Bool := (w!"\\end{leanifynotions}").isPrefixOf (l.dropWhile Lex.isSpace)
+
+/-- The paragraph blocks of the body of an article (its lines after `\begin{document}`,
+which start at offset `off`), in the order in which they are read. That is the order of
+the article, but for the lines between `\begin{leanifynotions}` and
+`\end{leanifynotions}` (each on a line of its own): they are read first, wherever they
+stand, so that an appendix can define the notions that the article uses from its first
+page on. Every block keeps its offset in the source, so findings name the true place. -/
+def bodyBlocks (ls : List Codes) (off : Nat) : List (Nat × List Codes) :=
+  match ls.findIdx? isNotionsBegin with
+  | none => blocksOf ls off none []
+  | some i =>
+    let after := ls.drop (i + 1)
+    match after.findIdx? isNotionsEnd with
+    | none => blocksOf ls off none []
+    | some j =>
+      let o1 := off + linesOffset (ls.take (i + 1))
+      let o2 := o1 + linesOffset (after.take (j + 1))
+      blocksOf (after.take j) o1 none [] ++ blocksOf (ls.take i) off none [] ++
+        blocksOf (after.drop (j + 1)) o2 none []
+
 /-- Lex one paragraph block (positions relative to its start), continuing the
 math-mode stack. -/
 def lexBlock (macros : Macros) (block : Codes) (st : List Bool) : Option (List PTok × List Bool) :=
