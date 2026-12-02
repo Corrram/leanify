@@ -7,6 +7,8 @@ import Mathlib.NumberTheory.Padics.PadicVal.Defs
 import Mathlib.Data.Nat.Digits.Defs
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.NumberTheory.Primorial
+import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 
 /-! # The meaning of the field `arithmetic`
 
@@ -48,5 +50,11 @@ noncomputable def orderMod (a n : ℝ) : ℝ := (orderOf (((⌊a⌋ : ℤ) : ZMo
 
 /-- The sum of the digits of `n` in base `b`. -/
 noncomputable def digitSum (b n : ℝ) : ℝ := ((Nat.digits ⌊b⌋₊ ⌊n⌋₊).sum : ℝ)
+
+/-- The primorial: the product of the primes up to `n`. -/
+noncomputable def primorial (n : ℝ) : ℝ := (_root_.primorial ⌊n⌋₊ : ℝ)
+
+/-- The Jacobi symbol of `a` over `n`. -/
+noncomputable def jacobi (a n : ℝ) : ℝ := (jacobiSym ⌊a⌋ ⌊n⌋₊ : ℝ)
 
 end Leanify.Arithmetic

@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:d9c55cb2ac5f0db7`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:69a27cd7ab400ad7`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 10 read from the article: 0 derived in the text from the claims they cite, 10 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 19 read from the article: 0 derived in the text from the claims they cite, 19 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 1, of which 1 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 11 of 11 are read. Of the 10 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 19 of 19 are read. Of the 18 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -23,6 +23,14 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:d9c55cb2ac5f0db7`, e
 | lemma `double-factorial` | 48 | 1 of 1 | 1 | 1 companion proof | no proof |  |
 | lemma `falling-factorial` | 52 | 1 of 1 | 1 | 1 companion proof | no proof |  |
 | lemma `rising-factorial` | 56 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `cosh-sinh` | 63 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `exp-log` | 67 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `arg-range` | 71 | 1 of 1 | 2 | 2 companion proof | no proof |  |
+| lemma `tan-cos` | 75 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `logb-pos` | 82 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `logb-one` | 86 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `primorial-five` | 90 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `jacobi-two-fifteen` | 94 | 1 of 1 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

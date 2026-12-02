@@ -69,6 +69,12 @@ def zeta : Nat := 23
 def nontrivialZero : Nat := 24
 def cos : Nat := 25
 def sin : Nat := 26
+def cosh : Nat := 27
+def sinh : Nat := 28
+def tanh : Nat := 29
+def tan : Nat := 30
+def arg : Nat := 31
+def log : Nat := 32
 end Const
 open Const in
 
@@ -79,13 +85,15 @@ def vocab : Vocab where
     .real ⟶ .real ⟶ (.real ⟶ C) ⟶ C, .real ⟶ .real ⟶ (.real ⟶ C) ⟶ C,
     (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop,
     (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ .prop, (C ⟶ .prop) ⟶ .prop,
-    (C ⟶ C) ⟶ C ⟶ C ⟶ .prop, (C ⟶ C) ⟶ .prop, C ⟶ C, C ⟶ .prop, C ⟶ C, C ⟶ C]
+    (C ⟶ C) ⟶ C ⟶ C ⟶ .prop, (C ⟶ C) ⟶ .prop, C ⟶ C, C ⟶ .prop, C ⟶ C, C ⟶ C,
+    C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ .real, C ⟶ C]
   constNames := [w!"", w!"+", w!"-", w!"\\cdot", w!"/", w!"-", w!"^", w!"\\lvert #\\rvert",
     w!"\\overline{#}", w!"\\operatorname{Re}(#)", w!"\\operatorname{Im}(#)", w!"\\exp(#)",
     w!"\\mathrm{i}", w!"\\sum", w!"\\prod", w!"\\operatorname{Entire}", w!"\\operatorname{Holomorphic}",
     w!"\\operatorname{Bounded}", w!"\\operatorname{Constant}", w!"\\operatorname{Open}", w!"\\operatorname{Connected}",
     w!"\\operatorname{HasDerivAt}", w!"\\operatorname{Polynomial}", w!"\\zeta(#)", w!"\\operatorname{NontrivialZero}",
-    w!"\\cos(#)", w!"\\sin(#)"]
+    w!"\\cos(#)", w!"\\sin(#)", w!"\\cosh(#)", w!"\\sinh(#)", w!"\\tanh(#)", w!"\\tan(#)",
+    w!"\\arg(#)", w!"\\log(#)"]
   constLean := [w!"Leanify.Complex.Lean.ofReal", w!"Leanify.Complex.Lean.add", w!"Leanify.Complex.Lean.sub",
     w!"Leanify.Complex.Lean.mul", w!"Leanify.Complex.Lean.div", w!"Leanify.Complex.Lean.neg",
     w!"Leanify.Complex.powNat", w!"Leanify.Complex.Lean.abs", w!"Leanify.Complex.Lean.conj",
@@ -94,7 +102,8 @@ def vocab : Vocab where
     w!"Leanify.Complex.HolomorphicOn", w!"Leanify.Complex.BoundedOn", w!"Leanify.Complex.ConstantOn",
     w!"Leanify.Complex.OpenSet", w!"Leanify.Complex.ConnectedSet", w!"Leanify.Complex.HasDerivAtC",
     w!"Leanify.Complex.PolyC", w!"Leanify.Complex.zeta", w!"Leanify.Complex.NontrivialZero",
-    w!"Complex.cos", w!"Complex.sin"]
+    w!"Complex.cos", w!"Complex.sin", w!"Complex.cosh", w!"Complex.sinh", w!"Complex.tanh", w!"Complex.tan",
+    w!"Complex.arg", w!"Complex.log"]
   typeLean := [(w!"Complex", w!"Leanify.Complex.Lean.zero")]
   modules := [w!"Leanify.Library.ComplexModel"]
   nouns := [
@@ -200,6 +209,16 @@ def vocab : Vocab where
     ⟨C, .fn w!"\\exp", exp, "`Complex.exp z` (also `e^{z}`)", none⟩,
     ⟨C, .fn w!"\\cos", cos, "the complex cosine `Complex.cos z`", none⟩,
     ⟨C, .fn w!"\\sin", sin, "the complex sine `Complex.sin z`", none⟩,
+    ⟨C, .fn w!"\\cosh", cosh, "the complex hyperbolic cosine `Complex.cosh z`", none⟩,
+    ⟨C, .fn w!"\\sinh", sinh, "the complex hyperbolic sine `Complex.sinh z`", none⟩,
+    ⟨C, .fn w!"\\tanh", tanh, "the complex hyperbolic tangent `Complex.tanh z`, for `cosh z ≠ 0`",
+      some (close <| lamT C (fun _ => tt) fun z => not (eq (app (const cosh) z) (app (const ofReal) (num 0))))⟩,
+    ⟨C, .fn w!"\\tan", tan, "the complex tangent `Complex.tan z`, for `cos z ≠ 0`",
+      some (close <| lamT C (fun _ => tt) fun z => not (eq (app (const cos) z) (app (const ofReal) (num 0))))⟩,
+    ⟨C, .fn w!"\\arg", arg, "the argument `Complex.arg z` in `(-π, π]`, for `z ≠ 0`",
+      some (close <| lamT C (fun _ => tt) fun z => not (eq z (app (const ofReal) (num 0))))⟩,
+    ⟨C, .fn w!"\\log", log, "the principal logarithm `Complex.log z`, for `z ≠ 0`",
+      some (close <| lamT C (fun _ => tt) fun z => not (eq z (app (const ofReal) (num 0))))⟩,
     ⟨C, .fn w!"\\zeta", zeta, "the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`)",
       some (close <| lamT C (fun _ => tt) fun z => not (eq z (app (const ofReal) (num 1))))⟩,
     ⟨C ⟶ C, .decor w!"'", hasDerivAt, "`f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\\colon U\\to\\mathbb{C}`)", none⟩,

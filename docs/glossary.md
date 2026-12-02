@@ -595,6 +595,12 @@ except a notion whose meanings take arguments of different types, which the type
 | $\exp$ | $\mathbb{C}$ | `Complex.exp z` (also `e^{z}`) |
 | $\cos$ | $\mathbb{C}$ | the complex cosine `Complex.cos z` |
 | $\sin$ | $\mathbb{C}$ | the complex sine `Complex.sin z` |
+| $\cosh$ | $\mathbb{C}$ | the complex hyperbolic cosine `Complex.cosh z` |
+| $\sinh$ | $\mathbb{C}$ | the complex hyperbolic sine `Complex.sinh z` |
+| $\tanh$ | $\mathbb{C}$ | the complex hyperbolic tangent `Complex.tanh z`, for `cosh z ≠ 0` |
+| $\tan$ | $\mathbb{C}$ | the complex tangent `Complex.tan z`, for `cos z ≠ 0` |
+| $\arg$ | $\mathbb{C}$ | the argument `Complex.arg z` in `(-π, π]`, for `z ≠ 0` |
+| $\log$ | $\mathbb{C}$ | the principal logarithm `Complex.log z`, for `z ≠ 0` |
 | $\zeta$ | $\mathbb{C}$ | the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`) |
 | $'{x}$ | $\mathbb{C}$ → $\mathbb{C}$ | `f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\colon U\to\mathbb{C}`) |
 | $\sum_{k=a}^{b}$ | $\mathbb{C}$ | `∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |
@@ -666,6 +672,8 @@ except a notion whose meanings take arguments of different types, which the type
 | order of $a$ modulo $b$ | ℝ → ℝ → ℝ | the least `k ≥ 1` with `a^k ≡ 1 (mod n)`, for `a` coprime to `n` (Mathlib `orderOf` in `ZMod n`) |
 | sum of the digits of $a$ | ℝ → ℝ | in base 10 (Mathlib `(Nat.digits 10 n).sum`) |
 | sum of the digits of $a$ in base $b$ | ℝ → ℝ → ℝ | (Mathlib `(Nat.digits b n).sum`) |
+| primorial of $a$ | ℝ → ℝ | the product of the primes `≤ n` (Mathlib `primorial`) |
+| jacobi symbol of $a$ over $b$ | ℝ → ℝ → ℝ | `(a/n)` for an integer `a` and an odd positive integer `n` (Mathlib `jacobiSym`) |
 | dirichlet convolution of $a$ and $b$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | `(f * g)(n) = ∑_{d ∣ n} f(d) g(n/d)` (Mathlib `ArithmeticFunction` multiplication) |
 
 ## `combinatorics`
@@ -1012,6 +1020,8 @@ except a notion whose meanings take arguments of different types, which the type
 | sinc function | ℝ → ℝ | `sin x / x`, and `1` at `0` (Mathlib `Real.sinc`) |
 | euler-mascheroni constant | ℝ | `γ = lim (H_n - log n)` (Mathlib `Real.eulerMascheroniConstant`) |
 | euler's constant | ℝ | `γ = lim (H_n - log n)` (Mathlib `Real.eulerMascheroniConstant`) |
+| logarithm of $a$ to the base $b$ | ℝ → ℝ → ℝ | `log x / log b`, for `x > 0`, `b > 0`, `b ≠ 1` (Mathlib `Real.logb b x`) |
+| base-$a$ logarithm of $b$ | ℝ → ℝ → ℝ | `log x / log b`, for `x > 0`, `b > 0`, `b ≠ 1` (Mathlib `Real.logb b x`) |
 | golden ratio | ℝ | `(1 + √5)/2` (Mathlib `goldenRatio`) |
 
 | Symbol | Type | Meaning |
@@ -5118,6 +5128,12 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | $\exp$ | $\mathbb{C}$ | `Complex.exp z` (also `e^{z}`) |
 | $\cos$ | $\mathbb{C}$ | the complex cosine `Complex.cos z` |
 | $\sin$ | $\mathbb{C}$ | the complex sine `Complex.sin z` |
+| $\cosh$ | $\mathbb{C}$ | the complex hyperbolic cosine `Complex.cosh z` |
+| $\sinh$ | $\mathbb{C}$ | the complex hyperbolic sine `Complex.sinh z` |
+| $\tanh$ | $\mathbb{C}$ | the complex hyperbolic tangent `Complex.tanh z`, for `cosh z ≠ 0` |
+| $\tan$ | $\mathbb{C}$ | the complex tangent `Complex.tan z`, for `cos z ≠ 0` |
+| $\arg$ | $\mathbb{C}$ | the argument `Complex.arg z` in `(-π, π]`, for `z ≠ 0` |
+| $\log$ | $\mathbb{C}$ | the principal logarithm `Complex.log z`, for `z ≠ 0` |
 | $\zeta$ | $\mathbb{C}$ | the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`) |
 | $'{x}$ | $\mathbb{C}$ → $\mathbb{C}$ | `f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\colon U\to\mathbb{C}`) |
 | $\sum_{k=a}^{b}$ | $\mathbb{C}$ | `∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |

@@ -41,4 +41,24 @@ theorem proof9 : obligation9 := ⟨fun _ h => ⟨⟨h, Prelude.isInt_one, zero_l
   unfold Combinatorics.ascFactorial Prelude.factorial
   rw [Nat.floor_one, Nat.one_ascFactorial]⟩
 
+theorem proof10 : obligation10 := ⟨trivial, fun x => by
+  unfold Leanify.Complex.powNat
+  norm_num⟩
+theorem proof11 : obligation11 := ⟨trivial, fun _ hx => Complex.exp_log hx⟩
+theorem proof12 : obligation12 := ⟨trivial, fun x _ => Complex.neg_pi_lt_arg x⟩
+theorem proof13 : obligation13 := ⟨trivial, fun x _ => Complex.arg_le_pi x⟩
+theorem proof14 : obligation14 := ⟨trivial, fun _ hx => Complex.tan_mul_cos hx⟩
+
+theorem proof15 : obligation15 := ⟨fun _ h => ⟨⟨by norm_num, by norm_num⟩, by linarith⟩, fun _ hx =>
+  Real.logb_pos (by norm_num) hx⟩
+theorem proof16 : obligation16 := ⟨⟨⟨by norm_num, by norm_num⟩, by norm_num⟩, Real.logb_one⟩
+theorem proof17 : obligation17 := ⟨⟨⟨5, by norm_num⟩, by norm_num⟩, by
+  unfold claim17 Leanify.Arithmetic.primorial
+  rw [show ⌊(5:ℝ)⌋₊ = 5 by norm_num, show primorial 5 = 30 by decide]
+  norm_num⟩
+theorem proof18 : obligation18 := ⟨⟨⟨by norm_num, ⟨15, by norm_num⟩, 7, ⟨7, by norm_num⟩, by norm_num⟩, ⟨2, by norm_num⟩⟩, by
+  unfold claim18 Leanify.Arithmetic.jacobi
+  rw [show ⌊(2:ℝ)⌋ = 2 by norm_num, show ⌊(15:ℝ)⌋₊ = 15 by norm_num, jacobiSym.at_two (by decide : Odd 15)]
+  simp⟩
+
 end GapNumbers.Proofs

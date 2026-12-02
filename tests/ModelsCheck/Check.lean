@@ -177,6 +177,12 @@ example : ((Complex) → (Complex)) := Leanify.Complex.zeta
 example : ((Complex) → Prop) := Leanify.Complex.NontrivialZero
 example : ((Complex) → (Complex)) := Complex.cos
 example : ((Complex) → (Complex)) := Complex.sin
+example : ((Complex) → (Complex)) := Complex.cosh
+example : ((Complex) → (Complex)) := Complex.sinh
+example : ((Complex) → (Complex)) := Complex.tanh
+example : ((Complex) → (Complex)) := Complex.tan
+example : ((Complex) → ℝ) := Complex.arg
+example : ((Complex) → (Complex)) := Complex.log
 
 /-! ## `hyperbolic` -/
 
@@ -207,6 +213,8 @@ example : (ℝ → ℝ) := Leanify.Arithmetic.bigOmega
 example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.padicVal
 example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.orderMod
 example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.digitSum
+example : (ℝ → ℝ) := Leanify.Arithmetic.primorial
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.jacobi
 
 /-! ## `combinatorics` -/
 
@@ -353,6 +361,7 @@ example : (ℝ → ℝ) := Leanify.Special.zeta
 example : (ℝ → ℝ) := Leanify.Special.bernoulli
 example : (ℝ → ℝ) := Real.sinc
 example : ℝ := Real.eulerMascheroniConstant
+example : (ℝ → (ℝ → ℝ)) := Leanify.Special.logTo
 
 /-! ## `realsets` -/
 

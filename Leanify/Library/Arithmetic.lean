@@ -31,6 +31,8 @@ def bigOmega : Nat := 7
 def padicVal : Nat := 8
 def orderMod : Nat := 9
 def digitSum : Nat := 10
+def primorial : Nat := 11
+def jacobi : Nat := 12
 end Const
 open Const
 
@@ -94,13 +96,15 @@ def digits10 : Tm := close <| lamR fun n => app2 (const digitSum) (num 10) n
 def vocab : Vocab where
   consts := [.real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real,
     .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
-    .real ⟶ .real ⟶ .real]
+    .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real]
   constNames := [w!"\\varphi", w!"\\mu", w!"\\tau", w!"\\sigma_{#1}(#2)", w!"\\pi", w!"\\operatorname{p}",
-    w!"\\omega", w!"\\Omega", w!"\\nu_{#1}(#2)", w!"\\operatorname{ord}_{#2}(#1)", w!"\\operatorname{s}_{#1}(#2)"]
+    w!"\\omega", w!"\\Omega", w!"\\nu_{#1}(#2)", w!"\\operatorname{ord}_{#2}(#1)", w!"\\operatorname{s}_{#1}(#2)",
+    w!"\\operatorname{primorial}(#)", w!"\\left(\\frac{#1}{#2}\\right)"]
   constLean := [w!"Leanify.Arithmetic.totient", w!"Leanify.Arithmetic.moebius",
     w!"Leanify.Arithmetic.numDivisors", w!"Leanify.Arithmetic.sigma", w!"Leanify.Arithmetic.primeCounting",
     w!"Leanify.Arithmetic.nthPrime", w!"Leanify.Arithmetic.omega", w!"Leanify.Arithmetic.bigOmega",
-    w!"Leanify.Arithmetic.padicVal", w!"Leanify.Arithmetic.orderMod", w!"Leanify.Arithmetic.digitSum"]
+    w!"Leanify.Arithmetic.padicVal", w!"Leanify.Arithmetic.orderMod", w!"Leanify.Arithmetic.digitSum",
+    w!"Leanify.Arithmetic.primorial", w!"Leanify.Arithmetic.jacobi"]
   modules := [w!"Leanify.Library.ArithmeticModel"]
   nouns := [
     noun phrase!"perfect number" phrase!"perfect numbers" perfect
@@ -156,6 +160,11 @@ def vocab : Vocab where
     of1 phrase!"sum of the digits of $v$" digits10 natDom "in base 10 (Mathlib `(Nat.digits 10 n).sum`)",
     of2 phrase!"sum of the digits of $v$ in base $v$" (close <| lamR fun n => lamR fun b => app2 (const digitSum) b n)
       natDom (some (predR fun b => and (isInt b) (le (num 2) b))) "(Mathlib `(Nat.digits b n).sum`)",
+    of1 phrase!"primorial of $v$" (.const primorial) natDom
+      "the product of the primes `≤ n` (Mathlib `primorial`)",
+    of2 phrase!"Jacobi symbol of $v$ over $v$" (.const jacobi) (some (predR isInt))
+      (some (predR fun b => and (lt (num 0) b) (and (isInt b) (exR fun k => and (isInt k) (eq b (add (mul (num 2) k) (num 1)))))))
+      "`(a/n)` for an integer `a` and an odd positive integer `n` (Mathlib `jacobiSym`)",
     { name := phrase!"Dirichlet convolution of $v$ and $v$", value := dirichlet, ty := Ty.rfun ⟶ Ty.rfun ⟶ Ty.rfun,
       doc := "`(f * g)(n) = ∑_{d ∣ n} f(d) g(n/d)` (Mathlib `ArithmeticFunction` multiplication)" }]
 

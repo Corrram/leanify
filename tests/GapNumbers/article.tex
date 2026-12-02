@@ -1,6 +1,6 @@
 \documentclass{article}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[vocab={hyperbolic,complex,combinatorics}]{leanify}
+\usepackage[vocab={hyperbolic,complex,combinatorics,arithmetic,special}]{leanify}
 \newtheorem{lemma}{Lemma}
 \begin{document}
 
@@ -54,6 +54,44 @@ For every nonnegative integer $n$, the falling factorial of $n$ with $n$ factors
 
 \begin{lemma}\label{rising-factorial}
 For every nonnegative integer $n$, the rising factorial of $1$ with $n$ factors is equal to $n!$.
+\end{lemma}
+
+
+\section{More functions of a complex number}
+
+\begin{lemma}\label{cosh-sinh}
+For every complex number $z$, $\cosh(z)^2-\sinh(z)^2=1$.
+\end{lemma}
+
+\begin{lemma}\label{exp-log}
+For every complex number $z$ with $z\neq0$, $\exp(\log(z))=z$.
+\end{lemma}
+
+\begin{lemma}\label{arg-range}
+For every complex number $z$ with $z\neq0$, $-\pi<\arg(z)$ and $\arg(z)\le\pi$.
+\end{lemma}
+
+\begin{lemma}\label{tan-cos}
+For every complex number $z$ with $\cos(z)\neq0$, $\tan(z)\cos(z)=\sin(z)$.
+\end{lemma}
+
+
+\section{Logarithms to a base and number-theoretic functions}
+
+\begin{lemma}\label{logb-pos}
+For every real number $x$ with $x>1$, the logarithm of $x$ to the base $2$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{logb-one}
+The logarithm of $1$ to the base $2$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{primorial-five}
+The primorial of $5$ equals $30$.
+\end{lemma}
+
+\begin{lemma}\label{jacobi-two-fifteen}
+The Jacobi symbol of $2$ over $15$ equals $1$.
 \end{lemma}
 
 \end{document}
