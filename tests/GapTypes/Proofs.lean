@@ -106,5 +106,9 @@ theorem proof74 : obligation74 := ⟨True.intro, by unfold claim74; intro R _ a 
 theorem proof75 : obligation75 := ⟨True.intro, by
   unfold claim75; intro X A B x ⟨hA, hB⟩
   exact Or.inl ⟨hA, hB⟩⟩
+theorem proof76 : obligation76 := ⟨True.intro, by
+  unfold claim76; intro R _ _ _ a b h c hc; exact mul_le_mul_of_nonneg_right h hc⟩
+theorem proof77 : obligation77 := ⟨True.intro, by
+  unfold claim77; intro M _ _ _ a b h c; exact add_le_add_left h c⟩
 
 end GapTypes.Proofs

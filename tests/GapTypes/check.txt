@@ -74,6 +74,8 @@ tests/GapTypes/article.tex:307:58: info: claim 72: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:311:82: info: claim 73: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \operatorname{Subsingleton}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow (\forall s\in X,\ y(s)\Rightarrow z=s))
 tests/GapTypes/article.tex:315:51: info: claim 74: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \sim(y)(z)\Rightarrow \sim(z)(y))
 tests/GapTypes/article.tex:319:74: info: claim 75: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X,\ y(s)\land \neg z(s)\Rightarrow y \triangle z(s)
-tests/GapTypes/article.tex: 0 definitions, 76 claims
-  results: 152 compiled, 0 failed, 0 prose (of 152)
-  all: 152 compiled, 0 failed, 0 prose (of 152)
+tests/GapTypes/article.tex:323:81: info: claim 76: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\Rightarrow (\forall s\in X,\ 0\le s\Rightarrow y\,s\le z\,s))
+tests/GapTypes/article.tex:327:75: info: claim 77: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedAddMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\Rightarrow (\forall s\in X,\ y+s\le z+s))
+tests/GapTypes/article.tex: 0 definitions, 78 claims
+  results: 156 compiled, 0 failed, 0 prose (of 156)
+  all: 156 compiled, 0 failed, 0 prose (of 156)

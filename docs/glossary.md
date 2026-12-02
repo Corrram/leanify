@@ -2204,6 +2204,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | additive monoid | a type with an associative `+` and a `0` (Mathlib `AddMonoid`) |
 | additive group | a type with `+`, `0` and `-` that satisfy the laws of a group (Mathlib `AddGroup`) |
 | additive commutative monoid | a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`) |
+| ordered semiring | a semiring with a partial order for which addition is monotone and multiplication by nonnegative elements is monotone (Mathlib `Semiring`, `PartialOrder`, `IsOrderedRing`) |
+| ordered additive monoid | a commutative additive monoid with a partial order for which addition is monotone (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedAddMonoid`) |
 | successor order | a preordered set in which every element has a successor (Mathlib `SuccOrder`) |
 | predecessor order | a preordered set in which every element has a predecessor (Mathlib `PredOrder`) |
 | ordered topological space | a topological space with a partial order (Mathlib `TopologicalSpace`, `PartialOrder`) |
@@ -2839,6 +2841,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | additive monoid | `AddMonoid` | `Add`, `Zero` |  |
 | additive group | `AddGroup` | `AddMonoid`, `Neg`, `Sub` |  |
 | additive commutative monoid | `AddCommMonoid` | `AddMonoid` |  |
+| ordered semiring | `IsOrderedRing` |  |  |
+| ordered additive monoid | `IsOrderedAddMonoid` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
