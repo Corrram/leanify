@@ -13442,6 +13442,155 @@ theorem lexSeg_cons (ms : Macros) (p : Nat) (ls : List Codes) (b : Codes) (bs : 
     lexSeg ms ((p, ls) :: bs) m s = some (ss ++ rest, m'', s'') := by
   simp [lexSeg, h0, h1, h2, h3]
 
+/-! ## The standing context of an article
+
+The running text binds letters for the results after it (`Let $G$ be a group.`, to the end
+of its section; `Throughout, let …`, to the end of the article). Where one such sentence is
+about a letter of another (`Let $V$ be a finite set. Let $P$ be the set of all subsets of
+$V$. Let $K$ be a subset of $P$.`), the sentences are a context: every result of their
+scope that uses one of the letters begins with all of them, in their order, as if it
+stated them itself. The sentences are put there before the article is compiled, each with
+its place in the source, so a finding about one names the sentence of the text. -/
+namespace Standing
+
+/-- The letters of a formula: its free identifiers and the commands in it. -/
+def formulaLetters (ts : List MTok) : List Codes :=
+  (match Math.parseFormula ts with
+    | some m => Compile.freeIds 64 [] m ++ Compile.subKeys 64 m
+    | none => []) ++
+  ts.filterMap fun (t : MTok) => match t with | .id n => some n | .cmd n => some (92 :: n) | _ => none
+
+/-- The letters at the start of a formula, before its first sign that is no comma
+(`f` in `f\colon V\to V`, `x`, `y` in `x,y\in A`). -/
+def leadingLetters : List MTok → List Codes
+  | .id n :: .sym 44 :: rest => n :: leadingLetters rest
+  | .cmd n :: .sym 44 :: rest => (92 :: n) :: leadingLetters rest
+  | .id n :: _ => [n]
+  | .cmd n :: _ => [92 :: n]
+  | _ => []
+
+def boundLetters (ts : List MTok) : List Codes :=
+  let vs := match Grammar.binderMath ts with
+    | some (vs, _) => vs
+    | none => match Math.parseFormula ts with
+      | some (.id n) => [n]
+      | some (.conj xs) | some (.tuple xs) => xs.filterMap fun (x : MT) => match x with | .id n => some n | _ => none
+      | _ => []
+  if vs.isEmpty then leadingLetters ts else vs
+
+def quant : List Codes := [w!"all", w!"every", w!"each", w!"any", w!"some",
+  w!"let", w!"fix", w!"choose", w!"pick", w!"take", w!"given", w!"no"]
+
+def preps : List Codes := [w!"of", w!"in", w!"on", w!"from", w!"to", w!"over", w!"with", w!"onto", w!"into", w!"between"]
+
+/-- The letters that a sentence binds itself (after `let`, `for every`, `there is`, …). -/
+def boundIn : Nat → List Chunk → Bool → List Codes
+  | 0, _, _ => []
+  | _ + 1, [], _ => []
+  -- (`there is $x$`, `there are $x,y$`: `is` and `are` bind after `there` only)
+  | f + 1, .w t :: .w w :: rest, q =>
+    if t == w!"there" && (w == w!"is" || w == w!"are" || w == w!"exists" || w == w!"exist") then boundIn f rest true
+    else if preps.contains t then boundIn f (.w w :: rest) false
+    else boundIn f (.w w :: rest) (q || quant.contains t)
+  | f + 1, .w w :: rest, q =>
+    -- (a formula after a preposition is what the bound object is about: `all subsets of $V$`)
+    if preps.contains w then boundIn f rest false else boundIn f rest (q || quant.contains w)
+  | f + 1, .m ts :: rest, q => (if q then boundLetters ts else []) ++ boundIn f rest false
+  | f + 1, _ :: rest, _ => boundIn f rest false
+
+/-- The letters that a sentence binds, and the other letters in it. -/
+def info (toks : List PTok) : List Codes × List Codes :=
+  match Grammar.chunks (toks.length + 1) toks [] with
+  | none => ([], [])
+  | some cs =>
+    let b := (boundIn (cs.length + 1) cs false).eraseDups
+    let m := (cs.flatMap fun (c : Chunk) => match c with
+      | .m ts => formulaLetters ts
+      | .d ts _ => formulaLetters ts
+      | _ => []).eraseDups
+    (b, m.filter fun n => !b.contains n)
+
+/-- A sentence of the running text that binds letters for the results after it: whether it
+holds to the end of the article, and the sentence as a result states it (`Let …`). -/
+def standing (toks : List PTok) : Option (Bool × List PTok) :=
+  let isLet (t : PTok) : Bool := match t.tok with
+    | .word w => Grammar.lower w == w!"let" || Grammar.lower w == w!"fix"
+    | _ => false
+  let i := toks.findIdx isLet
+  if i ≥ toks.length || i > 7 then none else
+  let pre := toks.take i
+  if !(pre.all fun t => match t.tok with | .word _ | .punct 44 => true | _ => false) then none else
+  let ws : List Codes := pre.filterMap fun t => match t.tok with | .word w => some (Grammar.lower w) | _ => none
+  let wide : Option Bool :=
+    if ws.isEmpty || ws == [w!"we"] then some false
+    else if ws.contains w!"section" || ws.contains w!"subsection" then (if ws.contains w!"subsection" then none else some false)
+    else if [w!"throughout", w!"henceforth"].contains (ws.headD []) || ws.take 2 == [w!"in", w!"this"] ||
+      ws.take 3 == [w!"from", w!"now", w!"on"] || ws.take 3 == [w!"in", w!"the", w!"sequel"] ||
+      ws.take 3 == [w!"in", w!"what", w!"follows"] || ws.take 3 == [w!"for", w!"the", w!"rest"] then some true
+    else none
+  match wide, toks.drop i with
+  | some w, t :: rest =>
+    let cap : Tok := match t.tok with
+      | .word (c :: cs) => .word ((if 97 ≤ c && c ≤ 122 then c - 32 else c) :: cs)
+      | x => x
+    some (w, { t with tok := cap } :: rest)
+  | _, _ => none
+
+structure Entry where
+  idx : Nat
+  sec : Nat
+  wide : Bool
+  toks : List PTok
+  bound : List Codes
+  mentions : List Codes
+  start : Nat
+  stop : Nat
+
+/-- The sentences of an article with its standing context stated in the results. -/
+def expand (ss : List Sentence) : List Sentence :=
+  let st : List Entry := ss.zipIdx.filterMap fun (s, i) =>
+    if s.ctx.kind != .text then none else
+    match standing s.toks with
+    | some (w, c) =>
+      let (b, m) := info c
+      if b.isEmpty then none else some ⟨i, s.ctx.sec, w, c, b, m, s.start, s.stop⟩
+    | none => none
+  if st.isEmpty then ss else
+  let dependsOn (x y : Entry) : Bool := y.idx < x.idx && x.mentions.any fun n => y.bound.contains n
+  let dependent := st.filter fun x => st.any fun y => dependsOn x y
+  if dependent.isEmpty then ss else
+  let step (fam : List Nat) : List Nat :=
+    fam ++ ((st.filter fun y => !fam.contains y.idx && st.any fun x => fam.contains x.idx && dependsOn x y).map (·.idx))
+  let fam := st.foldl (fun f _ => step f) (dependent.map (·.idx))
+  let famS := st.filter fun x => fam.contains x.idx
+  let infos : List (List Codes × List Codes) := ss.map fun s => match s.ctx.kind with
+    | .text => ([], [])
+    | _ => info s.toks
+  -- the results: the environment, its first sentence, and what it and its proof bind and use
+  let firsts : List (Nat × Sentence) := ss.zipIdx.foldl (fun (acc : List (Nat × Sentence)) (s, i) =>
+    match s.ctx.kind with
+    | .result _ => if acc.any (·.2.ctx.env == s.ctx.env) then acc else acc ++ [(i, s)]
+    | _ => acc) []
+  let copiesOf (i : Nat) (s0 : Sentence) : List Sentence :=
+    let mine : List (List Codes × List Codes) := (ss.zip infos).filterMap fun (s, inf) =>
+      match s.ctx.kind with
+      | .result _ => if s.ctx.env == s0.ctx.env then some inf else none
+      | .proof => if s.ctx.proves == s0.ctx.key then some inf else none
+      | .text => none
+    let own := (mine.flatMap (·.1)).eraseDups
+    let uses := ((mine.flatMap (·.2)).eraseDups).filter fun n => !own.contains n
+    let inForce := famS.filter fun x => x.idx < i && (x.wide || x.sec == s0.ctx.sec)
+    if !(inForce.any fun x => x.bound.any fun n => uses.contains n) then [] else
+    (inForce.filter fun x => !(x.bound.all fun n => own.contains n)).map fun x =>
+      { ctx := { s0.ctx with standing := true }, toks := x.toks, start := x.start, stop := x.stop }
+  let copies : List (Nat × List Sentence) := firsts.map fun (i, s0) => (i, copiesOf i s0)
+  let copied : List Nat := (copies.flatMap fun (_, cs) => cs.map (·.start)).eraseDups
+  let gone (i : Nat) : Bool := dependent.any fun x => x.idx == i && copied.contains x.start
+  ss.zipIdx.flatMap fun (s, i) =>
+    ((copies.lookup i).getD []) ++ (if gone i then [] else [s])
+
+end Standing
+
 /-- The complete compilation of an article from its source lines, with the
 vocabulary `V`: the preamble supplies the macros, the paragraphs after
 `\begin{document}` the sentences. -/
@@ -13450,7 +13599,7 @@ def compileArticle (V : Vocab) (src : Source) : Option Doc := do
   let ms ← macrosOf (joinLines (src.take k))
   let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   let (ss, _, s) ← lexSeg ms bs [] {}
-  some (assemble V (ss ++ segFinish s))
+  some (assemble V (Standing.expand (ss ++ segFinish s)))
 
 /-! ## The article's own notions
 
@@ -13627,7 +13776,7 @@ def sentencesOf (src : Source) : Option (List Sentence) := do
   let ms ← macrosOf (joinLines (src.take k))
   let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   let (ss, _, s) ← lexSeg ms bs [] {}
-  some (ss ++ segFinish s)
+  some (Standing.expand (ss ++ segFinish s))
 
 namespace DefinedTerms
 
@@ -13801,7 +13950,7 @@ theorem compileArticle_eq {V : Vocab} {src : Source} {k : Nat} {ms : Macros} {bs
     (h0 : src.findIdx? isBeginDocument = some k)
     (h1 : macrosOf (joinLines (src.take k)) = some ms)
     (h2 : bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1))) = bs)
-    (h3 : lexSeg ms bs [] {} = some (ss, m, s)) (h4 : ss ++ segFinish s = ss') (h5 : assemble V ss' = d) :
+    (h3 : lexSeg ms bs [] {} = some (ss, m, s)) (h4 : Standing.expand (ss ++ segFinish s) = ss') (h5 : assemble V ss' = d) :
     compileArticle V src = some d := by
   simp [compileArticle, h0, h1, h2, h3, h4, h5]
 

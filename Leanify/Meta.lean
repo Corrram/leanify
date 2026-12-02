@@ -309,10 +309,10 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
           (mkApp (Lean.mkConst ``List [Level.zero]) (Lean.mkConst ``Bool)) segTy (c (nm s!"mode{n}")) (c (nm s!"seg{n}"))))
     let ty ← liftTermElabM <| mkEq lhs rhs
     liftCoreM <| addDecl <| Declaration.thmDecl { name := ns ++ `lexSegmented, levelParams := [], type := ty, value := chain }
-  let ss := sss.toList.flatten ++ segFinish seg
+  let ss := Standing.expand (sss.toList.flatten ++ segFinish seg)
   defineLiteral (ns ++ `sentences) ss
   timed "segmentation end" do
-    kernelEq (ns ++ `segFinished) (← `($(id `sentencesRaw) ++ segFinish $(id (nm s!"seg{n}"))))
+    kernelEq (ns ++ `segFinished) (← `(Standing.expand ($(id `sentencesRaw) ++ segFinish $(id (nm s!"seg{n}")))))
       (← `($(id `sentences)))
   if stages ≤ 5 then return
   -- assembly, in chunks of sentences

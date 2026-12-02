@@ -30,6 +30,9 @@ structure Context where
   result quoted from the literature. If the article gives no proof of it, it is an
   assumption of the article, and the reports name it as one. -/
   quoted : Bool := false
+  /-- A sentence of the running text that binds letters for the results after it, stated in
+  this result (`Standing.expand`): its place in the source is in the text. -/
+  standing : Bool := false
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- The name by which a proof finds the result that it proves: the label of the result; of

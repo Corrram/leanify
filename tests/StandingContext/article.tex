@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% The standing context of an article: sentences of the running text that bind letters,
+% one about the letters of another. Every result that uses one of the letters begins with
+% all of them. Read with --vocab types; the readings are the test (check.txt).
+
+\section{A complex}
+
+Let $V$ be a finite set. Let $P$ be the set of all subsets of $V$. Let $K$ be a subset of $P$. Let $v\in V$.
+
+\begin{definition}
+An element $\sigma$ of $K$ is called a \emph{facet} if there is no $\tau\in K$ with $\sigma\subseteq\tau$ and $\sigma\ne\tau$.
+\end{definition}
+
+\begin{lemma}\label{usesall}
+Let $s\in K$. If $s$ is a facet and $v\in s$, then $s\in P$.
+\end{lemma}
+
+\begin{definition}
+For $S\in P$ let $M(S)=\{u\in V : \{u\}\cup S\in K\}$.
+\end{definition}
+
+\begin{lemma}\label{fnofset}
+Let $S\in K$. Then $S\subseteq M(S)$.
+\end{lemma}
+
+% A result that binds a letter of the context itself has its own.
+\begin{lemma}\label{ownletter}
+Let $K$ be a subset of $P$ with $K\ne\emptyset$. Then there is $s\in P$ with $s\in K$.
+\end{lemma}
+
+% A result that uses none of the letters has none of the sentences.
+\begin{lemma}\label{none}
+Let $X$ be a set and let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\section{Another section}
+
+% `Let …` of the text holds to the end of its section: here $V$ is not bound.
+Throughout, let $W$ be a finite set. Throughout, let $f\colon W\to W$ be a map.
+
+\begin{lemma}\label{wide}
+Let $x\in W$. Then there is $y\in W$ with $f(x)=y$.
+\end{lemma}
+
+\end{document}

@@ -827,6 +827,12 @@ srcDir = "tests"
 globs = ["Relativity.+"]
 
 [[lean_lib]]
+# The standing context of the running text.
+name = "StandingContext"
+srcDir = "tests"
+globs = ["StandingContext.+"]
+
+[[lean_lib]]
 # The notions block of an appendix, read first.
 name = "NotionsFirst"
 srcDir = "tests"

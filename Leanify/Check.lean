@@ -459,7 +459,7 @@ def sentenceToks (src : Source) : Array (List PTok) := Id.run do
   let some ms := macrosOf (joinLines (src.take k)) | return #[]
   let bs := bodyBlocks (src.drop (k + 1)) (linesOffset (src.take (k + 1)))
   match lexSeg ms bs [] {} with
-  | some (ss, _, st) => return ((ss ++ segFinish st).map (·.toks)).toArray
+  | some (ss, _, st) => return ((Standing.expand (ss ++ segFinish st)).map (·.toks)).toArray
   | none => return #[]
 
 /-- The notation of a sentence that neither the grammar nor the article defines:
@@ -774,7 +774,9 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     let (l, c) := lineColAt starts a
     let (rel, l) := origin l
     let o := O[s]?.getD .prose
-    cov := cov.add (resultKind ctx.kind) o
+    -- (a sentence of the standing context that is read is counted once, in the text)
+    if !(ctx.standing && (match o with | .compiled _ _ => true | _ => false)) then
+      cov := cov.add (resultKind ctx.kind) o
     match o with
     | .failed e =>
       if e.code == E.noun && !e.detail.isEmpty then cov := { cov with nouns := Codes.toString e.detail :: cov.nouns }
@@ -798,7 +800,7 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
       let defining := ctx.kind == .text && defSigns.any fun d => (String.ofList texts[s]!).contains d
       let more := consequences s
       if stated ctx then
-        let env := (List.range d.sentences.length).filter fun t => (S[t]!).1.env == ctx.env
+        let env := (List.range d.sentences.length).filter fun t => (S[t]!).1.env == ctx.env && !(S[t]!).1.standing
         let unread := env.filter isProse
         if unread.head? == some s then
           let first := env.headD s
