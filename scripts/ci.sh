@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The checks of the repository, as CI runs them: `bash scripts/ci.sh` (all of them), or one
-# part: `build`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
+# part: `build`, `quick`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
 # rewrites the expected outputs (review the diff before committing it). `SHARD=K/N bash
 # scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
 # side); `audit-list` names them.
@@ -49,6 +49,28 @@ build() {
   # shellcheck disable=SC2046
   lake build leanify glossary $(libraries)
   endgroup
+}
+
+# The fast part, for work on the reader: the checker and the glossary are built, every
+# article is read as its expected output says, and the certificates are built of the
+# articles in `examples/` and `tests/` that differ from `BASE` (default: the upstream
+# branch) only. A change of the reader that leaves every expected output as it is changes
+# no certificate's statements; the full run (`all`) still builds them all.
+quick() {
+  group "Build the checker and the glossary"
+  lake build leanify glossary
+  endgroup
+  checks
+  local base=${BASE:-@{upstream}} libs="" d
+  for d in $( { git diff --name-only "$base" -- examples tests 2>/dev/null; git ls-files --others --exclude-standard -- examples tests; } | cut -d/ -f1,2 | sort -u); do
+    if libraries | grep -qx "$(basename "$d")"; then libs="$libs $(basename "$d")"; fi
+  done
+  if [ -n "$libs" ]; then
+    group "Build the certificates of the changed articles:$libs"
+    # shellcheck disable=SC2086
+    lake build $libs
+    endgroup
+  fi
 }
 
 checks() {
@@ -284,7 +306,8 @@ case "${1:-all}" in
   audit-list) articles | shard;;
   reader) reader;;
   clean) clean;;
+  quick) quick;;
   update) UPDATE=1 checks;;
   all) build; checks; proofs; audit; reader; clean;;
-  *) echo "usage: bash scripts/ci.sh [build|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
+  *) echo "usage: bash scripts/ci.sh [build|quick|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
 esac

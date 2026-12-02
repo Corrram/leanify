@@ -7664,8 +7664,13 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
       if env.isEmpty then pure none else
       tryCatch (do let _ ← nounPhrase np; set st0; pure none) fun e => do
         set st0
-        if e.code != E.undefined && e.code != E.free then throw e
         let outer := scopeOf env
+        -- (also where the phrase is read with the variables of the result only, whatever it
+        -- fails with without them: `a set $K$ of subsets of $V$`)
+        if e.code != E.undefined && e.code != E.free then
+          let withEnv ← tryCatch (do let _ ← nounPhrase np outer; pure true) fun _ => pure false
+          set st0
+          if !withEnv then throw e
         let s ← nounPhrase np outer
         if s.name.isEmpty then fail E.unsupported
         let sc := (s.name, s.ty) :: outer
@@ -7772,6 +7777,9 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
       modify fun st => { st with implicits := st.implicits ++ [(i, params.map (·.name))] }
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
     modify fun st => { st with notions := st.notions ++ names.map (·, i) }
+    -- (`We call $D$ a NAME if …`: a noun, `$D$ is a NAME`)
+    if noun && !ofType && !name.contains w!"-" then
+      modify fun st => { st with objNouns := st.objNouns ++ names.map (·, [], none) }
     if ofType then addKindNotion i b names noun
     return ([i], [])
   let s ← match subj with

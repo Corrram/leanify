@@ -2412,33 +2412,43 @@ def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
       if clauseEnd r2 then some (Clause.under b c, r2) else none) with
   | some res => res
   | none =>
+  -- (`$φ$ for all $s\in K$, all $t\in K$ and all $a\in V$`: the clause has taken the first
+  -- binder, a formula; the list goes on after the comma)
+  let contR : Option (List Chunk) := match r with
+    | .p 44 :: .w q :: rest => if q == w!"all" || q == w!"every" || q == w!"each" then some rest else none
+    | _ => none
   match kw [w!"for", w!"every"] r <|> kw [w!"for", w!"all"] r <|> kw [w!"for", w!"each"] r <|>
-      kw [w!"for", w!"any"] r with
+      kw [w!"for", w!"any"] r <|> contR with
   | some r2 =>
     -- `… for all integers $n$ and $m$`, `… for all integers $N\ge2$, all maps $u$ and all
     -- $p\in H$`: a list of binders after the clause, as before one (`everyBinders`): several
     -- letters of one noun, or binders after commas
     let listed : Option (Clause × List Chunk) := do
-      let .w _ :: _ := r2 | none
+      -- (a list that begins with a formula, `for all $f\in\mathcal S$, all $g\in\mathcal F$
+      -- and all $v\in V$`, where binders follow commas)
+      let formulaFirst := match r2 with | .m _ :: _ => true | _ => false
+      if !(match r2 with | .w _ :: _ | .m _ :: _ => true | _ => false) then none
       let (np0, r30) ← untilClauseEnd 48 r2 []
-      let several := (List.range np0.length).any fun i =>
+      let several := !formulaFirst && (List.range np0.length).any fun i =>
         match (np0[i]? : Option Chunk), (np0[i + 1]? : Option Chunk), (np0[i + 2]? : Option Chunk) with
         | some (.m _), some (.w a), some (.m _) => a == w!"and"
         | _, _, _ => false
       let quant (w : Codes) : Bool := w == w!"all" || w == w!"every" || w == w!"each"
       let commaList := match r30 with
         | .p 44 :: .w a :: .w e :: _ => quant a || (a == w!"and" && quant e)
+        | .p 44 :: .w a :: _ => quant a
         | _ => false
       -- (binders after a comma inside the phrase, and several letters in one formula)
       let commaInside := (List.range np0.length).any fun i =>
         match (np0[i]? : Option Chunk), (np0[i + 1]? : Option Chunk), (np0[i + 2]? : Option Chunk) with
         | some (.p 44), some (.w a), some (.w e) => quant a || (a == w!"and" && quant e)
+        | some (.p 44), some (.w a), _ => quant a
         | some (.w _), some (.m ts), _ => ts.length ≥ 3 && ts.all fun t => match t with
           | .id _ | .sym 44 => true
           | .cmd c => Math.greekNames.contains c
           | _ => false
         | _, _, _ => false
-      if !(several || commaList || commaInside) then none
+      if !(several || commaList || commaInside || contR.isSome) then none
       -- (after a comma, `all` and `each` as `every`)
       let rec norm : Nat → List Chunk → List Chunk
         | 0, cs => cs
@@ -2464,6 +2474,7 @@ def everyNPAfter (c : Clause) (r : List Chunk) : Clause × List Chunk :=
         if (match r3 with | .p 44 :: .w a :: _ => a == w!"every" | _ => false) then none
         some (Clause.under b c, r3))
     if let some res := listed then res else
+    if contR.isSome then (c, r) else
     match r2 with
     | .w _ :: _ =>
       match untilClauseEnd 48 r2 [] with
@@ -4896,6 +4907,27 @@ no NPs such that …`). -/
 def thereIs (cs : List Chunk) : Option (Clause × List Chunk) :=
   thereIsWith (fun r => thereIs0 r <|> clause r) cs
 
+/-- A hypothesis that begins with its binders: `for every $S\in D$ there is …`, `for all
+$x,y\in V$ we have $x\preceq y$`, `every $u\in V$ satisfies $φ$` (after `Suppose that`, `If`):
+the clause under them. -/
+def quantHyp (cs : List Chunk) : Option (Clause × List Chunk) :=
+  (do
+    let (b, r) ← binder cs
+    -- (a comma, or the verb of the clause at once: `for every $S\in D$ there is …`)
+    let r ← punct 44 r <|> (match r with
+      | .w w :: _ => if verbAfterBinder w then some r else none
+      | _ => none)
+    let r := (kw [w!"we", w!"have", w!"that"] r <|> kw [w!"we", w!"have"] r <|> kw [w!"it", w!"holds", w!"that"] r).getD r
+    let (c, r') ← thereIs r <|> clause r
+    some (.under b c, r')) <|>
+  (do
+    let .w q :: .m ts :: .w sat :: r := cs | none
+    if !(q == w!"every" || q == w!"each" || q == w!"Every" || q == w!"Each") then none
+    if !(sat == w!"satisfies" || sat == w!"satisfy") then none
+    let (vs, d) ← binderMath ts
+    let (c, r') ← clause r
+    some (.under (.every vs d) c, r'))
+
 /-- A reason in words up to a comma: words, and formulas that state nothing (`$(U_i,V_i)$`,
 no relation), with at least two words. The chunks from the comma on. -/
 def wordsReason (cs : List Chunk) : Option (List Chunk) :=
@@ -5016,7 +5048,8 @@ def cclause (cs : List Chunk) : Option (CClause × List Chunk) :=
           let r ← kw [w!"if"] r0
           -- (`if there is $\mu\in\Gamma$ such that $\mu(K)=1$, then …`: an existence as a
           -- hypothesis)
-          let (h, rest) ← andClauses r <|> thereIs r
+          let comma (x : Clause × List Chunk) : Bool := match x.2 with | .p 44 :: _ => true | _ => false
+          let (h, rest) ← (andClauses r).filter comma <|> (thereIs r).filter comma <|> quantHyp r <|> andClauses r <|> thereIs r
           let r' ← punct 44 rest
           some (h, (kw [w!"then"] r').getD r')) with
       | some (h, r) => (some h, r)
@@ -5624,6 +5657,12 @@ def nounVar (cs : List Chunk) : Option (List Chunk × List Chunk) :=
     -- (`a subset $A$ of $X$`, `a point $x$ in $X$`, `a relation $\sim$ on $X$`: the complement
     -- of the noun, after its variable)
     match r with
+    -- (`a set $K$ of subsets of $V$`: the noun phrase goes on after the letter, as in `Let $K$
+    -- be a set of subsets of $V$.`)
+    | .w p :: .w n2 :: .w p2 :: .m [.id x] :: r' =>
+      if !ws.isEmpty && p == w!"of" && (p2 == w!"of" || p2 == w!"on") && !notionStops.contains n2 then
+        some (ws ++ [.w p, .w n2, .m [v], .w p2, .m [.id x]], r')
+      else some (ws ++ [.m [v]], r)
     | .w p :: .m ts :: r' =>
       -- (the object of the complement: a letter, or a formula that names one and states
       -- nothing, `a relation $R$ on $V\times\mathbb{R}$`)
@@ -6883,7 +6922,11 @@ of the heading of a case. -/
 def hypClauses : Nat → List Chunk → List Clause → Option (List Clause × List Chunk)
   | 0, _, _ => none
   | f + 1, cs, acc => do
-    let (h, r) ← clause cs <|> everyIsClause cs
+    -- (a clause that stops inside the hypothesis is no reading of it: then the hypothesis
+    -- with its binders first, or an existence)
+    let goesOn (r : List Chunk) : Bool := clauseEnd r || (match r with | .w w :: _ => w == w!"and" || w == w!"for" | _ => false)
+    let (h, r) ← ((clause cs <|> everyIsClause cs).filter fun x => goesOn x.2) <|> quantHyp cs <|> thereIs cs <|>
+      clause cs <|> everyIsClause cs
     -- (`Suppose that $f(n)=0$ for all integers $n$.`: the binders after the clause, as after a
     -- claim)
     let (h, r) := everyNPAfter h r

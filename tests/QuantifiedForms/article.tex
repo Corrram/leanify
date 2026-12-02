@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Sentence forms with a binder inside a hypothesis or a condition, and
+% notions of a set of subsets. Read with --vocab types; the readings are
+% the test (check.txt).
+
+\begin{definition}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. An element $\sigma$ of $K$ is called a \emph{facet} if there is no $\tau\in K$ with $\sigma\subseteq\tau$ and $\sigma\ne\tau$.
+\end{definition}
+\begin{definition}
+Let $V$ be a finite set and let $P$ be the set of all subsets of $V$. A set $L$ of subsets of $V$ is called \emph{down} if for all $\sigma\in L$ and all $\tau\in P$ with $\tau\subseteq\sigma$ we have $\tau\in L$.
+\end{definition}
+\begin{definition}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. An element $x$ of $V$ is called \emph{covered} if there is $s\in K$ such that $s$ is a facet and $x\in s$.
+\end{definition}
+\begin{lemma}\label{hypevery}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v,w\in V$. Suppose that for every $u\in V$ there are $s,t\in K$ such that $u\in s$ and $u\in t$ and $s$ is a facet. Then $v=w$.
+\end{lemma}
+\begin{lemma}\label{ifevery}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v,w\in V$. If for every $u\in V$ there is $s\in K$ with $u\in s$, then $v=w$.
+\end{lemma}
+\begin{lemma}\label{eachsatisfies}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v,w\in V$. Suppose that each $u\in V$ satisfies $u=v$. Then $v=w$.
+\end{lemma}
+\begin{lemma}\label{formulalist}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v,w\in V$. Then $s=t$ for all $s\in K$, all $t\in K$ and all $u\in V$.
+\end{lemma}
+\begin{lemma}\label{setsuchnotion}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v,w\in V$. Let $F$ be the set of all $s\in K$ such that $s$ is a facet. Then $F\subseteq K$.
+\end{lemma}
+\begin{lemma}\label{setsuchand}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v,w\in V$. Let $F$ be the set of all $s\in K$ such that $s$ is a facet and $v\in s$. Then $F\subseteq K$.
+\end{lemma}
+\begin{lemma}\label{coveredall}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v,w\in V$. Suppose that every $u\in V$ is covered. Then $v$ is covered.
+\end{lemma}
+\begin{lemma}\label{downset}
+Let $V$ be a finite set, let $P$ be the set of all subsets of $V$ and let $K$ be a subset of $P$. Let $v,w\in V$. Suppose that $K$ is down. Let $t\in K$ and let $s$ be a subset of $V$ with $s\subseteq t$. Then $s\in K$.
+\end{lemma}
+
+\end{document}
