@@ -63,6 +63,9 @@ tests/GapTypes/article.tex:263:120: info: claim 61: \forall X\in \mathrm{Type},\
 tests/GapTypes/article.tex:267:80: info: claim 62: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(s\in X\mapsto \top)}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow \sqrt{y}(z)))
 tests/GapTypes/article.tex:271:63: info: claim 63: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(s\in X\mapsto \top)}(y)\Rightarrow \operatorname{Ideal}_{(z\in X\mapsto \top)}(\sqrt{y}))
 tests/GapTypes/article.tex:275:80: info: claim 64: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(s\in X\mapsto \top)}(y)\Rightarrow (\forall z\in X,\ y(z)\Rightarrow \operatorname{Jac}(y)(z)))
-tests/GapTypes/article.tex: 0 definitions, 65 claims
-  results: 130 compiled, 0 failed, 0 prose (of 130)
-  all: 130 compiled, 0 failed, 0 prose (of 130)
+tests/GapTypes/article.tex:279:83: info: claim 65: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(s\in X\mapsto \top)}(y)\Rightarrow (\forall z\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(t\in X\mapsto \top)}(z)\Rightarrow (\forall s\in X,\ y(s)\Rightarrow y + z(s))))
+tests/GapTypes/article.tex:283:89: info: claim 66: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(s\in X\mapsto \top)}(y)\Rightarrow (\forall z\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(t\in X\mapsto \top)}(z)\Rightarrow (\forall s\in X,\ y(s)\Rightarrow (\forall t\in X,\ z(t)\Rightarrow y \cdot z(s\,t)))))
+tests/GapTypes/article.tex:287:87: info: claim 67: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \forall z\in X,\ \forall s\in X,\ y(s)\Rightarrow y^{\perp}(z)\Rightarrow \langle s,z\rangle=0)
+tests/GapTypes/article.tex: 0 definitions, 68 claims
+  results: 136 compiled, 0 failed, 0 prose (of 136)
+  all: 136 compiled, 0 failed, 0 prose (of 136)

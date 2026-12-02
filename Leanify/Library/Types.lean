@@ -527,7 +527,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P, w!"\\operatorname{pred}", w!"Order.pred", [cls 32, cls 166]),                                       -- 157
   (SP ⟶ .prop, w!"\\operatorname{AddThreeAPFree}", w!"Leanify.Types.IsAddThreeAPFree", [cls 24]),      -- 158
   (SP ⟶ SP, w!"\\sqrt{#}", w!"Leanify.Types.radicalOf", [cls 11]),                                         -- 159
-  (SP ⟶ SP, w!"\\operatorname{Jac}(#)", w!"Leanify.Types.jacobsonOf", [cls 11])]                           -- 160
+  (SP ⟶ SP, w!"\\operatorname{Jac}(#)", w!"Leanify.Types.jacobsonOf", [cls 11]),                          -- 160
+  (SP ⟶ SP ⟶ SP, w!"#1 + #2", w!"Leanify.Types.idealSumOf", [cls 11]),                                      -- 161
+  (SP ⟶ SP ⟶ SP, w!"#1 \\cdot #2", w!"Leanify.Types.idealProdOf", [cls 11]),                                -- 162
+  (SP ⟶ SP, w!"#^{\\perp}", w!"Leanify.Types.orthComplementOf", [cls 26, clsR 28])]                      -- 163
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1345,6 +1348,12 @@ def vocab : Vocab where
         doc := "of a subset of a commutative ring: the elements with a power in the ideal it generates (Mathlib `Ideal.radical`, as a set)" },
       { name := phrase!"Jacobson radical of $v$", ty := SP ⟶ SP, value := .constAt 160 [P],
         doc := "of a subset of a commutative ring: the intersection of the maximal ideals above the ideal it generates (Mathlib `Ideal.jacobson`, as a set)" },
+      { name := phrase!"sum of the ideals $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt 161 [P],
+        doc := "of two subsets of a commutative ring: the sum of the ideals they generate (Mathlib `I ⊔ J`, as a set)" },
+      { name := phrase!"product of the ideals $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt 162 [P],
+        doc := "of two subsets of a commutative ring: the product of the ideals they generate (Mathlib `I * J`, as a set)" },
+      { name := phrase!"orthogonal complement of $v$", ty := SP ⟶ SP, value := .constAt 163 [P],
+        doc := "of a subset of a real inner product space: the vectors orthogonal to all of it (Mathlib `Kᗮ` of its span)" },
       { name := phrase!"commutator of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 89 [P],
         doc := "of two elements of a group, also `[g,h]`: `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`)" },
       { name := phrase!"join of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 79 [P], doc := "of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`)" },

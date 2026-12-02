@@ -117,6 +117,7 @@ import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.IsLocalHomeomorph
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Order.Max
+import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Order.SuccPred.Basic
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
@@ -325,6 +326,14 @@ def idealOf [CommRing α] (S : Set α) : Set α := (Ideal.span S : Set α)
 def radicalOf [CommRing α] (S : Set α) : Set α := ((Ideal.span S).radical : Set α)
 /-- The Jacobson radical of the ideal that a set generates, as a set (Mathlib's `Ideal.jacobson`). -/
 def jacobsonOf [CommRing α] (S : Set α) : Set α := ((Ideal.span S).jacobson : Set α)
+/-- The sum of the ideals that two sets generate, as a set (Mathlib's `⊔` of ideals). -/
+def idealSumOf [CommRing α] (S T : Set α) : Set α := ((Ideal.span S ⊔ Ideal.span T : Ideal α) : Set α)
+/-- The product of the ideals that two sets generate, as a set (Mathlib's `*` of ideals). -/
+def idealProdOf [CommRing α] (S T : Set α) : Set α := ((Ideal.span S * Ideal.span T : Ideal α) : Set α)
+/-- The orthogonal complement of the span of a set of a real inner product space, as a set
+(Mathlib's `Kᗮ`). -/
+def orthComplementOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : Set α :=
+  ((Submodule.span ℝ S)ᗮ : Submodule ℝ α)
 /-- A subset of a ring that is a subring. -/
 def IsSubring [Ring α] (S : Set α) : Prop := ∃ T : Subring α, (T : Set α) = S
 /-- An element of a monoid with an inverse (Mathlib's `IsUnit`). -/

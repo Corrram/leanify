@@ -85,5 +85,16 @@ theorem proof64 : obligation64 := ⟨True.intro, by
   unfold claim64; intro R _ I x hx
   show x ∈ ((Ideal.span (I : Set R)).jacobson : Set R)
   rw [Ideal.span_eq]; exact Ideal.le_jacobson hx⟩
+theorem proof65 : obligation65 := ⟨True.intro, by
+  unfold claim65; intro R _ I J x hx
+  show x ∈ ((Ideal.span (I : Set R) ⊔ Ideal.span (J : Set R) : Ideal R) : Set R)
+  rw [Ideal.span_eq, Ideal.span_eq]; exact Ideal.mem_sup_left hx⟩
+theorem proof66 : obligation66 := ⟨True.intro, by
+  unfold claim66; intro R _ I J x hx y hy
+  show x * y ∈ ((Ideal.span (I : Set R) * Ideal.span (J : Set R) : Ideal R) : Set R)
+  rw [Ideal.span_eq, Ideal.span_eq]; exact Ideal.mul_mem_mul hx hy⟩
+theorem proof67 : obligation67 := ⟨True.intro, by
+  unfold claim67; intro E _ _ S x y hy hx
+  exact (Submodule.mem_orthogonal _ _).1 hx y (Submodule.subset_span hy)⟩
 
 end GapTypes.Proofs
