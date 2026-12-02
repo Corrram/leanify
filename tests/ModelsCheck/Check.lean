@@ -4,6 +4,9 @@ import Leanify.Library.MarkovModel
 import Leanify.Library.TorusModel
 import Leanify.Library.ComplexModel
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Arsinh
+import Mathlib.Analysis.SpecialFunctions.Arcosh
+import Mathlib.Analysis.SpecialFunctions.Artanh
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.Complex.Trigonometric
@@ -172,12 +175,17 @@ example : (((Complex) → (Complex)) → ((Complex) → ((Complex) → Prop))) :
 example : (((Complex) → (Complex)) → Prop) := Leanify.Complex.PolyC
 example : ((Complex) → (Complex)) := Leanify.Complex.zeta
 example : ((Complex) → Prop) := Leanify.Complex.NontrivialZero
+example : ((Complex) → (Complex)) := Complex.cos
+example : ((Complex) → (Complex)) := Complex.sin
 
 /-! ## `hyperbolic` -/
 
 example : (ℝ → ℝ) := Real.sinh
 example : (ℝ → ℝ) := Real.cosh
 example : (ℝ → ℝ) := Real.tanh
+example : (ℝ → ℝ) := Real.arsinh
+example : (ℝ → ℝ) := Real.arcosh
+example : (ℝ → ℝ) := Real.artanh
 
 /-! ## `trigonometry` -/
 
@@ -209,6 +217,10 @@ example : (ℝ → ℝ) := Leanify.Combinatorics.derangements
 example : (ℝ → ℝ) := Leanify.Combinatorics.partitions
 example : (ℝ → (ℝ → ℝ)) := Leanify.Combinatorics.stirling2
 example : (ℝ → (ℝ → ℝ)) := Leanify.Combinatorics.stirling1
+example : (ℝ → ℝ) := Leanify.Combinatorics.centralBinom
+example : (ℝ → ℝ) := Leanify.Combinatorics.doubleFactorial
+example : (ℝ → (ℝ → ℝ)) := Leanify.Combinatorics.descFactorial
+example : (ℝ → (ℝ → ℝ)) := Leanify.Combinatorics.ascFactorial
 
 /-! ## `polynomials` -/
 
@@ -842,6 +854,21 @@ example : ∀ {α : Type} , ((α → (α → Prop)) → Prop) := @Leanify.Types.
 example : ∀ {α : Type} , ((α → (α → Prop)) → Prop) := @Leanify.Types.IsStrictOrderRel
 example : ∀ {α : Type} , ((α → Prop) → ((α → ℝ) → ℝ)) := @Leanify.Types.sumOver
 example : ∀ {α : Type} , ((α → Prop) → ((α → ℝ) → ℝ)) := @Leanify.Types.prodOver
+example : ∀ {α : Type} [(TopologicalSpace α)], ((α → Prop) → Prop) := @IsPathConnected
+example : ∀ {α : Type} [(TopologicalSpace α)], ((α → Prop) → Prop) := @IsGδ
+example : ∀ {α : Type} [(TopologicalSpace α)], ((α → Prop) → Prop) := @IsMeagre
+example : ∀ {α : Type} [(TopologicalSpace α)], ((α → Prop) → Prop) := @IsIrreducible
+example : ∀ {α : Type} [(TopologicalSpace α)], ((α → Prop) → Prop) := @IsTotallyDisconnected
+example : ∀ {α : Type} [(TopologicalSpace α)], (α → (α → Prop)) := @connectedComponent
+example : ∀ {α : Type} [(Ring α)] [(StarRing α)], (α → Prop) := @Leanify.Types.IsSelfAdjointOf
+example : ∀ {α : Type} [(Ring α)] [(StarRing α)], (α → Prop) := @Leanify.Types.IsStarNormalOf
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @Topology.IsOpenEmbedding
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @Topology.IsClosedEmbedding
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @Topology.IsQuotientMap
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @IsProperMap
+example : ∀ {α : Type} {β : Type} [(TopologicalSpace α)] [(TopologicalSpace β)], ((α → β) → Prop) := @IsLocalHomeomorph
+example : ∀ {α : Type} [(CommMonoidWithZero α)] [(GCDMonoid α)], (α → (α → α)) := @Leanify.Types.gcdOf
+example : ∀ {α : Type} [(CommMonoidWithZero α)] [(GCDMonoid α)], (α → (α → α)) := @Leanify.Types.lcmOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -1115,6 +1142,53 @@ example {α : Type} [TopologicalSpace α] : Prop := T0Space α
 example {α : Type} [TopologicalSpace α] [T0Space α] : True := trivial
 example {α : Type} {β : Type}   : Type := Leanify.Types.Incl β α
 example {α : Type} {β : Type} {γ : Type}   : Type := Leanify.Types.Pairs β γ α
+example {α : Type} [TopologicalSpace α] : Prop := SequentialSpace α
+example {α : Type} [TopologicalSpace α] [SequentialSpace α] : True := trivial
+example {α : Type} [TopologicalSpace α] : Prop := TotallySeparatedSpace α
+example {α : Type} [TopologicalSpace α] [TotallySeparatedSpace α] : True := trivial
+example {α : Type} [TopologicalSpace α] : Prop := ExtremallyDisconnected α
+example {α : Type} [TopologicalSpace α] [ExtremallyDisconnected α] : True := trivial
+example {α : Type} [TopologicalSpace α] : Prop := PerfectlyNormalSpace α
+example {α : Type} [TopologicalSpace α] [PerfectlyNormalSpace α] : True := trivial
+example {α : Type} [TopologicalSpace α] : Prop := T3Space α
+example {α : Type} [TopologicalSpace α] [T3Space α] : True := trivial
+example {α : Type} [TopologicalSpace α] : Prop := T4Space α
+example {α : Type} [TopologicalSpace α] [T4Space α] : True := trivial
+example {α : Type} [TopologicalSpace α] : Prop := QuasiSober α
+example {α : Type} [TopologicalSpace α] [QuasiSober α] : True := trivial
+example {α : Type} [LT α] : Prop := WellFoundedLT α
+example {α : Type} [LT α] [WellFoundedLT α] : True := trivial
+example {α : Type}  : Type := Semiring α
+example {α : Type} [Semiring α] : Monoid α := inferInstance
+example {α : Type} [Semiring α] : Add α := inferInstance
+example {α : Type} [Semiring α] : Zero α := inferInstance
+example {α : Type} [Semiring α] : NatCast α := inferInstance
+example {α : Type}  : Type := CommSemiring α
+example {α : Type} [CommSemiring α] : Semiring α := inferInstance
+example {α : Type} [CommSemiring α] : CommMonoid α := inferInstance
+example {α : Type}  : Type := UniformSpace α
+example {α : Type} [UniformSpace α] : TopologicalSpace α := inferInstance
+example {α : Type}  : Type := NontriviallyNormedField α
+example {α : Type} [NontriviallyNormedField α] : NormedField α := inferInstance
+example {α : Type}  : Type := CompleteLinearOrder α
+example {α : Type} [CompleteLinearOrder α] : LinearOrder α := inferInstance
+example {α : Type} [CompleteLinearOrder α] : CompleteLattice α := inferInstance
+example {α : Type}  : Type := BooleanRing α
+example {α : Type} [BooleanRing α] : Ring α := inferInstance
+example {α : Type}  : Type := Semifield α
+example {α : Type} [Semifield α] : CommSemiring α := inferInstance
+example {α : Type} [Semifield α] : Inv α := inferInstance
+example {α : Type}  : Type := SemilatticeSup α
+example {α : Type} [SemilatticeSup α] : PartialOrder α := inferInstance
+example {α : Type}  : Type := SemilatticeInf α
+example {α : Type} [SemilatticeInf α] : PartialOrder α := inferInstance
+example {α : Type}  : Type := NormedCommRing α
+example {α : Type} [NormedCommRing α] : NormedRing α := inferInstance
+example {α : Type} [NormedCommRing α] : CommRing α := inferInstance
+example {α : Type}  : Type := CommMonoidWithZero α
+example {α : Type} [CommMonoidWithZero α] : CommMonoid α := inferInstance
+example {α : Type} [CommMonoidWithZero α] : Zero α := inferInstance
+example {α : Type} [CommMonoidWithZero α] : Type := GCDMonoid α
 example : (Field ℝ) := inferInstance
 example : (MetricSpace ℝ) := inferInstance
 example : (RCLike ℝ) := inferInstance

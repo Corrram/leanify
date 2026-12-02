@@ -4,7 +4,8 @@ import Leanify.Library.Core
 
 Counting numbers of nonnegative integers: Fibonacci, Catalan, Bell, harmonic and triangular
 numbers, derangements, partitions of integers and of sets, permutations with a given number
-of cycles. Each is a notion with its arguments (`the $n$th Catalan number`, `the number of
+of cycles; the central binomial coefficients, the double factorial and the falling and rising
+factorials. Each is a notion with its arguments (`the $n$th Catalan number`, `the number of
 partitions of a set of $n$ elements into $k$ blocks`), defined for nonnegative integers; an
 article fixes its notation itself (`We write $C_n$ for the $n$th Catalan number.`).
 
@@ -26,6 +27,10 @@ def derangements : Nat := 3
 def partitions : Nat := 4
 def stirling2 : Nat := 5
 def stirling1 : Nat := 6
+def centralBinom : Nat := 7
+def doubleFactorial : Nat := 8
+def descFactorial : Nat := 9
+def ascFactorial : Nat := 10
 end Const
 open Const
 
@@ -48,13 +53,17 @@ def ofNat2 (name : Phrase) (value : Tm) (doc : String) : Notion :=
 
 def vocab : Vocab where
   consts := [.real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real,
+    .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real,
     .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real]
   constNames := [w!"\\operatorname{Fib}", w!"\\operatorname{Cat}", w!"\\operatorname{Bell}",
-    w!"\\operatorname{D}", w!"\\operatorname{p}", w!"S(#1,#2)", w!"c(#1,#2)"]
+    w!"\\operatorname{D}", w!"\\operatorname{p}", w!"S(#1,#2)", w!"c(#1,#2)",
+    w!"\\binom{2#}{#}", w!"#!!", w!"#1^{\\underline{#2}}", w!"#1^{\\overline{#2}}"]
   constLean := [w!"Leanify.Combinatorics.fib", w!"Leanify.Combinatorics.catalan",
     w!"Leanify.Combinatorics.bell", w!"Leanify.Combinatorics.derangements",
     w!"Leanify.Combinatorics.partitions", w!"Leanify.Combinatorics.stirling2",
-    w!"Leanify.Combinatorics.stirling1"]
+    w!"Leanify.Combinatorics.stirling1", w!"Leanify.Combinatorics.centralBinom",
+    w!"Leanify.Combinatorics.doubleFactorial", w!"Leanify.Combinatorics.descFactorial",
+    w!"Leanify.Combinatorics.ascFactorial"]
   modules := [w!"Leanify.Library.CombinatoricsModel"]
   notions := [
     ofNat phrase!"$v$th Fibonacci number" (.const fib)
@@ -78,6 +87,14 @@ def vocab : Vocab where
     ofNat2 phrase!"number of permutations of $v$ elements with $v$ cycles" (.const stirling1)
       "the unsigned Stirling number of the first kind (Mathlib `Nat.stirlingFirst`)",
     ofNat2 phrase!"Stirling number of the first kind for $v$ and $v$" (.const stirling1)
-      "unsigned: the permutations of `n` elements with `k` cycles (Mathlib `Nat.stirlingFirst`)"]
+      "unsigned: the permutations of `n` elements with `k` cycles (Mathlib `Nat.stirlingFirst`)",
+    ofNat phrase!"$v$th central binomial coefficient" (.const centralBinom)
+      "`\\binom{2n}{n}` (Mathlib `Nat.centralBinom`)",
+    ofNat phrase!"double factorial of $v$" (.const doubleFactorial)
+      "`n!! = n (n-2) (n-4) ⋯`, down to `1` or `2`, and `0!! = 1` (Mathlib `Nat.doubleFactorial`)",
+    ofNat2 phrase!"falling factorial of $v$ with $v$ factors" (.const descFactorial)
+      "`n (n-1) ⋯ (n-k+1)` (Mathlib `Nat.descFactorial`)",
+    ofNat2 phrase!"rising factorial of $v$ with $v$ factors" (.const ascFactorial)
+      "`n (n+1) ⋯ (n+k-1)` (Mathlib `Nat.ascFactorial`)"]
 
 end Leanify.Combinatorics

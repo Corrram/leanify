@@ -1,0 +1,57 @@
+# Leanify report: article.tex
+
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:9c97705bcc214248`, each time the article is compiled or certified. Do not edit.
+
+## Summary
+
+- **Claims:** 36 read from the article: 0 derived in the text from the claims they cite, 36 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Definitions:** 0, of which 0 are shown to be well defined.
+- **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
+- **Sentences:** 68 of 68 are read. Of the 68 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+
+## Results
+
+| Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |
+|---|---|---|---|---|---|---|
+| lemma `first-countable-sequential` | 15 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `totally-separated` | 19 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `extremally-disconnected` | 23 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `perfectly-normal` | 27 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `t4-t3` | 31 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `t3-hausdorff` | 35 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `hausdorff-quasi-sober` | 39 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `finite-well-founded` | 43 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `well-ordered` | 49 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `semiring` | 53 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `comm-semiring` | 57 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `semifield` | 61 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `normed-comm-ring` | 65 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `nontrivially-normed` | 69 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `uniform-space` | 73 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `complete-linear-order` | 77 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `join-semilattice` | 81 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `meet-semilattice` | 85 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `gcd-zero` | 89 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `lcm-zero` | 93 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `path-connected-nonempty` | 99 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `open-g-delta` | 103 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `meagre-mono` | 107 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `irreducible-nonempty` | 111 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `totally-disconnected-subset` | 115 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `connected-component` | 119 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `self-adjoint-normal` | 123 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `star-self-adjoint` | 127 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `open-embedding` | 133 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `closed-embedding` | 137 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `quotient-map` | 141 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `proper-map` | 145 | 2 of 2 | 2 | 2 companion proof | no proof |  |
+| lemma `proper-closed` | 149 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `local-homeomorphism` | 153 | 2 of 2 | 2 | 2 companion proof | no proof |  |
+
+## Claims in the running text
+
+0 claims are made outside results and proofs: none.
+
+## Sentences of results and proofs that are not read
+
+None.

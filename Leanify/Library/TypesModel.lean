@@ -91,6 +91,23 @@ import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.CharP.Defs
 import Mathlib.Analysis.InnerProductSpace.Orthonormal
 import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.Topology.Defs.Sequences
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.Separation.GDelta
+import Mathlib.Topology.Sober
+import Mathlib.Order.RelClasses
+import Mathlib.Topology.UniformSpace.Defs
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Order.Lattice
+import Mathlib.Analysis.Normed.Ring.Basic
+import Mathlib.Algebra.GroupWithZero.Defs
+import Mathlib.Algebra.GCDMonoid.Basic
+import Mathlib.Topology.GDelta.Basic
+import Mathlib.Algebra.Star.SelfAdjoint
+import Mathlib.Topology.Defs.Induced
+import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Topology.IsLocalHomeomorph
 
 /-! # The meaning of the field `types`
 
@@ -149,6 +166,15 @@ abbrev bracket [LieRing α] (x y : α) : α := ⁅x, y⁆
 /-- The join and the meet of two elements of a lattice. -/
 abbrev sup [Lattice α] (x y : α) : α := x ⊔ y
 abbrev inf [Lattice α] (x y : α) : α := x ⊓ y
+/-- The greatest common divisor and the least common multiple of two elements of a GCD monoid
+(Mathlib's `gcd` and `lcm` take the monoid with zero as an implicit argument, not an instance:
+the statements write out these abbreviations). -/
+abbrev gcdOf [CommMonoidWithZero α] [GCDMonoid α] (x y : α) : α := gcd x y
+abbrev lcmOf [CommMonoidWithZero α] [GCDMonoid α] (x y : α) : α := lcm x y
+/-- An element of a ring with a star that is self-adjoint, and one that is normal (Mathlib's
+`IsSelfAdjoint` and `IsStarNormal`, which ask for the star alone). -/
+abbrev IsSelfAdjointOf [Ring α] [StarRing α] (x : α) : Prop := IsSelfAdjoint x
+abbrev IsStarNormalOf [Ring α] [StarRing α] (x : α) : Prop := IsStarNormal x
 
 /-- The star of an element of a ring with a star (`a^*`). -/
 abbrev star [Ring α] [StarRing α] (x : α) : α := Star.star x

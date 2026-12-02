@@ -21,7 +21,7 @@ Mathlib by `Leanify.Complex.model` (`Leanify/Library/ComplexModel.lean`).
 * `z+w`, `z-w`, `zw`, `z/w` (defined for `w\ne0`), `-z`, `z^n` (for a natural number
   `n`), `|z|` (the modulus `‖z‖`), `\overline{z}` and `\bar z` (the conjugate),
   `\operatorname{Re}`, `\Re`, `\operatorname{Im}`, `\Im`, `\exp` and `e^{z}`
-  (`Complex.exp`), and finite sums and products `\sum_{k=a}^{b}`, `\prod_{k=a}^{b}`;
+  (`Complex.exp`), `\cos` and `\sin` (`Complex.cos`, `Complex.sin`), and finite sums and products `\sum_{k=a}^{b}`, `\prod_{k=a}^{b}`;
 * the Riemann zeta function of a complex number, `\zeta(s)` for `s\ne1` (Mathlib
   `riemannZeta`, the analytic continuation), `zero of $\zeta$`, `nontrivial zero of the
   Riemann zeta function` (a zero that is none of `-2, -4, …`, as in Mathlib's
@@ -67,6 +67,8 @@ def hasDerivAt : Nat := 21
 def polyC : Nat := 22
 def zeta : Nat := 23
 def nontrivialZero : Nat := 24
+def cos : Nat := 25
+def sin : Nat := 26
 end Const
 open Const in
 
@@ -77,12 +79,13 @@ def vocab : Vocab where
     .real ⟶ .real ⟶ (.real ⟶ C) ⟶ C, .real ⟶ .real ⟶ (.real ⟶ C) ⟶ C,
     (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop,
     (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ .prop, (C ⟶ .prop) ⟶ .prop,
-    (C ⟶ C) ⟶ C ⟶ C ⟶ .prop, (C ⟶ C) ⟶ .prop, C ⟶ C, C ⟶ .prop]
+    (C ⟶ C) ⟶ C ⟶ C ⟶ .prop, (C ⟶ C) ⟶ .prop, C ⟶ C, C ⟶ .prop, C ⟶ C, C ⟶ C]
   constNames := [w!"", w!"+", w!"-", w!"\\cdot", w!"/", w!"-", w!"^", w!"\\lvert #\\rvert",
     w!"\\overline{#}", w!"\\operatorname{Re}(#)", w!"\\operatorname{Im}(#)", w!"\\exp(#)",
     w!"\\mathrm{i}", w!"\\sum", w!"\\prod", w!"\\operatorname{Entire}", w!"\\operatorname{Holomorphic}",
     w!"\\operatorname{Bounded}", w!"\\operatorname{Constant}", w!"\\operatorname{Open}", w!"\\operatorname{Connected}",
-    w!"\\operatorname{HasDerivAt}", w!"\\operatorname{Polynomial}", w!"\\zeta(#)", w!"\\operatorname{NontrivialZero}"]
+    w!"\\operatorname{HasDerivAt}", w!"\\operatorname{Polynomial}", w!"\\zeta(#)", w!"\\operatorname{NontrivialZero}",
+    w!"\\cos(#)", w!"\\sin(#)"]
   constLean := [w!"Leanify.Complex.Lean.ofReal", w!"Leanify.Complex.Lean.add", w!"Leanify.Complex.Lean.sub",
     w!"Leanify.Complex.Lean.mul", w!"Leanify.Complex.Lean.div", w!"Leanify.Complex.Lean.neg",
     w!"Leanify.Complex.powNat", w!"Leanify.Complex.Lean.abs", w!"Leanify.Complex.Lean.conj",
@@ -90,7 +93,8 @@ def vocab : Vocab where
     w!"Leanify.Complex.finSum", w!"Leanify.Complex.finProd", w!"Leanify.Complex.Entire",
     w!"Leanify.Complex.HolomorphicOn", w!"Leanify.Complex.BoundedOn", w!"Leanify.Complex.ConstantOn",
     w!"Leanify.Complex.OpenSet", w!"Leanify.Complex.ConnectedSet", w!"Leanify.Complex.HasDerivAtC",
-    w!"Leanify.Complex.PolyC", w!"Leanify.Complex.zeta", w!"Leanify.Complex.NontrivialZero"]
+    w!"Leanify.Complex.PolyC", w!"Leanify.Complex.zeta", w!"Leanify.Complex.NontrivialZero",
+    w!"Complex.cos", w!"Complex.sin"]
   typeLean := [(w!"Complex", w!"Leanify.Complex.Lean.zero")]
   modules := [w!"Leanify.Library.ComplexModel"]
   nouns := [
@@ -194,6 +198,8 @@ def vocab : Vocab where
     ⟨C, .fn w!"\\Re", re, "the real part `z.re`", none⟩, ⟨C, .fn w!"Re", re, "the real part `z.re`", none⟩,
     ⟨C, .fn w!"\\Im", im, "the imaginary part `z.im`", none⟩, ⟨C, .fn w!"Im", im, "the imaginary part `z.im`", none⟩,
     ⟨C, .fn w!"\\exp", exp, "`Complex.exp z` (also `e^{z}`)", none⟩,
+    ⟨C, .fn w!"\\cos", cos, "the complex cosine `Complex.cos z`", none⟩,
+    ⟨C, .fn w!"\\sin", sin, "the complex sine `Complex.sin z`", none⟩,
     ⟨C, .fn w!"\\zeta", zeta, "the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`)",
       some (close <| lamT C (fun _ => tt) fun z => not (eq z (app (const ofReal) (num 1))))⟩,
     ⟨C ⟶ C, .decor w!"'", hasDerivAt, "`f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\\colon U\\to\\mathbb{C}`)", none⟩,

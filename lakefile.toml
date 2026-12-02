@@ -408,6 +408,22 @@ srcDir = "tests"
 globs = ["TypeKinds.+"]
 
 [[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/): classes
+# that are properties of a type, kinds of structure, properties of subsets, elements and maps,
+# with their Lean statements compared with Mathlib's.
+name = "GapTypes"
+srcDir = "tests"
+globs = ["GapTypes.+"]
+
+[[lean_lib]]
+# Entries of the fields hyperbolic, complex and combinatorics added from the ledger of what
+# Mathlib has (mathlib-gap/): inverse hyperbolic functions, the complex cosine and sine, and
+# counting functions, proved from Mathlib's lemmas.
+name = "GapNumbers"
+srcDir = "tests"
+globs = ["GapNumbers.+"]
+
+[[lean_lib]]
 # The field types, continued: the subsets of a group and of a ring that Mathlib has as
 # structures (subgroups, normal subgroups, ideals, subrings), the order of a group and of
 # an element, the index, the centre, kernels and units, with their Lean statements compared

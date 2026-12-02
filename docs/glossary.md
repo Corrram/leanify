@@ -593,6 +593,8 @@ except a notion whose meanings take arguments of different types, which the type
 | $\Im$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\operatorname{Im}$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\exp$ | $\mathbb{C}$ | `Complex.exp z` (also `e^{z}`) |
+| $\cos$ | $\mathbb{C}$ | the complex cosine `Complex.cos z` |
+| $\sin$ | $\mathbb{C}$ | the complex sine `Complex.sin z` |
 | $\zeta$ | $\mathbb{C}$ | the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`) |
 | $'{x}$ | $\mathbb{C}$ → $\mathbb{C}$ | `f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\colon U\to\mathbb{C}`) |
 | $\sum_{k=a}^{b}$ | $\mathbb{C}$ | `∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |
@@ -605,6 +607,12 @@ except a notion whose meanings take arguments of different types, which the type
 | $\sinh$ | ℝ → ℝ | the hyperbolic sine (Mathlib `Real.sinh`) |
 | $\cosh$ | ℝ → ℝ | the hyperbolic cosine (Mathlib `Real.cosh`) |
 | $\tanh$ | ℝ → ℝ | the hyperbolic tangent (Mathlib `Real.tanh`) |
+| $arsinh$ | ℝ → ℝ | `\operatorname{arsinh}`: the inverse hyperbolic sine (Mathlib `Real.arsinh`) |
+| $arcsinh$ | ℝ → ℝ | `\operatorname{arcsinh}`: as `arsinh` |
+| $arcosh$ | ℝ → ℝ | `\operatorname{arcosh}`: the inverse hyperbolic cosine, on `[1, ∞)` (Mathlib `Real.arcosh`) |
+| $arccosh$ | ℝ → ℝ | `\operatorname{arccosh}`: as `arcosh` |
+| $artanh$ | ℝ → ℝ | `\operatorname{artanh}`: the inverse hyperbolic tangent, on `(-1, 1)` (Mathlib `Real.artanh`) |
+| $arctanh$ | ℝ → ℝ | `\operatorname{arctanh}`: as `artanh` |
 
 ## `trigonometry`
 
@@ -676,6 +684,10 @@ except a notion whose meanings take arguments of different types, which the type
 | stirling number of the second kind for $a$ and $b$ | ℝ → ℝ → ℝ | the partitions of a set of `n` elements into `k` blocks (Mathlib `Nat.stirlingSecond`) |
 | number of permutations of $a$ elements with $b$ cycles | ℝ → ℝ → ℝ | the unsigned Stirling number of the first kind (Mathlib `Nat.stirlingFirst`) |
 | stirling number of the first kind for $a$ and $b$ | ℝ → ℝ → ℝ | unsigned: the permutations of `n` elements with `k` cycles (Mathlib `Nat.stirlingFirst`) |
+| $a$ th central binomial coefficient | ℝ → ℝ | `\binom{2n}{n}` (Mathlib `Nat.centralBinom`) |
+| double factorial of $a$ | ℝ → ℝ | `n!! = n (n-2) (n-4) ⋯`, down to `1` or `2`, and `0!! = 1` (Mathlib `Nat.doubleFactorial`) |
+| falling factorial of $a$ with $b$ factors | ℝ → ℝ → ℝ | `n (n-1) ⋯ (n-k+1)` (Mathlib `Nat.descFactorial`) |
+| rising factorial of $a$ with $b$ factors | ℝ → ℝ → ℝ | `n (n+1) ⋯ (n+k-1)` (Mathlib `Nat.ascFactorial`) |
 
 ## `polynomials`
 
@@ -2172,6 +2184,17 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | poset | (Mathlib `PartialOrder`) |
 | totally ordered set | (Mathlib `LinearOrder`) |
 | linearly ordered set | (Mathlib `LinearOrder`) |
+| well-ordered set | a totally ordered set in which every nonempty subset has a least element (Mathlib `LinearOrder`, `WellFoundedLT`) |
+| complete linear order | a totally ordered set in which every subset has a supremum and an infimum (Mathlib `CompleteLinearOrder`) |
+| join-semilattice | a partially ordered set in which every two elements have a join (Mathlib `SemilatticeSup`) |
+| meet-semilattice | a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`) |
+| semiring | with a `0` and a `1`, without negatives (Mathlib `Semiring`) |
+| commutative semiring | (Mathlib `CommSemiring`) |
+| semifield | a commutative semiring in which every nonzero element has an inverse (Mathlib `Semifield`) |
+| normed commutative ring | (Mathlib `NormedCommRing`) |
+| nontrivially normed field | a normed field with an element of norm other than `0` and `1` (Mathlib `NontriviallyNormedField`) |
+| gcd monoid | a commutative monoid with zero in which every two elements have a greatest common divisor and a least common multiple (Mathlib `GCDMonoid`) |
+| uniform space | (Mathlib `UniformSpace`) |
 
 | Adjective of such a noun | Meaning |
 | --- | --- |
@@ -2231,6 +2254,16 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | irreducible | of a topological space (Mathlib `IrreducibleSpace`) |
 | completely regular | (Mathlib `CompletelyRegularSpace`) |
 | ultrametric | of a metric space (Mathlib `IsUltrametricDist`) |
+| sequential | of a topological space: a set whose sequences have their limits in it is closed (Mathlib `SequentialSpace`) |
+| totally separated | of a topological space (Mathlib `TotallySeparatedSpace`) |
+| extremally disconnected | of a topological space: the closure of every open set is open (Mathlib `ExtremallyDisconnected`) |
+| perfectly normal | of a topological space (Mathlib `PerfectlyNormalSpace`) |
+| $T_3$ | `$T_3$`: regular and `$T_0$` (Mathlib `T3Space`) |
+| $T_3$ - | `a $T_3$-space` (Mathlib `T3Space`) |
+| $T_4$ | `$T_4$`: normal and `$T_1$` (Mathlib `T4Space`) |
+| $T_4$ - | `a $T_4$-space` (Mathlib `T4Space`) |
+| quasi-sober | of a topological space: every irreducible closed set has a generic point (Mathlib `QuasiSober`) |
+| well-founded | of an ordered set: every nonempty subset has a minimal element (Mathlib `WellFoundedLT`) |
 | countable | (Mathlib `Countable`) |
 | uncountable | (Mathlib `Uncountable`) |
 | nontrivial | more than one element (Mathlib `Nontrivial`) |
@@ -2396,6 +2429,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 | homomorphism of algebras | α → β | `f` is the map of an `A →ₐ[K] B` of Mathlib |
 | algebra isomorphism | α → β | a bijective algebra homomorphism |
 | ring isomorphism | α → β | a bijective ring homomorphism |
+| open embedding | α → β | of topological spaces: an embedding with an open range (Mathlib `Topology.IsOpenEmbedding`) |
+| closed embedding | α → β | of topological spaces: an embedding with a closed range (Mathlib `Topology.IsClosedEmbedding`) |
+| quotient map | α → β | of topological spaces: surjective, and a set is open where its preimage is (Mathlib `Topology.IsQuotientMap`) |
+| proper map | α → β | of topological spaces: continuous, and the preimage of a compact set behaves as Mathlib's `IsProperMap` says |
+| local homeomorphism | α → β | of topological spaces: every point has an open neighbourhood on which it is a homeomorphism onto an open set (Mathlib `IsLocalHomeomorph`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -2466,6 +2504,16 @@ maps `α → β`, between two such types (or from one into the numbers):
 | closed | α → Prop | (Mathlib `IsClosed`) |
 | compact | α → Prop | (Mathlib `IsCompact`) |
 | dense | α → Prop | (Mathlib `Dense`) |
+| path-connected | α → Prop | of a subset of a topological space (Mathlib `IsPathConnected`) |
+| path connected | α → Prop | (Mathlib `IsPathConnected`) |
+| $G_\delta$ | α → Prop | `$G_\delta$`: a countable intersection of open sets (Mathlib `IsGδ`) |
+| meagre | α → Prop | of a subset of a topological space: contained in a countable union of nowhere dense closed sets (Mathlib `IsMeagre`) |
+| meager | α → Prop | (Mathlib `IsMeagre`) |
+| irreducible | α → Prop | of a subset of a topological space (Mathlib `IsIrreducible`) |
+| totally disconnected | α → Prop | of a subset of a topological space (Mathlib `IsTotallyDisconnected`) |
+| self-adjoint | α | of an element of a ring with a star: `a* = a` (Mathlib `IsSelfAdjoint`) |
+| normal | α | of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`) |
+| proper | α → β | of a map between topological spaces (Mathlib `IsProperMap`) |
 | $x$-open | α → Prop | open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`) |
 | $x$-closed | α → Prop | (Mathlib `IsClosed[τ]`) |
 | $x$-compact | α → Prop | (Mathlib `@IsCompact _ τ`) |
@@ -2512,6 +2560,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | meet of $a$ and $b$ | α → α → α | their greatest lower bound (Mathlib `a ⊓ b`) |
 | span of $a$ | (α → Prop) → α → Prop | of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set) |
 | linear span of $a$ | (α → Prop) → α → Prop | (Mathlib `Submodule.span K s`) |
+| connected component of $a$ | α → α → Prop | of a point of a topological space: the largest connected set that contains it (Mathlib `connectedComponent`) |
+| greatest common divisor of $a$ and $b$ | α → α → α | of two elements of a GCD monoid (Mathlib `gcd`) |
+| least common multiple of $a$ and $b$ | α → α → α | of two elements of a GCD monoid (Mathlib `lcm`) |
 | dimension of $a$ | (α → Prop) → ℝ | of a vector space or of a subset of one: the dimension of its span, `0` where that is infinite (Mathlib `Module.finrank K`) |
 
 | Notation | On | Meaning |
@@ -2692,6 +2743,26 @@ maps `α → β`, between two such types (or from one into the numbers):
 | T0 | `T0Space` |  |  |
 | domain | `Leanify.Types.Incl` |  |  |
 | product | `Leanify.Types.Pairs` |  |  |
+| sequential | `SequentialSpace` |  |  |
+| totally separated | `TotallySeparatedSpace` |  |  |
+| extremally disconnected | `ExtremallyDisconnected` |  |  |
+| perfectly normal | `PerfectlyNormalSpace` |  |  |
+| T3 | `T3Space` |  |  |
+| T4 | `T4Space` |  |  |
+| quasi-sober | `QuasiSober` |  |  |
+| well-founded | `WellFoundedLT` |  |  |
+| semiring | `Semiring` | `Monoid`, `Add`, `Zero`, `NatCast` |  |
+| commutative semiring | `CommSemiring` | `Semiring`, `CommMonoid` |  |
+| uniform space | `UniformSpace` | `TopologicalSpace` |  |
+| nontrivially normed field | `NontriviallyNormedField` | `NormedField` |  |
+| complete linear order | `CompleteLinearOrder` | `LinearOrder`, `CompleteLattice` |  |
+| boolean ring | `BooleanRing` | `Ring` |  |
+| semifield | `Semifield` | `CommSemiring`, `Inv` |  |
+| join-semilattice | `SemilatticeSup` | `PartialOrder` |  |
+| meet-semilattice | `SemilatticeInf` | `PartialOrder` |  |
+| normed commutative ring | `NormedCommRing` | `NormedRing`, `CommRing` |  |
+| commutative monoid with zero | `CommMonoidWithZero` | `CommMonoid`, `Zero` |  |
+| GCD monoid | `GCDMonoid` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
@@ -5029,6 +5100,8 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | $\Im$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\operatorname{Im}$ | $\mathbb{C}$ | the imaginary part `z.im` |
 | $\exp$ | $\mathbb{C}$ | `Complex.exp z` (also `e^{z}`) |
+| $\cos$ | $\mathbb{C}$ | the complex cosine `Complex.cos z` |
+| $\sin$ | $\mathbb{C}$ | the complex sine `Complex.sin z` |
 | $\zeta$ | $\mathbb{C}$ | the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`) |
 | $'{x}$ | $\mathbb{C}$ → $\mathbb{C}$ | `f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\colon U\to\mathbb{C}`) |
 | $\sum_{k=a}^{b}$ | $\mathbb{C}$ | `∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k` |

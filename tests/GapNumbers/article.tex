@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={hyperbolic,complex,combinatorics}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the fields `hyperbolic`, `complex` and `combinatorics` added from the ledger of
+% what Mathlib has (mathlib-gap/ledger.tsv), one lemma for each: the inverse hyperbolic
+% functions with their domains, the complex cosine and sine, and four counting functions.
+
+\section{Inverse hyperbolic functions}
+
+\begin{lemma}\label{arsinh}
+For every real number $x$, $\sinh(\operatorname{arsinh}(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{arcsinh-zero}
+We have $\operatorname{arcsinh}(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{arcosh}
+For every real number $x$ with $x\ge 1$, $\cosh(\operatorname{arcosh}(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{artanh}
+For every real number $x$ with $-1<x<1$, $\tanh(\operatorname{artanh}(x))=x$.
+\end{lemma}
+
+\section{The complex cosine and sine}
+
+\begin{lemma}\label{cos-sin}
+For every complex number $z$, $\cos(z)^2+\sin(z)^2=1$.
+\end{lemma}
+
+\begin{lemma}\label{euler}
+For every complex number $z$, $\exp(\mathrm{i}z)=\cos(z)+\mathrm{i}\sin(z)$.
+\end{lemma}
+
+\section{Counting functions}
+
+We write $c_n$ for the $n$th central binomial coefficient.
+
+\begin{lemma}\label{central-binomial}
+For every nonnegative integer $n$, $c_n>0$.
+\end{lemma}
+
+\begin{lemma}\label{double-factorial}
+The double factorial of $5$ is $15$.
+\end{lemma}
+
+\begin{lemma}\label{falling-factorial}
+For every nonnegative integer $n$, the falling factorial of $n$ with $n$ factors is equal to $n!$.
+\end{lemma}
+
+\begin{lemma}\label{rising-factorial}
+For every nonnegative integer $n$, the rising factorial of $1$ with $n$ factors is equal to $n!$.
+\end{lemma}
+
+\end{document}

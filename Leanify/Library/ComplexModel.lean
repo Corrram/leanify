@@ -1,6 +1,7 @@
 import Leanify.Library.Complex
 import Leanify.Denote
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
@@ -109,6 +110,8 @@ noncomputable def model : Model where
     ⟨(C ⟶ C) ⟶ C ⟶ C ⟶ .prop, HasDerivAtC⟩,
     ⟨(C ⟶ C) ⟶ .prop, PolyC⟩,
     ⟨C ⟶ C, zeta⟩,
-    ⟨C ⟶ .prop, NontrivialZero⟩]
+    ⟨C ⟶ .prop, NontrivialZero⟩,
+    ⟨C ⟶ C, _root_.Complex.cos⟩,
+    ⟨C ⟶ C, _root_.Complex.sin⟩]
 
 end Leanify.Complex

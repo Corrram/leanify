@@ -1,0 +1,156 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), one lemma for each: classes that are properties of a type,
+% kinds of structure, properties of subsets, of elements and of maps, and notions. Every
+% statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+
+\section{Properties of a type}
+
+\begin{lemma}\label{first-countable-sequential}
+Let $X$ be a first countable topological space. Then $X$ is sequential.
+\end{lemma}
+
+\begin{lemma}\label{totally-separated}
+Let $X$ be a totally separated topological space. Then $X$ is totally disconnected.
+\end{lemma}
+
+\begin{lemma}\label{extremally-disconnected}
+Let $X$ be an extremally disconnected topological space. Then $X$ is extremally disconnected.
+\end{lemma}
+
+\begin{lemma}\label{perfectly-normal}
+Let $X$ be a perfectly normal topological space. Then $X$ is normal.
+\end{lemma}
+
+\begin{lemma}\label{t4-t3}
+Let $X$ be a $T_4$-space. Then $X$ is $T_3$.
+\end{lemma}
+
+\begin{lemma}\label{t3-hausdorff}
+Let $X$ be a $T_3$-space. Then $X$ is Hausdorff.
+\end{lemma}
+
+\begin{lemma}\label{hausdorff-quasi-sober}
+Let $X$ be a Hausdorff space. Then $X$ is quasi-sober.
+\end{lemma}
+
+\begin{lemma}\label{finite-well-founded}
+Let $X$ be a finite totally ordered set. Then $X$ is well-founded.
+\end{lemma}
+
+\section{Kinds of structure}
+
+\begin{lemma}\label{well-ordered}
+Let $X$ be a well-ordered set. Then $X$ is well-founded.
+\end{lemma}
+
+\begin{lemma}\label{semiring}
+Let $R$ be a semiring and let $a\in R$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{comm-semiring}
+Let $R$ be a commutative semiring and let $a,b\in R$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{semifield}
+Let $K$ be a semifield and let $a\in K$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{normed-comm-ring}
+Let $R$ be a normed commutative ring and let $a,b\in R$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{nontrivially-normed}
+Let $K$ be a nontrivially normed field. Then $K$ is nontrivial.
+\end{lemma}
+
+\begin{lemma}\label{uniform-space}
+Let $X$ be a uniform space and let $A$ be a subset of $X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{complete-linear-order}
+Let $X$ be a complete linear order and let $A$ be a subset of $X$. Then $A$ is bounded above.
+\end{lemma}
+
+\begin{lemma}\label{join-semilattice}
+Let $L$ be a join-semilattice and let $a\in L$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{meet-semilattice}
+Let $L$ be a meet-semilattice and let $a\in L$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{gcd-zero}
+Let $M$ be a GCD monoid. Then the greatest common divisor of $0$ and $0$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{lcm-zero}
+Let $M$ be a GCD monoid and let $a\in M$. Then the least common multiple of $a$ and $0$ is $0$.
+\end{lemma}
+
+\section{Properties of subsets and elements, and a notion}
+
+\begin{lemma}\label{path-connected-nonempty}
+Let $X$ be a topological space and let $A$ be a path-connected subset of $X$. Then $A$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{open-g-delta}
+Let $X$ be a topological space and let $A$ be an open subset of $X$. Then $A$ is $G_\delta$.
+\end{lemma}
+
+\begin{lemma}\label{meagre-mono}
+Let $X$ be a topological space and let $A$ and $B$ be subsets of $X$. If $A$ is meagre and $B\subseteq A$, then $B$ is meagre.
+\end{lemma}
+
+\begin{lemma}\label{irreducible-nonempty}
+Let $X$ be a topological space and let $A$ be an irreducible subset of $X$. Then $A$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{totally-disconnected-subset}
+Let $X$ be a totally disconnected topological space and let $A$ be a subset of $X$. Then $A$ is totally disconnected.
+\end{lemma}
+
+\begin{lemma}\label{connected-component}
+Let $X$ be a topological space and let $x\in X$. Then the connected component of $x$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{self-adjoint-normal}
+Let $A$ be a $C^*$-algebra and let $a\in A$. If $a$ is self-adjoint, then $a$ is normal.
+\end{lemma}
+
+\begin{lemma}\label{star-self-adjoint}
+Let $A$ be a $C^*$-algebra and let $a\in A$. If $a$ is self-adjoint, then $a^*$ is self-adjoint.
+\end{lemma}
+
+\section{Maps}
+
+\begin{lemma}\label{open-embedding}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be an open embedding. Then $f$ is an open map.
+\end{lemma}
+
+\begin{lemma}\label{closed-embedding}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a closed embedding. Then $f$ is a closed map.
+\end{lemma}
+
+\begin{lemma}\label{quotient-map}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a quotient map. Then $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{proper-map}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a proper map. Then $f$ is continuous and $f$ is a closed map.
+\end{lemma}
+
+\begin{lemma}\label{proper-closed}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be continuous. If $f$ is proper, then $f$ is a closed map.
+\end{lemma}
+
+\begin{lemma}\label{local-homeomorphism}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a local homeomorphism. Then $f$ is continuous and $f$ is an open map.
+\end{lemma}
+
+\end{document}

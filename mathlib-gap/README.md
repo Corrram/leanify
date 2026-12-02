@@ -35,3 +35,52 @@ and keeps its raw data in `.mathlib-gap/` (not committed), with the blocked rows
 
 A new run keeps `done`, `stuck`, `skip` and `note`; a row that the vocabulary now means leaves
 the ledger, and a row that a change of the core unblocks enters it as `open`.
+
+## Adding a row
+
+    python scripts/mathlib_item.py next -n 10 [--shape pred] [--curated]   # the rows to take
+    python scripts/mathlib_item.py card NAME     # row, neighbour's entries, recipe of its shape
+    python scripts/mathlib_item.py try FIELD 'Let $X$ be ... Then ...'     # how a sentence is read
+    python scripts/mathlib_item.py gate --fast   # one report: build, phrases, models, test article
+    python scripts/mathlib_item.py gate          # and every other expected output unchanged
+    python scripts/mathlib_item.py mark NAME done|stuck|skip "note"
+
+The recipe of each shape is printed by `card`; the entries are the ones of the first batch in
+`Leanify/Library/Types.lean` (classes 134–153, constants 129–143) and `Hyperbolic.lean`,
+`Complex.lean`, `Combinatorics.lean`, the tests in `tests/GapTypes` and `tests/GapNumbers`.
+
+An item is **done** when all of these hold, and the gate checks them:
+
+1. the object has a phrase in the vocabulary and its Lean name is Mathlib's (or a wrapper
+   `abbrev` of it in `<Field>Model.lean` that unfolds to Mathlib's name: the translator's output
+   is then Mathlib's statement);
+2. `tests/ModelsCheck/Check.lean` builds (the Lean meaning of the entry is the statement that
+   the glossary says it is);
+3. a sentence of a test article (`tests/Gap*/article.tex`) uses the phrase, is read without a
+   finding, and the claim has a proof from Mathlib's lemmas or instances (`Proofs.lean`);
+4. no other article reads differently (`ci.sh checks`: the same number of readings unchanged).
+
+Rules for the agent:
+
+- Take the rows in the order of `next` (classes first: a row with `classes_missing` is not
+  offered). Add a batch of up to ten of one shape, then run the gate once: a vocabulary change
+  rebuilds in 20–30 s, so a failing batch is bisected by `try`, not by the whole gate.
+- The phrase is the name in `phrase` or the usual English name: first the way a mathematician
+  would write the object in a lemma (`a path-connected set`, `the connected component of $x$`),
+  as `Let $X$ be a ...` in `try`. If the sentence is not read, change the entry (the other
+  kind of phrase, a hyphen), do not change the core.
+- A **new noun or adjective may change how other articles read** (rule 12 of AGENTS.md; the
+  `boolean ring` noun made `boolean` mean something else in `tests/TypeDefs`). If `gate` stage 5
+  shows a DIFF in another article: remove the word, keep the class, record `skip` with the note.
+- The status when it does not work: `stuck` with the reason in `note` (what `try` said), `skip`
+  for an object that is technical or already read in other words (`note` names the words).
+  Never leave a row `open` after trying it, and never record `done` before the gate has passed.
+- Do not touch `Leanify/Translate*.lean`, `Leanify/Denote.lean` or `Leanify/Library/Fields.lean`
+  for a ledger row: a row that needs them is `stuck` with `core:` and the need in `note`; those
+  notes decide the work on the core (step 4 of the plan: the blocked groups of
+  [docs/mathlib-gap.md](../docs/mathlib-gap.md) and the `core:` notes).
+
+Known limits met by the first batch: `For every nonnegative integer $n$, the $n$th ... is
+positive` is not read (name the term first: `We write $c_n$ for the $n$th central binomial
+coefficient`); `$T_4$ space` is not read, `$T_4$-space` is; a noun that a field has in two
+readings (the clash above) needs the other field's reading to be kept.
