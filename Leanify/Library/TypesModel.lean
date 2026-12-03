@@ -352,6 +352,14 @@ def conjClassOf {α : Type} [Group α] (g : α) : Set α := {x | IsConj g x}
 def cyclicSubgroupOf {α : Type} [Group α] (g : α) : Set α := (Subgroup.zpowers g : Subgroup α)
 /-- The ideal that an element generates, as a set (Mathlib's `Ideal.span {a}`). -/
 def principalIdealOf {α : Type} [CommRing α] (a : α) : Set α := (Ideal.span ({a} : Set α) : Set α)
+/-- A bounded set of a metric space (Mathlib's `Bornology.IsBounded`). -/
+def IsBoundedSet {α : Type} [MetricSpace α] (S : Set α) : Prop := Bornology.IsBounded S
+/-- The open ball of a metric space, as a set (Mathlib's `Metric.ball`). -/
+def openBallOf {α : Type} [MetricSpace α] (x : α) (r : ℝ) : Set α := Metric.ball x r
+/-- The closed ball of a metric space, as a set (Mathlib's `Metric.closedBall`). -/
+def closedBallOf {α : Type} [MetricSpace α] (x : α) (r : ℝ) : Set α := Metric.closedBall x r
+/-- A totally bounded set of a metric space (Mathlib's `TotallyBounded`). -/
+def IsTotallyBoundedSet {α : Type} [MetricSpace α] (S : Set α) : Prop := TotallyBounded S
 /-- The diameter of a set of a metric space (Mathlib's `Metric.diam`). -/
 noncomputable def diamOf {α : Type} [MetricSpace α] (S : Set α) : ℝ := Metric.diam S
 /-- The centralizer of an element of a group, as a set (Mathlib's `Subgroup.centralizer {g}`). -/

@@ -558,7 +558,11 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP, w!"\\operatorname{N}", w!"Leanify.Types.normalizerOf", [cls 4]),                              -- 177
   (P ⟶ SP, w!"\\operatorname{cl}_{conj}", w!"Leanify.Types.conjClassOf", [cls 4]),                       -- 178
   (P ⟶ SP, w!"\\langle #\\rangle", w!"Leanify.Types.cyclicSubgroupOf", [cls 4]),                         -- 179
-  (P ⟶ SP, w!"(#)", w!"Leanify.Types.principalIdealOf", [cls 11])]                                      -- 180
+  (P ⟶ SP, w!"(#)", w!"Leanify.Types.principalIdealOf", [cls 11]),                                     -- 180
+  (SP ⟶ .prop, w!"\\operatorname{Bounded}", w!"Leanify.Types.IsBoundedSet", [cls 15]),                    -- 181
+  (P ⟶ .real ⟶ SP, w!"B(#1,#2)", w!"Leanify.Types.openBallOf", [cls 15]),                                -- 182
+  (P ⟶ .real ⟶ SP, w!"\\overline{B}(#1,#2)", w!"Leanify.Types.closedBallOf", [cls 15]),                  -- 183
+  (SP ⟶ .prop, w!"\\operatorname{TotallyBounded}", w!"Leanify.Types.IsTotallyBoundedSet", [cls 15])]    -- 184
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1297,6 +1301,8 @@ def vocab : Vocab where
       mapAdj phrase!"strongly measurable" (kk1 155) "of a map from a measurable space to a topological space: a limit of simple functions (Mathlib `MeasureTheory.StronglyMeasurable`)",
       preS phrase!"measurable" (k1 77) "of a subset of a measurable space (Mathlib `MeasurableSet`)",
       preS phrase!"linearly independent" (kk1 61) "of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements)",
+      preS phrase!"bounded" (k1 181) "of a subset of a metric space: it lies in a ball (Mathlib `Bornology.IsBounded`)",
+      preS phrase!"totally bounded" (k1 184) "of a subset of a metric space: finitely many balls of any radius cover it (Mathlib `TotallyBounded`)",
       preS phrase!"bounded above" (k1 51) "of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`)",
       preS phrase!"bounded below" (k1 52) "(Mathlib `BddBelow`)",
       preS phrase!"open" (k1 6) "in the topology that the type was bound with (Mathlib `IsOpen`)",
@@ -1348,6 +1354,24 @@ def vocab : Vocab where
       adjT phrase!"connected" (k1 21) "(Mathlib `@ConnectedSpace _ τ`)",
       adjT phrase!"discrete" (k1 22) "(Mathlib `@DiscreteTopology _ τ`)"]
     notions := [
+      { name := phrase!"open ball of radius $v$ around $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 182 x r,
+        doc := "in a metric space (Mathlib `Metric.ball`, as a set)" },
+      { name := phrase!"open ball of radius $v$ centered at $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 182 x r,
+        doc := "in a metric space (Mathlib `Metric.ball`, as a set)" },
+      { name := phrase!"open ball of radius $v$ centred at $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 182 x r,
+        doc := "in a metric space (Mathlib `Metric.ball`, as a set)" },
+      { name := phrase!"closed ball of radius $v$ around $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 183 x r,
+        doc := "in a metric space (Mathlib `Metric.closedBall`, as a set)" },
+      { name := phrase!"closed ball of radius $v$ centered at $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 183 x r,
+        doc := "in a metric space (Mathlib `Metric.closedBall`, as a set)" },
+      { name := phrase!"closed ball of radius $v$ centred at $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 183 x r,
+        doc := "in a metric space (Mathlib `Metric.closedBall`, as a set)" },
       { name := phrase!"boundary of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "of a subset of a topological space: the closure without the interior (Mathlib `frontier`)" },
       { name := phrase!"frontier of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "(Mathlib `frontier`)" },
       { name := phrase!"diameter of $v$", ty := SP ⟶ .real, value := .constAt 174 [P], doc := "of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set)" },

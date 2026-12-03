@@ -98,6 +98,9 @@ tests/GapTypes/article.tex:403:38: info: claim 96: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:407:38: info: claim 97: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{Subgroup}(\langle y\rangle))
 tests/GapTypes/article.tex:411:42: info: claim 98: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ (z\in X\mapsto y(z)\land y^{c}(z))=(z\in X\mapsto \bot)
 tests/GapTypes/article.tex:415:42: info: claim 99: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in X,\ y(z)\lor y^{c}(z)\Leftrightarrow \top
-tests/GapTypes/article.tex: 0 definitions, 100 claims
-  results: 200 compiled, 0 failed, 0 prose (of 200)
-  all: 200 compiled, 0 failed, 0 prose (of 200)
+tests/GapTypes/article.tex:419:56: info: claim 100: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X,\ \forall z\in \mathbb{R},\ 0<z\Rightarrow B(y,z)(y))
+tests/GapTypes/article.tex:423:45: info: claim 101: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X,\ \operatorname{Open}(B(y,1)))
+tests/GapTypes/article.tex:427:70: info: claim 102: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{TotallyBounded}(y)\Rightarrow \operatorname{Bounded}(y))
+tests/GapTypes/article.tex: 0 definitions, 103 claims
+  results: 206 compiled, 0 failed, 0 prose (of 206)
+  all: 206 compiled, 0 failed, 0 prose (of 206)

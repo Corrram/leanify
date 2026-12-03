@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:1f64fde170d6f9ff`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:e8190cbbd6eb8f6b`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 100 read from the article: 0 derived in the text from the claims they cite, 100 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 103 read from the article: 0 derived in the text from the claims they cite, 103 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 200 of 200 are read. Of the 200 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 206 of 206 are read. Of the 206 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -111,6 +111,9 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:1f64fde170d6f9ff`, e
 | lemma `cyclic-subgroup` | 407 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `set-complement-meet` | 411 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `set-complement-join` | 415 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `ball-center` | 419 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `ball-open` | 423 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `totally-bounded` | 427 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

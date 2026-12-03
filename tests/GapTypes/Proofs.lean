@@ -165,4 +165,11 @@ theorem proof99 : obligation99 := ⟨True.intro, by
   unfold claim99; intro X A z
   exact ⟨fun _ => trivial, fun _ => by by_cases h : A z; exacts [Or.inl h, Or.inr h]⟩⟩
 
+theorem proof100 : obligation100 := ⟨True.intro, by
+  unfold claim100; intro X _ x r hr; exact Metric.mem_ball_self hr⟩
+theorem proof101 : obligation101 := ⟨True.intro, by
+  unfold claim101; intro X _ x; exact Metric.isOpen_ball⟩
+theorem proof102 : obligation102 := ⟨True.intro, by
+  unfold claim102; intro X _ A h; exact TotallyBounded.isBounded h⟩
+
 end GapTypes.Proofs

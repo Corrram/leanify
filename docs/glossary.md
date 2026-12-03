@@ -2547,6 +2547,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | strongly measurable | α → β | of a map from a measurable space to a topological space: a limit of simple functions (Mathlib `MeasureTheory.StronglyMeasurable`) |
 | measurable | α → Prop | of a subset of a measurable space (Mathlib `MeasurableSet`) |
 | linearly independent | α → Prop | of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements) |
+| bounded | α → Prop | of a subset of a metric space: it lies in a ball (Mathlib `Bornology.IsBounded`) |
+| totally bounded | α → Prop | of a subset of a metric space: finitely many balls of any radius cover it (Mathlib `TotallyBounded`) |
 | bounded above | α → Prop | of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`) |
 | bounded below | α → Prop | (Mathlib `BddBelow`) |
 | open | α → Prop | in the topology that the type was bound with (Mathlib `IsOpen`) |
@@ -2592,6 +2594,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
+| open ball of radius $a$ around $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.ball`, as a set) |
+| open ball of radius $a$ centered at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.ball`, as a set) |
+| open ball of radius $a$ centred at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.ball`, as a set) |
+| closed ball of radius $a$ around $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.closedBall`, as a set) |
+| closed ball of radius $a$ centered at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.closedBall`, as a set) |
+| closed ball of radius $a$ centred at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.closedBall`, as a set) |
 | boundary of $a$ | (α → Prop) → α → Prop | of a subset of a topological space: the closure without the interior (Mathlib `frontier`) |
 | frontier of $a$ | (α → Prop) → α → Prop | (Mathlib `frontier`) |
 | diameter of $a$ | (α → Prop) → ℝ | of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set) |
