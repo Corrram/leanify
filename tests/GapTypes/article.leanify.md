@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:93de04a889fb6579`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:aaf94697c4225d95`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 85 read from the article: 0 derived in the text from the claims they cite, 85 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 87 read from the article: 0 derived in the text from the claims they cite, 87 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 170 of 170 are read. Of the 170 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 174 of 174 are read. Of the 174 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -96,6 +96,8 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:93de04a889fb6579`, e
 | lemma `ordered-comm-monoid` | 347 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `ordered-cancel-monoid` | 351 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `ordered-abelian-group` | 355 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `uniform-add-group` | 359 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `uniform-group` | 363 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

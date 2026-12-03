@@ -292,7 +292,9 @@ def classes : List TyCon := [
   { name := w!"topological additive monoid", lean := w!"ContinuousAdd", needs := [13, 6], prop := true }, -- 172
   { name := w!"topological semiring", lean := w!"IsTopologicalSemiring", needs := [13, 142], prop := true }, -- 173
   { name := w!"ordered monoid", lean := w!"IsOrderedMonoid", needs := [80, 33], prop := true },          -- 174
-  { name := w!"ordered cancellative additive monoid", lean := w!"IsOrderedCancelAddMonoid", needs := [169, 33], prop := true }] -- 175 -- 173
+  { name := w!"ordered cancellative additive monoid", lean := w!"IsOrderedCancelAddMonoid", needs := [169, 33], prop := true }, -- 175
+  { name := w!"uniform additive group", lean := w!"IsUniformAddGroup", needs := [144, 168], prop := true }, -- 176
+  { name := w!"uniform group", lean := w!"IsUniformGroup", needs := [144, 4], prop := true }] -- 177 -- 173
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -854,6 +856,8 @@ def vocab : Vocab where
       kind phrase!"additive commutative monoid" phrase!"additive commutative monoids" [169] "a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`)",
       kind phrase!"ordered semiring" phrase!"ordered semirings" [142, 33, 170] "a semiring with a partial order for which addition is monotone and multiplication by nonnegative elements is monotone (Mathlib `Semiring`, `PartialOrder`, `IsOrderedRing`)",
       kind phrase!"ordered additive abelian group" phrase!"ordered additive abelian groups" [24, 33, 171] "an additive abelian group with a partial order for which addition is monotone (Mathlib `AddCommGroup`, `PartialOrder`, `IsOrderedAddMonoid`)",
+      kind phrase!"uniform additive group" phrase!"uniform additive groups" [144, 168, 176] "an additive group with a uniformity for which addition and negation are uniformly continuous (Mathlib `UniformSpace`, `AddGroup`, `IsUniformAddGroup`)",
+      kind phrase!"uniform group" phrase!"uniform groups" [144, 4, 177] "a group with a uniformity for which multiplication and inversion are uniformly continuous (Mathlib `UniformSpace`, `Group`, `IsUniformGroup`)",
       kind phrase!"ordered commutative monoid" phrase!"ordered commutative monoids" [80, 33, 174] "a commutative monoid with a partial order for which multiplication is monotone (Mathlib `CommMonoid`, `PartialOrder`, `IsOrderedMonoid`)",
       kind phrase!"ordered cancellative additive monoid" phrase!"ordered cancellative additive monoids" [169, 33, 175] "a commutative additive monoid with a partial order for which addition is monotone and cancellative (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedCancelAddMonoid`)",
       kind phrase!"ordered additive monoid" phrase!"ordered additive monoids" [169, 33, 171] "a commutative additive monoid with a partial order for which addition is monotone (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedAddMonoid`)",

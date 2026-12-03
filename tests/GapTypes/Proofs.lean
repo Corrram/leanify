@@ -130,4 +130,7 @@ theorem proof83 : obligation83 := ⟨True.intro, by
 theorem proof84 : obligation84 := ⟨True.intro, by
   unfold claim84; intro G _ _ _ a h; exact neg_nonpos.mpr h⟩
 
+theorem proof85 : obligation85 := ⟨True.intro, by unfold claim85; intro G _ _ _ a; exact add_zero a⟩
+theorem proof86 : obligation86 := ⟨True.intro, by unfold claim86; intro G _ _ _ a; exact mul_one a⟩
+
 end GapTypes.Proofs

@@ -83,6 +83,8 @@ tests/GapTypes/article.tex:343:44: info: claim 81: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:347:78: info: claim 82: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\Rightarrow (\forall s\in X,\ y\,s\le z\,s))
 tests/GapTypes/article.tex:351:92: info: claim 83: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedCancelAddMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y+s\le z+s\Rightarrow y\le z)
 tests/GapTypes/article.tex:355:78: info: claim 84: \forall X\in \mathrm{Type},\ \operatorname{AddCommGroup}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedAddMonoid}(X)\Rightarrow (\forall y\in X,\ 0\le y\Rightarrow -y\le 0)
-tests/GapTypes/article.tex: 0 definitions, 85 claims
-  results: 170 compiled, 0 failed, 0 prose (of 170)
-  all: 170 compiled, 0 failed, 0 prose (of 170)
+tests/GapTypes/article.tex:359:55: info: claim 85: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\land \operatorname{AddGroup}(X)\land \operatorname{IsUniformAddGroup}(X)\Rightarrow (\forall y\in X,\ y+0=y)
+tests/GapTypes/article.tex:363:46: info: claim 86: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\land \operatorname{Group}(X)\land \operatorname{IsUniformGroup}(X)\Rightarrow (\forall y\in X,\ y\,1=y)
+tests/GapTypes/article.tex: 0 definitions, 87 claims
+  results: 174 compiled, 0 failed, 0 prose (of 174)
+  all: 174 compiled, 0 failed, 0 prose (of 174)

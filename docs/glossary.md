@@ -2206,6 +2206,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | additive commutative monoid | a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`) |
 | ordered semiring | a semiring with a partial order for which addition is monotone and multiplication by nonnegative elements is monotone (Mathlib `Semiring`, `PartialOrder`, `IsOrderedRing`) |
 | ordered additive abelian group | an additive abelian group with a partial order for which addition is monotone (Mathlib `AddCommGroup`, `PartialOrder`, `IsOrderedAddMonoid`) |
+| uniform additive group | an additive group with a uniformity for which addition and negation are uniformly continuous (Mathlib `UniformSpace`, `AddGroup`, `IsUniformAddGroup`) |
+| uniform group | a group with a uniformity for which multiplication and inversion are uniformly continuous (Mathlib `UniformSpace`, `Group`, `IsUniformGroup`) |
 | ordered commutative monoid | a commutative monoid with a partial order for which multiplication is monotone (Mathlib `CommMonoid`, `PartialOrder`, `IsOrderedMonoid`) |
 | ordered cancellative additive monoid | a commutative additive monoid with a partial order for which addition is monotone and cancellative (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedCancelAddMonoid`) |
 | ordered additive monoid | a commutative additive monoid with a partial order for which addition is monotone (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedAddMonoid`) |
@@ -2853,6 +2855,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | topological semiring | `IsTopologicalSemiring` |  |  |
 | ordered monoid | `IsOrderedMonoid` |  |  |
 | ordered cancellative additive monoid | `IsOrderedCancelAddMonoid` |  |  |
+| uniform additive group | `IsUniformAddGroup` |  |  |
+| uniform group | `IsUniformGroup` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
