@@ -562,7 +562,9 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ .prop, w!"\\operatorname{Bounded}", w!"Leanify.Types.IsBoundedSet", [cls 15]),                    -- 181
   (P ⟶ .real ⟶ SP, w!"B(#1,#2)", w!"Leanify.Types.openBallOf", [cls 15]),                                -- 182
   (P ⟶ .real ⟶ SP, w!"\\overline{B}(#1,#2)", w!"Leanify.Types.closedBallOf", [cls 15]),                  -- 183
-  (SP ⟶ .prop, w!"\\operatorname{TotallyBounded}", w!"Leanify.Types.IsTotallyBoundedSet", [cls 15])]    -- 184
+  (SP ⟶ .prop, w!"\\operatorname{TotallyBounded}", w!"Leanify.Types.IsTotallyBoundedSet", [cls 15]),   -- 184
+  (SP ⟶ .prop, w!"\\operatorname{Complete}", w!"Leanify.Types.IsCompleteSet", [cls 15]),               -- 185
+  (SP ⟶ SP, w!"\\operatorname{Inv}", w!"Leanify.Types.invSetOf", [cls 4])]                               -- 186
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1093,6 +1095,7 @@ def vocab : Vocab where
       subsetNoun phrase!"open subset" phrase!"open subsets" (k1 6) "(Mathlib `IsOpen`)",
       subsetNoun phrase!"closed subset" phrase!"closed subsets" (k1 7) "(Mathlib `IsClosed`)",
       subsetNoun phrase!"compact subset" phrase!"compact subsets" (k1 8) "(Mathlib `IsCompact`)",
+      subsetNoun phrase!"complete subset" phrase!"complete subsets" (k1 185) "of a metric space: every Cauchy sequence in it converges in it (Mathlib `IsComplete`)",
       subsetNoun phrase!"dense subset" phrase!"dense subsets" (k1 9) "(Mathlib `Dense`)",
       { sing := phrase!"topology", plural := phrase!"topologies", ty := TOP, pred := close (lamT TOP (fun _ => tt) fun _ => tt),
         arg := some ([w!"on"], SP, onAll), needsArg := true,
@@ -1372,6 +1375,8 @@ def vocab : Vocab where
       { name := phrase!"closed ball of radius $v$ centred at $v$", ty := .real ⟶ P ⟶ SP,
         value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 183 x r,
         doc := "in a metric space (Mathlib `Metric.closedBall`, as a set)" },
+      { name := phrase!"set of inverses of $v$", ty := SP ⟶ SP, value := .constAt 186 [P],
+        doc := "of a subset of a group: `U⁻¹` (Mathlib `Set.inv`)" },
       { name := phrase!"boundary of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "of a subset of a topological space: the closure without the interior (Mathlib `frontier`)" },
       { name := phrase!"frontier of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "(Mathlib `frontier`)" },
       { name := phrase!"diameter of $v$", ty := SP ⟶ .real, value := .constAt 174 [P], doc := "of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set)" },

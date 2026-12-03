@@ -360,6 +360,10 @@ def openBallOf {α : Type} [MetricSpace α] (x : α) (r : ℝ) : Set α := Metri
 def closedBallOf {α : Type} [MetricSpace α] (x : α) (r : ℝ) : Set α := Metric.closedBall x r
 /-- A totally bounded set of a metric space (Mathlib's `TotallyBounded`). -/
 def IsTotallyBoundedSet {α : Type} [MetricSpace α] (S : Set α) : Prop := TotallyBounded S
+/-- A complete set of a metric space (Mathlib's `IsComplete`). -/
+def IsCompleteSet {α : Type} [MetricSpace α] (S : Set α) : Prop := IsComplete S
+/-- The set of the inverses of a set of a group (Mathlib's `Set.inv`, `S⁻¹`). -/
+def invSetOf {α : Type} [Group α] (S : Set α) : Set α := S⁻¹
 /-- The diameter of a set of a metric space (Mathlib's `Metric.diam`). -/
 noncomputable def diamOf {α : Type} [MetricSpace α] (S : Set α) : ℝ := Metric.diam S
 /-- The centralizer of an element of a group, as a set (Mathlib's `Subgroup.centralizer {g}`). -/

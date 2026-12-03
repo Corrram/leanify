@@ -172,4 +172,9 @@ theorem proof101 : obligation101 := ⟨True.intro, by
 theorem proof102 : obligation102 := ⟨True.intro, by
   unfold claim102; intro X _ A h; exact TotallyBounded.isBounded h⟩
 
+theorem proof103 : obligation103 := ⟨True.intro, by
+  unfold claim103; intro G _ _ _ U hU; exact hU.inv⟩
+theorem proof104 : obligation104 := ⟨True.intro, by
+  unfold claim104; intro X _ A hA hX; have := hX; exact hA.isComplete⟩
+
 end GapTypes.Proofs

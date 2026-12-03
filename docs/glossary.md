@@ -2404,6 +2404,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | open subset | α → Prop | (Mathlib `IsOpen`) |
 | closed subset | α → Prop | (Mathlib `IsClosed`) |
 | compact subset | α → Prop | (Mathlib `IsCompact`) |
+| complete subset | α → Prop | of a metric space: every Cauchy sequence in it converges in it (Mathlib `IsComplete`) |
 | dense subset | α → Prop | (Mathlib `Dense`) |
 | topology | TopologicalSpace α | a topology on a type that a sentence binds, as a variable: `Let $\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`) |
 | upper bound | α | of a subset of an ordered set (Mathlib `upperBounds`) |
@@ -2600,6 +2601,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | closed ball of radius $a$ around $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.closedBall`, as a set) |
 | closed ball of radius $a$ centered at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.closedBall`, as a set) |
 | closed ball of radius $a$ centred at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.closedBall`, as a set) |
+| set of inverses of $a$ | (α → Prop) → α → Prop | of a subset of a group: `U⁻¹` (Mathlib `Set.inv`) |
 | boundary of $a$ | (α → Prop) → α → Prop | of a subset of a topological space: the closure without the interior (Mathlib `frontier`) |
 | frontier of $a$ | (α → Prop) → α → Prop | (Mathlib `frontier`) |
 | diameter of $a$ | (α → Prop) → ℝ | of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set) |

@@ -101,6 +101,8 @@ tests/GapTypes/article.tex:415:42: info: claim 99: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:419:56: info: claim 100: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X,\ \forall z\in \mathbb{R},\ 0<z\Rightarrow B(y,z)(y))
 tests/GapTypes/article.tex:423:45: info: claim 101: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X,\ \operatorname{Open}(B(y,1)))
 tests/GapTypes/article.tex:427:70: info: claim 102: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{TotallyBounded}(y)\Rightarrow \operatorname{Bounded}(y))
-tests/GapTypes/article.tex: 0 definitions, 103 claims
-  results: 206 compiled, 0 failed, 0 prose (of 206)
-  all: 206 compiled, 0 failed, 0 prose (of 206)
+tests/GapTypes/article.tex:431:64: info: claim 103: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Group}(X)\land \operatorname{IsTopologicalGroup}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Open}(y)\Rightarrow \operatorname{Open}(\operatorname{Inv}(y)))
+tests/GapTypes/article.tex:435:61: info: claim 104: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Closed}(y)\Rightarrow \operatorname{CompleteSpace}(X)\Rightarrow \operatorname{Complete}(y))
+tests/GapTypes/article.tex: 0 definitions, 105 claims
+  results: 210 compiled, 0 failed, 0 prose (of 210)
+  all: 210 compiled, 0 failed, 0 prose (of 210)

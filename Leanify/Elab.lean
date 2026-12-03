@@ -4827,6 +4827,15 @@ where
         pure (.powNat a n, .real)
       -- `x^{-2}` is `1/x^2`: defined for `x ≠ 0`, whatever its sign
       | .neg (.num n) => do
+        -- (`U^{-1}`: the set of the inverses of a set of a group, of the vocabulary)
+        let inv : Option (Tm × Ty) ← if n == 1 then do
+          let st0 ← get
+          let r ← tryCatch (some <$> term f sc pf (.app (.id w!"@the")
+            [.text w!"set", .text w!"of", .text w!"inverses", .text w!"of", b])) fun _ => pure none
+          if r.isNone then set st0
+          pure r
+        else pure none
+        if let some res := inv then return res
         let a ← asReal (← term f sc pf b)
         pure (.div (.num 1) (if n == 1 then a else .powNat a n), .real)
       | _ => do
