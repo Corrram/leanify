@@ -177,4 +177,11 @@ theorem proof103 : obligation103 := ⟨True.intro, by
 theorem proof104 : obligation104 := ⟨True.intro, by
   unfold claim104; intro X _ A hA hX; have := hX; exact hA.isComplete⟩
 
+theorem proof105 : obligation105 := ⟨True.intro, by
+  unfold claim105; intro G _ X _ x; exact MulAction.mem_orbit_self x⟩
+theorem proof106 : obligation106 := ⟨True.intro, by
+  unfold claim106; intro G _ X _ g x; exact MulAction.mem_orbit x g⟩
+theorem proof107 : obligation107 := ⟨True.intro, by
+  unfold claim107; intro G _ X _ x; exact (MulAction.stabilizer G x).one_mem⟩
+
 end GapTypes.Proofs

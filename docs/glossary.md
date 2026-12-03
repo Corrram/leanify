@@ -2129,6 +2129,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | real inner product space | (Mathlib `InnerProductSpace ℝ`) |
 | hilbert space | a complete inner product space over the real numbers |
 | real hilbert space | a complete real inner product space |
+| action set | over a group `G` of the article: `an action set $X$ over $G$`, `a $G$-action set $X$` (a set with an action of `G`; Mathlib `MulAction G X`) |
 | module | over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`) |
 | vector space | over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$`; without one in a `Let` or in the binder that opens a sentence, over a field of its own: `Let $V$ be a vector space.` (Mathlib `AddCommGroup V`, `Module K V`) |
 | semigroup | (Mathlib `Semigroup`) |
@@ -2602,6 +2603,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | closed ball of radius $a$ centered at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.closedBall`, as a set) |
 | closed ball of radius $a$ centred at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.closedBall`, as a set) |
 | set of inverses of $a$ | (α → Prop) → α → Prop | of a subset of a group: `U⁻¹` (Mathlib `Set.inv`) |
+| orbit of $a$ | α → α → Prop | of an element of a set with an action of a group: the elements that the group moves it to (Mathlib `MulAction.orbit G x`) |
+| stabilizer of $a$ | α → β → Prop | of an element of a set with an action of a group: the group elements that fix it, as a set (Mathlib `MulAction.stabilizer G x`) |
 | boundary of $a$ | (α → Prop) → α → Prop | of a subset of a topological space: the closure without the interior (Mathlib `frontier`) |
 | frontier of $a$ | (α → Prop) → α → Prop | (Mathlib `frontier`) |
 | diameter of $a$ | (α → Prop) → ℝ | of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set) |
@@ -2662,6 +2665,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | --- | --- | --- |
 | $\operatorname{@norm}$ | α | `\lVert x\rVert`, `\\|x\\|`: the norm of a normed space (Mathlib `‖x‖`) |
 | $\operatorname{@smul}$ | α | `cx`, `c\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`) |
+| $\operatorname{@smul}$ | α | `g\cdot x` for an element `g` of a group and an element `x` of a set with an action of it (Mathlib `g • x`) |
 | $\operatorname{@smul}$ | α | `cv`, `c\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`) |
 | $\operatorname{@inner}$ | α | `\langle x,y\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`) |
 | $\sqcup$ | α | `a\vee b`, `a\sqcup b` of two elements of a lattice: their join (Mathlib `a ⊔ b`) |
@@ -2880,6 +2884,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | ordered cancellative additive monoid | `IsOrderedCancelAddMonoid` |  |  |
 | uniform additive group | `IsUniformAddGroup` |  |  |
 | uniform group | `IsUniformGroup` |  |  |
+| group action | `MulAction` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

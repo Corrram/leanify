@@ -294,7 +294,8 @@ def classes : List TyCon := [
   { name := w!"ordered monoid", lean := w!"IsOrderedMonoid", needs := [80, 33], prop := true },          -- 174
   { name := w!"ordered cancellative additive monoid", lean := w!"IsOrderedCancelAddMonoid", needs := [169, 33], prop := true }, -- 175
   { name := w!"uniform additive group", lean := w!"IsUniformAddGroup", needs := [144, 168], prop := true }, -- 176
-  { name := w!"uniform group", lean := w!"IsUniformGroup", needs := [144, 4], prop := true }] -- 177 -- 173
+  { name := w!"uniform group", lean := w!"IsUniformGroup", needs := [144, 4], prop := true }, -- 177
+  { name := w!"group action", lean := w!"MulAction", args := [.par 1], argNeeds := [4] }] -- 178
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -564,7 +565,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .real ⟶ SP, w!"\\overline{B}(#1,#2)", w!"Leanify.Types.closedBallOf", [cls 15]),                  -- 183
   (SP ⟶ .prop, w!"\\operatorname{TotallyBounded}", w!"Leanify.Types.IsTotallyBoundedSet", [cls 15]),   -- 184
   (SP ⟶ .prop, w!"\\operatorname{Complete}", w!"Leanify.Types.IsCompleteSet", [cls 15]),               -- 185
-  (SP ⟶ SP, w!"\\operatorname{Inv}", w!"Leanify.Types.invSetOf", [cls 4])]                               -- 186
+  (SP ⟶ SP, w!"\\operatorname{Inv}", w!"Leanify.Types.invSetOf", [cls 4]),                              -- 186
+  (Q ⟶ P ⟶ P, w!"\\cdot", w!"Leanify.Types.actOf", [cls 4 Q, clsOver 178 Q]),                          -- 187
+  (P ⟶ SP, w!"\\operatorname{Orb}", w!"Leanify.Types.orbitOf", [cls 4 Q, clsOver 178 Q]),             -- 188
+  (P ⟶ SQ, w!"\\operatorname{Stab}", w!"Leanify.Types.stabilizerOf", [cls 4 Q, clsOver 178 Q])]        -- 189
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -781,6 +785,8 @@ def vocab : Vocab where
       kindOf phrase!"hilbert space" phrase!"hilbert spaces" [cls 26, clsR 28, cls 29] "a complete inner product space over the real numbers",
       kindOf phrase!"real hilbert space" phrase!"real hilbert spaces" [cls 26, clsR 28, cls 29] "a complete real inner product space",
       -- (over a ring or a field that the article binds; over the real numbers)
+      kindOver phrase!"action set" phrase!"action sets" [clsOver 178 Q]
+        "over a group `G` of the article: `an action set $X$ over $G$`, `a $G$-action set $X$` (a set with an action of `G`; Mathlib `MulAction G X`)",
       kindOver phrase!"module" phrase!"modules" [cls 24, clsOver 35 Q] "over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`)",
       { kindOver phrase!"vector space" phrase!"vector spaces" [cls 24, clsOver 35 Q] "over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$`; without one in a `Let` or in the binder that opens a sentence, over a field of its own: `Let $V$ be a vector space.` (Mathlib `AddCommGroup V`, `Module K V`)" with argDefault := [w!"field"] },
       -- (groups, rings and fields with more structure or a property)
@@ -1377,6 +1383,10 @@ def vocab : Vocab where
         doc := "in a metric space (Mathlib `Metric.closedBall`, as a set)" },
       { name := phrase!"set of inverses of $v$", ty := SP ⟶ SP, value := .constAt 186 [P],
         doc := "of a subset of a group: `U⁻¹` (Mathlib `Set.inv`)" },
+      { name := phrase!"orbit of $v$", ty := P ⟶ SP, value := .constAt 188 [P, Q],
+        doc := "of an element of a set with an action of a group: the elements that the group moves it to (Mathlib `MulAction.orbit G x`)" },
+      { name := phrase!"stabilizer of $v$", ty := P ⟶ SQ, value := .constAt 189 [P, Q],
+        doc := "of an element of a set with an action of a group: the group elements that fix it, as a set (Mathlib `MulAction.stabilizer G x`)" },
       { name := phrase!"boundary of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "of a subset of a topological space: the closure without the interior (Mathlib `frontier`)" },
       { name := phrase!"frontier of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "(Mathlib `frontier`)" },
       { name := phrase!"diameter of $v$", ty := SP ⟶ .real, value := .constAt 174 [P], doc := "of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set)" },
@@ -1479,6 +1489,7 @@ def vocab : Vocab where
     methods := [
       { ty := P, op := .fn w!"@norm", const := 40, doc := "`\\lVert x\\rVert`, `\\|x\\|`: the norm of a normed space (Mathlib `‖x‖`)" },
       { ty := P, op := .fn w!"@smul", const := 41, doc := "`cx`, `c\\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`)" },
+      { ty := P, op := .fn w!"@smul", const := 187, doc := "`g\\cdot x` for an element `g` of a group and an element `x` of a set with an action of it (Mathlib `g • x`)" },
       { ty := P, op := .fn w!"@smul", const := 57, doc := "`cv`, `c\\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`)" },
       { ty := P, op := .fn w!"@inner", const := 42, doc := "`\\langle x,y\\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`)" },
       { ty := P, op := .fn w!"\\sqcup", const := 79, doc := "`a\\vee b`, `a\\sqcup b` of two elements of a lattice: their join (Mathlib `a ⊔ b`)" },

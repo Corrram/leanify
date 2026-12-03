@@ -364,6 +364,12 @@ def IsTotallyBoundedSet {α : Type} [MetricSpace α] (S : Set α) : Prop := Tota
 def IsCompleteSet {α : Type} [MetricSpace α] (S : Set α) : Prop := IsComplete S
 /-- The set of the inverses of a set of a group (Mathlib's `Set.inv`, `S⁻¹`). -/
 def invSetOf {α : Type} [Group α] (S : Set α) : Set α := S⁻¹
+/-- The image of an element by an element of a group acting (Mathlib's `g • x`). -/
+abbrev actOf {β : Type} [Group β] [MulAction β α] (g : β) (x : α) : α := g • x
+/-- The orbit of an element under the action of a group (Mathlib's `MulAction.orbit`). -/
+def orbitOf (β : Type) [Group β] [MulAction β α] (x : α) : Set α := MulAction.orbit β x
+/-- The group elements that fix an element, as a set (Mathlib's `MulAction.stabilizer`). -/
+def stabilizerOf (β : Type) [Group β] [MulAction β α] (x : α) : Set β := (MulAction.stabilizer β x : Subgroup β)
 /-- The diameter of a set of a metric space (Mathlib's `Metric.diam`). -/
 noncomputable def diamOf {α : Type} [MetricSpace α] (S : Set α) : ℝ := Metric.diam S
 /-- The centralizer of an element of a group, as a set (Mathlib's `Subgroup.centralizer {g}`). -/

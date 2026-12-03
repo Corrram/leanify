@@ -103,6 +103,9 @@ tests/GapTypes/article.tex:423:45: info: claim 101: \forall X\in \mathrm{Type},\
 tests/GapTypes/article.tex:427:70: info: claim 102: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{TotallyBounded}(y)\Rightarrow \operatorname{Bounded}(y))
 tests/GapTypes/article.tex:431:64: info: claim 103: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Group}(X)\land \operatorname{IsTopologicalGroup}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Open}(y)\Rightarrow \operatorname{Open}(\operatorname{Inv}(y)))
 tests/GapTypes/article.tex:435:61: info: claim 104: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Closed}(y)\Rightarrow \operatorname{CompleteSpace}(X)\Rightarrow \operatorname{Complete}(y))
-tests/GapTypes/article.tex: 0 definitions, 105 claims
-  results: 210 compiled, 0 failed, 0 prose (of 210)
-  all: 210 compiled, 0 failed, 0 prose (of 210)
+tests/GapTypes/article.tex:439:73: info: claim 105: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MulAction}(X)(Y)\Rightarrow (\forall z\in Y,\ \operatorname{Orb}(z)(z)))
+tests/GapTypes/article.tex:443:81: info: claim 106: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MulAction}(X)(Y)\Rightarrow (\forall z\in X,\ \forall s\in Y,\ \operatorname{Orb}(s)(z\,s)))
+tests/GapTypes/article.tex:447:67: info: claim 107: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MulAction}(X)(Y)\Rightarrow (\forall z\in Y,\ \operatorname{Stab}(z)(1)))
+tests/GapTypes/article.tex: 0 definitions, 108 claims
+  results: 216 compiled, 0 failed, 0 prose (of 216)
+  all: 216 compiled, 0 failed, 0 prose (of 216)

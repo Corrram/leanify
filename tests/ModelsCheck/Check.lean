@@ -922,6 +922,9 @@ example : ∀ {α : Type} [(MetricSpace α)], (α → (ℝ → (α → Prop))) :
 example : ∀ {α : Type} [(MetricSpace α)], ((α → Prop) → Prop) := @Leanify.Types.IsTotallyBoundedSet
 example : ∀ {α : Type} [(MetricSpace α)], ((α → Prop) → Prop) := @Leanify.Types.IsCompleteSet
 example : ∀ {α : Type} [(Group α)], ((α → Prop) → (α → Prop)) := @Leanify.Types.invSetOf
+example : ∀ {α : Type} {β : Type} [(Group β)] [((MulAction β) α)], (β → (α → α)) := @Leanify.Types.actOf
+example : ∀ {α : Type} {β : Type} [(Group β)] [((MulAction β) α)], (α → (α → Prop)) := @Leanify.Types.orbitOf
+example : ∀ {α : Type} {β : Type} [(Group β)] [((MulAction β) α)], (α → (β → Prop)) := @Leanify.Types.stabilizerOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
@@ -1292,6 +1295,7 @@ example {α : Type} [UniformSpace α] [AddGroup α] : Prop := IsUniformAddGroup 
 example {α : Type} [UniformSpace α] [AddGroup α] [IsUniformAddGroup α] : True := trivial
 example {α : Type} [UniformSpace α] [Group α] : Prop := IsUniformGroup α
 example {α : Type} [UniformSpace α] [Group α] [IsUniformGroup α] : True := trivial
+example {α : Type} {β : Type} [Group β]  : Type := MulAction β α
 example : (Field ℝ) := inferInstance
 example : (MetricSpace ℝ) := inferInstance
 example : (RCLike ℝ) := inferInstance
