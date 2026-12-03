@@ -297,7 +297,8 @@ def classes : List TyCon := [
   { name := w!"uniform group", lean := w!"IsUniformGroup", needs := [144, 4], prop := true }, -- 177
   { name := w!"group action", lean := w!"MulAction", args := [.par 1], argNeeds := [4] }, -- 178
   { name := w!"affine space", lean := w!"AddTorsor", args := [.par 1], argNeeds := [168] }, -- 179
-  { name := w!"polynomial", lean := w!"Polynomial", needs := [10] }] -- 180
+  { name := w!"polynomial", lean := w!"Polynomial", needs := [10] }, -- 180
+  { name := w!"simple graph", lean := w!"SimpleGraph" }] -- 181
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -305,6 +306,8 @@ def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
 abbrev TOP : Ty := cls 13
 /-- The polynomials over the type, a ring (Mathlib `Polynomial R`). -/
 abbrev POL : Ty := cls 180
+/-- The simple graphs on the type (Mathlib `SimpleGraph V`). -/
+abbrev GR : Ty := cls 181
 /-- A class over the real numbers at the type `t`: `NormedSpace ℝ t`. -/
 def clsR (c : Nat) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) .real) t
 /-- A class over the type `s` of the article at the type `t`: `Module K V`. -/
@@ -609,7 +612,24 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ cls 180 Q, w!"\\mu", w!"Leanify.Types.minpolyOf", [cls 11 Q, cls 10, clsOver 37 Q]),           -- 218
   (POL ⟶ P ⟶ .prop, w!"\\operatorname{IsRoot}", w!"Leanify.Types.IsRootPoly", [cls 11]),                -- 219
   (POL ⟶ POL, w!"#'", w!"Leanify.Types.derivPoly", [cls 10]),                                               -- 220
-  (.real ⟶ POL ⟶ P, w!"\\operatorname{coeff}", w!"Leanify.Types.coeffOf", [cls 10])]                     -- 221
+  (.real ⟶ POL ⟶ P, w!"\\operatorname{coeff}", w!"Leanify.Types.coeffOf", [cls 10]),                    -- 221
+  -- (batch 24: simple graphs on a type of the article, `cls 181` at the type of the vertices)
+  (GR ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{Adj}", w!"Leanify.Types.AdjOf", []),                           -- 222
+  (GR ⟶ SP ⟶ .prop, w!"\\operatorname{Clique}", w!"Leanify.Types.IsCliqueOf", []),                      -- 223
+  (GR ⟶ SP ⟶ .prop, w!"\\operatorname{Indep}", w!"Leanify.Types.IsIndepSetOf", []),                     -- 224
+  (GR ⟶ SP ⟶ .prop, w!"\\operatorname{Cover}", w!"Leanify.Types.IsVertexCoverOf", []),                  -- 225
+  (GR ⟶ .prop, w!"\\operatorname{Preconnected}", w!"Leanify.Types.PreconnectedOf", []),                 -- 226
+  (GR ⟶ .prop, w!"\\operatorname{Connected}", w!"Leanify.Types.ConnectedOf", []),                       -- 227
+  (GR, w!"K", w!"Leanify.Types.completeGraphOf", []),                                                       -- 228
+  (GR ⟶ P ⟶ P ⟶ SP, w!"\\operatorname{CN}", w!"Leanify.Types.commonNeighborsOf", []),                  -- 229
+  (GR ⟶ P ⟶ SP, w!"N", w!"Leanify.Types.neighborSetOf", []),                                              -- 230
+  (GR ⟶ GR ⟶ .prop, w!"\\sqsubseteq", w!"Leanify.Types.IsContainedIn", []),                      -- 231
+  (GR ⟶ GR ⟶ .prop, w!"\\operatorname{Free}", w!"Leanify.Types.FreeOf", []),                     -- 232
+  (GR ⟶ .prop, w!"\\operatorname{CMP}", w!"Leanify.Types.IsCompleteMultipartiteOf", []),                -- 233
+  (GR ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{Bip}", w!"Leanify.Types.IsBipartiteWithOf", []),             -- 234
+  (P ⟶ GR, w!"\\operatorname{Star}", w!"Leanify.Types.starGraphOf", []),                                  -- 235
+  (GR ⟶ P ⟶ .prop, w!"\\operatorname{Isolated}", w!"Leanify.Types.IsIsolatedOf", []),                   -- 236
+  (GR ⟶ P ⟶ .prop, w!"\\operatorname{Universal}", w!"Leanify.Types.IsUniversalOf", [])]                 -- 237
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
@@ -1150,6 +1170,25 @@ def vocab : Vocab where
       subsetNoun phrase!"compact subset" phrase!"compact subsets" (k1 8) "(Mathlib `IsCompact`)",
       subsetNoun phrase!"complete subset" phrase!"complete subsets" (k1 185) "of a metric space: every Cauchy sequence in it converges in it (Mathlib `IsComplete`)",
       subsetNoun phrase!"dense subset" phrase!"dense subsets" (k1 9) "(Mathlib `Dense`)",
+      { sing := phrase!"simple graph", plural := phrase!"simple graphs", ty := GR, pred := close (lamT GR (fun _ => tt) fun _ => tt),
+        arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT GR (fun _ => tt) fun _ => allT P fun x => app a x),
+        needsArg := true,
+        doc := "a simple graph whose vertices are the elements of a type that a sentence binds: `Let $G$ be a simple graph on $V$` (Mathlib `G : SimpleGraph V`)" },
+      { sing := phrase!"clique", plural := phrase!"cliques", ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"in"], GR, close <| lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => k2 223 g a),
+        doc := "of a simple graph: a set of vertices any two of which are adjacent (Mathlib `SimpleGraph.IsClique`)" },
+      { sing := phrase!"independent set", plural := phrase!"independent sets", ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"in"], GR, close <| lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => k2 224 g a),
+        doc := "of a simple graph: a set of vertices no two of which are adjacent (Mathlib `SimpleGraph.IsIndepSet`)" },
+      { sing := phrase!"vertex cover", plural := phrase!"vertex covers", ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], GR, close <| lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => k2 225 g a),
+        doc := "of a simple graph: a set of vertices that meets every edge (Mathlib `SimpleGraph.IsVertexCover`)" },
+      { sing := phrase!"isolated vertex", plural := phrase!"isolated vertices", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], GR, close <| lamT GR (fun _ => tt) fun g => lamT P (fun _ => tt) fun x => k2 236 g x),
+        doc := "of a simple graph: a vertex adjacent to no vertex (Mathlib `SimpleGraph.IsIsolated`)" },
+      { sing := phrase!"universal vertex", plural := phrase!"universal vertices", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], GR, close <| lamT GR (fun _ => tt) fun g => lamT P (fun _ => tt) fun x => k2 237 g x),
+        doc := "of a simple graph: a vertex adjacent to every other vertex (Mathlib `SimpleGraph.IsUniversal`)" },
       { sing := phrase!"root", plural := phrase!"roots", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
         arg := some ([w!"of"], POL, close <| lamT POL (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => k2 219 f x),
         doc := "of a polynomial over a commutative ring: an element of the ring where its value is `0` (Mathlib `Polynomial.IsRoot`)" },
@@ -1265,6 +1304,24 @@ def vocab : Vocab where
       mapNoun phrase!"proper map" phrase!"proper maps" (kk1 140) "of topological spaces: continuous, and the preimage of a compact set behaves as Mathlib's `IsProperMap` says",
       mapNoun phrase!"local homeomorphism" phrase!"local homeomorphisms" (kk1 141) "of topological spaces: every point has an open neighbourhood on which it is a homeomorphism onto an open set (Mathlib `IsLocalHomeomorph`)"]
     mods := [
+      { phrase := phrase!"adjacent to $v$ in $v$", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun w => lamT GR (fun _ => tt) fun g => lamT P (fun _ => tt) fun v => app (k2 222 g v) w,
+        doc := "of two vertices of a simple graph: joined by an edge (Mathlib `G.Adj v w`)" },
+      { phrase := phrase!"preconnected", prenominal := true, ty := GR, pred := close <| lamT GR (fun _ => tt) (k1 226),
+        doc := "of a simple graph: any two vertices are joined by a walk (Mathlib `SimpleGraph.Preconnected`)" },
+      { phrase := phrase!"connected", prenominal := true, ty := GR, pred := close <| lamT GR (fun _ => tt) (k1 227),
+        doc := "of a simple graph: nonempty and preconnected (Mathlib `SimpleGraph.Connected`)" },
+      { phrase := phrase!"complete multipartite", prenominal := true, ty := GR, pred := close <| lamT GR (fun _ => tt) (k1 233),
+        doc := "of a simple graph: non-adjacency is transitive (Mathlib `SimpleGraph.IsCompleteMultipartite`)" },
+      { phrase := phrase!"bipartite with parts $v$ and $v$", prenominal := false, ty := GR,
+        pred := close <| lamT SP (fun _ => tt) fun a => lamT SP (fun _ => tt) fun b => lamT GR (fun _ => tt) fun g => app2 (k1 234 g) a b,
+        doc := "of a simple graph: the two sets are disjoint and every edge joins them (Mathlib `SimpleGraph.IsBipartiteWith`)" },
+      { phrase := phrase!"embeddable in $v$", prenominal := false, ty := GR,
+        pred := close <| lamT GR (fun _ => tt) fun g => lamT GR (fun _ => tt) fun h => k2 231 h g,
+        doc := "of two simple graphs on the same type: the second contains a copy of the first (Mathlib `H ⊑ G`)" },
+      { phrase := phrase!"$v$-free", prenominal := true, ty := GR,
+        pred := close <| lamT GR (fun _ => tt) fun h => lamT GR (fun _ => tt) fun g => k2 232 h g,
+        doc := "of a simple graph: it contains no copy of the other graph, on the same type (Mathlib `H.Free G`)" },
       { phrase := phrase!"monic", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 192),
         doc := "of a polynomial: its leading coefficient is `1` (Mathlib `Polynomial.Monic`)" },
       { phrase := phrase!"separable", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 197),
@@ -1432,6 +1489,16 @@ def vocab : Vocab where
       adjT phrase!"connected" (k1 21) "(Mathlib `@ConnectedSpace _ τ`)",
       adjT phrase!"discrete" (k1 22) "(Mathlib `@DiscreteTopology _ τ`)"]
     notions := [
+      { name := phrase!"complete graph on $v$", ty := SP ⟶ GR, value := close <| lamT SP (fun _ => tt) fun _ => k 228,
+        doc := "on a type: every two distinct vertices are adjacent (Mathlib `completeGraph V`, `⊤`)" },
+      { name := phrase!"star graph centred at $v$", ty := P ⟶ GR, value := .constAt 235 [P],
+        doc := "the graph whose edges join the centre to every other vertex (Mathlib `SimpleGraph.starGraph`)" },
+      { name := phrase!"set of neighbours of $v$ in $v$", ty := P ⟶ GR ⟶ SP,
+        value := close <| lamT P (fun _ => tt) fun v => lamT GR (fun _ => tt) fun g => k2 230 g v,
+        doc := "of a vertex of a simple graph (Mathlib `G.neighborSet v`)" },
+      { name := phrase!"set of common neighbours of $v$ and $v$ in $v$", ty := P ⟶ P ⟶ GR ⟶ SP,
+        value := close <| lamT P (fun _ => tt) fun v => lamT P (fun _ => tt) fun w => lamT GR (fun _ => tt) fun g => app (k2 229 g v) w,
+        doc := "of two vertices of a simple graph (Mathlib `G.commonNeighbors v w`)" },
       { name := phrase!"trailing degree of $v$", ty := POL ⟶ .real, value := .constAt 206 [P],
         doc := "of a polynomial: the lowest power with a nonzero coefficient (Mathlib `Polynomial.natTrailingDegree`)" },
       { name := phrase!"reverse of $v$", ty := POL ⟶ POL, value := .constAt 207 [P],

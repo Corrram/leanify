@@ -1,3 +1,10 @@
+import Mathlib.Combinatorics.SimpleGraph.Clique
+import Mathlib.Combinatorics.SimpleGraph.VertexCover
+import Mathlib.Combinatorics.SimpleGraph.Copy
+import Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite
+import Mathlib.Combinatorics.SimpleGraph.Bipartite
+import Mathlib.Combinatorics.SimpleGraph.Star
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.RingTheory.Polynomial.Pochhammer
@@ -711,5 +718,24 @@ noncomputable abbrev minpolyOf (β : Type) [CommRing β] [Ring α] [Algebra β �
 abbrev IsRootPoly [CommRing α] (f : Polynomial α) (a : α) : Prop := f.IsRoot a
 noncomputable abbrev derivPoly [Ring α] (f : Polynomial α) : Polynomial α := Polynomial.derivative f
 noncomputable abbrev coeffOf [Ring α] (n : ℝ) (f : Polynomial α) : α := f.coeff ⌊n⌋₊
+
+/-! ### Simple graphs on a type of the article (batch 24) -/
+
+abbrev AdjOf (G : SimpleGraph α) (v w : α) : Prop := G.Adj v w
+abbrev IsCliqueOf (G : SimpleGraph α) (s : α → Prop) : Prop := G.IsClique s
+abbrev IsIndepSetOf (G : SimpleGraph α) (s : α → Prop) : Prop := G.IsIndepSet s
+abbrev IsVertexCoverOf (G : SimpleGraph α) (s : α → Prop) : Prop := G.IsVertexCover s
+abbrev PreconnectedOf (G : SimpleGraph α) : Prop := G.Preconnected
+abbrev ConnectedOf (G : SimpleGraph α) : Prop := G.Connected
+abbrev completeGraphOf : SimpleGraph α := SimpleGraph.completeGraph α
+abbrev commonNeighborsOf (G : SimpleGraph α) (v w : α) : α → Prop := G.commonNeighbors v w
+abbrev neighborSetOf (G : SimpleGraph α) (v : α) : α → Prop := G.neighborSet v
+abbrev IsContainedIn (H G : SimpleGraph α) : Prop := H.IsContained G
+abbrev FreeOf (H G : SimpleGraph α) : Prop := H.Free G
+abbrev IsCompleteMultipartiteOf (G : SimpleGraph α) : Prop := G.IsCompleteMultipartite
+abbrev IsBipartiteWithOf (G : SimpleGraph α) (s t : α → Prop) : Prop := G.IsBipartiteWith s t
+abbrev starGraphOf (r : α) : SimpleGraph α := SimpleGraph.starGraph r
+abbrev IsIsolatedOf (G : SimpleGraph α) (v : α) : Prop := G.IsIsolated v
+abbrev IsUniversalOf (G : SimpleGraph α) (v : α) : Prop := G.IsUniversal v
 
 end Leanify.Types

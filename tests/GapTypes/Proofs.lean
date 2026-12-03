@@ -246,4 +246,38 @@ theorem proof132 : obligation132 := ⟨True.intro, by
   · exact Or.inr (minpoly.monic hx)
   · left; simp [minpoly.eq_zero hx]⟩
 
+-- (simple graphs on a type of the article)
+theorem proof133 : obligation133 := ⟨True.intro, by
+  unfold claim133; intro V G v w h; exact h.symm⟩
+theorem proof134 : obligation134 := ⟨True.intro, by
+  unfold claim134; intro V G v; exact G.irrefl⟩
+theorem proof135 : obligation135 := ⟨True.intro, by
+  unfold claim135; intro V G A hA B hB; exact hA.subset hB⟩
+theorem proof136 : obligation136 := ⟨True.intro, by
+  unfold claim136; intro V G A hA B hB; exact Set.Pairwise.mono hB hA⟩
+theorem proof137 : obligation137 := ⟨True.intro, by
+  unfold claim137; intro V G; exact SimpleGraph.isVertexCover_univ⟩
+theorem proof138 : obligation138 := ⟨True.intro, by
+  unfold claim138; intro V G h; exact h.preconnected⟩
+theorem proof139 : obligation139 := ⟨True.intro, by
+  unfold claim139; intro V; exact SimpleGraph.IsCompleteMultipartite.top⟩
+theorem proof140 : obligation140 := ⟨True.intro, by
+  unfold claim140; intro V; exact SimpleGraph.preconnected_top⟩
+theorem proof141 : obligation141 := ⟨True.intro, by
+  unfold claim141; intro V v; exact SimpleGraph.connected_starGraph v⟩
+theorem proof142 : obligation142 := ⟨True.intro, by
+  unfold claim142; intro V G u v w h; exact h.1⟩
+theorem proof143 : obligation143 := ⟨True.intro, by
+  unfold claim143; intro V G u v h; exact h⟩
+theorem proof144 : obligation144 := ⟨True.intro, by
+  unfold claim144; intro V G v hv w; exact hv w⟩
+theorem proof145 : obligation145 := ⟨True.intro, by
+  unfold claim145; intro V G v hv w hw; exact hv (Ne.symm hw)⟩
+theorem proof146 : obligation146 := ⟨True.intro, by
+  unfold claim146; intro V G A B h; exact h.symm⟩
+theorem proof147 : obligation147 := ⟨True.intro, by
+  unfold claim147; intro V G; exact SimpleGraph.IsContained.refl G⟩
+theorem proof148 : obligation148 := ⟨True.intro, by
+  unfold claim148; intro V G H h; exact h⟩
+
 end GapTypes.Proofs

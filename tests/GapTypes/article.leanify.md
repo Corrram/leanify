@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:94a26e79695caacb`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:9a695fdb6fe9c5e7`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 133 read from the article: 0 derived in the text from the claims they cite, 133 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 149 read from the article: 0 derived in the text from the claims they cite, 149 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 270 of 270 are read. Of the 270 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 312 of 312 are read. Of the 312 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -144,6 +144,22 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:94a26e79695caacb`, e
 | lemma `poly-rising` | 539 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `poly-falling` | 543 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `poly-minpoly` | 547 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-adj-symm` | 551 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-loopless` | 555 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-clique` | 559 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-indep` | 563 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-cover` | 567 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-connected` | 571 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-complete-cmp` | 575 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-complete-preconnected` | 579 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-star` | 583 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-common` | 587 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-neighbours` | 591 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-isolated` | 595 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-universal` | 599 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-bipartite` | 603 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-embeddable` | 607 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `graph-free` | 611 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

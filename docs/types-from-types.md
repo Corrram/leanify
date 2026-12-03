@@ -212,6 +212,16 @@ of the result and whatever the subject:
 
 ## Decisions
 
+Built on 2026-12-03, simple graphs on a type of the article, by the same mechanism:
+`Let $G$ be a simple graph on $V$.` binds `G : SimpleGraph V` (`cls 181`). Adjacency
+(`$v$ is adjacent to $w$ in $G$`), cliques, independent sets, vertex covers, isolated and
+universal vertices, (pre)connected, complete multipartite, bipartite with parts, the
+neighbours and common neighbours of vertices, the complete graph and the star graph, and
+containment of one graph in another on the same type (`embeddable in`, `$H$-free`). Open: a
+graph on another type than the one it is compared with (a modifier is instantiated at the
+types of what it is said of), and a graph that a `Let` defines by a notion (`let $K$ be the
+complete graph on $V$`).
+
 Built on 2026-12-03, polynomials over a ring of the article.
 
 *A polynomial is an element of a type that a constructor builds, not of a bound type.*

@@ -2408,6 +2408,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | compact subset | α → Prop | (Mathlib `IsCompact`) |
 | complete subset | α → Prop | of a metric space: every Cauchy sequence in it converges in it (Mathlib `IsComplete`) |
 | dense subset | α → Prop | (Mathlib `Dense`) |
+| simple graph | SimpleGraph α | a simple graph whose vertices are the elements of a type that a sentence binds: `Let $G$ be a simple graph on $V$` (Mathlib `G : SimpleGraph V`) |
+| clique | α → Prop | of a simple graph: a set of vertices any two of which are adjacent (Mathlib `SimpleGraph.IsClique`) |
+| independent set | α → Prop | of a simple graph: a set of vertices no two of which are adjacent (Mathlib `SimpleGraph.IsIndepSet`) |
+| vertex cover | α → Prop | of a simple graph: a set of vertices that meets every edge (Mathlib `SimpleGraph.IsVertexCover`) |
+| isolated vertex | α | of a simple graph: a vertex adjacent to no vertex (Mathlib `SimpleGraph.IsIsolated`) |
+| universal vertex | α | of a simple graph: a vertex adjacent to every other vertex (Mathlib `SimpleGraph.IsUniversal`) |
 | root | α | of a polynomial over a commutative ring: an element of the ring where its value is `0` (Mathlib `Polynomial.IsRoot`) |
 | polynomial | Polynomial α | a polynomial in one variable over a ring that a sentence binds: `Let $f$ be a polynomial over $R$` (Mathlib `f : Polynomial R`) |
 | topology | TopologicalSpace α | a topology on a type that a sentence binds, as a variable: `Let $\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`) |
@@ -2490,6 +2496,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
+| adjacent to $x$ in $a$ | α | of two vertices of a simple graph: joined by an edge (Mathlib `G.Adj v w`) |
+| preconnected | SimpleGraph α | of a simple graph: any two vertices are joined by a walk (Mathlib `SimpleGraph.Preconnected`) |
+| connected | SimpleGraph α | of a simple graph: nonempty and preconnected (Mathlib `SimpleGraph.Connected`) |
+| complete multipartite | SimpleGraph α | of a simple graph: non-adjacency is transitive (Mathlib `SimpleGraph.IsCompleteMultipartite`) |
+| bipartite with parts $x$ and $a$ | SimpleGraph α | of a simple graph: the two sets are disjoint and every edge joins them (Mathlib `SimpleGraph.IsBipartiteWith`) |
+| embeddable in $x$ | SimpleGraph α | of two simple graphs on the same type: the second contains a copy of the first (Mathlib `H ⊑ G`) |
+| $x$-free | SimpleGraph α | of a simple graph: it contains no copy of the other graph, on the same type (Mathlib `H.Free G`) |
 | monic | Polynomial α | of a polynomial: its leading coefficient is `1` (Mathlib `Polynomial.Monic`) |
 | separable | Polynomial α | of a polynomial over a commutative ring: coprime to its derivative (Mathlib `Polynomial.Separable`) |
 | squarefree | Polynomial α | of a polynomial: divisible by no square of a nonunit (Mathlib `Squarefree`) |
@@ -2606,6 +2619,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
+| complete graph on $a$ | (α → Prop) → SimpleGraph α | on a type: every two distinct vertices are adjacent (Mathlib `completeGraph V`, `⊤`) |
+| star graph centred at $a$ | α → SimpleGraph α | the graph whose edges join the centre to every other vertex (Mathlib `SimpleGraph.starGraph`) |
+| set of neighbours of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph (Mathlib `G.neighborSet v`) |
+| set of common neighbours of $a$ and $b$ in $c$ | α → α → SimpleGraph α → α → Prop | of two vertices of a simple graph (Mathlib `G.commonNeighbors v w`) |
 | trailing degree of $a$ | Polynomial α → ℝ | of a polynomial: the lowest power with a nonzero coefficient (Mathlib `Polynomial.natTrailingDegree`) |
 | reverse of $a$ | Polynomial α → Polynomial α | of a polynomial: its coefficients in the opposite order, up to its degree (Mathlib `Polynomial.reverse`) |
 | mirror of $a$ | Polynomial α → Polynomial α | of a polynomial: its coefficients in the opposite order, keeping the trailing degree (Mathlib `Polynomial.mirror`) |
@@ -2922,6 +2939,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | group action | `MulAction` |  |  |
 | affine space | `AddTorsor` |  |  |
 | polynomial | `Polynomial` |  |  |
+| simple graph | `SimpleGraph` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
