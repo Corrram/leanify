@@ -542,7 +542,8 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ SP, w!"(#1, #2)", w!"Set.Ioo", [cls 32]),                                                    -- 165
   (P ⟶ P ⟶ .prop, w!"\\sim", w!"Associated", [cls 3]),                                                  -- 166
   (SP ⟶ .prop, w!"\\operatorname{Subsingleton}", w!"Set.Subsingleton", []),                                -- 167
-  (SP ⟶ SP ⟶ SP, w!"#1 \\triangle #2", w!"Leanify.Types.symmDiffOf", [])]                                 -- 168
+  (SP ⟶ SP ⟶ SP, w!"#1 \\triangle #2", w!"Leanify.Types.symmDiffOf", []),                                  -- 168
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsCompl}", w!"Leanify.Types.IsComplOf", [])]                                       -- 169
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1107,6 +1108,8 @@ def vocab : Vocab where
       elemNoun phrase!"idempotent" phrase!"idempotents" (fun x => eq (k2 0 x x) x) "an element with `x * x = x`",
       relNoun phrase!"normal subgroup" phrase!"normal subgroups" (k2 83)
         "of a group `G` (Mathlib `Subgroup.Normal`), or of a subgroup `H` of it: a subgroup inside `H` that the conjugation by every element of `H` keeps",
+      relNoun phrase!"complement" phrase!"complements" (fun a h => k2 169 h a)
+        "of a set `B` in the type (Mathlib `IsCompl`): a set that meets `B` in nothing and joins it to the whole type",
       -- (`proper` is said of the set that the complement names: not all of it)
       relNoun phrase!"proper subset" phrase!"proper subsets" (fun a h => and (allT P fun x => imp (app h x) (app a x)) (not (allT P fun x => imp (app a x) (app h x))))
         "a subset of the set, and not all of it",

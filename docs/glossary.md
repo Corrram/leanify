@@ -2428,6 +2428,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | subring | α → Prop | of a ring: a subset that is a `Subring R` of Mathlib |
 | idempotent | α | an element with `x * x = x` |
 | normal subgroup | α → Prop | of a group `G` (Mathlib `Subgroup.Normal`), or of a subgroup `H` of it: a subgroup inside `H` that the conjugation by every element of `H` keeps |
+| complement | α → Prop | of a set `B` in the type (Mathlib `IsCompl`): a set that meets `B` in nothing and joins it to the whole type |
 | proper subset | α → Prop | a subset of the set, and not all of it |
 | proper subgroup | α → Prop | a subgroup inside the group or subgroup, and not all of it |
 | proper normal subgroup | α → Prop | a normal subgroup, and not all of the group |

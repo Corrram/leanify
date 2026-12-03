@@ -337,6 +337,8 @@ def orthComplementOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ 
   ((Submodule.span ℝ S)ᗮ : Submodule ℝ α)
 /-- The symmetric difference of two sets (Mathlib's `symmDiff`). -/
 def symmDiffOf {α : Type} (S T : Set α) : Set α := symmDiff S T
+/-- Complements of sets (Mathlib's `IsCompl` of the lattice of sets). -/
+def IsComplOf {α : Type} (S T : Set α) : Prop := IsCompl S T
 /-- A subset of a ring that is a subring. -/
 def IsSubring [Ring α] (S : Set α) : Prop := ∃ T : Subring α, (T : Set α) = S
 /-- An element of a monoid with an inverse (Mathlib's `IsUnit`). -/

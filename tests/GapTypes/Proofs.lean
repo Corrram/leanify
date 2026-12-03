@@ -113,5 +113,14 @@ theorem proof77 : obligation77 := ⟨True.intro, by
 theorem proof78 : obligation78 := ⟨True.intro, by unfold claim78; intro R _ _ _ a; exact add_zero a⟩
 theorem proof79 : obligation79 := ⟨True.intro, by unfold claim79; intro M _ _ _ a; exact add_zero a⟩
 theorem proof80 : obligation80 := ⟨True.intro, by unfold claim80; intro X _ _; infer_instance⟩
+theorem proof81 : obligation81 := ⟨True.intro, by
+  unfold claim81; intro X A B h; funext s
+  have h' : IsCompl A B := h
+  apply propext; constructor
+  · rintro ⟨ha, hb⟩
+    have h2 : (A ⊓ B) s := ⟨ha, hb⟩
+    rw [h'.inf_eq_bot] at h2
+    exact fun _ => h2 |> fun h3 => h3.elim
+  · intro hf; exact absurd True.intro hf⟩
 
 end GapTypes.Proofs

@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:68815b727393295b`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:9e90c5a749688959`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 81 read from the article: 0 derived in the text from the claims they cite, 81 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 82 read from the article: 0 derived in the text from the claims they cite, 82 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 162 of 162 are read. Of the 162 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 164 of 164 are read. Of the 164 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -92,6 +92,7 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:68815b727393295b`, e
 | lemma `top-semiring` | 331 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `top-add-monoid` | 335 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `t4-space` | 339 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `complement` | 343 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

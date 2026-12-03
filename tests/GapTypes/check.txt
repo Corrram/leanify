@@ -79,6 +79,7 @@ tests/GapTypes/article.tex:327:75: info: claim 77: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:331:53: info: claim 78: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Semiring}(X)\land \operatorname{IsTopologicalSemiring}(X)\Rightarrow (\forall y\in X,\ y+0=y)
 tests/GapTypes/article.tex:335:60: info: claim 79: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{AddMonoid}(X)\land \operatorname{ContinuousAdd}(X)\Rightarrow (\forall y\in X,\ y+0=y)
 tests/GapTypes/article.tex:339:27: info: claim 80: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{T4Space}(X)\Rightarrow \operatorname{T3Space}(X)
-tests/GapTypes/article.tex: 0 definitions, 81 claims
-  results: 162 compiled, 0 failed, 0 prose (of 162)
-  all: 162 compiled, 0 failed, 0 prose (of 162)
+tests/GapTypes/article.tex:343:44: info: claim 81: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \operatorname{IsCompl}(y)(z)\Rightarrow (s\in X\mapsto y(s)\land z(s))=(s\in X\mapsto \bot)
+tests/GapTypes/article.tex: 0 definitions, 82 claims
+  results: 164 compiled, 0 failed, 0 prose (of 164)
+  all: 164 compiled, 0 failed, 0 prose (of 164)
