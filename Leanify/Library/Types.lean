@@ -550,7 +550,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsCompl}", w!"Leanify.Types.IsComplOf", []),                                      -- 169
   (SP ⟶ .prop, w!"\\operatorname{Convex}", w!"Leanify.Types.IsConvexSet", [cls 26, clsR 27]),                  -- 170
   (SP ⟶ SP, w!"\\operatorname{ext}", w!"Leanify.Types.extremePointsOf", [cls 26, clsR 27]),                     -- 171
-  (SP ⟶ SP, w!"\\operatorname{conv}", w!"Leanify.Types.convexHullOf", [cls 26, clsR 27])]                       -- 172
+  (SP ⟶ SP, w!"\\operatorname{conv}", w!"Leanify.Types.convexHullOf", [cls 26, clsR 27]),                      -- 172
+  (SP ⟶ SP, w!"\\partial", w!"frontier", [cls 13]),                                                       -- 173
+  (SP ⟶ .real, w!"\\operatorname{diam}", w!"Leanify.Types.diamOf", [cls 15]),                                      -- 174
+  (P ⟶ SP, w!"\\operatorname{C}", w!"Leanify.Types.centralizerOf", [cls 4])]                              -- 175
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1340,6 +1343,10 @@ def vocab : Vocab where
       adjT phrase!"connected" (k1 21) "(Mathlib `@ConnectedSpace _ τ`)",
       adjT phrase!"discrete" (k1 22) "(Mathlib `@DiscreteTopology _ τ`)"]
     notions := [
+      { name := phrase!"boundary of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "of a subset of a topological space: the closure without the interior (Mathlib `frontier`)" },
+      { name := phrase!"frontier of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "(Mathlib `frontier`)" },
+      { name := phrase!"diameter of $v$", ty := SP ⟶ .real, value := .constAt 174 [P], doc := "of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set)" },
+      { name := phrase!"centralizer of $v$", ty := P ⟶ SP, value := .constAt 175 [P], doc := "of an element of a group: the elements that commute with it (Mathlib `Subgroup.centralizer`, as a set)" },
       { name := phrase!"closure of $v$", ty := SP ⟶ SP, value := .constAt 10 [P], doc := "(Mathlib `closure`)" },
       { name := phrase!"interior of $v$", ty := SP ⟶ SP, value := .constAt 11 [P], doc := "(Mathlib `interior`)" },
       { name := phrase!"closure of $v$ in $v$", ty := SP ⟶ TOP ⟶ SP, doc := "in a topology that the article names (Mathlib `@closure _ τ`)",

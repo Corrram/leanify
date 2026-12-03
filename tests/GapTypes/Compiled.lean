@@ -22,4 +22,4 @@ set_option maxHeartbeats 0
 def GapTypes.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article GapTypes "article.tex" "fnv1a64:c48ab6953a7039e2" with GapTypes.vocabulary
+#leanify_article GapTypes "article.tex" "fnv1a64:102d2791eaad709a" with GapTypes.vocabulary

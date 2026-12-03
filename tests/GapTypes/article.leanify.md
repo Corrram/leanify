@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:c48ab6953a7039e2`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:102d2791eaad709a`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 90 read from the article: 0 derived in the text from the claims they cite, 90 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 93 read from the article: 0 derived in the text from the claims they cite, 93 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 180 of 180 are read. Of the 180 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 186 of 186 are read. Of the 186 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -101,6 +101,9 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:c48ab6953a7039e2`, e
 | lemma `compact-t4` | 367 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `extreme-point` | 371 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `convex-hull` | 375 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `boundary-closed` | 379 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `diameter` | 383 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `centralizer` | 387 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

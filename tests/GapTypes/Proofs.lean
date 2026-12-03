@@ -139,4 +139,9 @@ theorem proof88 : obligation88 := ⟨True.intro, by
 theorem proof89 : obligation89 := ⟨True.intro, by
   unfold claim89; intro E _ _ A; exact convex_convexHull ℝ A⟩
 
+theorem proof90 : obligation90 := ⟨True.intro, by unfold claim90; intro X _ A; exact isClosed_frontier⟩
+theorem proof91 : obligation91 := ⟨True.intro, by unfold claim91; intro X _ A; exact Metric.diam_nonneg⟩
+theorem proof92 : obligation92 := ⟨True.intro, by
+  unfold claim92; intro G _ g; exact ⟨Subgroup.centralizer {g}, rfl⟩⟩
+
 end GapTypes.Proofs

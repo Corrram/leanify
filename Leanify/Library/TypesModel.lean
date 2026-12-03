@@ -341,6 +341,10 @@ def orthComplementOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ 
 def symmDiffOf {α : Type} (S T : Set α) : Set α := symmDiff S T
 /-- Complements of sets (Mathlib's `IsCompl` of the lattice of sets). -/
 def IsComplOf {α : Type} (S T : Set α) : Prop := IsCompl S T
+/-- The diameter of a set of a metric space (Mathlib's `Metric.diam`). -/
+noncomputable def diamOf {α : Type} [MetricSpace α] (S : Set α) : ℝ := Metric.diam S
+/-- The centralizer of an element of a group, as a set (Mathlib's `Subgroup.centralizer {g}`). -/
+def centralizerOf {α : Type} [Group α] (g : α) : Set α := (Subgroup.centralizer ({g} : Set α) : Subgroup α)
 /-- Convex sets of a real normed space (Mathlib's `Convex ℝ`). -/
 def IsConvexSet {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (S : Set α) : Prop := Convex ℝ S
 /-- The extreme points of a set of a real normed space (Mathlib's `Set.extremePoints ℝ`). -/

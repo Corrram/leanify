@@ -2592,6 +2592,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
+| boundary of $a$ | (α → Prop) → α → Prop | of a subset of a topological space: the closure without the interior (Mathlib `frontier`) |
+| frontier of $a$ | (α → Prop) → α → Prop | (Mathlib `frontier`) |
+| diameter of $a$ | (α → Prop) → ℝ | of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set) |
+| centralizer of $a$ | α → α → Prop | of an element of a group: the elements that commute with it (Mathlib `Subgroup.centralizer`, as a set) |
 | closure of $a$ | (α → Prop) → α → Prop | (Mathlib `closure`) |
 | interior of $a$ | (α → Prop) → α → Prop | (Mathlib `interior`) |
 | closure of $a$ in $b$ | (α → Prop) → TopologicalSpace α → α → Prop | in a topology that the article names (Mathlib `@closure _ τ`) |

@@ -88,6 +88,9 @@ tests/GapTypes/article.tex:363:46: info: claim 86: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:367:35: info: claim 87: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{CompactSpace}(X)\land \operatorname{T4Space}(X)\Rightarrow \operatorname{T3Space}(X)
 tests/GapTypes/article.tex:371:75: info: claim 88: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Convex}(y)\Rightarrow (\forall z\in X,\ \operatorname{ext}(y)(z)\Rightarrow y(z)))
 tests/GapTypes/article.tex:375:51: info: claim 89: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Convex}(\operatorname{conv}(y)))
-tests/GapTypes/article.tex: 0 definitions, 90 claims
-  results: 180 compiled, 0 failed, 0 prose (of 180)
-  all: 180 compiled, 0 failed, 0 prose (of 180)
+tests/GapTypes/article.tex:379:56: info: claim 90: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Closed}(\partial(y)))
+tests/GapTypes/article.tex:383:51: info: claim 91: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ 0\le \operatorname{diam}(y))
+tests/GapTypes/article.tex:387:38: info: claim 92: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{Subgroup}(\operatorname{C}(y)))
+tests/GapTypes/article.tex: 0 definitions, 93 claims
+  results: 186 compiled, 0 failed, 0 prose (of 186)
+  all: 186 compiled, 0 failed, 0 prose (of 186)
