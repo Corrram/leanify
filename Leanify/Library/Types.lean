@@ -116,7 +116,7 @@ def classes : List TyCon := [
   { name := w!"finite", lean := w!"Finite", prop := true },                                              -- 21
   { name := w!"infinite", lean := w!"Infinite", prop := true },                                          -- 22
   { name := w!"numerals", lean := w!"NatCast", numerals := [2] },                                        -- 23
-  { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9], carried := [.add] },               -- 24
+  { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9, 169], carried := [.add] },               -- 24
   { name := w!"norm", lean := w!"Norm" },                                                                -- 25
   { name := w!"normed group", lean := w!"NormedAddCommGroup", gives := [24, 15, 25] },                   -- 26
   { name := w!"normed space", lean := w!"NormedSpace", args := [.real], needs := [26] },                 -- 27
@@ -290,7 +290,9 @@ def classes : List TyCon := [
   { name := w!"ordered semiring", lean := w!"IsOrderedRing", needs := [142, 33], prop := true },       -- 170
   { name := w!"ordered additive monoid", lean := w!"IsOrderedAddMonoid", needs := [169, 33], prop := true },
   { name := w!"topological additive monoid", lean := w!"ContinuousAdd", needs := [13, 6], prop := true }, -- 172
-  { name := w!"topological semiring", lean := w!"IsTopologicalSemiring", needs := [13, 142], prop := true }] -- 173
+  { name := w!"topological semiring", lean := w!"IsTopologicalSemiring", needs := [13, 142], prop := true }, -- 173
+  { name := w!"ordered monoid", lean := w!"IsOrderedMonoid", needs := [80, 33], prop := true },          -- 174
+  { name := w!"ordered cancellative additive monoid", lean := w!"IsOrderedCancelAddMonoid", needs := [169, 33], prop := true }] -- 175 -- 173
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -851,6 +853,9 @@ def vocab : Vocab where
       kind phrase!"additive group" phrase!"additive groups" [168] "a type with `+`, `0` and `-` that satisfy the laws of a group (Mathlib `AddGroup`)",
       kind phrase!"additive commutative monoid" phrase!"additive commutative monoids" [169] "a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`)",
       kind phrase!"ordered semiring" phrase!"ordered semirings" [142, 33, 170] "a semiring with a partial order for which addition is monotone and multiplication by nonnegative elements is monotone (Mathlib `Semiring`, `PartialOrder`, `IsOrderedRing`)",
+      kind phrase!"ordered additive abelian group" phrase!"ordered additive abelian groups" [24, 33, 171] "an additive abelian group with a partial order for which addition is monotone (Mathlib `AddCommGroup`, `PartialOrder`, `IsOrderedAddMonoid`)",
+      kind phrase!"ordered commutative monoid" phrase!"ordered commutative monoids" [80, 33, 174] "a commutative monoid with a partial order for which multiplication is monotone (Mathlib `CommMonoid`, `PartialOrder`, `IsOrderedMonoid`)",
+      kind phrase!"ordered cancellative additive monoid" phrase!"ordered cancellative additive monoids" [169, 33, 175] "a commutative additive monoid with a partial order for which addition is monotone and cancellative (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedCancelAddMonoid`)",
       kind phrase!"ordered additive monoid" phrase!"ordered additive monoids" [169, 33, 171] "a commutative additive monoid with a partial order for which addition is monotone (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedAddMonoid`)",
       kind phrase!"topological additive monoid" phrase!"topological additive monoids" [13, 167, 172] "an additive monoid with a topology in which the addition is continuous (Mathlib `ContinuousAdd`)",
       kind phrase!"topological semiring" phrase!"topological semirings" [13, 142, 173] "a semiring with a topology in which the addition and the multiplication are continuous (Mathlib `IsTopologicalSemiring`)",

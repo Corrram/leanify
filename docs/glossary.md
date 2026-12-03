@@ -2205,6 +2205,9 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | additive group | a type with `+`, `0` and `-` that satisfy the laws of a group (Mathlib `AddGroup`) |
 | additive commutative monoid | a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`) |
 | ordered semiring | a semiring with a partial order for which addition is monotone and multiplication by nonnegative elements is monotone (Mathlib `Semiring`, `PartialOrder`, `IsOrderedRing`) |
+| ordered additive abelian group | an additive abelian group with a partial order for which addition is monotone (Mathlib `AddCommGroup`, `PartialOrder`, `IsOrderedAddMonoid`) |
+| ordered commutative monoid | a commutative monoid with a partial order for which multiplication is monotone (Mathlib `CommMonoid`, `PartialOrder`, `IsOrderedMonoid`) |
+| ordered cancellative additive monoid | a commutative additive monoid with a partial order for which addition is monotone and cancellative (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedCancelAddMonoid`) |
 | ordered additive monoid | a commutative additive monoid with a partial order for which addition is monotone (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedAddMonoid`) |
 | topological additive monoid | an additive monoid with a topology in which the addition is continuous (Mathlib `ContinuousAdd`) |
 | topological semiring | a semiring with a topology in which the addition and the multiplication are continuous (Mathlib `IsTopologicalSemiring`) |
@@ -2698,7 +2701,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | finite | `Finite` |  |  |
 | infinite | `Infinite` |  |  |
 | numerals | `NatCast` |  | `2`, `3`, … |
-| additive abelian group | `AddCommGroup` | `Add`, `Zero`, `Neg`, `Sub` |  |
+| additive abelian group | `AddCommGroup` | `Add`, `Zero`, `Neg`, `Sub`, `AddCommMonoid` |  |
 | norm | `Norm` |  |  |
 | normed group | `NormedAddCommGroup` | `AddCommGroup`, `MetricSpace`, `Norm` |  |
 | normed space | `NormedSpace` |  |  |
@@ -2848,6 +2851,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | ordered additive monoid | `IsOrderedAddMonoid` |  |  |
 | topological additive monoid | `ContinuousAdd` |  |  |
 | topological semiring | `IsTopologicalSemiring` |  |  |
+| ordered monoid | `IsOrderedMonoid` |  |  |
+| ordered cancellative additive monoid | `IsOrderedCancelAddMonoid` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

@@ -123,4 +123,11 @@ theorem proof81 : obligation81 := ⟨True.intro, by
     exact fun _ => h2 |> fun h3 => h3.elim
   · intro hf; exact absurd True.intro hf⟩
 
+theorem proof82 : obligation82 := ⟨True.intro, by
+  unfold claim82; intro M _ _ _ a b h c; exact mul_le_mul_left h c⟩
+theorem proof83 : obligation83 := ⟨True.intro, by
+  unfold claim83; intro M _ _ _ a b c h; exact le_of_add_le_add_right h⟩
+theorem proof84 : obligation84 := ⟨True.intro, by
+  unfold claim84; intro G _ _ _ a h; exact neg_nonpos.mpr h⟩
+
 end GapTypes.Proofs
