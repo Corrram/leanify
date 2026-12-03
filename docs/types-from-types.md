@@ -212,6 +212,21 @@ of the result and whatever the subject:
 
 ## Decisions
 
+Built on 2026-12-03, polynomials over a ring of the article.
+
+*A polynomial is an element of a type that a constructor builds, not of a bound type.*
+`Let $f$ be a polynomial over $R$.` binds `f : Polynomial R`, as `Let $\tau$ be a topology
+on $X$.` binds `τ : TopologicalSpace X`: the type is a constructor of the vocabulary at the
+ring (`cls 180`), and no type is bound for `R[x]`. Its notation is the vocabulary's methods
+at that type (`f+g`, `fg`, `-f`, `f^n`, `f(a)` for the value at an element of the ring), so
+that a type built by a constructor is a type of the vocabulary for arithmetic where it has
+methods (`Elab.ownTy`). What is said of polynomials (monic, separable, irreducible, split,
+the degree, the coefficients, the composition, division by a monic polynomial, the
+cyclotomic and the Pochhammer polynomials, the minimal polynomial of an element of an
+algebra) is vocabulary with Mathlib's meaning. Open: `R[x]` as a ring that the article
+names (`$K[x]$ is a principal ideal domain`), the variable `x` as a polynomial, `(f+g)(a)`
+(read as a product), and polynomials over a ring of the vocabulary (`\mathbb{Z}[x]`).
+
 Built on 2026-12-01, a map beside its object and sums with conditions (step 11).
 
 *Juxtaposition is a value only where it is no product.* `$Tv$` is `T(v)` where `T` is a map

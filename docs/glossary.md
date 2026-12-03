@@ -2408,6 +2408,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | compact subset | α → Prop | (Mathlib `IsCompact`) |
 | complete subset | α → Prop | of a metric space: every Cauchy sequence in it converges in it (Mathlib `IsComplete`) |
 | dense subset | α → Prop | (Mathlib `Dense`) |
+| root | α | of a polynomial over a commutative ring: an element of the ring where its value is `0` (Mathlib `Polynomial.IsRoot`) |
+| polynomial | Polynomial α | a polynomial in one variable over a ring that a sentence binds: `Let $f$ be a polynomial over $R$` (Mathlib `f : Polynomial R`) |
 | topology | TopologicalSpace α | a topology on a type that a sentence binds, as a variable: `Let $\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`) |
 | upper bound | α | of a subset of an ordered set (Mathlib `upperBounds`) |
 | lower bound | α | (Mathlib `lowerBounds`) |
@@ -2488,6 +2490,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
+| monic | Polynomial α | of a polynomial: its leading coefficient is `1` (Mathlib `Polynomial.Monic`) |
+| separable | Polynomial α | of a polynomial over a commutative ring: coprime to its derivative (Mathlib `Polynomial.Separable`) |
+| squarefree | Polynomial α | of a polynomial: divisible by no square of a nonunit (Mathlib `Squarefree`) |
+| irreducible | Polynomial α | of a polynomial: not a unit, and not a product of two nonunits (Mathlib `Irreducible`) |
+| primitive | Polynomial α | of a polynomial over a commutative ring: the only common divisors of its coefficients are units (Mathlib `Polynomial.IsPrimitive`) |
+| monic of degree $x$ | Polynomial α | of a polynomial: monic, with degree `n` (Mathlib `Polynomial.IsMonicOfDegree`) |
+| split | Polynomial α | of a polynomial over a field: a product of factors of degree one (Mathlib `Polynomial.Splits`) |
 | associative | α → α → α | of a binary operation: `∀ x y z, (x ⋆ y) ⋆ z = x ⋆ (y ⋆ z)` |
 | commutative | α → α → α | of a binary operation: `∀ x y, x ⋆ y = y ⋆ x` |
 | idempotent | α → α → α | of a binary operation: `∀ x, x ⋆ x = x` |
@@ -2597,6 +2606,23 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
+| trailing degree of $a$ | Polynomial α → ℝ | of a polynomial: the lowest power with a nonzero coefficient (Mathlib `Polynomial.natTrailingDegree`) |
+| reverse of $a$ | Polynomial α → Polynomial α | of a polynomial: its coefficients in the opposite order, up to its degree (Mathlib `Polynomial.reverse`) |
+| mirror of $a$ | Polynomial α → Polynomial α | of a polynomial: its coefficients in the opposite order, keeping the trailing degree (Mathlib `Polynomial.mirror`) |
+| remainder of $a$ on division by $b$ | Polynomial α → Polynomial α → Polynomial α | of a polynomial by a monic one (Mathlib `Polynomial.modByMonic`, `f %ₘ g`) |
+| quotient of $a$ on division by $b$ | Polynomial α → Polynomial α → Polynomial α | of a polynomial by a monic one (Mathlib `Polynomial.divByMonic`, `f /ₘ g`) |
+| next coefficient of $a$ | Polynomial α → α | of a polynomial: the coefficient below the leading one (Mathlib `Polynomial.nextCoeff`) |
+| separable degree of $a$ | Polynomial α → ℝ | of a polynomial over a field: the number of its distinct roots in an algebraic closure (Mathlib `Polynomial.natSepDegree`) |
+| $a$ th cyclotomic polynomial over $b$ | ℝ → (α → Prop) → Polynomial α | over a ring (Mathlib `Polynomial.cyclotomic n R`) |
+| $a$ th rising factorial polynomial over $b$ | ℝ → (α → Prop) → Polynomial α | `x(x+1)⋯(x+n-1)` over a ring (Mathlib `ascPochhammer R n`) |
+| $a$ th falling factorial polynomial over $b$ | ℝ → (α → Prop) → Polynomial α | `x(x-1)⋯(x-n+1)` over a ring (Mathlib `descPochhammer R n`) |
+| minimal polynomial of $a$ over $b$ | α → (β → Prop) → Polynomial β | of an element of an algebra over a commutative ring: the monic polynomial of least degree with the element as a root, `0` where there is none (Mathlib `minpoly`) |
+| derivative of $a$ | Polynomial α → Polynomial α | of a polynomial: the formal derivative (Mathlib `Polynomial.derivative`) |
+| $a$ th coefficient of $b$ | ℝ → Polynomial α → α | of a polynomial: its coefficient of `x^n` (Mathlib `Polynomial.coeff f n`) |
+| leading coefficient of $a$ | Polynomial α → α | of a polynomial: its coefficient of the highest power (Mathlib `Polynomial.leadingCoeff`) |
+| degree of $a$ | Polynomial α → ℝ | of a polynomial: the highest power with a nonzero coefficient, `0` for the zero polynomial (Mathlib `Polynomial.natDegree`) |
+| value of $a$ at $b$ | Polynomial α → α → α | of a polynomial at an element of its ring (Mathlib `Polynomial.eval`) |
+| composition of $a$ and $b$ | Polynomial α → Polynomial α → Polynomial α | of two polynomials: the first with the second in place of the variable (Mathlib `Polynomial.comp`) |
 | open ball of radius $a$ around $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.ball`, as a set) |
 | open ball of radius $a$ centered at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.ball`, as a set) |
 | open ball of radius $a$ centred at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.ball`, as a set) |
@@ -2694,6 +2720,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{im}$ | α → β | `\operatorname{im}\varphi`: the set of the values of a map (Mathlib `Set.range`) |
 | $\operatorname{@inner}$ | α | `\langle x,y\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`) |
 | $\dim$ | α → Prop | `\dim V`, `\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`) |
+| $x(t)$ | Polynomial α | `f(a)` of a polynomial and an element of its ring: its value (Mathlib `Polynomial.eval a f`) |
+| $+$ | Polynomial α | `f+g` of two polynomials (Mathlib `f + g`) |
+| $-$ | Polynomial α | `f-g` of two polynomials |
+| $\cdot$ | Polynomial α | `fg` of two polynomials |
+| $-$ (sign) | Polynomial α | `-f` of a polynomial |
+| $x^n$ | Polynomial α | `f^n` of a polynomial, `n` natural |
 | $\le$ | α | `x\le y` (`x\ge y`) in an ordered set |
 | $<$ | α | `x<y` (`x>y`) |
 | $\operatorname{@image}$ | α → β | `f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`) |
@@ -2889,6 +2921,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | uniform group | `IsUniformGroup` |  |  |
 | group action | `MulAction` |  |  |
 | affine space | `AddTorsor` |  |  |
+| polynomial | `Polynomial` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

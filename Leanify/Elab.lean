@@ -1034,6 +1034,10 @@ def intervalType (d : MT) : M (Option IntervalType) := do
 /-- A type of the vocabulary with notation of its own (`\mathbb{C}`): a base type that is
 not an interval of real numbers. -/
 def ownTy (t : Ty) : M Bool := do
+  -- (a type that a constructor of the vocabulary builds from a type of the article, with
+  -- notation of its own: the polynomials over a ring, `f+g`, `f(a)`)
+  if let .tapp (.tcon _) _ := t then
+    return (← get).vocab.methods.any (·.ty == t)
   pure (isBase t && !(← get).vocab.intervals.any (·.ty == t))
 
 /-- The type of a number: the real numbers, or an interval type of the vocabulary. -/

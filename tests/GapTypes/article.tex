@@ -455,4 +455,96 @@ Let $V$ be a vector space, let $A$ be an affine space over $V$, let $p,q\in A$ a
 Let $V$ be a vector space, let $A$ be an affine space over $V$, let $p\in A$ and let $v,w\in V$. Then the translate by $v+w$ of $p$ equals the translate by $v$ of the translate by $w$ of $p$.
 \end{lemma}
 
+\begin{lemma}\label{poly-monic-lc}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. If $f$ is monic, then the leading coefficient of $f$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{poly-eval-add}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Let $a\in R$. Then the value of $f+g$ at $a$ equals $f(a)+g(a)$.
+\end{lemma}
+
+\begin{lemma}\label{poly-eval-mul}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Let $a\in R$. Then the value of $fg$ at $a$ equals $f(a)g(a)$.
+\end{lemma}
+
+\begin{lemma}\label{poly-monic-mul}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. If $f$ and $g$ are monic, then $fg$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{poly-comp-deg}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Then the degree of the composition of $f$ and $g$ is at most the degree of $f$ times the degree of $g$.
+\end{lemma}
+
+\begin{lemma}\label{poly-trailing}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Then the trailing degree of $f$ is at most the degree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-mod-deg}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. If $g$ is monic, then the degree of the remainder of $f$ on division by $g$ is at most the degree of $g$.
+\end{lemma}
+
+\begin{lemma}\label{poly-div-deg}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. If $g$ is monic, then the degree of the quotient of $f$ on division by $g$ is at most the degree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-reverse}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Then the degree of the reverse of $f$ is at most the degree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-mirror}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Then the degree of the mirror of $f$ equals the degree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-monic-deg}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. If $f$ is monic of degree $2$, then $f$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{poly-primitive}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. If $f$ is monic, then $f$ is primitive.
+\end{lemma}
+
+\begin{lemma}\label{poly-derivative}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Then the degree of the derivative of $f$ is at most the degree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-coeff-add}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Let $n\ge0$ be an integer. Then the $n$th coefficient of $f+g$ equals the $n$th coefficient of $f$ plus the $n$th coefficient of $g$.
+\end{lemma}
+
+\begin{lemma}\label{poly-root}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Let $a\in R$. Then $a$ is a root of $f$ if and only if $f(a)=0$.
+\end{lemma}
+
+\begin{lemma}\label{poly-separable}
+Let $K$ be a field and let $f$ be a polynomial over $K$. If $f$ is separable, then $f$ is squarefree.
+\end{lemma}
+
+\begin{lemma}\label{poly-splits}
+Let $K$ be a field and let $f$ be a polynomial over $K$. If the degree of $f$ equals $1$, then $f$ is split.
+\end{lemma}
+
+\begin{lemma}\label{poly-sepdeg}
+Let $K$ be a field and let $f$ be a polynomial over $K$. Then the separable degree of $f$ is at most the degree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-irreducible}
+Let $K$ be a field and let $f$ be a polynomial over $K$. If $f$ is irreducible, then the degree of $f$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{poly-cyclotomic}
+Let $R$ be a commutative ring and let $n$ be a positive integer. Then the $n$th cyclotomic polynomial over $R$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{poly-rising}
+Let $R$ be an integral domain and let $n\ge0$ be an integer. Then the $n$th rising factorial polynomial over $R$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{poly-falling}
+Let $R$ be an integral domain and let $n\ge0$ be an integer. Then the $n$th falling factorial polynomial over $R$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{poly-minpoly}
+Let $K$ be a field and let $L$ be an algebra over $K$ and let $a\in L$. Then the leading coefficient of the minimal polynomial of $a$ over $K$ is $0$ or $1$.
+\end{lemma}
+
 \end{document}

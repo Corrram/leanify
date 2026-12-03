@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:3b7034af123200b7`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:94a26e79695caacb`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 110 read from the article: 0 derived in the text from the claims they cite, 110 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 133 read from the article: 0 derived in the text from the claims they cite, 133 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 220 of 220 are read. Of the 220 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 270 of 270 are read. Of the 270 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -121,6 +121,29 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:3b7034af123200b7`, e
 | lemma `stabilizer-one` | 447 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `affine-vsub` | 451 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `affine-vadd` | 455 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-monic-lc` | 459 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-eval-add` | 463 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-eval-mul` | 467 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-monic-mul` | 471 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-comp-deg` | 475 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-trailing` | 479 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-mod-deg` | 483 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-div-deg` | 487 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-reverse` | 491 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-mirror` | 495 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-monic-deg` | 499 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-primitive` | 503 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-derivative` | 507 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-coeff-add` | 511 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-root` | 515 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-separable` | 519 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-splits` | 523 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-sepdeg` | 527 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-irreducible` | 531 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-cyclotomic` | 535 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-rising` | 539 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-falling` | 543 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-minpoly` | 547 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

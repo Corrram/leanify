@@ -190,4 +190,60 @@ theorem proof108 : obligation108 := ⟨True.intro, by
 theorem proof109 : obligation109 := ⟨True.intro, by
   unfold claim109; intro K _ V _ _ A _ p v w; exact add_vadd v w p⟩
 
+-- (polynomials over a ring of the article)
+theorem proof110 : obligation110 := ⟨True.intro, by
+  unfold claim110; intro R _ f g h; exact h.leadingCoeff⟩
+theorem proof111 : obligation111 := ⟨True.intro, by
+  unfold claim111; intro R _ f g a; exact Polynomial.eval_add⟩
+theorem proof112 : obligation112 := ⟨True.intro, by
+  unfold claim112; intro R _ f g a; exact Polynomial.eval_mul⟩
+theorem proof113 : obligation113 := ⟨True.intro, by
+  unfold claim113; intro R _ f g h; exact h.1.mul h.2⟩
+theorem proof114 : obligation114 := ⟨True.intro, by
+  unfold claim114; intro R _ f g; exact_mod_cast Polynomial.natDegree_comp_le⟩
+theorem proof115 : obligation115 := ⟨True.intro, by
+  unfold claim115; intro R _ f g; exact_mod_cast Polynomial.natTrailingDegree_le_natDegree f⟩
+theorem proof116 : obligation116 := ⟨True.intro, by
+  unfold claim116; intro R _ f g h; exact_mod_cast Polynomial.natDegree_modByMonic_le f h⟩
+theorem proof117 : obligation117 := ⟨True.intro, by
+  unfold claim117; intro R _ f g h
+  have := Polynomial.natDegree_divByMonic f h
+  exact_mod_cast this ▸ Nat.sub_le _ _⟩
+theorem proof118 : obligation118 := ⟨True.intro, by
+  unfold claim118; intro R _ f g; exact_mod_cast Polynomial.reverse_natDegree_le f⟩
+theorem proof119 : obligation119 := ⟨True.intro, by
+  unfold claim119; intro R _ f g; exact_mod_cast Polynomial.mirror_natDegree f⟩
+theorem proof120 : obligation120 := ⟨True.intro, by
+  unfold claim120; intro R _ f g h; exact h.monic⟩
+theorem proof121 : obligation121 := ⟨True.intro, by
+  unfold claim121; intro R _ f g h; exact h.isPrimitive⟩
+theorem proof122 : obligation122 := ⟨True.intro, by
+  unfold claim122; intro R _ f g
+  exact_mod_cast (Polynomial.natDegree_derivative_le f).trans (Nat.sub_le _ _)⟩
+theorem proof123 : obligation123 := ⟨True.intro, by
+  unfold claim123; intro n _ R _ f g; exact Polynomial.coeff_add f g _⟩
+theorem proof124 : obligation124 := ⟨True.intro, by
+  unfold claim124; intro R _ f g a; exact Iff.rfl⟩
+theorem proof125 : obligation125 := ⟨True.intro, by
+  unfold claim125; intro K _ f h; exact h.squarefree⟩
+theorem proof126 : obligation126 := ⟨True.intro, by
+  unfold claim126; intro K _ f h
+  have h1 : f.natDegree = 1 := by exact_mod_cast h
+  exact Polynomial.Splits.of_degree_eq_one ((Polynomial.degree_eq_iff_natDegree_eq_of_pos one_pos).mpr h1)⟩
+theorem proof127 : obligation127 := ⟨True.intro, by
+  unfold claim127; intro K _ f; exact_mod_cast Polynomial.natSepDegree_le_natDegree f⟩
+theorem proof128 : obligation128 := ⟨True.intro, by
+  unfold claim128; intro K _ f h; exact_mod_cast h.natDegree_pos⟩
+theorem proof129 : obligation129 := ⟨True.intro, by
+  unfold claim129; intro R _ n _; exact Polynomial.cyclotomic.monic _ R⟩
+theorem proof130 : obligation130 := ⟨True.intro, by
+  unfold claim130; intro R _ _ n _; exact monic_ascPochhammer R _⟩
+theorem proof131 : obligation131 := ⟨True.intro, by
+  unfold claim131; intro R _ _ n _; exact monic_descPochhammer R _⟩
+theorem proof132 : obligation132 := ⟨True.intro, by
+  unfold claim132; intro K _ L _ _ a
+  by_cases hx : IsIntegral K a
+  · exact Or.inr (minpoly.monic hx)
+  · left; simp [minpoly.eq_zero hx]⟩
+
 end GapTypes.Proofs

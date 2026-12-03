@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.RingTheory.Polynomial.Content
+import Mathlib.Algebra.Polynomial.Mirror
+import Mathlib.FieldTheory.SeparableDegree
+import Mathlib.Algebra.Polynomial.Monic
+import Mathlib.Algebra.Polynomial.Splits
+import Mathlib.FieldTheory.Separable
 import Mathlib.Analysis.LocallyConvex.Barrelled
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.DedekindDomain.Basic
@@ -667,5 +677,39 @@ abbrev IsAddThreeAPFree {α : Type} [AddCommGroup α] (s : Set α) : Prop := Thr
 codomain (Mathlib has the topology first). -/
 abbrev IsStronglyMeasurableMap {α β : Type} [MeasurableSpace α] [TopologicalSpace β] (f : α → β) : Prop :=
   MeasureTheory.StronglyMeasurable f
+
+
+/-! ### Polynomials over a ring of the article (batch 23) -/
+
+abbrev IsMonicPoly [Ring α] (f : Polynomial α) : Prop := f.Monic
+abbrev leadCoeffOf [Ring α] (f : Polynomial α) : α := f.leadingCoeff
+noncomputable abbrev natDegreeOf [Ring α] (f : Polynomial α) : ℝ := (f.natDegree : ℝ)
+noncomputable abbrev evalPoly [CommRing α] (f : Polynomial α) (a : α) : α := f.eval a
+noncomputable abbrev compPoly [Ring α] (f g : Polynomial α) : Polynomial α := f.comp g
+abbrev IsSeparablePoly [CommRing α] (f : Polynomial α) : Prop := f.Separable
+abbrev IsSquarefreePoly [CommRing α] (f : Polynomial α) : Prop := Squarefree f
+abbrev IsIrreduciblePoly [Ring α] (f : Polynomial α) : Prop := Irreducible f
+abbrev SplitsPoly [Field α] (f : Polynomial α) : Prop := f.Splits
+noncomputable abbrev addPoly [Ring α] (f g : Polynomial α) : Polynomial α := f + g
+noncomputable abbrev subPoly [Ring α] (f g : Polynomial α) : Polynomial α := f - g
+noncomputable abbrev mulPoly [Ring α] (f g : Polynomial α) : Polynomial α := f * g
+noncomputable abbrev negPoly [Ring α] (f : Polynomial α) : Polynomial α := -f
+noncomputable abbrev powPoly [Ring α] (f : Polynomial α) (n : ℝ) : Polynomial α := f ^ (⌊n⌋₊)
+noncomputable abbrev natTrailingDegreeOf [Ring α] (f : Polynomial α) : ℝ := (f.natTrailingDegree : ℝ)
+noncomputable abbrev reversePoly [Ring α] (f : Polynomial α) : Polynomial α := f.reverse
+noncomputable abbrev mirrorPoly [Ring α] (f : Polynomial α) : Polynomial α := f.mirror
+noncomputable abbrev modByMonicOf [Ring α] (f g : Polynomial α) : Polynomial α := f %ₘ g
+noncomputable abbrev divByMonicOf [Ring α] (f g : Polynomial α) : Polynomial α := f /ₘ g
+abbrev IsPrimitivePoly [CommRing α] (f : Polynomial α) : Prop := f.IsPrimitive
+noncomputable abbrev nextCoeffOf [Ring α] (f : Polynomial α) : α := f.nextCoeff
+abbrev IsMonicOfDegreePoly [Ring α] (f : Polynomial α) (n : ℝ) : Prop := f.IsMonicOfDegree ⌊n⌋₊
+noncomputable abbrev natSepDegreeOf [Field α] (f : Polynomial α) : ℝ := (f.natSepDegree : ℝ)
+noncomputable abbrev cyclotomicOf [Ring α] (n : ℝ) : Polynomial α := Polynomial.cyclotomic ⌊n⌋₊ α
+noncomputable abbrev ascPochhammerOf [Ring α] (n : ℝ) : Polynomial α := ascPochhammer α ⌊n⌋₊
+noncomputable abbrev descPochhammerOf [Ring α] (n : ℝ) : Polynomial α := descPochhammer α ⌊n⌋₊
+noncomputable abbrev minpolyOf (β : Type) [CommRing β] [Ring α] [Algebra β α] (x : α) : Polynomial β := minpoly β x
+abbrev IsRootPoly [CommRing α] (f : Polynomial α) (a : α) : Prop := f.IsRoot a
+noncomputable abbrev derivPoly [Ring α] (f : Polynomial α) : Polynomial α := Polynomial.derivative f
+noncomputable abbrev coeffOf [Ring α] (n : ℝ) (f : Polynomial α) : α := f.coeff ⌊n⌋₊
 
 end Leanify.Types

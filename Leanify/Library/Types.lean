@@ -296,12 +296,15 @@ def classes : List TyCon := [
   { name := w!"uniform additive group", lean := w!"IsUniformAddGroup", needs := [144, 168], prop := true }, -- 176
   { name := w!"uniform group", lean := w!"IsUniformGroup", needs := [144, 4], prop := true }, -- 177
   { name := w!"group action", lean := w!"MulAction", args := [.par 1], argNeeds := [4] }, -- 178
-  { name := w!"affine space", lean := w!"AddTorsor", args := [.par 1], argNeeds := [168] }] -- 179
+  { name := w!"affine space", lean := w!"AddTorsor", args := [.par 1], argNeeds := [168] }, -- 179
+  { name := w!"polynomial", lean := w!"Polynomial", needs := [10] }] -- 180
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
 /-- The topologies on the type. -/
 abbrev TOP : Ty := cls 13
+/-- The polynomials over the type, a ring (Mathlib `Polynomial R`). -/
+abbrev POL : Ty := cls 180
 /-- A class over the real numbers at the type `t`: `NormedSpace ℝ t`. -/
 def clsR (c : Nat) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) .real) t
 /-- A class over the type `s` of the article at the type `t`: `Module K V`. -/
@@ -341,7 +344,7 @@ def structures : List (Nat × Codes) := [
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
-def table : List (Ty × Codes × Codes × List Ty) := [
+def table1 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ P, w!"\\cdot", w!"Leanify.Types.mul", [cls 0]),                                   -- 0
   (P ⟶ P, w!"#^{-1}", w!"Leanify.Types.inv", [cls 2]),                                        -- 1
   (P ⟶ .real ⟶ P, w!"^", w!"Leanify.Types.npow", [cls 3]),                                    -- 2
@@ -571,7 +574,46 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ SP, w!"\\operatorname{Orb}", w!"Leanify.Types.orbitOf", [cls 4 Q, clsOver 178 Q]),             -- 188
   (P ⟶ SQ, w!"\\operatorname{Stab}", w!"Leanify.Types.stabilizerOf", [cls 4 Q, clsOver 178 Q]),       -- 189
   (Q ⟶ P ⟶ P, w!"\\operatorname{vadd}", w!"Leanify.Types.vaddOf", [cls 168 Q, clsOver 179 Q]),                   -- 190
-  (P ⟶ P ⟶ Q, w!"\\operatorname{vsub}", w!"Leanify.Types.vsubOf", [cls 168 Q, clsOver 179 Q])]                   -- 191
+  (P ⟶ P ⟶ Q, w!"\\operatorname{vsub}", w!"Leanify.Types.vsubOf", [cls 168 Q, clsOver 179 Q])]
+
+/-- The constants from 192 on (one list literal of all of them is too deep for the code
+generator). -/
+def table2 : List (Ty × Codes × Codes × List Ty) := [
+  -- (batch 23: polynomials over a ring that the article binds, `cls 180` at the ring)
+  (POL ⟶ .prop, w!"\\operatorname{Monic}", w!"Leanify.Types.IsMonicPoly", [cls 10]),                       -- 192
+  (POL ⟶ P, w!"\\operatorname{lc}", w!"Leanify.Types.leadCoeffOf", [cls 10]),                            -- 193
+  (POL ⟶ .real, w!"\\deg", w!"Leanify.Types.natDegreeOf", [cls 10]),                                   -- 194
+  (POL ⟶ P ⟶ P, w!"\\operatorname{ev}", w!"Leanify.Types.evalPoly", [cls 11]),                           -- 195
+  (POL ⟶ POL ⟶ POL, w!"\\circ", w!"Leanify.Types.compPoly", [cls 10]),                                  -- 196
+  (POL ⟶ .prop, w!"\\operatorname{Separable}", w!"Leanify.Types.IsSeparablePoly", [cls 11]),            -- 197
+  (POL ⟶ .prop, w!"\\operatorname{Squarefree}", w!"Leanify.Types.IsSquarefreePoly", [cls 11]),          -- 198
+  (POL ⟶ .prop, w!"\\operatorname{Irreducible}", w!"Leanify.Types.IsIrreduciblePoly", [cls 10]),        -- 199
+  (POL ⟶ .prop, w!"\\operatorname{Splits}", w!"Leanify.Types.SplitsPoly", [cls 12]),                    -- 200
+  (POL ⟶ POL ⟶ POL, w!"+", w!"Leanify.Types.addPoly", [cls 10]),                                        -- 201
+  (POL ⟶ POL ⟶ POL, w!"-", w!"Leanify.Types.subPoly", [cls 10]),                                        -- 202
+  (POL ⟶ POL ⟶ POL, w!"\\cdot", w!"Leanify.Types.mulPoly", [cls 10]),                                  -- 203
+  (POL ⟶ POL, w!"-", w!"Leanify.Types.negPoly", [cls 10]),                                              -- 204
+  (POL ⟶ .real ⟶ POL, w!"^", w!"Leanify.Types.powPoly", [cls 10]),                                      -- 205
+  (POL ⟶ .real, w!"\\operatorname{tdeg}", w!"Leanify.Types.natTrailingDegreeOf", [cls 10]),               -- 206
+  (POL ⟶ POL, w!"\\operatorname{rev}", w!"Leanify.Types.reversePoly", [cls 10]),                         -- 207
+  (POL ⟶ POL, w!"\\operatorname{mirror}", w!"Leanify.Types.mirrorPoly", [cls 10]),                       -- 208
+  (POL ⟶ POL ⟶ POL, w!"\\bmod", w!"Leanify.Types.modByMonicOf", [cls 10]),                               -- 209
+  (POL ⟶ POL ⟶ POL, w!"\\operatorname{div}", w!"Leanify.Types.divByMonicOf", [cls 10]),                 -- 210
+  (POL ⟶ .prop, w!"\\operatorname{Primitive}", w!"Leanify.Types.IsPrimitivePoly", [cls 11]),            -- 211
+  (POL ⟶ P, w!"\\operatorname{nextCoeff}", w!"Leanify.Types.nextCoeffOf", [cls 10]),                     -- 212
+  (POL ⟶ .real ⟶ .prop, w!"\\operatorname{MonicOfDeg}", w!"Leanify.Types.IsMonicOfDegreePoly", [cls 10]), -- 213
+  (POL ⟶ .real, w!"\\deg_s", w!"Leanify.Types.natSepDegreeOf", [cls 12]),                                -- 214
+  (.real ⟶ POL, w!"\\Phi", w!"Leanify.Types.cyclotomicOf", [cls 10]),                                     -- 215
+  (.real ⟶ POL, w!"x^{\\overline{#}}", w!"Leanify.Types.ascPochhammerOf", [cls 10]),                      -- 216
+  (.real ⟶ POL, w!"x^{\\underline{#}}", w!"Leanify.Types.descPochhammerOf", [cls 10]),                    -- 217
+  (P ⟶ cls 180 Q, w!"\\mu", w!"Leanify.Types.minpolyOf", [cls 11 Q, cls 10, clsOver 37 Q]),           -- 218
+  (POL ⟶ P ⟶ .prop, w!"\\operatorname{IsRoot}", w!"Leanify.Types.IsRootPoly", [cls 11]),                -- 219
+  (POL ⟶ POL, w!"#'", w!"Leanify.Types.derivPoly", [cls 10]),                                               -- 220
+  (.real ⟶ POL ⟶ P, w!"\\operatorname{coeff}", w!"Leanify.Types.coeffOf", [cls 10])]                     -- 221
+
+/-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
+it needs)`. Each is written for every type `par 0` with those classes. -/
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2                   -- 191
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1108,6 +1150,13 @@ def vocab : Vocab where
       subsetNoun phrase!"compact subset" phrase!"compact subsets" (k1 8) "(Mathlib `IsCompact`)",
       subsetNoun phrase!"complete subset" phrase!"complete subsets" (k1 185) "of a metric space: every Cauchy sequence in it converges in it (Mathlib `IsComplete`)",
       subsetNoun phrase!"dense subset" phrase!"dense subsets" (k1 9) "(Mathlib `Dense`)",
+      { sing := phrase!"root", plural := phrase!"roots", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], POL, close <| lamT POL (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => k2 219 f x),
+        doc := "of a polynomial over a commutative ring: an element of the ring where its value is `0` (Mathlib `Polynomial.IsRoot`)" },
+      { sing := phrase!"polynomial", plural := phrase!"polynomials", ty := POL, pred := close (lamT POL (fun _ => tt) fun _ => tt),
+        arg := some ([w!"over", w!"with coefficients in"], SP, close <| lamT SP (fun _ => tt) fun a => lamT POL (fun _ => tt) fun _ => allT P fun x => app a x),
+        needsArg := true,
+        doc := "a polynomial in one variable over a ring that a sentence binds: `Let $f$ be a polynomial over $R$` (Mathlib `f : Polynomial R`)" },
       { sing := phrase!"topology", plural := phrase!"topologies", ty := TOP, pred := close (lamT TOP (fun _ => tt) fun _ => tt),
         arg := some ([w!"on"], SP, onAll), needsArg := true,
         doc := "a topology on a type that a sentence binds, as a variable: `Let $\\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`)" },
@@ -1216,6 +1265,21 @@ def vocab : Vocab where
       mapNoun phrase!"proper map" phrase!"proper maps" (kk1 140) "of topological spaces: continuous, and the preimage of a compact set behaves as Mathlib's `IsProperMap` says",
       mapNoun phrase!"local homeomorphism" phrase!"local homeomorphisms" (kk1 141) "of topological spaces: every point has an open neighbourhood on which it is a homeomorphism onto an open set (Mathlib `IsLocalHomeomorph`)"]
     mods := [
+      { phrase := phrase!"monic", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 192),
+        doc := "of a polynomial: its leading coefficient is `1` (Mathlib `Polynomial.Monic`)" },
+      { phrase := phrase!"separable", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 197),
+        doc := "of a polynomial over a commutative ring: coprime to its derivative (Mathlib `Polynomial.Separable`)" },
+      { phrase := phrase!"squarefree", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 198),
+        doc := "of a polynomial: divisible by no square of a nonunit (Mathlib `Squarefree`)" },
+      { phrase := phrase!"irreducible", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 199),
+        doc := "of a polynomial: not a unit, and not a product of two nonunits (Mathlib `Irreducible`)" },
+      { phrase := phrase!"primitive", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 211),
+        doc := "of a polynomial over a commutative ring: the only common divisors of its coefficients are units (Mathlib `Polynomial.IsPrimitive`)" },
+      { phrase := phrase!"monic of degree $v$", prenominal := false, ty := POL,
+        pred := close <| lamT .real (fun _ => tt) fun n => lamT POL (fun _ => tt) fun f => k2 213 f n,
+        doc := "of a polynomial: monic, with degree `n` (Mathlib `Polynomial.IsMonicOfDegree`)" },
+      { phrase := phrase!"split", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 200),
+        doc := "of a polynomial over a field: a product of factors of degree one (Mathlib `Polynomial.Splits`)" },
       operationAdj phrase!"associative" (fun o => allT P fun x => allT P fun y => allT P fun z => eq (app2 o (app2 o x y) z) (app2 o x (app2 o y z)))
         "of a binary operation: `∀ x y z, (x ⋆ y) ⋆ z = x ⋆ (y ⋆ z)`",
       operationAdj phrase!"commutative" (fun o => allT P fun x => allT P fun y => eq (app2 o x y) (app2 o y x))
@@ -1368,6 +1432,44 @@ def vocab : Vocab where
       adjT phrase!"connected" (k1 21) "(Mathlib `@ConnectedSpace _ τ`)",
       adjT phrase!"discrete" (k1 22) "(Mathlib `@DiscreteTopology _ τ`)"]
     notions := [
+      { name := phrase!"trailing degree of $v$", ty := POL ⟶ .real, value := .constAt 206 [P],
+        doc := "of a polynomial: the lowest power with a nonzero coefficient (Mathlib `Polynomial.natTrailingDegree`)" },
+      { name := phrase!"reverse of $v$", ty := POL ⟶ POL, value := .constAt 207 [P],
+        doc := "of a polynomial: its coefficients in the opposite order, up to its degree (Mathlib `Polynomial.reverse`)" },
+      { name := phrase!"mirror of $v$", ty := POL ⟶ POL, value := .constAt 208 [P],
+        doc := "of a polynomial: its coefficients in the opposite order, keeping the trailing degree (Mathlib `Polynomial.mirror`)" },
+      { name := phrase!"remainder of $v$ on division by $v$", ty := POL ⟶ POL ⟶ POL, value := .constAt 209 [P],
+        doc := "of a polynomial by a monic one (Mathlib `Polynomial.modByMonic`, `f %ₘ g`)" },
+      { name := phrase!"quotient of $v$ on division by $v$", ty := POL ⟶ POL ⟶ POL, value := .constAt 210 [P],
+        doc := "of a polynomial by a monic one (Mathlib `Polynomial.divByMonic`, `f /ₘ g`)" },
+      { name := phrase!"next coefficient of $v$", ty := POL ⟶ P, value := .constAt 212 [P],
+        doc := "of a polynomial: the coefficient below the leading one (Mathlib `Polynomial.nextCoeff`)" },
+      { name := phrase!"separable degree of $v$", ty := POL ⟶ .real, value := .constAt 214 [P],
+        doc := "of a polynomial over a field: the number of its distinct roots in an algebraic closure (Mathlib `Polynomial.natSepDegree`)" },
+      { name := phrase!"$v$th cyclotomic polynomial over $v$", ty := .real ⟶ SP ⟶ POL,
+        value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 215 n,
+        doc := "over a ring (Mathlib `Polynomial.cyclotomic n R`)" },
+      { name := phrase!"$v$th rising factorial polynomial over $v$", ty := .real ⟶ SP ⟶ POL,
+        value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 216 n,
+        doc := "`x(x+1)⋯(x+n-1)` over a ring (Mathlib `ascPochhammer R n`)" },
+      { name := phrase!"$v$th falling factorial polynomial over $v$", ty := .real ⟶ SP ⟶ POL,
+        value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 217 n,
+        doc := "`x(x-1)⋯(x-n+1)` over a ring (Mathlib `descPochhammer R n`)" },
+      { name := phrase!"minimal polynomial of $v$ over $v$", ty := P ⟶ SQ ⟶ cls 180 Q,
+        value := close <| lamT P (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun _ => app (lift (.constAt 218 [P, Q])) a,
+        doc := "of an element of an algebra over a commutative ring: the monic polynomial of least degree with the element as a root, `0` where there is none (Mathlib `minpoly`)" },
+      { name := phrase!"derivative of $v$", ty := POL ⟶ POL, value := .constAt 220 [P],
+        doc := "of a polynomial: the formal derivative (Mathlib `Polynomial.derivative`)" },
+      { name := phrase!"$v$th coefficient of $v$", ty := .real ⟶ POL ⟶ P, value := .constAt 221 [P],
+        doc := "of a polynomial: its coefficient of `x^n` (Mathlib `Polynomial.coeff f n`)" },
+      { name := phrase!"leading coefficient of $v$", ty := POL ⟶ P, value := .constAt 193 [P],
+        doc := "of a polynomial: its coefficient of the highest power (Mathlib `Polynomial.leadingCoeff`)" },
+      { name := phrase!"degree of $v$", ty := POL ⟶ .real, value := .constAt 194 [P],
+        doc := "of a polynomial: the highest power with a nonzero coefficient, `0` for the zero polynomial (Mathlib `Polynomial.natDegree`)" },
+      { name := phrase!"value of $v$ at $v$", ty := POL ⟶ P ⟶ P, value := .constAt 195 [P],
+        doc := "of a polynomial at an element of its ring (Mathlib `Polynomial.eval`)" },
+      { name := phrase!"composition of $v$ and $v$", ty := POL ⟶ POL ⟶ POL, value := .constAt 196 [P],
+        doc := "of two polynomials: the first with the second in place of the variable (Mathlib `Polynomial.comp`)" },
       { name := phrase!"open ball of radius $v$ around $v$", ty := .real ⟶ P ⟶ SP,
         value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 182 x r,
         doc := "in a metric space (Mathlib `Metric.ball`, as a set)" },
@@ -1532,6 +1634,13 @@ def vocab : Vocab where
       { ty := PQ, op := .fn w!"im", const := 36, doc := "`\\operatorname{im}\\varphi`: the set of the values of a map (Mathlib `Set.range`)" },
       { ty := P, op := .fn w!"@inner", const := 75, doc := "`\\langle x,y\\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`)" },
       { ty := SP, op := .fn w!"\\dim", const := 63, doc := "`\\dim V`, `\\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`)" },
+      { ty := POL, op := .call, const := 195, doc := "`f(a)` of a polynomial and an element of its ring: its value (Mathlib `Polynomial.eval a f`)" },
+      { ty := POL, op := .add, const := 201, doc := "`f+g` of two polynomials (Mathlib `f + g`)" },
+      { ty := POL, op := .sub, const := 202, doc := "`f-g` of two polynomials" },
+      { ty := POL, op := .mul, const := 203, doc := "`fg` of two polynomials" },
+      { ty := POL, op := .neg, const := 204, doc := "`-f` of a polynomial" },
+      { ty := POL, op := .pow, const := 205, doc := "`f^n` of a polynomial, `n` natural",
+        dom := some (close <| lamT POL (fun _ => tt) fun _ => lamR fun n => isNat n) },
       { ty := P, op := .le, const := 43, doc := "`x\\le y` (`x\\ge y`) in an ordered set" },
       { ty := P, op := .lt, const := 44, doc := "`x<y` (`x>y`)" },
       { ty := PQ, op := .fn w!"@image", const := 34, doc := "`f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`)" },

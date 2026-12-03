@@ -2557,6 +2557,11 @@ def notionList (cs : List Chunk) : Option (List (List Codes) × Bool × List Chu
 def namedTerm (cs : List Chunk) : Option (MT × List Chunk) := do
   let r ← match kw [w!"the"] cs with
     | some r' =>
+      -- (`the $n$th coefficient of $f$`: an ordinal number first, a notion of the vocabulary)
+      if (match r' with
+          | .m _ :: .w o :: _ => o == w!"th" || o == w!"st" || o == w!"nd" || o == w!"rd"
+          | _ => false) then
+        if let some r := notionSubj cs <|> notionSubj cs true then return r
       let ws := r'.takeWhile (fun c => match c with | .w _ | .p 45 => true | _ => false)
       -- (the words name the term: `the arithmetic mean $\frac{a+b}{2}$`; after a
       -- preposition the formula is not what they name: `the probability of an exit at $-1$`)
