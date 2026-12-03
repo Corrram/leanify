@@ -341,6 +341,17 @@ def orthComplementOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ 
 def symmDiffOf {α : Type} (S T : Set α) : Set α := symmDiff S T
 /-- Complements of sets (Mathlib's `IsCompl` of the lattice of sets). -/
 def IsComplOf {α : Type} (S T : Set α) : Prop := IsCompl S T
+/-- The complement of a set. -/
+def complOf {α : Type} (S : Set α) : Set α := Sᶜ
+/-- The normalizer of a set of a group: the elements that conjugate it into itself and back (Mathlib's
+`Subgroup.normalizer` for a subgroup). -/
+def normalizerOf {α : Type} [Group α] (S : Set α) : Set α := {g | ∀ h, h ∈ S ↔ g * h * g⁻¹ ∈ S}
+/-- The conjugacy class of an element of a group, as a set (Mathlib's `IsConj`). -/
+def conjClassOf {α : Type} [Group α] (g : α) : Set α := {x | IsConj g x}
+/-- The subgroup that an element generates, as a set (Mathlib's `Subgroup.zpowers`). -/
+def cyclicSubgroupOf {α : Type} [Group α] (g : α) : Set α := (Subgroup.zpowers g : Subgroup α)
+/-- The ideal that an element generates, as a set (Mathlib's `Ideal.span {a}`). -/
+def principalIdealOf {α : Type} [CommRing α] (a : α) : Set α := (Ideal.span ({a} : Set α) : Set α)
 /-- The diameter of a set of a metric space (Mathlib's `Metric.diam`). -/
 noncomputable def diamOf {α : Type} [MetricSpace α] (S : Set α) : ℝ := Metric.diam S
 /-- The centralizer of an element of a group, as a set (Mathlib's `Subgroup.centralizer {g}`). -/

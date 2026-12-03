@@ -911,6 +911,11 @@ example : ∀ {α : Type} [(NormedAddCommGroup α)] [((NormedSpace ℝ) α)], ((
 example : ∀ {α : Type} [(TopologicalSpace α)], ((α → Prop) → (α → Prop)) := @frontier
 example : ∀ {α : Type} [(MetricSpace α)], ((α → Prop) → ℝ) := @Leanify.Types.diamOf
 example : ∀ {α : Type} [(Group α)], (α → (α → Prop)) := @Leanify.Types.centralizerOf
+example : ∀ {α : Type} , ((α → Prop) → (α → Prop)) := @Leanify.Types.complOf
+example : ∀ {α : Type} [(Group α)], ((α → Prop) → (α → Prop)) := @Leanify.Types.normalizerOf
+example : ∀ {α : Type} [(Group α)], (α → (α → Prop)) := @Leanify.Types.conjClassOf
+example : ∀ {α : Type} [(Group α)], (α → (α → Prop)) := @Leanify.Types.cyclicSubgroupOf
+example : ∀ {α : Type} [(CommRing α)], (α → (α → Prop)) := @Leanify.Types.principalIdealOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1

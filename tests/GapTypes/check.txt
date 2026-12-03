@@ -91,6 +91,11 @@ tests/GapTypes/article.tex:375:51: info: claim 89: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:379:56: info: claim 90: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Closed}(\partial(y)))
 tests/GapTypes/article.tex:383:51: info: claim 91: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ 0\le \operatorname{diam}(y))
 tests/GapTypes/article.tex:387:38: info: claim 92: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{Subgroup}(\operatorname{C}(y)))
-tests/GapTypes/article.tex: 0 definitions, 93 claims
-  results: 186 compiled, 0 failed, 0 prose (of 186)
-  all: 186 compiled, 0 failed, 0 prose (of 186)
+tests/GapTypes/article.tex:391:49: info: claim 93: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X,\ \operatorname{Ideal}_{(z\in X\mapsto \top)}((y)))
+tests/GapTypes/article.tex:395:64: info: claim 94: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Open}(y)\Rightarrow \operatorname{Closed}(y^{c}))
+tests/GapTypes/article.tex:399:54: info: claim 95: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Subgroup}(y)\Rightarrow \operatorname{Subgroup}(\operatorname{N}(y)))
+tests/GapTypes/article.tex:403:38: info: claim 96: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \exists s\in X,\ \operatorname{cl}_{conj}(y)(s))
+tests/GapTypes/article.tex:407:38: info: claim 97: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{Subgroup}(\langle y\rangle))
+tests/GapTypes/article.tex: 0 definitions, 98 claims
+  results: 196 compiled, 0 failed, 0 prose (of 196)
+  all: 196 compiled, 0 failed, 0 prose (of 196)

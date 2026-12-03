@@ -144,4 +144,18 @@ theorem proof91 : obligation91 := ⟨True.intro, by unfold claim91; intro X _ A;
 theorem proof92 : obligation92 := ⟨True.intro, by
   unfold claim92; intro G _ g; exact ⟨Subgroup.centralizer {g}, rfl⟩⟩
 
+theorem proof93 : obligation93 := ⟨True.intro, by
+  unfold claim93; intro R _ a
+  refine ⟨⟨(Ideal.span {a}).toAddSubgroup, rfl⟩, fun _ _ => trivial, fun s _ x hx => ?_⟩
+  exact ⟨(Ideal.span {a}).mul_mem_left s hx, (Ideal.span {a}).mul_mem_right s hx⟩⟩
+theorem proof94 : obligation94 := ⟨True.intro, by
+  unfold claim94; intro X _ A hA; exact isClosed_compl_iff.mpr hA⟩
+theorem proof95 : obligation95 := ⟨True.intro, by
+  unfold claim95; intro G _ H
+  exact ⟨Subgroup.normalizer H, by ext g; exact Subgroup.mem_normalizer_iff⟩⟩
+theorem proof96 : obligation96 := ⟨True.intro, by
+  unfold claim96; intro G _ g; exact ⟨g, IsConj.refl g⟩⟩
+theorem proof97 : obligation97 := ⟨True.intro, by
+  unfold claim97; intro G _ g; exact ⟨Subgroup.zpowers g, rfl⟩⟩
+
 end GapTypes.Proofs
