@@ -4796,6 +4796,16 @@ where
       else
       match e with
       | .id d =>
+        -- `A^c`, `A^{\complement}`: the complement of a set of the vocabulary (a number `c` as
+        -- exponent of a number is read as a power below)
+        let compl : Option (Tm × Ty) ← if d == w!"\\complement" || d == [99] then do
+          let st0 ← get
+          let r ← tryCatch (some <$> term f sc pf (.app (.id w!"@the")
+            [.text w!"complement", .text w!"of", b])) fun _ => pure none
+          if r.isNone then set st0
+          pure r
+        else pure none
+        if let some res := compl then return res
         if d == w!"\\top" || d == w!"\\perp" then do
           -- `U^\perp`, where the article defines no `^\perp`: the orthogonal complement of the
           -- vocabulary (of a subset `U` of an inner product space, in that space)

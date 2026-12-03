@@ -158,4 +158,11 @@ theorem proof96 : obligation96 := ⟨True.intro, by
 theorem proof97 : obligation97 := ⟨True.intro, by
   unfold claim97; intro G _ g; exact ⟨Subgroup.zpowers g, rfl⟩⟩
 
+theorem proof98 : obligation98 := ⟨True.intro, by
+  unfold claim98; intro X A; funext z
+  exact propext ⟨fun h => absurd h.1 h.2, fun h => absurd True.intro h⟩⟩
+theorem proof99 : obligation99 := ⟨True.intro, by
+  unfold claim99; intro X A z
+  exact ⟨fun _ => trivial, fun _ => by by_cases h : A z; exacts [Or.inl h, Or.inr h]⟩⟩
+
 end GapTypes.Proofs
