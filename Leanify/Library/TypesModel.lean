@@ -118,6 +118,8 @@ import Mathlib.Topology.IsLocalHomeomorph
 import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Order.Max
 import Mathlib.Order.SymmDiff
+import Mathlib.Analysis.Convex.Extreme
+import Mathlib.Analysis.Convex.Hull
 import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Order.SuccPred.Basic
@@ -339,6 +341,13 @@ def orthComplementOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ 
 def symmDiffOf {α : Type} (S T : Set α) : Set α := symmDiff S T
 /-- Complements of sets (Mathlib's `IsCompl` of the lattice of sets). -/
 def IsComplOf {α : Type} (S T : Set α) : Prop := IsCompl S T
+/-- Convex sets of a real normed space (Mathlib's `Convex ℝ`). -/
+def IsConvexSet {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (S : Set α) : Prop := Convex ℝ S
+/-- The extreme points of a set of a real normed space (Mathlib's `Set.extremePoints ℝ`). -/
+def extremePointsOf {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (S : Set α) : Set α :=
+  S.extremePoints ℝ
+/-- The convex hull of a set of a real normed space (Mathlib's `convexHull ℝ`). -/
+def convexHullOf {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (S : Set α) : Set α := convexHull ℝ S
 /-- A subset of a ring that is a subring. -/
 def IsSubring [Ring α] (S : Set α) : Prop := ∃ T : Subring α, (T : Set α) = S
 /-- An element of a monoid with an inverse (Mathlib's `IsUnit`). -/

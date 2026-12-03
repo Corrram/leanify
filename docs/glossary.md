@@ -2433,6 +2433,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | subring | α → Prop | of a ring: a subset that is a `Subring R` of Mathlib |
 | idempotent | α | an element with `x * x = x` |
 | normal subgroup | α → Prop | of a group `G` (Mathlib `Subgroup.Normal`), or of a subgroup `H` of it: a subgroup inside `H` that the conjugation by every element of `H` keeps |
+| extreme point | α | of a set of a real normed space: a point of the set that is no inner point of a segment in the set (Mathlib `Set.extremePoints ℝ`) |
 | complement | α → Prop | of a set `B` in the type (Mathlib `IsCompl`): a set that meets `B` in nothing and joins it to the whole type |
 | proper subset | α → Prop | a subset of the set, and not all of it |
 | proper subgroup | α → Prop | a subgroup inside the group or subgroup, and not all of it |
@@ -2558,6 +2559,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | meagre | α → Prop | of a subset of a topological space: contained in a countable union of nowhere dense closed sets (Mathlib `IsMeagre`) |
 | meager | α → Prop | (Mathlib `IsMeagre`) |
 | irreducible | α → Prop | of a subset of a topological space (Mathlib `IsIrreducible`) |
+| convex | α → Prop | of a subset of a real normed space: it contains the segment between any two of its points (Mathlib `Convex ℝ`) |
 | progression-free | α → Prop | of a subset of an additive abelian group: `a + c = b + b` gives `a = b` for `a`, `b`, `c` in it (Mathlib `ThreeAPFree`) |
 | three-term progression-free | α → Prop | (Mathlib `ThreeAPFree`) |
 | subsingleton | α → Prop | of a subset: any two of its elements are equal (Mathlib `Set.Subsingleton`) |
@@ -2618,6 +2620,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | jacobson radical of $a$ | (α → Prop) → α → Prop | of a subset of a commutative ring: the intersection of the maximal ideals above the ideal it generates (Mathlib `Ideal.jacobson`, as a set) |
 | sum of the ideals $a$ and $b$ | (α → Prop) → (α → Prop) → α → Prop | of two subsets of a commutative ring: the sum of the ideals they generate (Mathlib `I ⊔ J`, as a set) |
 | product of the ideals $a$ and $b$ | (α → Prop) → (α → Prop) → α → Prop | of two subsets of a commutative ring: the product of the ideals they generate (Mathlib `I * J`, as a set) |
+| convex hull of $a$ | (α → Prop) → α → Prop | of a subset of a real normed space: the least convex set containing it (Mathlib `convexHull ℝ`) |
+| set of extreme points of $a$ | (α → Prop) → α → Prop | of a subset of a real normed space (Mathlib `Set.extremePoints ℝ`) |
 | orthogonal complement of $a$ | (α → Prop) → α → Prop | of a subset of a real inner product space: the vectors orthogonal to all of it (Mathlib `Kᗮ` of its span) |
 | closed interval from $a$ to $b$ | α → α → α → Prop | in a preordered set: the elements between the two, ends included (Mathlib `Set.Icc`) |
 | open interval from $a$ to $b$ | α → α → α → Prop | in a preordered set: the elements strictly between the two (Mathlib `Set.Ioo`) |

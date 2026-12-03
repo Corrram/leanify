@@ -134,4 +134,9 @@ theorem proof85 : obligation85 := ⟨True.intro, by unfold claim85; intro G _ _ 
 theorem proof86 : obligation86 := ⟨True.intro, by unfold claim86; intro G _ _ _ a; exact mul_one a⟩
 theorem proof87 : obligation87 := ⟨True.intro, by unfold claim87; intro X _ _ _; infer_instance⟩
 
+theorem proof88 : obligation88 := ⟨True.intro, by
+  unfold claim88; intro E _ _ A _ x hx; exact hx.1⟩
+theorem proof89 : obligation89 := ⟨True.intro, by
+  unfold claim89; intro E _ _ A; exact convex_convexHull ℝ A⟩
+
 end GapTypes.Proofs

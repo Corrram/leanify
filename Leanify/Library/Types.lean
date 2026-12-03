@@ -547,7 +547,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ .prop, w!"\\sim", w!"Associated", [cls 3]),                                                  -- 166
   (SP ⟶ .prop, w!"\\operatorname{Subsingleton}", w!"Set.Subsingleton", []),                                -- 167
   (SP ⟶ SP ⟶ SP, w!"#1 \\triangle #2", w!"Leanify.Types.symmDiffOf", []),                                  -- 168
-  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsCompl}", w!"Leanify.Types.IsComplOf", [])]                                       -- 169
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsCompl}", w!"Leanify.Types.IsComplOf", []),                                      -- 169
+  (SP ⟶ .prop, w!"\\operatorname{Convex}", w!"Leanify.Types.IsConvexSet", [cls 26, clsR 27]),                  -- 170
+  (SP ⟶ SP, w!"\\operatorname{ext}", w!"Leanify.Types.extremePointsOf", [cls 26, clsR 27]),                     -- 171
+  (SP ⟶ SP, w!"\\operatorname{conv}", w!"Leanify.Types.convexHullOf", [cls 26, clsR 27])]                       -- 172
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -1117,6 +1120,8 @@ def vocab : Vocab where
       elemNoun phrase!"idempotent" phrase!"idempotents" (fun x => eq (k2 0 x x) x) "an element with `x * x = x`",
       relNoun phrase!"normal subgroup" phrase!"normal subgroups" (k2 83)
         "of a group `G` (Mathlib `Subgroup.Normal`), or of a subgroup `H` of it: a subgroup inside `H` that the conjugation by every element of `H` keeps",
+      relElemNoun phrase!"extreme point" phrase!"extreme points" (fun a x => app (k1 171 a) x)
+        "of a set of a real normed space: a point of the set that is no inner point of a segment in the set (Mathlib `Set.extremePoints ℝ`)",
       relNoun phrase!"complement" phrase!"complements" (fun a h => k2 169 h a)
         "of a set `B` in the type (Mathlib `IsCompl`): a set that meets `B` in nothing and joins it to the whole type",
       -- (`proper` is said of the set that the complement names: not all of it)
@@ -1296,6 +1301,7 @@ def vocab : Vocab where
       preS phrase!"meagre" (k1 131) "of a subset of a topological space: contained in a countable union of nowhere dense closed sets (Mathlib `IsMeagre`)",
       preS phrase!"meager" (k1 131) "(Mathlib `IsMeagre`)",
       preS phrase!"irreducible" (k1 132) "of a subset of a topological space (Mathlib `IsIrreducible`)",
+      preS phrase!"convex" (k1 170) "of a subset of a real normed space: it contains the segment between any two of its points (Mathlib `Convex ℝ`)",
       preS phrase!"progression-free" (k1 158) "of a subset of an additive abelian group: `a + c = b + b` gives `a = b` for `a`, `b`, `c` in it (Mathlib `ThreeAPFree`)",
       preS phrase!"three-term progression-free" (k1 158) "(Mathlib `ThreeAPFree`)",
       preS phrase!"subsingleton" (k1 167) "of a subset: any two of its elements are equal (Mathlib `Set.Subsingleton`)",
@@ -1387,6 +1393,10 @@ def vocab : Vocab where
         doc := "of two subsets of a commutative ring: the sum of the ideals they generate (Mathlib `I ⊔ J`, as a set)" },
       { name := phrase!"product of the ideals $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt 162 [P],
         doc := "of two subsets of a commutative ring: the product of the ideals they generate (Mathlib `I * J`, as a set)" },
+      { name := phrase!"convex hull of $v$", ty := SP ⟶ SP, value := .constAt 172 [P],
+        doc := "of a subset of a real normed space: the least convex set containing it (Mathlib `convexHull ℝ`)" },
+      { name := phrase!"set of extreme points of $v$", ty := SP ⟶ SP, value := .constAt 171 [P],
+        doc := "of a subset of a real normed space (Mathlib `Set.extremePoints ℝ`)" },
       { name := phrase!"orthogonal complement of $v$", ty := SP ⟶ SP, value := .constAt 163 [P],
         doc := "of a subset of a real inner product space: the vectors orthogonal to all of it (Mathlib `Kᗮ` of its span)" },
       { name := phrase!"closed interval from $v$ to $v$", ty := P ⟶ P ⟶ SP, value := .constAt 164 [P],
