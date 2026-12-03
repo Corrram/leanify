@@ -886,7 +886,11 @@ def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := d
     | some (_, n) => pure n
     | none =>
       let n := st.tyVars.length
-      set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := st.vocab.instancesAt (.tvar n) (at_ n) }
+      let V := st.vocab.instancesAt (.tvar n) (at_ n)
+      -- (and the entries about types built from two types, `Matrix I I R`, at the pairs of
+      -- this type with each type bound before it)
+      let V := V.pairsAt ((st.tyVars.map (·.2)) ++ [at_ n]) n
+      set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := V }
       pure n
   -- (the properties are those of this binder: another binder of the letter states its own)
   modify fun st => { st with tyProps := (n, props.map (Ty.instPars [.tvar n])) :: st.tyProps.filter (·.1 != n) }
@@ -1036,8 +1040,8 @@ not an interval of real numbers. -/
 def ownTy (t : Ty) : M Bool := do
   -- (a type that a constructor of the vocabulary builds from a type of the article, with
   -- notation of its own: the polynomials over a ring, `f+g`, `f(a)`)
-  if let .tapp (.tcon _) _ := t then
-    return (← get).vocab.methods.any (·.ty == t)
+  if let .tapp _ _ := t then
+    if t.conApp.isSome then return (← get).vocab.methods.any (·.ty == t)
   pure (isBase t && !(← get).vocab.intervals.any (·.ty == t))
 
 /-- The type of a number: the real numbers, or an interval type of the vocabulary. -/

@@ -1,3 +1,10 @@
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.LinearAlgebra.Matrix.IsDiag
+import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+import Mathlib.LinearAlgebra.Matrix.Hadamard
 import Mathlib.Combinatorics.SimpleGraph.Clique
 import Mathlib.Combinatorics.SimpleGraph.VertexCover
 import Mathlib.Combinatorics.SimpleGraph.Copy
@@ -737,5 +744,31 @@ abbrev IsBipartiteWithOf (G : SimpleGraph α) (s t : α → Prop) : Prop := G.Is
 abbrev starGraphOf (r : α) : SimpleGraph α := SimpleGraph.starGraph r
 abbrev IsIsolatedOf (G : SimpleGraph α) (v : α) : Prop := G.IsIsolated v
 abbrev IsUniversalOf (G : SimpleGraph α) (v : α) : Prop := G.IsUniversal v
+
+/-! ### Square matrices over a ring of the article (batch 25) -/
+
+/-- The square matrices over `α` indexed by `n` (Mathlib `Matrix n n α`). -/
+abbrev SqMatrix (n α : Type) : Type := Matrix n n α
+
+variable {β : Type}
+abbrev detOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : α := Matrix.det A
+abbrev traceOf [Ring α] [Fintype β] (A : SqMatrix β α) : α := Matrix.trace A
+abbrev transposeOf (A : SqMatrix β α) : SqMatrix β α := Matrix.transpose A
+abbrev mulMat [Ring α] [Fintype β] (A B : SqMatrix β α) : SqMatrix β α := A * B
+abbrev addMat [Ring α] (A B : SqMatrix β α) : SqMatrix β α := A + B
+abbrev entryOf (A : SqMatrix β α) (i j : β) : α := A i j
+abbrev IsSymmMat (A : SqMatrix β α) : Prop := Matrix.IsSymm A
+abbrev diagOf (A : SqMatrix β α) (i : β) : α := Matrix.diag A i
+abbrev hadamardOf [Ring α] (A B : SqMatrix β α) : SqMatrix β α := Matrix.hadamard A B
+abbrev conjTransposeOf [Ring α] [StarRing α] (A : SqMatrix β α) : SqMatrix β α := Matrix.conjTranspose A
+abbrev IsHermitianMat [Ring α] [StarRing α] (A : SqMatrix β α) : Prop := Matrix.IsHermitian A
+abbrev IsDiagMat [Ring α] (A : SqMatrix β α) : Prop := Matrix.IsDiag A
+abbrev oneMat [Ring α] [DecidableEq β] : SqMatrix β α := (1 : Matrix β β α)
+abbrev NondegenerateMat [CommRing α] [Fintype β] (A : SqMatrix β α) : Prop := Matrix.Nondegenerate A
+abbrev IsUnitMat [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := IsUnit (show Matrix β β α from A)
+abbrev subMat [Ring α] (A B : SqMatrix β α) : SqMatrix β α := A - B
+abbrev negMat [Ring α] (A : SqMatrix β α) : SqMatrix β α := -A
+noncomputable abbrev powMat [Ring α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) (n : ℝ) : SqMatrix β α :=
+  (show Matrix β β α from A) ^ ⌊n⌋₊
 
 end Leanify.Types

@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:9a695fdb6fe9c5e7`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:6c47e850a919f2b7`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 149 read from the article: 0 derived in the text from the claims they cite, 149 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 161 read from the article: 0 derived in the text from the claims they cite, 161 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 312 of 312 are read. Of the 312 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 339 of 339 are read. Of the 339 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -160,6 +160,18 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:9a695fdb6fe9c5e7`, e
 | lemma `graph-bipartite` | 603 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `graph-embeddable` | 607 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `graph-free` | 611 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-det-mul` | 615 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-trace-add` | 619 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-det-transpose` | 623 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-diag-symm` | 627 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-transpose` | 631 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-trace-comm` | 635 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-diag-entry` | 639 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-hadamard` | 643 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-invertible` | 647 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-nondegenerate` | 651 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-n-det` | 655 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-n-trace` | 659 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

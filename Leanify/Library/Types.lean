@@ -298,7 +298,10 @@ def classes : List TyCon := [
   { name := w!"group action", lean := w!"MulAction", args := [.par 1], argNeeds := [4] }, -- 178
   { name := w!"affine space", lean := w!"AddTorsor", args := [.par 1], argNeeds := [168] }, -- 179
   { name := w!"polynomial", lean := w!"Polynomial", needs := [10] }, -- 180
-  { name := w!"simple graph", lean := w!"SimpleGraph" }] -- 181
+  { name := w!"simple graph", lean := w!"SimpleGraph" }, -- 181
+  { name := w!"finite type", lean := w!"Fintype" }, -- 182
+  { name := w!"decidable equality", lean := w!"DecidableEq" }, -- 183
+  { name := w!"square matrix", lean := w!"Leanify.Types.SqMatrix", args := [.par 1], pairs := true }] -- 184
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -308,6 +311,9 @@ abbrev TOP : Ty := cls 13
 abbrev POL : Ty := cls 180
 /-- The simple graphs on the type (Mathlib `SimpleGraph V`). -/
 abbrev GR : Ty := cls 181
+/-- The square matrices over the type `par 0`, a ring, with rows and columns indexed by the
+type `par 1` (Mathlib `Matrix I I R`). -/
+abbrev MAT : Ty := .tapp (.tapp (.tcon 184) Q) P
 /-- A class over the real numbers at the type `t`: `NormedSpace ℝ t`. -/
 def clsR (c : Nat) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) .real) t
 /-- A class over the type `s` of the article at the type `t`: `Module K V`. -/
@@ -629,7 +635,26 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (GR ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{Bip}", w!"Leanify.Types.IsBipartiteWithOf", []),             -- 234
   (P ⟶ GR, w!"\\operatorname{Star}", w!"Leanify.Types.starGraphOf", []),                                  -- 235
   (GR ⟶ P ⟶ .prop, w!"\\operatorname{Isolated}", w!"Leanify.Types.IsIsolatedOf", []),                   -- 236
-  (GR ⟶ P ⟶ .prop, w!"\\operatorname{Universal}", w!"Leanify.Types.IsUniversalOf", [])]                 -- 237
+  (GR ⟶ P ⟶ .prop, w!"\\operatorname{Universal}", w!"Leanify.Types.IsUniversalOf", []),                  -- 237
+  -- (batch 25: square matrices over a ring of the article, indexed by another type of it)
+  (MAT ⟶ P, w!"\\det", w!"Leanify.Types.detOf", [cls 11, cls 182 Q, cls 183 Q]),                         -- 238
+  (MAT ⟶ P, w!"\\operatorname{tr}", w!"Leanify.Types.traceOf", [cls 10, cls 182 Q]),                      -- 239
+  (MAT ⟶ MAT, w!"#^{\\top}", w!"Leanify.Types.transposeOf", []),                                         -- 240
+  (MAT ⟶ MAT ⟶ MAT, w!"\\cdot", w!"Leanify.Types.mulMat", [cls 10, cls 182 Q]),                          -- 241
+  (MAT ⟶ MAT ⟶ MAT, w!"+", w!"Leanify.Types.addMat", [cls 10]),                                           -- 242
+  (MAT ⟶ Q ⟶ Q ⟶ P, w!"{#1}_{#2#3}", w!"Leanify.Types.entryOf", []),                                            -- 243
+  (MAT ⟶ .prop, w!"\\operatorname{Symm}", w!"Leanify.Types.IsSymmMat", []),                             -- 244
+  (MAT ⟶ Q ⟶ P, w!"\\operatorname{diag}", w!"Leanify.Types.diagOf", []),                                 -- 245
+  (MAT ⟶ MAT ⟶ MAT, w!"\\odot", w!"Leanify.Types.hadamardOf", [cls 10]),                                 -- 246
+  (MAT ⟶ MAT, w!"#^{*}", w!"Leanify.Types.conjTransposeOf", [cls 10, cls 93]),                             -- 247
+  (MAT ⟶ .prop, w!"\\operatorname{Herm}", w!"Leanify.Types.IsHermitianMat", [cls 10, cls 93]),           -- 248
+  (MAT ⟶ .prop, w!"\\operatorname{Diag}", w!"Leanify.Types.IsDiagMat", [cls 10]),                        -- 249
+  (MAT, w!"1", w!"Leanify.Types.oneMat", [cls 10, cls 183 Q]),                                              -- 250
+  (MAT ⟶ .prop, w!"\\operatorname{Nondeg}", w!"Leanify.Types.NondegenerateMat", [cls 11, cls 182 Q]),    -- 251
+  (MAT ⟶ .prop, w!"\\operatorname{IsUnit}", w!"Leanify.Types.IsUnitMat", [cls 11, cls 182 Q, cls 183 Q]), -- 252
+  (MAT ⟶ MAT ⟶ MAT, w!"-", w!"Leanify.Types.subMat", [cls 10]),                                           -- 253
+  (MAT ⟶ MAT, w!"-", w!"Leanify.Types.negMat", [cls 10]),                                                  -- 254
+  (MAT ⟶ .real ⟶ MAT, w!"^", w!"Leanify.Types.powMat", [cls 10, cls 182 Q, cls 183 Q])]                  -- 255
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
@@ -939,6 +964,7 @@ def vocab : Vocab where
       kind phrase!"complete linear order" phrase!"complete linear orders" [146] "a totally ordered set in which every subset has a supremum and an infimum (Mathlib `CompleteLinearOrder`)",
       kind phrase!"join-semilattice" phrase!"join-semilattices" [149] "a partially ordered set in which every two elements have a join (Mathlib `SemilatticeSup`)",
       kind phrase!"meet-semilattice" phrase!"meet-semilattices" [150] "a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`)",
+      kind phrase!"finite index set" phrase!"finite index sets" [182, 183] "a finite type with decidable equality, to index the rows and columns of matrices (Mathlib `Fintype`, `DecidableEq`)",
       kind phrase!"directed set" phrase!"directed sets" [30, 164] "an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`)",
       kind phrase!"additive abelian group" phrase!"additive abelian groups" [24] "a type with `+`, `0` and `-` that satisfy the laws of an abelian group (Mathlib `AddCommGroup`)",
       kind phrase!"additive monoid" phrase!"additive monoids" [167] "a type with an associative `+` and a `0` (Mathlib `AddMonoid`)",
@@ -1170,6 +1196,11 @@ def vocab : Vocab where
       subsetNoun phrase!"compact subset" phrase!"compact subsets" (k1 8) "(Mathlib `IsCompact`)",
       subsetNoun phrase!"complete subset" phrase!"complete subsets" (k1 185) "of a metric space: every Cauchy sequence in it converges in it (Mathlib `IsComplete`)",
       subsetNoun phrase!"dense subset" phrase!"dense subsets" (k1 9) "(Mathlib `Dense`)",
+      { sing := phrase!"square matrix", plural := phrase!"square matrices", ty := MAT, pred := close (lamT MAT (fun _ => tt) fun _ => tt),
+        arg := some ([w!"over"], SP, close <| lamT SP (fun _ => tt) fun a => lamT MAT (fun _ => tt) fun _ => allT P fun x => app a x),
+        arg2 := some ([w!"indexed", w!"by"], SQ, close <| lamT SQ (fun _ => tt) fun i => lamT MAT (fun _ => tt) fun _ => allT Q fun y => app i y),
+        needsArg := true,
+        doc := "a square matrix with entries in a ring and rows and columns indexed by a finite type, both of which a sentence binds: `Let $A$ be a square matrix over $R$ indexed by $I$` (Mathlib `A : Matrix I I R`)" },
       { sing := phrase!"simple graph", plural := phrase!"simple graphs", ty := GR, pred := close (lamT GR (fun _ => tt) fun _ => tt),
         arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT GR (fun _ => tt) fun _ => allT P fun x => app a x),
         needsArg := true,
@@ -1304,6 +1335,16 @@ def vocab : Vocab where
       mapNoun phrase!"proper map" phrase!"proper maps" (kk1 140) "of topological spaces: continuous, and the preimage of a compact set behaves as Mathlib's `IsProperMap` says",
       mapNoun phrase!"local homeomorphism" phrase!"local homeomorphisms" (kk1 141) "of topological spaces: every point has an open neighbourhood on which it is a homeomorphism onto an open set (Mathlib `IsLocalHomeomorph`)"]
     mods := [
+      { phrase := phrase!"symmetric", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 244 [P, Q])) a),
+        doc := "of a square matrix: equal to its transpose (Mathlib `Matrix.IsSymm`)" },
+      { phrase := phrase!"Hermitian", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 248 [P, Q])) a),
+        doc := "of a square matrix over a star ring: equal to its conjugate transpose (Mathlib `Matrix.IsHermitian`)" },
+      { phrase := phrase!"diagonal", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 249 [P, Q])) a),
+        doc := "of a square matrix: its entries off the diagonal are `0` (Mathlib `Matrix.IsDiag`)" },
+      { phrase := phrase!"nondegenerate", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 251 [P, Q])) a),
+        doc := "of a square matrix over a commutative ring: only the zero vector is sent to zero by every pairing with it (Mathlib `Matrix.Nondegenerate`)" },
+      { phrase := phrase!"invertible", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 252 [P, Q])) a),
+        doc := "of a square matrix over a commutative ring: a unit of the matrix ring (Mathlib `IsUnit A`)" },
       { phrase := phrase!"adjacent to $v$ in $v$", prenominal := false, ty := P,
         pred := close <| lamT P (fun _ => tt) fun w => lamT GR (fun _ => tt) fun g => lamT P (fun _ => tt) fun v => app (k2 222 g v) w,
         doc := "of two vertices of a simple graph: joined by an edge (Mathlib `G.Adj v w`)" },
@@ -1489,6 +1530,23 @@ def vocab : Vocab where
       adjT phrase!"connected" (k1 21) "(Mathlib `@ConnectedSpace _ τ`)",
       adjT phrase!"discrete" (k1 22) "(Mathlib `@DiscreteTopology _ τ`)"]
     notions := [
+      { name := phrase!"determinant of $v$", ty := MAT ⟶ P, value := .constAt 238 [P, Q],
+        doc := "of a square matrix over a commutative ring (Mathlib `Matrix.det`)" },
+      { name := phrase!"trace of $v$", ty := MAT ⟶ P, value := .constAt 239 [P, Q],
+        doc := "of a square matrix: the sum of its diagonal entries (Mathlib `Matrix.trace`)" },
+      { name := phrase!"transpose of $v$", ty := MAT ⟶ MAT, value := .constAt 240 [P, Q],
+        doc := "of a square matrix (Mathlib `Matrix.transpose`)" },
+      { name := phrase!"conjugate transpose of $v$", ty := MAT ⟶ MAT, value := .constAt 247 [P, Q],
+        doc := "of a square matrix over a star ring (Mathlib `Matrix.conjTranspose`)" },
+      { name := phrase!"entry of $v$ in row $v$ and column $v$", ty := MAT ⟶ Q ⟶ Q ⟶ P, value := .constAt 243 [P, Q],
+        doc := "of a square matrix (Mathlib `A i j`)" },
+      { name := phrase!"diagonal entry of $v$ at $v$", ty := MAT ⟶ Q ⟶ P, value := .constAt 245 [P, Q],
+        doc := "of a square matrix (Mathlib `Matrix.diag A i`)" },
+      { name := phrase!"Hadamard product of $v$ and $v$", ty := MAT ⟶ MAT ⟶ MAT, value := .constAt 246 [P, Q],
+        doc := "of two square matrices: their entrywise product (Mathlib `Matrix.hadamard`)" },
+      { name := phrase!"identity matrix over $v$ indexed by $v$", ty := SP ⟶ SQ ⟶ MAT,
+        value := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun _ => lift (.constAt 250 [P, Q]),
+        doc := "(Mathlib `(1 : Matrix I I R)`)" },
       { name := phrase!"complete graph on $v$", ty := SP ⟶ GR, value := close <| lamT SP (fun _ => tt) fun _ => k 228,
         doc := "on a type: every two distinct vertices are adjacent (Mathlib `completeGraph V`, `⊤`)" },
       { name := phrase!"star graph centred at $v$", ty := P ⟶ GR, value := .constAt 235 [P],
@@ -1701,6 +1759,13 @@ def vocab : Vocab where
       { ty := PQ, op := .fn w!"im", const := 36, doc := "`\\operatorname{im}\\varphi`: the set of the values of a map (Mathlib `Set.range`)" },
       { ty := P, op := .fn w!"@inner", const := 75, doc := "`\\langle x,y\\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`)" },
       { ty := SP, op := .fn w!"\\dim", const := 63, doc := "`\\dim V`, `\\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`)" },
+      { ty := MAT, op := .add, const := 242, doc := "`A+B` of two square matrices" },
+      { ty := MAT, op := .sub, const := 253, doc := "`A-B` of two square matrices" },
+      { ty := MAT, op := .neg, const := 254, doc := "`-A` of a square matrix" },
+      { ty := MAT, op := .mul, const := 241, doc := "`AB` of two square matrices (Mathlib `A * B`)" },
+      { ty := MAT, op := .pow, const := 255, doc := "`A^k` of a square matrix, `k` natural",
+        dom := some (close <| lamT MAT (fun _ => tt) fun _ => lamR fun n => isNat n) },
+      { ty := MAT, op := .decor w!"^\\top", const := 240, doc := "`A^\\top` of a square matrix: its transpose" },
       { ty := POL, op := .call, const := 195, doc := "`f(a)` of a polynomial and an element of its ring: its value (Mathlib `Polynomial.eval a f`)" },
       { ty := POL, op := .add, const := 201, doc := "`f+g` of two polynomials (Mathlib `f + g`)" },
       { ty := POL, op := .sub, const := 202, doc := "`f-g` of two polynomials" },

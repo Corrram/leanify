@@ -280,4 +280,34 @@ theorem proof147 : obligation147 := ⟨True.intro, by
 theorem proof148 : obligation148 := ⟨True.intro, by
   unfold claim148; intro V G H h; exact h⟩
 
+-- (square matrices over a ring of the article, indexed by a finite type of it, and n×n)
+theorem proof149 : obligation149 := ⟨True.intro, by
+  unfold claim149; intro R _ I _ _ A B; exact Matrix.det_mul A B⟩
+theorem proof150 : obligation150 := ⟨True.intro, by
+  unfold claim150; intro R _ I _ _ A B; exact Matrix.trace_add A B⟩
+theorem proof151 : obligation151 := ⟨True.intro, by
+  unfold claim151; intro R _ I _ _ A B; exact Matrix.det_transpose A⟩
+theorem proof152 : obligation152 := ⟨True.intro, by
+  unfold claim152; intro R _ I _ _ A B h; exact h.isSymm⟩
+theorem proof153 : obligation153 := ⟨True.intro, by
+  unfold claim153; intro R _ I _ _ A B; exact Matrix.transpose_transpose A⟩
+theorem proof154 : obligation154 := ⟨True.intro, by
+  unfold claim154; intro R _ I _ _ A B; exact Matrix.trace_mul_comm A B⟩
+theorem proof155 : obligation155 := ⟨True.intro, by
+  unfold claim155; intro R _ I _ _ A B i; rfl⟩
+theorem proof156 : obligation156 := ⟨True.intro, by
+  unfold claim156; intro R _ I _ _ A B; exact Matrix.hadamard_comm A B⟩
+theorem proof157 : obligation157 := ⟨True.intro, by
+  unfold claim157; intro R _ I _ _ A B h
+  rw [Matrix.isUnit_iff_isUnit_det] at h ⊢
+  rwa [Matrix.det_transpose]⟩
+theorem proof158 : obligation158 := ⟨True.intro, by
+  unfold claim158; intro R _ _ I _ _ A h
+  rw [Matrix.isUnit_iff_isUnit_det] at h
+  exact Matrix.nondegenerate_of_det_ne_zero h.ne_zero⟩
+theorem proof159 : obligation159 := ⟨True.intro, by
+  unfold claim159; intro R _ n _ I _ _ _ A; exact Matrix.det_transpose A⟩
+theorem proof160 : obligation160 := ⟨True.intro, by
+  unfold claim160; intro R _ n _ I _ _ _ A B; exact Matrix.trace_mul_comm A B⟩
+
 end GapTypes.Proofs

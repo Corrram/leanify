@@ -212,6 +212,25 @@ of the result and whatever the subject:
 
 ## Decisions
 
+Built on 2026-12-03, square matrices: a type built from two types of the article.
+
+*A constructor of two types is read at the pairs of types.* `Let $A$ be a square matrix over
+$R$ indexed by $I$.` binds `A : Matrix I I R` (the constructor `SqMatrix`, `cls 184`, marked
+`TyCon.pairs`): its entries are read at each pair of types that the article binds, from the
+second of them on (`Vocab.pairsAt`), and its noun has two complements (`Noun.arg2`, `over
+$R$` and `indexed by $I$`). `$I$` is bound as a `finite index set` (Mathlib `Fintype`,
+`DecidableEq`). The determinant, the trace, the transpose (`A^\top`), the conjugate
+transpose, the entries, the diagonal, the Hadamard product, the identity matrix, sums,
+products and powers, and symmetric, Hermitian, diagonal, nondegenerate and invertible.
+
+*An $n\times n$ matrix is one indexed by a finite type with $n$ elements.* `Let $A$ be an
+$n\times n$ matrix over $R$.` is read as the sentence `Let $\@I_n$ be a finite index set with
+$n$ elements.` (once in a result for each `n`) followed by `Let $A$ be a square matrix over
+$R$ indexed by $\@I_n$.` (`Notation.matrixSizes`). The statement is about every such type,
+which implies the one about `Matrix (Fin n) (Fin n) R`: a statement with `Fin n` itself is
+open (types that depend on numbers). Open as well: several matrices in one `Let`
+(`Let $A,B$ be square matrices …`), rectangular matrices, vectors and `A_{ij}` for entries.
+
 Built on 2026-12-03, simple graphs on a type of the article, by the same mechanism:
 `Let $G$ be a simple graph on $V$.` binds `G : SimpleGraph V` (`cls 181`). Adjacency
 (`$v$ is adjacent to $w$ in $G$`), cliques, independent sets, vertex covers, isolated and

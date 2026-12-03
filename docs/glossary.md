@@ -2201,6 +2201,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | complete linear order | a totally ordered set in which every subset has a supremum and an infimum (Mathlib `CompleteLinearOrder`) |
 | join-semilattice | a partially ordered set in which every two elements have a join (Mathlib `SemilatticeSup`) |
 | meet-semilattice | a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`) |
+| finite index set | a finite type with decidable equality, to index the rows and columns of matrices (Mathlib `Fintype`, `DecidableEq`) |
 | directed set | an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`) |
 | additive abelian group | a type with `+`, `0` and `-` that satisfy the laws of an abelian group (Mathlib `AddCommGroup`) |
 | additive monoid | a type with an associative `+` and a `0` (Mathlib `AddMonoid`) |
@@ -2408,6 +2409,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | compact subset | α → Prop | (Mathlib `IsCompact`) |
 | complete subset | α → Prop | of a metric space: every Cauchy sequence in it converges in it (Mathlib `IsComplete`) |
 | dense subset | α → Prop | (Mathlib `Dense`) |
+| square matrix | Leanify.Types.SqMatrix β α | a square matrix with entries in a ring and rows and columns indexed by a finite type, both of which a sentence binds: `Let $A$ be a square matrix over $R$ indexed by $I$` (Mathlib `A : Matrix I I R`) |
 | simple graph | SimpleGraph α | a simple graph whose vertices are the elements of a type that a sentence binds: `Let $G$ be a simple graph on $V$` (Mathlib `G : SimpleGraph V`) |
 | clique | α → Prop | of a simple graph: a set of vertices any two of which are adjacent (Mathlib `SimpleGraph.IsClique`) |
 | independent set | α → Prop | of a simple graph: a set of vertices no two of which are adjacent (Mathlib `SimpleGraph.IsIndepSet`) |
@@ -2496,6 +2498,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
+| symmetric | Leanify.Types.SqMatrix β α | of a square matrix: equal to its transpose (Mathlib `Matrix.IsSymm`) |
+| hermitian | Leanify.Types.SqMatrix β α | of a square matrix over a star ring: equal to its conjugate transpose (Mathlib `Matrix.IsHermitian`) |
+| diagonal | Leanify.Types.SqMatrix β α | of a square matrix: its entries off the diagonal are `0` (Mathlib `Matrix.IsDiag`) |
+| nondegenerate | Leanify.Types.SqMatrix β α | of a square matrix over a commutative ring: only the zero vector is sent to zero by every pairing with it (Mathlib `Matrix.Nondegenerate`) |
+| invertible | Leanify.Types.SqMatrix β α | of a square matrix over a commutative ring: a unit of the matrix ring (Mathlib `IsUnit A`) |
 | adjacent to $x$ in $a$ | α | of two vertices of a simple graph: joined by an edge (Mathlib `G.Adj v w`) |
 | preconnected | SimpleGraph α | of a simple graph: any two vertices are joined by a walk (Mathlib `SimpleGraph.Preconnected`) |
 | connected | SimpleGraph α | of a simple graph: nonempty and preconnected (Mathlib `SimpleGraph.Connected`) |
@@ -2619,6 +2626,14 @@ maps `α → β`, between two such types (or from one into the numbers):
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
+| determinant of $a$ | Leanify.Types.SqMatrix β α → α | of a square matrix over a commutative ring (Mathlib `Matrix.det`) |
+| trace of $a$ | Leanify.Types.SqMatrix β α → α | of a square matrix: the sum of its diagonal entries (Mathlib `Matrix.trace`) |
+| transpose of $a$ | Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α | of a square matrix (Mathlib `Matrix.transpose`) |
+| conjugate transpose of $a$ | Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α | of a square matrix over a star ring (Mathlib `Matrix.conjTranspose`) |
+| entry of $a$ in row $b$ and column $c$ | Leanify.Types.SqMatrix β α → β → β → α | of a square matrix (Mathlib `A i j`) |
+| diagonal entry of $a$ at $b$ | Leanify.Types.SqMatrix β α → β → α | of a square matrix (Mathlib `Matrix.diag A i`) |
+| hadamard product of $a$ and $b$ | Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α | of two square matrices: their entrywise product (Mathlib `Matrix.hadamard`) |
+| identity matrix over $a$ indexed by $b$ | (α → Prop) → (β → Prop) → Leanify.Types.SqMatrix β α | (Mathlib `(1 : Matrix I I R)`) |
 | complete graph on $a$ | (α → Prop) → SimpleGraph α | on a type: every two distinct vertices are adjacent (Mathlib `completeGraph V`, `⊤`) |
 | star graph centred at $a$ | α → SimpleGraph α | the graph whose edges join the centre to every other vertex (Mathlib `SimpleGraph.starGraph`) |
 | set of neighbours of $a$ in $b$ | α → SimpleGraph α → α → Prop | of a vertex of a simple graph (Mathlib `G.neighborSet v`) |
@@ -2737,6 +2752,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{im}$ | α → β | `\operatorname{im}\varphi`: the set of the values of a map (Mathlib `Set.range`) |
 | $\operatorname{@inner}$ | α | `\langle x,y\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`) |
 | $\dim$ | α → Prop | `\dim V`, `\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`) |
+| $+$ | Leanify.Types.SqMatrix β α | `A+B` of two square matrices |
+| $-$ | Leanify.Types.SqMatrix β α | `A-B` of two square matrices |
+| $-$ (sign) | Leanify.Types.SqMatrix β α | `-A` of a square matrix |
+| $\cdot$ | Leanify.Types.SqMatrix β α | `AB` of two square matrices (Mathlib `A * B`) |
+| $x^n$ | Leanify.Types.SqMatrix β α | `A^k` of a square matrix, `k` natural |
+| $x^\top$ | Leanify.Types.SqMatrix β α | `A^\top` of a square matrix: its transpose |
 | $x(t)$ | Polynomial α | `f(a)` of a polynomial and an element of its ring: its value (Mathlib `Polynomial.eval a f`) |
 | $+$ | Polynomial α | `f+g` of two polynomials (Mathlib `f + g`) |
 | $-$ | Polynomial α | `f-g` of two polynomials |
@@ -2940,6 +2961,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | affine space | `AddTorsor` |  |  |
 | polynomial | `Polynomial` |  |  |
 | simple graph | `SimpleGraph` |  |  |
+| finite type | `Fintype` |  |  |
+| decidable equality | `DecidableEq` |  |  |
+| square matrix | `Leanify.Types.SqMatrix` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
