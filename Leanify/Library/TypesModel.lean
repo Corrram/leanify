@@ -370,6 +370,10 @@ abbrev actOf {β : Type} [Group β] [MulAction β α] (g : β) (x : α) : α := 
 def orbitOf (β : Type) [Group β] [MulAction β α] (x : α) : Set α := MulAction.orbit β x
 /-- The group elements that fix an element, as a set (Mathlib's `MulAction.stabilizer`). -/
 def stabilizerOf (β : Type) [Group β] [MulAction β α] (x : α) : Set β := (MulAction.stabilizer β x : Subgroup β)
+/-- The translate of a point of an affine space by a vector (Mathlib's `v +ᵥ p`). -/
+abbrev vaddOf {β : Type} [AddGroup β] [AddTorsor β α] (v : β) (p : α) : α := v +ᵥ p
+/-- The vector from a point to another (Mathlib's `p -ᵥ q`). -/
+abbrev vsubOf {β : Type} [AddGroup β] [AddTorsor β α] (p q : α) : β := p -ᵥ q
 /-- The diameter of a set of a metric space (Mathlib's `Metric.diam`). -/
 noncomputable def diamOf {α : Type} [MetricSpace α] (S : Set α) : ℝ := Metric.diam S
 /-- The centralizer of an element of a group, as a set (Mathlib's `Subgroup.centralizer {g}`). -/

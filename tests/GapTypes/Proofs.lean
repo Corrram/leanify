@@ -184,4 +184,10 @@ theorem proof106 : obligation106 := ⟨True.intro, by
 theorem proof107 : obligation107 := ⟨True.intro, by
   unfold claim107; intro G _ X _ x; exact (MulAction.stabilizer G x).one_mem⟩
 
+theorem proof108 : obligation108 := ⟨True.intro, by
+  unfold claim108; intro K _ V _ _ A _ p q v hv
+  subst hv; exact vsub_vadd p q⟩
+theorem proof109 : obligation109 := ⟨True.intro, by
+  unfold claim109; intro K _ V _ _ A _ p v w; exact add_vadd v w p⟩
+
 end GapTypes.Proofs

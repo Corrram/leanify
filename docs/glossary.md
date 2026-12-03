@@ -2129,6 +2129,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | real inner product space | (Mathlib `InnerProductSpace ℝ`) |
 | hilbert space | a complete inner product space over the real numbers |
 | real hilbert space | a complete real inner product space |
+| affine space | over an additive group (a vector space) `V` of the article: `an affine space $A$ over $V$`, its points `p`, with `\operatorname{vadd}(v,p)` the translate of a point by a vector and `\operatorname{vsub}(p,q)` the vector from `q` to `p` (Mathlib `AddTorsor V A`) |
 | action set | over a group `G` of the article: `an action set $X$ over $G$`, `a $G$-action set $X$` (a set with an action of `G`; Mathlib `MulAction G X`) |
 | module | over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`) |
 | vector space | over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$`; without one in a `Let` or in the binder that opens a sentence, over a field of its own: `Let $V$ be a vector space.` (Mathlib `AddCommGroup V`, `Module K V`) |
@@ -2605,6 +2606,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | set of inverses of $a$ | (α → Prop) → α → Prop | of a subset of a group: `U⁻¹` (Mathlib `Set.inv`) |
 | orbit of $a$ | α → α → Prop | of an element of a set with an action of a group: the elements that the group moves it to (Mathlib `MulAction.orbit G x`) |
 | stabilizer of $a$ | α → β → Prop | of an element of a set with an action of a group: the group elements that fix it, as a set (Mathlib `MulAction.stabilizer G x`) |
+| translate by $a$ of $b$ | β → α → α | of a point of an affine space by a vector (Mathlib `v +ᵥ p`) |
+| vector difference of $a$ and $b$ | α → α → β | of two points of an affine space: the vector that leads from the second to the first (Mathlib `p -ᵥ q`) |
 | boundary of $a$ | (α → Prop) → α → Prop | of a subset of a topological space: the closure without the interior (Mathlib `frontier`) |
 | frontier of $a$ | (α → Prop) → α → Prop | (Mathlib `frontier`) |
 | diameter of $a$ | (α → Prop) → ℝ | of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set) |
@@ -2730,7 +2733,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | finite | `Finite` |  |  |
 | infinite | `Infinite` |  |  |
 | numerals | `NatCast` |  | `2`, `3`, … |
-| additive abelian group | `AddCommGroup` | `Add`, `Zero`, `Neg`, `Sub`, `AddCommMonoid` |  |
+| additive abelian group | `AddCommGroup` | `Add`, `Zero`, `Neg`, `Sub`, `AddCommMonoid`, `AddGroup` |  |
 | norm | `Norm` |  |  |
 | normed group | `NormedAddCommGroup` | `AddCommGroup`, `MetricSpace`, `Norm` |  |
 | normed space | `NormedSpace` |  |  |
@@ -2885,6 +2888,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | uniform additive group | `IsUniformAddGroup` |  |  |
 | uniform group | `IsUniformGroup` |  |  |
 | group action | `MulAction` |  |  |
+| affine space | `AddTorsor` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

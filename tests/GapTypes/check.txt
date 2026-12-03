@@ -106,6 +106,8 @@ tests/GapTypes/article.tex:435:61: info: claim 104: \forall X\in \mathrm{Type},\
 tests/GapTypes/article.tex:439:73: info: claim 105: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MulAction}(X)(Y)\Rightarrow (\forall z\in Y,\ \operatorname{Orb}(z)(z)))
 tests/GapTypes/article.tex:443:81: info: claim 106: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MulAction}(X)(Y)\Rightarrow (\forall z\in X,\ \forall s\in Y,\ \operatorname{Orb}(s)(z\,s)))
 tests/GapTypes/article.tex:447:67: info: claim 107: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MulAction}(X)(Y)\Rightarrow (\forall z\in Y,\ \operatorname{Stab}(z)(1)))
-tests/GapTypes/article.tex: 0 definitions, 108 claims
-  results: 216 compiled, 0 failed, 0 prose (of 216)
-  all: 216 compiled, 0 failed, 0 prose (of 216)
+tests/GapTypes/article.tex:451:133: info: claim 108: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow (\forall Z\in \mathrm{Type},\ \operatorname{AddTorsor}(Y)(Z)\Rightarrow (\forall s\in Z,\ \forall t\in Z,\ \forall a\in Y,\ a=\operatorname{vsub}(s)(t)\Rightarrow \operatorname{vadd}(a)(t)=s)))
+tests/GapTypes/article.tex:455:98: info: claim 109: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow (\forall Z\in \mathrm{Type},\ \operatorname{AddTorsor}(Y)(Z)\Rightarrow (\forall s\in Z,\ \forall t\in Y,\ \forall a\in Y,\ \operatorname{vadd}(t+a)(s)=\operatorname{vadd}(t)(\operatorname{vadd}(a)(s)))))
+tests/GapTypes/article.tex: 0 definitions, 110 claims
+  results: 220 compiled, 0 failed, 0 prose (of 220)
+  all: 220 compiled, 0 failed, 0 prose (of 220)

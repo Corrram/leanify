@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:85f4f2829047040a`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:3b7034af123200b7`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 108 read from the article: 0 derived in the text from the claims they cite, 108 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 110 read from the article: 0 derived in the text from the claims they cite, 110 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 216 of 216 are read. Of the 216 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 220 of 220 are read. Of the 220 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -119,6 +119,8 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:85f4f2829047040a`, e
 | lemma `orbit-self` | 439 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `orbit-move` | 443 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `stabilizer-one` | 447 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `affine-vsub` | 451 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `affine-vadd` | 455 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

@@ -116,7 +116,7 @@ def classes : List TyCon := [
   { name := w!"finite", lean := w!"Finite", prop := true },                                              -- 21
   { name := w!"infinite", lean := w!"Infinite", prop := true },                                          -- 22
   { name := w!"numerals", lean := w!"NatCast", numerals := [2] },                                        -- 23
-  { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9, 169], carried := [.add] },               -- 24
+  { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9, 169, 168], carried := [.add] },          -- 24
   { name := w!"norm", lean := w!"Norm" },                                                                -- 25
   { name := w!"normed group", lean := w!"NormedAddCommGroup", gives := [24, 15, 25] },                   -- 26
   { name := w!"normed space", lean := w!"NormedSpace", args := [.real], needs := [26] },                 -- 27
@@ -295,7 +295,8 @@ def classes : List TyCon := [
   { name := w!"ordered cancellative additive monoid", lean := w!"IsOrderedCancelAddMonoid", needs := [169, 33], prop := true }, -- 175
   { name := w!"uniform additive group", lean := w!"IsUniformAddGroup", needs := [144, 168], prop := true }, -- 176
   { name := w!"uniform group", lean := w!"IsUniformGroup", needs := [144, 4], prop := true }, -- 177
-  { name := w!"group action", lean := w!"MulAction", args := [.par 1], argNeeds := [4] }] -- 178
+  { name := w!"group action", lean := w!"MulAction", args := [.par 1], argNeeds := [4] }, -- 178
+  { name := w!"affine space", lean := w!"AddTorsor", args := [.par 1], argNeeds := [168] }] -- 179
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -568,7 +569,9 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP, w!"\\operatorname{Inv}", w!"Leanify.Types.invSetOf", [cls 4]),                              -- 186
   (Q ⟶ P ⟶ P, w!"\\cdot", w!"Leanify.Types.actOf", [cls 4 Q, clsOver 178 Q]),                          -- 187
   (P ⟶ SP, w!"\\operatorname{Orb}", w!"Leanify.Types.orbitOf", [cls 4 Q, clsOver 178 Q]),             -- 188
-  (P ⟶ SQ, w!"\\operatorname{Stab}", w!"Leanify.Types.stabilizerOf", [cls 4 Q, clsOver 178 Q])]        -- 189
+  (P ⟶ SQ, w!"\\operatorname{Stab}", w!"Leanify.Types.stabilizerOf", [cls 4 Q, clsOver 178 Q]),       -- 189
+  (Q ⟶ P ⟶ P, w!"\\operatorname{vadd}", w!"Leanify.Types.vaddOf", [cls 168 Q, clsOver 179 Q]),                   -- 190
+  (P ⟶ P ⟶ Q, w!"\\operatorname{vsub}", w!"Leanify.Types.vsubOf", [cls 168 Q, clsOver 179 Q])]                   -- 191
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -785,6 +788,8 @@ def vocab : Vocab where
       kindOf phrase!"hilbert space" phrase!"hilbert spaces" [cls 26, clsR 28, cls 29] "a complete inner product space over the real numbers",
       kindOf phrase!"real hilbert space" phrase!"real hilbert spaces" [cls 26, clsR 28, cls 29] "a complete real inner product space",
       -- (over a ring or a field that the article binds; over the real numbers)
+      kindOver phrase!"affine space" phrase!"affine spaces" [clsOver 179 Q]
+        "over an additive group (a vector space) `V` of the article: `an affine space $A$ over $V$`, its points `p`, with `\\operatorname{vadd}(v,p)` the translate of a point by a vector and `\\operatorname{vsub}(p,q)` the vector from `q` to `p` (Mathlib `AddTorsor V A`)",
       kindOver phrase!"action set" phrase!"action sets" [clsOver 178 Q]
         "over a group `G` of the article: `an action set $X$ over $G$`, `a $G$-action set $X$` (a set with an action of `G`; Mathlib `MulAction G X`)",
       kindOver phrase!"module" phrase!"modules" [cls 24, clsOver 35 Q] "over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`)",
@@ -1387,6 +1392,10 @@ def vocab : Vocab where
         doc := "of an element of a set with an action of a group: the elements that the group moves it to (Mathlib `MulAction.orbit G x`)" },
       { name := phrase!"stabilizer of $v$", ty := P ⟶ SQ, value := .constAt 189 [P, Q],
         doc := "of an element of a set with an action of a group: the group elements that fix it, as a set (Mathlib `MulAction.stabilizer G x`)" },
+      { name := phrase!"translate by $v$ of $v$", ty := Q ⟶ P ⟶ P, value := .constAt 190 [P, Q],
+        doc := "of a point of an affine space by a vector (Mathlib `v +ᵥ p`)" },
+      { name := phrase!"vector difference of $v$ and $v$", ty := P ⟶ P ⟶ Q, value := .constAt 191 [P, Q],
+        doc := "of two points of an affine space: the vector that leads from the second to the first (Mathlib `p -ᵥ q`)" },
       { name := phrase!"boundary of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "of a subset of a topological space: the closure without the interior (Mathlib `frontier`)" },
       { name := phrase!"frontier of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "(Mathlib `frontier`)" },
       { name := phrase!"diameter of $v$", ty := SP ⟶ .real, value := .constAt 174 [P], doc := "of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set)" },
