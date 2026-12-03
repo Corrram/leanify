@@ -64,5 +64,10 @@ theorem proof19 : obligation19 := ⟨⟨⟨⟨3, by norm_num⟩, by norm_num⟩,
   unfold claim19 Leanify.Arithmetic.ack
   rw [show ⌊(2:ℝ)⌋₊ = 2 by norm_num, show ⌊(3:ℝ)⌋₊ = 3 by norm_num, show _root_.ack 2 3 = 9 by rw [ack_two]]
   norm_num⟩
+theorem proof20 : obligation20 := ⟨trivial, by
+  unfold claim20 Leanify.Arithmetic.nthPrime
+  intro x _
+  rw [not_lt]
+  exact_mod_cast (Nat.prime_nth_prime _).two_le⟩
 
 end GapNumbers.Proofs

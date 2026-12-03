@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:8eb3a13506c84a82`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:c937b99863267fe3`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 20 read from the article: 0 derived in the text from the claims they cite, 20 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 21 read from the article: 0 derived in the text from the claims they cite, 21 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 1, of which 1 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 20 of 20 are read. Of the 19 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 22 of 22 are read. Of the 21 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -32,6 +32,7 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:8eb3a13506c84a82`, e
 | lemma `primorial-five` | 90 | 1 of 1 | 1 | 1 companion proof | no proof |  |
 | lemma `jacobi-two-fifteen` | 94 | 1 of 1 | 1 | 1 companion proof | no proof |  |
 | lemma `ack-two-three` | 98 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `nth-prime` | 102 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

@@ -132,5 +132,6 @@ theorem proof84 : obligation84 := ⟨True.intro, by
 
 theorem proof85 : obligation85 := ⟨True.intro, by unfold claim85; intro G _ _ _ a; exact add_zero a⟩
 theorem proof86 : obligation86 := ⟨True.intro, by unfold claim86; intro G _ _ _ a; exact mul_one a⟩
+theorem proof87 : obligation87 := ⟨True.intro, by unfold claim87; intro X _ _ _; infer_instance⟩
 
 end GapTypes.Proofs

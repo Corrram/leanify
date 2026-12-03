@@ -2121,6 +2121,12 @@ def notionSubj (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chun
   if named then return (.app (.id w!"@the") items, rest)
   -- (at least one word before the first argument, and an argument)
   if !(items.any fun m => match m with | .text _ => false | _ => true) then none
+  -- (`the $n$th prime number`: an ordinal number first)
+  let ordinalLead := match items with
+    | .text _ :: _ => false
+    | _ :: .text w :: _ => w == w!"th" || w == w!"st" || w == w!"nd" || w == w!"rd"
+    | _ => false
+  if ordinalLead then return (.app (.id w!"@the") items, rest)
   -- (a preposition before the first argument: `the number $c$ is …` names its object)
   let before := items.takeWhile fun m => match m with | .text _ => true | _ => false
   let preps : List Codes := [w!"of", w!"between", w!"from", w!"in", w!"on", w!"at", w!"over", w!"to", w!"with", w!"by"]
@@ -6278,6 +6284,10 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
       | .m t :: .w _ :: _ =>
         if t.contains (.cmd w!"times") || (subName t && match t.head? with | some (.id [c]) => 65 ≤ c && c ≤ 90 | _ => false)
         then [.m t] else []
+      -- (`a compact $T_4$ space`: words before it)
+      | .w a :: .m t :: .w _ :: _ =>
+        if subName t && (match t.head? with | some (.id [c]) => 65 ≤ c && c ≤ 90 | _ => false)
+        then [.w a, .m t] else []
       | _ => []
     let r1 := r0.drop lead.length
     -- (`… be an integer and let $x_1,\ldots,x_n$ be …`, `… and $\lambda>0$`: the next binder)
