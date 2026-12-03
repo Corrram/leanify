@@ -78,6 +78,7 @@ tests/GapTypes/article.tex:323:81: info: claim 76: \forall X\in \mathrm{Type},\ 
 tests/GapTypes/article.tex:327:75: info: claim 77: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedAddMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\Rightarrow (\forall s\in X,\ y+s\le z+s))
 tests/GapTypes/article.tex:331:53: info: claim 78: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Semiring}(X)\land \operatorname{IsTopologicalSemiring}(X)\Rightarrow (\forall y\in X,\ y+0=y)
 tests/GapTypes/article.tex:335:60: info: claim 79: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{AddMonoid}(X)\land \operatorname{ContinuousAdd}(X)\Rightarrow (\forall y\in X,\ y+0=y)
-tests/GapTypes/article.tex: 0 definitions, 80 claims
-  results: 160 compiled, 0 failed, 0 prose (of 160)
-  all: 160 compiled, 0 failed, 0 prose (of 160)
+tests/GapTypes/article.tex:339:27: info: claim 80: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{T4Space}(X)\Rightarrow \operatorname{T3Space}(X)
+tests/GapTypes/article.tex: 0 definitions, 81 claims
+  results: 162 compiled, 0 failed, 0 prose (of 162)
+  all: 162 compiled, 0 failed, 0 prose (of 162)

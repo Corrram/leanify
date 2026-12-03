@@ -112,5 +112,6 @@ theorem proof77 : obligation77 := ⟨True.intro, by
   unfold claim77; intro M _ _ _ a b h c; exact add_le_add_left h c⟩
 theorem proof78 : obligation78 := ⟨True.intro, by unfold claim78; intro R _ _ _ a; exact add_zero a⟩
 theorem proof79 : obligation79 := ⟨True.intro, by unfold claim79; intro M _ _ _ a; exact add_zero a⟩
+theorem proof80 : obligation80 := ⟨True.intro, by unfold claim80; intro X _ _; infer_instance⟩
 
 end GapTypes.Proofs

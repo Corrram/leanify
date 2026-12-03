@@ -6274,7 +6274,10 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
     -- argument of a modifier of the vocabulary)
     let lead : List Chunk := match r0 with
       | .m t :: .p 45 :: .w _ :: _ => [.m t, .p 45]
-      | .m t :: .w _ :: _ => if t.contains (.cmd w!"times") then [.m t] else []
+      -- (`a $T_4$ space`: a letter with an index that is a modifier of the vocabulary)
+      | .m t :: .w _ :: _ =>
+        if t.contains (.cmd w!"times") || (subName t && match t.head? with | some (.id [c]) => 65 ≤ c && c ≤ 90 | _ => false)
+        then [.m t] else []
       | _ => []
     let r1 := r0.drop lead.length
     -- (`… be an integer and let $x_1,\ldots,x_n$ be …`, `… and $\lambda>0$`: the next binder)
