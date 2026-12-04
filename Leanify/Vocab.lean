@@ -771,15 +771,23 @@ def pairEntries (cs : List Nat) (G : Generic) : Generic :=
     methods := G.methods.filter fun m => men m.ty }
 
 /-- The entries about types built from two types (`TyCon.pairs`), read at the pairs of the
-type `n` that a sentence binds with each type bound before it (`classes`: of every type). -/
+type `n` that a sentence binds with each type bound before it (`classes`: of every type).
+A pair is read only where its second type has the classes that a constructor asks of its
+argument (`TyCon.argNeeds`: the index type of a matrix is a finite type), so that the
+vocabulary does not grow with every pair of types of an article. -/
 def pairsAt (V : Vocab) (classes : List (List Ty)) (n : Nat) : Vocab :=
-  let cs := (V.tycons.zipIdx.filter (·.1.pairs)).map (·.2)
+  let ps := V.tycons.zipIdx.filter (·.1.pairs)
+  let cs := ps.map (·.2)
   if cs.isEmpty then V else
   let G := V.generic
   let P := pairEntries cs G
+  let has (k c : Nat) : Bool := (classes.getD k []).any fun t => (t.conApp.map (·.1)) == some c
+  let fits (k : Nat) : Bool := ps.any fun (tc, _) => tc.argNeeds.all (has k)
   let W := (List.range n).foldl (fun (W : Vocab) m =>
-    let W := ({ W with generic := P }).instancesFor [.tvar m, .tvar n] (classes.getD m [] ++ classes.getD n [])
-    ({ W with generic := P }).instancesFor [.tvar n, .tvar m] (classes.getD n [] ++ classes.getD m [])) V
+    let W := if fits n then
+      ({ W with generic := P }).instancesFor [.tvar m, .tvar n] (classes.getD m [] ++ classes.getD n []) else W
+    if fits m then
+      ({ W with generic := P }).instancesFor [.tvar n, .tvar m] (classes.getD n [] ++ classes.getD m []) else W) V
   { W with generic := G }
 
 /-- The entries written for one type, read at the type `ty` whose structures are `cls` (a

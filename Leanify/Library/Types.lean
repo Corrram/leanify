@@ -301,7 +301,7 @@ def classes : List TyCon := [
   { name := w!"simple graph", lean := w!"SimpleGraph" }, -- 181
   { name := w!"finite type", lean := w!"Fintype" }, -- 182
   { name := w!"decidable equality", lean := w!"DecidableEq" }, -- 183
-  { name := w!"square matrix", lean := w!"Leanify.Types.SqMatrix", args := [.par 1], pairs := true }] -- 184
+  { name := w!"square matrix", lean := w!"Leanify.Types.SqMatrix", args := [.par 1], argNeeds := [182], pairs := true }] -- 184
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
