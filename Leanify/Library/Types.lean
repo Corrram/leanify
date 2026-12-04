@@ -654,7 +654,10 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (MAT ⟶ .prop, w!"\\operatorname{IsUnit}", w!"Leanify.Types.IsUnitMat", [cls 11, cls 182 Q, cls 183 Q]), -- 252
   (MAT ⟶ MAT ⟶ MAT, w!"-", w!"Leanify.Types.subMat", [cls 10]),                                           -- 253
   (MAT ⟶ MAT, w!"-", w!"Leanify.Types.negMat", [cls 10]),                                                  -- 254
-  (MAT ⟶ .real ⟶ MAT, w!"^", w!"Leanify.Types.powMat", [cls 10, cls 182 Q, cls 183 Q])]                  -- 255
+  (MAT ⟶ .real ⟶ MAT, w!"^", w!"Leanify.Types.powMat", [cls 10, cls 182 Q, cls 183 Q]),                  -- 255
+  (P ⟶ Q ⟶ Q ⟶ MAT, w!"E_{#2#3}(#1)", w!"Leanify.Types.singleOf", [cls 10, cls 183 Q]),                  -- 256
+  (MAT ⟶ MAT, w!"\\operatorname{adj}", w!"Leanify.Types.adjugateOf", [cls 11, cls 182 Q, cls 183 Q]),     -- 257
+  (MAT ⟶ POL, w!"\\chi", w!"Leanify.Types.charpolyOf", [cls 11, cls 182 Q, cls 183 Q])]                   -- 258
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
@@ -859,6 +862,8 @@ def vocab : Vocab where
       kind phrase!"commutative group" phrase!"commutative groups" [5] "(Mathlib `CommGroup`)",
       kind phrase!"ring" phrase!"rings" [10] "with a `1` (Mathlib `Ring`)",
       kind phrase!"commutative ring" phrase!"commutative rings" [11] "(Mathlib `CommRing`)",
+      kind phrase!"star ring" phrase!"star rings" [10, 93] "a ring with an involution that reverses products (Mathlib `Ring`, `StarRing`)",
+      kind phrase!"commutative star ring" phrase!"commutative star rings" [11, 93] "(Mathlib `CommRing`, `StarRing`)",
       kind phrase!"unital ring" phrase!"unital rings" [10] "a ring with a `1`, as every ring here (Mathlib `Ring`)",
       kind phrase!"field" phrase!"fields" [12] "(Mathlib `Field`)",
       kind phrase!"topological space" phrase!"topological spaces" [13] "(Mathlib `TopologicalSpace`)",
@@ -1542,6 +1547,12 @@ def vocab : Vocab where
         doc := "of a square matrix (Mathlib `A i j`)" },
       { name := phrase!"diagonal entry of $v$ at $v$", ty := MAT ⟶ Q ⟶ P, value := .constAt 245 [P, Q],
         doc := "of a square matrix (Mathlib `Matrix.diag A i`)" },
+      { name := phrase!"single-entry matrix with $v$ in row $v$ and column $v$", ty := P ⟶ Q ⟶ Q ⟶ MAT, value := .constAt 256 [P, Q],
+        doc := "the square matrix with one entry in a given place and `0` elsewhere (Mathlib `Matrix.single i j a`)" },
+      { name := phrase!"adjugate of $v$", ty := MAT ⟶ MAT, value := .constAt 257 [P, Q],
+        doc := "of a square matrix over a commutative ring: the transpose of its matrix of cofactors (Mathlib `Matrix.adjugate`)" },
+      { name := phrase!"characteristic polynomial of $v$", ty := MAT ⟶ POL, value := .constAt 258 [P, Q],
+        doc := "of a square matrix over a commutative ring: `det(xI - A)` (Mathlib `Matrix.charpoly`)" },
       { name := phrase!"Hadamard product of $v$ and $v$", ty := MAT ⟶ MAT ⟶ MAT, value := .constAt 246 [P, Q],
         doc := "of two square matrices: their entrywise product (Mathlib `Matrix.hadamard`)" },
       { name := phrase!"identity matrix over $v$ indexed by $v$", ty := SP ⟶ SQ ⟶ MAT,

@@ -2115,6 +2115,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | commutative group | (Mathlib `CommGroup`) |
 | ring | with a `1` (Mathlib `Ring`) |
 | commutative ring | (Mathlib `CommRing`) |
+| star ring | a ring with an involution that reverses products (Mathlib `Ring`, `StarRing`) |
+| commutative star ring | (Mathlib `CommRing`, `StarRing`) |
 | unital ring | a ring with a `1`, as every ring here (Mathlib `Ring`) |
 | field | (Mathlib `Field`) |
 | topological space | (Mathlib `TopologicalSpace`) |
@@ -2632,6 +2634,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | conjugate transpose of $a$ | Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α | of a square matrix over a star ring (Mathlib `Matrix.conjTranspose`) |
 | entry of $a$ in row $b$ and column $c$ | Leanify.Types.SqMatrix β α → β → β → α | of a square matrix (Mathlib `A i j`) |
 | diagonal entry of $a$ at $b$ | Leanify.Types.SqMatrix β α → β → α | of a square matrix (Mathlib `Matrix.diag A i`) |
+| single-entry matrix with $a$ in row $b$ and column $c$ | α → β → β → Leanify.Types.SqMatrix β α | the square matrix with one entry in a given place and `0` elsewhere (Mathlib `Matrix.single i j a`) |
+| adjugate of $a$ | Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α | of a square matrix over a commutative ring: the transpose of its matrix of cofactors (Mathlib `Matrix.adjugate`) |
+| characteristic polynomial of $a$ | Leanify.Types.SqMatrix β α → Polynomial α | of a square matrix over a commutative ring: `det(xI - A)` (Mathlib `Matrix.charpoly`) |
 | hadamard product of $a$ and $b$ | Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α | of two square matrices: their entrywise product (Mathlib `Matrix.hadamard`) |
 | identity matrix over $a$ indexed by $b$ | (α → Prop) → (β → Prop) → Leanify.Types.SqMatrix β α | (Mathlib `(1 : Matrix I I R)`) |
 | complete graph on $a$ | (α → Prop) → SimpleGraph α | on a type: every two distinct vertices are adjacent (Mathlib `completeGraph V`, `⊤`) |

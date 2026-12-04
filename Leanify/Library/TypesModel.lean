@@ -1,3 +1,5 @@
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Symmetric
@@ -768,6 +770,9 @@ abbrev NondegenerateMat [CommRing α] [Fintype β] (A : SqMatrix β α) : Prop :
 abbrev IsUnitMat [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := IsUnit (show Matrix β β α from A)
 abbrev subMat [Ring α] (A B : SqMatrix β α) : SqMatrix β α := A - B
 abbrev negMat [Ring α] (A : SqMatrix β α) : SqMatrix β α := -A
+abbrev singleOf [Ring α] [DecidableEq β] (a : α) (i j : β) : SqMatrix β α := Matrix.single i j a
+abbrev adjugateOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : SqMatrix β α := Matrix.adjugate A
+noncomputable abbrev charpolyOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Polynomial α := Matrix.charpoly A
 noncomputable abbrev powMat [Ring α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) (n : ℝ) : SqMatrix β α :=
   (show Matrix β β α from A) ^ ⌊n⌋₊
 

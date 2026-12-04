@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:6c47e850a919f2b7`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:d8c0e43245584dca`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 161 read from the article: 0 derived in the text from the claims they cite, 161 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 167 read from the article: 0 derived in the text from the claims they cite, 167 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 339 of 339 are read. Of the 339 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 353 of 353 are read. Of the 353 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -172,6 +172,12 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:6c47e850a919f2b7`, e
 | lemma `mat-nondegenerate` | 651 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `mat-n-det` | 655 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `mat-n-trace` | 659 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-hermitian` | 663 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-conj-conj` | 667 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-single-trace` | 671 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-charpoly-monic` | 675 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-adjugate-transpose` | 679 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mat-n-charpoly` | 683 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

@@ -309,5 +309,19 @@ theorem proof159 : obligation159 := ⟨True.intro, by
   unfold claim159; intro R _ n _ I _ _ _ A; exact Matrix.det_transpose A⟩
 theorem proof160 : obligation160 := ⟨True.intro, by
   unfold claim160; intro R _ n _ I _ _ _ A B; exact Matrix.trace_mul_comm A B⟩
+theorem proof161 : obligation161 := ⟨True.intro, by
+  unfold claim161; intro R _ _ I _ _ A h; exact h.eq⟩
+theorem proof162 : obligation162 := ⟨True.intro, by
+  unfold claim162; intro R _ _ I _ _ A; exact Matrix.conjTranspose_conjTranspose A⟩
+theorem proof163 : obligation163 := ⟨True.intro, by
+  unfold claim163; intro R _ I _ _ A a i; exact Matrix.trace_single_eq_same i a⟩
+theorem proof164 : obligation164 := ⟨True.intro, by
+  unfold claim164; intro R _ I _ _ A; exact Matrix.charpoly_monic A⟩
+theorem proof165 : obligation165 := ⟨True.intro, by
+  unfold claim165; intro R _ I _ _ A; exact (Matrix.adjugate_transpose A).symm⟩
+theorem proof166 : obligation166 := ⟨True.intro, by
+  unfold claim166; intro R _ _ n _ I _ _ h A
+  have := Matrix.charpoly_natDegree_eq_dim A
+  rw [← h, cardOf, Set.ncard_univ, Nat.card_eq_fintype_card]; exact_mod_cast this⟩
 
 end GapTypes.Proofs

@@ -991,6 +991,9 @@ example : ∀ {α : Type} {β : Type} [(CommRing α)] [(Fintype β)] [(Decidable
 example : ∀ {α : Type} {β : Type} [(Ring α)], (((Leanify.Types.SqMatrix β) α) → (((Leanify.Types.SqMatrix β) α) → ((Leanify.Types.SqMatrix β) α))) := @Leanify.Types.subMat
 example : ∀ {α : Type} {β : Type} [(Ring α)], (((Leanify.Types.SqMatrix β) α) → ((Leanify.Types.SqMatrix β) α)) := @Leanify.Types.negMat
 example : ∀ {α : Type} {β : Type} [(Ring α)] [(Fintype β)] [(DecidableEq β)], (((Leanify.Types.SqMatrix β) α) → (ℝ → ((Leanify.Types.SqMatrix β) α))) := @Leanify.Types.powMat
+example : ∀ {α : Type} {β : Type} [(Ring α)] [(DecidableEq β)], (α → (β → (β → ((Leanify.Types.SqMatrix β) α)))) := @Leanify.Types.singleOf
+example : ∀ {α : Type} {β : Type} [(CommRing α)] [(Fintype β)] [(DecidableEq β)], (((Leanify.Types.SqMatrix β) α) → ((Leanify.Types.SqMatrix β) α)) := @Leanify.Types.adjugateOf
+example : ∀ {α : Type} {β : Type} [(CommRing α)] [(Fintype β)] [(DecidableEq β)], (((Leanify.Types.SqMatrix β) α) → (Polynomial α)) := @Leanify.Types.charpolyOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1
