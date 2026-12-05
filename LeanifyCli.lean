@@ -900,6 +900,15 @@ theorem {ns}.Audit.built : Leanify.compileArticle {ns}.vocab {ns}.source = some 
   else IO.eprintln s!"leanify audit: the kernel did not confirm the compilation of {path}"
   pure code
 
+/-- A 64-bit hash of a closed term made of constants, applications and literals (the
+vocabulary as a term, for `vocab-hash`): `Expr.hash` has 32 bits. -/
+partial def exprHash64 : Lean.Expr → UInt64
+  | .app f a => mixHash (mixHash 3 (exprHash64 f)) (exprHash64 a)
+  | .const n _ => mixHash 5 (hash n)
+  | .lit (.natVal n) => mixHash 7 (hash n)
+  | .lit (.strVal t) => mixHash 11 (hash t)
+  | e => mixHash 13 e.hash
+
 def main (args : List String) : IO UInt32 := do
   match args with
   | "check" :: path :: opts =>
@@ -929,6 +938,20 @@ def main (args : List String) : IO UInt32 := do
   | "tex" :: path :: opts => texCommand path opts
   | "certify" :: path :: opts => certifyCommand path opts
   | "audit" :: path :: opts => auditCommand path opts
+  | "vocab-hash" :: lists =>
+    -- (for the keys of the audits, `audit_keys` of scripts/ci.sh: a hash of the vocabulary
+    -- `Fields.select` of each list of fields, `core` for none. The audit of an article reads
+    -- the library through this value alone.)
+    for l in lists do
+      let fs := ((l.splitOn ",").map fun n => String.ofList (n.toList.filter (· != ' '))).filter
+        fun n => n != "" && n != "core"
+      if let bad :: _ := Fields.unknown fs then
+        IO.eprintln s!"leanify vocab-hash: unknown vocabulary field {bad}"
+        return 2
+      let V := Fields.select fs
+      let e := Lean.toExpr V
+      IO.println s!"{exprHash64 e}.{e.hash}.{V.consts.length}.{V.nouns.length}.{V.generic.nouns.length} {l}"
+    pure 0
   | ["flatten", path] => flatten path none
   | ["flatten", path, out] => flatten path (some out)
   | ["--version"] => IO.println s!"leanify {Leanify.version}"; pure 0

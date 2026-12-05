@@ -44,24 +44,59 @@ articles() { for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "$
 articles_by_size() { for a in $(articles); do echo "$(wc -c < "$a") $a"; done | sort -k1,1nr -k2,2 | cut -d' ' -f2; }
 
 # The key of the audit of each article of the part: a hash of everything the audit reads,
-# which is the article, its `Compiled.lean`, the sources of Leanify that `Compiled.lean`
-# imports (the compiler and the vocabulary of the article, and what they import), the
-# checker's own source, and the pins of Lean and of the packages. One line per article:
-# `KEY ARTICLE`.
+# which is the article, its `Compiled.lean`, the sources of the compiler, the vocabulary of
+# the article (as a value: see below), the checker's own source, and the pins of Lean and of
+# the packages. One line per article: `KEY ARTICLE` (`scripts/ci.sh audit-keys` prints them).
 audit_keys() {
-  $PYTHON - "$@" <<'PY'
-import hashlib, os, re, sys
-def imports(path, seen):
+  $PYTHON - "$LEANIFY" "$@" <<'PY'
+import hashlib, os, re, subprocess, sys
+# The key of the audit of an article: what the audit reads. The kernel evaluates the compiler
+# (`Leanify/*.lean`) on the article with its vocabulary, and the library enters through that
+# vocabulary alone, a value. So for an article whose vocabulary is `Leanify.Fields.select
+# [...]` (or the core), the key has the sources of the compiler and a hash of that value
+# (`leanify vocab-hash`), not the sources of the library: a change of one field of the
+# library runs the audits of the articles that read it again, and no others. For any other
+# vocabulary, or without the checker, the key has every source that the compiled file
+# imports, as before.
+leanify, articles = sys.argv[1], sys.argv[2:]
+def imports(path, seen, library=True):
     for m in re.finditer(r'^import\s+(Leanify(?:\.\w+)*)', open(path, encoding='utf-8').read(), re.M):
         f = m.group(1).replace('.', '/') + '.lean'
+        if not library and f.startswith('Leanify/Library/'): continue
         if f not in seen and os.path.exists(f):
-            seen.add(f); imports(f, seen)
-for a in sys.argv[1:]:
+            seen.add(f); imports(f, seen, library)
+def fields(compiled):
+    """The fields of `Leanify.Fields.select [...]` if that is the article's vocabulary
+    ('core' for none), or None."""
+    text = open(compiled, encoding='utf-8').read()
+    cmd = re.search(r'^#leanify_article\s+\S+\s+"[^"]*"\s+"[^"]*"(?:\s+with\s+(\S+))?\s*$', text, re.M)
+    if not cmd: return None
+    if cmd.group(1) is None: return 'core'
+    name = cmd.group(1).split('.')[-1]
+    d = re.search(r'^def\s+\S*\b' + re.escape(name) + r'\s*:\s*Leanify\.Vocab\s*:=\s*Leanify\.Fields\.select\s*\[([^\]]*)\]\s*$'
+                  r'(?=\n\s*\n|\n[A-Za-z#/@]|\Z)', text, re.M)
+    if not d: return None
+    fs = [f.strip().strip('"') for f in d.group(1).split(',') if f.strip()]
+    return ','.join(fs) if fs and all(re.fullmatch(r'[a-z]+', f) for f in fs) else ('core' if not fs else None)
+lists = {a: fields(os.path.join(os.path.dirname(a), 'Compiled.lean')) for a in articles}
+hashes = {}
+wanted = sorted({l for l in lists.values() if l})
+if wanted and os.path.exists(leanify):
+    try:
+        out = subprocess.run([leanify, 'vocab-hash'] + wanted, capture_output=True, text=True, timeout=600)
+        if out.returncode == 0:
+            for line in out.stdout.splitlines():
+                h, l = line.split(' ', 1); hashes[l] = h
+    except Exception:
+        pass
+for a in articles:
     compiled = os.path.join(os.path.dirname(a), 'Compiled.lean')
-    seen = set(); imports(compiled, seen)
+    vocab = hashes.get(lists[a]) if lists[a] else None
+    seen = set(); imports(compiled, seen, library=vocab is None)
     h = hashlib.sha256()
     for f in ['lean-toolchain', 'lake-manifest.json', 'LeanifyCli.lean', a, compiled] + sorted(seen):
         h.update(f.encode() + b'\0' + open(f, 'rb').read() + b'\0')
+    if vocab is not None: h.update(b'vocabulary\0' + vocab.encode() + b'\0')
     print(h.hexdigest(), a)
 PY
 }
@@ -351,6 +386,7 @@ case "${1:-all}" in
   proofs) proofs;;
   audit) audit;;
   audit-list) articles_by_size | shard;;
+  audit-keys) audit_keys $(articles_by_size | shard);;
   reader) reader;;
   clean) clean;;
   quick) quick;;
