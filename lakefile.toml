@@ -416,6 +416,41 @@ srcDir = "tests"
 globs = ["GapTypes.+"]
 
 [[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# maps, orders, ideals and additive structures. One of the articles that GapTypes was split into.
+name = "GapOrder"
+srcDir = "tests"
+globs = ["GapOrder.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# ordered and topological algebra, metric spaces, groups and actions. One of the articles that GapTypes was split into.
+name = "GapAlgebra"
+srcDir = "tests"
+globs = ["GapAlgebra.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# polynomials over a ring of the article. One of the articles that GapTypes was split into.
+name = "GapPolynomials"
+srcDir = "tests"
+globs = ["GapPolynomials.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# simple graphs on a type of the article. One of the articles that GapTypes was split into.
+name = "GapGraphs"
+srcDir = "tests"
+globs = ["GapGraphs.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# square matrices over a ring of the article. One of the articles that GapTypes was split into.
+name = "GapMatrices"
+srcDir = "tests"
+globs = ["GapMatrices.+"]
+
+[[lean_lib]]
 # Entries of the fields hyperbolic, complex and combinatorics added from the ledger of what
 # Mathlib has (mathlib-gap/): inverse hyperbolic functions, the complex cosine and sine, and
 # counting functions, proved from Mathlib's lemmas.

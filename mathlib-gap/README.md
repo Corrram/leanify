@@ -49,6 +49,13 @@ The recipe of each shape is printed by `card`; the entries are the ones of the f
 `Leanify/Library/Types.lean` (classes 134–153, constants 129–143) and `Hyperbolic.lean`,
 `Complex.lean`, `Combinatorics.lean`, the tests in `tests/GapTypes` and `tests/GapNumbers`.
 
+A test article of the field `types` stays small (about 40 claims): the kernel's audit of such
+an article grows faster than the article, and one with 167 claims did not fit the memory of
+a CI runner. `tests/GapTypes` is therefore split by subject (`GapOrder`, `GapAlgebra`,
+`GapPolynomials`, `GapGraphs`, `GapMatrices`); a new subject gets a new article (a folder
+with `article.tex`, `check.args`, `Compiled.lean`, `Article.lean`, `Proofs.lean`,
+`Certified.lean` after one of these, and a `[[lean_lib]]` in `lakefile.toml`).
+
 An item is **done** when all of these hold, and the gate checks them:
 
 1. the object has a phrase in the vocabulary and its Lean name is Mathlib's (or a wrapper
