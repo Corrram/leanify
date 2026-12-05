@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""What Mathlib has and the vocabulary does not: the ledger and its summary.
+
+    python scripts/mathlib_gap.py            # run `lake exe mathlibgap` twice, then join
+    python scripts/mathlib_gap.py --reuse    # join the raw data of the last run again
+
+`lake exe mathlibgap` (MathlibGapMain.lean) writes the raw data to `.mathlib-gap/`: every
+definition, structure, class and inductive type of Mathlib's mathematical folders with the
+heads of the types of its arguments and result (`mathlib.jsonl`), and the Mathlib declarations
+that the vocabulary means (`leanify.jsonl`, from tests/ModelsCheck/Check.lean). This script
+joins them with Mathlib's curated lists (`docs/undergrad.yaml`, `docs/overview.yaml`), sorts
+every object into a shape, and writes
+
+Covered are the Mathlib declarations that the vocabulary means (with the ones that its own
+definitions are made of) and the ones that the glossary names as the notion of a phrase.
+
+* `mathlib-gap/ledger.tsv`: one row per object that is not covered, is not an instance or a
+  generated declaration, and is not blocked: its status (`open`, or what work on it recorded:
+  `done`, `stuck`, `skip`; these and the `note` survive a new run), its shape, its phrase in
+  Mathlib's lists, the classes it needs that the vocabulary does not give yet, and the nearest
+  covered object; the blocked rows, with what blocks them, are `.mathlib-gap/blocked.tsv`;
+* `docs/mathlib-gap.md`: the counts, by shape, by folder, what blocks most, the curated lists,
+  and the first open items.
+
+The shapes (docs/mathlib-gap.md says what each recipe is):
+
+* `class-prop`: a class that is a property of a type (`CompactSpace X`): an adjective of types.
+* `class-data`: a class that is a structure on a type (`Group G`): a noun of types.
+* `pred`: a property of objects (`IsCompact s`, `Nat.Prime p`): an adjective or a relation.
+* `func`: a function or a constant (`riemannZeta s`, `Real.pi`, `Matrix.det A`).
+* `method`: an operation of a class (`Inner.inner`), read on the types with the class.
+* `type`: a type built from types (`Subgroup G`, `E →L[𝕜] F`, `MeasureTheory.Measure α`) or
+  a field of one: the core cannot bind its objects yet, so these are blocked as a whole.
+
+An object is `open` when every type of its explicit arguments and of its result is one the
+core reads (READABLE below, or a type that a sentence binds), and `blocked` otherwise; `needs`
+names the types that are missing. A class that an object asks for (`[CommSemiring R]`) is
+given when the vocabulary has it or a class that gives it (`CommRing`); `classes_missing`
+names the others, which come first. Open objects are ranked by the curated lists (the
+undergraduate list, then the overview), then those with no missing class, then by how many
+statements of Mathlib mention them.
+"""
+import collections
+import csv
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(ROOT, ".mathlib-gap")
+LEDGER = os.path.join(ROOT, "mathlib-gap", "ledger.tsv")
+BLOCKED = os.path.join(RAW, "blocked.tsv")
+SUMMARY = os.path.join(ROOT, "docs", "mathlib-gap.md")
+MATHLIB = os.path.join(ROOT, ".lake", "packages", "mathlib")
+
+# The types whose objects the core reads in a sentence: numbers (as real numbers, with a
+# condition), real and complex functions, sets, finite sets, vectors (`Fin n → ℝ`), matrices,
+# polynomials, permutations, graphs on `Fin n`, points of the plane, pairs. `#` is a type that
+# a sentence binds with Mathlib's classes (`Let $G$ be a group`); `Prop` and `Type` are sorts.
+READABLE = {
+    "Real", "Nat", "Int", "Rat", "Complex", "Prop", "Type", "#",
+    "Set", "Finset", "Fin", "Prod", "Matrix", "Polynomial", "Equiv.Perm",
+    "SimpleGraph", "EuclideanSpace", "unitInterval",
+}
+
+STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run
+
+RECIPE = {
+    "class-prop": "kindAdj in Leanify/Library/Types.lean (+ a row of its class table)",
+    "class-data": "kindOf / kindOver in Leanify/Library/Types.lean (+ a row of its class table)",
+    "pred": "an adjective or relation: a constant whose meaning is the Mathlib declaration",
+    "func": "a constant (function or number) whose meaning is the Mathlib declaration",
+    "method": "a constant of the field types, written for every type with the class",
+    "type": "blocked: the core binds no objects of a type built from types",
+}
+
+# (`module` is never empty: it ends the line, so no line ends in a tab)
+COLUMNS = ["rank", "status", "shape", "name", "note", "phrase", "curated", "uses",
+           "classes", "classes_missing", "needs", "neighbour", "field", "sig", "doc", "module"]
+
+
+def run_lean():
+    os.makedirs(RAW, exist_ok=True)
+    subprocess.run(["lake", "build", "mathlibgap", "glossary"], cwd=ROOT, check=True)
+    check = os.path.join(ROOT, "tests", "ModelsCheck", "Check.lean")
+    with open(check, "w", encoding="utf-8") as f:
+        subprocess.run(["lake", "exe", "glossary", "--models"], cwd=ROOT, check=True, stdout=f)
+    # (`lake exe` gives the program the search path of the packages, on every platform)
+    subprocess.run(["lake", "exe", "mathlibgap", "leanify", check,
+                    os.path.join(RAW, "leanify.jsonl")], cwd=ROOT, check=True)
+    subprocess.run(["lake", "exe", "mathlibgap", "mathlib", os.path.join(RAW, "mathlib.jsonl")],
+                   cwd=ROOT, check=True)
+
+
+def cut(s, n):
+    return s if len(s) <= n else s[:n - 1] + "…"
+
+
+def read_jsonl(path):
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def curated_lists():
+    """name -> (list, phrase, section) from Mathlib's undergraduate list and overview."""
+    import yaml
+    out = {}
+    for list_name in ("undergrad", "overview"):
+        path = os.path.join(MATHLIB, "docs", list_name + ".yaml")
+        if not os.path.exists(path):
+            continue
+
+        def walk(x, trail):
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    walk(v, trail + [str(k)])
+            elif isinstance(x, list):
+                for v in x:
+                    walk(v, trail)
+            elif isinstance(x, str) and x and "://" not in x:
+                out.setdefault(x.strip(), (list_name, trail[-1], " / ".join(trail[:-1])))
+        with open(path, encoding="utf-8") as f:
+            walk(yaml.safe_load(f), [])
+    return out
+
+
+def implied(known, rows, classes):
+    """The classes that the known ones give: a parent of a class (`CommRing.toCommSemiring`)
+    or an instance from one class to another (`Field.toEuclideanDomain`) gives its result."""
+    edges = collections.defaultdict(set)
+    for r in rows:
+        sh = r["shape"]
+        head = sh.get("resultHead", "")
+        cls = sh.get("classes", [])
+        if head in classes and len(cls) == 1 and cls[0] in classes and cls[0] != head:
+            if all(a == "hyp" or set(a) <= {"#", "Type"} for a in sh.get("args", [])):
+                edges[cls[0]].add(head)
+    out = set(known)
+    todo = list(known)
+    while todo:
+        c = todo.pop()
+        for d in edges[c]:
+            if d not in out:
+                out.add(d)
+                todo.append(d)
+    return out
+
+
+def last(name):
+    return name.rsplit(".", 1)[-1]
+
+
+def classify(row, classes):
+    """The shape of a row, or None for what is not an object (instances, parents of classes)."""
+    sh = row["shape"]
+    if "error" in sh:
+        return None
+    kind = row["kind"]
+    result_head = sh.get("resultHead", "")
+    if last(row["name"]).startswith("inst"):
+        return None
+    if row.get("projOf") == "class":
+        if result_head in classes:   # `Ring.toSemiring`: a parent of a class
+            return None
+        if sh.get("resultIsSort") and sh.get("result") != ["Prop"]:
+            return "type"            # `Quiver.Hom`: a type of the class
+        return "method"
+    if row.get("projOf") == "structure":
+        return "type"   # a field of a structure: comes with the structure
+    if kind == "class":
+        return "class-prop" if sh.get("result") == ["Prop"] else "class-data"
+    if kind in ("structure", "inductive"):
+        return "pred" if sh.get("result") == ["Prop"] else "type"
+    # definitions
+    if result_head in classes or result_head == "Decidable":
+        return None   # an instance or a construction of one
+    if sh.get("resultIsSort"):
+        return "pred" if sh.get("result") == ["Prop"] else "type"
+    return "func"
+
+
+def main():
+    if "--reuse" not in sys.argv:
+        run_lean()
+    rows = read_jsonl(os.path.join(RAW, "mathlib.jsonl"))
+    leanify = {r["name"]: r for r in read_jsonl(os.path.join(RAW, "leanify.jsonl"))}
+    # a phrase whose meaning is the article's own definition of a notion of Mathlib says so
+    # in the glossary (`Mathlib \`Int.ModEq\``): its notion counts as covered too
+    names = {r["name"] for r in rows}
+    with open(os.path.join(ROOT, "docs", "glossary.md"), encoding="utf-8") as f:
+        for m in re.finditer(r"Mathlib(?:['’]s)? `([A-Za-z][A-Za-z0-9_.']*)", f.read()):
+            n = m.group(1).rstrip(".")
+            if n in names and n not in leanify:
+                leanify[n] = {"name": n, "field": "glossary", "via": ""}
+    curated = curated_lists()
+    # the classes: Mathlib's, and the ones of Lean's core that an instance argument names (`Mul`)
+    classes = {r["name"] for r in rows if r["kind"] == "class"}
+    for r in rows:
+        classes.update(r["shape"].get("classes", []))
+    known_classes = implied({c for c in leanify if c in classes}, rows, classes)
+    by_name = {r["name"]: r for r in rows}
+
+    # the nearest covered object: in the same module, else in the same folder
+    covered_in = collections.defaultdict(list)
+    for r in rows:
+        if r["name"] in leanify:
+            mod = r["module"]
+            covered_in[mod].append(r)
+            covered_in[mod.rsplit(".", 1)[0]].append(r)
+
+    def neighbour(r):
+        for key in (r["module"], r["module"].rsplit(".", 1)[0]):
+            cands = covered_in.get(key)
+            if cands:
+                best = max(cands, key=lambda c: c["uses"])
+                return best["name"], leanify[best["name"]]["field"]
+        return "", ""
+
+    old = {}
+    if os.path.exists(LEDGER):
+        with open(LEDGER, encoding="utf-8") as f:
+            for o in csv.DictReader(f, delimiter="\t"):
+                old[o["name"]] = o
+
+    counts = collections.Counter()          # (shape, status)
+    folders = collections.defaultdict(collections.Counter)
+    needs_all = collections.Counter()       # rows that need the type
+    needs_only = collections.Counter()      # rows that need the type and nothing else
+    ledger = []
+    for r in rows:
+        shape = classify(r, classes)
+        name = r["name"]
+        folder = ".".join(r["module"].split(".")[:2])
+        if shape is None:
+            counts[("not an object", "excluded")] += 1
+            continue
+        if name in leanify:
+            counts[(shape, "covered")] += 1
+            folders[folder]["covered"] += 1
+            continue
+        sh = r["shape"]
+        heads = set()
+        for a in sh.get("args", []):
+            if a != "hyp":
+                heads.update(a)
+        if shape in ("pred", "func", "method"):
+            heads.update(sh.get("result", []))
+        needs = sorted(h for h in heads if h not in READABLE and h != name)
+        if shape == "type":
+            status = "blocked"
+            needs = sorted(set(needs) | {name if r.get("projOf") != "structure" else name.rsplit(".", 1)[0]})
+        else:
+            status = "blocked" if needs else "open"
+        for n in needs:
+            needs_all[n] += 1
+        if len(needs) == 1:
+            needs_only[needs[0]] += 1
+        prev = old.get(name)
+        note = ""
+        if prev:
+            note = prev.get("note", "")
+            if prev.get("status") in STATUS_KEPT:
+                status = prev["status"]
+        counts[(shape, status)] += 1
+        folders[folder][status] += 1
+        cur = curated.get(name)
+        missing = [c for c in sh.get("classes", []) if c not in known_classes]
+        nb, field = neighbour(r)
+        ledger.append({
+            "status": status, "shape": shape, "name": name,
+            "phrase": cur[1] if cur else "", "curated": cur[0] if cur else "",
+            "uses": r["uses"], "module": r["module"],
+            "classes": " ".join(sh.get("classes", [])), "classes_missing": " ".join(missing),
+            "needs": " ".join(needs), "neighbour": nb, "field": field,
+            "sig": cut(sh.get("sig", ""), 200), "doc": cut(r["doc"], 200), "note": note,
+        })
+
+    weight = {"undergrad": 2, "overview": 1, "": 0}
+    ledger.sort(key=lambda x: (x["status"] != "open", -weight[x["curated"]],
+                               x["classes_missing"] != "", -x["uses"], x["name"]))
+    rank = 0
+    for x in ledger:
+        if x["status"] == "open":
+            rank += 1
+            x["rank"] = rank
+        else:
+            x["rank"] = ""
+
+    # the ledger keeps the rows that can be worked on, and the ones that work has marked; the
+    # blocked rows are regenerated with every run and stay with the raw data
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    for path, part in ((LEDGER, [x for x in ledger if x["status"] != "blocked"]),
+                       (BLOCKED, [x for x in ledger if x["status"] == "blocked"])):
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n",
+                               quoting=csv.QUOTE_MINIMAL)
+            w.writeheader()
+            for x in part:
+                w.writerow({k: str(x[k]).replace("\t", " ").replace("\n", " ") for k in COLUMNS})
+
+    # the curated lists
+    cur_rows = collections.defaultdict(collections.Counter)
+    in_ledger = {x["name"]: x["status"] for x in ledger}
+    for name, (lst, _, _) in curated.items():
+        if name in leanify:
+            cur_rows[lst]["covered"] += 1
+        elif name in in_ledger:
+            cur_rows[lst][in_ledger[name]] += 1
+        elif name in by_name:
+            cur_rows[lst]["not an object (instance)"] += 1
+        else:
+            cur_rows[lst]["theorem, or not found"] += 1
+
+    write_summary(counts, folders, needs_all, needs_only, cur_rows, ledger, len(rows),
+                  len(leanify), known_classes)
+    n_led = sum(1 for x in ledger if x["status"] != "blocked")
+    print(f"wrote {LEDGER} ({n_led} rows), {BLOCKED} ({len(ledger) - n_led} rows) and {SUMMARY}")
+
+
+def write_summary(counts, folders, needs_all, needs_only, cur_rows, ledger, n_rows, n_cov,
+                  known_classes):
+    shapes = ["class-prop", "class-data", "pred", "func", "method", "type"]
+    statuses = ["covered", "open", "blocked", "done", "stuck", "skip"]
+    L = []
+    L.append("# What Mathlib has and the vocabulary does not")
+    L.append("")
+    L.append("Generated by `python scripts/mathlib_gap.py`; do not edit by hand. The ledger is")
+    L.append("[`mathlib-gap/ledger.tsv`](../mathlib-gap/ledger.tsv), one row per object of Mathlib")
+    L.append("that the vocabulary does not mean yet. How a row is worked on is in")
+    L.append("[mathlib-gap/README.md](../mathlib-gap/README.md).")
+    L.append("")
+    L.append(f"Mathlib's mathematical folders have {n_rows} definitions, structures, classes and")
+    L.append(f"inductive types; the vocabulary means {n_cov} declarations of Mathlib (with the")
+    L.append("ones that its own definitions are made of).")
+    L.append("")
+    L.append("## By shape")
+    L.append("")
+    L.append("| Shape | " + " | ".join(statuses) + " | recipe |")
+    L.append("| --- | " + " | ".join("---:" for _ in statuses) + " | --- |")
+    for s in shapes:
+        L.append(f"| `{s}` | " + " | ".join(str(counts[(s, st)]) for st in statuses)
+                 + f" | {RECIPE[s]} |")
+    L.append("")
+    L.append(f"Left out as not objects: {counts[('not an object', 'excluded')]} instances, parents")
+    L.append("of classes and constructions of instances.")
+    L.append("")
+    L.append("## By folder of Mathlib")
+    L.append("")
+    L.append("| Folder | covered | open | blocked |")
+    L.append("| --- | ---: | ---: | ---: |")
+    for fold, c in sorted(folders.items(), key=lambda kv: -(kv[1]["open"] + kv[1]["blocked"])):
+        L.append(f"| `{fold}` | {c['covered']} | {c['open']} | {c['blocked']} |")
+    L.append("")
+    L.append("## What blocks most")
+    L.append("")
+    L.append("A type of an argument or result that the core does not read. *Alone*: the rows that")
+    L.append("this type is the only thing missing for (they open once the core reads it).")
+    L.append("")
+    L.append("| Type | rows that need it | alone |")
+    L.append("| --- | ---: | ---: |")
+    for t, k in needs_only.most_common(40):
+        L.append(f"| `{t}` | {needs_all[t]} | {k} |")
+    L.append("")
+    L.append("## Mathlib's curated lists")
+    L.append("")
+    L.append("The entries of `docs/undergrad.yaml` (the undergraduate curriculum) and")
+    L.append("`docs/overview.yaml` (the overview of Mathlib), by what they are here.")
+    L.append("")
+    kinds = ["covered", "open", "blocked", "done", "stuck", "skip", "not an object (instance)",
+             "theorem, or not found"]
+    L.append("| List | " + " | ".join(kinds) + " |")
+    L.append("| --- | " + " | ".join("---:" for _ in kinds) + " |")
+    for lst in ("undergrad", "overview"):
+        L.append(f"| {lst} | " + " | ".join(str(cur_rows[lst][k]) for k in kinds) + " |")
+    L.append("")
+    ready = sum(1 for x in ledger if x["status"] == "open" and not x["classes_missing"])
+    L.append(f"Of the open rows, {ready} ask for no class that the vocabulary does not give.")
+    L.append("")
+    L.append("## The first open rows")
+    L.append("")
+    L.append("| Rank | Name | Shape | Phrase | Uses | Classes it needs first |")
+    L.append("| ---: | --- | --- | --- | ---: | --- |")
+    for x in [x for x in ledger if x["status"] == "open"][:50]:
+        L.append(f"| {x['rank']} | `{x['name']}` | {x['shape']} | {x['phrase']} | {x['uses']} | "
+                 + " ".join(f"`{c}`" for c in x["classes_missing"].split()) + " |")
+    L.append("")
+    with open(SUMMARY, "w", encoding="utf-8") as f:
+        f.write("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

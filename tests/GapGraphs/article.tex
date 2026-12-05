@@ -1,0 +1,79 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): simple graphs on a type that the article binds (`SimpleGraph V`): adjacency, cliques, independent sets, covers, connectedness, the complete and the star graph.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (One of the articles that `tests/GapTypes` was split into: the kernel's audit of an
+% article of the field `types` grows faster than the article.)
+
+\section{Simple graphs on a type of the article}
+
+\begin{lemma}\label{graph-adj-symm}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $v,w\in V$. If $v$ is adjacent to $w$ in $G$, then $w$ is adjacent to $v$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-loopless}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $v\in V$. Then $v$ is not adjacent to $v$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-clique}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A$ be a clique in $G$ and let $B\subseteq A$. Then $B$ is a clique in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-indep}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A$ be an independent set in $G$ and let $B\subseteq A$. Then $B$ is an independent set in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-cover}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Then $V$ is a vertex cover of $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-connected}
+Let $V$ be a set and let $G$ be a simple graph on $V$. If $G$ is connected, then $G$ is preconnected.
+\end{lemma}
+
+\begin{lemma}\label{graph-complete-cmp}
+Let $V$ be a set. Then the complete graph on $V$ is complete multipartite.
+\end{lemma}
+
+\begin{lemma}\label{graph-complete-preconnected}
+Let $V$ be a set. Then the complete graph on $V$ is preconnected.
+\end{lemma}
+
+\begin{lemma}\label{graph-star}
+Let $V$ be a set and let $v\in V$. Then the star graph centred at $v$ is connected.
+\end{lemma}
+
+\begin{lemma}\label{graph-common}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $u,v,w\in V$. If $u$ lies in the set of common neighbours of $v$ and $w$ in $G$, then $v$ is adjacent to $u$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-neighbours}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $u,v\in V$. If $u$ lies in the set of neighbours of $v$ in $G$, then $v$ is adjacent to $u$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-isolated}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $v$ be an isolated vertex of $G$ and let $w\in V$. Then $v$ is not adjacent to $w$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-universal}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $v$ be a universal vertex of $G$ and let $w\in V$ with $w\neq v$. Then $v$ is adjacent to $w$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-bipartite}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A,B\subseteq V$. If $G$ is bipartite with parts $A$ and $B$, then $G$ is bipartite with parts $B$ and $A$.
+\end{lemma}
+
+\begin{lemma}\label{graph-embeddable}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Then $G$ is embeddable in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-free}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $H$ be a simple graph on $V$. If $G$ is $H$-free, then $H$ is not embeddable in $G$.
+\end{lemma}
+
+\end{document}

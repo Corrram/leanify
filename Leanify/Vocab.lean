@@ -72,6 +72,10 @@ structure Noun where
   (a predicate of its points): `fixed point of $f$` for `f\colon[0,1]\to\mathbb{R}` is a
   point of `[0,1]`. -/
   argOnDomain : Bool := false
+  /-- A second complement after the first (`square matrix over $R$ indexed by $I$`): its
+  words, in order, its type, and the relation `arg2 → ty → Prop`. A noun with it is read
+  only with both complements. -/
+  arg2 : Option (List Codes × Ty × Tm) := none
   /-- The parts that an object of the noun is given by, in the order in which an article
   names them (`a graph $G=(V,E)$`): the names of notions of the vocabulary, each with the
   object as its one variable (`vertex set of $v$`, `edge set of $v$`). A noun without parts is
@@ -335,6 +339,9 @@ structure TyCon where
   args : List Ty := []
   /-- The classes that such another type has to have (`Module K V` needs `K` to be a ring). -/
   argNeeds : List Nat := []
+  /-- A type built from two types of the article (`Matrix I I R`): the entries about it are
+  read at each pair of types that the article binds, from the second of them on. -/
+  pairs : Bool := false
   doc : String := ""
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
@@ -363,7 +370,8 @@ namespace Generic
 their constants by `fc`. -/
 def map (ty : Ty → Ty) (tm : Tm → Tm) (fc : Nat → Nat) (G : Generic) : Generic :=
   let noun (n : Noun) : Noun :=
-    { n with ty := ty n.ty, pred := tm n.pred, arg := n.arg.map fun (ws, t, r) => (ws, ty t, tm r) }
+    { n with ty := ty n.ty, pred := tm n.pred, arg := n.arg.map fun (ws, t, r) => (ws, ty t, tm r),
+             arg2 := n.arg2.map fun (ws, t, r) => (ws, ty t, tm r) }
   let mod (m : Modifier) : Modifier := { m with ty := ty m.ty, pred := tm m.pred }
   { kinds := G.kinds.map noun
     kindMods := G.kindMods.map mod
@@ -735,8 +743,10 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
     adjectives := V.adjectives ++ (G.adjectives.filter fun a => ok [a.ty] [a.pred]).map fun a =>
       { a with ty := it a.ty, pred := im a.pred }
     nouns := V.nouns ++ (G.nouns.filter fun n =>
-        ok ([n.ty] ++ (n.arg.map fun a => [a.2.1]).getD []) ([n.pred] ++ (n.arg.map fun a => [a.2.2]).getD [])).map fun n =>
-      { n with ty := it n.ty, pred := im n.pred, arg := n.arg.map fun (ws, t, r) => (ws, it t, im r) }
+        ok ([n.ty] ++ (n.arg.map fun a => [a.2.1]).getD [] ++ (n.arg2.map fun a => [a.2.1]).getD [])
+          ([n.pred] ++ (n.arg.map fun a => [a.2.2]).getD [] ++ (n.arg2.map fun a => [a.2.2]).getD [])).map fun n =>
+      { n with ty := it n.ty, pred := im n.pred, arg := n.arg.map fun (ws, t, r) => (ws, it t, im r),
+               arg2 := n.arg2.map fun (ws, t, r) => (ws, it t, im r) }
     mods := V.mods ++ (G.mods.filter fun m => ok [m.ty] [m.pred]).map fun m =>
       { m with ty := it m.ty, pred := im m.pred }
     notions := V.notions ++ (G.notions.filter fun n => ok [n.ty] ([n.value] ++ n.doms.filterMap id)).map fun n =>
@@ -746,6 +756,39 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
       if ((V.consts[m.const]?).map Ty.hasPar).getD false then some (it m.ty, m.op, ts) else none
     symbols := V.symbols ++ (G.symbols.filter fun s => ok [s.ty] (s.doms.filterMap id)).map fun s =>
       { s with ty := it s.ty, doms := s.doms.map (·.map im) } }
+
+/-- The entries of `G` about a type built from two types (`TyCon.pairs`, the classes `cs`). -/
+def pairEntries (cs : List Nat) (G : Generic) : Generic :=
+  let rec men : Ty → Bool
+    | .tcon c => cs.contains c
+    | .tapp f a => men f || men a
+    | .fn a b => men a || men b
+    | _ => false
+  { nouns := G.nouns.filter fun n => men n.ty
+    mods := G.mods.filter fun m => men m.ty || m.pred.anyTy men
+    adjectives := G.adjectives.filter fun a => men a.ty
+    notions := G.notions.filter fun n => men n.ty
+    methods := G.methods.filter fun m => men m.ty }
+
+/-- The entries about types built from two types (`TyCon.pairs`), read at the pairs of the
+type `n` that a sentence binds with each type bound before it (`classes`: of every type).
+A pair is read only where its second type has the classes that a constructor asks of its
+argument (`TyCon.argNeeds`: the index type of a matrix is a finite type), so that the
+vocabulary does not grow with every pair of types of an article. -/
+def pairsAt (V : Vocab) (classes : List (List Ty)) (n : Nat) : Vocab :=
+  let ps := V.tycons.zipIdx.filter (·.1.pairs)
+  let cs := ps.map (·.2)
+  if cs.isEmpty then V else
+  let G := V.generic
+  let P := pairEntries cs G
+  let has (k c : Nat) : Bool := (classes.getD k []).any fun t => (t.conApp.map (·.1)) == some c
+  let fits (k : Nat) : Bool := ps.any fun (tc, _) => tc.argNeeds.all (has k)
+  let W := (List.range n).foldl (fun (W : Vocab) m =>
+    let W := if fits n then
+      ({ W with generic := P }).instancesFor [.tvar m, .tvar n] (classes.getD m [] ++ classes.getD n []) else W
+    if fits m then
+      ({ W with generic := P }).instancesFor [.tvar n, .tvar m] (classes.getD n [] ++ classes.getD m []) else W) V
+  { W with generic := G }
 
 /-- The entries written for one type, read at the type `ty` whose structures are `cls` (a
 type that a sentence binds, with the classes of its noun). -/

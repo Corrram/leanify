@@ -1,0 +1,87 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): square matrices over a ring, indexed by a finite type or of a given size (`Matrix I I R`): determinant, trace, transpose, Hermitian matrices, the adjugate and the characteristic polynomial.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (One of the articles that `tests/GapTypes` was split into: the kernel's audit of an
+% article of the field `types` grows faster than the article.)
+
+\section{Square matrices over a ring of the article}
+
+\begin{lemma}\label{mat-det-mul}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. Then the determinant of $AB$ equals the determinant of $A$ times the determinant of $B$.
+\end{lemma}
+
+\begin{lemma}\label{mat-trace-add}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. Then the trace of $A+B$ equals the trace of $A$ plus the trace of $B$.
+\end{lemma}
+
+\begin{lemma}\label{mat-det-transpose}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. Then the determinant of the transpose of $A$ equals the determinant of $A$.
+\end{lemma}
+
+\begin{lemma}\label{mat-diag-symm}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. If $A$ is diagonal, then $A$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{mat-transpose}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. Then $(A^\top)^\top=A$.
+\end{lemma}
+
+\begin{lemma}\label{mat-trace-comm}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. Then the trace of $AB$ equals the trace of $BA$.
+\end{lemma}
+
+\begin{lemma}\label{mat-diag-entry}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. Let $i\in I$. Then the diagonal entry of $A$ at $i$ equals the entry of $A$ in row $i$ and column $i$.
+\end{lemma}
+
+\begin{lemma}\label{mat-hadamard}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. Then the Hadamard product of $A$ and $B$ equals the Hadamard product of $B$ and $A$.
+\end{lemma}
+
+\begin{lemma}\label{mat-invertible}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. If $A$ is invertible, then $A^\top$ is invertible.
+\end{lemma}
+
+\begin{lemma}\label{mat-nondegenerate}
+Let $R$ be an integral domain, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is invertible, then $A$ is nondegenerate.
+\end{lemma}
+
+\begin{lemma}\label{mat-n-det}
+Let $R$ be a commutative ring and let $n\ge1$ be an integer. Let $A$ be an $n\times n$ matrix over $R$. Then the determinant of the transpose of $A$ equals the determinant of $A$.
+\end{lemma}
+
+\begin{lemma}\label{mat-n-trace}
+Let $R$ be a commutative ring and let $n\ge1$ be an integer. Let $A$ be an $n\times n$ matrix over $R$ and let $B$ be an $n\times n$ matrix over $R$. Then the trace of $AB$ equals the trace of $BA$.
+\end{lemma}
+
+\begin{lemma}\label{mat-hermitian}
+Let $R$ be a star ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is Hermitian, then the conjugate transpose of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{mat-conj-conj}
+Let $R$ be a star ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Then the conjugate transpose of the conjugate transpose of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{mat-single-trace}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $a\in R$ and let $i\in I$. Then the trace of the single-entry matrix with $a$ in row $i$ and column $i$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{mat-charpoly-monic}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Then the characteristic polynomial of $A$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{mat-adjugate-transpose}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Then the adjugate of the transpose of $A$ equals the transpose of the adjugate of $A$.
+\end{lemma}
+
+\begin{lemma}\label{mat-n-charpoly}
+Let $R$ be an integral domain and let $n\ge1$ be an integer. Let $A$ be an $n\times n$ matrix over $R$. Then the degree of the characteristic polynomial of $A$ equals $n$.
+\end{lemma}
+
+\end{document}

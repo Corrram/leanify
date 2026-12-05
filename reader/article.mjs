@@ -302,6 +302,15 @@ export function parseArticle(source,bibliography='',{referenceChoices={}}={}) {
           const caption=env.body.match(/\\caption\{/);
           block={kind:'table',number:String(++table),rows:tableRows(tabular.body.slice(args.end)),
             caption:caption?brace(env.body,caption.index+caption[0].length-1).value:''};
+        } else if(env.kind==='frontmatter') {
+          // the front matter of a journal's class (elsarticle): title and author are the
+          // article's, wherever they stand; of the rest, the abstract is shown
+          const inner=env.body.indexOf('\\begin{abstract}');
+          if(inner<0)block={kind:'comment'};
+          else{
+            const abs=environment(env.body,inner),bodyOffset=base+start+text.slice(start,at).indexOf(env.body);
+            block={kind:'abstract',title:'',children:parse(abs.body,bodyOffset+env.body.indexOf(abs.body,inner))};
+          }
         } else if(env.kind==='comment') {
           block={kind:'comment'};
         } else if(env.kind==='enumerate'||env.kind==='itemize') {
@@ -421,7 +430,7 @@ export function renderArticle(article,{annotations={},evidence={},definitions={}
   const authorNotes=[];let inAuthor=false;
   function inline(tex) {
     let out='',at=0;
-    const simple={'maketitle':'','tableofcontents':'','@':'','centering':'','small':'','normalsize':'','footnotesize':'','scriptsize':'','large':'','Large':'','LARGE':'','huge':'','Huge':'','bfseries':'','raggedright':'','itshape':'','upshape':'','em':'','par':'<br>','noindent':'','smallskip':'','medskip':'','bigskip':'','nopagebreakhere':'','leavevmode':'', 'qedhere':'','newblock':' ','DOIprefix':'doi:','URLprefix':'URL: ','ArXivprefix':'arXiv:','newpage':'<span class="article-page-break" style="break-after:page"></span>','ss':'ß','SS':'ẞ','ae':'æ','AE':'Æ','oe':'œ','OE':'Œ','o':'ø','O':'Ø','l':'ł','L':'Ł','clearpage':'<span class="article-page-break" style="break-after:page"></span>' };
+    const simple={'maketitle':'','LaTeX':'LaTeX','TeX':'TeX','normalcolor':'','tableofcontents':'','@':'','centering':'','small':'','normalsize':'','footnotesize':'','scriptsize':'','large':'','Large':'','LARGE':'','huge':'','Huge':'','bfseries':'','raggedright':'','itshape':'','upshape':'','em':'','par':'<br>','noindent':'','smallskip':'','medskip':'','bigskip':'','nopagebreakhere':'','leavevmode':'', 'qedhere':'','newblock':' ','DOIprefix':'doi:','URLprefix':'URL: ','ArXivprefix':'arXiv:','newpage':'<span class="article-page-break" style="break-after:page"></span>','ss':'ß','SS':'ẞ','ae':'æ','AE':'Æ','oe':'œ','OE':'Œ','o':'ø','O':'Ø','l':'ł','L':'Ł','clearpage':'<span class="article-page-break" style="break-after:page"></span>' };
     while(at<tex.length) {
       if(tex[at]==='$') {const delimiter=tex.startsWith('$$',at)?'$$':'$';const end=tex.indexOf(delimiter,at+delimiter.length);if(end<0)throw new Error('Unclosed inline math');out+=m(tex.slice(at+delimiter.length,end),delimiter==='$$');at=end+delimiter.length;continue;}
       if(tex.startsWith('\\(',at)){const end=tex.indexOf('\\)',at+2);if(end<0)throw new Error('Unclosed inline math');out+=m(tex.slice(at+2,end));at=end+2;continue;}

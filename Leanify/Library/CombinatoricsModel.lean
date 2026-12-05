@@ -4,6 +4,8 @@ import Mathlib.Combinatorics.Enumerative.Bell
 import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.Combinatorics.Derangements.Finite
+import Mathlib.Data.Nat.Choose.Central
+import Mathlib.Data.Nat.Factorial.DoubleFactorial
 import Leanify.Denote
 
 /-! # The meaning of the combinatorics vocabulary
@@ -33,5 +35,17 @@ noncomputable def stirling2 (n k : ℝ) : ℝ := (Nat.stirlingSecond ⌊n⌋₊ 
 
 /-- The unsigned Stirling number of the first kind. -/
 noncomputable def stirling1 (n k : ℝ) : ℝ := (Nat.stirlingFirst ⌊n⌋₊ ⌊k⌋₊ : ℝ)
+
+/-- The central binomial coefficient `\binom{2n}{n}`. -/
+noncomputable def centralBinom (n : ℝ) : ℝ := (Nat.centralBinom ⌊n⌋₊ : ℝ)
+
+/-- The double factorial `n!!`. -/
+noncomputable def doubleFactorial (n : ℝ) : ℝ := (Nat.doubleFactorial ⌊n⌋₊ : ℝ)
+
+/-- The falling factorial `n (n-1) ⋯ (n-k+1)`. -/
+noncomputable def descFactorial (n k : ℝ) : ℝ := (Nat.descFactorial ⌊n⌋₊ ⌊k⌋₊ : ℝ)
+
+/-- The rising factorial `n (n+1) ⋯ (n+k-1)`. -/
+noncomputable def ascFactorial (n k : ℝ) : ℝ := (Nat.ascFactorial ⌊n⌋₊ ⌊k⌋₊ : ℝ)
 
 end Leanify.Combinatorics

@@ -116,7 +116,7 @@ def classes : List TyCon := [
   { name := w!"finite", lean := w!"Finite", prop := true },                                              -- 21
   { name := w!"infinite", lean := w!"Infinite", prop := true },                                          -- 22
   { name := w!"numerals", lean := w!"NatCast", numerals := [2] },                                        -- 23
-  { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9], carried := [.add] },               -- 24
+  { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9, 169, 168], carried := [.add] },          -- 24
   { name := w!"norm", lean := w!"Norm" },                                                                -- 25
   { name := w!"normed group", lean := w!"NormedAddCommGroup", gives := [24, 15, 25] },                   -- 26
   { name := w!"normed space", lean := w!"NormedSpace", args := [.real], needs := [26] },                 -- 27
@@ -245,12 +245,75 @@ def classes : List TyCon := [
   -- (a type whose elements are objects of another type: a set of objects as a domain)
   { name := w!"domain", lean := w!"Leanify.Types.Incl", args := [.par 1] },                              -- 132
   -- (the product of two types: a type with two projections and a pairing)
-  { name := w!"product", lean := w!"Leanify.Types.Pairs", args := [.par 1, .par 2] }]                    -- 133
+  { name := w!"product", lean := w!"Leanify.Types.Pairs", args := [.par 1, .par 2] },                   -- 133
+  -- (more properties of a topological space, and of an ordered set: mathlib-gap/ledger.tsv)
+  { name := w!"sequential", lean := w!"SequentialSpace", needs := [13], prop := true },                  -- 134
+  { name := w!"totally separated", lean := w!"TotallySeparatedSpace", needs := [13], prop := true },     -- 135
+  { name := w!"extremally disconnected", lean := w!"ExtremallyDisconnected", needs := [13], prop := true }, -- 136
+  { name := w!"perfectly normal", lean := w!"PerfectlyNormalSpace", needs := [13], prop := true },       -- 137
+  { name := w!"T3", lean := w!"T3Space", needs := [13], prop := true },                                  -- 138
+  { name := w!"T4", lean := w!"T4Space", needs := [13], prop := true },                                  -- 139
+  { name := w!"quasi-sober", lean := w!"QuasiSober", needs := [13], prop := true },                      -- 140
+  { name := w!"well-founded", lean := w!"WellFoundedLT", needs := [31], prop := true },                  -- 141
+  -- (more structures)
+  { name := w!"semiring", lean := w!"Semiring", gives := [3, 6, 7, 23], carried := [.add, .mul] },        -- 142
+  { name := w!"commutative semiring", lean := w!"CommSemiring", gives := [142, 80], carried := [.add, .mul] }, -- 143
+  { name := w!"uniform space", lean := w!"UniformSpace", gives := [13] },                                -- 144
+  { name := w!"nontrivially normed field", lean := w!"NontriviallyNormedField", gives := [39] },          -- 145
+  { name := w!"complete linear order", lean := w!"CompleteLinearOrder", gives := [34, 83] },             -- 146
+  -- (no noun names it yet: `boolean ring` would win over an article's own `boolean`, tests/TypeDefs)
+  { name := w!"boolean ring", lean := w!"BooleanRing", gives := [10], carried := [.add, .mul] },          -- 147
+  { name := w!"semifield", lean := w!"Semifield", gives := [143, 2], carried := [.add, .mul] },           -- 148
+  { name := w!"join-semilattice", lean := w!"SemilatticeSup", gives := [33] },                           -- 149
+  { name := w!"meet-semilattice", lean := w!"SemilatticeInf", gives := [33] },                           -- 150
+  { name := w!"normed commutative ring", lean := w!"NormedCommRing", gives := [91, 11] },                -- 151
+  { name := w!"commutative monoid with zero", lean := w!"CommMonoidWithZero", gives := [80, 7] },        -- 152
+  { name := w!"GCD monoid", lean := w!"GCDMonoid", needs := [152] },                                    -- 153
+  -- (batch 2 of mathlib-gap/ledger.tsv)
+  { name := w!"noetherian module", lean := w!"IsNoetherian", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- 154
+  { name := w!"artinian module", lean := w!"IsArtinian", args := [.par 1], needs := [35], argNeeds := [10], prop := true },     -- 155
+  { name := w!"empty", lean := w!"IsEmpty", prop := true },                                              -- 156
+  { name := w!"standard Borel", lean := w!"StandardBorelSpace", needs := [85], prop := true },           -- 157
+  { name := w!"Borel", lean := w!"BorelSpace", needs := [13, 85], prop := true },                        -- 158
+  { name := w!"topological monoid", lean := w!"ContinuousMul", needs := [13, 0], prop := true },       -- 159
+  -- (batch 5)
+  { name := w!"without zero divisors", lean := w!"NoZeroDivisors", needs := [0, 7], prop := true },     -- 160
+  { name := w!"without maximal elements", lean := w!"NoMaxOrder", needs := [31], prop := true },        -- 161
+  { name := w!"without minimal elements", lean := w!"NoMinOrder", needs := [31], prop := true },        -- 162
+  { name := w!"order-closed", lean := w!"OrderClosedTopology", needs := [13, 32], prop := true },      -- 163
+  { name := w!"directed", lean := w!"IsDirectedOrder", needs := [30], prop := true },
+  { name := w!"successor order", lean := w!"SuccOrder", needs := [32] },                                -- 165
+  { name := w!"predecessor order", lean := w!"PredOrder", needs := [32] },                              -- 166
+  { name := w!"additive monoid", lean := w!"AddMonoid", gives := [6, 7], carried := [.add] },           -- 167
+  { name := w!"additive group", lean := w!"AddGroup", gives := [167, 8, 9], carried := [.add] },        -- 168
+  { name := w!"additive commutative monoid", lean := w!"AddCommMonoid", gives := [167], carried := [.add] },
+  { name := w!"ordered semiring", lean := w!"IsOrderedRing", needs := [142, 33], prop := true },       -- 170
+  { name := w!"ordered additive monoid", lean := w!"IsOrderedAddMonoid", needs := [169, 33], prop := true },
+  { name := w!"topological additive monoid", lean := w!"ContinuousAdd", needs := [13, 6], prop := true }, -- 172
+  { name := w!"topological semiring", lean := w!"IsTopologicalSemiring", needs := [13, 142], prop := true }, -- 173
+  { name := w!"ordered monoid", lean := w!"IsOrderedMonoid", needs := [80, 33], prop := true },          -- 174
+  { name := w!"ordered cancellative additive monoid", lean := w!"IsOrderedCancelAddMonoid", needs := [169, 33], prop := true }, -- 175
+  { name := w!"uniform additive group", lean := w!"IsUniformAddGroup", needs := [144, 168], prop := true }, -- 176
+  { name := w!"uniform group", lean := w!"IsUniformGroup", needs := [144, 4], prop := true }, -- 177
+  { name := w!"group action", lean := w!"MulAction", args := [.par 1], argNeeds := [4] }, -- 178
+  { name := w!"affine space", lean := w!"AddTorsor", args := [.par 1], argNeeds := [168] }, -- 179
+  { name := w!"polynomial", lean := w!"Polynomial", needs := [10] }, -- 180
+  { name := w!"simple graph", lean := w!"SimpleGraph" }, -- 181
+  { name := w!"finite type", lean := w!"Fintype" }, -- 182
+  { name := w!"decidable equality", lean := w!"DecidableEq" }, -- 183
+  { name := w!"square matrix", lean := w!"Leanify.Types.SqMatrix", args := [.par 1], argNeeds := [182], pairs := true }] -- 184
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
 /-- The topologies on the type. -/
 abbrev TOP : Ty := cls 13
+/-- The polynomials over the type, a ring (Mathlib `Polynomial R`). -/
+abbrev POL : Ty := cls 180
+/-- The simple graphs on the type (Mathlib `SimpleGraph V`). -/
+abbrev GR : Ty := cls 181
+/-- The square matrices over the type `par 0`, a ring, with rows and columns indexed by the
+type `par 1` (Mathlib `Matrix I I R`). -/
+abbrev MAT : Ty := .tapp (.tapp (.tcon 184) Q) P
 /-- A class over the real numbers at the type `t`: `NormedSpace ℝ t`. -/
 def clsR (c : Nat) (t : Ty := .par 0) : Ty := .tapp (.tapp (.tcon c) .real) t
 /-- A class over the type `s` of the article at the type `t`: `Module K V`. -/
@@ -290,7 +353,7 @@ def structures : List (Nat × Codes) := [
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
-def table : List (Ty × Codes × Codes × List Ty) := [
+def table1 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ P, w!"\\cdot", w!"Leanify.Types.mul", [cls 0]),                                   -- 0
   (P ⟶ P, w!"#^{-1}", w!"Leanify.Types.inv", [cls 2]),                                        -- 1
   (P ⟶ .real ⟶ P, w!"^", w!"Leanify.Types.npow", [cls 3]),                                    -- 2
@@ -450,7 +513,155 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (RP ⟶ .prop, w!"\\operatorname{StrictOrder}", w!"Leanify.Types.IsStrictOrderRel", []),                        -- 126
   -- (the sum and the product of real numbers over the elements of a finite set)
   (SP ⟶ (P ⟶ .real) ⟶ .real, w!"\\sum_{#1}#2", w!"Leanify.Types.sumOver", []),                                  -- 127
-  (SP ⟶ (P ⟶ .real) ⟶ .real, w!"\\prod_{#1}#2", w!"Leanify.Types.prodOver", [])]                                -- 128
+  (SP ⟶ (P ⟶ .real) ⟶ .real, w!"\\prod_{#1}#2", w!"Leanify.Types.prodOver", []),                               -- 128
+  -- (more properties of the subsets of a topological space, and the component of a point)
+  (SP ⟶ .prop, w!"\\operatorname{PathConnected}", w!"IsPathConnected", [cls 13]),                                -- 129
+  (SP ⟶ .prop, w!"\\operatorname{G_\\delta}", w!"IsGδ", [cls 13]),                                                -- 130
+  (SP ⟶ .prop, w!"\\operatorname{Meagre}", w!"IsMeagre", [cls 13]),                                              -- 131
+  (SP ⟶ .prop, w!"\\operatorname{Irreducible}", w!"IsIrreducible", [cls 13]),                                    -- 132
+  (SP ⟶ .prop, w!"\\operatorname{TotallyDisconnected}", w!"IsTotallyDisconnected", [cls 13]),                    -- 133
+  (P ⟶ SP, w!"\\operatorname{cc}", w!"connectedComponent", [cls 13]),                                           -- 134
+  -- (of the elements of a ring with a star)
+  (P ⟶ .prop, w!"\\operatorname{SelfAdjoint}", w!"Leanify.Types.IsSelfAdjointOf", [cls 10, cls 93]),                             -- 135
+  (P ⟶ .prop, w!"\\operatorname{StarNormal}", w!"Leanify.Types.IsStarNormalOf", [cls 10, cls 93]),                               -- 136
+  -- (more maps between topological spaces)
+  (PQ ⟶ .prop, w!"\\operatorname{OpenEmbedding}", w!"Topology.IsOpenEmbedding", [cls 13, cls 13 Q]),            -- 137
+  (PQ ⟶ .prop, w!"\\operatorname{ClosedEmbedding}", w!"Topology.IsClosedEmbedding", [cls 13, cls 13 Q]),        -- 138
+  (PQ ⟶ .prop, w!"\\operatorname{QuotientMap}", w!"Topology.IsQuotientMap", [cls 13, cls 13 Q]),                -- 139
+  (PQ ⟶ .prop, w!"\\operatorname{ProperMap}", w!"IsProperMap", [cls 13, cls 13 Q]),                             -- 140
+  (PQ ⟶ .prop, w!"\\operatorname{LocalHomeomorph}", w!"IsLocalHomeomorph", [cls 13, cls 13 Q]),                 -- 141
+  -- (the greatest common divisor and the least common multiple in a GCD monoid)
+  (P ⟶ P ⟶ P, w!"\\gcd", w!"Leanify.Types.gcdOf", [cls 152, cls 153]),                                                -- 142
+  (P ⟶ P ⟶ P, w!"\\operatorname{lcm}", w!"Leanify.Types.lcmOf", [cls 152, cls 153]),                                 -- 143
+  -- (batch 2: maximal and minimal elements)
+  (P ⟶ .prop, w!"\\operatorname{IsMax}", w!"IsMax", [cls 30]),                                                     -- 144
+  (P ⟶ .prop, w!"\\operatorname{IsMin}", w!"IsMin", [cls 30]),                                                     -- 145
+  -- (batch 4: upper and lower sets, directed sets, inducing and measurable embeddings, the support)
+  (SP ⟶ .prop, w!"\\operatorname{UpperSet}", w!"IsUpperSet", [cls 30]),                                           -- 146
+  (SP ⟶ .prop, w!"\\operatorname{LowerSet}", w!"IsLowerSet", [cls 30]),                                           -- 147
+  (SP ⟶ .prop, w!"\\operatorname{Directed}", w!"Leanify.Types.IsDirectedSetOf", [cls 30]),                         -- 148
+  (PQ ⟶ .prop, w!"\\operatorname{Inducing}", w!"Topology.IsInducing", [cls 13, cls 13 Q]),                        -- 149
+  (PQ ⟶ .prop, w!"\\operatorname{MeasurableEmbedding}", w!"MeasurableEmbedding", [cls 85, cls 85 Q]),             -- 150
+  ((P ⟶ .real) ⟶ SP, w!"\\operatorname{supp}", w!"Leanify.Types.supportOf", []),                                         -- 151
+  -- (maps on a set: injective on it, into, onto)
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{InjOn}", w!"Set.InjOn", []),                                               -- 152
+  (PQ ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{SurjOn}", w!"Set.SurjOn", []),                                         -- 153
+  (PQ ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{BijOn}", w!"Set.BijOn", []),                                         -- 154
+  (PQ ⟶ .prop, w!"\\operatorname{StronglyMeasurable}", w!"Leanify.Types.IsStronglyMeasurableMap", [cls 85, cls 13 Q]),  -- 155
+  (P ⟶ P, w!"\\operatorname{succ}", w!"Order.succ", [cls 32, cls 165]),                                           -- 156
+  (P ⟶ P, w!"\\operatorname{pred}", w!"Order.pred", [cls 32, cls 166]),                                       -- 157
+  (SP ⟶ .prop, w!"\\operatorname{AddThreeAPFree}", w!"Leanify.Types.IsAddThreeAPFree", [cls 24]),      -- 158
+  (SP ⟶ SP, w!"\\sqrt{#}", w!"Leanify.Types.radicalOf", [cls 11]),                                         -- 159
+  (SP ⟶ SP, w!"\\operatorname{Jac}(#)", w!"Leanify.Types.jacobsonOf", [cls 11]),                          -- 160
+  (SP ⟶ SP ⟶ SP, w!"#1 + #2", w!"Leanify.Types.idealSumOf", [cls 11]),                                      -- 161
+  (SP ⟶ SP ⟶ SP, w!"#1 \\cdot #2", w!"Leanify.Types.idealProdOf", [cls 11]),                                -- 162
+  (SP ⟶ SP, w!"#^{\\perp}", w!"Leanify.Types.orthComplementOf", [cls 26, clsR 28]),                     -- 163
+  (P ⟶ P ⟶ SP, w!"[#1, #2]", w!"Set.Icc", [cls 32]),                                                     -- 164
+  (P ⟶ P ⟶ SP, w!"(#1, #2)", w!"Set.Ioo", [cls 32]),                                                    -- 165
+  (P ⟶ P ⟶ .prop, w!"\\sim", w!"Associated", [cls 3]),                                                  -- 166
+  (SP ⟶ .prop, w!"\\operatorname{Subsingleton}", w!"Set.Subsingleton", []),                                -- 167
+  (SP ⟶ SP ⟶ SP, w!"#1 \\triangle #2", w!"Leanify.Types.symmDiffOf", []),                                  -- 168
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsCompl}", w!"Leanify.Types.IsComplOf", []),                                      -- 169
+  (SP ⟶ .prop, w!"\\operatorname{Convex}", w!"Leanify.Types.IsConvexSet", [cls 26, clsR 27]),                  -- 170
+  (SP ⟶ SP, w!"\\operatorname{ext}", w!"Leanify.Types.extremePointsOf", [cls 26, clsR 27]),                     -- 171
+  (SP ⟶ SP, w!"\\operatorname{conv}", w!"Leanify.Types.convexHullOf", [cls 26, clsR 27]),                      -- 172
+  (SP ⟶ SP, w!"\\partial", w!"frontier", [cls 13]),                                                       -- 173
+  (SP ⟶ .real, w!"\\operatorname{diam}", w!"Leanify.Types.diamOf", [cls 15]),                                      -- 174
+  (P ⟶ SP, w!"\\operatorname{C}", w!"Leanify.Types.centralizerOf", [cls 4]),                             -- 175
+  (SP ⟶ SP, w!"#^{c}", w!"Leanify.Types.complOf", []),                                                    -- 176
+  (SP ⟶ SP, w!"\\operatorname{N}", w!"Leanify.Types.normalizerOf", [cls 4]),                              -- 177
+  (P ⟶ SP, w!"\\operatorname{cl}_{conj}", w!"Leanify.Types.conjClassOf", [cls 4]),                       -- 178
+  (P ⟶ SP, w!"\\langle #\\rangle", w!"Leanify.Types.cyclicSubgroupOf", [cls 4]),                         -- 179
+  (P ⟶ SP, w!"(#)", w!"Leanify.Types.principalIdealOf", [cls 11]),                                     -- 180
+  (SP ⟶ .prop, w!"\\operatorname{Bounded}", w!"Leanify.Types.IsBoundedSet", [cls 15]),                    -- 181
+  (P ⟶ .real ⟶ SP, w!"B(#1,#2)", w!"Leanify.Types.openBallOf", [cls 15]),                                -- 182
+  (P ⟶ .real ⟶ SP, w!"\\overline{B}(#1,#2)", w!"Leanify.Types.closedBallOf", [cls 15]),                  -- 183
+  (SP ⟶ .prop, w!"\\operatorname{TotallyBounded}", w!"Leanify.Types.IsTotallyBoundedSet", [cls 15]),   -- 184
+  (SP ⟶ .prop, w!"\\operatorname{Complete}", w!"Leanify.Types.IsCompleteSet", [cls 15]),               -- 185
+  (SP ⟶ SP, w!"\\operatorname{Inv}", w!"Leanify.Types.invSetOf", [cls 4]),                              -- 186
+  (Q ⟶ P ⟶ P, w!"\\cdot", w!"Leanify.Types.actOf", [cls 4 Q, clsOver 178 Q]),                          -- 187
+  (P ⟶ SP, w!"\\operatorname{Orb}", w!"Leanify.Types.orbitOf", [cls 4 Q, clsOver 178 Q]),             -- 188
+  (P ⟶ SQ, w!"\\operatorname{Stab}", w!"Leanify.Types.stabilizerOf", [cls 4 Q, clsOver 178 Q]),       -- 189
+  (Q ⟶ P ⟶ P, w!"\\operatorname{vadd}", w!"Leanify.Types.vaddOf", [cls 168 Q, clsOver 179 Q]),                   -- 190
+  (P ⟶ P ⟶ Q, w!"\\operatorname{vsub}", w!"Leanify.Types.vsubOf", [cls 168 Q, clsOver 179 Q])]
+
+/-- The constants from 192 on (one list literal of all of them is too deep for the code
+generator). -/
+def table2 : List (Ty × Codes × Codes × List Ty) := [
+  -- (batch 23: polynomials over a ring that the article binds, `cls 180` at the ring)
+  (POL ⟶ .prop, w!"\\operatorname{Monic}", w!"Leanify.Types.IsMonicPoly", [cls 10]),                       -- 192
+  (POL ⟶ P, w!"\\operatorname{lc}", w!"Leanify.Types.leadCoeffOf", [cls 10]),                            -- 193
+  (POL ⟶ .real, w!"\\deg", w!"Leanify.Types.natDegreeOf", [cls 10]),                                   -- 194
+  (POL ⟶ P ⟶ P, w!"\\operatorname{ev}", w!"Leanify.Types.evalPoly", [cls 11]),                           -- 195
+  (POL ⟶ POL ⟶ POL, w!"\\circ", w!"Leanify.Types.compPoly", [cls 10]),                                  -- 196
+  (POL ⟶ .prop, w!"\\operatorname{Separable}", w!"Leanify.Types.IsSeparablePoly", [cls 11]),            -- 197
+  (POL ⟶ .prop, w!"\\operatorname{Squarefree}", w!"Leanify.Types.IsSquarefreePoly", [cls 11]),          -- 198
+  (POL ⟶ .prop, w!"\\operatorname{Irreducible}", w!"Leanify.Types.IsIrreduciblePoly", [cls 10]),        -- 199
+  (POL ⟶ .prop, w!"\\operatorname{Splits}", w!"Leanify.Types.SplitsPoly", [cls 12]),                    -- 200
+  (POL ⟶ POL ⟶ POL, w!"+", w!"Leanify.Types.addPoly", [cls 10]),                                        -- 201
+  (POL ⟶ POL ⟶ POL, w!"-", w!"Leanify.Types.subPoly", [cls 10]),                                        -- 202
+  (POL ⟶ POL ⟶ POL, w!"\\cdot", w!"Leanify.Types.mulPoly", [cls 10]),                                  -- 203
+  (POL ⟶ POL, w!"-", w!"Leanify.Types.negPoly", [cls 10]),                                              -- 204
+  (POL ⟶ .real ⟶ POL, w!"^", w!"Leanify.Types.powPoly", [cls 10]),                                      -- 205
+  (POL ⟶ .real, w!"\\operatorname{tdeg}", w!"Leanify.Types.natTrailingDegreeOf", [cls 10]),               -- 206
+  (POL ⟶ POL, w!"\\operatorname{rev}", w!"Leanify.Types.reversePoly", [cls 10]),                         -- 207
+  (POL ⟶ POL, w!"\\operatorname{mirror}", w!"Leanify.Types.mirrorPoly", [cls 10]),                       -- 208
+  (POL ⟶ POL ⟶ POL, w!"\\bmod", w!"Leanify.Types.modByMonicOf", [cls 10]),                               -- 209
+  (POL ⟶ POL ⟶ POL, w!"\\operatorname{div}", w!"Leanify.Types.divByMonicOf", [cls 10]),                 -- 210
+  (POL ⟶ .prop, w!"\\operatorname{Primitive}", w!"Leanify.Types.IsPrimitivePoly", [cls 11]),            -- 211
+  (POL ⟶ P, w!"\\operatorname{nextCoeff}", w!"Leanify.Types.nextCoeffOf", [cls 10]),                     -- 212
+  (POL ⟶ .real ⟶ .prop, w!"\\operatorname{MonicOfDeg}", w!"Leanify.Types.IsMonicOfDegreePoly", [cls 10]), -- 213
+  (POL ⟶ .real, w!"\\deg_s", w!"Leanify.Types.natSepDegreeOf", [cls 12]),                                -- 214
+  (.real ⟶ POL, w!"\\Phi", w!"Leanify.Types.cyclotomicOf", [cls 10]),                                     -- 215
+  (.real ⟶ POL, w!"x^{\\overline{#}}", w!"Leanify.Types.ascPochhammerOf", [cls 10]),                      -- 216
+  (.real ⟶ POL, w!"x^{\\underline{#}}", w!"Leanify.Types.descPochhammerOf", [cls 10]),                    -- 217
+  (P ⟶ cls 180 Q, w!"\\mu", w!"Leanify.Types.minpolyOf", [cls 11 Q, cls 10, clsOver 37 Q]),           -- 218
+  (POL ⟶ P ⟶ .prop, w!"\\operatorname{IsRoot}", w!"Leanify.Types.IsRootPoly", [cls 11]),                -- 219
+  (POL ⟶ POL, w!"#'", w!"Leanify.Types.derivPoly", [cls 10]),                                               -- 220
+  (.real ⟶ POL ⟶ P, w!"\\operatorname{coeff}", w!"Leanify.Types.coeffOf", [cls 10]),                    -- 221
+  -- (batch 24: simple graphs on a type of the article, `cls 181` at the type of the vertices)
+  (GR ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{Adj}", w!"Leanify.Types.AdjOf", []),                           -- 222
+  (GR ⟶ SP ⟶ .prop, w!"\\operatorname{Clique}", w!"Leanify.Types.IsCliqueOf", []),                      -- 223
+  (GR ⟶ SP ⟶ .prop, w!"\\operatorname{Indep}", w!"Leanify.Types.IsIndepSetOf", []),                     -- 224
+  (GR ⟶ SP ⟶ .prop, w!"\\operatorname{Cover}", w!"Leanify.Types.IsVertexCoverOf", []),                  -- 225
+  (GR ⟶ .prop, w!"\\operatorname{Preconnected}", w!"Leanify.Types.PreconnectedOf", []),                 -- 226
+  (GR ⟶ .prop, w!"\\operatorname{Connected}", w!"Leanify.Types.ConnectedOf", []),                       -- 227
+  (GR, w!"K", w!"Leanify.Types.completeGraphOf", []),                                                       -- 228
+  (GR ⟶ P ⟶ P ⟶ SP, w!"\\operatorname{CN}", w!"Leanify.Types.commonNeighborsOf", []),                  -- 229
+  (GR ⟶ P ⟶ SP, w!"N", w!"Leanify.Types.neighborSetOf", []),                                              -- 230
+  (GR ⟶ GR ⟶ .prop, w!"\\sqsubseteq", w!"Leanify.Types.IsContainedIn", []),                      -- 231
+  (GR ⟶ GR ⟶ .prop, w!"\\operatorname{Free}", w!"Leanify.Types.FreeOf", []),                     -- 232
+  (GR ⟶ .prop, w!"\\operatorname{CMP}", w!"Leanify.Types.IsCompleteMultipartiteOf", []),                -- 233
+  (GR ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{Bip}", w!"Leanify.Types.IsBipartiteWithOf", []),             -- 234
+  (P ⟶ GR, w!"\\operatorname{Star}", w!"Leanify.Types.starGraphOf", []),                                  -- 235
+  (GR ⟶ P ⟶ .prop, w!"\\operatorname{Isolated}", w!"Leanify.Types.IsIsolatedOf", []),                   -- 236
+  (GR ⟶ P ⟶ .prop, w!"\\operatorname{Universal}", w!"Leanify.Types.IsUniversalOf", []),                  -- 237
+  -- (batch 25: square matrices over a ring of the article, indexed by another type of it)
+  (MAT ⟶ P, w!"\\det", w!"Leanify.Types.detOf", [cls 11, cls 182 Q, cls 183 Q]),                         -- 238
+  (MAT ⟶ P, w!"\\operatorname{tr}", w!"Leanify.Types.traceOf", [cls 10, cls 182 Q]),                      -- 239
+  (MAT ⟶ MAT, w!"#^{\\top}", w!"Leanify.Types.transposeOf", []),                                         -- 240
+  (MAT ⟶ MAT ⟶ MAT, w!"\\cdot", w!"Leanify.Types.mulMat", [cls 10, cls 182 Q]),                          -- 241
+  (MAT ⟶ MAT ⟶ MAT, w!"+", w!"Leanify.Types.addMat", [cls 10]),                                           -- 242
+  (MAT ⟶ Q ⟶ Q ⟶ P, w!"{#1}_{#2#3}", w!"Leanify.Types.entryOf", []),                                            -- 243
+  (MAT ⟶ .prop, w!"\\operatorname{Symm}", w!"Leanify.Types.IsSymmMat", []),                             -- 244
+  (MAT ⟶ Q ⟶ P, w!"\\operatorname{diag}", w!"Leanify.Types.diagOf", []),                                 -- 245
+  (MAT ⟶ MAT ⟶ MAT, w!"\\odot", w!"Leanify.Types.hadamardOf", [cls 10]),                                 -- 246
+  (MAT ⟶ MAT, w!"#^{*}", w!"Leanify.Types.conjTransposeOf", [cls 10, cls 93]),                             -- 247
+  (MAT ⟶ .prop, w!"\\operatorname{Herm}", w!"Leanify.Types.IsHermitianMat", [cls 10, cls 93]),           -- 248
+  (MAT ⟶ .prop, w!"\\operatorname{Diag}", w!"Leanify.Types.IsDiagMat", [cls 10]),                        -- 249
+  (MAT, w!"1", w!"Leanify.Types.oneMat", [cls 10, cls 183 Q]),                                              -- 250
+  (MAT ⟶ .prop, w!"\\operatorname{Nondeg}", w!"Leanify.Types.NondegenerateMat", [cls 11, cls 182 Q]),    -- 251
+  (MAT ⟶ .prop, w!"\\operatorname{IsUnit}", w!"Leanify.Types.IsUnitMat", [cls 11, cls 182 Q, cls 183 Q]), -- 252
+  (MAT ⟶ MAT ⟶ MAT, w!"-", w!"Leanify.Types.subMat", [cls 10]),                                           -- 253
+  (MAT ⟶ MAT, w!"-", w!"Leanify.Types.negMat", [cls 10]),                                                  -- 254
+  (MAT ⟶ .real ⟶ MAT, w!"^", w!"Leanify.Types.powMat", [cls 10, cls 182 Q, cls 183 Q]),                  -- 255
+  (P ⟶ Q ⟶ Q ⟶ MAT, w!"E_{#2#3}(#1)", w!"Leanify.Types.singleOf", [cls 10, cls 183 Q]),                  -- 256
+  (MAT ⟶ MAT, w!"\\operatorname{adj}", w!"Leanify.Types.adjugateOf", [cls 11, cls 182 Q, cls 183 Q]),     -- 257
+  (MAT ⟶ POL, w!"\\chi", w!"Leanify.Types.charpolyOf", [cls 11, cls 182 Q, cls 183 Q])]                   -- 258
+
+/-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
+it needs)`. Each is written for every type `par 0` with those classes. -/
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2                   -- 191
 
 /-- The `i`-th constant at the type of the entry. -/
 def k (i : Nat) : B := lift (.constAt i [P])
@@ -651,6 +862,8 @@ def vocab : Vocab where
       kind phrase!"commutative group" phrase!"commutative groups" [5] "(Mathlib `CommGroup`)",
       kind phrase!"ring" phrase!"rings" [10] "with a `1` (Mathlib `Ring`)",
       kind phrase!"commutative ring" phrase!"commutative rings" [11] "(Mathlib `CommRing`)",
+      kind phrase!"star ring" phrase!"star rings" [10, 93] "a ring with an involution that reverses products (Mathlib `Ring`, `StarRing`)",
+      kind phrase!"commutative star ring" phrase!"commutative star rings" [11, 93] "(Mathlib `CommRing`, `StarRing`)",
       kind phrase!"unital ring" phrase!"unital rings" [10] "a ring with a `1`, as every ring here (Mathlib `Ring`)",
       kind phrase!"field" phrase!"fields" [12] "(Mathlib `Field`)",
       kind phrase!"topological space" phrase!"topological spaces" [13] "(Mathlib `TopologicalSpace`)",
@@ -667,6 +880,10 @@ def vocab : Vocab where
       kindOf phrase!"hilbert space" phrase!"hilbert spaces" [cls 26, clsR 28, cls 29] "a complete inner product space over the real numbers",
       kindOf phrase!"real hilbert space" phrase!"real hilbert spaces" [cls 26, clsR 28, cls 29] "a complete real inner product space",
       -- (over a ring or a field that the article binds; over the real numbers)
+      kindOver phrase!"affine space" phrase!"affine spaces" [clsOver 179 Q]
+        "over an additive group (a vector space) `V` of the article: `an affine space $A$ over $V$`, its points `p`, with `\\operatorname{vadd}(v,p)` the translate of a point by a vector and `\\operatorname{vsub}(p,q)` the vector from `q` to `p` (Mathlib `AddTorsor V A`)",
+      kindOver phrase!"action set" phrase!"action sets" [clsOver 178 Q]
+        "over a group `G` of the article: `an action set $X$ over $G$`, `a $G$-action set $X$` (a set with an action of `G`; Mathlib `MulAction G X`)",
       kindOver phrase!"module" phrase!"modules" [cls 24, clsOver 35 Q] "over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`)",
       { kindOver phrase!"vector space" phrase!"vector spaces" [cls 24, clsOver 35 Q] "over a field `K` of the article: `a vector space $V$ over $K$`, `a $K$-vector space $V$`; without one in a `Let` or in the binder that opens a sentence, over a field of its own: `Let $V$ be a vector space.` (Mathlib `AddCommGroup V`, `Module K V`)" with argDefault := [w!"field"] },
       -- (groups, rings and fields with more structure or a property)
@@ -747,7 +964,40 @@ def vocab : Vocab where
       kind phrase!"partially ordered set" phrase!"partially ordered sets" [33] "(Mathlib `PartialOrder`)",
       kind phrase!"poset" phrase!"posets" [33] "(Mathlib `PartialOrder`)",
       kind phrase!"totally ordered set" phrase!"totally ordered sets" [34] "(Mathlib `LinearOrder`)",
-      kind phrase!"linearly ordered set" phrase!"linearly ordered sets" [34] "(Mathlib `LinearOrder`)"]
+      kind phrase!"linearly ordered set" phrase!"linearly ordered sets" [34] "(Mathlib `LinearOrder`)",
+      kind phrase!"well-ordered set" phrase!"well-ordered sets" [34, 141] "a totally ordered set in which every nonempty subset has a least element (Mathlib `LinearOrder`, `WellFoundedLT`)",
+      kind phrase!"complete linear order" phrase!"complete linear orders" [146] "a totally ordered set in which every subset has a supremum and an infimum (Mathlib `CompleteLinearOrder`)",
+      kind phrase!"join-semilattice" phrase!"join-semilattices" [149] "a partially ordered set in which every two elements have a join (Mathlib `SemilatticeSup`)",
+      kind phrase!"meet-semilattice" phrase!"meet-semilattices" [150] "a partially ordered set in which every two elements have a meet (Mathlib `SemilatticeInf`)",
+      kind phrase!"finite index set" phrase!"finite index sets" [182, 183] "a finite type with decidable equality, to index the rows and columns of matrices (Mathlib `Fintype`, `DecidableEq`)",
+      kind phrase!"directed set" phrase!"directed sets" [30, 164] "an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`)",
+      kind phrase!"additive abelian group" phrase!"additive abelian groups" [24] "a type with `+`, `0` and `-` that satisfy the laws of an abelian group (Mathlib `AddCommGroup`)",
+      kind phrase!"additive monoid" phrase!"additive monoids" [167] "a type with an associative `+` and a `0` (Mathlib `AddMonoid`)",
+      kind phrase!"additive group" phrase!"additive groups" [168] "a type with `+`, `0` and `-` that satisfy the laws of a group (Mathlib `AddGroup`)",
+      kind phrase!"additive commutative monoid" phrase!"additive commutative monoids" [169] "a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`)",
+      kind phrase!"ordered semiring" phrase!"ordered semirings" [142, 33, 170] "a semiring with a partial order for which addition is monotone and multiplication by nonnegative elements is monotone (Mathlib `Semiring`, `PartialOrder`, `IsOrderedRing`)",
+      kind phrase!"ordered additive abelian group" phrase!"ordered additive abelian groups" [24, 33, 171] "an additive abelian group with a partial order for which addition is monotone (Mathlib `AddCommGroup`, `PartialOrder`, `IsOrderedAddMonoid`)",
+      kind phrase!"uniform additive group" phrase!"uniform additive groups" [144, 168, 176] "an additive group with a uniformity for which addition and negation are uniformly continuous (Mathlib `UniformSpace`, `AddGroup`, `IsUniformAddGroup`)",
+      kind phrase!"uniform group" phrase!"uniform groups" [144, 4, 177] "a group with a uniformity for which multiplication and inversion are uniformly continuous (Mathlib `UniformSpace`, `Group`, `IsUniformGroup`)",
+      kind phrase!"ordered commutative monoid" phrase!"ordered commutative monoids" [80, 33, 174] "a commutative monoid with a partial order for which multiplication is monotone (Mathlib `CommMonoid`, `PartialOrder`, `IsOrderedMonoid`)",
+      kind phrase!"ordered cancellative additive monoid" phrase!"ordered cancellative additive monoids" [169, 33, 175] "a commutative additive monoid with a partial order for which addition is monotone and cancellative (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedCancelAddMonoid`)",
+      kind phrase!"ordered additive monoid" phrase!"ordered additive monoids" [169, 33, 171] "a commutative additive monoid with a partial order for which addition is monotone (Mathlib `AddCommMonoid`, `PartialOrder`, `IsOrderedAddMonoid`)",
+      kind phrase!"topological additive monoid" phrase!"topological additive monoids" [13, 167, 172] "an additive monoid with a topology in which the addition is continuous (Mathlib `ContinuousAdd`)",
+      kind phrase!"topological semiring" phrase!"topological semirings" [13, 142, 173] "a semiring with a topology in which the addition and the multiplication are continuous (Mathlib `IsTopologicalSemiring`)",
+      kind phrase!"successor order" phrase!"successor orders" [32, 165] "a preordered set in which every element has a successor (Mathlib `SuccOrder`)",
+      kind phrase!"predecessor order" phrase!"predecessor orders" [32, 166] "a preordered set in which every element has a predecessor (Mathlib `PredOrder`)",
+      kind phrase!"ordered topological space" phrase!"ordered topological spaces" [13, 33] "a topological space with a partial order (Mathlib `TopologicalSpace`, `PartialOrder`)",
+      -- (semirings, semifields and rings with more structure)
+      kind phrase!"semiring" phrase!"semirings" [142] "with a `0` and a `1`, without negatives (Mathlib `Semiring`)",
+      kind phrase!"commutative semiring" phrase!"commutative semirings" [143] "(Mathlib `CommSemiring`)",
+      kind phrase!"semifield" phrase!"semifields" [148] "a commutative semiring in which every nonzero element has an inverse (Mathlib `Semifield`)",
+      kind phrase!"normed commutative ring" phrase!"normed commutative rings" [151] "(Mathlib `NormedCommRing`)",
+      kind phrase!"nontrivially normed field" phrase!"nontrivially normed fields" [145] "a normed field with an element of norm other than `0` and `1` (Mathlib `NontriviallyNormedField`)",
+      kind phrase!"GCD monoid" phrase!"GCD monoids" [152, 153] "a commutative monoid with zero in which every two elements have a greatest common divisor and a least common multiple (Mathlib `GCDMonoid`)",
+      kind phrase!"uniform space" phrase!"uniform spaces" [144] "(Mathlib `UniformSpace`)",
+      kind phrase!"Borel space" phrase!"Borel spaces" [13, 85, 158] "a topological space with the measurable structure of its Borel sets (Mathlib `BorelSpace`)",
+      kind phrase!"standard Borel space" phrase!"standard Borel spaces" [85, 157] "a measurable space that is the Borel space of a Polish topology (Mathlib `StandardBorelSpace`)",
+      kind phrase!"topological monoid" phrase!"topological monoids" [13, 3, 159] "a monoid with a topology in which the multiplication is continuous (Mathlib `ContinuousMul`)"]
     kindMods := [
       kindAdj phrase!"nonempty" 20 "(Mathlib `Nonempty`)",
       kindAdj phrase!"non-empty" 20 "(Mathlib `Nonempty`)",
@@ -810,6 +1060,26 @@ def vocab : Vocab where
       kindAdj phrase!"irreducible" 111 "of a topological space (Mathlib `IrreducibleSpace`)",
       kindAdj phrase!"completely regular" 112 "(Mathlib `CompletelyRegularSpace`)",
       kindAdj phrase!"ultrametric" 123 "of a metric space (Mathlib `IsUltrametricDist`)",
+      kindAdj phrase!"sequential" 134 "of a topological space: a set whose sequences have their limits in it is closed (Mathlib `SequentialSpace`)",
+      kindAdj phrase!"totally separated" 135 "of a topological space (Mathlib `TotallySeparatedSpace`)",
+      kindAdj phrase!"extremally disconnected" 136 "of a topological space: the closure of every open set is open (Mathlib `ExtremallyDisconnected`)",
+      kindAdj phrase!"perfectly normal" 137 "of a topological space (Mathlib `PerfectlyNormalSpace`)",
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 3]] 138 "`$T_3$`: regular and `$T_0$` (Mathlib `T3Space`)",
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 3], PItem.w w!"-"] 138 "`a $T_3$-space` (Mathlib `T3Space`)",
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 4]] 139 "`$T_4$`: normal and `$T_1$` (Mathlib `T4Space`)",
+      kindAdj [PItem.m [.id [84], .sym 95, .digit 4], PItem.w w!"-"] 139 "`a $T_4$-space` (Mathlib `T4Space`)",
+      kindAdj phrase!"quasi-sober" 140 "of a topological space: every irreducible closed set has a generic point (Mathlib `QuasiSober`)",
+      kindAdj phrase!"well-founded" 141 "of an ordered set: every nonempty subset has a minimal element (Mathlib `WellFoundedLT`)",
+      kindAdj phrase!"empty" 156 "of a type: it has no element (Mathlib `IsEmpty`)",
+      kindAdj phrase!"standard Borel" 157 "of a measurable space (Mathlib `StandardBorelSpace`)",
+      kindAdj phrase!"Borel" 158 "of a topological space with a measurable structure: the measurable sets are the Borel sets (Mathlib `BorelSpace`)",
+      { phrase := phrase!"without zero divisors", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 160)),
+        doc := "of a type with a multiplication and a zero: `a * b = 0` gives `a = 0` or `b = 0` (Mathlib `NoZeroDivisors`)" },
+      { phrase := phrase!"without maximal elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 161)),
+        doc := "of an ordered set: every element has a larger one (Mathlib `NoMaxOrder`)" },
+      { phrase := phrase!"without minimal elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 162)),
+        doc := "of an ordered set: every element has a smaller one (Mathlib `NoMinOrder`)" },
+      kindAdj phrase!"order-closed" 163 "of an ordered topological space: `x ≤ y` is a closed condition on the pair (Mathlib `OrderClosedTopology`)",
       -- (of any type)
       kindAdj phrase!"countable" 113 "(Mathlib `Countable`)",
       kindAdj phrase!"uncountable" 114 "(Mathlib `Uncountable`)",
@@ -845,6 +1115,10 @@ def vocab : Vocab where
         doc := "of a module (Mathlib `Module.IsTorsionFree K V`)" },
       { phrase := phrase!"torsion free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 126 Q)),
         doc := "of a module (Mathlib `Module.IsTorsionFree K V`)" },
+      { phrase := phrase!"noetherian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 154 Q)),
+        doc := "of a module: every submodule is finitely generated (Mathlib `IsNoetherian K V`)" },
+      { phrase := phrase!"artinian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 155 Q)),
+        doc := "of a module: every descending chain of submodules is eventually constant (Mathlib `IsArtinian K V`)" },
       { phrase := phrase!"finite-dimensional", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)),
         doc := "of a module or vector space over the ring or field of its scalars (Mathlib `Module.Finite K V`)" },
@@ -925,7 +1199,39 @@ def vocab : Vocab where
       subsetNoun phrase!"open subset" phrase!"open subsets" (k1 6) "(Mathlib `IsOpen`)",
       subsetNoun phrase!"closed subset" phrase!"closed subsets" (k1 7) "(Mathlib `IsClosed`)",
       subsetNoun phrase!"compact subset" phrase!"compact subsets" (k1 8) "(Mathlib `IsCompact`)",
+      subsetNoun phrase!"complete subset" phrase!"complete subsets" (k1 185) "of a metric space: every Cauchy sequence in it converges in it (Mathlib `IsComplete`)",
       subsetNoun phrase!"dense subset" phrase!"dense subsets" (k1 9) "(Mathlib `Dense`)",
+      { sing := phrase!"square matrix", plural := phrase!"square matrices", ty := MAT, pred := close (lamT MAT (fun _ => tt) fun _ => tt),
+        arg := some ([w!"over"], SP, close <| lamT SP (fun _ => tt) fun a => lamT MAT (fun _ => tt) fun _ => allT P fun x => app a x),
+        arg2 := some ([w!"indexed", w!"by"], SQ, close <| lamT SQ (fun _ => tt) fun i => lamT MAT (fun _ => tt) fun _ => allT Q fun y => app i y),
+        needsArg := true,
+        doc := "a square matrix with entries in a ring and rows and columns indexed by a finite type, both of which a sentence binds: `Let $A$ be a square matrix over $R$ indexed by $I$` (Mathlib `A : Matrix I I R`)" },
+      { sing := phrase!"simple graph", plural := phrase!"simple graphs", ty := GR, pred := close (lamT GR (fun _ => tt) fun _ => tt),
+        arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT GR (fun _ => tt) fun _ => allT P fun x => app a x),
+        needsArg := true,
+        doc := "a simple graph whose vertices are the elements of a type that a sentence binds: `Let $G$ be a simple graph on $V$` (Mathlib `G : SimpleGraph V`)" },
+      { sing := phrase!"clique", plural := phrase!"cliques", ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"in"], GR, close <| lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => k2 223 g a),
+        doc := "of a simple graph: a set of vertices any two of which are adjacent (Mathlib `SimpleGraph.IsClique`)" },
+      { sing := phrase!"independent set", plural := phrase!"independent sets", ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"in"], GR, close <| lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => k2 224 g a),
+        doc := "of a simple graph: a set of vertices no two of which are adjacent (Mathlib `SimpleGraph.IsIndepSet`)" },
+      { sing := phrase!"vertex cover", plural := phrase!"vertex covers", ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], GR, close <| lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => k2 225 g a),
+        doc := "of a simple graph: a set of vertices that meets every edge (Mathlib `SimpleGraph.IsVertexCover`)" },
+      { sing := phrase!"isolated vertex", plural := phrase!"isolated vertices", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], GR, close <| lamT GR (fun _ => tt) fun g => lamT P (fun _ => tt) fun x => k2 236 g x),
+        doc := "of a simple graph: a vertex adjacent to no vertex (Mathlib `SimpleGraph.IsIsolated`)" },
+      { sing := phrase!"universal vertex", plural := phrase!"universal vertices", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], GR, close <| lamT GR (fun _ => tt) fun g => lamT P (fun _ => tt) fun x => k2 237 g x),
+        doc := "of a simple graph: a vertex adjacent to every other vertex (Mathlib `SimpleGraph.IsUniversal`)" },
+      { sing := phrase!"root", plural := phrase!"roots", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], POL, close <| lamT POL (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => k2 219 f x),
+        doc := "of a polynomial over a commutative ring: an element of the ring where its value is `0` (Mathlib `Polynomial.IsRoot`)" },
+      { sing := phrase!"polynomial", plural := phrase!"polynomials", ty := POL, pred := close (lamT POL (fun _ => tt) fun _ => tt),
+        arg := some ([w!"over", w!"with coefficients in"], SP, close <| lamT SP (fun _ => tt) fun a => lamT POL (fun _ => tt) fun _ => allT P fun x => app a x),
+        needsArg := true,
+        doc := "a polynomial in one variable over a ring that a sentence binds: `Let $f$ be a polynomial over $R$` (Mathlib `f : Polynomial R`)" },
       { sing := phrase!"topology", plural := phrase!"topologies", ty := TOP, pred := close (lamT TOP (fun _ => tt) fun _ => tt),
         arg := some ([w!"on"], SP, onAll), needsArg := true,
         doc := "a topology on a type that a sentence binds, as a variable: `Let $\\tau$ be a topology on $X$` (Mathlib `τ : TopologicalSpace X`)" },
@@ -951,6 +1257,10 @@ def vocab : Vocab where
       subsetNoun phrase!"linear subspace" phrase!"linear subspaces" (kk1 59) "(Mathlib `Submodule K V`)",
       subsetNoun phrase!"submodule" phrase!"submodules" (kk1 59) "of a module (Mathlib `Submodule R M`)",
       subsetNoun phrase!"basis" phrase!"bases" (kk1 62) "a linearly independent subset that spans the space",
+      subsetNoun phrase!"upper set" phrase!"upper sets" (k1 146) "of an ordered set: with each element, every larger one (Mathlib `IsUpperSet`)",
+      subsetNoun phrase!"lower set" phrase!"lower sets" (k1 147) "of an ordered set: with each element, every smaller one (Mathlib `IsLowerSet`)",
+      subsetNoun phrase!"down-set" phrase!"down-sets" (k1 147) "(a lower set)",
+      subsetNoun phrase!"up-set" phrase!"up-sets" (k1 146) "(an upper set)",
       subsetNoun phrase!"measurable subset" phrase!"measurable subsets" (k1 77) "of a measurable space (Mathlib `MeasurableSet`)",
       subsetNoun phrase!"measurable set" phrase!"measurable sets" (k1 77) "(Mathlib `MeasurableSet`)",
       subsetNoun phrase!"subalgebra" phrase!"subalgebras" (kk1 73) "of an algebra: a subset that is a `Subalgebra K A` of Mathlib",
@@ -960,6 +1270,10 @@ def vocab : Vocab where
       elemNoun phrase!"idempotent" phrase!"idempotents" (fun x => eq (k2 0 x x) x) "an element with `x * x = x`",
       relNoun phrase!"normal subgroup" phrase!"normal subgroups" (k2 83)
         "of a group `G` (Mathlib `Subgroup.Normal`), or of a subgroup `H` of it: a subgroup inside `H` that the conjugation by every element of `H` keeps",
+      relElemNoun phrase!"extreme point" phrase!"extreme points" (fun a x => app (k1 171 a) x)
+        "of a set of a real normed space: a point of the set that is no inner point of a segment in the set (Mathlib `Set.extremePoints ℝ`)",
+      relNoun phrase!"complement" phrase!"complements" (fun a h => k2 169 h a)
+        "of a set `B` in the type (Mathlib `IsCompl`): a set that meets `B` in nothing and joins it to the whole type",
       -- (`proper` is said of the set that the complement names: not all of it)
       relNoun phrase!"proper subset" phrase!"proper subsets" (fun a h => and (allT P fun x => imp (app h x) (app a x)) (not (allT P fun x => imp (app a x) (app h x))))
         "a subset of the set, and not all of it",
@@ -1017,8 +1331,58 @@ def vocab : Vocab where
         "`f` is the map of an `A →ₐ[K] B` of Mathlib",
       mapNoun phrase!"algebra isomorphism" phrase!"algebra isomorphisms" (fun f => and (app (lift (.constAt 72 [P, Q, .par 2])) f) (kk1 26 f))
         "a bijective algebra homomorphism",
-      mapNoun phrase!"ring isomorphism" phrase!"ring isomorphisms" (fun f => and (kk1 39 f) (kk1 26 f)) "a bijective ring homomorphism"]
+      mapNoun phrase!"ring isomorphism" phrase!"ring isomorphisms" (fun f => and (kk1 39 f) (kk1 26 f)) "a bijective ring homomorphism",
+      mapNoun phrase!"inducing map" phrase!"inducing maps" (kk1 149) "of topological spaces: the topology of the domain is induced by the map (Mathlib `Topology.IsInducing`)",
+      mapNoun phrase!"measurable embedding" phrase!"measurable embeddings" (kk1 150) "of measurable spaces: injective, measurable, and measurable sets go to measurable sets (Mathlib `MeasurableEmbedding`)",
+      mapNoun phrase!"open embedding" phrase!"open embeddings" (kk1 137) "of topological spaces: an embedding with an open range (Mathlib `Topology.IsOpenEmbedding`)",
+      mapNoun phrase!"closed embedding" phrase!"closed embeddings" (kk1 138) "of topological spaces: an embedding with a closed range (Mathlib `Topology.IsClosedEmbedding`)",
+      mapNoun phrase!"quotient map" phrase!"quotient maps" (kk1 139) "of topological spaces: surjective, and a set is open where its preimage is (Mathlib `Topology.IsQuotientMap`)",
+      mapNoun phrase!"proper map" phrase!"proper maps" (kk1 140) "of topological spaces: continuous, and the preimage of a compact set behaves as Mathlib's `IsProperMap` says",
+      mapNoun phrase!"local homeomorphism" phrase!"local homeomorphisms" (kk1 141) "of topological spaces: every point has an open neighbourhood on which it is a homeomorphism onto an open set (Mathlib `IsLocalHomeomorph`)"]
     mods := [
+      { phrase := phrase!"symmetric", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 244 [P, Q])) a),
+        doc := "of a square matrix: equal to its transpose (Mathlib `Matrix.IsSymm`)" },
+      { phrase := phrase!"Hermitian", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 248 [P, Q])) a),
+        doc := "of a square matrix over a star ring: equal to its conjugate transpose (Mathlib `Matrix.IsHermitian`)" },
+      { phrase := phrase!"diagonal", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 249 [P, Q])) a),
+        doc := "of a square matrix: its entries off the diagonal are `0` (Mathlib `Matrix.IsDiag`)" },
+      { phrase := phrase!"nondegenerate", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 251 [P, Q])) a),
+        doc := "of a square matrix over a commutative ring: only the zero vector is sent to zero by every pairing with it (Mathlib `Matrix.Nondegenerate`)" },
+      { phrase := phrase!"invertible", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 252 [P, Q])) a),
+        doc := "of a square matrix over a commutative ring: a unit of the matrix ring (Mathlib `IsUnit A`)" },
+      { phrase := phrase!"adjacent to $v$ in $v$", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun w => lamT GR (fun _ => tt) fun g => lamT P (fun _ => tt) fun v => app (k2 222 g v) w,
+        doc := "of two vertices of a simple graph: joined by an edge (Mathlib `G.Adj v w`)" },
+      { phrase := phrase!"preconnected", prenominal := true, ty := GR, pred := close <| lamT GR (fun _ => tt) (k1 226),
+        doc := "of a simple graph: any two vertices are joined by a walk (Mathlib `SimpleGraph.Preconnected`)" },
+      { phrase := phrase!"connected", prenominal := true, ty := GR, pred := close <| lamT GR (fun _ => tt) (k1 227),
+        doc := "of a simple graph: nonempty and preconnected (Mathlib `SimpleGraph.Connected`)" },
+      { phrase := phrase!"complete multipartite", prenominal := true, ty := GR, pred := close <| lamT GR (fun _ => tt) (k1 233),
+        doc := "of a simple graph: non-adjacency is transitive (Mathlib `SimpleGraph.IsCompleteMultipartite`)" },
+      { phrase := phrase!"bipartite with parts $v$ and $v$", prenominal := false, ty := GR,
+        pred := close <| lamT SP (fun _ => tt) fun a => lamT SP (fun _ => tt) fun b => lamT GR (fun _ => tt) fun g => app2 (k1 234 g) a b,
+        doc := "of a simple graph: the two sets are disjoint and every edge joins them (Mathlib `SimpleGraph.IsBipartiteWith`)" },
+      { phrase := phrase!"embeddable in $v$", prenominal := false, ty := GR,
+        pred := close <| lamT GR (fun _ => tt) fun g => lamT GR (fun _ => tt) fun h => k2 231 h g,
+        doc := "of two simple graphs on the same type: the second contains a copy of the first (Mathlib `H ⊑ G`)" },
+      { phrase := phrase!"$v$-free", prenominal := true, ty := GR,
+        pred := close <| lamT GR (fun _ => tt) fun h => lamT GR (fun _ => tt) fun g => k2 232 h g,
+        doc := "of a simple graph: it contains no copy of the other graph, on the same type (Mathlib `H.Free G`)" },
+      { phrase := phrase!"monic", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 192),
+        doc := "of a polynomial: its leading coefficient is `1` (Mathlib `Polynomial.Monic`)" },
+      { phrase := phrase!"separable", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 197),
+        doc := "of a polynomial over a commutative ring: coprime to its derivative (Mathlib `Polynomial.Separable`)" },
+      { phrase := phrase!"squarefree", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 198),
+        doc := "of a polynomial: divisible by no square of a nonunit (Mathlib `Squarefree`)" },
+      { phrase := phrase!"irreducible", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 199),
+        doc := "of a polynomial: not a unit, and not a product of two nonunits (Mathlib `Irreducible`)" },
+      { phrase := phrase!"primitive", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 211),
+        doc := "of a polynomial over a commutative ring: the only common divisors of its coefficients are units (Mathlib `Polynomial.IsPrimitive`)" },
+      { phrase := phrase!"monic of degree $v$", prenominal := false, ty := POL,
+        pred := close <| lamT .real (fun _ => tt) fun n => lamT POL (fun _ => tt) fun f => k2 213 f n,
+        doc := "of a polynomial: monic, with degree `n` (Mathlib `Polynomial.IsMonicOfDegree`)" },
+      { phrase := phrase!"split", prenominal := true, ty := POL, pred := close <| lamT POL (fun _ => tt) (k1 200),
+        doc := "of a polynomial over a field: a product of factors of degree one (Mathlib `Polynomial.Splits`)" },
       operationAdj phrase!"associative" (fun o => allT P fun x => allT P fun y => allT P fun z => eq (app2 o (app2 o x y) z) (app2 o x (app2 o y z)))
         "of a binary operation: `∀ x y z, (x ⋆ y) ⋆ z = x ⋆ (y ⋆ z)`",
       operationAdj phrase!"commutative" (fun o => allT P fun x => allT P fun y => eq (app2 o x y) (app2 o y x))
@@ -1115,14 +1479,47 @@ def vocab : Vocab where
       elemAdj phrase!"irreducible" (k1 97) "of an element: no unit, and a unit is a factor of each of its factorizations in two (Mathlib `Irreducible`)",
       elemAdj phrase!"prime" (k1 98) "of an element of a commutative ring (Mathlib `Prime`)",
       mapAdj phrase!"measurable" (kk1 78) "of a map between measurable spaces (Mathlib `Measurable`)",
+      mapAdj phrase!"strongly measurable" (kk1 155) "of a map from a measurable space to a topological space: a limit of simple functions (Mathlib `MeasureTheory.StronglyMeasurable`)",
       preS phrase!"measurable" (k1 77) "of a subset of a measurable space (Mathlib `MeasurableSet`)",
       preS phrase!"linearly independent" (kk1 61) "of a subset of a module or vector space (Mathlib `LinearIndependent K` of its elements)",
+      preS phrase!"bounded" (k1 181) "of a subset of a metric space: it lies in a ball (Mathlib `Bornology.IsBounded`)",
+      preS phrase!"totally bounded" (k1 184) "of a subset of a metric space: finitely many balls of any radius cover it (Mathlib `TotallyBounded`)",
       preS phrase!"bounded above" (k1 51) "of a subset of an ordered set: it has an upper bound (Mathlib `BddAbove`)",
       preS phrase!"bounded below" (k1 52) "(Mathlib `BddBelow`)",
       preS phrase!"open" (k1 6) "in the topology that the type was bound with (Mathlib `IsOpen`)",
       preS phrase!"closed" (k1 7) "(Mathlib `IsClosed`)",
       preS phrase!"compact" (k1 8) "(Mathlib `IsCompact`)",
       preS phrase!"dense" (k1 9) "(Mathlib `Dense`)",
+      preS phrase!"path-connected" (k1 129) "of a subset of a topological space (Mathlib `IsPathConnected`)",
+      preS phrase!"path connected" (k1 129) "(Mathlib `IsPathConnected`)",
+      preS [PItem.m [.id [71], .sym 95, .cmd w!"delta"]] (k1 130) "`$G_\\delta$`: a countable intersection of open sets (Mathlib `IsGδ`)",
+      preS phrase!"meagre" (k1 131) "of a subset of a topological space: contained in a countable union of nowhere dense closed sets (Mathlib `IsMeagre`)",
+      preS phrase!"meager" (k1 131) "(Mathlib `IsMeagre`)",
+      preS phrase!"irreducible" (k1 132) "of a subset of a topological space (Mathlib `IsIrreducible`)",
+      preS phrase!"convex" (k1 170) "of a subset of a real normed space: it contains the segment between any two of its points (Mathlib `Convex ℝ`)",
+      preS phrase!"progression-free" (k1 158) "of a subset of an additive abelian group: `a + c = b + b` gives `a = b` for `a`, `b`, `c` in it (Mathlib `ThreeAPFree`)",
+      preS phrase!"three-term progression-free" (k1 158) "(Mathlib `ThreeAPFree`)",
+      preS phrase!"subsingleton" (k1 167) "of a subset: any two of its elements are equal (Mathlib `Set.Subsingleton`)",
+      { phrase := phrase!"associated to $v$", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 166 a b,
+        doc := "of two elements of a monoid: one is the other times a unit (Mathlib `Associated`)" },
+      preS phrase!"directed" (k1 148) "of a subset of an ordered set: every two elements have an upper bound in it (Mathlib `DirectedOn (· ≤ ·)`)",
+      preS phrase!"totally disconnected" (k1 133) "of a subset of a topological space (Mathlib `IsTotallyDisconnected`)",
+      elemAdj phrase!"self-adjoint" (k1 135) "of an element of a ring with a star: `a* = a` (Mathlib `IsSelfAdjoint`)",
+      elemAdj phrase!"normal" (k1 136) "of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`)",
+      elemAdj phrase!"maximal" (k1 144) "of an element of an ordered set: nothing is above it unless equal (Mathlib `IsMax`)",
+      elemAdj phrase!"minimal" (k1 145) "of an element of an ordered set: nothing is below it unless equal (Mathlib `IsMin`)",
+      { phrase := phrase!"injective on $v$", prenominal := false, ty := PQ,
+        pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => kk2 152 f a,
+        doc := "of a map and a set of its domain: injective on the set (Mathlib `Set.InjOn`)" },
+      { phrase := phrase!"surjective from $v$ onto $v$", prenominal := false, ty := PQ,
+        pred := close <| lamT SP (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun f => app (kk2 153 f a) b,
+        doc := "of a map: the second set lies in the image of the first (Mathlib `Set.SurjOn`)" },
+      { phrase := phrase!"bijective from $v$ onto $v$", prenominal := false, ty := PQ,
+        pred := close <| lamT SP (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun f => app (kk2 154 f a) b,
+        doc := "of a map: it maps the first set bijectively onto the second (Mathlib `Set.BijOn`)" },
+      mapAdj phrase!"inducing" (kk1 149) "of a map between topological spaces (Mathlib `Topology.IsInducing`)",
+      mapAdj phrase!"proper" (kk1 140) "of a map between topological spaces (Mathlib `IsProperMap`)",
       preIn phrase!"$v$-open" (k2 12) "open in the topology `τ` that the article names (Mathlib `IsOpen[τ]`)",
       preIn phrase!"$v$-closed" (k2 13) "(Mathlib `IsClosed[τ]`)",
       preIn phrase!"$v$-compact" (k2 14) "(Mathlib `@IsCompact _ τ`)",
@@ -1138,6 +1535,109 @@ def vocab : Vocab where
       adjT phrase!"connected" (k1 21) "(Mathlib `@ConnectedSpace _ τ`)",
       adjT phrase!"discrete" (k1 22) "(Mathlib `@DiscreteTopology _ τ`)"]
     notions := [
+      { name := phrase!"determinant of $v$", ty := MAT ⟶ P, value := .constAt 238 [P, Q],
+        doc := "of a square matrix over a commutative ring (Mathlib `Matrix.det`)" },
+      { name := phrase!"trace of $v$", ty := MAT ⟶ P, value := .constAt 239 [P, Q],
+        doc := "of a square matrix: the sum of its diagonal entries (Mathlib `Matrix.trace`)" },
+      { name := phrase!"transpose of $v$", ty := MAT ⟶ MAT, value := .constAt 240 [P, Q],
+        doc := "of a square matrix (Mathlib `Matrix.transpose`)" },
+      { name := phrase!"conjugate transpose of $v$", ty := MAT ⟶ MAT, value := .constAt 247 [P, Q],
+        doc := "of a square matrix over a star ring (Mathlib `Matrix.conjTranspose`)" },
+      { name := phrase!"entry of $v$ in row $v$ and column $v$", ty := MAT ⟶ Q ⟶ Q ⟶ P, value := .constAt 243 [P, Q],
+        doc := "of a square matrix (Mathlib `A i j`)" },
+      { name := phrase!"diagonal entry of $v$ at $v$", ty := MAT ⟶ Q ⟶ P, value := .constAt 245 [P, Q],
+        doc := "of a square matrix (Mathlib `Matrix.diag A i`)" },
+      { name := phrase!"single-entry matrix with $v$ in row $v$ and column $v$", ty := P ⟶ Q ⟶ Q ⟶ MAT, value := .constAt 256 [P, Q],
+        doc := "the square matrix with one entry in a given place and `0` elsewhere (Mathlib `Matrix.single i j a`)" },
+      { name := phrase!"adjugate of $v$", ty := MAT ⟶ MAT, value := .constAt 257 [P, Q],
+        doc := "of a square matrix over a commutative ring: the transpose of its matrix of cofactors (Mathlib `Matrix.adjugate`)" },
+      { name := phrase!"characteristic polynomial of $v$", ty := MAT ⟶ POL, value := .constAt 258 [P, Q],
+        doc := "of a square matrix over a commutative ring: `det(xI - A)` (Mathlib `Matrix.charpoly`)" },
+      { name := phrase!"Hadamard product of $v$ and $v$", ty := MAT ⟶ MAT ⟶ MAT, value := .constAt 246 [P, Q],
+        doc := "of two square matrices: their entrywise product (Mathlib `Matrix.hadamard`)" },
+      { name := phrase!"identity matrix over $v$ indexed by $v$", ty := SP ⟶ SQ ⟶ MAT,
+        value := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun _ => lift (.constAt 250 [P, Q]),
+        doc := "(Mathlib `(1 : Matrix I I R)`)" },
+      { name := phrase!"complete graph on $v$", ty := SP ⟶ GR, value := close <| lamT SP (fun _ => tt) fun _ => k 228,
+        doc := "on a type: every two distinct vertices are adjacent (Mathlib `completeGraph V`, `⊤`)" },
+      { name := phrase!"star graph centred at $v$", ty := P ⟶ GR, value := .constAt 235 [P],
+        doc := "the graph whose edges join the centre to every other vertex (Mathlib `SimpleGraph.starGraph`)" },
+      { name := phrase!"set of neighbours of $v$ in $v$", ty := P ⟶ GR ⟶ SP,
+        value := close <| lamT P (fun _ => tt) fun v => lamT GR (fun _ => tt) fun g => k2 230 g v,
+        doc := "of a vertex of a simple graph (Mathlib `G.neighborSet v`)" },
+      { name := phrase!"set of common neighbours of $v$ and $v$ in $v$", ty := P ⟶ P ⟶ GR ⟶ SP,
+        value := close <| lamT P (fun _ => tt) fun v => lamT P (fun _ => tt) fun w => lamT GR (fun _ => tt) fun g => app (k2 229 g v) w,
+        doc := "of two vertices of a simple graph (Mathlib `G.commonNeighbors v w`)" },
+      { name := phrase!"trailing degree of $v$", ty := POL ⟶ .real, value := .constAt 206 [P],
+        doc := "of a polynomial: the lowest power with a nonzero coefficient (Mathlib `Polynomial.natTrailingDegree`)" },
+      { name := phrase!"reverse of $v$", ty := POL ⟶ POL, value := .constAt 207 [P],
+        doc := "of a polynomial: its coefficients in the opposite order, up to its degree (Mathlib `Polynomial.reverse`)" },
+      { name := phrase!"mirror of $v$", ty := POL ⟶ POL, value := .constAt 208 [P],
+        doc := "of a polynomial: its coefficients in the opposite order, keeping the trailing degree (Mathlib `Polynomial.mirror`)" },
+      { name := phrase!"remainder of $v$ on division by $v$", ty := POL ⟶ POL ⟶ POL, value := .constAt 209 [P],
+        doc := "of a polynomial by a monic one (Mathlib `Polynomial.modByMonic`, `f %ₘ g`)" },
+      { name := phrase!"quotient of $v$ on division by $v$", ty := POL ⟶ POL ⟶ POL, value := .constAt 210 [P],
+        doc := "of a polynomial by a monic one (Mathlib `Polynomial.divByMonic`, `f /ₘ g`)" },
+      { name := phrase!"next coefficient of $v$", ty := POL ⟶ P, value := .constAt 212 [P],
+        doc := "of a polynomial: the coefficient below the leading one (Mathlib `Polynomial.nextCoeff`)" },
+      { name := phrase!"separable degree of $v$", ty := POL ⟶ .real, value := .constAt 214 [P],
+        doc := "of a polynomial over a field: the number of its distinct roots in an algebraic closure (Mathlib `Polynomial.natSepDegree`)" },
+      { name := phrase!"$v$th cyclotomic polynomial over $v$", ty := .real ⟶ SP ⟶ POL,
+        value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 215 n,
+        doc := "over a ring (Mathlib `Polynomial.cyclotomic n R`)" },
+      { name := phrase!"$v$th rising factorial polynomial over $v$", ty := .real ⟶ SP ⟶ POL,
+        value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 216 n,
+        doc := "`x(x+1)⋯(x+n-1)` over a ring (Mathlib `ascPochhammer R n`)" },
+      { name := phrase!"$v$th falling factorial polynomial over $v$", ty := .real ⟶ SP ⟶ POL,
+        value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 217 n,
+        doc := "`x(x-1)⋯(x-n+1)` over a ring (Mathlib `descPochhammer R n`)" },
+      { name := phrase!"minimal polynomial of $v$ over $v$", ty := P ⟶ SQ ⟶ cls 180 Q,
+        value := close <| lamT P (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun _ => app (lift (.constAt 218 [P, Q])) a,
+        doc := "of an element of an algebra over a commutative ring: the monic polynomial of least degree with the element as a root, `0` where there is none (Mathlib `minpoly`)" },
+      { name := phrase!"derivative of $v$", ty := POL ⟶ POL, value := .constAt 220 [P],
+        doc := "of a polynomial: the formal derivative (Mathlib `Polynomial.derivative`)" },
+      { name := phrase!"$v$th coefficient of $v$", ty := .real ⟶ POL ⟶ P, value := .constAt 221 [P],
+        doc := "of a polynomial: its coefficient of `x^n` (Mathlib `Polynomial.coeff f n`)" },
+      { name := phrase!"leading coefficient of $v$", ty := POL ⟶ P, value := .constAt 193 [P],
+        doc := "of a polynomial: its coefficient of the highest power (Mathlib `Polynomial.leadingCoeff`)" },
+      { name := phrase!"degree of $v$", ty := POL ⟶ .real, value := .constAt 194 [P],
+        doc := "of a polynomial: the highest power with a nonzero coefficient, `0` for the zero polynomial (Mathlib `Polynomial.natDegree`)" },
+      { name := phrase!"value of $v$ at $v$", ty := POL ⟶ P ⟶ P, value := .constAt 195 [P],
+        doc := "of a polynomial at an element of its ring (Mathlib `Polynomial.eval`)" },
+      { name := phrase!"composition of $v$ and $v$", ty := POL ⟶ POL ⟶ POL, value := .constAt 196 [P],
+        doc := "of two polynomials: the first with the second in place of the variable (Mathlib `Polynomial.comp`)" },
+      { name := phrase!"open ball of radius $v$ around $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 182 x r,
+        doc := "in a metric space (Mathlib `Metric.ball`, as a set)" },
+      { name := phrase!"open ball of radius $v$ centered at $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 182 x r,
+        doc := "in a metric space (Mathlib `Metric.ball`, as a set)" },
+      { name := phrase!"open ball of radius $v$ centred at $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 182 x r,
+        doc := "in a metric space (Mathlib `Metric.ball`, as a set)" },
+      { name := phrase!"closed ball of radius $v$ around $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 183 x r,
+        doc := "in a metric space (Mathlib `Metric.closedBall`, as a set)" },
+      { name := phrase!"closed ball of radius $v$ centered at $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 183 x r,
+        doc := "in a metric space (Mathlib `Metric.closedBall`, as a set)" },
+      { name := phrase!"closed ball of radius $v$ centred at $v$", ty := .real ⟶ P ⟶ SP,
+        value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 183 x r,
+        doc := "in a metric space (Mathlib `Metric.closedBall`, as a set)" },
+      { name := phrase!"set of inverses of $v$", ty := SP ⟶ SP, value := .constAt 186 [P],
+        doc := "of a subset of a group: `U⁻¹` (Mathlib `Set.inv`)" },
+      { name := phrase!"orbit of $v$", ty := P ⟶ SP, value := .constAt 188 [P, Q],
+        doc := "of an element of a set with an action of a group: the elements that the group moves it to (Mathlib `MulAction.orbit G x`)" },
+      { name := phrase!"stabilizer of $v$", ty := P ⟶ SQ, value := .constAt 189 [P, Q],
+        doc := "of an element of a set with an action of a group: the group elements that fix it, as a set (Mathlib `MulAction.stabilizer G x`)" },
+      { name := phrase!"translate by $v$ of $v$", ty := Q ⟶ P ⟶ P, value := .constAt 190 [P, Q],
+        doc := "of a point of an affine space by a vector (Mathlib `v +ᵥ p`)" },
+      { name := phrase!"vector difference of $v$ and $v$", ty := P ⟶ P ⟶ Q, value := .constAt 191 [P, Q],
+        doc := "of two points of an affine space: the vector that leads from the second to the first (Mathlib `p -ᵥ q`)" },
+      { name := phrase!"boundary of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "of a subset of a topological space: the closure without the interior (Mathlib `frontier`)" },
+      { name := phrase!"frontier of $v$", ty := SP ⟶ SP, value := .constAt 173 [P], doc := "(Mathlib `frontier`)" },
+      { name := phrase!"diameter of $v$", ty := SP ⟶ .real, value := .constAt 174 [P], doc := "of a subset of a metric space: the supremum of the distances (Mathlib `Metric.diam`; `0` for an unbounded set)" },
+      { name := phrase!"centralizer of $v$", ty := P ⟶ SP, value := .constAt 175 [P], doc := "of an element of a group: the elements that commute with it (Mathlib `Subgroup.centralizer`, as a set)" },
       { name := phrase!"closure of $v$", ty := SP ⟶ SP, value := .constAt 10 [P], doc := "(Mathlib `closure`)" },
       { name := phrase!"interior of $v$", ty := SP ⟶ SP, value := .constAt 11 [P], doc := "(Mathlib `interior`)" },
       { name := phrase!"closure of $v$ in $v$", ty := SP ⟶ TOP ⟶ SP, doc := "in a topology that the article names (Mathlib `@closure _ τ`)",
@@ -1179,10 +1679,39 @@ def vocab : Vocab where
       { name := phrase!"index of $v$ in $v$", ty := SP ⟶ SP ⟶ .real, doms := [some (setP (k1 82)), some (setP (k1 82))],
         doc := "of a subgroup in a group or in a subgroup, also `[G:H]`: `0` where it is infinite (Mathlib `Subgroup.index`, `Subgroup.relIndex`)",
         value := close <| lamT SP (fun _ => tt) fun h => lamT SP (fun _ => tt) fun g => k2 87 g h },
+      { name := phrase!"complement of $v$", ty := SP ⟶ SP, value := .constAt 176 [P], doc := "of a subset of the type: the elements outside it (Mathlib `Aᶜ`)" },
+      { name := phrase!"normalizer of $v$", ty := SP ⟶ SP, value := .constAt 177 [P],
+        doc := "of a subset of a group: the elements `g` with `h ∈ H ↔ g h g⁻¹ ∈ H` for all `h` (Mathlib `Subgroup.normalizer` for a subgroup)" },
+      { name := phrase!"conjugacy class of $v$", ty := P ⟶ SP, value := .constAt 178 [P],
+        doc := "of an element of a group: the elements conjugate to it (Mathlib `IsConj`)" },
+      { name := phrase!"subgroup generated by $v$", ty := P ⟶ SP, value := .constAt 179 [P],
+        doc := "by an element of a group: its powers (Mathlib `Subgroup.zpowers`, as a set)" },
+      { name := phrase!"ideal generated by $v$", ty := P ⟶ SP, value := .constAt 180 [P],
+        doc := "by an element of a commutative ring: its multiples (Mathlib `Ideal.span {a}`, as a set)" },
       { name := phrase!"subgroup generated by $v$", ty := SP ⟶ SP, value := .constAt 88 [P],
         doc := "by a subset of a group (Mathlib `Subgroup.closure`, as a set)" },
       { name := phrase!"ideal generated by $v$", ty := SP ⟶ SP, value := .constAt 93 [P],
         doc := "by a subset of a commutative ring (Mathlib `Ideal.span`, as a set)" },
+      { name := phrase!"radical of $v$", ty := SP ⟶ SP, value := .constAt 159 [P],
+        doc := "of a subset of a commutative ring: the elements with a power in the ideal it generates (Mathlib `Ideal.radical`, as a set)" },
+      { name := phrase!"Jacobson radical of $v$", ty := SP ⟶ SP, value := .constAt 160 [P],
+        doc := "of a subset of a commutative ring: the intersection of the maximal ideals above the ideal it generates (Mathlib `Ideal.jacobson`, as a set)" },
+      { name := phrase!"sum of the ideals $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt 161 [P],
+        doc := "of two subsets of a commutative ring: the sum of the ideals they generate (Mathlib `I ⊔ J`, as a set)" },
+      { name := phrase!"product of the ideals $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt 162 [P],
+        doc := "of two subsets of a commutative ring: the product of the ideals they generate (Mathlib `I * J`, as a set)" },
+      { name := phrase!"convex hull of $v$", ty := SP ⟶ SP, value := .constAt 172 [P],
+        doc := "of a subset of a real normed space: the least convex set containing it (Mathlib `convexHull ℝ`)" },
+      { name := phrase!"set of extreme points of $v$", ty := SP ⟶ SP, value := .constAt 171 [P],
+        doc := "of a subset of a real normed space (Mathlib `Set.extremePoints ℝ`)" },
+      { name := phrase!"orthogonal complement of $v$", ty := SP ⟶ SP, value := .constAt 163 [P],
+        doc := "of a subset of a real inner product space: the vectors orthogonal to all of it (Mathlib `Kᗮ` of its span)" },
+      { name := phrase!"closed interval from $v$ to $v$", ty := P ⟶ P ⟶ SP, value := .constAt 164 [P],
+        doc := "in a preordered set: the elements between the two, ends included (Mathlib `Set.Icc`)" },
+      { name := phrase!"open interval from $v$ to $v$", ty := P ⟶ P ⟶ SP, value := .constAt 165 [P],
+        doc := "in a preordered set: the elements strictly between the two (Mathlib `Set.Ioo`)" },
+      { name := phrase!"symmetric difference of $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt 168 [P],
+        doc := "of two subsets: the elements of exactly one of them (Mathlib `symmDiff`)" },
       { name := phrase!"commutator of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 89 [P],
         doc := "of two elements of a group, also `[g,h]`: `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`)" },
       { name := phrase!"join of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 79 [P], doc := "of two elements of a lattice: their least upper bound (Mathlib `a ⊔ b`)" },
@@ -1190,11 +1719,24 @@ def vocab : Vocab where
       { name := phrase!"span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q],
         doc := "of a subset of a module or vector space (Mathlib `Submodule.span K s`, as a set)" },
       { name := phrase!"linear span of $v$", ty := SP ⟶ SP, value := .constAt 60 [P, Q], doc := "(Mathlib `Submodule.span K s`)" },
+      { name := phrase!"successor of $v$", ty := P ⟶ P, value := .constAt 156 [P],
+        doc := "in an order with successors: the least element above, or itself where there is none (Mathlib `Order.succ`)" },
+      { name := phrase!"predecessor of $v$", ty := P ⟶ P, value := .constAt 157 [P],
+        doc := "in an order with predecessors: the greatest element below, or itself where there is none (Mathlib `Order.pred`)" },
+      { name := phrase!"connected component of $v$", ty := P ⟶ SP, value := .constAt 134 [P],
+        doc := "of a point of a topological space: the largest connected set that contains it (Mathlib `connectedComponent`)" },
+      { name := phrase!"support of $v$", ty := (P ⟶ .real) ⟶ SP, value := .constAt 151 [P],
+        doc := "of a real function: the points where it is not zero (Mathlib `Function.support`)" },
+      { name := phrase!"greatest common divisor of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 142 [P],
+        doc := "of two elements of a GCD monoid (Mathlib `gcd`)" },
+      { name := phrase!"least common multiple of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 143 [P],
+        doc := "of two elements of a GCD monoid (Mathlib `lcm`)" },
       { name := phrase!"dimension of $v$", ty := SP ⟶ .real, value := .constAt 63 [P, Q],
         doc := "of a vector space or of a subset of one: the dimension of its span, `0` where that is infinite (Mathlib `Module.finrank K`)" }]
     methods := [
       { ty := P, op := .fn w!"@norm", const := 40, doc := "`\\lVert x\\rVert`, `\\|x\\|`: the norm of a normed space (Mathlib `‖x‖`)" },
       { ty := P, op := .fn w!"@smul", const := 41, doc := "`cx`, `c\\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`)" },
+      { ty := P, op := .fn w!"@smul", const := 187, doc := "`g\\cdot x` for an element `g` of a group and an element `x` of a set with an action of it (Mathlib `g • x`)" },
       { ty := P, op := .fn w!"@smul", const := 57, doc := "`cv`, `c\\cdot v` for a scalar `c` and an element of a module or vector space over the ring or field of the scalars (Mathlib `c • v`)" },
       { ty := P, op := .fn w!"@inner", const := 42, doc := "`\\langle x,y\\rangle`: the inner product of an inner product space (Mathlib `inner ℝ x y`)" },
       { ty := P, op := .fn w!"\\sqcup", const := 79, doc := "`a\\vee b`, `a\\sqcup b` of two elements of a lattice: their join (Mathlib `a ⊔ b`)" },
@@ -1228,6 +1770,20 @@ def vocab : Vocab where
       { ty := PQ, op := .fn w!"im", const := 36, doc := "`\\operatorname{im}\\varphi`: the set of the values of a map (Mathlib `Set.range`)" },
       { ty := P, op := .fn w!"@inner", const := 75, doc := "`\\langle x,y\\rangle` in an inner product space over the complex numbers: a complex number (Mathlib `inner ℂ x y`)" },
       { ty := SP, op := .fn w!"\\dim", const := 63, doc := "`\\dim V`, `\\dim U` of a vector space or a subspace (Mathlib `Module.finrank K`)" },
+      { ty := MAT, op := .add, const := 242, doc := "`A+B` of two square matrices" },
+      { ty := MAT, op := .sub, const := 253, doc := "`A-B` of two square matrices" },
+      { ty := MAT, op := .neg, const := 254, doc := "`-A` of a square matrix" },
+      { ty := MAT, op := .mul, const := 241, doc := "`AB` of two square matrices (Mathlib `A * B`)" },
+      { ty := MAT, op := .pow, const := 255, doc := "`A^k` of a square matrix, `k` natural",
+        dom := some (close <| lamT MAT (fun _ => tt) fun _ => lamR fun n => isNat n) },
+      { ty := MAT, op := .decor w!"^\\top", const := 240, doc := "`A^\\top` of a square matrix: its transpose" },
+      { ty := POL, op := .call, const := 195, doc := "`f(a)` of a polynomial and an element of its ring: its value (Mathlib `Polynomial.eval a f`)" },
+      { ty := POL, op := .add, const := 201, doc := "`f+g` of two polynomials (Mathlib `f + g`)" },
+      { ty := POL, op := .sub, const := 202, doc := "`f-g` of two polynomials" },
+      { ty := POL, op := .mul, const := 203, doc := "`fg` of two polynomials" },
+      { ty := POL, op := .neg, const := 204, doc := "`-f` of a polynomial" },
+      { ty := POL, op := .pow, const := 205, doc := "`f^n` of a polynomial, `n` natural",
+        dom := some (close <| lamT POL (fun _ => tt) fun _ => lamR fun n => isNat n) },
       { ty := P, op := .le, const := 43, doc := "`x\\le y` (`x\\ge y`) in an ordered set" },
       { ty := P, op := .lt, const := 44, doc := "`x<y` (`x>y`)" },
       { ty := PQ, op := .fn w!"@image", const := 34, doc := "`f(A)` of a map and a set of elements of its domain (Mathlib `f '' A`)" },

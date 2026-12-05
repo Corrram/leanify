@@ -244,10 +244,16 @@ def reportMd (rel pin : String) (lines : List (List Nat)) (d : Doc) (claims : Ar
   let isProof (e : Nat) : Bool := (of e).any fun s => (ctxOf s).kind == .proof
   let read (e : Nat) : String := s!"{((of e).filter compiled).length} of {(of e).length}"
   let cl (e : Nat) : List Nat := (of e).flatMap claimsOf
-  -- each proof with the result before it
-  let rows : List (Nat × Option Nat) := (envs.foldl (fun (acc : List (Nat × Option Nat)) e =>
-    if isProof e then (match acc with | (r, none) :: t => (r, some e) :: t | _ => acc)
-    else (e, none) :: acc) []).reverse
+  -- each result with its proof: the proof that names it (`Proof of Theorem …`), or else the
+  -- proof right after it
+  let results := envs.filter fun e => !isProof e
+  let proofs := envs.filter isProof
+  let headOf (e : Nat) : Context := ctxOf ((of e).headD 0)
+  let named (p : Nat) : Option Nat :=
+    if (headOf p).proves.isEmpty then none else results.find? fun r => (headOf r).key == (headOf p).proves
+  let after (p : Nat) : Option Nat := (results.filter (· < p)).getLast?
+  let resultOf (p : Nat) : Option Nat := (named p).orElse fun _ => after p
+  let rows : List (Nat × Option Nat) := results.map fun r => (r, proofs.find? fun p => resultOf p == some r)
   let std : List String := ["propext", "Classical.choice", "Quot.sound"]
   let extra := axioms.filter fun a => !std.contains a
   let assumed := all.filter fun k => st k == "quoted"
@@ -292,9 +298,21 @@ def reportMd (rel pin : String) (lines : List (List Nat)) (d : Doc) (claims : Ar
   out := out ++ ["", "## Claims in the running text", "",
     s!"{txt.length} claims are made outside results and proofs: {verifiedStr txt}.", "",
     "## Sentences of results and proofs that are not read", ""]
-  let unread := inEnv.filter fun s => !compiled s
-  if unread.isEmpty then out := out ++ ["None."]
-  else out := out ++ unread.map fun s => s!"- line {lineOf s} ({kindString (ctxOf s).kind})"
+  -- one line for each environment: how many of its sentences are not read, and where
+  let labelOf (e : Nat) : String := ((of e).map fun s => Codes.toString (ctxOf s).label).find? (· != "") |>.getD ""
+  let nameOf (e : Nat) : String :=
+    if isProof e then
+      match resultOf e with
+      | some r => s!"proof of {kindString (headOf r).kind} `{labelOf r}`"
+      | none => "proof"
+    else s!"{kindString (headOf e).kind} `{labelOf e}`"
+  let gaps := envs.filterMap fun e =>
+    let un := (of e).filter fun s => !compiled s
+    match un.head?, un.getLast? with
+    | some a, some b =>
+      some s!"- {nameOf e}: {un.length} of {(of e).length} sentences, between lines {lineOf a} and {lineOf b}"
+    | _, _ => none
+  if gaps.isEmpty then out := out ++ ["None."] else out := out ++ gaps
   return String.intercalate "\n" out ++ "\n"
 
 /-- Write `<article>.leanify.json`. Claims without information are unverified. -/

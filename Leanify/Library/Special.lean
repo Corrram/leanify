@@ -25,6 +25,7 @@ def zeta : Nat := 2
 def bernoulli : Nat := 3
 def sinc : Nat := 4
 def eulerGamma : Nat := 5
+def logTo : Nat := 6
 end Const
 open Const
 
@@ -32,15 +33,17 @@ open Const
 def gammaDom : Tm := predR fun x => not (and (isInt x) (le x (num 0)))
 def posDom : Tm := predR fun x => lt (num 0) x
 def zetaDom : Tm := predR fun s => lt (num 1) s
+/-- A base of logarithms: positive, not `1`. -/
+def baseDom : Tm := predR fun b => and (lt (num 0) b) (not (eq b (num 1)))
 
 /-- `(1 + √5)/2`. -/
 def golden : Tm := close <| div (add (num 1) (app2 (prim .rpow) (num 5) (div (num 1) (num 2)))) (num 2)
 
 def vocab : Vocab where
-  consts := [.real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real]
-  constNames := [w!"\\Gamma", w!"\\mathrm{B}", w!"\\zeta", w!"B_{#}", w!"\\operatorname{sinc}", w!"\\gamma"]
+  consts := [.real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real, .real ⟶ .real ⟶ .real]
+  constNames := [w!"\\Gamma", w!"\\mathrm{B}", w!"\\zeta", w!"B_{#}", w!"\\operatorname{sinc}", w!"\\gamma", w!"\\log_{#2}(#1)"]
   constLean := [w!"Real.Gamma", w!"Leanify.Special.beta", w!"Leanify.Special.zeta", w!"Leanify.Special.bernoulli",
-    w!"Real.sinc", w!"Real.eulerMascheroniConstant"]
+    w!"Real.sinc", w!"Real.eulerMascheroniConstant", w!"Leanify.Special.logTo"]
   modules := [w!"Leanify.Library.SpecialModel"]
   symbols := [
     { sym := w!"\\Gamma", ty := Ty.rfun, const := some gamma, doms := [some gammaDom],
@@ -62,6 +65,11 @@ def vocab : Vocab where
       doc := "`γ = lim (H_n - log n)` (Mathlib `Real.eulerMascheroniConstant`)" },
     { name := phrase!"Euler's constant", value := .const eulerGamma, ty := .real,
       doc := "`γ = lim (H_n - log n)` (Mathlib `Real.eulerMascheroniConstant`)" },
+    { name := phrase!"logarithm of $v$ to the base $v$", value := .const logTo, ty := .real ⟶ .real ⟶ .real,
+      doms := [some posDom, some baseDom], doc := "`log x / log b`, for `x > 0`, `b > 0`, `b ≠ 1` (Mathlib `Real.logb b x`)" },
+    { name := phrase!"base-$v$ logarithm of $v$", value := close <| lamR fun b => lamR fun x => app2 (const logTo) x b,
+      ty := .real ⟶ .real ⟶ .real, doms := [some baseDom, some posDom],
+      doc := "`log x / log b`, for `x > 0`, `b > 0`, `b ≠ 1` (Mathlib `Real.logb b x`)" },
     { name := phrase!"golden ratio", value := golden, ty := .real, doc := "`(1 + √5)/2` (Mathlib `goldenRatio`)" }]
 
 end Leanify.Special

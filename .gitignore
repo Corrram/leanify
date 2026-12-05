@@ -169,3 +169,4 @@ article-reader/
 # the sources of the corpus (python scripts/corpus.py --fetch); its list is committed
 /corpus/*/
 /.audit-cache/
+/.mathlib-gap/

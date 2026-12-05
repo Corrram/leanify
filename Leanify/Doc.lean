@@ -1572,6 +1572,50 @@ def domainBinder (g : Codes) (pos : Nat) : List PTok :=
   [w w!"Let", m .mopen, m (.cmd (domainName g)), m .mclose, w w!"be", w w!"a", w w!"@domain",
    w w!"of", w w!"@set", m .mopen] ++ (nameToks g).map m ++ [m .mclose, ⟨.punct 46, pos, false⟩]
 
+/-- `a(n) $n\times n$ matrix over $R$`: a square matrix over `R` indexed by a finite type with
+`n` elements, which the result binds (`\@I…` with the tokens of `n` in its name). The
+sentence with `a square matrix over $R$ indexed by $\@I…$` in its place, the tokens of `n`,
+and the name; none where the sentence has no such phrase. -/
+def matrixSize (ts : List PTok) : Option (List PTok × List Tok × Codes) := do
+  let i ← (List.range ts.length).find? fun i => match ts[i]?, ts[i + 1]? with
+    | some a, some b => !a.math && (a.tok == .word w!"a" || a.tok == .word w!"an") && b.tok == .mopen
+    | _, _ => false
+  let rest := ts.drop (i + 2)
+  let j ← rest.findIdx? (·.tok == .mclose)
+  let inner := (rest.take j).map (·.tok)
+  let k ← inner.findIdx? (· == .cmd w!"times")
+  let n := inner.take k
+  if n.isEmpty || inner.drop (k + 1) != n then none
+  let after := rest.drop (j + 1)
+  match (after.take 2).map (·.tok) with
+  | [Tok.word mw, Tok.word ow] => if mw != w!"matrix" || ow != w!"over" then none
+  | _ => none
+  let after2 := after.drop 2
+  if (after2.head?.map (·.tok)) != some .mopen then none
+  let e ← after2.findIdx? (·.tok == .mclose)
+  let pos := (ts[i]?.map (·.pos)).getD 0
+  let w (c : Codes) : PTok := ⟨.word c, pos, false⟩
+  let m (t : Tok) : PTok := ⟨t, pos, true⟩
+  let name : Codes := w!"@I" ++ tokCodes n
+  some (ts.take i ++ [w w!"a", w w!"square", w w!"matrix", w w!"over"] ++ after2.take (e + 1) ++
+    [w w!"indexed", w w!"by", m .mopen, m (.cmd name), m .mclose] ++ after2.drop (e + 1), n, name)
+
+/-- `matrixSize` at every such phrase of the sentence: the sentence, and the sizes with
+the names of their index types, in order (none where there is no such phrase). -/
+def matrixSizes : Nat → List PTok → List (List Tok × Codes) → Option (List PTok × List (List Tok × Codes))
+  | 0, ts, acc => if acc.isEmpty then none else some (ts, acc)
+  | f + 1, ts, acc => match matrixSize ts with
+    | some (ts', n, name) => matrixSizes f ts' (acc ++ [(n, name)])
+    | none => if acc.isEmpty then none else some (ts, acc)
+
+/-- The sentence that binds the index type of `matrixSize`: a finite index set with `n`
+elements. -/
+def matrixIndexBinder (n : List Tok) (name : Codes) (pos : Nat) : List PTok :=
+  let w (c : Codes) : PTok := ⟨.word c, pos, false⟩
+  let m (t : Tok) : PTok := ⟨t, pos, true⟩
+  [w w!"Let", m .mopen, m (.cmd name), m .mclose, w w!"be", w w!"a", w w!"finite", w w!"index", w w!"set",
+   w w!"with", m .mopen] ++ n.map m ++ [m .mclose, w w!"elements", ⟨.punct 46, pos, false⟩]
+
 /-- `Let $V$ be a vector space.`, `For every finite-dimensional vector space $V$, …`: a
 noun of types over another type that names none, in a `Let` or in the binder that opens the
 sentence, is over a type of its own (`… vector space over a field`, `Noun.argDefault`).
@@ -3828,7 +3872,21 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
             pure (p.getD (.lam .real .tt .tt))
           | none => pure (.lam .real .tt .tt)
         return ([Tm.lam n.ty .tt (Notation.betaApply rel [domTm, a, .loc 0])], rest')
-      pure ([Tm.lam n.ty .tt (Notation.betaApply rel [a, .loc 0])], rest')
+      let main := Tm.lam n.ty .tt (Notation.betaApply rel [a, .loc 0])
+      -- (a second complement, `… indexed by $I$`: the noun is read only with it)
+      match n.arg2 with
+      | none => pure ([main], rest')
+      | some (ws2, aty2, rel2) =>
+        let k := ws2.length
+        let words : List Codes := (rest'.take k).filterMap fun c => match c with
+          | .w w => some (Grammar.lower w)
+          | _ => none
+        if words != ws2 then fail E.type
+        let .m ts2 :: rest'' := rest'.drop k | fail E.type
+        let some mt2 := Math.parseFormula ts2 | fail E.unsupported
+        let (b, bty) ← Elab.term 100000 sc none mt2
+        if bty != aty2 then fail E.type
+        pure ([main, Tm.lam n.ty .tt (Notation.betaApply rel2 [b, .loc 0])], rest'')
     | some _, _ => optional
     | none, _ => pure ([], rest)
   -- a noun's predicate; a noun of maps meant on a domain takes the domain of the signature
@@ -6758,6 +6816,12 @@ def defBranch (f : Codes) (aty cty : Ty) : DefPiece → M (Tm × Tm)
     let (v, vty) ← term F [(x, aty)] none rhs
     let cnd ← Elab.term.member F [(x, aty)] (.loc 0, aty) d
     pure (cnd, ← coerce v vty cty)
+  -- (the same piece as a display with its range after it is parsed: the range binds `x`)
+  | .formula (.quant true [x'] d (.chain (.app (.id f') [.id x]) [(.defeq, rhs)])) => do
+    if f != f' || x != x' then fail E.unsupported
+    let (v, vty) ← term F [(x, aty)] none rhs
+    let cnd ← Elab.term.member F [(x, aty)] (.loc 0, aty) d
+    pure (cnd, ← coerce v vty cty)
   -- f(c) := v for a constant c
   | .formula (.chain (.app (.id f') [a]) [(.defeq, rhs)]) => do
     if f != f' then fail E.unsupported
@@ -7506,7 +7570,9 @@ def withoutSlotArgs (V : Vocab) (np : List Chunk) : List Chunk := Id.run do
   -- (with the modifiers of the nouns of types, `a group $G$ of order $n$`)
   let mods := (V.mods ++ V.generic.kindMods ++ V.generic.mods).filter fun m => Notation.hasSlots m.phrase
   -- (the object a noun's complement names, `subgroup of $G$`, `a vector space $V$ over $K$`)
-  let preps : List Codes := ((V.nouns ++ V.generic.kinds ++ V.generic.nouns).filterMap fun n => n.arg.map (·.1)).flatten.eraseDups
+  let preps : List Codes := ((V.nouns ++ V.generic.kinds ++ V.generic.nouns).filterMap fun n => n.arg.map (·.1)).flatten.eraseDups ++
+    -- (and the last word of a second complement, `… indexed by $I$`)
+    ((V.nouns ++ V.generic.nouns).filterMap fun n => n.arg2.bind (·.1.getLast?))
   let argIdx : List Nat := (List.range np.length).filter fun k => match (np[k]? : Option Chunk), (np[k + 1]? : Option Chunk) with
     | some (Chunk.w p), some (Chunk.m _) => k > 0 && preps.contains (Grammar.lower p)
     | _, _ => false
@@ -9893,8 +9959,19 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       if let some p := own then return p
       -- the standard adjectives, else the vocabulary's (`even` of an integer)
       tryCatch (adjectiveTm sc t ty defDom a on defCod) fun e =>
-        if on.isSome then throw e else
-        tryCatch (vocabPredicate sc (t, ty) (nameChunks a)) fun e' =>
+        -- (`$f$ is injective on $A$`: the vocabulary's modifier `injective on $v$`, of the
+        -- set that follows `on`)
+        let viaOn : M Tm := do
+          let some o := on | throw e
+          Elab.ensureMaps ty
+          Elab.ensureSetOf ty
+          let ph : Phrase := (a.map PItem.w) ++ [PItem.w w!"on", PItem.v]
+          let ms := (← get).vocab.mods.filter fun m => !m.prenominal && m.ty == ty && m.phrase == ph
+          let [m] := ms | throw e
+          let some (_, st) := (Notation.slotTys 1 m.pred).head?.map (fun st => ((), st)) | throw e
+          let arg ← slotArg (← term F sc none o) st
+          pure (Notation.betaApply m.pred [arg, t])
+        tryCatch (if on.isSome then viaOn else vocabPredicate sc (t, ty) (nameChunks a)) fun e' =>
           if e'.code == E.ambiguous || e'.code == E.finding then throw e' else throw e
     pure (conjAll ps)) fun e => do
       if e.code == E.ambiguous || e.code == E.finding then throw e
@@ -13078,6 +13155,26 @@ def compileOneBody (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
       (match r2.outcomesRev.head? with
       | some (.compiled _ _) => r2
       | _ => r)
+    | _, _ => r
+  -- (`an $n\times n$ matrix over $R$`: a square matrix indexed by a finite type with `n`
+  -- elements, which the result binds before this sentence, once for each `n`)
+  let r := match r.outcomesRev.head?, (if s.ctx.kind == EnvKind.text then none else Notation.matrixSizes 8 s.toks []) with
+    | some (.compiled _ _), _ => r
+    | some _, some (toks, sizes) =>
+      let pos := (s.toks.head?.map fun (p : PTok) => p.pos).getD 0
+      let c1 : Option CState := sizes.eraseDups.foldl (fun (c' : Option CState) (n, name) => c'.bind fun c' =>
+        if c'.st.proofEnv == s.ctx.env && c'.st.envBinders.any (·.name == 92 :: name) then some c' else
+        let b := compileOneWith true envs c' { s with toks := Notation.matrixIndexBinder n name pos }
+        match b.outcomesRev.head? with
+        | some (.compiled _ _) => some { b with idx := c'.idx, outcomesRev := c'.outcomesRev, proofs := c'.proofs }
+        | _ => none) (some c)
+      (match c1 with
+      | some c1 =>
+        let r2 := compileOneWith true envs c1 { s with toks := toks }
+        (match r2.outcomesRev.head? with
+        | some (.compiled _ _) => r2
+        | _ => r)
+      | none => r)
     | _, _ => r
   -- (`$G/N$`: the sentence is about a group with a surjective homomorphism from `G` whose
   -- kernel is `N`, which the result binds from here on; of rings in the same way. The
