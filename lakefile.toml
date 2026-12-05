@@ -468,6 +468,62 @@ srcDir = "tests"
 globs = ["TypeSubs.+"]
 
 [[lean_lib]]
+# The field types, continued: notions that the article defines, sums over finite sets, and families. One of the articles that
+# TypeSubs was split into.
+name = "TypeNotions"
+srcDir = "tests"
+globs = ["TypeNotions.+"]
+
+[[lean_lib]]
+# The field types, continued: the structures that a built type has from its types. One of the articles that
+# TypeSubs was split into.
+name = "TypeBuilt"
+srcDir = "tests"
+globs = ["TypeBuilt.+"]
+
+[[lean_lib]]
+# The field types, continued: operations, relations and notation of the article, and the running text. One of the articles that
+# TypeSubs was split into.
+name = "TypeNotations"
+srcDir = "tests"
+globs = ["TypeNotations.+"]
+
+[[lean_lib]]
+# The field types, continued: the product of two types. One of the articles that
+# TypeSubs was split into.
+name = "TypeProducts"
+srcDir = "tests"
+globs = ["TypeProducts.+"]
+
+[[lean_lib]]
+# The field types, continued: the quotient by an equivalence relation. One of the articles that
+# TypeSubs was split into.
+name = "TypeRelations"
+srcDir = "tests"
+globs = ["TypeRelations.+"]
+
+[[lean_lib]]
+# The field types, continued: a set as a domain. One of the articles that
+# TypeSubs was split into.
+name = "TypeDomains"
+srcDir = "tests"
+globs = ["TypeDomains.+"]
+
+[[lean_lib]]
+# The field types, continued: quotients of a group and of a ring, and separation axioms by their letters. One of the articles that
+# TypeSubs was split into.
+name = "TypeQuotients"
+srcDir = "tests"
+globs = ["TypeQuotients.+"]
+
+[[lean_lib]]
+# The field types, continued: ideals, subrings and units, sums and products of subsets, sets and maps, and a vector space whose field is not named. One of the articles that
+# TypeSubs was split into.
+name = "TypeIdeals"
+srcDir = "tests"
+globs = ["TypeIdeals.+"]
+
+[[lean_lib]]
 # Letters that the running text binds (`Let $G$ be a group.`, `Throughout, $K$ denotes a
 # field.`): a result after it that uses the letter has the binder as a hypothesis, with
 # the Lean statements compared with the ones written by hand.

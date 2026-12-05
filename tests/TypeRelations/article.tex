@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% The quotient of a type by an equivalence relation, of the vocabulary and of the article.
+% (One of the articles that `tests/TypeSubs` was split into: the kernel's audit of an article
+% of the field `types` grows faster than the article.) The Lean statements are compared
+% with the ones written by hand in Statements.lean.
+
+\section{The quotient by an equivalence relation}
+
+% A relation between the elements of a type is a variable as a subset is; an equivalence
+% relation is Lean's `Equivalence`, and a variable for one is stated as a `Setoid`.
+
+\begin{lemma}\label{relsym}
+Let $X$ be a set and let $R$ be an equivalence relation on $X$. Then $R$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{releq}
+Let $X$ be a set and let $R$ be a relation on $X$. Suppose that $R$ is reflexive, symmetric and transitive. Then $R$ is an equivalence relation.
+\end{lemma}
+
+% `$X/{\sim}$` is the set of the classes: a type built from the type, as `$G/N$` is. The
+% result binds a set with a surjective map from `X` under which two elements have the same
+% value where they are related; `$[x]$` is the value at `x`. The Lean statement has Lean's
+% quotient. Where a result with one equivalence relation writes a class, it means this
+% quotient.
+
+\begin{lemma}\label{relclass}
+Let $X$ be a set and let $\sim$ be an equivalence relation on $X$. Then for all $x,y\in X$ we have $[x]=[y]$ if and only if $x\sim y$.
+\end{lemma}
+
+\begin{lemma}\label{relonto}
+Let $X$ be a set and let $\sim$ be an equivalence relation on $X$. Then for every $q\in X/{\sim}$ there is $x\in X$ with $[x]=q$.
+\end{lemma}
+
+% A map on the classes that is given on representatives.
+
+\begin{lemma}\label{relfactor}
+Let $X$ and $Y$ be sets and let $\sim$ be an equivalence relation on $X$. Let $f\colon X\to Y$ be a map and let $g\colon X/{\sim}\to Y$ be a map with $g([x])=f(x)$ for all $x\in X$. Then for all $x,y\in X$ with $x\sim y$ we have $f(x)=f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{relletter}
+Let $X$ be a set and let $R$ be an equivalence relation on $X$. Let $g\colon X/R\to X/R$ be a map. Then for every $x\in X$ there is $y\in X$ with $g([x])=[y]$.
+\end{lemma}
+
+% A relation that the article defines as an object (`Define a relation $\sim$ on $X$ by …`)
+% is a definition of the article. The quotient by it is meaningful where it is an
+% equivalence relation: an obligation of every claim about the quotient, and the Lean
+% statement takes the proof of it (`Quotient ⟨r, h⟩`).
+
+\begin{lemma}\label{reldefined}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. Define a relation $\sim$ on $X$ by $x\sim y$ if and only if $f(x)=f(y)$. Then $\sim$ is an equivalence relation.
+\end{lemma}
+
+\begin{lemma}\label{reldefclass}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. Define a relation $\sim$ on $X$ by $x\sim y$ if and only if $f(x)=f(y)$. Then for all $x,y\in X$ we have $[x]=[y]$ if and only if $f(x)=f(y)$.
+\end{lemma}
+
+% A map that is defined by a property (its values on representatives): the sentence claims
+% that there is such a map, which is that the map is well defined, and what follows is
+% said of every such map.
+
+\begin{lemma}\label{reldefmap}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. Define a relation $\sim$ on $X$ by $x\sim y$ if and only if $f(x)=f(y)$. Define $g\colon X/{\sim}\to Y$ by $g([x])=f(x)$ for all $x\in X$. Then $g$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{reldefbound}
+Let $X$ and $Y$ be sets and let $\sim$ be an equivalence relation on $X$. Let $f\colon X\to Y$ be a map with $f(x)=f(y)$ for all $x,y\in X$ with $x\sim y$. Define $g\colon X/{\sim}\to Y$ by $g([x])=f(x)$ for all $x\in X$. Then for every $q\in X/{\sim}$ there is $x\in X$ with $g(q)=f(x)$.
+\end{lemma}
+
+\end{document}

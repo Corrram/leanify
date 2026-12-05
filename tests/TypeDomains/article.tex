@@ -1,0 +1,99 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% A subset of a type as the domain and the codomain of maps, and as a type of its own.
+% (One of the articles that `tests/TypeSubs` was split into: the kernel's audit of an article
+% of the field `types` grows faster than the article.) The Lean statements are compared
+% with the ones written by hand in Statements.lean.
+
+\section{A set as a domain}
+
+% A subset of a type as the domain or the codomain of a map is a domain of its own: the
+% result binds a type with an inclusion whose values are the elements of the set, the map is
+% a map of that type, and a letter bound in the set after it is an element of it. The Lean
+% statement has the subtype. So what is said of the map is said of the map on the set:
+% `injective` is injective on `A`, `surjective` is onto `B`.
+
+\begin{lemma}\label{dominj}
+Let $X$ and $Y$ be sets and let $A$ be a subset of $X$. Let $f\colon A\to Y$ be an injective map. Then for all $a,b\in A$ with $f(a)=f(b)$ we have $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{domself}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Let $f\colon H\to H$ be a map. Then for every $h\in H$ we have $f(h)\in H$.
+\end{lemma}
+
+\begin{lemma}\label{domiterate}
+Let $X$ be a topological space and let $K$ be a compact subset of $X$. Let $f\colon K\to K$ be a map and let $x\in K$. Then $f(f(x))\in K$.
+\end{lemma}
+
+\begin{lemma}\label{domonto}
+Let $X$ and $Y$ be sets, let $B$ be a subset of $Y$ and let $g\colon X\to B$ be a surjective map. Then for every $b\in B$ there is $x\in X$ with $g(x)=b$.
+\end{lemma}
+
+\begin{lemma}\label{dombij}
+Let $G$ be a group, let $H$ be a subgroup of $G$ and let $f\colon H\to H$ be a bijective map. Then for every $h\in H$ there is $k\in H$ with $f(k)=h$.
+\end{lemma}
+
+% What the result binds in the set is an element of the domain, also where it is bound
+% before the map: the domain is bound where the set is.
+
+\begin{lemma}\label{dombefore}
+Let $X$ be a set, let $A$ be a subset of $X$ and let $a\in A$. Let $f\colon A\to A$ be a map. Then $f(a)\in A$.
+\end{lemma}
+
+% A definition about a map on a subset is a definition about maps of the domain.
+
+\begin{definition}\label{shrinkingdef}
+Let $X$ be a metric space and let $A$ be a subset of $X$. A map $f\colon A\to A$ is called \emph{shrinking} if $d(f(a),f(b))\le d(a,b)$ for all $a,b\in A$.
+\end{definition}
+
+\begin{lemma}\label{domshrink}
+Let $X$ be a metric space and let $A$ be a subset of $X$. Let $f\colon A\to A$ be a shrinking map. Then $d(f(f(a)),f(f(b)))\le d(a,b)$ for all $a,b\in A$.
+\end{lemma}
+
+% The set may be one of sets (or of other objects made from the types of the article), and
+% its name a Greek or a calligraphic letter: an element of the domain is the set that it is.
+
+\begin{lemma}\label{domsets}
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. Let $f\colon \mathcal{A}\to X$ be an injective map. Then for all $B,C\in\mathcal{A}$ with $f(B)=f(C)$ we have $B=C$.
+\end{lemma}
+
+\begin{lemma}\label{domchoice}
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. Let $f\colon \mathcal{A}\to X$ be a map with $f(B)\in B$ for all $B\in\mathcal{A}$. Then for every $B\in\mathcal{A}$ there is $x\in X$ with $x\in B$.
+\end{lemma}
+
+\begin{lemma}\label{domgreek}
+Let $X$ be a set and let $\Omega$ be a subset of $X$. Let $u\colon\Omega\to\mathbb{R}$ be a function with $u(x)\ge 0$ for all $x\in\Omega$. Then $u(x)+1>0$ for all $x\in\Omega$.
+\end{lemma}
+
+% The set may be one that a formula of the result names, with the variables of the result
+% in it.
+
+\begin{lemma}\label{domfixed}
+Let $X$ be a set and let $f\colon X\to X$ be a map. Let $S=\{x\in X : f(x)=x\}$. Let $g\colon S\to S$ be a map. Then for every $s\in S$ we have $f(g(s))=g(s)$.
+\end{lemma}
+
+\begin{lemma}\label{domball}
+Let $X$ be a metric space, let $p\in X$ and let $r>0$. Let $B=\{x\in X : d(x,p)<r\}$. Let $f\colon B\to B$ be a map. Then $d(f(x),p)<r$ for all $x\in B$.
+\end{lemma}
+
+% A subset of the set: an element of it is an element of the domain that is in the subset,
+% and its image is the image of these elements. The image is meaningful where the set is a
+% subset of the domain's set.
+
+\begin{lemma}\label{domsubset}
+Let $X$ be a set and let $A$ be a subset of $X$. Let $f\colon A\to A$ be a map and let $C$ be a subset of $A$. Then for every $c\in C$ we have $f(c)\in A$.
+\end{lemma}
+
+\begin{lemma}\label{domimage}
+Let $X$ be a set and let $A$ be a subset of $X$. Let $f\colon A\to X$ be an injective map and let $C$ and $D$ be subsets of $A$. If $f(C)\subseteq f(D)$, then $C\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{domimageself}
+Let $X$ be a set and let $A$ be a subset of $X$. Let $f\colon A\to A$ be a map and let $C$ be a subset of $A$. Then $f(C)\subseteq A$.
+\end{lemma}
+
+\end{document}

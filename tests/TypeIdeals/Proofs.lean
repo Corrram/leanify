@@ -1,0 +1,132 @@
+import TypeIdeals.Article
+import Mathlib.GroupTheory.IndexNormal
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+import Mathlib.RingTheory.Nilpotent.Basic
+import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.RingTheory.PrincipalIdealDomain
+import Mathlib.Algebra.Group.Subgroup.Pointwise
+import Mathlib.Algebra.BigOperators.Finprod
+import Mathlib.Data.Set.Card
+import Mathlib.SetTheory.Cardinal.Finite
+
+/-! # Proofs of the claims of `article.tex`
+
+A subgroup of the article is a set that is the set of a `Subgroup` of Mathlib: a proof takes
+that subgroup out of the hypothesis (`obtain ⟨K, rfl⟩ := h`) and uses Mathlib's lemmas about
+it. Of the whole type, the article's `normal subgroup`, `ideal` and `unit` are Mathlib's
+(`isNormalIn_univ`, `isIdealOf_univ`, `isUnitIn_univ`).
+
+* `proofK : obligationK`: claim `K` is meaningful and holds. -/
+
+namespace TypeIdeals.Proofs
+open TypeIdeals Leanify.Types
+
+theorem proof0 : obligation0 := ⟨True.intro, fun _ _ I _ => isIdealOf_univ.mpr ⟨I, rfl⟩⟩
+
+theorem proof1 : obligation1 := ⟨True.intro, fun _ _ M hM => isPrimeIdealOf_univ.mpr ⟨M, hM.isPrime, rfl⟩⟩
+
+theorem proof2 : obligation2 := ⟨True.intro, fun _ _ I J => isIdealOf_univ.mpr ⟨I ⊓ J, rfl⟩⟩
+
+theorem proof3 : obligation3 := ⟨True.intro, fun R _ T I hI => by
+  obtain ⟨⟨A, rfl⟩, -, hA⟩ := hI
+  exact ⟨⟨A ⊓ T.toAddSubgroup, rfl⟩, Set.inter_subset_right, fun s hs a ha =>
+    ⟨⟨(hA s (Set.mem_univ s) a ha.1).1, T.mul_mem hs ha.2⟩,
+      ⟨(hA s (Set.mem_univ s) a ha.1).2, T.mul_mem ha.2 hs⟩⟩⟩⟩
+
+theorem proof4 : obligation4 := ⟨True.intro, fun R _ S _ f hf => by
+  obtain ⟨ψ, rfl⟩ := hf
+  exact isIdealOf_univ.mpr ⟨RingHom.ker ψ, by ext x; simp [kerZero, RingHom.mem_ker]⟩⟩
+
+theorem proof5 : obligation5 := ⟨True.intro, fun _ _ S => S.one_mem⟩
+
+theorem proof6 : obligation6 := ⟨True.intro, fun _ _ x hx => IsUnit.mk0 x hx⟩
+
+theorem proof7 : obligation7 := ⟨True.intro, fun _ _ x hx => isUnitIn_univ.mpr (IsUnit.mk0 x hx)⟩
+
+theorem proof8 : obligation8 := ⟨True.intro, fun _ _ _ hu _ hv =>
+  isUnitIn_univ.mpr ((isUnitIn_univ.mp hu).mul (isUnitIn_univ.mp hv))⟩
+
+theorem proof9 : obligation9 := ⟨True.intro, fun _ _ _ h => h.isUnit_one_add⟩
+
+theorem proof10 : obligation10 := ⟨True.intro, fun R _ e h => by
+  simp only [mul_sub, sub_mul, one_mul, mul_one, h]
+  abel⟩
+
+theorem proof11 : obligation11 := ⟨True.intro, fun _ _ H h _ =>
+  ⟨⟨H, rfl⟩, fun hall => Set.infinite_univ (h.subset fun g _ => hall g)⟩⟩
+
+theorem proof12 : obligation12 := ⟨True.intro, fun _ _ M hM => isPrimeIdealOf_univ.mpr ⟨M, hM.isPrime, rfl⟩⟩
+
+theorem proof13 : obligation13 := ⟨True.intro, fun R _ _ _ P _ h => by
+  obtain ⟨x, hx, hx0⟩ := h
+  refine isMaximalIdealOf_univ.mpr ⟨P, IsPrime.to_maximal_ideal (fun hbot => hx0 ?_), rfl⟩
+  rw [hbot] at hx
+  simpa using hx⟩
+
+theorem proof14 : obligation14 := ⟨True.intro, fun G _ K _ h =>
+  isNormalIn_univ.mpr ⟨K, ⟨fun n hn g => by rw [h n hn]; simp⟩, rfl⟩⟩
+
+theorem proof15 : obligation15 := ⟨fun _ _ _ _ _ => ⟨⊤, Subring.coe_top⟩, fun _ _ _ _ h => h⟩
+
+theorem proof16 : obligation16 := ⟨True.intro, fun G _ _ _ h2 hfac => by
+  have hc : cardOf (Set.univ : Set G) = (Nat.card G : ℝ) := by simp [cardOf, Set.ncard_univ]
+  rw [hc] at h2 hfac
+  have hp : (Nat.card G).Prime := by
+    rw [Nat.prime_def]
+    refine ⟨by exact_mod_cast h2, fun m ⟨k, hk⟩ => ?_⟩
+    rcases hfac m k ⟨⟨⟨m, rfl⟩, ⟨k, rfl⟩⟩, by exact_mod_cast hk.symm⟩ with h | h
+    · left
+      exact_mod_cast h
+    · right
+      have : k = 1 := by exact_mod_cast h
+      rw [hk, this, mul_one]
+  have := Fact.mk hp
+  exact isCyclic_of_prime_card rfl⟩
+
+theorem proof17 : obligation17 := ⟨True.intro, fun G _ g h => by
+  have h1 : 0 < orderOf g := by
+    have := h.1
+    simp only [orderOfElt] at this
+    exact_mod_cast this
+  have h2 : orderOf g ≤ 2 := by
+    have := h.2
+    simp only [orderOfElt] at this
+    exact_mod_cast this
+  have hd : orderOf g ∣ 2 := by
+    interval_cases (orderOf g) <;> simp
+  exact orderOf_dvd_iff_pow_eq_one.mp hd⟩
+
+theorem proof18 : obligation18 := ⟨True.intro, fun R _ A B =>
+  isIdealOf_univ.mpr ⟨A ⊔ B, by ext x; simp [setAdd, Submodule.mem_sup]⟩⟩
+open Pointwise in
+
+theorem proof19 : obligation19 := ⟨True.intro, fun G _ A B _ => by
+  refine ⟨A ⊔ B, ?_⟩
+  rw [Subgroup.mul_normal]
+  ext x
+  simp [setMul, Set.mem_mul]⟩
+
+theorem proof20 : obligation20 := ⟨True.intro, fun H _ _ S h x y hxy => by
+  have h' : Orthonormal ℝ (fun z : S => (z : H)) := h
+  exact h'.2 (show (⟨x, hxy.1.1⟩ : S) ≠ ⟨y, hxy.1.2⟩ from fun e => hxy.2 (congrArg Subtype.val e))⟩
+
+theorem proof21 : obligation21 := ⟨True.intro, fun _ _ _ _ _ ⟨_, hK⟩ => hK.uniformContinuous⟩
+
+theorem proof22 : obligation22 := ⟨True.intro, fun _ _ _ ⟨_, _, hK⟩ => hK.continuous⟩
+
+theorem proof23 : obligation23 := ⟨True.intro, fun _ _ _ _ _ h => h.injective⟩
+
+theorem proof24 : obligation24 := ⟨True.intro, fun G _ φ h => by
+  obtain ⟨⟨ψ, rfl⟩, -⟩ := h
+  exact ψ.map_one⟩
+
+theorem proof25 : obligation25 := ⟨True.intro, fun _ _ _ _ _ _ hU _ hW => by
+  obtain ⟨A, rfl⟩ := hU
+  obtain ⟨B, rfl⟩ := hW
+  exact ⟨A ⊓ B, rfl⟩⟩
+
+theorem proof26 : obligation26 := ⟨True.intro, fun _ _ _ _ _ _ _ hW => by
+  obtain ⟨A, rfl⟩ := hW
+  exact A.zero_mem⟩
+
+end TypeIdeals.Proofs

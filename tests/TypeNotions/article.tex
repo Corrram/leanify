@@ -1,0 +1,184 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Notions that the article defines for relations, operations, subsets and maps, sums and products over finite sets, sets of relations and of maps, and families of objects.
+% (One of the articles that `tests/TypeSubs` was split into: the kernel's audit of an article
+% of the field `types` grows faster than the article.) The Lean statements are compared
+% with the ones written by hand in Statements.lean.
+
+% A notion that the article defines for a relation, an operation, a subset or a map of the
+% variables of its result; after `is called a`, a noun for such objects, with the complement
+% of the noun that the definition names them with.
+\begin{definition}\label{graphdef}
+Let $V$ be a set. A relation $\sim$ on $V$ is called a \emph{graph} on $V$ if $\sim$ is symmetric and there is no $x\in V$ with $x\sim x$.
+\end{definition}
+\begin{lemma}\label{graphloop}
+Let $V$ be a set and let $\sim$ be a graph on $V$. Then $x\not\sim x$ for all $x\in V$.
+\end{lemma}
+\begin{lemma}\label{graphis}
+Let $V$ be a set and let $\sim$ be a symmetric relation on $V$. Suppose that $x\nsim x$ for all $x\in V$. Then $\sim$ is a graph.
+\end{lemma}
+\begin{definition}\label{flatdef}
+Let $V$ be a set. A binary operation $\star$ on $V$ is called \emph{flat} if $x\star x=x$ for all $x\in V$.
+\end{definition}
+\begin{lemma}\label{flatop}
+Let $V$ be a set and let $\star$ be a flat binary operation on $V$. Then $(x\star x)\star x=x$ for all $x\in V$.
+\end{lemma}
+\begin{definition}\label{blobdef}
+Let $X$ be a set. A subset $A$ of $X$ is called a \emph{blob} if there is no $x\in X$ with $x\notin A$.
+\end{definition}
+\begin{lemma}\label{blobs}
+Let $X$ be a set and let $A,B$ be blobs of $X$. Then $A=B$.
+\end{lemma}
+\begin{lemma}\label{blobis}
+Let $X$ be a set and let $B$ be a subset of $X$. Suppose that $B$ is not a blob of $X$. Then there is an $x\in X$ with $x\notin B$.
+\end{lemma}
+\begin{definition}\label{flipdef}
+Let $V$ be a set. A map $f\colon V\to V$ is called a \emph{flip} if $f(f(x))=x$ for all $x\in V$.
+\end{definition}
+\begin{lemma}\label{flipinj}
+Let $V$ be a set. Then every flip $f\colon V\to V$ is injective.
+\end{lemma}
+% The words before a noun with its complement, said of an object.
+\begin{lemma}\label{finitesubset}
+Let $X$ be a finite set and let $B$ be a subset of $X$. Then $B$ is a finite subset of $X$.
+\end{lemma}
+
+% The sum and the product of real numbers over the elements of a finite set of elements of a
+% type, and over all elements of a finite type; the number of elements of such a set. A
+% claim with a sum is meaningful where the set is finite.
+\begin{lemma}\label{sumsubset}
+Let $V$ be a finite set, let $A$ be a subset of $V$ and let $f\colon V\to\mathbb{R}$ be a map. Then $\sum_{v\in A}f(v)\le\sum_{v\in V}|f(v)|$.
+\end{lemma}
+\begin{lemma}\label{sumone}
+Let $V$ be a set and let $A$ be a finite subset of $V$. Then $\sum_{v\in A}1=|A|$ and $\prod_{v\in A}1=1$.
+\end{lemma}
+\begin{lemma}\label{sumproduct}
+Let $X$ and $Y$ be finite sets and let $f\colon X\times Y\to\mathbb{R}$ be a map. Then $\sum_{p\in X\times Y}f(p)=\sum_{x\in X}\sum_{y\in Y}f(x,y)$.
+\end{lemma}
+\begin{lemma}\label{sumgroup}
+Let $G$ be a finite group and let $f\colon G\to\mathbb{R}$ be a map. Then $\sum_{g\in G}f(g)=\sum_{g\in G}f(g^{-1})$.
+\end{lemma}
+% Notions of the article that are written with them: the neighbours of a vertex of a graph,
+% a regular graph, an eigenvalue of a graph.
+\begin{definition}\label{nbdef}
+Let $V$ be a finite set and let $\sim$ be a relation on $V$. For $v\in V$ let $N(v)=\{w\in V:v\sim w\}$.
+\end{definition}
+\begin{definition}\label{regulardef}
+Let $V$ be a finite set and let $d\ge0$ be an integer. A graph $\sim$ on $V$ is called \emph{$d$-regular} if $|N(v)|=d$ for all $v\in V$.
+\end{definition}
+\begin{definition}\label{eigendef}
+Let $V$ be a finite set and let $\sim$ be a graph on $V$. A real number $\lambda$ is called an \emph{eigenvalue} of $\sim$ if there is a map $f\colon V\to\mathbb{R}$ such that $f(v)\neq0$ for some $v\in V$ and $\sum_{w\in N(v)}f(w)=\lambda f(v)$ for all $v\in V$.
+\end{definition}
+\begin{lemma}\label{nbsym}
+Let $V$ be a finite set, let $\sim$ be a graph on $V$ and let $v,w\in V$. Then $w\in N(v)$ if and only if $v\in N(w)$.
+\end{lemma}
+\begin{lemma}\label{degreesum}
+Let $V$ be a finite set, let $d\ge0$ be an integer and let $\sim$ be a $d$-regular graph on $V$. Then $\sum_{v\in V}|N(v)|=d|V|$.
+\end{lemma}
+\begin{lemma}\label{regulareigen}
+Let $V$ be a finite set, let $d\ge0$ be an integer and let $\sim$ be a $d$-regular graph on $V$. Suppose that $V$ is nonempty. Then $d$ is an eigenvalue of $\sim$.
+\end{lemma}
+
+% What the result of a definition asks of its type beyond a structure (that it is finite) is
+% part of the notion, however the definition names its subject.
+\begin{definition}\label{centreddef}
+Let $V$ be a finite set. A map $f\colon V\to\mathbb{R}$ is called \emph{centred} if $\sum_{v\in V}f(v)=0$.
+\end{definition}
+\begin{definition}\label{nulldef}
+Let $V$ be a finite set and let $f\colon V\to\mathbb{R}$ be a map. We say that $f$ is \emph{null} if $\sum_{v\in V}f(v)=0$.
+\end{definition}
+\begin{lemma}\label{centrednull}
+Let $V$ be a finite set and let $f\colon V\to\mathbb{R}$ be a centred map. Then $f$ is null.
+\end{lemma}
+
+% A set of relations, of maps or of subsets of a type is a set as a set of elements is: it is
+% finite, has a number of elements, subsets, and sums over it. `the set of all` names it by a
+% noun phrase, or by the elements of a set with a condition.
+\begin{lemma}\label{setgraphs}
+Let $V$ be a finite set and let $\mathcal{G}$ be the set of all graphs on $V$. Then $\mathcal{G}$ is finite.
+\end{lemma}
+\begin{lemma}\label{setmaps}
+Let $V$ be a set and let $\mathcal{F}$ be the set of all injective maps $f\colon V\to V$. Then $g$ is injective for all $g\in\mathcal{F}$.
+\end{lemma}
+\begin{lemma}\label{setsuch}
+Let $V$ be a finite set and let $\mathcal{G}$ be the set of all relations on $V$. Let $\mathcal{H}$ be the set of all $R\in\mathcal{G}$ such that $R(x,x)$ for some $x\in V$. Then $|\mathcal{H}|\le|\mathcal{G}|$.
+\end{lemma}
+\begin{lemma}\label{setsum}
+Let $V$ be a finite set and let $\mathcal{G}$ be the set of all relations on $V$. Let $g\colon\mathcal{G}\to\mathbb{R}$ be a map. Then $\sum_{R\in\mathcal{G}}g(R)\le\sum_{R\in\mathcal{G}}|g(R)|$.
+\end{lemma}
+\begin{lemma}\label{setclause}
+Let $V$ be a finite set and let $d\ge0$ be an integer. Let $\mathcal{G}$ be the set of all $d$-regular graphs on $V$ and let $\mathcal{B}$ be the set of all $R\in\mathcal{G}$ such that there is an eigenvalue $\lambda$ of $R$ with $\lambda\neq d$. Then $|\mathcal{B}|\le|\mathcal{G}|$.
+\end{lemma}
+
+% The integers from one number to another as a factor of a product, as the codomain and as
+% the domain of a map: numbers are real numbers, so the product is a set of pairs with a
+% number, and the map takes its values among these integers or is meant at them.
+\begin{lemma}\label{intfactor}
+Let $V$ be a set and let $N\ge1$ be an integer. Let $p\in V\times\{1,\dots,N\}$. Then $p_2\le N$.
+\end{lemma}
+\begin{lemma}\label{intcodomain}
+Let $V$ be a set and let $n\ge1$ be an integer. Let $f\colon V\to\{1,\dots,n\}$ be a map. Then $f(v)\le n$ for all $v\in V$.
+\end{lemma}
+\begin{lemma}\label{intdomain}
+Let $V$ be a set and let $n\ge2$ be an integer. Let $x\colon\{1,\dots,n\}\to V$ be a map with $x(i)\neq x(j)$ for all $i,j\in\{1,\dots,n\}$ with $i\neq j$. Then $x(1)\neq x(n)$.
+\end{lemma}
+
+% A notion that names a variable of its result beside its object takes that variable as a
+% parameter: where the word is used, the variable of that name in force. A noun of the
+% article without its complement has the complement of its definition.
+\begin{definition}\label{gooddef}
+Let $G$ be a group and let $H$ be a subgroup of $G$. An element $g\in G$ is called \emph{good} if $gh=hg$ for all $h\in H$.
+\end{definition}
+\begin{lemma}\label{goodone}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then $1$ is good.
+\end{lemma}
+\begin{definition}\label{anchoreddef}
+Let $X$ be a set, let $f\colon X\to X$ be a map and let $c\in X$. We say that $f$ is \emph{anchored} if $f(c)=c$.
+\end{definition}
+\begin{lemma}\label{anchoredtwice}
+Let $X$ be a set, let $g\colon X\to X$ be a map and let $c\in X$. Suppose that $g$ is anchored. Then $g(g(c))=c$.
+\end{lemma}
+\begin{definition}\label{liftdef}
+Let $V$ be a set, let $E$ be a relation on $V$ and let $N\ge1$ be an integer. A relation $R$ on $V\times\mathbb{R}$ is called a \emph{lift} if $E(p_1,q_1)$ for all $p,q\in V\times\{1,\dots,N\}$ with $R(p,q)$.
+\end{definition}
+\begin{lemma}\label{liftedge}
+Let $V$ be a set, let $E$ be a relation on $V$ and let $N\ge1$ be an integer. Let $R$ be a lift and let $p\in V\times\{1,\dots,N\}$ with $R(p,p)$. Then $E(p_1,p_1)$.
+\end{lemma}
+
+% The largest and the smallest value of a map into the numbers over the elements of a set of
+% the article, or of a subset of it: the value that the claim needs to exist.
+\begin{lemma}\label{maxover}
+Let $H$ be a set, let $h\in H$ and let $u\colon H\to\mathbb{R}$ be a map with $u(p)=0$ for all $p\in H$. Then $u(h)\le\max_{p\in H}u(p)$.
+\end{lemma}
+
+% A family of objects, one for each index: the indices are the elements of a set, or the
+% integers that a noun or a formula says. A member is defined at the indices.
+\begin{lemma}\label{typedfamily}
+Let $V$ be a set. For every $v\in V$ let $N_v$ be a subset of $V$ with $v\in N_v$. Then $v\in N_v$ for all $v\in V$.
+\end{lemma}
+\begin{lemma}\label{mapfamily}
+Let $V$ be a set and let $a_n\colon V\to V$ be an injective map for every integer $n$. Then $a_0$ is injective.
+\end{lemma}
+
+% A map beside an object of its domain is its value there, and two maps so are their
+% composition. An operator that is defined before the object it is applied to.
+\begin{lemma}\label{juxtapose}
+Let $V$ be a set and let $S\colon V\to V$ and $T\colon V\to V$ be maps. Then $STv=S(Tv)$ for all $v\in V$.
+\end{lemma}
+\begin{lemma}\label{operatordef}
+Let $X$ be a set. For every map $g\colon X\to\mathbb{R}$ and every $x\in X$ let $(Dg)(x)=2g(x)$. Then $(Dg)(x)=g(x)+g(x)$ for all maps $g\colon X\to\mathbb{R}$ and all $x\in X$.
+\end{lemma}
+
+% A list of binders after a claim, and a sum over the elements of a set with a condition.
+\begin{lemma}\label{listafter}
+Let $H$ be a set. Then $u(p)\le u(p)+N$ for all integers $N\ge2$, all maps $u\colon H\to\mathbb{R}$ and all $p\in H$.
+\end{lemma}
+\begin{lemma}\label{condsum}
+Let $V$ be a finite set and let $w\colon V\to\mathbb{R}$ be a map. Then $\sum_{\substack{v\in V\\ w(v)>0}}w(v)\ge 0$.
+\end{lemma}
+
+\end{document}

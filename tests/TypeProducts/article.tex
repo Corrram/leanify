@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% The product of two types: pairs, components, and maps on and into a product.
+% (One of the articles that `tests/TypeSubs` was split into: the kernel's audit of an article
+% of the field `types` grows faster than the article.) The Lean statements are compared
+% with the ones written by hand in Statements.lean.
+
+\section{The product of two types}
+
+% `$X\times Y$` for two types of the article (or one of them and the real numbers) is a
+% type built from them: the result binds a type with two projections and a pairing that
+% make it the product. An element of it is a variable (`$p\in X\times Y$`) with the
+% components `$p_1$`, `$p_2$`; `$(x,y)$` is the pair. The Lean statement has `X × Y`.
+
+\begin{lemma}\label{prodpair}
+Let $X$ and $Y$ be sets and let $p\in X\times Y$. Then $(p_1,p_2)=p$.
+\end{lemma}
+
+\begin{lemma}\label{prodexists}
+Let $X$ and $Y$ be sets. Then for all $x\in X$ and $y\in Y$ there is $p\in X\times Y$ with $p_1=x$ and $p_2=y$.
+\end{lemma}
+
+% A map on a product is a map of that type, written with two arguments; what is said of it
+% is said of a map (`injective`). A map into a product has pairs as its values.
+
+\begin{lemma}\label{prodinj}
+Let $X$, $Y$ and $Z$ be sets and let $f\colon X\times Y\to Z$ be an injective map. Then for all $x,u\in X$ and $y,v\in Y$ with $f(x,y)=f(u,v)$ we have $x=u$.
+\end{lemma}
+
+\begin{lemma}\label{prodinto}
+Let $X$ and $Y$ be sets and let $g\colon X\to X\times Y$ be a map. Then for every $x\in X$ there is $y\in Y$ with $g(x)_2=y$.
+\end{lemma}
+
+\begin{lemma}\label{prodgroup}
+Let $G$ and $H$ be groups and let $f\colon G\times H\to G$ be a map with $f(g,h)=g$ for all $g\in G$ and $h\in H$. Then $f(1,1)=1$.
+\end{lemma}
+
+% A set of pairs is a subset of the product; `$A\times B$` of two sets is the set of the
+% pairs with the first component in `A` and the second in `B`.
+
+\begin{lemma}\label{proddiag}
+Let $X$ be a set and let $S$ be a subset of $X\times X$. Suppose that $(x,x)\in S$ for all $x\in X$. Then for every $x\in X$ there is $y\in X$ with $(x,y)\in S$.
+\end{lemma}
+
+\begin{lemma}\label{prodsets}
+Let $X$ and $Y$ be sets, let $A$ be a subset of $X$ and let $B$ be a subset of $Y$. Then for every $p\in A\times B$ we have $p_1\in A$.
+\end{lemma}
+
+\begin{lemma}\label{prodbinder}
+Let $X$ be a metric space and let $A$ be a subset of $X$. Then for all $(a,b)\in A\times A$ we have $d(a,b)=d(b,a)$.
+\end{lemma}
+
+% The product is a type as every other: a product of it, a relation on it, a subset of it
+% as the domain of a map.
+
+\begin{lemma}\label{prodnested}
+Let $X$, $Y$ and $Z$ be sets and let $q\in (X\times Y)\times Z$. Then there is $p\in X\times Y$ with $q_1=p$.
+\end{lemma}
+
+\begin{lemma}\label{prodrel}
+Let $X$ and $Y$ be sets and let $\sim$ be an equivalence relation on $X\times Y$. Then for all $p,q\in X\times Y$ with $p\sim q$ we have $[p]=[q]$.
+\end{lemma}
+
+\begin{lemma}\label{proddomain}
+Let $X$ be a set and let $S$ be a subset of $X\times X$. Let $f\colon S\to X$ be a map with $f(s)=s_1$ for all $s\in S$. Then for every $s\in S$ there is $y\in X$ with $(f(s),y)\in S$.
+\end{lemma}
+
+% A definition about a map on a product; a condition on the components in a binder; a
+% product with the real numbers; a product of two subsets under a name, as a domain.
+\begin{definition}\label{balanced}
+Let $X$ be a set. A map $f\colon X\times X\to X$ is called \emph{balanced} if $f(x,y)=f(y,x)$ for all $x,y\in X$.
+\end{definition}
+\begin{lemma}\label{prodbalanced}
+Let $X$ be a set and let $f\colon X\times X\to X$ be a balanced map. Then $f(x,y)=f(y,x)$ for all $x,y\in X$.
+\end{lemma}
+\begin{lemma}\label{prodcomponents}
+Let $X$ and $Y$ be sets and let $p,q\in X\times Y$ with $p_1=q_1$ and $p_2=q_2$. Then $p=q$.
+\end{lemma}
+\begin{lemma}\label{prodreal}
+Let $X$ be a set and let $f\colon X\times\mathbb{R}\to X$ be a map with $f(x,t)=x$ for all $x\in X$ and $t\in\mathbb{R}$. Then $f(x,0)=x$ for all $x\in X$.
+\end{lemma}
+\begin{lemma}\label{prodnamed}
+Let $X$ and $Y$ be sets, let $A$ be a subset of $X$ and let $B$ be a subset of $Y$. Let $S=A\times B$. Let $f\colon S\to X$ be a map with $f(s)=s_1$ for all $s\in S$. Then $f(s)\in A$ for all $s\in S$.
+\end{lemma}
+
+\end{document}

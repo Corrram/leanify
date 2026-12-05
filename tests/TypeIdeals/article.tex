@@ -1,0 +1,139 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Ideals, subrings and units of a ring that a sentence binds, words about ideals, orders and the characteristic, sums and products of subsets, sets and maps, and a vector space whose field is not named.
+% (One of the articles that `tests/TypeSubs` was split into: the kernel's audit of an article
+% of the field `types` grows faster than the article.) The Lean statements are compared
+% with the ones written by hand in Statements.lean.
+
+\section{Ideals, subrings and units}
+
+\begin{lemma}\label{prime-ideal}
+Let $R$ be a commutative ring and let $I$ be a prime ideal of $R$. Then $I$ is an ideal of $R$.
+\end{lemma}
+
+\begin{lemma}\label{maximal-prime}
+Let $R$ be a commutative ring. Every maximal ideal of $R$ is a prime ideal.
+\end{lemma}
+
+\begin{lemma}\label{ideals-meet}
+Let $R$ be a commutative ring and let $I$ and $J$ be ideals of $R$. Then $I\cap J$ is an ideal of $R$.
+\end{lemma}
+
+% An ideal of a subring is an ideal of that subring.
+
+\begin{lemma}\label{ideal-of-subring}
+Let $R$ be a ring, $S$ a subring of $R$ and $I$ an ideal of $R$. Then $I\cap S$ is an ideal of $S$.
+\end{lemma}
+
+\begin{lemma}\label{ring-kernel}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. Then $\ker f$ is an ideal of $R$.
+\end{lemma}
+
+\begin{lemma}\label{subring-one}
+Let $R$ be a ring and let $S$ be a subring of $R$. Then $1\in S$.
+\end{lemma}
+
+\begin{lemma}\label{field-units}
+Let $K$ be a field. Then every nonzero element of $K$ is invertible.
+\end{lemma}
+
+\begin{lemma}\label{unit}
+Let $K$ be a field and let $x\in K$ with $x\ne0$. Then $x$ is a unit.
+\end{lemma}
+
+\begin{lemma}\label{units-product}
+Let $R$ be a commutative ring and let $u,v$ be units of $R$. Then $uv$ is a unit of $R$.
+\end{lemma}
+
+\begin{lemma}\label{nilpotent-unit}
+Let $R$ be a commutative ring and let $x\in R$ be nilpotent. Then $1+x$ is invertible.
+\end{lemma}
+
+\begin{lemma}\label{idempotent}
+Let $R$ be a ring and let $e$ be an idempotent element of $R$. Then $1-e$ is idempotent.
+\end{lemma}
+
+% What is said of a type is said of its structure, and the same words of a subset of the set.
+
+\begin{lemma}\label{type-and-set}
+Let $G$ be a group and let $H$ be a finite subgroup of $G$. If $G$ is infinite, then $H$ is a proper subgroup of $G$.
+\end{lemma}
+
+\section{Words about ideals, orders and the characteristic}
+
+% A noun of types inside the noun phrase is one more type: for every commutative ring.
+
+\begin{lemma}\label{nested}
+Every maximal ideal of a commutative ring is prime.
+\end{lemma}
+
+\begin{lemma}\label{pid}
+Every nonzero prime ideal of a principal ideal domain is maximal.
+\end{lemma}
+
+\begin{lemma}\label{trivial}
+Let $G$ be a group and let $H$ be a trivial subgroup of $G$. Then $H$ is normal.
+\end{lemma}
+
+\begin{lemma}\label{characteristic}
+Let $p$ be a positive integer and let $K$ be a field of characteristic $p$. Then $\operatorname{char}(K)=p$.
+\end{lemma}
+
+\begin{lemma}\label{prime-order}
+Let $G$ be a group of prime order. Then $G$ is cyclic.
+\end{lemma}
+
+\begin{lemma}\label{order-at-most}
+Let $G$ be a group and $g\in G$ of order at most $2$. Then $g^2=1$.
+\end{lemma}
+
+\section{Sums and products of subsets}
+
+\begin{lemma}\label{ideal-sum}
+Let $R$ be a commutative ring with $1$ and let $I$ and $J$ be ideals of $R$. Then $I+J$ is an ideal of $R$.
+\end{lemma}
+
+\begin{lemma}\label{subgroup-product}
+Let $G$ be a given group, $H$ a subgroup of $G$ and $N$ a normal subgroup of $G$. Then $HN$ is a subgroup of $G$.
+\end{lemma}
+
+\section{Sets and maps}
+
+\begin{lemma}\label{orthonormal}
+Let $H$ be an inner product space and let $S$ be an orthonormal subset of $H$. Then $S$ is orthogonal.
+\end{lemma}
+
+\begin{lemma}\label{lipschitz}
+Let $X$ and $Y$ be metric spaces and let $f\colon X\to Y$ be a Lipschitz map. Then $f$ is uniformly continuous.
+\end{lemma}
+
+\begin{lemma}\label{contraction}
+Let $X$ be a metric space and let $f\colon X\to X$ be a contraction. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{isometric}
+Let $X$ and $Y$ be metric spaces and let $f\colon X\to Y$ be an isometric embedding. Then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{automorphism}
+Let $G$ be a group and let $\varphi\colon G\to G$ be an automorphism. Then $\varphi(1)=1$.
+\end{lemma}
+
+\section{A vector space whose field is not named}
+
+% In a `Let` and in the binder that opens a sentence, the space is over a field of its own:
+% the statement is about every field.
+
+\begin{lemma}\label{unnamed}
+Let $V$ be a vector space, and let $U$ and $W$ be subspaces of $V$. Then $U\cap W$ is a subspace of $V$.
+\end{lemma}
+
+\begin{lemma}\label{unnamedevery}
+For every finite-dimensional vector space $V$ and every subspace $W$ of $V$, $0\in W$.
+\end{lemma}
+
+\end{document}
