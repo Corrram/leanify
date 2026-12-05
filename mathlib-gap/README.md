@@ -51,7 +51,7 @@ The recipe of each shape is printed by `card`; the entries are the ones of the f
 
 A test article of the field `types` stays small (about 40 claims): the kernel's audit of such
 an article grows faster than the article, and one with 167 claims did not fit the memory of
-a CI runner. `tests/GapTypes` is therefore split by subject (`GapOrder`, `GapAlgebra`,
+a CI runner (the audit of a small one needs 4 to 6 GB, more as the vocabulary grows). `tests/GapTypes` is therefore split by subject (`GapOrder`, `GapAlgebra`,
 `GapPolynomials`, `GapGraphs`, `GapMatrices`); a new subject gets a new article (a folder
 with `article.tex`, `check.args`, `Compiled.lean`, `Article.lean`, `Proofs.lean`,
 `Certified.lean` after one of these, and a `[[lean_lib]]` in `lakefile.toml`).
