@@ -263,7 +263,7 @@ def vocab : Vocab where
       posIntDom baseDom "the largest `k` with `b^k ≤ n` (Mathlib `Nat.log b n`)",
     of2 phrase!"upper integer logarithm of $v$ to the base $v$" (close <| lamR fun n => lamR fun b => app2 (const natClog) b n)
       posIntDom baseDom "the least `k` with `n ≤ b^k` (Mathlib `Nat.clog b n`)",
-    of1 phrase!"number of primes less than $v$" (.const primeCountingLt) natDom
+    of1 phrase!"number of primes below $v$" (.const primeCountingLt) natDom
       "`π(n - 1)`, the primes `p < n` (Mathlib `Nat.primeCounting'`)",
     of1 phrase!"sum of the proper divisors of $v$" (.const properDivisorSum) posIntDom
       "`σ(n) - n`, the aliquot sum (Mathlib `∑ d ∈ Nat.properDivisors n, d`)",
