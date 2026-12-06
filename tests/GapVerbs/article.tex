@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Commutes with, divides, maps into: verbs read through modifiers and methods of the vocabulary.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Verbs of the vocabulary}
+
+\begin{lemma}\label{commute_inv}
+Let $G$ be a group and let $a\in G$. Then $a$ commutes with $a^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{commute_symm}
+Let $M$ be a monoid and let $a,b\in M$. If $a$ commutes with $b$, then $b$ commutes with $a$.
+\end{lemma}
+
+\begin{lemma}\label{dvd_mul}
+Let $M$ be a commutative monoid and let $a,b\in M$. Then $a\mid ab$.
+\end{lemma}
+
+\begin{lemma}\label{divides_sq}
+Let $R$ be a commutative ring and let $a,b\in R$. If $a$ divides $b$, then $a$ divides $b^2$.
+\end{lemma}
+
+\begin{lemma}\label{dvd_zero}
+Let $R$ be a commutative ring and let $a\in R$. Then $a\mid 0$.
+\end{lemma}
+
+\begin{lemma}\label{maps_image}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $A\subseteq X$. Then $f$ maps $A$ into $f(A)$.
+\end{lemma}
+
+\begin{lemma}\label{maps_into}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map, let $A\subseteq X$ and $B\subseteq Y$. If $f$ maps $A$ into $B$, then $f(a)\in B$ for every $a\in A$.
+\end{lemma}
+
+\end{document}

@@ -4034,7 +4034,22 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ P, w!"\\operatorname{argmin}", w!"Leanify.Types.argminOf", [cls 20, cls 31 Q, cls 141 Q]),       -- C0 + 3
   (Q ⟶ P ⟶ .real, w!"\\operatorname{per}", w!"Leanify.Types.periodOf", [cls 4 Q, clsOver 178 Q]),        -- C0 + 4
   (Q ⟶ PQ ⟶ SP ⟶ P, w!"\\operatorname{invFunOn}", w!"Leanify.Types.invFunOnOf", [cls 20]),               -- C0 + 5
-  (P ⟶ P ⟶ P, w!"\\operatorname{gcd}", w!"Leanify.Types.bezoutGcdOf", [cls 11, cls 118])]               -- C0 + 6
+  (P ⟶ P ⟶ P, w!"\\operatorname{gcd}", w!"Leanify.Types.bezoutGcdOf", [cls 11, cls 118]),               -- C0 + 6
+  -- (families: maps of the elements of a set of indices `P`; of subsets of `Q`, `P ⟶ SQ`)
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{PairwiseDisjoint}", w!"Leanify.Types.PairwiseDisjointFam", []),  -- C0 + 7
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{LocallyFinite}", w!"Leanify.Types.LocallyFiniteFam", [cls 13 Q]), -- C0 + 8
+  (PQ ⟶ .prop, w!"\\operatorname{Directed}", w!"Leanify.Types.DirectedFam", [cls 32 Q]),               -- C0 + 9
+  (PQ ⟶ .prop, w!"\\operatorname{iSupIndep}", w!"Leanify.Types.SupIndepFam", [cls 83 Q]),             -- C0 + 10
+  -- (sets of subsets)
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsTopologicalBasis}", w!"Leanify.Types.IsTopologicalBasisOf", [cls 13]), -- C0 + 11
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsPiSystem}", w!"Leanify.Types.IsPiSystemOf", []),          -- C0 + 12
+  (SP ⟶ (SP ⟶ .prop), w!"\\mathcal{P}", w!"Leanify.Types.powersetOf", []),                             -- C0 + 13
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsSetSemiring}", w!"Leanify.Types.IsSetSemiringOf", []),    -- C0 + 14
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsSetRing}", w!"Leanify.Types.IsSetRingOf", []),             -- C0 + 15
+  -- (verbs)
+  (P ⟶ P ⟶ .prop, w!"#1\\mid #2", w!"Leanify.Types.dvdOf", [cls 3]),                                   -- C0 + 16
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{Commute}", w!"Leanify.Types.commuteOf", [cls 0]),                     -- C0 + 17
+  (SP ⟶ SQ ⟶ PQ ⟶ .prop, w!"\\operatorname{MapsTo}", w!"Leanify.Types.mapsToOf", [])]                  -- C0 + 18
 -- «SegA: nouns of types»
 def kinds : List Noun := [
   kind phrase!"normalized GCD domain" phrase!"normalized GCD domains" [11, 459] "a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`)",
@@ -4042,9 +4057,37 @@ def kinds : List Noun := [
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := []
 -- «SegA: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  { sing := phrase!"topological basis", plural := phrase!"topological bases", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 11) a,
+    doc := "a set of open subsets of a topological space such that every open set is a union of members (Mathlib `TopologicalSpace.IsTopologicalBasis`)" },
+  { sing := phrase!"pi-system", plural := phrase!"pi-systems", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 12) a,
+    doc := "a set of subsets closed under intersections that are not empty (Mathlib `IsPiSystem`)" },
+  { sing := phrase!"semiring of sets", plural := phrase!"semirings of sets", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 14) a,
+    doc := "a set of subsets that contains the empty set, is closed under intersections, and in which the difference of two members is a finite disjoint union of members (Mathlib `MeasureTheory.IsSetSemiring`)" },
+  { sing := phrase!"ring of sets", plural := phrase!"rings of sets", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 15) a,
+    doc := "a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`)" }]
 -- «SegA: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  { phrase := phrase!"pairwise disjoint", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => kk1 (C0 + 7) a,
+    doc := "of a family of subsets: two members at different indices have no common element (Mathlib `Set.PairwiseDisjoint Set.univ A`)" },
+  { phrase := phrase!"locally finite", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => kk1 (C0 + 8) a,
+    doc := "of a family of subsets of a topological space: every point has a neighbourhood that meets only finitely many members (Mathlib `LocallyFinite`)" },
+  { phrase := phrase!"directed", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 9) a,
+    doc := "of a family of elements of a preorder: every two members have a member above both (Mathlib `Directed (· ≤ ·)`)" },
+  -- (verbs: `$a$ commutes with $b$`, `$f$ maps $A$ into $B$`)
+  { phrase := phrase!"commutes with $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 17) a b,
+    doc := "of two elements of a type with a multiplication: `a b = b a` (Mathlib `Commute a b`)" },
+  { phrase := phrase!"maps $v$ into $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 18) a b) f,
+    doc := "of a map and two sets: the image of the first is in the second (Mathlib `Set.MapsTo f A B`)" }]
 -- «SegA: notions»
 def notions : List Notion := [
   { name := phrase!"content of $v$", ty := POL ⟶ P, value := .constAt (C0 + 0) [P],
@@ -4063,7 +4106,8 @@ def notions : List Notion := [
   { name := phrase!"chosen greatest common divisor of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 6) [P],
     doc := "of two elements of a Bézout ring: a generator of the ideal that they span (Mathlib `IsBezout.gcd`)" }]
 -- «SegA: notations»
-def methods : List Method := []
+def methods : List Method := [
+  { ty := P, op := .fn w!"@dvd", const := C0 + 16, doc := "`a\\mid b` in a monoid: `b = a c` for some `c` (Mathlib `Dvd.dvd`)" }]
 end SegA
 #guard SegA.K0 == SegF3.K0 + SegF3.classes.length
 #guard SegA.C0 == SegF3.C0 + SegF3.table.length

@@ -3238,6 +3238,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | compact operator | α → β | from a space with a `0` to a topological space: some neighbourhood of `0` goes into a compact set (Mathlib `IsCompactOperator`) |
 | extreme subset | α → Prop | of a subset `A` of a real normed space: a subset `B` of it such that an open segment with ends in `A` that meets `B` has its ends in `B` (Mathlib `IsExtreme ℝ A B`) |
 | exposed point | α | of a subset of a real normed space: a point of it that some continuous linear form, on the subset, takes as its only maximum (Mathlib `Set.exposedPoints ℝ`) |
+| topological basis | (α → Prop) → Prop | a set of open subsets of a topological space such that every open set is a union of members (Mathlib `TopologicalSpace.IsTopologicalBasis`) |
+| pi-system | (α → Prop) → Prop | a set of subsets closed under intersections that are not empty (Mathlib `IsPiSystem`) |
+| semiring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set, is closed under intersections, and in which the difference of two members is a finite disjoint union of members (Mathlib `MeasureTheory.IsSetSemiring`) |
+| ring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -3580,6 +3584,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 | of temperate growth | α → β | of a map between real normed spaces: smooth, and each of its derivatives grows at most polynomially (Mathlib `Function.HasTemperateGrowth`) |
 | with temperate growth | α → β | (Mathlib `Function.HasTemperateGrowth`) |
 | d-smooth | α → β | of a map between diffeological spaces: it takes plots to plots (Mathlib `Diffeology.DSmooth`) |
+| pairwise disjoint | α → β → Prop | of a family of subsets: two members at different indices have no common element (Mathlib `Set.PairwiseDisjoint Set.univ A`) |
+| locally finite | α → β → Prop | of a family of subsets of a topological space: every point has a neighbourhood that meets only finitely many members (Mathlib `LocallyFinite`) |
+| directed | α → β | of a family of elements of a preorder: every two members have a member above both (Mathlib `Directed (· ≤ ·)`) |
+| commutes with $x$ | α | of two elements of a type with a multiplication: `a b = b a` (Mathlib `Commute a b`) |
+| maps $x$ into $a$ | α → β | of a map and two sets: the image of the first is in the second (Mathlib `Set.MapsTo f A B`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -3964,6 +3973,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $-$ | α | `x - y` |
 | $\operatorname{@tendsto}$ | α | `x_n\to a` for a sequence in a topological space and a point of it (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
 | $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
+| $\operatorname{@dvd}$ | α | `a\mid b` in a monoid: `b = a c` for some `c` (Mathlib `Dvd.dvd`) |
 
 | Class | Lean | Gives | Numerals |
 | --- | --- | --- | --- |

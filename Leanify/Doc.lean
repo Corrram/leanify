@@ -679,6 +679,54 @@ def oneToOne : Nat → List PTok → List PTok
       else t :: oneToOne f ts
     | _, _ => t :: oneToOne f ts
 
+/-- `let $(A_i)_{i\in I}$ be a family of subsets of $X$`: `let $A$ be a family of subsets of $X$
+indexed by $I$`, which `nounPhrase` reads as a map of the elements of `I` (a family of the
+objects of the noun). -/
+def familyVars (ts : List PTok) : List PTok :=
+  let famSeg : List PTok → Option (PTok × Tok × Tok × List PTok) := fun us =>
+    match (us.map (·.tok) : List Tok) with
+    | .mopen :: .msym 40 :: a :: .msym 95 :: rest =>
+      let (i, r) := match rest with
+        | .mvar c :: .msym 41 :: r => (some (Tok.mvar c), r)
+        | .lbrace :: .mvar c :: .rbrace :: .msym 41 :: r => (some (Tok.mvar c), r)
+        | _ => (none, [])
+      match i, r with
+      | some i, .msym 95 :: .lbrace :: j :: .cmd c :: ix :: .rbrace :: .mclose :: _ =>
+        if j == i && c == w!"in" then
+          let n := match rest with | .mvar _ :: _ => 13 | _ => 15
+          (us.head?).map fun t0 => (t0, a, ix, us.drop n)
+        else none
+      | _, _ => none
+    | _ => none
+  let word (t : PTok) : Option Codes := if t.math then none else match t.tok with | .word w => some (Grammar.lower w) | _ => none
+  let isEnd : List PTok → Bool := fun us => match us with
+    | t :: u :: _ => (!t.math && (t.tok == .punct 46 || t.tok == .punct 59)) ||
+        ((word t == some w!"and" || (!t.math && t.tok == .punct 44)) && word u == some w!"let")
+    | [t] => !t.math && (t.tok == .punct 46 || t.tok == .punct 59)
+    | [] => true
+  let rec clause : Nat → List PTok → List PTok × List PTok
+    | 0, us => ([], us)
+    | f + 1, us => if isEnd us then ([], us) else match us with
+      | u :: r => let (c, t) := clause f r; (u :: c, t)
+      | [] => ([], [])
+  -- (after `let`, the family that the clause binds; elsewhere the family, `$(A_i)_{i\in I}$
+  -- is pairwise disjoint`, is its letter)
+  let rec go : Nat → Bool → List PTok → List PTok
+    | 0, _, us => us
+    | _ + 1, _, [] => []
+    | f + 1, afterLet, t :: rest =>
+      match famSeg (t :: rest) with
+      | some (t0, a, ix, after) =>
+        let p := t0.pos
+        if afterLet then
+          let (cl, tail) := clause (after.length + 1) after
+          [⟨.mopen, p, true⟩, ⟨a, p, true⟩, ⟨.mclose, p, true⟩] ++ cl ++
+            [⟨.word w!"indexed", p, false⟩, ⟨.word w!"by", p, false⟩, ⟨.mopen, p, true⟩, ⟨ix, p, true⟩, ⟨.mclose, p, true⟩] ++
+            go f false tail
+        else [⟨.mopen, p, true⟩, ⟨a, p, true⟩, ⟨.mclose, p, true⟩] ++ go f false after
+      | none => t :: go f (word t == some w!"let") rest
+  go (ts.length + 1) false ts
+
 /-- The number of letters in the formulas between a `let` and a `be`, from the tokens before
 `be` (the latest first); `none` if a token that is not a letter, a comma, `and` or `let`
 comes first. -/
@@ -4890,6 +4938,45 @@ def objNounName (tbl : List (List Codes × List Codes × Option (Codes × List M
 natural numbers whose terms `U_n` are each as the noun phrase says (its values elsewhere are not
 used). -/
 def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
+  let st0 ← get
+  -- a family of objects of a noun indexed by the elements of a set of the article (`Let
+  -- $(A_i)_{i\in I}$ be a family of open subsets of $X$`, which `Notation.familyVars` writes
+  -- `… indexed by $I$`): a map of the indices whose every value is such an object
+  -- (only a `set of` objects, as `family of` is read, is indexed: `a square matrix over $R$
+  -- indexed by $I$` is a matrix)
+  let isSetOf : Bool := (List.range np.length).any fun j => match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk) with
+    | some (.w a), some (.w b) => a == w!"set" && b == w!"of"
+    | _, _ => false
+  let idxAt : Option (Nat × Codes) := if !isSetOf then none else (List.range np.length).findSome? fun k =>
+    match (np[k]? : Option Chunk), (np[k + 1]? : Option Chunk), (np[k + 2]? : Option Chunk) with
+    | some (.w a), some (.w b), some (.m [.id ix]) => if a == w!"indexed" && b == w!"by" then some (k, ix) else none
+    | _, _, _ => none
+  if let some (k, ix) := idxAt then
+    let some n := st0.tyVars.findIdx? (·.1 == ix) | fail E.finding (w!"the indices of a family are the elements of a set that the article binds (Let $I$ be a set): " ++ ix)
+    let np' := np.take k ++ np.drop (k + 3)
+    -- (adjectives of the family before its noun: `a locally finite family of closed subsets`)
+    let j := (List.range np'.length).find? fun j => match (np'[j]? : Option Chunk), (np'[j + 1]? : Option Chunk) with
+      | some (Chunk.w a), some (Chunk.w b) => a == w!"set" && b == w!"of"
+      | _, _ => false
+    let (pre, np') := match j with
+      | some j => ((np'.take j).filter (fun (c : Chunk) => match c with | .w w => w != w!"a" && w != w!"an" | _ => true), np'.drop j)
+      | none => ([], np')
+    let some np1 := setOfElems st0.vocab np' | fail E.finding w!"a family is of objects of a noun: Let $(A_i)_{i\\in I}$ be a family of subsets of $X$"
+    let b ← nounPhrase1 np1 outer
+    let ity : Ty := .tvar n
+    let fty : Ty := .fn ity b.ty
+    let each : Tm := match b.pred with
+      | some p => .all ity (Notation.headBeta 4 (.app (shift 2 0 p) (.app (.loc 1) (.loc 0))))
+      | none => .tt
+    let adj ← if pre.isEmpty then pure Tm.tt else do
+      Elab.ensureMaps fty
+      let V := (← get).vocab
+      let some m := V.mods.find? (fun (m : Modifier) => m.ty == fty && m.prenominal &&
+          match matchPhrase m.phrase pre with | some (none, []) => true | _ => false)
+        | fail E.noun (((pre.filterMap fun (c : Chunk) => match c with | .w w => some w | _ => none).intersperse [32]).flatten ++ w!" family")
+      pure (Notation.betaApply m.pred [.loc 0])
+    let body := Tm.mkAnd each adj
+    return ⟨b.name, fty, if body == .tt then none else some (.lam fty .tt body)⟩
   let st00 ← get
   let np := objNounWords st00.objNouns np
   -- `continuous $f$` (`Let $f,g$ be continuous.`): words before a letter, without a noun, are of
@@ -8938,7 +9025,23 @@ def verbTm (sc : Scope) (s : MT) (ws : List Codes) (o : Option MT) (neg base : B
         | some v => (verbParticiples v).1.any fun p => b.take k ++ [p] == ws
         | none => false)
     else if base then bases.contains ws else third == ws
-  if cands.isEmpty then fail E.prose ((ws.intersperse [32]).flatten)
+  if cands.isEmpty then
+    -- (a verb of the vocabulary: a modifier whose words begin with the verb, `commutes with
+    -- $v$`, `divides $v$`, said of the subject with the object as its variable)
+    let x ← subjTerm sc s
+    Elab.ensureMaps x.2
+    Elab.ensureSetOf x.2
+    let V := (← get).vocab
+    let phrase : Phrase := ws.map PItem.w ++ (if o.isSome then [PItem.v] else [])
+    let some md := V.mods.find? (fun (m : Modifier) => !m.prenominal && m.ty == x.2 && m.phrase == phrase)
+      | fail E.prose ((ws.intersperse [32]).flatten)
+    let args ← match o, md.pred with
+      | some om, .lam vt _ _ => do
+        let (ot, oty) ← term F sc none om
+        pure [← Elab.coerce ot oty vt]
+      | _, _ => pure []
+    let p := Notation.betaApply md.pred (args ++ [x.1])
+    return (if neg then .not p else p)
   let x ← subjTerm sc s
   let y ← match o with
     | some m => do pure [← term F sc none m]
@@ -9214,6 +9317,25 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let diff := Tm.lam pt .tt (.sub (.app (.app (shift 2 0 t) (shift 1 0 cst)) (.loc 0)) (.loc 1))
     pure (.all .real (.guard (.app (.const mem) diff) (.eq (.app (.const nrm) diff) (.num 0))))
   | .mapsInto op dom cod norm => do
+    -- (`$f$ maps $A$ into $B$` of a map between types that the article binds: the modifier
+    -- `maps … into …` of the vocabulary)
+    if norm.isNone then
+      let st0 ← get
+      let r ← tryCatch (do
+          let (t, ty) ← term F sc none op
+          let .fn a _ := ty | pure none
+          if a == .real then return none
+          Elab.ensureMaps ty
+          let V := (← get).vocab
+          let some md := V.mods.find? (fun (m : Modifier) => !m.prenominal && m.ty == ty &&
+              m.phrase == [PItem.w w!"maps", .v, .w w!"into", .v]) | pure none
+          let .lam dt _ (.lam ct _ _) := md.pred | pure none
+          let (d, dty) ← term F sc none dom
+          let (e, ety) ← term F sc none cod
+          pure (some (Notation.betaApply md.pred [← Elab.coerce d dty dt, ← Elab.coerce e ety ct, t]))) (fun _ => pure none)
+      match r with
+      | some p => return p
+      | none => set st0
     let iv ← liftO (← Elab.hilbertIv) E.unsupported
     let (t, ty) ← term F sc none op
     let (pt, _, _) ← opParts iv ty
@@ -9403,6 +9525,11 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       if let .bigop true v lo hi body := s then
         if let (.guard (.and _ conv) _, _) ← subjTerm sc (.bigop true v lo hi (.abs body)) then
           return conv
+    -- (the entries about maps between the subject's types are read first: `$F$ is pairwise
+    -- disjoint`, of a family of subsets)
+    let st ← match ← tryCatch (some <$> subjTerm sc s) (fun _ => do set st; pure none) with
+      | some x => do Elab.ensureMaps x.2; Elab.ensureSetOf x.2; get
+      | none => pure st
     unless names.all (fun n => (notionOf st n).isSome || knownStart st (nameChunks n)) do fail E.prose
     let x ← subjTerm sc s
     for n in names do
@@ -12470,6 +12597,7 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let s := if capturedVar.isSome then { s with toks := toks0 } else s
   -- other wordings of the forms that are read, then the words of the article's conventions
   let stdToks := Notation.rewriteWords Notation.standardWords (s.toks.length + 1) none s.toks
+  let stdToks := Notation.familyVars stdToks
   let stdToks := Notation.seqRanges (stdToks.length + 1) stdToks
   let stdToks := Notation.satisfiesForm (stdToks.length + 1) stdToks
   -- (`is called NAME whenever COND`: the condition of a definition, not a range)

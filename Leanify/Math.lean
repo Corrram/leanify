@@ -1034,8 +1034,15 @@ def run : Nat → Mode → List MTok → R
             let (hi, r3) ← run f .group r2
             let (body, r4) ← run f (.product false) r3
             some (.app (.id op) [.id v, lo, hi, body], r4)
+          -- `\bigcup_{i\in I} A_i`: over the elements of a set (or of a type) of indices
+          | .chain (.id v) [(.mem, dom)], _ => do
+            let (body, r2) ← run f (.product false) r1
+            some (.app (.id op) [.id v, .text w!"in", dom, body], r2)
           | _, _ => none
-        | _ => none
+        -- `\bigcup\mathcal{A}`: the union (intersection) of a set of sets
+        | r => do
+          let (arg, r2) ← run f (.product false) r
+          some (.app (.id op) [.id w!"@S", .text w!"in", arg, .id w!"@S"], r2)
       else if n == w!"sup" || n == w!"inf" then
         let isSup := n == w!"sup"
         match rest with

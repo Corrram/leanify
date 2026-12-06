@@ -232,3 +232,25 @@ Still open from the list, now within reach:
 - of two entries with the same words, the first whose structures fit is read; an entry that
   needs a property now fits wherever its structures do, so it stands after an entry of the
   same words without the property.
+
+# Families, sets of subsets and verbs (2026-12-06)
+
+- **Families.** `Let $(A_i)_{i\in I}$ be a family of NOUN` binds `A` as a map of the elements of
+  `I` (a set that the article binds) whose every value is an object of the noun
+  (`Notation.familyVars` writes it `let $A$ be a family of … indexed by $I$`, which
+  `nounPhrase` reads; `indexed by` is a family only after `set of`/`family of`). An adjective
+  before `family` is one of the family (`a locally finite family of closed subsets`). `A_i` is
+  the member at `i` for any map of the scope from a type of the article (`subTm`), and
+  `\bigcup_{i\in I}`, `\bigcap_{i\in I}` run over a set or over the elements of a type;
+  `\bigcup\mathcal{A}` is the union over the members of a set of subsets.
+- **Map entries of families of subsets.** `Elab.ensureMaps` reads the entries about maps
+  between two types also for a family of subsets of the second (`.fn a (.fn b .prop)`), and
+  the clause `$x$ is ADJ` reads them before it asks whether the words are the vocabulary's.
+- **Verbs.** A verb clause that no definition of the article reads is read by a modifier of
+  the vocabulary with the verb's words (`commutes with $v$`, `Elab`'s `verbTm`); `$f$ maps
+  $A$ into $B$` by the modifier `maps $v$ into $v$` of maps between types of the article; `$a\mid
+  b$` by the method `@dvd` of the element's type.
+- Not yet: `$f$ and $g$ agree on $A$` (`Set.EqOn`, no grammatical reading), families indexed by
+  `\mathbb{N}` or by a set of numbers (a sequence is read as before), `sup-independent`
+  families (`iSupIndep`: no claim the reader reads; the constant is in segment A), the
+  `Finset` rows (finite sets are read as finite subsets; `Finset` is their Lean form).

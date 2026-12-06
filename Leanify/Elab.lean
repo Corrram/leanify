@@ -915,6 +915,13 @@ def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := d
 another such type or into a type with classes of its own (`ℝ`), the entries of the
 vocabulary about maps are read between these two types from here on (once for each pair). -/
 def ensureMaps (t : Ty) : M Unit := do
+  -- (a family of subsets, `.fn a (.fn b .prop)`: the entries about maps between the two types,
+  -- of which the families of subsets of the second are part)
+  let t := match t with
+    | .fn a (.fn b .prop) => match a, b with
+      | .tvar _, .tvar _ => Ty.fn a b
+      | _, _ => t
+    | _ => t
   let .fn a b := t | pure ()
   let st ← get
   let bound (u : Ty) : Bool := match u with | .tvar _ => true | _ => false
@@ -1994,7 +2001,14 @@ def relTm (r : Rel) (x y : Tm × Ty) : M Tm := do
   | .lt => pure (.lt (← asReal x) (← asReal y))
   | .ge => pure (.le (← asReal y) (← asReal x))
   | .gt => pure (.lt (← asReal y) (← asReal x))
-  | .dvd => pure (dvdTm (← asReal x) (← asReal y))
+  | .dvd =>
+    -- (`a\mid b` of elements of a type with the method `@dvd`: divisibility in a monoid)
+    let t := if x.2 != .real then x.2 else y.2
+    if t != .real then
+      match ← method t (.fn w!"@dvd") with
+      | some (c, _) => pure (Tm.app (.app c (← coerce x.1 x.2 t)) (← coerce y.1 y.2 t))
+      | none => pure (dvdTm (← asReal x) (← asReal y))
+    else pure (dvdTm (← asReal x) (← asReal y))
   | .ndvd => do
     let a ← asReal x; let b ← asReal y
     pure (.and (.app (.prim .isInt) a) (.and (.app (.prim .isInt) b) (.not (dvdTm a b))))
@@ -3854,6 +3868,29 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       -- `\bigcap_n U_n`, `\bigcup_{n=1}^{\infty} A_n`: the elements in every (some) term of the
       -- sequence of sets at the integers `n` from the lower to the upper bound (the natural
       -- numbers for `\bigcap_n`)
+      -- `\bigcup_{i\in I} A_i`, `\bigcap_{i\in I} A_i`: the elements in some (every) member
+      -- of a family at the elements of a set or of a type of indices
+      if let (.id op, [.id v, .text tx, dom, body]) := (hd, args) then
+        if (op == w!"@bigcap" || op == w!"@bigcup") && tx == w!"in" then
+          if (lookupLocal sc v).isSome then fail E.shadow v
+          let stD ← get
+          let tyIdx : Option Nat := match dom with
+            | .id ix => if (lookupLocal sc ix).isSome then none else stD.tyVars.findIdx? (·.1 == ix)
+            | _ => none
+          let (it, cond?) ← match tyIdx with
+            | some n => pure (Ty.tvar n, (none : Option Tm))
+            | none => do
+              let (dt, dty) ← term f sc none dom
+              let .fn it .prop := dty | fail E.type
+              pure (it, some dt)
+          let (bt, bty) ← term f ((v, it) :: sc) none body
+          let .fn x .prop := bty | fail E.type
+          let inner := Tm.app (shift 1 1 bt) (.loc 1)
+          return (.lam x .tt (match cond? with
+            | none => if op == w!"@bigcap" then .all it inner else .ex it inner
+            | some dt =>
+              let cond := Tm.app (shift 2 0 dt) (.loc 0)
+              if op == w!"@bigcap" then .all it (.imp cond inner) else .ex it (.and cond inner)), .fn x .prop)
       if let (.id op, [.id v, lo, hi, body]) := (hd, args) then
         if op == w!"@bigcap" || op == w!"@bigcup" then
           if (lookupLocal sc v).isSome then fail E.shadow v
@@ -4968,6 +5005,11 @@ where
         | some (j, .fn .real b) => do
           let a ← asReal (← term g sc none i)
           pure (.app (.loc j) a, b, [])
+        -- (`A_i(x)` for a family of maps indexed by the elements of a type of the article)
+        | some (j, .fn it b) => do
+          let (ti, tty) ← term g sc none i
+          if tty != it then fail E.type
+          pure (.app (.loc j) ti, b, [])
         | _ => do
         -- a constant with a subscript (`z_-`), unless the index is a variable
         let ck ← subConstKey sc hd i
@@ -5529,6 +5571,15 @@ where
             let ps ← conds.mapM fun φ => propOf f ((n, it) :: sc) none φ
             let cond := conjAll ((ps.map (Tm.subst a 0)).filter (· != .tt))
             return (if cond == .tt then .app (.loc j) a else .guard cond (.app (.loc j) a), et)
+        -- `A_i` for a family `A` of the scope indexed by the elements of a type of the article
+        -- (`Let $(A_i)_{i\in I}$ be a family of subsets of $X$`, `Let $A\colon I\to X$ be a
+        -- map`): its member at the index `i`
+        if let some (j, .fn it et) := lookupLocal sc key then
+          if it != .real then
+            let stI ← get
+            match ← tryCatch (some <$> term f sc none i) (fun _ => do set stI; pure none) with
+            | some (ti, tty) => if tty == it then return (.app (.loc j) ti, et) else set stI
+            | none => pure ()
         -- `x_i` for a sequence `x` of the scope (`x_1,\ldots,x_n`): its term, defined for
         -- the integers `i` from the first index to the last
         if let some (j, .fn .real et) := lookupLocal sc key then

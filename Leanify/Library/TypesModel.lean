@@ -618,6 +618,11 @@ import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.RingTheory.Radical.Basic
 import Mathlib.Order.WellFounded
+import Mathlib.Topology.LocallyFinite
+import Mathlib.Topology.Bases
+import Mathlib.MeasureTheory.PiSystem
+import Mathlib.MeasureTheory.SetSemiring
+import Mathlib.Order.SupIndep
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.GroupTheory.GroupAction.Period
 -- (the imports of segment A are written above this line; nothing else is written here)
@@ -1991,6 +1996,18 @@ noncomputable abbrev elemRadicalOf [CommRing α] [NormalizationMonoid α] [Uniqu
 noncomputable abbrev periodOf {α β : Type} [Group β] [MulAction β α] (g : β) (x : α) : ℝ := (MulAction.period g x : ℝ)
 noncomputable abbrev invFunOnOf {α β : Type} [Nonempty α] (y : β) (f : α → β) (s : Set α) : α := Function.invFunOn f s y
 noncomputable abbrev bezoutGcdOf [CommRing α] [IsBezout α] (x y : α) : α := IsBezout.gcd x y
+abbrev PairwiseDisjointFam {ι α : Type} (A : ι → Set α) : Prop := (Set.univ : Set ι).PairwiseDisjoint A
+abbrev LocallyFiniteFam {ι α : Type} [TopologicalSpace α] (A : ι → Set α) : Prop := LocallyFinite A
+abbrev DirectedFam {ι α : Type} [Preorder α] (f : ι → α) : Prop := Directed (· ≤ ·) f
+abbrev SupIndepFam {ι α : Type} [CompleteLattice α] (f : ι → α) : Prop := iSupIndep f
+abbrev IsTopologicalBasisOf {α : Type} [TopologicalSpace α] (B : Set (Set α)) : Prop := TopologicalSpace.IsTopologicalBasis B
+abbrev IsPiSystemOf {α : Type} (C : Set (Set α)) : Prop := IsPiSystem C
+abbrev powersetOf {α : Type} (s : Set α) : Set (Set α) := Set.powerset s
+abbrev IsSetSemiringOf {α : Type} (C : Set (Set α)) : Prop := MeasureTheory.IsSetSemiring C
+abbrev IsSetRingOf {α : Type} (C : Set (Set α)) : Prop := MeasureTheory.IsSetRing C
+abbrev dvdOf {α : Type} [Monoid α] (a b : α) : Prop := a ∣ b
+abbrev commuteOf {α : Type} [Mul α] (a b : α) : Prop := Commute a b
+abbrev mapsToOf {α β : Type} (A : Set α) (B : Set β) (f : α → β) : Prop := Set.MapsTo f A B
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

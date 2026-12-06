@@ -1,0 +1,10 @@
+tests/GapVerbs/article.tex:15:38: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X,\ \operatorname{Commute}(y)(y^{-1}))
+tests/GapVerbs/article.tex:19:41: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{Commute}(y)(z)\Rightarrow \operatorname{Commute}(z)(y))
+tests/GapVerbs/article.tex:23:53: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\mid y\,z)
+tests/GapVerbs/article.tex:27:51: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\mid z\Rightarrow y\mid {z}^{2})
+tests/GapVerbs/article.tex:31:49: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X,\ y\mid 0)
+tests/GapVerbs/article.tex:35:80: info: claim 5: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop},\ \operatorname{MapsTo}(s)(z(s))(z)
+tests/GapVerbs/article.tex:39:96: info: claim 6: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop},\ \forall t\in Y\to \mathrm{Prop},\ \operatorname{MapsTo}(s)(t)(z)\Rightarrow (\forall a\in X,\ s(a)\Rightarrow t(z(a)))
+tests/GapVerbs/article.tex: 0 definitions, 7 claims
+  results: 14 compiled, 0 failed, 0 prose (of 14)
+  all: 14 compiled, 0 failed, 0 prose (of 14)
