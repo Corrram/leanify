@@ -252,5 +252,34 @@ And when:
 * the Lean statements of the articles that do not use what changed are the same as
   before (rule 12).
 
+### What the audit costs
+
+Measured in December 2026 (`leanify audit`, one article, with `leanify.timing`):
+
+* The kernel runs the compiler about a thousand times slower than Lean's evaluator: one
+  to two seconds for a sentence of a plain article (`tests/Graphs`: 76 sentences, 95 s),
+  three to five for one of the field `types`. Almost all of it is the steps
+  `sentences chunk i`; lexing and the rest take seconds.
+* Memory: 1.6 GB are the imported libraries (shared between audits). The rest is what the
+  kernel holds while it checks one step, and it is freed after the step. It grows with the
+  sentences of a step and with the vocabulary: `tests/Graphs` peaks at 3.7 GB with eight
+  sentences in a step and at 2.5 GB with two, in nearly the same time, so `leanify audit`
+  sets `leanify.chunk 2`. An article of the field `types` peaks at 4.5 to 6 GB, and
+  `tests/Default` (every field) at 5.4 GB; CI plans 7 GB for each audit.
+* So an article of the field `types` stays small (see `mathlib-gap/README.md`), and the key
+  of an audit (`audit_keys` of `scripts/ci.sh`) has the vocabulary as a value: a change of
+  one field audits the articles that read it again, and no others.
+
+Tried and not kept:
+
+* Leaving out, of the entries written for every bound type, those with a word that the
+  article does not have: 30% less time and 20% less memory for an article of the field
+  `types`, but one reading of 1464 changed (a word that begins an entry is told from a
+  word that begins none, also where the rest of the entry is not there). Keeping an entry
+  with any of its words changes no reading and saves nothing.
+* The vocabulary as a literal that the kernel evaluates once: nothing for a small
+  vocabulary, and the kernel runs out of memory on the whole one, which the steps
+  evaluate only in part.
+
 Write documentation and messages in plain, short sentences. Commit locally; the
 maintainer pushes.
