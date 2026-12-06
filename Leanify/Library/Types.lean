@@ -3608,17 +3608,175 @@ def C0 : Nat := SegD.C0 + SegD.table.length
 -- «SegE: classes»
 def classes : List TyCon := []
 -- «SegE: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  -- (simple graphs on a type of the article)
+  (GR ⟶ SP ⟶ .real ⟶ .prop, w!"\\operatorname{CliqueFreeOn}", w!"Leanify.Types.CliqueFreeOnOf", []),        -- C0 + 0
+  (GR ⟶ SP ⟶ .real ⟶ .prop, w!"\\operatorname{IndepSetFreeOn}", w!"Leanify.Types.IndepSetFreeOnOf", []),    -- C0 + 1
+  (GR ⟶ .real ⟶ .prop, w!"\\operatorname{IndepSetFree}", w!"Leanify.Types.IndepSetFreeOf", []),             -- C0 + 2
+  (GR ⟶ .prop, w!"\\operatorname{IsCycles}", w!"Leanify.Types.IsCyclesOf", []),                               -- C0 + 3
+  (GR ⟶ .prop, w!"\\operatorname{MatchingFree}", w!"Leanify.Types.IsMatchingFreeOf", []),                     -- C0 + 4
+  (GR ⟶ SP ⟶ .prop, w!"\\operatorname{TutteViolator}", w!"Leanify.Types.IsTutteViolatorOf", []),             -- C0 + 5
+  (GR ⟶ GR ⟶ .prop, w!"\\operatorname{Alternating}", w!"Leanify.Types.IsAlternatingOf", []),                 -- C0 + 6
+  (GR ⟶ .real ⟶ .prop, w!"\\operatorname{Partitionable}", w!"Leanify.Types.PartitionableOf", []),           -- C0 + 7
+  (GR ⟶ GR ⟶ .prop, w!"\\trianglelefteq", w!"Leanify.Types.IsIndContainedIn", []),                           -- C0 + 8
+  (GR ⟶ GR ⟶ GR, w!"\\operatorname{killCopies}", w!"Leanify.Types.killCopiesOf", []),                -- C0 + 9
+  (GR ⟶ GR ⟶ .real, w!"\\operatorname{copyCount}", w!"Leanify.Types.copyCountOf", [cls 182]),       -- C0 + 10
+  (GR ⟶ GR ⟶ .real, w!"\\operatorname{labelledCopyCount}", w!"Leanify.Types.labelledCopyCountOf", [cls 182]), -- C0 + 11
+  (GR ⟶ P ⟶ P ⟶ GR, w!"\\operatorname{replaceVertex}", w!"Leanify.Types.replaceVertexOf", []),             -- C0 + 12
+  (.real ⟶ GR ⟶ .real, w!"\\operatorname{ex}", w!"Leanify.Types.extremalNumberOf", []),                     -- C0 + 13
+  (GR ⟶ .real, w!"\\operatorname{turanDensity}", w!"Leanify.Types.turanDensityOf", []),                      -- C0 + 14
+  (GR ⟶ .real ⟶ .prop, w!"\\operatorname{TuranMaximal}", w!"Leanify.Types.IsTuranMaximalOf", [cls 182]),   -- C0 + 15
+  (GR ⟶ .real ⟶ .prop, w!"\\operatorname{FarFromTriangleFree}", w!"Leanify.Types.FarFromTriangleFreeOf", [cls 182]), -- C0 + 16
+  (GR ⟶ SP ⟶ .prop, w!"\\operatorname{MaximumClique}", w!"Leanify.Types.IsMaximumCliqueOf", [cls 182]),     -- C0 + 17
+  (GR ⟶ SP ⟶ .prop, w!"\\operatorname{MaximumIndepSet}", w!"Leanify.Types.IsMaximumIndepSetOf", [cls 182]), -- C0 + 18
+  -- (square matrices over a ring, indexed by a finite index set)
+  (MAT ⟶ (Q ⟶ .real) ⟶ .prop, w!"\\operatorname{BlockTriangular}", w!"Leanify.Types.IsBlockTriangularMat", [cls 10]), -- C0 + 19
+  (MAT ⟶ Q ⟶ (Q ⟶ P) ⟶ MAT, w!"\\operatorname{updateRow}", w!"Leanify.Types.updateRowOf", [cls 183 Q]),    -- C0 + 20
+  (MAT ⟶ Q ⟶ (Q ⟶ P) ⟶ MAT, w!"\\operatorname{updateCol}", w!"Leanify.Types.updateColOf", [cls 183 Q]),    -- C0 + 21
+  ((Q ⟶ P) ⟶ (Q ⟶ P) ⟶ MAT, w!"\\operatorname{vecMulVec}", w!"Leanify.Types.vecMulVecOf", [cls 10]),       -- C0 + 22
+  (MAT ⟶ MAT ⟶ .prop, w!"\\operatorname{RowEquivalent}", w!"Leanify.Types.RowEquivalentMat", [cls 11, cls 182 Q, cls 183 Q]), -- C0 + 23
+  (Q ⟶ P ⟶ MAT, w!"\\operatorname{rowScale}", w!"Leanify.Types.rowScaleOf", [cls 10, cls 183 Q]),          -- C0 + 24
+  (MAT ⟶ SP ⟶ .prop, w!"\\operatorname{EntriesIn}", w!"Leanify.Types.HasEntriesInMat", []),                 -- C0 + 25
+  (MAT ⟶ MAT ⟶ .prop, w!"\\operatorname{SkewAdjoint}", w!"Leanify.Types.IsSkewAdjointMat", [cls 11, cls 182 Q]), -- C0 + 26
+  (MAT ⟶ MAT ⟶ MAT ⟶ MAT ⟶ .prop, w!"\\operatorname{AdjointPair}", w!"Leanify.Types.IsAdjointPairMat", [cls 11, cls 182 Q]), -- C0 + 27
+  -- (polynomials over a ring)
+  (.real ⟶ POL, w!"\\operatorname{cyclotomic}'", w!"Leanify.Types.cyclotomicPrimOf", [cls 12]),    -- C0 + 28
+  (POL ⟶ .real ⟶ POL, w!"\\operatorname{hilbertPoly}", w!"Leanify.Types.hilbertPolyOf", [cls 12]),         -- C0 + 29
+  (POL ⟶ P ⟶ P, w!"\\operatorname{newtonMap}", w!"Leanify.Types.newtonMapOf", [cls 11]),                    -- C0 + 30
+  (POL ⟶ .real ⟶ .prop, w!"\\operatorname{HasSeparableContraction}", w!"Leanify.Types.HasSeparableContractionPoly", [cls 11]), -- C0 + 31
+  (P ⟶ P ⟶ P ⟶ .real ⟶ .real ⟶ .real ⟶ POL, w!"\\operatorname{trinomial}", w!"Leanify.Types.trinomialOf", [cls 10]), -- C0 + 32
+  (.real ⟶ .real ⟶ POL, w!"\\operatorname{preHilbertPoly}", w!"Leanify.Types.preHilbertPolyOf", [cls 12]),  -- C0 + 33
+  -- (more of graphs and of matrices with an ordered index set)
+  (GR ⟶ GR ⟶ .prop, w!"\\operatorname{ExtremalFree}", w!"Leanify.Types.IsExtremalFreeOf", [cls 182]),        -- C0 + 34
+  (MAT ⟶ .prop, w!"\\operatorname{TotallyNonneg}", w!"Leanify.Types.IsTotallyNonnegMat", [cls 11, cls 33, cls 33 Q]), -- C0 + 35
+  (MAT ⟶ .prop, w!"\\operatorname{RowEchelon}", w!"Leanify.Types.IsRowEchelonMat", [cls 10, cls 31 Q]),        -- C0 + 36
+  (MAT ⟶ .prop, w!"\\operatorname{ReducedRowEchelon}", w!"Leanify.Types.IsReducedRowEchelonMat", [cls 10, cls 31 Q])] -- C0 + 37
 -- «SegE: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"finite totally ordered index set" phrase!"finite totally ordered index sets" [182, 183, 34] "a finite type with decidable equality and a linear order, to index the rows and columns of matrices in an order (Mathlib `Fintype`, `DecidableEq`, `LinearOrder`)"]
 -- «SegE: modifiers of nouns of types»
 def kindMods : List Modifier := []
 -- «SegE: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  { sing := phrase!"tutte violator", plural := phrase!"tutte violators", ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of", w!"for"], GR, close <| lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => k2 (C0 + 5) g a),
+    doc := "of a simple graph: a set of vertices whose removal leaves more odd components than it has elements, so that the graph has no perfect matching (Mathlib `SimpleGraph.IsTutteViolator`)" },
+  { sing := phrase!"maximum clique", plural := phrase!"maximum cliques", ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"in", w!"of"], GR, close <| lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => k2 (C0 + 17) g a),
+    doc := "of a simple graph on a finite type: a clique with as many vertices as any clique (Mathlib `SimpleGraph.IsMaximumClique`, of a finite set)" },
+  { sing := phrase!"maximum independent set", plural := phrase!"maximum independent sets", ty := SP, pred := close (lamT SP (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"in", w!"of"], GR, close <| lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => k2 (C0 + 18) g a),
+    doc := "of a simple graph on a finite type: an independent set with as many vertices as any independent set (Mathlib `SimpleGraph.IsMaximumIndepSet`, of a finite set)" }]
 -- «SegE: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  { phrase := phrase!"$v$-clique-free on $v$", prenominal := false, ty := GR,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun s => lamT GR (fun _ => tt) fun g => app2 (k1 (C0 + 0) g) s n,
+    doc := "of a simple graph, a set of vertices and a natural number `n`: no `n` vertices of the set form a clique (Mathlib `SimpleGraph.CliqueFreeOn`)" },
+  { phrase := phrase!"$v$-independent-set-free on $v$", prenominal := false, ty := GR,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun s => lamT GR (fun _ => tt) fun g => app2 (k1 (C0 + 1) g) s n,
+    doc := "of a simple graph, a set of vertices and a natural number `n`: no `n` vertices of the set form an independent set (Mathlib `SimpleGraph.IndepSetFreeOn`)" },
+  { phrase := phrase!"$v$-independent-set-free", prenominal := true, ty := GR,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT GR (fun _ => tt) fun g => k2 (C0 + 2) g n,
+    doc := "of a simple graph and a natural number `n`: no `n` vertices form an independent set (Mathlib `SimpleGraph.IndepSetFree`)" },
+  { phrase := phrase!"made of cycles", prenominal := false, ty := GR,
+    pred := close <| lamT GR (fun _ => tt) (k1 (C0 + 3)),
+    doc := "of a simple graph: every vertex with a neighbour has exactly two neighbours, so that the graph is a disjoint union of cycles and isolated vertices (Mathlib `SimpleGraph.IsCycles`)" },
+  { phrase := phrase!"matching-free", prenominal := true, ty := GR,
+    pred := close <| lamT GR (fun _ => tt) (k1 (C0 + 4)),
+    doc := "of a simple graph: it has no perfect matching (Mathlib `SimpleGraph.IsMatchingFree`)" },
+  { phrase := phrase!"alternating with respect to $v$", prenominal := false, ty := GR,
+    pred := close <| lamT GR (fun _ => tt) fun h => lamT GR (fun _ => tt) fun g => k2 (C0 + 6) g h,
+    doc := "of two simple graphs on the same type: of two edges of the first at a vertex, exactly one is an edge of the second (Mathlib `SimpleGraph.IsAlternating`)" },
+  { phrase := phrase!"$v$-partitionable", prenominal := true, ty := GR,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT GR (fun _ => tt) fun g => k2 (C0 + 7) g n,
+    doc := "of a simple graph and a natural number `n`: its vertices are the union of at most `n` independent sets (Mathlib `SimpleGraph.Partitionable`)" },
+  { phrase := phrase!"induced-embeddable in $v$", prenominal := false, ty := GR,
+    pred := close <| lamT GR (fun _ => tt) fun g => lamT GR (fun _ => tt) fun h => k2 (C0 + 8) h g,
+    doc := "of two simple graphs on the same type: the second contains an induced copy of the first (Mathlib `SimpleGraph.IsIndContained`, `H ⊴ G`)" },
+  { phrase := phrase!"$v$-turán-maximal", prenominal := true, ty := GR,
+    pred := close <| lamT .real (fun _ => tt) fun r => lamT GR (fun _ => tt) fun g => k2 (C0 + 15) g r,
+    doc := "of a simple graph on a finite type and a natural number `r`: it is `(r+1)`-clique-free and has as many edges as any `(r+1)`-clique-free graph on its vertices (Mathlib `SimpleGraph.IsTuranMaximal`)" },
+  { phrase := phrase!"$v$-far from triangle-free", prenominal := false, ty := GR,
+    pred := close <| lamT .real (fun _ => tt) fun e => lamT GR (fun _ => tt) fun g => k2 (C0 + 16) g e,
+    doc := "of a simple graph on a finite type and a real number `ε`: at least `ε n^2` edges must be removed to make it triangle-free, `n` the number of vertices (Mathlib `SimpleGraph.FarFromTriangleFree`)" },
+  { phrase := phrase!"block triangular with respect to $v$", prenominal := false, ty := MAT,
+    pred := close <| lamT (Q ⟶ .real) (fun _ => tt) fun b => lamT MAT (fun _ => tt) fun a => app2 (lift (.constAt (C0 + 19) [P, Q])) a b,
+    doc := "of a square matrix and a map `b` of its indices into the real numbers: the entry in row `i` and column `j` is `0` where `b j < b i` (Mathlib `Matrix.BlockTriangular`)" },
+  { phrase := phrase!"row equivalent to $v$", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) fun b => lamT MAT (fun _ => tt) fun a => app2 (lift (.constAt (C0 + 23) [P, Q])) a b,
+    doc := "of two square matrices over a commutative ring: the second is an invertible matrix times the first (Mathlib `Matrix.RowEquivalent`)" },
+  { phrase := phrase!"with entries in $v$", prenominal := false, ty := MAT,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT MAT (fun _ => tt) fun a => app2 (lift (.constAt (C0 + 25) [P, Q])) a s,
+    doc := "of a square matrix and a set of elements of the ring: every entry is in the set (Mathlib `Set.matrix`)" },
+  { phrase := phrase!"skew-adjoint with respect to $v$", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) fun j => lamT MAT (fun _ => tt) fun a => app2 (lift (.constAt (C0 + 26) [P, Q])) j a,
+    doc := "of two square matrices `A` and `J` over a commutative ring: `Aᵀ J = J (-A)` (Mathlib `Matrix.IsSkewAdjoint J A`)" },
+  { phrase := phrase!"adjoint to $v$ with respect to $v$ and $v$", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) fun b => lamT MAT (fun _ => tt) fun j => lamT MAT (fun _ => tt) fun j' => lamT MAT (fun _ => tt) fun a =>
+      app2 (app2 (lift (.constAt (C0 + 27) [P, Q])) j j') a b,
+    doc := "of square matrices `A`, `A'`, `J`, `J'` over a commutative ring: `Aᵀ J' = J A'` (Mathlib `Matrix.IsAdjointPair J J' A A'`)" },
+  { phrase := phrase!"extremal among $v$-free graphs", prenominal := false, ty := GR,
+    pred := close <| lamT GR (fun _ => tt) fun h => lamT GR (fun _ => tt) fun g => k2 (C0 + 34) g h,
+    doc := "of two simple graphs `G` and `H` on a finite type: `G` is `H`-free and has as many edges as any `H`-free graph on its vertices (Mathlib `SimpleGraph.IsExtremal G H.Free`)" },
+  { phrase := phrase!"totally nonnegative", prenominal := true, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 35) [P, Q])) a),
+    doc := "of a square matrix over an ordered commutative ring, indexed by an ordered set: every minor with increasing rows and columns is nonnegative (Mathlib `Matrix.IsTotallyNonneg`)" },
+  { phrase := phrase!"in row echelon form", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 36) [P, Q])) a),
+    doc := "of a square matrix indexed by an ordered set: below the first nonzero entry of a row, and left of it, the entries of the later rows are `0` (Mathlib `Matrix.IsRowEchelon`)" },
+  { phrase := phrase!"in reduced row echelon form", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 37) [P, Q])) a),
+    doc := "of a square matrix indexed by an ordered set: in row echelon form, every leading entry `1` and the only nonzero entry of its column (Mathlib `Matrix.IsReducedRowEchelon`)" },
+  { phrase := phrase!"with a separable contraction for exponent $v$", prenominal := false, ty := POL,
+    pred := close <| lamT .real (fun _ => tt) fun q => lamT POL (fun _ => tt) fun f => k2 (C0 + 31) f q,
+    doc := "of a polynomial over a commutative ring and a natural number `q`: it is `g(X^{q^m})` for a separable polynomial `g` and some `m` (Mathlib `Polynomial.HasSeparableContraction`)" }]
 -- «SegE: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"graph obtained from $v$ by killing the copies of $v$", ty := GR ⟶ GR ⟶ GR,
+    value := .constAt (C0 + 9) [P],
+    doc := "of two simple graphs on the same type: a subgraph of the first with no copy of the second, obtained by removing an edge from every copy (Mathlib `SimpleGraph.killCopies`)" },
+  { name := phrase!"copy count of $v$ in $v$", ty := GR ⟶ GR ⟶ .real,
+    value := close <| lamT GR (fun _ => tt) fun h => lamT GR (fun _ => tt) fun g => k2 (C0 + 10) g h,
+    doc := "of a simple graph in a simple graph on the same finite type: the number of subgraphs of the second isomorphic to the first (Mathlib `SimpleGraph.copyCount`)" },
+  { name := phrase!"labelled copy count of $v$ in $v$", ty := GR ⟶ GR ⟶ .real,
+    value := close <| lamT GR (fun _ => tt) fun h => lamT GR (fun _ => tt) fun g => k2 (C0 + 11) g h,
+    doc := "of a simple graph in a simple graph on the same finite type: the number of injective homomorphisms of the first into the second (Mathlib `SimpleGraph.labelledCopyCount`)" },
+  { name := phrase!"graph obtained from $v$ by replacing $v$ with a copy of $v$", ty := GR ⟶ P ⟶ P ⟶ GR,
+    value := .constAt (C0 + 12) [P],
+    doc := "of a simple graph and two vertices `t` and `s`: `t` loses its neighbours and gets those of `s`, without an edge between the two (Mathlib `SimpleGraph.replaceVertex G s t`)" },
+  { name := phrase!"extremal number of $v$ on $v$ vertices", ty := GR ⟶ .real ⟶ .real,
+    value := close <| lamT GR (fun _ => tt) fun h => lamT .real (fun _ => tt) fun n => k2 (C0 + 13) n h,
+    doc := "of a simple graph `H` and a natural number `n`: the largest number of edges of an `H`-free simple graph on `n` vertices (Mathlib `SimpleGraph.extremalNumber`)" },
+  { name := phrase!"turán density of $v$", ty := GR ⟶ .real,
+    value := .constAt (C0 + 14) [P],
+    doc := "of a simple graph `H`: the limit of its extremal number on `n` vertices divided by `n(n-1)/2` (Mathlib `SimpleGraph.turanDensity`)" },
+  { name := phrase!"matrix obtained from $v$ by replacing row $v$ with $v$", ty := MAT ⟶ Q ⟶ (Q ⟶ P) ⟶ MAT,
+    value := .constAt (C0 + 20) [P, Q],
+    doc := "of a square matrix, an index and a vector (Mathlib `Matrix.updateRow`)" },
+  { name := phrase!"matrix obtained from $v$ by replacing column $v$ with $v$", ty := MAT ⟶ Q ⟶ (Q ⟶ P) ⟶ MAT,
+    value := .constAt (C0 + 21) [P, Q],
+    doc := "of a square matrix, an index and a vector (Mathlib `Matrix.updateCol`)" },
+  { name := phrase!"outer product of $v$ and $v$", ty := (Q ⟶ P) ⟶ (Q ⟶ P) ⟶ MAT,
+    value := .constAt (C0 + 22) [P, Q],
+    doc := "of two vectors indexed by a finite index set: the square matrix with `v i * w j` in row `i` and column `j` (Mathlib `Matrix.vecMulVec`)" },
+  { name := phrase!"elementary matrix scaling row $v$ by $v$", ty := Q ⟶ P ⟶ MAT,
+    value := .constAt (C0 + 24) [P, Q],
+    doc := "the diagonal matrix with `c` in row `i` and `1` in the other rows (Mathlib `Matrix.rowScale i c`)" },
+  { name := phrase!"polynomial of the primitive $v$th roots of unity in $v$", ty := .real ⟶ SP ⟶ POL,
+    value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 (C0 + 28) n,
+    doc := "over a field: the product of `X - μ` over its primitive `n`th roots of unity `μ` (Mathlib `Polynomial.cyclotomic' n K`)" },
+  { name := phrase!"trinomial with coefficients $v$, $v$ and $v$ at degrees $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ .real ⟶ .real ⟶ .real ⟶ POL,
+    value := .constAt (C0 + 32) [P],
+    doc := "over a ring: `u X^k + v X^m + w X^n` (Mathlib `Polynomial.trinomial k m n u v w`)" },
+  { name := phrase!"pre-hilbert polynomial of degree $v$ and shift $v$ over $v$", ty := .real ⟶ .real ⟶ SP ⟶ POL,
+    value := close <| lamT .real (fun _ => tt) fun d => lamT .real (fun _ => tt) fun k => lamT SP (fun _ => tt) fun _ => k2 (C0 + 33) d k,
+    doc := "over a field, for natural numbers `d` and `k`: the polynomial `binom(X - k + d, d)`, the Hilbert polynomial of `X^k/(1-X)^(d+1)` (Mathlib `Polynomial.preHilbertPoly F d k`)" },
+  { name := phrase!"hilbert polynomial of $v$ with exponent $v$", ty := POL ⟶ .real ⟶ POL,
+    value := .constAt (C0 + 29) [P],
+    doc := "of a polynomial `p` over a field and a natural number `d`: the polynomial that gives the coefficients of the power series `p/(1-X)^d` from some degree on (Mathlib `Polynomial.hilbertPoly p d`)" },
+  { name := phrase!"newton step of $v$ at $v$", ty := POL ⟶ P ⟶ P,
+    value := .constAt (C0 + 30) [P],
+    doc := "of a polynomial over a commutative ring at an element: `x - f(x)/f'(x)`, where `f'(x)` is a unit, and `x - 0` otherwise (Mathlib `Polynomial.newtonMap`)" }]
 -- «SegE: notations»
 def methods : List Method := []
 end SegE

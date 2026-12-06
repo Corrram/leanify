@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): square matrices over a ring indexed by a finite index set: block triangular matrices, replacing a row or a column, outer products, row equivalence, elementary row scaling, entries in a set, skew-adjoint matrices and adjoint pairs, totally nonnegative matrices and matrices in (reduced) row echelon form over a totally ordered index set.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Square matrices: block triangular, row operations, adjoint pairs and echelon forms}
+
+\begin{lemma}\label{matrix-block-triangular-add}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. Let $b\colon I\to\mathbb{R}$ be a map. If $A$ is block triangular with respect to $b$ and $B$ is block triangular with respect to $b$, then $A+B$ is block triangular with respect to $b$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-block-triangular-one}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $b\colon I\to\mathbb{R}$ be a map. Then the identity matrix over $R$ indexed by $I$ is block triangular with respect to $b$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-update-row-transpose}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $j\in I$ and let $v\colon I\to R$ be a map. Then the matrix obtained from $A^\top$ by replacing row $j$ with $v$ equals the transpose of the matrix obtained from $A$ by replacing column $j$ with $v$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-update-col-transpose}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $j\in I$ and let $v\colon I\to R$ be a map. Then the matrix obtained from $A^\top$ by replacing column $j$ with $v$ equals the transpose of the matrix obtained from $A$ by replacing row $j$ with $v$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-outer-product}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $v\colon I\to R$ be a map and let $w\colon I\to R$ be a map. Then the transpose of the outer product of $v$ and $w$ equals the outer product of $w$ and $v$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-row-equivalent-symm}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. If $A$ is row equivalent to $B$, then $B$ is row equivalent to $A$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-row-equivalent-refl}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Then $A$ is row equivalent to $A$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-row-scale-det}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $i\in I$ and let $c\in R$. Then the determinant of the elementary matrix scaling row $i$ by $c$ equals $c$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-entries-in}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $S\subseteq R$ and let $A$ be a square matrix over $R$ indexed by $I$ with entries in $S$. Then the transpose of $A$ is a square matrix over $R$ indexed by $I$ with entries in $S$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-skew-adjoint-add}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$, let $B$ be a square matrix over $R$ indexed by $I$ and let $J$ be a square matrix over $R$ indexed by $I$. If $A$ is skew-adjoint with respect to $J$ and $B$ is skew-adjoint with respect to $J$, then $A+B$ is skew-adjoint with respect to $J$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-adjoint-pair}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $J$ be a square matrix over $R$ indexed by $I$. If $A$ is skew-adjoint with respect to $J$, then $A$ is adjoint to $-A$ with respect to $J$ and $J$.
+\end{lemma}
+
+\begin{lemma}\label{matrix-totally-nonneg-one}
+Let $K$ be an ordered field and let $I$ be a finite totally ordered index set. Then the identity matrix over $K$ indexed by $I$ is totally nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{matrix-reduced-row-echelon}
+Let $R$ be a commutative ring, let $I$ be a finite totally ordered index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is in reduced row echelon form, then $A$ is in row echelon form.
+\end{lemma}
+
+\end{document}

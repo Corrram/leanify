@@ -1534,6 +1534,24 @@ srcDir = "tests"
 globs = ["GapPolynomialRings.+"]
 
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Simple graphs: cliques, matchings, copies and extremal graphs.
+name = "GapGraphs3"
+srcDir = "tests"
+globs = ["GapGraphs3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Square matrices: block triangular, row operations, adjoint pairs and echelon forms.
+name = "GapMatrices3"
+srcDir = "tests"
+globs = ["GapMatrices3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials: cyclotomic products, Hilbert polynomials, Newton steps, trinomials.
+name = "GapPolynomials3"
+srcDir = "tests"
+globs = ["GapPolynomials3.+"]
+
 # (end of segment E)
 # «SegF: test articles» (after this line)
 

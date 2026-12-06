@@ -557,6 +557,22 @@ import Mathlib.LinearAlgebra.AnnihilatingPolynomial
 import Mathlib.FieldTheory.SplittingField.Construction
 import Mathlib.Analysis.Polynomial.Norm
 import Mathlib.RingTheory.Polynomial.Dickson
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Combinatorics.SimpleGraph.Tutte
+import Mathlib.Combinatorics.SimpleGraph.Partition
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
+import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
+import Mathlib.Combinatorics.SimpleGraph.Extremal.TuranDensity
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.Matrix.RowCol
+import Mathlib.LinearAlgebra.Matrix.ElementaryRowOperations
+import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
+import Mathlib.RingTheory.Polynomial.HilbertPoly
+import Mathlib.Dynamics.Newton
+import Mathlib.RingTheory.Polynomial.SeparableDegree
+import Mathlib.Algebra.Polynomial.UnitTrinomial
+import Mathlib.LinearAlgebra.Matrix.Echelon.Basic
+import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyNonneg
 -- (the imports of segment E are written above this line; nothing else is written here)
 -- «SegF: imports» (after this line)
 -- (the imports of segment F are written above this line; nothing else is written here)
@@ -1814,6 +1830,64 @@ noncomputable abbrev vietaFibonacciOf [CommRing α] (n : ℝ) : Polynomial α :=
 noncomputable abbrev dicksonOf [CommRing α] (n k : ℝ) (a : α) : Polynomial α := Polynomial.dickson ⌊k⌋₊ a ⌊n⌋₊
 noncomputable abbrev fieldDivPolyOf [Field α] (f g : Polynomial α) : Polynomial α := f / g
 noncomputable abbrev fieldModPolyOf [Field α] (f g : Polynomial α) : Polynomial α := f % g
+
+/-! Simple graphs on a type of the article (segment E, round 3). -/
+
+abbrev CliqueFreeOnOf (G : SimpleGraph α) (s : α → Prop) (n : ℝ) : Prop := G.CliqueFreeOn s ⌊n⌋₊
+abbrev IndepSetFreeOnOf (G : SimpleGraph α) (s : α → Prop) (n : ℝ) : Prop := G.IndepSetFreeOn s ⌊n⌋₊
+abbrev IndepSetFreeOf (G : SimpleGraph α) (n : ℝ) : Prop := G.IndepSetFree ⌊n⌋₊
+abbrev IsCyclesOf (G : SimpleGraph α) : Prop := G.IsCycles
+abbrev IsMatchingFreeOf (G : SimpleGraph α) : Prop := G.IsMatchingFree
+abbrev IsTutteViolatorOf (G : SimpleGraph α) (s : α → Prop) : Prop := G.IsTutteViolator s
+abbrev IsAlternatingOf (G H : SimpleGraph α) : Prop := G.IsAlternating H
+abbrev PartitionableOf (G : SimpleGraph α) (n : ℝ) : Prop := G.Partitionable ⌊n⌋₊
+abbrev IsIndContainedIn (H G : SimpleGraph α) : Prop := H.IsIndContained G
+noncomputable abbrev killCopiesOf (G H : SimpleGraph α) : SimpleGraph α := G.killCopies H
+noncomputable abbrev copyCountOf [Fintype α] (G H : SimpleGraph α) : ℝ := (G.copyCount H : ℝ)
+noncomputable abbrev labelledCopyCountOf [Fintype α] (G H : SimpleGraph α) : ℝ := (G.labelledCopyCount H : ℝ)
+open Classical in
+noncomputable abbrev replaceVertexOf (G : SimpleGraph α) (t s : α) : SimpleGraph α := G.replaceVertex s t
+noncomputable abbrev extremalNumberOf (n : ℝ) (H : SimpleGraph α) : ℝ := (SimpleGraph.extremalNumber ⌊n⌋₊ H : ℝ)
+noncomputable abbrev turanDensityOf (H : SimpleGraph α) : ℝ := SimpleGraph.turanDensity H
+open Classical in
+abbrev IsTuranMaximalOf [Fintype α] (G : SimpleGraph α) (r : ℝ) : Prop := G.IsTuranMaximal ⌊r⌋₊
+open Classical in
+abbrev FarFromTriangleFreeOf [Fintype α] (G : SimpleGraph α) (ε : ℝ) : Prop := G.FarFromTriangleFree ε
+abbrev IsMaximumCliqueOf [Fintype α] (G : SimpleGraph α) (s : α → Prop) : Prop :=
+  ∃ t : Finset α, (↑t : Set α) = s ∧ G.IsMaximumClique t
+abbrev IsMaximumIndepSetOf [Fintype α] (G : SimpleGraph α) (s : α → Prop) : Prop :=
+  ∃ t : Finset α, (↑t : Set α) = s ∧ G.IsMaximumIndepSet t
+
+/-! Square matrices over a ring, indexed by a finite index set (segment E, round 3). -/
+
+abbrev IsBlockTriangularMat [Ring α] (A : SqMatrix β α) (b : β → ℝ) : Prop := Matrix.BlockTriangular A b
+abbrev updateRowOf [DecidableEq β] (A : SqMatrix β α) (i : β) (v : β → α) : SqMatrix β α := Matrix.updateRow A i v
+abbrev updateColOf [DecidableEq β] (A : SqMatrix β α) (j : β) (v : β → α) : SqMatrix β α := Matrix.updateCol A j v
+abbrev vecMulVecOf [Ring α] (v w : β → α) : SqMatrix β α := Matrix.vecMulVec v w
+abbrev RowEquivalentMat [CommRing α] [Fintype β] [DecidableEq β] (A B : SqMatrix β α) : Prop := Matrix.RowEquivalent A B
+abbrev rowScaleOf [Ring α] [DecidableEq β] (i : β) (c : α) : SqMatrix β α := Matrix.rowScale i c
+abbrev HasEntriesInMat (A : SqMatrix β α) (s : α → Prop) : Prop := A ∈ Set.matrix s
+abbrev IsSkewAdjointMat [CommRing α] [Fintype β] (J A : SqMatrix β α) : Prop := Matrix.IsSkewAdjoint J A
+abbrev IsAdjointPairMat [CommRing α] [Fintype β] (J J' A A' : SqMatrix β α) : Prop := Matrix.IsAdjointPair J J' A A'
+
+/-! Polynomials over a ring (segment E, round 3). -/
+
+noncomputable abbrev cyclotomicPrimOf [Field α] (n : ℝ) : Polynomial α := Polynomial.cyclotomic' ⌊n⌋₊ α
+noncomputable abbrev hilbertPolyOf [Field α] (f : Polynomial α) (d : ℝ) : Polynomial α := Polynomial.hilbertPoly f ⌊d⌋₊
+noncomputable abbrev newtonMapOf [CommRing α] (f : Polynomial α) (x : α) : α := f.newtonMap x
+abbrev HasSeparableContractionPoly [CommRing α] (f : Polynomial α) (q : ℝ) : Prop := Polynomial.HasSeparableContraction ⌊q⌋₊ f
+noncomputable abbrev trinomialOf [Ring α] (u v w : α) (k m n : ℝ) : Polynomial α :=
+  Polynomial.trinomial ⌊k⌋₊ ⌊m⌋₊ ⌊n⌋₊ u v w
+noncomputable abbrev preHilbertPolyOf [Field α] (d k : ℝ) : Polynomial α := Polynomial.preHilbertPoly α ⌊d⌋₊ ⌊k⌋₊
+
+/-! More of graphs, and of matrices indexed by an ordered set (segment E, round 3). -/
+
+open Classical in
+abbrev IsExtremalFreeOf [Fintype α] (G H : SimpleGraph α) : Prop := G.IsExtremal H.Free
+abbrev IsTotallyNonnegMat [CommRing α] [PartialOrder α] [PartialOrder β] (A : SqMatrix β α) : Prop :=
+  Matrix.IsTotallyNonneg A
+abbrev IsRowEchelonMat [Ring α] [LT β] (A : SqMatrix β α) : Prop := Matrix.IsRowEchelon A
+abbrev IsReducedRowEchelonMat [Ring α] [LT β] (A : SqMatrix β α) : Prop := Matrix.IsReducedRowEchelon A
 
 -- (end of segment E)
 
