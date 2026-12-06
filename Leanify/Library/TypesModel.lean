@@ -170,6 +170,14 @@ import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Order.SuccPred.Basic
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+-- «SegA: imports» (after this line)
+-- (the imports of segment A are written above this line; nothing else is written here)
+-- «SegB: imports» (after this line)
+-- (the imports of segment B are written above this line; nothing else is written here)
+-- «SegC: imports» (after this line)
+-- (the imports of segment C are written above this line; nothing else is written here)
+-- «SegD: imports» (after this line)
+-- (the imports of segment D are written above this line; nothing else is written here)
 
 /-! # The meaning of the field `types`
 
@@ -830,5 +838,30 @@ abbrev IsUniformInducingOf {α β : Type} [UniformSpace α] [UniformSpace β] (f
 abbrev IsUniformEmbeddingOf {α β : Type} [UniformSpace α] [UniformSpace β] (f : α → β) : Prop := IsUniformEmbedding f
 noncomputable abbrev thickeningOf [PseudoEMetricSpace α] (δ : ℝ) (A : Set α) : Set α := Metric.thickening δ A
 noncomputable abbrev cthickeningOf [PseudoEMetricSpace α] (δ : ℝ) (A : Set α) : Set α := Metric.cthickening δ A
+
+/-! ### Segments: the Lean meanings of entries added in parallel
+
+Each segment of `Leanify.Library.Types` writes the meanings of its constants under its own
+heading, so that no two segments write the same lines. -/
+
+/-! #### Segment A -/
+-- «SegA: meanings» (after this line)
+
+-- (end of segment A)
+
+/-! #### Segment B -/
+-- «SegB: meanings» (after this line)
+
+-- (end of segment B)
+
+/-! #### Segment C -/
+-- «SegC: meanings» (after this line)
+
+-- (end of segment C)
+
+/-! #### Segment D -/
+-- «SegD: meanings» (after this line)
+
+-- (end of segment D)
 
 end Leanify.Types

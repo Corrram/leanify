@@ -916,25 +916,146 @@ def seqTo (p : Phrase) (doc : String) : Modifier :=
 def cstar : List MTok := [.id [67], .sym 94, .sym 42]
 def cstarBraced : List MTok := [.id [67], .sym 94, .lb, .sym 42, .rb]
 
+/-! ## Segments: entries added in parallel
+
+Several people (or agents) can add entries at the same time, each in a segment of its own, so
+that no two of them write the same lines. A segment has the same lists as the vocabulary: its
+classes follow the classes above, its constants the table above, and its nouns, modifiers,
+notions and notations follow those of the vocabulary. The number of a class or a constant is
+its place in the whole list, which depends on the segments before it, so inside a segment
+a number of the segment is written from its first one: `K0 + i` is the `i`-th class of the
+segment (from `0`) and `C0 + j` its `j`-th constant (`cls (K0 + 2)`, `k1 (C0 + 5)`,
+`gives := [K0 + 1, 33]`). Numbers of the entries above are written as they are. A segment
+does not use the numbers of another segment, and has no class that the vocabulary has already
+(a second class with the same Lean name is not found where the first one is given).
+`mathlib-gap/README.md` (Working in parallel) says how the work is shared out. -/
+
+namespace SegA
+/-- The number of the first class of the segment, and of its first constant. -/
+def K0 : Nat := 237
+def C0 : Nat := 290
+-- «SegA: classes»
+def classes : List TyCon := []
+-- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
+def table : List (Ty × Codes × Codes × List Ty) := []
+-- «SegA: nouns of types»
+def kinds : List Noun := []
+-- «SegA: modifiers of nouns of types»
+def kindMods : List Modifier := []
+-- «SegA: nouns»
+def nouns : List Noun := []
+-- «SegA: modifiers»
+def mods : List Modifier := []
+-- «SegA: notions»
+def notions : List Notion := []
+-- «SegA: notations»
+def methods : List Method := []
+end SegA
+
+-- (the numbers of the first segment follow the lists above)
+#guard SegA.K0 == classes.length
+#guard SegA.C0 == table.length
+
+namespace SegB
+/-- The number of the first class of the segment, and of its first constant. -/
+def K0 : Nat := SegA.K0 + SegA.classes.length
+def C0 : Nat := SegA.C0 + SegA.table.length
+-- «SegB: classes»
+def classes : List TyCon := []
+-- «SegB: constants» `(type, TeX name, Lean name, the classes it needs)`
+def table : List (Ty × Codes × Codes × List Ty) := []
+-- «SegB: nouns of types»
+def kinds : List Noun := []
+-- «SegB: modifiers of nouns of types»
+def kindMods : List Modifier := []
+-- «SegB: nouns»
+def nouns : List Noun := []
+-- «SegB: modifiers»
+def mods : List Modifier := []
+-- «SegB: notions»
+def notions : List Notion := []
+-- «SegB: notations»
+def methods : List Method := []
+end SegB
+
+namespace SegC
+/-- The number of the first class of the segment, and of its first constant. -/
+def K0 : Nat := SegB.K0 + SegB.classes.length
+def C0 : Nat := SegB.C0 + SegB.table.length
+-- «SegC: classes»
+def classes : List TyCon := []
+-- «SegC: constants» `(type, TeX name, Lean name, the classes it needs)`
+def table : List (Ty × Codes × Codes × List Ty) := []
+-- «SegC: nouns of types»
+def kinds : List Noun := []
+-- «SegC: modifiers of nouns of types»
+def kindMods : List Modifier := []
+-- «SegC: nouns»
+def nouns : List Noun := []
+-- «SegC: modifiers»
+def mods : List Modifier := []
+-- «SegC: notions»
+def notions : List Notion := []
+-- «SegC: notations»
+def methods : List Method := []
+end SegC
+
+namespace SegD
+/-- The number of the first class of the segment, and of its first constant. -/
+def K0 : Nat := SegC.K0 + SegC.classes.length
+def C0 : Nat := SegC.C0 + SegC.table.length
+-- «SegD: classes»
+def classes : List TyCon := []
+-- «SegD: constants» `(type, TeX name, Lean name, the classes it needs)`
+def table : List (Ty × Codes × Codes × List Ty) := []
+-- «SegD: nouns of types»
+def kinds : List Noun := []
+-- «SegD: modifiers of nouns of types»
+def kindMods : List Modifier := []
+-- «SegD: nouns»
+def nouns : List Noun := []
+-- «SegD: modifiers»
+def mods : List Modifier := []
+-- «SegD: notions»
+def notions : List Notion := []
+-- «SegD: notations»
+def methods : List Method := []
+end SegD
+
+-- The entries of the segments, list by list (definitions of their own, not inlined: the
+-- vocabulary below is at the depth that the code generator takes).
+namespace Segments
+@[noinline] def kinds : List Noun := SegA.kinds ++ SegB.kinds ++ SegC.kinds ++ SegD.kinds
+@[noinline] def kindMods : List Modifier := SegA.kindMods ++ SegB.kindMods ++ SegC.kindMods ++ SegD.kindMods
+@[noinline] def nouns : List Noun := SegA.nouns ++ SegB.nouns ++ SegC.nouns ++ SegD.nouns
+@[noinline] def mods : List Modifier := SegA.mods ++ SegB.mods ++ SegC.mods ++ SegD.mods
+@[noinline] def notions : List Notion := SegA.notions ++ SegB.notions ++ SegC.notions ++ SegD.notions
+@[noinline] def methods : List Method := SegA.methods ++ SegB.methods ++ SegC.methods ++ SegD.methods
+end Segments
+
+/-- The classes and the constants with those of the segments. -/
+def classesAll : List TyCon := classes ++ SegA.classes ++ SegB.classes ++ SegC.classes ++ SegD.classes
+def tableAll : List (Ty × Codes × Codes × List Ty) := table ++ SegA.table ++ SegB.table ++ SegC.table ++ SegD.table
+
 def vocab : Vocab where
-  consts := table.map (·.1)
-  constNames := table.map (·.2.1)
-  constLean := table.map (·.2.2.1)
-  constStruct := (List.range table.length).map fun i => ((structures.find? (·.1 == i)).map (·.2)).getD []
-  constBuilt := (List.range table.length).map fun i => ((built.find? (·.1 == i)).map (·.2)).getD []
-  constQuot := (List.range table.length).map fun i => ((quotientBy.find? (·.1 == i)).map (·.2)).getD []
+  consts := tableAll.map (·.1)
+  constNames := tableAll.map (·.2.1)
+  constLean := tableAll.map (·.2.2.1)
+  constStruct := (List.range tableAll.length).map fun i => ((structures.find? (·.1 == i)).map (·.2)).getD []
+  constBuilt := (List.range tableAll.length).map fun i => ((built.find? (·.1 == i)).map (·.2)).getD []
+  constQuot := (List.range tableAll.length).map fun i => ((quotientBy.find? (·.1 == i)).map (·.2)).getD []
   -- (the roles of the constants of the types that the reading builds: the inclusion of a
   -- domain; the projections, the pairing and the law of a product)
-  constIncl := (List.range table.length).map fun i =>
+  constIncl := (List.range tableAll.length).map fun i =>
     if i == 113 then w!"inclusion" else if i == 118 then w!"first" else if i == 119 then w!"second"
     else if i == 120 then w!"pair" else if i == 121 then w!"product" else if i == 114 then w!"domain"
     -- (the structure of a subset from its type, said of the inclusion; of a subset that
     -- carries it; and of a product from its factors, said of the two projections)
     else if i == 31 || i == 32 then w!"induced" else if i == 38 || i == 39 then w!"induced carrier"
     else if i == 82 || i == 94 then w!"carrier" else if i == 122 then w!"product structure" else []
-  constNeeds := (table.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
+  constNeeds := (tableAll.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
-  tycons := classes
+  tycons := classesAll
   -- (the numbers, as the codomain of a map of a type that the article binds)
   -- (and the complex numbers, as the scalars of a space over them)
   tyClasses := [(.real, [cls 12 .real, cls 15 .real, cls 38 .real]), (C, [cls 38 C])]
@@ -1132,7 +1253,7 @@ def vocab : Vocab where
       kind phrase!"uniform space" phrase!"uniform spaces" [144] "(Mathlib `UniformSpace`)",
       kind phrase!"Borel space" phrase!"Borel spaces" [13, 85, 158] "a topological space with the measurable structure of its Borel sets (Mathlib `BorelSpace`)",
       kind phrase!"standard Borel space" phrase!"standard Borel spaces" [85, 157] "a measurable space that is the Borel space of a Polish topology (Mathlib `StandardBorelSpace`)",
-      kind phrase!"topological monoid" phrase!"topological monoids" [13, 3, 159] "a monoid with a topology in which the multiplication is continuous (Mathlib `ContinuousMul`)"]
+      kind phrase!"topological monoid" phrase!"topological monoids" [13, 3, 159] "a monoid with a topology in which the multiplication is continuous (Mathlib `ContinuousMul`)"] ++ Segments.kinds
     kindMods := [
       kindAdj phrase!"nonempty" 20 "(Mathlib `Nonempty`)",
       kindAdj phrase!"non-empty" 20 "(Mathlib `Nonempty`)",
@@ -1322,7 +1443,7 @@ def vocab : Vocab where
       kindRel phrase!"isomorphic to $v$" 68 "of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`)" true,
       kindRel phrase!"isomorphic to $v$" 74 "of two algebras over the same ring or field (Mathlib `Nonempty (A ≃ₐ[K] B)`)" true,
       kindRel phrase!"homeomorphic to $v$" 66 "of two topological spaces (Mathlib `Nonempty (X ≃ₜ Y)`)",
-      kindRel phrase!"isometric to $v$" 67 "of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`)"]
+      kindRel phrase!"isometric to $v$" 67 "of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`)"] ++ Segments.kindMods
     nouns := [
       { sing := phrase!"element", plural := phrase!"elements", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt),
         arg := some ([w!"of"], SP, elemOf), doc := "an element of a type that a sentence binds, or of a set of them: `g ∈ G`" },
@@ -1495,7 +1616,7 @@ def vocab : Vocab where
       mapNoun phrase!"closed embedding" phrase!"closed embeddings" (kk1 138) "of topological spaces: an embedding with a closed range (Mathlib `Topology.IsClosedEmbedding`)",
       mapNoun phrase!"quotient map" phrase!"quotient maps" (kk1 139) "of topological spaces: surjective, and a set is open where its preimage is (Mathlib `Topology.IsQuotientMap`)",
       mapNoun phrase!"proper map" phrase!"proper maps" (kk1 140) "of topological spaces: continuous, and the preimage of a compact set behaves as Mathlib's `IsProperMap` says",
-      mapNoun phrase!"local homeomorphism" phrase!"local homeomorphisms" (kk1 141) "of topological spaces: every point has an open neighbourhood on which it is a homeomorphism onto an open set (Mathlib `IsLocalHomeomorph`)"]
+      mapNoun phrase!"local homeomorphism" phrase!"local homeomorphisms" (kk1 141) "of topological spaces: every point has an open neighbourhood on which it is a homeomorphism onto an open set (Mathlib `IsLocalHomeomorph`)"] ++ Segments.nouns
     mods := [
       { phrase := phrase!"symmetric", prenominal := true, ty := MAT, pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt 244 [P, Q])) a),
         doc := "of a square matrix: equal to its transpose (Mathlib `Matrix.IsSymm`)" },
@@ -1709,7 +1830,7 @@ def vocab : Vocab where
       adjT phrase!"hausdorff" (k1 19) "(Mathlib `@T2Space _ τ`)",
       adjT phrase!"compact" (k1 20) "(Mathlib `@CompactSpace _ τ`)",
       adjT phrase!"connected" (k1 21) "(Mathlib `@ConnectedSpace _ τ`)",
-      adjT phrase!"discrete" (k1 22) "(Mathlib `@DiscreteTopology _ τ`)"]
+      adjT phrase!"discrete" (k1 22) "(Mathlib `@DiscreteTopology _ τ`)"] ++ Segments.mods
     notions := [
       { name := phrase!"floor of $v$", ty := P ⟶ .real, value := .constAt 268 [P],
         doc := "of an element of a floor ring: the greatest integer at most it (Mathlib `⌊x⌋`)" },
@@ -1927,7 +2048,7 @@ def vocab : Vocab where
       { name := phrase!"least common multiple of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt 143 [P],
         doc := "of two elements of a GCD monoid (Mathlib `lcm`)" },
       { name := phrase!"dimension of $v$", ty := SP ⟶ .real, value := .constAt 63 [P, Q],
-        doc := "of a vector space or of a subset of one: the dimension of its span, `0` where that is infinite (Mathlib `Module.finrank K`)" }]
+        doc := "of a vector space or of a subset of one: the dimension of its span, `0` where that is infinite (Mathlib `Module.finrank K`)" }] ++ Segments.notions
     methods := [
       { ty := P, op := .fn w!"@norm", const := 40, doc := "`\\lVert x\\rVert`, `\\|x\\|`: the norm of a normed space (Mathlib `‖x‖`)" },
       { ty := P, op := .fn w!"@smul", const := 41, doc := "`cx`, `c\\cdot x` for a real number `c` and an element of a normed space (Mathlib `c • x`)" },
@@ -1999,6 +2120,6 @@ def vocab : Vocab where
       { ty := P, op := .neg, const := 4, doc := "`-x`" },
       { ty := P, op := .sub, const := 5, doc := "`x - y`" },
       { ty := P, op := .fn w!"@tendsto", const := 69, doc := "`x_n\\to a` for a sequence in a topological space and a point of it (Mathlib `Filter.Tendsto x atTop (nhds a)`)" },
-      { ty := P, op := .fn w!"d", const := 23, doc := "`d(x,y)`, the distance of a metric space (Mathlib `dist x y`)" }] }
+      { ty := P, op := .fn w!"d", const := 23, doc := "`d(x,y)`, the distance of a metric space (Mathlib `dist x y`)" }] ++ Segments.methods }
 
 end Leanify.Types

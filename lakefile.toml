@@ -1304,3 +1304,18 @@ globs = ["Defined.+"]
 name = "Structures"
 srcDir = "tests"
 globs = ["Structures.+"]
+
+# The test articles of entries added in parallel (mathlib-gap/README.md, Working in parallel):
+# each segment writes the libraries of its articles after its own line.
+# «SegA: test articles» (after this line)
+
+# (end of segment A)
+# «SegB: test articles» (after this line)
+
+# (end of segment B)
+# «SegC: test articles» (after this line)
+
+# (end of segment C)
+# «SegD: test articles» (after this line)
+
+# (end of segment D)
