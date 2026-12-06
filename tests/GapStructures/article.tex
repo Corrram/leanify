@@ -1,0 +1,141 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): more classes of Mathlib as nouns of types (lattices, normed
+% rings, magmas and monoids, floor rings, star structures, coalgebras), and the floor of an
+% element of a floor ring.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{More classes of Mathlib as nouns of types}
+
+\begin{lemma}\label{cc-lattice}
+Let $L$ be a conditionally complete lattice and let $a,b\in L$. Then $a\wedge b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{normed-division-ring}
+Let $K$ be a normed division ring and let $x,y\in K$. Then $\|xy\|=\|x\|\|y\|$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-normed-ring}
+Let $R$ be a non-unital normed ring and let $x,y\in R$. Then $\|xy\|\le\|x\|\|y\|$.
+\end{lemma}
+
+\begin{lemma}\label{seminormed-add-group}
+Let $E$ be a seminormed additive group and let $x\in E$. Then $\|-x\|=\|x\|$.
+\end{lemma}
+
+\begin{lemma}\label{emetric}
+Let $X$ be an extended metric space and let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{magma-with-zero}
+Let $M$ be a magma with zero and let $a\in M$. Then $0\cdot a=0$.
+\end{lemma}
+
+\begin{lemma}\label{unital-magma-with-zero}
+Let $M$ be a unital magma with zero and let $a\in M$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{division-semiring}
+Let $K$ be a division semiring and let $a\in K$ with $a\ne 0$. Then $a\cdot a^{-1}=1$.
+\end{lemma}
+
+\begin{lemma}\label{add-semigroup}
+Let $S$ be an additive semigroup and let $a,b,c\in S$. Then $(a+b)+c=a+(b+c)$.
+\end{lemma}
+
+\begin{lemma}\label{add-comm-semigroup}
+Let $S$ be an additive commutative semigroup and let $a,b\in S$. Then $a+b=b+a$.
+\end{lemma}
+
+\begin{lemma}\label{division-monoid}
+Let $M$ be a division monoid and let $a,b\in M$. Then $(ab)^{-1}=b^{-1}a^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{subtraction-monoid}
+Let $M$ be a subtraction monoid and let $a\in M$. Then $-(-a)=a$.
+\end{lemma}
+
+\begin{lemma}\label{gen-boolean}
+Let $B$ be a generalized Boolean algebra and let $a,b\in B$. Then $a\wedge b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{frame}
+Let $L$ be a frame and let $a,b\in L$. Then $a\le a\vee b$.
+\end{lemma}
+
+\begin{lemma}\label{coheyting}
+Let $L$ be a co-Heyting algebra and let $a,b\in L$. Then $a\wedge b\le b$.
+\end{lemma}
+
+\begin{lemma}\label{omega-cpo}
+Let $X$ be an omega-complete partial order and let $a,b\in X$ with $a\le b$ and $b\le a$. Then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{add-monoid-with-one}
+Let $M$ be an additive monoid with one and let $a\in M$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{add-group-with-one}
+Let $G$ be an additive group with one and let $a\in G$. Then $a-a=0$.
+\end{lemma}
+
+\begin{lemma}\label{floor-le-ceil}
+Let $R$ be a floor ring and let $x\in R$. Then the floor of $x$ is at most the ceiling of $x$.
+\end{lemma}
+
+\begin{lemma}\label{fract-nonneg}
+Let $R$ be a floor ring and let $x\in R$. Then $0$ is at most the fractional part of $x$.
+\end{lemma}
+
+\begin{lemma}\label{floor-semiring}
+Let $R$ be a floor semiring and let $a\in R$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{lo-comm-monoid-zero}
+Let $M$ be a linearly ordered commutative monoid with zero and let $a,b\in M$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{lo-comm-group-zero}
+Let $G$ be a linearly ordered commutative group with zero and let $a,b\in G$. Then $a\le b$ or $b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{star-add-monoid}
+Let $M$ be a star additive monoid and let $a\in M$. Then $0+a=a$.
+\end{lemma}
+
+\begin{lemma}\label{star-ordered-ring}
+Let $R$ be a star ordered ring and let $a\in R$. Then $0\le a^*a$.
+\end{lemma}
+
+\begin{lemma}\label{canonically-ordered}
+Let $M$ be a canonically ordered additive monoid and let $a,b\in M$. Then $a\le a+b$.
+\end{lemma}
+
+\begin{lemma}\label{preregular}
+Let $X$ be a Hausdorff topological space. Then $X$ is preregular.
+\end{lemma}
+
+\begin{lemma}\label{pseudometrizable}
+Let $X$ be a metrizable topological space. Then $X$ is pseudometrizable.
+\end{lemma}
+
+\begin{lemma}\label{compact-icc}
+Let $X$ be an ordered topological space with compact intervals and let $a,b\in X$. Then $[a,b]$ is compact.
+\end{lemma}
+
+\begin{lemma}\label{coalgebra}
+Let $R$ be a commutative ring and let $C$ be a coalgebra over $R$. Let $x\in C$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{bialgebra}
+Let $R$ be a commutative ring and let $A$ be a bialgebra over $R$. Let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\end{document}

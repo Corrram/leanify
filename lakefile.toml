@@ -445,6 +445,13 @@ globs = ["GapGraphs.+"]
 
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# more classes of Mathlib as nouns of types, and the floor of an element of a floor ring.
+name = "GapStructures"
+srcDir = "tests"
+globs = ["GapStructures.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
 # the intervals and the rays of an ordered set of the article.
 name = "GapIntervals"
 srcDir = "tests"

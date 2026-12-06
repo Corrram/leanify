@@ -1,3 +1,13 @@
+import Mathlib.Algebra.Order.Floor.Ring
+import Mathlib.RingTheory.Bialgebra.Basic
+import Mathlib.Order.OmegaCompletePartialOrder
+import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Metrizable.Basic
+import Mathlib.Algebra.Order.Star.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Canonical
+import Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import Mathlib.Order.CompleteBooleanAlgebra
+import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.Adjugate
@@ -700,6 +710,12 @@ abbrev IsStronglyMeasurableMap {α β : Type} [MeasurableSpace α] [TopologicalS
 
 abbrev botOf [LE α] [OrderBot α] : α := ⊥
 abbrev topOf [LE α] [OrderTop α] : α := ⊤
+
+/-! ### The floor, the ceiling and the fractional part in a floor ring (batch 29) -/
+
+abbrev floorOf [Ring α] [LinearOrder α] [FloorRing α] (x : α) : ℝ := ((⌊x⌋ : ℤ) : ℝ)
+abbrev ceilOf [Ring α] [LinearOrder α] [FloorRing α] (x : α) : ℝ := ((⌈x⌉ : ℤ) : ℝ)
+abbrev fractOf [Ring α] [LinearOrder α] [FloorRing α] (x : α) : α := Int.fract x
 
 /-! ### Polynomials over a ring of the article (batch 23) -/
 
