@@ -75,6 +75,11 @@ def tanh : Nat := 29
 def tan : Nat := 30
 def arg : Nat := 31
 def log : Nat := 32
+def cot : Nat := 33
+def arctan : Nat := 34
+def completedZeta : Nat := 35
+def jacobiTheta : Nat := 36
+def sqrt : Nat := 37
 end Const
 open Const in
 
@@ -86,14 +91,14 @@ def vocab : Vocab where
     (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop,
     (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ .prop, (C ⟶ .prop) ⟶ .prop,
     (C ⟶ C) ⟶ C ⟶ C ⟶ .prop, (C ⟶ C) ⟶ .prop, C ⟶ C, C ⟶ .prop, C ⟶ C, C ⟶ C,
-    C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ .real, C ⟶ C]
+    C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ .real, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C]
   constNames := [w!"", w!"+", w!"-", w!"\\cdot", w!"/", w!"-", w!"^", w!"\\lvert #\\rvert",
     w!"\\overline{#}", w!"\\operatorname{Re}(#)", w!"\\operatorname{Im}(#)", w!"\\exp(#)",
     w!"\\mathrm{i}", w!"\\sum", w!"\\prod", w!"\\operatorname{Entire}", w!"\\operatorname{Holomorphic}",
     w!"\\operatorname{Bounded}", w!"\\operatorname{Constant}", w!"\\operatorname{Open}", w!"\\operatorname{Connected}",
     w!"\\operatorname{HasDerivAt}", w!"\\operatorname{Polynomial}", w!"\\zeta(#)", w!"\\operatorname{NontrivialZero}",
     w!"\\cos(#)", w!"\\sin(#)", w!"\\cosh(#)", w!"\\sinh(#)", w!"\\tanh(#)", w!"\\tan(#)",
-    w!"\\arg(#)", w!"\\log(#)"]
+    w!"\\arg(#)", w!"\\log(#)", w!"\\cot(#)", w!"\\arctan(#)", w!"\\Lambda(#)", w!"\\theta(#)", w!"\\operatorname{sqrt}(#)"]
   constLean := [w!"Leanify.Complex.Lean.ofReal", w!"Leanify.Complex.Lean.add", w!"Leanify.Complex.Lean.sub",
     w!"Leanify.Complex.Lean.mul", w!"Leanify.Complex.Lean.div", w!"Leanify.Complex.Lean.neg",
     w!"Leanify.Complex.powNat", w!"Leanify.Complex.Lean.abs", w!"Leanify.Complex.Lean.conj",
@@ -103,7 +108,8 @@ def vocab : Vocab where
     w!"Leanify.Complex.OpenSet", w!"Leanify.Complex.ConnectedSet", w!"Leanify.Complex.HasDerivAtC",
     w!"Leanify.Complex.PolyC", w!"Leanify.Complex.zeta", w!"Leanify.Complex.NontrivialZero",
     w!"Complex.cos", w!"Complex.sin", w!"Complex.cosh", w!"Complex.sinh", w!"Complex.tanh", w!"Complex.tan",
-    w!"Complex.arg", w!"Complex.log"]
+    w!"Complex.arg", w!"Complex.log", w!"Complex.cot", w!"Leanify.Complex.arctanC",
+    w!"Leanify.Complex.completedZeta", w!"Leanify.Complex.jacobiThetaC", w!"Leanify.Complex.sqrtC"]
   typeLean := [(w!"Complex", w!"Leanify.Complex.Lean.zero")]
   modules := [w!"Leanify.Library.ComplexModel"]
   nouns := [
@@ -219,10 +225,24 @@ def vocab : Vocab where
       some (close <| lamT C (fun _ => tt) fun z => not (eq z (app (const ofReal) (num 0))))⟩,
     ⟨C, .fn w!"\\log", log, "the principal logarithm `Complex.log z`, for `z ≠ 0`",
       some (close <| lamT C (fun _ => tt) fun z => not (eq z (app (const ofReal) (num 0))))⟩,
+    ⟨C, .fn w!"\\cot", cot, "the complex cotangent `Complex.cot z`, for `sin z ≠ 0`",
+      some (close <| lamT C (fun _ => tt) fun z => not (eq (app (const sin) z) (app (const ofReal) (num 0))))⟩,
+    ⟨C, .fn w!"\\arctan", arctan, "the complex arctangent `Complex.arctan z`, for `z ≠ ±i`",
+      some (close <| lamT C (fun _ => tt) fun z => and (not (eq z (const I))) (not (eq z (app (const neg) (const I)))))⟩,
     ⟨C, .fn w!"\\zeta", zeta, "the Riemann zeta function `riemannZeta s` of a complex number, for `s ≠ 1` (the analytic continuation; Mathlib `riemannZeta`)",
       some (close <| lamT C (fun _ => tt) fun z => not (eq z (app (const ofReal) (num 1))))⟩,
     ⟨C ⟶ C, .decor w!"'", hasDerivAt, "`f'`, the complex derivative: at `z`, the `d` with `HasDerivAt f d z` (Mathlib `deriv`), defined where `f` is complex differentiable (on the domain of the signature `f\\colon U\\to\\mathbb{C}`)", none⟩,
     ⟨C, .sum, sum, "`∑ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k`", none⟩, ⟨C, .prod, prod, "`∏ k ∈ Finset.Icc ⌈a⌉ ⌊b⌋, f k`", none⟩]
+  notions := [
+    { name := phrase!"completed Riemann zeta function at $v$", ty := C ⟶ C, value := .const completedZeta,
+      doms := [some (close <| lamT C (fun _ => tt) fun s =>
+        and (not (eq s (app (const ofReal) (num 0)))) (not (eq s (app (const ofReal) (num 1)))))],
+      doc := "`Λ(s) = π^{-s/2} Γ(s/2) ζ(s)`, for `s ≠ 0, 1` (Mathlib `completedRiemannZeta`)" },
+    { name := phrase!"Jacobi theta function at $v$", ty := C ⟶ C, value := .const jacobiTheta,
+      doms := [some (close <| lamT C (fun _ => tt) fun t => lt (num 0) (app (const im) t))],
+      doc := "`θ(τ) = ∑_{n ∈ ℤ} exp(π i n² τ)`, for `Im τ > 0` (Mathlib `jacobiTheta`)" },
+    { name := phrase!"principal square root of $v$", ty := C ⟶ C, value := .const sqrt,
+      doc := "`z^{1/2} = exp(log z / 2)`, `0` at `0` (Mathlib `Complex.sqrt`)" }]
   symbols := [
     { sym := w!"\\mathbb{C}", ty := C, doc := "the complex numbers (Mathlib `ℂ`), as a domain" },
     { sym := w!"\\mathrm{i}", ty := C, const := some I, doc := "the imaginary unit (Mathlib `Complex.I`)" }]

@@ -34,6 +34,31 @@ def digitSum : Nat := 10
 def primorial : Nat := 11
 def jacobi : Nat := 12
 def ack : Nat := 13
+def natLog : Nat := 14
+def natClog : Nat := 15
+def primeCountingLt : Nat := 16
+def properDivisorSum : Nat := 17
+def numProperDivisors : Nat := 18
+def maxPrimeFac : Nat := 19
+def lcmUpto : Nat := 20
+def nthRoot : Nat := 21
+def gcdA : Nat := 22
+def gcdB : Nat := 23
+def abundancyIndex : Nat := 24
+def carmichael : Nat := 25
+def semiprime : Nat := 26
+def weird : Nat := 27
+def pseudoperfect : Nat := 28
+def fermatPsp : Nat := 29
+def probablePrime : Nat := 30
+def almostPrime : Nat := 31
+def fundamentalDiscr : Nat := 32
+def hyperop : Nat := 33
+def pair : Nat := 34
+def lucasLehmer : Nat := 35
+def bitLength : Nat := 36
+def unpairFst : Nat := 37
+def unpairSnd : Nat := 38
 end Const
 open Const
 
@@ -94,18 +119,49 @@ def order : Tm := close <| lamT .real (fun a => isInt a) fun a =>
 
 def digits10 : Tm := close <| lamR fun n => app2 (const digitSum) (num 10) n
 
+/-- `n ∈ ℤ`, `n ≥ 0`. -/
+def natP (n : B) : B := and (isInt n) (le (num 0) n)
+/-- A natural number with the property `c` of Mathlib. -/
+def natPred (c : Nat) : Tm := predR fun n => and (natP n) (app (const c) n)
+/-- A base: an integer `b ≥ 2`. -/
+def baseDom : Option Tm := some (predR fun b => and (isInt b) (le (num 2) b))
+/-- An integer `n ≥ 2`. -/
+def atLeastTwo : Option Tm := some (predR fun n => and (isInt n) (le (num 2) n))
+
 def vocab : Vocab where
   consts := [.real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real,
     .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
-    .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real]
+    .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
+    .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real,
+    .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real,
+    .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .real ⟶ .prop, .real ⟶ .real ⟶ .prop,
+    .real ⟶ .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real,
+    .real ⟶ .real, .real ⟶ .real, .real ⟶ .real]
   constNames := [w!"\\varphi", w!"\\mu", w!"\\tau", w!"\\sigma_{#1}(#2)", w!"\\pi", w!"\\operatorname{p}",
     w!"\\omega", w!"\\Omega", w!"\\nu_{#1}(#2)", w!"\\operatorname{ord}_{#2}(#1)", w!"\\operatorname{s}_{#1}(#2)",
-    w!"\\operatorname{primorial}(#)", w!"\\left(\\frac{#1}{#2}\\right)", w!"\\operatorname{A}(#1,#2)"]
+    w!"\\operatorname{primorial}(#)", w!"\\left(\\frac{#1}{#2}\\right)", w!"\\operatorname{A}(#1,#2)",
+    w!"\\operatorname{log}_{#1}(#2)", w!"\\operatorname{clog}_{#1}(#2)", w!"\\pi'", w!"\\operatorname{aliquot}",
+    w!"\\operatorname{properDivisors}", w!"\\operatorname{P}^{+}", w!"\\operatorname{lcmUpto}", w!"\\operatorname{root}_{#1}(#2)",
+    w!"\\operatorname{gcdA}(#1,#2)", w!"\\operatorname{gcdB}(#1,#2)", w!"\\operatorname{abundancy}",
+    w!"\\operatorname{Carmichael}", w!"\\operatorname{Semiprime}", w!"\\operatorname{Weird}",
+    w!"\\operatorname{Pseudoperfect}", w!"\\operatorname{FermatPsp}(#1,#2)", w!"\\operatorname{ProbablePrime}(#1,#2)",
+    w!"\\operatorname{AlmostPrime}(#1,#2)", w!"\\operatorname{FundamentalDiscr}", w!"\\operatorname{hyperop}",
+    w!"\\operatorname{pair}(#1,#2)", w!"\\operatorname{LL}", w!"\\operatorname{size}", w!"\\operatorname{unpair}_{1}",
+    w!"\\operatorname{unpair}_{2}"]
   constLean := [w!"Leanify.Arithmetic.totient", w!"Leanify.Arithmetic.moebius",
     w!"Leanify.Arithmetic.numDivisors", w!"Leanify.Arithmetic.sigma", w!"Leanify.Arithmetic.primeCounting",
     w!"Leanify.Arithmetic.nthPrime", w!"Leanify.Arithmetic.omega", w!"Leanify.Arithmetic.bigOmega",
     w!"Leanify.Arithmetic.padicVal", w!"Leanify.Arithmetic.orderMod", w!"Leanify.Arithmetic.digitSum",
-    w!"Leanify.Arithmetic.primorial", w!"Leanify.Arithmetic.jacobi", w!"Leanify.Arithmetic.ack"]
+    w!"Leanify.Arithmetic.primorial", w!"Leanify.Arithmetic.jacobi", w!"Leanify.Arithmetic.ack",
+    w!"Leanify.Arithmetic.natLog", w!"Leanify.Arithmetic.natClog", w!"Leanify.Arithmetic.primeCountingLt",
+    w!"Leanify.Arithmetic.properDivisorSum", w!"Leanify.Arithmetic.numProperDivisors", w!"Leanify.Arithmetic.maxPrimeFac",
+    w!"Leanify.Arithmetic.lcmUpto", w!"Leanify.Arithmetic.nthRoot", w!"Leanify.Arithmetic.gcdA",
+    w!"Leanify.Arithmetic.gcdB", w!"Leanify.Arithmetic.abundancyIndex", w!"Leanify.Arithmetic.IsCarmichaelNumber",
+    w!"Leanify.Arithmetic.IsSemiprimeNumber", w!"Leanify.Arithmetic.IsWeirdNumber", w!"Leanify.Arithmetic.IsPseudoperfectNumber",
+    w!"Leanify.Arithmetic.IsFermatPseudoprime", w!"Leanify.Arithmetic.IsProbablePrimeTo", w!"Leanify.Arithmetic.IsAlmostPrimeOf",
+    w!"Leanify.Arithmetic.IsFundamentalDiscriminant", w!"Leanify.Arithmetic.hyperop", w!"Leanify.Arithmetic.pair",
+    w!"Leanify.Arithmetic.lucasLehmer", w!"Leanify.Arithmetic.bitLength", w!"Leanify.Arithmetic.unpairFst",
+    w!"Leanify.Arithmetic.unpairSnd"]
   modules := [w!"Leanify.Library.ArithmeticModel"]
   nouns := [
     noun phrase!"perfect number" phrase!"perfect numbers" perfect
@@ -113,7 +169,20 @@ def vocab : Vocab where
     noun phrase!"Mersenne prime" phrase!"Mersenne primes" mersenne "a prime `2^k - 1`",
     { sing := phrase!"arithmetic function", plural := phrase!"arithmetic functions", ty := Ty.rfun,
       pred := close (lamT Ty.rfun (fun _ => tt) fun _ => tt),
-      doc := "a function of the positive integers, as a real function (Mathlib `ArithmeticFunction`)" }]
+      doc := "a function of the positive integers, as a real function (Mathlib `ArithmeticFunction`)" },
+    noun phrase!"Carmichael number" phrase!"Carmichael numbers" (natPred carmichael)
+      "a composite `n > 2` with `b^{n-1} ≡ 1 (mod n)` for every `b` coprime to `n` (Mathlib `Nat.IsCarmichael`)",
+    noun phrase!"semiprime" phrase!"semiprimes" (natPred semiprime)
+      "a product of two primes, not necessarily distinct (Mathlib `Nat.IsSemiprime`)",
+    noun phrase!"weird number" phrase!"weird numbers" (natPred weird)
+      "abundant, and not the sum of any set of its proper divisors (Mathlib `Nat.Weird`)",
+    noun phrase!"pseudoperfect number" phrase!"pseudoperfect numbers" (natPred pseudoperfect)
+      "a positive integer that is the sum of some of its proper divisors (Mathlib `Nat.Pseudoperfect`)",
+    noun phrase!"semiperfect number" phrase!"semiperfect numbers" (natPred pseudoperfect)
+      "a pseudoperfect number (Mathlib `Nat.Pseudoperfect`)",
+    noun phrase!"fundamental discriminant" phrase!"fundamental discriminants"
+      (predR fun d => and (isInt d) (app (const fundamentalDiscr) d))
+      "an integer `D ≡ 0, 1 (mod 4)` that is primitive: no odd prime square divides it, and `D/4 ≡ 2, 3 (mod 4)` when `4 ∣ D` (Mathlib `Int.IsFundamentalDiscr`)"]
   mods := [
     adj phrase!"perfect" perfect "`σ(n) = 2n` (Mathlib `Nat.Perfect`)",
     adj phrase!"abundant" abundant "`σ(n) > 2n`",
@@ -121,7 +190,16 @@ def vocab : Vocab where
     { phrase := phrase!"multiplicative", prenominal := true, ty := Ty.rfun, pred := multiplicative,
       doc := "`f(1) = 1`, `f(mn) = f(m)f(n)` for coprime positive integers (Mathlib `ArithmeticFunction.IsMultiplicative`)" },
     { phrase := phrase!"completely multiplicative", prenominal := true, ty := Ty.rfun, pred := completelyMultiplicative,
-      doc := "`f(1) = 1`, `f(mn) = f(m)f(n)` for all positive integers" }]
+      doc := "`f(1) = 1`, `f(mn) = f(m)f(n)` for all positive integers" },
+    { phrase := phrase!"Fermat pseudoprime to base $v$", prenominal := false, ty := .real,
+      pred := close <| lamR fun b => lamR fun n => and (and (natP n) (and (isInt b) (le (num 1) b))) (app2 (const fermatPsp) n b),
+      doc := "a composite `n > 1` with `n ∣ b^{n-1} - 1`, for a positive integer `b` (Mathlib `Nat.FermatPsp`)" },
+    { phrase := phrase!"probable prime to base $v$", prenominal := false, ty := .real,
+      pred := close <| lamR fun b => lamR fun n => and (and (natP n) (and (isInt b) (le (num 1) b))) (app2 (const probablePrime) n b),
+      doc := "`n ∣ b^{n-1} - 1`, for a positive integer `b` (Mathlib `Nat.ProbablePrime`)" },
+    { phrase := phrase!"$v$-almost prime", prenominal := false, ty := .real,
+      pred := close <| lamR fun k => lamR fun n => and (and (natP n) (natP k)) (app2 (const almostPrime) k n),
+      doc := "with exactly `k` prime factors counted with multiplicity (Mathlib `Nat.IsAlmostPrime`)" }]
   notions := [
     fn1 phrase!"Euler's totient function" totient "`φ(n)`, the integers in `[1, n]` coprime to `n` (Mathlib `Nat.totient`)",
     fn1 phrase!"Möbius function" moebius "`μ(n)` (Mathlib `ArithmeticFunction.moebius`)",
@@ -169,6 +247,43 @@ def vocab : Vocab where
     of2 phrase!"Ackermann function of $v$ and $v$" (.const ack) natDom natDom
       "`A(m, n)` for natural numbers (Mathlib `ack`)",
     { name := phrase!"Dirichlet convolution of $v$ and $v$", value := dirichlet, ty := Ty.rfun ⟶ Ty.rfun ⟶ Ty.rfun,
-      doc := "`(f * g)(n) = ∑_{d ∣ n} f(d) g(n/d)` (Mathlib `ArithmeticFunction` multiplication)" }]
+      doc := "`(f * g)(n) = ∑_{d ∣ n} f(d) g(n/d)` (Mathlib `ArithmeticFunction` multiplication)" },
+    of2 phrase!"integer logarithm of $v$ to the base $v$" (close <| lamR fun n => lamR fun b => app2 (const natLog) b n)
+      posIntDom baseDom "the largest `k` with `b^k ≤ n` (Mathlib `Nat.log b n`)",
+    of2 phrase!"upper integer logarithm of $v$ to the base $v$" (close <| lamR fun n => lamR fun b => app2 (const natClog) b n)
+      posIntDom baseDom "the least `k` with `n ≤ b^k` (Mathlib `Nat.clog b n`)",
+    of1 phrase!"number of primes less than $v$" (.const primeCountingLt) natDom
+      "`π(n - 1)`, the primes `p < n` (Mathlib `Nat.primeCounting'`)",
+    of1 phrase!"sum of the proper divisors of $v$" (.const properDivisorSum) posIntDom
+      "`σ(n) - n`, the aliquot sum (Mathlib `∑ d ∈ Nat.properDivisors n, d`)",
+    of1 phrase!"number of proper divisors of $v$" (.const numProperDivisors) posIntDom
+      "the positive divisors other than `n` (Mathlib `(Nat.properDivisors n).card`)",
+    of1 phrase!"largest prime factor of $v$" (.const maxPrimeFac) atLeastTwo
+      "the greatest prime dividing `n`, for `n ≥ 2` (Mathlib `Nat.maxPrimeFac`)",
+    of1 phrase!"greatest prime factor of $v$" (.const maxPrimeFac) atLeastTwo
+      "the greatest prime dividing `n`, for `n ≥ 2` (Mathlib `Nat.maxPrimeFac`)",
+    of1 phrase!"least common multiple of the first $v$ positive integers" (.const lcmUpto) natDom
+      "`lcm(1, 2, …, n)` (Mathlib `Nat.lcmUpto`)",
+    of2 phrase!"$v$th integer root of $v$" (.const nthRoot) posIntDom natDom
+      "`⌊n^{1/k}⌋`, the largest `r` with `r^k ≤ n` (Mathlib `Nat.nthRoot k n`)",
+    of2 phrase!"first Bézout coefficient of $v$ and $v$" (.const gcdA) natDom natDom
+      "the `x` of the extended Euclidean algorithm, `gcd(a, b) = a x + b y` (Mathlib `Nat.gcdA`)",
+    of2 phrase!"second Bézout coefficient of $v$ and $v$" (.const gcdB) natDom natDom
+      "the `y` of the extended Euclidean algorithm, `gcd(a, b) = a x + b y` (Mathlib `Nat.gcdB`)",
+    of1 phrase!"abundancy index of $v$" (.const abundancyIndex) posIntDom
+      "`σ(n)/n` (Mathlib `Nat.abundancyIndex`)",
+    { name := phrase!"$v$th hyperoperation of $v$ and $v$", value := .const hyperop, ty := .real ⟶ .real ⟶ .real ⟶ .real,
+      doms := [natDom, natDom, natDom],
+      doc := "`H_0(m, k) = k + 1`, `H_1 = +`, `H_2 = ·`, `H_3` the power, … (Mathlib `hyperoperation`)" },
+    of2 phrase!"Szudzik pairing of $v$ and $v$" (.const pair) natDom natDom
+      "`b² + a` if `a < b`, else `a² + a + b`: a bijection `ℕ × ℕ → ℕ` (Mathlib `Nat.pair`)",
+    of1 phrase!"$v$th term of the Lucas-Lehmer sequence" (.const lucasLehmer) natDom
+      "`s_0 = 4`, `s_{i+1} = s_i² - 2` (Mathlib `LucasLehmer.s`)",
+    of1 phrase!"bit length of $v$" (.const bitLength) natDom
+      "the number of binary digits, `0` for `0` (Mathlib `Nat.size`)",
+    of1 phrase!"first component of the Szudzik unpairing of $v$" (.const unpairFst) natDom
+      "the `a` with `n` the Szudzik pairing of `a` and `b` (Mathlib `(Nat.unpair n).1`)",
+    of1 phrase!"second component of the Szudzik unpairing of $v$" (.const unpairSnd) natDom
+      "the `b` with `n` the Szudzik pairing of `a` and `b` (Mathlib `(Nat.unpair n).2`)"]
 
 end Leanify.Arithmetic

@@ -8,6 +8,9 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Topology.Connected.Basic
 import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+import Mathlib.Analysis.RCLike.Sqrt
 
 /-! # The meaning of the complex numbers
 
@@ -60,6 +63,16 @@ noncomputable def zeta (s : ℂ) : ℂ := riemannZeta s
 zeros `-2, -4, …` (and is not `1`, where the function has a pole), as in Mathlib's
 `RiemannHypothesis`. -/
 def NontrivialZero (s : ℂ) : Prop := riemannZeta s = 0 ∧ (¬∃ n : ℕ, s = -2 * (n + 1)) ∧ s ≠ 1
+
+/-- The complex arctangent (Mathlib `Complex.arctan`); Leanify asks that `z ≠ ±i`. -/
+noncomputable abbrev arctanC (z : ℂ) : ℂ := _root_.Complex.arctan z
+/-- The completed Riemann zeta function `Λ(s)` (Mathlib `completedRiemannZeta`); Leanify asks
+that `s ≠ 0, 1`, its poles. -/
+noncomputable abbrev completedZeta (s : ℂ) : ℂ := completedRiemannZeta s
+/-- Jacobi's theta function `θ(τ)` (Mathlib `jacobiTheta`); Leanify asks that `Im τ > 0`. -/
+noncomputable abbrev jacobiThetaC (τ : ℂ) : ℂ := jacobiTheta τ
+/-- The principal square root `z^{1/2}` (Mathlib `Complex.sqrt`). -/
+noncomputable abbrev sqrtC (z : ℂ) : ℂ := _root_.Complex.sqrt z
 
 /-- Mathlib's `RiemannHypothesis` says that every nontrivial zero is on the critical line. -/
 theorem riemannHypothesis_iff : RiemannHypothesis ↔ ∀ s, NontrivialZero s → s.re = 1 / 2 :=
@@ -119,6 +132,11 @@ noncomputable def model : Model where
     ⟨C ⟶ C, _root_.Complex.tanh⟩,
     ⟨C ⟶ C, _root_.Complex.tan⟩,
     ⟨C ⟶ .real, _root_.Complex.arg⟩,
-    ⟨C ⟶ C, _root_.Complex.log⟩]
+    ⟨C ⟶ C, _root_.Complex.log⟩,
+    ⟨C ⟶ C, _root_.Complex.cot⟩,
+    ⟨C ⟶ C, arctanC⟩,
+    ⟨C ⟶ C, completedZeta⟩,
+    ⟨C ⟶ C, jacobiThetaC⟩,
+    ⟨C ⟶ C, sqrtC⟩]
 
 end Leanify.Complex

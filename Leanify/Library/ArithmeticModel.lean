@@ -10,6 +10,21 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.Primorial
 import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 import Mathlib.Computability.Ackermann
+import Mathlib.Data.Nat.Log
+import Mathlib.NumberTheory.Divisors
+import Mathlib.Data.Nat.MaxPrimeFac
+import Mathlib.NumberTheory.Chebyshev
+import Mathlib.Data.Nat.NthRoot.Defs
+import Mathlib.Data.Int.GCD
+import Mathlib.NumberTheory.FactorisationProperties
+import Mathlib.NumberTheory.CarmichaelNumber
+import Mathlib.NumberTheory.AlmostPrime
+import Mathlib.NumberTheory.FermatPsp
+import Mathlib.NumberTheory.FundamentalDiscriminant
+import Mathlib.Data.Nat.Hyperoperation
+import Mathlib.Data.Nat.Pairing
+import Mathlib.NumberTheory.LucasLehmer
+import Mathlib.Data.Nat.Size
 
 /-! # The meaning of the field `arithmetic`
 
@@ -60,5 +75,80 @@ noncomputable def jacobi (a n : ℝ) : ℝ := (jacobiSym ⌊a⌋ ⌊n⌋₊ : �
 
 /-- The Ackermann function of two natural numbers. -/
 noncomputable def ack (m n : ℝ) : ℝ := (_root_.ack ⌊m⌋₊ ⌊n⌋₊ : ℝ)
+
+/-- The integer logarithm `⌊log_b n⌋`: the largest `k` with `b^k ≤ n` (Mathlib `Nat.log`). -/
+noncomputable def natLog (b n : ℝ) : ℝ := (Nat.log ⌊b⌋₊ ⌊n⌋₊ : ℝ)
+
+/-- The upper integer logarithm `⌈log_b n⌉`: the least `k` with `n ≤ b^k` (Mathlib `Nat.clog`). -/
+noncomputable def natClog (b n : ℝ) : ℝ := (Nat.clog ⌊b⌋₊ ⌊n⌋₊ : ℝ)
+
+/-- The number of primes less than `n` (Mathlib `Nat.primeCounting'`). -/
+noncomputable def primeCountingLt (n : ℝ) : ℝ := (Nat.primeCounting' ⌊n⌋₊ : ℝ)
+
+/-- The sum of the proper divisors of `n` (Mathlib `Nat.properDivisors`). -/
+noncomputable def properDivisorSum (n : ℝ) : ℝ := ((∑ d ∈ Nat.properDivisors ⌊n⌋₊, d : ℕ) : ℝ)
+
+/-- The number of proper divisors of `n` (Mathlib `Nat.properDivisors`). -/
+noncomputable def numProperDivisors (n : ℝ) : ℝ := ((Nat.properDivisors ⌊n⌋₊).card : ℝ)
+
+/-- The largest prime factor of `n` (Mathlib `Nat.maxPrimeFac`). -/
+noncomputable def maxPrimeFac (n : ℝ) : ℝ := (Nat.maxPrimeFac ⌊n⌋₊ : ℝ)
+
+/-- The least common multiple of `1, …, n` (Mathlib `Nat.lcmUpto`). -/
+noncomputable def lcmUpto (n : ℝ) : ℝ := (Nat.lcmUpto ⌊n⌋₊ : ℝ)
+
+/-- The integer `k`-th root `⌊n^{1/k}⌋` (Mathlib `Nat.nthRoot`). -/
+noncomputable def nthRoot (k n : ℝ) : ℝ := (Nat.nthRoot ⌊k⌋₊ ⌊n⌋₊ : ℝ)
+
+/-- The first Bézout coefficient of `a` and `b` (Mathlib `Nat.gcdA`). -/
+noncomputable def gcdA (a b : ℝ) : ℝ := (Nat.gcdA ⌊a⌋₊ ⌊b⌋₊ : ℝ)
+
+/-- The second Bézout coefficient of `a` and `b` (Mathlib `Nat.gcdB`). -/
+noncomputable def gcdB (a b : ℝ) : ℝ := (Nat.gcdB ⌊a⌋₊ ⌊b⌋₊ : ℝ)
+
+/-- The abundancy index `σ(n)/n` (Mathlib `Nat.abundancyIndex`). -/
+noncomputable def abundancyIndex (n : ℝ) : ℝ := ((Nat.abundancyIndex ⌊n⌋₊ : ℚ) : ℝ)
+
+/-- `n` is a Carmichael number (Mathlib `Nat.IsCarmichael`). -/
+def IsCarmichaelNumber (n : ℝ) : Prop := Nat.IsCarmichael ⌊n⌋₊
+
+/-- `n` is a semiprime (Mathlib `Nat.IsSemiprime`). -/
+def IsSemiprimeNumber (n : ℝ) : Prop := Nat.IsSemiprime ⌊n⌋₊
+
+/-- `n` is a weird number (Mathlib `Nat.Weird`). -/
+def IsWeirdNumber (n : ℝ) : Prop := Nat.Weird ⌊n⌋₊
+
+/-- `n` is pseudoperfect (Mathlib `Nat.Pseudoperfect`). -/
+def IsPseudoperfectNumber (n : ℝ) : Prop := Nat.Pseudoperfect ⌊n⌋₊
+
+/-- `n` is a Fermat pseudoprime to base `b` (Mathlib `Nat.FermatPsp`). -/
+def IsFermatPseudoprime (n b : ℝ) : Prop := Nat.FermatPsp ⌊n⌋₊ ⌊b⌋₊
+
+/-- `n` is a probable prime to base `b` (Mathlib `Nat.ProbablePrime`). -/
+def IsProbablePrimeTo (n b : ℝ) : Prop := Nat.ProbablePrime ⌊n⌋₊ ⌊b⌋₊
+
+/-- `n` has exactly `k` prime factors counted with multiplicity (Mathlib `Nat.IsAlmostPrime`). -/
+def IsAlmostPrimeOf (k n : ℝ) : Prop := Nat.IsAlmostPrime ⌊k⌋₊ ⌊n⌋₊
+
+/-- `D` is a fundamental discriminant (Mathlib `Int.IsFundamentalDiscr`). -/
+def IsFundamentalDiscriminant (d : ℝ) : Prop := Int.IsFundamentalDiscr ⌊d⌋
+
+/-- The `n`-th hyperoperation of `m` and `k` (Mathlib `hyperoperation`). -/
+noncomputable def hyperop (n m k : ℝ) : ℝ := (hyperoperation ⌊n⌋₊ ⌊m⌋₊ ⌊k⌋₊ : ℝ)
+
+/-- Szudzik's pairing of two natural numbers (Mathlib `Nat.pair`). -/
+noncomputable def pair (a b : ℝ) : ℝ := (Nat.pair ⌊a⌋₊ ⌊b⌋₊ : ℝ)
+
+/-- The `i`-th term of the Lucas–Lehmer sequence `4, 14, 194, …` (Mathlib `LucasLehmer.s`). -/
+noncomputable def lucasLehmer (i : ℝ) : ℝ := (LucasLehmer.s ⌊i⌋₊ : ℝ)
+
+/-- The number of binary digits of `n` (Mathlib `Nat.size`). -/
+noncomputable def bitLength (n : ℝ) : ℝ := (Nat.size ⌊n⌋₊ : ℝ)
+
+/-- The first component of Szudzik's unpairing of `n` (Mathlib `Nat.unpair`). -/
+noncomputable def unpairFst (n : ℝ) : ℝ := ((Nat.unpair ⌊n⌋₊).1 : ℝ)
+
+/-- The second component of Szudzik's unpairing of `n` (Mathlib `Nat.unpair`). -/
+noncomputable def unpairSnd (n : ℝ) : ℝ := ((Nat.unpair ⌊n⌋₊).2 : ℝ)
 
 end Leanify.Arithmetic

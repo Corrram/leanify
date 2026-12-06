@@ -6,6 +6,8 @@ import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.Combinatorics.Derangements.Finite
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Data.Nat.Factorial.DoubleFactorial
+import Mathlib.Data.Nat.Factorial.SuperFactorial
+import Mathlib.Combinatorics.Enumerative.Schroder
 import Leanify.Denote
 
 /-! # The meaning of the combinatorics vocabulary
@@ -47,5 +49,17 @@ noncomputable def descFactorial (n k : ℝ) : ℝ := (Nat.descFactorial ⌊n⌋�
 
 /-- The rising factorial `n (n+1) ⋯ (n+k-1)`. -/
 noncomputable def ascFactorial (n k : ℝ) : ℝ := (Nat.ascFactorial ⌊n⌋₊ ⌊k⌋₊ : ℝ)
+
+/-- The superfactorial `1! 2! ⋯ n!`. -/
+noncomputable def superFactorial (n : ℝ) : ℝ := (Nat.superFactorial ⌊n⌋₊ : ℝ)
+
+/-- The `n`-th large Schröder number. -/
+noncomputable def largeSchroder (n : ℝ) : ℝ := (Nat.largeSchroder ⌊n⌋₊ : ℝ)
+
+/-- The `n`-th small Schröder number. -/
+noncomputable def smallSchroder (n : ℝ) : ℝ := (Nat.smallSchroder ⌊n⌋₊ : ℝ)
+
+/-- The ways of dividing a set of `m n` elements into `m` blocks of `n` elements. -/
+noncomputable def uniformBell (m n : ℝ) : ℝ := (Nat.uniformBell ⌊m⌋₊ ⌊n⌋₊ : ℝ)
 
 end Leanify.Combinatorics

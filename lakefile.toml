@@ -1576,4 +1576,22 @@ globs = ["GapMeasure3.+"]
 # (end of segment F)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Arithmetic functions and kinds of integers of Mathlib (round 3).
+name = "GapArithmetic3"
+srcDir = "tests"
+globs = ["GapArithmetic3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Special functions and functions of a complex number of Mathlib (round 3).
+name = "GapSpecial3"
+srcDir = "tests"
+globs = ["GapSpecial3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Counting numbers and integer functions of Mathlib (round 3).
+name = "GapNumbers3"
+srcDir = "tests"
+globs = ["GapNumbers3.+"]
+
 # (end of the numbers)
