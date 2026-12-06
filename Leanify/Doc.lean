@@ -3351,6 +3351,19 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
     | .w w :: c :: rest =>
       if (w == w!"arbitrary" || w == w!"given" || w == w!"fixed") && (match c with | .w _ => true | _ => false) then c :: rest else np
     | _ => np
+  -- (`a monoid $M$ with zero`, the binder of `Let $M$ be a monoid with zero`: where the words
+  -- with those after the variable are a noun of types, the variable is after them)
+  let np := match np.findIdx? (fun c => match c with | .m _ => true | _ => false) with
+    | some i =>
+      let tail := np.drop (i + 1)
+      let moved := np.take i ++ tail
+      let isNoun : Bool := (match tail with | .w w :: _ => w == w!"with" | _ => false) &&
+        (tail.all fun c => match c with | .w _ => true | _ => false) &&
+        G.kinds.any fun n => [n.sing, n.plural].any fun ph =>
+          ph.any (fun it => match it with | .w w => w == w!"with" | _ => false) &&
+          (List.range (i + 1)).any fun j => (match matchPhrase ph (moved.drop j) with | some (none, []) => true | _ => false)
+      if isNoun then moved ++ (np.drop i).take 1 else np
+    | none => np
   -- a noun of types over another type of the article (`a vector space $V$ over $K$`, `a
   -- $K$-vector space $V$`, `an $R$-module $M$`): the letter of the other type, apart
   let preps : List Codes := (G.kinds.flatMap fun n => (n.arg.map (·.1)).getD []).eraseDups

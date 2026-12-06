@@ -445,6 +445,14 @@ globs = ["GapGraphs.+"]
 
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# classes of Mathlib as nouns of types (structures with a zero, rings without a unit, bounded
+# orders, seminormed structures).
+name = "GapClasses"
+srcDir = "tests"
+globs = ["GapClasses.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
 # square matrices over a ring of the article. One of the articles that GapTypes was split into.
 name = "GapMatrices"
 srcDir = "tests"

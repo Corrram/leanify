@@ -102,12 +102,12 @@ def classes : List TyCon := [
   { name := w!"zero", lean := w!"Zero", numerals := [0] },                                               -- 7
   { name := w!"negation", lean := w!"Neg" },                                                             -- 8
   { name := w!"subtraction", lean := w!"Sub" },                                                          -- 9
-  { name := w!"ring", lean := w!"Ring", gives := [3, 6, 7, 8, 9, 23, 24], carried := [.add, .mul] },                              -- 10
+  { name := w!"ring", lean := w!"Ring", gives := [3, 6, 7, 8, 9, 23, 24, 191, 192], carried := [.add, .mul] },                              -- 10
   { name := w!"commutative ring", lean := w!"CommRing", gives := [10], carried := [.add, .mul] },                                 -- 11
   { name := w!"field", lean := w!"Field", gives := [11, 2], asProp := some 130, carried := [.add, .mul] },                        -- 12
   { name := w!"topological space", lean := w!"TopologicalSpace" },                                       -- 13
   { name := w!"distance", lean := w!"Dist" },                                                            -- 14
-  { name := w!"metric space", lean := w!"MetricSpace", gives := [13, 14] },                              -- 15
+  { name := w!"metric space", lean := w!"MetricSpace", gives := [13, 14, 197] },                              -- 15
   { name := w!"compact", lean := w!"CompactSpace", needs := [13], prop := true },                        -- 16
   { name := w!"Hausdorff", lean := w!"T2Space", needs := [13], prop := true },                           -- 17
   { name := w!"connected", lean := w!"ConnectedSpace", needs := [13], prop := true },                    -- 18
@@ -118,7 +118,7 @@ def classes : List TyCon := [
   { name := w!"numerals", lean := w!"NatCast", numerals := [2] },                                        -- 23
   { name := w!"additive abelian group", lean := w!"AddCommGroup", gives := [6, 7, 8, 9, 169, 168], carried := [.add] },          -- 24
   { name := w!"norm", lean := w!"Norm" },                                                                -- 25
-  { name := w!"normed group", lean := w!"NormedAddCommGroup", gives := [24, 15, 25] },                   -- 26
+  { name := w!"normed group", lean := w!"NormedAddCommGroup", gives := [24, 15, 25, 198] },                   -- 26
   { name := w!"normed space", lean := w!"NormedSpace", args := [.real], needs := [26] },                 -- 27
   { name := w!"inner product space", lean := w!"InnerProductSpace", args := [.real], needs := [26], gives := [27] }, -- 28
   { name := w!"complete", lean := w!"CompleteSpace", needs := [15], prop := true },                      -- 29
@@ -193,7 +193,7 @@ def classes : List TyCon := [
   { name := w!"continuous scalar multiplication", lean := w!"ContinuousSMul", args := [.real], needs := [13, 35], prop := true }, -- 89
   { name := w!"locally convex", lean := w!"LocallyConvexSpace", args := [.real], needs := [13, 35], prop := true }, -- 90
   -- (normed rings and algebras, and what a C*-algebra is made of)
-  { name := w!"normed ring", lean := w!"NormedRing", gives := [10, 26] },                                -- 91
+  { name := w!"normed ring", lean := w!"NormedRing", gives := [10, 26, 199] },                                -- 91
   { name := w!"normed algebra", lean := w!"NormedAlgebra", args := [.par 1], needs := [91], argNeeds := [39], gives := [37, 40] }, -- 92
   { name := w!"star ring", lean := w!"StarRing", needs := [10] },                                        -- 93
   { name := w!"C*-ring", lean := w!"CStarRing", needs := [91, 93], prop := true },                       -- 94
@@ -256,7 +256,7 @@ def classes : List TyCon := [
   { name := w!"quasi-sober", lean := w!"QuasiSober", needs := [13], prop := true },                      -- 140
   { name := w!"well-founded", lean := w!"WellFoundedLT", needs := [31], prop := true },                  -- 141
   -- (more structures)
-  { name := w!"semiring", lean := w!"Semiring", gives := [3, 6, 7, 23], carried := [.add, .mul] },        -- 142
+  { name := w!"semiring", lean := w!"Semiring", gives := [3, 6, 7, 23, 188, 189], carried := [.add, .mul] },        -- 142
   { name := w!"commutative semiring", lean := w!"CommSemiring", gives := [142, 80], carried := [.add, .mul] }, -- 143
   { name := w!"uniform space", lean := w!"UniformSpace", gives := [13] },                                -- 144
   { name := w!"nontrivially normed field", lean := w!"NontriviallyNormedField", gives := [39] },          -- 145
@@ -301,7 +301,29 @@ def classes : List TyCon := [
   { name := w!"simple graph", lean := w!"SimpleGraph" }, -- 181
   { name := w!"finite type", lean := w!"Fintype" }, -- 182
   { name := w!"decidable equality", lean := w!"DecidableEq" }, -- 183
-  { name := w!"square matrix", lean := w!"Leanify.Types.SqMatrix", args := [.par 1], argNeeds := [182], pairs := true }] -- 184
+  { name := w!"square matrix", lean := w!"Leanify.Types.SqMatrix", args := [.par 1], argNeeds := [182], pairs := true }, -- 184
+  -- (batch 27: structures with a zero, rings without a unit or associativity, bounded orders,
+  -- seminormed structures)
+  { name := w!"monoid with zero", lean := w!"MonoidWithZero", gives := [3, 7], carried := [.mul] },     -- 185
+  { name := w!"group with zero", lean := w!"GroupWithZero", gives := [185, 2], carried := [.mul] },     -- 186
+  { name := w!"non-unital non-associative semiring", lean := w!"NonUnitalNonAssocSemiring", gives := [0, 169], carried := [.add, .mul] }, -- 187
+  { name := w!"non-unital semiring", lean := w!"NonUnitalSemiring", gives := [187, 79], carried := [.add, .mul] }, -- 188
+  { name := w!"non-associative semiring", lean := w!"NonAssocSemiring", gives := [187, 1], carried := [.add, .mul] }, -- 189
+  { name := w!"non-unital non-associative ring", lean := w!"NonUnitalNonAssocRing", gives := [187, 24], carried := [.add, .mul] }, -- 190
+  { name := w!"non-unital ring", lean := w!"NonUnitalRing", gives := [190, 188], carried := [.add, .mul] }, -- 191
+  { name := w!"non-associative ring", lean := w!"NonAssocRing", gives := [190, 189], carried := [.add, .mul] }, -- 192
+  { name := w!"least element", lean := w!"OrderBot", needs := [30] },                                   -- 193
+  { name := w!"greatest element", lean := w!"OrderTop", needs := [30] },                                -- 194
+  { name := w!"bounded order", lean := w!"BoundedOrder", needs := [30], gives := [193, 194] },           -- 195
+  { name := w!"extended pseudometric space", lean := w!"PseudoEMetricSpace", gives := [144] },           -- 196
+  { name := w!"pseudometric space", lean := w!"PseudoMetricSpace", gives := [196, 14] },                 -- 197
+  { name := w!"seminormed group", lean := w!"SeminormedAddCommGroup", gives := [24, 197, 25] },          -- 198
+  { name := w!"seminormed ring", lean := w!"SeminormedRing", gives := [10, 198] },                       -- 199
+  { name := w!"conditionally complete linear order", lean := w!"ConditionallyCompleteLinearOrder", gives := [34, 81] }, -- 200
+  { name := w!"locally finite order", lean := w!"LocallyFiniteOrder", needs := [32] },                   -- 201
+  { name := w!"order topology", lean := w!"OrderTopology", needs := [13, 32], prop := true },           -- 202
+  { name := w!"commutative monoid with zero", lean := w!"CommMonoidWithZero", gives := [185, 80], carried := [.mul] }, -- 203
+  { name := w!"commutative group with zero", lean := w!"CommGroupWithZero", gives := [186, 203], carried := [.mul] }]  -- 204
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -657,7 +679,10 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (MAT ⟶ .real ⟶ MAT, w!"^", w!"Leanify.Types.powMat", [cls 10, cls 182 Q, cls 183 Q]),                  -- 255
   (P ⟶ Q ⟶ Q ⟶ MAT, w!"E_{#2#3}(#1)", w!"Leanify.Types.singleOf", [cls 10, cls 183 Q]),                  -- 256
   (MAT ⟶ MAT, w!"\\operatorname{adj}", w!"Leanify.Types.adjugateOf", [cls 11, cls 182 Q, cls 183 Q]),     -- 257
-  (MAT ⟶ POL, w!"\\chi", w!"Leanify.Types.charpolyOf", [cls 11, cls 182 Q, cls 183 Q])]                   -- 258
+  (MAT ⟶ POL, w!"\\chi", w!"Leanify.Types.charpolyOf", [cls 11, cls 182 Q, cls 183 Q]),                  -- 258
+  -- (batch 27)
+  (P, w!"\\bot", w!"Leanify.Types.botOf", [cls 30, cls 193]),                                              -- 259
+  (P, w!"\\top", w!"Leanify.Types.topOf", [cls 30, cls 194])]                                              -- 260
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
@@ -972,6 +997,22 @@ def vocab : Vocab where
       kind phrase!"finite index set" phrase!"finite index sets" [182, 183] "a finite type with decidable equality, to index the rows and columns of matrices (Mathlib `Fintype`, `DecidableEq`)",
       kind phrase!"directed set" phrase!"directed sets" [30, 164] "an ordered set in which every two elements have a common upper bound (Mathlib `LE`, `IsDirectedOrder`)",
       kind phrase!"additive abelian group" phrase!"additive abelian groups" [24] "a type with `+`, `0` and `-` that satisfy the laws of an abelian group (Mathlib `AddCommGroup`)",
+      kind phrase!"monoid with zero" phrase!"monoids with zero" [185] "a monoid with an element `0` that absorbs: `0 * a = 0 = a * 0` (Mathlib `MonoidWithZero`)",
+      kind phrase!"group with zero" phrase!"groups with zero" [186] "a monoid with zero in which every element but `0` has an inverse, and `0 ≠ 1` (Mathlib `GroupWithZero`)",
+      kind phrase!"commutative monoid with zero" phrase!"commutative monoids with zero" [203] "(Mathlib `CommMonoidWithZero`)",
+      kind phrase!"commutative group with zero" phrase!"commutative groups with zero" [204] "a commutative monoid with zero in which every element but `0` has an inverse (Mathlib `CommGroupWithZero`)",
+      kind phrase!"nonunital nonassociative semiring" phrase!"nonunital nonassociative semirings" [187] "an additive commutative monoid with a multiplication that distributes and absorbs `0` (Mathlib `NonUnitalNonAssocSemiring`)",
+      kind phrase!"nonunital semiring" phrase!"nonunital semirings" [188] "`non-unital semiring`: a semiring that need not have a `1` (Mathlib `NonUnitalSemiring`)",
+      kind phrase!"nonassociative semiring" phrase!"nonassociative semirings" [189] "a semiring whose multiplication need not be associative (Mathlib `NonAssocSemiring`)",
+      kind phrase!"nonunital nonassociative ring" phrase!"nonunital nonassociative rings" [190] "an additive abelian group with a multiplication that distributes (Mathlib `NonUnitalNonAssocRing`)",
+      kind phrase!"nonunital ring" phrase!"nonunital rings" [191] "`non-unital ring`: a ring that need not have a `1` (Mathlib `NonUnitalRing`)",
+      kind phrase!"nonassociative ring" phrase!"nonassociative rings" [192] "a ring whose multiplication need not be associative (Mathlib `NonAssocRing`)",
+      kind phrase!"extended pseudometric space" phrase!"extended pseudometric spaces" [196] "a set with a distance that may be infinite, and `0` between distinct points (Mathlib `PseudoEMetricSpace`)",
+      kind phrase!"pseudometric space" phrase!"pseudometric spaces" [197] "a set with a distance that may be `0` between distinct points (Mathlib `PseudoMetricSpace`)",
+      kind phrase!"seminormed group" phrase!"seminormed groups" [198] "an additive abelian group with a seminorm (Mathlib `SeminormedAddCommGroup`)",
+      kind phrase!"seminormed ring" phrase!"seminormed rings" [199] "a ring with a submultiplicative seminorm (Mathlib `SeminormedRing`)",
+      kind phrase!"conditionally complete linear order" phrase!"conditionally complete linear orders" [200] "a linear order in which every nonempty set that is bounded above has a supremum (Mathlib `ConditionallyCompleteLinearOrder`)",
+      kind phrase!"locally finite order" phrase!"locally finite orders" [32, 201] "a preordered set whose intervals `[a, b]` are finite (Mathlib `LocallyFiniteOrder`)",
       kind phrase!"additive monoid" phrase!"additive monoids" [167] "a type with an associative `+` and a `0` (Mathlib `AddMonoid`)",
       kind phrase!"additive group" phrase!"additive groups" [168] "a type with `+`, `0` and `-` that satisfy the laws of a group (Mathlib `AddGroup`)",
       kind phrase!"additive commutative monoid" phrase!"additive commutative monoids" [169] "a type with a commutative `+` and a `0` (Mathlib `AddCommMonoid`)",
@@ -1079,6 +1120,13 @@ def vocab : Vocab where
         doc := "of an ordered set: every element has a larger one (Mathlib `NoMaxOrder`)" },
       { phrase := phrase!"without minimal elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 162)),
         doc := "of an ordered set: every element has a smaller one (Mathlib `NoMinOrder`)" },
+      { phrase := phrase!"bounded below", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 193)),
+        doc := "of an ordered set: it has a least element (Mathlib `OrderBot`)" },
+      { phrase := phrase!"bounded above", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 194)),
+        doc := "of an ordered set: it has a greatest element (Mathlib `OrderTop`)" },
+      kindAdj phrase!"bounded" 195 "of an ordered set: it has a least and a greatest element (Mathlib `BoundedOrder`)",
+      { phrase := phrase!"carrying the order topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 202)),
+        doc := "of an ordered topological space: its open sets are generated by the open rays (Mathlib `OrderTopology`)" },
       kindAdj phrase!"order-closed" 163 "of an ordered topological space: `x ≤ y` is a closed condition on the pair (Mathlib `OrderClosedTopology`)",
       -- (of any type)
       kindAdj phrase!"countable" 113 "(Mathlib `Countable`)",
@@ -1535,6 +1583,10 @@ def vocab : Vocab where
       adjT phrase!"connected" (k1 21) "(Mathlib `@ConnectedSpace _ τ`)",
       adjT phrase!"discrete" (k1 22) "(Mathlib `@DiscreteTopology _ τ`)"]
     notions := [
+      { name := phrase!"least element of $v$", ty := SP ⟶ P, value := close <| lamT SP (fun _ => tt) fun _ => k 259,
+        doc := "of an ordered set with one (Mathlib `⊥`)" },
+      { name := phrase!"greatest element of $v$", ty := SP ⟶ P, value := close <| lamT SP (fun _ => tt) fun _ => k 260,
+        doc := "of an ordered set with one (Mathlib `⊤`)" },
       { name := phrase!"determinant of $v$", ty := MAT ⟶ P, value := .constAt 238 [P, Q],
         doc := "of a square matrix over a commutative ring (Mathlib `Matrix.det`)" },
       { name := phrase!"trace of $v$", ty := MAT ⟶ P, value := .constAt 239 [P, Q],

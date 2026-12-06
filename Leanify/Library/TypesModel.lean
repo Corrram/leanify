@@ -695,6 +695,11 @@ abbrev IsStronglyMeasurableMap {α β : Type} [MeasurableSpace α] [TopologicalS
   MeasureTheory.StronglyMeasurable f
 
 
+/-! ### The least and the greatest element of an ordered set (batch 27) -/
+
+abbrev botOf [LE α] [OrderBot α] : α := ⊥
+abbrev topOf [LE α] [OrderTop α] : α := ⊤
+
 /-! ### Polynomials over a ring of the article (batch 23) -/
 
 abbrev IsMonicPoly [Ring α] (f : Polynomial α) : Prop := f.Monic
