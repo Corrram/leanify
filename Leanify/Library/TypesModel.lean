@@ -577,6 +577,41 @@ import Mathlib.Algebra.Polynomial.Smeval
 import Mathlib.LinearAlgebra.Matrix.Circulant
 -- (the imports of segment E are written above this line; nothing else is written here)
 -- «SegF: imports» (after this line)
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.VonNeumannAlgebra.Basic
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+import Mathlib.Analysis.Calculus.BumpFunction.Basic
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.LocallyConvex.Montel
+import Mathlib.Analysis.LocallyConvex.Bounded
+import Mathlib.MeasureTheory.Order.Lattice
+import Mathlib.MeasureTheory.Group.Arithmetic
+import Mathlib.MeasureTheory.Covering.Besicovitch
+import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
+import Mathlib.Geometry.Diffeology.Basic
+import Mathlib.Analysis.Normed.Group.Defs
+import Mathlib.Geometry.Euclidean.Sphere.Basic
+import Mathlib.Analysis.Convex.Between
+import Mathlib.Analysis.Normed.Operator.Compact.Basic
+import Mathlib.Analysis.LocallyConvex.AbsConvex
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.Analysis.Convex.AmpleSet
+import Mathlib.Analysis.Convex.Join
+import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
+import Mathlib.Analysis.Convex.Intrinsic
+import Mathlib.Analysis.Convex.Exposed
+import Mathlib.Analysis.Convex.Extreme
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Analysis.Calculus.TangentCone.Basic
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.Calculus.Conformal.NormedSpace
+import Mathlib.Analysis.Distribution.TemperateGrowth
+import Mathlib.Geometry.Euclidean.Inversion.Basic
+import Mathlib.Analysis.Convex.GaugeRescale
 -- (the imports of segment F are written above this line; nothing else is written here)
 
 /-! # The meaning of the field `types`
@@ -1898,6 +1933,43 @@ abbrev circulantOf [Sub β] (v : β → α) : SqMatrix β α := Matrix.circulant
 
 /-! #### Segment F -/
 -- «SegF: meanings» (after this line)
+
+/-! Round 3: sets of metric spaces and of real normed spaces, points between points, maps
+between real normed spaces and between diffeological spaces. -/
+
+abbrev IsCosphericalSet [MetricSpace α] (s : Set α) : Prop := EuclideanGeometry.Cospherical s
+abbrev IsConcyclicSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := EuclideanGeometry.Concyclic s
+abbrev WbtwOf [NormedAddCommGroup α] [NormedSpace ℝ α] (x y z : α) : Prop := Wbtw ℝ x y z
+abbrev SbtwOf [NormedAddCommGroup α] [NormedSpace ℝ α] (x y z : α) : Prop := Sbtw ℝ x y z
+abbrev IsCompactOperatorMap {α β : Type} [Zero α] [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop :=
+  IsCompactOperator f
+abbrev IsAbsConvexSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := AbsConvex ℝ s
+abbrev IsVonNBoundedSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := Bornology.IsVonNBounded ℝ s
+abbrev IsAnalyticSet [TopologicalSpace α] (s : Set α) : Prop := MeasureTheory.AnalyticSet s
+abbrev IsAmpleSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := AmpleSet s
+abbrev convexJoinOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s t : Set α) : Set α := convexJoin ℝ s t
+abbrev balancedCoreOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Set α := balancedCore ℝ s
+abbrev balancedHullOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Set α := balancedHull ℝ s
+abbrev intrinsicInteriorOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Set α := intrinsicInterior ℝ s
+abbrev intrinsicClosureOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Set α := intrinsicClosure ℝ s
+abbrev intrinsicFrontierOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Set α := intrinsicFrontier ℝ s
+abbrev exposedPointsOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Set α := s.exposedPoints ℝ
+abbrev IsExtremeIn [NormedAddCommGroup α] [NormedSpace ℝ α] (s t : Set α) : Prop := IsExtreme ℝ s t
+noncomputable abbrev normalizeVecOf [NormedAddCommGroup α] [NormedSpace ℝ α] (x : α) : α := NormedSpace.normalize x
+abbrev tangentConeAtOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) (x : α) : Set α := tangentConeAt ℝ s x
+abbrev posTangentConeAtOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) (x : α) : Set α := posTangentConeAt s x
+abbrev affineSegmentOf [NormedAddCommGroup α] [NormedSpace ℝ α] (x y : α) : Set α := affineSegment ℝ x y
+abbrev MeasurablySeparableOf [MeasurableSpace α] (s t : Set α) : Prop := MeasureTheory.MeasurablySeparable s t
+abbrev IsConformalOf {α β : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] [NormedAddCommGroup β] [NormedSpace ℝ β]
+    (f : α → β) : Prop := Conformal f
+abbrev ConformalAtOf {α β : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] [NormedAddCommGroup β] [NormedSpace ℝ β]
+    (f : α → β) (x : α) : Prop := ConformalAt f x
+abbrev HasTemperateGrowthMap {α β : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] [NormedAddCommGroup β]
+    [NormedSpace ℝ β] (f : α → β) : Prop := Function.HasTemperateGrowth f
+abbrev IsDSmoothMap {α β : Type} [DiffeologicalSpace α] [DiffeologicalSpace β] (f : α → β) : Prop := Diffeology.DSmooth f
+noncomputable abbrev inversionOf [NormedAddCommGroup α] [InnerProductSpace ℝ α] (c : α) (R : ℝ) (x : α) : α :=
+  EuclideanGeometry.inversion c R x
+noncomputable abbrev gaugeRescaleOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s t : Set α) (x : α) : α := gaugeRescale s t x
 
 -- (end of segment F)
 

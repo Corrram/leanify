@@ -1555,6 +1555,24 @@ globs = ["GapPolynomials3.+"]
 # (end of segment E)
 # «SegF: test articles» (after this line)
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): C*-algebras, normed and locally convex spaces, and sets of a real normed space.
+name = "GapAnalysis3"
+srcDir = "tests"
+globs = ["GapAnalysis3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Spheres, betweenness, inversion and maps of real normed spaces.
+name = "GapGeometry3"
+srcDir = "tests"
+globs = ["GapGeometry3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Measurable structures, analytic sets and extended normed monoids.
+name = "GapMeasure3"
+srcDir = "tests"
+globs = ["GapMeasure3.+"]
+
 # (end of segment F)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

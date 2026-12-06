@@ -3795,19 +3795,195 @@ namespace SegF
 def K0 : Nat := SegE.K0 + SegE.classes.length
 def C0 : Nat := SegE.C0 + SegE.table.length
 -- «SegF: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  -- (round 3: C*-algebras as Mathlib's classes, properties of normed and locally convex spaces,
+  -- measurable structures with operations, diffeologies, extended (semi)normed monoids)
+  { name := w!"unital C*-algebra", lean := w!"CStarAlgebra", gives := [91, 93, 29, 94] },                      -- K0 + 0
+  { name := w!"non-unital C*-algebra", lean := w!"NonUnitalCStarAlgebra", gives := [209, 29] },              -- K0 + 1
+  { name := w!"commutative C*-algebra", lean := w!"CommCStarAlgebra", gives := [K0 + 0, 151] },              -- K0 + 2
+  { name := w!"non-unital commutative C*-algebra", lean := w!"NonUnitalCommCStarAlgebra", gives := [K0 + 1, SegC1.K0 + 47] }, -- K0 + 3
+  { name := w!"W*-algebra", lean := w!"WStarAlgebra", needs := [K0 + 0], prop := true },                    -- K0 + 4
+  { name := w!"solid norm", lean := w!"HasSolidNorm", needs := [26, 81], prop := true },                    -- K0 + 5
+  { name := w!"closed sets approximable from above", lean := w!"HasOuterApproxClosed", needs := [13], prop := true }, -- K0 + 6
+  { name := w!"smooth bump functions", lean := w!"HasContDiffBump", needs := [26, 27], prop := true },      -- K0 + 7
+  { name := w!"separating dual", lean := w!"SeparatingDual", args := [.real], needs := [24, 13, 35], prop := true }, -- K0 + 8
+  { name := w!"polynormable", lean := w!"PolynormableSpace", args := [.real], needs := [24, 35, 13], prop := true }, -- K0 + 9
+  { name := w!"Montel", lean := w!"MontelSpace", args := [.real], needs := [26, 27], prop := true },        -- K0 + 10
+  { name := w!"quasi-complete", lean := w!"QuasiCompleteSpace", args := [.real], needs := [26, 27], prop := true }, -- K0 + 11
+  { name := w!"measurable constant joins", lean := w!"MeasurableSup", needs := [85, 81], prop := true }, -- K0 + 12
+  { name := w!"measurable constant meets", lean := w!"MeasurableInf", needs := [85, 81], prop := true }, -- K0 + 13
+  { name := w!"measurable division", lean := w!"MeasurableDiv₂", needs := [85, 4], prop := true },          -- K0 + 14
+  { name := w!"measurable constant quotients", lean := w!"MeasurableDiv", needs := [85, 4], prop := true }, -- K0 + 15
+  { name := w!"diffeological space", lean := w!"DiffeologicalSpace" },                                      -- K0 + 16
+  { name := w!"extended seminormed additive monoid", lean := w!"ESeminormedAddMonoid", needs := [13], gives := [167], carried := [.add] }, -- K0 + 17
+  { name := w!"extended normed additive monoid", lean := w!"ENormedAddMonoid", needs := [13], gives := [K0 + 17], carried := [.add] }, -- K0 + 18
+  { name := w!"extended seminormed additive commutative monoid", lean := w!"ESeminormedAddCommMonoid", needs := [13], gives := [K0 + 17, 169], carried := [.add] }, -- K0 + 19
+  { name := w!"extended normed additive commutative monoid", lean := w!"ENormedAddCommMonoid", needs := [13], gives := [K0 + 19, K0 + 18], carried := [.add] }, -- K0 + 20
+  { name := w!"extended seminormed monoid", lean := w!"ESeminormedMonoid", needs := [13], gives := [3], carried := [.mul] }, -- K0 + 21
+  { name := w!"extended normed monoid", lean := w!"ENormedMonoid", needs := [13], gives := [K0 + 21], carried := [.mul] }, -- K0 + 22
+  { name := w!"extended seminormed commutative monoid", lean := w!"ESeminormedCommMonoid", needs := [13], gives := [K0 + 21, 80], carried := [.mul] }, -- K0 + 23
+  { name := w!"extended normed commutative monoid", lean := w!"ENormedCommMonoid", needs := [13], gives := [K0 + 23, K0 + 22], carried := [.mul] }] -- K0 + 24
 -- «SegF: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  -- (round 3: sets of metric spaces and of real normed spaces, points between points, maps)
+  (SP ⟶ .prop, w!"\\operatorname{Cospherical}", w!"Leanify.Types.IsCosphericalSet", [cls 15]),                  -- C0 + 0
+  (SP ⟶ .prop, w!"\\operatorname{Concyclic}", w!"Leanify.Types.IsConcyclicSet", [cls 26, clsR 27]),             -- C0 + 1
+  (P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{Wbtw}", w!"Leanify.Types.WbtwOf", [cls 26, clsR 27]),                 -- C0 + 2
+  (P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{Sbtw}", w!"Leanify.Types.SbtwOf", [cls 26, clsR 27]),                 -- C0 + 3
+  (PQ ⟶ .prop, w!"\\operatorname{CompactOperator}", w!"Leanify.Types.IsCompactOperatorMap", [cls 7, cls 13, cls 13 Q]), -- C0 + 4
+  (SP ⟶ .prop, w!"\\operatorname{AbsConvex}", w!"Leanify.Types.IsAbsConvexSet", [cls 26, clsR 27]),            -- C0 + 5
+  (SP ⟶ .prop, w!"\\operatorname{VonNBounded}", w!"Leanify.Types.IsVonNBoundedSet", [cls 26, clsR 27]),        -- C0 + 6
+  (SP ⟶ .prop, w!"\\operatorname{AnalyticSet}", w!"Leanify.Types.IsAnalyticSet", [cls 13]),                    -- C0 + 7
+  (SP ⟶ .prop, w!"\\operatorname{Ample}", w!"Leanify.Types.IsAmpleSet", [cls 26, clsR 27]),                     -- C0 + 8
+  (SP ⟶ SP ⟶ SP, w!"\\operatorname{convexJoin}", w!"Leanify.Types.convexJoinOf", [cls 26, clsR 27]),           -- C0 + 9
+  (SP ⟶ SP, w!"\\operatorname{balancedCore}", w!"Leanify.Types.balancedCoreOf", [cls 26, clsR 27]),            -- C0 + 10
+  (SP ⟶ SP, w!"\\operatorname{balancedHull}", w!"Leanify.Types.balancedHullOf", [cls 26, clsR 27]),            -- C0 + 11
+  (SP ⟶ SP, w!"\\operatorname{intrinsicInterior}", w!"Leanify.Types.intrinsicInteriorOf", [cls 26, clsR 27]),  -- C0 + 12
+  (SP ⟶ SP, w!"\\operatorname{intrinsicClosure}", w!"Leanify.Types.intrinsicClosureOf", [cls 26, clsR 27]),    -- C0 + 13
+  (SP ⟶ SP, w!"\\operatorname{intrinsicFrontier}", w!"Leanify.Types.intrinsicFrontierOf", [cls 26, clsR 27]),  -- C0 + 14
+  (SP ⟶ SP, w!"\\operatorname{exposed}", w!"Leanify.Types.exposedPointsOf", [cls 26, clsR 27]),                -- C0 + 15
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsExtreme}", w!"Leanify.Types.IsExtremeIn", [cls 26, clsR 27]),         -- C0 + 16
+  (P ⟶ P, w!"\\operatorname{normalize}", w!"Leanify.Types.normalizeVecOf", [cls 26, clsR 27]),                 -- C0 + 17
+  (SP ⟶ P ⟶ SP, w!"\\operatorname{tangentCone}", w!"Leanify.Types.tangentConeAtOf", [cls 26, clsR 27]),       -- C0 + 18
+  (SP ⟶ P ⟶ SP, w!"\\operatorname{posTangentCone}", w!"Leanify.Types.posTangentConeAtOf", [cls 26, clsR 27]), -- C0 + 19
+  (P ⟶ P ⟶ SP, w!"\\operatorname{affineSegment}", w!"Leanify.Types.affineSegmentOf", [cls 26, clsR 27]),      -- C0 + 20
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{MeasurablySeparable}", w!"Leanify.Types.MeasurablySeparableOf", [cls 85]), -- C0 + 21
+  (PQ ⟶ .prop, w!"\\operatorname{Conformal}", w!"Leanify.Types.IsConformalOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]), -- C0 + 22
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{ConformalAt}", w!"Leanify.Types.ConformalAtOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]), -- C0 + 23
+  (PQ ⟶ .prop, w!"\\operatorname{TemperateGrowth}", w!"Leanify.Types.HasTemperateGrowthMap", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]), -- C0 + 24
+  (PQ ⟶ .prop, w!"\\operatorname{DSmooth}", w!"Leanify.Types.IsDSmoothMap", [cls (K0 + 16), cls (K0 + 16) Q]), -- C0 + 25
+  (P ⟶ .real ⟶ P ⟶ P, w!"\\operatorname{inversion}", w!"Leanify.Types.inversionOf", [cls 26, clsR 28]),     -- C0 + 26
+  (SP ⟶ SP ⟶ P ⟶ P, w!"\\operatorname{gaugeRescale}", w!"Leanify.Types.gaugeRescaleOf", [cls 26, clsR 27])] -- C0 + 27
+/-- `W^*` as it is written before `-algebra`, with and without braces around the star. -/
+def wstar : List MTok := [.id [87], .sym 94, .sym 42]
+def wstarBraced : List MTok := [.id [87], .sym 94, .lb, .sym 42, .rb]
 -- «SegF: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind [PItem.w w!"unital", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebra"] [PItem.w w!"unital", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebras"] [K0 + 0]
+    "`unital $C^*$-algebra`: a complete complex normed algebra with a star for which `‖a* a‖ = ‖a‖²`, as Mathlib's class (Mathlib `CStarAlgebra`)",
+  kind [PItem.w w!"unital", PItem.m cstarBraced, PItem.w w!"-", PItem.w w!"algebra"] [PItem.w w!"unital", PItem.m cstarBraced, PItem.w w!"-", PItem.w w!"algebras"] [K0 + 0]
+    "as `unital $C^*$-algebra` (Mathlib `CStarAlgebra`)",
+  kind [PItem.w w!"nonunital", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebra"] [PItem.w w!"nonunital", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebras"] [K0 + 1]
+    "`non-unital $C^*$-algebra`: a complete complex normed algebra, not necessarily with a `1`, with a star for which `‖a* a‖ = ‖a‖²` (Mathlib `NonUnitalCStarAlgebra`)",
+  kind [PItem.w w!"nonunital", PItem.m cstarBraced, PItem.w w!"-", PItem.w w!"algebra"] [PItem.w w!"nonunital", PItem.m cstarBraced, PItem.w w!"-", PItem.w w!"algebras"] [K0 + 1]
+    "as `non-unital $C^*$-algebra` (Mathlib `NonUnitalCStarAlgebra`)",
+  kind [PItem.w w!"commutative", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebra"] [PItem.w w!"commutative", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebras"] [K0 + 2]
+    "`commutative $C^*$-algebra`: a unital $C^*$-algebra whose multiplication is commutative (Mathlib `CommCStarAlgebra`)",
+  kind [PItem.w w!"commutative", PItem.m cstarBraced, PItem.w w!"-", PItem.w w!"algebra"] [PItem.w w!"commutative", PItem.m cstarBraced, PItem.w w!"-", PItem.w w!"algebras"] [K0 + 2]
+    "as `commutative $C^*$-algebra` (Mathlib `CommCStarAlgebra`)",
+  kind [PItem.w w!"nonunital", PItem.w w!"commutative", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebra"] [PItem.w w!"nonunital", PItem.w w!"commutative", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebras"] [K0 + 3]
+    "`non-unital commutative $C^*$-algebra` (Mathlib `NonUnitalCommCStarAlgebra`)",
+  kind [PItem.m wstar, PItem.w w!"-", PItem.w w!"algebra"] [PItem.m wstar, PItem.w w!"-", PItem.w w!"algebras"] [K0 + 0, K0 + 4]
+    "`$W^*$-algebra`: a unital $C^*$-algebra that is the dual of a Banach space, a von Neumann algebra in the sense of Sakai (Mathlib `CStarAlgebra`, `WStarAlgebra`)",
+  kind [PItem.m wstarBraced, PItem.w w!"-", PItem.w w!"algebra"] [PItem.m wstarBraced, PItem.w w!"-", PItem.w w!"algebras"] [K0 + 0, K0 + 4]
+    "as `$W^*$-algebra` (Mathlib `WStarAlgebra`)",
+  kind phrase!"von neumann algebra" phrase!"von neumann algebras" [K0 + 0, K0 + 4] "a $C^*$-algebra with a Banach space predual (Mathlib `CStarAlgebra`, `WStarAlgebra`)",
+  kind phrase!"normed lattice-ordered group" phrase!"normed lattice-ordered groups" [26, 81, 171, K0 + 5]
+    "a normed group with a lattice order for which addition is monotone and `|a| ≤ |b|` gives `‖a‖ ≤ ‖b‖` (Mathlib `NormedAddCommGroup`, `Lattice`, `IsOrderedAddMonoid`, `HasSolidNorm`)",
+  kind phrase!"diffeological space" phrase!"diffeological spaces" [K0 + 16] "a set with a diffeology: the smooth maps (plots) from the spaces `ℝⁿ` into it (Mathlib `DiffeologicalSpace`)",
+  kind phrase!"extended seminormed additive monoid" phrase!"extended seminormed additive monoids" [13, K0 + 17]
+    "an additive monoid with a continuous extended seminorm `‖x‖ₑ ∈ [0, ∞]` that is subadditive (Mathlib `ESeminormedAddMonoid`)",
+  kind phrase!"extended normed additive monoid" phrase!"extended normed additive monoids" [13, K0 + 18]
+    "an extended seminormed additive monoid in which only `0` has extended norm `0` (Mathlib `ENormedAddMonoid`)",
+  kind phrase!"extended seminormed additive commutative monoid" phrase!"extended seminormed additive commutative monoids" [13, K0 + 19]
+    "(Mathlib `ESeminormedAddCommMonoid`)",
+  kind phrase!"extended normed additive commutative monoid" phrase!"extended normed additive commutative monoids" [13, K0 + 20]
+    "(Mathlib `ENormedAddCommMonoid`)",
+  kind phrase!"extended seminormed monoid" phrase!"extended seminormed monoids" [13, K0 + 21]
+    "a monoid with a continuous extended seminorm `‖x‖ₑ ∈ [0, ∞]` with `‖1‖ₑ = 0` and `‖x y‖ₑ ≤ ‖x‖ₑ + ‖y‖ₑ` (Mathlib `ESeminormedMonoid`)",
+  kind phrase!"extended normed monoid" phrase!"extended normed monoids" [13, K0 + 22]
+    "an extended seminormed monoid in which only `1` has extended norm `0` (Mathlib `ENormedMonoid`)",
+  kind phrase!"extended seminormed commutative monoid" phrase!"extended seminormed commutative monoids" [13, K0 + 23]
+    "(Mathlib `ESeminormedCommMonoid`)",
+  kind phrase!"extended normed commutative monoid" phrase!"extended normed commutative monoids" [13, K0 + 24]
+    "(Mathlib `ENormedCommMonoid`)"]
+/-- A phrase after a noun of types (`a space $X$ with smooth bump functions`, `$X$ has smooth bump functions`):
+the type has the class `c` too. -/
+def kindWith (p : Phrase) (c : Nat) (doc : String) : Modifier :=
+  { phrase := p, prenominal := false, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (cls c)) }
+/-- The same of a class over the real numbers (`SeparatingDual ℝ E`). -/
+def kindWithR (p : Phrase) (c : Nat) (doc : String) : Modifier :=
+  { phrase := p, prenominal := false, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (clsR c)) }
+/-- An adjective of a space over the real numbers (`a Montel real normed space`). -/
+def kindAdjR (p : Phrase) (c : Nat) (doc : String) : Modifier :=
+  { phrase := p, prenominal := true, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (clsR c)) }
 -- «SegF: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  kindWith phrase!"with closed sets approximable from above" (K0 + 6) "of a topological space: the indicator function of every closed set is the decreasing limit of bounded continuous functions (Mathlib `HasOuterApproxClosed`)",
+  kindWith phrase!"with smooth bump functions" (K0 + 7) "of a real normed space: it has smooth bump functions of every radius around every point (Mathlib `HasContDiffBump`)",
+  kindWithR phrase!"with separating dual" (K0 + 8) "of a real topological vector space: the continuous linear forms separate its points (Mathlib `SeparatingDual ℝ E`)",
+  kindAdjR phrase!"polynormable" (K0 + 9) "of a real topological vector space: its topology is given by a family of seminorms (Mathlib `PolynormableSpace ℝ E`)",
+  kindAdjR phrase!"montel" (K0 + 10) "of a real normed space: every closed von Neumann bounded set is compact, the Heine-Borel property (Mathlib `MontelSpace ℝ E`)",
+  kindAdjR phrase!"quasi-complete" (K0 + 11) "of a real normed space: every closed von Neumann bounded set is complete (Mathlib `QuasiCompleteSpace ℝ E`)",
+  kindWith phrase!"with measurable constant joins" (K0 + 12) "of a lattice with a measurable structure: `x ↦ c ⊔ x` and `x ↦ x ⊔ c` are measurable for every `c` (Mathlib `MeasurableSup`)",
+  kindWith phrase!"with measurable constant meets" (K0 + 13) "of a lattice with a measurable structure: `x ↦ c ⊓ x` and `x ↦ x ⊓ c` are measurable for every `c` (Mathlib `MeasurableInf`)",
+  kindWith phrase!"with measurable division" (K0 + 14) "of a group with a measurable structure: `(x, y) ↦ x / y` is measurable (Mathlib `MeasurableDiv₂`)",
+  kindWith phrase!"with measurable constant quotients" (K0 + 15) "of a group with a measurable structure: `x ↦ c / x` and `x ↦ x / c` are measurable for every `c` (Mathlib `MeasurableDiv`)"]
 -- «SegF: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  -- (nouns, not adjectives: `analytic` is an adjective of functions of the numbers)
+  subsetNoun phrase!"analytic set" phrase!"analytic sets" (k1 (C0 + 7)) "of a topological space: the empty set or a continuous image of a Polish space (Mathlib `MeasureTheory.AnalyticSet`)",
+  subsetNoun phrase!"analytic subset" phrase!"analytic subsets" (k1 (C0 + 7)) "(Mathlib `MeasureTheory.AnalyticSet`)",
+  mapNoun phrase!"compact operator" phrase!"compact operators" (kk1 (C0 + 4)) "from a space with a `0` to a topological space: some neighbourhood of `0` goes into a compact set (Mathlib `IsCompactOperator`)",
+  relNoun phrase!"extreme subset" phrase!"extreme subsets" (fun a b => k2 (C0 + 16) a b)
+    "of a subset `A` of a real normed space: a subset `B` of it such that an open segment with ends in `A` that meets `B` has its ends in `B` (Mathlib `IsExtreme ℝ A B`)",
+  relElemNoun phrase!"exposed point" phrase!"exposed points" (fun a x => app (k1 (C0 + 15) a) x)
+    "of a subset of a real normed space: a point of it that some continuous linear form, on the subset, takes as its only maximum (Mathlib `Set.exposedPoints ℝ`)"]
 -- «SegF: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  preS phrase!"cospherical" (k1 (C0 + 0)) "of a subset of a metric space: its points are at the same distance from some point (Mathlib `EuclideanGeometry.Cospherical`)",
+  preS phrase!"concyclic" (k1 (C0 + 1)) "of a subset of a real normed space: cospherical and coplanar (Mathlib `EuclideanGeometry.Concyclic`)",
+  { phrase := phrase!"weakly between $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun z => lamT P (fun _ => tt) fun y => app (k2 (C0 + 2) x y) z,
+    doc := "of three points of a real normed space: the point lies on the closed segment between the two (Mathlib `Wbtw ℝ x y z`)" },
+  { phrase := phrase!"strictly between $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun z => lamT P (fun _ => tt) fun y => app (k2 (C0 + 3) x y) z,
+    doc := "of three points of a real normed space: the point lies on the segment between the two and is neither of them (Mathlib `Sbtw ℝ x y z`)" },
+  preS phrase!"absolutely convex" (k1 (C0 + 5)) "of a subset of a real normed space: balanced and convex (Mathlib `AbsConvex ℝ`)",
+  preS phrase!"von neumann bounded" (k1 (C0 + 6)) "of a subset of a real normed space: every neighbourhood of `0` absorbs it (Mathlib `Bornology.IsVonNBounded ℝ`)",
+  preS phrase!"ample" (k1 (C0 + 8)) "of a subset of a real normed space: the convex hull of each of its connected components is the whole space (Mathlib `AmpleSet`)",
+  { phrase := phrase!"measurably separable from $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 21) s t,
+    doc := "of two subsets of a measurable space: some measurable set contains the first and is disjoint from the second (Mathlib `MeasureTheory.MeasurablySeparable`)" },
+  mapAdj phrase!"conformal" (kk1 (C0 + 22)) "of a map between real normed spaces: conformal at every point (Mathlib `Conformal`)",
+  { phrase := phrase!"conformal at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 23) f x,
+    doc := "of a map between real normed spaces and a point: its derivative there is a nonzero multiple of a linear isometry (Mathlib `ConformalAt`)" },
+  { phrase := phrase!"of temperate growth", prenominal := false, ty := PQ, pred := mapP (kk1 (C0 + 24)),
+    doc := "of a map between real normed spaces: smooth, and each of its derivatives grows at most polynomially (Mathlib `Function.HasTemperateGrowth`)" },
+  { phrase := phrase!"with temperate growth", prenominal := false, ty := PQ, pred := mapP (kk1 (C0 + 24)),
+    doc := "(Mathlib `Function.HasTemperateGrowth`)" },
+  mapAdj phrase!"d-smooth" (kk1 (C0 + 25)) "of a map between diffeological spaces: it takes plots to plots (Mathlib `Diffeology.DSmooth`)"]
 -- «SegF: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"convex join of $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt (C0 + 9) [P],
+    doc := "of two subsets of a real normed space: the union of the segments from a point of the one to a point of the other (Mathlib `convexJoin ℝ`)" },
+  { name := phrase!"balanced core of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 10) [P],
+    doc := "of a subset of a real normed space: the largest balanced subset of it (Mathlib `balancedCore ℝ`)" },
+  { name := phrase!"balanced hull of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 11) [P],
+    doc := "of a subset of a real normed space: the smallest balanced set that contains it (Mathlib `balancedHull ℝ`)" },
+  { name := phrase!"intrinsic interior of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 12) [P],
+    doc := "of a subset of a real normed space: its interior in its affine span (Mathlib `intrinsicInterior ℝ`)" },
+  { name := phrase!"intrinsic closure of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 13) [P],
+    doc := "of a subset of a real normed space: its closure in its affine span (Mathlib `intrinsicClosure ℝ`)" },
+  { name := phrase!"intrinsic frontier of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 14) [P],
+    doc := "of a subset of a real normed space: its frontier in its affine span (Mathlib `intrinsicFrontier ℝ`)" },
+  { name := phrase!"set of exposed points of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 15) [P],
+    doc := "of a subset of a real normed space (Mathlib `Set.exposedPoints ℝ`)" },
+  { name := phrase!"unit vector in the direction of $v$", ty := P ⟶ P, value := .constAt (C0 + 17) [P],
+    doc := "of a vector of a real normed space: the vector divided by its norm, and `0` of `0` (Mathlib `NormedSpace.normalize`)" },
+  { name := phrase!"tangent cone of $v$ at $v$", ty := SP ⟶ P ⟶ SP, value := .constAt (C0 + 18) [P],
+    doc := "of a subset of a real normed space at a point: the limits of the directions `c_n (y_n - x)` with `y_n` in the set (Mathlib `tangentConeAt ℝ`)" },
+  { name := phrase!"positive tangent cone of $v$ at $v$", ty := SP ⟶ P ⟶ SP, value := .constAt (C0 + 19) [P],
+    doc := "of a subset of a real normed space at a point (Mathlib `posTangentConeAt`)" },
+  { name := phrase!"affine segment between $v$ and $v$", ty := P ⟶ P ⟶ SP, value := .constAt (C0 + 20) [P],
+    doc := "of two points of a real normed space: the points weakly between them (Mathlib `affineSegment ℝ`)" },
+  { name := phrase!"inversion of $v$ in the sphere with center $v$ and radius $v$", ty := P ⟶ P ⟶ .real ⟶ P,
+    value := close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun c => lamT .real (fun _ => tt) fun r => app (k2 (C0 + 26) c r) x,
+    doc := "of a point of a real inner product space: the point `y` on the ray from the center through it with `d(x, c) d(y, c) = r²` (Mathlib `EuclideanGeometry.inversion`)" },
+  { name := phrase!"gauge rescaling of $v$ from $v$ to $v$", ty := P ⟶ SP ⟶ SP ⟶ P,
+    value := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT SP (fun _ => tt) fun b => app (k2 (C0 + 27) a b) x,
+    doc := "of a point of a real normed space and two subsets: the point scaled by the ratio of its gauges for the first and for the second set (Mathlib `gaugeRescale`)" }]
 -- «SegF: notations»
 def methods : List Method := []
 end SegF
