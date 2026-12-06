@@ -1,0 +1,92 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): the intervals and the rays of an ordered set that the article
+% binds, in the notation of intervals of numbers.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Intervals of an ordered set}
+
+\begin{lemma}\label{icc}
+Let $X$ be a partially ordered set and let $a,b\in X$ with $a\le b$. Then $a\in[a,b]$.
+\end{lemma}
+
+\begin{lemma}\label{ioc}
+Let $X$ be a partially ordered set and let $a,b\in X$ with $a<b$. Then $b\in(a,b]$.
+\end{lemma}
+
+\begin{lemma}\label{ico}
+Let $X$ be a partially ordered set and let $a,b\in X$ with $a<b$. Then $a\in[a,b)$.
+\end{lemma}
+
+\begin{lemma}\label{ioo}
+Let $X$ be a partially ordered set and let $a,b,c\in X$ with $c\in(a,b)$. Then $a<c$.
+\end{lemma}
+
+\begin{lemma}\label{ici}
+Let $X$ be a partially ordered set and let $a\in X$. Then $a\in[a,\infty)$.
+\end{lemma}
+
+\begin{lemma}\label{ioi}
+Let $X$ be a partially ordered set and let $a,b\in X$ with $b\in(a,\infty)$. Then $a<b$.
+\end{lemma}
+
+\begin{lemma}\label{iic}
+Let $X$ be a partially ordered set and let $a\in X$. Then $a\in(-\infty,a]$.
+\end{lemma}
+
+\begin{lemma}\label{iio}
+Let $X$ be a partially ordered set and let $a,b\in X$ with $b\in(-\infty,a)$. Then $b<a$.
+\end{lemma}
+
+\begin{lemma}\label{icc-finite}
+Let $X$ be a locally finite order and let $a,b\in X$. Then $[a,b]$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{ici-closed}
+Let $X$ be an order-closed ordered topological space and let $a\in X$. Then $[a,\infty)$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{iic-closed}
+Let $X$ be an order-closed ordered topological space and let $a\in X$. Then $(-\infty,a]$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{icc-sub-ici}
+Let $X$ be a partially ordered set and let $a,b\in X$. Then $[a,b]\subseteq[a,\infty)$.
+\end{lemma}
+
+\begin{lemma}\label{ioc-sub-icc}
+Let $X$ be a partially ordered set and let $a,b\in X$. Then $(a,b]\subseteq[a,b]$.
+\end{lemma}
+
+\begin{lemma}\label{ioi-sub-ici}
+Let $X$ be a partially ordered set and let $a\in X$. Then $(a,\infty)\subseteq[a,\infty)$.
+\end{lemma}
+
+\begin{lemma}\label{not-ici}
+Let $X$ be a partially ordered set and let $a,b\in X$. If $b\notin[a,\infty)$, then $a\ne b$.
+\end{lemma}
+
+\begin{lemma}\label{ioi-open}
+Let $X$ be an ordered topological space carrying the order topology and let $a\in X$. Then $(a,\infty)$ is open.
+\end{lemma}
+
+\begin{lemma}\label{iio-open}
+Let $X$ be an ordered topological space carrying the order topology and let $a\in X$. Then $(-\infty,a)$ is open.
+\end{lemma}
+
+\begin{lemma}\label{real-ioc}
+Let $x$ be a real number with $0<x\le 1$. Then $x\in(0,1]$.
+\end{lemma}
+
+\begin{lemma}\label{real-ici}
+Let $x$ be a real number with $0\le x$. Then $x\in[0,\infty)$.
+\end{lemma}
+
+\end{document}

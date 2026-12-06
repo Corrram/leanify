@@ -1203,6 +1203,20 @@ def callMethod (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
       set st0
   callMethodAt t op args
 
+/-- The interval of a type that the article binds with an order, by its ends (`none`: no end
+on that side): `[a,b]`, `(a,b]`, `[a,b)`, `(a,b)`, `[a,\infty)`, `(a,\infty)`,
+`(-\infty,b]`, `(-\infty,b)`, a set of elements of the type. `none`: the type has no order
+in the vocabulary. -/
+def orderInterval (t : Ty) (lo hi : Option Tm) (lopen ropen : Bool) : M (Option (Tm × Ty)) := do
+  let key : Option Codes := match lo, hi with
+    | some _, some _ => some (if lopen then (if ropen then w!"@Ioo" else w!"@Ioc") else (if ropen then w!"@Ico" else w!"@Icc"))
+    | some _, none => some (if lopen then w!"@Ioi" else w!"@Ici")
+    | none, some _ => some (if ropen then w!"@Iio" else w!"@Iic")
+    | none, none => none
+  let some key := key | return none
+  if (← method t (.fn key)).isNone then return none
+  some <$> callMethod t (.fn key) (lo.toList ++ hi.toList)
+
 /-- `z^n` for a numeral `n`, of an element of a type with powers: of a type that the article
 binds, Lean's power with that natural number (`g ^ 2`); else the method of the type. -/
 def powLit (t : Ty) (z : Tm) (n : Nat) : M (Tm × Ty) := do
@@ -4033,6 +4047,16 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       pure (.not (conjAll ps), .prop)
     -- `(a,b)` as a set: the open interval (as after `\in`)
     | .tuple [a, b] => do
+      -- (`(a,\infty)`, `(-\infty,b)` of an element of a type that the article binds with an
+      -- order: the open ray)
+      if isInfty true b != isInfty false a then
+        let up := isInfty true b
+        let st0 ← get
+        let e ← tryCatch (some <$> term f sc none (if up then a else b)) (fun _ => do set st0; pure none)
+        if let some (v, Ty.tvar k) := e then
+          if let some r ← orderInterval (.tvar k) (if up then some v else none) (if up then none else some v) true true then
+            return r
+        set st0
       let sc' : Scope := (w!"@x", Ty.real) :: sc
       let p ← member f sc' (.loc 0, .real) (.tuple [a, b])
       pure (.lam .real .tt p, .fn .real .prop)
@@ -4522,13 +4546,31 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         -- (of two elements of a type that the article binds without a bracket)
         if let .tvar _ := a.2 then
           if a.2 == b.2 then
+            -- (of a type bound with an order: the interval between the two)
+            if let some r ← orderInterval a.2 (some a.1) (some b.1) false false then return r
             fail E.finding (w!"the bracket of two elements of " ++ (← tyName a.2) ++ w!" has no meaning: " ++ (← tyName a.2) ++
-              w!" was bound without a bracket (a Lie algebra has one)")
+              w!" was bound without a bracket (a Lie algebra has one) and without an order (an ordered set has intervals)")
       set st0
       -- an interval as a set of real numbers
       let l ← asReal (← term f sc none lo)
       let h ← asReal (← term f sc none hi)
       pure (.lam .real .tt (interval (shift 1 0 l) (shift 1 0 h) (.loc 0)), .fn .real .prop)
+    -- `(a,b]`, `[a,b)`, `[a,\infty)`, `(-\infty,b]` as a set: of real numbers, or of the
+    -- elements of a type that the article binds with an order
+    | .ival lo hi lopen ropen => do
+      let l ← if isInfty false lo then pure none else some <$> term f sc none lo
+      let h ← if isInfty true hi then pure none else some <$> term f sc none hi
+      if (l.isNone && !lopen) || (h.isNone && !ropen) then fail E.unsupported
+      let tys : List Ty := (l.toList ++ h.toList).map (·.2)
+      match tys with
+      | Ty.tvar k :: _ =>
+        if tys.all (· == .tvar k) then
+          if let some r ← orderInterval (.tvar k) (l.map (·.1)) (h.map (·.1)) lopen ropen then return r
+        fail E.unsupported
+      | _ =>
+        let l ← l.mapM asReal
+        let h ← h.mapM asReal
+        pure (.lam .real .tt (rayTm (l.map (shift 1 0)) (h.map (shift 1 0)) lopen ropen (.loc 0)), .fn .real .prop)
     | .bigop isSum v lo hi body => do
       -- with numeral bounds, the finite sum (product) of the terms
       match constMT lo, constMT hi with
@@ -5109,6 +5151,14 @@ where
               let holds := as.foldl Tm.app p
               return (if rel == .nmem then .not holds else holds, .prop)
           set st0
+      -- (`x\in(a,b)`, `x\in(a,\infty)` of an element of a type that the article binds with an
+      -- order: the open interval, which as a term of its own is a pair)
+      if let [(.mem, .tuple [lo, hi])] := rest then
+        let st0 ← get
+        if let some a ← tryCatch (some <$> term f sc pf x) (fun _ => do set st0; pure none) then
+          if let .tvar _ := a.2 then
+            return (← member f sc a (.tuple [lo, hi]), .prop)
+        set st0
       let ts ← (x :: rest.map (·.2)).mapM (term f sc pf)
       let rels := rest.map (·.1)
       if rels.any (· == .mem) then
@@ -5510,7 +5560,30 @@ where
       if t == .prop then pure p else fail E.type
   member : Nat → Scope → Tm × Ty → MT → M Tm
     | 0, _, _, _ => fail E.unsupported
-    | g + 1, sc, x, dom =>
+    | g + 1, sc, x, dom => do
+      -- an element of a type that the article binds, in an interval of the type's order
+      let ofOrder : Bool := match x.2, dom with
+        | .tvar _, .interval .. | .tvar _, .ival .. | .tvar _, .tuple [_, _] => true
+        | _, _ => false
+      if ofOrder then
+        let (lo, hi, lopen, ropen) := match dom with
+          | .interval a b => (a, b, false, false)
+          | .ival a b lo ro => (a, b, lo, ro)
+          | .tuple [a, b] => (a, b, true, true)
+          | _ => (dom, dom, false, false)
+        let end_ (upper : Bool) (e : MT) : M (Option Tm) := do
+          if isInfty upper e then pure none else
+          let t ← term g sc none e
+          if t.2 != x.2 then fail E.type
+          pure (some t.1)
+        let l ← end_ false lo
+        let h ← end_ true hi
+        if (l.isNone && !lopen) || (h.isNone && !ropen) then fail E.unsupported
+        match ← orderInterval x.2 l h lopen ropen with
+        | some (s, _) => pure (.app s x.1)
+        | none => fail E.finding (w!"an interval of " ++ (← tyName x.2) ++ w!" has no meaning: " ++ (← tyName x.2) ++
+            w!" was bound without an order (a partially ordered set has one)")
+      else
       match dom with
       | .interval lo hi => do
         -- (an element of the interval type that the domain is: nothing to say)

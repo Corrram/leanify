@@ -1,3 +1,4 @@
+import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -759,6 +760,8 @@ abbrev SqMatrix (n α : Type) : Type := Matrix n n α
 
 variable {β : Type}
 abbrev detOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : α := Matrix.det A
+open Classical in
+noncomputable abbrev adjMatrixOf [Ring α] [Fintype β] [DecidableEq β] (G : SimpleGraph β) : SqMatrix β α := G.adjMatrix α
 abbrev traceOf [Ring α] [Fintype β] (A : SqMatrix β α) : α := Matrix.trace A
 abbrev transposeOf (A : SqMatrix β α) : SqMatrix β α := Matrix.transpose A
 abbrev mulMat [Ring α] [Fintype β] (A B : SqMatrix β α) : SqMatrix β α := A * B

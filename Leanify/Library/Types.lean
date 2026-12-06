@@ -323,7 +323,9 @@ def classes : List TyCon := [
   { name := w!"locally finite order", lean := w!"LocallyFiniteOrder", needs := [32] },                   -- 201
   { name := w!"order topology", lean := w!"OrderTopology", needs := [13, 32], prop := true },           -- 202
   { name := w!"commutative monoid with zero", lean := w!"CommMonoidWithZero", gives := [185, 80], carried := [.mul] }, -- 203
-  { name := w!"commutative group with zero", lean := w!"CommGroupWithZero", gives := [186, 203], carried := [.mul] }]  -- 204
+  { name := w!"commutative group with zero", lean := w!"CommGroupWithZero", gives := [186, 203], carried := [.mul] },  -- 204
+  { name := w!"unital magma", lean := w!"MulOneClass", gives := [0, 1], carried := [.mul] },             -- 205
+  { name := w!"additive unital magma", lean := w!"AddZeroClass", gives := [6, 7], carried := [.add] }]   -- 206
 
 /-- The class `c` at the type `t`. -/
 def cls (c : Nat) (t : Ty := P) : Ty := .tapp (.tcon c) t
@@ -682,7 +684,15 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (MAT ⟶ POL, w!"\\chi", w!"Leanify.Types.charpolyOf", [cls 11, cls 182 Q, cls 183 Q]),                  -- 258
   -- (batch 27)
   (P, w!"\\bot", w!"Leanify.Types.botOf", [cls 30, cls 193]),                                              -- 259
-  (P, w!"\\top", w!"Leanify.Types.topOf", [cls 30, cls 194])]                                              -- 260
+  (P, w!"\\top", w!"Leanify.Types.topOf", [cls 30, cls 194]),                                              -- 260
+  -- (batch 28: the half-open intervals and the rays of an ordered set)
+  (P ⟶ P ⟶ SP, w!"(#1, #2]", w!"Set.Ioc", [cls 32]),                                                     -- 261
+  (P ⟶ P ⟶ SP, w!"[#1, #2)", w!"Set.Ico", [cls 32]),                                                     -- 262
+  (P ⟶ SP, w!"[#, \\infty)", w!"Set.Ici", [cls 32]),                                                    -- 263
+  (P ⟶ SP, w!"(#, \\infty)", w!"Set.Ioi", [cls 32]),                                                    -- 264
+  (P ⟶ SP, w!"(-\\infty, #]", w!"Set.Iic", [cls 32]),                                                   -- 265
+  (P ⟶ SP, w!"(-\\infty, #)", w!"Set.Iio", [cls 32]),                                                   -- 266
+  (cls 181 Q ⟶ MAT, w!"A", w!"Leanify.Types.adjMatrixOf", [cls 10, cls 182 Q, cls 183 Q])]                 -- 267
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
@@ -999,6 +1009,8 @@ def vocab : Vocab where
       kind phrase!"additive abelian group" phrase!"additive abelian groups" [24] "a type with `+`, `0` and `-` that satisfy the laws of an abelian group (Mathlib `AddCommGroup`)",
       kind phrase!"monoid with zero" phrase!"monoids with zero" [185] "a monoid with an element `0` that absorbs: `0 * a = 0 = a * 0` (Mathlib `MonoidWithZero`)",
       kind phrase!"group with zero" phrase!"groups with zero" [186] "a monoid with zero in which every element but `0` has an inverse, and `0 ≠ 1` (Mathlib `GroupWithZero`)",
+      kind phrase!"unital magma" phrase!"unital magmas" [205] "a set with a multiplication and an element `1` with `1 * a = a = a * 1` (Mathlib `MulOneClass`)",
+      kind phrase!"additive unital magma" phrase!"additive unital magmas" [206] "a set with an addition and an element `0` with `0 + a = a = a + 0` (Mathlib `AddZeroClass`)",
       kind phrase!"commutative monoid with zero" phrase!"commutative monoids with zero" [203] "(Mathlib `CommMonoidWithZero`)",
       kind phrase!"commutative group with zero" phrase!"commutative groups with zero" [204] "a commutative monoid with zero in which every element but `0` has an inverse (Mathlib `CommGroupWithZero`)",
       kind phrase!"nonunital nonassociative semiring" phrase!"nonunital nonassociative semirings" [187] "an additive commutative monoid with a multiplication that distributes and absorbs `0` (Mathlib `NonUnitalNonAssocSemiring`)",
@@ -1587,6 +1599,9 @@ def vocab : Vocab where
         doc := "of an ordered set with one (Mathlib `⊥`)" },
       { name := phrase!"greatest element of $v$", ty := SP ⟶ P, value := close <| lamT SP (fun _ => tt) fun _ => k 260,
         doc := "of an ordered set with one (Mathlib `⊤`)" },
+      { name := phrase!"adjacency matrix of $v$ over $v$", ty := cls 181 Q ⟶ SP ⟶ MAT,
+        value := close <| lamT (cls 181 Q) (fun _ => tt) fun g => lamT SP (fun _ => tt) fun _ => app (lift (.constAt 267 [P, Q])) g,
+        doc := "of a simple graph on a finite index set, over a ring: the square matrix with `1` in row `i` and column `j` where `i` and `j` are adjacent, and `0` elsewhere (Mathlib `SimpleGraph.adjMatrix`)" },
       { name := phrase!"determinant of $v$", ty := MAT ⟶ P, value := .constAt 238 [P, Q],
         doc := "of a square matrix over a commutative ring (Mathlib `Matrix.det`)" },
       { name := phrase!"trace of $v$", ty := MAT ⟶ P, value := .constAt 239 [P, Q],
@@ -1794,6 +1809,14 @@ def vocab : Vocab where
       { ty := P, op := .fn w!"\\sqcup", const := 79, doc := "`a\\vee b`, `a\\sqcup b` of two elements of a lattice: their join (Mathlib `a ⊔ b`)" },
       { ty := P, op := .fn w!"\\sqcap", const := 80, doc := "`a\\wedge b`, `a\\sqcap b` of two elements of a lattice: their meet (Mathlib `a ⊓ b`)" },
       { ty := P, op := .decor w!"^*", const := 81, doc := "`a^*`, `a^{*}`, `a^\\ast` of an element of a ring with a star, such as a C*-algebra (Mathlib `star a`)" },
+      { ty := P, op := .fn w!"@Icc", const := 164, doc := "`[a,b]` of two elements of a preordered set: the elements between them, ends included (Mathlib `Set.Icc`)" },
+      { ty := P, op := .fn w!"@Ioo", const := 165, doc := "`x\\in(a,b)` in a preordered set: strictly between the two (Mathlib `Set.Ioo`)" },
+      { ty := P, op := .fn w!"@Ioc", const := 261, doc := "`(a,b]` in a preordered set (Mathlib `Set.Ioc`)" },
+      { ty := P, op := .fn w!"@Ico", const := 262, doc := "`[a,b)` in a preordered set (Mathlib `Set.Ico`)" },
+      { ty := P, op := .fn w!"@Ici", const := 263, doc := "`[a,\\infty)` in a preordered set: the elements at least `a` (Mathlib `Set.Ici`)" },
+      { ty := P, op := .fn w!"@Ioi", const := 264, doc := "`(a,\\infty)` in a preordered set: the elements greater than `a` (Mathlib `Set.Ioi`)" },
+      { ty := P, op := .fn w!"@Iic", const := 265, doc := "`(-\\infty,b]` in a preordered set: the elements at most `b` (Mathlib `Set.Iic`)" },
+      { ty := P, op := .fn w!"@Iio", const := 266, doc := "`(-\\infty,b)` in a preordered set: the elements less than `b` (Mathlib `Set.Iio`)" },
       { ty := P, op := .fn w!"@bracket", const := 76, doc := "`[x,y]` of two elements of a Lie algebra: their bracket (Mathlib `⁅x, y⁆`)" },
       { ty := P, op := .fn w!"@bracket", const := 89, doc := "`[g,h]` of two elements of a group: their commutator `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`)" },
       { ty := SP, op := .abs, const := 85, doc := "`|G|`, `\\lvert H\\rvert` of a group or a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`)" },

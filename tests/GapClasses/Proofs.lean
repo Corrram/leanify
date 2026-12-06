@@ -60,5 +60,9 @@ theorem proof23 : obligation23 := ⟨True.intro, by
   unfold claim23; intro E _ x; exact norm_neg x⟩
 theorem proof24 : obligation24 := ⟨True.intro, by
   unfold claim24; intro R _ x y; exact norm_mul_le x y⟩
+theorem proof25 : obligation25 := ⟨True.intro, by
+  unfold claim25; intro M _ a; exact one_mul a⟩
+theorem proof26 : obligation26 := ⟨True.intro, by
+  unfold claim26; intro M _ a; exact add_zero a⟩
 
 end GapClasses.Proofs

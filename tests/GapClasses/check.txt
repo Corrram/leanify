@@ -23,6 +23,8 @@ tests/GapClasses/article.tex:100:53: info: claim 21: \forall X\in \mathrm{Type},
 tests/GapClasses/article.tex:104:51: info: claim 22: \forall X\in \mathrm{Type},\ \operatorname{SeminormedAddCommGroup}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \lVert y+z\rVert\le \lVert y\rVert+\lVert z\rVert)
 tests/GapClasses/article.tex:108:49: info: claim 23: \forall X\in \mathrm{Type},\ \operatorname{SeminormedAddCommGroup}(X)\Rightarrow (\forall y\in X,\ \lVert -y\rVert=\lVert y\rVert)
 tests/GapClasses/article.tex:112:50: info: claim 24: \forall X\in \mathrm{Type},\ \operatorname{SeminormedRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \lVert y\,z\rVert\le \lVert y\rVert\,\lVert z\rVert)
-tests/GapClasses/article.tex: 0 definitions, 25 claims
-  results: 49 compiled, 0 failed, 0 prose (of 49)
-  all: 49 compiled, 0 failed, 0 prose (of 49)
+tests/GapClasses/article.tex:116:45: info: claim 25: \forall X\in \mathrm{Type},\ \operatorname{MulOneClass}(X)\Rightarrow (\forall y\in X,\ 1\,y=y)
+tests/GapClasses/article.tex:120:55: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{AddZeroClass}(X)\Rightarrow (\forall y\in X,\ y+0=y)
+tests/GapClasses/article.tex: 0 definitions, 27 claims
+  results: 53 compiled, 0 failed, 0 prose (of 53)
+  all: 53 compiled, 0 failed, 0 prose (of 53)

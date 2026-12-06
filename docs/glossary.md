@@ -2208,6 +2208,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | additive abelian group | a type with `+`, `0` and `-` that satisfy the laws of an abelian group (Mathlib `AddCommGroup`) |
 | monoid with zero | a monoid with an element `0` that absorbs: `0 * a = 0 = a * 0` (Mathlib `MonoidWithZero`) |
 | group with zero | a monoid with zero in which every element but `0` has an inverse, and `0 ≠ 1` (Mathlib `GroupWithZero`) |
+| unital magma | a set with a multiplication and an element `1` with `1 * a = a = a * 1` (Mathlib `MulOneClass`) |
+| additive unital magma | a set with an addition and an element `0` with `0 + a = a = a + 0` (Mathlib `AddZeroClass`) |
 | commutative monoid with zero | (Mathlib `CommMonoidWithZero`) |
 | commutative group with zero | a commutative monoid with zero in which every element but `0` has an inverse (Mathlib `CommGroupWithZero`) |
 | nonunital nonassociative semiring | an additive commutative monoid with a multiplication that distributes and absorbs `0` (Mathlib `NonUnitalNonAssocSemiring`) |
@@ -2650,6 +2652,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | --- | --- | --- |
 | least element of $a$ | (α → Prop) → α | of an ordered set with one (Mathlib `⊥`) |
 | greatest element of $a$ | (α → Prop) → α | of an ordered set with one (Mathlib `⊤`) |
+| adjacency matrix of $a$ over $b$ | SimpleGraph β → (α → Prop) → Leanify.Types.SqMatrix β α | of a simple graph on a finite index set, over a ring: the square matrix with `1` in row `i` and column `j` where `i` and `j` are adjacent, and `0` elsewhere (Mathlib `SimpleGraph.adjMatrix`) |
 | determinant of $a$ | Leanify.Types.SqMatrix β α → α | of a square matrix over a commutative ring (Mathlib `Matrix.det`) |
 | trace of $a$ | Leanify.Types.SqMatrix β α → α | of a square matrix: the sum of its diagonal entries (Mathlib `Matrix.trace`) |
 | transpose of $a$ | Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α | of a square matrix (Mathlib `Matrix.transpose`) |
@@ -2759,6 +2762,14 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\sqcup$ | α | `a\vee b`, `a\sqcup b` of two elements of a lattice: their join (Mathlib `a ⊔ b`) |
 | $\sqcap$ | α | `a\wedge b`, `a\sqcap b` of two elements of a lattice: their meet (Mathlib `a ⊓ b`) |
 | $x^*$ | α | `a^*`, `a^{*}`, `a^\ast` of an element of a ring with a star, such as a C*-algebra (Mathlib `star a`) |
+| $\operatorname{@Icc}$ | α | `[a,b]` of two elements of a preordered set: the elements between them, ends included (Mathlib `Set.Icc`) |
+| $\operatorname{@Ioo}$ | α | `x\in(a,b)` in a preordered set: strictly between the two (Mathlib `Set.Ioo`) |
+| $\operatorname{@Ioc}$ | α | `(a,b]` in a preordered set (Mathlib `Set.Ioc`) |
+| $\operatorname{@Ico}$ | α | `[a,b)` in a preordered set (Mathlib `Set.Ico`) |
+| $\operatorname{@Ici}$ | α | `[a,\infty)` in a preordered set: the elements at least `a` (Mathlib `Set.Ici`) |
+| $\operatorname{@Ioi}$ | α | `(a,\infty)` in a preordered set: the elements greater than `a` (Mathlib `Set.Ioi`) |
+| $\operatorname{@Iic}$ | α | `(-\infty,b]` in a preordered set: the elements at most `b` (Mathlib `Set.Iic`) |
+| $\operatorname{@Iio}$ | α | `(-\infty,b)` in a preordered set: the elements less than `b` (Mathlib `Set.Iio`) |
 | $\operatorname{@bracket}$ | α | `[x,y]` of two elements of a Lie algebra: their bracket (Mathlib `⁅x, y⁆`) |
 | $\operatorname{@bracket}$ | α | `[g,h]` of two elements of a group: their commutator `g h g⁻¹ h⁻¹` (Mathlib `⁅g, h⁆`) |
 | $\lvert x\rvert$ | α → Prop | `\|G\|`, `\lvert H\rvert` of a group or a subset: the number of its elements, `0` where it is infinite (Mathlib `Nat.card`) |
@@ -3011,6 +3022,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | order topology | `OrderTopology` |  |  |
 | commutative monoid with zero | `CommMonoidWithZero` | `MonoidWithZero`, `CommMonoid` |  |
 | commutative group with zero | `CommGroupWithZero` | `GroupWithZero`, `CommMonoidWithZero` |  |
+| unital magma | `MulOneClass` | `Mul`, `One` |  |
+| additive unital magma | `AddZeroClass` | `Add`, `Zero` |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
