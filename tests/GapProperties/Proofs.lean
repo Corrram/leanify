@@ -25,4 +25,9 @@ theorem proof4 : obligation4 := ⟨True.intro, by
 theorem proof5 : obligation5 := ⟨True.intro, by
   unfold claim5; intro X _ Y _ _ f a ha x; subst ha; exact Function.argmin_le f x⟩
 
+theorem proof6 : obligation6 := ⟨True.intro, by
+  unfold claim6; intro G _ X _ g x h; show ((MulAction.period g x : ℕ) : ℝ) = 1; rw [MulAction.period_eq_one_iff.mpr h]; norm_num⟩
+theorem proof7 : obligation7 := ⟨True.intro, by
+  unfold claim7; intro X _ Y f A a ha c hc; subst hc; exact Function.invFunOn_eq ⟨a, ha, rfl⟩⟩
+
 end GapProperties.Proofs

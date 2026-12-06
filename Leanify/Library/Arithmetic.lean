@@ -65,6 +65,20 @@ def padicNormQ : Nat := 41
 def intSqrt : Nat := 42
 def intLog : Nat := 43
 def intClog : Nat := 44
+def floorRoot : Nat := 45
+def ceilRoot : Nat := 46
+def divMaxPow : Nat := 47
+def greatestFib : Nat := 48
+def bitAnd : Nat := 49
+def bitOr : Nat := 50
+def bitXor : Nat := 51
+def bitDiff : Nat := 52
+def bitNot : Nat := 53
+def ratSqrt : Nat := 54
+def atMostAlmostPrime : Nat := 55
+def pellX : Nat := 56
+def pellY : Nat := 57
+def bernoulliPos : Nat := 58
 end Const
 open Const
 
@@ -143,7 +157,8 @@ def vocab : Vocab where
     .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .real ⟶ .prop, .real ⟶ .real ⟶ .prop,
     .real ⟶ .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real,
     .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
-    .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real]
+    .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
+    .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .prop, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real]
   constNames := [w!"\\varphi", w!"\\mu", w!"\\tau", w!"\\sigma_{#1}(#2)", w!"\\pi", w!"\\operatorname{p}",
     w!"\\omega", w!"\\Omega", w!"\\nu_{#1}(#2)", w!"\\operatorname{ord}_{#2}(#1)", w!"\\operatorname{s}_{#1}(#2)",
     w!"\\operatorname{primorial}(#)", w!"\\left(\\frac{#1}{#2}\\right)", w!"\\operatorname{A}(#1,#2)",
@@ -156,7 +171,21 @@ def vocab : Vocab where
     w!"\\operatorname{pair}(#1,#2)", w!"\\operatorname{LL}", w!"\\operatorname{size}", w!"\\operatorname{unpair}_{1}",
     w!"\\operatorname{unpair}_{2}", w!"\\nu^{\\mathbb{Z}}_{#1}(#2)", w!"\\nu^{\\mathbb{Q}}_{#1}(#2)",
     w!"\\lvert #2\\rvert_{#1}", w!"\\operatorname{isqrt}", w!"\\lfloor\\log_{#1}(#2)\\rfloor",
-    w!"\\lceil\\log_{#1}(#2)\\rceil"]
+    w!"\\lceil\\log_{#1}(#2)\\rceil",
+    w!"\\operatorname{floorRoot}_{#1}(#2)",
+    w!"\\operatorname{ceilRoot}_{#1}(#2)",
+    w!"\\operatorname{divMaxPow}(#1,#2)",
+    w!"\\operatorname{greatestFib}",
+    w!"\\operatorname{land}(#1,#2)",
+    w!"\\operatorname{lor}(#1,#2)",
+    w!"\\operatorname{xor}(#1,#2)",
+    w!"\\operatorname{ldiff}(#1,#2)",
+    w!"\\operatorname{lnot}",
+    w!"\\operatorname{ratsqrt}",
+    w!"\\operatorname{AtMostAlmostPrime}(#1,#2)",
+    w!"\\operatorname{x}_{#2}(#1)",
+    w!"\\operatorname{y}_{#2}(#1)",
+    w!"\\operatorname{B}^{+}"]
   constLean := [w!"Leanify.Arithmetic.totient", w!"Leanify.Arithmetic.moebius",
     w!"Leanify.Arithmetic.numDivisors", w!"Leanify.Arithmetic.sigma", w!"Leanify.Arithmetic.primeCounting",
     w!"Leanify.Arithmetic.nthPrime", w!"Leanify.Arithmetic.omega", w!"Leanify.Arithmetic.bigOmega",
@@ -172,7 +201,21 @@ def vocab : Vocab where
     w!"Leanify.Arithmetic.lucasLehmer", w!"Leanify.Arithmetic.bitLength", w!"Leanify.Arithmetic.unpairFst",
     w!"Leanify.Arithmetic.unpairSnd", w!"Leanify.Arithmetic.padicValZ", w!"Leanify.Arithmetic.padicValQ",
     w!"Leanify.Arithmetic.padicNormQ", w!"Leanify.Arithmetic.intSqrt", w!"Leanify.Arithmetic.intLog",
-    w!"Leanify.Arithmetic.intClog"]
+    w!"Leanify.Arithmetic.intClog",
+    w!"Leanify.Arithmetic.floorRoot",
+    w!"Leanify.Arithmetic.ceilRoot",
+    w!"Leanify.Arithmetic.divMaxPow",
+    w!"Leanify.Arithmetic.greatestFib",
+    w!"Leanify.Arithmetic.bitAnd",
+    w!"Leanify.Arithmetic.bitOr",
+    w!"Leanify.Arithmetic.bitXor",
+    w!"Leanify.Arithmetic.bitDiff",
+    w!"Leanify.Arithmetic.bitNot",
+    w!"Leanify.Arithmetic.ratSqrt",
+    w!"Leanify.Arithmetic.IsAtMostAlmostPrimeOf",
+    w!"Leanify.Arithmetic.pellX",
+    w!"Leanify.Arithmetic.pellY",
+    w!"Leanify.Arithmetic.bernoulliPos"]
   modules := [w!"Leanify.Library.ArithmeticModel"]
   nouns := [
     noun phrase!"perfect number" phrase!"perfect numbers" perfect
@@ -210,7 +253,10 @@ def vocab : Vocab where
       doc := "`n ∣ b^{n-1} - 1`, for a positive integer `b` (Mathlib `Nat.ProbablePrime`)" },
     { phrase := phrase!"$v$-almost prime", prenominal := false, ty := .real,
       pred := close <| lamR fun k => lamR fun n => and (and (natP n) (natP k)) (app2 (const almostPrime) k n),
-      doc := "with exactly `k` prime factors counted with multiplicity (Mathlib `Nat.IsAlmostPrime`)" }]
+      doc := "with exactly `k` prime factors counted with multiplicity (Mathlib `Nat.IsAlmostPrime`)" },
+    { phrase := phrase!"with at most $v$ prime factors", prenominal := false, ty := .real,
+      pred := close <| lamR fun k => lamR fun n => and (and (natP n) (natP k)) (app2 (const atMostAlmostPrime) k n),
+      doc := "nonzero with at most `k` prime factors counted with multiplicity (Mathlib `Nat.IsAtMostAlmostPrime`)" }]
   notions := [
     fn1 phrase!"Euler's totient function" totient "`φ(n)`, the integers in `[1, n]` coprime to `n` (Mathlib `Nat.totient`)",
     fn1 phrase!"Möbius function" moebius "`μ(n)` (Mathlib `ArithmeticFunction.moebius`)",
@@ -309,6 +355,32 @@ def vocab : Vocab where
       "`⌊log_b x⌋` of a real number `x > 0`: the largest integer `k` with `b^k ≤ x` (Mathlib `Int.log b x`)",
     of2 phrase!"ceiling logarithm of $v$ to the base $v$" (close <| lamR fun x => lamR fun b => app2 (const intClog) b x)
       (some (predR fun x => lt (num 0) x)) baseDom
-      "`⌈log_b x⌉` of a real number `x > 0`: the least integer `k` with `x ≤ b^k` (Mathlib `Int.clog b x`)"]
+      "`⌈log_b x⌉` of a real number `x > 0`: the least integer `k` with `x ≤ b^k` (Mathlib `Int.clog b x`)",
+    of2 phrase!"$v$th floor root of $v$" (.const floorRoot) posIntDom natDom
+      "the largest `r` with `r^k ≤ n`, by the factorization of `n` (Mathlib `Nat.floorRoot k n`)",
+    of2 phrase!"$v$th ceiling root of $v$" (.const ceilRoot) posIntDom natDom
+      "the least `r` with `n ≤ r^k`, by the factorization of `n` (Mathlib `Nat.ceilRoot k n`)",
+    of2 phrase!"part of $v$ prime to $v$" (.const divMaxPow) natDom natDom
+      "`n` divided by the largest power of `p` that divides it (Mathlib `Nat.divMaxPow n p`)",
+    of1 phrase!"index of the greatest Fibonacci number at most $v$" (.const greatestFib) natDom
+      "the largest `k` with `F_k ≤ n` (Mathlib `Nat.greatestFib`)",
+    of2 phrase!"bitwise and of $v$ and $v$" (.const bitAnd) (some integer) (some integer)
+      "of two integers in two's complement (Mathlib `Int.land`)",
+    of2 phrase!"bitwise or of $v$ and $v$" (.const bitOr) (some integer) (some integer)
+      "of two integers in two's complement (Mathlib `Int.lor`)",
+    of2 phrase!"bitwise exclusive or of $v$ and $v$" (.const bitXor) (some integer) (some integer)
+      "of two integers in two's complement (Mathlib `Int.xor`)",
+    of2 phrase!"bitwise difference of $v$ and $v$" (.const bitDiff) (some integer) (some integer)
+      "the bits of `m` that are not bits of `n` (Mathlib `Int.ldiff`; `Nat.ldiff` on natural numbers)",
+    of1 phrase!"bitwise complement of $v$" (.const bitNot) (some integer)
+      "`-n - 1` (Mathlib `Int.lnot`)",
+    of1 phrase!"rational square root of $v$" (.const ratSqrt) (some rational)
+      "`⌊√a⌋/⌊√b⌋` of a rational number `a/b` in lowest terms: its square root when it is a square (Mathlib `Rat.sqrt`)",
+    of2 phrase!"$v$th abscissa of the Pell sequence of $v$" (close <| lamR fun n => lamR fun a => app2 (const pellX) a n) natDom baseDom
+      "`x_n` with `x_n + y_n √(a²-1) = (a + √(a²-1))^n`, for an integer `a ≥ 2` (Mathlib `Pell.xn`)",
+    of2 phrase!"$v$th ordinate of the Pell sequence of $v$" (close <| lamR fun n => lamR fun a => app2 (const pellY) a n) natDom baseDom
+      "`y_n` with `x_n + y_n √(a²-1) = (a + √(a²-1))^n`, for an integer `a ≥ 2` (Mathlib `Pell.yn`)",
+    of1 phrase!"$v$th positive Bernoulli number" (.const bernoulliPos) natDom
+      "the Bernoulli numbers with `B_1 = +1/2` (Mathlib `bernoulli'`)"]
 
 end Leanify.Arithmetic

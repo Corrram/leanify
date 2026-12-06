@@ -667,6 +667,7 @@ except a notion whose meanings take arguments of different types, which the type
 | fermat pseudoprime to base $x$ | ℝ | a composite `n > 1` with `n ∣ b^{n-1} - 1`, for a positive integer `b` (Mathlib `Nat.FermatPsp`) |
 | probable prime to base $x$ | ℝ | `n ∣ b^{n-1} - 1`, for a positive integer `b` (Mathlib `Nat.ProbablePrime`) |
 | $x$-almost prime | ℝ | with exactly `k` prime factors counted with multiplicity (Mathlib `Nat.IsAlmostPrime`) |
+| with at most $x$ prime factors | ℝ | nonzero with at most `k` prime factors counted with multiplicity (Mathlib `Nat.IsAtMostAlmostPrime`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -723,6 +724,19 @@ except a notion whose meanings take arguments of different types, which the type
 | integer square root of $a$ | ℝ → ℝ | `⌊√n⌋`, the largest `r` with `r² ≤ n` (Mathlib `Int.sqrt`) |
 | floor logarithm of $a$ to the base $b$ | ℝ → ℝ → ℝ | `⌊log_b x⌋` of a real number `x > 0`: the largest integer `k` with `b^k ≤ x` (Mathlib `Int.log b x`) |
 | ceiling logarithm of $a$ to the base $b$ | ℝ → ℝ → ℝ | `⌈log_b x⌉` of a real number `x > 0`: the least integer `k` with `x ≤ b^k` (Mathlib `Int.clog b x`) |
+| $a$ th floor root of $b$ | ℝ → ℝ → ℝ | the largest `r` with `r^k ≤ n`, by the factorization of `n` (Mathlib `Nat.floorRoot k n`) |
+| $a$ th ceiling root of $b$ | ℝ → ℝ → ℝ | the least `r` with `n ≤ r^k`, by the factorization of `n` (Mathlib `Nat.ceilRoot k n`) |
+| part of $a$ prime to $b$ | ℝ → ℝ → ℝ | `n` divided by the largest power of `p` that divides it (Mathlib `Nat.divMaxPow n p`) |
+| index of the greatest fibonacci number at most $a$ | ℝ → ℝ | the largest `k` with `F_k ≤ n` (Mathlib `Nat.greatestFib`) |
+| bitwise and of $a$ and $b$ | ℝ → ℝ → ℝ | of two integers in two's complement (Mathlib `Int.land`) |
+| bitwise or of $a$ and $b$ | ℝ → ℝ → ℝ | of two integers in two's complement (Mathlib `Int.lor`) |
+| bitwise exclusive or of $a$ and $b$ | ℝ → ℝ → ℝ | of two integers in two's complement (Mathlib `Int.xor`) |
+| bitwise difference of $a$ and $b$ | ℝ → ℝ → ℝ | the bits of `m` that are not bits of `n` (Mathlib `Int.ldiff`; `Nat.ldiff` on natural numbers) |
+| bitwise complement of $a$ | ℝ → ℝ | `-n - 1` (Mathlib `Int.lnot`) |
+| rational square root of $a$ | ℝ → ℝ | `⌊√a⌋/⌊√b⌋` of a rational number `a/b` in lowest terms: its square root when it is a square (Mathlib `Rat.sqrt`) |
+| $a$ th abscissa of the pell sequence of $b$ | ℝ → ℝ → ℝ | `x_n` with `x_n + y_n √(a²-1) = (a + √(a²-1))^n`, for an integer `a ≥ 2` (Mathlib `Pell.xn`) |
+| $a$ th ordinate of the pell sequence of $b$ | ℝ → ℝ → ℝ | `y_n` with `x_n + y_n √(a²-1) = (a + √(a²-1))^n`, for an integer `a ≥ 2` (Mathlib `Pell.yn`) |
+| $a$ th positive bernoulli number | ℝ → ℝ | the Bernoulli numbers with `B_1 = +1/2` (Mathlib `bernoulli'`) |
 
 ## `combinatorics`
 
@@ -3875,6 +3889,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | primitive part of $a$ | Polynomial α → Polynomial α | of a polynomial over a normalized GCD domain: the polynomial divided by its content, `1` for the zero polynomial (Mathlib `Polynomial.primPart`) |
 | radical of the element $a$ | α → α | of an element of a commutative ring with unique factorization and normal associates: the product of its normalized prime factors (Mathlib `UniqueFactorizationMonoid.radical`) |
 | argmin of $a$ | (α → β) → α | of a map from a nonempty set to a well-founded ordered set: a point at which no value is less (Mathlib `Function.argmin`) |
+| period of $a$ under $b$ | α → β → ℝ | of a point of an action set under an element of the group: the least `n > 0` with `g^n • x = x`, `0` where there is none (Mathlib `MulAction.period g x`) |
+| chosen preimage of $a$ under $b$ in $c$ | β → (α → β) → (α → Prop) → α | of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |

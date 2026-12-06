@@ -258,6 +258,20 @@ example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.padicNormQ
 example : (ℝ → ℝ) := Leanify.Arithmetic.intSqrt
 example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.intLog
 example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.intClog
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.floorRoot
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.ceilRoot
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.divMaxPow
+example : (ℝ → ℝ) := Leanify.Arithmetic.greatestFib
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.bitAnd
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.bitOr
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.bitXor
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.bitDiff
+example : (ℝ → ℝ) := Leanify.Arithmetic.bitNot
+example : (ℝ → ℝ) := Leanify.Arithmetic.ratSqrt
+example : (ℝ → (ℝ → Prop)) := Leanify.Arithmetic.IsAtMostAlmostPrimeOf
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.pellX
+example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.pellY
+example : (ℝ → ℝ) := Leanify.Arithmetic.bernoulliPos
 
 /-! ## `combinatorics` -/
 
@@ -1545,6 +1559,8 @@ example : ∀ {α : Type} [(CommRing α)] [(NormalizedGCDMonoid α)], ((Polynomi
 example : ∀ {α : Type} [(CommRing α)] [(NormalizedGCDMonoid α)], ((Polynomial α) → (Polynomial α)) := @Leanify.Types.primPartOf
 example : ∀ {α : Type} [(CommRing α)] [(NormalizationMonoid α)] [(UniqueFactorizationMonoid α)], (α → α) := @Leanify.Types.elemRadicalOf
 example : ∀ {α : Type} {β : Type} [(Nonempty α)] [(LT β)] [(WellFoundedLT β)], ((α → β) → α) := @Leanify.Types.argminOf
+example : ∀ {α : Type} {β : Type} [(Group β)] [((MulAction β) α)], (β → (α → ℝ)) := @Leanify.Types.periodOf
+example : ∀ {α : Type} {β : Type} [(Nonempty α)], (β → ((α → β) → ((α → Prop) → α))) := @Leanify.Types.invFunOnOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1

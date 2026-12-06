@@ -29,6 +29,13 @@ import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.NumberTheory.Padics.PadicNorm
 import Mathlib.Data.Int.Sqrt
 import Mathlib.Data.Int.Log
+import Mathlib.Data.Nat.Factorization.Root
+import Mathlib.Data.Nat.MaxPowDiv
+import Mathlib.Data.Nat.Fib.Zeckendorf
+import Mathlib.Data.Int.Bitwise
+import Mathlib.Data.Rat.Sqrt
+import Mathlib.NumberTheory.PellMatiyasevic
+import Mathlib.NumberTheory.Bernoulli
 
 /-! # The meaning of the field `arithmetic`
 
@@ -185,5 +192,33 @@ noncomputable def intLog (b x : ℝ) : ℝ := (Int.log ⌊b⌋₊ x : ℝ)
 
 /-- `⌈log_b x⌉` of a real number (Mathlib `Int.clog`). -/
 noncomputable def intClog (b x : ℝ) : ℝ := (Int.clog ⌊b⌋₊ x : ℝ)
+
+/-- The floor root by the factorization (Mathlib `Nat.floorRoot`). -/
+noncomputable def floorRoot (k n : ℝ) : ℝ := (Nat.floorRoot ⌊k⌋₊ ⌊n⌋₊ : ℝ)
+/-- The ceiling root by the factorization (Mathlib `Nat.ceilRoot`). -/
+noncomputable def ceilRoot (k n : ℝ) : ℝ := (Nat.ceilRoot ⌊k⌋₊ ⌊n⌋₊ : ℝ)
+/-- `n` divided by the largest power of `p` dividing it (Mathlib `Nat.divMaxPow`). -/
+noncomputable def divMaxPow (n p : ℝ) : ℝ := (Nat.divMaxPow ⌊n⌋₊ ⌊p⌋₊ : ℝ)
+/-- The largest `k` with `fib k ≤ n` (Mathlib `Nat.greatestFib`). -/
+noncomputable def greatestFib (n : ℝ) : ℝ := (Nat.greatestFib ⌊n⌋₊ : ℝ)
+/-- Bitwise operations of integers (Mathlib `Int.land`, `Int.lor`, `Int.xor`, `Int.ldiff`, `Int.lnot`). -/
+noncomputable def bitAnd (a b : ℝ) : ℝ := (Int.land ⌊a⌋ ⌊b⌋ : ℝ)
+noncomputable def bitOr (a b : ℝ) : ℝ := (Int.lor ⌊a⌋ ⌊b⌋ : ℝ)
+noncomputable def bitXor (a b : ℝ) : ℝ := (Int.xor ⌊a⌋ ⌊b⌋ : ℝ)
+noncomputable def bitDiff (a b : ℝ) : ℝ := (Int.ldiff ⌊a⌋ ⌊b⌋ : ℝ)
+noncomputable def bitNot (a : ℝ) : ℝ := (Int.lnot ⌊a⌋ : ℝ)
+/-- The square root of a rational number by its numerator and denominator (Mathlib `Rat.sqrt`). -/
+noncomputable def ratSqrt (x : ℝ) : ℝ := (Rat.sqrt (toRat x) : ℝ)
+/-- `n` is nonzero with at most `k` prime factors (Mathlib `Nat.IsAtMostAlmostPrime`). -/
+def IsAtMostAlmostPrimeOf (k n : ℝ) : Prop := Nat.IsAtMostAlmostPrime ⌊k⌋₊ ⌊n⌋₊
+/-- The solutions of Pell's equation `x² - (a² - 1) y² = 1` (Mathlib `Pell.xn`, `Pell.yn`), `0` for `a < 2`. -/
+noncomputable def pellX (a n : ℝ) : ℝ :=
+  haveI := Classical.propDecidable (1 < ⌊a⌋₊)
+  if h : 1 < ⌊a⌋₊ then (Pell.xn h ⌊n⌋₊ : ℝ) else 0
+noncomputable def pellY (a n : ℝ) : ℝ :=
+  haveI := Classical.propDecidable (1 < ⌊a⌋₊)
+  if h : 1 < ⌊a⌋₊ then (Pell.yn h ⌊n⌋₊ : ℝ) else 0
+/-- The Bernoulli numbers with `B₁ = 1/2` (Mathlib `bernoulli'`). -/
+noncomputable def bernoulliPos (n : ℝ) : ℝ := (bernoulli' ⌊n⌋₊ : ℝ)
 
 end Leanify.Arithmetic

@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,arithmetic,combinatorics}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Roots by the factorization, bitwise operations, the Pell sequence, the positive Bernoulli numbers and other functions of integers from Mathlib.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{More functions of integers}
+
+\begin{lemma}\label{floor_root}
+Let $a\ge0$ and $k\ge1$ be integers. Then the $k$th floor root of $a^k$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{ceil_root}
+Let $a\ge0$ and $k\ge1$ be integers. Then the $k$th ceiling root of $a^k$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{div_max_pow}
+Let $n\ge0$ be an integer. Then the part of $n$ prime to $1$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{greatest_fib}
+Let $n\ge0$ be an integer. Let $k$ be the index of the greatest Fibonacci number at most $n$. Then the $k$th Fibonacci number is at most $n$.
+\end{lemma}
+
+\begin{lemma}\label{bit_and}
+The bitwise and of $12$ and $10$ equals $8$.
+\end{lemma}
+
+\begin{lemma}\label{bit_or}
+The bitwise or of $12$ and $10$ equals $14$.
+\end{lemma}
+
+\begin{lemma}\label{bit_xor}
+The bitwise exclusive or of $12$ and $10$ equals $6$.
+\end{lemma}
+
+\begin{lemma}\label{bit_diff}
+The bitwise difference of $12$ and $10$ equals $4$.
+\end{lemma}
+
+\begin{lemma}\label{bit_not}
+Let $n$ be an integer. Then the bitwise complement of $n$ equals $-n-1$.
+\end{lemma}
+
+\begin{lemma}\label{rat_sqrt}
+Let $q$ be a rational number. Then the rational square root of $q^2$ equals $|q|$.
+\end{lemma}
+
+\begin{lemma}\label{at_most_almost_prime}
+Let $k\ge0$ and $n\ge1$ be integers. If $n$ is $k$-almost prime, then $n$ is an integer with at most $k$ prime factors.
+\end{lemma}
+
+\begin{lemma}\label{pell}
+Let $a\ge2$ and $n\ge0$ be integers. Let $x$ be the $n$th abscissa of the Pell sequence of $a$ and let $y$ be the $n$th ordinate of the Pell sequence of $a$. Then $x^2-(a^2-1)y^2=1$.
+\end{lemma}
+
+\begin{lemma}\label{bernoulli_pos}
+The $1$th positive Bernoulli number equals $1/2$.
+\end{lemma}
+
+\end{document}

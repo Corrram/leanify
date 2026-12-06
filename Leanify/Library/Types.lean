@@ -4031,7 +4031,9 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (POL ⟶ P, w!"\\operatorname{cont}", w!"Leanify.Types.contentOf", [cls 11, cls 459]),            -- C0 + 0
   (POL ⟶ POL, w!"\\operatorname{pp}", w!"Leanify.Types.primPartOf", [cls 11, cls 459]),          -- C0 + 1
   (P ⟶ P, w!"\\operatorname{rad}", w!"Leanify.Types.elemRadicalOf", [cls 11, cls 458, cls 53]),          -- C0 + 2
-  (PQ ⟶ P, w!"\\operatorname{argmin}", w!"Leanify.Types.argminOf", [cls 20, cls 31 Q, cls 141 Q])]       -- C0 + 3
+  (PQ ⟶ P, w!"\\operatorname{argmin}", w!"Leanify.Types.argminOf", [cls 20, cls 31 Q, cls 141 Q]),       -- C0 + 3
+  (Q ⟶ P ⟶ .real, w!"\\operatorname{per}", w!"Leanify.Types.periodOf", [cls 4 Q, clsOver 178 Q]),        -- C0 + 4
+  (Q ⟶ PQ ⟶ SP ⟶ P, w!"\\operatorname{invFunOn}", w!"Leanify.Types.invFunOnOf", [cls 20])]               -- C0 + 5
 -- «SegA: nouns of types»
 def kinds : List Noun := [
   kind phrase!"normalized GCD domain" phrase!"normalized GCD domains" [11, 459] "a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`)",
@@ -4051,7 +4053,12 @@ def notions : List Notion := [
   { name := phrase!"radical of the element $v$", ty := P ⟶ P, value := .constAt (C0 + 2) [P],
     doc := "of an element of a commutative ring with unique factorization and normal associates: the product of its normalized prime factors (Mathlib `UniqueFactorizationMonoid.radical`)" },
   { name := phrase!"argmin of $v$", ty := PQ ⟶ P, value := .constAt (C0 + 3) [P, Q],
-    doc := "of a map from a nonempty set to a well-founded ordered set: a point at which no value is less (Mathlib `Function.argmin`)" }]
+    doc := "of a map from a nonempty set to a well-founded ordered set: a point at which no value is less (Mathlib `Function.argmin`)" },
+  { name := phrase!"period of $v$ under $v$", ty := P ⟶ Q ⟶ .real,
+    value := close <| lamT P (fun _ => tt) fun x => lamT Q (fun _ => tt) fun g => app2 (kk (C0 + 4)) g x,
+    doc := "of a point of an action set under an element of the group: the least `n > 0` with `g^n • x = x`, `0` where there is none (Mathlib `MulAction.period g x`)" },
+  { name := phrase!"chosen preimage of $v$ under $v$ in $v$", ty := Q ⟶ PQ ⟶ SP ⟶ P, value := .constAt (C0 + 5) [P, Q],
+    doc := "of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`)" }]
 -- «SegA: notations»
 def methods : List Method := []
 end SegA

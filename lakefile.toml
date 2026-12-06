@@ -1602,4 +1602,10 @@ name = "GapNumbers3"
 srcDir = "tests"
 globs = ["GapNumbers3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): More functions of integers.
+name = "GapArithmetic4"
+srcDir = "tests"
+globs = ["GapArithmetic4.+"]
+
 # (end of the numbers)
