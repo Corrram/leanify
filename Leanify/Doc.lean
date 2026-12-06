@@ -679,6 +679,20 @@ def oneToOne : Nat → List PTok → List PTok
       else t :: oneToOne f ts
     | _, _ => t :: oneToOne f ts
 
+/-- `a module over $A$ and over $R$`: `a module over $A$ over $R$`, which the reading of the noun
+of types takes as a second type over which the type is a module. -/
+def andOver : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _ + 1, [] => []
+  | f + 1, t :: ts =>
+    let word (u : PTok) : Option Codes := if u.math then none else match u.tok with | .word w => some (Grammar.lower w) | _ => none
+    match ts with
+    | o :: m :: rest =>
+      if t.tok == .mclose && word o == some w!"and" && word m == some w!"over" then
+        t :: ⟨.word w!"over", o.pos, false⟩ :: andOver f rest
+      else t :: andOver f ts
+    | _ => t :: andOver f ts
+
 /-- `let $(A_i)_{i\in I}$ be a family of subsets of $X$`: `let $A$ be a family of subsets of $X$
 indexed by $I$`, which `nounPhrase` reads as a map of the elements of `I` (a family of the
 objects of the noun). -/
@@ -3425,6 +3439,16 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
         | some (.m [.id k]) => (np.take i ++ np.drop (i + 2), some k)
         | _ => (np, none)
       | none => (np, none)
+  -- (a second type over which the type is the same kind of object, `a module $M$ over $A$ and
+  -- over $R$`: its classes over the one type are said over the other as well)
+  let (np, over2) : List Chunk × Option Codes := if over.isNone then (np, none) else
+    match (List.range np.length).find? fun i => i > 0 && (match (np[i]? : Option Chunk), (np[i + 1]? : Option Chunk), (np[i + 2]? : Option Chunk) with
+        | some (Chunk.w a), some (Chunk.m [.id _]), _ => preps.contains a
+        | _, _, _ => false) with
+    | some i => match np[i + 1]? with
+      | some (.m [.id k]) => (np.take i ++ np.drop (i + 2), some k)
+      | _ => (np, none)
+    | none => (np, none)
   -- (`every boolean ring`, with `anon`: a type without a letter)
   let np := if anon && !(np.any fun c => match c with | .m _ | .d _ _ => true | _ => false) then
     np ++ [.m [.id w!"\\everytype"]] else np
@@ -3529,10 +3553,25 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       match found with
       | some m => pure (some (Ty.tvar m))
       | none => fail E.finding (w!"$" ++ k ++ w!"$ is no ring or field that the article has bound: bind it first (Let $" ++ k ++ w!"$ be a field.)")
+  let other2 : Option Ty ← match over2 with
+    | none => pure none
+    | some k => do
+      let st ← get
+      let found : Option Nat := match Elab.lookupLocal outer k with
+        | some (_, .kind m) => some m
+        | _ => (st.envBinders ++ st.fixed.map (·.2)).findSome? fun b =>
+            if b.name == k then (match b.ty with | .kind m => some m | _ => none) else none
+      match found with
+      | some m => pure (some (Ty.tvar m))
+      | none => fail E.finding (w!"$" ++ k ++ w!"$ is no ring or field that the article has bound: bind it first (Let $" ++ k ++ w!"$ be a field.)")
   let some said := ([n.pred] ++ (pres ++ posts).map (·.pred) ++ nums).mapM kindParts | fail E.unsupported
-  let cls := ((said.flatMap (·.1)).eraseDups).map fun c => match other with
-    | some s => c.instPars [.par 0, s]
-    | none => c
+  let cls := ((said.flatMap (·.1)).eraseDups).flatMap fun c => match other with
+    | some s =>
+      let c1 := c.instPars [.par 0, s]
+      match other2 with
+      | some s2 => if c.hasParAt 1 then [c1, c.instPars [.par 0, s2]] else [c1]
+      | none => [c1]
+    | none => [c]
   -- (what a word that the article defines says of the type: `a reduced ring $R$`)
   let others := said.flatMap (·.2)
   let conOf (t : Ty) : Option Nat := t.conApp.map (·.1)
@@ -3547,7 +3586,12 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   let name (t : Ty) : Codes := ((conOf t).bind fun c => (V.tycons[c]?).map (·.name)).getD w!"structure"
   for (a, i) in kept.zipIdx do
     for b in kept.drop (i + 1) do
-      if !isProp a && !isProp b && (dataOf a).any (dataOf b).contains then
+      -- (over two different types, `Module A M` and `Module R M`, two structures may be one
+      -- class)
+      let overDiff : Bool := match a.conApp, b.conApp with
+        | some (_, s :: _ :: _), some (_, t :: _ :: _) => s != t
+        | _, _ => false
+      if !isProp a && !isProp b && !overDiff && (dataOf a).any (dataOf b).contains then
         fail E.finding (w!"`" ++ name a ++ w!"` and `" ++ name b ++ w!"` would be two structures of one kind on $" ++ v ++ w!"$: the vocabulary has no class for both together")
   -- a property is said of a structure that is there
   for a in kept do
@@ -12598,6 +12642,7 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   -- other wordings of the forms that are read, then the words of the article's conventions
   let stdToks := Notation.rewriteWords Notation.standardWords (s.toks.length + 1) none s.toks
   let stdToks := Notation.familyVars stdToks
+  let stdToks := Notation.andOver (stdToks.length + 1) stdToks
   let stdToks := Notation.seqRanges (stdToks.length + 1) stdToks
   let stdToks := Notation.satisfiesForm (stdToks.length + 1) stdToks
   -- (`is called NAME whenever COND`: the condition of a definition, not a range)

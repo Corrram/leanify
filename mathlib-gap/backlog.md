@@ -254,3 +254,15 @@ Still open from the list, now within reach:
   `\mathbb{N}` or by a set of numbers (a sequence is read as before), `sup-independent`
   families (`iSupIndep`: no claim the reader reads; the constant is in segment A), the
   `Finset` rows (finite sets are read as finite subsets; `Finset` is their Lean form).
+
+# Three types: modules over two rings of scalars (2026-12-06)
+
+- `a module $M$ over $A$ and over $R$` (`Notation.andOver` writes `… over $A$ over $R$`): the
+  noun's classes over its type are said over both (`Module A M`, `Module R M`); two
+  structures of one class over different types are allowed.
+- `Elab.typeRel` reads a relation of two types over each type of scalars of the first (a
+  module over an algebra `A` and its ring `R`: over `R`), and `Elab.arith` takes the scalar
+  multiple by the scalar's own type (`Elab.smulBy`).
+- Entries: `compatible through $v$` (`IsScalarTower R A M`), `of commuting scalars over $v$`
+  (`SMulCommClass R A M`). Not yet: `LieModule` (a Lie algebra over a ring with a module over
+  both), three types of other kinds (`Function.Exact`, `Monovary`, `Set.image2`).

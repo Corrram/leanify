@@ -4049,13 +4049,21 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   -- (verbs)
   (P ⟶ P ⟶ .prop, w!"#1\\mid #2", w!"Leanify.Types.dvdOf", [cls 3]),                                   -- C0 + 16
   (P ⟶ P ⟶ .prop, w!"\\operatorname{Commute}", w!"Leanify.Types.commuteOf", [cls 0]),                     -- C0 + 17
-  (SP ⟶ SQ ⟶ PQ ⟶ .prop, w!"\\operatorname{MapsTo}", w!"Leanify.Types.mapsToOf", [])]                  -- C0 + 18
+  (SP ⟶ SQ ⟶ PQ ⟶ .prop, w!"\\operatorname{MapsTo}", w!"Leanify.Types.mapsToOf", []),                  -- C0 + 18
+  -- (three types: a module `P` over a ring `Q` and over the ring `par 2` of the scalars of both)
+  (.prop, w!"\\operatorname{IsScalarTower}", w!"Leanify.Types.IsScalarTowerOf",
+    [cls 11 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q, cls 24, clsOver 35 Q, clsOver 35 (.par 2)]),        -- C0 + 19
+  (.prop, w!"\\operatorname{SMulCommClass}", w!"Leanify.Types.SMulCommOf",
+    [cls 11 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q, cls 24, clsOver 35 Q, clsOver 35 (.par 2)])]       -- C0 + 20
 -- «SegA: nouns of types»
 def kinds : List Noun := [
   kind phrase!"normalized GCD domain" phrase!"normalized GCD domains" [11, 459] "a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`)",
   kind phrase!"normalized unique factorization domain" phrase!"normalized unique factorization domains" [11, 48, 53, 458] "a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`)"]
 -- «SegA: modifiers of nouns of types»
-def kindMods : List Modifier := []
+-- (relations of three types: a module over the ring of the scalars and over an algebra over it)
+def kindMods : List Modifier := [
+  kindRel phrase!"compatible through $v$" (C0 + 19) "of a module over a commutative ring and over an algebra over it: the scalars of the ring act through the algebra, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`)" true,
+  kindRel phrase!"of commuting scalars over $v$" (C0 + 20) "of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`)" true]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"topological basis", plural := phrase!"topological bases", ty := SP ⟶ .prop,

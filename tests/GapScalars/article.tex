@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): A module over an algebra and over its ring, read with both scalar multiplications; scalar towers and commuting scalars from Mathlib.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Modules over two rings of scalars}
+
+\begin{lemma}\label{tower}
+Let $R$ be a commutative ring and let $A$ be an algebra over $R$. Let $M$ be a module over $A$ and over $R$. Let $r\in R$, $a\in A$ and $m\in M$. If $M$ is compatible through $A$, then $(ra)m=r(am)$.
+\end{lemma}
+
+\begin{lemma}\label{commuting}
+Let $R$ be a commutative ring and let $A$ be an algebra over $R$. Let $M$ be a module over $A$ and over $R$. Let $r\in R$, $a\in A$ and $m\in M$. If $M$ is of commuting scalars over $A$, then $r(am)=a(rm)$.
+\end{lemma}
+
+\begin{lemma}\label{both_actions}
+Let $R$ be a commutative ring and let $A$ be an algebra over $R$. Let $M$ be a module over $A$ and over $R$. Let $r\in R$ and $m\in M$. Then $r(m+m)=rm+rm$.
+\end{lemma}
+
+\end{document}

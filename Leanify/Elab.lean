@@ -1200,6 +1200,18 @@ def domainArgs (t : Ty) (args : List Tm) : M (Option (Nat × Tm × List Tm)) := 
     if inner.length == args.length then return some (k, ι, inner) else return none
   | _ => return none
 
+/-- The method `@smul` of the type `t` with scalars of the type `s`, of several (a module over
+an algebra and over its ring: the multiples by each): its constant and the constant's type. -/
+def smulBy (t s : Ty) : M (Option (Tm × Ty)) := do
+  ensureSetOf t
+  let V := (← get).vocab
+  let cands := (V.methodTys.filter fun e => e.1 == t && e.2.1 == .fn w!"@smul").filterMap fun (_, _, tys) =>
+    (V.methods.find? fun m => m.ty == t && m.op == .fn w!"@smul" &&
+      match (V.consts.getD m.const .prop).instPars tys with
+      | .fn a _ => a == s
+      | _ => false).map fun m => (Tm.constAt m.const tys, (V.consts.getD m.const .prop).instPars tys)
+  pure cands.head?
+
 /-- `op` on elements of `t`, applied to `args`: the method's constant. -/
 def callMethodAt (t : Ty) (op : OpKey) (args : List Tm) : M (Tm × Ty) := do
   let some (c, cty) ← method t op
@@ -1379,6 +1391,10 @@ def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
       if (← method b.2 .mul).isSome then
         if let some (_, .fn s _) ← method b.2 (.fn w!"@smul") then
           if a.2 == s && s != .real then return ← callMethod b.2 (.fn w!"@smul") [a.1, b.1]
+      -- (a module over two types of scalars: the multiple by the one that stands before it)
+      if let .tvar _ := a.2 then
+        if let some (c, _) ← smulBy b.2 a.2 then
+          return (Tm.app (.app c a.1) b.1, b.2)
       if (← method b.2 .mul).isNone then
         if let some (_, .fn s _) ← method b.2 (.fn w!"@smul") then
           if a.2 == s || a.2 == .real then
@@ -1881,16 +1897,21 @@ def typeRel (phrase : Phrase) (said : Codes) (a b : Nat) : M (Option Tm) := do
   let scalars : List Ty := (← classesOf a).filterMap fun c => match c.conApp with
     | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
     | _ => none
-  let ofScalars ← match scalars.head? with
-    | some (.tvar k) => classesOf k
-    | _ => pure []
-  let have_ := (← classesOf a) ++ (← classesOf b) ++ ofScalars
-  let fits : List Tm := cands.filterMap fun m => match m.pred with
-    | .lam (.kind _) .tt (.lam (.kind _) .tt body) =>
-      let t := body.instPars ([Ty.tvar a, .tvar b] ++ scalars.take 1)
-      if t.anyTy Ty.hasPar then none
-      else if (V.needsOf t).all (V.givesClass have_) then some t else none
-    | _ => none
+  -- (each type of scalars in turn: a module over an algebra `A` and over its ring `R` has
+  -- both, and a relation of it with `A` is over `R`)
+  let mut fits0 : List Tm := []
+  for sc in (if scalars.isEmpty then [none] else scalars.map some) do
+    let ofScalars ← match sc with
+      | some (.tvar k) => classesOf k
+      | _ => pure []
+    let have_ := (← classesOf a) ++ (← classesOf b) ++ ofScalars
+    fits0 := fits0 ++ cands.filterMap fun m => match m.pred with
+      | .lam (.kind _) .tt (.lam (.kind _) .tt body) =>
+        let t := body.instPars ([Ty.tvar a, .tvar b] ++ sc.toList)
+        if t.anyTy Ty.hasPar then none
+        else if (V.needsOf t).all (V.givesClass have_) then some t else none
+      | _ => none
+  let fits := fits0.eraseDups
   -- (two types with several such structures, of which one gives the others, two algebras
   -- over a field: the relation of that structure, `isomorphic` as algebras)
   let fits : List Tm := match fits.filter fun t => fits.all fun u => (V.needsOf u).all (V.givesClass (V.needsOf t)) with

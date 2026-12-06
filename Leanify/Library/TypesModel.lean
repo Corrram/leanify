@@ -2008,6 +2008,10 @@ abbrev IsSetRingOf {α : Type} (C : Set (Set α)) : Prop := MeasureTheory.IsSetR
 abbrev dvdOf {α : Type} [Monoid α] (a b : α) : Prop := a ∣ b
 abbrev commuteOf {α : Type} [Mul α] (a b : α) : Prop := Commute a b
 abbrev mapsToOf {α β : Type} (A : Set α) (B : Set β) (f : α → β) : Prop := Set.MapsTo f A B
+abbrev IsScalarTowerOf (M A R : Type) [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module A M] [Module R M] : Prop :=
+  IsScalarTower R A M
+abbrev SMulCommOf (M A R : Type) [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module A M] [Module R M] : Prop :=
+  SMulCommClass R A M
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
