@@ -2038,19 +2038,163 @@ namespace SegB
 def K0 : Nat := SegA.K0 + SegA.classes.length
 def C0 : Nat := SegA.C0 + SegA.table.length
 -- «SegB: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  { name := w!"involutive negation", lean := w!"InvolutiveNeg", gives := [8] },                              -- K0 + 0
+  { name := w!"involutive inversion", lean := w!"InvolutiveInv", gives := [2] },                             -- K0 + 1
+  { name := w!"distributive negation", lean := w!"HasDistribNeg", needs := [0], gives := [K0 + 0] },         -- K0 + 2
+  { name := w!"normalization monoid", lean := w!"NormalizationMonoid", needs := [185] },                     -- K0 + 3
+  { name := w!"normalized GCD monoid", lean := w!"NormalizedGCDMonoid", needs := [152], gives := [153] },    -- K0 + 4
+  { name := w!"strong normalization monoid", lean := w!"StrongNormalizationMonoid", needs := [152] },        -- K0 + 5
+  { name := w!"strongly normalized GCD monoid", lean := w!"StrongNormalizedGCDMonoid", needs := [152], gives := [K0 + 5, 153] }, -- K0 + 6
+  { name := w!"left cancellative monoid", lean := w!"LeftCancelMonoid", gives := [3, SegB1.K0 + 4], carried := [.mul] },   -- K0 + 7
+  { name := w!"right cancellative monoid", lean := w!"RightCancelMonoid", gives := [3, SegB1.K0 + 5], carried := [.mul] }, -- K0 + 8
+  { name := w!"cancellative commutative monoid", lean := w!"CancelCommMonoid", gives := [80, K0 + 7], carried := [.mul] }, -- K0 + 9
+  { name := w!"right cancellative additive monoid", lean := w!"AddRightCancelMonoid", gives := [167, SegB1.K0 + 7], carried := [.add] }, -- K0 + 10
+  { name := w!"cancellative additive monoid", lean := w!"AddCancelMonoid", gives := [SegB1.K0 + 8, K0 + 10], carried := [.add] }, -- K0 + 11
+  { name := w!"Dedekind-finite", lean := w!"IsDedekindFiniteMonoid", needs := [3], prop := true },           -- K0 + 12
+  { name := w!"Dedekind-finite addition", lean := w!"IsDedekindFiniteAddMonoid", needs := [167], prop := true }, -- K0 + 13
+  { name := w!"multiplicatively archimedean", lean := w!"MulArchimedean", needs := [80, 33], prop := true },  -- K0 + 14
+  { name := w!"formally real", lean := w!"IsFormallyReal", needs := [169, 0], prop := true },                -- K0 + 15
+  -- (classes of a type over another type of the article)
+  { name := w!"nilpotent", lean := w!"LieModule.IsNilpotent", args := [.par 1], needs := [SegB1.K0 + 55], argNeeds := [96], prop := true }, -- K0 + 16
+  { name := w!"trivial", lean := w!"LieModule.IsTrivial", args := [.par 1], needs := [SegB1.K0 + 55], argNeeds := [96], prop := true }, -- K0 + 17
+  { name := w!"transitive", lean := w!"AddAction.IsPretransitive", args := [.par 1], needs := [SegB1.K0 + 54], argNeeds := [167], prop := true }, -- K0 + 18
+  { name := w!"faithful", lean := w!"FaithfulVAdd", args := [.par 1], needs := [SegB1.K0 + 54], argNeeds := [167], prop := true } -- K0 + 19
+  ]
 -- «SegB: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{Conj}", w!"Leanify.Types.IsConjOf", [cls 3]),                            -- C0 + 0
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{AddConj}", w!"Leanify.Types.IsAddConjOf", [cls 167]),                    -- C0 + 1
+  (P ⟶ SP, w!"\\operatorname{conj}", w!"Leanify.Types.conjugatesOfElt", [cls 3]),                            -- C0 + 2
+  (P ⟶ SP, w!"\\operatorname{conj}^{+}", w!"Leanify.Types.addConjugatesOfElt", [cls 167]),                   -- C0 + 3
+  (SP ⟶ SP, w!"\\operatorname{conj}", w!"Leanify.Types.conjugatesOfSetOf", [cls 4]),                         -- C0 + 4
+  (SP ⟶ SP, w!"\\operatorname{conj}^{+}", w!"Leanify.Types.addConjugatesOfSetOf", [cls 168]),                -- C0 + 5
+  (P ⟶ .prop, w!"\\operatorname{SelfInv}", w!"Leanify.Types.IsSelfInvOf", [cls 2]),                          -- C0 + 6
+  (P ⟶ .prop, w!"\\operatorname{SelfNeg}", w!"Leanify.Types.IsSelfNegOf", [cls 8]),                          -- C0 + 7
+  (P ⟶ .prop, w!"\\operatorname{StarProjection}", w!"Leanify.Types.IsStarProjectionOf", [cls 0, cls (SegB1.K0 + 49)]), -- C0 + 8
+  (P ⟶ .prop, w!"\\operatorname{AddIrreducible}", w!"Leanify.Types.IsAddIrreducibleOf", [cls 167]),          -- C0 + 9
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{DvdNotUnit}", w!"Leanify.Types.DvdNotUnitOf", [cls 152]),                -- C0 + 10
+  (PQ ⟶ .prop, w!"\\operatorname{Odd}", w!"Leanify.Types.IsOddMap", [cls 8, cls 8 Q]),                       -- C0 + 11
+  (PQ ⟶ .prop, w!"\\operatorname{Even}", w!"Leanify.Types.IsEvenMap", [cls 8]),                              -- C0 + 12
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{Antiperiodic}", w!"Leanify.Types.IsAntiperiodicMap", [cls 6, cls 8 Q]), -- C0 + 13
+  (PQ ⟶ SP, w!"\\operatorname{mulSupp}", w!"Leanify.Types.mulSupportOf", [cls 1 Q]),                         -- C0 + 14
+  (PQ ⟶ .prop, w!"\\operatorname{FiniteSupport}", w!"Leanify.Types.HasFiniteSupportMap", [cls 7 Q]),         -- C0 + 15
+  (PQ ⟶ .prop, w!"\\operatorname{FiniteMulSupport}", w!"Leanify.Types.HasFiniteMulSupportMap", [cls 1 Q]),   -- C0 + 16
+  (PQ ⟶ .prop, w!"\\operatorname{Nonarchimedean}", w!"Leanify.Types.IsNonarchimedeanMap", [cls 6, cls 34 Q]), -- C0 + 17
+  (PQ ⟶ .prop, w!"\\operatorname{AbsoluteValue}", w!"Leanify.Types.IsAbsoluteValueMap", [cls 142, cls 142 Q, cls 33 Q]), -- C0 + 18
+  (SP ⟶ .prop, w!"\\operatorname{Solid}", w!"Leanify.Types.IsSolidSet", [cls 81, cls 24]),                   -- C0 + 19
+  (SP ⟶ SP, w!"\\operatorname{solid}", w!"Leanify.Types.solidClosureOf", [cls 81, cls 24]),                  -- C0 + 20
+  (P ⟶ P, w!"#^{+}", w!"Leanify.Types.posPartOf", [cls 81, cls 168]),                                        -- C0 + 21
+  (P ⟶ P, w!"#^{-}", w!"Leanify.Types.negPartOf", [cls 81, cls 168]),                                        -- C0 + 22
+  (P ⟶ .real, w!"\\operatorname{round}", w!"Leanify.Types.roundOf", [cls 10, cls 34, cls 225]),              -- C0 + 23
+  (P ⟶ .real, w!"\\lfloor #\\rfloor", w!"Leanify.Types.natFloorOf", [cls 142, cls 33, cls 226]),            -- C0 + 24
+  (P ⟶ .real, w!"\\lceil #\\rceil", w!"Leanify.Types.natCeilOf", [cls 142, cls 33, cls 226]),               -- C0 + 25
+  (P ⟶ P ⟶ P, w!"\\gcd", w!"Leanify.Types.euclGcdOf", [cls 59]),                                            -- C0 + 26
+  (P ⟶ P ⟶ P, w!"\\operatorname{lcm}", w!"Leanify.Types.euclLcmOf", [cls 59]),                              -- C0 + 27
+  (P ⟶ P ⟶ P, w!"#1 / #2", w!"Leanify.Types.euclQuotOf", [cls 59]),                                          -- C0 + 28
+  (P ⟶ P ⟶ P, w!"#1 \\bmod #2", w!"Leanify.Types.euclRemOf", [cls 59]),                                     -- C0 + 29
+  (P ⟶ P, w!"\\operatorname{normalize}", w!"Leanify.Types.normalizeOf", [cls 185, cls (K0 + 3)]),            -- C0 + 30
+  (.real ⟶ .prop, w!"\\operatorname{MixedCharZero}", w!"Leanify.Types.HasMixedCharZero", [cls 11]),          -- C0 + 31
+  (P ⟶ P, w!"#^{\\ast}", w!"Leanify.Types.kstarOf", [cls (SegB1.K0 + 34)])                                   -- C0 + 32
+  ]
 -- «SegB: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"set with an involutive negation" phrase!"sets with an involutive negation" [K0 + 0] "a set with an operation `-` that is its own inverse (Mathlib `InvolutiveNeg`)",
+  kind phrase!"set with an involutive inversion" phrase!"sets with an involutive inversion" [K0 + 1] "a set with an operation `⁻¹` that is its own inverse (Mathlib `InvolutiveInv`)",
+  kind phrase!"normalization monoid" phrase!"normalization monoids" [185, K0 + 3] "a monoid with zero with a choice of a unit for each element, which makes one of its associates normal (Mathlib `NormalizationMonoid`)",
+  kind phrase!"normalized GCD monoid" phrase!"normalized GCD monoids" [152, K0 + 4] "a GCD monoid whose greatest common divisors and least common multiples are normal (Mathlib `NormalizedGCDMonoid`)",
+  kind phrase!"strong normalization monoid" phrase!"strong normalization monoids" [152, K0 + 5] "a normalization monoid whose normal elements are closed under multiplication (Mathlib `StrongNormalizationMonoid`)",
+  kind phrase!"strongly normalized GCD monoid" phrase!"strongly normalized GCD monoids" [152, K0 + 6] "(Mathlib `StrongNormalizedGCDMonoid`)",
+  kind phrase!"left cancellative monoid" phrase!"left cancellative monoids" [K0 + 7] "a monoid in which `a * b = a * c` gives `b = c` (Mathlib `LeftCancelMonoid`)",
+  kind phrase!"right cancellative monoid" phrase!"right cancellative monoids" [K0 + 8] "a monoid in which `b * a = c * a` gives `b = c` (Mathlib `RightCancelMonoid`)",
+  kind phrase!"cancellative commutative monoid" phrase!"cancellative commutative monoids" [K0 + 9] "(Mathlib `CancelCommMonoid`)",
+  kind phrase!"right cancellative additive monoid" phrase!"right cancellative additive monoids" [K0 + 10] "(Mathlib `AddRightCancelMonoid`)",
+  kind phrase!"cancellative additive monoid" phrase!"cancellative additive monoids" [K0 + 11] "an additive monoid in which a summand can be cancelled on either side (Mathlib `AddCancelMonoid`)",
+  kind phrase!"dedekind-finite additive monoid" phrase!"dedekind-finite additive monoids" [167, K0 + 13] "an additive monoid in which `a + b = 0` gives `b + a = 0` (Mathlib `IsDedekindFiniteAddMonoid`)",
+  kind phrase!"lattice-ordered additive abelian group" phrase!"lattice-ordered additive abelian groups" [24, 81, 171] "an additive abelian group that is a lattice, with addition monotone (Mathlib `AddCommGroup`, `Lattice`, `IsOrderedAddMonoid`)",
+  kindOver phrase!"nilpotent lie ring module" phrase!"nilpotent lie ring modules" [cls 24, clsOver (SegB1.K0 + 55) Q, clsOver (K0 + 16) Q] "over a Lie ring `L` of the article: its lower central series reaches `0` (Mathlib `LieModule.IsNilpotent L M`)",
+  kindOver phrase!"trivial lie ring module" phrase!"trivial lie ring modules" [cls 24, clsOver (SegB1.K0 + 55) Q, clsOver (K0 + 17) Q] "over a Lie ring `L` of the article: every bracket `⁅x, m⁆` is `0` (Mathlib `LieModule.IsTrivial L M`)",
+  kindOver phrase!"transitive additive action set" phrase!"transitive additive action sets" [clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 18) Q] "over an additive monoid `G` of the article: any point is translated to any other (Mathlib `AddAction.IsPretransitive G X`)",
+  kindOver phrase!"faithful additive action set" phrase!"faithful additive action sets" [clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 19) Q] "over an additive monoid `G` of the article: only `0` translates every point to itself (Mathlib `FaithfulVAdd G X`)"
+  ]
 -- «SegB: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  { phrase := phrase!"with distributive negation", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 2))),
+    doc := "of a set with a multiplication: it has an involutive negation with `(-a) * b = -(a * b) = a * (-b)` (Mathlib `HasDistribNeg`)" },
+  kindAdj phrase!"dedekind-finite" (K0 + 12) "of a monoid: `a * b = 1` gives `b * a = 1` (Mathlib `IsDedekindFiniteMonoid`)",
+  kindAdj phrase!"multiplicatively archimedean" (K0 + 14) "of an ordered commutative monoid: every element is below a power of every element above `1` (Mathlib `MulArchimedean`)",
+  kindAdj phrase!"formally real" (K0 + 15) "of a ring or a semiring: `0` is not a nonempty sum of nonzero squares (Mathlib `IsFormallyReal`)",
+  kindNum phrase!"of mixed characteristic $v$" (.app (.constAt (C0 + 31) [P]) (.loc 1))
+    "of a commutative ring: of characteristic zero, with an ideal whose quotient has characteristic `p` (Mathlib `MixedCharZero R p`)"
+  ]
 -- «SegB: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  elemNoun phrase!"star projection" phrase!"star projections" (k1 (C0 + 8)) "of a set with a multiplication and a star: an idempotent that is self-adjoint (Mathlib `IsStarProjection`)",
+  { sing := phrase!"proper divisor", plural := phrase!"proper divisors", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], P, close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 10) a b),
+    doc := "of an element of a commutative monoid with zero: a divisor other than `0` whose cofactor is no unit (Mathlib `DvdNotUnit a b`, of `a`, a proper divisor of `b`)" },
+  mapNoun phrase!"absolute value" phrase!"absolute values" (kk1 (C0 + 18)) "of a map from a semiring to an ordered semiring: nonnegative, `0` only at `0`, additive up to `≤` and multiplicative (Mathlib `IsAbsoluteValue`)"
+  ]
 -- «SegB: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  { phrase := phrase!"conjugate to $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 0) a b,
+    doc := "of two elements of a monoid: `c * a = b * c` for a unit `c` (Mathlib `IsConj`)" },
+  { phrase := phrase!"additively conjugate to $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 1) a b,
+    doc := "of two elements of an additive monoid (Mathlib `IsAddConj`)" },
+  elemAdj phrase!"self-inverse" (k1 (C0 + 6)) "of an element of a set with an inversion: `a⁻¹ = a` (Mathlib `IsSelfInv`)",
+  elemAdj phrase!"additively self-inverse" (k1 (C0 + 7)) "of an element of a set with a negation: `-a = a` (Mathlib `IsSelfNeg`)",
+  elemAdj phrase!"additively irreducible" (k1 (C0 + 9)) "of an element of an additive monoid: no additive unit, and one of two summands of it is always one (Mathlib `AddIrreducible`)",
+  mapAdj phrase!"odd" (kk1 (C0 + 11)) "of a map between sets with a negation: `f (-a) = -f a` (Mathlib `Function.Odd`)",
+  mapAdj phrase!"even" (kk1 (C0 + 12)) "of a map from a set with a negation: `f (-a) = f a` (Mathlib `Function.Even`)",
+  { phrase := phrase!"antiperiodic with antiperiod $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun c => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 13) f c,
+    doc := "of a map from a set with an addition to a set with a negation: `f (x + c) = -f x` (Mathlib `Function.Antiperiodic`)" },
+  { phrase := phrase!"with finite support", prenominal := false, ty := PQ, pred := mapP (kk1 (C0 + 15)),
+    doc := "of a map to a set with a `0`: it is `0` outside a finite set (Mathlib `Function.HasFiniteSupport`)" },
+  { phrase := phrase!"with finite multiplicative support", prenominal := false, ty := PQ, pred := mapP (kk1 (C0 + 16)),
+    doc := "of a map to a set with a `1`: it is `1` outside a finite set (Mathlib `Function.HasFiniteMulSupport`)" },
+  mapAdj phrase!"nonarchimedean" (kk1 (C0 + 17)) "of a map from a set with an addition to a linearly ordered set: `f (a + b) ≤ max (f a) (f b)` (Mathlib `IsNonarchimedean`)",
+  preS phrase!"solid" (k1 (C0 + 19)) "of a subset of a lattice-ordered additive abelian group: with `x`, every `y` with `|y| ≤ |x|` (Mathlib `LatticeOrderedAddCommGroup.IsSolid`)"
+  ]
 -- «SegB: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"set of conjugates of $v$", ty := P ⟶ SP, value := .constAt (C0 + 2) [P],
+    doc := "of an element of a monoid: the elements conjugate to it (Mathlib `conjugatesOf`)" },
+  { name := phrase!"set of additive conjugates of $v$", ty := P ⟶ SP, value := .constAt (C0 + 3) [P],
+    doc := "of an element of an additive monoid (Mathlib `addConjugatesOf`)" },
+  { name := phrase!"set of conjugates of elements of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 4) [P],
+    doc := "of a subset of a group: the conjugates of its elements (Mathlib `Group.conjugatesOfSet`)" },
+  { name := phrase!"set of additive conjugates of elements of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 5) [P],
+    doc := "of a subset of an additive group (Mathlib `AddGroup.addConjugatesOfSet`)" },
+  { name := phrase!"multiplicative support of $v$", ty := PQ ⟶ SP, value := .constAt (C0 + 14) [P, Q],
+    doc := "of a map to a set with a `1`: the points where it is not `1` (Mathlib `Function.mulSupport`)" },
+  { name := phrase!"solid closure of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 20) [P],
+    doc := "of a subset of a lattice-ordered additive abelian group: the `y` with `|y| ≤ |x|` for some `x` of it (Mathlib `LatticeOrderedAddCommGroup.solidClosure`)" },
+  { name := phrase!"positive part of $v$", ty := P ⟶ P, value := .constAt (C0 + 21) [P],
+    doc := "of an element of a lattice-ordered additive group: `a ⊔ 0` (Mathlib `a⁺`, `PosPart.posPart`)" },
+  { name := phrase!"negative part of $v$", ty := P ⟶ P, value := .constAt (C0 + 22) [P],
+    doc := "of an element of a lattice-ordered additive group: `(-a) ⊔ 0` (Mathlib `a⁻`, `NegPart.negPart`)" },
+  { name := phrase!"nearest integer to $v$", ty := P ⟶ .real, value := .constAt (C0 + 23) [P],
+    doc := "of an element of a floor ring: halves are rounded up (Mathlib `round`)" },
+  { name := phrase!"floor of $v$", ty := P ⟶ .real, value := .constAt (C0 + 24) [P],
+    doc := "of an element of a floor semiring: the greatest natural number at most it (Mathlib `⌊x⌋₊`, `Nat.floor`)" },
+  { name := phrase!"ceiling of $v$", ty := P ⟶ .real, value := .constAt (C0 + 25) [P],
+    doc := "of an element of a floor semiring: the least natural number at least it (Mathlib `⌈x⌉₊`, `Nat.ceil`)" },
+  { name := phrase!"greatest common divisor of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 26) [P],
+    doc := "of two elements of a euclidean domain, by the euclidean algorithm (Mathlib `EuclideanDomain.gcd`)" },
+  { name := phrase!"least common multiple of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 27) [P],
+    doc := "of two elements of a euclidean domain (Mathlib `EuclideanDomain.lcm`)" },
+  { name := phrase!"quotient of $v$ on division by $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 28) [P],
+    doc := "of two elements of a euclidean domain (Mathlib `a / b`, `EuclideanDomain.quotient`)" },
+  { name := phrase!"remainder of $v$ on division by $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 29) [P],
+    doc := "of two elements of a euclidean domain (Mathlib `a % b`, `EuclideanDomain.remainder`)" },
+  { name := phrase!"normalization of $v$", ty := P ⟶ P, value := .constAt (C0 + 30) [P],
+    doc := "of an element of a normalization monoid: its normal associate (Mathlib `normalize`)" },
+  { name := phrase!"kleene star of $v$", ty := P ⟶ P, value := .constAt (C0 + 32) [P],
+    doc := "of an element of a Kleene algebra (Mathlib `a∗`, `KStar.kstar`)" }
+  ]
 -- «SegB: notations»
 def methods : List Method := []
 end SegB

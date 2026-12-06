@@ -1360,6 +1360,21 @@ srcDir = "tests"
 globs = ["GapMonoids.+"]
 
 
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B,
+# round 2: elements of monoids, maps, lattice-ordered groups, floors, the Kleene star.
+name = "GapElements"
+srcDir = "tests"
+globs = ["GapElements.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B,
+# round 2: euclidean domains, normalization, cancellative and Dedekind-finite monoids, Lie ring
+# modules, additive actions.
+name = "GapDomains"
+srcDir = "tests"
+globs = ["GapDomains.+"]
+
 # (end of segment B)
 # «SegC: test articles» (after this line)
 [[lean_lib]]

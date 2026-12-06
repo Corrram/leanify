@@ -217,6 +217,31 @@ import Mathlib.Order.SuccPred.Archimedean
 import Mathlib.Order.Max
 -- (the imports of segment A are written above this line; nothing else is written here)
 -- «SegB: imports» (after this line)
+import Mathlib.Algebra.Group.Conj
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.Algebra.Group.SelfInv
+import Mathlib.Algebra.Star.StarProjection
+import Mathlib.Algebra.Group.Irreducible.Defs
+import Mathlib.Algebra.GroupWithZero.Divisibility
+import Mathlib.Algebra.Group.EvenFunction
+import Mathlib.Algebra.Ring.Periodic
+import Mathlib.Algebra.Notation.Support
+import Mathlib.Algebra.FiniteSupport.Defs
+import Mathlib.Algebra.Order.Ring.Basic
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.Group.Unbundled.Abs
+import Mathlib.Algebra.Order.Group.PosPart
+import Mathlib.Algebra.Order.Round
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.GCDMonoid.Basic
+import Mathlib.Algebra.CharP.MixedCharZero
+import Mathlib.Algebra.Order.Kleene
+import Mathlib.Algebra.Order.Archimedean.Defs
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Algebra.Lie.Abelian
+import Mathlib.Algebra.Lie.Nilpotent
+import Mathlib.Algebra.Group.Action.Pretransitive
+import Mathlib.Algebra.Group.Action.Faithful
 import Mathlib.Algebra.Quandle
 import Mathlib.Algebra.Order.Kleene
 import Mathlib.Algebra.Order.Quantale
@@ -1107,6 +1132,45 @@ noncomputable abbrev signVariationsOf {α : Type} [Ring α] [LinearOrder α] (f 
 abbrev discrimOf {α : Type} [Ring α] (a b c : α) : α := discrim a b c
 abbrev HasExpChar {α : Type} [Ring α] (p : ℝ) : Prop := ∃ n : ℕ, (n : ℝ) = p ∧ ExpChar α n
 noncomputable abbrev ringExpCharOf {α : Type} [Ring α] : ℝ := (ringExpChar α : ℝ)
+
+
+/-! ##### Segment B, round 2: elements of monoids, maps, lattice-ordered groups, euclidean domains -/
+
+abbrev IsConjOf {α : Type} [Monoid α] (a b : α) : Prop := IsConj a b
+abbrev IsAddConjOf {α : Type} [AddMonoid α] (a b : α) : Prop := IsAddConj a b
+abbrev conjugatesOfElt {α : Type} [Monoid α] (a : α) : Set α := conjugatesOf a
+abbrev addConjugatesOfElt {α : Type} [AddMonoid α] (a : α) : Set α := addConjugatesOf a
+abbrev conjugatesOfSetOf {α : Type} [Group α] (s : Set α) : Set α := Group.conjugatesOfSet s
+abbrev addConjugatesOfSetOf {α : Type} [AddGroup α] (s : Set α) : Set α := AddGroup.addConjugatesOfSet s
+abbrev IsSelfInvOf {α : Type} [Inv α] (a : α) : Prop := IsSelfInv a
+abbrev IsSelfNegOf {α : Type} [Neg α] (a : α) : Prop := IsSelfNeg a
+abbrev IsStarProjectionOf {α : Type} [Mul α] [Star α] (p : α) : Prop := IsStarProjection p
+abbrev IsAddIrreducibleOf {α : Type} [AddMonoid α] (p : α) : Prop := AddIrreducible p
+abbrev DvdNotUnitOf {α : Type} [CommMonoidWithZero α] (a b : α) : Prop := DvdNotUnit a b
+abbrev IsOddMap {α β : Type} [Neg α] [Neg β] (f : α → β) : Prop := Function.Odd f
+abbrev IsEvenMap {α β : Type} [Neg α] (f : α → β) : Prop := Function.Even f
+abbrev IsAntiperiodicMap {α β : Type} [Add α] [Neg β] (f : α → β) (c : α) : Prop := Function.Antiperiodic f c
+abbrev mulSupportOf {α β : Type} [One β] (f : α → β) : Set α := Function.mulSupport f
+abbrev HasFiniteSupportMap {α β : Type} [Zero β] (f : α → β) : Prop := Function.HasFiniteSupport f
+abbrev HasFiniteMulSupportMap {α β : Type} [One β] (f : α → β) : Prop := Function.HasFiniteMulSupport f
+abbrev IsNonarchimedeanMap {α β : Type} [Add α] [LinearOrder β] (f : α → β) : Prop := IsNonarchimedean f
+abbrev IsAbsoluteValueMap {α β : Type} [Semiring α] [Semiring β] [PartialOrder β] (f : α → β) : Prop := IsAbsoluteValue f
+abbrev IsSolidSet {α : Type} [Lattice α] [AddCommGroup α] (s : Set α) : Prop := LatticeOrderedAddCommGroup.IsSolid s
+abbrev solidClosureOf {α : Type} [Lattice α] [AddCommGroup α] (s : Set α) : Set α := LatticeOrderedAddCommGroup.solidClosure s
+abbrev posPartOf {α : Type} [Lattice α] [AddGroup α] (a : α) : α := a⁺
+abbrev negPartOf {α : Type} [Lattice α] [AddGroup α] (a : α) : α := a⁻
+abbrev roundOf {α : Type} [Ring α] [LinearOrder α] [FloorRing α] (x : α) : ℝ := ((round x : ℤ) : ℝ)
+abbrev natFloorOf {α : Type} [Semiring α] [PartialOrder α] [FloorSemiring α] (x : α) : ℝ := ((⌊x⌋₊ : ℕ) : ℝ)
+abbrev natCeilOf {α : Type} [Semiring α] [PartialOrder α] [FloorSemiring α] (x : α) : ℝ := ((⌈x⌉₊ : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev euclGcdOf {α : Type} [EuclideanDomain α] (a b : α) : α := EuclideanDomain.gcd a b
+open Classical in
+noncomputable abbrev euclLcmOf {α : Type} [EuclideanDomain α] (a b : α) : α := EuclideanDomain.lcm a b
+abbrev euclQuotOf {α : Type} [EuclideanDomain α] (a b : α) : α := a / b
+abbrev euclRemOf {α : Type} [EuclideanDomain α] (a b : α) : α := a % b
+abbrev normalizeOf {α : Type} [MonoidWithZero α] [NormalizationMonoid α] (a : α) : α := normalize a
+abbrev HasMixedCharZero {α : Type} [CommRing α] (p : ℝ) : Prop := ∃ n : ℕ, (n : ℝ) = p ∧ MixedCharZero α n
+abbrev kstarOf {α : Type} [KleeneAlgebra α] (a : α) : α := KStar.kstar a
 
 -- (end of segment B)
 

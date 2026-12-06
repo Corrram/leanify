@@ -1,0 +1,127 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment B, round 2: elements of monoids, maps and lattice-ordered groups: conjugates, self-inverse and irreducible elements, odd, even and antiperiodic maps, supports, absolute values, positive and negative parts, floors and the Kleene star.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Elements of monoids, maps and lattice-ordered groups}
+
+\begin{lemma}\label{conj-refl}
+Let $M$ be a monoid and let $a\in M$. Then $a$ is conjugate to $a$.
+\end{lemma}
+
+\begin{lemma}\label{add-conj-symm}
+Let $M$ be an additive monoid and let $a,b\in M$. If $a$ is additively conjugate to $b$, then $b$ is additively conjugate to $a$.
+\end{lemma}
+
+\begin{lemma}\label{conjugates-self}
+Let $M$ be a monoid and let $a\in M$. Then $a$ lies in the set of conjugates of $a$.
+\end{lemma}
+
+\begin{lemma}\label{add-conjugates-self}
+Let $M$ be an additive monoid and let $a\in M$. Then $a$ lies in the set of additive conjugates of $a$.
+\end{lemma}
+
+\begin{lemma}\label{conjugates-of-set}
+Let $G$ be a group, let $A\subseteq G$ and let $a\in A$. Then $a$ lies in the set of conjugates of elements of $A$.
+\end{lemma}
+
+\begin{lemma}\label{add-conjugates-of-set}
+Let $G$ be an additive group, let $A\subseteq G$ and let $a\in A$. Then $a$ lies in the set of additive conjugates of elements of $A$.
+\end{lemma}
+
+\begin{lemma}\label{self-inverse}
+Let $G$ be a group and let $a\in G$. If $a$ is self-inverse, then $a^{-1}=a$.
+\end{lemma}
+
+\begin{lemma}\label{self-negative}
+Let $G$ be an additive group and let $a\in G$. If $a$ is additively self-inverse, then $-a=a$.
+\end{lemma}
+
+\begin{lemma}\label{star-projection}
+Let $M$ be a star monoid and let $p\in M$. If $p$ is a star projection, then $p$ is idempotent.
+\end{lemma}
+
+\begin{lemma}\label{add-irreducible}
+Let $M$ be an additive monoid and let $p\in M$. If $p$ is additively irreducible, then $p$ is not an additive unit.
+\end{lemma}
+
+\begin{lemma}\label{proper-divisor}
+Let $M$ be a GCD monoid and let $a,b\in M$. If $a$ is a proper divisor of $b$, then $a\ne 0$.
+\end{lemma}
+
+\begin{lemma}\label{odd-map}
+Let $G$ and $H$ be additive groups and let $f\colon G\to H$ be an odd map. Let $x\in G$. Then $f(-x)=-f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{even-map}
+Let $G$ be an additive group, let $X$ be a set and let $f\colon G\to X$ be an even map. Let $x\in G$. Then $f(-x)=f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{antiperiodic}
+Let $G$ and $H$ be additive groups, let $f\colon G\to H$ be a map and let $c,x\in G$. If $f$ is antiperiodic with antiperiod $c$, then $f(x+c)=-f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{mul-support}
+Let $X$ be a set, let $M$ be a monoid, let $f\colon X\to M$ be a map and let $x\in X$. If $x$ lies in the multiplicative support of $f$, then $f(x)\ne 1$.
+\end{lemma}
+
+\begin{lemma}\label{finite-support}
+Let $X$ be a finite set, let $M$ be an additive monoid and let $f\colon X\to M$ be a map. Then $f$ has finite support.
+\end{lemma}
+
+\begin{lemma}\label{finite-mul-support}
+Let $X$ be a finite set, let $M$ be a monoid and let $f\colon X\to M$ be a map. Then $f$ has finite multiplicative support.
+\end{lemma}
+
+\begin{lemma}\label{nonarchimedean}
+Let $G$ be an additive monoid, let $R$ be a linearly ordered set and let $f\colon G\to R$ be a nonarchimedean map. Let $x,y\in G$. Then $f(x+y)\le f(x)$ or $f(x+y)\le f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{absolute-value}
+Let $R$ be a semiring, let $S$ be an ordered semiring and let $f\colon R\to S$ be an absolute value. Let $x,y\in R$. Then $f(xy)=f(x)f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{solid-closure}
+Let $G$ be a lattice-ordered additive abelian group, let $A\subseteq G$ and let $a\in A$. Then $a$ lies in the solid closure of $A$.
+\end{lemma}
+
+\begin{lemma}\label{solid-closure-solid}
+Let $G$ be a lattice-ordered additive abelian group and let $A\subseteq G$. Then the solid closure of $A$ is solid.
+\end{lemma}
+
+\begin{lemma}\label{positive-part}
+Let $G$ be a lattice-ordered additive abelian group and let $a\in G$. Then $0$ is at most the positive part of $a$.
+\end{lemma}
+
+\begin{lemma}\label{negative-part}
+Let $G$ be a lattice-ordered additive abelian group and let $a\in G$. Then $0$ is at most the negative part of $a$.
+\end{lemma}
+
+\begin{lemma}\label{round-zero}
+Let $R$ be a floor ring. Then the nearest integer to $0$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{nat-floor}
+Let $R$ be a floor semiring and let $x\in R$. Then $0$ is at most the floor of $x$.
+\end{lemma}
+
+\begin{lemma}\label{nat-ceil}
+Let $R$ be a floor semiring and let $x\in R$. Then $0$ is at most the ceiling of $x$.
+\end{lemma}
+
+\begin{lemma}\label{kleene-star}
+Let $K$ be a Kleene algebra and let $a\in K$. Then $a$ is at most the Kleene star of $a$.
+\end{lemma}
+
+\begin{lemma}\label{kleene-star-idem}
+Let $K$ be a Kleene algebra and let $a\in K$. Then the Kleene star of the Kleene star of $a$ is the Kleene star of $a$.
+\end{lemma}
+
+\end{document}

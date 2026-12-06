@@ -1,0 +1,115 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment B, round 2: euclidean domains and more classes: greatest common divisors, quotients and remainders, normalization, involutive and distributive negation, cancellative and Dedekind-finite monoids, Lie ring modules, additive actions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Euclidean domains and more classes}
+
+\begin{lemma}\label{eucl-gcd}
+Let $R$ be a euclidean domain and let $a\in R$. Then the greatest common divisor of $a$ and $0$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{eucl-lcm}
+Let $R$ be a euclidean domain and let $a\in R$. Then the least common multiple of $a$ and $0$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{eucl-quotient}
+Let $R$ be a euclidean domain and let $a\in R$ with $a\ne 0$. Then the quotient of $a$ on division by $a$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{eucl-remainder}
+Let $R$ be a euclidean domain and let $a\in R$. Then the remainder of $a$ on division by $a$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{normalize-idem}
+Let $M$ be a normalization monoid and let $a\in M$. Then the normalization of the normalization of $a$ is the normalization of $a$.
+\end{lemma}
+
+\begin{lemma}\label{involutive-neg}
+Let $X$ be a set with an involutive negation and let $a\in X$. Then $-(-a)=a$.
+\end{lemma}
+
+\begin{lemma}\label{involutive-inv}
+Let $X$ be a set with an involutive inversion and let $a\in X$. Then $(a^{-1})^{-1}=a$.
+\end{lemma}
+
+\begin{lemma}\label{distrib-neg}
+Let $M$ be a monoid with distributive negation and let $a,b\in M$. Then $(-a)b=-(ab)$.
+\end{lemma}
+
+\begin{lemma}\label{normalized-gcd}
+Let $M$ be a normalized GCD monoid and let $a,b\in M$. Then the greatest common divisor of $a$ and $b$ is the greatest common divisor of $b$ and $a$.
+\end{lemma}
+
+\begin{lemma}\label{strong-normalization}
+Let $M$ be a strong normalization monoid and let $a\in M$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{strongly-normalized-gcd}
+Let $M$ be a strongly normalized GCD monoid and let $a\in M$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{left-cancel}
+Let $M$ be a left cancellative monoid and let $a,b,c\in M$ with $ab=ac$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{right-cancel}
+Let $M$ be a right cancellative monoid and let $a,b,c\in M$ with $ba=ca$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{cancel-comm}
+Let $M$ be a cancellative commutative monoid and let $a,b,c\in M$ with $ab=ac$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{add-right-cancel}
+Let $M$ be a right cancellative additive monoid and let $a,b,c\in M$ with $b+a=c+a$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{add-cancel}
+Let $M$ be a cancellative additive monoid and let $a,b,c\in M$ with $a+b=a+c$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{dedekind-finite}
+Let $M$ be a Dedekind-finite monoid and let $a,b\in M$ with $ab=1$. Then $ba=1$.
+\end{lemma}
+
+\begin{lemma}\label{add-dedekind-finite}
+Let $M$ be a Dedekind-finite additive monoid and let $a,b\in M$ with $a+b=0$. Then $b+a=0$.
+\end{lemma}
+
+\begin{lemma}\label{mul-archimedean}
+Let $M$ be a multiplicatively archimedean ordered commutative monoid and let $a\in M$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{formally-real}
+Let $R$ be a formally real ring and let $a\in R$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{mixed-char}
+Let $R$ be a commutative ring of mixed characteristic $5$ and let $a\in R$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{nilpotent-lie-module}
+Let $L$ be a Lie ring and let $M$ be a nilpotent Lie ring module over $L$. Let $x\in M$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{trivial-lie-module}
+Let $L$ be a Lie ring and let $M$ be a trivial Lie ring module over $L$. Let $x\in M$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{transitive-add-action}
+Let $G$ be an additive group and let $X$ be a transitive additive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{faithful-add-action}
+Let $G$ be an additive group and let $X$ be a faithful additive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\end{document}
