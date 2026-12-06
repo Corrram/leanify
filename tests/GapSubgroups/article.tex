@@ -1,0 +1,103 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment D, round 2: more classes of groups, blocks of actions, complements, cosets and numbers of a group.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Groups, blocks, complements and cosets}
+
+\begin{lemma}\label{coxeter}
+Let $G$ be a Coxeter group and let $g\in G$. Then $g\cdot 1=g$.
+\end{lemma}
+
+\begin{lemma}\label{torsion}
+Let $G$ be a torsion group and let $g\in G$. Then $g$ is of finite order.
+\end{lemma}
+
+\begin{lemma}\label{addtorsion}
+Let $G$ be a torsion additive group and let $g\in G$. Then $g$ is of finite additive order.
+\end{lemma}
+
+\begin{lemma}\label{virtnil}
+Let $G$ be a nilpotent group. Then $G$ is virtually nilpotent.
+\end{lemma}
+
+\begin{lemma}\label{virtnil2}
+Let $G$ be a virtually nilpotent group and let $g\in G$. Then $g\cdot 1=g$.
+\end{lemma}
+
+\begin{lemma}\label{virtcycadd}
+Let $G$ be a virtually cyclic additive group and let $g\in G$. Then $g+0=g$.
+\end{lemma}
+
+\begin{lemma}\label{freeadd}
+Let $G$ be a free additive group and let $g\in G$. Then $g+0=g$.
+\end{lemma}
+
+\begin{lemma}\label{klein}
+Let $G$ be an additive Klein four-group and let $g\in G$. Then $g+g=0$.
+\end{lemma}
+
+\begin{lemma}\label{finexp}
+Let $G$ be a finite group. Then $G$ is of finite exponent.
+\end{lemma}
+
+\begin{lemma}\label{finexpadd}
+Let $G$ be a finite additive group. Then $G$ is of finite exponent.
+\end{lemma}
+
+\begin{lemma}\label{quasiprim}
+Let $G$ be a group, let $X$ be a quasi-preprimitive action set over $G$ and let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{fixedblock}
+Let $G$ be a group, let $X$ be an action set over $G$ and let $B\subseteq X$ be a fixed block. Then $B$ is an invariant block.
+\end{lemma}
+
+\begin{lemma}\label{trivblock}
+Let $G$ be a group, let $X$ be an action set over $G$ and let $B\subseteq X$ be a trivial block. Then $B$ is a block.
+\end{lemma}
+
+\begin{lemma}\label{radical}
+Let $M$ be a commutative monoid and let $a\in M$ be invertible. Then $a$ is radical.
+\end{lemma}
+
+\begin{lemma}\label{complement}
+Let $G$ be a group and let $S,T\subseteq G$. If $S$ is complementary to $T$, then $S$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{addcomplement}
+Let $G$ be an additive group and let $S,T\subseteq G$. If $S$ is complementary to $T$, then $T$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{semilinear}
+Let $M$ be an additive commutative monoid, let $A\subseteq M$ be semilinear and let $B\subseteq M$ be semilinear. Then $A\cup B$ is semilinear.
+\end{lemma}
+
+\begin{lemma}\label{leftcoset}
+Let $G$ be a group, let $S\subseteq G$ and let $a\in G$. Then $a$ is left coset equivalent to $a$ modulo $S$.
+\end{lemma}
+
+\begin{lemma}\label{rightcoset}
+Let $G$ be a group, let $S\subseteq G$ and let $a,b\in G$. If $a$ is right coset equivalent to $b$ modulo $S$, then $b$ is right coset equivalent to $a$ modulo $S$.
+\end{lemma}
+
+\begin{lemma}\label{commprob}
+Let $G$ be a finite abelian group. Then the commuting probability of $G$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{commprob2}
+Let $G$ be a finite group. Then the commuting probability of $G$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{freerank}
+Let $G$ be a finite abelian group. Then the free rank of $G$ equals $0$.
+\end{lemma}
+
+\end{document}

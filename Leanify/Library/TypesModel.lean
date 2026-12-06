@@ -350,6 +350,44 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 -- (the imports of segment C are written above this line; nothing else is written here)
 -- «SegD: imports» (after this line)
+import Mathlib.FieldTheory.Differential.Basic
+import Mathlib.FieldTheory.FinTrdeg
+import Mathlib.FieldTheory.Galois.Abelian
+import Mathlib.FieldTheory.Minpoly.IsConjRoot
+import Mathlib.GroupTheory.CommutingProbability
+import Mathlib.GroupTheory.Complement
+import Mathlib.GroupTheory.Coset.Basic
+import Mathlib.GroupTheory.Coxeter.Basic
+import Mathlib.GroupTheory.DoubleCoset
+import Mathlib.GroupTheory.GroupAction.Defs
+import Mathlib.GroupTheory.SpecificGroups.KleinFour
+import Mathlib.GroupTheory.Torsion
+import Mathlib.LinearAlgebra.Dimension.RankNullity
+import Mathlib.LinearAlgebra.Span.Defs
+import Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs
+import Mathlib.NumberTheory.NumberField.CMField
+import Mathlib.NumberTheory.NumberField.ClassNumber
+import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+import Mathlib.NumberTheory.NumberField.House
+import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+import Mathlib.NumberTheory.NumberField.Units.Basic
+import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+import Mathlib.NumberTheory.NumberField.Units.Regulator
+import Mathlib.RingTheory.Algebraic.StronglyTranscendental
+import Mathlib.RingTheory.Bialgebra.Primitive
+import Mathlib.RingTheory.Binomial
+import Mathlib.RingTheory.Derivation.DifferentialRing
+import Mathlib.RingTheory.Etale.StandardEtale
+import Mathlib.RingTheory.FiniteLength
+import Mathlib.RingTheory.Ideal.GoingDown
+import Mathlib.RingTheory.Ideal.HasGoingUp
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.AlmostIntegral
+import Mathlib.RingTheory.KrullDimension.Basic
+import Mathlib.RingTheory.Lasker
+import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
+import Mathlib.RingTheory.SimpleModule.Isotypic
+import Mathlib.RingTheory.Smooth.StandardSmooth
 import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.PicardGroup
@@ -1314,6 +1352,57 @@ abbrev nonunitsOf (α : Type) [Monoid α] : Set α := nonunits α
 /-- A block, and the fixed points, of an action of a group on a set. -/
 abbrev IsBlockOf {α : Type} (β : Type) [Group β] [MulAction β α] (B : Set α) : Prop := MulAction.IsBlock β B
 abbrev fixedPointsOf (α β : Type) [Group β] [MulAction β α] : Set α := MulAction.fixedPoints β α
+
+
+/-! (round 2) Elements of an algebra over the ring of its scalars. -/
+abbrev IsConjRootOver {α : Type} (β : Type) [CommRing β] [Ring α] [Algebra β α] (x y : α) : Prop := IsConjRoot β x y
+abbrev IsStronglyTranscendentalOver {α : Type} (β : Type) [CommRing β] [CommRing α] [Algebra β α] (x : α) : Prop :=
+  IsStronglyTranscendental β x
+abbrev IsAlmostIntegralOver {α : Type} (β : Type) [CommRing β] [CommRing α] [Algebra β α] (x : α) : Prop := IsAlmostIntegral β x
+abbrev IsPrimitiveElemOver {α : Type} (β : Type) [CommRing β] [Ring α] [Bialgebra β α] (a : α) : Prop :=
+  Bialgebra.IsPrimitiveElem β a
+noncomputable abbrev logDerivOf {α : Type} [Field α] [Differential α] (a : α) : α := Differential.logDeriv a
+abbrev KrullDimLEOf (α : Type) [CommRing α] (n : ℝ) : Prop := Ring.KrullDimLE ⌊n⌋₊ α
+/-- Numbers of a number field, as real numbers; `0` for a field that is no number field (a
+property of a type is no class that a constant of the vocabulary can ask for). -/
+noncomputable abbrev nfDiscrOf (α : Type) [Field α] : ℝ :=
+  open Classical in if h : NumberField α then ((@NumberField.discr α _ h : ℤ) : ℝ) else 0
+noncomputable abbrev nfUnitRankOf (α : Type) [Field α] : ℝ :=
+  open Classical in if h : NumberField α then ((@NumberField.Units.rank α _ h : ℕ) : ℝ) else 0
+noncomputable abbrev nfRealPlacesOf (α : Type) [Field α] : ℝ :=
+  open Classical in if h : NumberField α then ((@NumberField.InfinitePlace.nrRealPlaces α _ h : ℕ) : ℝ) else 0
+noncomputable abbrev nfComplexPlacesOf (α : Type) [Field α] : ℝ :=
+  open Classical in if h : NumberField α then ((@NumberField.InfinitePlace.nrComplexPlaces α _ h : ℕ) : ℝ) else 0
+noncomputable abbrev nfRegulatorOf (α : Type) [Field α] : ℝ :=
+  open Classical in if h : NumberField α then @NumberField.Units.regulator α _ h else 0
+noncomputable abbrev nfTorsionOrderOf (α : Type) [Field α] : ℝ :=
+  open Classical in if NumberField α then ((NumberField.Units.torsionOrder α : ℕ) : ℝ) else 0
+noncomputable abbrev nfHouseOf {α : Type} [Field α] (x : α) : ℝ :=
+  open Classical in if h : NumberField α then @NumberField.house α _ h x else 0
+noncomputable abbrev nfClassNumberOf (α : Type) [Field α] : ℝ :=
+  open Classical in if h : NumberField α then ((@NumberField.classNumber α _ h : ℕ) : ℝ) else 0
+noncomputable abbrev nilpotencyIndexOf {α : Type} [Monoid α] [Zero α] (x : α) : ℝ := (nilpotencyClass x : ℝ)
+abbrev IsRadicalElem {α : Type} [Monoid α] (y : α) : Prop := IsRadical y
+/-- Subsets of a group, cosets, and numbers of a group. -/
+abbrev IsComplementOf {α : Type} [Group α] (S T : Set α) : Prop := Subgroup.IsComplement S T
+abbrev IsAddComplementOf {α : Type} [AddGroup α] (S T : Set α) : Prop := AddSubgroup.IsComplement S T
+abbrev doubleCosetOf {α : Type} [Mul α] (a : α) (s t : Set α) : Set α := DoubleCoset.doubleCoset a s t
+abbrev LeftCosetEquivalenceOf {α : Type} [Mul α] (s : Set α) (a b : α) : Prop := LeftCosetEquivalence s a b
+abbrev RightCosetEquivalenceOf {α : Type} [Mul α] (s : Set α) (a b : α) : Prop := RightCosetEquivalence s a b
+noncomputable abbrev commProbOf (α : Type) [Mul α] : ℝ := (commProb α : ℝ)
+noncomputable abbrev freeRankOf (α : Type) [CommGroup α] : ℝ :=
+  open Classical in if h : Group.FG α then ((@CommGroup.freeRank α _ h : ℕ) : ℝ) else 0
+abbrev IsSemilinearSetOf {α : Type} [AddCommMonoid α] (s : Set α) : Prop := IsSemilinearSet s
+/-- Blocks and fixed points of an action. -/
+abbrev IsTrivialBlockOf {α : Type} (B : Set α) : Prop := MulAction.IsTrivialBlock B
+abbrev IsFixedBlockOf {α : Type} (β : Type) [Group β] [MulAction β α] (B : Set α) : Prop := MulAction.IsFixedBlock β B
+abbrev IsInvariantBlockOf {α : Type} (β : Type) [Group β] [MulAction β α] (B : Set α) : Prop := MulAction.IsInvariantBlock β B
+abbrev addFixedPointsOf (α β : Type) [AddMonoid β] [AddAction β α] : Set α := AddAction.fixedPoints β α
+abbrev IsAddFixedBlockOf {α : Type} (β : Type) [AddMonoid β] [AddAction β α] (B : Set α) : Prop := AddAction.IsFixedBlock β B
+abbrev IsAddInvariantBlockOf {α : Type} (β : Type) [AddMonoid β] [AddAction β α] (B : Set α) : Prop :=
+  AddAction.IsInvariantBlock β B
+/-- A commutative ring that is integrally closed in a commutative algebra over it. -/
+abbrev IsIntegrallyClosedInOf (α β : Type) [CommRing α] [CommRing β] [Algebra α β] : Prop := IsIntegrallyClosedIn α β
 
 -- (end of segment D)
 

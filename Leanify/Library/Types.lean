@@ -2434,19 +2434,203 @@ namespace SegD
 def K0 : Nat := SegC.K0 + SegC.classes.length
 def C0 : Nat := SegC.C0 + SegC.table.length
 -- «SegD: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  { name := w!"differential ring", lean := w!"Differential", needs := [11] }, -- K0 + 0
+  { name := w!"binomial ring", lean := w!"BinomialRing", needs := [11] }, -- K0 + 1
+  { name := w!"CM field", lean := w!"NumberField.IsCMField", needs := [12, 58], prop := true }, -- K0 + 2
+  { name := w!"rank-nullity theorem", lean := w!"HasRankNullity", needs := [10], prop := true }, -- K0 + 3
+  { name := w!"prevaluation ring", lean := w!"PreValuationRing", needs := [0], prop := true }, -- K0 + 4
+  { name := w!"finite Krull dimension", lean := w!"FiniteRingKrullDim", needs := [11], prop := true }, -- K0 + 5
+  { name := w!"well-founded divisibility", lean := w!"WfDvdMonoid", needs := [11], prop := true }, -- K0 + 6
+  { name := w!"Coxeter group", lean := w!"IsCoxeterGroup", needs := [4], prop := true }, -- K0 + 7
+  { name := w!"torsion monoid", lean := w!"IsMulTorsion", needs := [3], prop := true }, -- K0 + 8
+  { name := w!"torsion additive monoid", lean := w!"IsAddTorsion", needs := [167], prop := true }, -- K0 + 9
+  { name := w!"virtually nilpotent", lean := w!"Group.IsVirtuallyNilpotent", needs := [4], prop := true }, -- K0 + 10
+  { name := w!"virtually nilpotent additive group", lean := w!"AddGroup.IsVirtuallyNilpotent", needs := [168], prop := true }, -- K0 + 11
+  { name := w!"virtually cyclic additive group", lean := w!"AddGroup.IsVirtuallyAddCyclic", needs := [168], prop := true }, -- K0 + 12
+  { name := w!"free additive group", lean := w!"IsFreeAddGroup", needs := [168], prop := true }, -- K0 + 13
+  { name := w!"additive Klein four-group", lean := w!"IsAddKleinFour", needs := [168], prop := true }, -- K0 + 14
+  { name := w!"finite exponent", lean := w!"Monoid.ExponentExists", needs := [3], prop := true }, -- K0 + 15
+  { name := w!"finite additive exponent", lean := w!"AddMonoid.ExponentExists", needs := [167], prop := true }, -- K0 + 16
+  { name := w!"abelian extension", lean := w!"IsAbelianGalois", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true }, -- K0 + 17
+  { name := w!"standard smooth algebra", lean := w!"Algebra.IsStandardSmooth", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 18
+  { name := w!"standard etale algebra", lean := w!"Algebra.IsStandardEtale", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 19
+  { name := w!"going down", lean := w!"Algebra.HasGoingDown", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 20
+  { name := w!"going up", lean := w!"Algebra.HasGoingUp", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 21
+  { name := w!"geometrically reduced algebra", lean := w!"Algebra.IsGeometricallyReduced", args := [.par 1], needs := [37], argNeeds := [11], prop := true }, -- K0 + 22
+  { name := w!"finite transcendence degree", lean := w!"FinTrdeg", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true }, -- K0 + 23
+  { name := w!"unramified at the infinite places", lean := w!"IsUnramifiedAtInfinitePlaces", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true }, -- K0 + 24
+  { name := w!"module of finite length", lean := w!"IsFiniteLength", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 25
+  { name := w!"isotypic module", lean := w!"IsIsotypic", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 26
+  { name := w!"Lasker module", lean := w!"IsLasker", args := [.par 1], needs := [35], argNeeds := [11], prop := true }, -- K0 + 27
+  { name := w!"principal module", lean := w!"Module.IsPrincipal", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 28
+  { name := w!"quasi-preprimitive action", lean := w!"MulAction.IsQuasiPreprimitive", args := [.par 1], needs := [178], argNeeds := [4], prop := true }, -- K0 + 29
+  { name := w!"quasi-preprimitive additive action", lean := w!"AddAction.IsQuasiPreprimitive", args := [.par 1], needs := [SegB1.K0 + 54], argNeeds := [168], prop := true } -- K0 + 30
+]
 -- «SegD: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{ConjRoot}", w!"Leanify.Types.IsConjRootOver", [cls 11 Q, cls 10, clsOver 37 Q]), -- C0 + 0
+  (P ⟶ .prop, w!"\\operatorname{StronglyTranscendental}", w!"Leanify.Types.IsStronglyTranscendentalOver", [cls 11 Q, cls 11, clsOver 37 Q]), -- C0 + 1
+  (P ⟶ .prop, w!"\\operatorname{AlmostIntegral}", w!"Leanify.Types.IsAlmostIntegralOver", [cls 11 Q, cls 11, clsOver 37 Q]), -- C0 + 2
+  (P ⟶ .prop, w!"\\operatorname{Primitive}", w!"Leanify.Types.IsPrimitiveElemOver", [cls 11 Q, cls 10, clsOver 236 Q]), -- C0 + 3
+  (P ⟶ P, w!"\\operatorname{logDeriv}", w!"Leanify.Types.logDerivOf", [cls 12, cls (K0 + 0)]), -- C0 + 4
+  (.real ⟶ .prop, w!"\\operatorname{KrullDimLE}", w!"Leanify.Types.KrullDimLEOf", [cls 11]), -- C0 + 5
+  (.real, w!"\\operatorname{disc}", w!"Leanify.Types.nfDiscrOf", [cls 12]), -- C0 + 6
+  (.real, w!"\\operatorname{unitRank}", w!"Leanify.Types.nfUnitRankOf", [cls 12]), -- C0 + 7
+  (.real, w!"r_1", w!"Leanify.Types.nfRealPlacesOf", [cls 12]), -- C0 + 8
+  (.real, w!"r_2", w!"Leanify.Types.nfComplexPlacesOf", [cls 12]), -- C0 + 9
+  (.real, w!"\\operatorname{Reg}", w!"Leanify.Types.nfRegulatorOf", [cls 12]), -- C0 + 10
+  (.real, w!"w", w!"Leanify.Types.nfTorsionOrderOf", [cls 12]), -- C0 + 11
+  (P ⟶ .real, w!"\\operatorname{house}", w!"Leanify.Types.nfHouseOf", [cls 12]), -- C0 + 12
+  (.real, w!"h", w!"Leanify.Types.nfClassNumberOf", [cls 12]), -- C0 + 13
+  (P ⟶ .real, w!"\\operatorname{nilpotencyIndex}", w!"Leanify.Types.nilpotencyIndexOf", [cls 3, cls 7]), -- C0 + 14
+  (P ⟶ .prop, w!"\\operatorname{RadicalElement}", w!"Leanify.Types.IsRadicalElem", [cls 3]), -- C0 + 15
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Complement}", w!"Leanify.Types.IsComplementOf", [cls 4]), -- C0 + 16
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Complement}", w!"Leanify.Types.IsAddComplementOf", [cls 168]), -- C0 + 17
+  (P ⟶ SP ⟶ SP ⟶ SP, w!"\\operatorname{doubleCoset}", w!"Leanify.Types.doubleCosetOf", [cls 0]), -- C0 + 18
+  (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{LeftCosetEquivalent}", w!"Leanify.Types.LeftCosetEquivalenceOf", [cls 0]), -- C0 + 19
+  (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{RightCosetEquivalent}", w!"Leanify.Types.RightCosetEquivalenceOf", [cls 0]), -- C0 + 20
+  (.real, w!"\\operatorname{commProb}", w!"Leanify.Types.commProbOf", [cls 0]), -- C0 + 21
+  (.real, w!"\\operatorname{freeRank}", w!"Leanify.Types.freeRankOf", [cls 5]), -- C0 + 22
+  (SP ⟶ .prop, w!"\\operatorname{Semilinear}", w!"Leanify.Types.IsSemilinearSetOf", [cls 169]), -- C0 + 23
+  (SP ⟶ .prop, w!"\\operatorname{TrivialBlock}", w!"Leanify.Types.IsTrivialBlockOf", []), -- C0 + 24
+  (SP ⟶ .prop, w!"\\operatorname{FixedBlock}", w!"Leanify.Types.IsFixedBlockOf", [cls 4 Q, clsOver 178 Q]), -- C0 + 25
+  (SP ⟶ .prop, w!"\\operatorname{InvariantBlock}", w!"Leanify.Types.IsInvariantBlockOf", [cls 4 Q, clsOver 178 Q]), -- C0 + 26
+  (SP, w!"\\operatorname{Fix}", w!"Leanify.Types.addFixedPointsOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]), -- C0 + 27
+  (SP ⟶ .prop, w!"\\operatorname{FixedBlock}", w!"Leanify.Types.IsAddFixedBlockOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]), -- C0 + 28
+  (SP ⟶ .prop, w!"\\operatorname{InvariantBlock}", w!"Leanify.Types.IsAddInvariantBlockOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]), -- C0 + 29
+  (.prop, w!"\\operatorname{IntegrallyClosedIn}", w!"Leanify.Types.IsIntegrallyClosedInOf", [cls 11, cls 11 Q, clsOver 37 P Q]) -- C0 + 30
+]
 -- «SegD: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"differential ring" phrase!"differential rings" [11, K0 + 0] "a commutative ring with a derivation (Mathlib `Differential`)",
+  kind phrase!"differential field" phrase!"differential fields" [12, K0 + 0] "a field with a derivation (Mathlib `Field`, `Differential`)",
+  kind phrase!"binomial ring" phrase!"binomial rings" [11, K0 + 1] "a commutative ring in which `a (a - 1) ⋯ (a - n + 1)` is divisible by `n!`, with the quotient (Mathlib `BinomialRing`)",
+  kind phrase!"cm field" phrase!"cm fields" [12, 58, 103, K0 + 2] "a number field that is a totally complex quadratic extension of its maximal real subfield (Mathlib `NumberField.IsCMField`)",
+  kind phrase!"prevaluation ring" phrase!"prevaluation rings" [11, K0 + 4] "a commutative ring in which of any two elements one divides the other (Mathlib `PreValuationRing`)",
+  kind phrase!"coxeter group" phrase!"coxeter groups" [4, K0 + 7] "a group that has a presentation by reflections and the orders of their products (Mathlib `IsCoxeterGroup`)",
+  kind phrase!"torsion group" phrase!"torsion groups" [4, K0 + 8] "a group in which every element has finite order (Mathlib `IsMulTorsion`)",
+  kind phrase!"torsion monoid" phrase!"torsion monoids" [3, K0 + 8] "a monoid in which every element has finite order (Mathlib `IsMulTorsion`)",
+  kind phrase!"torsion additive group" phrase!"torsion additive groups" [168, K0 + 9] "an additive group in which every element has finite additive order (Mathlib `IsAddTorsion`)",
+  kind phrase!"torsion additive monoid" phrase!"torsion additive monoids" [167, K0 + 9] "(Mathlib `IsAddTorsion`)",
+  kind phrase!"free additive group" phrase!"free additive groups" [168, K0 + 13] "an additive group that is free on a set of generators (Mathlib `IsFreeAddGroup`)",
+  kind phrase!"additive klein four-group" phrase!"additive klein four-groups" [168, K0 + 14] "an additive group with four elements, all of order at most two (Mathlib `IsAddKleinFour`)",
+  { kindOf phrase!"abelian extension" phrase!"abelian extensions" [cls 12, clsOver 37 Q, clsOver (K0 + 17) Q] "of a field `K` of the article: a Galois extension with an abelian Galois group (Mathlib `IsAbelianGalois K L`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"abelian galois extension" phrase!"abelian galois extensions" [cls 12, clsOver 37 Q, clsOver (K0 + 17) Q] "as `abelian extension`" with arg := some ([w!"of", w!"over"], .kind 1, .tt) }
+]
 -- «SegD: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  { phrase := phrase!"with the rank-nullity theorem", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 3))),
+    doc := "of a ring: `rank N + rank (M / N) = rank M` for every submodule `N` of a module `M` (Mathlib `HasRankNullity`)" },
+  { phrase := phrase!"of finite krull dimension", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 5))),
+    doc := "of a commutative ring: the lengths of its chains of prime ideals are bounded (Mathlib `FiniteRingKrullDim`)" },
+  kindNum phrase!"of krull dimension at most $v$" (.app (.constAt (C0 + 5) [P]) (.loc 1))
+    "of a commutative ring: every chain of prime ideals has at most `n` strict inclusions (Mathlib `Ring.KrullDimLE n R`, `n` a natural number)",
+  { phrase := phrase!"with well-founded divisibility", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 6))),
+    doc := "of a commutative ring or monoid with zero: strict divisibility is well-founded (Mathlib `WfDvdMonoid`)" },
+  kindAdj phrase!"virtually nilpotent" (K0 + 10) "of a group: a nilpotent subgroup has finite index (Mathlib `Group.IsVirtuallyNilpotent`)",
+  kindAdj phrase!"virtually nilpotent" (K0 + 11) "of an additive group (Mathlib `AddGroup.IsVirtuallyNilpotent`)",
+  kindAdj phrase!"virtually cyclic" (K0 + 12) "of an additive group (Mathlib `AddGroup.IsVirtuallyAddCyclic`)",
+  { phrase := phrase!"of finite exponent", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 15))),
+    doc := "of a group or a monoid: some `n > 0` has `gⁿ = 1` for all `g` (Mathlib `Monoid.ExponentExists`)" },
+  { phrase := phrase!"of finite exponent", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 16))),
+    doc := "of an additive group or monoid: some `n > 0` has `n • g = 0` for all `g` (Mathlib `AddMonoid.ExponentExists`)" },
+  { phrase := phrase!"standard smooth", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 18) Q)),
+    doc := "of a commutative algebra: it has a presentation whose Jacobian is invertible (Mathlib `Algebra.IsStandardSmooth R S`)" },
+  { phrase := phrase!"standard etale", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 19) Q)),
+    doc := "of a commutative algebra, also `standard étale`: of the form `(R[X]/f)_g` with `f` monic and `f′` invertible (Mathlib `Algebra.IsStandardEtale R S`)" },
+  { phrase := phrase!"standard étale", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 19) Q)),
+    doc := "as `standard etale`" },
+  { phrase := phrase!"with going down", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 20) Q)),
+    doc := "of a commutative algebra: prime ideals lie over the smaller primes of a prime below (Mathlib `Algebra.HasGoingDown R S`)" },
+  { phrase := phrase!"with going up", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 21) Q)),
+    doc := "of a commutative algebra: prime ideals lie over the larger primes of a prime below (Mathlib `Algebra.HasGoingUp R S`)" },
+  { phrase := phrase!"geometrically reduced", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 22) Q)),
+    doc := "of an algebra over a commutative ring: its base change to the algebraic closure of every residue field is reduced (Mathlib `Algebra.IsGeometricallyReduced R A`)" },
+  { phrase := phrase!"of finite transcendence degree", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 23) Q)),
+    doc := "of an extension of fields (Mathlib `FinTrdeg K L`)" },
+  { phrase := phrase!"unramified at the infinite places", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 24) Q)),
+    doc := "of an extension of number fields: no real place of the base becomes complex (Mathlib `IsUnramifiedAtInfinitePlaces K L`)" },
+  { phrase := phrase!"of finite length", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 25) Q)),
+    doc := "of a module: it has a finite composition series (Mathlib `IsFiniteLength R M`)" },
+  { phrase := phrase!"isotypic", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 26) Q)),
+    doc := "of a module: all its simple submodules are isomorphic (Mathlib `IsIsotypic R M`)" },
+  { phrase := phrase!"lasker", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 27) Q)),
+    doc := "of a module over a commutative ring: every submodule is a finite intersection of primary submodules (Mathlib `IsLasker R M`)" },
+  { phrase := phrase!"principal", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 28) Q)),
+    doc := "of a module: generated by one element (Mathlib `Module.IsPrincipal R M`)" },
+  { phrase := phrase!"quasi-preprimitive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 29) Q)),
+    doc := "of a set with an action of a group: every normal subgroup acts trivially or transitively, and the action is transitive (Mathlib `MulAction.IsQuasiPreprimitive G X`)" },
+  { phrase := phrase!"quasi-preprimitive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 30) Q)),
+    doc := "of a set with an action of an additive group (Mathlib `AddAction.IsQuasiPreprimitive G X`)" },
+  kindRel phrase!"integrally closed in $v$" (C0 + 30) "of a commutative ring and a commutative algebra over it: every element of the algebra that is integral over the ring is in the ring (Mathlib `IsIntegrallyClosedIn R A`)"
+]
 -- «SegD: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  subsetNoun phrase!"trivial block" phrase!"trivial blocks" (k1 (C0 + 24)) "of a set with an action: a subset with at most one element, or the whole set (Mathlib `MulAction.IsTrivialBlock`, `AddAction.IsTrivialBlock`)",
+  subsetNoun phrase!"fixed block" phrase!"fixed blocks" (kk1 (C0 + 25)) "of a set with an action of a group: a subset `B` with `g • B = B` for all `g` (Mathlib `MulAction.IsFixedBlock G B`)",
+  subsetNoun phrase!"invariant block" phrase!"invariant blocks" (kk1 (C0 + 26)) "of a set with an action of a group: a subset `B` with `g • B ⊆ B` for all `g` (Mathlib `MulAction.IsInvariantBlock G B`)",
+  subsetNoun phrase!"fixed block" phrase!"fixed blocks" (kk1 (C0 + 28)) "of a set with an action of an additive monoid (Mathlib `AddAction.IsFixedBlock G B`)",
+  subsetNoun phrase!"invariant block" phrase!"invariant blocks" (kk1 (C0 + 29)) "of a set with an action of an additive monoid (Mathlib `AddAction.IsInvariantBlock G B`)"
+]
 -- «SegD: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  { phrase := phrase!"conjugate to $v$ over $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT SQ (fun _ => tt) fun _ => lamT P (fun _ => tt) fun x => app2 (lift (.constAt (C0 + 0) [P, Q])) x y,
+    doc := "of two elements of an algebra over a commutative ring: they have the same minimal polynomial over the ring (Mathlib `IsConjRoot R x y`)" },
+  { phrase := phrase!"strongly transcendental over $v$", prenominal := false, ty := P,
+    pred := close <| lamT SQ (fun _ => tt) fun _ => lamT P (fun _ => tt) fun x => app (lift (.constAt (C0 + 1) [P, Q])) x,
+    doc := "of an element of a commutative algebra (Mathlib `IsStronglyTranscendental R x`)" },
+  { phrase := phrase!"almost integral over $v$", prenominal := false, ty := P,
+    pred := close <| lamT SQ (fun _ => tt) fun _ => lamT P (fun _ => tt) fun x => app (lift (.constAt (C0 + 2) [P, Q])) x,
+    doc := "of an element of a commutative algebra: some non-zero-divisor of the ring multiplies all its powers into the ring (Mathlib `IsAlmostIntegral R x`)" },
+  elemAdj phrase!"primitive" (kk1 (C0 + 3)) "of an element of a bialgebra: its comultiplication is `a ⊗ 1 + 1 ⊗ a` (Mathlib `Bialgebra.IsPrimitiveElem R a`)",
+  elemAdj phrase!"radical" (k1 (C0 + 15)) "of an element of a monoid: it divides whatever a power of it divides (Mathlib `IsRadical`)",
+  { phrase := phrase!"complementary to $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 16) s t,
+    doc := "of two subsets of a group: every element is a product `s t` of an element of the first and one of the second in exactly one way (Mathlib `Subgroup.IsComplement S T`)" },
+  { phrase := phrase!"complementary to $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 17) s t,
+    doc := "of two subsets of an additive group (Mathlib `AddSubgroup.IsComplement S T`)" },
+  preS phrase!"semilinear" (k1 (C0 + 23)) "of a subset of a commutative additive monoid: a finite union of translates of finitely generated submonoids (Mathlib `IsSemilinearSet`)",
+  { phrase := phrase!"left coset equivalent to $v$ modulo $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun b => lamT SP (fun _ => tt) fun s => lamT P (fun _ => tt) fun a => app (k2 (C0 + 19) s a) b,
+    doc := "of two elements and a subset of a set with a multiplication: `a s = b s` (Mathlib `LeftCosetEquivalence s a b`)" },
+  { phrase := phrase!"right coset equivalent to $v$ modulo $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun b => lamT SP (fun _ => tt) fun s => lamT P (fun _ => tt) fun a => app (k2 (C0 + 20) s a) b,
+    doc := "of two elements and a subset of a set with a multiplication: `s a = s b` (Mathlib `RightCosetEquivalence s a b`)" }
+]
 -- «SegD: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"logarithmic derivative of $v$", ty := P ⟶ P, value := .constAt (C0 + 4) [P],
+    doc := "of an element of a differential field: `a′ / a` (Mathlib `Differential.logDeriv`)" },
+  { name := phrase!"discriminant of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 6),
+    doc := "of a number field: the discriminant of an integral basis; `0` for a field that is no number field, as for all the numbers of a number field here (Mathlib `NumberField.discr K`)" },
+  { name := phrase!"unit rank of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 7),
+    doc := "of a number field: the rank of its group of units, `r₁ + r₂ - 1` (Mathlib `NumberField.Units.rank K`)" },
+  { name := phrase!"number of real places of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 8),
+    doc := "of a number field (Mathlib `NumberField.InfinitePlace.nrRealPlaces K`)" },
+  { name := phrase!"number of complex places of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 9),
+    doc := "of a number field (Mathlib `NumberField.InfinitePlace.nrComplexPlaces K`)" },
+  { name := phrase!"regulator of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 10),
+    doc := "of a number field (Mathlib `NumberField.Units.regulator K`)" },
+  { name := phrase!"number of roots of unity of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 11),
+    doc := "of a number field: the order of the torsion subgroup of its units (Mathlib `NumberField.Units.torsionOrder K`)" },
+  { name := phrase!"class number of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 13),
+    doc := "of a number field: the number of ideal classes of its ring of integers (Mathlib `NumberField.classNumber K`)" },
+  { name := phrase!"house of $v$", ty := P ⟶ .real, value := .constAt (C0 + 12) [P],
+    doc := "of an element of a number field: the largest absolute value of its conjugates (Mathlib `NumberField.house`)" },
+  { name := phrase!"nilpotency index of $v$", ty := P ⟶ .real, value := .constAt (C0 + 14) [P],
+    doc := "of an element of a ring or a monoid with zero: the least `k` with `xᵏ = 0`, `0` where there is none (Mathlib `nilpotencyClass`)" },
+  { name := phrase!"double coset of $v$ by $v$ and $v$", ty := P ⟶ SP ⟶ SP ⟶ SP, value := .constAt (C0 + 18) [P],
+    doc := "of an element and two subsets of a group: the products `h a k` (Mathlib `DoubleCoset.doubleCoset a H K`)" },
+  { name := phrase!"commuting probability of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 21),
+    doc := "of a finite group or set with a multiplication: the share of the pairs that commute (Mathlib `commProb`)" },
+  { name := phrase!"free rank of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 22),
+    doc := "of a finitely generated abelian group: the rank of its quotient by the torsion subgroup, `0` where the group is not finitely generated (Mathlib `CommGroup.freeRank`)" },
+  { name := phrase!"set of fixed points of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => kk (C0 + 27),
+    doc := "of a set with an action of an additive monoid: the elements that every element fixes (Mathlib `AddAction.fixedPoints G X`)" }
+]
 -- «SegD: notations»
 def methods : List Method := []
 end SegD

@@ -1442,6 +1442,20 @@ name = "GapExtensions"
 srcDir = "tests"
 globs = ["GapExtensions.+"]
 
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# rings, extensions, modules and number fields (segment D, round 2).
+name = "GapFields"
+srcDir = "tests"
+globs = ["GapFields.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# groups, blocks, complements and cosets (segment D, round 2).
+name = "GapSubgroups"
+srcDir = "tests"
+globs = ["GapSubgroups.+"]
+
 # (end of segment D)
 # «SegE: test articles» (after this line)
 
