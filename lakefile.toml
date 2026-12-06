@@ -1327,6 +1327,12 @@ globs = ["GapOrders.+"]
 
 # (end of segment B)
 # «SegC: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
+# classes of spaces as phrases of types.
+name = "GapSpaces"
+srcDir = "tests"
+globs = ["GapSpaces.+"]
 
 # (end of segment C)
 # «SegD: test articles» (after this line)

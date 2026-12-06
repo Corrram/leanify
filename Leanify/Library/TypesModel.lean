@@ -197,6 +197,17 @@ import Mathlib.Order.Max
 -- «SegB: imports» (after this line)
 -- (the imports of segment B are written above this line; nothing else is written here)
 -- «SegC: imports» (after this line)
+import Mathlib.Topology.AlexandrovDiscrete
+import Mathlib.Topology.QuasiSeparated
+import Mathlib.Topology.Algebra.GroupWithZero
+import Mathlib.Topology.Algebra.Ring.Basic
+import Mathlib.Topology.Order.Lattice
+import Mathlib.Topology.Order.OrderClosed
+import Mathlib.Topology.Connected.LocallyPathConnected
+import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
+import Mathlib.MeasureTheory.Group.Arithmetic
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 -- (the imports of segment C are written above this line; nothing else is written here)
 -- «SegD: imports» (after this line)
 -- (the imports of segment D are written above this line; nothing else is written here)

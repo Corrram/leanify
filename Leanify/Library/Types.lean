@@ -1138,13 +1138,81 @@ namespace SegC
 def K0 : Nat := SegB.K0 + SegB.classes.length
 def C0 : Nat := SegB.C0 + SegB.table.length
 -- «SegC: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  -- (round 1: continuity of operations, order and lattice topologies, properties of spaces,
+  -- measurable structures with operations)
+  { name := w!"continuous negation", lean := w!"ContinuousNeg", needs := [13, 8], prop := true },             -- K0 + 0
+  { name := w!"continuous inversion", lean := w!"ContinuousInv", needs := [13, 2], prop := true },            -- K0 + 1
+  { name := w!"continuous subtraction", lean := w!"ContinuousSub", needs := [13, 9], prop := true },          -- K0 + 2
+  { name := w!"inversion continuous away from zero", lean := w!"ContinuousInv₀", needs := [7, 2, 13], prop := true }, -- K0 + 3
+  { name := w!"separately continuous multiplication", lean := w!"SeparatelyContinuousMul", needs := [13, 0], prop := true }, -- K0 + 4
+  { name := w!"separately continuous addition", lean := w!"SeparatelyContinuousAdd", needs := [13, 6], prop := true }, -- K0 + 5
+  { name := w!"semitopological ring", lean := w!"IsSemitopologicalRing", needs := [13, 190], prop := true },  -- K0 + 6
+  { name := w!"semitopological semiring", lean := w!"IsSemitopologicalSemiring", needs := [13, 187], prop := true }, -- K0 + 7
+  { name := w!"closed upper rays", lean := w!"ClosedIciTopology", needs := [13, 32], prop := true },          -- K0 + 8
+  { name := w!"closed lower rays", lean := w!"ClosedIicTopology", needs := [13, 32], prop := true },          -- K0 + 9
+  { name := w!"continuous joins", lean := w!"ContinuousSup", needs := [13, 81], prop := true },               -- K0 + 10
+  { name := w!"continuous meets", lean := w!"ContinuousInf", needs := [13, 81], prop := true },               -- K0 + 11
+  { name := w!"topological lattice", lean := w!"TopologicalLattice", needs := [13, 81], gives := [K0 + 10, K0 + 11], prop := true }, -- K0 + 12
+  { name := w!"locally path-connected", lean := w!"LocallyPathConnectedSpace", needs := [13], prop := true }, -- K0 + 13
+  { name := w!"quasi-separated", lean := w!"QuasiSeparatedSpace", needs := [13], prop := true },              -- K0 + 14
+  { name := w!"indiscrete", lean := w!"IndiscreteTopology", needs := [13], prop := true },                    -- K0 + 15
+  { name := w!"preconnected", lean := w!"PreconnectedSpace", needs := [13], prop := true },                   -- K0 + 16
+  { name := w!"weakly locally compact", lean := w!"WeaklyLocallyCompactSpace", needs := [13], prop := true }, -- K0 + 17
+  { name := w!"Alexandrov-discrete", lean := w!"AlexandrovDiscrete", needs := [13], prop := true },           -- K0 + 18
+  { name := w!"nontrivial topology", lean := w!"NontrivialTopology", needs := [13], prop := true },           -- K0 + 19
+  { name := w!"measurable open sets", lean := w!"OpensMeasurableSpace", needs := [13, 85], prop := true },    -- K0 + 20
+  { name := w!"measurable singletons", lean := w!"MeasurableSingletonClass", needs := [85], prop := true },   -- K0 + 21
+  { name := w!"countably generated", lean := w!"MeasurableSpace.CountablyGenerated", needs := [85], prop := true }, -- K0 + 22
+  { name := w!"measurable addition", lean := w!"MeasurableAdd₂", needs := [85, 6], prop := true },            -- K0 + 23
+  { name := w!"measurable multiplication", lean := w!"MeasurableMul₂", needs := [85, 0], prop := true },      -- K0 + 24
+  { name := w!"measurable negation", lean := w!"MeasurableNeg", needs := [8, 85], prop := true },             -- K0 + 25
+  { name := w!"measurable inversion", lean := w!"MeasurableInv", needs := [2, 85], prop := true },            -- K0 + 26
+  { name := w!"measurable translations", lean := w!"MeasurableAdd", needs := [85, 6], prop := true },         -- K0 + 27
+  { name := w!"measurable multiplicative translations", lean := w!"MeasurableMul", needs := [85, 0], prop := true }] -- K0 + 28
 -- «SegC: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := []
 -- «SegC: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"topological additive group" phrase!"topological additive groups" [13, 24, 88] "an additive abelian group with a topology in which addition and negation are continuous (Mathlib `AddCommGroup`, `TopologicalSpace`, `IsTopologicalAddGroup`)",
+  kind phrase!"semitopological ring" phrase!"semitopological rings" [13, 10, K0 + 6] "a ring with a topology in which addition and negation are continuous and multiplication is continuous in each variable (Mathlib `IsSemitopologicalRing`)",
+  kind phrase!"semitopological semiring" phrase!"semitopological semirings" [13, 142, K0 + 7] "a semiring with a topology in which addition is continuous and multiplication is continuous in each variable (Mathlib `IsSemitopologicalSemiring`)",
+  kind phrase!"topological lattice" phrase!"topological lattices" [13, 81, K0 + 12] "a lattice with a topology in which the join and the meet are continuous (Mathlib `TopologicalLattice`)",
+  kind phrase!"measurable group" phrase!"measurable groups" [4, 85, K0 + 24, K0 + 26] "a group with a measurable structure in which multiplication and inversion are measurable (Mathlib `MeasurableMul₂`, `MeasurableInv`)",
+  kind phrase!"measurable additive group" phrase!"measurable additive groups" [168, 85, K0 + 23, K0 + 25] "an additive group with a measurable structure in which addition and negation are measurable (Mathlib `MeasurableAdd₂`, `MeasurableNeg`)"]
+/-- A phrase after a noun of types (`a space $X$ with closed upper rays`, `$X$ has closed upper
+rays`): the type has the class `c` too. -/
+def kindWith (p : Phrase) (c : Nat) (doc : String) : Modifier :=
+  { phrase := p, prenominal := false, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (cls c)) }
 -- «SegC: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  kindWith phrase!"with continuous negation" (K0 + 0) "of a topological space with a negation: `x ↦ -x` is continuous (Mathlib `ContinuousNeg`)",
+  kindWith phrase!"with continuous inversion" (K0 + 1) "of a topological space with an inverse: `x ↦ x⁻¹` is continuous (Mathlib `ContinuousInv`)",
+  kindWith phrase!"with continuous subtraction" (K0 + 2) "of a topological space with a subtraction: `(x, y) ↦ x - y` is continuous (Mathlib `ContinuousSub`)",
+  kindWith phrase!"with inversion continuous away from zero" (K0 + 3) "of a topological space with a zero and an inverse: `x ↦ x⁻¹` is continuous at every `x ≠ 0` (Mathlib `ContinuousInv₀`)",
+  kindWith phrase!"with separately continuous multiplication" (K0 + 4) "of a topological space with a multiplication: it is continuous in each variable (Mathlib `SeparatelyContinuousMul`)",
+  kindWith phrase!"with separately continuous addition" (K0 + 5) "of a topological space with an addition: it is continuous in each variable (Mathlib `SeparatelyContinuousAdd`)",
+  kindWith phrase!"with closed upper rays" (K0 + 8) "of a topological space with a preorder: every `[a, ∞)` is closed (Mathlib `ClosedIciTopology`)",
+  kindWith phrase!"with closed lower rays" (K0 + 9) "of a topological space with a preorder: every `(-∞, a]` is closed (Mathlib `ClosedIicTopology`)",
+  kindWith phrase!"with continuous joins" (K0 + 10) "of a lattice with a topology: `(a, b) ↦ a ⊔ b` is continuous (Mathlib `ContinuousSup`)",
+  kindWith phrase!"with continuous meets" (K0 + 11) "of a lattice with a topology: `(a, b) ↦ a ⊓ b` is continuous (Mathlib `ContinuousInf`)",
+  kindWith phrase!"with a nontrivial topology" (K0 + 19) "of a topological space: its topology is not the indiscrete one (Mathlib `NontrivialTopology`)",
+  kindWith phrase!"with measurable open sets" (K0 + 20) "of a topological space with a measurable structure: every open set is measurable (Mathlib `OpensMeasurableSpace`)",
+  kindWith phrase!"with measurable singletons" (K0 + 21) "of a measurable space: every set of one point is measurable (Mathlib `MeasurableSingletonClass`)",
+  kindWith phrase!"with measurable addition" (K0 + 23) "of a measurable space with an addition: `(x, y) ↦ x + y` is measurable (Mathlib `MeasurableAdd₂`)",
+  kindWith phrase!"with measurable multiplication" (K0 + 24) "of a measurable space with a multiplication: `(x, y) ↦ x y` is measurable (Mathlib `MeasurableMul₂`)",
+  kindWith phrase!"with measurable negation" (K0 + 25) "of a measurable space with a negation (Mathlib `MeasurableNeg`)",
+  kindWith phrase!"with measurable inversion" (K0 + 26) "of a measurable space with an inverse (Mathlib `MeasurableInv`)",
+  kindWith phrase!"with measurable translations" (K0 + 27) "of a measurable space with an addition: `x ↦ c + x` and `x ↦ x + c` are measurable for every `c` (Mathlib `MeasurableAdd`)",
+  kindWith phrase!"with measurable multiplicative translations" (K0 + 28) "of a measurable space with a multiplication: `x ↦ c x` and `x ↦ x c` are measurable for every `c` (Mathlib `MeasurableMul`)",
+  kindAdj phrase!"locally path-connected" (K0 + 13) "of a topological space: every point has a basis of path-connected neighbourhoods (Mathlib `LocallyPathConnectedSpace`)",
+  kindAdj phrase!"locally path connected" (K0 + 13) "(Mathlib `LocallyPathConnectedSpace`)",
+  kindAdj phrase!"quasi-separated" (K0 + 14) "of a topological space: the intersection of two compact open sets is compact (Mathlib `QuasiSeparatedSpace`)",
+  kindAdj phrase!"indiscrete" (K0 + 15) "of a topological space: only the empty set and the whole space are open (Mathlib `IndiscreteTopology`)",
+  kindAdj phrase!"preconnected" (K0 + 16) "of a topological space: it is not the union of two disjoint nonempty open sets; the empty space is preconnected (Mathlib `PreconnectedSpace`)",
+  kindAdj phrase!"weakly locally compact" (K0 + 17) "of a topological space: every point has a compact neighbourhood (Mathlib `WeaklyLocallyCompactSpace`)",
+  kindAdj phrase!"Alexandrov-discrete" (K0 + 18) "of a topological space: every intersection of open sets is open (Mathlib `AlexandrovDiscrete`)",
+  kindAdj phrase!"countably generated" (K0 + 22) "of a measurable space: its measurable sets are generated by countably many sets (Mathlib `MeasurableSpace.CountablyGenerated`)"]
 -- «SegC: nouns»
 def nouns : List Noun := []
 -- «SegC: modifiers»

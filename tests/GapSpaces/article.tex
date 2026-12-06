@@ -1,0 +1,145 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment C: classes of spaces as phrases of types (continuity of
+% operations, order and lattice topologies, properties of topological spaces, measurable
+% structures with operations).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of spaces}
+
+\begin{lemma}\label{continuous-neg}
+Let $G$ be a topological additive group. Then $G$ has continuous negation.
+\end{lemma}
+
+\begin{lemma}\label{continuous-inv}
+Let $G$ be a topological group. Then $G$ has continuous inversion.
+\end{lemma}
+
+\begin{lemma}\label{continuous-sub}
+Let $G$ be a topological additive group. Then $G$ has continuous subtraction.
+\end{lemma}
+
+\begin{lemma}\label{continuous-inv0}
+Let $K$ be a normed field. Then $K$ has inversion continuous away from zero.
+\end{lemma}
+
+\begin{lemma}\label{sep-continuous-mul}
+Let $M$ be a topological monoid. Then $M$ has separately continuous multiplication.
+\end{lemma}
+
+\begin{lemma}\label{sep-continuous-add}
+Let $M$ be a topological additive monoid. Then $M$ has separately continuous addition.
+\end{lemma}
+
+\begin{lemma}\label{semitopological-ring}
+Let $R$ be a topological ring. Then $R$ is a semitopological ring.
+\end{lemma}
+
+\begin{lemma}\label{semitopological-semiring}
+Let $R$ be a topological semiring. Then $R$ is a semitopological semiring.
+\end{lemma}
+
+\begin{lemma}\label{semitop-sep-mul}
+Let $R$ be a semitopological ring. Then $R$ has separately continuous multiplication.
+\end{lemma}
+
+\begin{lemma}\label{closed-ici}
+Let $X$ be an order-closed ordered topological space. Then $X$ has closed upper rays.
+\end{lemma}
+
+\begin{lemma}\label{closed-iic}
+Let $X$ be an order-closed ordered topological space. Then $X$ has closed lower rays.
+\end{lemma}
+
+\begin{lemma}\label{ici-closed}
+Let $X$ be an ordered topological space with closed upper rays and let $a\in X$. Then $[a,\infty)$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{iic-closed}
+Let $X$ be an ordered topological space with closed lower rays and let $a\in X$. Then $(-\infty,a]$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{continuous-sup}
+Let $L$ be a topological lattice. Then $L$ has continuous joins.
+\end{lemma}
+
+\begin{lemma}\label{continuous-inf}
+Let $L$ be a topological lattice. Then $L$ has continuous meets.
+\end{lemma}
+
+\begin{lemma}\label{loc-path-connected}
+Let $X$ be a locally path-connected topological space. Then $X$ is locally connected.
+\end{lemma}
+
+\begin{lemma}\label{quasi-separated}
+Let $X$ be a Hausdorff topological space. Then $X$ is quasi-separated.
+\end{lemma}
+
+\begin{lemma}\label{indiscrete-alexandrov}
+Let $X$ be an indiscrete topological space. Then $X$ is Alexandrov-discrete.
+\end{lemma}
+
+\begin{lemma}\label{discrete-alexandrov}
+Let $X$ be a discrete topological space. Then $X$ is Alexandrov-discrete.
+\end{lemma}
+
+\begin{lemma}\label{alexandrov-locally-compact}
+Let $X$ be an Alexandrov-discrete topological space. Then $X$ is locally compact.
+\end{lemma}
+
+\begin{lemma}\label{connected-preconnected}
+Let $X$ be a connected topological space. Then $X$ is preconnected.
+\end{lemma}
+
+\begin{lemma}\label{weakly-locally-compact}
+Let $X$ be a locally compact topological space. Then $X$ is weakly locally compact.
+\end{lemma}
+
+\begin{lemma}\label{nontrivial-topology}
+Let $X$ be a topological space with a nontrivial topology. Then $X$ is nontrivial.
+\end{lemma}
+
+\begin{lemma}\label{opens-measurable}
+Let $X$ be a Borel space. Then $X$ has measurable open sets.
+\end{lemma}
+
+\begin{lemma}\label{measurable-singleton}
+Let $X$ be a measurable space with measurable singletons and let $x\in X$. Then $\{x\}$ is measurable.
+\end{lemma}
+
+\begin{lemma}\label{countably-generated}
+Let $X$ be a standard Borel space. Then $X$ is countably generated.
+\end{lemma}
+
+\begin{lemma}\label{measurable-add}
+Let $G$ be a measurable additive group. Then $G$ has measurable addition.
+\end{lemma}
+
+\begin{lemma}\label{measurable-add-const}
+Let $G$ be a measurable additive group. Then $G$ has measurable translations.
+\end{lemma}
+
+\begin{lemma}\label{measurable-neg}
+Let $G$ be a measurable additive group. Then $G$ has measurable negation.
+\end{lemma}
+
+\begin{lemma}\label{measurable-mul}
+Let $G$ be a measurable group. Then $G$ has measurable multiplication.
+\end{lemma}
+
+\begin{lemma}\label{measurable-mul-const}
+Let $G$ be a measurable group. Then $G$ has measurable multiplicative translations.
+\end{lemma}
+
+\begin{lemma}\label{measurable-inv}
+Let $G$ be a measurable group. Then $G$ has measurable inversion.
+\end{lemma}
+
+\end{document}
