@@ -397,6 +397,7 @@ import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import Mathlib.Topology.LocallyClosed
 import Mathlib.Topology.Order.ScottTopology
 import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Topology.Order.HullKernel
 import Mathlib.Topology.Algebra.ProperConstSMul
 import Mathlib.Topology.Algebra.UniformMulAction
 import Mathlib.Topology.Algebra.Group.Torsor
@@ -1542,6 +1543,7 @@ abbrev IsLocalExtrOnOf {α β : Type} [TopologicalSpace α] [Preorder β] (f : �
   IsLocalExtrOn f s a
 abbrev IsLocallyClosedAtOf [TopologicalSpace α] (s : Set α) (x : α) : Prop := IsLocallyClosedAt s x
 abbrev HasSeparatingCoverOf [TopologicalSpace α] (s t : Set α) : Prop := HasSeparatingCover s t
+abbrev IsOrderGeneratingSet [CompleteLattice α] (s : Set α) : Prop := PrimitiveSpectrum.OrderGenerates s
 abbrev SmallInductiveDimLTOf (α : Type) [TopologicalSpace α] (n : ℝ) : Prop := HasSmallInductiveDimensionLT α ⌊n⌋₊
 abbrev SmallInductiveDimLEOf (α : Type) [TopologicalSpace α] (n : ℝ) : Prop := HasSmallInductiveDimensionLE α ⌊n⌋₊
 class HasTietzeExtension (α : Type) [TopologicalSpace α] : Prop where out : TietzeExtension.{0} α

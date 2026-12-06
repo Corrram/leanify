@@ -69,5 +69,12 @@ theorem proof27 : obligation27 := ⟨True.intro, by
   unfold claim27; intro X _ A hA x; exact ⟨Set.univ, Filter.univ_mem, A, hA, rfl⟩⟩
 theorem proof28 : obligation28 := ⟨True.intro, by
   unfold claim28; intro X _ A B C ⟨h, hCA⟩; exact h.mono hCA (fun _ hx => hx)⟩
+theorem proof29 : obligation29 := ⟨True.intro, by
+  unfold claim29; intro X _ A B ⟨h, hAB⟩ a
+  obtain ⟨S, hS⟩ := h a
+  refine ⟨Set.inclusion hAB '' S, ?_⟩
+  rw [hS]
+  show sInf (Subtype.val '' S) = sInf (Subtype.val '' (Set.inclusion hAB '' S))
+  rw [Set.image_image]⟩
 
 end GapTopology3.Proofs

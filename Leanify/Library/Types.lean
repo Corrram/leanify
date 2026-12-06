@@ -3250,7 +3250,8 @@ def classes : List TyCon := [
   { name := w!"uniformly continuous additive translations", lean := w!"UniformContinuousConstVAdd", args := [.par 1], needs := [144, SegB1.K0 + 54], argNeeds := [167], prop := true }, -- K0 + 20
   { name := w!"proper translations", lean := w!"ProperConstSMul", args := [.par 1], needs := [13, 178], argNeeds := [4], prop := true }, -- K0 + 21
   { name := w!"proper additive translations", lean := w!"ProperConstVAdd", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [167], prop := true }, -- K0 + 22
-  { name := w!"Scott-Hausdorff topology", lean := w!"Leanify.Types.IsScottHausdorffTopology", needs := [32, 13], prop := true }] -- K0 + 23
+  { name := w!"Scott-Hausdorff topology", lean := w!"Leanify.Types.IsScottHausdorffTopology", needs := [32, 13], prop := true }, -- K0 + 23
+  { name := w!"weak extended metric space", lean := w!"WeakEMetricSpace", needs := [13] }]                        -- K0 + 24
 -- «SegC: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (round 3: maps, subsets and points of spaces, and numbers of spaces)
@@ -3284,13 +3285,15 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ P ⟶ .prop, w!"\\operatorname{LocallyClosedAt}", w!"Leanify.Types.IsLocallyClosedAtOf", [cls 13]),            -- C0 + 27
   (.real ⟶ .prop, w!"\\operatorname{SmallIndDimLT}", w!"Leanify.Types.SmallInductiveDimLTOf", [cls 13]),                 -- C0 + 28
   (.real ⟶ .prop, w!"\\operatorname{SmallIndDimLE}", w!"Leanify.Types.SmallInductiveDimLEOf", [cls 13]),                 -- C0 + 29
-  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{HasSeparatingCover}", w!"Leanify.Types.HasSeparatingCoverOf", [cls 13])]          -- C0 + 30
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{HasSeparatingCover}", w!"Leanify.Types.HasSeparatingCoverOf", [cls 13]),          -- C0 + 30
+  (SP ⟶ .prop, w!"\\operatorname{OrderGenerating}", w!"Leanify.Types.IsOrderGeneratingSet", [cls 83])]                   -- C0 + 31
 -- «SegC: nouns of types»
 def kinds : List Noun := [
   kind phrase!"conditionally complete linearly ordered topological space" phrase!"conditionally complete linearly ordered topological spaces" [13, 200] "a topological space with a conditionally complete linear order (Mathlib `TopologicalSpace`, `ConditionallyCompleteLinearOrder`)",
   kind phrase!"set with an extended distance" phrase!"sets with an extended distance" [K0 + 12] "a set with a function `edist` to `[0, ∞]` (Mathlib `EDist`)",
   kind phrase!"ordered bornological set" phrase!"ordered bornological sets" [33, SegC2.K0 + 35] "a partially ordered set with a bornology (Mathlib `PartialOrder`, `Bornology`)",
   kind phrase!"H-space" phrase!"H-spaces" [13, K0 + 15] "a topological space with a continuous multiplication that has a neutral element up to homotopy (Mathlib `HSpace`)",
+  kind phrase!"weak extended metric space" phrase!"weak extended metric spaces" [13, K0 + 24] "a topological space with an extended distance that separates points and gives a topology at most as fine as its own, the same on the balls of finite radius (Mathlib `WeakEMetricSpace`)",
   kindOver phrase!"topological affine space" phrase!"topological affine spaces" [cls 13, clsOver 179 Q, clsOver (K0 + 16) Q] "over a topological additive group `V` of the article: an affine space with a topology in which `v +ᵥ p` and `p -ᵥ q` are continuous (Mathlib `IsTopologicalAddTorsor P`)",
   kindOver phrase!"topological torsor" phrase!"topological torsors" [cls 13, clsOver (SegB1.K0 + 53) Q, clsOver (K0 + 17) Q] "over a topological group `G` of the article: a torsor with a topology in which `g • p` and `p /ₛ q` are continuous (Mathlib `IsTopologicalTorsor P`)"]
 /-- A phrase after a noun of types (`a space $X$ with continuous division`, `$X$ has
@@ -3363,6 +3366,7 @@ def mods : List Modifier := [
     doc := "of a map between (pseudo)metric spaces and a set of its domain: Lipschitz on a neighbourhood in the set of each of its points (Mathlib `LocallyLipschitzOn`)" },
   { phrase := phrase!"with compact multiplicative support", prenominal := false, ty := PQ, pred := mapP (kk1 (C0 + 10)),
     doc := "of a map on a topological space to a set with a `1`: the closure of the points where it is not `1` is compact (Mathlib `HasCompactMulSupport`)" },
+  preS phrase!"order-generating" (k1 (C0 + 31)) "of a subset of a complete lattice: every element is the infimum of a part of it (Mathlib `PrimitiveSpectrum.OrderGenerates`)",
   preS phrase!"scott-open" (k1 (C0 + 16)) "of a subset of an omega-complete partial order: its indicator is omega-Scott continuous (Mathlib `Scott.IsOpen`)",
   { phrase := phrase!"with locally finite support", prenominal := false, ty := PQ, pred := mapP (kk1 (C0 + 17)),
     doc := "of a map on a topological space to a set with a `0`: every point has a neighbourhood in which it is `0` outside a finite set (Mathlib `LocallyFiniteSupport`)" },

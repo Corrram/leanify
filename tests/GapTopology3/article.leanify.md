@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:f86fd76d2a4a8c16`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:421badaafc6443bb`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 29 read from the article: 0 derived in the text from the claims they cite, 29 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 30 read from the article: 0 derived in the text from the claims they cite, 30 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 59 of 59 are read. Of the 59 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 61 of 61 are read. Of the 61 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -42,6 +42,7 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:f86fd76d2a4a8c16`, e
 | lemma `absorbs-mono` | 119 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `locally-closed-at` | 123 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `separating-cover-mono` | 127 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `order-generating-mono` | 131 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

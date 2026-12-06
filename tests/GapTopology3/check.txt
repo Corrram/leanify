@@ -27,6 +27,7 @@ tests/GapTopology3/article.tex:115:51: info: claim 25: \forall X\in \mathrm{Type
 tests/GapTopology3/article.tex:119:60: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop},\ \operatorname{Absorbs}(y)(s)\land (\forall t\in X,\ y(t)\Rightarrow z(t))\Rightarrow \operatorname{Absorbs}(z)(s))
 tests/GapTopology3/article.tex:123:80: info: claim 27: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Closed}(y)\Rightarrow (\forall z\in X,\ \operatorname{LocallyClosedAt}(y)(z)))
 tests/GapTopology3/article.tex:127:60: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop},\ \operatorname{HasSeparatingCover}(y)(z)\land (\forall t\in X,\ s(t)\Rightarrow y(t))\Rightarrow \operatorname{HasSeparatingCover}(s)(z))
-tests/GapTopology3/article.tex: 0 definitions, 29 claims
-  results: 59 compiled, 0 failed, 0 prose (of 59)
-  all: 59 compiled, 0 failed, 0 prose (of 59)
+tests/GapTopology3/article.tex:131:57: info: claim 29: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \operatorname{OrderGenerating}(y)\land (\forall s\in X,\ y(s)\Rightarrow z(s))\Rightarrow \operatorname{OrderGenerating}(z))
+tests/GapTopology3/article.tex: 0 definitions, 30 claims
+  results: 61 compiled, 0 failed, 0 prose (of 61)
+  all: 61 compiled, 0 failed, 0 prose (of 61)

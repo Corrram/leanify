@@ -27,6 +27,7 @@ tests/GapSpaces3/article.tex:115:140: info: claim 25: \forall X\in \mathrm{Type}
 tests/GapSpaces3/article.tex:119:98: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MulAction}(X)(Y)\land \operatorname{TopologicalSpace}(Y)\land \operatorname{ProperConstSMul}(X)(Y)\Rightarrow (\forall z\in Y,\ z=z))
 tests/GapSpaces3/article.tex:123:126: info: claim 27: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddAction}(X)(Y)\land \operatorname{TopologicalSpace}(Y)\land \operatorname{ProperConstVAdd}(X)(Y)\Rightarrow (\forall z\in Y,\ z=z))
 tests/GapSpaces3/article.tex:127:107: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsScottHausdorffTopology}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Open}(y)\Rightarrow \operatorname{Open}(y))
-tests/GapSpaces3/article.tex: 0 definitions, 29 claims
-  results: 63 compiled, 0 failed, 0 prose (of 63)
-  all: 63 compiled, 0 failed, 0 prose (of 63)
+tests/GapSpaces3/article.tex:131:59: info: claim 29: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{WeakEMetricSpace}(X)\Rightarrow (\forall y\in X,\ y=y)
+tests/GapSpaces3/article.tex: 0 definitions, 30 claims
+  results: 65 compiled, 0 failed, 0 prose (of 65)
+  all: 65 compiled, 0 failed, 0 prose (of 65)
