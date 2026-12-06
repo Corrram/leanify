@@ -1116,13 +1116,87 @@ namespace SegB
 def K0 : Nat := SegA.K0 + SegA.classes.length
 def C0 : Nat := SegA.C0 + SegA.table.length
 -- «SegB: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  -- (magmas, cancellation, ordered monoids, unique products: round 1)
+  { name := w!"commutative magma", lean := w!"CommMagma", gives := [0], carried := [.mul] },                 -- K0 + 0
+  { name := w!"additive commutative magma", lean := w!"AddCommMagma", gives := [6], carried := [.add] },     -- K0 + 1
+  { name := w!"commutative division monoid", lean := w!"DivisionCommMonoid", gives := [217, 80], carried := [.mul] }, -- K0 + 2
+  { name := w!"commutative subtraction monoid", lean := w!"SubtractionCommMonoid", gives := [218, 169], carried := [.add] }, -- K0 + 3
+  { name := w!"left cancellative semigroup", lean := w!"LeftCancelSemigroup", gives := [79], carried := [.mul] }, -- K0 + 4
+  { name := w!"right cancellative semigroup", lean := w!"RightCancelSemigroup", gives := [79], carried := [.mul] }, -- K0 + 5
+  { name := w!"left cancellative additive semigroup", lean := w!"AddLeftCancelSemigroup", gives := [215], carried := [.add] }, -- K0 + 6
+  { name := w!"right cancellative additive semigroup", lean := w!"AddRightCancelSemigroup", gives := [215], carried := [.add] }, -- K0 + 7
+  { name := w!"left cancellative additive monoid", lean := w!"AddLeftCancelMonoid", gives := [167, K0 + 6], carried := [.add] }, -- K0 + 8
+  { name := w!"cancellative additive commutative monoid", lean := w!"AddCancelCommMonoid", gives := [169, K0 + 8], carried := [.add] }, -- K0 + 9
+  { name := w!"semigroup with zero", lean := w!"SemigroupWithZero", gives := [79, 212], carried := [.mul] }, -- K0 + 10
+  { name := w!"cancellative", lean := w!"IsCancelMulZero", needs := [0, 7], prop := true },                  -- K0 + 11
+  { name := w!"left cancellative", lean := w!"IsLeftCancelMulZero", needs := [0, 7], prop := true },         -- K0 + 12
+  { name := w!"right cancellative", lean := w!"IsRightCancelMulZero", needs := [0, 7], prop := true },       -- K0 + 13
+  { name := w!"commutative multiplication", lean := w!"IsMulCommutative", needs := [0], prop := true },      -- K0 + 14
+  { name := w!"commutative addition", lean := w!"IsAddCommutative", needs := [6], prop := true },            -- K0 + 15
+  { name := w!"torsion-free", lean := w!"IsAddTorsionFree", needs := [167], prop := true },                  -- K0 + 16
+  { name := w!"cyclic", lean := w!"IsAddCyclic", needs := [168], prop := true },                             -- K0 + 17
+  { name := w!"cancellative addition", lean := w!"IsCancelAdd", needs := [6], prop := true },                -- K0 + 18
+  { name := w!"left cancellative addition", lean := w!"IsLeftCancelAdd", needs := [6], prop := true },       -- K0 + 19
+  { name := w!"right cancellative addition", lean := w!"IsRightCancelAdd", needs := [6], prop := true },     -- K0 + 20
+  { name := w!"canonically ordered", lean := w!"CanonicallyOrderedMul", needs := [0, 30], prop := true },    -- K0 + 21
+  { name := w!"ordered cancellative commutative monoid", lean := w!"IsOrderedCancelMonoid", needs := [80, 32], prop := true }, -- K0 + 22
+  { name := w!"linearly ordered additive commutative monoid with top", lean := w!"LinearOrderedAddCommMonoidWithTop", gives := [169, 34], carried := [.add] }, -- K0 + 23
+  { name := w!"linearly ordered additive commutative group with top", lean := w!"LinearOrderedAddCommGroupWithTop", gives := [K0 + 23, 8, 9], carried := [.add] }, -- K0 + 24
+  { name := w!"unique products", lean := w!"UniqueProds", needs := [0], prop := true },                      -- K0 + 25
+  { name := w!"unique sums", lean := w!"UniqueSums", needs := [6], prop := true },                           -- K0 + 26
+  { name := w!"two unique products", lean := w!"TwoUniqueProds", needs := [0], prop := true },               -- K0 + 27
+  { name := w!"two unique sums", lean := w!"TwoUniqueSums", needs := [6], prop := true }                     -- K0 + 28
+  ]
 -- «SegB: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := []
 -- «SegB: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"commutative magma" phrase!"commutative magmas" [K0 + 0] "a set with a commutative multiplication (Mathlib `CommMagma`)",
+  kind phrase!"additive commutative magma" phrase!"additive commutative magmas" [K0 + 1] "a set with a commutative addition (Mathlib `AddCommMagma`)",
+  kind phrase!"commutative division monoid" phrase!"commutative division monoids" [K0 + 2] "(Mathlib `DivisionCommMonoid`)",
+  kind phrase!"commutative subtraction monoid" phrase!"commutative subtraction monoids" [K0 + 3] "(Mathlib `SubtractionCommMonoid`)",
+  kind phrase!"left cancellative semigroup" phrase!"left cancellative semigroups" [K0 + 4] "a semigroup in which `a * b = a * c` gives `b = c` (Mathlib `LeftCancelSemigroup`)",
+  kind phrase!"right cancellative semigroup" phrase!"right cancellative semigroups" [K0 + 5] "a semigroup in which `b * a = c * a` gives `b = c` (Mathlib `RightCancelSemigroup`)",
+  kind phrase!"left cancellative additive semigroup" phrase!"left cancellative additive semigroups" [K0 + 6] "(Mathlib `AddLeftCancelSemigroup`)",
+  kind phrase!"right cancellative additive semigroup" phrase!"right cancellative additive semigroups" [K0 + 7] "(Mathlib `AddRightCancelSemigroup`)",
+  kind phrase!"left cancellative additive monoid" phrase!"left cancellative additive monoids" [K0 + 8] "(Mathlib `AddLeftCancelMonoid`)",
+  kind phrase!"cancellative additive commutative monoid" phrase!"cancellative additive commutative monoids" [K0 + 9] "(Mathlib `AddCancelCommMonoid`)",
+  kind phrase!"semigroup with zero" phrase!"semigroups with zero" [K0 + 10] "a semigroup with an absorbing element `0` (Mathlib `SemigroupWithZero`)",
+  kind phrase!"cancellative monoid with zero" phrase!"cancellative monoids with zero" [185, K0 + 11] "a monoid with zero in which a factor other than `0` can be cancelled on either side (Mathlib `MonoidWithZero`, `IsCancelMulZero`)",
+  kind phrase!"cancellative commutative monoid with zero" phrase!"cancellative commutative monoids with zero" [203, K0 + 11] "(Mathlib `CommMonoidWithZero`, `IsCancelMulZero`)",
+  kind phrase!"left cancellative monoid with zero" phrase!"left cancellative monoids with zero" [185, K0 + 12] "a monoid with zero in which a left factor other than `0` can be cancelled (Mathlib `IsLeftCancelMulZero`)",
+  kind phrase!"right cancellative monoid with zero" phrase!"right cancellative monoids with zero" [185, K0 + 13] "(Mathlib `IsRightCancelMulZero`)",
+  kind phrase!"torsion-free additive monoid" phrase!"torsion-free additive monoids" [167, K0 + 16] "an additive monoid in which `n • a = n • b` gives `a = b` for every `n ≠ 0` (Mathlib `IsAddTorsionFree`)",
+  kind phrase!"torsion-free additive group" phrase!"torsion-free additive groups" [168, K0 + 16] "(Mathlib `AddGroup`, `IsAddTorsionFree`)",
+  kind phrase!"torsion-free additive abelian group" phrase!"torsion-free additive abelian groups" [24, K0 + 16] "(Mathlib `AddCommGroup`, `IsAddTorsionFree`)",
+  kind phrase!"cyclic additive group" phrase!"cyclic additive groups" [168, K0 + 17] "an additive group generated by one element (Mathlib `IsAddCyclic`)",
+  kind phrase!"canonically ordered commutative monoid" phrase!"canonically ordered commutative monoids" [80, 33, 174, K0 + 21] "an ordered commutative monoid in which `a ≤ b` exactly when `b = a * c` for some `c` (Mathlib `CanonicallyOrderedMul`)",
+  kind phrase!"ordered cancellative commutative monoid" phrase!"ordered cancellative commutative monoids" [80, 33, K0 + 22] "a commutative monoid with a partial order for which multiplication is monotone and reflects `≤` (Mathlib `IsOrderedCancelMonoid`)",
+  kind phrase!"linearly ordered additive commutative monoid with top" phrase!"linearly ordered additive commutative monoids with top" [K0 + 23] "(Mathlib `LinearOrderedAddCommMonoidWithTop`)",
+  kind phrase!"linearly ordered additive commutative group with top" phrase!"linearly ordered additive commutative groups with top" [K0 + 24] "the value group of an additive valuation, with `⊤` (Mathlib `LinearOrderedAddCommGroupWithTop`)"
+  ]
 -- «SegB: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  { phrase := phrase!"with commutative multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 14))),
+    doc := "of a set with a multiplication: `a * b = b * a` (Mathlib `IsMulCommutative`)" },
+  { phrase := phrase!"with commutative addition", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 15))),
+    doc := "of a set with an addition: `a + b = b + a` (Mathlib `IsAddCommutative`)" },
+  { phrase := phrase!"with cancellative addition", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 18))),
+    doc := "of a set with an addition: a summand can be cancelled on either side (Mathlib `IsCancelAdd`)" },
+  { phrase := phrase!"with left cancellative addition", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 19))),
+    doc := "of a set with an addition: `a + b = a + c` gives `b = c` (Mathlib `IsLeftCancelAdd`)" },
+  { phrase := phrase!"with right cancellative addition", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 20))),
+    doc := "of a set with an addition: `b + a = c + a` gives `b = c` (Mathlib `IsRightCancelAdd`)" },
+  { phrase := phrase!"with unique products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 25))),
+    doc := "of a set with a multiplication: for any two nonempty finite subsets, some product of an element of each is obtained in one way only (Mathlib `UniqueProds`)" },
+  { phrase := phrase!"with unique sums", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 26))),
+    doc := "the additive form (Mathlib `UniqueSums`)" },
+  { phrase := phrase!"with two unique products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 27))),
+    doc := "of a set with a multiplication: for any two finite subsets, not both singletons, two products are obtained in one way only (Mathlib `TwoUniqueProds`)" },
+  { phrase := phrase!"with two unique sums", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 28))),
+    doc := "the additive form (Mathlib `TwoUniqueSums`)" }
+  ]
 -- «SegB: nouns»
 def nouns : List Noun := []
 -- «SegB: modifiers»

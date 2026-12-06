@@ -1324,6 +1324,13 @@ globs = ["GapOrders.+"]
 
 # (end of segment A)
 # «SegB: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
+# magmas, cancellative semigroups and monoids, monoids with zero, ordered monoids.
+name = "GapMonoids"
+srcDir = "tests"
+globs = ["GapMonoids.+"]
+
 
 # (end of segment B)
 # «SegC: test articles» (after this line)

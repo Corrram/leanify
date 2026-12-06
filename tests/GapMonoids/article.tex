@@ -1,0 +1,140 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): magmas, cancellative semigroups and monoids, monoids with zero, ordered monoids and
+% groups with unique products: classes of Mathlib as nouns and adjectives of types (segment B).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Magmas, semigroups and monoids}
+
+\begin{lemma}\label{comm-magma}
+Let $M$ be a commutative magma and let $a,b\in M$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{add-comm-magma}
+Let $M$ be an additive commutative magma and let $a,b\in M$. Then $a+b=b+a$.
+\end{lemma}
+
+\begin{lemma}\label{comm-division-monoid}
+Let $M$ be a commutative division monoid and let $a,b\in M$. Then $(ab)^{-1}=a^{-1}b^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{comm-subtraction-monoid}
+Let $M$ be a commutative subtraction monoid and let $a,b\in M$. Then $-(a+b)=-a-b$.
+\end{lemma}
+
+\begin{lemma}\label{left-cancel-semigroup}
+Let $S$ be a left cancellative semigroup and let $a,b,c\in S$ with $ab=ac$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{right-cancel-semigroup}
+Let $S$ be a right cancellative semigroup and let $a,b,c\in S$ with $ba=ca$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{add-left-cancel-semigroup}
+Let $S$ be a left cancellative additive semigroup and let $a,b,c\in S$ with $a+b=a+c$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{add-right-cancel-semigroup}
+Let $S$ be a right cancellative additive semigroup and let $a,b,c\in S$ with $b+a=c+a$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{add-left-cancel-monoid}
+Let $M$ be a left cancellative additive monoid and let $a,b,c\in M$ with $a+b=a+c$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{add-cancel-comm-monoid}
+Let $M$ be a cancellative additive commutative monoid and let $a,b,c\in M$ with $b+a=c+a$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{semigroup-with-zero}
+Let $S$ be a semigroup with zero and let $a\in S$. Then $a\cdot 0=0$.
+\end{lemma}
+
+\begin{lemma}\label{cancel-monoid-with-zero}
+Let $M$ be a cancellative monoid with zero and let $a,b,c\in M$ with $a\ne 0$ and $ab=ac$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{cancel-comm-monoid-with-zero}
+Let $M$ be a cancellative commutative monoid with zero and let $a,b,c\in M$ with $a\ne 0$ and $ba=ca$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{left-cancel-monoid-with-zero}
+Let $M$ be a left cancellative monoid with zero and let $a,b,c\in M$ with $a\ne 0$ and $ab=ac$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{right-cancel-monoid-with-zero}
+Let $M$ be a right cancellative monoid with zero and let $a,b,c\in M$ with $a\ne 0$ and $ba=ca$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{mul-commutative}
+Let $M$ be a monoid with commutative multiplication and let $a,b\in M$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{add-commutative}
+Let $M$ be an additive monoid with commutative addition and let $a,b\in M$. Then $a+b=b+a$.
+\end{lemma}
+
+\begin{lemma}\label{add-torsion-free}
+Let $M$ be a torsion-free additive monoid and let $a\in M$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{add-torsion-free-group}
+Let $G$ be a torsion-free additive abelian group and let $a,b\in G$. Then $a+b=b+a$.
+\end{lemma}
+
+\begin{lemma}\label{add-cyclic}
+Let $G$ be a cyclic additive group and let $a\in G$. Then $a-a=0$.
+\end{lemma}
+
+\begin{lemma}\label{cancel-add}
+Let $S$ be an additive semigroup with cancellative addition and let $a,b,c\in S$ with $a+b=a+c$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{left-cancel-add}
+Let $S$ be an additive semigroup with left cancellative addition and let $a,b,c\in S$ with $a+b=a+c$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{right-cancel-add}
+Let $S$ be an additive semigroup with right cancellative addition and let $a,b,c\in S$ with $b+a=c+a$. Then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{canonically-ordered-mul}
+Let $M$ be a canonically ordered commutative monoid and let $a,b\in M$. Then $a\le ab$.
+\end{lemma}
+
+\begin{lemma}\label{ordered-cancel-monoid}
+Let $M$ be an ordered cancellative commutative monoid and let $a,b,c\in M$ with $ab\le ac$. Then $b\le c$.
+\end{lemma}
+
+\begin{lemma}\label{lo-add-comm-monoid-top}
+Let $M$ be a linearly ordered additive commutative monoid with top and let $a,b\in M$. Then $a\le b$ or $b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{lo-add-comm-group-top}
+Let $G$ be a linearly ordered additive commutative group with top and let $a,b\in G$. Then $a+b=b+a$.
+\end{lemma}
+
+\begin{lemma}\label{unique-products}
+Let $G$ be a group with unique products and let $a\in G$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{unique-sums}
+Let $G$ be an additive group with unique sums and let $a\in G$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{two-unique-products}
+Let $G$ be a group with two unique products and let $a\in G$. Then $1\cdot a=a$.
+\end{lemma}
+
+\begin{lemma}\label{two-unique-sums}
+Let $G$ be an additive group with two unique sums and let $a\in G$. Then $0+a=a$.
+\end{lemma}
+
+\end{document}

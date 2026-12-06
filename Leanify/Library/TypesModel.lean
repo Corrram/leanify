@@ -195,6 +195,9 @@ import Mathlib.Order.SuccPred.Archimedean
 import Mathlib.Order.Max
 -- (the imports of segment A are written above this line; nothing else is written here)
 -- «SegB: imports» (after this line)
+import Mathlib.Algebra.Group.UniqueProds.Basic
+import Mathlib.Algebra.Order.AddGroupWithTop
+import Mathlib.Algebra.Order.Monoid.Defs
 -- (the imports of segment B are written above this line; nothing else is written here)
 -- «SegC: imports» (after this line)
 import Mathlib.Topology.DiscreteSubset
