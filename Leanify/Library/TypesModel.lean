@@ -171,6 +171,28 @@ import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Order.SuccPred.Basic
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 -- «SegA: imports» (after this line)
+import Mathlib.Logic.Encodable.Basic
+import Mathlib.Basic.Denumerable
+import Mathlib.Order.Circular
+import Mathlib.Order.JordanHolder
+import Mathlib.Order.RelSeries
+import Mathlib.Order.KrullDimension
+import Mathlib.Order.Heyting.Boundary
+import Mathlib.SetTheory.Cardinal.Cofinality.Club
+import Mathlib.Order.DirSupClosed
+import Mathlib.Order.CountableSupClosed
+import Mathlib.Order.SupIndep
+import Mathlib.Combinatorics.SetFamily.Intersecting
+import Mathlib.Combinatorics.Additive.Dissociation
+import Mathlib.Order.Interval.Set.OrdConnectedComponent
+import Mathlib.Order.IsNormal
+import Mathlib.Order.SemiconjSup
+import Mathlib.Data.Set.Equitable
+import Mathlib.Basic.Real.Basic
+import Mathlib.Logic.Function.Conjugate
+import Mathlib.Logic.Relation
+import Mathlib.Order.Antisymmetrization
+import Mathlib.Order.Comparable
 import Mathlib.Order.Heyting.Basic
 import Mathlib.Order.ModularLattice
 import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
@@ -1009,6 +1031,48 @@ abbrev IsScottContinuous {α β : Type} [Preorder α] [Preorder β] (f : α → 
 abbrev IsLeftOrdContinuous {α β : Type} [Preorder α] [Preorder β] (f : α → β) : Prop := LeftOrdContinuous f
 abbrev IsRightOrdContinuous {α β : Type} [Preorder α] [Preorder β] (f : α → β) : Prop := RightOrdContinuous f
 abbrev IsGaloisConnection {α β : Type} [Preorder α] [Preorder β] (l : α → β) (u : β → α) : Prop := GaloisConnection l u
+
+
+/-! Round 2: types with one element or a code, circular orders, elements of Heyting algebras,
+subsets of ordered sets, maps, and relations. -/
+
+abbrev KrullDimLEOf [Preorder α] (n : ℝ) : Prop := Order.KrullDimLE ⌊n⌋₊ α
+abbrev IsCompactElementOf [PartialOrder α] (a : α) : Prop := IsCompactElement a
+abbrev coheytingBoundaryOf [CoheytingAlgebra α] (a : α) : α := Coheyting.boundary a
+abbrev himpOf [HeytingAlgebra α] (a b : α) : α := a ⇨ b
+abbrev bihimpOf [HeytingAlgebra α] (a b : α) : α := bihimp a b
+abbrev hnotOf [CoheytingAlgebra α] (a : α) : α := ￢a
+abbrev btwOf [CircularPreorder α] (a b c : α) : Prop := btw a b c
+abbrev sbtwOf [CircularPreorder α] (a b c : α) : Prop := sbtw a b c
+abbrev cIccOf [CircularPreorder α] (a b : α) : Set α := Set.cIcc a b
+abbrev cIooOf [CircularPreorder α] (a b : α) : Set α := Set.cIoo a b
+abbrev IsClubOf [LinearOrder α] (s : Set α) : Prop := IsClub s
+abbrev IsStationaryOf [LinearOrder α] (s : Set α) : Prop := IsStationary s
+abbrev DirSupClosedOf [Preorder α] (s : Set α) : Prop := DirSupClosed s
+abbrev DirSupInaccOf [Preorder α] (s : Set α) : Prop := DirSupInacc s
+abbrev CountableSupClosedOf [LE α] (s : Set α) : Prop := CountableSupClosed s
+abbrev CountableInfClosedOf [LE α] (s : Set α) : Prop := CountableInfClosed s
+abbrev sSupIndepOf [CompleteLattice α] (s : Set α) : Prop := sSupIndep s
+abbrev IntersectingOf [Lattice α] [OrderBot α] (s : Set α) : Prop := s.Intersecting
+abbrev IsStrongAntichainLE [LE α] (s : Set α) : Prop := IsStrongAntichain (· ≤ ·) s
+abbrev ThreeGPFreeOf [Monoid α] (s : Set α) : Prop := ThreeGPFree s
+abbrev AddDissociatedOf [AddCommGroup α] (s : Set α) : Prop := AddDissociated s
+abbrev MulDissociatedOf [CommGroup α] (s : Set α) : Prop := MulDissociated s
+abbrev IsCofinalForOf [LE α] (s t : Set α) : Prop := IsCofinalFor s t
+abbrev IsCoinitialForOf [LE α] (s t : Set α) : Prop := IsCoinitialFor s t
+abbrev IsRelLowerSetOf [LE α] (s t : Set α) : Prop := IsRelLowerSet s (· ∈ t)
+abbrev IsRelUpperSetOf [LE α] (s t : Set α) : Prop := IsRelUpperSet s (· ∈ t)
+abbrev ordConnectedComponentOf [LinearOrder α] (s : Set α) (x : α) : Set α := Set.ordConnectedComponent s x
+abbrev IsNormalOf {α β : Type} [LinearOrder α] [LinearOrder β] (f : α → β) : Prop := Order.IsNormal f
+abbrev omegaScottContinuousOf {α β : Type} [OmegaCompletePartialOrder α] [OmegaCompletePartialOrder β] (f : α → β) : Prop :=
+  OmegaCompletePartialOrder.ωScottContinuous f
+abbrev IsOrderRightAdjointOf {α β : Type} [Preorder α] [Preorder β] (f : β → α) (g : α → β) : Prop := IsOrderRightAdjoint f g
+abbrev EquitableOnOf {α β : Type} [LE β] [Add β] [One β] (s : Set α) (f : α → β) : Prop := s.EquitableOn f
+abbrev IsPowMulOf [Monoid α] (f : α → ℝ) : Prop := IsPowMul f
+abbrev IsStrictTotalOrderRel (r : α → α → Prop) : Prop := IsStrictTotalOrder α r
+abbrev IsStrictWeakOrderRel (r : α → α → Prop) : Prop := IsStrictWeakOrder α r
+abbrev IsOrderConnectedRel (r : α → α → Prop) : Prop := IsOrderConnected α r
+abbrev IsDirectedRel (r : α → α → Prop) : Prop := IsDirected α r
 
 -- (end of segment A)
 

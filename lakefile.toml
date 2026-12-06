@@ -1322,6 +1322,20 @@ name = "GapOrders"
 srcDir = "tests"
 globs = ["GapOrders.+"]
 
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A,
+# round 2: circular orders, elements of Heyting algebras, subsets of and maps between ordered sets.
+name = "GapPosets"
+srcDir = "tests"
+globs = ["GapPosets.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A,
+# round 2: sets with one element or a code, closures and kinds of relations, sets without progressions, maps.
+name = "GapSets"
+srcDir = "tests"
+globs = ["GapSets.+"]
+
 # (end of segment A)
 # «SegB: test articles» (after this line)
 [[lean_lib]]

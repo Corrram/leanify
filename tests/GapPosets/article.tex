@@ -1,0 +1,139 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment A, round 2: circular orders, elements of Heyting algebras, subsets of ordered sets (club sets, sets closed under directed or countable suprema, independent and intersecting sets), and maps between ordered sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{More of ordered sets}
+
+\begin{lemma}\label{circ-btw-refl}
+Let $X$ be a circular preorder and let $a\in X$. Then $a$ is between $a$ and $a$ in the circular order.
+\end{lemma}
+
+\begin{lemma}\label{circ-sbtw-btw}
+Let $X$ be a circular partial order and let $a,b,c\in X$. If $b$ is strictly between $a$ and $c$ in the circular order, then $b$ is between $a$ and $c$ in the circular order.
+\end{lemma}
+
+\begin{lemma}\label{circ-left-mem}
+Let $X$ be a circular order and let $a,b\in X$. Then $a$ lies in the closed circular interval from $a$ to $b$.
+\end{lemma}
+
+\begin{lemma}\label{circ-ioo-icc}
+Let $X$ be a circularly ordered set and let $a,b,c\in X$. If $c$ lies in the open circular interval from $a$ to $b$, then $c$ lies in the closed circular interval from $a$ to $b$.
+\end{lemma}
+
+\begin{lemma}\label{jordan-holder}
+Let $L$ be a Jordan-Hölder lattice and let $a,b\in L$. Then $a\wedge b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{finite-dimensional}
+Let $X$ be a finite-dimensional order and let $a\in X$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{infinite-dimensional}
+Let $X$ be an infinite-dimensional order and let $a\in X$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{krull-dim}
+Let $X$ be a preordered set of Krull dimension at most $0$ and let $a\in X$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{compact-element}
+Let $L$ be a complete lattice and let $a\in L$ be a compact element. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{boundary-le}
+Let $L$ be a co-Heyting algebra and let $a\in L$. Then the co-Heyting boundary of $a$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{boundary-le-hnot}
+Let $L$ be a co-Heyting algebra and let $a\in L$. Then the co-Heyting boundary of $a$ is at most the co-Heyting negation of $a$.
+\end{lemma}
+
+\begin{lemma}\label{le-himp}
+Let $L$ be a Heyting algebra and let $a,b\in L$. Then $a$ is at most the Heyting implication of $b$ and $a$.
+\end{lemma}
+
+\begin{lemma}\label{bihimp-comm}
+Let $L$ be a Heyting algebra and let $a,b\in L$. Then the bi-implication of $a$ and $b$ equals the bi-implication of $b$ and $a$.
+\end{lemma}
+
+\begin{lemma}\label{club-cofinal}
+Let $X$ be a totally ordered set and let $A\subseteq X$. If $A$ is a closed unbounded set, then $A$ is cofinal.
+\end{lemma}
+
+\begin{lemma}\label{club-dirsup}
+Let $X$ be a totally ordered set and let $A\subseteq X$ be a club set. Then $A$ is directed-sup-closed.
+\end{lemma}
+
+\begin{lemma}\label{stationary-mono}
+Let $X$ be a totally ordered set and let $A,B\subseteq X$ with $A\subseteq B$. If $A$ is a stationary set, then $B$ is a stationary set.
+\end{lemma}
+
+\begin{lemma}\label{dirsup-closed-inter}
+Let $X$ be a partially ordered set and let $A,B\subseteq X$. If $A$ is directed-sup-closed and $B$ is stable under directed suprema, then $A\cap B$ is directed-sup-closed.
+\end{lemma}
+
+\begin{lemma}\label{dirsup-inacc-union}
+Let $X$ be a partially ordered set and let $A,B\subseteq X$. If $A$ is inaccessible by directed suprema and $B$ is inaccessible by directed suprema, then $A\cup B$ is inaccessible by directed suprema.
+\end{lemma}
+
+\begin{lemma}\label{countable-sup-inter}
+Let $X$ be a partially ordered set and let $A,B\subseteq X$. If $A$ is countably sup-closed and $B$ is stable under countable suprema, then $A\cap B$ is countably sup-closed.
+\end{lemma}
+
+\begin{lemma}\label{countable-inf-inter}
+Let $X$ be a partially ordered set and let $A,B\subseteq X$. If $A$ is countably inf-closed and $B$ is stable under countable infima, then $A\cap B$ is countably inf-closed.
+\end{lemma}
+
+\begin{lemma}\label{supindep-mono}
+Let $L$ be a complete lattice and let $A\subseteq L$ be sup-independent. Let $B\subseteq A$. Then $B$ is supremum-independent.
+\end{lemma}
+
+\begin{lemma}\label{intersecting-mono}
+Let $L$ be a lattice bounded below and let $A\subseteq L$ be an intersecting family. Let $B\subseteq A$. Then $B$ is an intersecting family.
+\end{lemma}
+
+\begin{lemma}\label{strong-antichain}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be a strong antichain. Let $B\subseteq A$. Then $B$ is a strong antichain.
+\end{lemma}
+
+\begin{lemma}\label{cofinal-for}
+Let $X$ be a partially ordered set and let $A\subseteq X$. Then $A$ is cofinal for $A$.
+\end{lemma}
+
+\begin{lemma}\label{coinitial-for}
+Let $X$ be a partially ordered set and let $A,B\subseteq X$. If $A\subseteq B$, then $A$ is coinitial for $B$.
+\end{lemma}
+
+\begin{lemma}\label{rel-lower-set}
+Let $X$ be a partially ordered set and let $A\subseteq X$. Then $A$ is a relative lower set of $A$.
+\end{lemma}
+
+\begin{lemma}\label{rel-upper-set}
+Let $X$ be a partially ordered set and let $A,B\subseteq X$. If $A$ is a relative upper set in $B$, then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{ord-connected-component}
+Let $X$ be a totally ordered set, let $A\subseteq X$ and let $x\in A$. Then $x$ lies in the order-connected component of $x$ in $A$.
+\end{lemma}
+
+\begin{lemma}\label{normal-function}
+Let $X$ and $Y$ be totally ordered sets and let $f\colon X\to Y$ be a map. If $f$ is a normal function, then $f$ is strictly monotone.
+\end{lemma}
+
+\begin{lemma}\label{omega-scott}
+Let $X$ and $Y$ be omega-complete partial orders and let $f\colon X\to Y$ be an omega-Scott continuous map. Then $f$ is monotone.
+\end{lemma}
+
+\begin{lemma}\label{order-right-adjoint}
+Let $X$ and $Y$ be partially ordered sets, let $f\colon X\to Y$ be a map and let $g\colon Y\to X$ be a map. If $g$ is an order right adjoint of $f$, then $g$ is monotone.
+\end{lemma}
+
+\end{document}

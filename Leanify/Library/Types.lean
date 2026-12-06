@@ -1860,19 +1860,171 @@ namespace SegA
 def K0 : Nat := 444
 def C0 : Nat := 394
 -- «SegA: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  { name := w!"one-element set", lean := w!"Unique", gives := [20, 21] },                                 -- K0 + 0
+  { name := w!"encodable", lean := w!"Encodable", gives := [113] },                                       -- K0 + 1
+  { name := w!"denumerable", lean := w!"Denumerable", gives := [K0 + 1] },                                -- K0 + 2
+  { name := w!"additive commutative monoid with one", lean := w!"AddCommMonoidWithOne", gives := [223, 169], carried := [.add] }, -- K0 + 3
+  { name := w!"additive commutative group with one", lean := w!"AddCommGroupWithOne", gives := [24, 224, K0 + 3], carried := [.add] }, -- K0 + 4
+  { name := w!"circular preorder", lean := w!"CircularPreorder" },                                        -- K0 + 5
+  { name := w!"circular partial order", lean := w!"CircularPartialOrder", gives := [K0 + 5] },            -- K0 + 6
+  { name := w!"circular order", lean := w!"CircularOrder", gives := [K0 + 6] },                           -- K0 + 7
+  { name := w!"Jordan-Hölder lattice", lean := w!"JordanHolderLattice", needs := [81] },                  -- K0 + 8
+  { name := w!"finite-dimensional order", lean := w!"FiniteDimensionalOrder", needs := [32], prop := true }, -- K0 + 9
+  { name := w!"infinite-dimensional order", lean := w!"InfiniteDimensionalOrder", needs := [32], prop := true }] -- K0 + 10
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  (.real ⟶ .prop, w!"\\operatorname{KrullDimLE}", w!"Leanify.Types.KrullDimLEOf", [cls 32]),  -- C0 + 0
+  (P ⟶ .prop, w!"\\operatorname{CompactElement}", w!"Leanify.Types.IsCompactElementOf", [cls 33]),  -- C0 + 1
+  (P ⟶ P, w!"\\partial", w!"Leanify.Types.coheytingBoundaryOf", [cls 221]),  -- C0 + 2
+  (P ⟶ P ⟶ P, w!"(#1\\Rightarrow #2)", w!"Leanify.Types.himpOf", [cls 129]),  -- C0 + 3
+  (P ⟶ P ⟶ P, w!"(#1\\Leftrightarrow #2)", w!"Leanify.Types.bihimpOf", [cls 129]),  -- C0 + 4
+  (P ⟶ P, w!"\\operatorname{hnot}", w!"Leanify.Types.hnotOf", [cls 221]),  -- C0 + 5
+  (P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{btw}", w!"Leanify.Types.btwOf", [cls (K0 + 5)]),  -- C0 + 6
+  (P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{sbtw}", w!"Leanify.Types.sbtwOf", [cls (K0 + 5)]),  -- C0 + 7
+  (P ⟶ P ⟶ SP, w!"\\operatorname{cIcc}", w!"Leanify.Types.cIccOf", [cls (K0 + 5)]),  -- C0 + 8
+  (P ⟶ P ⟶ SP, w!"\\operatorname{cIoo}", w!"Leanify.Types.cIooOf", [cls (K0 + 5)]),  -- C0 + 9
+  (SP ⟶ .prop, w!"\\operatorname{Club}", w!"Leanify.Types.IsClubOf", [cls 34]),  -- C0 + 10
+  (SP ⟶ .prop, w!"\\operatorname{Stationary}", w!"Leanify.Types.IsStationaryOf", [cls 34]),  -- C0 + 11
+  (SP ⟶ .prop, w!"\\operatorname{DirSupClosed}", w!"Leanify.Types.DirSupClosedOf", [cls 32]),  -- C0 + 12
+  (SP ⟶ .prop, w!"\\operatorname{DirSupInacc}", w!"Leanify.Types.DirSupInaccOf", [cls 32]),  -- C0 + 13
+  (SP ⟶ .prop, w!"\\operatorname{CountableSupClosed}", w!"Leanify.Types.CountableSupClosedOf", [cls 30]),  -- C0 + 14
+  (SP ⟶ .prop, w!"\\operatorname{CountableInfClosed}", w!"Leanify.Types.CountableInfClosedOf", [cls 30]),  -- C0 + 15
+  (SP ⟶ .prop, w!"\\operatorname{SupIndep}", w!"Leanify.Types.sSupIndepOf", [cls 83]),  -- C0 + 16
+  (SP ⟶ .prop, w!"\\operatorname{Intersecting}", w!"Leanify.Types.IntersectingOf", [cls 81, cls 193]),  -- C0 + 17
+  (SP ⟶ .prop, w!"\\operatorname{StrongAntichain}", w!"Leanify.Types.IsStrongAntichainLE", [cls 30]),  -- C0 + 18
+  (SP ⟶ .prop, w!"\\operatorname{ThreeGPFree}", w!"Leanify.Types.ThreeGPFreeOf", [cls 3]),  -- C0 + 19
+  (SP ⟶ .prop, w!"\\operatorname{AddDissociated}", w!"Leanify.Types.AddDissociatedOf", [cls 24]),  -- C0 + 20
+  (SP ⟶ .prop, w!"\\operatorname{MulDissociated}", w!"Leanify.Types.MulDissociatedOf", [cls 5]),  -- C0 + 21
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{CofinalFor}", w!"Leanify.Types.IsCofinalForOf", [cls 30]),  -- C0 + 22
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{CoinitialFor}", w!"Leanify.Types.IsCoinitialForOf", [cls 30]),  -- C0 + 23
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{RelLowerSet}", w!"Leanify.Types.IsRelLowerSetOf", [cls 30]),  -- C0 + 24
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{RelUpperSet}", w!"Leanify.Types.IsRelUpperSetOf", [cls 30]),  -- C0 + 25
+  (SP ⟶ P ⟶ SP, w!"\\operatorname{ordConnectedComponent}", w!"Leanify.Types.ordConnectedComponentOf", [cls 34]),  -- C0 + 26
+  (PQ ⟶ .prop, w!"\\operatorname{NormalFunction}", w!"Leanify.Types.IsNormalOf", [cls 34, cls 34 Q]),  -- C0 + 27
+  (PQ ⟶ .prop, w!"\\operatorname{\\omega ScottContinuous}", w!"Leanify.Types.omegaScottContinuousOf", [cls 222, cls 222 Q]),  -- C0 + 28
+  ((Q ⟶ P) ⟶ PQ ⟶ .prop, w!"\\operatorname{OrderRightAdjoint}", w!"Leanify.Types.IsOrderRightAdjointOf", [cls 32, cls 32 Q]),  -- C0 + 29
+  (SP ⟶ PQ ⟶ .prop, w!"\\operatorname{EquitableOn}", w!"Leanify.Types.EquitableOnOf", [cls 30 Q, cls 6 Q, cls 1 Q]),  -- C0 + 30
+  ((P ⟶ .real) ⟶ .prop, w!"\\operatorname{PowMul}", w!"Leanify.Types.IsPowMulOf", [cls 3]),  -- C0 + 31
+  (RP ⟶ RP, w!"\\operatorname{ReflTransGen}", w!"Relation.ReflTransGen", []),  -- C0 + 32
+  (RP ⟶ RP, w!"\\operatorname{ReflGen}", w!"Relation.ReflGen", []),  -- C0 + 33
+  (RP ⟶ RP, w!"\\operatorname{EqvGen}", w!"Relation.EqvGen", []),  -- C0 + 34
+  (RP ⟶ RP, w!"\\operatorname{SymmGen}", w!"Relation.SymmGen", []),  -- C0 + 35
+  (RP ⟶ RP, w!"\\operatorname{AntisymmRel}", w!"AntisymmRel", []),  -- C0 + 36
+  (RP ⟶ RP, w!"\\operatorname{IncompRel}", w!"IncompRel", []),  -- C0 + 37
+  (RP ⟶ .prop, w!"\\operatorname{WellQuasiOrdered}", w!"WellQuasiOrdered", []),  -- C0 + 38
+  (RP ⟶ .prop, w!"\\operatorname{StrictTotalOrder}", w!"Leanify.Types.IsStrictTotalOrderRel", []),  -- C0 + 39
+  (RP ⟶ .prop, w!"\\operatorname{StrictWeakOrder}", w!"Leanify.Types.IsStrictWeakOrderRel", []),  -- C0 + 40
+  (RP ⟶ .prop, w!"\\operatorname{OrderConnected}", w!"Leanify.Types.IsOrderConnectedRel", []),  -- C0 + 41
+  (RP ⟶ .prop, w!"\\operatorname{Directed}", w!"Leanify.Types.IsDirectedRel", [])]  -- C0 + 42
 -- «SegA: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"one-element set" phrase!"one-element sets" [K0 + 0] "a set with exactly one element, which is named (Mathlib `Unique`)",
+  kind phrase!"one-point set" phrase!"one-point sets" [K0 + 0] "(Mathlib `Unique`)",
+  kind phrase!"encodable set" phrase!"encodable sets" [K0 + 1] "a set with an injection into the natural numbers that has a computable partial inverse (Mathlib `Encodable`)",
+  kind phrase!"denumerable set" phrase!"denumerable sets" [K0 + 2] "a set with a bijection to the natural numbers (Mathlib `Denumerable`)",
+  kind phrase!"additive commutative monoid with one" phrase!"additive commutative monoids with one" [K0 + 3] "(Mathlib `AddCommMonoidWithOne`)",
+  kind phrase!"additive commutative group with one" phrase!"additive commutative groups with one" [K0 + 4] "(Mathlib `AddCommGroupWithOne`)",
+  kind phrase!"circular preorder" phrase!"circular preorders" [K0 + 5] "a set with a betweenness relation of three elements that is reflexive and cyclic, and a strict one (Mathlib `CircularPreorder`)",
+  kind phrase!"circular partial order" phrase!"circular partial orders" [K0 + 6] "a circular preorder whose betweenness is antisymmetric (Mathlib `CircularPartialOrder`)",
+  kind phrase!"circular order" phrase!"circular orders" [K0 + 7] "a circular partial order in which of three elements the second is between the others one way or the other (Mathlib `CircularOrder`)",
+  kind phrase!"circularly ordered set" phrase!"circularly ordered sets" [K0 + 7] "(Mathlib `CircularOrder`)",
+  kind phrase!"jordan-hölder lattice" phrase!"jordan-hölder lattices" [81, K0 + 8] "a lattice with a relation of maximality and one of isomorphism of pairs for which the Jordan-Hölder theorem holds (Mathlib `JordanHolderLattice`)",
+  kind phrase!"jordan-holder lattice" phrase!"jordan-holder lattices" [81, K0 + 8] "(Mathlib `JordanHolderLattice`)",
+  kind phrase!"finite-dimensional order" phrase!"finite-dimensional orders" [32, K0 + 9] "a preordered set whose strictly increasing chains have bounded length (Mathlib `FiniteDimensionalOrder`)",
+  kind phrase!"infinite-dimensional order" phrase!"infinite-dimensional orders" [32, K0 + 10] "a preordered set with strictly increasing chains of every length (Mathlib `InfiniteDimensionalOrder`)"]
 -- «SegA: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  kindNum phrase!"of krull dimension at most $v$" (.app (.constAt (C0 + 0) [P]) (.loc 1))
+    "of a preordered set: every strictly increasing chain has at most `n + 1` elements (Mathlib `Order.KrullDimLE n α`)"]
 -- «SegA: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  elemNoun phrase!"compact element" phrase!"compact elements" (k1 (C0 + 1)) "of a complete lattice: below the supremum of a set, it is below the supremum of a finite part of it (Mathlib `IsCompactElement`)",
+  subsetNoun phrase!"club set" phrase!"club sets" (k1 (C0 + 10)) "of a totally ordered set: closed under suprema and unbounded (Mathlib `IsClub`)",
+  subsetNoun phrase!"closed unbounded set" phrase!"closed unbounded sets" (k1 (C0 + 10)) "(Mathlib `IsClub`)",
+  subsetNoun phrase!"stationary set" phrase!"stationary sets" (k1 (C0 + 11)) "of a totally ordered set: it meets every club set (Mathlib `IsStationary`)",
+  subsetNoun phrase!"intersecting family" phrase!"intersecting families" (k1 (C0 + 17)) "of elements of a lattice with a least element: no two of them are disjoint (Mathlib `Set.Intersecting`)",
+  subsetNoun phrase!"strong antichain" phrase!"strong antichains" (k1 (C0 + 18)) "of an ordered set: no two distinct elements have a common upper bound (Mathlib `IsStrongAntichain (· ≤ ·)`)",
+  relNoun phrase!"relative lower set" phrase!"relative lower sets" (fun a h => k2 (C0 + 24) h a) "of a subset of an ordered set: a part of it that has, with each element, every smaller element of the subset (Mathlib `IsRelLowerSet`)",
+  relNoun phrase!"relative upper set" phrase!"relative upper sets" (fun a h => k2 (C0 + 25) h a) "of a subset of an ordered set: a part of it that has, with each element, every larger element of the subset (Mathlib `IsRelUpperSet`)",
+  mapNoun phrase!"normal function" phrase!"normal functions" (kk1 (C0 + 27)) "between totally ordered sets: strictly increasing, and its value at a successor limit is the least upper bound of the values below (Mathlib `Order.IsNormal`)",
+  { sing := phrase!"order right adjoint", plural := phrase!"order right adjoints", ty := PQ, pred := mapP (fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], Q ⟶ P, close <| lamT (Q ⟶ P) (fun _ => tt) fun f => lamT PQ (fun _ => tt) fun g => kk2 (C0 + 29) f g),
+    doc := "of a map between ordered sets, said of a map the other way: `g y` is the least upper bound of the `x` with `f x ≤ y` (Mathlib `IsOrderRightAdjoint f g`)" },
+  relationNoun phrase!"well-quasi-order" phrase!"well-quasi-orders" (k1 (C0 + 38)) "a relation for which every sequence has two terms, the earlier related to the later (Mathlib `WellQuasiOrdered`)",
+  relationNoun phrase!"strict total order" phrase!"strict total orders" (k1 (C0 + 39)) "a relation that is irreflexive, transitive and trichotomous (Mathlib `IsStrictTotalOrder`)",
+  relationNoun phrase!"strict weak order" phrase!"strict weak orders" (k1 (C0 + 40)) "a strict partial order whose incomparability is transitive (Mathlib `IsStrictWeakOrder`)"]
 -- «SegA: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  { phrase := phrase!"between $v$ and $v$ in the circular order", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun a => lamT P (fun _ => tt) fun c => lamT P (fun _ => tt) fun b => app (k2 (C0 + 6) a b) c,
+    doc := "of three elements of a circular order: going round from the first, the element comes before the last (Mathlib `btw a b c`)" },
+  { phrase := phrase!"strictly between $v$ and $v$ in the circular order", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun a => lamT P (fun _ => tt) fun c => lamT P (fun _ => tt) fun b => app (k2 (C0 + 7) a b) c,
+    doc := "(Mathlib `sbtw a b c`)" },
+  { phrase := phrase!"stable under directed suprema", prenominal := false, ty := SP, pred := setP (k1 (C0 + 12)),
+    doc := "of a subset of an ordered set: it has the least upper bound of each of its nonempty directed parts that has one (Mathlib `DirSupClosed`)" },
+  { phrase := phrase!"inaccessible by directed suprema", prenominal := false, ty := SP, pred := setP (k1 (C0 + 13)),
+    doc := "of a subset of an ordered set: a nonempty directed set whose least upper bound is in it meets it (Mathlib `DirSupInacc`)" },
+  { phrase := phrase!"stable under countable suprema", prenominal := false, ty := SP, pred := setP (k1 (C0 + 14)),
+    doc := "of a subset of an ordered set: it has every least upper bound of a nonempty countable part of it (Mathlib `CountableSupClosed`)" },
+  { phrase := phrase!"stable under countable infima", prenominal := false, ty := SP, pred := setP (k1 (C0 + 15)),
+    doc := "of a subset of an ordered set: it has every greatest lower bound of a nonempty countable part of it (Mathlib `CountableInfClosed`)" },
+  { phrase := phrase!"free of three-term geometric progressions", prenominal := false, ty := SP, pred := setP (k1 (C0 + 19)),
+    doc := "of a subset of a monoid: `a c = b b` for three of its elements only where `a = b` (Mathlib `ThreeGPFree`)" },
+  preS phrase!"directed-sup-closed" (k1 (C0 + 12)) "of a subset of an ordered set (Mathlib `DirSupClosed`)",
+  preS phrase!"countably sup-closed" (k1 (C0 + 14)) "of a subset of an ordered set (Mathlib `CountableSupClosed`)",
+  preS phrase!"countably inf-closed" (k1 (C0 + 15)) "of a subset of an ordered set (Mathlib `CountableInfClosed`)",
+  preS phrase!"progression-free" (k1 (C0 + 19)) "of a subset of a monoid: without three-term geometric progressions (Mathlib `ThreeGPFree`)",
+  preS phrase!"sup-independent" (k1 (C0 + 16)) "of a subset of a complete lattice: each element is disjoint from the supremum of the others (Mathlib `sSupIndep`)",
+  preS phrase!"supremum-independent" (k1 (C0 + 16)) "(Mathlib `sSupIndep`)",
+  preS phrase!"dissociated" (k1 (C0 + 20)) "of a subset of an additive abelian group: distinct finite parts of it have distinct sums (Mathlib `AddDissociated`)",
+  preS phrase!"dissociated" (k1 (C0 + 21)) "of a subset of an abelian group: distinct finite parts of it have distinct products (Mathlib `MulDissociated`)",
+  { phrase := phrase!"cofinal for $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 22) s t,
+    doc := "of two subsets of an ordered set: every element of the first is below an element of the second (Mathlib `IsCofinalFor s t`)" },
+  { phrase := phrase!"coinitial for $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 23) s t,
+    doc := "of two subsets of an ordered set: every element of the first is above an element of the second (Mathlib `IsCoinitialFor s t`)" },
+  mapAdj phrase!"omega-scott continuous" (kk1 (C0 + 28)) "of a map between omega-complete partial orders: it keeps the suprema of increasing sequences (Mathlib `OmegaCompletePartialOrder.ωScottContinuous`)",
+  mapAdj phrase!"omega-scott-continuous" (kk1 (C0 + 28)) "(Mathlib `OmegaCompletePartialOrder.ωScottContinuous`)",
+  { phrase := phrase!"equitable on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 30) a f,
+    doc := "of a map to an ordered set with `+` and `1`, and a set of its domain: any two of its values on the set differ by at most `1` (Mathlib `Set.EquitableOn`)" },
+  { phrase := phrase!"power-multiplicative", prenominal := true, ty := P ⟶ .real,
+    pred := close <| lamT (P ⟶ .real) (fun _ => tt) fun f => k1 (C0 + 31) f,
+    doc := "of a real function on a monoid: `f (a ^ n) = f a ^ n` for `n ≥ 1` (Mathlib `IsPowMul`)" },
+  relationAdj phrase!"order-connected" (k1 (C0 + 41)) "of a relation: `a < c` gives `a < b` or `b < c` (Mathlib `IsOrderConnected`)",
+  relationAdj phrase!"directed" (k1 (C0 + 42)) "of a relation: every two elements are related to a common one (Mathlib `IsDirected`)"]
 -- «SegA: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"co-heyting boundary of $v$", ty := P ⟶ P, value := .constAt (C0 + 2) [P],
+    doc := "of an element of a co-Heyting algebra: its meet with its co-Heyting negation (Mathlib `Coheyting.boundary`)" },
+  { name := phrase!"heyting implication of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 3) [P],
+    doc := "of two elements of a Heyting algebra: the greatest `c` with `c ⊓ a ≤ b` (Mathlib `a ⇨ b`)" },
+  { name := phrase!"bi-implication of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 4) [P],
+    doc := "of two elements of a Heyting algebra: `(b ⇨ a) ⊓ (a ⇨ b)` (Mathlib `bihimp`)" },
+  { name := phrase!"co-heyting negation of $v$", ty := P ⟶ P, value := .constAt (C0 + 5) [P],
+    doc := "of an element of a co-Heyting algebra: the least `b` with `a ⊔ b = ⊤` (Mathlib `￢a`)" },
+  { name := phrase!"closed circular interval from $v$ to $v$", ty := P ⟶ P ⟶ SP, value := .constAt (C0 + 8) [P],
+    doc := "in a circular order: the elements between the two (Mathlib `Set.cIcc`)" },
+  { name := phrase!"open circular interval from $v$ to $v$", ty := P ⟶ P ⟶ SP, value := .constAt (C0 + 9) [P],
+    doc := "in a circular order: the elements strictly between the two (Mathlib `Set.cIoo`)" },
+  { name := phrase!"order-connected component of $v$ in $v$", ty := P ⟶ SP ⟶ SP,
+    value := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun s => k2 (C0 + 26) s x,
+    doc := "of a point and a subset of a totally ordered set: the points `y` with the whole interval between `x` and `y` in the subset (Mathlib `Set.ordConnectedComponent`)" },
+  { name := phrase!"reflexive transitive closure of $v$", ty := RP ⟶ RP, value := .constAt (C0 + 32) [P],
+    doc := "of a relation: the least reflexive and transitive relation above it (Mathlib `Relation.ReflTransGen`)" },
+  { name := phrase!"reflexive closure of $v$", ty := RP ⟶ RP, value := .constAt (C0 + 33) [P],
+    doc := "of a relation (Mathlib `Relation.ReflGen`)" },
+  { name := phrase!"equivalence relation generated by $v$", ty := RP ⟶ RP, value := .constAt (C0 + 34) [P],
+    doc := "by a relation: the least equivalence relation above it (Mathlib `Relation.EqvGen`)" },
+  { name := phrase!"symmetric closure of $v$", ty := RP ⟶ RP, value := .constAt (C0 + 35) [P],
+    doc := "of a relation: `r a b ∨ r b a` (Mathlib `Relation.SymmGen`)" },
+  { name := phrase!"symmetric part of $v$", ty := RP ⟶ RP, value := .constAt (C0 + 36) [P],
+    doc := "of a relation: `r a b ∧ r b a`, the equivalence of a preorder (Mathlib `AntisymmRel`)" },
+  { name := phrase!"incomparability relation of $v$", ty := RP ⟶ RP, value := .constAt (C0 + 37) [P],
+    doc := "of a relation: `¬ r a b ∧ ¬ r b a` (Mathlib `IncompRel`)" }]
 -- «SegA: notations»
 def methods : List Method := []
 end SegA
