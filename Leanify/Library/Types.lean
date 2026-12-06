@@ -1935,7 +1935,10 @@ def kinds : List Noun := [
   kind phrase!"infinite-dimensional order" phrase!"infinite-dimensional orders" [32, K0 + 10] "a preordered set with strictly increasing chains of every length (Mathlib `InfiniteDimensionalOrder`)"]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
-  kindNum phrase!"of krull dimension at most $v$" (.app (.constAt (C0 + 0) [P]) (.loc 1))
+  -- (`of Krull dimension at most $v$` is said of a commutative ring, in segment D: of two
+  -- modifiers with the same words, the first in the list is read, whatever the noun; the
+  -- length of a chain is its number of steps, so this is the Krull dimension of the order)
+  kindNum phrase!"with chains of length at most $v$" (.app (.constAt (C0 + 0) [P]) (.loc 1))
     "of a preordered set: every strictly increasing chain has at most `n + 1` elements (Mathlib `Order.KrullDimLE n α`)"]
 -- «SegA: nouns»
 def nouns : List Noun := [
@@ -2438,20 +2441,20 @@ def classes : List TyCon := [
   { name := w!"differential ring", lean := w!"Differential", needs := [11] }, -- K0 + 0
   { name := w!"binomial ring", lean := w!"BinomialRing", needs := [11] }, -- K0 + 1
   { name := w!"CM field", lean := w!"NumberField.IsCMField", needs := [12, 58], prop := true }, -- K0 + 2
-  { name := w!"rank-nullity theorem", lean := w!"HasRankNullity", needs := [10], prop := true }, -- K0 + 3
+  { name := w!"rank-nullity theorem", lean := w!"Leanify.Types.HasRankNullityType", needs := [10], prop := true }, -- K0 + 3
   { name := w!"prevaluation ring", lean := w!"PreValuationRing", needs := [0], prop := true }, -- K0 + 4
   { name := w!"finite Krull dimension", lean := w!"FiniteRingKrullDim", needs := [11], prop := true }, -- K0 + 5
   { name := w!"well-founded divisibility", lean := w!"WfDvdMonoid", needs := [11], prop := true }, -- K0 + 6
   { name := w!"Coxeter group", lean := w!"IsCoxeterGroup", needs := [4], prop := true }, -- K0 + 7
-  { name := w!"torsion monoid", lean := w!"IsMulTorsion", needs := [3], prop := true }, -- K0 + 8
-  { name := w!"torsion additive monoid", lean := w!"IsAddTorsion", needs := [167], prop := true }, -- K0 + 9
-  { name := w!"virtually nilpotent", lean := w!"Group.IsVirtuallyNilpotent", needs := [4], prop := true }, -- K0 + 10
-  { name := w!"virtually nilpotent additive group", lean := w!"AddGroup.IsVirtuallyNilpotent", needs := [168], prop := true }, -- K0 + 11
+  { name := w!"torsion monoid", lean := w!"Leanify.Types.IsMulTorsionType", needs := [3], prop := true }, -- K0 + 8
+  { name := w!"torsion additive monoid", lean := w!"Leanify.Types.IsAddTorsionType", needs := [167], prop := true }, -- K0 + 9
+  { name := w!"virtually nilpotent", lean := w!"Leanify.Types.IsVirtuallyNilpotentGroup", needs := [4], prop := true }, -- K0 + 10
+  { name := w!"virtually nilpotent additive group", lean := w!"Leanify.Types.IsVirtuallyNilpotentAddGroup", needs := [168], prop := true }, -- K0 + 11
   { name := w!"virtually cyclic additive group", lean := w!"AddGroup.IsVirtuallyAddCyclic", needs := [168], prop := true }, -- K0 + 12
   { name := w!"free additive group", lean := w!"IsFreeAddGroup", needs := [168], prop := true }, -- K0 + 13
   { name := w!"additive Klein four-group", lean := w!"IsAddKleinFour", needs := [168], prop := true }, -- K0 + 14
-  { name := w!"finite exponent", lean := w!"Monoid.ExponentExists", needs := [3], prop := true }, -- K0 + 15
-  { name := w!"finite additive exponent", lean := w!"AddMonoid.ExponentExists", needs := [167], prop := true }, -- K0 + 16
+  { name := w!"finite exponent", lean := w!"Leanify.Types.HasFiniteExponent", needs := [3], prop := true }, -- K0 + 15
+  { name := w!"finite additive exponent", lean := w!"Leanify.Types.HasFiniteAddExponent", needs := [167], prop := true }, -- K0 + 16
   { name := w!"abelian extension", lean := w!"IsAbelianGalois", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true }, -- K0 + 17
   { name := w!"standard smooth algebra", lean := w!"Algebra.IsStandardSmooth", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 18
   { name := w!"standard etale algebra", lean := w!"Algebra.IsStandardEtale", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 19
@@ -2460,9 +2463,9 @@ def classes : List TyCon := [
   { name := w!"geometrically reduced algebra", lean := w!"Algebra.IsGeometricallyReduced", args := [.par 1], needs := [37], argNeeds := [11], prop := true }, -- K0 + 22
   { name := w!"finite transcendence degree", lean := w!"FinTrdeg", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true }, -- K0 + 23
   { name := w!"unramified at the infinite places", lean := w!"IsUnramifiedAtInfinitePlaces", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true }, -- K0 + 24
-  { name := w!"module of finite length", lean := w!"IsFiniteLength", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 25
-  { name := w!"isotypic module", lean := w!"IsIsotypic", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 26
-  { name := w!"Lasker module", lean := w!"IsLasker", args := [.par 1], needs := [35], argNeeds := [11], prop := true }, -- K0 + 27
+  { name := w!"module of finite length", lean := w!"Leanify.Types.IsFiniteLengthModule", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 25
+  { name := w!"isotypic module", lean := w!"Leanify.Types.IsIsotypicModule", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 26
+  { name := w!"Lasker module", lean := w!"Leanify.Types.IsLaskerModule", args := [.par 1], needs := [35], argNeeds := [11], prop := true }, -- K0 + 27
   { name := w!"principal module", lean := w!"Module.IsPrincipal", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 28
   { name := w!"quasi-preprimitive action", lean := w!"MulAction.IsQuasiPreprimitive", args := [.par 1], needs := [178], argNeeds := [4], prop := true }, -- K0 + 29
   { name := w!"quasi-preprimitive additive action", lean := w!"AddAction.IsQuasiPreprimitive", args := [.par 1], needs := [SegB1.K0 + 54], argNeeds := [168], prop := true } -- K0 + 30
@@ -2474,7 +2477,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .prop, w!"\\operatorname{AlmostIntegral}", w!"Leanify.Types.IsAlmostIntegralOver", [cls 11 Q, cls 11, clsOver 37 Q]), -- C0 + 2
   (P ⟶ .prop, w!"\\operatorname{Primitive}", w!"Leanify.Types.IsPrimitiveElemOver", [cls 11 Q, cls 10, clsOver 236 Q]), -- C0 + 3
   (P ⟶ P, w!"\\operatorname{logDeriv}", w!"Leanify.Types.logDerivOf", [cls 12, cls (K0 + 0)]), -- C0 + 4
-  (.real ⟶ .prop, w!"\\operatorname{KrullDimLE}", w!"Leanify.Types.KrullDimLEOf", [cls 11]), -- C0 + 5
+  (.real ⟶ .prop, w!"\\operatorname{KrullDimLE}", w!"Leanify.Types.RingKrullDimLEOf", [cls 11]), -- C0 + 5
   (.real, w!"\\operatorname{disc}", w!"Leanify.Types.nfDiscrOf", [cls 12]), -- C0 + 6
   (.real, w!"\\operatorname{unitRank}", w!"Leanify.Types.nfUnitRankOf", [cls 12]), -- C0 + 7
   (.real, w!"r_1", w!"Leanify.Types.nfRealPlacesOf", [cls 12]), -- C0 + 8

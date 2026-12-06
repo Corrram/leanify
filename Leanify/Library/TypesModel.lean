@@ -1397,7 +1397,24 @@ abbrev IsAlmostIntegralOver {α : Type} (β : Type) [CommRing β] [CommRing α] 
 abbrev IsPrimitiveElemOver {α : Type} (β : Type) [CommRing β] [Ring α] [Bialgebra β α] (a : α) : Prop :=
   Bialgebra.IsPrimitiveElem β a
 noncomputable abbrev logDerivOf {α : Type} [Field α] [Differential α] (a : α) : α := Differential.logDeriv a
-abbrev KrullDimLEOf (α : Type) [CommRing α] (n : ℝ) : Prop := Ring.KrullDimLE ⌊n⌋₊ α
+abbrev RingKrullDimLEOf (α : Type) [CommRing α] (n : ℝ) : Prop := Ring.KrullDimLE ⌊n⌋₊ α
+/-- Properties of a type that Mathlib states as definitions, not classes, as classes (a class
+of the vocabulary is a class of Lean), and the rank-nullity theorem for the modules in the
+universe of the article's types. -/
+class IsMulTorsionType (α : Type) [Monoid α] : Prop where out : IsMulTorsion α
+class IsAddTorsionType (α : Type) [AddMonoid α] : Prop where out : IsAddTorsion α
+class IsVirtuallyNilpotentGroup (α : Type) [Group α] : Prop where out : Group.IsVirtuallyNilpotent α
+class IsVirtuallyNilpotentAddGroup (α : Type) [AddGroup α] : Prop where
+  out : AddGroup.IsVirtuallyNilpotent α
+class HasFiniteExponent (α : Type) [Monoid α] : Prop where out : Monoid.ExponentExists α
+class HasFiniteAddExponent (α : Type) [AddMonoid α] : Prop where out : AddMonoid.ExponentExists α
+class IsFiniteLengthModule (β α : Type) [Ring β] [AddCommGroup α] [Module β α] : Prop where
+  out : IsFiniteLength β α
+class IsIsotypicModule (β α : Type) [Ring β] [AddCommGroup α] [Module β α] : Prop where
+  out : IsIsotypic β α
+class IsLaskerModule (β α : Type) [CommRing β] [AddCommGroup α] [Module β α] : Prop where
+  out : IsLasker β α
+class HasRankNullityType (α : Type) [Ring α] : Prop where out : HasRankNullity.{0, 0} α
 /-- Numbers of a number field, as real numbers; `0` for a field that is no number field (a
 property of a type is no class that a constant of the vocabulary can ask for). -/
 noncomputable abbrev nfDiscrOf (α : Type) [Field α] : ℝ :=

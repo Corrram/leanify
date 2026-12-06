@@ -2384,6 +2384,81 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | henselian local ring | a local ring in which simple roots of monic polynomials lift from the residue field (Mathlib `HenselianLocalRing`) |
 | real closed field | (Mathlib `IsRealClosed`) |
 | z-group | a group all of whose Sylow subgroups are cyclic (Mathlib `IsZGroup`) |
+| one-element set | a set with exactly one element, which is named (Mathlib `Unique`) |
+| one-point set | (Mathlib `Unique`) |
+| encodable set | a set with an injection into the natural numbers that has a computable partial inverse (Mathlib `Encodable`) |
+| denumerable set | a set with a bijection to the natural numbers (Mathlib `Denumerable`) |
+| additive commutative monoid with one | (Mathlib `AddCommMonoidWithOne`) |
+| additive commutative group with one | (Mathlib `AddCommGroupWithOne`) |
+| circular preorder | a set with a betweenness relation of three elements that is reflexive and cyclic, and a strict one (Mathlib `CircularPreorder`) |
+| circular partial order | a circular preorder whose betweenness is antisymmetric (Mathlib `CircularPartialOrder`) |
+| circular order | a circular partial order in which of three elements the second is between the others one way or the other (Mathlib `CircularOrder`) |
+| circularly ordered set | (Mathlib `CircularOrder`) |
+| jordan-hölder lattice | a lattice with a relation of maximality and one of isomorphism of pairs for which the Jordan-Hölder theorem holds (Mathlib `JordanHolderLattice`) |
+| jordan-holder lattice | (Mathlib `JordanHolderLattice`) |
+| finite-dimensional order | a preordered set whose strictly increasing chains have bounded length (Mathlib `FiniteDimensionalOrder`) |
+| infinite-dimensional order | a preordered set with strictly increasing chains of every length (Mathlib `InfiniteDimensionalOrder`) |
+| set with an involutive negation | a set with an operation `-` that is its own inverse (Mathlib `InvolutiveNeg`) |
+| set with an involutive inversion | a set with an operation `⁻¹` that is its own inverse (Mathlib `InvolutiveInv`) |
+| normalization monoid | a monoid with zero with a choice of a unit for each element, which makes one of its associates normal (Mathlib `NormalizationMonoid`) |
+| normalized gcd monoid | a GCD monoid whose greatest common divisors and least common multiples are normal (Mathlib `NormalizedGCDMonoid`) |
+| strong normalization monoid | a normalization monoid whose normal elements are closed under multiplication (Mathlib `StrongNormalizationMonoid`) |
+| strongly normalized gcd monoid | (Mathlib `StrongNormalizedGCDMonoid`) |
+| left cancellative monoid | a monoid in which `a * b = a * c` gives `b = c` (Mathlib `LeftCancelMonoid`) |
+| right cancellative monoid | a monoid in which `b * a = c * a` gives `b = c` (Mathlib `RightCancelMonoid`) |
+| cancellative commutative monoid | (Mathlib `CancelCommMonoid`) |
+| right cancellative additive monoid | (Mathlib `AddRightCancelMonoid`) |
+| cancellative additive monoid | an additive monoid in which a summand can be cancelled on either side (Mathlib `AddCancelMonoid`) |
+| dedekind-finite additive monoid | an additive monoid in which `a + b = 0` gives `b + a = 0` (Mathlib `IsDedekindFiniteAddMonoid`) |
+| lattice-ordered additive abelian group | an additive abelian group that is a lattice, with addition monotone (Mathlib `AddCommGroup`, `Lattice`, `IsOrderedAddMonoid`) |
+| nilpotent lie ring module | over a Lie ring `L` of the article: its lower central series reaches `0` (Mathlib `LieModule.IsNilpotent L M`) |
+| trivial lie ring module | over a Lie ring `L` of the article: every bracket `⁅x, m⁆` is `0` (Mathlib `LieModule.IsTrivial L M`) |
+| transitive additive action set | over an additive monoid `G` of the article: any point is translated to any other (Mathlib `AddAction.IsPretransitive G X`) |
+| faithful additive action set | over an additive monoid `G` of the article: only `0` translates every point to itself (Mathlib `FaithfulVAdd G X`) |
+| jacobson space | a topological space in which every closed set is the closure of its closed points (Mathlib `JacobsonSpace`) |
+| jacobson topological space | (Mathlib `JacobsonSpace`) |
+| perfect space | a topological space without isolated points (Mathlib `PerfectSpace`) |
+| perfect topological space | (Mathlib `PerfectSpace`) |
+| noetherian space | a topological space whose open sets satisfy the ascending chain condition (Mathlib `TopologicalSpace.NoetherianSpace`) |
+| noetherian topological space | (Mathlib `TopologicalSpace.NoetherianSpace`) |
+| left uniform group | a group with a uniformity that is its left uniformity as a topological group (Mathlib `IsLeftUniformGroup`) |
+| right uniform group | a group with a uniformity that is its right uniformity as a topological group (Mathlib `IsRightUniformGroup`) |
+| left uniform additive group | (Mathlib `IsLeftUniformAddGroup`) |
+| right uniform additive group | (Mathlib `IsRightUniformAddGroup`) |
+| nonarchimedean group | a topological group in which every neighbourhood of `1` contains an open subgroup (Mathlib `NonarchimedeanGroup`) |
+| priestley space | an ordered topological space in which two points with `x ≰ y` are separated by a clopen upper set (Mathlib `PriestleySpace`) |
+| completable topological field | a field with a separated uniformity whose completion is a field (Mathlib `CompletableTopField`) |
+| space with a continuous star | a topological space with an operation `star` that is continuous (Mathlib `TopologicalSpace`, `Star`, `ContinuousStar`) |
+| measurable lattice | a lattice with a measurable structure in which the join and the meet are measurable (Mathlib `MeasurableSup₂`, `MeasurableInf₂`) |
+| bornological set | a set with a bornology: a family of bounded subsets (Mathlib `Bornology`) |
+| set with a bornology | (Mathlib `Bornology`) |
+| normed affine space | over a seminormed group `V` of the article: an affine space with a distance `d(p, q) = ‖p - q‖` (Mathlib `NormedAddTorsor V P`) |
+| normed group with the parallelogram law | a normed group whose norm satisfies `‖x + y‖² + ‖x - y‖² = 2 (‖x‖² + ‖y‖²)` (Mathlib `NormedAddCommGroup`, `InnerProductSpaceable`) |
+| normed star group | a seminormed group with a star that does not increase the norm (Mathlib `NormedStarGroup`) |
+| proper action set | over a topological group `G` of the article: a space with a proper action of `G` in the sense of Bourbaki (Mathlib `ProperSMul G X`) |
+| minimal action set | over a group `G` of the article: a space with an action of `G` all of whose orbits are dense (Mathlib `MulAction.IsMinimal G X`) |
+| topologically transitive action set | over a group `G` of the article: for nonempty open `U`, `V` some `g • U` meets `V` (Mathlib `MulAction.IsTopologicallyTransitive G X`) |
+| isometric action set | over a group `G` of the article: a (pseudo)metric space on which `G` acts by isometries (Mathlib `IsIsometricSMul G X`) |
+| properly discontinuous action set | over a group `G` of the article: for compact `K`, `L` only finitely many `g • K` meet `L` (Mathlib `ProperlyDiscontinuousSMul G X`) |
+| proper additive action set | over a topological additive group `G` of the article (Mathlib `ProperVAdd G X`) |
+| minimal additive action set | over an additive monoid `G` of the article: every orbit is dense (Mathlib `AddAction.IsMinimal G X`) |
+| topologically transitive additive action set | (Mathlib `AddAction.IsTopologicallyTransitive G X`) |
+| isometric additive action set | over an additive monoid `G` of the article: `G` acts by isometries (Mathlib `IsIsometricVAdd G X`) |
+| properly discontinuous additive action set | (Mathlib `ProperlyDiscontinuousVAdd G X`) |
+| differential ring | a commutative ring with a derivation (Mathlib `Differential`) |
+| differential field | a field with a derivation (Mathlib `Field`, `Differential`) |
+| binomial ring | a commutative ring in which `a (a - 1) ⋯ (a - n + 1)` is divisible by `n!`, with the quotient (Mathlib `BinomialRing`) |
+| cm field | a number field that is a totally complex quadratic extension of its maximal real subfield (Mathlib `NumberField.IsCMField`) |
+| prevaluation ring | a commutative ring in which of any two elements one divides the other (Mathlib `PreValuationRing`) |
+| coxeter group | a group that has a presentation by reflections and the orders of their products (Mathlib `IsCoxeterGroup`) |
+| torsion group | a group in which every element has finite order (Mathlib `IsMulTorsion`) |
+| torsion monoid | a monoid in which every element has finite order (Mathlib `IsMulTorsion`) |
+| torsion additive group | an additive group in which every element has finite additive order (Mathlib `IsAddTorsion`) |
+| torsion additive monoid | (Mathlib `IsAddTorsion`) |
+| free additive group | an additive group that is free on a set of generators (Mathlib `IsFreeAddGroup`) |
+| additive klein four-group | an additive group with four elements, all of order at most two (Mathlib `IsAddKleinFour`) |
+| abelian extension | of a field `K` of the article: a Galois extension with an abelian Galois group (Mathlib `IsAbelianGalois K L`) |
+| abelian galois extension | as `abelian extension` |
 
 | Adjective of such a noun | Meaning |
 | --- | --- |
@@ -2648,6 +2723,74 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | finitely generated | of a monoid (Mathlib `Monoid.FG`) |
 | finitely generated | of an additive monoid (Mathlib `AddMonoid.FG`) |
 | preprimitive | of a set with an action of a group: the action is transitive and has only trivial blocks (Mathlib `MulAction.IsPreprimitive G X`) |
+| with chains of length at most $x$ | of a preordered set: every strictly increasing chain has at most `n + 1` elements (Mathlib `Order.KrullDimLE n α`) |
+| with distributive negation | of a set with a multiplication: it has an involutive negation with `(-a) * b = -(a * b) = a * (-b)` (Mathlib `HasDistribNeg`) |
+| dedekind-finite | of a monoid: `a * b = 1` gives `b * a = 1` (Mathlib `IsDedekindFiniteMonoid`) |
+| multiplicatively archimedean | of an ordered commutative monoid: every element is below a power of every element above `1` (Mathlib `MulArchimedean`) |
+| formally real | of a ring or a semiring: `0` is not a nonempty sum of nonzero squares (Mathlib `IsFormallyReal`) |
+| of mixed characteristic $x$ | of a commutative ring: of characteristic zero, with an ideal whose quotient has characteristic `p` (Mathlib `MixedCharZero R p`) |
+| noncompact | of a topological space: it is not compact (Mathlib `NoncompactSpace`) |
+| prespectral | of a topological space: its compact open sets are a basis (Mathlib `PrespectralSpace`) |
+| hereditarily lindelöf | of a topological space: every subset is Lindelöf (Mathlib `HereditarilyLindelofSpace`) |
+| hereditarily lindelof | (Mathlib `HereditarilyLindelofSpace`) |
+| $R_0$ | `$R_0$`: specialization is symmetric (Mathlib `R0Space`) |
+| $R_0$ - | `an $R_0$-space` (Mathlib `R0Space`) |
+| $T_5$ | `$T_5$`: completely normal and `$T_1$` (Mathlib `T5Space`) |
+| $T_5$ - | `a $T_5$-space` (Mathlib `T5Space`) |
+| tychonoff | of a topological space: completely regular and `$T_0$` (Mathlib `T35Space`) |
+| urysohn | of a topological space: two distinct points have disjoint closed neighbourhoods (Mathlib `T25Space`) |
+| $T_6$ | `$T_6$`: perfectly normal and `$T_0$` (Mathlib `T6Space`) |
+| $T_6$ - | `a $T_6$-space` (Mathlib `T6Space`) |
+| compactly coherent | of a topological space: a set is open when its trace on every compact set is (Mathlib `CompactlyCoherentSpace`) |
+| countably compact | of a topological space: every countable open cover has a finite subcover (Mathlib `CountablyCompactSpace`) |
+| fréchet-urysohn | of a topological space: the closure of a set is its sequential closure (Mathlib `FrechetUrysohnSpace`) |
+| frechet-urysohn | (Mathlib `FrechetUrysohnSpace`) |
+| spectral | of a topological space: `$T_0$`, compact, sober, quasi-separated and prespectral (Mathlib `SpectralSpace`) |
+| strongly locally contractible | of a topological space: every point has a basis of contractible neighbourhoods (Mathlib `StronglyLocallyContractibleSpace`) |
+| compactly generated | of a topological space: a set is closed when its preimage under every continuous map from a compact Hausdorff space is (Mathlib `CompactlyGeneratedSpace`) |
+| with the discrete uniformity | of a uniform space: its uniformity is the finest one (Mathlib `DiscreteUniformity`) |
+| with a nonarchimedean uniformity | of a uniform space: the uniformity has a basis of equivalence relations (Mathlib `IsUltraUniformity`) |
+| with lipschitz addition | of a (pseudo)metric space with an addition: `(x, y) ↦ x + y` is Lipschitz (Mathlib `LipschitzAdd`) |
+| with lipschitz multiplication | of a (pseudo)metric space with a multiplication: `(x, y) ↦ x y` is Lipschitz (Mathlib `LipschitzMul`) |
+| with open units | of a monoid with a topology: its units are an open set, with the subspace topology (Mathlib `IsOpenUnits`) |
+| with continuous star | of a topological space with a star: `x ↦ star x` is continuous (Mathlib `ContinuousStar`) |
+| with the lawson topology | of a topological space with a preorder: the join of the Scott and the lower topology (Mathlib `Topology.IsLawson`) |
+| with measurable constant differences | of a measurable space with a subtraction: `x ↦ c - x` and `x ↦ x - c` are measurable for every `c` (Mathlib `MeasurableSub`) |
+| with measurable joins | of a lattice with a measurable structure: `(a, b) ↦ a ⊔ b` is measurable (Mathlib `MeasurableSup₂`) |
+| with measurable meets | of a lattice with a measurable structure: `(a, b) ↦ a ⊓ b` is measurable (Mathlib `MeasurableInf₂`) |
+| with measurable diagonal | of a measurable space: the diagonal of its square is measurable (Mathlib `MeasurableEq`) |
+| with bounded addition | of a (pseudo)metric space with an addition: the sum of two bounded sets is bounded (Mathlib `BoundedAdd`) |
+| with bounded multiplication | of a (pseudo)metric space with a multiplication: the product of two bounded sets is bounded (Mathlib `BoundedMul`) |
+| with bounded subtraction | of a (pseudo)metric space with a subtraction: the difference of two bounded sets is bounded (Mathlib `BoundedSub`) |
+| strictly convex | of a real normed space: its closed balls are strictly convex (Mathlib `StrictConvexSpace ℝ E`) |
+| uniformly convex | of a seminormed group: unit vectors that are far apart have a midpoint of norm well below `1` (Mathlib `UniformConvexSpace`) |
+| with the parallelogram law | of a normed group: `‖x + y‖² + ‖x - y‖² = 2 (‖x‖² + ‖y‖²)` (Mathlib `InnerProductSpaceable`) |
+| with summable geometric series | of a normed ring: the geometric series of every element of norm below `1` is summable (Mathlib `HasSummableGeomSeries`) |
+| with the rank-nullity theorem | of a ring: `rank N + rank (M / N) = rank M` for every submodule `N` of a module `M` (Mathlib `HasRankNullity`) |
+| of finite krull dimension | of a commutative ring: the lengths of its chains of prime ideals are bounded (Mathlib `FiniteRingKrullDim`) |
+| of krull dimension at most $x$ | of a commutative ring: every chain of prime ideals has at most `n` strict inclusions (Mathlib `Ring.KrullDimLE n R`, `n` a natural number) |
+| with well-founded divisibility | of a commutative ring or monoid with zero: strict divisibility is well-founded (Mathlib `WfDvdMonoid`) |
+| virtually nilpotent | of a group: a nilpotent subgroup has finite index (Mathlib `Group.IsVirtuallyNilpotent`) |
+| virtually nilpotent | of an additive group (Mathlib `AddGroup.IsVirtuallyNilpotent`) |
+| virtually cyclic | of an additive group (Mathlib `AddGroup.IsVirtuallyAddCyclic`) |
+| of finite exponent | of a group or a monoid: some `n > 0` has `gⁿ = 1` for all `g` (Mathlib `Monoid.ExponentExists`) |
+| of finite exponent | of an additive group or monoid: some `n > 0` has `n • g = 0` for all `g` (Mathlib `AddMonoid.ExponentExists`) |
+| standard smooth | of a commutative algebra: it has a presentation whose Jacobian is invertible (Mathlib `Algebra.IsStandardSmooth R S`) |
+| standard etale | of a commutative algebra, also `standard étale`: of the form `(R[X]/f)_g` with `f` monic and `f′` invertible (Mathlib `Algebra.IsStandardEtale R S`) |
+| standard étale | as `standard etale` |
+| with going down | of a commutative algebra: prime ideals lie over the smaller primes of a prime below (Mathlib `Algebra.HasGoingDown R S`) |
+| with going up | of a commutative algebra: prime ideals lie over the larger primes of a prime below (Mathlib `Algebra.HasGoingUp R S`) |
+| geometrically reduced | of an algebra over a commutative ring: its base change to the algebraic closure of every residue field is reduced (Mathlib `Algebra.IsGeometricallyReduced R A`) |
+| of finite transcendence degree | of an extension of fields (Mathlib `FinTrdeg K L`) |
+| unramified at the infinite places | of an extension of number fields: no real place of the base becomes complex (Mathlib `IsUnramifiedAtInfinitePlaces K L`) |
+| of finite length | of a module: it has a finite composition series (Mathlib `IsFiniteLength R M`) |
+| isotypic | of a module: all its simple submodules are isomorphic (Mathlib `IsIsotypic R M`) |
+| lasker | of a module over a commutative ring: every submodule is a finite intersection of primary submodules (Mathlib `IsLasker R M`) |
+| principal | of a module: generated by one element (Mathlib `Module.IsPrincipal R M`) |
+| quasi-preprimitive | of a set with an action of a group: every normal subgroup acts trivially or transitively, and the action is transitive (Mathlib `MulAction.IsQuasiPreprimitive G X`) |
+| quasi-preprimitive | of a set with an action of an additive group (Mathlib `AddAction.IsQuasiPreprimitive G X`) |
+| integrally closed in $x$ | of a commutative ring and a commutative algebra over it: every element of the algebra that is integral over the ring is in the ring (Mathlib `IsIntegrallyClosedIn R A`) |
+| stably finite | of a ring: in every ring of square matrices over it, a one-sided inverse is two-sided (Mathlib `IsStablyFiniteRing`) |
 
 The reading binds a type by itself with the words below (no article can write a word with `@`):
 
@@ -2820,6 +2963,34 @@ maps `α → β`, between two such types (or from one into the numbers):
 | dense embedding | α → β | of topological spaces: an embedding with dense range (Mathlib `IsDenseEmbedding`) |
 | spectral map | α → β | of topological spaces: continuous, and the preimage of a compact open set is compact (Mathlib `IsSpectralMap`) |
 | block | α → Prop | of a set with an action of a group: a subset whose translates are equal to it or disjoint from it (Mathlib `MulAction.IsBlock G B`) |
+| compact element | α | of a complete lattice: below the supremum of a set, it is below the supremum of a finite part of it (Mathlib `IsCompactElement`) |
+| club set | α → Prop | of a totally ordered set: closed under suprema and unbounded (Mathlib `IsClub`) |
+| closed unbounded set | α → Prop | (Mathlib `IsClub`) |
+| stationary set | α → Prop | of a totally ordered set: it meets every club set (Mathlib `IsStationary`) |
+| intersecting family | α → Prop | of elements of a lattice with a least element: no two of them are disjoint (Mathlib `Set.Intersecting`) |
+| strong antichain | α → Prop | of an ordered set: no two distinct elements have a common upper bound (Mathlib `IsStrongAntichain (· ≤ ·)`) |
+| relative lower set | α → Prop | of a subset of an ordered set: a part of it that has, with each element, every smaller element of the subset (Mathlib `IsRelLowerSet`) |
+| relative upper set | α → Prop | of a subset of an ordered set: a part of it that has, with each element, every larger element of the subset (Mathlib `IsRelUpperSet`) |
+| normal function | α → β | between totally ordered sets: strictly increasing, and its value at a successor limit is the least upper bound of the values below (Mathlib `Order.IsNormal`) |
+| order right adjoint | α → β | of a map between ordered sets, said of a map the other way: `g y` is the least upper bound of the `x` with `f x ≤ y` (Mathlib `IsOrderRightAdjoint f g`) |
+| well-quasi-order | α → α → Prop | a relation for which every sequence has two terms, the earlier related to the later (Mathlib `WellQuasiOrdered`) |
+| strict total order | α → α → Prop | a relation that is irreflexive, transitive and trichotomous (Mathlib `IsStrictTotalOrder`) |
+| strict weak order | α → α → Prop | a strict partial order whose incomparability is transitive (Mathlib `IsStrictWeakOrder`) |
+| star projection | α | of a set with a multiplication and a star: an idempotent that is self-adjoint (Mathlib `IsStarProjection`) |
+| proper divisor | α | of an element of a commutative monoid with zero: a divisor other than `0` whose cofactor is no unit (Mathlib `DvdNotUnit a b`, of `a`, a proper divisor of `b`) |
+| conjugate | α | of an element of a monoid: an element `b` with `c * a = b * c` for a unit `c` (Mathlib `IsConj a b`, of `b`, a conjugate of `a`) |
+| absolute value | α → β | of a map from a semiring to an ordered semiring: nonnegative, `0` only at `0`, additive up to `≤` and multiplicative (Mathlib `IsAbsoluteValue`) |
+| quasi-separated subset | α → Prop | of a topological space: the intersection of two compact open subsets of it is compact (Mathlib `IsQuasiSeparated`) |
+| quasi-separated set | α → Prop | (Mathlib `IsQuasiSeparated`) |
+| strictly convex set | α → Prop | of a real normed space: the open segment between two of its points lies in its interior (Mathlib `StrictConvex ℝ`) |
+| strictly convex subset | α → Prop | (Mathlib `StrictConvex ℝ`) |
+| strict map | α → β | of topological spaces: the map onto its range is open (Mathlib `Topology.IsStrictMap`) |
+| trivial block | α → Prop | of a set with an action: a subset with at most one element, or the whole set (Mathlib `MulAction.IsTrivialBlock`, `AddAction.IsTrivialBlock`) |
+| fixed block | α → Prop | of a set with an action of a group: a subset `B` with `g • B = B` for all `g` (Mathlib `MulAction.IsFixedBlock G B`) |
+| invariant block | α → Prop | of a set with an action of a group: a subset `B` with `g • B ⊆ B` for all `g` (Mathlib `MulAction.IsInvariantBlock G B`) |
+| fixed block | α → Prop | of a set with an action of an additive monoid (Mathlib `AddAction.IsFixedBlock G B`) |
+| invariant block | α → Prop | of a set with an action of an additive monoid (Mathlib `AddAction.IsInvariantBlock G B`) |
+| adjacency matrix | Leanify.Types.SqMatrix β α | of a square matrix: symmetric, with entries `0` and `1` and zeros on the diagonal (Mathlib `Matrix.IsAdjMatrix`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -3005,6 +3176,81 @@ maps `α → β`, between two such types (or from one into the numbers):
 | group-like | α | of an element of a coalgebra: its counit is `1` and its comultiplication is `a ⊗ a` (Mathlib `IsGroupLikeElem R a`) |
 | of finite additive order | α | of an element of an additive monoid: some positive multiple of it is `0` (Mathlib `IsOfFinAddOrder`) |
 | of finite multiplicity in $x$ | α | of two elements of a monoid: some power of the first does not divide the second (Mathlib `FiniteMultiplicity a b`) |
+| between $x$ and $a$ in the circular order | α | of three elements of a circular order: going round from the first, the element comes before the last (Mathlib `btw a b c`) |
+| strictly between $x$ and $a$ in the circular order | α | (Mathlib `sbtw a b c`) |
+| stable under directed suprema | α → Prop | of a subset of an ordered set: it has the least upper bound of each of its nonempty directed parts that has one (Mathlib `DirSupClosed`) |
+| inaccessible by directed suprema | α → Prop | of a subset of an ordered set: a nonempty directed set whose least upper bound is in it meets it (Mathlib `DirSupInacc`) |
+| stable under countable suprema | α → Prop | of a subset of an ordered set: it has every least upper bound of a nonempty countable part of it (Mathlib `CountableSupClosed`) |
+| stable under countable infima | α → Prop | of a subset of an ordered set: it has every greatest lower bound of a nonempty countable part of it (Mathlib `CountableInfClosed`) |
+| free of three-term geometric progressions | α → Prop | of a subset of a monoid: `a c = b b` for three of its elements only where `a = b` (Mathlib `ThreeGPFree`) |
+| directed-sup-closed | α → Prop | of a subset of an ordered set (Mathlib `DirSupClosed`) |
+| countably sup-closed | α → Prop | of a subset of an ordered set (Mathlib `CountableSupClosed`) |
+| countably inf-closed | α → Prop | of a subset of an ordered set (Mathlib `CountableInfClosed`) |
+| progression-free | α → Prop | of a subset of a monoid: without three-term geometric progressions (Mathlib `ThreeGPFree`) |
+| sup-independent | α → Prop | of a subset of a complete lattice: each element is disjoint from the supremum of the others (Mathlib `sSupIndep`) |
+| supremum-independent | α → Prop | (Mathlib `sSupIndep`) |
+| dissociated | α → Prop | of a subset of an additive abelian group: distinct finite parts of it have distinct sums (Mathlib `AddDissociated`) |
+| dissociated | α → Prop | of a subset of an abelian group: distinct finite parts of it have distinct products (Mathlib `MulDissociated`) |
+| cofinal for $x$ | α → Prop | of two subsets of an ordered set: every element of the first is below an element of the second (Mathlib `IsCofinalFor s t`) |
+| coinitial for $x$ | α → Prop | of two subsets of an ordered set: every element of the first is above an element of the second (Mathlib `IsCoinitialFor s t`) |
+| omega-scott continuous | α → β | of a map between omega-complete partial orders: it keeps the suprema of increasing sequences (Mathlib `OmegaCompletePartialOrder.ωScottContinuous`) |
+| omega-scott-continuous | α → β | (Mathlib `OmegaCompletePartialOrder.ωScottContinuous`) |
+| equitable on $x$ | α → β | of a map to an ordered set with `+` and `1`, and a set of its domain: any two of its values on the set differ by at most `1` (Mathlib `Set.EquitableOn`) |
+| power-multiplicative | α → ℝ | of a real function on a monoid: `f (a ^ n) = f a ^ n` for `n ≥ 1` (Mathlib `IsPowMul`) |
+| order-connected | α → α → Prop | of a relation: `a < c` gives `a < b` or `b < c` (Mathlib `IsOrderConnected`) |
+| directed | α → α → Prop | of a relation: every two elements are related to a common one (Mathlib `IsDirected`) |
+| additively conjugate to $x$ | α | of two elements of an additive monoid (Mathlib `IsAddConj`) |
+| self-inverse | α | of an element of a set with an inversion: `a⁻¹ = a` (Mathlib `IsSelfInv`) |
+| additively self-inverse | α | of an element of a set with a negation: `-a = a` (Mathlib `IsSelfNeg`) |
+| additively irreducible | α | of an element of an additive monoid: no additive unit, and one of two summands of it is always one (Mathlib `AddIrreducible`) |
+| odd | α → β | of a map between sets with a negation: `f (-a) = -f a` (Mathlib `Function.Odd`) |
+| even | α → β | of a map from a set with a negation: `f (-a) = f a` (Mathlib `Function.Even`) |
+| antiperiodic with antiperiod $x$ | α → β | of a map from a set with an addition to a set with a negation: `f (x + c) = -f x` (Mathlib `Function.Antiperiodic`) |
+| with finite support | α → β | of a map to a set with a `0`: it is `0` outside a finite set (Mathlib `Function.HasFiniteSupport`) |
+| with finite multiplicative support | α → β | of a map to a set with a `1`: it is `1` outside a finite set (Mathlib `Function.HasFiniteMulSupport`) |
+| nonarchimedean | α → β | of a map from a set with an addition to a linearly ordered set: `f (a + b) ≤ max (f a) (f b)` (Mathlib `IsNonarchimedean`) |
+| solid | α → Prop | of a subset of a lattice-ordered additive abelian group: with `x`, every `y` with `\|y\| ≤ \|x\|` (Mathlib `LatticeOrderedAddCommGroup.IsSolid`) |
+| cobounded | α → Prop | of a subset of a set with a bornology: its complement is bounded (Mathlib `Bornology.IsCobounded`) |
+| preperfect | α → Prop | of a subset of a topological space: each of its points is an accumulation point of it (Mathlib `Preperfect`) |
+| separated from $x$ by neighbourhoods | α → Prop | of two subsets of a topological space: they have disjoint open neighbourhoods (Mathlib `SeparatedNhds`) |
+| separated from $x$ by neighborhoods | α → Prop | (Mathlib `SeparatedNhds`) |
+| sequentially closed | α → Prop | of a subset of a topological space: the limit of a convergent sequence in it is in it (Mathlib `IsSeqClosed`) |
+| metrically separated from $x$ | α → Prop | of two subsets of a (pseudo)metric space: the distances between their points are bounded below by a positive number (Mathlib `Metric.AreSeparated`) |
+| joined to $x$ by a path in $a$ | α | of two points and a subset of a topological space: there is a path in the subset from the one to the other (Mathlib `JoinedIn`) |
+| topologically nilpotent | α | of an element of a ring with a topology: its powers tend to `0` (Mathlib `IsTopologicallyNilpotent`) |
+| separated | α → β | of a map on a topological space: two distinct points with the same value have disjoint neighbourhoods (Mathlib `IsSeparatedMap`) |
+| locally injective | α → β | of a map on a topological space: every point has a neighbourhood on which it is injective (Mathlib `IsLocallyInjective`) |
+| lower semicontinuous at $x$ | α → β | of a map from a topological space to an ordered set, and a point (Mathlib `LowerSemicontinuousAt`) |
+| upper semicontinuous at $x$ | α → β | of a map from a topological space to an ordered set, and a point (Mathlib `UpperSemicontinuousAt`) |
+| baire measurable | α → Prop | of a subset of a topological space: it differs from a Borel set by a meagre set (Mathlib `BaireMeasurableSet`) |
+| star-convex at $x$ | α → Prop | of a subset of a real normed space and a point: the segment from the point to each point of the set lies in the set (Mathlib `StarConvex ℝ x s`) |
+| balanced | α → Prop | of a subset of a real normed space: `a • s ⊆ s` for every real `a` with `\|a\| ≤ 1` (Mathlib `Balanced ℝ`) |
+| absorbent | α → Prop | of a subset of a real normed space: every point lies in all large multiples of it (Mathlib `Absorbent ℝ`) |
+| absorbing | α → Prop | (Mathlib `Absorbent ℝ`) |
+| conjugate to $x$ over $a$ | α | of two elements of an algebra over a commutative ring: they have the same minimal polynomial over the ring (Mathlib `IsConjRoot R x y`) |
+| strongly transcendental over $x$ | α | of an element of a commutative algebra (Mathlib `IsStronglyTranscendental R x`) |
+| almost integral over $x$ | α | of an element of a commutative algebra: some non-zero-divisor of the ring multiplies all its powers into the ring (Mathlib `IsAlmostIntegral R x`) |
+| primitive | α | of an element of a bialgebra: its comultiplication is `a ⊗ 1 + 1 ⊗ a` (Mathlib `Bialgebra.IsPrimitiveElem R a`) |
+| radical | α | of an element of a monoid: it divides whatever a power of it divides (Mathlib `IsRadical`) |
+| complementary to $x$ | α → Prop | of two subsets of a group: every element is a product `s t` of an element of the first and one of the second in exactly one way (Mathlib `Subgroup.IsComplement S T`) |
+| complementary to $x$ | α → Prop | of two subsets of an additive group (Mathlib `AddSubgroup.IsComplement S T`) |
+| semilinear | α → Prop | of a subset of a commutative additive monoid: a finite union of translates of finitely generated submonoids (Mathlib `IsSemilinearSet`) |
+| left coset equivalent to $x$ modulo $a$ | α | of two elements and a subset of a set with a multiplication: `a s = b s` (Mathlib `LeftCosetEquivalence s a b`) |
+| right coset equivalent to $x$ modulo $a$ | α | of two elements and a subset of a set with a multiplication: `s a = s b` (Mathlib `RightCosetEquivalence s a b`) |
+| complete between $x$ and $a$ | SimpleGraph α | of a simple graph and two sets of vertices: every vertex of the one is adjacent to every vertex of the other (Mathlib `SimpleGraph.IsCompleteBetween`) |
+| locally linear | SimpleGraph α | of a simple graph: every edge is in exactly one triangle (Mathlib `SimpleGraph.LocallyLinear`) |
+| with edge-disjoint triangles | SimpleGraph α | of a simple graph: any two triangles share at most one vertex (Mathlib `SimpleGraph.EdgeDisjointTriangles`) |
+| $x$-edge-connected | SimpleGraph α | of a simple graph, for a natural number `k`: any two vertices stay reachable after removing fewer than `k` edges (Mathlib `SimpleGraph.IsEdgeConnected`) |
+| $x$-edge-reachable from $a$ in $b$ | α | of two vertices of a simple graph, for a natural number `k`: they stay reachable from each other after removing fewer than `k` edges (Mathlib `SimpleGraph.IsEdgeReachable`) |
+| hadamard | Leanify.Types.SqMatrix β α | of a square matrix over a star ring: its entries are unitary and `A A^* = A^* A = n` (Mathlib `Matrix.IsHadamard`) |
+| totally unimodular | Leanify.Types.SqMatrix β α | of a matrix over a commutative ring: every square submatrix has determinant `0`, `1` or `-1` (Mathlib `Matrix.IsTotallyUnimodular`) |
+| irreducible | Leanify.Types.SqMatrix β α | of a square matrix over a linearly ordered ring: its entries are nonnegative and the directed graph of its positive entries is strongly connected (Mathlib `Matrix.IsIrreducible`) |
+| primitive | Leanify.Types.SqMatrix β α | of a square matrix over a linearly ordered ring: its entries are nonnegative and some power of it has only positive entries (Mathlib `Matrix.IsPrimitive`) |
+| with orthogonal rows | Leanify.Types.SqMatrix β α | of a square matrix: the dot product of any two distinct rows is `0` (Mathlib `Matrix.HasOrthogonalRows`) |
+| with orthogonal columns | Leanify.Types.SqMatrix β α | of a square matrix: the dot product of any two distinct columns is `0` (Mathlib `Matrix.HasOrthogonalCols`) |
+| left-separating | Leanify.Types.SqMatrix β α | of a square matrix: only the zero vector `v` has `v A w = 0` for all `w` (Mathlib `Matrix.SeparatingLeft`) |
+| right-separating | Leanify.Types.SqMatrix β α | of a square matrix: only the zero vector `w` has `v A w = 0` for all `v` (Mathlib `Matrix.SeparatingRight`) |
+| trailing monic | Polynomial α | of a polynomial: its trailing coefficient is `1` (Mathlib `Polynomial.TrailingMonic`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -3152,6 +3398,96 @@ maps `α → β`, between two such types (or from one into the numbers):
 | set of additive commutators of $a$ | (α → Prop) → α → Prop | of an additive group: the elements `g + h - g - h` (Mathlib `addCommutatorSet G`) |
 | set of nonunits of $a$ | (α → Prop) → α → Prop | of a monoid or a ring, also `non-units`: its elements without an inverse (Mathlib `nonunits`) |
 | set of fixed points of $a$ | (α → Prop) → α → Prop | of a set with an action of a group: the points that every element of the group fixes (Mathlib `MulAction.fixedPoints G X`) |
+| co-heyting boundary of $a$ | α → α | of an element of a co-Heyting algebra: its meet with its co-Heyting negation (Mathlib `Coheyting.boundary`) |
+| heyting implication of $a$ and $b$ | α → α → α | of two elements of a Heyting algebra: the greatest `c` with `c ⊓ a ≤ b` (Mathlib `a ⇨ b`) |
+| bi-implication of $a$ and $b$ | α → α → α | of two elements of a Heyting algebra: `(b ⇨ a) ⊓ (a ⇨ b)` (Mathlib `bihimp`) |
+| co-heyting negation of $a$ | α → α | of an element of a co-Heyting algebra: the least `b` with `a ⊔ b = ⊤` (Mathlib `￢a`) |
+| closed circular interval from $a$ to $b$ | α → α → α → Prop | in a circular order: the elements between the two (Mathlib `Set.cIcc`) |
+| open circular interval from $a$ to $b$ | α → α → α → Prop | in a circular order: the elements strictly between the two (Mathlib `Set.cIoo`) |
+| order-connected component of $a$ in $b$ | α → (α → Prop) → α → Prop | of a point and a subset of a totally ordered set: the points `y` with the whole interval between `x` and `y` in the subset (Mathlib `Set.ordConnectedComponent`) |
+| reflexive transitive closure of $a$ | (α → α → Prop) → α → α → Prop | of a relation: the least reflexive and transitive relation above it (Mathlib `Relation.ReflTransGen`) |
+| reflexive closure of $a$ | (α → α → Prop) → α → α → Prop | of a relation (Mathlib `Relation.ReflGen`) |
+| equivalence relation generated by $a$ | (α → α → Prop) → α → α → Prop | by a relation: the least equivalence relation above it (Mathlib `Relation.EqvGen`) |
+| symmetric closure of $a$ | (α → α → Prop) → α → α → Prop | of a relation: `r a b ∨ r b a` (Mathlib `Relation.SymmGen`) |
+| symmetric part of $a$ | (α → α → Prop) → α → α → Prop | of a relation: `r a b ∧ r b a`, the equivalence of a preorder (Mathlib `AntisymmRel`) |
+| incomparability relation of $a$ | (α → α → Prop) → α → α → Prop | of a relation: `¬ r a b ∧ ¬ r b a` (Mathlib `IncompRel`) |
+| set of conjugates of $a$ | α → α → Prop | of an element of a monoid: the elements conjugate to it (Mathlib `conjugatesOf`) |
+| set of additive conjugates of $a$ | α → α → Prop | of an element of an additive monoid (Mathlib `addConjugatesOf`) |
+| set of conjugates of elements of $a$ | (α → Prop) → α → Prop | of a subset of a group: the conjugates of its elements (Mathlib `Group.conjugatesOfSet`) |
+| set of additive conjugates of elements of $a$ | (α → Prop) → α → Prop | of a subset of an additive group (Mathlib `AddGroup.addConjugatesOfSet`) |
+| multiplicative support of $a$ | (α → β) → α → Prop | of a map to a set with a `1`: the points where it is not `1` (Mathlib `Function.mulSupport`) |
+| solid closure of $a$ | (α → Prop) → α → Prop | of a subset of a lattice-ordered additive abelian group: the `y` with `\|y\| ≤ \|x\|` for some `x` of it (Mathlib `LatticeOrderedAddCommGroup.solidClosure`) |
+| positive part of $a$ | α → α | of an element of a lattice-ordered additive group: `a ⊔ 0` (Mathlib `a⁺`, `PosPart.posPart`) |
+| negative part of $a$ | α → α | of an element of a lattice-ordered additive group: `(-a) ⊔ 0` (Mathlib `a⁻`, `NegPart.negPart`) |
+| nearest integer to $a$ | α → ℝ | of an element of a floor ring: halves are rounded up (Mathlib `round`) |
+| floor of $a$ | α → ℝ | of an element of a floor semiring: the greatest natural number at most it (Mathlib `⌊x⌋₊`, `Nat.floor`) |
+| ceiling of $a$ | α → ℝ | of an element of a floor semiring: the least natural number at least it (Mathlib `⌈x⌉₊`, `Nat.ceil`) |
+| greatest common divisor of $a$ and $b$ | α → α → α | of two elements of a euclidean domain, by the euclidean algorithm (Mathlib `EuclideanDomain.gcd`) |
+| least common multiple of $a$ and $b$ | α → α → α | of two elements of a euclidean domain (Mathlib `EuclideanDomain.lcm`) |
+| quotient of $a$ on division by $b$ | α → α → α | of two elements of a euclidean domain (Mathlib `a / b`, `EuclideanDomain.quotient`) |
+| remainder of $a$ on division by $b$ | α → α → α | of two elements of a euclidean domain (Mathlib `a % b`, `EuclideanDomain.remainder`) |
+| normalization of $a$ | α → α | of an element of a normalization monoid: its normal associate (Mathlib `normalize`) |
+| kleene star of $a$ | α → α | of an element of a Kleene algebra (Mathlib `a∗`, `KStar.kstar`) |
+| sequential closure of $a$ | (α → Prop) → α → Prop | of a subset of a topological space: the limits of the convergent sequences in it (Mathlib `seqClosure`) |
+| coborder of $a$ | (α → Prop) → α → Prop | of a subset of a topological space: the complement of `closure s \ s`, the largest set in which it is closed (Mathlib `coborder`) |
+| irreducible component of $a$ | α → α → Prop | of a point of a topological space: a maximal irreducible set that contains it (Mathlib `irreducibleComponent`) |
+| path component of $a$ in $b$ | α → (α → Prop) → α → Prop | of a point and a subset of a topological space: the points joined to it by a path in the subset (Mathlib `pathComponentIn`) |
+| set of generic points of $a$ | (α → Prop) → α → Prop | of a topological space: the points whose closure is an irreducible component (Mathlib `genericPoints`) |
+| gauge of $a$ at $b$ | (α → Prop) → α → ℝ | of a subset of a real normed space and a point: the infimum of the `r > 0` with the point in `r • s`, the Minkowski functional (Mathlib `gauge s x`) |
+| logarithmic derivative of $a$ | α → α | of an element of a differential field: `a′ / a` (Mathlib `Differential.logDeriv`) |
+| discriminant of $a$ | (α → Prop) → ℝ | of a number field: the discriminant of an integral basis; `0` for a field that is no number field, as for all the numbers of a number field here (Mathlib `NumberField.discr K`) |
+| unit rank of $a$ | (α → Prop) → ℝ | of a number field: the rank of its group of units, `r₁ + r₂ - 1` (Mathlib `NumberField.Units.rank K`) |
+| number of real places of $a$ | (α → Prop) → ℝ | of a number field (Mathlib `NumberField.InfinitePlace.nrRealPlaces K`) |
+| number of complex places of $a$ | (α → Prop) → ℝ | of a number field (Mathlib `NumberField.InfinitePlace.nrComplexPlaces K`) |
+| regulator of $a$ | (α → Prop) → ℝ | of a number field (Mathlib `NumberField.Units.regulator K`) |
+| number of roots of unity of $a$ | (α → Prop) → ℝ | of a number field: the order of the torsion subgroup of its units (Mathlib `NumberField.Units.torsionOrder K`) |
+| class number of $a$ | (α → Prop) → ℝ | of a number field: the number of ideal classes of its ring of integers (Mathlib `NumberField.classNumber K`) |
+| house of $a$ | α → ℝ | of an element of a number field: the largest absolute value of its conjugates (Mathlib `NumberField.house`) |
+| nilpotency index of $a$ | α → ℝ | of an element of a ring or a monoid with zero: the least `k` with `xᵏ = 0`, `0` where there is none (Mathlib `nilpotencyClass`) |
+| double coset of $a$ by $b$ and $c$ | α → (α → Prop) → (α → Prop) → α → Prop | of an element and two subsets of a group: the products `h a k` (Mathlib `DoubleCoset.doubleCoset a H K`) |
+| commuting probability of $a$ | (α → Prop) → ℝ | of a finite group or set with a multiplication: the share of the pairs that commute (Mathlib `commProb`) |
+| free rank of $a$ | (α → Prop) → ℝ | of a finitely generated abelian group: the rank of its quotient by the torsion subgroup, `0` where the group is not finitely generated (Mathlib `CommGroup.freeRank`) |
+| set of fixed points of $a$ | (α → Prop) → α → Prop | of a set with an action of an additive monoid: the elements that every element fixes (Mathlib `AddAction.fixedPoints G X`) |
+| support of $a$ | SimpleGraph α → α → Prop | of a simple graph: the vertices with a neighbour (Mathlib `SimpleGraph.support`) |
+| graph with the single edge from $a$ to $b$ | α → α → SimpleGraph α | the simple graph with one edge, between the two vertices, and none where they are equal (Mathlib `SimpleGraph.edge`) |
+| empty graph on $a$ | (α → Prop) → SimpleGraph α | on a type: no two vertices are adjacent (Mathlib `SimpleGraph.emptyGraph V`, `⊥`) |
+| hasse diagram of $a$ | (α → Prop) → SimpleGraph α | of an ordered set: two elements are adjacent where one covers the other (Mathlib `SimpleGraph.hasse`) |
+| cayley graph of $a$ | (α → Prop) → SimpleGraph α | of a set of generators in a set with a multiplication: `u` and `v` are adjacent where `u g = v` or `v g = u` for a generator `g` (Mathlib `SimpleGraph.mulCayley`) |
+| additive cayley graph of $a$ | (α → Prop) → SimpleGraph α | the same for an addition (Mathlib `SimpleGraph.addCayley`) |
+| circulant graph of $a$ | (α → Prop) → SimpleGraph α | of a set of jumps in an additive group: `u` and `v` are adjacent where `u - v` or `v - u` is a jump (Mathlib `SimpleGraph.circulantGraph`) |
+| laplacian matrix of $a$ over $b$ | SimpleGraph β → (α → Prop) → Leanify.Types.SqMatrix β α | of a simple graph on a finite index set, over a ring: the degree matrix minus the adjacency matrix (Mathlib `SimpleGraph.lapMatrix`) |
+| degree matrix of $a$ over $b$ | SimpleGraph β → (α → Prop) → Leanify.Types.SqMatrix β α | of a simple graph on a finite index set, over a ring: the diagonal matrix of the degrees of the vertices (Mathlib `SimpleGraph.degMatrix`) |
+| subgraph of $a$ between $b$ and $c$ | SimpleGraph α → (α → Prop) → (α → Prop) → SimpleGraph α | of a simple graph and two sets of vertices: the graph of its edges with one end in each set (Mathlib `SimpleGraph.between`) |
+| graph obtained from $a$ by deleting the edges at $b$ | SimpleGraph α → α → SimpleGraph α | of a simple graph and a vertex (Mathlib `SimpleGraph.deleteIncidenceSet`) |
+| set of universal vertices of $a$ | SimpleGraph α → α → Prop | of a simple graph: the vertices adjacent to every other vertex (Mathlib `SimpleGraph.universalVerts`) |
+| center of $a$ | SimpleGraph α → α → Prop | of a simple graph: the vertices whose eccentricity is the radius (Mathlib `SimpleGraph.center`) |
+| pullback of $a$ along $b$ | SimpleGraph β → (α → β) → SimpleGraph α | of a simple graph along a map into its vertices: `u` and `v` are adjacent where `f(u)` and `f(v)` are (Mathlib `SimpleGraph.comap`) |
+| complement of $a$ | Leanify.Types.SqMatrix β α → Leanify.Types.SqMatrix β α | of a square matrix of zeros and ones: `1` off the diagonal where the matrix has `0`, and `0` elsewhere (Mathlib `Matrix.compl`) |
+| reverse characteristic polynomial of $a$ | Leanify.Types.SqMatrix β α → Polynomial α | of a square matrix over a commutative ring: `det(1 - X A)`, the reverse of the characteristic polynomial (Mathlib `Matrix.charpolyRev`) |
+| discriminant of $a$ | Leanify.Types.SqMatrix β α → α | of a square matrix over a commutative ring: the discriminant of its characteristic polynomial (Mathlib `Matrix.discr`) |
+| swap matrix of $a$ and $b$ over $c$ | β → β → (α → Prop) → Leanify.Types.SqMatrix β α | the identity matrix with the two rows exchanged (Mathlib `Matrix.swap R i j`) |
+| transvection matrix with $a$ in row $b$ and column $c$ | α → β → β → Leanify.Types.SqMatrix β α | the identity matrix plus the single-entry matrix (Mathlib `Matrix.transvection i j c`) |
+| polynomial obtained from $a$ by erasing its leading term | Polynomial α → Polynomial α | (Mathlib `Polynomial.eraseLead`) |
+| quotient of $a$ by the indeterminate | Polynomial α → Polynomial α | of a polynomial: its coefficients shifted down by one degree, the constant coefficient dropped (Mathlib `Polynomial.divX`) |
+| polynomial obtained from $a$ by erasing the coefficient of degree $b$ | Polynomial α → ℝ → Polynomial α | (Mathlib `Polynomial.erase n f`) |
+| polynomial obtained from $a$ by replacing the coefficient of degree $b$ with $c$ | Polynomial α → ℝ → α → Polynomial α | (Mathlib `Polynomial.update f n a`) |
+| reflection of $a$ about degree $b$ | Polynomial α → ℝ → Polynomial α | of a polynomial and a natural number `N`: the coefficient of degree `i ≤ N` moves to degree `N - i` (Mathlib `Polynomial.reflect N f`) |
+| contraction of $a$ by $b$ | Polynomial α → ℝ → Polynomial α | of a polynomial and a natural number `p`: the polynomial whose coefficient of degree `n` is that of degree `n p` (Mathlib `Polynomial.contract p f`) |
+| second lowest coefficient of $a$ | Polynomial α → α | of a polynomial: the coefficient one degree above the trailing one, `0` for a constant (Mathlib `Polynomial.nextCoeffUp`) |
+| cancellation of the leading terms of $a$ and $b$ | Polynomial α → Polynomial α → Polynomial α | of two polynomials: both multiplied by monomials to the same leading term, then subtracted (Mathlib `Polynomial.cancelLeads`) |
+| discriminant of $a$ | Polynomial α → α | of a polynomial over a commutative ring (Mathlib `Polynomial.discr`) |
+| set of roots of $a$ in $b$ | Polynomial β → (α → Prop) → α → Prop | of a polynomial over a commutative ring, in a field that is an algebra over it (Mathlib `Polynomial.rootSet f L`) |
+| monic generator of the annihilating ideal of $a$ over $b$ | α → (β → Prop) → Polynomial β | of an element of an algebra over a field: the monic generator of the ideal of the polynomials that vanish at it (Mathlib `Polynomial.annIdealGenerator`) |
+| distinguished irreducible factor of $a$ | Polynomial α → Polynomial α | of a polynomial over a field: an irreducible factor of it, chosen once, `X` where it has none (Mathlib `Polynomial.factor`) |
+| set of $a$ th roots of $b$ | ℝ → α → α → Prop | of an element of a field: the `x` with `x^n = a` (Mathlib `Polynomial.nthRootsFinset n a`, as a set) |
+| set of coefficients of $a$ | Polynomial α → α → Prop | of a polynomial: its nonzero coefficients (Mathlib `Polynomial.coeffs`, as a set) |
+| supremum norm of $a$ | Polynomial α → ℝ | of a polynomial over a seminormed ring: the largest norm of a coefficient, its naive height (Mathlib `Polynomial.supNorm`) |
+| bernstein polynomial of degree $a$ and index $b$ over $c$ | ℝ → ℝ → (α → Prop) → Polynomial α | `\binom{n}{k} X^k (1 - X)^{n-k}` over a commutative ring (Mathlib `bernsteinPolynomial R n k`) |
+| $a$ th rescaled chebyshev polynomial of the first kind over $b$ | ℝ → (α → Prop) → Polynomial α | the Vieta-Lucas polynomial `C_n`, with `C_n(2x) = 2 T_n(x)`, for an integer `n` (Mathlib `Polynomial.Chebyshev.C R n`) |
+| $a$ th rescaled chebyshev polynomial of the second kind over $b$ | ℝ → (α → Prop) → Polynomial α | the Vieta-Fibonacci polynomial `S_n`, with `S_n(2x) = U_n(x)`, for an integer `n` (Mathlib `Polynomial.Chebyshev.S R n`) |
+| $a$ th dickson polynomial of kind $b$ with parameter $c$ | ℝ → ℝ → α → Polynomial α | over a commutative ring, for natural numbers `n` and `k` (Mathlib `Polynomial.dickson k a n`) |
+| euclidean quotient of $a$ by $b$ | Polynomial α → Polynomial α → Polynomial α | of two polynomials over a field (Mathlib `f / g`, `Polynomial.div`) |
+| euclidean remainder of $a$ by $b$ | Polynomial α → Polynomial α → Polynomial α | of two polynomials over a field (Mathlib `f % g`, `Polynomial.mod`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -3662,6 +3998,124 @@ maps `α → β`, between two such types (or from one into the numbers):
 | finitely generated monoid | `Monoid.FG` |  |  |
 | finitely generated additive monoid | `AddMonoid.FG` |  |  |
 | preprimitive action | `MulAction.IsPreprimitive` |  |  |
+| one-element set | `Unique` | `Nonempty`, `Finite` |  |
+| encodable | `Encodable` | `Countable` |  |
+| denumerable | `Denumerable` | `Encodable` |  |
+| additive commutative monoid with one | `AddCommMonoidWithOne` | `AddMonoidWithOne`, `AddCommMonoid` |  |
+| additive commutative group with one | `AddCommGroupWithOne` | `AddCommGroup`, `AddGroupWithOne`, `AddCommMonoidWithOne` |  |
+| circular preorder | `CircularPreorder` |  |  |
+| circular partial order | `CircularPartialOrder` | `CircularPreorder` |  |
+| circular order | `CircularOrder` | `CircularPartialOrder` |  |
+| Jordan-Hölder lattice | `JordanHolderLattice` |  |  |
+| finite-dimensional order | `FiniteDimensionalOrder` |  |  |
+| infinite-dimensional order | `InfiniteDimensionalOrder` |  |  |
+| involutive negation | `InvolutiveNeg` | `Neg` |  |
+| involutive inversion | `InvolutiveInv` | `Inv` |  |
+| distributive negation | `HasDistribNeg` | `InvolutiveNeg` |  |
+| normalization monoid | `NormalizationMonoid` |  |  |
+| normalized GCD monoid | `NormalizedGCDMonoid` | `GCDMonoid` |  |
+| strong normalization monoid | `StrongNormalizationMonoid` |  |  |
+| strongly normalized GCD monoid | `StrongNormalizedGCDMonoid` | `StrongNormalizationMonoid`, `GCDMonoid` |  |
+| left cancellative monoid | `LeftCancelMonoid` | `Monoid`, `LeftCancelSemigroup` |  |
+| right cancellative monoid | `RightCancelMonoid` | `Monoid`, `RightCancelSemigroup` |  |
+| cancellative commutative monoid | `CancelCommMonoid` | `CommMonoid`, `LeftCancelMonoid` |  |
+| right cancellative additive monoid | `AddRightCancelMonoid` | `AddMonoid`, `AddRightCancelSemigroup` |  |
+| cancellative additive monoid | `AddCancelMonoid` | `AddLeftCancelMonoid`, `AddRightCancelMonoid` |  |
+| Dedekind-finite | `IsDedekindFiniteMonoid` |  |  |
+| Dedekind-finite addition | `IsDedekindFiniteAddMonoid` |  |  |
+| multiplicatively archimedean | `MulArchimedean` |  |  |
+| formally real | `IsFormallyReal` |  |  |
+| nilpotent | `LieModule.IsNilpotent` |  |  |
+| trivial | `LieModule.IsTrivial` |  |  |
+| transitive | `AddAction.IsPretransitive` |  |  |
+| faithful | `FaithfulVAdd` |  |  |
+| noncompact | `NoncompactSpace` |  |  |
+| prespectral | `PrespectralSpace` |  |  |
+| hereditarily Lindelof | `HereditarilyLindelofSpace` |  |  |
+| R0 | `R0Space` |  |  |
+| T5 | `T5Space` | `CompletelyNormalSpace` |  |
+| Tychonoff | `T35Space` |  |  |
+| Urysohn | `T25Space` |  |  |
+| T6 | `T6Space` | `T5Space` |  |
+| Jacobson space | `JacobsonSpace` |  |  |
+| compactly coherent | `CompactlyCoherentSpace` |  |  |
+| countably compact | `CountablyCompactSpace` |  |  |
+| perfect space | `PerfectSpace` |  |  |
+| Frechet-Urysohn | `FrechetUrysohnSpace` |  |  |
+| spectral | `SpectralSpace` | `PrespectralSpace`, `QuasiSeparatedSpace`, `CompactSpace` |  |
+| strongly locally contractible | `StronglyLocallyContractibleSpace` |  |  |
+| noetherian space | `TopologicalSpace.NoetherianSpace` |  |  |
+| compactly generated space | `CompactlyGeneratedSpace` |  |  |
+| discrete uniformity | `DiscreteUniformity` |  |  |
+| nonarchimedean uniformity | `IsUltraUniformity` |  |  |
+| left uniform group | `IsLeftUniformGroup` | `IsTopologicalGroup` |  |
+| right uniform group | `IsRightUniformGroup` | `IsTopologicalGroup` |  |
+| left uniform additive group | `IsLeftUniformAddGroup` | `IsTopologicalAddGroup` |  |
+| right uniform additive group | `IsRightUniformAddGroup` | `IsTopologicalAddGroup` |  |
+| nonarchimedean group | `NonarchimedeanGroup` | `IsTopologicalGroup` |  |
+| Lipschitz addition | `LipschitzAdd` |  |  |
+| Lipschitz multiplication | `LipschitzMul` |  |  |
+| open units | `IsOpenUnits` |  |  |
+| continuous star | `ContinuousStar` |  |  |
+| Priestley space | `PriestleySpace` |  |  |
+| Lawson topology | `Topology.IsLawson` |  |  |
+| completable topological field | `CompletableTopField` |  |  |
+| measurable constant differences | `MeasurableSub` |  |  |
+| measurable joins | `MeasurableSup₂` |  |  |
+| measurable meets | `MeasurableInf₂` |  |  |
+| measurable diagonal | `MeasurableEq` |  |  |
+| bornology | `Bornology` |  |  |
+| bounded addition | `BoundedAdd` |  |  |
+| bounded multiplication | `BoundedMul` |  |  |
+| bounded subtraction | `BoundedSub` |  |  |
+| normed affine space | `NormedAddTorsor` | `AddTorsor` |  |
+| strictly convex | `StrictConvexSpace` |  |  |
+| uniformly convex | `UniformConvexSpace` |  |  |
+| parallelogram identity | `InnerProductSpaceable` |  |  |
+| summable geometric series | `HasSummableGeomSeries` |  |  |
+| normed star group | `NormedStarGroup` |  |  |
+| proper action | `ProperSMul` |  |  |
+| minimal action | `MulAction.IsMinimal` |  |  |
+| topologically transitive action | `MulAction.IsTopologicallyTransitive` |  |  |
+| isometric action | `IsIsometricSMul` |  |  |
+| properly discontinuous action | `ProperlyDiscontinuousSMul` |  |  |
+| proper additive action | `ProperVAdd` |  |  |
+| minimal additive action | `AddAction.IsMinimal` |  |  |
+| topologically transitive additive action | `AddAction.IsTopologicallyTransitive` |  |  |
+| isometric additive action | `IsIsometricVAdd` |  |  |
+| properly discontinuous additive action | `ProperlyDiscontinuousVAdd` |  |  |
+| differential ring | `Differential` |  |  |
+| binomial ring | `BinomialRing` |  |  |
+| CM field | `NumberField.IsCMField` |  |  |
+| rank-nullity theorem | `Leanify.Types.HasRankNullityType` |  |  |
+| prevaluation ring | `PreValuationRing` |  |  |
+| finite Krull dimension | `FiniteRingKrullDim` |  |  |
+| well-founded divisibility | `WfDvdMonoid` |  |  |
+| Coxeter group | `IsCoxeterGroup` |  |  |
+| torsion monoid | `Leanify.Types.IsMulTorsionType` |  |  |
+| torsion additive monoid | `Leanify.Types.IsAddTorsionType` |  |  |
+| virtually nilpotent | `Leanify.Types.IsVirtuallyNilpotentGroup` |  |  |
+| virtually nilpotent additive group | `Leanify.Types.IsVirtuallyNilpotentAddGroup` |  |  |
+| virtually cyclic additive group | `AddGroup.IsVirtuallyAddCyclic` |  |  |
+| free additive group | `IsFreeAddGroup` |  |  |
+| additive Klein four-group | `IsAddKleinFour` |  |  |
+| finite exponent | `Leanify.Types.HasFiniteExponent` |  |  |
+| finite additive exponent | `Leanify.Types.HasFiniteAddExponent` |  |  |
+| abelian extension | `IsAbelianGalois` |  |  |
+| standard smooth algebra | `Algebra.IsStandardSmooth` |  |  |
+| standard etale algebra | `Algebra.IsStandardEtale` |  |  |
+| going down | `Algebra.HasGoingDown` |  |  |
+| going up | `Algebra.HasGoingUp` |  |  |
+| geometrically reduced algebra | `Algebra.IsGeometricallyReduced` |  |  |
+| finite transcendence degree | `FinTrdeg` |  |  |
+| unramified at the infinite places | `IsUnramifiedAtInfinitePlaces` |  |  |
+| module of finite length | `Leanify.Types.IsFiniteLengthModule` |  |  |
+| isotypic module | `Leanify.Types.IsIsotypicModule` |  |  |
+| Lasker module | `Leanify.Types.IsLaskerModule` |  |  |
+| principal module | `Module.IsPrincipal` |  |  |
+| quasi-preprimitive action | `MulAction.IsQuasiPreprimitive` |  |  |
+| quasi-preprimitive additive action | `AddAction.IsQuasiPreprimitive` |  |  |
+| stably finite | `IsStablyFiniteRing` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

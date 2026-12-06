@@ -13,11 +13,11 @@ open GapSubgroups Leanify.Types
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0; intro G _ _ g; exact mul_one g⟩
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intro G _ h g; unfold orderOfElt; exact_mod_cast (h g).orderOf_pos⟩
+  unfold claim1; intro G _ h g; unfold orderOfElt; exact_mod_cast (h.out g).orderOf_pos⟩
 theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; intro G _ h g; exact h g⟩
+  unfold claim2; intro G _ h g; exact h.out g⟩
 theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intro G _ h; exact h.isVirtuallyNilpotent⟩
+  unfold claim3; intro G _ h; exact ⟨h.isVirtuallyNilpotent⟩⟩
 theorem proof4 : obligation4 := ⟨True.intro, by
   unfold claim4; intro G _ _ g; exact mul_one g⟩
 theorem proof5 : obligation5 := ⟨True.intro, by
@@ -27,9 +27,9 @@ theorem proof6 : obligation6 := ⟨True.intro, by
 theorem proof7 : obligation7 := ⟨True.intro, by
   unfold claim7; intro G _ _ g; exact IsAddKleinFour.add_self g⟩
 theorem proof8 : obligation8 := ⟨True.intro, by
-  unfold claim8; intro G _ _; exact Monoid.ExponentExists.of_finite⟩
+  unfold claim8; intro G _ _; exact ⟨Monoid.ExponentExists.of_finite⟩⟩
 theorem proof9 : obligation9 := ⟨True.intro, by
-  unfold claim9; intro G _ _; exact AddMonoid.ExponentExists.of_finite⟩
+  unfold claim9; intro G _ _; exact ⟨AddMonoid.ExponentExists.of_finite⟩⟩
 theorem proof10 : obligation10 := ⟨True.intro, by
   unfold claim10; intro G _ X _ _ x; rfl⟩
 theorem proof11 : obligation11 := ⟨True.intro, by

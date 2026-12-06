@@ -48,3 +48,57 @@ should go.
 - CORE FORMS that were missing (I rewrote the test sentences): `Then $R$ has the rank condition` (`has` + a modifier `with the …`: `has invariant basis number`, without an article, is read); `Then $R$ is a ring with the rank condition` (a noun with a modifier after it as a predicate of a type); `$f'$` of a polynomial; the numeral `$0$` as a polynomial (`the Wronskian of $f$ and $f$ equals $0$`: type mismatch); `$f$ times the derivative of $g$` (words for a product of two notions).
 - PINS: K0 and C0 of segment D move when segments A–C have entries: `leanify prepare` for tests/GapExtensions, tests/GapModules, tests/GapGroups after the segments are put together (check.txt should stay the same, it has no numbers).
 - A proof detail: `Algebra.FiniteType.of_finitePresentation` is an instance for commutative `A` only, so the claim is about a commutative algebra.
+
+# Round 2 (2026-12-06)
+
+Seen when the segments of round 2 were put together:
+
+- `of Krull dimension at most $v$` was a modifier of ordered sets (segment A) and of commutative
+  rings (segment D): of two modifiers with the same words the first in the list is read, whatever
+  the noun, so the one of rings was not read. The one of ordered sets is now `with chains of
+  length at most $v$`. A core change that tries the next modifier when the classes do not fit
+  would let both keep the words.
+- Properties that Mathlib states as definitions and not as classes (`IsMulTorsion`,
+  `Monoid.ExponentExists`, `Group.IsVirtuallyNilpotent`, `IsFiniteLength`, `IsIsotypic`,
+  `IsLasker`) cannot be classes of the vocabulary: ModelsCheck needs a class. They are classes of
+  their own in `Leanify.Types` (`IsMulTorsionType`, …) with the definition as their field.
+- `HasRankNullity` has a universe parameter for its modules: `HasRankNullityType` fixes it at
+  the universe of the article's types. Its phrase `with the rank-nullity theorem` has no test yet.
+- `Subgroup.IsComplement S T` of two subsets is not symmetric (the inverses are); a claim of
+  symmetry was false and is not in the tests.
+- Two wrappers had the same name in two segments (`KrullDimLEOf`): a wrapper's name should name
+  its segment's object (`RingKrullDimLEOf`).
+- The workers of segments C, D and E stopped before their reports (a limit of the model): their
+  rows were taken from the entries that their test articles use.
+
+## Segment A (round 2)
+
+- **`gives` above the segments** (not edited): class 129 (HeytingAlgebra) should give `SegA1.K0 + 0` (GeneralizedHeytingAlgebra, already in backlog.md); the Heyting notions of this round are typed for HeytingAlgebra and could then ask for the generalized one. Class 81 (Lattice) should give 150 (SemilatticeInf): `Set.Intersecting` is wrapped with `[Lattice α] [OrderBot α]` instead of Mathlib's `[SemilatticeInf α] [OrderBot α]`.
+- **Forms the reader lacks** (sentences were written around them):
+  - a modifier of a map of a set to itself: `$f$ is commuting with $g$` and `a map $f\colon X\to X$ commuting with $g$` are not read (Function.Commute is not added).
+  - `Then $X$ is of Krull dimension at most $1$`: a phrase with a number as a predicate of a type ("is said of two types that sentences bind").
+  - `Then the least element of $L$ is a compact element`, and `X is a subset of Y` between two notions: a notion as the subject of a noun.
+  - a phrase that begins with `closed` (`closed under directed suprema`) is not read after `is`: the adjective `closed` takes it. The phrases are `stable under …` and `directed-sup-closed`.
+  - `let $f\colon X\to Y$ be a normal function`: the adjective `normal` before `function` with a signature; the predicate form is read.
+  - `Let $A\subseteq M$ be free of three-term geometric progressions` (a phrase after the noun in a `Let … \subseteq`); the predicate form and the adjective `progression-free` are read.
+  - `If $R$ is directed, then for every $a\in X$ there is …` is not read; with the elements bound before (`Let $a,b\in X$. If $R$ is directed, then there is …`) it is.
+- **Phrases with a neighbour.** `dissociated` has two entries (additive abelian group, abelian group), structures that do not give each other. `of Krull dimension at most $n$` (preordered sets, this segment) stands next to `of Krull dimension at most one` (rings, segment D1). `directed` is now also an adjective of a relation, next to the one of subsets and the noun `directed set`.
+- **Unique** gives Nonempty (20) and Finite (21); **Encodable** gives Countable (113).
+- Claims that only bind the type or the element (class or predicate checked by ModelsCheck, phrase by the reading): Jordan-Hölder lattice, finite- and infinite-dimensional order, Krull dimension, compact element, power-multiplicative function.
+
+## Segment B (round 2)
+
+- **An article's own definition against a modifier of the vocabulary.** `tests/TypeMaps` defines `conjugate to`; a modifier with the same words in the vocabulary makes the sentence "have several meanings (in types and this article)". The article's definition should win (core). Until then `IsConj` is read as the noun only.
+- **`gives` on classes above the segments** (none edited):
+  - 3 (Monoid) → 79 (Semigroup) and 205 (MulOneClass); the first blocks `DecompositionMonoid`.
+  - 152 (CommMonoidWithZero) → 185 (MonoidWithZero); then `K0 + 4` (NormalizedGCDMonoid) and `K0 + 5` (StrongNormalizationMonoid) could give `K0 + 3` (NormalizationMonoid), and `the normalization of $a$` would be read in them.
+  - 4 (Group) → `K0 + 1` (InvolutiveInv); 168 (AddGroup) → `K0 + 0` (InvolutiveNeg); 10 (Ring) → `K0 + 2` (HasDistribNeg); 12 (Field) and 55 (DivisionRing) → nothing new.
+  - `SegB1.K0 + 9` (AddCancelCommMonoid) → `K0 + 11` (AddCancelMonoid); 59 (EuclideanDomain) could give 153 (GCDMonoid) only with a choice of instance, so the two greatest common divisors stay apart.
+- **Class 203 against class 152** (both `CommMonoidWithZero`): `a proper divisor of` needs class 152 and is not found in `a commutative monoid with zero` (the kind has 203); the claim is stated in a GCD monoid. One of the two classes should go.
+- **`Field.FG`**: `finitely generated` has `Monoid.FG` in a closed segment; a field is a monoid, so the entry for fields must be listed before it.
+- **Forms the reader lacks:**
+  - `Then $M$ is a nilpotent Lie ring module over $L$` (a noun over another type as a predicate of a type): "nilpotent needs the structure ring".
+  - `a commutative ring of mixed characteristic zero and $p$ and let …`: a phrase with `and` before its number is cut at the `and`; the phrase is `of mixed characteristic $p$`.
+  - A numeral as the subject (`Then $1$ is at most the Kleene star of $a$`), as in round 1.
+- **Claims that only bind the type** (the class is checked by ModelsCheck, the phrase by the reading): strong normalization monoids, multiplicatively archimedean, formally real, mixed characteristic, the Lie ring modules, the additive action sets.
+

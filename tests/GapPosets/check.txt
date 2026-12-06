@@ -5,7 +5,7 @@ tests/GapPosets/article.tex:28:59: info: claim 3: \forall X\in \mathrm{Type},\ \
 tests/GapPosets/article.tex:32:56: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Lattice}(X)\land \operatorname{JordanHolderLattice}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\wedge z\le y)
 tests/GapPosets/article.tex:36:57: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{FiniteDimensionalOrder}(X)\Rightarrow (\forall y\in X,\ y\le y)
 tests/GapPosets/article.tex:40:60: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{InfiniteDimensionalOrder}(X)\Rightarrow (\forall y\in X,\ y\le y)
-tests/GapPosets/article.tex:44:78: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{KrullDimLE}(0)\Rightarrow (\forall y\in X,\ y\le y)
+tests/GapPosets/article.tex:44:81: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{KrullDimLE}(0)\Rightarrow (\forall y\in X,\ y\le y)
 tests/GapPosets/article.tex:48:70: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow (\forall y\in X,\ \operatorname{CompactElement}(y)\Rightarrow y\le y)
 tests/GapPosets/article.tex:52:51: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{CoheytingAlgebra}(X)\Rightarrow (\forall y\in X,\ \partial(y)\le y)
 tests/GapPosets/article.tex:56:51: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{CoheytingAlgebra}(X)\Rightarrow (\forall y\in X,\ \partial(y)\le \operatorname{hnot}(y))
