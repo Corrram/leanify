@@ -2133,13 +2133,15 @@ def nouns : List Noun := [
   { sing := phrase!"proper divisor", plural := phrase!"proper divisors", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
     arg := some ([w!"of"], P, close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 10) a b),
     doc := "of an element of a commutative monoid with zero: a divisor other than `0` whose cofactor is no unit (Mathlib `DvdNotUnit a b`, of `a`, a proper divisor of `b`)" },
+  { sing := phrase!"conjugate", plural := phrase!"conjugates", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], P, close <| lamT P (fun _ => tt) fun a => lamT P (fun _ => tt) fun b => k2 (C0 + 0) a b),
+    doc := "of an element of a monoid: an element `b` with `c * a = b * c` for a unit `c` (Mathlib `IsConj a b`, of `b`, a conjugate of `a`)" },
   mapNoun phrase!"absolute value" phrase!"absolute values" (kk1 (C0 + 18)) "of a map from a semiring to an ordered semiring: nonnegative, `0` only at `0`, additive up to `≤` and multiplicative (Mathlib `IsAbsoluteValue`)"
   ]
 -- «SegB: modifiers»
 def mods : List Modifier := [
-  { phrase := phrase!"conjugate to $v$", prenominal := false, ty := P,
-    pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 0) a b,
-    doc := "of two elements of a monoid: `c * a = b * c` for a unit `c` (Mathlib `IsConj`)" },
+  -- (`conjugate to $v$` of two elements of a monoid is not a modifier here: an article that
+  -- defines the words itself (tests/TypeMaps) would have two meanings; the noun `conjugate` is)
   { phrase := phrase!"additively conjugate to $v$", prenominal := false, ty := P,
     pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 1) a b,
     doc := "of two elements of an additive monoid (Mathlib `IsAddConj`)" },
