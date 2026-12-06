@@ -478,6 +478,8 @@ import Mathlib.FieldTheory.SplittingField.Construction
 import Mathlib.Analysis.Polynomial.Norm
 import Mathlib.RingTheory.Polynomial.Dickson
 -- (the imports of segment E are written above this line; nothing else is written here)
+-- «SegF: imports» (after this line)
+-- (the imports of segment F are written above this line; nothing else is written here)
 
 /-! # The meaning of the field `types`
 
@@ -1531,5 +1533,10 @@ noncomputable abbrev fieldDivPolyOf [Field α] (f g : Polynomial α) : Polynomia
 noncomputable abbrev fieldModPolyOf [Field α] (f g : Polynomial α) : Polynomial α := f % g
 
 -- (end of segment E)
+
+/-! #### Segment F -/
+-- «SegF: meanings» (after this line)
+
+-- (end of segment F)
 
 end Leanify.Types

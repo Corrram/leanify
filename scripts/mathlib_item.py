@@ -13,6 +13,16 @@
                                               the gate of an item, in one report (below)
     python scripts/mathlib_item.py mark NAME done|stuck|skip [NOTE...]
                                               record the outcome in the ledger
+    python scripts/mathlib_item.py article new NAME --region SegX --title T --desc D [--template GapRelations]
+                                              a new test article tests/NAME (its files, an empty
+                                              article and proofs, its library in the region of
+                                              lakefile.toml: `SegX` or `Numbers`)
+    python scripts/mathlib_item.py article add NAME LABEL 'SENTENCES' 'TACTICS'
+                                              a lemma at the end of tests/NAME/article.tex and its
+                                              proof `proofK` (K: the number of the lemma, from 0)
+    python scripts/mathlib_item.py article refresh NAME
+                                              the pin and check.txt of tests/NAME written again, and
+                                              what is not read; lemmas without a proof
     python scripts/mathlib_item.py covered [--apply] [--min-words N]
                                               open rows whose words all occur in one entry of
                                               docs/glossary.md: read in other words already
@@ -311,6 +321,99 @@ def cmd_covered(a):
     print(f"{n} rows listed" + (f", {sum(1 for r in rows if r['name'] in only and r['status'] == 'skip')} recorded as skip" if a.apply else ""))
 
 
+def article_dir(name):
+    return os.path.join(ROOT, "tests", name)
+
+
+def cmd_article(a):
+    d = article_dir(a.name)
+    if a.action == "new":
+        if os.path.exists(d):
+            sys.exit(f"tests/{a.name} exists already")
+        t = article_dir(a.template)
+        os.makedirs(d)
+        for f in ("Compiled.lean", "Article.lean", "Certified.lean", "check.args"):
+            txt = open(os.path.join(t, f), encoding="utf-8").read().replace(a.template, a.name)
+            if f == "Compiled.lean":
+                i = txt.find("(`mathlib-gap/ledger.tsv`)")
+                j = txt.find("Regenerate the pin with")
+                if i >= 0 and j > i:
+                    txt = txt[:i] + "(`mathlib-gap/ledger.tsv`): " + a.desc.strip() + "\n" + txt[j:]
+                txt = re.sub(r'"fnv1a64:[0-9a-f]+"', '"fnv1a64:0000000000000000"', txt)
+            with open(os.path.join(d, f), "w", encoding="utf-8") as g:
+                g.write(txt)
+        src = open(os.path.join(t, "article.tex"), encoding="utf-8").read()
+        pre = src[:src.index("\\begin{document}") + len("\\begin{document}")]
+        desc = "\n% ".join(a.desc.strip().splitlines())
+        art = (pre + "\n\n% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): " + desc +
+               "\n% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.\n"
+               "% (A test article of the field `types` stays small: the kernel's audit of such an article\n"
+               "% grows faster than the article.)\n\n\\section{" + a.title + "}\n\n\\end{document}\n")
+        with open(os.path.join(d, "article.tex"), "w", encoding="utf-8") as g:
+            g.write(art)
+        proofs = (f"import {a.name}.Article\n\n/-! # Proofs of the claims of `article.tex`\n\n"
+                  "Every claim is about a type that a sentence binds with Mathlib's classes, so its statement is\n"
+                  "Mathlib's and its proof is an instance or a lemma of Mathlib.\n\n"
+                  "* `proofK : obligationK`: claim `K` is meaningful and holds. -/\n\n"
+                  f"namespace {a.name}.Proofs\nopen {a.name} Leanify.Types\n\nend {a.name}.Proofs\n")
+        with open(os.path.join(d, "Proofs.lean"), "w", encoding="utf-8") as g:
+            g.write(proofs)
+        lf = os.path.join(ROOT, "lakefile.toml")
+        txt = open(lf, encoding="utf-8").read()
+        start = f"# «{a.region}: test articles»"
+        i = txt.find(start)
+        if i < 0:
+            sys.exit(f"lakefile.toml has no region {start}")
+        j = txt.find("\n# (end of", i)
+        block = (f"[[lean_lib]]\n# Entries added from the ledger of what Mathlib has (mathlib-gap/): {a.title}.\n"
+                 f'name = "{a.name}"\nsrcDir = "tests"\nglobs = ["{a.name}.+"]\n\n')
+        txt = txt[:j + 1] + block + txt[j + 1:]
+        with open(lf, "w", encoding="utf-8") as g:
+            g.write(txt)
+        print(f"tests/{a.name}: created from tests/{a.template}; its library is in the region {a.region} of lakefile.toml")
+        return 0
+    if a.action == "add":
+        art = os.path.join(d, "article.tex")
+        txt = open(art, encoding="utf-8").read()
+        k = txt.count("\\begin{lemma}")
+        i = txt.rindex("\\end{document}")
+        txt = txt[:i] + "\\begin{lemma}\\label{%s}\n%s\n\\end{lemma}\n\n" % (a.label, a.sentence.strip()) + txt[i:]
+        with open(art, "w", encoding="utf-8") as g:
+            g.write(txt)
+        pf = os.path.join(d, "Proofs.lean")
+        p = open(pf, encoding="utf-8").read()
+        i = p.rindex(f"end {a.name}.Proofs")
+        tac = "\n  ".join(a.tactics.strip().splitlines())
+        p = p[:i] + f"theorem proof{k} : obligation{k} := ⟨True.intro, by\n  unfold claim{k}; {tac}⟩\n" + ("\n" if p[i-2:i] != "\n\n" else "") + p[i:]
+        p = p.replace(f"⟩\n\nend {a.name}.Proofs", f"⟩\n\nend {a.name}.Proofs")
+        with open(pf, "w", encoding="utf-8") as g:
+            g.write(p)
+        print(f"tests/{a.name}: lemma {k} ({a.label}) and proof{k} added")
+        return 0
+    if a.action == "refresh":
+        art = os.path.join("tests", a.name, "article.tex")
+        r = run([".lake/build/bin/leanify", "prepare", art, "--lean", os.path.join("tests", a.name, "Compiled.lean")])
+        if r.returncode != 0:
+            print(r.stdout[:2000])
+            return 1
+        args = open(os.path.join(d, "check.args"), encoding="utf-8").read().split()
+        r = run([".lake/build/bin/leanify", "check", art] + args)
+        with open(os.path.join(d, "check.txt"), "w", encoding="utf-8") as g:
+            g.write(r.stdout)
+        lines = r.stdout.splitlines()
+        for l in lines:
+            if "warning" in l or "error" in l:
+                print(l[:300])
+        for l in lines[-3:]:
+            print(l)
+        claims = len([l for l in lines if re.search(r"info: claim \d+:", l)])
+        proofs = len(re.findall(r"^theorem proof\d+", open(os.path.join(d, "Proofs.lean"), encoding="utf-8").read(), re.M))
+        lemmas = open(os.path.join(d, "article.tex"), encoding="utf-8").read().count("\\begin{lemma}")
+        print(f"lemmas {lemmas}, claims {claims}, proofs {proofs}" +
+              ("" if claims == proofs == lemmas else "  <- every lemma needs one claim and one proof"))
+        return 0
+
+
 def cmd_mark(a):
     header, rows = read_ledger()
     hit = [r for r in rows if r["name"] == a.name]
@@ -349,6 +452,17 @@ def main():
     cv.add_argument("--min-words", type=int, default=1)
     cv.add_argument("--slack", type=int, default=1, help="words of the entry beyond the row's own")
     cv.set_defaults(f=cmd_covered)
+    ar = s.add_parser("article")
+    ar.add_argument("action", choices=["new", "add", "refresh"])
+    ar.add_argument("name")
+    ar.add_argument("label", nargs="?")
+    ar.add_argument("sentence", nargs="?")
+    ar.add_argument("tactics", nargs="?")
+    ar.add_argument("--region", default="SegA")
+    ar.add_argument("--template", default="GapRelations")
+    ar.add_argument("--title", default="Entries from the ledger")
+    ar.add_argument("--desc", default="")
+    ar.set_defaults(f=cmd_article)
     m = s.add_parser("mark")
     m.add_argument("name")
     m.add_argument("status", choices=["open", "done", "stuck", "skip"])
