@@ -1,0 +1,101 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): relations of elements of an ordered set (covering, atoms, limits),
+% of a monoid (regular, relatively prime), of points of a space (specialization), antichains,
+% maps with dense range, uniform embeddings and the thickenings of a set.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Relations of elements, and of maps}
+
+\begin{lemma}\label{covby-lt}
+Let $X$ be a partially ordered set and let $a,b\in X$. If $a$ is covered by $b$, then $a<b$.
+\end{lemma}
+
+\begin{lemma}\label{covby-wcovby}
+Let $X$ be a partially ordered set and let $a,b\in X$. If $a$ is covered by $b$, then $a$ is weakly covered by $b$.
+\end{lemma}
+
+\begin{lemma}\label{wcovby-refl}
+Let $X$ be a partially ordered set and let $a\in X$. Then $a$ is weakly covered by $a$.
+\end{lemma}
+
+\begin{lemma}\label{atom}
+Let $X$ be a partially ordered set bounded below and let $a\in X$. If $a$ is an atom of $X$, then $a$ is not the least element of $X$.
+\end{lemma}
+
+\begin{lemma}\label{coatom}
+Let $X$ be a partially ordered set bounded above and let $a\in X$. If $a$ is a coatom, then $a$ is not the greatest element of $X$.
+\end{lemma}
+
+\begin{lemma}\label{succ-limit}
+Let $X$ be a partially ordered set and let $a\in X$. If $a$ is a successor limit, then $a$ is a successor prelimit.
+\end{lemma}
+
+\begin{lemma}\label{pred-limit}
+Let $X$ be a partially ordered set and let $a\in X$. If $a$ is a predecessor limit, then $a$ is a predecessor prelimit.
+\end{lemma}
+
+\begin{lemma}\label{succ-limit-not-min}
+Let $X$ be a partially ordered set and let $a\in X$. If $a$ is a successor limit, then $a$ is not minimal.
+\end{lemma}
+
+\begin{lemma}\label{unit-regular}
+Let $M$ be a monoid and let $a\in M$. If $a$ is invertible, then $a$ is regular.
+\end{lemma}
+
+\begin{lemma}\label{one-regular}
+Let $M$ be a monoid and let $a\in M$. If $a=1$, then $a$ is regular.
+\end{lemma}
+
+\begin{lemma}\label{relprime-symm}
+Let $M$ be a commutative monoid and let $a,b\in M$. If $a$ is relatively prime to $b$, then $b$ is relatively prime to $a$.
+\end{lemma}
+
+\begin{lemma}\label{codisjoint-symm}
+Let $X$ be a partially ordered set bounded above and let $a,b\in X$. If $a$ is codisjoint from $b$, then $b$ is codisjoint from $a$.
+\end{lemma}
+
+\begin{lemma}\label{specializes-refl}
+Let $X$ be a topological space and let $x\in X$. Then $x$ is a specialization of $x$.
+\end{lemma}
+
+\begin{lemma}\label{inseparable-specializes}
+Let $X$ be a topological space and let $x,y\in X$. If $x$ is topologically indistinguishable from $y$, then $y$ is a specialization of $x$.
+\end{lemma}
+
+\begin{lemma}\label{inseparable-symm}
+Let $X$ be a topological space and let $x,y\in X$. If $x$ is topologically indistinguishable from $y$, then $y$ is topologically indistinguishable from $x$.
+\end{lemma}
+
+\begin{lemma}\label{antichain-subset}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be an antichain. Let $B\subseteq A$. Then $B$ is an antichain.
+\end{lemma}
+
+\begin{lemma}\label{surjective-dense-range}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a surjective map. Then $f$ has dense range.
+\end{lemma}
+
+\begin{lemma}\label{uniform-embedding-inducing}
+Let $X$ and $Y$ be uniform spaces and let $f\colon X\to Y$ be a uniform embedding. Then $f$ is uniformly inducing.
+\end{lemma}
+
+\begin{lemma}\label{uniform-embedding-injective}
+Let $X$ and $Y$ be uniform spaces and let $f\colon X\to Y$ be a uniform embedding. Then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{thickening-open}
+Let $X$ be a metric space, let $A\subseteq X$ and let $r$ be a real number. Then the open thickening of $A$ of radius $r$ is open.
+\end{lemma}
+
+\begin{lemma}\label{cthickening-closed}
+Let $X$ be a metric space, let $A\subseteq X$ and let $r$ be a real number. Then the closed thickening of $A$ of radius $r$ is closed.
+\end{lemma}
+
+\end{document}

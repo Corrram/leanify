@@ -727,7 +727,27 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   -- (batch 29: the floor, the ceiling and the fractional part in a floor ring)
   (P ⟶ .real, w!"\\lfloor #\\rfloor", w!"Leanify.Types.floorOf", [cls 10, cls 34, cls 225]),               -- 268
   (P ⟶ .real, w!"\\lceil #\\rceil", w!"Leanify.Types.ceilOf", [cls 10, cls 34, cls 225]),                  -- 269
-  (P ⟶ P, w!"\\operatorname{fract}", w!"Leanify.Types.fractOf", [cls 10, cls 34, cls 225])]                 -- 270
+  (P ⟶ P, w!"\\operatorname{fract}", w!"Leanify.Types.fractOf", [cls 10, cls 34, cls 225]),                 -- 270
+  -- (batch 30: relations of elements of an ordered set and of a space, and of maps)
+  (P ⟶ P ⟶ .prop, w!"#1\\lessdot #2", w!"Leanify.Types.CovByOf", [cls 31]),                                 -- 271
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{WCovBy}", w!"Leanify.Types.WCovByOf", [cls 32]),                        -- 272
+  (P ⟶ .prop, w!"\\operatorname{Atom}", w!"Leanify.Types.IsAtomOf", [cls 33, cls 193]),                     -- 273
+  (P ⟶ .prop, w!"\\operatorname{Coatom}", w!"Leanify.Types.IsCoatomOf", [cls 33, cls 194]),                 -- 274
+  (P ⟶ .prop, w!"\\operatorname{SuccLimit}", w!"Leanify.Types.IsSuccLimitOf", [cls 32]),                    -- 275
+  (P ⟶ .prop, w!"\\operatorname{SuccPrelimit}", w!"Leanify.Types.IsSuccPrelimitOf", [cls 32]),              -- 276
+  (P ⟶ .prop, w!"\\operatorname{PredLimit}", w!"Leanify.Types.IsPredLimitOf", [cls 32]),                    -- 277
+  (P ⟶ .prop, w!"\\operatorname{PredPrelimit}", w!"Leanify.Types.IsPredPrelimitOf", [cls 32]),              -- 278
+  (P ⟶ .prop, w!"\\operatorname{Regular}", w!"Leanify.Types.IsRegularElem", [cls 0]),                       -- 279
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{RelPrime}", w!"Leanify.Types.IsRelPrimeOf", [cls 3]),                   -- 280
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{Codisjoint}", w!"Leanify.Types.CodisjointOf", [cls 33, cls 194]),       -- 281
+  (P ⟶ P ⟶ .prop, w!"#1\\rightsquigarrow #2", w!"Leanify.Types.SpecializesOf", [cls 13]),                   -- 282
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{Inseparable}", w!"Leanify.Types.InseparableOf", [cls 13]),              -- 283
+  (SP ⟶ .prop, w!"\\operatorname{Antichain}", w!"Leanify.Types.IsAntichainLE", [cls 30]),                   -- 284
+  (PQ ⟶ .prop, w!"\\operatorname{DenseRange}", w!"Leanify.Types.HasDenseRange", [cls 13 Q]),                -- 285
+  (PQ ⟶ .prop, w!"\\operatorname{UniformInducing}", w!"Leanify.Types.IsUniformInducingOf", [cls 144, cls 144 Q]), -- 286
+  (PQ ⟶ .prop, w!"\\operatorname{UniformEmbedding}", w!"Leanify.Types.IsUniformEmbeddingOf", [cls 144, cls 144 Q]), -- 287
+  (.real ⟶ SP ⟶ SP, w!"\\operatorname{thickening}", w!"Leanify.Types.thickeningOf", [cls 196]),             -- 288
+  (.real ⟶ SP ⟶ SP, w!"\\operatorname{cthickening}", w!"Leanify.Types.cthickeningOf", [cls 196])]           -- 289
 
 /-- The constants, in the order of their indices: `(type, TeX name, Lean name, the classes
 it needs)`. Each is written for every type `par 0` with those classes. -/
@@ -1383,6 +1403,17 @@ def vocab : Vocab where
       subsetNoun phrase!"linear subspace" phrase!"linear subspaces" (kk1 59) "(Mathlib `Submodule K V`)",
       subsetNoun phrase!"submodule" phrase!"submodules" (kk1 59) "of a module (Mathlib `Submodule R M`)",
       subsetNoun phrase!"basis" phrase!"bases" (kk1 62) "a linearly independent subset that spans the space",
+      subsetNoun phrase!"antichain" phrase!"antichains" (k1 284) "of an ordered set: no two distinct elements are comparable (Mathlib `IsAntichain (· ≤ ·)`)",
+      { sing := phrase!"specialization", plural := phrase!"specializations", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+        arg := some ([w!"of"], P, close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun y => k2 282 x y),
+        doc := "of a point of a topological space: a point in the closure of that point (Mathlib `x ⤳ y`, of `y`, a specialization of `x`)" },
+      elemNoun phrase!"atom" phrase!"atoms" (k1 273) "of an ordered set with a least element: an element other than the least with nothing but the least below it (Mathlib `IsAtom`)",
+      elemNoun phrase!"coatom" phrase!"coatoms" (k1 274) "of an ordered set with a greatest element: the dual of an atom (Mathlib `IsCoatom`)",
+      elemNoun phrase!"successor limit" phrase!"successor limits" (k1 275) "of an ordered set: an element that is not minimal and covers no element (Mathlib `Order.IsSuccLimit`)",
+      elemNoun phrase!"successor prelimit" phrase!"successor prelimits" (k1 276) "of an ordered set: an element that covers no element (Mathlib `Order.IsSuccPrelimit`)",
+      elemNoun phrase!"predecessor limit" phrase!"predecessor limits" (k1 277) "of an ordered set: an element that is not maximal and is covered by no element (Mathlib `Order.IsPredLimit`)",
+      elemNoun phrase!"predecessor prelimit" phrase!"predecessor prelimits" (k1 278) "of an ordered set: an element that is covered by no element (Mathlib `Order.IsPredPrelimit`)",
+      mapNoun phrase!"uniform embedding" phrase!"uniform embeddings" (kk1 287) "of a map between uniform spaces: injective, and the uniformity of the domain is the pullback of that of the codomain (Mathlib `IsUniformEmbedding`)",
       subsetNoun phrase!"upper set" phrase!"upper sets" (k1 146) "of an ordered set: with each element, every larger one (Mathlib `IsUpperSet`)",
       subsetNoun phrase!"lower set" phrase!"lower sets" (k1 147) "of an ordered set: with each element, every smaller one (Mathlib `IsLowerSet`)",
       subsetNoun phrase!"down-set" phrase!"down-sets" (k1 147) "(a lower set)",
@@ -1633,6 +1664,25 @@ def vocab : Vocab where
       preS phrase!"totally disconnected" (k1 133) "of a subset of a topological space (Mathlib `IsTotallyDisconnected`)",
       elemAdj phrase!"self-adjoint" (k1 135) "of an element of a ring with a star: `a* = a` (Mathlib `IsSelfAdjoint`)",
       elemAdj phrase!"normal" (k1 136) "of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`)",
+      { phrase := phrase!"covered by $v$", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 271 a b,
+        doc := "of two elements of an ordered set: `a < b` with nothing strictly between (Mathlib `a ⋖ b`)" },
+      { phrase := phrase!"weakly covered by $v$", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 272 a b,
+        doc := "of two elements of a preordered set: `a ≤ b` with nothing strictly between (Mathlib `a ⩿ b`)" },
+      { phrase := phrase!"relatively prime to $v$", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 280 a b,
+        doc := "of two elements of a monoid: every common divisor is a unit (Mathlib `IsRelPrime`)" },
+      { phrase := phrase!"codisjoint from $v$", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 281 a b,
+        doc := "of two elements of an ordered set with a greatest element: only the greatest is above both (Mathlib `Codisjoint`)" },
+      { phrase := phrase!"topologically indistinguishable from $v$", prenominal := false, ty := P,
+        pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 283 a b,
+        doc := "of two points of a topological space: they have the same neighbourhoods (Mathlib `Inseparable`)" },
+      elemAdj phrase!"regular" (k1 279) "of an element of a set with a multiplication: multiplication by it on either side is injective (Mathlib `IsRegular`)",
+      mapAdj phrase!"uniformly inducing" (kk1 286) "of a map between uniform spaces (Mathlib `IsUniformInducing`)",
+      { phrase := phrase!"with dense range", prenominal := false, ty := PQ, pred := mapP (kk1 285),
+        doc := "of a map to a topological space: its range is dense (Mathlib `DenseRange`)" },
       elemAdj phrase!"maximal" (k1 144) "of an element of an ordered set: nothing is above it unless equal (Mathlib `IsMax`)",
       elemAdj phrase!"minimal" (k1 145) "of an element of an ordered set: nothing is below it unless equal (Mathlib `IsMin`)",
       { phrase := phrase!"injective on $v$", prenominal := false, ty := PQ,
@@ -1745,6 +1795,12 @@ def vocab : Vocab where
         doc := "of a polynomial at an element of its ring (Mathlib `Polynomial.eval`)" },
       { name := phrase!"composition of $v$ and $v$", ty := POL ⟶ POL ⟶ POL, value := .constAt 196 [P],
         doc := "of two polynomials: the first with the second in place of the variable (Mathlib `Polynomial.comp`)" },
+      { name := phrase!"open thickening of $v$ of radius $v$", ty := SP ⟶ .real ⟶ SP,
+        value := close <| lamT SP (fun _ => tt) fun a => lamT .real (fun _ => tt) fun r => k2 288 r a,
+        doc := "of a subset of a (pseudo)metric space: the points at distance less than the radius from it (Mathlib `Metric.thickening`)" },
+      { name := phrase!"closed thickening of $v$ of radius $v$", ty := SP ⟶ .real ⟶ SP,
+        value := close <| lamT SP (fun _ => tt) fun a => lamT .real (fun _ => tt) fun r => k2 289 r a,
+        doc := "of a subset of a (pseudo)metric space: the points at distance at most the radius from it (Mathlib `Metric.cthickening`)" },
       { name := phrase!"open ball of radius $v$ around $v$", ty := .real ⟶ P ⟶ SP,
         value := close <| lamT .real (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => k2 182 x r,
         doc := "in a metric space (Mathlib `Metric.ball`, as a set)" },

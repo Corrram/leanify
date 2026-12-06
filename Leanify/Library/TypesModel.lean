@@ -1,3 +1,12 @@
+import Mathlib.Order.Atoms
+import Mathlib.Order.SuccPred.Limit
+import Mathlib.Algebra.Regular.Defs
+import Mathlib.Order.Antichain
+import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Topology.Inseparable
+import Mathlib.Topology.UniformSpace.UniformEmbedding
+import Mathlib.Order.Cover
+import Mathlib.Algebra.Divisibility.Units
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.RingTheory.Bialgebra.Basic
 import Mathlib.Order.OmegaCompletePartialOrder
@@ -799,5 +808,27 @@ abbrev adjugateOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β �
 noncomputable abbrev charpolyOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Polynomial α := Matrix.charpoly A
 noncomputable abbrev powMat [Ring α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) (n : ℝ) : SqMatrix β α :=
   (show Matrix β β α from A) ^ ⌊n⌋₊
+
+/-! ### Relations of elements of an ordered set and of a space, and of maps (batch 30) -/
+
+abbrev CovByOf [LT α] (a b : α) : Prop := a ⋖ b
+abbrev WCovByOf [Preorder α] (a b : α) : Prop := a ⩿ b
+abbrev IsAtomOf [PartialOrder α] [OrderBot α] (a : α) : Prop := IsAtom a
+abbrev IsCoatomOf [PartialOrder α] [OrderTop α] (a : α) : Prop := IsCoatom a
+abbrev IsSuccLimitOf [Preorder α] (a : α) : Prop := Order.IsSuccLimit a
+abbrev IsSuccPrelimitOf [Preorder α] (a : α) : Prop := Order.IsSuccPrelimit a
+abbrev IsPredLimitOf [Preorder α] (a : α) : Prop := Order.IsPredLimit a
+abbrev IsPredPrelimitOf [Preorder α] (a : α) : Prop := Order.IsPredPrelimit a
+abbrev IsRegularElem [Mul α] (a : α) : Prop := _root_.IsRegular a
+abbrev IsRelPrimeOf [Monoid α] (a b : α) : Prop := IsRelPrime a b
+abbrev CodisjointOf [PartialOrder α] [OrderTop α] (a b : α) : Prop := Codisjoint a b
+abbrev SpecializesOf [TopologicalSpace α] (x y : α) : Prop := x ⤳ y
+abbrev InseparableOf [TopologicalSpace α] (x y : α) : Prop := Inseparable x y
+abbrev IsAntichainLE [LE α] (s : Set α) : Prop := IsAntichain (· ≤ ·) s
+abbrev HasDenseRange {α β : Type} [TopologicalSpace β] (f : α → β) : Prop := DenseRange f
+abbrev IsUniformInducingOf {α β : Type} [UniformSpace α] [UniformSpace β] (f : α → β) : Prop := IsUniformInducing f
+abbrev IsUniformEmbeddingOf {α β : Type} [UniformSpace α] [UniformSpace β] (f : α → β) : Prop := IsUniformEmbedding f
+noncomputable abbrev thickeningOf [PseudoEMetricSpace α] (δ : ℝ) (A : Set α) : Set α := Metric.thickening δ A
+noncomputable abbrev cthickeningOf [PseudoEMetricSpace α] (δ : ℝ) (A : Set α) : Set α := Metric.cthickening δ A
 
 end Leanify.Types

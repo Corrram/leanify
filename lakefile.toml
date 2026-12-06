@@ -452,6 +452,13 @@ globs = ["GapStructures.+"]
 
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# relations of elements of an ordered set, of a monoid and of a space, and of maps.
+name = "GapRelations"
+srcDir = "tests"
+globs = ["GapRelations.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
 # the intervals and the rays of an ordered set of the article.
 name = "GapIntervals"
 srcDir = "tests"

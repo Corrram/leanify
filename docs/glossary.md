@@ -2489,6 +2489,15 @@ maps `α → β`, between two such types (or from one into the numbers):
 | linear subspace | α → Prop | (Mathlib `Submodule K V`) |
 | submodule | α → Prop | of a module (Mathlib `Submodule R M`) |
 | basis | α → Prop | a linearly independent subset that spans the space |
+| antichain | α → Prop | of an ordered set: no two distinct elements are comparable (Mathlib `IsAntichain (· ≤ ·)`) |
+| specialization | α | of a point of a topological space: a point in the closure of that point (Mathlib `x ⤳ y`, of `y`, a specialization of `x`) |
+| atom | α | of an ordered set with a least element: an element other than the least with nothing but the least below it (Mathlib `IsAtom`) |
+| coatom | α | of an ordered set with a greatest element: the dual of an atom (Mathlib `IsCoatom`) |
+| successor limit | α | of an ordered set: an element that is not minimal and covers no element (Mathlib `Order.IsSuccLimit`) |
+| successor prelimit | α | of an ordered set: an element that covers no element (Mathlib `Order.IsSuccPrelimit`) |
+| predecessor limit | α | of an ordered set: an element that is not maximal and is covered by no element (Mathlib `Order.IsPredLimit`) |
+| predecessor prelimit | α | of an ordered set: an element that is covered by no element (Mathlib `Order.IsPredPrelimit`) |
+| uniform embedding | α → β | of a map between uniform spaces: injective, and the uniformity of the domain is the pullback of that of the codomain (Mathlib `IsUniformEmbedding`) |
 | upper set | α → Prop | of an ordered set: with each element, every larger one (Mathlib `IsUpperSet`) |
 | lower set | α → Prop | of an ordered set: with each element, every smaller one (Mathlib `IsLowerSet`) |
 | down-set | α → Prop | (a lower set) |
@@ -2656,6 +2665,14 @@ maps `α → β`, between two such types (or from one into the numbers):
 | totally disconnected | α → Prop | of a subset of a topological space (Mathlib `IsTotallyDisconnected`) |
 | self-adjoint | α | of an element of a ring with a star: `a* = a` (Mathlib `IsSelfAdjoint`) |
 | normal | α | of an element of a ring with a star: `a* a = a a*` (Mathlib `IsStarNormal`) |
+| covered by $x$ | α | of two elements of an ordered set: `a < b` with nothing strictly between (Mathlib `a ⋖ b`) |
+| weakly covered by $x$ | α | of two elements of a preordered set: `a ≤ b` with nothing strictly between (Mathlib `a ⩿ b`) |
+| relatively prime to $x$ | α | of two elements of a monoid: every common divisor is a unit (Mathlib `IsRelPrime`) |
+| codisjoint from $x$ | α | of two elements of an ordered set with a greatest element: only the greatest is above both (Mathlib `Codisjoint`) |
+| topologically indistinguishable from $x$ | α | of two points of a topological space: they have the same neighbourhoods (Mathlib `Inseparable`) |
+| regular | α | of an element of a set with a multiplication: multiplication by it on either side is injective (Mathlib `IsRegular`) |
+| uniformly inducing | α → β | of a map between uniform spaces (Mathlib `IsUniformInducing`) |
+| with dense range | α → β | of a map to a topological space: its range is dense (Mathlib `DenseRange`) |
 | maximal | α | of an element of an ordered set: nothing is above it unless equal (Mathlib `IsMax`) |
 | minimal | α | of an element of an ordered set: nothing is below it unless equal (Mathlib `IsMin`) |
 | injective on $x$ | α → β | of a map and a set of its domain: injective on the set (Mathlib `Set.InjOn`) |
@@ -2718,6 +2735,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | degree of $a$ | Polynomial α → ℝ | of a polynomial: the highest power with a nonzero coefficient, `0` for the zero polynomial (Mathlib `Polynomial.natDegree`) |
 | value of $a$ at $b$ | Polynomial α → α → α | of a polynomial at an element of its ring (Mathlib `Polynomial.eval`) |
 | composition of $a$ and $b$ | Polynomial α → Polynomial α → Polynomial α | of two polynomials: the first with the second in place of the variable (Mathlib `Polynomial.comp`) |
+| open thickening of $a$ of radius $b$ | (α → Prop) → ℝ → α → Prop | of a subset of a (pseudo)metric space: the points at distance less than the radius from it (Mathlib `Metric.thickening`) |
+| closed thickening of $a$ of radius $b$ | (α → Prop) → ℝ → α → Prop | of a subset of a (pseudo)metric space: the points at distance at most the radius from it (Mathlib `Metric.cthickening`) |
 | open ball of radius $a$ around $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.ball`, as a set) |
 | open ball of radius $a$ centered at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.ball`, as a set) |
 | open ball of radius $a$ centred at $b$ | ℝ → α → α → Prop | in a metric space (Mathlib `Metric.ball`, as a set) |
