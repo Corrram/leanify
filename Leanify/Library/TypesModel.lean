@@ -184,6 +184,15 @@ import Mathlib.Order.CompactlyGenerated.Basic
 import Mathlib.Order.Preorder.Chain
 import Mathlib.Order.WellQuasiOrder
 import Mathlib.Order.SupClosed
+import Mathlib.Order.GaloisConnection.Defs
+import Mathlib.Order.ScottContinuity
+import Mathlib.Order.OrdContinuous
+import Mathlib.Order.WellFoundedSet
+import Mathlib.Order.Interval.Set.UnorderedInterval
+import Mathlib.Order.Interval.Finset.Defs
+import Mathlib.Order.Directed
+import Mathlib.Order.SuccPred.Archimedean
+import Mathlib.Order.Max
 -- (the imports of segment A are written above this line; nothing else is written here)
 -- «SegB: imports» (after this line)
 -- (the imports of segment B are written above this line; nothing else is written here)
@@ -873,6 +882,16 @@ abbrev IsCofinalOf [LE α] (s : Set α) : Prop := IsCofinal s
 abbrev IsCoinitialOf [LE α] (s : Set α) : Prop := IsCoinitial s
 abbrev IsMaxChainLE [LE α] (s : Set α) : Prop := IsMaxChain (· ≤ ·) s
 abbrev IsMaxAntichainLE [LE α] (s : Set α) : Prop := IsMaxAntichain (· ≤ ·) s
+abbrev IsBotOf [LE α] (a : α) : Prop := IsBot a
+abbrev IsTopOf [LE α] (a : α) : Prop := IsTop a
+abbrev uIccOf [Lattice α] (a b : α) : Set α := Set.uIcc a b
+abbrev uIooOf [LinearOrder α] (a b : α) : Set α := Set.uIoo a b
+abbrev IsPWOOf [Preorder α] (s : Set α) : Prop := s.IsPWO
+abbrev IsWFOf [LT α] (s : Set α) : Prop := s.IsWF
+abbrev IsScottContinuous {α β : Type} [Preorder α] [Preorder β] (f : α → β) : Prop := ScottContinuous f
+abbrev IsLeftOrdContinuous {α β : Type} [Preorder α] [Preorder β] (f : α → β) : Prop := LeftOrdContinuous f
+abbrev IsRightOrdContinuous {α β : Type} [Preorder α] [Preorder β] (f : α → β) : Prop := RightOrdContinuous f
+abbrev IsGaloisConnection {α β : Type} [Preorder α] [Preorder β] (l : α → β) (u : β → α) : Prop := GaloisConnection l u
 
 -- (end of segment A)
 

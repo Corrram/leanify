@@ -965,7 +965,15 @@ def classes : List TyCon := [
   { name := w!"weakly upper modular", lean := w!"IsWeakUpperModularLattice", needs := [81], prop := true },
   { name := w!"weakly lower modular", lean := w!"IsWeakLowerModularLattice", needs := [81], prop := true },
   { name := w!"simple order", lean := w!"IsSimpleOrder", needs := [30, 195], prop := true },
-  { name := w!"well-quasi-ordered", lean := w!"WellQuasiOrderedLE", needs := [30], prop := true }]
+  { name := w!"well-quasi-ordered", lean := w!"WellQuasiOrderedLE", needs := [30], prop := true },
+  { name := w!"locally finite order with finite initial segments", lean := w!"LocallyFiniteOrderBot", needs := [32] },
+  { name := w!"locally finite order with finite final segments", lean := w!"LocallyFiniteOrderTop", needs := [32] },
+  { name := w!"conversely well-founded", lean := w!"WellFoundedGT", needs := [31], prop := true },
+  { name := w!"no greatest element", lean := w!"NoTopOrder", needs := [30], prop := true },
+  { name := w!"no least element", lean := w!"NoBotOrder", needs := [30], prop := true },
+  { name := w!"codirected", lean := w!"IsCodirectedOrder", needs := [30], prop := true },
+  { name := w!"succ-archimedean", lean := w!"IsSuccArchimedean", needs := [32, 165], prop := true },
+  { name := w!"pred-archimedean", lean := w!"IsPredArchimedean", needs := [32, 166], prop := true }]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .prop, w!"\\operatorname{SupIrred}", w!"Leanify.Types.SupIrredOf", [cls 81]),
@@ -981,7 +989,17 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ .prop, w!"\\operatorname{Cofinal}", w!"Leanify.Types.IsCofinalOf", [cls 30]),
   (SP ⟶ .prop, w!"\\operatorname{Coinitial}", w!"Leanify.Types.IsCoinitialOf", [cls 30]),
   (SP ⟶ .prop, w!"\\operatorname{MaxChain}", w!"Leanify.Types.IsMaxChainLE", [cls 30]),
-  (SP ⟶ .prop, w!"\\operatorname{MaxAntichain}", w!"Leanify.Types.IsMaxAntichainLE", [cls 30])]
+  (SP ⟶ .prop, w!"\\operatorname{MaxAntichain}", w!"Leanify.Types.IsMaxAntichainLE", [cls 30]),
+  (P ⟶ .prop, w!"\\operatorname{IsBot}", w!"Leanify.Types.IsBotOf", [cls 30]),
+  (P ⟶ .prop, w!"\\operatorname{IsTop}", w!"Leanify.Types.IsTopOf", [cls 30]),
+  (P ⟶ P ⟶ SP, w!"\\operatorname{uIcc}", w!"Leanify.Types.uIccOf", [cls 81]),
+  (P ⟶ P ⟶ SP, w!"\\operatorname{uIoo}", w!"Leanify.Types.uIooOf", [cls 34]),
+  (SP ⟶ .prop, w!"\\operatorname{PWO}", w!"Leanify.Types.IsPWOOf", [cls 32]),
+  (SP ⟶ .prop, w!"\\operatorname{WF}", w!"Leanify.Types.IsWFOf", [cls 31]),
+  (PQ ⟶ .prop, w!"\\operatorname{ScottContinuous}", w!"Leanify.Types.IsScottContinuous", [cls 32, cls 32 Q]),
+  (PQ ⟶ .prop, w!"\\operatorname{LeftOrdContinuous}", w!"Leanify.Types.IsLeftOrdContinuous", [cls 32, cls 32 Q]),
+  (PQ ⟶ .prop, w!"\\operatorname{RightOrdContinuous}", w!"Leanify.Types.IsRightOrdContinuous", [cls 32, cls 32 Q]),
+  (PQ ⟶ (Q ⟶ P) ⟶ .prop, w!"\\operatorname{GaloisConnection}", w!"Leanify.Types.IsGaloisConnection", [cls 32, cls 32 Q])]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
   kind phrase!"generalized heyting algebra" phrase!"generalized heyting algebras" [K0 + 0] "a lattice with a greatest element and an implication `a ⇨ b`, right adjoint to the meet (Mathlib `GeneralizedHeytingAlgebra`)",
@@ -1001,6 +1019,7 @@ def kinds : List Noun := [
   kind phrase!"complete partial order" phrase!"complete partial orders" [K0 + 14] "a partial order with a least element in which every directed set has a supremum (Mathlib `CompletePartialOrder`)",
   kind phrase!"directed-complete partial order" phrase!"directed-complete partial orders" [K0 + 14] "(Mathlib `CompletePartialOrder`)",
   kind phrase!"chain-complete partial order" phrase!"chain-complete partial orders" [K0 + 15] "a partial order in which every nonempty chain has a supremum (Mathlib `ChainCompletePartialOrder`)",
+  kind phrase!"codirected set" phrase!"codirected sets" [30, K0 + 35] "an ordered set in which every two elements have a common lower bound (Mathlib `LE`, `IsCodirectedOrder`)",
   kind phrase!"simple order" phrase!"simple orders" [33, 195, K0 + 28] "a partial order with exactly two elements, the least and the greatest (Mathlib `PartialOrder`, `BoundedOrder`, `IsSimpleOrder`)"]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
@@ -1031,14 +1050,32 @@ def kindMods : List Modifier := [
   kindAdj phrase!"lower modular" (K0 + 25) "of a lattice: `a` and `b` cover `a ⊓ b` where `a ⊔ b` covers one of them (Mathlib `IsLowerModularLattice`)",
   kindAdj phrase!"weakly upper modular" (K0 + 26) "of a lattice: `a ⊔ b` covers `a` and `b` where both cover `a ⊓ b` (Mathlib `IsWeakUpperModularLattice`)",
   kindAdj phrase!"weakly lower modular" (K0 + 27) "of a lattice: `a` and `b` cover `a ⊓ b` where `a ⊔ b` covers both (Mathlib `IsWeakLowerModularLattice`)",
-  kindAdj phrase!"well-quasi-ordered" (K0 + 29) "of an ordered set: every sequence has terms `a_m ≤ a_n` with `m < n` (Mathlib `WellQuasiOrderedLE`)"]
+  kindAdj phrase!"well-quasi-ordered" (K0 + 29) "of an ordered set: every sequence has terms `a_m ≤ a_n` with `m < n` (Mathlib `WellQuasiOrderedLE`)",
+  kindAdj phrase!"conversely well-founded" (K0 + 32) "of an ordered set: every nonempty subset has a maximal element (Mathlib `WellFoundedGT`)",
+  kindAdj phrase!"dually well-founded" (K0 + 32) "(Mathlib `WellFoundedGT`)",
+  kindAdj phrase!"codirected" (K0 + 35) "of an ordered set: every two elements have a common lower bound (Mathlib `IsCodirectedOrder`)",
+  kindAdj phrase!"succ-archimedean" (K0 + 36) "of an ordered set with successors: from `a ≤ b`, finitely many successors of `a` reach `b` (Mathlib `IsSuccArchimedean`)",
+  kindAdj phrase!"pred-archimedean" (K0 + 37) "of an ordered set with predecessors: from `a ≤ b`, finitely many predecessors of `b` reach `a` (Mathlib `IsPredArchimedean`)",
+  { phrase := phrase!"with finite initial segments", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 30))),
+    doc := "of an ordered set: every set `(-∞, a]` is finite (Mathlib `LocallyFiniteOrderBot`)" },
+  { phrase := phrase!"with finite final segments", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 31))),
+    doc := "of an ordered set: every set `[a, ∞)` is finite (Mathlib `LocallyFiniteOrderTop`)" },
+  { phrase := phrase!"without a greatest element", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 33))),
+    doc := "of an ordered set: no element is above all others (Mathlib `NoTopOrder`)" },
+  { phrase := phrase!"without a least element", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 34))),
+    doc := "of an ordered set: no element is below all others (Mathlib `NoBotOrder`)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   subsetNoun phrase!"sublattice" phrase!"sublattices" (k1 (C0 + 7)) "of a lattice: a subset closed under joins and meets (Mathlib `IsSublattice`)",
   subsetNoun phrase!"order ideal" phrase!"order ideals" (k1 (C0 + 8)) "of an ordered set: a nonempty directed lower set (Mathlib `Order.IsIdeal`)",
   subsetNoun phrase!"order filter" phrase!"order filters" (k1 (C0 + 9)) "of an ordered set: a nonempty upper set in which every two elements have a lower bound in it (Mathlib `Order.IsPFilter`)",
   subsetNoun phrase!"maximal chain" phrase!"maximal chains" (k1 (C0 + 12)) "of an ordered set: a chain that no chain contains properly (Mathlib `IsMaxChain (· ≤ ·)`)",
-  subsetNoun phrase!"maximal antichain" phrase!"maximal antichains" (k1 (C0 + 13)) "of an ordered set: an antichain that no antichain contains properly (Mathlib `IsMaxAntichain (· ≤ ·)`)"]
+  subsetNoun phrase!"maximal antichain" phrase!"maximal antichains" (k1 (C0 + 13)) "of an ordered set: an antichain that no antichain contains properly (Mathlib `IsMaxAntichain (· ≤ ·)`)",
+  elemNoun phrase!"bottom element" phrase!"bottom elements" (k1 (C0 + 14)) "of an ordered set: an element below all others (Mathlib `IsBot`)",
+  elemNoun phrase!"top element" phrase!"top elements" (k1 (C0 + 15)) "of an ordered set: an element above all others (Mathlib `IsTop`)",
+  { sing := phrase!"lower adjoint", plural := phrase!"lower adjoints", ty := PQ, pred := mapP (fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], Q ⟶ P, close <| lamT (Q ⟶ P) (fun _ => tt) fun u => lamT PQ (fun _ => tt) fun l => kk2 (C0 + 23) l u),
+    doc := "of a map between ordered sets, said of a map the other way: `l a ≤ b` exactly when `a ≤ u b` (Mathlib `GaloisConnection l u`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   elemAdj phrase!"sup-irreducible" (k1 (C0 + 0)) "of an element of a lattice: not minimal, and not the join of two other elements (Mathlib `SupIrred`)",
@@ -1053,9 +1090,19 @@ def mods : List Modifier := [
   preS phrase!"sup-closed" (k1 (C0 + 5)) "of a subset of a lattice: with two elements, their join (Mathlib `SupClosed`)",
   preS phrase!"inf-closed" (k1 (C0 + 6)) "of a subset of a lattice: with two elements, their meet (Mathlib `InfClosed`)",
   preS phrase!"cofinal" (k1 (C0 + 10)) "of a subset of an ordered set: every element is below one of it (Mathlib `IsCofinal`)",
-  preS phrase!"coinitial" (k1 (C0 + 11)) "of a subset of an ordered set: every element is above one of it (Mathlib `IsCoinitial`)"]
+  preS phrase!"coinitial" (k1 (C0 + 11)) "of a subset of an ordered set: every element is above one of it (Mathlib `IsCoinitial`)",
+  preS phrase!"partially well-ordered" (k1 (C0 + 18)) "of a subset of an ordered set: every sequence in it has terms `a_m ≤ a_n` with `m < n` (Mathlib `Set.IsPWO`)",
+  preS phrase!"well-founded" (k1 (C0 + 19)) "of a subset of an ordered set: every nonempty subset of it has a minimal element (Mathlib `Set.IsWF`)",
+  mapAdj phrase!"scott continuous" (kk1 (C0 + 20)) "of a map between ordered sets: it preserves the suprema of directed sets (Mathlib `ScottContinuous`)",
+  mapAdj phrase!"scott-continuous" (kk1 (C0 + 20)) "(Mathlib `ScottContinuous`)",
+  mapAdj phrase!"left order continuous" (kk1 (C0 + 21)) "of a map between ordered sets: it preserves suprema (Mathlib `LeftOrdContinuous`)",
+  mapAdj phrase!"right order continuous" (kk1 (C0 + 22)) "of a map between ordered sets: it preserves infima (Mathlib `RightOrdContinuous`)"]
 -- «SegA: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"closed interval between $v$ and $v$", ty := P ⟶ P ⟶ SP, value := .constAt (C0 + 16) [P],
+    doc := "in a lattice: the elements between the meet and the join of the two, whichever is the larger (Mathlib `Set.uIcc`)" },
+  { name := phrase!"open interval between $v$ and $v$", ty := P ⟶ P ⟶ SP, value := .constAt (C0 + 17) [P],
+    doc := "in a totally ordered set: the elements strictly between the two, whichever is the larger (Mathlib `Set.uIoo`)" }]
 -- «SegA: notations»
 def methods : List Method := []
 end SegA

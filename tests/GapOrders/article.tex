@@ -7,7 +7,8 @@
 % Entries of the field `types` added from the ledger of what Mathlib has
 % (mathlib-gap/ledger.tsv): ordered sets with atoms (atomic, atomistic, strongly atomic and their duals), simple orders,
 % well-quasi-orders, order ideals and filters, cofinal and coinitial subsets, maximal chains and
-% antichains.
+% antichains, orders with finite segments, unordered intervals, well-founded subsets, and maps
+% between ordered sets (Scott continuous, order continuous, adjoint).
 % Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
 % (A test article of the field `types` stays small: the kernel's audit of such an article
 % grows faster than the article.)
@@ -80,6 +81,78 @@ Let $X$ be a partially ordered set and let $A\subseteq X$ be a maximal antichain
 
 \begin{lemma}\label{max-chain}
 Let $X$ be a partially ordered set and let $A,B\subseteq X$ be maximal chains with $A\subseteq B$. Then $A=B$.
+\end{lemma}
+
+\begin{lemma}\label{lfo-bot}
+Let $X$ be a partially ordered set with finite initial segments and let $a\in X$. Then $(-\infty,a]$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{lfo-top}
+Let $X$ be a partially ordered set with finite final segments and let $a\in X$. Then $[a,\infty)$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{wf-gt}
+Let $X$ be a finite partially ordered set. Then $X$ is conversely well-founded.
+\end{lemma}
+
+\begin{lemma}\label{no-top}
+Let $X$ be a partially ordered set without a greatest element and let $a\in X$. Then there is $b\in X$ with $b\not\le a$.
+\end{lemma}
+
+\begin{lemma}\label{no-bot}
+Let $X$ be a partially ordered set without a least element and let $a\in X$. Then there is $b\in X$ with $a\nleq b$.
+\end{lemma}
+
+\begin{lemma}\label{codirected}
+Let $X$ be a codirected set and let $a,b\in X$. Then there is $c\in X$ with $c\le a$ and $c\le b$.
+\end{lemma}
+
+\begin{lemma}\label{succ-archimedean}
+Let $X$ be a succ-archimedean successor order and let $a\in X$. Then $a$ is at most the successor of $a$.
+\end{lemma}
+
+\begin{lemma}\label{pred-archimedean}
+Let $X$ be a pred-archimedean predecessor order and let $a\in X$. Then the predecessor of $a$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{bottom}
+Let $X$ be a partially ordered set and let $a,b\in X$. If $a$ is a bottom element, then $a\le b$.
+\end{lemma}
+
+\begin{lemma}\label{top}
+Let $X$ be a partially ordered set and let $a,b\in X$. If $a$ is a top element of $X$, then $b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{uicc}
+Let $L$ be a lattice and let $a,b\in L$. Then $a$ lies in the closed interval between $a$ and $b$.
+\end{lemma}
+
+\begin{lemma}\label{uioo}
+Let $X$ be a linearly ordered set and let $a,b,c\in X$. If $c$ lies in the open interval between $a$ and $b$, then $c$ lies in the open interval between $b$ and $a$.
+\end{lemma}
+
+\begin{lemma}\label{pwo}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be finite. Then $A$ is partially well-ordered.
+\end{lemma}
+
+\begin{lemma}\label{wf}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be partially well-ordered. Then $A$ is well-founded.
+\end{lemma}
+
+\begin{lemma}\label{scott}
+Let $X$ and $Y$ be partially ordered sets and let $f\colon X\to Y$ be a Scott continuous map. Then $f$ is monotone.
+\end{lemma}
+
+\begin{lemma}\label{left-ord}
+Let $X$ and $Y$ be lattices and let $f\colon X\to Y$ be a left order continuous map. Then $f$ is monotone.
+\end{lemma}
+
+\begin{lemma}\label{right-ord}
+Let $X$ and $Y$ be lattices and let $f\colon X\to Y$ be a right order continuous map. Then $f$ is monotone.
+\end{lemma}
+
+\begin{lemma}\label{galois}
+Let $X$ and $Y$ be partially ordered sets and let $l\colon X\to Y$ and $u\colon Y\to X$ be maps. If $l$ is a lower adjoint of $u$, then $l$ is monotone.
 \end{lemma}
 
 \end{document}
