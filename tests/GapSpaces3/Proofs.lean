@@ -58,5 +58,23 @@ theorem proof19 : obligation19 := ⟨True.intro, by
   unfold claim19; intro X _ _ _ A hA; exact hA⟩
 theorem proof20 : obligation20 := ⟨True.intro, by
   unfold claim20; intro X _ _ _ A hA; exact hA⟩
+theorem proof21 : obligation21 := ⟨True.intro, by
+  unfold claim21; intro V _ _ _ P _ _ h
+  have := h.out
+  exact ⟨(Homeomorph.vaddConst (Classical.arbitrary P)).symm⟩⟩
+theorem proof22 : obligation22 := ⟨True.intro, by
+  unfold claim22; intro G _ _ _ P _ _ h; have := h.out; exact IsTopologicalTorsor.regularSpace (V := G)⟩
+theorem proof23 : obligation23 := ⟨True.intro, by
+  unfold claim23; intro G _ _ _ X _ _ _ x; rfl⟩
+theorem proof24 : obligation24 := ⟨True.intro, by
+  unfold claim24; intro G _ X _ _ _ x; rfl⟩
+theorem proof25 : obligation25 := ⟨True.intro, by
+  unfold claim25; intro G _ X _ _ _ x; rfl⟩
+theorem proof26 : obligation26 := ⟨True.intro, by
+  unfold claim26; intro G _ X _ _ _ x; rfl⟩
+theorem proof27 : obligation27 := ⟨True.intro, by
+  unfold claim27; intro G _ X _ _ _ x; rfl⟩
+theorem proof28 : obligation28 := ⟨True.intro, by
+  unfold claim28; intro X _ _ _ A hA; exact hA⟩
 
 end GapSpaces3.Proofs

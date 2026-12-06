@@ -3241,7 +3241,16 @@ def classes : List TyCon := [
   { name := w!"extended distance", lean := w!"EDist" },                                                         -- K0 + 12
   { name := w!"module topology", lean := w!"IsModuleTopology", args := [.par 1], needs := [13, 35], argNeeds := [10, 13], prop := true }, -- K0 + 13
   { name := w!"projective", lean := w!"Leanify.Types.IsCompactT2Projective", needs := [13], prop := true }, -- K0 + 14
-  { name := w!"H-space", lean := w!"HSpace", needs := [13] }]                                                   -- K0 + 15
+  { name := w!"H-space", lean := w!"HSpace", needs := [13] },                                                  -- K0 + 15
+  -- (topological torsors and actions over another type of the article)
+  { name := w!"topological affine space", lean := w!"Leanify.Types.IsTopologicalAddTorsorOver", args := [.par 1], needs := [13, 179], argNeeds := [168, 13], prop := true }, -- K0 + 16
+  { name := w!"topological torsor", lean := w!"Leanify.Types.IsTopologicalTorsorOver", args := [.par 1], needs := [13, SegB1.K0 + 53], argNeeds := [4, 13], prop := true }, -- K0 + 17
+  { name := w!"continuous additive action", lean := w!"ContinuousVAdd", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [167, 13], prop := true }, -- K0 + 18
+  { name := w!"uniformly continuous translations", lean := w!"UniformContinuousConstSMul", args := [.par 1], needs := [144, 178], argNeeds := [4], prop := true }, -- K0 + 19
+  { name := w!"uniformly continuous additive translations", lean := w!"UniformContinuousConstVAdd", args := [.par 1], needs := [144, SegB1.K0 + 54], argNeeds := [167], prop := true }, -- K0 + 20
+  { name := w!"proper translations", lean := w!"ProperConstSMul", args := [.par 1], needs := [13, 178], argNeeds := [4], prop := true }, -- K0 + 21
+  { name := w!"proper additive translations", lean := w!"ProperConstVAdd", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [167], prop := true }, -- K0 + 22
+  { name := w!"Scott-Hausdorff topology", lean := w!"Leanify.Types.IsScottHausdorffTopology", needs := [32, 13], prop := true }] -- K0 + 23
 -- «SegC: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (round 3: maps, subsets and points of spaces, and numbers of spaces)
@@ -3281,7 +3290,9 @@ def kinds : List Noun := [
   kind phrase!"conditionally complete linearly ordered topological space" phrase!"conditionally complete linearly ordered topological spaces" [13, 200] "a topological space with a conditionally complete linear order (Mathlib `TopologicalSpace`, `ConditionallyCompleteLinearOrder`)",
   kind phrase!"set with an extended distance" phrase!"sets with an extended distance" [K0 + 12] "a set with a function `edist` to `[0, ∞]` (Mathlib `EDist`)",
   kind phrase!"ordered bornological set" phrase!"ordered bornological sets" [33, SegC2.K0 + 35] "a partially ordered set with a bornology (Mathlib `PartialOrder`, `Bornology`)",
-  kind phrase!"H-space" phrase!"H-spaces" [13, K0 + 15] "a topological space with a continuous multiplication that has a neutral element up to homotopy (Mathlib `HSpace`)"]
+  kind phrase!"H-space" phrase!"H-spaces" [13, K0 + 15] "a topological space with a continuous multiplication that has a neutral element up to homotopy (Mathlib `HSpace`)",
+  kindOver phrase!"topological affine space" phrase!"topological affine spaces" [cls 13, clsOver 179 Q, clsOver (K0 + 16) Q] "over a topological additive group `V` of the article: an affine space with a topology in which `v +ᵥ p` and `p -ᵥ q` are continuous (Mathlib `IsTopologicalAddTorsor P`)",
+  kindOver phrase!"topological torsor" phrase!"topological torsors" [cls 13, clsOver (SegB1.K0 + 53) Q, clsOver (K0 + 17) Q] "over a topological group `G` of the article: a torsor with a topology in which `g • p` and `p /ₛ q` are continuous (Mathlib `IsTopologicalTorsor P`)"]
 /-- A phrase after a noun of types (`a space $X$ with continuous division`, `$X$ has
 continuous division`): the type has the class `c` too. -/
 def kindWith (p : Phrase) (c : Nat) (doc : String) : Modifier :=
@@ -3305,6 +3316,17 @@ def kindMods : List Modifier := [
   { phrase := phrase!"with the module topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 13) Q))),
     doc := "of a module over a topological ring: a topology, the finest that makes addition and scalar multiplication continuous (Mathlib `IsModuleTopology R M`)" },
   kindAdj phrase!"projective" (K0 + 14) "of a topological space: a projective object among compact Hausdorff spaces, continuous maps to the target of a continuous surjection lift along it (Mathlib `CompactT2.Projective`)",
+  kindWith phrase!"with the Scott-Hausdorff topology" (K0 + 23) "of an ordered topological space: its open sets are the sets that every directed set with a supremum in them meets in a tail (Mathlib `Topology.IsScottHausdorff α Set.univ`)",
+  { phrase := phrase!"with continuous additive action", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 18) Q))),
+    doc := "of a set with an additive action of a topological additive monoid: a topology in which `(g, x) ↦ g +ᵥ x` is continuous (Mathlib `ContinuousVAdd G X`)" },
+  { phrase := phrase!"with uniformly continuous translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 144)) (.inst (clsOver (K0 + 19) Q))),
+    doc := "of a set with an action of a group: a uniformity in which every `x ↦ g • x` is uniformly continuous (Mathlib `UniformContinuousConstSMul G X`)" },
+  { phrase := phrase!"with uniformly continuous additive translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 144)) (.inst (clsOver (K0 + 20) Q))),
+    doc := "of a set with an additive action: a uniformity in which every `x ↦ g +ᵥ x` is uniformly continuous (Mathlib `UniformContinuousConstVAdd G X`)" },
+  { phrase := phrase!"with proper translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 21) Q))),
+    doc := "of a set with an action of a group: a topology in which every `x ↦ g • x` is a proper map (Mathlib `ProperConstSMul G X`)" },
+  { phrase := phrase!"with proper additive translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 22) Q))),
+    doc := "of a set with an additive action: a topology in which every `x ↦ g +ᵥ x` is a proper map (Mathlib `ProperConstVAdd G X`)" },
   kindAdj phrase!"delta-generated" (K0 + 10) "of a topological space: its topology is generated by the continuous maps from the spaces `ℝⁿ` (Mathlib `DeltaGeneratedSpace`)",
   kindNum phrase!"of small inductive dimension less than $v$" (.app (.constAt (C0 + 28) [P]) (.loc 1))
     "of a topological space: empty below `0`, below `n + 1` with a basis of open sets whose frontiers are below `n` (Mathlib `HasSmallInductiveDimensionLT X n`, `n` a natural number)",

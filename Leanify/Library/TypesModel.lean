@@ -397,6 +397,9 @@ import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import Mathlib.Topology.LocallyClosed
 import Mathlib.Topology.Order.ScottTopology
 import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Topology.Algebra.ProperConstSMul
+import Mathlib.Topology.Algebra.UniformMulAction
+import Mathlib.Topology.Algebra.Group.Torsor
 import Mathlib.Topology.Homotopy.HSpaces
 import Mathlib.Topology.Order.LocalExtr
 import Mathlib.Topology.Semicontinuity.Defs
@@ -1546,6 +1549,15 @@ class IsLocallyContractibleSpace (α : Type) [TopologicalSpace α] : Prop where 
 class IsDeltaGeneratedSpace (α : Type) [TopologicalSpace α] : Prop where out : DeltaGeneratedSpace α
 class IsScottTopology (α : Type) [Preorder α] [TopologicalSpace α] : Prop where out : Topology.IsScott α Set.univ
 class IsCompactT2Projective (α : Type) [TopologicalSpace α] : Prop where out : CompactT2.Projective α
+class IsScottHausdorffTopology (α : Type) [Preorder α] [TopologicalSpace α] : Prop where
+  out : Topology.IsScottHausdorff α Set.univ
+/-- Topological torsors over a group of the article, with the group named (Mathlib leaves it
+implicit). -/
+class IsTopologicalAddTorsorOver (β α : Type) [AddGroup β] [TopologicalSpace β] [AddTorsor β α] [TopologicalSpace α] :
+    Prop where
+  out : IsTopologicalAddTorsor (V := β) α
+class IsTopologicalTorsorOver (β α : Type) [Group β] [TopologicalSpace β] [Torsor β α] [TopologicalSpace α] : Prop where
+  out : IsTopologicalTorsor (V := β) α
 
 -- (end of segment C)
 
