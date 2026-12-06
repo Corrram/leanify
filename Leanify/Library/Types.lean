@@ -3224,19 +3224,166 @@ namespace SegC
 def K0 : Nat := SegB.K0 + SegB.classes.length
 def C0 : Nat := SegB.C0 + SegB.table.length
 -- «SegC: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  -- (round 3: properties of topological spaces, of ordered topological spaces, of bornologies)
+  { name := w!"non-Lindelof", lean := w!"NonLindelofSpace", needs := [13], prop := true },                   -- K0 + 0
+  { name := w!"Tietze extension property", lean := w!"Leanify.Types.HasTietzeExtension", needs := [13], prop := true }, -- K0 + 1
+  { name := w!"monotone convergence to suprema", lean := w!"SupConvergenceClass", needs := [32, 13], prop := true }, -- K0 + 2
+  { name := w!"monotone convergence to infima", lean := w!"InfConvergenceClass", needs := [32, 13], prop := true }, -- K0 + 3
+  { name := w!"neighbourhoods bounded above", lean := w!"BoundedLENhdsClass", needs := [32, 13], prop := true },   -- K0 + 4
+  { name := w!"neighbourhoods bounded below", lean := w!"BoundedGENhdsClass", needs := [32, 13], prop := true },   -- K0 + 5
+  { name := w!"open upper and lower closures", lean := w!"HasUpperLowerClosure", needs := [13, 32], prop := true }, -- K0 + 6
+  { name := w!"order bornology", lean := w!"IsOrderBornology", needs := [SegC2.K0 + 35, 32], prop := true },      -- K0 + 7
+  { name := w!"continuous division", lean := w!"ContinuousDiv", needs := [13, 4], prop := true },                 -- K0 + 8
+  { name := w!"locally contractible", lean := w!"Leanify.Types.IsLocallyContractibleSpace", needs := [13], prop := true }, -- K0 + 9
+  { name := w!"delta-generated", lean := w!"Leanify.Types.IsDeltaGeneratedSpace", needs := [13], prop := true }, -- K0 + 10
+  { name := w!"Scott topology", lean := w!"Leanify.Types.IsScottTopology", needs := [32, 13], prop := true },     -- K0 + 11
+  { name := w!"extended distance", lean := w!"EDist" },                                                         -- K0 + 12
+  { name := w!"module topology", lean := w!"IsModuleTopology", args := [.par 1], needs := [13, 35], argNeeds := [10, 13], prop := true }, -- K0 + 13
+  { name := w!"projective", lean := w!"Leanify.Types.IsCompactT2Projective", needs := [13], prop := true }, -- K0 + 14
+  { name := w!"H-space", lean := w!"HSpace", needs := [13] }]                                                   -- K0 + 15
 -- «SegC: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  -- (round 3: maps, subsets and points of spaces, and numbers of spaces)
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{LowerSemicontinuousWithinAt}", w!"Leanify.Types.LowerSemicontinuousWithinAtOf", [cls 13, cls 32 Q]), -- C0 + 0
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{UpperSemicontinuousWithinAt}", w!"Leanify.Types.UpperSemicontinuousWithinAtOf", [cls 13, cls 32 Q]), -- C0 + 1
+  (PQ ⟶ .prop, w!"\\operatorname{RightContinuous}", w!"Leanify.Types.IsRightContinuousMap", [cls 13, cls 32, cls 13 Q]), -- C0 + 2
+  (PQ ⟶ .prop, w!"\\operatorname{LeftContinuous}", w!"Leanify.Types.IsLeftContinuousMap", [cls 13, cls 32, cls 13 Q]),   -- C0 + 3
+  (PQ ⟶ .prop, w!"\\operatorname{Cadlag}", w!"Leanify.Types.IsCadlagMap", [cls 13, cls 32, cls 13 Q]),                   -- C0 + 4
+  (PQ ⟶ .prop, w!"\\operatorname{Caglad}", w!"Leanify.Types.IsCagladMap", [cls 13, cls 32, cls 13 Q]),                   -- C0 + 5
+  (SP ⟶ .prop, w!"\\operatorname{LocallyConstructible}", w!"Leanify.Types.IsLocallyConstructibleSet", [cls 13]),         -- C0 + 6
+  (SP ⟶ .prop, w!"\\operatorname{Clopenable}", w!"Leanify.Types.IsClopenableSet", [cls 13]),                             -- C0 + 7
+  (PQ ⟶ .prop, w!"\\operatorname{SeqContinuous}", w!"Leanify.Types.IsSeqContinuousMap", [cls 13, cls 13 Q]),            -- C0 + 8
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{LocallyLipschitzOn}", w!"Leanify.Types.LocallyLipschitzOnOf", [cls 196, cls 196 Q]), -- C0 + 9
+  (PQ ⟶ .prop, w!"\\operatorname{CompactMulSupport}", w!"Leanify.Types.HasCompactMulSupportOf", [cls 13, cls 1 Q]),     -- C0 + 10
+  (PQ ⟶ SP, w!"\\operatorname{mulTSupport}", w!"Leanify.Types.mulTSupportOf", [cls 13, cls 1 Q]),                       -- C0 + 11
+  (SP ⟶ SP, w!"\\operatorname{perfectKernel}", w!"Leanify.Types.perfectKernelOf", [cls 13]),                             -- C0 + 12
+  (SP, w!"\\operatorname{ClosedPoints}", w!"Leanify.Types.closedPointsOf", [cls 13]),                                    -- C0 + 13
+  (PQ ⟶ SP ⟶ P ⟶ P ⟶ .real, w!"\\operatorname{variationOnFromTo}", w!"Leanify.Types.variationOnFromToOf", [cls 34, cls 196 Q]), -- C0 + 14
+  (SP ⟶ .prop, w!"\\operatorname{HereditarilyLindelof}", w!"Leanify.Types.IsHereditarilyLindelofSet", [cls 13]),        -- C0 + 15
+  (SP ⟶ .prop, w!"\\operatorname{ScottOpen}", w!"Leanify.Types.IsScottOpenSet", [cls 222]),                              -- C0 + 16
+  (PQ ⟶ .prop, w!"\\operatorname{LocallyFiniteSupport}", w!"Leanify.Types.HasLocallyFiniteSupport", [cls 13, cls 7 Q]), -- C0 + 17
+  (SP ⟶ .real, w!"\\operatorname{infsep}", w!"Leanify.Types.infsepOf", [cls 196]),                                       -- C0 + 18
+  (PQ ⟶ P ⟶ Q, w!"\\operatorname{leftLim}", w!"Leanify.Types.leftLimOf", [cls 34, cls 13 Q]),                           -- C0 + 19
+  (PQ ⟶ P ⟶ Q, w!"\\operatorname{rightLim}", w!"Leanify.Types.rightLimOf", [cls 34, cls 13 Q]),                         -- C0 + 20
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{LocallyBoundedVariationOn}", w!"Leanify.Types.LocallyBoundedVariationOnOf", [cls 34, cls 196 Q]), -- C0 + 21
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Absorbs}", w!"Leanify.Types.AbsorbsOf", [cls 26, clsR 27]),                       -- C0 + 22
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{LocalExtr}", w!"Leanify.Types.IsLocalExtrOf", [cls 13, cls 32 Q]),                 -- C0 + 23
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{LocalMaxOn}", w!"Leanify.Types.IsLocalMaxOnOf", [cls 13, cls 32 Q]),         -- C0 + 24
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{LocalMinOn}", w!"Leanify.Types.IsLocalMinOnOf", [cls 13, cls 32 Q]),         -- C0 + 25
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{LocalExtrOn}", w!"Leanify.Types.IsLocalExtrOnOf", [cls 13, cls 32 Q]),       -- C0 + 26
+  (SP ⟶ P ⟶ .prop, w!"\\operatorname{LocallyClosedAt}", w!"Leanify.Types.IsLocallyClosedAtOf", [cls 13]),            -- C0 + 27
+  (.real ⟶ .prop, w!"\\operatorname{SmallIndDimLT}", w!"Leanify.Types.SmallInductiveDimLTOf", [cls 13]),                 -- C0 + 28
+  (.real ⟶ .prop, w!"\\operatorname{SmallIndDimLE}", w!"Leanify.Types.SmallInductiveDimLEOf", [cls 13]),                 -- C0 + 29
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{HasSeparatingCover}", w!"Leanify.Types.HasSeparatingCoverOf", [cls 13])]          -- C0 + 30
 -- «SegC: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"conditionally complete linearly ordered topological space" phrase!"conditionally complete linearly ordered topological spaces" [13, 200] "a topological space with a conditionally complete linear order (Mathlib `TopologicalSpace`, `ConditionallyCompleteLinearOrder`)",
+  kind phrase!"set with an extended distance" phrase!"sets with an extended distance" [K0 + 12] "a set with a function `edist` to `[0, ∞]` (Mathlib `EDist`)",
+  kind phrase!"ordered bornological set" phrase!"ordered bornological sets" [33, SegC2.K0 + 35] "a partially ordered set with a bornology (Mathlib `PartialOrder`, `Bornology`)",
+  kind phrase!"H-space" phrase!"H-spaces" [13, K0 + 15] "a topological space with a continuous multiplication that has a neutral element up to homotopy (Mathlib `HSpace`)"]
+/-- A phrase after a noun of types (`a space $X$ with continuous division`, `$X$ has
+continuous division`): the type has the class `c` too. -/
+def kindWith (p : Phrase) (c : Nat) (doc : String) : Modifier :=
+  { phrase := p, prenominal := false, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (cls c)) }
 -- «SegC: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  kindAdj phrase!"nonlindelöf" (K0 + 0) "`non-Lindelöf`, of a topological space: it is not Lindelöf (Mathlib `NonLindelofSpace`)",
+  kindAdj phrase!"nonlindelof" (K0 + 0) "(Mathlib `NonLindelofSpace`)",
+  kindWith phrase!"with the Tietze extension property" (K0 + 1) "of a topological space: every continuous map to it from a closed subset of a normal space extends to the whole space (Mathlib `TietzeExtension`)",
+  kindWith phrase!"with monotone convergence to suprema" (K0 + 2) "of an ordered topological space: a monotone family tends to its supremum (Mathlib `SupConvergenceClass`)",
+  kindWith phrase!"with monotone convergence to infima" (K0 + 3) "of an ordered topological space: an antitone family tends to its infimum (Mathlib `InfConvergenceClass`)",
+  kindWith phrase!"with neighbourhoods bounded above" (K0 + 4) "of an ordered topological space: every point has a neighbourhood bounded above (Mathlib `BoundedLENhdsClass`)",
+  kindWith phrase!"with neighborhoods bounded above" (K0 + 4) "(Mathlib `BoundedLENhdsClass`)",
+  kindWith phrase!"with neighbourhoods bounded below" (K0 + 5) "of an ordered topological space: every point has a neighbourhood bounded below (Mathlib `BoundedGENhdsClass`)",
+  kindWith phrase!"with neighborhoods bounded below" (K0 + 5) "(Mathlib `BoundedGENhdsClass`)",
+  kindWith phrase!"with open upper and lower closures" (K0 + 6) "of an ordered topological space: the upper and the lower closure of an open set are open (Mathlib `HasUpperLowerClosure`)",
+  kindWith phrase!"with the order bornology" (K0 + 7) "of an ordered set with a bornology: its bounded sets are those bounded above and below (Mathlib `IsOrderBornology`)",
+  kindWith phrase!"with continuous division" (K0 + 8) "of a group with a topology: `(x, y) ↦ x / y` is continuous (Mathlib `ContinuousDiv`)",
+  kindAdj phrase!"locally contractible" (K0 + 9) "of a topological space: in every neighbourhood of a point lies one whose inclusion is null-homotopic (Mathlib `LocallyContractibleSpace`)",
+  kindWith phrase!"with the Scott topology" (K0 + 11) "of an ordered topological space: its open sets are the upper sets that every directed set with a supremum in them meets (Mathlib `Topology.IsScott α Set.univ`)",
+  { phrase := phrase!"with the module topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 13) Q))),
+    doc := "of a module over a topological ring: a topology, the finest that makes addition and scalar multiplication continuous (Mathlib `IsModuleTopology R M`)" },
+  kindAdj phrase!"projective" (K0 + 14) "of a topological space: a projective object among compact Hausdorff spaces, continuous maps to the target of a continuous surjection lift along it (Mathlib `CompactT2.Projective`)",
+  kindAdj phrase!"delta-generated" (K0 + 10) "of a topological space: its topology is generated by the continuous maps from the spaces `ℝⁿ` (Mathlib `DeltaGeneratedSpace`)",
+  kindNum phrase!"of small inductive dimension less than $v$" (.app (.constAt (C0 + 28) [P]) (.loc 1))
+    "of a topological space: empty below `0`, below `n + 1` with a basis of open sets whose frontiers are below `n` (Mathlib `HasSmallInductiveDimensionLT X n`, `n` a natural number)",
+  kindNum phrase!"of small inductive dimension at most $v$" (.app (.constAt (C0 + 29) [P]) (.loc 1))
+    "of a topological space: of small inductive dimension less than `n + 1` (Mathlib `HasSmallInductiveDimensionLE X n`, `n` a natural number)"]
 -- «SegC: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  -- (nouns, not adjectives: the words are an adjective of spaces too)
+  subsetNoun phrase!"hereditarily lindelöf set" phrase!"hereditarily lindelöf sets" (k1 (C0 + 15)) "of a topological space: every subset of it is Lindelöf (Mathlib `IsHereditarilyLindelof`)",
+  subsetNoun phrase!"hereditarily lindelof set" phrase!"hereditarily lindelof sets" (k1 (C0 + 15)) "(Mathlib `IsHereditarilyLindelof`)",
+  subsetNoun phrase!"hereditarily lindelöf subset" phrase!"hereditarily lindelöf subsets" (k1 (C0 + 15)) "(Mathlib `IsHereditarilyLindelof`)",
+  subsetNoun phrase!"hereditarily lindelof subset" phrase!"hereditarily lindelof subsets" (k1 (C0 + 15)) "(Mathlib `IsHereditarilyLindelof`)"]
 -- «SegC: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  { phrase := phrase!"lower semicontinuous at $v$ within $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 0) f a) x,
+    doc := "of a map from a topological space to an ordered set, a point and a set of its domain (Mathlib `LowerSemicontinuousWithinAt`)" },
+  { phrase := phrase!"upper semicontinuous at $v$ within $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 1) f a) x,
+    doc := "of a map from a topological space to an ordered set, a point and a set of its domain (Mathlib `UpperSemicontinuousWithinAt`)" },
+  mapAdj phrase!"right-continuous" (kk1 (C0 + 2)) "of a map from an ordered topological space to a topological space: continuous at every point within the points above it (Mathlib `IsRightContinuous`)",
+  mapAdj phrase!"right continuous" (kk1 (C0 + 2)) "(Mathlib `IsRightContinuous`)",
+  mapAdj phrase!"left-continuous" (kk1 (C0 + 3)) "of a map from an ordered topological space to a topological space: continuous at every point within the points below it (Mathlib `IsLeftContinuous`)",
+  mapAdj phrase!"left continuous" (kk1 (C0 + 3)) "(Mathlib `IsLeftContinuous`)",
+  mapAdj phrase!"càdlàg" (kk1 (C0 + 4)) "of a map from an ordered topological space: right-continuous with left limits (Mathlib `IsCadlag`)",
+  mapAdj phrase!"cadlag" (kk1 (C0 + 4)) "(Mathlib `IsCadlag`)",
+  mapAdj phrase!"càglàd" (kk1 (C0 + 5)) "of a map from an ordered topological space: left-continuous with right limits (Mathlib `IsCaglad`)",
+  mapAdj phrase!"caglad" (kk1 (C0 + 5)) "(Mathlib `IsCaglad`)",
+  preS phrase!"locally constructible" (k1 (C0 + 6)) "of a subset of a topological space: every point has an open neighbourhood in which it is constructible (Mathlib `Topology.IsLocallyConstructible`)",
+  preS phrase!"clopenable" (k1 (C0 + 7)) "of a subset of a topological space: a finer Polish topology makes it clopen (Mathlib `PolishSpace.IsClopenable`)",
+  mapAdj phrase!"sequentially continuous" (kk1 (C0 + 8)) "of a map between topological spaces: it maps convergent sequences to convergent sequences with the image of the limit (Mathlib `SeqContinuous`)",
+  { phrase := phrase!"locally Lipschitz on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 9) f s,
+    doc := "of a map between (pseudo)metric spaces and a set of its domain: Lipschitz on a neighbourhood in the set of each of its points (Mathlib `LocallyLipschitzOn`)" },
+  { phrase := phrase!"with compact multiplicative support", prenominal := false, ty := PQ, pred := mapP (kk1 (C0 + 10)),
+    doc := "of a map on a topological space to a set with a `1`: the closure of the points where it is not `1` is compact (Mathlib `HasCompactMulSupport`)" },
+  preS phrase!"scott-open" (k1 (C0 + 16)) "of a subset of an omega-complete partial order: its indicator is omega-Scott continuous (Mathlib `Scott.IsOpen`)",
+  { phrase := phrase!"with locally finite support", prenominal := false, ty := PQ, pred := mapP (kk1 (C0 + 17)),
+    doc := "of a map on a topological space to a set with a `0`: every point has a neighbourhood in which it is `0` outside a finite set (Mathlib `LocallyFiniteSupport`)" },
+  { phrase := phrase!"of locally bounded variation on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 21) f s,
+    doc := "of a map from a linearly ordered set to a (pseudo)metric space and a set of its domain: of bounded variation on the part of the set between any two of its points (Mathlib `LocallyBoundedVariationOn`)" },
+  { phrase := phrase!"absorbed by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT SP (fun _ => tt) fun b => k2 (C0 + 22) a b,
+    doc := "of two subsets of a real normed space: the first lies in `c • A` for all scalars `c` of large norm, `A` the second (Mathlib `Absorbs ℝ A B`)" },
+  { phrase := phrase!"locally closed at $v$", prenominal := false, ty := SP,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun s => k2 (C0 + 27) s x,
+    doc := "of a subset of a topological space and a point: near the point it is the trace of a closed set (Mathlib `IsLocallyClosedAt`)" },
+  { phrase := phrase!"with a separating cover from $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 30) s t,
+    doc := "of two subsets of a topological space: countably many open sets whose closures miss the second cover the first (Mathlib `HasSeparatingCover`)" },
+  { phrase := phrase!"with a local extremum at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 23) f x,
+    doc := "of a map from a topological space to an ordered set and a point: a local minimum or a local maximum there (Mathlib `IsLocalExtr`)" },
+  { phrase := phrase!"with a local maximum at $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 24) f a) x,
+    doc := "of a map from a topological space to an ordered set, a point and a set: near the point, its values on the set are at most the value there (Mathlib `IsLocalMaxOn`)" },
+  { phrase := phrase!"with a local minimum at $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 25) f a) x,
+    doc := "of a map from a topological space to an ordered set, a point and a set: near the point, its values on the set are at least the value there (Mathlib `IsLocalMinOn`)" },
+  { phrase := phrase!"with a local extremum at $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 26) f a) x,
+    doc := "of a map from a topological space to an ordered set, a point and a set: a local minimum or maximum on the set there (Mathlib `IsLocalExtrOn`)" }]
 -- «SegC: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"multiplicative topological support of $v$", ty := PQ ⟶ SP, value := .constAt (C0 + 11) [P, Q],
+    doc := "of a map on a topological space to a set with a `1`: the closure of the points where it is not `1` (Mathlib `mulTSupport`)" },
+  { name := phrase!"perfect kernel of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 12) [P],
+    doc := "of a subset of a topological space: the intersection of its iterated derived sets, its largest perfect part when it is closed (Mathlib `CantorBendixson.perfectKernel`)" },
+  { name := phrase!"set of closed points of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 13),
+    doc := "of a topological space: the points `x` with `{x}` closed (Mathlib `closedPoints`)" },
+  { name := phrase!"infimum separation of $v$", ty := SP ⟶ .real, value := .constAt (C0 + 18) [P],
+    doc := "of a subset of an extended (pseudo)metric space: the infimum of the distances between two distinct points of it, `0` for fewer than two points (Mathlib `Set.infsep`)" },
+  { name := phrase!"left limit of $v$ at $v$", ty := PQ ⟶ P ⟶ Q, value := .constAt (C0 + 19) [P, Q],
+    doc := "of a map from a linearly ordered set to a topological space and a point: its limit from the left, or its value where there is none (Mathlib `Function.leftLim`)" },
+  { name := phrase!"right limit of $v$ at $v$", ty := PQ ⟶ P ⟶ Q, value := .constAt (C0 + 20) [P, Q],
+    doc := "of a map from a linearly ordered set to a topological space and a point: its limit from the right, or its value where there is none (Mathlib `Function.rightLim`)" },
+  { name := phrase!"variation of $v$ on $v$ from $v$ to $v$", ty := PQ ⟶ SP ⟶ P ⟶ P ⟶ .real, value := .constAt (C0 + 14) [P, Q],
+    doc := "of a map from a linearly ordered set to a (pseudo)metric space, a set and two points: the variation of the map on the part of the set between them, negative when the second is below the first (Mathlib `variationOnFromTo`)" }]
 -- «SegC: notations»
 def methods : List Method := []
 end SegC

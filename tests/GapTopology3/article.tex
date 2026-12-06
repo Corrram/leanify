@@ -1,0 +1,130 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): semicontinuity within a set, one-sided continuity, local extrema, supports, perfect kernels, closed points and properties of topological and ordered spaces.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Maps, subsets and points of spaces}
+
+\begin{lemma}\label{lsc-within}
+Let $X$ be a topological space, let $Y$ be a partially ordered set, let $f\colon X\to Y$ be a map, let $A\subseteq X$ and let $a\in X$. If $f$ is lower semicontinuous at $a$, then $f$ is lower semicontinuous at $a$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{usc-within}
+Let $X$ be a topological space, let $Y$ be a partially ordered set, let $f\colon X\to Y$ be a map, let $A\subseteq X$ and let $a\in X$. If $f$ is upper semicontinuous at $a$, then $f$ is upper semicontinuous at $a$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{continuous-right}
+Let $X$ be a linearly ordered topological space, let $Y$ be a topological space and let $f\colon X\to Y$ be a continuous map. Then $f$ is right-continuous.
+\end{lemma}
+
+\begin{lemma}\label{continuous-left}
+Let $X$ be a linearly ordered topological space, let $Y$ be a topological space and let $f\colon X\to Y$ be a continuous map. Then $f$ is left-continuous.
+\end{lemma}
+
+\begin{lemma}\label{cadlag-right}
+Let $X$ be a linearly ordered topological space, let $Y$ be a topological space and let $f\colon X\to Y$ be a càdlàg map. Then $f$ is right-continuous.
+\end{lemma}
+
+\begin{lemma}\label{caglad-left}
+Let $X$ be a linearly ordered topological space, let $Y$ be a topological space and let $f\colon X\to Y$ be a càglàd map. Then $f$ is left-continuous.
+\end{lemma}
+
+\begin{lemma}\label{continuous-seq}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a continuous map. Then $f$ is sequentially continuous.
+\end{lemma}
+
+\begin{lemma}\label{lipschitz-on}
+Let $X$ and $Y$ be metric spaces, let $f\colon X\to Y$ be a map and let $A\subseteq X$. If $f$ is locally Lipschitz, then $f$ is locally Lipschitz on $A$.
+\end{lemma}
+
+\begin{lemma}\label{compact-mul-support}
+Let $X$ be a compact space, let $Y$ be a monoid and let $f\colon X\to Y$ be a map. Then $f$ has compact multiplicative support.
+\end{lemma}
+
+\begin{lemma}\label{mul-tsupport-closed}
+Let $X$ be a topological space, let $Y$ be a monoid and let $f\colon X\to Y$ be a map. Then the multiplicative topological support of $f$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{local-extr-on}
+Let $X$ be a topological space, let $Y$ be a partially ordered set, let $f\colon X\to Y$ be a map, let $A\subseteq X$ and let $a\in X$. If $f$ has a local extremum at $a$, then $f$ has a local extremum at $a$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{local-max-on-mono}
+Let $X$ be a topological space, let $Y$ be a partially ordered set, let $f\colon X\to Y$ be a map, let $A,B\subseteq X$ and let $a\in X$. If $f$ has a local maximum at $a$ on $A$ and $B\subseteq A$, then $f$ has a local maximum at $a$ on $B$.
+\end{lemma}
+
+\begin{lemma}\label{local-min-on-mono}
+Let $X$ be a topological space, let $Y$ be a partially ordered set, let $f\colon X\to Y$ be a map, let $A,B\subseteq X$ and let $a\in X$. If $f$ has a local minimum at $a$ on $A$ and $B\subseteq A$, then $f$ has a local minimum at $a$ on $B$.
+\end{lemma}
+
+\begin{lemma}\label{local-max-extr}
+Let $X$ be a topological space, let $Y$ be a partially ordered set, let $f\colon X\to Y$ be a map, let $A\subseteq X$ and let $a\in X$. If $f$ has a local maximum at $a$ on $A$, then $f$ has a local extremum at $a$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{left-lim-le}
+Let $X$ be a linearly ordered set, let $Y$ be a conditionally complete linearly ordered topological space carrying the order topology, let $f\colon X\to Y$ be a monotone map and let $a\in X$. Then the left limit of $f$ at $a$ is at most $f(a)$.
+\end{lemma}
+
+\begin{lemma}\label{le-right-lim}
+Let $X$ be a linearly ordered set, let $Y$ be a conditionally complete linearly ordered topological space carrying the order topology, let $f\colon X\to Y$ be a monotone map and let $a\in X$. Then $f(a)$ is at most the right limit of $f$ at $a$.
+\end{lemma}
+
+\begin{lemma}\label{bounded-variation-mono}
+Let $X$ be a linearly ordered set, let $Y$ be a metric space, let $f\colon X\to Y$ be a map and let $A,B\subseteq X$. If $f$ is of locally bounded variation on $A$ and $B\subseteq A$, then $f$ is of locally bounded variation on $B$.
+\end{lemma}
+
+\begin{lemma}\label{variation-self}
+Let $X$ be a linearly ordered set, let $Y$ be a metric space, let $f\colon X\to Y$ be a map, let $A\subseteq X$ and let $a\in X$. Then the variation of $f$ on $A$ from $a$ to $a$ is equal to $0$.
+\end{lemma}
+
+\begin{lemma}\label{locally-finite-support}
+Let $X$ be a topological space, let $Y$ be an additive monoid and let $f\colon X\to Y$ be a map with finite support. Then $f$ has locally finite support.
+\end{lemma}
+
+\begin{lemma}\label{locally-constructible}
+Let $X$ be a topological space and let $A\subseteq X$ be constructible. Then $A$ is locally constructible.
+\end{lemma}
+
+\begin{lemma}\label{clopenable}
+Let $X$ be a Polish space and let $A\subseteq X$ be closed. Then $A$ is clopenable.
+\end{lemma}
+
+\begin{lemma}\label{perfect-kernel-subset}
+Let $X$ be a topological space and let $A\subseteq X$. Then the perfect kernel of $A$ is a subset of $A$.
+\end{lemma}
+
+\begin{lemma}\label{perfect-kernel-closed}
+Let $X$ be a topological space and let $A\subseteq X$ be closed. Then the perfect kernel of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{hereditarily-lindelof}
+Let $X$ be a topological space and let $A\subseteq X$ be a hereditarily Lindelöf set. Let $B\subseteq A$. Then $B$ is a hereditarily Lindelöf set.
+\end{lemma}
+
+\begin{lemma}\label{scott-open-upper}
+Let $X$ be an omega-complete partial order and let $A\subseteq X$ be Scott-open. Then $A$ is an upper set.
+\end{lemma}
+
+\begin{lemma}\label{infsep-nonneg}
+Let $X$ be a metric space and let $A\subseteq X$. Then the infimum separation of $A$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{absorbs-mono}
+Let $X$ be a real normed space and let $A,B,C\subseteq X$. If $C$ is absorbed by $A$ and $A\subseteq B$, then $C$ is absorbed by $B$.
+\end{lemma}
+
+\begin{lemma}\label{locally-closed-at}
+Let $X$ be a topological space, let $A\subseteq X$ be closed and let $x\in X$. Then $A$ is locally closed at $x$.
+\end{lemma}
+
+\begin{lemma}\label{separating-cover-mono}
+Let $X$ be a topological space and let $A,B,C\subseteq X$. If $A$ has a separating cover from $B$ and $C\subseteq A$, then $C$ has a separating cover from $B$.
+\end{lemma}
+
+\end{document}

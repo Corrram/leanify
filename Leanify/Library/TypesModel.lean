@@ -379,6 +379,29 @@ import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.Topology.Order.Cadlag
+import Mathlib.Topology.Algebra.Support
+import Mathlib.Topology.CantorBendixson
+import Mathlib.Topology.TietzeExtension
+import Mathlib.Topology.Order.MonotoneConvergence
+import Mathlib.Topology.Order.LiminfLimsup
+import Mathlib.Topology.Algebra.Order.UpperLower
+import Mathlib.Topology.Order.Bornology
+import Mathlib.Topology.Algebra.Group.Defs
+import Mathlib.Topology.Compactness.DeltaGeneratedSpace
+import Mathlib.Topology.SmallInductiveDimension
+import Mathlib.Topology.MetricSpace.Infsep
+import Mathlib.Topology.Order.LeftRightLim
+import Mathlib.Topology.EMetricSpace.BoundedVariation
+import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+import Mathlib.Topology.LocallyClosed
+import Mathlib.Topology.Order.ScottTopology
+import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Topology.Homotopy.HSpaces
+import Mathlib.Topology.Order.LocalExtr
+import Mathlib.Topology.Semicontinuity.Defs
+import Mathlib.Topology.LocallyFinsupp
+import Mathlib.Topology.OmegaCompletePartialOrder
 -- (the imports of segment C are written above this line; nothing else is written here)
 -- «SegD: imports» (after this line)
 import Mathlib.FieldTheory.Differential.Basic
@@ -1472,6 +1495,57 @@ abbrev IsStrictConvexSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set �
 abbrev IsBalancedSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := Balanced ℝ s
 abbrev IsAbsorbentSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := Absorbent ℝ s
 noncomputable abbrev gaugeOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) (x : α) : ℝ := gauge s x
+-- (round 3: maps, subsets and points of spaces, numbers of spaces, and properties of spaces
+-- that Mathlib states as definitions or with a universe for other types, as classes)
+abbrev LowerSemicontinuousWithinAtOf {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) (s : Set α) (x : α) : Prop :=
+  LowerSemicontinuousWithinAt f s x
+abbrev UpperSemicontinuousWithinAtOf {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) (s : Set α) (x : α) : Prop :=
+  UpperSemicontinuousWithinAt f s x
+abbrev IsRightContinuousMap {α β : Type} [TopologicalSpace α] [Preorder α] [TopologicalSpace β] (f : α → β) : Prop :=
+  IsRightContinuous f
+abbrev IsLeftContinuousMap {α β : Type} [TopologicalSpace α] [Preorder α] [TopologicalSpace β] (f : α → β) : Prop :=
+  IsLeftContinuous f
+abbrev IsCadlagMap {α β : Type} [TopologicalSpace α] [Preorder α] [TopologicalSpace β] (f : α → β) : Prop := IsCadlag f
+abbrev IsCagladMap {α β : Type} [TopologicalSpace α] [Preorder α] [TopologicalSpace β] (f : α → β) : Prop := IsCaglad f
+abbrev IsLocallyConstructibleSet [TopologicalSpace α] (s : Set α) : Prop := Topology.IsLocallyConstructible s
+abbrev IsClopenableSet [TopologicalSpace α] (s : Set α) : Prop := PolishSpace.IsClopenable s
+abbrev IsSeqContinuousMap {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := SeqContinuous f
+abbrev LocallyLipschitzOnOf {α β : Type} [PseudoEMetricSpace α] [PseudoEMetricSpace β] (f : α → β) (s : Set α) : Prop :=
+  LocallyLipschitzOn s f
+abbrev HasCompactMulSupportOf {α β : Type} [TopologicalSpace α] [One β] (f : α → β) : Prop := HasCompactMulSupport f
+abbrev mulTSupportOf {α β : Type} [TopologicalSpace α] [One β] (f : α → β) : Set α := mulTSupport f
+abbrev perfectKernelOf [TopologicalSpace α] (s : Set α) : Set α := CantorBendixson.perfectKernel s
+abbrev closedPointsOf [TopologicalSpace α] : Set α := closedPoints α
+noncomputable abbrev variationOnFromToOf {α β : Type} [LinearOrder α] [PseudoEMetricSpace β] (f : α → β) (s : Set α)
+    (a b : α) : ℝ :=
+  variationOnFromTo f s a b
+abbrev IsHereditarilyLindelofSet [TopologicalSpace α] (s : Set α) : Prop := IsHereditarilyLindelof s
+abbrev IsScottOpenSet [OmegaCompletePartialOrder α] (s : Set α) : Prop := Scott.IsOpen α s
+abbrev HasLocallyFiniteSupport {α β : Type} [TopologicalSpace α] [Zero β] (f : α → β) : Prop := LocallyFiniteSupport f
+noncomputable abbrev infsepOf [PseudoEMetricSpace α] (s : Set α) : ℝ := Set.infsep s
+noncomputable abbrev leftLimOf {α β : Type} [LinearOrder α] [TopologicalSpace β] (f : α → β) (a : α) : β :=
+  Function.leftLim f a
+noncomputable abbrev rightLimOf {α β : Type} [LinearOrder α] [TopologicalSpace β] (f : α → β) (a : α) : β :=
+  Function.rightLim f a
+abbrev LocallyBoundedVariationOnOf {α β : Type} [LinearOrder α] [PseudoEMetricSpace β] (f : α → β) (s : Set α) : Prop :=
+  LocallyBoundedVariationOn f s
+abbrev AbsorbsOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s t : Set α) : Prop := Absorbs ℝ s t
+abbrev IsLocalExtrOf {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) (a : α) : Prop := IsLocalExtr f a
+abbrev IsLocalMaxOnOf {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) (s : Set α) (a : α) : Prop :=
+  IsLocalMaxOn f s a
+abbrev IsLocalMinOnOf {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) (s : Set α) (a : α) : Prop :=
+  IsLocalMinOn f s a
+abbrev IsLocalExtrOnOf {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) (s : Set α) (a : α) : Prop :=
+  IsLocalExtrOn f s a
+abbrev IsLocallyClosedAtOf [TopologicalSpace α] (s : Set α) (x : α) : Prop := IsLocallyClosedAt s x
+abbrev HasSeparatingCoverOf [TopologicalSpace α] (s t : Set α) : Prop := HasSeparatingCover s t
+abbrev SmallInductiveDimLTOf (α : Type) [TopologicalSpace α] (n : ℝ) : Prop := HasSmallInductiveDimensionLT α ⌊n⌋₊
+abbrev SmallInductiveDimLEOf (α : Type) [TopologicalSpace α] (n : ℝ) : Prop := HasSmallInductiveDimensionLE α ⌊n⌋₊
+class HasTietzeExtension (α : Type) [TopologicalSpace α] : Prop where out : TietzeExtension.{0} α
+class IsLocallyContractibleSpace (α : Type) [TopologicalSpace α] : Prop where out : LocallyContractibleSpace α
+class IsDeltaGeneratedSpace (α : Type) [TopologicalSpace α] : Prop where out : DeltaGeneratedSpace α
+class IsScottTopology (α : Type) [Preorder α] [TopologicalSpace α] : Prop where out : Topology.IsScott α Set.univ
+class IsCompactT2Projective (α : Type) [TopologicalSpace α] : Prop where out : CompactT2.Projective α
 
 -- (end of segment C)
 

@@ -1443,6 +1443,18 @@ name = "GapConvex"
 srcDir = "tests"
 globs = ["GapConvex.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Topology, round 3: maps, subsets and properties of spaces.
+name = "GapTopology3"
+srcDir = "tests"
+globs = ["GapTopology3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Properties of spaces, round 3.
+name = "GapSpaces3"
+srcDir = "tests"
+globs = ["GapSpaces3.+"]
+
 # (end of segment C)
 # «SegD: test articles» (after this line)
 [[lean_lib]]
