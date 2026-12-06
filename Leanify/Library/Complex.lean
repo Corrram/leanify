@@ -84,6 +84,8 @@ def slitPlane : Nat := 38
 def upperHalfPlane : Nat := 39
 def gammaR : Nat := 40
 def gammaC : Nat := 41
+def digamma : Nat := 42
+def cpow : Nat := 43
 end Const
 open Const in
 
@@ -96,7 +98,7 @@ def vocab : Vocab where
     (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ .prop, (C ⟶ .prop) ⟶ .prop,
     (C ⟶ C) ⟶ C ⟶ C ⟶ .prop, (C ⟶ C) ⟶ .prop, C ⟶ C, C ⟶ .prop, C ⟶ C, C ⟶ C,
     C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ .real, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C,
-    C ⟶ .prop, C ⟶ .prop, C ⟶ C, C ⟶ C]
+    C ⟶ .prop, C ⟶ .prop, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C ⟶ C]
   constNames := [w!"", w!"+", w!"-", w!"\\cdot", w!"/", w!"-", w!"^", w!"\\lvert #\\rvert",
     w!"\\overline{#}", w!"\\operatorname{Re}(#)", w!"\\operatorname{Im}(#)", w!"\\exp(#)",
     w!"\\mathrm{i}", w!"\\sum", w!"\\prod", w!"\\operatorname{Entire}", w!"\\operatorname{Holomorphic}",
@@ -104,7 +106,8 @@ def vocab : Vocab where
     w!"\\operatorname{HasDerivAt}", w!"\\operatorname{Polynomial}", w!"\\zeta(#)", w!"\\operatorname{NontrivialZero}",
     w!"\\cos(#)", w!"\\sin(#)", w!"\\cosh(#)", w!"\\sinh(#)", w!"\\tanh(#)", w!"\\tan(#)",
     w!"\\arg(#)", w!"\\log(#)", w!"\\cot(#)", w!"\\arctan(#)", w!"\\Lambda(#)", w!"\\theta(#)", w!"\\operatorname{sqrt}(#)",
-    w!"\\operatorname{SlitPlane}", w!"\\operatorname{UpperHalfPlane}", w!"\\Gamma_{\\mathbb{R}}(#)", w!"\\Gamma_{\\mathbb{C}}(#)"]
+    w!"\\operatorname{SlitPlane}", w!"\\operatorname{UpperHalfPlane}", w!"\\Gamma_{\\mathbb{R}}(#)", w!"\\Gamma_{\\mathbb{C}}(#)",
+    w!"\\psi(#)", w!"\\operatorname{cpow}(#1,#2)"]
   constLean := [w!"Leanify.Complex.Lean.ofReal", w!"Leanify.Complex.Lean.add", w!"Leanify.Complex.Lean.sub",
     w!"Leanify.Complex.Lean.mul", w!"Leanify.Complex.Lean.div", w!"Leanify.Complex.Lean.neg",
     w!"Leanify.Complex.powNat", w!"Leanify.Complex.Lean.abs", w!"Leanify.Complex.Lean.conj",
@@ -117,7 +120,7 @@ def vocab : Vocab where
     w!"Complex.arg", w!"Complex.log", w!"Complex.cot", w!"Leanify.Complex.arctanC",
     w!"Leanify.Complex.completedZeta", w!"Leanify.Complex.jacobiThetaC", w!"Leanify.Complex.sqrtC",
     w!"Leanify.Complex.InSlitPlane", w!"Leanify.Complex.InUpperHalfPlane", w!"Leanify.Complex.gammaRC",
-    w!"Leanify.Complex.gammaCC"]
+    w!"Leanify.Complex.gammaCC", w!"Leanify.Complex.digammaC", w!"Leanify.Complex.cpowC"]
   typeLean := [(w!"Complex", w!"Leanify.Complex.Lean.zero")]
   modules := [w!"Leanify.Library.ComplexModel"]
   nouns := [
@@ -262,7 +265,13 @@ def vocab : Vocab where
     { name := phrase!"complex Gamma factor at $v$", ty := C ⟶ C, value := .const gammaC,
       doms := [some (close <| lamT C (fun _ => tt) fun s => allR fun n =>
         imp (isNat n) (not (eq s (app (const ofReal) (Build.neg n)))))],
-      doc := "Deligne's archimedean factor `2 (2π)^{-s} Γ(s)`, for `s ≠ 0, -1, -2, …` (Mathlib `Complex.Gammaℂ`)" }]
+      doc := "Deligne's archimedean factor `2 (2π)^{-s} Γ(s)`, for `s ≠ 0, -1, -2, …` (Mathlib `Complex.Gammaℂ`)" },
+    { name := phrase!"digamma function at $v$", ty := C ⟶ C, value := .const digamma,
+      doms := [some (close <| lamT C (fun _ => tt) fun s => allR fun n =>
+        imp (isNat n) (not (eq s (app (const ofReal) (Build.neg n)))))],
+      doc := "`ψ(s) = Γ'(s)/Γ(s)`, for `s ≠ 0, -1, -2, …` (Mathlib `Complex.digamma`)" },
+    { name := phrase!"principal value of $v$ to the power $v$", ty := C ⟶ C ⟶ C, value := .const cpow,
+      doc := "`z^w = exp(w log z)` for `z ≠ 0`, `0^0 = 1`, `0^w = 0` (Mathlib `Complex.cpow`)" }]
   symbols := [
     { sym := w!"\\mathbb{C}", ty := C, doc := "the complex numbers (Mathlib `ℂ`), as a domain" },
     { sym := w!"\\mathrm{i}", ty := C, const := some I, doc := "the imaginary unit (Mathlib `Complex.I`)" }]

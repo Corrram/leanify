@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:2ce8933314abe531`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:2610156c83257ccf`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 22 read from the article: 0 derived in the text from the claims they cite, 22 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
-- **Definitions:** 2, of which 2 are shown to be well defined.
+- **Claims:** 24 read from the article: 0 derived in the text from the claims they cite, 24 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Definitions:** 3, of which 3 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 28 of 28 are read. Of the 26 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 31 of 31 are read. Of the 28 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -35,6 +35,8 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:2ce8933314abe531`, e
 | lemma `upper-half-plane` | 101 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `gamma-real-one` | 105 | 1 of 1 | 1 | 1 companion proof | no proof |  |
 | lemma `gamma-complex-one` | 109 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `digamma-one` | 115 | 1 of 1 | 1 | 1 companion proof | no proof |  |
+| lemma `cpow-one` | 119 | 1 of 1 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

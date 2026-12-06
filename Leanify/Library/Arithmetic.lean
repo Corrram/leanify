@@ -63,6 +63,8 @@ def padicValZ : Nat := 39
 def padicValQ : Nat := 40
 def padicNormQ : Nat := 41
 def intSqrt : Nat := 42
+def intLog : Nat := 43
+def intClog : Nat := 44
 end Const
 open Const
 
@@ -141,7 +143,7 @@ def vocab : Vocab where
     .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .real ⟶ .prop, .real ⟶ .real ⟶ .prop,
     .real ⟶ .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real,
     .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
-    .real ⟶ .real ⟶ .real, .real ⟶ .real]
+    .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real]
   constNames := [w!"\\varphi", w!"\\mu", w!"\\tau", w!"\\sigma_{#1}(#2)", w!"\\pi", w!"\\operatorname{p}",
     w!"\\omega", w!"\\Omega", w!"\\nu_{#1}(#2)", w!"\\operatorname{ord}_{#2}(#1)", w!"\\operatorname{s}_{#1}(#2)",
     w!"\\operatorname{primorial}(#)", w!"\\left(\\frac{#1}{#2}\\right)", w!"\\operatorname{A}(#1,#2)",
@@ -153,7 +155,8 @@ def vocab : Vocab where
     w!"\\operatorname{AlmostPrime}(#1,#2)", w!"\\operatorname{FundamentalDiscr}", w!"\\operatorname{hyperop}",
     w!"\\operatorname{pair}(#1,#2)", w!"\\operatorname{LL}", w!"\\operatorname{size}", w!"\\operatorname{unpair}_{1}",
     w!"\\operatorname{unpair}_{2}", w!"\\nu^{\\mathbb{Z}}_{#1}(#2)", w!"\\nu^{\\mathbb{Q}}_{#1}(#2)",
-    w!"\\lvert #2\\rvert_{#1}", w!"\\operatorname{isqrt}"]
+    w!"\\lvert #2\\rvert_{#1}", w!"\\operatorname{isqrt}", w!"\\lfloor\\log_{#1}(#2)\\rfloor",
+    w!"\\lceil\\log_{#1}(#2)\\rceil"]
   constLean := [w!"Leanify.Arithmetic.totient", w!"Leanify.Arithmetic.moebius",
     w!"Leanify.Arithmetic.numDivisors", w!"Leanify.Arithmetic.sigma", w!"Leanify.Arithmetic.primeCounting",
     w!"Leanify.Arithmetic.nthPrime", w!"Leanify.Arithmetic.omega", w!"Leanify.Arithmetic.bigOmega",
@@ -168,7 +171,8 @@ def vocab : Vocab where
     w!"Leanify.Arithmetic.IsFundamentalDiscriminant", w!"Leanify.Arithmetic.hyperop", w!"Leanify.Arithmetic.pair",
     w!"Leanify.Arithmetic.lucasLehmer", w!"Leanify.Arithmetic.bitLength", w!"Leanify.Arithmetic.unpairFst",
     w!"Leanify.Arithmetic.unpairSnd", w!"Leanify.Arithmetic.padicValZ", w!"Leanify.Arithmetic.padicValQ",
-    w!"Leanify.Arithmetic.padicNormQ", w!"Leanify.Arithmetic.intSqrt"]
+    w!"Leanify.Arithmetic.padicNormQ", w!"Leanify.Arithmetic.intSqrt", w!"Leanify.Arithmetic.intLog",
+    w!"Leanify.Arithmetic.intClog"]
   modules := [w!"Leanify.Library.ArithmeticModel"]
   nouns := [
     noun phrase!"perfect number" phrase!"perfect numbers" perfect
@@ -299,6 +303,12 @@ def vocab : Vocab where
     of2 phrase!"$v$-adic norm of $v$" (.const padicNormQ) (some Numbers.prime) (some rational)
       "`p^{-v_p(q)}` of a rational number `q`, `0` at `0` (Mathlib `padicNorm`)",
     of1 phrase!"integer square root of $v$" (.const intSqrt) natDom
-      "`⌊√n⌋`, the largest `r` with `r² ≤ n` (Mathlib `Int.sqrt`)"]
+      "`⌊√n⌋`, the largest `r` with `r² ≤ n` (Mathlib `Int.sqrt`)",
+    of2 phrase!"floor logarithm of $v$ to the base $v$" (close <| lamR fun x => lamR fun b => app2 (const intLog) b x)
+      (some (predR fun x => lt (num 0) x)) baseDom
+      "`⌊log_b x⌋` of a real number `x > 0`: the largest integer `k` with `b^k ≤ x` (Mathlib `Int.log b x`)",
+    of2 phrase!"ceiling logarithm of $v$ to the base $v$" (close <| lamR fun x => lamR fun b => app2 (const intClog) b x)
+      (some (predR fun x => lt (num 0) x)) baseDom
+      "`⌈log_b x⌉` of a real number `x > 0`: the least integer `k` with `x ≤ b^k` (Mathlib `Int.clog b x`)"]
 
 end Leanify.Arithmetic

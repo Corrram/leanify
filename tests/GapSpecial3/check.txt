@@ -30,7 +30,11 @@ tests/GapSpecial3/article.tex:105:1: info: claim 20: \Gamma_{\mathbb{R}}(1)=1
 tests/GapSpecial3/article.tex:105:1: info: claim 20 is meaningful if: \forall y\in \mathbb{R},\ y\in \mathbb{N}\Rightarrow \neg (1=-(2\,y))
 tests/GapSpecial3/article.tex:109:1: info: claim 21: \Gamma_{\mathbb{C}}(1)=\frac{1}{\pi}
 tests/GapSpecial3/article.tex:109:1: info: claim 21 is meaningful if: (\forall y\in \mathbb{R},\ y\in \mathbb{N}\Rightarrow \neg (1=-y))\land \neg (\pi=0)
-tests/GapSpecial3/article.tex: 2 definitions, 22 claims
-  text: 2 compiled, 0 failed, 0 prose (of 2)
-  results: 26 compiled, 0 failed, 0 prose (of 26)
-  all: 28 compiled, 0 failed, 0 prose (of 28)
+tests/GapSpecial3/article.tex:112:1: info: defines \@n2 (n2)
+tests/GapSpecial3/article.tex:115:1: info: claim 22: \psi(1)=-\@n2
+tests/GapSpecial3/article.tex:115:1: info: claim 22 is meaningful if: \forall y\in \mathbb{R},\ y\in \mathbb{N}\Rightarrow \neg (1=-y)
+tests/GapSpecial3/article.tex:119:1: info: claim 23: \forall x\in \mathbb{C},\ \operatorname{cpow}(x,1)=x
+tests/GapSpecial3/article.tex: 3 definitions, 24 claims
+  text: 3 compiled, 0 failed, 0 prose (of 3)
+  results: 28 compiled, 0 failed, 0 prose (of 28)
+  all: 31 compiled, 0 failed, 0 prose (of 31)

@@ -10,7 +10,7 @@
 % exponents, Liouville numbers with an exponent, Stirling's sequence, Wallis' product and the
 % signum; the complex cotangent, arctangent and principal square root, the completed Riemann
 % zeta function and Jacobi's theta function, the slit plane, the upper half-plane and Deligne's
-% Gamma factors.
+% Gamma factors, the digamma function and the principal value of a complex power.
 % Every statement is Mathlib's, and its proof is a lemma of Mathlib.
 
 \section{Special functions of a real number}
@@ -107,6 +107,16 @@ The real Gamma factor at $1$ equals $1$.
 
 \begin{lemma}\label{gamma-complex-one}
 The complex Gamma factor at $1$ equals $1/\pi$.
+\end{lemma}
+
+We write $k$ for the Euler-Mascheroni constant.
+
+\begin{lemma}\label{digamma-one}
+The digamma function at $1$ equals $-k$.
+\end{lemma}
+
+\begin{lemma}\label{cpow-one}
+For every complex number $z$, the principal value of $z$ to the power $1$ equals $z$.
 \end{lemma}
 
 \end{document}

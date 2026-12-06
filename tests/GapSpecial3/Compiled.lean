@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapSpecial3.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["complex", "special"]
 
-#leanify_article GapSpecial3 "article.tex" "fnv1a64:2ce8933314abe531" with GapSpecial3.vocabulary
+#leanify_article GapSpecial3 "article.tex" "fnv1a64:2610156c83257ccf" with GapSpecial3.vocabulary

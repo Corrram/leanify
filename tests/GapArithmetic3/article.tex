@@ -9,7 +9,8 @@
 % proper divisors, the largest prime factor, the least common multiple of the first integers,
 % integer roots, Bezout coefficients, the abundancy index, Carmichael numbers, semiprimes,
 % weird, pseudoperfect and almost prime numbers, pseudoprimes, fundamental discriminants,
-% hyperoperations, the Szudzik pairing and the Lucas-Lehmer sequence.
+% hyperoperations, the Szudzik pairing, the Lucas-Lehmer sequence and the floor and ceiling
+% logarithms of a real number to a base.
 % Every statement is Mathlib's, and its proof is a lemma of Mathlib.
 
 \section{Functions of natural numbers}
@@ -120,6 +121,16 @@ The $0$th term of the Lucas-Lehmer sequence equals $4$.
 
 \begin{lemma}\label{lucas-lehmer-one}
 The $1$th term of the Lucas-Lehmer sequence equals $14$.
+\end{lemma}
+
+\section{Logarithms of real numbers to a base}
+
+\begin{lemma}\label{int-log-nat}
+For every positive integer $n$, the floor logarithm of $n$ to the base $2$ equals the integer logarithm of $n$ to the base $2$.
+\end{lemma}
+
+\begin{lemma}\label{int-clog-nat}
+For every positive integer $n$, the ceiling logarithm of $n$ to the base $2$ equals the upper integer logarithm of $n$ to the base $2$.
 \end{lemma}
 
 \end{document}

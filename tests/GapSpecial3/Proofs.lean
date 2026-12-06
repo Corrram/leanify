@@ -28,6 +28,7 @@ theorem cos_arctan_ne_zero {z : ℂ} (h1 : z ≠ Complex.I) (h2 : z ≠ -Complex
 
 theorem defined0 : wellDefined0 := trivial
 theorem defined1 : wellDefined1 := trivial
+theorem defined2 : wellDefined2 := trivial
 
 theorem proof0 : obligation0 := ⟨trivial, by unfold claim0 n0; exact Real.goldenConj_neg⟩
 theorem proof1 : obligation1 := ⟨trivial, by unfold claim1 n0; exact Real.goldenConj_sq⟩
@@ -88,5 +89,13 @@ theorem proof21 : obligation21 := ⟨⟨fun y hy h => by
   unfold claim21
   show Complex.Gammaℂ ((1 : ℝ) : ℂ) = ((1 / Real.pi : ℝ) : ℂ)
   rw [Complex.ofReal_one, Complex.Gammaℂ_one, Complex.ofReal_div, Complex.ofReal_one]⟩
+
+theorem proof22 : obligation22 := ⟨fun y hy h => by
+    have h' : (1 : ℝ) = -y := Complex.ofReal_injective h
+    linarith [Prelude.isNat.nonneg hy], by
+  unfold claim22 n2
+  show Complex.digamma ((1 : ℝ) : ℂ) = ((-Real.eulerMascheroniConstant : ℝ) : ℂ)
+  rw [Complex.ofReal_one, Complex.digamma_one, Complex.ofReal_neg]⟩
+theorem proof23 : obligation23 := ⟨trivial, fun z => Complex.cpow_one z⟩
 
 end GapSpecial3.Proofs

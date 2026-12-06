@@ -28,6 +28,7 @@ import Mathlib.Data.Nat.Size
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.NumberTheory.Padics.PadicNorm
 import Mathlib.Data.Int.Sqrt
+import Mathlib.Data.Int.Log
 
 /-! # The meaning of the field `arithmetic`
 
@@ -178,5 +179,11 @@ noncomputable def padicNormQ (p x : ℝ) : ℝ := (padicNorm ⌊p⌋₊ (toRat x
 
 /-- The integer square root `⌊√n⌋` (Mathlib `Int.sqrt`). -/
 noncomputable def intSqrt (n : ℝ) : ℝ := (Int.sqrt ⌊n⌋ : ℝ)
+
+/-- `⌊log_b x⌋` of a real number (Mathlib `Int.log`). -/
+noncomputable def intLog (b x : ℝ) : ℝ := (Int.log ⌊b⌋₊ x : ℝ)
+
+/-- `⌈log_b x⌉` of a real number (Mathlib `Int.clog`). -/
+noncomputable def intClog (b x : ℝ) : ℝ := (Int.clog ⌊b⌋₊ x : ℝ)
 
 end Leanify.Arithmetic

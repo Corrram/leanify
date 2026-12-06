@@ -13,6 +13,7 @@ import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
 import Mathlib.Analysis.RCLike.Sqrt
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 
 /-! # The meaning of the complex numbers
 
@@ -83,6 +84,10 @@ abbrev InUpperHalfPlane (z : ℂ) : Prop := z ∈ UpperHalfPlane.upperHalfPlaneS
 noncomputable abbrev gammaRC (s : ℂ) : ℂ := _root_.Complex.Gammaℝ s
 /-- Deligne's archimedean Gamma factor of a complex place (Mathlib `Complex.Gammaℂ`). -/
 noncomputable abbrev gammaCC (s : ℂ) : ℂ := _root_.Complex.Gammaℂ s
+/-- The digamma function `Γ'/Γ` (Mathlib `Complex.digamma`). -/
+noncomputable abbrev digammaC (s : ℂ) : ℂ := _root_.Complex.digamma s
+/-- The principal value of `z^w` (Mathlib `Complex.cpow`). -/
+noncomputable abbrev cpowC (z w : ℂ) : ℂ := _root_.Complex.cpow z w
 
 /-- Mathlib's `RiemannHypothesis` says that every nontrivial zero is on the critical line. -/
 theorem riemannHypothesis_iff : RiemannHypothesis ↔ ∀ s, NontrivialZero s → s.re = 1 / 2 :=
@@ -151,6 +156,8 @@ noncomputable def model : Model where
     ⟨C ⟶ .prop, InSlitPlane⟩,
     ⟨C ⟶ .prop, InUpperHalfPlane⟩,
     ⟨C ⟶ C, gammaRC⟩,
-    ⟨C ⟶ C, gammaCC⟩]
+    ⟨C ⟶ C, gammaCC⟩,
+    ⟨C ⟶ C, digammaC⟩,
+    ⟨C ⟶ C ⟶ C, cpowC⟩]
 
 end Leanify.Complex

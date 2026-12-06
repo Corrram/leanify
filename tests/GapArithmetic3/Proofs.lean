@@ -140,4 +140,13 @@ theorem proof25 : obligation25 := ⟨⟨Prelude.isInt_one, zero_le_one⟩, by
   simp only [Arithmetic.lucasLehmer, Nat.floor_one, show LucasLehmer.s 1 = 14 by decide]
   norm_num⟩
 
+theorem proof26 : obligation26 := ⟨fun _ h =>
+    ⟨⟨⟨Prelude.isInt_ofNat 2, le_refl _⟩, h.2⟩, ⟨Prelude.isInt_ofNat 2, le_refl _⟩, h⟩, fun x h => by
+  obtain ⟨n, rfl⟩ := nat_of h.1 h.2.le
+  simp only [Arithmetic.intLog, Arithmetic.natLog, Nat.floor_natCast, Int.log_natCast, Int.cast_natCast]⟩
+theorem proof27 : obligation27 := ⟨fun _ h =>
+    ⟨⟨⟨Prelude.isInt_ofNat 2, le_refl _⟩, h.2⟩, ⟨Prelude.isInt_ofNat 2, le_refl _⟩, h⟩, fun x h => by
+  obtain ⟨n, rfl⟩ := nat_of h.1 h.2.le
+  simp only [Arithmetic.intClog, Arithmetic.natClog, Nat.floor_natCast, Int.clog_natCast, Int.cast_natCast]⟩
+
 end GapArithmetic3.Proofs
