@@ -79,6 +79,7 @@ def atMostAlmostPrime : Nat := 55
 def pellX : Nat := 56
 def pellY : Nat := 57
 def bernoulliPos : Nat := 58
+def smooth : Nat := 59
 end Const
 open Const
 
@@ -158,7 +159,7 @@ def vocab : Vocab where
     .real ⟶ .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real,
     .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
     .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
-    .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .prop, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real]
+    .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .prop, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .prop]
   constNames := [w!"\\varphi", w!"\\mu", w!"\\tau", w!"\\sigma_{#1}(#2)", w!"\\pi", w!"\\operatorname{p}",
     w!"\\omega", w!"\\Omega", w!"\\nu_{#1}(#2)", w!"\\operatorname{ord}_{#2}(#1)", w!"\\operatorname{s}_{#1}(#2)",
     w!"\\operatorname{primorial}(#)", w!"\\left(\\frac{#1}{#2}\\right)", w!"\\operatorname{A}(#1,#2)",
@@ -185,7 +186,7 @@ def vocab : Vocab where
     w!"\\operatorname{AtMostAlmostPrime}(#1,#2)",
     w!"\\operatorname{x}_{#2}(#1)",
     w!"\\operatorname{y}_{#2}(#1)",
-    w!"\\operatorname{B}^{+}"]
+    w!"\\operatorname{B}^{+}", w!"\\operatorname{Smooth}(#1,#2)"]
   constLean := [w!"Leanify.Arithmetic.totient", w!"Leanify.Arithmetic.moebius",
     w!"Leanify.Arithmetic.numDivisors", w!"Leanify.Arithmetic.sigma", w!"Leanify.Arithmetic.primeCounting",
     w!"Leanify.Arithmetic.nthPrime", w!"Leanify.Arithmetic.omega", w!"Leanify.Arithmetic.bigOmega",
@@ -215,7 +216,7 @@ def vocab : Vocab where
     w!"Leanify.Arithmetic.IsAtMostAlmostPrimeOf",
     w!"Leanify.Arithmetic.pellX",
     w!"Leanify.Arithmetic.pellY",
-    w!"Leanify.Arithmetic.bernoulliPos"]
+    w!"Leanify.Arithmetic.bernoulliPos", w!"Leanify.Arithmetic.IsSmoothBelow"]
   modules := [w!"Leanify.Library.ArithmeticModel"]
   nouns := [
     noun phrase!"perfect number" phrase!"perfect numbers" perfect
@@ -256,7 +257,10 @@ def vocab : Vocab where
       doc := "with exactly `k` prime factors counted with multiplicity (Mathlib `Nat.IsAlmostPrime`)" },
     { phrase := phrase!"with at most $v$ prime factors", prenominal := false, ty := .real,
       pred := close <| lamR fun k => lamR fun n => and (and (natP n) (natP k)) (app2 (const atMostAlmostPrime) k n),
-      doc := "nonzero with at most `k` prime factors counted with multiplicity (Mathlib `Nat.IsAtMostAlmostPrime`)" }]
+      doc := "nonzero with at most `k` prime factors counted with multiplicity (Mathlib `Nat.IsAtMostAlmostPrime`)" },
+    { phrase := phrase!"with all prime factors less than $v$", prenominal := false, ty := .real,
+      pred := close <| lamR fun k => lamR fun n => and (and (natP n) (natP k)) (app2 (const smooth) k n),
+      doc := "a nonzero natural number whose prime factors are all less than `k` (Mathlib `Nat.smoothNumbers k`)" }]
   notions := [
     fn1 phrase!"Euler's totient function" totient "`φ(n)`, the integers in `[1, n]` coprime to `n` (Mathlib `Nat.totient`)",
     fn1 phrase!"Möbius function" moebius "`μ(n)` (Mathlib `ArithmeticFunction.moebius`)",

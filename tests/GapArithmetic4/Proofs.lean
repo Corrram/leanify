@@ -133,4 +133,11 @@ theorem proof12 : obligation12 := ⟨by numerals, by
   unfold claim12; simp only [Arithmetic.bernoulliPos]
   rw [show ⌊(1:ℝ)⌋₊ = 1 by norm_num, bernoulli'_one]; norm_num⟩
 
+theorem proof13 : obligation13 := ⟨True.intro, fun k hk n hn h0 => by
+    obtain ⟨hi, hd, hs⟩ := hn
+    obtain ⟨N, rfl⟩ := nat_of hd.1.1 hd.1.2
+    have hs' : ⌊(N:ℝ)⌋₊ ∈ Nat.smoothNumbers ⌊k⌋₊ := hs
+    rw [Nat.floor_natCast] at hs'
+    exact (Nat.mem_smoothNumbers.mp hs').1 (by exact_mod_cast h0)⟩
+
 end GapArithmetic4.Proofs

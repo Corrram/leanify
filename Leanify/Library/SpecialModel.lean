@@ -12,6 +12,8 @@ import Mathlib.Basic.Real.ConjExponents
 import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleWith
 import Mathlib.Analysis.SpecialFunctions.Stirling
 import Mathlib.Analysis.Real.Pi.Wallis
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Basic.Real.Sign
 
 /-! # The meaning of the field `special`
@@ -59,5 +61,9 @@ noncomputable def wallis (k : ℝ) : ℝ := Real.Wallis.W ⌊k⌋₊
 
 /-- The sign of a real number (Mathlib's `Real.sign`). -/
 noncomputable abbrev sign (x : ℝ) : ℝ := Real.sign x
+/-- `exp(-1/x)` for `x > 0`, `0` otherwise (Mathlib `expNegInvGlue`). -/
+noncomputable abbrev expNegInvGlue (x : ℝ) : ℝ := _root_.expNegInvGlue x
+/-- Nested square roots of two (Mathlib `Real.sqrtTwoAddSeries`). -/
+noncomputable def sqrtTwoAddSeries (x n : ℝ) : ℝ := Real.sqrtTwoAddSeries x ⌊n⌋₊
 
 end Leanify.Special

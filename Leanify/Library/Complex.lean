@@ -86,6 +86,12 @@ def gammaR : Nat := 40
 def gammaC : Nat := 41
 def digamma : Nat := 42
 def cpow : Nat := 43
+def theta2 : Nat := 44
+def theta2Deriv : Nat := 45
+def betaIntegral : Nat := 46
+def partialGamma : Nat := 47
+def notInteger : Nat := 48
+def hypergeometric : Nat := 49
 end Const
 open Const in
 
@@ -98,7 +104,8 @@ def vocab : Vocab where
     (C ⟶ .prop) ⟶ (C ⟶ C) ⟶ .prop, (C ⟶ .prop) ⟶ .prop, (C ⟶ .prop) ⟶ .prop,
     (C ⟶ C) ⟶ C ⟶ C ⟶ .prop, (C ⟶ C) ⟶ .prop, C ⟶ C, C ⟶ .prop, C ⟶ C, C ⟶ C,
     C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ .real, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C,
-    C ⟶ .prop, C ⟶ .prop, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C ⟶ C]
+    C ⟶ .prop, C ⟶ .prop, C ⟶ C, C ⟶ C, C ⟶ C, C ⟶ C ⟶ C,
+    C ⟶ C ⟶ C, C ⟶ C ⟶ C, C ⟶ C ⟶ C, C ⟶ .real ⟶ C, C ⟶ .prop, C ⟶ C ⟶ C ⟶ C ⟶ C]
   constNames := [w!"", w!"+", w!"-", w!"\\cdot", w!"/", w!"-", w!"^", w!"\\lvert #\\rvert",
     w!"\\overline{#}", w!"\\operatorname{Re}(#)", w!"\\operatorname{Im}(#)", w!"\\exp(#)",
     w!"\\mathrm{i}", w!"\\sum", w!"\\prod", w!"\\operatorname{Entire}", w!"\\operatorname{Holomorphic}",
@@ -107,7 +114,8 @@ def vocab : Vocab where
     w!"\\cos(#)", w!"\\sin(#)", w!"\\cosh(#)", w!"\\sinh(#)", w!"\\tanh(#)", w!"\\tan(#)",
     w!"\\arg(#)", w!"\\log(#)", w!"\\cot(#)", w!"\\arctan(#)", w!"\\Lambda(#)", w!"\\theta(#)", w!"\\operatorname{sqrt}(#)",
     w!"\\operatorname{SlitPlane}", w!"\\operatorname{UpperHalfPlane}", w!"\\Gamma_{\\mathbb{R}}(#)", w!"\\Gamma_{\\mathbb{C}}(#)",
-    w!"\\psi(#)", w!"\\operatorname{cpow}(#1,#2)"]
+    w!"\\psi(#)", w!"\\operatorname{cpow}(#1,#2)",
+    w!"\\theta(#1,#2)", w!"\\theta'(#1,#2)", w!"\\mathrm{B}(#1,#2)", w!"\\Gamma_{\\le #2}(#1)", w!"\\operatorname{NotInteger}", w!"\\operatorname{hyp}"]
   constLean := [w!"Leanify.Complex.Lean.ofReal", w!"Leanify.Complex.Lean.add", w!"Leanify.Complex.Lean.sub",
     w!"Leanify.Complex.Lean.mul", w!"Leanify.Complex.Lean.div", w!"Leanify.Complex.Lean.neg",
     w!"Leanify.Complex.powNat", w!"Leanify.Complex.Lean.abs", w!"Leanify.Complex.Lean.conj",
@@ -120,7 +128,9 @@ def vocab : Vocab where
     w!"Complex.arg", w!"Complex.log", w!"Complex.cot", w!"Leanify.Complex.arctanC",
     w!"Leanify.Complex.completedZeta", w!"Leanify.Complex.jacobiThetaC", w!"Leanify.Complex.sqrtC",
     w!"Leanify.Complex.InSlitPlane", w!"Leanify.Complex.InUpperHalfPlane", w!"Leanify.Complex.gammaRC",
-    w!"Leanify.Complex.gammaCC", w!"Leanify.Complex.digammaC", w!"Leanify.Complex.cpowC"]
+    w!"Leanify.Complex.gammaCC", w!"Leanify.Complex.digammaC", w!"Leanify.Complex.cpowC",
+    w!"Leanify.Complex.theta2C", w!"Leanify.Complex.theta2DerivC", w!"Leanify.Complex.betaIntegralC",
+    w!"Leanify.Complex.partialGammaC", w!"Leanify.Complex.NotIntegerC", w!"Leanify.Complex.hypergeometricC"]
   typeLean := [(w!"Complex", w!"Leanify.Complex.Lean.zero")]
   modules := [w!"Leanify.Library.ComplexModel"]
   nouns := [
@@ -193,6 +203,8 @@ def vocab : Vocab where
       doc := "`0 < Re z < 1`" },
     { phrase := phrase!"in the slit plane", prenominal := false, ty := C, pred := .const slitPlane,
       doc := "`Re z > 0` or `Im z ≠ 0`: not on `(-∞, 0]` (Mathlib `Complex.slitPlane`)" },
+    { phrase := phrase!"in the complement of the integers", prenominal := false, ty := C, pred := .const notInteger,
+      doc := "not an integer (Mathlib `Complex.integerComplement`)" },
     { phrase := phrase!"in the upper half-plane", prenominal := false, ty := C, pred := .const upperHalfPlane,
       doc := "`Im z > 0` (Mathlib `UpperHalfPlane.upperHalfPlaneSet`)" },
     { phrase := phrase!"of modulus $v$", prenominal := false, ty := C,
@@ -271,7 +283,18 @@ def vocab : Vocab where
         imp (isNat n) (not (eq s (app (const ofReal) (Build.neg n)))))],
       doc := "`ψ(s) = Γ'(s)/Γ(s)`, for `s ≠ 0, -1, -2, …` (Mathlib `Complex.digamma`)" },
     { name := phrase!"principal value of $v$ to the power $v$", ty := C ⟶ C ⟶ C, value := .const cpow,
-      doc := "`z^w = exp(w log z)` for `z ≠ 0`, `0^0 = 1`, `0^w = 0` (Mathlib `Complex.cpow`)" }]
+      doc := "`z^w = exp(w log z)` for `z ≠ 0`, `0^0 = 1`, `0^w = 0` (Mathlib `Complex.cpow`)" },
+    { name := phrase!"Jacobi theta function of $v$ and $v$", ty := C ⟶ C ⟶ C, value := .const theta2,
+      doc := "`θ(z, τ) = ∑ exp(2πi n z + πi n² τ)` over the integers `n` (Mathlib `jacobiTheta₂`)" },
+    { name := phrase!"Jacobi theta derivative of $v$ and $v$", ty := C ⟶ C ⟶ C, value := .const theta2Deriv,
+      doc := "the derivative of `θ(z, τ)` in `z` (Mathlib `jacobiTheta₂'`)" },
+    { name := phrase!"beta integral of $v$ and $v$", ty := C ⟶ C ⟶ C, value := .const betaIntegral,
+      doc := "`∫_0^1 x^{u-1} (1-x)^{v-1} dx` (Mathlib `Complex.betaIntegral`)" },
+    { name := phrase!"partial Gamma function of $v$ up to $v$", ty := C ⟶ .real ⟶ C, value := .const partialGamma,
+      doc := "`∫_0^X e^{-x} x^{s-1} dx` (Mathlib `Complex.partialGamma`)" },
+    { name := phrase!"hypergeometric function with parameters $v$, $v$ and $v$ at $v$", ty := C ⟶ C ⟶ C ⟶ C ⟶ C,
+      value := .const hypergeometric,
+      doc := "Gauss's `₂F₁(a, b; c; z)`, the sum of its power series (Mathlib `ordinaryHypergeometric`, at the complex numbers)" }]
   symbols := [
     { sym := w!"\\mathbb{C}", ty := C, doc := "the complex numbers (Mathlib `ℂ`), as a domain" },
     { sym := w!"\\mathrm{i}", ty := C, const := some I, doc := "the imaginary unit (Mathlib `Complex.I`)" }]

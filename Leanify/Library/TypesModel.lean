@@ -618,6 +618,7 @@ import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.RingTheory.Radical.Basic
 import Mathlib.Order.WellFounded
+import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.GroupTheory.GroupAction.Period
 -- (the imports of segment A are written above this line; nothing else is written here)
 
@@ -1989,6 +1990,7 @@ noncomputable abbrev primPartOf [CommRing α] [NormalizedGCDMonoid α] (f : Poly
 noncomputable abbrev elemRadicalOf [CommRing α] [NormalizationMonoid α] [UniqueFactorizationMonoid α] (a : α) : α := UniqueFactorizationMonoid.radical a
 noncomputable abbrev periodOf {α β : Type} [Group β] [MulAction β α] (g : β) (x : α) : ℝ := (MulAction.period g x : ℝ)
 noncomputable abbrev invFunOnOf {α β : Type} [Nonempty α] (y : β) (f : α → β) (s : Set α) : α := Function.invFunOn f s y
+noncomputable abbrev bezoutGcdOf [CommRing α] [IsBezout α] (x y : α) : α := IsBezout.gcd x y
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

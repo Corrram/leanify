@@ -559,6 +559,7 @@ except a notion whose meanings take arguments of different types, which the type
 | on the critical line | $\mathbb{C}$ | `Re z = 1/2` |
 | in the critical strip | $\mathbb{C}$ | `0 < Re z < 1` |
 | in the slit plane | $\mathbb{C}$ | `Re z > 0` or `Im z ≠ 0`: not on `(-∞, 0]` (Mathlib `Complex.slitPlane`) |
+| in the complement of the integers | $\mathbb{C}$ | not an integer (Mathlib `Complex.integerComplement`) |
 | in the upper half-plane | $\mathbb{C}$ | `Im z > 0` (Mathlib `UpperHalfPlane.upperHalfPlaneSet`) |
 | of modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
 | with modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
@@ -582,6 +583,11 @@ except a notion whose meanings take arguments of different types, which the type
 | complex gamma factor at $a$ | $\mathbb{C}$ → $\mathbb{C}$ | Deligne's archimedean factor `2 (2π)^{-s} Γ(s)`, for `s ≠ 0, -1, -2, …` (Mathlib `Complex.Gammaℂ`) |
 | digamma function at $a$ | $\mathbb{C}$ → $\mathbb{C}$ | `ψ(s) = Γ'(s)/Γ(s)`, for `s ≠ 0, -1, -2, …` (Mathlib `Complex.digamma`) |
 | principal value of $a$ to the power $b$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | `z^w = exp(w log z)` for `z ≠ 0`, `0^0 = 1`, `0^w = 0` (Mathlib `Complex.cpow`) |
+| jacobi theta function of $a$ and $b$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | `θ(z, τ) = ∑ exp(2πi n z + πi n² τ)` over the integers `n` (Mathlib `jacobiTheta₂`) |
+| jacobi theta derivative of $a$ and $b$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | the derivative of `θ(z, τ)` in `z` (Mathlib `jacobiTheta₂'`) |
+| beta integral of $a$ and $b$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | `∫_0^1 x^{u-1} (1-x)^{v-1} dx` (Mathlib `Complex.betaIntegral`) |
+| partial gamma function of $a$ up to $b$ | $\mathbb{C}$ → ℝ → $\mathbb{C}$ | `∫_0^X e^{-x} x^{s-1} dx` (Mathlib `Complex.partialGamma`) |
+| hypergeometric function with parameters $a$, $b$ and $c$ at $d$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | Gauss's `₂F₁(a, b; c; z)`, the sum of its power series (Mathlib `ordinaryHypergeometric`, at the complex numbers) |
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
@@ -668,6 +674,7 @@ except a notion whose meanings take arguments of different types, which the type
 | probable prime to base $x$ | ℝ | `n ∣ b^{n-1} - 1`, for a positive integer `b` (Mathlib `Nat.ProbablePrime`) |
 | $x$-almost prime | ℝ | with exactly `k` prime factors counted with multiplicity (Mathlib `Nat.IsAlmostPrime`) |
 | with at most $x$ prime factors | ℝ | nonzero with at most `k` prime factors counted with multiplicity (Mathlib `Nat.IsAtMostAlmostPrime`) |
+| with all prime factors less than $x$ | ℝ | a nonzero natural number whose prime factors are all less than `k` (Mathlib `Nat.smoothNumbers k`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -1101,6 +1108,8 @@ except a notion whose meanings take arguments of different types, which the type
 | $a$ th term of the stirling sequence | ℝ → ℝ | `n!/(√(2n) (n/e)^n)`, which tends to `√π` (Mathlib `Stirling.stirlingSeq`) |
 | $a$ th wallis product | ℝ → ℝ | `∏_{i<k} (2i+2)/(2i+1) · (2i+2)/(2i+3)`, which tends to `π/2` (Mathlib `Real.Wallis.W`) |
 | signum of $a$ | ℝ → ℝ | `1`, `0` or `-1` as `x` is positive, zero or negative (Mathlib `Real.sign`) |
+| flat exponential of $a$ | ℝ → ℝ | `exp(-1/x)` for `x > 0` and `0` for `x ≤ 0`, a smooth function that is flat at `0` (Mathlib `expNegInvGlue`) |
+| $a$ th nested square root of two starting at $b$ | ℝ → ℝ → ℝ | `√(2 + √(2 + ⋯ √(2 + x)))` with `n` square roots (Mathlib `Real.sqrtTwoAddSeries x n`) |
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
@@ -3891,6 +3900,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | argmin of $a$ | (α → β) → α | of a map from a nonempty set to a well-founded ordered set: a point at which no value is less (Mathlib `Function.argmin`) |
 | period of $a$ under $b$ | α → β → ℝ | of a point of an action set under an element of the group: the least `n > 0` with `g^n • x = x`, `0` where there is none (Mathlib `MulAction.period g x`) |
 | chosen preimage of $a$ under $b$ in $c$ | β → (α → β) → (α → Prop) → α | of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`) |
+| chosen greatest common divisor of $a$ and $b$ | α → α → α | of two elements of a Bézout ring: a generator of the ideal that they span (Mathlib `IsBezout.gcd`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -6859,6 +6869,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | on the critical line | $\mathbb{C}$ | `Re z = 1/2` |
 | in the critical strip | $\mathbb{C}$ | `0 < Re z < 1` |
 | in the slit plane | $\mathbb{C}$ | `Re z > 0` or `Im z ≠ 0`: not on `(-∞, 0]` (Mathlib `Complex.slitPlane`) |
+| in the complement of the integers | $\mathbb{C}$ | not an integer (Mathlib `Complex.integerComplement`) |
 | in the upper half-plane | $\mathbb{C}$ | `Im z > 0` (Mathlib `UpperHalfPlane.upperHalfPlaneSet`) |
 | of modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
 | with modulus $x$ | $\mathbb{C}$ | `\|z\| = r` |
@@ -6928,6 +6939,11 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | complex gamma factor at $a$ | $\mathbb{C}$ → $\mathbb{C}$ | Deligne's archimedean factor `2 (2π)^{-s} Γ(s)`, for `s ≠ 0, -1, -2, …` (Mathlib `Complex.Gammaℂ`) |
 | digamma function at $a$ | $\mathbb{C}$ → $\mathbb{C}$ | `ψ(s) = Γ'(s)/Γ(s)`, for `s ≠ 0, -1, -2, …` (Mathlib `Complex.digamma`) |
 | principal value of $a$ to the power $b$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | `z^w = exp(w log z)` for `z ≠ 0`, `0^0 = 1`, `0^w = 0` (Mathlib `Complex.cpow`) |
+| jacobi theta function of $a$ and $b$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | `θ(z, τ) = ∑ exp(2πi n z + πi n² τ)` over the integers `n` (Mathlib `jacobiTheta₂`) |
+| jacobi theta derivative of $a$ and $b$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | the derivative of `θ(z, τ)` in `z` (Mathlib `jacobiTheta₂'`) |
+| beta integral of $a$ and $b$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | `∫_0^1 x^{u-1} (1-x)^{v-1} dx` (Mathlib `Complex.betaIntegral`) |
+| partial gamma function of $a$ up to $b$ | $\mathbb{C}$ → ℝ → $\mathbb{C}$ | `∫_0^X e^{-x} x^{s-1} dx` (Mathlib `Complex.partialGamma`) |
+| hypergeometric function with parameters $a$, $b$ and $c$ at $d$ | $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ | Gauss's `₂F₁(a, b; c; z)`, the sum of its power series (Mathlib `ordinaryHypergeometric`, at the complex numbers) |
 | image of $a$ under $b$ | $\mathrm{Vec}$ → $\mathrm{Mat}$ → $\mathrm{Vec}$ | `Ax`, for a matrix `A` with as many columns as the vector `x` has coordinates (Mathlib `Matrix.mulVec`) |
 | dimension of $a$ | $\mathrm{RVec}$ → ℝ | `d`, for a random vector with values in `ℝᵈ` |
 | characteristic function of $a$ | $\mathrm{RVec}$ → $\mathrm{Vec}$ → $\mathbb{C}$ | `t ↦ E[e^{i⟨t,X⟩}]`, on the vectors of the dimension of `X` (Mathlib `charFun`) |

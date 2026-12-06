@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={complex,special}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The Jacobi theta function of two variables, the beta integral, the partial Gamma function, the hypergeometric function, nested square roots and convergents.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{More special and complex functions}
+
+\begin{lemma}\label{theta_even}
+Let $z$ and $w$ be complex numbers. Then the Jacobi theta function of $-z$ and $w$ equals the Jacobi theta function of $z$ and $w$.
+\end{lemma}
+
+\begin{lemma}\label{theta_deriv_odd}
+Let $z$ and $w$ be complex numbers. Let $a$ be the Jacobi theta derivative of $z$ and $w$. Then the Jacobi theta derivative of $-z$ and $w$ equals $-a$.
+\end{lemma}
+
+\begin{lemma}\label{beta_symm}
+Let $u$ and $v$ be complex numbers. Then the beta integral of $v$ and $u$ equals the beta integral of $u$ and $v$.
+\end{lemma}
+
+\begin{lemma}\label{partial_gamma_zero}
+Let $s$ be a complex number. Then the partial Gamma function of $s$ up to $0$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{not_integer}
+Let $z$ be a complex number in the complement of the integers. Then $z\neq0$.
+\end{lemma}
+
+\begin{lemma}\label{hypergeometric_zero}
+Let $a$, $b$ and $c$ be complex numbers. Then the hypergeometric function with parameters $a$, $b$ and $c$ at $0$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{flat_exponential}
+Let $x\le0$ be a real number. Then the flat exponential of $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{nested_root}
+Let $x$ be a real number. Then the $0$th nested square root of two starting at $x$ equals $x$.
+\end{lemma}
+
+\end{document}

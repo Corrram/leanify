@@ -194,6 +194,12 @@ example : ((Complex) → (Complex)) := Leanify.Complex.gammaRC
 example : ((Complex) → (Complex)) := Leanify.Complex.gammaCC
 example : ((Complex) → (Complex)) := Leanify.Complex.digammaC
 example : ((Complex) → ((Complex) → (Complex))) := Leanify.Complex.cpowC
+example : ((Complex) → ((Complex) → (Complex))) := Leanify.Complex.theta2C
+example : ((Complex) → ((Complex) → (Complex))) := Leanify.Complex.theta2DerivC
+example : ((Complex) → ((Complex) → (Complex))) := Leanify.Complex.betaIntegralC
+example : ((Complex) → (ℝ → (Complex))) := Leanify.Complex.partialGammaC
+example : ((Complex) → Prop) := Leanify.Complex.NotIntegerC
+example : ((Complex) → ((Complex) → ((Complex) → ((Complex) → (Complex))))) := Leanify.Complex.hypergeometricC
 
 /-! ## `hyperbolic` -/
 
@@ -272,6 +278,7 @@ example : (ℝ → (ℝ → Prop)) := Leanify.Arithmetic.IsAtMostAlmostPrimeOf
 example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.pellX
 example : (ℝ → (ℝ → ℝ)) := Leanify.Arithmetic.pellY
 example : (ℝ → ℝ) := Leanify.Arithmetic.bernoulliPos
+example : (ℝ → (ℝ → Prop)) := Leanify.Arithmetic.IsSmoothBelow
 
 /-! ## `combinatorics` -/
 
@@ -432,6 +439,8 @@ example : (ℝ → (ℝ → Prop)) := Leanify.Special.IsLiouvilleWith
 example : (ℝ → ℝ) := Leanify.Special.stirlingSeq
 example : (ℝ → ℝ) := Leanify.Special.wallis
 example : (ℝ → ℝ) := Leanify.Special.sign
+example : (ℝ → ℝ) := Leanify.Special.expNegInvGlue
+example : (ℝ → (ℝ → ℝ)) := Leanify.Special.sqrtTwoAddSeries
 
 /-! ## `realsets` -/
 
@@ -1561,6 +1570,7 @@ example : ∀ {α : Type} [(CommRing α)] [(NormalizationMonoid α)] [(UniqueFac
 example : ∀ {α : Type} {β : Type} [(Nonempty α)] [(LT β)] [(WellFoundedLT β)], ((α → β) → α) := @Leanify.Types.argminOf
 example : ∀ {α : Type} {β : Type} [(Group β)] [((MulAction β) α)], (β → (α → ℝ)) := @Leanify.Types.periodOf
 example : ∀ {α : Type} {β : Type} [(Nonempty α)], (β → ((α → β) → ((α → Prop) → α))) := @Leanify.Types.invFunOnOf
+example : ∀ {α : Type} [(CommRing α)] [(IsBezout α)], (α → (α → α)) := @Leanify.Types.bezoutGcdOf
 example {α : Type}  : Type := Mul α
 example {α : Type}  : Type := One α
 example {α : Type} [One α] : α := 1

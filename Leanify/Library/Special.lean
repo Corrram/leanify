@@ -35,6 +35,8 @@ def liouvilleWith : Nat := 12
 def stirlingSeq : Nat := 13
 def wallis : Nat := 14
 def sign : Nat := 15
+def expNegInvGlue : Nat := 16
+def sqrtTwoAddSeries : Nat := 17
 end Const
 open Const
 
@@ -51,16 +53,18 @@ def golden : Tm := close <| div (add (num 1) (app2 (prim .rpow) (num 5) (div (nu
 def vocab : Vocab where
   consts := [.real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real, .real ⟶ .real ⟶ .real,
     .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .prop, .real ⟶ .real ⟶ .prop,
-    .real ⟶ .real, .real ⟶ .real, .real ⟶ .real]
+    .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real]
   constNames := [w!"\\Gamma", w!"\\mathrm{B}", w!"\\zeta", w!"B_{#}", w!"\\operatorname{sinc}", w!"\\gamma", w!"\\log_{#2}(#1)",
     w!"\\psi_{\\mathrm{gold}}", w!"\\log^{+}", w!"B_{#1}(#2)", w!"\\operatorname{smoothTransition}",
     w!"\\operatorname{HolderConjugate}(#1,#2)", w!"\\operatorname{LiouvilleWith}(#1,#2)",
-    w!"\\operatorname{stirlingSeq}", w!"\\operatorname{W}", w!"\\operatorname{sign}"]
+    w!"\\operatorname{stirlingSeq}", w!"\\operatorname{W}", w!"\\operatorname{sign}",
+    w!"\\operatorname{expNegInvGlue}", w!"\\operatorname{sqrtTwoAddSeries}(#1,#2)"]
   constLean := [w!"Real.Gamma", w!"Leanify.Special.beta", w!"Leanify.Special.zeta", w!"Leanify.Special.bernoulli",
     w!"Real.sinc", w!"Real.eulerMascheroniConstant", w!"Leanify.Special.logTo", w!"Leanify.Special.goldenConj",
     w!"Leanify.Special.posLog", w!"Leanify.Special.bernoulliFun", w!"Leanify.Special.smoothTransition",
     w!"Leanify.Special.IsHolderConjugate", w!"Leanify.Special.IsLiouvilleWith", w!"Leanify.Special.stirlingSeq",
-    w!"Leanify.Special.wallis", w!"Leanify.Special.sign"]
+    w!"Leanify.Special.wallis", w!"Leanify.Special.sign",
+    w!"Leanify.Special.expNegInvGlue", w!"Leanify.Special.sqrtTwoAddSeries"]
   modules := [w!"Leanify.Library.SpecialModel"]
   symbols := [
     { sym := w!"\\Gamma", ty := Ty.rfun, const := some gamma, doms := [some gammaDom],
@@ -101,7 +105,12 @@ def vocab : Vocab where
     { name := phrase!"$v$th Wallis product", value := .const wallis, ty := .real ⟶ .real,
       doms := [some nonnegInt], doc := "`∏_{i<k} (2i+2)/(2i+1) · (2i+2)/(2i+3)`, which tends to `π/2` (Mathlib `Real.Wallis.W`)" },
     { name := phrase!"signum of $v$", value := .const sign, ty := .real ⟶ .real,
-      doc := "`1`, `0` or `-1` as `x` is positive, zero or negative (Mathlib `Real.sign`)" }]
+      doc := "`1`, `0` or `-1` as `x` is positive, zero or negative (Mathlib `Real.sign`)" },
+    { name := phrase!"flat exponential of $v$", value := .const expNegInvGlue, ty := .real ⟶ .real,
+      doc := "`exp(-1/x)` for `x > 0` and `0` for `x ≤ 0`, a smooth function that is flat at `0` (Mathlib `expNegInvGlue`)" },
+    { name := phrase!"$v$th nested square root of two starting at $v$", ty := .real ⟶ .real ⟶ .real,
+      value := close <| lamR fun n => lamR fun x => app2 (const sqrtTwoAddSeries) x n, doms := [some nonnegInt, none],
+      doc := "`√(2 + √(2 + ⋯ √(2 + x)))` with `n` square roots (Mathlib `Real.sqrtTwoAddSeries x n`)" }]
   mods := [
     { phrase := phrase!"Hölder conjugate to $v$", prenominal := false, ty := .real,
       pred := close <| lamR fun q => lamR fun p => app2 (const holderConjugate) p q,

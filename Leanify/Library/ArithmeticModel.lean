@@ -36,6 +36,7 @@ import Mathlib.Data.Int.Bitwise
 import Mathlib.Data.Rat.Sqrt
 import Mathlib.NumberTheory.PellMatiyasevic
 import Mathlib.NumberTheory.Bernoulli
+import Mathlib.NumberTheory.SmoothNumbers
 
 /-! # The meaning of the field `arithmetic`
 
@@ -220,5 +221,7 @@ noncomputable def pellY (a n : ℝ) : ℝ :=
   if h : 1 < ⌊a⌋₊ then (Pell.yn h ⌊n⌋₊ : ℝ) else 0
 /-- The Bernoulli numbers with `B₁ = 1/2` (Mathlib `bernoulli'`). -/
 noncomputable def bernoulliPos (n : ℝ) : ℝ := (bernoulli' ⌊n⌋₊ : ℝ)
+/-- `n` is nonzero and its prime factors are less than `k` (Mathlib `Nat.smoothNumbers`). -/
+def IsSmoothBelow (k n : ℝ) : Prop := ⌊n⌋₊ ∈ Nat.smoothNumbers ⌊k⌋₊
 
 end Leanify.Arithmetic

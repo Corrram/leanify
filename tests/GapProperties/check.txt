@@ -6,6 +6,7 @@ tests/GapProperties/article.tex:31:114: info: claim 4: \forall X\in \mathrm{Type
 tests/GapProperties/article.tex:35:123: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{Nonempty}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{LinearOrder}(Y)\land \operatorname{WellFoundedLT}(Y)\Rightarrow (\forall z\in X\to Y,\ \forall s\in X,\ s=\operatorname{argmin}(z)\Rightarrow (\forall t\in X,\ z(s)\le z(t))))
 tests/GapProperties/article.tex:39:90: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{MulAction}(X)(Y)\Rightarrow (\forall z\in X,\ \forall s\in Y,\ z\,s=s\Rightarrow \operatorname{per}(z)(s)=1))
 tests/GapProperties/article.tex:43:176: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{Nonempty}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop},\ \forall t\in X,\ s(t)\Rightarrow (\forall a\in X,\ a=\operatorname{invFunOn}(z(t))(z)(s)\Rightarrow z(a)=z(t)))
-tests/GapProperties/article.tex: 0 definitions, 8 claims
-  results: 21 compiled, 0 failed, 0 prose (of 21)
-  all: 21 compiled, 0 failed, 0 prose (of 21)
+tests/GapProperties/article.tex:47:48: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\land \operatorname{IsBezout}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{RightDvd}(\operatorname{gcd}(y)(z))(y))
+tests/GapProperties/article.tex: 0 definitions, 9 claims
+  results: 23 compiled, 0 failed, 0 prose (of 23)
+  all: 23 compiled, 0 failed, 0 prose (of 23)

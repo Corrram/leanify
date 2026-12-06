@@ -14,6 +14,10 @@ import Mathlib.Analysis.RCLike.Sqrt
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
+import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+import Mathlib.Analysis.Complex.IntegerCompl
+import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 
 /-! # The meaning of the complex numbers
 
@@ -88,6 +92,17 @@ noncomputable abbrev gammaCC (s : ℂ) : ℂ := _root_.Complex.Gammaℂ s
 noncomputable abbrev digammaC (s : ℂ) : ℂ := _root_.Complex.digamma s
 /-- The principal value of `z^w` (Mathlib `Complex.cpow`). -/
 noncomputable abbrev cpowC (z w : ℂ) : ℂ := _root_.Complex.cpow z w
+/-- The Jacobi theta function of two variables and its derivative (Mathlib `jacobiTheta₂`, `jacobiTheta₂'`). -/
+noncomputable abbrev theta2C (z τ : ℂ) : ℂ := jacobiTheta₂ z τ
+noncomputable abbrev theta2DerivC (z τ : ℂ) : ℂ := jacobiTheta₂' z τ
+/-- The beta integral (Mathlib `Complex.betaIntegral`). -/
+noncomputable abbrev betaIntegralC (u v : ℂ) : ℂ := _root_.Complex.betaIntegral u v
+/-- The Gamma integral up to `X` (Mathlib `Complex.partialGamma`). -/
+noncomputable abbrev partialGammaC (s : ℂ) (X : ℝ) : ℂ := _root_.Complex.partialGamma s X
+/-- Not an integer (Mathlib `Complex.integerComplement`). -/
+abbrev NotIntegerC (z : ℂ) : Prop := z ∈ _root_.Complex.integerComplement
+/-- Gauss's hypergeometric function (Mathlib `ordinaryHypergeometric`). -/
+noncomputable abbrev hypergeometricC (a b c z : ℂ) : ℂ := ordinaryHypergeometric a b c z
 
 /-- Mathlib's `RiemannHypothesis` says that every nontrivial zero is on the critical line. -/
 theorem riemannHypothesis_iff : RiemannHypothesis ↔ ∀ s, NontrivialZero s → s.re = 1 / 2 :=
@@ -158,6 +173,12 @@ noncomputable def model : Model where
     ⟨C ⟶ C, gammaRC⟩,
     ⟨C ⟶ C, gammaCC⟩,
     ⟨C ⟶ C, digammaC⟩,
-    ⟨C ⟶ C ⟶ C, cpowC⟩]
+    ⟨C ⟶ C ⟶ C, cpowC⟩,
+    ⟨C ⟶ C ⟶ C, theta2C⟩,
+    ⟨C ⟶ C ⟶ C, theta2DerivC⟩,
+    ⟨C ⟶ C ⟶ C, betaIntegralC⟩,
+    ⟨C ⟶ .real ⟶ C, partialGammaC⟩,
+    ⟨C ⟶ .prop, NotIntegerC⟩,
+    ⟨C ⟶ C ⟶ C ⟶ C ⟶ C, hypergeometricC⟩]
 
 end Leanify.Complex

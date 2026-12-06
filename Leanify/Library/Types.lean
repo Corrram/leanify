@@ -4033,7 +4033,8 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P, w!"\\operatorname{rad}", w!"Leanify.Types.elemRadicalOf", [cls 11, cls 458, cls 53]),          -- C0 + 2
   (PQ ⟶ P, w!"\\operatorname{argmin}", w!"Leanify.Types.argminOf", [cls 20, cls 31 Q, cls 141 Q]),       -- C0 + 3
   (Q ⟶ P ⟶ .real, w!"\\operatorname{per}", w!"Leanify.Types.periodOf", [cls 4 Q, clsOver 178 Q]),        -- C0 + 4
-  (Q ⟶ PQ ⟶ SP ⟶ P, w!"\\operatorname{invFunOn}", w!"Leanify.Types.invFunOnOf", [cls 20])]               -- C0 + 5
+  (Q ⟶ PQ ⟶ SP ⟶ P, w!"\\operatorname{invFunOn}", w!"Leanify.Types.invFunOnOf", [cls 20]),               -- C0 + 5
+  (P ⟶ P ⟶ P, w!"\\operatorname{gcd}", w!"Leanify.Types.bezoutGcdOf", [cls 11, cls 118])]               -- C0 + 6
 -- «SegA: nouns of types»
 def kinds : List Noun := [
   kind phrase!"normalized GCD domain" phrase!"normalized GCD domains" [11, 459] "a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`)",
@@ -4058,7 +4059,9 @@ def notions : List Notion := [
     value := close <| lamT P (fun _ => tt) fun x => lamT Q (fun _ => tt) fun g => app2 (kk (C0 + 4)) g x,
     doc := "of a point of an action set under an element of the group: the least `n > 0` with `g^n • x = x`, `0` where there is none (Mathlib `MulAction.period g x`)" },
   { name := phrase!"chosen preimage of $v$ under $v$ in $v$", ty := Q ⟶ PQ ⟶ SP ⟶ P, value := .constAt (C0 + 5) [P, Q],
-    doc := "of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`)" }]
+    doc := "of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`)" },
+  { name := phrase!"chosen greatest common divisor of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 6) [P],
+    doc := "of two elements of a Bézout ring: a generator of the ideal that they span (Mathlib `IsBezout.gcd`)" }]
 -- «SegA: notations»
 def methods : List Method := []
 end SegA

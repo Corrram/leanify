@@ -30,4 +30,6 @@ theorem proof6 : obligation6 := ⟨True.intro, by
 theorem proof7 : obligation7 := ⟨True.intro, by
   unfold claim7; intro X _ Y f A a ha c hc; subst hc; exact Function.invFunOn_eq ⟨a, ha, rfl⟩⟩
 
+theorem proof8 : obligation8 := ⟨True.intro, by
+  unfold claim8; intro R _ _ _ x y; obtain ⟨c, hc⟩ := IsBezout.gcd_dvd_left (x := x) (y := y); exact ⟨c, by rw [mul_comm]; exact hc⟩⟩
 end GapProperties.Proofs
