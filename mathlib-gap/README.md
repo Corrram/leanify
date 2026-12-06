@@ -102,7 +102,7 @@ participle with two objects (`mapping $A$ into $B$`) is not either; mark such ro
 
 Several workers (people or agents) can add rows at the same time. Each has
 
-- a **segment** of the vocabulary: `SegA` … `SegD` in `Leanify/Library/Types.lean`, with the same
+- a **segment** of the vocabulary: `SegA` … `SegE` in `Leanify/Library/Types.lean`, with the same
   lists as the vocabulary (`classes`, `table`, `kinds`, `kindMods`, `nouns`, `mods`, `notions`,
   `methods`), its lines under `«SegX: imports»` and `«SegX: meanings»` in
   `Leanify/Library/TypesModel.lean`, and its lines under `«SegX: test articles»` in `lakefile.toml`;
@@ -143,3 +143,14 @@ Putting the segments together: the commits of the branches are picked onto the m
 order of the segments (they touch different lines), the pins of the new articles are written
 again (the numbers of a later segment move by the entries of the earlier ones: `leanify prepare`),
 the gate runs for every new article, and the rows of the reports are marked in the ledger.
+
+
+After a round the segments are **closed**: each keeps its entries under a name of its own
+(`SegA1` … `SegD1` for the first round) with its first numbers as numerals, so that the numbers
+of its entries are fixed and an entry above may name them, and empty segments `SegA` … `SegE`
+are opened after them for the next round. A worker of a later round reads the closed segments
+as it reads the lists above (it does not write them), and looks there too before it adds a
+class or a phrase: an adjective that two structures have, of which one gives the other, must
+be listed with the more special structure first (`finitely presented` of an algebra before
+that of a module), and two segments cannot order their entries between them: such a phrase is
+reported, not added twice.

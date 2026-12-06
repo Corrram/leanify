@@ -1393,3 +1393,6 @@ srcDir = "tests"
 globs = ["GapExtensions.+"]
 
 # (end of segment D)
+# «SegE: test articles» (after this line)
+
+# (end of segment E)

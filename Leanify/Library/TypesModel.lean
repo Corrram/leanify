@@ -315,6 +315,8 @@ import Mathlib.RingTheory.Coalgebra.GroupLike
 import Mathlib.FieldTheory.SeparableDegree
 import Mathlib.FieldTheory.SeparableClosure
 -- (the imports of segment D are written above this line; nothing else is written here)
+-- «SegE: imports» (after this line)
+-- (the imports of segment E are written above this line; nothing else is written here)
 
 /-! # The meaning of the field `types`
 
@@ -1120,5 +1122,10 @@ abbrev IsBlockOf {α : Type} (β : Type) [Group β] [MulAction β α] (B : Set �
 abbrev fixedPointsOf (α β : Type) [Group β] [MulAction β α] : Set α := MulAction.fixedPoints β α
 
 -- (end of segment D)
+
+/-! #### Segment E -/
+-- «SegE: meanings» (after this line)
+
+-- (end of segment E)
 
 end Leanify.Types

@@ -930,11 +930,11 @@ does not use the numbers of another segment, and has no class that the vocabular
 (a second class with the same Lean name is not found where the first one is given).
 `mathlib-gap/README.md` (Working in parallel) says how the work is shared out. -/
 
-namespace SegA
+namespace SegA1
 /-- The number of the first class of the segment, and of its first constant. -/
 def K0 : Nat := 237
 def C0 : Nat := 290
--- «SegA: classes»
+-- «SegA1: classes»
 def classes : List TyCon := [
   { name := w!"generalized Heyting algebra", lean := w!"GeneralizedHeytingAlgebra", gives := [81, 194] },
   { name := w!"generalized co-Heyting algebra", lean := w!"GeneralizedCoheytingAlgebra", gives := [81, 193] },
@@ -974,7 +974,7 @@ def classes : List TyCon := [
   { name := w!"codirected", lean := w!"IsCodirectedOrder", needs := [30], prop := true },
   { name := w!"succ-archimedean", lean := w!"IsSuccArchimedean", needs := [32, 165], prop := true },
   { name := w!"pred-archimedean", lean := w!"IsPredArchimedean", needs := [32, 166], prop := true }]
--- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
+-- «SegA1: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .prop, w!"\\operatorname{SupIrred}", w!"Leanify.Types.SupIrredOf", [cls 81]),
   (P ⟶ .prop, w!"\\operatorname{InfIrred}", w!"Leanify.Types.InfIrredOf", [cls 81]),
@@ -1000,7 +1000,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ .prop, w!"\\operatorname{LeftOrdContinuous}", w!"Leanify.Types.IsLeftOrdContinuous", [cls 32, cls 32 Q]),
   (PQ ⟶ .prop, w!"\\operatorname{RightOrdContinuous}", w!"Leanify.Types.IsRightOrdContinuous", [cls 32, cls 32 Q]),
   (PQ ⟶ (Q ⟶ P) ⟶ .prop, w!"\\operatorname{GaloisConnection}", w!"Leanify.Types.IsGaloisConnection", [cls 32, cls 32 Q])]
--- «SegA: nouns of types»
+-- «SegA1: nouns of types»
 def kinds : List Noun := [
   kind phrase!"generalized heyting algebra" phrase!"generalized heyting algebras" [K0 + 0] "a lattice with a greatest element and an implication `a ⇨ b`, right adjoint to the meet (Mathlib `GeneralizedHeytingAlgebra`)",
   kind phrase!"generalized co-heyting algebra" phrase!"generalized co-heyting algebras" [K0 + 1] "a lattice with a least element and a difference `a \\ b`, left adjoint to the join (Mathlib `GeneralizedCoheytingAlgebra`)",
@@ -1021,7 +1021,7 @@ def kinds : List Noun := [
   kind phrase!"chain-complete partial order" phrase!"chain-complete partial orders" [K0 + 15] "a partial order in which every nonempty chain has a supremum (Mathlib `ChainCompletePartialOrder`)",
   kind phrase!"codirected set" phrase!"codirected sets" [30, K0 + 35] "an ordered set in which every two elements have a common lower bound (Mathlib `LE`, `IsCodirectedOrder`)",
   kind phrase!"simple order" phrase!"simple orders" [33, 195, K0 + 28] "a partial order with exactly two elements, the least and the greatest (Mathlib `PartialOrder`, `BoundedOrder`, `IsSimpleOrder`)"]
--- «SegA: modifiers of nouns of types»
+-- «SegA1: modifiers of nouns of types»
 def kindMods : List Modifier := [
   { phrase := phrase!"complemented", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 16))),
     doc := "of a lattice with a least and a greatest element: every element has a complement (Mathlib `ComplementedLattice`)" },
@@ -1064,7 +1064,7 @@ def kindMods : List Modifier := [
     doc := "of an ordered set: no element is above all others (Mathlib `NoTopOrder`)" },
   { phrase := phrase!"without a least element", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 34))),
     doc := "of an ordered set: no element is below all others (Mathlib `NoBotOrder`)" }]
--- «SegA: nouns»
+-- «SegA1: nouns»
 def nouns : List Noun := [
   subsetNoun phrase!"sublattice" phrase!"sublattices" (k1 (C0 + 7)) "of a lattice: a subset closed under joins and meets (Mathlib `IsSublattice`)",
   subsetNoun phrase!"order ideal" phrase!"order ideals" (k1 (C0 + 8)) "of an ordered set: a nonempty directed lower set (Mathlib `Order.IsIdeal`)",
@@ -1076,7 +1076,7 @@ def nouns : List Noun := [
   { sing := phrase!"lower adjoint", plural := phrase!"lower adjoints", ty := PQ, pred := mapP (fun _ => tt), needsArg := true,
     arg := some ([w!"of"], Q ⟶ P, close <| lamT (Q ⟶ P) (fun _ => tt) fun u => lamT PQ (fun _ => tt) fun l => kk2 (C0 + 23) l u),
     doc := "of a map between ordered sets, said of a map the other way: `l a ≤ b` exactly when `a ≤ u b` (Mathlib `GaloisConnection l u`)" }]
--- «SegA: modifiers»
+-- «SegA1: modifiers»
 def mods : List Modifier := [
   elemAdj phrase!"sup-irreducible" (k1 (C0 + 0)) "of an element of a lattice: not minimal, and not the join of two other elements (Mathlib `SupIrred`)",
   elemAdj phrase!"join-irreducible" (k1 (C0 + 0)) "(Mathlib `SupIrred`)",
@@ -1097,25 +1097,25 @@ def mods : List Modifier := [
   mapAdj phrase!"scott-continuous" (kk1 (C0 + 20)) "(Mathlib `ScottContinuous`)",
   mapAdj phrase!"left order continuous" (kk1 (C0 + 21)) "of a map between ordered sets: it preserves suprema (Mathlib `LeftOrdContinuous`)",
   mapAdj phrase!"right order continuous" (kk1 (C0 + 22)) "of a map between ordered sets: it preserves infima (Mathlib `RightOrdContinuous`)"]
--- «SegA: notions»
+-- «SegA1: notions»
 def notions : List Notion := [
   { name := phrase!"closed interval between $v$ and $v$", ty := P ⟶ P ⟶ SP, value := .constAt (C0 + 16) [P],
     doc := "in a lattice: the elements between the meet and the join of the two, whichever is the larger (Mathlib `Set.uIcc`)" },
   { name := phrase!"open interval between $v$ and $v$", ty := P ⟶ P ⟶ SP, value := .constAt (C0 + 17) [P],
     doc := "in a totally ordered set: the elements strictly between the two, whichever is the larger (Mathlib `Set.uIoo`)" }]
--- «SegA: notations»
+-- «SegA1: notations»
 def methods : List Method := []
-end SegA
+end SegA1
 
 -- (the numbers of the first segment follow the lists above)
-#guard SegA.K0 == classes.length
-#guard SegA.C0 == table.length
+#guard SegA1.K0 == classes.length
+#guard SegA1.C0 == table.length
 
-namespace SegB
+namespace SegB1
 /-- The number of the first class of the segment, and of its first constant. -/
-def K0 : Nat := SegA.K0 + SegA.classes.length
-def C0 : Nat := SegA.C0 + SegA.table.length
--- «SegB: classes»
+def K0 : Nat := 275
+def C0 : Nat := 314
+-- «SegB1: classes»
 def classes : List TyCon := [
   -- (magmas, cancellation, ordered monoids, unique products: round 1)
   { name := w!"commutative magma", lean := w!"CommMagma", gives := [0], carried := [.mul] },                 -- K0 + 0
@@ -1188,7 +1188,7 @@ def classes : List TyCon := [
   { name := w!"faithful", lean := w!"FaithfulSMul", args := [.par 1], needs := [178], argNeeds := [4], prop := true }, -- K0 + 65
   { name := w!"transitive", lean := w!"MulAction.IsPretransitive", args := [.par 1], needs := [178], argNeeds := [4], prop := true } -- K0 + 66
   ]
--- «SegB: constants» `(type, TeX name, Lean name, the classes it needs)`
+-- «SegB1: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .prop, w!"\\operatorname{AddUnit}", w!"Leanify.Types.IsAddUnitOf", [cls 167]),                       -- C0 + 0
   (P ⟶ .prop, w!"\\operatorname{LeftRegular}", w!"Leanify.Types.IsLeftRegularOf", [cls 0]),                 -- C0 + 1
@@ -1219,7 +1219,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ .prop, w!"\\operatorname{ExpChar}", w!"Leanify.Types.HasExpChar", [cls 10]),                     -- C0 + 26
   (.real, w!"\\operatorname{expchar}", w!"Leanify.Types.ringExpCharOf", [cls 10])                           -- C0 + 27
   ]
--- «SegB: nouns of types»
+-- «SegB1: nouns of types»
 def kinds : List Noun := [
   kind phrase!"commutative magma" phrase!"commutative magmas" [K0 + 0] "a set with a commutative multiplication (Mathlib `CommMagma`)",
   kind phrase!"additive commutative magma" phrase!"additive commutative magmas" [K0 + 1] "a set with a commutative addition (Mathlib `AddCommMagma`)",
@@ -1277,7 +1277,7 @@ def kinds : List Noun := [
   kindOver phrase!"faithful action set" phrase!"faithful action sets" [clsOver 178 Q, clsOver (K0 + 65) Q] "over a group `G` of the article: only `1` acts as the identity (Mathlib `FaithfulSMul G X`)",
   kindOver phrase!"transitive action set" phrase!"transitive action sets" [clsOver 178 Q, clsOver (K0 + 66) Q] "over a group `G` of the article: any point is moved to any other (Mathlib `MulAction.IsPretransitive G X`)"
   ]
--- «SegB: modifiers of nouns of types»
+-- «SegB1: modifiers of nouns of types»
 def kindMods : List Modifier := [
   { phrase := phrase!"with commutative multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 14))),
     doc := "of a set with a multiplication: `a * b = b * a` (Mathlib `IsMulCommutative`)" },
@@ -1317,13 +1317,13 @@ def kindMods : List Modifier := [
   { phrase := phrase!"with trivial radical", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 64) Q)),
     doc := "of a Lie algebra: its radical is `0` (Mathlib `LieAlgebra.HasTrivialRadical K L`)" }
   ]
--- «SegB: nouns»
+-- «SegB1: nouns»
 def nouns : List Noun := [
   elemNoun phrase!"additive unit" phrase!"additive units" (k1 (C0 + 0)) "of an additive monoid: an element with an additive inverse (Mathlib `IsAddUnit`)",
   elemNoun phrase!"sum of squares" phrase!"sums of squares" (k1 (C0 + 8)) "of a ring or a semiring (Mathlib `IsSumSq`)",
   elemNoun phrase!"sum of nonzero squares" phrase!"sums of nonzero squares" (k1 (C0 + 9)) "of a ring or a semiring: a nonempty sum of squares of elements other than `0` (Mathlib `IsSumNonzeroSq`)"
   ]
--- «SegB: modifiers»
+-- «SegB1: modifiers»
 def mods : List Modifier := [
   elemAdj phrase!"left regular" (k1 (C0 + 1)) "of an element of a set with a multiplication: multiplication by it on the left is injective (Mathlib `IsLeftRegular`)",
   elemAdj phrase!"right regular" (k1 (C0 + 2)) "multiplication by it on the right is injective (Mathlib `IsRightRegular`)",
@@ -1335,7 +1335,7 @@ def mods : List Modifier := [
   elemAdj phrase!"primal" (k1 (C0 + 10)) "of an element of a monoid: where it divides a product `b c`, it is a product of a divisor of `b` and a divisor of `c` (Mathlib `IsPrimal`)",
   elemAdj phrase!"quasiregular" (k1 (C0 + 11)) "of an element of a ring that need not have a `1`: it has an inverse for `x ∘ y = x + y + x y` (Mathlib `IsQuasiregular`)"
   ]
--- «SegB: notions»
+-- «SegB1: notions»
 def notions : List Notion := [
   { name := phrase!"associator of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P, value := .constAt (C0 + 12) [P],
     doc := "of three elements of a non-associative ring: `(x y) z - x (y z)` (Mathlib `associator`)" },
@@ -1367,15 +1367,17 @@ def notions : List Notion := [
   { name := phrase!"exponential characteristic of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 27),
     doc := "of a ring: `1` in characteristic zero, else its characteristic (Mathlib `ringExpChar`)" }
   ]
--- «SegB: notations»
+-- «SegB1: notations»
 def methods : List Method := []
-end SegB
+end SegB1
+#guard SegB1.K0 == SegA1.K0 + SegA1.classes.length
+#guard SegB1.C0 == SegA1.C0 + SegA1.table.length
 
-namespace SegC
+namespace SegC1
 /-- The number of the first class of the segment, and of its first constant. -/
-def K0 : Nat := SegB.K0 + SegB.classes.length
-def C0 : Nat := SegB.C0 + SegB.table.length
--- «SegC: classes»
+def K0 : Nat := 342
+def C0 : Nat := 342
+-- «SegC1: classes»
 def classes : List TyCon := [
   -- (round 1: continuity of operations, order and lattice topologies, properties of spaces,
   -- measurable structures with operations)
@@ -1433,7 +1435,7 @@ def classes : List TyCon := [
   { name := w!"densely normed field", lean := w!"DenselyNormedField", gives := [39] },                        -- K0 + 50
   { name := w!"unital norm", lean := w!"NormOneClass", needs := [25, 1], prop := true },             -- K0 + 51
   { name := w!"multiplicative norm", lean := w!"NormMulClass", needs := [25, 0], prop := true }]              -- K0 + 52
--- «SegC: constants» `(type, TeX name, Lean name, the classes it needs)`
+-- «SegC1: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (round 2: properties of subsets and points of a space, notions of subsets, properties of maps)
   (SP ⟶ .prop, w!"\\operatorname{Discrete}", w!"Leanify.Types.IsDiscreteSet", [cls 13]),                       -- C0 + 0
@@ -1465,7 +1467,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ .prop, w!"\\operatorname{SpectralMap}", w!"Leanify.Types.IsSpectralMapOf", [cls 13, cls 13 Q]),        -- C0 + 26
   (PQ ⟶ .prop, w!"\\operatorname{Specializing}", w!"Leanify.Types.IsSpecializingMap", [cls 13, cls 13 Q]),     -- C0 + 27
   (PQ ⟶ .prop, w!"\\operatorname{Generalizing}", w!"Leanify.Types.IsGeneralizingMap", [cls 13, cls 13 Q])]     -- C0 + 28
--- «SegC: nouns of types»
+-- «SegC1: nouns of types»
 def kinds : List Noun := [
   kind phrase!"topological additive group" phrase!"topological additive groups" [13, 24, 88] "an additive abelian group with a topology in which addition and negation are continuous (Mathlib `AddCommGroup`, `TopologicalSpace`, `IsTopologicalAddGroup`)",
   kind phrase!"semitopological ring" phrase!"semitopological rings" [13, 10, K0 + 6] "a ring with a topology in which addition and negation are continuous and multiplication is continuous in each variable (Mathlib `IsSemitopologicalRing`)",
@@ -1491,7 +1493,7 @@ def kinds : List Noun := [
 rays`): the type has the class `c` too. -/
 def kindWith (p : Phrase) (c : Nat) (doc : String) : Modifier :=
   { phrase := p, prenominal := false, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (cls c)) }
--- «SegC: modifiers of nouns of types»
+-- «SegC1: modifiers of nouns of types»
 def kindMods : List Modifier := [
   kindWith phrase!"with continuous negation" (K0 + 0) "of a topological space with a negation: `x ↦ -x` is continuous (Mathlib `ContinuousNeg`)",
   kindWith phrase!"with continuous inversion" (K0 + 1) "of a topological space with an inverse: `x ↦ x⁻¹` is continuous (Mathlib `ContinuousInv`)",
@@ -1531,7 +1533,7 @@ def kindMods : List Modifier := [
   kindWith phrase!"with measurable subtraction" (K0 + 41) "of a measurable space with a subtraction: `(x, y) ↦ x - y` is measurable (Mathlib `MeasurableSub₂`)",
   kindWith phrase!"with unital norm" (K0 + 51) "of a set with a norm and an element `1`: `‖1‖ = 1` (Mathlib `NormOneClass`)",
   kindWith phrase!"with multiplicative norm" (K0 + 52) "of a set with a norm and a multiplication: `‖a b‖ = ‖a‖ ‖b‖` (Mathlib `NormMulClass`)"]
--- «SegC: nouns»
+-- «SegC1: nouns»
 def nouns : List Noun := [
   { sing := phrase!"generic point", plural := phrase!"generic points", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
     arg := some ([w!"of"], SP, close <| lamT SP (fun _ => tt) fun s => lamT P (fun _ => tt) fun x => k2 (C0 + 11) x s),
@@ -1549,7 +1551,7 @@ def nouns : List Noun := [
   mapNoun phrase!"covering map" phrase!"covering maps" (kk1 (C0 + 21)) "of topological spaces: every point of the codomain has a neighbourhood that is evenly covered (Mathlib `IsCoveringMap`)",
   mapNoun phrase!"dense embedding" phrase!"dense embeddings" (kk1 (C0 + 23)) "of topological spaces: an embedding with dense range (Mathlib `IsDenseEmbedding`)",
   mapNoun phrase!"spectral map" phrase!"spectral maps" (kk1 (C0 + 26)) "of topological spaces: continuous, and the preimage of a compact open set is compact (Mathlib `IsSpectralMap`)"]
--- «SegC: modifiers»
+-- «SegC1: modifiers»
 def mods : List Modifier := [
   preS phrase!"countably compact" (k1 (C0 + 3)) "of a subset of a topological space: every countable open cover has a finite subcover (Mathlib `IsCountablyCompact`)",
   preS phrase!"sequentially compact" (k1 (C0 + 4)) "of a subset of a topological space: every sequence in it has a subsequence that converges in it (Mathlib `IsSeqCompact`)",
@@ -1573,7 +1575,7 @@ def mods : List Modifier := [
   mapAdj phrase!"locally Lipschitz" (kk1 (C0 + 25)) "of a map between (pseudo)metric spaces: Lipschitz on a neighbourhood of every point (Mathlib `LocallyLipschitz`)",
   mapAdj phrase!"specializing" (kk1 (C0 + 27)) "of a map between topological spaces: specializations lift along it (Mathlib `SpecializingMap`)",
   mapAdj phrase!"generalizing" (kk1 (C0 + 28)) "of a map between topological spaces: generalizations lift along it (Mathlib `GeneralizingMap`)"]
--- «SegC: notions»
+-- «SegC1: notions»
 def notions : List Notion := [
   { name := phrase!"path component of $v$", ty := P ⟶ SP, value := .constAt (C0 + 12) [P],
     doc := "of a point of a topological space: the points joined to it by a path (Mathlib `pathComponent`)" },
@@ -1585,15 +1587,17 @@ def notions : List Notion := [
     doc := "of a point of a measurable space: the intersection of the measurable sets that contain it (Mathlib `measurableAtom`)" },
   { name := phrase!"Hausdorff distance between $v$ and $v$", ty := SP ⟶ SP ⟶ .real, value := .constAt (C0 + 15) [P],
     doc := "of two subsets of a (pseudo)metric space; `0` where it is infinite (Mathlib `Metric.hausdorffDist`)" }]
--- «SegC: notations»
+-- «SegC1: notations»
 def methods : List Method := []
-end SegC
+end SegC1
+#guard SegC1.K0 == SegB1.K0 + SegB1.classes.length
+#guard SegC1.C0 == SegB1.C0 + SegB1.table.length
 
-namespace SegD
+namespace SegD1
 /-- The number of the first class of the segment, and of its first constant. -/
-def K0 : Nat := SegC.K0 + SegC.classes.length
-def C0 : Nat := SegC.C0 + SegC.table.length
--- «SegD: classes»
+def K0 : Nat := 395
+def C0 : Nat := 371
+-- «SegD1: classes»
 def classes : List TyCon := [
   -- (algebras and extensions over a ring or a field of the article)
   { name := w!"integral algebra", lean := w!"Algebra.IsIntegral", args := [.par 1], needs := [37], argNeeds := [11], prop := true },                 -- K0 + 0
@@ -1649,7 +1653,7 @@ def classes : List TyCon := [
   { name := w!"finitely generated additive monoid", lean := w!"AddMonoid.FG", needs := [167], prop := true },                                       -- K0 + 47
   { name := w!"preprimitive action", lean := w!"MulAction.IsPreprimitive", args := [.par 1], needs := [178], argNeeds := [4], prop := true }         -- K0 + 48
 ]
--- «SegD: constants» `(type, TeX name, Lean name, the classes it needs)`
+-- «SegD1: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .prop, w!"\\operatorname{Integral}", w!"Leanify.Types.IsIntegralOver", [cls 11 Q, cls 10, clsOver 37 Q]),             -- C0 + 0
   (P ⟶ .prop, w!"\\operatorname{SeparableElement}", w!"Leanify.Types.IsSeparableOver", [cls 11 Q, cls 10, clsOver 37 Q]),    -- C0 + 1
@@ -1677,7 +1681,7 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ .prop, w!"\\operatorname{Block}", w!"Leanify.Types.IsBlockOf", [cls 4 Q, clsOver 178 Q]),                              -- C0 + 21
   (SP, w!"\\operatorname{Fix}", w!"Leanify.Types.fixedPointsOf", [cls 4 Q, clsOver 178 Q])                                     -- C0 + 22
 ]
--- «SegD: nouns of types»
+-- «SegD1: nouns of types»
 def kinds : List Noun := [
   { kindOf phrase!"extension" phrase!"extensions" [cls 12, clsOver 37 Q] "of a field `K` of the article: a field with `K` in it, `an extension $L$ of $K$` (Mathlib `Field L`, `Algebra K L`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
   { kindOf phrase!"field extension" phrase!"field extensions" [cls 12, clsOver 37 Q] "as `extension`" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
@@ -1694,7 +1698,7 @@ def kinds : List Noun := [
   kind phrase!"real closed field" phrase!"real closed fields" [12, K0 + 35] "(Mathlib `IsRealClosed`)",
   kind phrase!"z-group" phrase!"z-groups" [4, K0 + 40] "a group all of whose Sylow subgroups are cyclic (Mathlib `IsZGroup`)"
 ]
--- «SegD: modifiers of nouns of types»
+-- «SegD1: modifiers of nouns of types»
 def kindMods : List Modifier := [
   { phrase := phrase!"integral", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 0) Q)),
     doc := "of an algebra over a commutative ring: every element is a root of a monic polynomial over the ring (Mathlib `Algebra.IsIntegral R A`)" },
@@ -1707,7 +1711,7 @@ def kindMods : List Modifier := [
   { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 3) Q)),
     doc := "of an algebra: a quotient of a polynomial ring in finitely many variables by a finitely generated ideal (Mathlib `Algebra.FinitePresentation R A`)" },
   -- (of a module, from segment B: after the one of an algebra, which is a module too)
-  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (SegB.K0 + 57) Q)),
+  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (SegB1.K0 + 57) Q)),
     doc := "of a module: finitely many generators with finitely many relations (Mathlib `Module.FinitePresentation R M`)" },
   { phrase := phrase!"essentially of finite type", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 4) Q)),
     doc := "of a commutative algebra: a localization of an algebra of finite type (Mathlib `Algebra.EssFiniteType R A`)" },
@@ -1778,11 +1782,11 @@ def kindMods : List Modifier := [
   { phrase := phrase!"preprimitive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 48) Q)),
     doc := "of a set with an action of a group: the action is transitive and has only trivial blocks (Mathlib `MulAction.IsPreprimitive G X`)" }
 ]
--- «SegD: nouns»
+-- «SegD1: nouns»
 def nouns : List Noun := [
   subsetNoun phrase!"block" phrase!"blocks" (kk1 (C0 + 21)) "of a set with an action of a group: a subset whose translates are equal to it or disjoint from it (Mathlib `MulAction.IsBlock G B`)"
 ]
--- «SegD: modifiers»
+-- «SegD1: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"integral over $v$", prenominal := false, ty := P,
     pred := close <| lamT SQ (fun _ => tt) fun _ => lamT P (fun _ => tt) fun x => app (lift (.constAt (C0 + 0) [P, Q])) x,
@@ -1797,7 +1801,7 @@ def mods : List Modifier := [
     pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 17) a b,
     doc := "of two elements of a monoid: some power of the first does not divide the second (Mathlib `FiniteMultiplicity a b`)" }
 ]
--- «SegD: notions»
+-- «SegD1: notions»
 def notions : List Notion := [
   { name := phrase!"separable degree of $v$ over $v$", ty := SP ⟶ SQ ⟶ .real,
     value := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun _ => lift (.constAt (C0 + 2) [P, Q]),
@@ -1838,24 +1842,147 @@ def notions : List Notion := [
   { name := phrase!"set of fixed points of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => kk (C0 + 22),
     doc := "of a set with an action of a group: the points that every element of the group fixes (Mathlib `MulAction.fixedPoints G X`)" }
 ]
+-- «SegD1: notations»
+def methods : List Method := []
+end SegD1
+#guard SegD1.K0 == SegC1.K0 + SegC1.classes.length
+#guard SegD1.C0 == SegC1.C0 + SegC1.table.length
+
+/-! ### The open segments
+
+The segments above are closed: their first numbers are numerals, so the number of each of
+their entries is fixed, and an entry above may name it (`gives := [SegC1.K0 + 16]`, or the
+numeral). New entries go into the segments below, which are empty after every round of
+parallel work (`mathlib-gap/README.md`, Working in parallel). -/
+
+namespace SegA
+/-- The number of the first class of the segment, and of its first constant. -/
+def K0 : Nat := 444
+def C0 : Nat := 394
+-- «SegA: classes»
+def classes : List TyCon := []
+-- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
+def table : List (Ty × Codes × Codes × List Ty) := []
+-- «SegA: nouns of types»
+def kinds : List Noun := []
+-- «SegA: modifiers of nouns of types»
+def kindMods : List Modifier := []
+-- «SegA: nouns»
+def nouns : List Noun := []
+-- «SegA: modifiers»
+def mods : List Modifier := []
+-- «SegA: notions»
+def notions : List Notion := []
+-- «SegA: notations»
+def methods : List Method := []
+end SegA
+
+-- (the numbers of the first open segment follow the closed ones)
+#guard SegA.K0 == SegD1.K0 + SegD1.classes.length
+#guard SegA.C0 == SegD1.C0 + SegD1.table.length
+
+namespace SegB
+/-- The number of the first class of the segment, and of its first constant. -/
+def K0 : Nat := SegA.K0 + SegA.classes.length
+def C0 : Nat := SegA.C0 + SegA.table.length
+-- «SegB: classes»
+def classes : List TyCon := []
+-- «SegB: constants» `(type, TeX name, Lean name, the classes it needs)`
+def table : List (Ty × Codes × Codes × List Ty) := []
+-- «SegB: nouns of types»
+def kinds : List Noun := []
+-- «SegB: modifiers of nouns of types»
+def kindMods : List Modifier := []
+-- «SegB: nouns»
+def nouns : List Noun := []
+-- «SegB: modifiers»
+def mods : List Modifier := []
+-- «SegB: notions»
+def notions : List Notion := []
+-- «SegB: notations»
+def methods : List Method := []
+end SegB
+
+namespace SegC
+/-- The number of the first class of the segment, and of its first constant. -/
+def K0 : Nat := SegB.K0 + SegB.classes.length
+def C0 : Nat := SegB.C0 + SegB.table.length
+-- «SegC: classes»
+def classes : List TyCon := []
+-- «SegC: constants» `(type, TeX name, Lean name, the classes it needs)`
+def table : List (Ty × Codes × Codes × List Ty) := []
+-- «SegC: nouns of types»
+def kinds : List Noun := []
+-- «SegC: modifiers of nouns of types»
+def kindMods : List Modifier := []
+-- «SegC: nouns»
+def nouns : List Noun := []
+-- «SegC: modifiers»
+def mods : List Modifier := []
+-- «SegC: notions»
+def notions : List Notion := []
+-- «SegC: notations»
+def methods : List Method := []
+end SegC
+
+namespace SegD
+/-- The number of the first class of the segment, and of its first constant. -/
+def K0 : Nat := SegC.K0 + SegC.classes.length
+def C0 : Nat := SegC.C0 + SegC.table.length
+-- «SegD: classes»
+def classes : List TyCon := []
+-- «SegD: constants» `(type, TeX name, Lean name, the classes it needs)`
+def table : List (Ty × Codes × Codes × List Ty) := []
+-- «SegD: nouns of types»
+def kinds : List Noun := []
+-- «SegD: modifiers of nouns of types»
+def kindMods : List Modifier := []
+-- «SegD: nouns»
+def nouns : List Noun := []
+-- «SegD: modifiers»
+def mods : List Modifier := []
+-- «SegD: notions»
+def notions : List Notion := []
 -- «SegD: notations»
 def methods : List Method := []
 end SegD
 
+namespace SegE
+/-- The number of the first class of the segment, and of its first constant. -/
+def K0 : Nat := SegD.K0 + SegD.classes.length
+def C0 : Nat := SegD.C0 + SegD.table.length
+-- «SegE: classes»
+def classes : List TyCon := []
+-- «SegE: constants» `(type, TeX name, Lean name, the classes it needs)`
+def table : List (Ty × Codes × Codes × List Ty) := []
+-- «SegE: nouns of types»
+def kinds : List Noun := []
+-- «SegE: modifiers of nouns of types»
+def kindMods : List Modifier := []
+-- «SegE: nouns»
+def nouns : List Noun := []
+-- «SegE: modifiers»
+def mods : List Modifier := []
+-- «SegE: notions»
+def notions : List Notion := []
+-- «SegE: notations»
+def methods : List Method := []
+end SegE
+
 -- The entries of the segments, list by list (definitions of their own, not inlined: the
 -- vocabulary below is at the depth that the code generator takes).
 namespace Segments
-@[noinline] def kinds : List Noun := SegA.kinds ++ SegB.kinds ++ SegC.kinds ++ SegD.kinds
-@[noinline] def kindMods : List Modifier := SegA.kindMods ++ SegB.kindMods ++ SegC.kindMods ++ SegD.kindMods
-@[noinline] def nouns : List Noun := SegA.nouns ++ SegB.nouns ++ SegC.nouns ++ SegD.nouns
-@[noinline] def mods : List Modifier := SegA.mods ++ SegB.mods ++ SegC.mods ++ SegD.mods
-@[noinline] def notions : List Notion := SegA.notions ++ SegB.notions ++ SegC.notions ++ SegD.notions
-@[noinline] def methods : List Method := SegA.methods ++ SegB.methods ++ SegC.methods ++ SegD.methods
+@[noinline] def kinds : List Noun := SegA1.kinds ++ SegB1.kinds ++ SegC1.kinds ++ SegD1.kinds ++ SegA.kinds ++ SegB.kinds ++ SegC.kinds ++ SegD.kinds ++ SegE.kinds
+@[noinline] def kindMods : List Modifier := SegA1.kindMods ++ SegB1.kindMods ++ SegC1.kindMods ++ SegD1.kindMods ++ SegA.kindMods ++ SegB.kindMods ++ SegC.kindMods ++ SegD.kindMods ++ SegE.kindMods
+@[noinline] def nouns : List Noun := SegA1.nouns ++ SegB1.nouns ++ SegC1.nouns ++ SegD1.nouns ++ SegA.nouns ++ SegB.nouns ++ SegC.nouns ++ SegD.nouns ++ SegE.nouns
+@[noinline] def mods : List Modifier := SegA1.mods ++ SegB1.mods ++ SegC1.mods ++ SegD1.mods ++ SegA.mods ++ SegB.mods ++ SegC.mods ++ SegD.mods ++ SegE.mods
+@[noinline] def notions : List Notion := SegA1.notions ++ SegB1.notions ++ SegC1.notions ++ SegD1.notions ++ SegA.notions ++ SegB.notions ++ SegC.notions ++ SegD.notions ++ SegE.notions
+@[noinline] def methods : List Method := SegA1.methods ++ SegB1.methods ++ SegC1.methods ++ SegD1.methods ++ SegA.methods ++ SegB.methods ++ SegC.methods ++ SegD.methods ++ SegE.methods
 end Segments
 
 /-- The classes and the constants with those of the segments. -/
-def classesAll : List TyCon := classes ++ SegA.classes ++ SegB.classes ++ SegC.classes ++ SegD.classes
-def tableAll : List (Ty × Codes × Codes × List Ty) := table ++ SegA.table ++ SegB.table ++ SegC.table ++ SegD.table
+def classesAll : List TyCon := classes ++ SegA1.classes ++ SegB1.classes ++ SegC1.classes ++ SegD1.classes ++ SegA.classes ++ SegB.classes ++ SegC.classes ++ SegD.classes ++ SegE.classes
+def tableAll : List (Ty × Codes × Codes × List Ty) := table ++ SegA1.table ++ SegB1.table ++ SegC1.table ++ SegD1.table ++ SegA.table ++ SegB.table ++ SegC.table ++ SegD.table ++ SegE.table
 
 def vocab : Vocab where
   consts := tableAll.map (·.1)
