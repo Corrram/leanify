@@ -1326,6 +1326,20 @@ globs = ["GapOrders.+"]
 # «SegB: test articles» (after this line)
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
+# shelves and racks, torsors and action sets, modules and algebras over a ring, elements of monoids.
+name = "GapActions"
+srcDir = "tests"
+globs = ["GapActions.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
+# rings without a unit or associativity, idempotent semirings, star structures, the spectrum.
+name = "GapRings"
+srcDir = "tests"
+globs = ["GapRings.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
 # magmas, cancellative semigroups and monoids, monoids with zero, ordered monoids.
 name = "GapMonoids"
 srcDir = "tests"

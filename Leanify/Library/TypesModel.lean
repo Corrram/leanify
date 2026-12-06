@@ -195,6 +195,35 @@ import Mathlib.Order.SuccPred.Archimedean
 import Mathlib.Order.Max
 -- (the imports of segment A are written above this line; nothing else is written here)
 -- «SegB: imports» (after this line)
+import Mathlib.Algebra.Quandle
+import Mathlib.Algebra.Order.Kleene
+import Mathlib.Algebra.Order.Quantale
+import Mathlib.Algebra.NonAssoc.PreLie.Basic
+import Mathlib.Algebra.NonAssoc.LieAdmissible.Defs
+import Mathlib.Algebra.Jordan.Basic
+import Mathlib.Algebra.Ring.Semireal.Defs
+import Mathlib.Algebra.Star.Basic
+import Mathlib.Algebra.Torsor.Defs
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.FinitePresentation
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Central.Defs
+import Mathlib.Algebra.Azumaya.Defs
+import Mathlib.Algebra.Lie.Killing
+import Mathlib.Algebra.Lie.Semisimple.Defs
+import Mathlib.Algebra.Group.Action.Pretransitive
+import Mathlib.Algebra.Group.Action.Faithful
+import Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
+import Mathlib.Algebra.Polynomial.RuleOfSigns
+import Mathlib.Algebra.QuadraticDiscriminant
+import Mathlib.Algebra.Ring.SumsOfSquares
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Algebra.Ring.Associator
+import Mathlib.Algebra.Order.Group.Unbundled.Abs
+import Mathlib.Algebra.CharP.Defs
+import Mathlib.Algebra.Group.Center
+import Mathlib.Algebra.Regular.Defs
+import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.Algebra.Group.UniqueProds.Basic
 import Mathlib.Algebra.Order.AddGroupWithTop
 import Mathlib.Algebra.Order.Monoid.Defs
@@ -983,6 +1012,35 @@ abbrev IsGaloisConnection {α β : Type} [Preorder α] [Preorder β] (l : α →
 
 /-! #### Segment B -/
 -- «SegB: meanings» (after this line)
+
+abbrev IsAddUnitOf {α : Type} [AddMonoid α] (a : α) : Prop := IsAddUnit a
+abbrev IsLeftRegularOf {α : Type} [Mul α] (a : α) : Prop := IsLeftRegular a
+abbrev IsRightRegularOf {α : Type} [Mul α] (a : α) : Prop := IsRightRegular a
+abbrev IsAddRegularOf {α : Type} [Add α] (a : α) : Prop := IsAddRegular a
+abbrev IsAddLeftRegularOf {α : Type} [Add α] (a : α) : Prop := IsAddLeftRegular a
+abbrev IsAddRightRegularOf {α : Type} [Add α] (a : α) : Prop := IsAddRightRegular a
+abbrev IsMulCentralOf {α : Type} [Mul α] (a : α) : Prop := IsMulCentral a
+abbrev IsAddCentralOf {α : Type} [Add α] (a : α) : Prop := IsAddCentral a
+abbrev IsSumSqOf {α : Type} [NonUnitalNonAssocSemiring α] (a : α) : Prop := IsSumSq a
+abbrev IsSumNonzeroSqOf {α : Type} [NonUnitalNonAssocSemiring α] (a : α) : Prop := IsSumNonzeroSq a
+abbrev IsPrimalOf {α : Type} [Monoid α] (a : α) : Prop := IsPrimal a
+abbrev IsQuasiregularOf {α : Type} [NonUnitalSemiring α] (a : α) : Prop := IsQuasiregular a
+abbrev associatorOf {α : Type} [NonUnitalNonAssocRing α] (a b c : α) : α := associator a b c
+abbrev shelfActOf {α : Type} [Shelf α] (a b : α) : α := Shelf.act a b
+abbrev rackInvActOf {α : Type} [Rack α] (a b : α) : α := Rack.invAct a b
+abbrev IsInvolutoryRack {α : Type} [Rack α] : Prop := Rack.IsInvolutory α
+abbrev NormalizerConditionOf {α : Type} [Group α] : Prop := NormalizerCondition α
+abbrev setCentralizerOf {α : Type} [Mul α] (S : Set α) : Set α := Set.centralizer S
+abbrev addCenterOf {α : Type} [Add α] : Set α := Set.addCenter α
+abbrev addCentralizerOf {α : Type} [Add α] (S : Set α) : Set α := Set.addCentralizer S
+abbrev spectrumOf {α : Type} (β : Type) [CommRing β] [Ring α] [Algebra β α] (a : α) : Set β := spectrum β a
+abbrev quasispectrumOf {α : Type} (β : Type) [CommRing β] [Ring α] [Algebra β α] (a : α) : Set β := quasispectrum β a
+abbrev resolventSetOf {α : Type} (β : Type) [CommRing β] [Ring α] [Algebra β α] (a : α) : Set β := resolventSet β a
+noncomputable abbrev trailingCoeffOf {α : Type} [Ring α] (f : Polynomial α) : α := f.trailingCoeff
+noncomputable abbrev signVariationsOf {α : Type} [Ring α] [LinearOrder α] (f : Polynomial α) : ℝ := (f.signVariations : ℝ)
+abbrev discrimOf {α : Type} [Ring α] (a b c : α) : α := discrim a b c
+abbrev HasExpChar {α : Type} [Ring α] (p : ℝ) : Prop := ∃ n : ℕ, (n : ℝ) = p ∧ ExpChar α n
+noncomputable abbrev ringExpCharOf {α : Type} [Ring α] : ℝ := (ringExpChar α : ℝ)
 
 -- (end of segment B)
 

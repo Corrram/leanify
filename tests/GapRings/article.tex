@@ -1,0 +1,141 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): idempotent semirings and quantales, commutative rings without a unit or
+% associativity, pre-Lie and Jordan rings, star structures, sums of squares, the spectrum, and
+% notions of polynomials (segment B).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rings without a unit, idempotent semirings, star structures}
+
+\begin{lemma}\label{idem-semiring}
+Let $R$ be an idempotent semiring and let $a\in R$. Then $a+a=a$.
+\end{lemma}
+
+\begin{lemma}\label{idem-comm-semiring}
+Let $R$ be an idempotent commutative semiring and let $a,b\in R$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{kleene-algebra}
+Let $K$ be a Kleene algebra and let $a\in K$. Then $a+a=a$.
+\end{lemma}
+
+\begin{lemma}\label{quantale}
+Let $Q$ be a quantale and let $a,b,c\in Q$. Then $(ab)c=a(bc)$.
+\end{lemma}
+
+\begin{lemma}\label{add-quantale}
+Let $Q$ be an additive quantale and let $a,b,c\in Q$. Then $(a+b)+c=a+(b+c)$.
+\end{lemma}
+
+\begin{lemma}\label{nunna-comm-semiring}
+Let $R$ be a non-unital non-associative commutative semiring and let $a,b\in R$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-comm-semiring}
+Let $R$ be a non-unital commutative semiring and let $a,b,c\in R$. Then $(ab)c=a(bc)$.
+\end{lemma}
+
+\begin{lemma}\label{nonassoc-comm-semiring}
+Let $R$ be a non-associative commutative semiring and let $a\in R$. Then $1\cdot a=a$.
+\end{lemma}
+
+\begin{lemma}\label{nunna-comm-ring}
+Let $R$ be a non-unital non-associative commutative ring and let $a,b,c\in R$. Then $a(b-c)=ab-ac$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-comm-ring}
+Let $R$ be a non-unital commutative ring and let $a,b\in R$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{nonassoc-comm-ring}
+Let $R$ be a non-associative commutative ring and let $a\in R$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{left-pre-lie}
+Let $R$ be a left pre-Lie ring and let $x,y,z\in R$. Then the associator of $x$, $y$ and $z$ equals the associator of $y$, $x$ and $z$.
+\end{lemma}
+
+\begin{lemma}\label{right-pre-lie}
+Let $R$ be a right pre-Lie ring and let $x,y,z\in R$. Then the associator of $x$, $y$ and $z$ equals the associator of $x$, $z$ and $y$.
+\end{lemma}
+
+\begin{lemma}\label{lie-admissible}
+Let $R$ be a Lie-admissible ring and let $a,b,c\in R$. Then $a(b+c)=ab+ac$.
+\end{lemma}
+
+\begin{lemma}\label{jordan}
+Let $R$ be a Jordan ring and let $a,b\in R$. Then $(ab)a=a(ba)$.
+\end{lemma}
+
+\begin{lemma}\label{comm-jordan}
+Let $R$ be a commutative Jordan ring and let $a,b\in R$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{semireal}
+Let $R$ be a semireal ring and let $a\in R$. Then $1+a\cdot a\ne 0$.
+\end{lemma}
+
+\begin{lemma}\label{star}
+Let $X$ be a set with a star operation and let $a\in X$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{involutive-star}
+Let $X$ be a set with an involutive star operation and let $a\in X$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{star-semigroup}
+Let $S$ be a star semigroup and let $a,b,c\in S$. Then $(ab)c=a(bc)$.
+\end{lemma}
+
+\begin{lemma}\label{star-monoid-trivial}
+Let $M$ be a star monoid with trivial star and let $a\in M$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{sum-sq}
+Let $R$ be a ring and let $a\in R$. Then $a\cdot a$ is a sum of squares.
+\end{lemma}
+
+\begin{lemma}\label{sum-nonzero-sq}
+Let $R$ be a ring and let $a\in R$. If $a\ne 0$, then $a\cdot a$ is a sum of nonzero squares.
+\end{lemma}
+
+\begin{lemma}\label{quasiregular}
+Let $R$ be a ring and let $a\in R$. If $a$ is quasiregular, then $a$ is quasiregular.
+\end{lemma}
+
+\begin{lemma}\label{spectrum}
+Let $K$ be a field, let $A$ be an algebra over $K$ and let $a\in A$. Let $r\in K$. If $r$ lies in the spectrum of $a$ over $K$, then $r$ lies in the quasispectrum of $a$ over $K$.
+\end{lemma}
+
+\begin{lemma}\label{resolvent}
+Let $K$ be a field, let $A$ be an algebra over $K$, let $a\in A$ and let $r\in K$. If $r$ lies in the resolvent set of $a$ over $K$, then $r$ does not lie in the spectrum of $a$ over $K$.
+\end{lemma}
+
+\begin{lemma}\label{trailing-coeff}
+Let $R$ be a ring and let $f$ be a polynomial over $R$. Then the leading coefficient of the reverse of $f$ equals the trailing coefficient of $f$.
+\end{lemma}
+
+\begin{lemma}\label{sign-variations}
+Let $K$ be an ordered field and let $f$ be a polynomial over $K$. Then the number of sign variations of $f$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{discrim}
+Let $R$ be a ring and let $a,b,c\in R$. Then the discriminant of the quadratic with coefficients $a$, $b$ and $c$ equals $b^2-4ac$.
+\end{lemma}
+
+\begin{lemma}\label{exp-char}
+Let $K$ be a field of characteristic zero. Then the exponential characteristic of $K$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{exp-char-of}
+Let $K$ be a field of exponential characteristic $1$ and let $a\in K$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\end{document}

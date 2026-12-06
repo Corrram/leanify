@@ -1146,10 +1146,79 @@ def classes : List TyCon := [
   { name := w!"unique products", lean := w!"UniqueProds", needs := [0], prop := true },                      -- K0 + 25
   { name := w!"unique sums", lean := w!"UniqueSums", needs := [6], prop := true },                           -- K0 + 26
   { name := w!"two unique products", lean := w!"TwoUniqueProds", needs := [0], prop := true },               -- K0 + 27
-  { name := w!"two unique sums", lean := w!"TwoUniqueSums", needs := [6], prop := true }                     -- K0 + 28
+  { name := w!"two unique sums", lean := w!"TwoUniqueSums", needs := [6], prop := true },                    -- K0 + 28
+  -- (shelves, idempotent semirings, commutative rings without a unit, non-associative rings, star: round 2)
+  { name := w!"shelf", lean := w!"Shelf" },                                                                  -- K0 + 29
+  { name := w!"rack", lean := w!"Rack", gives := [K0 + 29] },                                                -- K0 + 30
+  { name := w!"quandle", lean := w!"Quandle", gives := [K0 + 30] },                                          -- K0 + 31
+  { name := w!"idempotent semiring", lean := w!"IdemSemiring", gives := [142, 33], carried := [.add, .mul] }, -- K0 + 32
+  { name := w!"idempotent commutative semiring", lean := w!"IdemCommSemiring", gives := [143, K0 + 32], carried := [.add, .mul] }, -- K0 + 33
+  { name := w!"Kleene algebra", lean := w!"KleeneAlgebra", gives := [K0 + 32], carried := [.add, .mul] },    -- K0 + 34
+  { name := w!"quantale", lean := w!"IsQuantale", needs := [79, 83], prop := true },                         -- K0 + 35
+  { name := w!"additive quantale", lean := w!"IsAddQuantale", needs := [215, 83], prop := true },            -- K0 + 36
+  { name := w!"non-unital non-associative commutative semiring", lean := w!"NonUnitalNonAssocCommSemiring", gives := [187, K0 + 0], carried := [.add, .mul] }, -- K0 + 37
+  { name := w!"non-unital commutative semiring", lean := w!"NonUnitalCommSemiring", gives := [188, K0 + 37], carried := [.add, .mul] }, -- K0 + 38
+  { name := w!"non-associative commutative semiring", lean := w!"NonAssocCommSemiring", gives := [189, K0 + 37], carried := [.add, .mul] }, -- K0 + 39
+  { name := w!"non-unital non-associative commutative ring", lean := w!"NonUnitalNonAssocCommRing", gives := [190, K0 + 37], carried := [.add, .mul] }, -- K0 + 40
+  { name := w!"non-unital commutative ring", lean := w!"NonUnitalCommRing", gives := [191, K0 + 40], carried := [.add, .mul] }, -- K0 + 41
+  { name := w!"non-associative commutative ring", lean := w!"NonAssocCommRing", gives := [192, K0 + 40, K0 + 39], carried := [.add, .mul] }, -- K0 + 42
+  { name := w!"left pre-Lie ring", lean := w!"LeftPreLieRing", gives := [190], carried := [.add, .mul] },    -- K0 + 43
+  { name := w!"right pre-Lie ring", lean := w!"RightPreLieRing", gives := [190], carried := [.add, .mul] },  -- K0 + 44
+  { name := w!"Lie-admissible ring", lean := w!"LieAdmissibleRing", gives := [190], carried := [.add, .mul] }, -- K0 + 45
+  { name := w!"Jordan", lean := w!"IsJordan", needs := [0], prop := true },                                  -- K0 + 46
+  { name := w!"commutative Jordan", lean := w!"IsCommJordan", needs := [K0 + 0], prop := true },             -- K0 + 47
+  { name := w!"semireal", lean := w!"IsSemireal", needs := [6, 0, 1, 7], prop := true },                     -- K0 + 48
+  { name := w!"star", lean := w!"Star" },                                                                    -- K0 + 49
+  { name := w!"involutive star", lean := w!"InvolutiveStar", gives := [K0 + 49] },                           -- K0 + 50
+  { name := w!"star multiplication", lean := w!"StarMul", needs := [0], gives := [K0 + 50] },                -- K0 + 51
+  { name := w!"trivial star", lean := w!"TrivialStar", needs := [K0 + 49], prop := true },                   -- K0 + 52
+  -- (classes of a type over another type of the article)
+  { name := w!"torsor", lean := w!"Torsor", args := [.par 1], argNeeds := [4] },                             -- K0 + 53
+  { name := w!"additive action", lean := w!"AddAction", args := [.par 1], argNeeds := [167] },               -- K0 + 54
+  { name := w!"Lie ring module", lean := w!"LieRingModule", args := [.par 1], needs := [24], argNeeds := [96] }, -- K0 + 55
+  { name := w!"injective", lean := w!"Module.Injective", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 56
+  { name := w!"finitely presented", lean := w!"Module.FinitePresentation", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 57
+  { name := w!"stably free", lean := w!"Module.IsStablyFree", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 58
+  { name := w!"central", lean := w!"Algebra.IsCentral", args := [.par 1], needs := [37], argNeeds := [11], prop := true }, -- K0 + 59
+  { name := w!"Azumaya", lean := w!"IsAzumaya", args := [.par 1], needs := [37], argNeeds := [11], prop := true }, -- K0 + 60
+  { name := w!"simple", lean := w!"LieAlgebra.IsSimple", args := [.par 1], needs := [97], argNeeds := [11], prop := true }, -- K0 + 61
+  { name := w!"Killing", lean := w!"LieAlgebra.IsKilling", args := [.par 1], needs := [97], argNeeds := [11], prop := true }, -- K0 + 62
+  { name := w!"central radical", lean := w!"LieAlgebra.HasCentralRadical", args := [.par 1], needs := [97], argNeeds := [11], prop := true }, -- K0 + 63
+  { name := w!"trivial radical", lean := w!"LieAlgebra.HasTrivialRadical", args := [.par 1], needs := [97], argNeeds := [11], prop := true }, -- K0 + 64
+  { name := w!"faithful", lean := w!"FaithfulSMul", args := [.par 1], needs := [178], argNeeds := [4], prop := true }, -- K0 + 65
+  { name := w!"transitive", lean := w!"MulAction.IsPretransitive", args := [.par 1], needs := [178], argNeeds := [4], prop := true } -- K0 + 66
   ]
 -- «SegB: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  (P ⟶ .prop, w!"\\operatorname{AddUnit}", w!"Leanify.Types.IsAddUnitOf", [cls 167]),                       -- C0 + 0
+  (P ⟶ .prop, w!"\\operatorname{LeftRegular}", w!"Leanify.Types.IsLeftRegularOf", [cls 0]),                 -- C0 + 1
+  (P ⟶ .prop, w!"\\operatorname{RightRegular}", w!"Leanify.Types.IsRightRegularOf", [cls 0]),               -- C0 + 2
+  (P ⟶ .prop, w!"\\operatorname{AddRegular}", w!"Leanify.Types.IsAddRegularOf", [cls 6]),                   -- C0 + 3
+  (P ⟶ .prop, w!"\\operatorname{AddLeftRegular}", w!"Leanify.Types.IsAddLeftRegularOf", [cls 6]),           -- C0 + 4
+  (P ⟶ .prop, w!"\\operatorname{AddRightRegular}", w!"Leanify.Types.IsAddRightRegularOf", [cls 6]),         -- C0 + 5
+  (P ⟶ .prop, w!"\\operatorname{Central}", w!"Leanify.Types.IsMulCentralOf", [cls 0]),                      -- C0 + 6
+  (P ⟶ .prop, w!"\\operatorname{AddCentral}", w!"Leanify.Types.IsAddCentralOf", [cls 6]),                   -- C0 + 7
+  (P ⟶ .prop, w!"\\operatorname{SumSq}", w!"Leanify.Types.IsSumSqOf", [cls 187]),                           -- C0 + 8
+  (P ⟶ .prop, w!"\\operatorname{SumNonzeroSq}", w!"Leanify.Types.IsSumNonzeroSqOf", [cls 187]),             -- C0 + 9
+  (P ⟶ .prop, w!"\\operatorname{Primal}", w!"Leanify.Types.IsPrimalOf", [cls 3]),                          -- C0 + 10
+  (P ⟶ .prop, w!"\\operatorname{Quasiregular}", w!"Leanify.Types.IsQuasiregularOf", [cls 188]),             -- C0 + 11
+  (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{associator}", w!"Leanify.Types.associatorOf", [cls 190]),               -- C0 + 12
+  (P ⟶ P ⟶ P, w!"#1\\triangleleft #2", w!"Leanify.Types.shelfActOf", [cls (K0 + 29)]),                      -- C0 + 13
+  (P ⟶ P ⟶ P, w!"#1\\triangleleft^{-1} #2", w!"Leanify.Types.rackInvActOf", [cls (K0 + 30)]),               -- C0 + 14
+  (.prop, w!"\\operatorname{Involutory}", w!"Leanify.Types.IsInvolutoryRack", [cls (K0 + 30)]),             -- C0 + 15
+  (.prop, w!"\\operatorname{NormalizerCondition}", w!"Leanify.Types.NormalizerConditionOf", [cls 4]),       -- C0 + 16
+  (SP ⟶ SP, w!"\\operatorname{C}", w!"Leanify.Types.setCentralizerOf", [cls 0]),                            -- C0 + 17
+  (SP, w!"Z^{+}", w!"Leanify.Types.addCenterOf", [cls 6]),                                                  -- C0 + 18
+  (SP ⟶ SP, w!"\\operatorname{C}^{+}", w!"Leanify.Types.addCentralizerOf", [cls 6]),                        -- C0 + 19
+  (P ⟶ SQ, w!"\\sigma", w!"Leanify.Types.spectrumOf", [cls 11 Q, cls 10, clsOver 37 Q]),                    -- C0 + 20
+  (P ⟶ SQ, w!"\\operatorname{quasispectrum}", w!"Leanify.Types.quasispectrumOf", [cls 11 Q, cls 10, clsOver 37 Q]), -- C0 + 21
+  (P ⟶ SQ, w!"\\rho", w!"Leanify.Types.resolventSetOf", [cls 11 Q, cls 10, clsOver 37 Q]),                  -- C0 + 22
+  (POL ⟶ P, w!"\\operatorname{tc}", w!"Leanify.Types.trailingCoeffOf", [cls 10]),                           -- C0 + 23
+  (POL ⟶ .real, w!"\\operatorname{V}", w!"Leanify.Types.signVariationsOf", [cls 10, cls 34]),               -- C0 + 24
+  (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{discrim}", w!"Leanify.Types.discrimOf", [cls 10]),                      -- C0 + 25
+  (.real ⟶ .prop, w!"\\operatorname{ExpChar}", w!"Leanify.Types.HasExpChar", [cls 10]),                     -- C0 + 26
+  (.real, w!"\\operatorname{expchar}", w!"Leanify.Types.ringExpCharOf", [cls 10])                           -- C0 + 27
+  ]
 -- «SegB: nouns of types»
 def kinds : List Noun := [
   kind phrase!"commutative magma" phrase!"commutative magmas" [K0 + 0] "a set with a commutative multiplication (Mathlib `CommMagma`)",
@@ -1174,7 +1243,39 @@ def kinds : List Noun := [
   kind phrase!"canonically ordered commutative monoid" phrase!"canonically ordered commutative monoids" [80, 33, 174, K0 + 21] "an ordered commutative monoid in which `a ≤ b` exactly when `b = a * c` for some `c` (Mathlib `CanonicallyOrderedMul`)",
   kind phrase!"ordered cancellative commutative monoid" phrase!"ordered cancellative commutative monoids" [80, 33, K0 + 22] "a commutative monoid with a partial order for which multiplication is monotone and reflects `≤` (Mathlib `IsOrderedCancelMonoid`)",
   kind phrase!"linearly ordered additive commutative monoid with top" phrase!"linearly ordered additive commutative monoids with top" [K0 + 23] "(Mathlib `LinearOrderedAddCommMonoidWithTop`)",
-  kind phrase!"linearly ordered additive commutative group with top" phrase!"linearly ordered additive commutative groups with top" [K0 + 24] "the value group of an additive valuation, with `⊤` (Mathlib `LinearOrderedAddCommGroupWithTop`)"
+  kind phrase!"linearly ordered additive commutative group with top" phrase!"linearly ordered additive commutative groups with top" [K0 + 24] "the value group of an additive valuation, with `⊤` (Mathlib `LinearOrderedAddCommGroupWithTop`)",
+  kind phrase!"shelf" phrase!"shelves" [K0 + 29] "a set with a self-distributive operation `x ◃ y` (Mathlib `Shelf`)",
+  kind phrase!"rack" phrase!"racks" [K0 + 30] "a shelf in which every `x ◃ ·` is a bijection (Mathlib `Rack`)",
+  kind phrase!"quandle" phrase!"quandles" [K0 + 31] "a rack with `x ◃ x = x` (Mathlib `Quandle`)",
+  kind phrase!"idempotent semiring" phrase!"idempotent semirings" [K0 + 32] "a semiring with `a + a = a`, ordered by `a ≤ b ↔ a + b = b` (Mathlib `IdemSemiring`)",
+  kind phrase!"idempotent commutative semiring" phrase!"idempotent commutative semirings" [K0 + 33] "(Mathlib `IdemCommSemiring`)",
+  kind phrase!"kleene algebra" phrase!"kleene algebras" [K0 + 34] "an idempotent semiring with a star `a∗` (Mathlib `KleeneAlgebra`)",
+  kind phrase!"quantale" phrase!"quantales" [79, 83, K0 + 35] "a semigroup that is a complete lattice, with multiplication distributing over arbitrary joins (Mathlib `Semigroup`, `CompleteLattice`, `IsQuantale`)",
+  kind phrase!"additive quantale" phrase!"additive quantales" [215, 83, K0 + 36] "(Mathlib `AddSemigroup`, `CompleteLattice`, `IsAddQuantale`)",
+  kind phrase!"nonunital nonassociative commutative semiring" phrase!"nonunital nonassociative commutative semirings" [K0 + 37] "(Mathlib `NonUnitalNonAssocCommSemiring`)",
+  kind phrase!"nonunital commutative semiring" phrase!"nonunital commutative semirings" [K0 + 38] "`non-unital commutative semiring` (Mathlib `NonUnitalCommSemiring`)",
+  kind phrase!"nonassociative commutative semiring" phrase!"nonassociative commutative semirings" [K0 + 39] "(Mathlib `NonAssocCommSemiring`)",
+  kind phrase!"nonunital nonassociative commutative ring" phrase!"nonunital nonassociative commutative rings" [K0 + 40] "(Mathlib `NonUnitalNonAssocCommRing`)",
+  kind phrase!"nonunital commutative ring" phrase!"nonunital commutative rings" [K0 + 41] "`non-unital commutative ring`: a commutative ring that need not have a `1` (Mathlib `NonUnitalCommRing`)",
+  kind phrase!"nonassociative commutative ring" phrase!"nonassociative commutative rings" [K0 + 42] "(Mathlib `NonAssocCommRing`)",
+  kind phrase!"left pre-lie ring" phrase!"left pre-lie rings" [K0 + 43] "a non-associative ring whose associator is symmetric in its first two arguments (Mathlib `LeftPreLieRing`)",
+  kind phrase!"right pre-lie ring" phrase!"right pre-lie rings" [K0 + 44] "a non-associative ring whose associator is symmetric in its last two arguments (Mathlib `RightPreLieRing`)",
+  kind phrase!"lie-admissible ring" phrase!"lie-admissible rings" [K0 + 45] "a non-associative ring whose commutator is a Lie bracket (Mathlib `LieAdmissibleRing`)",
+  kind phrase!"jordan ring" phrase!"jordan rings" [190, K0 + 46] "a non-associative ring with the Jordan identities (Mathlib `NonUnitalNonAssocRing`, `IsJordan`)",
+  kind phrase!"commutative jordan ring" phrase!"commutative jordan rings" [K0 + 40, K0 + 47] "a commutative non-associative ring with `(a b) a² = a (b a²)` (Mathlib `NonUnitalNonAssocCommRing`, `IsCommJordan`)",
+  kind phrase!"set with a star operation" phrase!"sets with a star operation" [K0 + 49] "a set with an operation `star` (Mathlib `Star`)",
+  kind phrase!"set with an involutive star operation" phrase!"sets with an involutive star operation" [K0 + 50] "a set with an operation `star` that is its own inverse (Mathlib `InvolutiveStar`)",
+  kind phrase!"star semigroup" phrase!"star semigroups" [79, K0 + 51] "a semigroup with an involution `star` that reverses products (Mathlib `Semigroup`, `StarMul`)",
+  kind phrase!"star monoid" phrase!"star monoids" [3, K0 + 51] "a monoid with an involution `star` that reverses products (Mathlib `Monoid`, `StarMul`)",
+  kindOver phrase!"torsor" phrase!"torsors" [clsOver (K0 + 53) Q] "over a group `G` of the article: a nonempty set on which `G` acts freely and transitively (Mathlib `Torsor G P`)",
+  kindOver phrase!"additive action set" phrase!"additive action sets" [clsOver (K0 + 54) Q] "over an additive monoid `G` of the article: a set with an action `g +ᵥ x` of `G` (Mathlib `AddAction G X`)",
+  kindOver phrase!"lie ring module" phrase!"lie ring modules" [cls 24, clsOver (K0 + 55) Q] "over a Lie ring `L` of the article: an additive abelian group with a bracket `⁅x, m⁆` (Mathlib `LieRingModule L M`)",
+  kindOver phrase!"central algebra" phrase!"central algebras" [cls 10, clsOver 37 Q, clsOver (K0 + 59) Q] "over a commutative ring or a field `K` of the article: its centre is `K` (Mathlib `Algebra.IsCentral K A`)",
+  kindOver phrase!"azumaya algebra" phrase!"azumaya algebras" [cls 10, clsOver 37 Q, clsOver (K0 + 60) Q] "over a commutative ring `R` of the article (Mathlib `IsAzumaya R A`)",
+  kindOver phrase!"simple lie algebra" phrase!"simple lie algebras" [cls 96, clsOver 97 Q, clsOver (K0 + 61) Q] "over a commutative ring or a field `K` of the article: not abelian, with no ideals but `0` and itself (Mathlib `LieAlgebra.IsSimple K L`)",
+  kindOver phrase!"killing lie algebra" phrase!"killing lie algebras" [cls 96, clsOver 97 Q, clsOver (K0 + 62) Q] "over a commutative ring or a field `K` of the article: its Killing form is non-singular (Mathlib `LieAlgebra.IsKilling K L`)",
+  kindOver phrase!"faithful action set" phrase!"faithful action sets" [clsOver 178 Q, clsOver (K0 + 65) Q] "over a group `G` of the article: only `1` acts as the identity (Mathlib `FaithfulSMul G X`)",
+  kindOver phrase!"transitive action set" phrase!"transitive action sets" [clsOver 178 Q, clsOver (K0 + 66) Q] "over a group `G` of the article: any point is moved to any other (Mathlib `MulAction.IsPretransitive G X`)"
   ]
 -- «SegB: modifiers of nouns of types»
 def kindMods : List Modifier := [
@@ -1195,14 +1296,77 @@ def kindMods : List Modifier := [
   { phrase := phrase!"with two unique products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 27))),
     doc := "of a set with a multiplication: for any two finite subsets, not both singletons, two products are obtained in one way only (Mathlib `TwoUniqueProds`)" },
   { phrase := phrase!"with two unique sums", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 28))),
-    doc := "the additive form (Mathlib `TwoUniqueSums`)" }
+    doc := "the additive form (Mathlib `TwoUniqueSums`)" },
+  kindAdj phrase!"semireal" (K0 + 48) "of a ring: `-1` is not a sum of squares (Mathlib `IsSemireal`)",
+  { phrase := phrase!"with trivial star", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 52))),
+    doc := "of a set with a star operation: `star a = a` (Mathlib `TrivialStar`)" },
+  { phrase := phrase!"involutory", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.constAt (C0 + 15) [P]),
+    doc := "of a rack: every `x ◃ ·` is its own inverse (Mathlib `Rack.IsInvolutory`)" },
+  { phrase := phrase!"satisfying the normalizer condition", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.constAt (C0 + 16) [P]),
+    doc := "of a group: every proper subgroup is a proper subgroup of its normalizer (Mathlib `NormalizerCondition`)" },
+  kindNum phrase!"of exponential characteristic $v$" (.app (.constAt (C0 + 26) [P]) (.loc 1))
+    "of a ring or a field: `1` in characteristic zero, the characteristic where that is a prime (Mathlib `ExpChar R p`)",
+  { phrase := phrase!"injective", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 56) Q)),
+    doc := "of a module over a ring: maps into it extend along injective linear maps (Mathlib `Module.Injective R M`)" },
+  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 57) Q)),
+    doc := "of a module: finitely many generators with finitely many relations (Mathlib `Module.FinitePresentation R M`)" },
+  { phrase := phrase!"stably free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 58) Q)),
+    doc := "of a module: its sum with a finitely generated free module is free (Mathlib `Module.IsStablyFree R M`)" },
+  { phrase := phrase!"with central radical", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 63) Q)),
+    doc := "of a Lie algebra: its radical is its centre (Mathlib `LieAlgebra.HasCentralRadical K L`)" },
+  { phrase := phrase!"with trivial radical", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 64) Q)),
+    doc := "of a Lie algebra: its radical is `0` (Mathlib `LieAlgebra.HasTrivialRadical K L`)" }
   ]
 -- «SegB: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  elemNoun phrase!"additive unit" phrase!"additive units" (k1 (C0 + 0)) "of an additive monoid: an element with an additive inverse (Mathlib `IsAddUnit`)",
+  elemNoun phrase!"sum of squares" phrase!"sums of squares" (k1 (C0 + 8)) "of a ring or a semiring (Mathlib `IsSumSq`)",
+  elemNoun phrase!"sum of nonzero squares" phrase!"sums of nonzero squares" (k1 (C0 + 9)) "of a ring or a semiring: a nonempty sum of squares of elements other than `0` (Mathlib `IsSumNonzeroSq`)"
+  ]
 -- «SegB: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  elemAdj phrase!"left regular" (k1 (C0 + 1)) "of an element of a set with a multiplication: multiplication by it on the left is injective (Mathlib `IsLeftRegular`)",
+  elemAdj phrase!"right regular" (k1 (C0 + 2)) "multiplication by it on the right is injective (Mathlib `IsRightRegular`)",
+  elemAdj phrase!"additively regular" (k1 (C0 + 3)) "of an element of a set with an addition: adding it on either side is injective (Mathlib `IsAddRegular`)",
+  elemAdj phrase!"additively left regular" (k1 (C0 + 4)) "(Mathlib `IsAddLeftRegular`)",
+  elemAdj phrase!"additively right regular" (k1 (C0 + 5)) "(Mathlib `IsAddRightRegular`)",
+  elemAdj phrase!"central" (k1 (C0 + 6)) "of an element of a set with a multiplication: it commutes and associates with all elements (Mathlib `IsMulCentral`)",
+  elemAdj phrase!"additively central" (k1 (C0 + 7)) "of an element of a set with an addition (Mathlib `IsAddCentral`)",
+  elemAdj phrase!"primal" (k1 (C0 + 10)) "of an element of a monoid: where it divides a product `b c`, it is a product of a divisor of `b` and a divisor of `c` (Mathlib `IsPrimal`)",
+  elemAdj phrase!"quasiregular" (k1 (C0 + 11)) "of an element of a ring that need not have a `1`: it has an inverse for `x ∘ y = x + y + x y` (Mathlib `IsQuasiregular`)"
+  ]
 -- «SegB: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"associator of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P, value := .constAt (C0 + 12) [P],
+    doc := "of three elements of a non-associative ring: `(x y) z - x (y z)` (Mathlib `associator`)" },
+  { name := phrase!"shelf action of $v$ on $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 13) [P],
+    doc := "of two elements of a shelf, a rack or a quandle (Mathlib `x ◃ y`, `Shelf.act`)" },
+  { name := phrase!"inverse shelf action of $v$ on $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 14) [P],
+    doc := "of two elements of a rack or a quandle (Mathlib `x ◃⁻¹ y`, `Rack.invAct`)" },
+  { name := phrase!"centralizer of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 17) [P],
+    doc := "of a subset of a set with a multiplication: the elements that commute with all of it (Mathlib `Set.centralizer`)" },
+  { name := phrase!"additive center of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 18),
+    doc := "of a set with an addition: its additively central elements (Mathlib `Set.addCenter`)" },
+  { name := phrase!"additive centralizer of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 19) [P],
+    doc := "of a subset of a set with an addition (Mathlib `Set.addCentralizer`)" },
+  { name := phrase!"spectrum of $v$ over $v$", ty := P ⟶ SQ ⟶ SQ,
+    value := close <| lamT P (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun _ => app (lift (.constAt (C0 + 20) [P, Q])) a,
+    doc := "of an element of an algebra over a commutative ring: the scalars `r` for which `r - a` is not a unit (Mathlib `spectrum R a`)" },
+  { name := phrase!"quasispectrum of $v$ over $v$", ty := P ⟶ SQ ⟶ SQ,
+    value := close <| lamT P (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun _ => app (lift (.constAt (C0 + 21) [P, Q])) a,
+    doc := "of an element of an algebra over a commutative ring (Mathlib `quasispectrum R a`)" },
+  { name := phrase!"resolvent set of $v$ over $v$", ty := P ⟶ SQ ⟶ SQ,
+    value := close <| lamT P (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun _ => app (lift (.constAt (C0 + 22) [P, Q])) a,
+    doc := "of an element of an algebra over a commutative ring: the scalars `r` for which `r - a` is a unit (Mathlib `resolventSet R a`)" },
+  { name := phrase!"trailing coefficient of $v$", ty := POL ⟶ P, value := .constAt (C0 + 23) [P],
+    doc := "of a polynomial: the coefficient of its lowest term (Mathlib `Polynomial.trailingCoeff`)" },
+  { name := phrase!"number of sign variations of $v$", ty := POL ⟶ .real, value := .constAt (C0 + 24) [P],
+    doc := "of a polynomial over a linearly ordered ring: the sign changes in the sequence of its nonzero coefficients (Mathlib `Polynomial.signVariations`)" },
+  { name := phrase!"discriminant of the quadratic with coefficients $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P, value := .constAt (C0 + 25) [P],
+    doc := "of three elements `a`, `b`, `c` of a ring: `b² - 4 a c` (Mathlib `discrim`)" },
+  { name := phrase!"exponential characteristic of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 27),
+    doc := "of a ring: `1` in characteristic zero, else its characteristic (Mathlib `ringExpChar`)" }
+  ]
 -- «SegB: notations»
 def methods : List Method := []
 end SegB
