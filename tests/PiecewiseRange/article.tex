@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[vocab={realfunctions}]{leanify}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+
+\section{A function given by pieces, each with its range after it}
+
+Define $\Lambda:[-1,1]\to[-1,1]$ by $\Lambda(-1)\coloneqq-1$,
+\begin{equation}
+  \label{eq:Lambda-def}
+  \Lambda(n)\coloneqq4\Bigl(\frac{1+n}{2}\Bigr)^{3/4}-n-2,
+  \qquad n\in\bigl[-\tfrac78,1\bigr],
+\end{equation}
+and, on $(-1,-\frac78)$, parametrically by
+\begin{equation}
+  \label{eq:Lambda-param}
+  \begin{gathered}
+  \Lambda(n_b)\coloneqq-1+\frac{(2-b)b^3}{1-b},
+  \qquad b\in\bigl(0,\tfrac12\bigr),\\[0.5ex]
+  \text{where}\qquad
+  n_b\coloneqq-1+\frac{b^4(3-2b)}{4(1-b)^2}.
+  \end{gathered}
+\end{equation}
+
+\begin{theorem}\label{thm:value}
+It holds that $\Lambda(1)=1$.
+\end{theorem}
+
+\end{document}

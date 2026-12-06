@@ -212,6 +212,50 @@ of the result and whatever the subject:
 
 ## Decisions
 
+Built on 2026-12-03, square matrices: a type built from two types of the article.
+
+*A constructor of two types is read at the pairs of types.* `Let $A$ be a square matrix over
+$R$ indexed by $I$.` binds `A : Matrix I I R` (the constructor `SqMatrix`, `cls 184`, marked
+`TyCon.pairs`): its entries are read at each pair of types that the article binds, from the
+second of them on (`Vocab.pairsAt`), and its noun has two complements (`Noun.arg2`, `over
+$R$` and `indexed by $I$`). `$I$` is bound as a `finite index set` (Mathlib `Fintype`,
+`DecidableEq`). The determinant, the trace, the transpose (`A^\top`), the conjugate
+transpose, the entries, the diagonal, the Hadamard product, the identity matrix, sums,
+products and powers, and symmetric, Hermitian, diagonal, nondegenerate and invertible.
+
+*An $n\times n$ matrix is one indexed by a finite type with $n$ elements.* `Let $A$ be an
+$n\times n$ matrix over $R$.` is read as the sentence `Let $\@I_n$ be a finite index set with
+$n$ elements.` (once in a result for each `n`) followed by `Let $A$ be a square matrix over
+$R$ indexed by $\@I_n$.` (`Notation.matrixSizes`). The statement is about every such type,
+which implies the one about `Matrix (Fin n) (Fin n) R`: a statement with `Fin n` itself is
+open (types that depend on numbers). Open as well: several matrices in one `Let`
+(`Let $A,B$ be square matrices …`), rectangular matrices, vectors and `A_{ij}` for entries.
+
+Built on 2026-12-03, simple graphs on a type of the article, by the same mechanism:
+`Let $G$ be a simple graph on $V$.` binds `G : SimpleGraph V` (`cls 181`). Adjacency
+(`$v$ is adjacent to $w$ in $G$`), cliques, independent sets, vertex covers, isolated and
+universal vertices, (pre)connected, complete multipartite, bipartite with parts, the
+neighbours and common neighbours of vertices, the complete graph and the star graph, and
+containment of one graph in another on the same type (`embeddable in`, `$H$-free`). Open: a
+graph on another type than the one it is compared with (a modifier is instantiated at the
+types of what it is said of), and a graph that a `Let` defines by a notion (`let $K$ be the
+complete graph on $V$`).
+
+Built on 2026-12-03, polynomials over a ring of the article.
+
+*A polynomial is an element of a type that a constructor builds, not of a bound type.*
+`Let $f$ be a polynomial over $R$.` binds `f : Polynomial R`, as `Let $\tau$ be a topology
+on $X$.` binds `τ : TopologicalSpace X`: the type is a constructor of the vocabulary at the
+ring (`cls 180`), and no type is bound for `R[x]`. Its notation is the vocabulary's methods
+at that type (`f+g`, `fg`, `-f`, `f^n`, `f(a)` for the value at an element of the ring), so
+that a type built by a constructor is a type of the vocabulary for arithmetic where it has
+methods (`Elab.ownTy`). What is said of polynomials (monic, separable, irreducible, split,
+the degree, the coefficients, the composition, division by a monic polynomial, the
+cyclotomic and the Pochhammer polynomials, the minimal polynomial of an element of an
+algebra) is vocabulary with Mathlib's meaning. Open: `R[x]` as a ring that the article
+names (`$K[x]$ is a principal ideal domain`), the variable `x` as a polynomial, `(f+g)(a)`
+(read as a product), and polynomials over a ring of the vocabulary (`\mathbb{Z}[x]`).
+
 Built on 2026-12-01, a map beside its object and sums with conditions (step 11).
 
 *Juxtaposition is a value only where it is no product.* `$Tv$` is `T(v)` where `T` is a map

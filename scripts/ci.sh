@@ -28,7 +28,7 @@ JOBS=${JOBS:-$(nproc 2>/dev/null || echo 2)}
 # `throttle` before each background job keeps at most JOBS of them running.
 throttle() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; done; }
 
-# One part of the articles for a job that runs beside others: `SHARD=2/6` is every sixth
+# One part of the articles for a job that runs beside others: `SHARD=2/9` is every ninth
 # article, from the second on (the audit of an article does not depend on the others).
 shard() {
   if [ -z "${SHARD:-}" ]; then cat; return; fi
@@ -288,11 +288,12 @@ audit() {
   group "The kernel evaluates the compiler on the articles (the audit)"
   local out="$TMP/audit" bad=0 a
   rm -rf "$out"; mkdir -p "$out"
-  # The kernel needs up to 4 GB for one article: no more audits at a time than the memory
-  # holds at 5 GB each (a hosted runner that swaps loses its connection, and the job fails
-  # without a message of its own). AUDIT_JOBS sets the number.
+  # The kernel needs 4 to 6 GB for one article (most for the field `types`, and more as the
+  # vocabulary grows): no more audits at a time than the memory holds at 7 GB each (a hosted
+  # runner that swaps loses its connection, and the job fails with exit code 143 and no
+  # message of its own). AUDIT_JOBS sets the number.
   local mem; mem=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo 2>/dev/null || echo 8)
-  local byMem=$(( mem / 5 )); [ "$byMem" -ge 1 ] || byMem=1
+  local byMem=$(( mem / 7 )); [ "$byMem" -ge 1 ] || byMem=1
   local JOBS=${AUDIT_JOBS:-$(( JOBS < byMem ? JOBS : byMem ))}
   echo "audits at a time: $JOBS (memory: ${mem} GB)"
   # An audit that passed is not run again while nothing that it reads has changed: with

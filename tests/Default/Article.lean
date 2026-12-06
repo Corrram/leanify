@@ -1,5 +1,8 @@
 import Default.Compiled
 import Leanify.Readable
+import Mathlib.Analysis.SpecialFunctions.Arsinh
+import Mathlib.Analysis.SpecialFunctions.Arcosh
+import Mathlib.Analysis.SpecialFunctions.Artanh
 import Leanify.Library.AnalysisModel
 import Leanify.Library.TopologyModel
 import Leanify.Library.CalculusModel

@@ -1,0 +1,105 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={hyperbolic,complex,combinatorics,arithmetic,special}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the fields `hyperbolic`, `complex` and `combinatorics` added from the ledger of
+% what Mathlib has (mathlib-gap/ledger.tsv), one lemma for each: the inverse hyperbolic
+% functions with their domains, the complex cosine and sine, and four counting functions.
+
+\section{Inverse hyperbolic functions}
+
+\begin{lemma}\label{arsinh}
+For every real number $x$, $\sinh(\operatorname{arsinh}(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{arcsinh-zero}
+We have $\operatorname{arcsinh}(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{arcosh}
+For every real number $x$ with $x\ge 1$, $\cosh(\operatorname{arcosh}(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{artanh}
+For every real number $x$ with $-1<x<1$, $\tanh(\operatorname{artanh}(x))=x$.
+\end{lemma}
+
+\section{The complex cosine and sine}
+
+\begin{lemma}\label{cos-sin}
+For every complex number $z$, $\cos(z)^2+\sin(z)^2=1$.
+\end{lemma}
+
+\begin{lemma}\label{euler}
+For every complex number $z$, $\exp(\mathrm{i}z)=\cos(z)+\mathrm{i}\sin(z)$.
+\end{lemma}
+
+\section{Counting functions}
+
+We write $c_n$ for the $n$th central binomial coefficient.
+
+\begin{lemma}\label{central-binomial}
+For every nonnegative integer $n$, $c_n>0$.
+\end{lemma}
+
+\begin{lemma}\label{double-factorial}
+The double factorial of $5$ is $15$.
+\end{lemma}
+
+\begin{lemma}\label{falling-factorial}
+For every nonnegative integer $n$, the falling factorial of $n$ with $n$ factors is equal to $n!$.
+\end{lemma}
+
+\begin{lemma}\label{rising-factorial}
+For every nonnegative integer $n$, the rising factorial of $1$ with $n$ factors is equal to $n!$.
+\end{lemma}
+
+
+\section{More functions of a complex number}
+
+\begin{lemma}\label{cosh-sinh}
+For every complex number $z$, $\cosh(z)^2-\sinh(z)^2=1$.
+\end{lemma}
+
+\begin{lemma}\label{exp-log}
+For every complex number $z$ with $z\neq0$, $\exp(\log(z))=z$.
+\end{lemma}
+
+\begin{lemma}\label{arg-range}
+For every complex number $z$ with $z\neq0$, $-\pi<\arg(z)$ and $\arg(z)\le\pi$.
+\end{lemma}
+
+\begin{lemma}\label{tan-cos}
+For every complex number $z$ with $\cos(z)\neq0$, $\tan(z)\cos(z)=\sin(z)$.
+\end{lemma}
+
+
+\section{Logarithms to a base and number-theoretic functions}
+
+\begin{lemma}\label{logb-pos}
+For every real number $x$ with $x>1$, the logarithm of $x$ to the base $2$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{logb-one}
+The logarithm of $1$ to the base $2$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{primorial-five}
+The primorial of $5$ equals $30$.
+\end{lemma}
+
+\begin{lemma}\label{jacobi-two-fifteen}
+The Jacobi symbol of $2$ over $15$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{ack-two-three}
+The Ackermann function of $2$ and $3$ equals $9$.
+\end{lemma}
+
+\begin{lemma}\label{nth-prime}
+Let $n$ be a positive integer. Then the $n$th prime number is not less than $2$.
+\end{lemma}
+
+\end{document}

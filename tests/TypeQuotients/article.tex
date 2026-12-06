@@ -1,0 +1,67 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Quotients of a group by a normal subgroup and of a ring by an ideal, the separation axioms by their letters, and the closure as a bar.
+% (One of the articles that `tests/TypeSubs` was split into: the kernel's audit of an article
+% of the field `types` grows faster than the article.) The Lean statements are compared
+% with the ones written by hand in Statements.lean.
+
+\section{Quotients}
+
+% `$G/N$` is a group with a surjective homomorphism from `G` whose kernel is `N`, which the
+% result binds; the Lean statement has Mathlib's `G ⧸ N`. Of a commutative ring and an
+% ideal in the same way.
+
+\begin{lemma}\label{quotabelian}
+Let $G$ be a group and let $N$ be a normal subgroup of $G$. Then $G/N$ is abelian if and only if $ghg^{-1}h^{-1}\in N$ for all $g,h\in G$.
+\end{lemma}
+
+\begin{lemma}\label{quotdomain}
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then $R/I$ is an integral domain if and only if $I$ is a prime ideal.
+\end{lemma}
+
+\begin{lemma}\label{quotorder}
+Let $G$ be a finite group and let $N$ be a normal subgroup of $G$. Then $|G/N|=[G:N]$.
+\end{lemma}
+
+\begin{lemma}\label{quotofabelian}
+Let $G$ be an abelian group and let $H$ be a normal subgroup of $G$. Then $G/H$ is abelian.
+\end{lemma}
+
+\begin{lemma}\label{quotsubgroup}
+Let $G$ be a group and let $N$ be a normal subgroup of $G$. Let $H$ be a subgroup of $G/N$. Then $1\in H$.
+\end{lemma}
+
+\begin{lemma}\label{quotcyclic}
+Let $G$ be a group and let $N$ be a normal subgroup of $G$. If $G$ is cyclic, then $G/N$ is cyclic.
+\end{lemma}
+
+% A commutative ring that is a field: said of a type that was bound as a ring, the noun is
+% the property (Mathlib's `IsField`), and so of a quotient.
+
+\begin{lemma}\label{quotfield}
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then $R/I$ is a field if and only if $I$ is a maximal ideal.
+\end{lemma}
+
+\begin{lemma}\label{ringfield}
+Let $R$ be a commutative ring. If $R$ is a field, then $R$ is an integral domain.
+\end{lemma}
+
+\section{Separation axioms by their letters, and the closure as a bar}
+
+\begin{lemma}\label{tonepoint}
+Let $X$ be a $T_1$-space and let $x\in X$. Then $\{x\}$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{tonetzero}
+Every $T_1$-space is $T_0$.
+\end{lemma}
+
+\begin{lemma}\label{barclosure}
+Let $X$ be a topological space and let $x\in X$. Then $x\in\overline{\{x\}}$.
+\end{lemma}
+
+\end{document}

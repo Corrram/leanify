@@ -883,6 +883,9 @@ def auditCommand (path : System.FilePath) (opts : List String) : IO UInt32 := do
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option leanify.kernel true
+-- (two sentences in each step that the kernel checks: a fifth less memory than with the
+-- default of eight, in the same time)
+set_option leanify.chunk 2
 
 #leanify_article {ns}.Audit {article.toString.quote} {rest}
 

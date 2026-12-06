@@ -24,6 +24,12 @@ root = "LeanifyCli"
 name = "glossary"
 root = "GlossaryMain"
 
+[[lean_exe]]
+# `python scripts/mathlib_gap.py`: what Mathlib has and the vocabulary does not
+# (docs/mathlib-gap.md). The environments are loaded when it runs.
+name = "mathlibgap"
+root = "MathlibGapMain"
+
 [[lean_lib]]
 name = "Leanify"
 globs = ["Leanify.*"]
@@ -402,6 +408,57 @@ srcDir = "tests"
 globs = ["TypeKinds.+"]
 
 [[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/): classes
+# that are properties of a type, kinds of structure, properties of subsets, elements and maps,
+# with their Lean statements compared with Mathlib's.
+name = "GapTypes"
+srcDir = "tests"
+globs = ["GapTypes.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# maps, orders, ideals and additive structures. One of the articles that GapTypes was split into.
+name = "GapOrder"
+srcDir = "tests"
+globs = ["GapOrder.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# ordered and topological algebra, metric spaces, groups and actions. One of the articles that GapTypes was split into.
+name = "GapAlgebra"
+srcDir = "tests"
+globs = ["GapAlgebra.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# polynomials over a ring of the article. One of the articles that GapTypes was split into.
+name = "GapPolynomials"
+srcDir = "tests"
+globs = ["GapPolynomials.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# simple graphs on a type of the article. One of the articles that GapTypes was split into.
+name = "GapGraphs"
+srcDir = "tests"
+globs = ["GapGraphs.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# square matrices over a ring of the article. One of the articles that GapTypes was split into.
+name = "GapMatrices"
+srcDir = "tests"
+globs = ["GapMatrices.+"]
+
+[[lean_lib]]
+# Entries of the fields hyperbolic, complex and combinatorics added from the ledger of what
+# Mathlib has (mathlib-gap/): inverse hyperbolic functions, the complex cosine and sine, and
+# counting functions, proved from Mathlib's lemmas.
+name = "GapNumbers"
+srcDir = "tests"
+globs = ["GapNumbers.+"]
+
+[[lean_lib]]
 # The field types, continued: the subsets of a group and of a ring that Mathlib has as
 # structures (subgroups, normal subgroups, ideals, subrings), the order of a group and of
 # an element, the index, the centre, kernels and units, with their Lean statements compared
@@ -409,6 +466,62 @@ globs = ["TypeKinds.+"]
 name = "TypeSubs"
 srcDir = "tests"
 globs = ["TypeSubs.+"]
+
+[[lean_lib]]
+# The field types, continued: notions that the article defines, sums over finite sets, and families. One of the articles that
+# TypeSubs was split into.
+name = "TypeNotions"
+srcDir = "tests"
+globs = ["TypeNotions.+"]
+
+[[lean_lib]]
+# The field types, continued: the structures that a built type has from its types. One of the articles that
+# TypeSubs was split into.
+name = "TypeBuilt"
+srcDir = "tests"
+globs = ["TypeBuilt.+"]
+
+[[lean_lib]]
+# The field types, continued: operations, relations and notation of the article, and the running text. One of the articles that
+# TypeSubs was split into.
+name = "TypeNotations"
+srcDir = "tests"
+globs = ["TypeNotations.+"]
+
+[[lean_lib]]
+# The field types, continued: the product of two types. One of the articles that
+# TypeSubs was split into.
+name = "TypeProducts"
+srcDir = "tests"
+globs = ["TypeProducts.+"]
+
+[[lean_lib]]
+# The field types, continued: the quotient by an equivalence relation. One of the articles that
+# TypeSubs was split into.
+name = "TypeRelations"
+srcDir = "tests"
+globs = ["TypeRelations.+"]
+
+[[lean_lib]]
+# The field types, continued: a set as a domain. One of the articles that
+# TypeSubs was split into.
+name = "TypeDomains"
+srcDir = "tests"
+globs = ["TypeDomains.+"]
+
+[[lean_lib]]
+# The field types, continued: quotients of a group and of a ring, and separation axioms by their letters. One of the articles that
+# TypeSubs was split into.
+name = "TypeQuotients"
+srcDir = "tests"
+globs = ["TypeQuotients.+"]
+
+[[lean_lib]]
+# The field types, continued: ideals, subrings and units, sums and products of subsets, sets and maps, and a vector space whose field is not named. One of the articles that
+# TypeSubs was split into.
+name = "TypeIdeals"
+srcDir = "tests"
+globs = ["TypeIdeals.+"]
 
 [[lean_lib]]
 # Letters that the running text binds (`Let $G$ be a group.`, `Throughout, $K$ denotes a

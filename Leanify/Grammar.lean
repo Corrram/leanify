@@ -2121,6 +2121,12 @@ def notionSubj (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chun
   if named then return (.app (.id w!"@the") items, rest)
   -- (at least one word before the first argument, and an argument)
   if !(items.any fun m => match m with | .text _ => false | _ => true) then none
+  -- (`the $n$th prime number`: an ordinal number first)
+  let ordinalLead := match items with
+    | .text _ :: _ => false
+    | _ :: .text w :: _ => w == w!"th" || w == w!"st" || w == w!"nd" || w == w!"rd"
+    | _ => false
+  if ordinalLead then return (.app (.id w!"@the") items, rest)
   -- (a preposition before the first argument: `the number $c$ is …` names its object)
   let before := items.takeWhile fun m => match m with | .text _ => true | _ => false
   let preps : List Codes := [w!"of", w!"between", w!"from", w!"in", w!"on", w!"at", w!"over", w!"to", w!"with", w!"by"]
@@ -2551,6 +2557,11 @@ def notionList (cs : List Chunk) : Option (List (List Codes) × Bool × List Chu
 def namedTerm (cs : List Chunk) : Option (MT × List Chunk) := do
   let r ← match kw [w!"the"] cs with
     | some r' =>
+      -- (`the $n$th coefficient of $f$`: an ordinal number first, a notion of the vocabulary)
+      if (match r' with
+          | .m _ :: .w o :: _ => o == w!"th" || o == w!"st" || o == w!"nd" || o == w!"rd"
+          | _ => false) then
+        if let some r := notionSubj cs <|> notionSubj cs true then return r
       let ws := r'.takeWhile (fun c => match c with | .w _ | .p 45 => true | _ => false)
       -- (the words name the term: `the arithmetic mean $\frac{a+b}{2}$`; after a
       -- preposition the formula is not what they name: `the probability of an exit at $-1$`)
@@ -6274,7 +6285,14 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
     -- argument of a modifier of the vocabulary)
     let lead : List Chunk := match r0 with
       | .m t :: .p 45 :: .w _ :: _ => [.m t, .p 45]
-      | .m t :: .w _ :: _ => if t.contains (.cmd w!"times") then [.m t] else []
+      -- (`a $T_4$ space`: a letter with an index that is a modifier of the vocabulary)
+      | .m t :: .w _ :: _ =>
+        if t.contains (.cmd w!"times") || (subName t && match t.head? with | some (.id [c]) => 65 ≤ c && c ≤ 90 | _ => false)
+        then [.m t] else []
+      -- (`a compact $T_4$ space`: words before it)
+      | .w a :: .m t :: .w _ :: _ =>
+        if subName t && (match t.head? with | some (.id [c]) => 65 ≤ c && c ≤ 90 | _ => false)
+        then [.w a, .m t] else []
       | _ => []
     let r1 := r0.drop lead.length
     -- (`… be an integer and let $x_1,\ldots,x_n$ be …`, `… and $\lambda>0$`: the next binder)

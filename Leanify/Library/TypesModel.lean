@@ -1,3 +1,29 @@
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.LinearAlgebra.Matrix.IsDiag
+import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+import Mathlib.LinearAlgebra.Matrix.Hadamard
+import Mathlib.Combinatorics.SimpleGraph.Clique
+import Mathlib.Combinatorics.SimpleGraph.VertexCover
+import Mathlib.Combinatorics.SimpleGraph.Copy
+import Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite
+import Mathlib.Combinatorics.SimpleGraph.Bipartite
+import Mathlib.Combinatorics.SimpleGraph.Star
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.FieldTheory.Minpoly.Field
+import Mathlib.RingTheory.Polynomial.Content
+import Mathlib.Algebra.Polynomial.Mirror
+import Mathlib.FieldTheory.SeparableDegree
+import Mathlib.Algebra.Polynomial.Monic
+import Mathlib.Algebra.Polynomial.Splits
+import Mathlib.FieldTheory.Separable
 import Mathlib.Analysis.LocallyConvex.Barrelled
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.DedekindDomain.Basic
@@ -22,6 +48,13 @@ import Mathlib.RingTheory.Flat.Basic
 import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.Order.Heyting.Basic
 import Mathlib.Algebra.Group.Basic
+import Mathlib.Order.Defs.Unbundled
+import Mathlib.Topology.Defs.Induced
+import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+import Mathlib.RingTheory.Noetherian.Defs
+import Mathlib.RingTheory.Artinian.Module
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
@@ -91,6 +124,32 @@ import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.CharP.Defs
 import Mathlib.Analysis.InnerProductSpace.Orthonormal
 import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.Topology.Defs.Sequences
+import Mathlib.Topology.ExtremallyDisconnected
+import Mathlib.Topology.Separation.GDelta
+import Mathlib.Topology.Sober
+import Mathlib.Order.RelClasses
+import Mathlib.Topology.UniformSpace.Defs
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Algebra.Ring.BooleanRing
+import Mathlib.Order.Lattice
+import Mathlib.Analysis.Normed.Ring.Basic
+import Mathlib.Algebra.GroupWithZero.Defs
+import Mathlib.Algebra.GCDMonoid.Basic
+import Mathlib.Topology.GDelta.Basic
+import Mathlib.Algebra.Star.SelfAdjoint
+import Mathlib.Topology.Defs.Induced
+import Mathlib.Topology.Maps.Proper.Basic
+import Mathlib.Topology.IsLocalHomeomorph
+import Mathlib.Topology.Order.OrderClosed
+import Mathlib.Order.Max
+import Mathlib.Order.SymmDiff
+import Mathlib.Analysis.Convex.Extreme
+import Mathlib.Analysis.Convex.Hull
+import Mathlib.Analysis.InnerProductSpace.Orthogonal
+import Mathlib.Combinatorics.Additive.AP.Three.Defs
+import Mathlib.Order.SuccPred.Basic
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 
 /-! # The meaning of the field `types`
 
@@ -149,6 +208,15 @@ abbrev bracket [LieRing α] (x y : α) : α := ⁅x, y⁆
 /-- The join and the meet of two elements of a lattice. -/
 abbrev sup [Lattice α] (x y : α) : α := x ⊔ y
 abbrev inf [Lattice α] (x y : α) : α := x ⊓ y
+/-- The greatest common divisor and the least common multiple of two elements of a GCD monoid
+(Mathlib's `gcd` and `lcm` take the monoid with zero as an implicit argument, not an instance:
+the statements write out these abbreviations). -/
+abbrev gcdOf [CommMonoidWithZero α] [GCDMonoid α] (x y : α) : α := gcd x y
+abbrev lcmOf [CommMonoidWithZero α] [GCDMonoid α] (x y : α) : α := lcm x y
+/-- An element of a ring with a star that is self-adjoint, and one that is normal (Mathlib's
+`IsSelfAdjoint` and `IsStarNormal`, which ask for the star alone). -/
+abbrev IsSelfAdjointOf [Ring α] [StarRing α] (x : α) : Prop := IsSelfAdjoint x
+abbrev IsStarNormalOf [Ring α] [StarRing α] (x : α) : Prop := IsStarNormal x
 
 /-- The star of an element of a ring with a star (`a^*`). -/
 abbrev star [Ring α] [StarRing α] (x : α) : α := Star.star x
@@ -283,6 +351,66 @@ def IsMaximalIdealOf [CommRing α] (S I : Set α) : Prop :=
   IsIdealOf S I ∧ I ≠ S ∧ ∀ J : Set α, IsIdealOf S J → I ⊆ J → J = I ∨ J = S
 /-- The ideal that a set generates, as a set (Mathlib's `Ideal.span`). -/
 def idealOf [CommRing α] (S : Set α) : Set α := (Ideal.span S : Set α)
+/-- The radical of the ideal that a set generates, as a set (Mathlib's `Ideal.radical`). -/
+def radicalOf [CommRing α] (S : Set α) : Set α := ((Ideal.span S).radical : Set α)
+/-- The Jacobson radical of the ideal that a set generates, as a set (Mathlib's `Ideal.jacobson`). -/
+def jacobsonOf [CommRing α] (S : Set α) : Set α := ((Ideal.span S).jacobson : Set α)
+/-- The sum of the ideals that two sets generate, as a set (Mathlib's `⊔` of ideals). -/
+def idealSumOf [CommRing α] (S T : Set α) : Set α := ((Ideal.span S ⊔ Ideal.span T : Ideal α) : Set α)
+/-- The product of the ideals that two sets generate, as a set (Mathlib's `*` of ideals). -/
+def idealProdOf [CommRing α] (S T : Set α) : Set α := ((Ideal.span S * Ideal.span T : Ideal α) : Set α)
+/-- The orthogonal complement of the span of a set of a real inner product space, as a set
+(Mathlib's `Kᗮ`). -/
+def orthComplementOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : Set α :=
+  ((Submodule.span ℝ S)ᗮ : Submodule ℝ α)
+/-- The symmetric difference of two sets (Mathlib's `symmDiff`). -/
+def symmDiffOf {α : Type} (S T : Set α) : Set α := symmDiff S T
+/-- Complements of sets (Mathlib's `IsCompl` of the lattice of sets). -/
+def IsComplOf {α : Type} (S T : Set α) : Prop := IsCompl S T
+/-- The complement of a set. -/
+def complOf {α : Type} (S : Set α) : Set α := Sᶜ
+/-- The normalizer of a set of a group: the elements that conjugate it into itself and back (Mathlib's
+`Subgroup.normalizer` for a subgroup). -/
+def normalizerOf {α : Type} [Group α] (S : Set α) : Set α := {g | ∀ h, h ∈ S ↔ g * h * g⁻¹ ∈ S}
+/-- The conjugacy class of an element of a group, as a set (Mathlib's `IsConj`). -/
+def conjClassOf {α : Type} [Group α] (g : α) : Set α := {x | IsConj g x}
+/-- The subgroup that an element generates, as a set (Mathlib's `Subgroup.zpowers`). -/
+def cyclicSubgroupOf {α : Type} [Group α] (g : α) : Set α := (Subgroup.zpowers g : Subgroup α)
+/-- The ideal that an element generates, as a set (Mathlib's `Ideal.span {a}`). -/
+def principalIdealOf {α : Type} [CommRing α] (a : α) : Set α := (Ideal.span ({a} : Set α) : Set α)
+/-- A bounded set of a metric space (Mathlib's `Bornology.IsBounded`). -/
+def IsBoundedSet {α : Type} [MetricSpace α] (S : Set α) : Prop := Bornology.IsBounded S
+/-- The open ball of a metric space, as a set (Mathlib's `Metric.ball`). -/
+def openBallOf {α : Type} [MetricSpace α] (x : α) (r : ℝ) : Set α := Metric.ball x r
+/-- The closed ball of a metric space, as a set (Mathlib's `Metric.closedBall`). -/
+def closedBallOf {α : Type} [MetricSpace α] (x : α) (r : ℝ) : Set α := Metric.closedBall x r
+/-- A totally bounded set of a metric space (Mathlib's `TotallyBounded`). -/
+def IsTotallyBoundedSet {α : Type} [MetricSpace α] (S : Set α) : Prop := TotallyBounded S
+/-- A complete set of a metric space (Mathlib's `IsComplete`). -/
+def IsCompleteSet {α : Type} [MetricSpace α] (S : Set α) : Prop := IsComplete S
+/-- The set of the inverses of a set of a group (Mathlib's `Set.inv`, `S⁻¹`). -/
+def invSetOf {α : Type} [Group α] (S : Set α) : Set α := S⁻¹
+/-- The image of an element by an element of a group acting (Mathlib's `g • x`). -/
+abbrev actOf {β : Type} [Group β] [MulAction β α] (g : β) (x : α) : α := g • x
+/-- The orbit of an element under the action of a group (Mathlib's `MulAction.orbit`). -/
+def orbitOf (β : Type) [Group β] [MulAction β α] (x : α) : Set α := MulAction.orbit β x
+/-- The group elements that fix an element, as a set (Mathlib's `MulAction.stabilizer`). -/
+def stabilizerOf (β : Type) [Group β] [MulAction β α] (x : α) : Set β := (MulAction.stabilizer β x : Subgroup β)
+/-- The translate of a point of an affine space by a vector (Mathlib's `v +ᵥ p`). -/
+abbrev vaddOf {β : Type} [AddGroup β] [AddTorsor β α] (v : β) (p : α) : α := v +ᵥ p
+/-- The vector from a point to another (Mathlib's `p -ᵥ q`). -/
+abbrev vsubOf {β : Type} [AddGroup β] [AddTorsor β α] (p q : α) : β := p -ᵥ q
+/-- The diameter of a set of a metric space (Mathlib's `Metric.diam`). -/
+noncomputable def diamOf {α : Type} [MetricSpace α] (S : Set α) : ℝ := Metric.diam S
+/-- The centralizer of an element of a group, as a set (Mathlib's `Subgroup.centralizer {g}`). -/
+def centralizerOf {α : Type} [Group α] (g : α) : Set α := (Subgroup.centralizer ({g} : Set α) : Subgroup α)
+/-- Convex sets of a real normed space (Mathlib's `Convex ℝ`). -/
+def IsConvexSet {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (S : Set α) : Prop := Convex ℝ S
+/-- The extreme points of a set of a real normed space (Mathlib's `Set.extremePoints ℝ`). -/
+def extremePointsOf {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (S : Set α) : Set α :=
+  S.extremePoints ℝ
+/-- The convex hull of a set of a real normed space (Mathlib's `convexHull ℝ`). -/
+def convexHullOf {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (S : Set α) : Set α := convexHull ℝ S
 /-- A subset of a ring that is a subring. -/
 def IsSubring [Ring α] (S : Set α) : Prop := ∃ T : Subring α, (T : Set α) = S
 /-- An element of a monoid with an inverse (Mathlib's `IsUnit`). -/
@@ -550,5 +678,102 @@ theorem isMaximalIdealOf_univ [CommRing α] {I : Set α} :
       rfl
     · left
       rw [hJ.eq_of_le hK (SetLike.coe_subset_coe.mp hle)]
+
+/-- A subset of an ordered set is directed: every two elements have an upper bound in it. -/
+abbrev IsDirectedSetOf [LE α] (s : α → Prop) : Prop := DirectedOn (· ≤ ·) s
+
+/-- The support of a real function: where it is not zero (Mathlib's `Function.support`). -/
+abbrev supportOf (f : α → ℝ) : α → Prop := Function.support f
+
+/-- A set without three-term arithmetic progressions (Mathlib `ThreeAPFree`, for the additive
+abelian groups of the field). -/
+abbrev IsAddThreeAPFree {α : Type} [AddCommGroup α] (s : Set α) : Prop := ThreeAPFree s
+
+/-- Strongly measurable, with the measurable space of the domain before the topology of the
+codomain (Mathlib has the topology first). -/
+abbrev IsStronglyMeasurableMap {α β : Type} [MeasurableSpace α] [TopologicalSpace β] (f : α → β) : Prop :=
+  MeasureTheory.StronglyMeasurable f
+
+
+/-! ### Polynomials over a ring of the article (batch 23) -/
+
+abbrev IsMonicPoly [Ring α] (f : Polynomial α) : Prop := f.Monic
+abbrev leadCoeffOf [Ring α] (f : Polynomial α) : α := f.leadingCoeff
+noncomputable abbrev natDegreeOf [Ring α] (f : Polynomial α) : ℝ := (f.natDegree : ℝ)
+noncomputable abbrev evalPoly [CommRing α] (f : Polynomial α) (a : α) : α := f.eval a
+noncomputable abbrev compPoly [Ring α] (f g : Polynomial α) : Polynomial α := f.comp g
+abbrev IsSeparablePoly [CommRing α] (f : Polynomial α) : Prop := f.Separable
+abbrev IsSquarefreePoly [CommRing α] (f : Polynomial α) : Prop := Squarefree f
+abbrev IsIrreduciblePoly [Ring α] (f : Polynomial α) : Prop := Irreducible f
+abbrev SplitsPoly [Field α] (f : Polynomial α) : Prop := f.Splits
+noncomputable abbrev addPoly [Ring α] (f g : Polynomial α) : Polynomial α := f + g
+noncomputable abbrev subPoly [Ring α] (f g : Polynomial α) : Polynomial α := f - g
+noncomputable abbrev mulPoly [Ring α] (f g : Polynomial α) : Polynomial α := f * g
+noncomputable abbrev negPoly [Ring α] (f : Polynomial α) : Polynomial α := -f
+noncomputable abbrev powPoly [Ring α] (f : Polynomial α) (n : ℝ) : Polynomial α := f ^ (⌊n⌋₊)
+noncomputable abbrev natTrailingDegreeOf [Ring α] (f : Polynomial α) : ℝ := (f.natTrailingDegree : ℝ)
+noncomputable abbrev reversePoly [Ring α] (f : Polynomial α) : Polynomial α := f.reverse
+noncomputable abbrev mirrorPoly [Ring α] (f : Polynomial α) : Polynomial α := f.mirror
+noncomputable abbrev modByMonicOf [Ring α] (f g : Polynomial α) : Polynomial α := f %ₘ g
+noncomputable abbrev divByMonicOf [Ring α] (f g : Polynomial α) : Polynomial α := f /ₘ g
+abbrev IsPrimitivePoly [CommRing α] (f : Polynomial α) : Prop := f.IsPrimitive
+noncomputable abbrev nextCoeffOf [Ring α] (f : Polynomial α) : α := f.nextCoeff
+abbrev IsMonicOfDegreePoly [Ring α] (f : Polynomial α) (n : ℝ) : Prop := f.IsMonicOfDegree ⌊n⌋₊
+noncomputable abbrev natSepDegreeOf [Field α] (f : Polynomial α) : ℝ := (f.natSepDegree : ℝ)
+noncomputable abbrev cyclotomicOf [Ring α] (n : ℝ) : Polynomial α := Polynomial.cyclotomic ⌊n⌋₊ α
+noncomputable abbrev ascPochhammerOf [Ring α] (n : ℝ) : Polynomial α := ascPochhammer α ⌊n⌋₊
+noncomputable abbrev descPochhammerOf [Ring α] (n : ℝ) : Polynomial α := descPochhammer α ⌊n⌋₊
+noncomputable abbrev minpolyOf (β : Type) [CommRing β] [Ring α] [Algebra β α] (x : α) : Polynomial β := minpoly β x
+abbrev IsRootPoly [CommRing α] (f : Polynomial α) (a : α) : Prop := f.IsRoot a
+noncomputable abbrev derivPoly [Ring α] (f : Polynomial α) : Polynomial α := Polynomial.derivative f
+noncomputable abbrev coeffOf [Ring α] (n : ℝ) (f : Polynomial α) : α := f.coeff ⌊n⌋₊
+
+/-! ### Simple graphs on a type of the article (batch 24) -/
+
+abbrev AdjOf (G : SimpleGraph α) (v w : α) : Prop := G.Adj v w
+abbrev IsCliqueOf (G : SimpleGraph α) (s : α → Prop) : Prop := G.IsClique s
+abbrev IsIndepSetOf (G : SimpleGraph α) (s : α → Prop) : Prop := G.IsIndepSet s
+abbrev IsVertexCoverOf (G : SimpleGraph α) (s : α → Prop) : Prop := G.IsVertexCover s
+abbrev PreconnectedOf (G : SimpleGraph α) : Prop := G.Preconnected
+abbrev ConnectedOf (G : SimpleGraph α) : Prop := G.Connected
+abbrev completeGraphOf : SimpleGraph α := SimpleGraph.completeGraph α
+abbrev commonNeighborsOf (G : SimpleGraph α) (v w : α) : α → Prop := G.commonNeighbors v w
+abbrev neighborSetOf (G : SimpleGraph α) (v : α) : α → Prop := G.neighborSet v
+abbrev IsContainedIn (H G : SimpleGraph α) : Prop := H.IsContained G
+abbrev FreeOf (H G : SimpleGraph α) : Prop := H.Free G
+abbrev IsCompleteMultipartiteOf (G : SimpleGraph α) : Prop := G.IsCompleteMultipartite
+abbrev IsBipartiteWithOf (G : SimpleGraph α) (s t : α → Prop) : Prop := G.IsBipartiteWith s t
+abbrev starGraphOf (r : α) : SimpleGraph α := SimpleGraph.starGraph r
+abbrev IsIsolatedOf (G : SimpleGraph α) (v : α) : Prop := G.IsIsolated v
+abbrev IsUniversalOf (G : SimpleGraph α) (v : α) : Prop := G.IsUniversal v
+
+/-! ### Square matrices over a ring of the article (batch 25) -/
+
+/-- The square matrices over `α` indexed by `n` (Mathlib `Matrix n n α`). -/
+abbrev SqMatrix (n α : Type) : Type := Matrix n n α
+
+variable {β : Type}
+abbrev detOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : α := Matrix.det A
+abbrev traceOf [Ring α] [Fintype β] (A : SqMatrix β α) : α := Matrix.trace A
+abbrev transposeOf (A : SqMatrix β α) : SqMatrix β α := Matrix.transpose A
+abbrev mulMat [Ring α] [Fintype β] (A B : SqMatrix β α) : SqMatrix β α := A * B
+abbrev addMat [Ring α] (A B : SqMatrix β α) : SqMatrix β α := A + B
+abbrev entryOf (A : SqMatrix β α) (i j : β) : α := A i j
+abbrev IsSymmMat (A : SqMatrix β α) : Prop := Matrix.IsSymm A
+abbrev diagOf (A : SqMatrix β α) (i : β) : α := Matrix.diag A i
+abbrev hadamardOf [Ring α] (A B : SqMatrix β α) : SqMatrix β α := Matrix.hadamard A B
+abbrev conjTransposeOf [Ring α] [StarRing α] (A : SqMatrix β α) : SqMatrix β α := Matrix.conjTranspose A
+abbrev IsHermitianMat [Ring α] [StarRing α] (A : SqMatrix β α) : Prop := Matrix.IsHermitian A
+abbrev IsDiagMat [Ring α] (A : SqMatrix β α) : Prop := Matrix.IsDiag A
+abbrev oneMat [Ring α] [DecidableEq β] : SqMatrix β α := (1 : Matrix β β α)
+abbrev NondegenerateMat [CommRing α] [Fintype β] (A : SqMatrix β α) : Prop := Matrix.Nondegenerate A
+abbrev IsUnitMat [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := IsUnit (show Matrix β β α from A)
+abbrev subMat [Ring α] (A B : SqMatrix β α) : SqMatrix β α := A - B
+abbrev negMat [Ring α] (A : SqMatrix β α) : SqMatrix β α := -A
+abbrev singleOf [Ring α] [DecidableEq β] (a : α) (i j : β) : SqMatrix β α := Matrix.single i j a
+abbrev adjugateOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : SqMatrix β α := Matrix.adjugate A
+noncomputable abbrev charpolyOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Polynomial α := Matrix.charpoly A
+noncomputable abbrev powMat [Ring α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) (n : ℝ) : SqMatrix β α :=
+  (show Matrix β β α from A) ^ ⌊n⌋₊
 
 end Leanify.Types

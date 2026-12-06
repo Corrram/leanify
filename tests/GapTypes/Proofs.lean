@@ -1,0 +1,57 @@
+import GapTypes.Article
+
+/-! # Proofs of the claims of `article.tex`
+
+Every claim is about a type that a sentence binds with Mathlib's classes, so its statement is
+Mathlib's and its proof is an instance or a lemma of Mathlib.
+
+* `proofK : obligationK`: claim `K` is meaningful and holds. -/
+
+namespace GapTypes.Proofs
+open GapTypes Leanify.Types
+
+theorem proof0 : obligation0 := ⟨True.intro, by unfold claim0; intros; infer_instance⟩
+theorem proof1 : obligation1 := ⟨True.intro, by unfold claim1; intros; infer_instance⟩
+theorem proof2 : obligation2 := ⟨True.intro, fun _ _ h => h⟩
+theorem proof3 : obligation3 := ⟨True.intro, by unfold claim3; intros; infer_instance⟩
+theorem proof4 : obligation4 := ⟨True.intro, by unfold claim4; intros; infer_instance⟩
+theorem proof5 : obligation5 := ⟨True.intro, by unfold claim5; intros; infer_instance⟩
+theorem proof6 : obligation6 := ⟨True.intro, by unfold claim6; intros; infer_instance⟩
+theorem proof7 : obligation7 := ⟨True.intro, by unfold claim7; intros; infer_instance⟩
+theorem proof8 : obligation8 := ⟨True.intro, fun _ _ h => h⟩
+theorem proof9 : obligation9 := ⟨True.intro, fun _ _ a => add_zero a⟩
+theorem proof10 : obligation10 := ⟨True.intro, fun _ _ a b => mul_comm a b⟩
+theorem proof11 : obligation11 := ⟨True.intro, fun _ _ a => mul_one a⟩
+theorem proof12 : obligation12 := ⟨True.intro, fun _ _ a b => mul_comm a b⟩
+theorem proof13 : obligation13 := ⟨True.intro, by unfold claim13; intros; infer_instance⟩
+theorem proof14 : obligation14 := ⟨True.intro, fun _ _ _ => isClosed_closure⟩
+theorem proof15 : obligation15 := ⟨True.intro, fun _ _ z => OrderTop.bddAbove z⟩
+theorem proof16 : obligation16 := ⟨True.intro, fun _ _ a => le_refl a⟩
+theorem proof17 : obligation17 := ⟨True.intro, fun _ _ a => le_refl a⟩
+theorem proof18 : obligation18 := ⟨True.intro, fun _ _ _ => (gcd_eq_zero_iff 0 0).2 ⟨rfl, rfl⟩⟩
+theorem proof19 : obligation19 := ⟨True.intro, fun _ _ _ a => lcm_zero_right a⟩
+theorem proof20 : obligation20 := ⟨True.intro, fun _ _ _ h => h.nonempty⟩
+theorem proof21 : obligation21 := ⟨True.intro, fun _ _ _ h => h.isGδ⟩
+theorem proof22 : obligation22 := ⟨True.intro, fun _ _ _ _ h => h.1.mono h.2⟩
+theorem proof23 : obligation23 := ⟨True.intro, fun _ _ _ h => h.nonempty⟩
+theorem proof24 : obligation24 := ⟨True.intro, fun _ _ _ z => isTotallyDisconnected_of_totallyDisconnectedSpace z⟩
+theorem proof25 : obligation25 := ⟨True.intro, fun _ _ _ => isClosed_connectedComponent⟩
+theorem proof26 : obligation26 := ⟨True.intro, fun _ _ _ _ _ _ _ _ h => h.isStarNormal⟩
+theorem proof27 : obligation27 := ⟨True.intro, fun _ _ _ _ _ _ _ _ h => IsSelfAdjoint.star_iff.2 h⟩
+theorem proof28 : obligation28 := ⟨True.intro, fun _ _ _ _ _ h => h.isOpenMap⟩
+theorem proof29 : obligation29 := ⟨True.intro, fun _ _ _ _ _ h => h.isClosedMap⟩
+theorem proof30 : obligation30 := ⟨True.intro, fun _ _ _ _ _ h => h.surjective⟩
+theorem proof31 : obligation31 := ⟨True.intro, fun _ _ _ _ _ h => h.continuous⟩
+theorem proof32 : obligation32 := ⟨True.intro, fun _ _ _ _ _ h => h.isClosedMap⟩
+theorem proof33 : obligation33 := ⟨True.intro, fun _ _ _ _ _ _ h => h.isClosedMap⟩
+theorem proof34 : obligation34 := ⟨True.intro, fun _ _ _ _ _ h => h.continuous⟩
+theorem proof35 : obligation35 := ⟨True.intro, fun _ _ _ _ _ h => h.isOpenMap⟩
+theorem proof36 : obligation36 := ⟨True.intro, by unfold claim36; intros; assumption⟩
+theorem proof37 : obligation37 := ⟨True.intro, by unfold claim37; intros; assumption⟩
+theorem proof38 : obligation38 := ⟨True.intro, by unfold claim38; intros; assumption⟩
+theorem proof39 : obligation39 := ⟨True.intro, by unfold claim39; trivial⟩
+theorem proof40 : obligation40 := ⟨True.intro, by unfold claim40; intros; exact (by assumption : IsOpen _).measurableSet⟩
+theorem proof41 : obligation41 := ⟨True.intro, by unfold claim41; trivial⟩
+theorem proof42 : obligation42 := ⟨True.intro, by unfold claim42; intros; assumption⟩
+
+end GapTypes.Proofs

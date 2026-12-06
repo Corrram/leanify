@@ -1,0 +1,75 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% The structures that a built type has from its types: a subgroup is a group, a product of groups a group, a structure named with its symbols.
+% (One of the articles that `tests/TypeSubs` was split into: the kernel's audit of an article
+% of the field `types` grows faster than the article.) The Lean statements are compared
+% with the ones written by hand in Statements.lean.
+
+\section{The structures that a built type has from its types}
+% A subset as a domain has the topology and the distances of its space; a subgroup is a
+% group and a subring a ring, with the operations of the group or the ring. What is said of
+% maps between such structures is said of maps on these domains, and the elements of a
+% subgroup are multiplied in it.
+\begin{lemma}\label{subhom}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Let $f\colon H\to H$ be a homomorphism. Then $f(ab)=f(a)f(b)$ for all $a,b\in H$.
+\end{lemma}
+\begin{lemma}\label{subhomone}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Let $f\colon H\to G$ be a homomorphism. Then $f(1)=1$.
+\end{lemma}
+\begin{lemma}\label{subring}
+Let $R$ be a ring and let $S$ be a subring of $R$. Let $f\colon S\to R$ be a ring homomorphism. Then $f(0)=0$.
+\end{lemma}
+\begin{lemma}\label{subcont}
+Let $X$ and $Y$ be topological spaces, let $A$ be a subset of $X$ and let $f\colon X\to Y$ be a continuous map. Let $g\colon A\to Y$ be a map with $g(a)=f(a)$ for all $a\in A$. Then $g$ is continuous.
+\end{lemma}
+\begin{lemma}\label{subiso}
+Let $X$ be a metric space and let $A$ be a subset of $X$. Let $f\colon A\to A$ be an isometry. Then $d(f(a),f(b))=d(a,b)$ for all $a,b\in A$.
+\end{lemma}
+% The product of two groups or two rings has their operations in each component, and the
+% product of two topological spaces the product topology.
+\begin{lemma}\label{prodhom}
+Let $G$ and $H$ be groups and let $f\colon G\times H\to G$ be a map with $f(p)=p_1$ for all $p\in G\times H$. Then $f$ is a homomorphism.
+\end{lemma}
+\begin{lemma}\label{prodabelian}
+Let $G$ and $H$ be abelian groups and let $p,q\in G\times H$. Then $pq=qp$.
+\end{lemma}
+\begin{lemma}\label{prodring}
+Let $R$ and $S$ be rings and let $p\in R\times S$. Then $p+0=p$.
+\end{lemma}
+\begin{lemma}\label{prodcont}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\times Y\to X$ be a map with $f(p)=p_1$ for all $p\in X\times Y$. Then $f$ is continuous.
+\end{lemma}
+
+% A structure named with the symbols of its notation: the symbols are a notation for the
+% operations and the order of the structure, on its elements.
+\begin{lemma}\label{namedgroup}
+Let $(G,\star)$ be a group. Then $(x\star y)\star z=x\star(y\star z)$ for all $x,y,z\in G$.
+\end{lemma}
+\begin{lemma}\label{namedhom}
+Let $(G,\star)$ and $(H,\diamond)$ be groups and let $f\colon G\to H$ be a homomorphism. Then $f(x\star y)=f(x)\diamond f(y)$ for all $x,y\in G$.
+\end{lemma}
+\begin{lemma}\label{namedring}
+Let $(R,\boxplus,\odot)$ be a commutative ring. Then $a\odot(b\boxplus c)=(a\odot b)\boxplus(a\odot c)$ for all $a,b,c\in R$.
+\end{lemma}
+\begin{lemma}\label{namedorder}
+Let $(P,\preceq)$ be a partially ordered set. Then $x\preceq z$ for all $x,y,z\in P$ with $x\preceq y$ and $y\preceq z$.
+\end{lemma}
+% A relation that is an order, as a variable; and that a relation is one, as a claim.
+\begin{lemma}\label{orderrel}
+Let $X$ be a set and let $\preceq$ be a partial order on $X$. Then $x=y$ for all $x,y\in X$ with $x\preceq y$ and $y\preceq x$.
+\end{lemma}
+\begin{lemma}\label{preorderrel}
+Let $X$ be a set and let $\preceq$ be a relation on $X$. Suppose that $\preceq$ is reflexive and transitive. Then $\preceq$ is a preorder.
+\end{lemma}
+
+% A set that a result defines among its variables, with its elements: no map is on it, so it
+% is no domain, and an element of it is an object of the type in the set.
+\begin{lemma}\label{fixedpoints}
+Let $X$ be a set, let $\star$ be a binary operation on $X$ and let $f\colon X\to X$ be a map with $f(f(x))=f(x)$ for all $x\in X$. Let $A=\{x\in X:f(x)=x\}$. Then $f(a\star b)\in A$ for all $a,b\in A$.
+\end{lemma}
+
+\end{document}

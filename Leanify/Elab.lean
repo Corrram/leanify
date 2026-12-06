@@ -886,7 +886,11 @@ def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := d
     | some (_, n) => pure n
     | none =>
       let n := st.tyVars.length
-      set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := st.vocab.instancesAt (.tvar n) (at_ n) }
+      let V := st.vocab.instancesAt (.tvar n) (at_ n)
+      -- (and the entries about types built from two types, `Matrix I I R`, at the pairs of
+      -- this type with each type bound before it)
+      let V := V.pairsAt ((st.tyVars.map (·.2)) ++ [at_ n]) n
+      set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := V }
       pure n
   -- (the properties are those of this binder: another binder of the letter states its own)
   modify fun st => { st with tyProps := (n, props.map (Ty.instPars [.tvar n])) :: st.tyProps.filter (·.1 != n) }
@@ -1034,6 +1038,10 @@ def intervalType (d : MT) : M (Option IntervalType) := do
 /-- A type of the vocabulary with notation of its own (`\mathbb{C}`): a base type that is
 not an interval of real numbers. -/
 def ownTy (t : Ty) : M Bool := do
+  -- (a type that a constructor of the vocabulary builds from a type of the article, with
+  -- notation of its own: the polynomials over a ring, `f+g`, `f(a)`)
+  if let .tapp _ _ := t then
+    if t.conApp.isSome then return (← get).vocab.methods.any (·.ty == t)
   pure (isBase t && !(← get).vocab.intervals.any (·.ty == t))
 
 /-- The type of a number: the real numbers, or an interval type of the vocabulary. -/
@@ -4796,6 +4804,16 @@ where
       else
       match e with
       | .id d =>
+        -- `A^c`, `A^{\complement}`: the complement of a set of the vocabulary (a number `c` as
+        -- exponent of a number is read as a power below)
+        let compl : Option (Tm × Ty) ← if d == w!"\\complement" || d == [99] then do
+          let st0 ← get
+          let r ← tryCatch (some <$> term f sc pf (.app (.id w!"@the")
+            [.text w!"complement", .text w!"of", b])) fun _ => pure none
+          if r.isNone then set st0
+          pure r
+        else pure none
+        if let some res := compl then return res
         if d == w!"\\top" || d == w!"\\perp" then do
           -- `U^\perp`, where the article defines no `^\perp`: the orthogonal complement of the
           -- vocabulary (of a subset `U` of an inner product space, in that space)
@@ -4817,6 +4835,15 @@ where
         pure (.powNat a n, .real)
       -- `x^{-2}` is `1/x^2`: defined for `x ≠ 0`, whatever its sign
       | .neg (.num n) => do
+        -- (`U^{-1}`: the set of the inverses of a set of a group, of the vocabulary)
+        let inv : Option (Tm × Ty) ← if n == 1 then do
+          let st0 ← get
+          let r ← tryCatch (some <$> term f sc pf (.app (.id w!"@the")
+            [.text w!"set", .text w!"of", .text w!"inverses", .text w!"of", b])) fun _ => pure none
+          if r.isNone then set st0
+          pure r
+        else pure none
+        if let some res := inv then return res
         let a ← asReal (← term f sc pf b)
         pure (.div (.num 1) (if n == 1 then a else .powNat a n), .real)
       | _ => do

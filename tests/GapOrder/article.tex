@@ -1,0 +1,147 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): maps between types, the order of a type (successor, predecessor, intervals), ideals and their radicals, and additive monoids and groups.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (One of the articles that `tests/GapTypes` was split into: the kernel's audit of an
+% article of the field `types` grows faster than the article.)
+
+\section{Maps, orders, ideals and additive structures}
+
+\begin{lemma}\label{inducing-continuous}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be an inducing map. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{measurable-embedding}
+Let $X$ and $Y$ be measurable spaces and let $f\colon X\to Y$ be a measurable embedding. Then $f$ is measurable.
+\end{lemma}
+
+\begin{lemma}\label{support}
+Let $X$ be a set and let $f\colon X\to\mathbb{R}$ and $x\in X$. If $x$ lies in the support of $f$, then $f(x)\neq0$.
+\end{lemma}
+
+\begin{lemma}\label{upper-set}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be an upper set. Let $a\in A$ and $b\in X$ with $a\le b$. Then $b\in A$.
+\end{lemma}
+
+\begin{lemma}\label{lower-set}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be a lower set. Let $a\in A$ and $b\in X$ with $b\le a$. Then $b\in A$.
+\end{lemma}
+
+\begin{lemma}\label{directed}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be directed and $a,b\in A$. Then there is $c\in A$ with $a\le c$ and $b\le c$.
+\end{lemma}
+
+\begin{lemma}\label{inj-on}
+Let $X$ and $Y$ be sets, $f\colon X\to Y$ and $A\subseteq X$ and let $a,b\in A$ with $f(a)=f(b)$. If $f$ is injective on $A$, then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{surj-on}
+Let $X$ and $Y$ be sets, $f\colon X\to Y$, $A\subseteq X$ and $B\subseteq Y$ and let $y\in B$. If $f$ is surjective from $A$ onto $B$, then $f(x)=y$ for some $x\in A$.
+\end{lemma}
+
+\begin{lemma}\label{bij-on}
+Let $X$ and $Y$ be sets, $f\colon X\to Y$, $A\subseteq X$ and $B\subseteq Y$. If $f$ is bijective from $A$ onto $B$, then $f$ is injective on $A$.
+\end{lemma}
+
+\begin{lemma}\label{no-zero-divisors}
+Let $R$ be a ring without zero divisors and let $a,b\in R$ with $ab=0$. Then $a=0$ or $b=0$.
+\end{lemma}
+
+\begin{lemma}\label{no-max}
+Let $X$ be a partially ordered set without maximal elements and let $a\in X$. Then there is $b\in X$ with $a<b$.
+\end{lemma}
+
+\begin{lemma}\label{no-min}
+Let $X$ be a partially ordered set without minimal elements and let $a\in X$. Then there is $b\in X$ with $b<a$.
+\end{lemma}
+
+\begin{lemma}\label{order-closed}
+Let $X$ be an order-closed ordered topological space and let $a\in X$. Then the set $\{x\in X:x\le a\}$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{directed-set}
+Let $X$ be a directed set and let $a,b\in X$. Then there is $c\in X$ with $a\le c$ and $b\le c$.
+\end{lemma}
+
+\begin{lemma}\label{strongly-measurable}
+Let $X$ be a measurable space and let $Y$ be a topological space. Let $f\colon X\to Y$ be strongly measurable. Then $f$ is strongly measurable.
+\end{lemma}
+
+\begin{lemma}\label{succ-ge}
+Let $X$ be a successor order and let $a\in X$. Then the successor of $a$ is at least $a$.
+\end{lemma}
+
+\begin{lemma}\label{succ-mono}
+Let $X$ be a successor order and $a,b\in X$ with $a\le b$. Then the successor of $a$ is at most the successor of $b$.
+\end{lemma}
+
+\begin{lemma}\label{pred-le}
+Let $X$ be a predecessor order and let $a\in X$. Then the predecessor of $a$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{ap-free}
+Let $G$ be an additive abelian group and let $A$ be a progression-free subset of $G$. Let $a,b,c\in A$ with $a+c=b+b$. Then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{radical-contains}
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$ and let $x\in I$. Then $x$ lies in the radical of $I$.
+\end{lemma}
+
+\begin{lemma}\label{radical-ideal}
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. Then the radical of $I$ is an ideal of $R$.
+\end{lemma}
+
+\begin{lemma}\label{jacobson-contains}
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$ and let $x\in I$. Then $x$ lies in the Jacobson radical of $I$.
+\end{lemma}
+
+\begin{lemma}\label{ideal-sum}
+Let $R$ be a commutative ring, let $I$ and $J$ be ideals of $R$ and let $x\in I$. Then $x$ lies in the sum of the ideals $I$ and $J$.
+\end{lemma}
+
+\begin{lemma}\label{ideal-product}
+Let $R$ be a commutative ring, let $I$ and $J$ be ideals of $R$, $x\in I$ and $y\in J$. Then $xy$ lies in the product of the ideals $I$ and $J$.
+\end{lemma}
+
+\begin{lemma}\label{orth-complement}
+Let $E$ be a real inner product space, $S\subseteq E$ and $x\in E$, and let $y\in S$. If $x$ lies in the orthogonal complement of $S$, then $\langle y,x\rangle=0$.
+\end{lemma}
+
+\begin{lemma}\label{add-monoid}
+Let $M$ be an additive monoid and let $a\in M$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{add-group}
+Let $G$ be an additive group and let $a\in G$. Then $a+(-a)=0$.
+\end{lemma}
+
+\begin{lemma}\label{add-comm-monoid}
+Let $M$ be an additive commutative monoid and let $a,b\in M$. Then $a+b=b+a$.
+\end{lemma}
+
+\begin{lemma}\label{closed-interval}
+Let $X$ be a partially ordered set and let $a,b\in X$ with $a\le b$. Then $a$ lies in the closed interval from $a$ to $b$.
+\end{lemma}
+
+\begin{lemma}\label{open-interval}
+Let $X$ be a partially ordered set and let $a,b,c\in X$. If $c$ lies in the open interval from $a$ to $b$, then $a<c$.
+\end{lemma}
+
+\begin{lemma}\label{subsingleton}
+Let $X$ be a set and let $A$ be a subsingleton subset of $X$ and let $a,b\in A$. Then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{associated}
+Let $R$ be a commutative ring and let $a,b\in R$. If $a$ is associated to $b$, then $b$ is associated to $a$.
+\end{lemma}
+
+\begin{lemma}\label{symm-diff}
+Let $X$ be a set and let $A,B\subseteq X$ and $x\in A$ with $x\notin B$. Then $x$ lies in the symmetric difference of $A$ and $B$.
+\end{lemma}
+
+\end{document}

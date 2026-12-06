@@ -85,6 +85,19 @@ integer $n\ge1$` where the article has `for $n\ge1$`; a `Throughout` sentence fo
 conventions; references to its displays stay). The sample says that this aim is within reach
 only for the first group of point 3, and for it only after point 1.
 
+## The inventory of Mathlib (2 December 2026)
+
+The plan below starts from what articles need. Its complement starts from Mathlib: every
+definition, structure, class and inductive type of Mathlib's mathematical folders (58592),
+sorted by whether the vocabulary means it, by its shape (a class of types, a property, a
+function, an operation of a class, a type built from types) and by whether the core reads the
+types of its arguments. The result is [What Mathlib has and the vocabulary does
+not](mathlib-gap.md), with the ledger of the 3291 objects that can be added with the core as
+it is (`mathlib-gap/ledger.tsv`), ranked by Mathlib's curated lists and by use, and the types
+whose absence blocks the other 38488 (`LinearMap`, `Equiv`, `MeasureTheory.Measure`,
+`Filter`, subobjects, the morphisms and functors of category theory). `python
+scripts/mathlib_gap.py` writes both again.
+
 ## Part 1: what makes every later step cheap
 
 Status (28 November 2026): 1.2, 1.3, 1.4 and 1.6 are done, 1.1 mostly, 1.5 in part.

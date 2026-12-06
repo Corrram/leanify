@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.NumberTheory.Bernoulli
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-! # The meaning of the field `special`
 
@@ -19,5 +20,8 @@ noncomputable def zeta (s : ℝ) : ℝ := ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ s
 
 /-- The `n`-th Bernoulli number, `B_1 = -1/2`. -/
 noncomputable def bernoulli (n : ℝ) : ℝ := (_root_.bernoulli ⌊n⌋₊ : ℝ)
+
+/-- The logarithm of `x` to the base `b` (Mathlib's `Real.logb b x`). -/
+noncomputable abbrev logTo (x b : ℝ) : ℝ := Real.logb b x
 
 end Leanify.Special

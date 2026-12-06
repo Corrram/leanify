@@ -132,29 +132,35 @@ the diagnostics and the margin of the PDF mark it false.
 
 ## Words of your subject
 
-An article does not define a probability measure, a prime or a graph. Such words come
-from a *vocabulary*, which the article loads as a program loads a library:
+An article does not define a probability measure, a prime or a graph. Leanify knows these
+words already, with their meaning in Mathlib, and `\usepackage{leanify}` loads all of them:
+there is nothing to set up.
 
-```latex
-\usepackage[vocab=unitsquare]{leanify}   % copulas and couplings on the unit square
-```
+| Area | What it covers |
+| --- | --- |
+| Analysis | real functions, calculus, series, integration, ODEs, transforms, optimization, physics |
+| Algebra | vectors and matrices, polynomials, groups, rings, fields, vector spaces |
+| Topology and geometry | topologies, metric spaces, plane geometry, solids, surfaces, curves |
+| Numerics | approximation, quadrature, iterative methods, ODE solvers, floating point |
+| Probability and statistics | random variables, Markov chains, copulas, regression, finance |
+| Discrete mathematics | combinatorics, permutations, graphs, recurrences, codes, algorithms |
+| Number theory | primes, congruences, continued fractions, Diophantine equations |
 
-The vocabularies form a tree: `vocab=math` loads them all, and its seven realms load a
-branch, `analysis` (real functions and sets, calculus, series, integration, asymptotics,
-transforms, Fourier series, signals, optimization, dynamics, functional equations, generalized convexity, fractional calculus, summability, sequences of
-functions, ODEs, epidemic and population models, pharmacokinetics, calculus of variations, physics (mechanics, waves, relativity, circuits, thermodynamics, kinetics, fluids, quantum mechanics, materials, astronomy, electromagnetism, kinematics, optics, acoustics, music, crystallography, orbits), integral equations, classical PDEs, special functions), `algebra` (vectors,
-matrices, majorization, polynomials, quadratics and cubics, groups, rings, fields and vector spaces with their elements, finite fields, Lie algebras), `topology` (topologies and metrics on the line, plane
-geometry, conics, triangles, solids, polyhedra, the sphere, map projections, surfaces, curves and fractals), `numerics` (approximation, quadrature, iterative methods, ODE
-solvers, matrix norms, descent methods, floating-point arithmetic, convergence acceleration), `stochastic`
-(probability on the unit square, on the natural numbers and by densities, random vectors, information,
-risk measures, stochastic orders, Markov chains, branching processes, random walks, Poisson processes, extremes, population genetics, betting, geometric probability, copulas, samples, regression, time series, tests, Bayesian updating, diagnostic tests, machine learning, survey sampling, variograms, finance, bonds, options, expected utility, economics, macroeconomics, games, ratings, queues, reliability, actuarial mathematics, inventory models, voting, traffic, information channels, concentration bounds), `discrete` (combinatorics, words, permutations,
-graphs, graph counts, recurrences, codes, algorithms, combinatorial games, designs) and `numbertheory` (primes, arithmetic functions, congruences, special numbers, the
-distribution of primes, continued fractions, digits, the Collatz map,
-cryptography, Diophantine equations, lattice points, the calendar);
-`leanify fields article.tex` says which ones an article
-needs. Each one gives its words a meaning in mathlib, and some add proved
-facts about them. [All libraries](libraries.md) · [Vocabularies and models](vocabularies.md) ·
+[All libraries](libraries.md) · [Vocabularies and models](vocabularies.md) ·
 [Glossary](glossary.md)
+
+??? note "Optional: choose the vocabulary yourself"
+
+    You never have to. Once an article is finished, naming the parts of mathematics it
+    uses keeps its reading the same as Leanify learns more words, and makes it faster:
+
+    ```latex
+    \usepackage[vocab=probability]{leanify}
+    ```
+
+    `leanify fields article.tex` prints that line for your article. To state
+    results about Mathlib's own types (`Let $G$ be a group` as `∀ (G : Type) [Group G]`,
+    polynomials over a ring, simple graphs, matrices), load `vocab=types`.
 
 ## On the command line
 
