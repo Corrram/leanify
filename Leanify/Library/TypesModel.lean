@@ -197,6 +197,26 @@ import Mathlib.Order.Max
 -- «SegB: imports» (after this line)
 -- (the imports of segment B are written above this line; nothing else is written here)
 -- «SegC: imports» (after this line)
+import Mathlib.Topology.DiscreteSubset
+import Mathlib.Topology.Compactness.CountablyCompact
+import Mathlib.Topology.Sequences
+import Mathlib.Topology.UniformSpace.Cauchy
+import Mathlib.Topology.Constructible
+import Mathlib.Topology.NhdsKer
+import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Topology.Semicontinuity.Basic
+import Mathlib.Topology.LocallyConstant.Basic
+import Mathlib.Topology.Maps.OpenQuotient
+import Mathlib.Topology.Covering.Basic
+import Mathlib.Topology.DenseEmbedding
+import Mathlib.Topology.EMetricSpace.Lipschitz
+import Mathlib.Topology.Spectral.Hom
+import Mathlib.Topology.Metrizable.CompletelyMetrizable
+import Mathlib.Topology.Algebra.Field
+import Mathlib.Topology.Algebra.Nonarchimedean.Basic
+import Mathlib.Topology.Order.LowerUpperTopology
+import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.AlexandrovDiscrete
 import Mathlib.Topology.QuasiSeparated
 import Mathlib.Topology.Algebra.GroupWithZero
@@ -913,6 +933,39 @@ abbrev IsGaloisConnection {α β : Type} [Preorder α] [Preorder β] (l : α →
 
 /-! #### Segment C -/
 -- «SegC: meanings» (after this line)
+
+-- (subsets and points of a space)
+abbrev IsDiscreteSet [TopologicalSpace α] (s : Set α) : Prop := IsDiscrete s
+abbrev IsPreirreducibleSet [TopologicalSpace α] (s : Set α) : Prop := IsPreirreducible s
+abbrev IsSeparableSet [TopologicalSpace α] (s : Set α) : Prop := TopologicalSpace.IsSeparable s
+abbrev IsCountablyCompactSet [TopologicalSpace α] (s : Set α) : Prop := IsCountablyCompact s
+abbrev IsSeqCompactSet [TopologicalSpace α] (s : Set α) : Prop := IsSeqCompact s
+abbrev IsCompleteIn [UniformSpace α] (s : Set α) : Prop := IsComplete s
+abbrev IsConstructibleSet [TopologicalSpace α] (s : Set α) : Prop := Topology.IsConstructible s
+abbrev IsRetrocompactSet [TopologicalSpace α] (s : Set α) : Prop := IsRetrocompact s
+abbrev IsStableUnderSpecialization [TopologicalSpace α] (s : Set α) : Prop := StableUnderSpecialization s
+abbrev IsStableUnderGeneralization [TopologicalSpace α] (s : Set α) : Prop := StableUnderGeneralization s
+abbrev JoinedOf [TopologicalSpace α] (x y : α) : Prop := Joined x y
+abbrev IsGenericPointOf [TopologicalSpace α] (x : α) (s : Set α) : Prop := IsGenericPoint x s
+abbrev pathComponentOf [TopologicalSpace α] (x : α) : Set α := pathComponent x
+abbrev nhdsKerOf [TopologicalSpace α] (s : Set α) : Set α := nhdsKer s
+abbrev measurableAtomOf [MeasurableSpace α] (x : α) : Set α := measurableAtom x
+noncomputable abbrev hausdorffDistOf [PseudoMetricSpace α] (s t : Set α) : ℝ := Metric.hausdorffDist s t
+-- (maps between spaces)
+abbrev ContinuousWithinAtOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) (s : Set α) (x : α) : Prop :=
+  ContinuousWithinAt f s x
+abbrev IsLowerSemicontinuous {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) : Prop := LowerSemicontinuous f
+abbrev IsUpperSemicontinuous {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) : Prop := UpperSemicontinuous f
+abbrev IsLocallyConstantMap {α β : Type} [TopologicalSpace α] (f : α → β) : Prop := IsLocallyConstant f
+abbrev IsOpenQuotientMapOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := IsOpenQuotientMap f
+abbrev IsCoveringMapOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := IsCoveringMap f
+abbrev IsDenseInducingOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := IsDenseInducing f
+abbrev IsDenseEmbeddingOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := IsDenseEmbedding f
+abbrev IsCoinducingOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := Topology.IsCoinducing f
+abbrev IsLocallyLipschitz {α β : Type} [PseudoEMetricSpace α] [PseudoEMetricSpace β] (f : α → β) : Prop := LocallyLipschitz f
+abbrev IsSpectralMapOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := IsSpectralMap f
+abbrev IsSpecializingMap {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := SpecializingMap f
+abbrev IsGeneralizingMap {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := GeneralizingMap f
 
 -- (end of segment C)
 

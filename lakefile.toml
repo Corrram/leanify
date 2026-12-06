@@ -1329,6 +1329,20 @@ globs = ["GapOrders.+"]
 # «SegC: test articles» (after this line)
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
+# measurable spaces, normed structures and further properties of spaces.
+name = "GapMeasurable"
+srcDir = "tests"
+globs = ["GapMeasurable.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
+# subsets, points and maps of spaces.
+name = "GapAnalysis"
+srcDir = "tests"
+globs = ["GapAnalysis.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
 # classes of spaces as phrases of types.
 name = "GapSpaces"
 srcDir = "tests"

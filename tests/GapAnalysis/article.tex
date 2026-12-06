@@ -1,0 +1,130 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment C: properties of subsets and points of a space (discrete,
+% separable, countably and sequentially compact, constructible, generic points, path components),
+% notions of subsets, and properties of maps between spaces (continuity within a set,
+% semicontinuity, covering maps, dense and coinducing maps).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subsets, points and maps of spaces}
+
+\begin{lemma}\label{discrete-set}
+Let $X$ be a discrete topological space and let $A\subseteq X$. Then $A$ is a discrete subset.
+\end{lemma}
+
+\begin{lemma}\label{preirreducible-set}
+Let $X$ be a topological space and let $A\subseteq X$ be irreducible. Then $A$ is a preirreducible subset.
+\end{lemma}
+
+\begin{lemma}\label{separable-set}
+Let $X$ be a separable topological space and let $A\subseteq X$. Then $A$ is a separable subset.
+\end{lemma}
+
+\begin{lemma}\label{countably-compact}
+Let $X$ be a topological space and let $A\subseteq X$ be compact. Then $A$ is countably compact.
+\end{lemma}
+
+\begin{lemma}\label{seq-compact}
+Let $X$ be a metric space and let $A\subseteq X$ be compact. Then $A$ is sequentially compact.
+\end{lemma}
+
+\begin{lemma}\label{complete-set}
+Let $X$ be a complete metric space and let $A\subseteq X$ be closed. Then $A$ is a complete set.
+\end{lemma}
+
+\begin{lemma}\label{constructible}
+Let $X$ be a topological space and let $A\subseteq X$ be open. If $A$ is retrocompact, then $A$ is constructible.
+\end{lemma}
+
+\begin{lemma}\label{stable-specialization}
+Let $X$ be a topological space and let $A\subseteq X$ be closed. Then $A$ is stable under specialization.
+\end{lemma}
+
+\begin{lemma}\label{stable-generalization}
+Let $X$ be a topological space and let $A\subseteq X$ be open. Then $A$ is stable under generalization.
+\end{lemma}
+
+\begin{lemma}\label{joined-refl}
+Let $X$ be a topological space and let $x\in X$. Then $x$ is joined to $x$ by a path.
+\end{lemma}
+
+\begin{lemma}\label{generic-point}
+Let $X$ be a topological space, let $A\subseteq X$ and let $x\in X$. If $x$ is a generic point of $A$, then $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{path-component}
+Let $X$ be a topological space and let $x\in X$. Then $x$ lies in the path component of $x$.
+\end{lemma}
+
+\begin{lemma}\label{nhds-ker}
+Let $X$ be a topological space, let $A\subseteq X$ and let $a\in A$. Then $a$ lies in the neighbourhood kernel of $A$.
+\end{lemma}
+
+\begin{lemma}\label{measurable-atom}
+Let $X$ be a measurable space and let $x\in X$. Then $x$ lies in the measurable atom of $x$.
+\end{lemma}
+
+\begin{lemma}\label{hausdorff-dist}
+Let $X$ be a metric space and let $A\subseteq X$. Then the Hausdorff distance between $A$ and $A$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{continuous-within}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a continuous map. Let $A\subseteq X$ and let $x\in X$. Then $f$ is continuous at $x$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{lower-semicontinuous}
+Let $X$ be a topological space and let $Y$ be a linearly ordered topological space carrying the order topology. Let $f\colon X\to Y$ be a continuous map. Then $f$ is lower semicontinuous.
+\end{lemma}
+
+\begin{lemma}\label{upper-semicontinuous}
+Let $X$ be a topological space and let $Y$ be a linearly ordered topological space carrying the order topology. Let $f\colon X\to Y$ be a continuous map. Then $f$ is upper semicontinuous.
+\end{lemma}
+
+\begin{lemma}\label{locally-constant}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a locally constant map. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{open-quotient}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be an open quotient map. Then $f$ is a quotient map.
+\end{lemma}
+
+\begin{lemma}\label{covering-map}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a covering map. Then $f$ is a local homeomorphism.
+\end{lemma}
+
+\begin{lemma}\label{dense-inducing}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a dense inducing map. Then $f$ has dense range.
+\end{lemma}
+
+\begin{lemma}\label{dense-embedding}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a dense embedding. Then $f$ is dense inducing.
+\end{lemma}
+
+\begin{lemma}\label{coinducing}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a coinducing map. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{locally-lipschitz}
+Let $X$ and $Y$ be metric spaces and let $f\colon X\to Y$ be a locally Lipschitz map. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{spectral-map}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a spectral map. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{specializing}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a closed map. Then $f$ is specializing.
+\end{lemma}
+
+\begin{lemma}\label{generalizing}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be an open embedding. Then $f$ is generalizing.
+\end{lemma}
+
+\end{document}
