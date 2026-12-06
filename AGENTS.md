@@ -222,8 +222,9 @@ These hold for every change. A feature that cannot meet them is not added.
 
 A change is finished when `bash scripts/ci.sh` passes. It is what CI runs
 (`.github/workflows/lean.yml` only calls it: the build with the checks in one job, and
-beside it the audit in six jobs, each a part of the articles, `SHARD=K/6 bash
-scripts/ci.sh audit`), and it reads what to check from the repository:
+beside it the audit in nine jobs, each a part of the articles, `SHARD=K/9 bash
+scripts/ci.sh audit`; a pull request audits a sample, `AUDIT_SAMPLE=10`, and `main`, every
+night and a run on demand audit every article), and it reads what to check from the repository:
 
 * every `[[lean_lib]]` of `lakefile.toml` builds (the checker, and the certificates
   of the test articles);

@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # (every night: the audit of every article of `main`, see the job `audit`)
+  schedule:
+    - cron: '17 3 * * *'
 permissions:
   contents: read
 # A newer push to the same branch replaces the run of the older one.
@@ -16,6 +19,8 @@ concurrency:
 # A new test or a changed option needs no change of this file.
 jobs:
   build:
+    # (not at night: the nightly run is the audit of every article alone)
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -48,6 +53,10 @@ jobs:
   # the shortest. More parts: a longer list here and the same number after the slash.
   # An audit that passed is not run again while nothing that it reads has changed
   # (`audit_keys` of scripts/ci.sh): the cache keeps the keys of the audits that passed.
+  # A pull request audits a sample (the examples and every tenth test article, `AUDIT_SAMPLE`):
+  # the build job already checks every reading, proof and certificate, and the audit adds
+  # that the kernel, not Lean's evaluator, ran the compiler, which a change seldom breaks.
+  # Every article is audited on `main`, every night, and on demand (`workflow_dispatch`).
   audit:
     runs-on: ubuntu-latest
     strategy:
@@ -70,6 +79,8 @@ jobs:
           key: audit-${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: audit-${{ matrix.part }}-
       - name: The kernel evaluates the compiler on the articles (the audit, part ${{ matrix.part }} of 9)
+        env:
+          AUDIT_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
         run: SHARD=${{ matrix.part }}/9 AUDIT_CACHE=.audit-cache bash scripts/ci.sh audit
       - name: Keep the audits that passed
         if: always()

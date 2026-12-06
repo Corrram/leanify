@@ -3,7 +3,8 @@
 # part: `build`, `quick`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
 # rewrites the expected outputs (review the diff before committing it). `SHARD=K/N bash
 # scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
-# side); `audit-list` names them.
+# side); `audit-list` names them. `AUDIT_SAMPLE=N` audits the examples and every N-th test
+# article alone (CI on a pull request; on `main`, every night and on demand, all of them).
 #
 # What is checked is read from the repository, so that a new test needs no change here and
 # none in `.github/workflows/lean.yml`, which only calls this script:
@@ -35,6 +36,14 @@ shard() {
   local k=${SHARD%/*} n=${SHARD#*/}
   { [ "$k" -ge 1 ] && [ "$k" -le "$n" ]; } 2>/dev/null || fail "SHARD is K/N with 1 <= K <= N, not '$SHARD'"
   awk -v k="$k" -v n="$n" '(NR - 1) % n == k - 1'
+}
+
+# A sample of the articles for a quick audit: with `AUDIT_SAMPLE=N`, the examples and every
+# N-th of the others (of the list from the longest to the shortest, so of every size).
+sample() {
+  local n=${AUDIT_SAMPLE:-}
+  if [ -z "$n" ] || [ "$n" -le 1 ] 2>/dev/null; then cat; return; fi
+  awk -v n="$n" '/^examples\// { print; next } { i++; if (i % n == 1) print }'
 }
 
 libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify") print $0; lib=0}' lakefile.toml; }
@@ -335,7 +344,7 @@ audit() {
   # AUDIT_CACHE set to a folder, a file named by the key of the audit (`audit_keys`) records
   # that it passed. A failed audit records nothing.
   local list key skipped=0
-  list=$(audit_keys $(articles_by_size | shard))
+  list=$(audit_keys $(articles_by_size | sample | shard))
   while read -r key a; do
     [ -n "$a" ] || continue
     if [ -n "${AUDIT_CACHE:-}" ] && [ -e "$AUDIT_CACHE/$key" ]; then skipped=$((skipped + 1)); continue; fi
@@ -385,8 +394,8 @@ case "${1:-all}" in
   checks) checks;;
   proofs) proofs;;
   audit) audit;;
-  audit-list) articles_by_size | shard;;
-  audit-keys) audit_keys $(articles_by_size | shard);;
+  audit-list) articles_by_size | sample | shard;;
+  audit-keys) audit_keys $(articles_by_size | sample | shard);;
   reader) reader;;
   clean) clean;;
   quick) quick;;
