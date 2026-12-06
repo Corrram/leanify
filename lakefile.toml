@@ -1352,6 +1352,20 @@ globs = ["GapSpaces.+"]
 # «SegD: test articles» (after this line)
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
+# adjectives and numbers of groups and monoids, blocks and fixed points of an action.
+name = "GapGroups"
+srcDir = "tests"
+globs = ["GapGroups.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
+# modules over a ring, rank conditions of rings, the permanent and operations on polynomials.
+name = "GapModules"
+srcDir = "tests"
+globs = ["GapModules.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
 # algebras and extensions over a ring or a field of the article.
 name = "GapExtensions"
 srcDir = "tests"

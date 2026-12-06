@@ -230,6 +230,38 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 -- (the imports of segment C are written above this line; nothing else is written here)
 -- «SegD: imports» (after this line)
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.LinearAlgebra.Dual.Defs
+import Mathlib.LinearAlgebra.InvariantBasisNumber
+import Mathlib.RingTheory.OrzechProperty
+import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+import Mathlib.RingTheory.DedekindDomain.Basic
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.Jacobson.Semiprimary
+import Mathlib.RingTheory.Henselian
+import Mathlib.FieldTheory.IsRealClosed.Basic
+import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
+import Mathlib.GroupTheory.ResiduallyFinite
+import Mathlib.GroupTheory.SpecificGroups.VirtuallyCyclic
+import Mathlib.GroupTheory.Subgroup.Simple
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.GroupTheory.Finiteness
+import Mathlib.GroupTheory.Exponent
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.RingTheory.Multiplicity
+import Mathlib.GroupTheory.Commutator.Basic
+import Mathlib.RingTheory.Ideal.Nonunits
+import Mathlib.GroupTheory.GroupAction.Blocks
+import Mathlib.GroupTheory.GroupAction.Primitive
+import Mathlib.LinearAlgebra.Matrix.Permanent
+import Mathlib.RingTheory.Polynomial.Wronskian
+import Mathlib.RingTheory.Polynomial.ScaleRoots
+import Mathlib.RingTheory.Polynomial.IntegralNormalization
+import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.RingTheory.IntegralClosure.Algebra.Defs
 import Mathlib.FieldTheory.Separable
 import Mathlib.RingTheory.FiniteType
@@ -1001,6 +1033,30 @@ noncomputable abbrev finInsepDegreeOf (α β : Type) [Field β] [Field α] [Alge
 /-- A group-like element of a coalgebra. -/
 abbrev IsGroupLikeOver {α : Type} (β : Type) [CommRing β] [AddCommGroup α] [Module β α] [Coalgebra β α] (a : α) : Prop :=
   IsGroupLikeElem β a
+
+/-- `f(x + y) - f(x) - f(y)` of a map between additive abelian groups. -/
+abbrev polarOf {α β : Type} [AddCommGroup α] [AddCommGroup β] (f : α → β) (x y : α) : β := QuadraticMap.polar f x y
+/-- The permanent of a square matrix. -/
+abbrev permanentOf {α β : Type} [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : α := Matrix.permanent A
+noncomputable abbrev wronskianOf {α : Type} [CommRing α] (f g : Polynomial α) : Polynomial α := Polynomial.wronskian f g
+noncomputable abbrev scaleRootsOf {α : Type} [Ring α] (f : Polynomial α) (s : α) : Polynomial α := Polynomial.scaleRoots f s
+noncomputable abbrev integralNormalizationOf {α : Type} [Ring α] (f : Polynomial α) : Polynomial α :=
+  Polynomial.integralNormalization f
+/-- Numbers of a group or a monoid, as real numbers. -/
+noncomputable abbrev nilpotencyClassOf (α : Type) [Group α] : ℝ := (Group.nilpotencyClass α : ℝ)
+noncomputable abbrev addNilpotencyClassOf (α : Type) [AddGroup α] : ℝ := (AddGroup.nilpotencyClass α : ℝ)
+noncomputable abbrev exponentOf (α : Type) [Monoid α] : ℝ := (Monoid.exponent α : ℝ)
+noncomputable abbrev addExponentOf (α : Type) [AddMonoid α] : ℝ := (AddMonoid.exponent α : ℝ)
+noncomputable abbrev addOrderOfElem {α : Type} [AddMonoid α] (x : α) : ℝ := (addOrderOf x : ℝ)
+abbrev IsOfFinAddOrderElem {α : Type} [AddMonoid α] (x : α) : Prop := IsOfFinAddOrder x
+noncomputable abbrev multiplicityOf {α : Type} [Monoid α] (a b : α) : ℝ := (multiplicity a b : ℝ)
+abbrev FiniteMultiplicityOf {α : Type} [Monoid α] (a b : α) : Prop := FiniteMultiplicity a b
+abbrev commutatorSetOf (α : Type) [Group α] : Set α := commutatorSet α
+abbrev addCommutatorSetOf (α : Type) [AddGroup α] : Set α := addCommutatorSet α
+abbrev nonunitsOf (α : Type) [Monoid α] : Set α := nonunits α
+/-- A block, and the fixed points, of an action of a group on a set. -/
+abbrev IsBlockOf {α : Type} (β : Type) [Group β] [MulAction β α] (B : Set α) : Prop := MulAction.IsBlock β B
+abbrev fixedPointsOf (α β : Type) [Group β] [MulAction β α] : Set α := MulAction.fixedPoints β α
 
 -- (end of segment D)
 

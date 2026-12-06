@@ -1,0 +1,117 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment D: modules over a ring of the article (simple, semisimple, faithfully flat, invertible, reflexive),
+% rank conditions of rings, Dedekind and Henselian rings, real closed and totally real fields, the
+% rank of a set of vectors, the polar form, the permanent, and operations on polynomials.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Modules, rings, matrices and polynomials}
+
+\begin{lemma}\label{simple-semisimple}
+Let $R$ be a ring and let $M$ be a simple module over $R$. Then $M$ is semisimple.
+\end{lemma}
+
+\begin{lemma}\label{semisimple}
+Let $R$ be a ring and let $M$ be a semisimple module over $R$. Let $x\in M$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{faithfully-flat}
+Let $R$ be a commutative ring and let $M$ be a faithfully flat module over $R$. Then $M$ is flat.
+\end{lemma}
+
+\begin{lemma}\label{invertible-module}
+Let $R$ be a commutative ring and let $M$ be an invertible module over $R$. Let $x\in M$. Then $0+x=x$.
+\end{lemma}
+
+\begin{lemma}\label{reflexive-module}
+Let $R$ be a commutative ring and let $M$ be a reflexive module over $R$. Let $x\in M$. Then $x-x=0$.
+\end{lemma}
+
+\begin{lemma}\label{strong-rank}
+Let $R$ be a ring with the strong rank condition. Then $R$ has invariant basis number.
+\end{lemma}
+
+\begin{lemma}\label{rank-ibn}
+Let $R$ be a ring with the rank condition. Then $R$ has invariant basis number.
+\end{lemma}
+
+\begin{lemma}\label{orzech}
+Let $R$ be a ring with the Orzech property and let $a\in R$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{ibn}
+Let $R$ be a ring with invariant basis number and let $a\in R$. Then $1\cdot a=a$.
+\end{lemma}
+
+\begin{lemma}\label{finite-quotients}
+Let $R$ be a commutative ring with finite quotients and let $a\in R$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{dedekind-ring}
+Let $R$ be a Dedekind ring. Then $R$ is of Krull dimension at most one.
+\end{lemma}
+
+\begin{lemma}\label{dimension-le-one}
+Let $R$ be a commutative ring of Krull dimension at most one and let $a\in R$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{semiprimary}
+Let $R$ be a semiprimary ring and let $a\in R$. Then $1\cdot a=a$.
+\end{lemma}
+
+\begin{lemma}\label{henselian-local}
+Let $R$ be a Henselian local ring. Then $R$ is local.
+\end{lemma}
+
+\begin{lemma}\label{henselian}
+Let $R$ be a Henselian commutative ring and let $a\in R$. Then $a\cdot 0=0$.
+\end{lemma}
+
+\begin{lemma}\label{real-closed}
+Let $K$ be a real closed field and let $a\in K$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{totally-real}
+Let $K$ be a totally real number field and let $a\in K$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{totally-complex}
+Let $K$ be a totally complex number field and let $a,b\in K$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{regular-ring}
+Let $R$ be a regular commutative ring. Then $R$ is noetherian.
+\end{lemma}
+
+\begin{lemma}\label{set-rank}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $A\subseteq V$. Then the rank of $A$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{polar}
+Let $M$ and $N$ be additive abelian groups, let $f\colon M\to N$ be a map and let $x,y\in M$. Then the polar form of $f$ at $x$ and $y$ equals $f(x+y)-f(x)-f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{permanent}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Then the permanent of the transpose of $A$ equals the permanent of $A$.
+\end{lemma}
+
+\begin{lemma}\label{wronskian}
+Let $R$ be a commutative ring, let $f$ be a polynomial over $R$ and let $g$ be a polynomial over $R$. Then the Wronskian of $g$ and $f$ plus the Wronskian of $f$ and $g$ equals the Wronskian of $f$ and $f$.
+\end{lemma}
+
+\begin{lemma}\label{scale-roots}
+Let $R$ be a ring, let $f$ be a polynomial over $R$ and let $a\in R$. Then the degree of the scaling of the roots of $f$ by $a$ equals the degree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{integral-normalization}
+Let $R$ be a ring and let $f$ be a polynomial over $R$. Then the degree of the integral normalization of $f$ equals the degree of $f$.
+\end{lemma}
+
+\end{document}
