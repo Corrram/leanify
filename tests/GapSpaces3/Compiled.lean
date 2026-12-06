@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapSpaces3.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article GapSpaces3 "article.tex" "fnv1a64:eb8f08124e86088e" with GapSpaces3.vocabulary
+#leanify_article GapSpaces3 "article.tex" "fnv1a64:b7fb872a98943bbd" with GapSpaces3.vocabulary

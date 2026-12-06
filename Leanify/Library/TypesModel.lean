@@ -397,6 +397,7 @@ import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import Mathlib.Topology.LocallyClosed
 import Mathlib.Topology.Order.ScottTopology
 import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Topology.Algebra.LinearTopology
 import Mathlib.Topology.Order.HullKernel
 import Mathlib.Topology.Algebra.ProperConstSMul
 import Mathlib.Topology.Algebra.UniformMulAction

@@ -78,5 +78,7 @@ theorem proof28 : obligation28 := ⟨True.intro, by
   unfold claim28; intro X _ _ _ A hA; exact hA⟩
 theorem proof29 : obligation29 := ⟨True.intro, by
   unfold claim29; intro X _ _ x; rfl⟩
+theorem proof30 : obligation30 := ⟨True.intro, by
+  unfold claim30; intro R _ M _ _ _ _ x; rfl⟩
 
 end GapSpaces3.Proofs

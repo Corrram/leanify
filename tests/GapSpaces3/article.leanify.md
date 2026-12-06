@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:eb8f08124e86088e`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:b7fb872a98943bbd`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 30 read from the article: 0 derived in the text from the claims they cite, 30 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 31 read from the article: 0 derived in the text from the claims they cite, 31 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 65 of 65 are read. Of the 65 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 68 of 68 are read. Of the 68 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -43,6 +43,7 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:eb8f08124e86088e`, e
 | lemma `proper-additive-translations` | 123 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `scott-hausdorff` | 127 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `weak-extended-metric` | 131 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `linear-topology` | 135 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

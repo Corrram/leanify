@@ -3251,7 +3251,8 @@ def classes : List TyCon := [
   { name := w!"proper translations", lean := w!"ProperConstSMul", args := [.par 1], needs := [13, 178], argNeeds := [4], prop := true }, -- K0 + 21
   { name := w!"proper additive translations", lean := w!"ProperConstVAdd", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [167], prop := true }, -- K0 + 22
   { name := w!"Scott-Hausdorff topology", lean := w!"Leanify.Types.IsScottHausdorffTopology", needs := [32, 13], prop := true }, -- K0 + 23
-  { name := w!"weak extended metric space", lean := w!"WeakEMetricSpace", needs := [13] }]                        -- K0 + 24
+  { name := w!"weak extended metric space", lean := w!"WeakEMetricSpace", needs := [13] },                       -- K0 + 24
+  { name := w!"linear topology", lean := w!"IsLinearTopology", args := [.par 1], needs := [24, 35, 13], argNeeds := [10], prop := true }] -- K0 + 25
 -- «SegC: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (round 3: maps, subsets and points of spaces, and numbers of spaces)
@@ -3320,6 +3321,8 @@ def kindMods : List Modifier := [
     doc := "of a module over a topological ring: a topology, the finest that makes addition and scalar multiplication continuous (Mathlib `IsModuleTopology R M`)" },
   kindAdj phrase!"projective" (K0 + 14) "of a topological space: a projective object among compact Hausdorff spaces, continuous maps to the target of a continuous surjection lift along it (Mathlib `CompactT2.Projective`)",
   kindWith phrase!"with the Scott-Hausdorff topology" (K0 + 23) "of an ordered topological space: its open sets are the sets that every directed set with a supremum in them meets in a tail (Mathlib `Topology.IsScottHausdorff α Set.univ`)",
+  { phrase := phrase!"with a linear topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 25) Q))),
+    doc := "of a module over a ring: a topology in which the open submodules are a basis of neighbourhoods of `0` (Mathlib `IsLinearTopology R M`)" },
   { phrase := phrase!"with continuous additive action", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 18) Q))),
     doc := "of a set with an additive action of a topological additive monoid: a topology in which `(g, x) ↦ g +ᵥ x` is continuous (Mathlib `ContinuousVAdd G X`)" },
   { phrase := phrase!"with uniformly continuous translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 144)) (.inst (clsOver (K0 + 19) Q))),
