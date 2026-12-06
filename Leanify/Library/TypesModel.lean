@@ -499,6 +499,25 @@ import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.Coalgebra.GroupLike
 import Mathlib.FieldTheory.SeparableDegree
 import Mathlib.FieldTheory.SeparableClosure
+import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
+import Mathlib.GroupTheory.Divisible
+import Mathlib.Algebra.Module.Torsion.Basic
+import Mathlib.Algebra.Module.Injective
+import Mathlib.RingTheory.RingHom.OpenImmersion
+import Mathlib.FieldTheory.PurelyInseparable.Exponent
+import Mathlib.FieldTheory.Differential.Liouville
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import Mathlib.FieldTheory.TranscendentalSeparable
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Algebra.Algebra.Epi
+import Mathlib.Algebra.Algebra.Spectrum.Basic
+import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
+import Mathlib.Algebra.QuadraticAlgebra.Discriminant
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.RingTheory.AlgebraicIndependent.Defs
+import Mathlib.Algebra.Lie.Engel
+import Mathlib.Algebra.Lie.Solvable
 -- (the imports of segment D are written above this line; nothing else is written here)
 -- «SegE: imports» (after this line)
 import Mathlib.Combinatorics.SimpleGraph.Hasse
@@ -1668,6 +1687,43 @@ abbrev IsAddInvariantBlockOf {α : Type} (β : Type) [AddMonoid β] [AddAction �
   AddAction.IsInvariantBlock β B
 /-- A commutative ring that is integrally closed in a commutative algebra over it. -/
 abbrev IsIntegrallyClosedInOf (α β : Type) [CommRing α] [CommRing β] [Algebra α β] : Prop := IsIntegrallyClosedIn α β
+
+/-! (round 3) Valuative relations, racks, divisible groups, modules and algebras. -/
+abbrev VLeOf {α : Type} [CommRing α] [ValuativeRel α] (x y : α) : Prop := ValuativeRel.vle x y
+abbrev VLtOf {α : Type} [CommRing α] [ValuativeRel α] (x y : α) : Prop := ValuativeRel.vlt x y
+abbrev VEqOf {α : Type} [CommRing α] [ValuativeRel α] (x y : α) : Prop := ValuativeRel.veq x y
+/-- Properties and structures that Mathlib states as definitions, or with a second parameter
+that the vocabulary fixes (the integers), as classes of one type. -/
+class IsAbelianRackType (α : Type) [Rack α] : Prop where out : Rack.IsAbelian α
+abbrev DivisibleByInt (α : Type) [AddGroup α] : Type := DivisibleBy α ℤ
+abbrev RootableByInt (α : Type) [Group α] : Type := RootableBy α ℤ
+class IsTorsionModule (β α : Type) [Ring β] [AddCommGroup α] [Module β α] : Prop where
+  out : Module.IsTorsion β α
+class IsBaerModule (β α : Type) [Ring β] [AddCommGroup α] [Module β α] : Prop where
+  out : Module.Baer β α
+abbrev LeftAddCosetEquivalenceOf {α : Type} [Add α] (s : Set α) (a b : α) : Prop := LeftAddCosetEquivalence s a b
+abbrev RightAddCosetEquivalenceOf {α : Type} [Add α] (s : Set α) (a b : α) : Prop := RightAddCosetEquivalence s a b
+noncomputable abbrev addFreeRankOf (α : Type) [AddCommGroup α] : ℝ :=
+  open Classical in if h : AddGroup.FG α then ((@AddCommGroup.freeRank α _ h : ℕ) : ℝ) else 0
+abbrev IsLinearSetOf {α : Type} [AddCommMonoid α] (s : Set α) : Prop := IsLinearSet s
+abbrev IsProperLinearSetOf {α : Type} [AddCommMonoid α] (s : Set α) : Prop := IsProperLinearSet s
+abbrev IsProperSemilinearSetOf {α : Type} [AddCommMonoid α] (s : Set α) : Prop := IsProperSemilinearSet s
+/-- Numbers of a binomial ring, the resolvent of an element of an algebra, polynomials of a field. -/
+noncomputable abbrev ringChooseOf {α : Type} [CommRing α] [BinomialRing α] (r : α) (n : ℝ) : α := Ring.choose r ⌊n⌋₊
+noncomputable abbrev ringMultichooseOf {α : Type} [CommRing α] [BinomialRing α] (r : α) (n : ℝ) : α := Ring.multichoose r ⌊n⌋₊
+noncomputable abbrev resolventOf {α : Type} {β : Type} [CommRing β] [Ring α] [Algebra β α] (a : α) (r : β) : α :=
+  resolvent a r
+abbrev HasEnoughRootsOfUnityOf (α : Type) [CommRing α] (n : ℝ) : Prop := HasEnoughRootsOfUnity α ⌊n⌋₊
+abbrev quadAlgDiscrOf {α : Type} [CommRing α] (a b : α) : α := QuadraticAlgebra.discr a b
+noncomputable abbrev basisDivisorOf {α : Type} [Field α] (x y : α) : Polynomial α := Lagrange.basisDivisor x y
+abbrev IsAlgIndepSetOver {α : Type} (β : Type) [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : Prop :=
+  AlgebraicIndepOn β id s
+/-- Lie algebras: Engel's property (for the Lie modules in the universe of the article's types),
+and the derived length, as a real number. -/
+class IsEngelianLieAlgebra (β α : Type) [CommRing β] [LieRing α] [LieAlgebra β α] : Prop where
+  out : LieAlgebra.IsEngelian.{0, 0, 0} β α
+noncomputable abbrev lieDerivedLengthOf (α β : Type) [CommRing β] [LieRing α] [LieAlgebra β α] : ℝ :=
+  (LieAlgebra.derivedLength β α : ℝ)
 
 -- (end of segment D)
 

@@ -1492,6 +1492,12 @@ name = "GapSubgroups"
 srcDir = "tests"
 globs = ["GapSubgroups.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Valuative relations, binomial rings, resolvents and elements of algebras.
+name = "GapRingTheory3"
+srcDir = "tests"
+globs = ["GapRingTheory3.+"]
+
 # (end of segment D)
 # «SegE: test articles» (after this line)
 [[lean_lib]]

@@ -3422,19 +3422,157 @@ namespace SegD
 def K0 : Nat := SegC.K0 + SegC.classes.length
 def C0 : Nat := SegC.C0 + SegC.table.length
 -- «SegD: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  -- (round 3: valuative relations on a commutative ring)
+  { name := w!"valuative relation", lean := w!"ValuativeRel", needs := [11] }, -- K0 + 0
+  { name := w!"nontrivial valuative relation", lean := w!"ValuativeRel.IsNontrivial", needs := [11, K0 + 0], prop := true }, -- K0 + 1
+  { name := w!"discrete valuative relation", lean := w!"ValuativeRel.IsDiscrete", needs := [11, K0 + 0], prop := true }, -- K0 + 2
+  { name := w!"valuative relation of rank at most one", lean := w!"ValuativeRel.IsRankLeOne", needs := [11, K0 + 0], prop := true }, -- K0 + 3
+  { name := w!"valuative preorder", lean := w!"ValuativePreorder", needs := [11, K0 + 0, 32], prop := true }, -- K0 + 4
+  { name := w!"valuative extension", lean := w!"ValuativeExtension", args := [.par 1], needs := [11, 37, K0 + 0], argNeeds := [11, K0 + 0], prop := true }, -- K0 + 5
+  -- (shelves and racks, divisible groups)
+  { name := w!"unital shelf", lean := w!"UnitalShelf", gives := [SegB1.K0 + 29, 1] }, -- K0 + 6
+  { name := w!"abelian rack", lean := w!"Leanify.Types.IsAbelianRackType", needs := [SegB1.K0 + 30], prop := true }, -- K0 + 7
+  { name := w!"divisible additive group", lean := w!"Leanify.Types.DivisibleByInt", needs := [168] }, -- K0 + 8
+  { name := w!"rootable group", lean := w!"Leanify.Types.RootableByInt", needs := [4] }, -- K0 + 9
+  -- (modules over a ring of the article)
+  { name := w!"torsion module", lean := w!"Leanify.Types.IsTorsionModule", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 10
+  { name := w!"Baer module", lean := w!"Leanify.Types.IsBaerModule", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 11
+  -- (algebras and extensions over a ring or a field of the article)
+  { name := w!"standard open immersion", lean := w!"Algebra.IsStandardOpenImmersion", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 12
+  { name := w!"bounded exponent", lean := w!"IsPurelyInseparable.HasExponent", args := [.par 1], needs := [10, 37], argNeeds := [11], prop := true }, -- K0 + 13
+  { name := w!"differential algebra", lean := w!"DifferentialAlgebra", args := [.par 1], needs := [11, 37, SegD2.K0 + 0], argNeeds := [11, SegD2.K0 + 0], prop := true }, -- K0 + 14
+  { name := w!"Liouville extension", lean := w!"IsLiouville", args := [.par 1], needs := [12, 37, SegD2.K0 + 0, K0 + 14], argNeeds := [12, SegD2.K0 + 0], prop := true }, -- K0 + 15
+  { name := w!"weakly etale algebra", lean := w!"Algebra.WeaklyEtale", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 16
+  { name := w!"quadratic extension", lean := w!"Algebra.IsQuadraticExtension", args := [.par 1], needs := [10, 37], argNeeds := [12], prop := true }, -- K0 + 17
+  { name := w!"separably generated", lean := w!"Algebra.IsSeparablyGenerated", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true }, -- K0 + 18
+  { name := w!"transcendentally separable", lean := w!"Algebra.IsTranscendentalSeparable", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true }, -- K0 + 19
+  { name := w!"totally split algebra", lean := w!"Algebra.IsFiniteSplit", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 20
+  { name := w!"epimorphic algebra", lean := w!"Algebra.IsEpi", args := [.par 1], needs := [10, 37], argNeeds := [11], prop := true }, -- K0 + 21
+  { name := w!"containing the constants", lean := w!"Differential.ContainConstants", args := [.par 1], needs := [11, 37, SegD2.K0 + 0], argNeeds := [11], prop := true }, -- K0 + 22
+  -- (Lie algebras over a commutative ring of the article)
+  { name := w!"Engelian Lie algebra", lean := w!"Leanify.Types.IsEngelianLieAlgebra", args := [.par 1], needs := [96, 97], argNeeds := [11], prop := true } -- K0 + 23
+]
 -- «SegD: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  (P ⟶ P ⟶ .prop, w!"#1\\le_v #2", w!"Leanify.Types.VLeOf", [cls 11, cls (K0 + 0)]), -- C0 + 0
+  (P ⟶ P ⟶ .prop, w!"#1<_v #2", w!"Leanify.Types.VLtOf", [cls 11, cls (K0 + 0)]), -- C0 + 1
+  (P ⟶ P ⟶ .prop, w!"#1=_v #2", w!"Leanify.Types.VEqOf", [cls 11, cls (K0 + 0)]), -- C0 + 2
+  (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{LeftAddCosetEquivalent}", w!"Leanify.Types.LeftAddCosetEquivalenceOf", [cls 6]), -- C0 + 3
+  (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{RightAddCosetEquivalent}", w!"Leanify.Types.RightAddCosetEquivalenceOf", [cls 6]), -- C0 + 4
+  (.real, w!"\\operatorname{freeRank}", w!"Leanify.Types.addFreeRankOf", [cls 24]), -- C0 + 5
+  (SP ⟶ .prop, w!"\\operatorname{Linear}", w!"Leanify.Types.IsLinearSetOf", [cls 169]), -- C0 + 6
+  (SP ⟶ .prop, w!"\\operatorname{ProperLinear}", w!"Leanify.Types.IsProperLinearSetOf", [cls 169]), -- C0 + 7
+  (SP ⟶ .prop, w!"\\operatorname{ProperSemilinear}", w!"Leanify.Types.IsProperSemilinearSetOf", [cls 169]), -- C0 + 8
+  (P ⟶ .real ⟶ P, w!"\\operatorname{choose}", w!"Leanify.Types.ringChooseOf", [cls 11, cls (SegD2.K0 + 1)]), -- C0 + 9
+  (P ⟶ .real ⟶ P, w!"\\operatorname{multichoose}", w!"Leanify.Types.ringMultichooseOf", [cls 11, cls (SegD2.K0 + 1)]), -- C0 + 10
+  (P ⟶ Q ⟶ P, w!"\\operatorname{resolvent}", w!"Leanify.Types.resolventOf", [cls 11 Q, cls 10, clsOver 37 Q]), -- C0 + 11
+  (.real ⟶ .prop, w!"\\operatorname{EnoughRootsOfUnity}", w!"Leanify.Types.HasEnoughRootsOfUnityOf", [cls 11]), -- C0 + 12
+  (P ⟶ P ⟶ P, w!"\\operatorname{discr}", w!"Leanify.Types.quadAlgDiscrOf", [cls 11]), -- C0 + 13
+  (P ⟶ P ⟶ POL, w!"\\operatorname{basisDivisor}", w!"Leanify.Types.basisDivisorOf", [cls 12]), -- C0 + 14
+  (SP ⟶ .prop, w!"\\operatorname{AlgebraicIndependent}", w!"Leanify.Types.IsAlgIndepSetOver", [cls 11 Q, cls 11, clsOver 37 Q]), -- C0 + 15
+  (.real, w!"\\operatorname{derivedLength}", w!"Leanify.Types.lieDerivedLengthOf", [cls 11 Q, cls 96, clsOver 97 Q]) -- C0 + 16
+]
 -- «SegD: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"unital shelf" phrase!"unital shelves" [K0 + 6] "a shelf with an element `1` with `1 ◃ x = x = x ◃ 1` (Mathlib `UnitalShelf`)",
+  kind phrase!"abelian rack" phrase!"abelian racks" [SegB1.K0 + 30, K0 + 7] "a rack in which `(x ◃ y) ◃ (z ◃ w) = (x ◃ z) ◃ (y ◃ w)` (the mediality axiom; Mathlib `Rack.IsAbelian`)",
+  kind phrase!"medial rack" phrase!"medial racks" [SegB1.K0 + 30, K0 + 7] "as `abelian rack` (Mathlib `Rack.IsAbelian`)",
+  kind phrase!"divisible additive group" phrase!"divisible additive groups" [168, K0 + 8] "an additive group in which every element has an `n`-th part for every integer `n ≠ 0`, with a choice of it (Mathlib `DivisibleBy G ℤ`)",
+  kind phrase!"divisible additive abelian group" phrase!"divisible additive abelian groups" [24, K0 + 8] "(Mathlib `AddCommGroup G`, `DivisibleBy G ℤ`)",
+  kind phrase!"rootable group" phrase!"rootable groups" [4, K0 + 9] "a group in which every element has an `n`-th root for every integer `n ≠ 0`, with a choice of it (Mathlib `RootableBy G ℤ`)",
+  kind phrase!"rootable abelian group" phrase!"rootable abelian groups" [5, K0 + 9] "(Mathlib `CommGroup G`, `RootableBy G ℤ`)",
+  kindOver phrase!"torsion module" phrase!"torsion modules" [cls 24, clsOver 35 Q, clsOver (K0 + 10) Q] "over a ring `R` of the article: a module in which some non-zero-divisor of `R` kills each element (Mathlib `Module.IsTorsion R M`)",
+  { kindOf phrase!"standard open immersion" phrase!"standard open immersions" [cls 11, clsOver 37 Q, clsOver (K0 + 12) Q] "of a commutative ring `R` of the article: a commutative algebra over `R` that is a localization of `R` away from one element (Mathlib `Algebra.IsStandardOpenImmersion R S`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  kindOver phrase!"differential algebra" phrase!"differential algebras" [cls 11, cls (SegD2.K0 + 0), clsOver 37 Q, clsOver (K0 + 14) Q] "over a differential ring `A` of the article: a commutative algebra with a derivation that commutes with the map from `A` (Mathlib `DifferentialAlgebra A B`)",
+  { kindOf phrase!"liouville extension" phrase!"liouville extensions" [cls 12, cls (SegD2.K0 + 0), clsOver 37 Q, clsOver (K0 + 14) Q, clsOver (K0 + 15) Q] "of a differential field `F` of the article: a differential field extension in which every element of `F` that is a sum of logarithmic derivatives and a derivative over the extension is one over `F` (Mathlib `IsLiouville F K`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"quadratic extension" phrase!"quadratic extensions" [cls 12, clsOver 37 Q, clsOver (K0 + 17) Q] "of a field `K` of the article: an extension of degree two (Mathlib `Algebra.IsQuadraticExtension K L`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"valuative extension" phrase!"valuative extensions" [cls 11, cls (K0 + 0), clsOver 37 Q, clsOver (K0 + 5) Q] "of a commutative ring `A` of the article with a valuative relation: a commutative algebra with a valuative relation that induces the one of `A` (Mathlib `ValuativeExtension A B`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) }
+]
 -- «SegD: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  -- (the longer phrase first: of two modifiers that begin alike, the first that fits is read)
+  { phrase := phrase!"with a valuative relation of rank at most one", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls (K0 + 0))) (.inst (cls (K0 + 3)))),
+    doc := "of a commutative ring: its value group with zero embeds into the nonnegative reals (Mathlib `ValuativeRel.IsRankLeOne R`)" },
+  { phrase := phrase!"with a valuative relation", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 0))),
+    doc := "of a commutative ring: with a relation `x ≤ᵥ y` that stands for an equivalence class of valuations (Mathlib `ValuativeRel R`)" },
+  { phrase := phrase!"with a nontrivial valuative relation", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls (K0 + 0))) (.inst (cls (K0 + 1)))),
+    doc := "of a commutative ring: its value group with zero has an element other than `0` and `1` (Mathlib `ValuativeRel.IsNontrivial R`)" },
+  { phrase := phrase!"with a discrete valuative relation", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls (K0 + 0))) (.inst (cls (K0 + 2)))),
+    doc := "of a commutative ring: its value group with zero has a largest element below `1` (Mathlib `ValuativeRel.IsDiscrete R`)" },
+  { phrase := phrase!"with a valuative preorder", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls (K0 + 0))) (Tm.mkAnd (.inst (cls 32)) (.inst (cls (K0 + 4))))),
+    doc := "of a commutative ring: a valuative relation and a preorder that agree, `x ≤ᵥ y ↔ x ≤ y` (Mathlib `ValuativePreorder R`)" },
+  { phrase := phrase!"baer", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 11) Q)),
+    doc := "of a module over a ring, `Baer`: every linear map from an ideal of the ring extends to the ring (Baer's criterion; Mathlib `Module.Baer R M`)" },
+  { phrase := phrase!"of bounded exponent", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 13) Q)),
+    doc := "of an algebra over a commutative ring `K`: some `e` has `a ^ (q ^ e)` in `K` for all `a`, `q` the exponential characteristic (Mathlib `IsPurelyInseparable.HasExponent K L`)" },
+  { phrase := phrase!"weakly etale", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 16) Q)),
+    doc := "of a commutative algebra, also `weakly étale`: flat, and so is its multiplication map (Mathlib `Algebra.WeaklyEtale R S`)" },
+  { phrase := phrase!"weakly étale", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 16) Q)),
+    doc := "as `weakly etale`" },
+  { phrase := phrase!"separably generated", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 18) Q)),
+    doc := "of an extension of fields: separable over the field generated by some transcendence basis (Mathlib `Algebra.IsSeparablyGenerated K L`)" },
+  { phrase := phrase!"transcendentally separable", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 19) Q)),
+    doc := "of an extension of fields: every subextension essentially of finite type is separably generated (Mathlib `Algebra.IsTranscendentalSeparable K L`)" },
+  { phrase := phrase!"totally split", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 20) Q)),
+    doc := "of a commutative algebra over `R`: isomorphic to a finite product `Rⁿ` (Mathlib `Algebra.IsFiniteSplit R S`)" },
+  { phrase := phrase!"epimorphic", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 21) Q)),
+    doc := "of an algebra over a commutative ring: the multiplication `A ⊗ A → A` is injective, the map from the ring is an epimorphism (Mathlib `Algebra.IsEpi R A`)" },
+  { phrase := phrase!"with the constants of the base", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 22) Q)),
+    doc := "of a commutative algebra with a derivation: every element with derivative `0` comes from the base ring (Mathlib `Differential.ContainConstants A B`)" },
+  kindNum phrase!"with enough roots of unity of order $v$" (.app (.constAt (C0 + 12) [P]) (.loc 1))
+    "of a commutative ring or a field: it has a primitive `n`-th root of unity, and its `n`-th roots of unity form a cyclic group (Mathlib `HasEnoughRootsOfUnity R n`, `n` a natural number)",
+  { phrase := phrase!"engelian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 23) Q)),
+    doc := "of a Lie algebra over a commutative ring, `Engelian`: every Lie module over it on which its elements act nilpotently is nilpotent (Mathlib `LieAlgebra.IsEngelian R L`)" }
+]
 -- «SegD: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  subsetNoun phrase!"linear set" phrase!"linear sets" (k1 (C0 + 6)) "of an additive commutative monoid: a translate `a + ⟨S⟩` of the submonoid generated by a finite set (Mathlib `IsLinearSet`)",
+  subsetNoun phrase!"proper linear set" phrase!"proper linear sets" (k1 (C0 + 7)) "of an additive commutative monoid: a linear set `a + ⟨S⟩` with `S` linearly independent over `ℕ` (Mathlib `IsProperLinearSet`)",
+  subsetNoun phrase!"proper semilinear set" phrase!"proper semilinear sets" (k1 (C0 + 8)) "of an additive commutative monoid: a finite union of proper linear sets (Mathlib `IsProperSemilinearSet`)"
+]
 -- «SegD: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  { phrase := phrase!"valuatively at most $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 0) x y,
+    doc := "of two elements of a commutative ring with a valuative relation: `x ≤ᵥ y` (Mathlib `ValuativeRel.vle`)" },
+  { phrase := phrase!"valuatively less than $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 1) x y,
+    doc := "of two elements of a commutative ring with a valuative relation: `x <ᵥ y`, not `y ≤ᵥ x` (Mathlib `ValuativeRel.vlt`)" },
+  { phrase := phrase!"valuatively equal to $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 2) x y,
+    doc := "of two elements of a commutative ring with a valuative relation: `x =ᵥ y`, each valuatively at most the other (Mathlib `ValuativeRel.veq`)" },
+  { phrase := phrase!"left coset equivalent to $v$ modulo $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun b => lamT SP (fun _ => tt) fun s => lamT P (fun _ => tt) fun a => app (k2 (C0 + 3) s a) b,
+    doc := "of two elements and a subset of a set with an addition: `a + s = b + s` (Mathlib `LeftAddCosetEquivalence s a b`)" },
+  { phrase := phrase!"right coset equivalent to $v$ modulo $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun b => lamT SP (fun _ => tt) fun s => lamT P (fun _ => tt) fun a => app (k2 (C0 + 4) s a) b,
+    doc := "of two elements and a subset of a set with an addition: `s + a = s + b` (Mathlib `RightAddCosetEquivalence s a b`)" },
+  { phrase := phrase!"algebraically independent over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun s => app (lift (.constAt (C0 + 15) [P, Q])) s,
+    doc := "of a subset of a commutative algebra: no nonzero polynomial over the ring vanishes on distinct elements of it (Mathlib `AlgebraicIndepOn R id s`)" }
+]
 -- «SegD: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"free rank of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 5),
+    doc := "of a finitely generated additive abelian group: the rank of its quotient by the torsion subgroup, `0` where the group is not finitely generated (Mathlib `AddCommGroup.freeRank`)" },
+  { name := phrase!"binomial coefficient of $v$ and $v$", ty := P ⟶ .real ⟶ P, value := .constAt (C0 + 9) [P],
+    doc := "of an element `r` of a binomial ring and a natural number `n`: `r (r - 1) ⋯ (r - n + 1) / n!` (Mathlib `Ring.choose r n`)" },
+  { name := phrase!"multichoose of $v$ and $v$", ty := P ⟶ .real ⟶ P, value := .constAt (C0 + 10) [P],
+    doc := "of an element `r` of a binomial ring and a natural number `n`: `r (r + 1) ⋯ (r + n - 1) / n!` (Mathlib `Ring.multichoose r n`)" },
+  { name := phrase!"resolvent of $v$ at $v$", ty := P ⟶ Q ⟶ P, value := .constAt (C0 + 11) [P, Q],
+    doc := "of an element `a` of an algebra and a scalar `r`: the inverse of `r - a`, `0` where `r - a` is not a unit (Mathlib `resolvent a r`)" },
+  { name := phrase!"discriminant of the quadratic algebra with parameters $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 13) [P],
+    doc := "of two elements `a`, `b` of a commutative ring: `b² + 4a`, the discriminant of `R[X]/(X² - bX - a)` (Mathlib `QuadraticAlgebra.discr a b`)" },
+  { name := phrase!"lagrange basis divisor of $v$ and $v$", ty := P ⟶ P ⟶ POL, value := .constAt (C0 + 14) [P],
+    doc := "of two elements `x`, `y` of a field: the polynomial `(X - y) / (x - y)`, `0` where `x = y` (Mathlib `Lagrange.basisDivisor x y`)" },
+  { name := phrase!"derived length of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => kk (C0 + 16),
+    doc := "of a Lie algebra over a commutative ring: the least `k` for which the `k`-th derived ideal is `0`, `0` where there is none (Mathlib `LieAlgebra.derivedLength R L`)" }
+]
 -- «SegD: notations»
 def methods : List Method := []
 end SegD
