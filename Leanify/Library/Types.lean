@@ -3471,7 +3471,15 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ P, w!"\\operatorname{discr}", w!"Leanify.Types.quadAlgDiscrOf", [cls 11]), -- C0 + 13
   (P ⟶ P ⟶ POL, w!"\\operatorname{basisDivisor}", w!"Leanify.Types.basisDivisorOf", [cls 12]), -- C0 + 14
   (SP ⟶ .prop, w!"\\operatorname{AlgebraicIndependent}", w!"Leanify.Types.IsAlgIndepSetOver", [cls 11 Q, cls 11, clsOver 37 Q]), -- C0 + 15
-  (.real, w!"\\operatorname{derivedLength}", w!"Leanify.Types.lieDerivedLengthOf", [cls 11 Q, cls 96, clsOver 97 Q]) -- C0 + 16
+  (.real, w!"\\operatorname{derivedLength}", w!"Leanify.Types.lieDerivedLengthOf", [cls 11 Q, cls 96, clsOver 97 Q]), -- C0 + 16
+  (P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{SkewPrimitive}", w!"Leanify.Types.IsSkewPrimitiveOver", [cls 11 Q, cls 24, clsOver 35 Q, clsOver 235 Q]), -- C0 + 17
+  (.prop, w!"\\operatorname{IsotypicOfType}", w!"Leanify.Types.IsIsotypicOfTypeOf",
+    [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]), -- C0 + 18
+  -- (a property of a type is no class that a constant asks for: `0` where it fails)
+  (.real, w!"\\operatorname{exponent}", w!"Leanify.Types.pinsExponentOf", [cls 11 Q, cls 10, clsOver 37 Q]), -- C0 + 19
+  (P ⟶ .real, w!"\\operatorname{elemExponent}", w!"Leanify.Types.pinsElemExponentOf", [cls 12 Q, cls 12, clsOver 37 Q]), -- C0 + 20
+  (.real, w!"\\operatorname{reldim}", w!"Leanify.Types.stdSmoothRelDimOf", [cls 11 Q, cls 11, clsOver 37 Q]), -- C0 + 21
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{SameRay}", w!"Leanify.Types.SameRayReal", [cls 24, clsOver 35 .real]) -- C0 + 22
 ]
 -- «SegD: nouns of types»
 def kinds : List Noun := [
@@ -3526,6 +3534,7 @@ def kindMods : List Modifier := [
     doc := "of a commutative algebra with a derivation: every element with derivative `0` comes from the base ring (Mathlib `Differential.ContainConstants A B`)" },
   kindNum phrase!"with enough roots of unity of order $v$" (.app (.constAt (C0 + 12) [P]) (.loc 1))
     "of a commutative ring or a field: it has a primitive `n`-th root of unity, and its `n`-th roots of unity form a cyclic group (Mathlib `HasEnoughRootsOfUnity R n`, `n` a natural number)",
+  kindRel phrase!"isotypic of type $v$" (C0 + 18) "of two modules over the same ring: every simple submodule of the first is isomorphic to the second (Mathlib `IsIsotypicOfType R M S`)" true,
   { phrase := phrase!"engelian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 23) Q)),
     doc := "of a Lie algebra over a commutative ring, `Engelian`: every Lie module over it on which its elements act nilpotently is nilpotent (Mathlib `LieAlgebra.IsEngelian R L`)" }
 ]
@@ -3552,6 +3561,12 @@ def mods : List Modifier := [
   { phrase := phrase!"right coset equivalent to $v$ modulo $v$", prenominal := false, ty := P,
     pred := close <| lamT P (fun _ => tt) fun b => lamT SP (fun _ => tt) fun s => lamT P (fun _ => tt) fun a => app (k2 (C0 + 4) s a) b,
     doc := "of two elements and a subset of a set with an addition: `s + a = s + b` (Mathlib `RightAddCosetEquivalence s a b`)" },
+  { phrase := phrase!"skew-primitive with respect to $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun g => lamT P (fun _ => tt) fun h => lamT P (fun _ => tt) fun a => app (kk2 (C0 + 17) g h) a,
+    doc := "of three elements `a`, `g`, `h` of a coalgebra over a commutative ring: `ε a = 0` and `Δ a = g ⊗ a + a ⊗ h` (Mathlib `Coalgebra.IsSkewPrimitiveElem R g h a`)" },
+  { phrase := phrase!"on the same ray as $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 22) x y,
+    doc := "of two vectors of a real vector space: one of them is `0`, or each is a positive multiple of the other (Mathlib `SameRay ℝ x y`)" },
   { phrase := phrase!"algebraically independent over $v$", prenominal := false, ty := SP,
     pred := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun s => app (lift (.constAt (C0 + 15) [P, Q])) s,
     doc := "of a subset of a commutative algebra: no nonzero polynomial over the ring vanishes on distinct elements of it (Mathlib `AlgebraicIndepOn R id s`)" }
@@ -3570,6 +3585,15 @@ def notions : List Notion := [
     doc := "of two elements `a`, `b` of a commutative ring: `b² + 4a`, the discriminant of `R[X]/(X² - bX - a)` (Mathlib `QuadraticAlgebra.discr a b`)" },
   { name := phrase!"lagrange basis divisor of $v$ and $v$", ty := P ⟶ P ⟶ POL, value := .constAt (C0 + 14) [P],
     doc := "of two elements `x`, `y` of a field: the polynomial `(X - y) / (x - y)`, `0` where `x = y` (Mathlib `Lagrange.basisDivisor x y`)" },
+  { name := phrase!"purely inseparable exponent of $v$ over $v$", ty := SP ⟶ SQ ⟶ .real,
+    value := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun _ => lift (.constAt (C0 + 19) [P, Q]),
+    doc := "of an algebra over a commutative ring `K` of bounded exponent: the least `e` with `a ^ (q ^ e)` in `K` for all `a`, `q` the exponential characteristic, `0` where there is none (Mathlib `IsPurelyInseparable.exponent K L`)" },
+  { name := phrase!"purely inseparable exponent of the element $v$ over $v$", ty := P ⟶ SQ ⟶ .real,
+    value := close <| lamT P (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun _ => app (lift (.constAt (C0 + 20) [P, Q])) a,
+    doc := "of an element `a` of a purely inseparable extension of a field `K`: the least `e` with `a ^ (q ^ e)` in `K`, `q` the exponential characteristic, `0` where the extension is not purely inseparable (Mathlib `IsPurelyInseparable.elemExponent K a`)" },
+  { name := phrase!"relative dimension of $v$ over $v$", ty := SP ⟶ SQ ⟶ .real,
+    value := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun _ => lift (.constAt (C0 + 21) [P, Q]),
+    doc := "of a standard smooth algebra over a commutative ring: the number of variables minus the number of relations of a chosen submersive presentation, `0` where it is not standard smooth (Mathlib `Algebra.IsStandardSmooth.relativeDimension R S`)" },
   { name := phrase!"derived length of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => kk (C0 + 16),
     doc := "of a Lie algebra over a commutative ring: the least `k` for which the `k`-th derived ideal is `0`, `0` where there is none (Mathlib `LieAlgebra.derivedLength R L`)" }
 ]

@@ -121,6 +121,8 @@ import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Algebra.Lie.Nilpotent
 import Mathlib.Algebra.Lie.Solvable
+import Mathlib.RingTheory.Coalgebra.Primitive
+import Mathlib.LinearAlgebra.Ray
 import Mathlib.Order.BooleanAlgebra.Defs
 import Mathlib.Order.CompleteLattice.Defs
 import Mathlib.MeasureTheory.MeasurableSpace.Defs
@@ -1724,6 +1726,20 @@ class IsEngelianLieAlgebra (β α : Type) [CommRing β] [LieRing α] [LieAlgebra
   out : LieAlgebra.IsEngelian.{0, 0, 0} β α
 noncomputable abbrev lieDerivedLengthOf (α β : Type) [CommRing β] [LieRing α] [LieAlgebra β α] : ℝ :=
   (LieAlgebra.derivedLength β α : ℝ)
+/-- Elements of a coalgebra, two modules, purely inseparable and standard smooth algebras,
+vectors of a module over an ordered ring. -/
+abbrev IsSkewPrimitiveOver {α : Type} (β : Type) [CommRing β] [AddCommGroup α] [Module β α] [Coalgebra β α]
+    (g h a : α) : Prop := Coalgebra.IsSkewPrimitiveElem β g h a
+abbrev IsIsotypicOfTypeOf (α β γ : Type) [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] : Prop :=
+  IsIsotypicOfType γ α β
+noncomputable abbrev pinsExponentOf (α β : Type) [CommRing β] [Ring α] [Algebra β α] : ℝ :=
+  open Classical in if h : IsPurelyInseparable.HasExponent β α then (haveI := h; (IsPurelyInseparable.exponent β α : ℝ)) else 0
+noncomputable abbrev pinsElemExponentOf {α : Type} (β : Type) [Field β] [Field α] [Algebra β α] (a : α) : ℝ :=
+  open Classical in if h : IsPurelyInseparable β α then (haveI := h; (IsPurelyInseparable.elemExponent β a : ℝ)) else 0
+noncomputable abbrev stdSmoothRelDimOf (α β : Type) [CommRing β] [CommRing α] [Algebra β α] : ℝ :=
+  open Classical in if h : Algebra.IsStandardSmooth β α then
+    (haveI := h; (Algebra.IsStandardSmooth.relativeDimension β α : ℝ)) else 0
+abbrev SameRayReal {α : Type} [AddCommGroup α] [Module ℝ α] (x y : α) : Prop := SameRay ℝ x y
 
 -- (end of segment D)
 

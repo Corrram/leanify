@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:69c32cebcbdbd21d`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:b0153d2c98cffe6d`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 15 read from the article: 0 derived in the text from the claims they cite, 15 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 20 read from the article: 0 derived in the text from the claims they cite, 20 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 30 of 30 are read. Of the 30 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 40 of 40 are read. Of the 40 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -28,6 +28,11 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:69c32cebcbdbd21d`, e
 | lemma `constants` | 63 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `engelian` | 67 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `derived-length` | 71 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `isotypic-of-type` | 75 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `pins-exponent` | 79 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `elem-exponent` | 83 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `relative-dimension` | 87 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `same-ray` | 91 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

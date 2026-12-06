@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapRingTheory3.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article GapRingTheory3 "article.tex" "fnv1a64:04e3642f11a5decc" with GapRingTheory3.vocabulary
+#leanify_article GapRingTheory3 "article.tex" "fnv1a64:12dfcb534d610e84" with GapRingTheory3.vocabulary

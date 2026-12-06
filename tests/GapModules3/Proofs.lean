@@ -41,4 +41,16 @@ theorem proof13 : obligation13 := ⟨True.intro, by
 theorem proof14 : obligation14 := ⟨True.intro, by
   unfold claim14; intro K _ L _ _; exact Nat.cast_nonneg _⟩
 
+theorem proof15 : obligation15 := ⟨True.intro, by
+  unfold claim15; intro R _ M _ _ S _ _ h; exact ⟨h.isIsotypic⟩⟩
+theorem proof16 : obligation16 := ⟨True.intro, by
+  unfold claim16; intro K _ L _ _ _; simp only [pinsExponentOf]; split_ifs; positivity⟩
+
+theorem proof17 : obligation17 := ⟨True.intro, by
+  unfold claim17; intro K _ L _ _ _ a; split_ifs; positivity⟩
+theorem proof18 : obligation18 := ⟨True.intro, by
+  unfold claim18; intro R _ S _ _ _; simp only [stdSmoothRelDimOf]; split_ifs; positivity⟩
+
+theorem proof19 : obligation19 := ⟨True.intro, by
+  unfold claim19; intro V _ _ x y h; exact h.symm⟩
 end GapModules3.Proofs

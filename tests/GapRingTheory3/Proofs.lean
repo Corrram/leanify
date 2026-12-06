@@ -52,4 +52,6 @@ theorem proof17 : obligation17 := ⟨True.intro, by
 theorem proof18 : obligation18 := ⟨True.intro, by
   unfold claim18; intro K _ L _ _ A hA B hB; exact AlgebraicIndepOn.mono hA hB⟩
 
+theorem proof19 : obligation19 := ⟨True.intro, by
+  unfold claim19; intro R _ A _ _ a h; exact h⟩
 end GapRingTheory3.Proofs

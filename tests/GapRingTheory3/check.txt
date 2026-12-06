@@ -17,6 +17,7 @@ tests/GapRingTheory3/article.tex:75:92: info: claim 15: \forall X\in \mathrm{Typ
 tests/GapRingTheory3/article.tex:79:92: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow (\forall z\in Y,\ \operatorname{StronglyTranscendental}(z)\Rightarrow z+0=z))
 tests/GapRingTheory3/article.tex:83:84: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Bialgebra}(X)(Y)\Rightarrow (\forall z\in Y,\ \forall s\in Y,\ \operatorname{Primitive}(z)\land \operatorname{Primitive}(s)\Rightarrow \operatorname{Primitive}(z\,s-s\,z)))
 tests/GapRingTheory3/article.tex:87:134: info: claim 18: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow (\forall z\in Y\to \mathrm{Prop},\ \operatorname{AlgebraicIndependent}(z)\Rightarrow (\forall s\in Y\to \mathrm{Prop},\ (\forall a\in Y,\ s(a)\Rightarrow z(a))\Rightarrow \operatorname{AlgebraicIndependent}(s))))
-tests/GapRingTheory3/article.tex: 0 definitions, 19 claims
-  results: 38 compiled, 0 failed, 0 prose (of 38)
-  all: 38 compiled, 0 failed, 0 prose (of 38)
+tests/GapRingTheory3/article.tex:91:82: info: claim 19: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Bialgebra}(X)(Y)\Rightarrow (\forall z\in Y,\ \operatorname{Primitive}(z)\Rightarrow \operatorname{SkewPrimitive}(1)(1)(z)))
+tests/GapRingTheory3/article.tex: 0 definitions, 20 claims
+  results: 40 compiled, 0 failed, 0 prose (of 40)
+  all: 40 compiled, 0 failed, 0 prose (of 40)
