@@ -25,6 +25,9 @@ import Mathlib.Data.Nat.Hyperoperation
 import Mathlib.Data.Nat.Pairing
 import Mathlib.NumberTheory.LucasLehmer
 import Mathlib.Data.Nat.Size
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import Mathlib.NumberTheory.Padics.PadicNorm
+import Mathlib.Data.Int.Sqrt
 
 /-! # The meaning of the field `arithmetic`
 
@@ -150,5 +153,30 @@ noncomputable def unpairFst (n : ℝ) : ℝ := ((Nat.unpair ⌊n⌋₊).1 : ℝ)
 
 /-- The second component of Szudzik's unpairing of `n` (Mathlib `Nat.unpair`). -/
 noncomputable def unpairSnd (n : ℝ) : ℝ := ((Nat.unpair ⌊n⌋₊).2 : ℝ)
+
+/-- A real number as a rational number: the rational `q` with `(q : ℝ) = x`, `0` if there is
+none (Leanify asks that `x` be rational where it is used). -/
+noncomputable def toRat (x : ℝ) : ℚ :=
+  haveI := Classical.propDecidable (∃ q : ℚ, (q : ℝ) = x)
+  if h : ∃ q : ℚ, (q : ℝ) = x then h.choose else 0
+
+/-- A rational number read as a real number is itself. -/
+theorem toRat_cast (q : ℚ) : toRat q = q := by
+  unfold toRat
+  split
+  · next h => exact_mod_cast h.choose_spec
+  · next h => exact absurd ⟨q, rfl⟩ h
+
+/-- The `p`-adic valuation of an integer (Mathlib `padicValInt`). -/
+noncomputable def padicValZ (p z : ℝ) : ℝ := (padicValInt ⌊p⌋₊ ⌊z⌋ : ℝ)
+
+/-- The `p`-adic valuation of a rational number (Mathlib `padicValRat`). -/
+noncomputable def padicValQ (p x : ℝ) : ℝ := (padicValRat ⌊p⌋₊ (toRat x) : ℝ)
+
+/-- The `p`-adic norm of a rational number (Mathlib `padicNorm`). -/
+noncomputable def padicNormQ (p x : ℝ) : ℝ := (padicNorm ⌊p⌋₊ (toRat x) : ℝ)
+
+/-- The integer square root `⌊√n⌋` (Mathlib `Int.sqrt`). -/
+noncomputable def intSqrt (n : ℝ) : ℝ := (Int.sqrt ⌊n⌋ : ℝ)
 
 end Leanify.Arithmetic

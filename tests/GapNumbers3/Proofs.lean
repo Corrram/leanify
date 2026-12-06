@@ -18,6 +18,21 @@ theorem nat_of {x : ℝ} (hi : Prelude.isInt x) (h0 : 0 ≤ x) : ∃ n : ℕ, x 
   have hk : (0 : ℤ) ≤ k := by exact_mod_cast h0
   exact ⟨k.toNat, by rw [← Int.cast_natCast, Int.toNat_of_nonneg hk]⟩
 
+/-- A prime of the vocabulary (an integer `p ≥ 2` whose factorizations into natural numbers
+are trivial) is a prime of Mathlib. -/
+theorem prime_of {x : ℝ} (h : Prelude.isInt x ∧ 2 ≤ x ∧
+    ∀ z s : ℝ, (Prelude.isNat z ∧ Prelude.isNat s) ∧ z * s = x → z = 1 ∨ s = 1) :
+    ∃ p : ℕ, p.Prime ∧ x = p := by
+  obtain ⟨hi, h2, hp⟩ := h
+  obtain ⟨n, rfl⟩ := nat_of hi (by linarith)
+  refine ⟨n, Nat.prime_def.mpr ⟨by exact_mod_cast h2, fun m ⟨k, hk⟩ => ?_⟩, rfl⟩
+  rcases hp m k ⟨⟨⟨m, rfl⟩, ⟨k, rfl⟩⟩, by rw [hk]; push_cast; ring⟩ with h | h
+  · left; exact_mod_cast h
+  · right
+    have hk1 : k = 1 := by exact_mod_cast h
+    subst hk1
+    simpa using hk.symm
+
 /-- The conditions on numerals: integrality and inequalities. -/
 macro "numerals" : tactic => `(tactic| repeat' (first
   | exact Prelude.isInt_ofNat _ | exact Prelude.isInt_zero | exact Prelude.isInt_one
@@ -29,6 +44,9 @@ theorem defined2 : wellDefined2 := trivial
 theorem defined3 : wellDefined3 := trivial
 theorem defined4 : wellDefined4 := trivial
 theorem defined5 : wellDefined5 := trivial
+theorem defined6 : wellDefined6 := trivial
+theorem defined7 : wellDefined7 := trivial
+theorem defined8 : wellDefined8 := trivial
 
 theorem proof0 : obligation0 := ⟨by numerals, by
   unfold claim0; simp only [Combinatorics.superFactorial]
@@ -88,5 +106,39 @@ theorem proof8 : obligation8 := ⟨fun x hx y hy => by
   obtain ⟨a, rfl⟩ := nat_of hx.1 hx.2
   obtain ⟨b, rfl⟩ := nat_of hy.1 hy.2
   simp [n5, n3, Arithmetic.unpairSnd, Arithmetic.pair, Nat.unpair_pair]⟩
+
+theorem proof9 : obligation9 := ⟨fun _ h => ⟨h.1.neg, h⟩, fun x h => by
+  obtain ⟨p, hp, rfl⟩ := prime_of h
+  have := Fact.mk hp
+  unfold n6 Arithmetic.padicValZ
+  rw [Nat.floor_natCast, show ⌊-(p : ℝ)⌋ = -(p : ℤ) by
+    rw [← Int.cast_natCast, ← Int.cast_neg, Int.floor_intCast],
+    show padicValInt p (-(p : ℤ)) = padicValInt p p by simp [padicValInt], padicValInt.self hp.one_lt]
+  simp⟩
+theorem proof10 : obligation10 := ⟨fun x h => by
+    have hx : x ≠ 0 := ne_of_gt (by linarith [h.2.1])
+    exact ⟨hx, ⟨1, Prelude.isInt_one, x, h.1, hx, rfl⟩, h, hx⟩,
+  fun x h => by
+  obtain ⟨p, hp, rfl⟩ := prime_of h
+  have := Fact.mk hp
+  unfold n7 Arithmetic.padicValQ
+  rw [Nat.floor_natCast, show (1 / (p : ℝ)) = (((p : ℚ)⁻¹ : ℚ) : ℝ) by simp, Arithmetic.toRat_cast,
+    padicValRat.inv, padicValRat.self hp.one_lt]
+  norm_num⟩
+theorem proof11 : obligation11 := ⟨fun x h => by
+    have hx : x ≠ 0 := ne_of_gt (by linarith [h.2.1])
+    exact ⟨⟨⟨x, h.1, 1, Prelude.isInt_one, one_ne_zero, (div_one x).symm⟩, h⟩, hx⟩,
+  fun x h => by
+  obtain ⟨p, hp, rfl⟩ := prime_of h
+  have := Fact.mk hp
+  unfold n8 Arithmetic.padicNormQ
+  rw [Nat.floor_natCast, show ((p : ℝ)) = ((p : ℚ) : ℝ) by simp, Arithmetic.toRat_cast,
+    padicNorm.padicNorm_p_of_prime]
+  simp⟩
+theorem proof12 : obligation12 := ⟨fun _ h => ⟨h.pow 2, by positivity⟩, fun x h => by
+  obtain ⟨k, rfl⟩ := h
+  unfold Arithmetic.intSqrt
+  rw [show ((k : ℝ) ^ 2) = ((k * k : ℤ) : ℝ) by push_cast; ring, Int.floor_intCast, Int.sqrt_eq]
+  simp⟩
 
 end GapNumbers3.Proofs

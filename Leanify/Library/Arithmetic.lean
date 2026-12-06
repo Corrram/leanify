@@ -59,6 +59,10 @@ def lucasLehmer : Nat := 35
 def bitLength : Nat := 36
 def unpairFst : Nat := 37
 def unpairSnd : Nat := 38
+def padicValZ : Nat := 39
+def padicValQ : Nat := 40
+def padicNormQ : Nat := 41
+def intSqrt : Nat := 42
 end Const
 open Const
 
@@ -136,7 +140,8 @@ def vocab : Vocab where
     .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real,
     .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .real ⟶ .prop, .real ⟶ .real ⟶ .prop,
     .real ⟶ .real ⟶ .prop, .real ⟶ .prop, .real ⟶ .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real,
-    .real ⟶ .real, .real ⟶ .real, .real ⟶ .real]
+    .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real,
+    .real ⟶ .real ⟶ .real, .real ⟶ .real]
   constNames := [w!"\\varphi", w!"\\mu", w!"\\tau", w!"\\sigma_{#1}(#2)", w!"\\pi", w!"\\operatorname{p}",
     w!"\\omega", w!"\\Omega", w!"\\nu_{#1}(#2)", w!"\\operatorname{ord}_{#2}(#1)", w!"\\operatorname{s}_{#1}(#2)",
     w!"\\operatorname{primorial}(#)", w!"\\left(\\frac{#1}{#2}\\right)", w!"\\operatorname{A}(#1,#2)",
@@ -147,7 +152,8 @@ def vocab : Vocab where
     w!"\\operatorname{Pseudoperfect}", w!"\\operatorname{FermatPsp}(#1,#2)", w!"\\operatorname{ProbablePrime}(#1,#2)",
     w!"\\operatorname{AlmostPrime}(#1,#2)", w!"\\operatorname{FundamentalDiscr}", w!"\\operatorname{hyperop}",
     w!"\\operatorname{pair}(#1,#2)", w!"\\operatorname{LL}", w!"\\operatorname{size}", w!"\\operatorname{unpair}_{1}",
-    w!"\\operatorname{unpair}_{2}"]
+    w!"\\operatorname{unpair}_{2}", w!"\\nu^{\\mathbb{Z}}_{#1}(#2)", w!"\\nu^{\\mathbb{Q}}_{#1}(#2)",
+    w!"\\lvert #2\\rvert_{#1}", w!"\\operatorname{isqrt}"]
   constLean := [w!"Leanify.Arithmetic.totient", w!"Leanify.Arithmetic.moebius",
     w!"Leanify.Arithmetic.numDivisors", w!"Leanify.Arithmetic.sigma", w!"Leanify.Arithmetic.primeCounting",
     w!"Leanify.Arithmetic.nthPrime", w!"Leanify.Arithmetic.omega", w!"Leanify.Arithmetic.bigOmega",
@@ -161,7 +167,8 @@ def vocab : Vocab where
     w!"Leanify.Arithmetic.IsFermatPseudoprime", w!"Leanify.Arithmetic.IsProbablePrimeTo", w!"Leanify.Arithmetic.IsAlmostPrimeOf",
     w!"Leanify.Arithmetic.IsFundamentalDiscriminant", w!"Leanify.Arithmetic.hyperop", w!"Leanify.Arithmetic.pair",
     w!"Leanify.Arithmetic.lucasLehmer", w!"Leanify.Arithmetic.bitLength", w!"Leanify.Arithmetic.unpairFst",
-    w!"Leanify.Arithmetic.unpairSnd"]
+    w!"Leanify.Arithmetic.unpairSnd", w!"Leanify.Arithmetic.padicValZ", w!"Leanify.Arithmetic.padicValQ",
+    w!"Leanify.Arithmetic.padicNormQ", w!"Leanify.Arithmetic.intSqrt"]
   modules := [w!"Leanify.Library.ArithmeticModel"]
   nouns := [
     noun phrase!"perfect number" phrase!"perfect numbers" perfect
@@ -284,6 +291,14 @@ def vocab : Vocab where
     of1 phrase!"first component of the Szudzik unpairing of $v$" (.const unpairFst) natDom
       "the `a` with `n` the Szudzik pairing of `a` and `b` (Mathlib `(Nat.unpair n).1`)",
     of1 phrase!"second component of the Szudzik unpairing of $v$" (.const unpairSnd) natDom
-      "the `b` with `n` the Szudzik pairing of `a` and `b` (Mathlib `(Nat.unpair n).2`)"]
+      "the `b` with `n` the Szudzik pairing of `a` and `b` (Mathlib `(Nat.unpair n).2`)",
+    of2 phrase!"$v$-adic valuation of the integer $v$" (.const padicValZ) (some Numbers.prime) (some integer)
+      "the exponent of the prime `p` in `n ≠ 0`, `0` at `0` (Mathlib `padicValInt`)",
+    of2 phrase!"$v$-adic valuation of the rational number $v$" (.const padicValQ) (some Numbers.prime) (some rational)
+      "`v_p(a) - v_p(b)` for `q = a/b`, `0` at `0` (Mathlib `padicValRat`)",
+    of2 phrase!"$v$-adic norm of $v$" (.const padicNormQ) (some Numbers.prime) (some rational)
+      "`p^{-v_p(q)}` of a rational number `q`, `0` at `0` (Mathlib `padicNorm`)",
+    of1 phrase!"integer square root of $v$" (.const intSqrt) natDom
+      "`⌊√n⌋`, the largest `r` with `r² ≤ n` (Mathlib `Int.sqrt`)"]
 
 end Leanify.Arithmetic

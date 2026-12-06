@@ -75,4 +75,18 @@ theorem proof17 : obligation17 := ⟨fun _ h =>
   rw [sqrt_eq_exp h]
   norm_num⟩
 
+theorem proof18 : obligation18 := ⟨trivial, fun _ h => Complex.slitPlane_ne_zero h⟩
+theorem proof19 : obligation19 := ⟨trivial, fun _ h => h⟩
+theorem proof20 : obligation20 := ⟨fun y hy h => by
+    have h' : (1 : ℝ) = -(2 * y) := Complex.ofReal_injective h
+    linarith [Prelude.isNat.nonneg hy], by
+  unfold claim20
+  exact Complex.Gammaℝ_one⟩
+theorem proof21 : obligation21 := ⟨⟨fun y hy h => by
+    have h' : (1 : ℝ) = -y := Complex.ofReal_injective h
+    linarith [Prelude.isNat.nonneg hy], fun h => Real.pi_ne_zero h⟩, by
+  unfold claim21
+  show Complex.Gammaℂ ((1 : ℝ) : ℂ) = ((1 / Real.pi : ℝ) : ℂ)
+  rw [Complex.ofReal_one, Complex.Gammaℂ_one, Complex.ofReal_div, Complex.ofReal_one]⟩
+
 end GapSpecial3.Proofs

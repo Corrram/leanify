@@ -11,6 +11,8 @@ import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
 import Mathlib.Analysis.RCLike.Sqrt
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 
 /-! # The meaning of the complex numbers
 
@@ -73,6 +75,14 @@ noncomputable abbrev completedZeta (s : ℂ) : ℂ := completedRiemannZeta s
 noncomputable abbrev jacobiThetaC (τ : ℂ) : ℂ := jacobiTheta τ
 /-- The principal square root `z^{1/2}` (Mathlib `Complex.sqrt`). -/
 noncomputable abbrev sqrtC (z : ℂ) : ℂ := _root_.Complex.sqrt z
+/-- `z` is in the slit plane: `Re z > 0` or `Im z ≠ 0` (Mathlib `Complex.slitPlane`). -/
+abbrev InSlitPlane (z : ℂ) : Prop := z ∈ _root_.Complex.slitPlane
+/-- `z` is in the upper half-plane: `Im z > 0` (Mathlib `UpperHalfPlane.upperHalfPlaneSet`). -/
+abbrev InUpperHalfPlane (z : ℂ) : Prop := z ∈ UpperHalfPlane.upperHalfPlaneSet
+/-- Deligne's archimedean Gamma factor of a real place (Mathlib `Complex.Gammaℝ`). -/
+noncomputable abbrev gammaRC (s : ℂ) : ℂ := _root_.Complex.Gammaℝ s
+/-- Deligne's archimedean Gamma factor of a complex place (Mathlib `Complex.Gammaℂ`). -/
+noncomputable abbrev gammaCC (s : ℂ) : ℂ := _root_.Complex.Gammaℂ s
 
 /-- Mathlib's `RiemannHypothesis` says that every nontrivial zero is on the critical line. -/
 theorem riemannHypothesis_iff : RiemannHypothesis ↔ ∀ s, NontrivialZero s → s.re = 1 / 2 :=
@@ -137,6 +147,10 @@ noncomputable def model : Model where
     ⟨C ⟶ C, arctanC⟩,
     ⟨C ⟶ C, completedZeta⟩,
     ⟨C ⟶ C, jacobiThetaC⟩,
-    ⟨C ⟶ C, sqrtC⟩]
+    ⟨C ⟶ C, sqrtC⟩,
+    ⟨C ⟶ .prop, InSlitPlane⟩,
+    ⟨C ⟶ .prop, InUpperHalfPlane⟩,
+    ⟨C ⟶ C, gammaRC⟩,
+    ⟨C ⟶ C, gammaCC⟩]
 
 end Leanify.Complex

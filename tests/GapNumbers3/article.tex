@@ -7,7 +7,8 @@
 % Entries of the fields `combinatorics` and `arithmetic` added from the ledger of what Mathlib
 % has (mathlib-gap/ledger.tsv), round 3: the superfactorial, the large and small Schroeder
 % numbers, the partitions of a set into blocks of equal size, the bit length and the Szudzik
-% unpairing.
+% unpairing, the p-adic valuations of integers and rational numbers, the p-adic norm and the
+% integer square root.
 % Every statement is Mathlib's, and its proof is a lemma of Mathlib.
 
 \section{Counting numbers}
@@ -54,6 +55,26 @@ For all nonnegative integers $a$ and $b$, $u(P(a,b))=a$.
 
 \begin{lemma}\label{unpair-snd}
 For all nonnegative integers $a$ and $b$, $v(P(a,b))=b$.
+\end{lemma}
+
+\section{Valuations and square roots}
+
+We write $w_p(n)$ for the $p$-adic valuation of the integer $n$. We write $h_p(x)$ for the $p$-adic valuation of the rational number $x$. We write $N_p(x)$ for the $p$-adic norm of $x$.
+
+\begin{lemma}\label{padic-val-int}
+For every prime $p$, $w_p(-p)=1$.
+\end{lemma}
+
+\begin{lemma}\label{padic-val-rat}
+For every prime $p$, $h_p(1/p)=-1$.
+\end{lemma}
+
+\begin{lemma}\label{padic-norm}
+For every prime $p$, $N_p(p)=1/p$.
+\end{lemma}
+
+\begin{lemma}\label{int-sqrt}
+For every integer $n$, the integer square root of $n^2$ equals $|n|$.
 \end{lemma}
 
 \end{document}

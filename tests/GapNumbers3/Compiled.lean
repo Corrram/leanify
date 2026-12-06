@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapNumbers3.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["numbers", "arithmetic", "combinatorics"]
 
-#leanify_article GapNumbers3 "article.tex" "fnv1a64:2de15a44023147d5" with GapNumbers3.vocabulary
+#leanify_article GapNumbers3 "article.tex" "fnv1a64:cab96d583caf7d4b" with GapNumbers3.vocabulary
