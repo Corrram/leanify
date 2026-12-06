@@ -4,21 +4,22 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:6a2686bdc2114f67`, e
 
 ## Summary
 
-- **Claims:** 7 read from the article. None is verified yet: the certificate has not been built.
+- **Claims:** 7 read from the article: 0 derived in the text from the claims they cite, 7 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
+- **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
 - **Sentences:** 14 of 14 are read. Of the 14 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
 | Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |
 |---|---|---|---|---|---|---|
-| lemma `poly-cyclotomic-prime-monic` | 15 | 2 of 2 | 1 | 1 not verified | no proof |  |
-| lemma `poly-hilbert-add` | 19 | 2 of 2 | 1 | 1 not verified | no proof |  |
-| lemma `poly-newton-root` | 23 | 2 of 2 | 1 | 1 not verified | no proof |  |
-| lemma `poly-separable-contraction` | 27 | 2 of 2 | 1 | 1 not verified | no proof |  |
-| lemma `poly-trinomial-coeff` | 31 | 2 of 2 | 1 | 1 not verified | no proof |  |
-| lemma `poly-pre-hilbert-degree` | 35 | 2 of 2 | 1 | 1 not verified | no proof |  |
-| lemma `poly-smeval-add` | 39 | 2 of 2 | 1 | 1 not verified | no proof |  |
+| lemma `poly-cyclotomic-prime-monic` | 15 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-hilbert-add` | 19 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-newton-root` | 23 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-separable-contraction` | 27 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-trinomial-coeff` | 31 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-pre-hilbert-degree` | 35 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `poly-smeval-add` | 39 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

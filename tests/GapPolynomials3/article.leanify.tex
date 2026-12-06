@@ -2,13 +2,13 @@
 \providecommand\leanifyversion[1]{}\providecommand\leanifydefinition[3]{}\providecommand\leanifyreading[4]{}\providecommand\leanifysteps[2]{}\providecommand\leanifyhypotheses[2]{}\providecommand\leanifyquoted[2]{}\providecommand\leanifynotdefined[1]{}\providecommand\leanifycontext[1]{}\providecommand\leanifysource[1]{}
 \leanifyversion{0.10.0}
 \leanifysource{592c892d152a8b301bac6c3b6a3655f2,592C892D152A8B301BAC6C3B6A3655F2,c383bdd86e08ad25b40366d9ed8e9523,C383BDD86E08AD25B40366D9ED8E9523}
-\leanifystatus{poly-cyclotomic-prime-monic}{compiled}
-\leanifystatus{poly-hilbert-add}{compiled}
-\leanifystatus{poly-newton-root}{compiled}
-\leanifystatus{poly-separable-contraction}{compiled}
-\leanifystatus{poly-trinomial-coeff}{compiled}
-\leanifystatus{poly-pre-hilbert-degree}{compiled}
-\leanifystatus{poly-smeval-add}{compiled}
+\leanifystatus{poly-cyclotomic-prime-monic}{verified}
+\leanifystatus{poly-hilbert-add}{verified}
+\leanifystatus{poly-newton-root}{verified}
+\leanifystatus{poly-separable-contraction}{verified}
+\leanifystatus{poly-trinomial-coeff}{verified}
+\leanifystatus{poly-pre-hilbert-degree}{verified}
+\leanifystatus{poly-smeval-add}{verified}
 \leanifyreading{poly-cyclotomic-prime-monic}{lemma}{15}{\forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0\le y\Rightarrow \operatorname{Monic}(\operatorname{cyclotomic}'(y)))}
 \leanifyreading{poly-hilbert-add}{lemma}{19}{\forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall y\in \operatorname{Polynomial}(X),\ \forall z\in \operatorname{Polynomial}(X),\ \forall s\in \mathbb{R},\ s\in \mathbb{Z}\land 0\le s\Rightarrow \operatorname{hilbertPoly}(y+z)(s)=\operatorname{hilbertPoly}(y)(s)+\operatorname{hilbertPoly}(z)(s))}
 \leanifyreading{poly-newton-root}{lemma}{23}{\forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in \operatorname{Polynomial}(X),\ \forall z\in X,\ \operatorname{IsRoot}(y)(z)\Rightarrow \operatorname{newtonMap}(y)(z)=z)}
@@ -17,4 +17,4 @@
 \leanifyreading{poly-pre-hilbert-degree}{lemma}{35}{\forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{CharZero}(X)\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0\le y\Rightarrow (\forall z\in \mathbb{R},\ z\in \mathbb{Z}\land 0\le z\Rightarrow \deg((a\in X\to \mathrm{Prop}\mapsto \operatorname{preHilbertPoly}(y)(z))((s\in X\mapsto \top)))=y))}
 \leanifyreading{poly-smeval-add}{lemma}{39}{\forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow (\forall z\in \operatorname{Polynomial}(X),\ \forall s\in \operatorname{Polynomial}(X),\ \forall t\in Y,\ \operatorname{smeval}(z+s)(t)=\operatorname{smeval}(z)(t)+\operatorname{smeval}(s)(t)))}
 \leanifyhypotheses{0}{7}
-\leanifysummary{7}{0}{0}{0}{14}{14}
+\leanifysummary{7}{7}{0}{0}{14}{14}
