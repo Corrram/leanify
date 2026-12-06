@@ -935,17 +935,125 @@ namespace SegA
 def K0 : Nat := 237
 def C0 : Nat := 290
 -- «SegA: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  { name := w!"generalized Heyting algebra", lean := w!"GeneralizedHeytingAlgebra", gives := [81, 194] },
+  { name := w!"generalized co-Heyting algebra", lean := w!"GeneralizedCoheytingAlgebra", gives := [81, 193] },
+  { name := w!"bi-Heyting algebra", lean := w!"BiheytingAlgebra", gives := [129, 221] },
+  { name := w!"complete Boolean algebra", lean := w!"CompleteBooleanAlgebra", gives := [83, 84] },
+  { name := w!"coframe", lean := w!"Order.Coframe", gives := [83, 221] },
+  { name := w!"complete distributive lattice", lean := w!"CompleteDistribLattice", gives := [220, K0 + 4, K0 + 2] },
+  { name := w!"completely distributive lattice", lean := w!"CompletelyDistribLattice", gives := [K0 + 5] },
+  { name := w!"complete atomic Boolean algebra", lean := w!"CompleteAtomicBooleanAlgebra", gives := [K0 + 3, K0 + 6] },
+  { name := w!"complete join-semilattice", lean := w!"CompleteSemilatticeSup", gives := [33] },
+  { name := w!"complete meet-semilattice", lean := w!"CompleteSemilatticeInf", gives := [33] },
+  { name := w!"conditionally complete linear order with a least element", lean := w!"ConditionallyCompleteLinearOrderBot", gives := [200, 193] },
+  { name := w!"conditionally complete partial order with suprema", lean := w!"ConditionallyCompletePartialOrderSup", gives := [33] },
+  { name := w!"conditionally complete partial order with infima", lean := w!"ConditionallyCompletePartialOrderInf", gives := [33] },
+  { name := w!"conditionally complete partial order", lean := w!"ConditionallyCompletePartialOrder", gives := [K0 + 11, K0 + 12] },
+  { name := w!"complete partial order", lean := w!"CompletePartialOrder", gives := [33, 193] },
+  { name := w!"chain-complete partial order", lean := w!"ChainCompletePartialOrder", gives := [33] },
+  { name := w!"complemented", lean := w!"ComplementedLattice", needs := [81, 195], prop := true },
+  { name := w!"atomic", lean := w!"IsAtomic", needs := [33, 193], prop := true },
+  { name := w!"coatomic", lean := w!"IsCoatomic", needs := [33, 194], prop := true },
+  { name := w!"atomistic", lean := w!"IsAtomistic", needs := [33, 193], prop := true },
+  { name := w!"coatomistic", lean := w!"IsCoatomistic", needs := [33, 194], prop := true },
+  { name := w!"strongly atomic", lean := w!"IsStronglyAtomic", needs := [32], prop := true },
+  { name := w!"strongly coatomic", lean := w!"IsStronglyCoatomic", needs := [32], prop := true },
+  { name := w!"compactly generated", lean := w!"IsCompactlyGenerated", needs := [83], prop := true },
+  { name := w!"upper modular", lean := w!"IsUpperModularLattice", needs := [81], prop := true },
+  { name := w!"lower modular", lean := w!"IsLowerModularLattice", needs := [81], prop := true },
+  { name := w!"weakly upper modular", lean := w!"IsWeakUpperModularLattice", needs := [81], prop := true },
+  { name := w!"weakly lower modular", lean := w!"IsWeakLowerModularLattice", needs := [81], prop := true },
+  { name := w!"simple order", lean := w!"IsSimpleOrder", needs := [30, 195], prop := true },
+  { name := w!"well-quasi-ordered", lean := w!"WellQuasiOrderedLE", needs := [30], prop := true }]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  (P ⟶ .prop, w!"\\operatorname{SupIrred}", w!"Leanify.Types.SupIrredOf", [cls 81]),
+  (P ⟶ .prop, w!"\\operatorname{InfIrred}", w!"Leanify.Types.InfIrredOf", [cls 81]),
+  (P ⟶ .prop, w!"\\operatorname{SupPrime}", w!"Leanify.Types.SupPrimeOf", [cls 81]),
+  (P ⟶ .prop, w!"\\operatorname{InfPrime}", w!"Leanify.Types.InfPrimeOf", [cls 81]),
+  (P ⟶ .prop, w!"\\operatorname{Complemented}", w!"Leanify.Types.IsComplementedOf", [cls 81, cls 195]),
+  (SP ⟶ .prop, w!"\\operatorname{SupClosed}", w!"Leanify.Types.IsSupClosed", [cls 81]),
+  (SP ⟶ .prop, w!"\\operatorname{InfClosed}", w!"Leanify.Types.IsInfClosed", [cls 81]),
+  (SP ⟶ .prop, w!"\\operatorname{Sublattice}", w!"Leanify.Types.IsSublatticeOf", [cls 81]),
+  (SP ⟶ .prop, w!"\\operatorname{OrderIdeal}", w!"Leanify.Types.IsOrderIdeal", [cls 30]),
+  (SP ⟶ .prop, w!"\\operatorname{OrderFilter}", w!"Leanify.Types.IsOrderFilter", [cls 32]),
+  (SP ⟶ .prop, w!"\\operatorname{Cofinal}", w!"Leanify.Types.IsCofinalOf", [cls 30]),
+  (SP ⟶ .prop, w!"\\operatorname{Coinitial}", w!"Leanify.Types.IsCoinitialOf", [cls 30]),
+  (SP ⟶ .prop, w!"\\operatorname{MaxChain}", w!"Leanify.Types.IsMaxChainLE", [cls 30]),
+  (SP ⟶ .prop, w!"\\operatorname{MaxAntichain}", w!"Leanify.Types.IsMaxAntichainLE", [cls 30])]
 -- «SegA: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"generalized heyting algebra" phrase!"generalized heyting algebras" [K0 + 0] "a lattice with a greatest element and an implication `a ⇨ b`, right adjoint to the meet (Mathlib `GeneralizedHeytingAlgebra`)",
+  kind phrase!"generalized co-heyting algebra" phrase!"generalized co-heyting algebras" [K0 + 1] "a lattice with a least element and a difference `a \\ b`, left adjoint to the join (Mathlib `GeneralizedCoheytingAlgebra`)",
+  kind phrase!"bi-heyting algebra" phrase!"bi-heyting algebras" [K0 + 2] "a Heyting algebra that is a co-Heyting algebra (Mathlib `BiheytingAlgebra`)",
+  kind phrase!"complete boolean algebra" phrase!"complete boolean algebras" [K0 + 3] "a Boolean algebra that is a complete lattice (Mathlib `CompleteBooleanAlgebra`)",
+  kind phrase!"coframe" phrase!"coframes" [K0 + 4] "a complete lattice in which binary joins distribute over arbitrary meets (Mathlib `Order.Coframe`)",
+  kind phrase!"complete distributive lattice" phrase!"complete distributive lattices" [K0 + 5] "a frame that is a coframe (Mathlib `CompleteDistribLattice`)",
+  kind phrase!"completely distributive lattice" phrase!"completely distributive lattices" [K0 + 6] "a complete lattice in which arbitrary meets distribute over arbitrary joins (Mathlib `CompletelyDistribLattice`)",
+  kind phrase!"complete atomic boolean algebra" phrase!"complete atomic boolean algebras" [K0 + 7] "a complete Boolean algebra that is completely distributive (Mathlib `CompleteAtomicBooleanAlgebra`)",
+  kind phrase!"complete join-semilattice" phrase!"complete join-semilattices" [K0 + 8] "a partial order in which every set has a supremum (Mathlib `CompleteSemilatticeSup`)",
+  kind phrase!"complete meet-semilattice" phrase!"complete meet-semilattices" [K0 + 9] "a partial order in which every set has an infimum (Mathlib `CompleteSemilatticeInf`)",
+  kind phrase!"conditionally complete linear order with a least element" phrase!"conditionally complete linear orders with a least element" [K0 + 10] "(Mathlib `ConditionallyCompleteLinearOrderBot`)",
+  kind phrase!"conditionally complete partial order with suprema" phrase!"conditionally complete partial orders with suprema" [K0 + 11] "a partial order in which every nonempty set that is bounded above has a supremum (Mathlib `ConditionallyCompletePartialOrderSup`)",
+  kind phrase!"conditionally complete partial order with infima" phrase!"conditionally complete partial orders with infima" [K0 + 12] "a partial order in which every nonempty set that is bounded below has an infimum (Mathlib `ConditionallyCompletePartialOrderInf`)",
+  kind phrase!"conditionally complete partial order" phrase!"conditionally complete partial orders" [K0 + 13] "(Mathlib `ConditionallyCompletePartialOrder`)",
+  kind phrase!"complete partial order" phrase!"complete partial orders" [K0 + 14] "a partial order with a least element in which every directed set has a supremum (Mathlib `CompletePartialOrder`)",
+  kind phrase!"directed-complete partial order" phrase!"directed-complete partial orders" [K0 + 14] "(Mathlib `CompletePartialOrder`)",
+  kind phrase!"chain-complete partial order" phrase!"chain-complete partial orders" [K0 + 15] "a partial order in which every nonempty chain has a supremum (Mathlib `ChainCompletePartialOrder`)",
+  kind phrase!"simple order" phrase!"simple orders" [33, 195, K0 + 28] "a partial order with exactly two elements, the least and the greatest (Mathlib `PartialOrder`, `BoundedOrder`, `IsSimpleOrder`)"]
 -- «SegA: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  { phrase := phrase!"complemented", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 16))),
+    doc := "of a lattice with a least and a greatest element: every element has a complement (Mathlib `ComplementedLattice`)" },
+  { phrase := phrase!"complemented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 195)) (.inst (cls (K0 + 16)))),
+    doc := "before a noun: with the bound that the class needs, of a lattice with a least and a greatest element: every element has a complement (Mathlib `ComplementedLattice`)" },
+  { phrase := phrase!"atomic", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 17))),
+    doc := "of an ordered set with a least element: every element but the least has an atom below it (Mathlib `IsAtomic`)" },
+  { phrase := phrase!"atomic", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 193)) (.inst (cls (K0 + 17)))),
+    doc := "before a noun: with the bound that the class needs, of an ordered set with a least element: every element but the least has an atom below it (Mathlib `IsAtomic`)" },
+  { phrase := phrase!"coatomic", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 18))),
+    doc := "of an ordered set with a greatest element: every element but the greatest has a coatom above it (Mathlib `IsCoatomic`)" },
+  { phrase := phrase!"coatomic", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 194)) (.inst (cls (K0 + 18)))),
+    doc := "before a noun: with the bound that the class needs, of an ordered set with a greatest element: every element but the greatest has a coatom above it (Mathlib `IsCoatomic`)" },
+  { phrase := phrase!"atomistic", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 19))),
+    doc := "of an ordered set with a least element: every element is the supremum of a set of atoms (Mathlib `IsAtomistic`)" },
+  { phrase := phrase!"atomistic", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 193)) (.inst (cls (K0 + 19)))),
+    doc := "before a noun: with the bound that the class needs, of an ordered set with a least element: every element is the supremum of a set of atoms (Mathlib `IsAtomistic`)" },
+  { phrase := phrase!"coatomistic", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 20))),
+    doc := "of an ordered set with a greatest element: every element is the infimum of a set of coatoms (Mathlib `IsCoatomistic`)" },
+  { phrase := phrase!"coatomistic", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 194)) (.inst (cls (K0 + 20)))),
+    doc := "before a noun: with the bound that the class needs, of an ordered set with a greatest element: every element is the infimum of a set of coatoms (Mathlib `IsCoatomistic`)" },
+  kindAdj phrase!"strongly atomic" (K0 + 21) "of an ordered set: where `a < b`, some element covers `a` and is at most `b` (Mathlib `IsStronglyAtomic`)",
+  kindAdj phrase!"strongly coatomic" (K0 + 22) "of an ordered set: where `a < b`, some element is covered by `b` and is at least `a` (Mathlib `IsStronglyCoatomic`)",
+  kindAdj phrase!"compactly generated" (K0 + 23) "of a complete lattice: every element is the supremum of compact elements (Mathlib `IsCompactlyGenerated`)",
+  kindAdj phrase!"upper modular" (K0 + 24) "of a lattice: `a ⊔ b` covers `a` and `b` where one of them covers `a ⊓ b` (Mathlib `IsUpperModularLattice`)",
+  kindAdj phrase!"lower modular" (K0 + 25) "of a lattice: `a` and `b` cover `a ⊓ b` where `a ⊔ b` covers one of them (Mathlib `IsLowerModularLattice`)",
+  kindAdj phrase!"weakly upper modular" (K0 + 26) "of a lattice: `a ⊔ b` covers `a` and `b` where both cover `a ⊓ b` (Mathlib `IsWeakUpperModularLattice`)",
+  kindAdj phrase!"weakly lower modular" (K0 + 27) "of a lattice: `a` and `b` cover `a ⊓ b` where `a ⊔ b` covers both (Mathlib `IsWeakLowerModularLattice`)",
+  kindAdj phrase!"well-quasi-ordered" (K0 + 29) "of an ordered set: every sequence has terms `a_m ≤ a_n` with `m < n` (Mathlib `WellQuasiOrderedLE`)"]
 -- «SegA: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  subsetNoun phrase!"sublattice" phrase!"sublattices" (k1 (C0 + 7)) "of a lattice: a subset closed under joins and meets (Mathlib `IsSublattice`)",
+  subsetNoun phrase!"order ideal" phrase!"order ideals" (k1 (C0 + 8)) "of an ordered set: a nonempty directed lower set (Mathlib `Order.IsIdeal`)",
+  subsetNoun phrase!"order filter" phrase!"order filters" (k1 (C0 + 9)) "of an ordered set: a nonempty upper set in which every two elements have a lower bound in it (Mathlib `Order.IsPFilter`)",
+  subsetNoun phrase!"maximal chain" phrase!"maximal chains" (k1 (C0 + 12)) "of an ordered set: a chain that no chain contains properly (Mathlib `IsMaxChain (· ≤ ·)`)",
+  subsetNoun phrase!"maximal antichain" phrase!"maximal antichains" (k1 (C0 + 13)) "of an ordered set: an antichain that no antichain contains properly (Mathlib `IsMaxAntichain (· ≤ ·)`)"]
 -- «SegA: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  elemAdj phrase!"sup-irreducible" (k1 (C0 + 0)) "of an element of a lattice: not minimal, and not the join of two other elements (Mathlib `SupIrred`)",
+  elemAdj phrase!"join-irreducible" (k1 (C0 + 0)) "(Mathlib `SupIrred`)",
+  elemAdj phrase!"inf-irreducible" (k1 (C0 + 1)) "of an element of a lattice: not maximal, and not the meet of two other elements (Mathlib `InfIrred`)",
+  elemAdj phrase!"meet-irreducible" (k1 (C0 + 1)) "(Mathlib `InfIrred`)",
+  elemAdj phrase!"sup-prime" (k1 (C0 + 2)) "of an element of a lattice: not minimal, and below `b ⊔ c` only where it is below `b` or `c` (Mathlib `SupPrime`)",
+  elemAdj phrase!"join-prime" (k1 (C0 + 2)) "(Mathlib `SupPrime`)",
+  elemAdj phrase!"inf-prime" (k1 (C0 + 3)) "of an element of a lattice: not maximal, and above `b ⊓ c` only where it is above `b` or `c` (Mathlib `InfPrime`)",
+  elemAdj phrase!"meet-prime" (k1 (C0 + 3)) "(Mathlib `InfPrime`)",
+  elemAdj phrase!"complemented" (k1 (C0 + 4)) "of an element of a bounded lattice: it has a complement (Mathlib `IsComplemented`)",
+  preS phrase!"sup-closed" (k1 (C0 + 5)) "of a subset of a lattice: with two elements, their join (Mathlib `SupClosed`)",
+  preS phrase!"inf-closed" (k1 (C0 + 6)) "of a subset of a lattice: with two elements, their meet (Mathlib `InfClosed`)",
+  preS phrase!"cofinal" (k1 (C0 + 10)) "of a subset of an ordered set: every element is below one of it (Mathlib `IsCofinal`)",
+  preS phrase!"coinitial" (k1 (C0 + 11)) "of a subset of an ordered set: every element is above one of it (Mathlib `IsCoinitial`)"]
 -- «SegA: notions»
 def notions : List Notion := []
 -- «SegA: notations»

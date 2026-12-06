@@ -1,0 +1,85 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): ordered sets with atoms (atomic, atomistic, strongly atomic and their duals), simple orders,
+% well-quasi-orders, order ideals and filters, cofinal and coinitial subsets, maximal chains and
+% antichains.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ordered sets: atoms, ideals, cofinal subsets}
+
+\begin{lemma}\label{simple-order}
+Let $X$ be a simple order and let $a\in X$. Then $a$ is the least element of $X$ or $a$ is the greatest element of $X$.
+\end{lemma}
+
+\begin{lemma}\label{atomic}
+Let $X$ be an atomic partially ordered set and let $a\in X$. If $a$ is not the least element of $X$, then there is $b\in X$ such that $b$ is an atom and $b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{coatomic}
+Let $X$ be a coatomic partially ordered set and let $a\in X$. If $a$ is not the greatest element of $X$, then there is $b\in X$ such that $b$ is a coatom and $a\le b$.
+\end{lemma}
+
+\begin{lemma}\label{atomistic-atomic}
+Let $X$ be an atomistic partially ordered set. Then $X$ is atomic.
+\end{lemma}
+
+\begin{lemma}\label{coatomistic-coatomic}
+Let $X$ be a coatomistic partially ordered set. Then $X$ is coatomic.
+\end{lemma}
+
+\begin{lemma}\label{strongly-atomic}
+Let $X$ be a strongly atomic partially ordered set bounded below. Then $X$ is atomic.
+\end{lemma}
+
+\begin{lemma}\label{strongly-coatomic}
+Let $X$ be a strongly coatomic partially ordered set bounded above. Then $X$ is coatomic.
+\end{lemma}
+
+\begin{lemma}\label{strongly-coatomic-cover}
+Let $X$ be a strongly coatomic partially ordered set and let $a,b\in X$ with $a<b$. Then there is $c\in X$ such that $a\le c$ and $c$ is covered by $b$.
+\end{lemma}
+
+\begin{lemma}\label{strongly-atomic-cover}
+Let $X$ be a strongly atomic partially ordered set and let $a,b\in X$ with $a<b$. Then there is $c\in X$ such that $a$ is covered by $c$ and $c\le b$.
+\end{lemma}
+
+\begin{lemma}\label{wqo}
+Let $X$ be a well-founded linearly ordered set. Then $X$ is well-quasi-ordered.
+\end{lemma}
+
+\begin{lemma}\label{ideal-lower}
+Let $X$ be a partially ordered set and let $I\subseteq X$ be an order ideal. Then $I$ is a lower set.
+\end{lemma}
+
+\begin{lemma}\label{ideal-directed}
+Let $X$ be a partially ordered set and let $I\subseteq X$ be an order ideal. Then $I$ is directed.
+\end{lemma}
+
+\begin{lemma}\label{filter-nonempty}
+Let $X$ be a partially ordered set and let $F\subseteq X$ be an order filter. Then $F$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{cofinal}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be cofinal. Let $a\in X$. Then there is $b\in A$ with $a\le b$.
+\end{lemma}
+
+\begin{lemma}\label{coinitial}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be coinitial. Let $a\in X$. Then there is $b\in A$ with $b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{max-antichain}
+Let $X$ be a partially ordered set and let $A\subseteq X$ be a maximal antichain. Then $A$ is an antichain.
+\end{lemma}
+
+\begin{lemma}\label{max-chain}
+Let $X$ be a partially ordered set and let $A,B\subseteq X$ be maximal chains with $A\subseteq B$. Then $A=B$.
+\end{lemma}
+
+\end{document}

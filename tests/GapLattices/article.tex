@@ -1,0 +1,137 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): classes of lattices and of complete partial orders (Heyting algebras and their duals,
+% complete Boolean algebras, frames and coframes, complete semilattices), the modular laws, and
+% irreducible and prime elements and sublattices of a lattice.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lattices: more classes, and their elements}
+
+\begin{lemma}\label{gen-heyting}
+Let $L$ be a generalized Heyting algebra and let $a,b\in L$. Then $a\wedge b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{gen-coheyting}
+Let $L$ be a generalized co-Heyting algebra and let $a,b\in L$. Then $a\le a\vee b$.
+\end{lemma}
+
+\begin{lemma}\label{biheyting}
+Let $L$ be a bi-Heyting algebra and let $a,b\in L$. Then $a\wedge b\le b$.
+\end{lemma}
+
+\begin{lemma}\label{complete-boolean}
+Let $B$ be a complete Boolean algebra and let $a,b\in B$. Then $a\wedge b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{coframe}
+Let $L$ be a coframe and let $a,b\in L$. Then $a\le a\vee b$.
+\end{lemma}
+
+\begin{lemma}\label{complete-distrib}
+Let $L$ be a complete distributive lattice and let $a,b,c\in L$. Then $a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c)$.
+\end{lemma}
+
+\begin{lemma}\label{completely-distrib}
+Let $L$ be a completely distributive lattice and let $a,b\in L$. Then $a\wedge b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{complete-atomic-boolean}
+Let $B$ be a complete atomic Boolean algebra and let $a,b\in B$. Then $b\le a\vee b$.
+\end{lemma}
+
+\begin{lemma}\label{complete-join-semilattice}
+Let $L$ be a complete join-semilattice and let $a,b\in L$ with $a\le b$ and $b\le a$. Then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{complete-meet-semilattice}
+Let $L$ be a complete meet-semilattice and let $a,b,c\in L$ with $a\le b$ and $b\le c$. Then $a\le c$.
+\end{lemma}
+
+\begin{lemma}\label{cclo-bot}
+Let $X$ be a conditionally complete linear order with a least element and let $a\in X$. Then the least element of $X$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{ccpo-sup}
+Let $X$ be a conditionally complete partial order with suprema and let $a\in X$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{ccpo-inf}
+Let $X$ be a conditionally complete partial order with infima and let $a\in X$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{ccpo}
+Let $X$ be a conditionally complete partial order and let $a,b\in X$ with $a\le b$ and $b\le a$. Then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{cpo}
+Let $X$ be a complete partial order and let $a\in X$. Then the least element of $X$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{dcpo}
+Let $X$ be a directed-complete partial order and let $a,b\in X$ with $a\le b$ and $b\le a$. Then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{chain-complete}
+Let $X$ be a chain-complete partial order and let $a,b\in X$ with $a\le b$ and $b\le a$. Then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{complemented}
+Let $L$ be a complemented lattice and let $a\in L$. Then $a$ is complemented.
+\end{lemma}
+
+\begin{lemma}\label{complemented-bounded}
+Let $L$ be a complemented bounded lattice and let $a\in L$. Then $a$ is complemented.
+\end{lemma}
+
+\begin{lemma}\label{compactly-generated}
+Let $L$ be a compactly generated complete lattice and let $a,b\in L$. Then $a\wedge b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{modular-upper}
+Let $L$ be a modular lattice. Then $L$ is upper modular.
+\end{lemma}
+
+\begin{lemma}\label{modular-lower}
+Let $L$ be a modular lattice. Then $L$ is lower modular.
+\end{lemma}
+
+\begin{lemma}\label{upper-weakly}
+Let $L$ be an upper modular lattice. Then $L$ is weakly upper modular.
+\end{lemma}
+
+\begin{lemma}\label{lower-weakly}
+Let $L$ be a lower modular lattice. Then $L$ is weakly lower modular.
+\end{lemma}
+
+\begin{lemma}\label{sup-prime}
+Let $L$ be a lattice and let $a\in L$. If $a$ is sup-prime, then $a$ is sup-irreducible.
+\end{lemma}
+
+\begin{lemma}\label{join-prime}
+Let $L$ be a lattice and let $a\in L$. If $a$ is join-prime, then $a$ is join-irreducible.
+\end{lemma}
+
+\begin{lemma}\label{inf-prime}
+Let $L$ be a lattice and let $a\in L$. If $a$ is inf-prime, then $a$ is inf-irreducible.
+\end{lemma}
+
+\begin{lemma}\label{meet-prime}
+Let $L$ be a lattice and let $a\in L$. If $a$ is meet-prime, then $a$ is meet-irreducible.
+\end{lemma}
+
+\begin{lemma}\label{sublattice-sup}
+Let $L$ be a lattice and let $A\subseteq L$ be a sublattice. Then $A$ is sup-closed.
+\end{lemma}
+
+\begin{lemma}\label{sublattice-inf}
+Let $L$ be a lattice and let $A\subseteq L$ be a sublattice. Then $A$ is inf-closed.
+\end{lemma}
+
+\end{document}

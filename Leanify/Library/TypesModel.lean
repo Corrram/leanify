@@ -171,6 +171,19 @@ import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Order.SuccPred.Basic
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 -- «SegA: imports» (after this line)
+import Mathlib.Order.Heyting.Basic
+import Mathlib.Order.ModularLattice
+import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.BourbakiWitt
+import Mathlib.Order.Ideal
+import Mathlib.Order.PFilter
+import Mathlib.Order.Irreducible
+import Mathlib.Order.Cofinal
+import Mathlib.Order.CompactlyGenerated.Basic
+import Mathlib.Order.Preorder.Chain
+import Mathlib.Order.WellQuasiOrder
+import Mathlib.Order.SupClosed
 -- (the imports of segment A are written above this line; nothing else is written here)
 -- «SegB: imports» (after this line)
 -- (the imports of segment B are written above this line; nothing else is written here)
@@ -846,6 +859,20 @@ heading, so that no two segments write the same lines. -/
 
 /-! #### Segment A -/
 -- «SegA: meanings» (after this line)
+abbrev SupIrredOf [Lattice α] (a : α) : Prop := SupIrred a
+abbrev InfIrredOf [Lattice α] (a : α) : Prop := InfIrred a
+abbrev SupPrimeOf [Lattice α] (a : α) : Prop := SupPrime a
+abbrev InfPrimeOf [Lattice α] (a : α) : Prop := InfPrime a
+abbrev IsComplementedOf [Lattice α] [BoundedOrder α] (a : α) : Prop := IsComplemented a
+abbrev IsSupClosed [Lattice α] (s : Set α) : Prop := SupClosed s
+abbrev IsInfClosed [Lattice α] (s : Set α) : Prop := InfClosed s
+abbrev IsSublatticeOf [Lattice α] (s : Set α) : Prop := IsSublattice s
+abbrev IsOrderIdeal [LE α] (s : Set α) : Prop := Order.IsIdeal s
+abbrev IsOrderFilter [Preorder α] (s : Set α) : Prop := Order.IsPFilter s
+abbrev IsCofinalOf [LE α] (s : Set α) : Prop := IsCofinal s
+abbrev IsCoinitialOf [LE α] (s : Set α) : Prop := IsCoinitial s
+abbrev IsMaxChainLE [LE α] (s : Set α) : Prop := IsMaxChain (· ≤ ·) s
+abbrev IsMaxAntichainLE [LE α] (s : Set α) : Prop := IsMaxAntichain (· ≤ ·) s
 
 -- (end of segment A)
 

@@ -1308,6 +1308,19 @@ globs = ["Structures.+"]
 # The test articles of entries added in parallel (mathlib-gap/README.md, Working in parallel):
 # each segment writes the libraries of its articles after its own line.
 # «SegA: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A:
+# classes of lattices and of complete partial orders, and elements of a lattice.
+name = "GapLattices"
+srcDir = "tests"
+globs = ["GapLattices.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A:
+# ordered sets with atoms, order ideals, cofinal subsets, chains.
+name = "GapOrders"
+srcDir = "tests"
+globs = ["GapOrders.+"]
 
 # (end of segment A)
 # «SegB: test articles» (after this line)
