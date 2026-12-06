@@ -17,6 +17,7 @@ tests/GapMonoids3/article.tex:75:114: info: claim 15: \forall X\in \mathrm{Type}
 tests/GapMonoids3/article.tex:79:113: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\land \operatorname{NoZeroSMulDivisors}(X)(Y)\Rightarrow (\forall z\in X,\ \forall s\in Y,\ z\,s=0\Rightarrow z=0\lor s=0))
 tests/GapMonoids3/article.tex:83:85: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddTorsor}(X)(Y)\Rightarrow (\forall z\in Y,\ \operatorname{pointReflection}(z)(z)=z))
 tests/GapMonoids3/article.tex:87:83: info: claim 18: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{StarOrderedRing}(X)\land \operatorname{SelfAdjointDecompose}(X)\Rightarrow (\forall y\in X,\ \operatorname{SelfAdjoint}(y)\Rightarrow (\exists z\in X,\ 0\le z\land 0\le z-y))
-tests/GapMonoids3/article.tex: 0 definitions, 19 claims
-  results: 45 compiled, 0 failed, 0 prose (of 45)
-  all: 45 compiled, 0 failed, 0 prose (of 45)
+tests/GapMonoids3/article.tex:91:56: info: claim 19: \forall X\in \mathrm{Type},\ \operatorname{AddCancelCommMonoid}(X)\Rightarrow 0\le \operatorname{affdim}(X)
+tests/GapMonoids3/article.tex: 0 definitions, 20 claims
+  results: 47 compiled, 0 failed, 0 prose (of 47)
+  all: 47 compiled, 0 failed, 0 prose (of 47)

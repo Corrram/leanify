@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:59fb321797ab3430`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:eceafa1ef4c28625`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 32 read from the article: 0 derived in the text from the claims they cite, 32 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 34 read from the article: 0 derived in the text from the claims they cite, 34 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 74 of 74 are read. Of the 74 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 80 of 80 are read. Of the 80 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -45,6 +45,8 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:59fb321797ab3430`, e
 | lemma `to-ioc-mod` | 131 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `to-ico-div` | 135 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `to-ioc-div` | 139 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `floor-div` | 143 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `ceil-div` | 147 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

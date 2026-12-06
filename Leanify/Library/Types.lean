@@ -3070,7 +3070,10 @@ def classes : List TyCon := [
   { name := w!"no zero scalar divisors", lean := w!"NoZeroSMulDivisors", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 34
   -- (successors and predecessors by adding and subtracting one: `Algebra.Order.SuccPred`)
   { name := w!"successor by adding one", lean := w!"SuccAddOrder", needs := [32, 6, 1], gives := [165] }, -- K0 + 35
-  { name := w!"predecessor by subtracting one", lean := w!"PredSubOrder", needs := [32, 9, 1], gives := [166] } -- K0 + 36
+  { name := w!"predecessor by subtracting one", lean := w!"PredSubOrder", needs := [32, 9, 1], gives := [166] }, -- K0 + 36
+  -- (division rounded down and up in a module over an ordered ring: `Algebra.Order.Floor.Div`)
+  { name := w!"floor division", lean := w!"FloorDiv", args := [.par 1], needs := [33, 35], argNeeds := [10, 33] }, -- K0 + 37
+  { name := w!"ceiling division", lean := w!"CeilDiv", args := [.par 1], needs := [33, 35], argNeeds := [10, 33] } -- K0 + 38
   ]
 -- «SegB: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
@@ -3087,7 +3090,10 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{toIcoMod}", w!"Leanify.Types.icoReductionOf", [cls 24, cls 34]),  -- C0 + 10
   (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{toIocMod}", w!"Leanify.Types.iocReductionOf", [cls 24, cls 34]),  -- C0 + 11
   (P ⟶ P ⟶ P ⟶ .real, w!"\\operatorname{toIcoDiv}", w!"Leanify.Types.icoQuotientOf", [cls 24, cls 34]), -- C0 + 12
-  (P ⟶ P ⟶ P ⟶ .real, w!"\\operatorname{toIocDiv}", w!"Leanify.Types.iocQuotientOf", [cls 24, cls 34])  -- C0 + 13
+  (P ⟶ P ⟶ P ⟶ .real, w!"\\operatorname{toIocDiv}", w!"Leanify.Types.iocQuotientOf", [cls 24, cls 34]), -- C0 + 13
+  (P ⟶ Q ⟶ P, w!"\\operatorname{floorDiv}", w!"Leanify.Types.floorDivOf", [cls 10 Q, cls 33 Q, cls 24, cls 33, clsOver 35 Q, clsOver (K0 + 37) Q]), -- C0 + 14
+  (P ⟶ Q ⟶ P, w!"\\operatorname{ceilDiv}", w!"Leanify.Types.ceilDivOf", [cls 10 Q, cls 33 Q, cls 24, cls 33, clsOver 35 Q, clsOver (K0 + 38) Q]), -- C0 + 15
+  (.real, w!"\\operatorname{affdim}", w!"Leanify.Types.affineAddMonoidDimOf", [cls (SegB1.K0 + 9)])  -- C0 + 16
   ]
 -- «SegB: nouns of types»
 def kinds : List Noun := [
@@ -3160,7 +3166,11 @@ def kindMods : List Modifier := [
   { phrase := phrase!"with successor given by adding one", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 35))),
     doc := "of a preordered set with an addition and a `1`: an order with successors, the successor of `x` being `x + 1` (Mathlib `SuccAddOrder`)" },
   { phrase := phrase!"with predecessor given by subtracting one", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 36))),
-    doc := "of a preordered set with a subtraction and a `1`: an order with predecessors, the predecessor of `x` being `x - 1` (Mathlib `PredSubOrder`)" }
+    doc := "of a preordered set with a subtraction and a `1`: an order with predecessors, the predecessor of `x` being `x - 1` (Mathlib `PredSubOrder`)" },
+  { phrase := phrase!"with floor division", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 37) Q)),
+    doc := "of an ordered module over an ordered ring: for every `a > 0`, `x ↦ a • x` has a right adjoint `b ↦ b ⌊/⌋ a` (Mathlib `FloorDiv R M`)" },
+  { phrase := phrase!"with ceiling division", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 38) Q)),
+    doc := "of an ordered module over an ordered ring: for every `a > 0`, `x ↦ a • x` has a left adjoint `b ↦ b ⌈/⌉ a` (Mathlib `CeilDiv R M`)" }
   ]
 -- «SegB: nouns»
 def nouns : List Noun := [
@@ -3197,7 +3207,13 @@ def notions : List Notion := [
   { name := phrase!"left-closed quotient of $v$ modulo $v$ from $v$", ty := P ⟶ P ⟶ P ⟶ .real, value := .constAt (C0 + 12) [P],
     doc := "the integer `n` with `b - n • p` in `[a, a + p)`, and `0` where `p ≤ 0` (Mathlib `toIcoDiv`)" },
   { name := phrase!"right-closed quotient of $v$ modulo $v$ from $v$", ty := P ⟶ P ⟶ P ⟶ .real, value := .constAt (C0 + 13) [P],
-    doc := "the integer `n` with `b - n • p` in `(a, a + p]`, and `0` where `p ≤ 0` (Mathlib `toIocDiv`)" }
+    doc := "the integer `n` with `b - n • p` in `(a, a + p]`, and `0` where `p ≤ 0` (Mathlib `toIocDiv`)" },
+  { name := phrase!"floor division of $v$ by $v$", ty := P ⟶ Q ⟶ P, value := .constAt (C0 + 14) [P, Q],
+    doc := "of a vector `b` by a scalar `a > 0` of a module with floor division: the greatest `c` with `a • c ≤ b`, `0` where `a ≤ 0` (Mathlib `b ⌊/⌋ a`, `FloorDiv.floorDiv`)" },
+  { name := phrase!"ceiling division of $v$ by $v$", ty := P ⟶ Q ⟶ P, value := .constAt (C0 + 15) [P, Q],
+    doc := "of a vector `b` by a scalar `a > 0` of a module with ceiling division: the least `c` with `b ≤ a • c`, `0` where `a ≤ 0` (Mathlib `b ⌈/⌉ a`, `CeilDiv.ceilDiv`)" },
+  { name := phrase!"affine monoid dimension of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 16),
+    doc := "of a cancellative additive commutative monoid `M`: the rank of its Grothendieck group, the least `n` with `M` in `ℤⁿ` for an affine monoid (Mathlib `AffineAddMonoid.dim`)" }
   ]
 -- «SegB: notations»
 def methods : List Method := []

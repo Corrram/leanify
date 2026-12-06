@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapOrdered3.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article GapOrdered3 "article.tex" "fnv1a64:59fb321797ab3430" with GapOrdered3.vocabulary
+#leanify_article GapOrdered3 "article.tex" "fnv1a64:eceafa1ef4c28625" with GapOrdered3.vocabulary

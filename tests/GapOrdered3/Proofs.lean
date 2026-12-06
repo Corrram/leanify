@@ -84,5 +84,9 @@ theorem proof31 : obligation31 := ⟨True.intro, by
   unfold claim31; intro G _ _ _ _ a p h
   have hc : IsOrderedAddMonoid G ∧ Archimedean G ∧ 0 < p := ⟨inferInstance, inferInstance, h⟩
   simp only [dite_eq_left hc, toIocDiv_apply_right, Int.cast_zero]⟩
+theorem proof32 : obligation32 := ⟨True.intro, by
+  unfold claim32; intro K _ _ _ V _ _ _ _ _ _ a b c h; exact (le_floorDiv_iff_smul_le h.1).mpr h.2⟩
+theorem proof33 : obligation33 := ⟨True.intro, by
+  unfold claim33; intro K _ _ _ V _ _ _ _ _ _ a b c h; exact (ceilDiv_le_iff_le_smul h.1).mpr h.2⟩
 
 end GapOrdered3.Proofs

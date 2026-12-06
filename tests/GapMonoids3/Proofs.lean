@@ -54,5 +54,7 @@ theorem proof18 : obligation18 := ⟨True.intro, by
   unfold claim18; intro R _ _ _ _ _ a h
   obtain ⟨b, c, hb, hc, rfl⟩ := SelfAdjointDecompose.exists_nonneg_sub_nonneg h
   exact ⟨b, hb, by rw [sub_sub_cancel]; exact hc⟩⟩
+theorem proof19 : obligation19 := ⟨True.intro, by
+  unfold claim19; intro M _; exact Nat.cast_nonneg _⟩
 
 end GapMonoids3.Proofs

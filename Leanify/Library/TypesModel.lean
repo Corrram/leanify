@@ -303,6 +303,8 @@ import Mathlib.Algebra.EuclideanDomain.Defs
 import Mathlib.Algebra.Order.ToIntervalMod
 import Mathlib.Algebra.Order.Star.Basic
 import Mathlib.Algebra.Order.SuccPred
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Algebra.AffineMonoid.Embedding
 -- (the imports of segment B are written above this line; nothing else is written here)
 -- «SegC: imports» (after this line)
 import Mathlib.Topology.Spectral.Prespectral
@@ -1401,6 +1403,12 @@ open Classical in
 noncomputable abbrev iocQuotientOf {α : Type} [AddCommGroup α] [LinearOrder α] (b p a : α) : ℝ :=
   if h : IsOrderedAddMonoid α ∧ Archimedean α ∧ 0 < p then
     haveI := h.1; haveI := h.2.1; ((toIocDiv h.2.2 a b : ℤ) : ℝ) else 0
+abbrev floorDivOf {α β : Type} [Ring β] [PartialOrder β] [AddCommGroup α] [PartialOrder α] [Module β α]
+    [FloorDiv β α] (b : α) (a : β) : α := b ⌊/⌋ a
+abbrev ceilDivOf {α β : Type} [Ring β] [PartialOrder β] [AddCommGroup α] [PartialOrder α] [Module β α]
+    [CeilDiv β α] (b : α) (a : β) : α := b ⌈/⌉ a
+noncomputable abbrev affineAddMonoidDimOf {α : Type} [AddCancelCommMonoid α] : ℝ :=
+  ((AffineAddMonoid.dim α : ℕ) : ℝ)
 
 -- (end of segment B)
 
