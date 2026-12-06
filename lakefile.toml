@@ -1498,6 +1498,18 @@ name = "GapRingTheory3"
 srcDir = "tests"
 globs = ["GapRingTheory3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Modules, algebras, extensions and Lie algebras.
+name = "GapModules3"
+srcDir = "tests"
+globs = ["GapModules3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Shelves, divisible groups, cosets, linear sets and additive actions.
+name = "GapActions3"
+srcDir = "tests"
+globs = ["GapActions3.+"]
+
 # (end of segment D)
 # «SegE: test articles» (after this line)
 [[lean_lib]]
