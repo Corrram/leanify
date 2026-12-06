@@ -1,0 +1,91 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv,
+% round 3, segment A): chains (superchains, successor chains, the Hausdorff maximal chain, the chain closure), pointwise meets and joins of sets, the order radical, maximal subobjects of a Jordan-Hölder lattice, regular cardinal orders, coverings by translates, approximate subgroups, the Ruzsa-Szemerédi number, UV-compressions and sets of Boolean generators.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Chains, lattices and additive combinatorics}
+
+\begin{lemma}\label{superchain-subset}
+Let $X$ be a partially ordered set and let $A,B\subseteq X$. If $B$ is a superchain of $A$, then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{max-chain-no-superchain}
+Let $X$ be a partially ordered set, let $A\subseteq X$ be a maximal chain of $X$ and let $B\subseteq X$. Then $B$ is not a superchain of $A$.
+\end{lemma}
+
+\begin{lemma}\label{succ-chain}
+Let $X$ be a partially ordered set, let $A\subseteq X$ and let $B$ be the successor chain of $A$. Then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{max-chain-spec}
+Let $X$ be a partially ordered set and let $A$ be the hausdorff maximal chain of $X$. Then $A$ is a maximal chain of $X$.
+\end{lemma}
+
+\begin{lemma}\label{chain-closure}
+Let $X$ be a partially ordered set, let $A\subseteq X$ and let $B$ be the hausdorff maximal chain of $X$. If $A$ is in the chain closure, then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{infs-comm}
+Let $X$ be a lattice, let $A,B\subseteq X$, let $C$ be the pointwise meet of $A$ and $B$ and let $D$ be the pointwise meet of $B$ and $A$. Then $C=D$.
+\end{lemma}
+
+\begin{lemma}\label{sup-mem-sups}
+Let $X$ be a lattice, let $A,B\subseteq X$, let $a\in A$, let $b\in B$ and let $C$ be the pointwise join of $A$ and $B$. Then $a\vee b\in C$.
+\end{lemma}
+
+\begin{lemma}\label{radical-le-coatom}
+Let $X$ be a complete lattice and let $a,t\in X$. If $t$ is a top element of $X$ and $a$ is covered by $t$, then the order radical of $X$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{jh-maximal-lt}
+Let $X$ be a jordan-hölder lattice and let $x,y\in X$. If $x$ is maximal below $y$, then $x<y$.
+\end{lemma}
+
+\begin{lemma}\label{jh-maximal-sup}
+Let $X$ be a jordan-hölder lattice, let $x,y,z\in X$ and suppose that $x\neq y$. If $x$ is maximal below $z$ and $y$ is maximal below $z$, then $x\vee y=z$.
+\end{lemma}
+
+\begin{lemma}\label{regular-cardinal-order-empty}
+Let $X$ be a well-founded totally ordered set. If $X$ is empty, then $X$ is a regular cardinal order.
+\end{lemma}
+
+\begin{lemma}\label{cov-by-smul-refl}
+Let $G$ be a group and let $A\subseteq G$. Then $A$ is covered by $1$ translates of $A$.
+\end{lemma}
+
+\begin{lemma}\label{cov-by-smul-mono}
+Let $G$ be a group, let $K,L$ be real numbers and let $A,B\subseteq G$. If $A$ is covered by $K$ translates of $B$ and $K\le L$, then $A$ is covered by $L$ translates of $B$.
+\end{lemma}
+
+\begin{lemma}\label{cov-by-vadd-subset}
+Let $G$ be an additive group and let $A,B\subseteq G$. If $A\subseteq B$, then $A$ is covered by $1$ additive translates of $B$.
+\end{lemma}
+
+\begin{lemma}\label{approximate-one-mem}
+Let $G$ be a group, let $K$ be a real number and let $A$ be a $K$-approximate subset of $G$. Then $1\in A$.
+\end{lemma}
+
+\begin{lemma}\label{approximate-one-le}
+Let $G$ be a group, let $K$ be a real number and let $A$ be a $K$-approximate subset of $G$. Then $1\le K$.
+\end{lemma}
+
+\begin{lemma}\label{ruzsa-szemeredi-nonneg}
+Let $X$ be a finite index set. Then the ruzsa-szemerédi number of $X$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{uv-compress-self}
+Let $X$ be a generalized boolean algebra and let $u,a\in X$. Then the uv-compression of $a$ along $u$ and $u$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{boolean-generators-mono}
+Let $X$ be a complete lattice, let $S\subseteq X$ be a set of boolean generators and let $T\subseteq S$. Then $T$ is a set of boolean generators.
+\end{lemma}
+
+\end{document}

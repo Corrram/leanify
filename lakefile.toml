@@ -1342,6 +1342,12 @@ name = "GapSets3"
 srcDir = "tests"
 globs = ["GapSets3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Chains, lattices and additive combinatorics.
+name = "GapOrder3"
+srcDir = "tests"
+globs = ["GapOrder3.+"]
+
 # (end of segment A)
 # «SegB: test articles» (after this line)
 [[lean_lib]]
