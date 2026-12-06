@@ -230,6 +230,26 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 -- (the imports of segment C are written above this line; nothing else is written here)
 -- «SegD: imports» (after this line)
+import Mathlib.RingTheory.IntegralClosure.Algebra.Defs
+import Mathlib.FieldTheory.Separable
+import Mathlib.RingTheory.FiniteType
+import Mathlib.RingTheory.FinitePresentation
+import Mathlib.RingTheory.EssentialFiniteness
+import Mathlib.RingTheory.Unramified.Basic
+import Mathlib.RingTheory.Smooth.Basic
+import Mathlib.RingTheory.Etale.Basic
+import Mathlib.RingTheory.QuasiFinite.Basic
+import Mathlib.RingTheory.Algebraic.Defs
+import Mathlib.FieldTheory.PurelyInseparable.Basic
+import Mathlib.FieldTheory.Galois.Basic
+import Mathlib.FieldTheory.Normal.Defs
+import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.IsSepClosed
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.Coalgebra.GroupLike
+import Mathlib.FieldTheory.SeparableDegree
+import Mathlib.FieldTheory.SeparableClosure
 -- (the imports of segment D are written above this line; nothing else is written here)
 
 /-! # The meaning of the field `types`
@@ -971,6 +991,16 @@ abbrev IsGeneralizingMap {α β : Type} [TopologicalSpace α] [TopologicalSpace 
 
 /-! #### Segment D -/
 -- «SegD: meanings» (after this line)
+
+/-- An element of an algebra that is integral, or separable, over the ring of its scalars. -/
+abbrev IsIntegralOver {α : Type} (β : Type) [CommRing β] [Ring α] [Algebra β α] (x : α) : Prop := IsIntegral β x
+abbrev IsSeparableOver {α : Type} (β : Type) [CommRing β] [Ring α] [Algebra β α] (x : α) : Prop := IsSeparable β x
+/-- The separable and the inseparable degree of an extension of fields, as real numbers. -/
+noncomputable abbrev finSepDegreeOf (α β : Type) [Field β] [Field α] [Algebra β α] : ℝ := (Field.finSepDegree β α : ℝ)
+noncomputable abbrev finInsepDegreeOf (α β : Type) [Field β] [Field α] [Algebra β α] : ℝ := (Field.finInsepDegree β α : ℝ)
+/-- A group-like element of a coalgebra. -/
+abbrev IsGroupLikeOver {α : Type} (β : Type) [CommRing β] [AddCommGroup α] [Module β α] [Coalgebra β α] (a : α) : Prop :=
+  IsGroupLikeElem β a
 
 -- (end of segment D)
 

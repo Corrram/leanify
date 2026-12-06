@@ -1356,19 +1356,115 @@ namespace SegD
 def K0 : Nat := SegC.K0 + SegC.classes.length
 def C0 : Nat := SegC.C0 + SegC.table.length
 -- «SegD: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  -- (algebras and extensions over a ring or a field of the article)
+  { name := w!"integral algebra", lean := w!"Algebra.IsIntegral", args := [.par 1], needs := [37], argNeeds := [11], prop := true },                 -- K0 + 0
+  { name := w!"separable algebra", lean := w!"Algebra.IsSeparable", args := [.par 1], needs := [37], argNeeds := [11], prop := true },               -- K0 + 1
+  { name := w!"algebra of finite type", lean := w!"Algebra.FiniteType", args := [.par 1], needs := [37], argNeeds := [11], prop := true },           -- K0 + 2
+  { name := w!"finitely presented algebra", lean := w!"Algebra.FinitePresentation", args := [.par 1], needs := [37], argNeeds := [11], prop := true }, -- K0 + 3
+  { name := w!"algebra essentially of finite type", lean := w!"Algebra.EssFiniteType", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 4
+  { name := w!"formally unramified algebra", lean := w!"Algebra.FormallyUnramified", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true }, -- K0 + 5
+  { name := w!"formally smooth algebra", lean := w!"Algebra.FormallySmooth", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true },  -- K0 + 6
+  { name := w!"formally etale algebra", lean := w!"Algebra.FormallyEtale", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true },    -- K0 + 7
+  { name := w!"etale algebra", lean := w!"Algebra.Etale", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true },                     -- K0 + 8
+  { name := w!"smooth algebra", lean := w!"Algebra.Smooth", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true },                   -- K0 + 9
+  { name := w!"unramified algebra", lean := w!"Algebra.Unramified", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true },           -- K0 + 10
+  { name := w!"quasi-finite algebra", lean := w!"Algebra.QuasiFinite", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true },        -- K0 + 11
+  { name := w!"transcendental algebra", lean := w!"Algebra.Transcendental", args := [.par 1], needs := [37], argNeeds := [11], prop := true },       -- K0 + 12
+  { name := w!"purely inseparable extension", lean := w!"IsPurelyInseparable", args := [.par 1], needs := [37], argNeeds := [11], prop := true },    -- K0 + 13
+  { name := w!"Galois extension", lean := w!"IsGalois", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true },                       -- K0 + 14
+  { name := w!"normal extension", lean := w!"Normal", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true },                         -- K0 + 15
+  { name := w!"fraction ring", lean := w!"IsFractionRing", args := [.par 1], needs := [11, 37], argNeeds := [11], prop := true },                    -- K0 + 16
+  { name := w!"algebraic closure", lean := w!"IsAlgClosure", args := [.par 1], needs := [12, 37, 126], argNeeds := [11], prop := true },             -- K0 + 17
+  { name := w!"separable closure", lean := w!"IsSepClosure", args := [.par 1], needs := [12, 37], argNeeds := [12], prop := true },                  -- K0 + 18
+  { name := w!"Hopf algebra", lean := w!"HopfAlgebra", args := [.par 1], needs := [10], argNeeds := [11], gives := [236] },                          -- K0 + 19
+  { name := w!"cocommutative coalgebra", lean := w!"Coalgebra.IsCocomm", args := [.par 1], needs := [235], argNeeds := [11], prop := true }          -- K0 + 20
+]
 -- «SegD: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  (P ⟶ .prop, w!"\\operatorname{Integral}", w!"Leanify.Types.IsIntegralOver", [cls 11 Q, cls 10, clsOver 37 Q]),             -- C0 + 0
+  (P ⟶ .prop, w!"\\operatorname{SeparableElement}", w!"Leanify.Types.IsSeparableOver", [cls 11 Q, cls 10, clsOver 37 Q]),    -- C0 + 1
+  (.real, w!"\\operatorname{sepdeg}", w!"Leanify.Types.finSepDegreeOf", [cls 12 Q, cls 12, clsOver 37 Q]),                   -- C0 + 2
+  (.real, w!"\\operatorname{insepdeg}", w!"Leanify.Types.finInsepDegreeOf", [cls 12 Q, cls 12, clsOver 37 Q]),               -- C0 + 3
+  (P ⟶ .prop, w!"\\operatorname{GroupLike}", w!"Leanify.Types.IsGroupLikeOver", [cls 11 Q, cls 24, clsOver 35 Q, clsOver 235 Q]) -- C0 + 4
+]
 -- «SegD: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  { kindOf phrase!"extension" phrase!"extensions" [cls 12, clsOver 37 Q] "of a field `K` of the article: a field with `K` in it, `an extension $L$ of $K$` (Mathlib `Field L`, `Algebra K L`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"field extension" phrase!"field extensions" [cls 12, clsOver 37 Q] "as `extension`" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"finite extension" phrase!"finite extensions" [cls 12, clsOver 37 Q, clsOver 36 Q] "of a field `K` of the article: an extension that is finite-dimensional over `K` (Mathlib `Module.Finite K L`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"finite field extension" phrase!"finite field extensions" [cls 12, clsOver 37 Q, clsOver 36 Q] "as `finite extension`" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"fraction field" phrase!"fraction fields" [cls 12, clsOver 37 Q, clsOver (K0 + 16) Q] "of a commutative ring `R` of the article: a field in which every element is a quotient of elements of `R` (Mathlib `IsFractionRing R K`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"field of fractions" phrase!"fields of fractions" [cls 12, clsOver 37 Q, clsOver (K0 + 16) Q] "as `fraction field`" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"algebraic closure" phrase!"algebraic closures" [cls 12, clsOver 37 Q, clsOver 126 Q, clsOver (K0 + 17) Q] "of a field `K` of the article: an algebraically closed field that is algebraic over `K` (Mathlib `IsAlgClosure K L`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"separable closure" phrase!"separable closures" [cls 12, clsOver 37 Q, clsOver (K0 + 18) Q] "of a field `K` of the article: a separably closed field that is separable over `K` (Mathlib `IsSepClosure K L`)" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  { kindOf phrase!"finite galois extension" phrase!"finite galois extensions" [cls 12, clsOver 37 Q, clsOver 36 Q, clsOver (K0 + 14) Q] "of a field `K` of the article: a Galois extension that is finite-dimensional over `K`" with arg := some ([w!"of", w!"over"], .kind 1, .tt) },
+  kindOver phrase!"hopf algebra" phrase!"hopf algebras" [cls 10, clsOver (K0 + 19) Q] "over a commutative ring `R` of the article: a bialgebra with an antipode (Mathlib `HopfAlgebra R A`)"
+]
 -- «SegD: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  { phrase := phrase!"integral", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 0) Q)),
+    doc := "of an algebra over a commutative ring: every element is a root of a monic polynomial over the ring (Mathlib `Algebra.IsIntegral R A`)" },
+  { phrase := phrase!"separable", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 1) Q)),
+    doc := "of an algebra or an extension: the minimal polynomial of every element is separable (Mathlib `Algebra.IsSeparable K L`)" },
+  { phrase := phrase!"of finite type", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 2) Q)),
+    doc := "of an algebra: finitely generated as an algebra (Mathlib `Algebra.FiniteType R A`)" },
+  { phrase := phrase!"finitely generated", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 2) Q)),
+    doc := "of an algebra: as `of finite type` (Mathlib `Algebra.FiniteType R A`)" },
+  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 3) Q)),
+    doc := "of an algebra: a quotient of a polynomial ring in finitely many variables by a finitely generated ideal (Mathlib `Algebra.FinitePresentation R A`)" },
+  { phrase := phrase!"essentially of finite type", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 4) Q)),
+    doc := "of a commutative algebra: a localization of an algebra of finite type (Mathlib `Algebra.EssFiniteType R A`)" },
+  { phrase := phrase!"formally unramified", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 5) Q)),
+    doc := "of a commutative algebra (Mathlib `Algebra.FormallyUnramified R A`)" },
+  { phrase := phrase!"formally smooth", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 6) Q)),
+    doc := "of a commutative algebra (Mathlib `Algebra.FormallySmooth R A`)" },
+  { phrase := phrase!"formally etale", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 7) Q)),
+    doc := "of a commutative algebra, also `formally étale` (Mathlib `Algebra.FormallyEtale R A`)" },
+  { phrase := phrase!"formally étale", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 7) Q)),
+    doc := "as `formally etale`" },
+  { phrase := phrase!"etale", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 8) Q)),
+    doc := "of a commutative algebra, also `étale`: formally étale and finitely presented (Mathlib `Algebra.Etale R A`)" },
+  { phrase := phrase!"étale", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 8) Q)),
+    doc := "as `etale`" },
+  { phrase := phrase!"smooth", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 9) Q)),
+    doc := "of a commutative algebra: formally smooth and finitely presented (Mathlib `Algebra.Smooth R A`)" },
+  { phrase := phrase!"unramified", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 10) Q)),
+    doc := "of a commutative algebra: formally unramified and of finite type (Mathlib `Algebra.Unramified R A`)" },
+  { phrase := phrase!"quasi-finite", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 11) Q)),
+    doc := "of a commutative algebra (Mathlib `Algebra.QuasiFinite R A`)" },
+  { phrase := phrase!"transcendental", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 12) Q)),
+    doc := "of an algebra: some element is transcendental over the ring (Mathlib `Algebra.Transcendental R A`)" },
+  { phrase := phrase!"purely inseparable", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 13) Q)),
+    doc := "of an algebra or an extension: integral, and only the elements of the base are separable (Mathlib `IsPurelyInseparable K L`)" },
+  { phrase := phrase!"galois", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 14) Q)),
+    doc := "of an extension of fields: normal and separable (Mathlib `IsGalois K L`)" },
+  { phrase := phrase!"normal", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 15) Q)),
+    doc := "of an extension of fields: algebraic, and the minimal polynomial of every element splits (Mathlib `Normal K L`)" },
+  { phrase := phrase!"cocommutative", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 20) Q)),
+    doc := "of a coalgebra (Mathlib `Coalgebra.IsCocomm R A`)" }
+]
 -- «SegD: nouns»
 def nouns : List Noun := []
 -- «SegD: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  { phrase := phrase!"integral over $v$", prenominal := false, ty := P,
+    pred := close <| lamT SQ (fun _ => tt) fun _ => lamT P (fun _ => tt) fun x => app (lift (.constAt (C0 + 0) [P, Q])) x,
+    doc := "of an element of an algebra over a commutative ring: a root of a monic polynomial over the ring (Mathlib `IsIntegral R x`)" },
+  { phrase := phrase!"separable over $v$", prenominal := false, ty := P,
+    pred := close <| lamT SQ (fun _ => tt) fun _ => lamT P (fun _ => tt) fun x => app (lift (.constAt (C0 + 1) [P, Q])) x,
+    doc := "of an element of an algebra over a field: its minimal polynomial is separable (Mathlib `IsSeparable K x`)" },
+  elemAdj phrase!"group-like" (kk1 (C0 + 4)) "of an element of a coalgebra: its counit is `1` and its comultiplication is `a ⊗ a` (Mathlib `IsGroupLikeElem R a`)"
+]
 -- «SegD: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"separable degree of $v$ over $v$", ty := SP ⟶ SQ ⟶ .real,
+    value := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun _ => lift (.constAt (C0 + 2) [P, Q]),
+    doc := "of an extension of fields: the number of its embeddings into an algebraic closure over the base, `0` where that is infinite (Mathlib `Field.finSepDegree K L`)" },
+  { name := phrase!"inseparable degree of $v$ over $v$", ty := SP ⟶ SQ ⟶ .real,
+    value := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun _ => lift (.constAt (C0 + 3) [P, Q]),
+    doc := "of an extension of fields: its degree over the separable closure of the base in it, `0` where that is infinite (Mathlib `Field.finInsepDegree K L`)" }
+]
 -- «SegD: notations»
 def methods : List Method := []
 end SegD

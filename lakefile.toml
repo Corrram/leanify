@@ -1350,5 +1350,11 @@ globs = ["GapSpaces.+"]
 
 # (end of segment C)
 # «SegD: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
+# algebras and extensions over a ring or a field of the article.
+name = "GapExtensions"
+srcDir = "tests"
+globs = ["GapExtensions.+"]
 
 # (end of segment D)
