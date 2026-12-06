@@ -39,5 +39,7 @@ theorem proof5 : obligation5 := ⟨True.intro, by
   obtain ⟨d', rfl⟩ := isNat_of hd.1 hd.2
   show ((Polynomial.preHilbertPoly K ⌊(d' : ℝ)⌋₊ ⌊k⌋₊).natDegree : ℝ) = d'
   rw [Nat.floor_natCast, Polynomial.natDegree_preHilbertPoly]⟩
+theorem proof6 : obligation6 := ⟨True.intro, by
+  unfold claim6; intro R _ A _ _ f g x; exact Polynomial.smeval_add R f g x⟩
 
 end GapPolynomials3.Proofs

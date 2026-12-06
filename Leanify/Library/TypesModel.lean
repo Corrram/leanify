@@ -573,6 +573,8 @@ import Mathlib.RingTheory.Polynomial.SeparableDegree
 import Mathlib.Algebra.Polynomial.UnitTrinomial
 import Mathlib.LinearAlgebra.Matrix.Echelon.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyNonneg
+import Mathlib.Algebra.Polynomial.Smeval
+import Mathlib.LinearAlgebra.Matrix.Circulant
 -- (the imports of segment E are written above this line; nothing else is written here)
 -- «SegF: imports» (after this line)
 -- (the imports of segment F are written above this line; nothing else is written here)
@@ -1888,6 +1890,9 @@ abbrev IsTotallyNonnegMat [CommRing α] [PartialOrder α] [PartialOrder β] (A :
   Matrix.IsTotallyNonneg A
 abbrev IsRowEchelonMat [Ring α] [LT β] (A : SqMatrix β α) : Prop := Matrix.IsRowEchelon A
 abbrev IsReducedRowEchelonMat [Ring α] [LT β] (A : SqMatrix β α) : Prop := Matrix.IsReducedRowEchelon A
+noncomputable abbrev smevalOf (β : Type) [CommRing β] [Ring α] [Algebra β α] (f : Polynomial β) (x : α) : α :=
+  f.smeval x
+abbrev circulantOf [Sub β] (v : β → α) : SqMatrix β α := Matrix.circulant v
 
 -- (end of segment E)
 

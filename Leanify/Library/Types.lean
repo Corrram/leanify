@@ -3650,10 +3650,13 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (GR ⟶ GR ⟶ .prop, w!"\\operatorname{ExtremalFree}", w!"Leanify.Types.IsExtremalFreeOf", [cls 182]),        -- C0 + 34
   (MAT ⟶ .prop, w!"\\operatorname{TotallyNonneg}", w!"Leanify.Types.IsTotallyNonnegMat", [cls 11, cls 33, cls 33 Q]), -- C0 + 35
   (MAT ⟶ .prop, w!"\\operatorname{RowEchelon}", w!"Leanify.Types.IsRowEchelonMat", [cls 10, cls 31 Q]),        -- C0 + 36
-  (MAT ⟶ .prop, w!"\\operatorname{ReducedRowEchelon}", w!"Leanify.Types.IsReducedRowEchelonMat", [cls 10, cls 31 Q])] -- C0 + 37
+  (MAT ⟶ .prop, w!"\\operatorname{ReducedRowEchelon}", w!"Leanify.Types.IsReducedRowEchelonMat", [cls 10, cls 31 Q]), -- C0 + 37
+  (cls 180 Q ⟶ P ⟶ P, w!"\\operatorname{smeval}", w!"Leanify.Types.smevalOf", [cls 11 Q, cls 10, clsOver 37 Q]),   -- C0 + 38
+  ((Q ⟶ P) ⟶ MAT, w!"\\operatorname{circulant}", w!"Leanify.Types.circulantOf", [cls 9 Q])]                  -- C0 + 39
 -- «SegE: nouns of types»
 def kinds : List Noun := [
-  kind phrase!"finite totally ordered index set" phrase!"finite totally ordered index sets" [182, 183, 34] "a finite type with decidable equality and a linear order, to index the rows and columns of matrices in an order (Mathlib `Fintype`, `DecidableEq`, `LinearOrder`)"]
+  kind phrase!"finite totally ordered index set" phrase!"finite totally ordered index sets" [182, 183, 34] "a finite type with decidable equality and a linear order, to index the rows and columns of matrices in an order (Mathlib `Fintype`, `DecidableEq`, `LinearOrder`)",
+  kind phrase!"finite additive index group" phrase!"finite additive index groups" [182, 183, 24] "a finite additive abelian group with decidable equality, to index the rows and columns of circulant matrices (Mathlib `Fintype`, `DecidableEq`, `AddCommGroup`)"]
 -- «SegE: modifiers of nouns of types»
 def kindMods : List Modifier := []
 -- «SegE: nouns»
@@ -3774,6 +3777,12 @@ def notions : List Notion := [
   { name := phrase!"hilbert polynomial of $v$ with exponent $v$", ty := POL ⟶ .real ⟶ POL,
     value := .constAt (C0 + 29) [P],
     doc := "of a polynomial `p` over a field and a natural number `d`: the polynomial that gives the coefficients of the power series `p/(1-X)^d` from some degree on (Mathlib `Polynomial.hilbertPoly p d`)" },
+  { name := phrase!"scalar evaluation of $v$ at $v$", ty := cls 180 Q ⟶ P ⟶ P,
+    value := .constAt (C0 + 38) [P, Q],
+    doc := "of a polynomial over a commutative ring at an element of an algebra over it: the sum of its coefficients times the powers of the element (Mathlib `Polynomial.smeval`)" },
+  { name := phrase!"circulant matrix of $v$", ty := (Q ⟶ P) ⟶ MAT,
+    value := .constAt (C0 + 39) [P, Q],
+    doc := "of a vector indexed by a finite additive group: the square matrix with `v (i - j)` in row `i` and column `j` (Mathlib `Matrix.circulant`)" },
   { name := phrase!"newton step of $v$ at $v$", ty := POL ⟶ P ⟶ P,
     value := .constAt (C0 + 30) [P],
     doc := "of a polynomial over a commutative ring at an element: `x - f(x)/f'(x)`, where `f'(x)` is a unit, and `x - 0` otherwise (Mathlib `Polynomial.newtonMap`)" }]

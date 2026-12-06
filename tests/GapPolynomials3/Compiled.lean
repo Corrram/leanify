@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapPolynomials3.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article GapPolynomials3 "article.tex" "fnv1a64:da4bc4ea728a3e6f" with GapPolynomials3.vocabulary
+#leanify_article GapPolynomials3 "article.tex" "fnv1a64:6a2686bdc2114f67" with GapPolynomials3.vocabulary

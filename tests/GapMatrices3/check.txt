@@ -11,6 +11,7 @@ tests/GapMatrices3/article.tex:51:222: info: claim 9: \forall X\in \mathrm{Type}
 tests/GapMatrices3/article.tex:55:170: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Fintype}(Y)\land \operatorname{DecidableEq}(Y)\Rightarrow (\forall z\in \operatorname{SqMatrix}(Y)(X),\ \forall s\in \operatorname{SqMatrix}(Y)(X),\ \operatorname{SkewAdjoint}(s)(z)\Rightarrow \operatorname{AdjointPair}(s)(s)(z)(-z)))
 tests/GapMatrices3/article.tex:59:80: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Fintype}(Y)\land \operatorname{DecidableEq}(Y)\land \operatorname{LinearOrder}(Y)\Rightarrow \operatorname{TotallyNonneg}(1(X,Y)))
 tests/GapMatrices3/article.tex:63:134: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Fintype}(Y)\land \operatorname{DecidableEq}(Y)\land \operatorname{LinearOrder}(Y)\Rightarrow (\forall z\in \operatorname{SqMatrix}(Y)(X),\ \operatorname{ReducedRowEchelon}(z)\Rightarrow \operatorname{RowEchelon}(z)))
-tests/GapMatrices3/article.tex: 0 definitions, 13 claims
-  results: 29 compiled, 0 failed, 0 prose (of 29)
-  all: 29 compiled, 0 failed, 0 prose (of 29)
+tests/GapMatrices3/article.tex:67:122: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Fintype}(Y)\land \operatorname{DecidableEq}(Y)\land \operatorname{AddCommGroup}(Y)\Rightarrow (\forall z\in Y\to X,\ \forall s\in Y,\ \operatorname{Symm}(\operatorname{circulant}(z))\Rightarrow z(-s)=z(s)))
+tests/GapMatrices3/article.tex: 0 definitions, 14 claims
+  results: 31 compiled, 0 failed, 0 prose (of 31)
+  all: 31 compiled, 0 failed, 0 prose (of 31)

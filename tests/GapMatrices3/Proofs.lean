@@ -43,5 +43,7 @@ theorem proof11 : obligation11 := ⟨True.intro, by
   unfold claim11; intro K _ _ _ I _ _ _; exact Matrix.IsTotallyNonneg.one⟩
 theorem proof12 : obligation12 := ⟨True.intro, by
   unfold claim12; intro R _ I _ _ _ A h; exact Matrix.IsReducedRowEchelon.isRowEchelon h⟩
+theorem proof13 : obligation13 := ⟨True.intro, by
+  unfold claim13; intro R _ I _ _ _ v i h; exact Matrix.circulant_isSymm_apply h i⟩
 
 end GapMatrices3.Proofs
