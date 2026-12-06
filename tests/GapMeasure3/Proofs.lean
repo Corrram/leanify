@@ -43,5 +43,9 @@ theorem proof15 : obligation15 := ⟨True.intro, by
   unfold claim15; intro X _ _ x y; exact mul_comm x y⟩
 theorem proof16 : obligation16 := ⟨True.intro, by
   unfold claim16; intro X _ _ x y; exact mul_comm x y⟩
+theorem proof17 : obligation17 := ⟨True.intro, by
+  unfold claim17; intro G _ _ _ _ X _ _ _ g f hf; have : f = fun x => g • x := funext hf; subst this; exact measurable_const_smul g⟩
+theorem proof18 : obligation18 := ⟨True.intro, by
+  unfold claim18; intro G _ _ _ _ X _ _ _ g f hf; have : f = fun x => g • x := funext hf; subst this; exact measurable_const_smul g⟩
 
 end GapMeasure3.Proofs

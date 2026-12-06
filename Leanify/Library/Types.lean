@@ -3822,7 +3822,12 @@ def classes : List TyCon := [
   { name := w!"extended seminormed monoid", lean := w!"ESeminormedMonoid", needs := [13], gives := [3], carried := [.mul] }, -- K0 + 21
   { name := w!"extended normed monoid", lean := w!"ENormedMonoid", needs := [13], gives := [K0 + 21], carried := [.mul] }, -- K0 + 22
   { name := w!"extended seminormed commutative monoid", lean := w!"ESeminormedCommMonoid", needs := [13], gives := [K0 + 21, 80], carried := [.mul] }, -- K0 + 23
-  { name := w!"extended normed commutative monoid", lean := w!"ENormedCommMonoid", needs := [13], gives := [K0 + 23, K0 + 22], carried := [.mul] }] -- K0 + 24
+  { name := w!"extended normed commutative monoid", lean := w!"ENormedCommMonoid", needs := [13], gives := [K0 + 23, K0 + 22], carried := [.mul] }, -- K0 + 24
+  -- (round 3, second batch: measurable actions, RCLike normed fields, homogeneous norms)
+  { name := w!"measurable action", lean := w!"MeasurableSMul", args := [.par 1], needs := [85, 178], argNeeds := [4, 85], prop := true }, -- K0 + 25
+  { name := w!"jointly measurable action", lean := w!"MeasurableSMul₂", args := [.par 1], needs := [85, 178], argNeeds := [4, 85], prop := true }, -- K0 + 26
+  { name := w!"RCLike", lean := w!"IsRCLikeNormedField", needs := [39], prop := true },                    -- K0 + 27
+  { name := w!"absolutely homogeneous norm", lean := w!"NormSMulClass", args := [.real], needs := [26, 27], prop := true }] -- K0 + 28
 -- «SegF: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (round 3: sets of metric spaces and of real normed spaces, points between points, maps)
@@ -3853,7 +3858,9 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ .prop, w!"\\operatorname{TemperateGrowth}", w!"Leanify.Types.HasTemperateGrowthMap", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]), -- C0 + 24
   (PQ ⟶ .prop, w!"\\operatorname{DSmooth}", w!"Leanify.Types.IsDSmoothMap", [cls (K0 + 16), cls (K0 + 16) Q]), -- C0 + 25
   (P ⟶ .real ⟶ P ⟶ P, w!"\\operatorname{inversion}", w!"Leanify.Types.inversionOf", [cls 26, clsR 28]),     -- C0 + 26
-  (SP ⟶ SP ⟶ P ⟶ P, w!"\\operatorname{gaugeRescale}", w!"Leanify.Types.gaugeRescaleOf", [cls 26, clsR 27])] -- C0 + 27
+  (SP ⟶ SP ⟶ P ⟶ P, w!"\\operatorname{gaugeRescale}", w!"Leanify.Types.gaugeRescaleOf", [cls 26, clsR 27]), -- C0 + 27
+  (P ⟶ P, w!"\\operatorname{Exp}", w!"Leanify.Types.ringExpOf", [cls 91]),                                   -- C0 + 28
+  (P, w!"\\operatorname{I}", w!"Leanify.Types.rclikeIOf", [cls 38])]                                          -- C0 + 29
 /-- `W^*` as it is written before `-algebra`, with and without braces around the star. -/
 def wstar : List MTok := [.id [87], .sym 94, .sym 42]
 def wstarBraced : List MTok := [.id [87], .sym 94, .lb, .sym 42, .rb]
@@ -3896,7 +3903,12 @@ def kinds : List Noun := [
   kind phrase!"extended seminormed commutative monoid" phrase!"extended seminormed commutative monoids" [13, K0 + 23]
     "(Mathlib `ESeminormedCommMonoid`)",
   kind phrase!"extended normed commutative monoid" phrase!"extended normed commutative monoids" [13, K0 + 24]
-    "(Mathlib `ENormedCommMonoid`)"]
+    "(Mathlib `ENormedCommMonoid`)",
+  kindOver phrase!"measurable action set" phrase!"measurable action sets" [cls 85, clsOver 178 Q, clsOver (K0 + 25) Q]
+    "over a measurable group `G` of the article: a measurable space with an action of `G` that is measurable in each variable (Mathlib `MeasurableSMul G X`)",
+  kindOver phrase!"jointly measurable action set" phrase!"jointly measurable action sets" [cls 85, clsOver 178 Q, clsOver (K0 + 26) Q]
+    "over a measurable group `G` of the article: `(g, x) ↦ g • x` is measurable (Mathlib `MeasurableSMul₂ G X`)",
+  kind phrase!"rclike field" phrase!"rclike fields" [38] "`RCLike field`: the real or the complex numbers, as a normed field with a star and the real numbers in it (Mathlib `RCLike`)"]
 /-- A phrase after a noun of types (`a space $X$ with smooth bump functions`, `$X$ has smooth bump functions`):
 the type has the class `c` too. -/
 def kindWith (p : Phrase) (c : Nat) (doc : String) : Modifier :=
@@ -3918,6 +3930,8 @@ def kindMods : List Modifier := [
   kindWith phrase!"with measurable constant joins" (K0 + 12) "of a lattice with a measurable structure: `x ↦ c ⊔ x` and `x ↦ x ⊔ c` are measurable for every `c` (Mathlib `MeasurableSup`)",
   kindWith phrase!"with measurable constant meets" (K0 + 13) "of a lattice with a measurable structure: `x ↦ c ⊓ x` and `x ↦ x ⊓ c` are measurable for every `c` (Mathlib `MeasurableInf`)",
   kindWith phrase!"with measurable division" (K0 + 14) "of a group with a measurable structure: `(x, y) ↦ x / y` is measurable (Mathlib `MeasurableDiv₂`)",
+  kindAdj phrase!"rclike" (K0 + 27) "of a normed field: its structure is that of the real or of the complex numbers (Mathlib `IsRCLikeNormedField`)",
+  kindWithR phrase!"with absolutely homogeneous norm" (K0 + 28) "of a real normed space: `‖r • x‖ = |r| ‖x‖` (Mathlib `NormSMulClass ℝ E`)",
   kindWith phrase!"with measurable constant quotients" (K0 + 15) "of a group with a measurable structure: `x ↦ c / x` and `x ↦ x / c` are measurable for every `c` (Mathlib `MeasurableDiv`)"]
 -- «SegF: nouns»
 def nouns : List Noun := [
@@ -3981,6 +3995,10 @@ def notions : List Notion := [
   { name := phrase!"inversion of $v$ in the sphere with center $v$ and radius $v$", ty := P ⟶ P ⟶ .real ⟶ P,
     value := close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun c => lamT .real (fun _ => tt) fun r => app (k2 (C0 + 26) c r) x,
     doc := "of a point of a real inner product space: the point `y` on the ray from the center through it with `d(x, c) d(y, c) = r²` (Mathlib `EuclideanGeometry.inversion`)" },
+  { name := phrase!"exponential of $v$", ty := P ⟶ P, value := .constAt (C0 + 28) [P],
+    doc := "of an element of a normed ring: the sum of the series `∑ xⁿ/n!` where it is a `ℚ`-algebra (Mathlib `NormedSpace.exp`)" },
+  { name := phrase!"imaginary unit of $v$", ty := SP ⟶ P, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 29),
+    doc := "of an RCLike field: `i` in the complex numbers, `0` in the real numbers (Mathlib `RCLike.I`)" },
   { name := phrase!"gauge rescaling of $v$ from $v$ to $v$", ty := P ⟶ SP ⟶ SP ⟶ P,
     value := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT SP (fun _ => tt) fun b => app (k2 (C0 + 27) a b) x,
     doc := "of a point of a real normed space and two subsets: the point scaled by the ratio of its gauges for the first and for the second set (Mathlib `gaugeRescale`)" }]

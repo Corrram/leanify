@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:7697f4ca9512ff13`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:fcf7d46eb37d9ca3`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 33 read from the article: 0 derived in the text from the claims they cite, 33 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 38 read from the article: 0 derived in the text from the claims they cite, 38 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 68 of 68 are read. Of the 68 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 78 of 78 are read. Of the 78 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -46,6 +46,11 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:7697f4ca9512ff13`, e
 | lemma `normalize-normalize` | 135 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `normalize-zero` | 139 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `compact-operator` | 143 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `exp-zero` | 147 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `exp-commute` | 151 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `norm-smul-class` | 155 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `rclike-normed-field` | 159 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `rclike-I` | 163 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

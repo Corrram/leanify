@@ -612,6 +612,7 @@ import Mathlib.Analysis.Calculus.Conformal.NormedSpace
 import Mathlib.Analysis.Distribution.TemperateGrowth
 import Mathlib.Geometry.Euclidean.Inversion.Basic
 import Mathlib.Analysis.Convex.GaugeRescale
+import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 
 /-! # The meaning of the field `types`
@@ -1970,6 +1971,8 @@ abbrev IsDSmoothMap {α β : Type} [DiffeologicalSpace α] [DiffeologicalSpace �
 noncomputable abbrev inversionOf [NormedAddCommGroup α] [InnerProductSpace ℝ α] (c : α) (R : ℝ) (x : α) : α :=
   EuclideanGeometry.inversion c R x
 noncomputable abbrev gaugeRescaleOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s t : Set α) (x : α) : α := gaugeRescale s t x
+noncomputable abbrev ringExpOf [NormedRing α] (x : α) : α := NormedSpace.exp x
+abbrev rclikeIOf [RCLike α] : α := RCLike.I
 
 -- (end of segment F)
 

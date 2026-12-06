@@ -31,6 +31,11 @@ tests/GapAnalysis3/article.tex:131:107: info: claim 29: \forall X\in \mathrm{Typ
 tests/GapAnalysis3/article.tex:135:102: info: claim 30: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ z=\operatorname{normalize}(y)\Rightarrow \operatorname{normalize}(z)=z)
 tests/GapAnalysis3/article.tex:139:50: info: claim 31: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow (\forall y\in X,\ y=0\Rightarrow \operatorname{normalize}(y)=0)
 tests/GapAnalysis3/article.tex:143:95: info: claim 32: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\land \operatorname{CompactSpace}(Y)\Rightarrow (\forall z\in X\to Y,\ \operatorname{CompactOperator}(z)))
-tests/GapAnalysis3/article.tex: 0 definitions, 33 claims
-  results: 68 compiled, 0 failed, 0 prose (of 68)
-  all: 68 compiled, 0 failed, 0 prose (of 68)
+tests/GapAnalysis3/article.tex:147:44: info: claim 33: \forall X\in \mathrm{Type},\ \operatorname{NormedRing}(X)\Rightarrow (\forall y\in X,\ y=0\Rightarrow \operatorname{Exp}(y)=1)
+tests/GapAnalysis3/article.tex:151:90: info: claim 34: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ s=\operatorname{Exp}(y)\Rightarrow y\,z=z\,y\Rightarrow s\,z=z\,s)
+tests/GapAnalysis3/article.tex:155:33: info: claim 35: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{NormSMulClass}(\mathbb{R})(X)
+tests/GapAnalysis3/article.tex:159:29: info: claim 36: \forall X\in \mathrm{Type},\ \operatorname{RCLike}(X)\Rightarrow \operatorname{IsRCLikeNormedField}(X)
+tests/GapAnalysis3/article.tex:163:70: info: claim 37: \forall X\in \mathrm{Type},\ \operatorname{RCLike}(X)\Rightarrow (\forall y\in X,\ y=\operatorname{I}(X)\Rightarrow \neg (y=0)\Rightarrow y\,y+1=0)
+tests/GapAnalysis3/article.tex: 0 definitions, 38 claims
+  results: 78 compiled, 0 failed, 0 prose (of 78)
+  all: 78 compiled, 0 failed, 0 prose (of 78)

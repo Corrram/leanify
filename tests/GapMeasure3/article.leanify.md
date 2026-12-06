@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:9086c6ba4758cfec`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:3c61a99fd200c87f`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 17 read from the article: 0 derived in the text from the claims they cite, 17 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 19 read from the article: 0 derived in the text from the claims they cite, 19 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 34 of 34 are read. Of the 34 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 40 of 40 are read. Of the 40 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -30,6 +30,8 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:9086c6ba4758cfec`, e
 | lemma `enormed-monoid` | 71 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `eseminormed-comm-monoid` | 75 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `enormed-comm-monoid` | 79 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `measurable-smul` | 83 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `measurable-smul2` | 87 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

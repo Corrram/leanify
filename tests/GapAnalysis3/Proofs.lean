@@ -75,5 +75,15 @@ theorem proof31 : obligation31 := ⟨True.intro, by
   unfold claim31; intro X _ _ x h; subst h; exact NormedSpace.normalize_zero_eq_zero⟩
 theorem proof32 : obligation32 := ⟨True.intro, by
   unfold claim32; intro X _ _ Y _ _ f; exact (isCompactOperator_iff_exists_mem_nhds_image_subset_compact f).2 ⟨Set.univ, Filter.univ_mem, Set.univ, isCompact_univ, Set.subset_univ _⟩⟩
+theorem proof33 : obligation33 := ⟨True.intro, by
+  unfold claim33; intro R _ x h; subst h; exact NormedSpace.exp_zero⟩
+theorem proof34 : obligation34 := ⟨True.intro, by
+  unfold claim34; intro A _ x y z hz h; subst hz; exact Commute.exp_left h⟩
+theorem proof35 : obligation35 := ⟨True.intro, by
+  unfold claim35; intro E _ _; exact inferInstance⟩
+theorem proof36 : obligation36 := ⟨True.intro, by
+  unfold claim36; intro K _; exact inferInstance⟩
+theorem proof37 : obligation37 := ⟨True.intro, by
+  unfold claim37; intro K _ i hi h; subst hi; have h2 : (RCLike.I : K) * RCLike.I = -1 := RCLike.I_mul_I_of_nonzero h; show (RCLike.I : K) * RCLike.I + 1 = 0; rw [h2]; exact neg_add_cancel 1⟩
 
 end GapAnalysis3.Proofs
