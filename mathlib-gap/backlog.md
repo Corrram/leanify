@@ -134,7 +134,7 @@ them. What several of them met:
     `Montel`, `quasi-complete` (for real normed spaces) are read of both kinds of space.
   - 39 (NormedField) → the norm (25, or 208/91), as in round 1: `\|x\|` of an element of a
     normed field or an RCLike field is not read.
-  - 196 (PseudoEMetricSpace) → `SegC.K0 + 12` (EDist); `Set.infsep` asks for class 196 now.
+  - 196 (PseudoEMetricSpace) → `SegC3.K0 + 12` (EDist); `Set.infsep` asks for class 196 now.
   - `CStarAlgebra` (segment F) gives 91, 93, 29, 94 but not `NormedAlgebra ℂ`, `StarModule ℂ`
     (a class without arguments cannot give a class over `C`). The older noun `$C^*$-algebra`
     (six classes) is not Mathlib's `CStarAlgebra`; it could bind that class.
@@ -199,3 +199,36 @@ them. What several of them met:
   with Mathlib's names. `ValuativeRel` is `done` (class `valuative relation`, segment D).
 - Wrappers with classical decidability (segment A: `UV.compress`, `Equiv.swap`,
   `Set.piecewise`) take the instances from `Classical`; the proofs use `classical` to match.
+
+# After round 3: properties as needs (2026-12-06)
+
+Done from the list above:
+
+- **A constant may need a property class.** `Vocab.instancesFor` reads an entry at a type
+  when the structures fit, whatever properties its constants need; `Elab.addClaim` asks that
+  the claim state each such property of the type (a binder in force or a hypothesis: the
+  classes that the closed claim states, `Tm.insts`, with what they give), and `Elab.addGlob`
+  refuses a definition that uses one. Tests: `tests/GapProperties` (`Polynomial.cyclotomic'`
+  over an integral domain, said by the binder and by a hypothesis;
+  `UniqueFactorizationMonoid.radical`, `Function.argmin`; and `Polynomial.content`,
+  `Polynomial.primPart`, which needed only that a commutative ring give class 152).
+- **`gives`**: 11 (CommRing) → 152, 203; 12 (Field), 55 (DivisionRing), 59 (EuclideanDomain)
+  → 48 (IsDomain); 81 (Lattice) → 149, 150; 83 (CompleteLattice) → 195; 93 (StarRing) → 324
+  (Star); 196 (PseudoEMetricSpace) → 614 (EDist). 425 of 425 readings stayed the same.
+- The segments of round 3 are closed (`SegA3` … `SegF3`); one open segment `SegA` follows
+  (classes from 681, constants from 751). Open more before a parallel round.
+
+Still open from the list, now within reach:
+
+- rows stuck for a property: `Function.argmax`, `Function.invFunOn` (segment A);
+  `UniqueFactorizationMonoid.moebius`, `EuclideanDomain.divRadical` (segment D); `SameRay`
+  over an ordered field of the article; `the exponential of $x$` in a topological ring.
+- wrappers that decide a property by a classical `if` and could ask for it instead:
+  `toIcoMod`, `toIocMod`, `toIcoDiv`, `toIocDiv` (B3); `IsPurelyInseparable.exponent`,
+  `elemExponent`, `Algebra.IsStandardSmooth.relativeDimension` (D3); maximum cliques with
+  `Finite` instead of `Fintype` (E3). Changing them changes the claims of their tests.
+- with the new `gives`: the lattice words of segments A1–A3 typed `[Lattice α]` could ask
+  for a semilattice; `SelfAdjointDecompose` (B3) for `Star`; `Set.infsep` (C3) for `EDist`.
+- of two entries with the same words, the first whose structures fit is read; an entry that
+  needs a property now fits wherever its structures do, so it stands after an entry of the
+  same words without the property.

@@ -172,7 +172,7 @@ import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Order.SuccPred.Basic
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
--- «SegA: imports» (after this line)
+-- «SegA3: imports» (after this line)
 import Mathlib.Logic.Encodable.Basic
 import Mathlib.Basic.Denumerable
 import Mathlib.Order.Circular
@@ -234,7 +234,7 @@ import Mathlib.Logic.Function.Basic
 import Mathlib.SetTheory.Cardinal.Cofinality.Enum
 import Mathlib.Logic.Function.Coequalizer
 -- (the imports of segment A are written above this line; nothing else is written here)
--- «SegB: imports» (after this line)
+-- «SegB3: imports» (after this line)
 import Mathlib.Algebra.Group.Conj
 import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.Algebra.Group.SelfInv
@@ -308,7 +308,7 @@ import Mathlib.Algebra.Order.SuccPred
 import Mathlib.Algebra.Order.Floor.Div
 import Mathlib.Algebra.AffineMonoid.Embedding
 -- (the imports of segment B are written above this line; nothing else is written here)
--- «SegC: imports» (after this line)
+-- «SegC3: imports» (after this line)
 import Mathlib.Topology.Spectral.Prespectral
 import Mathlib.Topology.JacobsonSpace
 import Mathlib.Topology.Compactness.CompactlyCoherentSpace
@@ -410,7 +410,7 @@ import Mathlib.Topology.Semicontinuity.Defs
 import Mathlib.Topology.LocallyFinsupp
 import Mathlib.Topology.OmegaCompletePartialOrder
 -- (the imports of segment C are written above this line; nothing else is written here)
--- «SegD: imports» (after this line)
+-- «SegD3: imports» (after this line)
 import Mathlib.FieldTheory.Differential.Basic
 import Mathlib.FieldTheory.FinTrdeg
 import Mathlib.FieldTheory.Galois.Abelian
@@ -521,7 +521,7 @@ import Mathlib.RingTheory.AlgebraicIndependent.Defs
 import Mathlib.Algebra.Lie.Engel
 import Mathlib.Algebra.Lie.Solvable
 -- (the imports of segment D are written above this line; nothing else is written here)
--- «SegE: imports» (after this line)
+-- «SegE3: imports» (after this line)
 import Mathlib.Combinatorics.SimpleGraph.Hasse
 import Mathlib.Combinatorics.SimpleGraph.Cayley
 import Mathlib.Combinatorics.SimpleGraph.Circulant
@@ -576,7 +576,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyNonneg
 import Mathlib.Algebra.Polynomial.Smeval
 import Mathlib.LinearAlgebra.Matrix.Circulant
 -- (the imports of segment E are written above this line; nothing else is written here)
--- «SegF: imports» (after this line)
+-- «SegF3: imports» (after this line)
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.VonNeumannAlgebra.Basic
 import Mathlib.Analysis.Normed.Order.Lattice
@@ -614,6 +614,11 @@ import Mathlib.Geometry.Euclidean.Inversion.Basic
 import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
+-- «SegA: imports» (after this line)
+import Mathlib.RingTheory.Polynomial.Content
+import Mathlib.RingTheory.Radical.Basic
+import Mathlib.Order.WellFounded
+-- (the imports of segment A are written above this line; nothing else is written here)
 
 /-! # The meaning of the field `types`
 
@@ -1281,7 +1286,7 @@ Each segment of `Leanify.Library.Types` writes the meanings of its constants und
 heading, so that no two segments write the same lines. -/
 
 /-! #### Segment A -/
--- «SegA: meanings» (after this line)
+-- «SegA3: meanings» (after this line)
 abbrev SupIrredOf [Lattice α] (a : α) : Prop := SupIrred a
 abbrev InfIrredOf [Lattice α] (a : α) : Prop := InfIrred a
 abbrev SupPrimeOf [Lattice α] (a : α) : Prop := SupPrime a
@@ -1397,7 +1402,7 @@ abbrev IsBadSeqLE [LE α] (s : Set α) (x : ℝ → α) : Prop :=
 -- (end of segment A)
 
 /-! #### Segment B -/
--- «SegB: meanings» (after this line)
+-- «SegB3: meanings» (after this line)
 
 abbrev IsAddUnitOf {α : Type} [AddMonoid α] (a : α) : Prop := IsAddUnit a
 abbrev IsLeftRegularOf {α : Type} [Mul α] (a : α) : Prop := IsLeftRegular a
@@ -1516,7 +1521,7 @@ noncomputable abbrev affineAddMonoidDimOf {α : Type} [AddCancelCommMonoid α] :
 -- (end of segment B)
 
 /-! #### Segment C -/
--- «SegC: meanings» (after this line)
+-- «SegC3: meanings» (after this line)
 
 -- (subsets and points of a space)
 abbrev IsDiscreteSet [TopologicalSpace α] (s : Set α) : Prop := IsDiscrete s
@@ -1640,7 +1645,7 @@ class IsTopologicalTorsorOver (β α : Type) [Group β] [TopologicalSpace β] [T
 -- (end of segment C)
 
 /-! #### Segment D -/
--- «SegD: meanings» (after this line)
+-- «SegD3: meanings» (after this line)
 
 /-- An element of an algebra that is integral, or separable, over the ring of its scalars. -/
 abbrev IsIntegralOver {α : Type} (β : Type) [CommRing β] [Ring α] [Algebra β α] (x : α) : Prop := IsIntegral β x
@@ -1798,7 +1803,7 @@ abbrev SameRayReal {α : Type} [AddCommGroup α] [Module ℝ α] (x y : α) : Pr
 -- (end of segment D)
 
 /-! #### Segment E -/
--- «SegE: meanings» (after this line)
+-- «SegE3: meanings» (after this line)
 
 /-! Simple graphs on a type of the article (segment E, round 2). -/
 
@@ -1910,7 +1915,7 @@ abbrev IsAdjointPairMat [CommRing α] [Fintype β] (J J' A A' : SqMatrix β α) 
 
 /-! Polynomials over a ring (segment E, round 3). -/
 
-noncomputable abbrev cyclotomicPrimOf [Field α] (n : ℝ) : Polynomial α := Polynomial.cyclotomic' ⌊n⌋₊ α
+noncomputable abbrev cyclotomicPrimOf [CommRing α] [IsDomain α] (n : ℝ) : Polynomial α := Polynomial.cyclotomic' ⌊n⌋₊ α
 noncomputable abbrev hilbertPolyOf [Field α] (f : Polynomial α) (d : ℝ) : Polynomial α := Polynomial.hilbertPoly f ⌊d⌋₊
 noncomputable abbrev newtonMapOf [CommRing α] (f : Polynomial α) (x : α) : α := f.newtonMap x
 abbrev HasSeparableContractionPoly [CommRing α] (f : Polynomial α) (q : ℝ) : Prop := Polynomial.HasSeparableContraction ⌊q⌋₊ f
@@ -1933,7 +1938,7 @@ abbrev circulantOf [Sub β] (v : β → α) : SqMatrix β α := Matrix.circulant
 -- (end of segment E)
 
 /-! #### Segment F -/
--- «SegF: meanings» (after this line)
+-- «SegF3: meanings» (after this line)
 
 /-! Round 3: sets of metric spaces and of real normed spaces, points between points, maps
 between real normed spaces and between diffeological spaces. -/
@@ -1975,5 +1980,14 @@ noncomputable abbrev ringExpOf [NormedRing α] (x : α) : α := NormedSpace.exp 
 abbrev rclikeIOf [RCLike α] : α := RCLike.I
 
 -- (end of segment F)
+
+-- «SegA: meanings» (after this line)
+
+noncomputable abbrev contentOf [CommRing α] [NormalizedGCDMonoid α] (f : Polynomial α) : α := f.content
+noncomputable abbrev primPartOf [CommRing α] [NormalizedGCDMonoid α] (f : Polynomial α) : Polynomial α := f.primPart
+noncomputable abbrev elemRadicalOf [CommRing α] [NormalizationMonoid α] [UniqueFactorizationMonoid α] (a : α) : α := UniqueFactorizationMonoid.radical a
+noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
+
+-- (end of segment A)
 
 end Leanify.Types

@@ -2578,6 +2578,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | measurable action set | over a measurable group `G` of the article: a measurable space with an action of `G` that is measurable in each variable (Mathlib `MeasurableSMul G X`) |
 | jointly measurable action set | over a measurable group `G` of the article: `(g, x) ↦ g • x` is measurable (Mathlib `MeasurableSMul₂ G X`) |
 | rclike field | `RCLike field`: the real or the complex numbers, as a normed field with a star and the real numbers in it (Mathlib `RCLike`) |
+| normalized gcd domain | a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`) |
+| normalized unique factorization domain | a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`) |
 
 | Adjective of such a noun | Meaning |
 | --- | --- |
@@ -3847,7 +3849,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | matrix obtained from $a$ by replacing column $b$ with $c$ | Leanify.Types.SqMatrix β α → β → (β → α) → Leanify.Types.SqMatrix β α | of a square matrix, an index and a vector (Mathlib `Matrix.updateCol`) |
 | outer product of $a$ and $b$ | (β → α) → (β → α) → Leanify.Types.SqMatrix β α | of two vectors indexed by a finite index set: the square matrix with `v i * w j` in row `i` and column `j` (Mathlib `Matrix.vecMulVec`) |
 | elementary matrix scaling row $a$ by $b$ | β → α → Leanify.Types.SqMatrix β α | the diagonal matrix with `c` in row `i` and `1` in the other rows (Mathlib `Matrix.rowScale i c`) |
-| polynomial of the primitive $a$ th roots of unity in $b$ | ℝ → (α → Prop) → Polynomial α | over a field: the product of `X - μ` over its primitive `n`th roots of unity `μ` (Mathlib `Polynomial.cyclotomic' n K`) |
+| polynomial of the primitive $a$ th roots of unity in $b$ | ℝ → (α → Prop) → Polynomial α | over an integral domain: the product of `X - μ` over its primitive `n`th roots of unity `μ` (Mathlib `Polynomial.cyclotomic' n K`) |
 | trinomial with coefficients $a$, $b$ and $c$ at degrees $d$, $e$ and $y$ | α → α → α → ℝ → ℝ → ℝ → Polynomial α | over a ring: `u X^k + v X^m + w X^n` (Mathlib `Polynomial.trinomial k m n u v w`) |
 | pre-hilbert polynomial of degree $a$ and shift $b$ over $c$ | ℝ → ℝ → (α → Prop) → Polynomial α | over a field, for natural numbers `d` and `k`: the polynomial `binom(X - k + d, d)`, the Hilbert polynomial of `X^k/(1-X)^(d+1)` (Mathlib `Polynomial.preHilbertPoly F d k`) |
 | hilbert polynomial of $a$ with exponent $b$ | Polynomial α → ℝ → Polynomial α | of a polynomial `p` over a field and a natural number `d`: the polynomial that gives the coefficients of the power series `p/(1-X)^d` from some degree on (Mathlib `Polynomial.hilbertPoly p d`) |
@@ -3869,6 +3871,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | exponential of $a$ | α → α | of an element of a normed ring: the sum of the series `∑ xⁿ/n!` where it is a `ℚ`-algebra (Mathlib `NormedSpace.exp`) |
 | imaginary unit of $a$ | (α → Prop) → α | of an RCLike field: `i` in the complex numbers, `0` in the real numbers (Mathlib `RCLike.I`) |
 | gauge rescaling of $a$ from $b$ to $c$ | α → (α → Prop) → (α → Prop) → α | of a point of a real normed space and two subsets: the point scaled by the ratio of its gauges for the first and for the second set (Mathlib `gaugeRescale`) |
+| content of $a$ | Polynomial α → α | of a polynomial over a normalized GCD domain: the normalized greatest common divisor of its coefficients (Mathlib `Polynomial.content`) |
+| primitive part of $a$ | Polynomial α → Polynomial α | of a polynomial over a normalized GCD domain: the polynomial divided by its content, `1` for the zero polynomial (Mathlib `Polynomial.primPart`) |
+| radical of the element $a$ | α → α | of an element of a commutative ring with unique factorization and normal associates: the product of its normalized prime factors (Mathlib `UniqueFactorizationMonoid.radical`) |
+| argmin of $a$ | (α → β) → α | of a map from a nonempty set to a well-founded ordered set: a point at which no value is less (Mathlib `Function.argmin`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -3946,8 +3952,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | negation | `Neg` |  |  |
 | subtraction | `Sub` |  |  |
 | ring | `Ring` | `Monoid`, `Add`, `Zero`, `Neg`, `Sub`, `NatCast`, `AddCommGroup`, `NonUnitalRing`, `NonAssocRing` |  |
-| commutative ring | `CommRing` | `Ring` |  |
-| field | `Field` | `CommRing`, `Inv` |  |
+| commutative ring | `CommRing` | `Ring`, `CommMonoidWithZero`, `CommMonoidWithZero` |  |
+| field | `Field` | `CommRing`, `Inv`, `IsDomain` |  |
 | topological space | `TopologicalSpace` |  |  |
 | distance | `Dist` |  |  |
 | metric space | `MetricSpace` | `TopologicalSpace`, `Dist`, `PseudoMetricSpace`, `EMetricSpace` |  |
@@ -3990,11 +3996,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 | principal ideal ring | `IsPrincipalIdealRing` |  |  |
 | unique factorization | `UniqueFactorizationMonoid` |  |  |
 | reduced | `IsReduced` |  |  |
-| division ring | `DivisionRing` | `Ring`, `Inv` |  |
+| division ring | `DivisionRing` | `Ring`, `Inv`, `IsDomain` |  |
 | algebraically closed | `IsAlgClosed` |  |  |
 | perfect | `PerfectField` |  |  |
 | characteristic zero | `CharZero` |  |  |
-| euclidean domain | `EuclideanDomain` | `CommRing` |  |
+| euclidean domain | `EuclideanDomain` | `CommRing`, `IsDomain` |  |
 | simple | `IsSimpleRing` |  |  |
 | semisimple | `IsSemisimpleRing` |  |  |
 | locally compact | `LocallyCompactSpace` |  |  |
@@ -4016,9 +4022,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | bounded | `BoundedSpace` |  |  |
 | semigroup | `Semigroup` | `Mul` |  |
 | commutative monoid | `CommMonoid` | `Monoid` |  |
-| lattice | `Lattice` | `PartialOrder` |  |
+| lattice | `Lattice` | `PartialOrder`, `SemilatticeSup`, `SemilatticeInf` |  |
 | distributive lattice | `DistribLattice` | `Lattice` |  |
-| complete lattice | `CompleteLattice` | `Lattice` |  |
+| complete lattice | `CompleteLattice` | `Lattice`, `BoundedOrder` |  |
 | boolean algebra | `BooleanAlgebra` | `DistribLattice`, `HeytingAlgebra` |  |
 | measurable space | `MeasurableSpace` |  |  |
 | topological group | `IsTopologicalGroup` |  |  |
@@ -4028,7 +4034,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | locally convex | `LocallyConvexSpace` |  |  |
 | normed ring | `NormedRing` | `Ring`, `NormedAddCommGroup`, `SeminormedRing`, `NonUnitalNormedRing` |  |
 | normed algebra | `NormedAlgebra` | `Algebra`, `NormedSpace` |  |
-| star ring | `StarRing` |  |  |
+| star ring | `StarRing` | `Star` |  |
 | C*-ring | `CStarRing` |  |  |
 | star module | `StarModule` |  |  |
 | Lie ring | `LieRing` | `AddCommGroup` |  |
@@ -4131,7 +4137,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | least element | `OrderBot` |  |  |
 | greatest element | `OrderTop` |  |  |
 | bounded order | `BoundedOrder` | `OrderBot`, `OrderTop` |  |
-| extended pseudometric space | `PseudoEMetricSpace` | `UniformSpace` |  |
+| extended pseudometric space | `PseudoEMetricSpace` | `UniformSpace`, `EDist` |  |
 | pseudometric space | `PseudoMetricSpace` | `PseudoEMetricSpace`, `Dist` |  |
 | seminormed group | `SeminormedAddCommGroup` | `AddCommGroup`, `PseudoMetricSpace`, `Norm`, `SeminormedAddGroup` |  |
 | seminormed ring | `SeminormedRing` | `Ring`, `SeminormedAddCommGroup` |  |

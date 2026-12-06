@@ -713,6 +713,16 @@ def needsOf (V : Vocab) (t : Tm) : List Ty :=
   -- (and those of the article's definitions that it takes at other types)
   t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
 
+/-- Whether the class is a property (`TyCon.prop`: `Finite`, `IsDomain`), which a binder
+states of a type, and not a structure that the type is bound with. -/
+def isPropClass (V : Vocab) (c : Ty) : Bool :=
+  (c.conApp.map (·.1)).any fun j => ((V.tycons[j]?).map (·.prop)).getD false
+
+/-- The properties that a term needs where it is stated (`needsOf`) and that the classes
+`have_` do not give: those that the sentence must state of its types. -/
+def propsMissing (V : Vocab) (have_ : List Ty) (t : Tm) : List Ty :=
+  (V.needsOf t).filter fun c => V.isPropClass c && !V.givesClass have_ c
+
 /-- The vocabulary with its entries written for the types `ts` read at these types, whose
 structures are `cls`: each entry with as many type parameters (the last of them occurs in
 it) whose constants find the classes they need. They follow the other entries, as entries
@@ -724,18 +734,22 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
     tys.any (Ty.hasParAt top) || tms.any (Tm.anyTy (Ty.hasParAt top))
   let it : Ty → Ty := Ty.instPars ts
   let im : Tm → Tm := Tm.instPars ts
+  -- (a structure that a constant needs is one that the types were bound with; a property
+  -- that it needs is stated by a binder or a hypothesis of the sentence, and is asked where
+  -- the claim is made, `Elab.addClaim`)
+  let fits (c : Ty) : Bool := V.givesClass cls c || V.isPropClass c
   let ok (tys : List Ty) (tms : List Tm) : Bool :=
     uses tys tms && !tys.any (fun t => (it t).hasPar) && !tms.any (fun t => (im t).anyTy Ty.hasPar) &&
-      tms.all fun t => (V.needsOf (im t)).all (V.givesClass cls)
+      tms.all fun t => (V.needsOf (im t)).all fits
   let needsConst (i : Nat) : Bool :=
-    ((V.constNeeds.lookup i).getD []).all fun c => V.givesClass cls (c.instPars ts)
+    ((V.constNeeds.lookup i).getD []).all fun c => fits (c.instPars ts)
   -- (a method is of the types of its constant and of the classes that the constant needs:
   -- the scalar multiple of a module is notation on the module, and its constant is of the
   -- module and the ring of the scalars; the dimension is of the module, over that ring)
   let okMethod (m : Method) : Bool :=
     (uses ([m.ty, V.consts.getD m.const .prop] ++ (V.constNeeds.lookup m.const).getD []) (m.dom.map ([·]) |>.getD [])) &&
     !(it m.ty).hasPar && !(it (V.consts.getD m.const .prop)).hasPar &&
-    (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsOf (im t)).all (V.givesClass cls)) &&
+    (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsOf (im t)).all fits) &&
     needsConst m.const
   let G := V.generic
   let methods := G.methods.filter okMethod

@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Constants that need a property of the type (a domain, a nonempty set, a well-founded order), read where the sentence states it.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Notions that need a property of the type}
+
+\begin{lemma}\label{cyclotomic_domain}
+Let $R$ be an integral domain and let $n\ge0$ be an integer. Then the polynomial of the primitive $n$th roots of unity in $R$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{cyclotomic_hypothesis}
+Let $R$ be a commutative ring and let $n\ge0$ be an integer. If $R$ is an integral domain, then the polynomial of the primitive $n$th roots of unity in $R$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{content_primpart}
+Let $R$ be a normalized GCD domain and let $f$ be a polynomial over $R$. Then the content of the primitive part of $f$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{primpart_primitive}
+Let $R$ be a normalized GCD domain and let $f$ be a polynomial over $R$. Then the primitive part of $f$ is primitive.
+\end{lemma}
+
+\begin{lemma}\label{radical_radical}
+Let $R$ be a normalized unique factorization domain and let $a\in R$. Let $b$ be the radical of the element $a$. Then the radical of the element $b$ equals $b$.
+\end{lemma}
+
+\begin{lemma}\label{argmin_le}
+Let $X$ be a nonempty set, let $Y$ be a well-ordered set and let $f\colon X\to Y$ be a map. Let $a$ be the argmin of $f$. Then $f(a)\le f(x)$ for every $x\in X$.
+\end{lemma}
+
+\end{document}

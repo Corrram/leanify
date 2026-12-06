@@ -1307,7 +1307,7 @@ globs = ["Structures.+"]
 
 # The test articles of entries added in parallel (mathlib-gap/README.md, Working in parallel):
 # each segment writes the libraries of its articles after its own line.
-# «SegA: test articles» (after this line)
+# «SegA3: test articles» (after this line)
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A:
 # classes of lattices and of complete partial orders, and elements of a lattice.
@@ -1349,7 +1349,7 @@ srcDir = "tests"
 globs = ["GapOrder3.+"]
 
 # (end of segment A)
-# «SegB: test articles» (after this line)
+# «SegB3: test articles» (after this line)
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
 # shelves and racks, torsors and action sets, modules and algebras over a ring, elements of monoids.
@@ -1400,7 +1400,7 @@ srcDir = "tests"
 globs = ["GapMonoids3.+"]
 
 # (end of segment B)
-# «SegC: test articles» (after this line)
+# «SegC3: test articles» (after this line)
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
 # measurable spaces, normed structures and further properties of spaces.
@@ -1456,7 +1456,7 @@ srcDir = "tests"
 globs = ["GapSpaces3.+"]
 
 # (end of segment C)
-# «SegD: test articles» (after this line)
+# «SegD3: test articles» (after this line)
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
 # adjectives and numbers of groups and monoids, blocks and fixed points of an action.
@@ -1511,7 +1511,7 @@ srcDir = "tests"
 globs = ["GapActions3.+"]
 
 # (end of segment D)
-# «SegE: test articles» (after this line)
+# «SegE3: test articles» (after this line)
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
 # simple graphs: more notions (segment E, round 2).
@@ -1553,7 +1553,7 @@ srcDir = "tests"
 globs = ["GapPolynomials3.+"]
 
 # (end of segment E)
-# «SegF: test articles» (after this line)
+# «SegF3: test articles» (after this line)
 
 [[lean_lib]]
 # Entries added from the ledger of what Mathlib has (mathlib-gap/): C*-algebras, normed and locally convex spaces, and sets of a real normed space.
@@ -1574,6 +1574,14 @@ srcDir = "tests"
 globs = ["GapMeasure3.+"]
 
 # (end of segment F)
+# «SegA: test articles» (after this line): the open segment
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Notions that need a property of the type.
+name = "GapProperties"
+srcDir = "tests"
+globs = ["GapProperties.+"]
+
+# (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
 [[lean_lib]]

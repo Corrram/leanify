@@ -675,6 +675,11 @@ def addGlob (g : Glob) (v : Tm) : M Nat := do
     -- (a definition about a type that the article binds: without what the whole type makes
     -- trivial, as a claim about one, `Tm.dropUniv`)
     let v := if v.typed then v.dropUniv 4096 else v
+    -- (a definition is stated with the structures of its types, not with their properties)
+    if let some p := (st.vocab.propsMissing [] v).head? then
+      let cname := ((p.conApp.map (·.1)).bind fun j => (st.vocab.tycons[j]?).map (·.name)).getD w!"property"
+      fail E.finding (w!"a word of this definition is said of a type with the property `" ++ cname ++
+        w!"`: a definition is made for the structures of its types; state the notion in a result that names the property")
     set { st with globs := st.globs ++ [g], values := st.values ++ [v] }
     pure st.globs.length
 
@@ -705,6 +710,16 @@ def addClaim (c : Claim) : M Nat := do
   let closedBody := (closeTypes c.body).dropUniv 4096
   let closedVars : List Codes := if c.vars.isEmpty then [] else (c.body.freeTvarsVia tvs).map (fun _ => []) ++ c.vars
   let closed := if typed then c.body.freeTvarsVia tvs else []
+  -- (a constant that needs a property of a type, `IsDomain R`: a binder in force or a
+  -- hypothesis of the claim states it)
+  let V := st.vocab
+  if let some p := (V.propsMissing closedBody.insts closedBody).head? then
+    let cname := ((p.conApp.map (·.1)).bind fun j => (V.tycons[j]?).map (·.name)).getD w!"property"
+    let tname : Codes := match p.conApp.bind (·.2.getLast?) with
+      | some (.tvar n) => (((st.tyVars[n]?).map (·.1)).map (w!"$" ++ · ++ w!"$")).getD w!"the type"
+      | _ => w!"the type"
+    fail E.finding (w!"a word of this sentence is said of a type with the property `" ++ cname ++ w!"`, which the sentence does not state of " ++
+      tname ++ w!": state it where the type is bound (Let … be a …) or as a hypothesis (If … is …)")
   let c := if typed then { c with body := closedBody, vars := closedVars } else c
   set { st with claims := st.claims ++ [c], closedKinds := st.closedKinds ++ closed }
   pure st.claims.length

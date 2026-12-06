@@ -557,6 +557,18 @@ def constsAt : Tm → List (Nat × List Ty)
   | .all _ b | .ex _ b | .the _ b => constsAt b
   | _ => []
 
+/-- The classes that the term states of types (`Tm.inst`), wherever they stand in it. -/
+def insts : Tm → List Ty
+  | .inst c => [c]
+  | .app g x => insts g ++ insts x
+  | .lam _ d b => insts d ++ insts b
+  | .add x y | .sub x y | .mul x y | .div x y | .eq x y | .lt x y | .le x y
+  | .and x y | .or x y | .imp x y | .iff x y | .guard x y => insts x ++ insts y
+  | .neg x | .abs x | .powNat x _ | .not x => insts x
+  | .cases p v r => insts p ++ insts v ++ insts r
+  | .all _ b | .ex _ b | .the _ b => insts b
+  | _ => []
+
 /-- Whether a type inside the term (a binder annotation, a type of a constant) is as `p` says. -/
 def anyTy (p : Ty → Bool) : Tm → Bool
   | .constAt _ tys => tys.any p

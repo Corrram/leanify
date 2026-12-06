@@ -130,6 +130,12 @@ between normed spaces, permutations as objects, types that depend on a number. S
 - An article's own definition and a modifier of the vocabulary with the same words clash
   (`conjugate to` in `tests/TypeMaps`): the gate's stage 5 shows it; drop the modifier.
 - Classes: `prop := true` for propositions; a `def` is no class (above); universes fixed.
+- A constant may need a property class (`[cls 11, cls 48]`: `CommRing`, `IsDomain`). Its
+  entries are read at every type with the structures, and the claim asks that a binder in
+  force (`Let $R$ be an integral domain`) or a hypothesis (`If $R$ is an integral domain,
+  then …`) state the property; otherwise the sentence is a finding that names the property
+  and the type. No classical `if` in the wrapper is needed for it. A definition of an article
+  cannot use such a constant (a definition is made for the structures of its types).
 - Claims must be **true**: `IsFreeAddGroup` is not commutative, `Subgroup.IsComplement` of two
   subsets is not symmetric. Read the Mathlib statement you prove.
 - A claim with a power `x^n` asks that `n` is a natural number: its `meaningfulK` is not `True`,
