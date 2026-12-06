@@ -60,5 +60,8 @@ theorem proof17 : obligation17 := ⟨True.intro, by
   exact UV.compress_self u a⟩
 theorem proof18 : obligation18 := ⟨True.intro, by
   unfold claim18; intro X _ S hS T hT; exact hS.mono hT⟩
+theorem proof19 : obligation19 := ⟨True.intro, by
+  unfold claim19; intro X _ A hA x h
+  exact (Set.PartiallyWellOrderedOn.iff_forall_not_isBadSeq _ _).1 hA _ h⟩
 
 end GapOrder3.Proofs

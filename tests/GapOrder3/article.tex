@@ -5,7 +5,7 @@
 \begin{document}
 
 % Entries of the field `types` added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv,
-% round 3, segment A): chains (superchains, successor chains, the Hausdorff maximal chain, the chain closure), pointwise meets and joins of sets, the order radical, maximal subobjects of a Jordan-Hölder lattice, regular cardinal orders, coverings by translates, approximate subgroups, the Ruzsa-Szemerédi number, UV-compressions and sets of Boolean generators.
+% round 3, segment A): chains (superchains, successor chains, the Hausdorff maximal chain, the chain closure), pointwise meets and joins of sets, the order radical, maximal subobjects of a Jordan-Hölder lattice, regular cardinal orders, coverings by translates, approximate subgroups, the Ruzsa-Szemerédi number, UV-compressions, sets of Boolean generators and bad sequences.
 % Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
 % (A test article of the field `types` stays small: the kernel's audit of such an article
 % grows faster than the article.)
@@ -86,6 +86,10 @@ Let $X$ be a generalized boolean algebra and let $u,a\in X$. Then the uv-compres
 
 \begin{lemma}\label{boolean-generators-mono}
 Let $X$ be a complete lattice, let $S\subseteq X$ be a set of boolean generators and let $T\subseteq S$. Then $T$ is a set of boolean generators.
+\end{lemma}
+
+\begin{lemma}\label{pwo-no-bad-seq}
+Let $X$ be a preordered set, let $A\subseteq X$ be partially well-ordered and let $(x_n)$ be a sequence in $X$. Then $(x_n)$ is not bad in $A$.
 \end{lemma}
 
 \end{document}

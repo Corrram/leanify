@@ -2931,7 +2931,8 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{swap}", w!"Leanify.Types.swapOf", []),  -- C0 + 24
   (SP ⟶ PQ ⟶ PQ ⟶ PQ, w!"\\operatorname{piecewise}", w!"Leanify.Types.piecewiseOf", []),  -- C0 + 25
   (SP ⟶ .prop, w!"\\operatorname{BooleanGenerators}", w!"Leanify.Types.IsBooleanGeneratorsOf", [cls 83]),  -- C0 + 26
-  (PQ ⟶ PQ ⟶ Q ⟶ Q ⟶ .prop, w!"\\operatorname{CoeqRel}", w!"Leanify.Types.coequalizerRelOf", [])]  -- C0 + 27
+  (PQ ⟶ PQ ⟶ Q ⟶ Q ⟶ .prop, w!"\\operatorname{CoeqRel}", w!"Leanify.Types.coequalizerRelOf", []),  -- C0 + 27
+  (SP ⟶ SEQ ⟶ .prop, w!"\\operatorname{BadSeq}", w!"Leanify.Types.IsBadSeqLE", [cls 30])]  -- C0 + 28
 -- «SegA: nouns of types»
 def kinds : List Noun := [
   kind phrase!"regular cardinal order" phrase!"regular cardinal orders" [34, 141, K0 + 0] "a well-founded totally ordered set whose order type is at most the ordinal of its cofinality: a regular cardinal (Mathlib `IsRegularCardinalOrder`)"]
@@ -2971,7 +2972,10 @@ def mods : List Modifier := [
     doc := "of two subsets of an additive monoid: the first lies in the union of at most `K` translates `x + B` of the second (Mathlib `CovByVAdd M K A B`)" },
   { phrase := phrase!"$v$-approximate", prenominal := true, ty := SP,
     pred := close <| lamT .real (fun _ => tt) fun c => lamT SP (fun _ => tt) fun a => k2 (C0 + 21) c a,
-    doc := "of a subset of a group: a `K`-approximate subgroup, which has `1`, is symmetric and whose square is covered by `K` translates of it (Mathlib `IsApproximateSubgroup K A`)" },]
+    doc := "of a subset of a group: a `K`-approximate subgroup, which has `1`, is symmetric and whose square is covered by `K` translates of it (Mathlib `IsApproximateSubgroup K A`)" },
+  { phrase := phrase!"bad in $v$", prenominal := false, ty := SEQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT SEQ (fun _ => tt) fun x => k2 (C0 + 28) a x,
+    doc := "of a sequence in an ordered set and a set: its terms are in the set and no term is at most a later one (Mathlib `Set.PartiallyWellOrderedOn.IsBadSeq (· ≤ ·) s`)" }]
 -- «SegA: notions»
 def notions : List Notion := [
   { name := phrase!"kernel image of $v$ under $v$", ty := SP ⟶ PQ ⟶ SQ,

@@ -17,6 +17,7 @@ tests/GapOrder3/article.tex:76:94: info: claim 15: \forall X\in \mathrm{Type},\ 
 tests/GapOrder3/article.tex:80:32: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{Fintype}(X)\land \operatorname{DecidableEq}(X)\Rightarrow 0\le \operatorname{RS}(X)
 tests/GapOrder3/article.tex:84:62: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{GeneralizedBooleanAlgebra}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ (a\in X\mapsto \operatorname{compress}(y)(a)(z))(y)=z)
 tests/GapOrder3/article.tex:88:106: info: claim 18: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{BooleanGenerators}(y)\Rightarrow (\forall z\in X\to \mathrm{Prop},\ (\forall t\in X,\ z(t)\Rightarrow y(t))\Rightarrow \operatorname{BooleanGenerators}(z)))
-tests/GapOrder3/article.tex: 0 definitions, 19 claims
-  results: 38 compiled, 0 failed, 0 prose (of 38)
-  all: 38 compiled, 0 failed, 0 prose (of 38)
+tests/GapOrder3/article.tex:92:113: info: claim 19: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{PWO}(y)\Rightarrow (\forall z\in \mathbb{R}\to X,\ \neg \operatorname{BadSeq}(y)(z)))
+tests/GapOrder3/article.tex: 0 definitions, 20 claims
+  results: 40 compiled, 0 failed, 0 prose (of 40)
+  all: 40 compiled, 0 failed, 0 prose (of 40)

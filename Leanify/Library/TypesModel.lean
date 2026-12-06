@@ -1271,6 +1271,10 @@ noncomputable abbrev piecewiseOf {α β : Type} (s : Set α) (f g : α → β) :
   classical exact s.piecewise f g
 abbrev IsBooleanGeneratorsOf [CompleteLattice α] (s : Set α) : Prop := IsCompactlyGenerated.BooleanGenerators s
 abbrev coequalizerRelOf {α β : Type} (f g : α → β) : β → β → Prop := Function.Coequalizer.Rel f g
+/-- A bad sequence for `≤` in a set, of a sequence of the reader (a function of the numbers, meant
+at the natural numbers). -/
+abbrev IsBadSeqLE [LE α] (s : Set α) (x : ℝ → α) : Prop :=
+  Set.PartiallyWellOrderedOn.IsBadSeq (· ≤ ·) s (fun n : ℕ => x n)
 
 -- (end of segment A)
 
