@@ -1458,5 +1458,26 @@ globs = ["GapSubgroups.+"]
 
 # (end of segment D)
 # «SegE: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# simple graphs: more notions (segment E, round 2).
+name = "GapGraphTheory"
+srcDir = "tests"
+globs = ["GapGraphTheory.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# square matrices: more notions (segment E, round 2).
+name = "GapMatrixAlgebra"
+srcDir = "tests"
+globs = ["GapMatrixAlgebra.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# polynomials: more notions (segment E, round 2).
+name = "GapPolynomialRings"
+srcDir = "tests"
+globs = ["GapPolynomialRings.+"]
+
 
 # (end of segment E)

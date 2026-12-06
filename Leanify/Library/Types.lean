@@ -2640,19 +2640,244 @@ namespace SegE
 def K0 : Nat := SegD.K0 + SegD.classes.length
 def C0 : Nat := SegD.C0 + SegD.table.length
 -- «SegE: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  { name := w!"stably finite", lean := w!"IsStablyFiniteRing", needs := [10], prop := true }]            -- K0 + 0
 -- «SegE: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  -- (simple graphs on a type of the article)
+  (GR ⟶ SP, w!"\\operatorname{supp}", w!"Leanify.Types.graphSupportOf", []),                              -- C0 + 0
+  (P ⟶ P ⟶ GR, w!"\\operatorname{edge}", w!"Leanify.Types.edgeGraphOf", []),                             -- C0 + 1
+  (GR, w!"\\overline{K}", w!"Leanify.Types.emptyGraphOf", []),                                             -- C0 + 2
+  (GR, w!"\\operatorname{Hasse}", w!"Leanify.Types.hasseOf", [cls 32]),                                    -- C0 + 3
+  (SP ⟶ GR, w!"\\operatorname{Cay}", w!"Leanify.Types.mulCayleyOf", [cls 0]),                             -- C0 + 4
+  (SP ⟶ GR, w!"\\operatorname{Cay}^{+}", w!"Leanify.Types.addCayleyOf", [cls 6]),                         -- C0 + 5
+  (SP ⟶ GR, w!"\\operatorname{Circ}", w!"Leanify.Types.circulantGraphOf", [cls 168]),                     -- C0 + 6
+  (cls 181 Q ⟶ MAT, w!"L", w!"Leanify.Types.lapMatrixOf", [cls 10, cls 182 Q, cls 183 Q]),                -- C0 + 7
+  (cls 181 Q ⟶ MAT, w!"D", w!"Leanify.Types.degMatrixOf", [cls 10, cls 182 Q, cls 183 Q]),                -- C0 + 8
+  (GR ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{CompleteBetween}", w!"Leanify.Types.IsCompleteBetweenOf", []), -- C0 + 9
+  (GR ⟶ SP ⟶ SP ⟶ GR, w!"\\operatorname{between}", w!"Leanify.Types.betweenOf", []),                     -- C0 + 10
+  (GR ⟶ P ⟶ GR, w!"\\operatorname{del}", w!"Leanify.Types.deleteIncidenceSetOf", []),                    -- C0 + 11
+  (GR ⟶ .prop, w!"\\operatorname{LocallyLinear}", w!"Leanify.Types.LocallyLinearOf", []),                 -- C0 + 12
+  (GR ⟶ .prop, w!"\\operatorname{EdgeDisjointTriangles}", w!"Leanify.Types.EdgeDisjointTrianglesOf", []), -- C0 + 13
+  (GR ⟶ .real ⟶ .prop, w!"\\operatorname{EdgeConnected}", w!"Leanify.Types.IsEdgeConnectedOf", []),      -- C0 + 14
+  (GR ⟶ .real ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{EdgeReachable}", w!"Leanify.Types.IsEdgeReachableOf", []), -- C0 + 15
+  (GR ⟶ SP, w!"\\operatorname{UV}", w!"Leanify.Types.universalVertsOf", []),                              -- C0 + 16
+  (GR ⟶ SP, w!"\\operatorname{center}", w!"Leanify.Types.graphCenterOf", []),                             -- C0 + 17
+  (PQ ⟶ cls 181 Q ⟶ GR, w!"\\operatorname{comap}", w!"Leanify.Types.comapGraphOf", []),                  -- C0 + 18
+  -- (square matrices over a ring, indexed by a finite index set)
+  (MAT ⟶ .prop, w!"\\operatorname{AdjMatrix}", w!"Leanify.Types.IsAdjMatrixOf", [cls 10]),                -- C0 + 19
+  (MAT ⟶ MAT, w!"\\operatorname{compl}", w!"Leanify.Types.complMatOf", [cls 10]),                         -- C0 + 20
+  (MAT ⟶ POL, w!"\\chi^{\\mathrm{rev}}", w!"Leanify.Types.charpolyRevOf", [cls 11, cls 182 Q, cls 183 Q]), -- C0 + 21
+  (MAT ⟶ P, w!"\\operatorname{disc}", w!"Leanify.Types.discrMatOf", [cls 11, cls 182 Q, cls 183 Q]),      -- C0 + 22
+  (MAT ⟶ .prop, w!"\\operatorname{Hadamard}", w!"Leanify.Types.IsHadamardMat", [cls 10, cls 93, cls 182 Q, cls 183 Q]), -- C0 + 23
+  (MAT ⟶ .prop, w!"\\operatorname{TU}", w!"Leanify.Types.IsTotallyUnimodularMat", [cls 11]),              -- C0 + 24
+  (MAT ⟶ .prop, w!"\\operatorname{Irreducible}", w!"Leanify.Types.IsIrreducibleMat", [cls 10, cls 34]),   -- C0 + 25
+  (MAT ⟶ .prop, w!"\\operatorname{Primitive}", w!"Leanify.Types.IsPrimitiveMat", [cls 10, cls 34, cls 182 Q, cls 183 Q]), -- C0 + 26
+  (MAT ⟶ .prop, w!"\\operatorname{OrthRows}", w!"Leanify.Types.HasOrthogonalRowsMat", [cls 10, cls 182 Q]), -- C0 + 27
+  (MAT ⟶ .prop, w!"\\operatorname{OrthCols}", w!"Leanify.Types.HasOrthogonalColsMat", [cls 10, cls 182 Q]), -- C0 + 28
+  (Q ⟶ Q ⟶ MAT, w!"\\operatorname{swap}", w!"Leanify.Types.swapMatOf", [cls 10, cls 183 Q]),             -- C0 + 29
+  (P ⟶ Q ⟶ Q ⟶ MAT, w!"T_{#2#3}(#1)", w!"Leanify.Types.transvectionOf", [cls 11, cls 183 Q]),           -- C0 + 30
+  -- (polynomials over a ring)
+  (POL ⟶ POL, w!"\\operatorname{eraseLead}", w!"Leanify.Types.eraseLeadOf", [cls 10]),                    -- C0 + 31
+  (POL ⟶ POL, w!"\\operatorname{divX}", w!"Leanify.Types.divXOf", [cls 10]),                              -- C0 + 32
+  (POL ⟶ .real ⟶ POL, w!"\\operatorname{erase}", w!"Leanify.Types.erasePolyOf", [cls 10]),               -- C0 + 33
+  (POL ⟶ .real ⟶ P ⟶ POL, w!"\\operatorname{update}", w!"Leanify.Types.updatePolyOf", [cls 10]),        -- C0 + 34
+  (POL ⟶ .real ⟶ POL, w!"\\operatorname{reflect}", w!"Leanify.Types.reflectPolyOf", [cls 10]),           -- C0 + 35
+  (POL ⟶ .real ⟶ POL, w!"\\operatorname{contract}", w!"Leanify.Types.contractPolyOf", [cls 11]),         -- C0 + 36
+  (POL ⟶ .prop, w!"\\operatorname{TrailingMonic}", w!"Leanify.Types.IsTrailingMonicPoly", [cls 10]),      -- C0 + 37
+  (POL ⟶ P, w!"\\operatorname{nextCoeffUp}", w!"Leanify.Types.nextCoeffUpOf", [cls 10]),                  -- C0 + 38
+  (POL ⟶ POL ⟶ POL, w!"\\operatorname{cancelLeads}", w!"Leanify.Types.cancelLeadsOf", [cls 10]),         -- C0 + 39
+  (POL ⟶ P, w!"\\operatorname{disc}", w!"Leanify.Types.discrPolyOf", [cls 11]),                           -- C0 + 40
+  (cls 180 Q ⟶ SP, w!"\\operatorname{rootSet}", w!"Leanify.Types.rootSetOf", [cls 11 Q, cls 12, clsOver 37 Q]), -- C0 + 41
+  (P ⟶ cls 180 Q, w!"\\operatorname{ann}", w!"Leanify.Types.annIdealGeneratorOf", [cls 12 Q, cls 10, clsOver 37 Q]), -- C0 + 42
+  (POL ⟶ POL, w!"\\operatorname{factor}", w!"Leanify.Types.factorPolyOf", [cls 12]),                      -- C0 + 43
+  (.real ⟶ P ⟶ SP, w!"\\operatorname{nthRoots}", w!"Leanify.Types.nthRootsSetOf", [cls 12]),            -- C0 + 44
+  (POL ⟶ SP, w!"\\operatorname{coeffs}", w!"Leanify.Types.coeffsSetOf", [cls 10]),                        -- C0 + 45
+  (POL ⟶ .real, w!"\\operatorname{supNorm}", w!"Leanify.Types.supNormPolyOf", [cls 199]),                 -- C0 + 46
+  (.real ⟶ .real ⟶ POL, w!"\\operatorname{bernstein}", w!"Leanify.Types.bernsteinOf", [cls 11]),         -- C0 + 47
+  (.real ⟶ POL, w!"\\operatorname{C}", w!"Leanify.Types.vietaLucasOf", [cls 11]),                         -- C0 + 48
+  (.real ⟶ POL, w!"\\operatorname{S}", w!"Leanify.Types.vietaFibonacciOf", [cls 11]),                     -- C0 + 49
+  (POL ⟶ POL ⟶ POL, w!"\\operatorname{quo}", w!"Leanify.Types.fieldDivPolyOf", [cls 12]),                -- C0 + 50
+  (POL ⟶ POL ⟶ POL, w!"\\operatorname{rem}", w!"Leanify.Types.fieldModPolyOf", [cls 12]),               -- C0 + 51
+  (MAT ⟶ .prop, w!"\\operatorname{SeparatingLeft}", w!"Leanify.Types.SeparatingLeftMat", [cls 10, cls 182 Q]), -- C0 + 52
+  (MAT ⟶ .prop, w!"\\operatorname{SeparatingRight}", w!"Leanify.Types.SeparatingRightMat", [cls 10, cls 182 Q]), -- C0 + 53
+  (.real ⟶ .real ⟶ P ⟶ POL, w!"\\operatorname{dickson}", w!"Leanify.Types.dicksonOf", [cls 11])]         -- C0 + 54
 -- «SegE: nouns of types»
 def kinds : List Noun := []
 -- «SegE: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  kindAdj phrase!"stably finite" (K0 + 0) "of a ring: in every ring of square matrices over it, a one-sided inverse is two-sided (Mathlib `IsStablyFiniteRing`)"]
 -- «SegE: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  { sing := phrase!"adjacency matrix", plural := phrase!"adjacency matrices", ty := MAT,
+    pred := close (lamT MAT (fun _ => tt) fun a => app (lift (.constAt (C0 + 19) [P, Q])) a),
+    doc := "of a square matrix: symmetric, with entries `0` and `1` and zeros on the diagonal (Mathlib `Matrix.IsAdjMatrix`)" }]
 -- «SegE: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  { phrase := phrase!"complete between $v$ and $v$", prenominal := false, ty := GR,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT SP (fun _ => tt) fun b => lamT GR (fun _ => tt) fun g => app2 (k1 (C0 + 9) g) a b,
+    doc := "of a simple graph and two sets of vertices: every vertex of the one is adjacent to every vertex of the other (Mathlib `SimpleGraph.IsCompleteBetween`)" },
+  { phrase := phrase!"locally linear", prenominal := true, ty := GR,
+    pred := close <| lamT GR (fun _ => tt) (k1 (C0 + 12)),
+    doc := "of a simple graph: every edge is in exactly one triangle (Mathlib `SimpleGraph.LocallyLinear`)" },
+  { phrase := phrase!"with edge-disjoint triangles", prenominal := false, ty := GR,
+    pred := close <| lamT GR (fun _ => tt) (k1 (C0 + 13)),
+    doc := "of a simple graph: any two triangles share at most one vertex (Mathlib `SimpleGraph.EdgeDisjointTriangles`)" },
+  { phrase := phrase!"$v$-edge-connected", prenominal := true, ty := GR,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT GR (fun _ => tt) fun g => k2 (C0 + 14) g n,
+    doc := "of a simple graph, for a natural number `k`: any two vertices stay reachable after removing fewer than `k` edges (Mathlib `SimpleGraph.IsEdgeConnected`)" },
+  { phrase := phrase!"$v$-edge-reachable from $v$ in $v$", prenominal := false, ty := P,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT P (fun _ => tt) fun v => lamT GR (fun _ => tt) fun g => lamT P (fun _ => tt) fun u => app2 (k2 (C0 + 15) g n) u v,
+    doc := "of two vertices of a simple graph, for a natural number `k`: they stay reachable from each other after removing fewer than `k` edges (Mathlib `SimpleGraph.IsEdgeReachable`)" },
+  { phrase := phrase!"Hadamard", prenominal := true, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 23) [P, Q])) a),
+    doc := "of a square matrix over a star ring: its entries are unitary and `A A^* = A^* A = n` (Mathlib `Matrix.IsHadamard`)" },
+  { phrase := phrase!"totally unimodular", prenominal := true, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 24) [P, Q])) a),
+    doc := "of a matrix over a commutative ring: every square submatrix has determinant `0`, `1` or `-1` (Mathlib `Matrix.IsTotallyUnimodular`)" },
+  { phrase := phrase!"irreducible", prenominal := true, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 25) [P, Q])) a),
+    doc := "of a square matrix over a linearly ordered ring: its entries are nonnegative and the directed graph of its positive entries is strongly connected (Mathlib `Matrix.IsIrreducible`)" },
+  { phrase := phrase!"primitive", prenominal := true, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 26) [P, Q])) a),
+    doc := "of a square matrix over a linearly ordered ring: its entries are nonnegative and some power of it has only positive entries (Mathlib `Matrix.IsPrimitive`)" },
+  { phrase := phrase!"with orthogonal rows", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 27) [P, Q])) a),
+    doc := "of a square matrix: the dot product of any two distinct rows is `0` (Mathlib `Matrix.HasOrthogonalRows`)" },
+  { phrase := phrase!"with orthogonal columns", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 28) [P, Q])) a),
+    doc := "of a square matrix: the dot product of any two distinct columns is `0` (Mathlib `Matrix.HasOrthogonalCols`)" },
+  { phrase := phrase!"left-separating", prenominal := true, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 52) [P, Q])) a),
+    doc := "of a square matrix: only the zero vector `v` has `v A w = 0` for all `w` (Mathlib `Matrix.SeparatingLeft`)" },
+  { phrase := phrase!"right-separating", prenominal := true, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 53) [P, Q])) a),
+    doc := "of a square matrix: only the zero vector `w` has `v A w = 0` for all `v` (Mathlib `Matrix.SeparatingRight`)" },
+  { phrase := phrase!"trailing monic", prenominal := true, ty := POL,
+    pred := close <| lamT POL (fun _ => tt) (k1 (C0 + 37)),
+    doc := "of a polynomial: its trailing coefficient is `1` (Mathlib `Polynomial.TrailingMonic`)" }]
 -- «SegE: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"support of $v$", ty := GR ⟶ SP,
+    value := .constAt (C0 + 0) [P],
+    doc := "of a simple graph: the vertices with a neighbour (Mathlib `SimpleGraph.support`)" },
+  { name := phrase!"graph with the single edge from $v$ to $v$", ty := P ⟶ P ⟶ GR,
+    value := .constAt (C0 + 1) [P],
+    doc := "the simple graph with one edge, between the two vertices, and none where they are equal (Mathlib `SimpleGraph.edge`)" },
+  { name := phrase!"empty graph on $v$", ty := SP ⟶ GR,
+    value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 2),
+    doc := "on a type: no two vertices are adjacent (Mathlib `SimpleGraph.emptyGraph V`, `⊥`)" },
+  { name := phrase!"Hasse diagram of $v$", ty := SP ⟶ GR,
+    value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 3),
+    doc := "of an ordered set: two elements are adjacent where one covers the other (Mathlib `SimpleGraph.hasse`)" },
+  { name := phrase!"Cayley graph of $v$", ty := SP ⟶ GR,
+    value := .constAt (C0 + 4) [P],
+    doc := "of a set of generators in a set with a multiplication: `u` and `v` are adjacent where `u g = v` or `v g = u` for a generator `g` (Mathlib `SimpleGraph.mulCayley`)" },
+  { name := phrase!"additive Cayley graph of $v$", ty := SP ⟶ GR,
+    value := .constAt (C0 + 5) [P],
+    doc := "the same for an addition (Mathlib `SimpleGraph.addCayley`)" },
+  { name := phrase!"circulant graph of $v$", ty := SP ⟶ GR,
+    value := .constAt (C0 + 6) [P],
+    doc := "of a set of jumps in an additive group: `u` and `v` are adjacent where `u - v` or `v - u` is a jump (Mathlib `SimpleGraph.circulantGraph`)" },
+  { name := phrase!"Laplacian matrix of $v$ over $v$", ty := cls 181 Q ⟶ SP ⟶ MAT,
+    value := close <| lamT (cls 181 Q) (fun _ => tt) fun g => lamT SP (fun _ => tt) fun _ => app (lift (.constAt (C0 + 7) [P, Q])) g,
+    doc := "of a simple graph on a finite index set, over a ring: the degree matrix minus the adjacency matrix (Mathlib `SimpleGraph.lapMatrix`)" },
+  { name := phrase!"degree matrix of $v$ over $v$", ty := cls 181 Q ⟶ SP ⟶ MAT,
+    value := close <| lamT (cls 181 Q) (fun _ => tt) fun g => lamT SP (fun _ => tt) fun _ => app (lift (.constAt (C0 + 8) [P, Q])) g,
+    doc := "of a simple graph on a finite index set, over a ring: the diagonal matrix of the degrees of the vertices (Mathlib `SimpleGraph.degMatrix`)" },
+  { name := phrase!"subgraph of $v$ between $v$ and $v$", ty := GR ⟶ SP ⟶ SP ⟶ GR,
+    value := .constAt (C0 + 10) [P],
+    doc := "of a simple graph and two sets of vertices: the graph of its edges with one end in each set (Mathlib `SimpleGraph.between`)" },
+  { name := phrase!"graph obtained from $v$ by deleting the edges at $v$", ty := GR ⟶ P ⟶ GR,
+    value := .constAt (C0 + 11) [P],
+    doc := "of a simple graph and a vertex (Mathlib `SimpleGraph.deleteIncidenceSet`)" },
+  { name := phrase!"set of universal vertices of $v$", ty := GR ⟶ SP,
+    value := .constAt (C0 + 16) [P],
+    doc := "of a simple graph: the vertices adjacent to every other vertex (Mathlib `SimpleGraph.universalVerts`)" },
+  { name := phrase!"center of $v$", ty := GR ⟶ SP,
+    value := .constAt (C0 + 17) [P],
+    doc := "of a simple graph: the vertices whose eccentricity is the radius (Mathlib `SimpleGraph.center`)" },
+  { name := phrase!"pullback of $v$ along $v$", ty := cls 181 Q ⟶ PQ ⟶ GR,
+    value := close <| lamT (cls 181 Q) (fun _ => tt) fun g => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 18) [P, Q])) f g,
+    doc := "of a simple graph along a map into its vertices: `u` and `v` are adjacent where `f(u)` and `f(v)` are (Mathlib `SimpleGraph.comap`)" },
+  { name := phrase!"complement of $v$", ty := MAT ⟶ MAT,
+    value := .constAt (C0 + 20) [P, Q],
+    doc := "of a square matrix of zeros and ones: `1` off the diagonal where the matrix has `0`, and `0` elsewhere (Mathlib `Matrix.compl`)" },
+  { name := phrase!"reverse characteristic polynomial of $v$", ty := MAT ⟶ POL,
+    value := .constAt (C0 + 21) [P, Q],
+    doc := "of a square matrix over a commutative ring: `det(1 - X A)`, the reverse of the characteristic polynomial (Mathlib `Matrix.charpolyRev`)" },
+  { name := phrase!"discriminant of $v$", ty := MAT ⟶ P,
+    value := .constAt (C0 + 22) [P, Q],
+    doc := "of a square matrix over a commutative ring: the discriminant of its characteristic polynomial (Mathlib `Matrix.discr`)" },
+  { name := phrase!"swap matrix of $v$ and $v$ over $v$", ty := Q ⟶ Q ⟶ SP ⟶ MAT,
+    value := close <| lamT Q (fun _ => tt) fun i => lamT Q (fun _ => tt) fun j => lamT SP (fun _ => tt) fun _ => app2 (lift (.constAt (C0 + 29) [P, Q])) i j,
+    doc := "the identity matrix with the two rows exchanged (Mathlib `Matrix.swap R i j`)" },
+  { name := phrase!"transvection matrix with $v$ in row $v$ and column $v$", ty := P ⟶ Q ⟶ Q ⟶ MAT,
+    value := .constAt (C0 + 30) [P, Q],
+    doc := "the identity matrix plus the single-entry matrix (Mathlib `Matrix.transvection i j c`)" },
+  { name := phrase!"polynomial obtained from $v$ by erasing its leading term", ty := POL ⟶ POL,
+    value := .constAt (C0 + 31) [P],
+    doc := "(Mathlib `Polynomial.eraseLead`)" },
+  { name := phrase!"quotient of $v$ by the indeterminate", ty := POL ⟶ POL,
+    value := .constAt (C0 + 32) [P],
+    doc := "of a polynomial: its coefficients shifted down by one degree, the constant coefficient dropped (Mathlib `Polynomial.divX`)" },
+  { name := phrase!"polynomial obtained from $v$ by erasing the coefficient of degree $v$", ty := POL ⟶ .real ⟶ POL,
+    value := .constAt (C0 + 33) [P],
+    doc := "(Mathlib `Polynomial.erase n f`)" },
+  { name := phrase!"polynomial obtained from $v$ by replacing the coefficient of degree $v$ with $v$", ty := POL ⟶ .real ⟶ P ⟶ POL,
+    value := .constAt (C0 + 34) [P],
+    doc := "(Mathlib `Polynomial.update f n a`)" },
+  { name := phrase!"reflection of $v$ about degree $v$", ty := POL ⟶ .real ⟶ POL,
+    value := .constAt (C0 + 35) [P],
+    doc := "of a polynomial and a natural number `N`: the coefficient of degree `i ≤ N` moves to degree `N - i` (Mathlib `Polynomial.reflect N f`)" },
+  { name := phrase!"contraction of $v$ by $v$", ty := POL ⟶ .real ⟶ POL,
+    value := .constAt (C0 + 36) [P],
+    doc := "of a polynomial and a natural number `p`: the polynomial whose coefficient of degree `n` is that of degree `n p` (Mathlib `Polynomial.contract p f`)" },
+  { name := phrase!"second lowest coefficient of $v$", ty := POL ⟶ P,
+    value := .constAt (C0 + 38) [P],
+    doc := "of a polynomial: the coefficient one degree above the trailing one, `0` for a constant (Mathlib `Polynomial.nextCoeffUp`)" },
+  { name := phrase!"cancellation of the leading terms of $v$ and $v$", ty := POL ⟶ POL ⟶ POL,
+    value := .constAt (C0 + 39) [P],
+    doc := "of two polynomials: both multiplied by monomials to the same leading term, then subtracted (Mathlib `Polynomial.cancelLeads`)" },
+  { name := phrase!"discriminant of $v$", ty := POL ⟶ P,
+    value := .constAt (C0 + 40) [P],
+    doc := "of a polynomial over a commutative ring (Mathlib `Polynomial.discr`)" },
+  { name := phrase!"set of roots of $v$ in $v$", ty := cls 180 Q ⟶ SP ⟶ SP,
+    value := close <| lamT (cls 180 Q) (fun _ => tt) fun f => lamT SP (fun _ => tt) fun _ => app (lift (.constAt (C0 + 41) [P, Q])) f,
+    doc := "of a polynomial over a commutative ring, in a field that is an algebra over it (Mathlib `Polynomial.rootSet f L`)" },
+  { name := phrase!"monic generator of the annihilating ideal of $v$ over $v$", ty := P ⟶ SQ ⟶ cls 180 Q,
+    value := close <| lamT P (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun _ => app (lift (.constAt (C0 + 42) [P, Q])) a,
+    doc := "of an element of an algebra over a field: the monic generator of the ideal of the polynomials that vanish at it (Mathlib `Polynomial.annIdealGenerator`)" },
+  { name := phrase!"distinguished irreducible factor of $v$", ty := POL ⟶ POL,
+    value := .constAt (C0 + 43) [P],
+    doc := "of a polynomial over a field: an irreducible factor of it, chosen once, `X` where it has none (Mathlib `Polynomial.factor`)" },
+  { name := phrase!"set of $v$th roots of $v$", ty := .real ⟶ P ⟶ SP,
+    value := .constAt (C0 + 44) [P],
+    doc := "of an element of a field: the `x` with `x^n = a` (Mathlib `Polynomial.nthRootsFinset n a`, as a set)" },
+  { name := phrase!"set of coefficients of $v$", ty := POL ⟶ SP,
+    value := .constAt (C0 + 45) [P],
+    doc := "of a polynomial: its nonzero coefficients (Mathlib `Polynomial.coeffs`, as a set)" },
+  { name := phrase!"supremum norm of $v$", ty := POL ⟶ .real,
+    value := .constAt (C0 + 46) [P],
+    doc := "of a polynomial over a seminormed ring: the largest norm of a coefficient, its naive height (Mathlib `Polynomial.supNorm`)" },
+  { name := phrase!"Bernstein polynomial of degree $v$ and index $v$ over $v$", ty := .real ⟶ .real ⟶ SP ⟶ POL,
+    value := close <| lamT .real (fun _ => tt) fun n => lamT .real (fun _ => tt) fun m => lamT SP (fun _ => tt) fun _ => k2 (C0 + 47) n m,
+    doc := "`\\binom{n}{k} X^k (1 - X)^{n-k}` over a commutative ring (Mathlib `bernsteinPolynomial R n k`)" },
+  { name := phrase!"$v$th rescaled Chebyshev polynomial of the first kind over $v$", ty := .real ⟶ SP ⟶ POL,
+    value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 (C0 + 48) n,
+    doc := "the Vieta-Lucas polynomial `C_n`, with `C_n(2x) = 2 T_n(x)`, for an integer `n` (Mathlib `Polynomial.Chebyshev.C R n`)" },
+  { name := phrase!"$v$th rescaled Chebyshev polynomial of the second kind over $v$", ty := .real ⟶ SP ⟶ POL,
+    value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 (C0 + 49) n,
+    doc := "the Vieta-Fibonacci polynomial `S_n`, with `S_n(2x) = U_n(x)`, for an integer `n` (Mathlib `Polynomial.Chebyshev.S R n`)" },
+  { name := phrase!"$v$th Dickson polynomial of kind $v$ with parameter $v$", ty := .real ⟶ .real ⟶ P ⟶ POL,
+    value := .constAt (C0 + 54) [P],
+    doc := "over a commutative ring, for natural numbers `n` and `k` (Mathlib `Polynomial.dickson k a n`)" },
+  { name := phrase!"Euclidean quotient of $v$ by $v$", ty := POL ⟶ POL ⟶ POL,
+    value := .constAt (C0 + 50) [P],
+    doc := "of two polynomials over a field (Mathlib `f / g`, `Polynomial.div`)" },
+  { name := phrase!"Euclidean remainder of $v$ by $v$", ty := POL ⟶ POL ⟶ POL,
+    value := .constAt (C0 + 51) [P],
+    doc := "of two polynomials over a field (Mathlib `f % g`, `Polynomial.mod`)" }]
 -- «SegE: notations»
 def methods : List Method := []
 end SegE

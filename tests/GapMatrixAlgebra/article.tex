@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): square matrices over a ring of the article: the complement of an adjacency matrix, the reverse characteristic polynomial, the discriminant, Hadamard, totally unimodular, irreducible and primitive matrices, orthogonal rows, separating matrices, swap and transvection matrices, stably finite rings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Square matrices: more notions}
+
+\begin{lemma}\label{mat-compl}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is symmetric, then the complement of $A$ is an adjacency matrix.
+\end{lemma}
+
+\begin{lemma}\label{mat-charpoly-rev}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Then the reverse of the characteristic polynomial of $A$ equals the reverse characteristic polynomial of $A$.
+\end{lemma}
+
+\begin{lemma}\label{mat-discr}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Then the discriminant of $A$ equals the discriminant of the characteristic polynomial of $A$.
+\end{lemma}
+
+\begin{lemma}\label{mat-hadamard}
+Let $R$ be a commutative star ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is Hadamard, then the transpose of $A$ is Hadamard.
+\end{lemma}
+
+\begin{lemma}\label{mat-totally-unimodular}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is totally unimodular, then the transpose of $A$ is totally unimodular.
+\end{lemma}
+
+\begin{lemma}\label{mat-primitive}
+Let $K$ be an ordered field, let $I$ be a finite index set and let $A$ be a square matrix over $K$ indexed by $I$. If $A$ is primitive, then $A$ is irreducible.
+\end{lemma}
+
+\begin{lemma}\label{mat-orthogonal-rows}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ has orthogonal rows, then $A^\top$ has orthogonal columns.
+\end{lemma}
+
+\begin{lemma}\label{mat-separating}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A^\top$ is left-separating, then $A$ is right-separating.
+\end{lemma}
+
+\begin{lemma}\label{mat-swap}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $i,j\in I$. Then the swap matrix of $i$ and $j$ over $R$ equals the swap matrix of $j$ and $i$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{mat-transvection}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $i,j\in I$ with $i\ne j$ and let $c\in R$. Then the determinant of the transvection matrix with $c$ in row $i$ and column $j$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{ring-stably-finite}
+Let $R$ be a finite ring. Then $R$ is stably finite.
+\end{lemma}
+
+\end{document}

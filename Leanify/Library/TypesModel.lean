@@ -442,6 +442,41 @@ import Mathlib.FieldTheory.SeparableDegree
 import Mathlib.FieldTheory.SeparableClosure
 -- (the imports of segment D are written above this line; nothing else is written here)
 -- «SegE: imports» (after this line)
+import Mathlib.Combinatorics.SimpleGraph.Hasse
+import Mathlib.Combinatorics.SimpleGraph.Cayley
+import Mathlib.Combinatorics.SimpleGraph.Circulant
+import Mathlib.Combinatorics.SimpleGraph.LapMatrix
+import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Basic
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
+import Mathlib.Combinatorics.SimpleGraph.UniversalVerts
+import Mathlib.Combinatorics.SimpleGraph.Diam
+import Mathlib.Combinatorics.SimpleGraph.Maps
+import Mathlib.Combinatorics.SimpleGraph.Operations
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Disc
+import Mathlib.LinearAlgebra.Matrix.HadamardMatrix
+import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
+import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
+import Mathlib.LinearAlgebra.Matrix.Orthogonal
+import Mathlib.LinearAlgebra.Matrix.Swap
+import Mathlib.LinearAlgebra.Matrix.Transvection
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Algebra.Polynomial.EraseLead
+import Mathlib.Algebra.Polynomial.Inductions
+import Mathlib.Algebra.Polynomial.Reverse
+import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.Algebra.Polynomial.CancelLeads
+import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Polynomial.FieldDivision
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.RingTheory.Polynomial.Bernstein
+import Mathlib.RingTheory.Polynomial.Chebyshev
+import Mathlib.LinearAlgebra.AnnihilatingPolynomial
+import Mathlib.FieldTheory.SplittingField.Construction
+import Mathlib.Analysis.Polynomial.Norm
+import Mathlib.RingTheory.Polynomial.Dickson
 -- (the imports of segment E are written above this line; nothing else is written here)
 
 /-! # The meaning of the field `types`
@@ -1408,6 +1443,75 @@ abbrev IsIntegrallyClosedInOf (α β : Type) [CommRing α] [CommRing β] [Algebr
 
 /-! #### Segment E -/
 -- «SegE: meanings» (after this line)
+
+/-! Simple graphs on a type of the article (segment E, round 2). -/
+
+abbrev graphSupportOf (G : SimpleGraph α) : α → Prop := G.support
+abbrev edgeGraphOf (s t : α) : SimpleGraph α := SimpleGraph.edge s t
+abbrev emptyGraphOf : SimpleGraph α := SimpleGraph.emptyGraph α
+abbrev hasseOf [Preorder α] : SimpleGraph α := SimpleGraph.hasse α
+abbrev mulCayleyOf [Mul α] (s : α → Prop) : SimpleGraph α := SimpleGraph.mulCayley s
+abbrev addCayleyOf [Add α] (s : α → Prop) : SimpleGraph α := SimpleGraph.addCayley s
+abbrev circulantGraphOf [AddGroup α] (s : α → Prop) : SimpleGraph α := SimpleGraph.circulantGraph s
+open Classical in
+noncomputable abbrev lapMatrixOf [Ring α] [Fintype β] [DecidableEq β] (G : SimpleGraph β) : SqMatrix β α := G.lapMatrix α
+open Classical in
+noncomputable abbrev degMatrixOf [Ring α] [Fintype β] [DecidableEq β] (G : SimpleGraph β) : SqMatrix β α := G.degMatrix α
+abbrev IsCompleteBetweenOf (G : SimpleGraph α) (s t : α → Prop) : Prop := G.IsCompleteBetween s t
+abbrev betweenOf (G : SimpleGraph α) (s t : α → Prop) : SimpleGraph α := G.between s t
+abbrev deleteIncidenceSetOf (G : SimpleGraph α) (x : α) : SimpleGraph α := G.deleteIncidenceSet x
+abbrev LocallyLinearOf (G : SimpleGraph α) : Prop := G.LocallyLinear
+abbrev EdgeDisjointTrianglesOf (G : SimpleGraph α) : Prop := G.EdgeDisjointTriangles
+abbrev IsEdgeConnectedOf (G : SimpleGraph α) (k : ℝ) : Prop := G.IsEdgeConnected ⌊k⌋₊
+abbrev IsEdgeReachableOf (G : SimpleGraph α) (k : ℝ) (u v : α) : Prop := G.IsEdgeReachable ⌊k⌋₊ u v
+abbrev universalVertsOf (G : SimpleGraph α) : α → Prop := G.universalVerts
+noncomputable abbrev graphCenterOf (G : SimpleGraph α) : α → Prop := G.center
+abbrev comapGraphOf (f : α → β) (G : SimpleGraph β) : SimpleGraph α := G.comap f
+
+/-! Square matrices over a ring, indexed by a finite index set (segment E, round 2). -/
+
+abbrev IsAdjMatrixOf [Ring α] (A : SqMatrix β α) : Prop := Matrix.IsAdjMatrix A
+open Classical in
+noncomputable abbrev complMatOf [Ring α] (A : SqMatrix β α) : SqMatrix β α := Matrix.compl A
+noncomputable abbrev charpolyRevOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Polynomial α := Matrix.charpolyRev A
+noncomputable abbrev discrMatOf [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : α := Matrix.discr A
+abbrev IsHadamardMat [Ring α] [StarRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := Matrix.IsHadamard A
+abbrev IsTotallyUnimodularMat [CommRing α] (A : SqMatrix β α) : Prop := Matrix.IsTotallyUnimodular A
+abbrev IsIrreducibleMat [Ring α] [LinearOrder α] (A : SqMatrix β α) : Prop := Matrix.IsIrreducible A
+abbrev IsPrimitiveMat [Ring α] [LinearOrder α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := Matrix.IsPrimitive A
+abbrev HasOrthogonalRowsMat [Ring α] [Fintype β] (A : SqMatrix β α) : Prop := Matrix.HasOrthogonalRows A
+abbrev HasOrthogonalColsMat [Ring α] [Fintype β] (A : SqMatrix β α) : Prop := Matrix.HasOrthogonalCols A
+abbrev swapMatOf [Ring α] [DecidableEq β] (i j : β) : SqMatrix β α := Matrix.swap α i j
+abbrev SeparatingLeftMat [Ring α] [Fintype β] (A : SqMatrix β α) : Prop := Matrix.SeparatingLeft A
+abbrev SeparatingRightMat [Ring α] [Fintype β] (A : SqMatrix β α) : Prop := Matrix.SeparatingRight A
+abbrev transvectionOf [CommRing α] [DecidableEq β] (c : α) (i j : β) : SqMatrix β α := Matrix.transvection i j c
+
+/-! Polynomials over a ring (segment E, round 2). -/
+
+noncomputable abbrev eraseLeadOf [Ring α] (f : Polynomial α) : Polynomial α := f.eraseLead
+noncomputable abbrev divXOf [Ring α] (f : Polynomial α) : Polynomial α := f.divX
+noncomputable abbrev erasePolyOf [Ring α] (f : Polynomial α) (n : ℝ) : Polynomial α := f.erase ⌊n⌋₊
+noncomputable abbrev updatePolyOf [Ring α] (f : Polynomial α) (n : ℝ) (a : α) : Polynomial α := f.update ⌊n⌋₊ a
+noncomputable abbrev reflectPolyOf [Ring α] (f : Polynomial α) (n : ℝ) : Polynomial α := Polynomial.reflect ⌊n⌋₊ f
+noncomputable abbrev contractPolyOf [CommRing α] (f : Polynomial α) (p : ℝ) : Polynomial α := Polynomial.contract ⌊p⌋₊ f
+abbrev IsTrailingMonicPoly [Ring α] (f : Polynomial α) : Prop := f.TrailingMonic
+noncomputable abbrev nextCoeffUpOf [Ring α] (f : Polynomial α) : α := f.nextCoeffUp
+noncomputable abbrev cancelLeadsOf [Ring α] (f g : Polynomial α) : Polynomial α := f.cancelLeads g
+noncomputable abbrev discrPolyOf [CommRing α] (f : Polynomial α) : α := f.discr
+noncomputable abbrev rootSetOf (β : Type) [CommRing β] [Field α] [Algebra β α] (f : Polynomial β) : α → Prop := f.rootSet α
+noncomputable abbrev annIdealGeneratorOf (β : Type) [Field β] [Ring α] [Algebra β α] (a : α) : Polynomial β :=
+  Polynomial.annIdealGenerator β a
+noncomputable abbrev factorPolyOf [Field α] (f : Polynomial α) : Polynomial α := Polynomial.factor f
+noncomputable abbrev nthRootsSetOf [Field α] (n : ℝ) (a : α) : α → Prop :=
+  fun x => x ∈ Polynomial.nthRootsFinset ⌊n⌋₊ a
+noncomputable abbrev coeffsSetOf [Ring α] (f : Polynomial α) : α → Prop := fun a => a ∈ f.coeffs
+noncomputable abbrev supNormPolyOf [SeminormedRing α] (f : Polynomial α) : ℝ := f.supNorm
+noncomputable abbrev bernsteinOf [CommRing α] (n k : ℝ) : Polynomial α := bernsteinPolynomial α ⌊n⌋₊ ⌊k⌋₊
+noncomputable abbrev vietaLucasOf [CommRing α] (n : ℝ) : Polynomial α := Polynomial.Chebyshev.C α ⌊n⌋
+noncomputable abbrev vietaFibonacciOf [CommRing α] (n : ℝ) : Polynomial α := Polynomial.Chebyshev.S α ⌊n⌋
+noncomputable abbrev dicksonOf [CommRing α] (n k : ℝ) (a : α) : Polynomial α := Polynomial.dickson ⌊k⌋₊ a ⌊n⌋₊
+noncomputable abbrev fieldDivPolyOf [Field α] (f g : Polynomial α) : Polynomial α := f / g
+noncomputable abbrev fieldModPolyOf [Field α] (f g : Polynomial α) : Polynomial α := f % g
 
 -- (end of segment E)
 

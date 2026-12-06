@@ -1,0 +1,95 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): polynomials over a ring of the article: erasing and replacing coefficients, the quotient by the indeterminate, reflection and contraction, trailing monic polynomials, the cancellation of leading terms, root sets, the annihilating polynomial, the sets of coefficients and of roots of an element, the supremum norm, Bernstein, Chebyshev and Dickson polynomials, Euclidean division over a field.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Polynomials: more notions}
+
+\begin{lemma}\label{poly-erase-lead}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Then the degree of the polynomial obtained from $f$ by erasing its leading term is at most the degree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-divx}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Then the degree of the quotient of $f$ by the indeterminate is at most the degree of $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-erase}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Let $n\ge0$ be an integer. Then the $n$th coefficient of the polynomial obtained from $f$ by erasing the coefficient of degree $n$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{poly-update}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Let $n\ge0$ be an integer and let $a\in R$. Then the $n$th coefficient of the polynomial obtained from $f$ by replacing the coefficient of degree $n$ with $a$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{poly-reflect}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Let $n\ge0$ be an integer. Then the reflection of $f+g$ about degree $n$ equals the reflection of $f$ about degree $n$ plus the reflection of $g$ about degree $n$.
+\end{lemma}
+
+\begin{lemma}\label{poly-contract}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Then the contraction of $f$ by $1$ equals $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-trailing-monic}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. If $f$ is trailing monic, then the trailing coefficient of $f$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{poly-next-coeff-up}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. If the degree of $f$ equals $0$, then the second lowest coefficient of $f$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{poly-cancel-leads}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Then the cancellation of the leading terms of $f$ and $f$ equals $f-f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-root-set}
+Let $K$ be a field, let $L$ be an extension of $K$ and let $f$ be a polynomial over $K$. Then the set of roots of $f$ in $L$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{poly-ann}
+Let $K$ be a field and let $L$ be an algebra over $K$ and let $a\in L$. Then the monic generator of the annihilating ideal of $a$ over $K$ equals the minimal polynomial of $a$ over $K$.
+\end{lemma}
+
+\begin{lemma}\label{poly-factor}
+Let $K$ be a field and let $f$ be a polynomial over $K$. Then the distinguished irreducible factor of $f$ is irreducible.
+\end{lemma}
+
+\begin{lemma}\label{poly-nth-roots}
+Let $K$ be a field, let $a,x\in K$ and let $n\ge1$ be an integer. If $x$ lies in the set of $n$th roots of $a$, then $x^n=a$.
+\end{lemma}
+
+\begin{lemma}\label{poly-coeffs}
+Let $R$ be a commutative ring and let $f,g$ be polynomials over $R$. Let $a\in R$. If $a$ lies in the set of coefficients of $f$, then $a\ne 0$.
+\end{lemma}
+
+\begin{lemma}\label{poly-sup-norm}
+Let $R$ be a seminormed ring and let $f$ be a polynomial over $R$. Then $0$ is at most the supremum norm of $f$.
+\end{lemma}
+
+\begin{lemma}\label{poly-bernstein}
+Let $R$ be a commutative ring and let $n,k$ be integers with $0\le n$ and $n<k$. Then the degree of the Bernstein polynomial of degree $n$ and index $k$ over $R$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{poly-chebyshev}
+Let $R$ be a commutative ring. Then the $1$th rescaled Chebyshev polynomial of the first kind over $R$ equals the $1$th rescaled Chebyshev polynomial of the second kind over $R$.
+\end{lemma}
+
+\begin{lemma}\label{poly-dickson}
+Let $R$ be a commutative ring, let $a\in R$ and let $k\ge0$ be an integer. Then the $1$th Dickson polynomial of kind $k$ with parameter $a$ equals the $1$th rescaled Chebyshev polynomial of the second kind over $R$.
+\end{lemma}
+
+\begin{lemma}\label{poly-euclid-mod}
+Let $K$ be a field and let $f,g$ be polynomials over $K$. If the degree of $g$ is at least $1$, then the degree of the Euclidean remainder of $f$ by $g$ is less than the degree of $g$.
+\end{lemma}
+
+\begin{lemma}\label{poly-euclid-div}
+Let $K$ be a field and let $f,g$ be polynomials over $K$. Then the degree of the Euclidean quotient of $f$ by $g$ is at most the degree of $f$.
+\end{lemma}
+
+\end{document}

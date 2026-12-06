@@ -1,0 +1,95 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): graph theory on a type of the article: the support, single-edge, empty, Hasse, Cayley and circulant graphs, the Laplacian and degree matrices, graphs between two sets, edge connectivity, universal vertices, the center, pullbacks.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simple graphs: more notions}
+
+\begin{lemma}\label{graph-support}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $v,w\in V$. If $v$ is adjacent to $w$ in $G$, then $v$ lies in the support of $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-edge-comm}
+Let $V$ be a set and let $v,w\in V$. Then the graph with the single edge from $v$ to $w$ equals the graph with the single edge from $w$ to $v$.
+\end{lemma}
+
+\begin{lemma}\label{graph-empty}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Then the empty graph on $V$ is embeddable in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-hasse}
+Let $X$ be a partially ordered set and let $a,b\in X$. If $a$ is covered by $b$, then $a$ lies in the support of the Hasse diagram of $X$.
+\end{lemma}
+
+\begin{lemma}\label{graph-cayley}
+Let $M$ be a group, let $S\subseteq M$, let $u\in M$ and let $g\in S$ with $ug\ne u$. Then $u$ lies in the support of the Cayley graph of $S$.
+\end{lemma}
+
+\begin{lemma}\label{graph-add-cayley}
+Let $M$ be an additive group, let $S\subseteq M$, let $u\in M$ and let $g\in S$ with $u+g\ne u$. Then $u$ lies in the support of the additive Cayley graph of $S$.
+\end{lemma}
+
+\begin{lemma}\label{graph-circulant}
+Let $M$ be an additive group, let $S\subseteq M$, let $u\in M$ and let $g\in S$ with $g\ne 0$. Then $u$ lies in the support of the circulant graph of $S$.
+\end{lemma}
+
+\begin{lemma}\label{graph-laplacian}
+Let $R$ be a ring, let $I$ be a finite index set and let $G$ be a simple graph on $I$. Then the Laplacian matrix of $G$ over $R$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{graph-degree-matrix}
+Let $R$ be a ring, let $I$ be a finite index set and let $G$ be a simple graph on $I$. Then the degree matrix of $G$ over $R$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{graph-adj-matrix-is}
+Let $R$ be a ring, let $I$ be a finite index set and let $G$ be a simple graph on $I$. Then the adjacency matrix of $G$ over $R$ is an adjacency matrix.
+\end{lemma}
+
+\begin{lemma}\label{graph-complete-between}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A,B\subseteq V$. If $G$ is complete between $A$ and $B$, then $G$ is complete between $B$ and $A$.
+\end{lemma}
+
+\begin{lemma}\label{graph-between-le}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A,B\subseteq V$. Then the subgraph of $G$ between $A$ and $B$ is embeddable in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-between-comm}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A,B\subseteq V$. Then the subgraph of $G$ between $A$ and $B$ equals the subgraph of $G$ between $B$ and $A$.
+\end{lemma}
+
+\begin{lemma}\label{graph-delete-incidence}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $x\in V$. Then the graph obtained from $G$ by deleting the edges at $x$ is embeddable in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-locally-linear}
+Let $V$ be a set and let $G$ be a simple graph on $V$. If $G$ is locally linear, then $G$ has edge-disjoint triangles.
+\end{lemma}
+
+\begin{lemma}\label{graph-edge-connected}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $k\ge1$ be an integer. If $G$ is $k$-edge-connected, then $G$ is preconnected.
+\end{lemma}
+
+\begin{lemma}\label{graph-edge-reachable}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $k\ge1$ be an integer and let $u\in V$. Then $u$ is $k$-edge-reachable from $u$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-universal-verts}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Then the set of universal vertices of $G$ is a clique in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-center}
+Let $V$ be a set and let $v\in V$. Then $v$ lies in the center of the complete graph on $V$.
+\end{lemma}
+
+\begin{lemma}\label{graph-pullback}
+Let $V$ and $W$ be sets, let $f\colon V\to W$ be a map and let $G$ be a simple graph on $W$. Let $u,v\in V$. If $f(u)$ is adjacent to $f(v)$ in $G$, then $u$ lies in the support of the pullback of $G$ along $f$.
+\end{lemma}
+
+\end{document}
