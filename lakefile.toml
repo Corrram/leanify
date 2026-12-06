@@ -1398,6 +1398,27 @@ name = "GapSpaces"
 srcDir = "tests"
 globs = ["GapSpaces.+"]
 
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C,
+# round 2: further properties of topological and uniform spaces.
+name = "GapTopology"
+srcDir = "tests"
+globs = ["GapTopology.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C,
+# round 2: measurable, bornological and normed structures; actions on spaces.
+name = "GapNormed"
+srcDir = "tests"
+globs = ["GapNormed.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C,
+# round 2: subsets and maps of spaces; sets of a real normed space.
+name = "GapConvex"
+srcDir = "tests"
+globs = ["GapConvex.+"]
+
 # (end of segment C)
 # «SegD: test articles» (after this line)
 [[lean_lib]]

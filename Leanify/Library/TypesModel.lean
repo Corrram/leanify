@@ -276,6 +276,47 @@ import Mathlib.Algebra.Order.AddGroupWithTop
 import Mathlib.Algebra.Order.Monoid.Defs
 -- (the imports of segment B are written above this line; nothing else is written here)
 -- «SegC: imports» (after this line)
+import Mathlib.Topology.Spectral.Prespectral
+import Mathlib.Topology.JacobsonSpace
+import Mathlib.Topology.Compactness.CompactlyCoherentSpace
+import Mathlib.Topology.Perfect
+import Mathlib.Topology.Spectral.Basic
+import Mathlib.Topology.Homotopy.LocallyContractible
+import Mathlib.Topology.NoetherianSpace
+import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+import Mathlib.Topology.UniformSpace.DiscreteUniformity
+import Mathlib.Topology.UniformSpace.Ultra.Basic
+import Mathlib.Topology.Algebra.IsUniformGroup.Defs
+import Mathlib.Topology.MetricSpace.Algebra
+import Mathlib.Topology.Algebra.IsOpenUnits
+import Mathlib.Topology.Algebra.Star
+import Mathlib.Topology.Order.Priestley
+import Mathlib.Topology.Order.LawsonTopology
+import Mathlib.Topology.Algebra.UniformField
+import Mathlib.MeasureTheory.Order.Lattice
+import Mathlib.Topology.Bornology.BoundedOperation
+import Mathlib.Analysis.Normed.Group.AddTorsor
+import Mathlib.Analysis.Convex.StrictConvexSpace
+import Mathlib.Analysis.Convex.Uniform
+import Mathlib.Analysis.InnerProductSpace.OfNorm
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.CStarAlgebra.Basic
+import Mathlib.Topology.Algebra.ProperAction.Basic
+import Mathlib.Topology.MetricSpace.IsometricSMul
+import Mathlib.Dynamics.Minimal
+import Mathlib.Dynamics.Transitive
+import Mathlib.Topology.Algebra.ConstMulAction
+import Mathlib.Topology.Separation.SeparatedNhds
+import Mathlib.Topology.MetricSpace.MetricSeparated
+import Mathlib.Topology.Algebra.TopologicallyNilpotent
+import Mathlib.Topology.Maps.Strict.Basic
+import Mathlib.Topology.SeparatedMap
+import Mathlib.Topology.Baire.BaireMeasurable
+import Mathlib.Analysis.Convex.Star
+import Mathlib.Analysis.Convex.Strict
+import Mathlib.Analysis.LocallyConvex.Basic
+import Mathlib.Topology.Bornology.Absorbs
+import Mathlib.Analysis.Convex.Gauge
 import Mathlib.Topology.DiscreteSubset
 import Mathlib.Topology.Compactness.CountablyCompact
 import Mathlib.Topology.Sequences
@@ -1209,6 +1250,31 @@ abbrev IsLocallyLipschitz {α β : Type} [PseudoEMetricSpace α] [PseudoEMetricS
 abbrev IsSpectralMapOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := IsSpectralMap f
 abbrev IsSpecializingMap {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := SpecializingMap f
 abbrev IsGeneralizingMap {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := GeneralizingMap f
+-- (round 2: subsets, points and maps of spaces; sets of a real normed space)
+abbrev IsCoboundedSet [Bornology α] (s : Set α) : Prop := Bornology.IsCobounded s
+abbrev IsQuasiSeparatedSet [TopologicalSpace α] (s : Set α) : Prop := IsQuasiSeparated s
+abbrev IsPreperfectSet [TopologicalSpace α] (s : Set α) : Prop := Preperfect s
+abbrev SeparatedNhdsOf [TopologicalSpace α] (s t : Set α) : Prop := SeparatedNhds s t
+abbrev IsSeqClosedSet [TopologicalSpace α] (s : Set α) : Prop := IsSeqClosed s
+abbrev seqClosureOf [TopologicalSpace α] (s : Set α) : Set α := seqClosure s
+abbrev AreMetricSeparated [PseudoEMetricSpace α] (s t : Set α) : Prop := Metric.AreSeparated s t
+abbrev coborderOf [TopologicalSpace α] (s : Set α) : Set α := coborder s
+abbrev irreducibleComponentOf [TopologicalSpace α] (x : α) : Set α := irreducibleComponent x
+abbrev JoinedInOf [TopologicalSpace α] (s : Set α) (x y : α) : Prop := JoinedIn s x y
+abbrev pathComponentInOf [TopologicalSpace α] (s : Set α) (x : α) : Set α := pathComponentIn s x
+abbrev IsTopologicallyNilpotentElem [Ring α] [TopologicalSpace α] (a : α) : Prop := IsTopologicallyNilpotent a
+abbrev IsStrictMapOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → β) : Prop := Topology.IsStrictMap f
+abbrev IsSeparatedMapOf {α β : Type} [TopologicalSpace α] (f : α → β) : Prop := IsSeparatedMap f
+abbrev IsLocallyInjectiveMap {α β : Type} [TopologicalSpace α] (f : α → β) : Prop := IsLocallyInjective f
+abbrev LowerSemicontinuousAtOf {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) (x : α) : Prop := LowerSemicontinuousAt f x
+abbrev UpperSemicontinuousAtOf {α β : Type} [TopologicalSpace α] [Preorder β] (f : α → β) (x : α) : Prop := UpperSemicontinuousAt f x
+abbrev genericPointsOf [TopologicalSpace α] : Set α := genericPoints α
+abbrev IsBaireMeasurableSet [TopologicalSpace α] (s : Set α) : Prop := BaireMeasurableSet s
+abbrev IsStarConvexAt [NormedAddCommGroup α] [NormedSpace ℝ α] (x : α) (s : Set α) : Prop := StarConvex ℝ x s
+abbrev IsStrictConvexSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := StrictConvex ℝ s
+abbrev IsBalancedSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := Balanced ℝ s
+abbrev IsAbsorbentSet [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := Absorbent ℝ s
+noncomputable abbrev gaugeOf [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) (x : α) : ℝ := gauge s x
 
 -- (end of segment C)
 

@@ -1,0 +1,112 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment C, round 2: measurable structures on lattices, bornologies and bounded operations, convexity of normed spaces, normed affine spaces, and actions on spaces.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib; a claim
+% that says only that a closure is closed binds the type with the class of the row.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Measurable, bornological and normed structures; actions on spaces}
+
+\begin{lemma}\label{measurable-sub}
+Let $G$ be a measurable additive group with measurable subtraction. Then $G$ has measurable constant differences.
+\end{lemma}
+
+\begin{lemma}\label{measurable-sup}
+Let $L$ be a measurable lattice. Then $L$ has measurable joins.
+\end{lemma}
+
+\begin{lemma}\label{measurable-inf}
+Let $L$ be a measurable lattice. Then $L$ has measurable meets.
+\end{lemma}
+
+\begin{lemma}\label{measurable-eq}
+Let $X$ be a measurable space with measurable diagonal. Then $X$ has measurable singletons.
+\end{lemma}
+
+\begin{lemma}\label{cobounded}
+Let $X$ be a bornological set and let $A,B\subseteq X$ with $A\subseteq B$. If $A$ is cobounded, then $B$ is cobounded.
+\end{lemma}
+
+\begin{lemma}\label{bounded-add}
+Let $E$ be a seminormed group. Then $E$ has bounded addition.
+\end{lemma}
+
+\begin{lemma}\label{bounded-sub}
+Let $E$ be a seminormed group. Then $E$ has bounded subtraction.
+\end{lemma}
+
+\begin{lemma}\label{bounded-mul}
+Let $R$ be a seminormed ring. Then $R$ has bounded multiplication.
+\end{lemma}
+
+\begin{lemma}\label{normed-affine}
+Let $V$ be a seminormed group and let $P$ be a normed affine space over $V$. Let $p,q\in P$ and let $v$ be the vector difference of $p$ and $q$. Then $d(p,q)=\|v\|$.
+\end{lemma}
+
+\begin{lemma}\label{strictly-convex}
+Let $E$ be an inner product space. Then $E$ is strictly convex.
+\end{lemma}
+
+\begin{lemma}\label{uniformly-convex}
+Let $E$ be an inner product space. Then $E$ is uniformly convex.
+\end{lemma}
+
+\begin{lemma}\label{parallelogram}
+Let $E$ be a normed group with the parallelogram law and let $x,y\in E$. Then $\|x+y\|\cdot\|x+y\|+\|x-y\|\cdot\|x-y\|=2(\|x\|\cdot\|x\|+\|y\|\cdot\|y\|)$.
+\end{lemma}
+
+\begin{lemma}\label{geom-series}
+Let $R$ be a complete normed ring. Then $R$ has summable geometric series.
+\end{lemma}
+
+\begin{lemma}\label{normed-star-group}
+Let $E$ be a normed star group and let $x,y\in E$. Then $\|x+y\|\le\|x\|+\|y\|$.
+\end{lemma}
+
+\begin{lemma}\label{proper-action}
+Let $G$ be a topological group and let $X$ be a proper action set over $G$. Let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{minimal-action}
+Let $G$ be a group and let $X$ be a minimal action set over $G$. Let $x\in X$. Then the orbit of $x$ is dense.
+\end{lemma}
+
+\begin{lemma}\label{transitive-action}
+Let $G$ be a group and let $X$ be a topologically transitive action set over $G$. Let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{isometric-action}
+Let $G$ be a group and let $X$ be an isometric action set over $G$. Let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{properly-discontinuous}
+Let $G$ be a group and let $X$ be a properly discontinuous action set over $G$. Let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{proper-add-action}
+Let $G$ be a topological additive group and let $X$ be a proper additive action set over $G$. Let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{minimal-add-action}
+Let $G$ be an additive monoid and let $X$ be a minimal additive action set over $G$. Let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{transitive-add-action}
+Let $G$ be an additive monoid and let $X$ be a topologically transitive additive action set over $G$. Let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{isometric-add-action}
+Let $G$ be an additive monoid and let $X$ be an isometric additive action set over $G$. Let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{properly-discontinuous-add}
+Let $G$ be an additive monoid and let $X$ be a properly discontinuous additive action set over $G$. Let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\end{document}

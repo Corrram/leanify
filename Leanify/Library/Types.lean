@@ -2206,19 +2206,225 @@ namespace SegC
 def K0 : Nat := SegB.K0 + SegB.classes.length
 def C0 : Nat := SegB.C0 + SegB.table.length
 -- «SegC: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  -- (round 2: further properties of topological and uniform spaces)
+  { name := w!"noncompact", lean := w!"NoncompactSpace", needs := [13], prop := true },                       -- K0 + 0
+  { name := w!"prespectral", lean := w!"PrespectralSpace", needs := [13], prop := true },                     -- K0 + 1
+  { name := w!"hereditarily Lindelof", lean := w!"HereditarilyLindelofSpace", needs := [13], prop := true },  -- K0 + 2
+  { name := w!"R0", lean := w!"R0Space", needs := [13], prop := true },                                       -- K0 + 3
+  { name := w!"T5", lean := w!"T5Space", needs := [13], gives := [SegC1.K0 + 30], prop := true },             -- K0 + 4
+  { name := w!"Tychonoff", lean := w!"T35Space", needs := [13], prop := true },                               -- K0 + 5
+  { name := w!"Urysohn", lean := w!"T25Space", needs := [13], prop := true },                                 -- K0 + 6
+  { name := w!"T6", lean := w!"T6Space", needs := [13], gives := [K0 + 4], prop := true },                    -- K0 + 7
+  { name := w!"Jacobson space", lean := w!"JacobsonSpace", needs := [13], prop := true },                     -- K0 + 8
+  { name := w!"compactly coherent", lean := w!"CompactlyCoherentSpace", needs := [13], prop := true },        -- K0 + 9
+  { name := w!"countably compact", lean := w!"CountablyCompactSpace", needs := [13], prop := true },          -- K0 + 10
+  { name := w!"perfect space", lean := w!"PerfectSpace", needs := [13], prop := true },                       -- K0 + 11
+  { name := w!"Frechet-Urysohn", lean := w!"FrechetUrysohnSpace", needs := [13], prop := true },              -- K0 + 12
+  { name := w!"spectral", lean := w!"SpectralSpace", needs := [13], gives := [K0 + 1, SegC1.K0 + 14, 16], prop := true }, -- K0 + 13
+  { name := w!"strongly locally contractible", lean := w!"StronglyLocallyContractibleSpace", needs := [13], prop := true }, -- K0 + 14
+  { name := w!"noetherian space", lean := w!"TopologicalSpace.NoetherianSpace", needs := [13], prop := true }, -- K0 + 15
+  { name := w!"compactly generated space", lean := w!"CompactlyGeneratedSpace", needs := [13], prop := true }, -- K0 + 16
+  { name := w!"discrete uniformity", lean := w!"DiscreteUniformity", needs := [144], prop := true },          -- K0 + 17
+  { name := w!"nonarchimedean uniformity", lean := w!"IsUltraUniformity", needs := [144], prop := true },     -- K0 + 18
+  { name := w!"left uniform group", lean := w!"IsLeftUniformGroup", needs := [144, 4], gives := [86], prop := true }, -- K0 + 19
+  { name := w!"right uniform group", lean := w!"IsRightUniformGroup", needs := [144, 4], gives := [86], prop := true }, -- K0 + 20
+  { name := w!"left uniform additive group", lean := w!"IsLeftUniformAddGroup", needs := [144, 168], gives := [88], prop := true }, -- K0 + 21
+  { name := w!"right uniform additive group", lean := w!"IsRightUniformAddGroup", needs := [144, 168], gives := [88], prop := true }, -- K0 + 22
+  { name := w!"nonarchimedean group", lean := w!"NonarchimedeanGroup", needs := [4, 13], gives := [86], prop := true }, -- K0 + 23
+  { name := w!"Lipschitz addition", lean := w!"LipschitzAdd", needs := [197, 167], prop := true },            -- K0 + 24
+  { name := w!"Lipschitz multiplication", lean := w!"LipschitzMul", needs := [197, 3], prop := true },        -- K0 + 25
+  { name := w!"open units", lean := w!"IsOpenUnits", needs := [3, 13], prop := true },                        -- K0 + 26
+  { name := w!"continuous star", lean := w!"ContinuousStar", needs := [13, SegB1.K0 + 49], prop := true },    -- K0 + 27
+  { name := w!"Priestley space", lean := w!"PriestleySpace", needs := [32, 13], prop := true },               -- K0 + 28
+  { name := w!"Lawson topology", lean := w!"Topology.IsLawson", needs := [32, 13], prop := true },            -- K0 + 29
+  { name := w!"completable topological field", lean := w!"CompletableTopField", needs := [12, 144], prop := true }, -- K0 + 30
+  -- (measurable structures, bornologies, normed structures, actions on spaces)
+  { name := w!"measurable constant differences", lean := w!"MeasurableSub", needs := [85, 9], prop := true }, -- K0 + 31
+  { name := w!"measurable joins", lean := w!"MeasurableSup₂", needs := [85, 81], prop := true },              -- K0 + 32
+  { name := w!"measurable meets", lean := w!"MeasurableInf₂", needs := [85, 81], prop := true },              -- K0 + 33
+  { name := w!"measurable diagonal", lean := w!"MeasurableEq", needs := [85], prop := true },                 -- K0 + 34
+  { name := w!"bornology", lean := w!"Bornology" },                                                           -- K0 + 35
+  { name := w!"bounded addition", lean := w!"BoundedAdd", needs := [197, 6], prop := true },                  -- K0 + 36
+  { name := w!"bounded multiplication", lean := w!"BoundedMul", needs := [197, 0], prop := true },            -- K0 + 37
+  { name := w!"bounded subtraction", lean := w!"BoundedSub", needs := [197, 9], prop := true },               -- K0 + 38
+  { name := w!"normed affine space", lean := w!"NormedAddTorsor", args := [.par 1], needs := [197], argNeeds := [198], gives := [179] }, -- K0 + 39
+  { name := w!"strictly convex", lean := w!"StrictConvexSpace", args := [.real], needs := [26, 27], prop := true }, -- K0 + 40
+  { name := w!"uniformly convex", lean := w!"UniformConvexSpace", needs := [198], prop := true },             -- K0 + 41
+  { name := w!"parallelogram identity", lean := w!"InnerProductSpaceable", needs := [26], prop := true },     -- K0 + 42
+  { name := w!"summable geometric series", lean := w!"HasSummableGeomSeries", needs := [209], prop := true }, -- K0 + 43
+  { name := w!"normed star group", lean := w!"NormedStarGroup", needs := [198, 229], prop := true },          -- K0 + 44
+  { name := w!"proper action", lean := w!"ProperSMul", args := [.par 1], needs := [13, 178], argNeeds := [4, 13], prop := true }, -- K0 + 45
+  { name := w!"minimal action", lean := w!"MulAction.IsMinimal", args := [.par 1], needs := [13, 178], argNeeds := [4], prop := true }, -- K0 + 46
+  { name := w!"topologically transitive action", lean := w!"MulAction.IsTopologicallyTransitive", args := [.par 1], needs := [13, 178], argNeeds := [4], prop := true }, -- K0 + 47
+  { name := w!"isometric action", lean := w!"IsIsometricSMul", args := [.par 1], needs := [196, 178], argNeeds := [4], prop := true }, -- K0 + 48
+  { name := w!"properly discontinuous action", lean := w!"ProperlyDiscontinuousSMul", args := [.par 1], needs := [13, 178], argNeeds := [4], prop := true }, -- K0 + 49
+  { name := w!"proper additive action", lean := w!"ProperVAdd", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [168, 13], prop := true }, -- K0 + 50
+  { name := w!"minimal additive action", lean := w!"AddAction.IsMinimal", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [167], prop := true }, -- K0 + 51
+  { name := w!"topologically transitive additive action", lean := w!"AddAction.IsTopologicallyTransitive", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [167], prop := true }, -- K0 + 52
+  { name := w!"isometric additive action", lean := w!"IsIsometricVAdd", args := [.par 1], needs := [196, SegB1.K0 + 54], argNeeds := [167], prop := true }, -- K0 + 53
+  { name := w!"properly discontinuous additive action", lean := w!"ProperlyDiscontinuousVAdd", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [167], prop := true }] -- K0 + 54
 -- «SegC: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  -- (round 2: subsets, points and maps of spaces; sets of a real normed space)
+  (SP ⟶ .prop, w!"\\operatorname{Cobounded}", w!"Leanify.Types.IsCoboundedSet", [cls (K0 + 35)]),             -- C0 + 0
+  (SP ⟶ .prop, w!"\\operatorname{QuasiSeparated}", w!"Leanify.Types.IsQuasiSeparatedSet", [cls 13]),          -- C0 + 1
+  (SP ⟶ .prop, w!"\\operatorname{Preperfect}", w!"Leanify.Types.IsPreperfectSet", [cls 13]),                  -- C0 + 2
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{SeparatedNhds}", w!"Leanify.Types.SeparatedNhdsOf", [cls 13]),          -- C0 + 3
+  (SP ⟶ .prop, w!"\\operatorname{SeqClosed}", w!"Leanify.Types.IsSeqClosedSet", [cls 13]),                    -- C0 + 4
+  (SP ⟶ SP, w!"\\operatorname{seqcl}", w!"Leanify.Types.seqClosureOf", [cls 13]),                             -- C0 + 5
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{MetricSeparated}", w!"Leanify.Types.AreMetricSeparated", [cls 196]),    -- C0 + 6
+  (SP ⟶ SP, w!"\\operatorname{coborder}", w!"Leanify.Types.coborderOf", [cls 13]),                            -- C0 + 7
+  (P ⟶ SP, w!"\\operatorname{ic}", w!"Leanify.Types.irreducibleComponentOf", [cls 13]),                       -- C0 + 8
+  (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{JoinedIn}", w!"Leanify.Types.JoinedInOf", [cls 13]),                 -- C0 + 9
+  (SP ⟶ P ⟶ SP, w!"\\operatorname{pc}", w!"Leanify.Types.pathComponentInOf", [cls 13]),                       -- C0 + 10
+  (P ⟶ .prop, w!"\\operatorname{TopologicallyNilpotent}", w!"Leanify.Types.IsTopologicallyNilpotentElem", [cls 10, cls 13]), -- C0 + 11
+  (PQ ⟶ .prop, w!"\\operatorname{StrictMap}", w!"Leanify.Types.IsStrictMapOf", [cls 13, cls 13 Q]),           -- C0 + 12
+  (PQ ⟶ .prop, w!"\\operatorname{SeparatedMap}", w!"Leanify.Types.IsSeparatedMapOf", [cls 13]),               -- C0 + 13
+  (PQ ⟶ .prop, w!"\\operatorname{LocallyInjective}", w!"Leanify.Types.IsLocallyInjectiveMap", [cls 13]),      -- C0 + 14
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{LowerSemicontinuousAt}", w!"Leanify.Types.LowerSemicontinuousAtOf", [cls 13, cls 32 Q]), -- C0 + 15
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{UpperSemicontinuousAt}", w!"Leanify.Types.UpperSemicontinuousAtOf", [cls 13, cls 32 Q]), -- C0 + 16
+  (SP, w!"\\operatorname{GenericPoints}", w!"Leanify.Types.genericPointsOf", [cls 13]),                       -- C0 + 17
+  (SP ⟶ .prop, w!"\\operatorname{BaireMeasurable}", w!"Leanify.Types.IsBaireMeasurableSet", [cls 13]),        -- C0 + 18
+  (P ⟶ SP ⟶ .prop, w!"\\operatorname{StarConvex}", w!"Leanify.Types.IsStarConvexAt", [cls 26, clsR 27]),      -- C0 + 19
+  (SP ⟶ .prop, w!"\\operatorname{StrictConvex}", w!"Leanify.Types.IsStrictConvexSet", [cls 26, clsR 27]),     -- C0 + 20
+  (SP ⟶ .prop, w!"\\operatorname{Balanced}", w!"Leanify.Types.IsBalancedSet", [cls 26, clsR 27]),             -- C0 + 21
+  (SP ⟶ .prop, w!"\\operatorname{Absorbent}", w!"Leanify.Types.IsAbsorbentSet", [cls 26, clsR 27]),           -- C0 + 22
+  (SP ⟶ P ⟶ .real, w!"\\operatorname{gauge}", w!"Leanify.Types.gaugeOf", [cls 26, clsR 27])]                  -- C0 + 23
 -- «SegC: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  -- (nouns, not adjectives, where the adjective is one of rings, fields or groups too)
+  kind phrase!"Jacobson space" phrase!"Jacobson spaces" [13, K0 + 8] "a topological space in which every closed set is the closure of its closed points (Mathlib `JacobsonSpace`)",
+  kind phrase!"Jacobson topological space" phrase!"Jacobson topological spaces" [13, K0 + 8] "(Mathlib `JacobsonSpace`)",
+  kind phrase!"perfect space" phrase!"perfect spaces" [13, K0 + 11] "a topological space without isolated points (Mathlib `PerfectSpace`)",
+  kind phrase!"perfect topological space" phrase!"perfect topological spaces" [13, K0 + 11] "(Mathlib `PerfectSpace`)",
+  kind phrase!"noetherian space" phrase!"noetherian spaces" [13, K0 + 15] "a topological space whose open sets satisfy the ascending chain condition (Mathlib `TopologicalSpace.NoetherianSpace`)",
+  kind phrase!"noetherian topological space" phrase!"noetherian topological spaces" [13, K0 + 15] "(Mathlib `TopologicalSpace.NoetherianSpace`)",
+  kind phrase!"left uniform group" phrase!"left uniform groups" [144, 4, K0 + 19] "a group with a uniformity that is its left uniformity as a topological group (Mathlib `IsLeftUniformGroup`)",
+  kind phrase!"right uniform group" phrase!"right uniform groups" [144, 4, K0 + 20] "a group with a uniformity that is its right uniformity as a topological group (Mathlib `IsRightUniformGroup`)",
+  kind phrase!"left uniform additive group" phrase!"left uniform additive groups" [144, 168, K0 + 21] "(Mathlib `IsLeftUniformAddGroup`)",
+  kind phrase!"right uniform additive group" phrase!"right uniform additive groups" [144, 168, K0 + 22] "(Mathlib `IsRightUniformAddGroup`)",
+  kind phrase!"nonarchimedean group" phrase!"nonarchimedean groups" [13, 4, K0 + 23] "a topological group in which every neighbourhood of `1` contains an open subgroup (Mathlib `NonarchimedeanGroup`)",
+  kind phrase!"Priestley space" phrase!"Priestley spaces" [13, 33, K0 + 28] "an ordered topological space in which two points with `x ≰ y` are separated by a clopen upper set (Mathlib `PriestleySpace`)",
+  kind phrase!"completable topological field" phrase!"completable topological fields" [12, 144, K0 + 30] "a field with a separated uniformity whose completion is a field (Mathlib `CompletableTopField`)",
+  kind phrase!"space with a continuous star" phrase!"spaces with a continuous star" [13, SegB1.K0 + 49, K0 + 27] "a topological space with an operation `star` that is continuous (Mathlib `TopologicalSpace`, `Star`, `ContinuousStar`)",
+  kind phrase!"measurable lattice" phrase!"measurable lattices" [85, 81, K0 + 32, K0 + 33] "a lattice with a measurable structure in which the join and the meet are measurable (Mathlib `MeasurableSup₂`, `MeasurableInf₂`)",
+  kind phrase!"bornological set" phrase!"bornological sets" [K0 + 35] "a set with a bornology: a family of bounded subsets (Mathlib `Bornology`)",
+  kind phrase!"set with a bornology" phrase!"sets with a bornology" [K0 + 35] "(Mathlib `Bornology`)",
+  kindOver phrase!"normed affine space" phrase!"normed affine spaces" [cls 197, clsOver (K0 + 39) Q] "over a seminormed group `V` of the article: an affine space with a distance `d(p, q) = ‖p - q‖` (Mathlib `NormedAddTorsor V P`)",
+  kind phrase!"normed group with the parallelogram law" phrase!"normed groups with the parallelogram law" [26, K0 + 42] "a normed group whose norm satisfies `‖x + y‖² + ‖x - y‖² = 2 (‖x‖² + ‖y‖²)` (Mathlib `NormedAddCommGroup`, `InnerProductSpaceable`)",
+  kind phrase!"normed star group" phrase!"normed star groups" [198, 229, K0 + 44] "a seminormed group with a star that does not increase the norm (Mathlib `NormedStarGroup`)",
+  kindOver phrase!"proper action set" phrase!"proper action sets" [cls 13, clsOver 178 Q, clsOver (K0 + 45) Q] "over a topological group `G` of the article: a space with a proper action of `G` in the sense of Bourbaki (Mathlib `ProperSMul G X`)",
+  kindOver phrase!"minimal action set" phrase!"minimal action sets" [cls 13, clsOver 178 Q, clsOver (K0 + 46) Q] "over a group `G` of the article: a space with an action of `G` all of whose orbits are dense (Mathlib `MulAction.IsMinimal G X`)",
+  kindOver phrase!"topologically transitive action set" phrase!"topologically transitive action sets" [cls 13, clsOver 178 Q, clsOver (K0 + 47) Q] "over a group `G` of the article: for nonempty open `U`, `V` some `g • U` meets `V` (Mathlib `MulAction.IsTopologicallyTransitive G X`)",
+  kindOver phrase!"isometric action set" phrase!"isometric action sets" [cls 196, clsOver 178 Q, clsOver (K0 + 48) Q] "over a group `G` of the article: a (pseudo)metric space on which `G` acts by isometries (Mathlib `IsIsometricSMul G X`)",
+  kindOver phrase!"properly discontinuous action set" phrase!"properly discontinuous action sets" [cls 13, clsOver 178 Q, clsOver (K0 + 49) Q] "over a group `G` of the article: for compact `K`, `L` only finitely many `g • K` meet `L` (Mathlib `ProperlyDiscontinuousSMul G X`)",
+  kindOver phrase!"proper additive action set" phrase!"proper additive action sets" [cls 13, clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 50) Q] "over a topological additive group `G` of the article (Mathlib `ProperVAdd G X`)",
+  kindOver phrase!"minimal additive action set" phrase!"minimal additive action sets" [cls 13, clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 51) Q] "over an additive monoid `G` of the article: every orbit is dense (Mathlib `AddAction.IsMinimal G X`)",
+  kindOver phrase!"topologically transitive additive action set" phrase!"topologically transitive additive action sets" [cls 13, clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 52) Q] "(Mathlib `AddAction.IsTopologicallyTransitive G X`)",
+  kindOver phrase!"isometric additive action set" phrase!"isometric additive action sets" [cls 196, clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 53) Q] "over an additive monoid `G` of the article: `G` acts by isometries (Mathlib `IsIsometricVAdd G X`)",
+  kindOver phrase!"properly discontinuous additive action set" phrase!"properly discontinuous additive action sets" [cls 13, clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 54) Q] "(Mathlib `ProperlyDiscontinuousVAdd G X`)"]
+/-- A phrase after a noun of types (`a space $X$ with open units`, `$X$ has open units`): the
+type has the class `c` too. -/
+def kindWith (p : Phrase) (c : Nat) (doc : String) : Modifier :=
+  { phrase := p, prenominal := false, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (cls c)) }
 -- «SegC: modifiers of nouns of types»
-def kindMods : List Modifier := []
+def kindMods : List Modifier := [
+  kindAdj phrase!"noncompact" (K0 + 0) "of a topological space: it is not compact (Mathlib `NoncompactSpace`)",
+  kindAdj phrase!"prespectral" (K0 + 1) "of a topological space: its compact open sets are a basis (Mathlib `PrespectralSpace`)",
+  kindAdj phrase!"hereditarily lindelöf" (K0 + 2) "of a topological space: every subset is Lindelöf (Mathlib `HereditarilyLindelofSpace`)",
+  kindAdj phrase!"hereditarily lindelof" (K0 + 2) "(Mathlib `HereditarilyLindelofSpace`)",
+  kindAdj [PItem.m [.id [82], .sym 95, .digit 0]] (K0 + 3) "`$R_0$`: specialization is symmetric (Mathlib `R0Space`)",
+  kindAdj [PItem.m [.id [82], .sym 95, .digit 0], PItem.w w!"-"] (K0 + 3) "`an $R_0$-space` (Mathlib `R0Space`)",
+  kindAdj [PItem.m [.id [84], .sym 95, .digit 5]] (K0 + 4) "`$T_5$`: completely normal and `$T_1$` (Mathlib `T5Space`)",
+  kindAdj [PItem.m [.id [84], .sym 95, .digit 5], PItem.w w!"-"] (K0 + 4) "`a $T_5$-space` (Mathlib `T5Space`)",
+  kindAdj phrase!"Tychonoff" (K0 + 5) "of a topological space: completely regular and `$T_0$` (Mathlib `T35Space`)",
+  kindAdj phrase!"Urysohn" (K0 + 6) "of a topological space: two distinct points have disjoint closed neighbourhoods (Mathlib `T25Space`)",
+  kindAdj [PItem.m [.id [84], .sym 95, .digit 6]] (K0 + 7) "`$T_6$`: perfectly normal and `$T_0$` (Mathlib `T6Space`)",
+  kindAdj [PItem.m [.id [84], .sym 95, .digit 6], PItem.w w!"-"] (K0 + 7) "`a $T_6$-space` (Mathlib `T6Space`)",
+  kindAdj phrase!"compactly coherent" (K0 + 9) "of a topological space: a set is open when its trace on every compact set is (Mathlib `CompactlyCoherentSpace`)",
+  kindAdj phrase!"countably compact" (K0 + 10) "of a topological space: every countable open cover has a finite subcover (Mathlib `CountablyCompactSpace`)",
+  kindAdj phrase!"fréchet-urysohn" (K0 + 12) "of a topological space: the closure of a set is its sequential closure (Mathlib `FrechetUrysohnSpace`)",
+  kindAdj phrase!"frechet-urysohn" (K0 + 12) "(Mathlib `FrechetUrysohnSpace`)",
+  kindAdj phrase!"spectral" (K0 + 13) "of a topological space: `$T_0$`, compact, sober, quasi-separated and prespectral (Mathlib `SpectralSpace`)",
+  kindAdj phrase!"strongly locally contractible" (K0 + 14) "of a topological space: every point has a basis of contractible neighbourhoods (Mathlib `StronglyLocallyContractibleSpace`)",
+  kindAdj phrase!"compactly generated" (K0 + 16) "of a topological space: a set is closed when its preimage under every continuous map from a compact Hausdorff space is (Mathlib `CompactlyGeneratedSpace`)",
+  kindWith phrase!"with the discrete uniformity" (K0 + 17) "of a uniform space: its uniformity is the finest one (Mathlib `DiscreteUniformity`)",
+  kindWith phrase!"with a nonarchimedean uniformity" (K0 + 18) "of a uniform space: the uniformity has a basis of equivalence relations (Mathlib `IsUltraUniformity`)",
+  kindWith phrase!"with Lipschitz addition" (K0 + 24) "of a (pseudo)metric space with an addition: `(x, y) ↦ x + y` is Lipschitz (Mathlib `LipschitzAdd`)",
+  kindWith phrase!"with Lipschitz multiplication" (K0 + 25) "of a (pseudo)metric space with a multiplication: `(x, y) ↦ x y` is Lipschitz (Mathlib `LipschitzMul`)",
+  kindWith phrase!"with open units" (K0 + 26) "of a monoid with a topology: its units are an open set, with the subspace topology (Mathlib `IsOpenUnits`)",
+  kindWith phrase!"with continuous star" (K0 + 27) "of a topological space with a star: `x ↦ star x` is continuous (Mathlib `ContinuousStar`)",
+  kindWith phrase!"with the Lawson topology" (K0 + 29) "of a topological space with a preorder: the join of the Scott and the lower topology (Mathlib `Topology.IsLawson`)",
+  kindWith phrase!"with measurable constant differences" (K0 + 31) "of a measurable space with a subtraction: `x ↦ c - x` and `x ↦ x - c` are measurable for every `c` (Mathlib `MeasurableSub`)",
+  kindWith phrase!"with measurable joins" (K0 + 32) "of a lattice with a measurable structure: `(a, b) ↦ a ⊔ b` is measurable (Mathlib `MeasurableSup₂`)",
+  kindWith phrase!"with measurable meets" (K0 + 33) "of a lattice with a measurable structure: `(a, b) ↦ a ⊓ b` is measurable (Mathlib `MeasurableInf₂`)",
+  kindWith phrase!"with measurable diagonal" (K0 + 34) "of a measurable space: the diagonal of its square is measurable (Mathlib `MeasurableEq`)",
+  kindWith phrase!"with bounded addition" (K0 + 36) "of a (pseudo)metric space with an addition: the sum of two bounded sets is bounded (Mathlib `BoundedAdd`)",
+  kindWith phrase!"with bounded multiplication" (K0 + 37) "of a (pseudo)metric space with a multiplication: the product of two bounded sets is bounded (Mathlib `BoundedMul`)",
+  kindWith phrase!"with bounded subtraction" (K0 + 38) "of a (pseudo)metric space with a subtraction: the difference of two bounded sets is bounded (Mathlib `BoundedSub`)",
+  { phrase := phrase!"strictly convex", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 40))),
+    doc := "of a real normed space: its closed balls are strictly convex (Mathlib `StrictConvexSpace ℝ E`)" },
+  kindAdj phrase!"uniformly convex" (K0 + 41) "of a seminormed group: unit vectors that are far apart have a midpoint of norm well below `1` (Mathlib `UniformConvexSpace`)",
+  { phrase := phrase!"with the parallelogram law", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 42))),
+    doc := "of a normed group: `‖x + y‖² + ‖x - y‖² = 2 (‖x‖² + ‖y‖²)` (Mathlib `InnerProductSpaceable`)" },
+  kindWith phrase!"with summable geometric series" (K0 + 43) "of a normed ring: the geometric series of every element of norm below `1` is summable (Mathlib `HasSummableGeomSeries`)"]
 -- «SegC: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  -- (nouns, not adjectives: the words are adjectives of spaces too)
+  subsetNoun phrase!"quasi-separated subset" phrase!"quasi-separated subsets" (k1 (C0 + 1)) "of a topological space: the intersection of two compact open subsets of it is compact (Mathlib `IsQuasiSeparated`)",
+  subsetNoun phrase!"quasi-separated set" phrase!"quasi-separated sets" (k1 (C0 + 1)) "(Mathlib `IsQuasiSeparated`)",
+  subsetNoun phrase!"strictly convex set" phrase!"strictly convex sets" (k1 (C0 + 20)) "of a real normed space: the open segment between two of its points lies in its interior (Mathlib `StrictConvex ℝ`)",
+  subsetNoun phrase!"strictly convex subset" phrase!"strictly convex subsets" (k1 (C0 + 20)) "(Mathlib `StrictConvex ℝ`)",
+  mapNoun phrase!"strict map" phrase!"strict maps" (kk1 (C0 + 12)) "of topological spaces: the map onto its range is open (Mathlib `Topology.IsStrictMap`)"]
 -- «SegC: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  preS phrase!"cobounded" (k1 (C0 + 0)) "of a subset of a set with a bornology: its complement is bounded (Mathlib `Bornology.IsCobounded`)",
+  preS phrase!"preperfect" (k1 (C0 + 2)) "of a subset of a topological space: each of its points is an accumulation point of it (Mathlib `Preperfect`)",
+  { phrase := phrase!"separated from $v$ by neighbourhoods", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 3) s t,
+    doc := "of two subsets of a topological space: they have disjoint open neighbourhoods (Mathlib `SeparatedNhds`)" },
+  { phrase := phrase!"separated from $v$ by neighborhoods", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 3) s t,
+    doc := "(Mathlib `SeparatedNhds`)" },
+  preS phrase!"sequentially closed" (k1 (C0 + 4)) "of a subset of a topological space: the limit of a convergent sequence in it is in it (Mathlib `IsSeqClosed`)",
+  { phrase := phrase!"metrically separated from $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 6) s t,
+    doc := "of two subsets of a (pseudo)metric space: the distances between their points are bounded below by a positive number (Mathlib `Metric.AreSeparated`)" },
+  { phrase := phrase!"joined to $v$ by a path in $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun b => lamT SP (fun _ => tt) fun s => lamT P (fun _ => tt) fun a => app (k2 (C0 + 9) s a) b,
+    doc := "of two points and a subset of a topological space: there is a path in the subset from the one to the other (Mathlib `JoinedIn`)" },
+  elemAdj phrase!"topologically nilpotent" (k1 (C0 + 11)) "of an element of a ring with a topology: its powers tend to `0` (Mathlib `IsTopologicallyNilpotent`)",
+  mapAdj phrase!"separated" (kk1 (C0 + 13)) "of a map on a topological space: two distinct points with the same value have disjoint neighbourhoods (Mathlib `IsSeparatedMap`)",
+  mapAdj phrase!"locally injective" (kk1 (C0 + 14)) "of a map on a topological space: every point has a neighbourhood on which it is injective (Mathlib `IsLocallyInjective`)",
+  { phrase := phrase!"lower semicontinuous at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 15) f x,
+    doc := "of a map from a topological space to an ordered set, and a point (Mathlib `LowerSemicontinuousAt`)" },
+  { phrase := phrase!"upper semicontinuous at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 16) f x,
+    doc := "of a map from a topological space to an ordered set, and a point (Mathlib `UpperSemicontinuousAt`)" },
+  preS phrase!"Baire measurable" (k1 (C0 + 18)) "of a subset of a topological space: it differs from a Borel set by a meagre set (Mathlib `BaireMeasurableSet`)",
+  { phrase := phrase!"star-convex at $v$", prenominal := false, ty := SP,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun s => k2 (C0 + 19) x s,
+    doc := "of a subset of a real normed space and a point: the segment from the point to each point of the set lies in the set (Mathlib `StarConvex ℝ x s`)" },
+  preS phrase!"balanced" (k1 (C0 + 21)) "of a subset of a real normed space: `a • s ⊆ s` for every real `a` with `|a| ≤ 1` (Mathlib `Balanced ℝ`)",
+  preS phrase!"absorbent" (k1 (C0 + 22)) "of a subset of a real normed space: every point lies in all large multiples of it (Mathlib `Absorbent ℝ`)",
+  preS phrase!"absorbing" (k1 (C0 + 22)) "(Mathlib `Absorbent ℝ`)"]
 -- «SegC: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"sequential closure of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 5) [P],
+    doc := "of a subset of a topological space: the limits of the convergent sequences in it (Mathlib `seqClosure`)" },
+  { name := phrase!"coborder of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 7) [P],
+    doc := "of a subset of a topological space: the complement of `closure s \\ s`, the largest set in which it is closed (Mathlib `coborder`)" },
+  { name := phrase!"irreducible component of $v$", ty := P ⟶ SP, value := .constAt (C0 + 8) [P],
+    doc := "of a point of a topological space: a maximal irreducible set that contains it (Mathlib `irreducibleComponent`)" },
+  { name := phrase!"path component of $v$ in $v$", ty := P ⟶ SP ⟶ SP,
+    value := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun s => k2 (C0 + 10) s x,
+    doc := "of a point and a subset of a topological space: the points joined to it by a path in the subset (Mathlib `pathComponentIn`)" },
+  { name := phrase!"set of generic points of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 17),
+    doc := "of a topological space: the points whose closure is an irreducible component (Mathlib `genericPoints`)" },
+  { name := phrase!"gauge of $v$ at $v$", ty := SP ⟶ P ⟶ .real, value := .constAt (C0 + 23) [P],
+    doc := "of a subset of a real normed space and a point: the infimum of the `r > 0` with the point in `r • s`, the Minkowski functional (Mathlib `gauge s x`)" }]
 -- «SegC: notations»
 def methods : List Method := []
 end SegC
