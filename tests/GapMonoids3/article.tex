@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): magmas with and without an identity element, affine monoids, residuations in quantales, right divisors, Bezout coefficients, cancellative actions, pre-Lie and Lie-admissible algebras, modules without zero scalar divisors, point reflections and self-adjoint decompositions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Magmas, monoids, quantales and actions}
+
+\begin{lemma}\label{is-unital}
+Let $R$ be a nonunital ring with an identity element. Then there exists $u\in R$ with $uu=u$.
+\end{lemma}
+
+\begin{lemma}\label{is-not-unital}
+Let $R$ be a nonunital ring without an identity element and let $u\in R$. Then there exists $x\in R$ with $ux\neq x$ or $xu\neq x$.
+\end{lemma}
+
+\begin{lemma}\label{affine-monoid}
+Let $M$ be an affine monoid and let $a,b,c\in M$. If $ab=ac$, then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{affine-add-monoid}
+Let $M$ be an affine additive monoid and let $a,b,c\in M$. If $a+b=a+c$, then $b=c$.
+\end{lemma}
+
+\begin{lemma}\label{left-residuation}
+Let $L$ be a quantale and let $x,y,z\in L$. If $xy\le z$, then $x$ is at most the left residuation of $y$ and $z$.
+\end{lemma}
+
+\begin{lemma}\label{right-residuation}
+Let $L$ be a quantale and let $x,y,z\in L$. If $yx\le z$, then $x$ is at most the right residuation of $y$ and $z$.
+\end{lemma}
+
+\begin{lemma}\label{left-add-residuation}
+Let $L$ be an additive quantale and let $x,y,z\in L$. If $x+y\le z$, then $x$ is at most the left additive residuation of $y$ and $z$.
+\end{lemma}
+
+\begin{lemma}\label{right-add-residuation}
+Let $L$ be an additive quantale and let $x,y,z\in L$. If $y+x\le z$, then $x$ is at most the right additive residuation of $y$ and $z$.
+\end{lemma}
+
+\begin{lemma}\label{right-divisor}
+Let $M$ be a semigroup and let $a,b\in M$. Then $a$ is a right divisor of $ba$.
+\end{lemma}
+
+\begin{lemma}\label{gcd-a}
+Let $R$ be a euclidean domain and let $b\in R$. Then the first Bézout coefficient of $0$ and $b$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{gcd-b}
+Let $R$ be a euclidean domain and let $b\in R$. Then the second Bézout coefficient of $0$ and $b$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{left-cancel-action}
+Let $G$ be a group and let $X$ be a left cancellative action set over $G$. Let $g\in G$ and let $x,y\in X$. If $g\cdot x=g\cdot y$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{cancel-action}
+Let $G$ be a group and let $X$ be a cancellative action set over $G$. Let $g\in G$ and let $x\in X$. If $g\cdot x=x$, then $g=1$.
+\end{lemma}
+
+\begin{lemma}\label{left-pre-lie-algebra}
+Let $R$ be a commutative ring and let $L$ be a left pre-Lie algebra over $R$. Let $c\in R$ and let $x,y\in L$. Then $(cx)y=c(xy)$.
+\end{lemma}
+
+\begin{lemma}\label{right-pre-lie-algebra}
+Let $R$ be a commutative ring and let $L$ be a right pre-Lie algebra over $R$. Let $c\in R$ and let $x,y\in L$. Then $x(cy)=c(xy)$.
+\end{lemma}
+
+\begin{lemma}\label{lie-admissible-algebra}
+Let $R$ be a commutative ring and let $L$ be a Lie-admissible algebra over $R$. Let $c\in R$ and let $x,y\in L$. Then $(cx)y=c(xy)$.
+\end{lemma}
+
+\begin{lemma}\label{no-zero-smul-divisors}
+Let $R$ be a ring and let $M$ be a module over $R$ without zero scalar divisors. Let $c\in R$ and let $x\in M$. If $cx=0$, then $c=0$ or $x=0$.
+\end{lemma}
+
+\begin{lemma}\label{point-reflection}
+Let $V$ be an additive group and let $A$ be an affine space over $V$. Let $p\in A$. Then the point reflection of $p$ through $p$ is $p$.
+\end{lemma}
+
+\begin{lemma}\label{self-adjoint-decompose}
+Let $R$ be a star ordered ring with self-adjoint decompositions and let $a\in R$. If $a$ is self-adjoint, then there exists $b\in R$ with $0\le b$ and $0\le b-a$.
+\end{lemma}
+
+\end{document}

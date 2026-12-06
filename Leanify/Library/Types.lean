@@ -3024,19 +3024,181 @@ namespace SegB
 def K0 : Nat := SegA.K0 + SegA.classes.length
 def C0 : Nat := SegA.C0 + SegA.table.length
 -- «SegB: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  -- (round 3: multiplication by nonnegative or positive elements and the order,
+  -- Mathlib's `Algebra.Order.GroupWithZero.Defs`)
+  { name := w!"monotone left multiplication by nonnegative elements", lean := w!"PosMulMono", needs := [0, 7, 32], prop := true }, -- K0 + 0
+  { name := w!"monotone right multiplication by nonnegative elements", lean := w!"MulPosMono", needs := [0, 7, 32], prop := true }, -- K0 + 1
+  { name := w!"strictly monotone left multiplication by positive elements", lean := w!"PosMulStrictMono", needs := [0, 7, 32], prop := true }, -- K0 + 2
+  { name := w!"strictly monotone right multiplication by positive elements", lean := w!"MulPosStrictMono", needs := [0, 7, 32], prop := true }, -- K0 + 3
+  { name := w!"strictly order-reflecting left multiplication by nonnegative elements", lean := w!"PosMulReflectLT", needs := [0, 7, 32], prop := true }, -- K0 + 4
+  { name := w!"strictly order-reflecting right multiplication by nonnegative elements", lean := w!"MulPosReflectLT", needs := [0, 7, 32], prop := true }, -- K0 + 5
+  { name := w!"order-reflecting left multiplication by positive elements", lean := w!"PosMulReflectLE", needs := [0, 7, 32], prop := true }, -- K0 + 6
+  { name := w!"order-reflecting right multiplication by positive elements", lean := w!"MulPosReflectLE", needs := [0, 7, 32], prop := true }, -- K0 + 7
+  -- (multiplication and addition that reflect the order: `Algebra.Order.Monoid.Unbundled.Defs`)
+  { name := w!"order-reflecting left multiplication", lean := w!"MulLeftReflectLE", needs := [0, 30], prop := true }, -- K0 + 8
+  { name := w!"strictly order-reflecting left multiplication", lean := w!"MulLeftReflectLT", needs := [0, 31], prop := true }, -- K0 + 9
+  { name := w!"order-reflecting right multiplication", lean := w!"MulRightReflectLE", needs := [0, 30], prop := true }, -- K0 + 10
+  { name := w!"strictly order-reflecting right multiplication", lean := w!"MulRightReflectLT", needs := [0, 31], prop := true }, -- K0 + 11
+  { name := w!"strictly order-reflecting left addition", lean := w!"AddLeftReflectLT", needs := [6, 31], prop := true }, -- K0 + 12
+  { name := w!"strictly order-reflecting right addition", lean := w!"AddRightReflectLT", needs := [6, 31], prop := true }, -- K0 + 13
+  -- (magmas with and without an identity, affine monoids, self-adjoint decompositions)
+  { name := w!"identity element", lean := w!"IsUnital", needs := [0], prop := true }, -- K0 + 14
+  { name := w!"no identity element", lean := w!"IsNotUnital", needs := [0], prop := true }, -- K0 + 15
+  { name := w!"affine monoid", lean := w!"IsAffineMonoid", needs := [80], prop := true }, -- K0 + 16
+  { name := w!"affine additive monoid", lean := w!"IsAffineAddMonoid", needs := [169], prop := true }, -- K0 + 17
+  { name := w!"self-adjoint decompositions", lean := w!"SelfAdjointDecompose", needs := [10, 93, 33], prop := true }, -- K0 + 18
+  -- (of a module with a preorder over an ordered ring of the article: `Algebra.Order.Module.Defs`)
+  { name := w!"monotone scalar multiplication by nonnegative scalars", lean := w!"PosSMulMono", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], prop := true }, -- K0 + 19
+  { name := w!"strictly monotone scalar multiplication by positive scalars", lean := w!"PosSMulStrictMono", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], prop := true }, -- K0 + 20
+  { name := w!"strictly order-reflecting scalar multiplication by nonnegative scalars", lean := w!"PosSMulReflectLT", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], prop := true }, -- K0 + 21
+  { name := w!"order-reflecting scalar multiplication by positive scalars", lean := w!"PosSMulReflectLE", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], prop := true }, -- K0 + 22
+  { name := w!"monotone scalar multiplication of nonnegative vectors", lean := w!"SMulPosMono", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], prop := true }, -- K0 + 23
+  { name := w!"strictly monotone scalar multiplication of positive vectors", lean := w!"SMulPosStrictMono", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], prop := true }, -- K0 + 24
+  { name := w!"strictly order-reflecting scalar multiplication of nonnegative vectors", lean := w!"SMulPosReflectLT", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], prop := true }, -- K0 + 25
+  { name := w!"order-reflecting scalar multiplication of positive vectors", lean := w!"SMulPosReflectLE", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], prop := true }, -- K0 + 26
+  { name := w!"ordered module", lean := w!"IsOrderedModule", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], gives := [K0 + 19, K0 + 23], prop := true }, -- K0 + 27
+  { name := w!"strictly ordered module", lean := w!"IsStrictOrderedModule", args := [.par 1], needs := [32, 35], argNeeds := [10, 32], gives := [K0 + 20, K0 + 24], prop := true }, -- K0 + 28
+  -- (actions of a group of the article that can be cancelled: `Algebra.Group.Action.Defs`)
+  { name := w!"left cancellative action", lean := w!"IsLeftCancelSMul", args := [.par 1], needs := [178], argNeeds := [4], prop := true }, -- K0 + 29
+  { name := w!"cancellative action", lean := w!"IsCancelSMul", args := [.par 1], needs := [178], argNeeds := [4], gives := [K0 + 29], prop := true }, -- K0 + 30
+  -- (non-associative algebras over a commutative ring of the article)
+  { name := w!"left pre-Lie algebra", lean := w!"LeftPreLieAlgebra", args := [.par 1], needs := [SegB1.K0 + 43], argNeeds := [11], gives := [35] }, -- K0 + 31
+  { name := w!"right pre-Lie algebra", lean := w!"RightPreLieAlgebra", args := [.par 1], needs := [SegB1.K0 + 44], argNeeds := [11], gives := [35] }, -- K0 + 32
+  { name := w!"Lie-admissible algebra", lean := w!"LieAdmissibleAlgebra", args := [.par 1], needs := [SegB1.K0 + 45], argNeeds := [11], gives := [35] }, -- K0 + 33
+  -- (of a module: `Algebra.NoZeroSMulDivisors.Defs`)
+  { name := w!"no zero scalar divisors", lean := w!"NoZeroSMulDivisors", args := [.par 1], needs := [35], argNeeds := [10], prop := true }, -- K0 + 34
+  -- (successors and predecessors by adding and subtracting one: `Algebra.Order.SuccPred`)
+  { name := w!"successor by adding one", lean := w!"SuccAddOrder", needs := [32, 6, 1], gives := [165] }, -- K0 + 35
+  { name := w!"predecessor by subtracting one", lean := w!"PredSubOrder", needs := [32, 9, 1], gives := [166] } -- K0 + 36
+  ]
 -- «SegB: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  (P ⟶ .prop, w!"\\operatorname{AddLECancellable}", w!"Leanify.Types.IsAddLECancellableOf", [cls 6, cls 30]), -- C0 + 0
+  (P ⟶ .prop, w!"\\operatorname{MulLECancellable}", w!"Leanify.Types.IsMulLECancellableOf", [cls 0, cls 30]), -- C0 + 1
+  (P ⟶ P ⟶ P, w!"\\operatorname{gcdA}", w!"Leanify.Types.euclGcdAOf", [cls 59]),                           -- C0 + 2
+  (P ⟶ P ⟶ P, w!"\\operatorname{gcdB}", w!"Leanify.Types.euclGcdBOf", [cls 59]),                           -- C0 + 3
+  (P ⟶ P ⟶ P, w!"\\operatorname{leftMulResiduation}", w!"Leanify.Types.leftMulResiduationOf", [cls 79, cls 83]),   -- C0 + 4
+  (P ⟶ P ⟶ P, w!"\\operatorname{rightMulResiduation}", w!"Leanify.Types.rightMulResiduationOf", [cls 79, cls 83]), -- C0 + 5
+  (P ⟶ P ⟶ P, w!"\\operatorname{leftAddResiduation}", w!"Leanify.Types.leftAddResiduationOf", [cls 215, cls 83]),  -- C0 + 6
+  (P ⟶ P ⟶ P, w!"\\operatorname{rightAddResiduation}", w!"Leanify.Types.rightAddResiduationOf", [cls 215, cls 83]), -- C0 + 7
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{RightDvd}", w!"Leanify.Types.IsRightDvdOf", [cls 79]),                 -- C0 + 8
+  (P ⟶ P ⟶ P, w!"\\operatorname{pointReflection}", w!"Leanify.Types.pointReflectionOf", [cls 168 Q, clsOver 179 Q]), -- C0 + 9
+  (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{toIcoMod}", w!"Leanify.Types.icoReductionOf", [cls 24, cls 34]),  -- C0 + 10
+  (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{toIocMod}", w!"Leanify.Types.iocReductionOf", [cls 24, cls 34]),  -- C0 + 11
+  (P ⟶ P ⟶ P ⟶ .real, w!"\\operatorname{toIcoDiv}", w!"Leanify.Types.icoQuotientOf", [cls 24, cls 34]), -- C0 + 12
+  (P ⟶ P ⟶ P ⟶ .real, w!"\\operatorname{toIocDiv}", w!"Leanify.Types.iocQuotientOf", [cls 24, cls 34])  -- C0 + 13
+  ]
 -- «SegB: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"affine monoid" phrase!"affine monoids" [80, K0 + 16] "a finitely generated, cancellative, torsion-free commutative monoid (Mathlib `IsAffineMonoid`)",
+  kind phrase!"affine additive monoid" phrase!"affine additive monoids" [169, K0 + 17] "a finitely generated, cancellative, torsion-free additive commutative monoid (Mathlib `IsAffineAddMonoid`)",
+  kind phrase!"linearly ordered additive abelian group" phrase!"linearly ordered additive abelian groups" [24, 34, 171] "an additive abelian group with a linear order for which addition is monotone (Mathlib `AddCommGroup`, `LinearOrder`, `IsOrderedAddMonoid`)",
+  kindOver phrase!"ordered module" phrase!"ordered modules" [cls 24, cls 33, cls 171, clsOver 35 Q, clsOver (K0 + 27) Q] "over an ordered ring `R` of the article: an ordered additive abelian group with a module structure in which scalar multiplication by a nonnegative scalar and of a nonnegative vector is monotone (Mathlib `IsOrderedModule R M`)",
+  kindOver phrase!"strictly ordered module" phrase!"strictly ordered modules" [cls 24, cls 33, cls 171, clsOver 35 Q, clsOver (K0 + 28) Q] "over an ordered ring `R` of the article: scalar multiplication by a positive scalar and of a positive vector is strictly monotone (Mathlib `IsStrictOrderedModule R M`)",
+  kindOver phrase!"left cancellative action set" phrase!"left cancellative action sets" [clsOver 178 Q, clsOver (K0 + 29) Q] "over a group `G` of the article: `g • x = g • y` gives `x = y` (Mathlib `IsLeftCancelSMul G X`)",
+  kindOver phrase!"cancellative action set" phrase!"cancellative action sets" [clsOver 178 Q, clsOver (K0 + 30) Q] "over a group `G` of the article: `g • x = g • y` gives `x = y` and `g • x = h • x` gives `g = h`, a free action (Mathlib `IsCancelSMul G X`)",
+  kindOver phrase!"left pre-lie algebra" phrase!"left pre-lie algebras" [cls (SegB1.K0 + 43), clsOver (K0 + 31) Q] "over a commutative ring `R` of the article: a left pre-Lie ring with a compatible module structure (Mathlib `LeftPreLieAlgebra R L`)",
+  kindOver phrase!"right pre-lie algebra" phrase!"right pre-lie algebras" [cls (SegB1.K0 + 44), clsOver (K0 + 32) Q] "over a commutative ring `R` of the article: a right pre-Lie ring with a compatible module structure (Mathlib `RightPreLieAlgebra R L`)",
+  kindOver phrase!"lie-admissible algebra" phrase!"lie-admissible algebras" [cls (SegB1.K0 + 45), clsOver (K0 + 33) Q] "over a commutative ring `R` of the article: a Lie-admissible ring with a compatible module structure (Mathlib `LieAdmissibleAlgebra R L`)"
+  ]
 -- «SegB: modifiers of nouns of types»
-def kindMods : List Modifier := []
+-- (a longer phrase before a shorter one that begins it: of two that fit, the first is read)
+def kindMods : List Modifier := [
+  { phrase := phrase!"with monotone left multiplication by nonnegative elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 0))),
+    doc := "of a set with a multiplication, a zero and a preorder: `b ≤ c` gives `a * b ≤ a * c` for `0 ≤ a` (Mathlib `PosMulMono`)" },
+  { phrase := phrase!"with monotone right multiplication by nonnegative elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 1))),
+    doc := "`b ≤ c` gives `b * a ≤ c * a` for `0 ≤ a` (Mathlib `MulPosMono`)" },
+  { phrase := phrase!"with strictly monotone left multiplication by positive elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 2))),
+    doc := "`b < c` gives `a * b < a * c` for `0 < a` (Mathlib `PosMulStrictMono`)" },
+  { phrase := phrase!"with strictly monotone right multiplication by positive elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 3))),
+    doc := "`b < c` gives `b * a < c * a` for `0 < a` (Mathlib `MulPosStrictMono`)" },
+  { phrase := phrase!"with strictly order-reflecting left multiplication by nonnegative elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 4))),
+    doc := "`a * b < a * c` gives `b < c` for `0 ≤ a` (Mathlib `PosMulReflectLT`)" },
+  { phrase := phrase!"with strictly order-reflecting right multiplication by nonnegative elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 5))),
+    doc := "`b * a < c * a` gives `b < c` for `0 ≤ a` (Mathlib `MulPosReflectLT`)" },
+  { phrase := phrase!"with order-reflecting left multiplication by positive elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 6))),
+    doc := "`a * b ≤ a * c` gives `b ≤ c` for `0 < a` (Mathlib `PosMulReflectLE`)" },
+  { phrase := phrase!"with order-reflecting right multiplication by positive elements", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 7))),
+    doc := "`b * a ≤ c * a` gives `b ≤ c` for `0 < a` (Mathlib `MulPosReflectLE`)" },
+  { phrase := phrase!"with order-reflecting left multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 8))),
+    doc := "of a set with a multiplication and an order: `a * b ≤ a * c` gives `b ≤ c` (Mathlib `MulLeftReflectLE`)" },
+  { phrase := phrase!"with strictly order-reflecting left multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 9))),
+    doc := "`a * b < a * c` gives `b < c` (Mathlib `MulLeftReflectLT`)" },
+  { phrase := phrase!"with order-reflecting right multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 10))),
+    doc := "`b * a ≤ c * a` gives `b ≤ c` (Mathlib `MulRightReflectLE`)" },
+  { phrase := phrase!"with strictly order-reflecting right multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 11))),
+    doc := "`b * a < c * a` gives `b < c` (Mathlib `MulRightReflectLT`)" },
+  { phrase := phrase!"with strictly order-reflecting left addition", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 12))),
+    doc := "of a set with an addition and an order: `a + b < a + c` gives `b < c` (Mathlib `AddLeftReflectLT`)" },
+  { phrase := phrase!"with strictly order-reflecting right addition", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 13))),
+    doc := "`b + a < c + a` gives `b < c` (Mathlib `AddRightReflectLT`)" },
+  { phrase := phrase!"with an identity element", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 14))),
+    doc := "of a set with a multiplication: some `u` has `u * x = x = x * u` for all `x` (Mathlib `IsUnital`)" },
+  { phrase := phrase!"without an identity element", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 15))),
+    doc := "of a set with a multiplication: no `u` has `u * x = x = x * u` for all `x` (Mathlib `IsNotUnital`)" },
+  { phrase := phrase!"with self-adjoint decompositions", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 18))),
+    doc := "of an ordered star ring: every self-adjoint element is a difference of two nonnegative ones (Mathlib `SelfAdjointDecompose`)" },
+  { phrase := phrase!"with monotone scalar multiplication by nonnegative scalars", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 19) Q)),
+    doc := "of an ordered module over an ordered ring: `x ≤ y` gives `c • x ≤ c • y` for `0 ≤ c` (Mathlib `PosSMulMono R M`)" },
+  { phrase := phrase!"with strictly monotone scalar multiplication by positive scalars", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 20) Q)),
+    doc := "`x < y` gives `c • x < c • y` for `0 < c` (Mathlib `PosSMulStrictMono R M`)" },
+  { phrase := phrase!"with strictly order-reflecting scalar multiplication by nonnegative scalars", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 21) Q)),
+    doc := "`c • x < c • y` gives `x < y` for `0 ≤ c` (Mathlib `PosSMulReflectLT R M`)" },
+  { phrase := phrase!"with order-reflecting scalar multiplication by positive scalars", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 22) Q)),
+    doc := "`c • x ≤ c • y` gives `x ≤ y` for `0 < c` (Mathlib `PosSMulReflectLE R M`)" },
+  { phrase := phrase!"with monotone scalar multiplication of nonnegative vectors", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 23) Q)),
+    doc := "`c ≤ d` gives `c • x ≤ d • x` for `0 ≤ x` (Mathlib `SMulPosMono R M`)" },
+  { phrase := phrase!"with strictly monotone scalar multiplication of positive vectors", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 24) Q)),
+    doc := "`c < d` gives `c • x < d • x` for `0 < x` (Mathlib `SMulPosStrictMono R M`)" },
+  { phrase := phrase!"with strictly order-reflecting scalar multiplication of nonnegative vectors", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 25) Q)),
+    doc := "`c • x < d • x` gives `c < d` for `0 ≤ x` (Mathlib `SMulPosReflectLT R M`)" },
+  { phrase := phrase!"with order-reflecting scalar multiplication of positive vectors", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 26) Q)),
+    doc := "`c • x ≤ d • x` gives `c ≤ d` for `0 < x` (Mathlib `SMulPosReflectLE R M`)" },
+  { phrase := phrase!"without zero scalar divisors", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 34) Q)),
+    doc := "of a module over a ring: `c • x = 0` gives `c = 0` or `x = 0` (Mathlib `NoZeroSMulDivisors R M`)" },
+  { phrase := phrase!"with successor given by adding one", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 35))),
+    doc := "of a preordered set with an addition and a `1`: an order with successors, the successor of `x` being `x + 1` (Mathlib `SuccAddOrder`)" },
+  { phrase := phrase!"with predecessor given by subtracting one", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 36))),
+    doc := "of a preordered set with a subtraction and a `1`: an order with predecessors, the predecessor of `x` being `x - 1` (Mathlib `PredSubOrder`)" }
+  ]
 -- «SegB: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  { sing := phrase!"right divisor", plural := phrase!"right divisors", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], P, close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 8) a b),
+    doc := "of an element of a semigroup: `a` with `b = c * a` for some `c` (Mathlib `RightDvd a b`, `a ∣ᵣ b`, of `a`, a right divisor of `b`)" }
+  ]
 -- «SegB: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  elemAdj phrase!"additively order-cancellable" (k1 (C0 + 0)) "of an element of a set with an addition and an order: `a + b ≤ a + c` gives `b ≤ c` (Mathlib `AddLECancellable`)",
+  elemAdj phrase!"order-cancellable" (k1 (C0 + 1)) "of an element of a set with a multiplication and an order: `a * b ≤ a * c` gives `b ≤ c` (Mathlib `MulLECancellable`)"
+  ]
 -- «SegB: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"first bézout coefficient of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 2) [P],
+    doc := "of two elements `a`, `b` of a euclidean domain: the `s` of the euclidean algorithm with `gcd a b = a * s + b * t` (Mathlib `EuclideanDomain.gcdA`)" },
+  { name := phrase!"second bézout coefficient of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 3) [P],
+    doc := "the `t` of the euclidean algorithm with `gcd a b = a * s + b * t` (Mathlib `EuclideanDomain.gcdB`)" },
+  { name := phrase!"left residuation of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 4) [P],
+    doc := "of two elements `x`, `y` of a quantale: the supremum of the `z` with `z * x ≤ y` (Mathlib `x ⇨ₗ y`, `Quantale.leftMulResiduation`)" },
+  { name := phrase!"right residuation of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 5) [P],
+    doc := "the supremum of the `z` with `x * z ≤ y` (Mathlib `x ⇨ᵣ y`, `Quantale.rightMulResiduation`)" },
+  { name := phrase!"left additive residuation of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 6) [P],
+    doc := "of two elements `x`, `y` of an additive quantale: the supremum of the `z` with `z + x ≤ y` (Mathlib `AddQuantale.leftAddResiduation`)" },
+  { name := phrase!"right additive residuation of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 7) [P],
+    doc := "the supremum of the `z` with `x + z ≤ y` (Mathlib `AddQuantale.rightAddResiduation`)" },
+  { name := phrase!"point reflection of $v$ through $v$", ty := P ⟶ P ⟶ P,
+    value := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => app2 (lift (.constAt (C0 + 9) [P, Q])) x y,
+    doc := "of a point `y` of an affine space through a point `x`: `x -ᵥ y +ᵥ x` (Mathlib `Equiv.pointReflection x y`)" },
+  { name := phrase!"left-closed reduction of $v$ modulo $v$ from $v$", ty := P ⟶ P ⟶ P ⟶ P, value := .constAt (C0 + 10) [P],
+    doc := "of `b` modulo a period `p > 0` from `a`, in an archimedean linearly ordered additive group: `b` reduced into `[a, a + p)`, and `b` where `p ≤ 0` (Mathlib `toIcoMod`)" },
+  { name := phrase!"right-closed reduction of $v$ modulo $v$ from $v$", ty := P ⟶ P ⟶ P ⟶ P, value := .constAt (C0 + 11) [P],
+    doc := "`b` reduced into `(a, a + p]`, and `b` where `p ≤ 0` (Mathlib `toIocMod`)" },
+  { name := phrase!"left-closed quotient of $v$ modulo $v$ from $v$", ty := P ⟶ P ⟶ P ⟶ .real, value := .constAt (C0 + 12) [P],
+    doc := "the integer `n` with `b - n • p` in `[a, a + p)`, and `0` where `p ≤ 0` (Mathlib `toIcoDiv`)" },
+  { name := phrase!"right-closed quotient of $v$ modulo $v$ from $v$", ty := P ⟶ P ⟶ P ⟶ .real, value := .constAt (C0 + 13) [P],
+    doc := "the integer `n` with `b - n • p` in `(a, a + p]`, and `0` where `p ≤ 0` (Mathlib `toIocDiv`)" }
+  ]
 -- «SegB: notations»
 def methods : List Method := []
 end SegB

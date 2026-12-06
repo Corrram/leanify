@@ -290,6 +290,19 @@ import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.Algebra.Group.UniqueProds.Basic
 import Mathlib.Algebra.Order.AddGroupWithTop
 import Mathlib.Algebra.Order.Monoid.Defs
+import Mathlib.Algebra.Order.GroupWithZero.Defs
+import Mathlib.Algebra.Order.Monoid.Unbundled.Defs
+import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
+import Mathlib.Algebra.Group.Monoid
+import Mathlib.Algebra.AffineMonoid.Basic
+import Mathlib.Algebra.Order.Module.Defs
+import Mathlib.Algebra.Group.Action.Defs
+import Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import Mathlib.Algebra.Divisibility.Basic
+import Mathlib.Algebra.EuclideanDomain.Defs
+import Mathlib.Algebra.Order.ToIntervalMod
+import Mathlib.Algebra.Order.Star.Basic
+import Mathlib.Algebra.Order.SuccPred
 -- (the imports of segment B are written above this line; nothing else is written here)
 -- «SegC: imports» (after this line)
 import Mathlib.Topology.Spectral.Prespectral
@@ -1348,6 +1361,46 @@ abbrev euclRemOf {α : Type} [EuclideanDomain α] (a b : α) : α := a % b
 abbrev normalizeOf {α : Type} [MonoidWithZero α] [NormalizationMonoid α] (a : α) : α := normalize a
 abbrev HasMixedCharZero {α : Type} [CommRing α] (p : ℝ) : Prop := ∃ n : ℕ, (n : ℝ) = p ∧ MixedCharZero α n
 abbrev kstarOf {α : Type} [KleeneAlgebra α] (a : α) : α := KStar.kstar a
+
+
+/-! ##### Segment B, round 3: ordered monoids and modules, residuations, interval reductions -/
+
+abbrev IsAddLECancellableOf {α : Type} [Add α] [LE α] (a : α) : Prop := AddLECancellable a
+abbrev IsMulLECancellableOf {α : Type} [Mul α] [LE α] (a : α) : Prop := MulLECancellable a
+open Classical in
+noncomputable abbrev euclGcdAOf {α : Type} [EuclideanDomain α] (a b : α) : α := EuclideanDomain.gcdA a b
+open Classical in
+noncomputable abbrev euclGcdBOf {α : Type} [EuclideanDomain α] (a b : α) : α := EuclideanDomain.gcdB a b
+noncomputable abbrev leftMulResiduationOf {α : Type} [Semigroup α] [CompleteLattice α] (x y : α) : α :=
+  Quantale.leftMulResiduation x y
+noncomputable abbrev rightMulResiduationOf {α : Type} [Semigroup α] [CompleteLattice α] (x y : α) : α :=
+  Quantale.rightMulResiduation x y
+noncomputable abbrev leftAddResiduationOf {α : Type} [AddSemigroup α] [CompleteLattice α] (x y : α) : α :=
+  AddQuantale.leftAddResiduation x y
+noncomputable abbrev rightAddResiduationOf {α : Type} [AddSemigroup α] [CompleteLattice α] (x y : α) : α :=
+  AddQuantale.rightAddResiduation x y
+abbrev IsRightDvdOf {α : Type} [Semigroup α] (a b : α) : Prop := RightDvd a b
+abbrev pointReflectionOf {α : Type} (β : Type) [AddGroup β] [AddTorsor β α] (x y : α) : α :=
+  @Equiv.pointReflection β α _ _ x y
+-- (`toIcoMod` and the others are stated in an archimedean linearly ordered additive abelian
+-- group with a period `p > 0`: these two properties of the order decide the value, and where
+-- one fails the value is `b`, or `0`)
+open Classical in
+noncomputable abbrev icoReductionOf {α : Type} [AddCommGroup α] [LinearOrder α] (b p a : α) : α :=
+  if h : IsOrderedAddMonoid α ∧ Archimedean α ∧ 0 < p then
+    haveI := h.1; haveI := h.2.1; toIcoMod h.2.2 a b else b
+open Classical in
+noncomputable abbrev iocReductionOf {α : Type} [AddCommGroup α] [LinearOrder α] (b p a : α) : α :=
+  if h : IsOrderedAddMonoid α ∧ Archimedean α ∧ 0 < p then
+    haveI := h.1; haveI := h.2.1; toIocMod h.2.2 a b else b
+open Classical in
+noncomputable abbrev icoQuotientOf {α : Type} [AddCommGroup α] [LinearOrder α] (b p a : α) : ℝ :=
+  if h : IsOrderedAddMonoid α ∧ Archimedean α ∧ 0 < p then
+    haveI := h.1; haveI := h.2.1; ((toIcoDiv h.2.2 a b : ℤ) : ℝ) else 0
+open Classical in
+noncomputable abbrev iocQuotientOf {α : Type} [AddCommGroup α] [LinearOrder α] (b p a : α) : ℝ :=
+  if h : IsOrderedAddMonoid α ∧ Archimedean α ∧ 0 < p then
+    haveI := h.1; haveI := h.2.1; ((toIocDiv h.2.2 a b : ℤ) : ℝ) else 0
 
 -- (end of segment B)
 

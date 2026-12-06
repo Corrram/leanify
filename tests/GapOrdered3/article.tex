@@ -1,0 +1,142 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): classes of an order and a multiplication, an addition or a scalar multiplication (monotone, strictly monotone and order-reflecting multiplication), order-cancellable elements, successors by adding one and the reductions of an element modulo a period.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ordered monoids, semirings and modules}
+
+\begin{lemma}\label{posmul-mono}
+Let $R$ be an ordered semiring with monotone left multiplication by nonnegative elements and let $a,b,c\in R$. If $0\le a$ and $b\le c$, then $ab\le ac$.
+\end{lemma}
+
+\begin{lemma}\label{mulpos-mono}
+Let $R$ be an ordered semiring with monotone right multiplication by nonnegative elements and let $a,b,c\in R$. If $0\le a$ and $b\le c$, then $ba\le ca$.
+\end{lemma}
+
+\begin{lemma}\label{posmul-strict-mono}
+Let $R$ be an ordered semiring with strictly monotone left multiplication by positive elements and let $a,b,c\in R$. If $0<a$ and $b<c$, then $ab<ac$.
+\end{lemma}
+
+\begin{lemma}\label{mulpos-strict-mono}
+Let $R$ be an ordered semiring with strictly monotone right multiplication by positive elements and let $a,b,c\in R$. If $0<a$ and $b<c$, then $ba<ca$.
+\end{lemma}
+
+\begin{lemma}\label{posmul-reflect-lt}
+Let $R$ be an ordered semiring with strictly order-reflecting left multiplication by nonnegative elements and let $a,b,c\in R$. If $0\le a$ and $ab<ac$, then $b<c$.
+\end{lemma}
+
+\begin{lemma}\label{mulpos-reflect-lt}
+Let $R$ be an ordered semiring with strictly order-reflecting right multiplication by nonnegative elements and let $a,b,c\in R$. If $0\le a$ and $ba<ca$, then $b<c$.
+\end{lemma}
+
+\begin{lemma}\label{posmul-reflect-le}
+Let $R$ be an ordered semiring with order-reflecting left multiplication by positive elements and let $a,b,c\in R$. If $0<a$ and $ab\le ac$, then $b\le c$.
+\end{lemma}
+
+\begin{lemma}\label{mulpos-reflect-le}
+Let $R$ be an ordered semiring with order-reflecting right multiplication by positive elements and let $a,b,c\in R$. If $0<a$ and $ba\le ca$, then $b\le c$.
+\end{lemma}
+
+\begin{lemma}\label{mulleft-reflect-le}
+Let $M$ be an ordered commutative monoid with order-reflecting left multiplication and let $a,b,c\in M$. If $ab\le ac$, then $b\le c$.
+\end{lemma}
+
+\begin{lemma}\label{mulleft-reflect-lt}
+Let $M$ be an ordered commutative monoid with strictly order-reflecting left multiplication and let $a,b,c\in M$. If $ab<ac$, then $b<c$.
+\end{lemma}
+
+\begin{lemma}\label{mulright-reflect-le}
+Let $M$ be an ordered commutative monoid with order-reflecting right multiplication and let $a,b,c\in M$. If $ba\le ca$, then $b\le c$.
+\end{lemma}
+
+\begin{lemma}\label{mulright-reflect-lt}
+Let $M$ be an ordered commutative monoid with strictly order-reflecting right multiplication and let $a,b,c\in M$. If $ba<ca$, then $b<c$.
+\end{lemma}
+
+\begin{lemma}\label{addleft-reflect-lt}
+Let $M$ be an ordered additive monoid with strictly order-reflecting left addition and let $a,b,c\in M$. If $a+b<a+c$, then $b<c$.
+\end{lemma}
+
+\begin{lemma}\label{addright-reflect-lt}
+Let $M$ be an ordered additive monoid with strictly order-reflecting right addition and let $a,b,c\in M$. If $b+a<c+a$, then $b<c$.
+\end{lemma}
+
+\begin{lemma}\label{mul-le-cancellable}
+Let $M$ be an ordered commutative monoid and let $a\in M$. If $a$ is order-cancellable, then $a$ is left regular.
+\end{lemma}
+
+\begin{lemma}\label{add-le-cancellable}
+Let $M$ be an ordered additive monoid and let $a\in M$. If $a$ is additively order-cancellable, then $a$ is additively left regular.
+\end{lemma}
+
+\begin{lemma}\label{possmul-mono}
+Let $K$ be an ordered field and let $V$ be a strictly ordered module over $K$ with monotone scalar multiplication by nonnegative scalars. Let $c\in K$ and let $x,y\in V$. If $0\le c$ and $x\le y$, then $cx\le cy$.
+\end{lemma}
+
+\begin{lemma}\label{possmul-strict-mono}
+Let $K$ be an ordered field and let $V$ be an ordered module over $K$ with strictly monotone scalar multiplication by positive scalars. Let $c\in K$ and let $x,y\in V$. If $0<c$ and $x<y$, then $cx<cy$.
+\end{lemma}
+
+\begin{lemma}\label{possmul-reflect-lt}
+Let $K$ be an ordered field and let $V$ be an ordered module over $K$ with strictly order-reflecting scalar multiplication by nonnegative scalars. Let $c\in K$ and let $x,y\in V$. If $0\le c$ and $cx<cy$, then $x<y$.
+\end{lemma}
+
+\begin{lemma}\label{possmul-reflect-le}
+Let $K$ be an ordered field and let $V$ be an ordered module over $K$ with order-reflecting scalar multiplication by positive scalars. Let $c\in K$ and let $x,y\in V$. If $0<c$ and $cx\le cy$, then $x\le y$.
+\end{lemma}
+
+\begin{lemma}\label{smulpos-mono}
+Let $K$ be an ordered field and let $V$ be a strictly ordered module over $K$ with monotone scalar multiplication of nonnegative vectors. Let $c,d\in K$ and let $x\in V$. If $0\le x$ and $c\le d$, then $cx\le dx$.
+\end{lemma}
+
+\begin{lemma}\label{smulpos-strict-mono}
+Let $K$ be an ordered field and let $V$ be an ordered module over $K$ with strictly monotone scalar multiplication of positive vectors. Let $c,d\in K$ and let $x\in V$. If $0<x$ and $c<d$, then $cx<dx$.
+\end{lemma}
+
+\begin{lemma}\label{smulpos-reflect-lt}
+Let $K$ be an ordered field and let $V$ be an ordered module over $K$ with strictly order-reflecting scalar multiplication of nonnegative vectors. Let $c,d\in K$ and let $x\in V$. If $0\le x$ and $cx<dx$, then $c<d$.
+\end{lemma}
+
+\begin{lemma}\label{smulpos-reflect-le}
+Let $K$ be an ordered field and let $V$ be an ordered module over $K$ with order-reflecting scalar multiplication of positive vectors. Let $c,d\in K$ and let $x\in V$. If $0<x$ and $cx\le dx$, then $c\le d$.
+\end{lemma}
+
+\begin{lemma}\label{ordered-module}
+Let $K$ be an ordered field and let $V$ be an ordered module over $K$. Let $c\in K$ and let $x\in V$. If $0\le c$ and $0\le x$, then $0\le cx$.
+\end{lemma}
+
+\begin{lemma}\label{strictly-ordered-module}
+Let $K$ be an ordered field and let $V$ be a strictly ordered module over $K$. Let $c\in K$ and let $x\in V$. If $0<c$ and $0<x$, then $0<cx$.
+\end{lemma}
+
+\begin{lemma}\label{succ-add-order}
+Let $R$ be an ordered semiring with successor given by adding one and let $x\in R$. Then the successor of $x$ is $x+1$.
+\end{lemma}
+
+\begin{lemma}\label{pred-sub-order}
+Let $R$ be a floor ring with predecessor given by subtracting one and let $x\in R$. Then the predecessor of $x$ is $x-1$.
+\end{lemma}
+
+\begin{lemma}\label{to-ico-mod}
+Let $G$ be an archimedean linearly ordered additive abelian group and let $a,b,p\in G$. If $0<p$, then $a$ is at most the left-closed reduction of $b$ modulo $p$ from $a$.
+\end{lemma}
+
+\begin{lemma}\label{to-ioc-mod}
+Let $G$ be an archimedean linearly ordered additive abelian group and let $a,b,p\in G$. If $0<p$, then the right-closed reduction of $b$ modulo $p$ from $a$ is at most $a+p$.
+\end{lemma}
+
+\begin{lemma}\label{to-ico-div}
+Let $G$ be an archimedean linearly ordered additive abelian group and let $a,p\in G$. If $0<p$, then the left-closed quotient of $a$ modulo $p$ from $a$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{to-ioc-div}
+Let $G$ be an archimedean linearly ordered additive abelian group and let $a,p\in G$. If $0<p$, then the right-closed quotient of $a+p$ modulo $p$ from $a$ is $0$.
+\end{lemma}
+
+\end{document}
