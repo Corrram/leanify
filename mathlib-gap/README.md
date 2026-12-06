@@ -130,10 +130,14 @@ reader lacks) goes into its report.
   It rewrites `docs/glossary.md` and `tests/ModelsCheck/Check.lean`; these two are **not
   committed** (`git checkout -- docs/glossary.md tests/ModelsCheck/Check.lean` before `git add`):
   whoever puts the segments together writes them again for the whole vocabulary.
+  With two new articles in one round, the last stage of the first gate fails as long as the
+  second article has no `check.txt`: run the gate of each, and trust the last one.
 - **The report**, `PAR_REPORT.md` at the root of the working copy (not committed): the rows done
   (`name<TAB>note`, one a line), the rows tried and not added (`name<TAB>stuck|skip<TAB>why`), a
   row for the table of `docs/writing.md` (the phrases, and what they mean), and what is needed
   outside the segment.
+
+What a worker needed outside its segment is collected in [backlog.md](backlog.md).
 
 Putting the segments together: the commits of the branches are picked onto the main branch in the
 order of the segments (they touch different lines), the pins of the new articles are written

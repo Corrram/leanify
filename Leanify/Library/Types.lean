@@ -1308,8 +1308,8 @@ def kindMods : List Modifier := [
     "of a ring or a field: `1` in characteristic zero, the characteristic where that is a prime (Mathlib `ExpChar R p`)",
   { phrase := phrase!"injective", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 56) Q)),
     doc := "of a module over a ring: maps into it extend along injective linear maps (Mathlib `Module.Injective R M`)" },
-  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 57) Q)),
-    doc := "of a module: finitely many generators with finitely many relations (Mathlib `Module.FinitePresentation R M`)" },
+  -- (`finitely presented` of a module is in the modifiers of segment D, after the one of an
+  -- algebra: an algebra is a module too, and of two modifiers that fit, the first is read)
   { phrase := phrase!"stably free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 58) Q)),
     doc := "of a module: its sum with a finitely generated free module is free (Mathlib `Module.IsStablyFree R M`)" },
   { phrase := phrase!"with central radical", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 63) Q)),
@@ -1706,6 +1706,9 @@ def kindMods : List Modifier := [
     doc := "of an algebra: as `of finite type` (Mathlib `Algebra.FiniteType R A`)" },
   { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 3) Q)),
     doc := "of an algebra: a quotient of a polynomial ring in finitely many variables by a finitely generated ideal (Mathlib `Algebra.FinitePresentation R A`)" },
+  -- (of a module, from segment B: after the one of an algebra, which is a module too)
+  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (SegB.K0 + 57) Q)),
+    doc := "of a module: finitely many generators with finitely many relations (Mathlib `Module.FinitePresentation R M`)" },
   { phrase := phrase!"essentially of finite type", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 4) Q)),
     doc := "of a commutative algebra: a localization of an algebra of finite type (Mathlib `Algebra.EssFiniteType R A`)" },
   { phrase := phrase!"formally unramified", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 5) Q)),
