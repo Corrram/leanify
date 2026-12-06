@@ -102,3 +102,100 @@ Seen when the segments of round 2 were put together:
   - A numeral as the subject (`Then $1$ is at most the Kleene star of $a$`), as in round 1.
 - **Claims that only bind the type** (the class is checked by ModelsCheck, the phrase by the reading): strong normalization monoids, multiplicatively archimedean, formally real, mixed characteristic, the Lie ring modules, the additive action sets.
 
+# Round 3 (2026-12-06)
+
+Seven workers (segments A–F and the fields of numbers) took the 1603 open rows: 352 done,
+798 stuck, 346 skip, 107 left open (`not tried`); `ValuativeRel`, a skip row, is done with
+them. What several of them met:
+
+- **A constant cannot need a property class** (a class with `prop := true`). The reader looks
+  for a constant's classes among the data classes of the type only (`Elab.classesOf`, not the
+  properties), so a notion or modifier whose constant needs `Nonempty`, `WellFoundedLT`,
+  `IsDomain`, `Finite`, `IsOrderedAddMonoid`, `Archimedean`, `IsTopologicalRing` or
+  `IsStrictOrderedRing` is never applied, even where the binder states the property. Seen in
+  segments A (`Function.argmin`, `argmax`, `invFunOn` stuck), B (`toIcoMod` and the other
+  reductions: classical `if` in the wrappers), D (`IsPurelyInseparable.exponent`,
+  `elemExponent`, `IsStandardSmooth.relativeDimension`: `if h : … then … else 0`; `SameRay`
+  over ℝ only), E (`Polynomial.cyclotomic'` over a field; maximum cliques with `Fintype`)
+  and F (`the exponential of $x$` asks for a normed ring). Letting the needs of a constant
+  accept the properties that the binder states would open these rows and simplify the wrappers.
+- **`gives` above the segments** (none edited):
+  - 11 (CommRing) → 152 or 203 (CommMonoidWithZero), 80 (CommMonoid) and 185
+    (MonoidWithZero). Without it `normalized GCD monoid` (`SegB2.K0 + 4`) and `normalization
+    monoid` (`SegB2.K0 + 3`) cannot be said of a commutative ring or a unique factorization
+    domain: `Polynomial.content`, `Polynomial.primPart`, `UniqueFactorizationMonoid.radical`,
+    `UniqueFactorizationMonoid.moebius`, `EuclideanDomain.divRadical` stay stuck, and
+    `HasEnoughRootsOfUnity` is read on commutative rings only.
+  - 83 (CompleteLattice) → 195 (BoundedOrder): `atom`, `coatom`, `least element of $v$` in a
+    complete lattice. 81 (Lattice) → 149, 150 (the semilattices), as in rounds 1 and 2.
+  - 93 (StarRing) → `SegB1.K0 + 49` (Star): `SelfAdjointDecompose` needs `[10, 93, 33]` now.
+  - 27 (NormedSpace ℝ) → 35 at ℝ (`Module ℝ`), as class 40 does over a type of the article:
+    then `with separating dual`, `polynormable` (stated for real topological vector spaces) and
+    `Montel`, `quasi-complete` (for real normed spaces) are read of both kinds of space.
+  - 39 (NormedField) → the norm (25, or 208/91), as in round 1: `\|x\|` of an element of a
+    normed field or an RCLike field is not read.
+  - 196 (PseudoEMetricSpace) → `SegC.K0 + 12` (EDist); `Set.infsep` asks for class 196 now.
+  - `CStarAlgebra` (segment F) gives 91, 93, 29, 94 but not `NormedAlgebra ℂ`, `StarModule ℂ`
+    (a class without arguments cannot give a class over `C`). The older noun `$C^*$-algebra`
+    (six classes) is not Mathlib's `CStarAlgebra`; it could bind that class.
+- **Class 203 against class 152** (both `CommMonoidWithZero`), again: `proper divisor of $v$`
+  is not found in `a commutative monoid with zero`. One of the two should go.
+- **Notations missing**: an additive action that is not a torsor (`g +ᵥ x`: `MeasurableVAdd`,
+  `MeasurableConstVAdd`, `IsCancelVAdd`, `AddDistribAddAction` have no claim) and an action of
+  a monoid or a semigroup (`MulActionWithZero`, `SemigroupAction`).
+- **Forms the reader lacks** (the claims were written around them):
+  - `has` with a `with …` phrase that has a variable or a number (`$A$ has entries in $S$`,
+    `$K$ has enough roots of unity of order $1$`), that begins with `the` (`has the Tietze
+    extension property`) or that is a noun (`$E$ has a separating dual`).
+  - a phrase with a number after `is` (`Then $X$ is of small inductive dimension at most $0$`),
+    and a `kindNum` phrase that does not end with its number (`pretransitive on tuples of $n$
+    distinct points` is cut after `$n$`).
+  - a `kindNum` over another type: `an action set over $G$ pretransitive on tuples of distinct
+    points of length $n$` looks for the group's classes on the noun's own type
+    (`MulAction.IsMultiplyPretransitive`, `IsMultiplyPreprimitive`,
+    `Algebra.IsStandardSmoothOfRelativeDimension` stuck).
+  - a notion of two types (`the Gromov-Hausdorff distance between $X$ and $Y$`), and a notion
+    whose two arguments are graphs on two types (`killCopies`, `copyCount` are of graphs on the
+    same type).
+  - `the number of …` is always read as a count, so a notion named `number of … in $v$` is never
+    reached (`copy count of $v$ in $v$`).
+  - a notion that begins with a variable and a hyphen (`the $p$-adic valuation of $n$`) or a
+    constant notion (`the golden ratio`) as a subject: read only in `We write … for …`.
+  - a notion inside a notion before its last argument, `Then $A$ is a subset of NOTION`,
+    `$x$ is an element of NOTION`, `let $g$ be the generic point of $X$`.
+  - negated modifiers (`$t$ is not adjacent to $s$ in $G$`), `there is $u\in V$ with … such
+    that …`, `$A_{ij}$` of a matrix bound by a noun, `Let $A,B\subseteq E$ be ADJ`, negative
+    numerals as elements (`$ii=-1$`), `\|x\wedge y\|`, `For every complex number $z$ with $a$
+    and $b$, …`, a noun with `of` in its words (`clique of maximum size`), a phrase that begins
+    with an article after `is` (`an extremum of $v$ on $v$`).
+  - a modifier of an element with a type bound over the element's type after it (`$c$ is
+    regular on $M$`, `IsSMulRegular`, 140 uses).
+  - nouns of maps with a complement (`a covering map on $A$`, `a local homeomorphism on $A$`)
+    would be second readings of nouns the vocabulary has; `continuous on $A$` (`ContinuousOn`)
+    is not in the vocabulary; `finite-dimensional real normed space` is not read (class 36 is
+    over a type of the article).
+- **Render**: a constant of three arguments whose name has `#1`/`#2` is rendered by the
+  two-argument rule (`\operatorname{H}_{#1}(#2,#3)`); the hyperoperation is
+  `\operatorname{hyperop}` for now.
+- **Proof support**: the lemma `prime_of` (the vocabulary's primality to `Nat.Prime`) is written
+  in `tests/GapArithmetic3/Proofs.lean` and `tests/GapNumbers3/Proofs.lean`; it could move to
+  `Leanify/Integers.lean`. `Leanify.Arithmetic.toRat` could move to the core too.
+- **Words chosen to avoid a clash**: `number of primes below $v$` (`Nat.primeCounting'`; `less
+  than` changed a reading of tests/Arithmetic), `signum of $v$` (`sign of` is of permutations),
+  `$v$th integer root of $v$`, `positive part of the logarithm of $v$`, `unit vector in the
+  direction of $v$` (`normalization of` is of normalization monoids), `copy count of $H$ in $G$`.
+  `strictly between $v$ and $v$` (betweenness, segment F) is a prefix of the circular one of
+  segment A2, which tests/GapPosets still reads. `projective` is now said of compact Hausdorff
+  spaces and of modules (told apart by the noun). `commutative $C^*$-algebra` is one noun now.
+- **Claims that only bind the type** (class checked by ModelsCheck, phrase by the reading):
+  13 rows of segment C (marked in their notes) and in segment D the valuative relations and
+  extensions, enough roots of unity, integrally closed in, strongly transcendental, torsion
+  modules, standard open immersions, differential algebras, Liouville extensions, epimorphic
+  algebras, the constants of the base, divisible and rootable groups, fixed points and
+  quasi-preprimitive actions of additive groups, the derived length, the exponents and the
+  relative dimension.
+- **Ledger**: `Chebyshev.theta`, `Chebyshev.psi`, `Nat.fermatNumber`, `mersenne`,
+  `Real.sigmoid` are `skip`: older entries read them with meanings in the core language, not
+  with Mathlib's names. `ValuativeRel` is `done` (class `valuative relation`, segment D).
+- Wrappers with classical decidability (segment A: `UV.compress`, `Equiv.swap`,
+  `Set.piecewise`) take the instances from `Classical`; the proofs use `classical` to match.
