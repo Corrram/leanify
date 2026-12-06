@@ -2900,19 +2900,113 @@ namespace SegA
 def K0 : Nat := 562
 def C0 : Nat := 580
 -- «SegA: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  { name := w!"regular cardinal order", lean := w!"IsRegularCardinalOrder", needs := [34, 141], prop := true }]  -- K0 + 0
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := []
+def table : List (Ty × Codes × Codes × List Ty) := [
+  (PQ ⟶ .prop, w!"\\operatorname{IsConst}", w!"Leanify.Types.IsConstMap", []),  -- C0 + 0
+  (PQ ⟶ .prop, w!"\\operatorname{FiniteToOne}", w!"Leanify.Types.IsFiniteToOneOf", []),  -- C0 + 1
+  (PQ ⟶ .prop, w!"\\operatorname{Northcott}", w!"Leanify.Types.IsNorthcottOf", [cls 30 Q]),  -- C0 + 2
+  (PQ ⟶ (Q ⟶ P) ⟶ SQ ⟶ .prop, w!"\\operatorname{LeftInvOn}", w!"Leanify.Types.LeftInvOnOf", []),  -- C0 + 3
+  (PQ ⟶ (Q ⟶ P) ⟶ SP ⟶ .prop, w!"\\operatorname{RightInvOn}", w!"Leanify.Types.RightInvOnOf", []),  -- C0 + 4
+  (PQ ⟶ (Q ⟶ P) ⟶ SQ ⟶ SP ⟶ .prop, w!"\\operatorname{InvOn}", w!"Leanify.Types.InvOnOf", []),  -- C0 + 5
+  (PQ ⟶ SP ⟶ SQ, w!"\\operatorname{kernImage}", w!"Leanify.Types.kernImageOf", []),  -- C0 + 6
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{IsExtrOn}", w!"Leanify.Types.IsExtrOnOf", [cls 32 Q]),  -- C0 + 7
+  (RP ⟶ RP, w!"\\operatorname{Join}", w!"Relation.Join", []),  -- C0 + 8
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{SuperChain}", w!"Leanify.Types.IsSuperChainLE", [cls 30]),  -- C0 + 9
+  (SP ⟶ SP, w!"\\operatorname{SuccChain}", w!"Leanify.Types.succChainLE", [cls 30]),  -- C0 + 10
+  (SP, w!"\\operatorname{maxChain}", w!"Leanify.Types.maxChainLE", [cls 30]),  -- C0 + 11
+  (SP ⟶ .prop, w!"\\operatorname{ChainClosure}", w!"Leanify.Types.ChainClosureLE", [cls 30]),  -- C0 + 12
+  (SP ⟶ SP ⟶ SP, w!"#1\\barwedge #2", w!"Leanify.Types.infsOf", [cls 81]),  -- C0 + 13
+  (SP ⟶ SP ⟶ SP, w!"#1\\veebar #2", w!"Leanify.Types.supsOf", [cls 81]),  -- C0 + 14
+  (P ⟶ .real, w!"\\operatorname{encode}", w!"Leanify.Types.encodeOf", [cls (SegA2.K0 + 1)]),  -- C0 + 15
+  (.real ⟶ P, w!"\\operatorname{ofNat}", w!"Leanify.Types.ofNatOf", [cls (SegA2.K0 + 2)]),  -- C0 + 16
+  (P, w!"\\operatorname{rad}", w!"Leanify.Types.orderRadicalOf", [cls 83]),  -- C0 + 17
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{IsMaximal}", w!"Leanify.Types.IsMaximalJHOf", [cls 81, cls (SegA2.K0 + 8)]),  -- C0 + 18
+  (.real ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{CovBySMul}", w!"Leanify.Types.IsCovBySMulOf", [cls 3]),  -- C0 + 19
+  (.real ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{CovByVAdd}", w!"Leanify.Types.IsCovByVAddOf", [cls 167]),  -- C0 + 20
+  (.real ⟶ SP ⟶ .prop, w!"\\operatorname{ApproxSubgroup}", w!"Leanify.Types.IsApproximateSubgroupOf", [cls 4]),  -- C0 + 21
+  (.real, w!"\\operatorname{RS}", w!"Leanify.Types.ruzsaSzemerediNumberOf", [cls 182, cls 183]),  -- C0 + 22
+  (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{compress}", w!"Leanify.Types.uvCompressOf", [cls 219]),  -- C0 + 23
+  (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{swap}", w!"Leanify.Types.swapOf", []),  -- C0 + 24
+  (SP ⟶ PQ ⟶ PQ ⟶ PQ, w!"\\operatorname{piecewise}", w!"Leanify.Types.piecewiseOf", []),  -- C0 + 25
+  (SP ⟶ .prop, w!"\\operatorname{BooleanGenerators}", w!"Leanify.Types.IsBooleanGeneratorsOf", [cls 83]),  -- C0 + 26
+  (PQ ⟶ PQ ⟶ Q ⟶ Q ⟶ .prop, w!"\\operatorname{CoeqRel}", w!"Leanify.Types.coequalizerRelOf", [])]  -- C0 + 27
 -- «SegA: nouns of types»
-def kinds : List Noun := []
+def kinds : List Noun := [
+  kind phrase!"regular cardinal order" phrase!"regular cardinal orders" [34, 141, K0 + 0] "a well-founded totally ordered set whose order type is at most the ordinal of its cofinality: a regular cardinal (Mathlib `IsRegularCardinalOrder`)"]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := []
 -- «SegA: nouns»
-def nouns : List Noun := []
+def nouns : List Noun := [
+  relNoun phrase!"superchain" phrase!"superchains" (fun a h => k2 (C0 + 9) a h) "of a subset of an ordered set: a chain that contains it properly (Mathlib `SuperChain (· ≤ ·)`)",
+  subsetNoun phrase!"set of boolean generators" phrase!"sets of boolean generators" (k1 (C0 + 26)) "of a complete lattice: atoms such that a compact element below the supremum of finitely many of them is the supremum of some of these (Mathlib `IsCompactlyGenerated.BooleanGenerators`)"]
 -- «SegA: modifiers»
-def mods : List Modifier := []
+def mods : List Modifier := [
+  mapAdj phrase!"constant" (kk1 (C0 + 0)) "of a map: any two points have the same value (Mathlib `Function.IsConst`)",
+  mapAdj phrase!"finite-to-one" (kk1 (C0 + 1)) "of a map: the preimage of a finite set is finite, the cofinite filter tends to the cofinite filter (Mathlib `Filter.TendstoCofinite`)",
+  mapAdj phrase!"northcott" (kk1 (C0 + 2)) "of a map to an ordered set: the points whose value is at most `b` are finitely many, for every `b` (Mathlib `Northcott`)",
+  { phrase := phrase!"left inverse to $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun f => lamT SQ (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun g => app (kk2 (C0 + 3) g f) a,
+    doc := "of a map `g` and a map `f` the other way, on a set of the domain of `f`: `g (f x) = x` for every `x` in it (Mathlib `Set.LeftInvOn g f s`)" },
+  { phrase := phrase!"right inverse to $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun f => lamT SP (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun g => app (kk2 (C0 + 4) g f) b,
+    doc := "of a map `g` and a map `f` the other way, on a set of the domain of `g`: `f (g y) = y` for every `y` in it (Mathlib `Set.RightInvOn g f t`)" },
+  { phrase := phrase!"inverse to $v$ from $v$ to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun f => lamT SQ (fun _ => tt) fun a => lamT SP (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun g => app (app (kk2 (C0 + 5) g f) a) b,
+    doc := "of a map `g` and a map `f` the other way, with a set `s` of the domain of `f` and a set `t` of its codomain: left inverse to `f` on `s` and right inverse to it on `t` (Mathlib `Set.InvOn g f s t`)" },
+  { phrase := phrase!"with an extremum on $v$ at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT P (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 7) f s) a,
+    doc := "of a map to a preordered set, a set of its domain and a point: the value at the point is the least or the greatest of the values on the set (Mathlib `IsExtrOn f s a`)" },
+  { phrase := phrase!"in the chain closure", prenominal := false, ty := SP, pred := setP (k1 (C0 + 12)),
+    doc := "of a subset of an ordered set: reached from the empty set by successor chains and unions (Mathlib `ChainClosure (· ≤ ·)`)" },
+  { phrase := phrase!"maximal below $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 18) x y,
+    doc := "of two elements of a Jordan-Hölder lattice: the first is a maximal subobject of the second (Mathlib `JordanHolderLattice.IsMaximal x y`)" },
+  { phrase := phrase!"covered by $v$ translates of $v$", prenominal := false, ty := SP,
+    pred := close <| lamT .real (fun _ => tt) fun c => lamT SP (fun _ => tt) fun b => lamT SP (fun _ => tt) fun a => app (k2 (C0 + 19) c a) b,
+    doc := "of two subsets of a monoid: the first lies in the union of at most `K` left translates `x B` of the second (Mathlib `CovBySMul M K A B`)" },
+  { phrase := phrase!"covered by $v$ additive translates of $v$", prenominal := false, ty := SP,
+    pred := close <| lamT .real (fun _ => tt) fun c => lamT SP (fun _ => tt) fun b => lamT SP (fun _ => tt) fun a => app (k2 (C0 + 20) c a) b,
+    doc := "of two subsets of an additive monoid: the first lies in the union of at most `K` translates `x + B` of the second (Mathlib `CovByVAdd M K A B`)" },
+  { phrase := phrase!"$v$-approximate", prenominal := true, ty := SP,
+    pred := close <| lamT .real (fun _ => tt) fun c => lamT SP (fun _ => tt) fun a => k2 (C0 + 21) c a,
+    doc := "of a subset of a group: a `K`-approximate subgroup, which has `1`, is symmetric and whose square is covered by `K` translates of it (Mathlib `IsApproximateSubgroup K A`)" },]
 -- «SegA: notions»
-def notions : List Notion := []
+def notions : List Notion := [
+  { name := phrase!"kernel image of $v$ under $v$", ty := SP ⟶ PQ ⟶ SQ,
+    value := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 6) f a,
+    doc := "of a set and a map: the points of the codomain whose whole preimage lies in the set (Mathlib `Set.kernImage f s`)" },
+  { name := phrase!"join of $v$", ty := RP ⟶ RP, value := .constAt (C0 + 8) [P],
+    doc := "of a relation: two elements are related when both are related to a third (Mathlib `Relation.Join`)" },
+  { name := phrase!"successor chain of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 10) [P],
+    doc := "of a subset of an ordered set: a chain that contains it properly where it is a chain that is not maximal, and the set itself otherwise (Mathlib `SuccChain (· ≤ ·)`)" },
+  { name := phrase!"hausdorff maximal chain of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 11),
+    doc := "of an ordered set: the maximal chain that Hausdorff's maximality principle gives, the union of the chain closure (Mathlib `maxChain (· ≤ ·)`)" },
+  { name := phrase!"pointwise meet of $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt (C0 + 13) [P],
+    doc := "of two subsets of a lattice: the meets `a ⊓ b` of an element of each (Mathlib `s ⊼ t`, `HasInfs.infs`)" },
+  { name := phrase!"pointwise join of $v$ and $v$", ty := SP ⟶ SP ⟶ SP, value := .constAt (C0 + 14) [P],
+    doc := "of two subsets of a lattice: the joins `a ⊔ b` of an element of each (Mathlib `s ⊻ t`, `HasSups.sups`)" },
+  { name := phrase!"code of $v$", ty := P ⟶ .real, value := .constAt (C0 + 15) [P],
+    doc := "of an element of an encodable set: the natural number that encodes it (Mathlib `Encodable.encode`)" },
+  { name := phrase!"decoding of $v$ in $v$", ty := .real ⟶ SP ⟶ P,
+    value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 (C0 + 16) n,
+    doc := "of a natural number in a denumerable set: the element with that code (Mathlib `Denumerable.ofNat`)" },
+  { name := phrase!"order radical of $v$", ty := SP ⟶ P, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 17),
+    doc := "of a complete lattice: the infimum of its coatoms (Mathlib `Order.radical`)" },
+  { name := phrase!"ruzsa-szemerédi number of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 22),
+    doc := "of a finite set: the largest number of triangles of a locally linear graph on it, in which every edge is in exactly one triangle (Mathlib `ruzsaSzemerediNumber`)" },
+  { name := phrase!"uv-compression of $v$ along $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P,
+    value := close <| lamT P (fun _ => tt) fun a => lamT P (fun _ => tt) fun u => lamT P (fun _ => tt) fun v => app (k2 (C0 + 23) u v) a,
+    doc := "of an element `a` of a generalized Boolean algebra along `u` and `v`: `(a ⊔ u) \\ v` where `u` is disjoint from `a` and `v ≤ a`, and `a` otherwise (Mathlib `UV.compress u v a`)" },
+  { name := phrase!"transposition of $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P, value := .constAt (C0 + 24) [P],
+    doc := "of two elements of a set: the map that exchanges them and fixes every other element (Mathlib `Equiv.swap a b`)" },
+  { name := phrase!"function equal to $v$ on $v$ and to $v$ elsewhere", ty := PQ ⟶ SP ⟶ PQ ⟶ PQ,
+    value := close <| lamT PQ (fun _ => tt) fun f => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun g => app (kk2 (C0 + 25) a f) g,
+    doc := "of two maps and a set of their domain: the map that is the first on the set and the second off it (Mathlib `Set.piecewise s f g`)" },
+  { name := phrase!"coequalizer relation of $v$ and $v$", ty := PQ ⟶ PQ ⟶ (Q ⟶ Q ⟶ .prop),
+    value := close <| lamT PQ (fun _ => tt) fun f => lamT PQ (fun _ => tt) fun g => kk2 (C0 + 27) f g,
+    doc := "of two maps between the same sets: the relation of `f x` to `g x`, for every `x`, which generates the equivalence relation of their coequalizer (Mathlib `Function.Coequalizer.Rel f g`)" }]
 -- «SegA: notations»
 def methods : List Method := []
 end SegA

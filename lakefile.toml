@@ -1336,6 +1336,12 @@ name = "GapSets"
 srcDir = "tests"
 globs = ["GapSets.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Maps on sets, relations and codes.
+name = "GapSets3"
+srcDir = "tests"
+globs = ["GapSets3.+"]
+
 # (end of segment A)
 # «SegB: test articles» (after this line)
 [[lean_lib]]

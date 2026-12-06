@@ -215,6 +215,22 @@ import Mathlib.Order.Interval.Finset.Defs
 import Mathlib.Order.Directed
 import Mathlib.Order.SuccPred.Archimedean
 import Mathlib.Order.Max
+import Mathlib.Order.Radical
+import Mathlib.Order.BooleanGenerators
+import Mathlib.Logic.Function.Const
+import Mathlib.Order.Filter.TendstoCofinite
+import Mathlib.Order.Northcott
+import Mathlib.Order.Filter.Extr
+import Mathlib.Order.CompleteLattice.Chain
+import Mathlib.Data.Set.Sups
+import Mathlib.Combinatorics.Additive.CovBySMul
+import Mathlib.Combinatorics.Additive.ApproximateSubgroup
+import Mathlib.Combinatorics.Extremal.RuzsaSzemeredi
+import Mathlib.Combinatorics.SetFamily.Compression.UV
+import Mathlib.Logic.Equiv.Basic
+import Mathlib.Logic.Function.Basic
+import Mathlib.SetTheory.Cardinal.Cofinality.Enum
+import Mathlib.Logic.Function.Coequalizer
 -- (the imports of segment A are written above this line; nothing else is written here)
 -- «SegB: imports» (after this line)
 import Mathlib.Algebra.Group.Conj
@@ -1214,6 +1230,47 @@ abbrev IsStrictTotalOrderRel (r : α → α → Prop) : Prop := IsStrictTotalOrd
 abbrev IsStrictWeakOrderRel (r : α → α → Prop) : Prop := IsStrictWeakOrder α r
 abbrev IsOrderConnectedRel (r : α → α → Prop) : Prop := IsOrderConnected α r
 abbrev IsDirectedRel (r : α → α → Prop) : Prop := IsDirected α r
+
+/-! Round 3: properties of maps (constant, finite-to-one, Northcott, inverse on sets, extrema
+on a set), the join of a relation, chains, pointwise meets and joins of sets, codes, the
+radical of an order, Jordan-Hölder lattices, coverings by translates and approximate
+subgroups, compressions, transpositions and piecewise maps. -/
+
+abbrev IsConstMap {α β : Type} (f : α → β) : Prop := Function.IsConst f
+abbrev IsFiniteToOneOf {α β : Type} (f : α → β) : Prop := Filter.TendstoCofinite f
+abbrev IsNorthcottOf {α β : Type} [LE β] (f : α → β) : Prop := Northcott f
+abbrev LeftInvOnOf {α β : Type} (g : α → β) (f : β → α) (s : Set β) : Prop := Set.LeftInvOn g f s
+abbrev RightInvOnOf {α β : Type} (g : α → β) (f : β → α) (t : Set α) : Prop := Set.RightInvOn g f t
+abbrev InvOnOf {α β : Type} (g : α → β) (f : β → α) (s : Set β) (t : Set α) : Prop := Set.InvOn g f s t
+abbrev kernImageOf {α β : Type} (f : α → β) (s : Set α) : Set β := Set.kernImage f s
+abbrev IsExtrOnOf {α β : Type} [Preorder β] (f : α → β) (s : Set α) (a : α) : Prop := IsExtrOn f s a
+abbrev IsSuperChainLE [LE α] (s t : Set α) : Prop := SuperChain (· ≤ ·) s t
+noncomputable abbrev succChainLE [LE α] (s : Set α) : Set α := SuccChain (· ≤ ·) s
+noncomputable abbrev maxChainLE [LE α] : Set α := maxChain (· ≤ ·)
+abbrev ChainClosureLE [LE α] (s : Set α) : Prop := ChainClosure (· ≤ ·) s
+/-- The meets and the joins of two sets (Mathlib's notation `s ⊼ t`, `s ⊻ t`, whose instances on
+sets are scoped in `SetFamily`). -/
+abbrev infsOf [Lattice α] (s t : Set α) : Set α := @HasInfs.infs (Set α) Set.hasInfs s t
+abbrev supsOf [Lattice α] (s t : Set α) : Set α := @HasSups.sups (Set α) Set.hasSups s t
+abbrev encodeOf [Encodable α] (x : α) : ℝ := (Encodable.encode x : ℝ)
+noncomputable abbrev ofNatOf [Denumerable α] (n : ℝ) : α := Denumerable.ofNat α ⌊n⌋₊
+abbrev orderRadicalOf [CompleteLattice α] : α := Order.radical α
+abbrev IsMaximalJHOf [Lattice α] [JordanHolderLattice α] (x y : α) : Prop := JordanHolderLattice.IsMaximal x y
+abbrev IsCovBySMulOf [Monoid α] (K : ℝ) (A B : Set α) : Prop := CovBySMul α K A B
+abbrev IsCovByVAddOf [AddMonoid α] (K : ℝ) (A B : Set α) : Prop := CovByVAdd α K A B
+abbrev IsApproximateSubgroupOf [Group α] (K : ℝ) (A : Set α) : Prop := IsApproximateSubgroup K A
+noncomputable abbrev ruzsaSzemerediNumberOf [Fintype α] [DecidableEq α] : ℝ := (ruzsaSzemerediNumber α : ℝ)
+/-- Mathlib's compression asks for decidable disjointness and order: they are classical here. -/
+noncomputable abbrev uvCompressOf [GeneralizedBooleanAlgebra α] (u v a : α) : α := by
+  classical exact UV.compress u v a
+/-- The transposition of two elements, with classical decidable equality. -/
+noncomputable abbrev swapOf (a b : α) : α → α := by
+  classical exact ⇑(Equiv.swap a b)
+/-- The piecewise map, with classical decidable membership. -/
+noncomputable abbrev piecewiseOf {α β : Type} (s : Set α) (f g : α → β) : α → β := by
+  classical exact s.piecewise f g
+abbrev IsBooleanGeneratorsOf [CompleteLattice α] (s : Set α) : Prop := IsCompactlyGenerated.BooleanGenerators s
+abbrev coequalizerRelOf {α β : Type} (f g : α → β) : β → β → Prop := Function.Coequalizer.Rel f g
 
 -- (end of segment A)
 
