@@ -2618,6 +2618,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | normed space | over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`) |
 | normalized gcd domain | a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`) |
 | normalized unique factorization domain | a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`) |
+| real convex space | a type with convex combinations of its points with real weights, by families of weights of finite support (Mathlib `Convexity.ConvexSpace ℝ X`) |
+| real convex metric space | a real convex space with a distance that is convex: the distance of two convex combinations with the same weights is at most the combination of the distances (Mathlib `Convexity.IsConvexDist`) |
 | charted space | over a topological space `H` of the article, the model space: a topological space with an atlas of charts into `H` (Mathlib `ChartedSpace H M`) |
 | quiver | a type of vertices with a type of arrows between every two (Mathlib `Quiver`) |
 
@@ -3886,6 +3888,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| combination-preserving | α → β | of a map between real convex spaces: it takes convex combinations to convex combinations (Mathlib `Convexity.IsAffineMap ℝ`) |
+| star-shaped around $x$ | α → Prop | of a subset of a real convex space and a point: the convex combinations of the point with the points of the set are in the set (Mathlib `Convexity.IsStarConvexSet ℝ`) |
+| sl2-related to $x$ and $a$ | α | of three elements `h`, `e`, `f` of a Lie ring: `[e, f] = h`, `[h, e] = 2 e`, `[h, f] = -2 f`, and `e`, `f` are not zero (Mathlib `IsSl2Triple h e f`) |
+| ring-quotient related to $x$ by $a$ | α | of two elements and a relation: they are related by the relation closed under addition and multiplication on both sides, whose quotient is the quotient ring by the relation (Mathlib `RingQuot.Rel`) |
+| ring-congruent to $x$ by $a$ | α | of two elements and a relation: they are related by the least ring congruence that contains the relation (Mathlib `RingConGen.Rel`) |
+| congruent to $x$ by $a$ | α | of two elements and a relation: they are related by the least congruence of the multiplication that contains the relation (Mathlib `ConGen.Rel`) |
+| additively congruent to $x$ by $a$ | α | of two elements and a relation: they are related by the least congruence of the addition that contains the relation (Mathlib `AddConGen.Rel`) |
 | reachable by a path from $x$ | α | of two vertices of a quiver: there is a path from the second to the first (Mathlib `Quiver.Reachable`) |
 
 | Notion | Type | Meaning |
@@ -4260,6 +4269,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| convex combination of $a$ and $b$ with weight $c$ | α → α → ℝ → α | of two points of a real convex space and a weight `t` between `0` and `1`: the point with the weights `1 - t` and `t`; the first point for other `t` (Mathlib `Convexity.convexCombPair`) |
+| forward difference of $a$ with step $b$ at $c$ | (α → β) → α → α → β | of a map from an additive commutative monoid to an additive abelian group, a step and a point: `f (x + h) - f x` (Mathlib `fwdDiff`) |
+| translate of $a$ by $b$ at $c$ | (α → β) → α → α → β | of a map on an additive abelian group, an element and a point: `f (x - a)` (Mathlib `translate`) |
+| conjugate negation of $a$ at $b$ | (α → β) → α → β | of a map from an additive group to a commutative star ring and a point: the conjugate of `f (-x)` (Mathlib `conjneg`) |
+| additive period of $a$ under $b$ | α → β → ℝ | of a point of a set with an additive action and an element that acts: the least positive `n` with `n • g +ᵥ x = x`, `0` where there is none (Mathlib `AddAction.period`) |
 | root of the arborescence $a$ | (α → Prop) → α | of an arborescence: its root (Mathlib `Quiver.root`) |
 
 | Notation | On | Meaning |
@@ -5167,6 +5181,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | arborescence | `Quiver.Arborescence` |  |  |
 | strongly connected quiver | `Leanify.Types.StronglyConnectedQuiver` |  |  |
 | strictly strongly connected quiver | `Leanify.Types.SStronglyConnectedQuiver` |  |  |
+| convex space | `Convexity.ConvexSpace` |  |  |
+| convex distance | `Convexity.IsConvexDist` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

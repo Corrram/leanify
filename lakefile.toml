@@ -1731,6 +1731,12 @@ name = "GapQuivers"
 srcDir = "tests"
 globs = ["GapQuivers.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Convex spaces, generated relations, differences and translates.
+name = "GapUntried"
+srcDir = "tests"
+globs = ["GapUntried.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

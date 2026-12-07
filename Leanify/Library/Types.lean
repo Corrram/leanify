@@ -5198,7 +5198,9 @@ def classes : List TyCon := [
   { name := w!"quiver with involutive reverse", lean := w!"Quiver.HasInvolutiveReverse", needs := [K0 + 1], gives := [K0 + 3] },  -- K0 + 4
   { name := w!"arborescence", lean := w!"Quiver.Arborescence", needs := [K0 + 1] },  -- K0 + 5
   { name := w!"strongly connected quiver", lean := w!"Leanify.Types.StronglyConnectedQuiver", needs := [K0 + 1], prop := true },  -- K0 + 6
-  { name := w!"strictly strongly connected quiver", lean := w!"Leanify.Types.SStronglyConnectedQuiver", needs := [K0 + 1], prop := true }  -- K0 + 7
+  { name := w!"strictly strongly connected quiver", lean := w!"Leanify.Types.SStronglyConnectedQuiver", needs := [K0 + 1], prop := true },  -- K0 + 7
+  { name := w!"convex space", lean := w!"Convexity.ConvexSpace", args := [.real] },  -- K0 + 8
+  { name := w!"convex distance", lean := w!"Convexity.IsConvexDist", needs := [K0 + 8, 15], prop := true }  -- K0 + 9
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
@@ -5207,10 +5209,24 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ P, w!"\\operatorname{root}", w!"Leanify.Types.quiverRootOf", [cls (K0 + 1), cls (K0 + 5)]),  -- C0 + 2
   (.real ⟶ .prop, w!"\\operatorname{PerfectRing}", w!"Leanify.Types.PerfectRingOf", [cls 11]),  -- C0 + 3
   (.real ⟶ .prop, w!"\\operatorname{FermatLastTheoremWith}", w!"Leanify.Types.FLTWithOf", [cls 10]),  -- C0 + 4
-  (.real ⟶ .prop, w!"\\operatorname{FermatLastTheoremWith}", w!"Leanify.Types.FLTWith1Of", [cls 11])  -- C0 + 5
+  (.real ⟶ .prop, w!"\\operatorname{FermatLastTheoremWith}", w!"Leanify.Types.FLTWith1Of", [cls 11]),  -- C0 + 5
+  (PQ ⟶ .prop, w!"\\operatorname{IsAffineMap}", w!"Leanify.Types.ConvAffineMapOf", [clsR (K0 + 8), clsR (K0 + 8) Q]),  -- C0 + 6
+  (P ⟶ P ⟶ .real ⟶ P, w!"\\operatorname{convexComb}", w!"Leanify.Types.convexCombOf", [clsR (K0 + 8)]),  -- C0 + 7
+  (P ⟶ SP ⟶ .prop, w!"\\operatorname{IsStarConvexSet}", w!"Leanify.Types.ConvStarConvexOf", [clsR (K0 + 8)]),  -- C0 + 8
+  (P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{IsSl2Triple}", w!"Leanify.Types.IsSl2TripleOf", [cls 96]),  -- C0 + 9
+  (RP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{RingQuot}", w!"Leanify.Types.RingQuotRelOf", [cls 10]),  -- C0 + 10
+  (RP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{RingConGen}", w!"Leanify.Types.RingConGenRelOf", [cls 10]),  -- C0 + 11
+  (RP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{ConGen}", w!"Leanify.Types.ConGenRelOf", [cls 0]),  -- C0 + 12
+  (RP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{AddConGen}", w!"Leanify.Types.AddConGenRelOf", [cls 6]),  -- C0 + 13
+  (PQ ⟶ P ⟶ P ⟶ Q, w!"\\Delta", w!"Leanify.Types.fwdDiffOf", [cls 169, cls 24 Q]),  -- C0 + 14
+  (PQ ⟶ P ⟶ P ⟶ Q, w!"\\tau", w!"Leanify.Types.translateOf", [cls 24]),  -- C0 + 15
+  (PQ ⟶ P ⟶ Q, w!"\\operatorname{conjneg}", w!"Leanify.Types.conjnegOf", [cls 168, cls 11 Q, cls 93 Q]),  -- C0 + 16
+  (Q ⟶ P ⟶ .real, w!"\\operatorname{per}", w!"Leanify.Types.addPeriodOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q])  -- C0 + 17
 ]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kindOf phrase!"real convex space" phrase!"real convex spaces" [clsR (K0 + 8)] "a type with convex combinations of its points with real weights, by families of weights of finite support (Mathlib `Convexity.ConvexSpace ℝ X`)",
+  kindOf phrase!"real convex metric space" phrase!"real convex metric spaces" [clsR (K0 + 8), cls 15, cls (K0 + 9)] "a real convex space with a distance that is convex: the distance of two convex combinations with the same weights is at most the combination of the distances (Mathlib `Convexity.IsConvexDist`)",
   kindOver phrase!"charted space" phrase!"charted spaces" [cls 13, clsOver (K0 + 0) Q] "over a topological space `H` of the article, the model space: a topological space with an atlas of charts into `H` (Mathlib `ChartedSpace H M`)",
   kind phrase!"quiver" phrase!"quivers" [K0 + 1] "a type of vertices with a type of arrows between every two (Mathlib `Quiver`)"
 ]
@@ -5241,12 +5257,43 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"combination-preserving", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => kk1 (C0 + 6) f,
+    doc := "of a map between real convex spaces: it takes convex combinations to convex combinations (Mathlib `Convexity.IsAffineMap ℝ`)" },
+  { phrase := phrase!"star-shaped around $v$", prenominal := false, ty := SP,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => k2 (C0 + 8) x a,
+    doc := "of a subset of a real convex space and a point: the convex combinations of the point with the points of the set are in the set (Mathlib `Convexity.IsStarConvexSet ℝ`)" },
+  { phrase := phrase!"sl2-related to $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun e => lamT P (fun _ => tt) fun f => lamT P (fun _ => tt) fun h => app (k2 (C0 + 9) h e) f,
+    doc := "of three elements `h`, `e`, `f` of a Lie ring: `[e, f] = h`, `[h, e] = 2 e`, `[h, f] = -2 f`, and `e`, `f` are not zero (Mathlib `IsSl2Triple h e f`)" },
+  { phrase := phrase!"ring-quotient related to $v$ by $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT RP (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => app (k2 (C0 + 10) r x) y,
+    doc := "of two elements and a relation: they are related by the relation closed under addition and multiplication on both sides, whose quotient is the quotient ring by the relation (Mathlib `RingQuot.Rel`)" },
+  { phrase := phrase!"ring-congruent to $v$ by $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT RP (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => app (k2 (C0 + 11) r x) y,
+    doc := "of two elements and a relation: they are related by the least ring congruence that contains the relation (Mathlib `RingConGen.Rel`)" },
+  { phrase := phrase!"congruent to $v$ by $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT RP (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => app (k2 (C0 + 12) r x) y,
+    doc := "of two elements and a relation: they are related by the least congruence of the multiplication that contains the relation (Mathlib `ConGen.Rel`)" },
+  { phrase := phrase!"additively congruent to $v$ by $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT RP (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => app (k2 (C0 + 13) r x) y,
+    doc := "of two elements and a relation: they are related by the least congruence of the addition that contains the relation (Mathlib `AddConGen.Rel`)" },
   { phrase := phrase!"reachable by a path from $v$", prenominal := false, ty := P,
     pred := close <| lamT P (fun _ => tt) fun a => lamT P (fun _ => tt) fun x => k2 (C0 + 0) a x,
     doc := "of two vertices of a quiver: there is a path from the second to the first (Mathlib `Quiver.Reachable`)" }
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"convex combination of $v$ and $v$ with weight $v$", ty := P ⟶ P ⟶ .real ⟶ P, value := .constAt (C0 + 7) [P],
+    doc := "of two points of a real convex space and a weight `t` between `0` and `1`: the point with the weights `1 - t` and `t`; the first point for other `t` (Mathlib `Convexity.convexCombPair`)" },
+  { name := phrase!"forward difference of $v$ with step $v$ at $v$", ty := PQ ⟶ P ⟶ P ⟶ Q, value := .constAt (C0 + 14) [P, Q],
+    doc := "of a map from an additive commutative monoid to an additive abelian group, a step and a point: `f (x + h) - f x` (Mathlib `fwdDiff`)" },
+  { name := phrase!"translate of $v$ by $v$ at $v$", ty := PQ ⟶ P ⟶ P ⟶ Q, value := .constAt (C0 + 15) [P, Q],
+    doc := "of a map on an additive abelian group, an element and a point: `f (x - a)` (Mathlib `translate`)" },
+  { name := phrase!"conjugate negation of $v$ at $v$", ty := PQ ⟶ P ⟶ Q, value := .constAt (C0 + 16) [P, Q],
+    doc := "of a map from an additive group to a commutative star ring and a point: the conjugate of `f (-x)` (Mathlib `conjneg`)" },
+  { name := phrase!"additive period of $v$ under $v$", ty := P ⟶ Q ⟶ .real, value := close <| lamT P (fun _ => tt) fun x => lamT Q (fun _ => tt) fun g => kk2 (C0 + 17) g x,
+    doc := "of a point of a set with an additive action and an element that acts: the least positive `n` with `n • g +ᵥ x = x`, `0` where there is none (Mathlib `AddAction.period`)" },
   { name := phrase!"root of the arborescence $v$", ty := SP ⟶ P, value := .constAt (C0 + 2) [P],
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" }
 ]

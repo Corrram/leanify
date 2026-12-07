@@ -615,6 +615,16 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
+import Mathlib.Geometry.Convex.Star
+import Mathlib.Analysis.Convex.MetricSpace
+import Mathlib.Algebra.Lie.Sl2
+import Mathlib.Algebra.RingQuot
+import Mathlib.GroupTheory.Congruence.Defs
+import Mathlib.RingTheory.Congruence.Defs
+import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.Algebra.Group.Translate
+import Mathlib.Algebra.Star.Conjneg
 import Mathlib.Geometry.Manifold.ChartedSpace
 import Mathlib.Combinatorics.Quiver.Symmetric
 import Mathlib.Combinatorics.Quiver.ConnectedComponent
@@ -2365,6 +2375,19 @@ abbrev quiverRootOf {V : Type} [SmallQuiver V] [Quiver.Arborescence V] (_ : Set 
 abbrev PerfectRingOf (R : Type) [CommRing R] (n : ℝ) : Prop := PerfectRing R ⌊n⌋₊
 abbrev FLTWithOf (R : Type) [Ring R] (n : ℝ) : Prop := FermatLastTheoremWith R ⌊n⌋₊
 abbrev FLTWith1Of (R : Type) [CommRing R] (n : ℝ) : Prop := FermatLastTheoremWith' R ⌊n⌋₊
+abbrev ConvAffineMapOf {X Y : Type} [Convexity.ConvexSpace ℝ X] [Convexity.ConvexSpace ℝ Y] (f : X → Y) : Prop := Convexity.IsAffineMap ℝ f
+open Classical in
+noncomputable abbrev convexCombOf {X : Type} [Convexity.ConvexSpace ℝ X] (x y : X) (t : ℝ) : X := if h : 0 ≤ t ∧ t ≤ 1 then Convexity.convexCombPair (1 - t) t (by linarith [h.2]) h.1 (by ring) x y else x
+abbrev ConvStarConvexOf {X : Type} [Convexity.ConvexSpace ℝ X] (x : X) (s : Set X) : Prop := Convexity.IsStarConvexSet ℝ x s
+abbrev IsSl2TripleOf {L : Type} [LieRing L] (h e f : L) : Prop := IsSl2Triple h e f
+abbrev RingQuotRelOf {α : Type} [Ring α] (r : α → α → Prop) (a b : α) : Prop := RingQuot.Rel r a b
+abbrev RingConGenRelOf {α : Type} [Ring α] (r : α → α → Prop) (a b : α) : Prop := RingConGen.Rel r a b
+abbrev ConGenRelOf {α : Type} [Mul α] (r : α → α → Prop) (a b : α) : Prop := ConGen.Rel r a b
+abbrev AddConGenRelOf {α : Type} [Add α] (r : α → α → Prop) (a b : α) : Prop := AddConGen.Rel r a b
+abbrev fwdDiffOf {M G : Type} [AddCommMonoid M] [AddCommGroup G] (f : M → G) (h x : M) : G := fwdDiff h f x
+abbrev translateOf {G α : Type} [AddCommGroup G] (f : G → α) (a x : G) : α := translate a f x
+abbrev conjnegOf {G R : Type} [AddGroup G] [CommRing R] [StarRing R] (f : G → R) (x : G) : R := conjneg f x
+noncomputable abbrev addPeriodOf {α β : Type} [AddMonoid β] [AddAction β α] (g : β) (x : α) : ℝ := (AddAction.period g x : ℝ)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
