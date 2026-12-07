@@ -5060,6 +5060,9 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let b ← nounPhrase1 np1 outer
     let ity : Ty := .tvar n
     let fty : Ty := .fn ity b.ty
+    -- (the words of the vocabulary about maps are read of the family from here on: `the
+    -- coproduct of the members of $X$`)
+    Elab.ensureMaps fty
     let each : Tm := match b.pred with
       | some p => .all ity (Notation.headBeta 4 (.app (shift 2 0 p) (.app (.loc 1) (.loc 0))))
       | none => .tt

@@ -2601,6 +2601,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | measurable action set | over a measurable group `G` of the article: a measurable space with an action of `G` that is measurable in each variable (Mathlib `MeasurableSMul G X`) |
 | jointly measurable action set | over a measurable group `G` of the article: `(g, x) ↦ g • x` is measurable (Mathlib `MeasurableSMul₂ G X`) |
 | rclike field | `RCLike field`: the real or the complex numbers, as a normed field with a star and the real numbers in it (Mathlib `RCLike`) |
+| groupoid | a small category with an inverse of every morphism (Mathlib `CategoryTheory.Groupoid`) |
 | category | a small category: its objects are the elements, its morphisms the sort `morphism from $X$ to $Y$` (Mathlib `CategoryTheory.Category`) |
 | topological star ring | a star ring with a topology (Mathlib `Ring`, `StarRing`, `TopologicalSpace`) |
 | measure space | a measurable space with a chosen measure, its volume (Mathlib `MeasureTheory.MeasureSpace`) |
@@ -3024,6 +3025,27 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | rclike | of a normed field: its structure is that of the real or of the complex numbers (Mathlib `IsRCLikeNormedField`) |
 | with absolutely homogeneous norm | of a real normed space: `‖r • x‖ = \|r\| ‖x‖` (Mathlib `NormSMulClass ℝ E`) |
 | with measurable constant quotients | of a group with a measurable structure: `x ↦ c / x` and `x ↦ x / c` are measurable for every `c` (Mathlib `MeasurableDiv`) |
+| semicartesian | of a category: monoidal, with a terminal object as unit (Mathlib `CategoryTheory.SemiCartesianMonoidalCategory`) |
+| right rigid | of a monoidal category: every object has a right dual (Mathlib `CategoryTheory.RightRigidCategory`) |
+| left rigid | of a monoidal category: every object has a left dual (Mathlib `CategoryTheory.LeftRigidCategory`) |
+| rigid | of a monoidal category: every object has a right and a left dual (Mathlib `CategoryTheory.RigidCategory`) |
+| copy-discard | of a monoidal category: symmetric, with a commutative comonoid structure on every object (Mathlib `CategoryTheory.CopyDiscardCategory`) |
+| markov | of a monoidal category: a copy-discard category in which discarding is natural (Mathlib `CategoryTheory.MarkovCategory`) |
+| positive markov | of a monoidal category: a Markov category in which a deterministic composite splits (Mathlib `CategoryTheory.PositiveCategory`) |
+| with fibrations | of a category: a class of morphisms called fibrations (Mathlib `HomotopicalAlgebra.CategoryWithFibrations`) |
+| with cofibrations | of a category: a class of morphisms called cofibrations (Mathlib `HomotopicalAlgebra.CategoryWithCofibrations`) |
+| with weak equivalences | of a category: a class of morphisms called weak equivalences (Mathlib `HomotopicalAlgebra.CategoryWithWeakEquivalences`) |
+| model | of a category: with fibrations, cofibrations and weak equivalences that satisfy the axioms of a model category (Mathlib `HomotopicalAlgebra.ModelCategory`) |
+| with finitely many objects and morphisms | of a category: its objects are finitely many, and so are the morphisms between two of them (Mathlib `CategoryTheory.FinCategory`) |
+| nonpreadditive abelian | of a category: with zero object, zero morphisms, kernels, cokernels, finite products and coproducts, and every monomorphism and epimorphism normal (Mathlib `CategoryTheory.NonPreadditiveAbelian`) |
+| with limits of shape $x$ | of a category and a category of indices: every diagram of that shape has a limit (Mathlib `CategoryTheory.Limits.HasLimitsOfShape`) |
+| with colimits of shape $x$ | of a category and a category of indices: every diagram of that shape has a colimit (Mathlib `CategoryTheory.Limits.HasColimitsOfShape`) |
+| with weak limits of shape $x$ | of a category and a category of indices: every diagram of that shape has a weak limit (Mathlib `CategoryTheory.Limits.HasWeakLimitsOfShape`) |
+| with products of shape $x$ | of a category and a set of indices: every family indexed by it has a product (Mathlib `CategoryTheory.Limits.HasProductsOfShape`) |
+| with coproducts of shape $x$ | of a category and a set of indices: every family indexed by it has a coproduct (Mathlib `CategoryTheory.Limits.HasCoproductsOfShape`) |
+| with biproducts of shape $x$ | of a category with zero morphisms and a set of indices: every family indexed by it has a biproduct (Mathlib `CategoryTheory.Limits.HasBiproductsOfShape`) |
+| with disjoint coproducts of shape $x$ | of a category and a set of indices: every family indexed by it has a disjoint coproduct (Mathlib `CategoryTheory.Limits.CoproductsOfShapeDisjoint`) |
+| with iterations of shape $x$ | of a category and a linearly ordered set: it has the colimits needed to iterate a construction along the order (Mathlib `CategoryTheory.Limits.HasIterationOfShape`) |
 | cartesian | of a category: monoidal, with the product as tensor product and a terminal object as unit (Mathlib `CategoryTheory.CartesianMonoidalCategory`) |
 | locally small | of a category: the morphisms between two objects are a small set, up to a bijection (Mathlib `CategoryTheory.LocallySmall`) |
 | with coproducts | of a category: every small family of objects has a coproduct (Mathlib `CategoryTheory.Limits.HasCoproducts`) |
@@ -3372,6 +3394,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | compact operator | α → β | from a space with a `0` to a topological space: some neighbourhood of `0` goes into a compact set (Mathlib `IsCompactOperator`) |
 | extreme subset | α → Prop | of a subset `A` of a real normed space: a subset `B` of it such that an open segment with ends in `A` that meets `B` has its ends in `B` (Mathlib `IsExtreme ℝ A B`) |
 | exposed point | α | of a subset of a real normed space: a point of it that some continuous linear form, on the subset, takes as its only maximum (Mathlib `Set.exposedPoints ℝ`) |
+| fibrant object | α | of a category with fibrations and a terminal object: the morphism to the terminal object is a fibration (Mathlib `HomotopicalAlgebra.IsFibrant`) |
+| cofibrant object | α | of a category with cofibrations and an initial object: the morphism from the initial object is a cofibration (Mathlib `HomotopicalAlgebra.IsCofibrant`) |
 | connected object | α | of a category: not initial, and every monomorphism to it from an object that is not initial is an isomorphism (Mathlib `CategoryTheory.PreGaloisCategory.IsConnected`) |
 | subterminal object | α | of a category: every object has at most one morphism to it (Mathlib `CategoryTheory.IsSubterminal`) |
 | finitely presentable object | α | of a category: morphisms from it commute with filtered colimits (Mathlib `CategoryTheory.IsFinitelyPresentable`) |
@@ -3741,6 +3765,22 @@ maps `α → β`, between two such types (or from one into the numbers):
 | of temperate growth | α → β | of a map between real normed spaces: smooth, and each of its derivatives grows at most polynomially (Mathlib `Function.HasTemperateGrowth`) |
 | with temperate growth | α → β | (Mathlib `Function.HasTemperateGrowth`) |
 | d-smooth | α → β | of a map between diffeological spaces: it takes plots to plots (Mathlib `Diffeology.DSmooth`) |
+| isomorphic as an object to $x$ | α | of two objects of a category: there is an isomorphism between them (Mathlib `CategoryTheory.IsIsomorphic`) |
+| linked to $x$ through a morphism | α | of two objects of a category: there is a morphism from one of them to the other (Mathlib `CategoryTheory.Zag`) |
+| linked to $x$ through a zigzag | α | of two objects of a category: a finite chain of morphisms in either direction joins them (Mathlib `CategoryTheory.Zigzag`) |
+| with a binary product with $x$ | α | of two objects of a category: they have a product (Mathlib `CategoryTheory.Limits.HasBinaryProduct`) |
+| with a binary coproduct with $x$ | α | of two objects of a category: they have a coproduct (Mathlib `CategoryTheory.Limits.HasBinaryCoproduct`) |
+| with a binary biproduct with $x$ | α | of two objects of a category with zero morphisms: they have a biproduct (Mathlib `CategoryTheory.Limits.HasBinaryBiproduct`) |
+| with a disjoint coproduct with $x$ | α | of two objects of a category: they have a coproduct whose inclusions are monomorphisms with an initial pullback (Mathlib `CategoryTheory.Limits.BinaryCoproductDisjoint`) |
+| of projective dimension less than $x$ | α | of an object of an abelian category and a number `n`: the `Ext` groups from it vanish in the degrees from `n` on (Mathlib `CategoryTheory.HasProjectiveDimensionLT`) |
+| of projective dimension at most $x$ | α | of an object of an abelian category and a number `n`: the `Ext` groups from it vanish in the degrees above `n` (Mathlib `CategoryTheory.HasProjectiveDimensionLE`) |
+| of injective dimension less than $x$ | α | of an object of an abelian category and a number `n`: the `Ext` groups to it vanish in the degrees from `n` on (Mathlib `CategoryTheory.HasInjectiveDimensionLT`) |
+| of injective dimension at most $x$ | α | of an object of an abelian category and a number `n`: the `Ext` groups to it vanish in the degrees above `n` (Mathlib `CategoryTheory.HasInjectiveDimensionLE`) |
+| with a coproduct | α → β | of a family of objects of a category: it has a coproduct (Mathlib `CategoryTheory.Limits.HasCoproduct`) |
+| with a product | α → β | of a family of objects of a category: it has a product (Mathlib `CategoryTheory.Limits.HasProduct`) |
+| with a biproduct | α → β | of a family of objects of a category with zero morphisms: it has a biproduct (Mathlib `CategoryTheory.Limits.HasBiproduct`) |
+| with a disjoint coproduct | α → β | of a family of objects of a category: it has a coproduct whose inclusions are monomorphisms with initial pairwise pullbacks (Mathlib `CategoryTheory.Limits.CoproductDisjoint`) |
+| hom-orthogonal | α → β | of a family of objects of a category: every two morphisms between two different members are equal (Mathlib `CategoryTheory.HomOrthogonal`) |
 | pairwise disjoint | α → β → Prop | of a family of subsets: two members at different indices have no common element (Mathlib `Set.PairwiseDisjoint Set.univ A`) |
 | locally finite | α → β → Prop | of a family of subsets of a topological space: every point has a neighbourhood that meets only finitely many members (Mathlib `LocallyFinite`) |
 | directed | α → β | of a family of elements of a preorder: every two members have a member above both (Mathlib `Directed (· ≤ ·)`) |
@@ -4076,6 +4116,20 @@ maps `α → β`, between two such types (or from one into the numbers):
 | exponential of $a$ | α → α | of an element of a normed ring: the sum of the series `∑ xⁿ/n!` where it is a `ℚ`-algebra (Mathlib `NormedSpace.exp`) |
 | imaginary unit of $a$ | (α → Prop) → α | of an RCLike field: `i` in the complex numbers, `0` in the real numbers (Mathlib `RCLike.I`) |
 | gauge rescaling of $a$ from $b$ to $c$ | α → (α → Prop) → (α → Prop) → α | of a point of a real normed space and two subsets: the point scaled by the ratio of its gauges for the first and for the second set (Mathlib `gaugeRescale`) |
+| chosen separator of $a$ | (α → Prop) → α | of a category with separator (Mathlib `CategoryTheory.separator`) |
+| chosen coseparator of $a$ | (α → Prop) → α | of a category with coseparator (Mathlib `CategoryTheory.coseparator`) |
+| chosen detector of $a$ | (α → Prop) → α | of a category with detector (Mathlib `CategoryTheory.detector`) |
+| chosen codetector of $a$ | (α → Prop) → α | of a category with codetector (Mathlib `CategoryTheory.codetector`) |
+| subobject classifier of $a$ | (α → Prop) → α | of a category with subobject classifier: the object of truth values (Mathlib `CategoryTheory.HasSubobjectClassifier.Ω`) |
+| domain of the truth morphism of $a$ | (α → Prop) → α | of a category with subobject classifier: the source of the morphism `true`, a terminal object (Mathlib `CategoryTheory.HasSubobjectClassifier.Ω₀`) |
+| upper bound of the objects $a$ and $b$ | α → α → α | of two objects of a filtered category: a chosen object with a morphism from each (Mathlib `CategoryTheory.IsFiltered.max`) |
+| lower bound of the objects $a$ and $b$ | α → α → α | of two objects of a cofiltered category: a chosen object with a morphism to each (Mathlib `CategoryTheory.IsCofiltered.min`) |
+| triple upper bound of $a$ with $b$ and $c$ | α → α → α → α | of three objects of a filtered category: a chosen object with a morphism from each (Mathlib `CategoryTheory.IsFiltered.max₃`) |
+| chosen injective object under $a$ | α → α | of an object of a category with enough injectives: an injective object with a monomorphism from it (Mathlib `CategoryTheory.Injective.under`) |
+| chosen projective object over $a$ | α → α | of an object of a category with enough projectives: a projective object with an epimorphism to it (Mathlib `CategoryTheory.Projective.over`) |
+| coproduct of the members of $a$ | (α → β) → β | of a family of objects of a category with coproducts (Mathlib `∐ X`) (Mathlib `CategoryTheory.Limits.sigmaObj`) |
+| product of the members of $a$ | (α → β) → β | of a family of objects of a category with products (Mathlib `∏ᶜ X`) (Mathlib `CategoryTheory.Limits.piObj`) |
+| biproduct of the members of $a$ | (α → β) → β | of a finite family of objects of a category with zero morphisms and finite biproducts (Mathlib `⨁ X`) (Mathlib `CategoryTheory.Limits.biproduct`) |
 | content of $a$ | Polynomial α → α | of a polynomial over a normalized GCD domain: the normalized greatest common divisor of its coefficients (Mathlib `Polynomial.content`) |
 | primitive part of $a$ | Polynomial α → Polynomial α | of a polynomial over a normalized GCD domain: the polynomial divided by its content, `1` for the zero polynomial (Mathlib `Polynomial.primPart`) |
 | radical of the element $a$ | α → α | of an element of a commutative ring with unique factorization and normal associates: the product of its normalized prime factors (Mathlib `UniqueFactorizationMonoid.radical`) |
@@ -4967,6 +5021,20 @@ maps `α → β`, between two such types (or from one into the numbers):
 | with exact products | `Leanify.Types.AB4StarOf` |  |  |
 | with distributive cartesian product | `CategoryTheory.IsCartesianDistributive` |  |  |
 | with exact cofiltered limits | `CategoryTheory.AB5Star` |  |  |
+| groupoid | `Leanify.Types.SmallGroupoid` | `Leanify.Types.SmallCategory` |  |
+| semicartesian monoidal category | `CategoryTheory.SemiCartesianMonoidalCategory` | `CategoryTheory.MonoidalCategory` |  |
+| right rigid category | `CategoryTheory.RightRigidCategory` |  |  |
+| left rigid category | `CategoryTheory.LeftRigidCategory` |  |  |
+| rigid category | `CategoryTheory.RigidCategory` | `CategoryTheory.RightRigidCategory`, `CategoryTheory.LeftRigidCategory` |  |
+| copy-discard category | `CategoryTheory.CopyDiscardCategory` | `CategoryTheory.SymmetricCategory` |  |
+| markov category | `CategoryTheory.MarkovCategory` | `CategoryTheory.CopyDiscardCategory` |  |
+| positive category | `CategoryTheory.PositiveCategory` | `CategoryTheory.MarkovCategory` |  |
+| fibrations | `HomotopicalAlgebra.CategoryWithFibrations` |  |  |
+| cofibrations | `HomotopicalAlgebra.CategoryWithCofibrations` |  |  |
+| weak equivalences | `HomotopicalAlgebra.CategoryWithWeakEquivalences` |  |  |
+| model category | `HomotopicalAlgebra.ModelCategory` | `HomotopicalAlgebra.CategoryWithFibrations`, `HomotopicalAlgebra.CategoryWithCofibrations`, `HomotopicalAlgebra.CategoryWithWeakEquivalences` |  |
+| finite category | `CategoryTheory.FinCategory` |  |  |
+| nonpreadditive abelian category | `CategoryTheory.NonPreadditiveAbelian` | `CategoryTheory.Limits.HasZeroMorphisms` |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

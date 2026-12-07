@@ -330,4 +330,15 @@ Still open from the list, now within reach:
   category, by an abbreviation in `TypesModel` (`LocallySmallOf`); 9 `…OfSize` classes, whose
   parameter is that universe, are `skip`. A phrase that begins with another phrase of the
   same kind is not read past it (`with products distributing …` after `with products`).
+- Fourth batch (tests/GapCategoryObjects2 to 4, 54 rows): groupoids, rigid, Markov and model
+  categories; chosen objects (`the chosen separator of $C$`, `the subobject classifier of
+  $C$`); relations of two objects (`linked to $Y$ through a zigzag`, `with a binary product
+  with $Y$`); projective and injective dimensions; families of objects (`the coproduct of the
+  members of $X$`, `with a coproduct`, `hom-orthogonal`); limits of a shape (`with limits of
+  shape $J$`). A family of elements is read as a map of its indices from its binder on
+  (`Doc.nounPhrase`), so that the notions about maps apply to it.
+- Still stuck among the categories (about 90 rows): structures on an object (`MonObj X`,
+  `GrpObj X`, duals), categories over a second type with data (`HasShift`, `Linear`,
+  enriched categories, actions), bicategories, concrete categories, triangulated categories.
+  Functors and natural transformations have no rows of their own in the ledger.
 

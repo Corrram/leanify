@@ -1653,6 +1653,24 @@ name = "GapCategoryClasses5"
 srcDir = "tests"
 globs = ["GapCategoryClasses5.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on a category, objects and families of objects.
+name = "GapCategoryObjects2"
+srcDir = "tests"
+globs = ["GapCategoryObjects2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on a category, objects and families of objects.
+name = "GapCategoryObjects3"
+srcDir = "tests"
+globs = ["GapCategoryObjects3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on a category, objects and families of objects.
+name = "GapCategoryObjects4"
+srcDir = "tests"
+globs = ["GapCategoryObjects4.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

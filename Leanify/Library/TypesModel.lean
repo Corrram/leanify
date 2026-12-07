@@ -621,6 +621,18 @@ import Mathlib.Order.WellFounded
 import Mathlib.CategoryTheory.EpiMono
 import Mathlib.CategoryTheory.Iso
 import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+import Mathlib.CategoryTheory.MarkovCategory.Positive
+import Mathlib.AlgebraicTopology.ModelCategory.Basic
+import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
+import Mathlib.CategoryTheory.FinCategory.Basic
+import Mathlib.CategoryTheory.Abelian.NonPreadditive
+import Mathlib.CategoryTheory.IsomorphismClasses
+import Mathlib.CategoryTheory.Abelian.Projective.Dimension
+import Mathlib.CategoryTheory.Abelian.Injective.Dimension
+import Mathlib.CategoryTheory.Preadditive.HomOrthogonal
+import Mathlib.CategoryTheory.Limits.WeakLimits.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape
 import Mathlib.Algebra.Homology.ShortComplex.Homology
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
@@ -2162,6 +2174,49 @@ abbrev IndecomposableObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.Has
 /-- A skeletal category, as a class (Mathlib's `CategoryTheory.Skeletal` is a definition). -/
 class SkeletalOf (C : Type) [SmallCategory C] : Prop where
   out : CategoryTheory.Skeletal C
+/-- A small groupoid: a small category whose morphisms are invertible (Mathlib `CategoryTheory.Groupoid`). -/
+class SmallGroupoid (C : Type) extends CategoryTheory.Groupoid.{0, 0} C
+instance (C : Type) [SmallGroupoid C] : SmallCategory C where
+abbrev IsFibrantObj {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] [CategoryTheory.Limits.HasTerminal C] (X : C) : Prop := HomotopicalAlgebra.IsFibrant X
+abbrev IsCofibrantObj {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [CategoryTheory.Limits.HasInitial C] (X : C) : Prop := HomotopicalAlgebra.IsCofibrant X
+abbrev IsIsomorphicObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.IsIsomorphic X Y
+abbrev ZagObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Zag X Y
+abbrev ZigzagObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Zigzag X Y
+abbrev HasBinaryProductObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryProduct X Y
+abbrev HasBinaryCoproductObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryCoproduct X Y
+abbrev HasBinaryBiproductObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryBiproduct X Y
+abbrev BinaryCoproductDisjointObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.BinaryCoproductDisjoint X Y
+abbrev ProjDimLTObj {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasProjectiveDimensionLT X ⌊n⌋₊
+abbrev ProjDimLEObj {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasProjectiveDimensionLE X ⌊n⌋₊
+abbrev InjDimLTObj {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasInjectiveDimensionLT X ⌊n⌋₊
+abbrev InjDimLEObj {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasInjectiveDimensionLE X ⌊n⌋₊
+noncomputable abbrev separatorOf {C : Type} [SmallCategory C] [CategoryTheory.HasSeparator C] (_ : Set C) : C := CategoryTheory.separator C
+noncomputable abbrev coseparatorOf {C : Type} [SmallCategory C] [CategoryTheory.HasCoseparator C] (_ : Set C) : C := CategoryTheory.coseparator C
+noncomputable abbrev detectorOf {C : Type} [SmallCategory C] [CategoryTheory.HasDetector C] (_ : Set C) : C := CategoryTheory.detector C
+noncomputable abbrev codetectorOf {C : Type} [SmallCategory C] [CategoryTheory.HasCodetector C] (_ : Set C) : C := CategoryTheory.codetector C
+noncomputable abbrev omegaOf {C : Type} [SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) : C := CategoryTheory.HasSubobjectClassifier.Ω C
+noncomputable abbrev omega0Of {C : Type} [SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) : C := CategoryTheory.HasSubobjectClassifier.Ω₀ C
+noncomputable abbrev filteredMaxOf {C : Type} [SmallCategory C] [CategoryTheory.IsFilteredOrEmpty C] (X Y : C) : C := CategoryTheory.IsFiltered.max X Y
+noncomputable abbrev cofilteredMinOf {C : Type} [SmallCategory C] [CategoryTheory.IsCofilteredOrEmpty C] (X Y : C) : C := CategoryTheory.IsCofiltered.min X Y
+noncomputable abbrev filteredMax3Of {C : Type} [SmallCategory C] [CategoryTheory.IsFilteredOrEmpty C] (X Y Z : C) : C := CategoryTheory.IsFiltered.max₃ X Y Z
+noncomputable abbrev injectiveUnderOf {C : Type} [SmallCategory C] [CategoryTheory.EnoughInjectives C] (X : C) : C := CategoryTheory.Injective.under X
+noncomputable abbrev projectiveOverOf {C : Type} [SmallCategory C] [CategoryTheory.EnoughProjectives C] (X : C) : C := CategoryTheory.Projective.over X
+noncomputable abbrev sigmaObjOf {ι C : Type} [SmallCategory C] [HasCoproductsOf C] (X : ι → C) : C := CategoryTheory.Limits.sigmaObj X
+noncomputable abbrev piObjOf {ι C : Type} [SmallCategory C] [HasProductsOf C] (X : ι → C) : C := CategoryTheory.Limits.piObj X
+noncomputable abbrev biproductObjOf {ι C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite ι] (X : ι → C) : C := CategoryTheory.Limits.biproduct X
+abbrev HasCoproductFam {ι C : Type} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.Limits.HasCoproduct X
+abbrev HasProductFam {ι C : Type} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.Limits.HasProduct X
+abbrev HasBiproductFam {ι C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : ι → C) : Prop := CategoryTheory.Limits.HasBiproduct X
+abbrev CoproductDisjointFam {ι C : Type} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.Limits.CoproductDisjoint X
+abbrev HomOrthogonalFam {ι C : Type} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.HomOrthogonal X
+abbrev HasLimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := CategoryTheory.Limits.HasLimitsOfShape J C
+abbrev HasColimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := CategoryTheory.Limits.HasColimitsOfShape J C
+abbrev HasWeakLimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := CategoryTheory.Limits.HasWeakLimitsOfShape J C
+abbrev HasProductsOfShapeRel (C J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.HasProductsOfShape J C
+abbrev HasCoproductsOfShapeRel (C J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.HasCoproductsOfShape J C
+abbrev HasBiproductsOfShapeRel (C J : Type) [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (_ : Set J) : Prop := CategoryTheory.Limits.HasBiproductsOfShape J C
+abbrev CoproductsOfShapeDisjointRel (C J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.CoproductsOfShapeDisjoint C J
+abbrev HasIterationOfShapeRel (C J : Type) [SmallCategory C] [LinearOrder J] : Prop := CategoryTheory.Limits.HasIterationOfShape J C
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

@@ -4149,7 +4149,21 @@ def classes : List TyCon := [
   { name := w!"with exact coproducts", lean := w!"Leanify.Types.AB4Of", needs := [K0 + 3, K0 + 45], prop := true },  -- K0 + 120
   { name := w!"with exact products", lean := w!"Leanify.Types.AB4StarOf", needs := [K0 + 3, K0 + 46], prop := true },  -- K0 + 121
   { name := w!"with distributive cartesian product", lean := w!"CategoryTheory.IsCartesianDistributive", needs := [K0 + 3, K0 + 43, K0 + 27], prop := true },  -- K0 + 122
-  { name := w!"with exact cofiltered limits", lean := w!"CategoryTheory.AB5Star", needs := [K0 + 3, K0 + 51], prop := true }]  -- K0 + 123
+  { name := w!"with exact cofiltered limits", lean := w!"CategoryTheory.AB5Star", needs := [K0 + 3, K0 + 51], prop := true },  -- K0 + 123
+  { name := w!"groupoid", lean := w!"Leanify.Types.SmallGroupoid", gives := [K0 + 3] },  -- K0 + 124
+  { name := w!"semicartesian monoidal category", lean := w!"CategoryTheory.SemiCartesianMonoidalCategory", needs := [K0 + 3], gives := [K0 + 7] },  -- K0 + 125
+  { name := w!"right rigid category", lean := w!"CategoryTheory.RightRigidCategory", needs := [K0 + 3, K0 + 7] },  -- K0 + 126
+  { name := w!"left rigid category", lean := w!"CategoryTheory.LeftRigidCategory", needs := [K0 + 3, K0 + 7] },  -- K0 + 127
+  { name := w!"rigid category", lean := w!"CategoryTheory.RigidCategory", needs := [K0 + 3, K0 + 7], gives := [K0 + 126, K0 + 127] },  -- K0 + 128
+  { name := w!"copy-discard category", lean := w!"CategoryTheory.CopyDiscardCategory", needs := [K0 + 3, K0 + 7], gives := [K0 + 36] },  -- K0 + 129
+  { name := w!"markov category", lean := w!"CategoryTheory.MarkovCategory", needs := [K0 + 3, K0 + 7], gives := [K0 + 129] },  -- K0 + 130
+  { name := w!"positive category", lean := w!"CategoryTheory.PositiveCategory", needs := [K0 + 3, K0 + 7], gives := [K0 + 130] },  -- K0 + 131
+  { name := w!"fibrations", lean := w!"HomotopicalAlgebra.CategoryWithFibrations", needs := [K0 + 3] },  -- K0 + 132
+  { name := w!"cofibrations", lean := w!"HomotopicalAlgebra.CategoryWithCofibrations", needs := [K0 + 3] },  -- K0 + 133
+  { name := w!"weak equivalences", lean := w!"HomotopicalAlgebra.CategoryWithWeakEquivalences", needs := [K0 + 3] },  -- K0 + 134
+  { name := w!"model category", lean := w!"HomotopicalAlgebra.ModelCategory", needs := [K0 + 3], gives := [K0 + 132, K0 + 133, K0 + 134] },  -- K0 + 135
+  { name := w!"finite category", lean := w!"CategoryTheory.FinCategory", needs := [K0 + 3] },  -- K0 + 136
+  { name := w!"nonpreadditive abelian category", lean := w!"CategoryTheory.NonPreadditiveAbelian", needs := [K0 + 3], gives := [K0 + 5] }]  -- K0 + 137
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (constants that need a property of the type, `IsDomain`, `Nonempty`, `WellFoundedLT`:
@@ -4240,7 +4254,47 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .prop, w!"\\operatorname{PreGaloisIsGalois}", w!"Leanify.Types.PreGaloisIsGaloisObj", [cls (K0 + 3), cls (K0 + 47)]),  -- C0 + 69
   (P ⟶ .prop, w!"\\operatorname{HasInjectiveResolution}", w!"Leanify.Types.HasInjectiveResolutionObj", [cls (K0 + 3), cls (K0 + 9), cls (K0 + 5)]),  -- C0 + 70
   (P ⟶ .prop, w!"\\operatorname{HasProjectiveResolution}", w!"Leanify.Types.HasProjectiveResolutionObj", [cls (K0 + 3), cls (K0 + 9), cls (K0 + 5)]),  -- C0 + 71
-  (P ⟶ .prop, w!"\\operatorname{Indecomposable}", w!"Leanify.Types.IndecomposableObj", [cls (K0 + 3), cls (K0 + 5), cls (K0 + 22)])]  -- C0 + 72
+  (P ⟶ .prop, w!"\\operatorname{Indecomposable}", w!"Leanify.Types.IndecomposableObj", [cls (K0 + 3), cls (K0 + 5), cls (K0 + 22)]),  -- C0 + 72
+  (P ⟶ .prop, w!"\\operatorname{IsFibrant}", w!"Leanify.Types.IsFibrantObj", [cls (K0 + 3), cls (K0 + 132), cls (K0 + 13)]),  -- C0 + 73
+  (P ⟶ .prop, w!"\\operatorname{IsCofibrant}", w!"Leanify.Types.IsCofibrantObj", [cls (K0 + 3), cls (K0 + 133), cls (K0 + 12)]),  -- C0 + 74
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{IsIsomorphic}", w!"Leanify.Types.IsIsomorphicObj", [cls (K0 + 3)]),  -- C0 + 75
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{Zag}", w!"Leanify.Types.ZagObj", [cls (K0 + 3)]),  -- C0 + 76
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{Zigzag}", w!"Leanify.Types.ZigzagObj", [cls (K0 + 3)]),  -- C0 + 77
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{HasBinaryProduct}", w!"Leanify.Types.HasBinaryProductObj", [cls (K0 + 3)]),  -- C0 + 78
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{HasBinaryCoproduct}", w!"Leanify.Types.HasBinaryCoproductObj", [cls (K0 + 3)]),  -- C0 + 79
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{HasBinaryBiproduct}", w!"Leanify.Types.HasBinaryBiproductObj", [cls (K0 + 3), cls (K0 + 5)]),  -- C0 + 80
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{BinaryCoproductDisjoint}", w!"Leanify.Types.BinaryCoproductDisjointObj", [cls (K0 + 3)]),  -- C0 + 81
+  (.real ⟶ P ⟶ .prop, w!"\\operatorname{HasProjectiveDimensionLT}", w!"Leanify.Types.ProjDimLTObj", [cls (K0 + 3), cls (K0 + 8)]),  -- C0 + 82
+  (.real ⟶ P ⟶ .prop, w!"\\operatorname{HasProjectiveDimensionLE}", w!"Leanify.Types.ProjDimLEObj", [cls (K0 + 3), cls (K0 + 8)]),  -- C0 + 83
+  (.real ⟶ P ⟶ .prop, w!"\\operatorname{HasInjectiveDimensionLT}", w!"Leanify.Types.InjDimLTObj", [cls (K0 + 3), cls (K0 + 8)]),  -- C0 + 84
+  (.real ⟶ P ⟶ .prop, w!"\\operatorname{HasInjectiveDimensionLE}", w!"Leanify.Types.InjDimLEObj", [cls (K0 + 3), cls (K0 + 8)]),  -- C0 + 85
+  (SP ⟶ P, w!"\\operatorname{separator}", w!"Leanify.Types.separatorOf", [cls (K0 + 3), cls (K0 + 65)]),  -- C0 + 86
+  (SP ⟶ P, w!"\\operatorname{coseparator}", w!"Leanify.Types.coseparatorOf", [cls (K0 + 3), cls (K0 + 78)]),  -- C0 + 87
+  (SP ⟶ P, w!"\\operatorname{detector}", w!"Leanify.Types.detectorOf", [cls (K0 + 3), cls (K0 + 82)]),  -- C0 + 88
+  (SP ⟶ P, w!"\\operatorname{codetector}", w!"Leanify.Types.codetectorOf", [cls (K0 + 3), cls (K0 + 85)]),  -- C0 + 89
+  (SP ⟶ P, w!"\\operatorname{omega}", w!"Leanify.Types.omegaOf", [cls (K0 + 3), cls (K0 + 62)]),  -- C0 + 90
+  (SP ⟶ P, w!"\\operatorname{omega0}", w!"Leanify.Types.omega0Of", [cls (K0 + 3), cls (K0 + 62)]),  -- C0 + 91
+  (P ⟶ P ⟶ P, w!"\\operatorname{filteredMax}", w!"Leanify.Types.filteredMaxOf", [cls (K0 + 3), cls (K0 + 39)]),  -- C0 + 92
+  (P ⟶ P ⟶ P, w!"\\operatorname{cofilteredMin}", w!"Leanify.Types.cofilteredMinOf", [cls (K0 + 3), cls (K0 + 40)]),  -- C0 + 93
+  (P ⟶ P ⟶ P ⟶ P, w!"\\operatorname{filteredMax3}", w!"Leanify.Types.filteredMax3Of", [cls (K0 + 3), cls (K0 + 39)]),  -- C0 + 94
+  (P ⟶ P, w!"\\operatorname{injectiveUnder}", w!"Leanify.Types.injectiveUnderOf", [cls (K0 + 3), cls (K0 + 32)]),  -- C0 + 95
+  (P ⟶ P, w!"\\operatorname{projectiveOver}", w!"Leanify.Types.projectiveOverOf", [cls (K0 + 3), cls (K0 + 33)]),  -- C0 + 96
+  (PQ ⟶ Q, w!"\\operatorname{sigmaObj}", w!"Leanify.Types.sigmaObjOf", [cls (K0 + 3) Q, cls (K0 + 45) Q]),  -- C0 + 97
+  (PQ ⟶ Q, w!"\\operatorname{piObj}", w!"Leanify.Types.piObjOf", [cls (K0 + 3) Q, cls (K0 + 46) Q]),  -- C0 + 98
+  (PQ ⟶ Q, w!"\\operatorname{biproductObj}", w!"Leanify.Types.biproductObjOf", [cls (K0 + 3) Q, cls (K0 + 5) Q, cls (K0 + 23) Q, cls 21]),  -- C0 + 99
+  (PQ ⟶ .prop, w!"\\operatorname{HasCoproduct}", w!"Leanify.Types.HasCoproductFam", [cls (K0 + 3) Q]),  -- C0 + 100
+  (PQ ⟶ .prop, w!"\\operatorname{HasProduct}", w!"Leanify.Types.HasProductFam", [cls (K0 + 3) Q]),  -- C0 + 101
+  (PQ ⟶ .prop, w!"\\operatorname{HasBiproduct}", w!"Leanify.Types.HasBiproductFam", [cls (K0 + 3) Q, cls (K0 + 5) Q]),  -- C0 + 102
+  (PQ ⟶ .prop, w!"\\operatorname{CoproductDisjoint}", w!"Leanify.Types.CoproductDisjointFam", [cls (K0 + 3) Q]),  -- C0 + 103
+  (PQ ⟶ .prop, w!"\\operatorname{HomOrthogonal}", w!"Leanify.Types.HomOrthogonalFam", [cls (K0 + 3) Q]),  -- C0 + 104
+  (.prop, w!"\\operatorname{HasLimitsOfShape}", w!"Leanify.Types.HasLimitsOfShapeRel", [cls (K0 + 3), cls (K0 + 3) Q]),  -- C0 + 105
+  (.prop, w!"\\operatorname{HasColimitsOfShape}", w!"Leanify.Types.HasColimitsOfShapeRel", [cls (K0 + 3), cls (K0 + 3) Q]),  -- C0 + 106
+  (.prop, w!"\\operatorname{HasWeakLimitsOfShape}", w!"Leanify.Types.HasWeakLimitsOfShapeRel", [cls (K0 + 3), cls (K0 + 3) Q]),  -- C0 + 107
+  (SQ ⟶ .prop, w!"\\operatorname{HasProductsOfShape}", w!"Leanify.Types.HasProductsOfShapeRel", [cls (K0 + 3)]),  -- C0 + 108
+  (SQ ⟶ .prop, w!"\\operatorname{HasCoproductsOfShape}", w!"Leanify.Types.HasCoproductsOfShapeRel", [cls (K0 + 3)]),  -- C0 + 109
+  (SQ ⟶ .prop, w!"\\operatorname{HasBiproductsOfShape}", w!"Leanify.Types.HasBiproductsOfShapeRel", [cls (K0 + 3), cls (K0 + 5)]),  -- C0 + 110
+  (SQ ⟶ .prop, w!"\\operatorname{CoproductsOfShapeDisjoint}", w!"Leanify.Types.CoproductsOfShapeDisjointRel", [cls (K0 + 3)]),  -- C0 + 111
+  (.prop, w!"\\operatorname{HasIterationOfShape}", w!"Leanify.Types.HasIterationOfShapeRel", [cls (K0 + 3), cls 34 Q])]  -- C0 + 112
 /-- The guards of the indexed sorts (the first index, `guards`, and the second, `guards2`: the
 source and the target of a morphism), and the constants over them. -/
 def guards : List Nat := [C0 + 40]
@@ -4248,6 +4302,7 @@ def guards2 : List Nat := [C0 + 46]
 def indexed : List Nat := [C0 + 41, C0 + 43, C0 + 44, C0 + 45]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kind phrase!"groupoid" phrase!"groupoids" [K0 + 124] "a small category with an inverse of every morphism (Mathlib `CategoryTheory.Groupoid`)",
   kind phrase!"category" phrase!"categories" [K0 + 3] "a small category: its objects are the elements, its morphisms the sort `morphism from $X$ to $Y$` (Mathlib `CategoryTheory.Category`)",
   kind phrase!"topological star ring" phrase!"topological star rings" [10, 93, 13] "a star ring with a topology (Mathlib `Ring`, `StarRing`, `TopologicalSpace`)",
   kind phrase!"measure space" phrase!"measure spaces" [K0 + 0] "a measurable space with a chosen measure, its volume (Mathlib `MeasureTheory.MeasureSpace`)",
@@ -4257,6 +4312,48 @@ def kinds : List Noun := [
 -- «SegA: modifiers of nouns of types»
 -- (relations of three types: a module over the ring of the scalars and over an algebra over it)
 def kindMods : List Modifier := [
+  { phrase := phrase!"semicartesian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 125))),
+    doc := "of a category: monoidal, with a terminal object as unit (Mathlib `CategoryTheory.SemiCartesianMonoidalCategory`)" },
+  { phrase := phrase!"right rigid", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 126))),
+    doc := "of a monoidal category: every object has a right dual (Mathlib `CategoryTheory.RightRigidCategory`)" },
+  { phrase := phrase!"left rigid", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 127))),
+    doc := "of a monoidal category: every object has a left dual (Mathlib `CategoryTheory.LeftRigidCategory`)" },
+  { phrase := phrase!"rigid", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 128))),
+    doc := "of a monoidal category: every object has a right and a left dual (Mathlib `CategoryTheory.RigidCategory`)" },
+  { phrase := phrase!"copy-discard", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 129))),
+    doc := "of a monoidal category: symmetric, with a commutative comonoid structure on every object (Mathlib `CategoryTheory.CopyDiscardCategory`)" },
+  { phrase := phrase!"markov", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 130))),
+    doc := "of a monoidal category: a copy-discard category in which discarding is natural (Mathlib `CategoryTheory.MarkovCategory`)" },
+  { phrase := phrase!"positive markov", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 131))),
+    doc := "of a monoidal category: a Markov category in which a deterministic composite splits (Mathlib `CategoryTheory.PositiveCategory`)" },
+  { phrase := phrase!"with fibrations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 132))),
+    doc := "of a category: a class of morphisms called fibrations (Mathlib `HomotopicalAlgebra.CategoryWithFibrations`)" },
+  { phrase := phrase!"with cofibrations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 133))),
+    doc := "of a category: a class of morphisms called cofibrations (Mathlib `HomotopicalAlgebra.CategoryWithCofibrations`)" },
+  { phrase := phrase!"with weak equivalences", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 134))),
+    doc := "of a category: a class of morphisms called weak equivalences (Mathlib `HomotopicalAlgebra.CategoryWithWeakEquivalences`)" },
+  { phrase := phrase!"model", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 135))),
+    doc := "of a category: with fibrations, cofibrations and weak equivalences that satisfy the axioms of a model category (Mathlib `HomotopicalAlgebra.ModelCategory`)" },
+  { phrase := phrase!"with finitely many objects and morphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 136))),
+    doc := "of a category: its objects are finitely many, and so are the morphisms between two of them (Mathlib `CategoryTheory.FinCategory`)" },
+  { phrase := phrase!"nonpreadditive abelian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 137))),
+    doc := "of a category: with zero object, zero morphisms, kernels, cokernels, finite products and coproducts, and every monomorphism and epimorphism normal (Mathlib `CategoryTheory.NonPreadditiveAbelian`)" },
+  kindRel phrase!"with limits of shape $v$" (C0 + 105) "of a category and a category of indices: every diagram of that shape has a limit (Mathlib `CategoryTheory.Limits.HasLimitsOfShape`)",
+  kindRel phrase!"with colimits of shape $v$" (C0 + 106) "of a category and a category of indices: every diagram of that shape has a colimit (Mathlib `CategoryTheory.Limits.HasColimitsOfShape`)",
+  kindRel phrase!"with weak limits of shape $v$" (C0 + 107) "of a category and a category of indices: every diagram of that shape has a weak limit (Mathlib `CategoryTheory.Limits.HasWeakLimitsOfShape`)",
+  { phrase := phrase!"with products of shape $v$", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 1) .tt (.lam (.kind 0) .tt (.app (.constAt (C0 + 108) [P, Q]) (.lam Q .tt .tt))),
+    doc := "of a category and a set of indices: every family indexed by it has a product (Mathlib `CategoryTheory.Limits.HasProductsOfShape`)" },
+  { phrase := phrase!"with coproducts of shape $v$", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 1) .tt (.lam (.kind 0) .tt (.app (.constAt (C0 + 109) [P, Q]) (.lam Q .tt .tt))),
+    doc := "of a category and a set of indices: every family indexed by it has a coproduct (Mathlib `CategoryTheory.Limits.HasCoproductsOfShape`)" },
+  { phrase := phrase!"with biproducts of shape $v$", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 1) .tt (.lam (.kind 0) .tt (.app (.constAt (C0 + 110) [P, Q]) (.lam Q .tt .tt))),
+    doc := "of a category with zero morphisms and a set of indices: every family indexed by it has a biproduct (Mathlib `CategoryTheory.Limits.HasBiproductsOfShape`)" },
+  { phrase := phrase!"with disjoint coproducts of shape $v$", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 1) .tt (.lam (.kind 0) .tt (.app (.constAt (C0 + 111) [P, Q]) (.lam Q .tt .tt))),
+    doc := "of a category and a set of indices: every family indexed by it has a disjoint coproduct (Mathlib `CategoryTheory.Limits.CoproductsOfShapeDisjoint`)" },
+  kindRel phrase!"with iterations of shape $v$" (C0 + 112) "of a category and a linearly ordered set: it has the colimits needed to iterate a construction along the order (Mathlib `CategoryTheory.Limits.HasIterationOfShape`)",
   { phrase := phrase!"cartesian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 43))),
     doc := "of a category: monoidal, with the product as tensor product and a terminal object as unit (Mathlib `CategoryTheory.CartesianMonoidalCategory`)" },
   { phrase := phrase!"locally small", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 44))),
@@ -4503,6 +4600,8 @@ def kindMods : List Modifier := [
   kindRel phrase!"of commuting scalars over $v$" (C0 + 20) "of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`)" true]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  elemNoun phrase!"fibrant object" phrase!"fibrant objects" (fun x => k1 (C0 + 73) x) "of a category with fibrations and a terminal object: the morphism to the terminal object is a fibration (Mathlib `HomotopicalAlgebra.IsFibrant`)",
+  elemNoun phrase!"cofibrant object" phrase!"cofibrant objects" (fun x => k1 (C0 + 74) x) "of a category with cofibrations and an initial object: the morphism from the initial object is a cofibration (Mathlib `HomotopicalAlgebra.IsCofibrant`)",
   elemNoun phrase!"connected object" phrase!"connected objects" (fun x => k1 (C0 + 60) x) "of a category: not initial, and every monomorphism to it from an object that is not initial is an isomorphism (Mathlib `CategoryTheory.PreGaloisCategory.IsConnected`)",
   elemNoun phrase!"subterminal object" phrase!"subterminal objects" (fun x => k1 (C0 + 61) x) "of a category: every object has at most one morphism to it (Mathlib `CategoryTheory.IsSubterminal`)",
   elemNoun phrase!"finitely presentable object" phrase!"finitely presentable objects" (fun x => k1 (C0 + 62) x) "of a category: morphisms from it commute with filtered colimits (Mathlib `CategoryTheory.IsFinitelyPresentable`)",
@@ -4550,6 +4649,54 @@ def nouns : List Noun := [
     doc := "a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"isomorphic as an object to $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 75) x y,
+    doc := "of two objects of a category: there is an isomorphism between them (Mathlib `CategoryTheory.IsIsomorphic`)" },
+  { phrase := phrase!"linked to $v$ through a morphism", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 76) x y,
+    doc := "of two objects of a category: there is a morphism from one of them to the other (Mathlib `CategoryTheory.Zag`)" },
+  { phrase := phrase!"linked to $v$ through a zigzag", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 77) x y,
+    doc := "of two objects of a category: a finite chain of morphisms in either direction joins them (Mathlib `CategoryTheory.Zigzag`)" },
+  { phrase := phrase!"with a binary product with $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 78) x y,
+    doc := "of two objects of a category: they have a product (Mathlib `CategoryTheory.Limits.HasBinaryProduct`)" },
+  { phrase := phrase!"with a binary coproduct with $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 79) x y,
+    doc := "of two objects of a category: they have a coproduct (Mathlib `CategoryTheory.Limits.HasBinaryCoproduct`)" },
+  { phrase := phrase!"with a binary biproduct with $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 80) x y,
+    doc := "of two objects of a category with zero morphisms: they have a biproduct (Mathlib `CategoryTheory.Limits.HasBinaryBiproduct`)" },
+  { phrase := phrase!"with a disjoint coproduct with $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 81) x y,
+    doc := "of two objects of a category: they have a coproduct whose inclusions are monomorphisms with an initial pullback (Mathlib `CategoryTheory.Limits.BinaryCoproductDisjoint`)" },
+  { phrase := phrase!"of projective dimension less than $v$", prenominal := false, ty := P,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT P (fun _ => tt) fun x => k2 (C0 + 82) n x,
+    doc := "of an object of an abelian category and a number `n`: the `Ext` groups from it vanish in the degrees from `n` on (Mathlib `CategoryTheory.HasProjectiveDimensionLT`)" },
+  { phrase := phrase!"of projective dimension at most $v$", prenominal := false, ty := P,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT P (fun _ => tt) fun x => k2 (C0 + 83) n x,
+    doc := "of an object of an abelian category and a number `n`: the `Ext` groups from it vanish in the degrees above `n` (Mathlib `CategoryTheory.HasProjectiveDimensionLE`)" },
+  { phrase := phrase!"of injective dimension less than $v$", prenominal := false, ty := P,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT P (fun _ => tt) fun x => k2 (C0 + 84) n x,
+    doc := "of an object of an abelian category and a number `n`: the `Ext` groups to it vanish in the degrees from `n` on (Mathlib `CategoryTheory.HasInjectiveDimensionLT`)" },
+  { phrase := phrase!"of injective dimension at most $v$", prenominal := false, ty := P,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT P (fun _ => tt) fun x => k2 (C0 + 85) n x,
+    doc := "of an object of an abelian category and a number `n`: the `Ext` groups to it vanish in the degrees above `n` (Mathlib `CategoryTheory.HasInjectiveDimensionLE`)" },
+  { phrase := phrase!"with a coproduct", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 100) a,
+    doc := "of a family of objects of a category: it has a coproduct (Mathlib `CategoryTheory.Limits.HasCoproduct`)" },
+  { phrase := phrase!"with a product", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 101) a,
+    doc := "of a family of objects of a category: it has a product (Mathlib `CategoryTheory.Limits.HasProduct`)" },
+  { phrase := phrase!"with a biproduct", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 102) a,
+    doc := "of a family of objects of a category with zero morphisms: it has a biproduct (Mathlib `CategoryTheory.Limits.HasBiproduct`)" },
+  { phrase := phrase!"with a disjoint coproduct", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 103) a,
+    doc := "of a family of objects of a category: it has a coproduct whose inclusions are monomorphisms with initial pairwise pullbacks (Mathlib `CategoryTheory.Limits.CoproductDisjoint`)" },
+  { phrase := phrase!"hom-orthogonal", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 104) a,
+    doc := "of a family of objects of a category: every two morphisms between two different members are equal (Mathlib `CategoryTheory.HomOrthogonal`)" },
   { phrase := phrase!"pairwise disjoint", prenominal := true, ty := P ⟶ SQ,
     pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => kk1 (C0 + 7) a,
     doc := "of a family of subsets: two members at different indices have no common element (Mathlib `Set.PairwiseDisjoint Set.univ A`)" },
@@ -4619,6 +4766,34 @@ def mods : List Modifier := [
     doc := "of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`)" }]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"chosen separator of $v$", ty := SP ⟶ P, value := .constAt (C0 + 86) [P],
+    doc := "of a category with separator (Mathlib `CategoryTheory.separator`)" },
+  { name := phrase!"chosen coseparator of $v$", ty := SP ⟶ P, value := .constAt (C0 + 87) [P],
+    doc := "of a category with coseparator (Mathlib `CategoryTheory.coseparator`)" },
+  { name := phrase!"chosen detector of $v$", ty := SP ⟶ P, value := .constAt (C0 + 88) [P],
+    doc := "of a category with detector (Mathlib `CategoryTheory.detector`)" },
+  { name := phrase!"chosen codetector of $v$", ty := SP ⟶ P, value := .constAt (C0 + 89) [P],
+    doc := "of a category with codetector (Mathlib `CategoryTheory.codetector`)" },
+  { name := phrase!"subobject classifier of $v$", ty := SP ⟶ P, value := .constAt (C0 + 90) [P],
+    doc := "of a category with subobject classifier: the object of truth values (Mathlib `CategoryTheory.HasSubobjectClassifier.Ω`)" },
+  { name := phrase!"domain of the truth morphism of $v$", ty := SP ⟶ P, value := .constAt (C0 + 91) [P],
+    doc := "of a category with subobject classifier: the source of the morphism `true`, a terminal object (Mathlib `CategoryTheory.HasSubobjectClassifier.Ω₀`)" },
+  { name := phrase!"upper bound of the objects $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 92) [P],
+    doc := "of two objects of a filtered category: a chosen object with a morphism from each (Mathlib `CategoryTheory.IsFiltered.max`)" },
+  { name := phrase!"lower bound of the objects $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 93) [P],
+    doc := "of two objects of a cofiltered category: a chosen object with a morphism to each (Mathlib `CategoryTheory.IsCofiltered.min`)" },
+  { name := phrase!"triple upper bound of $v$ with $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P, value := .constAt (C0 + 94) [P],
+    doc := "of three objects of a filtered category: a chosen object with a morphism from each (Mathlib `CategoryTheory.IsFiltered.max₃`)" },
+  { name := phrase!"chosen injective object under $v$", ty := P ⟶ P, value := .constAt (C0 + 95) [P],
+    doc := "of an object of a category with enough injectives: an injective object with a monomorphism from it (Mathlib `CategoryTheory.Injective.under`)" },
+  { name := phrase!"chosen projective object over $v$", ty := P ⟶ P, value := .constAt (C0 + 96) [P],
+    doc := "of an object of a category with enough projectives: a projective object with an epimorphism to it (Mathlib `CategoryTheory.Projective.over`)" },
+  { name := phrase!"coproduct of the members of $v$", ty := PQ ⟶ Q, value := .constAt (C0 + 97) [P, Q],
+    doc := "of a family of objects of a category with coproducts (Mathlib `∐ X`) (Mathlib `CategoryTheory.Limits.sigmaObj`)" },
+  { name := phrase!"product of the members of $v$", ty := PQ ⟶ Q, value := .constAt (C0 + 98) [P, Q],
+    doc := "of a family of objects of a category with products (Mathlib `∏ᶜ X`) (Mathlib `CategoryTheory.Limits.piObj`)" },
+  { name := phrase!"biproduct of the members of $v$", ty := PQ ⟶ Q, value := .constAt (C0 + 99) [P, Q],
+    doc := "of a finite family of objects of a category with zero morphisms and finite biproducts (Mathlib `⨁ X`) (Mathlib `CategoryTheory.Limits.biproduct`)" },
   { name := phrase!"content of $v$", ty := POL ⟶ P, value := .constAt (C0 + 0) [P],
     doc := "of a polynomial over a normalized GCD domain: the normalized greatest common divisor of its coefficients (Mathlib `Polynomial.content`)" },
   { name := phrase!"primitive part of $v$", ty := POL ⟶ POL, value := .constAt (C0 + 1) [P],
