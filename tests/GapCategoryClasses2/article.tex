@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Further properties of a category and of its objects: each is bound and translated to its class of Mathlib.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of categories and of objects}
+
+\begin{lemma}\label{locallysmall}
+Let $C$ be a locally small category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hascoproducts}
+Let $C$ be a category with coproducts and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasproducts}
+Let $C$ be a category with products and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{galoiscategory}
+Let $C$ be a galois category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hascountableproducts}
+Let $C$ be a category with countable products and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hascountablecoproducts}
+Let $C$ be a category with countable coproducts and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasfilteredcolimits}
+Let $C$ be a category with filtered colimits and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hascofilteredlimits}
+Let $C$ be a category with cofiltered limits and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{categorywithhomology}
+Let $C$ be a category with zero morphisms with homology and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{isconnected}
+Let $C$ be a connected category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{initiallysmall}
+Let $C$ be an initially small category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{essentiallysmall}
+Let $C$ be an essentially small category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{isgrothendieckabelian}
+Let $C$ be an abelian category with a separator and exact filtered colimits and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{pregaloiscategory}
+Let $C$ be a pre-galois category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasstrictinitialobjects}
+Let $C$ be a category with strict initial objects and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{precoherent}
+Let $C$ be a precoherent category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{finitarypreextensive}
+Let $C$ be a finitary pre-extensive category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{countablecategory}
+Let $C$ be a category with countably many objects and morphisms and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hassubobjectclassifier}
+Let $C$ be a category with subobject classifier and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasstrongepimonofactorisations}
+Let $C$ be a category with strong epi-mono factorisations and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{finallysmall}
+Let $C$ be a finally small category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasseparator}
+Let $C$ be a category with separator and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{ispreconnected}
+Let $C$ be a preconnected category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{monocoprod}
+Let $C$ be a category with monic coproduct inclusions and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\end{document}

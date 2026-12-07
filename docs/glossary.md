@@ -3024,6 +3024,87 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | rclike | of a normed field: its structure is that of the real or of the complex numbers (Mathlib `IsRCLikeNormedField`) |
 | with absolutely homogeneous norm | of a real normed space: `‖r • x‖ = \|r\| ‖x‖` (Mathlib `NormSMulClass ℝ E`) |
 | with measurable constant quotients | of a group with a measurable structure: `x ↦ c / x` and `x ↦ x / c` are measurable for every `c` (Mathlib `MeasurableDiv`) |
+| cartesian | of a category: monoidal, with the product as tensor product and a terminal object as unit (Mathlib `CategoryTheory.CartesianMonoidalCategory`) |
+| locally small | of a category: the morphisms between two objects are a small set, up to a bijection (Mathlib `CategoryTheory.LocallySmall`) |
+| with coproducts | of a category: every small family of objects has a coproduct (Mathlib `CategoryTheory.Limits.HasCoproducts`) |
+| with products | of a category: every small family of objects has a product (Mathlib `CategoryTheory.Limits.HasProducts`) |
+| galois | of a category: a pre-Galois category with a fibre functor to finite sets (Mathlib `CategoryTheory.GaloisCategory`) |
+| with countable products | of a category: every countable family of objects has a product (Mathlib `CategoryTheory.Limits.HasCountableProducts`) |
+| with countable coproducts | of a category: every countable family of objects has a coproduct (Mathlib `CategoryTheory.Limits.HasCountableCoproducts`) |
+| with filtered colimits | of a category: every small filtered diagram has a colimit (Mathlib `CategoryTheory.Limits.HasFilteredColimits`) |
+| with cofiltered limits | of a category: every small cofiltered diagram has a limit (Mathlib `CategoryTheory.Limits.HasCofilteredLimits`) |
+| with homology | of a category: every short complex has a homology (Mathlib `CategoryTheory.CategoryWithHomology`) |
+| connected | of a category: nonempty, and every two objects are joined by a zigzag of morphisms (Mathlib `CategoryTheory.IsConnected`) |
+| initially small | of a category: a small category has an initial functor to it (Mathlib `CategoryTheory.InitiallySmall`) |
+| essentially small | of a category: equivalent to a small category (Mathlib `CategoryTheory.EssentiallySmall`) |
+| with a separator and exact filtered colimits | of a category: of an abelian category: a Grothendieck abelian category (Mathlib `CategoryTheory.IsGrothendieckAbelian`) |
+| pre-galois | of a category: with finite limits and colimits, quotients by finite groups, and monomorphisms that split off a summand (Mathlib `CategoryTheory.PreGaloisCategory`) |
+| with strict initial objects | of a category: every morphism to an initial object is an isomorphism (Mathlib `CategoryTheory.Limits.HasStrictInitialObjects`) |
+| precoherent | of a category: finite effective epimorphic families can be pulled back along every morphism, up to refinement (Mathlib `CategoryTheory.Precoherent`) |
+| finitary pre-extensive | of a category: with finite coproducts that are stable under pullback (Mathlib `CategoryTheory.FinitaryPreExtensive`) |
+| with countably many objects and morphisms | of a category: a countable category (Mathlib `CategoryTheory.CountableCategory`) |
+| with subobject classifier | of a category: an object that classifies the subobjects of every object (Mathlib `CategoryTheory.HasSubobjectClassifier`) |
+| with strong epi-mono factorisations | of a category: every morphism is a strong epimorphism followed by a monomorphism (Mathlib `CategoryTheory.Limits.HasStrongEpiMonoFactorisations`) |
+| finally small | of a category: a small category has a final functor to it (Mathlib `CategoryTheory.FinallySmall`) |
+| with separator | of a category: some object is a separator (Mathlib `CategoryTheory.HasSeparator`) |
+| preconnected | of a category: every two objects are joined by a zigzag of morphisms (Mathlib `CategoryTheory.IsPreconnected`) |
+| with monic coproduct inclusions | of a category: the inclusions of a binary coproduct are monomorphisms (Mathlib `CategoryTheory.Limits.MonoCoprod`) |
+| adhesive | of a category: with pullbacks, and pushouts along monomorphisms that are van Kampen (Mathlib `CategoryTheory.Adhesive`) |
+| with strict terminal objects | of a category: every morphism from a terminal object is an isomorphism (Mathlib `CategoryTheory.Limits.HasStrictTerminalObjects`) |
+| accessible | of a category: for a regular cardinal: with filtered colimits of that size and generated under them by a set of presentable objects (Mathlib `CategoryTheory.IsAccessibleCategory`) |
+| with normal epimorphisms | of a category with zero morphisms: every epimorphism is a cokernel (Mathlib `CategoryTheory.IsNormalEpiCategory`) |
+| with normal monomorphisms | of a category with zero morphisms: every monomorphism is a kernel (Mathlib `CategoryTheory.IsNormalMonoCategory`) |
+| with monic morphisms from the initial object | of a category: every morphism from an initial object is a monomorphism (Mathlib `CategoryTheory.Limits.InitialMonoClass`) |
+| regular | of a category: with finite limits and coequalizers of kernel pairs, and regular epimorphisms stable under pullback (Mathlib `CategoryTheory.Regular`) |
+| discrete | of a category: every morphism is an identity (Mathlib `CategoryTheory.IsDiscrete`) |
+| sifted | of a category: nonempty, and the diagonal functor is final (Mathlib `CategoryTheory.IsSifted`) |
+| with all morphisms invertible | of a category: every morphism is an isomorphism (Mathlib `CategoryTheory.IsGroupoid`) |
+| with coseparator | of a category: some object is a coseparator (Mathlib `CategoryTheory.HasCoseparator`) |
+| with reflexive coequalizers | of a category: every reflexive pair has a coequalizer (Mathlib `CategoryTheory.Limits.HasReflexiveCoequalizers`) |
+| with wide pullbacks | of a category: every small family of morphisms to one object has a pullback (Mathlib `CategoryTheory.Limits.HasWidePullbacks`) |
+| with strong epimorphisms | of a category: every epimorphism is strong (Mathlib `CategoryTheory.StrongEpiCategory`) |
+| with detector | of a category: some object is a detector (Mathlib `CategoryTheory.HasDetector`) |
+| with coreflexive equalizers | of a category: every coreflexive pair has an equalizer (Mathlib `CategoryTheory.Limits.HasCoreflexiveEqualizers`) |
+| skeletal | of a category: isomorphic objects are equal (Mathlib `CategoryTheory.Skeletal`) |
+| with codetector | of a category: some object is a codetector (Mathlib `CategoryTheory.HasCodetector`) |
+| with regular epimorphisms | of a category: every epimorphism is regular (Mathlib `CategoryTheory.IsRegularEpiCategory`) |
+| with finite wide pullbacks | of a category: every finite family of morphisms to one object has a pullback (Mathlib `CategoryTheory.Limits.HasFiniteWidePullbacks`) |
+| with finite wide pushouts | of a category: every finite family of morphisms from one object has a pushout (Mathlib `CategoryTheory.Limits.HasFiniteWidePushouts`) |
+| with regular monomorphisms | of a category: every monomorphism is regular (Mathlib `CategoryTheory.IsRegularMonoCategory`) |
+| with split epimorphisms | of a category: every epimorphism splits (Mathlib `CategoryTheory.SplitEpiCategory`) |
+| with countable limits | of a category: every diagram of a countable shape has a limit (Mathlib `CategoryTheory.Limits.HasCountableLimits`) |
+| locally presentable | of a category: accessible with all small colimits (Mathlib `CategoryTheory.IsLocallyPresentable`) |
+| finitely accessible | of a category: with filtered colimits and generated under them by a set of finitely presentable objects (Mathlib `CategoryTheory.IsFinitelyAccessibleCategory`) |
+| with countable colimits | of a category: every diagram of a countable shape has a colimit (Mathlib `CategoryTheory.Limits.HasCountableColimits`) |
+| with wide pushouts | of a category: every small family of morphisms from one object has a pushout (Mathlib `CategoryTheory.Limits.HasWidePushouts`) |
+| with split monomorphisms | of a category: every monomorphism splits (Mathlib `CategoryTheory.SplitMonoCategory`) |
+| sifted-or-empty | of a category: the diagonal functor is final (Mathlib `CategoryTheory.IsSiftedOrEmpty`) |
+| with weak kernels | of a category with zero morphisms: every morphism has a weak kernel (Mathlib `CategoryTheory.Limits.HasWeakKernels`) |
+| with strong monomorphisms | of a category: every monomorphism is strong (Mathlib `CategoryTheory.StrongMonoCategory`) |
+| artinian | of a category: essentially small, and every object is artinian (Mathlib `CategoryTheory.Artinian`) |
+| with weak equalizers | of a category: every two parallel morphisms have a weak equalizer (Mathlib `CategoryTheory.Limits.HasWeakEqualizers`) |
+| noetherian | of a category: essentially small, and every object is noetherian (Mathlib `CategoryTheory.Noetherian`) |
+| with wide equalizers | of a category: every small family of parallel morphisms has an equalizer (Mathlib `CategoryTheory.Limits.HasWideEqualizers`) |
+| with disjoint binary coproducts | of a category: the inclusions of a binary coproduct are monomorphisms whose pullback is initial (Mathlib `CategoryTheory.Limits.BinaryCoproductsDisjoint`) |
+| with weak pullbacks | of a category: every cospan has a weak pullback (Mathlib `CategoryTheory.Limits.HasWeakPullbacks`) |
+| with wide coequalizers | of a category: every small family of parallel morphisms has a coequalizer (Mathlib `CategoryTheory.Limits.HasWideCoequalizers`) |
+| locally finitely presentable | of a category: finitely accessible with all small colimits (Mathlib `CategoryTheory.IsLocallyFinitelyPresentable`) |
+| with projective resolutions | of a category with zero object and zero morphisms: every object has a projective resolution (Mathlib `CategoryTheory.HasProjectiveResolutions`) |
+| with injective resolutions | of a category with zero object and zero morphisms: every object has an injective resolution (Mathlib `CategoryTheory.HasInjectiveResolutions`) |
+| well-powered | of a locally small category: the subobjects of every object are a small set (Mathlib `CategoryTheory.WellPowered`) |
+| with tensor product distributing over coproducts on the left | of a monoidal category with binary coproducts: `X ⊗ (Y ⨿ Z)` is the coproduct of `X ⊗ Y` and `X ⊗ Z` (Mathlib `CategoryTheory.IsMonoidalLeftDistrib`) |
+| with tensor product distributing over coproducts on the right | of a monoidal category with binary coproducts: `(Y ⨿ Z) ⊗ X` is the coproduct of `Y ⊗ X` and `Z ⊗ X` (Mathlib `CategoryTheory.IsMonoidalRightDistrib`) |
+| with pullbacks of coproduct inclusions | of a category with binary coproducts: every morphism can be pulled back along the inclusions of a coproduct (Mathlib `CategoryTheory.HasPullbacksOfInclusions`) |
+| with image maps | of a category with images: a commutative square induces a morphism of the images (Mathlib `CategoryTheory.Limits.HasImageMaps`) |
+| with exact countable products | of a category with countable products: they are exact (AB4* for countable families) (Mathlib `CategoryTheory.CountableAB4Star`) |
+| with tensor product distributing over coproducts | of a monoidal category with binary coproducts: on the left and on the right (Mathlib `CategoryTheory.IsMonoidalDistrib`) |
+| with strong epi images | of a category with images: the morphism to the image is a strong epimorphism (Mathlib `CategoryTheory.Limits.HasStrongEpiImages`) |
+| with exact countable coproducts | of a category with countable coproducts: they are exact (AB4 for countable families) (Mathlib `CategoryTheory.CountableAB4`) |
+| with exact filtered colimits | of a category with filtered colimits: they are exact (axiom AB5) (Mathlib `CategoryTheory.AB5`) |
+| with exact coproducts | of a category with coproducts: they are exact (axiom AB4) (Mathlib `CategoryTheory.AB4`) |
+| with exact products | of a category with products: they are exact (axiom AB4*) (Mathlib `CategoryTheory.AB4Star`) |
+| with distributive cartesian product | of a cartesian monoidal category with binary coproducts: `X ⊗ (Y ⨿ Z)` is the coproduct of `X ⊗ Y` and `X ⊗ Z` (Mathlib `CategoryTheory.IsCartesianDistributive`) |
+| with exact cofiltered limits | of a category with cofiltered limits: they are exact (axiom AB5*) (Mathlib `CategoryTheory.AB5Star`) |
 | with binary products | of a category: every two objects have a product (Mathlib `CategoryTheory.Limits.HasBinaryProducts`) |
 | with binary coproducts | of a category: every two objects have a coproduct (Mathlib `CategoryTheory.Limits.HasBinaryCoproducts`) |
 | with limits | of a category: every small diagram has a limit (Mathlib `CategoryTheory.Limits.HasLimits`) |
@@ -3291,6 +3372,19 @@ maps `α → β`, between two such types (or from one into the numbers):
 | compact operator | α → β | from a space with a `0` to a topological space: some neighbourhood of `0` goes into a compact set (Mathlib `IsCompactOperator`) |
 | extreme subset | α → Prop | of a subset `A` of a real normed space: a subset `B` of it such that an open segment with ends in `A` that meets `B` has its ends in `B` (Mathlib `IsExtreme ℝ A B`) |
 | exposed point | α | of a subset of a real normed space: a point of it that some continuous linear form, on the subset, takes as its only maximum (Mathlib `Set.exposedPoints ℝ`) |
+| connected object | α | of a category: not initial, and every monomorphism to it from an object that is not initial is an isomorphism (Mathlib `CategoryTheory.PreGaloisCategory.IsConnected`) |
+| subterminal object | α | of a category: every object has at most one morphism to it (Mathlib `CategoryTheory.IsSubterminal`) |
+| finitely presentable object | α | of a category: morphisms from it commute with filtered colimits (Mathlib `CategoryTheory.IsFinitelyPresentable`) |
+| artinian object | α | of a category: its subobjects satisfy the descending chain condition (Mathlib `CategoryTheory.IsArtinianObject`) |
+| detector | α | of a category: a morphism is an isomorphism if every morphism from the object factors uniquely through it (Mathlib `CategoryTheory.IsDetector`) |
+| codetector | α | of a category: a morphism is an isomorphism if every morphism to the object factors uniquely through it (Mathlib `CategoryTheory.IsCodetector`) |
+| noetherian object | α | of a category: its subobjects satisfy the ascending chain condition (Mathlib `CategoryTheory.IsNoetherianObject`) |
+| internally projective object | α | of a closed monoidal category: the internal hom out of it preserves epimorphisms (Mathlib `CategoryTheory.InternallyProjective`) |
+| presentable object | α | of a category: presentable for some regular cardinal (Mathlib `CategoryTheory.IsPresentable`) |
+| galois object | α | of a Galois category: connected, and the quotient by its automorphisms is terminal (Mathlib `CategoryTheory.PreGaloisCategory.IsGalois`) |
+| object with injective resolution | α | of a category with zero object and zero morphisms (Mathlib `CategoryTheory.HasInjectiveResolution`) |
+| object with projective resolution | α | of a category with zero object and zero morphisms (Mathlib `CategoryTheory.HasProjectiveResolution`) |
+| indecomposable object | α | of a category with zero morphisms and binary biproducts: not zero, and one of the summands of every decomposition is zero (Mathlib `CategoryTheory.Indecomposable`) |
 | zero object | α | of a category: an object with exactly one morphism to and from every object (Mathlib `CategoryTheory.Limits.IsZero`) |
 | projective object | α | of a category: morphisms from it lift along every epimorphism (Mathlib `CategoryTheory.Projective`) |
 | injective object | α | of a category: morphisms to it extend along every monomorphism (Mathlib `CategoryTheory.Injective`) |
@@ -4792,6 +4886,87 @@ maps `α → β`, between two such types (or from one into the numbers):
 | cofiltered or empty category | `CategoryTheory.IsCofilteredOrEmpty` |  |  |
 | finitary extensive category | `CategoryTheory.FinitaryExtensive` |  |  |
 | preregular category | `CategoryTheory.Preregular` |  |  |
+| cartesian monoidal category | `CategoryTheory.CartesianMonoidalCategory` | `CategoryTheory.MonoidalCategory` |  |
+| locally small | `Leanify.Types.LocallySmallOf` |  |  |
+| with coproducts | `Leanify.Types.HasCoproductsOf` |  |  |
+| with products | `Leanify.Types.HasProductsOf` |  |  |
+| galois | `CategoryTheory.GaloisCategory` |  |  |
+| with countable products | `CategoryTheory.Limits.HasCountableProducts` |  |  |
+| with countable coproducts | `CategoryTheory.Limits.HasCountableCoproducts` |  |  |
+| with filtered colimits | `CategoryTheory.Limits.HasFilteredColimits` |  |  |
+| with cofiltered limits | `CategoryTheory.Limits.HasCofilteredLimits` |  |  |
+| with homology | `CategoryTheory.CategoryWithHomology` |  |  |
+| connected | `CategoryTheory.IsConnected` |  |  |
+| initially small | `Leanify.Types.InitiallySmallOf` |  |  |
+| essentially small | `Leanify.Types.EssentiallySmallOf` |  |  |
+| with a separator and exact filtered colimits | `Leanify.Types.IsGrothendieckAbelianOf` |  |  |
+| pre-galois | `CategoryTheory.PreGaloisCategory` |  |  |
+| with strict initial objects | `CategoryTheory.Limits.HasStrictInitialObjects` |  |  |
+| precoherent | `CategoryTheory.Precoherent` |  |  |
+| finitary pre-extensive | `CategoryTheory.FinitaryPreExtensive` |  |  |
+| with countably many objects and morphisms | `CategoryTheory.CountableCategory` |  |  |
+| with subobject classifier | `CategoryTheory.HasSubobjectClassifier` |  |  |
+| with strong epi-mono factorisations | `CategoryTheory.Limits.HasStrongEpiMonoFactorisations` |  |  |
+| finally small | `Leanify.Types.FinallySmallOf` |  |  |
+| with separator | `CategoryTheory.HasSeparator` |  |  |
+| preconnected | `CategoryTheory.IsPreconnected` |  |  |
+| with monic coproduct inclusions | `CategoryTheory.Limits.MonoCoprod` |  |  |
+| adhesive | `CategoryTheory.Adhesive` |  |  |
+| with strict terminal objects | `CategoryTheory.Limits.HasStrictTerminalObjects` |  |  |
+| accessible | `Leanify.Types.IsAccessibleCategoryOf` |  |  |
+| with normal epimorphisms | `CategoryTheory.IsNormalEpiCategory` |  |  |
+| with normal monomorphisms | `CategoryTheory.IsNormalMonoCategory` |  |  |
+| with monic morphisms from the initial object | `CategoryTheory.Limits.InitialMonoClass` |  |  |
+| regular | `CategoryTheory.Regular` |  |  |
+| discrete | `CategoryTheory.IsDiscrete` |  |  |
+| sifted | `CategoryTheory.IsSifted` |  |  |
+| with all morphisms invertible | `CategoryTheory.IsGroupoid` |  |  |
+| with coseparator | `CategoryTheory.HasCoseparator` |  |  |
+| with reflexive coequalizers | `CategoryTheory.Limits.HasReflexiveCoequalizers` |  |  |
+| with wide pullbacks | `Leanify.Types.HasWidePullbacksOf` |  |  |
+| with strong epimorphisms | `CategoryTheory.StrongEpiCategory` |  |  |
+| with detector | `CategoryTheory.HasDetector` |  |  |
+| with coreflexive equalizers | `CategoryTheory.Limits.HasCoreflexiveEqualizers` |  |  |
+| skeletal | `Leanify.Types.SkeletalOf` |  |  |
+| with codetector | `CategoryTheory.HasCodetector` |  |  |
+| with regular epimorphisms | `CategoryTheory.IsRegularEpiCategory` |  |  |
+| with finite wide pullbacks | `CategoryTheory.Limits.HasFiniteWidePullbacks` |  |  |
+| with finite wide pushouts | `CategoryTheory.Limits.HasFiniteWidePushouts` |  |  |
+| with regular monomorphisms | `CategoryTheory.IsRegularMonoCategory` |  |  |
+| with split epimorphisms | `CategoryTheory.SplitEpiCategory` |  |  |
+| with countable limits | `CategoryTheory.Limits.HasCountableLimits` |  |  |
+| locally presentable | `Leanify.Types.IsLocallyPresentableOf` |  |  |
+| finitely accessible | `Leanify.Types.IsFinitelyAccessibleCategoryOf` |  |  |
+| with countable colimits | `CategoryTheory.Limits.HasCountableColimits` |  |  |
+| with wide pushouts | `Leanify.Types.HasWidePushoutsOf` |  |  |
+| with split monomorphisms | `CategoryTheory.SplitMonoCategory` |  |  |
+| sifted-or-empty | `CategoryTheory.IsSiftedOrEmpty` |  |  |
+| with weak kernels | `CategoryTheory.Limits.HasWeakKernels` |  |  |
+| with strong monomorphisms | `CategoryTheory.StrongMonoCategory` |  |  |
+| artinian | `Leanify.Types.ArtinianOf` |  |  |
+| with weak equalizers | `CategoryTheory.Limits.HasWeakEqualizers` |  |  |
+| noetherian | `Leanify.Types.NoetherianOf` |  |  |
+| with wide equalizers | `Leanify.Types.HasWideEqualizersOf` |  |  |
+| with disjoint binary coproducts | `CategoryTheory.Limits.BinaryCoproductsDisjoint` |  |  |
+| with weak pullbacks | `CategoryTheory.Limits.HasWeakPullbacks` |  |  |
+| with wide coequalizers | `Leanify.Types.HasWideCoequalizersOf` |  |  |
+| locally finitely presentable | `Leanify.Types.IsLocallyFinitelyPresentableOf` |  |  |
+| with projective resolutions | `CategoryTheory.HasProjectiveResolutions` |  |  |
+| with injective resolutions | `CategoryTheory.HasInjectiveResolutions` |  |  |
+| well-powered | `Leanify.Types.WellPoweredOf` |  |  |
+| with tensor product distributing over coproducts on the left | `CategoryTheory.IsMonoidalLeftDistrib` |  |  |
+| with tensor product distributing over coproducts on the right | `CategoryTheory.IsMonoidalRightDistrib` |  |  |
+| with pullbacks of coproduct inclusions | `CategoryTheory.HasPullbacksOfInclusions` |  |  |
+| with image maps | `CategoryTheory.Limits.HasImageMaps` |  |  |
+| with exact countable products | `CategoryTheory.CountableAB4Star` |  |  |
+| with tensor product distributing over coproducts | `CategoryTheory.IsMonoidalDistrib` |  |  |
+| with strong epi images | `CategoryTheory.Limits.HasStrongEpiImages` |  |  |
+| with exact countable coproducts | `CategoryTheory.CountableAB4` |  |  |
+| with exact filtered colimits | `CategoryTheory.AB5` |  |  |
+| with exact coproducts | `Leanify.Types.AB4Of` |  |  |
+| with exact products | `Leanify.Types.AB4StarOf` |  |  |
+| with distributive cartesian product | `CategoryTheory.IsCartesianDistributive` |  |  |
+| with exact cofiltered limits | `CategoryTheory.AB5Star` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

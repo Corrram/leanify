@@ -4068,7 +4068,88 @@ def classes : List TyCon := [
   { name := w!"filtered or empty category", lean := w!"CategoryTheory.IsFilteredOrEmpty", needs := [K0 + 3], prop := true },  -- K0 + 39
   { name := w!"cofiltered or empty category", lean := w!"CategoryTheory.IsCofilteredOrEmpty", needs := [K0 + 3], prop := true },  -- K0 + 40
   { name := w!"finitary extensive category", lean := w!"CategoryTheory.FinitaryExtensive", needs := [K0 + 3], prop := true },  -- K0 + 41
-  { name := w!"preregular category", lean := w!"CategoryTheory.Preregular", needs := [K0 + 3], prop := true }]  -- K0 + 42
+  { name := w!"preregular category", lean := w!"CategoryTheory.Preregular", needs := [K0 + 3], prop := true },  -- K0 + 42
+  { name := w!"cartesian monoidal category", lean := w!"CategoryTheory.CartesianMonoidalCategory", needs := [K0 + 3], gives := [K0 + 7] },  -- K0 + 43
+  { name := w!"locally small", lean := w!"Leanify.Types.LocallySmallOf", needs := [K0 + 3], prop := true },  -- K0 + 44
+  { name := w!"with coproducts", lean := w!"Leanify.Types.HasCoproductsOf", needs := [K0 + 3], prop := true },  -- K0 + 45
+  { name := w!"with products", lean := w!"Leanify.Types.HasProductsOf", needs := [K0 + 3], prop := true },  -- K0 + 46
+  { name := w!"galois", lean := w!"CategoryTheory.GaloisCategory", needs := [K0 + 3], prop := true },  -- K0 + 47
+  { name := w!"with countable products", lean := w!"CategoryTheory.Limits.HasCountableProducts", needs := [K0 + 3], prop := true },  -- K0 + 48
+  { name := w!"with countable coproducts", lean := w!"CategoryTheory.Limits.HasCountableCoproducts", needs := [K0 + 3], prop := true },  -- K0 + 49
+  { name := w!"with filtered colimits", lean := w!"CategoryTheory.Limits.HasFilteredColimits", needs := [K0 + 3], prop := true },  -- K0 + 50
+  { name := w!"with cofiltered limits", lean := w!"CategoryTheory.Limits.HasCofilteredLimits", needs := [K0 + 3], prop := true },  -- K0 + 51
+  { name := w!"with homology", lean := w!"CategoryTheory.CategoryWithHomology", needs := [K0 + 3, K0 + 5], prop := true },  -- K0 + 52
+  { name := w!"connected", lean := w!"CategoryTheory.IsConnected", needs := [K0 + 3], prop := true },  -- K0 + 53
+  { name := w!"initially small", lean := w!"Leanify.Types.InitiallySmallOf", needs := [K0 + 3], prop := true },  -- K0 + 54
+  { name := w!"essentially small", lean := w!"Leanify.Types.EssentiallySmallOf", needs := [K0 + 3], prop := true },  -- K0 + 55
+  { name := w!"with a separator and exact filtered colimits", lean := w!"Leanify.Types.IsGrothendieckAbelianOf", needs := [K0 + 3, K0 + 8], prop := true },  -- K0 + 56
+  { name := w!"pre-galois", lean := w!"CategoryTheory.PreGaloisCategory", needs := [K0 + 3], prop := true },  -- K0 + 57
+  { name := w!"with strict initial objects", lean := w!"CategoryTheory.Limits.HasStrictInitialObjects", needs := [K0 + 3], prop := true },  -- K0 + 58
+  { name := w!"precoherent", lean := w!"CategoryTheory.Precoherent", needs := [K0 + 3], prop := true },  -- K0 + 59
+  { name := w!"finitary pre-extensive", lean := w!"CategoryTheory.FinitaryPreExtensive", needs := [K0 + 3], prop := true },  -- K0 + 60
+  { name := w!"with countably many objects and morphisms", lean := w!"CategoryTheory.CountableCategory", needs := [K0 + 3], prop := true },  -- K0 + 61
+  { name := w!"with subobject classifier", lean := w!"CategoryTheory.HasSubobjectClassifier", needs := [K0 + 3], prop := true },  -- K0 + 62
+  { name := w!"with strong epi-mono factorisations", lean := w!"CategoryTheory.Limits.HasStrongEpiMonoFactorisations", needs := [K0 + 3], prop := true },  -- K0 + 63
+  { name := w!"finally small", lean := w!"Leanify.Types.FinallySmallOf", needs := [K0 + 3], prop := true },  -- K0 + 64
+  { name := w!"with separator", lean := w!"CategoryTheory.HasSeparator", needs := [K0 + 3], prop := true },  -- K0 + 65
+  { name := w!"preconnected", lean := w!"CategoryTheory.IsPreconnected", needs := [K0 + 3], prop := true },  -- K0 + 66
+  { name := w!"with monic coproduct inclusions", lean := w!"CategoryTheory.Limits.MonoCoprod", needs := [K0 + 3], prop := true },  -- K0 + 67
+  { name := w!"adhesive", lean := w!"CategoryTheory.Adhesive", needs := [K0 + 3], prop := true },  -- K0 + 68
+  { name := w!"with strict terminal objects", lean := w!"CategoryTheory.Limits.HasStrictTerminalObjects", needs := [K0 + 3], prop := true },  -- K0 + 69
+  { name := w!"accessible", lean := w!"Leanify.Types.IsAccessibleCategoryOf", needs := [K0 + 3], prop := true },  -- K0 + 70
+  { name := w!"with normal epimorphisms", lean := w!"CategoryTheory.IsNormalEpiCategory", needs := [K0 + 3, K0 + 5], prop := true },  -- K0 + 71
+  { name := w!"with normal monomorphisms", lean := w!"CategoryTheory.IsNormalMonoCategory", needs := [K0 + 3, K0 + 5], prop := true },  -- K0 + 72
+  { name := w!"with monic morphisms from the initial object", lean := w!"CategoryTheory.Limits.InitialMonoClass", needs := [K0 + 3], prop := true },  -- K0 + 73
+  { name := w!"regular", lean := w!"CategoryTheory.Regular", needs := [K0 + 3], prop := true },  -- K0 + 74
+  { name := w!"discrete", lean := w!"CategoryTheory.IsDiscrete", needs := [K0 + 3], prop := true },  -- K0 + 75
+  { name := w!"sifted", lean := w!"CategoryTheory.IsSifted", needs := [K0 + 3], prop := true },  -- K0 + 76
+  { name := w!"with all morphisms invertible", lean := w!"CategoryTheory.IsGroupoid", needs := [K0 + 3], prop := true },  -- K0 + 77
+  { name := w!"with coseparator", lean := w!"CategoryTheory.HasCoseparator", needs := [K0 + 3], prop := true },  -- K0 + 78
+  { name := w!"with reflexive coequalizers", lean := w!"CategoryTheory.Limits.HasReflexiveCoequalizers", needs := [K0 + 3], prop := true },  -- K0 + 79
+  { name := w!"with wide pullbacks", lean := w!"Leanify.Types.HasWidePullbacksOf", needs := [K0 + 3], prop := true },  -- K0 + 80
+  { name := w!"with strong epimorphisms", lean := w!"CategoryTheory.StrongEpiCategory", needs := [K0 + 3], prop := true },  -- K0 + 81
+  { name := w!"with detector", lean := w!"CategoryTheory.HasDetector", needs := [K0 + 3], prop := true },  -- K0 + 82
+  { name := w!"with coreflexive equalizers", lean := w!"CategoryTheory.Limits.HasCoreflexiveEqualizers", needs := [K0 + 3], prop := true },  -- K0 + 83
+  { name := w!"skeletal", lean := w!"Leanify.Types.SkeletalOf", needs := [K0 + 3], prop := true },  -- K0 + 84
+  { name := w!"with codetector", lean := w!"CategoryTheory.HasCodetector", needs := [K0 + 3], prop := true },  -- K0 + 85
+  { name := w!"with regular epimorphisms", lean := w!"CategoryTheory.IsRegularEpiCategory", needs := [K0 + 3], prop := true },  -- K0 + 86
+  { name := w!"with finite wide pullbacks", lean := w!"CategoryTheory.Limits.HasFiniteWidePullbacks", needs := [K0 + 3], prop := true },  -- K0 + 87
+  { name := w!"with finite wide pushouts", lean := w!"CategoryTheory.Limits.HasFiniteWidePushouts", needs := [K0 + 3], prop := true },  -- K0 + 88
+  { name := w!"with regular monomorphisms", lean := w!"CategoryTheory.IsRegularMonoCategory", needs := [K0 + 3], prop := true },  -- K0 + 89
+  { name := w!"with split epimorphisms", lean := w!"CategoryTheory.SplitEpiCategory", needs := [K0 + 3], prop := true },  -- K0 + 90
+  { name := w!"with countable limits", lean := w!"CategoryTheory.Limits.HasCountableLimits", needs := [K0 + 3], prop := true },  -- K0 + 91
+  { name := w!"locally presentable", lean := w!"Leanify.Types.IsLocallyPresentableOf", needs := [K0 + 3], prop := true },  -- K0 + 92
+  { name := w!"finitely accessible", lean := w!"Leanify.Types.IsFinitelyAccessibleCategoryOf", needs := [K0 + 3], prop := true },  -- K0 + 93
+  { name := w!"with countable colimits", lean := w!"CategoryTheory.Limits.HasCountableColimits", needs := [K0 + 3], prop := true },  -- K0 + 94
+  { name := w!"with wide pushouts", lean := w!"Leanify.Types.HasWidePushoutsOf", needs := [K0 + 3], prop := true },  -- K0 + 95
+  { name := w!"with split monomorphisms", lean := w!"CategoryTheory.SplitMonoCategory", needs := [K0 + 3], prop := true },  -- K0 + 96
+  { name := w!"sifted-or-empty", lean := w!"CategoryTheory.IsSiftedOrEmpty", needs := [K0 + 3], prop := true },  -- K0 + 97
+  { name := w!"with weak kernels", lean := w!"CategoryTheory.Limits.HasWeakKernels", needs := [K0 + 3, K0 + 5], prop := true },  -- K0 + 98
+  { name := w!"with strong monomorphisms", lean := w!"CategoryTheory.StrongMonoCategory", needs := [K0 + 3], prop := true },  -- K0 + 99
+  { name := w!"artinian", lean := w!"Leanify.Types.ArtinianOf", needs := [K0 + 3], prop := true },  -- K0 + 100
+  { name := w!"with weak equalizers", lean := w!"CategoryTheory.Limits.HasWeakEqualizers", needs := [K0 + 3], prop := true },  -- K0 + 101
+  { name := w!"noetherian", lean := w!"Leanify.Types.NoetherianOf", needs := [K0 + 3], prop := true },  -- K0 + 102
+  { name := w!"with wide equalizers", lean := w!"Leanify.Types.HasWideEqualizersOf", needs := [K0 + 3], prop := true },  -- K0 + 103
+  { name := w!"with disjoint binary coproducts", lean := w!"CategoryTheory.Limits.BinaryCoproductsDisjoint", needs := [K0 + 3], prop := true },  -- K0 + 104
+  { name := w!"with weak pullbacks", lean := w!"CategoryTheory.Limits.HasWeakPullbacks", needs := [K0 + 3], prop := true },  -- K0 + 105
+  { name := w!"with wide coequalizers", lean := w!"Leanify.Types.HasWideCoequalizersOf", needs := [K0 + 3], prop := true },  -- K0 + 106
+  { name := w!"locally finitely presentable", lean := w!"Leanify.Types.IsLocallyFinitelyPresentableOf", needs := [K0 + 3], prop := true },  -- K0 + 107
+  { name := w!"with projective resolutions", lean := w!"CategoryTheory.HasProjectiveResolutions", needs := [K0 + 3, K0 + 9, K0 + 5], prop := true },  -- K0 + 108
+  { name := w!"with injective resolutions", lean := w!"CategoryTheory.HasInjectiveResolutions", needs := [K0 + 3, K0 + 9, K0 + 5], prop := true },  -- K0 + 109
+  { name := w!"well-powered", lean := w!"Leanify.Types.WellPoweredOf", needs := [K0 + 3, K0 + 44], prop := true },  -- K0 + 110
+  { name := w!"with tensor product distributing over coproducts on the left", lean := w!"CategoryTheory.IsMonoidalLeftDistrib", needs := [K0 + 3, K0 + 7, K0 + 27], prop := true },  -- K0 + 111
+  { name := w!"with tensor product distributing over coproducts on the right", lean := w!"CategoryTheory.IsMonoidalRightDistrib", needs := [K0 + 3, K0 + 7, K0 + 27], prop := true },  -- K0 + 112
+  { name := w!"with pullbacks of coproduct inclusions", lean := w!"CategoryTheory.HasPullbacksOfInclusions", needs := [K0 + 3, K0 + 27], prop := true },  -- K0 + 113
+  { name := w!"with image maps", lean := w!"CategoryTheory.Limits.HasImageMaps", needs := [K0 + 3, K0 + 30], prop := true },  -- K0 + 114
+  { name := w!"with exact countable products", lean := w!"CategoryTheory.CountableAB4Star", needs := [K0 + 3, K0 + 48], prop := true },  -- K0 + 115
+  { name := w!"with tensor product distributing over coproducts", lean := w!"CategoryTheory.IsMonoidalDistrib", needs := [K0 + 3, K0 + 7, K0 + 27], prop := true },  -- K0 + 116
+  { name := w!"with strong epi images", lean := w!"CategoryTheory.Limits.HasStrongEpiImages", needs := [K0 + 3, K0 + 30], prop := true },  -- K0 + 117
+  { name := w!"with exact countable coproducts", lean := w!"CategoryTheory.CountableAB4", needs := [K0 + 3, K0 + 49], prop := true },  -- K0 + 118
+  { name := w!"with exact filtered colimits", lean := w!"CategoryTheory.AB5", needs := [K0 + 3, K0 + 50], prop := true },  -- K0 + 119
+  { name := w!"with exact coproducts", lean := w!"Leanify.Types.AB4Of", needs := [K0 + 3, K0 + 45], prop := true },  -- K0 + 120
+  { name := w!"with exact products", lean := w!"Leanify.Types.AB4StarOf", needs := [K0 + 3, K0 + 46], prop := true },  -- K0 + 121
+  { name := w!"with distributive cartesian product", lean := w!"CategoryTheory.IsCartesianDistributive", needs := [K0 + 3, K0 + 43, K0 + 27], prop := true },  -- K0 + 122
+  { name := w!"with exact cofiltered limits", lean := w!"CategoryTheory.AB5Star", needs := [K0 + 3, K0 + 51], prop := true }]  -- K0 + 123
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (constants that need a property of the type, `IsDomain`, `Nonempty`, `WellFoundedLT`:
@@ -4146,7 +4227,20 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ .prop, w!"\\operatorname{Injective}", w!"Leanify.Types.InjectiveObj", [cls (K0 + 3)]),  -- C0 + 56
   (P ⟶ .prop, w!"\\operatorname{Simple}", w!"Leanify.Types.SimpleObj", [cls (K0 + 3), cls (K0 + 5)]),  -- C0 + 57
   (P ⟶ .prop, w!"\\operatorname{IsSeparator}", w!"Leanify.Types.IsSeparatorObj", [cls (K0 + 3)]),  -- C0 + 58
-  (P ⟶ .prop, w!"\\operatorname{IsCoseparator}", w!"Leanify.Types.IsCoseparatorObj", [cls (K0 + 3)])]  -- C0 + 59
+  (P ⟶ .prop, w!"\\operatorname{IsCoseparator}", w!"Leanify.Types.IsCoseparatorObj", [cls (K0 + 3)]),  -- C0 + 59
+  (P ⟶ .prop, w!"\\operatorname{PreGaloisIsConnected}", w!"Leanify.Types.PreGaloisIsConnectedObj", [cls (K0 + 3)]),  -- C0 + 60
+  (P ⟶ .prop, w!"\\operatorname{IsSubterminal}", w!"Leanify.Types.IsSubterminalObj", [cls (K0 + 3)]),  -- C0 + 61
+  (P ⟶ .prop, w!"\\operatorname{IsFinitelyPresentable}", w!"Leanify.Types.IsFinitelyPresentableObj", [cls (K0 + 3)]),  -- C0 + 62
+  (P ⟶ .prop, w!"\\operatorname{IsArtinianObject}", w!"Leanify.Types.IsArtinianObjectObj", [cls (K0 + 3)]),  -- C0 + 63
+  (P ⟶ .prop, w!"\\operatorname{IsDetector}", w!"Leanify.Types.IsDetectorObj", [cls (K0 + 3)]),  -- C0 + 64
+  (P ⟶ .prop, w!"\\operatorname{IsCodetector}", w!"Leanify.Types.IsCodetectorObj", [cls (K0 + 3)]),  -- C0 + 65
+  (P ⟶ .prop, w!"\\operatorname{IsNoetherianObject}", w!"Leanify.Types.IsNoetherianObjectObj", [cls (K0 + 3)]),  -- C0 + 66
+  (P ⟶ .prop, w!"\\operatorname{InternallyProjective}", w!"Leanify.Types.InternallyProjectiveObj", [cls (K0 + 3), cls (K0 + 7), cls (K0 + 37)]),  -- C0 + 67
+  (P ⟶ .prop, w!"\\operatorname{IsPresentable}", w!"Leanify.Types.IsPresentableObj", [cls (K0 + 3)]),  -- C0 + 68
+  (P ⟶ .prop, w!"\\operatorname{PreGaloisIsGalois}", w!"Leanify.Types.PreGaloisIsGaloisObj", [cls (K0 + 3), cls (K0 + 47)]),  -- C0 + 69
+  (P ⟶ .prop, w!"\\operatorname{HasInjectiveResolution}", w!"Leanify.Types.HasInjectiveResolutionObj", [cls (K0 + 3), cls (K0 + 9), cls (K0 + 5)]),  -- C0 + 70
+  (P ⟶ .prop, w!"\\operatorname{HasProjectiveResolution}", w!"Leanify.Types.HasProjectiveResolutionObj", [cls (K0 + 3), cls (K0 + 9), cls (K0 + 5)]),  -- C0 + 71
+  (P ⟶ .prop, w!"\\operatorname{Indecomposable}", w!"Leanify.Types.IndecomposableObj", [cls (K0 + 3), cls (K0 + 5), cls (K0 + 22)])]  -- C0 + 72
 /-- The guards of the indexed sorts (the first index, `guards`, and the second, `guards2`: the
 source and the target of a morphism), and the constants over them. -/
 def guards : List Nat := [C0 + 40]
@@ -4163,6 +4257,168 @@ def kinds : List Noun := [
 -- «SegA: modifiers of nouns of types»
 -- (relations of three types: a module over the ring of the scalars and over an algebra over it)
 def kindMods : List Modifier := [
+  { phrase := phrase!"cartesian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 43))),
+    doc := "of a category: monoidal, with the product as tensor product and a terminal object as unit (Mathlib `CategoryTheory.CartesianMonoidalCategory`)" },
+  { phrase := phrase!"locally small", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 44))),
+    doc := "of a category: the morphisms between two objects are a small set, up to a bijection (Mathlib `CategoryTheory.LocallySmall`)" },
+  { phrase := phrase!"with coproducts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 45))),
+    doc := "of a category: every small family of objects has a coproduct (Mathlib `CategoryTheory.Limits.HasCoproducts`)" },
+  { phrase := phrase!"with products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 46))),
+    doc := "of a category: every small family of objects has a product (Mathlib `CategoryTheory.Limits.HasProducts`)" },
+  { phrase := phrase!"galois", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 47))),
+    doc := "of a category: a pre-Galois category with a fibre functor to finite sets (Mathlib `CategoryTheory.GaloisCategory`)" },
+  { phrase := phrase!"with countable products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 48))),
+    doc := "of a category: every countable family of objects has a product (Mathlib `CategoryTheory.Limits.HasCountableProducts`)" },
+  { phrase := phrase!"with countable coproducts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 49))),
+    doc := "of a category: every countable family of objects has a coproduct (Mathlib `CategoryTheory.Limits.HasCountableCoproducts`)" },
+  { phrase := phrase!"with filtered colimits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 50))),
+    doc := "of a category: every small filtered diagram has a colimit (Mathlib `CategoryTheory.Limits.HasFilteredColimits`)" },
+  { phrase := phrase!"with cofiltered limits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 51))),
+    doc := "of a category: every small cofiltered diagram has a limit (Mathlib `CategoryTheory.Limits.HasCofilteredLimits`)" },
+  { phrase := phrase!"with homology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 52))),
+    doc := "of a category: every short complex has a homology (Mathlib `CategoryTheory.CategoryWithHomology`)" },
+  { phrase := phrase!"connected", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 53))),
+    doc := "of a category: nonempty, and every two objects are joined by a zigzag of morphisms (Mathlib `CategoryTheory.IsConnected`)" },
+  { phrase := phrase!"initially small", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 54))),
+    doc := "of a category: a small category has an initial functor to it (Mathlib `CategoryTheory.InitiallySmall`)" },
+  { phrase := phrase!"essentially small", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 55))),
+    doc := "of a category: equivalent to a small category (Mathlib `CategoryTheory.EssentiallySmall`)" },
+  { phrase := phrase!"with a separator and exact filtered colimits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 56))),
+    doc := "of a category: of an abelian category: a Grothendieck abelian category (Mathlib `CategoryTheory.IsGrothendieckAbelian`)" },
+  { phrase := phrase!"pre-galois", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 57))),
+    doc := "of a category: with finite limits and colimits, quotients by finite groups, and monomorphisms that split off a summand (Mathlib `CategoryTheory.PreGaloisCategory`)" },
+  { phrase := phrase!"with strict initial objects", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 58))),
+    doc := "of a category: every morphism to an initial object is an isomorphism (Mathlib `CategoryTheory.Limits.HasStrictInitialObjects`)" },
+  { phrase := phrase!"precoherent", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 59))),
+    doc := "of a category: finite effective epimorphic families can be pulled back along every morphism, up to refinement (Mathlib `CategoryTheory.Precoherent`)" },
+  { phrase := phrase!"finitary pre-extensive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 60))),
+    doc := "of a category: with finite coproducts that are stable under pullback (Mathlib `CategoryTheory.FinitaryPreExtensive`)" },
+  { phrase := phrase!"with countably many objects and morphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 61))),
+    doc := "of a category: a countable category (Mathlib `CategoryTheory.CountableCategory`)" },
+  { phrase := phrase!"with subobject classifier", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 62))),
+    doc := "of a category: an object that classifies the subobjects of every object (Mathlib `CategoryTheory.HasSubobjectClassifier`)" },
+  { phrase := phrase!"with strong epi-mono factorisations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 63))),
+    doc := "of a category: every morphism is a strong epimorphism followed by a monomorphism (Mathlib `CategoryTheory.Limits.HasStrongEpiMonoFactorisations`)" },
+  { phrase := phrase!"finally small", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 64))),
+    doc := "of a category: a small category has a final functor to it (Mathlib `CategoryTheory.FinallySmall`)" },
+  { phrase := phrase!"with separator", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 65))),
+    doc := "of a category: some object is a separator (Mathlib `CategoryTheory.HasSeparator`)" },
+  { phrase := phrase!"preconnected", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 66))),
+    doc := "of a category: every two objects are joined by a zigzag of morphisms (Mathlib `CategoryTheory.IsPreconnected`)" },
+  { phrase := phrase!"with monic coproduct inclusions", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 67))),
+    doc := "of a category: the inclusions of a binary coproduct are monomorphisms (Mathlib `CategoryTheory.Limits.MonoCoprod`)" },
+  { phrase := phrase!"adhesive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 68))),
+    doc := "of a category: with pullbacks, and pushouts along monomorphisms that are van Kampen (Mathlib `CategoryTheory.Adhesive`)" },
+  { phrase := phrase!"with strict terminal objects", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 69))),
+    doc := "of a category: every morphism from a terminal object is an isomorphism (Mathlib `CategoryTheory.Limits.HasStrictTerminalObjects`)" },
+  { phrase := phrase!"accessible", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 70))),
+    doc := "of a category: for a regular cardinal: with filtered colimits of that size and generated under them by a set of presentable objects (Mathlib `CategoryTheory.IsAccessibleCategory`)" },
+  { phrase := phrase!"with normal epimorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 71))),
+    doc := "of a category with zero morphisms: every epimorphism is a cokernel (Mathlib `CategoryTheory.IsNormalEpiCategory`)" },
+  { phrase := phrase!"with normal monomorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 72))),
+    doc := "of a category with zero morphisms: every monomorphism is a kernel (Mathlib `CategoryTheory.IsNormalMonoCategory`)" },
+  { phrase := phrase!"with monic morphisms from the initial object", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 73))),
+    doc := "of a category: every morphism from an initial object is a monomorphism (Mathlib `CategoryTheory.Limits.InitialMonoClass`)" },
+  { phrase := phrase!"regular", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 74))),
+    doc := "of a category: with finite limits and coequalizers of kernel pairs, and regular epimorphisms stable under pullback (Mathlib `CategoryTheory.Regular`)" },
+  { phrase := phrase!"discrete", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 75))),
+    doc := "of a category: every morphism is an identity (Mathlib `CategoryTheory.IsDiscrete`)" },
+  { phrase := phrase!"sifted", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 76))),
+    doc := "of a category: nonempty, and the diagonal functor is final (Mathlib `CategoryTheory.IsSifted`)" },
+  { phrase := phrase!"with all morphisms invertible", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 77))),
+    doc := "of a category: every morphism is an isomorphism (Mathlib `CategoryTheory.IsGroupoid`)" },
+  { phrase := phrase!"with coseparator", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 78))),
+    doc := "of a category: some object is a coseparator (Mathlib `CategoryTheory.HasCoseparator`)" },
+  { phrase := phrase!"with reflexive coequalizers", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 79))),
+    doc := "of a category: every reflexive pair has a coequalizer (Mathlib `CategoryTheory.Limits.HasReflexiveCoequalizers`)" },
+  { phrase := phrase!"with wide pullbacks", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 80))),
+    doc := "of a category: every small family of morphisms to one object has a pullback (Mathlib `CategoryTheory.Limits.HasWidePullbacks`)" },
+  { phrase := phrase!"with strong epimorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 81))),
+    doc := "of a category: every epimorphism is strong (Mathlib `CategoryTheory.StrongEpiCategory`)" },
+  { phrase := phrase!"with detector", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 82))),
+    doc := "of a category: some object is a detector (Mathlib `CategoryTheory.HasDetector`)" },
+  { phrase := phrase!"with coreflexive equalizers", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 83))),
+    doc := "of a category: every coreflexive pair has an equalizer (Mathlib `CategoryTheory.Limits.HasCoreflexiveEqualizers`)" },
+  { phrase := phrase!"skeletal", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 84))),
+    doc := "of a category: isomorphic objects are equal (Mathlib `CategoryTheory.Skeletal`)" },
+  { phrase := phrase!"with codetector", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 85))),
+    doc := "of a category: some object is a codetector (Mathlib `CategoryTheory.HasCodetector`)" },
+  { phrase := phrase!"with regular epimorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 86))),
+    doc := "of a category: every epimorphism is regular (Mathlib `CategoryTheory.IsRegularEpiCategory`)" },
+  { phrase := phrase!"with finite wide pullbacks", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 87))),
+    doc := "of a category: every finite family of morphisms to one object has a pullback (Mathlib `CategoryTheory.Limits.HasFiniteWidePullbacks`)" },
+  { phrase := phrase!"with finite wide pushouts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 88))),
+    doc := "of a category: every finite family of morphisms from one object has a pushout (Mathlib `CategoryTheory.Limits.HasFiniteWidePushouts`)" },
+  { phrase := phrase!"with regular monomorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 89))),
+    doc := "of a category: every monomorphism is regular (Mathlib `CategoryTheory.IsRegularMonoCategory`)" },
+  { phrase := phrase!"with split epimorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 90))),
+    doc := "of a category: every epimorphism splits (Mathlib `CategoryTheory.SplitEpiCategory`)" },
+  { phrase := phrase!"with countable limits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 91))),
+    doc := "of a category: every diagram of a countable shape has a limit (Mathlib `CategoryTheory.Limits.HasCountableLimits`)" },
+  { phrase := phrase!"locally presentable", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 92))),
+    doc := "of a category: accessible with all small colimits (Mathlib `CategoryTheory.IsLocallyPresentable`)" },
+  { phrase := phrase!"finitely accessible", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 93))),
+    doc := "of a category: with filtered colimits and generated under them by a set of finitely presentable objects (Mathlib `CategoryTheory.IsFinitelyAccessibleCategory`)" },
+  { phrase := phrase!"with countable colimits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 94))),
+    doc := "of a category: every diagram of a countable shape has a colimit (Mathlib `CategoryTheory.Limits.HasCountableColimits`)" },
+  { phrase := phrase!"with wide pushouts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 95))),
+    doc := "of a category: every small family of morphisms from one object has a pushout (Mathlib `CategoryTheory.Limits.HasWidePushouts`)" },
+  { phrase := phrase!"with split monomorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 96))),
+    doc := "of a category: every monomorphism splits (Mathlib `CategoryTheory.SplitMonoCategory`)" },
+  { phrase := phrase!"sifted-or-empty", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 97))),
+    doc := "of a category: the diagonal functor is final (Mathlib `CategoryTheory.IsSiftedOrEmpty`)" },
+  { phrase := phrase!"with weak kernels", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 98))),
+    doc := "of a category with zero morphisms: every morphism has a weak kernel (Mathlib `CategoryTheory.Limits.HasWeakKernels`)" },
+  { phrase := phrase!"with strong monomorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 99))),
+    doc := "of a category: every monomorphism is strong (Mathlib `CategoryTheory.StrongMonoCategory`)" },
+  { phrase := phrase!"artinian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 100))),
+    doc := "of a category: essentially small, and every object is artinian (Mathlib `CategoryTheory.Artinian`)" },
+  { phrase := phrase!"with weak equalizers", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 101))),
+    doc := "of a category: every two parallel morphisms have a weak equalizer (Mathlib `CategoryTheory.Limits.HasWeakEqualizers`)" },
+  { phrase := phrase!"noetherian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 102))),
+    doc := "of a category: essentially small, and every object is noetherian (Mathlib `CategoryTheory.Noetherian`)" },
+  { phrase := phrase!"with wide equalizers", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 103))),
+    doc := "of a category: every small family of parallel morphisms has an equalizer (Mathlib `CategoryTheory.Limits.HasWideEqualizers`)" },
+  { phrase := phrase!"with disjoint binary coproducts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 104))),
+    doc := "of a category: the inclusions of a binary coproduct are monomorphisms whose pullback is initial (Mathlib `CategoryTheory.Limits.BinaryCoproductsDisjoint`)" },
+  { phrase := phrase!"with weak pullbacks", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 105))),
+    doc := "of a category: every cospan has a weak pullback (Mathlib `CategoryTheory.Limits.HasWeakPullbacks`)" },
+  { phrase := phrase!"with wide coequalizers", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 106))),
+    doc := "of a category: every small family of parallel morphisms has a coequalizer (Mathlib `CategoryTheory.Limits.HasWideCoequalizers`)" },
+  { phrase := phrase!"locally finitely presentable", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 107))),
+    doc := "of a category: finitely accessible with all small colimits (Mathlib `CategoryTheory.IsLocallyFinitelyPresentable`)" },
+  { phrase := phrase!"with projective resolutions", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 108))),
+    doc := "of a category with zero object and zero morphisms: every object has a projective resolution (Mathlib `CategoryTheory.HasProjectiveResolutions`)" },
+  { phrase := phrase!"with injective resolutions", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 109))),
+    doc := "of a category with zero object and zero morphisms: every object has an injective resolution (Mathlib `CategoryTheory.HasInjectiveResolutions`)" },
+  { phrase := phrase!"well-powered", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 110))),
+    doc := "of a locally small category: the subobjects of every object are a small set (Mathlib `CategoryTheory.WellPowered`)" },
+  { phrase := phrase!"with tensor product distributing over coproducts on the left", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 111))),
+    doc := "of a monoidal category with binary coproducts: `X ⊗ (Y ⨿ Z)` is the coproduct of `X ⊗ Y` and `X ⊗ Z` (Mathlib `CategoryTheory.IsMonoidalLeftDistrib`)" },
+  { phrase := phrase!"with tensor product distributing over coproducts on the right", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 112))),
+    doc := "of a monoidal category with binary coproducts: `(Y ⨿ Z) ⊗ X` is the coproduct of `Y ⊗ X` and `Z ⊗ X` (Mathlib `CategoryTheory.IsMonoidalRightDistrib`)" },
+  { phrase := phrase!"with pullbacks of coproduct inclusions", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 113))),
+    doc := "of a category with binary coproducts: every morphism can be pulled back along the inclusions of a coproduct (Mathlib `CategoryTheory.HasPullbacksOfInclusions`)" },
+  { phrase := phrase!"with image maps", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 114))),
+    doc := "of a category with images: a commutative square induces a morphism of the images (Mathlib `CategoryTheory.Limits.HasImageMaps`)" },
+  { phrase := phrase!"with exact countable products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 115))),
+    doc := "of a category with countable products: they are exact (AB4* for countable families) (Mathlib `CategoryTheory.CountableAB4Star`)" },
+  { phrase := phrase!"with tensor product distributing over coproducts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 116))),
+    doc := "of a monoidal category with binary coproducts: on the left and on the right (Mathlib `CategoryTheory.IsMonoidalDistrib`)" },
+  { phrase := phrase!"with strong epi images", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 117))),
+    doc := "of a category with images: the morphism to the image is a strong epimorphism (Mathlib `CategoryTheory.Limits.HasStrongEpiImages`)" },
+  { phrase := phrase!"with exact countable coproducts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 118))),
+    doc := "of a category with countable coproducts: they are exact (AB4 for countable families) (Mathlib `CategoryTheory.CountableAB4`)" },
+  { phrase := phrase!"with exact filtered colimits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 119))),
+    doc := "of a category with filtered colimits: they are exact (axiom AB5) (Mathlib `CategoryTheory.AB5`)" },
+  { phrase := phrase!"with exact coproducts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 120))),
+    doc := "of a category with coproducts: they are exact (axiom AB4) (Mathlib `CategoryTheory.AB4`)" },
+  { phrase := phrase!"with exact products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 121))),
+    doc := "of a category with products: they are exact (axiom AB4*) (Mathlib `CategoryTheory.AB4Star`)" },
+  { phrase := phrase!"with distributive cartesian product", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 122))),
+    doc := "of a cartesian monoidal category with binary coproducts: `X ⊗ (Y ⨿ Z)` is the coproduct of `X ⊗ Y` and `X ⊗ Z` (Mathlib `CategoryTheory.IsCartesianDistributive`)" },
+  { phrase := phrase!"with exact cofiltered limits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 123))),
+    doc := "of a category with cofiltered limits: they are exact (axiom AB5*) (Mathlib `CategoryTheory.AB5Star`)" },
   { phrase := phrase!"with binary products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 26))),
     doc := "of a category: every two objects have a product (Mathlib `CategoryTheory.Limits.HasBinaryProducts`)" },
   { phrase := phrase!"with binary coproducts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 27))),
@@ -4247,6 +4503,19 @@ def kindMods : List Modifier := [
   kindRel phrase!"of commuting scalars over $v$" (C0 + 20) "of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`)" true]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  elemNoun phrase!"connected object" phrase!"connected objects" (fun x => k1 (C0 + 60) x) "of a category: not initial, and every monomorphism to it from an object that is not initial is an isomorphism (Mathlib `CategoryTheory.PreGaloisCategory.IsConnected`)",
+  elemNoun phrase!"subterminal object" phrase!"subterminal objects" (fun x => k1 (C0 + 61) x) "of a category: every object has at most one morphism to it (Mathlib `CategoryTheory.IsSubterminal`)",
+  elemNoun phrase!"finitely presentable object" phrase!"finitely presentable objects" (fun x => k1 (C0 + 62) x) "of a category: morphisms from it commute with filtered colimits (Mathlib `CategoryTheory.IsFinitelyPresentable`)",
+  elemNoun phrase!"artinian object" phrase!"artinian objects" (fun x => k1 (C0 + 63) x) "of a category: its subobjects satisfy the descending chain condition (Mathlib `CategoryTheory.IsArtinianObject`)",
+  elemNoun phrase!"detector" phrase!"detectors" (fun x => k1 (C0 + 64) x) "of a category: a morphism is an isomorphism if every morphism from the object factors uniquely through it (Mathlib `CategoryTheory.IsDetector`)",
+  elemNoun phrase!"codetector" phrase!"codetectors" (fun x => k1 (C0 + 65) x) "of a category: a morphism is an isomorphism if every morphism to the object factors uniquely through it (Mathlib `CategoryTheory.IsCodetector`)",
+  elemNoun phrase!"noetherian object" phrase!"noetherian objects" (fun x => k1 (C0 + 66) x) "of a category: its subobjects satisfy the ascending chain condition (Mathlib `CategoryTheory.IsNoetherianObject`)",
+  elemNoun phrase!"internally projective object" phrase!"internally projective objects" (fun x => k1 (C0 + 67) x) "of a closed monoidal category: the internal hom out of it preserves epimorphisms (Mathlib `CategoryTheory.InternallyProjective`)",
+  elemNoun phrase!"presentable object" phrase!"presentable objects" (fun x => k1 (C0 + 68) x) "of a category: presentable for some regular cardinal (Mathlib `CategoryTheory.IsPresentable`)",
+  elemNoun phrase!"galois object" phrase!"galois objects" (fun x => k1 (C0 + 69) x) "of a Galois category: connected, and the quotient by its automorphisms is terminal (Mathlib `CategoryTheory.PreGaloisCategory.IsGalois`)",
+  elemNoun phrase!"object with injective resolution" phrase!"object with injective resolutions" (fun x => k1 (C0 + 70) x) "of a category with zero object and zero morphisms (Mathlib `CategoryTheory.HasInjectiveResolution`)",
+  elemNoun phrase!"object with projective resolution" phrase!"object with projective resolutions" (fun x => k1 (C0 + 71) x) "of a category with zero object and zero morphisms (Mathlib `CategoryTheory.HasProjectiveResolution`)",
+  elemNoun phrase!"indecomposable object" phrase!"indecomposable objects" (fun x => k1 (C0 + 72) x) "of a category with zero morphisms and binary biproducts: not zero, and one of the summands of every decomposition is zero (Mathlib `CategoryTheory.Indecomposable`)",
   elemNoun phrase!"zero object" phrase!"zero objects" (fun x => k1 (C0 + 54) x) "of a category: an object with exactly one morphism to and from every object (Mathlib `CategoryTheory.Limits.IsZero`)",
   elemNoun phrase!"projective object" phrase!"projective objects" (fun x => k1 (C0 + 55) x) "of a category: morphisms from it lift along every epimorphism (Mathlib `CategoryTheory.Projective`)",
   elemNoun phrase!"injective object" phrase!"injective objects" (fun x => k1 (C0 + 56) x) "of a category: morphisms to it extend along every monomorphism (Mathlib `CategoryTheory.Injective`)",

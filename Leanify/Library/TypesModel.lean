@@ -621,6 +621,53 @@ import Mathlib.Order.WellFounded
 import Mathlib.CategoryTheory.EpiMono
 import Mathlib.CategoryTheory.Iso
 import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.Algebra.Homology.ShortComplex.Homology
+import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
+import Mathlib.CategoryTheory.Adhesive.Basic
+import Mathlib.CategoryTheory.Countable
+import Mathlib.CategoryTheory.Discrete.Basic
+import Mathlib.CategoryTheory.Distributive.Cartesian
+import Mathlib.CategoryTheory.Distributive.Monoidal
+import Mathlib.CategoryTheory.EssentiallySmall
+import Mathlib.CategoryTheory.Galois.Basic
+import Mathlib.CategoryTheory.Galois.GaloisObjects
+import Mathlib.CategoryTheory.Groupoid
+import Mathlib.CategoryTheory.IsConnected
+import Mathlib.CategoryTheory.Limits.Filtered
+import Mathlib.CategoryTheory.Limits.FinallySmall
+import Mathlib.CategoryTheory.Limits.MonoCoprod
+import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+import Mathlib.CategoryTheory.Limits.Shapes.Countable
+import Mathlib.CategoryTheory.Limits.Shapes.DisjointCoproduct
+import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Products
+import Mathlib.CategoryTheory.Limits.Shapes.Reflexive
+import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
+import Mathlib.CategoryTheory.Limits.Shapes.StrictInitial
+import Mathlib.CategoryTheory.Limits.Shapes.StrongEpi
+import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
+import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
+import Mathlib.CategoryTheory.Limits.Sifted
+import Mathlib.CategoryTheory.Limits.WeakLimits.WeakEqualizers
+import Mathlib.CategoryTheory.Limits.WeakLimits.WeakKernels
+import Mathlib.CategoryTheory.Limits.WeakLimits.WeakPullbacks
+import Mathlib.CategoryTheory.Noetherian
+import Mathlib.CategoryTheory.Preadditive.Injective.Resolution
+import Mathlib.CategoryTheory.Preadditive.Projective.Internal
+import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
+import Mathlib.CategoryTheory.Presentable.Basic
+import Mathlib.CategoryTheory.Presentable.Finite
+import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+import Mathlib.CategoryTheory.RegularCategory.Basic
+import Mathlib.CategoryTheory.Skeletal
+import Mathlib.CategoryTheory.Subobject.ArtinianObject
+import Mathlib.CategoryTheory.Subobject.Classifier.Defs
+import Mathlib.CategoryTheory.Subobject.NoetherianObject
+import Mathlib.CategoryTheory.Subobject.WellPowered
+import Mathlib.CategoryTheory.Subterminal
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 import Mathlib.CategoryTheory.Balanced
 import Mathlib.CategoryTheory.Simple
 import Mathlib.CategoryTheory.Extensive
@@ -2079,6 +2126,42 @@ abbrev InjectiveObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheor
 abbrev SimpleObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.Simple X
 abbrev IsSeparatorObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsSeparator X
 abbrev IsCoseparatorObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsCoseparator X
+abbrev LocallySmallOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.LocallySmall.{0, 0, 0} C
+abbrev HasCoproductsOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasCoproducts.{0, 0, 0} C
+abbrev HasProductsOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasProducts.{0, 0, 0} C
+abbrev InitiallySmallOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.InitiallySmall.{0, 0, 0} C
+abbrev EssentiallySmallOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.EssentiallySmall.{0, 0, 0} C
+abbrev IsGrothendieckAbelianOf (C : Type) [SmallCategory C] [CategoryTheory.Abelian C] : Prop := CategoryTheory.IsGrothendieckAbelian.{0, 0, 0} C
+abbrev FinallySmallOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.FinallySmall.{0, 0, 0} C
+abbrev IsAccessibleCategoryOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.IsAccessibleCategory.{0, 0, 0} C
+abbrev HasWidePullbacksOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasWidePullbacks.{0, 0, 0} C
+abbrev IsLocallyPresentableOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.IsLocallyPresentable.{0, 0, 0} C
+abbrev IsFinitelyAccessibleCategoryOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.IsFinitelyAccessibleCategory.{0, 0, 0} C
+abbrev HasWidePushoutsOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasWidePushouts.{0, 0, 0} C
+abbrev ArtinianOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Artinian.{0, 0, 0} C
+abbrev NoetherianOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Noetherian.{0, 0, 0} C
+abbrev HasWideEqualizersOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasWideEqualizers.{0, 0, 0} C
+abbrev HasWideCoequalizersOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasWideCoequalizers.{0, 0, 0} C
+abbrev IsLocallyFinitelyPresentableOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.IsLocallyFinitelyPresentable.{0, 0, 0} C
+abbrev WellPoweredOf (C : Type) [SmallCategory C] [Leanify.Types.LocallySmallOf C] : Prop := CategoryTheory.WellPowered.{0, 0, 0} C
+abbrev AB4Of (C : Type) [SmallCategory C] [Leanify.Types.HasCoproductsOf C] : Prop := CategoryTheory.AB4 C
+abbrev AB4StarOf (C : Type) [SmallCategory C] [Leanify.Types.HasProductsOf C] : Prop := CategoryTheory.AB4Star C
+abbrev PreGaloisIsConnectedObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.PreGaloisCategory.IsConnected X
+abbrev IsSubterminalObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsSubterminal X
+abbrev IsFinitelyPresentableObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsFinitelyPresentable.{0, 0, 0} X
+abbrev IsArtinianObjectObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsArtinianObject X
+abbrev IsDetectorObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsDetector X
+abbrev IsCodetectorObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsCodetector X
+abbrev IsNoetherianObjectObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsNoetherianObject X
+abbrev InternallyProjectiveObj {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X : C) : Prop := CategoryTheory.InternallyProjective X
+abbrev IsPresentableObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsPresentable.{0, 0, 0} X
+abbrev PreGaloisIsGaloisObj {C : Type} [SmallCategory C] [CategoryTheory.GaloisCategory C] (X : C) : Prop := CategoryTheory.PreGaloisCategory.IsGalois X
+abbrev HasInjectiveResolutionObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.HasInjectiveResolution X
+abbrev HasProjectiveResolutionObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.HasProjectiveResolution X
+abbrev IndecomposableObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X : C) : Prop := CategoryTheory.Indecomposable X
+/-- A skeletal category, as a class (Mathlib's `CategoryTheory.Skeletal` is a definition). -/
+class SkeletalOf (C : Type) [SmallCategory C] : Prop where
+  out : CategoryTheory.Skeletal C
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

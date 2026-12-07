@@ -324,4 +324,10 @@ Still open from the list, now within reach:
   needs, whatever the order of the adjectives (`a symmetric monoidal category`,
   `Translate.needsFirst`). An adjective with `or` in it is read as two (`filtered or empty`):
   such a word is hyphenated, `filtered-or-empty`.
+- Third batch (tests/GapCategoryClasses2 to 5, 94 rows): 81 further properties of a category
+  and 13 of an object, each with its phrase. A class with a universe of its own beside those
+  of the category (`LocallySmall.{w}`, `HasProducts.{w}`) is stated at the universe of the
+  category, by an abbreviation in `TypesModel` (`LocallySmallOf`); 9 `…OfSize` classes, whose
+  parameter is that universe, are `skip`. A phrase that begins with another phrase of the
+  same kind is not read past it (`with products distributing …` after `with products`).
 
