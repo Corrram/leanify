@@ -282,3 +282,19 @@ Still open from the list, now within reach:
   number (`Fin n`, 80 rows: the same); bundled-map classes (54 rows: Lean's bookkeeping of
   maps, no words of their own); `Finset` (150 rows: a finite set is read as a finite subset,
   `Set.Finite`); measures, kernels and random variables as objects (38 rows, mostly auxiliary).
+
+# After the capabilities: first rows they open (2026-12-07)
+
+- `Elab.ensureMaps` reads the entries about maps with a third type for the scalars of either
+  type (a family `ι → V` of vectors over `K`; a map from a field `K` to a normed space over
+  it is of two types, with `clsOver 40 P Q`).
+- 13 rows done in tests/GapMaps4. 62 classes of bundled maps and of set-like types and 13
+  `Finset` rows whose sets are read are `skip` now.
+- A map `K → E` from a normed field is not `differentiable at $x$` in the vocabulary's sense
+  (that entry wants both spaces normed over a third type): `K` as a normed space over itself
+  is no class of the binder. An entry at `[cls 145, cls 26 Q, clsOver 40 P Q]` would read it.
+- Still stuck by kind: categories and quivers (types of arrows), `Fin n` and other types that
+  depend on terms; bundles and manifolds (families of types); two maps from a third type
+  (`Monovary`); classes with a number or an element as a parameter (`PerfectRing R p`,
+  `IsLocalization.Away x S`); the continuous functional calculus (a predicate as a class
+  argument); permutations and other bundled objects (`Equiv.Perm`); computability.

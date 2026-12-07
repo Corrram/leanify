@@ -4024,7 +4024,9 @@ def K0 : Nat := 681
 def C0 : Nat := 751
 -- «SegA: classes»
 def classes : List TyCon := [
-  { name := w!"measure space", lean := w!"MeasureTheory.MeasureSpace", gives := [85] }]                    -- K0 + 0
+  { name := w!"measure space", lean := w!"MeasureTheory.MeasureSpace", gives := [85] },                    -- K0 + 0
+  { name := w!"continuous translations", lean := w!"ContinuousConstSMul", args := [.par 1], needs := [13, 178], argNeeds := [4], prop := true }, -- K0 + 1
+  { name := w!"continuous star", lean := w!"ContinuousStar", needs := [13, 324], prop := true }]          -- K0 + 2
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (constants that need a property of the type, `IsDomain`, `Nonempty`, `WellFoundedLT`:
@@ -4063,9 +4065,27 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ P ⟶ .prop, w!"\\operatorname{AnalyticAt}", w!"Leanify.Types.AnalyticAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),               -- C0 + 24
   (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{AnalyticWithinAt}", w!"Leanify.Types.AnalyticWithinAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]), -- C0 + 25
   (PQ ⟶ .prop, w!"\\operatorname{Differentiable}", w!"Leanify.Types.DiffOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),                       -- C0 + 26
-  (PQ ⟶ PQ ⟶ SP ⟶ .prop, w!"\\operatorname{EqOn}", w!"Leanify.Types.eqOnOf", [])]                        -- C0 + 27
+  (PQ ⟶ PQ ⟶ SP ⟶ .prop, w!"\\operatorname{EqOn}", w!"Leanify.Types.eqOnOf", []),                        -- C0 + 27
+  (PQ ⟶ SP ⟶ P ⟶ Q, w!"\\operatorname{indicator}", w!"Leanify.Types.indicatorOf", [cls 7 Q]),            -- C0 + 28
+  (PQ ⟶ SP ⟶ P ⟶ Q, w!"\\operatorname{mulIndicator}", w!"Leanify.Types.mulIndicatorOf", [cls 1 Q]),      -- C0 + 29
+  -- (maps from a nontrivially normed field `P` to a normed space `Q` over it)
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{MeromorphicAt}", w!"Leanify.Types.MeromorphicAtOf", [cls 145, cls 26 Q, clsOver 40 P Q]),       -- C0 + 30
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{MeromorphicOn}", w!"Leanify.Types.MeromorphicOnOf", [cls 145, cls 26 Q, clsOver 40 P Q]),      -- C0 + 31
+  (PQ ⟶ .prop, w!"\\operatorname{Meromorphic}", w!"Leanify.Types.MeromorphicOf", [cls 145, cls 26 Q, clsOver 40 P Q]),               -- C0 + 32
+  (PQ ⟶ SP ⟶ P ⟶ Q, w!"\\operatorname{derivWithin}", w!"Leanify.Types.derivWithinOf", [cls 145, cls 26 Q, clsOver 40 P Q]),          -- C0 + 33
+  (PQ ⟶ Q ⟶ P ⟶ .prop, w!"\\operatorname{HasStrictDerivAt}", w!"Leanify.Types.HasStrictDerivAtOf", [cls 145, cls 26 Q, clsOver 40 P Q]), -- C0 + 34
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{DiffContOnCl}", w!"Leanify.Types.DiffContOnClOf",
+    [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),                      -- C0 + 35
+  -- (families of vectors: maps of indices `P` into a module `Q` over the ring `par 2`)
+  (PQ ⟶ .prop, w!"\\operatorname{LinearIndependent}", w!"Leanify.Types.LinIndepFam",
+    [cls 10 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),                                                    -- C0 + 36
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{LinearIndepOn}", w!"Leanify.Types.LinIndepOnFam",
+    [cls 10 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),                                                    -- C0 + 37
+  (PQ ⟶ .prop, w!"\\operatorname{iSupIndep}", w!"Leanify.Types.SupIndepFam", [cls 83 Q]),             -- C0 + 38
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{AddCommute}", w!"Leanify.Types.addCommuteOf", [cls 6])]           -- C0 + 39
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kind phrase!"topological star ring" phrase!"topological star rings" [10, 93, 13] "a star ring with a topology (Mathlib `Ring`, `StarRing`, `TopologicalSpace`)",
   kind phrase!"measure space" phrase!"measure spaces" [K0 + 0] "a measurable space with a chosen measure, its volume (Mathlib `MeasureTheory.MeasureSpace`)",
   kindOver phrase!"normed space" phrase!"normed spaces" [cls 26, clsOver 40 Q] "over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`)",
   kind phrase!"normalized GCD domain" phrase!"normalized GCD domains" [11, 459] "a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`)",
@@ -4073,6 +4093,10 @@ def kinds : List Noun := [
 -- «SegA: modifiers of nouns of types»
 -- (relations of three types: a module over the ring of the scalars and over an algebra over it)
 def kindMods : List Modifier := [
+  { phrase := phrase!"with continuous translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 1) Q))),
+    doc := "of a set with an action of a group: a topology in which every `x ↦ g • x` is continuous (Mathlib `ContinuousConstSMul G X`)" },
+  { phrase := phrase!"with continuous star", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 2))),
+    doc := "of a type with a star and a topology: `x ↦ x⋆` is continuous (Mathlib `ContinuousStar`)" },
   kindRel phrase!"compatible through $v$" (C0 + 19) "of a module over a commutative ring and over an algebra over it: the scalars of the ring act through the algebra, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`)" true,
   kindRel phrase!"of commuting scalars over $v$" (C0 + 20) "of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`)" true]
 -- «SegA: nouns»
@@ -4128,6 +4152,33 @@ def mods : List Modifier := [
   { phrase := phrase!"agrees with $v$ on $v$", prenominal := false, ty := PQ,
     pred := close <| lamT PQ (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 27) f g) a,
     doc := "of two maps and a set: they have the same value at every point of the set (Mathlib `Set.EqOn f g A`); also `$f$ and $g$ agree on $A$`, `coincide on`" },
+  { phrase := phrase!"meromorphic at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 30) f x,
+    doc := "of a map from a nontrivially normed field to a normed space over it: a power of `z - x` times it is analytic at the point (Mathlib `MeromorphicAt`)" },
+  { phrase := phrase!"meromorphic on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 31) f a,
+    doc := "of a map from a nontrivially normed field to a normed space over it: meromorphic at every point of the set (Mathlib `MeromorphicOn`)" },
+  { phrase := phrase!"meromorphic", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => kk1 (C0 + 32) f,
+    doc := "of a map from a nontrivially normed field to a normed space over it: meromorphic at every point (Mathlib `Meromorphic`)" },
+  { phrase := phrase!"strictly differentiable at $v$ with derivative $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT Q (fun _ => tt) fun d => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 34) f d) x,
+    doc := "of a map from a nontrivially normed field to a normed space over it: `f y - f z = (y - z) • d + o(y - z)` near the point (Mathlib `HasStrictDerivAt f d x`)" },
+  { phrase := phrase!"differentiable in $v$ up to the boundary", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 35) [P, Q, .par 2])) f a,
+    doc := "of a map between normed spaces over a nontrivially normed field (Mathlib `DiffContOnCl 𝕜 f s`)" },
+  { phrase := phrase!"linearly independent", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun v => app (lift (.constAt (C0 + 36) [P, Q, .par 2])) v,
+    doc := "of a family of vectors of a module over a ring: no nontrivial finite linear combination of its members is zero (Mathlib `LinearIndependent R v`)" },
+  { phrase := phrase!"linearly independent on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun v => app2 (lift (.constAt (C0 + 37) [P, Q, .par 2])) v a,
+    doc := "of a family of vectors of a module over a ring and a set of indices: the family at these indices is linearly independent (Mathlib `LinearIndepOn R v s`)" },
+  { phrase := phrase!"sup-independent", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 38) a,
+    doc := "of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`)" },
+  { phrase := phrase!"commutes additively with $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun b => lamT P (fun _ => tt) fun a => k2 (C0 + 39) a b,
+    doc := "of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`)" },
   { phrase := phrase!"differentiable", prenominal := true, ty := PQ,
     pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 26) [P, Q, .par 2])) f,
     doc := "of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`)" }]
@@ -4147,7 +4198,13 @@ def notions : List Notion := [
   { name := phrase!"chosen preimage of $v$ under $v$ in $v$", ty := Q ⟶ PQ ⟶ SP ⟶ P, value := .constAt (C0 + 5) [P, Q],
     doc := "of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`)" },
   { name := phrase!"chosen greatest common divisor of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 6) [P],
-    doc := "of two elements of a Bézout ring: a generator of the ideal that they span (Mathlib `IsBezout.gcd`)" }]
+    doc := "of two elements of a Bézout ring: a generator of the ideal that they span (Mathlib `IsBezout.gcd`)" },
+  { name := phrase!"indicator of $v$ on $v$ at $v$", ty := PQ ⟶ SP ⟶ P ⟶ Q, value := .constAt (C0 + 28) [P, Q],
+    doc := "of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`)" },
+  { name := phrase!"multiplicative indicator of $v$ on $v$ at $v$", ty := PQ ⟶ SP ⟶ P ⟶ Q, value := .constAt (C0 + 29) [P, Q],
+    doc := "of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`)" },
+  { name := phrase!"derivative of $v$ within $v$ at $v$", ty := PQ ⟶ SP ⟶ P ⟶ Q, value := .constAt (C0 + 33) [P, Q],
+    doc := "of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`)" }]
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .fn w!"@dvd", const := C0 + 16, doc := "`a\\mid b` in a monoid: `b = a c` for some `c` (Mathlib `Dvd.dvd`)" }]

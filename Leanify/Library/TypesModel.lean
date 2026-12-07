@@ -618,6 +618,10 @@ import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.RingTheory.Radical.Basic
 import Mathlib.Order.WellFounded
+import Mathlib.Analysis.Meromorphic.Basic
+import Mathlib.Analysis.Calculus.DiffContOnCl
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Algebra.Group.Indicator
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Topology.LocallyFinite
 import Mathlib.Topology.Bases
@@ -2020,6 +2024,17 @@ abbrev AnalyticAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGro
 abbrev AnalyticWithinAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (s : Set E) (x : E) : Prop := AnalyticWithinAt K f s x
 abbrev DiffOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) : Prop := Differentiable K f
 abbrev eqOnOf {α β : Type} (f g : α → β) (s : Set α) : Prop := Set.EqOn f g s
+noncomputable abbrev indicatorOf {α β : Type} [Zero β] (f : α → β) (s : Set α) (x : α) : β := Set.indicator s f x
+noncomputable abbrev mulIndicatorOf {α β : Type} [One β] (f : α → β) (s : Set α) (x : α) : β := Set.mulIndicator s f x
+abbrev MeromorphicAtOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (x : K) : Prop := MeromorphicAt f x
+abbrev MeromorphicOnOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (s : Set K) : Prop := MeromorphicOn f s
+abbrev MeromorphicOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) : Prop := Meromorphic f
+noncomputable abbrev derivWithinOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (s : Set K) (x : K) : E := derivWithin f s x
+abbrev HasStrictDerivAtOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (d : E) (x : K) : Prop := HasStrictDerivAt f d x
+abbrev DiffContOnClOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (s : Set E) : Prop := DiffContOnCl K f s
+abbrev LinIndepFam (ι M R : Type) [Ring R] [AddCommGroup M] [Module R M] (v : ι → M) : Prop := LinearIndependent R v
+abbrev LinIndepOnFam (ι M R : Type) [Ring R] [AddCommGroup M] [Module R M] (v : ι → M) (s : Set ι) : Prop := LinearIndepOn R v s
+abbrev addCommuteOf {α : Type} [Add α] (a b : α) : Prop := AddCommute a b
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

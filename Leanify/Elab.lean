@@ -935,7 +935,9 @@ def ensureMaps (t : Ty) : M Unit := do
   let scalars (t : Ty) : List Ty := (V.classesAt classes t).filterMap fun c => match c.conApp with
     | some (k, [s, _]) => if ((V.tycons[k]?).map (·.args)) == some [.par 1] then some s else none
     | _ => none
-  let common := (scalars a).filter (scalars b).contains
+  -- (also the scalars of one of them alone: a family of vectors `ι → V` over `K`, a map
+  -- from a field to a normed space over it)
+  let common := ((scalars a) ++ (scalars b)).eraseDups.filter fun s => s != a && s != b
   let V := common.foldl (fun (V : Vocab) s =>
     V.instancesFor [a, b, s] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes s)) V
   set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }

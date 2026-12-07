@@ -2601,6 +2601,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | measurable action set | over a measurable group `G` of the article: a measurable space with an action of `G` that is measurable in each variable (Mathlib `MeasurableSMul G X`) |
 | jointly measurable action set | over a measurable group `G` of the article: `(g, x) ↦ g • x` is measurable (Mathlib `MeasurableSMul₂ G X`) |
 | rclike field | `RCLike field`: the real or the complex numbers, as a normed field with a star and the real numbers in it (Mathlib `RCLike`) |
+| topological star ring | a star ring with a topology (Mathlib `Ring`, `StarRing`, `TopologicalSpace`) |
 | measure space | a measurable space with a chosen measure, its volume (Mathlib `MeasureTheory.MeasureSpace`) |
 | normed space | over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`) |
 | normalized gcd domain | a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`) |
@@ -3022,6 +3023,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | rclike | of a normed field: its structure is that of the real or of the complex numbers (Mathlib `IsRCLikeNormedField`) |
 | with absolutely homogeneous norm | of a real normed space: `‖r • x‖ = \|r\| ‖x‖` (Mathlib `NormSMulClass ℝ E`) |
 | with measurable constant quotients | of a group with a measurable structure: `x ↦ c / x` and `x ↦ x / c` are measurable for every `c` (Mathlib `MeasurableDiv`) |
+| with continuous translations | of a set with an action of a group: a topology in which every `x ↦ g • x` is continuous (Mathlib `ContinuousConstSMul G X`) |
+| with continuous star | of a type with a star and a topology: `x ↦ x⋆` is continuous (Mathlib `ContinuousStar`) |
 | compatible through $x$ | of a module over a commutative ring and over an algebra over it: the scalars of the ring act through the algebra, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`) |
 | of commuting scalars over $x$ | of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`) |
 
@@ -3599,6 +3602,15 @@ maps `α → β`, between two such types (or from one into the numbers):
 | analytic at $x$ | α → β | of a map between normed spaces over a nontrivially normed field: a convergent power series near the point (Mathlib `AnalyticAt 𝕜`) |
 | analytic at $x$ within $a$ | α → β | of a map between normed spaces over a nontrivially normed field: a power series converging to it on the set near the point (Mathlib `AnalyticWithinAt 𝕜`) |
 | agrees with $x$ on $a$ | α → β | of two maps and a set: they have the same value at every point of the set (Mathlib `Set.EqOn f g A`); also `$f$ and $g$ agree on $A$`, `coincide on` |
+| meromorphic at $x$ | α → β | of a map from a nontrivially normed field to a normed space over it: a power of `z - x` times it is analytic at the point (Mathlib `MeromorphicAt`) |
+| meromorphic on $x$ | α → β | of a map from a nontrivially normed field to a normed space over it: meromorphic at every point of the set (Mathlib `MeromorphicOn`) |
+| meromorphic | α → β | of a map from a nontrivially normed field to a normed space over it: meromorphic at every point (Mathlib `Meromorphic`) |
+| strictly differentiable at $x$ with derivative $a$ | α → β | of a map from a nontrivially normed field to a normed space over it: `f y - f z = (y - z) • d + o(y - z)` near the point (Mathlib `HasStrictDerivAt f d x`) |
+| differentiable in $x$ up to the boundary | α → β | of a map between normed spaces over a nontrivially normed field (Mathlib `DiffContOnCl 𝕜 f s`) |
+| linearly independent | α → β | of a family of vectors of a module over a ring: no nontrivial finite linear combination of its members is zero (Mathlib `LinearIndependent R v`) |
+| linearly independent on $x$ | α → β | of a family of vectors of a module over a ring and a set of indices: the family at these indices is linearly independent (Mathlib `LinearIndepOn R v s`) |
+| sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
+| commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
 
 | Notion | Type | Meaning |
@@ -3921,6 +3933,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | period of $a$ under $b$ | α → β → ℝ | of a point of an action set under an element of the group: the least `n > 0` with `g^n • x = x`, `0` where there is none (Mathlib `MulAction.period g x`) |
 | chosen preimage of $a$ under $b$ in $c$ | β → (α → β) → (α → Prop) → α | of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`) |
 | chosen greatest common divisor of $a$ and $b$ | α → α → α | of two elements of a Bézout ring: a generator of the ideal that they span (Mathlib `IsBezout.gcd`) |
+| indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
+| multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
+| derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -4670,6 +4685,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | RCLike | `IsRCLikeNormedField` |  |  |
 | absolutely homogeneous norm | `NormSMulClass` |  |  |
 | measure space | `MeasureTheory.MeasureSpace` | `MeasurableSpace` |  |
+| continuous translations | `ContinuousConstSMul` |  |  |
+| continuous star | `ContinuousStar` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

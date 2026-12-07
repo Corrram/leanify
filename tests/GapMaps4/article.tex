@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger that the families, the third type and the verbs opened: indicators, maps from a normed field, linearly independent families, continuous translations and star.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Indicators, meromorphic maps, families of vectors}
+
+\begin{lemma}\label{translations}
+Let $G$ be a group and let $X$ be an action set over $G$ with continuous translations. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{star}
+Let $A$ be a topological star ring with continuous star. Let $a\in A$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{mul_indicator}
+Let $X$ be a set and let $M$ be a monoid. Let $f\colon X\to M$ be a map, let $A\subseteq X$ and let $x\in A$. Then the multiplicative indicator of $f$ on $A$ at $x$ equals $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{indicator}
+Let $X$ be a set and let $M$ be an additive group. Let $f\colon X\to M$ be a map, let $A\subseteq X$ and let $x\in A$. Then the indicator of $f$ on $A$ at $x$ equals $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{meromorphic_at}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map and let $x\in K$. If $f$ is meromorphic, then $f$ is meromorphic at $x$.
+\end{lemma}
+
+\begin{lemma}\label{meromorphic_on}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map and let $A\subseteq K$. If $f$ is meromorphic, then $f$ is meromorphic on $A$.
+\end{lemma}
+
+\begin{lemma}\label{deriv_within}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map, let $A\subseteq K$ and let $x\in K$. If $x\notin A$, then the derivative of $f$ within $\emptyset$ at $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{strict_deriv}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map, let $d\in E$ and let $x\in K$. If $f$ is strictly differentiable at $x$ with derivative $d$, then $f(x)=f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{diff_cont_on_cl}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $A\subseteq E$. If $f$ is differentiable in $A$ up to the boundary, then $f$ is differentiable on $A$.
+\end{lemma}
+
+\begin{lemma}\label{lin_indep_ne_zero}
+Let $I$ be a set, let $K$ be a field and let $V$ be a vector space over $K$. Let $(v_i)_{i\in I}$ be a linearly independent family of elements of $V$. Let $i\in I$. Then $v_i\ne 0$.
+\end{lemma}
+
+\begin{lemma}\label{lin_indep_on}
+Let $I$ be a set, let $K$ be a field and let $V$ be a vector space over $K$. Let $(v_i)_{i\in I}$ be a family of elements of $V$ and let $J\subseteq I$. If $v$ is linearly independent, then $v$ is linearly independent on $J$.
+\end{lemma}
+
+\begin{lemma}\label{sup_indep}
+Let $I$ be a set, let $L$ be a complete lattice and let $(x_i)_{i\in I}$ be a sup-independent family of elements of $L$. Let $i,j\in I$ with $i\neq j$. Then $x_i\sqcap x_j\le x_i$.
+\end{lemma}
+
+\begin{lemma}\label{add_commute}
+Let $M$ be an additive monoid and let $a,b\in M$. If $a$ commutes additively with $b$, then $a+b=b+a$.
+\end{lemma}
+
+\end{document}
