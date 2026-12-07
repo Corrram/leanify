@@ -2601,6 +2601,9 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | measurable action set | over a measurable group `G` of the article: a measurable space with an action of `G` that is measurable in each variable (Mathlib `MeasurableSMul G X`) |
 | jointly measurable action set | over a measurable group `G` of the article: `(g, x) ↦ g • x` is measurable (Mathlib `MeasurableSMul₂ G X`) |
 | rclike field | `RCLike field`: the real or the complex numbers, as a normed field with a star and the real numbers in it (Mathlib `RCLike`) |
+| measurable-space action set | over a group `G` of the article: a set with an action of `G` and a sigma-algebra (Mathlib `MulAction G X`, `MeasurableSpace X`) |
+| measurable-space additive action set | over an additive monoid `G` of the article: a set with an additive action of `G` and a sigma-algebra (Mathlib `AddAction G X`, `MeasurableSpace X`) |
+| group with a lattice order | a group with an order that is a lattice (Mathlib `Group`, `Lattice`) |
 | groupoid | a small category with an inverse of every morphism (Mathlib `CategoryTheory.Groupoid`) |
 | category | a small category: its objects are the elements, its morphisms the sort `morphism from $X$ to $Y$` (Mathlib `CategoryTheory.Category`) |
 | topological star ring | a star ring with a topology (Mathlib `Ring`, `StarRing`, `TopologicalSpace`) |
@@ -3025,6 +3028,9 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | rclike | of a normed field: its structure is that of the real or of the complex numbers (Mathlib `IsRCLikeNormedField`) |
 | with absolutely homogeneous norm | of a real normed space: `‖r • x‖ = \|r\| ‖x‖` (Mathlib `NormSMulClass ℝ E`) |
 | with measurable constant quotients | of a group with a measurable structure: `x ↦ c / x` and `x ↦ x / c` are measurable for every `c` (Mathlib `MeasurableDiv`) |
+| with continuous additive translations | of a set with an additive action of a monoid: a topology in which every `x ↦ g +ᵥ x` is continuous (Mathlib `ContinuousConstVAdd`) |
+| with measurable additive translations | of a set with an additive action of a monoid: a sigma-algebra in which every `x ↦ g +ᵥ x` is measurable (Mathlib `MeasurableConstVAdd`) |
+| with measurable translations | of a set with an action of a group: a sigma-algebra in which every `x ↦ g • x` is measurable (Mathlib `MeasurableConstSMul`) |
 | semicartesian | of a category: monoidal, with a terminal object as unit (Mathlib `CategoryTheory.SemiCartesianMonoidalCategory`) |
 | right rigid | of a monoidal category: every object has a right dual (Mathlib `CategoryTheory.RightRigidCategory`) |
 | left rigid | of a monoidal category: every object has a left dual (Mathlib `CategoryTheory.LeftRigidCategory`) |
@@ -3772,6 +3778,26 @@ maps `α → β`, between two such types (or from one into the numbers):
 | of temperate growth | α → β | of a map between real normed spaces: smooth, and each of its derivatives grows at most polynomially (Mathlib `Function.HasTemperateGrowth`) |
 | with temperate growth | α → β | (Mathlib `Function.HasTemperateGrowth`) |
 | d-smooth | α → β | of a map between diffeological spaces: it takes plots to plots (Mathlib `Diffeology.DSmooth`) |
+| pairwise related by $x$ | α → Prop | of a subset and a relation on the type: every two different elements of the set are related (Mathlib `Set.Pairwise`) |
+| relation-bounded by $x$ | α → Prop | of a subset and a relation on the type: some element is related to by every element of the set (Mathlib `Set.Bounded`) |
+| relation-unbounded by $x$ | α → Prop | of a subset and a relation on the type: for every element some element of the set is not related to it (Mathlib `Set.Unbounded`) |
+| well-founded for $x$ | α → Prop | of a subset and a relation on the type: the relation is well-founded on the set (Mathlib `Set.WellFoundedOn`) |
+| partially well-ordered for $x$ | α → Prop | of a subset and a relation on the type: every sequence in the set has two terms, the earlier related to the later (Mathlib `Set.PartiallyWellOrderedOn`) |
+| semiconjugating $x$ to $a$ | α | of three elements: `a x = y a` (Mathlib `SemiconjBy`) |
+| additively semiconjugating $x$ to $a$ | α | of three elements: `a + x = y + a` (Mathlib `AddSemiconjBy`) |
+| semiconjugating the map $x$ to the map $a$ | α → β | of a map and a map of each of its two types to itself: `f (g x) = h (f x)` for every `x` (Mathlib `Function.Semiconj`) |
+| upper hemicontinuous | α → β → Prop | of a set-valued map between topological spaces: the points whose value lies in a given open set are a neighbourhood of each of them (Mathlib `UpperHemicontinuous`) |
+| upper hemicontinuous at $x$ | α → β → Prop | of a set-valued map between topological spaces and a point: the points whose value lies in a given open set are a neighbourhood of each of them (Mathlib `UpperHemicontinuousAt`) |
+| upper hemicontinuous on $x$ | α → β → Prop | of a set-valued map between topological spaces and a set: hemicontinuous along the set at each of its points (Mathlib `UpperHemicontinuousOn`) |
+| upper hemicontinuous at $x$ within $a$ | α → β → Prop | of a set-valued map between topological spaces, a set and a point: hemicontinuous at the point along the set (Mathlib `UpperHemicontinuousWithinAt`) |
+| lower hemicontinuous | α → β → Prop | of a set-valued map between topological spaces: the points whose value meets a given open set are a neighbourhood of each of them (Mathlib `LowerHemicontinuous`) |
+| lower hemicontinuous at $x$ | α → β → Prop | of a set-valued map between topological spaces and a point: the points whose value meets a given open set are a neighbourhood of each of them (Mathlib `LowerHemicontinuousAt`) |
+| lower hemicontinuous on $x$ | α → β → Prop | of a set-valued map between topological spaces and a set: hemicontinuous along the set at each of its points (Mathlib `LowerHemicontinuousOn`) |
+| lower hemicontinuous at $x$ within $a$ | α → β → Prop | of a set-valued map between topological spaces, a set and a point: hemicontinuous at the point along the set (Mathlib `LowerHemicontinuousWithinAt`) |
+| monovarying along $x$ | α → β | of two maps from one type into preordered sets: `g i < g j` gives `f i ≤ f j` (Mathlib `Monovary`) |
+| antivarying along $x$ | α → β | of two maps from one type into preordered sets: `g i < g j` gives `f j ≤ f i` (Mathlib `Antivary`) |
+| monovarying along $x$ on $a$ | α → β | of two maps from one type into preordered sets and a set of indices: `g i < g j` gives `f i ≤ f j` for indices of the set (Mathlib `MonovaryOn`) |
+| antivarying along $x$ on $a$ | α → β | of two maps from one type into preordered sets and a set of indices: `g i < g j` gives `f j ≤ f i` for indices of the set (Mathlib `AntivaryOn`) |
 | sup-independent on the finite set $x$ | α → β | of a map into a lattice with a least element and a finite set of indices: each value is disjoint from the supremum of the values at the other indices of every part of the set (Mathlib `Finset.SupIndep`) |
 | in the sigma-algebra generated by $x$ | α → Prop | of a subset and a set of subsets of a type: it is obtained from the members by complements and countable unions (Mathlib `MeasurableSpace.GenerateMeasurable`) |
 | open in the topology generated by $x$ | α → Prop | of a subset and a set of subsets of a type: it is obtained from the members by finite intersections and unions (Mathlib `TopologicalSpace.GenerateOpen`) |
@@ -4148,6 +4174,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | exponential of $a$ | α → α | of an element of a normed ring: the sum of the series `∑ xⁿ/n!` where it is a `ℚ`-algebra (Mathlib `NormedSpace.exp`) |
 | imaginary unit of $a$ | (α → Prop) → α | of an RCLike field: `i` in the complex numbers, `0` in the real numbers (Mathlib `RCLike.I`) |
 | gauge rescaling of $a$ from $b$ to $c$ | α → (α → Prop) → (α → Prop) → α | of a point of a real normed space and two subsets: the point scaled by the ratio of its gauges for the first and for the second set (Mathlib `gaugeRescale`) |
+| multiplicative absolute value of $a$ | α → α | of an element of a group with a lattice order: the join of the element and its inverse (Mathlib `mabs`) |
+| logarithmic derivative of $a$ at $b$ | (α → α) → α → α | of a map of a nontrivially normed field to itself and a point: `f'(x) / f(x)` (Mathlib `logDeriv`) |
 | infimum of $a$ over the finite set $b$ | (α → β) → (α → Prop) → β | of a map into a meet-semilattice with a greatest element and a finite set of indices: the greatest lower bound of the values, the greatest element where the set is empty (Mathlib `Finset.inf`) |
 | supremum of $a$ over the nonempty finite set $b$ | (α → β) → (α → Prop) → β | of a map into a join-semilattice and a nonempty finite set of indices: the least upper bound of the values (Mathlib `Finset.sup'`) |
 | infimum of $a$ over the nonempty finite set $b$ | (α → β) → (α → Prop) → β | of a map into a meet-semilattice and a nonempty finite set of indices: the greatest lower bound of the values (Mathlib `Finset.inf'`) |
@@ -5086,6 +5114,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | model category | `HomotopicalAlgebra.ModelCategory` | `HomotopicalAlgebra.CategoryWithFibrations`, `HomotopicalAlgebra.CategoryWithCofibrations`, `HomotopicalAlgebra.CategoryWithWeakEquivalences` |  |
 | finite category | `CategoryTheory.FinCategory` |  |  |
 | nonpreadditive abelian category | `CategoryTheory.NonPreadditiveAbelian` | `CategoryTheory.Limits.HasZeroMorphisms` |  |
+| continuous additive translations | `ContinuousConstVAdd` |  |  |
+| measurable additive translations | `MeasurableConstVAdd` |  |  |
+| measurable translations | `MeasurableConstSMul` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

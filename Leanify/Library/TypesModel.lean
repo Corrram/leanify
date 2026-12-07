@@ -615,6 +615,9 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.Group.Semiconj.Defs
+import Mathlib.Analysis.Calculus.LogDeriv
+import Mathlib.Order.Monotone.Monovary
 import Mathlib.Combinatorics.Additive.Energy
 import Mathlib.Combinatorics.Additive.Convolution
 import Mathlib.Algebra.GCDMonoid.Finset
@@ -2297,6 +2300,30 @@ open Classical in
 noncomputable abbrev addConvolutionOf {α : Type} [AddGroup α] (x : α) (s t : Set α) : ℝ := ((Finset.addConvolution (finsetOf s) (finsetOf t) x : ℕ) : ℝ)
 noncomputable abbrev finMaxOf {α : Type} [LinearOrder α] [Nonempty α] (s : Set α) : α := if h : (finsetOf s).Nonempty then (finsetOf s).max' h else Classical.arbitrary α
 noncomputable abbrev finMinOf {α : Type} [LinearOrder α] [Nonempty α] (s : Set α) : α := if h : (finsetOf s).Nonempty then (finsetOf s).min' h else Classical.arbitrary α
+abbrev SetPairwiseOf {α : Type} (s : Set α) (r : α → α → Prop) : Prop := s.Pairwise r
+abbrev SetBoundedOf {α : Type} (s : Set α) (r : α → α → Prop) : Prop := Set.Bounded r s
+abbrev SetUnboundedOf {α : Type} (s : Set α) (r : α → α → Prop) : Prop := Set.Unbounded r s
+abbrev SetWellFoundedOnOf {α : Type} (s : Set α) (r : α → α → Prop) : Prop := s.WellFoundedOn r
+abbrev SetPWOOnOf {α : Type} (s : Set α) (r : α → α → Prop) : Prop := s.PartiallyWellOrderedOn r
+abbrev SemiconjByOf {α : Type} [Mul α] (a x y : α) : Prop := SemiconjBy a x y
+abbrev AddSemiconjByOf {α : Type} [Add α] (a x y : α) : Prop := AddSemiconjBy a x y
+abbrev FunCommuteOf {α : Type} (f g : α → α) : Prop := Function.Commute f g
+abbrev FunSemiconjOf {α β : Type} (f : α → β) (ga : α → α) (gb : β → β) : Prop := Function.Semiconj f ga gb
+abbrev UpperHemiOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → Set β)  : Prop := UpperHemicontinuous f
+abbrev UpperHemiAtOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → Set β) (x : α) : Prop := UpperHemicontinuousAt f x
+abbrev UpperHemiOnOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → Set β) (s : Set α) : Prop := UpperHemicontinuousOn f s
+abbrev UpperHemiWithinAtOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → Set β) (s : Set α) (x : α) : Prop := UpperHemicontinuousWithinAt f s x
+abbrev LowerHemiOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → Set β)  : Prop := LowerHemicontinuous f
+abbrev LowerHemiAtOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → Set β) (x : α) : Prop := LowerHemicontinuousAt f x
+abbrev LowerHemiOnOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → Set β) (s : Set α) : Prop := LowerHemicontinuousOn f s
+abbrev LowerHemiWithinAtOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → Set β) (s : Set α) (x : α) : Prop := LowerHemicontinuousWithinAt f s x
+abbrev mabsOf {α : Type} [Lattice α] [Group α] (a : α) : α := mabs a
+noncomputable abbrev logDerivMapOf {K : Type} [NontriviallyNormedField K] (f : K → K) (x : K) : K := logDeriv f x
+abbrev MonovaryOf (ι α β : Type) [Preorder α] [Preorder β] (f : ι → α) (g : ι → β) : Prop := Monovary f g
+abbrev AntivaryOf (ι α β : Type) [Preorder α] [Preorder β] (f : ι → α) (g : ι → β) : Prop := Antivary f g
+abbrev MonovaryOnOf (ι α β : Type) [Preorder α] [Preorder β] (f : ι → α) (g : ι → β) (s : Set ι) : Prop := MonovaryOn f g s
+abbrev AntivaryOnOf (ι α β : Type) [Preorder α] [Preorder β] (f : ι → α) (g : ι → β) (s : Set ι) : Prop := AntivaryOn f g s
+abbrev FactorsThroughOf (α γ β : Type) (g : α → γ) (f : α → β) : Prop := Function.FactorsThrough g f
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

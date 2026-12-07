@@ -1695,6 +1695,18 @@ name = "GapFiniteSets"
 srcDir = "tests"
 globs = ["GapFiniteSets.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations on sets, maps of a set, set-valued maps.
+name = "GapRelMaps1"
+srcDir = "tests"
+globs = ["GapRelMaps1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations on sets, maps of a set, set-valued maps.
+name = "GapRelMaps2"
+srcDir = "tests"
+globs = ["GapRelMaps2.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

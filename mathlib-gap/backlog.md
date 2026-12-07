@@ -363,4 +363,14 @@ Still open from the list, now within reach:
 - A notion whose first word is a word of the grammar is not read (`greatest …`, `number of
   …`, `largest …`, `set of …`, `collection of …`): the entries are `gcd of …`,
   `representation count of …`, `top member of …`, `irreducible-component system of …`.
+- Relations and maps (tests/GapRelMaps1, GapRelMaps2, 25 rows): a set with a relation
+  (`pairwise related by $\sim$`, `well-founded for`), semiconjugation, hemicontinuous
+  set-valued maps (a family of subsets indexed by a space), measurable and continuous
+  additive translations, and two maps from one type (`monovarying along $g$`): the entries
+  that name a second map from the domain of a map are read with the target of the other as
+  the third type (`Elab.ensureMaps`).
+- The index type of a family is the type of that name in scope, not the first type of that
+  name in the article (`Doc.nounPhrase`, `Elab` for `\bigcup_{i\in I}`).
+- Not read: a modifier whose subject is a map of a type to itself (`Function.Commute`), and
+  an entry of three types without classes, which is read twice (`Function.FactorsThrough`).
 

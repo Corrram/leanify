@@ -940,6 +940,13 @@ def ensureMaps (t : Ty) : M Unit := do
   let common := ((scalars a) ++ (scalars b)).eraseDups.filter fun s => s != a && s != b
   let V := common.foldl (fun (V : Vocab) s =>
     V.instancesFor [a, b, s] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes s)) V
+  -- (two maps from one type: the entries about a map that name a second map from its domain
+  -- are read with the target of the other as the third type, `$f$ is monovarying with $g$`)
+  let others := ((st.tyMaps.filter fun e => e.2.1 == a && e.2.2 != b).map (·.2.2)).eraseDups.filter fun c =>
+    c != a && !common.contains c
+  let V := others.foldl (fun (V : Vocab) c =>
+    let cl := V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c
+    (V.instancesFor [a, b, c] cl).instancesFor [a, c, b] cl) V
   set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
 
 /-- The section of a convention of the running text that holds to the end of the article
@@ -3898,7 +3905,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           if (lookupLocal sc v).isSome then fail E.shadow v
           let stD ← get
           let tyIdx : Option Nat := match dom with
-            | .id ix => if (lookupLocal sc ix).isSome then none else stD.tyVars.findIdx? (·.1 == ix)
+            | .id ix => if (lookupLocal sc ix).isSome then none else
+              ((stD.envBinders ++ stD.fixed.map (·.2)).findSome? fun b =>
+                match b.ty with | .kind n => if b.name == ix then some n else none | _ => none) <|>
+              (stD.tyVars.zipIdx.filter fun e => e.1.1 == ix).getLast?.map (·.2)
             | _ => none
           let (it, cond?) ← match tyIdx with
             | some n => pure (Ty.tvar n, (none : Option Tm))

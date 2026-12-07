@@ -4163,7 +4163,10 @@ def classes : List TyCon := [
   { name := w!"weak equivalences", lean := w!"HomotopicalAlgebra.CategoryWithWeakEquivalences", needs := [K0 + 3] },  -- K0 + 134
   { name := w!"model category", lean := w!"HomotopicalAlgebra.ModelCategory", needs := [K0 + 3], gives := [K0 + 132, K0 + 133, K0 + 134] },  -- K0 + 135
   { name := w!"finite category", lean := w!"CategoryTheory.FinCategory", needs := [K0 + 3] },  -- K0 + 136
-  { name := w!"nonpreadditive abelian category", lean := w!"CategoryTheory.NonPreadditiveAbelian", needs := [K0 + 3], gives := [K0 + 5] }]  -- K0 + 137
+  { name := w!"nonpreadditive abelian category", lean := w!"CategoryTheory.NonPreadditiveAbelian", needs := [K0 + 3], gives := [K0 + 5] },  -- K0 + 137
+  { name := w!"continuous additive translations", lean := w!"ContinuousConstVAdd", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [167], prop := true },  -- K0 + 138
+  { name := w!"measurable additive translations", lean := w!"MeasurableConstVAdd", args := [.par 1], needs := [85, SegB1.K0 + 54], argNeeds := [167], prop := true },  -- K0 + 139
+  { name := w!"measurable translations", lean := w!"MeasurableConstSMul", args := [.par 1], needs := [85, 178], argNeeds := [4], prop := true }]  -- K0 + 140
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
   -- (constants that need a property of the type, `IsDomain`, `Nonempty`, `WellFoundedLT`:
@@ -4347,7 +4350,31 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ SP ⟶ SP ⟶ .real, w!"\\operatorname{convolution}", w!"Leanify.Types.convolutionOf", [cls 4]),  -- C0 + 160
   (P ⟶ SP ⟶ SP ⟶ .real, w!"\\operatorname{addConvolution}", w!"Leanify.Types.addConvolutionOf", [cls 168]),  -- C0 + 161
   (SP ⟶ P, w!"\\operatorname{finMax}", w!"Leanify.Types.finMaxOf", [cls 34, cls 20]),  -- C0 + 162
-  (SP ⟶ P, w!"\\operatorname{finMin}", w!"Leanify.Types.finMinOf", [cls 34, cls 20])]  -- C0 + 163
+  (SP ⟶ P, w!"\\operatorname{finMin}", w!"Leanify.Types.finMinOf", [cls 34, cls 20]),  -- C0 + 163
+  (SP ⟶ RP ⟶ .prop, w!"\\operatorname{Pairwise}", w!"Leanify.Types.SetPairwiseOf", []),  -- C0 + 164
+  (SP ⟶ RP ⟶ .prop, w!"\\operatorname{Bounded}", w!"Leanify.Types.SetBoundedOf", []),  -- C0 + 165
+  (SP ⟶ RP ⟶ .prop, w!"\\operatorname{Unbounded}", w!"Leanify.Types.SetUnboundedOf", []),  -- C0 + 166
+  (SP ⟶ RP ⟶ .prop, w!"\\operatorname{WellFoundedOn}", w!"Leanify.Types.SetWellFoundedOnOf", []),  -- C0 + 167
+  (SP ⟶ RP ⟶ .prop, w!"\\operatorname{PartiallyWellOrderedOn}", w!"Leanify.Types.SetPWOOnOf", []),  -- C0 + 168
+  (P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{SemiconjBy}", w!"Leanify.Types.SemiconjByOf", [cls 0]),  -- C0 + 169
+  (P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{AddSemiconjBy}", w!"Leanify.Types.AddSemiconjByOf", [cls 6]),  -- C0 + 170
+  ((P ⟶ P) ⟶ (P ⟶ P) ⟶ .prop, w!"\\operatorname{Commute}", w!"Leanify.Types.FunCommuteOf", []),  -- C0 + 171
+  (PQ ⟶ (P ⟶ P) ⟶ (Q ⟶ Q) ⟶ .prop, w!"\\operatorname{Semiconj}", w!"Leanify.Types.FunSemiconjOf", []),  -- C0 + 172
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{UpperHemicontinuous}", w!"Leanify.Types.UpperHemiOf", [cls 13, cls 13 Q]),  -- C0 + 173
+  ((P ⟶ SQ) ⟶ P ⟶ .prop, w!"\\operatorname{UpperHemicontinuousAt}", w!"Leanify.Types.UpperHemiAtOf", [cls 13, cls 13 Q]),  -- C0 + 174
+  ((P ⟶ SQ) ⟶ SP ⟶ .prop, w!"\\operatorname{UpperHemicontinuousOn}", w!"Leanify.Types.UpperHemiOnOf", [cls 13, cls 13 Q]),  -- C0 + 175
+  ((P ⟶ SQ) ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{UpperHemicontinuousWithinAt}", w!"Leanify.Types.UpperHemiWithinAtOf", [cls 13, cls 13 Q]),  -- C0 + 176
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{LowerHemicontinuous}", w!"Leanify.Types.LowerHemiOf", [cls 13, cls 13 Q]),  -- C0 + 177
+  ((P ⟶ SQ) ⟶ P ⟶ .prop, w!"\\operatorname{LowerHemicontinuousAt}", w!"Leanify.Types.LowerHemiAtOf", [cls 13, cls 13 Q]),  -- C0 + 178
+  ((P ⟶ SQ) ⟶ SP ⟶ .prop, w!"\\operatorname{LowerHemicontinuousOn}", w!"Leanify.Types.LowerHemiOnOf", [cls 13, cls 13 Q]),  -- C0 + 179
+  ((P ⟶ SQ) ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{LowerHemicontinuousWithinAt}", w!"Leanify.Types.LowerHemiWithinAtOf", [cls 13, cls 13 Q]),  -- C0 + 180
+  (P ⟶ P, w!"\\lvert #1\\rvert_m", w!"Leanify.Types.mabsOf", [cls 81, cls 4]),  -- C0 + 181
+  ((P ⟶ P) ⟶ P ⟶ P, w!"\\operatorname{logDeriv}", w!"Leanify.Types.logDerivMapOf", [cls 145]),  -- C0 + 182
+  (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{Monovary}", w!"Leanify.Types.MonovaryOf", [cls 32 Q, cls 32 (.par 2)]),  -- C0 + 183
+  (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{Antivary}", w!"Leanify.Types.AntivaryOf", [cls 32 Q, cls 32 (.par 2)]),  -- C0 + 184
+  (PQ ⟶ (P ⟶ .par 2) ⟶ SP ⟶ .prop, w!"\\operatorname{MonovaryOn}", w!"Leanify.Types.MonovaryOnOf", [cls 32 Q, cls 32 (.par 2)]),  -- C0 + 185
+  (PQ ⟶ (P ⟶ .par 2) ⟶ SP ⟶ .prop, w!"\\operatorname{AntivaryOn}", w!"Leanify.Types.AntivaryOnOf", [cls 32 Q, cls 32 (.par 2)]),  -- C0 + 186
+  (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{FactorsThrough}", w!"Leanify.Types.FactorsThroughOf", [])]  -- C0 + 187
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2
 /-- The guards of the indexed sorts (the first index, `guards`, and the second, `guards2`: the
 source and the target of a morphism), and the constants over them. -/
@@ -4356,6 +4383,9 @@ def guards2 : List Nat := [C0 + 46]
 def indexed : List Nat := [C0 + 41, C0 + 43, C0 + 44, C0 + 45]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kindOver phrase!"measurable-space action set" phrase!"measurable-space action sets" [cls 85, clsOver 178 Q] "over a group `G` of the article: a set with an action of `G` and a sigma-algebra (Mathlib `MulAction G X`, `MeasurableSpace X`)",
+  kindOver phrase!"measurable-space additive action set" phrase!"measurable-space additive action sets" [cls 85, clsOver (SegB1.K0 + 54) Q] "over an additive monoid `G` of the article: a set with an additive action of `G` and a sigma-algebra (Mathlib `AddAction G X`, `MeasurableSpace X`)",
+  kind phrase!"group with a lattice order" phrase!"groups with a lattice order" [4, 81] "a group with an order that is a lattice (Mathlib `Group`, `Lattice`)",
   kind phrase!"groupoid" phrase!"groupoids" [K0 + 124] "a small category with an inverse of every morphism (Mathlib `CategoryTheory.Groupoid`)",
   kind phrase!"category" phrase!"categories" [K0 + 3] "a small category: its objects are the elements, its morphisms the sort `morphism from $X$ to $Y$` (Mathlib `CategoryTheory.Category`)",
   kind phrase!"topological star ring" phrase!"topological star rings" [10, 93, 13] "a star ring with a topology (Mathlib `Ring`, `StarRing`, `TopologicalSpace`)",
@@ -4366,6 +4396,12 @@ def kinds : List Noun := [
 -- «SegA: modifiers of nouns of types»
 -- (relations of three types: a module over the ring of the scalars and over an algebra over it)
 def kindMods : List Modifier := [
+  { phrase := phrase!"with continuous additive translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 138) Q))),
+    doc := "of a set with an additive action of a monoid: a topology in which every `x ↦ g +ᵥ x` is continuous (Mathlib `ContinuousConstVAdd`)" },
+  { phrase := phrase!"with measurable additive translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 85)) (.inst (clsOver (K0 + 139) Q))),
+    doc := "of a set with an additive action of a monoid: a sigma-algebra in which every `x ↦ g +ᵥ x` is measurable (Mathlib `MeasurableConstVAdd`)" },
+  { phrase := phrase!"with measurable translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 85)) (.inst (clsOver (K0 + 140) Q))),
+    doc := "of a set with an action of a group: a sigma-algebra in which every `x ↦ g • x` is measurable (Mathlib `MeasurableConstSMul`)" },
   { phrase := phrase!"semicartesian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 125))),
     doc := "of a category: monoidal, with a terminal object as unit (Mathlib `CategoryTheory.SemiCartesianMonoidalCategory`)" },
   { phrase := phrase!"right rigid", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 126))),
@@ -4724,6 +4760,66 @@ def nouns : List Noun := [
     doc := "a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"pairwise related by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT RP (fun _ => tt) fun r => lamT SP (fun _ => tt) fun a => k2 (C0 + 164) a r,
+    doc := "of a subset and a relation on the type: every two different elements of the set are related (Mathlib `Set.Pairwise`)" },
+  { phrase := phrase!"relation-bounded by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT RP (fun _ => tt) fun r => lamT SP (fun _ => tt) fun a => k2 (C0 + 165) a r,
+    doc := "of a subset and a relation on the type: some element is related to by every element of the set (Mathlib `Set.Bounded`)" },
+  { phrase := phrase!"relation-unbounded by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT RP (fun _ => tt) fun r => lamT SP (fun _ => tt) fun a => k2 (C0 + 166) a r,
+    doc := "of a subset and a relation on the type: for every element some element of the set is not related to it (Mathlib `Set.Unbounded`)" },
+  { phrase := phrase!"well-founded for $v$", prenominal := false, ty := SP,
+    pred := close <| lamT RP (fun _ => tt) fun r => lamT SP (fun _ => tt) fun a => k2 (C0 + 167) a r,
+    doc := "of a subset and a relation on the type: the relation is well-founded on the set (Mathlib `Set.WellFoundedOn`)" },
+  { phrase := phrase!"partially well-ordered for $v$", prenominal := false, ty := SP,
+    pred := close <| lamT RP (fun _ => tt) fun r => lamT SP (fun _ => tt) fun a => k2 (C0 + 168) a r,
+    doc := "of a subset and a relation on the type: every sequence in the set has two terms, the earlier related to the later (Mathlib `Set.PartiallyWellOrderedOn`)" },
+  { phrase := phrase!"semiconjugating $v$ to $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun a => app (k2 (C0 + 169) a x) y,
+    doc := "of three elements: `a x = y a` (Mathlib `SemiconjBy`)" },
+  { phrase := phrase!"additively semiconjugating $v$ to $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun a => app (k2 (C0 + 170) a x) y,
+    doc := "of three elements: `a + x = y + a` (Mathlib `AddSemiconjBy`)" },
+  { phrase := phrase!"semiconjugating the map $v$ to the map $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P ⟶ P) (fun _ => tt) fun ga => lamT (Q ⟶ Q) (fun _ => tt) fun gb => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 172) f ga) gb,
+    doc := "of a map and a map of each of its two types to itself: `f (g x) = h (f x)` for every `x` (Mathlib `Function.Semiconj`)" },
+  { phrase := phrase!"upper hemicontinuous", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun f => app (kk (C0 + 173)) f,
+    doc := "of a set-valued map between topological spaces: the points whose value lies in a given open set are a neighbourhood of each of them (Mathlib `UpperHemicontinuous`)" },
+  { phrase := phrase!"upper hemicontinuous at $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT (P ⟶ SQ) (fun _ => tt) fun f => app2 (kk (C0 + 174)) f x,
+    doc := "of a set-valued map between topological spaces and a point: the points whose value lies in a given open set are a neighbourhood of each of them (Mathlib `UpperHemicontinuousAt`)" },
+  { phrase := phrase!"upper hemicontinuous on $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT (P ⟶ SQ) (fun _ => tt) fun f => app2 (kk (C0 + 175)) f a,
+    doc := "of a set-valued map between topological spaces and a set: hemicontinuous along the set at each of its points (Mathlib `UpperHemicontinuousOn`)" },
+  { phrase := phrase!"upper hemicontinuous at $v$ within $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT (P ⟶ SQ) (fun _ => tt) fun f => app (app2 (kk (C0 + 176)) f a) x,
+    doc := "of a set-valued map between topological spaces, a set and a point: hemicontinuous at the point along the set (Mathlib `UpperHemicontinuousWithinAt`)" },
+  { phrase := phrase!"lower hemicontinuous", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun f => app (kk (C0 + 177)) f,
+    doc := "of a set-valued map between topological spaces: the points whose value meets a given open set are a neighbourhood of each of them (Mathlib `LowerHemicontinuous`)" },
+  { phrase := phrase!"lower hemicontinuous at $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT (P ⟶ SQ) (fun _ => tt) fun f => app2 (kk (C0 + 178)) f x,
+    doc := "of a set-valued map between topological spaces and a point: the points whose value meets a given open set are a neighbourhood of each of them (Mathlib `LowerHemicontinuousAt`)" },
+  { phrase := phrase!"lower hemicontinuous on $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT (P ⟶ SQ) (fun _ => tt) fun f => app2 (kk (C0 + 179)) f a,
+    doc := "of a set-valued map between topological spaces and a set: hemicontinuous along the set at each of its points (Mathlib `LowerHemicontinuousOn`)" },
+  { phrase := phrase!"lower hemicontinuous at $v$ within $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT (P ⟶ SQ) (fun _ => tt) fun f => app (app2 (kk (C0 + 180)) f a) x,
+    doc := "of a set-valued map between topological spaces, a set and a point: hemicontinuous at the point along the set (Mathlib `LowerHemicontinuousWithinAt`)" },
+  { phrase := phrase!"monovarying along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun g => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 183) [P, Q, .par 2])) f g,
+    doc := "of two maps from one type into preordered sets: `g i < g j` gives `f i ≤ f j` (Mathlib `Monovary`)" },
+  { phrase := phrase!"antivarying along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun g => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 184) [P, Q, .par 2])) f g,
+    doc := "of two maps from one type into preordered sets: `g i < g j` gives `f j ≤ f i` (Mathlib `Antivary`)" },
+  { phrase := phrase!"monovarying along $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 185) [P, Q, .par 2])) f g) a,
+    doc := "of two maps from one type into preordered sets and a set of indices: `g i < g j` gives `f i ≤ f j` for indices of the set (Mathlib `MonovaryOn`)" },
+  { phrase := phrase!"antivarying along $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 186) [P, Q, .par 2])) f g) a,
+    doc := "of two maps from one type into preordered sets and a set of indices: `g i < g j` gives `f j ≤ f i` for indices of the set (Mathlib `AntivaryOn`)" },
   { phrase := phrase!"sup-independent on the finite set $v$", prenominal := false, ty := PQ,
     pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 157) f a,
     doc := "of a map into a lattice with a least element and a finite set of indices: each value is disjoint from the supremum of the values at the other indices of every part of the set (Mathlib `Finset.SupIndep`)" },
@@ -4916,6 +5012,10 @@ def mods : List Modifier := [
     doc := "of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`)" }]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"multiplicative absolute value of $v$", ty := P ⟶ P, value := .constAt (C0 + 181) [P],
+    doc := "of an element of a group with a lattice order: the join of the element and its inverse (Mathlib `mabs`)" },
+  { name := phrase!"logarithmic derivative of $v$ at $v$", ty := (P ⟶ P) ⟶ P ⟶ P, value := .constAt (C0 + 182) [P],
+    doc := "of a map of a nontrivially normed field to itself and a point: `f'(x) / f(x)` (Mathlib `logDeriv`)" },
   { name := phrase!"infimum of $v$ over the finite set $v$", ty := PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 152) [P, Q],
     doc := "of a map into a meet-semilattice with a greatest element and a finite set of indices: the greatest lower bound of the values, the greatest element where the set is empty (Mathlib `Finset.inf`)" },
   { name := phrase!"supremum of $v$ over the nonempty finite set $v$", ty := PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 153) [P, Q],

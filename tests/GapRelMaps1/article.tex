@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Sets with a relation, semiconjugation, commuting maps, hemicontinuous set-valued maps, translations of actions, two maps from one type.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Relations on sets, maps of a set, set-valued maps}
+
+\begin{lemma}\label{setpairwiseof}
+Let $X$ be a set and let $\sim$ be a relation on $X$. Let $A\subseteq X$. If $A$ is pairwise related by $\sim$, then $A$ is pairwise related by $\sim$.
+\end{lemma}
+
+\begin{lemma}\label{setboundedof}
+Let $X$ be a set and let $\sim$ be a relation on $X$. Let $A\subseteq X$. If $A$ is relation-bounded by $\sim$, then $A$ is relation-bounded by $\sim$.
+\end{lemma}
+
+\begin{lemma}\label{setunboundedof}
+Let $X$ be a set and let $\sim$ be a relation on $X$. Let $A\subseteq X$. If $A$ is relation-unbounded by $\sim$, then $A$ is relation-unbounded by $\sim$.
+\end{lemma}
+
+\begin{lemma}\label{setwellfoundedonof}
+Let $X$ be a set and let $\sim$ be a relation on $X$. Let $A\subseteq X$. If $A$ is well-founded for $\sim$, then $A$ is well-founded for $\sim$.
+\end{lemma}
+
+\begin{lemma}\label{setpwoonof}
+Let $X$ be a set and let $\sim$ be a relation on $X$. Let $A\subseteq X$. If $A$ is partially well-ordered for $\sim$, then $A$ is partially well-ordered for $\sim$.
+\end{lemma}
+
+\begin{lemma}\label{semiconjbyof}
+Let $M$ be a monoid and let $a,x,y\in M$. If $a$ is semiconjugating $x$ to $y$, then $a$ is semiconjugating $x$ to $y$.
+\end{lemma}
+
+\begin{lemma}\label{addsemiconjbyof}
+Let $M$ be an additive monoid and let $a,x,y\in M$. If $a$ is additively semiconjugating $x$ to $y$, then $a$ is additively semiconjugating $x$ to $y$.
+\end{lemma}
+
+\begin{lemma}\label{funcommute}
+Let $M$ be a monoid and let $a,x,y\in M$. If $a$ is semiconjugating $x$ to $y$, then $a x=y a$.
+\end{lemma}
+
+\begin{lemma}\label{funsemiconj}
+Let $X$ and $Y$ be sets. Let $f\colon X\to Y$, $g\colon X\to X$ and $h\colon Y\to Y$ be maps. Let $x\in X$. If $f$ is semiconjugating the map $g$ to the map $h$, then $f(g(x))=h(f(x))$.
+\end{lemma}
+
+\begin{lemma}\label{upperhemiof}
+Let $X$ and $Y$ be topological spaces and let $(F_x)_{x\in X}$ be a family of subsets of $Y$. If $F$ is upper hemicontinuous, then $F$ is upper hemicontinuous.
+\end{lemma}
+
+\begin{lemma}\label{upperhemiatof}
+Let $X$ and $Y$ be topological spaces and let $(F_x)_{x\in X}$ be a family of subsets of $Y$. Let $a\in X$. If $F$ is upper hemicontinuous at $a$, then $F$ is upper hemicontinuous at $a$.
+\end{lemma}
+
+\begin{lemma}\label{upperhemionof}
+Let $X$ and $Y$ be topological spaces and let $(F_x)_{x\in X}$ be a family of subsets of $Y$. Let $A\subseteq X$. If $F$ is upper hemicontinuous on $A$, then $F$ is upper hemicontinuous on $A$.
+\end{lemma}
+
+\begin{lemma}\label{upperhemiwithinatof}
+Let $X$ and $Y$ be topological spaces and let $(F_x)_{x\in X}$ be a family of subsets of $Y$. Let $A\subseteq X$ and let $a\in X$. If $F$ is upper hemicontinuous at $a$ within $A$, then $F$ is upper hemicontinuous at $a$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{lowerhemiof}
+Let $X$ and $Y$ be topological spaces and let $(F_x)_{x\in X}$ be a family of subsets of $Y$. If $F$ is lower hemicontinuous, then $F$ is lower hemicontinuous.
+\end{lemma}
+
+\end{document}

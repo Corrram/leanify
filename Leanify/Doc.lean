@@ -5047,7 +5047,12 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     | some (.w a), some (.w b), some (.m [.id ix]) => if a == w!"indexed" && b == w!"by" then some (k, ix) else none
     | _, _, _ => none
   if let some (k, ix) := idxAt then
-    let some n := st0.tyVars.findIdx? (·.1 == ix) | fail E.finding (w!"the indices of a family are the elements of a set that the article binds (Let $I$ be a set): " ++ ix)
+    -- (the type of that name that the sentence has in scope: an earlier result may have bound
+    -- the same letter with other structures)
+    let inScope : Option Nat := (st0.envBinders ++ st0.fixed.map (·.2)).findSome? fun b =>
+      match b.ty with | .kind n => if b.name == ix then some n else none | _ => none
+    let lastNamed : Option Nat := (st0.tyVars.zipIdx.filter fun e => e.1.1 == ix).getLast?.map (·.2)
+    let some n := inScope <|> lastNamed | fail E.finding (w!"the indices of a family are the elements of a set that the article binds (Let $I$ be a set): " ++ ix)
     let np' := np.take k ++ np.drop (k + 3)
     -- (adjectives of the family before its noun: `a locally finite family of closed subsets`)
     let j := (List.range np'.length).find? fun j => match (np'[j]? : Option Chunk), (np'[j + 1]? : Option Chunk) with
