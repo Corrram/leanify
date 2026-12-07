@@ -434,3 +434,17 @@ Still open from the list, now within reach:
 - A class is bound after a class that gives one it needs (`a braided cartesian category`).
 - 73 rows done (tests/GapStructured1, GapStructured2, GapRelFam1, GapRelFam2).
 
+
+- Two maps one after the other (`f\colon X\to Y`, `g\colon Y\to Z`) have the entries for
+  three types at the three (`Elab.ensureMaps`): `exact before $g$`. A map of two arguments
+  is a family of maps: `jointly injective`, `jointly computable`,
+  `the joint image of $A$ and $B$ under $f$`. Computability is said of maps and subsets of
+  `primcodable set`s.
+- A set of finite subsets of a finite type is Mathlib's `Finset (Finset α)` through
+  `Leanify.Types.finsetsOf` and back through `setsOf`: `the shadow of $\mathcal{A}$`,
+  `the upper shadow`, `the shatterer`, `the slice of $\mathcal{A}$ at size $n$`,
+  `shattered by $\mathcal{A}$`.
+- An object that Mathlib defines from a proof (`Set.Nonempty.some`, `Function.surjInv`,
+  `Set.IsWF.min`, `Function.argminOn`, `ContractingWith.fixedPoint`) is an entry without the
+  proof: the object where the hypothesis holds and an arbitrary element of a nonempty type
+  where it fails.

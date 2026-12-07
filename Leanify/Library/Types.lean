@@ -5207,7 +5207,8 @@ def classes : List TyCon := [
   { name := w!"locally discrete bicategory", lean := w!"Leanify.Types.LocallyDiscreteBicategory", needs := [K0 + 10], prop := true },  -- K0 + 13
   { name := w!"left action category", lean := w!"CategoryTheory.MonoidalCategory.MonoidalLeftAction", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 14
   { name := w!"right action category", lean := w!"CategoryTheory.MonoidalCategory.MonoidalRightAction", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 15
-  { name := w!"enriched ordinary category", lean := w!"CategoryTheory.EnrichedOrdinaryCategory", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7] }  -- K0 + 16
+  { name := w!"enriched ordinary category", lean := w!"CategoryTheory.EnrichedOrdinaryCategory", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 16
+  { name := w!"primcodable type", lean := w!"Primcodable" }  -- K0 + 17
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
@@ -5301,10 +5302,45 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{MultipliableUniformlyOn}", w!"Leanify.Types.MultipliableUniformlyOnFamOf", [cls 11 (.par 2), cls 144 (.par 2)]),  -- C0 + 87
   ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ SQ ⟶ .prop, w!"\\operatorname{HasProdLocallyUniformlyOn}", w!"Leanify.Types.HasProdLocallyUniformlyOnFamOf", [cls 13 Q, cls 11 (.par 2), cls 144 (.par 2)]),  -- C0 + 88
   ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{HasProdLocallyUniformly}", w!"Leanify.Types.HasProdLocallyUniformlyFamOf", [cls 13 Q, cls 11 (.par 2), cls 144 (.par 2)]),  -- C0 + 89
-  ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{MultipliableLocallyUniformlyOn}", w!"Leanify.Types.MultipliableLocallyUniformlyOnFamOf", [cls 13 Q, cls 11 (.par 2), cls 144 (.par 2)])  -- C0 + 90
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{MultipliableLocallyUniformlyOn}", w!"Leanify.Types.MultipliableLocallyUniformlyOnFamOf", [cls 13 Q, cls 11 (.par 2), cls 144 (.par 2)]),  -- C0 + 90
+  (PQ ⟶ .prop, w!"\\operatorname{Primrec}", w!"Leanify.Types.PrimrecMapOf", [cls (K0 + 17), cls (K0 + 17) Q]),  -- C0 + 91
+  (PQ ⟶ .prop, w!"\\operatorname{Computable}", w!"Leanify.Types.ComputableMapOf", [cls (K0 + 17), cls (K0 + 17) Q]),  -- C0 + 92
+  (SP ⟶ .prop, w!"\\operatorname{PrimrecPred}", w!"Leanify.Types.PrimrecPredSetOf", [cls (K0 + 17)]),  -- C0 + 93
+  (SP ⟶ .prop, w!"\\operatorname{ComputablePred}", w!"Leanify.Types.ComputablePredSetOf", [cls (K0 + 17)]),  -- C0 + 94
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{Primrec₂}", w!"Leanify.Types.Primrec2FamOf", [cls (K0 + 17), cls (K0 + 17) Q, cls (K0 + 17) (.par 2)]),  -- C0 + 95
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{Computable₂}", w!"Leanify.Types.Computable2FamOf", [cls (K0 + 17), cls (K0 + 17) Q, cls (K0 + 17) (.par 2)]),  -- C0 + 96
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{PrimrecRel}", w!"Leanify.Types.PrimrecRelOf", [cls (K0 + 17), cls (K0 + 17) Q]),  -- C0 + 97
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{Injective2}", w!"Leanify.Types.Injective2FamOf", []),  -- C0 + 98
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ SP ⟶ SQ ⟶ (.par 2 ⟶ .prop), w!"\\operatorname{image2}", w!"Leanify.Types.image2FamOf", []),  -- C0 + 99
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{UniformContinuous₂}", w!"Leanify.Types.UniformContinuous2FamOf", [cls 144, cls 144 Q, cls 144 (.par 2)]),  -- C0 + 100
+  (PQ ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{Exact}", w!"Leanify.Types.ExactPairOf", [cls 7 (.par 2)]),  -- C0 + 101
+  (PQ ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{MulExact}", w!"Leanify.Types.MulExactPairOf", [cls 1 (.par 2)]),  -- C0 + 102
+  ((P ⟶ .real) ⟶ .real ⟶ P ⟶ .real, w!"\\operatorname{truncation}", w!"Leanify.Types.truncationOf", []),  -- C0 + 103
+  (SP ⟶ SP ⟶ .real, w!"\\operatorname{index}", w!"Leanify.Types.haarIndexOf", [cls 4]),  -- C0 + 104
+  (SP ⟶ SP ⟶ .real, w!"\\operatorname{index}", w!"Leanify.Types.haarAddIndexOf", [cls 168]),  -- C0 + 105
+  ((SP ⟶ .prop) ⟶ (SP ⟶ .prop), w!"\\operatorname{shadow}", w!"Leanify.Types.shadowOf", [cls 21]),  -- C0 + 106
+  ((SP ⟶ .prop) ⟶ (SP ⟶ .prop), w!"\\operatorname{upShadow}", w!"Leanify.Types.upShadowOf", [cls 21]),  -- C0 + 107
+  ((SP ⟶ .prop) ⟶ (SP ⟶ .prop), w!"\\operatorname{shatterer}", w!"Leanify.Types.shattererOf", [cls 21]),  -- C0 + 108
+  ((SP ⟶ .prop) ⟶ .real ⟶ (SP ⟶ .prop), w!"\\operatorname{slice}", w!"Leanify.Types.sliceOf", [cls 21]),  -- C0 + 109
+  ((SP ⟶ .prop) ⟶ P ⟶ (SP ⟶ .prop), w!"\\operatorname{memberSubfamily}", w!"Leanify.Types.memberSubfamilyOf", [cls 21]),  -- C0 + 110
+  ((SP ⟶ .prop) ⟶ P ⟶ (SP ⟶ .prop), w!"\\operatorname{nonMemberSubfamily}", w!"Leanify.Types.nonMemberSubfamilyOf", [cls 21]),  -- C0 + 111
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{Shatters}", w!"Leanify.Types.ShattersOf", [cls 21]),  -- C0 + 112
+  (.real ⟶ SP ⟶ (SP ⟶ .prop), w!"\\operatorname{powersetCard}", w!"Leanify.Types.powersetCardOf", []),  -- C0 + 113
+  (PQ ⟶ (P ⟶ .real) ⟶ SP ⟶ Q, w!"\\operatorname{centerMass}", w!"Leanify.Types.centerMassOf", [cls 26 Q, clsR 27 Q]),  -- C0 + 114
+  (PQ ⟶ SP ⟶ cls 180 Q, w!"\\operatorname{nodal}", w!"Leanify.Types.nodalOf", [cls 11 Q]),  -- C0 + 115
+  (GR ⟶ SP ⟶ SP ⟶ .real, w!"\\operatorname{edgeDensity}", w!"Leanify.Types.edgeDensityOf", []),  -- C0 + 116
+  (SP ⟶ P, w!"\\operatorname{some}", w!"Leanify.Types.someOfSet", [cls 20]),  -- C0 + 117
+  (SP ⟶ P, w!"\\operatorname{min}", w!"Leanify.Types.wfMinOf", [cls 32, cls 20]),  -- C0 + 118
+  (Q ⟶ PQ ⟶ P, w!"\\operatorname{surjInv}", w!"Leanify.Types.surjInvOf", [cls 20]),  -- C0 + 119
+  (PQ ⟶ SP ⟶ P, w!"\\operatorname{argminOn}", w!"Leanify.Types.argminOnOf", [cls 20, cls 31 Q, cls 141 Q]),  -- C0 + 120
+  ((P ⟶ P) ⟶ P, w!"\\operatorname{fixedPoint}", w!"Leanify.Types.contractionFixedPointOf", [cls 15, cls 29, cls 20]),  -- C0 + 121
+  (PQ ⟶ SQ, w!"\\operatorname{parallelepiped}", w!"Leanify.Types.parallelepipedOf", [cls 21, cls 26 Q, clsR 27 Q]),  -- C0 + 122
+  ((P ⟶ .real) ⟶ P ⟶ .real, w!"\\operatorname{seminormFromBounded}", w!"Leanify.Types.seminormFromBoundedOf", [cls 11]),  -- C0 + 123
+  (PQ ⟶ .real, w!"\\operatorname{hammingNorm}", w!"Leanify.Types.hammingNormOf", [cls 21, cls 7 Q])  -- C0 + 124
 ]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kind phrase!"primcodable set" phrase!"primcodable sets" [K0 + 17] "a type with an encoding of its elements by natural numbers whose decoding is primitive recursive (Mathlib `Primcodable`)",
   kind phrase!"bicategory" phrase!"bicategories" [K0 + 10] "objects, 1-morphisms between two objects that are the objects of a category, and composition that is associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.Bicategory`)",
   kindOver phrase!"left-acted category" phrase!"left-acted categories" [cls (SegA4.K0 + 3), clsOver (K0 + 14) Q] "over a monoidal category `V` of the article: a category with a left action `c ⊙ d` of the monoidal category, associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.MonoidalCategory.MonoidalLeftAction`)",
   kindOver phrase!"right-acted category" phrase!"right-acted categories" [cls (SegA4.K0 + 3), clsOver (K0 + 15) Q] "over a monoidal category `V` of the article: a category with a right action of the monoidal category, associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.MonoidalCategory.MonoidalRightAction`)",
@@ -5357,6 +5393,42 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"shattered by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun s => k2 (C0 + 112) c s,
+    doc := "of a subset of a finite type and a set of subsets: every subset of it is its intersection with a member (Mathlib `Finset.Shatters`)" },
+  { phrase := phrase!"primitive recursive", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => kk1 (C0 + 91) f,
+    doc := "of a map between primcodable types: through the encodings it is a primitive recursive function of natural numbers (Mathlib `Primrec`)" },
+  { phrase := phrase!"computable", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => kk1 (C0 + 92) f,
+    doc := "of a map between primcodable types: through the encodings it is a computable function of natural numbers (Mathlib `Computable`)" },
+  { phrase := phrase!"primitive recursively decidable", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun s => k1 (C0 + 93) s,
+    doc := "of a subset of a primcodable type: its indicator is primitive recursive (Mathlib `PrimrecPred`)" },
+  { phrase := phrase!"computably decidable", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun s => k1 (C0 + 94) s,
+    doc := "of a subset of a primcodable type: its indicator is computable (Mathlib `ComputablePred`)" },
+  { phrase := phrase!"jointly primitive recursive", prenominal := true, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 95) [P, Q, .par 2])) f,
+    doc := "of a map of two arguments between primcodable types, a family of maps: as a map of the pair of its two arguments it is primitive recursive (Mathlib `Primrec₂`)" },
+  { phrase := phrase!"jointly computable", prenominal := true, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 96) [P, Q, .par 2])) f,
+    doc := "of a map of two arguments between primcodable types, a family of maps: as a map of the pair of its two arguments it is computable (Mathlib `Computable₂`)" },
+  { phrase := phrase!"primitive recursively decidable as a relation", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => kk1 (C0 + 97) r,
+    doc := "of a relation between two primcodable types: its indicator on pairs is primitive recursive (Mathlib `PrimrecRel`)" },
+  { phrase := phrase!"jointly injective", prenominal := true, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 98) [P, Q, .par 2])) f,
+    doc := "of a map of two arguments, a family of maps: equal values are taken only at equal pairs of arguments (Mathlib `Function.Injective2`)" },
+  { phrase := phrase!"jointly uniformly continuous", prenominal := true, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 100) [P, Q, .par 2])) f,
+    doc := "of a map of two arguments between uniform spaces, a family of maps: uniformly continuous on the product (Mathlib `UniformContinuous₂`)" },
+  { phrase := phrase!"exact before $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 101) [P, Q, .par 2])) f g,
+    doc := "of two maps, the second from the target of the first: the image of the first is the set that the second takes to the neutral element (Mathlib `Function.Exact`)" },
+  { phrase := phrase!"multiplicatively exact before $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 102) [P, Q, .par 2])) f g,
+    doc := "of two maps, the second from the target of the first: the image of the first is the set that the second takes to the neutral element (Mathlib `Function.MulExact`)" },
   { phrase := phrase!"left-total", prenominal := true, ty := P ⟶ SQ,
     pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => kk1 (C0 + 53) r,
     doc := "of a relation between two types: every element of the first type is related to some element of the second (Mathlib `Relator.LeftTotal`)" },
@@ -5532,6 +5604,50 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"shadow of $v$", ty := (SP ⟶ .prop) ⟶ (SP ⟶ .prop), value := .constAt (C0 + 106) [P],
+    doc := "of a set of subsets of a finite type: the sets obtained from a member by removing one element (Mathlib `Finset.shadow`)" },
+  { name := phrase!"upper shadow of $v$", ty := (SP ⟶ .prop) ⟶ (SP ⟶ .prop), value := .constAt (C0 + 107) [P],
+    doc := "of a set of subsets of a finite type: the sets obtained from a member by adding one element (Mathlib `Finset.upShadow`)" },
+  { name := phrase!"shatterer of $v$", ty := (SP ⟶ .prop) ⟶ (SP ⟶ .prop), value := .constAt (C0 + 108) [P],
+    doc := "of a set of subsets of a finite type: the sets that it shatters (Mathlib `Finset.shatterer`)" },
+  { name := phrase!"slice of $v$ at size $v$", ty := (SP ⟶ .prop) ⟶ .real ⟶ (SP ⟶ .prop), value := .constAt (C0 + 109) [P],
+    doc := "of a set of subsets of a finite type and a natural number: the members with that many elements (Mathlib `Finset.slice`)" },
+  { name := phrase!"member subfamily of $v$ at $v$", ty := (SP ⟶ .prop) ⟶ P ⟶ (SP ⟶ .prop), value := .constAt (C0 + 110) [P],
+    doc := "of a set of subsets of a finite type and an element: the members that contain the element, with the element removed (Mathlib `Finset.memberSubfamily`)" },
+  { name := phrase!"excluding subfamily of $v$ at $v$", ty := (SP ⟶ .prop) ⟶ P ⟶ (SP ⟶ .prop), value := .constAt (C0 + 111) [P],
+    doc := "of a set of subsets of a finite type and an element: the members that do not contain the element (Mathlib `Finset.nonMemberSubfamily`)" },
+  { name := phrase!"system of subsets of size $v$ of the finite set $v$", ty := .real ⟶ SP ⟶ (SP ⟶ .prop), value := .constAt (C0 + 113) [P],
+    doc := "of a natural number and a finite subset: its subsets with that many elements (Mathlib `Finset.powersetCard`)" },
+  { name := phrase!"centre of mass of $v$ under the weights $v$ over the finite set $v$", ty := PQ ⟶ (P ⟶ .real) ⟶ SP ⟶ Q, value := .constAt (C0 + 114) [P, Q],
+    doc := "of a family of points of a real normed space, real weights and a finite set of indices: the sum of the weighted points divided by the sum of the weights (Mathlib `Finset.centerMass`)" },
+  { name := phrase!"nodal product of $v$ over the finite set $v$", ty := PQ ⟶ SP ⟶ cls 180 Q, value := .constAt (C0 + 115) [P, Q],
+    doc := "of a map into a commutative ring and a finite set of indices: the product of the `X - v i` over the set (Mathlib `Lagrange.nodal`)" },
+  { name := phrase!"edge density of $v$ between $v$ and $v$", ty := GR ⟶ SP ⟶ SP ⟶ .real, value := .constAt (C0 + 116) [P],
+    doc := "of a simple graph and two finite sets of vertices: the number of pairs of a vertex of each that are adjacent, divided by the number of all such pairs (Mathlib `SimpleGraph.edgeDensity`)" },
+  { name := phrase!"chosen element of the nonempty set $v$", ty := SP ⟶ P, value := .constAt (C0 + 117) [P],
+    doc := "of a nonempty subset: an element of it (Mathlib `Set.Nonempty.some`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails)" },
+  { name := phrase!"well-founded minimum of $v$", ty := SP ⟶ P, value := .constAt (C0 + 118) [P],
+    doc := "of a nonempty subset of a preordered set on which `<` is well-founded: a minimal element of it (Mathlib `Set.IsWF.min`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails)" },
+  { name := phrase!"chosen preimage of $v$ under the surjection $v$", ty := Q ⟶ PQ ⟶ P, value := .constAt (C0 + 119) [P, Q],
+    doc := "of a point and a surjective map: a point that the map takes to it (Mathlib `Function.surjInv`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails)" },
+  { name := phrase!"argmin of $v$ on the nonempty set $v$", ty := PQ ⟶ SP ⟶ P, value := .constAt (C0 + 120) [P, Q],
+    doc := "of a map into a well-founded ordered set and a nonempty set: a point of the set at which no value on the set is less (Mathlib `Function.argminOn`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails)" },
+  { name := phrase!"fixed point of the contraction $v$", ty := (P ⟶ P) ⟶ P, value := .constAt (C0 + 121) [P],
+    doc := "of a contracting map of a nonempty complete metric space to itself: its fixed point (Mathlib `ContractingWith.fixedPoint`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails)" },
+  { name := phrase!"parallelepiped of $v$", ty := PQ ⟶ SQ, value := .constAt (C0 + 122) [P, Q],
+    doc := "of a finite family of vectors of a real normed space: the sums of multiples of the vectors by numbers between `0` and `1` (Mathlib `parallelepiped`)" },
+  { name := phrase!"seminorm from the bounded function $v$ at $v$", ty := (P ⟶ .real) ⟶ P ⟶ .real, value := .constAt (C0 + 123) [P],
+    doc := "of a real function on a commutative ring and an element: the supremum of `f (x y) / f y` over `y` (Mathlib `seminormFromBounded'`)" },
+  { name := phrase!"hamming norm of $v$", ty := PQ ⟶ .real, value := .constAt (C0 + 124) [P, Q],
+    doc := "of a map from a finite type into a type with zero: the number of indices at which it is not zero (Mathlib `hammingNorm`, for maps into one type)" },
+  { name := phrase!"joint image of $v$ and $v$ under $v$", ty := SP ⟶ SQ ⟶ (P ⟶ (Q ⟶ .par 2)) ⟶ (.par 2 ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun s => lamT SQ (fun _ => tt) fun t => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 99) [P, Q, .par 2])) f s) t,
+    doc := "of two sets and a map of two arguments, a family of maps: the values at an element of the first and one of the second (Mathlib `Set.image2`)" },
+  { name := phrase!"truncation of $v$ at level $v$ at $v$", ty := (P ⟶ .real) ⟶ .real ⟶ P ⟶ .real, value := .constAt (C0 + 103) [P],
+    doc := "of a real function, a level `A` and a point: the value at the point where it is between `-A` and `A`, and `0` otherwise (Mathlib `ProbabilityTheory.truncation`)" },
+  { name := phrase!"covering index of $v$ by translates of $v$", ty := SP ⟶ SP ⟶ .real, value := .constAt (C0 + 104) [P],
+    doc := "of two subsets of a group: the least number of left translates of the second that cover the first (Mathlib `MeasureTheory.Measure.haar.index`)" },
+  { name := phrase!"additive covering index of $v$ by translates of $v$", ty := SP ⟶ SP ⟶ .real, value := .constAt (C0 + 105) [P],
+    doc := "of two subsets of a group: the least number of left translates of the second that cover the first (Mathlib `MeasureTheory.Measure.haar.addIndex`)" },
   { name := phrase!"upper polar of $v$ under $v$", ty := SP ⟶ (P ⟶ SQ) ⟶ SQ, value := close <| lamT SP (fun _ => tt) fun s => lamT (P ⟶ SQ) (fun _ => tt) fun r => kk2 (C0 + 59) r s,
     doc := "of a set of elements of the first type and a relation between two types: the elements of the second that every element of the set is related to (Mathlib `upperPolar`)" },
   { name := phrase!"lower polar of $v$ under $v$", ty := SQ ⟶ (P ⟶ SQ) ⟶ SP, value := close <| lamT SQ (fun _ => tt) fun t => lamT (P ⟶ SQ) (fun _ => tt) fun r => kk2 (C0 + 60) r t,

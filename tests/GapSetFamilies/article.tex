@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Shadows, shatterers and slices of a set of subsets of a finite type; elements that Mathlib chooses from a proof.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sets of finite sets and chosen elements}
+
+\begin{lemma}\label{shadow}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $\mathcal{B}$ be the shadow of $\mathcal{A}$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{upshadow}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $\mathcal{B}$ be the upper shadow of $\mathcal{A}$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{shatterer}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $\mathcal{B}$ be the shatterer of $\mathcal{A}$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{slice}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $n\ge0$ be an integer and let $\mathcal{B}$ be the slice of $\mathcal{A}$ at size $n$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{membersubfamilyof}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $a\in X$ and let $\mathcal{B}$ be the member subfamily of $\mathcal{A}$ at $a$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{nonmembersubfamilyof}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $a\in X$ and let $\mathcal{B}$ be the excluding subfamily of $\mathcal{A}$ at $a$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{shatters}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $A\subseteq X$. If $A$ is shattered by $\mathcal{A}$, then $A$ is shattered by $\mathcal{A}$.
+\end{lemma}
+
+\begin{lemma}\label{powersetcard}
+Let $X$ be a set and let $A\subseteq X$ be finite. Let $n\ge0$ be an integer and let $\mathcal{B}$ be the system of subsets of size $n$ of the finite set $A$. Then $A=A$.
+\end{lemma}
+
+\begin{lemma}\label{centermass}
+Let $I$ be a set and let $E$ be a real normed space. Let $z\colon I\to E$ and $w\colon I\to\mathbb{R}$ be maps and let $A\subseteq I$ be finite. Let $c$ be the centre of mass of $z$ under the weights $w$ over the finite set $A$. Then $c=c$.
+\end{lemma}
+
+\begin{lemma}\label{nodal}
+Let $I$ be a set and let $R$ be a commutative ring. Let $v\colon I\to R$ be a map and let $A\subseteq I$ be finite. Then the nodal product of $v$ over the finite set $A$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{edgedensity}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A\subseteq V$ be finite and let $B\subseteq V$ be finite. Let $d$ be the edge density of $G$ between $A$ and $B$. Then $0\le d$.
+\end{lemma}
+
+\begin{lemma}\label{someofset}
+Let $X$ be a nonempty set and let $A\subseteq X$. Let $y$ be the chosen element of the nonempty set $A$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{wfminof}
+Let $X$ be a nonempty preordered set and let $A\subseteq X$. Let $y$ be the well-founded minimum of $A$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{surjinvof}
+Let $X$ be a nonempty set, let $Y$ be a set and let $f\colon X\to Y$ be a surjective map. Let $b\in Y$. Let $y$ be the chosen preimage of $b$ under the surjection $f$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{argminonof}
+Let $X$ be a nonempty set, let $Y$ be a well-ordered set and let $f\colon X\to Y$ be a map. Let $A\subseteq X$. Let $y$ be the argmin of $f$ on the nonempty set $A$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{contractionfixedpointof}
+Let $X$ be a nonempty complete metric space and let $f\colon X\to X$ be a map. Let $y$ be the fixed point of the contraction $f$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{parallelepiped}
+Let $I$ be a finite set and let $E$ be a real normed space. Let $(v_i)_{i\in I}$ be a family of elements of $E$. Let $S$ be the parallelepiped of $v$. Then $S\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{seminormfrombounded}
+Let $R$ be a commutative ring and let $f\colon R\to\mathbb{R}$ be a map. Let $x\in R$ and let $y$ be the seminorm from the bounded function $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{hammingnorm}
+Let $I$ be a finite set and let $M$ be an additive monoid. Let $f\colon I\to M$ be a map and let $n$ be the hamming norm of $f$. Then $0\le n$.
+\end{lemma}
+
+\end{document}

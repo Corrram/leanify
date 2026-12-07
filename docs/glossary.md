@@ -2618,6 +2618,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | normed space | over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`) |
 | normalized gcd domain | a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`) |
 | normalized unique factorization domain | a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`) |
+| primcodable set | a type with an encoding of its elements by natural numbers whose decoding is primitive recursive (Mathlib `Primcodable`) |
 | bicategory | objects, 1-morphisms between two objects that are the objects of a category, and composition that is associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.Bicategory`) |
 | left-acted category | over a monoidal category `V` of the article: a category with a left action `c ⊙ d` of the monoidal category, associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.MonoidalCategory.MonoidalLeftAction`) |
 | right-acted category | over a monoidal category `V` of the article: a category with a right action of the monoidal category, associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.MonoidalCategory.MonoidalRightAction`) |
@@ -3908,6 +3909,18 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| shattered by $x$ | α → Prop | of a subset of a finite type and a set of subsets: every subset of it is its intersection with a member (Mathlib `Finset.Shatters`) |
+| primitive recursive | α → β | of a map between primcodable types: through the encodings it is a primitive recursive function of natural numbers (Mathlib `Primrec`) |
+| computable | α → β | of a map between primcodable types: through the encodings it is a computable function of natural numbers (Mathlib `Computable`) |
+| primitive recursively decidable | α → Prop | of a subset of a primcodable type: its indicator is primitive recursive (Mathlib `PrimrecPred`) |
+| computably decidable | α → Prop | of a subset of a primcodable type: its indicator is computable (Mathlib `ComputablePred`) |
+| jointly primitive recursive | α → β → γ | of a map of two arguments between primcodable types, a family of maps: as a map of the pair of its two arguments it is primitive recursive (Mathlib `Primrec₂`) |
+| jointly computable | α → β → γ | of a map of two arguments between primcodable types, a family of maps: as a map of the pair of its two arguments it is computable (Mathlib `Computable₂`) |
+| primitive recursively decidable as a relation | α → β → Prop | of a relation between two primcodable types: its indicator on pairs is primitive recursive (Mathlib `PrimrecRel`) |
+| jointly injective | α → β → γ | of a map of two arguments, a family of maps: equal values are taken only at equal pairs of arguments (Mathlib `Function.Injective2`) |
+| jointly uniformly continuous | α → β → γ | of a map of two arguments between uniform spaces, a family of maps: uniformly continuous on the product (Mathlib `UniformContinuous₂`) |
+| exact before $x$ | α → β | of two maps, the second from the target of the first: the image of the first is the set that the second takes to the neutral element (Mathlib `Function.Exact`) |
+| multiplicatively exact before $x$ | α → β | of two maps, the second from the target of the first: the image of the first is the set that the second takes to the neutral element (Mathlib `Function.MulExact`) |
 | left-total | α → β → Prop | of a relation between two types: every element of the first type is related to some element of the second (Mathlib `Relator.LeftTotal`) |
 | right-total | α → β → Prop | of a relation between two types: every element of the second type is related to by some element of the first (Mathlib `Relator.RightTotal`) |
 | bitotal | α → β → Prop | of a relation between two types: left-total and right-total (Mathlib `Relator.BiTotal`) |
@@ -4339,6 +4352,28 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| shadow of $a$ | ((α → Prop) → Prop) → (α → Prop) → Prop | of a set of subsets of a finite type: the sets obtained from a member by removing one element (Mathlib `Finset.shadow`) |
+| upper shadow of $a$ | ((α → Prop) → Prop) → (α → Prop) → Prop | of a set of subsets of a finite type: the sets obtained from a member by adding one element (Mathlib `Finset.upShadow`) |
+| shatterer of $a$ | ((α → Prop) → Prop) → (α → Prop) → Prop | of a set of subsets of a finite type: the sets that it shatters (Mathlib `Finset.shatterer`) |
+| slice of $a$ at size $b$ | ((α → Prop) → Prop) → ℝ → (α → Prop) → Prop | of a set of subsets of a finite type and a natural number: the members with that many elements (Mathlib `Finset.slice`) |
+| member subfamily of $a$ at $b$ | ((α → Prop) → Prop) → α → (α → Prop) → Prop | of a set of subsets of a finite type and an element: the members that contain the element, with the element removed (Mathlib `Finset.memberSubfamily`) |
+| excluding subfamily of $a$ at $b$ | ((α → Prop) → Prop) → α → (α → Prop) → Prop | of a set of subsets of a finite type and an element: the members that do not contain the element (Mathlib `Finset.nonMemberSubfamily`) |
+| system of subsets of size $a$ of the finite set $b$ | ℝ → (α → Prop) → (α → Prop) → Prop | of a natural number and a finite subset: its subsets with that many elements (Mathlib `Finset.powersetCard`) |
+| centre of mass of $a$ under the weights $b$ over the finite set $c$ | (α → β) → (α → ℝ) → (α → Prop) → β | of a family of points of a real normed space, real weights and a finite set of indices: the sum of the weighted points divided by the sum of the weights (Mathlib `Finset.centerMass`) |
+| nodal product of $a$ over the finite set $b$ | (α → β) → (α → Prop) → Polynomial β | of a map into a commutative ring and a finite set of indices: the product of the `X - v i` over the set (Mathlib `Lagrange.nodal`) |
+| edge density of $a$ between $b$ and $c$ | SimpleGraph α → (α → Prop) → (α → Prop) → ℝ | of a simple graph and two finite sets of vertices: the number of pairs of a vertex of each that are adjacent, divided by the number of all such pairs (Mathlib `SimpleGraph.edgeDensity`) |
+| chosen element of the nonempty set $a$ | (α → Prop) → α | of a nonempty subset: an element of it (Mathlib `Set.Nonempty.some`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails) |
+| well-founded minimum of $a$ | (α → Prop) → α | of a nonempty subset of a preordered set on which `<` is well-founded: a minimal element of it (Mathlib `Set.IsWF.min`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails) |
+| chosen preimage of $a$ under the surjection $b$ | β → (α → β) → α | of a point and a surjective map: a point that the map takes to it (Mathlib `Function.surjInv`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails) |
+| argmin of $a$ on the nonempty set $b$ | (α → β) → (α → Prop) → α | of a map into a well-founded ordered set and a nonempty set: a point of the set at which no value on the set is less (Mathlib `Function.argminOn`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails) |
+| fixed point of the contraction $a$ | (α → α) → α | of a contracting map of a nonempty complete metric space to itself: its fixed point (Mathlib `ContractingWith.fixedPoint`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails) |
+| parallelepiped of $a$ | (α → β) → β → Prop | of a finite family of vectors of a real normed space: the sums of multiples of the vectors by numbers between `0` and `1` (Mathlib `parallelepiped`) |
+| seminorm from the bounded function $a$ at $b$ | (α → ℝ) → α → ℝ | of a real function on a commutative ring and an element: the supremum of `f (x y) / f y` over `y` (Mathlib `seminormFromBounded'`) |
+| hamming norm of $a$ | (α → β) → ℝ | of a map from a finite type into a type with zero: the number of indices at which it is not zero (Mathlib `hammingNorm`, for maps into one type) |
+| joint image of $a$ and $b$ under $c$ | (α → Prop) → (β → Prop) → (α → β → γ) → γ → Prop | of two sets and a map of two arguments, a family of maps: the values at an element of the first and one of the second (Mathlib `Set.image2`) |
+| truncation of $a$ at level $b$ at $c$ | (α → ℝ) → ℝ → α → ℝ | of a real function, a level `A` and a point: the value at the point where it is between `-A` and `A`, and `0` otherwise (Mathlib `ProbabilityTheory.truncation`) |
+| covering index of $a$ by translates of $b$ | (α → Prop) → (α → Prop) → ℝ | of two subsets of a group: the least number of left translates of the second that cover the first (Mathlib `MeasureTheory.Measure.haar.index`) |
+| additive covering index of $a$ by translates of $b$ | (α → Prop) → (α → Prop) → ℝ | of two subsets of a group: the least number of left translates of the second that cover the first (Mathlib `MeasureTheory.Measure.haar.addIndex`) |
 | upper polar of $a$ under $b$ | (α → Prop) → (α → β → Prop) → β → Prop | of a set of elements of the first type and a relation between two types: the elements of the second that every element of the set is related to (Mathlib `upperPolar`) |
 | lower polar of $a$ under $b$ | (β → Prop) → (α → β → Prop) → α → Prop | of a set of elements of the second type and a relation between two types: the elements of the first that are related to every element of the set (Mathlib `lowerPolar`) |
 | moved set of $a$ | (α → α) → α → Prop | of a bijection of a finite type: the points that it does not fix (Mathlib `Equiv.Perm.support`) |
@@ -5269,6 +5304,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | left action category | `CategoryTheory.MonoidalCategory.MonoidalLeftAction` |  |  |
 | right action category | `CategoryTheory.MonoidalCategory.MonoidalRightAction` |  |  |
 | enriched ordinary category | `CategoryTheory.EnrichedOrdinaryCategory` |  |  |
+| primcodable type | `Primcodable` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

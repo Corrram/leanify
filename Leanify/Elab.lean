@@ -947,6 +947,17 @@ def ensureMaps (t : Ty) : M Unit := do
   let V := others.foldl (fun (V : Vocab) c =>
     let cl := V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c
     (V.instancesFor [a, b, c] cl).instancesFor [a, c, b] cl) V
+  -- (two maps one after the other, `$f\colon X\to Y$` and `$g\colon Y\to Z$`: the entries
+  -- about a map that name a map from its target are read with the target of that map as the
+  -- third type, `$f$ is exact before $g$`)
+  let after := ((st.tyMaps.filter fun e => e.2.1 == b && e.2.2 != a && e.2.2 != b).map (·.2.2)).eraseDups.filter fun c =>
+    !common.contains c && !others.contains c
+  let V := after.foldl (fun (V : Vocab) c =>
+    V.instancesFor [a, b, c] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c)) V
+  let before := ((st.tyMaps.filter fun e => e.2.2 == a && e.2.1 != a && e.2.1 != b).map (·.2.1)).eraseDups.filter fun z =>
+    (match z with | .tvar _ => true | _ => false)
+  let V := before.foldl (fun (V : Vocab) z =>
+    V.instancesFor [z, a, b] (V.classesAt classes z ++ V.classesAt classes a ++ V.classesAt classes b)) V
   set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
 
 /-- A family of maps from `a` to `b` indexed by `i` is read (`Let $(f_i)_{i\in I}$ be a family

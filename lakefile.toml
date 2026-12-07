@@ -1767,6 +1767,18 @@ name = "GapRelFam2"
 srcDir = "tests"
 globs = ["GapRelFam2.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Computability, maps of two arguments, exact pairs of maps.
+name = "GapComputable"
+srcDir = "tests"
+globs = ["GapComputable.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of finite sets and chosen elements.
+name = "GapSetFamilies"
+srcDir = "tests"
+globs = ["GapSetFamilies.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

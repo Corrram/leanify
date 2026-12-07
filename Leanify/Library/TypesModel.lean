@@ -615,6 +615,24 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Combinatorics.SetFamily.Shadow
+import Mathlib.Combinatorics.SetFamily.Shatter
+import Mathlib.Combinatorics.SetFamily.Compression.Down
+import Mathlib.Data.Finset.Slice
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.Combinatorics.SimpleGraph.Density
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded
+import Mathlib.InformationTheory.Hamming
+import Mathlib.Computability.Primrec.Basic
+import Mathlib.Computability.RE
+import Mathlib.Computability.Partrec
+import Mathlib.Topology.UniformSpace.Basic
+import Mathlib.Algebra.Exact.Basic
+import Mathlib.Probability.StrongLaw
+import Mathlib.MeasureTheory.Measure.Haar.Basic
+import Mathlib.Data.Set.NAry
 import Mathlib.Logic.Relator
 import Mathlib.Order.Concept
 import Mathlib.GroupTheory.Perm.Cycle.Type
@@ -2501,6 +2519,59 @@ abbrev MultipliableUniformlyOnFamOf (ι X α : Type) [CommRing α] [UniformSpace
 abbrev HasProdLocallyUniformlyOnFamOf (ι X α : Type) [TopologicalSpace X] [CommRing α] [UniformSpace α] (F : ι → X → α) (g : X → α) (s : Set X) : Prop := HasProdLocallyUniformlyOn F g s
 abbrev HasProdLocallyUniformlyFamOf (ι X α : Type) [TopologicalSpace X] [CommRing α] [UniformSpace α] (F : ι → X → α) (g : X → α) : Prop := HasProdLocallyUniformly F g
 abbrev MultipliableLocallyUniformlyOnFamOf (ι X α : Type) [TopologicalSpace X] [CommRing α] [UniformSpace α] (F : ι → X → α) (s : Set X) : Prop := MultipliableLocallyUniformlyOn F s
+abbrev PrimrecMapOf {α β : Type} [Primcodable α] [Primcodable β] (f : α → β) : Prop := Primrec f
+abbrev ComputableMapOf {α β : Type} [Primcodable α] [Primcodable β] (f : α → β) : Prop := Computable f
+abbrev PrimrecPredSetOf {α : Type} [Primcodable α] (s : Set α) : Prop := PrimrecPred (· ∈ s)
+abbrev ComputablePredSetOf {α : Type} [Primcodable α] (s : Set α) : Prop := ComputablePred (· ∈ s)
+abbrev Primrec2FamOf (α β σ : Type) [Primcodable α] [Primcodable β] [Primcodable σ] (f : α → β → σ) : Prop := Primrec₂ f
+abbrev Computable2FamOf (α β σ : Type) [Primcodable α] [Primcodable β] [Primcodable σ] (f : α → β → σ) : Prop := Computable₂ f
+abbrev PrimrecRelOf {α β : Type} [Primcodable α] [Primcodable β] (r : α → β → Prop) : Prop := PrimrecRel r
+abbrev Injective2FamOf (α β γ : Type) (f : α → β → γ) : Prop := Function.Injective2 f
+abbrev image2FamOf (α β γ : Type) (f : α → β → γ) (s : Set α) (t : Set β) : Set γ := Set.image2 f s t
+abbrev UniformContinuous2FamOf (α β γ : Type) [UniformSpace α] [UniformSpace β] [UniformSpace γ] (f : α → β → γ) : Prop := UniformContinuous₂ f
+abbrev ExactPairOf (α β γ : Type) [Zero γ] (f : α → β) (g : β → γ) : Prop := Function.Exact f g
+abbrev MulExactPairOf (α β γ : Type) [One γ] (f : α → β) (g : β → γ) : Prop := Function.MulExact f g
+noncomputable abbrev truncationOf {α : Type} (f : α → ℝ) (A : ℝ) (x : α) : ℝ := ProbabilityTheory.truncation f A x
+noncomputable abbrev haarIndexOf {α : Type} [Group α] (K V : Set α) : ℝ := (MeasureTheory.Measure.haar.index K V : ℝ)
+noncomputable abbrev haarAddIndexOf {α : Type} [AddGroup α] (K V : Set α) : ℝ := (MeasureTheory.Measure.haar.addIndex K V : ℝ)
+/-- The finite set of the finite sets whose elements form a member of a set of subsets (empty where there are infinitely many): a set of finite subsets of an article as a `Finset (Finset α)` of Mathlib. -/
+noncomputable def finsetsOf {α : Type} (C : Set (Set α)) : Finset (Finset α) := finsetOf {t : Finset α | (t : Set α) ∈ C}
+/-- The set of subsets that the members of a finite set of finite sets are. -/
+def setsOf {α : Type} (F : Finset (Finset α)) : Set (Set α) := {s | ∃ t ∈ F, (t : Set α) = s}
+open Classical in
+noncomputable abbrev shadowOf {α : Type} [Finite α] (C : Set (Set α)) : Set (Set α) := letI := Fintype.ofFinite α; setsOf (Finset.shadow (finsetsOf C))
+open Classical in
+noncomputable abbrev upShadowOf {α : Type} [Finite α] (C : Set (Set α)) : Set (Set α) := letI := Fintype.ofFinite α; setsOf (Finset.upShadow (finsetsOf C))
+open Classical in
+noncomputable abbrev shattererOf {α : Type} [Finite α] (C : Set (Set α)) : Set (Set α) := letI := Fintype.ofFinite α; setsOf (Finset.shatterer (finsetsOf C))
+open Classical in
+noncomputable abbrev sliceOf {α : Type} [Finite α] (C : Set (Set α)) (n : ℝ) : Set (Set α) := letI := Fintype.ofFinite α; setsOf (Finset.slice (finsetsOf C) ⌊n⌋₊)
+open Classical in
+noncomputable abbrev memberSubfamilyOf {α : Type} [Finite α] (C : Set (Set α)) (a : α) : Set (Set α) := letI := Fintype.ofFinite α; setsOf (Finset.memberSubfamily a (finsetsOf C))
+open Classical in
+noncomputable abbrev nonMemberSubfamilyOf {α : Type} [Finite α] (C : Set (Set α)) (a : α) : Set (Set α) := letI := Fintype.ofFinite α; setsOf (Finset.nonMemberSubfamily a (finsetsOf C))
+open Classical in
+noncomputable abbrev ShattersOf {α : Type} [Finite α] (C : Set (Set α)) (s : Set α) : Prop := letI := Fintype.ofFinite α; Finset.Shatters (finsetsOf C) (finsetOf s)
+noncomputable abbrev powersetCardOf {α : Type} (n : ℝ) (s : Set α) : Set (Set α) := setsOf (Finset.powersetCard ⌊n⌋₊ (finsetOf s))
+noncomputable abbrev centerMassOf {ι E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (z : ι → E) (w : ι → ℝ) (s : Set ι) : E := (finsetOf s).centerMass w z
+noncomputable abbrev nodalOf {ι R : Type} [CommRing R] (v : ι → R) (s : Set ι) : Polynomial R := Lagrange.nodal (finsetOf s) v
+open Classical in
+noncomputable abbrev edgeDensityOf {α : Type} (G : SimpleGraph α) (s t : Set α) : ℝ := ((G.edgeDensity (finsetOf s) (finsetOf t) : ℚ) : ℝ)
+open Classical in
+noncomputable abbrev someOfSet {α : Type} [Nonempty α] (s : Set α) : α := if h : s.Nonempty then h.some else Classical.arbitrary α
+open Classical in
+noncomputable abbrev wfMinOf {α : Type} [Preorder α] [Nonempty α] (s : Set α) : α := if h : s.IsWF ∧ s.Nonempty then h.1.min h.2 else Classical.arbitrary α
+open Classical in
+noncomputable abbrev surjInvOf {α β : Type} [Nonempty α] (y : β) (f : α → β) : α := if h : Function.Surjective f then Function.surjInv h y else Classical.arbitrary α
+open Classical in
+noncomputable abbrev argminOnOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) (s : Set α) : α := if h : s.Nonempty then Function.argminOn f s h else Classical.arbitrary α
+open Classical in
+noncomputable abbrev contractionFixedPointOf {α : Type} [MetricSpace α] [CompleteSpace α] [Nonempty α] (f : α → α) : α := if h : ∃ K, ContractingWith K f then ContractingWith.fixedPoint f h.choose_spec else Classical.arbitrary α
+open Classical in
+noncomputable abbrev parallelepipedOf {ι E : Type} [Finite ι] [NormedAddCommGroup E] [NormedSpace ℝ E] (v : ι → E) : Set E := letI := Fintype.ofFinite ι; parallelepiped v
+noncomputable abbrev seminormFromBoundedOf {R : Type} [CommRing R] (f : R → ℝ) (x : R) : ℝ := seminormFromBounded' f x
+open Classical in
+noncomputable abbrev hammingNormOf {ι β : Type} [Finite ι] [Zero β] (f : ι → β) : ℝ := letI := Fintype.ofFinite ι; ((hammingNorm f : ℕ) : ℝ)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
