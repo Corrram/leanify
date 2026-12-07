@@ -1782,6 +1782,13 @@ example : ∀ {α : Type} {β : Type} [(AddCommMonoid α)] [(AddCommGroup β)], 
 example : ∀ {α : Type} {β : Type} [(AddCommGroup α)], ((α → β) → (α → (α → β))) := @Leanify.Types.translateOf
 example : ∀ {α : Type} {β : Type} [(AddGroup α)] [(CommRing β)] [(StarRing β)], ((α → β) → (α → β)) := @Leanify.Types.conjnegOf
 example : ∀ {α : Type} {β : Type} [(AddMonoid β)] [((AddAction β) α)], (β → (α → ℝ)) := @Leanify.Types.addPeriodOf
+example : ∀ {α : Type} {β : Type} [(Monoid α)] [(Monoid β)], ((α → β) → Prop) := @Leanify.Types.IsDvdSequenceOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(PseudoMetricSpace β)] [(PseudoMetricSpace γ)], ((α → β) → ((α → γ) → Prop)) := @Leanify.Types.SimilarFamOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(PseudoMetricSpace β)] [(PseudoMetricSpace γ)], ((α → β) → ((α → γ) → Prop)) := @Leanify.Types.CongruentFamOf
+example : ∀ {α : Type} , ((α → α) → (ℝ → (α → Prop))) := @Leanify.Types.ptsOfPeriodOf
+example : ∀ {α : Type} {β : Type} [(Group β)] [((MulAction β) α)], (β → ((α → Prop) → (α → Prop))) := @Leanify.Types.fixedByOf
+example : ∀ {α : Type} {β : Type} [(Group β)] [((MulAction β) α)], (ℝ → Prop) := @Leanify.Types.MultiplyPretransitiveOf
+example : ∀ {α : Type} [(NormedAddCommGroup α)] [((NormedSpace ℝ) α)], ((α → ℝ) → ((α → Prop) → (ℝ → Prop))) := @Leanify.Types.StrongConcaveOnOf
 example {α : Type}  : Type _ := Mul α
 example {α : Type}  : Type _ := One α
 example {α : Type} [One α] : α := 1

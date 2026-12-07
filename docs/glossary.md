@@ -3888,6 +3888,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| divisibility-preserving | α → β | of a map between monoids: `a ∣ b` gives `f a ∣ f b` (Mathlib `IsDvdSequence`) |
+| similar as a family to $x$ | α → β | of two families with the same indices in two pseudometric spaces: the distances between the members of the one are a fixed positive multiple of those of the other (Mathlib `Similar`) |
+| congruent as a family to $x$ | α → β | of two families with the same indices in two pseudometric spaces: the distances between the members of the one are those of the other (Mathlib `Congruent`) |
+| strongly concave on $x$ with modulus $a$ | α → ℝ | of a real function on a real normed space, a set and a number `m`: `f` plus `m/2` times the square of the norm is concave on the set (Mathlib `StrongConcaveOn s m f`) |
 | combination-preserving | α → β | of a map between real convex spaces: it takes convex combinations to convex combinations (Mathlib `Convexity.IsAffineMap ℝ`) |
 | star-shaped around $x$ | α → Prop | of a subset of a real convex space and a point: the convex combinations of the point with the points of the set are in the set (Mathlib `Convexity.IsStarConvexSet ℝ`) |
 | sl2-related to $x$ and $a$ | α | of three elements `h`, `e`, `f` of a Lie ring: `[e, f] = h`, `[h, e] = 2 e`, `[h, f] = -2 f`, and `e`, `f` are not zero (Mathlib `IsSl2Triple h e f`) |
@@ -4269,6 +4273,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| periodic point set of order $a$ of $b$ | ℝ → (α → α) → α → Prop | of a map of a type to itself and a natural number `n`: the points `x` with `f^n x = x` (Mathlib `Function.ptsOfPeriod`) |
+| fixed set of $a$ in $b$ | β → (α → Prop) → α → Prop | of an element of a group that acts on a set: the points that it fixes (Mathlib `MulAction.fixedBy`) |
 | convex combination of $a$ and $b$ with weight $c$ | α → α → ℝ → α | of two points of a real convex space and a weight `t` between `0` and `1`: the point with the weights `1 - t` and `t`; the first point for other `t` (Mathlib `Convexity.convexCombPair`) |
 | forward difference of $a$ with step $b$ at $c$ | (α → β) → α → α → β | of a map from an additive commutative monoid to an additive abelian group, a step and a point: `f (x + h) - f x` (Mathlib `fwdDiff`) |
 | translate of $a$ by $b$ at $c$ | (α → β) → α → α → β | of a map on an additive abelian group, an element and a point: `f (x - a)` (Mathlib `translate`) |

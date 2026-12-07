@@ -1737,6 +1737,12 @@ name = "GapUntried"
 srcDir = "tests"
 globs = ["GapUntried.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Divisibility sequences, similar families, periodic points, fixed sets.
+name = "GapMixed6"
+srcDir = "tests"
+globs = ["GapMixed6.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

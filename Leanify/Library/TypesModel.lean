@@ -615,6 +615,12 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Data.Nat.DvdSequence
+import Mathlib.Topology.MetricSpace.Similarity
+import Mathlib.Topology.MetricSpace.Congruence
+import Mathlib.Dynamics.PeriodicPts.Defs
+import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
+import Mathlib.Analysis.Convex.Strong
 import Mathlib.Geometry.Convex.ConvexSpace.Defs
 import Mathlib.Geometry.Convex.Star
 import Mathlib.Analysis.Convex.MetricSpace
@@ -2388,6 +2394,13 @@ abbrev fwdDiffOf {M G : Type} [AddCommMonoid M] [AddCommGroup G] (f : M → G) (
 abbrev translateOf {G α : Type} [AddCommGroup G] (f : G → α) (a x : G) : α := translate a f x
 abbrev conjnegOf {G R : Type} [AddGroup G] [CommRing R] [StarRing R] (f : G → R) (x : G) : R := conjneg f x
 noncomputable abbrev addPeriodOf {α β : Type} [AddMonoid β] [AddAction β α] (g : β) (x : α) : ℝ := (AddAction.period g x : ℝ)
+abbrev IsDvdSequenceOf {α β : Type} [Monoid α] [Monoid β] (f : α → β) : Prop := IsDvdSequence f
+abbrev SimilarFamOf (ι α β : Type) [PseudoMetricSpace α] [PseudoMetricSpace β] (v : ι → α) (w : ι → β) : Prop := Similar v w
+abbrev CongruentFamOf (ι α β : Type) [PseudoMetricSpace α] [PseudoMetricSpace β] (v : ι → α) (w : ι → β) : Prop := Congruent v w
+abbrev ptsOfPeriodOf {α : Type} (f : α → α) (n : ℝ) : Set α := Function.ptsOfPeriod f ⌊n⌋₊
+abbrev fixedByOf {α G : Type} [Group G] [MulAction G α] (g : G) (_ : Set α) : Set α := MulAction.fixedBy α g
+abbrev MultiplyPretransitiveOf (α G : Type) [Group G] [MulAction G α] (n : ℝ) : Prop := MulAction.IsMultiplyPretransitive G α ⌊n⌋₊
+abbrev StrongConcaveOnOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : E → ℝ) (s : Set E) (m : ℝ) : Prop := StrongConcaveOn s m f
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

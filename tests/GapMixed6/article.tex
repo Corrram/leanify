@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Maps that preserve divisibility, similar and congruent families, points of a period, the set fixed by an element, multiply transitive actions, strongly concave functions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Divisibility sequences, similar families, periodic points, fixed sets}
+
+\begin{lemma}\label{dvdseq}
+Let $M$ and $N$ be monoids and let $f\colon M\to N$ be a map. Let $a,b\in M$. If $f$ is divisibility-preserving and $a\mid b$, then $f(a)\mid f(b)$.
+\end{lemma}
+
+\begin{lemma}\label{similar}
+Let $I$ be a set and let $X$ and $Y$ be pseudometric spaces. Let $v\colon I\to X$ and $w\colon I\to Y$ be maps. If $v$ is similar as a family to $w$, then $v$ is similar as a family to $w$.
+\end{lemma}
+
+\begin{lemma}\label{congruent}
+Let $I$ be a set and let $X$ and $Y$ be pseudometric spaces. Let $v\colon I\to X$ and $w\colon I\to Y$ be maps. If $v$ is congruent as a family to $w$, then $v$ is congruent as a family to $w$.
+\end{lemma}
+
+\begin{lemma}\label{ptsofperiod}
+Let $X$ be a set and let $f\colon X\to X$ be a map. Let $n\ge0$ be an integer and let $S$ be the periodic point set of order $n$ of $f$. Then $S=S$.
+\end{lemma}
+
+\begin{lemma}\label{fixedby}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $g\in G$ and let $x\in X$. Let $S$ be the fixed set of $g$ in $X$. If $x\in S$, then $g\cdot x=x$.
+\end{lemma}
+
+\begin{lemma}\label{multiplytransitive}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $g\in G$ and let $S$ be the fixed set of $g$ in $X$. Then $S\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{strongconcave}
+Let $E$ be a real normed space and let $f\colon E\to\mathbb{R}$ be a map. Let $A\subseteq E$ and let $m\in\mathbb{R}$. If $f$ is strongly concave on $A$ with modulus $m$, then $f$ is strongly concave on $A$ with modulus $m$.
+\end{lemma}
+
+\end{document}

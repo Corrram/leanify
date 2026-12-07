@@ -5221,7 +5221,14 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ P ⟶ P ⟶ Q, w!"\\Delta", w!"Leanify.Types.fwdDiffOf", [cls 169, cls 24 Q]),  -- C0 + 14
   (PQ ⟶ P ⟶ P ⟶ Q, w!"\\tau", w!"Leanify.Types.translateOf", [cls 24]),  -- C0 + 15
   (PQ ⟶ P ⟶ Q, w!"\\operatorname{conjneg}", w!"Leanify.Types.conjnegOf", [cls 168, cls 11 Q, cls 93 Q]),  -- C0 + 16
-  (Q ⟶ P ⟶ .real, w!"\\operatorname{per}", w!"Leanify.Types.addPeriodOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q])  -- C0 + 17
+  (Q ⟶ P ⟶ .real, w!"\\operatorname{per}", w!"Leanify.Types.addPeriodOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 17
+  (PQ ⟶ .prop, w!"\\operatorname{IsDvdSequence}", w!"Leanify.Types.IsDvdSequenceOf", [cls 3, cls 3 Q]),  -- C0 + 18
+  (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{Similar}", w!"Leanify.Types.SimilarFamOf", [cls 197 Q, cls 197 (.par 2)]),  -- C0 + 19
+  (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{Congruent}", w!"Leanify.Types.CongruentFamOf", [cls 197 Q, cls 197 (.par 2)]),  -- C0 + 20
+  ((P ⟶ P) ⟶ .real ⟶ SP, w!"\\operatorname{ptsOfPeriod}", w!"Leanify.Types.ptsOfPeriodOf", []),  -- C0 + 21
+  (Q ⟶ SP ⟶ SP, w!"\\operatorname{fixedBy}", w!"Leanify.Types.fixedByOf", [cls 4 Q, clsOver 178 Q]),  -- C0 + 22
+  (.real ⟶ .prop, w!"\\operatorname{IsMultiplyPretransitive}", w!"Leanify.Types.MultiplyPretransitiveOf", [cls 4 Q, clsOver 178 Q]),  -- C0 + 23
+  ((P ⟶ .real) ⟶ SP ⟶ .real ⟶ .prop, w!"\\operatorname{StrongConcaveOn}", w!"Leanify.Types.StrongConcaveOnOf", [cls 26, clsR 27])  -- C0 + 24
 ]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
@@ -5257,6 +5264,18 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"divisibility-preserving", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => kk1 (C0 + 18) f,
+    doc := "of a map between monoids: `a ∣ b` gives `f a ∣ f b` (Mathlib `IsDvdSequence`)" },
+  { phrase := phrase!"similar as a family to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun w => lamT PQ (fun _ => tt) fun v => app2 (lift (.constAt (C0 + 19) [P, Q, .par 2])) v w,
+    doc := "of two families with the same indices in two pseudometric spaces: the distances between the members of the one are a fixed positive multiple of those of the other (Mathlib `Similar`)" },
+  { phrase := phrase!"congruent as a family to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun w => lamT PQ (fun _ => tt) fun v => app2 (lift (.constAt (C0 + 20) [P, Q, .par 2])) v w,
+    doc := "of two families with the same indices in two pseudometric spaces: the distances between the members of the one are those of the other (Mathlib `Congruent`)" },
+  { phrase := phrase!"strongly concave on $v$ with modulus $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT .real (fun _ => tt) fun m => lamT (P ⟶ .real) (fun _ => tt) fun f => app (k2 (C0 + 24) f a) m,
+    doc := "of a real function on a real normed space, a set and a number `m`: `f` plus `m/2` times the square of the norm is concave on the set (Mathlib `StrongConcaveOn s m f`)" },
   { phrase := phrase!"combination-preserving", prenominal := true, ty := PQ,
     pred := close <| lamT PQ (fun _ => tt) fun f => kk1 (C0 + 6) f,
     doc := "of a map between real convex spaces: it takes convex combinations to convex combinations (Mathlib `Convexity.IsAffineMap ℝ`)" },
@@ -5284,6 +5303,10 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"periodic point set of order $v$ of $v$", ty := .real ⟶ (P ⟶ P) ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT (P ⟶ P) (fun _ => tt) fun f => k2 (C0 + 21) f n,
+    doc := "of a map of a type to itself and a natural number `n`: the points `x` with `f^n x = x` (Mathlib `Function.ptsOfPeriod`)" },
+  { name := phrase!"fixed set of $v$ in $v$", ty := Q ⟶ SP ⟶ SP, value := .constAt (C0 + 22) [P, Q],
+    doc := "of an element of a group that acts on a set: the points that it fixes (Mathlib `MulAction.fixedBy`)" },
   { name := phrase!"convex combination of $v$ and $v$ with weight $v$", ty := P ⟶ P ⟶ .real ⟶ P, value := .constAt (C0 + 7) [P],
     doc := "of two points of a real convex space and a weight `t` between `0` and `1`: the point with the weights `1 - t` and `t`; the first point for other `t` (Mathlib `Convexity.convexCombPair`)" },
   { name := phrase!"forward difference of $v$ with step $v$ at $v$", ty := PQ ⟶ P ⟶ P ⟶ Q, value := .constAt (C0 + 14) [P, Q],
