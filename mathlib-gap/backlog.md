@@ -379,4 +379,15 @@ Still open from the list, now within reach:
   (classes over a second type, bound by a noun `… over $O$`); gradients on a real Hilbert
   space. A noun of types with `with` in it is not read (`graded order with …`): the nouns
   are `min-graded order`, `shifted category`.
+- The open segment was closed as `SegA4` (149 classes, 200 constants) and a new `SegA`
+  opened at `K0 = 830`, `C0 = 951`. An entry of the new segment that needs a class of the
+  closed one names it `SegA4.K0 + n` (a category is `SegA4.K0 + 3`).
+- Charted spaces, quivers, number parameters (tests/GapQuivers, 15 rows): `a charted space
+  $M$ over $H$`; `a quiver`, `thin`, `with reverse`, `arborescent`, `strongly connected`,
+  `reachable by a path from $a$`; `a commutative ring with bijective power map of exponent
+  $n$` (`PerfectRing R p`), the Fermat equation at an exponent. A modifier of a type with a
+  number is read in the binder, not as a predicate (`Let $R$ be a ring of …`), and its
+  phrase begins with `of` or `with`.
+- 49 rows about `Fin n` (tuples and their indices: `Fin.cons`, `Fin.succAbove`,
+  `Matrix.vecHead`, …) are `skip`: Lean's bookkeeping, no words of their own.
 

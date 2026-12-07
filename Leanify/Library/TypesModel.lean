@@ -615,6 +615,11 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Geometry.Manifold.ChartedSpace
+import Mathlib.Combinatorics.Quiver.Symmetric
+import Mathlib.Combinatorics.Quiver.ConnectedComponent
+import Mathlib.Combinatorics.Quiver.Arborescence
+import Mathlib.NumberTheory.FLT.Basic
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Order.Grade
 import Mathlib.CategoryTheory.Linear.Basic
@@ -2343,6 +2348,23 @@ abbrev HasGradientAtOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ 
 abbrev HasGradientWithinAtOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (g : F) (s : Set F) (x : F) : Prop := HasGradientWithinAt f g s x
 noncomputable abbrev gradientOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (x : F) : F := gradient f x
 noncomputable abbrev gradientWithinOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (s : Set F) (x : F) : F := gradientWithin f s x
+/-- A small quiver: arrows between two vertices are a type (Mathlib `Quiver`). -/
+class SmallQuiver (V : Type) extends Quiver.{1} V
+/-- A thin quiver, as a class (Mathlib's `Quiver.IsThin` is an abbreviation). -/
+class ThinQuiver (V : Type) [SmallQuiver V] : Prop where
+  out : Quiver.IsThin V
+/-- A strongly connected quiver, as a class. -/
+class StronglyConnectedQuiver (V : Type) [SmallQuiver V] : Prop where
+  out : Quiver.IsStronglyConnected V
+/-- A quiver with a path of positive length between every two vertices, as a class. -/
+class SStronglyConnectedQuiver (V : Type) [SmallQuiver V] : Prop where
+  out : Quiver.IsSStronglyConnected V
+abbrev QuiverReachableOf {V : Type} [SmallQuiver V] (a b : V) : Prop := Quiver.Reachable a b
+abbrev RootedConnectedOf {V : Type} [SmallQuiver V] (r : V) : Prop := Quiver.RootedConnected r
+abbrev quiverRootOf {V : Type} [SmallQuiver V] [Quiver.Arborescence V] (_ : Set V) : V := Quiver.root V
+abbrev PerfectRingOf (R : Type) [CommRing R] (n : ℝ) : Prop := PerfectRing R ⌊n⌋₊
+abbrev FLTWithOf (R : Type) [Ring R] (n : ℝ) : Prop := FermatLastTheoremWith R ⌊n⌋₊
+abbrev FLTWith1Of (R : Type) [CommRing R] (n : ℝ) : Prop := FermatLastTheoremWith' R ⌊n⌋₊
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

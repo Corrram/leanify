@@ -2618,6 +2618,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | normed space | over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`) |
 | normalized gcd domain | a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`) |
 | normalized unique factorization domain | a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`) |
+| charted space | over a topological space `H` of the article, the model space: a topological space with an atlas of charts into `H` (Mathlib `ChartedSpace H M`) |
+| quiver | a type of vertices with a type of arrows between every two (Mathlib `Quiver`) |
 
 | Adjective of such a noun | Meaning |
 | --- | --- |
@@ -3183,6 +3185,15 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | with continuous star | of a type with a star and a topology: `x ↦ x⋆` is continuous (Mathlib `ContinuousStar`) |
 | compatible through $x$ | of a module over a commutative ring and over an algebra over it: the scalars of the ring act through the algebra, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`) |
 | of commuting scalars over $x$ | of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`) |
+| thin | of a quiver: at most one arrow between every two vertices (Mathlib `Quiver.IsThin`) |
+| with reverse | of a quiver: every arrow has a chosen reverse arrow (Mathlib `Quiver.HasReverse`) |
+| with involutive reverse | of a quiver: every arrow has a reverse, and the reverse of the reverse is the arrow (Mathlib `Quiver.HasInvolutiveReverse`) |
+| arborescent | of a quiver: a root with exactly one path to every vertex (Mathlib `Quiver.Arborescence`) |
+| strongly connected | of a quiver: a path between every two vertices (Mathlib `Quiver.IsStronglyConnected`) |
+| strictly strongly connected | of a quiver: a path of positive length between every two vertices (Mathlib `Quiver.IsSStronglyConnected`) |
+| with bijective power map of exponent $x$ | of a commutative ring and a number `p`: `x ↦ x ^ p` is bijective (Mathlib `PerfectRing`) |
+| without solutions of the fermat equation of exponent $x$ | of a ring and a number `n`: `a ^ n + b ^ n ≠ c ^ n` for all nonzero `a`, `b`, `c` (Mathlib `FermatLastTheoremWith`) |
+| with only trivial solutions of the fermat equation of exponent $x$ | of a commutative ring and a number `n`: every solution of `a ^ n + b ^ n = c ^ n` with nonzero terms is a multiple of a solution in units (Mathlib `FermatLastTheoremWith'`) |
 
 The reading binds a type by itself with the words below (no article can write a word with `@`):
 
@@ -3444,6 +3455,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | pi-system | (α → Prop) → Prop | a set of subsets closed under intersections that are not empty (Mathlib `IsPiSystem`) |
 | semiring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set, is closed under intersections, and in which the difference of two members is a finite disjoint union of members (Mathlib `MeasureTheory.IsSetSemiring`) |
 | ring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`) |
+| connecting root | α | of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -3874,6 +3886,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| reachable by a path from $x$ | α | of two vertices of a quiver: there is a path from the second to the first (Mathlib `Quiver.Reachable`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -4247,6 +4260,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| root of the arborescence $a$ | (α → Prop) → α | of an arborescence: its root (Mathlib `Quiver.root`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -5145,6 +5159,14 @@ maps `α → β`, between two such types (or from one into the numbers):
 | linear category | `CategoryTheory.Linear` |  |  |
 | shifted category | `Leanify.Types.HasShiftBy` |  |  |
 | enriched category | `CategoryTheory.EnrichedCategory` |  |  |
+| charted space | `ChartedSpace` |  |  |
+| quiver | `Leanify.Types.SmallQuiver` |  |  |
+| thin quiver | `Leanify.Types.ThinQuiver` |  |  |
+| quiver with reverse | `Quiver.HasReverse` |  |  |
+| quiver with involutive reverse | `Quiver.HasInvolutiveReverse` | `Quiver.HasReverse` |  |
+| arborescence | `Quiver.Arborescence` |  |  |
+| strongly connected quiver | `Leanify.Types.StronglyConnectedQuiver` |  |  |
+| strictly strongly connected quiver | `Leanify.Types.SStronglyConnectedQuiver` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

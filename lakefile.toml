@@ -1725,6 +1725,12 @@ name = "GapGradients"
 srcDir = "tests"
 globs = ["GapGradients.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Charted spaces, quivers, parameters that are numbers.
+name = "GapQuivers"
+srcDir = "tests"
+globs = ["GapQuivers.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
