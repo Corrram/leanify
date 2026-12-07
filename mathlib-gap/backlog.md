@@ -298,3 +298,25 @@ Still open from the list, now within reach:
   (`Monovary`); classes with a number or an element as a parameter (`PerfectRing R p`,
   `IsLocalization.Away x S`); the continuous functional calculus (a predicate as a class
   argument); permutations and other bundled objects (`Equiv.Perm`); computability.
+
+# Indexed sorts: categories (branch `dependent-types`, 2026-12-07)
+
+- A sort may be indexed by terms: the morphisms of a category are one sort of the reader
+  (`ArrowsOf C`), and a binder of that sort with its guards (`withsource $X$ withtarget $Y$`,
+  constants of the roles `guard` and `guard2`) is translated to a binder at `X ⟶ Y`
+  (`Translate.guardType`). Constants of the role `indexed` (composition, `Mono`, `Epi`,
+  `IsIso`) take their implicit objects by unification (`Translate.applyArg`, `atTypes`).
+- `$f\colon X\to Y$` is read as a morphism where `X` and `Y` are elements of a type of the
+  article (`Doc.nounPhrase`); between sets and types it is a map as before.
+- The reader does not check sources and targets: `$g\circ f$` with the wrong ends is a Lean
+  error of the statement.
+- `$C$ has pullbacks` is `$C$ is with pullbacks` (`Notation.hasWith`: every `with …` word of
+  the vocabulary about a type).
+- A class whose fields are types is in `Type 1`: ModelsCheck states the classes at `Type _`.
+- 22 rows done (tests/GapCategories, tests/GapCategoryClasses). Next: objects built from
+  objects (products, biproducts, tensor), properties of objects (zero, projective, injective),
+  further classes, then functors (a sort `functor from $C$ to $D$` with its action on objects
+  and on morphisms) and natural transformations.
+- `Fin n`: the same mechanism would bind `i : Fin n` for `i\in\{0,\ldots,n-1\}`; its rows
+  are Lean's bookkeeping of indices and have no words of their own.
+

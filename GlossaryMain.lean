@@ -235,7 +235,11 @@ def modelsFile : List String :=
         | .fn a b => ok a && ok b
         | _ => true
       let t := V.consts[i]!
-      if !(named l && ok t) then none
+      -- (a constant of an indexed sort, whose Lean meaning has the indices as arguments of
+      -- its own: checked by the claims of its test article, not here)
+      if [w!"guard", w!"guard2", w!"indexed", w!"identity"].contains (V.constIncl.getD i []) then
+        (if named l then some s!"example := @{Codes.toString l}" else none)
+      else if !(named l && ok t) then none
       -- (a constant written for every type: for all types, with the classes it needs)
       -- (also a relation of types, whose type is a statement: its types are in its classes)
       else if (((V.constNeeds.lookup i).getD []).map parCount).foldl max (parCount t) > 0 then
@@ -272,7 +276,8 @@ def modelsFile : List String :=
         if x.args.any Ty.hasPar && !c.args.isEmpty && !(c.args.any Ty.hasPar) then at_ { x with args := c.args } else at_ x
       let needs := other ++ " ".intercalate (all.map fun g => "[" ++ ((V.tycons[g]?).map needAt).getD "" ++ "]")
       [if c.prop then "example {α : Type} " ++ needs ++ " : Prop := " ++ L
-       else "example {α : Type} " ++ needs ++ " : Type := " ++ L] ++
+       -- (a structure whose fields are types, a category with its morphisms, is in `Type 1`)
+       else "example {α : Type} " ++ needs ++ " : Type _ := " ++ L] ++
       -- (a property of a type is a class of Lean too: a statement binds it as an instance)
       (if c.prop then ["example {α : Type} " ++ needs ++ (if needs.isEmpty then "" else " ") ++ "[" ++ L ++ "] : True := trivial"] else []) ++
       -- (the binders of a structure of the class: what it needs, then itself)

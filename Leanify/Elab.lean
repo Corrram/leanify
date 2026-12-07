@@ -5594,6 +5594,18 @@ where
             let ps ← conds.mapM fun φ => propOf f ((n, it) :: sc) none φ
             let cond := conjAll ((ps.map (Tm.subst a 0)).filter (· != .tt))
             return (if cond == .tt then .app (.loc j) a else .guard cond (.app (.loc j) a), et)
+        -- `\mathrm{id}_X` of an object of a type with identities (the constant of the role
+        -- `identity`: the identity morphism of an object of a category)
+        if key == w!"id" || key == w!"\\mathrm{id}" || key == w!"\\operatorname{id}" || key == w!"\\mathrm{Id}" then
+          let V := (← get).vocab
+          if let some c := V.constIncl.findIdx? (· == w!"identity") then
+            let stI ← get
+            match ← tryCatch (some <$> term f sc none i) (fun _ => do set stI; pure none) with
+            | some (ti, tty) =>
+              if let .fn a r := (V.consts.getD c .prop).instPars [tty] then
+                if a == tty && !r.hasPar then return (.app (.constAt c [tty]) ti, r)
+              set stI
+            | none => pure ()
         -- `A_i` for a family `A` of the scope indexed by the elements of a type of the article
         -- (`Let $(A_i)_{i\in I}$ be a family of subsets of $X$`, `Let $A\colon I\to X$ be a
         -- map`): its member at the index `i`

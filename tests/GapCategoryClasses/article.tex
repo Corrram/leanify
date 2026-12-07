@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Structures and properties of a category: zero morphisms, preadditive, monoidal, abelian, and limits of the usual shapes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories with structure}
+
+\begin{lemma}\label{ab_kernels}
+Let $C$ be an abelian category. Then $C$ has kernels.
+\end{lemma}
+
+\begin{lemma}\label{ab_cokernels}
+Let $C$ be an abelian category. Then $C$ has cokernels.
+\end{lemma}
+
+\begin{lemma}\label{ab_biprod}
+Let $C$ be an abelian category. Then $C$ has finite biproducts.
+\end{lemma}
+
+\begin{lemma}\label{ab_binbiprod}
+Let $C$ be an abelian category. Then $C$ has binary biproducts.
+\end{lemma}
+
+\begin{lemma}\label{ab_zero}
+Let $C$ be an abelian category. Then $C$ has zero object.
+\end{lemma}
+
+\begin{lemma}\label{ab_pullbacks}
+Let $C$ be an abelian category. Then $C$ has pullbacks.
+\end{lemma}
+
+\begin{lemma}\label{ab_finlim}
+Let $C$ be an abelian category. Then $C$ has finite limits.
+\end{lemma}
+
+\begin{lemma}\label{lim_pullbacks}
+Let $C$ be a category with finite limits. Then $C$ has pullbacks.
+\end{lemma}
+
+\begin{lemma}\label{lim_equalizers}
+Let $C$ be a category with finite limits. Then $C$ has equalizers.
+\end{lemma}
+
+\begin{lemma}\label{lim_terminal}
+Let $C$ be a category with finite limits. Then $C$ has terminal object.
+\end{lemma}
+
+\begin{lemma}\label{lim_products}
+Let $C$ be a category with finite limits. Then $C$ has finite products.
+\end{lemma}
+
+\begin{lemma}\label{colim_pushouts}
+Let $C$ be a category with finite colimits. Then $C$ has pushouts.
+\end{lemma}
+
+\begin{lemma}\label{colim_coequalizers}
+Let $C$ be a category with finite colimits. Then $C$ has coequalizers.
+\end{lemma}
+
+\begin{lemma}\label{colim_initial}
+Let $C$ be a category with finite colimits. Then $C$ has initial object.
+\end{lemma}
+
+\begin{lemma}\label{colim_coproducts}
+Let $C$ be a category with finite colimits. Then $C$ has finite coproducts.
+\end{lemma}
+
+\begin{lemma}\label{terminal_filtered}
+Let $C$ be a category with terminal object. Then $C$ is filtered.
+\end{lemma}
+
+\begin{lemma}\label{initial_cofiltered}
+Let $C$ be a category with initial object. Then $C$ is cofiltered.
+\end{lemma}
+
+\begin{lemma}\label{pread_zero}
+Let $C$ be a preadditive category with kernels and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{monoidal_id}
+Let $C$ be a monoidal category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{zero_kernels}
+Let $C$ be a category with zero morphisms with finite biproducts. Then $C$ has binary biproducts.
+\end{lemma}
+
+\end{document}

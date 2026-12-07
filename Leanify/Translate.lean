@@ -209,9 +209,25 @@ def atTypes (what : MessageData) (e : Expr) (tys : List Expr) : MetaM Expr := do
         ty := b.instantiate1 a
         rest := more
       | [] => break
+    -- (an implicit argument that is no type, the objects `{X Y : C}` of a morphism `X ⟶ Y`:
+    -- found from the arguments that follow, `applyArg`)
+    else if bi.isImplicit && rest.isEmpty then
+      let m ← mkFreshExprMVar d
+      e := mkApp e m
+      ty := b.instantiate1 m
     else break
   unless rest.isEmpty do throwError "{what} takes fewer types than the claim gives it"
   instantiateMVars e
+
+/-- `f x`, where the type of `f` may wait for implicit arguments (`atTypes`): the type that
+`f` expects is the type of `x`, which fixes them. -/
+def applyArg (f x : Expr) : MetaM Expr := do
+  if !f.hasExprMVar then return mkApp f x
+  let fty ← whnf (← instantiateMVars (← inferType f))
+  if let .forallE _ d _ _ := fty then
+    unless ← isDefEq d (← inferType x) do
+      throwError "{f} is said of {x}, which is {← inferType x} and not {d}"
+  instantiateMVars (mkApp f x)
 
 /-- The Lean type of a core type. -/
 partial def tyExpr (C : Ctx) : Ty → MetaM Expr
@@ -447,7 +463,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
           if (← whnf (← inferType e)).isAppOfArity ``Prod 2 then
             let v ← mkAppM ``Prod.mk #[f'.appArg!, x']
             if ← isDefEq v e then return v
-      tidy (mkApp f' x')
+      tidy (← applyArg f' x')
   | .lam (.kind n) _ b => do
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkLambdaFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
@@ -535,6 +551,13 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
     if let some e ← structVar C ls ty b true then return e
+    -- (a variable of an indexed sort, `∀ f, IsHom f X Y → …`: bound at the type that its
+    -- guard names, `∀ f : X ⟶ Y, …`)
+    if let .imp p q := b then
+      if let some (T, others) ← guardType C ls p then
+        return ← withVar (C.varName ls.length) T fun v => do
+          let body ← if others.isEmpty then term C (v :: ls) q else term C (v :: ls) (.imp (Elab.conjAll others) q)
+          mkForallFVars #[v] body
     withVar (C.varName ls.length) (← tyExpr C ty) fun v => do
       mkForallFVars #[v] (← term C (v :: ls) b)
   | .ex (.kind n) b => do
@@ -543,6 +566,10 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
       mkAppM ``Exists #[body]
   | .ex ty b => do
     if let some e ← structVar C ls ty b false then return e
+    if let some (T, others) ← guardType C ls b then
+      return ← withVar (C.varName ls.length) T fun v => do
+        let body ← mkLambdaFVars #[v] (← term C (v :: ls) (Elab.conjAll others))
+        mkAppM ``Exists #[body]
     withVar (C.varName ls.length) (← tyExpr C ty) fun v => do
       let body ← mkLambdaFVars #[v] (← term C (v :: ls) b)
       mkAppM ``Exists #[body]
@@ -831,6 +858,28 @@ where
   ideal of a ring that is not commutative stays a set, since the theorem is about
   commutative rings. `all`: the variable is bound by `∀`, and `b` is an implication; else
   by `∃`, and `b` is a conjunction. -/
+  -- Hypotheses on the variable `loc 0` that hold the guards of an indexed sort (constants
+  -- with the roles `guard` and `guard2`, the source and the target of a morphism): the Lean
+  -- type that they name for the variable (`X ⟶ Y`, the Lean meaning of the guard at the
+  -- indices), and the other hypotheses.
+  guardType (C : Ctx) (ls : List Expr) (p : Tm) : TermElabM (Option (Expr × List Tm)) := do
+    let ps := parts p
+    let isGuard (role : Codes) (t : Tm) : Option (Nat × List Ty × Tm) := match t with
+      | .app (.app (.constAt i tys) (.loc 0)) a =>
+        if C.vocab.constIncl.getD i [] == role && Tm.shift 1 0 (Tm.subst (.num 0) 0 a) == a then
+          some (i, tys, Tm.subst (.num 0) 0 a)
+        else none
+      | _ => none
+    let some g1 := ps.find? (fun t => (isGuard w!"guard" t).isSome) | return none
+    let some g2 := ps.find? (fun t => (isGuard w!"guard2" t).isSome)
+      | throwError "a morphism is bound with its source and without its target"
+    let some (i, tys, x) := isGuard w!"guard" g1 | return none
+    let some (_, _, y) := isGuard w!"guard2" g2 | return none
+    let c ← leanConst s!"the sort of its constant {i}" (C.vocab.constLean.getD i [])
+    let fam ← atTypes m!"{c}" c (← tys.mapM fun t => tyExpr C t)
+    let T ← applyArg (← applyArg fam (← term C ls x)) (← term C ls y)
+    let T ← whnfR T
+    pure (some (T, ps.filter (fun t => t != g1 && t != g2)))
   structVar (C : Ctx) (ls : List Expr) (ty : Ty) (b : Tm) (all : Bool) : TermElabM (Option Expr) := do
     -- (a set, or a relation: `Equivalence r` is a `Setoid`)
     match ty with

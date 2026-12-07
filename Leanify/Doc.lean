@@ -693,6 +693,22 @@ def andOver : Nat → List PTok → List PTok
       else t :: andOver f ts
     | _ => t :: andOver f ts
 
+/-- `$C$ has pullbacks`: `$C$ is with pullbacks`, where `with pullbacks` is a word of the
+vocabulary about a type (a property or structure that the type has). -/
+def hasWith (withs : List (List Codes)) : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _ + 1, [] => []
+  | f + 1, t :: ts =>
+    let word (u : PTok) : Option Codes := if u.math then none else match u.tok with | .word w => some (Grammar.lower w) | _ => none
+    match ts with
+    | h :: rest =>
+      let ws := rest.map word
+      if t.tok == .mclose && (word h == some w!"has" || word h == some w!"have") &&
+          withs.any (fun p => !p.isEmpty && ws.take p.length == p.map some) then
+        t :: ⟨.word w!"is", h.pos, false⟩ :: ⟨.word w!"with", ((rest.head?.map (·.pos)).getD h.pos), false⟩ :: hasWith withs f rest
+      else t :: hasWith withs f ts
+    | _ => t :: hasWith withs f ts
+
 /-- `let $(A_i)_{i\in I}$ be a family of subsets of $X$`: `let $A$ be a family of subsets of $X$
 indexed by $I$`, which `nounPhrase` reads as a map of the elements of `I` (a family of the
 objects of the noun). -/
@@ -4987,6 +5003,37 @@ natural numbers whose terms `U_n` are each as the noun phrase says (its values e
 used). -/
 def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   let st0 ← get
+  -- a morphism with its source and target, `$f\colon X\to Y$` where `X` and `Y` are objects
+  -- (letters that are no types of the article): the noun with the two as its complements,
+  -- the guards of the indexed sort (`withsource $X$ withtarget $Y$`, words of the nouns of
+  -- morphisms alone)
+  let sigAt : Option (Nat × Codes × Codes × Codes) := (List.range np.length).findSome? fun k =>
+    match (np[k]? : Option Chunk) with
+    | some (.m [.id f, c, .id x, a, .id y]) =>
+      let colon := c == MTok.sym 58 || c == MTok.cmd w!"colon"
+      let arrow := a == MTok.cmd w!"to" || a == MTok.cmd w!"rightarrow"
+      -- (objects: variables of the article that are elements of a type of it)
+      let isObj (n : Codes) : Bool :=
+        ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && (match b.ty with | .tvar _ => true | _ => false)) ||
+        (match Elab.lookupLocal outer n with | some (_, .tvar _) => true | _ => false)
+      if colon && arrow && isObj x && isObj y then some (k, f, x, y) else none
+    | _ => none
+  if let some (k, f, x, y) := sigAt then
+    let plain := np.take k ++ [Chunk.m [.id f]] ++ np.drop (k + 1)
+    -- (`a monomorphism $f\colon X\to Y$`: a morphism from `X` to `Y`, of which the noun is said)
+    let kinds := [w!"monomorphism", w!"epimorphism", w!"isomorphism"]
+    let special := plain.any fun (c : Chunk) => match c with | .w w => kinds.contains w | _ => false
+    let asMorphism := plain.map fun (c : Chunk) => match c with
+      | .w w => if kinds.contains w then Chunk.w w!"morphism" else c
+      | _ => c
+    let b ← nounPhrase1 (asMorphism ++ [Chunk.w w!"withsource", .m [.id x], .w w!"withtarget", .m [.id y]]) outer
+    if !special then return b
+    let b2 ← nounPhrase1 plain outer
+    let pred : Option Tm := match b.pred, b2.pred with
+      | some p, some q => some (.lam b.ty .tt (Tm.mkAnd (Notation.headBeta 4 (.app (shift 1 0 p) (.loc 0))) (Notation.headBeta 4 (.app (shift 1 0 q) (.loc 0)))))
+      | some p, none => some p
+      | none, q => q
+    return ⟨b.name, b.ty, pred⟩
   -- a family of objects of a noun indexed by the elements of a set of the article (`Let
   -- $(A_i)_{i\in I}$ be a family of open subsets of $X$`, which `Notation.familyVars` writes
   -- `… indexed by $I$`): a map of the indices whose every value is such an object
@@ -12665,6 +12712,12 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let stdToks := Notation.rewriteWords Notation.standardWords (s.toks.length + 1) none s.toks
   let stdToks := Notation.familyVars stdToks
   let stdToks := Notation.andOver (stdToks.length + 1) stdToks
+  let withs : List (List Codes) := st0.vocab.generic.kindMods.filterMap fun (m : Modifier) =>
+    match m.phrase with
+    | .w w :: rest => if w == w!"with" && m.ty == .kind 0 && rest.all (fun i => match i with | .w _ => true | _ => false)
+        then some (rest.filterMap fun i => match i with | .w x => some x | _ => none) else none
+    | _ => none
+  let stdToks := Notation.hasWith withs (stdToks.length + 1) stdToks
   let stdToks := Notation.seqRanges (stdToks.length + 1) stdToks
   let stdToks := Notation.satisfiesForm (stdToks.length + 1) stdToks
   -- (`is called NAME whenever COND`: the condition of a definition, not a range)

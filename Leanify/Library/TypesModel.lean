@@ -618,6 +618,13 @@ import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.RingTheory.Radical.Basic
 import Mathlib.Order.WellFounded
+import Mathlib.CategoryTheory.EpiMono
+import Mathlib.CategoryTheory.Iso
+import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Monoidal.Category
+import Mathlib.CategoryTheory.Filtered.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
+import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 import Mathlib.Analysis.Meromorphic.Basic
 import Mathlib.Analysis.Calculus.DiffContOnCl
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -2035,6 +2042,18 @@ abbrev DiffContOnClOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommG
 abbrev LinIndepFam (ι M R : Type) [Ring R] [AddCommGroup M] [Module R M] (v : ι → M) : Prop := LinearIndependent R v
 abbrev LinIndepOnFam (ι M R : Type) [Ring R] [AddCommGroup M] [Module R M] (v : ι → M) (s : Set ι) : Prop := LinearIndepOn R v s
 abbrev addCommuteOf {α : Type} [Add α] (a b : α) : Prop := AddCommute a b
+/-- A small category (objects and morphisms in `Type`). -/
+class SmallCategory (C : Type) extends CategoryTheory.Category.{0, 0} C
+/-- The morphisms of a category as one type: the type of a morphism before its source and
+target are said. A claim binds a morphism at `HomOf C X Y`. -/
+def ArrowsOf (C : Type) [SmallCategory C] : Type := Σ X Y : C, (X ⟶ Y)
+/-- The sort of the morphisms from `X` to `Y`. -/
+abbrev HomOf (C : Type) [SmallCategory C] (X Y : C) : Type := X ⟶ Y
+abbrev compOf {C : Type} [SmallCategory C] {X Y Z : C} (g : Y ⟶ Z) (f : X ⟶ Y) : X ⟶ Z := CategoryTheory.CategoryStruct.comp f g
+abbrev idOf (C : Type) [SmallCategory C] (X : C) : X ⟶ X := CategoryTheory.CategoryStruct.id X
+abbrev MonoOf {C : Type} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Mono f
+abbrev EpiOf {C : Type} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Epi f
+abbrev IsIsoOf {C : Type} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsIso f
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

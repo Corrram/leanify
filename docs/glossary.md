@@ -2601,6 +2601,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | measurable action set | over a measurable group `G` of the article: a measurable space with an action of `G` that is measurable in each variable (Mathlib `MeasurableSMul G X`) |
 | jointly measurable action set | over a measurable group `G` of the article: `(g, x) ↦ g • x` is measurable (Mathlib `MeasurableSMul₂ G X`) |
 | rclike field | `RCLike field`: the real or the complex numbers, as a normed field with a star and the real numbers in it (Mathlib `RCLike`) |
+| category | a small category: its objects are the elements, its morphisms the sort `morphism from $X$ to $Y$` (Mathlib `CategoryTheory.Category`) |
 | topological star ring | a star ring with a topology (Mathlib `Ring`, `StarRing`, `TopologicalSpace`) |
 | measure space | a measurable space with a chosen measure, its volume (Mathlib `MeasureTheory.MeasureSpace`) |
 | normed space | over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`) |
@@ -3023,6 +3024,27 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | rclike | of a normed field: its structure is that of the real or of the complex numbers (Mathlib `IsRCLikeNormedField`) |
 | with absolutely homogeneous norm | of a real normed space: `‖r • x‖ = \|r\| ‖x‖` (Mathlib `NormSMulClass ℝ E`) |
 | with measurable constant quotients | of a group with a measurable structure: `x ↦ c / x` and `x ↦ x / c` are measurable for every `c` (Mathlib `MeasurableDiv`) |
+| with zero morphisms | of a category: a zero morphism between every two objects, which composition preserves (Mathlib `CategoryTheory.Limits.HasZeroMorphisms`) |
+| preadditive | of a category: the morphisms between two objects are an additive group and composition is biadditive (Mathlib `CategoryTheory.Preadditive`) |
+| monoidal | of a category: with a tensor product of objects and morphisms, a unit object, associators and unitors (Mathlib `CategoryTheory.MonoidalCategory`) |
+| abelian | of a category: preadditive with finite products, kernels and cokernels, in which every monomorphism and epimorphism is normal (Mathlib `CategoryTheory.Abelian`) |
+| with zero object | of a category: an object that is initial and terminal (Mathlib `CategoryTheory.Limits.HasZeroObject`) |
+| with pullbacks | of a category: every cospan has a pullback (Mathlib `CategoryTheory.Limits.HasPullbacks`) |
+| with pushouts | of a category: every span has a pushout (Mathlib `CategoryTheory.Limits.HasPushouts`) |
+| with initial object | of a category: an object with exactly one morphism to every object (Mathlib `CategoryTheory.Limits.HasInitial`) |
+| with terminal object | of a category: an object with exactly one morphism from every object (Mathlib `CategoryTheory.Limits.HasTerminal`) |
+| with finite products | of a category: every finite family of objects has a product (Mathlib `CategoryTheory.Limits.HasFiniteProducts`) |
+| with finite coproducts | of a category: every finite family of objects has a coproduct (Mathlib `CategoryTheory.Limits.HasFiniteCoproducts`) |
+| with finite limits | of a category: every diagram of a finite shape has a limit (Mathlib `CategoryTheory.Limits.HasFiniteLimits`) |
+| with finite colimits | of a category: every diagram of a finite shape has a colimit (Mathlib `CategoryTheory.Limits.HasFiniteColimits`) |
+| with equalizers | of a category: every two parallel morphisms have an equalizer (Mathlib `CategoryTheory.Limits.HasEqualizers`) |
+| with coequalizers | of a category: every two parallel morphisms have a coequalizer (Mathlib `CategoryTheory.Limits.HasCoequalizers`) |
+| with kernels | of a category: every morphism has a kernel (Mathlib `CategoryTheory.Limits.HasKernels`) |
+| with cokernels | of a category: every morphism has a cokernel (Mathlib `CategoryTheory.Limits.HasCokernels`) |
+| with binary biproducts | of a category: every two objects have a biproduct (Mathlib `CategoryTheory.Limits.HasBinaryBiproducts`) |
+| with finite biproducts | of a category: every finite family of objects has a biproduct (Mathlib `CategoryTheory.Limits.HasFiniteBiproducts`) |
+| filtered | of a category: nonempty, every two objects have a common target and every two parallel morphisms are equalized by a morphism (Mathlib `CategoryTheory.IsFiltered`) |
+| cofiltered | of a category: the opposite category is filtered (Mathlib `CategoryTheory.IsCofiltered`) |
 | with continuous translations | of a set with an action of a group: a topology in which every `x ↦ g • x` is continuous (Mathlib `ContinuousConstSMul G X`) |
 | with continuous star | of a type with a star and a topology: `x ↦ x⋆` is continuous (Mathlib `ContinuousStar`) |
 | compatible through $x$ | of a module over a commutative ring and over an algebra over it: the scalars of the ring act through the algebra, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`) |
@@ -3055,6 +3077,13 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | pair | `Leanify.Types.pairOf` |  |
 | product | `Leanify.Types.IsProductOf` | `Leanify.Types.prod_built` |
 | product structure | `Leanify.Types.IsProdTopology` | `Leanify.Types.prod_topology` |
+| guard | `Leanify.Types.HomOf` |  |
+| indexed | `Leanify.Types.compOf` |  |
+| identity | `Leanify.Types.idOf` |  |
+| indexed | `Leanify.Types.MonoOf` |  |
+| indexed | `Leanify.Types.EpiOf` |  |
+| indexed | `Leanify.Types.IsIsoOf` |  |
+| guard2 | `Leanify.Types.HomOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -3245,6 +3274,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | compact operator | α → β | from a space with a `0` to a topological space: some neighbourhood of `0` goes into a compact set (Mathlib `IsCompactOperator`) |
 | extreme subset | α → Prop | of a subset `A` of a real normed space: a subset `B` of it such that an open segment with ends in `A` that meets `B` has its ends in `B` (Mathlib `IsExtreme ℝ A B`) |
 | exposed point | α | of a subset of a real normed space: a point of it that some continuous linear form, on the subset, takes as its only maximum (Mathlib `Set.exposedPoints ℝ`) |
+| morphism | Leanify.Types.ArrowsOf α | of a category, between two of its objects: `Let $f\colon X\to Y$ be a morphism` (Mathlib `f : X ⟶ Y`) |
+| monomorphism | Leanify.Types.ArrowsOf α | of a morphism of a category (Mathlib `CategoryTheory.Mono`) |
+| epimorphism | Leanify.Types.ArrowsOf α | of a morphism of a category (Mathlib `CategoryTheory.Epi`) |
+| isomorphism | Leanify.Types.ArrowsOf α | of a morphism of a category (Mathlib `CategoryTheory.IsIso`) |
 | topological basis | (α → Prop) → Prop | a set of open subsets of a topological space such that every open set is a union of members (Mathlib `TopologicalSpace.IsTopologicalBasis`) |
 | pi-system | (α → Prop) → Prop | a set of subsets closed under intersections that are not empty (Mathlib `IsPiSystem`) |
 | semiring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set, is closed under intersections, and in which the difference of two members is a finite disjoint union of members (Mathlib `MeasureTheory.IsSetSemiring`) |
@@ -3933,6 +3966,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | period of $a$ under $b$ | α → β → ℝ | of a point of an action set under an element of the group: the least `n > 0` with `g^n • x = x`, `0` where there is none (Mathlib `MulAction.period g x`) |
 | chosen preimage of $a$ under $b$ in $c$ | β → (α → β) → (α → Prop) → α | of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`) |
 | chosen greatest common divisor of $a$ and $b$ | α → α → α | of two elements of a Bézout ring: a generator of the ideal that they span (Mathlib `IsBezout.gcd`) |
+| identity morphism of $a$ | α → Leanify.Types.ArrowsOf α | of an object of a category (Mathlib `𝟙 X`) |
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
@@ -3999,6 +4033,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $-$ | α | `x - y` |
 | $\operatorname{@tendsto}$ | α | `x_n\to a` for a sequence in a topological space and a point of it (Mathlib `Filter.Tendsto x atTop (nhds a)`) |
 | $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
+| $\circ$ | Leanify.Types.ArrowsOf α | `g\circ f` of morphisms of a category: first `f`, then `g` (Mathlib `f ≫ g`) |
 | $\operatorname{@dvd}$ | α | `a\mid b` in a monoid: `b = a c` for some `c` (Mathlib `Dvd.dvd`) |
 
 | Class | Lean | Gives | Numerals |
@@ -4687,6 +4722,29 @@ maps `α → β`, between two such types (or from one into the numbers):
 | measure space | `MeasureTheory.MeasureSpace` | `MeasurableSpace` |  |
 | continuous translations | `ContinuousConstSMul` |  |  |
 | continuous star | `ContinuousStar` |  |  |
+| category | `Leanify.Types.SmallCategory` |  |  |
+| morphism | `Leanify.Types.ArrowsOf` |  |  |
+| zero morphisms | `CategoryTheory.Limits.HasZeroMorphisms` |  |  |
+| preadditive category | `CategoryTheory.Preadditive` | `CategoryTheory.Limits.HasZeroMorphisms` |  |
+| monoidal category | `CategoryTheory.MonoidalCategory` |  |  |
+| abelian category | `CategoryTheory.Abelian` | `CategoryTheory.Preadditive`, `CategoryTheory.Limits.HasZeroMorphisms` |  |
+| zero object | `CategoryTheory.Limits.HasZeroObject` |  |  |
+| pullbacks | `CategoryTheory.Limits.HasPullbacks` |  |  |
+| pushouts | `CategoryTheory.Limits.HasPushouts` |  |  |
+| initial object | `CategoryTheory.Limits.HasInitial` |  |  |
+| terminal object | `CategoryTheory.Limits.HasTerminal` |  |  |
+| finite products | `CategoryTheory.Limits.HasFiniteProducts` |  |  |
+| finite coproducts | `CategoryTheory.Limits.HasFiniteCoproducts` |  |  |
+| finite limits | `CategoryTheory.Limits.HasFiniteLimits` |  |  |
+| finite colimits | `CategoryTheory.Limits.HasFiniteColimits` |  |  |
+| equalizers | `CategoryTheory.Limits.HasEqualizers` |  |  |
+| coequalizers | `CategoryTheory.Limits.HasCoequalizers` |  |  |
+| kernels | `CategoryTheory.Limits.HasKernels` |  |  |
+| cokernels | `CategoryTheory.Limits.HasCokernels` |  |  |
+| binary biproducts | `CategoryTheory.Limits.HasBinaryBiproducts` |  |  |
+| finite biproducts | `CategoryTheory.Limits.HasFiniteBiproducts` |  |  |
+| filtered category | `CategoryTheory.IsFiltered` |  |  |
+| cofiltered category | `CategoryTheory.IsCofiltered` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
