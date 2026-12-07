@@ -615,6 +615,12 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Order.Grade
+import Mathlib.CategoryTheory.Linear.Basic
+import Mathlib.CategoryTheory.Shift.Basic
+import Mathlib.CategoryTheory.Enriched.Basic
+import Mathlib.Dynamics.BirkhoffSum.Basic
 import Mathlib.Algebra.Group.Semiconj.Defs
 import Mathlib.Analysis.Calculus.LogDeriv
 import Mathlib.Order.Monotone.Monovary
@@ -2324,6 +2330,19 @@ abbrev AntivaryOf (ι α β : Type) [Preorder α] [Preorder β] (f : ι → α) 
 abbrev MonovaryOnOf (ι α β : Type) [Preorder α] [Preorder β] (f : ι → α) (g : ι → β) (s : Set ι) : Prop := MonovaryOn f g s
 abbrev AntivaryOnOf (ι α β : Type) [Preorder α] [Preorder β] (f : ι → α) (g : ι → β) (s : Set ι) : Prop := AntivaryOn f g s
 abbrev FactorsThroughOf (α γ β : Type) (g : α → γ) (f : α → β) : Prop := Function.FactorsThrough g f
+noncomputable abbrev lineDerivAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (x v : E) : F := lineDeriv K f x v
+abbrev IsNCliqueOf {α : Type} (G : SimpleGraph α) (n : ℝ) (s : Set α) : Prop := G.IsNClique ⌊n⌋₊ (finsetOf s)
+abbrev IsNIndepSetOf {α : Type} (G : SimpleGraph α) (n : ℝ) (s : Set α) : Prop := G.IsNIndepSet ⌊n⌋₊ (finsetOf s)
+abbrev UniqueMulOf {α : Type} [Mul α] (s t : Set α) (a b : α) : Prop := UniqueMul (finsetOf s) (finsetOf t) a b
+abbrev UniqueAddOf {α : Type} [Add α] (s t : Set α) (a b : α) : Prop := UniqueAdd (finsetOf s) (finsetOf t) a b
+abbrev polySupportOf {α : Type} [Ring α] (f : Polynomial α) : ℝ → Prop := fun x => ∃ n ∈ f.support, (n : ℝ) = x
+noncomputable abbrev birkhoffSumOf {α M : Type} [AddCommMonoid M] (f : α → α) (g : α → M) (n : ℝ) (x : α) : M := birkhoffSum f g ⌊n⌋₊ x
+abbrev gradeOf {α β : Type} [Preorder α] [Preorder β] [GradeOrder β α] (a : α) : β := grade β a
+abbrev HasShiftBy (A C : Type) [AddMonoid A] [SmallCategory C] : Type := CategoryTheory.HasShift C A
+abbrev HasGradientAtOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (g x : F) : Prop := HasGradientAt f g x
+abbrev HasGradientWithinAtOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (g : F) (s : Set F) (x : F) : Prop := HasGradientWithinAt f g s x
+noncomputable abbrev gradientOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (x : F) : F := gradient f x
+noncomputable abbrev gradientWithinOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (s : Set F) (x : F) : F := gradientWithin f s x
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

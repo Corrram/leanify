@@ -2601,6 +2601,13 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | measurable action set | over a measurable group `G` of the article: a measurable space with an action of `G` that is measurable in each variable (Mathlib `MeasurableSMul G X`) |
 | jointly measurable action set | over a measurable group `G` of the article: `(g, x) ↦ g • x` is measurable (Mathlib `MeasurableSMul₂ G X`) |
 | rclike field | `RCLike field`: the real or the complex numbers, as a normed field with a star and the real numbers in it (Mathlib `RCLike`) |
+| graded order | over a preordered set `O` of the article: a preordered set with a strictly monotone grade into `O` that takes covering elements to covering elements (Mathlib `GradeOrder`) |
+| min-graded order | over a preordered set `O` of the article: a graded order whose minimal elements have minimal grades (Mathlib `GradeMinOrder`) |
+| max-graded order | over a preordered set `O` of the article: a graded order whose maximal elements have maximal grades (Mathlib `GradeMaxOrder`) |
+| bounded-graded order | over a preordered set `O` of the article: a graded order whose minimal and maximal elements have minimal and maximal grades (Mathlib `GradeBoundedOrder`) |
+| linear category | over a semiring `R` of the article: a preadditive category whose morphisms between two objects are a module over `R`, with bilinear composition (Mathlib `CategoryTheory.Linear`) |
+| shifted category | over an additive monoid `A` of the article: a category with a shift functor for every element of `A`, additive in the element up to isomorphism (Mathlib `CategoryTheory.HasShift`) |
+| enriched category | over a monoidal category `V` of the article: objects with an object of morphisms in `V` between every two, with identities and composition in `V` (Mathlib `CategoryTheory.EnrichedCategory`) |
 | measurable-space action set | over a group `G` of the article: a set with an action of `G` and a sigma-algebra (Mathlib `MulAction G X`, `MeasurableSpace X`) |
 | measurable-space additive action set | over an additive monoid `G` of the article: a set with an additive action of `G` and a sigma-algebra (Mathlib `AddAction G X`, `MeasurableSpace X`) |
 | group with a lattice order | a group with an order that is a lattice (Mathlib `Group`, `Lattice`) |
@@ -3028,6 +3035,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | rclike | of a normed field: its structure is that of the real or of the complex numbers (Mathlib `IsRCLikeNormedField`) |
 | with absolutely homogeneous norm | of a real normed space: `‖r • x‖ = \|r\| ‖x‖` (Mathlib `NormSMulClass ℝ E`) |
 | with measurable constant quotients | of a group with a measurable structure: `x ↦ c / x` and `x ↦ x / c` are measurable for every `c` (Mathlib `MeasurableDiv`) |
+| decomposition | of a monoid: an element that divides a product is a product of divisors of the factors (Mathlib `DecompositionMonoid`) |
 | with continuous additive translations | of a set with an additive action of a monoid: a topology in which every `x ↦ g +ᵥ x` is continuous (Mathlib `ContinuousConstVAdd`) |
 | with measurable additive translations | of a set with an additive action of a monoid: a sigma-algebra in which every `x ↦ g +ᵥ x` is measurable (Mathlib `MeasurableConstVAdd`) |
 | with measurable translations | of a set with an action of a group: a sigma-algebra in which every `x ↦ g • x` is measurable (Mathlib `MeasurableConstSMul`) |
@@ -3778,6 +3786,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | of temperate growth | α → β | of a map between real normed spaces: smooth, and each of its derivatives grows at most polynomially (Mathlib `Function.HasTemperateGrowth`) |
 | with temperate growth | α → β | (Mathlib `Function.HasTemperateGrowth`) |
 | d-smooth | α → β | of a map between diffeological spaces: it takes plots to plots (Mathlib `Diffeology.DSmooth`) |
+| with gradient $x$ at $a$ | α → ℝ | of a real function on a real Hilbert space, a vector and a point: the function has a derivative at the point, the inner product with the vector (Mathlib `HasGradientAt f g x`) |
+| with gradient $x$ at $a$ within $b$ | α → ℝ | of a real function on a real Hilbert space, a vector, a point and a set: the same along the set (Mathlib `HasGradientWithinAt f g s x`) |
+| $x$-clique-forming in $a$ | α → Prop | of a finite set of vertices, a natural number `n` and a simple graph: the set has `n` vertices and they are pairwise adjacent (Mathlib `SimpleGraph.IsNClique`) |
+| $x$-independent-set-forming in $a$ | α → Prop | of a finite set of vertices, a natural number `n` and a simple graph: the set has `n` vertices and no two of them are adjacent (Mathlib `SimpleGraph.IsNIndepSet`) |
+| uniquely multiplied with $x$ in $a$ and $b$ | α | of two elements and two finite subsets: no other pair of an element of the first and one of the second has the same product (sum) (Mathlib `UniqueMul`) |
+| uniquely added to $x$ in $a$ and $b$ | α | of two elements and two finite subsets: no other pair of an element of the first and one of the second has the same product (sum) (Mathlib `UniqueAdd`) |
 | pairwise related by $x$ | α → Prop | of a subset and a relation on the type: every two different elements of the set are related (Mathlib `Set.Pairwise`) |
 | relation-bounded by $x$ | α → Prop | of a subset and a relation on the type: some element is related to by every element of the set (Mathlib `Set.Bounded`) |
 | relation-unbounded by $x$ | α → Prop | of a subset and a relation on the type: for every element some element of the set is not related to it (Mathlib `Set.Unbounded`) |
@@ -4174,6 +4188,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | exponential of $a$ | α → α | of an element of a normed ring: the sum of the series `∑ xⁿ/n!` where it is a `ℚ`-algebra (Mathlib `NormedSpace.exp`) |
 | imaginary unit of $a$ | (α → Prop) → α | of an RCLike field: `i` in the complex numbers, `0` in the real numbers (Mathlib `RCLike.I`) |
 | gauge rescaling of $a$ from $b$ to $c$ | α → (α → Prop) → (α → Prop) → α | of a point of a real normed space and two subsets: the point scaled by the ratio of its gauges for the first and for the second set (Mathlib `gaugeRescale`) |
+| gradient of $a$ at $b$ | (α → ℝ) → α → α | of a real function on a real Hilbert space and a point: the vector whose inner product is the derivative at the point, `0` where there is none (Mathlib `gradient f x`) |
+| gradient of $a$ within $b$ at $c$ | (α → ℝ) → (α → Prop) → α → α | of a real function on a real Hilbert space, a set and a point: the gradient along the set (Mathlib `gradientWithin f s x`) |
+| grade of $a$ | α → β | of an element of a graded order: its grade, an element of the preordered set of the grades (Mathlib `grade`) |
+| line derivative of $a$ at $b$ along $c$ | (α → β) → α → α → β | of a map between normed spaces over a nontrivially normed field, a point and a direction: the derivative at `0` of `t ↦ f (x + t v)`, `0` where there is none (Mathlib `lineDeriv`) |
+| exponent set of $a$ | Polynomial α → ℝ → Prop | of a polynomial: the degrees of its nonzero terms (Mathlib `Polynomial.support`) |
+| birkhoff sum of $a$ along $b$ of length $c$ at $d$ | (α → β) → (α → α) → ℝ → α → β | of an observable `g`, a map `f` of a type to itself, a natural number `n` and a point: `g x + g (f x) + … + g (f^(n-1) x)` (Mathlib `birkhoffSum`) |
 | multiplicative absolute value of $a$ | α → α | of an element of a group with a lattice order: the join of the element and its inverse (Mathlib `mabs`) |
 | logarithmic derivative of $a$ at $b$ | (α → α) → α → α | of a map of a nontrivially normed field to itself and a point: `f'(x) / f(x)` (Mathlib `logDeriv`) |
 | infimum of $a$ over the finite set $b$ | (α → β) → (α → Prop) → β | of a map into a meet-semilattice with a greatest element and a finite set of indices: the greatest lower bound of the values, the greatest element where the set is empty (Mathlib `Finset.inf`) |
@@ -5117,6 +5137,14 @@ maps `α → β`, between two such types (or from one into the numbers):
 | continuous additive translations | `ContinuousConstVAdd` |  |  |
 | measurable additive translations | `MeasurableConstVAdd` |  |  |
 | measurable translations | `MeasurableConstSMul` |  |  |
+| decomposition monoid | `DecompositionMonoid` |  |  |
+| graded order | `GradeOrder` |  |  |
+| min-graded order | `GradeMinOrder` | `GradeOrder` |  |
+| max-graded order | `GradeMaxOrder` | `GradeOrder` |  |
+| bounded-graded order | `GradeBoundedOrder` | `GradeOrder` |  |
+| linear category | `CategoryTheory.Linear` |  |  |
+| shifted category | `Leanify.Types.HasShiftBy` |  |  |
+| enriched category | `CategoryTheory.EnrichedCategory` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

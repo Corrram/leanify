@@ -373,4 +373,10 @@ Still open from the list, now within reach:
   name in the article (`Doc.nounPhrase`, `Elab` for `\bigcup_{i\in I}`).
 - Not read: a modifier whose subject is a map of a type to itself (`Function.Commute`), and
   an entry of three types without classes, which is read twice (`Function.FactorsThrough`).
+- Single rows (tests/GapMixed5, GapOverTypes, GapGradients, 19 rows): the line derivative,
+  decomposition monoids, cliques of a size, unique products, exponents of a polynomial,
+  Birkhoff sums; graded orders with their grade, linear, shifted and enriched categories
+  (classes over a second type, bound by a noun `… over $O$`); gradients on a real Hilbert
+  space. A noun of types with `with` in it is not read (`graded order with …`): the nouns
+  are `min-graded order`, `shifted category`.
 

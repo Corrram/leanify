@@ -1707,6 +1707,24 @@ name = "GapRelMaps2"
 srcDir = "tests"
 globs = ["GapRelMaps2.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Line derivatives, cliques, unique products, Birkhoff sums.
+name = "GapMixed5"
+srcDir = "tests"
+globs = ["GapMixed5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures over a second type.
+name = "GapOverTypes"
+srcDir = "tests"
+globs = ["GapOverTypes.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Gradients on a real Hilbert space.
+name = "GapGradients"
+srcDir = "tests"
+globs = ["GapGradients.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

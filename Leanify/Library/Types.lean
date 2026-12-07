@@ -4166,7 +4166,15 @@ def classes : List TyCon := [
   { name := w!"nonpreadditive abelian category", lean := w!"CategoryTheory.NonPreadditiveAbelian", needs := [K0 + 3], gives := [K0 + 5] },  -- K0 + 137
   { name := w!"continuous additive translations", lean := w!"ContinuousConstVAdd", args := [.par 1], needs := [13, SegB1.K0 + 54], argNeeds := [167], prop := true },  -- K0 + 138
   { name := w!"measurable additive translations", lean := w!"MeasurableConstVAdd", args := [.par 1], needs := [85, SegB1.K0 + 54], argNeeds := [167], prop := true },  -- K0 + 139
-  { name := w!"measurable translations", lean := w!"MeasurableConstSMul", args := [.par 1], needs := [85, 178], argNeeds := [4], prop := true }]  -- K0 + 140
+  { name := w!"measurable translations", lean := w!"MeasurableConstSMul", args := [.par 1], needs := [85, 178], argNeeds := [4], prop := true },  -- K0 + 140
+  { name := w!"decomposition monoid", lean := w!"DecompositionMonoid", needs := [3], prop := true },  -- K0 + 141
+  { name := w!"graded order", lean := w!"GradeOrder", args := [.par 1], needs := [32], argNeeds := [32] },  -- K0 + 142
+  { name := w!"min-graded order", lean := w!"GradeMinOrder", args := [.par 1], needs := [32], argNeeds := [32], gives := [K0 + 142] },  -- K0 + 143
+  { name := w!"max-graded order", lean := w!"GradeMaxOrder", args := [.par 1], needs := [32], argNeeds := [32], gives := [K0 + 142] },  -- K0 + 144
+  { name := w!"bounded-graded order", lean := w!"GradeBoundedOrder", args := [.par 1], needs := [32], argNeeds := [32], gives := [K0 + 142] },  -- K0 + 145
+  { name := w!"linear category", lean := w!"CategoryTheory.Linear", args := [.par 1], needs := [K0 + 3, K0 + 6], argNeeds := [142] },  -- K0 + 146
+  { name := w!"shifted category", lean := w!"Leanify.Types.HasShiftBy", args := [.par 1], needs := [K0 + 3], argNeeds := [167] },  -- K0 + 147
+  { name := w!"enriched category", lean := w!"CategoryTheory.EnrichedCategory", args := [.par 1], needs := [], argNeeds := [K0 + 3, K0 + 7] }]  -- K0 + 148
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
   -- (constants that need a property of the type, `IsDomain`, `Nonempty`, `WellFoundedLT`:
@@ -4374,7 +4382,19 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{Antivary}", w!"Leanify.Types.AntivaryOf", [cls 32 Q, cls 32 (.par 2)]),  -- C0 + 184
   (PQ ⟶ (P ⟶ .par 2) ⟶ SP ⟶ .prop, w!"\\operatorname{MonovaryOn}", w!"Leanify.Types.MonovaryOnOf", [cls 32 Q, cls 32 (.par 2)]),  -- C0 + 185
   (PQ ⟶ (P ⟶ .par 2) ⟶ SP ⟶ .prop, w!"\\operatorname{AntivaryOn}", w!"Leanify.Types.AntivaryOnOf", [cls 32 Q, cls 32 (.par 2)]),  -- C0 + 186
-  (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{FactorsThrough}", w!"Leanify.Types.FactorsThroughOf", [])]  -- C0 + 187
+  (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{FactorsThrough}", w!"Leanify.Types.FactorsThroughOf", []),  -- C0 + 187
+  (PQ ⟶ P ⟶ P ⟶ Q, w!"\\operatorname{lineDeriv}", w!"Leanify.Types.lineDerivAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 188
+  (GR ⟶ .real ⟶ SP ⟶ .prop, w!"\\operatorname{IsNClique}", w!"Leanify.Types.IsNCliqueOf", []),  -- C0 + 189
+  (GR ⟶ .real ⟶ SP ⟶ .prop, w!"\\operatorname{IsNIndepSet}", w!"Leanify.Types.IsNIndepSetOf", []),  -- C0 + 190
+  (SP ⟶ SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{UniqueMul}", w!"Leanify.Types.UniqueMulOf", [cls 0]),  -- C0 + 191
+  (SP ⟶ SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{UniqueAdd}", w!"Leanify.Types.UniqueAddOf", [cls 6]),  -- C0 + 192
+  (POL ⟶ (.real ⟶ .prop), w!"\\operatorname{supp}", w!"Leanify.Types.polySupportOf", [cls 10]),  -- C0 + 193
+  ((P ⟶ P) ⟶ PQ ⟶ .real ⟶ P ⟶ Q, w!"\\operatorname{birkhoffSum}", w!"Leanify.Types.birkhoffSumOf", [cls 169 Q]),  -- C0 + 194
+  (P ⟶ Q, w!"\\operatorname{grade}", w!"Leanify.Types.gradeOf", [cls 32, cls 32 Q, clsOver (K0 + 142) Q]),  -- C0 + 195
+  ((P ⟶ .real) ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{HasGradientAt}", w!"Leanify.Types.HasGradientAtOf", [cls 26, clsR 28, cls 29]),  -- C0 + 196
+  ((P ⟶ .real) ⟶ P ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{HasGradientWithinAt}", w!"Leanify.Types.HasGradientWithinAtOf", [cls 26, clsR 28, cls 29]),  -- C0 + 197
+  ((P ⟶ .real) ⟶ P ⟶ P, w!"\\nabla", w!"Leanify.Types.gradientOf", [cls 26, clsR 28, cls 29]),  -- C0 + 198
+  ((P ⟶ .real) ⟶ SP ⟶ P ⟶ P, w!"\\nabla", w!"Leanify.Types.gradientWithinOf", [cls 26, clsR 28, cls 29])]  -- C0 + 199
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2
 /-- The guards of the indexed sorts (the first index, `guards`, and the second, `guards2`: the
 source and the target of a morphism), and the constants over them. -/
@@ -4383,6 +4403,13 @@ def guards2 : List Nat := [C0 + 46]
 def indexed : List Nat := [C0 + 41, C0 + 43, C0 + 44, C0 + 45]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kindOver phrase!"graded order" phrase!"graded orders" [cls 32, clsOver (K0 + 142) Q] "over a preordered set `O` of the article: a preordered set with a strictly monotone grade into `O` that takes covering elements to covering elements (Mathlib `GradeOrder`)",
+  kindOver phrase!"min-graded order" phrase!"min-graded orders" [cls 32, clsOver (K0 + 143) Q] "over a preordered set `O` of the article: a graded order whose minimal elements have minimal grades (Mathlib `GradeMinOrder`)",
+  kindOver phrase!"max-graded order" phrase!"max-graded orders" [cls 32, clsOver (K0 + 144) Q] "over a preordered set `O` of the article: a graded order whose maximal elements have maximal grades (Mathlib `GradeMaxOrder`)",
+  kindOver phrase!"bounded-graded order" phrase!"bounded-graded orders" [cls 32, clsOver (K0 + 145) Q] "over a preordered set `O` of the article: a graded order whose minimal and maximal elements have minimal and maximal grades (Mathlib `GradeBoundedOrder`)",
+  kindOver phrase!"linear category" phrase!"linear categories" [cls (K0 + 3), cls (K0 + 6), clsOver (K0 + 146) Q] "over a semiring `R` of the article: a preadditive category whose morphisms between two objects are a module over `R`, with bilinear composition (Mathlib `CategoryTheory.Linear`)",
+  kindOver phrase!"shifted category" phrase!"shifted categories" [cls (K0 + 3), clsOver (K0 + 147) Q] "over an additive monoid `A` of the article: a category with a shift functor for every element of `A`, additive in the element up to isomorphism (Mathlib `CategoryTheory.HasShift`)",
+  kindOver phrase!"enriched category" phrase!"enriched categories" [clsOver (K0 + 148) Q] "over a monoidal category `V` of the article: objects with an object of morphisms in `V` between every two, with identities and composition in `V` (Mathlib `CategoryTheory.EnrichedCategory`)",
   kindOver phrase!"measurable-space action set" phrase!"measurable-space action sets" [cls 85, clsOver 178 Q] "over a group `G` of the article: a set with an action of `G` and a sigma-algebra (Mathlib `MulAction G X`, `MeasurableSpace X`)",
   kindOver phrase!"measurable-space additive action set" phrase!"measurable-space additive action sets" [cls 85, clsOver (SegB1.K0 + 54) Q] "over an additive monoid `G` of the article: a set with an additive action of `G` and a sigma-algebra (Mathlib `AddAction G X`, `MeasurableSpace X`)",
   kind phrase!"group with a lattice order" phrase!"groups with a lattice order" [4, 81] "a group with an order that is a lattice (Mathlib `Group`, `Lattice`)",
@@ -4396,6 +4423,7 @@ def kinds : List Noun := [
 -- «SegA: modifiers of nouns of types»
 -- (relations of three types: a module over the ring of the scalars and over an algebra over it)
 def kindMods : List Modifier := [
+  kindAdj phrase!"decomposition" (K0 + 141) "of a monoid: an element that divides a product is a product of divisors of the factors (Mathlib `DecompositionMonoid`)",
   { phrase := phrase!"with continuous additive translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 138) Q))),
     doc := "of a set with an additive action of a monoid: a topology in which every `x ↦ g +ᵥ x` is continuous (Mathlib `ContinuousConstVAdd`)" },
   { phrase := phrase!"with measurable additive translations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 85)) (.inst (clsOver (K0 + 139) Q))),
@@ -4760,6 +4788,24 @@ def nouns : List Noun := [
     doc := "a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"with gradient $v$ at $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT P (fun _ => tt) fun g => lamT P (fun _ => tt) fun x => lamT (P ⟶ .real) (fun _ => tt) fun f => app (k2 (C0 + 196) f g) x,
+    doc := "of a real function on a real Hilbert space, a vector and a point: the function has a derivative at the point, the inner product with the vector (Mathlib `HasGradientAt f g x`)" },
+  { phrase := phrase!"with gradient $v$ at $v$ within $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT P (fun _ => tt) fun g => lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun f => app (app (k2 (C0 + 197) f g) a) x,
+    doc := "of a real function on a real Hilbert space, a vector, a point and a set: the same along the set (Mathlib `HasGradientWithinAt f g s x`)" },
+  { phrase := phrase!"$v$-clique-forming in $v$", prenominal := false, ty := SP,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun s => app (k2 (C0 + 189) g n) s,
+    doc := "of a finite set of vertices, a natural number `n` and a simple graph: the set has `n` vertices and they are pairwise adjacent (Mathlib `SimpleGraph.IsNClique`)" },
+  { phrase := phrase!"$v$-independent-set-forming in $v$", prenominal := false, ty := SP,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT GR (fun _ => tt) fun g => lamT SP (fun _ => tt) fun s => app (k2 (C0 + 190) g n) s,
+    doc := "of a finite set of vertices, a natural number `n` and a simple graph: the set has `n` vertices and no two of them are adjacent (Mathlib `SimpleGraph.IsNIndepSet`)" },
+  { phrase := phrase!"uniquely multiplied with $v$ in $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT SP (fun _ => tt) fun s => lamT SP (fun _ => tt) fun t => lamT P (fun _ => tt) fun x => app (app (k2 (C0 + 191) s t) x) y,
+    doc := "of two elements and two finite subsets: no other pair of an element of the first and one of the second has the same product (sum) (Mathlib `UniqueMul`)" },
+  { phrase := phrase!"uniquely added to $v$ in $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT SP (fun _ => tt) fun s => lamT SP (fun _ => tt) fun t => lamT P (fun _ => tt) fun x => app (app (k2 (C0 + 192) s t) x) y,
+    doc := "of two elements and two finite subsets: no other pair of an element of the first and one of the second has the same product (sum) (Mathlib `UniqueAdd`)" },
   { phrase := phrase!"pairwise related by $v$", prenominal := false, ty := SP,
     pred := close <| lamT RP (fun _ => tt) fun r => lamT SP (fun _ => tt) fun a => k2 (C0 + 164) a r,
     doc := "of a subset and a relation on the type: every two different elements of the set are related (Mathlib `Set.Pairwise`)" },
@@ -5012,6 +5058,18 @@ def mods : List Modifier := [
     doc := "of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`)" }]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"gradient of $v$ at $v$", ty := (P ⟶ .real) ⟶ P ⟶ P, value := .constAt (C0 + 198) [P],
+    doc := "of a real function on a real Hilbert space and a point: the vector whose inner product is the derivative at the point, `0` where there is none (Mathlib `gradient f x`)" },
+  { name := phrase!"gradient of $v$ within $v$ at $v$", ty := (P ⟶ .real) ⟶ SP ⟶ P ⟶ P, value := .constAt (C0 + 199) [P],
+    doc := "of a real function on a real Hilbert space, a set and a point: the gradient along the set (Mathlib `gradientWithin f s x`)" },
+  { name := phrase!"grade of $v$", ty := P ⟶ Q, value := .constAt (C0 + 195) [P, Q],
+    doc := "of an element of a graded order: its grade, an element of the preordered set of the grades (Mathlib `grade`)" },
+  { name := phrase!"line derivative of $v$ at $v$ along $v$", ty := PQ ⟶ P ⟶ P ⟶ Q, value := .constAt (C0 + 188) [P, Q, .par 2],
+    doc := "of a map between normed spaces over a nontrivially normed field, a point and a direction: the derivative at `0` of `t ↦ f (x + t v)`, `0` where there is none (Mathlib `lineDeriv`)" },
+  { name := phrase!"exponent set of $v$", ty := POL ⟶ (.real ⟶ .prop), value := .constAt (C0 + 193) [P],
+    doc := "of a polynomial: the degrees of its nonzero terms (Mathlib `Polynomial.support`)" },
+  { name := phrase!"birkhoff sum of $v$ along $v$ of length $v$ at $v$", ty := PQ ⟶ (P ⟶ P) ⟶ .real ⟶ P ⟶ Q, value := close <| lamT PQ (fun _ => tt) fun g => lamT (P ⟶ P) (fun _ => tt) fun f => lamT .real (fun _ => tt) fun n => lamT P (fun _ => tt) fun x => app (app (kk2 (C0 + 194) f g) n) x,
+    doc := "of an observable `g`, a map `f` of a type to itself, a natural number `n` and a point: `g x + g (f x) + … + g (f^(n-1) x)` (Mathlib `birkhoffSum`)" },
   { name := phrase!"multiplicative absolute value of $v$", ty := P ⟶ P, value := .constAt (C0 + 181) [P],
     doc := "of an element of a group with a lattice order: the join of the element and its inverse (Mathlib `mabs`)" },
   { name := phrase!"logarithmic derivative of $v$ at $v$", ty := (P ⟶ P) ⟶ P ⟶ P, value := .constAt (C0 + 182) [P],

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The gradient of a real function on a real Hilbert space, at a point and within a set.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Gradients on a real Hilbert space}
+
+\begin{lemma}\label{hasgradient_gradient}
+Let $F$ be a real hilbert space and let $f\colon F\to\mathbb{R}$ be a map. Let $g,x\in F$. If $f$ is with gradient $g$ at $x$, then the gradient of $f$ at $x$ equals $g$.
+\end{lemma}
+
+\begin{lemma}\label{hasgradient_within}
+Let $F$ be a real hilbert space and let $f\colon F\to\mathbb{R}$ be a map. Let $g,x\in F$ and let $A\subseteq F$. If $f$ is with gradient $g$ at $x$, then $f$ is with gradient $g$ at $x$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{gradientwithin}
+Let $F$ be a real hilbert space and let $f\colon F\to\mathbb{R}$ be a map. Let $x\in F$ and let $A\subseteq F$. Let $y$ be the gradient of $f$ within $A$ at $x$. Then $y=y$.
+\end{lemma}
+
+\end{document}
