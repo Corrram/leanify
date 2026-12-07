@@ -1671,6 +1671,30 @@ name = "GapCategoryObjects4"
 srcDir = "tests"
 globs = ["GapCategoryObjects4.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Calculus over a normed field.
+name = "GapCalculus2"
+srcDir = "tests"
+globs = ["GapCalculus2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families of elements.
+name = "GapFamilies2"
+srcDir = "tests"
+globs = ["GapFamilies2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of subsets.
+name = "GapSetSystems"
+srcDir = "tests"
+globs = ["GapSetSystems.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite subsets.
+name = "GapFiniteSets"
+srcDir = "tests"
+globs = ["GapFiniteSets.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

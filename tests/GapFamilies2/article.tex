@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Algebraically independent families, orthogonal idempotents, convex independence, minimal and maximal indices.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Families of elements}
+
+\begin{lemma}\label{algindep_injective}
+Let $I$ be a set, let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $(x_i)_{i\in I}$ be a family of elements of $A$. If $x$ is algebraically independent, then $x$ is algebraically independent.
+\end{lemma}
+
+\begin{lemma}\label{transc_algindep}
+Let $I$ be a set, let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $(x_i)_{i\in I}$ be a family of elements of $A$. If $x$ is transcendence-generating, then $x$ is algebraically independent.
+\end{lemma}
+
+\begin{lemma}\label{orth_idem}
+Let $I$ be a set and let $R$ be a ring. Let $(e_i)_{i\in I}$ be a family of elements of $R$. Let $i\in I$. If $e$ is orthogonally idempotent, then $e_i e_i=e_i$.
+\end{lemma}
+
+\begin{lemma}\label{compl_orth}
+Let $I$ be a finite set and let $R$ be a ring. Let $(e_i)_{i\in I}$ be a family of elements of $R$. If $e$ is completely orthogonally idempotent, then $e$ is orthogonally idempotent.
+\end{lemma}
+
+\begin{lemma}\label{convex_indep_inj}
+Let $I$ be a set and let $E$ be a real normed space. Let $(p_i)_{i\in I}$ be a family of elements of $E$. Let $i,j\in I$. If $p$ is convexly independent and $p_i=p_j$, then $i=j$.
+\end{lemma}
+
+\begin{lemma}\label{minimalfor}
+Let $I$ be a set and let $X$ be a partially ordered set. Let $f\colon I\to X$ be a map, let $A\subseteq I$ and let $i\in I$. If $i$ is minimal for $f$ on $A$, then $i\in A$.
+\end{lemma}
+
+\begin{lemma}\label{maximalfor}
+Let $I$ be a set and let $X$ be a partially ordered set. Let $f\colon I\to X$ be a map, let $A\subseteq I$ and let $i\in I$. If $i$ is maximal for $f$ on $A$, then $i\in A$.
+\end{lemma}
+
+\end{document}

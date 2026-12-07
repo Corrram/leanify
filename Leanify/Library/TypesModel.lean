@@ -615,6 +615,29 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Combinatorics.Additive.Energy
+import Mathlib.Combinatorics.Additive.Convolution
+import Mathlib.Algebra.GCDMonoid.Finset
+import Mathlib.Data.Setoid.Partition
+import Mathlib.MeasureTheory.SetAlgebra
+import Mathlib.Topology.Compactness.CompactSystem
+import Mathlib.Order.TeichmullerTukey
+import Mathlib.MeasureTheory.MeasurableSpace.Basic
+import Mathlib.Data.Set.Constructions
+import Mathlib.Topology.Spectral.ConstructibleTopology
+import Mathlib.Order.Filter.CountableInter
+import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import Mathlib.RingTheory.AlgebraicIndependent.Defs
+import Mathlib.RingTheory.Idempotents
+import Mathlib.Analysis.Convex.Independent
+import Mathlib.Order.Defs.Unbundled
+import Mathlib.Analysis.Meromorphic.NormalForm
+import Mathlib.Analysis.Meromorphic.TrailingCoefficient
+import Mathlib.Analysis.Calculus.DSlope
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.Analytic.CPolynomialDef
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.RingTheory.Radical.Basic
 import Mathlib.Order.WellFounded
@@ -2217,6 +2240,63 @@ abbrev HasCoproductsOfShapeRel (C J : Type) [SmallCategory C]  (_ : Set J) : Pro
 abbrev HasBiproductsOfShapeRel (C J : Type) [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (_ : Set J) : Prop := CategoryTheory.Limits.HasBiproductsOfShape J C
 abbrev CoproductsOfShapeDisjointRel (C J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.CoproductsOfShapeDisjoint C J
 abbrev HasIterationOfShapeRel (C J : Type) [SmallCategory C] [LinearOrder J] : Prop := CategoryTheory.Limits.HasIterationOfShape J C
+abbrev MeromorphicNFAtOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (x : K) : Prop := MeromorphicNFAt f x
+abbrev MeromorphicNFOnOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (s : Set K) : Prop := MeromorphicNFOn f s
+noncomputable abbrev trailingCoeffAtOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (x : K) : E := meromorphicTrailingCoeffAt f x
+noncomputable abbrev dslopeOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (a b : K) : E := dslope f a b
+noncomputable abbrev analyticOrderNatAtOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (x : K) : ℝ := (analyticOrderNatAt f x : ℝ)
+noncomputable abbrev toMeromorphicNFAtOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (z : K) (f : K → E) (x : K) : E := toMeromorphicNFAt f x z
+noncomputable abbrev toMeromorphicNFOnOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (z : K) (f : K → E) (s : Set K) : E := toMeromorphicNFOn f s z
+abbrev CPolyAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (x : E) : Prop := CPolynomialAt K f x
+abbrev CPolyOnOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (s : Set E) : Prop := CPolynomialOn K f s
+abbrev SymmSndAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (x : E) : Prop := IsSymmSndFDerivAt K f x
+abbrev SymmSndWithinAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (s : Set E) (x : E) : Prop := IsSymmSndFDerivWithinAt K f s x
+abbrev LineDiffAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (x v : E) : Prop := LineDifferentiableAt K f x v
+abbrev LineDiffWithinAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (s : Set E) (x v : E) : Prop := LineDifferentiableWithinAt K f s x v
+abbrev HasLineDerivAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (d : F) (x v : E) : Prop := HasLineDerivAt K f d x v
+abbrev HasLineDerivWithinAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (d : F) (s : Set E) (x v : E) : Prop := HasLineDerivWithinAt K f d s x v
+noncomputable abbrev lineDerivWithinOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (s : Set E) (x v : E) : F := lineDerivWithin K f s x v
+abbrev AlgIndepFam (ι A R : Type) [CommRing R] [CommRing A] [Algebra R A] (x : ι → A) : Prop := AlgebraicIndependent R x
+abbrev TranscBasisFam (ι A R : Type) [CommRing R] [CommRing A] [Algebra R A] (x : ι → A) : Prop := IsTranscendenceBasis R x
+abbrev OrthIdemFam {ι R : Type} [Ring R] (e : ι → R) : Prop := OrthogonalIdempotents e
+abbrev ComplOrthIdemFam {ι R : Type} [Ring R] [Finite ι] (e : ι → R) : Prop := letI := Fintype.ofFinite ι; CompleteOrthogonalIdempotents e
+abbrev ConvexIndepFam {ι E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (p : ι → E) : Prop := ConvexIndependent ℝ p
+abbrev MinimalForOf {ι α : Type} [LE α] (f : ι → α) (s : Set ι) (i : ι) : Prop := MinimalFor (· ∈ s) f i
+abbrev MaximalForOf {ι α : Type} [LE α] (f : ι → α) (s : Set ι) (i : ι) : Prop := MaximalFor (· ∈ s) f i
+abbrev IsPartitionOf {α : Type}  (C : Set (Set α)) : Prop := Setoid.IsPartition C
+abbrev IsSetAlgebraOf {α : Type}  (C : Set (Set α)) : Prop := MeasureTheory.IsSetAlgebra C
+abbrev IsCompactSystemOf {α : Type}  (C : Set (Set α)) : Prop := IsCompactSystem C
+abbrev IsCountablySpanningOf {α : Type}  (C : Set (Set α)) : Prop := IsCountablySpanning C
+abbrev FiniteInterOf {α : Type}  (C : Set (Set α)) : Prop := FiniteInter C
+abbrev IsOfFiniteCharacterOf {α : Type}  (C : Set (Set α)) : Prop := Order.IsOfFiniteCharacter C
+abbrev IsCoherentWithOf {α : Type} [TopologicalSpace α] (C : Set (Set α)) : Prop := Topology.IsCoherentWith C
+abbrev GenerateMeasurableOf {α : Type}  (C : Set (Set α)) (s : Set α) : Prop := MeasurableSpace.GenerateMeasurable C s
+abbrev GenerateOpenOf {α : Type}  (C : Set (Set α)) (s : Set α) : Prop := TopologicalSpace.GenerateOpen C s
+abbrev GenerateHasOf {α : Type}  (C : Set (Set α)) (s : Set α) : Prop := MeasurableSpace.DynkinSystem.GenerateHas C s
+abbrev GenerateSetsOf {α : Type}  (C : Set (Set α)) (s : Set α) : Prop := Filter.GenerateSets C s
+abbrev CountableGenerateSetsOf {α : Type}  (C : Set (Set α)) (s : Set α) : Prop := Filter.CountableGenerateSets C s
+abbrev DirSupClosedOnOf {α : Type} [Preorder α] (C : Set (Set α)) (s : Set α) : Prop := DirSupClosedOn C s
+abbrev DirSupInaccOnOf {α : Type} [Preorder α] (C : Set (Set α)) (s : Set α) : Prop := DirSupInaccOn C s
+abbrev irreducibleComponentsOf {α : Type} [TopologicalSpace α] (_ : Set α) : Set (Set α) := irreducibleComponents α
+abbrev constructibleSubbasisOf {α : Type} [TopologicalSpace α] (_ : Set α) : Set (Set α) := constructibleTopologySubbasis α
+/-- The finite set of the elements of a subset, empty where the subset is infinite: a finite subset of an article as a `Finset` of Mathlib. -/
+noncomputable def finsetOf {α : Type} (s : Set α) : Finset α := by classical exact if h : s.Finite then h.toFinset else ∅
+noncomputable abbrev finInfOf {ι α : Type} [SemilatticeInf α] [OrderTop α] (f : ι → α) (s : Set ι) : α := (finsetOf s).inf f
+noncomputable abbrev finSupOf {ι α : Type} [SemilatticeSup α] [Nonempty α] (f : ι → α) (s : Set ι) : α := if h : (finsetOf s).Nonempty then (finsetOf s).sup' h f else Classical.arbitrary α
+noncomputable abbrev finInf1Of {ι α : Type} [SemilatticeInf α] [Nonempty α] (f : ι → α) (s : Set ι) : α := if h : (finsetOf s).Nonempty then (finsetOf s).inf' h f else Classical.arbitrary α
+noncomputable abbrev finGcdOf {ι α : Type} [CommRing α] [NormalizedGCDMonoid α] (f : ι → α) (s : Set ι) : α := (finsetOf s).gcd f
+noncomputable abbrev finLcmOf {ι α : Type} [CommRing α] [NormalizedGCDMonoid α] (f : ι → α) (s : Set ι) : α := (finsetOf s).lcm f
+abbrev finSupIndepOf {ι α : Type} [Lattice α] [OrderBot α] (f : ι → α) (s : Set ι) : Prop := (finsetOf s).SupIndep f
+open Classical in
+noncomputable abbrev mulEnergyOf {α : Type} [Mul α] (s t : Set α) : ℝ := ((Finset.mulEnergy (finsetOf s) (finsetOf t) : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev addEnergyOf {α : Type} [Add α] (s t : Set α) : ℝ := ((Finset.addEnergy (finsetOf s) (finsetOf t) : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev convolutionOf {α : Type} [Group α] (x : α) (s t : Set α) : ℝ := ((Finset.convolution (finsetOf s) (finsetOf t) x : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev addConvolutionOf {α : Type} [AddGroup α] (x : α) (s t : Set α) : ℝ := ((Finset.addConvolution (finsetOf s) (finsetOf t) x : ℕ) : ℝ)
+noncomputable abbrev finMaxOf {α : Type} [LinearOrder α] [Nonempty α] (s : Set α) : α := if h : (finsetOf s).Nonempty then (finsetOf s).max' h else Classical.arbitrary α
+noncomputable abbrev finMinOf {α : Type} [LinearOrder α] [Nonempty α] (s : Set α) : α := if h : (finsetOf s).Nonempty then (finsetOf s).min' h else Classical.arbitrary α
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

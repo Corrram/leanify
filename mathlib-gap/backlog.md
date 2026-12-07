@@ -342,3 +342,25 @@ Still open from the list, now within reach:
   enriched categories, actions), bicategories, concrete categories, triangulated categories.
   Functors and natural transformations have no rows of their own in the ledger.
 
+# After the categories: batches by kind of row (2026-12-07)
+
+- Calculus over a normed field (tests/GapCalculus2, 16 rows): meromorphic normal form,
+  trailing coefficient, `dslope`, order of vanishing; continuously polynomial maps, line
+  derivatives, symmetric second derivatives. 16 notation classes and auxiliary
+  constructions of single proofs are `skip`.
+- Families of elements (tests/GapFamilies2, 7 rows): algebraically independent,
+  transcendence bases, orthogonal idempotents, convex independence, `MinimalFor`.
+- Sets of subsets (tests/GapSetSystems, 16 rows): partitions, algebras of sets, compact
+  systems, the generated sigma-algebra, topology, Dynkin system and filter as predicates
+  of a subset, the irreducible components of a space.
+- Finite subsets (tests/GapFiniteSets, 12 rows): a `Finset` operation is stated of a finite
+  subset through `Leanify.Types.finsetOf` (the finite set of its elements, empty where the
+  subset is infinite): infimum and supremum over a finite set, gcd, energies, convolutions.
+  21 rows that convert between the two or take a proof as an argument are `skip`.
+- The table of constants of the open segment is in two lists (`table1`, `table2`): one list
+  literal of more than about 150 entries exceeds the recursion depth of the code generator.
+  The segment is due to be closed.
+- A notion whose first word is a word of the grammar is not read (`greatest …`, `number of
+  …`, `largest …`, `set of …`, `collection of …`): the entries are `gcd of …`,
+  `representation count of …`, `top member of …`, `irreducible-component system of …`.
+

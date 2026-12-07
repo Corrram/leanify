@@ -4165,7 +4165,7 @@ def classes : List TyCon := [
   { name := w!"finite category", lean := w!"CategoryTheory.FinCategory", needs := [K0 + 3] },  -- K0 + 136
   { name := w!"nonpreadditive abelian category", lean := w!"CategoryTheory.NonPreadditiveAbelian", needs := [K0 + 3], gives := [K0 + 5] }]  -- K0 + 137
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
-def table : List (Ty × Codes × Codes × List Ty) := [
+def table1 : List (Ty × Codes × Codes × List Ty) := [
   -- (constants that need a property of the type, `IsDomain`, `Nonempty`, `WellFoundedLT`:
   -- read where a binder or a hypothesis of the sentence states it)
   (POL ⟶ P, w!"\\operatorname{cont}", w!"Leanify.Types.contentOf", [cls 11, cls 459]),            -- C0 + 0
@@ -4294,7 +4294,61 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (SQ ⟶ .prop, w!"\\operatorname{HasCoproductsOfShape}", w!"Leanify.Types.HasCoproductsOfShapeRel", [cls (K0 + 3)]),  -- C0 + 109
   (SQ ⟶ .prop, w!"\\operatorname{HasBiproductsOfShape}", w!"Leanify.Types.HasBiproductsOfShapeRel", [cls (K0 + 3), cls (K0 + 5)]),  -- C0 + 110
   (SQ ⟶ .prop, w!"\\operatorname{CoproductsOfShapeDisjoint}", w!"Leanify.Types.CoproductsOfShapeDisjointRel", [cls (K0 + 3)]),  -- C0 + 111
-  (.prop, w!"\\operatorname{HasIterationOfShape}", w!"Leanify.Types.HasIterationOfShapeRel", [cls (K0 + 3), cls 34 Q])]  -- C0 + 112
+  (.prop, w!"\\operatorname{HasIterationOfShape}", w!"Leanify.Types.HasIterationOfShapeRel", [cls (K0 + 3), cls 34 Q]),  -- C0 + 112
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{MeromorphicNFAt}", w!"Leanify.Types.MeromorphicNFAtOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 113
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{MeromorphicNFOn}", w!"Leanify.Types.MeromorphicNFOnOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 114
+  (PQ ⟶ P ⟶ Q, w!"\\operatorname{meromorphicTrailingCoeffAt}", w!"Leanify.Types.trailingCoeffAtOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 115
+  (PQ ⟶ P ⟶ P ⟶ Q, w!"\\operatorname{dslope}", w!"Leanify.Types.dslopeOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 116
+  (PQ ⟶ P ⟶ .real, w!"\\operatorname{analyticOrderNatAt}", w!"Leanify.Types.analyticOrderNatAtOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 117
+  (P ⟶ PQ ⟶ P ⟶ Q, w!"\\operatorname{toMeromorphicNFAt}", w!"Leanify.Types.toMeromorphicNFAtOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 118
+  (P ⟶ PQ ⟶ SP ⟶ Q, w!"\\operatorname{toMeromorphicNFOn}", w!"Leanify.Types.toMeromorphicNFOnOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 119
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{CPolynomialAt}", w!"Leanify.Types.CPolyAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 120
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{CPolynomialOn}", w!"Leanify.Types.CPolyOnOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 121
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{IsSymmSndFDerivAt}", w!"Leanify.Types.SymmSndAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 122
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{IsSymmSndFDerivWithinAt}", w!"Leanify.Types.SymmSndWithinAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 123
+  (PQ ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{LineDifferentiableAt}", w!"Leanify.Types.LineDiffAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 124
+  (PQ ⟶ SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{LineDifferentiableWithinAt}", w!"Leanify.Types.LineDiffWithinAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 125
+  (PQ ⟶ Q ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{HasLineDerivAt}", w!"Leanify.Types.HasLineDerivAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 126
+  (PQ ⟶ Q ⟶ SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{HasLineDerivWithinAt}", w!"Leanify.Types.HasLineDerivWithinAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 127
+  (PQ ⟶ SP ⟶ P ⟶ P ⟶ Q, w!"\\operatorname{lineDerivWithin}", w!"Leanify.Types.lineDerivWithinOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 128
+  (PQ ⟶ .prop, w!"\\operatorname{AlgebraicIndependent}", w!"Leanify.Types.AlgIndepFam", [cls 11 (.par 2), cls 11 Q, clsOver 37 (.par 2) Q]),  -- C0 + 129
+  (PQ ⟶ .prop, w!"\\operatorname{IsTranscendenceBasis}", w!"Leanify.Types.TranscBasisFam", [cls 11 (.par 2), cls 11 Q, clsOver 37 (.par 2) Q]),  -- C0 + 130
+  (PQ ⟶ .prop, w!"\\operatorname{OrthogonalIdempotents}", w!"Leanify.Types.OrthIdemFam", [cls 10 Q]),  -- C0 + 131
+  (PQ ⟶ .prop, w!"\\operatorname{CompleteOrthogonalIdempotents}", w!"Leanify.Types.ComplOrthIdemFam", [cls 10 Q, cls 21]),  -- C0 + 132
+  (PQ ⟶ .prop, w!"\\operatorname{ConvexIndependent}", w!"Leanify.Types.ConvexIndepFam", [cls 26 Q, clsR 27 Q]),  -- C0 + 133
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{MinimalFor}", w!"Leanify.Types.MinimalForOf", [cls 30 Q]),  -- C0 + 134
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{MaximalFor}", w!"Leanify.Types.MaximalForOf", [cls 30 Q]),  -- C0 + 135
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsPartition}", w!"Leanify.Types.IsPartitionOf", []),  -- C0 + 136
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsSetAlgebra}", w!"Leanify.Types.IsSetAlgebraOf", []),  -- C0 + 137
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsCompactSystem}", w!"Leanify.Types.IsCompactSystemOf", []),  -- C0 + 138
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsCountablySpanning}", w!"Leanify.Types.IsCountablySpanningOf", []),  -- C0 + 139
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FiniteInter}", w!"Leanify.Types.FiniteInterOf", []),  -- C0 + 140
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsOfFiniteCharacter}", w!"Leanify.Types.IsOfFiniteCharacterOf", []),  -- C0 + 141
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsCoherentWith}", w!"Leanify.Types.IsCoherentWithOf", [cls 13]),  -- C0 + 142
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{GenerateMeasurable}", w!"Leanify.Types.GenerateMeasurableOf", []),  -- C0 + 143
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{GenerateOpen}", w!"Leanify.Types.GenerateOpenOf", []),  -- C0 + 144
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{GenerateHas}", w!"Leanify.Types.GenerateHasOf", []),  -- C0 + 145
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{GenerateSets}", w!"Leanify.Types.GenerateSetsOf", []),  -- C0 + 146
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{CountableGenerateSets}", w!"Leanify.Types.CountableGenerateSetsOf", []),  -- C0 + 147
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{DirSupClosedOn}", w!"Leanify.Types.DirSupClosedOnOf", [cls 32]),  -- C0 + 148
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{DirSupInaccOn}", w!"Leanify.Types.DirSupInaccOnOf", [cls 32]),  -- C0 + 149
+  (SP ⟶ (SP ⟶ .prop), w!"\\operatorname{irreducibleComponents}", w!"Leanify.Types.irreducibleComponentsOf", [cls 13]),  -- C0 + 150
+  (SP ⟶ (SP ⟶ .prop), w!"\\operatorname{constructibleTopologySubbasis}", w!"Leanify.Types.constructibleSubbasisOf", [cls 13])]  -- C0 + 151
+-- (the table in two parts: one list of this length is more than the compiler takes)
+def table2 : List (Ty × Codes × Codes × List Ty) := [
+  (PQ ⟶ SP ⟶ Q, w!"\\operatorname{inf}", w!"Leanify.Types.finInfOf", [cls 150 Q, cls 194 Q]),  -- C0 + 152
+  (PQ ⟶ SP ⟶ Q, w!"\\operatorname{sup}", w!"Leanify.Types.finSupOf", [cls 149 Q, cls 20 Q]),  -- C0 + 153
+  (PQ ⟶ SP ⟶ Q, w!"\\operatorname{inf}", w!"Leanify.Types.finInf1Of", [cls 150 Q, cls 20 Q]),  -- C0 + 154
+  (PQ ⟶ SP ⟶ Q, w!"\\operatorname{gcd}", w!"Leanify.Types.finGcdOf", [cls 11 Q, cls 459 Q]),  -- C0 + 155
+  (PQ ⟶ SP ⟶ Q, w!"\\operatorname{lcm}", w!"Leanify.Types.finLcmOf", [cls 11 Q, cls 459 Q]),  -- C0 + 156
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{SupIndep}", w!"Leanify.Types.finSupIndepOf", [cls 81 Q, cls 193 Q]),  -- C0 + 157
+  (SP ⟶ SP ⟶ .real, w!"\\operatorname{mulEnergy}", w!"Leanify.Types.mulEnergyOf", [cls 0]),  -- C0 + 158
+  (SP ⟶ SP ⟶ .real, w!"\\operatorname{addEnergy}", w!"Leanify.Types.addEnergyOf", [cls 6]),  -- C0 + 159
+  (P ⟶ SP ⟶ SP ⟶ .real, w!"\\operatorname{convolution}", w!"Leanify.Types.convolutionOf", [cls 4]),  -- C0 + 160
+  (P ⟶ SP ⟶ SP ⟶ .real, w!"\\operatorname{addConvolution}", w!"Leanify.Types.addConvolutionOf", [cls 168]),  -- C0 + 161
+  (SP ⟶ P, w!"\\operatorname{finMax}", w!"Leanify.Types.finMaxOf", [cls 34, cls 20]),  -- C0 + 162
+  (SP ⟶ P, w!"\\operatorname{finMin}", w!"Leanify.Types.finMinOf", [cls 34, cls 20])]  -- C0 + 163
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2
 /-- The guards of the indexed sorts (the first index, `guards`, and the second, `guards2`: the
 source and the target of a morphism), and the constants over them. -/
 def guards : List Nat := [C0 + 40]
@@ -4600,6 +4654,27 @@ def kindMods : List Modifier := [
   kindRel phrase!"of commuting scalars over $v$" (C0 + 20) "of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`)" true]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  { sing := phrase!"partition", plural := phrase!"partitions", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 136) a,
+    doc := "of a set of subsets of a type: none is empty and every element lies in exactly one of them (Mathlib `Setoid.IsPartition`)" },
+  { sing := phrase!"algebra of sets", plural := phrase!"algebra of setss", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 137) a,
+    doc := "of a set of subsets of a type: it contains the empty set and is closed under complements and unions of two (Mathlib `MeasureTheory.IsSetAlgebra`)" },
+  { sing := phrase!"compact system", plural := phrase!"compact systems", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 138) a,
+    doc := "of a set of subsets of a type: a sequence of its members with empty intersection has finitely many members with empty intersection (Mathlib `IsCompactSystem`)" },
+  { sing := phrase!"countably spanning system", plural := phrase!"countably spanning systems", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 139) a,
+    doc := "of a set of subsets of a type: countably many of its members cover the type (Mathlib `IsCountablySpanning`)" },
+  { sing := phrase!"system closed under finite intersections", plural := phrase!"system closed under finite intersectionss", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 140) a,
+    doc := "of a set of subsets of a type: it contains the whole type and the intersection of two of its members (Mathlib `FiniteInter`)" },
+  { sing := phrase!"system of finite character", plural := phrase!"system of finite characters", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 141) a,
+    doc := "of a set of subsets of a type: a set is in it exactly if all its finite subsets are (Mathlib `Order.IsOfFiniteCharacter`)" },
+  { sing := phrase!"coherent system", plural := phrase!"coherent systems", ty := SP ⟶ .prop,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 142) a,
+    doc := "of a set of subsets of a topological space: a set is open exactly if its trace on each of them is open (Mathlib `Topology.IsCoherentWith`)" },
   elemNoun phrase!"fibrant object" phrase!"fibrant objects" (fun x => k1 (C0 + 73) x) "of a category with fibrations and a terminal object: the morphism to the terminal object is a fibration (Mathlib `HomotopicalAlgebra.IsFibrant`)",
   elemNoun phrase!"cofibrant object" phrase!"cofibrant objects" (fun x => k1 (C0 + 74) x) "of a category with cofibrations and an initial object: the morphism from the initial object is a cofibration (Mathlib `HomotopicalAlgebra.IsCofibrant`)",
   elemNoun phrase!"connected object" phrase!"connected objects" (fun x => k1 (C0 + 60) x) "of a category: not initial, and every monomorphism to it from an object that is not initial is an isomorphism (Mathlib `CategoryTheory.PreGaloisCategory.IsConnected`)",
@@ -4649,6 +4724,81 @@ def nouns : List Noun := [
     doc := "a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"sup-independent on the finite set $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 157) f a,
+    doc := "of a map into a lattice with a least element and a finite set of indices: each value is disjoint from the supremum of the values at the other indices of every part of the set (Mathlib `Finset.SupIndep`)" },
+  { phrase := phrase!"in the sigma-algebra generated by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun a => k2 (C0 + 143) c a,
+    doc := "of a subset and a set of subsets of a type: it is obtained from the members by complements and countable unions (Mathlib `MeasurableSpace.GenerateMeasurable`)" },
+  { phrase := phrase!"open in the topology generated by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun a => k2 (C0 + 144) c a,
+    doc := "of a subset and a set of subsets of a type: it is obtained from the members by finite intersections and unions (Mathlib `TopologicalSpace.GenerateOpen`)" },
+  { phrase := phrase!"in the dynkin system generated by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun a => k2 (C0 + 145) c a,
+    doc := "of a subset and a set of subsets of a type: it is obtained from the members by complements and countable disjoint unions (Mathlib `MeasurableSpace.DynkinSystem.GenerateHas`)" },
+  { phrase := phrase!"in the filter generated by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun a => k2 (C0 + 146) c a,
+    doc := "of a subset and a set of subsets of a type: it contains a finite intersection of members (Mathlib `Filter.GenerateSets`)" },
+  { phrase := phrase!"in the countably generated filter of $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun a => k2 (C0 + 147) c a,
+    doc := "of a subset and a set of subsets of a type: it contains a countable intersection of members (Mathlib `Filter.CountableGenerateSets`)" },
+  { phrase := phrase!"stable under directed suprema from $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun a => k2 (C0 + 148) c a,
+    doc := "of a subset of a preordered set and a set of subsets: it contains the least upper bound of every directed nonempty member that lies in it (Mathlib `DirSupClosedOn`)" },
+  { phrase := phrase!"inaccessible by directed suprema from $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun a => k2 (C0 + 149) c a,
+    doc := "of a subset of a preordered set and a set of subsets: a directed nonempty member whose least upper bound lies in it meets it (Mathlib `DirSupInaccOn`)" },
+  { phrase := phrase!"algebraically independent", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun v => app (lift (.constAt (C0 + 129) [P, Q, .par 2])) v,
+    doc := "of a family of elements of a commutative algebra over a commutative ring: no nonzero polynomial over the ring vanishes at it (Mathlib `AlgebraicIndependent R x`)" },
+  { phrase := phrase!"transcendence-generating", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun v => app (lift (.constAt (C0 + 130) [P, Q, .par 2])) v,
+    doc := "of a family of elements of a commutative algebra over a commutative ring: a transcendence basis, an algebraically independent family that is maximal among such (Mathlib `IsTranscendenceBasis R x`)" },
+  { phrase := phrase!"orthogonally idempotent", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 131) a,
+    doc := "of a family of elements of a ring: each is idempotent and the product of two different members is `0` (Mathlib `OrthogonalIdempotents`)" },
+  { phrase := phrase!"completely orthogonally idempotent", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 132) a,
+    doc := "of a finite family of elements of a ring: orthogonally idempotent with sum `1` (Mathlib `CompleteOrthogonalIdempotents`)" },
+  { phrase := phrase!"convexly independent", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun a => kk1 (C0 + 133) a,
+    doc := "of a family of points of a real normed space: no member lies in the convex hull of the others (Mathlib `ConvexIndependent ℝ`)" },
+  { phrase := phrase!"minimal for $v$ on $v$", prenominal := false, ty := P,
+    pred := close <| lamT PQ (fun _ => tt) fun f => lamT SP (fun _ => tt) fun a => lamT P (fun _ => tt) fun i => app (kk2 (C0 + 134) f a) i,
+    doc := "of an index, a map into an ordered set and a set of indices: the index is in the set and no index of the set has a strictly smaller value (Mathlib `MinimalFor`)" },
+  { phrase := phrase!"maximal for $v$ on $v$", prenominal := false, ty := P,
+    pred := close <| lamT PQ (fun _ => tt) fun f => lamT SP (fun _ => tt) fun a => lamT P (fun _ => tt) fun i => app (kk2 (C0 + 135) f a) i,
+    doc := "of an index, a map into an ordered set and a set of indices: the index is in the set and no index of the set has a strictly larger value (Mathlib `MaximalFor`)" },
+  { phrase := phrase!"in meromorphic normal form at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 113) f x,
+    doc := "of a map from a nontrivially normed field to a normed space over it: near the point it vanishes identically, or it is a power of `z - x` times an analytic map that does not vanish at the point (Mathlib `MeromorphicNFAt`)" },
+  { phrase := phrase!"in meromorphic normal form on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 114) f a,
+    doc := "of a map from a nontrivially normed field to a normed space over it and a set: in meromorphic normal form at every point of the set (Mathlib `MeromorphicNFOn`)" },
+  { phrase := phrase!"continuously polynomial at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 120) [P, Q, .par 2])) f x,
+    doc := "of a map between normed spaces over a nontrivially normed field and a point: near the point it is the sum of a formal power series with finitely many terms (Mathlib `CPolynomialAt`)" },
+  { phrase := phrase!"continuously polynomial on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 121) [P, Q, .par 2])) f a,
+    doc := "of a map between normed spaces over a nontrivially normed field and a set: continuously polynomial at every point of the set (Mathlib `CPolynomialOn`)" },
+  { phrase := phrase!"with symmetric second derivative at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 122) [P, Q, .par 2])) f x,
+    doc := "of a map between normed spaces over a nontrivially normed field and a point: the second derivative at the point is a symmetric bilinear map (Mathlib `IsSymmSndFDerivAt`)" },
+  { phrase := phrase!"with symmetric second derivative at $v$ within $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 123) [P, Q, .par 2])) f a) x,
+    doc := "of a map between normed spaces over a nontrivially normed field, a set and a point: the second derivative along the set at the point is a symmetric bilinear map (Mathlib `IsSymmSndFDerivWithinAt`)" },
+  { phrase := phrase!"line-differentiable at $v$ along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun v => lamT PQ (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 124) [P, Q, .par 2])) f x) v,
+    doc := "of a map between normed spaces over a nontrivially normed field, a point and a direction: `t ↦ f (x + t v)` is differentiable at `0` (Mathlib `LineDifferentiableAt`)" },
+  { phrase := phrase!"line-differentiable at $v$ along $v$ within $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun v => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (app (app2 (lift (.constAt (C0 + 125) [P, Q, .par 2])) f a) x) v,
+    doc := "of a map between normed spaces over a nontrivially normed field, a point, a direction and a set: `t ↦ f (x + t v)` is differentiable at `0` along the times at which `x + t v` is in the set (Mathlib `LineDifferentiableWithinAt`)" },
+  { phrase := phrase!"with line derivative $v$ at $v$ along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT Q (fun _ => tt) fun d => lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun v => lamT PQ (fun _ => tt) fun f => app (app (app2 (lift (.constAt (C0 + 126) [P, Q, .par 2])) f d) x) v,
+    doc := "of a map between normed spaces over a nontrivially normed field, a vector, a point and a direction: `t ↦ f (x + t v)` has the derivative `d` at `0` (Mathlib `HasLineDerivAt`)" },
+  { phrase := phrase!"with line derivative $v$ at $v$ along $v$ within $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT Q (fun _ => tt) fun d => lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun v => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (app (app (app2 (lift (.constAt (C0 + 127) [P, Q, .par 2])) f d) a) x) v,
+    doc := "of a map between normed spaces over a nontrivially normed field, a vector, a point, a direction and a set: the same along the times at which `x + t v` is in the set (Mathlib `HasLineDerivWithinAt`)" },
   { phrase := phrase!"isomorphic as an object to $v$", prenominal := false, ty := P,
     pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 75) x y,
     doc := "of two objects of a category: there is an isomorphism between them (Mathlib `CategoryTheory.IsIsomorphic`)" },
@@ -4766,6 +4916,44 @@ def mods : List Modifier := [
     doc := "of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`)" }]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"infimum of $v$ over the finite set $v$", ty := PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 152) [P, Q],
+    doc := "of a map into a meet-semilattice with a greatest element and a finite set of indices: the greatest lower bound of the values, the greatest element where the set is empty (Mathlib `Finset.inf`)" },
+  { name := phrase!"supremum of $v$ over the nonempty finite set $v$", ty := PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 153) [P, Q],
+    doc := "of a map into a join-semilattice and a nonempty finite set of indices: the least upper bound of the values (Mathlib `Finset.sup'`)" },
+  { name := phrase!"infimum of $v$ over the nonempty finite set $v$", ty := PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 154) [P, Q],
+    doc := "of a map into a meet-semilattice and a nonempty finite set of indices: the greatest lower bound of the values (Mathlib `Finset.inf'`)" },
+  { name := phrase!"gcd of $v$ over the finite set $v$", ty := PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 155) [P, Q],
+    doc := "of a map into a normalized GCD domain and a finite set of indices: the normalized greatest common divisor of the values (Mathlib `Finset.gcd`)" },
+  { name := phrase!"lcm of $v$ over the finite set $v$", ty := PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 156) [P, Q],
+    doc := "of a map into a normalized GCD domain and a finite set of indices: the normalized least common multiple of the values (Mathlib `Finset.lcm`)" },
+  { name := phrase!"multiplicative energy of $v$ and $v$", ty := SP ⟶ SP ⟶ .real, value := .constAt (C0 + 158) [P],
+    doc := "of two finite subsets of a type with a multiplication: the number of quadruples `(a₁, a₂, b₁, b₂)` with `a₁ b₁ = a₂ b₂` (Mathlib `Finset.mulEnergy`)" },
+  { name := phrase!"additive energy of $v$ and $v$", ty := SP ⟶ SP ⟶ .real, value := .constAt (C0 + 159) [P],
+    doc := "of two finite subsets of a type with an addition: the number of quadruples `(a₁, a₂, b₁, b₂)` with `a₁ + b₁ = a₂ + b₂` (Mathlib `Finset.addEnergy`)" },
+  { name := phrase!"representation count of $v$ as a product from $v$ and $v$", ty := P ⟶ SP ⟶ SP ⟶ .real, value := .constAt (C0 + 160) [P],
+    doc := "of an element and two finite subsets of a group: the number of pairs `(a, b)` of the two sets with `a b⁻¹ = x` (Mathlib `Finset.convolution`)" },
+  { name := phrase!"representation count of $v$ as a sum from $v$ and $v$", ty := P ⟶ SP ⟶ SP ⟶ .real, value := .constAt (C0 + 161) [P],
+    doc := "of an element and two finite subsets of an additive group: the number of pairs `(a, b)` of the two sets with `a - b = x` (Mathlib `Finset.addConvolution`)" },
+  { name := phrase!"top member of the nonempty finite set $v$", ty := SP ⟶ P, value := .constAt (C0 + 162) [P],
+    doc := "of a nonempty finite subset of a linearly ordered set (Mathlib `Finset.max'`)" },
+  { name := phrase!"bottom member of the nonempty finite set $v$", ty := SP ⟶ P, value := .constAt (C0 + 163) [P],
+    doc := "of a nonempty finite subset of a linearly ordered set (Mathlib `Finset.min'`)" },
+  { name := phrase!"irreducible-component system of $v$", ty := SP ⟶ (SP ⟶ .prop), value := .constAt (C0 + 150) [P],
+    doc := "of a topological space: its maximal irreducible closed subsets (Mathlib `irreducibleComponents`)" },
+  { name := phrase!"constructible subbasis of $v$", ty := SP ⟶ (SP ⟶ .prop), value := .constAt (C0 + 151) [P],
+    doc := "of a topological space: the compact open sets and their complements (Mathlib `constructibleTopologySubbasis`)" },
+  { name := phrase!"trailing coefficient of $v$ at $v$", ty := PQ ⟶ P ⟶ Q, value := .constAt (C0 + 115) [P, Q],
+    doc := "of a map from a nontrivially normed field to a normed space over it and a point: the value at the point of the analytic factor of the map, `0` where the map is not meromorphic there (Mathlib `meromorphicTrailingCoeffAt`)" },
+  { name := phrase!"slope of $v$ from $v$ at $v$", ty := PQ ⟶ P ⟶ P ⟶ Q, value := .constAt (C0 + 116) [P, Q],
+    doc := "of a map from a nontrivially normed field to a normed space over it and two points: `(f b - f a) / (b - a)`, and the derivative at `a` where `b = a` (Mathlib `dslope`)" },
+  { name := phrase!"order of vanishing of $v$ at $v$", ty := PQ ⟶ P ⟶ .real, value := .constAt (C0 + 117) [P, Q],
+    doc := "of a map from a nontrivially normed field to a normed space over it and a point: the order of the zero of the map at the point, `0` where it is not analytic or vanishes identically nearby (Mathlib `analyticOrderNatAt`)" },
+  { name := phrase!"value at $v$ of the meromorphic normal form of $v$ at $v$", ty := P ⟶ PQ ⟶ P ⟶ Q, value := .constAt (C0 + 118) [P, Q],
+    doc := "of a map from a nontrivially normed field to a normed space over it and two points: the map changed at the second point so that it is in normal form there (Mathlib `toMeromorphicNFAt`)" },
+  { name := phrase!"value at $v$ of the meromorphic normal form of $v$ on $v$", ty := P ⟶ PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 119) [P, Q],
+    doc := "of a map from a nontrivially normed field to a normed space over it, a point and a set: the map changed on the set so that it is in normal form on it (Mathlib `toMeromorphicNFOn`)" },
+  { name := phrase!"line derivative of $v$ within $v$ at $v$ along $v$", ty := PQ ⟶ SP ⟶ P ⟶ P ⟶ Q, value := .constAt (C0 + 128) [P, Q, .par 2],
+    doc := "of a map between normed spaces over a nontrivially normed field, a set, a point and a direction: the derivative at `0` of `t ↦ f (x + t v)` along the times at which `x + t v` is in the set, `0` where there is none (Mathlib `lineDerivWithin`)" },
   { name := phrase!"chosen separator of $v$", ty := SP ⟶ P, value := .constAt (C0 + 86) [P],
     doc := "of a category with separator (Mathlib `CategoryTheory.separator`)" },
   { name := phrase!"chosen coseparator of $v$", ty := SP ⟶ P, value := .constAt (C0 + 87) [P],

@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Infima, suprema, greatest common divisors, energies and extreme elements over a finite subset, stated through the finite set of Mathlib.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite subsets}
+
+\begin{lemma}\label{fininfof}
+Let $I$ be a set and let $X$ be a complete lattice. Let $f\colon I\to X$ be a map and let $A\subseteq I$ be finite. Let $m$ be the infimum of $f$ over the finite set $A$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{finsupof}
+Let $I$ be a set and let $X$ be a nonempty lattice. Let $f\colon I\to X$ be a map and let $A\subseteq I$ be finite. Let $m$ be the supremum of $f$ over the nonempty finite set $A$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{fininf1of}
+Let $I$ be a set and let $X$ be a nonempty lattice. Let $f\colon I\to X$ be a map and let $A\subseteq I$ be finite. Let $m$ be the infimum of $f$ over the nonempty finite set $A$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{fingcdof}
+Let $I$ be a set and let $X$ be a normalized GCD domain. Let $f\colon I\to X$ be a map and let $A\subseteq I$ be finite. Let $m$ be the gcd of $f$ over the finite set $A$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{finlcmof}
+Let $I$ be a set and let $X$ be a normalized GCD domain. Let $f\colon I\to X$ be a map and let $A\subseteq I$ be finite. Let $m$ be the lcm of $f$ over the finite set $A$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{finsupindep}
+Let $I$ be a set and let $X$ be a complete lattice. Let $f\colon I\to X$ be a map and let $A\subseteq I$ be finite. If $f$ is sup-independent on the finite set $A$, then $f$ is sup-independent on the finite set $A$.
+\end{lemma}
+
+\begin{lemma}\label{mulenergyof}
+Let $G$ be a group and let $A\subseteq G$ be finite and let $B\subseteq G$ be finite. Let $m$ be the multiplicative energy of $A$ and $B$. Then $0\le m$.
+\end{lemma}
+
+\begin{lemma}\label{addenergyof}
+Let $G$ be an additive group and let $A\subseteq G$ be finite and let $B\subseteq G$ be finite. Let $m$ be the additive energy of $A$ and $B$. Then $0\le m$.
+\end{lemma}
+
+\begin{lemma}\label{convolutionof}
+Let $G$ be a group, let $x\in G$ and let $A\subseteq G$ be finite and let $B\subseteq G$ be finite. Let $m$ be the representation count of $x$ as a product from $A$ and $B$. Then $0\le m$.
+\end{lemma}
+
+\begin{lemma}\label{addconvolutionof}
+Let $G$ be an additive group, let $x\in G$ and let $A\subseteq G$ be finite and let $B\subseteq G$ be finite. Let $m$ be the representation count of $x$ as a sum from $A$ and $B$. Then $0\le m$.
+\end{lemma}
+
+\begin{lemma}\label{finmaxof}
+Let $X$ be a nonempty linearly ordered set and let $A\subseteq X$ be finite. Let $m$ be the top member of the nonempty finite set $A$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{finminof}
+Let $X$ be a nonempty linearly ordered set and let $A\subseteq X$ be finite. Let $m$ be the bottom member of the nonempty finite set $A$. Then $m=m$.
+\end{lemma}
+
+\end{document}
