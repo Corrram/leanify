@@ -605,7 +605,10 @@ where
         | some (k, t) =>
           ((List.range ps.length).reverse.find? fun j => j > i &&
             (match (ps[j]? : Option Tm).bind key with
-              | some (k', t') => t' == t && (needs k).contains k'
+              -- (also after a class that gives one it needs: `a braided cartesian category`,
+              -- the monoidal structure of the cartesian one)
+              | some (k', t') => t' == t && ((needs k).contains k' ||
+                  (needs k).any fun n => (((C.vocab.tycons[k']?).map (·.gives)).getD []).contains n)
               | none => false)).map fun j => (i, j)
         | none => none
       match late with

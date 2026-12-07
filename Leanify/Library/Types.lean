@@ -5200,7 +5200,14 @@ def classes : List TyCon := [
   { name := w!"strongly connected quiver", lean := w!"Leanify.Types.StronglyConnectedQuiver", needs := [K0 + 1], prop := true },  -- K0 + 6
   { name := w!"strictly strongly connected quiver", lean := w!"Leanify.Types.SStronglyConnectedQuiver", needs := [K0 + 1], prop := true },  -- K0 + 7
   { name := w!"convex space", lean := w!"Convexity.ConvexSpace", args := [.real] },  -- K0 + 8
-  { name := w!"convex distance", lean := w!"Convexity.IsConvexDist", needs := [K0 + 8, 15], prop := true }  -- K0 + 9
+  { name := w!"convex distance", lean := w!"Convexity.IsConvexDist", needs := [K0 + 8, 15], prop := true },  -- K0 + 9
+  { name := w!"bicategory", lean := w!"Leanify.Types.SmallBicategory" },  -- K0 + 10
+  { name := w!"strict bicategory", lean := w!"CategoryTheory.Bicategory.Strict", needs := [K0 + 10], prop := true },  -- K0 + 11
+  { name := w!"locally groupoidal bicategory", lean := w!"Leanify.Types.LocallyGroupoidBicategory", needs := [K0 + 10], prop := true },  -- K0 + 12
+  { name := w!"locally discrete bicategory", lean := w!"Leanify.Types.LocallyDiscreteBicategory", needs := [K0 + 10], prop := true },  -- K0 + 13
+  { name := w!"left action category", lean := w!"CategoryTheory.MonoidalCategory.MonoidalLeftAction", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 14
+  { name := w!"right action category", lean := w!"CategoryTheory.MonoidalCategory.MonoidalRightAction", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 15
+  { name := w!"enriched ordinary category", lean := w!"CategoryTheory.EnrichedOrdinaryCategory", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7] }  -- K0 + 16
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
@@ -5228,10 +5235,80 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ P) ⟶ .real ⟶ SP, w!"\\operatorname{ptsOfPeriod}", w!"Leanify.Types.ptsOfPeriodOf", []),  -- C0 + 21
   (Q ⟶ SP ⟶ SP, w!"\\operatorname{fixedBy}", w!"Leanify.Types.fixedByOf", [cls 4 Q, clsOver 178 Q]),  -- C0 + 22
   (.real ⟶ .prop, w!"\\operatorname{IsMultiplyPretransitive}", w!"Leanify.Types.MultiplyPretransitiveOf", [cls 4 Q, clsOver 178 Q]),  -- C0 + 23
-  ((P ⟶ .real) ⟶ SP ⟶ .real ⟶ .prop, w!"\\operatorname{StrongConcaveOn}", w!"Leanify.Types.StrongConcaveOnOf", [cls 26, clsR 27])  -- C0 + 24
+  ((P ⟶ .real) ⟶ SP ⟶ .real ⟶ .prop, w!"\\operatorname{StrongConcaveOn}", w!"Leanify.Types.StrongConcaveOnOf", [cls 26, clsR 27]),  -- C0 + 24
+  (P ⟶ .prop, w!"\\operatorname{MonObj}", w!"Leanify.Types.MonObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7)]),  -- C0 + 25
+  (P ⟶ .prop, w!"\\operatorname{AddMonObj}", w!"Leanify.Types.AddMonObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7)]),  -- C0 + 26
+  (P ⟶ .prop, w!"\\operatorname{ComonObj}", w!"Leanify.Types.ComonObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7)]),  -- C0 + 27
+  (P ⟶ .prop, w!"\\operatorname{GrpObj}", w!"Leanify.Types.GrpObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 43)]),  -- C0 + 28
+  (P ⟶ .prop, w!"\\operatorname{AddGrpObj}", w!"Leanify.Types.AddGrpObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 43)]),  -- C0 + 29
+  (P ⟶ .prop, w!"\\operatorname{BimonObj}", w!"Leanify.Types.BimonObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7), cls (SegA4.K0 + 35)]),  -- C0 + 30
+  (P ⟶ .prop, w!"\\operatorname{HopfObj}", w!"Leanify.Types.HopfObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7), cls (SegA4.K0 + 35)]),  -- C0 + 31
+  (P ⟶ .prop, w!"\\operatorname{HasRightDual}", w!"Leanify.Types.HasRightDualOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7)]),  -- C0 + 32
+  (P ⟶ .prop, w!"\\operatorname{HasLeftDual}", w!"Leanify.Types.HasLeftDualOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7)]),  -- C0 + 33
+  (P ⟶ .prop, w!"\\operatorname{Closed}", w!"Leanify.Types.ClosedOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7)]),  -- C0 + 34
+  (P ⟶ .prop, w!"\\operatorname{RingObj}", w!"Leanify.Types.RingObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 43), cls (SegA4.K0 + 35)]),  -- C0 + 35
+  (P ⟶ .prop, w!"\\operatorname{CommRingObj}", w!"Leanify.Types.CommRingObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 43), cls (SegA4.K0 + 35)]),  -- C0 + 36
+  (P ⟶ .prop, w!"\\operatorname{CommGrpObj}", w!"Leanify.Types.CommGrpObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 43), cls (SegA4.K0 + 35)]),  -- C0 + 37
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{ExactPairing}", w!"Leanify.Types.ExactPairingOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7)]),  -- C0 + 38
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{OverClass}", w!"Leanify.Types.OverClassOn", [cls (SegA4.K0 + 3)]),  -- C0 + 39
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{GradedMonoid}", w!"Leanify.Types.GradedMonoidFam", [cls 167, cls 10 Q]),  -- C0 + 40
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{GradedOne}", w!"Leanify.Types.GradedOneFam", [cls 167, cls 10 Q]),  -- C0 + 41
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{GradedMul}", w!"Leanify.Types.GradedMulFam", [cls 167, cls 10 Q]),  -- C0 + 42
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{GradedRing}", w!"Leanify.Types.GradedRingFam", [cls 167, cls 10 Q]),  -- C0 + 43
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{Decomposition}", w!"Leanify.Types.DecompositionFam", [cls 24 Q]),  -- C0 + 44
+  ((P ⟶ SQ) ⟶ Q ⟶ .prop, w!"\\operatorname{IsHomogeneousElem}", w!"Leanify.Types.HomogeneousElemFam", [cls 10 Q]),  -- C0 + 45
+  (PQ ⟶ (P ⟶ SQ) ⟶ SP ⟶ .prop, w!"\\operatorname{pi}", w!"Leanify.Types.InSetPiOf", []),  -- C0 + 46
+  (PQ ⟶ PQ ⟶ .prop, w!"\\operatorname{StrongLT}", w!"Leanify.Types.StrongLTOf", [cls 31 Q]),  -- C0 + 47
+  (SP ⟶ RP, w!"\\operatorname{offDiag}", w!"Leanify.Types.offDiagRelOf", []),  -- C0 + 48
+  (P ⟶ RP ⟶ SP, w!"\\operatorname{ball}", w!"Leanify.Types.entourageBallOf", []),  -- C0 + 49
+  (RP ⟶ .prop, w!"\\operatorname{IsCornerFree}", w!"Leanify.Types.CornerFreeRelOf", [cls 169]),  -- C0 + 50
+  (SP ⟶ SP ⟶ P ⟶ RP, w!"\\operatorname{antidiag}", w!"Leanify.Types.mulAntidiagRelOf", [cls 0]),  -- C0 + 51
+  (SP ⟶ SP ⟶ P ⟶ RP, w!"\\operatorname{antidiag}", w!"Leanify.Types.addAntidiagRelOf", [cls 6]),  -- C0 + 52
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{LeftTotal}", w!"Leanify.Types.LeftTotalRelOf", []),  -- C0 + 53
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{RightTotal}", w!"Leanify.Types.RightTotalRelOf", []),  -- C0 + 54
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{BiTotal}", w!"Leanify.Types.BiTotalRelOf", []),  -- C0 + 55
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{LeftUnique}", w!"Leanify.Types.LeftUniqueRelOf", []),  -- C0 + 56
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{RightUnique}", w!"Leanify.Types.RightUniqueRelOf", []),  -- C0 + 57
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{BiUnique}", w!"Leanify.Types.BiUniqueRelOf", []),  -- C0 + 58
+  ((P ⟶ SQ) ⟶ SP ⟶ SQ, w!"\\operatorname{upperPolar}", w!"Leanify.Types.upperPolarOf", []),  -- C0 + 59
+  ((P ⟶ SQ) ⟶ SQ ⟶ SP, w!"\\operatorname{lowerPolar}", w!"Leanify.Types.lowerPolarOf", []),  -- C0 + 60
+  ((P ⟶ SQ) ⟶ SP ⟶ .prop, w!"\\operatorname{IsExtent}", w!"Leanify.Types.IsExtentOf", []),  -- C0 + 61
+  ((P ⟶ SQ) ⟶ SQ ⟶ .prop, w!"\\operatorname{IsIntent}", w!"Leanify.Types.IsIntentOf", []),  -- C0 + 62
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{Semicontinuous}", w!"Leanify.Types.SemicontRelOf", [cls 13]),  -- C0 + 63
+  ((P ⟶ SQ) ⟶ P ⟶ .prop, w!"\\operatorname{SemicontinuousAt}", w!"Leanify.Types.SemicontRelAtOf", [cls 13]),  -- C0 + 64
+  ((P ⟶ SQ) ⟶ SP ⟶ .prop, w!"\\operatorname{SemicontinuousOn}", w!"Leanify.Types.SemicontRelOnOf", [cls 13]),  -- C0 + 65
+  ((P ⟶ SQ) ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{SemicontinuousWithinAt}", w!"Leanify.Types.SemicontRelWithinAtOf", [cls 13]),  -- C0 + 66
+  ((P ⟶ P) ⟶ (P ⟶ P) ⟶ .prop, w!"\\operatorname{Commute}", w!"Leanify.Types.FunCommute2Of", []),  -- C0 + 67
+  ((P ⟶ P) ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{SameCycle}", w!"Leanify.Types.SameCycleOf", []),  -- C0 + 68
+  ((P ⟶ P) ⟶ (P ⟶ P) ⟶ .prop, w!"\\operatorname{Disjoint}", w!"Leanify.Types.PermDisjointOf", []),  -- C0 + 69
+  ((P ⟶ P) ⟶ SP ⟶ .prop, w!"\\operatorname{IsCycleOn}", w!"Leanify.Types.IsCycleOnOf", []),  -- C0 + 70
+  ((P ⟶ P) ⟶ .prop, w!"\\operatorname{IsThreeCycle}", w!"Leanify.Types.IsThreeCycleOf", [cls 21]),  -- C0 + 71
+  ((P ⟶ P) ⟶ SP, w!"\\operatorname{supp}", w!"Leanify.Types.permSupportOf", [cls 21]),  -- C0 + 72
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{Equicontinuous}", w!"Leanify.Types.EquicontFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 73
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ Q ⟶ .prop, w!"\\operatorname{EquicontinuousAt}", w!"Leanify.Types.EquicontAtFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 74
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{EquicontinuousOn}", w!"Leanify.Types.EquicontOnFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 75
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ Q ⟶ .prop, w!"\\operatorname{EquicontinuousWithinAt}", w!"Leanify.Types.EquicontWithinAtFamOf", [cls 13 Q, cls 144 (.par 2)]),  -- C0 + 76
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{UniformEquicontinuous}", w!"Leanify.Types.UnifEquicontFamOf", [cls 144 Q, cls 144 (.par 2)]),  -- C0 + 77
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{UniformEquicontinuousOn}", w!"Leanify.Types.UnifEquicontOnFamOf", [cls 144 Q, cls 144 (.par 2)]),  -- C0 + 78
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ SQ ⟶ .prop, w!"\\operatorname{HasSumUniformlyOn}", w!"Leanify.Types.HasSumUniformlyOnFamOf", [cls 169 (.par 2), cls 144 (.par 2)]),  -- C0 + 79
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{HasSumUniformly}", w!"Leanify.Types.HasSumUniformlyFamOf", [cls 169 (.par 2), cls 144 (.par 2)]),  -- C0 + 80
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{SummableUniformlyOn}", w!"Leanify.Types.SummableUniformlyOnFamOf", [cls 169 (.par 2), cls 144 (.par 2)]),  -- C0 + 81
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ SQ ⟶ .prop, w!"\\operatorname{HasSumLocallyUniformlyOn}", w!"Leanify.Types.HasSumLocallyUniformlyOnFamOf", [cls 13 Q, cls 169 (.par 2), cls 144 (.par 2)]),  -- C0 + 82
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{HasSumLocallyUniformly}", w!"Leanify.Types.HasSumLocallyUniformlyFamOf", [cls 13 Q, cls 169 (.par 2), cls 144 (.par 2)]),  -- C0 + 83
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{SummableLocallyUniformlyOn}", w!"Leanify.Types.SummableLocallyUniformlyOnFamOf", [cls 13 Q, cls 169 (.par 2), cls 144 (.par 2)]),  -- C0 + 84
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ SQ ⟶ .prop, w!"\\operatorname{HasProdUniformlyOn}", w!"Leanify.Types.HasProdUniformlyOnFamOf", [cls 11 (.par 2), cls 144 (.par 2)]),  -- C0 + 85
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{HasProdUniformly}", w!"Leanify.Types.HasProdUniformlyFamOf", [cls 11 (.par 2), cls 144 (.par 2)]),  -- C0 + 86
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{MultipliableUniformlyOn}", w!"Leanify.Types.MultipliableUniformlyOnFamOf", [cls 11 (.par 2), cls 144 (.par 2)]),  -- C0 + 87
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ SQ ⟶ .prop, w!"\\operatorname{HasProdLocallyUniformlyOn}", w!"Leanify.Types.HasProdLocallyUniformlyOnFamOf", [cls 13 Q, cls 11 (.par 2), cls 144 (.par 2)]),  -- C0 + 88
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{HasProdLocallyUniformly}", w!"Leanify.Types.HasProdLocallyUniformlyFamOf", [cls 13 Q, cls 11 (.par 2), cls 144 (.par 2)]),  -- C0 + 89
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ SQ ⟶ .prop, w!"\\operatorname{MultipliableLocallyUniformlyOn}", w!"Leanify.Types.MultipliableLocallyUniformlyOnFamOf", [cls 13 Q, cls 11 (.par 2), cls 144 (.par 2)])  -- C0 + 90
 ]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kind phrase!"bicategory" phrase!"bicategories" [K0 + 10] "objects, 1-morphisms between two objects that are the objects of a category, and composition that is associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.Bicategory`)",
+  kindOver phrase!"left-acted category" phrase!"left-acted categories" [cls (SegA4.K0 + 3), clsOver (K0 + 14) Q] "over a monoidal category `V` of the article: a category with a left action `c ⊙ d` of the monoidal category, associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.MonoidalCategory.MonoidalLeftAction`)",
+  kindOver phrase!"right-acted category" phrase!"right-acted categories" [cls (SegA4.K0 + 3), clsOver (K0 + 15) Q] "over a monoidal category `V` of the article: a category with a right action of the monoidal category, associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.MonoidalCategory.MonoidalRightAction`)",
+  kindOver phrase!"enriched ordinary category" phrase!"enriched ordinary categories" [cls (SegA4.K0 + 3), clsOver (K0 + 16) Q] "over a monoidal category `V` of the article: a category with an enrichment in the monoidal category whose underlying category it is (Mathlib `CategoryTheory.EnrichedOrdinaryCategory`)",
   kindOf phrase!"real convex space" phrase!"real convex spaces" [clsR (K0 + 8)] "a type with convex combinations of its points with real weights, by families of weights of finite support (Mathlib `Convexity.ConvexSpace ℝ X`)",
   kindOf phrase!"real convex metric space" phrase!"real convex metric spaces" [clsR (K0 + 8), cls 15, cls (K0 + 9)] "a real convex space with a distance that is convex: the distance of two convex combinations with the same weights is at most the combination of the distances (Mathlib `Convexity.IsConvexDist`)",
   kindOver phrase!"charted space" phrase!"charted spaces" [cls 13, clsOver (K0 + 0) Q] "over a topological space `H` of the article, the model space: a topological space with an atlas of charts into `H` (Mathlib `ChartedSpace H M`)",
@@ -5239,6 +5316,9 @@ def kinds : List Noun := [
 ]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
+  kindAdj phrase!"strict" (K0 + 11) "of a bicategory: composition of 1-morphisms is strictly associative and unital (Mathlib `CategoryTheory.Bicategory.Strict`)",
+  kindAdj phrase!"locally groupoidal" (K0 + 12) "of a bicategory: every 2-morphism is invertible (Mathlib `CategoryTheory.Bicategory.IsLocallyGroupoid`)",
+  kindAdj phrase!"locally discrete" (K0 + 13) "of a bicategory: every 2-morphism is an identity (Mathlib `CategoryTheory.Bicategory.IsLocallyDiscrete`)",
   { phrase := phrase!"thin", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 2))),
     doc := "of a quiver: at most one arrow between every two vertices (Mathlib `Quiver.IsThin`)" },
   { phrase := phrase!"with reverse", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 3))),
@@ -5260,10 +5340,159 @@ def kindMods : List Modifier := [
 ]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  elemNoun phrase!"monoid object" phrase!"monoid objects" (fun x => k1 (C0 + 25) x) "of a monoidal category: an object with a unit and a multiplication that are unital and associative: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.MonObj X)`)",
+  elemNoun phrase!"additive monoid object" phrase!"additive monoid objects" (fun x => k1 (C0 + 26) x) "of a monoidal category: a monoid object written additively: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.AddMonObj X)`)",
+  elemNoun phrase!"comonoid object" phrase!"comonoid objects" (fun x => k1 (C0 + 27) x) "of a monoidal category: an object with a counit and a comultiplication that are counital and coassociative: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.ComonObj X)`)",
+  elemNoun phrase!"group object" phrase!"group objects" (fun x => k1 (C0 + 28) x) "of a cartesian monoidal category: a monoid object with an inverse: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.GrpObj X)`)",
+  elemNoun phrase!"additive group object" phrase!"additive group objects" (fun x => k1 (C0 + 29) x) "of a cartesian monoidal category: a group object written additively: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.AddGrpObj X)`)",
+  elemNoun phrase!"bimonoid object" phrase!"bimonoid objects" (fun x => k1 (C0 + 30) x) "of a braided monoidal category: a monoid and comonoid object whose structures are compatible: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.BimonObj X)`)",
+  elemNoun phrase!"hopf object" phrase!"hopf objects" (fun x => k1 (C0 + 31) x) "of a braided monoidal category: a bimonoid object with an antipode: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.HopfObj X)`)",
+  elemNoun phrase!"right-dualizable object" phrase!"right-dualizable objects" (fun x => k1 (C0 + 32) x) "of a monoidal category: an object with a right dual: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.HasRightDual X)`)",
+  elemNoun phrase!"left-dualizable object" phrase!"left-dualizable objects" (fun x => k1 (C0 + 33) x) "of a monoidal category: an object with a left dual: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.HasLeftDual X)`)",
+  elemNoun phrase!"exponentiable object" phrase!"exponentiable objects" (fun x => k1 (C0 + 34) x) "of a monoidal category: tensoring with the object on the left has a right adjoint: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.Closed X)`)",
+  elemNoun phrase!"ring object" phrase!"ring objects" (fun x => k1 (C0 + 35) x) "of a braided cartesian monoidal category: an additive commutative group object with a compatible monoid structure: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.RingObj X)`)",
+  elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
+  elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"left-total", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => kk1 (C0 + 53) r,
+    doc := "of a relation between two types: every element of the first type is related to some element of the second (Mathlib `Relator.LeftTotal`)" },
+  { phrase := phrase!"right-total", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => kk1 (C0 + 54) r,
+    doc := "of a relation between two types: every element of the second type is related to by some element of the first (Mathlib `Relator.RightTotal`)" },
+  { phrase := phrase!"bitotal", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => kk1 (C0 + 55) r,
+    doc := "of a relation between two types: left-total and right-total (Mathlib `Relator.BiTotal`)" },
+  { phrase := phrase!"left-unique", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => kk1 (C0 + 56) r,
+    doc := "of a relation between two types: two elements related to the same element are equal (Mathlib `Relator.LeftUnique`)" },
+  { phrase := phrase!"right-unique", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => kk1 (C0 + 57) r,
+    doc := "of a relation between two types: an element is related to at most one element (Mathlib `Relator.RightUnique`)" },
+  { phrase := phrase!"biunique", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => kk1 (C0 + 58) r,
+    doc := "of a relation between two types: left-unique and right-unique (Mathlib `Relator.BiUnique`)" },
+  { phrase := phrase!"extent-closed under $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => lamT SP (fun _ => tt) fun s => kk2 (C0 + 61) r s,
+    doc := "of a set of elements of the first type and a relation between two types: the lower polar of a set (Mathlib `Order.IsExtent`)" },
+  { phrase := phrase!"intent-closed under $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => lamT SQ (fun _ => tt) fun t => kk2 (C0 + 62) r t,
+    doc := "of a set of elements of the second type and a relation between two types: the upper polar of a set (Mathlib `Order.IsIntent`)" },
+  { phrase := phrase!"semicontinuous as a relation", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun r => app (kk (C0 + 63)) r,
+    doc := "of a relation from a topological space to a type: for every `y`, the points related to `y` are an open set (Mathlib `Semicontinuous`)" },
+  { phrase := phrase!"semicontinuous as a relation at $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT (P ⟶ SQ) (fun _ => tt) fun r => app2 (kk (C0 + 64)) r x,
+    doc := "of a relation from a topological space to a type and a point: for every `y` related to by the point, the points near it are related to `y` (Mathlib `SemicontinuousAt`)" },
+  { phrase := phrase!"semicontinuous as a relation on $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT (P ⟶ SQ) (fun _ => tt) fun r => app2 (kk (C0 + 65)) r a,
+    doc := "of a relation from a topological space to a type and a set: semicontinuous along the set at each of its points (Mathlib `SemicontinuousOn`)" },
+  { phrase := phrase!"semicontinuous as a relation at $v$ within $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT (P ⟶ SQ) (fun _ => tt) fun r => app (app2 (kk (C0 + 66)) r a) x,
+    doc := "of a relation from a topological space to a type, a set and a point: semicontinuous at the point along the set (Mathlib `SemicontinuousWithinAt`)" },
+  { phrase := phrase!"composition-commuting along $v$", prenominal := false, ty := P ⟶ P,
+    pred := close <| lamT (P ⟶ P) (fun _ => tt) fun g => lamT (P ⟶ P) (fun _ => tt) fun f => k2 (C0 + 67) f g,
+    doc := "of two maps of a type to itself: `f (g x) = g (f x)` for every `x` (Mathlib `Function.Commute`)" },
+  { phrase := phrase!"cycle-equivalent to $v$ under $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT (P ⟶ P) (fun _ => tt) fun f => lamT P (fun _ => tt) fun x => app (k2 (C0 + 68) f x) y,
+    doc := "of two points and a bijection of their type: an integer power of the bijection takes the one to the other (Mathlib `Equiv.Perm.SameCycle`)" },
+  { phrase := phrase!"permutation-disjoint from $v$", prenominal := false, ty := P ⟶ P,
+    pred := close <| lamT (P ⟶ P) (fun _ => tt) fun g => lamT (P ⟶ P) (fun _ => tt) fun f => k2 (C0 + 69) f g,
+    doc := "of two bijections of a type: every point is fixed by one of them (Mathlib `Equiv.Perm.Disjoint`)" },
+  { phrase := phrase!"cyclic on $v$", prenominal := false, ty := P ⟶ P,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT (P ⟶ P) (fun _ => tt) fun f => k2 (C0 + 70) f s,
+    doc := "of a bijection of a type and a set: it maps the set onto itself and every two points of the set are in one cycle (Mathlib `Equiv.Perm.IsCycleOn`)" },
+  { phrase := phrase!"three-cyclic", prenominal := true, ty := P ⟶ P,
+    pred := close <| lamT (P ⟶ P) (fun _ => tt) fun f => k1 (C0 + 71) f,
+    doc := "of a bijection of a finite type: a cycle of three points that fixes the others (Mathlib `Equiv.Perm.IsThreeCycle`)" },
+  { phrase := phrase!"equicontinuous", prenominal := true, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 73) [P, Q, .par 2])) f,
+    doc := "of a family of maps from a topological space to a uniform space: at every point, all members are within a given entourage of their value on one neighbourhood (Mathlib `Equicontinuous`)" },
+  { phrase := phrase!"equicontinuous at $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT Q (fun _ => tt) fun x => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 74) [P, Q, .par 2])) f x,
+    doc := "of a family of maps from a topological space to a uniform space and a point (Mathlib `EquicontinuousAt`)" },
+  { phrase := phrase!"equicontinuous on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 75) [P, Q, .par 2])) f a,
+    doc := "of a family of maps from a topological space to a uniform space and a set: equicontinuous along the set at each of its points (Mathlib `EquicontinuousOn`)" },
+  { phrase := phrase!"equicontinuous at $v$ within $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT Q (fun _ => tt) fun x => lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 76) [P, Q, .par 2])) f a) x,
+    doc := "of a family of maps from a topological space to a uniform space, a set and a point (Mathlib `EquicontinuousWithinAt`)" },
+  { phrase := phrase!"uniformly equicontinuous", prenominal := true, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 77) [P, Q, .par 2])) f,
+    doc := "of a family of maps between uniform spaces: for every entourage of the target one entourage of the source serves all members (Mathlib `UniformEquicontinuous`)" },
+  { phrase := phrase!"uniformly equicontinuous on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 78) [P, Q, .par 2])) f a,
+    doc := "of a family of maps between uniform spaces and a set: uniformly equicontinuous along the set (Mathlib `UniformEquicontinuousOn`)" },
+  { phrase := phrase!"with uniform sum $v$ on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 79) [P, Q, .par 2])) f g) a,
+    doc := "of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map and a set: the finite partial sums converge to the map uniformly on the set (Mathlib `HasSumUniformlyOn`)" },
+  { phrase := phrase!"with uniform sum $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 80) [P, Q, .par 2])) f g,
+    doc := "of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map: the finite partial sums converge to the map uniformly (Mathlib `HasSumUniformly`)" },
+  { phrase := phrase!"uniformly summable on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 81) [P, Q, .par 2])) f a,
+    doc := "of a family of maps into a commutative monoid with a uniform structure and a set: it has a uniform sum on the set (Mathlib `SummableUniformlyOn`)" },
+  { phrase := phrase!"with locally uniform sum $v$ on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 82) [P, Q, .par 2])) f g) a,
+    doc := "of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map and a set of a topological space: the finite partial sums converge to the map locally uniformly on the set (Mathlib `HasSumLocallyUniformlyOn`)" },
+  { phrase := phrase!"with locally uniform sum $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 83) [P, Q, .par 2])) f g,
+    doc := "of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map on a topological space: the finite partial sums converge to the map locally uniformly (Mathlib `HasSumLocallyUniformly`)" },
+  { phrase := phrase!"locally uniformly summable on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 84) [P, Q, .par 2])) f a,
+    doc := "of a family of maps from a topological space into a commutative monoid with a uniform structure and a set: it has a locally uniform sum on the set (Mathlib `SummableLocallyUniformlyOn`)" },
+  { phrase := phrase!"with uniform product $v$ on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 85) [P, Q, .par 2])) f g) a,
+    doc := "of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map and a set: the finite partial products converge to the map uniformly on the set (Mathlib `HasProdUniformlyOn`)" },
+  { phrase := phrase!"with uniform product $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 86) [P, Q, .par 2])) f g,
+    doc := "of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map: the finite partial products converge to the map uniformly (Mathlib `HasProdUniformly`)" },
+  { phrase := phrase!"uniformly multipliable on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 87) [P, Q, .par 2])) f a,
+    doc := "of a family of maps into a commutative monoid with a uniform structure and a set: it has a uniform product on the set (Mathlib `MultipliableUniformlyOn`)" },
+  { phrase := phrase!"with locally uniform product $v$ on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 88) [P, Q, .par 2])) f g) a,
+    doc := "of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map and a set of a topological space: the finite partial products converge to the map locally uniformly on the set (Mathlib `HasProdLocallyUniformlyOn`)" },
+  { phrase := phrase!"with locally uniform product $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun g => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 89) [P, Q, .par 2])) f g,
+    doc := "of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map on a topological space: the finite partial products converge to the map locally uniformly (Mathlib `HasProdLocallyUniformly`)" },
+  { phrase := phrase!"locally uniformly multipliable on $v$", prenominal := false, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT SQ (fun _ => tt) fun a => lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 90) [P, Q, .par 2])) f a,
+    doc := "of a family of maps from a topological space into a commutative monoid with a uniform structure and a set: it has a locally uniform product on the set (Mathlib `MultipliableLocallyUniformlyOn`)" },
+  { phrase := phrase!"dually paired to $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 38) x y,
+    doc := "of two objects of a monoidal category: an evaluation and a coevaluation that make the second a right dual of the first: some such structure exists (Mathlib `Nonempty (CategoryTheory.ExactPairing X Y)`)" },
+  { phrase := phrase!"lying over $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 39) x y,
+    doc := "of two objects of a category: a chosen morphism from the first to the second: some such structure exists (Mathlib `Nonempty (CategoryTheory.OverClass X Y)`)" },
+  { phrase := phrase!"multiplicatively graded", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => kk1 (C0 + 40) a,
+    doc := "of a family of additive submonoids of a ring indexed by an additive monoid: `1` is in the member at `0`, and the product of elements of the members at `i` and `j` is in the member at `i + j` (Mathlib `SetLike.GradedMonoid`, of the additive submonoids with these elements)" },
+  { phrase := phrase!"unit-graded", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => kk1 (C0 + 41) a,
+    doc := "of a family of additive submonoids of a ring indexed by an additive monoid: `1` is in the member at `0` (Mathlib `SetLike.GradedOne`, of the additive submonoids with these elements)" },
+  { phrase := phrase!"product-graded", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => kk1 (C0 + 42) a,
+    doc := "of a family of additive submonoids of a ring indexed by an additive monoid: the product of elements of the members at `i` and `j` is in the member at `i + j` (Mathlib `SetLike.GradedMul`, of the additive submonoids with these elements)" },
+  { phrase := phrase!"ring-grading", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => kk1 (C0 + 43) a,
+    doc := "of a family of additive submonoids of a ring indexed by an additive monoid: a grading of the ring, multiplicatively graded and every element is uniquely a finite sum of elements of the members (Mathlib `GradedRing`, of the additive submonoids with these elements)" },
+  { phrase := phrase!"decomposing", prenominal := true, ty := P ⟶ SQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => kk1 (C0 + 44) a,
+    doc := "of a family of additive submonoids of an additive abelian group indexed by a type: every element is uniquely a finite sum of elements of the members (Mathlib `DirectSum.Decomposition`, of the additive submonoids with these elements)" },
+  { phrase := phrase!"homogeneous at $v$", prenominal := false, ty := P ⟶ SQ,
+    pred := close <| lamT Q (fun _ => tt) fun a => lamT (P ⟶ SQ) (fun _ => tt) fun fam => kk2 (C0 + 45) fam a,
+    doc := "of an element of a ring and a family of additive submonoids: the element is in one of the members (Mathlib `SetLike.IsHomogeneousElem`)" },
+  { phrase := phrase!"selecting from $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 46) f t) s,
+    doc := "of a map, a family of subsets of its target and a set of indices: the value at every index of the set is in the member there (Mathlib `f ∈ Set.pi s t`, for a family of subsets of one type)" },
+  { phrase := phrase!"pointwise strictly below $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun g => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 47) f g,
+    doc := "of two maps into a type with `<`: the first is less at every index (Mathlib `StrongLT`, for maps into one type)" },
+  relationAdj phrase!"corner-free" (k1 (C0 + 50)) "of a set of pairs of an additive commutative monoid, given as a relation: it contains no three points `(x, y)`, `(x + d, y)`, `(x, y + d)` with `d ≠ 0` (Mathlib `IsCornerFree`)",
   { phrase := phrase!"divisibility-preserving", prenominal := true, ty := PQ,
     pred := close <| lamT PQ (fun _ => tt) fun f => kk1 (C0 + 18) f,
     doc := "of a map between monoids: `a ∣ b` gives `f a ∣ f b` (Mathlib `IsDvdSequence`)" },
@@ -5303,6 +5532,20 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"upper polar of $v$ under $v$", ty := SP ⟶ (P ⟶ SQ) ⟶ SQ, value := close <| lamT SP (fun _ => tt) fun s => lamT (P ⟶ SQ) (fun _ => tt) fun r => kk2 (C0 + 59) r s,
+    doc := "of a set of elements of the first type and a relation between two types: the elements of the second that every element of the set is related to (Mathlib `upperPolar`)" },
+  { name := phrase!"lower polar of $v$ under $v$", ty := SQ ⟶ (P ⟶ SQ) ⟶ SP, value := close <| lamT SQ (fun _ => tt) fun t => lamT (P ⟶ SQ) (fun _ => tt) fun r => kk2 (C0 + 60) r t,
+    doc := "of a set of elements of the second type and a relation between two types: the elements of the first that are related to every element of the set (Mathlib `lowerPolar`)" },
+  { name := phrase!"moved set of $v$", ty := (P ⟶ P) ⟶ SP, value := .constAt (C0 + 72) [P],
+    doc := "of a bijection of a finite type: the points that it does not fix (Mathlib `Equiv.Perm.support`)" },
+  { name := phrase!"off-diagonal relation of $v$", ty := SP ⟶ RP, value := .constAt (C0 + 48) [P],
+    doc := "of a subset: the pairs of two different elements of it, as a relation (Mathlib `Set.offDiag`)" },
+  { name := phrase!"relational ball of $v$ under $v$", ty := P ⟶ RP ⟶ SP, value := .constAt (C0 + 49) [P],
+    doc := "of a point and a set of pairs given as a relation (an entourage): the points related to the point (Mathlib `UniformSpace.ball x V`)" },
+  { name := phrase!"multiplicative antidiagonal relation of $v$ and $v$ at $v$", ty := SP ⟶ SP ⟶ P ⟶ RP, value := .constAt (C0 + 51) [P],
+    doc := "of two subsets and an element: the pairs of an element of the first and one of the second whose product (sum) is the element, as a relation (Mathlib `Set.mulAntidiagonal`)" },
+  { name := phrase!"additive antidiagonal relation of $v$ and $v$ at $v$", ty := SP ⟶ SP ⟶ P ⟶ RP, value := .constAt (C0 + 52) [P],
+    doc := "of two subsets and an element: the pairs of an element of the first and one of the second whose product (sum) is the element, as a relation (Mathlib `Set.antidiagonal`)" },
   { name := phrase!"periodic point set of order $v$ of $v$", ty := .real ⟶ (P ⟶ P) ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT (P ⟶ P) (fun _ => tt) fun f => k2 (C0 + 21) f n,
     doc := "of a map of a type to itself and a natural number `n`: the points `x` with `f^n x = x` (Mathlib `Function.ptsOfPeriod`)" },
   { name := phrase!"fixed set of $v$ in $v$", ty := Q ⟶ SP ⟶ SP, value := .constAt (C0 + 22) [P, Q],

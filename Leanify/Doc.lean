@@ -5034,6 +5034,25 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       | some p, none => some p
       | none, q => q
     return ⟨b.name, b.ty, pred⟩
+  -- a relation between the elements of two types of the article (`Let $R$ be a relation from
+  -- $X$ to $Y$.`): a map of the elements of `X` into the subsets of `Y`, `$R(x,y)$`; the
+  -- words about families of subsets and about relations between two types are read of it
+  let relAt : Option (Codes × Codes × Codes) :=
+    match np.filter (fun (c : Chunk) => match c with | .w w => w != w!"a" && w != w!"an" | _ => true) with
+    -- (the grammar writes `$R$ from $X$ to $Y$` as the signature `$R\colon X\to Y$`)
+    | [.w rl, .m [.id r, c, .id x, a, .id y]] =>
+      if rl == w!"relation" && (c == MTok.sym 58 || c == MTok.cmd w!"colon") &&
+          (a == MTok.cmd w!"to" || a == MTok.cmd w!"rightarrow") then some (r, x, y) else none
+    | _ => none
+  if let some (r, x, y) := relAt then
+    let typeNamed (nm : Codes) : Option Nat :=
+      ((st0.envBinders ++ st0.fixed.map (·.2)).findSome? fun b =>
+        match b.ty with | .kind n => if b.name == nm then some n else none | _ => none) <|>
+      (st0.tyVars.zipIdx.filter fun e => e.1.1 == nm).getLast?.map (·.2)
+    if let (some a, some b) := (typeNamed x, typeNamed y) then
+      let rty : Ty := .fn (.tvar a) (.fn (.tvar b) .prop)
+      Elab.ensureMaps rty
+      return ⟨r, rty, none⟩
   -- a family of objects of a noun indexed by the elements of a set of the article (`Let
   -- $(A_i)_{i\in I}$ be a family of open subsets of $X$`, which `Notation.familyVars` writes
   -- `… indexed by $I$`): a map of the indices whose every value is such an object
@@ -5061,6 +5080,23 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let (pre, np') := match j with
       | some j => ((np'.take j).filter (fun (c : Chunk) => match c with | .w w => w != w!"a" && w != w!"an" | _ => true), np'.drop j)
       | none => ([], np')
+    -- (a family of maps between two types of the article, `a family of maps from $X$ to $Y$`:
+    -- a map of the indices into the maps, of which the words about families of maps are read)
+    let typeNamed (nm : Codes) : Option Nat :=
+      ((st0.envBinders ++ st0.fixed.map (·.2)).findSome? fun b =>
+        match b.ty with | .kind n => if b.name == nm then some n else none | _ => none) <|>
+      (st0.tyVars.zipIdx.filter fun e => e.1.1 == nm).getLast?.map (·.2)
+    let mapFam : Option (Codes × Codes × Codes) := match Grammar.kw [w!"set", w!"of"] np' with
+      | some [.w m, .m [.id f], .w fr, .m [.id x], .w to, .m [.id y]] =>
+        if (m == w!"maps" || m == w!"functions") && fr == w!"from" && to == w!"to" then some (f, x, y) else none
+      | _ => none
+    if let some (f, x, y) := mapFam then
+      let some a := typeNamed x | fail E.finding (w!"the maps of a family are between types that the article binds: " ++ x)
+      let some b := typeNamed y | fail E.finding (w!"the maps of a family are between types that the article binds: " ++ y)
+      let mty : Ty := .fn (.tvar a) (.tvar b)
+      Elab.ensureMaps mty
+      Elab.ensureMapFamily (.tvar n) (.tvar a) (.tvar b)
+      return ⟨f, .fn (.tvar n) mty, none⟩
     let some np1 := setOfElems st0.vocab np' | fail E.finding w!"a family is of objects of a noun: Let $(A_i)_{i\\in I}$ be a family of subsets of $X$"
     let b ← nounPhrase1 np1 outer
     let ity : Ty := .tvar n

@@ -407,3 +407,30 @@ Still open from the list, now within reach:
   `Finset`s and sets of pairs; permutations, computability, measures and kernels as
   objects; classes over three types (Lie modules); the continuous functional calculus.
 
+# The capabilities that were left (2026-12-07)
+
+- A relation between two types is bound by `Let $R$ be a relation from $X$ to $Y$.`
+  (`Doc.nounPhrase`; the grammar writes it as the signature `$R\colon X\to Y$`). It has
+  the type of a family of subsets of `Y` indexed by `X`, and the words about either are
+  read of it: `left-total`, `biunique`, `the upper polar of $A$ under $R$`,
+  `semicontinuous as a relation`.
+- A family of maps is bound by `Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$.`
+  The entries written for three types `ι → X → α` are read at the three
+  (`Elab.ensureMapFamily`): `equicontinuous`, `uniformly equicontinuous`, the uniform and
+  locally uniform sums and products. A map of two arguments is such a family.
+- A map of a type to itself is the subject of a modifier (`$f$ is composition-commuting
+  along $g$`); what failed before was the word `with` after the participle. A bijective map
+  of a type to itself is a permutation of Mathlib through `Leanify.Types.permOf` (the
+  identity for a map that is not bijective): `cycle-equivalent`, `permutation-disjoint`,
+  `cyclic on $A$`, `three-cyclic`, `the moved set of $f$`.
+- A structure on an object of a category is said as a noun of the object, and means that
+  some such structure exists: `$X$ is a monoid object` is `Nonempty (MonObj X)`.
+  Bicategories, categories acted on by a monoidal category.
+- A graded family of subobjects is a family of subsets; the entry says that the additive
+  submonoids with these elements are graded (`multiplicatively graded`, `ring-grading`,
+  `decomposing`, `homogeneous at $a$`). A family of types is read where it is constant
+  (`$f$ is selecting from $A$ on $J$` is `f ∈ Set.pi J A`).
+- A set of pairs is a relation: `the off-diagonal relation of $A$`, `corner-free`.
+- A class is bound after a class that gives one it needs (`a braided cartesian category`).
+- 73 rows done (tests/GapStructured1, GapStructured2, GapRelFam1, GapRelFam2).
+

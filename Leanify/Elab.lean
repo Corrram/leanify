@@ -949,6 +949,17 @@ def ensureMaps (t : Ty) : M Unit := do
     (V.instancesFor [a, b, c] cl).instancesFor [a, c, b] cl) V
   set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
 
+/-- A family of maps from `a` to `b` indexed by `i` is read (`Let $(f_i)_{i\in I}$ be a family
+of maps from $X$ to $Y$.`): the entries of the vocabulary written for three types, a family
+`ι → X → α` of maps, are read at these three from here on (once for each triple). -/
+def ensureMapFamily (i a b : Ty) : M Unit := do
+  let st ← get
+  if st.tyMaps.any fun e => e.2.1 == Ty.fn i a && e.2.2 == b then return
+  let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+  let V := st.vocab
+  let V := V.instancesFor [i, a, b] (V.classesAt classes i ++ V.classesAt classes a ++ V.classesAt classes b)
+  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, Ty.fn i a, b)], vocab := V }
+
 /-- The section of a convention of the running text that holds to the end of the article
 (`Throughout, $K$ denotes a field.`): every section. -/
 def everySection : Nat := 1000000000

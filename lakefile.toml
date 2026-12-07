@@ -1743,6 +1743,30 @@ name = "GapMixed6"
 srcDir = "tests"
 globs = ["GapMixed6.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on objects, bicategories, graded families, sets of pairs.
+name = "GapStructured1"
+srcDir = "tests"
+globs = ["GapStructured1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on objects, bicategories, graded families, sets of pairs.
+name = "GapStructured2"
+srcDir = "tests"
+globs = ["GapStructured2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations between two types, bijections of a type, families of maps.
+name = "GapRelFam1"
+srcDir = "tests"
+globs = ["GapRelFam1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations between two types, bijections of a type, families of maps.
+name = "GapRelFam2"
+srcDir = "tests"
+globs = ["GapRelFam2.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

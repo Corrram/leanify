@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Objects with a structure in a monoidal category, bicategories, categories acted on, graded families of subobjects, products of a family of subsets, sets of pairs as relations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Structures on objects, bicategories, graded families, sets of pairs}
+
+\begin{lemma}\label{monobjon}
+Let $C$ be a monoidal category and let $X\in C$. If $X$ is a monoid object, then $X$ is a monoid object.
+\end{lemma}
+
+\begin{lemma}\label{addmonobjon}
+Let $C$ be a monoidal category and let $X\in C$. If $X$ is an additive monoid object, then $X$ is an additive monoid object.
+\end{lemma}
+
+\begin{lemma}\label{comonobjon}
+Let $C$ be a monoidal category and let $X\in C$. If $X$ is a comonoid object, then $X$ is a comonoid object.
+\end{lemma}
+
+\begin{lemma}\label{grpobjon}
+Let $C$ be a cartesian category and let $X\in C$. If $X$ is a group object, then $X$ is a group object.
+\end{lemma}
+
+\begin{lemma}\label{addgrpobjon}
+Let $C$ be a cartesian category and let $X\in C$. If $X$ is an additive group object, then $X$ is an additive group object.
+\end{lemma}
+
+\begin{lemma}\label{bimonobjon}
+Let $C$ be a braided monoidal category and let $X\in C$. If $X$ is a bimonoid object, then $X$ is a bimonoid object.
+\end{lemma}
+
+\begin{lemma}\label{hopfobjon}
+Let $C$ be a braided monoidal category and let $X\in C$. If $X$ is a hopf object, then $X$ is a hopf object.
+\end{lemma}
+
+\begin{lemma}\label{hasrightdualon}
+Let $C$ be a monoidal category and let $X\in C$. If $X$ is a right-dualizable object, then $X$ is a right-dualizable object.
+\end{lemma}
+
+\begin{lemma}\label{hasleftdualon}
+Let $C$ be a monoidal category and let $X\in C$. If $X$ is a left-dualizable object, then $X$ is a left-dualizable object.
+\end{lemma}
+
+\begin{lemma}\label{closedon}
+Let $C$ be a monoidal category and let $X\in C$. If $X$ is an exponentiable object, then $X$ is an exponentiable object.
+\end{lemma}
+
+\begin{lemma}\label{ringobjon}
+Let $C$ be a braided cartesian category and let $X\in C$. If $X$ is a ring object, then $X$ is a ring object.
+\end{lemma}
+
+\begin{lemma}\label{commringobjon}
+Let $C$ be a braided cartesian category and let $X\in C$. If $X$ is a commutative ring object, then $X$ is a commutative ring object.
+\end{lemma}
+
+\begin{lemma}\label{commgrpobjon}
+Let $C$ be a braided cartesian category and let $X\in C$. If $X$ is a commutative group object, then $X$ is a commutative group object.
+\end{lemma}
+
+\begin{lemma}\label{exactpairingon}
+Let $C$ be a monoidal category and let $X,Y\in C$. If $X$ is dually paired to $Y$, then $X$ is dually paired to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{overclasson}
+Let $C$ be a category and let $X,Y\in C$. If $X$ is lying over $Y$, then $X$ is lying over $Y$.
+\end{lemma}
+
+\begin{lemma}\label{bicategory}
+Let $B$ be a bicategory and let $a\in B$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{strict_bicategory}
+Let $B$ be a strict bicategory and let $a\in B$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{locally_groupoidal_bicategory}
+Let $B$ be a locally groupoidal bicategory and let $a\in B$. Then $a=a$.
+\end{lemma}
+
+\end{document}

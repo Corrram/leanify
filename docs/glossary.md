@@ -2618,6 +2618,10 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | normed space | over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`) |
 | normalized gcd domain | a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`) |
 | normalized unique factorization domain | a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`) |
+| bicategory | objects, 1-morphisms between two objects that are the objects of a category, and composition that is associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.Bicategory`) |
+| left-acted category | over a monoidal category `V` of the article: a category with a left action `c ⊙ d` of the monoidal category, associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.MonoidalCategory.MonoidalLeftAction`) |
+| right-acted category | over a monoidal category `V` of the article: a category with a right action of the monoidal category, associative and unital up to coherent isomorphism (Mathlib `CategoryTheory.MonoidalCategory.MonoidalRightAction`) |
+| enriched ordinary category | over a monoidal category `V` of the article: a category with an enrichment in the monoidal category whose underlying category it is (Mathlib `CategoryTheory.EnrichedOrdinaryCategory`) |
 | real convex space | a type with convex combinations of its points with real weights, by families of weights of finite support (Mathlib `Convexity.ConvexSpace ℝ X`) |
 | real convex metric space | a real convex space with a distance that is convex: the distance of two convex combinations with the same weights is at most the combination of the distances (Mathlib `Convexity.IsConvexDist`) |
 | charted space | over a topological space `H` of the article, the model space: a topological space with an atlas of charts into `H` (Mathlib `ChartedSpace H M`) |
@@ -3187,6 +3191,9 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | with continuous star | of a type with a star and a topology: `x ↦ x⋆` is continuous (Mathlib `ContinuousStar`) |
 | compatible through $x$ | of a module over a commutative ring and over an algebra over it: the scalars of the ring act through the algebra, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`) |
 | of commuting scalars over $x$ | of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`) |
+| strict | of a bicategory: composition of 1-morphisms is strictly associative and unital (Mathlib `CategoryTheory.Bicategory.Strict`) |
+| locally groupoidal | of a bicategory: every 2-morphism is invertible (Mathlib `CategoryTheory.Bicategory.IsLocallyGroupoid`) |
+| locally discrete | of a bicategory: every 2-morphism is an identity (Mathlib `CategoryTheory.Bicategory.IsLocallyDiscrete`) |
 | thin | of a quiver: at most one arrow between every two vertices (Mathlib `Quiver.IsThin`) |
 | with reverse | of a quiver: every arrow has a chosen reverse arrow (Mathlib `Quiver.HasReverse`) |
 | with involutive reverse | of a quiver: every arrow has a reverse, and the reverse of the reverse is the arrow (Mathlib `Quiver.HasInvolutiveReverse`) |
@@ -3457,6 +3464,19 @@ maps `α → β`, between two such types (or from one into the numbers):
 | pi-system | (α → Prop) → Prop | a set of subsets closed under intersections that are not empty (Mathlib `IsPiSystem`) |
 | semiring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set, is closed under intersections, and in which the difference of two members is a finite disjoint union of members (Mathlib `MeasureTheory.IsSetSemiring`) |
 | ring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`) |
+| monoid object | α | of a monoidal category: an object with a unit and a multiplication that are unital and associative: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.MonObj X)`) |
+| additive monoid object | α | of a monoidal category: a monoid object written additively: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.AddMonObj X)`) |
+| comonoid object | α | of a monoidal category: an object with a counit and a comultiplication that are counital and coassociative: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.ComonObj X)`) |
+| group object | α | of a cartesian monoidal category: a monoid object with an inverse: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.GrpObj X)`) |
+| additive group object | α | of a cartesian monoidal category: a group object written additively: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.AddGrpObj X)`) |
+| bimonoid object | α | of a braided monoidal category: a monoid and comonoid object whose structures are compatible: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.BimonObj X)`) |
+| hopf object | α | of a braided monoidal category: a bimonoid object with an antipode: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.HopfObj X)`) |
+| right-dualizable object | α | of a monoidal category: an object with a right dual: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.HasRightDual X)`) |
+| left-dualizable object | α | of a monoidal category: an object with a left dual: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.HasLeftDual X)`) |
+| exponentiable object | α | of a monoidal category: tensoring with the object on the left has a right adjoint: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.Closed X)`) |
+| ring object | α | of a braided cartesian monoidal category: an additive commutative group object with a compatible monoid structure: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.RingObj X)`) |
+| commutative ring object | α | of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`) |
+| commutative group object | α | of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`) |
 | connecting root | α | of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`) |
 
 | Adjective or phrase | Of | Meaning |
@@ -3888,6 +3908,52 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| left-total | α → β → Prop | of a relation between two types: every element of the first type is related to some element of the second (Mathlib `Relator.LeftTotal`) |
+| right-total | α → β → Prop | of a relation between two types: every element of the second type is related to by some element of the first (Mathlib `Relator.RightTotal`) |
+| bitotal | α → β → Prop | of a relation between two types: left-total and right-total (Mathlib `Relator.BiTotal`) |
+| left-unique | α → β → Prop | of a relation between two types: two elements related to the same element are equal (Mathlib `Relator.LeftUnique`) |
+| right-unique | α → β → Prop | of a relation between two types: an element is related to at most one element (Mathlib `Relator.RightUnique`) |
+| biunique | α → β → Prop | of a relation between two types: left-unique and right-unique (Mathlib `Relator.BiUnique`) |
+| extent-closed under $x$ | α → Prop | of a set of elements of the first type and a relation between two types: the lower polar of a set (Mathlib `Order.IsExtent`) |
+| intent-closed under $x$ | β → Prop | of a set of elements of the second type and a relation between two types: the upper polar of a set (Mathlib `Order.IsIntent`) |
+| semicontinuous as a relation | α → β → Prop | of a relation from a topological space to a type: for every `y`, the points related to `y` are an open set (Mathlib `Semicontinuous`) |
+| semicontinuous as a relation at $x$ | α → β → Prop | of a relation from a topological space to a type and a point: for every `y` related to by the point, the points near it are related to `y` (Mathlib `SemicontinuousAt`) |
+| semicontinuous as a relation on $x$ | α → β → Prop | of a relation from a topological space to a type and a set: semicontinuous along the set at each of its points (Mathlib `SemicontinuousOn`) |
+| semicontinuous as a relation at $x$ within $a$ | α → β → Prop | of a relation from a topological space to a type, a set and a point: semicontinuous at the point along the set (Mathlib `SemicontinuousWithinAt`) |
+| composition-commuting along $x$ | α → α | of two maps of a type to itself: `f (g x) = g (f x)` for every `x` (Mathlib `Function.Commute`) |
+| cycle-equivalent to $x$ under $a$ | α | of two points and a bijection of their type: an integer power of the bijection takes the one to the other (Mathlib `Equiv.Perm.SameCycle`) |
+| permutation-disjoint from $x$ | α → α | of two bijections of a type: every point is fixed by one of them (Mathlib `Equiv.Perm.Disjoint`) |
+| cyclic on $x$ | α → α | of a bijection of a type and a set: it maps the set onto itself and every two points of the set are in one cycle (Mathlib `Equiv.Perm.IsCycleOn`) |
+| three-cyclic | α → α | of a bijection of a finite type: a cycle of three points that fixes the others (Mathlib `Equiv.Perm.IsThreeCycle`) |
+| equicontinuous | α → β → γ | of a family of maps from a topological space to a uniform space: at every point, all members are within a given entourage of their value on one neighbourhood (Mathlib `Equicontinuous`) |
+| equicontinuous at $x$ | α → β → γ | of a family of maps from a topological space to a uniform space and a point (Mathlib `EquicontinuousAt`) |
+| equicontinuous on $x$ | α → β → γ | of a family of maps from a topological space to a uniform space and a set: equicontinuous along the set at each of its points (Mathlib `EquicontinuousOn`) |
+| equicontinuous at $x$ within $a$ | α → β → γ | of a family of maps from a topological space to a uniform space, a set and a point (Mathlib `EquicontinuousWithinAt`) |
+| uniformly equicontinuous | α → β → γ | of a family of maps between uniform spaces: for every entourage of the target one entourage of the source serves all members (Mathlib `UniformEquicontinuous`) |
+| uniformly equicontinuous on $x$ | α → β → γ | of a family of maps between uniform spaces and a set: uniformly equicontinuous along the set (Mathlib `UniformEquicontinuousOn`) |
+| with uniform sum $x$ on $a$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map and a set: the finite partial sums converge to the map uniformly on the set (Mathlib `HasSumUniformlyOn`) |
+| with uniform sum $x$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map: the finite partial sums converge to the map uniformly (Mathlib `HasSumUniformly`) |
+| uniformly summable on $x$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure and a set: it has a uniform sum on the set (Mathlib `SummableUniformlyOn`) |
+| with locally uniform sum $x$ on $a$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map and a set of a topological space: the finite partial sums converge to the map locally uniformly on the set (Mathlib `HasSumLocallyUniformlyOn`) |
+| with locally uniform sum $x$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map on a topological space: the finite partial sums converge to the map locally uniformly (Mathlib `HasSumLocallyUniformly`) |
+| locally uniformly summable on $x$ | α → β → γ | of a family of maps from a topological space into a commutative monoid with a uniform structure and a set: it has a locally uniform sum on the set (Mathlib `SummableLocallyUniformlyOn`) |
+| with uniform product $x$ on $a$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map and a set: the finite partial products converge to the map uniformly on the set (Mathlib `HasProdUniformlyOn`) |
+| with uniform product $x$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map: the finite partial products converge to the map uniformly (Mathlib `HasProdUniformly`) |
+| uniformly multipliable on $x$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure and a set: it has a uniform product on the set (Mathlib `MultipliableUniformlyOn`) |
+| with locally uniform product $x$ on $a$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map and a set of a topological space: the finite partial products converge to the map locally uniformly on the set (Mathlib `HasProdLocallyUniformlyOn`) |
+| with locally uniform product $x$ | α → β → γ | of a family of maps into a commutative monoid with a uniform structure (read where it is an additive commutative monoid, or a commutative ring for products), a map on a topological space: the finite partial products converge to the map locally uniformly (Mathlib `HasProdLocallyUniformly`) |
+| locally uniformly multipliable on $x$ | α → β → γ | of a family of maps from a topological space into a commutative monoid with a uniform structure and a set: it has a locally uniform product on the set (Mathlib `MultipliableLocallyUniformlyOn`) |
+| dually paired to $x$ | α | of two objects of a monoidal category: an evaluation and a coevaluation that make the second a right dual of the first: some such structure exists (Mathlib `Nonempty (CategoryTheory.ExactPairing X Y)`) |
+| lying over $x$ | α | of two objects of a category: a chosen morphism from the first to the second: some such structure exists (Mathlib `Nonempty (CategoryTheory.OverClass X Y)`) |
+| multiplicatively graded | α → β → Prop | of a family of additive submonoids of a ring indexed by an additive monoid: `1` is in the member at `0`, and the product of elements of the members at `i` and `j` is in the member at `i + j` (Mathlib `SetLike.GradedMonoid`, of the additive submonoids with these elements) |
+| unit-graded | α → β → Prop | of a family of additive submonoids of a ring indexed by an additive monoid: `1` is in the member at `0` (Mathlib `SetLike.GradedOne`, of the additive submonoids with these elements) |
+| product-graded | α → β → Prop | of a family of additive submonoids of a ring indexed by an additive monoid: the product of elements of the members at `i` and `j` is in the member at `i + j` (Mathlib `SetLike.GradedMul`, of the additive submonoids with these elements) |
+| ring-grading | α → β → Prop | of a family of additive submonoids of a ring indexed by an additive monoid: a grading of the ring, multiplicatively graded and every element is uniquely a finite sum of elements of the members (Mathlib `GradedRing`, of the additive submonoids with these elements) |
+| decomposing | α → β → Prop | of a family of additive submonoids of an additive abelian group indexed by a type: every element is uniquely a finite sum of elements of the members (Mathlib `DirectSum.Decomposition`, of the additive submonoids with these elements) |
+| homogeneous at $x$ | α → β → Prop | of an element of a ring and a family of additive submonoids: the element is in one of the members (Mathlib `SetLike.IsHomogeneousElem`) |
+| selecting from $x$ on $a$ | α → β | of a map, a family of subsets of its target and a set of indices: the value at every index of the set is in the member there (Mathlib `f ∈ Set.pi s t`, for a family of subsets of one type) |
+| pointwise strictly below $x$ | α → β | of two maps into a type with `<`: the first is less at every index (Mathlib `StrongLT`, for maps into one type) |
+| corner-free | α → α → Prop | of a set of pairs of an additive commutative monoid, given as a relation: it contains no three points `(x, y)`, `(x + d, y)`, `(x, y + d)` with `d ≠ 0` (Mathlib `IsCornerFree`) |
 | divisibility-preserving | α → β | of a map between monoids: `a ∣ b` gives `f a ∣ f b` (Mathlib `IsDvdSequence`) |
 | similar as a family to $x$ | α → β | of two families with the same indices in two pseudometric spaces: the distances between the members of the one are a fixed positive multiple of those of the other (Mathlib `Similar`) |
 | congruent as a family to $x$ | α → β | of two families with the same indices in two pseudometric spaces: the distances between the members of the one are those of the other (Mathlib `Congruent`) |
@@ -4273,6 +4339,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| upper polar of $a$ under $b$ | (α → Prop) → (α → β → Prop) → β → Prop | of a set of elements of the first type and a relation between two types: the elements of the second that every element of the set is related to (Mathlib `upperPolar`) |
+| lower polar of $a$ under $b$ | (β → Prop) → (α → β → Prop) → α → Prop | of a set of elements of the second type and a relation between two types: the elements of the first that are related to every element of the set (Mathlib `lowerPolar`) |
+| moved set of $a$ | (α → α) → α → Prop | of a bijection of a finite type: the points that it does not fix (Mathlib `Equiv.Perm.support`) |
+| off-diagonal relation of $a$ | (α → Prop) → α → α → Prop | of a subset: the pairs of two different elements of it, as a relation (Mathlib `Set.offDiag`) |
+| relational ball of $a$ under $b$ | α → (α → α → Prop) → α → Prop | of a point and a set of pairs given as a relation (an entourage): the points related to the point (Mathlib `UniformSpace.ball x V`) |
+| multiplicative antidiagonal relation of $a$ and $b$ at $c$ | (α → Prop) → (α → Prop) → α → α → α → Prop | of two subsets and an element: the pairs of an element of the first and one of the second whose product (sum) is the element, as a relation (Mathlib `Set.mulAntidiagonal`) |
+| additive antidiagonal relation of $a$ and $b$ at $c$ | (α → Prop) → (α → Prop) → α → α → α → Prop | of two subsets and an element: the pairs of an element of the first and one of the second whose product (sum) is the element, as a relation (Mathlib `Set.antidiagonal`) |
 | periodic point set of order $a$ of $b$ | ℝ → (α → α) → α → Prop | of a map of a type to itself and a natural number `n`: the points `x` with `f^n x = x` (Mathlib `Function.ptsOfPeriod`) |
 | fixed set of $a$ in $b$ | β → (α → Prop) → α → Prop | of an element of a group that acts on a set: the points that it fixes (Mathlib `MulAction.fixedBy`) |
 | convex combination of $a$ and $b$ with weight $c$ | α → α → ℝ → α | of two points of a real convex space and a weight `t` between `0` and `1`: the point with the weights `1 - t` and `t`; the first point for other `t` (Mathlib `Convexity.convexCombPair`) |
@@ -5189,6 +5262,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | strictly strongly connected quiver | `Leanify.Types.SStronglyConnectedQuiver` |  |  |
 | convex space | `Convexity.ConvexSpace` |  |  |
 | convex distance | `Convexity.IsConvexDist` |  |  |
+| bicategory | `Leanify.Types.SmallBicategory` |  |  |
+| strict bicategory | `CategoryTheory.Bicategory.Strict` |  |  |
+| locally groupoidal bicategory | `Leanify.Types.LocallyGroupoidBicategory` |  |  |
+| locally discrete bicategory | `Leanify.Types.LocallyDiscreteBicategory` |  |  |
+| left action category | `CategoryTheory.MonoidalCategory.MonoidalLeftAction` |  |  |
+| right action category | `CategoryTheory.MonoidalCategory.MonoidalRightAction` |  |  |
+| enriched ordinary category | `CategoryTheory.EnrichedOrdinaryCategory` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

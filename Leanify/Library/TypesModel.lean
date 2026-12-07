@@ -615,6 +615,26 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Logic.Relator
+import Mathlib.Order.Concept
+import Mathlib.GroupTheory.Perm.Cycle.Type
+import Mathlib.GroupTheory.Perm.Support
+import Mathlib.Topology.UniformSpace.Equicontinuity
+import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
+import Mathlib.CategoryTheory.Monoidal.Hopf_
+import Mathlib.CategoryTheory.Monoidal.Ring
+import Mathlib.CategoryTheory.Monoidal.Grp
+import Mathlib.CategoryTheory.Comma.Over.OverClass
+import Mathlib.CategoryTheory.Bicategory.Strict.Basic
+import Mathlib.CategoryTheory.Bicategory.LocallyGroupoid
+import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
+import Mathlib.CategoryTheory.Monoidal.Action.Basic
+import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
+import Mathlib.RingTheory.GradedAlgebra.Basic
+import Mathlib.Algebra.DirectSum.Decomposition
+import Mathlib.Combinatorics.Additive.Corner.Defs
+import Mathlib.Data.Set.MulAntidiagonal
+import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
 import Mathlib.Data.Nat.DvdSequence
 import Mathlib.Topology.MetricSpace.Similarity
 import Mathlib.Topology.MetricSpace.Congruence
@@ -2401,6 +2421,86 @@ abbrev ptsOfPeriodOf {α : Type} (f : α → α) (n : ℝ) : Set α := Function.
 abbrev fixedByOf {α G : Type} [Group G] [MulAction G α] (g : G) (_ : Set α) : Set α := MulAction.fixedBy α g
 abbrev MultiplyPretransitiveOf (α G : Type) [Group G] [MulAction G α] (n : ℝ) : Prop := MulAction.IsMultiplyPretransitive G α ⌊n⌋₊
 abbrev StrongConcaveOnOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : E → ℝ) (s : Set E) (m : ℝ) : Prop := StrongConcaveOn s m f
+abbrev MonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.MonObj X)
+abbrev AddMonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.AddMonObj X)
+abbrev ComonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.ComonObj X)
+abbrev GrpObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.GrpObj X)
+abbrev AddGrpObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.AddGrpObj X)
+abbrev BimonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.BimonObj X)
+abbrev HopfObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.HopfObj X)
+abbrev HasRightDualOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.HasRightDual X)
+abbrev HasLeftDualOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.HasLeftDual X)
+abbrev ClosedOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.Closed X)
+abbrev RingObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.RingObj X)
+abbrev CommRingObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.CommRingObj X)
+abbrev CommGrpObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.CommGrpObj X)
+abbrev ExactPairingOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y : C) : Prop := Nonempty (CategoryTheory.ExactPairing X Y)
+abbrev OverClassOn {C : Type} [SmallCategory C]  (X Y : C) : Prop := Nonempty (CategoryTheory.OverClass X Y)
+/-- A small bicategory (Mathlib `CategoryTheory.Bicategory`, objects, 1-morphisms and 2-morphisms in `Type`). -/
+class SmallBicategory (B : Type) extends CategoryTheory.Bicategory.{0, 0} B
+/-- A locally groupoidal bicategory, as a class. -/
+class LocallyGroupoidBicategory (B : Type) [SmallBicategory B] : Prop where
+  out : CategoryTheory.Bicategory.IsLocallyGroupoid B
+/-- A locally discrete bicategory, as a class. -/
+class LocallyDiscreteBicategory (B : Type) [SmallBicategory B] : Prop where
+  out : CategoryTheory.Bicategory.IsLocallyDiscrete B
+abbrev GradedMonoidFam {ι R : Type} [AddMonoid ι] [Ring R] (A : ι → Set R) : Prop := ∃ 𝒜 : ι → AddSubmonoid R, (∀ i, (𝒜 i : Set R) = A i) ∧ SetLike.GradedMonoid 𝒜
+abbrev GradedOneFam {ι R : Type} [AddMonoid ι] [Ring R] (A : ι → Set R) : Prop := ∃ 𝒜 : ι → AddSubmonoid R, (∀ i, (𝒜 i : Set R) = A i) ∧ SetLike.GradedOne 𝒜
+abbrev GradedMulFam {ι R : Type} [AddMonoid ι] [Ring R] (A : ι → Set R) : Prop := ∃ 𝒜 : ι → AddSubmonoid R, (∀ i, (𝒜 i : Set R) = A i) ∧ SetLike.GradedMul 𝒜
+open Classical in
+abbrev GradedRingFam {ι R : Type} [AddMonoid ι] [Ring R] (A : ι → Set R) : Prop := ∃ 𝒜 : ι → AddSubmonoid R, (∀ i, (𝒜 i : Set R) = A i) ∧ Nonempty (GradedRing 𝒜)
+open Classical in
+abbrev DecompositionFam {ι R : Type} [AddCommGroup R] (A : ι → Set R) : Prop := ∃ 𝒜 : ι → AddSubmonoid R, (∀ i, (𝒜 i : Set R) = A i) ∧ Nonempty (DirectSum.Decomposition 𝒜)
+abbrev HomogeneousElemFam {ι R : Type} [Ring R] (A : ι → Set R) (a : R) : Prop := ∃ 𝒜 : ι → AddSubmonoid R, (∀ i, (𝒜 i : Set R) = A i) ∧ SetLike.IsHomogeneousElem 𝒜 a
+abbrev InSetPiOf {ι α : Type} (f : ι → α) (t : ι → Set α) (s : Set ι) : Prop := f ∈ Set.pi s t
+abbrev StrongLTOf {ι α : Type} [LT α] (f g : ι → α) : Prop := StrongLT f g
+abbrev offDiagRelOf {α : Type} (s : Set α) : α → α → Prop := fun a b => (a, b) ∈ s.offDiag
+abbrev entourageBallOf {α : Type} (x : α) (r : α → α → Prop) : Set α := UniformSpace.ball x {p | r p.1 p.2}
+abbrev CornerFreeRelOf {G : Type} [AddCommMonoid G] (r : G → G → Prop) : Prop := IsCornerFree {p : G × G | r p.1 p.2}
+abbrev mulAntidiagRelOf {α : Type} [Mul α] (s t : Set α) (a : α) : α → α → Prop := fun x y => (x, y) ∈ Set.mulAntidiagonal s t a
+abbrev addAntidiagRelOf {α : Type} [Add α] (s t : Set α) (a : α) : α → α → Prop := fun x y => (x, y) ∈ Set.antidiagonal s t a
+abbrev LeftTotalRelOf {α β : Type} (r : α → β → Prop) : Prop := Relator.LeftTotal r
+abbrev RightTotalRelOf {α β : Type} (r : α → β → Prop) : Prop := Relator.RightTotal r
+abbrev BiTotalRelOf {α β : Type} (r : α → β → Prop) : Prop := Relator.BiTotal r
+abbrev LeftUniqueRelOf {α β : Type} (r : α → β → Prop) : Prop := Relator.LeftUnique r
+abbrev RightUniqueRelOf {α β : Type} (r : α → β → Prop) : Prop := Relator.RightUnique r
+abbrev BiUniqueRelOf {α β : Type} (r : α → β → Prop) : Prop := Relator.BiUnique r
+abbrev upperPolarOf {α β : Type} (r : α → β → Prop) (s : Set α) : Set β := upperPolar r s
+abbrev lowerPolarOf {α β : Type} (r : α → β → Prop) (t : Set β) : Set α := lowerPolar r t
+abbrev IsExtentOf {α β : Type} (r : α → β → Prop) (s : Set α) : Prop := Order.IsExtent r s
+abbrev IsIntentOf {α β : Type} (r : α → β → Prop) (t : Set β) : Prop := Order.IsIntent r t
+abbrev SemicontRelOf {α β : Type} [TopologicalSpace α] (r : α → β → Prop)  : Prop := Semicontinuous r
+abbrev SemicontRelAtOf {α β : Type} [TopologicalSpace α] (r : α → β → Prop) (x : α) : Prop := SemicontinuousAt r x
+abbrev SemicontRelOnOf {α β : Type} [TopologicalSpace α] (r : α → β → Prop) (s : Set α) : Prop := SemicontinuousOn r s
+abbrev SemicontRelWithinAtOf {α β : Type} [TopologicalSpace α] (r : α → β → Prop) (s : Set α) (x : α) : Prop := SemicontinuousWithinAt r s x
+/-- The permutation that a bijective map of a type to itself is, the identity for other maps: a bijection of an article as an `Equiv.Perm` of Mathlib. -/
+noncomputable def permOf {α : Type} (f : α → α) : Equiv.Perm α := by classical exact if h : Function.Bijective f then Equiv.ofBijective f h else Equiv.refl α
+abbrev FunCommute2Of {α : Type} (f g : α → α) : Prop := Function.Commute f g
+abbrev SameCycleOf {α : Type} (f : α → α) (x y : α) : Prop := (permOf f).SameCycle x y
+abbrev PermDisjointOf {α : Type} (f g : α → α) : Prop := (permOf f).Disjoint (permOf g)
+abbrev IsCycleOnOf {α : Type} (f : α → α) (s : Set α) : Prop := (permOf f).IsCycleOn s
+open Classical in
+noncomputable abbrev IsThreeCycleOf {α : Type} [Finite α] (f : α → α) : Prop := letI := Fintype.ofFinite α; (permOf f).IsThreeCycle
+open Classical in
+noncomputable abbrev permSupportOf {α : Type} [Finite α] (f : α → α) : Set α := letI := Fintype.ofFinite α; ((permOf f).support : Set α)
+abbrev EquicontFamOf (ι X α : Type) [TopologicalSpace X] [UniformSpace α] (F : ι → X → α)  : Prop := Equicontinuous F
+abbrev EquicontAtFamOf (ι X α : Type) [TopologicalSpace X] [UniformSpace α] (F : ι → X → α) (x : X) : Prop := EquicontinuousAt F x
+abbrev EquicontOnFamOf (ι X α : Type) [TopologicalSpace X] [UniformSpace α] (F : ι → X → α) (s : Set X) : Prop := EquicontinuousOn F s
+abbrev EquicontWithinAtFamOf (ι X α : Type) [TopologicalSpace X] [UniformSpace α] (F : ι → X → α) (s : Set X) (x : X) : Prop := EquicontinuousWithinAt F s x
+abbrev UnifEquicontFamOf (ι X α : Type) [UniformSpace X] [UniformSpace α] (F : ι → X → α)  : Prop := UniformEquicontinuous F
+abbrev UnifEquicontOnFamOf (ι X α : Type) [UniformSpace X] [UniformSpace α] (F : ι → X → α) (s : Set X) : Prop := UniformEquicontinuousOn F s
+abbrev HasSumUniformlyOnFamOf (ι X α : Type) [AddCommMonoid α] [UniformSpace α] (F : ι → X → α) (g : X → α) (s : Set X) : Prop := HasSumUniformlyOn F g s
+abbrev HasSumUniformlyFamOf (ι X α : Type) [AddCommMonoid α] [UniformSpace α] (F : ι → X → α) (g : X → α) : Prop := HasSumUniformly F g
+abbrev SummableUniformlyOnFamOf (ι X α : Type) [AddCommMonoid α] [UniformSpace α] (F : ι → X → α) (s : Set X) : Prop := SummableUniformlyOn F s
+abbrev HasSumLocallyUniformlyOnFamOf (ι X α : Type) [TopologicalSpace X] [AddCommMonoid α] [UniformSpace α] (F : ι → X → α) (g : X → α) (s : Set X) : Prop := HasSumLocallyUniformlyOn F g s
+abbrev HasSumLocallyUniformlyFamOf (ι X α : Type) [TopologicalSpace X] [AddCommMonoid α] [UniformSpace α] (F : ι → X → α) (g : X → α) : Prop := HasSumLocallyUniformly F g
+abbrev SummableLocallyUniformlyOnFamOf (ι X α : Type) [TopologicalSpace X] [AddCommMonoid α] [UniformSpace α] (F : ι → X → α) (s : Set X) : Prop := SummableLocallyUniformlyOn F s
+abbrev HasProdUniformlyOnFamOf (ι X α : Type) [CommRing α] [UniformSpace α] (F : ι → X → α) (g : X → α) (s : Set X) : Prop := HasProdUniformlyOn F g s
+abbrev HasProdUniformlyFamOf (ι X α : Type) [CommRing α] [UniformSpace α] (F : ι → X → α) (g : X → α) : Prop := HasProdUniformly F g
+abbrev MultipliableUniformlyOnFamOf (ι X α : Type) [CommRing α] [UniformSpace α] (F : ι → X → α) (s : Set X) : Prop := MultipliableUniformlyOn F s
+abbrev HasProdLocallyUniformlyOnFamOf (ι X α : Type) [TopologicalSpace X] [CommRing α] [UniformSpace α] (F : ι → X → α) (g : X → α) (s : Set X) : Prop := HasProdLocallyUniformlyOn F g s
+abbrev HasProdLocallyUniformlyFamOf (ι X α : Type) [TopologicalSpace X] [CommRing α] [UniformSpace α] (F : ι → X → α) (g : X → α) : Prop := HasProdLocallyUniformly F g
+abbrev MultipliableLocallyUniformlyOnFamOf (ι X α : Type) [TopologicalSpace X] [CommRing α] [UniformSpace α] (F : ι → X → α) (s : Set X) : Prop := MultipliableLocallyUniformlyOn F s
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

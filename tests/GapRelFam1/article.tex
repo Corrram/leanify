@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Relations from one type to another, permutations as bijective maps, equicontinuous families of maps and their uniform sums and products.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Relations between two types, bijections of a type, families of maps}
+
+\begin{lemma}\label{lefttotal}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. Let $x\in X$. If $R$ is left-total, then there is $y\in Y$ such that $R(x,y)$.
+\end{lemma}
+
+\begin{lemma}\label{righttotal}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. Let $y\in Y$. If $R$ is right-total, then there is $x\in X$ such that $R(x,y)$.
+\end{lemma}
+
+\begin{lemma}\label{bitotal}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. If $R$ is bitotal, then $R$ is left-total.
+\end{lemma}
+
+\begin{lemma}\label{leftunique}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. Let $a,b\in X$ and let $y\in Y$. If $R$ is left-unique and $R(a,y)$ and $R(b,y)$, then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{rightunique}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. Let $x\in X$ and let $a,b\in Y$. If $R$ is right-unique and $R(x,a)$ and $R(x,b)$, then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{biunique}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. If $R$ is biunique, then $R$ is left-unique.
+\end{lemma}
+
+\begin{lemma}\label{upperpolar}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. Let $A\subseteq X$ and let $B$ be the upper polar of $A$ under $R$. Let $a\in A$ and let $y\in B$. Then $R(a,y)$.
+\end{lemma}
+
+\begin{lemma}\label{lowerpolar}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. Let $B\subseteq Y$ and let $A$ be the lower polar of $B$ under $R$. Then $A\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{isextent}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. Let $A\subseteq X$. If $A$ is extent-closed under $R$, then $A$ is extent-closed under $R$.
+\end{lemma}
+
+\begin{lemma}\label{isintent}
+Let $X$ and $Y$ be sets. Let $R$ be a relation from $X$ to $Y$. Let $B\subseteq Y$. If $B$ is intent-closed under $R$, then $B$ is intent-closed under $R$.
+\end{lemma}
+
+\begin{lemma}\label{semicontrelof}
+Let $X$ be a topological space and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. If $R$ is semicontinuous as a relation, then $R$ is semicontinuous as a relation.
+\end{lemma}
+
+\begin{lemma}\label{semicontrelatof}
+Let $X$ be a topological space and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. Let $a\in X$. If $R$ is semicontinuous as a relation at $a$, then $R$ is semicontinuous as a relation at $a$.
+\end{lemma}
+
+\begin{lemma}\label{semicontrelonof}
+Let $X$ be a topological space and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. Let $A\subseteq X$. If $R$ is semicontinuous as a relation on $A$, then $R$ is semicontinuous as a relation on $A$.
+\end{lemma}
+
+\begin{lemma}\label{semicontrelwithinatof}
+Let $X$ be a topological space and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. Let $A\subseteq X$ and let $a\in X$. If $R$ is semicontinuous as a relation at $a$ within $A$, then $R$ is semicontinuous as a relation at $a$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{funcommute}
+Let $X$ be a set and let $f\colon X\to X$ and $g\colon X\to X$ be maps. Let $x\in X$. If $f$ is composition-commuting along $g$, then $f(g(x))=g(f(x))$.
+\end{lemma}
+
+\begin{lemma}\label{samecycle}
+Let $X$ be a set and let $f\colon X\to X$ be a bijective map. Let $x\in X$. Then $x$ is cycle-equivalent to $x$ under $f$.
+\end{lemma}
+
+\begin{lemma}\label{permdisjoint}
+Let $X$ be a set and let $f\colon X\to X$ and $g\colon X\to X$ be bijective maps. If $f$ is permutation-disjoint from $g$, then $g$ is permutation-disjoint from $f$.
+\end{lemma}
+
+\begin{lemma}\label{iscycleon}
+Let $X$ be a set and let $f\colon X\to X$ be a bijective map. Let $A\subseteq X$. If $f$ is cyclic on $A$, then $f$ is cyclic on $A$.
+\end{lemma}
+
+\begin{lemma}\label{threecycle}
+Let $X$ be a finite set and let $f\colon X\to X$ be a bijective map. If $f$ is three-cyclic, then $f$ is three-cyclic.
+\end{lemma}
+
+\end{document}
