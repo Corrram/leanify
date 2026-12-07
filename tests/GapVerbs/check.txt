@@ -5,6 +5,8 @@ tests/GapVerbs/article.tex:27:51: info: claim 3: \forall X\in \mathrm{Type},\ \o
 tests/GapVerbs/article.tex:31:49: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X,\ y\mid 0)
 tests/GapVerbs/article.tex:35:80: info: claim 5: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop},\ \operatorname{MapsTo}(s)(z(s))(z)
 tests/GapVerbs/article.tex:39:96: info: claim 6: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop},\ \forall t\in Y\to \mathrm{Prop},\ \operatorname{MapsTo}(s)(t)(z)\Rightarrow (\forall a\in X,\ s(a)\Rightarrow t(z(a)))
-tests/GapVerbs/article.tex: 0 definitions, 7 claims
-  results: 14 compiled, 0 failed, 0 prose (of 14)
-  all: 14 compiled, 0 failed, 0 prose (of 14)
+tests/GapVerbs/article.tex:43:100: info: claim 7: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to Y,\ \forall t\in X\to \mathrm{Prop},\ \operatorname{EqOn}(z)(s)(t)\Rightarrow (\forall a\in X,\ t(a)\Rightarrow z(a)=s(a))
+tests/GapVerbs/article.tex:47:71: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{MeasureTheory.MeasureSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Measurable}(y)\Rightarrow \operatorname{Measurable}((z\in X\mapsto \neg y(z))))
+tests/GapVerbs/article.tex: 0 definitions, 9 claims
+  results: 18 compiled, 0 failed, 0 prose (of 18)
+  all: 18 compiled, 0 failed, 0 prose (of 18)

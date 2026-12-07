@@ -3486,6 +3486,10 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
           | [.m v] => some (n, v, ms, ph.length)
           | _ => none
         | _ => none
+    -- (with a type after `over`, a noun over another type: `a normed space $E$ over $K$`, of
+    -- the words that also name a noun without one)
+    let cands := if over.isSome && cands.any (·.1.arg.isSome) then cands.filter (·.1.arg.isSome) else
+      if over.isNone && cands.any (·.1.arg.isNone) then cands.filter (·.1.arg.isNone) else cands
     -- (the noun with the most words: `topological space` before `space`)
     (cands.foldl (fun (best : Option (Noun × List MTok × List (Modifier × Option (List MTok)) × Nat)) c => match best with
       | some b => if c.2.2.2 > b.2.2.2 then some c else best
@@ -9845,6 +9849,24 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
         | none => acc)) p
       pure (if kind == 0 then .not ex else ex)
   | .both cls => do
+    -- (`$f$ and $g$ agree on $A$`, `coincide on`: the relation of the two, by the modifier
+    -- `agrees with $v$ on $v$` of the vocabulary, not a property of each)
+    if let [.verb s1 ws o neg true, .verb s2 ws' o' _ true] := cls then
+      let sameObj : Bool := match o, o' with
+        | some (.id a), some (.id b) => a == b
+        | _, _ => false
+      if ws == ws' && sameObj && (ws == [w!"agree", w!"on"] || ws == [w!"coincide", w!"on"]) then
+        if let some om := o then
+          let x ← subjTerm sc s1
+          Elab.ensureMaps x.2
+          let V := (← get).vocab
+          if let some md := V.mods.find? (fun (m : Modifier) => !m.prenominal && m.ty == x.2 &&
+              m.phrase == [PItem.w w!"agrees", .w w!"with", .v, .w w!"on", .v]) then
+            if let .lam gt _ (.lam at_ _ _) := md.pred then
+              let (g, gty) ← term F sc none s2
+              let (a, aty) ← term F sc none om
+              let p := Notation.betaApply md.pred [← Elab.coerce g gty gt, ← Elab.coerce a aty at_, x.1]
+              return (if neg then .not p else p)
     let ps ← cls.mapM (clauseTm c sc onVar lastRhs)
     pure (Elab.conjAll ps)
   | .iffC p q => do

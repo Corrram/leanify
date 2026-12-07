@@ -27,4 +27,9 @@ theorem proof5 : obligation5 := ⟨True.intro, by
 
 theorem proof6 : obligation6 := ⟨True.intro, by
   unfold claim6; intro X Y f A B h p hp; exact h hp⟩
+theorem proof7 : obligation7 := ⟨True.intro, by
+  unfold claim7; intro X Y f g A h a ha; exact h ha⟩
+
+theorem proof8 : obligation8 := ⟨True.intro, by
+  unfold claim8; intro X _ A hA; exact hA.compl⟩
 end GapVerbs.Proofs

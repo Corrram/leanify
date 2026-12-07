@@ -2601,6 +2601,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | measurable action set | over a measurable group `G` of the article: a measurable space with an action of `G` that is measurable in each variable (Mathlib `MeasurableSMul G X`) |
 | jointly measurable action set | over a measurable group `G` of the article: `(g, x) ↦ g • x` is measurable (Mathlib `MeasurableSMul₂ G X`) |
 | rclike field | `RCLike field`: the real or the complex numbers, as a normed field with a star and the real numbers in it (Mathlib `RCLike`) |
+| measure space | a measurable space with a chosen measure, its volume (Mathlib `MeasureTheory.MeasureSpace`) |
+| normed space | over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`) |
 | normalized gcd domain | a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`) |
 | normalized unique factorization domain | a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`) |
 
@@ -3591,6 +3593,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | directed | α → β | of a family of elements of a preorder: every two members have a member above both (Mathlib `Directed (· ≤ ·)`) |
 | commutes with $x$ | α | of two elements of a type with a multiplication: `a b = b a` (Mathlib `Commute a b`) |
 | maps $x$ into $a$ | α → β | of a map and two sets: the image of the first is in the second (Mathlib `Set.MapsTo f A B`) |
+| differentiable at $x$ | α → β | of a map between normed spaces over a nontrivially normed field: it has a derivative (a continuous linear map) at the point (Mathlib `DifferentiableAt 𝕜`) |
+| differentiable at $x$ within $a$ | α → β | of a map between normed spaces over a nontrivially normed field: it has a derivative at the point along the set (Mathlib `DifferentiableWithinAt 𝕜`) |
+| differentiable on $x$ | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point of the set within it (Mathlib `DifferentiableOn 𝕜`) |
+| analytic at $x$ | α → β | of a map between normed spaces over a nontrivially normed field: a convergent power series near the point (Mathlib `AnalyticAt 𝕜`) |
+| analytic at $x$ within $a$ | α → β | of a map between normed spaces over a nontrivially normed field: a power series converging to it on the set near the point (Mathlib `AnalyticWithinAt 𝕜`) |
+| agrees with $x$ on $a$ | α → β | of two maps and a set: they have the same value at every point of the set (Mathlib `Set.EqOn f g A`); also `$f$ and $g$ agree on $A$`, `coincide on` |
+| differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -4660,6 +4669,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | jointly measurable action | `MeasurableSMul₂` |  |  |
 | RCLike | `IsRCLikeNormedField` |  |  |
 | absolutely homogeneous norm | `NormSMulClass` |  |  |
+| measure space | `MeasureTheory.MeasureSpace` | `MeasurableSpace` |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

@@ -4023,7 +4023,8 @@ namespace SegA
 def K0 : Nat := 681
 def C0 : Nat := 751
 -- «SegA: classes»
-def classes : List TyCon := []
+def classes : List TyCon := [
+  { name := w!"measure space", lean := w!"MeasureTheory.MeasureSpace", gives := [85] }]                    -- K0 + 0
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (constants that need a property of the type, `IsDomain`, `Nonempty`, `WellFoundedLT`:
@@ -4054,9 +4055,19 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (.prop, w!"\\operatorname{IsScalarTower}", w!"Leanify.Types.IsScalarTowerOf",
     [cls 11 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q, cls 24, clsOver 35 Q, clsOver 35 (.par 2)]),        -- C0 + 19
   (.prop, w!"\\operatorname{SMulCommClass}", w!"Leanify.Types.SMulCommOf",
-    [cls 11 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q, cls 24, clsOver 35 Q, clsOver 35 (.par 2)])]       -- C0 + 20
+    [cls 11 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q, cls 24, clsOver 35 Q, clsOver 35 (.par 2)]),       -- C0 + 20
+  -- (calculus of maps between normed spaces over a nontrivially normed field `par 2`)
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{DifferentiableAt}", w!"Leanify.Types.DiffAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),              -- C0 + 21
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{DifferentiableWithinAt}", w!"Leanify.Types.DiffWithinAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]), -- C0 + 22
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{DifferentiableOn}", w!"Leanify.Types.DiffOnOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),             -- C0 + 23
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{AnalyticAt}", w!"Leanify.Types.AnalyticAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),               -- C0 + 24
+  (PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{AnalyticWithinAt}", w!"Leanify.Types.AnalyticWithinAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]), -- C0 + 25
+  (PQ ⟶ .prop, w!"\\operatorname{Differentiable}", w!"Leanify.Types.DiffOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),                       -- C0 + 26
+  (PQ ⟶ PQ ⟶ SP ⟶ .prop, w!"\\operatorname{EqOn}", w!"Leanify.Types.eqOnOf", [])]                        -- C0 + 27
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kind phrase!"measure space" phrase!"measure spaces" [K0 + 0] "a measurable space with a chosen measure, its volume (Mathlib `MeasureTheory.MeasureSpace`)",
+  kindOver phrase!"normed space" phrase!"normed spaces" [cls 26, clsOver 40 Q] "over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`)",
   kind phrase!"normalized GCD domain" phrase!"normalized GCD domains" [11, 459] "a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`)",
   kind phrase!"normalized unique factorization domain" phrase!"normalized unique factorization domains" [11, 48, 53, 458] "a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`)"]
 -- «SegA: modifiers of nouns of types»
@@ -4095,7 +4106,31 @@ def mods : List Modifier := [
     doc := "of two elements of a type with a multiplication: `a b = b a` (Mathlib `Commute a b`)" },
   { phrase := phrase!"maps $v$ into $v$", prenominal := false, ty := PQ,
     pred := close <| lamT SP (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun b => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 18) a b) f,
-    doc := "of a map and two sets: the image of the first is in the second (Mathlib `Set.MapsTo f A B`)" }]
+    doc := "of a map and two sets: the image of the first is in the second (Mathlib `Set.MapsTo f A B`)" },
+  -- (calculus of maps between normed spaces over a nontrivially normed field)
+  { phrase := phrase!"differentiable at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 21) [P, Q, .par 2])) f x,
+    doc := "of a map between normed spaces over a nontrivially normed field: it has a derivative (a continuous linear map) at the point (Mathlib `DifferentiableAt 𝕜`)" },
+  { phrase := phrase!"differentiable at $v$ within $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f =>
+      app (app2 (lift (.constAt (C0 + 22) [P, Q, .par 2])) f a) x,
+    doc := "of a map between normed spaces over a nontrivially normed field: it has a derivative at the point along the set (Mathlib `DifferentiableWithinAt 𝕜`)" },
+  { phrase := phrase!"differentiable on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 23) [P, Q, .par 2])) f a,
+    doc := "of a map between normed spaces over a nontrivially normed field: differentiable at every point of the set within it (Mathlib `DifferentiableOn 𝕜`)" },
+  { phrase := phrase!"analytic at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 24) [P, Q, .par 2])) f x,
+    doc := "of a map between normed spaces over a nontrivially normed field: a convergent power series near the point (Mathlib `AnalyticAt 𝕜`)" },
+  { phrase := phrase!"analytic at $v$ within $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f =>
+      app (app2 (lift (.constAt (C0 + 25) [P, Q, .par 2])) f a) x,
+    doc := "of a map between normed spaces over a nontrivially normed field: a power series converging to it on the set near the point (Mathlib `AnalyticWithinAt 𝕜`)" },
+  { phrase := phrase!"agrees with $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun g => lamT SP (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app (kk2 (C0 + 27) f g) a,
+    doc := "of two maps and a set: they have the same value at every point of the set (Mathlib `Set.EqOn f g A`); also `$f$ and $g$ agree on $A$`, `coincide on`" },
+  { phrase := phrase!"differentiable", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 26) [P, Q, .par 2])) f,
+    doc := "of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`)" }]
 -- «SegA: notions»
 def notions : List Notion := [
   { name := phrase!"content of $v$", ty := POL ⟶ P, value := .constAt (C0 + 0) [P],

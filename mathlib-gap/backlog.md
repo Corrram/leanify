@@ -266,3 +266,19 @@ Still open from the list, now within reach:
 - Entries: `compatible through $v$` (`IsScalarTower R A M`), `of commuting scalars over $v$`
   (`SMulCommClass R A M`). Not yet: `LieModule` (a Lie algebra over a ring with a module over
   both), three types of other kinds (`Function.Exact`, `Monovary`, `Set.image2`).
+
+# Calculus over a field, agreement on a set, measure spaces (2026-12-07)
+
+- `a normed space $E$ over $K$` (class 40 over a normed field); with a type after `over` the
+  noun over a type is chosen before one of the same words without (`kindPhrase?`).
+- Maps between normed spaces over the same field are read with the field as the third type
+  (`ensureMaps`): `differentiable [at $v$ [within $v$]]`, `differentiable on $v$`, `analytic at
+  $v$ [within $v$]`.
+- `$f$ and $g$ agree on $A$` (`coincide on`), which the grammar reads as two clauses, is the
+  relation `agrees with $v$ on $v$` of the two (`clauseTm`, `.both`).
+- `measure space` (class `MeasureTheory.MeasureSpace`, segment A).
+- Not added, and why: categories (309 stuck rows, 110k Mathlib uses: objects and morphisms
+  `X ⟶ Y` are types that depend on terms, which `Ty` does not have); sizes that depend on a
+  number (`Fin n`, 80 rows: the same); bundled-map classes (54 rows: Lean's bookkeeping of
+  maps, no words of their own); `Finset` (150 rows: a finite set is read as a finite subset,
+  `Set.Finite`); measures, kernels and random variables as objects (38 rows, mostly auxiliary).

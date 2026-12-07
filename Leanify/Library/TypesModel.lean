@@ -618,6 +618,7 @@ import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.RingTheory.Polynomial.Content
 import Mathlib.RingTheory.Radical.Basic
 import Mathlib.Order.WellFounded
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Topology.LocallyFinite
 import Mathlib.Topology.Bases
 import Mathlib.MeasureTheory.PiSystem
@@ -2012,6 +2013,13 @@ abbrev IsScalarTowerOf (M A R : Type) [CommRing R] [Ring A] [Algebra R A] [AddCo
   IsScalarTower R A M
 abbrev SMulCommOf (M A R : Type) [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module A M] [Module R M] : Prop :=
   SMulCommClass R A M
+abbrev DiffAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (x : E) : Prop := DifferentiableAt K f x
+abbrev DiffWithinAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (s : Set E) (x : E) : Prop := DifferentiableWithinAt K f s x
+abbrev DiffOnOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (s : Set E) : Prop := DifferentiableOn K f s
+abbrev AnalyticAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (x : E) : Prop := AnalyticAt K f x
+abbrev AnalyticWithinAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (s : Set E) (x : E) : Prop := AnalyticWithinAt K f s x
+abbrev DiffOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) : Prop := Differentiable K f
+abbrev eqOnOf {α β : Type} (f g : α → β) (s : Set α) : Prop := Set.EqOn f g s
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
