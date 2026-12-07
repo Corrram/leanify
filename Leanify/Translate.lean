@@ -535,12 +535,12 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   -- a conjunction: a class that is among its parts is a structure that there is, and the
   -- parts after it are about that structure
   | t@(.and p q) => do
-    if (parts t).any (fun x => match x with | .inst _ => true | _ => false) then conj C ls (parts t)
+    if (parts t).any (fun x => match x with | .inst _ => true | _ => false) then conj C ls (needsFirst C (parts t).length (parts t))
     else pure (mkAnd (← term C ls p) (← term C ls q))
   -- an implication: a class among its hypotheses is every structure of the class, bound as
   -- an instance for the hypotheses after it and the conclusion
   | .imp p q => do
-    if (parts p).any (fun x => match x with | .inst _ => true | _ => false) then hyps C ls (parts p) q
+    if (parts p).any (fun x => match x with | .inst _ => true | _ => false) then hyps C ls (needsFirst C (parts p).length (parts p)) q
     -- (a hypothesis binds no variable of the claim's own: its variables have no letters)
     else mkArrow (← term { C with names := [] } ls p) (← term C ls q)
   | .all (.kind n) b => do
@@ -590,6 +590,30 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     let T ← tyExpr C c
     if ← isProp T then pure T else mkAppM ``Nonempty #[T]
 where
+  /-- The classes of one type in the order in which Lean can bind them: a class after the
+  classes of the same type that it needs (`a symmetric monoidal category`: `MonoidalCategory C`
+  before `SymmetricCategory C`). -/
+  needsFirst (C : Ctx) : Nat → List Tm → List Tm
+    | 0, ps => ps
+    | f + 1, ps =>
+      let key (x : Tm) : Option (Nat × Ty) := match x with
+        | .inst (.tapp (.tcon k) t) => some (k, t)
+        | _ => none
+      let needs (k : Nat) : List Nat := ((C.vocab.tycons[k]?).map (·.needs)).getD []
+      let late : Option (Nat × Nat) := (List.range ps.length).findSome? fun i =>
+        match (ps[i]? : Option Tm).bind key with
+        | some (k, t) =>
+          ((List.range ps.length).reverse.find? fun j => j > i &&
+            (match (ps[j]? : Option Tm).bind key with
+              | some (k', t') => t' == t && (needs k).contains k'
+              | none => false)).map fun j => (i, j)
+        | none => none
+      match late with
+      | some (i, j) =>
+        match (ps[i]? : Option Tm) with
+        | some x => needsFirst C f ((ps.take i) ++ (ps.drop (i + 1)).take (j - i) ++ [x] ++ ps.drop (j + 1))
+        | none => ps
+      | none => ps
   /-- `p₁ → … → q`, a class among the `pᵢ` as an instance binder. -/
   hyps (C : Ctx) (ls : List Expr) : List Tm → Tm → TermElabM Expr
     | [], q => term C ls q

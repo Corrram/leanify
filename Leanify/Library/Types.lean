@@ -4034,7 +4034,7 @@ def classes : List TyCon := [
   { name := w!"zero morphisms", lean := w!"CategoryTheory.Limits.HasZeroMorphisms", needs := [K0 + 3] },  -- K0 + 5
   { name := w!"preadditive category", lean := w!"CategoryTheory.Preadditive", needs := [K0 + 3], gives := [K0 + 5] },  -- K0 + 6
   { name := w!"monoidal category", lean := w!"CategoryTheory.MonoidalCategory", needs := [K0 + 3] },  -- K0 + 7
-  { name := w!"abelian category", lean := w!"CategoryTheory.Abelian", needs := [K0 + 3], gives := [K0 + 6, K0 + 5] },  -- K0 + 8
+  { name := w!"abelian category", lean := w!"CategoryTheory.Abelian", needs := [K0 + 3], gives := [K0 + 6, K0 + 5, K0 + 9, K0 + 10, K0 + 16, K0 + 20, K0 + 21, K0 + 22, K0 + 26, K0 + 27] },  -- K0 + 8
   { name := w!"zero object", lean := w!"CategoryTheory.Limits.HasZeroObject", needs := [K0 + 3], prop := true },  -- K0 + 9
   { name := w!"pullbacks", lean := w!"CategoryTheory.Limits.HasPullbacks", needs := [K0 + 3], prop := true },  -- K0 + 10
   { name := w!"pushouts", lean := w!"CategoryTheory.Limits.HasPushouts", needs := [K0 + 3], prop := true },  -- K0 + 11
@@ -4051,7 +4051,24 @@ def classes : List TyCon := [
   { name := w!"binary biproducts", lean := w!"CategoryTheory.Limits.HasBinaryBiproducts", needs := [K0 + 3, K0 + 5], prop := true },  -- K0 + 22
   { name := w!"finite biproducts", lean := w!"CategoryTheory.Limits.HasFiniteBiproducts", needs := [K0 + 3, K0 + 5], prop := true },  -- K0 + 23
   { name := w!"filtered category", lean := w!"CategoryTheory.IsFiltered", needs := [K0 + 3], prop := true },  -- K0 + 24
-  { name := w!"cofiltered category", lean := w!"CategoryTheory.IsCofiltered", needs := [K0 + 3], prop := true }]  -- K0 + 25
+  { name := w!"cofiltered category", lean := w!"CategoryTheory.IsCofiltered", needs := [K0 + 3], prop := true },  -- K0 + 25
+  { name := w!"binary products", lean := w!"CategoryTheory.Limits.HasBinaryProducts", needs := [K0 + 3], prop := true },  -- K0 + 26
+  { name := w!"binary coproducts", lean := w!"CategoryTheory.Limits.HasBinaryCoproducts", needs := [K0 + 3], prop := true },  -- K0 + 27
+  { name := w!"limits", lean := w!"CategoryTheory.Limits.HasLimits", needs := [K0 + 3], prop := true },  -- K0 + 28
+  { name := w!"colimits", lean := w!"CategoryTheory.Limits.HasColimits", needs := [K0 + 3], prop := true },  -- K0 + 29
+  { name := w!"images", lean := w!"CategoryTheory.Limits.HasImages", needs := [K0 + 3], prop := true },  -- K0 + 30
+  { name := w!"balanced category", lean := w!"CategoryTheory.Balanced", needs := [K0 + 3], prop := true },  -- K0 + 31
+  { name := w!"enough injectives", lean := w!"CategoryTheory.EnoughInjectives", needs := [K0 + 3], prop := true },  -- K0 + 32
+  { name := w!"enough projectives", lean := w!"CategoryTheory.EnoughProjectives", needs := [K0 + 3], prop := true },  -- K0 + 33
+  { name := w!"idempotent complete category", lean := w!"CategoryTheory.IsIdempotentComplete", needs := [K0 + 3], prop := true },  -- K0 + 34
+  { name := w!"braided category", lean := w!"CategoryTheory.BraidedCategory", needs := [K0 + 3, K0 + 7] },  -- K0 + 35
+  { name := w!"symmetric category", lean := w!"CategoryTheory.SymmetricCategory", needs := [K0 + 3, K0 + 7], gives := [K0 + 35] },  -- K0 + 36
+  { name := w!"monoidal closed category", lean := w!"CategoryTheory.MonoidalClosed", needs := [K0 + 3, K0 + 7] },  -- K0 + 37
+  { name := w!"additive tensor product", lean := w!"CategoryTheory.MonoidalPreadditive", needs := [K0 + 3, K0 + 6, K0 + 7], prop := true },  -- K0 + 38
+  { name := w!"filtered or empty category", lean := w!"CategoryTheory.IsFilteredOrEmpty", needs := [K0 + 3], prop := true },  -- K0 + 39
+  { name := w!"cofiltered or empty category", lean := w!"CategoryTheory.IsCofilteredOrEmpty", needs := [K0 + 3], prop := true },  -- K0 + 40
+  { name := w!"finitary extensive category", lean := w!"CategoryTheory.FinitaryExtensive", needs := [K0 + 3], prop := true },  -- K0 + 41
+  { name := w!"preregular category", lean := w!"CategoryTheory.Preregular", needs := [K0 + 3], prop := true }]  -- K0 + 42
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table : List (Ty × Codes × Codes × List Ty) := [
   -- (constants that need a property of the type, `IsDomain`, `Nonempty`, `WellFoundedLT`:
@@ -4116,7 +4133,20 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   (cls (K0 + 4) ⟶ .prop, w!"\\operatorname{Mono}", w!"Leanify.Types.MonoOf", [cls (K0 + 3)]),          -- C0 + 43
   (cls (K0 + 4) ⟶ .prop, w!"\\operatorname{Epi}", w!"Leanify.Types.EpiOf", [cls (K0 + 3)]),            -- C0 + 44
   (cls (K0 + 4) ⟶ .prop, w!"\\operatorname{IsIso}", w!"Leanify.Types.IsIsoOf", [cls (K0 + 3)]),         -- C0 + 45
-  (cls (K0 + 4) ⟶ P ⟶ .prop, w!"\\operatorname{target}", w!"Leanify.Types.HomOf", [cls (K0 + 3)])]     -- C0 + 46
+  (cls (K0 + 4) ⟶ P ⟶ .prop, w!"\\operatorname{target}", w!"Leanify.Types.HomOf", [cls (K0 + 3)]),     -- C0 + 46
+  (P ⟶ P ⟶ P, w!"#1\\times #2", w!"Leanify.Types.prodObjOf", [cls (K0 + 3), cls (K0 + 26)]),  -- C0 + 47
+  (P ⟶ P ⟶ P, w!"#1\\sqcup #2", w!"Leanify.Types.coprodObjOf", [cls (K0 + 3), cls (K0 + 27)]),  -- C0 + 48
+  (P ⟶ P ⟶ P, w!"#1\\oplus #2", w!"Leanify.Types.biprodObjOf", [cls (K0 + 3), cls (K0 + 5), cls (K0 + 22)]),  -- C0 + 49
+  (P ⟶ P ⟶ P, w!"#1\\otimes #2", w!"Leanify.Types.tensorObjOf", [cls (K0 + 3), cls (K0 + 7)]),  -- C0 + 50
+  (SP ⟶ P, w!"\\operatorname{unit}", w!"Leanify.Types.tensorUnitOf", [cls (K0 + 3), cls (K0 + 7)]),  -- C0 + 51
+  (SP ⟶ P, w!"\\operatorname{terminal}", w!"Leanify.Types.terminalObjOf", [cls (K0 + 3), cls (K0 + 13)]),  -- C0 + 52
+  (SP ⟶ P, w!"\\operatorname{initial}", w!"Leanify.Types.initialObjOf", [cls (K0 + 3), cls (K0 + 12)]),  -- C0 + 53
+  (P ⟶ .prop, w!"\\operatorname{IsZero}", w!"Leanify.Types.IsZeroObj", [cls (K0 + 3)]),  -- C0 + 54
+  (P ⟶ .prop, w!"\\operatorname{Projective}", w!"Leanify.Types.ProjectiveObj", [cls (K0 + 3)]),  -- C0 + 55
+  (P ⟶ .prop, w!"\\operatorname{Injective}", w!"Leanify.Types.InjectiveObj", [cls (K0 + 3)]),  -- C0 + 56
+  (P ⟶ .prop, w!"\\operatorname{Simple}", w!"Leanify.Types.SimpleObj", [cls (K0 + 3), cls (K0 + 5)]),  -- C0 + 57
+  (P ⟶ .prop, w!"\\operatorname{IsSeparator}", w!"Leanify.Types.IsSeparatorObj", [cls (K0 + 3)]),  -- C0 + 58
+  (P ⟶ .prop, w!"\\operatorname{IsCoseparator}", w!"Leanify.Types.IsCoseparatorObj", [cls (K0 + 3)])]  -- C0 + 59
 /-- The guards of the indexed sorts (the first index, `guards`, and the second, `guards2`: the
 source and the target of a morphism), and the constants over them. -/
 def guards : List Nat := [C0 + 40]
@@ -4133,6 +4163,40 @@ def kinds : List Noun := [
 -- «SegA: modifiers of nouns of types»
 -- (relations of three types: a module over the ring of the scalars and over an algebra over it)
 def kindMods : List Modifier := [
+  { phrase := phrase!"with binary products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 26))),
+    doc := "of a category: every two objects have a product (Mathlib `CategoryTheory.Limits.HasBinaryProducts`)" },
+  { phrase := phrase!"with binary coproducts", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 27))),
+    doc := "of a category: every two objects have a coproduct (Mathlib `CategoryTheory.Limits.HasBinaryCoproducts`)" },
+  { phrase := phrase!"with limits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 28))),
+    doc := "of a category: every small diagram has a limit (Mathlib `CategoryTheory.Limits.HasLimits`)" },
+  { phrase := phrase!"with colimits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 29))),
+    doc := "of a category: every small diagram has a colimit (Mathlib `CategoryTheory.Limits.HasColimits`)" },
+  { phrase := phrase!"with images", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 30))),
+    doc := "of a category: every morphism has an image (Mathlib `CategoryTheory.Limits.HasImages`)" },
+  { phrase := phrase!"balanced", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 31))),
+    doc := "of a category: every morphism that is a monomorphism and an epimorphism is an isomorphism (Mathlib `CategoryTheory.Balanced`)" },
+  { phrase := phrase!"with enough injectives", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 32))),
+    doc := "of a category: every object has a monomorphism to an injective object (Mathlib `CategoryTheory.EnoughInjectives`)" },
+  { phrase := phrase!"with enough projectives", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 33))),
+    doc := "of a category: every object has an epimorphism from a projective object (Mathlib `CategoryTheory.EnoughProjectives`)" },
+  { phrase := phrase!"idempotent complete", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 34))),
+    doc := "of a category: every idempotent morphism splits (Mathlib `CategoryTheory.IsIdempotentComplete`)" },
+  { phrase := phrase!"braided", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 35))),
+    doc := "of a monoidal category: with a braiding `X ⊗ Y ≅ Y ⊗ X` (Mathlib `CategoryTheory.BraidedCategory`)" },
+  { phrase := phrase!"symmetric", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 36))),
+    doc := "of a monoidal category: braided, and the braiding is its own inverse (Mathlib `CategoryTheory.SymmetricCategory`)" },
+  { phrase := phrase!"closed", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 37))),
+    doc := "of a monoidal category: tensoring with every object has a right adjoint (Mathlib `CategoryTheory.MonoidalClosed`)" },
+  { phrase := phrase!"with additive tensor product", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 38))),
+    doc := "of a preadditive monoidal category: the tensor product of morphisms is additive in each variable (Mathlib `CategoryTheory.MonoidalPreadditive`)" },
+  { phrase := phrase!"filtered-or-empty", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 39))),
+    doc := "of a category: every two objects have a common target and every two parallel morphisms are equalized by a morphism (Mathlib `CategoryTheory.IsFilteredOrEmpty`)" },
+  { phrase := phrase!"cofiltered-or-empty", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 40))),
+    doc := "of a category: the opposite category is filtered or empty (Mathlib `CategoryTheory.IsCofilteredOrEmpty`)" },
+  { phrase := phrase!"finitary extensive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 41))),
+    doc := "of a category: with finite coproducts that are disjoint and stable under pullback (Mathlib `CategoryTheory.FinitaryExtensive`)" },
+  { phrase := phrase!"preregular", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 42))),
+    doc := "of a category: effective epimorphisms can be pulled back along every morphism, up to a further effective epimorphism (Mathlib `CategoryTheory.Preregular`)" },
   { phrase := phrase!"with zero morphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 5))),
     doc := "of a category: a zero morphism between every two objects, which composition preserves (Mathlib `CategoryTheory.Limits.HasZeroMorphisms`)" },
   { phrase := phrase!"preadditive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 6))),
@@ -4183,6 +4247,12 @@ def kindMods : List Modifier := [
   kindRel phrase!"of commuting scalars over $v$" (C0 + 20) "of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`)" true]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  elemNoun phrase!"zero object" phrase!"zero objects" (fun x => k1 (C0 + 54) x) "of a category: an object with exactly one morphism to and from every object (Mathlib `CategoryTheory.Limits.IsZero`)",
+  elemNoun phrase!"projective object" phrase!"projective objects" (fun x => k1 (C0 + 55) x) "of a category: morphisms from it lift along every epimorphism (Mathlib `CategoryTheory.Projective`)",
+  elemNoun phrase!"injective object" phrase!"injective objects" (fun x => k1 (C0 + 56) x) "of a category: morphisms to it extend along every monomorphism (Mathlib `CategoryTheory.Injective`)",
+  elemNoun phrase!"simple object" phrase!"simple objects" (fun x => k1 (C0 + 57) x) "of a category with zero morphisms: a monomorphism to it is an isomorphism exactly if it is not zero (Mathlib `CategoryTheory.Simple`)",
+  elemNoun phrase!"separator" phrase!"separators" (fun x => k1 (C0 + 58) x) "of a category: two morphisms that agree after every morphism from it are equal (Mathlib `CategoryTheory.IsSeparator`)",
+  elemNoun phrase!"coseparator" phrase!"coseparators" (fun x => k1 (C0 + 59) x) "of a category: two morphisms that agree before every morphism to it are equal (Mathlib `CategoryTheory.IsCoseparator`)",
   -- (morphisms of a category: `a morphism from $X$ to $Y$`; the two complements are the
   -- guards of the sort, which the Lean statement writes `f : X ⟶ Y`)
   { sing := phrase!"morphism", plural := phrase!"morphisms", ty := cls (K0 + 4), pred := close (lamT (cls (K0 + 4)) (fun _ => tt) fun _ => tt),
@@ -4295,6 +4365,20 @@ def notions : List Notion := [
     doc := "of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`)" },
   { name := phrase!"chosen greatest common divisor of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 6) [P],
     doc := "of two elements of a Bézout ring: a generator of the ideal that they span (Mathlib `IsBezout.gcd`)" },
+  { name := phrase!"product of the objects $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 47) [P],
+    doc := "of two objects of a category with binary products (Mathlib `X ⨯ Y`, `CategoryTheory.Limits.prod`)" },
+  { name := phrase!"coproduct of the objects $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 48) [P],
+    doc := "of two objects of a category with binary coproducts (Mathlib `X ⨿ Y`, `CategoryTheory.Limits.coprod`)" },
+  { name := phrase!"biproduct of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 49) [P],
+    doc := "of two objects of a category with zero morphisms and binary biproducts (Mathlib `X ⊞ Y`, `CategoryTheory.Limits.biprod`)" },
+  { name := phrase!"tensor product of the objects $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 50) [P],
+    doc := "of two objects of a monoidal category (Mathlib `X ⊗ Y`, `CategoryTheory.MonoidalCategoryStruct.tensorObj`)" },
+  { name := phrase!"unit object of $v$", ty := SP ⟶ P, value := .constAt (C0 + 51) [P],
+    doc := "of a monoidal category (Mathlib `𝟙_ C`, `CategoryTheory.MonoidalCategoryStruct.tensorUnit`)" },
+  { name := phrase!"terminal object of $v$", ty := SP ⟶ P, value := .constAt (C0 + 52) [P],
+    doc := "of a category with terminal object: the chosen one (Mathlib `⊤_ C`, `CategoryTheory.Limits.terminal`)" },
+  { name := phrase!"initial object of $v$", ty := SP ⟶ P, value := .constAt (C0 + 53) [P],
+    doc := "of a category with initial object: the chosen one (Mathlib `⊥_ C`, `CategoryTheory.Limits.initial`)" },
   { name := phrase!"identity morphism of $v$", ty := P ⟶ cls (K0 + 4), value := .constAt (C0 + 42) [P],
     doc := "of an object of a category (Mathlib `𝟙 X`)" },
   { name := phrase!"indicator of $v$ on $v$ at $v$", ty := PQ ⟶ SP ⟶ P ⟶ Q, value := .constAt (C0 + 28) [P, Q],

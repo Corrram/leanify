@@ -3024,6 +3024,23 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | rclike | of a normed field: its structure is that of the real or of the complex numbers (Mathlib `IsRCLikeNormedField`) |
 | with absolutely homogeneous norm | of a real normed space: `‖r • x‖ = \|r\| ‖x‖` (Mathlib `NormSMulClass ℝ E`) |
 | with measurable constant quotients | of a group with a measurable structure: `x ↦ c / x` and `x ↦ x / c` are measurable for every `c` (Mathlib `MeasurableDiv`) |
+| with binary products | of a category: every two objects have a product (Mathlib `CategoryTheory.Limits.HasBinaryProducts`) |
+| with binary coproducts | of a category: every two objects have a coproduct (Mathlib `CategoryTheory.Limits.HasBinaryCoproducts`) |
+| with limits | of a category: every small diagram has a limit (Mathlib `CategoryTheory.Limits.HasLimits`) |
+| with colimits | of a category: every small diagram has a colimit (Mathlib `CategoryTheory.Limits.HasColimits`) |
+| with images | of a category: every morphism has an image (Mathlib `CategoryTheory.Limits.HasImages`) |
+| balanced | of a category: every morphism that is a monomorphism and an epimorphism is an isomorphism (Mathlib `CategoryTheory.Balanced`) |
+| with enough injectives | of a category: every object has a monomorphism to an injective object (Mathlib `CategoryTheory.EnoughInjectives`) |
+| with enough projectives | of a category: every object has an epimorphism from a projective object (Mathlib `CategoryTheory.EnoughProjectives`) |
+| idempotent complete | of a category: every idempotent morphism splits (Mathlib `CategoryTheory.IsIdempotentComplete`) |
+| braided | of a monoidal category: with a braiding `X ⊗ Y ≅ Y ⊗ X` (Mathlib `CategoryTheory.BraidedCategory`) |
+| symmetric | of a monoidal category: braided, and the braiding is its own inverse (Mathlib `CategoryTheory.SymmetricCategory`) |
+| closed | of a monoidal category: tensoring with every object has a right adjoint (Mathlib `CategoryTheory.MonoidalClosed`) |
+| with additive tensor product | of a preadditive monoidal category: the tensor product of morphisms is additive in each variable (Mathlib `CategoryTheory.MonoidalPreadditive`) |
+| filtered-or-empty | of a category: every two objects have a common target and every two parallel morphisms are equalized by a morphism (Mathlib `CategoryTheory.IsFilteredOrEmpty`) |
+| cofiltered-or-empty | of a category: the opposite category is filtered or empty (Mathlib `CategoryTheory.IsCofilteredOrEmpty`) |
+| finitary extensive | of a category: with finite coproducts that are disjoint and stable under pullback (Mathlib `CategoryTheory.FinitaryExtensive`) |
+| preregular | of a category: effective epimorphisms can be pulled back along every morphism, up to a further effective epimorphism (Mathlib `CategoryTheory.Preregular`) |
 | with zero morphisms | of a category: a zero morphism between every two objects, which composition preserves (Mathlib `CategoryTheory.Limits.HasZeroMorphisms`) |
 | preadditive | of a category: the morphisms between two objects are an additive group and composition is biadditive (Mathlib `CategoryTheory.Preadditive`) |
 | monoidal | of a category: with a tensor product of objects and morphisms, a unit object, associators and unitors (Mathlib `CategoryTheory.MonoidalCategory`) |
@@ -3274,6 +3291,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | compact operator | α → β | from a space with a `0` to a topological space: some neighbourhood of `0` goes into a compact set (Mathlib `IsCompactOperator`) |
 | extreme subset | α → Prop | of a subset `A` of a real normed space: a subset `B` of it such that an open segment with ends in `A` that meets `B` has its ends in `B` (Mathlib `IsExtreme ℝ A B`) |
 | exposed point | α | of a subset of a real normed space: a point of it that some continuous linear form, on the subset, takes as its only maximum (Mathlib `Set.exposedPoints ℝ`) |
+| zero object | α | of a category: an object with exactly one morphism to and from every object (Mathlib `CategoryTheory.Limits.IsZero`) |
+| projective object | α | of a category: morphisms from it lift along every epimorphism (Mathlib `CategoryTheory.Projective`) |
+| injective object | α | of a category: morphisms to it extend along every monomorphism (Mathlib `CategoryTheory.Injective`) |
+| simple object | α | of a category with zero morphisms: a monomorphism to it is an isomorphism exactly if it is not zero (Mathlib `CategoryTheory.Simple`) |
+| separator | α | of a category: two morphisms that agree after every morphism from it are equal (Mathlib `CategoryTheory.IsSeparator`) |
+| coseparator | α | of a category: two morphisms that agree before every morphism to it are equal (Mathlib `CategoryTheory.IsCoseparator`) |
 | morphism | Leanify.Types.ArrowsOf α | of a category, between two of its objects: `Let $f\colon X\to Y$ be a morphism` (Mathlib `f : X ⟶ Y`) |
 | monomorphism | Leanify.Types.ArrowsOf α | of a morphism of a category (Mathlib `CategoryTheory.Mono`) |
 | epimorphism | Leanify.Types.ArrowsOf α | of a morphism of a category (Mathlib `CategoryTheory.Epi`) |
@@ -3966,6 +3989,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | period of $a$ under $b$ | α → β → ℝ | of a point of an action set under an element of the group: the least `n > 0` with `g^n • x = x`, `0` where there is none (Mathlib `MulAction.period g x`) |
 | chosen preimage of $a$ under $b$ in $c$ | β → (α → β) → (α → Prop) → α | of a point `y` under a map `f` from a nonempty set, in a subset `A`: a point of `A` that `f` sends to `y`, where there is one (Mathlib `Function.invFunOn f A y`) |
 | chosen greatest common divisor of $a$ and $b$ | α → α → α | of two elements of a Bézout ring: a generator of the ideal that they span (Mathlib `IsBezout.gcd`) |
+| product of the objects $a$ and $b$ | α → α → α | of two objects of a category with binary products (Mathlib `X ⨯ Y`, `CategoryTheory.Limits.prod`) |
+| coproduct of the objects $a$ and $b$ | α → α → α | of two objects of a category with binary coproducts (Mathlib `X ⨿ Y`, `CategoryTheory.Limits.coprod`) |
+| biproduct of $a$ and $b$ | α → α → α | of two objects of a category with zero morphisms and binary biproducts (Mathlib `X ⊞ Y`, `CategoryTheory.Limits.biprod`) |
+| tensor product of the objects $a$ and $b$ | α → α → α | of two objects of a monoidal category (Mathlib `X ⊗ Y`, `CategoryTheory.MonoidalCategoryStruct.tensorObj`) |
+| unit object of $a$ | (α → Prop) → α | of a monoidal category (Mathlib `𝟙_ C`, `CategoryTheory.MonoidalCategoryStruct.tensorUnit`) |
+| terminal object of $a$ | (α → Prop) → α | of a category with terminal object: the chosen one (Mathlib `⊤_ C`, `CategoryTheory.Limits.terminal`) |
+| initial object of $a$ | (α → Prop) → α | of a category with initial object: the chosen one (Mathlib `⊥_ C`, `CategoryTheory.Limits.initial`) |
 | identity morphism of $a$ | α → Leanify.Types.ArrowsOf α | of an object of a category (Mathlib `𝟙 X`) |
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
@@ -4727,7 +4757,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | zero morphisms | `CategoryTheory.Limits.HasZeroMorphisms` |  |  |
 | preadditive category | `CategoryTheory.Preadditive` | `CategoryTheory.Limits.HasZeroMorphisms` |  |
 | monoidal category | `CategoryTheory.MonoidalCategory` |  |  |
-| abelian category | `CategoryTheory.Abelian` | `CategoryTheory.Preadditive`, `CategoryTheory.Limits.HasZeroMorphisms` |  |
+| abelian category | `CategoryTheory.Abelian` | `CategoryTheory.Preadditive`, `CategoryTheory.Limits.HasZeroMorphisms`, `CategoryTheory.Limits.HasZeroObject`, `CategoryTheory.Limits.HasPullbacks`, `CategoryTheory.Limits.HasFiniteLimits`, `CategoryTheory.Limits.HasKernels`, `CategoryTheory.Limits.HasCokernels`, `CategoryTheory.Limits.HasBinaryBiproducts`, `CategoryTheory.Limits.HasBinaryProducts`, `CategoryTheory.Limits.HasBinaryCoproducts` |  |
 | zero object | `CategoryTheory.Limits.HasZeroObject` |  |  |
 | pullbacks | `CategoryTheory.Limits.HasPullbacks` |  |  |
 | pushouts | `CategoryTheory.Limits.HasPushouts` |  |  |
@@ -4745,6 +4775,23 @@ maps `α → β`, between two such types (or from one into the numbers):
 | finite biproducts | `CategoryTheory.Limits.HasFiniteBiproducts` |  |  |
 | filtered category | `CategoryTheory.IsFiltered` |  |  |
 | cofiltered category | `CategoryTheory.IsCofiltered` |  |  |
+| binary products | `CategoryTheory.Limits.HasBinaryProducts` |  |  |
+| binary coproducts | `CategoryTheory.Limits.HasBinaryCoproducts` |  |  |
+| limits | `CategoryTheory.Limits.HasLimits` |  |  |
+| colimits | `CategoryTheory.Limits.HasColimits` |  |  |
+| images | `CategoryTheory.Limits.HasImages` |  |  |
+| balanced category | `CategoryTheory.Balanced` |  |  |
+| enough injectives | `CategoryTheory.EnoughInjectives` |  |  |
+| enough projectives | `CategoryTheory.EnoughProjectives` |  |  |
+| idempotent complete category | `CategoryTheory.IsIdempotentComplete` |  |  |
+| braided category | `CategoryTheory.BraidedCategory` |  |  |
+| symmetric category | `CategoryTheory.SymmetricCategory` | `CategoryTheory.BraidedCategory` |  |
+| monoidal closed category | `CategoryTheory.MonoidalClosed` |  |  |
+| additive tensor product | `CategoryTheory.MonoidalPreadditive` |  |  |
+| filtered or empty category | `CategoryTheory.IsFilteredOrEmpty` |  |  |
+| cofiltered or empty category | `CategoryTheory.IsCofilteredOrEmpty` |  |  |
+| finitary extensive category | `CategoryTheory.FinitaryExtensive` |  |  |
+| preregular category | `CategoryTheory.Preregular` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

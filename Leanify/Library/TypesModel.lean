@@ -621,6 +621,18 @@ import Mathlib.Order.WellFounded
 import Mathlib.CategoryTheory.EpiMono
 import Mathlib.CategoryTheory.Iso
 import Mathlib.CategoryTheory.Abelian.Basic
+import Mathlib.CategoryTheory.Balanced
+import Mathlib.CategoryTheory.Simple
+import Mathlib.CategoryTheory.Extensive
+import Mathlib.CategoryTheory.Generator.Basic
+import Mathlib.CategoryTheory.Idempotents.Basic
+import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+import Mathlib.CategoryTheory.Preadditive.Projective.Basic
+import Mathlib.CategoryTheory.Monoidal.Preadditive
+import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import Mathlib.CategoryTheory.Sites.Coherent.Basic
+import Mathlib.CategoryTheory.Limits.Shapes.Images
 import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.CategoryTheory.Filtered.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
@@ -2054,6 +2066,19 @@ abbrev idOf (C : Type) [SmallCategory C] (X : C) : X ⟶ X := CategoryTheory.Cat
 abbrev MonoOf {C : Type} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Mono f
 abbrev EpiOf {C : Type} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Epi f
 abbrev IsIsoOf {C : Type} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsIso f
+noncomputable abbrev prodObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : C := CategoryTheory.Limits.prod X Y
+noncomputable abbrev coprodObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : C := CategoryTheory.Limits.coprod X Y
+noncomputable abbrev biprodObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : C := CategoryTheory.Limits.biprod X Y
+abbrev tensorObjOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y : C) : C := CategoryTheory.MonoidalCategoryStruct.tensorObj X Y
+abbrev tensorUnitOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (_ : Set C) : C := CategoryTheory.MonoidalCategoryStruct.tensorUnit C
+noncomputable abbrev terminalObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasTerminal C] (_ : Set C) : C := CategoryTheory.Limits.terminal C
+noncomputable abbrev initialObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasInitial C] (_ : Set C) : C := CategoryTheory.Limits.initial C
+abbrev IsZeroObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.Limits.IsZero X
+abbrev ProjectiveObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.Projective X
+abbrev InjectiveObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.Injective X
+abbrev SimpleObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.Simple X
+abbrev IsSeparatorObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsSeparator X
+abbrev IsCoseparatorObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsCoseparator X
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

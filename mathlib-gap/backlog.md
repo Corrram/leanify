@@ -319,4 +319,9 @@ Still open from the list, now within reach:
   and on morphisms) and natural transformations.
 - `Fin n`: the same mechanism would bind `i : Fin n` for `i\in\{0,\ldots,n-1\}`; its rows
   are Lean's bookkeeping of indices and have no words of their own.
+- Second batch (tests/GapCategoryObjects, 30 rows): objects built from objects, properties
+  of objects, 17 more classes. A class is bound after the classes of the same type that it
+  needs, whatever the order of the adjectives (`a symmetric monoidal category`,
+  `Translate.needsFirst`). An adjective with `or` in it is read as two (`filtered or empty`):
+  such a word is hyphenated, `filtered-or-empty`.
 

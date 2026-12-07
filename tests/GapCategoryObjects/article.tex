@@ -1,0 +1,126 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Objects built from objects and properties of objects of a category, and further structures and properties of a category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Objects of a category}
+
+\begin{lemma}\label{zero_src}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If $X$ is a zero object, then $f=g$.
+\end{lemma}
+
+\begin{lemma}\label{zero_tgt}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If $Y$ is a zero object, then $f=g$.
+\end{lemma}
+
+\begin{lemma}\label{zero_projective}
+Let $C$ be a category and let $X\in C$. If $X$ is a zero object, then $X$ is a projective object.
+\end{lemma}
+
+\begin{lemma}\label{zero_injective}
+Let $C$ be a category and let $X\in C$. If $X$ is a zero object, then $X$ is an injective object.
+\end{lemma}
+
+\begin{lemma}\label{simple_nonzero}
+Let $C$ be a category with zero morphisms and let $X\in C$. If $X$ is a simple object, then $X$ is not a zero object.
+\end{lemma}
+
+\begin{lemma}\label{terminal_unique}
+Let $C$ be a category with terminal object and let $X\in C$. Let $T$ be the terminal object of $C$. Let $f\colon X\to T$ and $g\colon X\to T$ be morphisms. Then $f=g$.
+\end{lemma}
+
+\begin{lemma}\label{initial_unique}
+Let $C$ be a category with initial object and let $X\in C$. Let $T$ be the initial object of $C$. Let $f\colon T\to X$ and $g\colon T\to X$ be morphisms. Then $f=g$.
+\end{lemma}
+
+\begin{lemma}\label{tensor_unit}
+Let $C$ be a monoidal category and let $X\in C$. Let $I$ be the unit object of $C$ and let $Z$ be the tensor product of the objects $X$ and $I$. Then $\mathrm{id}_Z\circ\mathrm{id}_Z=\mathrm{id}_Z$.
+\end{lemma}
+
+\begin{lemma}\label{prod_id}
+Let $C$ be a category with binary products and let $X,Y\in C$. Let $Z$ be the product of the objects $X$ and $Y$. Then $\mathrm{id}_Z\circ\mathrm{id}_Z=\mathrm{id}_Z$.
+\end{lemma}
+
+\begin{lemma}\label{coprod_id}
+Let $C$ be a category with binary coproducts and let $X,Y\in C$. Let $Z$ be the coproduct of the objects $X$ and $Y$. Then $\mathrm{id}_Z\circ\mathrm{id}_Z=\mathrm{id}_Z$.
+\end{lemma}
+
+\begin{lemma}\label{biprod_id}
+Let $C$ be an abelian category and let $X,Y\in C$. Let $Z$ be the biproduct of $X$ and $Y$. Then $\mathrm{id}_Z\circ\mathrm{id}_Z=\mathrm{id}_Z$.
+\end{lemma}
+
+\begin{lemma}\label{separator}
+Let $C$ be a category and let $X\in C$. If $X$ is a separator, then $X$ is a separator.
+\end{lemma}
+
+\begin{lemma}\label{coseparator}
+Let $C$ be a category and let $X\in C$. If $X$ is a coseparator, then $X$ is a coseparator.
+\end{lemma}
+
+\begin{lemma}\label{balanced}
+Let $C$ be a balanced category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. If $f$ is a monomorphism and $f$ is an epimorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ab_balanced}
+Let $C$ be an abelian category. Then $C$ is balanced.
+\end{lemma}
+
+\begin{lemma}\label{ab_images}
+Let $C$ be an abelian category. Then $C$ has images.
+\end{lemma}
+
+\begin{lemma}\label{ab_idem}
+Let $C$ be an abelian category. Then $C$ is idempotent complete.
+\end{lemma}
+
+\begin{lemma}\label{lim_binprod}
+Let $C$ be a category with finite limits. Then $C$ has binary products.
+\end{lemma}
+
+\begin{lemma}\label{colim_bincoprod}
+Let $C$ be a category with finite colimits. Then $C$ has binary coproducts.
+\end{lemma}
+
+\begin{lemma}\label{lim_fin}
+Let $C$ be a category with limits. Then $C$ has finite limits.
+\end{lemma}
+
+\begin{lemma}\label{colim_fin}
+Let $C$ be a category with colimits. Then $C$ has finite colimits.
+\end{lemma}
+
+\begin{lemma}\label{filt}
+Let $C$ be a filtered category. Then $C$ is filtered-or-empty.
+\end{lemma}
+
+\begin{lemma}\label{cofilt}
+Let $C$ be a cofiltered category. Then $C$ is cofiltered-or-empty.
+\end{lemma}
+
+\begin{lemma}\label{ext_coprod}
+Let $C$ be a finitary extensive category. Then $C$ has finite coproducts.
+\end{lemma}
+
+\begin{lemma}\label{symm}
+Let $C$ be a symmetric monoidal category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{closed}
+Let $C$ be a closed braided monoidal category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{addtensor}
+Let $C$ be a preadditive monoidal category with additive tensor product and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{enough}
+Let $C$ be a preregular category with enough injectives with enough projectives and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\end{document}
