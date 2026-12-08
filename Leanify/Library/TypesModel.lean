@@ -615,6 +615,46 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.BigOperators.Expect
+import Mathlib.Algebra.Order.Antidiag.Prod
+import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+import Mathlib.Analysis.InnerProductSpace.Laplacian
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Combinatorics.SimpleGraph.Finite
+import Mathlib.Data.Finset.Insert
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Finset.Prod
+import Mathlib.Data.Finset.Sups
+import Mathlib.Data.Finsupp.Weight
+import Mathlib.Data.Fintype.Inv
+import Mathlib.Data.Set.Countable
+import Mathlib.FieldTheory.Normal.Closure
+import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+import Mathlib.LinearAlgebra.AffineSpace.Centroid
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import Mathlib.LinearAlgebra.AffineSpace.Slope
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Defs
+import Mathlib.Algebra.Group.Action.Equidecomp
+import Mathlib.Analysis.Calculus.VectorField
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
+import Mathlib.Combinatorics.Colex
+import Mathlib.Combinatorics.SetFamily.AhlswedeZhang
+import Mathlib.Combinatorics.SetFamily.LYM
+import Mathlib.Combinatorics.SimpleGraph.Regularity.Uniform
+import Mathlib.NumberTheory.NumberField.DedekindZeta
+import Mathlib.NumberTheory.WellApproximable
+import Mathlib.Topology.Algebra.AsymptoticCone
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
+import Mathlib.MeasureTheory.Group.FundamentalDomain
+import Mathlib.Analysis.BoxIntegral.UnitPartition
+import Mathlib.MeasureTheory.Function.Egorov
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+import Mathlib.MeasureTheory.Measure.MutuallySingular
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Order.Filter.CountableSeparatingOn
 import Mathlib.NumberTheory.EllipticDivisibilitySequence
@@ -2592,6 +2632,136 @@ abbrev IsEllipticSequenceOf {R : Type} [CommRing R] (W : ℝ → R) : Prop := Is
 abbrev IsEllipticDvdSequenceOf {R : Type} [CommRing R] (W : ℝ → R) : Prop := IsEllipticDvdSequence fun n : ℤ => W n
 noncomputable abbrev normEDSOf {R : Type} [CommRing R] (b c d : R) (n : ℝ) : R := normEDS b c d ⌊n⌋
 noncomputable abbrev preNormEDSOf {R : Type} [CommRing R] (b c d : R) (n : ℝ) : R := preNormEDS b c d ⌊n⌋
+abbrev fundamentalInteriorOf {α G : Type} [Group G] [MulAction G α] (s : Set α) : Set α := MeasureTheory.fundamentalInterior G s
+abbrev fundamentalFrontierOf {α G : Type} [Group G] [MulAction G α] (s : Set α) : Set α := MeasureTheory.fundamentalFrontier G s
+abbrev addFundamentalInteriorOf {α G : Type} [AddGroup G] [AddAction G α] (s : Set α) : Set α := MeasureTheory.addFundamentalInterior G s
+abbrev addFundamentalFrontierOf {α G : Type} [AddGroup G] [AddAction G α] (s : Set α) : Set α := MeasureTheory.addFundamentalFrontier G s
+noncomputable abbrev unitPartitionIndexOf {ι : Type} (n : ℝ) (x : ι → ℝ) (i : ι) : ℝ := (BoxIntegral.unitPartition.index ⌊n⌋₊ x i : ℤ)
+noncomputable abbrev unitPartitionTagOf {ι : Type} (n : ℝ) (x : ι → ℝ) (i : ι) : ℝ := BoxIntegral.unitPartition.tag ⌊n⌋₊ (fun j => ⌊x j⌋) i
+abbrev notConvergentSeqFamOf (ι α β : Type) [Preorder ι] [PseudoEMetricSpace β] (f : ι → α → β) (g : α → β) (n : ℝ) (j : ι) : Set α := MeasureTheory.Egorov.notConvergentSeq f g ⌊n⌋₊ j
+open Classical in
+noncomputable abbrev aemeasurableMkOf {α β : Type} [MeasureTheory.MeasureSpace α] [MeasurableSpace β] (f : α → β) (x : α) : β :=
+  if h : AEMeasurable f MeasureTheory.volume then h.mk f x else f x
+open Classical in
+noncomputable abbrev aestronglyMeasurableMkOf {α β : Type} [MeasureTheory.MeasureSpace α] [TopologicalSpace β] (f : α → β) (x : α) : β :=
+  if h : MeasureTheory.AEStronglyMeasurable f MeasureTheory.volume then h.mk f x else f x
+open Classical in
+noncomputable abbrev aefinStronglyMeasurableMkOf {α β : Type} [MeasureTheory.MeasureSpace α] [TopologicalSpace β] [Zero β] (f : α → β) (x : α) : β :=
+  if h : MeasureTheory.AEFinStronglyMeasurable f MeasureTheory.volume then h.mk f x else f x
+open Classical in
+noncomputable abbrev singularNullSetOf {α : Type} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α) : Set α :=
+  if h : μ.MutuallySingular ν then h.nullSet else ∅
+open Classical in
+noncomputable abbrev aemeasurableMkUnderOf {α β : Type} [MeasurableSpace α] [MeasurableSpace β] (f : α → β) (μ : MeasureTheory.Measure α) (x : α) : β :=
+  if h : AEMeasurable f μ then h.mk f x else f x
+open Classical in
+noncomputable abbrev aestronglyMeasurableMkUnderOf {α β : Type} [MeasurableSpace α] [TopologicalSpace β] (f : α → β) (μ : MeasureTheory.Measure α) (x : α) : β :=
+  if h : MeasureTheory.AEStronglyMeasurable f μ then h.mk f x else f x
+open Classical in
+noncomputable abbrev aefinStronglyMeasurableMkUnderOf {α β : Type} [MeasurableSpace α] [TopologicalSpace β] [Zero β] (f : α → β) (μ : MeasureTheory.Measure α) (x : α) : β :=
+  if h : MeasureTheory.AEFinStronglyMeasurable f μ then h.mk f x else f x
+open Classical in
+noncomputable abbrev wfRelMinOf {α : Type} [Nonempty α] (r : α → α → Prop) (s : Set α) : α := if h : WellFounded r ∧ s.Nonempty then h.1.min s h.2 else Classical.arbitrary α
+open Classical in
+noncomputable abbrev wfRelSupOf {α : Type} [Nonempty α] (r : α → α → Prop) (s : Set α) : α := if h : WellFounded r ∧ Set.Bounded r s then h.1.sup s h.2 else Classical.arbitrary α
+open Classical in
+noncomputable abbrev wfLTMinOf {α : Type} [LT α] [WellFoundedLT α] [Nonempty α] (s : Set α) : α := if h : s.Nonempty then WellFoundedLT.min s h else Classical.arbitrary α
+open Classical in
+noncomputable abbrev wfGTMaxOf {α : Type} [LT α] [WellFoundedGT α] [Nonempty α] (s : Set α) : α := if h : s.Nonempty then WellFoundedGT.max s h else Classical.arbitrary α
+open Classical in
+noncomputable abbrev argmaxOnOf {α β : Type} [Nonempty α] [LT β] [WellFoundedGT β] (f : α → β) (s : Set α) : α := if h : s.Nonempty then Function.argmaxOn f s h else Classical.arbitrary α
+open Classical in
+noncomputable abbrev enumerateCountableOf {α : Type} (s : Set α) (a : α) (n : ℝ) : α := if h : s.Countable then Set.enumerateCountable h a ⌊n⌋₊ else a
+open Classical in
+noncomputable abbrev uniqueMemberOf {α : Type} [Finite α] [Nonempty α] (s : Set α) : α := letI := Fintype.ofFinite α; if h : ∃! a, a ∈ s then Fintype.choose (· ∈ s) h else Classical.arbitrary α
+abbrev FinsetNontrivialOf {α : Type} (s : Set α) : Prop := (finsetOf s).Nontrivial
+noncomputable abbrev expectOf {ι : Type} (f : ι → ℝ) (s : Set ι) : ℝ := (finsetOf s).expect f
+open Classical in
+noncomputable abbrev diffsOf {α : Type} [GeneralizedBooleanAlgebra α] (s t : Set α) : Set α := ↑(Finset.diffs (finsetOf s) (finsetOf t))
+open Classical in
+noncomputable abbrev disjSupsOf {α : Type} [GeneralizedBooleanAlgebra α] (s t : Set α) : Set α := ↑(Finset.disjSups (finsetOf s) (finsetOf t))
+open Classical in
+noncomputable abbrev complsOf {α : Type} [BooleanAlgebra α] (s : Set α) : Set α := ↑(Finset.compls (finsetOf s))
+open Classical in
+noncomputable abbrev truncatedSupOf {α : Type} [Lattice α] [BoundedOrder α] (s : Set α) (a : α) : α := Finset.truncatedSup (finsetOf s) a
+open Classical in
+noncomputable abbrev truncatedInfOf {α : Type} [Lattice α] [BoundedOrder α] (s : Set α) (a : α) : α := Finset.truncatedInf (finsetOf s) a
+open Classical in
+noncomputable abbrev uvCompressionOf {α : Type} [GeneralizedBooleanAlgebra α] (u v : α) (s : Set α) : Set α := ↑(UV.compression u v (finsetOf s))
+open Classical in
+noncomputable abbrev IsUVCompressedOf {α : Type} [GeneralizedBooleanAlgebra α] (u v : α) (s : Set α) : Prop := UV.IsCompressed u v (finsetOf s)
+open Classical in
+noncomputable abbrev downCompressionOf {α : Type} [Finite α] (a : α) (C : Set (Set α)) : Set (Set α) := setsOf (Down.compression a (finsetsOf C))
+open Classical in
+noncomputable abbrev fallingOf {α : Type} [Finite α] (C : Set (Set α)) (k : ℝ) : Set (Set α) := setsOf (Finset.falling ⌊k⌋₊ (finsetsOf C))
+noncomputable abbrev IsColexInitSegOf {α : Type} [LinearOrder α] [Finite α] (C : Set (Set α)) (r : ℝ) : Prop := Finset.Colex.IsInitSeg (finsetsOf C) ⌊r⌋₊
+noncomputable abbrev colexInitSegOf {α : Type} [LinearOrder α] [Finite α] (s : Set α) : Set (Set α) := letI := Fintype.ofFinite α; setsOf (Finset.Colex.initSeg (finsetOf s))
+open Classical in
+noncomputable abbrev vcDimOf {α : Type} [Finite α] (C : Set (Set α)) : ℝ := ((Finset.vcDim (finsetsOf C) : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev azSupSumOf {α : Type} [Finite α] (C : Set (Set α)) : ℝ := letI := Fintype.ofFinite α; ((AhlswedeZhang.supSum (finsetsOf C) : ℚ) : ℝ)
+open Classical in
+noncomputable abbrev azInfSumOf {α : Type} [Finite α] (C : Set (Set α)) : ℝ := letI := Fintype.ofFinite α; ((AhlswedeZhang.infSum (finsetsOf C) : ℚ) : ℝ)
+open Classical in
+noncomputable abbrev ssubsetsOf {α : Type} (s : Set α) : Set (Set α) := setsOf (Finset.ssubsets (finsetOf s))
+open Classical in
+noncomputable abbrev interedgesRelOf {α : Type} (G : SimpleGraph α) (s t : Set α) : α → α → Prop := fun a b => (a, b) ∈ G.interedges (finsetOf s) (finsetOf t)
+open Classical in
+noncomputable abbrev IsUniformGraphOf {α : Type} (G : SimpleGraph α) (ε : ℝ) (s t : Set α) : Prop := G.IsUniform ε (finsetOf s) (finsetOf t)
+open Classical in
+noncomputable abbrev nonuniformWitnessOf {α : Type} (G : SimpleGraph α) (ε : ℝ) (s t : Set α) : Set α := ↑(G.nonuniformWitness ε (finsetOf s) (finsetOf t))
+open Classical in
+noncomputable abbrev relInteredgesOf {α β : Type} (r : α → β → Prop) (s : Set α) (t : Set β) : α → β → Prop := fun a b => (a, b) ∈ Rel.interedges r (finsetOf s) (finsetOf t)
+open Classical in
+noncomputable abbrev relEdgeDensityOf {α β : Type} (r : α → β → Prop) (s : Set α) (t : Set β) : ℝ := ((Rel.edgeDensity r (finsetOf s) (finsetOf t) : ℚ) : ℝ)
+open Classical in
+noncomputable abbrev bipartiteBelowOf {α β : Type} (r : α → β → Prop) (s : Set α) (b : β) : Set α := ↑((finsetOf s).bipartiteBelow r b)
+open Classical in
+noncomputable abbrev bipartiteAboveOf {α β : Type} (r : α → β → Prop) (t : Set β) (a : α) : Set β := ↑((finsetOf t).bipartiteAbove r a)
+abbrev finsetDiagRelOf {α : Type} (s : Set α) : α → α → Prop := fun a b => (a, b) ∈ (finsetOf s).diag
+noncomputable abbrev centroidOf {ι E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (p : ι → E) (s : Set ι) : E := (finsetOf s).centroid ℝ p
+open Classical in
+noncomputable abbrev lagrangeBasisOf {ι F : Type} [Field F] (v : ι → F) (s : Set ι) (i : ι) : Polynomial F := Lagrange.basis (finsetOf s) v i
+open Classical in
+noncomputable abbrev nodalWeightOf {ι F : Type} [Field F] (v : ι → F) (s : Set ι) (i : ι) : F := Lagrange.nodalWeight (finsetOf s) v i
+abbrev IsDecompOnOf {X G : Type} [Group G] [MulAction G X] (f : X → X) (A : Set X) (S : Set G) : Prop := Equidecomp.IsDecompOn f A (finsetOf S)
+abbrev NonTorsionWeightOf (σ M R : Type) [Ring R] [AddCommGroup M] [Module R M] (w : σ → M) : Prop := Finsupp.NonTorsionWeight R w
+abbrev antidiagRelOf {A : Type} [Add A] [Finset.HasAntidiagonal A] (n : A) : A → A → Prop := fun a b => (a, b) ∈ Finset.antidiagonal n
+abbrev mulAntidiagFinRelOf {A : Type} [Mul A] [Finset.HasMulAntidiagonal A] (n : A) : A → A → Prop := fun a b => (a, b) ∈ Finset.mulAntidiagonal n
+noncomputable abbrev slopeOf {K E : Type} [Field K] [AddCommGroup E] [Module K E] (f : K → E) (a b : K) : E := slope f a b
+abbrev CollinearOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (s : Set E) : Prop := Collinear ℝ s
+abbrev CoplanarOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (s : Set E) : Prop := Coplanar ℝ s
+abbrev spanPointsOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (s : Set E) : Set E := spanPoints ℝ s
+abbrev asymptoticConeOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (s : Set E) : Set E := asymptoticCone ℝ s
+abbrev IsIntegralClosureOf (B A R : Type) [CommRing R] [CommRing A] [CommRing B] [Algebra A B] [Algebra R B] : Prop := IsIntegralClosure A R B
+abbrev IsNormalClosureOf (L K F : Type) [Field F] [Field K] [Algebra F K] [Field L] [Algebra F L] : Prop := IsNormalClosure F K L
+abbrev VAddCommClassOf (α M N : Type) [AddMonoid N] [AddMonoid M] [AddAction M α] [AddAction N α] : Prop := VAddCommClass M N α
+abbrev VAddAssocClassOf (α N M : Type) [AddMonoid M] [AddMonoid N] [AddAction M N] [AddAction N α] [AddAction M α] : Prop := VAddAssocClass M N α
+open Classical in
+noncomputable abbrev denseExtendOf {α β γ : Type} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ] [Nonempty γ] (f : α → γ) (i : α → β) (y : β) : γ := if h : IsDenseInducing i then h.extend f y else Classical.arbitrary γ
+noncomputable abbrev lieNilpotencyLengthOf (M L : Type) [LieRing L] [AddCommGroup M] [LieRingModule L M] : ℝ := ((LieModule.nilpotencyLength L M : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev quadraticCharFunOf {α : Type} [MonoidWithZero α] (a : α) : ℝ := ((quadraticCharFun α a : ℤ) : ℝ)
+abbrev approxAddOrderOfOf {A : Type} [SeminormedAddGroup A] (n δ : ℝ) : Set A := approxAddOrderOf A ⌊n⌋₊ δ
+abbrev approxOrderOfOf {A : Type} [SeminormedGroup A] (n δ : ℝ) : Set A := approxOrderOf A ⌊n⌋₊ δ
+abbrev addWellApproximableOf {A : Type} [SeminormedAddGroup A] (δ : ℝ → ℝ) : Set A := addWellApproximable A fun n : ℕ => δ n
+abbrev wellApproximableOf {A : Type} [SeminormedGroup A] (δ : ℝ → ℝ) : Set A := wellApproximable A fun n : ℕ => δ n
+noncomputable abbrev dedekindZetaResidueOf (K : Type) [Field K] [NumberField K] : ℝ := NumberField.dedekindZeta_residue K
+noncomputable abbrev indexRealUnitsOf (K : Type) [Field K] : ℝ := ((NumberField.IsCMField.indexRealUnits K : ℕ) : ℝ)
+noncomputable abbrev cfcLogOf {A : Type} [CStarAlgebra A] (a : A) : A := CFC.log a
+noncomputable abbrev cfcAbsOf {A : Type} [CStarAlgebra A] (a : A) : A := letI := CStarAlgebra.spectralOrder A; letI := CStarAlgebra.spectralOrderedRing A; CFC.abs a
+noncomputable abbrev cfcRpowOf {A : Type} [CStarAlgebra A] (a : A) (y : ℝ) : A := letI := CStarAlgebra.spectralOrder A; letI := CStarAlgebra.spectralOrderedRing A; CFC.rpow a y
+noncomputable abbrev vfLieBracketOf {E K : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (V W : E → E) (x : E) : E := VectorField.lieBracket K V W x
+noncomputable abbrev vfLieBracketWithinOf {E K : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (V W : E → E) (s : Set E) (x : E) : E := VectorField.lieBracketWithin K V W s x
+noncomputable abbrev vfPullbackOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (V : F → F) (x : E) : E := VectorField.pullback K f V x
+noncomputable abbrev vfPullbackWithinOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (f : E → F) (V : F → F) (s : Set E) (x : E) : E := VectorField.pullbackWithin K f V s x
+abbrev HarmonicAtOf {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (x : E) : Prop := ∃ _ : FiniteDimensional ℝ E, InnerProductSpace.HarmonicAt f x
+abbrev HarmonicOnNhdOf {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (s : Set E) : Prop := ∃ _ : FiniteDimensional ℝ E, InnerProductSpace.HarmonicOnNhd f s
+abbrev HarmonicContOnClOf {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (s : Set E) : Prop := ∃ _ : FiniteDimensional ℝ E, InnerProductSpace.HarmonicContOnCl f s
+open Classical in
+noncomputable abbrev laplacianWithinOf {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (s : Set E) (x : E) : F := if _h : FiniteDimensional ℝ E then InnerProductSpace.laplacianWithin f s x else 0
+noncomputable abbrev gramSchmidtOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : ℝ → E) (n : ℝ) : E := InnerProductSpace.gramSchmidt ℝ (fun k : ℕ => f k) ⌊n⌋₊
+noncomputable abbrev gramSchmidtNormedOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : ℝ → E) (n : ℝ) : E := InnerProductSpace.gramSchmidtNormed ℝ (fun k : ℕ => f k) ⌊n⌋₊
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

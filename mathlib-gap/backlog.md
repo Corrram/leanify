@@ -455,3 +455,15 @@ Still open from the list, now within reach:
   its Lean statement does not typecheck (`Set (X✝ → Y✝)`). The same happens for a family of
   maps indexed by its own domain (`$(f_x)_{x\in X}$` from `X` to `Y`). The constants
   `SetEquicontinuousOf` … `setSeqOf` are in the table without phrases.
+
+- A measure is bound on a measurable space (`Let $\mu$ be a measure on $X$.`, Mathlib
+  `MeasureTheory.Measure`); entries with one measure also exist for `volume` on a measure space.
+  Not yet read: kernels, families of real functions `(f_i)_{i\in I}` on a type, functions
+  `ℕ → ℂ` and `ℕ → ℝ` as arguments of entries without a type (L-series, sieves), vectors `Fin n → ℂ`.
+- A class of three types is said as a relation of types where each type is bound by itself
+  (`IsIntegralClosure`, `IsNormalClosure`, `VAddAssocClass`). Not yet read: one type bound with
+  two different classes over two other types (`LieModule R L M`, `IsGaloisGroup`,
+  `Algebra.IsInvariant`, `SlashAction`): a noun of types has one `over` complement.
+- `SegA.table` is `table1 ++ table2` (a list literal of more than about 200 rows is too deep
+  for the code generator); new rows go to `table2`.
+- The gate builds all certificates in one `lake build` (24 min instead of 48 on two cores).

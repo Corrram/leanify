@@ -1785,6 +1785,30 @@ name = "GapMapSets"
 srcDir = "tests"
 globs = ["GapMapSets.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Fundamental domains, measures as objects, representatives.
+name = "GapMeasures2"
+srcDir = "tests"
+globs = ["GapMeasures2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite sets, objects from a proof, three types, calculus.
+name = "GapFiniteAlg1"
+srcDir = "tests"
+globs = ["GapFiniteAlg1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite sets, objects from a proof, three types, calculus.
+name = "GapFiniteAlg2"
+srcDir = "tests"
+globs = ["GapFiniteAlg2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite sets, objects from a proof, three types, calculus.
+name = "GapFiniteAlg3"
+srcDir = "tests"
+globs = ["GapFiniteAlg3.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
