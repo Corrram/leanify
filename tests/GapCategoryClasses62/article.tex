@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Pretriangulated and triangulated categories, concrete categories, commutative monoid objects, actions and duals, limits of a shape.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Triangulated and concrete categories, further structures on objects}
+
+\begin{lemma}\label{chosenendsofshaperel}
+Let $C$ and $J$ be categories. If $C$ is with ends of shape $J$, then $C$ is with ends of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{chosencoendsofshaperel}
+Let $C$ and $J$ be categories. If $C$ is with coends of shape $J$, then $C$ is with coends of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{freegroupoid}
+Let $G$ be a free groupoid and let $X\in G$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{totallydisconnectedgroupoid}
+Let $G$ be a totally disconnected groupoid and let $X,Y\in G$. Let $f\colon X\to Y$ be a morphism. Then $X=Y$.
+\end{lemma}
+
+\begin{lemma}\label{monoidallinear}
+Let $R$ be a semiring and let $C$ be a tensor-linear monoidal linear category over $R$ with additive tensor product. Let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{isipc}
+Let $C$ be a category with products with filtered colimits satisfying the ipc property and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{isipcofshape}
+Let $C$ be a category and let $J$ be a set. If $C$ is with ipc products of shape $J$, then $C$ is with products of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{fibrantresolutionof}
+Let $C$ be a model category with terminal object and let $X\in C$. Let $Y$ be the chosen fibrant resolution of $X$. Then $Y$ is a fibrant object.
+\end{lemma}
+
+\begin{lemma}\label{cofibrantresolutionof}
+Let $C$ be a model category with initial object and let $X\in C$. Let $Y$ be the chosen cofibrant resolution of $X$. Then $Y$ is a cofibrant object.
+\end{lemma}
+
+\begin{lemma}\label{functorial}
+Let $C$ be a category and let $D$ be a category. Let $F\colon C\to D$ be a map. If $F$ is functorial, then $F$ is functorial.
+\end{lemma}
+
+\begin{lemma}\label{hasconicallimitsof}
+Let $V$ be a monoidal category and let $C$ be an enriched ordinary category over $V$ with conical limits. Let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasconicalproductsof}
+Let $V$ be a monoidal category and let $C$ be an enriched ordinary category over $V$ with conical products. Let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasconicalterminalof}
+Let $V$ be a monoidal category and let $C$ be an enriched ordinary category over $V$ with conical terminal object. Let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasconicalpullbacksof}
+Let $V$ be a monoidal category and let $C$ be an enriched ordinary category over $V$ with conical pullbacks. Let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasconicalproduct}
+Let $I$ be a set, let $V$ be a monoidal category and let $C$ be an enriched ordinary category over $V$. Let $(X_i)_{i\in I}$ be a family of elements of $C$. If $X$ is with a conical product, then $X$ is with a conical product.
+\end{lemma}
+
+\begin{lemma}\label{canonicallyoverclass}
+Let $C$ be a category and let $X,Y\in C$. If $X$ is canonically lying over $Y$, then $X$ is lying over $Y$.
+\end{lemma}
+
+\begin{lemma}\label{isovertower}
+Let $C$ be a category and let $X,Y,S\in C$. If $X$ is towered over $S$ through $Y$, then $X$ is lying over $Y$.
+\end{lemma}
+
+\begin{lemma}\label{universallyexact}
+Let $C$ be a universally exact category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{rightore}
+Let $C$ be a category satisfying the right ore condition and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\end{document}

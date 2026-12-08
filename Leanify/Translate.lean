@@ -598,6 +598,8 @@ where
     | f + 1, ps =>
       let key (x : Tm) : Option (Nat × Ty) := match x with
         | .inst (.tapp (.tcon k) t) => some (k, t)
+        -- (a class over another type, `a tensor-linear category over $R$`: of its own type)
+        | .inst (.tapp (.tapp (.tcon k) _) t) => some (k, t)
         | _ => none
       let needs (k : Nat) : List Nat := ((C.vocab.tycons[k]?).map (·.needs)).getD []
       let late : Option (Nat × Nat) := (List.range ps.length).findSome? fun i =>

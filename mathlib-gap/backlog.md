@@ -467,3 +467,8 @@ Still open from the list, now within reach:
 - `SegA.table` is `table1 ++ table2` (a list literal of more than about 200 rows is too deep
   for the code generator); new rows go to `table2`.
 - The gate builds all certificates in one `lake build` (24 min instead of 48 on two cores).
+
+- A class over another type is ordered after the classes of its own type that it needs
+  (`Translate.needsFirst`: `a tensor-linear monoidal linear category over $R$`).
+- Not yet read: relations of four morphisms (`CommSq.HasLift`, `IsPushout.IsVanKampen`) need the
+  role `indexed` in the open segment (the list exists only as `SegA4.indexed`).

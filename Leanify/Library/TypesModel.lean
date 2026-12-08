@@ -615,6 +615,26 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Triangulated.Triangulated
+import Mathlib.CategoryTheory.ConcreteCategory.Forget
+import Mathlib.CategoryTheory.MorphismProperty.Concrete
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.CategoryTheory.Monoidal.Mod
+import Mathlib.CategoryTheory.Monoidal.Comon_
+import Mathlib.CategoryTheory.Limits.Chosen.End
+import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
+import Mathlib.CategoryTheory.Groupoid.Basic
+import Mathlib.CategoryTheory.Monoidal.Linear
+import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesProduct
+import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
+import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
+import Mathlib.CategoryTheory.Functor.Functorial
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalLimits
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalProducts
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal
+import Mathlib.CategoryTheory.Enriched.Limits.HasConicalPullbacks
+import Mathlib.CategoryTheory.EquivalenceRelation
+import Mathlib.CategoryTheory.Sites.Grothendieck
 import Mathlib.Algebra.BigOperators.Expect
 import Mathlib.Algebra.Order.Antidiag.Prod
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
@@ -2762,6 +2782,71 @@ open Classical in
 noncomputable abbrev laplacianWithinOf {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (s : Set E) (x : E) : F := if _h : FiniteDimensional ℝ E then InnerProductSpace.laplacianWithin f s x else 0
 noncomputable abbrev gramSchmidtOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : ℝ → E) (n : ℝ) : E := InnerProductSpace.gramSchmidt ℝ (fun k : ℕ => f k) ⌊n⌋₊
 noncomputable abbrev gramSchmidtNormedOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : ℝ → E) (n : ℝ) : E := InnerProductSpace.gramSchmidtNormed ℝ (fun k : ℕ => f k) ⌊n⌋₊
+/-- A pretriangulated category: a preadditive category with a zero object, an additive shift by the integers and distinguished triangles (Mathlib `CategoryTheory.Pretriangulated`, with the shift it is stated for). -/
+class PretriangulatedCat (C : Type) [SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] where
+  [shift : CategoryTheory.HasShift C ℤ]
+  [additive : ∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [pretriangulated : CategoryTheory.Pretriangulated C]
+attribute [instance_reducible, instance] PretriangulatedCat.shift PretriangulatedCat.pretriangulated
+attribute [instance] PretriangulatedCat.additive
+/-- A triangulated category: a pretriangulated category with the octahedron axiom (Mathlib `CategoryTheory.IsTriangulated`). -/
+class TriangulatedCat (C : Type) [SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] extends PretriangulatedCat C where
+  [triangulated : CategoryTheory.IsTriangulated C]
+attribute [instance] TriangulatedCat.triangulated
+/-- A concrete category: types of bundled maps for the morphisms and underlying types for the objects (Mathlib `CategoryTheory.ConcreteCategory`, with its out-parameters in `Type`). -/
+class SmallConcreteCategory (C : Type) [SmallCategory C] where
+  FC : C → C → Type
+  CC : C → Type
+  [funLike : ∀ X Y : C, FunLike (FC X Y) (CC X) (CC Y)]
+  [concrete : CategoryTheory.ConcreteCategory C FC]
+attribute [instance_reducible, instance] SmallConcreteCategory.funLike SmallConcreteCategory.concrete
+/-- Surjective-injective factorisations in a concrete category, as a class. -/
+class SurjInjFactorizationCat (C : Type) [SmallCategory C] [SmallConcreteCategory C] : Prop where
+  out : CategoryTheory.ConcreteCategory.HasSurjectiveInjectiveFactorization C
+/-- Functorial surjective-injective factorisations in a concrete category, as a class. -/
+class FunctorialSurjInjFactorizationCat (C : Type) [SmallCategory C] [SmallConcreteCategory C] : Prop where
+  out : CategoryTheory.ConcreteCategory.HasFunctorialSurjectiveInjectiveFactorization C
+abbrev HasForget2Rel (C D : Type) [SmallCategory C] [SmallConcreteCategory C] [SmallCategory D] [SmallConcreteCategory D] : Prop := Nonempty (CategoryTheory.HasForget₂ C D)
+/-- A quiver with a chosen loop at every vertex (Mathlib `CategoryTheory.ReflQuiver`, on a quiver of the article). -/
+class ReflQuiverOn (V : Type) [SmallQuiver V] where
+  id : ∀ X : V, X ⟶ X
+instance (V : Type) [SmallQuiver V] [ReflQuiverOn V] : CategoryTheory.ReflQuiver V where
+  id := ReflQuiverOn.id
+abbrev IsCommMonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := ∃ _ : CategoryTheory.MonObj X, CategoryTheory.IsCommMonObj X
+abbrev IsCommAddMonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := ∃ _ : CategoryTheory.AddMonObj X, CategoryTheory.IsCommAddMonObj X
+abbrev IsCommComonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := ∃ _ : CategoryTheory.ComonObj X, CategoryTheory.IsCommComonObj X
+abbrev leftActionObjOf {D C : Type} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalLeftAction C D] (c : C) (d : D) : D := CategoryTheory.MonoidalCategory.MonoidalLeftActionStruct.actionObj c d
+abbrev rightActionObjOf {D C : Type} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalRightAction C D] (c : C) (d : D) : D := CategoryTheory.MonoidalCategory.MonoidalRightActionStruct.actionObj d c
+abbrev ModObjOn {D C : Type} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalLeftAction C D] (M : C) (X : D) : Prop := ∃ _ : CategoryTheory.MonObj M, Nonempty (CategoryTheory.ModObj M X)
+abbrev AddModObjOn {D C : Type} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalLeftAction C D] (M : C) (X : D) : Prop := ∃ _ : CategoryTheory.AddMonObj M, Nonempty (CategoryTheory.AddModObj M X)
+abbrev enrichedHomOf {C V : Type} [SmallCategory V] [CategoryTheory.MonoidalCategory V] [CategoryTheory.EnrichedCategory V C] (X Y : C) : V := CategoryTheory.EnrichedCategory.Hom X Y
+abbrev rightDualOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.RightRigidCategory C] (X : C) : C := CategoryTheory.HasRightDual.rightDual X
+abbrev leftDualOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.LeftRigidCategory C] (X : C) : C := CategoryTheory.HasLeftDual.leftDual X
+abbrev HasExactColimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := ∃ _ : CategoryTheory.Limits.HasColimitsOfShape J C, CategoryTheory.HasExactColimitsOfShape J C
+abbrev HasExactLimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := ∃ _ : CategoryTheory.Limits.HasLimitsOfShape J C, CategoryTheory.HasExactLimitsOfShape J C
+abbrev ChosenEndsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := Nonempty (CategoryTheory.Limits.ChosenEndsOfShape J C)
+abbrev ChosenCoendsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := Nonempty (CategoryTheory.Limits.ChosenCoendsOfShape J C)
+/-- A totally disconnected groupoid, as a class. -/
+class TotallyDisconnectedGroupoid (C : Type) [SmallGroupoid C] : Prop where
+  out : CategoryTheory.Groupoid.IsTotallyDisconnected C
+abbrev IsIPCOf (C : Type) [SmallCategory C] [HasProductsOf C] [CategoryTheory.Limits.HasFilteredColimits C] : Prop := CategoryTheory.Limits.IsIPC.{0} C
+abbrev IsIPCOfShapeRel (C J : Type) [SmallCategory C] (_ : Set J) : Prop := ∃ _ : CategoryTheory.Limits.HasProductsOfShape J C, CategoryTheory.Limits.IsIPCOfShape.{0} J C
+noncomputable abbrev fibrantResolutionOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C := HomotopicalAlgebra.FibrantObject.HoCat.resolutionObj X
+noncomputable abbrev cofibrantResolutionOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C := HomotopicalAlgebra.CofibrantObject.HoCat.resolutionObj X
+abbrev FunctorialOf {C D : Type} [SmallCategory C] [SmallCategory D] (F : C → D) : Prop := Nonempty (CategoryTheory.Functorial F)
+abbrev HasConicalLimitsOf (V C : Type) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalLimits V C
+abbrev HasConicalProductsOf (V C : Type) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalProducts.{0} V C
+abbrev HasConicalTerminalOf (V C : Type) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalTerminal V C
+abbrev HasConicalPullbacksOf (V C : Type) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalPullbacks V C
+abbrev HasConicalProductFam {ι C V : Type} [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] (f : ι → C) : Prop := CategoryTheory.Enriched.HasConicalProduct V f
+abbrev CanonicallyOverClassOn {C : Type} [SmallCategory C] (X Y : C) : Prop := Nonempty (CategoryTheory.CanonicallyOverClass X Y)
+abbrev IsOverTowerOn {C : Type} [SmallCategory C] (X Y S : C) : Prop := ∃ (_ : CategoryTheory.OverClass X S) (_ : CategoryTheory.OverClass Y S) (_ : CategoryTheory.OverClass X Y), CategoryTheory.IsOverTower X Y S
+/-- A universally exact category: every equivalence relation is universally effective (Mathlib `CategoryTheory.IsUniversallyEffectiveEquivalenceRelationCategory`, for all its pairs of objects). -/
+class UniversallyExactCat (C : Type) [SmallCategory C] : Prop where
+  out : ∀ R A : C, @CategoryTheory.IsUniversallyEffectiveEquivalenceRelationCategory C _ R A
+/-- The right Ore condition, as a class. -/
+class RightOreCat (C : Type) [SmallCategory C] : Prop where
+  out : CategoryTheory.GrothendieckTopology.RightOreCondition C
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

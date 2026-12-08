@@ -3193,6 +3193,28 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | with continuous star | of a type with a star and a topology: `x ↦ x⋆` is continuous (Mathlib `ContinuousStar`) |
 | compatible through $x$ | of a module over a commutative ring and over an algebra over it: the scalars of the ring act through the algebra, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`) |
 | of commuting scalars over $x$ | of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`) |
+| pretriangulated | of a preadditive category with zero object: with an additive shift by the integers and a class of distinguished triangles that satisfy the axioms TR1 to TR3 (Mathlib `CategoryTheory.Pretriangulated`, with `HasShift C ℤ` and the additivity of the shift) |
+| triangulated | of a preadditive category with zero object: pretriangulated, with the octahedron axiom (Mathlib `CategoryTheory.IsTriangulated`) |
+| concrete | of a category: every object has an underlying type and every morphism is a bundled map of the underlying types, faithfully (Mathlib `CategoryTheory.ConcreteCategory`, with the types of maps and the underlying types in `Type`) |
+| with surjective-injective factorisations | of a concrete category: every morphism is a surjective map followed by an injective one (Mathlib `CategoryTheory.ConcreteCategory.HasSurjectiveInjectiveFactorization`) |
+| with functorial surjective-injective factorisations | of a concrete category: every morphism is, functorially, a surjective map followed by an injective one (Mathlib `CategoryTheory.ConcreteCategory.HasFunctorialSurjectiveInjectiveFactorization`) |
+| with a forgetful functor to $x$ | of two concrete categories: a functor from the first to the second that commutes with the forgetful functors to types; some such functor exists (Mathlib `Nonempty (CategoryTheory.HasForget₂ C D)`) |
+| with chosen loops | of a quiver: a chosen arrow from every vertex to itself, a reflexive quiver (Mathlib `CategoryTheory.ReflQuiver`) |
+| with exact colimits of shape $x$ | of a category and a category of indices: colimits of that shape exist and commute with finite limits (Mathlib `∃ _ : CategoryTheory.Limits.HasColimitsOfShape J C, CategoryTheory.HasExactColimitsOfShape J C`) |
+| with exact limits of shape $x$ | of a category and a category of indices: limits of that shape exist and commute with finite colimits (Mathlib `∃ _ : CategoryTheory.Limits.HasLimitsOfShape J C, CategoryTheory.HasExactLimitsOfShape J C`) |
+| with ends of shape $x$ | of a category and a category of indices: every functor `Jᵒᵖ ⥤ J ⥤ C` has an end; a choice of ends exists (Mathlib `Nonempty (CategoryTheory.Limits.ChosenEndsOfShape J C)`) |
+| with coends of shape $x$ | of a category and a category of indices: every functor `Jᵒᵖ ⥤ J ⥤ C` has a coend; a choice of coends exists (Mathlib `Nonempty (CategoryTheory.Limits.ChosenCoendsOfShape J C)`) |
+| free | of a groupoid: a quiver of generating arrows such that every labelling of them by elements of a group extends uniquely to a functor into the group (Mathlib `IsFreeGroupoid`) |
+| totally disconnected | of a groupoid: every morphism is a loop, its source is its target (Mathlib `CategoryTheory.Groupoid.IsTotallyDisconnected`) |
+| tensor-linear | of a linear monoidal category over a semiring `R` with additive tensor product: tensoring is `R`-linear in both factors (Mathlib `CategoryTheory.MonoidalLinear R C`) |
+| satisfying the ipc property | of a category with products and filtered colimits: filtered colimits commute with products (Mathlib `CategoryTheory.Limits.IsIPC`, at the universe of the category) |
+| with ipc products of shape $x$ | of a category and a set of indices: products of families indexed by it exist, and filtered colimits commute with them (Mathlib `CategoryTheory.Limits.IsIPCOfShape`, at the universe of the category) |
+| with conical limits | of an enriched ordinary category over a monoidal category `V`: every small diagram has a conical limit, a limit that the enriched hom-functors into `V` preserve (Mathlib `CategoryTheory.Enriched.HasConicalLimits`) |
+| with conical products | of an enriched ordinary category over a monoidal category `V`: every small family of objects has a conical product, a limit that the enriched hom-functors into `V` preserve (Mathlib `CategoryTheory.Enriched.HasConicalProducts`) |
+| with conical terminal object | of an enriched ordinary category over a monoidal category `V`: the empty diagram has a conical limit, a limit that the enriched hom-functors into `V` preserve (Mathlib `CategoryTheory.Enriched.HasConicalTerminal`) |
+| with conical pullbacks | of an enriched ordinary category over a monoidal category `V`: every cospan has a conical limit, a limit that the enriched hom-functors into `V` preserve (Mathlib `CategoryTheory.Enriched.HasConicalPullbacks`) |
+| universally exact | of a category: every equivalence relation in it is universally effective (Mathlib `CategoryTheory.IsUniversallyEffectiveEquivalenceRelationCategory`, for every two objects) |
+| satisfying the right ore condition | of a category: every cospan can be completed to a commutative square (Mathlib `CategoryTheory.GrothendieckTopology.RightOreCondition`) |
 | with finite antidiagonals | of a type with an addition: for each element `n` the pairs with sum `n` are finitely many, and the finite set of them is given (Mathlib `Finset.HasAntidiagonal`) |
 | with finite multiplicative antidiagonals | of a type with an multiplication: for each element `n` the pairs with product `n` are finitely many, and the finite set of them is given (Mathlib `Finset.HasMulAntidiagonal`) |
 | of integral closure $x$ | of a commutative ring `B` that is an algebra over two commutative rings `A` and `R`, said of `B` about `A`: `A` is the integral closure of `R` in `B`, that is `A → B` is injective and its image is the set of the elements integral over `R` (Mathlib `IsIntegralClosure A R B`) |
@@ -3473,6 +3495,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | pi-system | (α → Prop) → Prop | a set of subsets closed under intersections that are not empty (Mathlib `IsPiSystem`) |
 | semiring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set, is closed under intersections, and in which the difference of two members is a finite disjoint union of members (Mathlib `MeasureTheory.IsSetSemiring`) |
 | ring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`) |
+| commutative monoid object | α | of a braided monoidal category: a monoid object whose multiplication is unchanged by the braiding: some such structure on the object exists (Mathlib `∃ _ : CategoryTheory.MonObj X, CategoryTheory.IsCommMonObj X`) |
+| additive commutative monoid object | α | of a braided monoidal category: an additive monoid object whose addition is unchanged by the braiding: some such structure on the object exists (Mathlib `∃ _ : CategoryTheory.AddMonObj X, CategoryTheory.IsCommAddMonObj X`) |
+| commutative comonoid object | α | of a braided monoidal category: a comonoid object whose comultiplication is unchanged by the braiding: some such structure on the object exists (Mathlib `∃ _ : CategoryTheory.ComonObj X, CategoryTheory.IsCommComonObj X`) |
 | measure | MeasureTheory.Measure α | a measure on a measurable space that a sentence binds, as a variable: `Let $\mu$ be a measure on $X$` (Mathlib `μ : MeasureTheory.Measure X`) |
 | monoid object | α | of a monoidal category: an object with a unit and a multiplication that are unital and associative: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.MonObj X)`) |
 | additive monoid object | α | of a monoidal category: a monoid object written additively: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.AddMonObj X)`) |
@@ -3918,6 +3943,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| module-structured over $x$ | α | of an object `X` of a category acted on from the left by a monoidal category and an object `M` of the latter: `M` is a monoid object and there is an action `M ⊙ₗ X ⟶ X` of the monoid object `M` that is unital and associative (Mathlib `∃ _ : CategoryTheory.MonObj M, Nonempty (CategoryTheory.ModObj M X)`) |
+| additively module-structured over $x$ | α | of an object `X` of a category acted on from the left by a monoidal category and an object `M` of the latter: `M` is an additive monoid object and there is an action `M ⊙ₗ X ⟶ X` of the additive monoid object `M` that is unital and associative (Mathlib `∃ _ : CategoryTheory.AddMonObj M, Nonempty (CategoryTheory.AddModObj M X)`) |
+| functorial | α → β | of a map of the objects of a category to those of another: it is the action on objects of a functor; some action on morphisms that preserves identities and composition exists (Mathlib `Nonempty (CategoryTheory.Functorial F)`) |
+| with a conical product | α → β | of a family of objects of an enriched ordinary category: it has a conical product (Mathlib `CategoryTheory.Enriched.HasConicalProduct V f`) |
+| canonically lying over $x$ | α | of two objects of a category: a chosen morphism from the first to the second, the second being determined by the first: some such structure exists (Mathlib `Nonempty (CategoryTheory.CanonicallyOverClass X Y)`) |
+| towered over $x$ through $a$ | α | of three objects `X`, `S`, `Y` of a category: there are structure morphisms `X ⟶ Y`, `Y ⟶ S` and `X ⟶ S` that commute (Mathlib `CategoryTheory.IsOverTower X Y S`, for some structure morphisms) |
 | finite-nontrivial | α → Prop | of a subset: finite with at least two elements (Mathlib `Finset.Nontrivial`) |
 | uv-compressed along $x$ and $a$ | α → Prop | of a finite set of elements of a generalized Boolean algebra and two elements: its UV-compression along them is the set itself (Mathlib `UV.IsCompressed`) |
 | colex-initial at size $x$ | (α → Prop) → Prop | of a set of subsets of a finite linearly ordered type and a natural number `r`: its members have `r` elements, and a set of `r` elements that is less in the colexicographic order than a member is a member (Mathlib `Finset.Colex.IsInitSeg`) |
@@ -4377,6 +4408,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| left action of $a$ on $b$ | β → α → α | of an object `c` of a monoidal category and an object `d` of a category it acts on from the left: the object `c ⊙ₗ d` (Mathlib `CategoryTheory.MonoidalCategory.MonoidalLeftActionStruct.actionObj`) |
+| right action of $a$ on $b$ | β → α → α | of an object `c` of a monoidal category and an object `d` of a category it acts on from the right: the object `d ⊙ᵣ c` (Mathlib `CategoryTheory.MonoidalCategory.MonoidalRightActionStruct.actionObj`) |
+| hom-object of $a$ into $b$ | α → α → β | of two objects of a category enriched over a monoidal category `V`: the object `X ⟶[V] Y` of `V` of the morphisms (Mathlib `CategoryTheory.EnrichedCategory.Hom`) |
+| right dual of $a$ | α → α | of an object of a right rigid monoidal category: its chosen right dual (Mathlib `CategoryTheory.HasRightDual.rightDual`) |
+| left dual of $a$ | α → α | of an object of a left rigid monoidal category: its chosen left dual (Mathlib `CategoryTheory.HasLeftDual.leftDual`) |
+| chosen fibrant resolution of $a$ | α → α | of an object `X` of a model category: a fibrant object `X'` with a trivial cofibration `X ⟶ X'` (Mathlib `HomotopicalAlgebra.FibrantObject.HoCat.resolutionObj`) |
+| chosen cofibrant resolution of $a$ | α → α | of an object `X` of a model category: a cofibrant object `X'` with a trivial fibration `X' ⟶ X` (Mathlib `HomotopicalAlgebra.CofibrantObject.HoCat.resolutionObj`) |
 | relation-minimal element of $a$ under $b$ | (α → Prop) → (α → α → Prop) → α | of a nonempty subset and a well-founded relation: an element of the subset to which no element of it is related (Mathlib `WellFounded.min`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails) |
 | well-founded strict bound of $a$ under $b$ | (α → Prop) → (α → α → Prop) → α | of a subset bounded under a well-founded relation: a minimal element among those to which every element of the subset is related (Mathlib `WellFounded.sup`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails) |
 | well-ordered minimum of $a$ | (α → Prop) → α | of a nonempty subset of a set on which `<` is well-founded: a minimal element of it (Mathlib `WellFoundedLT.min`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails) |
@@ -5407,6 +5445,22 @@ maps `α → β`, between two such types (or from one into the numbers):
 | measure | `MeasureTheory.Measure` |  |  |
 | finite antidiagonals | `Finset.HasAntidiagonal` |  |  |
 | finite multiplicative antidiagonals | `Finset.HasMulAntidiagonal` |  |  |
+| pretriangulated category | `Leanify.Types.PretriangulatedCat` |  |  |
+| triangulated category | `Leanify.Types.TriangulatedCat` | `Leanify.Types.PretriangulatedCat` |  |
+| concrete category | `Leanify.Types.SmallConcreteCategory` |  |  |
+| surjective-injective factorisations | `Leanify.Types.SurjInjFactorizationCat` |  |  |
+| functorial surjective-injective factorisations | `Leanify.Types.FunctorialSurjInjFactorizationCat` |  |  |
+| reflexive quiver | `Leanify.Types.ReflQuiverOn` |  |  |
+| free groupoid | `IsFreeGroupoid` |  |  |
+| totally disconnected groupoid | `Leanify.Types.TotallyDisconnectedGroupoid` |  |  |
+| tensor-linear category | `CategoryTheory.MonoidalLinear` |  |  |
+| ipc property | `Leanify.Types.IsIPCOf` |  |  |
+| with conical limits | `Leanify.Types.HasConicalLimitsOf` |  |  |
+| with conical products | `Leanify.Types.HasConicalProductsOf` |  |  |
+| with conical terminal object | `Leanify.Types.HasConicalTerminalOf` |  |  |
+| with conical pullbacks | `Leanify.Types.HasConicalPullbacksOf` |  |  |
+| universally exact category | `Leanify.Types.UniversallyExactCat` |  |  |
+| right ore condition | `Leanify.Types.RightOreCat` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

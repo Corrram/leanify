@@ -5212,7 +5212,23 @@ def classes : List TyCon := [
   { name := w!"besicovitch coverings", lean := w!"HasBesicovitchCovering", needs := [15], prop := true },  -- K0 + 18
   { name := w!"measure", lean := w!"MeasureTheory.Measure", needs := [85] },  -- K0 + 19
   { name := w!"finite antidiagonals", lean := w!"Finset.HasAntidiagonal", needs := [6] },  -- K0 + 20
-  { name := w!"finite multiplicative antidiagonals", lean := w!"Finset.HasMulAntidiagonal", needs := [0] }  -- K0 + 21
+  { name := w!"finite multiplicative antidiagonals", lean := w!"Finset.HasMulAntidiagonal", needs := [0] },  -- K0 + 21
+  { name := w!"pretriangulated category", lean := w!"Leanify.Types.PretriangulatedCat", needs := [SegA4.K0 + 3, SegA4.K0 + 6, SegA4.K0 + 9] },  -- K0 + 22
+  { name := w!"triangulated category", lean := w!"Leanify.Types.TriangulatedCat", needs := [SegA4.K0 + 3, SegA4.K0 + 6, SegA4.K0 + 9], gives := [K0 + 22] },  -- K0 + 23
+  { name := w!"concrete category", lean := w!"Leanify.Types.SmallConcreteCategory", needs := [SegA4.K0 + 3] },  -- K0 + 24
+  { name := w!"surjective-injective factorisations", lean := w!"Leanify.Types.SurjInjFactorizationCat", needs := [SegA4.K0 + 3, K0 + 24], prop := true },  -- K0 + 25
+  { name := w!"functorial surjective-injective factorisations", lean := w!"Leanify.Types.FunctorialSurjInjFactorizationCat", needs := [SegA4.K0 + 3, K0 + 24], prop := true },  -- K0 + 26
+  { name := w!"reflexive quiver", lean := w!"Leanify.Types.ReflQuiverOn", needs := [K0 + 1] },  -- K0 + 27
+  { name := w!"free groupoid", lean := w!"IsFreeGroupoid", needs := [SegA4.K0 + 124] },  -- K0 + 28
+  { name := w!"totally disconnected groupoid", lean := w!"Leanify.Types.TotallyDisconnectedGroupoid", needs := [SegA4.K0 + 124], prop := true },  -- K0 + 29
+  { name := w!"tensor-linear category", lean := w!"CategoryTheory.MonoidalLinear", args := [.par 1], needs := [SegA4.K0 + 3, SegA4.K0 + 6, SegA4.K0 + 146, SegA4.K0 + 7, SegA4.K0 + 38], argNeeds := [142], prop := true },  -- K0 + 30
+  { name := w!"ipc property", lean := w!"Leanify.Types.IsIPCOf", needs := [SegA4.K0 + 3, SegA4.K0 + 46, SegA4.K0 + 50], prop := true },  -- K0 + 31
+  { name := w!"with conical limits", lean := w!"Leanify.Types.HasConicalLimitsOf", args := [.par 1], needs := [SegA4.K0 + 3, K0 + 16], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7], prop := true },  -- K0 + 32
+  { name := w!"with conical products", lean := w!"Leanify.Types.HasConicalProductsOf", args := [.par 1], needs := [SegA4.K0 + 3, K0 + 16], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7], prop := true },  -- K0 + 33
+  { name := w!"with conical terminal object", lean := w!"Leanify.Types.HasConicalTerminalOf", args := [.par 1], needs := [SegA4.K0 + 3, K0 + 16], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7], prop := true },  -- K0 + 34
+  { name := w!"with conical pullbacks", lean := w!"Leanify.Types.HasConicalPullbacksOf", args := [.par 1], needs := [SegA4.K0 + 3, K0 + 16], argNeeds := [SegA4.K0 + 3, SegA4.K0 + 7], prop := true },  -- K0 + 35
+  { name := w!"universally exact category", lean := w!"Leanify.Types.UniversallyExactCat", needs := [SegA4.K0 + 3], prop := true },  -- K0 + 36
+  { name := w!"right ore condition", lean := w!"Leanify.Types.RightOreCat", needs := [SegA4.K0 + 3], prop := true }  -- K0 + 37
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -5443,7 +5459,29 @@ def table2 : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{HarmonicContOnCl}", w!"Leanify.Types.HarmonicContOnClOf", [cls 26, clsR 28, cls 26 Q, clsR 27 Q]),  -- C0 + 222
   (PQ ⟶ SP ⟶ P ⟶ Q, w!"\\operatorname{laplacianWithin}", w!"Leanify.Types.laplacianWithinOf", [cls 26, clsR 28, cls 26 Q, clsR 27 Q]),  -- C0 + 223
   ((.real ⟶ P) ⟶ .real ⟶ P, w!"\\operatorname{gramSchmidt}", w!"Leanify.Types.gramSchmidtOf", [cls 26, clsR 28]),  -- C0 + 224
-  ((.real ⟶ P) ⟶ .real ⟶ P, w!"\\operatorname{gramSchmidtNormed}", w!"Leanify.Types.gramSchmidtNormedOf", [cls 26, clsR 28])  -- C0 + 225
+  ((.real ⟶ P) ⟶ .real ⟶ P, w!"\\operatorname{gramSchmidtNormed}", w!"Leanify.Types.gramSchmidtNormedOf", [cls 26, clsR 28]),  -- C0 + 225
+  (.prop, w!"\\operatorname{HasForget_2}", w!"Leanify.Types.HasForget2Rel", [cls (SegA4.K0 + 3), cls (K0 + 24), cls (SegA4.K0 + 3) Q, cls (K0 + 24) Q]),  -- C0 + 226
+  (P ⟶ .prop, w!"\\operatorname{IsCommMonObj}", w!"Leanify.Types.IsCommMonObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7), cls (SegA4.K0 + 35)]),  -- C0 + 227
+  (P ⟶ .prop, w!"\\operatorname{IsCommAddMonObj}", w!"Leanify.Types.IsCommAddMonObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7), cls (SegA4.K0 + 35)]),  -- C0 + 228
+  (P ⟶ .prop, w!"\\operatorname{IsCommComonObj}", w!"Leanify.Types.IsCommComonObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7), cls (SegA4.K0 + 35)]),  -- C0 + 229
+  (Q ⟶ P ⟶ P, w!"\\operatorname{leftAction}", w!"Leanify.Types.leftActionObjOf", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q, cls (SegA4.K0 + 7) Q, clsOver (K0 + 14) Q]),  -- C0 + 230
+  (Q ⟶ P ⟶ P, w!"\\operatorname{rightAction}", w!"Leanify.Types.rightActionObjOf", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q, cls (SegA4.K0 + 7) Q, clsOver (K0 + 15) Q]),  -- C0 + 231
+  (Q ⟶ P ⟶ .prop, w!"\\operatorname{ModObj}", w!"Leanify.Types.ModObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q, cls (SegA4.K0 + 7) Q, clsOver (K0 + 14) Q]),  -- C0 + 232
+  (Q ⟶ P ⟶ .prop, w!"\\operatorname{AddModObj}", w!"Leanify.Types.AddModObjOn", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q, cls (SegA4.K0 + 7) Q, clsOver (K0 + 14) Q]),  -- C0 + 233
+  (P ⟶ P ⟶ Q, w!"\\underline{\\operatorname{Hom}}", w!"Leanify.Types.enrichedHomOf", [cls (SegA4.K0 + 3) Q, cls (SegA4.K0 + 7) Q, clsOver (SegA4.K0 + 148) Q]),  -- C0 + 234
+  (P ⟶ P, w!"\\operatorname{rightDual}", w!"Leanify.Types.rightDualOf", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7), cls (SegA4.K0 + 126)]),  -- C0 + 235
+  (P ⟶ P, w!"\\operatorname{leftDual}", w!"Leanify.Types.leftDualOf", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 7), cls (SegA4.K0 + 127)]),  -- C0 + 236
+  (.prop, w!"\\operatorname{HasExactColimitsOfShape}", w!"Leanify.Types.HasExactColimitsOfShapeRel", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q]),  -- C0 + 237
+  (.prop, w!"\\operatorname{HasExactLimitsOfShape}", w!"Leanify.Types.HasExactLimitsOfShapeRel", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q]),  -- C0 + 238
+  (.prop, w!"\\operatorname{ChosenEndsOfShape}", w!"Leanify.Types.ChosenEndsOfShapeRel", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q]),  -- C0 + 239
+  (.prop, w!"\\operatorname{ChosenCoendsOfShape}", w!"Leanify.Types.ChosenCoendsOfShapeRel", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q]),  -- C0 + 240
+  (SQ ⟶ .prop, w!"\\operatorname{IsIPCOfShape}", w!"Leanify.Types.IsIPCOfShapeRel", [cls (SegA4.K0 + 3)]),  -- C0 + 241
+  (P ⟶ P, w!"\\operatorname{fibrantResolution}", w!"Leanify.Types.fibrantResolutionOf", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 135)]),  -- C0 + 242
+  (P ⟶ P, w!"\\operatorname{cofibrantResolution}", w!"Leanify.Types.cofibrantResolutionOf", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 135)]),  -- C0 + 243
+  (PQ ⟶ .prop, w!"\\operatorname{Functorial}", w!"Leanify.Types.FunctorialOf", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q]),  -- C0 + 244
+  (PQ ⟶ .prop, w!"\\operatorname{HasConicalProduct}", w!"Leanify.Types.HasConicalProductFam", [cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 7) (.par 2), cls (SegA4.K0 + 3) Q, clsOver (K0 + 16) (.par 2) Q]),  -- C0 + 245
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{CanonicallyOverClass}", w!"Leanify.Types.CanonicallyOverClassOn", [cls (SegA4.K0 + 3)]),  -- C0 + 246
+  (P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{IsOverTower}", w!"Leanify.Types.IsOverTowerOn", [cls (SegA4.K0 + 3)])  -- C0 + 247
 ]
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2
 -- «SegA: nouns of types»
@@ -5461,6 +5499,46 @@ def kinds : List Noun := [
 ]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
+  { phrase := phrase!"pretriangulated", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 22))),
+    doc := "of a preadditive category with zero object: with an additive shift by the integers and a class of distinguished triangles that satisfy the axioms TR1 to TR3 (Mathlib `CategoryTheory.Pretriangulated`, with `HasShift C ℤ` and the additivity of the shift)" },
+  { phrase := phrase!"triangulated", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 23))),
+    doc := "of a preadditive category with zero object: pretriangulated, with the octahedron axiom (Mathlib `CategoryTheory.IsTriangulated`)" },
+  { phrase := phrase!"concrete", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 24))),
+    doc := "of a category: every object has an underlying type and every morphism is a bundled map of the underlying types, faithfully (Mathlib `CategoryTheory.ConcreteCategory`, with the types of maps and the underlying types in `Type`)" },
+  { phrase := phrase!"with surjective-injective factorisations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 25))),
+    doc := "of a concrete category: every morphism is a surjective map followed by an injective one (Mathlib `CategoryTheory.ConcreteCategory.HasSurjectiveInjectiveFactorization`)" },
+  { phrase := phrase!"with functorial surjective-injective factorisations", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 26))),
+    doc := "of a concrete category: every morphism is, functorially, a surjective map followed by an injective one (Mathlib `CategoryTheory.ConcreteCategory.HasFunctorialSurjectiveInjectiveFactorization`)" },
+  kindRel phrase!"with a forgetful functor to $v$" (C0 + 226) "of two concrete categories: a functor from the first to the second that commutes with the forgetful functors to types; some such functor exists (Mathlib `Nonempty (CategoryTheory.HasForget₂ C D)`)",
+  { phrase := phrase!"with chosen loops", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 27))),
+    doc := "of a quiver: a chosen arrow from every vertex to itself, a reflexive quiver (Mathlib `CategoryTheory.ReflQuiver`)" },
+  kindRel phrase!"with exact colimits of shape $v$" (C0 + 237) "of a category and a category of indices: colimits of that shape exist and commute with finite limits (Mathlib `∃ _ : CategoryTheory.Limits.HasColimitsOfShape J C, CategoryTheory.HasExactColimitsOfShape J C`)",
+  kindRel phrase!"with exact limits of shape $v$" (C0 + 238) "of a category and a category of indices: limits of that shape exist and commute with finite colimits (Mathlib `∃ _ : CategoryTheory.Limits.HasLimitsOfShape J C, CategoryTheory.HasExactLimitsOfShape J C`)",
+  kindRel phrase!"with ends of shape $v$" (C0 + 239) "of a category and a category of indices: every functor `Jᵒᵖ ⥤ J ⥤ C` has an end; a choice of ends exists (Mathlib `Nonempty (CategoryTheory.Limits.ChosenEndsOfShape J C)`)",
+  kindRel phrase!"with coends of shape $v$" (C0 + 240) "of a category and a category of indices: every functor `Jᵒᵖ ⥤ J ⥤ C` has a coend; a choice of coends exists (Mathlib `Nonempty (CategoryTheory.Limits.ChosenCoendsOfShape J C)`)",
+  { phrase := phrase!"free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 28))),
+    doc := "of a groupoid: a quiver of generating arrows such that every labelling of them by elements of a group extends uniquely to a functor into the group (Mathlib `IsFreeGroupoid`)" },
+  { phrase := phrase!"totally disconnected", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 29))),
+    doc := "of a groupoid: every morphism is a loop, its source is its target (Mathlib `CategoryTheory.Groupoid.IsTotallyDisconnected`)" },
+  { phrase := phrase!"tensor-linear", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 30) Q)),
+    doc := "of a linear monoidal category over a semiring `R` with additive tensor product: tensoring is `R`-linear in both factors (Mathlib `CategoryTheory.MonoidalLinear R C`)" },
+  { phrase := phrase!"satisfying the ipc property", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 31))),
+    doc := "of a category with products and filtered colimits: filtered colimits commute with products (Mathlib `CategoryTheory.Limits.IsIPC`, at the universe of the category)" },
+  { phrase := phrase!"with ipc products of shape $v$", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 1) .tt (.lam (.kind 0) .tt (.app (.constAt (C0 + 241) [P, Q]) (.lam Q .tt .tt))),
+    doc := "of a category and a set of indices: products of families indexed by it exist, and filtered colimits commute with them (Mathlib `CategoryTheory.Limits.IsIPCOfShape`, at the universe of the category)" },
+  { phrase := phrase!"with conical limits", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 32) Q)),
+    doc := "of an enriched ordinary category over a monoidal category `V`: every small diagram has a conical limit, a limit that the enriched hom-functors into `V` preserve (Mathlib `CategoryTheory.Enriched.HasConicalLimits`)" },
+  { phrase := phrase!"with conical products", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 33) Q)),
+    doc := "of an enriched ordinary category over a monoidal category `V`: every small family of objects has a conical product, a limit that the enriched hom-functors into `V` preserve (Mathlib `CategoryTheory.Enriched.HasConicalProducts`)" },
+  { phrase := phrase!"with conical terminal object", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 34) Q)),
+    doc := "of an enriched ordinary category over a monoidal category `V`: the empty diagram has a conical limit, a limit that the enriched hom-functors into `V` preserve (Mathlib `CategoryTheory.Enriched.HasConicalTerminal`)" },
+  { phrase := phrase!"with conical pullbacks", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 35) Q)),
+    doc := "of an enriched ordinary category over a monoidal category `V`: every cospan has a conical limit, a limit that the enriched hom-functors into `V` preserve (Mathlib `CategoryTheory.Enriched.HasConicalPullbacks`)" },
+  { phrase := phrase!"universally exact", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 36))),
+    doc := "of a category: every equivalence relation in it is universally effective (Mathlib `CategoryTheory.IsUniversallyEffectiveEquivalenceRelationCategory`, for every two objects)" },
+  { phrase := phrase!"satisfying the right ore condition", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 37))),
+    doc := "of a category: every cospan can be completed to a commutative square (Mathlib `CategoryTheory.GrothendieckTopology.RightOreCondition`)" },
   { phrase := phrase!"with finite antidiagonals", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 20))),
     doc := "of a type with an addition: for each element `n` the pairs with sum `n` are finitely many, and the finite set of them is given (Mathlib `Finset.HasAntidiagonal`)" },
   { phrase := phrase!"with finite multiplicative antidiagonals", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 21))),
@@ -5495,6 +5573,9 @@ def kindMods : List Modifier := [
 ]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  elemNoun phrase!"commutative monoid object" phrase!"commutative monoid objects" (fun x => k1 (C0 + 227) x) "of a braided monoidal category: a monoid object whose multiplication is unchanged by the braiding: some such structure on the object exists (Mathlib `∃ _ : CategoryTheory.MonObj X, CategoryTheory.IsCommMonObj X`)",
+  elemNoun phrase!"additive commutative monoid object" phrase!"additive commutative monoid objects" (fun x => k1 (C0 + 228) x) "of a braided monoidal category: an additive monoid object whose addition is unchanged by the braiding: some such structure on the object exists (Mathlib `∃ _ : CategoryTheory.AddMonObj X, CategoryTheory.IsCommAddMonObj X`)",
+  elemNoun phrase!"commutative comonoid object" phrase!"commutative comonoid objects" (fun x => k1 (C0 + 229) x) "of a braided monoidal category: a comonoid object whose comultiplication is unchanged by the braiding: some such structure on the object exists (Mathlib `∃ _ : CategoryTheory.ComonObj X, CategoryTheory.IsCommComonObj X`)",
   { sing := phrase!"measure", plural := phrase!"measures", ty := cls (K0 + 19), pred := close (lamT (cls (K0 + 19)) (fun _ => tt) fun _ => tt),
     arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls (K0 + 19)) (fun _ => tt) fun _ => allT P fun x => app a x),
     needsArg := true,
@@ -5516,6 +5597,24 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"module-structured over $v$", prenominal := false, ty := P,
+    pred := close <| lamT Q (fun _ => tt) fun m => lamT P (fun _ => tt) fun x => kk2 (C0 + 232) m x,
+    doc := "of an object `X` of a category acted on from the left by a monoidal category and an object `M` of the latter: `M` is a monoid object and there is an action `M ⊙ₗ X ⟶ X` of the monoid object `M` that is unital and associative (Mathlib `∃ _ : CategoryTheory.MonObj M, Nonempty (CategoryTheory.ModObj M X)`)" },
+  { phrase := phrase!"additively module-structured over $v$", prenominal := false, ty := P,
+    pred := close <| lamT Q (fun _ => tt) fun m => lamT P (fun _ => tt) fun x => kk2 (C0 + 233) m x,
+    doc := "of an object `X` of a category acted on from the left by a monoidal category and an object `M` of the latter: `M` is an additive monoid object and there is an action `M ⊙ₗ X ⟶ X` of the additive monoid object `M` that is unital and associative (Mathlib `∃ _ : CategoryTheory.AddMonObj M, Nonempty (CategoryTheory.AddModObj M X)`)" },
+  { phrase := phrase!"functorial", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => kk1 (C0 + 244) f,
+    doc := "of a map of the objects of a category to those of another: it is the action on objects of a functor; some action on morphisms that preserves identities and composition exists (Mathlib `Nonempty (CategoryTheory.Functorial F)`)" },
+  { phrase := phrase!"with a conical product", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun v => app (lift (.constAt (C0 + 245) [P, Q, .par 2])) v,
+    doc := "of a family of objects of an enriched ordinary category: it has a conical product (Mathlib `CategoryTheory.Enriched.HasConicalProduct V f`)" },
+  { phrase := phrase!"canonically lying over $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => k2 (C0 + 246) x y,
+    doc := "of two objects of a category: a chosen morphism from the first to the second, the second being determined by the first: some such structure exists (Mathlib `Nonempty (CategoryTheory.CanonicallyOverClass X Y)`)" },
+  { phrase := phrase!"towered over $v$ through $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun s => lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun x => app (k2 (C0 + 247) x y) s,
+    doc := "of three objects `X`, `S`, `Y` of a category: there are structure morphisms `X ⟶ Y`, `Y ⟶ S` and `X ⟶ S` that commute (Mathlib `CategoryTheory.IsOverTower X Y S`, for some structure morphisms)" },
   { phrase := phrase!"finite-nontrivial", prenominal := true, ty := SP,
     pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 163)),
     doc := "of a subset: finite with at least two elements (Mathlib `Finset.Nontrivial`)" },
@@ -5775,6 +5874,20 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"left action of $v$ on $v$", ty := Q ⟶ P ⟶ P, value := .constAt (C0 + 230) [P, Q],
+    doc := "of an object `c` of a monoidal category and an object `d` of a category it acts on from the left: the object `c ⊙ₗ d` (Mathlib `CategoryTheory.MonoidalCategory.MonoidalLeftActionStruct.actionObj`)" },
+  { name := phrase!"right action of $v$ on $v$", ty := Q ⟶ P ⟶ P, value := .constAt (C0 + 231) [P, Q],
+    doc := "of an object `c` of a monoidal category and an object `d` of a category it acts on from the right: the object `d ⊙ᵣ c` (Mathlib `CategoryTheory.MonoidalCategory.MonoidalRightActionStruct.actionObj`)" },
+  { name := phrase!"hom-object of $v$ into $v$", ty := P ⟶ P ⟶ Q, value := .constAt (C0 + 234) [P, Q],
+    doc := "of two objects of a category enriched over a monoidal category `V`: the object `X ⟶[V] Y` of `V` of the morphisms (Mathlib `CategoryTheory.EnrichedCategory.Hom`)" },
+  { name := phrase!"right dual of $v$", ty := P ⟶ P, value := .constAt (C0 + 235) [P],
+    doc := "of an object of a right rigid monoidal category: its chosen right dual (Mathlib `CategoryTheory.HasRightDual.rightDual`)" },
+  { name := phrase!"left dual of $v$", ty := P ⟶ P, value := .constAt (C0 + 236) [P],
+    doc := "of an object of a left rigid monoidal category: its chosen left dual (Mathlib `CategoryTheory.HasLeftDual.leftDual`)" },
+  { name := phrase!"chosen fibrant resolution of $v$", ty := P ⟶ P, value := .constAt (C0 + 242) [P],
+    doc := "of an object `X` of a model category: a fibrant object `X'` with a trivial cofibration `X ⟶ X'` (Mathlib `HomotopicalAlgebra.FibrantObject.HoCat.resolutionObj`)" },
+  { name := phrase!"chosen cofibrant resolution of $v$", ty := P ⟶ P, value := .constAt (C0 + 243) [P],
+    doc := "of an object `X` of a model category: a cofibrant object `X'` with a trivial fibration `X' ⟶ X` (Mathlib `HomotopicalAlgebra.CofibrantObject.HoCat.resolutionObj`)" },
   { name := phrase!"relation-minimal element of $v$ under $v$", ty := SP ⟶ RP ⟶ P, value := close <| lamT SP (fun _ => tt) fun s => lamT RP (fun _ => tt) fun r => k2 (C0 + 156) r s,
     doc := "of a nonempty subset and a well-founded relation: an element of the subset to which no element of it is related (Mathlib `WellFounded.min`, with the hypothesis that it takes as a proof; an arbitrary element where the hypothesis fails)" },
   { name := phrase!"well-founded strict bound of $v$ under $v$", ty := SP ⟶ RP ⟶ P, value := close <| lamT SP (fun _ => tt) fun s => lamT RP (fun _ => tt) fun r => k2 (C0 + 157) r s,

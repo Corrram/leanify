@@ -1809,6 +1809,18 @@ name = "GapFiniteAlg3"
 srcDir = "tests"
 globs = ["GapFiniteAlg3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Triangulated and concrete categories, further structures on objects.
+name = "GapCategoryClasses61"
+srcDir = "tests"
+globs = ["GapCategoryClasses61.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Triangulated and concrete categories, further structures on objects.
+name = "GapCategoryClasses62"
+srcDir = "tests"
+globs = ["GapCategoryClasses62.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
