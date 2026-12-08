@@ -3909,6 +3909,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| block-partitioning | (α → Prop) → Prop | of a set of subsets of a set with an action of a group: a partition into blocks (Mathlib `MulAction.IsBlockSystem`) |
+| countably separated under $x$ | α → Prop | of a subset and a set of subsets: countably many of the latter separate the points of the subset (Mathlib `HasCountableSeparatingOn`) |
+| scott-continuous along $x$ | α → β | of a map between preordered sets and a set of subsets: it preserves the least upper bounds of the nonempty directed sets among them (Mathlib `ScottContinuousOn`) |
+| elliptic along the integers | ℝ → α | of a sequence in a commutative ring indexed by the integers: it satisfies the elliptic relation `W(m+n) W(m-n) W(r)^2 = …` for all integers (Mathlib `IsEllipticSequence`, of the values at the integers) |
+| elliptic-divisible along the integers | ℝ → α | of a sequence in a commutative ring indexed by the integers: an elliptic sequence with `W(m)` dividing `W(n)` whenever `m` divides `n` (Mathlib `IsEllipticDvdSequence`, of the values at the integers) |
 | shattered by $x$ | α → Prop | of a subset of a finite type and a set of subsets: every subset of it is its intersection with a member (Mathlib `Finset.Shatters`) |
 | primitive recursive | α → β | of a map between primcodable types: through the encodings it is a primitive recursive function of natural numbers (Mathlib `Primrec`) |
 | computable | α → β | of a map between primcodable types: through the encodings it is a computable function of natural numbers (Mathlib `Computable`) |
@@ -4352,6 +4357,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| system of cliques of size $a$ of $b$ | ℝ → SimpleGraph α → (α → Prop) → Prop | of a natural number and a simple graph: the finite sets of that many pairwise adjacent vertices (Mathlib `SimpleGraph.cliqueSet`; for a finite type also `SimpleGraph.cliqueFinset`) |
+| system of anticliques of size $a$ of $b$ | ℝ → SimpleGraph α → (α → Prop) → Prop | of a natural number and a simple graph: the finite sets of that many pairwise non-adjacent vertices (Mathlib `SimpleGraph.indepSetSet`; for a finite type also `SimpleGraph.indepFinsetFinset`) |
+| normalised elliptic divisibility sequence of $a$ by $b$ over $c$ at $d$ | α → α → α → ℝ → α | of three elements of a commutative ring and an integer: the term at the integer of the normalised elliptic divisibility sequence with `W(2) = b`, `W(3) = c`, `W(4) = d b` (Mathlib `normEDS`) |
+| auxiliary elliptic divisibility sequence of $a$ by $b$ over $c$ at $d$ | α → α → α → ℝ → α | of three elements of a commutative ring and an integer: the term at the integer of the sequence from which the normalised elliptic divisibility sequence is obtained by multiplying the even terms by `b` (Mathlib `preNormEDS`) |
 | shadow of $a$ | ((α → Prop) → Prop) → (α → Prop) → Prop | of a set of subsets of a finite type: the sets obtained from a member by removing one element (Mathlib `Finset.shadow`) |
 | upper shadow of $a$ | ((α → Prop) → Prop) → (α → Prop) → Prop | of a set of subsets of a finite type: the sets obtained from a member by adding one element (Mathlib `Finset.upShadow`) |
 | shatterer of $a$ | ((α → Prop) → Prop) → (α → Prop) → Prop | of a set of subsets of a finite type: the sets that it shatters (Mathlib `Finset.shatterer`) |

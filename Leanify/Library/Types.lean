@@ -5336,7 +5336,24 @@ def table : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ P) ⟶ P, w!"\\operatorname{fixedPoint}", w!"Leanify.Types.contractionFixedPointOf", [cls 15, cls 29, cls 20]),  -- C0 + 121
   (PQ ⟶ SQ, w!"\\operatorname{parallelepiped}", w!"Leanify.Types.parallelepipedOf", [cls 21, cls 26 Q, clsR 27 Q]),  -- C0 + 122
   ((P ⟶ .real) ⟶ P ⟶ .real, w!"\\operatorname{seminormFromBounded}", w!"Leanify.Types.seminormFromBoundedOf", [cls 11]),  -- C0 + 123
-  (PQ ⟶ .real, w!"\\operatorname{hammingNorm}", w!"Leanify.Types.hammingNormOf", [cls 21, cls 7 Q])  -- C0 + 124
+  (PQ ⟶ .real, w!"\\operatorname{hammingNorm}", w!"Leanify.Types.hammingNormOf", [cls 21, cls 7 Q]),  -- C0 + 124
+  ((PQ ⟶ .prop) ⟶ .prop, w!"\\operatorname{Equicontinuous}", w!"Leanify.Types.SetEquicontinuousOf", [cls 13, cls 144 Q]),  -- C0 + 125
+  ((PQ ⟶ .prop) ⟶ P ⟶ .prop, w!"\\operatorname{EquicontinuousAt}", w!"Leanify.Types.SetEquicontinuousAtOf", [cls 13, cls 144 Q]),  -- C0 + 126
+  ((PQ ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{EquicontinuousOn}", w!"Leanify.Types.SetEquicontinuousOnOf", [cls 13, cls 144 Q]),  -- C0 + 127
+  ((PQ ⟶ .prop) ⟶ P ⟶ SP ⟶ .prop, w!"\\operatorname{EquicontinuousWithinAt}", w!"Leanify.Types.SetEquicontinuousWithinAtOf", [cls 13, cls 144 Q]),  -- C0 + 128
+  ((PQ ⟶ .prop) ⟶ .prop, w!"\\operatorname{UniformEquicontinuous}", w!"Leanify.Types.SetUniformEquicontinuousOf", [cls 144, cls 144 Q]),  -- C0 + 129
+  ((PQ ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{UniformEquicontinuousOn}", w!"Leanify.Types.SetUniformEquicontinuousOnOf", [cls 144, cls 144 Q]),  -- C0 + 130
+  ((PQ ⟶ .prop) ⟶ .prop, w!"\\operatorname{SeparatesPoints}", w!"Leanify.Types.SetSeparatesPointsOf", []),  -- C0 + 131
+  ((PQ ⟶ .prop) ⟶ SP ⟶ SQ, w!"\\operatorname{seq}", w!"Leanify.Types.setSeqOf", []),  -- C0 + 132
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsBlockSystem}", w!"Leanify.Types.IsBlockSystemOf", [cls 4 Q, clsOver 178 Q]),  -- C0 + 133
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{HasCountableSeparatingOn}", w!"Leanify.Types.HasCountableSeparatingOnOf", []),  -- C0 + 134
+  ((SP ⟶ .prop) ⟶ PQ ⟶ .prop, w!"\\operatorname{ScottContinuousOn}", w!"Leanify.Types.ScottContinuousOnOf", [cls 32, cls 32 Q]),  -- C0 + 135
+  (.real ⟶ GR ⟶ (SP ⟶ .prop), w!"\\operatorname{cliqueSet}", w!"Leanify.Types.cliqueSetOf", []),  -- C0 + 136
+  (.real ⟶ GR ⟶ (SP ⟶ .prop), w!"\\operatorname{indepSetSet}", w!"Leanify.Types.indepSetSetOf", []),  -- C0 + 137
+  ((.real ⟶ P) ⟶ .prop, w!"\\operatorname{IsEllipticSequence}", w!"Leanify.Types.IsEllipticSequenceOf", [cls 11]),  -- C0 + 138
+  ((.real ⟶ P) ⟶ .prop, w!"\\operatorname{IsEllipticDvdSequence}", w!"Leanify.Types.IsEllipticDvdSequenceOf", [cls 11]),  -- C0 + 139
+  (P ⟶ P ⟶ P ⟶ .real ⟶ P, w!"\\operatorname{normEDS}", w!"Leanify.Types.normEDSOf", [cls 11]),  -- C0 + 140
+  (P ⟶ P ⟶ P ⟶ .real ⟶ P, w!"\\operatorname{preNormEDS}", w!"Leanify.Types.preNormEDSOf", [cls 11])  -- C0 + 141
 ]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
@@ -5393,6 +5410,21 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"block-partitioning", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (kk1 (C0 + 133)),
+    doc := "of a set of subsets of a set with an action of a group: a partition into blocks (Mathlib `MulAction.IsBlockSystem`)" },
+  { phrase := phrase!"countably separated under $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun s => k2 (C0 + 134) c s,
+    doc := "of a subset and a set of subsets: countably many of the latter separate the points of the subset (Mathlib `HasCountableSeparatingOn`)" },
+  { phrase := phrase!"scott-continuous along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 135) c f,
+    doc := "of a map between preordered sets and a set of subsets: it preserves the least upper bounds of the nonempty directed sets among them (Mathlib `ScottContinuousOn`)" },
+  { phrase := phrase!"elliptic along the integers", prenominal := false, ty := (.real ⟶ P),
+    pred := close <| lamT (.real ⟶ P) (fun _ => tt) (k1 (C0 + 138)),
+    doc := "of a sequence in a commutative ring indexed by the integers: it satisfies the elliptic relation `W(m+n) W(m-n) W(r)^2 = …` for all integers (Mathlib `IsEllipticSequence`, of the values at the integers)" },
+  { phrase := phrase!"elliptic-divisible along the integers", prenominal := false, ty := (.real ⟶ P),
+    pred := close <| lamT (.real ⟶ P) (fun _ => tt) (k1 (C0 + 139)),
+    doc := "of a sequence in a commutative ring indexed by the integers: an elliptic sequence with `W(m)` dividing `W(n)` whenever `m` divides `n` (Mathlib `IsEllipticDvdSequence`, of the values at the integers)" },
   { phrase := phrase!"shattered by $v$", prenominal := false, ty := SP,
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT SP (fun _ => tt) fun s => k2 (C0 + 112) c s,
     doc := "of a subset of a finite type and a set of subsets: every subset of it is its intersection with a member (Mathlib `Finset.Shatters`)" },
@@ -5604,6 +5636,14 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"system of cliques of size $v$ of $v$", ty := .real ⟶ GR ⟶ (SP ⟶ .prop), value := .constAt (C0 + 136) [P],
+    doc := "of a natural number and a simple graph: the finite sets of that many pairwise adjacent vertices (Mathlib `SimpleGraph.cliqueSet`; for a finite type also `SimpleGraph.cliqueFinset`)" },
+  { name := phrase!"system of anticliques of size $v$ of $v$", ty := .real ⟶ GR ⟶ (SP ⟶ .prop), value := .constAt (C0 + 137) [P],
+    doc := "of a natural number and a simple graph: the finite sets of that many pairwise non-adjacent vertices (Mathlib `SimpleGraph.indepSetSet`; for a finite type also `SimpleGraph.indepFinsetFinset`)" },
+  { name := phrase!"normalised elliptic divisibility sequence of $v$ by $v$ over $v$ at $v$", ty := P ⟶ P ⟶ P ⟶ .real ⟶ P, value := .constAt (C0 + 140) [P],
+    doc := "of three elements of a commutative ring and an integer: the term at the integer of the normalised elliptic divisibility sequence with `W(2) = b`, `W(3) = c`, `W(4) = d b` (Mathlib `normEDS`)" },
+  { name := phrase!"auxiliary elliptic divisibility sequence of $v$ by $v$ over $v$ at $v$", ty := P ⟶ P ⟶ P ⟶ .real ⟶ P, value := .constAt (C0 + 141) [P],
+    doc := "of three elements of a commutative ring and an integer: the term at the integer of the sequence from which the normalised elliptic divisibility sequence is obtained by multiplying the even terms by `b` (Mathlib `preNormEDS`)" },
   { name := phrase!"shadow of $v$", ty := (SP ⟶ .prop) ⟶ (SP ⟶ .prop), value := .constAt (C0 + 106) [P],
     doc := "of a set of subsets of a finite type: the sets obtained from a member by removing one element (Mathlib `Finset.shadow`)" },
   { name := phrase!"upper shadow of $v$", ty := (SP ⟶ .prop) ⟶ (SP ⟶ .prop), value := .constAt (C0 + 107) [P],

@@ -615,6 +615,9 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Topology.ContinuousMap.Basic
+import Mathlib.Order.Filter.CountableSeparatingOn
+import Mathlib.NumberTheory.EllipticDivisibilitySequence
 import Mathlib.Combinatorics.SetFamily.Shadow
 import Mathlib.Combinatorics.SetFamily.Shatter
 import Mathlib.Combinatorics.SetFamily.Compression.Down
@@ -2572,6 +2575,23 @@ noncomputable abbrev parallelepipedOf {ι E : Type} [Finite ι] [NormedAddCommGr
 noncomputable abbrev seminormFromBoundedOf {R : Type} [CommRing R] (f : R → ℝ) (x : R) : ℝ := seminormFromBounded' f x
 open Classical in
 noncomputable abbrev hammingNormOf {ι β : Type} [Finite ι] [Zero β] (f : ι → β) : ℝ := letI := Fintype.ofFinite ι; ((hammingNorm f : ℕ) : ℝ)
+abbrev SetEquicontinuousOf {X α : Type} [TopologicalSpace X] [UniformSpace α] (H : Set (X → α)) : Prop := H.Equicontinuous
+abbrev SetEquicontinuousAtOf {X α : Type} [TopologicalSpace X] [UniformSpace α] (H : Set (X → α)) (x : X) : Prop := H.EquicontinuousAt x
+abbrev SetEquicontinuousOnOf {X α : Type} [TopologicalSpace X] [UniformSpace α] (H : Set (X → α)) (S : Set X) : Prop := H.EquicontinuousOn S
+abbrev SetEquicontinuousWithinAtOf {X α : Type} [TopologicalSpace X] [UniformSpace α] (H : Set (X → α)) (x : X) (S : Set X) : Prop := H.EquicontinuousWithinAt S x
+abbrev SetUniformEquicontinuousOf {X α : Type} [UniformSpace X] [UniformSpace α] (H : Set (X → α)) : Prop := H.UniformEquicontinuous
+abbrev SetUniformEquicontinuousOnOf {X α : Type} [UniformSpace X] [UniformSpace α] (H : Set (X → α)) (S : Set X) : Prop := H.UniformEquicontinuousOn S
+abbrev SetSeparatesPointsOf {X α : Type}  (H : Set (X → α)) : Prop := H.SeparatesPoints
+abbrev setSeqOf {X α : Type} (H : Set (X → α)) (S : Set X) : Set α := Set.seq H S
+abbrev IsBlockSystemOf {α G : Type} [Group G] [MulAction G α] (C : Set (Set α)) : Prop := MulAction.IsBlockSystem G C
+abbrev HasCountableSeparatingOnOf {α : Type} (p : Set (Set α)) (t : Set α) : Prop := HasCountableSeparatingOn α (· ∈ p) t
+abbrev ScottContinuousOnOf {α β : Type} [Preorder α] [Preorder β] (D : Set (Set α)) (f : α → β) : Prop := ScottContinuousOn D f
+abbrev cliqueSetOf {α : Type} (n : ℝ) (G : SimpleGraph α) : Set (Set α) := {s | ∃ t ∈ G.cliqueSet ⌊n⌋₊, (t : Set α) = s}
+abbrev indepSetSetOf {α : Type} (n : ℝ) (G : SimpleGraph α) : Set (Set α) := {s | ∃ t ∈ G.indepSetSet ⌊n⌋₊, (t : Set α) = s}
+abbrev IsEllipticSequenceOf {R : Type} [CommRing R] (W : ℝ → R) : Prop := IsEllipticSequence fun n : ℤ => W n
+abbrev IsEllipticDvdSequenceOf {R : Type} [CommRing R] (W : ℝ → R) : Prop := IsEllipticDvdSequence fun n : ℤ => W n
+noncomputable abbrev normEDSOf {R : Type} [CommRing R] (b c d : R) (n : ℝ) : R := normEDS b c d ⌊n⌋
+noncomputable abbrev preNormEDSOf {R : Type} [CommRing R] (b c d : R) (n : ℝ) : R := preNormEDS b c d ⌊n⌋
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

@@ -448,3 +448,10 @@ Still open from the list, now within reach:
   `Set.IsWF.min`, `Function.argminOn`, `ContractingWith.fixedPoint`) is an entry without the
   proof: the object where the hypothesis holds and an arbitrary element of a nonempty type
   where it fails.
+
+- Still not read: a set of maps `Set (X → Y)` as the subject of a modifier (`Set.Equicontinuous`,
+  `Set.SeparatesPoints`, `Set.seq`). A binder `Let $F$ be a set of maps from $X$ to $Y$` was
+  tried (2026-12-08): the claim then binds the types `X` and `Y` a second time after `F`, and
+  its Lean statement does not typecheck (`Set (X✝ → Y✝)`). The same happens for a family of
+  maps indexed by its own domain (`$(f_x)_{x\in X}$` from `X` to `Y`). The constants
+  `SetEquicontinuousOf` … `setSeqOf` are in the table without phrases.
