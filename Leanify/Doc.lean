@@ -9046,6 +9046,19 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
             let fit ← cands.filterM fun (m, _) => fitsSlots m
             pure (if fit.isEmpty then cands else fit)
           else pure cands
+        -- (several meanings of one field with the words, which `theMeaning` refuses: an entry
+        -- of two types read at several pairs of types whose first is the subject's, `$c$ is
+        -- scalar-regular on $M$` of a ring with two modules over it. The one whose variables
+        -- the formulas fit is meant, where it is one, as of a notion, `theMeaningBy`)
+        let cands ← match (cands.map (·.2.length)).min? with
+          | none => pure cands
+          | some k => do
+            let best := cands.filter (·.2.length == k)
+            let distinct := best.foldl (fun (acc : List (Modifier × List Chunk)) c =>
+              if acc.any (fun d => d.1.pred == c.1.pred) then acc else acc ++ [c]) []
+            if distinct.length ≤ 1 then pure cands else
+            let fit ← distinct.filterM fun (m, _) => fitsSlots m
+            pure (if fit.length == 1 then fit else cands)
         match ← theMeaning (fun (m : Modifier) => m.pred) (·.field) cs cands with
         | some (m, r) =>
           -- (`$G$ is $3$-regular`: a modifier with variables, of their values)

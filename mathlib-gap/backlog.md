@@ -489,18 +489,41 @@ unique differentiability, integral curves, Freiman homomorphisms, incidence line
 (`Membership` as a class over the points). `SegA.table` is kept in chunks of 100 rows
 (`/tmp/probe/rechunk.py` in the session; the layout is `table1 ++ … ++ tableN`).
 
-Drafted but not read, their rows stay `stuck` (the constants are in the table without a phrase):
-- a type named in a subset slot of a two-type modifier (`$c$ is scalar-regular on $M$`,
-  `annihilating on $M$`, `l-projecting on $E$`, `split-generating in $L$`,
-  `localization-defining for $S$`): the second type is not found from the slot;
-- two-type relations of subsets of two primcodable types (`many-one reducible to $B$`);
-- `supported by $A$` (three action sets), `evenly covered under $f$`,
-  `homeomorphically trivial of fibre $F$`, relation symbols as complements (`fibrating …`);
-- ambiguous between instances: `multiplicatively indecomposable for $x$ on $J$`,
-  `unit-padded placement …`, `product relation of $A$ and $B$`;
-- nouns of types that are not read: `valued ring over $\Gamma$`, `act with zero over $M$`,
-  `incidence line set with intersection points over $P$`;
-- a relation of a type to a second type without classes (`CountableOrCountablyGenerated`).
+Drafted in that round and withdrawn, read since (tests/GapWithdrawn, tests/GapTwoOver); what
+was wrong, as rules for the next entries:
+- The entries of two types are read at a pair `(a, b)` only where the article reads a map, a
+  family or a relation from `a` to `b`, or binds `a` over `b` (`Elab.ensureMaps`): of a module
+  `M` over `R` the pair is `(M, R)`, of a map `f\colon E\to X` it is `(E, X)`. An entry said
+  of an element of the *second* type (a scalar, a point of the target) is written with the
+  subject's type `Q` and its constant at the swapped types, `.constAt (C0 + n) [Q, P]`, where
+  the constant's first type is the scalars (`$c$ is scalar-regular on $M$`, `annihilating on`,
+  `jointly annihilating on`, `translation-regular on`, `l-projecting on`, `m-projecting on`,
+  `$f$ is split-generating in $L$`, `$x$ is localization-defining for $S$`, `the localization
+  inverse of $x$ in $S$`, `$x$ is evenly covered under $f$`). The type in the slot is its whole
+  set (`SP`), and it says which pair is meant.
+- A modifier whose subject names one of the two types only is read at every pair with that
+  type (a ring with two modules over it); `Doc.vocabPredicate` takes, of several meanings of
+  one field with the words, the one whose variables the formulas fit, as a notion always did
+  (`theMeaningBy`). So one phrase may have an entry of one type and one of two (`$A$ is
+  many-one reducible to $B$` of subsets of one primcodable set or of two, `$x$ is supported by
+  $A$`, `the product relation of $A$ and $B$`).
+- Of three types the triple is `(a, b, s)` for a map `a → b` and the scalars `s` of one of
+  them, or the target of a second map from `a` (`Elab.ensureMaps`): `Module.IsTrivialRelation`
+  is `.constAt … [P, .par 2, Q]` for `f\colon I\to R`, `x\colon I\to M`; `homeomorphically
+  trivial of fibre $F$` is read where the article reads a map from the total space into `F`.
+- Where no map between two sets is read, an entry of the two is not read: the test sentences
+  bind one (`Let $f\colon X\to Y$ be a map.` before `$A$ is one-one reducible to $B$`, `the
+  product relation of $A$ and $B$`, `the unit-padded placement at $i$ of $f(i)$ along $i$`, `$y$
+  is supported by $A$` of two action sets). Not done: reading the pair from the types of the
+  subject and of the formula in the slot.
+- A relation of a type to a set without classes names the set as its whole set
+  (`CountableOrCountablyGenerated`: the constant is `SQ ⟶ .prop`, the modifier of types applies
+  it to `.lam Q .tt .tt`), so that the model names both types.
+- The types of one article are shared by its results: a letter bound again with the same
+  classes is the same type, and the pairs read in one lemma are read in the next. A sentence is
+  tried in an article of its own.
+- `Then the NOTION through $x$ and $y$ … equals …` is not read at the start of a claim; `the
+  degree of the line polynomial through $x$ and $y$ of slope $c$` is.
 A modifier or notion whose constant needs a class of the second type must be written with
 `kk1`/`kk2` (`[P, Q]`), also where its own type names only `P`.
 
@@ -520,9 +543,9 @@ Not read:
 - `SlashAction β G α`: one class that names two other types (`TyCon.args` has one `par 1`), not
   two classes; and `Mathlib.NumberTheory.ModularForms.SlashActions` cannot be imported from the
   shared build (its `.olean.private` is missing).
-- a modifier of an element of the second type with the first type in a slot (`$x$ is Lie-regular on
-  $M$`, type `Q` with a slot `SP`) has several meanings as soon as the article binds two such
-  modules over one Lie algebra: `LieModule.IsRegular` is the notion `the Lie-regular locus of $M$`.
+- (read since, tests/GapWithdrawn: a modifier of an element of the second type with the first type
+  in a slot, type `Q` with a slot `SP`, is the one that the slot fits where the article binds two
+  such modules; `LieModule.IsRegular` stays the notion `the Lie-regular locus of $M$`.)
 - the bracket `[x,m]` of an element of a Lie algebra with an element of a Lie ring module, and a
   first noun with its other type before it (`an $R$-module and a Lie ring module over $L$`).
 

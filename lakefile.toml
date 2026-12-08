@@ -1899,6 +1899,12 @@ name = "GapTwoOver"
 srcDir = "tests"
 globs = ["GapTwoOver.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Entries of two types said of an element, a subset or a point.
+name = "GapWithdrawn"
+srcDir = "tests"
+globs = ["GapWithdrawn.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

@@ -3016,7 +3016,7 @@ noncomputable abbrev aefinSigmaFiniteSetOf {α β : Type} [MeasurableSpace α] [
 class MeasurableNatPow (β : Type) [Monoid β] [MeasurableSpace β] : Prop where out : MeasurablePow β ℕ
 attribute [instance] MeasurableNatPow.out
 /-- (No phrase yet: the relation to a second type without classes is not read.) -/
-abbrev CountableOrCountablyGeneratedOf {β : Type} [MeasurableSpace β] : Prop := MeasurableSpace.CountableOrCountablyGenerated β β
+abbrev CountableOrCountablyGeneratedOf {β α : Type} [MeasurableSpace β] (_ : Set α) : Prop := MeasurableSpace.CountableOrCountablyGenerated α β
 noncomputable abbrev bernoulliPolyOf {K : Type} [Field K] [CharZero K] (n : ℝ) : Polynomial K := (Polynomial.bernoulli ⌊n⌋₊).map (algebraMap ℚ K)
 noncomputable abbrev dedekindZetaRealOf (K : Type) [Field K] [NumberField K] (s : ℝ) : ℝ := (NumberField.dedekindZeta K (s : ℂ)).re
 abbrev IsCocycle1Of {G A : Type} [Group G] [AddCommGroup A] [MulAction G A] (f : G → A) : Prop := groupCohomology.IsCocycle₁ f

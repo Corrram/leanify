@@ -1,0 +1,142 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Entries that were drafted and withdrawn: scalars said about a module (regular, annihilating, projecting), localization away from an element, supports of an action, reductions of subsets, common points and joining lines, families and relations of two types.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Entries of two types said of an element, a subset or a point}
+
+\begin{lemma}\label{smulregular}
+Let $R$ be a ring and let $M$ be an $R$-module. Let $c\in R$ and let $x,y\in M$. If $c$ is scalar-regular on $M$ and $cx=cy$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{smulregulartwo}
+Let $R$ be a ring, let $M$ be an $R$-module and let $N$ be an $R$-module. Let $c\in R$. If $c$ is scalar-regular on $N$, then $c$ is scalar-regular on $N$.
+\end{lemma}
+
+\begin{lemma}\label{torsionby}
+Let $R$ be a ring and let $M$ be an $R$-module. Let $c\in R$ and let $x\in M$. If $c$ is annihilating on $M$, then $cx=0$.
+\end{lemma}
+
+\begin{lemma}\label{torsionbyset}
+Let $R$ be a ring and let $M$ be an $R$-module. Let $S\subseteq R$. If $S$ is jointly annihilating on $M$, then $S$ is jointly annihilating on $M$.
+\end{lemma}
+
+\begin{lemma}\label{vaddregular}
+Let $R$ be an additive monoid and let $M$ be an additive action set over $R$. Let $c\in R$. If $c$ is translation-regular on $M$, then $c$ is translation-regular on $M$.
+\end{lemma}
+
+\begin{lemma}\label{lprojection}
+Let $R$ be a ring and let $X$ be a normed-group module over $R$. Let $p\in R$. If $p$ is l-projecting on $X$, then $p$ is l-projecting on $X$.
+\end{lemma}
+
+\begin{lemma}\label{mprojection}
+Let $R$ be a ring and let $X$ be a normed-group module over $R$. Let $p\in R$. If $p$ is m-projecting on $X$, then $p$ is m-projecting on $X$.
+\end{lemma}
+
+\begin{lemma}\label{splittingfield}
+Let $K$ be a field and let $L$ be an extension of $K$. Let $f$ be a polynomial over $K$. If $f$ is split-generating in $L$, then $f$ is split-generating in $L$.
+\end{lemma}
+
+\begin{lemma}\label{isaway}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $x\in R$. If $x$ is localization-defining for $S$, then $x$ is localization-defining for $S$.
+\end{lemma}
+
+\begin{lemma}\label{awayinvself}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $x\in R$. Let $y$ be the localization inverse of $x$ in $S$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{awayselfzpow}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $x\in R$. Let $m$ be an integer and let $y$ be the localization power of $x$ in $S$ with exponent $m$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{evenlycovered}
+Let $E$ be a topological space, let $X$ be a topological space and let $f\colon E\to X$ be a map. Let $x\in X$. If $x$ is evenly covered under $f$, then $x$ is evenly covered under $f$.
+\end{lemma}
+
+\begin{lemma}\label{trivialfiberbundle}
+Let $Z$ be a topological space, let $B$ be a topological space and let $F$ be a topological space. Let $p\colon Z\to B$ and $q\colon Z\to F$ be maps. If $p$ is homeomorphically trivial of fibre $F$, then $p$ is homeomorphically trivial of fibre $F$.
+\end{lemma}
+
+\begin{lemma}\label{supports}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $A\subseteq X$ and let $x\in A$. Then $x$ is supported by $A$.
+\end{lemma}
+
+\begin{lemma}\label{supportsmap}
+Let $G$ be a group, let $X$ be an action set over $G$ and let $Y$ be an action set over $G$. Let $f\colon Y\to X$ be a map. Let $A\subseteq X$ and let $y\in Y$. If $y$ is supported by $A$, then $y$ is supported by $A$.
+\end{lemma}
+
+\begin{lemma}\label{addsupports}
+Let $G$ be an additive monoid and let $X$ be an additive action set over $G$. Let $A\subseteq X$ and let $x\in A$. Then $x$ is additively supported by $A$.
+\end{lemma}
+
+\begin{lemma}\label{addsupportsmap}
+Let $G$ be an additive monoid, let $X$ be an additive action set over $G$ and let $Y$ be an additive action set over $G$. Let $f\colon Y\to X$ be a map. Let $A\subseteq X$ and let $y\in Y$. If $y$ is additively supported by $A$, then $y$ is additively supported by $A$.
+\end{lemma}
+
+\begin{lemma}\label{fibration}
+Let $X$ and $Y$ be sets, let $\prec$ be a relation on $X$ and let $\sqsubset$ be a relation on $Y$. Let $f\colon X\to Y$ be a map. If $f$ is fibrating $\prec$ over $\sqsubset$, then $f$ is fibrating $\prec$ over $\sqsubset$.
+\end{lemma}
+
+\begin{lemma}\label{countableorcg}
+Let $X$ be a countable set and let $Y$ be a measurable space. Then $Y$ is countably generated up to countability of $X$.
+\end{lemma}
+
+\begin{lemma}\label{mulindecomposable}
+Let $I$ be a set and let $M$ be a monoid. Let $(x_i)_{i\in I}$ be a family of elements of $M$. Let $J\subseteq I$ and let $i\in I$. If $i$ is multiplicatively indecomposable for $x$ on $J$, then $i\in J$.
+\end{lemma}
+
+\begin{lemma}\label{addindecomposable}
+Let $I$ be a set and let $M$ be an additive monoid. Let $(x_i)_{i\in I}$ be a family of elements of $M$. Let $J\subseteq I$ and let $i\in I$. If $i$ is additively indecomposable for $x$ on $J$, then $i\in J$.
+\end{lemma}
+
+\begin{lemma}\label{trivialrelation}
+Let $I$ be a finite set, let $R$ be a commutative ring and let $M$ be a module over $R$. Let $f\colon I\to R$ and $x\colon I\to M$ be maps. If $f$ is trivially vanishing against $x$, then $f$ is trivially vanishing against $x$.
+\end{lemma}
+
+\begin{lemma}\label{mulsingle}
+Let $I$ be a set and let $M$ be a monoid. Let $f\colon I\to M$ be a map and let $i\in I$. Then the unit-padded placement at $i$ of $f(i)$ along $i$ equals $f(i)$.
+\end{lemma}
+
+\begin{lemma}\label{oneonetomanyone}
+Let $X$ and $Y$ be primcodable sets and let $f\colon X\to Y$ be a map. Let $A\subseteq X$ and let $B\subseteq Y$. If $A$ is one-one reducible to $B$, then $A$ is many-one reducible to $B$.
+\end{lemma}
+
+\begin{lemma}\label{manyonerefl}
+Let $X$ be a primcodable set and let $A\subseteq X$. Then $A$ is many-one reducible to $A$.
+\end{lemma}
+
+\begin{lemma}\label{manyoneequiv}
+Let $X$ be a primcodable set. Let $A\subseteq X$ and let $B\subseteq X$. If $A$ is many-one equivalent to $B$, then $A$ is many-one reducible to $B$.
+\end{lemma}
+
+\begin{lemma}\label{oneoneequiv}
+Let $X$ and $Y$ be primcodable sets and let $f\colon X\to Y$ be a map. Let $A\subseteq X$ and let $B\subseteq Y$. If $A$ is one-one equivalent to $B$, then $A$ is one-one reducible to $B$.
+\end{lemma}
+
+\begin{lemma}\label{setprod}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. Let $A\subseteq X$ and let $B\subseteq Y$. Let $S$ be the product relation of $A$ and $B$. Let $x\in X$ and let $y\in Y$. If $x\in A$ and $y\in B$, then $S(x,y)$.
+\end{lemma}
+
+\begin{lemma}\label{setprodone}
+Let $X$ be a set. Let $A\subseteq X$ and let $B\subseteq X$. Let $R$ be the product relation of $A$ and $B$. Then $R=R$.
+\end{lemma}
+
+\begin{lemma}\label{mkpoint}
+Let $P$ be a nonempty set and let $L$ be an incidence line set with intersection points over $P$. Let $l,m\in L$ and let $p$ be the common point of $l$ and $m$. Then $p=p$.
+\end{lemma}
+
+\begin{lemma}\label{mkline}
+Let $P$ be a set and let $L$ be a nonempty incidence line set with joining lines over $P$. Let $p,q\in P$ and let $l$ be the joining line of $p$ and $q$. Then $l=l$.
+\end{lemma}
+
+\begin{lemma}\label{linepolynomial}
+Let $R$ be a commutative ring and let $x,y,c\in R$. Then the degree of the line polynomial through $x$ and $y$ of slope $c$ is at most $1$.
+\end{lemma}
+
+\end{document}

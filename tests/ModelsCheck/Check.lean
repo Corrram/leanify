@@ -2085,7 +2085,7 @@ example : ∀ {α : Type} {β : Type} {γ : Type} [(Preorder γ)], ((α → (β 
 example : ∀ {α : Type} {β : Type} [(Nonempty α)] [(LT β)] [(WellFoundedGT β)], ((α → β) → α) := @Leanify.Types.argmaxOf
 example : ∀ {α : Type} [(Ring α)] [(PartialOrder α)] [(LocallyFiniteOrder α)], (ℝ → (α → Prop)) := @Leanify.Types.hollowBoxOf
 example : ∀ {α : Type} {β : Type} [(MeasurableSpace α)] [(TopologicalSpace β)] [(Zero β)] [(T2Space β)], ((α → β) → ((MeasureTheory.Measure α) → (α → Prop))) := @Leanify.Types.aefinSigmaFiniteSetOf
-example : ∀ {α : Type} [(MeasurableSpace α)], Prop := @Leanify.Types.CountableOrCountablyGeneratedOf
+example : ∀ {α : Type} {β : Type} [(MeasurableSpace α)], ((β → Prop) → Prop) := @Leanify.Types.CountableOrCountablyGeneratedOf
 example : ∀ {α : Type} [(Field α)] [(CharZero α)], (ℝ → (Polynomial α)) := @Leanify.Types.bernoulliPolyOf
 example : ∀ {α : Type} [(Field α)] [(NumberField α)], (ℝ → ℝ) := @Leanify.Types.dedekindZetaRealOf
 example : ∀ {α : Type} {β : Type} [(Group α)] [(AddCommGroup β)] [((MulAction α) β)], ((α → β) → Prop) := @Leanify.Types.IsCocycle1Of
