@@ -232,7 +232,9 @@ def cmd_gate(a):
         return 1
     articles = [a.article] if a.article else sorted(
         os.path.join("tests", d, "article.tex") for d in os.listdir(os.path.join(ROOT, "tests")) if d.startswith("Gap"))
-    for art in articles:
+    # (the whole gate without --accept leaves the readings to stage 5, which compares every
+    # check.txt, and does not read each article twice)
+    for art in (articles if (a.article or a.accept) else []):
         d = os.path.dirname(art)
         args = open(os.path.join(ROOT, d, "check.args"), encoding="utf-8").read().split()
         r = run([".lake/build/bin/leanify", "check", art] + args)
@@ -257,7 +259,9 @@ def cmd_gate(a):
         ok, _ = stage(f"4 articles   ({len(libs)} certificates in one lake build)", [LEAN, "build"] + libs, show=40)
         if not ok:
             return 1
-    for art in articles:
+    # (after the one build every certificate is built: a second `lake build` per article would
+    # only start lake again, six seconds each)
+    for art in (articles if a.article else []):
         d = os.path.dirname(art)
         lib = os.path.basename(d)
         ok, out = stage(f"4 article    {lib}: certificate builds", [LEAN, "build", lib])

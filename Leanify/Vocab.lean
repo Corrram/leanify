@@ -815,6 +815,25 @@ def classesAt (V : Vocab) (classes : List (List Ty)) : Ty → List Ty
   | .tvar m => classes.getD m []
   | u => ((V.tyClasses.find? fun e => e.1 == u).map (·.2)).getD []
 
+/-- `V` without its entries and with the generic entries `P`: the place where the instances
+of `P` are collected (`instancesFor` only appends, and looks at the classes and constants of
+the vocabulary, not at its entries), so that many instancings copy the entries of `V` once
+and not at every one (`withInstancesOf`). -/
+def emptiedFor (V : Vocab) (P : Generic) : Vocab :=
+  { V with adjectives := [], nouns := [], mods := [], notions := [], methods := [], methodTys := [],
+           symbols := [], generic := P }
+
+/-- `V` followed by the entries collected in `D` (`emptiedFor`). -/
+def withInstancesOf (V D : Vocab) : Vocab :=
+  { V with
+    adjectives := V.adjectives ++ D.adjectives
+    nouns := V.nouns ++ D.nouns
+    mods := V.mods ++ D.mods
+    notions := V.notions ++ D.notions
+    methods := V.methods ++ D.methods
+    methodTys := V.methodTys ++ D.methodTys
+    symbols := V.symbols ++ D.symbols }
+
 /-- The entries about types built from two types (`TyCon.pairs`: matrices) that name a map and
 are written for three types, read for a map from `a` to `b` with each of the types `ks` as the
 third: `[a, c, b]` (a map of the coefficients of a matrix indexed by `c` into another ring,
@@ -826,12 +845,12 @@ def pairMapsAt (V : Vocab) (classes : List (List Ty)) (a b : Ty) (ks : List Nat)
   if cs.isEmpty then V else
   let G := V.generic
   let P := pairEntries cs G
-  let W := ks.foldl (fun (W : Vocab) k =>
+  let D := ks.foldl (fun (D : Vocab) k =>
     let c : Ty := .tvar k
-    if c == a || c == b then W else
+    if c == a || c == b then D else
     let cl := V.classesAt classes a ++ V.classesAt classes b ++ classes.getD k []
-    (({ W with generic := P }).instancesFor [a, c, b] cl).instancesFor [c, b, a] cl) V
-  { W with generic := G }
+    (D.instancesFor [a, c, b] cl).instancesFor [c, b, a] cl) (V.emptiedFor P)
+  V.withInstancesOf D
 
 /-- The entries of `G` written for four types (`par 3` occurs in them). -/
 def fourEntries (G : Generic) : Generic :=
@@ -851,9 +870,9 @@ def foursAt (V : Vocab) (classes : List (List Ty)) (qs : List (List Ty)) : Vocab
   let G := V.generic
   let P := fourEntries G
   if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then V else
-  let W := qs.foldl (fun (W : Vocab) q =>
-    ({ W with generic := P }).instancesFor q (q.flatMap (V.classesAt classes))) V
-  { W with generic := G }
+  let D := qs.foldl (fun (D : Vocab) q =>
+    D.instancesFor q (q.flatMap (V.classesAt classes))) (V.emptiedFor P)
+  V.withInstancesOf D
 
 /-- The entries written for two types, read for the maps from `a` to `b`. -/
 def withMaps (V : Vocab) (classes : List (List Ty)) (a b : Ty) : Vocab :=
