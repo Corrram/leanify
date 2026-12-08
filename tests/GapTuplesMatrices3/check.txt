@@ -1,0 +1,7 @@
+tests/GapTuplesMatrices3/article.tex:15:87: info: claim 0: \forall x\in \operatorname{Polynomial}(\mathbb{C}),\ \forall y\in \mathbb{R},\ y=\operatorname{M}(x)\Rightarrow 0\le y
+tests/GapTuplesMatrices3/article.tex:19:99: info: claim 1: \forall x\in \operatorname{Polynomial}(\mathbb{C}),\ \forall y\in \mathbb{R},\ y=\operatorname{m}(x)\Rightarrow y=y
+tests/GapTuplesMatrices3/article.tex:23:139: info: claim 2: \forall x\in \operatorname{Polynomial}(\mathbb{C}),\ \forall y\in \mathbb{C},\ \forall z\in \mathbb{C},\ \forall s\in \mathbb{R},\ s=\operatorname{derivRootWeight}(x)(y)(z)\Rightarrow 0\le s
+tests/GapTuplesMatrices3/article.tex:27:236: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Fintype}(X)\land \operatorname{DecidableEq}(X)\Rightarrow (\forall y\in X\to \mathbb{C},\ \forall z\in X\to \mathbb{R},\ \forall s\in X\to \mathbb{R},\ \forall t\in X,\ \forall a\in \mathbb{C},\ a=\operatorname{torusMap}(y)(z)(s)(t)\Rightarrow a=a)
+tests/GapTuplesMatrices3/article.tex: 0 definitions, 4 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

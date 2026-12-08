@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rectangular matrices as families of maps indexed by two types, matrices indexed by a finite totally ordered set in place of Fin n (Vandermonde, Sylvester), matrices over the integers and the rationals as real matrices, tuples as maps of a finite index set, digit sequences, complex polynomials.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tuples and matrices indexed by numbers or over fixed number types}
+
+\begin{lemma}\label{replicaterow}
+Let $R$ be a commutative ring, let $I$ be a set and let $J$ be a finite totally ordered index set. Let $A$ be an $I\times J$ matrix over $R$. Let $v\colon J\to R$ be a map and let $B$ be the row replication of $v$ along $I$. Let $i\in I$ and $j\in J$. Then $B_i(j)=v(j)$.
+\end{lemma}
+
+\begin{lemma}\label{replicatecol}
+Let $R$ be a commutative ring, let $I$ be a set and let $J$ be a finite totally ordered index set. Let $A$ be an $I\times J$ matrix over $R$. Let $w\colon I\to R$ be a map and let $B$ be the column replication of $w$ along $J$. Then $B=B$.
+\end{lemma}
+
+\begin{lemma}\label{rectvandermonde}
+Let $R$ be a commutative ring, let $I$ be a set and let $J$ be a finite totally ordered index set. Let $A$ be an $I\times J$ matrix over $R$. Let $v\colon I\to R$ and $w\colon I\to R$ be maps and let $B$ be the rectangular vandermonde matrix of $v$ and $w$ along $J$. Then $B=B$.
+\end{lemma}
+
+\begin{lemma}\label{vandermonde}
+Let $R$ be a commutative ring and let $I$ be a finite totally ordered index set. Let $A$ be a square matrix over $R$ indexed by $I$. Let $v\colon I\to R$ be a map. Then the vandermonde matrix of $v$ equals the vandermonde matrix of $v$.
+\end{lemma}
+
+\begin{lemma}\label{projvandermonde}
+Let $R$ be a commutative ring and let $I$ be a finite totally ordered index set. Let $A$ be a square matrix over $R$ indexed by $I$. Let $v\colon I\to R$ and $w\colon I\to R$ be maps. Then the projective vandermonde matrix of $v$ and $w$ equals the projective vandermonde matrix of $v$ and $w$.
+\end{lemma}
+
+\begin{lemma}\label{sylvester}
+Let $R$ be a ring and let $I$ be a finite totally ordered index set. Let $A$ be a square matrix over $R$ indexed by $I$. Let $p$ and $q$ be polynomials over $R$ and let $m\ge0$ and $n\ge0$ be integers. Then the sylvester matrix of $p$ and $q$ of degrees $m$ and $n$ along $I$ equals the sylvester matrix of $p$ and $q$ of degrees $m$ and $n$ along $I$.
+\end{lemma}
+
+\begin{lemma}\label{sylvesterderiv}
+Let $R$ be a ring and let $I$ be a finite totally ordered index set. Let $A$ be a square matrix over $R$ indexed by $I$. Let $p$ be a polynomial over $R$. Then the sylvester derivative matrix of $p$ along $I$ equals the sylvester derivative matrix of $p$ along $I$.
+\end{lemma}
+
+\begin{lemma}\label{indecomposablemat}
+Let $R$ be a ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is block-indecomposable, then $A$ is block-indecomposable.
+\end{lemma}
+
+\begin{lemma}\label{hermitiancfc}
+Let $K$ be an rclike field, let $I$ be a finite index set and let $A$ be a square matrix over $K$ indexed by $I$. Let $f\colon\mathbb{R}\to\mathbb{R}$ be a map. Then the hermitian functional calculus of $A$ along $f$ equals the hermitian functional calculus of $A$ along $f$.
+\end{lemma}
+
+\begin{lemma}\label{finitecartan}
+Let $I$ be a finite index set and let $A$ be an $I\times I$ matrix over $\mathbb{R}$. Let $i\in I$. If $A$ is a finite-type cartan matrix, then $A_i(i)=2$.
+\end{lemma}
+
+\begin{lemma}\label{simplylaced}
+Let $n\ge1$ be an integer. Let $A$ be an $n\times n$ matrix over $\mathbb{R}$. If $A$ is simply laced, then $A$ is simply laced.
+\end{lemma}
+
+\begin{lemma}\label{matden}
+Let $m\ge1$ and $n\ge1$ be integers. Let $A$ be an $m\times n$ matrix over $\mathbb{R}$. Let $d$ be the matrix denominator of $A$. Then $0\le d$.
+\end{lemma}
+
+\begin{lemma}\label{matnum}
+Let $m\ge1$ and $n\ge1$ be integers. Let $A$ be an $m\times n$ matrix over $\mathbb{R}$. Let $B$ be the numerator matrix of $A$. Then $B=B$.
+\end{lemma}
+
+\begin{lemma}\label{antidiagtuple}
+Let $I$ be a finite index set and let $x\colon I\to\mathbb{R}$ be a map. Let $n\ge0$ be an integer. If $x$ is additively antidiagonal for $n$, then $x$ is additively antidiagonal for $n$.
+\end{lemma}
+
+\begin{lemma}\label{mulantidiagtuple}
+Let $I$ be a finite index set and let $x\colon I\to\mathbb{R}$ be a map. Let $n\ge1$ be an integer. If $x$ is multiplicatively antidiagonal for $n$, then $x$ is multiplicatively antidiagonal for $n$.
+\end{lemma}
+
+\begin{lemma}\label{behrendbox}
+Let $I$ be a finite index set and let $x\colon I\to\mathbb{R}$ be a map. Let $d\ge1$ be an integer. If $x$ is behrend-boxed of side $d$, then $x$ is behrend-boxed of side $d$.
+\end{lemma}
+
+\begin{lemma}\label{behrendsphere}
+Let $I$ be a finite index set and let $x\colon I\to\mathbb{R}$ be a map. Let $d\ge1$ and $k\ge0$ be integers. If $x$ is behrend-spherical of side $d$ and squared radius $k$, then $x$ is behrend-spherical of side $d$ and squared radius $k$.
+\end{lemma}
+
+\begin{lemma}\label{maxcutat}
+Let $D$ be a set and let $C$ be a partially ordered set. Let $(f_x)_{x\in D}$ be a family of maps from $D$ to $C$. Let $a,b\in D$. If $f$ is cut-extremal at $a$ and $b$, then $f$ is cut-extremal at $a$ and $b$.
+\end{lemma}
+
+\begin{lemma}\label{maxcut}
+Let $D$ be a set and let $C$ be a partially ordered set. Let $(f_x)_{x\in D}$ be a family of maps from $D$ to $C$. If $f$ is max-cut-expressing, then $f$ is max-cut-expressing.
+\end{lemma}
+
+\begin{lemma}\label{ofdigits}
+Let $d\colon\mathbb{N}\to\mathbb{R}$ be a map and let $b\ge2$ be an integer. Let $x$ be the positional value of $d$ in base $b$. Then $0\le x$.
+\end{lemma}
+
+\end{document}

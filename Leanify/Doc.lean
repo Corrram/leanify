@@ -1686,6 +1686,65 @@ def matrixSizes : Nat → List PTok → List (List Tok × Codes) → Option (Lis
     | some (ts', n, name) => matrixSizes f ts' (acc ++ [(n, name)])
     | none => if acc.isEmpty then none else some (ts, acc)
 
+/-- `a(n) $X\times Y$ matrix over $R$` in general: a matrix with rows indexed by one type and
+columns by another is a family of maps from the columns into `R` indexed by the rows (Mathlib
+`Matrix I J R` is `I → J → R`), which the reader binds as `a family of maps from $J$ to $R$
+indexed by $I$`. A side that is a type of the article (`isType`) is the index set itself;
+another side is a size, whose index set is the finite index set with that many elements that
+the result binds (`matrixSize`: `\@I…`). With equal sides over a type of the article the
+matrix is the square matrix of `matrixSize`; over `\mathbb{R}` it is a family as well. The
+sentence with the first such phrase written so, and the sizes with the names of their index
+types; none where the sentence has no such phrase. -/
+def matrixRect (isType : Codes → Bool) (ts : List PTok) : Option (List PTok × List (List Tok × Codes)) :=
+  let at_ (i : Nat) : Option (List PTok × List (List Tok × Codes)) := do
+    let a ← ts[i]?
+    let b ← ts[i + 1]?
+    if a.math || !(a.tok == .word w!"a" || a.tok == .word w!"an") || b.tok != .mopen then none
+    let rest := ts.drop (i + 2)
+    let j ← rest.findIdx? (·.tok == .mclose)
+    let inner := (rest.take j).map (·.tok)
+    let k ← inner.findIdx? (· == .cmd w!"times")
+    let x := inner.take k
+    let y := inner.drop (k + 1)
+    if x.isEmpty || y.isEmpty || y.contains (.cmd w!"times") then none
+    let after := rest.drop (j + 1)
+    match (after.take 2).map (·.tok) with
+    | [Tok.word mw, Tok.word ow] => if mw != w!"matrix" || ow != w!"over" then none
+    | _ => none
+    let after2 := after.drop 2
+    if (after2.head?.map (·.tok)) != some .mopen then none
+    let e ← after2.findIdx? (·.tok == .mclose)
+    let ring := after2.take (e + 1)
+    let ringIsType : Bool := match (ring.map (·.tok) : List Tok) with
+      | [Tok.mopen, Tok.mvar c, Tok.mclose] => isType [c]
+      | _ => false
+    let pos := a.pos
+    let w (c : Codes) : PTok := ⟨.word c, pos, false⟩
+    let m (t : Tok) : PTok := ⟨t, pos, true⟩
+    -- (a side: the type itself, or the index set of that size)
+    let side (n : List Tok) : Tok × List (List Tok × Codes) :=
+      let sized : Tok × List (List Tok × Codes) := (.cmd (w!"@I" ++ tokCodes n), [(n, w!"@I" ++ tokCodes n)])
+      match n with
+      | [.mvar c] => if isType [c] then (.mvar c, []) else sized
+      | _ => sized
+    let (ix, sx) := side x
+    let (iy, sy) := side y
+    if x == y && ringIsType then
+      some (ts.take i ++ [w w!"a", w w!"square", w w!"matrix", w w!"over"] ++ ring ++
+        [w w!"indexed", w w!"by", m .mopen, m ix, m .mclose] ++ after2.drop (e + 1), sx)
+    else
+      some (ts.take i ++ [w w!"a", w w!"family", w w!"of", w w!"maps", w w!"from", m .mopen, m iy, m .mclose, w w!"to"] ++ ring ++
+        [w w!"indexed", w w!"by", m .mopen, m ix, m .mclose] ++ after2.drop (e + 1), (sx ++ sy).eraseDups)
+  (List.range ts.length).findSome? at_
+
+/-- `matrixRect` at every such phrase of the sentence: the sentence, and the sizes with the
+names of their index types, in order (none where there is no such phrase). -/
+def matrixRects (isType : Codes → Bool) : Nat → List PTok → List (List Tok × Codes) → Bool → Option (List PTok × List (List Tok × Codes))
+  | 0, ts, acc, any => if any then some (ts, acc) else none
+  | f + 1, ts, acc, any => match matrixRect isType ts with
+    | some (ts', sizes) => matrixRects isType f ts' (acc ++ sizes) true
+    | none => if any then some (ts, acc) else none
+
 /-- The sentence that binds the index type of `matrixSize`: a finite index set with `n`
 elements. -/
 def matrixIndexBinder (n : List Tok) (name : Codes) (pos : Nat) : List PTok :=
@@ -3643,9 +3702,15 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
     | some s =>
       let c1 := c.instPars [.par 0, s]
       match other2 with
-      | some s2 => if c.hasParAt 1 then [c1, c.instPars [.par 0, s2]] else [c1]
+      -- (a class that names two other types, `SlashAction β G α`: the type after the first
+      -- `over` is its `par 1`, the one after the second its `par 2`, and it is one structure)
+      | some s2 => if c.hasParAt 2 then [c.instPars [.par 0, s, s2]] else
+          if c.hasParAt 1 then [c1, c.instPars [.par 0, s2]] else [c1]
       | none => [c1]
     | none => [c]
+  if cls.any (Ty.hasParAt 2) then
+    fail E.finding (quoted (n.sing.filterMap fun i => match i with | .w w => some w | _ => none) ++
+      w!" is over two types that the article binds: name both (… $" ++ v ++ w!"$ over $G$ and over $W$)")
   -- (the second noun: its classes over its own other type)
   let (said, cls) : List (List Ty × List Tm) × List Ty ← match second? with
     | none => pure (said, cls)
@@ -3714,6 +3779,10 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
     if let some (j, [s, _]) := c.conApp then
       if ((V.tycons[j]?).map (·.args)) == some [.par 1] && s != .tvar k then
         Elab.ensureMaps (.fn (.tvar k) s)
+    -- (a type over two others by one class: the entries of three types are read at the three)
+    if let some (j, [w, s, _]) := c.conApp then
+      if ((V.tycons[j]?).map (·.args.length)) == some 2 && s != .tvar k && w != .tvar k then
+        Elab.ensureOverTwo (.tvar k) s w
   -- a notion of the article is said of a type with the structures that it was defined with
   -- (a word with a number about the type and the type that it is over, `an action set $X$ over
   -- $G$ of pretransitivity degree $n$`: its constant is at the two types, and the classes that
@@ -5155,6 +5224,32 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let mty : Ty := .fn (.tvar a) b
     Elab.ensureMaps mty
     return ⟨f, .fn mty .prop, none⟩
+  -- a family of sets with a structure of their own (`Let $(M_i)_{i\in I}$ be a family of additive
+  -- commutative monoids`, which `Notation.familyVars` writes `… indexed by $I$`): one type, the
+  -- disjoint union of the family, bound over the type of the indices by the noun of types whose
+  -- plural is `fibred` and these words, as `Let $M$ be a fibred additive commutative monoid over
+  -- $I$`. Read only where the vocabulary has that noun; the words were no noun before.
+  let famWords : List Codes := (np.filterMap fun (c : Chunk) => match c with
+    | .w w => if w == w!"a" || w == w!"an" then none else some w
+    | .p 45 => some w!"-"
+    | _ => none)
+  let famLetters : Option (List Codes) := (np.filter fun (c : Chunk) => match c with | .w _ | .p 45 => false | _ => true).mapM fun c =>
+    match c with | .m [.id v] => some v | _ => none
+  if famWords.take 2 == [w!"set", w!"of"] && (famWords.drop (famWords.length - 2)) == [w!"indexed", w!"by"] then
+    if let some [u, v] := famLetters then
+      let isTy (k : Codes) : Bool := (match Elab.lookupLocal outer k with | some (_, .kind _) => true | _ => false) ||
+        ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == k && (match b.ty with | .kind _ => true | _ => false))
+      let pair : Option (Codes × Codes) := match isTy u, isTy v with
+        | false, true => some (u, v)
+        | true, false => some (v, u)
+        | _, _ => none
+      if let some (a, ix) := pair then
+        let pl : Phrase := PItem.w w!"fibred" :: ((famWords.drop 2).take (famWords.length - 4)).map PItem.w
+        if let some n := st0.vocab.generic.kinds.find? fun n => n.arg.isSome && n.plural == pl then
+          let sing : List Chunk := n.sing.filterMap fun it => match it with
+            | .w w => some (if w == w!"-" then Chunk.p 45 else Chunk.w w)
+            | _ => none
+          if let some b ← kindPhrase? (sing ++ [.m [.id a], .w w!"over", .m [.id ix]]) false outer then return b
   -- a family of objects of a noun indexed by the elements of a set of the article (`Let
   -- $(A_i)_{i\in I}$ be a family of open subsets of $X$`, which `Notation.familyVars` writes
   -- `… indexed by $I$`): a map of the indices whose every value is such an object
@@ -5163,9 +5258,15 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   let isSetOf : Bool := (List.range np.length).any fun j => match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk) with
     | some (.w a), some (.w b) => a == w!"set" && b == w!"of"
     | _, _ => false
+  -- (the name of a type in a formula: a letter, or the name of an index set that the reading
+  -- has bound for a size, `\@I…` of `Notation.matrixSize` and `Notation.matrixRect`)
+  let tyNameOf : List MTok → Option Codes
+    | [.id x] => some x
+    | [.cmd n] => if n.head? == some 64 then some (92 :: n) else none
+    | _ => none
   let idxAt : Option (Nat × Codes) := if !isSetOf then none else (List.range np.length).findSome? fun k =>
     match (np[k]? : Option Chunk), (np[k + 1]? : Option Chunk), (np[k + 2]? : Option Chunk) with
-    | some (.w a), some (.w b), some (.m [.id ix]) => if a == w!"indexed" && b == w!"by" then some (k, ix) else none
+    | some (.w a), some (.w b), some (.m ixs) => if a == w!"indexed" && b == w!"by" then (tyNameOf ixs).map fun ix => (k, ix) else none
     | _, _, _ => none
   if let some (k, ix) := idxAt then
     -- (the type of that name that the sentence has in scope: an earlier result may have bound
@@ -5189,8 +5290,10 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         match b.ty with | .kind n => if b.name == nm then some n else none | _ => none) <|>
       (st0.tyVars.zipIdx.filter fun e => e.1.1 == nm).getLast?.map (·.2)
     let mapFam : Option (Codes × Codes × Codes) := match Grammar.kw [w!"set", w!"of"] np' with
-      | some [.w m, .m [.id f], .w fr, .m [.id x], .w to, .m [.id y]] =>
-        if (m == w!"maps" || m == w!"functions") && fr == w!"from" && to == w!"to" then some (f, x, y) else none
+      | some [.w m, .m [.id f], .w fr, .m xs, .w to, .m ys] =>
+        if (m == w!"maps" || m == w!"functions") && fr == w!"from" && to == w!"to" then
+          (tyNameOf xs).bind fun x => (tyNameOf ys).map fun y => (f, x, y)
+        else none
       | _ => none
     if let some (f, x, y) := mapFam then
       let some a := typeNamed x | fail E.finding (w!"the maps of a family are between types that the article binds: " ++ x)
@@ -5202,10 +5305,25 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       Elab.ensureMaps mty
       Elab.ensureMapFamily (.tvar n) (.tvar a) b
       return ⟨f, .fn (.tvar n) mty, none⟩
-    let some np1 := setOfElems st0.vocab np' | fail E.finding w!"a family is of objects of a noun: Let $(A_i)_{i\\in I}$ be a family of subsets of $X$"
-    let b ← nounPhrase1 np1 outer
+    -- (a family of sets of objects of a noun, `a family of sets of subsets of $X$`: where the
+    -- phrase is not read as a family of objects of one noun, each member is a set of such
+    -- objects, `a set of subsets of $X$`)
+    let setsOf : Option (List Chunk) := (Grammar.kw [w!"set", w!"of", w!"sets", w!"of"] np').map fun rest =>
+      [Chunk.w w!"set", Chunk.w w!"of"] ++ rest
+    let stF ← get
+    let b ← match setOfElems st0.vocab np', setsOf with
+      | some np1, none => nounPhrase1 np1 outer
+      | some np1, some np2 => tryCatch (nounPhrase1 np1 outer) fun _ => do
+          set stF
+          nounPhrase1 np2 outer
+      | none, some np2 => nounPhrase1 np2 outer
+      | none, none => fail E.finding w!"a family is of objects of a noun: Let $(A_i)_{i\\in I}$ be a family of subsets of $X$"
     let ity : Ty := .tvar n
     let fty : Ty := .fn ity b.ty
+    -- (the entries of two types about a family of sets of subsets are read between the indices
+    -- and the type of the elements)
+    if setsOf.isSome then
+      if let .fn (.fn (.tvar el) .prop) .prop := b.ty then Elab.ensureMaps (.fn ity (.tvar el))
     -- (the words of the vocabulary about maps are read of the family from here on: `the
     -- coproduct of the members of $X$`)
     Elab.ensureMaps fty
@@ -5404,6 +5522,43 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     | .inl b => return b
     | .inr e => if e.code == E.undefined || e.code == E.free then throw e
     set st00
+  -- (a sequence of maps between two types of the article, or of real functions on one, `Let
+  -- $(f_n)_{n\ge0}$ be a sequence of maps from $X$ to $\mathbb{R}$.`: a map of the numbers into
+  -- the maps, meant at the natural numbers, as a sequence of subsets is)
+  let seqMaps : Option (List MTok × Codes × Codes) :=
+    let cs := np.filter (fun (c : Chunk) => match c with | .w w => w != w!"a" && w != w!"an" | _ => true)
+    let ws := cs.filterMap fun (c : Chunk) => match c with | .w w => some w | _ => none
+    let ms := cs.filterMap fun (c : Chunk) => match c with | .m t => some t | _ => none
+    if cs.length != ws.length + ms.length || ms.length != 3 then none else
+    if !(ws == [w!"sequence", w!"of", w!"maps", w!"from", w!"to"] ||
+        ws == [w!"sequence", w!"of", w!"functions", w!"from", w!"to"]) then none else
+    let after (p : Codes) : Option (List MTok) := (List.range cs.length).findSome? fun i =>
+      match (cs[i]? : Option Chunk), (cs[i + 1]? : Option Chunk) with
+      | some (.w w), some (.m t) => if w == p then some t else none
+      | _, _ => none
+    -- (the variable: the formula that is not after `from` or `to`)
+    let var : Option (List MTok) := (List.range cs.length).findSome? fun i =>
+      match (cs[i]? : Option Chunk) with
+      | some (.m t) => (match (if i == 0 then none else cs[i - 1]? : Option Chunk) with
+        | some (.w w) => if w == w!"from" || w == w!"to" then none else some t
+        | _ => some t)
+      | _ => none
+    match after w!"from", after w!"to", var with
+    | some [.id x], some [.id y], some vts => some (vts, x, y)
+    | _, _, _ => none
+  if let some (vts, x, y) := seqMaps then
+    if let some v := varName vts then
+      let stS ← get
+      let typeNamed (nm : Codes) : Option Nat :=
+        ((stS.envBinders ++ stS.fixed.map (·.2)).findSome? fun b =>
+          match b.ty with | .kind n => if b.name == nm then some n else none | _ => none) <|>
+        (stS.tyVars.zipIdx.filter fun e => e.1.1 == nm).getLast?.map (·.2)
+      if let (some a, some b) := (typeNamed x, (if y == w!"\\mathbb{R}" then some Ty.real else (typeNamed y).map Ty.tvar)) then
+        let mty : Ty := .fn (.tvar a) b
+        Elab.ensureMaps mty
+        modify fun st => { st with infSeqs := (st.curEnv, v) :: st.infSeqs.filter (·.2 != v), pendingSeq := false }
+        let sty : Ty := .fn .real mty
+        return ⟨v, sty, some (.lam sty .tt (Elab.conjAll []))⟩
   if let some (np', vts, condCs) := seqOfElems (← get).vocab np then
     if let some v := varName vts then
       if let some b ← tryCatch (some <$> nounPhrase0 np' outer) (fun _ => pure none) then
@@ -7922,7 +8077,8 @@ def withoutSlotArgs (V : Vocab) (np : List Chunk) : List Chunk := Id.run do
   -- variables, the binder would come before the types of the result that it is about)
   let ofMaps : Bool := (List.range np.length).any fun j =>
     match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk), (np[j + 2]? : Option Chunk) with
-    | some (.w a), some (.w b), some (.w c) => a == w!"set" && b == w!"of" && (c == w!"maps" || c == w!"functions")
+    -- (and of a sequence of maps, `a sequence of maps $(f_n)$ from $X$ to $Y$`)
+    | some (.w a), some (.w b), some (.w c) => (a == w!"set" || a == w!"sequence") && b == w!"of" && (c == w!"maps" || c == w!"functions")
     | _, _, _ => false
   let argIdx : List Nat := (List.range np.length).filter fun k => match (np[k]? : Option Chunk), (np[k + 1]? : Option Chunk) with
     | some (Chunk.w p), some (Chunk.m _) => k > 0 && (preps.contains (Grammar.lower p) ||
@@ -13619,6 +13775,38 @@ def compileOneBody (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CS
         | _ => r)
       | none => r)
     | _, _ => r
+  -- (`an $I\times J$ matrix over $R$`, `an $m\times n$ matrix over $R$`: a family of maps from
+  -- the columns into `R` indexed by the rows, `Notation.matrixRect`; an index set of a size
+  -- is bound before this sentence as above. Only where the sentence is not read otherwise.)
+  let scopeOf (k : Codes) : Option BindInfo :=
+    ((if c.st.proofEnv == s.ctx.env then c.st.envBinders else []) ++ c.st.fixedAt s.ctx.sec).find? fun (b : BindInfo) => b.name == k
+  let isTyName (k : Codes) : Bool := match scopeOf k with
+    | some b => (match b.ty with | .kind _ => true | _ => false)
+    | none => false
+  -- (a letter of a side that the result has in scope is what it was bound as, a type or a
+  -- number. Another letter is first a type, which the sentence itself may bind before the
+  -- matrix (`Let $I$ be a finite index set and let $A$ be an $I\times I$ matrix over
+  -- $\mathbb{R}$.`), and then a size)
+  let rect (isTy : Codes → Bool) (r : CState) : CState :=
+    match r.outcomesRev.head?, (if s.ctx.kind == EnvKind.text then none else Notation.matrixRects isTy 8 s.toks [] false) with
+    | some (.compiled _ _), _ => r
+    | some _, some (toks, sizes) =>
+      let pos := (s.toks.head?.map fun (p : PTok) => p.pos).getD 0
+      let c1 : Option CState := sizes.eraseDups.foldl (fun (c' : Option CState) (n, name) => c'.bind fun c' =>
+        if c'.st.proofEnv == s.ctx.env && c'.st.envBinders.any (·.name == 92 :: name) then some c' else
+        let b := compileOneWith true envs c' { s with toks := Notation.matrixIndexBinder n name pos }
+        match b.outcomesRev.head? with
+        | some (.compiled _ _) => some { b with idx := c'.idx, outcomesRev := c'.outcomesRev, proofs := c'.proofs }
+        | _ => none) (some c)
+      (match c1 with
+      | some c1 =>
+        let r2 := compileOneWith true envs c1 { s with toks := toks }
+        (match r2.outcomesRev.head? with
+        | some (.compiled _ _) => r2
+        | _ => r)
+      | none => r)
+    | _, _ => r
+  let r := rect isTyName (rect (fun k => isTyName k || (scopeOf k).isNone) r)
   -- (`$G/N$`: the sentence is about a group with a surjective homomorphism from `G` whose
   -- kernel is `N`, which the result binds from here on; of rings in the same way. The
   -- binder is read as a sentence of its own before this one, and leaves no outcome)

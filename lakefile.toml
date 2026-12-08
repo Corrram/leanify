@@ -1953,6 +1953,48 @@ name = "GapRoundFourB5"
 srcDir = "tests"
 globs = ["GapRoundFourB5.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round five, batch N.
+name = "GapMoreBinders1"
+srcDir = "tests"
+globs = ["GapMoreBinders1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round five, batch N.
+name = "GapMoreBinders2"
+srcDir = "tests"
+globs = ["GapMoreBinders2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Tuples and matrices indexed by numbers or over fixed number types.
+name = "GapTuplesMatrices1"
+srcDir = "tests"
+globs = ["GapTuplesMatrices1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Tuples and matrices indexed by numbers or over fixed number types.
+name = "GapTuplesMatrices2"
+srcDir = "tests"
+globs = ["GapTuplesMatrices2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Tuples and matrices indexed by numbers or over fixed number types.
+name = "GapTuplesMatrices3"
+srcDir = "tests"
+globs = ["GapTuplesMatrices3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families of types.
+name = "GapDependentFamilies1"
+srcDir = "tests"
+globs = ["GapDependentFamilies1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families of types.
+name = "GapDependentFamilies2"
+srcDir = "tests"
+globs = ["GapDependentFamilies2.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

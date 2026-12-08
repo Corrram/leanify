@@ -965,6 +965,19 @@ def ensureMaps (t : Ty) : M Unit := do
   -- (a map and a matrix: the entries about a matrix that name a map of its coefficients or of
   -- its indices, with each other type as the third, `Vocab.pairMapsAt`)
   let V := V.pairMapsAt classes a b (List.range classes.length)
+  -- (entries of four types, `Vocab.foursAt`: two maps between four types that the article
+  -- binds, `$f\colon X\to Y$` and `$g\colon Z\to W$`, in both orders; and two maps from one
+  -- type into two types over the same scalars, with the scalars as the fourth,
+  -- `$m\colon I\to M$` and `$n\colon I\to N$` for two modules over `R`)
+  let isT (u : Ty) : Bool := match u with | .tvar _ => true | _ => false
+  let two : List (List Ty) := if a == b then [] else (st.tyMaps.flatMap fun e =>
+    let c := e.2.1
+    let d := e.2.2
+    if isT c && c != a && c != b && d != a && d != b && c != d then [[c, d, a, b], [a, b, c, d]] else []).eraseDups
+  let withScalars : List (List Ty) := others.flatMap fun c =>
+    ((scalars b).filter fun s => (scalars c).contains s && s != a && s != b && s != c).flatMap fun s =>
+      [[a, b, c, s], [a, c, b, s]]
+  let V := V.foursAt classes (two ++ withScalars)
   set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
 
 /-- A family of maps from `a` to `b` indexed by `i` is read (`Let $(f_i)_{i\in I}$ be a family
@@ -981,7 +994,28 @@ def ensureMapFamily (i a b : Ty) : M Unit := do
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
   let V := st.vocab
   let V := V.instancesFor [i, a, b] (V.classesAt classes i ++ V.classesAt classes a ++ V.classesAt classes b)
+  -- (a family of maps between types over the same scalars as its indices, a map of two
+  -- arguments `E → F → G` of three modules over `R`: the entries of four types about it are
+  -- read with the scalars as the fourth, `Vocab.foursAt`)
+  let scalars (t : Ty) : List Ty := (V.classesAt classes t).filterMap fun c => match c.conApp with
+    | some (k, [s, _]) => if ((V.tycons[k]?).map (·.args)) == some [.par 1] then some s else none
+    | _ => none
+  let ss := ((scalars i).filter fun s => (scalars a).contains s && (scalars b).contains s &&
+    s != i && s != a && s != b).eraseDups
+  let V := V.foursAt classes (ss.map fun s => [i, a, b, s])
   set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, Ty.fn i a, b)], vocab := V }
+
+/-- A type `t` is bound with a class that names two other types (`SlashAction β G α`, said `over
+$G$ and over $W$`): the entries of the vocabulary written for three types are read at the
+type, the first of the other two and the second, `[t, s, w]`, from here on (once). -/
+def ensureOverTwo (t s w : Ty) : M Unit := do
+  let st ← get
+  let mark : Ty := .fn t (.fn s w)
+  if st.tyMaps.any fun e => e.2.1 == mark && e.2.2 == Ty.prop then return
+  let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+  let V := st.vocab
+  let V := V.instancesFor [t, s, w] (V.classesAt classes t ++ V.classesAt classes s ++ V.classesAt classes w)
+  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, mark, Ty.prop)], vocab := V }
 
 /-- The section of a convention of the running text that holds to the end of the article
 (`Throughout, $K$ denotes a field.`): every section. -/
@@ -5688,6 +5722,21 @@ where
               if a == sty then applyAll hd hty hdoms [(s, sty)] else pure (hd, hty)
             | _, _ => pure (hd, hty)
         | none =>
+        -- `M_i` for a type `M` of the article that is fibred over the type of the index `i`
+        -- (`Let $(M_i)_{i\in I}$ be a family of additive commutative monoids`): the set of the
+        -- elements of `M` over `i`, by the notion `the fibre of … over …` that the vocabulary
+        -- has at the two types (read only where the symbol had no meaning)
+        if let some (_, .kind k) := lookupLocal sc key then
+          if (← lookupFam key).isNone then
+            let stI ← get
+            match ← tryCatch (some <$> term f sc none i) (fun _ => do set stI; pure none) with
+            | some (ti, tty) =>
+              let sty : Ty := .fn (.tvar k) .prop
+              let ph : Phrase := [.w w!"fibre", .w w!"of", .v, .w w!"over", .v]
+              match stI.vocab.notions.find? (fun n => n.name == ph && n.ty == .fn sty (.fn tty sty)) with
+              | some n => return (.app (.app n.value (.lam (.tvar k) .tt .tt)) ti, sty)
+              | none => set stI
+            | none => pure ()
         let sign := match i with | .id [c] => c == 43 || c == 45 || c == 42 | _ => false
         if sign then fail E.undefined ((symKey m).getD key)
         let (h, g) ← liftO (← lookupFam key) E.undefined key

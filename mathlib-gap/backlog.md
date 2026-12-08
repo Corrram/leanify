@@ -595,3 +595,146 @@ Not read (diagnosed, not done):
   (a class with `pairs := true`, `args := [.par 1]`, a noun with `arg` and `arg2`), not tried.
 - when the open segment is closed, nothing has to be done for the entries without a type: the
   lists are filters of `Segments.mods` and `Segments.notions`.
+
+
+# Round 5, batch N (2026-12-08): entries of four types, a class naming two other types, products in entries, more binders
+
+Read now (tests/GapMoreBinders1 … 3):
+- An entry of four types (`par 3`) is read at a quadruple in three cases (`Vocab.foursAt`, called from
+  `Elab.ensureMaps` and `Elab.ensureMapFamily`; only the entries in which `par 3` occurs are looked at):
+  two maps between four different types, `$f\colon X\to Y$` and `$g\colon Z\to W$`, at `[X, Y, Z, W]` and
+  `[Z, W, X, Y]` (a relation from `X` to `Z` and a family of subsets are maps here: `the pushforward
+  relation of $R$ along $f$ and $g$`, `relation-lifting to $g$ under $R$ and $S$`, `$B$ is scalar-graded
+  under $A$`, `bracket-graded under`, `module-filtration-forming over $D$ along $A$ and $B$`); two maps
+  from one type into two types over the same scalars, at `[I, M, N, R]` (`$m$ is trivially vanishing
+  against $n$`); a family of maps whose indices, domain and target are over the same scalars, at
+  `[E, F, G, R]` (`$f$ is jointly bilinear`). The type order of the entry is the order of these lists.
+- A relation of four morphisms of a category is an entry of one type whose constant has the role
+  `indexed` (`SegA.indexed`, beside `SegA4.indexed`: the model check states such a constant without its
+  type, since its Lean meaning takes the objects as implicit arguments): `$i$ is lift-admitting against
+  $p$ along $f$ and $g$`, `$h$ is van-kampen-glued beside $i$ over $f$ and $g$`. The proof of the square
+  that Mathlib asks for is stated inside (`∃ sq : CommSq f i p g, sq.HasLift`).
+- One class that names two other types (`TyCon.args := [.par 2, .par 1]`, `SlashAction β G α`) is bound by
+  a noun over both: `Let $A$ be a slash-acted additive monoid over $G$ and over $W$.` (`Doc.kindPhrase?`:
+  the type after the first `over` is `par 1`, the one after the second `par 2`; for a class with `par 1`
+  alone the second `over` still says the same class over the other type). The entries of three types are
+  read at `[A, G, W]` (`Elab.ensureOverTwo`): `the slash of $a$ by $g$ in weight $k$`. What the class asks
+  of the other types (`argNeeds`) is not checked by the reader for such a class; Lean does.
+- A product of two types is a type of the article with the class `Pairs a b P` (class 133), so an entry
+  names it by that class in the needs of its constant: of two different factors at `[P, a, b]` (three
+  types; the projections are maps, so the triple is read where the product is written), of a product
+  `a × a` at `[P, a]`, of a map from `a × a` into a type over `a` at `[P, target, a]`. The wrapper takes
+  `[Pairs α β γ]` and goes through `fstOf`, `sndOf`, `pairOf`; in the Lean statement the type is `α × β`.
+  `box-adjacent to $q$ along $G$ and $H$`, `the game sum of $R$ and $S$`, `jordan-holder-isomorphic to`,
+  `a two-cocycle`, `the right product extension of $e$ at $a$`, `multicoequalizing for $u$ along $v$`,
+  `the picard iterate of $f$ along $\alpha$ from $s$ and $x$ at $t$` (a map of `\mathbb{R}\times E`).
+  A function of a type and the rational numbers is said of a map of `X\times\mathbb{R}`, at the rational
+  numbers (`rational-cdf-measurable`, `rational-stieltjes for $f$`).
+- `Let $(C_i)_{i\in I}$ be a family of sets of subsets of $X$.` (`Doc.nounPhrase`; the entries of two
+  types are read at the indices and `X`: `the union-intersection system of $C$ on $S$`), and
+  `Let $(f_n)_{n\ge0}$ be a sequence of maps from $X$ to $\mathbb{R}$.` or `… from $X$ to $Y$.` (a map of the
+  numbers into the maps, meant at the natural numbers: `the upcrossing strategy of $f$ …`, `the termwise
+  total of $p$ against $f$`).
+
+Not read (diagnosed, not done):
+- a graph, a matrix or a polynomial that a notion gives, bound by `Let` or put in a slot (`Let $K$ be the
+  box product of $G$ and $H$`, `adjacent to $q$ in the box product of …`): the box product is said by its
+  adjacency. A family whose letter is a command (`(\mathcal{A}_i)_{i\in I}`).
+- matrices indexed by a product (`Matrix.kronecker`, `blockDiagonal`, `blockDiag`, `vec`): the product
+  of two finite index sets has no `Fintype`/`DecidableEq` from its factors (`Elab.inducedOnProduct` has
+  no entry for them, and `Vocab.pairsAt` reads matrices only over a type with these classes), and the
+  entry is one of four types `[R, I, J, P]` that no map triggers.
+- `Algebra.IsPushout R S R' S'`: a relation of four types said of one type bound over three others with
+  two scalar towers; `Doc.kindRelation` reads one other type after the words, `Elab.typeRel` one type of
+  scalars.
+- `Module.Oriented R M ι`: the class is data (a chosen orientation) and nothing is said with it yet; it
+  could be bound as `SlashAction` is, through an abbreviation with `M` last.
+
+
+# Round 5, batch L (2026-12-08): families of types that are truly dependent
+
+Read now (tests/GapDependentFamilies1, 2), without a change of the type language (`Ty` has no type that depends on an element):
+- A family `(M_i)_{i∈I}` of types is ONE type of the article, the disjoint union `M` of the family, bound over the type `I` of the
+  indices by a class of the model, `Leanify.Types.TypeFamilyOf I M` (the family `fam : I → Type` and `equiv : M ≃ Σ i, fam i`).
+  Every family `A : I → Type` is an instance with `fam = A` by definition (`sigmaTypeFamily`), so a statement about every type with
+  the class is a statement about every family; nothing is restricted to families of subsets of one type. The structures at every
+  index (`∀ i, AddCommMonoid (A i)`: `AddCommMonoidFamilyOf`, `AddCommGroupFamilyOf`, `TopFamilyOf`, `RealModuleFamilyOf`,
+  `InnerProductFamilyOf`) and Mathlib's graded structures (`GMulOf` … `GCommRingOf`, `RiemannianBundleOf`: one field `str`) are
+  classes over `I` on `M`, so the reader binds them as any noun of types over another type: `Let $A$ be a type-graded semiring over
+  $I$.` The elements of `M` are Mathlib's homogeneous elements (`GradedMonoid A`), and the operations are those of `GradedMonoid A`
+  carried along `equiv` (`the graded product of $x$ and $y$`, `GradedMonoid.GMul.mul`).
+- `Let $(M_i)_{i\in I}$ be a family of additive commutative monoids.` (`Doc.nounPhrase`): where the words after `family of` with
+  `fibred` before them are the plural of a noun of types over another type (`fibred additive commutative monoids`), the binder is
+  that noun over the indices. `$M_i$` (`Elab.subTm`) is the notion `the fibre of $M$ over $i$` of the vocabulary at the two types,
+  read where the letter is a type and the symbol had no meaning. Both act only where a sentence was not read before.
+- A structure that names two families, or a family and another type (`GSMul A M`, `Gmodule A M`, `GAlgebra R A`, `FiberBundle F E`,
+  `VectorBundle ℝ F E`, `IsContinuousRiemannianBundle F E`), cannot be a class over one other type (`TyCon.args` has one `par 1`,
+  and the line of ModelsCheck for a class states it from the classes of the two types alone). It is a relation of types
+  (`kindRel … true` at `[P, Q, .par 2]`, the indices or the base as the third type, found as the type that the subject is over):
+  `$M$ is graded-modular under $A$`, `$E$ is fibre-bundled of fibre $F$`. A relation says that there IS such a structure
+  (`Nonempty`), so the operation of the structure (`GradedMonoid.GSMul.smul`, `FiberBundle.extend`) has no entry.
+- The topology of the total space of a bundle is the topology of the type `M`, carried to `Bundle.TotalSpace F E` along the
+  identification (`totalSpaceTopologyOf`); the vector bundles are over `ℝ`.
+- Two families from one index type, the second into a module over the ring of the first, are read at the triple (indices, module,
+  ring): `SetLike.GradedSMul` is `.constAt … [P, Q, .par 2]` with the family of the ring of the type `P ⟶ (.par 2 ⟶ .prop)`
+  (`$A$ is graded-acting on $B$`).
+
+Not read (diagnosed, not done):
+- `$M_i$` as the subject of a sentence (`$E_b$ is closed`: bind `the fibre of $E$ over $b$` first), a topology or an addition on
+  one member (the members are sets of elements of `M`, not types of the article: `$x+y$` for `$x,y\in M_i$` has no meaning).
+  This is what a type depending on an element (`Ty` with a term in it) would give; cost: `Ty` is `DecidableEq` data used by every
+  module, and a term in it needs de Bruijn shifting through `Ty.instPars`, `Tm.shift`, `Translate.tyExpr` and the audit.
+- The product `Π i, M i` as a type (sets of its subsets: `MeasureTheory.measurableCylinders`, `closedCompactCylinders`,
+  `squareCylinders`; maps on it: `DependsOn`; `Function.prod`). A single element is a map `$s\colon I\to M$` that is `choosing`.
+- A family indexed by the natural numbers (`PiNat.longestPrefix`, `shortestPrefixDiff`): the indices are a type of the article.
+- Two families with two index types and an action of the one on the other (`VAdd ιA ιM`: four types), the general form of
+  `GSMul`, `GMulAction`, `Gmodule`, `SetLike.GradedSMul`, `SetLike.GradedBracket`, `IsModuleFiltration`; a map between two spaces
+  with a family (`Topology.ContinuousGeneratedBy`: four types); vector bundles over a field of the article (four types).
+
+
+
+# Round 5, batch M (2026-12-08): tuples and matrices indexed by numbers or over fixed number types
+
+Read now (tests/GapTuplesMatrices1 … 3, the third with `vocab={types,complex}`):
+- A matrix that is not square is a family of maps: `Let $A$ be an $I\times J$ matrix over $R$.` is
+  read as `a family of maps from $J$ to $R$ indexed by $I$` (type `I → J → R`, which is Mathlib's
+  `Matrix I J R`; `Doc.Notation.matrixRect`, tried only where the sentence is not read otherwise). A
+  side that is a number is the finite index set with that many elements that `an $n\times n$ matrix
+  over $R$` binds (`\@I…`; `Doc.nounPhrase` takes such a name after `from` and `indexed by`). Over
+  `\mathbb{R}` the matrix is a family too, also with equal sides. The entries about it are written
+  for three types `[P, Q, .par 2]` (rows, columns, entries) with the type `P ⟶ Q ⟶ .par 2`
+  (`Elab.ensureMapFamily`), over the numbers for two (`P ⟶ Q ⟶ .real` at `[P, Q]`) or one
+  (`P ⟶ P ⟶ .real`). `Let $B$ be the NOTION` of such a type is read (the entries are equal).
+- Mathlib's matrices indexed by `Fin n` are said of a finite totally ordered index set, along the
+  increasing bijection `Fintype.orderIsoFinOfCardEq` (`Matrix.vandermonde`, `projVandermonde`,
+  `rectVandermonde`; `Polynomial.sylvester`, `sylvesterDeriv` where the set has the right number of
+  elements, the zero matrix otherwise). The needs are `[cls 11, cls 182 Q, cls 34 Q]`: the decidable
+  equality is the one of the order (a wrapper with `DecidableEq` and `LinearOrder` fails the linter).
+- Matrices over `ℤ` and `ℚ` are real matrices with such entries: the entry says that a matrix of
+  integers (rationals) with these entries exists and has the property (`Matrix.IsFiniteCartan`,
+  `IsSimplyLaced`), or takes the notion of it and `0` otherwise (`Matrix.den`, `Matrix.num`).
+- Tuples `Fin n → ℕ` are maps of a finite index set into the numbers; a finite set of tuples of
+  Mathlib is a property of such a map, along `Fintype.equivFin` (`Finset.Nat.antidiagonalTuple`,
+  `Nat.finMulAntidiag`, `Behrend.box`, `Behrend.sphere`: all invariant under permutations of the
+  indices). A function of the tuples `Fin 2 → D` is a family of maps of `D` indexed by `D`
+  (`Function.HasMaxCutPropertyAt`). `torusMap` is said coordinate by coordinate.
+- A noun of the segments without a type parameter is read as it stands (`Segments.closedNouns`):
+  `a complex-coefficient polynomial` is a `Polynomial ℂ` (`the mahler measure of $p$`). `complex
+  polynomial` is the field `complex`'s noun (a polynomial function), so the two fields together
+  would give it two meanings.
+- A sequence of digits `ℕ → Fin b` is a sequence of numbers taken modulo `b` (`Real.ofDigits`).
+
+Not read (diagnosed, not done):
+- a map on tuples, `f : (I → ℂ) → E` (`torusIntegral`, `TorusIntegrable`): `\mathbb{C}^I` is no
+  domain of a signature, and the noun `map` has no instance at a type of maps; `Doc.domainOf` and
+  `instancesFor` would have to take function types as types of the article.
+- matrices indexed by a product of index sets (`Matrix.kronecker`, `kroneckerMap`, `vec`,
+  `blockDiagonal`, `blockDiag`): two or three index types, the ring and the product types are four
+  or more types (`Elab.ensureMaps` reads pairs and triples), and a product type is bound by the
+  reader with a class of three types of its own.
+- `Let $A$ and $B$ be $I\times J$ matrices over $R$.`, `for every $I\times J$ matrix $A$ over $R$`;
+  a square matrix over `\mathbb{R}` as a `SqMatrix` (determinant, trace of a real matrix: `ℝ` is no
+  type of a pair of `pairsAt`); a polynomial over `ℤ` as an object (the entry `unit trinomial` is
+  said of a polynomial over a ring that is the image of one over `ℤ`).
+- the product and the transpose of matrices that are not square have no entries yet (they are
+  entries of three and four types: `(P ⟶ Q ⟶ Z) ⟶ Q ⟶ P ⟶ Z` is readable, the product is not).

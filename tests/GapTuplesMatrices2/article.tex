@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rectangular matrices as families of maps indexed by two types, matrices indexed by a finite totally ordered set in place of Fin n (Vandermonde, Sylvester), matrices over the integers and the rationals as real matrices, tuples as maps of a finite index set, digit sequences, complex polynomials.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tuples and matrices indexed by numbers or over fixed number types}
+
+\begin{lemma}\label{ofdigitsterm}
+Let $d\colon\mathbb{N}\to\mathbb{R}$ be a map and let $b\ge2$ be an integer. Let $n\ge0$ be an integer and let $x$ be the positional term of $d$ in base $b$ of index $n$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{realdigit}
+Let $x$ be a real number, let $b\ge2$ be an integer and let $n\ge0$ be an integer. Let $y$ be the positional digit of $x$ in base $b$ of index $n$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{holdertriple}
+Let $p$, $q$ and $r$ be real numbers. If $p$ is hölder-conjugate to $q$ for the exponent $r$, then $0<p$.
+\end{lemma}
+
+\begin{lemma}\label{unittrinomial}
+Let $R$ be a ring and let $p$ be a polynomial over $R$. If $p$ is a unit trinomial, then $p$ is a unit trinomial.
+\end{lemma}
+
+\end{document}

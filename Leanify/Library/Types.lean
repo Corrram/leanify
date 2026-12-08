@@ -5284,7 +5284,24 @@ def classes : List TyCon := [
   { name := w!"Krasner", lean := w!"IsKrasner", args := [.par 1], needs := [39, 37], argNeeds := [12], prop := true },  -- K0 + 90
   { name := w!"rational scalars", lean := w!"Leanify.Types.RatModuleOf", needs := [10] },  -- K0 + 91
   { name := w!"smoothly compatible diffeology", lean := w!"Diffeology.IsContDiffCompatible", needs := [26, 27, SegF3.K0 + 16], prop := true },  -- K0 + 92
-  { name := w!"d-topology", lean := w!"Diffeology.IsDTopologyCompatible", needs := [13, SegF3.K0 + 16], prop := true }  -- K0 + 93
+  { name := w!"d-topology", lean := w!"Diffeology.IsDTopologyCompatible", needs := [13, SegF3.K0 + 16], prop := true },  -- K0 + 93
+  { name := w!"slash action", lean := w!"SlashAction", args := [.par 2, .par 1], needs := [167], argNeeds := [3] },  -- K0 + 94
+  { name := w!"fibred set", lean := w!"Leanify.Types.TypeFamilyOf", args := [.par 1] },  -- K0 + 95
+  { name := w!"fibrewise additive commutative monoid", lean := w!"Leanify.Types.AddCommMonoidFamilyOf", args := [.par 1], needs := [K0 + 95] },  -- K0 + 96
+  { name := w!"fibrewise additive abelian group", lean := w!"Leanify.Types.AddCommGroupFamilyOf", args := [.par 1], needs := [K0 + 95], gives := [K0 + 96] },  -- K0 + 97
+  { name := w!"fibrewise topology", lean := w!"Leanify.Types.TopFamilyOf", args := [.par 1], needs := [K0 + 95] },  -- K0 + 98
+  { name := w!"fibrewise real module", lean := w!"Leanify.Types.RealModuleFamilyOf", args := [.par 1], needs := [K0 + 95, K0 + 96] },  -- K0 + 99
+  { name := w!"type-graded multiplication", lean := w!"Leanify.Types.GMulOf", args := [.par 1], needs := [K0 + 95], argNeeds := [6] },  -- K0 + 100
+  { name := w!"type-graded one", lean := w!"Leanify.Types.GOneOf", args := [.par 1], needs := [K0 + 95], argNeeds := [7] },  -- K0 + 101
+  { name := w!"type-graded monoid", lean := w!"Leanify.Types.GMonoidOf", args := [.par 1], needs := [K0 + 95], argNeeds := [167], gives := [K0 + 100, K0 + 101] },  -- K0 + 102
+  { name := w!"type-graded commutative monoid", lean := w!"Leanify.Types.GCommMonoidOf", args := [.par 1], needs := [K0 + 95], argNeeds := [169], gives := [K0 + 102] },  -- K0 + 103
+  { name := w!"type-graded distributive multiplication", lean := w!"Leanify.Types.GNonUnitalNonAssocSemiringOf", args := [.par 1], needs := [K0 + 95, K0 + 96], argNeeds := [6], gives := [K0 + 100] },  -- K0 + 104
+  { name := w!"type-graded semiring", lean := w!"Leanify.Types.GSemiringOf", args := [.par 1], needs := [K0 + 95, K0 + 96], argNeeds := [167], gives := [K0 + 104, K0 + 102] },  -- K0 + 105
+  { name := w!"type-graded commutative semiring", lean := w!"Leanify.Types.GCommSemiringOf", args := [.par 1], needs := [K0 + 95, K0 + 96], argNeeds := [169], gives := [K0 + 105, K0 + 103] },  -- K0 + 106
+  { name := w!"type-graded ring", lean := w!"Leanify.Types.GRingOf", args := [.par 1], needs := [K0 + 95, K0 + 97], argNeeds := [167], gives := [K0 + 105] },  -- K0 + 107
+  { name := w!"type-graded commutative ring", lean := w!"Leanify.Types.GCommRingOf", args := [.par 1], needs := [K0 + 95, K0 + 97], argNeeds := [169], gives := [K0 + 107, K0 + 106] },  -- K0 + 108
+  { name := w!"riemannian bundle metric", lean := w!"Leanify.Types.RiemannianBundleOf", args := [.par 1], needs := [K0 + 95, K0 + 98, K0 + 97, K0 + 99] },  -- K0 + 109
+  { name := w!"fibrewise inner product", lean := w!"Leanify.Types.InnerProductFamilyOf", args := [.par 1], needs := [K0 + 95] }  -- K0 + 110
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -5822,11 +5839,112 @@ def table6 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ .real ⟶ .real, w!"F_4", w!"Leanify.Types.cartanF4EntryOf", []),  -- C0 + 521
   (.real ⟶ .real ⟶ .real, w!"G_2", w!"Leanify.Types.cartanG2EntryOf", []),  -- C0 + 522
   (MAT ⟶ (P ⟶ .par 2) ⟶ .tapp (.tapp (.tcon 184) Q) (.par 2), w!"\\operatorname{map}", w!"Leanify.Types.matrixMapOf", []),  -- C0 + 523
-  (MAT ⟶ (.par 2 ⟶ Q) ⟶ .tapp (.tapp (.tcon 184) (.par 2)) P, w!"\\operatorname{submatrix}", w!"Leanify.Types.squareSubmatrixOf", [])  -- C0 + 524
+  (MAT ⟶ (.par 2 ⟶ Q) ⟶ .tapp (.tapp (.tcon 184) (.par 2)) P, w!"\\operatorname{submatrix}", w!"Leanify.Types.squareSubmatrixOf", []),  -- C0 + 524
+  ((P ⟶ .par 2 ⟶ .prop) ⟶ PQ ⟶ (.par 2 ⟶ .par 3) ⟶ Q ⟶ .par 3 ⟶ .prop, w!"\\operatorname{Map}", w!"Leanify.Types.relMapOf", []),  -- C0 + 525
+  ((P ⟶ .par 2 ⟶ .prop) ⟶ (Q ⟶ .par 3 ⟶ .prop) ⟶ PQ ⟶ (.par 2 ⟶ .par 3) ⟶ .prop, w!"\\operatorname{LiftFun}", w!"Leanify.Types.LiftFunOf", []),  -- C0 + 526
+  ((P ⟶ SQ) ⟶ (.par 2 ⟶ .par 3 ⟶ .prop) ⟶ .prop, w!"\\operatorname{GradedSMul}", w!"Leanify.Types.GradedSMulFam", [cls 167, cls 10 Q, clsOver (SegB1.K0 + 54) P (.par 2), cls 24 (.par 3), clsOver 35 Q (.par 3)]),  -- C0 + 527
+  ((P ⟶ SQ) ⟶ (.par 2 ⟶ .par 3 ⟶ .prop) ⟶ .prop, w!"\\operatorname{GradedBracket}", w!"Leanify.Types.GradedBracketFam", [cls 167, cls 96 Q, clsOver (SegB1.K0 + 54) P (.par 2), cls 24 (.par 3), clsOver (SegB1.K0 + 55) Q (.par 3)]),  -- C0 + 528
+  ((P ⟶ SQ) ⟶ (P ⟶ SQ) ⟶ (.par 2 ⟶ .par 3 ⟶ .prop) ⟶ (.par 2 ⟶ .par 3 ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsModuleFiltration}", w!"Leanify.Types.IsModuleFiltrationFam", [cls 167, cls 33, cls 10 Q, cls 33 (.par 2), clsOver (SegB1.K0 + 54) P (.par 2), cls 24 (.par 3), clsOver 35 Q (.par 3)]),  -- C0 + 529
+  (PQ ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{VanishesTrivially}", w!"Leanify.Types.VanishesTriviallyOf", [cls 182, cls 24 Q, cls 24 (.par 2), cls 11 (.par 3), clsOver 35 (.par 3) Q, clsOver 35 (.par 3) (.par 2)]),  -- C0 + 530
+  ((P ⟶ Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{IsBilinearMap}", w!"Leanify.Types.IsBilinearMapOf", [cls 24, cls 24 Q, cls 24 (.par 2), cls 11 (.par 3), clsOver 35 (.par 3) P, clsOver 35 (.par 3) Q, clsOver 35 (.par 3) (.par 2)]),  -- C0 + 531
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{HasLift}", w!"Leanify.Types.HasLiftOf", [cls (SegA4.K0 + 3)]),  -- C0 + 532
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{IsVanKampen}", w!"Leanify.Types.IsVanKampenOf", [cls (SegA4.K0 + 3)]),  -- C0 + 533
+  (.par 2 ⟶ Q ⟶ P ⟶ P, w!"\\operatorname{slash}", w!"Leanify.Types.slashOf", [cls 3 Q, cls 167, .tapp (.tapp (.tapp (.tcon (K0 + 94)) (.par 2)) Q) P]),  -- C0 + 534
+  (cls 181 Q ⟶ cls 181 (.par 2) ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{boxProd}", w!"Leanify.Types.boxAdjOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P]),  -- C0 + 535
+  ((Q ⟶ Q ⟶ .prop) ⟶ (.par 2 ⟶ .par 2 ⟶ .prop) ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{GameAdd}", w!"Leanify.Types.gameAddOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P]),  -- C0 + 536
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{Iso}", w!"Leanify.Types.jordanHolderIsoOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (Q)) P, cls 81 Q, cls (SegA2.K0 + 8) Q]),  -- C0 + 537
+  (PQ ⟶ .prop, w!"\\operatorname{IsCocycle_2}", w!"Leanify.Types.IsCocycle2Of", [.tapp (.tapp (.tapp (.tcon 133) (.par 2)) (.par 2)) P, cls 4 (.par 2), cls 24 Q, clsOver 178 (.par 2) Q]),  -- C0 + 538
+  (PQ ⟶ .prop, w!"\\operatorname{IsCoboundary_2}", w!"Leanify.Types.IsCoboundary2Of", [.tapp (.tapp (.tapp (.tcon 133) (.par 2)) (.par 2)) P, cls 4 (.par 2), cls 24 Q, clsOver 178 (.par 2) Q]),  -- C0 + 539
+  (PQ ⟶ .prop, w!"\\operatorname{IsMulCocycle_2}", w!"Leanify.Types.IsMulCocycle2Of", [.tapp (.tapp (.tapp (.tcon 133) (.par 2)) (.par 2)) P, cls 4 (.par 2), cls 5 Q, clsOver 178 (.par 2) Q]),  -- C0 + 540
+  (PQ ⟶ .prop, w!"\\operatorname{IsMulCoboundary_2}", w!"Leanify.Types.IsMulCoboundary2Of", [.tapp (.tapp (.tapp (.tcon 133) (.par 2)) (.par 2)) P, cls 4 (.par 2), cls 5 Q, clsOver 178 (.par 2) Q]),  -- C0 + 541
+  (Q ⟶ (.par 2 ⟶ .par 2) ⟶ P ⟶ P, w!"\\operatorname{prodExtendRight}", w!"Leanify.Types.prodExtendRightOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P]),  -- C0 + 542
+  (.par 2 ⟶ (Q ⟶ .par 2) ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{MulticoequalizerDiagram}", w!"Leanify.Types.MulticoequalizerDiagramOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (Q)) P, cls 83 (.par 2)]),  -- C0 + 543
+  ((P ⟶ SQ ⟶ .prop) ⟶ SP ⟶ SQ ⟶ .prop, w!"\\operatorname{piiUnionInter}", w!"Leanify.Types.piiUnionInterOf", []),  -- C0 + 544
+  (.real ⟶ .real ⟶ (.real ⟶ P ⟶ .real) ⟶ .real ⟶ .real ⟶ P ⟶ .real, w!"\\operatorname{upcrossingStrat}", w!"Leanify.Types.upcrossingStratOf", []),  -- C0 + 545
+  ((P ⟶ .real) ⟶ .prop, w!"\\operatorname{IsMeasurableRatCDF}", w!"Leanify.Types.IsMeasurableRatCDFOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.real)) P, cls 85 Q]),  -- C0 + 546
+  ((P ⟶ .real) ⟶ Q ⟶ .prop, w!"\\operatorname{IsRatStieltjesPoint}", w!"Leanify.Types.IsRatStieltjesPointOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.real)) P]),  -- C0 + 547
+  ((.real ⟶ .real) ⟶ .real, w!"\\operatorname{linearGrowthInf}", w!"Leanify.Types.linearGrowthInfOf", []),  -- C0 + 548
+  ((.real ⟶ .real) ⟶ .real, w!"\\operatorname{linearGrowthSup}", w!"Leanify.Types.linearGrowthSupOf", []),  -- C0 + 549
+  (POL ⟶ (.real ⟶ P ⟶ Q) ⟶ Q, w!"\\operatorname{sum}", w!"Leanify.Types.polySumOf", [cls 10, cls 24 Q]),  -- C0 + 550
+  ((P ⟶ Q) ⟶ .real ⟶ Q ⟶ (.real ⟶ Q) ⟶ .real ⟶ Q, w!"\\operatorname{picard}", w!"Leanify.Types.picardOf", [.tapp (.tapp (.tapp (.tcon 133) (.real)) (Q)) P, cls 26 Q, clsR 27 Q]),  -- C0 + 551
+  ((.real ⟶ P) ⟶ .real ⟶ .real ⟶ .prop, w!"\\operatorname{AbsolutelyContinuousOnInterval}", w!"Leanify.Types.AbsolutelyContinuousOnIntervalOf", [cls 197]),  -- C0 + 552
+  (MAT ⟶ .prop, w!"\\operatorname{IsIndecomposable}", w!"Leanify.Types.IsIndecomposableMat", [cls 7]),  -- C0 + 553
+  ((Q ⟶ .par 2) ⟶ P ⟶ Q ⟶ .par 2, w!"\\operatorname{replicateRow}", w!"Leanify.Types.replicateRowOf", []),  -- C0 + 554
+  ((P ⟶ .par 2) ⟶ P ⟶ Q ⟶ .par 2, w!"\\operatorname{replicateCol}", w!"Leanify.Types.replicateColOf", []),  -- C0 + 555
+  ((P ⟶ .par 2) ⟶ (P ⟶ .par 2) ⟶ P ⟶ Q ⟶ .par 2, w!"\\operatorname{rectVandermonde}", w!"Leanify.Types.rectVandermondeOf", [cls 182 Q, cls 34 Q, cls 11 (.par 2)]),  -- C0 + 556
+  ((Q ⟶ P) ⟶ MAT, w!"\\operatorname{vandermonde}", w!"Leanify.Types.vandermondeOf", [cls 11, cls 182 Q, cls 34 Q]),  -- C0 + 557
+  ((Q ⟶ P) ⟶ (Q ⟶ P) ⟶ MAT, w!"\\operatorname{projVandermonde}", w!"Leanify.Types.projVandermondeOf", [cls 11, cls 182 Q, cls 34 Q]),  -- C0 + 558
+  (POL ⟶ POL ⟶ .real ⟶ .real ⟶ MAT, w!"\\operatorname{sylvester}", w!"Leanify.Types.sylvesterOf", [cls 10, cls 182 Q, cls 34 Q]),  -- C0 + 559
+  (POL ⟶ MAT, w!"\\operatorname{sylvesterDeriv}", w!"Leanify.Types.sylvesterDerivOf", [cls 10, cls 182 Q, cls 34 Q]),  -- C0 + 560
+  (MAT ⟶ .prop, w!"\\operatorname{Indecomposable}", w!"Leanify.Types.IsIndecomposableMatB", [cls 7]),  -- C0 + 561
+  (MAT ⟶ (.real ⟶ .real) ⟶ MAT, w!"\\operatorname{cfc}", w!"Leanify.Types.hermitianCfcOf", [cls 38, cls 182 Q, cls 183 Q]),  -- C0 + 562
+  ((P ⟶ P ⟶ .real) ⟶ .prop, w!"\\operatorname{FiniteCartan}", w!"Leanify.Types.IsFiniteCartanOf", [cls 182, cls 183]),  -- C0 + 563
+  ((P ⟶ P ⟶ .real) ⟶ .prop, w!"\\operatorname{SimplyLaced}", w!"Leanify.Types.IsSimplyLacedOf", []),  -- C0 + 564
+  ((P ⟶ Q ⟶ .real) ⟶ .real, w!"\\operatorname{den}", w!"Leanify.Types.matDenOf", [cls 182, cls 182 Q]),  -- C0 + 565
+  ((P ⟶ Q ⟶ .real) ⟶ P ⟶ Q ⟶ .real, w!"\\operatorname{num}", w!"Leanify.Types.matNumOf", [cls 182, cls 182 Q]),  -- C0 + 566
+  ((P ⟶ .real) ⟶ .real ⟶ .prop, w!"\\operatorname{antidiagonalTuple}", w!"Leanify.Types.IsAntidiagTupleOf", [cls 182]),  -- C0 + 567
+  ((P ⟶ .real) ⟶ .real ⟶ .prop, w!"\\operatorname{finMulAntidiag}", w!"Leanify.Types.IsMulAntidiagTupleOf", [cls 182]),  -- C0 + 568
+  ((P ⟶ .real) ⟶ .real ⟶ .prop, w!"\\operatorname{box}", w!"Leanify.Types.IsInBehrendBoxOf", [cls 182]),  -- C0 + 569
+  ((P ⟶ .real) ⟶ .real ⟶ .real ⟶ .prop, w!"\\operatorname{sphere}", w!"Leanify.Types.IsOnBehrendSphereOf", [cls 182]),  -- C0 + 570
+  ((P ⟶ P ⟶ Q) ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{MaxCutAt}", w!"Leanify.Types.HasMaxCutPropertyAtOf", [cls 33 Q]),  -- C0 + 571
+  ((P ⟶ P ⟶ Q) ⟶ .prop, w!"\\operatorname{MaxCut}", w!"Leanify.Types.HasMaxCutPropertyOf", [cls 33 Q]),  -- C0 + 572
+  ((.real ⟶ .real) ⟶ .real ⟶ .real, w!"\\operatorname{ofDigits}", w!"Leanify.Types.ofDigitsOf", []),  -- C0 + 573
+  ((.real ⟶ .real) ⟶ .real ⟶ .real ⟶ .real, w!"\\operatorname{ofDigitsTerm}", w!"Leanify.Types.ofDigitsTermOf", []),  -- C0 + 574
+  (.real ⟶ .real ⟶ .real ⟶ .real, w!"\\operatorname{digits}", w!"Leanify.Types.realDigitOf", []),  -- C0 + 575
+  (.real ⟶ .real ⟶ .real ⟶ .prop, w!"\\operatorname{HolderTriple}", w!"Leanify.Types.IsHolderTripleOf", []),  -- C0 + 576
+  (POL ⟶ .prop, w!"\\operatorname{UnitTrinomial}", w!"Leanify.Types.IsUnitTrinomialOf", [cls 10]),  -- C0 + 577
+  ((cls 180 C) ⟶ .real, w!"\\operatorname{M}", w!"Leanify.Types.mahlerMeasureOf", []),  -- C0 + 578
+  ((cls 180 C) ⟶ .real, w!"\\operatorname{m}", w!"Leanify.Types.logMahlerMeasureOf", []),  -- C0 + 579
+  ((cls 180 C) ⟶ C ⟶ C ⟶ .real, w!"\\operatorname{derivRootWeight}", w!"Leanify.Types.derivRootWeightOf", []),  -- C0 + 580
+  ((P ⟶ C) ⟶ (P ⟶ .real) ⟶ (P ⟶ .real) ⟶ P ⟶ C, w!"\\operatorname{torusMap}", w!"Leanify.Types.torusMapOf", [cls 182]),  -- C0 + 581
+  (P ⟶ Q, w!"\\operatorname{idx}", w!"Leanify.Types.fibreIndexOf", [clsOver (K0 + 95) Q]),  -- C0 + 582
+  (SP ⟶ Q ⟶ SP, w!"\\operatorname{fibre}", w!"Leanify.Types.fibreSetOf", [clsOver (K0 + 95) Q]),  -- C0 + 583
+  (P ⟶ P ⟶ P, w!"\\operatorname{gmul}", w!"Leanify.Types.gMulOf", [cls 6 Q, clsOver (K0 + 95) Q, clsOver (K0 + 100) Q]),  -- C0 + 584
+  (SP ⟶ P, w!"\\operatorname{gone}", w!"Leanify.Types.gOneOf", [cls 7 Q, clsOver (K0 + 95) Q, clsOver (K0 + 101) Q]),  -- C0 + 585
+  (P ⟶ .real ⟶ P, w!"\\operatorname{gnpow}", w!"Leanify.Types.gNPowOf", [cls 167 Q, clsOver (K0 + 95) Q, clsOver (K0 + 102) Q]),  -- C0 + 586
+  (.real ⟶ SP ⟶ P, w!"\\operatorname{gnatCast}", w!"Leanify.Types.gNatCastOf", [cls 167 Q, clsOver (K0 + 95) Q, clsOver (K0 + 96) Q, clsOver (K0 + 105) Q]),  -- C0 + 587
+  (.real ⟶ SP ⟶ P, w!"\\operatorname{gintCast}", w!"Leanify.Types.gIntCastOf", [cls 167 Q, clsOver (K0 + 95) Q, clsOver (K0 + 97) Q, clsOver (K0 + 107) Q]),  -- C0 + 588
+  (.prop, w!"\\operatorname{GSMul}", w!"Leanify.Types.HasGSMulOf", [cls 6 (.par 2), clsOver (K0 + 95) (.par 2), clsOver (K0 + 95) (.par 2) Q]),  -- C0 + 589
+  (.prop, w!"\\operatorname{GMulAction}", w!"Leanify.Types.HasGMulActionOf", [cls 167 (.par 2), clsOver (K0 + 95) (.par 2), clsOver (K0 + 95) (.par 2) Q, clsOver (K0 + 102) (.par 2) Q]),  -- C0 + 590
+  (.prop, w!"\\operatorname{GAlgebra}", w!"Leanify.Types.HasGAlgebraOf", [cls 167 (.par 2), cls 143 Q, clsOver (K0 + 95) (.par 2), clsOver (K0 + 96) (.par 2), clsOver (K0 + 105) (.par 2)]),  -- C0 + 591
+  (.prop, w!"\\operatorname{FiberBundle}", w!"Leanify.Types.IsFiberBundleOf", [cls 13, cls 13 Q, cls 13 (.par 2), clsOver (K0 + 95) (.par 2), clsOver (K0 + 98) (.par 2)]),  -- C0 + 592
+  (.prop, w!"\\operatorname{VectorBundle}", w!"Leanify.Types.IsVectorBundleOf", [cls 13, cls 26 Q, clsR 27 Q, cls 13 (.par 2), clsOver (K0 + 95) (.par 2), clsOver (K0 + 98) (.par 2), clsOver (K0 + 96) (.par 2), clsOver (K0 + 99) (.par 2)]),  -- C0 + 593
+  (.prop, w!"\\operatorname{IsGeneratedBy}", w!"Leanify.Types.IsGeneratedByFamilyOf", [clsOver (K0 + 95) (.par 2), clsOver (K0 + 98) (.par 2), cls 13 Q]),  -- C0 + 594
+  (.prop, w!"\\operatorname{GdistribMulAction}", w!"Leanify.Types.HasGDistribMulActionOf", [cls 167 (.par 2), clsOver (K0 + 95) (.par 2), clsOver (K0 + 96) (.par 2), clsOver (K0 + 95) (.par 2) Q, clsOver (K0 + 102) (.par 2) Q]),  -- C0 + 595
+  (.prop, w!"\\operatorname{Gmodule}", w!"Leanify.Types.HasGModuleOf", [cls 167 (.par 2), clsOver (K0 + 95) (.par 2), clsOver (K0 + 96) (.par 2), clsOver (K0 + 95) (.par 2) Q, clsOver (K0 + 96) (.par 2) Q, clsOver (K0 + 105) (.par 2) Q]),  -- C0 + 596
+  (.prop, w!"\\operatorname{IsContinuousRiemannianBundle}", w!"Leanify.Types.IsContinuousRiemannianBundleOf", [cls 13, cls 26 Q, clsR 27 Q, cls 13 (.par 2), clsOver (K0 + 95) (.par 2), clsOver (K0 + 110) (.par 2)]),  -- C0 + 597
+  (PQ ⟶ .prop, w!"\\operatorname{IsSection}", w!"Leanify.Types.IsFamilySectionOf", [clsOver (K0 + 95) P Q]),  -- C0 + 598
+  ((P ⟶ (.par 2 ⟶ .prop)) ⟶ (P ⟶ SQ) ⟶ .prop, w!"\\operatorname{GradedSMul}", w!"Leanify.Types.GradedSMulFamB", [cls 167, cls 24 Q, cls 10 (.par 2), clsOver 35 (.par 2) Q])  -- C0 + 599
 ]
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6
+-- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
+-- category, whose Lean meanings take the objects of their arguments as implicit arguments
+-- (`SegA4.indexed`)
+def indexed : List Nat := [
+  C0 + 532,
+  C0 + 533
+]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kindOver phrase!"fibred set" phrase!"fibred sets" [clsOver (K0 + 95) Q] "over a set `I` of the article, also bound as `Let $(M_i)_{i\\in I}$ be a family of sets.`: a family of types indexed by `I`, given as one type, the disjoint union of the family (the type of the pairs of an index `i` and an element of `M_i`; `$M_i$` is the set of its elements over `i`). A statement about every such type is one about every family of types `A : I → Type` (Lean `Leanify.Types.TypeFamilyOf`, with `Σ i, A i` as the type)",
+  kindOver phrase!"fibred additive commutative monoid" phrase!"fibred additive commutative monoids" [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q] "over a set `I` of the article, also bound as `Let $(M_i)_{i\\in I}$ be a family of additive commutative monoids.`: a family of additive commutative monoids indexed by `I`, given as one type, the disjoint union of the family (the type of the pairs of an index `i` and an element of `M_i`; `$M_i$` is the set of its elements over `i`). (Mathlib `∀ i, AddCommMonoid (A i)`)",
+  kindOver phrase!"fibred additive abelian group" phrase!"fibred additive abelian groups" [clsOver (K0 + 95) Q, clsOver (K0 + 97) Q] "over a set `I` of the article, also bound as `Let $(M_i)_{i\\in I}$ be a family of additive abelian groups.`: a family of additive abelian groups indexed by `I`, given as one type, the disjoint union of the family (the type of the pairs of an index `i` and an element of `M_i`; `$M_i$` is the set of its elements over `i`). (Mathlib `∀ i, AddCommGroup (A i)`)",
+  kindOver phrase!"fibred topological space" phrase!"fibred topological spaces" [clsOver (K0 + 95) Q, clsOver (K0 + 98) Q] "over a set `I` of the article, also bound as `Let $(M_i)_{i\\in I}$ be a family of topological spaces.`: a family of topological spaces indexed by `I`, given as one type, the disjoint union of the family (the type of the pairs of an index `i` and an element of `M_i`; `$M_i$` is the set of its elements over `i`). (Mathlib `∀ i, TopologicalSpace (X i)`; the disjoint union itself has no topology here)",
+  kindOver phrase!"fibred real vector space" phrase!"fibred real vector spaces" [clsOver (K0 + 95) Q, clsOver (K0 + 97) Q, clsOver (K0 + 99) Q] "over a set `I` of the article, also bound as `Let $(M_i)_{i\\in I}$ be a family of real vector spaces.`: a family of real vector spaces indexed by `I`, given as one type, the disjoint union of the family (the type of the pairs of an index `i` and an element of `M_i`; `$M_i$` is the set of its elements over `i`). (Mathlib `∀ i, AddCommGroup (E i)`, `∀ i, Module ℝ (E i)`)",
+  kindOver phrase!"totally topologized fibred space" phrase!"totally topologized fibred spaces" [cls 13, clsOver (K0 + 95) Q, clsOver (K0 + 98) Q] "over a set `B` of the article: a family of topological spaces indexed by `B` (the fibres) whose disjoint union, the total space, is a topological space too; what a fibre bundle is a structure on (Mathlib `∀ b, TopologicalSpace (E b)`, `TopologicalSpace (Bundle.TotalSpace F E)`)",
+  kindOver phrase!"totally topologized fibred real vector space" phrase!"totally topologized fibred real vector spaces" [cls 13, clsOver (K0 + 95) Q, clsOver (K0 + 98) Q, clsOver (K0 + 97) Q, clsOver (K0 + 99) Q] "over a set `B` of the article: a family of real vector spaces with a topology each, indexed by `B`, whose disjoint union, the total space, is a topological space too; what a real vector bundle is a structure on",
+  kindOver phrase!"type-graded magma" phrase!"type-graded magmas" [clsOver (K0 + 95) Q, clsOver (K0 + 100) Q] "over a set with an addition `I` of the article: a family of types indexed by `I`, given as one type (the type of its homogeneous elements, Mathlib `GradedMonoid A`), with a multiplication `A_i → A_j → A_{i+j}` (Mathlib `GradedMonoid.GMul A`)",
+  kindOver phrase!"type-graded pointed set" phrase!"type-graded pointed sets" [clsOver (K0 + 95) Q, clsOver (K0 + 101) Q] "over a set with a zero `I` of the article: a family of types indexed by `I`, given as one type (the type of its homogeneous elements, Mathlib `GradedMonoid A`), with an element `1` of `A_0` (Mathlib `GradedMonoid.GOne A`)",
+  kindOver phrase!"type-graded monoid" phrase!"type-graded monoids" [clsOver (K0 + 95) Q, clsOver (K0 + 102) Q] "over an additive monoid `I` of the article: a family of types indexed by `I`, given as one type (the type of its homogeneous elements, Mathlib `GradedMonoid A`), with a multiplication `A_i → A_j → A_{i+j}` and a `1` in `A_0` for which the homogeneous elements are a monoid (Mathlib `GradedMonoid.GMonoid A`)",
+  kindOver phrase!"type-graded commutative monoid" phrase!"type-graded commutative monoids" [clsOver (K0 + 95) Q, clsOver (K0 + 103) Q] "over an additive commutative monoid `I` of the article: a family of types indexed by `I`, given as one type (the type of its homogeneous elements, Mathlib `GradedMonoid A`), with a multiplication `A_i → A_j → A_{i+j}` and a `1` in `A_0` for which the homogeneous elements are a commutative monoid (Mathlib `GradedMonoid.GCommMonoid A`)",
+  kindOver phrase!"type-graded distributive magma" phrase!"type-graded distributive magmas" [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q, clsOver (K0 + 104) Q] "over a set with an addition `I` of the article: a family of additive commutative monoids indexed by `I`, given as one type (the type of its homogeneous elements, Mathlib `GradedMonoid A`), with a multiplication `A_i → A_j → A_{i+j}` that is additive in each argument, which makes the direct sum a semiring without one and without associativity (Mathlib `DirectSum.GNonUnitalNonAssocSemiring A`)",
+  kindOver phrase!"type-graded semiring" phrase!"type-graded semirings" [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q, clsOver (K0 + 105) Q] "over an additive monoid `I` of the article: a family of additive commutative monoids indexed by `I`, given as one type (the type of its homogeneous elements, Mathlib `GradedMonoid A`), with a multiplication `A_i → A_j → A_{i+j}` that is additive in each argument, a `1` in `A_0` and the natural numbers in `A_0`, which make the direct sum a semiring (Mathlib `DirectSum.GSemiring A`)",
+  kindOver phrase!"type-graded commutative semiring" phrase!"type-graded commutative semirings" [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q, clsOver (K0 + 106) Q] "over an additive commutative monoid `I` of the article: a family of additive commutative monoids indexed by `I`, given as one type (the type of its homogeneous elements, Mathlib `GradedMonoid A`), with the structure of a type-graded semiring whose multiplication is commutative (Mathlib `DirectSum.GCommSemiring A`)",
+  kindOver phrase!"type-graded ring" phrase!"type-graded rings" [clsOver (K0 + 95) Q, clsOver (K0 + 97) Q, clsOver (K0 + 107) Q] "over an additive monoid `I` of the article: a family of additive abelian groups indexed by `I`, given as one type (the type of its homogeneous elements, Mathlib `GradedMonoid A`), with the structure of a type-graded semiring and the integers in `A_0`, which make the direct sum a ring (Mathlib `DirectSum.GRing A`)",
+  kindOver phrase!"type-graded commutative ring" phrase!"type-graded commutative rings" [clsOver (K0 + 95) Q, clsOver (K0 + 97) Q, clsOver (K0 + 108) Q] "over an additive commutative monoid `I` of the article: a family of additive abelian groups indexed by `I`, given as one type (the type of its homogeneous elements, Mathlib `GradedMonoid A`), with the structure of a type-graded ring whose multiplication is commutative (Mathlib `DirectSum.GCommRing A`)",
+  kindOver phrase!"riemannian fibred real vector space" phrase!"riemannian fibred real vector spaces" [clsOver (K0 + 95) Q, clsOver (K0 + 98) Q, clsOver (K0 + 97) Q, clsOver (K0 + 99) Q, clsOver (K0 + 109) Q] "over a set `B` of the article: a family of real vector spaces with a topology each, indexed by `B`, with an inner product on every member that is positive definite and bounded for its topology (Mathlib `Bundle.RiemannianBundle E`, a `RiemannianMetric E`; the members are then normed spaces)",
+  kindOver phrase!"totally topologized fibred real inner product space" phrase!"totally topologized fibred real inner product spaces" [cls 13, clsOver (K0 + 95) Q, clsOver (K0 + 110) Q] "over a set `B` of the article: a family of real inner product spaces indexed by `B` whose disjoint union, the total space, is a topological space (Mathlib `∀ b, NormedAddCommGroup (E b)`, `∀ b, InnerProductSpace ℝ (E b)`, `TopologicalSpace (Bundle.TotalSpace F E)`)",
+  kindOver phrase!"slash-acted additive monoid" phrase!"slash-acted additive monoids" [cls 167, .tapp (.tapp (.tapp (.tcon (K0 + 94)) (.par 2)) Q) P] "over a monoid `G` and over a set `W` of weights, both of the article: `a slash-acted additive monoid $A$ over $G$ and over $W$`, an additive monoid with a slash action `a |[k] g` of `G` for every weight `k` (Mathlib `AddMonoid A`, `SlashAction W G A`)",
   kind phrase!"conditionally complete ordered field" phrase!"conditionally complete ordered fields" [12, 200, 107] "a field with a linear order that its operations respect and in which every nonempty set that is bounded above has a supremum, as the real numbers (Mathlib `Field`, `ConditionallyCompleteLinearOrder`, `IsStrictOrderedRing`)",
   kind phrase!"linearly ordered commutative group" phrase!"linearly ordered commutative groups" [5, 34, K0 + 85] "a commutative group with a linear order for which multiplication is monotone (Mathlib `CommGroup`, `LinearOrder`, `IsOrderedMonoid`)",
   kindOver phrase!"ordered cancellative additive action set" phrase!"ordered cancellative additive action sets" [cls 33, clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 86) Q] "over an ordered additive monoid `G` of the article: a partially ordered set with an additive action of `G` that is monotone in both arguments and reflects the order in both (Mathlib `IsOrderedCancelVAdd G X`)",
@@ -5885,6 +6003,15 @@ def kinds : List Noun := [
 ]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
+  kindRel phrase!"graded-scalable by $v$" (C0 + 589) "of two families of types over the same indices, a set with an addition: there is a scalar multiplication `A_i → M_j → M_{i+j}` of the second on the first (some structure Mathlib `GradedMonoid.GSMul A M`, for one index type acting on itself by addition)" true,
+  kindRel phrase!"graded-actable by $v$" (C0 + 590) "of a family of types and a type-graded monoid over the same indices: there is a scalar multiplication `A_i → M_j → M_{i+j}` that is an action of the graded monoid (some structure Mathlib `GradedMonoid.GMulAction A M`, for one index type acting on itself by addition)" true,
+  kindRel phrase!"graded-algebraic by $v$" (C0 + 591) "of a type-graded semiring and a commutative semiring `R`: there are module structures over `R` at every index and a map of `R` into `A_0` that make the direct sum an algebra over `R` (some structure Mathlib `DirectSum.GAlgebra R A`)" true,
+  kindRel phrase!"fibre-bundled of fibre $v$" (C0 + 592) "of a family of topological spaces over a topological space `B` whose disjoint union, the total space, is a topological space, and a topological space `F`: the family is a fibre bundle with fibre `F` over `B`, each fibre has the topology of its inclusion and around each point of `B` the total space is a product with `F` (some structure Mathlib `FiberBundle F E`, with the topology of the total space carried to `Bundle.TotalSpace F E`)" true,
+  kindRel phrase!"vector-bundled of fibre $v$" (C0 + 593) "of a family of real vector spaces with a topology each over a topological space `B` whose disjoint union, the total space, is a topological space, and a real normed space `F`: the family is a fibre bundle with fibre `F` whose trivializations are linear in the fibres with continuous coordinate changes (Mathlib `VectorBundle ℝ F E` for some `FiberBundle F E`; over the real numbers)" true,
+  kindRel phrase!"topology-generating for $v$" (C0 + 594) "of a family of topological spaces and a topological space `Y`: the topology of `Y` is the one generated by the family, a set is open where its preimages under all continuous maps from the members of the family are open (Mathlib `Topology.IsGeneratedBy X Y`)" true,
+  kindRel phrase!"distributively graded-actable by $v$" (C0 + 595) "of a family of additive commutative monoids and a type-graded monoid over the same indices: there is a graded action `A_i → M_j → M_{i+j}` that is additive in the second argument (some structure Mathlib `DirectSum.GdistribMulAction A M`, for one index type acting on itself by addition)" true,
+  kindRel phrase!"graded-modular under $v$" (C0 + 596) "of a family of additive commutative monoids and a type-graded semiring over the same indices: there is a graded action `A_i → M_j → M_{i+j}` that is additive in each argument, which makes the direct sum of the family a module over the direct sum of the semiring (some structure Mathlib `DirectSum.Gmodule A M`, for one index type acting on itself by addition)" true,
+  kindRel phrase!"continuously riemannian of fibre $v$" (C0 + 597) "of a family of real inner product spaces over a topological space `B` whose disjoint union, the total space, is a topological space, and a real normed space `F`: the family is a vector bundle with fibre `F` (for the topologies of the norms on the fibres) on which the inner product depends continuously on the base point (Mathlib `IsContinuousRiemannianBundle F E` for some `FiberBundle F E` with `VectorBundle ℝ F E`)" true,
   kindNum phrase!"of cyclotomic level $v$" (.app (.constAt (C0 + 461) [P, Q]) (.loc 1))
     "of a commutative algebra `B` over a commutative ring `A` and a natural number `n`: `B` has a primitive `n`-th root of unity and is generated over `A` by the `n`-th roots of unity, the `n`-th cyclotomic extension of `A` (Mathlib `IsCyclotomicExtension {n} A B`)",
   kindNum phrase!"of standard smooth relative dimension $v$" (.app (.constAt (C0 + 462) [P, Q]) (.loc 1))
@@ -6020,6 +6147,20 @@ def kindMods : List Modifier := [
 ]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  { sing := phrase!"finite-type cartan matrix", plural := phrase!"finite-type cartan matrices", ty := (P ⟶ P ⟶ .real), pred := close <| lamT (P ⟶ P ⟶ .real) (fun _ => tt) fun a => k1 (C0 + 563) a,
+    doc := "of a real square matrix indexed by a finite set: its entries are integers, those on the diagonal are `2`, the others are at most `0`, an entry is `0` exactly if its transpose entry is, and a diagonal matrix with positive integer entries times the matrix is positive definite (Mathlib `Matrix.IsFiniteCartan`, of the matrix of integers with these entries)" },
+  { sing := phrase!"unit trinomial", plural := phrase!"unit trinomials", ty := POL, pred := close <| lamT POL (fun _ => tt) fun p => k1 (C0 + 577) p,
+    doc := "of a polynomial over a ring: it is `u X^k + v X^m + w X^n` with `k < m < n` and each of `u`, `v`, `w` equal to `1` or `-1`, the image of such a polynomial with integer coefficients (Mathlib `Polynomial.IsUnitTrinomial`, which is said of polynomials over the integers)" },
+  { sing := phrase!"complex-coefficient polynomial", plural := phrase!"complex-coefficient polynomials", ty := (cls 180 C), pred := close (lamT (cls 180 C) (fun _ => tt) fun _ => tt),
+    doc := "a polynomial in one variable over the complex numbers: `Let $p$ be a complex-coefficient polynomial.` (Mathlib `p : Polynomial ℂ`; the noun `complex polynomial` of the field `complex` is a polynomial function)" },
+  { sing := phrase!"two-cocycle", plural := phrase!"two-cocycles", ty := PQ, pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 538) [P, Q, .par 2])) f,
+    doc := "of a map from the product of a group with itself to an abelian group that the group acts on: `f (g h, j) + f (g, h) = g • f (h, j) + f (g, h j)` (Mathlib `groupCohomology.IsCocycle₂`)" },
+  { sing := phrase!"two-coboundary", plural := phrase!"two-coboundaries", ty := PQ, pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 539) [P, Q, .par 2])) f,
+    doc := "of a map from the product of a group with itself to an abelian group that the group acts on: `f (g, h) = g • x h - x (g h) + x g` for some map `x` of the group (Mathlib `groupCohomology.IsCoboundary₂`)" },
+  { sing := phrase!"multiplicative two-cocycle", plural := phrase!"multiplicative two-cocycles", ty := PQ, pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 540) [P, Q, .par 2])) f,
+    doc := "of a map from the product of a group with itself to an abelian group that the group acts on: `f (g h, j) * f (g, h) = g • f (h, j) * f (g, h j)` (Mathlib `groupCohomology.IsMulCocycle₂`)" },
+  { sing := phrase!"multiplicative two-coboundary", plural := phrase!"multiplicative two-coboundaries", ty := PQ, pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 541) [P, Q, .par 2])) f,
+    doc := "of a map from the product of a group with itself to an abelian group that the group acts on: `f (g, h) = g • x h / x (g h) * x g` for some map `x` of the group (Mathlib `groupCohomology.IsMulCoboundary₂`)" },
   { sing := phrase!"weak antichain", plural := phrase!"weak antichains", ty := (PQ ⟶ .prop), pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) fun s => kk1 (C0 + 454) s,
     doc := "of a set of maps into a preordered set (of families of elements): no map of the set is less than another at every index (Mathlib `IsWeakAntichain`, for families in one type)" },
   mapNoun phrase!"one-cocycle" phrase!"one-cocycles" (kk1 (C0 + 324)) "of a map from a group to an abelian group that the group acts on: `f (g h) = g • f h + f g` (Mathlib `groupCohomology.IsCocycle₁`)",
@@ -6052,6 +6193,81 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"choosing", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun s => kk1 (C0 + 598) s,
+    doc := "of a map from a set `I` into a family of types indexed by `I` (a fibred set over `I`): its value at every index `i` is in the member `M_i`; such maps are the elements of the product of the family (Lean `(i : I) → M i`)" },
+  { phrase := phrase!"graded-acting on $v$", prenominal := false, ty := (P ⟶ (.par 2 ⟶ .prop)),
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun m => lamT (P ⟶ (.par 2 ⟶ .prop)) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 599) [P, Q, .par 2])) a) m,
+    doc := "of a family of additive submonoids of a ring and a family of additive submonoids of a module over it, both indexed by one additive monoid: the product of an element of `A_i` and one of `M_j` is in `M_{i+j}` (Mathlib `SetLike.GradedSMul`, for families of additive submonoids over one index type)" },
+  { phrase := phrase!"simply laced", prenominal := true, ty := (P ⟶ P ⟶ .real),
+    pred := close <| lamT ((P ⟶ P ⟶ .real)) (fun _ => tt) fun a => app (lift (.constAt (C0 + 564) [P])) a,
+    doc := "of a real square matrix: its entries are integers and those off the diagonal are `0` or `-1` (Mathlib `Matrix.IsSimplyLaced`, of the matrix of integers with these entries)" },
+  { phrase := phrase!"additively antidiagonal for $v$", prenominal := false, ty := (P ⟶ .real),
+    pred := close <| lamT (.real) (fun _ => tt) fun n => lamT ((P ⟶ .real)) (fun _ => tt) fun x => app (app (lift (.constAt (C0 + 567) [P])) x) n,
+    doc := "of a tuple of numbers indexed by a finite set (a map of the set into the numbers) and a natural number `n`: its entries are natural numbers with the sum `n` (Mathlib `Finset.Nat.antidiagonalTuple k n`, the tuples indexed by `Fin k`, along a bijection of the index set with `Fin k`)" },
+  { phrase := phrase!"multiplicatively antidiagonal for $v$", prenominal := false, ty := (P ⟶ .real),
+    pred := close <| lamT (.real) (fun _ => tt) fun n => lamT ((P ⟶ .real)) (fun _ => tt) fun x => app (app (lift (.constAt (C0 + 568) [P])) x) n,
+    doc := "of a tuple of numbers indexed by a finite set and a natural number `n`: `n` is not zero and the entries are natural numbers with the product `n` (Mathlib `Nat.finMulAntidiag d n`, the tuples indexed by `Fin d`, along a bijection of the index set with `Fin d`)" },
+  { phrase := phrase!"behrend-boxed of side $v$", prenominal := false, ty := (P ⟶ .real),
+    pred := close <| lamT (.real) (fun _ => tt) fun d => lamT ((P ⟶ .real)) (fun _ => tt) fun x => app (app (lift (.constAt (C0 + 569) [P])) x) d,
+    doc := "of a tuple of numbers indexed by a finite set and a natural number `d`: its entries are natural numbers below `d`, a point of the box `{0, …, d - 1}^n` (Mathlib `Behrend.box n d`, the tuples indexed by `Fin n`, along a bijection of the index set with `Fin n`)" },
+  { phrase := phrase!"behrend-spherical of side $v$ and squared radius $v$", prenominal := false, ty := (P ⟶ .real),
+    pred := close <| lamT (.real) (fun _ => tt) fun d => lamT (.real) (fun _ => tt) fun k => lamT ((P ⟶ .real)) (fun _ => tt) fun x => app (app (app (lift (.constAt (C0 + 570) [P])) x) d) k,
+    doc := "of a tuple of numbers indexed by a finite set and two natural numbers `d` and `k`: its entries are natural numbers below `d` and the sum of their squares is `k` (Mathlib `Behrend.sphere n d k`, the tuples indexed by `Fin n`, along a bijection of the index set with `Fin n`)" },
+  { phrase := phrase!"cut-extremal at $v$ and $v$", prenominal := false, ty := (P ⟶ P ⟶ Q),
+    pred := close <| lamT (P) (fun _ => tt) fun a => lamT (P) (fun _ => tt) fun b => lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 571) [P, Q])) f) a) b,
+    doc := "of a function of two arguments of one type with values in a partially ordered set (a family of maps of the type indexed by it) and two elements `a` and `b`: `f(a, b) = f(b, a)`, this is its least value, and it is taken at `(a, b)` and `(b, a)` only, the max-cut property at `a` and `b` (Mathlib `Function.HasMaxCutPropertyAt`, of the function of the pairs `Fin 2 → D`)" },
+  { phrase := phrase!"max-cut-expressing", prenominal := true, ty := (P ⟶ P ⟶ Q),
+    pred := close <| lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 572) [P, Q])) f,
+    doc := "of a function of two arguments of one type with values in a partially ordered set: it has the max-cut property at two different elements (Mathlib `Function.HasMaxCutProperty`, of the function of the pairs `Fin 2 → D`)" },
+  { phrase := phrase!"hölder-conjugate to $v$ for the exponent $v$", prenominal := false, ty := .real,
+    pred := close <| lamT (.real) (fun _ => tt) fun q => lamT (.real) (fun _ => tt) fun r => lamT (.real) (fun _ => tt) fun p => app (app (app (lift (.constAt (C0 + 576) [])) p) q) r,
+    doc := "of a real number `p` and two real numbers `q` and `r`: `p` and `q` are positive and `1/p + 1/q = 1/r`, so that `(p, q, r)` is a Hölder triple (Mathlib `Real.HolderTriple`)" },
+  { phrase := phrase!"relation-lifting to $v$ under $v$ and $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (.par 2 ⟶ .par 3) (fun _ => tt) fun g => lamT (P ⟶ .par 2 ⟶ .prop) (fun _ => tt) fun r => lamT (Q ⟶ .par 3 ⟶ .prop) (fun _ => tt) fun s => lamT (PQ) (fun _ => tt) fun f => app (app (app (app (lift (.constAt (C0 + 526) [P, Q, .par 2, .par 3])) r) s) f) g,
+    doc := "of a map `f`, a second map `g` between two other types, a relation `R` between the two domains and a relation `S` between the two targets: `S (f a) (g b)` whenever `R a b` (Mathlib `Relator.LiftFun R S f g`, written `(R ⇒ S) f g`)" },
+  { phrase := phrase!"scalar-graded under $v$", prenominal := false, ty := .par 2 ⟶ .par 3 ⟶ .prop,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => lamT (.par 2 ⟶ .par 3 ⟶ .prop) (fun _ => tt) fun m => app (app (lift (.constAt (C0 + 527) [P, Q, .par 2, .par 3])) a) m,
+    doc := "of a family of additive submonoids of a module indexed by a set with an additive action of an additive monoid, and a family of additive submonoids of the ring of scalars indexed by that monoid: the multiple of an element of the member at `j` by a scalar of the member at `i` is in the member at `i +ᵥ j` (Mathlib `SetLike.GradedSMul`, of the additive submonoids with these elements)" },
+  { phrase := phrase!"bracket-graded under $v$", prenominal := false, ty := .par 2 ⟶ .par 3 ⟶ .prop,
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun a => lamT (.par 2 ⟶ .par 3 ⟶ .prop) (fun _ => tt) fun m => app (app (lift (.constAt (C0 + 528) [P, Q, .par 2, .par 3])) a) m,
+    doc := "of a family of additive submonoids of a Lie ring module indexed by a set with an additive action of an additive monoid, and a family of additive submonoids of the Lie ring indexed by that monoid: the bracket of an element of the member at `i` of the ring with one of the member at `j` is in the member at `i +ᵥ j` (Mathlib `SetLike.GradedBracket`, of the additive submonoids with these elements)" },
+  { phrase := phrase!"module-filtration-forming over $v$ along $v$ and $v$", prenominal := false, ty := .par 2 ⟶ .par 3 ⟶ .prop,
+    pred := close <| lamT (.par 2 ⟶ .par 3 ⟶ .prop) (fun _ => tt) fun gl => lamT (P ⟶ SQ) (fun _ => tt) fun f => lamT (P ⟶ SQ) (fun _ => tt) fun fl => lamT (.par 2 ⟶ .par 3 ⟶ .prop) (fun _ => tt) fun g => app (app (app (app (lift (.constAt (C0 + 529) [P, Q, .par 2, .par 3])) f) fl) g) gl,
+    doc := "of two families of additive submonoids of a module indexed by a partially ordered set with an additive action of a partially ordered additive monoid, and two families of additive submonoids of the ring of scalars indexed by that monoid: the families of the ring are a ring filtration, those of the module a filtration, and the multiple of an element of the member at `j` by a scalar of the member at `i` is in the member at `i +ᵥ j` (Mathlib `IsModuleFiltration F F_lt F' F'_lt`, of the additive submonoids with these elements)" },
+  { phrase := phrase!"trivially vanishing against $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun n => lamT (PQ) (fun _ => tt) fun m => app (app (lift (.constAt (C0 + 530) [P, Q, .par 2, .par 3])) m) n,
+    doc := "of a finite family `m` in a module and a family `n` with the same indices in a second module over the same commutative ring: the sum of the `m i ⊗ n i` is zero for a trivial reason, the `n i` being combinations of finitely many `y j` with coefficients `a i j` such that every `∑ i, a i j • m i` is zero (Mathlib `TensorProduct.VanishesTrivially R m n`)" },
+  { phrase := phrase!"jointly bilinear", prenominal := false, ty := P ⟶ Q ⟶ .par 2,
+    pred := close <| lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun f => app (lift (.constAt (C0 + 531) [P, Q, .par 2, .par 3])) f,
+    doc := "of a family of maps between two modules indexed by the elements of a third, all over one commutative ring (a map `f x y` of two arguments): additive and homogeneous in each argument (Mathlib `IsBilinearMap R f`)" },
+  { phrase := phrase!"lift-admitting against $v$ along $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun p => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun f => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun i => app (app (app (app (lift (.constAt (C0 + 532) [P])) f) i) p) g,
+    doc := "of a morphism `i`, a morphism `p` and two morphisms `f`, `g` from the source of `i` to the source of `p` and from the target of `i` to the target of `p`: the square `p ∘ f = g ∘ i` commutes and has a diagonal filler, a morphism from the target of `i` to the source of `p` that makes both triangles commute (Mathlib `CategoryTheory.CommSq.HasLift`, with the square)" },
+  { phrase := phrase!"van-kampen-glued beside $v$ over $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun i => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun f => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun h => app (app (app (app (lift (.constAt (C0 + 533) [P])) f) g) h) i,
+    doc := "of a morphism `h`, a morphism `i` with the same target and two morphisms `f`, `g` from one object to the sources of `h` and `i`: the square is a pushout, and a commutative cube over it whose back faces are pullbacks has a pushout as its top face exactly if its front faces are pullbacks (Mathlib `CategoryTheory.IsPushout.IsVanKampen`, with the pushout square)" },
+  { phrase := phrase!"box-adjacent to $v$ along $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT (P) (fun _ => tt) fun q => lamT (cls 181 Q) (fun _ => tt) fun g => lamT (cls 181 (.par 2)) (fun _ => tt) fun h => lamT (P) (fun _ => tt) fun p => app (app (app (app (lift (.constAt (C0 + 535) [P, Q, .par 2])) g) h) p) q,
+    doc := "of two pairs, a simple graph on the set of the first components and one on the set of the second: the pairs are adjacent in the box product of the two graphs, they agree in one component and are adjacent in the other (Mathlib `SimpleGraph.boxProd`, `G □ H`, by its adjacency)" },
+  { phrase := phrase!"jordan-holder-isomorphic to $v$", prenominal := false, ty := P,
+    pred := close <| lamT (P) (fun _ => tt) fun q => lamT (P) (fun _ => tt) fun p => app (app (lift (.constAt (C0 + 537) [P, Q])) p) q,
+    doc := "of two pairs of elements of a Jordan-Hölder lattice: the relation of isomorphism of pairs of the lattice (of the quotients that the pairs stand for) holds of them (Mathlib `JordanHolderLattice.Iso`)" },
+  { phrase := phrase!"multicoequalizing for $v$ along $v$", prenominal := false, ty := .par 2,
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun u => lamT (P ⟶ .par 2) (fun _ => tt) fun v => lamT (.par 2) (fun _ => tt) fun x => app (app (app (lift (.constAt (C0 + 543) [P, Q, .par 2])) x) u) v,
+    doc := "of an element `x` of a complete lattice, a family `u` in the lattice and a map `v` of the pairs of indices into it: `x` is the supremum of `u`, and `v (i, j)` is the infimum of `u i` and `u j` (Mathlib `CompleteLattice.MulticoequalizerDiagram x u v`)" },
+  { phrase := phrase!"rational-cdf-measurable", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (P ⟶ .real) (fun _ => tt) fun f => app (lift (.constAt (C0 + 546) [P, Q])) f,
+    doc := "of a real function of a point of a measurable space and a number, at the rational numbers: for every point the function of the rational number is increasing, tends to `1` at `+∞` and to `0` at `-∞` and is continuous from the right, and the function of the point into the functions of the rationals is measurable (Mathlib `ProbabilityTheory.IsMeasurableRatCDF`, of the values at the rational numbers)" },
+  { phrase := phrase!"rational-stieltjes for $v$", prenominal := false, ty := Q,
+    pred := close <| lamT (P ⟶ .real) (fun _ => tt) fun f => lamT (Q) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 547) [P, Q])) f) a,
+    doc := "of a point `a` and a real function `f` of a point and a number, at the rational numbers: the function `q ↦ f (a, q)` of the rational number is increasing, tends to `1` at `+∞` and to `0` at `-∞` and is continuous from the right (Mathlib `ProbabilityTheory.IsRatStieltjesPoint f a`, of the values at the rational numbers)" },
+  { phrase := phrase!"interval-absolutely-continuous between $v$ and $v$", prenominal := false, ty := .real ⟶ P,
+    pred := close <| lamT (.real) (fun _ => tt) fun a => lamT (.real) (fun _ => tt) fun c => lamT (.real ⟶ P) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 552) [P])) f) a) c,
+    doc := "of a map of the real numbers into a pseudometric space and two numbers `a`, `b`: for every `ε > 0` there is `δ > 0` such that finitely many disjoint subintervals of the interval between `a` and `b` of total length below `δ` have total distance of the values at their endpoints below `ε` (Mathlib `AbsolutelyContinuousOnInterval f a b`)" },
+  { phrase := phrase!"block-indecomposable", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) (fun a => app (lift (.constAt (C0 + 553) [P, Q])) a),
+    doc := "of a square matrix: no reindexing of its rows and columns by a sum of two nonempty initial segments puts it in block triangular form with a zero block below the diagonal (Mathlib `Matrix.IsIndecomposable`)" },
   { phrase := phrase!"factorable through $v$", prenominal := false, ty := P ⟶ .par 2,
     pred := close <| lamT (PQ) (fun _ => tt) fun f => lamT (P ⟶ .par 2) (fun _ => tt) fun g => app (app (lift (.constAt (C0 + 451) [P, Q, .par 2])) g) f,
     doc := "of a map `g` and a map `f` from the same type: `g` has the same value at two points where `f` has (Mathlib `Function.FactorsThrough`)" },
@@ -6710,6 +6926,74 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"fibre index of $v$", ty := P ⟶ Q, value := .constAt (C0 + 582) [P, Q],
+    doc := "of an element of a family of types given as one type (a fibred set over the indices): the index `i` of the member `M_i` that the element is in" },
+  { name := phrase!"fibre of $v$ over $v$", ty := SP ⟶ Q ⟶ SP, value := .constAt (C0 + 583) [P, Q],
+    doc := "of a set of elements of a family of types given as one type (a fibred set over the indices; the whole type for the family itself, written `$M_i$`) and an index `i`: its elements in the member `M_i`" },
+  { name := phrase!"graded product of $v$ and $v$", ty := P ⟶ P ⟶ P, value := .constAt (C0 + 584) [P, Q],
+    doc := "of two elements of a family of types with a graded multiplication (a type-graded magma, monoid, semiring, ring): the product of an element of `A_i` and one of `A_j`, an element of `A_{i+j}` (Mathlib `GradedMonoid.GMul.mul`, as the product of `GradedMonoid A`)" },
+  { name := phrase!"graded unit of $v$", ty := SP ⟶ P, value := .constAt (C0 + 585) [P, Q],
+    doc := "of a family of types with a graded one (a type-graded pointed set, monoid, semiring, ring), named as the whole set of its elements: the element `1` of `A_0` (Mathlib `GradedMonoid.GOne.one`)" },
+  { name := phrase!"graded power of $v$ of exponent $v$", ty := P ⟶ .real ⟶ P, value := .constAt (C0 + 586) [P, Q],
+    doc := "of an element of `A_i` of a type-graded monoid (semiring, ring) and a natural number `n`: its `n`-th power, an element of `A_{n·i}` (Mathlib `GradedMonoid.GMonoid.gnpow`, as the power of `GradedMonoid A`)" },
+  { name := phrase!"graded natural cast of $v$ in $v$", ty := .real ⟶ SP ⟶ P, value := .constAt (C0 + 587) [P, Q],
+    doc := "of a natural number `n` and a type-graded semiring (ring), named as the whole set of its elements: the number `n` as an element of `A_0` (Mathlib `DirectSum.GSemiring.natCast`)" },
+  { name := phrase!"graded integer cast of $v$ in $v$", ty := .real ⟶ SP ⟶ P, value := .constAt (C0 + 588) [P, Q],
+    doc := "of an integer `n` and a type-graded ring, named as the whole set of its elements: the number `n` as an element of `A_0` (Mathlib `DirectSum.GRing.intCast`)" },
+  { name := phrase!"row replication of $v$ along $v$", ty := (Q ⟶ .par 2) ⟶ SP ⟶ P ⟶ Q ⟶ .par 2, value := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun v => lamT (SP) (fun _ => tt) fun _s => app (lift (.constAt (C0 + 554) [P, Q, .par 2])) v,
+    doc := "of a map `v` of the column indices into a third type and the type of the row indices, named as the whole set of its elements: the matrix whose every row is `v` (Mathlib `Matrix.replicateRow ι v`; a matrix with rows in `I` and columns in `J` is a family of maps from `J` indexed by `I`)" },
+  { name := phrase!"column replication of $v$ along $v$", ty := (P ⟶ .par 2) ⟶ SQ ⟶ P ⟶ Q ⟶ .par 2, value := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun w => lamT (SQ) (fun _ => tt) fun _s => app (lift (.constAt (C0 + 555) [P, Q, .par 2])) w,
+    doc := "of a map `w` of the row indices into a third type and the type of the column indices, named as the whole set of its elements: the matrix whose every column is `w` (Mathlib `Matrix.replicateCol ι w`)" },
+  { name := phrase!"rectangular vandermonde matrix of $v$ and $v$ along $v$", ty := (P ⟶ .par 2) ⟶ (P ⟶ .par 2) ⟶ SQ ⟶ P ⟶ Q ⟶ .par 2, value := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun v => lamT (P ⟶ .par 2) (fun _ => tt) fun w => lamT (SQ) (fun _ => tt) fun _s => app (app (lift (.constAt (C0 + 556) [P, Q, .par 2])) v) w,
+    doc := "of two maps `v` and `w` of the row indices into a commutative ring and a finite totally ordered set `J` of `n` column indices, named as the whole set of its elements: the matrix with the entry `v(i)^k w(i)^(n-1-k)` in row `i` and the `k`-th column, the columns counted from `0` in their order (Mathlib `Matrix.rectVandermonde v w n`, whose columns are `Fin n`, along the increasing bijection of `Fin n` with `J`)" },
+  { name := phrase!"vandermonde matrix of $v$", ty := (Q ⟶ P) ⟶ MAT, value := .constAt (C0 + 557) [P, Q],
+    doc := "of a map `v` of a finite totally ordered index set into a commutative ring: the square matrix with the entry `v(i)^k` in row `i` and the `k`-th column, the columns counted from `0` in their order (Mathlib `Matrix.vandermonde`, which is indexed by `Fin n`, along the increasing bijection of `Fin n` with the index set)" },
+  { name := phrase!"projective vandermonde matrix of $v$ and $v$", ty := (Q ⟶ P) ⟶ (Q ⟶ P) ⟶ MAT, value := .constAt (C0 + 558) [P, Q],
+    doc := "of two maps `v` and `w` of a finite totally ordered index set of `n` elements into a commutative ring: the square matrix with the entry `v(i)^k w(i)^(n-1-k)` in row `i` and the `k`-th column (Mathlib `Matrix.projVandermonde`, which is indexed by `Fin n`, along the increasing bijection of `Fin n` with the index set)" },
+  { name := phrase!"sylvester matrix of $v$ and $v$ of degrees $v$ and $v$ along $v$", ty := POL ⟶ POL ⟶ .real ⟶ .real ⟶ SQ ⟶ MAT, value := close <| lamT (POL) (fun _ => tt) fun f => lamT (POL) (fun _ => tt) fun g => lamT (.real) (fun _ => tt) fun m => lamT (.real) (fun _ => tt) fun n => lamT (SQ) (fun _ => tt) fun _s => app (app (app (app (lift (.constAt (C0 + 559) [P, Q])) f) g) m) n,
+    doc := "of two polynomials `f` and `g` over a ring, two natural numbers `m` and `n` and a finite totally ordered index set, named as the whole set of its elements: the Sylvester matrix of `f` and `g` for the degrees `m` and `n`, whose first `m` columns are the shifted coefficients of `g` and whose last `n` columns those of `f`, where the index set has `m + n` elements; the zero matrix otherwise (Mathlib `Polynomial.sylvester f g m n`, which is indexed by `Fin (m + n)`, along the increasing bijection with the index set)" },
+  { name := phrase!"sylvester derivative matrix of $v$ along $v$", ty := POL ⟶ SQ ⟶ MAT, value := close <| lamT (POL) (fun _ => tt) fun f => lamT (SQ) (fun _ => tt) fun _s => app (lift (.constAt (C0 + 560) [P, Q])) f,
+    doc := "of a polynomial `f` of degree `n` over a ring and a finite totally ordered index set, named as the whole set of its elements: the Sylvester matrix of the derivative of `f` and `f` with its last row divided by the leading coefficient of `f`, where the index set has `2n - 1` elements; the zero matrix otherwise (Mathlib `Polynomial.sylvesterDeriv`, which is indexed by `Fin (n - 1 + n)`, along the increasing bijection with the index set)" },
+  { name := phrase!"hermitian functional calculus of $v$ along $v$", ty := MAT ⟶ (.real ⟶ .real) ⟶ MAT, value := .constAt (C0 + 562) [P, Q],
+    doc := "of a square matrix `A` over the real or the complex numbers and a real function `f`: for a Hermitian `A` the matrix `U f(D) U*`, where `A = U D U*` with `U` unitary and `D` the diagonal matrix of the eigenvalues; the zero matrix for another `A` (Mathlib `Matrix.IsHermitian.cfc hA f`)" },
+  { name := phrase!"matrix denominator of $v$", ty := (P ⟶ Q ⟶ .real) ⟶ .real, value := .constAt (C0 + 565) [P, Q],
+    doc := "of a real matrix with finitely many rows and columns: for a matrix of rational numbers the least common multiple of the denominators of its entries; `0` for another matrix (Mathlib `Matrix.den`, of the matrix of rationals with these entries)" },
+  { name := phrase!"numerator matrix of $v$", ty := (P ⟶ Q ⟶ .real) ⟶ P ⟶ Q ⟶ .real, value := .constAt (C0 + 566) [P, Q],
+    doc := "of a real matrix with finitely many rows and columns: for a matrix of rational numbers the matrix of integers that is the matrix times its denominator; the zero matrix for another matrix (Mathlib `Matrix.num`, of the matrix of rationals with these entries)" },
+  { name := phrase!"positional value of $v$ in base $v$", ty := (.real ⟶ .real) ⟶ .real ⟶ .real, value := .constAt (C0 + 573) [],
+    doc := "of a sequence `d` of natural numbers and a natural number `b ≥ 1`: the real number `0.d₀d₁d₂…` in base `b`, the sum of the `dᵢ / b^(i+1)`, with every digit taken modulo `b`; `0` for `b = 0` (Mathlib `Real.ofDigits`, of the sequence of digits in `Fin b`)" },
+  { name := phrase!"positional term of $v$ in base $v$ of index $v$", ty := (.real ⟶ .real) ⟶ .real ⟶ .real ⟶ .real, value := .constAt (C0 + 574) [],
+    doc := "of a sequence `d` of natural numbers, a natural number `b ≥ 1` and a natural number `i`: `dᵢ / b^(i+1)`, with the digit taken modulo `b`; `0` for `b = 0` (Mathlib `Real.ofDigitsTerm`)" },
+  { name := phrase!"positional digit of $v$ in base $v$ of index $v$", ty := .real ⟶ .real ⟶ .real ⟶ .real, value := .constAt (C0 + 575) [],
+    doc := "of a real number `x`, a natural number `b ≥ 1` and a natural number `i`: the `i`-th digit after the point of `x` in base `b`, `⌊x b^(i+1)⌋` modulo `b`; `0` for `b = 0` (Mathlib `Real.digits x b i`, as a number)" },
+  { name := phrase!"mahler measure of $v$", ty := (cls 180 C) ⟶ .real, value := .constAt (C0 + 578) [],
+    doc := "of a polynomial over the complex numbers: the exponential of the mean of `log |p|` over the unit circle, the absolute value of the leading coefficient times the product of the absolute values of the roots outside the unit disc; `0` for the zero polynomial (Mathlib `Polynomial.mahlerMeasure`)" },
+  { name := phrase!"logarithmic mahler measure of $v$", ty := (cls 180 C) ⟶ .real, value := .constAt (C0 + 579) [],
+    doc := "of a polynomial over the complex numbers: the mean of `log |p|` over the unit circle (Mathlib `Polynomial.logMahlerMeasure`)" },
+  { name := phrase!"gauss-lucas weight of $v$ at $v$ for the root $v$", ty := (cls 180 C) ⟶ C ⟶ C ⟶ .real, value := .constAt (C0 + 580) [],
+    doc := "of a polynomial over the complex numbers `p`, a root `z` of its derivative and a root `w` of `p`: the weight of `w` in the convex combination of the roots of `p` that is `z`: the multiplicity of `w` divided by `|z - w|²`, and `1` at `w = z`, `0` elsewhere, where `p(z) = 0` (Mathlib `Polynomial.derivRootWeight`)" },
+  { name := phrase!"torus point about $v$ of radii $v$ at angles $v$ at index $v$", ty := (P ⟶ C) ⟶ (P ⟶ .real) ⟶ (P ⟶ .real) ⟶ P ⟶ C, value := .constAt (C0 + 581) [P],
+    doc := "of a tuple `c` of complex numbers, two tuples `R` and `θ` of real numbers, all indexed by a finite set, and an index `i`: the coordinate `c_i + R_i e^{i θ_i}` of the point of the torus with centre `c` and radii `R` at the angles `θ` (Mathlib `torusMap c R θ i`, of tuples indexed by `Fin n`, along a bijection of the index set with `Fin n`)" },
+  { name := phrase!"pushforward relation of $v$ along $v$ and $v$", ty := (P ⟶ .par 2 ⟶ .prop) ⟶ PQ ⟶ (.par 2 ⟶ .par 3) ⟶ Q ⟶ .par 3 ⟶ .prop, value := .constAt (C0 + 525) [P, Q, .par 2, .par 3],
+    doc := "of a relation from a first type to a second and two maps, one on each of the two: the relation between the two targets in which `c` is related to `d` where `c = f a` and `d = g b` for some `a` related to `b` (Mathlib `Relation.Map`)" },
+  { name := phrase!"slash of $v$ by $v$ in weight $v$", ty := P ⟶ Q ⟶ .par 2 ⟶ P, value := close <| lamT (P) (fun _ => tt) fun a => lamT (Q) (fun _ => tt) fun g => lamT (.par 2) (fun _ => tt) fun k => app (app (app (lift (.constAt (C0 + 534) [P, Q, .par 2])) k) g) a,
+    doc := "of an element of an additive monoid with a slash action, an element `g` of the acting monoid and a weight `k`: `a |[k] g` (Mathlib `SlashAction.map`)" },
+  { name := phrase!"game sum of $v$ and $v$", ty := (Q ⟶ Q ⟶ .prop) ⟶ (.par 2 ⟶ .par 2 ⟶ .prop) ⟶ P ⟶ P ⟶ .prop, value := .constAt (C0 + 536) [P, Q, .par 2],
+    doc := "of a relation on a first set and one on a second: the relation on the product of the two sets in which a pair is related to a second one where one component decreases in its relation and the other stays (Mathlib `Prod.GameAdd`); read where the article writes the product of the two sets" },
+  { name := phrase!"right product extension of $v$ at $v$", ty := (.par 2 ⟶ .par 2) ⟶ Q ⟶ P ⟶ P, value := close <| lamT (.par 2 ⟶ .par 2) (fun _ => tt) fun e => lamT (Q) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 542) [P, Q, .par 2])) a) e,
+    doc := "of a bijection `e` of a second set to itself and an element `a` of a first set: the map of the product of the two sets that applies `e` to the second component of the pairs whose first component is `a` and fixes the others (Mathlib `Equiv.Perm.prodExtendRight a e`, of the permutation that `e` is; the identity where `e` is no bijection)" },
+  { name := phrase!"union-intersection system of $v$ on $v$", ty := (P ⟶ SQ ⟶ .prop) ⟶ SP ⟶ SQ ⟶ .prop, value := .constAt (C0 + 544) [P, Q],
+    doc := "of a family of sets of subsets of a type and a set `S` of indices: the finite intersections of sets `f i` with `f i` in the member at `i`, over the finite sets of indices in `S`; a π-system where every member is one (Mathlib `piiUnionInter`)" },
+  { name := phrase!"upcrossing strategy of $v$ between $v$ and $v$ before $v$ at time $v$ at $v$", ty := (.real ⟶ P ⟶ .real) ⟶ .real ⟶ .real ⟶ .real ⟶ .real ⟶ P ⟶ .real, value := close <| lamT ((.real ⟶ P ⟶ .real)) (fun _ => tt) fun f => lamT (.real) (fun _ => tt) fun a => lamT (.real) (fun _ => tt) fun b => lamT (.real) (fun _ => tt) fun N => lamT (.real) (fun _ => tt) fun n => lamT (P) (fun _ => tt) fun w => app (app (app (app (app (app (lift (.constAt (C0 + 545) [P])) a) b) f) N) n) w,
+    doc := "of a sequence of real functions on a type, two numbers `a` and `b`, two natural numbers `N`, `n` and a point: `1` where the time `n` lies between a lower crossing time and the next upper crossing time of the sequence before `N` at the point, the strategy that holds the process while it crosses from below `a` to above `b`, and `0` otherwise (Mathlib `MeasureTheory.upcrossingStrat`)" },
+  { name := phrase!"lower linear growth rate of $v$", ty := (.real ⟶ .real) ⟶ .real, value := .constAt (C0 + 548) [],
+    doc := "of a sequence of real numbers: the lower limit of `u n / n` in the extended real numbers, as a real number, `0` where it is infinite (Mathlib `LinearGrowth.linearGrowthInf`, of the sequence in `EReal`)" },
+  { name := phrase!"upper linear growth rate of $v$", ty := (.real ⟶ .real) ⟶ .real, value := .constAt (C0 + 549) [],
+    doc := "of a sequence of real numbers: the upper limit of `u n / n` in the extended real numbers, as a real number, `0` where it is infinite (Mathlib `LinearGrowth.linearGrowthSup`, of the sequence in `EReal`)" },
+  { name := phrase!"termwise total of $v$ against $v$", ty := POL ⟶ (.real ⟶ P ⟶ Q) ⟶ Q, value := .constAt (C0 + 550) [P, Q],
+    doc := "of a polynomial over a ring and a sequence of maps from the ring into an additive abelian group: the sum of the values `f n a` of the `n`-th map at the coefficient `a` of degree `n`, over the degrees with a nonzero coefficient (Mathlib `Polynomial.sum`)" },
+  { name := phrase!"picard iterate of $v$ along $v$ from $v$ and $v$ at $v$", ty := (P ⟶ Q) ⟶ (.real ⟶ Q) ⟶ .real ⟶ Q ⟶ .real ⟶ Q, value := close <| lamT (P ⟶ Q) (fun _ => tt) fun f => lamT (.real ⟶ Q) (fun _ => tt) fun al => lamT (.real) (fun _ => tt) fun s => lamT (Q) (fun _ => tt) fun x => lamT (.real) (fun _ => tt) fun t => app (app (app (app (app (lift (.constAt (C0 + 551) [P, Q])) f) s) x) al) t,
+    doc := "of a time-dependent vector field `f (t, x)` on a real normed space (a map of the product of the real numbers with the space), a curve `α`, an initial time `s`, an initial point `x` and a time `t`: `x + ∫ τ in s..t, f (τ, α τ)`, the Picard iteration (Mathlib `ODE.picard f s x α t`)" },
   { name := phrase!"extension of $v$ along $v$ by $v$ at $v$", ty := (P ⟶ .par 2) ⟶ PQ ⟶ (Q ⟶ .par 2) ⟶ Q ⟶ .par 2, value := close <| lamT (P ⟶ .par 2) (fun _ => tt) fun g => lamT (PQ) (fun _ => tt) fun f => lamT (Q ⟶ .par 2) (fun _ => tt) fun e => lamT (Q) (fun _ => tt) fun y => app (app (app (app (lift (.constAt (C0 + 450) [P, Q, .par 2])) f) g) e) y,
     doc := "of a map `g` on a type, a map `f` from that type to a second one, a map `e` on the second with the same target as `g`, and a point `y` of the second: `g x` for a chosen `x` with `f x = y`, and `e y` where there is none (Mathlib `Function.extend`)" },
   { name := phrase!"relational composite of $v$ and $v$", ty := (P ⟶ Q ⟶ .prop) ⟶ (Q ⟶ .par 2 ⟶ .prop) ⟶ P ⟶ .par 2 ⟶ .prop, value := .constAt (C0 + 452) [P, Q, .par 2],
@@ -7242,6 +7526,8 @@ namespace Segments
 -- read as they stand, in every article of the field.
 @[noinline] def closedMods : List Modifier := mods.filter fun m => !m.ty.hasPar && !m.pred.anyTy Ty.hasPar
 @[noinline] def closedNotions : List Notion := notions.filter fun n => !n.ty.hasPar && !n.value.anyTy Ty.hasPar
+-- (and the nouns of objects of a fixed type: `a complex polynomial`, a polynomial over `ℂ`)
+@[noinline] def closedNouns : List Noun := nouns.filter fun n => !n.ty.hasPar && !n.pred.anyTy Ty.hasPar && n.arg.isNone && n.arg2.isNone
 end Segments
 
 /-- The classes and the constants with those of the segments. -/
@@ -7266,7 +7552,7 @@ def vocab : Vocab where
     else if i == 82 || i == 94 then w!"carrier" else if i == 122 then w!"product structure"
     -- (indexed sorts: the guard of a sort, and the constants whose Lean meanings take the
     -- indices of their arguments as implicit arguments)
-    else if i == SegA4.C0 + 42 then w!"identity" else if SegA4.guards.contains i then w!"guard" else if SegA4.guards2.contains i then w!"guard2" else if SegA4.indexed.contains i then w!"indexed" else []
+    else if i == SegA4.C0 + 42 then w!"identity" else if SegA4.guards.contains i then w!"guard" else if SegA4.guards2.contains i then w!"guard2" else if SegA4.indexed.contains i || SegA.indexed.contains i then w!"indexed" else []
   constNeeds := (tableAll.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classesAll
@@ -7275,6 +7561,7 @@ def vocab : Vocab where
   tyClasses := [(.real, [cls 12 .real, cls 15 .real, cls 38 .real]), (C, [cls 38 C])]
   types := [w!"\\mathbb{C}"]
   typeLean := [(w!"Complex", w!"Leanify.Types.complexZero")]
+  nouns := Segments.closedNouns
   mods := Segments.closedMods
   notions := Segments.closedNotions
   generic := {

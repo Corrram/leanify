@@ -833,6 +833,28 @@ def pairMapsAt (V : Vocab) (classes : List (List Ty)) (a b : Ty) (ks : List Nat)
     (({ W with generic := P }).instancesFor [a, c, b] cl).instancesFor [c, b, a] cl) V
   { W with generic := G }
 
+/-- The entries of `G` written for four types (`par 3` occurs in them). -/
+def fourEntries (G : Generic) : Generic :=
+  let h : Ty → Bool := Ty.hasParAt 3
+  { nouns := G.nouns.filter fun n => h n.ty || n.pred.anyTy h
+    mods := G.mods.filter fun m => h m.ty || m.pred.anyTy h
+    adjectives := G.adjectives.filter fun a => h a.ty || a.pred.anyTy h
+    notions := G.notions.filter fun n => h n.ty || n.value.anyTy h }
+
+/-- The entries written for four types, read at each of the quadruples `qs` of types (two
+maps between four types, `$f\colon X\to Y$` and `$g\colon Z\to W$`, at `[X, Y, Z, W]`; two maps
+from one type into two modules over the same scalars, at `[I, M, N, R]`). Only the entries in
+which `par 3` occurs are looked at, each where its constants find their classes, so that a
+vocabulary without such entries is as it was. -/
+def foursAt (V : Vocab) (classes : List (List Ty)) (qs : List (List Ty)) : Vocab :=
+  if qs.isEmpty then V else
+  let G := V.generic
+  let P := fourEntries G
+  if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then V else
+  let W := qs.foldl (fun (W : Vocab) q =>
+    ({ W with generic := P }).instancesFor q (q.flatMap (V.classesAt classes))) V
+  { W with generic := G }
+
 /-- The entries written for two types, read for the maps from `a` to `b`. -/
 def withMaps (V : Vocab) (classes : List (List Ty)) (a b : Ty) : Vocab :=
   V.instancesFor [a, b] (V.classesAt classes a ++ V.classesAt classes b)

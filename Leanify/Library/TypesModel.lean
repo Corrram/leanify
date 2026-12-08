@@ -615,6 +615,42 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.GradedMonoid
+import Mathlib.Algebra.DirectSum.Ring
+import Mathlib.Algebra.DirectSum.Algebra
+import Mathlib.Topology.FiberBundle.Basic
+import Mathlib.Topology.VectorBundle.Basic
+import Mathlib.Topology.Convenient.GeneratedBy
+import Mathlib.Algebra.Module.GradedModule
+import Mathlib.Topology.VectorBundle.Riemannian
+import Mathlib.LinearAlgebra.Matrix.Integer
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
+import Mathlib.Analysis.Real.OfDigits
+import Mathlib.Data.Fin.Tuple.NatAntidiagonal
+import Mathlib.Algebra.Order.Antidiag.Nat
+import Mathlib.Combinatorics.Additive.AP.Three.Behrend
+import Mathlib.Combinatorics.Optimization.ValuedCSP
+import Mathlib.Basic.Real.ConjExponents
+import Mathlib.Data.Finset.Sort
+import Mathlib.Analysis.Polynomial.MahlerMeasure
+import Mathlib.Analysis.Complex.Polynomial.GaussLucas
+import Mathlib.MeasureTheory.Integral.TorusIntegral
+import Mathlib.Algebra.GradedMulAction
+import Mathlib.Algebra.Lie.Graded
+import Mathlib.LinearAlgebra.TensorProduct.Vanishing
+import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.CategoryTheory.CommSq
+import Mathlib.NumberTheory.ModularForms.SlashActions
+import Mathlib.Combinatorics.SimpleGraph.Prod
+import Mathlib.Order.GameAdd
+import Mathlib.Logic.Equiv.Prod
+import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
+import Mathlib.Probability.Kernel.Disintegration.MeasurableStieltjes
+import Mathlib.Analysis.Asymptotics.LinearGrowth
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.Analysis.ODE.PicardLindelof
+import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.Order.TransfiniteIteration
 import Mathlib.Topology.MetricSpace.GromovHausdorff
 import Mathlib.Probability.Martingale.Upcrossing
@@ -3333,6 +3369,183 @@ noncomputable abbrev cartanF4EntryOf (i j : ℝ) : ℝ := if h : ⌊i⌋₊ < 4 
 noncomputable abbrev cartanG2EntryOf (i j : ℝ) : ℝ := if h : ⌊i⌋₊ < 2 ∧ ⌊j⌋₊ < 2 then ((CartanMatrix.G₂ ⟨⌊i⌋₊, h.1⟩ ⟨⌊j⌋₊, h.2⟩ : ℤ) : ℝ) else 0
 abbrev matrixMapOf {R ι S : Type} (A : SqMatrix ι R) (f : R → S) : SqMatrix ι S := Matrix.map A f
 abbrev squareSubmatrixOf {R ι κ : Type} (A : SqMatrix ι R) (e : κ → ι) : SqMatrix κ R := Matrix.submatrix A e e
+abbrev relMapOf {α γ β δ : Type} (r : α → β → Prop) (f : α → γ) (g : β → δ) : γ → δ → Prop := Relation.Map r f g
+abbrev LiftFunOf {α γ β δ : Type} (R : α → β → Prop) (S : γ → δ → Prop) (f : α → γ) (g : β → δ) : Prop := Relator.LiftFun R S f g
+abbrev GradedSMulFam {ιA R ιB M : Type} [AddMonoid ιA] [Ring R] [AddAction ιA ιB] [AddCommGroup M] [Module R M] (A : ιA → Set R) (B : ιB → Set M) : Prop := ∃ (𝒜 : ιA → AddSubmonoid R) (ℳ : ιB → AddSubmonoid M), (∀ i, (𝒜 i : Set R) = A i) ∧ (∀ j, (ℳ j : Set M) = B j) ∧ SetLike.GradedSMul 𝒜 ℳ
+abbrev GradedBracketFam {ι L κ M : Type} [AddMonoid ι] [LieRing L] [AddAction ι κ] [AddCommGroup M] [LieRingModule L M] (A : ι → Set L) (B : κ → Set M) : Prop := ∃ (𝒜 : ι → AddSubmonoid L) (ℳ : κ → AddSubmonoid M), (∀ i, (𝒜 i : Set L) = A i) ∧ (∀ j, (ℳ j : Set M) = B j) ∧ SetLike.GradedBracket 𝒜 ℳ
+abbrev IsModuleFiltrationFam {ι R ιM M : Type} [AddMonoid ι] [PartialOrder ι] [Ring R] [PartialOrder ιM] [AddAction ι ιM] [AddCommGroup M] [Module R M] (F F_lt : ι → Set R) (G G_lt : ιM → Set M) : Prop := ∃ (𝒜 𝒜' : ι → AddSubmonoid R) (ℳ ℳ' : ιM → AddSubmonoid M) (_ : IsRingFiltration 𝒜 𝒜'), (∀ i, (𝒜 i : Set R) = F i) ∧ (∀ i, (𝒜' i : Set R) = F_lt i) ∧ (∀ j, (ℳ j : Set M) = G j) ∧ (∀ j, (ℳ' j : Set M) = G_lt j) ∧ IsModuleFiltration 𝒜 𝒜' ℳ ℳ'
+abbrev VanishesTriviallyOf {ι M N R : Type} [Fintype ι] [AddCommGroup M] [AddCommGroup N] [CommRing R] [Module R M] [Module R N] (m : ι → M) (n : ι → N) : Prop := TensorProduct.VanishesTrivially R m n
+abbrev IsBilinearMapOf {E F G R : Type} [AddCommGroup E] [AddCommGroup F] [AddCommGroup G] [CommRing R] [Module R E] [Module R F] [Module R G] (f : E → F → G) : Prop := IsBilinearMap R f
+abbrev HasLiftOf {C : Type} [SmallCategory C] {A B X Y : C} (f : A ⟶ X) (i : A ⟶ B) (p : X ⟶ Y) (g : B ⟶ Y) : Prop := ∃ sq : CategoryTheory.CommSq f i p g, sq.HasLift
+abbrev IsVanKampenOf {C : Type} [SmallCategory C] {W X Y Z : C} (f : W ⟶ X) (g : W ⟶ Y) (h : X ⟶ Z) (i : Y ⟶ Z) : Prop := ∃ H : CategoryTheory.IsPushout f g h i, H.IsVanKampen
+abbrev slashOf {α G β : Type} [Monoid G] [AddMonoid α] [SlashAction β G α] (k : β) (g : G) (a : α) : α := SlashAction.map k g a
+abbrev boxAdjOf {γ α β : Type} [Pairs α β γ] (G : SimpleGraph α) (H : SimpleGraph β) (p q : γ) : Prop := (SimpleGraph.boxProd G H).Adj (@fstOf γ α β _ p, @sndOf γ α β _ p) (@fstOf γ α β _ q, @sndOf γ α β _ q)
+abbrev gameAddOf {γ α β : Type} [Pairs α β γ] (r : α → α → Prop) (s : β → β → Prop) : γ → γ → Prop := fun p q => Prod.GameAdd r s (@fstOf γ α β _ p, @sndOf γ α β _ p) (@fstOf γ α β _ q, @sndOf γ α β _ q)
+abbrev jordanHolderIsoOf {γ X : Type} [Pairs X X γ] [Lattice X] [JordanHolderLattice X] (p q : γ) : Prop := JordanHolderLattice.Iso (@fstOf γ X X _ p, @sndOf γ X X _ p) (@fstOf γ X X _ q, @sndOf γ X X _ q)
+abbrev IsCocycle2Of {π A G : Type} [Pairs G G π] [Group G] [AddCommGroup A] [MulAction G A] (f : π → A) : Prop := groupCohomology.IsCocycle₂ (fun p : G × G => f (pairOf p.1 p.2))
+abbrev IsCoboundary2Of {π A G : Type} [Pairs G G π] [Group G] [AddCommGroup A] [MulAction G A] (f : π → A) : Prop := groupCohomology.IsCoboundary₂ (fun p : G × G => f (pairOf p.1 p.2))
+abbrev IsMulCocycle2Of {π A G : Type} [Pairs G G π] [Group G] [CommGroup A] [MulAction G A] (f : π → A) : Prop := groupCohomology.IsMulCocycle₂ (fun p : G × G => f (pairOf p.1 p.2))
+abbrev IsMulCoboundary2Of {π A G : Type} [Pairs G G π] [Group G] [CommGroup A] [MulAction G A] (f : π → A) : Prop := groupCohomology.IsMulCoboundary₂ (fun p : G × G => f (pairOf p.1 p.2))
+noncomputable abbrev prodExtendRightOf {γ α β : Type} [Pairs α β γ] (a : α) (e : β → β) (c : γ) : γ := by classical exact pairOf (Equiv.Perm.prodExtendRight a (permOf e) (@fstOf γ α β _ c, @sndOf γ α β _ c)).1 (Equiv.Perm.prodExtendRight a (permOf e) (@fstOf γ α β _ c, @sndOf γ α β _ c)).2
+abbrev MulticoequalizerDiagramOf {π ι T : Type} [Pairs ι ι π] [CompleteLattice T] (x : T) (u : ι → T) (v : π → T) : Prop := CompleteLattice.MulticoequalizerDiagram x u (fun i j => v (pairOf i j))
+abbrev piiUnionInterOf {ι α : Type} (π : ι → Set (Set α)) (S : Set ι) : Set (Set α) := piiUnionInter π S
+noncomputable abbrev upcrossingStratOf {Ω : Type} (a b : ℝ) (f : ℝ → Ω → ℝ) (N n : ℝ) (ω : Ω) : ℝ := MeasureTheory.upcrossingStrat a b (fun k : ℕ => f k) ⌊N⌋₊ ⌊n⌋₊ ω
+abbrev IsMeasurableRatCDFOf {π α : Type} [Pairs α ℝ π] [MeasurableSpace α] (f : π → ℝ) : Prop := ProbabilityTheory.IsMeasurableRatCDF (fun (a : α) (q : ℚ) => f (pairOf a (q : ℝ)))
+abbrev IsRatStieltjesPointOf {π α : Type} [Pairs α ℝ π] (f : π → ℝ) (a : α) : Prop := ProbabilityTheory.IsRatStieltjesPoint (fun (a : α) (q : ℚ) => f (pairOf a (q : ℝ))) a
+noncomputable abbrev linearGrowthInfOf (u : ℝ → ℝ) : ℝ := (LinearGrowth.linearGrowthInf (fun n : ℕ => ((u n : ℝ) : EReal))).toReal
+noncomputable abbrev linearGrowthSupOf (u : ℝ → ℝ) : ℝ := (LinearGrowth.linearGrowthSup (fun n : ℕ => ((u n : ℝ) : EReal))).toReal
+noncomputable abbrev polySumOf {R S : Type} [Ring R] [AddCommGroup S] (p : Polynomial R) (f : ℝ → R → S) : S := p.sum (fun n : ℕ => f n)
+noncomputable abbrev picardOf {π E : Type} [Pairs ℝ E π] [NormedAddCommGroup E] [NormedSpace ℝ E] (f : π → E) (t₀ : ℝ) (x₀ : E) (α : ℝ → E) (t : ℝ) : E := ODE.picard (fun t x => f (pairOf t x)) t₀ x₀ α t
+abbrev AbsolutelyContinuousOnIntervalOf {X : Type} [PseudoMetricSpace X] (f : ℝ → X) (a b : ℝ) : Prop := AbsolutelyContinuousOnInterval f a b
+abbrev IsIndecomposableMat {α β : Type} [Zero α] (A : SqMatrix β α) : Prop := Matrix.IsIndecomposable A
+abbrev replicateRowOf {ι n α : Type} (v : n → α) : ι → n → α := Matrix.replicateRow ι v
+abbrev replicateColOf {m ι α : Type} (w : m → α) : m → ι → α := Matrix.replicateCol ι w
+noncomputable abbrev rectVandermondeOf {α J R : Type} [Fintype J] [LinearOrder J] [CommRing R] (v w : α → R) : α → J → R := fun i j => Matrix.rectVandermonde v w (Fintype.card J) i ((Fintype.orderIsoFinOfCardEq J rfl).symm j)
+noncomputable abbrev vandermondeOf {R ι : Type} [CommRing R] [Fintype ι] [LinearOrder ι] (v : ι → R) : SqMatrix ι R := Matrix.reindex (Fintype.orderIsoFinOfCardEq ι rfl).toEquiv (Fintype.orderIsoFinOfCardEq ι rfl).toEquiv (Matrix.vandermonde (fun k => v ((Fintype.orderIsoFinOfCardEq ι rfl) k)))
+noncomputable abbrev projVandermondeOf {R ι : Type} [CommRing R] [Fintype ι] [LinearOrder ι] (v w : ι → R) : SqMatrix ι R := Matrix.reindex (Fintype.orderIsoFinOfCardEq ι rfl).toEquiv (Fintype.orderIsoFinOfCardEq ι rfl).toEquiv (Matrix.projVandermonde (fun k => v ((Fintype.orderIsoFinOfCardEq ι rfl) k)) (fun k => w ((Fintype.orderIsoFinOfCardEq ι rfl) k)))
+noncomputable abbrev sylvesterOf {R ι : Type} [Ring R] [Fintype ι] [LinearOrder ι] (f g : Polynomial R) (m n : ℝ) : SqMatrix ι R := if h : Fintype.card ι = ⌊m⌋₊ + ⌊n⌋₊ then Matrix.reindex (Fintype.orderIsoFinOfCardEq ι h).toEquiv (Fintype.orderIsoFinOfCardEq ι h).toEquiv (Polynomial.sylvester f g ⌊m⌋₊ ⌊n⌋₊) else 0
+noncomputable abbrev sylvesterDerivOf {R ι : Type} [Ring R] [Fintype ι] [LinearOrder ι] (f : Polynomial R) : SqMatrix ι R := if h : Fintype.card ι = f.natDegree - 1 + f.natDegree then Matrix.reindex (Fintype.orderIsoFinOfCardEq ι h).toEquiv (Fintype.orderIsoFinOfCardEq ι h).toEquiv (Polynomial.sylvesterDeriv f) else 0
+abbrev IsIndecomposableMatB {R ι : Type} [Zero R] (A : SqMatrix ι R) : Prop := Matrix.IsIndecomposable A
+open Classical in
+noncomputable abbrev hermitianCfcOf {𝕜 n : Type} [RCLike 𝕜] [Fintype n] [DecidableEq n] (A : SqMatrix n 𝕜) (f : ℝ → ℝ) : SqMatrix n 𝕜 := if h : Matrix.IsHermitian A then h.cfc f else 0
+abbrev IsFiniteCartanOf {ι : Type} [Fintype ι] [DecidableEq ι] (A : ι → ι → ℝ) : Prop := ∃ B : Matrix ι ι ℤ, (∀ i j, ((B i j : ℤ) : ℝ) = A i j) ∧ B.IsFiniteCartan
+abbrev IsSimplyLacedOf {ι : Type} (A : ι → ι → ℝ) : Prop := ∃ B : Matrix ι ι ℤ, (∀ i j, ((B i j : ℤ) : ℝ) = A i j) ∧ B.IsSimplyLaced
+open Classical in
+noncomputable abbrev matDenOf {m n : Type} [Fintype m] [Fintype n] (A : m → n → ℝ) : ℝ := if h : ∃ B : Matrix m n ℚ, ∀ i j, ((B i j : ℚ) : ℝ) = A i j then ((Matrix.den h.choose : ℕ) : ℝ) else 0
+open Classical in
+noncomputable abbrev matNumOf {m n : Type} [Fintype m] [Fintype n] (A : m → n → ℝ) : m → n → ℝ := if h : ∃ B : Matrix m n ℚ, ∀ i j, ((B i j : ℚ) : ℝ) = A i j then fun i j => ((Matrix.num h.choose i j : ℤ) : ℝ) else 0
+noncomputable abbrev IsAntidiagTupleOf {ι : Type} [Fintype ι] (x : ι → ℝ) (n : ℝ) : Prop := ∃ f ∈ Finset.Nat.antidiagonalTuple (Fintype.card ι) ⌊n⌋₊, ∀ i, x i = ((f ((Fintype.equivFin ι) i) : ℕ) : ℝ)
+noncomputable abbrev IsMulAntidiagTupleOf {ι : Type} [Fintype ι] (x : ι → ℝ) (n : ℝ) : Prop := ∃ f ∈ Nat.finMulAntidiag (Fintype.card ι) ⌊n⌋₊, ∀ i, x i = ((f ((Fintype.equivFin ι) i) : ℕ) : ℝ)
+noncomputable abbrev IsInBehrendBoxOf {ι : Type} [Fintype ι] (x : ι → ℝ) (d : ℝ) : Prop := ∃ f ∈ Behrend.box (Fintype.card ι) ⌊d⌋₊, ∀ i, x i = ((f ((Fintype.equivFin ι) i) : ℕ) : ℝ)
+noncomputable abbrev IsOnBehrendSphereOf {ι : Type} [Fintype ι] (x : ι → ℝ) (d : ℝ) (k : ℝ) : Prop := ∃ f ∈ Behrend.sphere (Fintype.card ι) ⌊d⌋₊ ⌊k⌋₊, ∀ i, x i = ((f ((Fintype.equivFin ι) i) : ℕ) : ℝ)
+abbrev HasMaxCutPropertyAtOf {D C : Type} [PartialOrder C] (f : D → D → C) (a b : D) : Prop := Function.HasMaxCutPropertyAt (fun x : Fin 2 → D => f (x 0) (x 1)) a b
+abbrev HasMaxCutPropertyOf {D C : Type} [PartialOrder C] (f : D → D → C) : Prop := Function.HasMaxCutProperty (fun x : Fin 2 → D => f (x 0) (x 1))
+open Classical in
+noncomputable abbrev ofDigitsOf (d : ℝ → ℝ) (b : ℝ) : ℝ := if h : 0 < ⌊b⌋₊ then Real.ofDigits (b := ⌊b⌋₊) (fun n => ⟨⌊d n⌋₊ % ⌊b⌋₊, Nat.mod_lt _ h⟩) else 0
+open Classical in
+noncomputable abbrev ofDigitsTermOf (d : ℝ → ℝ) (b : ℝ) (n : ℝ) : ℝ := if h : 0 < ⌊b⌋₊ then Real.ofDigitsTerm (b := ⌊b⌋₊) (fun n => ⟨⌊d n⌋₊ % ⌊b⌋₊, Nat.mod_lt _ h⟩) ⌊n⌋₊ else 0
+open Classical in
+noncomputable abbrev realDigitOf (x : ℝ) (b : ℝ) (n : ℝ) : ℝ := if h : ⌊b⌋₊ ≠ 0 then haveI : NeZero ⌊b⌋₊ := ⟨h⟩; (((Real.digits x ⌊b⌋₊ ⌊n⌋₊ : Fin ⌊b⌋₊) : ℕ) : ℝ) else 0
+abbrev IsHolderTripleOf (p q r : ℝ) : Prop := Real.HolderTriple p q r
+abbrev IsUnitTrinomialOf {R : Type} [Ring R] (p : Polynomial R) : Prop := ∃ q : Polynomial ℤ, q.IsUnitTrinomial ∧ q.map (Int.castRingHom R) = p
+noncomputable abbrev mahlerMeasureOf (p : Polynomial ℂ) : ℝ := p.mahlerMeasure
+noncomputable abbrev logMahlerMeasureOf (p : Polynomial ℂ) : ℝ := p.logMahlerMeasure
+noncomputable abbrev derivRootWeightOf (p : Polynomial ℂ) (z w : ℂ) : ℝ := Polynomial.derivRootWeight p z w
+noncomputable abbrev torusMapOf {ι : Type} [Fintype ι] (c : ι → ℂ) (R θ : ι → ℝ) (i : ι) : ℂ := torusMap (fun k => c ((Fintype.equivFin ι).symm k)) (fun k => R ((Fintype.equivFin ι).symm k)) (fun k => θ ((Fintype.equivFin ι).symm k)) ((Fintype.equivFin ι) i)
+/-- A family of types indexed by `ι`, given as one type `E`: the family `fam` and an identification of `E` with
+its disjoint union. Every family `A : ι → Type` is one (`sigmaTypeFamily`, with `fam = A` by definition), so a
+statement about every type with this class is a statement about every family of types. -/
+class TypeFamilyOf (ι E : Type) where
+  /-- The family. -/
+  fam : ι → Type
+  /-- The type is the disjoint union of the family. -/
+  equiv : E ≃ (Σ i, fam i)
+/-- The family of types of which `E` is the disjoint union. -/
+abbrev famOf (ι E : Type) [TypeFamilyOf ι E] : ι → Type := TypeFamilyOf.fam (ι := ι) (E := E)
+/-- `E` as Mathlib's type of the homogeneous elements of the family (`GradedMonoid A`, which is `Σ i, A i`). -/
+noncomputable abbrev famEquivOf (ι E : Type) [TypeFamilyOf ι E] : E ≃ GradedMonoid (famOf ι E) := TypeFamilyOf.equiv
+instance sigmaTypeFamily {ι : Type} (A : ι → Type) : TypeFamilyOf ι (Σ i, A i) := ⟨A, Equiv.refl _⟩
+/-- `AddCommMonoid ·` at every index of the family. -/
+class AddCommMonoidFamilyOf (ι E : Type) [TypeFamilyOf ι E] where
+  str : ∀ i, AddCommMonoid (famOf ι E i)
+instance AddCommMonoidFamilyOf.inst {ι E : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (i : ι) : AddCommMonoid (famOf ι E i) := AddCommMonoidFamilyOf.str i
+/-- `AddCommGroup ·` at every index of the family. -/
+class AddCommGroupFamilyOf (ι E : Type) [TypeFamilyOf ι E] where
+  str : ∀ i, AddCommGroup (famOf ι E i)
+instance AddCommGroupFamilyOf.inst {ι E : Type} [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] (i : ι) : AddCommGroup (famOf ι E i) := AddCommGroupFamilyOf.str i
+instance AddCommGroupFamilyOf.toMonoidFamily {ι E : Type} [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] : AddCommMonoidFamilyOf ι E := ⟨fun i => (AddCommGroupFamilyOf.str (ι := ι) (E := E) i).toAddCommMonoid⟩
+/-- `TopologicalSpace ·` at every index of the family. -/
+class TopFamilyOf (ι E : Type) [TypeFamilyOf ι E] where
+  str : ∀ i, TopologicalSpace (famOf ι E i)
+instance TopFamilyOf.inst {ι E : Type} [TypeFamilyOf ι E] [TopFamilyOf ι E] (i : ι) : TopologicalSpace (famOf ι E i) := TopFamilyOf.str i
+/-- `Module ℝ ·` at every index of the family. -/
+class RealModuleFamilyOf (ι E : Type) [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] where
+  str : ∀ i, Module ℝ (famOf ι E i)
+instance RealModuleFamilyOf.inst {ι E : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [RealModuleFamilyOf ι E] (i : ι) : Module ℝ (famOf ι E i) := RealModuleFamilyOf.str i
+/-- The index of an element of the disjoint union of a family. -/
+noncomputable abbrev fibreIndexOf {E ι : Type} [TypeFamilyOf ι E] (x : E) : ι := (famEquivOf ι E x).1
+/-- The elements of a set of elements of a family that lie over the index `i`. -/
+noncomputable abbrev fibreSetOf {E ι : Type} [TypeFamilyOf ι E] (s : Set E) (i : ι) : Set E := {x | x ∈ s ∧ fibreIndexOf x = i}
+/-- Mathlib's `GradedMonoid.GMul` of the family of which `E` is the disjoint union. -/
+class GMulOf (ι E : Type) [Add ι] [TypeFamilyOf ι E] where
+  str : GradedMonoid.GMul (famOf ι E)
+instance GMulOf.inst {ι E : Type} [Add ι] [TypeFamilyOf ι E] [GMulOf ι E] : GradedMonoid.GMul (famOf ι E) := GMulOf.str
+/-- Mathlib's `GradedMonoid.GOne` of the family of which `E` is the disjoint union. -/
+class GOneOf (ι E : Type) [Zero ι] [TypeFamilyOf ι E] where
+  str : GradedMonoid.GOne (famOf ι E)
+instance GOneOf.inst {ι E : Type} [Zero ι] [TypeFamilyOf ι E] [GOneOf ι E] : GradedMonoid.GOne (famOf ι E) := GOneOf.str
+/-- Mathlib's `GradedMonoid.GMonoid` of the family of which `E` is the disjoint union. -/
+class GMonoidOf (ι E : Type) [AddMonoid ι] [TypeFamilyOf ι E] where
+  str : GradedMonoid.GMonoid (famOf ι E)
+instance GMonoidOf.inst {ι E : Type} [AddMonoid ι] [TypeFamilyOf ι E] [GMonoidOf ι E] : GradedMonoid.GMonoid (famOf ι E) := GMonoidOf.str
+/-- Mathlib's `GradedMonoid.GCommMonoid` of the family of which `E` is the disjoint union. -/
+class GCommMonoidOf (ι E : Type) [AddCommMonoid ι] [TypeFamilyOf ι E] where
+  str : GradedMonoid.GCommMonoid (famOf ι E)
+instance GCommMonoidOf.inst {ι E : Type} [AddCommMonoid ι] [TypeFamilyOf ι E] [GCommMonoidOf ι E] : GradedMonoid.GCommMonoid (famOf ι E) := GCommMonoidOf.str
+/-- Mathlib's `DirectSum.GNonUnitalNonAssocSemiring` of the family of which `E` is the disjoint union. -/
+class GNonUnitalNonAssocSemiringOf (ι E : Type) [Add ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] where
+  str : DirectSum.GNonUnitalNonAssocSemiring (famOf ι E)
+instance GNonUnitalNonAssocSemiringOf.inst {ι E : Type} [Add ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [GNonUnitalNonAssocSemiringOf ι E] : DirectSum.GNonUnitalNonAssocSemiring (famOf ι E) := GNonUnitalNonAssocSemiringOf.str
+/-- Mathlib's `DirectSum.GSemiring` of the family of which `E` is the disjoint union. -/
+class GSemiringOf (ι E : Type) [AddMonoid ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] where
+  str : DirectSum.GSemiring (famOf ι E)
+instance GSemiringOf.inst {ι E : Type} [AddMonoid ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [GSemiringOf ι E] : DirectSum.GSemiring (famOf ι E) := GSemiringOf.str
+/-- Mathlib's `DirectSum.GCommSemiring` of the family of which `E` is the disjoint union. -/
+class GCommSemiringOf (ι E : Type) [AddCommMonoid ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] where
+  str : DirectSum.GCommSemiring (famOf ι E)
+instance GCommSemiringOf.inst {ι E : Type} [AddCommMonoid ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [GCommSemiringOf ι E] : DirectSum.GCommSemiring (famOf ι E) := GCommSemiringOf.str
+/-- Mathlib's `DirectSum.GRing` of the family of which `E` is the disjoint union. -/
+class GRingOf (ι E : Type) [AddMonoid ι] [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] where
+  str : DirectSum.GRing (famOf ι E)
+instance GRingOf.inst {ι E : Type} [AddMonoid ι] [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] [GRingOf ι E] : DirectSum.GRing (famOf ι E) := GRingOf.str
+/-- Mathlib's `DirectSum.GCommRing` of the family of which `E` is the disjoint union. -/
+class GCommRingOf (ι E : Type) [AddCommMonoid ι] [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] where
+  str : DirectSum.GCommRing (famOf ι E)
+instance GCommRingOf.inst {ι E : Type} [AddCommMonoid ι] [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] [GCommRingOf ι E] : DirectSum.GCommRing (famOf ι E) := GCommRingOf.str
+instance GMonoidOf.toGMulOf {ι E : Type} [AddMonoid ι] [TypeFamilyOf ι E] [GMonoidOf ι E] : GMulOf ι E := ⟨inferInstance⟩
+instance GMonoidOf.toGOneOf {ι E : Type} [AddMonoid ι] [TypeFamilyOf ι E] [GMonoidOf ι E] : GOneOf ι E := ⟨inferInstance⟩
+instance GCommMonoidOf.toGMonoidOf {ι E : Type} [AddCommMonoid ι] [TypeFamilyOf ι E] [GCommMonoidOf ι E] : GMonoidOf ι E := ⟨inferInstance⟩
+instance GNonUnitalNonAssocSemiringOf.toGMulOf {ι E : Type} [Add ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [GNonUnitalNonAssocSemiringOf ι E] : GMulOf ι E := ⟨inferInstance⟩
+instance GSemiringOf.toGNonUnitalNonAssocSemiringOf {ι E : Type} [AddMonoid ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [GSemiringOf ι E] : GNonUnitalNonAssocSemiringOf ι E := ⟨inferInstance⟩
+instance GSemiringOf.toGMonoidOf {ι E : Type} [AddMonoid ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [GSemiringOf ι E] : GMonoidOf ι E := ⟨inferInstance⟩
+instance GCommSemiringOf.toGSemiringOf {ι E : Type} [AddCommMonoid ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [GCommSemiringOf ι E] : GSemiringOf ι E := ⟨inferInstance⟩
+instance GCommSemiringOf.toGCommMonoidOf {ι E : Type} [AddCommMonoid ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [GCommSemiringOf ι E] : GCommMonoidOf ι E := ⟨inferInstance⟩
+instance GRingOf.toGSemiringOf {ι E : Type} [AddMonoid ι] [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] [GRingOf ι E] : GSemiringOf ι E := ⟨inferInstance⟩
+instance GCommRingOf.toGRingOf {ι E : Type} [AddCommMonoid ι] [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] [GCommRingOf ι E] : GRingOf ι E := ⟨inferInstance⟩
+instance GCommRingOf.toGCommSemiringOf {ι E : Type} [AddCommMonoid ι] [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] [GCommRingOf ι E] : GCommSemiringOf ι E := ⟨inferInstance⟩
+noncomputable abbrev gMulOf {E ι : Type} [Add ι] [TypeFamilyOf ι E] [GMulOf ι E] (x y : E) : E := (famEquivOf ι E).symm (famEquivOf ι E x * famEquivOf ι E y)
+noncomputable abbrev gOneOf {E ι : Type} [Zero ι] [TypeFamilyOf ι E] [GOneOf ι E] (_ : Set E) : E := (famEquivOf ι E).symm 1
+noncomputable abbrev gNPowOf {E ι : Type} [AddMonoid ι] [TypeFamilyOf ι E] [GMonoidOf ι E] (x : E) (n : ℝ) : E := (famEquivOf ι E).symm (famEquivOf ι E x ^ ⌊n⌋₊)
+noncomputable abbrev gNatCastOf {E ι : Type} [AddMonoid ι] [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [GSemiringOf ι E] (n : ℝ) (_ : Set E) : E := (famEquivOf ι E).symm (GradedMonoid.mk 0 (DirectSum.GSemiring.natCast ⌊n⌋₊))
+noncomputable abbrev gIntCastOf {E ι : Type} [AddMonoid ι] [TypeFamilyOf ι E] [AddCommGroupFamilyOf ι E] [GRingOf ι E] (n : ℝ) (_ : Set E) : E := (famEquivOf ι E).symm (GradedMonoid.mk 0 (DirectSum.GRing.intCast ⌊n⌋))
+abbrev HasGSMulOf {M A ι : Type} [Add ι] [TypeFamilyOf ι M] [TypeFamilyOf ι A] : Prop := Nonempty (GradedMonoid.GSMul (famOf ι A) (famOf ι M))
+abbrev HasGMulActionOf {M A ι : Type} [AddMonoid ι] [TypeFamilyOf ι M] [TypeFamilyOf ι A] [GMonoidOf ι A] : Prop := Nonempty (GradedMonoid.GMulAction (famOf ι A) (famOf ι M))
+abbrev HasGAlgebraOf {A R ι : Type} [AddMonoid ι] [CommSemiring R] [TypeFamilyOf ι A] [AddCommMonoidFamilyOf ι A] [GSemiringOf ι A] : Prop := ∃ _ : ∀ i, Module R (famOf ι A i), Nonempty (DirectSum.GAlgebra R (famOf ι A))
+/-- The total space of the family of which `T` is the disjoint union, as Mathlib's `Bundle.TotalSpace F`, is `T`. -/
+noncomputable abbrev totalSpaceEquivOf (F B T : Type) [TypeFamilyOf B T] : Bundle.TotalSpace F (famOf B T) ≃ T :=
+  (Equiv.mk (fun p => (⟨p.proj, p.snd⟩ : Σ b, famOf B T b)) (fun s => ⟨s.1, s.2⟩) (fun _ => rfl) (fun _ => rfl)).trans (TypeFamilyOf.equiv (ι := B) (E := T)).symm
+/-- The topology of `T` on Mathlib's total space of the family. -/
+noncomputable abbrev totalSpaceTopologyOf (F B T : Type) [TopologicalSpace T] [TypeFamilyOf B T] : TopologicalSpace (Bundle.TotalSpace F (famOf B T)) :=
+  TopologicalSpace.induced (totalSpaceEquivOf F B T) inferInstance
+abbrev IsFiberBundleOf {T F B : Type} [TopologicalSpace T] [TopologicalSpace F] [TopologicalSpace B] [TypeFamilyOf B T] [TopFamilyOf B T] : Prop := Nonempty (@FiberBundle B F _ _ (famOf B T) (totalSpaceTopologyOf F B T) _)
+abbrev IsVectorBundleOf {T F B : Type} [TopologicalSpace T] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B] [TypeFamilyOf B T] [TopFamilyOf B T] [AddCommMonoidFamilyOf B T] [RealModuleFamilyOf B T] : Prop := letI := totalSpaceTopologyOf F B T; ∃ _ : FiberBundle F (famOf B T), VectorBundle ℝ F (famOf B T)
+abbrev IsGeneratedByFamilyOf {X Y ι : Type} [TypeFamilyOf ι X] [TopFamilyOf ι X] [TopologicalSpace Y] : Prop := Topology.IsGeneratedBy (famOf ι X) Y
+abbrev HasGDistribMulActionOf {M A ι : Type} [AddMonoid ι] [TypeFamilyOf ι M] [AddCommMonoidFamilyOf ι M] [TypeFamilyOf ι A] [GMonoidOf ι A] : Prop := Nonempty (DirectSum.GdistribMulAction (famOf ι A) (famOf ι M))
+abbrev HasGModuleOf {M A ι : Type} [AddMonoid ι] [TypeFamilyOf ι M] [AddCommMonoidFamilyOf ι M] [TypeFamilyOf ι A] [AddCommMonoidFamilyOf ι A] [GSemiringOf ι A] : Prop := Nonempty (DirectSum.Gmodule (famOf ι A) (famOf ι M))
+/-- Mathlib's `Bundle.RiemannianBundle` of the family of which `E` is the disjoint union. -/
+class RiemannianBundleOf (ι E : Type) [TypeFamilyOf ι E] [TopFamilyOf ι E] [AddCommGroupFamilyOf ι E] [RealModuleFamilyOf ι E] where
+  str : Bundle.RiemannianBundle (famOf ι E)
+instance RiemannianBundleOf.inst {ι E : Type} [TypeFamilyOf ι E] [TopFamilyOf ι E] [AddCommGroupFamilyOf ι E] [RealModuleFamilyOf ι E] [RiemannianBundleOf ι E] : Bundle.RiemannianBundle (famOf ι E) := RiemannianBundleOf.str
+/-- An inner product space structure at every index of the family (Mathlib `∀ b, NormedAddCommGroup (E b)`, `∀ b, InnerProductSpace ℝ (E b)`). -/
+class InnerProductFamilyOf (ι E : Type) [TypeFamilyOf ι E] where
+  normed : ∀ i, NormedAddCommGroup (famOf ι E i)
+  inner : ∀ i, InnerProductSpace ℝ (famOf ι E i)
+instance InnerProductFamilyOf.instNormed {ι E : Type} [TypeFamilyOf ι E] [InnerProductFamilyOf ι E] (i : ι) : NormedAddCommGroup (famOf ι E i) := InnerProductFamilyOf.normed i
+instance InnerProductFamilyOf.instInner {ι E : Type} [TypeFamilyOf ι E] [InnerProductFamilyOf ι E] (i : ι) : InnerProductSpace ℝ (famOf ι E i) := InnerProductFamilyOf.inner i
+abbrev IsContinuousRiemannianBundleOf {T F B : Type} [TopologicalSpace T] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B] [TypeFamilyOf B T] [InnerProductFamilyOf B T] : Prop := letI := totalSpaceTopologyOf F B T; ∃ _ : FiberBundle F (famOf B T), ∃ _ : VectorBundle ℝ F (famOf B T), IsContinuousRiemannianBundle F (famOf B T)
+/-- A map from the indices into the disjoint union of a family that takes every index `i` into the member at `i`: an element of the product `Π i, A i` of the family. -/
+abbrev IsFamilySectionOf {ι E : Type} [TypeFamilyOf ι E] (s : ι → E) : Prop := ∀ i, fibreIndexOf (s i) = i
+abbrev GradedSMulFamB {ι M R : Type} [AddMonoid ι] [AddCommGroup M] [Ring R] [Module R M] (A : ι → Set R) (B : ι → Set M) : Prop := ∃ 𝒜 : ι → AddSubmonoid R, (∀ i, (𝒜 i : Set R) = A i) ∧ ∃ ℬ : ι → AddSubmonoid M, (∀ i, (ℬ i : Set M) = B i) ∧ SetLike.GradedSMul 𝒜 ℬ
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
