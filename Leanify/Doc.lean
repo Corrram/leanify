@@ -5053,6 +5053,25 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       let rty : Ty := .fn (.tvar a) (.fn (.tvar b) .prop)
       Elab.ensureMaps rty
       return ⟨r, rty, none⟩
+  -- a set of maps between two types of the article (`Let $F$ be a set of maps from $X$ to
+  -- $Y$.`): a set of elements of the type of the maps, of which the words about sets of maps
+  -- (the entries of two types, read between these two from here on) are said
+  let mapSetAt : Option (Codes × Codes × Codes) :=
+    match np.filter (fun (c : Chunk) => match c with | .w w => w != w!"a" && w != w!"an" | _ => true) with
+    | [.w s, .w o, .w m, .m [.id f], .w fr, .m [.id x], .w to, .m [.id y]] =>
+      if s == w!"set" && o == w!"of" && (m == w!"maps" || m == w!"functions") && fr == w!"from" && to == w!"to"
+      then some (f, x, y) else none
+    | _ => none
+  if let some (f, x, y) := mapSetAt then
+    let typeNamed (nm : Codes) : Option Nat :=
+      ((st0.envBinders ++ st0.fixed.map (·.2)).findSome? fun b =>
+        match b.ty with | .kind n => if b.name == nm then some n else none | _ => none) <|>
+      (st0.tyVars.zipIdx.filter fun e => e.1.1 == nm).getLast?.map (·.2)
+    let some a := typeNamed x | fail E.finding (w!"the maps of a set of maps are between types that the article binds: " ++ x)
+    let some b := typeNamed y | fail E.finding (w!"the maps of a set of maps are between types that the article binds: " ++ y)
+    let mty : Ty := .fn (.tvar a) (.tvar b)
+    Elab.ensureMaps mty
+    return ⟨f, .fn mty .prop, none⟩
   -- a family of objects of a noun indexed by the elements of a set of the article (`Let
   -- $(A_i)_{i\in I}$ be a family of open subsets of $X$`, which `Notation.familyVars` writes
   -- `… indexed by $I$`): a map of the indices whose every value is such an object
@@ -7812,8 +7831,16 @@ def withoutSlotArgs (V : Vocab) (np : List Chunk) : List Chunk := Id.run do
   let preps : List Codes := ((V.nouns ++ V.generic.kinds ++ V.generic.nouns).filterMap fun n => n.arg.map (·.1)).flatten.eraseDups ++
     -- (and the last word of a second complement, `… indexed by $I$`)
     ((V.nouns ++ V.generic.nouns).filterMap fun n => n.arg2.bind (·.1.getLast?))
+  -- (the two types of the maps of a set or family of maps, `a set of maps $F$ from $X$ to $Y$`:
+  -- types that the article has bound, which the phrase uses; were they counted as its own
+  -- variables, the binder would come before the types of the result that it is about)
+  let ofMaps : Bool := (List.range np.length).any fun j =>
+    match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk), (np[j + 2]? : Option Chunk) with
+    | some (.w a), some (.w b), some (.w c) => a == w!"set" && b == w!"of" && (c == w!"maps" || c == w!"functions")
+    | _, _, _ => false
   let argIdx : List Nat := (List.range np.length).filter fun k => match (np[k]? : Option Chunk), (np[k + 1]? : Option Chunk) with
-    | some (Chunk.w p), some (Chunk.m _) => k > 0 && preps.contains (Grammar.lower p)
+    | some (Chunk.w p), some (Chunk.m _) => k > 0 && (preps.contains (Grammar.lower p) ||
+        (ofMaps && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to")))
     | _, _ => false
   if mods.isEmpty && argIdx.isEmpty then return np
   let mut drop : List Nat := argIdx.map (· + 1)

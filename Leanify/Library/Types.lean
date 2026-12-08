@@ -6316,7 +6316,28 @@ def mods : List Modifier := [
     doc := "of two elements and a relation: they are related by the least congruence of the addition that contains the relation (Mathlib `AddConGen.Rel`)" },
   { phrase := phrase!"reachable by a path from $v$", prenominal := false, ty := P,
     pred := close <| lamT P (fun _ => tt) fun a => lamT P (fun _ => tt) fun x => k2 (C0 + 0) a x,
-    doc := "of two vertices of a quiver: there is a path from the second to the first (Mathlib `Quiver.Reachable`)" }
+    doc := "of two vertices of a quiver: there is a path from the second to the first (Mathlib `Quiver.Reachable`)" },
+  { phrase := phrase!"equicontinuous", prenominal := true, ty := (PQ ⟶ .prop),
+    pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 125)),
+    doc := "of a set of maps from a topological space to a uniform space: its maps, as a family indexed by the set, are equicontinuous (Mathlib `Set.Equicontinuous`)" },
+  { phrase := phrase!"equicontinuous at $v$", prenominal := false, ty := (PQ ⟶ .prop),
+    pred := close <| lamT P (fun _ => tt) fun x => lamT (PQ ⟶ .prop) (fun _ => tt) fun h => kk2 (C0 + 126) h x,
+    doc := "of a set of maps from a topological space to a uniform space and a point (Mathlib `Set.EquicontinuousAt`)" },
+  { phrase := phrase!"equicontinuous on $v$", prenominal := false, ty := (PQ ⟶ .prop),
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT (PQ ⟶ .prop) (fun _ => tt) fun h => kk2 (C0 + 127) h a,
+    doc := "of a set of maps from a topological space to a uniform space and a subset: equicontinuous along the subset at each of its points (Mathlib `Set.EquicontinuousOn`)" },
+  { phrase := phrase!"equicontinuous at $v$ within $v$", prenominal := false, ty := (PQ ⟶ .prop),
+    pred := close <| lamT P (fun _ => tt) fun x => lamT SP (fun _ => tt) fun a => lamT (PQ ⟶ .prop) (fun _ => tt) fun h => app (kk2 (C0 + 128) h x) a,
+    doc := "of a set of maps from a topological space to a uniform space, a point and a subset: equicontinuous at the point along the subset (Mathlib `Set.EquicontinuousWithinAt`)" },
+  { phrase := phrase!"uniformly equicontinuous", prenominal := true, ty := (PQ ⟶ .prop),
+    pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 129)),
+    doc := "of a set of maps between uniform spaces: its maps, as a family indexed by the set, are uniformly equicontinuous (Mathlib `Set.UniformEquicontinuous`)" },
+  { phrase := phrase!"uniformly equicontinuous on $v$", prenominal := false, ty := (PQ ⟶ .prop),
+    pred := close <| lamT SP (fun _ => tt) fun a => lamT (PQ ⟶ .prop) (fun _ => tt) fun h => kk2 (C0 + 130) h a,
+    doc := "of a set of maps between uniform spaces and a subset: uniformly equicontinuous along the subset (Mathlib `Set.UniformEquicontinuousOn`)" },
+  { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
+    pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
+    doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
 ]
 -- «SegA: notions»
 def notions : List Notion := [
@@ -6697,7 +6718,9 @@ def notions : List Notion := [
   { name := phrase!"additive period of $v$ under $v$", ty := P ⟶ Q ⟶ .real, value := close <| lamT P (fun _ => tt) fun x => lamT Q (fun _ => tt) fun g => kk2 (C0 + 17) g x,
     doc := "of a point of a set with an additive action and an element that acts: the least positive `n` with `n • g +ᵥ x = x`, `0` where there is none (Mathlib `AddAction.period`)" },
   { name := phrase!"root of the arborescence $v$", ty := SP ⟶ P, value := .constAt (C0 + 2) [P],
-    doc := "of an arborescence: its root (Mathlib `Quiver.root`)" }
+    doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
+  { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
+    doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
 ]
 -- «SegA: notations»
 def methods : List Method := []

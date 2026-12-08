@@ -1887,6 +1887,12 @@ name = "GapTailB4"
 srcDir = "tests"
 globs = ["GapTailB4.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of maps.
+name = "GapSetsOfMaps"
+srcDir = "tests"
+globs = ["GapSetsOfMaps.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

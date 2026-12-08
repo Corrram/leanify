@@ -4139,6 +4139,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | congruent to $x$ by $a$ | α | of two elements and a relation: they are related by the least congruence of the multiplication that contains the relation (Mathlib `ConGen.Rel`) |
 | additively congruent to $x$ by $a$ | α | of two elements and a relation: they are related by the least congruence of the addition that contains the relation (Mathlib `AddConGen.Rel`) |
 | reachable by a path from $x$ | α | of two vertices of a quiver: there is a path from the second to the first (Mathlib `Quiver.Reachable`) |
+| equicontinuous | (α → β) → Prop | of a set of maps from a topological space to a uniform space: its maps, as a family indexed by the set, are equicontinuous (Mathlib `Set.Equicontinuous`) |
+| equicontinuous at $x$ | (α → β) → Prop | of a set of maps from a topological space to a uniform space and a point (Mathlib `Set.EquicontinuousAt`) |
+| equicontinuous on $x$ | (α → β) → Prop | of a set of maps from a topological space to a uniform space and a subset: equicontinuous along the subset at each of its points (Mathlib `Set.EquicontinuousOn`) |
+| equicontinuous at $x$ within $a$ | (α → β) → Prop | of a set of maps from a topological space to a uniform space, a point and a subset: equicontinuous at the point along the subset (Mathlib `Set.EquicontinuousWithinAt`) |
+| uniformly equicontinuous | (α → β) → Prop | of a set of maps between uniform spaces: its maps, as a family indexed by the set, are uniformly equicontinuous (Mathlib `Set.UniformEquicontinuous`) |
+| uniformly equicontinuous on $x$ | (α → β) → Prop | of a set of maps between uniform spaces and a subset: uniformly equicontinuous along the subset (Mathlib `Set.UniformEquicontinuousOn`) |
+| point-separating | (α → β) → Prop | of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -4701,6 +4708,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | conjugate negation of $a$ at $b$ | (α → β) → α → β | of a map from an additive group to a commutative star ring and a point: the conjugate of `f (-x)` (Mathlib `conjneg`) |
 | additive period of $a$ under $b$ | α → β → ℝ | of a point of a set with an additive action and an element that acts: the least positive `n` with `n • g +ᵥ x = x`, `0` where there is none (Mathlib `AddAction.period`) |
 | root of the arborescence $a$ | (α → Prop) → α | of an arborescence: its root (Mathlib `Quiver.root`) |
+| value set of $a$ on $b$ | ((α → β) → Prop) → (α → Prop) → β → Prop | of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |

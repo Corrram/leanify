@@ -964,8 +964,11 @@ def ensureMaps (t : Ty) : M Unit := do
 of maps from $X$ to $Y$.`): the entries of the vocabulary written for three types, a family
 `ι → X → α` of maps, are read at these three from here on (once for each triple). -/
 def ensureMapFamily (i a b : Ty) : M Unit := do
+  if (← get).tyMaps.any fun e => e.2.1 == Ty.fn i a && e.2.2 == b then return
+  -- (a family of maps of a type to itself, `ι → X → X`: the entries about it are written for
+  -- two types, the indices and the type, as the entries about the maps between these two)
+  if a == b then ensureMaps (.fn i a)
   let st ← get
-  if st.tyMaps.any fun e => e.2.1 == Ty.fn i a && e.2.2 == b then return
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
   let V := st.vocab
   let V := V.instancesFor [i, a, b] (V.classesAt classes i ++ V.classesAt classes a ++ V.classesAt classes b)

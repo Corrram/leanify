@@ -449,12 +449,19 @@ Still open from the list, now within reach:
   proof: the object where the hypothesis holds and an arbitrary element of a nonempty type
   where it fails.
 
-- Still not read: a set of maps `Set (X → Y)` as the subject of a modifier (`Set.Equicontinuous`,
-  `Set.SeparatesPoints`, `Set.seq`). A binder `Let $F$ be a set of maps from $X$ to $Y$` was
-  tried (2026-12-08): the claim then binds the types `X` and `Y` a second time after `F`, and
-  its Lean statement does not typecheck (`Set (X✝ → Y✝)`). The same happens for a family of
-  maps indexed by its own domain (`$(f_x)_{x\in X}$` from `X` to `Y`). The constants
-  `SetEquicontinuousOf` … `setSeqOf` are in the table without phrases.
+- A set of maps between two types is bound by `Let $F$ be a set of maps from $X$ to $Y$.`
+  (`Doc.nounPhrase`; its type is `(X → Y) → Prop`, and the entries of two types are read between
+  the two, `Elab.ensureMaps`): `equicontinuous`, `uniformly equicontinuous`, `point-separating`,
+  `the value set of $F$ on $A$` (`Set.Equicontinuous` …, `Set.SeparatesPoints`, `Set.seq`;
+  tests/GapSetsOfMaps). What had failed (2026-12-08) was not the binder: the letters after `from`
+  and `to` of a set or family of maps were counted as variables that the phrase binds
+  (`Doc.withoutSlotArgs`), so the binder was put BEFORE the types of the result that it is about,
+  and every claim bound these types once more inside. A family indexed by a third type escaped
+  only because its index made the binder late. Not read: `for every set $F$ of maps from $X$
+  to $Y$` (the variable before `of`), a set of maps into `ℝ`.
+- A family of maps of a type to itself (`ι → X → X`) also reads the entries of two types at the
+  indices and the type (`Elab.ensureMapFamily`), for entries of the type `P ⟶ (Q ⟶ Q)`. None is
+  in the table yet: `IsInvariant` and `IsForwardInvariant` need `Mathlib.Dynamics.Flow`.
 
 - A measure is bound on a measurable space (`Let $\mu$ be a measure on $X$.`, Mathlib
   `MeasureTheory.Measure`); entries with one measure also exist for `volume` on a measure space.

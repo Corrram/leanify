@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Sets of maps between two types as subjects: equicontinuous and point-separating sets of maps, the value set; a family of maps indexed by its own domain.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sets of maps}
+
+\begin{lemma}\label{setequicontinuous}
+Let $X$ be a topological space and let $Y$ be a uniform space. Let $F$ be a set of maps from $X$ to $Y$. If $F$ is equicontinuous, then $F$ is equicontinuous.
+\end{lemma}
+
+\begin{lemma}\label{setequicontinuousat}
+Let $X$ be a topological space and let $Y$ be a uniform space. Let $x\in X$ and let $F$ be a set of maps from $X$ to $Y$. If $F$ is equicontinuous, then $F$ is equicontinuous at $x$.
+\end{lemma}
+
+\begin{lemma}\label{setequicontinuouson}
+Let $X$ be a topological space and let $Y$ be a uniform space. Let $A\subseteq X$ and let $F$ be a set of maps from $X$ to $Y$. If $F$ is equicontinuous, then $F$ is equicontinuous on $A$.
+\end{lemma}
+
+\begin{lemma}\label{setequicontinuouswithinat}
+Let $X$ be a topological space and let $Y$ be a uniform space. Let $x\in X$, let $A\subseteq X$ and let $F$ be a set of maps from $X$ to $Y$. If $F$ is equicontinuous at $x$, then $F$ is equicontinuous at $x$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{setuniformequicontinuous}
+Let $X$ be a uniform space and let $Y$ be a uniform space. Let $F$ be a set of maps from $X$ to $Y$. If $F$ is uniformly equicontinuous, then $F$ is equicontinuous.
+\end{lemma}
+
+\begin{lemma}\label{setuniformequicontinuouson}
+Let $X$ be a uniform space and let $Y$ be a uniform space. Let $A\subseteq X$ and let $F$ be a set of maps from $X$ to $Y$. If $F$ is uniformly equicontinuous, then $F$ is uniformly equicontinuous on $A$.
+\end{lemma}
+
+\begin{lemma}\label{setseparatespoints}
+Let $X$ be a set and let $Y$ be a set. Let $F$ be a set of maps from $X$ to $Y$ and let $G$ be a set of maps from $X$ to $Y$. If $F\subseteq G$ and $F$ is point-separating, then $G$ is point-separating.
+\end{lemma}
+
+\begin{lemma}\label{setseq}
+Let $X$ be a set and let $Y$ be a set. Let $F$ be a set of maps from $X$ to $Y$, let $A\subseteq X$ and let $B$ be the value set of $F$ on $A$. Let $f\colon X\to Y$ be a map and let $x\in X$. If $f\in F$ and $x\in A$, then $f(x)\in B$.
+\end{lemma}
+
+\begin{lemma}\label{selfmaps}
+Let $X$ be a uniform space. Let $F$ be a set of maps from $X$ to $X$. If $F$ is uniformly equicontinuous, then $F$ is equicontinuous.
+\end{lemma}
+
+\begin{lemma}\label{selfindexed}
+Let $X$ be a topological space and let $Y$ be a uniform space. Let $(f_i)_{i\in X}$ be a family of maps from $X$ to $Y$. If $f$ is equicontinuous, then $f$ is equicontinuous.
+\end{lemma}
+
+\end{document}
