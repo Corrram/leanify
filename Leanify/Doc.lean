@@ -5559,6 +5559,51 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         modify fun st => { st with infSeqs := (st.curEnv, v) :: st.infSeqs.filter (·.2 != v), pendingSeq := false }
         let sty : Ty := .fn .real mty
         return ⟨v, sty, some (.lam sty .tt (Elab.conjAll []))⟩
+  -- (a function of the maps between two types, `Let $G$ be a functional of maps from $X$ to
+  -- $\mathbb{R}$ with values in $\mathbb{R}$.`: a map of the type of the maps from a type of the
+  -- article, into the numbers, a type of the vocabulary with a name of its own or a type of the
+  -- article, to the numbers or to a type of the article: `(X → ℝ) → ℝ`, `(I → ℂ) → E`. The
+  -- entries about such a map are entries of the one type, or of the two where the values are
+  -- in a type of the article. Read only here, where the words were no noun phrase before.)
+  let funcMaps : Option (List MTok × Codes × Codes × Codes) :=
+    let cs := np.filter (fun (c : Chunk) => match c with | .w w => w != w!"a" && w != w!"an" | _ => true)
+    let ws := cs.filterMap fun (c : Chunk) => match c with | .w w => some w | _ => none
+    let ms := cs.filterMap fun (c : Chunk) => match c with | .m t => some t | _ => none
+    if cs.length != ws.length + ms.length || ms.length != 4 then none else
+    if !(ws == [w!"functional", w!"of", w!"maps", w!"from", w!"to", w!"with", w!"values", w!"in"]) then none else
+    let after (p : Codes) : Option (List MTok) := (List.range cs.length).findSome? fun i =>
+      match (cs[i]? : Option Chunk), (cs[i + 1]? : Option Chunk) with
+      | some (.w w), some (.m t) => if w == p then some t else none
+      | _, _ => none
+    -- (the variable: the formula that is not after `from`, `to` or `in`)
+    let var : Option (List MTok) := (List.range cs.length).findSome? fun i =>
+      match (cs[i]? : Option Chunk) with
+      | some (.m t) => (match (if i == 0 then none else cs[i - 1]? : Option Chunk) with
+        | some (.w w) => if w == w!"from" || w == w!"to" || w == w!"in" then none else some t
+        | _ => some t)
+      | _ => none
+    match after w!"from", after w!"to", after w!"in", var with
+    | some [.id x], some [.id y], some [.id z], some vts => some (vts, x, y, z)
+    | _, _, _, _ => none
+  if let some (vts, x, y, z) := funcMaps then
+    if let some v := varName vts then
+      let stS ← get
+      let typeNamed (nm : Codes) : Option Nat :=
+        ((stS.envBinders ++ stS.fixed.map (·.2)).findSome? fun b =>
+          match b.ty with | .kind n => if b.name == nm then some n else none | _ => none) <|>
+        (stS.tyVars.zipIdx.filter fun e => e.1.1 == nm).getLast?.map (·.2)
+      -- (a type of the vocabulary with a name of its own, `\mathbb{C}`)
+      let ownNamed (nm : Codes) : Option Ty :=
+        (stS.vocab.symbols.find? fun sy => sy.sym == nm && sy.const.isNone && Elab.isBase sy.ty).map (·.ty)
+      let target (nm : Codes) : Option Ty :=
+        if nm == w!"\\mathbb{R}" then some Ty.real else (typeNamed nm).map Ty.tvar
+      if let (some a, some b, some c) := (typeNamed x, (target y <|> ownNamed y), target z) then
+        let mty : Ty := .fn (.tvar a) b
+        Elab.ensureMaps mty
+        -- (the entries of two types about such a map into a type of the article are read at
+        -- the type of the indices and that type)
+        if c != .real then Elab.ensureMaps (.fn (.tvar a) c)
+        return ⟨v, .fn mty c, none⟩
   if let some (np', vts, condCs) := seqOfElems (← get).vocab np then
     if let some v := varName vts then
       if let some b ← tryCatch (some <$> nounPhrase0 np' outer) (fun _ => pure none) then
@@ -8080,9 +8125,16 @@ def withoutSlotArgs (V : Vocab) (np : List Chunk) : List Chunk := Id.run do
     -- (and of a sequence of maps, `a sequence of maps $(f_n)$ from $X$ to $Y$`)
     | some (.w a), some (.w b), some (.w c) => (a == w!"set" || a == w!"sequence") && b == w!"of" && (c == w!"maps" || c == w!"functions")
     | _, _, _ => false
+  -- (and the three types of a function of maps, `a functional of maps $G$ from $X$ to $Y$ with
+  -- values in $Z$`)
+  let ofFunc : Bool := (List.range np.length).any fun j =>
+    match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk), (np[j + 2]? : Option Chunk) with
+    | some (.w a), some (.w b), some (.w c) => a == w!"functional" && b == w!"of" && c == w!"maps"
+    | _, _, _ => false
   let argIdx : List Nat := (List.range np.length).filter fun k => match (np[k]? : Option Chunk), (np[k + 1]? : Option Chunk) with
     | some (Chunk.w p), some (Chunk.m _) => k > 0 && (preps.contains (Grammar.lower p) ||
-        (ofMaps && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to")))
+        (ofMaps && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to")) ||
+        (ofFunc && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to" || Grammar.lower p == w!"in")))
     | _, _ => false
   if mods.isEmpty && argIdx.isEmpty then return np
   let mut drop : List Nat := argIdx.map (· + 1)
@@ -14134,12 +14186,16 @@ def finish (ss : List Sentence) (c : CState) : Doc :=
     | [] => []
   let claims := claims.map fun cl =>
     if cl.vars.isEmpty then cl else { cl with vars := cl.vars.map fun v => if letters.contains (base v) then v else [] }
+  let typedAny : Bool := (Tm.defTyped st.values).any id || claims.any (·.body.typedVia (Tm.defTyped st.values))
   ⟨st.globs, st.values, claims, ss.map (fun s => (s.ctx, s.start, s.stop)), c.outcomesRev.reverse,
     st.labels, c.proofs, st.preds ++ st.named ++ st.ops ++ st.classes ++ st.notions ++
       (st.verbs.map fun e => (e.1, e.2.2)) ++ st.prefixed, st.tyVars,
-    -- (no flags for an article without such types: its document is as before)
-    if st.tyVars.isEmpty then [] else Tm.defTyped st.values,
-    if st.tyVars.isEmpty then [] else claims.map (·.body.typedVia (Tm.defTyped st.values))⟩
+    -- (no flags for an article without such types: its document is as before; an article
+    -- that binds no type but uses an entry of the field `types` without a type, `the common
+    -- gcd of $A$`, has its claims stated by the translator too: `readable` has no constants of
+    -- the vocabulary's types)
+    if st.tyVars.isEmpty && !typedAny then [] else Tm.defTyped st.values,
+    if st.tyVars.isEmpty && !typedAny then [] else claims.map (·.body.typedVia (Tm.defTyped st.values))⟩
 
 /-- Compile the sentences of an article into its document. -/
 def assemble (V : Vocab) (ss : List Sentence) : Doc :=

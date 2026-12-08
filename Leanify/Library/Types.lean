@@ -5301,7 +5301,8 @@ def classes : List TyCon := [
   { name := w!"type-graded ring", lean := w!"Leanify.Types.GRingOf", args := [.par 1], needs := [K0 + 95, K0 + 97], argNeeds := [167], gives := [K0 + 105] },  -- K0 + 107
   { name := w!"type-graded commutative ring", lean := w!"Leanify.Types.GCommRingOf", args := [.par 1], needs := [K0 + 95, K0 + 97], argNeeds := [169], gives := [K0 + 107, K0 + 106] },  -- K0 + 108
   { name := w!"riemannian bundle metric", lean := w!"Leanify.Types.RiemannianBundleOf", args := [.par 1], needs := [K0 + 95, K0 + 98, K0 + 97, K0 + 99] },  -- K0 + 109
-  { name := w!"fibrewise inner product", lean := w!"Leanify.Types.InnerProductFamilyOf", args := [.par 1], needs := [K0 + 95] }  -- K0 + 110
+  { name := w!"fibrewise inner product", lean := w!"Leanify.Types.InnerProductFamilyOf", args := [.par 1], needs := [K0 + 95] },  -- K0 + 110
+  { name := w!"bounding sieve", lean := w!"Leanify.Types.PBoundingSieveAt" }  -- K0 + 111
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -5916,7 +5917,46 @@ def table6 : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ .prop, w!"\\operatorname{IsSection}", w!"Leanify.Types.IsFamilySectionOf", [clsOver (K0 + 95) P Q]),  -- C0 + 598
   ((P ⟶ (.par 2 ⟶ .prop)) ⟶ (P ⟶ SQ) ⟶ .prop, w!"\\operatorname{GradedSMul}", w!"Leanify.Types.GradedSMulFamB", [cls 167, cls 24 Q, cls 10 (.par 2), clsOver 35 (.par 2) Q])  -- C0 + 599
 ]
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6
+def table7 : List (Ty × Codes × Codes × List Ty) := [
+  ((.real ⟶ .prop) ⟶ .real ⟶ .real, w!"\\operatorname{count}", w!"Leanify.Types.PNatCountOf", []),  -- C0 + 600
+  ((.real ⟶ .prop) ⟶ .real ⟶ .real, w!"\\operatorname{findGreatest}", w!"Leanify.Types.PNatFindGreatestOf", []),  -- C0 + 601
+  ((.real ⟶ .prop) ⟶ .real, w!"\\operatorname{schnirelmannDensity}", w!"Leanify.Types.PSchnirelmannDensityOf", []),  -- C0 + 602
+  ((.real ⟶ .real) ⟶ .prop, w!"\\operatorname{Primrec}", w!"Leanify.Types.PNatPrimrecOf", []),  -- C0 + 603
+  ((.real ⟶ .real) ⟶ .real ⟶ .prop, w!"\\operatorname{SuccDiffBounded}", w!"Leanify.Types.PSuccDiffBoundedOf", []),  -- C0 + 604
+  ((.real ⟶ .real) ⟶ .real, w!"\\operatorname{lim}", w!"Leanify.Types.PSubadditiveLimOf", []),  -- C0 + 605
+  (.real ⟶ .real ⟶ .real ⟶ .real ⟶ .real, w!"\\operatorname{gronwallBound}", w!"Leanify.Types.PGronwallBoundOf", []),  -- C0 + 606
+  (.real ⟶ .real, w!"\\operatorname{chudnovskyNum}", w!"Leanify.Types.PChudnovskyNumOf", []),  -- C0 + 607
+  (.real ⟶ .real, w!"\\operatorname{chudnovskyDenom}", w!"Leanify.Types.PChudnovskyDenomOf", []),  -- C0 + 608
+  (.real ⟶ .real, w!"\\operatorname{chudnovskyTerm}", w!"Leanify.Types.PChudnovskyTermOf", []),  -- C0 + 609
+  (.real, w!"\\operatorname{chudnovskySum}", w!"Leanify.Types.PChudnovskySumOf", []),  -- C0 + 610
+  ((.tapp (.tcon (K0 + 111)) .real) ⟶ .real, w!"\\operatorname{siftedSum}", w!"Leanify.Types.PSiftedSumOf", []),  -- C0 + 611
+  ((.tapp (.tcon (K0 + 111)) .real) ⟶ .real ⟶ .real, w!"\\operatorname{multSum}", w!"Leanify.Types.PMultSumOf", []),  -- C0 + 612
+  ((.tapp (.tcon (K0 + 111)) .real) ⟶ .real ⟶ .real, w!"\\operatorname{rem}", w!"Leanify.Types.PSieveRemOf", []),  -- C0 + 613
+  ((.tapp (.tcon (K0 + 111)) .real) ⟶ .real, w!"\\operatorname{totalMass}", w!"Leanify.Types.PSieveTotalMassOf", []),  -- C0 + 614
+  ((.tapp (.tcon (K0 + 111)) .real) ⟶ (.real ⟶ .real) ⟶ .real, w!"\\operatorname{mainSum}", w!"Leanify.Types.PMainSumOf", []),  -- C0 + 615
+  ((.tapp (.tcon (K0 + 111)) .real) ⟶ (.real ⟶ .real) ⟶ .real, w!"\\operatorname{errSum}", w!"Leanify.Types.PErrSumOf", []),  -- C0 + 616
+  ((.real ⟶ .real) ⟶ .prop, w!"\\operatorname{IsUpperMoebius}", w!"Leanify.Types.PIsUpperMoebiusOf", []),  -- C0 + 617
+  ((.real ⟶ .real) ⟶ .real ⟶ .real, w!"\\operatorname{lambdaSquared}", w!"Leanify.Types.PLambdaSquaredOf", []),  -- C0 + 618
+  ((.real ⟶ P) ⟶ ((.real ⟶ P) ⟶ .prop) ⟶ .real, w!"\\operatorname{shortestPrefixDiff}", w!"Leanify.Types.PShortestPrefixDiffOf", []),  -- C0 + 619
+  ((.real ⟶ P) ⟶ ((.real ⟶ P) ⟶ .prop) ⟶ .real, w!"\\operatorname{longestPrefix}", w!"Leanify.Types.PLongestPrefixOf", []),  -- C0 + 620
+  (SP ⟶ .real, w!"\\chi", w!"Leanify.Types.PEulerCharOf", [cls 21, cls 33, cls 195]),  -- C0 + 621
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{QuasilinearOn}", w!"Leanify.Types.PQuasilinearOnOf", [cls 24, clsOver 35 .real, cls 30 Q]),  -- C0 + 622
+  (P ⟶ P ⟶ (cls 180 POL) ⟶ P, w!"\\operatorname{evalEval}", w!"Leanify.Types.PEvalEvalOf", [cls 10]),  -- C0 + 623
+  (P ⟶ (cls 180 POL), w!"\\operatorname{CC}", w!"Leanify.Types.PBivariateCCOf", [cls 10]),  -- C0 + 624
+  (((P ⟶ .real) ⟶ .real) ⟶ .prop, w!"\\operatorname{DiophFn}", w!"Leanify.Types.PDiophFnOf", []),  -- C0 + 625
+  (((P ⟶ .real) ⟶ .real) ⟶ .prop, w!"\\operatorname{IsPoly}", w!"Leanify.Types.PIsPolyOf", []),  -- C0 + 626
+  ((P ⟶ .par 2 ⟶ .real) ⟶ (P ⟶ cls (K0 + 19) Q) ⟶ cls (K0 + 19) ⟶ Q ⟶ .par 2, w!"\\operatorname{argminEstimator}", w!"Leanify.Types.PArgminEstimatorOf", [cls 85, cls 157, cls 20, cls 85 Q, cls 85 (.par 2), cls 20 (.par 2)]),  -- C0 + 627
+  (.real ⟶ C ⟶ C, w!"L", w!"Leanify.Types.PLFunctionTrivCharOf", []),  -- C0 + 628
+  (.real ⟶ C ⟶ C, w!"L_1", w!"Leanify.Types.PLFunctionTrivCharOneOf", []),  -- C0 + 629
+  ((.real ⟶ P) ⟶ C ⟶ .prop, w!"\\operatorname{MellinConvergent}", w!"Leanify.Types.PMellinConvergentOf", [cls 26, clsOver 40 C]),  -- C0 + 630
+  ((.real ⟶ P) ⟶ C ⟶ P ⟶ .prop, w!"\\operatorname{HasMellin}", w!"Leanify.Types.PHasMellinOf", [cls 26, clsOver 40 C]),  -- C0 + 631
+  ((C ⟶ P) ⟶ .real ⟶ .real ⟶ P, w!"\\operatorname{mellinInv}", w!"Leanify.Types.PMellinInvOf", [cls 26, clsOver 40 C]),  -- C0 + 632
+  ((C ⟶ P) ⟶ (C ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsConservativeOn}", w!"Leanify.Types.PIsConservativeOnOf", [cls 26, clsOver 40 C]),  -- C0 + 633
+  ((C ⟶ P) ⟶ (C ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsExactOn}", w!"Leanify.Types.PIsExactOnOf", [cls 26, clsOver 40 C]),  -- C0 + 634
+  (((P ⟶ C) ⟶ Q) ⟶ (P ⟶ C) ⟶ (P ⟶ .real) ⟶ Q, w!"\\oiint", w!"Leanify.Types.PTorusIntegralOf", [cls 182, cls 26 Q, clsOver 40 C Q]),  -- C0 + 635
+  (((P ⟶ C) ⟶ Q) ⟶ (P ⟶ C) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{TorusIntegrable}", w!"Leanify.Types.PTorusIntegrableOf", [cls 182, cls 26 Q])  -- C0 + 636
+]
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -6147,6 +6187,12 @@ def kindMods : List Modifier := [
 ]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  { sing := phrase!"bounding sieve", plural := phrase!"bounding sieves", ty := (.tapp (.tcon (K0 + 111)) .real), pred := close (lamT (.tapp (.tcon (K0 + 111)) .real) (fun _ => tt) fun _ => tt),
+    doc := "a sieve problem, as a variable: a finite set of natural numbers with nonnegative weights, a squarefree product of the sifting primes, a total mass `X` and a multiplicative density `ν` with `0 < ν(p) < 1` at these primes: `Let $s$ be a bounding sieve.` (Mathlib `s : BoundingSieve`)" },
+  { sing := phrase!"bivariate polynomial", plural := phrase!"bivariate polynomials", ty := (cls 180 POL), pred := close (lamT (cls 180 POL) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"over"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls 180 POL) (fun _ => tt) fun _ => allT P fun x => app a x),
+    needsArg := true,
+    doc := "a polynomial in two variables over a ring that a sentence binds, as a polynomial in `Y` over the polynomials in `X`: `Let $p$ be a bivariate polynomial over $R$` (Mathlib `p : Polynomial (Polynomial R)`, `R[X][Y]`)" },
   { sing := phrase!"finite-type cartan matrix", plural := phrase!"finite-type cartan matrices", ty := (P ⟶ P ⟶ .real), pred := close <| lamT (P ⟶ P ⟶ .real) (fun _ => tt) fun a => k1 (C0 + 563) a,
     doc := "of a real square matrix indexed by a finite set: its entries are integers, those on the diagonal are `2`, the others are at most `0`, an entry is `0` exactly if its transpose entry is, and a diagonal matrix with positive integer entries times the matrix is positive definite (Mathlib `Matrix.IsFiniteCartan`, of the matrix of integers with these entries)" },
   { sing := phrase!"unit trinomial", plural := phrase!"unit trinomials", ty := POL, pred := close <| lamT POL (fun _ => tt) fun p => k1 (C0 + 577) p,
@@ -6193,6 +6239,39 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"primitive recursive", prenominal := true, ty := (.real ⟶ .real),
+    pred := close <| lamT ((.real ⟶ .real)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 603) [])) s,
+    doc := "of a sequence of natural numbers, a function `ℕ → ℕ`: built from zero, the successor and the pairing functions by composition and primitive recursion (Mathlib `Nat.Primrec`)" },
+  { phrase := phrase!"successive-difference-bounded by $v$", prenominal := false, ty := (.real ⟶ .real),
+    pred := close <| lamT (.real) (fun _ => tt) fun a0 => lamT ((.real ⟶ .real)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 604) [])) s) a0,
+    doc := "of a sequence `u` of natural numbers and a natural number `C`: `u (n + 2) - u (n + 1) ≤ C (u (n + 1) - u n)` for all `n`, as the Cauchy condensation test for such a sequence asks (Mathlib `SuccDiffBounded`)" },
+  { phrase := phrase!"upper-moebius", prenominal := true, ty := (.real ⟶ .real),
+    pred := close <| lamT ((.real ⟶ .real)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 617) [])) s,
+    doc := "of a sequence `μ⁺` of real numbers: the sum of the `μ⁺(d)` over the divisors `d` of `n` is at least `1` for `n = 1` and at least `0` for every other `n`; such weights give an upper bound of the sifted sum (Mathlib `BoundingSieve.IsUpperMoebius`)" },
+  { phrase := phrase!"quasilinear on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun s => lamT (PQ) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 622) [P, Q])) f) s,
+    doc := "of a map from a real vector space into an ordered set and a subset: quasiconvex and quasiconcave on it, so that the sets where the map is at most `r` and where it is at least `r` are convex in the subset for every `r` (Mathlib `QuasilinearOn ℝ s f`)" },
+  { phrase := phrase!"diophantine", prenominal := true, ty := ((P ⟶ .real) ⟶ .real),
+    pred := close <| lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun g => app (lift (.constAt (C0 + 625) [P])) g,
+    doc := "of a function of the tuples of natural numbers indexed by a type with natural values, given as a function of the real tuples (its values at the tuples of natural numbers): its graph is a Diophantine set (Mathlib `Dioph.DiophFn`)" },
+  { phrase := phrase!"integer-polynomic", prenominal := true, ty := ((P ⟶ .real) ⟶ .real),
+    pred := close <| lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun g => app (lift (.constAt (C0 + 626) [P])) g,
+    doc := "of a function of the tuples of natural numbers indexed by a type with integer values, given as a function of the real tuples (its values at the tuples of natural numbers): it is built from the coordinates and the integer constants by subtraction and multiplication, a polynomial with integer coefficients in the coordinates (Mathlib `IsPoly`)" },
+  { phrase := phrase!"mellin-convergent at $v$", prenominal := false, ty := (.real ⟶ P),
+    pred := close <| lamT (C) (fun _ => tt) fun s => lamT ((.real ⟶ P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 630) [P])) f) s,
+    doc := "of a map of the real numbers into a complex normed space and a complex number `s`: `t ↦ t^{s-1} f(t)` is integrable on `(0, ∞)`, so that the Mellin integral at `s` is defined (Mathlib `MellinConvergent`)" },
+  { phrase := phrase!"mellin-transformed to $v$ at $v$", prenominal := false, ty := (.real ⟶ P),
+    pred := close <| lamT (P) (fun _ => tt) fun m => lamT (C) (fun _ => tt) fun s => lamT ((.real ⟶ P)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 631) [P])) f) s) m,
+    doc := "of a map of the real numbers into a complex normed space, a vector `m` and a complex number `s`: the Mellin integral at `s` converges and its value, the Mellin transform at `s`, is `m` (Mathlib `HasMellin`)" },
+  { phrase := phrase!"conservative on $v$", prenominal := false, ty := (C ⟶ P),
+    pred := close <| lamT ((C ⟶ .prop)) (fun _ => tt) fun u => lamT ((C ⟶ P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 633) [P])) f) u,
+    doc := "of a map of the complex numbers into a complex normed space and a set of complex numbers: the integral of the map along the boundary of every rectangle that lies in the set is zero (Mathlib `Complex.IsConservativeOn`)" },
+  { phrase := phrase!"exact on $v$", prenominal := false, ty := (C ⟶ P),
+    pred := close <| lamT ((C ⟶ .prop)) (fun _ => tt) fun u => lamT ((C ⟶ P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 634) [P])) f) u,
+    doc := "of a map of the complex numbers into a complex normed space and a set of complex numbers: the map has a primitive on the set, a function whose complex derivative at every point of the set is the value of the map (Mathlib `Complex.IsExactOn`)" },
+  { phrase := phrase!"torus-integrable about $v$ of radii $v$", prenominal := false, ty := ((P ⟶ C) ⟶ Q),
+    pred := close <| lamT ((P ⟶ C)) (fun _ => tt) fun c => lamT ((P ⟶ .real)) (fun _ => tt) fun r => lamT (((P ⟶ C) ⟶ Q)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 636) [P, Q])) f) c) r,
+    doc := "of a function of the tuples of complex numbers indexed by a finite set into a normed group, a tuple `c` of centres and a tuple `R` of radii: the function of the angles `θ ↦ f(c_i + R_i e^{i θ_i})` is integrable on the cube `[0, 2π]^n` (Mathlib `TorusIntegrable`, of tuples indexed by `Fin n`, along a bijection of the index set with `Fin n`)" },
   { phrase := phrase!"choosing", prenominal := true, ty := PQ,
     pred := close <| lamT PQ (fun _ => tt) fun s => kk1 (C0 + 598) s,
     doc := "of a map from a set `I` into a family of types indexed by `I` (a fibred set over `I`): its value at every index `i` is in the member `M_i`; such maps are the elements of the product of the family (Lean `(i : I) → M i`)" },
@@ -6926,6 +7005,58 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"counting function of $v$ at $v$", ty := (.real ⟶ .prop) ⟶ .real ⟶ .real, value := .constAt (C0 + 600) [],
+    doc := "of a set of natural numbers (a decidable predicate of them) and a natural number `n`: the number of the elements of the set below `n` (Mathlib `Nat.count`)" },
+  { name := phrase!"last member of $v$ up to $v$", ty := (.real ⟶ .prop) ⟶ .real ⟶ .real, value := .constAt (C0 + 601) [],
+    doc := "of a set of natural numbers (a decidable predicate of them) and a natural number `n`: the largest element of the set that is at most `n`, and `0` where there is none (Mathlib `Nat.findGreatest`)" },
+  { name := phrase!"schnirelmann density of $v$", ty := (.real ⟶ .prop) ⟶ .real, value := .constAt (C0 + 602) [],
+    doc := "of a set `A` of natural numbers: the infimum over the positive `n` of the number of elements of `A` in `{1, …, n}` divided by `n` (Mathlib `schnirelmannDensity`)" },
+  { name := phrase!"subadditive limit of $v$", ty := (.real ⟶ .real) ⟶ .real, value := .constAt (C0 + 605) [],
+    doc := "of a subadditive sequence `u` of real numbers: the infimum of the `u n / n` over `n ≥ 1`, the limit of `u n / n` where the sequence is bounded below (Fekete); `0` for a sequence that is not subadditive (Mathlib `Subadditive.lim`)" },
+  { name := phrase!"gronwall bound of $v$ with rate $v$ and defect $v$ at $v$", ty := .real ⟶ .real ⟶ .real ⟶ .real ⟶ .real, value := .constAt (C0 + 606) [],
+    doc := "of real numbers `δ`, `K`, `ε` and `x`: `δ e^{K x} + (ε / K) (e^{K x} - 1)`, and `δ + ε x` for `K = 0`: the solution of `y′ = K y + ε` with `y(0) = δ`, the bound of the Grönwall inequalities (Mathlib `gronwallBound`)" },
+  { name := phrase!"chudnovsky numerator of index $v$", ty := .real ⟶ .real, value := .constAt (C0 + 607) [],
+    doc := "of a natural number `n`: `(-1)^n (6n)! (545140134 n + 13591409)`, the numerator of the `n`-th term of the Chudnovsky series (Mathlib `chudnovskyNum`)" },
+  { name := phrase!"chudnovsky denominator of index $v$", ty := .real ⟶ .real, value := .constAt (C0 + 608) [],
+    doc := "of a natural number `n`: `(3n)! (n!)^3 640320^{3n}`, the denominator of the `n`-th term of the Chudnovsky series (Mathlib `chudnovskyDenom`)" },
+  { name := phrase!"chudnovsky term of index $v$", ty := .real ⟶ .real, value := .constAt (C0 + 609) [],
+    doc := "of a natural number `n`: the Chudnovsky numerator divided by the Chudnovsky denominator of index `n`, the `n`-th term of the Chudnovsky series for `1/π` (Mathlib `chudnovskyTerm`)" },
+  { name := phrase!"chudnovsky sum", ty := .real, value := .constAt (C0 + 610) [],
+    doc := "the number `12 / 640320^{3/2}` times the sum of the terms of the Chudnovsky series, the right-hand side of the Chudnovsky formula for `1/π` (Mathlib `chudnovskySum`)" },
+  { name := phrase!"sifted sum of $v$", ty := (.tapp (.tcon (K0 + 111)) .real) ⟶ .real, value := .constAt (C0 + 611) [],
+    doc := "of a bounding sieve: the sum of the weights of the elements of its support that are coprime to the product of its primes (Mathlib `BoundingSieve.siftedSum`)" },
+  { name := phrase!"multiple sum of $v$ at $v$", ty := (.tapp (.tcon (K0 + 111)) .real) ⟶ .real ⟶ .real, value := .constAt (C0 + 612) [],
+    doc := "of a bounding sieve and a natural number `d`: the sum of the weights of the multiples of `d` in its support (Mathlib `BoundingSieve.multSum`)" },
+  { name := phrase!"sieve remainder of $v$ at $v$", ty := (.tapp (.tcon (K0 + 111)) .real) ⟶ .real ⟶ .real, value := .constAt (C0 + 613) [],
+    doc := "of a bounding sieve and a natural number `d`: the multiple sum at `d` minus `ν(d) X`, the error of the approximation by the density and the total mass (Mathlib `BoundingSieve.rem`)" },
+  { name := phrase!"total mass of $v$", ty := (.tapp (.tcon (K0 + 111)) .real) ⟶ .real, value := .constAt (C0 + 614) [],
+    doc := "of a bounding sieve: its number `X`, an approximation to the sum of all the weights (Mathlib `BoundingSieve.totalMass`)" },
+  { name := phrase!"main sum of $v$ against $v$", ty := (.tapp (.tcon (K0 + 111)) .real) ⟶ (.real ⟶ .real) ⟶ .real, value := .constAt (C0 + 615) [],
+    doc := "of a bounding sieve and a sequence `μ⁺` of real numbers: the sum of the `μ⁺(d) ν(d)` over the divisors `d` of the product of the primes; the total mass times it is the main term of the upper bound of the sifted sum (Mathlib `BoundingSieve.mainSum`)" },
+  { name := phrase!"error sum of $v$ against $v$", ty := (.tapp (.tcon (K0 + 111)) .real) ⟶ (.real ⟶ .real) ⟶ .real, value := .constAt (C0 + 616) [],
+    doc := "of a bounding sieve and a sequence `μ⁺` of real numbers: the sum of the `|μ⁺(d)| |R_d|` over the divisors `d` of the product of the primes, with the sieve remainders `R_d`: the error term of the upper bound of the sifted sum (Mathlib `BoundingSieve.errSum`)" },
+  { name := phrase!"lambda-squared weight of $v$ at $v$", ty := (.real ⟶ .real) ⟶ .real ⟶ .real, value := .constAt (C0 + 618) [],
+    doc := "of a sequence `w` of real numbers and a natural number `d`: the sum of the `w(d₁) w(d₂)` over the pairs of divisors of `d` with least common multiple `d`, the weights of the `Λ²` sieve (Mathlib `BoundingSieve.lambdaSquared`)" },
+  { name := phrase!"shortest separating prefix length of $v$ against $v$", ty := (.real ⟶ P) ⟶ ((.real ⟶ P) ⟶ .prop) ⟶ .real, value := .constAt (C0 + 619) [P],
+    doc := "of a sequence in a type and a set of such sequences: the least `n` for which no sequence of the set has the same first `n` terms as the sequence, and `0` where there is none (Mathlib `PiNat.shortestPrefixDiff`, for the product of countably many copies of one type)" },
+  { name := phrase!"longest shared prefix length of $v$ against $v$", ty := (.real ⟶ P) ⟶ ((.real ⟶ P) ⟶ .prop) ⟶ .real, value := .constAt (C0 + 620) [P],
+    doc := "of a sequence in a type and a set of such sequences: the shortest separating prefix length minus `1`: the greatest `n` for which a sequence of the set has the same first `n` terms as the sequence, where the set is closed and does not contain it (Mathlib `PiNat.longestPrefix`, for the product of countably many copies of one type)" },
+  { name := phrase!"order euler characteristic of $v$", ty := SP ⟶ .real, value := .constAt (C0 + 621) [P],
+    doc := "of a finite bounded partially ordered set, named as the whole set of its elements: the value `μ(⊥, ⊤)` of the Möbius function of its incidence algebra over the integers (Mathlib `IncidenceAlgebra.eulerChar ℤ α`)" },
+  { name := phrase!"bivariate value of $v$ at $v$ and $v$", ty := (cls 180 POL) ⟶ P ⟶ P ⟶ P, value := close <| lamT ((cls 180 POL)) (fun _ => tt) fun p => lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => app (app (app (lift (.constAt (C0 + 623) [P])) x) y) p,
+    doc := "of a polynomial `p` in two variables over a ring and two elements `x` and `y`: the value `p(x, y)` (Mathlib `Polynomial.evalEval x y p`)" },
+  { name := phrase!"bivariate constant of $v$", ty := P ⟶ (cls 180 POL), value := .constAt (C0 + 624) [P],
+    doc := "of an element of a ring: the element as a constant polynomial in two variables (Mathlib `Polynomial.CC`)" },
+  { name := phrase!"argmin estimator of $v$ along $v$ against $v$ at $v$", ty := (P ⟶ .par 2 ⟶ .real) ⟶ (P ⟶ cls (K0 + 19) Q) ⟶ cls (K0 + 19) ⟶ Q ⟶ .par 2, value := .constAt (C0 + 627) [P, Q, .par 2],
+    doc := "of a loss `ℓ(θ, y)` of the parameters (a nonempty standard Borel space) and the predictions (a nonempty measurable space), given as a family of real functions of the predictions indexed by the parameters and taken as `max(ℓ, 0)`, a measurable family of measures on the data indexed by the parameters whose total masses have a common finite bound (a finite kernel), a finite measure on the parameters (the prior) and a data point `x`: the value at `x` of the chosen estimator that minimises the posterior expected loss for almost every data point, where the problem has one (an argmin estimator); a chosen prediction where it has none (Mathlib `ProbabilityTheory.HasArgminEstimator.argminEstimator`)" },
+  { name := phrase!"trivial-character l-function of level $v$ at $v$", ty := .real ⟶ C ⟶ C, value := .constAt (C0 + 628) [],
+    doc := "of a positive natural number `N` and a complex number `s`: the value at `s` of the `L`-function of the trivial Dirichlet character modulo `N`, the Riemann zeta function without the Euler factors of the primes dividing `N`; `0` for `N = 0` (Mathlib `DirichletCharacter.LFunctionTrivChar`)" },
+  { name := phrase!"pole-free trivial l-function of level $v$ at $v$", ty := .real ⟶ C ⟶ C, value := .constAt (C0 + 629) [],
+    doc := "of a positive natural number `N` and a complex number `s`: `(s - 1)` times the `L`-function of the trivial Dirichlet character modulo `N` at `s`, continued to `s = 1` by its residue, an entire function; `0` for `N = 0` (Mathlib `DirichletCharacter.LFunctionTrivChar₁`)" },
+  { name := phrase!"inverse mellin transform of $v$ along the abscissa $v$ at $v$", ty := (C ⟶ P) ⟶ .real ⟶ .real ⟶ P, value := .constAt (C0 + 632) [P],
+    doc := "of a map of the complex numbers into a complex normed space and real numbers `σ` and `x`: `1/(2π)` times the integral over the real `y` of `x^{-(σ+iy)} f(σ+iy)` (Mathlib `mellinInv`)" },
+  { name := phrase!"torus integral of $v$ about $v$ of radii $v$", ty := ((P ⟶ C) ⟶ Q) ⟶ (P ⟶ C) ⟶ (P ⟶ .real) ⟶ Q, value := .constAt (C0 + 635) [P, Q],
+    doc := "of a function of the tuples of complex numbers indexed by a finite set into a complex normed space, a tuple `c` of centres and a tuple `R` of radii: the integral of the function over the torus of the points `c_i + R_i e^{i θ_i}`, with respect to `dz_1 ⋯ dz_n` (Mathlib `torusIntegral`, of tuples indexed by `Fin n`, along a bijection of the index set with `Fin n`)" },
   { name := phrase!"fibre index of $v$", ty := P ⟶ Q, value := .constAt (C0 + 582) [P, Q],
     doc := "of an element of a family of types given as one type (a fibred set over the indices): the index `i` of the member `M_i` that the element is in" },
   { name := phrase!"fibre of $v$ over $v$", ty := SP ⟶ Q ⟶ SP, value := .constAt (C0 + 583) [P, Q],

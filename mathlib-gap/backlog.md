@@ -738,3 +738,42 @@ Not read (diagnosed, not done):
   said of a polynomial over a ring that is the image of one over `ℤ`).
 - the product and the transpose of matrices that are not square have no entries yet (they are
   entries of three and four types: `(P ⟶ Q ⟶ Z) ⟶ Q ⟶ P ⟶ Z` is readable, the product is not).
+
+
+# Round 6, batch P (2026-12-08): numbers, sequences of numbers, complex analysis, number-theoretic structures
+
+Read now (tests/GapNumbersAnalysis1 … 3, the third with `vocab={types,complex}`):
+- A function of the maps from a type of the article into the numbers, `ℂ` or a type of the article:
+  `Let $G$ be a functional of maps from $X$ to $\mathbb{R}$ with values in $\mathbb{R}$.` binds
+  `G : (X → ℝ) → ℝ` (`Doc.nounPhrase`, tried only where the words are no noun phrase; the values may
+  be in a type of the article, `… from $I$ to $\mathbb{C}$ with values in $E$`, `(I → ℂ) → E`, and the
+  entries of two types are then read at `[I, E]`). `diophantine` and `integer-polynomic` of such a
+  functional (Mathlib `Dioph.DiophFn`, `IsPoly`, at its values on the tuples of natural numbers), `the
+  torus integral of $G$ about $c$ of radii $r$`, `torus-integrable about $c$ of radii $r$` (tuples
+  indexed by a finite index set along `Fintype.equivFin`, as `torusMap`).
+- An article whose claims use entries without a type (`the counting function of $A$ at $n$`) and bind
+  no type of the article now has its claims stated by the translator (`Doc.finish`: the flags
+  `typedClaims`/`typedDefs` are set where a claim or definition uses a constant of the vocabulary's
+  types, `Tm.typed`, also without `tyVars`); before, `#leanify_semantics` stopped with `a term about a
+  type that the article binds is stated by the translator, not here` (round 4 only had such claims in
+  articles that bound a type elsewhere).
+- A structure without a type parameter as an object: `Let $s$ be a bounding sieve.` (the class
+  `Leanify.Types.PBoundingSieveAt`, a constructor at a type that the vocabulary uses at `ℝ`, which is
+  `BoundingSieve`; a class without an argument breaks ModelsCheck, whose check states each class at
+  `α`). Its sums are notions of it (`the sifted sum of $s$`, `the main sum of $s$ against $f$`).
+- Sets of natural numbers as sets of reals (`Nat.count`, `Nat.findGreatest`, `schnirelmannDensity`
+  with the classical decidability, stated explicitly where a lemma asks for an instance:
+  `@schnirelmannDensity_nonneg _ (Classical.decPred _)`), sequences of natural numbers as real sequences
+  with natural values (`Nat.Primrec`, `SuccDiffBounded`), polynomials in two variables as
+  `Polynomial (Polynomial R)` (`a bivariate polynomial over $R$`), a kernel as a measurable family
+  of measures (`Let $(\kappa_t)_{t\in T}$ be a family of measures on $X$.`) for the argmin estimator.
+
+Not read (diagnosed, not done):
+- `LaurentSeries.Cauchy.coeff` (skipped: an auxiliary of the completion of `K⸨X⸩`); Laurent series
+  as a type constructor with its X-adic uniform structure would be the first step.
+- A notion of polynomial type after `Let` (`Let $q$ be the bivariate constant of $r$`) and nested
+  notions of polynomial type in a slot (`the bivariate value of the bivariate constant of $r$ at $x$
+  and $y$`) are not read; state the property (`If $p$ equals the bivariate constant of $r$, then …`).
+- `Let $G$ be a functional of maps from $X$ to $\mathbb{R}$ into $\mathbb{R}$.`: the binder grammar
+  (`Grammar`, the phrase after the variable) stops at `into` before a formula; the reader reads `with
+  values in`.

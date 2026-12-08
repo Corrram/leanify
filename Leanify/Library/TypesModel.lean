@@ -615,6 +615,20 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Data.Nat.Count
+import Mathlib.Combinatorics.Schnirelmann
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.Subadditive
+import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.Real.Pi.Chudnovsky
+import Mathlib.NumberTheory.SelbergSieve
+import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+import Mathlib.Analysis.Convex.Quasiconvex
+import Mathlib.Algebra.Polynomial.Bivariate
+import Mathlib.Probability.Decision.BayesEstimator
+import Mathlib.NumberTheory.LSeries.DirichletContinuation
+import Mathlib.Analysis.MellinTransform
+import Mathlib.Analysis.Complex.HasPrimitives
 import Mathlib.Algebra.GradedMonoid
 import Mathlib.Algebra.DirectSum.Ring
 import Mathlib.Algebra.DirectSum.Algebra
@@ -3546,6 +3560,62 @@ abbrev IsContinuousRiemannianBundleOf {T F B : Type} [TopologicalSpace T] [Norme
 /-- A map from the indices into the disjoint union of a family that takes every index `i` into the member at `i`: an element of the product `Π i, A i` of the family. -/
 abbrev IsFamilySectionOf {ι E : Type} [TypeFamilyOf ι E] (s : ι → E) : Prop := ∀ i, fibreIndexOf (s i) = i
 abbrev GradedSMulFamB {ι M R : Type} [AddMonoid ι] [AddCommGroup M] [Ring R] [Module R M] (A : ι → Set R) (B : ι → Set M) : Prop := ∃ 𝒜 : ι → AddSubmonoid R, (∀ i, (𝒜 i : Set R) = A i) ∧ ∃ ℬ : ι → AddSubmonoid M, (∀ i, (ℬ i : Set M) = B i) ∧ SetLike.GradedSMul 𝒜 ℬ
+open Classical in
+noncomputable abbrev PNatCountOf (s : Set ℝ) (n : ℝ) : ℝ := ((Nat.count (fun k : ℕ => (k : ℝ) ∈ s) ⌊n⌋₊ : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev PNatFindGreatestOf (s : Set ℝ) (n : ℝ) : ℝ := ((Nat.findGreatest (fun k : ℕ => (k : ℝ) ∈ s) ⌊n⌋₊ : ℕ) : ℝ)
+noncomputable abbrev PSchnirelmannDensityOf (s : Set ℝ) : ℝ := @schnirelmannDensity {n : ℕ | (n : ℝ) ∈ s} (Classical.decPred _)
+abbrev PNatPrimrecOf (f : ℝ → ℝ) : Prop := ∃ g : ℕ → ℕ, (∀ n : ℕ, (g n : ℝ) = f n) ∧ Nat.Primrec g
+abbrev PSuccDiffBoundedOf (f : ℝ → ℝ) (c : ℝ) : Prop := ∃ u : ℕ → ℕ, (∀ n : ℕ, (u n : ℝ) = f n) ∧ SuccDiffBounded ⌊c⌋₊ u
+open Classical in
+noncomputable abbrev PSubadditiveLimOf (f : ℝ → ℝ) : ℝ := if h : Subadditive (fun n : ℕ => f n) then h.lim else 0
+noncomputable abbrev PGronwallBoundOf (d k e x : ℝ) : ℝ := gronwallBound d k e x
+noncomputable abbrev PChudnovskyNumOf (n : ℝ) : ℝ := ((chudnovskyNum ⌊n⌋₊ : ℤ) : ℝ)
+noncomputable abbrev PChudnovskyDenomOf (n : ℝ) : ℝ := ((chudnovskyDenom ⌊n⌋₊ : ℕ) : ℝ)
+noncomputable abbrev PChudnovskyTermOf (n : ℝ) : ℝ := ((chudnovskyTerm ⌊n⌋₊ : ℚ) : ℝ)
+noncomputable abbrev PChudnovskySumOf : ℝ := chudnovskySum
+/-- The bounding sieves of Mathlib (a finite support of natural numbers with nonnegative real weights, a squarefree product of primes, a total mass and a multiplicative density), as a constructor at a type, which the vocabulary uses at the real numbers (the values of the weights): `Let $s$ be a bounding sieve.` is a variable of `PBoundingSieveAt ℝ`, which is `BoundingSieve`. -/
+abbrev PBoundingSieveAt (_ : Type) : Type := BoundingSieve
+noncomputable abbrev PSiftedSumOf (s : BoundingSieve) : ℝ := s.siftedSum
+noncomputable abbrev PMultSumOf (s : BoundingSieve) (d : ℝ) : ℝ := s.multSum ⌊d⌋₊
+noncomputable abbrev PSieveRemOf (s : BoundingSieve) (d : ℝ) : ℝ := s.rem ⌊d⌋₊
+noncomputable abbrev PSieveTotalMassOf (s : BoundingSieve) : ℝ := s.totalMass
+noncomputable abbrev PMainSumOf (s : BoundingSieve) (f : ℝ → ℝ) : ℝ := s.mainSum (fun n : ℕ => f n)
+noncomputable abbrev PErrSumOf (s : BoundingSieve) (f : ℝ → ℝ) : ℝ := s.errSum (fun n : ℕ => f n)
+abbrev PIsUpperMoebiusOf (f : ℝ → ℝ) : Prop := BoundingSieve.IsUpperMoebius (fun n : ℕ => f n)
+noncomputable abbrev PLambdaSquaredOf (f : ℝ → ℝ) (d : ℝ) : ℝ := BoundingSieve.lambdaSquared (fun n : ℕ => f n) ⌊d⌋₊
+noncomputable abbrev PShortestPrefixDiffOf {α : Type} (x : ℝ → α) (s : Set (ℝ → α)) : ℝ := ((PiNat.shortestPrefixDiff (E := fun _ : ℕ => α) (fun n : ℕ => x n) {y | ∃ z ∈ s, ∀ n : ℕ, z n = y n} : ℕ) : ℝ)
+noncomputable abbrev PLongestPrefixOf {α : Type} (x : ℝ → α) (s : Set (ℝ → α)) : ℝ := ((PiNat.longestPrefix (E := fun _ : ℕ => α) (fun n : ℕ => x n) {y | ∃ z ∈ s, ∀ n : ℕ, z n = y n} : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev PEulerCharOf {α : Type} [Finite α] [PartialOrder α] [BoundedOrder α] (_ : Set α) : ℝ :=
+  letI := Fintype.ofFinite α; letI : LocallyFiniteOrder α := Fintype.toLocallyFiniteOrder; ((IncidenceAlgebra.eulerChar ℤ α : ℤ) : ℝ)
+abbrev PQuasilinearOnOf {E β : Type} [AddCommGroup E] [Module ℝ E] [LE β] (f : E → β) (s : Set E) : Prop := QuasilinearOn ℝ s f
+noncomputable abbrev PEvalEvalOf {R : Type} [Ring R] (x y : R) (p : Polynomial (Polynomial R)) : R := Polynomial.evalEval x y p
+noncomputable abbrev PBivariateCCOf {R : Type} [Ring R] (r : R) : Polynomial (Polynomial R) := Polynomial.CC r
+abbrev PDiophFnOf {α : Type} (F : (α → ℝ) → ℝ) : Prop := ∃ g : (α → ℕ) → ℕ, (∀ v : α → ℕ, (g v : ℝ) = F (fun i => (v i : ℝ))) ∧ Dioph.DiophFn g
+abbrev PIsPolyOf {α : Type} (F : (α → ℝ) → ℝ) : Prop := ∃ g : (α → ℕ) → ℤ, (∀ v : α → ℕ, (g v : ℝ) = F (fun i => (v i : ℝ))) ∧ IsPoly g
+open Classical in
+noncomputable abbrev PArgminEstimatorOf {Θ X Y : Type} [MeasurableSpace Θ] [StandardBorelSpace Θ] [Nonempty Θ] [MeasurableSpace X]
+    [MeasurableSpace Y] [Nonempty Y] (l : Θ → Y → ℝ) (κ : Θ → MeasureTheory.Measure X) (π : MeasureTheory.Measure Θ) (x : X) : Y :=
+  if h : ∃ (hκ : Measurable κ) (_ : ProbabilityTheory.IsFiniteKernel (⟨κ, hκ⟩ : ProbabilityTheory.Kernel Θ X))
+      (_ : MeasureTheory.IsFiniteMeasure π),
+      ProbabilityTheory.HasArgminEstimator (fun θ y => ENNReal.ofReal (l θ y)) (⟨κ, hκ⟩ : ProbabilityTheory.Kernel Θ X) π
+  then
+    haveI := h.choose_spec.choose
+    haveI := h.choose_spec.choose_spec.choose
+    h.choose_spec.choose_spec.choose_spec.argminEstimator x
+  else Classical.arbitrary Y
+noncomputable abbrev PLFunctionTrivCharOf (N : ℝ) (s : ℂ) : ℂ := if h : ⌊N⌋₊ = 0 then 0 else haveI : NeZero ⌊N⌋₊ := ⟨h⟩; DirichletCharacter.LFunctionTrivChar ⌊N⌋₊ s
+noncomputable abbrev PLFunctionTrivCharOneOf (N : ℝ) (s : ℂ) : ℂ := if h : ⌊N⌋₊ = 0 then 0 else haveI : NeZero ⌊N⌋₊ := ⟨h⟩; DirichletCharacter.LFunctionTrivChar₁ ⌊N⌋₊ s
+abbrev PMellinConvergentOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℝ → E) (s : ℂ) : Prop := MellinConvergent f s
+abbrev PHasMellinOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℝ → E) (s : ℂ) (m : E) : Prop := HasMellin f s m
+noncomputable abbrev PMellinInvOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) (σ x : ℝ) : E := mellinInv σ f x
+abbrev PIsConservativeOnOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) (U : Set ℂ) : Prop := Complex.IsConservativeOn f U
+abbrev PIsExactOnOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) (U : Set ℂ) : Prop := Complex.IsExactOn f U
+noncomputable abbrev PTorusIntegralOf {ι E : Type} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℂ E] (f : (ι → ℂ) → E) (c : ι → ℂ) (R : ι → ℝ) : E :=
+  torusIntegral (fun z : Fin (Fintype.card ι) → ℂ => f (fun i => z (Fintype.equivFin ι i))) (fun k => c ((Fintype.equivFin ι).symm k)) (fun k => R ((Fintype.equivFin ι).symm k))
+abbrev PTorusIntegrableOf {ι E : Type} [Fintype ι] [NormedAddCommGroup E] (f : (ι → ℂ) → E) (c : ι → ℂ) (R : ι → ℝ) : Prop :=
+  TorusIntegrable (fun z : Fin (Fintype.card ι) → ℂ => f (fun i => z (Fintype.equivFin ι i))) (fun k => c ((Fintype.equivFin ι).symm k)) (fun k => R ((Fintype.equivFin ι).symm k))
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

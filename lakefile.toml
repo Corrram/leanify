@@ -2105,12 +2105,6 @@ globs = ["GapCoveredCounting1.+"]
 
 [[lean_lib]]
 # Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
-name = "GapCoveredSummability1"
-srcDir = "tests"
-globs = ["GapCoveredSummability1.+"]
-
-[[lean_lib]]
-# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
 name = "GapCoveredAnalyticnumbertheory1"
 srcDir = "tests"
 globs = ["GapCoveredAnalyticnumbertheory1.+"]
@@ -2132,6 +2126,24 @@ globs = ["GapCoveredNumbersArithmeticSpecialnumbers1.+"]
 name = "GapCoveredTypes7"
 srcDir = "tests"
 globs = ["GapCoveredTypes7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch P.
+name = "GapNumbersAnalysis1"
+srcDir = "tests"
+globs = ["GapNumbersAnalysis1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch P.
+name = "GapNumbersAnalysis2"
+srcDir = "tests"
+globs = ["GapNumbersAnalysis2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch P.
+name = "GapNumbersAnalysis3"
+srcDir = "tests"
+globs = ["GapNumbersAnalysis3.+"]
 
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers

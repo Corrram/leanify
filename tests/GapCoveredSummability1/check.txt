@@ -1,4 +1,0 @@
-tests/GapCoveredSummability1/article.tex:15:40: info: claim 0: \forall x\in \mathbb{R}\to \mathbb{R},\ \top\Rightarrow (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ (z\in \mathbb{Z}\land 1\le z)\land s\in \mathbb{Z}\land 1\le s\Rightarrow x(z+s)\le x(z)+x(s))\Rightarrow (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ (z\in \mathbb{Z}\land 1\le z)\land s\in \mathbb{Z}\land 1\le s\Rightarrow x(z+s)\le x(z)+x(s))
-tests/GapCoveredSummability1/article.tex: 0 definitions, 1 claims
-  results: 2 compiled, 0 failed, 0 prose (of 2)
-  all: 2 compiled, 0 failed, 0 prose (of 2)
