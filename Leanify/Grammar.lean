@@ -6368,6 +6368,27 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
         let after := two ++ after1
         some (ws.take i ++ [.m v] ++ ws.drop i ++ [.m t] ++ after, more.drop after1.length)
       | _, _ => none
+    -- (`a module over $R$ and a Lie ring module over $L$`: a second noun over another letter,
+    -- to the end of the binder, is part of the phrase; the reader of nouns of types takes it
+    -- as a second structure of the type)
+    let argPhrase : Option (List Chunk × List Chunk) := argPhrase.map fun (np, rest') =>
+      match lastPrep, rest' with
+      | some (.w p, _), .w a :: .w d :: r =>
+        if p != w!"over" || a != w!"and" || !(d == w!"a" || d == w!"an") then (np, rest') else
+        let ws2 := r.takeWhile fun (c : Chunk) => match c with
+          | .w w => ![w!"over", w!"let", w!"and", w!"with", w!"such", w!"that", w!"which", w!"of", w!"be"].contains w
+          | .p 45 => true
+          | _ => false
+        match r.drop ws2.length with
+        | .w o :: .m [.id k] :: r3 =>
+          let ends : Bool := match r3 with
+            | [] | .p _ :: _ => true
+            | .w x :: .w l :: _ => x == w!"and" && l == w!"let"
+            | _ => false
+          if o == w!"over" && !ws2.isEmpty && ends then
+            (np ++ [.w a, .w d] ++ ws2 ++ [.w o, .m [.id k]], r3) else (np, rest')
+        | _ => (np, rest')
+      | _, _ => (np, rest')
     match argPhrase with
     | some (np, rest') =>
       -- (conditions after it, `with $φ$`, as for any noun)

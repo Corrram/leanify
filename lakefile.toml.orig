@@ -1,0 +1,1929 @@
+name = "leanify"
+version = "0.10.0"
+description = "Mathematical articles in LaTeX, compiled and checked by Lean"
+license = "Apache-2.0"
+defaultTargets = ["Leanify"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "5ed2965256430c3649e86755f9576b54eca72435"
+
+[[lean_exe]]
+name = "leanify"
+root = "LeanifyCli"
+
+[[lean_exe]]
+# `lake exe glossary > docs/glossary.md`: the glossary of the vocabulary.
+name = "glossary"
+root = "GlossaryMain"
+
+[[lean_exe]]
+# `python scripts/mathlib_gap.py`: what Mathlib has and the vocabulary does not
+# (docs/mathlib-gap.md). The environments are loaded when it runs.
+name = "mathlibgap"
+root = "MathlibGapMain"
+
+[[lean_lib]]
+name = "Leanify"
+globs = ["Leanify.*"]
+
+[[lean_lib]]
+# A short paper on the harmonic, geometric and arithmetic mean: definitions inside a
+# result, in a claim and after it.
+name = "Means"
+srcDir = "examples"
+globs = ["Means.+"]
+
+[[lean_lib]]
+# A test of notions defined in the running text, with the unit-square vocabulary.
+name = "TailDependence"
+srcDir = "tests"
+globs = ["TailDependence.+"]
+
+[[lean_lib]]
+# The demonstration article of docs/getting-started.md.
+name = "Demo"
+srcDir = "examples"
+globs = ["Demo.+"]
+
+[[lean_lib]]
+# Notation beyond the core grammar, compiled by the kernel (a test of the compiler).
+name = "Notation"
+srcDir = "tests"
+globs = ["Notation.+"]
+
+[[lean_lib]]
+# The demonstration article with a false theorem, refuted in Lean (a test of the
+# `refuted` status and of claims that cite it).
+name = "Refuted"
+srcDir = "tests"
+globs = ["Refuted.+"]
+
+[[lean_lib]]
+# The article's notation and conventions, and a field of the vocabulary
+# (distributions on the natural numbers), compiled by the kernel.
+name = "Vocabulary"
+srcDir = "tests"
+globs = ["Vocabulary.+"]
+
+[[lean_lib]]
+# The fields numbers and torus, generic constants and existence statements,
+# compiled by the kernel.
+name = "Fields"
+srcDir = "tests"
+globs = ["Fields.+"]
+
+[[lean_lib]]
+# The field combinatorics: counting numbers as notions with arguments.
+name = "Combinatorics"
+srcDir = "tests"
+globs = ["Combinatorics.+"]
+
+[[lean_lib]]
+# The field arithmetic: arithmetic functions, perfect numbers, multiplicative functions.
+name = "Arithmetic"
+srcDir = "tests"
+globs = ["Arithmetic.+"]
+
+[[lean_lib]]
+# The field polynomials: polynomials as real functions, modifiers with an argument (of degree n).
+name = "Polynomials"
+srcDir = "tests"
+globs = ["Polynomials.+"]
+
+[[lean_lib]]
+# The field graphs: a type of its own, graphs on n vertices, k-regular graphs, the complement.
+name = "Graphs"
+srcDir = "tests"
+globs = ["Graphs.+"]
+
+[[lean_lib]]
+# The field permutations: a type with an application to numbers, composition and the sign.
+name = "Permutations"
+srcDir = "tests"
+globs = ["Permutations.+"]
+
+[[lean_lib]]
+# The field matrices: notation defined for matrices of matching sizes, the transpose, n×n matrices.
+name = "Matrices"
+srcDir = "tests"
+globs = ["Matrices.+"]
+
+[[lean_lib]]
+# The field special: the gamma, beta and zeta functions with their domains, Bernoulli numbers.
+name = "Special"
+srcDir = "tests"
+globs = ["Special.+"]
+
+[[lean_lib]]
+# The field realsets: sets of real numbers by a noun, adjectives of the core and of the field together.
+name = "Topology"
+srcDir = "tests"
+globs = ["Topology.+"]
+
+[[lean_lib]]
+# The field realfunctions: real functions by a noun, their properties, `Every NP $x$ is ADJ`.
+name = "Analysis"
+srcDir = "tests"
+globs = ["Analysis.+"]
+
+[[lean_lib]]
+# The field vectors: norms and inner products of a type of the vocabulary, a modifier with a vector.
+name = "Vectors"
+srcDir = "tests"
+globs = ["Vectors.+"]
+
+[[lean_lib]]
+# The field geometry: points of the plane, `let $M$ be the NOTION`, figures as sets of points.
+name = "Geometry"
+srcDir = "tests"
+globs = ["Geometry.+"]
+
+[[lean_lib]]
+# The field congruences: adjectives with numbers after `is` (congruent to $b$ modulo $n$).
+name = "Congruences"
+srcDir = "tests"
+globs = ["Congruences.+"]
+
+[[lean_lib]]
+# The field groups: finite groups up to isomorphism, clauses joined by `or` and `if and only if`.
+name = "Groups"
+srcDir = "tests"
+globs = ["Groups.+"]
+
+[[lean_lib]]
+# The field means: means of two numbers, each with its domain in the value and at each use.
+name = "MeansField"
+srcDir = "tests"
+globs = ["MeansField.+"]
+
+[[lean_lib]]
+# The field densities: probability densities, standard densities with parameters, `M_f(t)`
+# with the domain of `t`.
+name = "Densities"
+srcDir = "tests"
+globs = ["Densities.+"]
+
+[[lean_lib]]
+# The field fourier: Fourier coefficients, partial sums, kernels, transforms.
+name = "Fourier"
+srcDir = "tests"
+globs = ["Fourier.+"]
+
+[[lean_lib]]
+# The field information: entropy and divergences of distributions on ℕ₀.
+name = "Information"
+srcDir = "tests"
+globs = ["Information.+"]
+
+[[lean_lib]]
+# The field optimization: `$x$ is a local minimizer of $f$` (a modifier with a function),
+# extreme values as descriptions, the convex conjugate.
+name = "Optimization"
+srcDir = "tests"
+globs = ["Optimization.+"]
+
+[[lean_lib]]
+# The field dynamics: iterates, fixed and periodic points, the least period.
+name = "Dynamics"
+srcDir = "tests"
+globs = ["Dynamics.+"]
+
+[[lean_lib]]
+# A revised article: changes marked by a conditional (`\newif`), definitions inside the
+# sentences of a running text, decorations with a star.
+name = "Revision"
+srcDir = "tests"
+globs = ["Revision.+"]
+
+[[lean_lib]]
+# Couplings and random pairs with the field unitsquare: expectations of the coordinates,
+# the copula of a coupling, dual certificates, a rearrangement inequality.
+name = "Couplings"
+srcDir = "tests"
+globs = ["Couplings.+"]
+
+[[lean_lib]]
+# The freer wordings of a research article: definitions inside prose, after a colon and after
+# `, where`, letters introduced by earlier definitions, values attained only by an object.
+name = "Wordings"
+srcDir = "tests"
+globs = ["Wordings.+"]
+
+[[lean_lib]]
+# Functions of several variables and partial derivatives, compiled by the kernel.
+name = "Calculus"
+srcDir = "tests"
+globs = ["Calculus.+"]
+
+[[lean_lib]]
+# Fields, function spaces, norms and the Navier–Stokes equations, compiled by the kernel.
+name = "PDE"
+srcDir = "tests"
+globs = ["PDE.+"]
+
+[[lean_lib]]
+# Conventions about constants and their dependence, multi-indices, quantities set for
+# every value of a parameter, and classes of functions and of families, compiled by
+# the kernel.
+name = "Conventions"
+srcDir = "tests"
+globs = ["Conventions.+"]
+
+[[lean_lib]]
+# Statement forms found in OpenAI's collection of AI-written manuscripts, compiled by
+# the kernel.
+name = "Statements"
+srcDir = "tests"
+globs = ["Statements.+"]
+
+[[lean_lib]]
+# Notions that an article uses without defining them (declared in its preamble, or
+# introduced by a sentence) and results that it quotes from the literature, compiled by
+# the kernel and certified: the quoted results are the axioms of the certificate.
+name = "Undefined"
+srcDir = "tests"
+globs = ["Undefined.+"]
+
+[[lean_lib]]
+# Claims that follow a sentence which is not read (a hypothesis that is missing, a case
+# or a supposition that has ended): verified as read, named and counted apart.
+name = "Context"
+srcDir = "tests"
+globs = ["Context.+"]
+
+[[lean_lib]]
+# The language of proofs: assumptions, cases written as the items of a list,
+# contradictions and induction, compiled by the kernel and certified, each step by the
+# standard tactic.
+name = "Arguments"
+srcDir = "tests"
+globs = ["Arguments.+"]
+
+[[lean_lib]]
+# Notions of two objects that an article defines (`a strict divisor of $n$`, `close to $y$`),
+# with the core alone (no proofs: the statements are compiled and stated).
+name = "Relations"
+srcDir = "tests"
+globs = ["Relations.+"]
+
+[[lean_lib]]
+# Notions of the running text and the adjectives of the unit-square field, with the
+# model that the vocabulary names (no proofs: the statements are compiled and stated).
+name = "Notions"
+srcDir = "tests"
+globs = ["Notions.+"]
+
+[[lean_lib]]
+# The type `[0,1]` of the field unitsquare: points, integrals, Lebesgue measure and the
+# law of a pair (no proofs: the statements are compiled and stated).
+name = "Square"
+srcDir = "tests"
+globs = ["Square.+"]
+
+[[lean_lib]]
+# A definition without a proof that it is well defined: the certificate assumes it and
+# names the assumption (a test of `Foo.Assumed.wellDefinedI`).
+name = "Assumed"
+srcDir = "tests"
+globs = ["Assumed.+"]
+
+[[lean_lib]]
+# Reasons in words, restatements and objects chosen in proofs, compiled by the kernel.
+name = "Steps"
+srcDir = "tests"
+globs = ["Steps.+"]
+
+[[lean_lib]]
+# The fields hilbert and markov: operators on L^2, their powers and norms, and the Markov
+# operator of a copula, compiled by the kernel.
+name = "Operators"
+srcDir = "tests"
+globs = ["Operators.+"]
+
+[[lean_lib]]
+# The steps of `definedness` and the facts of the unit square about couplings, each on a
+# leaf in the form the compiled statements have it.
+name = "TacticSteps"
+srcDir = "tests"
+globs = ["TacticSteps"]
+
+[[lean_lib]]
+# The field asymptotics: `$f$ is dominated by $g$`, `of the same order as`, regular variation.
+name = "Asymptotics"
+srcDir = "tests"
+globs = ["Asymptotics.+"]
+
+[[lean_lib]]
+# The field transforms: Laplace, Mellin and Stieltjes transforms, convolution, defined where integrable.
+name = "Transforms"
+srcDir = "tests"
+globs = ["Transforms.+"]
+
+[[lean_lib]]
+# The field calculus: higher derivatives, Taylor polynomials, arc length, average value, areas.
+name = "CalculusField"
+srcDir = "tests"
+globs = ["CalculusField.+"]
+
+[[lean_lib]]
+# The field risk: survival function, hazard rate, quantiles, value at risk, expected shortfall.
+name = "Risk"
+srcDir = "tests"
+globs = ["Risk.+"]
+
+[[lean_lib]]
+# The field stochasticorders: `$f$ is smaller than $g$ in the likelihood ratio order`.
+name = "StochasticOrders"
+srcDir = "tests"
+globs = ["StochasticOrders.+"]
+
+[[lean_lib]]
+# The field finance: interest, annuities, Black-Scholes prices with five arguments.
+name = "Finance"
+srcDir = "tests"
+globs = ["Finance.+"]
+
+[[lean_lib]]
+# The field topologies: topologies on R, `$\tau$-open`, the cofinite and lower limit topologies.
+name = "Topologies"
+srcDir = "tests"
+globs = ["Topologies.+"]
+
+[[lean_lib]]
+# The field types: types with structure that a sentence binds (`Let $G$ be a group`), structures
+# that the article names (`topologies $\tau_1$ and $\tau_2$ on $X$`), and their Lean statements
+# as the translator writes them, compared with Mathlib's.
+name = "Types"
+srcDir = "tests"
+globs = ["Types.+"]
+
+[[lean_lib]]
+# The field types, continued: maps between two types that the article binds, normed and inner
+# product spaces over the real numbers, ordered sets, with their Lean statements compared with
+# Mathlib's.
+name = "TypeMaps"
+srcDir = "tests"
+globs = ["TypeMaps.+"]
+
+[[lean_lib]]
+# The field types, continued: definitions of the article about a type that it binds, read at
+# every type with the same structures; notions of a type itself; with their Lean statements
+# compared with the ones written by hand.
+name = "TypeDefs"
+srcDir = "tests"
+globs = ["TypeDefs.+"]
+
+[[lean_lib]]
+# The verbs that an article defines (`We say that $x$ dominates $y$ if …`): said of formulas,
+# of every, some and no object of a noun phrase, and of the elements of every type with the
+# structures of the definition, with their Lean statements compared with the ones written by
+# hand.
+name = "Verbs"
+srcDir = "tests"
+globs = ["Verbs.+"]
+
+[[lean_lib]]
+# The field types with the field complex: vector, normed and inner product spaces over the
+# complex numbers, whose scalars are the complex numbers of the field `complex` (one type of
+# the two fields), with their Lean statements compared with the ones written by hand.
+name = "TypeComplex"
+srcDir = "tests"
+globs = ["TypeComplex.+"]
+
+[[lean_lib]]
+# The field types, continued: the nouns and adjectives for the kinds of structure that
+# Mathlib has (integral domains, Polish spaces, topological groups, C*-algebras, Lie
+# algebras, lattices, measurable spaces), and a noun said of a type that a sentence has
+# bound, with their Lean statements compared with the ones written by hand.
+name = "TypeKinds"
+srcDir = "tests"
+globs = ["TypeKinds.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/): classes
+# that are properties of a type, kinds of structure, properties of subsets, elements and maps,
+# with their Lean statements compared with Mathlib's.
+name = "GapTypes"
+srcDir = "tests"
+globs = ["GapTypes.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# maps, orders, ideals and additive structures. One of the articles that GapTypes was split into.
+name = "GapOrder"
+srcDir = "tests"
+globs = ["GapOrder.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# ordered and topological algebra, metric spaces, groups and actions. One of the articles that GapTypes was split into.
+name = "GapAlgebra"
+srcDir = "tests"
+globs = ["GapAlgebra.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# polynomials over a ring of the article. One of the articles that GapTypes was split into.
+name = "GapPolynomials"
+srcDir = "tests"
+globs = ["GapPolynomials.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# simple graphs on a type of the article. One of the articles that GapTypes was split into.
+name = "GapGraphs"
+srcDir = "tests"
+globs = ["GapGraphs.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# more classes of Mathlib as nouns of types, and the floor of an element of a floor ring.
+name = "GapStructures"
+srcDir = "tests"
+globs = ["GapStructures.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# relations of elements of an ordered set, of a monoid and of a space, and of maps.
+name = "GapRelations"
+srcDir = "tests"
+globs = ["GapRelations.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# the intervals and the rays of an ordered set of the article.
+name = "GapIntervals"
+srcDir = "tests"
+globs = ["GapIntervals.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# classes of Mathlib as nouns of types (structures with a zero, rings without a unit, bounded
+# orders, seminormed structures).
+name = "GapClasses"
+srcDir = "tests"
+globs = ["GapClasses.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# square matrices over a ring of the article. One of the articles that GapTypes was split into.
+name = "GapMatrices"
+srcDir = "tests"
+globs = ["GapMatrices.+"]
+
+[[lean_lib]]
+# Entries of the fields hyperbolic, complex and combinatorics added from the ledger of what
+# Mathlib has (mathlib-gap/): inverse hyperbolic functions, the complex cosine and sine, and
+# counting functions, proved from Mathlib's lemmas.
+name = "GapNumbers"
+srcDir = "tests"
+globs = ["GapNumbers.+"]
+
+[[lean_lib]]
+# The field types, continued: the subsets of a group and of a ring that Mathlib has as
+# structures (subgroups, normal subgroups, ideals, subrings), the order of a group and of
+# an element, the index, the centre, kernels and units, with their Lean statements compared
+# with the ones written by hand.
+name = "TypeSubs"
+srcDir = "tests"
+globs = ["TypeSubs.+"]
+
+[[lean_lib]]
+# The field types, continued: notions that the article defines, sums over finite sets, and families. One of the articles that
+# TypeSubs was split into.
+name = "TypeNotions"
+srcDir = "tests"
+globs = ["TypeNotions.+"]
+
+[[lean_lib]]
+# The field types, continued: the structures that a built type has from its types. One of the articles that
+# TypeSubs was split into.
+name = "TypeBuilt"
+srcDir = "tests"
+globs = ["TypeBuilt.+"]
+
+[[lean_lib]]
+# The field types, continued: operations, relations and notation of the article, and the running text. One of the articles that
+# TypeSubs was split into.
+name = "TypeNotations"
+srcDir = "tests"
+globs = ["TypeNotations.+"]
+
+[[lean_lib]]
+# The field types, continued: the product of two types. One of the articles that
+# TypeSubs was split into.
+name = "TypeProducts"
+srcDir = "tests"
+globs = ["TypeProducts.+"]
+
+[[lean_lib]]
+# The field types, continued: the quotient by an equivalence relation. One of the articles that
+# TypeSubs was split into.
+name = "TypeRelations"
+srcDir = "tests"
+globs = ["TypeRelations.+"]
+
+[[lean_lib]]
+# The field types, continued: a set as a domain. One of the articles that
+# TypeSubs was split into.
+name = "TypeDomains"
+srcDir = "tests"
+globs = ["TypeDomains.+"]
+
+[[lean_lib]]
+# The field types, continued: quotients of a group and of a ring, and separation axioms by their letters. One of the articles that
+# TypeSubs was split into.
+name = "TypeQuotients"
+srcDir = "tests"
+globs = ["TypeQuotients.+"]
+
+[[lean_lib]]
+# The field types, continued: ideals, subrings and units, sums and products of subsets, sets and maps, and a vector space whose field is not named. One of the articles that
+# TypeSubs was split into.
+name = "TypeIdeals"
+srcDir = "tests"
+globs = ["TypeIdeals.+"]
+
+[[lean_lib]]
+# Letters that the running text binds (`Let $G$ be a group.`, `Throughout, $K$ denotes a
+# field.`): a result after it that uses the letter has the binder as a hypothesis, with
+# the Lean statements compared with the ones written by hand.
+name = "RunningText"
+srcDir = "tests"
+globs = ["RunningText.+"]
+
+[[lean_lib]]
+# Nouns of the article for tuples (`A dynamical system is a pair $(X,T)$ where …`): a
+# sentence that binds a tuple by the noun binds its components one by one, with the Lean
+# statements compared with the ones written by hand.
+name = "TupleNouns"
+srcDir = "tests"
+globs = ["TupleNouns.+"]
+
+[[lean_lib]]
+# The field types, continued: sequences of elements of a type that a sentence binds (`Let
+# $(x_n)$ be a sequence in $X$`), their limits, Cauchy and bounded sequences, with their
+# Lean statements compared with the ones written by hand.
+name = "TypeSeqs"
+srcDir = "tests"
+globs = ["TypeSeqs.+"]
+
+[[lean_lib]]
+# The field types, continued: modules and vector spaces over a ring or a field that the
+# article binds (a class at two types of the article), linear maps, subspaces, spans, bases
+# and the dimension, with their Lean statements compared with the ones written by hand.
+name = "TypeModules"
+srcDir = "tests"
+globs = ["TypeModules.+"]
+
+[[lean_lib]]
+# The field metricspaces: metrics on R, induced topologies, Cauchy sequences, contractions.
+name = "MetricSpaces"
+srcDir = "tests"
+globs = ["MetricSpaces.+"]
+
+[[lean_lib]]
+# The field approximation: errors, difference quotients, quadrature rules, interpolation.
+name = "Approximation"
+srcDir = "tests"
+globs = ["Approximation.+"]
+
+[[lean_lib]]
+# The field iteration: Newton's method, fixed-point sequences, orders of convergence.
+name = "Iteration"
+srcDir = "tests"
+globs = ["Iteration.+"]
+
+[[lean_lib]]
+# The field odesolvers: initial value problems, Euler, Heun and Runge-Kutta steps.
+name = "OdeSolvers"
+srcDir = "tests"
+globs = ["OdeSolvers.+"]
+
+[[lean_lib]]
+# The field series: summability, sums of series and power series, limits of sequences.
+name = "Series"
+srcDir = "tests"
+globs = ["Series.+"]
+
+[[lean_lib]]
+# The field integration: L^p norms, essential supremum, improper integrals, integrals on sets.
+name = "Integration"
+srcDir = "tests"
+globs = ["Integration.+"]
+
+[[lean_lib]]
+# The field planegeometry: lines, triangle centres, conics by their foci.
+name = "PlaneGeometry"
+srcDir = "tests"
+globs = ["PlaneGeometry.+"]
+
+[[lean_lib]]
+# The field matrixnorms: matrix norms, condition numbers, diagonal dominance.
+name = "MatrixNorms"
+srcDir = "tests"
+globs = ["MatrixNorms.+"]
+
+[[lean_lib]]
+# The field specialnumbers: kinds of primes and integers, Fermat and Mersenne numbers.
+name = "SpecialNumbers"
+srcDir = "tests"
+globs = ["SpecialNumbers.+"]
+
+[[lean_lib]]
+# The field recurrences: progressions, the Fibonacci and linear recurrences.
+name = "Recurrences"
+srcDir = "tests"
+globs = ["Recurrences.+"]
+
+[[lean_lib]]
+# The field copulas: copula families, measures of concordance and dependence.
+name = "Copulas"
+srcDir = "tests"
+globs = ["Copulas.+"]
+
+[[lean_lib]]
+# More of the field densities: lognormal, Student t, Rayleigh, Gumbel, generalized Pareto, triangular.
+name = "MoreDensities"
+srcDir = "tests"
+globs = ["MoreDensities.+"]
+
+[[lean_lib]]
+# The field orthogonalpolynomials: Legendre, Hermite, Laguerre, Chebyshev.
+name = "OrthogonalPolynomials"
+srcDir = "tests"
+globs = ["OrthogonalPolynomials.+"]
+
+[[lean_lib]]
+# The field counting: subsets, maps, surjections, compositions, lattice paths.
+name = "Counting"
+srcDir = "tests"
+globs = ["Counting.+"]
+
+[[lean_lib]]
+# The field samples: descriptive statistics of the first n terms of a sequence.
+name = "Samples"
+srcDir = "tests"
+globs = ["Samples.+"]
+
+[[lean_lib]]
+# More of the field distributions: geometric, Bernoulli, uniform; variance and generating function.
+name = "MoreDistributions"
+srcDir = "tests"
+globs = ["MoreDistributions.+"]
+
+[[lean_lib]]
+# The field timeseries: autocovariance, moving averages, differences, smoothing.
+name = "TimeSeries"
+srcDir = "tests"
+globs = ["TimeSeries.+"]
+
+[[lean_lib]]
+# The field testing: test statistics, p-values, quantiles, margins of error.
+name = "Testing"
+srcDir = "tests"
+globs = ["Testing.+"]
+
+[[lean_lib]]
+# The field descent: line searches and descent sequences.
+name = "Descent"
+srcDir = "tests"
+globs = ["Descent.+"]
+
+[[lean_lib]]
+# The field functionalequations: Cauchy's and Jensen's equations and inequalities.
+name = "FunctionalEquations"
+srcDir = "tests"
+globs = ["FunctionalEquations.+"]
+
+[[lean_lib]]
+# The field convexity: generalized convexity and Hermite-Hadamard.
+name = "Convexity"
+srcDir = "tests"
+globs = ["Convexity.+"]
+
+[[lean_lib]]
+# The field fractional: fractional integrals and derivatives.
+name = "Fractional"
+srcDir = "tests"
+globs = ["Fractional.+"]
+
+[[lean_lib]]
+# The field utility: expected utility and risk aversion.
+name = "Utility"
+srcDir = "tests"
+globs = ["Utility.+"]
+
+[[lean_lib]]
+# The field markovchains: finite Markov chains by transition matrices.
+name = "MarkovChains"
+srcDir = "tests"
+globs = ["MarkovChains.+"]
+
+[[lean_lib]]
+# The field curves: plane curves, curvature, length and area.
+name = "Curves"
+srcDir = "tests"
+globs = ["Curves.+"]
+
+[[lean_lib]]
+# The field continuedfractions: continued fractions and Diophantine approximation.
+name = "ContinuedFractions"
+srcDir = "tests"
+globs = ["ContinuedFractions.+"]
+
+[[lean_lib]]
+# The field digits: base-b digits of natural numbers.
+name = "Digits"
+srcDir = "tests"
+globs = ["Digits.+"]
+
+[[lean_lib]]
+# The field branching: Galton-Watson processes.
+name = "Branching"
+srcDir = "tests"
+globs = ["Branching.+"]
+
+[[lean_lib]]
+# The field queues: steady-state queueing formulas.
+name = "Queues"
+srcDir = "tests"
+globs = ["Queues.+"]
+
+[[lean_lib]]
+# The field reliability: reliability of systems.
+name = "Reliability"
+srcDir = "tests"
+globs = ["Reliability.+"]
+
+[[lean_lib]]
+# The field codes: binary words and coding bounds.
+name = "Codes"
+srcDir = "tests"
+globs = ["Codes.+"]
+
+[[lean_lib]]
+# The field higherfunctions: higher transcendental functions.
+name = "HigherFunctions"
+srcDir = "tests"
+globs = ["HigherFunctions.+"]
+
+[[lean_lib]]
+# The field summability: summation methods and sequences.
+name = "Summability"
+srcDir = "tests"
+globs = ["Summability.+"]
+
+[[lean_lib]]
+# The field integralequations: linear integral equations.
+name = "IntegralEquations"
+srcDir = "tests"
+globs = ["IntegralEquations.+"]
+
+[[lean_lib]]
+# The field classicalpdes: classical PDEs in one space dimension.
+name = "ClassicalPdes"
+srcDir = "tests"
+globs = ["ClassicalPdes.+"]
+
+[[lean_lib]]
+# The field economics: elasticities, production functions, inequality.
+name = "Economics"
+srcDir = "tests"
+globs = ["Economics.+"]
+
+[[lean_lib]]
+# The field extremes: extreme value theory.
+name = "Extremes"
+srcDir = "tests"
+globs = ["Extremes.+"]
+
+[[lean_lib]]
+# The field games: two-person zero-sum games.
+name = "Games"
+srcDir = "tests"
+globs = ["Games.+"]
+
+[[lean_lib]]
+# The field regression: simple linear regression.
+name = "Regression"
+srcDir = "tests"
+globs = ["Regression.+"]
+
+[[lean_lib]]
+# The field bayesian: conjugate updating.
+name = "Bayesian"
+srcDir = "tests"
+globs = ["Bayesian.+"]
+
+[[lean_lib]]
+# The field majorization: majorization of real vectors.
+name = "Majorization"
+srcDir = "tests"
+globs = ["Majorization.+"]
+
+[[lean_lib]]
+# The field odes: classical ordinary differential equations.
+name = "Odes"
+srcDir = "tests"
+globs = ["Odes.+"]
+
+[[lean_lib]]
+# The field randomwalks: random walks and Brownian motion.
+name = "RandomWalks"
+srcDir = "tests"
+globs = ["RandomWalks.+"]
+
+[[lean_lib]]
+# The field functionsequences: sequences of functions.
+name = "FunctionSequences"
+srcDir = "tests"
+globs = ["FunctionSequences.+"]
+
+[[lean_lib]]
+# The field concentration: tail bounds and sample complexity.
+name = "Concentration"
+srcDir = "tests"
+globs = ["Concentration.+"]
+
+[[lean_lib]]
+# The field channels: channel capacities and rate distortion.
+name = "Channels"
+srcDir = "tests"
+globs = ["Channels.+"]
+
+[[lean_lib]]
+# The field actuarial: life contingencies.
+name = "Actuarial"
+srcDir = "tests"
+globs = ["Actuarial.+"]
+
+[[lean_lib]]
+# The field epidemics: compartmental epidemic models.
+name = "Epidemics"
+srcDir = "tests"
+globs = ["Epidemics.+"]
+
+[[lean_lib]]
+# The field triangles: triangles by their sides, regular polygons.
+name = "Triangles"
+srcDir = "tests"
+globs = ["Triangles.+"]
+
+[[lean_lib]]
+# The field solids: volumes and surface areas.
+name = "Solids"
+srcDir = "tests"
+globs = ["Solids.+"]
+
+[[lean_lib]]
+# The field analyticnumbertheory: the distribution of primes.
+name = "AnalyticNumberTheory"
+srcDir = "tests"
+globs = ["AnalyticNumberTheory.+"]
+
+[[lean_lib]]
+# The field collatz: the 3n+1 map.
+name = "Collatz"
+srcDir = "tests"
+globs = ["Collatz.+"]
+
+[[lean_lib]]
+# The field variations: calculus of variations.
+name = "Variations"
+srcDir = "tests"
+globs = ["Variations.+"]
+
+[[lean_lib]]
+# The field quadratics: quadratic and cubic polynomials by coefficients.
+name = "Quadratics"
+srcDir = "tests"
+globs = ["Quadratics.+"]
+
+[[lean_lib]]
+# The field classicalprobability: classical problems.
+name = "ClassicalProbability"
+srcDir = "tests"
+globs = ["ClassicalProbability.+"]
+
+[[lean_lib]]
+# The field cryptography: RSA and discrete logarithms.
+name = "Cryptography"
+srcDir = "tests"
+globs = ["Cryptography.+"]
+
+[[lean_lib]]
+# The field fractals: self-similar sets.
+name = "Fractals"
+srcDir = "tests"
+globs = ["Fractals.+"]
+
+[[lean_lib]]
+# The field diophantine: Diophantine equations.
+name = "Diophantine"
+srcDir = "tests"
+globs = ["Diophantine.+"]
+
+[[lean_lib]]
+# The field mechanics: classical mechanics.
+name = "Mechanics"
+srcDir = "tests"
+globs = ["Mechanics.+"]
+
+[[lean_lib]]
+# The field inventory: inventory models.
+name = "Inventory"
+srcDir = "tests"
+globs = ["Inventory.+"]
+
+[[lean_lib]]
+# The field algorithms: analysis of algorithms.
+name = "Algorithms"
+srcDir = "tests"
+globs = ["Algorithms.+"]
+
+[[lean_lib]]
+# The field populationgenetics: population genetics.
+name = "PopulationGenetics"
+srcDir = "tests"
+globs = ["PopulationGenetics.+"]
+
+[[lean_lib]]
+# The field waves: waves and optics.
+name = "Waves"
+srcDir = "tests"
+globs = ["Waves.+"]
+
+[[lean_lib]]
+# The field relativity: special relativity.
+name = "Relativity"
+srcDir = "tests"
+globs = ["Relativity.+"]
+
+[[lean_lib]]
+# The standing context of the running text.
+name = "StandingContext"
+srcDir = "tests"
+globs = ["StandingContext.+"]
+
+[[lean_lib]]
+# The notions block of an appendix, read first.
+name = "NotionsFirst"
+srcDir = "tests"
+globs = ["NotionsFirst.+"]
+
+[[lean_lib]]
+# Conditions in binders, with the core vocabulary.
+name = "Conditions"
+srcDir = "tests"
+globs = ["Conditions.+"]
+
+[[lean_lib]]
+# Pairs in sets of pairs, notations for pairs, and sums over the elements of a finite set.
+name = "Pairs"
+srcDir = "tests"
+globs = ["Pairs.+"]
+
+[[lean_lib]]
+# Every Lean declaration that a field of the vocabulary names, with the type the field gives it
+# (generated: `lake exe glossary --models > tests/ModelsCheck/Check.lean`).
+name = "ModelsCheck"
+srcDir = "tests"
+globs = ["ModelsCheck.+"]
+
+[[lean_lib]]
+# The field linearsystems: matrices applied to vectors, the order of vectors, Farkas's lemma.
+name = "LinearSystems"
+srcDir = "tests"
+globs = ["LinearSystems.+"]
+
+[[lean_lib]]
+# The field randomvectors: random vectors, equality in distribution and independence.
+name = "RandomVectors"
+srcDir = "tests"
+globs = ["RandomVectors.+"]
+
+[[lean_lib]]
+# Recursive definitions of sequences, functions and families.
+name = "Recursion"
+srcDir = "tests"
+globs = ["Recursion.+"]
+
+[[lean_lib]]
+# The field populationdynamics: population models.
+name = "PopulationDynamics"
+srcDir = "tests"
+globs = ["PopulationDynamics.+"]
+
+[[lean_lib]]
+# The field circuits: electric circuits.
+name = "Circuits"
+srcDir = "tests"
+globs = ["Circuits.+"]
+
+[[lean_lib]]
+# The field thermodynamics: thermodynamics.
+name = "Thermodynamics"
+srcDir = "tests"
+globs = ["Thermodynamics.+"]
+
+[[lean_lib]]
+# The field sphericalgeometry: geometry on the sphere.
+name = "SphericalGeometry"
+srcDir = "tests"
+globs = ["SphericalGeometry.+"]
+
+[[lean_lib]]
+# The field floatingpoint: floating-point arithmetic.
+name = "FloatingPoint"
+srcDir = "tests"
+globs = ["FloatingPoint.+"]
+
+[[lean_lib]]
+# The field latticepoints: lattice points.
+name = "LatticePoints"
+srcDir = "tests"
+globs = ["LatticePoints.+"]
+
+[[lean_lib]]
+# The field combinatorialgames: impartial games.
+name = "CombinatorialGames"
+srcDir = "tests"
+globs = ["CombinatorialGames.+"]
+
+[[lean_lib]]
+# The field kinetics: chemical kinetics.
+name = "Kinetics"
+srcDir = "tests"
+globs = ["Kinetics.+"]
+
+[[lean_lib]]
+# The field fluids: fluid mechanics.
+name = "Fluids"
+srcDir = "tests"
+globs = ["Fluids.+"]
+
+[[lean_lib]]
+# The field quantum: elementary quantum mechanics.
+name = "Quantum"
+srcDir = "tests"
+globs = ["Quantum.+"]
+
+[[lean_lib]]
+# The field designs: combinatorial designs.
+name = "Designs"
+srcDir = "tests"
+globs = ["Designs.+"]
+
+[[lean_lib]]
+# The field diagnostictests: diagnostic tests and 2x2 tables.
+name = "DiagnosticTests"
+srcDir = "tests"
+globs = ["DiagnosticTests.+"]
+
+[[lean_lib]]
+# The field signals: signals and filters.
+name = "Signals"
+srcDir = "tests"
+globs = ["Signals.+"]
+
+[[lean_lib]]
+# The field voting: voting and apportionment.
+name = "Voting"
+srcDir = "tests"
+globs = ["Voting.+"]
+
+[[lean_lib]]
+# The field materials: mechanics of materials.
+name = "Materials"
+srcDir = "tests"
+globs = ["Materials.+"]
+
+[[lean_lib]]
+# The field astronomy: astronomy.
+name = "Astronomy"
+srcDir = "tests"
+globs = ["Astronomy.+"]
+
+[[lean_lib]]
+# The field electromagnetism: electromagnetism.
+name = "Electromagnetism"
+srcDir = "tests"
+globs = ["Electromagnetism.+"]
+
+[[lean_lib]]
+# The field polyhedra: polyhedra.
+name = "Polyhedra"
+srcDir = "tests"
+globs = ["Polyhedra.+"]
+
+[[lean_lib]]
+# The field betting: betting and odds.
+name = "Betting"
+srcDir = "tests"
+globs = ["Betting.+"]
+
+[[lean_lib]]
+# The field surfaces: surfaces.
+name = "Surfaces"
+srcDir = "tests"
+globs = ["Surfaces.+"]
+
+[[lean_lib]]
+# The field graphcounts: counting in graph theory.
+name = "GraphCounts"
+srcDir = "tests"
+globs = ["GraphCounts.+"]
+
+[[lean_lib]]
+# The field kinematics: kinematics and collisions.
+name = "Kinematics"
+srcDir = "tests"
+globs = ["Kinematics.+"]
+
+[[lean_lib]]
+# The field optics: optics.
+name = "Optics"
+srcDir = "tests"
+globs = ["Optics.+"]
+
+[[lean_lib]]
+# The field pharmacokinetics: pharmacokinetics.
+name = "Pharmacokinetics"
+srcDir = "tests"
+globs = ["Pharmacokinetics.+"]
+
+[[lean_lib]]
+# The field macroeconomics: macroeconomics.
+name = "Macroeconomics"
+srcDir = "tests"
+globs = ["Macroeconomics.+"]
+
+[[lean_lib]]
+# The field acoustics: acoustics.
+name = "Acoustics"
+srcDir = "tests"
+globs = ["Acoustics.+"]
+
+[[lean_lib]]
+# The field ratings: rating systems.
+name = "Ratings"
+srcDir = "tests"
+globs = ["Ratings.+"]
+
+[[lean_lib]]
+# The field learning: machine learning.
+name = "Learning"
+srcDir = "tests"
+globs = ["Learning.+"]
+
+[[lean_lib]]
+# The field calendar: the Gregorian calendar.
+name = "Calendar"
+srcDir = "tests"
+globs = ["Calendar.+"]
+
+[[lean_lib]]
+# The field crystallography: crystallography.
+name = "Crystallography"
+srcDir = "tests"
+globs = ["Crystallography.+"]
+
+[[lean_lib]]
+# The field mapprojections: map projections.
+name = "MapProjections"
+srcDir = "tests"
+globs = ["MapProjections.+"]
+
+[[lean_lib]]
+# The field music: mathematics of music.
+name = "Music"
+srcDir = "tests"
+globs = ["Music.+"]
+
+[[lean_lib]]
+# The field fixedincome: fixed income.
+name = "FixedIncome"
+srcDir = "tests"
+globs = ["FixedIncome.+"]
+
+[[lean_lib]]
+# The field options: options and forwards.
+name = "Options"
+srcDir = "tests"
+globs = ["Options.+"]
+
+[[lean_lib]]
+# The field poissonprocesses: Poisson processes.
+name = "PoissonProcesses"
+srcDir = "tests"
+globs = ["PoissonProcesses.+"]
+
+[[lean_lib]]
+# The field surveysampling: survey sampling.
+name = "SurveySampling"
+srcDir = "tests"
+globs = ["SurveySampling.+"]
+
+[[lean_lib]]
+# The field convergence: convergence acceleration.
+name = "Convergence"
+srcDir = "tests"
+globs = ["Convergence.+"]
+
+[[lean_lib]]
+# The field finitefields: finite fields.
+name = "FiniteFields"
+srcDir = "tests"
+globs = ["FiniteFields.+"]
+
+[[lean_lib]]
+# The field liealgebras: simple Lie algebras.
+name = "LieAlgebras"
+srcDir = "tests"
+globs = ["LieAlgebras.+"]
+
+[[lean_lib]]
+# The field words: words and necklaces.
+name = "Words"
+srcDir = "tests"
+globs = ["Words.+"]
+
+[[lean_lib]]
+# The field orbits: orbital mechanics.
+name = "Orbits"
+srcDir = "tests"
+globs = ["Orbits.+"]
+
+[[lean_lib]]
+# The field variograms: variogram models.
+name = "Variograms"
+srcDir = "tests"
+globs = ["Variograms.+"]
+
+[[lean_lib]]
+# The field traffic: traffic flow.
+name = "Traffic"
+srcDir = "tests"
+globs = ["Traffic.+"]
+
+[[lean_lib]]
+# The field geometricprobability: geometric probability.
+name = "GeometricProbability"
+srcDir = "tests"
+globs = ["GeometricProbability.+"]
+
+[[lean_lib]]
+# The field randomvariables: real random variables, expectations and probabilities.
+name = "RandomVariables"
+srcDir = "tests"
+globs = ["RandomVariables.+"]
+
+[[lean_lib]]
+# The default vocabulary: every field.
+name = "Default"
+srcDir = "tests"
+globs = ["Default.+"]
+
+[[lean_lib]]
+# The notions of definitions that are not read: adjectives and nouns taken as given.
+name = "Defined"
+srcDir = "tests"
+globs = ["Defined.+"]
+
+[[lean_lib]]
+# Groups, rings, fields, vector spaces and spaces with their elements.
+name = "Structures"
+srcDir = "tests"
+globs = ["Structures.+"]
+
+# The test articles of entries added in parallel (mathlib-gap/README.md, Working in parallel):
+# each segment writes the libraries of its articles after its own line.
+# «SegA3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A:
+# classes of lattices and of complete partial orders, and elements of a lattice.
+name = "GapLattices"
+srcDir = "tests"
+globs = ["GapLattices.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A:
+# ordered sets with atoms, order ideals, cofinal subsets, chains.
+name = "GapOrders"
+srcDir = "tests"
+globs = ["GapOrders.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A,
+# round 2: circular orders, elements of Heyting algebras, subsets of and maps between ordered sets.
+name = "GapPosets"
+srcDir = "tests"
+globs = ["GapPosets.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A,
+# round 2: sets with one element or a code, closures and kinds of relations, sets without progressions, maps.
+name = "GapSets"
+srcDir = "tests"
+globs = ["GapSets.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Maps on sets, relations and codes.
+name = "GapSets3"
+srcDir = "tests"
+globs = ["GapSets3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Chains, lattices and additive combinatorics.
+name = "GapOrder3"
+srcDir = "tests"
+globs = ["GapOrder3.+"]
+
+# (end of segment A)
+# «SegB3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
+# shelves and racks, torsors and action sets, modules and algebras over a ring, elements of monoids.
+name = "GapActions"
+srcDir = "tests"
+globs = ["GapActions.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
+# rings without a unit or associativity, idempotent semirings, star structures, the spectrum.
+name = "GapRings"
+srcDir = "tests"
+globs = ["GapRings.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
+# magmas, cancellative semigroups and monoids, monoids with zero, ordered monoids.
+name = "GapMonoids"
+srcDir = "tests"
+globs = ["GapMonoids.+"]
+
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B,
+# round 2: elements of monoids, maps, lattice-ordered groups, floors, the Kleene star.
+name = "GapElements"
+srcDir = "tests"
+globs = ["GapElements.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B,
+# round 2: euclidean domains, normalization, cancellative and Dedekind-finite monoids, Lie ring
+# modules, additive actions.
+name = "GapDomains"
+srcDir = "tests"
+globs = ["GapDomains.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Ordered monoids, semirings and modules.
+name = "GapOrdered3"
+srcDir = "tests"
+globs = ["GapOrdered3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Magmas, monoids, quantales and actions.
+name = "GapMonoids3"
+srcDir = "tests"
+globs = ["GapMonoids3.+"]
+
+# (end of segment B)
+# «SegC3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
+# measurable spaces, normed structures and further properties of spaces.
+name = "GapMeasurable"
+srcDir = "tests"
+globs = ["GapMeasurable.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
+# subsets, points and maps of spaces.
+name = "GapAnalysis"
+srcDir = "tests"
+globs = ["GapAnalysis.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
+# classes of spaces as phrases of types.
+name = "GapSpaces"
+srcDir = "tests"
+globs = ["GapSpaces.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C,
+# round 2: further properties of topological and uniform spaces.
+name = "GapTopology"
+srcDir = "tests"
+globs = ["GapTopology.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C,
+# round 2: measurable, bornological and normed structures; actions on spaces.
+name = "GapNormed"
+srcDir = "tests"
+globs = ["GapNormed.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C,
+# round 2: subsets and maps of spaces; sets of a real normed space.
+name = "GapConvex"
+srcDir = "tests"
+globs = ["GapConvex.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Topology, round 3: maps, subsets and properties of spaces.
+name = "GapTopology3"
+srcDir = "tests"
+globs = ["GapTopology3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Properties of spaces, round 3.
+name = "GapSpaces3"
+srcDir = "tests"
+globs = ["GapSpaces3.+"]
+
+# (end of segment C)
+# «SegD3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
+# adjectives and numbers of groups and monoids, blocks and fixed points of an action.
+name = "GapGroups"
+srcDir = "tests"
+globs = ["GapGroups.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
+# modules over a ring, rank conditions of rings, the permanent and operations on polynomials.
+name = "GapModules"
+srcDir = "tests"
+globs = ["GapModules.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
+# algebras and extensions over a ring or a field of the article.
+name = "GapExtensions"
+srcDir = "tests"
+globs = ["GapExtensions.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# rings, extensions, modules and number fields (segment D, round 2).
+name = "GapFields"
+srcDir = "tests"
+globs = ["GapFields.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# groups, blocks, complements and cosets (segment D, round 2).
+name = "GapSubgroups"
+srcDir = "tests"
+globs = ["GapSubgroups.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Valuative relations, binomial rings, resolvents and elements of algebras.
+name = "GapRingTheory3"
+srcDir = "tests"
+globs = ["GapRingTheory3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Modules, algebras, extensions and Lie algebras.
+name = "GapModules3"
+srcDir = "tests"
+globs = ["GapModules3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Shelves, divisible groups, cosets, linear sets and additive actions.
+name = "GapActions3"
+srcDir = "tests"
+globs = ["GapActions3.+"]
+
+# (end of segment D)
+# «SegE3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# simple graphs: more notions (segment E, round 2).
+name = "GapGraphTheory"
+srcDir = "tests"
+globs = ["GapGraphTheory.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# square matrices: more notions (segment E, round 2).
+name = "GapMatrixAlgebra"
+srcDir = "tests"
+globs = ["GapMatrixAlgebra.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# polynomials: more notions (segment E, round 2).
+name = "GapPolynomialRings"
+srcDir = "tests"
+globs = ["GapPolynomialRings.+"]
+
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Simple graphs: cliques, matchings, copies and extremal graphs.
+name = "GapGraphs3"
+srcDir = "tests"
+globs = ["GapGraphs3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Square matrices: block triangular, row operations, adjoint pairs and echelon forms.
+name = "GapMatrices3"
+srcDir = "tests"
+globs = ["GapMatrices3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials: cyclotomic products, Hilbert polynomials, Newton steps, trinomials.
+name = "GapPolynomials3"
+srcDir = "tests"
+globs = ["GapPolynomials3.+"]
+
+# (end of segment E)
+# «SegF3: test articles» (after this line)
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): C*-algebras, normed and locally convex spaces, and sets of a real normed space.
+name = "GapAnalysis3"
+srcDir = "tests"
+globs = ["GapAnalysis3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Spheres, betweenness, inversion and maps of real normed spaces.
+name = "GapGeometry3"
+srcDir = "tests"
+globs = ["GapGeometry3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Measurable structures, analytic sets and extended normed monoids.
+name = "GapMeasure3"
+srcDir = "tests"
+globs = ["GapMeasure3.+"]
+
+# (end of segment F)
+# «SegA: test articles» (after this line): the open segment
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Notions that need a property of the type.
+name = "GapProperties"
+srcDir = "tests"
+globs = ["GapProperties.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families and sets of subsets.
+name = "GapFamilies"
+srcDir = "tests"
+globs = ["GapFamilies.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Verbs of the vocabulary.
+name = "GapVerbs"
+srcDir = "tests"
+globs = ["GapVerbs.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Modules over two rings of scalars.
+name = "GapScalars"
+srcDir = "tests"
+globs = ["GapScalars.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Calculus of maps between normed spaces over a field.
+name = "GapCalculus"
+srcDir = "tests"
+globs = ["GapCalculus.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Indicators, meromorphic maps, families of vectors.
+name = "GapMaps4"
+srcDir = "tests"
+globs = ["GapMaps4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories.
+name = "GapCategories"
+srcDir = "tests"
+globs = ["GapCategories.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories with structure.
+name = "GapCategoryClasses"
+srcDir = "tests"
+globs = ["GapCategoryClasses.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Objects of a category.
+name = "GapCategoryObjects"
+srcDir = "tests"
+globs = ["GapCategoryObjects.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of categories and of objects.
+name = "GapCategoryClasses2"
+srcDir = "tests"
+globs = ["GapCategoryClasses2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of categories and of objects.
+name = "GapCategoryClasses3"
+srcDir = "tests"
+globs = ["GapCategoryClasses3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of categories and of objects.
+name = "GapCategoryClasses4"
+srcDir = "tests"
+globs = ["GapCategoryClasses4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of categories and of objects.
+name = "GapCategoryClasses5"
+srcDir = "tests"
+globs = ["GapCategoryClasses5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on a category, objects and families of objects.
+name = "GapCategoryObjects2"
+srcDir = "tests"
+globs = ["GapCategoryObjects2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on a category, objects and families of objects.
+name = "GapCategoryObjects3"
+srcDir = "tests"
+globs = ["GapCategoryObjects3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on a category, objects and families of objects.
+name = "GapCategoryObjects4"
+srcDir = "tests"
+globs = ["GapCategoryObjects4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Calculus over a normed field.
+name = "GapCalculus2"
+srcDir = "tests"
+globs = ["GapCalculus2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families of elements.
+name = "GapFamilies2"
+srcDir = "tests"
+globs = ["GapFamilies2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of subsets.
+name = "GapSetSystems"
+srcDir = "tests"
+globs = ["GapSetSystems.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite subsets.
+name = "GapFiniteSets"
+srcDir = "tests"
+globs = ["GapFiniteSets.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations on sets, maps of a set, set-valued maps.
+name = "GapRelMaps1"
+srcDir = "tests"
+globs = ["GapRelMaps1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations on sets, maps of a set, set-valued maps.
+name = "GapRelMaps2"
+srcDir = "tests"
+globs = ["GapRelMaps2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Line derivatives, cliques, unique products, Birkhoff sums.
+name = "GapMixed5"
+srcDir = "tests"
+globs = ["GapMixed5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures over a second type.
+name = "GapOverTypes"
+srcDir = "tests"
+globs = ["GapOverTypes.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Gradients on a real Hilbert space.
+name = "GapGradients"
+srcDir = "tests"
+globs = ["GapGradients.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Charted spaces, quivers, parameters that are numbers.
+name = "GapQuivers"
+srcDir = "tests"
+globs = ["GapQuivers.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Convex spaces, generated relations, differences and translates.
+name = "GapUntried"
+srcDir = "tests"
+globs = ["GapUntried.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Divisibility sequences, similar families, periodic points, fixed sets.
+name = "GapMixed6"
+srcDir = "tests"
+globs = ["GapMixed6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on objects, bicategories, graded families, sets of pairs.
+name = "GapStructured1"
+srcDir = "tests"
+globs = ["GapStructured1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on objects, bicategories, graded families, sets of pairs.
+name = "GapStructured2"
+srcDir = "tests"
+globs = ["GapStructured2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations between two types, bijections of a type, families of maps.
+name = "GapRelFam1"
+srcDir = "tests"
+globs = ["GapRelFam1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations between two types, bijections of a type, families of maps.
+name = "GapRelFam2"
+srcDir = "tests"
+globs = ["GapRelFam2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Computability, maps of two arguments, exact pairs of maps.
+name = "GapComputable"
+srcDir = "tests"
+globs = ["GapComputable.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of finite sets and chosen elements.
+name = "GapSetFamilies"
+srcDir = "tests"
+globs = ["GapSetFamilies.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of maps, block systems, elliptic sequences.
+name = "GapMapSets"
+srcDir = "tests"
+globs = ["GapMapSets.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Fundamental domains, measures as objects, representatives.
+name = "GapMeasures2"
+srcDir = "tests"
+globs = ["GapMeasures2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite sets, objects from a proof, three types, calculus.
+name = "GapFiniteAlg1"
+srcDir = "tests"
+globs = ["GapFiniteAlg1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite sets, objects from a proof, three types, calculus.
+name = "GapFiniteAlg2"
+srcDir = "tests"
+globs = ["GapFiniteAlg2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite sets, objects from a proof, three types, calculus.
+name = "GapFiniteAlg3"
+srcDir = "tests"
+globs = ["GapFiniteAlg3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Triangulated and concrete categories, further structures on objects.
+name = "GapCategoryClasses61"
+srcDir = "tests"
+globs = ["GapCategoryClasses61.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Triangulated and concrete categories, further structures on objects.
+name = "GapCategoryClasses62"
+srcDir = "tests"
+globs = ["GapCategoryClasses62.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families, sequences, set systems and filter bases.
+name = "GapFamilies31"
+srcDir = "tests"
+globs = ["GapFamilies31.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families, sequences, set systems and filter bases.
+name = "GapFamilies32"
+srcDir = "tests"
+globs = ["GapFamilies32.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families, sequences, set systems and filter bases.
+name = "GapFamilies33"
+srcDir = "tests"
+globs = ["GapFamilies33.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail1"
+srcDir = "tests"
+globs = ["GapTail1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail2"
+srcDir = "tests"
+globs = ["GapTail2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail3"
+srcDir = "tests"
+globs = ["GapTail3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail4"
+srcDir = "tests"
+globs = ["GapTail4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB1"
+srcDir = "tests"
+globs = ["GapTailB1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB2"
+srcDir = "tests"
+globs = ["GapTailB2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB3"
+srcDir = "tests"
+globs = ["GapTailB3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB4"
+srcDir = "tests"
+globs = ["GapTailB4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of maps.
+name = "GapSetsOfMaps"
+srcDir = "tests"
+globs = ["GapSetsOfMaps.+"]
+
+# (end of segment A)
+# «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Arithmetic functions and kinds of integers of Mathlib (round 3).
+name = "GapArithmetic3"
+srcDir = "tests"
+globs = ["GapArithmetic3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Special functions and functions of a complex number of Mathlib (round 3).
+name = "GapSpecial3"
+srcDir = "tests"
+globs = ["GapSpecial3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Counting numbers and integer functions of Mathlib (round 3).
+name = "GapNumbers3"
+srcDir = "tests"
+globs = ["GapNumbers3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): More functions of integers.
+name = "GapArithmetic4"
+srcDir = "tests"
+globs = ["GapArithmetic4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): More special and complex functions.
+name = "GapSpecial4"
+srcDir = "tests"
+globs = ["GapSpecial4.+"]
+
+# (end of the numbers)

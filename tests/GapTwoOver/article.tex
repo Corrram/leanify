@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): A type bound with two nouns over two other types (a module over a ring that is a Lie ring module over a Lie algebra, an algebra with a group acting on it) and the relations of the three types: Lie modules, Galois groups of ring extensions, towers of brackets; nouns of types with `with` or a Greek letter before `over`.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{One type with two classes over two other types}
+
+\begin{lemma}\label{liemodule}
+Let $R$ be a commutative ring, let $L$ be a Lie algebra over $R$ and let $M$ be a module over $R$ and a Lie ring module over $L$. If $M$ is bracket-linear under $L$, then $M$ is bracket-linear under $L$.
+\end{lemma}
+
+\begin{lemma}\label{liemoduletrivial}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $M$ be a module over $R$ and a trivial Lie ring module over $L$. Then $M$ is bracket-linear under $L$.
+\end{lemma}
+
+\begin{lemma}\label{liemodulefree}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $M$ be a Lie ring module over $L$ and a module over $R$. If $M$ is free, then $M$ is free.
+\end{lemma}
+
+\begin{lemma}\label{triangularizable}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $M$ be a module over $R$ and a Lie ring module over $L$. If $M$ is Lie-triangularizable under $L$, then $M$ is bracket-linear under $L$.
+\end{lemma}
+
+\begin{lemma}\label{linearweights}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $M$ be a module over $R$ and a Lie ring module over $L$. If $M$ is of linear weights under $L$, then $M$ is bracket-linear under $L$.
+\end{lemma}
+
+\begin{lemma}\label{faithful}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $M$ be a module over $R$ and a Lie ring module over $L$. If $M$ is Lie-faithful under $L$, then $M$ is bracket-linear under $L$.
+\end{lemma}
+
+\begin{lemma}\label{irreducible}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $M$ be a module over $R$ and a Lie ring module over $L$. If $M$ is Lie-irreducible under $L$, then $M$ is Lie-irreducible under $L$.
+\end{lemma}
+
+\begin{lemma}\label{liemodulerank}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $M$ be a module over $R$ and a Lie ring module over $L$. Let $n$ be the Lie module rank of $M$. Then $n\ge 0$.
+\end{lemma}
+
+\begin{lemma}\label{liemoduleregular}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $M$ be a module over $R$ and a Lie ring module over $L$. Let $x\in L$ and let $A$ be the Lie-regular locus of $M$. If $x\in A$, then $M$ is bracket-linear under $L$.
+\end{lemma}
+
+\begin{lemma}\label{primitivevector}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $M$ be a module over $R$ and a Lie ring module over $L$. Let $h,e,f\in L$, $m\in M$ and $t\in R$. If $m$ is sl2-primitive of weight $t$ for $h$ with $e$ and $f$, then $m\ne 0$.
+\end{lemma}
+
+\begin{lemma}\label{lietower}
+Let $K$ be a Lie ring. Let $L$ be a Lie ring and a Lie ring module over $K$. Let $M$ be a Lie ring module over $K$ and over $L$. If $M$ is of Leibniz brackets through $L$, then $M$ is of Leibniz brackets through $L$.
+\end{lemma}
+
+\begin{lemma}\label{galoisgroup}
+Let $A$ be a commutative ring and let $G$ be a group. Let $B$ be a commutative algebra over $A$ and a commutative action ring over $G$. If $B$ is of Galois group $G$, then $B$ is of base invariants under $G$.
+\end{lemma}
+
+\begin{lemma}\label{baseinvariants}
+Let $A$ be a commutative ring and let $G$ be a group. Let $B$ be a commutative algebra over $A$ and a commutative action ring over $G$. If $B$ is of base invariants under $G$, then $B$ is of base invariants under $G$.
+\end{lemma}
+
+\begin{lemma}\label{valuedring}
+Let $\Gamma$ be a linearly ordered commutative group with zero and let $R$ be a valued ring over $\Gamma$. Let $x\in R$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{actwithzero}
+Let $M$ be a monoid with zero and let $X$ be an act with zero over $M$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{intersectionpoints}
+Let $P$ be a set and let $L$ be an incidence line set with intersection points over $P$. Let $l\in L$. Then $l=l$.
+\end{lemma}
+
+\begin{lemma}\label{joininglines}
+Let $P$ be a set and let $L$ be an incidence line set with joining lines over $P$. Let $l\in L$. Then $l=l$.
+\end{lemma}
+
+\end{document}

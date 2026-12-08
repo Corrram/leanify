@@ -1893,6 +1893,12 @@ name = "GapSetsOfMaps"
 srcDir = "tests"
 globs = ["GapSetsOfMaps.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): One type with two classes over two other types.
+name = "GapTwoOver"
+srcDir = "tests"
+globs = ["GapTwoOver.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

@@ -615,6 +615,12 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.Lie.Basic
+import Mathlib.Algebra.Lie.Weights.Basic
+import Mathlib.Algebra.Lie.Weights.Linear
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.RingTheory.IsGaloisGroup.Defs
+import Mathlib.RingTheory.Invariant.Defs
 import Mathlib.Algebra.BigOperators.Balance
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Field.Subfield.Basic
@@ -3134,6 +3140,17 @@ abbrev setProdRelOf {α β : Type} (s : Set α) (t : Set β) : α → β → Pro
 abbrev smulAntidiagonalRelOf {P G : Type} [Group G] [MulAction G P] (s : Set G) (t : Set P) (a : P) : G → P → Prop := fun g p => (g, p) ∈ Set.smulAntidiagonal s t a
 abbrev vaddAntidiagonalRelOf {P G : Type} [AddMonoid G] [AddAction G P] (s : Set G) (t : Set P) (a : P) : G → P → Prop := fun g p => (g, p) ∈ Set.vaddAntidiagonal s t a
 noncomputable abbrev birkhoffAverageOf {α M : Type} [AddCommGroup M] [Module ℝ M] (f : α → α) (g : α → M) (n : ℝ) (x : α) : M := birkhoffAverage ℝ f g ⌊n⌋₊ x
+abbrev LieModuleOf (M L R : Type) [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M] [LieRingModule L M] : Prop := LieModule R L M
+abbrev LieModuleIsTriangularizableOf (M L R : Type) [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M] [LieRingModule L M] : Prop := ∃ _ : LieModule R L M, LieModule.IsTriangularizable R L M
+abbrev LieModuleLinearWeightsOf (M L R : Type) [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M] [LieRingModule L M] : Prop := ∃ (_ : LieModule R L M) (_ : LieRing.IsNilpotent L), LieModule.LinearWeights R L M
+abbrev LieModuleIsFaithfulOf (M L R : Type) [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M] [LieRingModule L M] : Prop := ∃ _ : LieModule R L M, LieModule.IsFaithful R L M
+abbrev LieModuleIsIrreducibleOf (M L R : Type) [CommRing R] [LieRing L] [AddCommGroup M] [Module R M] [LieRingModule L M] : Prop := LieModule.IsIrreducible R L M
+noncomputable abbrev lieModuleRankOf (M L R : Type) [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M] [LieRingModule L M] : ℝ := open Classical in if h : LieModule R L M ∧ Module.Finite R L ∧ Module.Free R L ∧ Module.Finite R M ∧ Module.Free R M then (haveI := h.1; haveI := h.2.1; haveI := h.2.2.1; haveI := h.2.2.2.1; haveI := h.2.2.2.2; ((LieModule.rank R L M : ℕ) : ℝ)) else 0
+abbrev LieModuleIsRegularOf (M L R : Type) [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M] [LieRingModule L M] (x : L) : Prop := ∃ (_ : LieModule R L M) (_ : Module.Finite R L) (_ : Module.Free R L) (_ : Module.Finite R M) (_ : Module.Free R M), LieModule.IsRegular R M x
+abbrev HasPrimitiveVectorWithOf {M L R : Type} [CommRing R] [LieRing L] [AddCommGroup M] [Module R M] [LieRingModule L M] (h e f : L) (m : M) (μ : R) : Prop := ∃ t : IsSl2Triple h e f, t.HasPrimitiveVectorWith m μ
+abbrev IsLieTowerOf (M L K : Type) [LieRing K] [LieRing L] [LieRingModule K L] [AddCommGroup M] [LieRingModule K M] [LieRingModule L M] : Prop := IsLieTower K L M
+abbrev IsGaloisGroupOf (B G A : Type) [CommRing A] [Group G] [Ring B] [Algebra A B] [RingActionOf G B] : Prop := IsGaloisGroup G A B
+abbrev AlgebraIsInvariantOf (B G A : Type) [CommRing A] [Group G] [Ring B] [Algebra A B] [RingActionOf G B] : Prop := Algebra.IsInvariant A B G
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

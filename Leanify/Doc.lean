@@ -3434,25 +3434,79 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   let np := match np.findIdx? (fun c => match c with | .m _ => true | _ => false) with
     | some i =>
       let tail := np.drop (i + 1)
+      -- (`an act $X$ with zero over $M$`: the other type of the noun comes after its words)
+      let overTail : List Chunk := match tail.reverse with
+        | .m [.id k] :: .w p :: _ =>
+          if G.kinds.any (fun n => ((n.arg.map (·.1)).getD []).contains p) then [.w p, .m [.id k]] else []
+        | _ => []
+      let tail := tail.take (tail.length - overTail.length)
       let moved := np.take i ++ tail
       let isNoun : Bool := (match tail with | .w w :: _ => w == w!"with" | _ => false) &&
         (tail.all fun c => match c with | .w _ => true | _ => false) &&
         G.kinds.any fun n => [n.sing, n.plural].any fun ph =>
           ph.any (fun it => match it with | .w w => w == w!"with" | _ => false) &&
           (List.range (i + 1)).any fun j => (match matchPhrase ph (moved.drop j) with | some (none, []) => true | _ => false)
-      if isNoun then moved ++ (np.drop i).take 1 else np
+      if isNoun then moved ++ (np.drop i).take 1 ++ overTail else np
     | none => np
   -- a noun of types over another type of the article (`a vector space $V$ over $K$`, `a
   -- $K$-vector space $V$`, `an $R$-module $M$`): the letter of the other type, apart
   let preps : List Codes := (G.kinds.flatMap fun n => (n.arg.map (·.1)).getD []).eraseDups
+  let st0 ← get
+  let isTyName (k : Codes) : Bool := match Elab.lookupLocal outer k with
+    | some (_, .kind _) => true
+    | _ => (st0.envBinders ++ st0.fixed.map (·.2)).any fun b =>
+        b.name == k && (match b.ty with | .kind _ => true | _ => false)
+  -- (a second noun of types over another type of the article, `a module $M$ over $R$ and a
+  -- Lie ring module over $L$`: the type has the classes of both nouns, each over its own
+  -- other type. The words between `and a` and the preposition are a noun over another type,
+  -- with its adjectives; otherwise the phrase is read as before.)
+  let second? : Option (List Chunk × List Modifier × Noun × Codes) :=
+    let wordsOnly (ph : Phrase) : Bool := ph.all fun i => match i with | .w _ => true | _ => false
+    let rec noun2 : Nat → List Chunk → List Modifier → Option (List Modifier × Noun)
+      | 0, _, _ => none
+      | f + 1, cs, acc =>
+        match G.kinds.find? fun n => n.arg.isSome && wordsOnly n.sing &&
+            (match matchPhrase n.sing cs with | some (none, []) => true | _ => false) with
+        | some n => some (acc, n)
+        | none =>
+          let cands := G.kindMods.filterMap fun m => if !m.prenominal || !wordsOnly m.phrase then none else
+            match matchPhrase m.phrase cs with
+            | some (none, r) => some (m, r)
+            | _ => none
+          match cands.foldl (fun (best : Option (Modifier × List Chunk)) c => match best with
+              | some b => if c.1.phrase.length > b.1.phrase.length then some c else best
+              | none => some c) none with
+          | some (m, r) => noun2 f r (acc ++ [m])
+          | none => none
+    (List.range np.length).findSome? fun i =>
+      match (np[i]? : Option Chunk), (np[i + 1]? : Option Chunk) with
+      | some (Chunk.w a), some (Chunk.w d) =>
+        if i == 0 || a != w!"and" || !(d == w!"a" || d == w!"an") then none else
+        let rest := np.drop (i + 2)
+        (List.range rest.length).findSome? fun j =>
+          match (rest[j]? : Option Chunk), (rest[j + 1]? : Option Chunk) with
+          | some (Chunk.w p), some (Chunk.m [.id k]) =>
+            if j == 0 || !preps.contains p then none else
+            let tail := rest.drop (j + 2)
+            if !(match tail with | [] | [.m _] => true | _ => false) then none else
+            (noun2 8 (rest.take j) []).bind fun (ms, n) =>
+              if ((n.arg.map (·.1)).getD []).contains p then some (np.take i ++ tail, ms, n, k) else none
+          | _, _ => none
+      | _, _ => none
+  let np := match second? with
+    | some (np', _) => np'
+    | none => np
   let (np, over) : List Chunk × Option Codes := match np with
     | .m [.id k] :: .p 45 :: rest => (rest, some k)
     | _ =>
       match (List.range np.length).find? fun i => i > 0 && (match (np[i]? : Option Chunk), (np[i + 1]? : Option Chunk) with
           | some (Chunk.w p), some (Chunk.m [.id _]) => preps.contains p
+          -- (a Greek letter that the article has bound as a type: `over $\Gamma$`)
+          | some (Chunk.w p), some (Chunk.m [.cmd c]) => preps.contains p && isTyName ([92] ++ c)
           | _, _ => false) with
       | some i => match np[i + 1]? with
         | some (.m [.id k]) => (np.take i ++ np.drop (i + 2), some k)
+        | some (.m [.cmd c]) => (np.take i ++ np.drop (i + 2), some ([92] ++ c))
         | _ => (np, none)
       | none => (np, none)
   -- (a second type over which the type is the same kind of object, `a module $M$ over $A$ and
@@ -3592,6 +3646,25 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       | some s2 => if c.hasParAt 1 then [c1, c.instPars [.par 0, s2]] else [c1]
       | none => [c1]
     | none => [c]
+  -- (the second noun: its classes over its own other type)
+  let (said, cls) : List (List Ty × List Tm) × List Ty ← match second? with
+    | none => pure (said, cls)
+    | some (_, ms2, n2, k2) => do
+      let st ← get
+      let found : Option Nat := match Elab.lookupLocal outer k2 with
+        | some (_, .kind m) => some m
+        | _ => (st.envBinders ++ st.fixed.map (·.2)).findSome? fun b =>
+            if b.name == k2 then (match b.ty with | .kind m => some m | _ => none) else none
+      let some m2 := found
+        | fail E.finding (w!"$" ++ k2 ++ w!"$ is no ring or field that the article has bound: bind it first (Let $" ++ k2 ++ w!"$ be a field.)")
+      let nounCls2 : List Ty := ((kindParts n2.pred).map (·.1)).getD []
+      let ms2 := ms2.map fun m =>
+        if kindModFits V nounCls2 (.par 0) [.par 1] m then m else
+        ((G.kindMods.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal).find?
+          (kindModFits V nounCls2 (.par 0) [.par 1])).getD m
+      let some said2 := ([n2.pred] ++ ms2.map (·.pred)).mapM kindParts | fail E.unsupported
+      let cls2 := (said2.flatMap (·.1)).map (Ty.instPars [.par 0, .tvar m2])
+      pure (said ++ said2, (cls ++ cls2).eraseDups)
   -- (what a word that the article defines says of the type: `a reduced ring $R$`)
   let others := said.flatMap (·.2)
   let conOf (t : Ty) : Option Nat := t.conApp.map (·.1)
@@ -3626,8 +3699,9 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
           fail E.finding (w!"`" ++ name a ++ w!"` is said of a type with the structure `" ++
             (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")
       -- (a class over another type: that type has what the class asks of it, a ring)
-      if let (some (_, [s, _]), some (Ty.tvar m)) := (a.conApp, other) then
-        if s == .tvar m then
+      if let some (_, [Ty.tvar m, _]) := a.conApp then
+        let s : Ty := .tvar m
+        if other == some s || other2 == some s || second?.isSome then
           for need in ((V.tycons[c]?).map (·.argNeeds)).getD [] do
             if !V.givesClass (← Elab.classesOf m) (V.classAt need s) then
               fail E.finding (w!"`" ++ name a ++ w!"` is over a type with the structure `" ++
@@ -8615,7 +8689,11 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
     return some (Elab.conjAll (others.map (Tm.instPars [.tvar k])))
   -- (an adjective with several meanings: the one whose structures the type has)
   let cands := V.generic.kindMods.filter (fun m => key m.phrase == some name)
-  let some m := (cands.find? (kindModFits V haveP (.tvar k) scalarsK)).orElse (fun _ => cands.head?) | return none
+  -- (a type over two other types, a module over a ring and a Lie ring module over a Lie
+  -- algebra: the meaning that fits over one of them)
+  let orders : List (List Ty) := if scalarsK.length ≤ 1 then [scalarsK] else
+    scalarsK.eraseDups.map fun s => [s] ++ scalarsK.filter (· != s)
+  let some m := (orders.findSome? fun sc => cands.find? (kindModFits V haveP (.tvar k) sc)).orElse (fun _ => cands.head?) | return none
   let some (cls, others) := kindParts m.pred | return none
   -- (a statement about the structure that the type has, `$G$ is abelian` of a type with a
   -- multiplication: the statement at the type, whose structure has what it names)
@@ -8638,6 +8716,14 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   let scalars : List Ty := have_.filterMap fun c => match c.conApp with
     | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
     | _ => none
+  -- (of a type over two other types: over the one whose structure the property is about)
+  let scalars : List Ty := match scalars.find? fun s => cls.all fun c0 =>
+      match (c0.instPars [.tvar k, s]).conApp with
+      | some (c, args) => (((V.tycons[c]?).map (·.needs)).getD []).all fun need =>
+          V.givesClass have_ (V.needAt need args (.tvar k) [s])
+      | none => true with
+    | some s => [s] ++ scalars.filter (· != s)
+    | none => scalars
   let at_ := cls.map (Ty.instPars ([.tvar k] ++ scalars.take 1))
   if at_.any Ty.hasPar then return none
   for a in at_ do

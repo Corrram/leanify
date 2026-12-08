@@ -2184,6 +2184,17 @@ example : ∀ {α : Type} {β : Type} , ((α → Prop) → ((β → Prop) → (�
 example : ∀ {α : Type} {β : Type} [(Group β)] [((MulAction β) α)], ((β → Prop) → ((α → Prop) → (α → (β → (α → Prop))))) := @Leanify.Types.smulAntidiagonalRelOf
 example : ∀ {α : Type} {β : Type} [(AddMonoid β)] [((AddAction β) α)], ((β → Prop) → ((α → Prop) → (α → (β → (α → Prop))))) := @Leanify.Types.vaddAntidiagonalRelOf
 example : ∀ {α : Type} {β : Type} [(AddCommGroup β)] [((Module ℝ) β)], ((α → α) → ((α → β) → (ℝ → (α → β)))) := @Leanify.Types.birkhoffAverageOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(LieRing β)] [((LieAlgebra γ) β)] [(AddCommGroup α)] [((Module γ) α)] [((LieRingModule β) α)], Prop := @Leanify.Types.LieModuleOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(LieRing β)] [((LieAlgebra γ) β)] [(AddCommGroup α)] [((Module γ) α)] [((LieRingModule β) α)], Prop := @Leanify.Types.LieModuleIsTriangularizableOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(LieRing β)] [((LieAlgebra γ) β)] [(AddCommGroup α)] [((Module γ) α)] [((LieRingModule β) α)], Prop := @Leanify.Types.LieModuleLinearWeightsOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(LieRing β)] [((LieAlgebra γ) β)] [(AddCommGroup α)] [((Module γ) α)] [((LieRingModule β) α)], Prop := @Leanify.Types.LieModuleIsFaithfulOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(LieRing β)] [(AddCommGroup α)] [((Module γ) α)] [((LieRingModule β) α)], Prop := @Leanify.Types.LieModuleIsIrreducibleOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(LieRing β)] [((LieAlgebra γ) β)] [(AddCommGroup α)] [((Module γ) α)] [((LieRingModule β) α)], ℝ := @Leanify.Types.lieModuleRankOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(LieRing β)] [((LieAlgebra γ) β)] [(AddCommGroup α)] [((Module γ) α)] [((LieRingModule β) α)], (β → Prop) := @Leanify.Types.LieModuleIsRegularOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(LieRing β)] [(AddCommGroup α)] [((Module γ) α)] [((LieRingModule β) α)], (β → (β → (β → (α → (γ → Prop))))) := @Leanify.Types.HasPrimitiveVectorWithOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(LieRing γ)] [(LieRing β)] [((LieRingModule γ) β)] [(AddCommGroup α)] [((LieRingModule γ) α)] [((LieRingModule β) α)], Prop := @Leanify.Types.IsLieTowerOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(Group β)] [(Ring α)] [((Algebra γ) α)] [((Leanify.Types.RingActionOf β) α)], Prop := @Leanify.Types.IsGaloisGroupOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(CommRing γ)] [(Group β)] [(Ring α)] [((Algebra γ) α)] [((Leanify.Types.RingActionOf β) α)], Prop := @Leanify.Types.AlgebraIsInvariantOf
 example {α : Type}  : Type _ := Mul α
 example {α : Type}  : Type _ := One α
 example {α : Type} [One α] : α := 1

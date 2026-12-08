@@ -503,3 +503,26 @@ Drafted but not read, their rows stay `stuck` (the constants are in the table wi
 - a relation of a type to a second type without classes (`CountableOrCountablyGenerated`).
 A modifier or notion whose constant needs a class of the second type must be written with
 `kk1`/`kk2` (`[P, Q]`), also where its own type names only `P`.
+
+# One type with two classes over two other types (2026-12-08)
+
+Read now: a second noun over another type after `and a` (`Let $M$ be a module over $R$ and a Lie
+ring module over $L$.`, `Let $B$ be a commutative algebra over $A$ and a commutative action ring
+over $G$.`; `Grammar` keeps the second noun in the phrase of the binder, `Doc.kindPhrase?` reads it
+with its own other type). The classes of three types are relations of types with `kindRel … true`
+at `[P, Q, .par 2]` (`LieModule`, its dependants, `IsLieTower`, `IsGaloisGroup`,
+`Algebra.IsInvariant`); a property over one of two other types is read over the one that fits
+(`$M$ is free`). A noun of types with `with` in its name is read before `over`
+(`an act with zero over $M$`), and the other type may be a Greek letter (`over $\Gamma$`).
+tests/GapTwoOver.
+
+Not read:
+- `SlashAction β G α`: one class that names two other types (`TyCon.args` has one `par 1`), not
+  two classes; and `Mathlib.NumberTheory.ModularForms.SlashActions` cannot be imported from the
+  shared build (its `.olean.private` is missing).
+- a modifier of an element of the second type with the first type in a slot (`$x$ is Lie-regular on
+  $M$`, type `Q` with a slot `SP`) has several meanings as soon as the article binds two such
+  modules over one Lie algebra: `LieModule.IsRegular` is the notion `the Lie-regular locus of $M$`.
+- the bracket `[x,m]` of an element of a Lie algebra with an element of a Lie ring module, and a
+  first noun with its other type before it (`an $R$-module and a Lie ring module over $L$`).
+

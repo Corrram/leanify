@@ -5685,7 +5685,18 @@ def table5 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SQ ⟶ (P ⟶ Q ⟶ .prop), w!"\\operatorname{prod}", w!"Leanify.Types.setProdRelOf", []),  -- C0 + 416
   (SQ ⟶ SP ⟶ P ⟶ (Q ⟶ P ⟶ .prop), w!"\\operatorname{smulAntidiagonal}", w!"Leanify.Types.smulAntidiagonalRelOf", [cls 4 Q, clsOver 178 Q]),  -- C0 + 417
   (SQ ⟶ SP ⟶ P ⟶ (Q ⟶ P ⟶ .prop), w!"\\operatorname{vaddAntidiagonal}", w!"Leanify.Types.vaddAntidiagonalRelOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 418
-  ((P ⟶ P) ⟶ PQ ⟶ .real ⟶ P ⟶ Q, w!"\\operatorname{birkhoffAverage}", w!"Leanify.Types.birkhoffAverageOf", [cls 24 Q, clsR 35 Q])  -- C0 + 419
+  ((P ⟶ P) ⟶ PQ ⟶ .real ⟶ P ⟶ Q, w!"\\operatorname{birkhoffAverage}", w!"Leanify.Types.birkhoffAverageOf", [cls 24 Q, clsR 35 Q]),  -- C0 + 419
+  (.prop, w!"\\operatorname{LieModule}", w!"Leanify.Types.LieModuleOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 420
+  (.prop, w!"\\operatorname{IsTriangularizable}", w!"Leanify.Types.LieModuleIsTriangularizableOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 421
+  (.prop, w!"\\operatorname{LinearWeights}", w!"Leanify.Types.LieModuleLinearWeightsOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 422
+  (.prop, w!"\\operatorname{IsFaithful}", w!"Leanify.Types.LieModuleIsFaithfulOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 423
+  (.prop, w!"\\operatorname{IsIrreducible}", w!"Leanify.Types.LieModuleIsIrreducibleOf", [cls 11 (.par 2), cls 96 Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 424
+  (.real, w!"\\operatorname{rank}", w!"Leanify.Types.lieModuleRankOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 425
+  (Q ⟶ .prop, w!"\\operatorname{IsRegular}", w!"Leanify.Types.LieModuleIsRegularOf", [cls 11 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 426
+  (Q ⟶ Q ⟶ Q ⟶ P ⟶ .par 2 ⟶ .prop, w!"\\operatorname{HasPrimitiveVectorWith}", w!"Leanify.Types.HasPrimitiveVectorWithOf", [cls 11 (.par 2), cls 96 Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 427
+  (.prop, w!"\\operatorname{IsLieTower}", w!"Leanify.Types.IsLieTowerOf", [cls 96 (.par 2), cls 96 Q, clsOver (SegB1.K0 + 55) (.par 2) Q, cls 24, clsOver (SegB1.K0 + 55) (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 428
+  (.prop, w!"\\operatorname{IsGaloisGroup}", w!"Leanify.Types.IsGaloisGroupOf", [cls 11 (.par 2), cls 4 Q, cls 10, clsOver 37 (.par 2), clsOver (K0 + 58) Q]),  -- C0 + 429
+  (.prop, w!"\\operatorname{IsInvariant}", w!"Leanify.Types.AlgebraIsInvariantOf", [cls 11 (.par 2), cls 4 Q, cls 10, clsOver 37 (.par 2), clsOver (K0 + 58) Q])  -- C0 + 430
 ]
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5
 -- «SegA: nouns of types»
@@ -5728,6 +5739,14 @@ def kinds : List Noun := [
 ]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
+  kindRel phrase!"bracket-linear under $v$" (C0 + 420) "of a module `M` over a commutative ring `R` that is a Lie ring module over a Lie algebra `L` over `R`, said of `M` about `L`: the bracket is linear over `R` in both arguments, `⁅t • x, m⁆ = t • ⁅x, m⁆` and `⁅x, t • m⁆ = t • ⁅x, m⁆` (Mathlib `LieModule R L M`)" true,
+  kindRel phrase!"lie-triangularizable under $v$" (C0 + 421) "`Lie-triangularizable`, of a module `M` over a commutative ring `R` that is a Lie ring module over a Lie algebra `L` over `R`, said of `M` about `L`: the bracket is linear over `R` and the generalized eigenspaces of every `⁅x, ·⁆` span `M` (Mathlib `LieModule.IsTriangularizable R L M`, with `LieModule R L M`)" true,
+  kindRel phrase!"of linear weights under $v$" (C0 + 422) "of a module `M` over a commutative ring `R` that is a Lie ring module over a nilpotent Lie algebra `L` over `R`, said of `M` about `L`: the bracket is linear over `R`, `L` is nilpotent and every weight of `M` with a nonzero weight space is a linear map `L → R` (Mathlib `LieModule.LinearWeights R L M`, with `LieModule R L M` and `LieRing.IsNilpotent L`)" true,
+  kindRel phrase!"lie-faithful under $v$" (C0 + 423) "`Lie-faithful`, of a module `M` over a commutative ring `R` that is a Lie ring module over a Lie algebra `L` over `R`, said of `M` about `L`: the bracket is linear over `R` and `x ↦ ⁅x, ·⁆` is injective (Mathlib `LieModule.IsFaithful R L M`, with `LieModule R L M`)" true,
+  kindRel phrase!"lie-irreducible under $v$" (C0 + 424) "`Lie-irreducible`, of a module `M` over a commutative ring `R` that is a Lie ring module over a Lie ring `L`, said of `M` about `L`: its lattice of Lie submodules has exactly the two elements `0` and `M` (Mathlib `LieModule.IsIrreducible R L M`)" true,
+  kindRel phrase!"of leibniz brackets through $v$" (C0 + 428) "of a Lie ring module `M` over two Lie rings `K` and `L`, where `L` is a Lie ring module over `K` too, said of `M` about `L`: the Leibniz rule `⁅x, ⁅y, m⁆⁆ = ⁅⁅x, y⁆, m⁆ + ⁅y, ⁅x, m⁆⁆` for `x` in `K`, `y` in `L` and `m` in `M` (Mathlib `IsLieTower K L M`; Mathlib has it for any three types with brackets)" true,
+  kindRel phrase!"of galois group $v$" (C0 + 429) "of a ring `B` that is an algebra over a commutative ring `A` and on which a group `G` acts by ring endomorphisms, said of `B` about `G`: the action is faithful, commutes with the scalars of `A`, and every element of `B` that `G` fixes is the image of an element of `A` (Mathlib `IsGaloisGroup G A B`)" true,
+  kindRel phrase!"of base invariants under $v$" (C0 + 430) "of a ring `B` that is an algebra over a commutative ring `A` and on which a group `G` acts by ring endomorphisms, said of `B` about `G`: every element of `B` that every element of `G` fixes is the image of an element of `A` (Mathlib `Algebra.IsInvariant A B G`)" true,
   { phrase := phrase!"finitely generated as a field", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 49))),
     doc := "of a field: generated as a field by finitely many elements, that is, finitely generated over its prime field (Mathlib `Field.FG`)" },
   { phrase := phrase!"sup-finite-compact", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 38))),
@@ -5845,6 +5864,9 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"sl2-primitive of weight $v$ for $v$ with $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT (.par 2) (fun _ => tt) fun w => lamT Q (fun _ => tt) fun h => lamT Q (fun _ => tt) fun e => lamT Q (fun _ => tt) fun f => lamT P (fun _ => tt) fun m => app (app (app (app (app (lift (.constAt (C0 + 427) [P, Q, .par 2])) h) e) f) m) w,
+    doc := "`sl2-primitive`, of an element `m` of a module over a commutative ring `R` that is a Lie ring module over a Lie ring `L`, a scalar `μ` and three elements `h`, `e`, `f` of `L`: `h`, `e`, `f` are an sl2-triple, `m` is not `0`, `⁅h, m⁆ = μ • m` and `⁅e, m⁆ = 0` (Mathlib `IsSl2Triple.HasPrimitiveVectorWith t m μ`, with the triple `t : IsSl2Triple h e f` as part of the statement)" },
   { phrase := phrase!"negation-total as an additive submonoid", prenominal := false, ty := SP,
     pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 377)),
     doc := "of a subset of a group: an additive submonoid that contains `a` or `-a` for every `a` (Mathlib `HasMemOrNegMem`, of the `AddSubmonoid` with these elements; Mathlib has it for any type of subobjects)" },
@@ -6341,6 +6363,10 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"lie-regular locus of $v$", ty := SP ⟶ SQ, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 426) [P, Q, .par 2]),
+    doc := "`Lie-regular locus`, of a module `M` over a commutative ring `R` that is a Lie ring module over a Lie algebra `L` over `R`, both finite and free over `R` and the bracket linear: the set of the elements `x` of `L` that are regular on `M`, that is the coefficient of index the rank of the characteristic polynomial of `⁅x, ·⁆` on `M` is not `0`; empty where one of these hypotheses fails (Mathlib `LieModule.IsRegular R M x`, as the set of such `x`)" },
+  { name := phrase!"lie module rank of $v$", ty := SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 425) [P, Q, .par 2]),
+    doc := "`Lie module rank`, of a module over a commutative ring `R` that is a Lie ring module over a Lie algebra `L` over `R`, both finite and free over `R` and the bracket linear: the least `n` for which the `n`-th coefficient of the characteristic polynomial of `⁅x, ·⁆` is not zero as a polynomial in `x`; `0` where one of these hypotheses fails (Mathlib `LieModule.rank R L M`)" },
   { name := phrase!"orbit polynomial of $v$", ty := P ⟶ POL, value := .constAt (C0 + 364) [P, Q],
     doc := "of an element of a commutative ring acted on by a finite group: the product of `X - y` over the points `y` of its orbit (Mathlib `prodXSubSMul`)" },
   { name := phrase!"point count of $v$", ty := P ⟶ .real, value := .constAt (C0 + 365) [P, Q],
