@@ -250,6 +250,15 @@ def cmd_gate(a):
         if a.accept:
             r = run([".lake/build/bin/leanify", "prepare", art, "--lean", os.path.join(d, "Compiled.lean")])
             print(f"ok    4 article    {art}: pin updated" if r.returncode == 0 else "FAIL  prepare\n" + r.stdout[:600])
+    # (one `lake build` of all the certificates: lake starts once and uses every core; the
+    # loop below then finds each article built and only reports it)
+    if not a.article:
+        libs = [os.path.basename(os.path.dirname(art)) for art in articles]
+        ok, _ = stage(f"4 articles   ({len(libs)} certificates in one lake build)", [LEAN, "build"] + libs, show=40)
+        if not ok:
+            return 1
+    for art in articles:
+        d = os.path.dirname(art)
         lib = os.path.basename(d)
         ok, out = stage(f"4 article    {lib}: certificate builds", [LEAN, "build", lib])
         if not ok:
