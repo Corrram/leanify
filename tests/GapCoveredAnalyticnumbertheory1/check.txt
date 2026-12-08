@@ -1,0 +1,4 @@
+tests/GapCoveredAnalyticnumbertheory1/article.tex:15:82: info: claim 0: \forall x\in \mathbb{R},\ 2\le x\Rightarrow (\forall y\in \mathbb{R},\ y=\sum_{t=2}^{\lfloor x\rfloor}\begin{cases}1&t\in \mathbb{Z}\land 2\le t\land (\forall a\in \mathbb{R},\ \forall b\in \mathbb{R},\ (a\in \mathbb{N}\land b\in \mathbb{N})\land a\,b=t\Rightarrow a=1\lor b=1)\\0&\text{otherwise}\end{cases}\,\log(t)\Rightarrow y=y)
+tests/GapCoveredAnalyticnumbertheory1/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

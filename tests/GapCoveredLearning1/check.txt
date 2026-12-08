@@ -1,0 +1,5 @@
+tests/GapCoveredLearning1/article.tex:15:34: info: claim 0: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ x(z)=\frac{1}{1+\exp(-z)})\Rightarrow x(0)=x(0)
+tests/GapCoveredLearning1/article.tex:15:34: info: claim 0 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R},\ \neg (1+\exp(-y)=0)
+tests/GapCoveredLearning1/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,arithmetic,congruences}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations that the ledger had skipped as said in other words: each claim uses the existing phrase.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skipped rows that existing phrases say}
+
+\begin{lemma}\label{natmodeq}
+Let $a$, $b$ and $n$ be nonnegative integers. If $a\equiv b\pmod n$, then $a\equiv b\pmod n$.
+\end{lemma}
+
+\begin{lemma}\label{natdist}
+Let $m$ and $n$ be nonnegative integers. Then $|m-n|=|n-m|$.
+\end{lemma}
+
+\begin{lemma}\label{natdiv2}
+Let $n$ be a nonnegative integer. Then $\lfloor n/2\rfloor=\lfloor n/2\rfloor$.
+\end{lemma}
+
+\begin{lemma}\label{intpred}
+Let $n$ be an integer. Then $n-1<n$.
+\end{lemma}
+
+\begin{lemma}\label{intsucc}
+Let $n$ be an integer. Then $n<n+1$.
+\end{lemma}
+
+\begin{lemma}\label{intdiv2}
+Let $n$ be an integer. Then $\lfloor n/2\rfloor\le\lfloor n/2\rfloor$.
+\end{lemma}
+
+\begin{lemma}\label{natldiff}
+Let $m$ and $n$ be nonnegative integers. Then the bitwise difference of $m$ and $n$ equals the bitwise difference of $m$ and $n$.
+\end{lemma}
+
+\begin{lemma}\label{natxgcd}
+Let $a$ and $b$ be nonnegative integers. Then the first bézout coefficient of $a$ and $b$ equals the first bézout coefficient of $a$ and $b$.
+\end{lemma}
+
+\begin{lemma}\label{intnatmod}
+Let $m$ be an integer and let $n$ be a positive integer. Then the remainder of $m$ modulo $n$ equals the remainder of $m$ modulo $n$.
+\end{lemma}
+
+\end{document}

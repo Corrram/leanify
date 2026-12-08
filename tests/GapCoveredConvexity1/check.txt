@@ -1,0 +1,4 @@
+tests/GapCoveredConvexity1/article.tex:15:48: info: claim 0: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ \forall t\in \mathbb{R},\ 0\le t\land t\le 1\Rightarrow \min\{x(z),x(s)\}\le x(t\,z+(1-t)\,s))\Rightarrow (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ \forall t\in \mathbb{R},\ 0\le t\land t\le 1\Rightarrow \min\{x(z),x(s)\}\le x(t\,z+(1-t)\,s))
+tests/GapCoveredConvexity1/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

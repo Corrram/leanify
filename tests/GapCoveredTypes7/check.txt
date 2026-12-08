@@ -1,0 +1,4 @@
+tests/GapCoveredTypes7/article.tex:15:73: info: claim 0: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{char}(Y)=x\Rightarrow 1\le x)
+tests/GapCoveredTypes7/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

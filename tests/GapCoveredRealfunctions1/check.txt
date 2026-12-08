@@ -1,0 +1,6 @@
+tests/GapCoveredRealfunctions1/article.tex:15:44: info: claim 0: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ y\,\exp(-(x\,{y}^{2}))=y\,\exp(-(x\,{y}^{2}))
+tests/GapCoveredRealfunctions1/article.tex:19:69: info: claim 1: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0\le y\Rightarrow \cos(\frac{y\,\pi}{x})=\cos(\frac{y\,\pi}{x}))
+tests/GapCoveredRealfunctions1/article.tex:19:69: info: claim 1 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0\le y\Rightarrow \neg (x=0)\land \neg (x=0))
+tests/GapCoveredRealfunctions1/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

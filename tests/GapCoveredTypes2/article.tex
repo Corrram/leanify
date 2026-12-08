@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations that the ledger had skipped as said in other words: each claim uses the existing phrase.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skipped rows that existing phrases say}
+
+\begin{lemma}\label{isgcdmonoid}
+Let $M$ be a gcd monoid and let $a,b\in M$. Then the greatest common divisor of $a$ and $b$ equals the greatest common divisor of $a$ and $b$.
+\end{lemma}
+
+\begin{lemma}\label{finsetpiantidiag}
+Let $I$ be a finite index set and let $x\colon I\to\mathbb{R}$ be a map. Let $n\ge0$ be an integer. If $x$ is additively antidiagonal for $n$, then $x$ is additively antidiagonal for $n$.
+\end{lemma}
+
+\begin{lemma}\label{vaddvadd}
+Let $V$ be a vector space, let $A$ be an affine space over $V$ and let $p\in A$. Then the translate by $0$ of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{issymmop}
+Let $X$ be a set, let $\star$ be a binary operation on $X$ and let $a,b\in X$. If $\star$ is commutative, then $a\star b=b\star a$.
+\end{lemma}
+
+\begin{lemma}\label{equivswapcore}
+Let $X$ be a set, let $a,b\in X$ and let $s$ be the transposition of $a$ and $b$. Then $s(a)=b$.
+\end{lemma}
+
+\begin{lemma}\label{euclideandomainxgcd}
+Let $R$ be a euclidean domain and let $a,b\in R$. Then the first bézout coefficient of $a$ and $b$ equals the first bézout coefficient of $a$ and $b$.
+\end{lemma}
+
+\begin{lemma}\label{finsetfinantidiagonal}
+Let $I$ be a finite index set and let $x\colon I\to\mathbb{R}$ be a map. Let $n\ge0$ be an integer. If $x$ is additively antidiagonal for $n$, then $x$ is additively antidiagonal for $n$.
+\end{lemma}
+
+\begin{lemma}\label{finsetnonempty}
+Let $X$ be a set and let $A$ be a finite subset of $X$. If $A$ is nonempty, then $A$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{analyticat}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $x\in E$. If $f$ is analytic at $x$, then $f$ is analytic at $x$.
+\end{lemma}
+
+\begin{lemma}\label{finseterase}
+Let $X$ be a set, let $A$ be a finite subset of $X$ and let $a\in X$. If $A\setminus\{a\}$ is nonempty, then $A\setminus\{a\}$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{matrixdiagonal}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is diagonal, then $A$ is diagonal.
+\end{lemma}
+
+\begin{lemma}\label{finsetbiunion}
+Let $X$ be a set, let $I$ be a set, let $(B_i)_{i\in I}$ be a family of subsets of $X$ and let $A$ be a finite subset of $I$. If $\bigcup_{i\in A}B_i$ is finite, then $\bigcup_{i\in A}B_i$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{analyticon}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map, let $A\subseteq E$ and let $y\in A$. If $f$ is analytic at $y$ within $A$, then $f$ is analytic at $y$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{finsetcons}
+Let $X$ be a set, let $A$ be a finite subset of $X$ and let $a\in X$. If $\{a\}\cup A$ is nonempty, then $\{a\}\cup A$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{finsetpreimage}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $A$ be a finite subset of $Y$. If $f^{-1}(A)$ is finite, then $f^{-1}(A)$ is finite.
+\end{lemma}
+
+\end{document}

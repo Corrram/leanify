@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,arithmetic}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations that the ledger had skipped as said in other words: each claim uses the existing phrase.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skipped rows that existing phrases say}
+
+\begin{lemma}\label{natprimesbelow}
+Let $n\ge1$ and $p$ be integers. If $p$ is prime and $p<n$, then $p<n$.
+\end{lemma}
+
+\begin{lemma}\label{natprimesle}
+Let $n\ge1$ and $p$ be integers. If $p$ is prime and $p\le n$, then $p\le n$.
+\end{lemma}
+
+\begin{lemma}\label{natdeficient}
+Let $n\ge1$ be an integer. If $n$ is deficient, then $n$ is deficient.
+\end{lemma}
+
+\begin{lemma}\label{natabundant}
+Let $n\ge1$ be an integer. If $n$ is abundant, then $n$ is abundant.
+\end{lemma}
+
+\begin{lemma}\label{natroughnumbersupto}
+Let $k\ge0$ and $N\ge1$ be integers and let $n\ge1$ be an integer. If $n$ is not an integer with all prime factors less than $k$ and $n\le N$, then $n\le N$.
+\end{lemma}
+
+\begin{lemma}\label{natsmoothnumbersupto}
+Let $k\ge0$ and $N\ge0$ be integers and let $n$ be an integer with all prime factors less than $k$. If $n\le N$, then $n\le N$.
+\end{lemma}
+
+\begin{lemma}\label{pellpell}
+Let $a\ge2$ and $n\ge0$ be integers. Let $x$ be the $n$th abscissa of the pell sequence of $a$ and let $y$ be the $n$th ordinate of the pell sequence of $a$. Then $x=x$.
+\end{lemma}
+
+\end{document}

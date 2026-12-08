@@ -1,0 +1,11 @@
+tests/GapCoveredTypes6/article.tex:15:55: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{LocallyFiniteOrder}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{Finite}([y, z)))
+tests/GapCoveredTypes6/article.tex:19:55: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{LocallyFiniteOrder}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{Finite}((y, z]))
+tests/GapCoveredTypes6/article.tex:23:55: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\land \operatorname{LocallyFiniteOrder}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{Finite}((y, z)))
+tests/GapCoveredTypes6/article.tex:27:83: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\land \operatorname{LocallyFiniteOrderBot}(X)\Rightarrow (\forall y\in X,\ \operatorname{Finite}((-\infty, y]))
+tests/GapCoveredTypes6/article.tex:31:83: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\land \operatorname{LocallyFiniteOrderBot}(X)\Rightarrow (\forall y\in X,\ \operatorname{Finite}((-\infty, y)))
+tests/GapCoveredTypes6/article.tex:35:81: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\land \operatorname{LocallyFiniteOrderTop}(X)\Rightarrow (\forall y\in X,\ \operatorname{Finite}([y, \infty)))
+tests/GapCoveredTypes6/article.tex:39:81: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\land \operatorname{LocallyFiniteOrderTop}(X)\Rightarrow (\forall y\in X,\ \operatorname{Finite}((y, \infty)))
+tests/GapCoveredTypes6/article.tex:43:170: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \forall t\in \mathbb{R},\ t\in \mathbb{Z}\land 0\le t\Rightarrow (\forall a\in X,\ a=\operatorname{preNormEDS}(y)(z)(s)(t)\Rightarrow a=a))
+tests/GapCoveredTypes6/article.tex: 0 definitions, 8 claims
+  results: 17 compiled, 0 failed, 0 prose (of 17)
+  all: 17 compiled, 0 failed, 0 prose (of 17)

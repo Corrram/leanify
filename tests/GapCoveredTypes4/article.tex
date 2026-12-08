@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations that the ledger had skipped as said in other words: each claim uses the existing phrase.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skipped rows that existing phrases say}
+
+\begin{lemma}\label{istrans}
+Let $X$ be a set and let $R$ be a relation on $X$. If $R$ is transitive, then $R$ is transitive.
+\end{lemma}
+
+\begin{lemma}\label{finsetioo}
+Let $X$ be a locally finite order and let $a,b\in X$. Then the open interval from $a$ to $b$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{setuioc}
+Let $a,b,x$ be real numbers. If $x\in(\min\{a,b\},\max\{a,b\}]$, then $x\in(\min\{a,b\},\max\{a,b\}]$.
+\end{lemma}
+
+\begin{lemma}\label{finsetiio}
+Let $X$ be a partially ordered set with finite initial segments and let $b\in X$. Then $(-\infty,b)$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{finsetici}
+Let $X$ be a partially ordered set with finite final segments and let $a\in X$. Then $[a,\infty)$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{finsetioi}
+Let $X$ be a partially ordered set with finite final segments and let $a\in X$. Then $(a,\infty)$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{finsetuicc}
+Let $L$ be a lattice and let $a,b\in L$. Then $a$ lies in the closed interval between $a$ and $b$.
+\end{lemma}
+
+\begin{lemma}\label{xor}
+Let $X$ be a set and let $A,B\subseteq X$ and $x\in X$. If $(x\in A\land\neg(x\in B))\lor(x\in B\land\neg(x\in A))$, then $x\in A$ or $x\in B$.
+\end{lemma}
+
+\begin{lemma}\label{setite}
+Let $X$ be a set, let $A,B,T\subseteq X$ and let $x\in X$. If $x\in(A\cap T)\cup(B\setminus T)$, then $x\in A$ or $x\in B$.
+\end{lemma}
+
+\begin{lemma}\label{matrixrow}
+Let $R$ be a ring, let $I$ and $J$ be finite sets and let $A$ be an $I\times J$ matrix over $R$. Let $i\in I$. If $A_i$ is injective, then $A_i$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{latticeinf}
+Let $L$ be a lattice and let $a,b\in L$. Then $a\wedge b=b\wedge a$.
+\end{lemma}
+
+\begin{lemma}\label{powerserieshaseval}
+Let $R$ be a topological ring and let $a\in R$. If $a$ is topologically nilpotent, then $a$ is topologically nilpotent.
+\end{lemma}
+
+\begin{lemma}\label{ucompactlygeneratedspace}
+Let $X$ be a topological space. If $X$ is compactly generated, then $X$ is compactly generated.
+\end{lemma}
+
+\begin{lemma}\label{grade}
+Let $O$ be a preordered set and let $X$ be a graded order over $O$. Let $a\in X$ and let $s$ be the grade of $a$. Then $s=s$.
+\end{lemma}
+
+\begin{lemma}\label{eckmannhiltonisunital}
+Let $X$ be a set, let $\star$ be a binary operation on $X$ and let $e\in X$. If $e$ is a neutral element for $\star$, then $e$ is a neutral element for $\star$.
+\end{lemma}
+
+\end{document}

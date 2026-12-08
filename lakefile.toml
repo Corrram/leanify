@@ -1995,6 +1995,144 @@ name = "GapDependentFamilies2"
 srcDir = "tests"
 globs = ["GapDependentFamilies2.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes1"
+srcDir = "tests"
+globs = ["GapCoveredTypes1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes2"
+srcDir = "tests"
+globs = ["GapCoveredTypes2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes3"
+srcDir = "tests"
+globs = ["GapCoveredTypes3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes4"
+srcDir = "tests"
+globs = ["GapCoveredTypes4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes5"
+srcDir = "tests"
+globs = ["GapCoveredTypes5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes6"
+srcDir = "tests"
+globs = ["GapCoveredTypes6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredComplex1"
+srcDir = "tests"
+globs = ["GapCoveredComplex1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredNumbersArithmetic1"
+srcDir = "tests"
+globs = ["GapCoveredNumbersArithmetic1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypesComplex1"
+srcDir = "tests"
+globs = ["GapCoveredTypesComplex1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredSpecial1"
+srcDir = "tests"
+globs = ["GapCoveredSpecial1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredFunctionalequations1"
+srcDir = "tests"
+globs = ["GapCoveredFunctionalequations1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredNumbersArithmeticCongruences1"
+srcDir = "tests"
+globs = ["GapCoveredNumbersArithmeticCongruences1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredStructures1"
+srcDir = "tests"
+globs = ["GapCoveredStructures1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredLearning1"
+srcDir = "tests"
+globs = ["GapCoveredLearning1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredRealfunctions1"
+srcDir = "tests"
+globs = ["GapCoveredRealfunctions1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredConvexity1"
+srcDir = "tests"
+globs = ["GapCoveredConvexity1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredGraphs1"
+srcDir = "tests"
+globs = ["GapCoveredGraphs1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredCounting1"
+srcDir = "tests"
+globs = ["GapCoveredCounting1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredSummability1"
+srcDir = "tests"
+globs = ["GapCoveredSummability1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredAnalyticnumbertheory1"
+srcDir = "tests"
+globs = ["GapCoveredAnalyticnumbertheory1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredMatrices1"
+srcDir = "tests"
+globs = ["GapCoveredMatrices1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredNumbersArithmeticSpecialnumbers1"
+srcDir = "tests"
+globs = ["GapCoveredNumbersArithmeticSpecialnumbers1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes7"
+srcDir = "tests"
+globs = ["GapCoveredTypes7.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
