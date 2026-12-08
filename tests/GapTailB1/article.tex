@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Regular scalars, torsion, projections, incidence configurations, unique differentiability, integral curves, Freiman homomorphisms, reducibility.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Single rows: algebra, analysis, combinatorics, computability}
+
+\begin{lemma}\label{fieldfg}
+Let $K$ be a field. If $K$ is finitely generated as a field, then $K$ is finitely generated as a field.
+\end{lemma}
+
+\begin{lemma}\label{leftcancelvadd}
+Let $G$ be an additive monoid and let $X$ be a left-cancellative additive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{cancelvadd}
+Let $G$ be an additive monoid and let $X$ be a cancellative additive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{semigroupact}
+Let $S$ be a semigroup and let $X$ be a semigroup act over $S$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{addsemigroupact}
+Let $S$ be an additive semigroup and let $X$ be an additive semigroup act over $S$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{adddistribaddaction}
+Let $M$ be an additive monoid and let $N$ be a distributively translation-acted additive monoid over $M$. Let $x\in N$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{orderedvadd}
+Let $G$ be a linearly ordered additive abelian group and let $X$ be an ordered additive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{orderedcancelsmul}
+Let $G$ be a group with a lattice order and let $X$ be an ordered cancellative action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{prodxsubsmul}
+Let $G$ be a finite group and let $R$ be a commutative action ring over $G$. Let $x\in R$. Then the orbit polynomial of $x$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{incidence}
+Let $P$ be a nonempty set and let $L$ be an incidence line set over $P$. Let $l\in L$. Then $l=l$.
+\end{lemma}
+
+\begin{lemma}\label{confnondeg}
+Let $P$ be a nonempty set and let $L$ be a nondegenerate incidence line set over $P$. Let $l\in L$. Then $l=l$.
+\end{lemma}
+
+\begin{lemma}\label{pointcount}
+Let $P$ be a nonempty set and let $L$ be an incidence line set over $P$. Let $l\in L$ and let $n$ be the point count of $l$. Then $0\le n$.
+\end{lemma}
+
+\begin{lemma}\label{linecount}
+Let $P$ be a nonempty set and let $L$ be an incidence line set over $P$. Let $p\in P$ and let $n$ be the line count of $p$ in $L$. Then $0\le n$.
+\end{lemma}
+
+\begin{lemma}\label{ppmkline}
+Let $P$ be a set and let $L$ be a nonempty projective-plane line set over $P$. Let $p,q\in P$ and let $l$ be the joining line of $p$ and $q$. Then $l=l$.
+\end{lemma}
+
+\end{document}

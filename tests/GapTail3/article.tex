@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Normed modules, CW complexes, localizations away from an element, valued rings, covering maps, cocycles, matrices of size two.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Single rows: topology, rings, number theory, orders}
+
+\begin{lemma}\label{gaussnorm}
+Let $R$ be a ring, let $p$ be a polynomial over $R$ and let $v\colon R\to\mathbb{R}$ be a map. Let $c>0$ be a real number and let $y$ be the gauss norm of $p$ under $v$ at radius $c$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{isseparablecontraction}
+Let $K$ be a field, let $f$ and $g$ be polynomials over $K$ and let $q\ge1$ be an integer. If $g$ is separably contracting $f$ for exponent $q$, then $g$ is separably contracting $f$ for exponent $q$.
+\end{lemma}
+
+\begin{lemma}\label{separablecontractiondegree}
+Let $K$ be a field, let $f$ be a polynomial over $K$ and let $q\ge1$ be an integer. Let $d$ be the separable contraction degree of $f$ for exponent $q$. Then $d=d$.
+\end{lemma}
+
+\begin{lemma}\label{divradical}
+Let $R$ be a normalized euclidean domain and let $a\in R$. Let $b$ be the radical cofactor of $a$. Then $b=b$.
+\end{lemma}
+
+\begin{lemma}\label{ufmmoebius}
+Let $R$ be a normalized unique factorization domain and let $a\in R$. Let $m$ be the moebius value of $a$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{ringconvolutionof}
+Let $M$ be a monoid and let $R$ be a topological ring. Let $f\colon M\to R$ and $g\colon M\to R$ be maps and let $x\in M$. Let $y$ be the convolution sum of $f$ and $g$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{addringconvolutionof}
+Let $M$ be an additive monoid and let $R$ be a topological ring. Let $f\colon M\to R$ and $g\colon M\to R$ be maps and let $x\in M$. Let $y$ be the additive convolution sum of $f$ and $g$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{mulfiberrelof}
+Let $M$ be a monoid and let $x\in M$. Let $\sim$ be the multiplication fibre relation of $x$. Then $M=M$.
+\end{lemma}
+
+\begin{lemma}\label{addfiberrelof}
+Let $M$ be an additive monoid and let $x\in M$. Let $\sim$ be the addition fibre relation of $x$. Then $M=M$.
+\end{lemma}
+
+\begin{lemma}\label{isboundedsmul}
+Let $R$ be a normed ring and let $M$ be a normed module over $R$. Let $x\in M$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{denseseq}
+Let $X$ be a nonempty separable topological space and let $n\ge0$ be an integer. Let $x$ be the dense-range sequence of $X$ at $n$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{cwcomplex}
+Let $X$ be a topological space and let $A\subseteq X$. If $A$ is a cw complex, then $A$ is a cw complex.
+\end{lemma}
+
+\begin{lemma}\label{isrelcwcomplexof}
+Let $X$ be a topological space and let $A,B\subseteq X$. If $A$ is cellular relative to $B$, then $A$ is cellular relative to $B$.
+\end{lemma}
+
+\begin{lemma}\label{isfiniterelcwcomplexof}
+Let $X$ be a topological space and let $A,B\subseteq X$. If $A$ is finitely cellular relative to $B$, then $A$ is finitely cellular relative to $B$.
+\end{lemma}
+
+\begin{lemma}\label{isfinitetyperelcwcomplexof}
+Let $X$ be a topological space and let $A,B\subseteq X$. If $A$ is cellular of finite type relative to $B$, then $A$ is cellular of finite type relative to $B$.
+\end{lemma}
+
+\begin{lemma}\label{isfinitedimensionalrelcwcomplexof}
+Let $X$ be a topological space and let $A,B\subseteq X$. If $A$ is cellular of finite dimension relative to $B$, then $A$ is cellular of finite dimension relative to $B$.
+\end{lemma}
+
+\end{document}

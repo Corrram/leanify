@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Regular scalars, torsion, projections, incidence configurations, unique differentiability, integral curves, Freiman homomorphisms, reducibility.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Single rows: algebra, analysis, combinatorics, computability}
+
+\begin{lemma}\label{existsmaximalsubset}
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. Let $B\subseteq X$. If $\mathcal{A}$ is maximally extendable within $B$, then $\mathcal{A}$ is maximally extendable within $B$.
+\end{lemma}
+
+\begin{lemma}\label{sized}
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. Let $n\ge0$ be an integer. If $\mathcal{A}$ is uniform of size $n$, then $\mathcal{A}$ is uniform of size $n$.
+\end{lemma}
+
+\begin{lemma}\label{isintersectingof}
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. Let $L\subseteq\mathbb{N}$. If $\mathcal{A}$ is size-intersecting along $L$, then $\mathcal{A}$ is size-intersecting along $L$.
+\end{lemma}
+
+\begin{lemma}\label{setpowersetcard}
+Let $X$ be a set and let $n\ge0$ be an integer. Let $\mathcal{B}$ be the system of all subsets of size $n$ in $X$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{adjtograph}
+Let $R$ be a nontrivial ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Then the graph of the adjacency matrix $A$ equals the graph of the adjacency matrix $A$.
+\end{lemma}
+
+\begin{lemma}\label{mapgraph}
+Let $V$ and $W$ be sets, let $f\colon V\to W$ be a map and let $G$ be a simple graph on $V$. Then the image graph of $G$ along $f$ equals the image graph of $G$ along $f$.
+\end{lemma}
+
+\begin{lemma}\label{repred}
+Let $X$ be a primcodable set and let $A\subseteq X$. If $A$ is computably decidable, then $A$ is recursively enumerable.
+\end{lemma}
+
+\begin{lemma}\label{primrecbounded}
+Let $X$ and $Y$ be primcodable sets and let $f\colon X\to Y$ be a map. If $f$ is primitive recursively bounded, then $f$ is primitive recursively bounded.
+\end{lemma}
+
+\begin{lemma}\label{vecmul}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $v\colon I\to R$ be a map and let $i\in I$. Let $y$ be the row product of $v$ by $A$ at $i$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{smulantidiagonalrelof}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $A\subseteq G$, let $B\subseteq X$ and let $x\in X$. Let $R$ be the scalar antidiagonal relation of $A$ and $B$ at $x$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{vaddantidiagonalrelof}
+Let $G$ be an additive monoid and let $X$ be an additive action set over $G$. Let $A\subseteq G$, let $B\subseteq X$ and let $x\in X$. Let $R$ be the translation antidiagonal relation of $A$ and $B$ at $x$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{birkhoffaverage}
+Let $E$ be a real vector space, let $X$ be a set, let $f\colon X\to X$ be a map and let $g\colon X\to E$ be a map. Let $x\in X$ and let $n\ge0$ be an integer. Let $y$ be the birkhoff average of $g$ along $f$ of length $n$ at $x$. Then $y=y$.
+\end{lemma}
+
+\end{document}

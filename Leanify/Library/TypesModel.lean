@@ -615,6 +615,77 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.BigOperators.Balance
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Field.Subfield.Basic
+import Mathlib.Algebra.Group.Units.Hom
+import Mathlib.Algebra.GroupWithZero.Action.Defs
+import Mathlib.Algebra.Order.AddTorsor
+import Mathlib.Algebra.Order.CauSeq.Completion
+import Mathlib.Algebra.Polynomial.GroupRingAction
+import Mathlib.Algebra.Regular.SMul
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Fourier.AddCircle
+import Mathlib.Analysis.Normed.Module.MStructure
+import Mathlib.Analysis.ODE.Basic
+import Mathlib.Combinatorics.Additive.FreimanHom
+import Mathlib.Combinatorics.Configuration
+import Mathlib.Combinatorics.Matroid.Basic
+import Mathlib.Computability.Reduce
+import Mathlib.Data.Set.PowersetCard
+import Mathlib.Data.Set.SMulAntidiagonal
+import Mathlib.Dynamics.BirkhoffSum.Average
+import Mathlib.FieldTheory.SplittingField.IsSplittingField
+import Mathlib.GroupTheory.FixedPointFree
+import Mathlib.GroupTheory.GroupAction.Support
+import Mathlib.GroupTheory.Rank
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
+import Mathlib.LinearAlgebra.Matrix.Permutation
+import Mathlib.NumberTheory.BernoulliPolynomials
+import Mathlib.NumberTheory.LocalField.Basic
+import Mathlib.Order.Interval.Finset.Box
+import Mathlib.Order.SaddlePoint
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree
+import Mathlib.RingTheory.LocalIso
+import Mathlib.RingTheory.Localization.Away.Basic
+import Mathlib.RingTheory.Polynomial.GaussNorm
+import Mathlib.RingTheory.UniqueFactorizationDomain.Moebius
+import Mathlib.Topology.Algebra.InfiniteSum.DiscreteConvolution
+import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
+import Mathlib.Topology.Algebra.Valued.ValuationTopology
+import Mathlib.Topology.CWComplex.Classical.Finite
+import Mathlib.Topology.Covering.Quotient
+import Mathlib.Topology.FiberBundle.IsHomeomorphicTrivialBundle
+import Mathlib.Algebra.Lie.Rank
+import Mathlib.Analysis.RCLike.Sqrt
+import Mathlib.Analysis.Convex.Visible
+import Mathlib.Algebra.DirectSum.Basic
+import Mathlib.Order.Disjointed
+import Mathlib.RingTheory.MvPowerSeries.Evaluation
+import Mathlib.Probability.Process.HittingTime
+import Mathlib.RingTheory.Discriminant
+import Mathlib.RingTheory.Trace.Basic
+import Mathlib.Order.SetAccumulate
+import Mathlib.Order.SetDissipate
+import Mathlib.Order.Filter.Bases.Basic
+import Mathlib.Order.Filter.CountablyGenerated
+import Mathlib.Data.Set.MemPartition
+import Mathlib.Topology.MetricSpace.PiNat
+import Mathlib.Analysis.SpecificLimits.ArithmeticGeometric
+import Mathlib.Topology.ExtendFrom
+import Mathlib.Order.PiLex
+import Mathlib.RingTheory.Flat.EquationalCriterion
+import Mathlib.LinearAlgebra.LinearIndependent.Defs
+import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+import Mathlib.Topology.Algebra.FilterBasis
+import Mathlib.Algebra.Notation.Pi.Basic
+import Mathlib.Topology.Sets.CompactOpenCovered
+import Mathlib.RingTheory.FilteredAlgebra.Basic
+import Mathlib.Dynamics.SymbolicDynamics.Basic
+import Mathlib.Analysis.ConstantSpeed
+import Mathlib.Algebra.Group.Irreducible.Indecomposable
 import Mathlib.CategoryTheory.Triangulated.Triangulated
 import Mathlib.CategoryTheory.ConcreteCategory.Forget
 import Mathlib.CategoryTheory.MorphismProperty.Concrete
@@ -2847,6 +2918,222 @@ class UniversallyExactCat (C : Type) [SmallCategory C] : Prop where
 /-- The right Ore condition, as a class. -/
 class RightOreCat (C : Type) [SmallCategory C] : Prop where
   out : CategoryTheory.GrothendieckTopology.RightOreCondition C
+abbrev SummableUniformlyFamOf (ι X α : Type) [AddCommMonoid α] [UniformSpace α] (F : ι → X → α) : Prop := SummableUniformly F
+abbrev SummableLocallyUniformlyFamOf (ι X α : Type) [TopologicalSpace X] [AddCommMonoid α] [UniformSpace α] (F : ι → X → α) : Prop := SummableLocallyUniformly F
+abbrev MultipliableUniformlyFamOf (ι X α : Type) [CommRing α] [UniformSpace α] (F : ι → X → α) : Prop := MultipliableUniformly F
+abbrev MultipliableLocallyUniformlyFamOf (ι X α : Type) [TopologicalSpace X] [CommRing α] [UniformSpace α] (F : ι → X → α) : Prop := MultipliableLocallyUniformly F
+abbrev CompactOpenCoveredFamOf (ι X S : Type) [TopologicalSpace X] (f : ι → X → S) (U : Set S) : Prop := IsCompactOpenCovered f U
+noncomputable abbrev hittingBtwnFamOf (ι Ω β : Type) [ConditionallyCompleteLinearOrder ι] (u : ι → Ω → β) (s : Set β) (n m : ι) (ω : Ω) : ι := MeasureTheory.hittingBtwn u s n m ω
+abbrev HasEvalFam {σ S : Type} [CommRing S] [TopologicalSpace S] (a : σ → S) : Prop := MvPowerSeries.HasEval a
+abbrev NonTorsionWeightFam {σ M : Type} [AddCommMonoid M] (w : σ → M) : Prop := MvPolynomial.NonTorsionWeight w
+abbrev MulIndecomposableFam {ι M : Type} [Monoid M] (v : ι → M) (s : Set ι) (i : ι) : Prop := IsMulIndecomposable v s i
+abbrev AddIndecomposableFam {ι M : Type} [AddMonoid M] (v : ι → M) (s : Set ι) (i : ι) : Prop := IsAddIndecomposable v s i
+abbrev MaxLinIndepFam (ι M R : Type) [Ring R] [AddCommGroup M] [Module R M] (v : ι → M) : Prop := ∃ h : LinearIndependent R v, h.Maximal
+open Classical in
+noncomputable abbrev discrFam (ι B A : Type) [CommRing A] [CommRing B] [Algebra A B] [Finite ι] (b : ι → B) : A := letI := Fintype.ofFinite ι; Algebra.discr A b
+noncomputable abbrev traceEntryFam (ι B A : Type) [CommRing A] [CommRing B] [Algebra A B] (b : ι → B) (i j : ι) : A := Algebra.traceMatrix A b i j
+abbrev TrivialRelationFam (ι R M : Type) [CommRing R] [AddCommGroup M] [Module R M] [Finite ι] (f : ι → R) (x : ι → M) : Prop := letI := Fintype.ofFinite ι; Module.IsTrivialRelation f x
+abbrev PiLexOf {ι β : Type} [LT ι] [LT β] (x y : ι → β) : Prop := Pi.Lex (· < ·) (fun {_} => (· < ·)) x y
+open Classical in
+noncomputable abbrev mulSingleFam {ι M : Type} [One M] (i : ι) (x : M) (j : ι) : M := Pi.mulSingle (M := fun _ => M) i x j
+open Classical in
+noncomputable abbrev tendstoCofiniteMapDomainOf (α β M : Type) [AddCommMonoid M] (f : α → β) (v : α → M) (b : β) : M := if _h : Filter.TendstoCofinite f then Filter.TendstoCofinite.mapDomain f v b else 0
+abbrev fullShiftOf {G A : Type} [AddMonoid G] (x : G → A) (g h : G) : A := SymbolicDynamics.FullShift.shift g x h
+abbrev fullMulShiftOf {G A : Type} [Monoid G] (x : G → A) (g h : G) : A := SymbolicDynamics.FullShift.mulShift g x h
+abbrev InFullShiftCylinderOf {G A : Type} (x : G → A) (U : Set G) (y : G → A) : Prop := y ∈ SymbolicDynamics.FullShift.cylinder (finsetOf U) x
+open Classical in
+abbrev IsInternalFam {ι M : Type} [AddCommMonoid M] (A : ι → Set M) : Prop := ∃ 𝒜 : ι → AddSubmonoid M, (∀ i, (𝒜 i : Set M) = A i) ∧ DirectSum.IsInternal 𝒜
+open Classical in
+abbrev HomogeneousSubFam {ι M : Type} [AddCommMonoid M] (A : ι → Set M) (p : Set M) : Prop := ∃ 𝒜 : ι → AddSubmonoid M, (∀ i, (𝒜 i : Set M) = A i) ∧ ∃ _ : DirectSum.Decomposition 𝒜, ∃ p' : AddSubmonoid M, (p' : Set M) = p ∧ DirectSum.SetLike.IsHomogeneous 𝒜 p'
+abbrev accumulateFam {α β : Type} [LE α] (s : α → Set β) (x : α) : Set β := Set.accumulate s x
+abbrev dissipateFam {α β : Type} [LE α] (s : α → Set β) (x : α) : Set β := Set.dissipate s x
+abbrev IsBasisFam {ι α : Type} (A : ι → Set α) (J : Set ι) : Prop := Filter.IsBasis (· ∈ J) A
+abbrev IsCountableBasisFam {ι α : Type} (A : ι → Set α) (J : Set ι) : Prop := Filter.IsCountableBasis (· ∈ J) A
+abbrev IsAntitoneBasisFam {ι α : Type} [Preorder ι] (A : ι → Set α) : Prop := Filter.IsAntitoneBasis A
+abbrev IsFiltrationFam {ι A : Type} [Preorder ι] (F F' : ι → Set A) : Prop := IsFiltration F F'
+abbrev IsRingFiltrationFam {ι R : Type} [AddMonoid ι] [PartialOrder ι] [Ring R] (F F' : ι → Set R) : Prop := ∃ 𝒜 𝒜' : ι → AddSubmonoid R, (∀ i, (𝒜 i : Set R) = F i) ∧ (∀ i, (𝒜' i : Set R) = F' i) ∧ IsRingFiltration 𝒜 𝒜'
+abbrev HasOpenLowerSectionsOf {α β : Type} [TopologicalSpace α] (f : α → Set β) : Prop := HasOpenLowerSections f
+abbrev HasOpenLowerSectionsOnOf {α β : Type} [TopologicalSpace α] (f : α → Set β) (s : Set α) : Prop := HasOpenLowerSectionsOn f s
+abbrev HasOpenCGraphOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] (f : α → Set β) : Prop := HasOpenCGraph f
+abbrev disjointedSeq {α : Type} (A : ℝ → Set α) (n : ℝ) : Set α := disjointed (fun k : ℕ => A k) ⌊n⌋₊
+abbrev memPartitionSeq {α : Type} (A : ℝ → Set α) (n : ℝ) : Set (Set α) := memPartition (fun k : ℕ => A k) ⌊n⌋₊
+abbrev memPartitionSetSeq {α : Type} (A : ℝ → Set α) (n : ℝ) (a : α) : Set α := memPartitionSet (fun k : ℕ => A k) ⌊n⌋₊ a
+noncomputable abbrev firstDiffSeq {E : Type} (x y : ℝ → E) : ℝ := PiNat.firstDiff (E := fun _ => E) (fun n : ℕ => x n) (fun n : ℕ => y n)
+abbrev InPiNatCylinderSeq {E : Type} (x : ℝ → E) (n : ℝ) (y : ℝ → E) : Prop := (fun k : ℕ => y k) ∈ PiNat.cylinder (E := fun _ => E) (fun k : ℕ => x k) ⌊n⌋₊
+noncomputable abbrev arithGeomOf {R : Type} [Mul R] [Add R] (a b u : R) (n : ℝ) : R := arithGeom a b u ⌊n⌋₊
+abbrev IsEllipticNetOf {R : Type} [CommRing R] (W : ℝ → R) : Prop := IsEllipticNet fun n : ℤ => W n
+abbrev HasUnitSpeedOnOf {E : Type} [PseudoEMetricSpace E] (f : ℝ → E) (s : Set ℝ) : Prop := HasUnitSpeedOn f s
+noncomputable abbrev naturalParameterizationOf {α E : Type} [LinearOrder α] [PseudoEMetricSpace E] (f : α → E) (s : Set α) (a : α) (t : ℝ) : E := naturalParameterization f s a t
+noncomputable abbrev extendFromOf {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (A : Set X) (x : X) : Y := extendFrom A f x
+abbrev IsAddBlockSystemOf {α G : Type} [AddGroup G] [AddAction G α] (C : Set (Set α)) : Prop := AddAction.IsBlockSystem G C
+abbrev IsGroupFilterBasisOf {G : Type} [Group G] (C : Set (Set G)) : Prop := ∃ B : GroupFilterBasis G, B.sets = C
+abbrev IsAddGroupFilterBasisOf {G : Type} [AddGroup G] (C : Set (Set G)) : Prop := ∃ B : AddGroupFilterBasis G, B.sets = C
+abbrev IsRingFilterBasisOf {G : Type} [Ring G] (C : Set (Set G)) : Prop := ∃ B : RingFilterBasis G, B.sets = C
+noncomputable abbrev countableBasisOf {α : Type} [TopologicalSpace α] [SecondCountableTopology α] (_ : Set α) : Set (Set α) := TopologicalSpace.countableBasis α
+noncomputable abbrev countableGeneratingSetOf {α : Type} [MeasurableSpace α] [MeasurableSpace.CountablyGenerated α] (_ : Set α) : Set (Set α) := MeasurableSpace.countableGeneratingSet α
+noncomputable abbrev natGeneratingSequenceOf {α : Type} [MeasurableSpace α] [MeasurableSpace.CountablyGenerated α] (_ : Set α) (n : ℝ) : Set α := MeasurableSpace.natGeneratingSequence α ⌊n⌋₊
+noncomputable abbrev countablePartitionOf {α : Type} [MeasurableSpace α] [MeasurableSpace.CountablyGenerated α] (_ : Set α) (n : ℝ) : Set (Set α) := MeasurableSpace.countablePartition α ⌊n⌋₊
+noncomputable abbrev countablePartitionSetOf {α : Type} [MeasurableSpace α] [MeasurableSpace.CountablyGenerated α] (a : α) (n : ℝ) : Set α := MeasurableSpace.countablePartitionSet ⌊n⌋₊ a
+noncomputable abbrev countablyGeneratedAtomOf {α : Type} [MeasurableSpace α] [MeasurableSpace.CountablyGenerated α] (_ : Set α) (p : Set ℝ) : Set α := MeasurableSpace.countablyGeneratedAtom α (fun n : ℕ => (n : ℝ) ∈ p)
+abbrev upperBasisOf {α : Type} [Preorder α] (_ : Set α) : Set (Set α) := Topology.IsUpper.upperBasis α
+abbrev lowerBasisOf {α : Type} [Preorder α] (_ : Set α) : Set (Set α) := Topology.IsLower.lowerBasis α
+abbrev lawsonBasisOf {α : Type} [Preorder α] (_ : Set α) : Set (Set α) := Topology.IsLawson.lawsonBasis α
+abbrev FixedPointFreeOf {G : Type} [One G] (φ : G → G) : Prop := MonoidHom.FixedPointFree φ
+abbrev commutatorMapOf {G : Type} [Group G] (φ : G → G) (g : G) : G := MonoidHom.commutatorMap φ g
+abbrev SupportsOf (β α G : Type) [Group G] [MulAction G β] [MulAction G α] (s : Set α) (b : β) : Prop := MulAction.Supports G s b
+abbrev AddSupportsOf (β α G : Type) [AddMonoid G] [AddAction G β] [AddAction G α] (s : Set α) (b : β) : Prop := AddAction.Supports G s b
+open Classical in
+noncomputable abbrev groupRankOf (G : Type) [Group G] : ℝ := if h : Group.FG G then ((@Group.rank G _ h : ℕ) : ℝ) else 0
+open Classical in
+noncomputable abbrev addGroupRankOf (G : Type) [AddGroup G] : ℝ := if h : AddGroup.FG G then ((@AddGroup.rank G _ h : ℕ) : ℝ) else 0
+abbrev IsParabolicOf {α β : Type} [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := ∃ e : β ≃ Fin 2, (Matrix.reindex e e A).IsParabolic
+abbrev IsEllipticOf {α β : Type} [CommRing α] [Preorder α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := ∃ e : β ≃ Fin 2, (Matrix.reindex e e A).IsElliptic
+abbrev IsHyperbolicOf {α β : Type} [CommRing α] [Preorder α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := ∃ e : β ≃ Fin 2, (Matrix.reindex e e A).IsHyperbolic
+open Classical in
+noncomputable abbrev parabolicEigenvalueOf {α β : Type} [Field α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : α := if h : Nonempty (β ≃ Fin 2) then (Matrix.reindex h.some h.some A).parabolicEigenvalue else 0
+noncomputable abbrev permMatrixOf {α β : Type} [Ring α] [Fintype β] [DecidableEq β] (f : β → β) : SqMatrix β α := Equiv.Perm.permMatrix α (permOf f)
+abbrev Semiconj2Of {α β : Type} (f : α → β) (ga : α → α → α) (gb : β → β → β) : Prop := Function.Semiconj₂ f ga gb
+abbrev FibrationOf {α β : Type} (rα : α → α → Prop) (rβ : β → β → Prop) (f : α → β) : Prop := Relation.Fibration rα rβ f
+abbrev preimageRelOf {α β : Type} (s : β → β → Prop) (f : α → β) : α → α → Prop := Order.Preimage f s
+abbrev SaddlePointOnFamOf (E F β : Type) [Preorder β] (f : E → F → β) (X : Set E) (Y : Set F) (a : E) (b : F) : Prop := IsSaddlePointOn X Y f a b
+noncomputable abbrev argmaxOf {α β : Type} [Nonempty α] [LT β] [WellFoundedGT β] (f : α → β) : α := Function.argmax f
+/-- A complete lattice in which every subset has a finite subset with the same supremum, as a class (Mathlib `IsSupFiniteCompact`). -/
+class SupFiniteCompactLattice (α : Type) [CompleteLattice α] : Prop where out : IsSupFiniteCompact α
+/-- A complete lattice in which every nonempty sup-closed subset contains its supremum, as a class (Mathlib `IsSupClosedCompact`). -/
+class SupClosedCompactLattice (α : Type) [CompleteLattice α] : Prop where out : IsSupClosedCompact α
+open Classical in
+noncomputable abbrev hollowBoxOf (α : Type) [Ring α] [PartialOrder α] [LocallyFiniteOrder α] (n : ℝ) : Set α := ((Finset.box ⌊n⌋₊ : Finset α) : Set α)
+open Classical in
+noncomputable abbrev aefinSigmaFiniteSetOf {α β : Type} [MeasurableSpace α] [TopologicalSpace β] [Zero β] [T2Space β] (f : α → β) (μ : MeasureTheory.Measure α) : Set α :=
+  if h : MeasureTheory.AEFinStronglyMeasurable f μ then h.sigmaFiniteSet else ∅
+/-- A monoid with a sigma-algebra in which `(x, n) ↦ x ^ n` is measurable, for the natural numbers as exponents (Mathlib `MeasurablePow β ℕ`). -/
+class MeasurableNatPow (β : Type) [Monoid β] [MeasurableSpace β] : Prop where out : MeasurablePow β ℕ
+attribute [instance] MeasurableNatPow.out
+/-- (No phrase yet: the relation to a second type without classes is not read.) -/
+abbrev CountableOrCountablyGeneratedOf {β : Type} [MeasurableSpace β] : Prop := MeasurableSpace.CountableOrCountablyGenerated β β
+noncomputable abbrev bernoulliPolyOf {K : Type} [Field K] [CharZero K] (n : ℝ) : Polynomial K := (Polynomial.bernoulli ⌊n⌋₊).map (algebraMap ℚ K)
+noncomputable abbrev dedekindZetaRealOf (K : Type) [Field K] [NumberField K] (s : ℝ) : ℝ := (NumberField.dedekindZeta K (s : ℂ)).re
+abbrev IsCocycle1Of {G A : Type} [Group G] [AddCommGroup A] [MulAction G A] (f : G → A) : Prop := groupCohomology.IsCocycle₁ f
+abbrev IsCoboundary1Of {G A : Type} [Group G] [AddCommGroup A] [MulAction G A] (f : G → A) : Prop := groupCohomology.IsCoboundary₁ f
+abbrev IsMulCocycle1Of {G A : Type} [Group G] [CommGroup A] [MulAction G A] (f : G → A) : Prop := groupCohomology.IsMulCocycle₁ f
+abbrev IsMulCoboundary1Of {G A : Type} [Group G] [CommGroup A] [MulAction G A] (f : G → A) : Prop := groupCohomology.IsMulCoboundary₁ f
+abbrev IsBoundary0Of {A G : Type} [AddCommGroup A] [Group G] [MulAction G A] (a : A) : Prop := groupHomology.IsBoundary₀ G a
+abbrev IsAwayOf {R S : Type} [CommRing R] [CommRing S] [Algebra R S] (x : R) : Prop := IsLocalization.Away x S
+open Classical in
+noncomputable abbrev awayInvSelfOf {R S : Type} [CommRing R] [CommRing S] [Algebra R S] (x : R) : S := if h : IsLocalization.Away x S then (haveI := h; IsLocalization.Away.invSelf x) else 0
+open Classical in
+noncomputable abbrev awaySelfZPowOf {R S : Type} [CommRing R] [CommRing S] [Algebra R S] (x : R) (m : ℝ) : S := if h : IsLocalization.Away x S then (haveI := h; selfZPow x S ⌊m⌋) else 0
+noncomputable abbrev gaussNormOf {R : Type} [Ring R] (p : Polynomial R) (v : R → ℝ) (c : ℝ) : ℝ :=
+  letI : FunLike (R → ℝ) R ℝ := ⟨id, fun _ _ h => h⟩; Polynomial.gaussNorm v c p
+abbrev IsSeparableContractionOf {F : Type} [CommRing F] (f : Polynomial F) (q : ℝ) (g : Polynomial F) : Prop := Polynomial.IsSeparableContraction ⌊q⌋₊ f g
+open Classical in
+noncomputable abbrev separableContractionDegreeOf {F : Type} [CommRing F] (f : Polynomial F) (q : ℝ) : ℝ := if h : Polynomial.HasSeparableContraction ⌊q⌋₊ f then (h.degree : ℝ) else 0
+noncomputable abbrev divRadicalOf {E : Type} [EuclideanDomain E] [NormalizationMonoid E] (a : E) : E := EuclideanDomain.divRadical a
+noncomputable abbrev ufmMoebiusOf {α : Type} [CommRing α] [UniqueFactorizationMonoid α] (a : α) : ℝ := ((UniqueFactorizationMonoid.moebius a : ℤ) : ℝ)
+noncomputable abbrev ringConvolutionOf {M R : Type} [Monoid M] [Ring R] [TopologicalSpace R] (f g : M → R) (x : M) : R := DiscreteConvolution.ringConvolution f g x
+noncomputable abbrev addRingConvolutionOf {M R : Type} [AddMonoid M] [Ring R] [TopologicalSpace R] (f g : M → R) (x : M) : R := DiscreteConvolution.addRingConvolution f g x
+abbrev mulFiberRelOf {M : Type} [Monoid M] (x : M) : M → M → Prop := fun a b => (a, b) ∈ DiscreteConvolution.mulFiber x
+abbrev addFiberRelOf {M : Type} [AddMonoid M] (x : M) : M → M → Prop := fun a b => (a, b) ∈ DiscreteConvolution.addFiber x
+/-- A valued ring with its value group named first: `ValuedOver Γ R` is Mathlib's `Valued R Γ`. -/
+abbrev ValuedOver (Γ R : Type) [LinearOrderedCommGroupWithZero Γ] [Ring R] : Type := Valued R Γ
+noncomputable abbrev denseSeqOf (α : Type) [TopologicalSpace α] [TopologicalSpace.SeparableSpace α] [Nonempty α] (n : ℝ) : α := TopologicalSpace.denseSeq α ⌊n⌋₊
+abbrev IsCWComplexOf {X : Type} [TopologicalSpace X] (C : Set X) : Prop := Nonempty (Topology.CWComplex C)
+abbrev IsRelCWComplexOf {X : Type} [TopologicalSpace X] (C D : Set X) : Prop := Nonempty (Topology.RelCWComplex C D)
+abbrev IsFiniteRelCWComplexOf {X : Type} [TopologicalSpace X] (C D : Set X) : Prop := ∃ _ : Topology.RelCWComplex C D, Topology.RelCWComplex.Finite C
+abbrev IsFiniteTypeRelCWComplexOf {X : Type} [TopologicalSpace X] (C D : Set X) : Prop := ∃ _ : Topology.RelCWComplex C D, Topology.RelCWComplex.FiniteType C
+abbrev IsFiniteDimensionalRelCWComplexOf {X : Type} [TopologicalSpace X] (C D : Set X) : Prop := ∃ _ : Topology.RelCWComplex C D, Topology.RelCWComplex.FiniteDimensional C
+abbrev compactCoveringOf (X : Type) [TopologicalSpace X] [SigmaCompactSpace X] (n : ℝ) : Set X := compactCovering X ⌊n⌋₊
+abbrev IsCoveringMapOnOf {E X : Type} [TopologicalSpace E] [TopologicalSpace X] (f : E → X) (s : Set X) : Prop := IsCoveringMapOn f s
+abbrev IsLocalHomeomorphOnOf {E X : Type} [TopologicalSpace E] [TopologicalSpace X] (f : E → X) (s : Set E) : Prop := IsLocalHomeomorphOn f s
+abbrev IsEvenlyCoveredOf {X E : Type} [TopologicalSpace X] [TopologicalSpace E] (f : E → X) (x : X) : Prop := IsEvenlyCovered f x (f ⁻¹' {x})
+abbrev IsQuotientCoveringMapOf (E X G : Type) [TopologicalSpace E] [TopologicalSpace X] [Group G] [MulAction G E] (f : E → X) : Prop := IsQuotientCoveringMap f G
+abbrev IsAddQuotientCoveringMapOf (E X G : Type) [TopologicalSpace E] [TopologicalSpace X] [AddGroup G] [AddAction G E] (f : E → X) : Prop := IsAddQuotientCoveringMap f G
+abbrev LocallyCompactPairOf (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] : Prop := LocallyCompactPair X Y
+abbrev IsHomeomorphicTrivialFiberBundleOf (Z B F : Type) [TopologicalSpace Z] [TopologicalSpace B] [TopologicalSpace F] (proj : Z → B) : Prop := IsHomeomorphicTrivialFiberBundle F proj
+abbrev hspaceUnitOf (X : Type) [TopologicalSpace X] [HSpace X] : X := HSpace.e
+open Classical in
+noncomputable abbrev efixedPointOf {α : Type} [EMetricSpace α] (f : α → α) (x : α) : α :=
+  if hc : CompleteSpace α then if hK : ∃ K, ContractingWith K f then if hx : edist x (f x) ≠ ⊤ then (haveI := hc; ContractingWith.efixedPoint f hK.choose_spec x hx) else x else x else x
+open Classical in
+noncomputable abbrev efixedPointOnOf {α : Type} [EMetricSpace α] (f : α → α) (s : Set α) (x : α) : α :=
+  if hs : IsComplete s then if hsf : Set.MapsTo f s s then if hK : ∃ K, ContractingWith K (hsf.restrict f s s) then
+    if hx : x ∈ s ∧ edist x (f x) ≠ ⊤ then ContractingWith.efixedPoint' f hs hsf hK.choose_spec x hx.1 hx.2 else x else x else x else x
+noncomputable abbrev genericPointOf (α : Type) [TopologicalSpace α] [QuasiSober α] [IrreducibleSpace α] : α := genericPoint α
+open Classical in
+noncomputable abbrev irreducibleGenericPointOf {α : Type} [TopologicalSpace α] [QuasiSober α] [Nonempty α] (S : Set α) : α := if h : IsIrreducible S then h.genericPoint else Classical.arbitrary α
+/-- A commutative ring with an irreducible element of which every nonzero element is a unit times a power, as a class (Mathlib `IsDiscreteValuationRing.HasUnitMulPowIrreducibleFactorization`). -/
+class UnitMulPowIrreducibleFactorizationRing (R : Type) [CommRing R] : Prop where out : IsDiscreteValuationRing.HasUnitMulPowIrreducibleFactorization R
+open Classical in
+noncomputable abbrev lieAlgebraRankOf (L R : Type) [LieRing L] [CommRing R] [LieAlgebra R L] : ℝ := if h : Module.Finite R L ∧ Module.Free R L then (haveI := h.1; haveI := h.2; ((LieAlgebra.rank R L : ℕ) : ℝ)) else 0
+abbrev LieIsRegularOf (L R : Type) [LieRing L] [CommRing R] [LieAlgebra R L] (x : L) : Prop := ∃ (_ : Module.Finite R L) (_ : Module.Free R L), LieAlgebra.IsRegular R x
+noncomputable abbrev rclikeSqrtOf {K : Type} [RCLike K] (a : K) : K := RCLike.sqrt a
+abbrev VisibleOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (s : Set E) (x y : E) : Prop := IsVisible ℝ s x y
+abbrev FieldFGOf (K : Type) [Field K] : Prop := Field.FG K
+abbrev RingActionOf (G R : Type) [Monoid G] [Ring R] : Type := MulSemiringAction G R
+noncomputable abbrev prodXSubSMulOf {R G : Type} [Group G] [Finite G] [CommRing R] [MulSemiringAction G R] (x : R) : Polynomial R := letI := Fintype.ofFinite G; prodXSubSMul G R x
+noncomputable abbrev pointCountOf {L P : Type} [Membership P L] (l : L) : ℝ := Configuration.pointCount P l
+noncomputable abbrev lineCountOf {L P : Type} [Membership P L] (p : P) (_ : Set L) : ℝ := Configuration.lineCount L p
+open Classical in
+noncomputable abbrev meetPointOf {L P : Type} [Nonempty P] [Membership P L] [Configuration.HasPoints P L] (l₁ l₂ : L) : P := if h : l₁ ≠ l₂ then Configuration.HasPoints.mkPoint h else Classical.arbitrary P
+open Classical in
+noncomputable abbrev joinLineOf {L P : Type} [Nonempty L] [Membership P L] [Configuration.HasLines P L] (p₁ p₂ : P) : L := if h : p₁ ≠ p₂ then Configuration.HasLines.mkLine h else Classical.arbitrary L
+abbrev IsLprojectionOf {M X : Type} [Ring M] [NormedAddCommGroup X] [Module M X] (p : M) (_ : Set X) : Prop := IsLprojection X p
+abbrev IsMprojectionOf {M X : Type} [Ring M] [NormedAddCommGroup X] [Module M X] (p : M) (_ : Set X) : Prop := IsMprojection X p
+abbrev IsSMulRegularOf {R M : Type} [Ring R] [AddCommGroup M] [Module R M] (c : R) (_ : Set M) : Prop := IsSMulRegular M c
+abbrev IsTorsionByOf {R M : Type} [Ring R] [AddCommGroup M] [Module R M] (a : R) (_ : Set M) : Prop := Module.IsTorsionBy R M a
+abbrev IsTorsionBySetOf {R M : Type} [Ring R] [AddCommGroup M] [Module R M] (s : Set R) (_ : Set M) : Prop := Module.IsTorsionBySet R M s
+abbrev IsVAddRegularOf {R M : Type} [AddMonoid R] [AddAction R M] (c : R) (_ : Set M) : Prop := IsVAddRegular M c
+abbrev IsSplittingFieldOf {K L : Type} [Field K] [Field L] [Algebra K L] (f : Polynomial K) (_ : Set L) : Prop := Polynomial.IsSplittingField K L f
+open Classical in
+noncomputable abbrev invOfOf {α : Type} [Monoid α] (a : α) : α := if h : Nonempty (Invertible a) then @Invertible.invOf α _ _ a h.some else 1
+abbrev HasMemOrNegMemOf {G : Type} [AddGroup G] (s : Set G) : Prop := ∃ H : AddSubmonoid G, (H : Set G) = s ∧ HasMemOrNegMem H
+abbrev HasMemOrInvMemOf {G : Type} [Group G] (s : Set G) : Prop := ∃ H : Submonoid G, (H : Set G) = s ∧ HasMemOrInvMem H
+abbrev IsLocalHomOf {R S : Type} [Monoid R] [Monoid S] (f : R → S) : Prop := ∃ g : R →* S, (g : R → S) = f ∧ IsLocalHom g
+abbrev CauSeqIsCompleteOf {β α : Type} [Ring β] [Field α] [LinearOrder α] (abv : β → α) : Prop := ∃ _ : IsStrictOrderedRing α, ∃ h : IsAbsoluteValue abv, @CauSeq.IsComplete α _ _ _ β _ abv h
+open Classical in
+noncomputable abbrev rootOfSplitsOf {R : Type} [CommRing R] (f : Polynomial R) : R := if h : f.Splits ∧ f.degree ≠ 0 then Polynomial.rootOfSplits h.1 h.2 else 0
+noncomputable abbrev linePolynomialOf {R : Type} [CommRing R] (x y l : R) : Polynomial R := WeierstrassCurve.Affine.linePolynomial x y l
+noncomputable abbrev balanceOf {ι K : Type} [Finite ι] [Field K] [CharZero K] (f : ι → K) (i : ι) : K := letI := Fintype.ofFinite ι; Fintype.balance f i
+noncomputable abbrev partialProdOf {M : Type} [Monoid M] (n : ℝ) (f : ℝ → M) : M := Fin.partialProd (fun i : Fin ⌊n⌋₊ => f i) (Fin.last _)
+noncomputable abbrev partialSumOf {M : Type} [AddMonoid M] (n : ℝ) (f : ℝ → M) : M := Fin.partialSum (fun i : Fin ⌊n⌋₊ => f i) (Fin.last _)
+abbrev UniqueDiffOnOf {E 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] (s : Set E) : Prop := UniqueDiffOn 𝕜 s
+abbrev UniqueDiffWithinAtOf {E 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] (s : Set E) (x : E) : Prop := UniqueDiffWithinAt 𝕜 s x
+noncomputable abbrev taylorCoeffWithinOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℝ → E) (k : ℝ) (s : Set ℝ) (x : ℝ) : E := taylorCoeffWithin f ⌊k⌋₊ s x
+abbrev IsIntegralCurveOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (γ : ℝ → E) (v : E → E) : Prop := IsIntegralCurve γ (fun _ => v)
+abbrev IsIntegralCurveOnOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (γ : ℝ → E) (v : E → E) (s : Set ℝ) : Prop := IsIntegralCurveOn γ (fun _ => v) s
+abbrev IsIntegralCurveAtOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (γ : ℝ → E) (v : E → E) (t : ℝ) : Prop := IsIntegralCurveAt γ (fun _ => v) t
+noncomputable abbrev fourierCoeffOnOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℝ → E) (n a b : ℝ) : E := if h : a < b then fourierCoeffOn h f ⌊n⌋ else 0
+abbrev UniformConvexOnOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : E → ℝ) (s : Set E) (φ : ℝ → ℝ) : Prop := UniformConvexOn s φ f
+abbrev UniformConcaveOnOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : E → ℝ) (s : Set E) (φ : ℝ → ℝ) : Prop := UniformConcaveOn s φ f
+abbrev IsApproximateAddSubgroupOf {α : Type} [AddGroup α] (K : ℝ) (A : Set α) : Prop := IsApproximateAddSubgroup K A
+open Classical in
+noncomputable abbrev addSpanOf {α : Type} [AddCommGroup α] [Finite α] (s : Set α) : Set α := letI := Fintype.ofFinite α; ((finsetOf s).addSpan : Set α)
+open Classical in
+noncomputable abbrev mulSpanOf {α : Type} [CommGroup α] [Finite α] (s : Set α) : Set α := letI := Fintype.ofFinite α; ((finsetOf s).mulSpan : Set α)
+abbrev IsAddFreimanHomOf {α β : Type} [AddCommMonoid α] [AddCommMonoid β] (f : α → β) (n : ℝ) (A : Set α) (B : Set β) : Prop := IsAddFreimanHom ⌊n⌋₊ A B f
+abbrev IsAddFreimanIsoOf {α β : Type} [AddCommMonoid α] [AddCommMonoid β] (f : α → β) (n : ℝ) (A : Set α) (B : Set β) : Prop := IsAddFreimanIso ⌊n⌋₊ A B f
+abbrev IsMulFreimanHomOf {α β : Type} [CommMonoid α] [CommMonoid β] (f : α → β) (n : ℝ) (A : Set α) (B : Set β) : Prop := IsMulFreimanHom ⌊n⌋₊ A B f
+abbrev IsMulFreimanIsoOf {α β : Type} [CommMonoid α] [CommMonoid β] (f : α → β) (n : ℝ) (A : Set α) (B : Set β) : Prop := IsMulFreimanIso ⌊n⌋₊ A B f
+abbrev ExchangePropertyOf {α : Type} (C : Set (Set α)) : Prop := Matroid.ExchangeProperty (· ∈ C)
+abbrev ExistsMaximalSubsetPropertyOf {α : Type} (C : Set (Set α)) (X : Set α) : Prop := Matroid.ExistsMaximalSubsetProperty (· ∈ C) X
+abbrev SizedOf {α : Type} (C : Set (Set α)) (n : ℝ) : Prop := (∀ s ∈ C, s.Finite) ∧ Set.Sized ⌊n⌋₊ {t : Finset α | (t : Set α) ∈ C}
+open Classical in
+abbrev IsIntersectingOfOf {α : Type} (C : Set (Set α)) (L : Set ℝ) : Prop := (∀ s ∈ C, s.Finite) ∧ Set.IsIntersectingOf {n : ℕ | (n : ℝ) ∈ L} {t : Finset α | (t : Set α) ∈ C}
+abbrev setPowersetCardOf {α : Type} (n : ℝ) (_ : Set α) : Set (Set α) := {s | ∃ t ∈ Set.powersetCard α ⌊n⌋₊, (t : Set α) = s}
+open Classical in
+noncomputable abbrev adjToGraphOf {α β : Type} [Ring α] [Nontrivial α] (A : SqMatrix β α) : SimpleGraph β := if h : Matrix.IsAdjMatrix A then h.toGraph else ⊥
+abbrev mapGraphOf {V W : Type} (G : SimpleGraph V) (f : V → W) : SimpleGraph W := G.map f
+abbrev ManyOneReducibleOf {α β : Type} [Primcodable α] [Primcodable β] (p : Set α) (q : Set β) : Prop := ManyOneReducible (· ∈ p) (· ∈ q)
+abbrev ManyOneEquivOf {α β : Type} [Primcodable α] [Primcodable β] (p : Set α) (q : Set β) : Prop := ManyOneEquiv (· ∈ p) (· ∈ q)
+abbrev OneOneReducibleOf {α β : Type} [Primcodable α] [Primcodable β] (p : Set α) (q : Set β) : Prop := OneOneReducible (· ∈ p) (· ∈ q)
+abbrev OneOneEquivOf {α β : Type} [Primcodable α] [Primcodable β] (p : Set α) (q : Set β) : Prop := OneOneEquiv (· ∈ p) (· ∈ q)
+abbrev REPredSetOf {α : Type} [Primcodable α] (s : Set α) : Prop := REPred (· ∈ s)
+abbrev PrimrecBoundedOf {α β : Type} [Primcodable α] [Primcodable β] (f : α → β) : Prop := Primrec.PrimrecBounded f
+abbrev vecMulOf {α β : Type} [Ring α] [Fintype β] (v : β → α) (A : SqMatrix β α) (j : β) : α := Matrix.vecMul v A j
+abbrev setProdRelOf {α β : Type} (s : Set α) (t : Set β) : α → β → Prop := fun a b => (a, b) ∈ s ×ˢ t
+abbrev smulAntidiagonalRelOf {P G : Type} [Group G] [MulAction G P] (s : Set G) (t : Set P) (a : P) : G → P → Prop := fun g p => (g, p) ∈ Set.smulAntidiagonal s t a
+abbrev vaddAntidiagonalRelOf {P G : Type} [AddMonoid G] [AddAction G P] (s : Set G) (t : Set P) (a : P) : G → P → Prop := fun g p => (g, p) ∈ Set.vaddAntidiagonal s t a
+noncomputable abbrev birkhoffAverageOf {α M : Type} [AddCommGroup M] [Module ℝ M] (f : α → α) (g : α → M) (n : ℝ) (x : α) : M := birkhoffAverage ℝ f g ⌊n⌋₊ x
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

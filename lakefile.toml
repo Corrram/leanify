@@ -1821,6 +1821,72 @@ name = "GapCategoryClasses62"
 srcDir = "tests"
 globs = ["GapCategoryClasses62.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families, sequences, set systems and filter bases.
+name = "GapFamilies31"
+srcDir = "tests"
+globs = ["GapFamilies31.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families, sequences, set systems and filter bases.
+name = "GapFamilies32"
+srcDir = "tests"
+globs = ["GapFamilies32.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families, sequences, set systems and filter bases.
+name = "GapFamilies33"
+srcDir = "tests"
+globs = ["GapFamilies33.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail1"
+srcDir = "tests"
+globs = ["GapTail1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail2"
+srcDir = "tests"
+globs = ["GapTail2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail3"
+srcDir = "tests"
+globs = ["GapTail3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail4"
+srcDir = "tests"
+globs = ["GapTail4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB1"
+srcDir = "tests"
+globs = ["GapTailB1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB2"
+srcDir = "tests"
+globs = ["GapTailB2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB3"
+srcDir = "tests"
+globs = ["GapTailB3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB4"
+srcDir = "tests"
+globs = ["GapTailB4.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

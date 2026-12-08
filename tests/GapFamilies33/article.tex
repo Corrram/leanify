@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Uniformly summable families of maps, families of elements and subsets, sequences of sets, set-valued maps, chosen countable bases.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Families, sequences, set systems and filter bases}
+
+\begin{lemma}\label{isellipticnet}
+Let $R$ be a commutative ring and let $W\colon\mathbb{Z}\to R$ be a map. If $W$ is net-elliptic along the integers, then $W$ is net-elliptic along the integers.
+\end{lemma}
+
+\begin{lemma}\label{hasunitspeedon}
+Let $E$ be an extended pseudometric space and let $f\colon\mathbb{R}\to E$ be a map. Let $S\subseteq\mathbb{R}$. If $f$ is unit-speed on $S$, then $f$ is unit-speed on $S$.
+\end{lemma}
+
+\begin{lemma}\label{naturalparameterization}
+Let $I$ be a totally ordered set and let $E$ be an extended pseudometric space. Let $f\colon I\to E$ be a map, let $A\subseteq I$ and let $a\in I$. Let $t$ be a real number and let $y$ be the natural parameterization of $f$ on $A$ from $a$ at $t$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{extendfrom}
+Let $X$ be a topological space and let $Y$ be a topological space. Let $f\colon X\to Y$ be a map, let $A\subseteq X$ and let $x\in X$. Let $y$ be the limit-extension value of $f$ from $A$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{addblocksystem}
+Let $G$ be an additive group and let $X$ be an additive action set over $G$. Let $\mathcal{A}$ be a set of subsets of $X$. If $\mathcal{A}$ is additively block-partitioning, then $\mathcal{A}$ is additively block-partitioning.
+\end{lemma}
+
+\begin{lemma}\label{isgroupfilterbasisof}
+Let $G$ be a group and let $\mathcal{A}$ be a set of subsets of $G$. If $\mathcal{A}$ is group-filter-basic, then $\mathcal{A}$ is group-filter-basic.
+\end{lemma}
+
+\begin{lemma}\label{isaddgroupfilterbasisof}
+Let $G$ be an additive group and let $\mathcal{A}$ be a set of subsets of $G$. If $\mathcal{A}$ is additive-group-filter-basic, then $\mathcal{A}$ is additive-group-filter-basic.
+\end{lemma}
+
+\begin{lemma}\label{isringfilterbasisof}
+Let $G$ be a ring and let $\mathcal{A}$ be a set of subsets of $G$. If $\mathcal{A}$ is ring-filter-basic, then $\mathcal{A}$ is ring-filter-basic.
+\end{lemma}
+
+\begin{lemma}\label{countablebasis}
+Let $X$ be a second-countable topological space. Let $\mathcal{B}$ be the countable-basis system of $X$. Let $A\subseteq X$. If $A\in\mathcal{B}$, then $A\in\mathcal{B}$.
+\end{lemma}
+
+\begin{lemma}\label{countablegeneratingset}
+Let $X$ be a countably generated measurable space. Let $\mathcal{B}$ be the countable-generator system of $X$. Let $A\subseteq X$. If $A\in\mathcal{B}$, then $A\in\mathcal{B}$.
+\end{lemma}
+
+\begin{lemma}\label{natgeneratingsequence}
+Let $X$ be a countably generated measurable space. Let $n\ge0$ be an integer and let $B$ be the countable-generator member of $X$ at stage $n$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{countablepartition}
+Let $X$ be a countably generated measurable space. Let $n\ge0$ be an integer and let $\mathcal{B}$ be the countable-generator partition of $X$ at stage $n$. Let $A\subseteq X$. If $A\in\mathcal{B}$, then $A\in\mathcal{B}$.
+\end{lemma}
+
+\begin{lemma}\label{countablepartitionset}
+Let $X$ be a countably generated measurable space. Let $x\in X$ and let $n\ge0$ be an integer. Let $B$ be the countable-generator cell of $x$ at stage $n$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{countablygeneratedatom}
+Let $X$ be a countably generated measurable space. Let $S\subseteq\mathbb{R}$ and let $B$ be the countable-generator atom of $X$ along $S$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{upperbasisof}
+Let $X$ be a preordered set. Let $\mathcal{B}$ be the upper-topology basis system of $X$. Let $A\subseteq X$. If $A\in\mathcal{B}$, then $A\in\mathcal{B}$.
+\end{lemma}
+
+\begin{lemma}\label{lowerbasisof}
+Let $X$ be a preordered set. Let $\mathcal{B}$ be the lower-topology basis system of $X$. Let $A\subseteq X$. If $A\in\mathcal{B}$, then $A\in\mathcal{B}$.
+\end{lemma}
+
+\begin{lemma}\label{lawsonbasisof}
+Let $X$ be a preordered set. Let $\mathcal{B}$ be the lawson-topology basis system of $X$. Let $A\subseteq X$. If $A\in\mathcal{B}$, then $A\in\mathcal{B}$.
+\end{lemma}
+
+\end{document}

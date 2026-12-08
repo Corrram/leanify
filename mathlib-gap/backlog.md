@@ -472,3 +472,27 @@ Still open from the list, now within reach:
   (`Translate.needsFirst`: `a tensor-linear monoidal linear category over $R$`).
 - Not yet read: relations of four morphisms (`CommSq.HasLift`, `IsPushout.IsVanKampen`) need the
   role `indexed` in the open segment (the list exists only as `SegA4.indexed`).
+
+# Round 2 of the drafted batches (2026-12-08)
+
+Read now: families and sequences of sets (`Set.accumulate`, `disjointed`, `memPartition`), filter
+bases as families, set-valued maps as relations, chosen countable bases, CW complexes
+(`Nonempty (…)`), normed modules, covering maps, low-degree cocycles, matrices of size two,
+unique differentiability, integral curves, Freiman homomorphisms, incidence line sets
+(`Membership` as a class over the points). `SegA.table` is kept in chunks of 100 rows
+(`/tmp/probe/rechunk.py` in the session; the layout is `table1 ++ … ++ tableN`).
+
+Drafted but not read, their rows stay `stuck` (the constants are in the table without a phrase):
+- a type named in a subset slot of a two-type modifier (`$c$ is scalar-regular on $M$`,
+  `annihilating on $M$`, `l-projecting on $E$`, `split-generating in $L$`,
+  `localization-defining for $S$`): the second type is not found from the slot;
+- two-type relations of subsets of two primcodable types (`many-one reducible to $B$`);
+- `supported by $A$` (three action sets), `evenly covered under $f$`,
+  `homeomorphically trivial of fibre $F$`, relation symbols as complements (`fibrating …`);
+- ambiguous between instances: `multiplicatively indecomposable for $x$ on $J$`,
+  `unit-padded placement …`, `product relation of $A$ and $B$`;
+- nouns of types that are not read: `valued ring over $\Gamma$`, `act with zero over $M$`,
+  `incidence line set with intersection points over $P$`;
+- a relation of a type to a second type without classes (`CountableOrCountablyGenerated`).
+A modifier or notion whose constant needs a class of the second type must be written with
+`kk1`/`kk2` (`[P, Q]`), also where its own type names only `P`.

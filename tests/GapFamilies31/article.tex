@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Uniformly summable families of maps, families of elements and subsets, sequences of sets, set-valued maps, chosen countable bases.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Families, sequences, set systems and filter bases}
+
+\begin{lemma}\label{summableuniformlyfamof}
+Let $I$ be a set, let $X$ be a set and let $Y$ be a real normed space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. If $f$ is uniformly summable, then $f$ is uniformly summable.
+\end{lemma}
+
+\begin{lemma}\label{summablelocallyuniformlyfamof}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a real normed space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. If $f$ is locally uniformly summable, then $f$ is locally uniformly summable.
+\end{lemma}
+
+\begin{lemma}\label{multipliableuniformlyfamof}
+Let $I$ be a set, let $X$ be a set and let $Y$ be a normed field. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. If $f$ is uniformly multipliable, then $f$ is uniformly multipliable.
+\end{lemma}
+
+\begin{lemma}\label{multipliablelocallyuniformlyfamof}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a normed field. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. If $f$ is locally uniformly multipliable, then $f$ is locally uniformly multipliable.
+\end{lemma}
+
+\begin{lemma}\label{compactopencovered}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. Let $U\subseteq Y$. If $f$ is finitely compact-open covering $U$, then $f$ is finitely compact-open covering $U$.
+\end{lemma}
+
+\begin{lemma}\label{hittingbtwn}
+Let $I$ be a conditionally complete linear order, let $X$ be a set and let $Y$ be a set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. Let $B\subseteq Y$, let $n,m\in I$ and let $w\in X$. Let $t$ be the hitting time of $f$ in $B$ between $n$ and $m$ at $w$. Then $t=t$.
+\end{lemma}
+
+\begin{lemma}\label{haseval}
+Let $I$ be a set and let $R$ be a normed commutative ring. Let $(a_i)_{i\in I}$ be a family of elements of $R$. If $a$ is series-evaluable, then $a$ is series-evaluable.
+\end{lemma}
+
+\begin{lemma}\label{nontorsionweight}
+Let $I$ be a set and let $M$ be an additive commutative monoid. Let $(w_i)_{i\in I}$ be a family of elements of $M$. If $w$ is weight-torsion-free, then $w$ is weight-torsion-free.
+\end{lemma}
+
+\begin{lemma}\label{maxlinindep}
+Let $I$ be a set, let $K$ be a field and let $V$ be a vector space over $K$. Let $(v_i)_{i\in I}$ be a family of elements of $V$. If $v$ is inextensibly linearly independent, then $v$ is linearly independent.
+\end{lemma}
+
+\begin{lemma}\label{discr}
+Let $I$ be a finite set, let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $(b_i)_{i\in I}$ be a family of elements of $A$. Let $d$ be the trace-form discriminant of $b$. Then $d=d$.
+\end{lemma}
+
+\begin{lemma}\label{tracematrix}
+Let $I$ be a finite set, let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $(b_i)_{i\in I}$ be a family of elements of $A$. Let $i,j\in I$ and let $d$ be the trace-form entry of $b$ at $i$ and $j$. Then $d=d$.
+\end{lemma}
+
+\begin{lemma}\label{pilex}
+Let $I$ be a totally ordered set and let $X$ be a partially ordered set. Let $f\colon I\to X$ and $g\colon I\to X$ be maps. If $f$ is lexicographically below $g$, then $f$ is lexicographically below $g$.
+\end{lemma}
+
+\begin{lemma}\label{mapdomain}
+Let $X$ and $Z$ be sets and let $Y$ be an additive commutative monoid. Let $f\colon X\to Z$ and $v\colon X\to Y$ be maps. Let $b\in Z$ and let $y$ be the fibrewise sum along $f$ of $v$ at $b$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{fullshiftof}
+Let $G$ be an additive monoid and let $A$ be a set. Let $x\colon G\to A$ be a map and let $g,h\in G$. Let $y$ be the translation-shifted value of $x$ by $g$ at $h$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{fullmulshiftof}
+Let $G$ be a monoid and let $A$ be a set. Let $x\colon G\to A$ be a map and let $g,h\in G$. Let $y$ be the product-shifted value of $x$ by $g$ at $h$. Then $y=y$.
+\end{lemma}
+
+\end{document}
