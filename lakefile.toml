@@ -1923,6 +1923,36 @@ name = "GapRoundFourA3"
 srcDir = "tests"
 globs = ["GapRoundFourA3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB1"
+srcDir = "tests"
+globs = ["GapRoundFourB1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB2"
+srcDir = "tests"
+globs = ["GapRoundFourB2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB3"
+srcDir = "tests"
+globs = ["GapRoundFourB3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB4"
+srcDir = "tests"
+globs = ["GapRoundFourB4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB5"
+srcDir = "tests"
+globs = ["GapRoundFourB5.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

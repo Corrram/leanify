@@ -550,38 +550,48 @@ Not read:
   first noun with its other type before it (`an $R$-module and a Lie ring module over $L$`).
 
 
-# Round 4, rows of group J (2026-12-08)
+# Round 4, batch K (2026-12-08): entries without a type, real functions on a type, a number over another type, a matrix and a map
 
-Read now (tests/GapRoundFourA1 … A3; generator `gen.py` of the batch `bJ`):
-- A class of Mathlib with an argument that the table cannot name is a wrapper class of
-  `TypesModel` (an `abbrev` of the class, which Lean unfolds where it looks for instances): the
-  continuous functional calculus at its predicate (`SelfAdjointCFC R A` is
-  `ContinuousFunctionalCalculus R A IsSelfAdjoint`, a class over `ℝ`: `a real topological star
-  algebra with selfadjoint functional calculus`, `the functional calculus value of $f$ at $a$`
-  for `f\colon\mathbb{R}\to\mathbb{R}`), an action of the opposite monoid (`OpMulAction M α` is
-  `MulAction Mᵐᵒᵖ α`: `a central two-sided action set over $G$`, `IsCentralScalar`), a structure
-  of the other type over the type (`AnchorAction A L` is `LieRingModule L A`: `a Lie-Rinehart ring
-  over $A$`), powers by `ℕ+` (`PNatPow`), a class at fixed numbers (`RealRKHS X H`).
-- The `needs` of a class over another type are read over that type (`Doc.kindPhrase?`,
-  `needTy.instPars`): a need over the complex numbers is a class of the type alone
-  (`ComplexModule E` for `CStarModule A E`, `a Hilbert module over $A$`).
-- A phrase with a number after a noun over another type (`an action set over $G$ multiply
-  pretransitive of degree $n$`): `Doc.kindPhrase?` reads the statement at the type and the other
-  type of the noun, and what it needs of the other type is what the article bound that type with.
-  Still not read: the same phrase after `is` (`$X$ is multiply pretransitive of degree $n$`:
-  "is said of two types that sentences bind, and the object after it is none").
-- A set of graphs is a property of graphs (`Let $\mathcal{P}$ be a set of simple graphs on $V$`:
-  `$G$ is delete-far from $\mathcal{P}$ by $r$`). A family of maps of a type to itself is read
-  with a Latin letter (`(f_t)_{t\in T}`, not `(\phi_t)`): `invariant under the family $f$`.
-- A relation of types (`kindRel`, `Elab.typeRel`) is found from the STRUCTURES of the types: a
-  need that is a property class (`LieRinehartRing A L`) is not found there, so the wrapper states
-  it (`∃ _ : LieRinehartRing A L, LieRinehartAlgebra R A L`).
-- A relation with a relation as its subject and elements in its slots is not read
-  (`$\sim$ is cornered at $a$ …`); with an element as the subject and the relation in the last
-  slot it is (`$a$ is corner-forming beside $b$ towards $c$ and $d$ in $\sim$`).
+Read now (tests/GapRoundFourB1 … B5):
+- An entry without a type parameter (numbers, sequences `ℕ → ℝ`, `ℕ → ℂ`, functions of the complex
+  plane alone) is read as it stands in every article of the field: `Types.Segments.closedMods` and
+  `closedNotions` are the modifiers and notions of the segments whose types and terms name no
+  `par`, and they are the `mods` and `notions` of the vocabulary beside `generic`
+  (`Vocab.instancesFor` reads an entry only at a type that it names). `the L-series of $f$ at
+  $s$`, `l-series-summable at $s$`, `the Kullback-Leibler function at $x$`, `pythagorean for the
+  legs $x$ and $y$`, `the common gcd of $A$`. The complex ones need `vocab={types,complex}`
+  (the formulas of `ℂ` are the field `complex`'s); the test article of them is created by the
+  generator's library with that vocabulary and `import Leanify.Library.ComplexModel`.
+- A family and a set of real functions on a type: `Let $(f_i)_{i\in I}$ be a family of maps from
+  $X$ to $\mathbb{R}$.`, `Let $F$ be a set of maps from $X$ to $\mathbb{R}$.` (`Doc.nounPhrase`).
+  The family has the entries of three types at `(I, X, ℝ)` (`equicontinuous`) and the entries of
+  two types written `P ⟶ Q ⟶ .real` at `(I, X)` (`Elab.ensureMapFamily`): `the upper crossing time
+  of $f$ between $a$ and $b$ before $j$ of index $n$ at $x$`. `InfSet`/`OrderBot` are no classes of
+  the vocabulary: these entries ask for a conditionally complete linear order with a least element.
+- A modifier with a number after a noun over another type (`a commutative algebra $B$ over $A$ of
+  cyclotomic level $n$`, `an additive action set over $G$ of additive pretransitivity degree $n$`):
+  the constant of a `kindNum` may be at `[P, Q]`; `Doc.kindPhrase?` puts the other type in its
+  statement and counts the classes that the other type was bound with. This is what
+  `MulAction.IsMultiplyPretransitive` and `IsMultiplyPreprimitive` were stuck on.
+- A matrix and a map: the entries about square matrices written for three types are read for a
+  map `a → b` with every other type as the third, at `[a, c, b]` (a map of the coefficients:
+  `the entrywise image of $A$ under $f$`, `Matrix.map`) and `[c, b, a]` (a map of index sets:
+  `the reindexing of $A$ along $e$`, `Matrix.submatrix A e e`); `Vocab.pairMapsAt`, called where
+  a map is read and where a type is bound after it.
+- A class of Mathlib that the vocabulary has for another kind of type is said through an
+  abbreviation that is a class of its own (`Leanify.Types.IsOrderedCommGroupOf`: `IsOrderedMonoid`
+  of a commutative group; `RatModuleOf`: `Module ℚ A`, the rationals being no type of an article).
+- A wrapper whose classes overlap (`Field` and `IsStrictOrderedRing`, `IsDomain` and
+  `UniqueFactorizationMonoid`) fails the linter of ModelsCheck: the second is stated inside
+  (`∃ _ : IsStrictOrderedRing α, …`, `if h : IsDomain A then … else 0`).
 
-Not read (probed): an entry of numbers only in the field `types` (a modifier of a real number
-with a constant at no type, `Real.HolderTriple`): `Nat.count`, `Nat.findGreatest`, `Nat.Primrec`,
-`gronwallBound`, `Real.ofDigits` … belong to the fields of numbers. Elements, sets and functions
-of `\mathbb{C}` (classes over `ℂ` are read). Families of types, `Graph α β`, `WithZero α`,
-polynomials over `ℤ` or over polynomials, families indexed by `ℕ` or `ℝ`.
+Not read (diagnosed, not done):
+- `Let $M$ be the <notion>` of a matrix over the polynomial ring or of a polynomial (state a
+  property: `the degree of the … equals …`); a family of sets of subsets (`piiUnionInter`); a
+  sequence of maps into `ℝ` (`upcrossingStrat`); a family of maps indexed by `ℚ`.
+- rectangular matrices, matrices over `ℤ`/`ℚ` and indexed by `Fin n` (the Cartan matrices are said
+  by their entries only: `the cartan entry of type e of rank $n$ at $i$ and $j$`).
+- kernels: no row of this batch needed them. A kernel can probably be bound like a square matrix
+  (a class with `pairs := true`, `args := [.par 1]`, a noun with `arg` and `arg2`), not tried.
+- when the open segment is closed, nothing has to be done for the entries without a type: the
+  lists are filters of `Segments.mods` and `Segments.notions`.

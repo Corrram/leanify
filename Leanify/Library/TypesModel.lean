@@ -615,6 +615,47 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Order.TransfiniteIteration
+import Mathlib.Topology.MetricSpace.GromovHausdorff
+import Mathlib.Probability.Martingale.Upcrossing
+import Mathlib.Probability.Martingale.BorelCantelli
+import Mathlib.NumberTheory.Dioph
+import Mathlib.NumberTheory.Cyclotomic.Basic
+import Mathlib.RingTheory.Localization.Integer
+import Mathlib.FieldTheory.Minpoly.MinpolyDiv
+import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
+import Mathlib.Algebra.Order.CauSeq.Basic
+import Mathlib.Algebra.Order.CompleteField
+import Mathlib.RingTheory.Invariant.Basic
+import Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal
+import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import Mathlib.Algebra.Order.Group.Cyclic
+import Mathlib.Geometry.Convex.ConvexSpace.Module
+import Mathlib.Analysis.Normed.Field.Krasner
+import Mathlib.RingTheory.Morita.Basic
+import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
+import Mathlib.InformationTheory.KullbackLeibler.KLFun
+import Mathlib.Probability.Distributions.Beta
+import Mathlib.Probability.Distributions.Pareto
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.TrapezoidalRule
+import Mathlib.SetTheory.Ordinal.Notation
+import Mathlib.NumberTheory.FrobeniusNumber
+import Mathlib.NumberTheory.PythagoreanTriples
+import Mathlib.NumberTheory.FLT.Four
+import Mathlib.NumberTheory.LucasLehmer
+import Mathlib.NumberTheory.Divisors
+import Mathlib.NumberTheory.SmoothNumbers
+import Mathlib.NumberTheory.LSeries.Basic
+import Mathlib.NumberTheory.LSeries.Deriv
+import Mathlib.NumberTheory.ModularForms.DedekindEta
+import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import Mathlib.MeasureTheory.Integral.CircleAverage
+import Mathlib.MeasureTheory.Integral.CircleIntegral
+import Mathlib.RingTheory.Localization.NumDen
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.RingTheory.Nilpotent.Exp
+import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
@@ -3210,6 +3251,88 @@ abbrev AnchorAction (A L : Type) [CommRing A] [LieRing L] : Type := LieRingModul
 abbrev LieRinehartAlgebraOf (L A R : Type) [CommRing R] [CommRing A] [Algebra R A] [LieRing L] [LieAlgebra R L] [Module A L] [AnchorAction A L] : Prop := ∃ _ : LieRinehartRing A L, LieRinehartAlgebra R A L
 /-- A real Hilbert space of real functions on `X` with continuous point evaluations: Mathlib's `RKHS 𝕜 H X V` at the real numbers as scalars and as values. -/
 abbrev RealRKHS (X H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] : Type := RKHS ℝ H X ℝ
+noncomputable abbrev extendOf {α β γ : Type} (f : α → β) (g : α → γ) (e : β → γ) (y : β) : γ := Function.extend f g e y
+abbrev MapFactorsThroughOf {α β γ : Type} (g : α → γ) (f : α → β) : Prop := Function.FactorsThrough g f
+abbrev relCompOf {α β γ : Type} (r : α → β → Prop) (s : β → γ → Prop) : α → γ → Prop := Relation.Comp r s
+noncomputable abbrev transfiniteIterateOf {J I : Type} [LinearOrder J] [WellFoundedLT J] [CompleteLattice I] (φ : I → I) (j : J) (i : I) : I := letI := SuccOrder.ofLinearWellFoundedLT J; transfiniteIterate φ j i
+abbrev IsWeakAntichainOf {ι α : Type} [Preorder α] (s : Set (ι → α)) : Prop := IsWeakAntichain s
+noncomputable abbrev ghDistOf {X Y : Type} [MetricSpace X] [Nonempty X] [CompactSpace X] [MetricSpace Y] [Nonempty Y] [CompactSpace Y] (_ : Set X) (_ : Set Y) : ℝ := GromovHausdorff.ghDist X Y
+noncomputable abbrev upperCrossingTimeOf {ι Ω : Type} [ConditionallyCompleteLinearOrderBot ι] (a b : ℝ) (f : ι → Ω → ℝ) (N : ι) (n : ℝ) (ω : Ω) : ι := MeasureTheory.upperCrossingTime a b f N ⌊n⌋₊ ω
+noncomputable abbrev lowerCrossingTimeOf {ι Ω : Type} [ConditionallyCompleteLinearOrderBot ι] (a b : ℝ) (f : ι → Ω → ℝ) (N : ι) (n : ℝ) (ω : Ω) : ι := MeasureTheory.lowerCrossingTime a b f N ⌊n⌋₊ ω
+noncomputable abbrev upcrossingsBeforeOf {ι Ω : Type} [ConditionallyCompleteLinearOrderBot ι] (a b : ℝ) (f : ι → Ω → ℝ) (N : ι) (ω : Ω) : ℝ := ((MeasureTheory.upcrossingsBefore a b f N ω : ℕ) : ℝ)
+noncomputable abbrev stoppedAboveOf {ι Ω β : Type} [ConditionallyCompleteLinearOrderBot ι] [Preorder β] (f : ι → Ω → β) (r : β) (i : ι) (ω : Ω) : β := MeasureTheory.stoppedAbove f r i ω
+abbrev DiophOf {α : Type} (S : Set (α → ℝ)) : Prop := Dioph {v : α → ℕ | (fun i => ((v i : ℕ) : ℝ)) ∈ S}
+abbrev IsCyclotomicLevelOf {B A : Type} [CommRing B] [CommRing A] [Algebra A B] (n : ℝ) : Prop := IsCyclotomicExtension {⌊n⌋₊} A B
+abbrev IsStandardSmoothOfRelDimOf {S R : Type} [CommRing S] [CommRing R] [Algebra R S] (n : ℝ) : Prop := Algebra.IsStandardSmoothOfRelativeDimension ⌊n⌋₊ R S
+abbrev AddIsMultiplyPretransitiveOf {α G : Type} [AddGroup G] [AddAction G α] (n : ℝ) : Prop := AddAction.IsMultiplyPretransitive G α ⌊n⌋₊
+noncomputable abbrev charmatrixOf {R ι : Type} [CommRing R] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι R) : SqMatrix ι (Polynomial R) := Matrix.charmatrix A
+abbrev IsLeadingEntryOf {R ι : Type} [Zero R] [LT ι] (A : SqMatrix ι R) (i c : ι) : Prop := Matrix.IsLeadingEntry A i c
+abbrev IsLocIntegerOf {S R : Type} [CommRing S] [CommRing R] [Algebra R S] (a : S) : Prop := IsLocalization.IsInteger R a
+noncomputable abbrev minpolyDivOf {S R : Type} [CommRing S] [CommRing R] [Algebra R S] (x : S) : Polynomial S := minpolyDiv R x
+noncomputable abbrev spectralNormOf {L K : Type} [Field L] [NormedField K] [Algebra K L] (y : L) : ℝ := spectralNorm K L y
+noncomputable abbrev spectralValueOf {R : Type} [SeminormedRing R] (p : Polynomial R) : ℝ := spectralValue p
+abbrev IsCauSeqOf {β α : Type} [Ring β] [Field α] [LinearOrder α] (abv : β → α) (f : ℝ → β) : Prop := ∃ _ : IsStrictOrderedRing α, IsCauSeq abv (fun n : ℕ => f n)
+noncomputable abbrev inducedMapOf {α β : Type} [Field α] [LinearOrder α] [Field β] [ConditionallyCompleteLinearOrder β] (x : α) : β := ConditionallyCompleteLinearOrderedField.inducedMap α β x
+open Classical in
+noncomputable abbrev actionCharpolyOf {B G : Type} [CommRing B] [Group G] [Finite G] [RingActionOf G B] (x : B) : Polynomial B := letI := Fintype.ofFinite G; MulSemiringAction.charpoly G x
+noncomputable abbrev embeddingRealOf {Ω : Type} [MeasurableSpace Ω] [StandardBorelSpace Ω] (x : Ω) : ℝ := MeasureTheory.embeddingReal Ω x
+noncomputable abbrev hypergeometricCoeffOf {K : Type} [Field K] (a b c : K) (n : ℝ) : K := ordinaryHypergeometricCoefficient a b c ⌊n⌋₊
+/-- A commutative group with an order for which multiplication is monotone: Mathlib's `IsOrderedMonoid`, said of a commutative group (the vocabulary's class of that name is said of a commutative monoid). -/
+abbrev IsOrderedCommGroupOf (G : Type) [CommGroup G] [PartialOrder G] : Prop := IsOrderedMonoid G
+noncomputable abbrev genLTOneOf {G : Type} [CommGroup G] [LinearOrder G] [IsOrderedCommGroupOf G] [Nontrivial G] [IsCyclic G] (_ : Set G) : G := LinearOrderedCommGroup.genLTOne G
+noncomputable abbrev negGenOf {G : Type} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] [Nontrivial G] [IsAddCyclic G] (_ : Set G) : G := LinearOrderedAddCommGroup.negGen G
+abbrev IsMoritaEquivalentOf (A B R : Type) [CommRing R] [Ring A] [Ring B] [Algebra R A] [Algebra R B] : Prop := IsMoritaEquivalent R A B
+abbrev AlgebraIsEffectiveOf (S R : Type) [Ring S] [CommRing R] [Algebra R S] : Prop := Algebra.IsEffective R S
+noncomputable abbrev klFunOf (x : ℝ) : ℝ := InformationTheory.klFun x
+noncomputable abbrev betaRealOf (a c : ℝ) : ℝ := ProbabilityTheory.beta a c
+noncomputable abbrev betaPDFRealOf (a c x : ℝ) : ℝ := ProbabilityTheory.betaPDFReal a c x
+noncomputable abbrev paretoPDFRealOf (t r x : ℝ) : ℝ := ProbabilityTheory.paretoPDFReal t r x
+noncomputable abbrev trapezoidalIntegralOf (f : ℝ → ℝ) (n a c : ℝ) : ℝ := trapezoidal_integral f ⌊n⌋₊ a c
+noncomputable abbrev trapezoidalErrorOf (f : ℝ → ℝ) (n a c : ℝ) : ℝ := trapezoidal_error f ⌊n⌋₊ a c
+noncomputable abbrev ruzsaSzemerediNumberNatOf (n : ℝ) : ℝ := ((ruzsaSzemerediNumberNat ⌊n⌋₊ : ℕ) : ℝ)
+noncomputable abbrev fastGrowingEps0Of (n : ℝ) : ℝ := ((ONote.fastGrowingε₀ ⌊n⌋₊ : ℕ) : ℝ)
+noncomputable abbrev intMultichooseOf (n k : ℝ) : ℝ := ((Int.multichoose ⌊n⌋ ⌊k⌋₊ : ℤ) : ℝ)
+noncomputable abbrev setGcdOf (s : Set ℝ) : ℝ := ((Nat.setGcd {n : ℕ | (n : ℝ) ∈ s} : ℕ) : ℝ)
+abbrev FrobeniusNumberOf (n : ℝ) (s : Set ℝ) : Prop := FrobeniusNumber ⌊n⌋₊ {k : ℕ | (k : ℝ) ∈ s}
+abbrev PythagoreanTripleOf (x y z : ℝ) : Prop := PythagoreanTriple ⌊x⌋ ⌊y⌋ ⌊z⌋
+abbrev Fermat42Of (a c z : ℝ) : Prop := Fermat42 ⌊a⌋ ⌊c⌋ ⌊z⌋
+abbrev Fermat42MinimalOf (a c z : ℝ) : Prop := Fermat42.Minimal ⌊a⌋ ⌊c⌋ ⌊z⌋
+abbrev divisorsAntidiagonalOf (x y n : ℝ) : Prop := ∃ a c : ℕ, (a : ℝ) = x ∧ (c : ℝ) = y ∧ (a, c) ∈ Nat.divisorsAntidiagonal ⌊n⌋₊
+abbrev intDivisorsAntidiagOf (x y n : ℝ) : Prop := ∃ a c : ℤ, (a : ℝ) = x ∧ (c : ℝ) = y ∧ (a, c) ∈ Int.divisorsAntidiag ⌊n⌋
+open Classical in
+noncomputable abbrev factoredNumbersOf (m : ℝ) (s : Set ℝ) : Prop := ∃ k : ℕ, (k : ℝ) = m ∧ k ∈ Nat.factoredNumbers (finsetOf {p : ℕ | (p : ℝ) ∈ s})
+abbrev IsStrongDvdSequenceOf (f : ℝ → ℝ) : Prop := ∃ g : ℕ → ℕ, (∀ n : ℕ, (g n : ℝ) = f n) ∧ Nat.IsStrongDvdSequence g
+abbrev FermatLastTheoremForOf (n : ℝ) : Prop := FermatLastTheoremFor ⌊n⌋₊
+abbrev LucasLehmerTestOf (p : ℝ) : Prop := LucasLehmer.LucasLehmerTest ⌊p⌋₊
+noncomputable abbrev LSeriesOf (f : ℝ → ℂ) (s : ℂ) : ℂ := LSeries (fun n : ℕ => f n) s
+noncomputable abbrev LSeriesTermOf (f : ℝ → ℂ) (s : ℂ) (n : ℝ) : ℂ := LSeries.term (fun n : ℕ => f n) s ⌊n⌋₊
+noncomputable abbrev LSeriesDeltaOf (n : ℝ) : ℂ := LSeries.delta ⌊n⌋₊
+noncomputable abbrev LSeriesLogMulOf (f : ℝ → ℂ) (n : ℝ) : ℂ := LSeries.logMul (fun n : ℕ => f n) ⌊n⌋₊
+abbrev LSeriesSummableOf (f : ℝ → ℂ) (s : ℂ) : Prop := LSeriesSummable (fun n : ℕ => f n) s
+abbrev LSeriesHasSumOf (f : ℝ → ℂ) (s a : ℂ) : Prop := LSeriesHasSum (fun n : ℕ => f n) s a
+noncomputable abbrev dedekindEtaOf (z : ℂ) : ℂ := ModularForm.eta z
+noncomputable abbrev regularizedGaussHGFunOf (a c d z : ℂ) : ℂ := Complex.regularizedGaussHGFun a c d z
+noncomputable abbrev circleAverageOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℂ → E) (c : ℂ) (R : ℝ) : E := Real.circleAverage f c R
+abbrev CircleIntegrableOf {E : Type} [NormedAddCommGroup E] (f : ℂ → E) (c : ℂ) (R : ℝ) : Prop := CircleIntegrable f c R
+noncomputable abbrev circleIntegralOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) (c : ℂ) (R : ℝ) : E := circleIntegral f c R
+open Classical in
+noncomputable abbrev fractionNumOf {K A : Type} [Field K] [CommRing A] [UniqueFactorizationMonoid A] [Algebra A K] [IsFractionRing A K] (x : K) : A := if h : IsDomain A then (haveI := h; IsFractionRing.num A x) else 0
+noncomputable abbrev rclikeOfRealOf {K : Type} [RCLike K] (r : ℝ) (_ : Set K) : K := RCLike.ofReal r
+/-- A ring with a scalar multiplication by the rational numbers (the rational numbers are no type of an article): Mathlib's `Module ℚ A`. -/
+abbrev RatModuleOf (A : Type) [Ring A] : Type := Module ℚ A
+noncomputable abbrev nilpotentExpOf {A : Type} [Ring A] [RatModuleOf A] (a : A) : A := IsNilpotent.exp a
+noncomputable abbrev euclideanDistOf {E : Type} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E] [T2Space E] [Module ℝ E] [ContinuousSMul ℝ E] [FiniteDimensional ℝ E] (x y : E) : ℝ := Euclidean.dist x y
+abbrev euclideanBallOf {E : Type} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E] [T2Space E] [Module ℝ E] [ContinuousSMul ℝ E] [FiniteDimensional ℝ E] (x : E) (r : ℝ) : Set E := Euclidean.ball x r
+abbrev euclideanClosedBallOf {E : Type} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E] [T2Space E] [Module ℝ E] [ContinuousSMul ℝ E] [FiniteDimensional ℝ E] (x : E) (r : ℝ) : Set E := Euclidean.closedBall x r
+noncomputable abbrev cartanEEntryOf (n i j : ℝ) : ℝ := if h : ⌊i⌋₊ < ⌊n⌋₊ ∧ ⌊j⌋₊ < ⌊n⌋₊ then ((CartanMatrix.E ⌊n⌋₊ ⟨⌊i⌋₊, h.1⟩ ⟨⌊j⌋₊, h.2⟩ : ℤ) : ℝ) else 0
+noncomputable abbrev cartanAEntryOf (n i j : ℝ) : ℝ := if h : ⌊i⌋₊ < ⌊n⌋₊ ∧ ⌊j⌋₊ < ⌊n⌋₊ then ((CartanMatrix.A ⌊n⌋₊ ⟨⌊i⌋₊, h.1⟩ ⟨⌊j⌋₊, h.2⟩ : ℤ) : ℝ) else 0
+noncomputable abbrev cartanBEntryOf (n i j : ℝ) : ℝ := if h : ⌊i⌋₊ < ⌊n⌋₊ ∧ ⌊j⌋₊ < ⌊n⌋₊ then ((CartanMatrix.B ⌊n⌋₊ ⟨⌊i⌋₊, h.1⟩ ⟨⌊j⌋₊, h.2⟩ : ℤ) : ℝ) else 0
+noncomputable abbrev cartanCEntryOf (n i j : ℝ) : ℝ := if h : ⌊i⌋₊ < ⌊n⌋₊ ∧ ⌊j⌋₊ < ⌊n⌋₊ then ((CartanMatrix.C ⌊n⌋₊ ⟨⌊i⌋₊, h.1⟩ ⟨⌊j⌋₊, h.2⟩ : ℤ) : ℝ) else 0
+noncomputable abbrev cartanDEntryOf (n i j : ℝ) : ℝ := if h : ⌊i⌋₊ < ⌊n⌋₊ ∧ ⌊j⌋₊ < ⌊n⌋₊ then ((CartanMatrix.D ⌊n⌋₊ ⟨⌊i⌋₊, h.1⟩ ⟨⌊j⌋₊, h.2⟩ : ℤ) : ℝ) else 0
+noncomputable abbrev cartanF4EntryOf (i j : ℝ) : ℝ := if h : ⌊i⌋₊ < 4 ∧ ⌊j⌋₊ < 4 then ((CartanMatrix.F₄ ⟨⌊i⌋₊, h.1⟩ ⟨⌊j⌋₊, h.2⟩ : ℤ) : ℝ) else 0
+noncomputable abbrev cartanG2EntryOf (i j : ℝ) : ℝ := if h : ⌊i⌋₊ < 2 ∧ ⌊j⌋₊ < 2 then ((CartanMatrix.G₂ ⟨⌊i⌋₊, h.1⟩ ⟨⌊j⌋₊, h.2⟩ : ℤ) : ℝ) else 0
+abbrev matrixMapOf {R ι S : Type} (A : SqMatrix ι R) (f : R → S) : SqMatrix ι S := Matrix.map A f
+abbrev squareSubmatrixOf {R ι κ : Type} (A : SqMatrix ι R) (e : κ → ι) : SqMatrix κ R := Matrix.submatrix A e e
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

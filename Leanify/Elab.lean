@@ -905,6 +905,10 @@ def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := d
       -- (and the entries about types built from two types, `Matrix I I R`, at the pairs of
       -- this type with each type bound before it)
       let V := V.pairsAt ((st.tyVars.map (·.2)) ++ [at_ n]) n
+      -- (and the entries about a matrix and a map, with this type as the third for the maps
+      -- read before it)
+      let V := st.tyMaps.foldl (fun (V : Vocab) e =>
+        V.pairMapsAt ((st.tyVars.map (·.2)) ++ [at_ n]) e.2.1 e.2.2 [n]) V
       set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := V }
       pure n
   -- (the properties are those of this binder: another binder of the letter states its own)
@@ -958,6 +962,9 @@ def ensureMaps (t : Ty) : M Unit := do
     (match z with | .tvar _ => true | _ => false)
   let V := before.foldl (fun (V : Vocab) z =>
     V.instancesFor [z, a, b] (V.classesAt classes z ++ V.classesAt classes a ++ V.classesAt classes b)) V
+  -- (a map and a matrix: the entries about a matrix that name a map of its coefficients or of
+  -- its indices, with each other type as the third, `Vocab.pairMapsAt`)
+  let V := V.pairMapsAt classes a b (List.range classes.length)
   set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
 
 /-- A family of maps from `a` to `b` indexed by `i` is read (`Let $(f_i)_{i\in I}$ be a family
@@ -967,7 +974,9 @@ def ensureMapFamily (i a b : Ty) : M Unit := do
   if (← get).tyMaps.any fun e => e.2.1 == Ty.fn i a && e.2.2 == b then return
   -- (a family of maps of a type to itself, `ι → X → X`: the entries about it are written for
   -- two types, the indices and the type, as the entries about the maps between these two)
-  if a == b then ensureMaps (.fn i a)
+  -- (and a family of real functions on a type, `ι → X → ℝ`: the entries about it are written
+  -- for the indices and the type as well, the values being numbers)
+  if a == b || b == .real then ensureMaps (.fn i a)
   let st ← get
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
   let V := st.vocab

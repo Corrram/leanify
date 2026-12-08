@@ -3715,15 +3715,15 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       if ((V.tycons[j]?).map (·.args)) == some [.par 1] && s != .tvar k then
         Elab.ensureMaps (.fn (.tvar k) s)
   -- a notion of the article is said of a type with the structures that it was defined with
-  -- (a statement about the type and the other type of its noun, `an action set $X$ over $G$
-  -- multiply pretransitive of degree $n$`: the other type is `par 1` in it, and what the
-  -- statement needs of that type is what the article bound it with)
-  let others := others.map (Tm.instPars ([.tvar k] ++ (match other with | some s => [s] | none => [])))
+  -- (a word with a number about the type and the type that it is over, `an action set $X$ over
+  -- $G$ of pretransitivity degree $n$`: its constant is at the two types, and the classes that
+  -- it needs of the other type are those that this type was bound with)
+  let others := others.map (Tm.instPars ([.tvar k] ++ other.toList))
   let otherCls : List Ty ← match other with
     | some (.tvar m) => Elab.classesOf m
     | _ => pure []
   for o in others do
-    if let some c := ((V.needsOf o).filter fun c => !V.givesClass at_ c && !V.givesClass otherCls c).head? then
+    if let some c := ((V.needsOf o).filter fun c => !V.givesClass (at_ ++ otherCls) c).head? then
       let cname := ((conOf c).bind fun c => (V.tycons[c]?).map (·.name)).getD w!"structure"
       fail E.finding (w!"a word of this noun phrase is said of a type with the structure `" ++
         cname ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")
@@ -5148,8 +5148,11 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         match b.ty with | .kind n => if b.name == nm then some n else none | _ => none) <|>
       (st0.tyVars.zipIdx.filter fun e => e.1.1 == nm).getLast?.map (·.2)
     let some a := typeNamed x | fail E.finding (w!"the maps of a set of maps are between types that the article binds: " ++ x)
-    let some b := typeNamed y | fail E.finding (w!"the maps of a set of maps are between types that the article binds: " ++ y)
-    let mty : Ty := .fn (.tvar a) (.tvar b)
+    -- (into the real numbers, `a set of maps from $X$ to $\mathbb{R}$`: a set of real functions
+    -- on the type, of which the entries of the one type about such sets are read)
+    let some b := (if y == w!"\\mathbb{R}" then some Ty.real else (typeNamed y).map Ty.tvar)
+      | fail E.finding (w!"the maps of a set of maps are between types that the article binds: " ++ y)
+    let mty : Ty := .fn (.tvar a) b
     Elab.ensureMaps mty
     return ⟨f, .fn mty .prop, none⟩
   -- a family of objects of a noun indexed by the elements of a set of the article (`Let
@@ -5191,10 +5194,13 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       | _ => none
     if let some (f, x, y) := mapFam then
       let some a := typeNamed x | fail E.finding (w!"the maps of a family are between types that the article binds: " ++ x)
-      let some b := typeNamed y | fail E.finding (w!"the maps of a family are between types that the article binds: " ++ y)
-      let mty : Ty := .fn (.tvar a) (.tvar b)
+      -- (into the real numbers, `a family of maps from $X$ to $\mathbb{R}$`: a family of real
+      -- functions on the type, `Elab.ensureMapFamily`)
+      let some b := (if y == w!"\\mathbb{R}" then some Ty.real else (typeNamed y).map Ty.tvar)
+        | fail E.finding (w!"the maps of a family are between types that the article binds: " ++ y)
+      let mty : Ty := .fn (.tvar a) b
       Elab.ensureMaps mty
-      Elab.ensureMapFamily (.tvar n) (.tvar a) (.tvar b)
+      Elab.ensureMapFamily (.tvar n) (.tvar a) b
       return ⟨f, .fn (.tvar n) mty, none⟩
     let some np1 := setOfElems st0.vocab np' | fail E.finding w!"a family is of objects of a noun: Let $(A_i)_{i\\in I}$ be a family of subsets of $X$"
     let b ← nounPhrase1 np1 outer
