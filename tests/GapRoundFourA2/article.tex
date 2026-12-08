@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The continuous functional calculus of the self-adjoint elements, central two-sided actions, multiply pretransitive and preprimitive actions, bounded bilinear maps, invariant sets of flows, and single rows of round four.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of round four: functional calculus, central actions, multiple transitivity, flows}
+
+\begin{lemma}\label{isinvariant}
+Let $T$ be a set and let $X$ be a set. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $X$. Let $A\subseteq X$. If $A$ is invariant under the family $f$, then $A$ is invariant under the family $f$.
+\end{lemma}
+
+\begin{lemma}\label{isforwardinvariant}
+Let $T$ be an ordered additive monoid and let $X$ be a set. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $X$. Let $A\subseteq X$. If $A$ is forward-invariant under the family $f$, then $A$ is forward-invariant under the family $f$.
+\end{lemma}
+
+\begin{lemma}\label{ofscalarssum}
+Let $K$ be a normed field and let $E$ be a normed algebra over $K$. Let $c\colon\mathbb{N}\to K$ be a map and let $x\in E$. Let $y$ be the scalar power series sum of $c$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{spectrumrestrictsrealof}
+Let $A$ be a complex normed algebra and let $a\in A$. If $a$ is spectrally real, then $a$ is spectrally real.
+\end{lemma}
+
+\begin{lemma}\label{quasispectrumrestrictsrealof}
+Let $A$ be a complex normed algebra and let $a\in A$. If $a$ is quasispectrally real, then $a$ is quasispectrally real.
+\end{lemma}
+
+\begin{lemma}\label{ischshtuple}
+Let $M$ be a star monoid and let $a,b,c,d\in M$. If $a$ is chsh-paired to $b$ against $c$ and $d$, then $a$ is chsh-paired to $b$ against $c$ and $d$.
+\end{lemma}
+
+\begin{lemma}\label{iscorner}
+Let $G$ be an additive commutative monoid and let $\sim$ be a relation on $G$. Let $a,b,c,d\in G$. If $a$ is corner-forming beside $b$ towards $c$ and $d$ in $\sim$, then $a$ is corner-forming beside $b$ towards $c$ and $d$ in $\sim$.
+\end{lemma}
+
+\begin{lemma}\label{issrgwith}
+Let $V$ be a finite set and let $G$ be a simple graph on $V$. Let $n,k,l,m\ge0$ be integers. If $G$ is strongly regular of order $n$ of degree $k$ of overlaps $l$ and $m$, then $G$ is strongly regular of order $n$ of degree $k$ of overlaps $l$ and $m$.
+\end{lemma}
+
+\begin{lemma}\label{nonemptydiffeomorphsphere}
+Let $n\ge0$ be an integer and let $M$ be a topological space smoothly recognized as a homotopy sphere of dimension $n$. Let $x\in M$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{deletefar}
+Let $V$ be a finite set and let $G$ be a simple graph on $V$. Let $\mathcal{P}$ be a set of simple graphs on $V$ and let $r\ge0$ be a real number. If $G$ is delete-far from $\mathcal{P}$ by $r$, then $G$ is delete-far from $\mathcal{P}$ by $r$.
+\end{lemma}
+
+\begin{lemma}\label{gram}
+Let $I$ be a set and let $E$ be a real inner product space. Let $(v_i)_{i\in I}$ be a family of elements of $E$. Let $i,j\in I$ and let $y$ be the gram matrix entry of $v$ at $i$ and $j$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{cstarmodule}
+Let $A$ be a unital $C^*$-algebra with a partial order and let $E$ be a Hilbert module over $A$. Let $x\in E$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{pnatpowassoc}
+Let $M$ be a magma with associative positive powers and let $x\in M$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{equivxor}
+Let $X$ be a lawful xor set and let $a\in X$. Let $f$ be the xor translation by $a$. Then $f=f$.
+\end{lemma}
+
+\end{document}

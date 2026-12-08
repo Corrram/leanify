@@ -615,6 +615,23 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
+import Mathlib.GroupTheory.GroupAction.MultiplePrimitivity
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import Mathlib.Dynamics.Flow
+import Mathlib.Analysis.Analytic.OfScalars
+import Mathlib.Algebra.Star.CHSH
+import Mathlib.Combinatorics.SimpleGraph.StronglyRegular
+import Mathlib.Geometry.Manifold.PoincareConjecture
+import Mathlib.Analysis.InnerProductSpace.GramMatrix
+import Mathlib.Analysis.CStarAlgebra.Module.Defs
+import Mathlib.Algebra.Group.PNatPowAssoc
+import Mathlib.Data.LawfulXor.Equiv
+import Mathlib.Algebra.LieRinehartAlgebra.Defs
+import Mathlib.Analysis.InnerProductSpace.Reproducing
 import Mathlib.Algebra.Lie.Basic
 import Mathlib.Algebra.Lie.Weights.Basic
 import Mathlib.Algebra.Lie.Weights.Linear
@@ -3151,6 +3168,48 @@ abbrev HasPrimitiveVectorWithOf {M L R : Type} [CommRing R] [LieRing L] [AddComm
 abbrev IsLieTowerOf (M L K : Type) [LieRing K] [LieRing L] [LieRingModule K L] [AddCommGroup M] [LieRingModule K M] [LieRingModule L M] : Prop := IsLieTower K L M
 abbrev IsGaloisGroupOf (B G A : Type) [CommRing A] [Group G] [Ring B] [Algebra A B] [RingActionOf G B] : Prop := IsGaloisGroup G A B
 abbrev AlgebraIsInvariantOf (B G A : Type) [CommRing A] [Group G] [Ring B] [Algebra A B] [RingActionOf G B] : Prop := Algebra.IsInvariant A B G
+/-- The continuous functional calculus of the self-adjoint elements: Mathlib's class `ContinuousFunctionalCalculus R A p`
+at the predicate `p = IsSelfAdjoint` (the class of the calculus over `ℝ`; its predicate is an `outParam`). -/
+abbrev SelfAdjointCFC (R A : Type) [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A] : Prop := ContinuousFunctionalCalculus R A IsSelfAdjoint
+abbrev SelfAdjointIsometricCFC (R A : Type) [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A] [MetricSpace A] [Algebra R A] : Prop := IsometricContinuousFunctionalCalculus R A IsSelfAdjoint
+abbrev SelfAdjointClosedEmbeddingCFC (R A : Type) [CommSemiring R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [Ring A] [StarRing A] [TopologicalSpace A] [Algebra R A] : Prop := ClosedEmbeddingContinuousFunctionalCalculus R A IsSelfAdjoint
+abbrev SelfAdjointNonUnitalCFC (R A : Type) [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : Prop := NonUnitalContinuousFunctionalCalculus R A IsSelfAdjoint
+abbrev SelfAdjointNonUnitalIsometricCFC (R A : Type) [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A] [MetricSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : Prop := NonUnitalIsometricContinuousFunctionalCalculus R A IsSelfAdjoint
+abbrev SelfAdjointNonUnitalClosedEmbeddingCFC (R A : Type) [CommSemiring R] [Nontrivial R] [StarRing R] [MetricSpace R] [IsTopologicalSemiring R] [ContinuousStar R] [NonUnitalRing A] [StarRing A] [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : Prop := NonUnitalClosedEmbeddingContinuousFunctionalCalculus R A IsSelfAdjoint
+noncomputable abbrev cfcRealOf {A : Type} [Ring A] [StarRing A] [TopologicalSpace A] [Algebra ℝ A] [SelfAdjointCFC ℝ A] (f : ℝ → ℝ) (a : A) : A := cfc f a
+noncomputable abbrev cfcnRealOf {A : Type} [NonUnitalCStarAlgebra A] [SelfAdjointNonUnitalCFC ℝ A] (f : ℝ → ℝ) (a : A) : A := cfcₙ f a
+/-- An action of the opposite of a monoid (a right action), as a class over the monoid itself. -/
+abbrev OpMulAction (M α : Type) [Monoid M] : Type := MulAction Mᵐᵒᵖ α
+/-- An action of the opposite of an additive monoid, as a class over the additive monoid itself. -/
+abbrev OpAddAction (M α : Type) [AddMonoid M] : Type := AddAction Mᵃᵒᵖ α
+abbrev MultiplyPreprimitiveOf (α G : Type) [Group G] [MulAction G α] (n : ℝ) : Prop := MulAction.IsMultiplyPreprimitive G α ⌊n⌋₊
+abbrev AddMultiplyPreprimitiveOf (α G : Type) [AddGroup G] [AddAction G α] (n : ℝ) : Prop := AddAction.IsMultiplyPreprimitive G α ⌊n⌋₊
+abbrev IsBoundedBilinearFamOf (E F G : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G] (f : E → F → G) : Prop := IsBoundedBilinearMap ℝ (fun p : E × F => f p.1 p.2)
+abbrev IsInvariantFamOf {τ α : Type} (ϕ : τ → α → α) (s : Set α) : Prop := IsInvariant ϕ s
+abbrev IsForwardInvariantFamOf {τ α : Type} [Preorder τ] [Zero τ] (ϕ : τ → α → α) (s : Set α) : Prop := IsForwardInvariant ϕ s
+noncomputable abbrev ofScalarsSumOf {E K : Type} [NormedField K] [NormedRing E] [NormedAlgebra K E] (c : ℝ → K) (x : E) : E := FormalMultilinearSeries.ofScalarsSum (fun n : ℕ => c n) x
+abbrev SpectrumRestrictsRealOf {A : Type} [NormedRing A] [NormedAlgebra ℂ A] (a : A) : Prop := SpectrumRestricts a Complex.re
+abbrev QuasispectrumRestrictsRealOf {A : Type} [NormedRing A] [NormedAlgebra ℂ A] (a : A) : Prop := QuasispectrumRestricts a Complex.re
+abbrev IsCHSHTupleOf {R : Type} [Monoid R] [StarMul R] (a b c d : R) : Prop := IsCHSHTuple a b c d
+abbrev IsCornerRelOf {G : Type} [AddCommMonoid G] (r : G → G → Prop) (x₁ y₁ x₂ y₂ : G) : Prop := IsCorner {p : G × G | r p.1 p.2} x₁ y₁ x₂ y₂
+open Classical in
+noncomputable abbrev IsSRGWithOf {V : Type} [Finite V] (G : SimpleGraph V) (n k l m : ℝ) : Prop := letI := Fintype.ofFinite V; G.IsSRGWith ⌊n⌋₊ ⌊k⌋₊ ⌊l⌋₊ ⌊m⌋₊
+abbrev NonemptyDiffeomorphSphereOf (M : Type) [TopologicalSpace M] (n : ℝ) : Prop := ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M ⌊n⌋₊
+open Classical in
+noncomputable abbrev DeleteFarOf {V : Type} [Finite V] (G : SimpleGraph V) (p : Set (SimpleGraph V)) (r : ℝ) : Prop := letI := Fintype.ofFinite V; G.DeleteFar (· ∈ p) r
+noncomputable abbrev gramEntryOf {n E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : n → E) (i j : n) : ℝ := Matrix.gram ℝ v i j
+/-- A complex vector space, as a class of the type alone (a need of a class over another type, whose `needs` are read over that type). -/
+abbrev ComplexModule (E : Type) [AddCommGroup E] : Type := Module ℂ E
+/-- Powers by the positive natural numbers, as a class of the type. -/
+abbrev PNatPow (M : Type) : Type := Pow M ℕ+
+abbrev xorPermOf {α : Type} [Zero α] [XorOp α] [LawfulXor α] (a : α) : α → α := ⇑(Equiv.xor a)
+abbrev HasConicalLimitsOfShapeOf (C J V : Type) [SmallCategory C] [SmallCategory J] [SmallCategory V] [CategoryTheory.MonoidalCategory V] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalLimitsOfShape J V C
+/-- The action of a Lie ring on a commutative ring over which it is a module (the anchor of a Lie-Rinehart pair), as a class of the Lie ring over the ring. -/
+abbrev AnchorAction (A L : Type) [CommRing A] [LieRing L] : Type := LieRingModule L A
+/-- (The property `LieRinehartRing A L` is a part of the statement: a relation of types is read from the structures of the types, `Elab.typeRel`.) -/
+abbrev LieRinehartAlgebraOf (L A R : Type) [CommRing R] [CommRing A] [Algebra R A] [LieRing L] [LieAlgebra R L] [Module A L] [AnchorAction A L] : Prop := ∃ _ : LieRinehartRing A L, LieRinehartAlgebra R A L
+/-- A real Hilbert space of real functions on `X` with continuous point evaluations: Mathlib's `RKHS 𝕜 H X V` at the real numbers as scalars and as values. -/
+abbrev RealRKHS (X H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] : Type := RKHS ℝ H X ℝ
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

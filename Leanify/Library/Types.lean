@@ -5254,7 +5254,28 @@ def classes : List TyCon := [
   { name := w!"nondegenerate configuration", lean := w!"Configuration.Nondegenerate", args := [.par 1], needs := [K0 + 59], prop := true },  -- K0 + 60
   { name := w!"configuration with intersection points", lean := w!"Configuration.HasPoints", args := [.par 1], needs := [K0 + 59], gives := [K0 + 60] },  -- K0 + 61
   { name := w!"configuration with joining lines", lean := w!"Configuration.HasLines", args := [.par 1], needs := [K0 + 59], gives := [K0 + 60] },  -- K0 + 62
-  { name := w!"projective plane", lean := w!"Configuration.ProjectivePlane", args := [.par 1], needs := [K0 + 59], gives := [K0 + 61, K0 + 62] }  -- K0 + 63
+  { name := w!"projective plane", lean := w!"Configuration.ProjectivePlane", args := [.par 1], needs := [K0 + 59], gives := [K0 + 61, K0 + 62] },  -- K0 + 63
+  { name := w!"selfadjoint functional calculus", lean := w!"Leanify.Types.SelfAdjointCFC", args := [.real], needs := [10, 93, 13, 37], prop := true },  -- K0 + 64
+  { name := w!"isometric selfadjoint functional calculus", lean := w!"Leanify.Types.SelfAdjointIsometricCFC", args := [.real], needs := [10, 93, 15, 37], gives := [K0 + 64], prop := true },  -- K0 + 65
+  { name := w!"embedding selfadjoint functional calculus", lean := w!"Leanify.Types.SelfAdjointClosedEmbeddingCFC", args := [.real], needs := [10, 93, 13, 37], gives := [K0 + 64], prop := true },  -- K0 + 66
+  { name := w!"unique functional calculus homomorphisms", lean := w!"ContinuousMap.UniqueHom", args := [.real], needs := [10, 93, 13, 37], prop := true },  -- K0 + 67
+  { name := w!"selfadjoint nonunital functional calculus", lean := w!"Leanify.Types.SelfAdjointNonUnitalCFC", args := [.real], needs := [SegF3.K0 + 1], prop := true },  -- K0 + 68
+  { name := w!"isometric selfadjoint nonunital functional calculus", lean := w!"Leanify.Types.SelfAdjointNonUnitalIsometricCFC", args := [.real], needs := [SegF3.K0 + 1], gives := [K0 + 68], prop := true },  -- K0 + 69
+  { name := w!"embedding selfadjoint nonunital functional calculus", lean := w!"Leanify.Types.SelfAdjointNonUnitalClosedEmbeddingCFC", args := [.real], needs := [SegF3.K0 + 1], gives := [K0 + 68], prop := true },  -- K0 + 70
+  { name := w!"unique nonunital functional calculus homomorphisms", lean := w!"ContinuousMapZero.UniqueHom", args := [.real], needs := [SegF3.K0 + 1], prop := true },  -- K0 + 71
+  { name := w!"opposite group action", lean := w!"Leanify.Types.OpMulAction", args := [.par 1], argNeeds := [4] },  -- K0 + 72
+  { name := w!"central scalar action", lean := w!"IsCentralScalar", args := [.par 1], needs := [178, K0 + 72], argNeeds := [4], prop := true },  -- K0 + 73
+  { name := w!"opposite additive action", lean := w!"Leanify.Types.OpAddAction", args := [.par 1], argNeeds := [167] },  -- K0 + 74
+  { name := w!"central additive action", lean := w!"IsCentralVAdd", args := [.par 1], needs := [SegB1.K0 + 54, K0 + 74], argNeeds := [167], prop := true },  -- K0 + 75
+  { name := w!"complex scalar multiplication", lean := w!"Leanify.Types.ComplexModule", needs := [24] },  -- K0 + 76
+  { name := w!"hilbert module inner product", lean := w!"CStarModule", args := [.par 1], needs := [24, K0 + 76, 35, 25], argNeeds := [SegF3.K0 + 0, 33] },  -- K0 + 77
+  { name := w!"positive power", lean := w!"Leanify.Types.PNatPow" },  -- K0 + 78
+  { name := w!"associative positive power", lean := w!"PNatPowAssoc", needs := [0, K0 + 78], prop := true },  -- K0 + 79
+  { name := w!"xor", lean := w!"XorOp" },  -- K0 + 80
+  { name := w!"lawful xor", lean := w!"LawfulXor", needs := [K0 + 80, 7], prop := true },  -- K0 + 81
+  { name := w!"anchor action", lean := w!"Leanify.Types.AnchorAction", args := [.par 1], needs := [96], argNeeds := [11] },  -- K0 + 82
+  { name := w!"Lie-Rinehart ring", lean := w!"LieRinehartRing", args := [.par 1], needs := [96, 35, K0 + 82], argNeeds := [11], prop := true },  -- K0 + 83
+  { name := w!"reproducing kernel structure", lean := w!"Leanify.Types.RealRKHS", args := [.par 1], needs := [26, 28] }  -- K0 + 84
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -5696,11 +5717,39 @@ def table5 : List (Ty × Codes × Codes × List Ty) := [
   (Q ⟶ Q ⟶ Q ⟶ P ⟶ .par 2 ⟶ .prop, w!"\\operatorname{HasPrimitiveVectorWith}", w!"Leanify.Types.HasPrimitiveVectorWithOf", [cls 11 (.par 2), cls 96 Q, cls 24, clsOver 35 (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 427
   (.prop, w!"\\operatorname{IsLieTower}", w!"Leanify.Types.IsLieTowerOf", [cls 96 (.par 2), cls 96 Q, clsOver (SegB1.K0 + 55) (.par 2) Q, cls 24, clsOver (SegB1.K0 + 55) (.par 2), clsOver (SegB1.K0 + 55) Q]),  -- C0 + 428
   (.prop, w!"\\operatorname{IsGaloisGroup}", w!"Leanify.Types.IsGaloisGroupOf", [cls 11 (.par 2), cls 4 Q, cls 10, clsOver 37 (.par 2), clsOver (K0 + 58) Q]),  -- C0 + 429
-  (.prop, w!"\\operatorname{IsInvariant}", w!"Leanify.Types.AlgebraIsInvariantOf", [cls 11 (.par 2), cls 4 Q, cls 10, clsOver 37 (.par 2), clsOver (K0 + 58) Q])  -- C0 + 430
+  (.prop, w!"\\operatorname{IsInvariant}", w!"Leanify.Types.AlgebraIsInvariantOf", [cls 11 (.par 2), cls 4 Q, cls 10, clsOver 37 (.par 2), clsOver (K0 + 58) Q]),  -- C0 + 430
+  ((.real ⟶ .real) ⟶ P ⟶ P, w!"\\operatorname{cfc}", w!"Leanify.Types.cfcRealOf", [cls 10, cls 93, cls 13, clsOver 37 .real, clsR (K0 + 64)]),  -- C0 + 431
+  ((.real ⟶ .real) ⟶ P ⟶ P, w!"\\operatorname{cfc_n}", w!"Leanify.Types.cfcnRealOf", [cls (SegF3.K0 + 1), clsR (K0 + 68)]),  -- C0 + 432
+  (.real ⟶ .prop, w!"\\operatorname{IsMultiplyPreprimitive}", w!"Leanify.Types.MultiplyPreprimitiveOf", [cls 4 Q, clsOver 178 Q]),  -- C0 + 433
+  (.real ⟶ .prop, w!"\\operatorname{IsMultiplyPreprimitive}", w!"Leanify.Types.AddMultiplyPreprimitiveOf", [cls 168 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 434
+  ((P ⟶ (Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{IsBoundedBilinearMap}", w!"Leanify.Types.IsBoundedBilinearFamOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q, cls 26 (.par 2), clsR 27 (.par 2)]),  -- C0 + 435
+  ((P ⟶ (Q ⟶ Q)) ⟶ SQ ⟶ .prop, w!"\\operatorname{IsInvariant}", w!"Leanify.Types.IsInvariantFamOf", []),  -- C0 + 436
+  ((P ⟶ (Q ⟶ Q)) ⟶ SQ ⟶ .prop, w!"\\operatorname{IsForwardInvariant}", w!"Leanify.Types.IsForwardInvariantFamOf", [cls 32, cls 7]),  -- C0 + 437
+  ((.real ⟶ Q) ⟶ P ⟶ P, w!"\\operatorname{ofScalarsSum}", w!"Leanify.Types.ofScalarsSumOf", [cls 39 Q, cls 91, clsOver 92 Q]),  -- C0 + 438
+  (P ⟶ .prop, w!"\\operatorname{SpectrumRestricts}", w!"Leanify.Types.SpectrumRestrictsRealOf", [cls 91, clsOver 92 C]),  -- C0 + 439
+  (P ⟶ .prop, w!"\\operatorname{QuasispectrumRestricts}", w!"Leanify.Types.QuasispectrumRestrictsRealOf", [cls 91, clsOver 92 C]),  -- C0 + 440
+  (P ⟶ P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{IsCHSHTuple}", w!"Leanify.Types.IsCHSHTupleOf", [cls 3, cls (SegB1.K0 + 51)]),  -- C0 + 441
+  (RP ⟶ P ⟶ P ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{IsCorner}", w!"Leanify.Types.IsCornerRelOf", [cls 169]),  -- C0 + 442
+  (GR ⟶ .real ⟶ .real ⟶ .real ⟶ .real ⟶ .prop, w!"\\operatorname{IsSRGWith}", w!"Leanify.Types.IsSRGWithOf", [cls 21]),  -- C0 + 443
+  (.real ⟶ .prop, w!"\\operatorname{NonemptyDiffeomorphSphere}", w!"Leanify.Types.NonemptyDiffeomorphSphereOf", [cls 13]),  -- C0 + 444
+  (GR ⟶ (GR ⟶ .prop) ⟶ .real ⟶ .prop, w!"\\operatorname{DeleteFar}", w!"Leanify.Types.DeleteFarOf", [cls 21]),  -- C0 + 445
+  (PQ ⟶ P ⟶ P ⟶ .real, w!"\\operatorname{gram}", w!"Leanify.Types.gramEntryOf", [cls 26 Q, clsR 28 Q]),  -- C0 + 446
+  (P ⟶ (P ⟶ P), w!"\\operatorname{xor}", w!"Leanify.Types.xorPermOf", [cls 7, cls (K0 + 80), cls (K0 + 81)]),  -- C0 + 447
+  (.prop, w!"\\operatorname{HasConicalLimitsOfShape}", w!"Leanify.Types.HasConicalLimitsOfShapeOf", [cls (SegA4.K0 + 3), cls (SegA4.K0 + 3) Q, cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 7) (.par 2), clsOver (16 + K0) (.par 2)]),  -- C0 + 448
+  (.prop, w!"\\operatorname{LieRinehartAlgebra}", w!"Leanify.Types.LieRinehartAlgebraOf", [cls 11 (.par 2), cls 11 Q, clsOver 37 (.par 2) Q, cls 96, clsOver 97 (.par 2), clsOver 35 Q, clsOver (K0 + 82) Q])  -- C0 + 449
 ]
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kindOf phrase!"real topological star algebra" phrase!"real topological star algebras" [cls 10, cls 93, cls 13, clsOver 37 .real] "a star ring with a topology that is an algebra over the real numbers (Mathlib `Ring`, `StarRing`, `TopologicalSpace`, `Algebra ℝ`)",
+  kindOf phrase!"real metric star algebra" phrase!"real metric star algebras" [cls 10, cls 93, cls 15, clsOver 37 .real] "a star ring with a distance that is an algebra over the real numbers (Mathlib `Ring`, `StarRing`, `MetricSpace`, `Algebra ℝ`)",
+  kindOver phrase!"central two-sided action set" phrase!"central two-sided action sets" [clsOver 178 Q, clsOver (K0 + 72) Q, clsOver (K0 + 73) Q] "over a group `G` of the article: a set with an action of `G` and an action of its opposite (a right action) that agree, `op g • x = g • x` (Mathlib `MulAction G X`, `MulAction Gᵐᵒᵖ X`, `IsCentralScalar G X`)",
+  kindOver phrase!"central two-sided additive action set" phrase!"central two-sided additive action sets" [clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 74) Q, clsOver (K0 + 75) Q] "over an additive monoid `G` of the article: a set with an additive action of `G` and one of its opposite that agree, `op g +ᵥ x = g +ᵥ x` (Mathlib `AddAction G X`, `AddAction Gᵃᵒᵖ X`, `IsCentralVAdd G X`)",
+  kindOver phrase!"hilbert module" phrase!"hilbert modules" [cls 24, cls (K0 + 76), cls 25, clsOver 35 Q, clsOver (K0 + 77) Q] "over a unital C*-algebra `A` of the article with a partial order: a complex vector space that is a module over `A`, with a norm and an `A`-valued inner product that is linear in the second argument, positive definite and hermitian, the norm being `√‖⟪x, x⟫‖` (Mathlib `CStarModule A E`)",
+  kind phrase!"magma with associative positive powers" phrase!"magmas with associative positive powers" [0, K0 + 78, K0 + 79] "a type with a multiplication and powers by the positive natural numbers with `x ^ (k + n) = x ^ k * x ^ n` and `x ^ 1 = x` (Mathlib `Mul`, `Pow M ℕ+`, `PNatPowAssoc`)",
+  kind phrase!"lawful xor set" phrase!"lawful xor sets" [7, K0 + 80, K0 + 81] "a type with a zero and an operation `^^^` that is associative and commutative with `a ^^^ a = 0` and `a ^^^ 0 = a` (Mathlib `XorOp`, `Zero`, `LawfulXor`)",
+  kindOver phrase!"lie-rinehart ring" phrase!"lie-rinehart rings" [cls 96, clsOver 35 Q, clsOver (K0 + 82) Q, clsOver (K0 + 83) Q] "over a commutative ring `A` of the article: a Lie ring `L` that is a module over `A` and acts on `A` (`A` is a Lie ring module over `L`), with `⁅a • x, b⁆ = a * ⁅x, b⁆` and the Leibniz rules `⁅x, a * b⁆ = a • ⁅x, b⁆ + ⁅x, a⁆ * b`, `⁅x, a • y⁆ = a • ⁅x, y⁆ + ⁅x, a⁆ • y` (Mathlib `LieRinehartRing A L`)",
+  kindOver phrase!"real reproducing kernel space" phrase!"real reproducing kernel spaces" [cls 26, clsR 28, clsOver (K0 + 84) Q] "over a set `X` of the article: a real inner product space with a continuous linear injection into the real functions on `X`, so that the evaluations at the points are continuous (Mathlib `RKHS ℝ H X ℝ`, the class at real scalars and real values)",
   kindOver phrase!"left-cancellative additive action set" phrase!"left-cancellative additive action sets" [clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 50) Q] "over an additive monoid `G` of the article: `g +ᵥ x = g +ᵥ y` only for `x = y` (Mathlib `IsLeftCancelVAdd G X`)",
   kindOver phrase!"cancellative additive action set" phrase!"cancellative additive action sets" [clsOver (SegB1.K0 + 54) Q, clsOver (K0 + 51) Q] "over an additive monoid `G` of the article: `g +ᵥ x = g +ᵥ y` only for `x = y`, and `g +ᵥ x = h +ᵥ x` only for `g = h` (Mathlib `IsCancelVAdd G X`)",
   kindOver phrase!"semigroup act" phrase!"semigroup acts" [clsOver (K0 + 52) Q] "over a semigroup `S` of the article: a set with an action `s • x` of `S`, `(s t) • x = s • (t • x)` (Mathlib `SemigroupAction S X`)",
@@ -5739,6 +5788,34 @@ def kinds : List Noun := [
 ]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
+  { phrase := phrase!"with selfadjoint functional calculus", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 64))),
+    doc := "of a real topological star algebra: every self-adjoint element `a` has a continuous functional calculus over the real numbers, a continuous injective star homomorphism from the continuous real functions on its spectrum that takes the identity to `a` (Mathlib `ContinuousFunctionalCalculus ℝ A IsSelfAdjoint`, the class at its standard predicate over `ℝ`)" },
+  { phrase := phrase!"with isometric selfadjoint functional calculus", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 65))),
+    doc := "of a real metric star algebra: it has the continuous functional calculus of the self-adjoint elements, and the calculus of each is an isometry (Mathlib `IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint`)" },
+  { phrase := phrase!"with embedding selfadjoint functional calculus", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 66))),
+    doc := "of a real topological star algebra: it has the continuous functional calculus of the self-adjoint elements, and the calculus of each is a closed embedding (Mathlib `ClosedEmbeddingContinuousFunctionalCalculus ℝ A IsSelfAdjoint`)" },
+  { phrase := phrase!"with unique functional calculus homomorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 67))),
+    doc := "of a real topological star algebra: two continuous star homomorphisms from the continuous real functions on a compact set of real numbers that agree at the identity are equal (Mathlib `ContinuousMap.UniqueHom ℝ A`)" },
+  { phrase := phrase!"with selfadjoint nonunital functional calculus", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 68))),
+    doc := "of a non-unital C*-algebra: every self-adjoint element has a non-unital continuous functional calculus over the real numbers, from the continuous real functions on its quasispectrum that vanish at `0` (Mathlib `NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint`)" },
+  { phrase := phrase!"with isometric selfadjoint nonunital functional calculus", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 69))),
+    doc := "of a non-unital C*-algebra: the non-unital calculus of each self-adjoint element is an isometry (Mathlib `NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint`)" },
+  { phrase := phrase!"with embedding selfadjoint nonunital functional calculus", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 70))),
+    doc := "of a non-unital C*-algebra: the non-unital calculus of each self-adjoint element is a closed embedding (Mathlib `NonUnitalClosedEmbeddingContinuousFunctionalCalculus ℝ A IsSelfAdjoint`)" },
+  { phrase := phrase!"with unique nonunital functional calculus homomorphisms", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 71))),
+    doc := "of a non-unital C*-algebra: two continuous non-unital star homomorphisms from the continuous real functions vanishing at `0` on a compact set that agree at the identity are equal (Mathlib `ContinuousMapZero.UniqueHom ℝ A`)" },
+  kindNum phrase!"multiply pretransitive of degree $v$" (.app (.constAt (C0 + 23) [P, Q]) (.loc 1))
+    "of a set with an action of a group `G` of the article and a number `n`: the group acts transitively on the injective `n`-tuples of points (Mathlib `MulAction.IsMultiplyPretransitive G α n`)",
+  kindNum phrase!"multiply preprimitive of degree $v$" (.app (.constAt (C0 + 433) [P, Q]) (.loc 1))
+    "of a set with an action of a group `G` of the article and a number `n`: the action is `n`-pretransitive, and the subgroup fixing a set of `n - 1` points acts preprimitively on the rest (Mathlib `MulAction.IsMultiplyPreprimitive G α n`)",
+  kindNum phrase!"additively multiply preprimitive of degree $v$" (.app (.constAt (C0 + 434) [P, Q]) (.loc 1))
+    "of a set with an additive action of an additive group `G` of the article and a number `n`: the action is `n`-pretransitive, and the subgroup fixing a set of `n - 1` points acts preprimitively on the rest (Mathlib `AddAction.IsMultiplyPreprimitive G α n`)",
+  kindNum phrase!"smoothly recognized as a homotopy sphere of dimension $v$" (.app (.constAt (C0 + 444) [P]) (.loc 1))
+    "of a topological space and a number `n`: with every structure of a smooth manifold of dimension `n` with which it is homotopy equivalent to the `n`-sphere, it is diffeomorphic to the `n`-sphere (Mathlib `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`)",
+  { phrase := phrase!"with a partial order", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls 33)),
+    doc := "of a type with other structure: it has a partial order too, of which nothing is asked (Mathlib `PartialOrder`)" },
+  kindRel phrase!"conically complete for the shape $v$" (C0 + 448) "of an enriched ordinary category over a monoidal category `V` and a category `J`: every diagram of shape `J` has a conical limit (Mathlib `CategoryTheory.Enriched.HasConicalLimitsOfShape J V C`)" true,
+  kindRel phrase!"lie-rinehart-linear through $v$" (C0 + 449) "of a Lie algebra `L` over a commutative ring `R` that is a Lie-Rinehart ring over a commutative algebra `A` over `R`, said of `L` about `A`: `L` is a Lie-Rinehart ring over `A`, the scalars of `R` act on `L` through `A`, and the action of `L` on `A` is `R`-linear (Mathlib `LieRinehartRing A L` and `LieRinehartAlgebra R A L`)" true,
   { phrase := phrase!"countably generated up to countability of $v$", prenominal := false, ty := .kind 0,
     pred := .lam (.kind 1) .tt (.lam (.kind 0) .tt (.app (.constAt (C0 + 321) [P, Q]) (.lam Q .tt .tt))),
     doc := "of a measurable space, said of it about another set: the set is countable or the measurable space is countably generated (Mathlib `MeasurableSpace.CountableOrCountablyGenerated α β`, said of `β` about `α`)" },
@@ -5867,6 +5944,33 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"jointly bounded bilinear", prenominal := true, ty := P ⟶ (Q ⟶ .par 2),
+    pred := close <| lamT (P ⟶ (Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 435) [P, Q, .par 2])) f,
+    doc := "of a map of two arguments between real normed spaces, a family of maps: as a map of the pair of its arguments it is linear in each and `‖f (x, y)‖ ≤ C ‖x‖ ‖y‖` for some `C` (Mathlib `IsBoundedBilinearMap ℝ`, over the real numbers)" },
+  { phrase := phrase!"invariant under the family $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT (P ⟶ (Q ⟶ Q)) (fun _ => tt) fun f => lamT SQ (fun _ => tt) fun s => kk2 (C0 + 436) f s,
+    doc := "of a set and a family of maps of its type to itself (a flow): every map of the family takes the set into itself (Mathlib `IsInvariant`)" },
+  { phrase := phrase!"forward-invariant under the family $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT (P ⟶ (Q ⟶ Q)) (fun _ => tt) fun f => lamT SQ (fun _ => tt) fun s => kk2 (C0 + 437) f s,
+    doc := "of a set and a family of maps of its type to itself indexed by a preordered type with zero: every map of an index `t ≥ 0` takes the set into itself (Mathlib `IsForwardInvariant`)" },
+  { phrase := phrase!"spectrally real", prenominal := true, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun a => k1 (C0 + 439) a,
+    doc := "of an element of a complex normed algebra: its complex spectrum consists of real numbers and is the real spectrum: the spectrum restricts along the real part (Mathlib `SpectrumRestricts a Complex.re`, the relation at the real numbers in the complex numbers)" },
+  { phrase := phrase!"quasispectrally real", prenominal := true, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun a => k1 (C0 + 440) a,
+    doc := "of an element of a complex normed algebra: its complex quasispectrum consists of real numbers and is the real quasispectrum (Mathlib `QuasispectrumRestricts a Complex.re`, the relation at the real numbers in the complex numbers)" },
+  { phrase := phrase!"chsh-paired to $v$ against $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun x => lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun z => lamT P (fun _ => tt) fun a => app (app (k2 (C0 + 441) a x) y) z,
+    doc := "of four elements `A₀`, `A₁`, `B₀`, `B₁` of a star monoid, said of the first: each is a self-adjoint involution and each of the first two commutes with each of the last two (Mathlib `IsCHSHTuple`)" },
+  { phrase := phrase!"corner-forming beside $v$ towards $v$ and $v$ in $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT P (fun _ => tt) fun z => lamT P (fun _ => tt) fun w => lamT RP (fun _ => tt) fun r => lamT P (fun _ => tt) fun x => app (app (app (k2 (C0 + 442) r x) y) z) w,
+    doc := "of elements `x₁`, `y₁`, `x₂`, `y₂` of an additive commutative monoid and a set of pairs given as a relation, said of `x₁`: the pairs `(x₁, y₁)`, `(x₁, y₂)`, `(x₂, y₁)` are in the set and `x₁ + y₂ = x₂ + y₁` (Mathlib `IsCorner`)" },
+  { phrase := phrase!"strongly regular of order $v$ of degree $v$ of overlaps $v$ and $v$", prenominal := false, ty := GR,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT .real (fun _ => tt) fun d => lamT .real (fun _ => tt) fun l => lamT .real (fun _ => tt) fun m => lamT GR (fun _ => tt) fun g => app (app (app (k2 (C0 + 443) g n) d) l) m,
+    doc := "of a simple graph on a finite type and natural numbers `n`, `k`, `l`, `m`: it has `n` vertices, is regular of degree `k`, two adjacent vertices have `l` common neighbours and two distinct vertices that are not adjacent have `m` (Mathlib `SimpleGraph.IsSRGWith`)" },
+  { phrase := phrase!"delete-far from $v$ by $v$", prenominal := false, ty := GR,
+    pred := close <| lamT (GR ⟶ .prop) (fun _ => tt) fun p => lamT .real (fun _ => tt) fun r => lamT GR (fun _ => tt) fun g => app (k2 (C0 + 445) g p) r,
+    doc := "of a simple graph on a finite type, a set of graphs on it (a property of graphs) and a real number `r`: every set of edges whose deletion gives a graph of the set has at least `r` elements (Mathlib `SimpleGraph.DeleteFar`)" },
   { phrase := phrase!"scalar-regular on $v$", prenominal := false, ty := Q,
     pred := close <| lamT (SP) (fun _ => tt) fun m => lamT (Q) (fun _ => tt) fun a => app2 (lift (.constAt (C0 + 371) [Q, P])) a m,
     doc := "of an element `c` of a ring and a module over it, named as the whole set of its elements: multiplication by `c` is injective on the module (Mathlib `IsSMulRegular M c`)" },
@@ -6444,6 +6548,16 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"functional calculus value of $v$ at $v$", ty := (.real ⟶ .real) ⟶ P ⟶ P, value := .constAt (C0 + 431) [P],
+    doc := "of a real function and an element of a real topological star algebra with selfadjoint functional calculus: the function applied to the element by the continuous functional calculus, `0` where the element is not self-adjoint or the function is not continuous on its spectrum (Mathlib `cfc`, over the real numbers)" },
+  { name := phrase!"nonunital functional calculus value of $v$ at $v$", ty := (.real ⟶ .real) ⟶ P ⟶ P, value := .constAt (C0 + 432) [P],
+    doc := "of a real function and an element of a non-unital C*-algebra with selfadjoint nonunital functional calculus: the function applied to the element by the non-unital continuous functional calculus, `0` where the element is not self-adjoint or the function is not continuous on its quasispectrum or does not vanish at `0` (Mathlib `cfcₙ`, over the real numbers)" },
+  { name := phrase!"scalar power series sum of $v$ at $v$", ty := (.real ⟶ Q) ⟶ P ⟶ P, value := .constAt (C0 + 438) [P, Q],
+    doc := "of a sequence of scalars and an element of a normed algebra over a normed field: the sum of the series `∑ c n • x ^ n`, `0` outside the radius of convergence (Mathlib `FormalMultilinearSeries.ofScalarsSum`, in a normed algebra)" },
+  { name := phrase!"gram matrix entry of $v$ at $v$ and $v$", ty := PQ ⟶ P ⟶ P ⟶ .real, value := .constAt (C0 + 446) [P, Q],
+    doc := "of a family of vectors of a real inner product space and two indices: the entry of the Gram matrix of the family, the inner product of the two vectors (Mathlib `Matrix.gram ℝ`, by its entries)" },
+  { name := phrase!"xor translation by $v$", ty := P ⟶ (P ⟶ P), value := .constAt (C0 + 447) [P],
+    doc := "of an element of a lawful xor set: the map `b ↦ a ^^^ b`, a permutation that is its own inverse (Mathlib `Equiv.xor`, as a map)" },
   { name := phrase!"localization inverse of $v$ in $v$", ty := Q ⟶ SP ⟶ P, value := close <| lamT (Q) (fun _ => tt) fun x => lamT (SP) (fun _ => tt) fun _s => app (lift (.constAt (C0 + 330) [Q, P])) x,
     doc := "of an element `x` of a commutative ring and a commutative algebra over it that is its localization away from `x`, named as the whole set of its elements: the inverse `1 / x` in the algebra; `0` where the algebra is not that localization (Mathlib `IsLocalization.Away.invSelf`, with the class that it takes)" },
   { name := phrase!"localization power of $v$ in $v$ with exponent $v$", ty := Q ⟶ SP ⟶ .real ⟶ P, value := close <| lamT (Q) (fun _ => tt) fun x => lamT (SP) (fun _ => tt) fun _s => lamT (.real) (fun _ => tt) fun m => app2 (lift (.constAt (C0 + 331) [Q, P])) x m,

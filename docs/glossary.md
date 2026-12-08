@@ -2618,6 +2618,15 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | normed space | over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`) |
 | normalized gcd domain | a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`) |
 | normalized unique factorization domain | a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`) |
+| real topological star algebra | a star ring with a topology that is an algebra over the real numbers (Mathlib `Ring`, `StarRing`, `TopologicalSpace`, `Algebra ℝ`) |
+| real metric star algebra | a star ring with a distance that is an algebra over the real numbers (Mathlib `Ring`, `StarRing`, `MetricSpace`, `Algebra ℝ`) |
+| central two-sided action set | over a group `G` of the article: a set with an action of `G` and an action of its opposite (a right action) that agree, `op g • x = g • x` (Mathlib `MulAction G X`, `MulAction Gᵐᵒᵖ X`, `IsCentralScalar G X`) |
+| central two-sided additive action set | over an additive monoid `G` of the article: a set with an additive action of `G` and one of its opposite that agree, `op g +ᵥ x = g +ᵥ x` (Mathlib `AddAction G X`, `AddAction Gᵃᵒᵖ X`, `IsCentralVAdd G X`) |
+| hilbert module | over a unital C*-algebra `A` of the article with a partial order: a complex vector space that is a module over `A`, with a norm and an `A`-valued inner product that is linear in the second argument, positive definite and hermitian, the norm being `√‖⟪x, x⟫‖` (Mathlib `CStarModule A E`) |
+| magma with associative positive powers | a type with a multiplication and powers by the positive natural numbers with `x ^ (k + n) = x ^ k * x ^ n` and `x ^ 1 = x` (Mathlib `Mul`, `Pow M ℕ+`, `PNatPowAssoc`) |
+| lawful xor set | a type with a zero and an operation `^^^` that is associative and commutative with `a ^^^ a = 0` and `a ^^^ 0 = a` (Mathlib `XorOp`, `Zero`, `LawfulXor`) |
+| lie-rinehart ring | over a commutative ring `A` of the article: a Lie ring `L` that is a module over `A` and acts on `A` (`A` is a Lie ring module over `L`), with `⁅a • x, b⁆ = a * ⁅x, b⁆` and the Leibniz rules `⁅x, a * b⁆ = a • ⁅x, b⁆ + ⁅x, a⁆ * b`, `⁅x, a • y⁆ = a • ⁅x, y⁆ + ⁅x, a⁆ • y` (Mathlib `LieRinehartRing A L`) |
+| real reproducing kernel space | over a set `X` of the article: a real inner product space with a continuous linear injection into the real functions on `X`, so that the evaluations at the points are continuous (Mathlib `RKHS ℝ H X ℝ`, the class at real scalars and real values) |
 | left-cancellative additive action set | over an additive monoid `G` of the article: `g +ᵥ x = g +ᵥ y` only for `x = y` (Mathlib `IsLeftCancelVAdd G X`) |
 | cancellative additive action set | over an additive monoid `G` of the article: `g +ᵥ x = g +ᵥ y` only for `x = y`, and `g +ᵥ x = h +ᵥ x` only for `g = h` (Mathlib `IsCancelVAdd G X`) |
 | semigroup act | over a semigroup `S` of the article: a set with an action `s • x` of `S`, `(s t) • x = s • (t • x)` (Mathlib `SemigroupAction S X`) |
@@ -3218,6 +3227,21 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | with continuous star | of a type with a star and a topology: `x ↦ x⋆` is continuous (Mathlib `ContinuousStar`) |
 | compatible through $x$ | of a module over a commutative ring and over an algebra over it: the scalars of the ring act through the algebra, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`) |
 | of commuting scalars over $x$ | of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`) |
+| with selfadjoint functional calculus | of a real topological star algebra: every self-adjoint element `a` has a continuous functional calculus over the real numbers, a continuous injective star homomorphism from the continuous real functions on its spectrum that takes the identity to `a` (Mathlib `ContinuousFunctionalCalculus ℝ A IsSelfAdjoint`, the class at its standard predicate over `ℝ`) |
+| with isometric selfadjoint functional calculus | of a real metric star algebra: it has the continuous functional calculus of the self-adjoint elements, and the calculus of each is an isometry (Mathlib `IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint`) |
+| with embedding selfadjoint functional calculus | of a real topological star algebra: it has the continuous functional calculus of the self-adjoint elements, and the calculus of each is a closed embedding (Mathlib `ClosedEmbeddingContinuousFunctionalCalculus ℝ A IsSelfAdjoint`) |
+| with unique functional calculus homomorphisms | of a real topological star algebra: two continuous star homomorphisms from the continuous real functions on a compact set of real numbers that agree at the identity are equal (Mathlib `ContinuousMap.UniqueHom ℝ A`) |
+| with selfadjoint nonunital functional calculus | of a non-unital C*-algebra: every self-adjoint element has a non-unital continuous functional calculus over the real numbers, from the continuous real functions on its quasispectrum that vanish at `0` (Mathlib `NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint`) |
+| with isometric selfadjoint nonunital functional calculus | of a non-unital C*-algebra: the non-unital calculus of each self-adjoint element is an isometry (Mathlib `NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint`) |
+| with embedding selfadjoint nonunital functional calculus | of a non-unital C*-algebra: the non-unital calculus of each self-adjoint element is a closed embedding (Mathlib `NonUnitalClosedEmbeddingContinuousFunctionalCalculus ℝ A IsSelfAdjoint`) |
+| with unique nonunital functional calculus homomorphisms | of a non-unital C*-algebra: two continuous non-unital star homomorphisms from the continuous real functions vanishing at `0` on a compact set that agree at the identity are equal (Mathlib `ContinuousMapZero.UniqueHom ℝ A`) |
+| multiply pretransitive of degree $x$ | of a set with an action of a group `G` of the article and a number `n`: the group acts transitively on the injective `n`-tuples of points (Mathlib `MulAction.IsMultiplyPretransitive G α n`) |
+| multiply preprimitive of degree $x$ | of a set with an action of a group `G` of the article and a number `n`: the action is `n`-pretransitive, and the subgroup fixing a set of `n - 1` points acts preprimitively on the rest (Mathlib `MulAction.IsMultiplyPreprimitive G α n`) |
+| additively multiply preprimitive of degree $x$ | of a set with an additive action of an additive group `G` of the article and a number `n`: the action is `n`-pretransitive, and the subgroup fixing a set of `n - 1` points acts preprimitively on the rest (Mathlib `AddAction.IsMultiplyPreprimitive G α n`) |
+| smoothly recognized as a homotopy sphere of dimension $x$ | of a topological space and a number `n`: with every structure of a smooth manifold of dimension `n` with which it is homotopy equivalent to the `n`-sphere, it is diffeomorphic to the `n`-sphere (Mathlib `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`) |
+| with a partial order | of a type with other structure: it has a partial order too, of which nothing is asked (Mathlib `PartialOrder`) |
+| conically complete for the shape $x$ | of an enriched ordinary category over a monoidal category `V` and a category `J`: every diagram of shape `J` has a conical limit (Mathlib `CategoryTheory.Enriched.HasConicalLimitsOfShape J V C`) |
+| lie-rinehart-linear through $x$ | of a Lie algebra `L` over a commutative ring `R` that is a Lie-Rinehart ring over a commutative algebra `A` over `R`, said of `L` about `A`: `L` is a Lie-Rinehart ring over `A`, the scalars of `R` act on `L` through `A`, and the action of `L` on `A` is `R`-linear (Mathlib `LieRinehartRing A L` and `LieRinehartAlgebra R A L`) |
 | countably generated up to countability of $x$ | of a measurable space, said of it about another set: the set is countable or the measurable space is countably generated (Mathlib `MeasurableSpace.CountableOrCountablyGenerated α β`, said of `β` about `α`) |
 | bracket-linear under $x$ | of a module `M` over a commutative ring `R` that is a Lie ring module over a Lie algebra `L` over `R`, said of `M` about `L`: the bracket is linear over `R` in both arguments, `⁅t • x, m⁆ = t • ⁅x, m⁆` and `⁅x, t • m⁆ = t • ⁅x, m⁆` (Mathlib `LieModule R L M`) |
 | lie-triangularizable under $x$ | `Lie-triangularizable`, of a module `M` over a commutative ring `R` that is a Lie ring module over a Lie algebra `L` over `R`, said of `M` about `L`: the bracket is linear over `R` and the generalized eigenspaces of every `⁅x, ·⁆` span `M` (Mathlib `LieModule.IsTriangularizable R L M`, with `LieModule R L M`) |
@@ -3990,6 +4014,15 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| jointly bounded bilinear | α → β → γ | of a map of two arguments between real normed spaces, a family of maps: as a map of the pair of its arguments it is linear in each and `‖f (x, y)‖ ≤ C ‖x‖ ‖y‖` for some `C` (Mathlib `IsBoundedBilinearMap ℝ`, over the real numbers) |
+| invariant under the family $x$ | β → Prop | of a set and a family of maps of its type to itself (a flow): every map of the family takes the set into itself (Mathlib `IsInvariant`) |
+| forward-invariant under the family $x$ | β → Prop | of a set and a family of maps of its type to itself indexed by a preordered type with zero: every map of an index `t ≥ 0` takes the set into itself (Mathlib `IsForwardInvariant`) |
+| spectrally real | α | of an element of a complex normed algebra: its complex spectrum consists of real numbers and is the real spectrum: the spectrum restricts along the real part (Mathlib `SpectrumRestricts a Complex.re`, the relation at the real numbers in the complex numbers) |
+| quasispectrally real | α | of an element of a complex normed algebra: its complex quasispectrum consists of real numbers and is the real quasispectrum (Mathlib `QuasispectrumRestricts a Complex.re`, the relation at the real numbers in the complex numbers) |
+| chsh-paired to $x$ against $a$ and $b$ | α | of four elements `A₀`, `A₁`, `B₀`, `B₁` of a star monoid, said of the first: each is a self-adjoint involution and each of the first two commutes with each of the last two (Mathlib `IsCHSHTuple`) |
+| corner-forming beside $x$ towards $a$ and $b$ in $c$ | α | of elements `x₁`, `y₁`, `x₂`, `y₂` of an additive commutative monoid and a set of pairs given as a relation, said of `x₁`: the pairs `(x₁, y₁)`, `(x₁, y₂)`, `(x₂, y₁)` are in the set and `x₁ + y₂ = x₂ + y₁` (Mathlib `IsCorner`) |
+| strongly regular of order $x$ of degree $a$ of overlaps $b$ and $c$ | SimpleGraph α | of a simple graph on a finite type and natural numbers `n`, `k`, `l`, `m`: it has `n` vertices, is regular of degree `k`, two adjacent vertices have `l` common neighbours and two distinct vertices that are not adjacent have `m` (Mathlib `SimpleGraph.IsSRGWith`) |
+| delete-far from $x$ by $a$ | SimpleGraph α | of a simple graph on a finite type, a set of graphs on it (a property of graphs) and a real number `r`: every set of edges whose deletion gives a graph of the set has at least `r` elements (Mathlib `SimpleGraph.DeleteFar`) |
 | scalar-regular on $x$ | β | of an element `c` of a ring and a module over it, named as the whole set of its elements: multiplication by `c` is injective on the module (Mathlib `IsSMulRegular M c`) |
 | annihilating on $x$ | β | of an element `a` of a ring and a module over it, named as the whole set of its elements: `a • x = 0` for every `x` of the module (Mathlib `Module.IsTorsionBy R M a`) |
 | jointly annihilating on $x$ | β → Prop | of a subset `S` of a ring and a module over it, named as the whole set of its elements: `a • x = 0` for every `a` of `S` and every `x` of the module (Mathlib `Module.IsTorsionBySet R M S`) |
@@ -4555,6 +4588,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| functional calculus value of $a$ at $b$ | (ℝ → ℝ) → α → α | of a real function and an element of a real topological star algebra with selfadjoint functional calculus: the function applied to the element by the continuous functional calculus, `0` where the element is not self-adjoint or the function is not continuous on its spectrum (Mathlib `cfc`, over the real numbers) |
+| nonunital functional calculus value of $a$ at $b$ | (ℝ → ℝ) → α → α | of a real function and an element of a non-unital C*-algebra with selfadjoint nonunital functional calculus: the function applied to the element by the non-unital continuous functional calculus, `0` where the element is not self-adjoint or the function is not continuous on its quasispectrum or does not vanish at `0` (Mathlib `cfcₙ`, over the real numbers) |
+| scalar power series sum of $a$ at $b$ | (ℝ → β) → α → α | of a sequence of scalars and an element of a normed algebra over a normed field: the sum of the series `∑ c n • x ^ n`, `0` outside the radius of convergence (Mathlib `FormalMultilinearSeries.ofScalarsSum`, in a normed algebra) |
+| gram matrix entry of $a$ at $b$ and $c$ | (α → β) → α → α → ℝ | of a family of vectors of a real inner product space and two indices: the entry of the Gram matrix of the family, the inner product of the two vectors (Mathlib `Matrix.gram ℝ`, by its entries) |
+| xor translation by $a$ | α → α → α | of an element of a lawful xor set: the map `b ↦ a ^^^ b`, a permutation that is its own inverse (Mathlib `Equiv.xor`, as a map) |
 | localization inverse of $a$ in $b$ | β → (α → Prop) → α | of an element `x` of a commutative ring and a commutative algebra over it that is its localization away from `x`, named as the whole set of its elements: the inverse `1 / x` in the algebra; `0` where the algebra is not that localization (Mathlib `IsLocalization.Away.invSelf`, with the class that it takes) |
 | localization power of $a$ in $b$ with exponent $c$ | β → (α → Prop) → ℝ → α | of an element `x` of a commutative ring, a commutative algebra over it that is its localization away from `x`, named as the whole set of its elements, and an integer `m`: `x ^ m` in the algebra; `0` where the algebra is not that localization (Mathlib `selfZPow x B m`, with the class that it takes) |
 | unit-padded placement at $a$ of $b$ along $c$ | α → β → α → β | of an index `i`, an element `x` of a type with `1` and an index `j`: `x` where `j = i` and `1` elsewhere, the member at `j` of the family with `x` at `i` (Mathlib `Pi.mulSingle`, for a family of one type); read where the article reads a map or a family from the indices into the type |
@@ -5716,6 +5754,27 @@ maps `α → β`, between two such types (or from one into the numbers):
 | configuration with intersection points | `Configuration.HasPoints` | `Configuration.Nondegenerate` |  |
 | configuration with joining lines | `Configuration.HasLines` | `Configuration.Nondegenerate` |  |
 | projective plane | `Configuration.ProjectivePlane` | `Configuration.HasPoints`, `Configuration.HasLines` |  |
+| selfadjoint functional calculus | `Leanify.Types.SelfAdjointCFC` |  |  |
+| isometric selfadjoint functional calculus | `Leanify.Types.SelfAdjointIsometricCFC` | `Leanify.Types.SelfAdjointCFC` |  |
+| embedding selfadjoint functional calculus | `Leanify.Types.SelfAdjointClosedEmbeddingCFC` | `Leanify.Types.SelfAdjointCFC` |  |
+| unique functional calculus homomorphisms | `ContinuousMap.UniqueHom` |  |  |
+| selfadjoint nonunital functional calculus | `Leanify.Types.SelfAdjointNonUnitalCFC` |  |  |
+| isometric selfadjoint nonunital functional calculus | `Leanify.Types.SelfAdjointNonUnitalIsometricCFC` | `Leanify.Types.SelfAdjointNonUnitalCFC` |  |
+| embedding selfadjoint nonunital functional calculus | `Leanify.Types.SelfAdjointNonUnitalClosedEmbeddingCFC` | `Leanify.Types.SelfAdjointNonUnitalCFC` |  |
+| unique nonunital functional calculus homomorphisms | `ContinuousMapZero.UniqueHom` |  |  |
+| opposite group action | `Leanify.Types.OpMulAction` |  |  |
+| central scalar action | `IsCentralScalar` |  |  |
+| opposite additive action | `Leanify.Types.OpAddAction` |  |  |
+| central additive action | `IsCentralVAdd` |  |  |
+| complex scalar multiplication | `Leanify.Types.ComplexModule` |  |  |
+| hilbert module inner product | `CStarModule` |  |  |
+| positive power | `Leanify.Types.PNatPow` |  |  |
+| associative positive power | `PNatPowAssoc` |  |  |
+| xor | `XorOp` |  |  |
+| lawful xor | `LawfulXor` |  |  |
+| anchor action | `Leanify.Types.AnchorAction` |  |  |
+| Lie-Rinehart ring | `LieRinehartRing` |  |  |
+| reproducing kernel structure | `Leanify.Types.RealRKHS` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

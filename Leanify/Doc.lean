@@ -3715,9 +3715,15 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       if ((V.tycons[j]?).map (·.args)) == some [.par 1] && s != .tvar k then
         Elab.ensureMaps (.fn (.tvar k) s)
   -- a notion of the article is said of a type with the structures that it was defined with
-  let others := others.map (Tm.instPars [.tvar k])
+  -- (a statement about the type and the other type of its noun, `an action set $X$ over $G$
+  -- multiply pretransitive of degree $n$`: the other type is `par 1` in it, and what the
+  -- statement needs of that type is what the article bound it with)
+  let others := others.map (Tm.instPars ([.tvar k] ++ (match other with | some s => [s] | none => [])))
+  let otherCls : List Ty ← match other with
+    | some (.tvar m) => Elab.classesOf m
+    | _ => pure []
   for o in others do
-    if let some c := ((V.needsOf o).filter fun c => !V.givesClass at_ c).head? then
+    if let some c := ((V.needsOf o).filter fun c => !V.givesClass at_ c && !V.givesClass otherCls c).head? then
       let cname := ((conOf c).bind fun c => (V.tycons[c]?).map (·.name)).getD w!"structure"
       fail E.finding (w!"a word of this noun phrase is said of a type with the structure `" ++
         cname ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")

@@ -549,3 +549,39 @@ Not read:
 - the bracket `[x,m]` of an element of a Lie algebra with an element of a Lie ring module, and a
   first noun with its other type before it (`an $R$-module and a Lie ring module over $L$`).
 
+
+# Round 4, rows of group J (2026-12-08)
+
+Read now (tests/GapRoundFourA1 … A3; generator `gen.py` of the batch `bJ`):
+- A class of Mathlib with an argument that the table cannot name is a wrapper class of
+  `TypesModel` (an `abbrev` of the class, which Lean unfolds where it looks for instances): the
+  continuous functional calculus at its predicate (`SelfAdjointCFC R A` is
+  `ContinuousFunctionalCalculus R A IsSelfAdjoint`, a class over `ℝ`: `a real topological star
+  algebra with selfadjoint functional calculus`, `the functional calculus value of $f$ at $a$`
+  for `f\colon\mathbb{R}\to\mathbb{R}`), an action of the opposite monoid (`OpMulAction M α` is
+  `MulAction Mᵐᵒᵖ α`: `a central two-sided action set over $G$`, `IsCentralScalar`), a structure
+  of the other type over the type (`AnchorAction A L` is `LieRingModule L A`: `a Lie-Rinehart ring
+  over $A$`), powers by `ℕ+` (`PNatPow`), a class at fixed numbers (`RealRKHS X H`).
+- The `needs` of a class over another type are read over that type (`Doc.kindPhrase?`,
+  `needTy.instPars`): a need over the complex numbers is a class of the type alone
+  (`ComplexModule E` for `CStarModule A E`, `a Hilbert module over $A$`).
+- A phrase with a number after a noun over another type (`an action set over $G$ multiply
+  pretransitive of degree $n$`): `Doc.kindPhrase?` reads the statement at the type and the other
+  type of the noun, and what it needs of the other type is what the article bound that type with.
+  Still not read: the same phrase after `is` (`$X$ is multiply pretransitive of degree $n$`:
+  "is said of two types that sentences bind, and the object after it is none").
+- A set of graphs is a property of graphs (`Let $\mathcal{P}$ be a set of simple graphs on $V$`:
+  `$G$ is delete-far from $\mathcal{P}$ by $r$`). A family of maps of a type to itself is read
+  with a Latin letter (`(f_t)_{t\in T}`, not `(\phi_t)`): `invariant under the family $f$`.
+- A relation of types (`kindRel`, `Elab.typeRel`) is found from the STRUCTURES of the types: a
+  need that is a property class (`LieRinehartRing A L`) is not found there, so the wrapper states
+  it (`∃ _ : LieRinehartRing A L, LieRinehartAlgebra R A L`).
+- A relation with a relation as its subject and elements in its slots is not read
+  (`$\sim$ is cornered at $a$ …`); with an element as the subject and the relation in the last
+  slot it is (`$a$ is corner-forming beside $b$ towards $c$ and $d$ in $\sim$`).
+
+Not read (probed): an entry of numbers only in the field `types` (a modifier of a real number
+with a constant at no type, `Real.HolderTriple`): `Nat.count`, `Nat.findGreatest`, `Nat.Primrec`,
+`gronwallBound`, `Real.ofDigits` … belong to the fields of numbers. Elements, sets and functions
+of `\mathbb{C}` (classes over `ℂ` are read). Families of types, `Graph α β`, `WithZero α`,
+polynomials over `ℤ` or over polynomials, families indexed by `ℕ` or `ℝ`.
