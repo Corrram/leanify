@@ -61,6 +61,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(ROOT, "mathlib-gap", "ledger.tsv")
 LIBRARY = os.path.join(ROOT, "Leanify", "Library")
 LEAN = "lake"
+# (the checker; an absolute path with its extension, which Windows needs to start it)
+LEANIFY = os.path.join(ROOT, ".lake", "build", "bin", "leanify" + (".exe" if os.name == "nt" else ""))
 
 RECIPES = {
     "class-prop": """\
@@ -198,9 +200,9 @@ def cmd_try(a):
     d = tempfile.mkdtemp(prefix="try", dir=os.path.join(ROOT, ".mathlib-gap")) if os.path.isdir(
         os.path.join(ROOT, ".mathlib-gap")) else tempfile.mkdtemp(prefix="try")
     path = os.path.join(d, "article.tex")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(PREAMBLE % (a.field, body))
-    r = run([os.path.join(ROOT, ".lake/build/bin/leanify"), "check", path, "--vocab", a.field, "--claims", "--defined"])
+    r = run([LEANIFY, "check", path, "--vocab", a.field, "--claims", "--defined"])
     print(r.stdout.replace(path, "article.tex"), end="")
     return r.returncode
 
@@ -286,24 +288,24 @@ def cmd_gate(a):
             print("FAIL  3 models    (glossary)")
             print(r.stdout[:2000])
             return 1
-        with open(os.path.join(ROOT, out), "w", encoding="utf-8") as f:
+        with open(os.path.join(ROOT, out), "w", encoding="utf-8", newline="\n") as f:
             f.write(r.stdout)
     ok, _ = stage("3 models    (the glossary and ModelsCheck are rewritten; ModelsCheck builds)", [LEAN, "build", "ModelsCheck"])
     if not ok:
         return 1
     articles = [a.article] if a.article else sorted(
-        os.path.join("tests", d, "article.tex") for d in os.listdir(os.path.join(ROOT, "tests")) if d.startswith("Gap"))
+        f"tests/{d}/article.tex" for d in os.listdir(os.path.join(ROOT, "tests")) if d.startswith("Gap"))
     # (the whole gate without --accept leaves the readings to stage 5, which compares every
     # check.txt, and does not read each article twice)
     for art in (articles if (a.article or a.accept) else []):
         d = os.path.dirname(art)
         args = open(os.path.join(ROOT, d, "check.args"), encoding="utf-8").read().split()
-        r = run([".lake/build/bin/leanify", "check", art] + args)
+        r = run([LEANIFY, "check", art] + args)
         exp = os.path.join(ROOT, d, "check.txt")
         old = open(exp, encoding="utf-8").read() if os.path.exists(exp) else ""
         if r.stdout != old:
             if a.accept:
-                with open(exp, "w", encoding="utf-8") as f:
+                with open(exp, "w", encoding="utf-8", newline="\n") as f:
                     f.write(r.stdout)
                 print(f"ok    4 article    {art}: check.txt rewritten (git diff shows what changed)")
             else:
@@ -311,7 +313,7 @@ def cmd_gate(a):
                 print("\n".join("      " + l[:230] for l in r.stdout.splitlines()[-12:]))
                 return 1
         if a.accept:
-            r = run([".lake/build/bin/leanify", "prepare", art, "--lean", os.path.join(d, "Compiled.lean")])
+            r = run([LEANIFY, "prepare", art, "--lean", d + "/Compiled.lean"])
             print(f"ok    4 article    {art}: pin updated" if r.returncode == 0 else "FAIL  prepare\n" + r.stdout[:600])
     # (one `lake build` of all the certificates: lake starts once and uses every core; the
     # loop below then finds each article built and only reports it)
@@ -357,7 +359,7 @@ def cmd_gate(a):
                 print("      " + l)
         # (a passed full gate of a committed state is the base of the next incremental ones)
         if full and not a.article and not (git("status", "--porcelain", "--", "Leanify") or "").strip():
-            with open(STAMP, "w", encoding="utf-8") as f:
+            with open(STAMP, "w", encoding="utf-8", newline="\n") as f:
                 f.write((git("rev-parse", "HEAD") or "").strip() + "\n")
             print("      recorded as the last full gate (.lake/gate-full.stamp)")
     return 0 if ok else 1
@@ -434,7 +436,7 @@ def cmd_article(a):
                 if i >= 0 and j > i:
                     txt = txt[:i] + "(`mathlib-gap/ledger.tsv`): " + a.desc.strip() + "\n" + txt[j:]
                 txt = re.sub(r'"fnv1a64:[0-9a-f]+"', '"fnv1a64:0000000000000000"', txt)
-            with open(os.path.join(d, f), "w", encoding="utf-8") as g:
+            with open(os.path.join(d, f), "w", encoding="utf-8", newline="\n") as g:
                 g.write(txt)
         src = open(os.path.join(t, "article.tex"), encoding="utf-8").read()
         pre = src[:src.index("\\begin{document}") + len("\\begin{document}")]
@@ -443,14 +445,14 @@ def cmd_article(a):
                "\n% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.\n"
                "% (A test article of the field `types` stays small: the kernel's audit of such an article\n"
                "% grows faster than the article.)\n\n\\section{" + a.title + "}\n\n\\end{document}\n")
-        with open(os.path.join(d, "article.tex"), "w", encoding="utf-8") as g:
+        with open(os.path.join(d, "article.tex"), "w", encoding="utf-8", newline="\n") as g:
             g.write(art)
         proofs = (f"import {a.name}.Article\n\n/-! # Proofs of the claims of `article.tex`\n\n"
                   "Every claim is about a type that a sentence binds with Mathlib's classes, so its statement is\n"
                   "Mathlib's and its proof is an instance or a lemma of Mathlib.\n\n"
                   "* `proofK : obligationK`: claim `K` is meaningful and holds. -/\n\n"
                   f"namespace {a.name}.Proofs\nopen {a.name} Leanify.Types\n\nend {a.name}.Proofs\n")
-        with open(os.path.join(d, "Proofs.lean"), "w", encoding="utf-8") as g:
+        with open(os.path.join(d, "Proofs.lean"), "w", encoding="utf-8", newline="\n") as g:
             g.write(proofs)
         lf = os.path.join(ROOT, "lakefile.toml")
         txt = open(lf, encoding="utf-8").read()
@@ -462,7 +464,7 @@ def cmd_article(a):
         block = (f"[[lean_lib]]\n# Entries added from the ledger of what Mathlib has (mathlib-gap/): {a.title}.\n"
                  f'name = "{a.name}"\nsrcDir = "tests"\nglobs = ["{a.name}.+"]\n\n')
         txt = txt[:j + 1] + block + txt[j + 1:]
-        with open(lf, "w", encoding="utf-8") as g:
+        with open(lf, "w", encoding="utf-8", newline="\n") as g:
             g.write(txt)
         print(f"tests/{a.name}: created from tests/{a.template}; its library is in the region {a.region} of lakefile.toml")
         return 0
@@ -472,7 +474,7 @@ def cmd_article(a):
         k = txt.count("\\begin{lemma}")
         i = txt.rindex("\\end{document}")
         txt = txt[:i] + "\\begin{lemma}\\label{%s}\n%s\n\\end{lemma}\n\n" % (a.label, a.sentence.strip()) + txt[i:]
-        with open(art, "w", encoding="utf-8") as g:
+        with open(art, "w", encoding="utf-8", newline="\n") as g:
             g.write(txt)
         pf = os.path.join(d, "Proofs.lean")
         p = open(pf, encoding="utf-8").read()
@@ -480,19 +482,19 @@ def cmd_article(a):
         tac = "\n  ".join(a.tactics.strip().splitlines())
         p = p[:i] + f"theorem proof{k} : obligation{k} := ⟨True.intro, by\n  unfold claim{k}; {tac}⟩\n" + ("\n" if p[i-2:i] != "\n\n" else "") + p[i:]
         p = p.replace(f"⟩\n\nend {a.name}.Proofs", f"⟩\n\nend {a.name}.Proofs")
-        with open(pf, "w", encoding="utf-8") as g:
+        with open(pf, "w", encoding="utf-8", newline="\n") as g:
             g.write(p)
         print(f"tests/{a.name}: lemma {k} ({a.label}) and proof{k} added")
         return 0
     if a.action == "refresh":
-        art = os.path.join("tests", a.name, "article.tex")
-        r = run([".lake/build/bin/leanify", "prepare", art, "--lean", os.path.join("tests", a.name, "Compiled.lean")])
+        art = f"tests/{a.name}/article.tex"
+        r = run([LEANIFY, "prepare", art, "--lean", f"tests/{a.name}/Compiled.lean"])
         if r.returncode != 0:
             print(r.stdout[:2000])
             return 1
         args = open(os.path.join(d, "check.args"), encoding="utf-8").read().split()
-        r = run([".lake/build/bin/leanify", "check", art] + args)
-        with open(os.path.join(d, "check.txt"), "w", encoding="utf-8") as g:
+        r = run([LEANIFY, "check", art] + args)
+        with open(os.path.join(d, "check.txt"), "w", encoding="utf-8", newline="\n") as g:
             g.write(r.stdout)
         lines = r.stdout.splitlines()
         for l in lines:

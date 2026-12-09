@@ -112,7 +112,7 @@ class Batch:
             else:
                 d='def methods : List Method := [\n'; i=src.index(d,src.index('«SegA: notations»'))+len(d)
                 src=src[:i]+',\n'.join(s.meths)+',\n'+src[i:]
-        open(s.p,'w').write(src)
+        open(s.p,'w',newline='\n').write(src)
         p=R+'Leanify/Library/TypesModel.lean'; t=open(p).read()
         old='noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β]'
         assert t.count(old)==1
@@ -121,8 +121,8 @@ class Batch:
         if imps:
             a='-- «SegA: imports» (after this line)\n'; assert a in t
             t=t.replace(a,a+'\n'.join(imps)+'\n')
-        open(p,'w').write(t)
-        json.dump({'claims':s.claims,'done':s.done},open(OUT+f'{tag}.json','w'))
+        open(p,'w',newline='\n').write(t)
+        json.dump({'claims':s.claims,'done':s.done},open(OUT+f'{tag}.json','w',newline='\n'))
         print(len(s.classes),len(s.consts),len(s.claims),len(s.done))
 def articles(tag,base,title,desc,n=18,start=1):
     """Test articles from the claims of the batch: tests/<base>1, <base>2, ... (at most n claims
@@ -142,11 +142,11 @@ def articles(tag,base,title,desc,n=18,start=1):
         if v!='types':
             d=R+f'tests/{name}/'
             t=open(d+'Article.lean').read(); imp='import Leanify.Library.TypesModel\n'; assert imp in t
-            open(d+'Article.lean','w').write(t.replace(imp,imp+''.join(f'import Leanify.Library.{x.capitalize()}Model\n' for x in v.split(',') if x!='types')))
+            open(d+'Article.lean','w',newline='\n').write(t.replace(imp,imp+''.join(f'import Leanify.Library.{x.capitalize()}Model\n' for x in v.split(',') if x!='types')))
             fs=v.split(',')
             for f,a,b_ in [('check.args','--vocab types','--vocab '+v),('article.tex','[vocab=types]','[vocab={'+v+'}]'),
                            ('Compiled.lean','Leanify.Fields.select ["types"]','Leanify.Fields.select ['+', '.join('"'+x+'"' for x in fs)+']')]:
-                t=open(d+f).read(); assert a in t,(f,a); open(d+f,'w').write(t.replace(a,b_))
+                t=open(d+f).read(); assert a in t,(f,a); open(d+f,'w',newline='\n').write(t.replace(a,b_))
         for lab,sent,tac,_ in part:
             r=subprocess.run(['python3','scripts/mathlib_item.py','article','add',name,lab,sent,tac],capture_output=True,text=True,cwd=R)
             if 'added' not in r.stdout: print(lab, r.stdout[-300:], r.stderr[-300:])
@@ -154,7 +154,7 @@ def articles(tag,base,title,desc,n=18,start=1):
         # tactic is `M:<proof of meaningfulK>|||<proof of claimK>`, put in place of `True.intro`)
         pf=R+f'tests/{name}/Proofs.lean'; ptxt=open(pf).read()
         ptxt=re.sub(r'⟨True\.intro, by\n  unfold claim(\d+); M:(.*?)\|\|\|',lambda m: f'⟨by unfold meaningful{m.group(1)}; {m.group(2)}, by\n  unfold claim{m.group(1)}; ',ptxt)
-        open(pf,'w').write(ptxt)
+        open(pf,'w',newline='\n').write(ptxt)
         r=subprocess.run(['python3','scripts/mathlib_item.py','article','refresh',name],capture_output=True,text=True,cwd=R)
         # (the notations of the article, `We write $F_n$ for …`: their well-definedness, `wellDefinedK`, is
         # `True` for a notion of the vocabulary that has no condition; `definedK` says so, or the
@@ -164,7 +164,7 @@ def articles(tag,base,title,desc,n=18,start=1):
             ptxt=open(pf).read(); anchor=f'open {name} Leanify.Types\n'
             if anchor in ptxt and 'theorem defined0' not in ptxt:
                 ptxt=ptxt.replace(anchor,anchor+'\n'+''.join(f'theorem defined{k} : wellDefined{k} := trivial\n' for k in range(int(m.group(1)))))
-                open(pf,'w').write(ptxt)
+                open(pf,'w',newline='\n').write(ptxt)
         print(name,v); print('\n'.join(l[:330] for l in (r.stdout+r.stderr).strip().split('\n')[-14:]))
     return names
 def mark(tag,note):

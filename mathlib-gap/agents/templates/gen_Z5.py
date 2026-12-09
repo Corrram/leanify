@@ -338,10 +338,10 @@ if SCR:
     # (a plain `lake env lean` cannot import a module without `.olean.private`: those are checked by the build)
     _P='/home/claude/leanify/.lake/packages/mathlib/.lake/build/lib/lean/'
     b.imps=[i for i in b.imps if os.path.exists(_P+i.replace('.','/')+'.olean.private')]
-    open(OUT+'Scratch5.lean','w').write('import Leanify.Library.TypesModel\n'+''.join(f'import {i}\n' for i in b.imps)+
+    open(OUT+'Scratch5.lean','w',newline='\n').write('import Leanify.Library.TypesModel\n'+''.join(f'import {i}\n' for i in b.imps)+
       '\n-- (in a namespace of its own: the model of a working copy that was built from this generator has them)\n'+
       'namespace Leanify.Types.ScratchZ5\n\n'+'\n'.join(b.wr)+'\n\nend Leanify.Types.ScratchZ5\n')
     print('Scratch5.lean:',len(b.wr),'wrappers')
     sys.exit(0)
-json.dump(ROWS,open(OUT+'bZ5.rows.json','w'),ensure_ascii=False,indent=0)
+json.dump(ROWS,open(OUT+'bZ5.rows.json','w',newline='\n'),ensure_ascii=False,indent=0)
 b.write('bZ5')

@@ -12,5 +12,5 @@ for c in d['claims']:
     if 'info: claim 0' in o and 'info: claim 1' not in o and 'not checked' not in o and 'partly checked' not in o and 'cannot read' not in o: keep.append(c)
     else: bad.append(c[0])
 print('claims read:',len(keep),'not read:',bad)
-d['claims']=keep; json.dump(d,open(OUT+'bZ5.json','w'))
+d['claims']=keep; json.dump(d,open(OUT+'bZ5.json','w',newline='\n'))
 articles('bZ5','GapDeviceZ','Rows said through a device, batch Z','Category theory rows of the ledger (wave 2 of full Mathlib support, 2026-12-09, after checkpoint 4) said through the categories and functors of batch U: properties of a functor (creating finite coproducts, reflecting finite products and coproducts, reflecting effective epimorphisms, finite effective epimorphic families, projective and injective objects), isomorphisms of categories and exponential ideals, preserving biproducts, pointwise Kan extensions at an object, and the tensor functors of a monoidal category.',n=18,start=17)
