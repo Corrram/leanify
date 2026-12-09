@@ -170,3 +170,6 @@ article-reader/
 /corpus/*/
 /.audit-cache/
 /.mathlib-gap/
+
+# work lists of the agents, derived from the ledger (scripts/agents/lists.py)
+/mathlib-gap/agents/lists/
