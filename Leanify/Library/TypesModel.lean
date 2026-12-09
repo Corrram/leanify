@@ -615,6 +615,10 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Whiskering
+import Mathlib.CategoryTheory.Functor.Category
+import Mathlib.CategoryTheory.Limits.HasLimits
+import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.MeasureTheory.Group.Defs
 import Mathlib.Dynamics.Ergodic.Action.Basic
@@ -5853,6 +5857,19 @@ noncomputable abbrev ULimitOf {J C : Type} [Leanify.Types.SmallCategory J] [Lean
 noncomputable abbrev UColimitOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.colimit F
 noncomputable abbrev ULimitPiOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) (j : J) := CategoryTheory.Limits.limit.π F j
 noncomputable abbrev UColimitIotaOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) (j : J) := CategoryTheory.Limits.colimit.ι F j
+abbrev ZWhiskerLeftOf {C D E : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] {G H : UFunctorOf D E} (α : G ⟶ H) (F : UFunctorOf C D) : UFunctorCompOf G F ⟶ UFunctorCompOf H F := CategoryTheory.Functor.whiskerLeft F α
+abbrev ZWhiskerRightOf {C D E : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] {F G : UFunctorOf C D} (α : F ⟶ G) (H : UFunctorOf D E) : UFunctorCompOf H F ⟶ UFunctorCompOf H G := CategoryTheory.Functor.whiskerRight α H
+abbrev ZFunctorRightUnitorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : CategoryTheory.Functor.comp F (CategoryTheory.Functor.id D) ⟶ F := (CategoryTheory.Functor.rightUnitor F).hom
+abbrev ZFunctorLeftUnitorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : CategoryTheory.Functor.comp (CategoryTheory.Functor.id C) F ⟶ F := (CategoryTheory.Functor.leftUnitor F).hom
+noncomputable abbrev ZLimitObjOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.limit F
+noncomputable abbrev ZColimitObjOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.colimit F
+noncomputable abbrev ZLimMapOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] {F G : UFunctorOf J C} (α : F ⟶ G) : CategoryTheory.Limits.limit F ⟶ CategoryTheory.Limits.limit G := CategoryTheory.Limits.limMap α
+noncomputable abbrev ZColimMapOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] {F G : UFunctorOf J C} (α : F ⟶ G) : CategoryTheory.Limits.colimit F ⟶ CategoryTheory.Limits.colimit G := CategoryTheory.Limits.colimMap α
+noncomputable abbrev ZLimitPreOf {K J C : Type} [Leanify.Types.SmallCategory K] [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) (E : UFunctorOf K J) : CategoryTheory.Limits.limit F ⟶ CategoryTheory.Limits.limit (UFunctorCompOf F E) := CategoryTheory.Limits.limit.pre F E
+noncomputable abbrev ZColimitPreOf {K J C : Type} [Leanify.Types.SmallCategory K] [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) (E : UFunctorOf K J) : CategoryTheory.Limits.colimit (UFunctorCompOf F E) ⟶ CategoryTheory.Limits.colimit F := CategoryTheory.Limits.colimit.pre F E
+noncomputable abbrev ZLimitPostOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasLimits C] [CategoryTheory.Limits.HasLimits D] (F : UFunctorOf J C) (G : UFunctorOf C D) : G.obj (CategoryTheory.Limits.limit F) ⟶ CategoryTheory.Limits.limit (UFunctorCompOf G F) := CategoryTheory.Limits.limit.post F G
+abbrev ZPreservesCofilteredLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesCofilteredLimitsOfSize.{0, 0} F
+abbrev ZPreservesPullbacksOfInclusionsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryCoproducts C] (F : UFunctorOf C D) : Prop := CategoryTheory.PreservesPullbacksOfInclusions F
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

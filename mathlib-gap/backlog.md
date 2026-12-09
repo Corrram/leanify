@@ -1597,3 +1597,46 @@ Not read (diagnosed, not done): the concrete partial homeomorphisms of geometry 
 with corners (`ModelWithCorners.extendCoordChange`), `OpenPartialHomeomorph.lift_openEmbedding`,
 `Manifold.IsLocalSourceTargetProperty`, `FiberwiseLinear.openPartialHomeomorph`, `Circle.argPartialEquiv`,
 `Unitary.openPartialHomeomorph`.
+
+
+# Wave 2, batch Z, checkpoint 6 (2026-12-09): natural transformations and limits as values, retried with batch U
+
+Read now (tests/GapDeviceZ19 …; no reader change; generator incremental on main 7d237c1): rows of checkpoints 4 and 5
+stuck on natural transformations as values and limits as objects, said with batch U's checkpoints 2-4 (natural
+transformations as the morphisms of the category of functors, a limit of a functor said by its point):
+- Natural transformations given by notions, read at the categories of two functors one after the other:
+  `the precomposition of $\alpha$ with $F$` (`whiskerLeft F α : G ∘ F ⟶ H ∘ F`), `the postcomposition of $\alpha$
+  with $H$` (`whiskerRight α H`), `the right (left) unitor of the functor $F$` (`(Functor.rightUnitor F).hom`):
+  `Then the precomposition of $\alpha$ with $F$ is an isomorphism.` The words about the morphisms of the category of
+  functors `C ⥤ E` are read where a functor from `C` to `E` is bound (`Elab.ensureBuiltSort` reads them at a sort
+  once one of its objects is read): with `F\colon C\to D` and `G,H\colon D\to E` alone, `is an isomorphism` of the
+  precomposition is not read; the test binds a functor `K\colon C\to E` too. These constants join `SegA.indexed`
+  (their Lean meanings take the functors of their natural transformations as implicit arguments).
+- The chosen limit and colimit of a functor into a category with limits (colimits): `the chosen limit object of
+  $F$` (`limit F`, `Then the chosen limit object of $F$ is a limit of $F$.`), `the chosen colimit object of $F$`,
+  `the chosen limit (colimit) morphism of $\alpha$` (`limMap α`, `colimMap α`), `the limit (colimit)
+  precomposition morphism of $F$ along $E$` (`limit.pre F E`, an isomorphism where `E` is initial; `colimit.pre`,
+  where `E` is final), `the limit comparison morphism of $F$ under $G$` (`limit.post F G`, an isomorphism where `G`
+  preserves limits).
+- Properties of a functor (rows from rank 354 on): `preserving cofiltered limits`, `preserving pullbacks of coproduct
+  inclusions` (of a category with binary coproducts).
+
+Not read (diagnosed, not done; the reason of each row in ckpt-6/stuck.tsv):
+- The chosen limit objects of a special shape (`prod A B`, `coprod`, `pullback f g`, `pushout`, `∏ᶜ f`, `biprod`,
+  `kernel f`, `image f`, `kernelSubobject f`): not drafted, so their comparison morphisms and isomorphisms
+  (`prodComparison`, `pullbackComparison`, `pullbackSymmetry`, `pullbackAssoc`, `kernelComparison`, the distributors,
+  `PreservesPullback.iso`, …) are not either; isomorphisms built from proofs (`IsPullback.isoPullback h`).
+- The projections of the chosen limit (`limit.π`, `colimit.ι`): a morphism given by a notion is read only as the
+  subject of a conclusion, not in a formula (`F(f)\circ\pi_j`); a notation for them would be needed.
+- The opposite of a natural transformation (`NatTrans.op`, `unop`, `leftOp`, `rightOp`, `NatIso.op`):
+  `\alpha^{\mathrm{op}}` is the opposite morphism of the category of functors.
+- Natural transformations between functors with chosen data as instances (`NatTrans.CommShift`,
+  `NatTrans.IsMonoidal`), the associator of three functors (four categories), values that need a property of a
+  functor as an instance (`Functor.inv` of an equivalence, `preservesLimitIso`), hom sets as types
+  (`Iso.homCongr`), subobjects; as before: functor categories, large categories, Kan extensions as data,
+  bicategories, fibered and enriched categories, derived functors.
+
+Skipped: the isomorphism device (`isoWhiskerLeft`, `isoWhiskerRight`, `Iso.app`, `HasLimit.isoOfNatIso`: their
+morphisms are said above or by batch U's components), constructors from components (`NatIso.ofComponents`), the
+natural transformations of the internal hom (`ihom.ev`, `ihom.coev`, `MonoidalClosed.pre`: no property of them to
+state), `NatTrans.id` (batch U's `\mathrm{id}_F`), `IsSkeletonOf` (said by `skeletal` and an equivalence).

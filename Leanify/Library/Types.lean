@@ -7118,7 +7118,20 @@ def table19 : List (Ty × Codes × Codes × List Ty) := [
   (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q, w!"\\operatorname{limit}", w!"Leanify.Types.ULimitOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 28) Q]),  -- C0 + 1738
   (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q, w!"\\operatorname{colimit}", w!"Leanify.Types.UColimitOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 29) Q]),  -- C0 + 1739
   (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{limit.π}", w!"Leanify.Types.ULimitPiOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 28) Q]),  -- C0 + 1740
-  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{colimit.ι}", w!"Leanify.Types.UColimitIotaOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 29) Q])]  -- C0 + 1741
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{colimit.ι}", w!"Leanify.Types.UColimitIotaOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 29) Q]),  -- C0 + 1741
+  ((cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)))) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (.par 2)))), w!"\\operatorname{WhiskerLeft}", w!"Leanify.Types.ZWhiskerLeftOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2)]),  -- C0 + 1742
+  ((cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (.par 2)))), w!"\\operatorname{WhiskerRight}", w!"Leanify.Types.ZWhiskerRightOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2)]),  -- C0 + 1743
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))), w!"\\operatorname{FunctorRightUnitor}", w!"Leanify.Types.ZFunctorRightUnitorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1744
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))), w!"\\operatorname{FunctorLeftUnitor}", w!"Leanify.Types.ZFunctorLeftUnitorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1745
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ Q, w!"\\operatorname{LimitObj}", w!"Leanify.Types.ZLimitObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 28) (Q)]),  -- C0 + 1746
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ Q, w!"\\operatorname{ColimitObj}", w!"Leanify.Types.ZColimitObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 29) (Q)]),  -- C0 + 1747
+  ((cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))) ⟶ (cls (SegA4.K0 + 4) (Q)), w!"\\operatorname{LimMap}", w!"Leanify.Types.ZLimMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 28) (Q)]),  -- C0 + 1748
+  ((cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))) ⟶ (cls (SegA4.K0 + 4) (Q)), w!"\\operatorname{ColimMap}", w!"Leanify.Types.ZColimMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 29) (Q)]),  -- C0 + 1749
+  ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) (.par 2)), w!"\\operatorname{LimitPre}", w!"Leanify.Types.ZLimitPreOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 28) (.par 2)]),  -- C0 + 1750
+  ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) (.par 2)), w!"\\operatorname{ColimitPre}", w!"Leanify.Types.ZColimitPreOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 29) (.par 2)]),  -- C0 + 1751
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ (cls (SegA4.K0 + 4) (.par 2)), w!"\\operatorname{LimitPost}", w!"Leanify.Types.ZLimitPostOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 28) (Q), cls (SegA4.K0 + 28) (.par 2)]),  -- C0 + 1752
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{PreservesCofilteredLimits}", w!"Leanify.Types.ZPreservesCofilteredLimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1753
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{PreservesPullbacksOfInclusions}", w!"Leanify.Types.ZPreservesPullbacksOfInclusionsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 27) (P)])]  -- C0 + 1754
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -7280,7 +7293,16 @@ def indexed : List Nat := [
   C0 + 1693,
   C0 + 1694,
   C0 + 1740,
-  C0 + 1741
+  C0 + 1741,
+  C0 + 1742,
+  C0 + 1743,
+  C0 + 1744,
+  C0 + 1745,
+  C0 + 1748,
+  C0 + 1749,
+  C0 + 1750,
+  C0 + 1751,
+  C0 + 1752
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -8886,6 +8908,13 @@ def modsQN11 : List Modifier := [
   { phrase := phrase!"dershowitz-manna-smaller than $v$", prenominal := false, ty := cls (K0 + 149),
     pred := close <| lamT (cls (K0 + 149)) (fun _ => tt) fun a0 => lamT (cls (K0 + 149)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1736) [P])) s) a0,
     doc := "of two multisets of elements of a preordered set: the second arises from the first by replacing a nonempty submultiset with a multiset of smaller elements, the Dershowitz-Manna order (Mathlib `Multiset.IsDershowitzMannaLT s t`)" }]
+def modsZ61 : List Modifier := [
+  { phrase := phrase!"preserving cofiltered limits", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1753) [P, Q])) f,
+    doc := "of a functor between small categories: it preserves the limits of the diagrams of a small cofiltered shape (Mathlib `CategoryTheory.Limits.PreservesCofilteredLimitsOfSize` at the universe of the categories)" },
+  { phrase := phrase!"preserving pullbacks of coproduct inclusions", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1754) [P, Q])) f,
+    doc := "of a functor from a category with binary coproducts: it preserves the pullbacks of the inclusions `X ⟶ X ⨿ Y` along every morphism (Mathlib `CategoryTheory.PreservesPullbacksOfInclusions F`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10050,7 +10079,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -10825,6 +10854,29 @@ def notionsQN11 : List Notion := [
     doc := "of a natural number `n` and a sequence `x`: the list `[x_{n-1}, …, x_1, x_0]` (Mathlib `PiNat.res x n`)" },
   { name := phrase!"multinomial coefficient of the list $v$", ty := cls (K0 + 148) .real ⟶ .real, value := .constAt (C0 + 1737) [],
     doc := "of a list `l` of natural numbers: `(l_1 + ⋯ + l_k)! / (l_1! ⋯ l_k!)`; an entry that is not a natural number counts as its integer part, and as `0` where it is negative (Mathlib `List.multinomial` of the entries rounded down)" }]
+def notionsZ61 : List Notion := [
+  { name := phrase!"precomposition of $v$ with $v$", ty := (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)))) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (.par 2)))), value := close <| lamT ((cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2))))) (fun _ => tt) fun x0 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1742) [P, Q, .par 2])) x0) x1,
+    doc := "of a natural transformation `α : G ⟶ H` of functors `D ⥤ E` and a functor `F : C ⥤ D`: the natural transformation `G ∘ F ⟶ H ∘ F` with components `α_{F(X)}` (Mathlib `CategoryTheory.Functor.whiskerLeft F α`)" },
+  { name := phrase!"postcomposition of $v$ with $v$", ty := (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (.par 2)))), value := close <| lamT ((cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))))) (fun _ => tt) fun x0 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2))) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1743) [P, Q, .par 2])) x0) x1,
+    doc := "of a natural transformation `α : F ⟶ G` of functors `C ⥤ D` and a functor `H : D ⥤ E`: the natural transformation `H ∘ F ⟶ H ∘ G` with components `H(α_X)` (Mathlib `CategoryTheory.Functor.whiskerRight α H`)" },
+  { name := phrase!"right unitor of the functor $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1744) [P, Q])) x0,
+    doc := "of a functor `F : C ⥤ D`: the natural isomorphism `1_D ∘ F ⟶ F`, said by its morphism (Mathlib `(CategoryTheory.Functor.rightUnitor F).hom`)" },
+  { name := phrase!"left unitor of the functor $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1745) [P, Q])) x0,
+    doc := "of a functor `F : C ⥤ D`: the natural isomorphism `F ∘ 1_C ⟶ F`, said by its morphism (Mathlib `(CategoryTheory.Functor.leftUnitor F).hom`)" },
+  { name := phrase!"chosen limit object of $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ Q, value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1746) [P, Q])) x0,
+    doc := "of a functor `F : J ⥤ C` into a category with limits: the point of the chosen limit cone of `F`, a limit of `F` (Mathlib `CategoryTheory.Limits.limit F`)" },
+  { name := phrase!"chosen colimit object of $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ Q, value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1747) [P, Q])) x0,
+    doc := "of a functor `F : J ⥤ C` into a category with colimits: the point of the chosen colimit cocone of `F`, a colimit of `F` (Mathlib `CategoryTheory.Limits.colimit F`)" },
+  { name := phrase!"chosen limit morphism of $v$", ty := (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))) ⟶ (cls (SegA4.K0 + 4) (Q)), value := close <| lamT ((cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1748) [P, Q])) x0,
+    doc := "of a natural transformation `α : F ⟶ G` of functors `J ⥤ C` into a category with limits: the morphism between their chosen limit objects that it induces (Mathlib `CategoryTheory.Limits.limMap α`)" },
+  { name := phrase!"chosen colimit morphism of $v$", ty := (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))) ⟶ (cls (SegA4.K0 + 4) (Q)), value := close <| lamT ((cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1749) [P, Q])) x0,
+    doc := "of a natural transformation `α : F ⟶ G` of functors `J ⥤ C` into a category with colimits: the morphism between their chosen colimit objects that it induces (Mathlib `CategoryTheory.Limits.colimMap α`)" },
+  { name := phrase!"limit precomposition morphism of $v$ along $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) (.par 2)), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2))) (fun _ => tt) fun x0 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1750) [P, Q, .par 2])) x0) x1,
+    doc := "of a functor `F : J ⥤ C` into a category with limits and a functor `E : K ⥤ J`: the morphism from the chosen limit of `F` to that of `F ∘ E` (Mathlib `CategoryTheory.Limits.limit.pre F E`)" },
+  { name := phrase!"colimit precomposition morphism of $v$ along $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) (.par 2)), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2))) (fun _ => tt) fun x0 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1751) [P, Q, .par 2])) x0) x1,
+    doc := "of a functor `F : J ⥤ C` into a category with colimits and a functor `E : K ⥤ J`: the morphism from the chosen colimit of `F ∘ E` to that of `F` (Mathlib `CategoryTheory.Limits.colimit.pre F E`)" },
+  { name := phrase!"limit comparison morphism of $v$ under $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ (cls (SegA4.K0 + 4) (.par 2)), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun x0 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2))) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1752) [P, Q, .par 2])) x0) x1,
+    doc := "of a functor `F : J ⥤ C` and a functor `G : C ⥤ D` between categories with limits: the comparison morphism from the image of the chosen limit of `F` to the chosen limit of `G ∘ F` (Mathlib `CategoryTheory.Limits.limit.post F G`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -11776,7 +11828,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11
+] ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61
 -- «SegA: notations»
 def methods : List Method := [
   { ty := cls (K0 + 149), op := .add, const := C0 + 1238, doc := "`s+t` of two multisets: the multiplicities add (Mathlib `s + t`)" },

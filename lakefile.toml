@@ -2607,6 +2607,12 @@ name = "GapCatU9"
 srcDir = "tests"
 globs = ["GapCatU9.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ19"
+srcDir = "tests"
+globs = ["GapDeviceZ19.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
