@@ -7274,7 +7274,8 @@ def indexed : List Nat := [
   C0 + 1691,
   C0 + 1692,
   C0 + 1693,
-  C0 + 1694]
+  C0 + 1694
+]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
 -- `Elab.inducedOnProduct`), each with the theorem of the model that says it of Lean's product
