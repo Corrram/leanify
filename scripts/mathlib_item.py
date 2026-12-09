@@ -42,7 +42,9 @@ wrong; a stage that fails stops the gate):
   5 readings   every other expected output of `ci.sh checks` is unchanged (rule 12 of AGENTS.md)
 
 `--fast` stops after stage 4 (about a minute); stage 5 takes a few minutes and is the last
-thing to run before a commit.
+thing to run before a commit. `--quick` is `--fast` with the incremental sample of stage 4 even
+when a full gate is due (a core change): the full gate is deferred, and the next full gate (no
+flag) catches up, since the stamp records only full gates.
 """
 import argparse
 import csv
@@ -315,7 +317,9 @@ def cmd_gate(a):
     if not a.article:
         libs = [os.path.basename(os.path.dirname(art)) for art in articles]
         why = full_gate_reason(a)
-        full = why is not None
+        full = why is not None and not a.quick
+        if why is not None and a.quick:
+            print(f"      --quick: a full gate is due ({why}); it is deferred, the sample below is not one")
         if full:
             print(f"      all {len(libs)} certificates: {why}")
         else:
@@ -341,8 +345,8 @@ def cmd_gate(a):
         for l in out.splitlines():
             if "claims:" in l and "justified" in l:
                 print("      " + l.split("info: ")[-1][:200])
-    if a.fast:
-        print("(--fast: stage 5, the other readings, not run)")
+    if a.fast or a.quick:
+        print("(--fast/--quick: stage 5, the other readings, not run)")
         return 0
     ok, out = stage("5 readings   (ci.sh checks)", ["bash", "scripts/ci.sh", "checks"], show=30)
     if ok:
@@ -533,6 +537,8 @@ def main():
     g.add_argument("article", nargs="?")
     g.add_argument("--fast", action="store_true")
     g.add_argument("--full", action="store_true")
+    g.add_argument("--quick", action="store_true",
+                   help="stages 1-4 with the incremental sample even when a full gate is due; no stage 5")
     g.add_argument("--accept", action="store_true")
     g.set_defaults(f=cmd_gate)
     cv = s.add_parser("covered")
