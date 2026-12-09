@@ -18,7 +18,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 LEANIFY=.lake/build/bin/leanify
-[ -f "$LEANIFY.exe" ] && LEANIFY=$LEANIFY.exe  # (Python starts it only with its extension on Windows)
+# (on Windows, Python starts the checker only by its absolute path with its extension)
+[ -f "$LEANIFY.exe" ] && LEANIFY=$(cygpath -m "$PWD/$LEANIFY.exe")
 PYTHON=${PYTHON:-python3}
 TMP=${RUNNER_TEMP:-$(mktemp -d)}
 
@@ -179,6 +180,7 @@ checks() {
 
   group "An article in no Lean project gets one from the check, once, in the folder lean"
   local leanify="$PWD/$LEANIFY" lone
+  case $LEANIFY in /* | ?:*) leanify=$LEANIFY ;; esac
   lone="$(mktemp -d "$TMP/lone.XXXXXX")"
   mkdir "$lone/my-note" "$lone/plain"
   cp examples/Means/article.tex "$lone/my-note/note.tex"

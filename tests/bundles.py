@@ -57,7 +57,7 @@ for args in sorted(list(pathlib.Path('tests').glob('*/*check.args')) + list(path
     want = exp.read_text().replace('\r\n', '\n')
     for b in bundles:
         if not set(fields) <= closure(expand([b])): continue
-        runs.append((art, b, fields, want, [*exe, 'check', str(art), *a[:i], '--vocab', b, *a[i + 2:]]))
+        runs.append((art, b, fields, want, [*exe, 'check', art.as_posix(), *a[:i], '--vocab', b, *a[i + 2:]]))
 def run(r):
     return subprocess.run(r[4], capture_output=True, text=True, encoding='utf-8').stdout.replace('\r\n', '\n')
 with concurrent.futures.ThreadPoolExecutor(int(os.environ.get('JOBS') or os.cpu_count() or 2)) as pool:
