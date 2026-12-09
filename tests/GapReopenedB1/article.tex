@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger skipped before and reopened by the audit of 2026-12-08: Lindelöf, sigma-compact, simply connected and totally separated subsets, the upper and the lower set topology, the column of a matrix, the graph of a map on a set, the region between two functions, Fibonacci numbers and Bézout coefficients at the integers, heights on product formula fields and number fields, eigenvalues of Hermitian matrices and symmetric maps, the conformal factor, the LDL decomposition; and the defects of the audit: the diagonal matrix of a family, analytic on a set, the supremum and the infimum of a subset of a complete lattice.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Reopened by the skip audit, batch W}
+
+\begin{lemma}\label{islindelof}
+Let $X$ be a topological space and let $A\subseteq X$. If $A$ is compact, then $A$ is lindelöf.
+\end{lemma}
+
+\begin{lemma}\label{issigmacompact}
+Let $X$ be a topological space and let $A\subseteq X$. If $A$ is compact, then $A$ is sigma-compact.
+\end{lemma}
+
+\begin{lemma}\label{issimplyconnected}
+Let $X$ be a topological space and let $A\subseteq X$. If $A$ is simply connected, then $A$ is path-connected.
+\end{lemma}
+
+\begin{lemma}\label{istotallyseparated}
+Let $X$ be a topological space and let $A\subseteq X$. If $A$ is totally separated, then $A$ is totally disconnected.
+\end{lemma}
+
+\begin{lemma}\label{isupperset}
+Let $X$ be an ordered topological space with the upper set topology and let $A\subseteq X$. If $A$ is an upper set, then $A$ is open.
+\end{lemma}
+
+\begin{lemma}\label{islowerset}
+Let $X$ be an ordered topological space with the lower set topology and let $A\subseteq X$. If $A$ is a lower set, then $A$ is open.
+\end{lemma}
+
+\begin{lemma}\label{matrixcol}
+Let $R$ be a commutative ring, let $I$ be a set and let $J$ be a finite index set. Let $A$ be an $I\times J$ matrix over $R$. Let $j\in J$ and let $c$ be the column $j$ of $A$. Let $i\in I$. Then $c(i)=A_i(j)$.
+\end{lemma}
+
+\begin{lemma}\label{matrixcolsq}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $i,j\in I$ and let $c$ be the $j$th column of $A$. Then $c(i)$ equals the entry of $A$ in row $i$ and column $j$.
+\end{lemma}
+
+\begin{lemma}\label{graphon}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. Let $A\subseteq X$ and let $G$ be the graph of $f$ on $A$. Let $x\in X$. If $x\in A$, then $G(x,f(x))$.
+\end{lemma}
+
+\begin{lemma}\label{regionbetween}
+Let $X$ be a set, let $f,g\colon X\to\mathbb{R}$ be maps, let $A\subseteq X$ and let $p\in X\times\mathbb{R}$. Let $S$ be the region between $f$ and $g$ over $A$. If $p\in S$, then $p_1\in A$.
+\end{lemma}
+
+\begin{lemma}\label{intfib}
+We write $F_n$ for the $n$th integer-indexed Fibonacci number. Then for every integer $n$, $F_{n+2}=F_n+F_{n+1}$.
+\end{lemma}
+
+\begin{lemma}\label{intgcdab}
+Let $a$ and $b$ be integers. Let $x$ be the first integer Bézout coefficient of $a$ and $b$ and let $y$ be the second integer Bézout coefficient of $a$ and $b$. Then $ax+by$ divides $a$.
+\end{lemma}
+
+\begin{lemma}\label{mulheight1}
+Let $K$ be a product formula field and let $x\in K$. Let $h$ be the multiplicative height of $x$. Then $1\le h$.
+\end{lemma}
+
+\begin{lemma}\label{logheight1}
+Let $K$ be a product formula field and let $x\in K$. Let $h$ be the logarithmic height of $x$. Then $0\le h$.
+\end{lemma}
+
+\end{document}

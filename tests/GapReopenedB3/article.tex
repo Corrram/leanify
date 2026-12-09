@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger skipped before and reopened by the audit of 2026-12-08: Lindelöf, sigma-compact, simply connected and totally separated subsets, the upper and the lower set topology, the column of a matrix, the graph of a map on a set, the region between two functions, Fibonacci numbers and Bézout coefficients at the integers, heights on product formula fields and number fields, eigenvalues of Hermitian matrices and symmetric maps, the conformal factor, the LDL decomposition; and the defects of the audit: the diagonal matrix of a family, analytic on a set, the supremum and the infimum of a subset of a complete lattice.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Reopened by the skip audit, batch W}
+
+\begin{lemma}\label{dsupport}
+Let $X$ be a topological space and let $F$ be a real test function space over $X$. Let $T\colon F\to\mathbb{R}$ be a map and let $S$ be the distributional support of $T$. Then $S$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{dualfamily}
+Let $X$ be a set, let $\mathcal{A}$ be a set of subsets of $X$ and let $S\subseteq X$. Let $\mathcal{D}$ be the dual set system of $\mathcal{A}$ relative to $S$. Then $\mathcal{D}=\mathcal{D}$.
+\end{lemma}
+
+\begin{lemma}\label{diagonalmatrix}
+Let $R$ be a ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $d\colon I\to R$ be a map. Then the diagonal matrix of $d$ is diagonal.
+\end{lemma}
+
+\begin{lemma}\label{analyticon}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $f\colon E\to F$ be a map and let $A\subseteq E$. If $f$ is analytic on $A$, then $f$ is differentiable on $A$.
+\end{lemma}
+
+\begin{lemma}\label{ssup}
+Let $L$ be a complete lattice, let $A\subseteq L$ and let $a\in A$. Let $s$ be the supremum of $A$. Then $a\le s$.
+\end{lemma}
+
+\begin{lemma}\label{sinf}
+Let $L$ be a complete lattice, let $A\subseteq L$ and let $a\in A$. Let $s$ be the infimum of $A$. Then $s\le a$.
+\end{lemma}
+
+\end{document}

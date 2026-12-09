@@ -5331,7 +5331,12 @@ def classes : List TyCon := [
   { name := w!"Klein four-group", lean := w!"IsKleinFour", needs := [4], prop := true },  -- K0 + 137
   { name := w!"function field", lean := w!"Leanify.Types.VFunctionFieldOf", args := [.par 1], needs := [12], argNeeds := [12], prop := true },  -- K0 + 138
   { name := w!"semisimple Lie algebra", lean := w!"LieAlgebra.IsSemisimple", args := [.par 1], needs := [97], argNeeds := [11], prop := true },  -- K0 + 139
-  { name := w!"finitely presented additive group", lean := w!"AddGroup.IsFinitelyPresented", needs := [168], prop := true }  -- K0 + 140
+  { name := w!"finitely presented additive group", lean := w!"AddGroup.IsFinitelyPresented", needs := [168], prop := true },  -- K0 + 140
+  { name := w!"upper set topology", lean := w!"Topology.IsUpperSet", needs := [13, 32], prop := true },  -- K0 + 141
+  { name := w!"lower set topology", lean := w!"Topology.IsLowerSet", needs := [13, 32], prop := true },  -- K0 + 142
+  { name := w!"admissible absolute values", lean := w!"Height.AdmissibleAbsValues", needs := [12] },  -- K0 + 143
+  { name := w!"real test functions", lean := w!"Leanify.Types.WRealFunLikeOf", args := [.par 1] },  -- K0 + 144
+  { name := w!"level-one modular form", lean := w!"Leanify.Types.WLevelOneFormAt" }  -- K0 + 145
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -6058,7 +6063,47 @@ def table8 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ P ⟶ P, w!"#1\\cdot #2", w!"Leanify.Types.VZsmulOf", [cls 168]),  -- C0 + 706
   (P ⟶ .real ⟶ P, w!"^", w!"Leanify.Types.VZpowOf", [cls 4]),  -- C0 + 707
   (P ⟶ P, w!"#^{+}", w!"Leanify.Types.VOneLePartOf", [cls 81, cls 4]),  -- C0 + 708
-  (P ⟶ P, w!"#^{-}", w!"Leanify.Types.VLeOnePartOf", [cls 81, cls 4])  -- C0 + 709
+  (P ⟶ P, w!"#^{-}", w!"Leanify.Types.VLeOnePartOf", [cls 81, cls 4]),  -- C0 + 709
+  (SP ⟶ .prop, w!"\\operatorname{IsLindelof}", w!"Leanify.Types.WIsLindelofOf", [cls 13]),  -- C0 + 710
+  (SP ⟶ .prop, w!"\\operatorname{IsSigmaCompact}", w!"Leanify.Types.WIsSigmaCompactOf", [cls 13]),  -- C0 + 711
+  (SP ⟶ .prop, w!"\\operatorname{IsSimplyConnected}", w!"Leanify.Types.WIsSimplyConnectedOf", [cls 13]),  -- C0 + 712
+  (SP ⟶ .prop, w!"\\operatorname{IsTotallySeparated}", w!"Leanify.Types.WIsTotallySeparatedOf", [cls 13]),  -- C0 + 713
+  ((P ⟶ Q ⟶ .par 2) ⟶ Q ⟶ P ⟶ .par 2, w!"\\operatorname{col}", w!"Leanify.Types.WMatColOf", []),  -- C0 + 714
+  (MAT ⟶ Q ⟶ Q ⟶ P, w!"\\operatorname{col}", w!"Leanify.Types.WSqColOf", []),  -- C0 + 715
+  (PQ ⟶ SP ⟶ P ⟶ Q ⟶ .prop, w!"\\operatorname{graphOn}", w!"Leanify.Types.WGraphOnOf", []),  -- C0 + 716
+  ((Q ⟶ .real) ⟶ (Q ⟶ .real) ⟶ SQ ⟶ SP, w!"\\operatorname{regionBetween}", w!"Leanify.Types.WRegionBetweenOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.real)) P]),  -- C0 + 717
+  (.real ⟶ .real, w!"\\operatorname{Int.fib}", w!"Leanify.Types.WIntFibOf", []),  -- C0 + 718
+  (.real ⟶ .real ⟶ .real, w!"\\operatorname{Int.gcdA}", w!"Leanify.Types.WIntGcdAOf", []),  -- C0 + 719
+  (.real ⟶ .real ⟶ .real, w!"\\operatorname{Int.gcdB}", w!"Leanify.Types.WIntGcdBOf", []),  -- C0 + 720
+  (P ⟶ .real, w!"\\operatorname{mulHeight_1}", w!"Leanify.Types.WPFMulHeight1Of", [cls 12, cls (K0 + 143)]),  -- C0 + 721
+  (P ⟶ .real, w!"\\operatorname{logHeight_1}", w!"Leanify.Types.WPFLogHeight1Of", [cls 12, cls (K0 + 143)]),  -- C0 + 722
+  (PQ ⟶ .real, w!"\\operatorname{mulHeight}", w!"Leanify.Types.WPFMulHeightOf", [cls 12 Q, cls (K0 + 143) Q]),  -- C0 + 723
+  (PQ ⟶ .real, w!"\\operatorname{logHeight}", w!"Leanify.Types.WPFLogHeightOf", [cls 12 Q, cls (K0 + 143) Q]),  -- C0 + 724
+  (SP ⟶ .real, w!"\\operatorname{totalWeight}", w!"Leanify.Types.WPFTotalWeightOf", [cls 12, cls (K0 + 143)]),  -- C0 + 725
+  (P ⟶ .real, w!"\\operatorname{mulHeight_1}", w!"Leanify.Types.WNFMulHeight1Of", [cls 12, cls 103]),  -- C0 + 726
+  (P ⟶ .real, w!"\\operatorname{logHeight_1}", w!"Leanify.Types.WNFLogHeight1Of", [cls 12, cls 103]),  -- C0 + 727
+  (PQ ⟶ .real, w!"\\operatorname{mulHeight}", w!"Leanify.Types.WNFMulHeightOf", [cls 12 Q, cls 103 Q]),  -- C0 + 728
+  (PQ ⟶ .real, w!"\\operatorname{logHeight}", w!"Leanify.Types.WNFLogHeightOf", [cls 12 Q, cls 103 Q]),  -- C0 + 729
+  (P ⟶ .real, w!"\\operatorname{absMulHeight_1}", w!"Leanify.Types.WNFAbsMulHeightOf", [cls 12, cls 103]),  -- C0 + 730
+  (P ⟶ .real, w!"\\operatorname{absLogHeight_1}", w!"Leanify.Types.WNFAbsLogHeightOf", [cls 12, cls 103]),  -- C0 + 731
+  (MAT ⟶ .prop, w!"\\operatorname{IsHermitian}", w!"Leanify.Types.WIsHermitianRCOf", [cls 38]),  -- C0 + 732
+  (MAT ⟶ .real ⟶ .real, w!"\\operatorname{eigenvalues_0}", w!"Leanify.Types.WHermEigenvalueOf", [cls 38, cls 182 Q, cls 183 Q]),  -- C0 + 733
+  (MAT ⟶ Q ⟶ .real, w!"\\operatorname{eigenvalues}", w!"Leanify.Types.WHermEigenvaluesOf", [cls 38, cls 182 Q, cls 183 Q]),  -- C0 + 734
+  ((P ⟶ P) ⟶ .prop, w!"\\operatorname{IsSymmetric}", w!"Leanify.Types.WIsSymmetricOf", [cls 26, clsR 28]),  -- C0 + 735
+  ((P ⟶ P) ⟶ .real ⟶ .real, w!"\\operatorname{eigenvalues}", w!"Leanify.Types.WSymmEigenvalueOf", [cls 26, clsR 28]),  -- C0 + 736
+  (PQ ⟶ P ⟶ .real, w!"\\operatorname{conformalFactorAt}", w!"Leanify.Types.WConformalFactorOf", [cls 26, clsR 28, cls 26 Q, clsR 28 Q]),  -- C0 + 737
+  (MAT ⟶ MAT, w!"\\operatorname{LDL.lower}", w!"Leanify.Types.WLDLLowerOf", [cls 38, cls 182 Q, cls 34 Q]),  -- C0 + 738
+  (MAT ⟶ MAT, w!"\\operatorname{LDL.diag}", w!"Leanify.Types.WLDLDiagOf", [cls 38, cls 182 Q, cls 34 Q]),  -- C0 + 739
+  ((P ⟶ .real) ⟶ SQ ⟶ .prop, w!"\\operatorname{IsVanishingOn}", w!"Leanify.Types.WIsVanishingOnOf", [cls 13 Q, clsOver (K0 + 144) Q]),  -- C0 + 740
+  ((P ⟶ .real) ⟶ SQ, w!"\\operatorname{dsupport}", w!"Leanify.Types.WDSupportOf", [cls 13 Q, clsOver (K0 + 144) Q]),  -- C0 + 741
+  ((.tapp (.tcon (K0 + 145)) .real) ⟶ .real, w!"\\operatorname{weight}", w!"Leanify.Types.WFormWeightOf", []),  -- C0 + 742
+  ((.tapp (.tcon (K0 + 145)) .real) ⟶ C ⟶ C, w!"\\operatorname{Λ}", w!"Leanify.Types.WFormCompletedLOf", []),  -- C0 + 743
+  ((.tapp (.tcon (K0 + 145)) .real) ⟶ C ⟶ C, w!"\\operatorname{L}", w!"Leanify.Types.WFormLOf", []),  -- C0 + 744
+  ((SP ⟶ .prop) ⟶ SP ⟶ ((SP ⟶ .prop) ⟶ .prop), w!"\\operatorname{dualFamily}", w!"Leanify.Types.WDualFamilyOf", []),  -- C0 + 745
+  ((Q ⟶ P) ⟶ MAT, w!"\\operatorname{diagonal}", w!"Leanify.Types.WDiagonalOf", [cls 7, cls 183 Q]),  -- C0 + 746
+  (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{AnalyticOn}", w!"Leanify.Types.WAnalyticOnOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 747
+  (SP ⟶ P, w!"\\operatorname{sSup}", w!"Leanify.Types.WSSupOf", [cls 83]),  -- C0 + 748
+  (SP ⟶ P, w!"\\operatorname{sInf}", w!"Leanify.Types.WSInfOf", [cls 83])  -- C0 + 749
 ]
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
@@ -6078,6 +6123,8 @@ def productStructures : List (Nat × Codes) := [
 ]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kind phrase!"product formula field" phrase!"product formula fields" [12, K0 + 143] "a field with a chosen family of absolute values satisfying the product formula: a finite multiset of archimedean absolute values and a set of nonarchimedean ones, almost all equal to `1` at a nonzero element, whose product at a nonzero element is `1`, the setting of heights (a number field with its places is one; Mathlib `Field K`, `Height.AdmissibleAbsValues K`)",
+  kindOver phrase!"real test function space" phrase!"real test function spaces" [clsOver (K0 + 144) Q] "over a set `X` of the article: a set whose elements are real functions on `X` (through an injective coercion), the test functions on which a distribution is a real function (Mathlib `FunLike F X ℝ`)",
   kindOver phrase!"distributively acted additive monoid" phrase!"distributively acted additive monoids" [cls 167, clsOver (K0 + 128) Q] "over a monoid `M` of the article: an additive monoid with an action `m • a` of `M` by additive maps, `m • 0 = 0` and `m • (a + b) = m • a + m • b` (Mathlib `AddMonoid A`, `DistribMulAction M A`)",
   kindOver phrase!"distributively acted additive abelian group" phrase!"distributively acted additive abelian groups" [cls 24, clsOver (K0 + 128) Q] "over a group `G` of the article: an additive abelian group with an action `g • a` of `G` by additive maps, a `G`-module of group cohomology (Mathlib `AddCommGroup A`, `DistribMulAction G A`)",
   kindOver phrase!"distributively acted abelian group" phrase!"distributively acted abelian groups" [cls 5, clsOver (K0 + 129) Q] "over a group `G` of the article: an abelian group, written multiplicatively, with an action `g • a` of `G` by group homomorphisms, `g • (a b) = (g • a) (g • b)` (a multiplicative `G`-module: the units of a Galois extension; Mathlib `CommGroup M`, `MulDistribMulAction G M`)",
@@ -6189,6 +6236,10 @@ def kinds : List Noun := [
 ]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
+  { phrase := phrase!"with the upper set topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 141))),
+    doc := "of a topological space with a preorder: its open sets are exactly its upper sets, the Alexandrov topology (Mathlib `Topology.IsUpperSet`)" },
+  { phrase := phrase!"with the lower set topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 142))),
+    doc := "of a topological space with a preorder: its open sets are exactly its lower sets (Mathlib `Topology.IsLowerSet`)" },
   { phrase := phrase!"with monotone left multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 130))),
     doc := "of a set with a multiplication and an order: `b ≤ c` gives `a * b ≤ a * c` (Mathlib `MulLeftMono`)" },
   { phrase := phrase!"with monotone right multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 131))),
@@ -6351,6 +6402,8 @@ def kindMods : List Modifier := [
 ]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  { sing := phrase!"level-one modular form", plural := phrase!"level-one modular forms", ty := (.tapp (.tcon (K0 + 145)) .real), pred := close (lamT (.tapp (.tcon (K0 + 145)) .real) (fun _ => tt) fun _ => tt),
+    doc := "a modular form of level one and some integer weight `k`, as a variable: a holomorphic function on the upper half plane with `f((az + b)/(cz + d)) = (cz + d)^k f(z)` for the matrices of `SL(2, ℤ)`, bounded at infinity (Mathlib `ModularForm 𝒮ℒ k`, the forms of all weights as one type)" },
   subsetNoun phrase!"block" phrase!"blocks" (kk1 (C0 + 691)) "of a set with an action of an additive monoid: a subset whose translates are equal to it or disjoint from it (Mathlib `AddAction.IsBlock G B`)",
   elemNoun phrase!"root of unity" phrase!"roots of unity" (fun x => k1 (C0 + 697) x) "of an element of a commutative monoid (a ring, a field): `ζ^n = 1` for some `n ≥ 1` (Mathlib `IsOfFinOrder ζ`, `∃ n, 0 < n ∧ ζ ^ n = 1`); `a primitive $n$th root of unity` is one with `IsPrimitiveRoot ζ n`",
   { sing := phrase!"germ property", plural := phrase!"germ properties", ty := (P ⟶ P) ⟶ SP ⟶ P ⟶ .prop, pred := close (lamT ((P ⟶ P) ⟶ SP ⟶ P ⟶ .prop) (fun _ => tt) fun _ => tt),
@@ -6411,6 +6464,33 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"lindelöf", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 710)),
+    doc := "of a subset of a topological space: every cover of it by open sets has a countable subcover (Mathlib `IsLindelof`)" },
+  { phrase := phrase!"lindelof", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 710)),
+    doc := "of a subset of a topological space: every cover of it by open sets has a countable subcover (Mathlib `IsLindelof`)" },
+  { phrase := phrase!"sigma-compact", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 711)),
+    doc := "of a subset of a topological space: a countable union of compact sets (Mathlib `IsSigmaCompact`)" },
+  { phrase := phrase!"simply connected", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 712)),
+    doc := "of a subset of a topological space: simply connected in the topology it has from the space, nonempty, path-connected, and every loop in it is homotopic in it to a constant loop (Mathlib `IsSimplyConnected`)" },
+  { phrase := phrase!"totally separated", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 713)),
+    doc := "of a subset of a topological space: any two distinct points of it are separated by a clopen partition of it (Mathlib `IsTotallySeparated`)" },
+  { phrase := phrase!"Hermitian", prenominal := true, ty := MAT,
+    pred := close <| lamT (MAT) (fun _ => tt) fun a => app (lift (.constAt (C0 + 732) [P, Q])) a,
+    doc := "of a square matrix over the real or the complex numbers (an rclike field of the article): equal to its conjugate transpose (Mathlib `Matrix.IsHermitian`; the entry of a star ring is the vocabulary's, which an rclike field is not bound with)" },
+  { phrase := phrase!"symmetric", prenominal := true, ty := (P ⟶ P),
+    pred := close <| lamT (P ⟶ P) (fun _ => tt) fun t => app (lift (.constAt (C0 + 735) [P])) t,
+    doc := "of a map `T` of a real inner product space to itself: linear, with `⟨T x, y⟩ = ⟨x, T y⟩` for all `x`, `y` (Mathlib `LinearMap.IsSymmetric`, self-adjoint where the space is finite-dimensional)" },
+  { phrase := phrase!"vanishing on $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (SQ) (fun _ => tt) fun u => lamT (P ⟶ .real) (fun _ => tt) fun t => app (app (lift (.constAt (C0 + 740) [P, Q])) t) u,
+    doc := "of a real function `T` of the real test functions on a topological space `X` (a distribution) and a subset `U` of `X`: `T(u) = 0` for every test function `u` whose closed support lies in `U` (Mathlib `Distribution.IsVanishingOn`, of a real distribution)" },
+  { phrase := phrase!"analytic on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 747) [P, Q, .par 2])) f) a,
+    doc := "of a map between normed spaces over a nontrivially normed field and a set: analytic at every point of the set within it (Mathlib `AnalyticOn 𝕜`)" },
   { phrase := phrase!"primitive $v$th", prenominal := true, ty := P,
     pred := close <| lamT .real (fun _ => tt) fun n => lamT P (fun _ => tt) fun x => k2 (C0 + 696) x n,
     doc := "of an element of a commutative monoid (a ring, a field) and a natural number `n`, before `root of unity`: `ζ^n = 1`, and `ζ^l ≠ 1` for `0 < l < n` (Mathlib `IsPrimitiveRoot ζ n`)" },
@@ -7234,6 +7314,74 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"column $v$ of $v$", ty := Q ⟶ (P ⟶ Q ⟶ .par 2) ⟶ P ⟶ .par 2, value := close <| lamT (Q) (fun _ => tt) fun j => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 714) [P, Q, .par 2])) a) j,
+    doc := "of an index `j` of the columns and a matrix `A` with rows in `I` and columns in `J` (a family of maps from `J` indexed by `I`): the map of the row indices whose value at `i` is the entry `A_i(j)` (Mathlib `Matrix.col A j`)" },
+  { name := phrase!"$v$th column of $v$", ty := Q ⟶ (P ⟶ Q ⟶ .par 2) ⟶ P ⟶ .par 2, value := close <| lamT (Q) (fun _ => tt) fun j => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 714) [P, Q, .par 2])) a) j,
+    doc := "of an index `j` of the columns and a matrix `A` with rows in `I` and columns in `J` (a family of maps from `J` indexed by `I`): the map of the row indices whose value at `i` is the entry `A_i(j)` (Mathlib `Matrix.col A j`)" },
+  { name := phrase!"column $v$ of $v$", ty := Q ⟶ MAT ⟶ Q ⟶ P, value := close <| lamT (Q) (fun _ => tt) fun j => lamT (MAT) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 715) [P, Q])) a) j,
+    doc := "of an index `j` and a square matrix `A` indexed by a finite index set `I`: the map of the indices whose value at `i` is the entry of `A` in row `i` and column `j` (Mathlib `Matrix.col A j`)" },
+  { name := phrase!"$v$th column of $v$", ty := Q ⟶ MAT ⟶ Q ⟶ P, value := close <| lamT (Q) (fun _ => tt) fun j => lamT (MAT) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 715) [P, Q])) a) j,
+    doc := "of an index `j` and a square matrix `A` indexed by a finite index set `I`: the map of the indices whose value at `i` is the entry of `A` in row `i` and column `j` (Mathlib `Matrix.col A j`)" },
+  { name := phrase!"graph of $v$ on $v$", ty := PQ ⟶ SP ⟶ (P ⟶ Q ⟶ .prop), value := .constAt (C0 + 716) [P, Q],
+    doc := "of a map `f` from `X` to `Y` and a subset `A` of `X`: the relation from `X` to `Y` that holds of `x` and `y` where `x ∈ A` and `f(x) = y`, the pairs `(x, f(x))` with `x ∈ A` (Mathlib `Set.graphOn f A`, a set of pairs)" },
+  { name := phrase!"region between $v$ and $v$ over $v$", ty := (Q ⟶ .real) ⟶ (Q ⟶ .real) ⟶ SQ ⟶ SP, value := .constAt (C0 + 717) [P, Q],
+    doc := "of two real functions `f` and `g` on a set `X` and a subset `A` of `X`: the set of the pairs `(x, t)` of `X × ℝ` with `x ∈ A` and `f(x) < t < g(x)` (Mathlib `regionBetween f g A`); read where the article writes the product of `X` and the real numbers" },
+  { name := phrase!"$v$th integer-indexed Fibonacci number", ty := .real ⟶ .real, value := .constAt (C0 + 718) [],
+    doc := "of an integer `n`: the Fibonacci number `F_n` with `F_0 = 0`, `F_1 = 1`, `F_(n+2) = F_n + F_(n+1)` for every integer `n`, so `F_(-n) = (-1)^(n+1) F_n` (Mathlib `Int.fib`; at a real number, the one of its floor)" },
+  { name := phrase!"first integer Bézout coefficient of $v$ and $v$", ty := .real ⟶ .real ⟶ .real, value := .constAt (C0 + 719) [],
+    doc := "of two integers `a` and `b`: the coefficient `x` of the extended Euclidean algorithm with `a x + b y = gcd(a, b)` (Mathlib `Int.gcdA`; at real numbers, the one of their floors)" },
+  { name := phrase!"second integer Bézout coefficient of $v$ and $v$", ty := .real ⟶ .real ⟶ .real, value := .constAt (C0 + 720) [],
+    doc := "of two integers `a` and `b`: the coefficient `y` of the extended Euclidean algorithm with `a x + b y = gcd(a, b)` (Mathlib `Int.gcdB`; at real numbers, the one of their floors)" },
+  { name := phrase!"multiplicative height of $v$", ty := P ⟶ .real, value := .constAt (C0 + 721) [P],
+    doc := "of an element `x` of a product formula field: the product over the absolute values of `max(|x|_v, 1)`, the archimedean ones with their multiplicity, at least `1` (on a number field with its places the relative multiplicative Weil height) (Mathlib `Height.mulHeight₁`)" },
+  { name := phrase!"logarithmic height of $v$", ty := P ⟶ .real, value := .constAt (C0 + 722) [P],
+    doc := "of an element `x` of a product formula field: the logarithm of its multiplicative height, at least `0` (Mathlib `Height.logHeight₁`)" },
+  { name := phrase!"multiplicative height of $v$", ty := PQ ⟶ .real, value := .constAt (C0 + 723) [P, Q],
+    doc := "of a family `x` of elements of a product formula field indexed by a set `I` (a map from `I` to the field): the product over the absolute values of the largest `|x_i|_v`, the archimedean ones with their multiplicity; `1` for the zero family (the height of the projective point with these coordinates for a finite `I`; Mathlib `Height.mulHeight`)" },
+  { name := phrase!"logarithmic height of $v$", ty := PQ ⟶ .real, value := .constAt (C0 + 724) [P, Q],
+    doc := "of a family `x` of elements of a product formula field indexed by a set `I`: the logarithm of its multiplicative height (Mathlib `Height.logHeight`)" },
+  { name := phrase!"total weight of $v$", ty := SP ⟶ .real, value := .constAt (C0 + 725) [P],
+    doc := "of a product formula field, named as the whole set of its elements: the number of its archimedean absolute values with their multiplicity (the degree `[K : ℚ]` of a number field with its places; Mathlib `Height.totalWeight K`)" },
+  { name := phrase!"relative multiplicative height of $v$", ty := P ⟶ .real, value := .constAt (C0 + 726) [P],
+    doc := "of an element `x` of a number field with its places: the product over the absolute values of `max(|x|_v, 1)`, the archimedean ones with their multiplicity, at least `1` (the relative Weil height `H_K(x)`, not normalized by the degree) (Mathlib `Height.mulHeight₁`)" },
+  { name := phrase!"relative logarithmic height of $v$", ty := P ⟶ .real, value := .constAt (C0 + 727) [P],
+    doc := "of an element `x` of a number field with its places: the logarithm of its relative multiplicative height, at least `0` (Mathlib `Height.logHeight₁`)" },
+  { name := phrase!"relative multiplicative height of $v$", ty := PQ ⟶ .real, value := .constAt (C0 + 728) [P, Q],
+    doc := "of a family `x` of elements of a number field with its places indexed by a set `I` (a map from `I` to the field): the product over the absolute values of the largest `|x_i|_v`, the archimedean ones with their multiplicity; `1` for the zero family (the height of the projective point with these coordinates for a finite `I`; Mathlib `Height.mulHeight`)" },
+  { name := phrase!"relative logarithmic height of $v$", ty := PQ ⟶ .real, value := .constAt (C0 + 729) [P, Q],
+    doc := "of a family `x` of elements of a number field with its places indexed by a set `I`: the logarithm of its relative multiplicative height (Mathlib `Height.logHeight`)" },
+  { name := phrase!"absolute multiplicative height of $v$", ty := P ⟶ .real, value := .constAt (C0 + 730) [P],
+    doc := "of an element `x` of a number field: the multiplicative height of `x` in the field `ℚ(x)` to the power `1/[ℚ(x) : ℚ]`, the absolute multiplicative Weil height, which does not depend on the number field it is taken in (Mathlib `NumberField.absMulHeight₁`, defined for any field of characteristic zero)" },
+  { name := phrase!"absolute logarithmic height of $v$", ty := P ⟶ .real, value := .constAt (C0 + 731) [P],
+    doc := "of an element `x` of a number field: the logarithm of its absolute multiplicative height, the absolute logarithmic Weil height `h(x)` (Mathlib `NumberField.absLogHeight₁`, defined for any field of characteristic zero)" },
+  { name := phrase!"$v$th largest eigenvalue of $v$", ty := .real ⟶ MAT ⟶ .real, value := close <| lamT (.real) (fun _ => tt) fun k => lamT (MAT) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 733) [P, Q])) a) k,
+    doc := "of a natural number `k` and a Hermitian square matrix `A` over the real or the complex numbers indexed by a finite set of `n` elements: the `k`-th of its `n` eigenvalues counted with multiplicity in decreasing order, `λ_1 ≥ … ≥ λ_n`, for `1 ≤ k ≤ n`; `0` for another `k` or a matrix that is not Hermitian (Mathlib `Matrix.IsHermitian.eigenvalues₀` at `k - 1`)" },
+  { name := phrase!"eigenvalue of $v$ at $v$", ty := MAT ⟶ Q ⟶ .real, value := .constAt (C0 + 734) [P, Q],
+    doc := "of a Hermitian square matrix `A` over the real or the complex numbers indexed by a finite set `I` and an index `i`: the eigenvalue of the `i`-th vector of the orthonormal basis of eigenvectors that Mathlib chooses, the eigenvalues counted with multiplicity indexed by `I` (`A = U D U*` with `D` the diagonal matrix of these); `0` for a matrix that is not Hermitian (Mathlib `Matrix.IsHermitian.eigenvalues`)" },
+  { name := phrase!"$v$th largest eigenvalue of $v$", ty := .real ⟶ (P ⟶ P) ⟶ .real, value := close <| lamT (.real) (fun _ => tt) fun k => lamT (P ⟶ P) (fun _ => tt) fun t => app (app (lift (.constAt (C0 + 736) [P])) t) k,
+    doc := "of a natural number `k` and a symmetric map `T` of a finite-dimensional real inner product space of dimension `n` to itself: the `k`-th of its `n` eigenvalues counted with multiplicity in decreasing order, for `1 ≤ k ≤ n`; `0` for another `k`, another map or an infinite-dimensional space (Mathlib `LinearMap.IsSymmetric.eigenvalues` at `k - 1`)" },
+  { name := phrase!"conformal factor of $v$ at $v$", ty := PQ ⟶ P ⟶ .real, value := .constAt (C0 + 737) [P, Q],
+    doc := "of a map `f` between real inner product spaces and a point `x` where `f` is conformal: the number `c > 0` with `⟨f'(x) u, f'(x) v⟩ = c ⟨u, v⟩`, the square of the factor by which the derivative stretches lengths; `0` where `f` is not conformal (Mathlib `conformalFactorAt`)" },
+  { name := phrase!"lower LDL factor of $v$", ty := MAT ⟶ MAT, value := .constAt (C0 + 738) [P, Q],
+    doc := "of a positive definite square matrix `S` over the real or the complex numbers indexed by a finite totally ordered set: the lower triangular matrix `L` with `1` on the diagonal and `S = L D L*` for a diagonal `D`, the decomposition being unique; the zero matrix for a matrix that is not positive definite (Mathlib `LDL.lower`)" },
+  { name := phrase!"diagonal LDL factor of $v$", ty := MAT ⟶ MAT, value := .constAt (C0 + 739) [P, Q],
+    doc := "of a positive definite square matrix `S` over the real or the complex numbers indexed by a finite totally ordered set: the diagonal matrix `D` with `S = L D L*` for a lower triangular `L` with `1` on the diagonal; the zero matrix for a matrix that is not positive definite (Mathlib `LDL.diag`)" },
+  { name := phrase!"distributional support of $v$", ty := (P ⟶ .real) ⟶ SQ, value := .constAt (C0 + 741) [P, Q],
+    doc := "of a real function `T` of the real test functions on a topological space `X` (a distribution): the intersection of the closed sets on whose complement `T` vanishes, the complement of the largest open set on which it vanishes (Mathlib `Distribution.dsupport`, of a real distribution)" },
+  { name := phrase!"weight of the modular form $v$", ty := (.tapp (.tcon (K0 + 145)) .real) ⟶ .real, value := .constAt (C0 + 742) [],
+    doc := "of a level-one modular form: the integer `k` of the factor `(cz + d)^k`" },
+  { name := phrase!"completed L-function of $v$ at $v$", ty := (.tapp (.tcon (K0 + 145)) .real) ⟶ C ⟶ C, value := .constAt (C0 + 743) [],
+    doc := "of a level-one modular form `f` of weight `k > 0` and a complex number `s`: the value at `s` of the entire continuation of the Mellin transform `Λ(f, s) = ∫_0^∞ (f(it) - a_0) t^(s-1) dt` of `f` along the imaginary axis; `0` for a weight `k ≤ 0` (Mathlib `ModularForm.Λ`)" },
+  { name := phrase!"L-function of the modular form $v$ at $v$", ty := (.tapp (.tcon (K0 + 145)) .real) ⟶ C ⟶ C, value := .constAt (C0 + 744) [],
+    doc := "of a level-one modular form `f` of weight `k > 0` and a complex number `s`: its completed L-function at `s` without the Gamma factor, `L(f, s) = Λ(f, s) · 2 / Γ_ℂ(s)`, the sum of `a_n n^(-s)` where that converges (Mathlib `ModularForm.L`); `0` for a weight `k ≤ 0`" },
+  { name := phrase!"dual set system of $v$ relative to $v$", ty := (SP ⟶ .prop) ⟶ SP ⟶ ((SP ⟶ .prop) ⟶ .prop), value := .constAt (C0 + 745) [P],
+    doc := "of a finite set `𝒜` of finite subsets and a finite subset `X`: the set of the sets `{A ∈ 𝒜 : x ∈ A}` for `x ∈ X`, the columns of the incidence matrix of `𝒜` and `X` (Mathlib `Finset.dualFamily`; the VC dimension of it is less than `2^(d+1)` where that of `𝒜` is `d`)" },
+  { name := phrase!"diagonal matrix of $v$", ty := (Q ⟶ P) ⟶ MAT, value := .constAt (C0 + 746) [P, Q],
+    doc := "of a map `d` of a finite index set `I` into a ring: the square matrix indexed by `I` with `d(i)` in row `i` and column `i` and `0` elsewhere (Mathlib `Matrix.diagonal d`)" },
+  { name := phrase!"supremum of $v$", ty := SP ⟶ P, value := .constAt (C0 + 748) [P],
+    doc := "of a subset of a complete lattice: its least upper bound (Mathlib `sSup A`); `a supremum of $A$` is a least upper bound in any ordered set (`IsLUB`)" },
+  { name := phrase!"infimum of $v$", ty := SP ⟶ P, value := .constAt (C0 + 749) [P],
+    doc := "of a subset of a complete lattice: its greatest lower bound (Mathlib `sInf A`); `an infimum of $A$` is a greatest lower bound in any ordered set (`IsGLB`)" },
   { name := phrase!"torsor quotient of $v$ by $v$", ty := P ⟶ P ⟶ Q, value := .constAt (C0 + 688) [P, Q],
     doc := "of two points of a torsor over a group: the element `g` of the group with `g • q = p` (Mathlib `p /ₛ q`, `SDiv.sdiv`)" },
   { name := phrase!"orbit of $v$", ty := P ⟶ SP, value := .constAt (C0 + 690) [P, Q],

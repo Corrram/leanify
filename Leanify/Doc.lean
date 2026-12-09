@@ -5704,6 +5704,14 @@ def subBaseVars (st : St) (bound : List Codes) (m : MT) : List Codes :=
     !bound.contains k && st.envBinders.any (fun b => b.name == k && match b.ty with | .fn _ _ => true | _ => false) &&
       !(st.globs.any fun g => g.key == k && g.family)
 
+/-- The superscripts `c` of the sets `A` in a formula (`A^c`, with `isSet` on the names), with
+repetitions. -/
+def complSups (isSet : Codes → Bool) : Nat → MT → List Codes
+  | 0, _ => []
+  | f + 1, m =>
+    (match m with | .sup (.id k) (.id [99]) => if isSet k then [[99]] else [] | _ => []) ++
+      (mtChildren m).flatMap (complSups isSet f)
+
 /-- The free identifiers `free` of a condition `m` (with repetitions) without the letters
 that occur in it only as the subscript of a name that the scope binds (`k` in `x_k`,
 after `Let $x_k>0$.`): such a letter is part of the name, not a variable. -/
@@ -5712,6 +5720,14 @@ def dropBoundIndices (st : St) (m : MT) (free : List Codes) : List Codes :=
     st.envBinders.any (·.name == n) || st.fixed.any (·.2.name == n)
   -- (the letter of a symbol with a numeral as superscript, `\Phi` of `\Phi^2`, is no variable)
   let free := free.filter fun i => !(st.globs.any fun g => Elab.powerName g.key == some i)
+  -- (`A^c` of a set `A` that the scope binds is its complement, which `Elab.term` reads before
+  -- a power: the letter `c` is no variable where each of its uses is such a superscript; nor
+  -- is `\complement` of `A^{\complement}`)
+  let isSet (k : Codes) : Bool := (st.envBinders ++ st.fixed.map (·.2)).any fun b =>
+    b.name == k && (match b.ty with | .fn _ .prop => true | _ => false)
+  let compl := complSups isSet 64 m
+  let free := free.filter fun i =>
+    i != w!"\\complement" && !(i == [99] && (free.filter (· == i)).length ≤ compl.length)
   -- (a family at a numeral, `Q_1` of the family `Q_t`, is no variable)
   let famAt (i : Codes) : Bool :=
     let ds := i.reverse.takeWhile fun c => 48 ≤ c && c ≤ 57

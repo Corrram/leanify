@@ -933,3 +933,61 @@ Not read (diagnosed, not done):
   these structures as data over the built types (a `TyCon` whose Lean class bundles `Algebra Fq[X] F`,
   `Algebra (RatFunc Fq) F`, `IsScalarTower`, `FunctionField Fq F`), and a finite field noun under it.
 - `Module.IsTorsion' M S` for a submonoid `S` of scalars other than the powers of one element.
+
+
+# Reopened by the skip audit, batch W (2026-12-08): subsets, heights, eigenvalues, objects of fixed types
+
+Read now (tests/GapReopenedB1 … B4, the last with `vocab={types,complex}`):
+- `lindelöf` (`lindelof`), `sigma-compact`, `simply connected`, `totally separated` of a subset of a topological
+  space (Mathlib `IsLindelof`, `IsSigmaCompact`, `IsSimplyConnected`, `IsTotallySeparated`), beside the adjectives
+  of the space, as `totally disconnected` was; `with the upper set topology`, `with the lower set topology` (the
+  Alexandrov topologies, `Topology.IsUpperSet`/`IsLowerSet`, said of an ordered topological space).
+- `the column $j$ of $A$`, `the $j$th column of $A$` of a rectangular matrix (a family of maps) and of a square
+  matrix: a map of the row indices, `Let $c$ be the column $j$ of $A$` binds it pointwise (`Matrix.col`).
+- `the graph of $f$ on $A$`, a relation from `X` to `Y` (`Set.graphOn`); `the region between $f$ and $g$ over
+  $A$`, a subset of the product `X\times\mathbb{R}` through `Pairs` (`regionBetween`).
+- Numbers only: `the $n$th integer-indexed Fibonacci number` (`Int.fib`), `the first (second) integer Bézout
+  coefficient of $a$ and $b$` (`Int.gcdA`, `Int.gcdB`); the words of the fields `combinatorics` and `arithmetic`
+  for natural numbers keep their meanings (`Nat.fib`, `Nat.gcdA`), which are not meaningful at negative numbers.
+- Heights: `a product formula field` (the data class `Height.AdmissibleAbsValues`), `the multiplicative
+  (logarithmic) height of $x$` of an element or of a family indexed by a set, `the total weight of $K$`; on a number
+  field `the relative multiplicative (logarithmic) height of $x$` and `the absolute multiplicative (logarithmic)
+  height of $x$`. A number field is a property class, which a sentence may state of a product formula field, so the
+  entries of number fields under the same words had two meanings there: they have words of their own.
+- Eigenvalues: `the $k$th largest eigenvalue of $A$` of a square matrix over an rclike field (`λ_1 ≥ … ≥ λ_n`,
+  `Matrix.IsHermitian.eigenvalues₀` at `k - 1`, `0` out of range or for a matrix that is not Hermitian), `the
+  eigenvalue of $A$ at $i$` (`Matrix.IsHermitian.eigenvalues`); `Hermitian` of a square matrix over an rclike
+  field (class 38 does not give the star ring 93 that the vocabulary's `Hermitian` needs); `symmetric` of a map of a
+  real inner product space to itself (`LinearMap.IsSymmetric` of the linear map) and `the $k$th largest eigenvalue
+  of $T$` (`LinearMap.IsSymmetric.eigenvalues`, finite-dimensional spaces).
+- `the conformal factor of $f$ at $x$`, `the lower (diagonal) LDL factor of $A$` (index set finite and totally
+  ordered; `LocallyFiniteOrderBot` from the finite order), `the diagonal matrix of $d$` (`Matrix.diagonal`),
+  `analytic on $A$` (`AnalyticOn`), `the supremum (infimum) of $A$` of a subset of a complete lattice, an object
+  (`sSup`, `sInf`; `a supremum of $A$` stays `IsLUB` in any ordered set).
+- Objects of a fixed Lean type through a constructor at a type that the vocabulary uses at `ℝ` (as `a bounding
+  sieve`): `a level-one modular form` (`Σ k, ModularForm 𝒮ℒ k`) with `the weight of the modular form $f$`, `the
+  completed L-function of $f$ at $s$`, `the L-function of the modular form $f$ at $s$` (`ModularForm.Λ`, `L`, at
+  `k > 0`): the special case of level one of Mathlib's forms for any arithmetic subgroup.
+- A type of real test functions over a space, `Let $F$ be a real test function space over $X$.` (`FunLike F X ℝ`
+  as a class over `X`, `Leanify.Types.WRealFunLikeOf`): `$T$ is vanishing on $U$` and `the distributional support
+  of $T$` of a real distribution `T : F → ℝ` (`Distribution.IsVanishingOn`, `dsupport`): the special case of real
+  test functions and real values of Mathlib's maps `F → V` from any `FunLike F α β`.
+- A set of sets of subsets as the value of a notion, bound by `Let $\mathcal{D}$ be …`: `the dual set system of
+  $\mathcal{A}$ relative to $S$` (`Finset.dualFamily`, of the finite members of `𝒜` and a finite `S`).
+- Reader: `If $a\in A^c$, …` bound the letter `c` of the complement as an unused real variable. `Doc.dropBoundIndices`
+  now leaves out the letter `c` of `A^c` where `A` is a set of the scope (`envBinders`, `fixed`) and every use of `c`
+  in the condition is such a superscript, and the command `\complement` of `A^{\complement}`.
+
+Not read (diagnosed, not done):
+- `$T$ vanishes on $U$`: the verb `vanishes` is read by another form up to `vanishes`; the adjective is.
+- `Let $D$ be the NOTION` of a square matrix (`unsupported construction`), and a notion of a matrix inside the slot
+  of another (`the diagonal entry of the diagonal matrix of $d$ at $i$`): the claims use the notion in one slot.
+- `For every $A\subseteq X$, if $a\in A^c$, …`: a set bound in the same sentence is not in the scope that
+  `dropBoundIndices` sees; `c` still gets a binder there (the conditions of `binderInfosRaw` have `before`, the
+  test of `isHyp` only names).
+- `λ_{k+1} ≤ λ_k`: the eigenvalues are `0` out of range, and the number of elements of an index set (a type) is not
+  read (`the number of elements of $I$` is a type mismatch), so the order of the eigenvalues is not stated.
+- Mathlib's general forms of the special cases above: distributions `F → V` into a type of the article and test
+  functions into another (four types: a map from a type bound over two others to a fourth, not among
+  `Vocab.foursAt`'s cases), modular forms of an arithmetic subgroup and a weight that a sentence names (a type that
+  depends on a subgroup and a number).

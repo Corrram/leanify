@@ -615,6 +615,23 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Topology.Order.UpperLowerSetTopology
+import Mathlib.LinearAlgebra.Matrix.Defs
+import Mathlib.Data.Set.Operations
+import Mathlib.Data.Set.Prod
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.Data.Int.Fib.Basic
+import Mathlib.Data.Int.GCD
+import Mathlib.NumberTheory.Height.Basic
+import Mathlib.NumberTheory.Height.NumberField
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.InnerProductSpace.Spectrum
+import Mathlib.Analysis.Calculus.Conformal.InnerProduct
+import Mathlib.Analysis.Matrix.LDL
+import Mathlib.Order.CompleteLattice.Basic
+import Mathlib.Analysis.Distribution.Support
+import Mathlib.NumberTheory.ModularForms.LFunction
+import Mathlib.Combinatorics.SetFamily.DualVC
 import Mathlib.Algebra.Order.Sub.Defs
 import Mathlib.Algebra.Order.Sub.Basic
 import Mathlib.Algebra.Group.NatPowAssoc
@@ -3869,6 +3886,79 @@ noncomputable abbrev VZsmulOf {α : Type} [AddGroup α] (n : ℝ) (a : α) : α 
 noncomputable abbrev VZpowOf {α : Type} [Group α] (a : α) (n : ℝ) : α := a ^ ⌊n⌋
 abbrev VOneLePartOf {α : Type} [Lattice α] [Group α] (a : α) : α := a⁺ᵐ
 abbrev VLeOnePartOf {α : Type} [Lattice α] [Group α] (a : α) : α := a⁻ᵐ
+abbrev WIsLindelofOf {α : Type} [TopologicalSpace α] (s : Set α) : Prop := IsLindelof s
+abbrev WIsSigmaCompactOf {α : Type} [TopologicalSpace α] (s : Set α) : Prop := IsSigmaCompact s
+abbrev WIsSimplyConnectedOf {α : Type} [TopologicalSpace α] (s : Set α) : Prop := IsSimplyConnected s
+abbrev WIsTotallySeparatedOf {α : Type} [TopologicalSpace α] (s : Set α) : Prop := IsTotallySeparated s
+abbrev WMatColOf {ι κ α : Type} (A : ι → κ → α) (j : κ) : ι → α := Matrix.col (Matrix.of A) j
+abbrev WSqColOf {α ι : Type} (A : SqMatrix ι α) (j : ι) : ι → α := Matrix.col A j
+abbrev WGraphOnOf {α β : Type} (f : α → β) (s : Set α) : α → β → Prop := fun a b => (a, b) ∈ Set.graphOn f s
+abbrev WRegionBetweenOf {π α : Type} [Pairs α ℝ π] (f g : α → ℝ) (s : Set α) : Set π := fun p => (@fstOf π α ℝ _ p, @sndOf π α ℝ _ p) ∈ regionBetween f g s
+noncomputable abbrev WIntFibOf (n : ℝ) : ℝ := (Int.fib ⌊n⌋ : ℝ)
+noncomputable abbrev WIntGcdAOf (a b : ℝ) : ℝ := (Int.gcdA ⌊a⌋ ⌊b⌋ : ℝ)
+noncomputable abbrev WIntGcdBOf (a b : ℝ) : ℝ := (Int.gcdB ⌊a⌋ ⌊b⌋ : ℝ)
+noncomputable abbrev WPFMulHeight1Of {K : Type} [Field K] [Height.AdmissibleAbsValues K] (x : K) : ℝ := Height.mulHeight₁ x
+noncomputable abbrev WPFLogHeight1Of {K : Type} [Field K] [Height.AdmissibleAbsValues K] (x : K) : ℝ := Height.logHeight₁ x
+noncomputable abbrev WPFMulHeightOf {ι K : Type} [Field K] [Height.AdmissibleAbsValues K] (x : ι → K) : ℝ := Height.mulHeight x
+noncomputable abbrev WPFLogHeightOf {ι K : Type} [Field K] [Height.AdmissibleAbsValues K] (x : ι → K) : ℝ := Height.logHeight x
+noncomputable abbrev WPFTotalWeightOf {K : Type} [Field K] [Height.AdmissibleAbsValues K] (_ : Set K) : ℝ := (Height.totalWeight K : ℝ)
+noncomputable abbrev WNFMulHeight1Of {K : Type} [Field K] [NumberField K] (x : K) : ℝ := Height.mulHeight₁ x
+noncomputable abbrev WNFLogHeight1Of {K : Type} [Field K] [NumberField K] (x : K) : ℝ := Height.logHeight₁ x
+noncomputable abbrev WNFMulHeightOf {ι K : Type} [Field K] [NumberField K] (x : ι → K) : ℝ := Height.mulHeight x
+noncomputable abbrev WNFLogHeightOf {ι K : Type} [Field K] [NumberField K] (x : ι → K) : ℝ := Height.logHeight x
+noncomputable abbrev WNFAbsMulHeightOf {K : Type} [Field K] [NumberField K] (x : K) : ℝ := NumberField.absMulHeight₁ x
+noncomputable abbrev WNFAbsLogHeightOf {K : Type} [Field K] [NumberField K] (x : K) : ℝ := NumberField.absLogHeight₁ x
+abbrev WIsHermitianRCOf {𝕜 ι : Type} [RCLike 𝕜] (A : SqMatrix ι 𝕜) : Prop := Matrix.IsHermitian A
+open Classical in
+noncomputable abbrev WHermEigenvalueOf {𝕜 ι : Type} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι 𝕜) (k : ℝ) : ℝ :=
+  if h : Matrix.IsHermitian A ∧ 1 ≤ ⌊k⌋₊ ∧ ⌊k⌋₊ ≤ Fintype.card ι then
+    h.1.eigenvalues₀ ⟨⌊k⌋₊ - 1, by have := h.2; omega⟩
+  else 0
+open Classical in
+noncomputable abbrev WHermEigenvaluesOf {𝕜 ι : Type} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι 𝕜) (i : ι) : ℝ :=
+  if h : Matrix.IsHermitian A then h.eigenvalues i else 0
+abbrev WIsSymmetricOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (T : E → E) : Prop := ∃ h : IsLinearMap ℝ T, (IsLinearMap.mk' T h).IsSymmetric
+open Classical in
+noncomputable abbrev WSymmEigenvalueOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (T : E → E) (k : ℝ) : ℝ :=
+  if h : FiniteDimensional ℝ E ∧ WIsSymmetricOf T ∧ 1 ≤ ⌊k⌋₊ ∧ ⌊k⌋₊ ≤ Module.finrank ℝ E then
+    haveI := h.1
+    h.2.1.choose_spec.eigenvalues rfl ⟨⌊k⌋₊ - 1, by have := h.2.2; omega⟩
+  else 0
+open Classical in
+noncomputable abbrev WConformalFactorOf {E F : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] (f : E → F) (x : E) : ℝ :=
+  if h : ConformalAt f x then conformalFactorAt h else 0
+open scoped ComplexOrder in
+open Classical in
+noncomputable abbrev WLDLLowerOf {𝕜 ι : Type} [RCLike 𝕜] [Fintype ι] [LinearOrder ι] (S : SqMatrix ι 𝕜) : SqMatrix ι 𝕜 :=
+  letI : LocallyFiniteOrderBot ι := LocallyFiniteOrderBot.ofIic' ι (fun a => Finset.univ.filter (· ≤ a)) (by simp)
+  if h : Matrix.PosDef S then LDL.lower h else 0
+open scoped ComplexOrder in
+open Classical in
+noncomputable abbrev WLDLDiagOf {𝕜 ι : Type} [RCLike 𝕜] [Fintype ι] [LinearOrder ι] (S : SqMatrix ι 𝕜) : SqMatrix ι 𝕜 :=
+  letI : LocallyFiniteOrderBot ι := LocallyFiniteOrderBot.ofIic' ι (fun a => Finset.univ.filter (· ≤ a)) (by simp)
+  if h : Matrix.PosDef S then LDL.diag h else 0
+/-- A type `F` whose elements are real functions on `α` through an injective coercion (Mathlib
+`FunLike F α ℝ`): the test functions of a space of distributions, with `α` first, as a class over `α`. -/
+abbrev WRealFunLikeOf (α F : Type) : Type := FunLike F α ℝ
+abbrev WIsVanishingOnOf {F α : Type} [TopologicalSpace α] [WRealFunLikeOf α F] (T : F → ℝ) (s : Set α) : Prop := Distribution.IsVanishingOn T s
+abbrev WDSupportOf {F α : Type} [TopologicalSpace α] [WRealFunLikeOf α F] (T : F → ℝ) : Set α := Distribution.dsupport T
+/-- The modular forms of level one (for the image of `SL(2, ℤ)` in `GL(2, ℝ)`) of all integer weights,
+as a constructor at a type, which the vocabulary uses at the real numbers: `Let $f$ be a level-one
+modular form.` is a variable of `WLevelOneFormAt ℝ`, an integer `k` with a modular form of weight `k`. -/
+abbrev WLevelOneFormAt (_ : Type) : Type :=
+  Σ k : ℤ, ModularForm (MonoidHom.range (Matrix.SpecialLinearGroup.mapGL ℝ :
+    Matrix.SpecialLinearGroup (Fin 2) ℤ →* Matrix.GeneralLinearGroup (Fin 2) ℝ)) k
+abbrev WFormWeightOf (f : WLevelOneFormAt ℝ) : ℝ := (f.1 : ℝ)
+open Classical in
+noncomputable abbrev WFormCompletedLOf (f : WLevelOneFormAt ℝ) (s : ℂ) : ℂ := if h : 0 < f.1 then ModularForm.Λ h f.2 s else 0
+open Classical in
+noncomputable abbrev WFormLOf (f : WLevelOneFormAt ℝ) (s : ℂ) : ℂ := if h : 0 < f.1 then ModularForm.L h f.2 s else 0
+noncomputable abbrev WDualFamilyOf {α : Type} (A : Set (Set α)) (X : Set α) : Set (Set (Set α)) :=
+  by classical exact {C | ∃ D ∈ Finset.dualFamily (finsetsOf A) (finsetOf X), setsOf D = C}
+abbrev WDiagonalOf {α ι : Type} [Zero α] [DecidableEq ι] (d : ι → α) : SqMatrix ι α := Matrix.diagonal d
+abbrev WAnalyticOnOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) (s : Set E) : Prop := AnalyticOn 𝕜 f s
+abbrev WSSupOf {α : Type} [CompleteLattice α] (s : Set α) : α := sSup s
+abbrev WSInfOf {α : Type} [CompleteLattice α] (s : Set α) : α := sInf s
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

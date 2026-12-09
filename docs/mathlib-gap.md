@@ -6,19 +6,19 @@ that the vocabulary does not mean yet. How a row is worked on is in
 [mathlib-gap/README.md](../mathlib-gap/README.md).
 
 Mathlib's mathematical folders have 58592 definitions, structures, classes and
-inductive types; the vocabulary means 1092 declarations of Mathlib (with the
+inductive types; the vocabulary means 3729 declarations of Mathlib (with the
 ones that its own definitions are made of).
 
 ## By shape
 
 | Shape | covered | open | blocked | done | stuck | skip | recipe |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `class-prop` | 97 | 740 | 640 | 0 | 0 | 0 | kindAdj in Leanify/Library/Types.lean (+ a row of its class table) |
-| `class-data` | 41 | 361 | 62 | 0 | 0 | 0 | kindOf / kindOver in Leanify/Library/Types.lean (+ a row of its class table) |
-| `pred` | 154 | 916 | 1264 | 0 | 0 | 0 | an adjective or relation: a constant whose meaning is the Mathlib declaration |
-| `func` | 265 | 1181 | 30284 | 0 | 0 | 0 | a constant (function or number) whose meaning is the Mathlib declaration |
-| `method` | 16 | 93 | 187 | 0 | 0 | 0 | a constant of the field types, written for every type with the class |
-| `type` | 77 | 0 | 6051 | 0 | 0 | 0 | blocked: the core binds no objects of a type built from types |
+| `class-prop` | 651 | 131 | 503 | 18 | 0 | 174 | kindAdj in Leanify/Library/Types.lean (+ a row of its class table) |
+| `class-data` | 331 | 7 | 54 | 0 | 0 | 72 | kindOf / kindOver in Leanify/Library/Types.lean (+ a row of its class table) |
+| `pred` | 922 | 281 | 973 | 27 | 6 | 125 | an adjective or relation: a constant whose meaning is the Mathlib declaration |
+| `func` | 1009 | 3733 | 26519 | 77 | 1 | 391 | a constant (function or number) whose meaning is the Mathlib declaration |
+| `method` | 66 | 59 | 122 | 28 | 0 | 21 | a constant of the field types, written for every type with the class |
+| `type` | 109 | 0 | 6019 | 0 | 0 | 0 | blocked: the core binds no objects of a type built from types |
 
 Left out as not objects: 16163 instances, parents
 of classes and constructions of instances.
@@ -27,32 +27,32 @@ of classes and constructions of instances.
 
 | Folder | covered | open | blocked |
 | --- | ---: | ---: | ---: |
-| `Mathlib.CategoryTheory` | 0 | 299 | 10451 |
-| `Mathlib.Algebra` | 106 | 605 | 6747 |
-| `Mathlib.Topology` | 107 | 363 | 2966 |
-| `Mathlib.RingTheory` | 29 | 172 | 2312 |
-| `Mathlib.Data` | 70 | 281 | 2105 |
-| `Mathlib.Analysis` | 72 | 326 | 1665 |
-| `Mathlib.Order` | 62 | 296 | 1529 |
-| `Mathlib.LinearAlgebra` | 29 | 115 | 1577 |
-| `Mathlib.AlgebraicTopology` | 1 | 14 | 1322 |
-| `Mathlib.GroupTheory` | 23 | 109 | 1170 |
-| `Mathlib.AlgebraicGeometry` | 0 | 4 | 1020 |
-| `Mathlib.Combinatorics` | 42 | 182 | 807 |
-| `Mathlib.NumberTheory` | 18 | 177 | 613 |
-| `Mathlib.MeasureTheory` | 21 | 105 | 638 |
-| `Mathlib.Geometry` | 5 | 27 | 662 |
-| `Mathlib.RepresentationTheory` | 0 | 9 | 583 |
-| `Mathlib.Computability` | 0 | 32 | 466 |
-| `Mathlib.Logic` | 12 | 59 | 378 |
-| `Mathlib.ModelTheory` | 0 | 11 | 382 |
-| `Mathlib.FieldTheory` | 5 | 32 | 288 |
-| `Mathlib.Probability` | 15 | 20 | 238 |
-| `Mathlib.SetTheory` | 1 | 8 | 220 |
+| `Mathlib.CategoryTheory` | 262 | 432 | 10012 |
+| `Mathlib.Algebra` | 542 | 1212 | 5519 |
+| `Mathlib.Topology` | 436 | 564 | 2399 |
+| `Mathlib.RingTheory` | 173 | 354 | 1955 |
+| `Mathlib.Data` | 184 | 159 | 1935 |
+| `Mathlib.Analysis` | 311 | 231 | 1429 |
+| `Mathlib.LinearAlgebra` | 131 | 269 | 1296 |
+| `Mathlib.Order` | 279 | 208 | 1316 |
+| `Mathlib.AlgebraicTopology` | 10 | 17 | 1305 |
+| `Mathlib.GroupTheory` | 102 | 200 | 968 |
+| `Mathlib.AlgebraicGeometry` | 1 | 0 | 1020 |
+| `Mathlib.Combinatorics` | 193 | 21 | 783 |
+| `Mathlib.Geometry` | 30 | 7 | 654 |
+| `Mathlib.MeasureTheory` | 97 | 181 | 452 |
+| `Mathlib.NumberTheory` | 122 | 41 | 569 |
+| `Mathlib.RepresentationTheory` | 9 | 3 | 580 |
+| `Mathlib.Computability` | 17 | 1 | 465 |
+| `Mathlib.ModelTheory` | 12 | 0 | 377 |
+| `Mathlib.Logic` | 48 | 127 | 249 |
+| `Mathlib.FieldTheory` | 33 | 118 | 170 |
+| `Mathlib.Probability` | 30 | 45 | 191 |
+| `Mathlib.SetTheory` | 7 | 3 | 215 |
 | `Mathlib.Condensed` | 0 | 0 | 177 |
-| `Mathlib.Basic` | 25 | 28 | 97 |
-| `Mathlib.Dynamics` | 5 | 15 | 70 |
-| `Mathlib.InformationTheory` | 2 | 2 | 5 |
+| `Mathlib.Basic` | 35 | 11 | 86 |
+| `Mathlib.Dynamics` | 20 | 7 | 63 |
+| `Mathlib.InformationTheory` | 4 | 0 | 5 |
 
 ## What blocks most
 
@@ -61,46 +61,46 @@ this type is the only thing missing for (they open once the core reads it).
 
 | Type | rows that need it | alone |
 | --- | ---: | ---: |
-| `Quiver.Hom` | 4452 | 428 |
-| `CategoryTheory.Functor` | 5252 | 347 |
-| `LinearMap` | 1135 | 192 |
-| `CategoryTheory.Iso` | 2853 | 135 |
-| `MeasureTheory.Measure` | 391 | 131 |
+| `CategoryTheory.Functor` | 5252 | 526 |
+| `CategoryTheory.Iso` | 2853 | 205 |
 | `List` | 392 | 114 |
-| `Equiv` | 1875 | 112 |
-| `Filter` | 170 | 101 |
-| `RingHom` | 596 | 101 |
-| `ContinuousLinearMap` | 490 | 98 |
-| `AddMonoidHom` | 524 | 92 |
-| `CategoryTheory.MorphismProperty` | 422 | 91 |
-| `Ideal` | 502 | 82 |
-| `Subtype` | 1990 | 77 |
-| `CategoryTheory.ObjectProperty` | 182 | 73 |
+| `CategoryTheory.MorphismProperty` | 422 | 105 |
+| `AlgebraicGeometry.Scheme` | 508 | 82 |
+| `CategoryTheory.ObjectProperty` | 182 | 77 |
 | `Ordnode` | 107 | 71 |
 | `Multiset` | 149 | 71 |
-| `MonoidHom` | 641 | 68 |
-| `Submodule` | 507 | 67 |
-| `Submonoid` | 216 | 64 |
-| `LinearEquiv` | 698 | 60 |
-| `AlgHom` | 462 | 58 |
+| `HomologicalComplex` | 375 | 65 |
+| `ProbabilityTheory.Kernel` | 89 | 62 |
+| `ENNReal` | 258 | 59 |
 | `Matroid` | 73 | 57 |
-| `AddSubgroup` | 202 | 56 |
-| `Homeomorph` | 269 | 55 |
-| `Set.Elem` | 779 | 55 |
-| `AlgEquiv` | 465 | 53 |
+| `SSet` | 226 | 53 |
+| `NNReal` | 143 | 51 |
+| `CategoryTheory.ComposableArrows` | 107 | 50 |
 | `WeierstrassCurve` | 69 | 49 |
-| `MeasurableEquiv` | 93 | 48 |
+| `CategoryTheory.ShortComplex` | 374 | 48 |
 | `MvPolynomial` | 210 | 48 |
-| `Subgroup` | 311 | 48 |
-| `ProbabilityTheory.Kernel` | 91 | 47 |
 | `OpenPartialHomeomorph` | 85 | 44 |
-| `Module.Basis` | 251 | 42 |
+| `Module.Basis` | 249 | 42 |
 | `List.Vector` | 57 | 42 |
-| `ContinuousMap` | 275 | 41 |
-| `Function.Embedding` | 160 | 41 |
-| `AddSubmonoid` | 92 | 41 |
+| `Sum` | 392 | 41 |
 | `Finsupp` | 268 | 40 |
-| `Sum` | 392 | 38 |
+| `SimpleGraph.Walk` | 61 | 37 |
+| `TopCat` | 266 | 36 |
+| `PowerSeries` | 95 | 35 |
+| `Units` | 298 | 35 |
+| `CochainComplex` | 208 | 33 |
+| `Sym2` | 74 | 32 |
+| `RootPairing` | 90 | 31 |
+| `PFun` | 45 | 31 |
+| `SetRel` | 52 | 30 |
+| `Sigma` | 261 | 30 |
+| `PartialEquiv` | 53 | 29 |
+| `Finpartition` | 37 | 29 |
+| `Stream'` | 47 | 29 |
+| `FirstOrder.Language` | 84 | 29 |
+| `CategoryTheory.Abelian.SpectralObject` | 98 | 29 |
+| `Option` | 184 | 28 |
+| `Quotient` | 83 | 28 |
 
 ## Mathlib's curated lists
 
@@ -109,62 +109,62 @@ The entries of `docs/undergrad.yaml` (the undergraduate curriculum) and
 
 | List | covered | open | blocked | done | stuck | skip | not an object (instance) | theorem, or not found |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| undergrad | 102 | 28 | 94 | 0 | 0 | 0 | 21 | 128 |
-| overview | 37 | 30 | 133 | 0 | 0 | 0 | 9 | 117 |
+| undergrad | 135 | 30 | 60 | 1 | 0 | 0 | 19 | 128 |
+| overview | 68 | 9 | 122 | 1 | 0 | 1 | 8 | 117 |
 
-Of the open rows, 2966 ask for no class that the vocabulary does not give.
+Of the open rows, 3742 ask for no class that the vocabulary does not give.
 
 ## The first open rows
 
 | Rank | Name | Shape | Phrase | Uses | Classes it needs first |
 | ---: | --- | --- | --- | ---: | --- |
-| 1 | `AddTorsor` | class-data | affine space | 2064 |  |
-| 2 | `BorelSpace` | class-prop | Borel sigma-algebras | 1986 |  |
-| 3 | `MulAction` | class-data | group action | 1812 |  |
-| 4 | `IsFractionRing` | pred | field of fractions of an integral domain | 1004 |  |
-| 5 | `Invertible` | class-data | invertible elements | 663 |  |
-| 6 | `CharP` | class-prop | characteristic p | 591 |  |
-| 7 | `IsSelfAdjoint` | pred | self-adjoint endomorphism | 568 |  |
-| 8 | `minpoly` | func | minimal polynomial | 377 |  |
-| 9 | `IsStarNormal` | class-prop | normal endomorphism | 190 |  |
-| 10 | `Complex.cos` | func | cos | 185 |  |
-| 11 | `Complex.sin` | func | sin | 168 |  |
-| 12 | `NormedSpace.exp` | func | matrix exponential | 149 |  |
-| 13 | `Polynomial.cyclotomic` | func | cyclotomic polynomials in $\Q[X]$ | 130 |  |
-| 14 | `MulAction.orbit` | func | orbit | 102 |  |
-| 15 | `MeasureTheory.MeasureSpace` | class-data | Lebesgue measure | 93 |  |
-| 16 | `connectedComponent` | func | connected components | 57 |  |
-| 17 | `IsPathConnected` | pred | path connectedness | 56 |  |
-| 18 | `Real.arsinh` | func | inverse hyperbolic trigonometric functions | 50 |  |
-| 19 | `Set.extremePoints` | func | extreme point | 44 |  |
-| 20 | `lineDeriv` | func | directional derivative | 40 |  |
-| 21 | `QuadraticMap.polar` | func | polar form of a quadratic | 39 |  |
-| 22 | `gradient` | func | gradient vector | 19 |  |
-| 23 | `EuclideanGeometry.Concyclic` | pred | cocyclicity | 10 |  |
-| 24 | `Set.finrank` | func | rank of a set of vectors | 7 |  |
-| 25 | `Nat.xgcd` | func | Euclid's' algorithm | 2 |  |
-| 26 | `GCDMonoid.gcd` | method | greatest common divisor | 116 | `GCDMonoid` |
-| 27 | `GCDMonoid.lcm` | method | least common multiple | 70 | `GCDMonoid` |
-| 28 | `DirectSum.IsInternal` | pred | direct sum | 68 | `AddSubmonoidClass` |
-| 29 | `CategoryTheory.Category` | class-data | category | 54090 |  |
-| 30 | `CategoryTheory.MonoidalCategory` | class-data | monoidal category | 4853 |  |
-| 31 | `CategoryTheory.Abelian` | class-data | abelian category | 2761 |  |
-| 32 | `UniformSpace` | class-data | uniform space | 2528 |  |
-| 33 | `NormedAddTorsor` | class-data | Euclidean affine space | 1521 |  |
-| 34 | `OrderTopology` | class-prop | order topology | 1482 |  |
-| 35 | `IsOrderedRing` | class-prop | ordered ring | 1014 |  |
-| 36 | `FiberBundle` | class-data | topological fiber bundle | 629 |  |
-| 37 | `VectorBundle` | class-prop | topological vector bundle | 410 |  |
-| 38 | `Bornology` | class-data | Bornology | 270 |  |
-| 39 | `IsNoetherian` | class-prop | Noetherian module | 257 |  |
-| 40 | `AnalyticAt` | pred | analytic function | 252 |  |
-| 41 | `CategoryTheory.MonoidalClosed` | class-data | Cartesian closed | 238 |  |
-| 42 | `Polynomial.Separable` | pred | separable polynomial | 93 |  |
-| 43 | `SimpleGraph.adjMatrix` | func | adjacency matrix | 46 |  |
-| 44 | `ack` | func | Ackermann function | 41 |  |
-| 45 | `SequentialSpace` | class-prop | sequential space | 35 |  |
-| 46 | `IsAddFreimanHom` | pred | Freiman homomorphisms | 34 |  |
-| 47 | `MeasureTheory.hittingBtwn` | func | hitting time | 34 |  |
-| 48 | `ThreeAPFree` | pred | sets without arithmetic progressions | 31 |  |
-| 49 | `IsDenseInducing.extend` | func | extension by continuity | 24 |  |
-| 50 | `Finset.addEnergy` | func | Additive energy | 21 |  |
+| 1 | `ProbabilityTheory.iIndepFun` | pred | independence of random variables | 136 |  |
+| 2 | `LinearMap.det` | func | determinant of endomorphisms | 100 |  |
+| 3 | `ClusterPt` | pred | cluster points | 87 |  |
+| 4 | `MeasureTheory.charFun` | func | characteristic function | 80 |  |
+| 5 | `TendstoUniformly` | pred | uniform convergence | 69 |  |
+| 6 | `MapClusterPt` | pred | limit point | 66 |  |
+| 7 | `MeasureTheory.convolution` | func | convolution | 65 |  |
+| 8 | `frobenius` | func | Frobenius morphisms | 64 |  |
+| 9 | `MeasureTheory.Measure.count` | func | counting measure | 57 |  |
+| 10 | `MeasureTheory.TendstoInMeasure` | pred | convergence in probability | 53 |  |
+| 11 | `Matrix.unitaryGroup` | func | unitary group | 46 |  |
+| 12 | `MeasureTheory.HasPDF` | class-prop | probability density function | 38 |  |
+| 13 | `ProbabilityTheory.cond` | func | conditional probability | 35 |  |
+| 14 | `ProbabilityTheory.bernoulliMeasure` | func | Bernoulli law | 27 |  |
+| 15 | `ProbabilityTheory.binomial` | func | binomial law | 22 |  |
+| 16 | `Lagrange.interpolate` | func | Lagrange interpolation | 21 |  |
+| 17 | `ProbabilityTheory.iIndepSet` | pred | independent events | 19 |  |
+| 18 | `ProbabilityTheory.geometricMeasure` | func | geometric law | 9 |  |
+| 19 | `LinearEquiv.toContinuousLinearEquiv` | func | equivalence of norms in finite dimension | 8 |  |
+| 20 | `Polynomial.annIdeal` | func | annihilating polynomials | 8 |  |
+| 21 | `LinearMap.mkContinuous` | func | norm of a continuous linear map | 7 |  |
+| 22 | `Matrix.specialUnitaryGroup` | func | special unitary group | 7 |  |
+| 23 | `Matrix.orthogonalGroup` | func | orthogonal group | 4 |  |
+| 24 | `ProbabilityTheory.moment` | func | moments | 4 |  |
+| 25 | `Matrix.specialOrthogonalGroup` | func | special orthogonal group | 3 |  |
+| 26 | `IsCoercive.continuousLinearEquivOfBilin` | func | Lax-Milgram theorem | 2 |  |
+| 27 | `OrderIso.toHomeomorph` | func | continuity of inverse functions | 2 |  |
+| 28 | `Submodule.orthogonalProjectionOnto` | func | orthogonal projection onto closed vector subspaces | 81 | `Submodule.HasOrthogonalProjection` |
+| 29 | `FourierTransform.fourierCLM` | func | Fourier transforms | 2 | `FourierTransform` `FourierAdd` `FourierSMul` `ContinuousFourier` |
+| 30 | `FourierTransform.fourierInvCLM` | func | inverse Fourier transform | 2 | `FourierTransformInv` `FourierInvAdd` `FourierInvSMul` `ContinuousFourierInv` |
+| 31 | `HasFDerivAt` | pred | differentiable function between normed vector spaces | 332 |  |
+| 32 | `MeasureTheory.Measure.pi` | func | product of finitely many measures | 129 |  |
+| 33 | `Cauchy` | pred | Cauchy filter | 103 |  |
+| 34 | `MeasureTheory.Measure.hausdorffMeasure` | func | Hausdorff measure | 66 |  |
+| 35 | `ProbabilityTheory.IsGaussian` | class-prop | Gaussian measures | 61 |  |
+| 36 | `omegaLimit` | func | omega-limit sets | 33 |  |
+| 37 | `ProbabilityTheory.IsGaussianProcess` | pred | Gaussian processes | 30 |  |
+| 38 | `MeasureTheory.Measure.haarMeasure` | func | Haar measure on a locally compact Hausdorff group | 11 |  |
+| 39 | `Equiv.Perm.subgroupOfMulAction` | func | Cayley's theorem | 0 |  |
+| 40 | `CategoryTheory.ConcreteCategory.hom` | method |  | 3594 |  |
+| 41 | `Filter.EventuallyEq` | pred |  | 1323 |  |
+| 42 | `nonZeroDivisors` | func |  | 927 |  |
+| 43 | `LinearEquiv.symm` | func |  | 918 |  |
+| 44 | `CategoryTheory.MonoidalCategoryStruct.whiskerLeft` | method |  | 785 |  |
+| 45 | `CategoryTheory.MonoidalCategoryStruct.whiskerRight` | method |  | 785 |  |
+| 46 | `IsLocalization` | pred |  | 674 |  |
+| 47 | `MeasureTheory.Measure.map` | func |  | 667 |  |
+| 48 | `RingHomInvPair` | class-prop |  | 652 |  |
+| 49 | `Ideal.map` | func |  | 640 |  |
+| 50 | `CategoryTheory.eqToHom` | func |  | 633 |  |
