@@ -185,7 +185,7 @@ def run_lean():
     os.makedirs(RAW, exist_ok=True)
     subprocess.run(["lake", "build", "mathlibgap", "glossary"], cwd=ROOT, check=True)
     check = os.path.join(ROOT, "tests", "ModelsCheck", "Check.lean")
-    with open(check, "w", encoding="utf-8") as f:
+    with open(check, "w", encoding="utf-8", newline="\n") as f:
         subprocess.run(["lake", "exe", "glossary", "--models"], cwd=ROOT, check=True, stdout=f)
     # (`lake exe` gives the program the search path of the packages, on every platform)
     subprocess.run(["lake", "exe", "mathlibgap", "leanify", check,
@@ -490,7 +490,7 @@ def write_summary(counts, folders, needs_all, needs_only, cur_rows, ledger, n_ro
         L.append(f"| {x['rank']} | `{x['name']}` | {x['shape']} | {x['phrase']} | {x['uses']} | "
                  + " ".join(f"`{c}`" for c in x["classes_missing"].split()) + " |")
     L.append("")
-    with open(SUMMARY, "w", encoding="utf-8") as f:
+    with open(SUMMARY, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L))
 
 
