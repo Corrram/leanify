@@ -76,6 +76,12 @@ READABLE |= {"MeasureTheory.Measure", "Quiver.Hom"}
 # transformations between two functors are the morphisms of the category of functors.
 READABLE |= {"CategoryTheory.Functor", "Opposite", "CategoryTheory.NatTrans"}
 
+# Sorts built from types (wave 3, batch S): classes of the field `types` used as type
+# constructors, as `polynomial` is: `a list of elements of $X$` (`List X`), `a multiset of
+# elements of $X$` (`Multiset X`), `a formal power series over $R$` (`PowerSeries R`); a list
+# or a multiset of natural numbers is one of real numbers whose entries are natural numbers.
+READABLE |= {"List", "Multiset", "PowerSeries"}
+
 # Types whose objects a sentence does not bind, but says through an object the core reads and
 # a property; the meaning chooses the bundled object (`if h : ∃ K : Subgroup G, ↑K = s then …
 # (Classical.choose h) else …`), and a result of such a type is said by its coercion. A row
@@ -112,6 +118,22 @@ DEVICES = {
     # (an adjunction `F ⊣ G`, an equivalence `C ≌ D`: said of the functors, `Nonempty (F ⊣ G)`,
     # `F.IsEquivalence` / `Nonempty (C ≌ D)`; a result by its functors)
     "adjunction": "CategoryTheory.Adjunction CategoryTheory.Equivalence",
+    # (an element of a quotient is said by a representative: `q : R ⧸ I` is `x : R` with `q = mk x`, and ∀ and ∃
+    # over classes are ∀ and ∃ over representatives; a map on the quotient is a map on `R` constant on classes; a
+    # result in the quotient is said through `mk`, as the class of `x`, the set of its representatives
+    # `{y | mk y = mk x}` (`the residue class of $x$ modulo $I$`, `the left coset of $x$ modulo $H$`), or as an
+    # equation of classes (`$f$ is ae-equivalent to $g$ under $\mu$`); `ZMod n` is the integers modulo `n`, its
+    # results by their representative in `0, …, n-1` (`ZMod.val`); `AEEqFun` the maps up to a.e. equality)
+    "class": "HasQuotient.Quotient Quotient ZMod MeasureTheory.AEEqFun",
+    # (a class of morphisms `W : MorphismProperty C`: the set of its morphisms with their ends, `Set (Σ X Y, X ⟶
+    # Y)`, through which Mathlib's is said (`UMorphismPropertyOf W`), `$f\in W$` of a morphism; a class of objects
+    # `P : ObjectProperty C`: a subset of the category, `fun X => X ∈ A`)
+    "class of morphisms": "CategoryTheory.MorphismProperty",
+    "class of objects": "CategoryTheory.ObjectProperty",
+    # (a limit of a functor said by its point, `∃ c : Cone F, c.pt = L ∧ Nonempty (IsLimit c)`, and a colimit;
+    # a fork by its morphism: `$e$ is an equalizer of $f$ and $g$`, a coequalizer, a kernel, a cokernel)
+    "limit": "CategoryTheory.Limits.Cone CategoryTheory.Limits.Cocone CategoryTheory.Limits.IsLimit CategoryTheory.Limits.IsColimit",
+    "fork": "CategoryTheory.Limits.Fork CategoryTheory.Limits.Cofork CategoryTheory.Limits.KernelFork CategoryTheory.Limits.CokernelCofork",
 }
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 

@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (wave 2 of full Mathlib support, 2026-12-09) said through the categories and functors of batch U: properties of a functor between two categories (monoidal, braided, reflective, monadic, creating limits, dense, flat, preserving homology, ...), relations of a functor with a diagram, a category of indices or a functor of a third category (preserving or creating the limit of a diagram, limits of a shape, Kan extensions), with a type of the article (commuting with shifts, linear over a ring), and the shift functors of a shifted category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{preshomology}
+Let $C$ and $D$ be preadditive categories and let $F\colon C\to D$ be a functor preserving homology. Then $F$ is preserving zero morphisms.
+\end{lemma}
+
+\begin{lemma}\label{weaklimit}
+Let $J$ and $C$ be categories and let $F\colon J\to C$ be a functor. If $C$ is with weak limits of shape $J$, then $F$ is with a weak limit.
+\end{lemma}
+
+\begin{lemma}\label{evconstto}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $j\in J$. If $F$ is eventually constant to $j$, then $F$ is eventually constant to $j$.
+\end{lemma}
+
+\begin{lemma}\label{evconstfrom}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $j\in J$. If $F$ is eventually constant from $j$, then $F$ is eventually constant from $j$.
+\end{lemma}
+
+\begin{lemma}\label{shiftfunctor}
+Let $A$ be an additive group, let $C$ be a shifted category over $A$ and let $a\in A$. Then the shift functor of $C$ by $a$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{preslimit}
+Let $J$, $C$ and $D$ be categories and let $K\colon J\to C$ and $F\colon C\to D$ be functors. If $F$ is preserving limits, then $F$ is preserving the limit of $K$.
+\end{lemma}
+
+\begin{lemma}\label{prescolimit}
+Let $J$, $C$ and $D$ be categories and let $K\colon J\to C$ and $F\colon C\to D$ be functors. If $F$ is preserving colimits, then $F$ is preserving the colimit of $K$.
+\end{lemma}
+
+\begin{lemma}\label{reflimit}
+Let $J$, $C$ and $D$ be categories and let $K\colon J\to C$ and $F\colon C\to D$ be functors. If $F$ is reflecting limits, then $F$ is reflecting the limit of $K$.
+\end{lemma}
+
+\begin{lemma}\label{refcolimit}
+Let $J$, $C$ and $D$ be categories and let $K\colon J\to C$ and $F\colon C\to D$ be functors. If $F$ is reflecting colimits, then $F$ is reflecting the colimit of $K$.
+\end{lemma}
+
+\begin{lemma}\label{leftkan}
+Let $C$, $D$ and $H$ be categories and let $L\colon C\to D$ and $F\colon C\to H$ be functors. If $F$ is with a left kan extension along $L$, then $F$ is with a left kan extension along $L$.
+\end{lemma}
+
+\begin{lemma}\label{rightkan}
+Let $C$, $D$ and $H$ be categories and let $L\colon C\to D$ and $F\colon C\to H$ be functors. If $F$ is with a right kan extension along $L$, then $F$ is with a right kan extension along $L$.
+\end{lemma}
+
+\begin{lemma}\label{pwleftkan}
+Let $C$, $D$ and $H$ be categories and let $L\colon C\to D$ and $F\colon C\to H$ be functors. If $F$ is with a pointwise left kan extension along $L$, then $F$ is with a left kan extension along $L$.
+\end{lemma}
+
+\begin{lemma}\label{pwrightkan}
+Let $C$, $D$ and $H$ be categories and let $L\colon C\to D$ and $F\colon C\to H$ be functors. If $F$ is with a pointwise right kan extension along $L$, then $F$ is with a right kan extension along $L$.
+\end{lemma}
+
+\begin{lemma}\label{createslimit}
+Let $J$, $C$ and $D$ be categories and let $K\colon J\to C$ and $F\colon C\to D$ be functors. If $F$ is creating the limit of $K$, then $F$ is reflecting the limit of $K$.
+\end{lemma}
+
+\begin{lemma}\label{createscolimit}
+Let $J$, $C$ and $D$ be categories and let $K\colon J\to C$ and $F\colon C\to D$ be functors. If $F$ is creating the colimit of $K$, then $F$ is reflecting the colimit of $K$.
+\end{lemma}
+
+\begin{lemma}\label{commshift}
+Let $A$ be an additive group, let $C$ and $D$ be shifted categories over $A$ and let $F\colon C\to D$ be a functor. If $F$ is commuting with the shifts by $A$, then $F$ is commuting with the shifts by $A$.
+\end{lemma}
+
+\begin{lemma}\label{linearfunctor}
+Let $R$ be a semiring, let $C$ and $D$ be linear categories over $R$ and let $F\colon C\to D$ be a functor. If $F$ is linear over $R$, then $F$ is additive.
+\end{lemma}
+
+\end{document}

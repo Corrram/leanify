@@ -374,6 +374,31 @@ def withVar {α : Type} (n : Name) (T : Expr) (k : Expr → TermElabM α) : Term
     withTheReader Meta.Context
       (fun c => { c with localInstances := c.localInstances.filter (·.fvar != v) }) (k v)
 
+/-- `x : X ⟶ Y` as an element of the type `A` of a set, where `A` is the type of all the
+morphisms with their ends, `Σ X Y, X ⟶ Y` (a morphism variable of an indexed sort is bound at
+`X ⟶ Y`, `guardType`; a set of morphisms is a set of the sort's objects): `⟨X, Y, x⟩`, where
+that is an element of `A`. -/
+def withEnds (A x : Expr) : MetaM (Option Expr) := do
+  let A' ← whnf A
+  -- (`A = @Sigma C β` with `β = fun X => Σ Y, X ⟶ Y`: the families are the sort's, not found from `x`,
+  -- whose ends may be equal, `𝟙 X : X ⟶ X`)
+  let .app (.app (.const ``Sigma _) α) β := A' | return none
+  let xty ← instantiateMVars (← inferType x)
+  if ← isDefEq xty A then return none
+  -- (the ends of the morphism: the last two arguments of its type, `@Quiver.Hom C _ X Y`)
+  let n := xty.getAppNumArgs
+  if n < 2 then return none
+  let src := xty.getArg! (n - 2)
+  let tgt := xty.getArg! (n - 1)
+  try
+    let d ← whnf (mkApp β src)
+    unless d.isAppOfArity ``Sigma 2 do return none
+    let inner ← mkAppOptM ``Sigma.mk #[some (d.getArg! 0), some (d.getArg! 1), some tgt, some x]
+    let e ← mkAppOptM ``Sigma.mk #[some α, some β, some src, some inner]
+    if ← isDefEq (← inferType e) A then return some e
+    return none
+  catch _ => return none
+
 /-- The Lean expression of a core term; `ls` are the variables bound around it, the nearest
 first. -/
 partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
@@ -465,6 +490,11 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     if f'.isAppOf `SetLike.coe && f'.getAppNumArgs == 4 then
       mkAppM ``Membership.mem #[f'.appArg!, x']
     else if !f'.isLambda && !f'.isAppOf `setOf && (← whnfR (← inferType f')).isAppOfArity `Set 1 then
+      -- (a morphism `f : X ⟶ Y` in a set of morphisms of a category, whose objects are the morphisms
+      -- with their ends, `Σ X Y, X ⟶ Y` (`Leanify.Types.ArrowsOf`): the morphism with its ends,
+      -- `⟨X, Y, f⟩`)
+      if let some x'' ← withEnds (← whnfR (← inferType f')).appArg! x' then
+        return ← mkAppM ``Membership.mem #[f', x'']
       mkAppM ``Membership.mem #[f', x']
     else
       -- (the pair of two objects, of Lean's product: `(a, b)`)

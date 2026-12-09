@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about classes of morphisms of a category (`Let $W$ be a class of morphisms of $C$.`, `$f\in W$`, multiplicative, stable under composition or base change, the classes of monomorphisms, epimorphisms and isomorphisms, lifting classes, inverted by and localizing at), classes of objects (isomorphism-closed subsets, isomorphism closures, the essential image of a functor, separating classes), limits and colimits of a functor said by their points (`$L$ is a limit of $F$`) and forks said by their morphisms (equalizers, coequalizers, kernels, cokernels).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of morphisms and objects, limits and forks as a reader capability (batch U)}
+
+\begin{lemma}\label{monomult}
+Let $C$ be a category. Then the class of monomorphisms of $C$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{epimult}
+Let $C$ be a category. Then the class of epimorphisms of $C$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{isoretracts}
+Let $C$ be a category. Then the class of isomorphisms of $C$ is stable under retracts.
+\end{lemma}
+
+\begin{lemma}\label{isobasechange}
+Let $C$ be a category. Then the class of isomorphisms of $C$ is stable under base change.
+\end{lemma}
+
+\begin{lemma}\label{isocobasechange}
+Let $C$ be a category. Then the class of isomorphisms of $C$ is stable under cobase change.
+\end{lemma}
+
+\begin{lemma}\label{isorespects}
+Let $C$ be a category. Then the class of isomorphisms of $C$ is respecting isomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{twooutofthree}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$ with the two-out-of-three property. Then $W$ is stable under composition.
+\end{lemma}
+
+\begin{lemma}\label{multcontains}
+Let $C$ be a category and let $W$ be a multiplicative class of morphisms of $C$. Then $W$ is containing the identities.
+\end{lemma}
+
+\begin{lemma}\label{idmem}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$ containing the identities and let $X\in C$. Then $\mathrm{id}_X\in W$.
+\end{lemma}
+
+\begin{lemma}\label{compmem}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$ stable under composition and let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f\in W$ and $g\in W$, then $g\circ f\in W$.
+\end{lemma}
+
+\begin{lemma}\label{leftfractions}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$ with a left calculus of fractions. Then $W$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{rightfractions}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$ with a right calculus of fractions. Then $W$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{invertedby}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $W$ be a class of morphisms of $C$ inverted by $F$. Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f\in W$, then $F(f)$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{isoclosed}
+Let $C$ be a category and let $A$ be an isomorphism-closed subset of $C$. Let $X,Y\in C$ and let $f\colon X\to Y$ be an isomorphism. If $X\in A$, then $Y\in A$.
+\end{lemma}
+
+\begin{lemma}\label{essimage}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in C$. Then $F(X)$ lies in the essential image of $F$.
+\end{lemma}
+
+\begin{lemma}\label{separating}
+Let $C$ be a category and let $A$ and $B$ be subsets of $C$. If $A$ is separating as a class of objects and $A\subseteq B$, then $B$ is separating as a class of objects.
+\end{lemma}
+
+\begin{lemma}\label{coseparating}
+Let $C$ be a category and let $A$ and $B$ be subsets of $C$. If $A$ is coseparating as a class of objects and $A\subseteq B$, then $B$ is coseparating as a class of objects.
+\end{lemma}
+
+\begin{lemma}\label{limunique}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $L$ and $M$ be limits of $F$. Then $L$ is isomorphic as an object to $M$.
+\end{lemma}
+
+\begin{lemma}\label{colimunique}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $L$ and $M$ be colimits of $F$. Then $L$ is isomorphic as an object to $M$.
+\end{lemma}
+
+\begin{lemma}\label{eqmono}
+Let $C$ be a category, let $E,X,Y\in C$ and let $e\colon E\to X$, $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If $e$ is an equalizer of $f$ and $g$, then $e$ is a monomorphism.
+\end{lemma}
+
+\end{document}

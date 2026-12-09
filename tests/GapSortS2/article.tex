@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations about lists, multisets, lists and multisets of natural numbers and formal power series (wave 3 of full Mathlib support, 2026-12-09): classes of the field `types` used as type constructors, as `polynomial` is (`a list of elements of $X$`, `a multiset of elements of $X$`, `a formal power series over $R$`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sorts built from types, batch S}
+
+\begin{lemma}\label{altsum}
+Let $G$ be an additive abelian group, let $l$ be a list of elements of $G$ and let $x\in G$. Let $a$ be the alternating sum of $l$. Then the alternating sum of the list obtained from $l$ by prepending $x$ equals $x-a$.
+\end{lemma}
+
+\begin{lemma}\label{altprod}
+Let $G$ be an abelian group, let $l$ be a list of elements of $G$ and let $x\in G$. Let $a$ be the alternating product of $l$. Then the alternating product of the list obtained from $l$ by prepending $x$ equals $xa^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{geti}
+Let $X$ be a nonempty set, let $l$ and $m$ be lists of elements of $X$ and let $x\in X$. If $m$ equals the list obtained from $l$ by prepending $x$, then the entry of $m$ at position $0$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{altword}
+Let $X$ be a set, let $a,b\in X$, let $n\ge0$ be an integer and let $w$ be a list of elements of $X$. If $w$ equals the alternating word in $a$ and $b$ of length $n$, then the length of $w$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{coefflist}
+Let $R$ be a ring and let $p$ be a polynomial over $R$. Then the length of the list of the coefficients of $p-p$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{hasperiod}
+Let $X$ be a set and let $l$ be a list of elements of $X$. Let $p\ge0$ be an integer. If $l$ is periodic with period $p$, then $l$ is periodic with period $p$.
+\end{lemma}
+
+\begin{lemma}\label{signvar}
+Let $R$ be an ordered field, let $l$ be a list of elements of $R$ and let $k$ be the number of sign variations of $l$. Then $k\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{iterate}
+Let $X$ be a set, let $f\colon X\to X$ be a map, let $x\in X$ and let $n\ge0$ be an integer. Then the length of the list of the first $n$ iterates of $x$ under $f$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{getlasti}
+Let $X$ be a nonempty set, let $l$ be a list of elements of $X$ and let $y$ be the last entry of $l$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{rdrop}
+Let $X$ be a set and let $l$ be a list of elements of $X$. Let $n\ge0$ be an integer. Then the length of the list obtained from $l$ by dropping its last $n$ entries is at most the length of $l$.
+\end{lemma}
+
+\begin{lemma}\label{rtake}
+Let $X$ be a set and let $l$ be a list of elements of $X$. Let $n\ge0$ be an integer. Then the length of the list of the last $n$ entries of $l$ is at most $n$.
+\end{lemma}
+
+\begin{lemma}\label{weaklyregular}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $l$ be a list of elements of $R$. If $l$ is regular on $M$, then $l$ is weakly regular on $M$.
+\end{lemma}
+
+\begin{lemma}\label{mscard}
+Let $X$ be a set and let $s$ and $t$ be multisets of elements of $X$. Let $a$ be the cardinality of $s$, let $b$ be the cardinality of $t$ and let $c$ be the cardinality of $s+t$. Then $c=a+b$.
+\end{lemma}
+
+\begin{lemma}\label{msoflist}
+Let $X$ be a set and let $l$ be a list of elements of $X$. Then the cardinality of the multiset of the entries of $l$ equals the length of $l$.
+\end{lemma}
+
+\begin{lemma}\label{mssub}
+Let $X$ be a set and let $s$ and $t$ be multisets of elements of $X$. Let $a$ be the cardinality of $s$ and let $c$ be the cardinality of $s-t$. Then $c\le a$.
+\end{lemma}
+
+\begin{lemma}\label{msle}
+Let $X$ be a set and let $s$ and $t$ be multisets of elements of $X$. If $s$ is a submultiset of $t$, then the cardinality of $s$ is at most the cardinality of $t$.
+\end{lemma}
+
+\begin{lemma}\label{mssubset}
+Let $X$ be a set and let $s$ and $t$ be multisets of elements of $X$. If $s$ is a submultiset of $t$, then $s$ is elementwise contained in $t$.
+\end{lemma}
+
+\begin{lemma}\label{msunion}
+Let $X$ be a set and let $s$, $t$ and $u$ be multisets of elements of $X$. If $u$ equals the multiset union of $s$ and $t$, then $s$ is a submultiset of $u$.
+\end{lemma}
+
+\begin{lemma}\label{msinter}
+Let $X$ be a set and let $s$, $t$ and $u$ be multisets of elements of $X$. If $u$ equals the multiset intersection of $s$ and $t$, then $u$ is a submultiset of $s$.
+\end{lemma}
+
+\end{document}

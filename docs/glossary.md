@@ -2197,6 +2197,8 @@ except a notion whose meanings take arguments of different types, which the type
 | level-one modular form | C975 ℝ | a modular form of level one and some integer weight `k`, as a variable: a holomorphic function on the upper half plane with `f((az + b)/(cz + d)) = (cz + d)^k f(z)` for the matrices of `SL(2, ℤ)`, bounded at infinity (Mathlib `ModularForm 𝒮ℒ k`, the forms of all weights as one type) |
 | bounding sieve | C941 ℝ | a sieve problem, as a variable: a finite set of natural numbers with nonnegative weights, a squarefree product of the sifting primes, a total mass `X` and a multiplicative density `ν` with `0 < ν(p) < 1` at these primes: `Let $s$ be a bounding sieve.` (Mathlib `s : BoundingSieve`) |
 | complex-coefficient polynomial | C180 $\mathbb{C}$ | a polynomial in one variable over the complex numbers: `Let $p$ be a complex-coefficient polynomial.` (Mathlib `p : Polynomial ℂ`; the noun `complex polynomial` of the field `complex` is a polynomial function) |
+| list of natural numbers | C978 ℝ | a finite list of natural numbers, in order and with repetitions: `Let $L$ be a list of natural numbers` (Lean `List ℕ`, as a list of real numbers whose entries are natural numbers) |
+| multiset of natural numbers | C979 ℝ | a finite multiset of natural numbers: `Let $s$ be a multiset of natural numbers` (Mathlib `Multiset ℕ`, as a multiset of real numbers whose elements are natural numbers) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -2217,6 +2219,8 @@ except a notion whose meanings take arguments of different types, which the type
 | lucas-lehmer-passing | ℝ | of a natural number `p`: the Lucas-Lehmer residue of `p` is zero, so that `2 ^ p - 1` is prime for `p > 1` (Mathlib `LucasLehmer.LucasLehmerTest`) |
 | l-series-summable at $x$ | ℝ → $\mathbb{C}$ | of a sequence of complex numbers and a complex number `s`: the series of the `f(n) / n ^ s` is summable (Mathlib `LSeriesSummable`) |
 | l-series-convergent to $x$ at $a$ | ℝ → $\mathbb{C}$ | of a sequence of complex numbers and two complex numbers `a` and `s`: the series of the `f(n) / n ^ s` has the sum `a` (Mathlib `LSeriesHasSum`) |
+| zeckendorf | C978 ℝ | of a list of natural numbers: its entries are indices `≥ 2` of non-consecutive Fibonacci numbers, decreasing, as in a Zeckendorf representation (Mathlib `List.IsZeckendorfRep`) |
+| admissible for $x$ | C978 ℝ | of a list `i_0, …, i_n` of natural numbers and a natural number `m`: `i_0 < ⋯ < i_n` and `i_k ≤ m + k` for every `k`, the normal form of a word in the degeneracies of the simplex category (Mathlib `SimplexCategoryGenRel.IsAdmissible`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -2278,6 +2282,22 @@ except a notion whose meanings take arguments of different types, which the type
 | cartan entry of type g-two at $a$ and $b$ | ℝ → ℝ → ℝ | of natural numbers `i`, `j`: the entry in row `i` and column `j`, counted from `0`, of the Cartan matrix of type `G₂`; `0` outside the matrix (Mathlib `CartanMatrix.G₂`) |
 | sigmoid of $a$ | ℝ → ℝ | of a real number `x`: `1 / (1 + e^(-x))`, a number in `[0, 1]` (Mathlib `unitInterval.sigmoid x`, a member of the unit interval, here as a real number) |
 | arithmetic-geometric mean of $a$ and $b$ | ℝ → ℝ → ℝ | of two real numbers `x, y ≥ 0`: the common limit of the arithmetic and geometric means iterated from `x` and `y` (Mathlib `NNReal.agm`, of numbers in `ℝ≥0`; at a negative number, at `0`) |
+| least absolute residue of $a$ modulo $b$ | ℝ → ℝ → ℝ | of an integer `x` and a natural number `n`: the integer of least absolute value congruent to `x` modulo `n`, in `(-n/2, n/2]` (Mathlib `ZMod.valMinAbs`); `x` itself for `n = 0` |
+| nontrivial character modulo four at $a$ | ℝ → ℝ | of an integer: the nontrivial multiplicative character modulo `4`, the quadratic character of `-1`: `1` at `1 mod 4`, `-1` at `3 mod 4`, `0` at even numbers (Mathlib `ZMod.χ₄`) |
+| quadratic character modulo eight at $a$ | ℝ → ℝ | of an integer: the quadratic character of `2` modulo `8`: `1` at `±1 mod 8`, `-1` at `±3 mod 8`, `0` at even numbers (Mathlib `ZMod.χ₈`) |
+| twisted quadratic character modulo eight at $a$ | ℝ → ℝ | of an integer: the quadratic character of `-2` modulo `8`: `1` at `1` and `3 mod 8`, `-1` at `5` and `7 mod 8`, `0` at even numbers (Mathlib `ZMod.χ₈'`) |
+| lucas-lehmer residue of $a$ | ℝ → ℝ | of a natural number `p`: the term `s(p-2)` of the Lucas–Lehmer sequence `s(0) = 4`, `s(i+1) = s(i)^2 - 2` modulo the Mersenne number `2^p - 1`, by its representative in `0, …, 2^p - 2`; `2^p - 1` is prime for `p > 1` exactly when it is `0` (Mathlib `LucasLehmer.lucasLehmerResidue`) |
+| lucas-lehmer term of index $a$ modulo the mersenne number of $b$ | ℝ → ℝ → ℝ | of natural numbers `i` and `p`: the term `s(i)` of the Lucas–Lehmer sequence `s(0) = 4`, `s(i+1) = s(i)^2 - 2` modulo `2^p - 1`, by its representative in `0, …, 2^p - 2` (Mathlib `LucasLehmer.sZMod`) |
+| length of $a$ | C978 ℝ → ℝ | of a list of numbers: the number of its entries (Lean `List.length`) |
+| list obtained from $a$ by prepending $b$ | C978 ℝ → ℝ → C978 ℝ | of a list of numbers `l` and a number `x`: the list `x :: l` (Lean `List.cons`) |
+| cardinality of $a$ | C979 ℝ → ℝ | of a multiset of numbers: the number of its elements, counted with their multiplicities (Mathlib `Multiset.card`) |
+| number with the digits $a$ in base $b$ | C978 ℝ → ℝ → ℝ | of a list `L` of natural numbers and a natural number `b`: `L_0 + b L_1 + b^2 L_2 + …`, the number whose base-`b` digits are the entries of `L`, the least significant first (Mathlib `Nat.ofDigits b L`) |
+| list of the natural numbers at least $a$ and below $b$ | ℝ → ℝ → C978 ℝ | of two natural numbers `n` and `m`: `n, n + 1, …, m - 1` in increasing order, the empty list where `m ≤ n` (Mathlib `List.Ico n m`) |
+| list of the binary digit positions of $a$ | ℝ → C978 ℝ | of a natural number `n`: the exponents `i` of the powers `2^i` that add up to `n`, in increasing order (Mathlib `Nat.bitIndices`) |
+| zeckendorf representation of $a$ | ℝ → C978 ℝ | of a natural number: the indices `i ≥ 2` of non-consecutive Fibonacci numbers `F_i` that add up to it, in decreasing order (Mathlib `Nat.zeckendorf`) |
+| multiset of the natural numbers below $a$ | ℝ → C979 ℝ | of a natural number `n`: `{0, 1, …, n - 1}`, each once (Mathlib `Multiset.range`) |
+| multinomial coefficient of $a$ | C979 ℝ → ℝ | of a multiset `m` of natural numbers: `(m_1 + ⋯ + m_k)! / (m_1! ⋯ m_k!)` (Mathlib `Multiset.multinomial`) |
+| number of set partitions of the sizes $a$ | C979 ℝ → ℝ | of a multiset `m` of natural numbers: the number of partitions of a set of `m_1 + ⋯ + m_k` elements into parts with the sizes `m_1, …, m_k` (Mathlib `Multiset.bell`) |
 
 A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the adjectives after them:
 
@@ -3541,6 +3561,10 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | guard2 | `Leanify.Types.UNatHomOf` |  |
 | indexed | `Leanify.Types.UNatAppOf` |  |
 | indexed | `Leanify.Types.UNatIsIsoOf` |  |
+| indexed | `Leanify.Types.UIsEqualizerOf` |  |
+| indexed | `Leanify.Types.UIsCoequalizerOf` |  |
+| indexed | `Leanify.Types.UIsKernelOf` |  |
+| indexed | `Leanify.Types.UIsCokernelOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -3767,6 +3791,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | pi-system | (α → Prop) → Prop | a set of subsets closed under intersections that are not empty (Mathlib `IsPiSystem`) |
 | semiring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set, is closed under intersections, and in which the difference of two members is a finite disjoint union of members (Mathlib `MeasureTheory.IsSetSemiring`) |
 | ring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`) |
+| class of morphisms | Leanify.Types.ArrowsOf α → Prop | of a category: a set of its morphisms, each with its source and target, `Let $W$ be a class of morphisms of $C$.`; `$f\in W$` of a morphism `f\colon X\to Y` (Mathlib `W : MorphismProperty C`, `W f`, said through `Set (Σ X Y, X ⟶ Y)`) |
+| limit | β | of a functor `F\colon J\to C` (a diagram of shape `J`): an object of `C` that is the point of a limit cone of `F` (Mathlib `∃ c : Limits.Cone F, c.pt = L ∧ Nonempty (Limits.IsLimit c)`) |
+| colimit | β | of a functor `F\colon J\to C` (a diagram of shape `J`): an object of `C` that is the point of a colimit cocone of `F` (Mathlib `∃ c : Limits.Cocone F, c.pt = L ∧ Nonempty (Limits.IsColimit c)`) |
 | valuation | α → β | of a ring `R` into a linearly ordered commutative monoid with zero `G`: `v(0) = 0`, `v(1) = 1`, `v(xy) = v(x) v(y)` and `v(x + y) ≤ max(v(x), v(y))`, the map of a `Valuation R G` of Mathlib |
 | additive monoid homomorphism | α → β | of additive monoids: `f(0) = 0` and `f(x + y) = f(x) + f(y)`, the map of a `M →+ N` of Mathlib (`AddMonoidHom`) |
 | homomorphism of additive monoids | α → β | of additive monoids: `f(0) = 0` and `f(x + y) = f(x) + f(y)`, the map of a `M →+ N` of Mathlib (`AddMonoidHom`) |
@@ -3854,6 +3881,19 @@ maps `α → β`, between two such types (or from one into the numbers):
 | cluster point | α | of a filter on a topological space: a point every neighbourhood of which meets every member of the filter (Mathlib `ClusterPt x F`) |
 | left additive ore set | α → Prop | of a subset of an additive monoid: an additive submonoid that satisfies the left Ore condition, so that differences with subtrahends in it can be formed on the left (Mathlib `AddOreLocalization.AddOreSet`, some such structure) |
 | full lattice | α → Prop | of a real normed space: a discrete additive subgroup whose real span is the whole space (Mathlib `IsZLattice ℝ L` of a `Submodule ℤ E` with the discrete topology) |
+| list of elements | List α | a finite list of elements of a type that a sentence binds, in order and with repetitions; of a subset of it, a list whose entries are in the subset: `Let $l$ be a list of elements of $X$` (Lean `l : List X`) |
+| entry | α | of a list: an element that occurs in it, `$x$ is an entry of $l$` (Lean `x ∈ l`, `List.Mem`) |
+| rotation | List α | of a list: the list with its entries shifted cyclically, `l_n, …, l_k, l_0, …, l_(n-1)` for some `n` (Mathlib `List.IsRotated`, `l ~r m`) |
+| multiset of elements | Multiset α | a finite multiset of elements of a type that a sentence binds, a finite collection in which an element may occur several times (no order); of a subset, one whose elements are in the subset: `Let $s$ be a multiset of elements of $X$` (Mathlib `s : Multiset X`) |
+| multiset | Multiset α | a finite multiset of elements of a type that a sentence binds, a finite collection in which an element may occur several times (no order); of a subset, one whose elements are in the subset: `Let $s$ be a multiset on $X$` (Mathlib `s : Multiset X`) |
+| element | α | of a multiset: an element that occurs in it at least once, `$x$ is an element of $s$` (Mathlib `x ∈ s`, `Multiset.Mem`) |
+| submultiset | Multiset α | of a multiset: a multiset in which every element occurs at most as often as in it (Mathlib `s ≤ t`, `Multiset.Le`) |
+| list of natural numbers | List ℝ | a finite list of natural numbers, in order and with repetitions: `Let $L$ be a list of natural numbers` (Lean `List ℕ`, as a list of real numbers whose entries are natural numbers) |
+| multiset of natural numbers | Multiset ℝ | a finite multiset of natural numbers: `Let $s$ be a multiset of natural numbers` (Mathlib `Multiset ℕ`, as a multiset of real numbers whose elements are natural numbers) |
+| entry | ℝ | of a list of numbers: a number that occurs in it (Lean `x ∈ l`) |
+| element | ℝ | of a multiset of numbers: a number that occurs in it (Mathlib `x ∈ s`) |
+| formal power series | PowerSeries α | a formal power series in one variable over a ring that a sentence binds: `Let $f$ be a formal power series over $R$` (Mathlib `f : PowerSeries R`, `R⟦X⟧`) |
+| power series | PowerSeries α | a formal power series in one variable over a ring that a sentence binds: `Let $f$ be a formal power series over $R$` (Mathlib `f : PowerSeries R`, `R⟦X⟧`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -4284,6 +4324,25 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| multiplicative | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: it contains the identities and is closed under composition (Mathlib `CategoryTheory.MorphismProperty.IsMultiplicative`) |
+| respecting isomorphisms | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: a morphism composed with isomorphisms on either side is in it exactly if it is (Mathlib `CategoryTheory.MorphismProperty.RespectsIso`) |
+| stable under composition | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: the composite of two of its morphisms is in it (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderComposition`) |
+| containing the identities | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: the identity of every object is in it (Mathlib `CategoryTheory.MorphismProperty.ContainsIdentities`) |
+| stable under base change | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: the pullback of one of its morphisms along any morphism is in it (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderBaseChange`) |
+| stable under cobase change | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: the pushout of one of its morphisms along any morphism is in it (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderCobaseChange`) |
+| stable under retracts | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: a retract of one of its morphisms is in it (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderRetracts`) |
+| with the two-out-of-three property | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: of two composable morphisms and their composite, if two are in it, so is the third (Mathlib `CategoryTheory.MorphismProperty.HasTwoOutOfThreeProperty`) |
+| with a left calculus of fractions | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: it is multiplicative and satisfies the left Ore condition and the left cancellability condition (Mathlib `CategoryTheory.MorphismProperty.HasLeftCalculusOfFractions`) |
+| with a right calculus of fractions | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: it is multiplicative and satisfies the right Ore condition and the right cancellability condition (Mathlib `CategoryTheory.MorphismProperty.HasRightCalculusOfFractions`) |
+| inverted by $x$ | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category `C` and a functor `F\colon C\to D`: the functor takes each of its morphisms to an isomorphism (Mathlib `CategoryTheory.MorphismProperty.IsInvertedBy`) |
+| localizing at $x$ | Leanify.Types.UFunctorOf α β | of a functor `L\colon C\to D` and a class `W` of morphisms of `C`: `L` is a localization of `C` at `W`, it inverts `W` and is universal among such functors up to equivalence (Mathlib `CategoryTheory.Functor.IsLocalization L W`) |
+| isomorphism-closed | α → Prop | of a class of objects of a category (a subset): an object isomorphic to one of it is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms`) |
+| separating as a class of objects | α → Prop | of a class of objects of a category (a subset): two morphisms from an object that agree after every morphism from an object of it are equal (Mathlib `CategoryTheory.ObjectProperty.IsSeparating`) |
+| coseparating as a class of objects | α → Prop | of a class of objects of a category (a subset): two morphisms to an object that agree before every morphism to an object of it are equal (Mathlib `CategoryTheory.ObjectProperty.IsCoseparating`) |
+| equalizer of $x$ and $a$ | Leanify.Types.ArrowsOf α | of a morphism `e\colon E\to X` and two morphisms `f, g\colon X\to Y`: `f\circ e = g\circ e`, and the fork of `e` is a limit (Mathlib `IsLimit (Fork.ofι e w)`) |
+| coequalizer of $x$ and $a$ | Leanify.Types.ArrowsOf α | of a morphism `c\colon Y\to Q` and two morphisms `f, g\colon X\to Y`: `c\circ f = c\circ g`, and the cofork of `c` is a colimit (Mathlib `IsColimit (Cofork.ofπ c w)`) |
+| kernel morphism of $x$ | Leanify.Types.ArrowsOf α | of a morphism `k\colon K\to X` and a morphism `f\colon X\to Y` of a category with zero morphisms: `f\circ k = 0`, and the kernel fork of `k` is a limit (Mathlib `IsLimit (KernelFork.ofι k w)`) |
+| cokernel morphism of $x$ | Leanify.Types.ArrowsOf α | of a morphism `c\colon Y\to Q` and a morphism `f\colon X\to Y` of a category with zero morphisms: `c\circ f = 0`, and the cokernel cofork of `c` is a colimit (Mathlib `IsColimit (CokernelCofork.ofπ c w)`) |
 | standard smooth | α → β | of a map `f` between commutative rings: a ring homomorphism that makes `S` a standard smooth algebra over `R`, a quotient of a polynomial ring in finitely many variables by a sequence of equations whose Jacobian is invertible (Mathlib `RingHom.IsStandardSmooth`, of the `R →+* S` with these values) |
 | standard smooth of relative dimension $x$ | α → β | of a map `f` between commutative rings and a natural number `n`: a ring homomorphism that makes `S` a standard smooth algebra over `R` of relative dimension `n`, with `n` more variables than equations (Mathlib `RingHom.IsStandardSmoothOfRelativeDimension n`, of the `R →+* S` with these values; at a real number, the one of its floor) |
 | norm-nonincreasing | α → β | of a map between normed groups: an additive group homomorphism, bounded, with `‖f(x)‖ ≤ ‖x‖` for every `x` (Mathlib `NormedAddGroupHom.NormNoninc`, of the `NormedAddGroupHom V W` with these values) |
@@ -4760,6 +4819,54 @@ maps `α → β`, between two such types (or from one into the numbers):
 | hölder continuous with exponent $x$ | α → β | of a map between metric spaces and a real number `r ≥ 0`: `d(f(x), f(y)) ≤ C d(x, y)^r` for some `C ≥ 0` and all `x`, `y` (Mathlib `MemHolder r f`, `r` in `ℝ≥0`; at a negative `r`, at `0`) |
 | hölder continuous with constant $x$ and exponent $a$ on $b$ | α → β | of a map between metric spaces, real numbers `C, r ≥ 0` and a subset `A`: `d(f(x), f(y)) ≤ C d(x, y)^r` for `x`, `y` in `A` (Mathlib `HolderOnWith C r f A`, `C` and `r` in `ℝ≥0`; at a negative number, at `0`) |
 | subgaussian with parameter $x$ for $a$ | α → ℝ | of a real function `X` on a measure space with a measure `μ` and a real number `c ≥ 0`: `X` is integrable after `exp (t X)` for every `t` and its moment generating function satisfies `E[exp (t X)] ≤ exp (c t^2 / 2)` (Mathlib `ProbabilityTheory.HasSubgaussianMGF X c μ`, `c` in `ℝ≥0`; at a negative `c`, at `0`) |
+| ae-equivalent to $x$ under $a$ | α → β | of two maps from a measurable space to a topological space and a measure: both are almost everywhere strongly measurable and their classes up to almost everywhere equality are equal, the same element of `L⁰` (Mathlib `MeasureTheory.AEEqFun.mk f hf = AEEqFun.mk g hg`) |
+| ae-constant with value $x$ under $a$ | α → β | of a map from a measurable space to a topological space, a point of the second and a measure: the class of the map up to almost everywhere equality is that of the constant map, the map is almost everywhere equal to the constant (Mathlib `MeasureTheory.AEEqFun.const`) |
+| ae-class integrable under $x$ | α → β | of a map from a measurable space to a normed group and a measure: the map is almost everywhere strongly measurable and its class up to almost everywhere equality is integrable, `∫ ‖f‖ dμ < ∞` (Mathlib `MeasureTheory.AEEqFun.Integrable`) |
+| duplicate-free | List α | of a list: no entry occurs in it twice (Lean `List.Nodup`) |
+| repeated in $x$ | α | of an element and a list: it occurs in the list at least twice (Mathlib `List.Duplicate`, `x ∈+ l`) |
+| palindromic | List α | of a list: it is equal to its reverse, it reads the same backwards (Mathlib `List.Palindrome`) |
+| periodic with period $x$ | List α | of a list and a natural number `p`: its entries at positions `i` and `i + p` are equal wherever both exist (Mathlib `List.HasPeriod`) |
+| weakly regular on $x$ | List β | of a list `r_1, …, r_n` of elements of a commutative ring and a module over it: each `r_i` is a nonzerodivisor on `M / (r_1, …, r_(i-1)) M` (Mathlib `RingTheory.Sequence.IsWeaklyRegular M rs`) |
+| regular on $x$ | List β | of a list `r_1, …, r_n` of elements of a commutative ring and a module over it: weakly regular on `M`, and `M / (r_1, …, r_n) M ≠ 0` (Mathlib `RingTheory.Sequence.IsRegular M rs`) |
+| elementwise contained in $x$ | Multiset α | of two multisets: every element of the first is an element of the second, the multiplicities left aside (Mathlib `s ⊆ t`, `Multiset.Subset`) |
+| duplicate-free | Multiset α | of a multiset: every element occurs in it at most once (Mathlib `Multiset.Nodup`) |
+| zeckendorf | List ℝ | of a list of natural numbers: its entries are indices `≥ 2` of non-consecutive Fibonacci numbers, decreasing, as in a Zeckendorf representation (Mathlib `List.IsZeckendorfRep`) |
+| admissible for $x$ | List ℝ | of a list `i_0, …, i_n` of natural numbers and a natural number `m`: `i_0 < ⋯ < i_n` and `i_k ≤ m + k` for every `k`, the normal form of a word in the degeneracies of the simplex category (Mathlib `SimplexCategoryGenRel.IsAdmissible`) |
+| monoidal | Leanify.Types.UFunctorOf α β | of a functor between monoidal categories: it has some structure of a monoidal functor, lax and oplax monoidal with inverse structure morphisms, `F(X) ⊗ F(Y) ≅ F(X ⊗ Y)` (Mathlib `CategoryTheory.Functor.Monoidal`, some such structure) |
+| lax monoidal | Leanify.Types.UFunctorOf α β | of a functor between monoidal categories: it has some structure of a lax monoidal functor, morphisms `𝟙 → F(𝟙)` and `F(X) ⊗ F(Y) → F(X ⊗ Y)` that are natural, associative and unital (Mathlib `CategoryTheory.Functor.LaxMonoidal`, some such structure) |
+| oplax monoidal | Leanify.Types.UFunctorOf α β | of a functor between monoidal categories: it has some structure of an oplax monoidal functor, morphisms `F(𝟙) → 𝟙` and `F(X ⊗ Y) → F(X) ⊗ F(Y)` that are natural, coassociative and counital (Mathlib `CategoryTheory.Functor.OplaxMonoidal`, some such structure) |
+| braided | Leanify.Types.UFunctorOf α β | of a functor between braided monoidal categories: it has some structure of a monoidal functor that preserves the braiding (Mathlib `CategoryTheory.Functor.Braided`, some such structure) |
+| lax braided | Leanify.Types.UFunctorOf α β | of a functor between braided monoidal categories: it has some structure of a lax monoidal functor that preserves the braiding (Mathlib `CategoryTheory.Functor.LaxBraided`, some such structure) |
+| reflective | Leanify.Types.UFunctorOf α β | of a functor: full, faithful and a right adjoint, a reflective inclusion (Mathlib `CategoryTheory.Reflective`, some such structure) |
+| coreflective | Leanify.Types.UFunctorOf α β | of a functor: full, faithful and a left adjoint, a coreflective inclusion (Mathlib `CategoryTheory.Coreflective`, some such structure) |
+| monadic | Leanify.Types.UFunctorOf α β | of a functor: a right adjoint whose comparison functor to the algebras of its monad is an equivalence (Mathlib `CategoryTheory.MonadicRightAdjoint`, some such structure) |
+| comonadic | Leanify.Types.UFunctorOf α β | of a functor: a left adjoint whose comparison functor to the coalgebras of its comonad is an equivalence (Mathlib `CategoryTheory.ComonadicLeftAdjoint`, some such structure) |
+| creating limits | Leanify.Types.UFunctorOf α β | of a functor between small categories: for every small diagram, a limit cone of its image lifts to a limit cone that the functor reflects (Mathlib `CategoryTheory.CreatesLimits`, `CreatesLimitsOfSize` at the universe of the categories, some such structure) |
+| creating colimits | Leanify.Types.UFunctorOf α β | of a functor between small categories: for every small diagram, a colimit cocone of its image lifts to a colimit cocone that the functor reflects (Mathlib `CategoryTheory.CreatesColimits`, `CreatesColimitsOfSize` at the universe of the categories, some such structure) |
+| creating finite limits | Leanify.Types.UFunctorOf α β | of a functor: it creates the limits of every finite diagram (Mathlib `CategoryTheory.Limits.CreatesFiniteLimits`, some such structure) |
+| creating finite colimits | Leanify.Types.UFunctorOf α β | of a functor: it creates the colimits of every finite diagram (Mathlib `CategoryTheory.Limits.CreatesFiniteColimits`, some such structure) |
+| creating finite products | Leanify.Types.UFunctorOf α β | of a functor: it creates the limits of every diagram on a finite discrete category, the finite products (Mathlib `CategoryTheory.Limits.CreatesFiniteProducts`, some such structure) |
+| reflecting finite colimits | Leanify.Types.UFunctorOf α β | of a functor: a cocone of a finite diagram whose image is a colimit cocone is one (Mathlib `CategoryTheory.Limits.ReflectsFiniteColimits`) |
+| dense | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ D`: every object of `D` is the canonical colimit of the values of `F` mapping to it (Mathlib `CategoryTheory.Functor.IsDense`) |
+| representably flat | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ D`: for every object `X` of `D` the category of morphisms from `X` to values of `F` is cofiltered (Mathlib `CategoryTheory.RepresentablyFlat`) |
+| representably coflat | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ D`: for every object `X` of `D` the category of morphisms from values of `F` to `X` is filtered (Mathlib `CategoryTheory.RepresentablyCoflat`) |
+| preserving effective epimorphisms | Leanify.Types.UFunctorOf α β | of a functor: it takes effective epimorphisms to effective epimorphisms (Mathlib `CategoryTheory.Functor.PreservesEffectiveEpis`) |
+| preserving homology | Leanify.Types.UFunctorOf α β | of a functor between categories with zero morphisms: it preserves zero morphisms, kernels and cokernels, so that it takes the homology of a short complex to that of its image (Mathlib `CategoryTheory.Functor.PreservesHomology`, with `PreservesZeroMorphisms`) |
+| with a weak limit | Leanify.Types.UFunctorOf α β | of a functor from a category `J` (a diagram of shape `J`): it has a weak limit, a cone through which every cone factors, not necessarily uniquely (Mathlib `CategoryTheory.Limits.HasWeakLimit`) |
+| eventually constant to $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : J ⥤ C` and an object `j` of `J`: every morphism `i → j` into `j` is taken to an isomorphism (Mathlib `CategoryTheory.Functor.IsEventuallyConstantTo F j`) |
+| eventually constant from $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : J ⥤ C` and an object `j` of `J`: every morphism `j → i` out of `j` is taken to an isomorphism (Mathlib `CategoryTheory.Functor.IsEventuallyConstantFrom F j`) |
+| preserving the limit of $x$ | Leanify.Types.UFunctorOf β γ | of a diagram `K : J ⥤ C` and a functor `F : C ⥤ D`: it takes every limit cone of the diagram `K` to a limit cone (Mathlib `CategoryTheory.Limits.PreservesLimit K F`) |
+| preserving the colimit of $x$ | Leanify.Types.UFunctorOf β γ | of a diagram `K : J ⥤ C` and a functor `F : C ⥤ D`: it takes every colimit cocone of the diagram `K` to a colimit cocone (Mathlib `CategoryTheory.Limits.PreservesColimit K F`) |
+| reflecting the limit of $x$ | Leanify.Types.UFunctorOf β γ | of a diagram `K : J ⥤ C` and a functor `F : C ⥤ D`: a cone of `K` whose image is a limit cone is one (Mathlib `CategoryTheory.Limits.ReflectsLimit K F`) |
+| reflecting the colimit of $x$ | Leanify.Types.UFunctorOf β γ | of a diagram `K : J ⥤ C` and a functor `F : C ⥤ D`: a cocone of `K` whose image is a colimit cocone is one (Mathlib `CategoryTheory.Limits.ReflectsColimit K F`) |
+| creating the limit of $x$ | Leanify.Types.UFunctorOf β γ | of a diagram `K : J ⥤ C` and a functor `F : C ⥤ D`: a limit cone of the image of the diagram `K` lifts to a limit cone of `K` that `F` reflects (some such structure) (Mathlib `CategoryTheory.CreatesLimit K F`) |
+| creating the colimit of $x$ | Leanify.Types.UFunctorOf β γ | of a diagram `K : J ⥤ C` and a functor `F : C ⥤ D`: a colimit cocone of the image of the diagram `K` lifts to a colimit cocone of `K` that `F` reflects (some such structure) (Mathlib `CategoryTheory.CreatesColimit K F`) |
+| with a left kan extension along $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ H` and a functor `L : C ⥤ D`: a left Kan extension of `F` along `L` exists (Mathlib `CategoryTheory.Functor.HasLeftKanExtension L F`) |
+| with a right kan extension along $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ H` and a functor `L : C ⥤ D`: a right Kan extension of `F` along `L` exists (Mathlib `CategoryTheory.Functor.HasRightKanExtension L F`) |
+| with a pointwise left kan extension along $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ H` and a functor `L : C ⥤ D`: a pointwise left Kan extension of `F` along `L` exists (Mathlib `CategoryTheory.Functor.HasPointwiseLeftKanExtension L F`) |
+| with a pointwise right kan extension along $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ H` and a functor `L : C ⥤ D`: a pointwise right Kan extension of `F` along `L` exists (Mathlib `CategoryTheory.Functor.HasPointwiseRightKanExtension L F`) |
+| commuting with the shifts by $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ D` between shifted categories over an additive monoid `A` (named as the whole set of its elements): it has some isomorphisms `F(X[a]) ≅ F(X)[a]`, natural in `X` and compatible with the shifts by `0` and by sums (Mathlib `CategoryTheory.Functor.CommShift F A`, some such structure) |
+| linear over $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ D` between linear categories over a semiring `R` (named as the whole set of its elements): it is additive and `F(r • f) = r • F(f)` for every morphism `f` and every `r` of `R` (Mathlib `CategoryTheory.Functor.Linear R F`, with `F` additive) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -5133,6 +5240,15 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| class of monomorphisms of $a$ | (α → Prop) → Leanify.Types.ArrowsOf α → Prop | of a category: the class of the monomorphisms (Mathlib `CategoryTheory.MorphismProperty.monomorphisms C`) |
+| class of epimorphisms of $a$ | (α → Prop) → Leanify.Types.ArrowsOf α → Prop | of a category: the class of the epimorphisms (Mathlib `CategoryTheory.MorphismProperty.epimorphisms C`) |
+| class of isomorphisms of $a$ | (α → Prop) → Leanify.Types.ArrowsOf α → Prop | of a category: the class of the isomorphisms (Mathlib `CategoryTheory.MorphismProperty.isomorphisms C`) |
+| isomorphism closure of $a$ | (Leanify.Types.ArrowsOf α → Prop) → Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: the morphisms isomorphic, as arrows, to one of them (Mathlib `CategoryTheory.MorphismProperty.isoClosure`) |
+| right lifting class of $a$ | (Leanify.Types.ArrowsOf α → Prop) → Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: the morphisms with the right lifting property against every morphism of it (Mathlib `CategoryTheory.MorphismProperty.rlp`) |
+| left lifting class of $a$ | (Leanify.Types.ArrowsOf α → Prop) → Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: the morphisms with the left lifting property against every morphism of it (Mathlib `CategoryTheory.MorphismProperty.llp`) |
+| preimage class of $a$ under $b$ | (Leanify.Types.ArrowsOf β → Prop) → Leanify.Types.UFunctorOf α β → Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category `D` and a functor `F\colon C\to D`: the morphisms of `C` that `F` takes into the class (Mathlib `CategoryTheory.MorphismProperty.inverseImage`) |
+| isomorphism closure of $a$ | (α → Prop) → α → Prop | of a class of objects of a category (a subset): the objects isomorphic to one of it (Mathlib `CategoryTheory.ObjectProperty.isoClosure`) |
+| essential image of $a$ | Leanify.Types.UFunctorOf α β → β → Prop | of a functor `F\colon C\to D`: the objects of `D` isomorphic to `F(X)` for some object `X` of `C` (Mathlib `CategoryTheory.Functor.essImage`) |
 | generalized eigenspace of $a$ for $b$ | (α → α) → β → α → Prop | of a linear map `T` of a module over a commutative ring to itself and a scalar `c`: the vectors `v` with `(T - c)^k v = 0` for some `k`, the maximal generalized eigenspace (Mathlib `Module.End.maxGenEigenspace T c`, as a set); empty for a map that is not linear |
 | quadratic character of $a$ | α → ℝ | of an element `a` of a finite field: `0` at `0`, `1` at a nonzero square, `-1` otherwise (Mathlib `quadraticChar F a`, the value of the multiplicative character `F → ℤ`) |
 | valuation of $a$ | α → β | of an element `x` of a valued ring with values in `G`: its value under the valuation of the ring (Mathlib `Valued.v x`) |
@@ -5706,6 +5822,112 @@ maps `α → β`, between two such types (or from one into the numbers):
 | set of $a$ th roots of unity in $b$ | ℝ → (α → Prop) → α → Prop | of a natural number `k` and a commutative monoid: its elements `ζ` with `ζ^k = 1`, units of the monoid (Mathlib `rootsOfUnity k M`, a subgroup of the units, here their values in the monoid; at a real number, at its floor) |
 | hölder constant of $a$ with exponent $b$ | (α → β) → ℝ → ℝ | of a map between metric spaces and a real number `r ≥ 0`: the least `C` with `d(f(x), f(y)) ≤ C d(x, y)^r` for all `x`, `y` (Mathlib `nnHolderNorm r f`, a value in `ℝ≥0`, here a real number; `0` where there is none; at a negative `r`, at `0`) |
 | arithmetic-geometric mean of $a$ and $b$ | ℝ → ℝ → ℝ | of two real numbers `x, y ≥ 0`: the common limit of the arithmetic and geometric means iterated from `x` and `y` (Mathlib `NNReal.agm`, of numbers in `ℝ≥0`; at a negative number, at `0`) |
+| left coset of $a$ modulo $b$ | α → (α → Prop) → α → Prop | of an element `x` of a group and a subgroup `H`: the class of `x` in the quotient `G ⧸ H` (Mathlib `QuotientGroup.mk x`), as the set of its representatives, the left coset `x H`; empty where `H` is no subgroup |
+| additive coset of $a$ modulo $b$ | α → (α → Prop) → α → Prop | of an element `x` of an additive group and an additive subgroup `H`: the class of `x` in the quotient `G ⧸ H` (Mathlib `QuotientAddGroup.mk x`), as the set of its representatives, the coset `x + H`; empty where `H` is no additive subgroup |
+| residue class of $a$ modulo $b$ | α → (α → Prop) → α → Prop | of an element `x` of a commutative ring and an ideal `I`: the class of `x` in the quotient ring `R ⧸ I` (Mathlib `Ideal.Quotient.mk I x`), as the set of its representatives, `x + I`; empty where `I` is no ideal |
+| class of $a$ modulo $b$ | α → (α → Prop) → α → Prop | of an element `x` of a module over a ring and a submodule `N`: the class of `x` in the quotient module `M ⧸ N` (Mathlib `Submodule.Quotient.mk x`), as the set of its representatives, `x + N`; empty where `N` is no submodule |
+| equivalence class of $a$ under $b$ | α → (α → α → Prop) → α → Prop | of an element `x` and an equivalence relation: the class of `x` in the quotient by the relation (Mathlib `Quotient.mk'' x`), as the set of the elements related to `x`; `{x}` for a relation that is no equivalence relation |
+| chosen representative of $a$ under $b$ | α → (α → α → Prop) → α | of an element `x` and an equivalence relation: the element of the class of `x` that Mathlib chooses (`Quotient.out`), the same for all elements of the class; `x` itself for a relation that is no equivalence relation |
+| residue of $a$ modulo $b$ in $c$ | ℝ → ℝ → (α → Prop) → α | of an integer `x`, a natural number `n` and a ring `R` (named by the set of its elements): the class of `x` in the integers modulo `n`, cast into `R` (Mathlib `ZMod.cast`): the image of its representative in `0, …, n-1`, of `x` itself for `n = 0` |
+| least absolute residue of $a$ modulo $b$ | ℝ → ℝ → ℝ | of an integer `x` and a natural number `n`: the integer of least absolute value congruent to `x` modulo `n`, in `(-n/2, n/2]` (Mathlib `ZMod.valMinAbs`); `x` itself for `n = 0` |
+| nontrivial character modulo four at $a$ | ℝ → ℝ | of an integer: the nontrivial multiplicative character modulo `4`, the quadratic character of `-1`: `1` at `1 mod 4`, `-1` at `3 mod 4`, `0` at even numbers (Mathlib `ZMod.χ₄`) |
+| quadratic character modulo eight at $a$ | ℝ → ℝ | of an integer: the quadratic character of `2` modulo `8`: `1` at `±1 mod 8`, `-1` at `±3 mod 8`, `0` at even numbers (Mathlib `ZMod.χ₈`) |
+| twisted quadratic character modulo eight at $a$ | ℝ → ℝ | of an integer: the quadratic character of `-2` modulo `8`: `1` at `1` and `3 mod 8`, `-1` at `5` and `7 mod 8`, `0` at even numbers (Mathlib `ZMod.χ₈'`) |
+| ae-class representative of $a$ under $b$ at $c$ | (α → β) → MeasureTheory.Measure α → α → β | of a map from a measurable space to a topological space, a measure and a point: the value at the point of the representative that Mathlib chooses of the class of the map up to almost everywhere equality, a strongly measurable map equal to it almost everywhere; the value of the map itself where it is not almost everywhere strongly measurable (Mathlib `MeasureTheory.AEEqFun.cast`) |
+| residue class of $a$ modulo $b$ reduced modulo $c$ | α → (α → Prop) → (α → Prop) → α → Prop | of an element `x` of a commutative ring and two ideals `I ⊆ J`: the image of the class of `x` modulo `I` under the map `R ⧸ I → R ⧸ J` (Mathlib `Ideal.Quotient.factor`), as the set of its representatives; empty unless `I ⊆ J` are ideals |
+| class of $a$ modulo $b$ reduced modulo $c$ | α → (α → Prop) → (α → Prop) → α → Prop | of an element `x` of a module and two submodules `N ⊆ N'`: the image of the class of `x` modulo `N` under the map `M ⧸ N → M ⧸ N'` (Mathlib `Submodule.factor`), as the set of its representatives; empty unless `N ⊆ N'` are submodules |
+| induced residue class of $a$ along $b$ modulo $c$ and $d$ | α → (α → β) → (α → Prop) → (β → Prop) → β → Prop | of an element `x` of a commutative ring `R`, a ring homomorphism `f` from `R` to `S` and ideals `I` of `R`, `J` of `S` with `f(I) ⊆ J`: the image of the class of `x` modulo `I` under the induced map `R ⧸ I → S ⧸ J` (Mathlib `Ideal.quotientMap`), as the set of its representatives, the class of `f(x)` modulo `J`; empty where `f` is no ring homomorphism or `f(I) ⊈ J` |
+| induced coset of $a$ along $b$ modulo $c$ and $d$ | α → (α → β) → (α → Prop) → (β → Prop) → β → Prop | of an element `x` of a group `G`, a homomorphism `f` from `G` to `H` and normal subgroups `N` of `G`, `M` of `H` with `f(N) ⊆ M`: the image of the coset of `x` modulo `N` under the induced homomorphism `G ⧸ N → H ⧸ M` (Mathlib `QuotientGroup.map`), as the set of its representatives, the coset of `f(x)` modulo `M`; empty where `f` is no homomorphism, `N` or `M` is not normal, or `f(N) ⊈ M` |
+| induced class of $a$ along $b$ modulo $c$ and $d$ | α → (α → β) → (α → Prop) → (β → Prop) → β → Prop | of an element `x` of a module `M`, a linear map `f` from `M` to `N` over the same ring and submodules `P` of `M`, `Q` of `N` with `f(P) ⊆ Q`: the image of the class of `x` modulo `P` under the induced linear map `M ⧸ P → N ⧸ Q` (Mathlib `Submodule.mapQ`), as the set of its representatives, the class of `f(x)` modulo `Q`; empty where `f` is not linear or `f(P) ⊈ Q` |
+| induced equivalence class of $a$ along $b$ under $c$ and $d$ | α → (α → β) → (α → α → Prop) → (β → β → Prop) → β → Prop | of an element `x` of `X`, a map `f` from `X` to `Y` and equivalence relations on `X` and `Y` such that `f` maps related elements to related elements: the image of the class of `x` under the induced map of the quotients (Mathlib `Quotient.map'`), as the set of its representatives, the class of `f(x)`; empty where the relations are no equivalence relations or `f` is not compatible with them |
+| induced additive coset of $a$ along $b$ modulo $c$ and $d$ | α → (α → β) → (α → Prop) → (β → Prop) → β → Prop | of an element `x` of an additive group `G`, an additive homomorphism `f` from `G` to `H` and normal additive subgroups `N` of `G`, `M` of `H` with `f(N) ⊆ M`: the image of the coset of `x` modulo `N` under the induced homomorphism `G ⧸ N → H ⧸ M` (Mathlib `QuotientAddGroup.map`), as the set of its representatives, the coset of `f(x)` modulo `M`; empty where `f` is no additive homomorphism, `N` or `M` is not normal, or `f(N) ⊈ M` |
+| transversal representative of $a$ in $b$ modulo $c$ | α → (α → Prop) → (α → Prop) → α | of an element `x` of a group, a subset `S` and a subgroup `H` such that `S` is complementary to `H` (every element is `s h` in exactly one way, Mathlib `Subgroup.IsComplement S H`): the element of `S` in the left coset `x H` (Mathlib `Subgroup.IsComplement.leftQuotientEquiv`); `x` itself where `S` is not complementary to `H` |
+| additive transversal representative of $a$ in $b$ modulo $c$ | α → (α → Prop) → (α → Prop) → α | of an element `x` of an additive group, a subset `S` and an additive subgroup `H` such that `S` is complementary to `H` (every element is `s + h` in exactly one way, Mathlib `AddSubgroup.IsComplement S H`): the element of `S` in the coset `x + H` (Mathlib `AddSubgroup.IsComplement.leftQuotientEquiv`); `x` itself where `S` is not complementary to `H` |
+| lucas-lehmer residue of $a$ | ℝ → ℝ | of a natural number `p`: the term `s(p-2)` of the Lucas–Lehmer sequence `s(0) = 4`, `s(i+1) = s(i)^2 - 2` modulo the Mersenne number `2^p - 1`, by its representative in `0, …, 2^p - 2`; `2^p - 1` is prime for `p > 1` exactly when it is `0` (Mathlib `LucasLehmer.lucasLehmerResidue`) |
+| lucas-lehmer term of index $a$ modulo the mersenne number of $b$ | ℝ → ℝ → ℝ | of natural numbers `i` and `p`: the term `s(i)` of the Lucas–Lehmer sequence `s(0) = 4`, `s(i+1) = s(i)^2 - 2` modulo `2^p - 1`, by its representative in `0, …, 2^p - 2` (Mathlib `LucasLehmer.sZMod`) |
+| length of $a$ | List α → ℝ | of a list: the number of its entries, counted with repetitions (Lean `List.length`) |
+| length of $a$ | List List α → ℝ | of a list of lists: the number of its entries (Lean `List.length`) |
+| multiplicity of $a$ in $b$ | α → List α → ℝ | of an element and a list: how many of the entries of the list are the element (Lean `List.count`) |
+| reverse of $a$ | List α → List α | of a list: its entries in the opposite order (Lean `List.reverse`) |
+| list obtained from $a$ by prepending $b$ | List α → α → List α | of a list `l` and an element `x`: the list `x :: l`, whose first entry is `x`, followed by the entries of `l` (Lean `List.cons`) |
+| concatenation of $a$ and $b$ | List α → List α → List α | of two lists: the entries of the first followed by those of the second (Lean `l ++ m`, `List.append`) |
+| entry set of $a$ | List α → α → Prop | of a list: the finite set of the elements that occur in it, without repetitions (Mathlib `List.toFinset`) |
+| list obtained from $a$ by removing duplicates | List α → List α | of a list: the list of its entries in which each occurs once, at its last occurrence (Mathlib `List.dedup`) |
+| permutation formed by $a$ | List α → α → α | of a list: the bijection of the type that sends each entry to the next one and the last entry to the first, a cycle where the list has no repeated entries, and fixes the elements that are not entries (Mathlib `List.formPerm`) |
+| increasing list of the elements of $a$ | (α → Prop) → List α | of a finite subset of a totally ordered set: its elements in increasing order, each once (Mathlib `Finset.sort (· ≤ ·)`); the empty list for an infinite set |
+| ideal generated by the entries of $a$ | List α → α → Prop | of a list of elements of a commutative ring: the smallest ideal that contains its entries (Mathlib `Ideal.ofList`) |
+| first entry of $a$ | List α → α | of a list of elements of a nonempty type: its first entry; an element chosen once for the empty list (Mathlib `List.headI`) |
+| listing of $a$ | (α → Prop) → List α | of a finite set: a list of its elements, each once, in an order chosen once (Mathlib `Finset.toList`); the empty list for an infinite set |
+| cyclic successor of $a$ in $b$ | α → List α → α | of an entry of a list: the entry after its first occurrence, the first entry after the last one (Mathlib `List.next`); the element itself where it is no entry |
+| cyclic predecessor of $a$ in $b$ | α → List α → α | of an entry of a list: the entry before its first occurrence, the last entry before the first one (Mathlib `List.prev`); the element itself where it is no entry |
+| list of the rotations of $a$ | List α → List List α | of a list of length `n`: its rotations by `0, …, n - 1` places, as a list; `[[]]` for the empty list (Mathlib `List.cyclicPermutations`) |
+| cycle list of $a$ at $b$ | (α → α) → α → List α | of a bijection of a finite set and a point: the points `x, σ(x), σ(σ(x)), …` of its cycle through `x`, once each, as a list; the empty list where `σ(x) = x` (Mathlib `Equiv.Perm.toList`) |
+| list of the sublists of length $a$ of $b$ | ℝ → List α → List List α | of a natural number `n` and a list: the lists of `n` of its entries in their order, one for each choice of positions (Mathlib `List.sublistsLen`) |
+| list of the permutations of $a$ | List α → List List α | of a list: its rearrangements, one for each permutation of its positions (Mathlib `List.permutations`) |
+| alternating sum of $a$ | List α → α | of a list of elements of an additive abelian group: `l_0 - l_1 + l_2 - …` (Mathlib `List.alternatingSum`) |
+| alternating product of $a$ | List α → α | of a list of elements of an abelian group: `l_0 l_1^{-1} l_2 l_3^{-1} …` (Mathlib `List.alternatingProd`) |
+| entry of $a$ at position $b$ | List α → ℝ → α | of a list of elements of a nonempty type and a natural number `n`: its entry at position `n`, counted from `0`; an element chosen once past its end (Mathlib `List.getI`) |
+| alternating word in $a$ and $b$ of length $c$ | α → α → ℝ → List α | of two elements and a natural number `n`: the list of length `n` whose entries alternate between them and end with the second, `… a b a b` (Mathlib `CoxeterSystem.alternatingWord`) |
+| list of the coefficients of $a$ | Polynomial α → List α | of a polynomial: its coefficients from the leading one down to the constant one, the empty list for `0` (Mathlib `Polynomial.coeffList`) |
+| number of sign variations of $a$ | List α → ℝ | of a list of elements of a linearly ordered type with `0`: the changes of sign between consecutive entries once the zeros are left out (Mathlib `List.signVariations`) |
+| list of the first $a$ iterates of $b$ under $c$ | ℝ → α → (α → α) → List α | of a natural number `n`, an element `x` and a map `f` of a set to itself: `x, f(x), …, f^(n-1)(x)` (Mathlib `List.iterate f x n`) |
+| last entry of $a$ | List α → α | of a list of elements of a nonempty type: its last entry; an element chosen once for the empty list (Mathlib `List.getLastI`) |
+| list obtained from $a$ by dropping its last $b$ entries | List α → ℝ → List α | of a list and a natural number `n`: the list without its last `n` entries, the empty list where it has at most `n` (Mathlib `List.rdrop`) |
+| list of the last $a$ entries of $b$ | ℝ → List α → List α | of a natural number `n` and a list: its last `n` entries, in their order; the whole list where it has at most `n` (Mathlib `List.rtake`) |
+| cardinality of $a$ | Multiset α → ℝ | of a multiset: the number of its elements, counted with their multiplicities (Mathlib `Multiset.card`) |
+| cardinality of $a$ | Multiset Multiset α → ℝ | of a multiset of multisets: the number of its elements, counted with their multiplicities (Mathlib `Multiset.card`) |
+| multiset of the entries of $a$ | List α → Multiset α | of a list: its entries with their multiplicities, the order forgotten (Mathlib `Multiset.ofList`, the coercion `↑l`) |
+| multiset union of $a$ and $b$ | Multiset α → Multiset α → Multiset α | of two multisets: the multiset in which every element occurs as often as in the one of the two where it occurs more often (Mathlib `s ∪ t`, `Multiset.union`) |
+| multiset intersection of $a$ and $b$ | Multiset α → Multiset α → Multiset α | of two multisets: the multiset in which every element occurs as often as in the one of the two where it occurs less often (Mathlib `s ∩ t`, `Multiset.inter`) |
+| empty multiset on $a$ | (α → Prop) → Multiset α | of a set: the multiset without elements (Mathlib `0 : Multiset X`, `Multiset.zero`) |
+| image of $a$ under $b$ | Multiset α → (α → β) → Multiset β | of a multiset under a map: the values of the map at its elements, with multiplicities (Mathlib `Multiset.map f s`) |
+| multiplicity of $a$ in $b$ | α → Multiset α → ℝ | of an element and a multiset: its multiplicity in the multiset (Mathlib `Multiset.count`) |
+| multiset obtained from $a$ by adding $b$ | Multiset α → α → Multiset α | of a multiset `s` and an element `x`: `s` with one more copy of `x` (Mathlib `Multiset.cons`, `x ::ₘ s`) |
+| multiset of normalized prime factors of $a$ | α → Multiset α | of an element of a normalized unique factorization domain: its normalized prime factors with their multiplicities, the empty multiset for `0` and for a unit (Mathlib `UniqueFactorizationMonoid.normalizedFactors`) |
+| multiset obtained from $a$ by removing one copy of $b$ | Multiset α → α → Multiset α | of a multiset and an element: the multiset with one copy of it less, the same multiset where it is no element (Mathlib `Multiset.erase`) |
+| multiset obtained from $a$ by removing duplicates | Multiset α → Multiset α | of a multiset: the multiset of its elements, each once (Mathlib `Multiset.dedup`) |
+| multiset of $a$ copies of $b$ | ℝ → α → Multiset α | of a natural number `n` and an element: the multiset in which the element occurs `n` times and nothing else (Mathlib `Multiset.replicate`) |
+| chosen multiset of prime factors of $a$ | α → Multiset α | of an element of a unique factorization domain: a multiset of irreducible elements whose product is associated to it, chosen once; the empty multiset for `0` (Mathlib `UniqueFactorizationMonoid.factors`) |
+| count of $a$ in $b$ | (α → Prop) → Multiset α → ℝ | of a set `A` and a multiset: the number of its elements that are in `A`, counted with their multiplicities (Mathlib `Multiset.countP (· ∈ A)`) |
+| multiset obtained by inserting $a$ into $b$ | α → Multiset α → Multiset α | of an element and a multiset: the multiset with the element added where it is not an element yet, the same multiset otherwise (Mathlib `Multiset.ndinsert`) |
+| multiset of the submultisets of $a$ | Multiset α → Multiset Multiset α | of a multiset with `n` elements: its `2^n` submultisets, one for each subset of the positions of its elements (Mathlib `Multiset.powerset`) |
+| multiset of the submultisets with $a$ elements of $b$ | ℝ → Multiset α → Multiset Multiset α | of a natural number `n` and a multiset: its submultisets with `n` elements, one for each choice of `n` of the positions of its elements (Mathlib `Multiset.powersetCard`) |
+| elementary symmetric function of $a$ of degree $b$ | Multiset α → ℝ → α | of a multiset of elements of a commutative ring and a natural number `n`: the sum of the products of its submultisets with `n` elements (Mathlib `Multiset.esymm`) |
+| greatest common divisor of the elements of $a$ | Multiset α → α | of a multiset of elements of a normalized GCD domain: their normalized greatest common divisor, `0` for the empty multiset (Mathlib `Multiset.gcd`) |
+| least common multiple of the elements of $a$ | Multiset α → α | of a multiset of elements of a normalized GCD domain: their normalized least common multiple, `1` for the empty multiset (Mathlib `Multiset.lcm`) |
+| supremum of the elements of $a$ | Multiset α → α | of a multiset of elements of a join-semilattice with a least element: the join of its elements, the least element for the empty multiset (Mathlib `Multiset.sup`) |
+| infimum of the elements of $a$ | Multiset α → α | of a multiset of elements of a meet-semilattice with a greatest element: the meet of its elements, the greatest element for the empty multiset (Mathlib `Multiset.inf`) |
+| multiset of the $a$ th roots of $b$ | ℝ → α → Multiset α | of a natural number `n` and an element `a` of an integral domain: the roots of `X^n - a`, with their multiplicities (Mathlib `Polynomial.nthRoots`) |
+| multiset join of $a$ | Multiset Multiset α → Multiset α | of a multiset of multisets: their sum, in which the multiplicities add (Mathlib `Multiset.join`) |
+| ordering count of $a$ | Multiset α → ℝ | of a multiset: the number of distinct lists with its elements and multiplicities, `n!` divided by the product of the factorials of the multiplicities (Mathlib `Multiset.countPerms`) |
+| length of $a$ | List ℝ → ℝ | of a list of numbers: the number of its entries (Lean `List.length`) |
+| list obtained from $a$ by prepending $b$ | List ℝ → ℝ → List ℝ | of a list of numbers `l` and a number `x`: the list `x :: l` (Lean `List.cons`) |
+| cardinality of $a$ | Multiset ℝ → ℝ | of a multiset of numbers: the number of its elements, counted with their multiplicities (Mathlib `Multiset.card`) |
+| number with the digits $a$ in base $b$ | List ℝ → ℝ → ℝ | of a list `L` of natural numbers and a natural number `b`: `L_0 + b L_1 + b^2 L_2 + …`, the number whose base-`b` digits are the entries of `L`, the least significant first (Mathlib `Nat.ofDigits b L`) |
+| list of the natural numbers at least $a$ and below $b$ | ℝ → ℝ → List ℝ | of two natural numbers `n` and `m`: `n, n + 1, …, m - 1` in increasing order, the empty list where `m ≤ n` (Mathlib `List.Ico n m`) |
+| list of the binary digit positions of $a$ | ℝ → List ℝ | of a natural number `n`: the exponents `i` of the powers `2^i` that add up to `n`, in increasing order (Mathlib `Nat.bitIndices`) |
+| zeckendorf representation of $a$ | ℝ → List ℝ | of a natural number: the indices `i ≥ 2` of non-consecutive Fibonacci numbers `F_i` that add up to it, in decreasing order (Mathlib `Nat.zeckendorf`) |
+| multiset of the natural numbers below $a$ | ℝ → Multiset ℝ | of a natural number `n`: `{0, 1, …, n - 1}`, each once (Mathlib `Multiset.range`) |
+| multinomial coefficient of $a$ | Multiset ℝ → ℝ | of a multiset `m` of natural numbers: `(m_1 + ⋯ + m_k)! / (m_1! ⋯ m_k!)` (Mathlib `Multiset.multinomial`) |
+| number of set partitions of the sizes $a$ | Multiset ℝ → ℝ | of a multiset `m` of natural numbers: the number of partitions of a set of `m_1 + ⋯ + m_k` elements into parts with the sizes `m_1, …, m_k` (Mathlib `Multiset.bell`) |
+| $a$ th coefficient of $b$ | ℝ → PowerSeries α → α | of a formal power series: its coefficient of `X^n` (Mathlib `PowerSeries.coeff n f`) |
+| constant coefficient of $a$ | PowerSeries α → α | of a formal power series: its coefficient of `X^0` (Mathlib `PowerSeries.constantCoeff`) |
+| formal variable over $a$ | (α → Prop) → PowerSeries α | of a ring: the variable `X` as a formal power series over it (Mathlib `PowerSeries.X`) |
+| constant power series $a$ | α → PowerSeries α | of an element `a` of a ring: the formal power series `a`, whose coefficients of `X^n` for `n ≥ 1` are `0` (Mathlib `PowerSeries.C a`) |
+| power series of $a$ | Polynomial α → PowerSeries α | of a polynomial: the same polynomial as a formal power series, with the same coefficients (Mathlib `Polynomial.toPowerSeries`, `↑p`) |
+| truncation of $a$ below degree $b$ | PowerSeries α → ℝ → Polynomial α | of a formal power series and a natural number `n`: the polynomial of its terms of degree less than `n` (Mathlib `PowerSeries.trunc n f`) |
+| power series with coefficients $a$ | (ℝ → α) → PowerSeries α | of a sequence `(a_n)` of elements of a ring: the formal power series `a_0 + a_1 X + a_2 X^2 + …` (Mathlib `PowerSeries.mk`) |
+| derivative of $a$ | PowerSeries α → PowerSeries α | of a formal power series over a commutative ring: `a_1 + 2 a_2 X + 3 a_3 X^2 + …` (Mathlib `PowerSeries.derivative`) |
+| monomial power series of degree $a$ with coefficient $b$ | ℝ → α → PowerSeries α | of a natural number `n` and an element `a` of a ring: the formal power series `a X^n` (Mathlib `PowerSeries.monomial n a`) |
+| expansion by $a$ of $b$ | ℝ → PowerSeries α → PowerSeries α | of a natural number `p ≥ 1` and a formal power series `f(X)`: `f(X^p)` (Mathlib `PowerSeries.expand p`); `f` itself for `p = 0` |
+| rescaling by $a$ of $b$ | α → PowerSeries α → PowerSeries α | of an element `a` of a commutative ring and a formal power series `f(X)`: `f(aX)`, whose coefficient of `X^n` is `a^n` times that of `f` (Mathlib `PowerSeries.rescale a f`) |
+| exponential power series over $a$ | (α → Prop) → PowerSeries α | of a field of characteristic zero: `∑ X^n / n!`, the power series of the exponential function at `0` (Mathlib `PowerSeries.exp`) |
+| logarithmic power series over $a$ | (α → Prop) → PowerSeries α | of a field of characteristic zero: `X - X^2/2 + X^3/3 - ⋯`, the power series of `log(1 + X)` (Mathlib `PowerSeries.log`) |
+| sine power series over $a$ | (α → Prop) → PowerSeries α | of a field of characteristic zero: `X - X^3/3! + X^5/5! - ⋯`, the power series of the sine at `0` (Mathlib `PowerSeries.sin`) |
+| cosine power series over $a$ | (α → Prop) → PowerSeries α | of a field of characteristic zero: `1 - X^2/2! + X^4/4! - ⋯`, the power series of the cosine at `0` (Mathlib `PowerSeries.cos`) |
+| quotient of $a$ by its largest power of the variable | PowerSeries α → PowerSeries α | of a nonzero formal power series: the series divided by the largest power `X^k` that divides it, `0` for `0` (Mathlib `PowerSeries.divXPowOrder`) |
+| inverse of the $a$ th power of one minus the variable over $b$ | ℝ → (α → Prop) → PowerSeries α | of a natural number `d` and a commutative ring: the formal power series `1/(1 - X)^d`, the inverse of `(1 - X)^d` (Mathlib `PowerSeries.invOneSubPow`) |
+| shift functor of $a$ by $b$ | (α → Prop) → β → Leanify.Types.UFunctorOf α α | of a shifted category `C` over an additive monoid `A` and an element `a` of `A`: the functor `C ⥤ C` of the shift by `a`, `X ↦ X[a]` (Mathlib `CategoryTheory.shiftFunctor C a`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -5771,6 +5993,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
 | $\circ$ | Leanify.Types.ArrowsOf α | `g\circ f` of morphisms of a category: first `f`, then `g` (Mathlib `f ≫ g`) |
 | $\operatorname{@dvd}$ | α | `a\mid b` in a monoid: `b = a c` for some `c` (Mathlib `Dvd.dvd`) |
+| $+$ | Multiset α | `s+t` of two multisets: the multiplicities add (Mathlib `s + t`) |
+| $-$ | Multiset α | `s-t` of two multisets: the multiplicities subtract, down to `0` (Mathlib `s - t`) |
+| $+$ | PowerSeries α | `f+g` of two formal power series (Mathlib `f + g`) |
+| $-$ | PowerSeries α | `f-g` of two formal power series (Mathlib `f - g`) |
+| $\cdot$ | PowerSeries α | `fg` of two formal power series (Mathlib `f * g`) |
+| $-$ (sign) | PowerSeries α | `-f` of a formal power series |
+| $x^n$ | PowerSeries α | `f^n` of a formal power series, `n` natural |
 | $x(t)$ | Leanify.Types.UFunctorOf α β | `F(X)` of a functor and an object: the object that the functor takes it to (Mathlib `F.obj X`) |
 | $x(t)$ | Leanify.Types.UFunctorOf α β | `F(f)` of a functor and a morphism: the morphism that the functor takes it to (Mathlib `F.map f`) |
 | $\circ$ | Leanify.Types.UFunctorOf β γ | `G\circ F` of two functors, the target of `F` the source of `G`: first `F`, then `G` (Mathlib `F ⋙ G`) |
@@ -6761,6 +6990,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | level-one modular form | `Leanify.Types.WLevelOneFormAt` |  |  |
 | functor | `Leanify.Types.UFunctorOf` |  |  |
 | opposite category | `Leanify.Types.UOppositeOf` |  |  |
+| list | `List` |  |  |
+| multiset | `Multiset` |  |  |
+| power series | `PowerSeries` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

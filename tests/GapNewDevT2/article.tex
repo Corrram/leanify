@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give an element of a quotient, a type synonym, a basis or a partial bijection (wave 3 of full Mathlib support, 2026-12-09): an element of a quotient by a representative (the class as the set of its representatives), elements of a type synonym by their values, a basis as a family of vectors, a partial bijection by its map with its source and target.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a new device, batch T}
+
+\begin{lemma}\label{quotientgroupmap}
+Let $G$ and $H$ be groups, let $f\colon G\to H$ be a homomorphism, let $N$ be a normal subgroup of $G$, let $M$ be a normal subgroup of $H$ and let $x\in G$. If $f(N)\subseteq M$, then $f(x)$ lies in the induced coset of $x$ along $f$ modulo $N$ and $M$.
+\end{lemma}
+
+\begin{lemma}\label{submodulemapq}
+Let $R$ be a ring, let $M$ and $N$ be modules over $R$, let $f\colon M\to N$ be a linear map, let $P$ be a submodule of $M$, let $Q$ be a submodule of $N$ and let $x\in M$. If $f(P)\subseteq Q$, then $f(x)$ lies in the induced class of $x$ along $f$ modulo $P$ and $Q$.
+\end{lemma}
+
+\begin{lemma}\label{quotientmap}
+Let $X$ and $Y$ be sets, let $\sim$ be an equivalence relation on $X$, let $\simeq$ be an equivalence relation on $Y$, let $f\colon X\to Y$ be a map and let $x\in X$. If $f(a)\simeq f(b)$ for all $a,b\in X$ with $a\sim b$, then $f(x)$ lies in the induced equivalence class of $x$ along $f$ under $\sim$ and $\simeq$.
+\end{lemma}
+
+\begin{lemma}\label{quotientaddgroupmap}
+Let $R$ and $S$ be commutative rings, let $f\colon R\to S$ be a ring homomorphism, let $I$ be an ideal of $R$, let $J$ be an ideal of $S$ and let $x\in R$. If $f(I)\subseteq J$, then $f(x)$ lies in the induced additive coset of $x$ along $f$ modulo $I$ and $J$.
+\end{lemma}
+
+\begin{lemma}\label{leftquotientequiv}
+Let $G$ be a group, let $H$ be a subgroup of $G$, let $S\subseteq G$ and let $x\in G$. Let $y$ be the transversal representative of $x$ in $S$ modulo $H$. If $S$ is complementary to $H$, then $y\in S$.
+\end{lemma}
+
+\begin{lemma}\label{addleftquotientequiv}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$, let $S\subseteq R$ and let $x\in R$. Let $y$ be the additive transversal representative of $x$ in $S$ modulo $I$. If $S$ is complementary to $I$, then $y\in S$.
+\end{lemma}
+
+\begin{lemma}\label{lucaslehmerresidue}
+Let $p$ be a positive integer and let $r$ be the Lucas-Lehmer residue of $p$. Then $r\ge 0$.
+\end{lemma}
+
+\begin{lemma}\label{lucaslehmerszmod}
+Let $p$ be a positive integer and let $r$ be the Lucas-Lehmer term of index $0$ modulo the Mersenne number of $p$. Then $r\ge 0$.
+\end{lemma}
+
+\end{document}

@@ -264,8 +264,10 @@ def full_gate_reason(a):
     return None
 
 
-def changed_articles():
-    stamp = open(STAMP, encoding="utf-8").read().strip()
+def changed_articles(since=None):
+    """The test articles changed since the last full gate (or since `since`, a commit: `--quick`
+    takes HEAD, so that only the articles of the work in progress are built)."""
+    stamp = since or open(STAMP, encoding="utf-8").read().strip()
     names = (git("diff", "--name-only", stamp, "--", "tests") or "").split()
     names += (git("ls-files", "--others", "--exclude-standard", "tests") or "").split()
     return {n.split("/")[1] for n in names if n.count("/") >= 2}
@@ -323,7 +325,7 @@ def cmd_gate(a):
         if full:
             print(f"      all {len(libs)} certificates: {why}")
         else:
-            changed = changed_articles() & set(libs)
+            changed = changed_articles("HEAD" if a.quick else None) & set(libs)
             rest = sorted(set(libs) - changed)
             rnd = random.Random(time.strftime("%Y%m%d%H"))
             sample = rnd.sample(rest, min(SAMPLE, len(rest)))

@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations about lists, multisets, lists and multisets of natural numbers and formal power series (wave 3 of full Mathlib support, 2026-12-09): classes of the field `types` used as type constructors, as `polynomial` is (`a list of elements of $X$`, `a multiset of elements of $X$`, `a formal power series over $R$`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sorts built from types, batch S}
+
+\begin{lemma}\label{mszero}
+Let $X$ be a set. Then the cardinality of the empty multiset on $X$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{msmap}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $s$ be a multiset of elements of $X$. Then the cardinality of the image of $s$ under $f$ equals the cardinality of $s$.
+\end{lemma}
+
+\begin{lemma}\label{mscount}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Let $x\in X$ and let $n$ be the multiplicity of $x$ in $s$. Then $x$ is an element of $s$ if and only if $n>0$.
+\end{lemma}
+
+\begin{lemma}\label{mscons}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Let $x\in X$ and let $a$ be the cardinality of $s$. Then the cardinality of the multiset obtained from $s$ by adding $x$ equals $a+1$.
+\end{lemma}
+
+\begin{lemma}\label{msnodup}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Let $x\in X$ and let $n$ be the multiplicity of $x$ in $s$. If $s$ is duplicate-free, then $n\le1$.
+\end{lemma}
+
+\begin{lemma}\label{normfactors}
+Let $R$ be a normalized unique factorization domain and let $a\in R$. If $a=1$, then the cardinality of the multiset of normalized prime factors of $a$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{mserase}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Let $x\in X$. Then the cardinality of the multiset obtained from $s$ by removing one copy of $x$ is at most the cardinality of $s$.
+\end{lemma}
+
+\begin{lemma}\label{msdedup}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Let $t$ be a multiset of elements of $X$. If $t$ equals the multiset obtained from $s$ by removing duplicates, then $t$ is duplicate-free.
+\end{lemma}
+
+\begin{lemma}\label{msreplicate}
+Let $X$ be a set, let $x\in X$ and let $n\ge0$ be an integer. Then the cardinality of the multiset of $n$ copies of $x$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{ufmfactors}
+Let $R$ be a unique factorization domain and let $a\in R$. If $a=0$, then the cardinality of the chosen multiset of prime factors of $a$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{mscountp}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Let $A\subseteq X$ and let $n$ be the count of $A$ in $s$. Then $n$ is at most the cardinality of $s$.
+\end{lemma}
+
+\begin{lemma}\label{msndinsert}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Let $x\in X$ and let $t$ be a multiset of elements of $X$. If $t$ equals the multiset obtained by inserting $x$ into $s$, then $x$ is an element of $t$.
+\end{lemma}
+
+\begin{lemma}\label{mspowerset}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Then the cardinality of the multiset of the submultisets of $s$ is at least $1$.
+\end{lemma}
+
+\begin{lemma}\label{mspowersetcard}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Then the cardinality of the multiset of the submultisets with $0$ elements of $s$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{msesymm}
+Let $R$ be a commutative ring, let $s$ be a multiset of elements of $R$ and let $a$ be the elementary symmetric function of $s$ of degree $0$. Then $a=1$.
+\end{lemma}
+
+\begin{lemma}\label{msgcd}
+Let $R$ be a normalized GCD domain, let $s$ be a multiset of elements of $R$ and let $g$ be the greatest common divisor of the elements of $s$. Let $x\in R$. If $x$ is an element of $s$, then $g\mid x$.
+\end{lemma}
+
+\begin{lemma}\label{mslcm}
+Let $R$ be a normalized GCD domain, let $s$ be a multiset of elements of $R$ and let $m$ be the least common multiple of the elements of $s$. Let $x\in R$. If $x$ is an element of $s$, then $x\mid m$.
+\end{lemma}
+
+\begin{lemma}\label{mssup}
+Let $L$ be a complete lattice, let $s$ be a multiset of elements of $L$ and let $m$ be the supremum of the elements of $s$. Let $x\in L$. If $x$ is an element of $s$, then $x\le m$.
+\end{lemma}
+
+\begin{lemma}\label{msinf}
+Let $L$ be a complete lattice, let $s$ be a multiset of elements of $L$ and let $m$ be the infimum of the elements of $s$. Let $x\in L$. If $x$ is an element of $s$, then $m\le x$.
+\end{lemma}
+
+\end{document}

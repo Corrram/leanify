@@ -1203,6 +1203,27 @@ Not read (diagnosed, not done):
   `Type 1` (the design note of REPORT U).
 
 
+Read now, checkpoint 3 (tests/GapCatU5 … U6):
+- Classes of morphisms and of objects, limits and forks: a class of
+  morphisms of `C` is a set of its morphisms with their ends, `Set (ArrowsOf C)` with `ArrowsOf C = Σ X Y, X ⟶ Y`
+  (the noun `class of morphisms of $C$`); `$f\in W$` of a morphism `f : X ⟶ Y`, which the translator binds at
+  `X ⟶ Y`, is `⟨X, Y, f⟩ ∈ W` (`Translate.withEnds`). Mathlib's `MorphismProperty C` is said through the set
+  (`UMorphismPropertyOf W := fun X Y f => ⟨X, Y, f⟩ ∈ W`, and back `USetOfMorphisms`): the modifiers
+  `multiplicative`, `containing the identities`, `stable under composition` (`base change`, `cobase change`,
+  `retracts`), `with the two-out-of-three property`, `with a left (right) calculus of fractions`, `respecting
+  isomorphisms`, `inverted by $F$`, of a functor `localizing at $W$`; the notions `the class of monomorphisms
+  (epimorphisms, isomorphisms) of $C$`, `the isomorphism closure of $W$`. A class of objects is a subset of the
+  category, `ObjectProperty C` as `fun X => X ∈ A`: `isomorphism-closed`, `the isomorphism closure of $A$`,
+  `the essential image of $F$`, `separating (coseparating) as a class of objects`. A limit of a functor
+  `F\colon J\to C` is said by its point, the noun `limit of $F$` (`∃ c : Cone F, c.pt = L ∧ Nonempty (IsLimit
+  c)`; `colimit` with `Cocone`); an equalizer, a coequalizer, a kernel and a cokernel by their morphism (`$e$
+  is an equalizer of $f$ and $g$`: `∃ w, Nonempty (IsLimit (Fork.ofι e w))`). The ledger's devices `class of
+  morphisms`, `class of objects`, `limit`, `fork` (scripts/mathlib_gap.py) open the rows that need these types.
+  Also the notions `the right (left) lifting class of $W$` (`rlp`, `llp`) and `the preimage class of $W$ under
+  $F$` (`inverseImage`). The chosen limit and colimit of a functor and their projections (`limit F`, `limit.π`)
+  are batch Z's rows (wave2_ct.tsv): no entries here.
+
+
 # Wave 1, batch Z, checkpoint 2 (2026-12-09): the rest of the substructure, member and filter rows with 10 or more uses
 
 Read now (tests/GapDeviceZ12, Z13; no reader change; generator incremental on checkpoint 1):
@@ -1265,3 +1286,112 @@ Not read (diagnosed, not done):
   indexed by `ℝ≥0`; measures of fixed types with a parameter (Poisson, Cauchy); classes of a measure as instance
   arguments (Haar measures, doubling measures); a sign `±1` as an argument (`Matrix.detp`, `adjp`); the continuous
   functional calculus of C*-algebras; normed rings with summable geometric series.
+
+
+# Wave 3, batch T (2026-12-09): the class device (quotients, `ZMod`, functions up to a.e. equality)
+
+`scripts/mathlib_gap.py` has the kind `class` in `DEVICES` (`HasQuotient.Quotient Quotient ZMod MeasureTheory.AEEqFun`):
+a row whose only missing types are these is `open` with `needs` `via:class(…)`. Read now (tests/GapNewDevT1 …):
+- An element of a quotient is said by a representative, and a result in the quotient by its class as the SET of its
+  representatives, `{y | mk y = mk x}`: `the left coset of $x$ modulo $H$` (`QuotientGroup.mk`), `the additive coset of
+  $x$ modulo $H$` (`QuotientAddGroup.mk`), `the residue class of $x$ modulo $I$` (`Ideal.Quotient.mk`, commutative
+  rings), `the class of $x$ modulo $N$` (`Submodule.Quotient.mk`, a submodule), `the equivalence class of $x$ under
+  $\sim$` (`Quotient.mk''`); `$y$ lies in …` is the equation of classes `mk y = mk x`. The subgroup, ideal or submodule
+  is the subset with `∃ K : Subgroup G, ↑K = s` (`K` is unique); the class is empty where the subset is none (the doc
+  strings say so). `the chosen representative of $x$ under $\sim$` is `Quotient.out`.
+- A map between quotients is said by the class of the image: `the induced residue class of $x$ along $f$ modulo $I$
+  and $J$` (`Ideal.quotientMap`), `the induced coset` (`QuotientGroup.map`), `the induced additive coset`
+  (`QuotientAddGroup.map`), `the induced class` (`Submodule.mapQ`), `the induced equivalence class of $x$ along $f$
+  under $\sim$ and $\simeq$` (`Quotient.map'`), `the residue class of $x$ modulo $I$ reduced modulo $J$`
+  (`Ideal.Quotient.factor`, `Submodule.factor`); `the transversal representative of $x$ in $S$ modulo $H$`
+  (`Subgroup.IsComplement.leftQuotientEquiv`, and the additive one).
+- `ZMod n`: the integers modulo `⌊n⌋₊` with integer representatives `⌊x⌋`: `the residue of $x$ modulo $n$ in $R$`
+  (`ZMod.cast`), `the least absolute residue of $x$ modulo $n$` (`ZMod.valMinAbs`), the characters `χ₄`, `χ₈`, `χ₈'` at an
+  integer; a result in `ZMod n` by its representative in `0, …, n-1` (`ZMod.val`): `the Lucas-Lehmer residue of $p$`.
+- Maps up to almost everywhere equality (`AEEqFun`): `$f$ is ae-equivalent to $g$ under $\mu$` (the equation of classes
+  `AEEqFun.mk f hf = AEEqFun.mk g hg`), `the ae-class representative of $f$ under $\mu$ at $x$` (`AEEqFun.cast`),
+  `ae-constant with value $c$ under $\mu$` (`AEEqFun.const`), `ae-class integrable under $\mu$` (`AEEqFun.Integrable`).
+
+Skipped (`skip:` in the ledger, with the reason): the bundled versions of the class maps (`QuotientGroup.mk'`,
+`Submodule.mkQ`, `Ideal.Quotient.mkₐ`, `ZMod.castHom`, …); the maps out of a quotient induced by a map constant on the
+classes (`QuotientGroup.lift`, `Ideal.Quotient.lift`, `Submodule.liftQ`, `Quotient.liftOn'`, the `kerLift`s, and the
+first isomorphism theorems `quotientKerEquivRange`, …): on representatives they are the map itself; the isomorphisms
+of quotients that are the identity on representatives (`quotEquivOfEq`, `quotientBot`, `quotientQuotientEquivQuotient`,
+`DoubleQuot.*`, …) or send the class of `x` to the tuple of its classes (Chinese remainder: `ZMod.chineseRemainder`,
+`Ideal.quotientInfRingEquivPiQuotient`, …); the operations on classes up to a.e. equality (`AEEqFun.comp`, `pair`,
+`posPart`, the `Lp` versions): the class of the composite; the auxiliary constructions of the Bochner integral
+(`setToL1`, `L1.integral`) and of the conditional expectation (`condExpL1`, `condExpL2`, `condExpInd`, …); eliminators
+and choices of representatives (`Quotient.hrecOn'`, `Quotient.finChoice`).
+
+Not read (diagnosed, not done): a measure on a quotient by a group action (`QuotientMeasureEqMeasurePreimage`): a
+measure of the quotient type is no element of it, which a representative does not give.
+
+
+# Wave 2, batch Z, checkpoint 4 (2026-12-09): category theory rows said through the functors of batch U
+
+Read now (tests/GapDeviceZ15 …; no reader change; generator incremental on checkpoint 3 and batch U checkpoint 1):
+the rows of /tmp/probe/wave2_ct.tsv by uses that are properties of a functor `F : C ⥤ D` of batch U's sort
+(`Leanify.Types.UFunctorOf C D`), with the classes of the two categories that batch U binds:
+- Structures of a functor, said as "some such structure exists" (`Nonempty`): `monoidal`, `lax monoidal`, `oplax
+  monoidal` (`Functor.Monoidal`, `LaxMonoidal`, `OplaxMonoidal`), `braided`, `lax braided`, `reflective`,
+  `coreflective`, `monadic` (`MonadicRightAdjoint`), `comonadic` (`ComonadicLeftAdjoint`), `creating limits`,
+  `creating colimits` (`CreatesLimitsOfSize`, `CreatesColimitsOfSize` at the universe of the categories), `creating
+  finite limits`, `creating finite colimits`, `creating finite products`.
+- Properties: `dense` (`Functor.IsDense`), `representably flat`, `representably coflat`, `preserving effective
+  epimorphisms`, `preserving homology` (with `PreservesZeroMorphisms`), `reflecting finite colimits`, `with a weak
+  limit` (of a diagram), `eventually constant to $j$`, `eventually constant from $j$` (an object of the source).
+- With a third category, read at the categories of two functors that share one (`Elab.ensureMaps`: `[J, C, D]` for a
+  diagram `K : J ⥤ C` and `F : C ⥤ D`, `[C, H, D]` for `F : C ⥤ H` and `L : C ⥤ D`): `preserving the limit of $K$`,
+  `preserving the colimit of $K$`, `reflecting the limit of $K$`, `reflecting the colimit of $K$`, `creating the limit
+  of $K$`, `creating the colimit of $K$`; `with a left kan extension along $L$` (right, pointwise).
+- With a type that both categories are over (named as the whole set of its elements; read at `[C, D, A]` from the
+  `common` scalars of `Elab.ensureMaps`): `commuting with the shifts by $A$` (`Functor.CommShift F A`, some such
+  structure), `linear over $R$` (`Functor.Linear R F`, with `F` additive; `Let $R$ be a semiring`: the kind `linear
+  category over $R$` needs `R` bound as a semiring, `a ring` is refused).
+- A relation of three types is read in a statement about the functor (`If $F$ is preserving the limit of $K$, …`), not
+  in its binder (`let $F\colon C\to D$ be a functor commuting with the shifts by $A$` is not read: the triple is read
+  when the functor is). Batch U's kind relations with a shape are read the same way (`If $C$ is with weak limits of
+  shape $J$, …`); `a category with weak limits of shape $J$` is not ("unknown noun").
+- `the shift functor of $C$ by $a$` (`shiftFunctor C a`, a functor of the sort, of a shifted category over `A`).
+
+Not read (diagnosed, not done; the reason of each row in ckpt-4/stuck.tsv):
+- Relations of a functor `F : C ⥤ D` with a category of indices `J` that no functor joins to `C` or `D` (`preserving
+  limits of shape $J$`, colimits, reflecting, creating: `PreservesLimitsOfShape`, …, `CreatesColimitsOfShape`):
+  drafted, not read (the entries of three types are read only at the categories of two functors that share one, or
+  at a type both categories are over). A reader change: read the entries of three types at a functor and every
+  category bound (as `Vocab.pairMapsAt` does for matrices), or take the shape as an argument of kind.
+- Functors into or out of a category of functors (`Functor.const`, `whiskeringLeft`, `whiskeringRight`, `yoneda`,
+  `coyoneda`, `flip`, `curry`, `uncurry`, `evaluation`, `colim`, `lim`, `curriedTensor`, `bifunctorComp₁₂`, …): the
+  functors from `C` to `D` are no category a sentence binds (batch U's diagnosis).
+- Natural transformations as values (`whiskerLeft`, `whiskerRight`, `Functor.associator`, `leftUnitor`,
+  `rightUnitor`, `isoWhiskerLeft`, `NatIso.ofComponents`, `Iso.app`, `NatTrans.op`, `NatTrans.CommShift`,
+  `NatTrans.IsMonoidal`, `ihom.ev`, `MonoidalClosed.pre`): left to batch U (its checkpoint 2 reads natural
+  transformations; not in the base of this checkpoint).
+- Limits and colimits as objects, cones and comparison morphisms (`limit`, `colimit`, `limit.π`, `colimit.ι`,
+  `limMap`, `colimMap`, `prodComparison`, `pullbackSymmetry`, `IsPushout.isoPushout`, …): batch U works on limits
+  and cones.
+- Large categories (`forget`, `forget₂`, `uliftFunctor`, `Equiv.toIso`, representable functors, weighted limits,
+  ind-objects): categories in `Type 1` (batch U's design note).
+- Functors between opposite categories (`Functor.op`, `leftOp`, `rightOp`, `unop`, `opOp`, `unopUnop`) and
+  properties of presheaves (`regularTopology.EqualizerCondition`): batch U's role `functor op` is drafted, not
+  certified; entries are read at `(C, D)`, not at `(Cᵒᵖ, D)`.
+- Products of categories (`Functor.prod`, `Prod.fst`, `Prod.snd`, `Prod.swap`, `Functor.diag`, `Functor.pi`,
+  `Pi.eval`, `MonoidalCategory.tensor`, `externalProduct`, `prod.associativity`), bicategories (associators,
+  unitors, `precomp`, `postcomp`), fibered categories (`IsHomLift`, `IsCartesian`, `IsStronglyCartesian`,
+  `HasFibers`), enriched functor categories, commutative squares of functors (`CatCommSq`), triangulated and
+  homological functors, derived functors (complexes, batch U).
+- The data of a chosen structure: the shift isomorphisms (`shiftFunctorZero`, `shiftFunctorAdd`, `shiftFunctorComm`,
+  `shiftFunctorCompIsoId`, `Functor.CommShift.commShiftIso`, `ShiftSequence`, `Functor.shift`, `shiftIso`), the
+  structure morphisms of a monoidal functor (`μ`, `ε`, `δ`, `η`), Day convolutions and actions of monoidal
+  categories, equivalences and adjunctions as data (`Equivalence.symm`, `trans`, `unit`, `counit`, `op`, `refl`,
+  `congrLeft`, `Adjunction.homEquiv`, `comp`, `conjugateEquiv`, `Adjunction.CommShift`, `IsMonoidal`), Kan
+  extensions as data (`lan`, `ran`, `leftKanExtension`, `IsLeftKanExtension`, units), `reflector`,
+  `tensorLeft`, `tensorRight` (a functor as the value of a notion is not read after `Let`, batch U), `ihom`
+  (a class on an object).
+- The inverse of an isomorphism (`Iso.symm`): isomorphisms are said by their morphism, and the inverse `Y ⟶ X` has
+  no value where `f` is no isomorphism.
+
+Skipped: the isomorphism device itself (`Iso.refl`, `Iso.trans`, `Functor.mapIso`, `eqToIso`, `asIso`, `Iso.op`) and
+the size-generic classes (`PreservesLimitsOfSize`, `PreservesColimitsOfSize`, `ReflectsLimitsOfSize`,
+`ReflectsColimitsOfSize`, `PreservesFilteredColimitsOfSize`) that batch U says at the universe of the categories;
+`Functor.EffectivelyEnough` (no prose name of the functor).

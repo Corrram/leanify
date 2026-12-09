@@ -2373,6 +2373,72 @@ name = "GapDeviceX5"
 srcDir = "tests"
 globs = ["GapDeviceX5.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a new device, batch T.
+name = "GapNewDevT1"
+srcDir = "tests"
+globs = ["GapNewDevT1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a new device, batch T.
+name = "GapNewDevT2"
+srcDir = "tests"
+globs = ["GapNewDevT2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS1"
+srcDir = "tests"
+globs = ["GapSortS1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS2"
+srcDir = "tests"
+globs = ["GapSortS2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS3"
+srcDir = "tests"
+globs = ["GapSortS3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS4"
+srcDir = "tests"
+globs = ["GapSortS4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS5"
+srcDir = "tests"
+globs = ["GapSortS5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms and objects, limits and forks as a reader capability (batch U).
+name = "GapCatU5"
+srcDir = "tests"
+globs = ["GapCatU5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms and objects, limits and forks as a reader capability (batch U).
+name = "GapCatU6"
+srcDir = "tests"
+globs = ["GapCatU6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ15"
+srcDir = "tests"
+globs = ["GapDeviceZ15.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ16"
+srcDir = "tests"
+globs = ["GapDeviceZ16.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

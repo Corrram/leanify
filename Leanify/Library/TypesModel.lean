@@ -615,6 +615,68 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Monoidal.Functor
+import Mathlib.CategoryTheory.Adjunction.Reflective
+import Mathlib.CategoryTheory.Monad.Adjunction
+import Mathlib.CategoryTheory.Limits.Creates
+import Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite
+import Mathlib.CategoryTheory.Limits.Preserves.Finite
+import Mathlib.CategoryTheory.Functor.KanExtension.Dense
+import Mathlib.CategoryTheory.Functor.Flat
+import Mathlib.CategoryTheory.EffectiveEpi.Preserves
+import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
+import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
+import Mathlib.CategoryTheory.Limits.Preserves.Basic
+import Mathlib.CategoryTheory.Functor.KanExtension.Basic
+import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
+import Mathlib.CategoryTheory.Shift.CommShift
+import Mathlib.CategoryTheory.Linear.LinearFunctor
+import Mathlib.Data.Finset.Dedup
+import Mathlib.Data.List.Defs
+import Mathlib.GroupTheory.Perm.List
+import Mathlib.Data.List.Rotate
+import Mathlib.Data.List.Duplicate
+import Mathlib.Data.List.Palindrome
+import Mathlib.RingTheory.Regular.RegularSequence
+import Mathlib.Data.List.Cycle
+import Mathlib.GroupTheory.Perm.Cycle.Concrete
+import Mathlib.Data.List.Sublists
+import Mathlib.Algebra.BigOperators.Group.List.Defs
+import Mathlib.Algebra.Polynomial.CoeffList
+import Mathlib.Data.List.PeriodicityLemma
+import Mathlib.Data.List.SignVariations
+import Mathlib.Data.List.DropRight
+import Mathlib.Data.Multiset.AddSub
+import Mathlib.Data.Multiset.Defs
+import Mathlib.Data.Multiset.UnionInter
+import Mathlib.Data.Multiset.ZeroCons
+import Mathlib.Data.Multiset.MapFold
+import Mathlib.Data.Multiset.Count
+import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
+import Mathlib.Data.Multiset.Dedup
+import Mathlib.Data.Multiset.Replicate
+import Mathlib.Data.Multiset.FinsetOps
+import Mathlib.Data.Multiset.Powerset
+import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
+import Mathlib.Algebra.GCDMonoid.Multiset
+import Mathlib.Data.Multiset.Lattice
+import Mathlib.Data.Multiset.Bind
+import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Data.Nat.Digits.Defs
+import Mathlib.Data.List.Intervals
+import Mathlib.Data.Nat.BitIndices
+import Mathlib.Data.Nat.Fib.Zeckendorf
+import Mathlib.AlgebraicTopology.SimplexCategory.GeneratorsRelations.NormalForms
+import Mathlib.Data.Multiset.Range
+import Mathlib.Combinatorics.Enumerative.Bell
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.PowerSeries.Trunc
+import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.RingTheory.PowerSeries.Expand
+import Mathlib.RingTheory.PowerSeries.Exp
+import Mathlib.RingTheory.PowerSeries.Log
+import Mathlib.RingTheory.PowerSeries.WellKnown
+import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.Analysis.Normed.Group.Hom
 import Mathlib.Analysis.AbsoluteValue.Equivalence
 import Mathlib.LinearAlgebra.Semisimple
@@ -4716,6 +4778,487 @@ abbrev XValuationIsEquivOf {R G : Type} [Ring R] [LinearOrderedCommMonoidWithZer
 abbrev XValuationRankOneOf {R G : Type} [Ring R] [LinearOrderedCommGroupWithZero G] (f : R → G) : Prop := ∃ ψ : Valuation R G, ⇑ψ = f ∧ Nonempty ψ.RankOne
 abbrev XValuationIsRankOneDiscreteOf {R G : Type} [Ring R] [LinearOrderedCommGroupWithZero G] (f : R → G) : Prop := ∃ ψ : Valuation R G, ⇑ψ = f ∧ ψ.IsRankOneDiscrete
 abbrev XValuedVOf {R G : Type} [LinearOrderedCommGroupWithZero G] [Ring R] [ValuedOver G R] (x : R) : G := Valued.v x
+/-- The class device (batch T): a dependent `if` whose condition holds is its first branch, for any instance of
+decidability (the claims state the wrappers unfolded, with the classical instance). -/
+theorem TDite_pos {c : Prop} {d : Decidable c} (h : c) {α : Sort*} {t : c → α} {e : ¬c → α} :
+    @dite α c d t e = t h := by
+  cases d with
+  | isFalse h' => exact absurd h h'
+  | isTrue _ => rfl
+/-- The class device (batch T): of an element `x` of a group and a subgroup `H`: the class of `x` in the quotient `G ⧸ H` (Mathlib `QuotientGroup.mk x`), as the set of its representatives, the left coset `x H`; empty where `H` is no subgroup. -/
+abbrev TQuotientGroupMkOf {α : Type} [Group α] (x : α) (s : Set α) : Set α :=
+  fun y => ∃ K : Subgroup α, (K : Set α) = s ∧ (QuotientGroup.mk y : α ⧸ K) = QuotientGroup.mk x
+/-- The class device (batch T): of an element `x` of an additive group and an additive subgroup `H`: the class of `x` in the quotient `G ⧸ H` (Mathlib `QuotientAddGroup.mk x`), as the set of its representatives, the coset `x + H`; empty where `H` is no additive subgroup. -/
+abbrev TQuotientAddGroupMkOf {α : Type} [AddGroup α] (x : α) (s : Set α) : Set α :=
+  fun y => ∃ K : AddSubgroup α, (K : Set α) = s ∧ (QuotientAddGroup.mk y : α ⧸ K) = QuotientAddGroup.mk x
+/-- The class device (batch T): of an element `x` of a commutative ring and an ideal `I`: the class of `x` in the quotient ring `R ⧸ I` (Mathlib `Ideal.Quotient.mk I x`), as the set of its representatives, `x + I`; empty where `I` is no ideal. -/
+abbrev TIdealQuotientMkOf {α : Type} [CommRing α] (x : α) (s : Set α) : Set α :=
+  fun y => ∃ J : Ideal α, (J : Set α) = s ∧ Ideal.Quotient.mk J y = Ideal.Quotient.mk J x
+/-- The class device (batch T): of an element `x` of a module over a ring and a submodule `N`: the class of `x` in the quotient module `M ⧸ N` (Mathlib `Submodule.Quotient.mk x`), as the set of its representatives, `x + N`; empty where `N` is no submodule. -/
+abbrev TSubmoduleQuotientMkOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (x : α) (s : Set α) : Set α :=
+  fun y => ∃ p : Submodule β α, (p : Set α) = s ∧ (Submodule.Quotient.mk y : α ⧸ p) = Submodule.Quotient.mk x
+open Classical in
+/-- The class device (batch T): the class of `x` in the quotient by the equivalence relation `r` (Mathlib
+`Quotient.mk'' x : Quotient s`), as the set of its representatives; `{x}` where `r` is no equivalence relation. -/
+noncomputable abbrev TQuotientMkOf {α : Type} (x : α) (r : α → α → Prop) : Set α :=
+  if h : Equivalence r then {y | (Quotient.mk'' y : Quotient (⟨r, h⟩ : Setoid α)) = Quotient.mk'' x} else {y | y = x}
+/-- The class device (batch T): of a setoid, the equivalence class of `x` is the set of the `y` related to `x`. -/
+theorem TQuotientMkOf_setoid {α : Type} (s : Setoid α) (x y : α) : y ∈ TQuotientMkOf x (⇑s) ↔ s y x := by
+  have h : Equivalence ⇑s := s.iseqv
+  unfold TQuotientMkOf
+  rw [TDite_pos h]
+  exact ⟨fun e => Quotient.exact e, fun e => Quotient.sound e⟩
+open Classical in
+/-- The class device (batch T): the representative that Mathlib chooses of the class of `x` in the quotient by
+the equivalence relation `r` (Mathlib `Quotient.out`); `x` itself where `r` is no equivalence relation. -/
+noncomputable abbrev TQuotientOutOf {α : Type} (x : α) (r : α → α → Prop) : α :=
+  if h : Equivalence r then (Quotient.mk (⟨r, h⟩ : Setoid α) x).out else x
+/-- The class device (batch T): the residue of the integer `x` modulo `n` cast into a ring `R` (Mathlib
+`ZMod.cast`), of the representative of the class in `0, …, n-1` (in `ℤ` for `n = 0`); the numbers are `⌊x⌋` and
+`⌊n⌋₊`, and the set names the type. -/
+noncomputable abbrev TZModCastOf {α : Type} [Ring α] (x n : ℝ) (_ : Set α) : α :=
+  (ZMod.cast ((⌊x⌋ : ℤ) : ZMod ⌊n⌋₊) : α)
+/-- The class device (batch T): the representative of least absolute value of the class of the integer `x`
+modulo `n`, in `(-n/2, n/2]` (Mathlib `ZMod.valMinAbs`); the numbers are `⌊x⌋` and `⌊n⌋₊`. -/
+noncomputable abbrev TZModValMinAbsOf (x n : ℝ) : ℝ := ((((⌊x⌋ : ℤ) : ZMod ⌊n⌋₊)).valMinAbs : ℝ)
+/-- The class device (batch T): the nontrivial multiplicative character modulo `4`, the quadratic character of `-1`: `1` at `1 mod 4`, `-1` at `3 mod 4`, `0` at even numbers (Mathlib `ZMod.χ₄`), at the class of the integer `⌊x⌋`. -/
+noncomputable abbrev TZModChi4Of (x : ℝ) : ℝ := (ZMod.χ₄ ((⌊x⌋ : ℤ) : ZMod 4) : ℝ)
+/-- The class device (batch T): the quadratic character of `2` modulo `8`: `1` at `±1 mod 8`, `-1` at `±3 mod 8`, `0` at even numbers (Mathlib `ZMod.χ₈`), at the class of the integer `⌊x⌋`. -/
+noncomputable abbrev TZModChi8Of (x : ℝ) : ℝ := (ZMod.χ₈ ((⌊x⌋ : ℤ) : ZMod 8) : ℝ)
+/-- The class device (batch T): the quadratic character of `-2` modulo `8`: `1` at `1` and `3 mod 8`, `-1` at `5` and `7 mod 8`, `0` at even numbers (Mathlib `ZMod.χ₈'`), at the class of the integer `⌊x⌋`. -/
+noncomputable abbrev TZModChi8PrimeOf (x : ℝ) : ℝ := (ZMod.χ₈' ((⌊x⌋ : ℤ) : ZMod 8) : ℝ)
+/-- The class device (batch T): the classes of `f` and `g` up to almost everywhere equality for `μ` are equal
+(Mathlib `AEEqFun.mk f hf = AEEqFun.mk g hg`, maps that are almost everywhere strongly measurable). -/
+abbrev TAEEqFunMkEqOf {α β : Type} [MeasurableSpace α] [TopologicalSpace β] (g : α → β) (μ : MeasureTheory.Measure α) (f : α → β) : Prop :=
+  ∃ (hf : MeasureTheory.AEStronglyMeasurable f μ) (hg : MeasureTheory.AEStronglyMeasurable g μ),
+    MeasureTheory.AEEqFun.mk f hf = MeasureTheory.AEEqFun.mk g hg
+open Classical in
+/-- The class device (batch T): the value at `x` of the representative that Mathlib chooses of the class of `f`
+up to almost everywhere equality for `μ` (Mathlib `AEEqFun.cast (AEEqFun.mk f hf)`, a strongly measurable map
+equal to `f` almost everywhere); `f x` where `f` is not almost everywhere strongly measurable. -/
+noncomputable abbrev TAEEqFunCastOf {α β : Type} [MeasurableSpace α] [TopologicalSpace β] (f : α → β) (μ : MeasureTheory.Measure α) (x : α) : β :=
+  if h : MeasureTheory.AEStronglyMeasurable f μ then (MeasureTheory.AEEqFun.mk f h).cast x else f x
+/-- The class device (batch T): the class of `f` up to almost everywhere equality for `μ` is the class of the
+constant map `c` (Mathlib `AEEqFun.mk f hf = AEEqFun.const α c`). -/
+abbrev TAEEqFunConstEqOf {α β : Type} [MeasurableSpace α] [TopologicalSpace β] (c : β) (μ : MeasureTheory.Measure α) (f : α → β) : Prop :=
+  ∃ hf : MeasureTheory.AEStronglyMeasurable f μ, MeasureTheory.AEEqFun.mk f hf = MeasureTheory.AEEqFun.const α c
+/-- The class device (batch T): the class of `f` up to almost everywhere equality for `μ` is integrable (Mathlib
+`AEEqFun.Integrable (AEEqFun.mk f hf)`, for an almost everywhere strongly measurable `f`). -/
+abbrev TAEEqFunIntegrableOf {α β : Type} [MeasurableSpace α] [NormedAddCommGroup β] (μ : MeasureTheory.Measure α) (f : α → β) : Prop :=
+  ∃ hf : MeasureTheory.AEStronglyMeasurable f μ, (MeasureTheory.AEEqFun.mk f hf).Integrable
+/-- The class device (batch T): the image of the class of `x` modulo `S` in the quotient by a larger ideal `T`
+(Mathlib `Ideal.Quotient.factor h (mk S x)`), as the set of its representatives (the class of `x` modulo `T`);
+empty where `S`, `T` are not ideals with `S ⊆ T`. -/
+abbrev TIdealQuotientFactorOf {α : Type} [CommRing α] (x : α) (S T : Set α) : Set α :=
+  fun y => ∃ (I J : Ideal α) (h : I ≤ J), (I : Set α) = S ∧ (J : Set α) = T ∧
+    Ideal.Quotient.mk J y = Ideal.Quotient.factor h (Ideal.Quotient.mk I x)
+/-- The class device (batch T): the image of the class of `x` modulo `p` in the quotient by a larger submodule
+`q` (Mathlib `Submodule.factor h (mk x)`), as the set of its representatives (the class of `x` modulo `q`);
+empty where `p`, `q` are not submodules with `p ⊆ q`. -/
+abbrev TSubmoduleFactorOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (x : α) (S T : Set α) : Set α :=
+  fun y => ∃ (p q : Submodule β α) (h : p ≤ q), (p : Set α) = S ∧ (q : Set α) = T ∧
+    (Submodule.Quotient.mk y : α ⧸ q) = Submodule.factor h (Submodule.Quotient.mk x)
+/-- The class device (batch T): the image of the class of `x` modulo `I` under the map `R ⧸ I → S ⧸ J` that a
+ring homomorphism `f` with `f(I) ⊆ J` induces (Mathlib `Ideal.quotientMap J f h (mk I x)`), as the set of its
+representatives (the class of `f x` modulo `J`); empty unless `f` is a ring homomorphism and `f(I) ⊆ J`. -/
+abbrev TIdealQuotientMapOf {α β : Type} [CommRing α] [CommRing β] (x : α) (f : α → β) (s : Set α) (t : Set β) : Set β :=
+  fun y => ∃ (I : Ideal α) (J : Ideal β) (φ : α →+* β) (h : I ≤ J.comap φ), (I : Set α) = s ∧ (J : Set β) = t ∧
+    ⇑φ = f ∧ Ideal.Quotient.mk J y = Ideal.quotientMap J φ h (Ideal.Quotient.mk I x)
+/-- The class device (batch T): the image of the class of `x` modulo `N` under the map `G ⧸ N → H ⧸ M` that a
+homomorphism `f` with `f(N) ⊆ M` induces, `N` and `M` normal (Mathlib `QuotientGroup.map N M f h (mk x)`), as the
+set of its representatives (the coset of `f x`); empty unless `f` is a homomorphism, `N`, `M` are normal
+subgroups and `f(N) ⊆ M`. -/
+abbrev TQuotientGroupMapOf {α β : Type} [Group α] [Group β] (x : α) (f : α → β) (s : Set α) (t : Set β) : Set β :=
+  fun y => ∃ (N : Subgroup α) (M : Subgroup β) (_ : N.Normal) (_ : M.Normal) (φ : α →* β) (h : N ≤ M.comap φ),
+    (N : Set α) = s ∧ (M : Set β) = t ∧ ⇑φ = f ∧
+    (QuotientGroup.mk y : β ⧸ M) = QuotientGroup.map N M φ h (QuotientGroup.mk x)
+/-- The class device (batch T): the image of the class of `x` modulo `p` under the map `M ⧸ p → N ⧸ q` that a
+linear map `f` with `f(p) ⊆ q` induces (Mathlib `Submodule.mapQ p q f h (mk x)`), as the set of its
+representatives (the class of `f x` modulo `q`); empty unless `f` is linear and `f(p) ⊆ q`. -/
+abbrev TSubmoduleMapQOf {α β γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β]
+    (x : α) (f : α → β) (s : Set α) (t : Set β) : Set β :=
+  fun y => ∃ (p : Submodule γ α) (q : Submodule γ β) (φ : α →ₗ[γ] β) (h : p ≤ q.comap φ),
+    (p : Set α) = s ∧ (q : Set β) = t ∧ ⇑φ = f ∧
+    (Submodule.Quotient.mk y : β ⧸ q) = Submodule.mapQ p q φ h (Submodule.Quotient.mk x)
+/-- The class device (batch T): the image of the class of `x` under the map of the quotients that a map `f`
+compatible with two equivalence relations induces (Mathlib `Quotient.map' f h (mk x)`), as the set of its
+representatives (the class of `f x`); empty unless both are equivalence relations and `f` is compatible. -/
+abbrev TQuotientMapOf {α β : Type} (x : α) (f : α → β) (r : α → α → Prop) (r' : β → β → Prop) : Set β :=
+  fun y => ∃ (h₁ : Equivalence r) (h₂ : Equivalence r') (h : ∀ a b, r a b → r' (f a) (f b)),
+    (Quotient.mk'' y : Quotient (⟨r', h₂⟩ : Setoid β)) = Quotient.map' (s₁ := ⟨r, h₁⟩) f h (Quotient.mk'' x)
+/-- The class device (batch T): the image of the class of `x` modulo `N` under the map `G ⧸ N → H ⧸ M` that an
+additive homomorphism `f` with `f(N) ⊆ M` induces, `N` and `M` normal (Mathlib `QuotientAddGroup.map N M f h (mk x)`),
+as the set of its representatives (the coset of `f x`); empty unless `f` is an additive homomorphism, `N`, `M` are
+normal additive subgroups and `f(N) ⊆ M`. -/
+abbrev TQuotientAddGroupMapOf {α β : Type} [AddGroup α] [AddGroup β] (x : α) (f : α → β) (s : Set α) (t : Set β) : Set β :=
+  fun y => ∃ (N : AddSubgroup α) (M : AddSubgroup β) (_ : N.Normal) (_ : M.Normal) (φ : α →+ β) (h : N ≤ M.comap φ),
+    (N : Set α) = s ∧ (M : Set β) = t ∧ ⇑φ = f ∧
+    (QuotientAddGroup.mk y : β ⧸ M) = QuotientAddGroup.map N M φ h (QuotientAddGroup.mk x)
+open Classical in
+/-- The class device (batch T): the element of a left transversal `S` of a subgroup `H` in the left coset of `x`
+(Mathlib `Subgroup.IsComplement.leftQuotientEquiv h (mk x)`, of `Subgroup.IsComplement S H`); `x` itself where
+`H` is no subgroup or `S` no transversal of it. -/
+noncomputable abbrev TLeftQuotientEquivOf {α : Type} [Group α] (x : α) (S s : Set α) : α :=
+  if h : ∃ K : Subgroup α, (K : Set α) = s ∧ Subgroup.IsComplement S (K : Set α) then
+    ((h.choose_spec.2.leftQuotientEquiv (QuotientGroup.mk x : α ⧸ h.choose) : S) : α)
+  else x
+open Classical in
+/-- The class device (batch T): the element of a transversal `S` of an additive subgroup `H` in the coset `x + H`
+(Mathlib `AddSubgroup.IsComplement.leftQuotientEquiv h (mk x)`); `x` itself where `H` is no additive subgroup or `S`
+no transversal of it. -/
+noncomputable abbrev TAddLeftQuotientEquivOf {α : Type} [AddGroup α] (x : α) (S s : Set α) : α :=
+  if h : ∃ K : AddSubgroup α, (K : Set α) = s ∧ AddSubgroup.IsComplement S (K : Set α) then
+    ((h.choose_spec.2.leftQuotientEquiv (QuotientAddGroup.mk x : α ⧸ h.choose) : S) : α)
+  else x
+/-- The class device (batch T): the Lucas–Lehmer residue `s (p - 2)` modulo `2 ^ p - 1` of the natural number
+`⌊p⌋₊` (Mathlib `LucasLehmer.lucasLehmerResidue`), by its representative in `0, …, 2 ^ p - 2` (`ZMod.val`). -/
+noncomputable abbrev TLucasLehmerResidueOf (p : ℝ) : ℝ := ((LucasLehmer.lucasLehmerResidue ⌊p⌋₊).val : ℝ)
+/-- The class device (batch T): the term `s i` of the Lucas–Lehmer sequence modulo `2 ^ p - 1` (Mathlib
+`LucasLehmer.sZMod p i`), by its representative in `0, …, 2 ^ p - 2` (`ZMod.val`); `p = ⌊p⌋₊`, `i = ⌊i⌋₊`. -/
+noncomputable abbrev TLucasLehmerSZModOf (i p : ℝ) : ℝ := ((LucasLehmer.sZMod ⌊p⌋₊ ⌊i⌋₊).val : ℝ)
+/-- (batch S) The elements of `finsetOf s` of a finite set `s` are those of `s`. -/
+theorem SMemFinsetOf {α : Type} {s : Set α} (h : s.Finite) (x : α) : x ∈ finsetOf s ↔ x ∈ s := by
+  unfold finsetOf; rw [dite_eq_left h]; exact h.mem_toFinset
+/-- (batch S) The permutation `permOf f` of a bijection `f` has the values of `f`. -/
+theorem SPermOfApply {α : Type} {f : α → α} (h : Function.Bijective f) (x : α) : permOf f x = f x := by
+  unfold permOf; rw [dite_eq_left h]; rfl
+/-- (batch S) The floor of a real `x` that is an integer `≥ 0`, as a real number, is `x` (the hypotheses are those of
+`x ∈ ℤ` and `x ≥ 0` of a reading). -/
+theorem SFloorIntCast {x : ℝ} (h : ∃ k : ℤ, (k : ℝ) = x) (h0 : 0 ≤ x) : ((⌊x⌋₊ : ℕ) : ℝ) = x := by
+  obtain ⟨k, rfl⟩ := h
+  lift k to ℕ using (by exact_mod_cast h0)
+  simp
+/-- (batch S) A real `x` that is an integer `≥ 0` is a natural number. -/
+theorem SNatOfInt {x : ℝ} (h : ∃ k : ℤ, (k : ℝ) = x) (h0 : 0 ≤ x) : ∃ k : ℕ, (k : ℝ) = x :=
+  ⟨⌊x⌋₊, SFloorIntCast h h0⟩
+/-- (batch S) `x` is an entry of the list `l` (Lean `x ∈ l`, `List.Mem`). -/
+abbrev SListMemOf {α : Type} (l : List α) (x : α) : Prop := x ∈ l
+/-- (batch S) The length of a list, a natural number as a real number (Lean `List.length`). -/
+abbrev SListLengthOf {α : Type} (l : List α) : ℝ := (l.length : ℝ)
+/-- (batch S) The length of a list of lists, a natural number as a real number (Lean `List.length`). -/
+abbrev SListLengthLLOf {α : Type} (L : List (List α)) : ℝ := (L.length : ℝ)
+open Classical in
+/-- (batch S) The number of occurrences of `x` in the list `l`, as a real number (Lean `List.count`). -/
+noncomputable abbrev SListCountOf {α : Type} (x : α) (l : List α) : ℝ := (l.count x : ℝ)
+/-- (batch S) The entries of a list in the opposite order (Lean `List.reverse`). -/
+abbrev SListReverseOf {α : Type} (l : List α) : List α := l.reverse
+/-- (batch S) The list with `x` before the entries of `l` (Lean `x :: l`). -/
+abbrev SListConsOf {α : Type} (l : List α) (x : α) : List α := x :: l
+/-- (batch S) The entries of `l` followed by those of `m` (Lean `l ++ m`). -/
+abbrev SListAppendOf {α : Type} (l m : List α) : List α := l ++ m
+/-- (batch S) No entry of the list occurs twice (Lean `List.Nodup`). -/
+abbrev SListNodupOf {α : Type} (l : List α) : Prop := l.Nodup
+open Classical in
+/-- (batch S) The set of the entries of a list (Mathlib `List.toFinset`, as a set). -/
+noncomputable abbrev SListToFinsetOf {α : Type} (l : List α) : Set α := ↑l.toFinset
+open Classical in
+/-- (batch S) The list without its repeated entries, each kept at its last occurrence (Mathlib `List.dedup`). -/
+noncomputable abbrev SListDedupOf {α : Type} (l : List α) : List α := l.dedup
+open Classical in
+/-- (batch S) The permutation of the type that sends each entry of a list to the next one and the last to the
+first, and fixes the other elements (Mathlib `List.formPerm`, its map). -/
+noncomputable abbrev SListFormPermOf {α : Type} (l : List α) : α → α := ⇑l.formPerm
+/-- (batch S) `m` is a rotation of `l`: `m = l.rotate n` for some `n` (Mathlib `List.IsRotated`, `l ~r m`). -/
+abbrev SListIsRotatedOf {α : Type} (l m : List α) : Prop := List.IsRotated l m
+/-- (batch S) `x` occurs at least twice in `l` (Mathlib `List.Duplicate`, `x ∈+ l`). -/
+abbrev SListDuplicateOf {α : Type} (l : List α) (x : α) : Prop := List.Duplicate x l
+/-- (batch S) The list reads the same backwards (Mathlib `List.Palindrome`). -/
+abbrev SListPalindromeOf {α : Type} (l : List α) : Prop := List.Palindrome l
+/-- (batch S) The elements of a finite subset of a linearly ordered type in increasing order (Mathlib `Finset.sort`
+with `≤`, of `finsetOf s`: the empty list for an infinite set). -/
+noncomputable abbrev SFinsetSortOf {α : Type} [LinearOrder α] (s : Set α) : List α := (finsetOf s).sort (· ≤ ·)
+/-- (batch S) The ideal generated by the entries of a list, as a set (Mathlib `Ideal.ofList`). -/
+abbrev SIdealOfListOf {α : Type} [CommRing α] (l : List α) : Set α := ↑(Ideal.ofList l)
+/-- (batch S) The first entry of a list of elements of a nonempty type, a chosen element for the empty list
+(Mathlib `List.headI`, with `Classical.arbitrary` as the default). -/
+noncomputable abbrev SListHeadIOf {α : Type} [Nonempty α] (l : List α) : α := @List.headI α ⟨Classical.arbitrary α⟩ l
+/-- (batch S) The elements of a finite set as a list, each once, in an order chosen once (Mathlib `Finset.toList` of
+`finsetOf s`: the empty list for an infinite set). -/
+noncomputable abbrev SFinsetToListOf {α : Type} (s : Set α) : List α := (finsetOf s).toList
+open Classical in
+/-- (batch S) The entry after `x` in `l`, the first entry after the last, read cyclically; `x` itself where it is no
+entry (Mathlib `List.next`). -/
+noncomputable abbrev SListNextOf {α : Type} (x : α) (l : List α) : α := if h : x ∈ l then l.next x h else x
+open Classical in
+/-- (batch S) The entry before `x` in `l`, the last entry before the first, read cyclically; `x` itself where it is no
+entry (Mathlib `List.prev`). -/
+noncomputable abbrev SListPrevOf {α : Type} (x : α) (l : List α) : α := if h : x ∈ l then l.prev x h else x
+/-- (batch S) The list of the rotations of a list, `l.rotate 0, …, l.rotate (n - 1)` (Mathlib `List.cyclicPermutations`). -/
+abbrev SListCyclicPermutationsOf {α : Type} (l : List α) : List (List α) := l.cyclicPermutations
+open Classical in
+/-- (batch S) The cycle of a bijection of a finite type through `x` as a list `[x, f x, f (f x), …]`, the empty list where
+`x` is fixed (Mathlib `Equiv.Perm.toList` of `permOf f`: of the identity where `f` is no bijection). -/
+noncomputable abbrev SPermToListOf {α : Type} [Finite α] (f : α → α) (x : α) : List α :=
+  letI := Fintype.ofFinite α; (permOf f).toList x
+/-- (batch S) The list of the sublists of `l` of length `n` (Mathlib `List.sublistsLen`, at the floor of a real `n`). -/
+noncomputable abbrev SListSublistsLenOf {α : Type} (n : ℝ) (l : List α) : List (List α) := List.sublistsLen ⌊n⌋₊ l
+/-- (batch S) The list of the rearrangements of a list (Mathlib `List.permutations`). -/
+abbrev SListPermutationsOf {α : Type} (l : List α) : List (List α) := l.permutations
+/-- (batch S) `l_0 - l_1 + l_2 - …` (Mathlib `List.alternatingSum`). -/
+abbrev SListAlternatingSumOf {α : Type} [AddCommGroup α] (l : List α) : α := l.alternatingSum
+/-- (batch S) `l_0 l_1⁻¹ l_2 l_3⁻¹ …` (Mathlib `List.alternatingProd`). -/
+abbrev SListAlternatingProdOf {α : Type} [CommGroup α] (l : List α) : α := l.alternatingProd
+/-- (batch S) The entry of `l` at position `n` (from `0`), a chosen element past its end (Mathlib `List.getI`, with
+`Classical.arbitrary` as the default, at the floor of a real `n`). -/
+noncomputable abbrev SListGetIOf {α : Type} [Nonempty α] (l : List α) (n : ℝ) : α := @List.getI α ⟨Classical.arbitrary α⟩ l ⌊n⌋₊
+/-- (batch S) The list of length `n` whose entries alternate between `a` and `b`, ending with `b` (Mathlib
+`CoxeterSystem.alternatingWord`, at the floor of a real `n`). -/
+noncomputable abbrev SCoxeterAlternatingWordOf {α : Type} (a b : α) (n : ℝ) : List α := CoxeterSystem.alternatingWord a b ⌊n⌋₊
+/-- (batch S) The coefficients of a polynomial from the leading one down to the constant one (Mathlib
+`Polynomial.coeffList`; the empty list for `0`). -/
+abbrev SPolyCoeffListOf {α : Type} [Ring α] (p : Polynomial α) : List α := p.coeffList
+/-- (batch S) The list has period `p`: its entry at `i + p` is the one at `i` wherever both exist (Mathlib
+`List.HasPeriod`, at the floor of a real `p`). -/
+noncomputable abbrev SListHasPeriodOf {α : Type} (l : List α) (p : ℝ) : Prop := l.HasPeriod ⌊p⌋₊
+/-- (batch S) The number of sign changes between consecutive nonzero entries (Mathlib `List.signVariations`). -/
+abbrev SListSignVariationsOf {α : Type} [Zero α] [LinearOrder α] (l : List α) : ℝ := (l.signVariations : ℝ)
+/-- (batch S) `[x, f x, …, f^[n - 1] x]` (Mathlib `List.iterate f x n`, at the floor of a real `n`). -/
+noncomputable abbrev SListIterateOf {α : Type} (n : ℝ) (x : α) (f : α → α) : List α := List.iterate f x ⌊n⌋₊
+/-- (batch S) The last entry of a list of elements of a nonempty type, a chosen element for the empty list (Mathlib
+`List.getLastI`, with `Classical.arbitrary` as the default). -/
+noncomputable abbrev SListGetLastIOf {α : Type} [Nonempty α] (l : List α) : α := @List.getLastI α ⟨Classical.arbitrary α⟩ l
+/-- (batch S) The list without its last `n` entries (Mathlib `List.rdrop`, at the floor of a real `n`). -/
+noncomputable abbrev SListRdropOf {α : Type} (l : List α) (n : ℝ) : List α := l.rdrop ⌊n⌋₊
+/-- (batch S) The last `n` entries of a list (Mathlib `List.rtake`, at the floor of a real `n`). -/
+noncomputable abbrev SListRtakeOf {α : Type} (l : List α) (n : ℝ) : List α := l.rtake ⌊n⌋₊
+/-- (batch S) The list `r_1, …, r_n` of elements of `R` is weakly regular on the module `M`: each `r_i` is a nonzerodivisor on
+`M / (r_1, …, r_(i-1)) M` (Mathlib `RingTheory.Sequence.IsWeaklyRegular M rs`; the set only names the module). -/
+abbrev SIsWeaklyRegularOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (_ : Set M) (rs : List R) : Prop :=
+  RingTheory.Sequence.IsWeaklyRegular M rs
+/-- (batch S) The list is a regular sequence on the module `M`: weakly regular and `M / (r_1, …, r_n) M ≠ 0` (Mathlib
+`RingTheory.Sequence.IsRegular M rs`; the set only names the module). -/
+abbrev SIsRegularSeqOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (_ : Set M) (rs : List R) : Prop :=
+  RingTheory.Sequence.IsRegular M rs
+/-- (batch S) `x` is an element of the multiset `s` (Mathlib `x ∈ s`, `Multiset.Mem`). -/
+abbrev SMultisetMemOf {α : Type} (s : Multiset α) (x : α) : Prop := x ∈ s
+/-- (batch S) The number of elements of a multiset counted with their multiplicities (Mathlib `Multiset.card`). -/
+abbrev SMultisetCardOf {α : Type} (s : Multiset α) : ℝ := (Multiset.card s : ℝ)
+/-- (batch S) The number of elements of a multiset of multisets, with multiplicities (Mathlib `Multiset.card`). -/
+abbrev SMultisetCardMSSOf {α : Type} (S : Multiset (Multiset α)) : ℝ := (Multiset.card S : ℝ)
+/-- (batch S) The sum of two multisets: the multiplicities add (Mathlib `s + t`). -/
+abbrev SMultisetAddOf {α : Type} (s t : Multiset α) : Multiset α := Multiset.add s t
+/-- (batch S) The multiset of the entries of a list, with their multiplicities (Mathlib `Multiset.ofList`, `↑l`). -/
+abbrev SMultisetOfListOf {α : Type} (l : List α) : Multiset α := (l : Multiset α)
+open Classical in
+/-- (batch S) The difference of two multisets: the multiplicities subtract, down to `0` (Mathlib `s - t`, `Multiset.sub`). -/
+noncomputable abbrev SMultisetSubOf {α : Type} (s t : Multiset α) : Multiset α := Multiset.sub s t
+/-- (batch S) `s` is a submultiset of `t`: every element occurs in `t` at least as often as in `s` (Mathlib `s ≤ t`, `Multiset.Le`). -/
+abbrev SMultisetLeOf {α : Type} (t s : Multiset α) : Prop := Multiset.Le s t
+/-- (batch S) Every element of `s` is an element of `t`, multiplicities left aside (Mathlib `s ⊆ t`, `Multiset.Subset`). -/
+abbrev SMultisetSubsetOf {α : Type} (t s : Multiset α) : Prop := Multiset.Subset s t
+open Classical in
+/-- (batch S) The union of two multisets: the larger of the two multiplicities (Mathlib `s ∪ t`, `Multiset.union`). -/
+noncomputable abbrev SMultisetUnionOf {α : Type} (s t : Multiset α) : Multiset α := Multiset.union s t
+open Classical in
+/-- (batch S) The intersection of two multisets: the smaller of the two multiplicities (Mathlib `s ∩ t`, `Multiset.inter`). -/
+noncomputable abbrev SMultisetInterOf {α : Type} (s t : Multiset α) : Multiset α := Multiset.inter s t
+/-- (batch S) The empty multiset of elements of the type that the set names (Mathlib `0`, `Multiset.zero`). -/
+abbrev SMultisetZeroOf {α : Type} (_ : Set α) : Multiset α := Multiset.zero
+/-- (batch S) The image of a multiset under a map, multiplicities added (Mathlib `Multiset.map`). -/
+abbrev SMultisetMapOf {α β : Type} (s : Multiset α) (f : α → β) : Multiset β := s.map f
+open Classical in
+/-- (batch S) The multiplicity of `x` in the multiset `s` (Mathlib `Multiset.count`). -/
+noncomputable abbrev SMultisetCountOf {α : Type} (x : α) (s : Multiset α) : ℝ := (s.count x : ℝ)
+/-- (batch S) The multiset with one more copy of `x` (Mathlib `Multiset.cons`, `x ::ₘ s`). -/
+abbrev SMultisetConsOf {α : Type} (s : Multiset α) (x : α) : Multiset α := x ::ₘ s
+/-- (batch S) No element of the multiset occurs twice (Mathlib `Multiset.Nodup`). -/
+abbrev SMultisetNodupOf {α : Type} (s : Multiset α) : Prop := s.Nodup
+/-- (batch S) The normalized prime factors of an element of a normalized unique factorization domain, with
+multiplicities; `0` for `0` (Mathlib `UniqueFactorizationMonoid.normalizedFactors`). -/
+noncomputable abbrev SNormalizedFactorsOf {α : Type} [CommRing α] [NormalizationMonoid α] [UniqueFactorizationMonoid α] (a : α) : Multiset α :=
+  UniqueFactorizationMonoid.normalizedFactors a
+open Classical in
+/-- (batch S) The multiset with one copy of `x` less, `s` where `x` is no element (Mathlib `Multiset.erase`). -/
+noncomputable abbrev SMultisetEraseOf {α : Type} (s : Multiset α) (x : α) : Multiset α := s.erase x
+open Classical in
+/-- (batch S) The multiset with each element once (Mathlib `Multiset.dedup`). -/
+noncomputable abbrev SMultisetDedupOf {α : Type} (s : Multiset α) : Multiset α := s.dedup
+/-- (batch S) `n` copies of `x` (Mathlib `Multiset.replicate`, at the floor of a real `n`). -/
+noncomputable abbrev SMultisetReplicateOf {α : Type} (n : ℝ) (x : α) : Multiset α := Multiset.replicate ⌊n⌋₊ x
+/-- (batch S) A multiset of irreducible factors of an element of a unique factorization domain whose product is
+associated to it, chosen once; `0` for `0` (Mathlib `UniqueFactorizationMonoid.factors`). -/
+noncomputable abbrev SUFMFactorsOf {α : Type} [CommRing α] [UniqueFactorizationMonoid α] (a : α) : Multiset α :=
+  UniqueFactorizationMonoid.factors a
+open Classical in
+/-- (batch S) The number of elements of `s` in the set `A`, with multiplicities (Mathlib `Multiset.countP (· ∈ A) s`). -/
+noncomputable abbrev SMultisetCountPOf {α : Type} (A : Set α) (s : Multiset α) : ℝ := (s.countP (· ∈ A) : ℝ)
+open Classical in
+/-- (batch S) `s` with `x` added where it is no element of `s` (Mathlib `Multiset.ndinsert`). -/
+noncomputable abbrev SMultisetNdinsertOf {α : Type} (x : α) (s : Multiset α) : Multiset α := s.ndinsert x
+/-- (batch S) The multiset of the submultisets of a multiset, one for each choice of its copies (Mathlib `Multiset.powerset`). -/
+abbrev SMultisetPowersetOf {α : Type} (s : Multiset α) : Multiset (Multiset α) := s.powerset
+/-- (batch S) The submultisets with `n` elements (Mathlib `Multiset.powersetCard`, at the floor of a real `n`). -/
+noncomputable abbrev SMultisetPowersetCardOf {α : Type} (n : ℝ) (s : Multiset α) : Multiset (Multiset α) := Multiset.powersetCard ⌊n⌋₊ s
+/-- (batch S) The `n`th elementary symmetric function of the elements of `s`: the sum of the products of its
+submultisets with `n` elements (Mathlib `Multiset.esymm`, at the floor of a real `n`). -/
+noncomputable abbrev SMultisetEsymmOf {α : Type} [CommRing α] (s : Multiset α) (n : ℝ) : α := s.esymm ⌊n⌋₊
+/-- (batch S) The normalized greatest common divisor of the elements of a multiset (Mathlib `Multiset.gcd`). -/
+noncomputable abbrev SMultisetGcdOf {α : Type} [CommRing α] [NormalizedGCDMonoid α] (s : Multiset α) : α := s.gcd
+/-- (batch S) The normalized least common multiple of the elements of a multiset (Mathlib `Multiset.lcm`). -/
+noncomputable abbrev SMultisetLcmOf {α : Type} [CommRing α] [NormalizedGCDMonoid α] (s : Multiset α) : α := s.lcm
+/-- (batch S) The supremum of the elements of a multiset, the least element for the empty one (Mathlib `Multiset.sup`). -/
+abbrev SMultisetSupOf {α : Type} [SemilatticeSup α] [OrderBot α] (s : Multiset α) : α := s.sup
+/-- (batch S) The infimum of the elements of a multiset, the greatest element for the empty one (Mathlib `Multiset.inf`). -/
+abbrev SMultisetInfOf {α : Type} [SemilatticeInf α] [OrderTop α] (s : Multiset α) : α := s.inf
+/-- (batch S) The roots of `X^n - a` with their multiplicities (Mathlib `Polynomial.nthRoots`, at the floor of a real `n`). -/
+noncomputable abbrev SNthRootsOf {α : Type} [CommRing α] [IsDomain α] (n : ℝ) (a : α) : Multiset α := Polynomial.nthRoots ⌊n⌋₊ a
+/-- (batch S) The sum of the multisets of a multiset of multisets (Mathlib `Multiset.join`). -/
+abbrev SMultisetJoinOf {α : Type} (S : Multiset (Multiset α)) : Multiset α := S.join
+open Classical in
+/-- (batch S) The number of distinct orderings of the elements of a multiset, `n! / ∏ (multiplicity)!` (Mathlib
+`Multiset.countPerms`). -/
+noncomputable abbrev SMultisetCountPermsOf {α : Type} (s : Multiset α) : ℝ := (s.countPerms : ℝ)
+/-- (batch S) The natural number whose digits in base `b` are the entries of `L`, the least significant first:
+`L_0 + b L_1 + b^2 L_2 + …` (Mathlib `Nat.ofDigits b L`, at the floors of the real numbers). -/
+noncomputable abbrev SNatOfDigitsOf (L : List ℝ) (b : ℝ) : ℝ := ((Nat.ofDigits ⌊b⌋₊ (L.map fun x => ⌊x⌋₊) : ℕ) : ℝ)
+/-- (batch S) The list of the natural numbers `n, n + 1, …, m - 1` (Mathlib `List.Ico n m`, at the floors of the real numbers). -/
+noncomputable abbrev SListIcoOf (n m : ℝ) : List ℝ := (List.Ico ⌊n⌋₊ ⌊m⌋₊).map fun k : ℕ => (k : ℝ)
+/-- (batch S) The positions of the binary digits `1` of a natural number, in increasing order (Mathlib `Nat.bitIndices`, at
+the floor of a real number). -/
+noncomputable abbrev SNatBitIndicesOf (n : ℝ) : List ℝ := (Nat.bitIndices ⌊n⌋₊).map fun k : ℕ => (k : ℝ)
+/-- (batch S) The Zeckendorf representation of a natural number: the indices of non-consecutive Fibonacci numbers, from `2`
+on, that add up to it, in decreasing order (Mathlib `Nat.zeckendorf`, at the floor of a real number). -/
+noncomputable abbrev SNatZeckendorfOf (n : ℝ) : List ℝ := (Nat.zeckendorf ⌊n⌋₊).map fun k : ℕ => (k : ℝ)
+/-- (batch S) The list is a Zeckendorf representation: decreasing indices `≥ 2` of non-consecutive Fibonacci numbers
+(Mathlib `List.IsZeckendorfRep`, of the floors of the entries). -/
+noncomputable abbrev SListIsZeckendorfRepOf (L : List ℝ) : Prop := (L.map fun x => ⌊x⌋₊).IsZeckendorfRep
+/-- (batch S) `[i₀, …, iₙ]` is `m`-admissible: `i₀ < ⋯ < iₙ` and `i_k ≤ m + k` for every `k` (Mathlib
+`SimplexCategoryGenRel.IsAdmissible`, of the floors). -/
+noncomputable abbrev SIsAdmissibleOf (m : ℝ) (L : List ℝ) : Prop := SimplexCategoryGenRel.IsAdmissible ⌊m⌋₊ (L.map fun x => ⌊x⌋₊)
+/-- (batch S) The multiset `{0, 1, …, n - 1}` (Mathlib `Multiset.range`, at the floor of a real number). -/
+noncomputable abbrev SMultisetRangeOf (n : ℝ) : Multiset ℝ := (Multiset.range ⌊n⌋₊).map fun k : ℕ => (k : ℝ)
+/-- (batch S) The multinomial coefficient `(Σ m)! / ∏ m_i!` of a multiset of natural numbers (Mathlib `Multiset.multinomial`,
+of the floors). -/
+noncomputable abbrev SMultisetMultinomialOf (s : Multiset ℝ) : ℝ := ((s.map fun x => ⌊x⌋₊).multinomial : ℝ)
+/-- (batch S) The number of partitions of a set of `Σ m` elements into parts of the sizes `m_i` (Mathlib `Multiset.bell`, of
+the floors). -/
+noncomputable abbrev SMultisetBellOf (s : Multiset ℝ) : ℝ := ((s.map fun x => ⌊x⌋₊).bell : ℝ)
+/-- (batch S) `f+g` of two formal power series (Mathlib `f + g`). -/
+noncomputable abbrev SPowerSeriesAddOf {α : Type} [Ring α] (f g : PowerSeries α) : PowerSeries α := f + g
+/-- (batch S) `f-g` of two formal power series (Mathlib `f - g`). -/
+noncomputable abbrev SPowerSeriesSubOf {α : Type} [Ring α] (f g : PowerSeries α) : PowerSeries α := f - g
+/-- (batch S) `fg` of two formal power series (Mathlib `f * g`). -/
+noncomputable abbrev SPowerSeriesMulOf {α : Type} [Ring α] (f g : PowerSeries α) : PowerSeries α := f * g
+/-- (batch S) `-f` of a formal power series. -/
+noncomputable abbrev SPowerSeriesNegOf {α : Type} [Ring α] (f : PowerSeries α) : PowerSeries α := -f
+/-- (batch S) `f^n` of a formal power series, `n` natural (at the floor of a real `n`). -/
+noncomputable abbrev SPowerSeriesPowOf {α : Type} [Ring α] (f : PowerSeries α) (n : ℝ) : PowerSeries α := f ^ ⌊n⌋₊
+/-- (batch S) The coefficient of `X^n` of a formal power series (Mathlib `PowerSeries.coeff n f`, at the floor of a real `n`). -/
+noncomputable abbrev SPowerSeriesCoeffOf {α : Type} [Ring α] (n : ℝ) (f : PowerSeries α) : α := PowerSeries.coeff ⌊n⌋₊ f
+/-- (batch S) The constant coefficient of a formal power series (Mathlib `PowerSeries.constantCoeff`). -/
+noncomputable abbrev SPowerSeriesConstantCoeffOf {α : Type} [Ring α] (f : PowerSeries α) : α := PowerSeries.constantCoeff f
+/-- (batch S) The variable `X` as a formal power series over the ring whose elements the set has, which only names the ring
+(Mathlib `PowerSeries.X`). -/
+noncomputable abbrev SPowerSeriesXOf {α : Type} [Ring α] (_ : Set α) : PowerSeries α := PowerSeries.X
+/-- (batch S) An element of the ring as a constant formal power series (Mathlib `PowerSeries.C`). -/
+noncomputable abbrev SPowerSeriesCOf {α : Type} [Ring α] (a : α) : PowerSeries α := PowerSeries.C a
+/-- (batch S) A polynomial as a formal power series (Mathlib `Polynomial.toPowerSeries`, the coercion `↑p`). -/
+noncomputable abbrev SPolyToPowerSeriesOf {α : Type} [Ring α] (p : Polynomial α) : PowerSeries α := p.toPowerSeries
+/-- (batch S) The polynomial of the terms of degree below `n` of a formal power series (Mathlib `PowerSeries.trunc n f`, at the
+floor of a real `n`). -/
+noncomputable abbrev SPowerSeriesTruncOf {α : Type} [Ring α] (f : PowerSeries α) (n : ℝ) : Polynomial α := PowerSeries.trunc ⌊n⌋₊ f
+/-- (batch S) The formal power series whose coefficient of `X^n` is `a n` (Mathlib `PowerSeries.mk`, of the sequence at the
+natural numbers). -/
+noncomputable abbrev SPowerSeriesMkOf {α : Type} (a : ℝ → α) : PowerSeries α := PowerSeries.mk fun n => a n
+/-- (batch S) The formal derivative of a formal power series (Mathlib `PowerSeries.derivative`). -/
+noncomputable abbrev SPowerSeriesDerivOf {α : Type} [CommRing α] (f : PowerSeries α) : PowerSeries α := PowerSeries.derivative (R := α) f
+/-- (batch S) The monomial `a X^n` as a formal power series (Mathlib `PowerSeries.monomial n a`, at the floor of a real `n`). -/
+noncomputable abbrev SPowerSeriesMonomialOf {α : Type} [Ring α] (n : ℝ) (a : α) : PowerSeries α := PowerSeries.monomial ⌊n⌋₊ a
+/-- (batch S) `∑ aₙ X^(n p)` from `∑ aₙ X^n` for a natural number `p ≠ 0`; the series itself for `p = 0` (Mathlib
+`PowerSeries.expand p`, at the floor of a real `p`). -/
+noncomputable abbrev SPowerSeriesExpandOf {α : Type} [CommRing α] (p : ℝ) (f : PowerSeries α) : PowerSeries α :=
+  if h : ⌊p⌋₊ ≠ 0 then PowerSeries.expand ⌊p⌋₊ h f else f
+/-- (batch S) `f(aX)` of a formal power series `f(X)` (Mathlib `PowerSeries.rescale a f`). -/
+noncomputable abbrev SPowerSeriesRescaleOf {α : Type} [CommRing α] (a : α) (f : PowerSeries α) : PowerSeries α := PowerSeries.rescale a f
+/-- (batch S) `∑ X^n / n!`, the power series of the exponential function at `0` over a field of characteristic zero, which the set only names (Mathlib `PowerSeries.exp K`). -/
+noncomputable abbrev SPowerSeriesExpOf {α : Type} [Field α] [CharZero α] (_ : Set α) : PowerSeries α := PowerSeries.exp α
+/-- (batch S) `X - X^2/2 + X^3/3 - ⋯`, the power series of `log(1 + X)` over a field of characteristic zero, which the set only names (Mathlib `PowerSeries.log K`). -/
+noncomputable abbrev SPowerSeriesLogOf {α : Type} [Field α] [CharZero α] (_ : Set α) : PowerSeries α := PowerSeries.log α
+/-- (batch S) `X - X^3/3! + X^5/5! - ⋯`, the power series of the sine at `0` over a field of characteristic zero, which the set only names (Mathlib `PowerSeries.sin K`). -/
+noncomputable abbrev SPowerSeriesSinOf {α : Type} [Field α] [CharZero α] (_ : Set α) : PowerSeries α := PowerSeries.sin α
+/-- (batch S) `1 - X^2/2! + X^4/4! - ⋯`, the power series of the cosine at `0` over a field of characteristic zero, which the set only names (Mathlib `PowerSeries.cos K`). -/
+noncomputable abbrev SPowerSeriesCosOf {α : Type} [Field α] [CharZero α] (_ : Set α) : PowerSeries α := PowerSeries.cos α
+/-- (batch S) A nonzero formal power series divided by the largest power of `X` that divides it; `0` for `0` (Mathlib
+`PowerSeries.divXPowOrder`). -/
+noncomputable abbrev SPowerSeriesDivXPowOrderOf {α : Type} [Ring α] (f : PowerSeries α) : PowerSeries α := f.divXPowOrder
+/-- (batch S) The inverse of `(1 - X)^d`, `∑ binom(d - 1 + n, d - 1) X^n` (Mathlib `PowerSeries.invOneSubPow S d`, its value as
+a power series; the set only names the ring; at the floor of a real `d`). -/
+noncomputable abbrev SPowerSeriesInvOneSubPowOf {α : Type} [CommRing α] (_ : Set α) (d : ℝ) : PowerSeries α := ↑(PowerSeries.invOneSubPow α ⌊d⌋₊)
+/-- The class of morphisms of a category (Mathlib `MorphismProperty C`) of a set of its morphisms with
+their ends: `f : X ⟶ Y` is in it where `⟨X, Y, f⟩` is in the set. -/
+def UMorphismPropertyOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : CategoryTheory.MorphismProperty C :=
+  fun X Y f => (⟨X, ⟨Y, f⟩⟩ : Σ X Y : C, X ⟶ Y) ∈ W
+/-- The set of the morphisms with their ends of a class of morphisms of a category. -/
+def USetOfMorphisms {C : Type} [Leanify.Types.SmallCategory C] (P : CategoryTheory.MorphismProperty C) : Set (ArrowsOf C) :=
+  fun a => P a.2.2
+abbrev UIsMultiplicativeOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsMultiplicative
+abbrev URespectsIsoOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).RespectsIso
+abbrev UStableCompOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderComposition
+abbrev UContainsIdOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).ContainsIdentities
+abbrev UStableBaseChangeOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderBaseChange
+abbrev UStableCobaseChangeOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderCobaseChange
+abbrev UStableRetractsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderRetracts
+abbrev UTwoOutOfThreeOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasTwoOutOfThreeProperty
+abbrev ULeftFractionsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasLeftCalculusOfFractions
+abbrev URightFractionsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasRightCalculusOfFractions
+abbrev UMonomorphismsClassOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.monomorphisms C)
+abbrev UEpimorphismsClassOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.epimorphisms C)
+abbrev UIsomorphismsClassOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.isomorphisms C)
+abbrev UMorphIsoClosureOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms (UMorphismPropertyOf W).isoClosure
+abbrev URlpOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms (UMorphismPropertyOf W).rlp
+abbrev ULlpOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms (UMorphismPropertyOf W).llp
+abbrev UIsInvertedByOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := (UMorphismPropertyOf W).IsInvertedBy F
+abbrev UMorphInverseImageOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf D)) (F : UFunctorOf C D) : Set (ArrowsOf C) := USetOfMorphisms ((UMorphismPropertyOf W).inverseImage F)
+abbrev UIsLocalizationOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (L : UFunctorOf C D) (W : Set (ArrowsOf C)) : Prop := L.IsLocalization (UMorphismPropertyOf W)
+abbrev UIsoClosedOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms (fun X => X ∈ A)
+abbrev UObjIsoClosureOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Set C := fun X => CategoryTheory.ObjectProperty.isoClosure (fun X => X ∈ A) X
+abbrev UEssImageOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Set D := fun Y => F.essImage Y
+abbrev UIsSeparatingOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsSeparating (fun X => X ∈ A)
+abbrev UIsCoseparatingOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsCoseparating (fun X => X ∈ A)
+abbrev UIsLimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
+  ∃ c : CategoryTheory.Limits.Cone F, c.pt = L ∧ Nonempty (CategoryTheory.Limits.IsLimit c)
+abbrev UIsColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
+  ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ Nonempty (CategoryTheory.Limits.IsColimit c)
+abbrev UIsEqualizerOf {C : Type} [Leanify.Types.SmallCategory C] {E X Y : C} (e : E ⟶ X) (f g : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp e f = CategoryTheory.CategoryStruct.comp e g, Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.Fork.ofι e w))
+abbrev UIsCoequalizerOf {C : Type} [Leanify.Types.SmallCategory C] {X Y Q : C} (c : Y ⟶ Q) (f g : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f c = CategoryTheory.CategoryStruct.comp g c, Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.Cofork.ofπ c w))
+abbrev UIsKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K X Y : C} (k : K ⟶ X) (f : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp k f = 0, Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.KernelFork.ofι k w))
+abbrev UIsCokernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Q : C} (c : Y ⟶ Q) (f : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f c = 0, Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.CokernelCofork.ofπ c w))
+abbrev ZFunctorMonoidalOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.Monoidal
+abbrev ZFunctorLaxMonoidalOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.LaxMonoidal
+abbrev ZFunctorOplaxMonoidalOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.OplaxMonoidal
+abbrev ZFunctorBraidedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] [CategoryTheory.BraidedCategory C] [CategoryTheory.BraidedCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.Braided
+abbrev ZFunctorLaxBraidedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] [CategoryTheory.BraidedCategory C] [CategoryTheory.BraidedCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.LaxBraided
+abbrev ZReflectiveOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Reflective F)
+abbrev ZCoreflectiveOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Coreflective F)
+abbrev ZMonadicRightAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.MonadicRightAdjoint F)
+abbrev ZComonadicLeftAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.ComonadicLeftAdjoint F)
+abbrev ZCreatesLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesLimits F)
+abbrev ZCreatesColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesColimits F)
+abbrev ZCreatesFiniteLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteLimits F)
+abbrev ZCreatesFiniteColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteColimits F)
+abbrev ZCreatesFiniteProductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteProducts F)
+abbrev ZReflectsFiniteColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteColimits F
+abbrev ZFunctorIsDenseOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsDense
+abbrev ZRepresentablyFlatOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.RepresentablyFlat F
+abbrev ZRepresentablyCoflatOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.RepresentablyCoflat F
+abbrev ZPreservesEffectiveEpisOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesEffectiveEpis
+abbrev ZPreservesHomologyOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, F.PreservesHomology
+abbrev ZHasWeakLimitOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.HasWeakLimit F
+abbrev ZIsEventuallyConstantToOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (j : C) : Prop := F.IsEventuallyConstantTo j
+abbrev ZIsEventuallyConstantFromOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (j : C) : Prop := F.IsEventuallyConstantFrom j
+abbrev ZShiftFunctorOf {C A : Type} [Leanify.Types.SmallCategory C] [AddMonoid A] [Leanify.Types.HasShiftBy A C] (a : A) : UFunctorOf C C := CategoryTheory.shiftFunctor C a
+abbrev ZPreservesLimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesLimit K F
+abbrev ZPreservesColimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesColimit K F
+abbrev ZReflectsLimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsLimit K F
+abbrev ZReflectsColimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsColimit K F
+abbrev ZCreatesLimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesLimit K F)
+abbrev ZCreatesColimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesColimit K F)
+abbrev ZHasLeftKanExtensionOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasLeftKanExtension K F
+abbrev ZHasRightKanExtensionOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasRightKanExtension K F
+abbrev ZHasPointwiseLeftKanExtensionOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseLeftKanExtension K F
+abbrev ZHasPointwiseRightKanExtensionOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseRightKanExtension K F
+abbrev ZFunctorCommShiftOf {C D A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [AddMonoid A] [Leanify.Types.HasShiftBy A C] [Leanify.Types.HasShiftBy A D] (_ : Set A) (F : UFunctorOf C D) : Prop := Nonempty (F.CommShift A)
+abbrev ZFunctorLinearOf {C D A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Semiring A] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Linear A C] [CategoryTheory.Linear A D] (_ : Set A) (F : UFunctorOf C D) : Prop := ∃ _ : F.Additive, CategoryTheory.Functor.Linear A F
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
