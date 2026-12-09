@@ -23,7 +23,7 @@ The briefs were written for a cloud machine. On blackie they translate as follow
   repository is LF; the templates already do this).
 - `lake`, `lean` are on the PATH (elan). No `flock`: drop it. 32 cores, 192 GB, shared by about eight agents and the
   main session: run at most ONE Lean or lake process of your own at a time, and batch as the speed addendum says.
-  Lake starts one Lean per core, each committing about 7 GB: ALWAYS `export LEAN_NUM_THREADS=4` before `lake`
+  Lake starts one Lean per core, each committing about 7 GB: ALWAYS `export LEAN_NUM_THREADS=2` before `lake`
   (it caps the parallel jobs; 32 jobs of one build nearly exhausted the commit limit).
 - Never `lake update`, `lake exe cache`, or write into `.lake/packages`. If `lake build` reports a lock or a
   half-written Mathlib file (another tree building the same module), wait a minute and retry. Under load Windows

@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OZ, checkpoint 1): classes of morphisms stable under base change, cobase change, limits and colimits, pullbacks and pushouts along and against a class, normal and strong monomorphisms and epimorphisms, split and weak equalizers, weak pullbacks and kernels, van Kampen and universal colimits, equifibered transformations, biproduct projections and inclusions, and the associators, unitors and braidings of products, coproducts, biproducts, pullbacks and pushouts.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of morphisms, weak limits and canonical isomorphisms, batch OZ}
+
+\begin{lemma}\label{ozcoprodassociator}
+Let $C$ be a category with binary coproducts and let $X,Y,Z\in C$. Then the coproduct associator of $X$, $Y$ and $Z$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozbiprodassociator}
+Let $C$ be a preadditive category with binary biproducts and let $X,Y,Z\in C$. Then the biproduct associator of $X$, $Y$ and $Z$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozprodleftunitor}
+Let $C$ be a category with finite products and let $X\in C$. Then the product left unitor of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozprodrightunitor}
+Let $C$ be a category with finite products and let $X\in C$. Then the product right unitor of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoprodleftunitor}
+Let $C$ be a category with finite coproducts and let $X\in C$. Then the coproduct left unitor of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoprodrightunitor}
+Let $C$ be a category with finite coproducts and let $X\in C$. Then the coproduct right unitor of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpullbackassoc}
+Let $C$ be a category with pullbacks, let $A,B,D,E,G\in C$, let $f\colon A\to E$ and $g\colon B\to E$ be morphisms and let $h\colon B\to G$ and $k\colon D\to G$ be morphisms. Then the pullback associator of $f$, $g$, $h$ and $k$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpushoutassoc}
+Let $C$ be a category with pushouts, let $A,B,D,E,G\in C$, let $f\colon E\to A$ and $g\colon E\to B$ be morphisms and let $h\colon G\to B$ and $k\colon G\to D$ be morphisms. Then the pushout associator of $f$, $g$, $h$ and $k$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpullbackleftpasting}
+Let $C$ be a category with pullbacks, let $W,X,Y,Z\in C$ and let $f\colon X\to Z$, $g\colon Y\to Z$ and $h\colon W\to Y$ be morphisms. Then the left pullback pasting morphism of $f$, $g$ and $h$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpullbackrightpasting}
+Let $C$ be a category with pullbacks, let $W,X,Y,Z\in C$ and let $f\colon X\to Z$, $g\colon Y\to Z$ and $h\colon W\to X$ be morphisms. Then the right pullback pasting morphism of $f$, $g$ and $h$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpushoutleftpasting}
+Let $C$ be a category with pushouts, let $W,X,Y,Z\in C$ and let $f\colon X\to Y$, $g\colon X\to Z$ and $h\colon Z\to W$ be morphisms. Then the left pushout pasting morphism of $f$, $g$ and $h$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpushoutrightpasting}
+Let $C$ be a category with pushouts, let $W,X,Y,Z\in C$ and let $f\colon X\to Y$, $g\colon X\to Z$ and $h\colon Y\to W$ be morphisms. Then the right pushout pasting morphism of $f$, $g$ and $h$ is an isomorphism.
+\end{lemma}
+
+\end{document}

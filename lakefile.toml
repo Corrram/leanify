@@ -2511,6 +2511,96 @@ name = "GapCatU7"
 srcDir = "tests"
 globs = ["GapCatU7.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch WZ.
+name = "GapDeviceWZ1"
+srcDir = "tests"
+globs = ["GapDeviceWZ1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch WZ.
+name = "GapDeviceWZ2"
+srcDir = "tests"
+globs = ["GapDeviceWZ2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ.
+name = "GapCatVZ1"
+srcDir = "tests"
+globs = ["GapCatVZ1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ.
+name = "GapCatVZ2"
+srcDir = "tests"
+globs = ["GapCatVZ2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ.
+name = "GapCatVZ3"
+srcDir = "tests"
+globs = ["GapCatVZ3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ.
+name = "GapCatVZ4"
+srcDir = "tests"
+globs = ["GapCatVZ4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with measures, lists and multisets, batch QN.
+name = "GapDeviceQN1"
+srcDir = "tests"
+globs = ["GapDeviceQN1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with measures, lists and multisets, batch QN.
+name = "GapDeviceQN2"
+srcDir = "tests"
+globs = ["GapDeviceQN2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with measures, lists and multisets, batch QN.
+name = "GapDeviceQN3"
+srcDir = "tests"
+globs = ["GapDeviceQN3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a new device, batch T.
+name = "GapNewDevT4"
+srcDir = "tests"
+globs = ["GapNewDevT4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Cochain complexes as a reader capability (batch U).
+name = "GapCatU8"
+srcDir = "tests"
+globs = ["GapCatU8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms, weak limits and canonical isomorphisms, batch OZ.
+name = "GapCatOZ1"
+srcDir = "tests"
+globs = ["GapCatOZ1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms, weak limits and canonical isomorphisms, batch OZ.
+name = "GapCatOZ2"
+srcDir = "tests"
+globs = ["GapCatOZ2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms, weak limits and canonical isomorphisms, batch OZ.
+name = "GapCatOZ3"
+srcDir = "tests"
+globs = ["GapCatOZ3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms, weak limits and canonical isomorphisms, batch OZ.
+name = "GapCatOZ4"
+srcDir = "tests"
+globs = ["GapCatOZ4.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

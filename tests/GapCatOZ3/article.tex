@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OZ, checkpoint 1): classes of morphisms stable under base change, cobase change, limits and colimits, pullbacks and pushouts along and against a class, normal and strong monomorphisms and epimorphisms, split and weak equalizers, weak pullbacks and kernels, van Kampen and universal colimits, equifibered transformations, biproduct projections and inclusions, and the associators, unitors and braidings of products, coproducts, biproducts, pullbacks and pushouts.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of morphisms, weak limits and canonical isomorphisms, batch OZ}
+
+\begin{lemma}\label{ozvankampen}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $L\in C$. If $L$ is a van kampen colimit of $F$, then $L$ is a universal colimit of $F$.
+\end{lemma}
+
+\begin{lemma}\label{ozuniversalcolim}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $L\in C$. If $L$ is a universal colimit of $F$, then $L$ is a colimit of $F$.
+\end{lemma}
+
+\begin{lemma}\label{ozequifibered}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ and $G\colon J\to C$ be functors and let $\alpha\colon F\to G$ be a natural transformation. If $\alpha$ is an isomorphism, then $\alpha$ is equifibered.
+\end{lemma}
+
+\begin{lemma}\label{ozcoequifibered}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ and $G\colon J\to C$ be functors and let $\alpha\colon F\to G$ be a natural transformation. If $\alpha$ is an isomorphism, then $\alpha$ is coequifibered.
+\end{lemma}
+
+\begin{lemma}\label{ozbiprodpi}
+Let $C$ be a preadditive category with finite biproducts and let $I$ be a finite set. Let $(X_i)_{i\in I}$ be a family of elements of $C$ and let $i\in I$. Then the biproduct projection of $X$ at $i$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozbiprodiota}
+Let $C$ be a preadditive category with finite biproducts and let $I$ be a finite set. Let $(X_i)_{i\in I}$ be a family of elements of $C$ and let $i\in I$. Then the biproduct inclusion of $X$ at $i$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcodiag}
+Let $C$ be a category with binary coproducts and let $X\in C$. Then the coproduct codiagonal of $X$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpushoutcodiag}
+Let $C$ be a category with pushouts, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the pushout codiagonal of $f$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozweakpb}
+Let $C$ be a category with weak pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. Let $P$ be the weak pullback of $f$ and $g$. If $g$ is an isomorphism, then $P$ is isomorphic as an object to $P$.
+\end{lemma}
+
+\begin{lemma}\label{ozweakpbfst}
+Let $C$ be a category with weak pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. If the first weak pullback projection of $f$ and $g$ is an isomorphism, then the first weak pullback projection of $f$ and $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozweakpbsnd}
+Let $C$ be a category with weak pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. If the second weak pullback projection of $f$ and $g$ is an epimorphism, then the second weak pullback projection of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozweakeq}
+Let $C$ be a category with weak equalizers, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. Let $E$ be the weak equalizer object of $f$ and $g$. Then $E$ is isomorphic as an object to $E$.
+\end{lemma}
+
+\begin{lemma}\label{ozweakeqiota}
+Let $C$ be a category with weak equalizers, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If the weak equalizer inclusion of $f$ and $g$ is an epimorphism, then the weak equalizer inclusion of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozweakker}
+Let $C$ be a category with zero morphisms with weak kernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $K$ be the weak kernel of $f$. Then $K$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\begin{lemma}\label{ozweakkeriota}
+Let $C$ be a category with zero morphisms with weak kernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If the weak kernel inclusion of $f$ is an epimorphism, then the weak kernel inclusion of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoprodbraiding}
+Let $C$ be a category with binary coproducts and let $X,Y\in C$. Then the coproduct braiding of $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozbiprodbraiding}
+Let $C$ be a preadditive category with binary biproducts and let $X,Y\in C$. Then the biproduct braiding of $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozprodassociator}
+Let $C$ be a category with binary products and let $X,Y,Z\in C$. Then the product associator of $X$, $Y$ and $Z$ is an isomorphism.
+\end{lemma}
+
+\end{document}

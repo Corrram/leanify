@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger said through the map device (wave 1 of full Mathlib support, 2026-12-09): a predicate of a bundled map holds of the bundled map with the values of a map of the article, a value is taken at it: power series under a ring homomorphism, perfection maps, arithmetic Frobenius elements, the standard characters of the integers modulo n, Mahler measures under a ring homomorphism, quotient homomorphisms of seminormed groups, generalized eigenvalues, bounded ring homomorphisms, quasi-finiteness at a prime, mixed and unmixed complex embeddings, the relative derived set.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch WZ}
+
+\begin{lemma}\label{powerseriesmap}
+Let $R$ and $S$ be commutative rings, let $f\colon R\to S$ be a ring homomorphism and let $g$ be a formal power series over $R$. Let $n\ge0$ be an integer and let $a$ be the $n$th coefficient of $g$. Then the $n$th coefficient of the image of $g$ under $f$ equals $f(a)$.
+\end{lemma}
+
+\begin{lemma}\label{perfectionmap}
+Let $p\ge0$ be an integer, let $P$ and $R$ be commutative rings and let $f\colon P\to R$ be a map. If $f$ is perfection-forming for $p$, then $f$ is a ring homomorphism.
+\end{lemma}
+
+\begin{lemma}\label{arithfrob}
+Let $R$ be a commutative ring, let $S$ be a commutative ring and an algebra over $R$, let $f\colon S\to S$ be a map and let $Q$ be an ideal of $S$. If $f$ is arithmetically frobenius at $Q$, then $f$ is an algebra homomorphism.
+\end{lemma}
+
+\begin{lemma}\label{isquotient}
+Let $M$ and $N$ be seminormed groups and let $f\colon M\to N$ be a normed quotient homomorphism. Then $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{hasgeneigenvalue}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $f\colon M\to M$ be a map, let $c\in R$ and let $k\ge0$ and $m\ge0$ be integers. If $k\le m$ and $f$ is with generalized eigenvalue $c$ of order $k$, then $f$ is with generalized eigenvalue $c$ of order $m$.
+\end{lemma}
+
+\begin{lemma}\label{ringhomisbounded}
+Let $R$ and $S$ be normed rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is norm-preserving, then $f$ is norm-bounded.
+\end{lemma}
+
+\begin{lemma}\label{quasifiniteat}
+Let $R$ and $S$ be commutative rings, let $f\colon R\to S$ be a ring homomorphism and let $Q$ be a prime ideal of $S$. If $f$ is quasi-finite, then $f$ is quasi-finite at $Q$.
+\end{lemma}
+
+\begin{lemma}\label{relderivedset}
+Let $X$ be a topological space and let $A$ be a subset of $X$. Then the relative derived set of $A$ is a subset of $A$.
+\end{lemma}
+
+\end{document}

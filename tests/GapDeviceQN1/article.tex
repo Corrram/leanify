@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, 2026-12-09, batch QN checkpoint 1): the Giry monad, invariant and ergodic measures of group actions, fundamental domains, characteristic functions, gaussian measures and processes, moments, densities, chosen measures (finite equivalents, summands of s-finite measures, Haar), and lists and multisets (sorting, shortlex order, codes).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said with measures, lists and multisets, batch QN}
+
+\begin{lemma}\label{qnbind}
+Let $X$ and $Y$ be measurable spaces and let $h\colon X\to Y$ be a map. Let $(\kappa_x)_{x\in X}$ be a family of measures on $Y$ and let $\mu$ be a measure on $X$. If the mixture of $\kappa$ under $\mu$ is s-finite, then the mixture of $\kappa$ under $\mu$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{qnsmulinv}
+Let $G$ be a group, let $X$ be a measurable-space action set over $G$ and let $\mu$ be a measure on $X$. If $\mu$ is invariant under the action of $G$, then $\mu$ is invariant under the action of $G$.
+\end{lemma}
+
+\begin{lemma}\label{qnvaddinv}
+Let $G$ be an additive group, let $X$ be a measurable-space additive action set over $G$ and let $\mu$ be a measure on $X$. If $\mu$ is invariant under the additive action of $G$, then $\mu$ is invariant under the additive action of $G$.
+\end{lemma}
+
+\begin{lemma}\label{qnergodicsmul}
+Let $G$ be a group, let $X$ be a measurable-space action set over $G$ and let $\mu$ be a measure on $X$. If $\mu$ is ergodic under the action of $G$, then $\mu$ is invariant under the action of $G$.
+\end{lemma}
+
+\begin{lemma}\label{qnergodicvadd}
+Let $G$ be an additive group, let $X$ be a measurable-space additive action set over $G$ and let $\mu$ be a measure on $X$. If $\mu$ is ergodic under the additive action of $G$, then $\mu$ is invariant under the additive action of $G$.
+\end{lemma}
+
+\begin{lemma}\label{qnfunddomain}
+Let $G$ be a group, let $X$ be a measurable-space action set over $G$ and let $\mu$ be a measure on $X$. Let $A\subseteq X$. If $A$ is fundamental for the action of $G$ under $\mu$, then $\mu$ is with a fundamental domain for the action of $G$.
+\end{lemma}
+
+\begin{lemma}\label{qnaddfunddomain}
+Let $G$ be an additive group, let $X$ be a measurable-space additive action set over $G$ and let $\mu$ be a measure on $X$. Let $A\subseteq X$. If $A$ is fundamental for the additive action of $G$ under $\mu$, then $\mu$ is with a fundamental domain for the additive action of $G$.
+\end{lemma}
+
+\begin{lemma}\label{qncharfun}
+Let $E$ be a Borel real inner product space, let $\mu$ be a zero-or-probability measure on $E$ and let $t\in E$. Let $w$ be the characteristic function of the measure $\mu$ at $t$. Then $w=w$.
+\end{lemma}
+
+\begin{lemma}\label{qnisgaussian}
+Let $E$ be a Borel real normed space and let $\mu$ be a measure on $E$. If $\mu$ is gaussian, then $\mu$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{qnhasgaussianlaw}
+Let $\Omega$ be a measurable space, let $E$ be a Borel real normed space, let $\mu$ be a measure on $\Omega$ and let $f\colon\Omega\to E$ be a map. If $f$ is gaussian under $\mu$, then $f$ is gaussian under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{qnstdgaussian}
+Let $E$ be a Borel euclidean inner product space. Then the standard gaussian measure on $E$ is gaussian.
+\end{lemma}
+
+\begin{lemma}\label{qngaussianprocess}
+Let $T$ be a set, let $X$ be a measurable space, let $E$ be a Borel real normed space and let $\mu$ be a measure on $X$. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $E$. If $f$ is jointly gaussian under $\mu$, then $f$ is jointly gaussian under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{qnintegrableexpset}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $f\colon X\to\mathbb{R}$ be a map. Let $A$ be the exponential integrability set of $f$ under $\mu$. Then $A\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{qnmoment}
+Let $X$ be a measurable space, let $\mu$ be a zero-or-probability measure on $X$ and let $f\colon X\to\mathbb{R}$ be a map. Let $m$ be the moment of $f$ of order $0$ under $\mu$. Then $m\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{qnhaspdf}
+Let $\Omega$ and $E$ be measurable spaces, let $\mu$ be a measure on $\Omega$, let $\nu$ be a measure on $E$ and let $f\colon\Omega\to E$ be a map. If $f$ is with a law density under $\mu$ against $\nu$, then $f$ is with a law density under $\mu$ against $\nu$.
+\end{lemma}
+
+\begin{lemma}\label{qnisuniform}
+Let $\Omega$ and $E$ be measurable spaces, let $\mu$ be a measure on $\Omega$, let $\nu$ be a measure on $E$, let $A\subseteq E$ and let $f\colon\Omega\to E$ be a map. If $f$ is uniformly distributed on $A$ under $\mu$ against $\nu$, then $f$ is uniformly distributed on $A$ under $\mu$ against $\nu$.
+\end{lemma}
+
+\begin{lemma}\label{qnindepincrements}
+Let $T$ be a preordered set, let $X$ be a measurable space, let $E$ be a measurable additive group and let $\mu$ be a measure on $X$. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $E$. If $f$ is with independent increments under $\mu$, then $f$ is with independent increments under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{qnintegrablepower}
+Let $E$ be a Borel real normed space and let $\mu$ be a measure on $E$. If $\mu$ is of temperate growth, then the temperate growth exponent of $\mu$ is at least $0$.
+\end{lemma}
+
+\end{document}

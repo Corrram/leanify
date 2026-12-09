@@ -5341,7 +5341,8 @@ def classes : List TyCon := [
   { name := w!"opposite category", lean := w!"Leanify.Types.UOppositeOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 147
   { name := w!"list", lean := w!"List" },  -- K0 + 148
   { name := w!"multiset", lean := w!"Multiset" },  -- K0 + 149
-  { name := w!"power series", lean := w!"PowerSeries", needs := [10] }  -- K0 + 150
+  { name := w!"power series", lean := w!"PowerSeries", needs := [10] },  -- K0 + 150
+  { name := w!"cochain complex", lean := w!"Leanify.Types.UCochainComplexOf", needs := [SegA4.K0 + 3, SegA4.K0 + 5] }  -- K0 + 151
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -6902,9 +6903,219 @@ def table17 : List (Ty × Codes × Codes × List Ty) := [
   (PQ ⟶ SQ, w!"\\operatorname{ZSpan.fundamentalDomain}", w!"Leanify.Types.TZSpanFundamentalDomainOf", [cls 26 Q, clsR 27 Q]),  -- C0 + 1526
   (Q ⟶ PQ ⟶ Q, w!"\\operatorname{ZSpan.fract}", w!"Leanify.Types.TZSpanFractOf", [cls 26 Q, clsR 27 Q, cls 182]),  -- C0 + 1527
   (Q ⟶ PQ ⟶ Q, w!"\\operatorname{ZSpan.floor}", w!"Leanify.Types.TZSpanFloorOf", [cls 26 Q, clsR 27 Q, cls 182]),  -- C0 + 1528
-  (PQ ⟶ SQ, w!"\\operatorname{Basis.parallelepiped}", w!"Leanify.Types.TBasisParallelepipedOf", [cls 26 Q, clsR 27 Q, cls 182])  -- C0 + 1529
+  (PQ ⟶ SQ, w!"\\operatorname{Basis.parallelepiped}", w!"Leanify.Types.TBasisParallelepipedOf", [cls 26 Q, clsR 27 Q, cls 182]),  -- C0 + 1529
+  (SP ⟶ SQ ⟶ PQ ⟶ .prop, w!"\\operatorname{PartialEquiv}", w!"Leanify.Types.TIsPartialEquivOf", []),  -- C0 + 1530
+  (SP ⟶ SQ ⟶ PQ ⟶ .prop, w!"\\operatorname{OpenPartialHomeomorph}", w!"Leanify.Types.TIsOpenPartialHomeomorphOf", [cls 13, cls 13 Q]),  -- C0 + 1531
+  (SP ⟶ SQ ⟶ PQ ⟶ .prop, w!"\\operatorname{PartialHomeomorph}", w!"Leanify.Types.TIsPartialHomeomorphOf", [cls 13, cls 13 Q]),  -- C0 + 1532
+  ((Q ⟶ P) ⟶ SQ ⟶ SP ⟶ PQ ⟶ .prop, w!"\\operatorname{PartialEquiv.symm}", w!"Leanify.Types.TIsPartialEquivSymmOf", []),  -- C0 + 1533
+  ((Q ⟶ P) ⟶ SQ ⟶ SP ⟶ PQ ⟶ .prop, w!"\\operatorname{OpenPartialHomeomorph.symm}", w!"Leanify.Types.TIsOpenPartialHomeomorphSymmOf", [cls 13, cls 13 Q]),  -- C0 + 1534
+  ((Q ⟶ P) ⟶ SQ ⟶ SP ⟶ PQ ⟶ .prop, w!"\\operatorname{PartialHomeomorph.symm}", w!"Leanify.Types.TIsPartialHomeomorphSymmOf", [cls 13, cls 13 Q]),  -- C0 + 1535
+  (P ⟶ PQ, w!"\\operatorname{chartAt}", w!"Leanify.Types.TChartAtOf", [cls 13, cls 13 Q, clsOver (K0 + 0) Q]),  -- C0 + 1536
+  (P ⟶ SP, w!"\\operatorname{chartAt.source}", w!"Leanify.Types.TChartSourceOf", [cls 13, cls 13 Q, clsOver (K0 + 0) Q]),  -- C0 + 1537
+  (P ⟶ SQ, w!"\\operatorname{chartAt.target}", w!"Leanify.Types.TChartTargetOf", [cls 13, cls 13 Q, clsOver (K0 + 0) Q]),  -- C0 + 1538
+  (SP ⟶ SQ ⟶ PQ ⟶ .prop, w!"\\operatorname{atlas}", w!"Leanify.Types.TIsAtlasChartOf", [cls 13, cls 13 Q, clsOver (K0 + 0) Q]),  -- C0 + 1539
+  (SP ⟶ PQ ⟶ SP ⟶ SQ ⟶ SQ ⟶ .prop, w!"\\operatorname{PartialEquiv.IsImage}", w!"Leanify.Types.TIsImagePartialEquivOf", []),  -- C0 + 1540
+  (SP ⟶ PQ ⟶ SP ⟶ SQ ⟶ SQ ⟶ .prop, w!"\\operatorname{OpenPartialHomeomorph.IsImage}", w!"Leanify.Types.TIsImageOpenPartialHomeomorphOf", [cls 13, cls 13 Q]),  -- C0 + 1541
+  (cls (K0 + 151) ⟶ .real ⟶ P, w!"\\operatorname{X}", w!"Leanify.Types.UCochainObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5)]),  -- C0 + 1542
+  (cls (K0 + 151) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{d}", w!"Leanify.Types.UCochainDiffOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5)]),  -- C0 + 1543
+  (cls (K0 + 151) ⟶ .real ⟶ .prop, w!"\\operatorname{ExactAt}", w!"Leanify.Types.UCochainExactAtOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5)]),  -- C0 + 1544
+  (cls (K0 + 151) ⟶ .prop, w!"\\operatorname{Acyclic}", w!"Leanify.Types.UCochainAcyclicOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5)]),  -- C0 + 1545
+  ((cls (K0 + 150)) ⟶ (PQ) ⟶ cls (K0 + 150) Q, w!"\\operatorname{PowerSeriesMap}", w!"Leanify.Types.WZPowerSeriesMapOf", [cls 11, cls 11 Q]),  -- C0 + 1546
+  ((.real) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{PerfectionMap}", w!"Leanify.Types.WZPerfectionMapOf", [cls 11, cls 11 Q]),  -- C0 + 1547
+  ((SP) ⟶ (P ⟶ P) ⟶ .prop, w!"\\operatorname{AlgHomIsArithFrobAt}", w!"Leanify.Types.WZAlgHomIsArithFrobAtOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 1548
+  ((.real) ⟶ (.real) ⟶ C, w!"\\operatorname{ZModStdAddChar}", w!"Leanify.Types.WZZModStdAddCharOf", []),  -- C0 + 1549
+  ((.real) ⟶ (.real) ⟶ (.real) ⟶ C, w!"\\operatorname{AddCharZMod}", w!"Leanify.Types.WZAddCharZModOf", []),  -- C0 + 1550
+  ((POL) ⟶ ((P ⟶ C)) ⟶ .real, w!"\\operatorname{PolynomialMapMahlerMeasure}", w!"Leanify.Types.WZPolynomialMapMahlerMeasureOf", [cls 11]),  -- C0 + 1551
+  ((PQ) ⟶ .prop, w!"\\operatorname{NormedAddGroupHomIsQuotient}", w!"Leanify.Types.WZNormedAddGroupHomIsQuotientOf", [cls 198, cls 198 Q]),  -- C0 + 1552
+  ((Q) ⟶ (.real) ⟶ (P ⟶ P) ⟶ .prop, w!"\\operatorname{HasGenEigenvalue}", w!"Leanify.Types.WZHasGenEigenvalueOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1553
+  ((PQ) ⟶ .prop, w!"\\operatorname{RingHomIsBounded}", w!"Leanify.Types.WZRingHomIsBoundedOf", [cls 91, cls 91 Q]),  -- C0 + 1554
+  ((SQ) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{RingHomQuasiFiniteAt}", w!"Leanify.Types.WZRingHomQuasiFiniteAtOf", [cls 11, cls 11 Q]),  -- C0 + 1555
+  ((SQ) ⟶ (P ⟶ C) ⟶ .prop, w!"\\operatorname{ComplexEmbeddingIsMixed}", w!"Leanify.Types.WZComplexEmbeddingIsMixedOf", [cls 12 Q, cls 12, clsOver 37 Q]),  -- C0 + 1556
+  ((SQ) ⟶ (P ⟶ C) ⟶ .prop, w!"\\operatorname{ComplexEmbeddingIsUnmixed}", w!"Leanify.Types.WZComplexEmbeddingIsUnmixedOf", [cls 12 Q, cls 12, clsOver 37 Q]),  -- C0 + 1557
+  ((SP) ⟶ SP, w!"\\operatorname{RelDerivedSet}", w!"Leanify.Types.WZRelDerivedSetOf", [cls 13]),  -- C0 + 1558
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{SCHasHomology}", w!"Leanify.Types.VZSCHasHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1559
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{SCHasLeftHomology}", w!"Leanify.Types.VZSCHasLeftHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1560
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{SCHasRightHomology}", w!"Leanify.Types.VZSCHasRightHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1561
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ P ⟶ .prop, w!"\\operatorname{SCHomologyObj}", w!"Leanify.Types.VZSCHomologyObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1562
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ P ⟶ .prop, w!"\\operatorname{SCCyclesObj}", w!"Leanify.Types.VZSCCyclesObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)])  -- C0 + 1563
 ]
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17
+def table18 : List (Ty × Codes × Codes × List Ty) := [
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ P ⟶ .prop, w!"\\operatorname{SCOpcyclesObj}", w!"Leanify.Types.VZSCOpcyclesObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1564
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ P ⟶ .prop, w!"\\operatorname{SCLeftHomologyObj}", w!"Leanify.Types.VZSCLeftHomologyObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1565
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ P ⟶ .prop, w!"\\operatorname{SCRightHomologyObj}", w!"Leanify.Types.VZSCRightHomologyObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1566
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{PreservesLeftHomologyOf}", w!"Leanify.Types.VZPreservesLeftHomologyOfOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 5) (Q)]),  -- C0 + 1567
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{PreservesRightHomologyOf}", w!"Leanify.Types.VZPreservesRightHomologyOfOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 5) (Q)]),  -- C0 + 1568
+  (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{WeakEquivalences}", w!"Leanify.Types.VZWeakEquivalencesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 134) (P)]),  -- C0 + 1569
+  (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{Fibrations}", w!"Leanify.Types.VZFibrationsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 132) (P)]),  -- C0 + 1570
+  (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{Cofibrations}", w!"Leanify.Types.VZCofibrationsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 133) (P)]),  -- C0 + 1571
+  (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{TrivialFibrations}", w!"Leanify.Types.VZTrivialFibrationsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 132) (P), cls (SegA4.K0 + 134) (P)]),  -- C0 + 1572
+  (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{TrivialCofibrations}", w!"Leanify.Types.VZTrivialCofibrationsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 133) (P), cls (SegA4.K0 + 134) (P)]),  -- C0 + 1573
+  (SP ⟶ SP, w!"\\operatorname{CofibrantObjects}", w!"Leanify.Types.VZCofibrantObjectsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 133) (P), cls (SegA4.K0 + 12) (P)]),  -- C0 + 1574
+  (SP ⟶ SP, w!"\\operatorname{FibrantObjects}", w!"Leanify.Types.VZFibrantObjectsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 132) (P), cls (SegA4.K0 + 13) (P)]),  -- C0 + 1575
+  (SP ⟶ SP, w!"\\operatorname{BifibrantObjects}", w!"Leanify.Types.VZBifibrantObjectsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 133) (P), cls (SegA4.K0 + 12) (P), cls (SegA4.K0 + 132) (P), cls (SegA4.K0 + 13) (P)]),  -- C0 + 1576
+  (SP ⟶ SP, w!"\\operatorname{InjectiveObjects}", w!"Leanify.Types.VZInjectiveObjectsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1577
+  (SP ⟶ SP, w!"\\operatorname{ProjectiveObjects}", w!"Leanify.Types.VZProjectiveObjectsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1578
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{MorphIsMonoidal}", w!"Leanify.Types.VZMorphIsMonoidalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 1579
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{MorphIsMonoidalStable}", w!"Leanify.Types.VZMorphIsMonoidalStableOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 1580
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasOfPostcompProperty}", w!"Leanify.Types.VZHasOfPostcompPropertyOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1581
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasOfPrecompProperty}", w!"Leanify.Types.VZHasOfPrecompPropertyOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1582
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasFactorization}", w!"Leanify.Types.VZHasFactorizationOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1583
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsWeakFactorizationSystem}", w!"Leanify.Types.VZIsWeakFactorizationSystemOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1584
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{DescendsAlong}", w!"Leanify.Types.VZDescendsAlongOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1585
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{CodescendsAlong}", w!"Leanify.Types.VZCodescendsAlongOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1586
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{RespectsLeft}", w!"Leanify.Types.VZRespectsLeftOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1587
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{RespectsRight}", w!"Leanify.Types.VZRespectsRightOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1588
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{Respects}", w!"Leanify.Types.VZRespectsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1589
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{MorphRetracts}", w!"Leanify.Types.VZMorphRetractsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1590
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) (Q) ⟶ .prop), w!"\\operatorname{map}", w!"Leanify.Types.VZMorphMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1591
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ SQ, w!"\\operatorname{map}", w!"Leanify.Types.VZObjMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1592
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q) ⟶ .prop, w!"\\operatorname{relativelyRepresentable}", w!"Leanify.Types.VZRelativelyRepresentableOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1593
+  (SP ⟶ .prop, w!"\\operatorname{SerreClass}", w!"Leanify.Types.VZSerreClassOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 1594
+  (SP ⟶ .prop, w!"\\operatorname{ClosedUnderSubobjects}", w!"Leanify.Types.VZClosedUnderSubobjectsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1595
+  (SP ⟶ .prop, w!"\\operatorname{ClosedUnderQuotients}", w!"Leanify.Types.VZClosedUnderQuotientsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1596
+  (SP ⟶ .prop, w!"\\operatorname{ClosedUnderExtensions}", w!"Leanify.Types.VZClosedUnderExtensionsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1597
+  (SP ⟶ .prop, w!"\\operatorname{ClosedUnderKernels}", w!"Leanify.Types.VZClosedUnderKernelsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1598
+  (SP ⟶ .prop, w!"\\operatorname{ClosedUnderCokernels}", w!"Leanify.Types.VZClosedUnderCokernelsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1599
+  (SP ⟶ .prop, w!"\\operatorname{ContainsZero}", w!"Leanify.Types.VZContainsZeroOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1600
+  (SP ⟶ .prop, w!"\\operatorname{ObjStableRetracts}", w!"Leanify.Types.VZObjStableRetractsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1601
+  (SP ⟶ .prop, w!"\\operatorname{ObjIsMonoidal}", w!"Leanify.Types.VZObjIsMonoidalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 1602
+  (SP ⟶ .prop, w!"\\operatorname{StrongGenerator}", w!"Leanify.Types.VZStrongGeneratorOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1603
+  (SP ⟶ .prop, w!"\\operatorname{Detecting}", w!"Leanify.Types.VZDetectingOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1604
+  (SP ⟶ .prop, w!"\\operatorname{Codetecting}", w!"Leanify.Types.VZCodetectingOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1605
+  (SP ⟶ SP, w!"\\operatorname{ObjRetractClosure}", w!"Leanify.Types.VZObjRetractClosureOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1606
+  (SP ⟶ .prop, w!"\\operatorname{Triangulated}", w!"Leanify.Types.VZTriangulatedOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 9) (P), cls (K0 + 22) (P)]),  -- C0 + 1607
+  (cls (SegA4.K0 + 4) (P) ⟶ SP ⟶ .prop, w!"\\operatorname{IsoModSerre}", w!"Leanify.Types.VZIsoModSerreOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 1608
+  (cls (SegA4.K0 + 4) (P) ⟶ SP ⟶ .prop, w!"\\operatorname{MonoModSerre}", w!"Leanify.Types.VZMonoModSerreOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 1609
+  (cls (SegA4.K0 + 4) (P) ⟶ SP ⟶ .prop, w!"\\operatorname{EpiModSerre}", w!"Leanify.Types.VZEpiModSerreOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 1610
+  (P ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{MorphIsLocal}", w!"Leanify.Types.VZMorphIsLocalOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1611
+  (cls (SegA4.K0 + 4) (P) ⟶ SP ⟶ .prop, w!"\\operatorname{ObjIsLocal}", w!"Leanify.Types.VZObjIsLocalOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1612
+  (cls (SegA4.K0 + 4) (P) ⟶ SP ⟶ .prop, w!"\\operatorname{ObjIsColocal}", w!"Leanify.Types.VZObjIsColocalOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1613
+  (cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{Deterministic}", w!"Leanify.Types.VZDeterministicOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 129) (P)]),  -- C0 + 1614
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{JointlyMono₂}", w!"Leanify.Types.VZJointlyMonoOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1615
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{CoimageImageComparison}", w!"Leanify.Types.VZCoimageImageComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 1616
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{AbelianImageIota}", w!"Leanify.Types.VZAbelianImageIotaOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 1617
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{AbelianCoimagePi}", w!"Leanify.Types.VZAbelianCoimagePiOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 1618
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{HasRightDerivedFunctor}", w!"Leanify.Types.VZHasRightDerivedFunctorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1619
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{HasLeftDerivedFunctor}", w!"Leanify.Types.VZHasLeftDerivedFunctorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1620
+  (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{Identities}", w!"Leanify.Types.VZIdentitiesOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1621
+  (cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{ExtremalEpi}", w!"Leanify.Types.VZExtremalEpiOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1622
+  (SP ⟶ .prop, w!"\\operatorname{ClosedUnderFiniteProducts}", w!"Leanify.Types.VZClosedUnderFiniteProductsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1623
+  (SP ⟶ .prop, w!"\\operatorname{ClosedUnderFiniteCoproducts}", w!"Leanify.Types.VZClosedUnderFiniteCoproductsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1624
+  (SP ⟶ SQ ⟶ .prop, w!"\\operatorname{IsStableUnderShift}", w!"Leanify.Types.VZObjStableShiftOf", [cls (SegA4.K0 + 3) (P), cls 167 (Q), clsOver (SegA4.K0 + 147) (Q) (P)]),  -- C0 + 1625
+  (SP ⟶ Q ⟶ .prop, w!"\\operatorname{IsStableUnderShiftBy}", w!"Leanify.Types.VZObjStableShiftByOf", [cls (SegA4.K0 + 3) (P), cls 167 (Q), clsOver (SegA4.K0 + 147) (Q) (P)]),  -- C0 + 1626
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ SQ ⟶ .prop, w!"\\operatorname{IsCompatibleWithShift}", w!"Leanify.Types.VZCompatibleShiftOf", [cls (SegA4.K0 + 3) (P), cls 167 (Q), clsOver (SegA4.K0 + 147) (Q) (P)]),  -- C0 + 1627
+  (cls (SegA4.K0 + 4) (P) ⟶ SP ⟶ .prop, w!"\\operatorname{TrW}", w!"Leanify.Types.VZTrWOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 9) (P), cls (K0 + 22) (P)]),  -- C0 + 1628
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasPullbacksAgainst}", w!"Leanify.Types.OZHasPullbacksAgainstOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1629
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasPushoutsAgainst}", w!"Leanify.Types.OZHasPushoutsAgainstOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1630
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableBaseChangeAgainst}", w!"Leanify.Types.OZStableBaseChangeAgainstOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1631
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableCobaseChangeAgainst}", w!"Leanify.Types.OZStableCobaseChangeAgainstOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1632
+  (cls (SegA4.K0 + 4) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableBaseChangeAlong}", w!"Leanify.Types.OZStableBaseChangeAlongOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1633
+  (cls (SegA4.K0 + 4) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableCobaseChangeAlong}", w!"Leanify.Types.OZStableCobaseChangeAlongOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1634
+  (cls (SegA4.K0 + 4) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasPullbacksAlong}", w!"Leanify.Types.OZHasPullbacksAlongOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1635
+  (cls (SegA4.K0 + 4) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasPushoutsAlong}", w!"Leanify.Types.OZHasPushoutsAlongOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1636
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasPullbacks}", w!"Leanify.Types.OZHasPullbacksOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1637
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{HasPushouts}", w!"Leanify.Types.OZHasPushoutsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1638
+  ((cls (SegA4.K0 + 4) (Q) ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{StableColimitsOfShape}", w!"Leanify.Types.OZStableColimitsOfShapeOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1639
+  ((cls (SegA4.K0 + 4) (Q) ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{StableLimitsOfShape}", w!"Leanify.Types.OZStableLimitsOfShapeOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1640
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableCoproducts}", w!"Leanify.Types.OZStableCoproductsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1641
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableFiniteProducts}", w!"Leanify.Types.OZStableFiniteProductsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1642
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableFiniteCoproducts}", w!"Leanify.Types.OZStableFiniteCoproductsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1643
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableFilteredColimits}", w!"Leanify.Types.OZStableFilteredColimitsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1644
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{PushoutsClass}", w!"Leanify.Types.OZPushoutsClassOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1645
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{PullbacksClass}", w!"Leanify.Types.OZPullbacksClassOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1646
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{CoproductsClass}", w!"Leanify.Types.OZCoproductsClassOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1647
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{DiagonalClass}", w!"Leanify.Types.OZDiagonalClassOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 10) (P)]),  -- C0 + 1648
+  (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{RegularEpiClass}", w!"Leanify.Types.OZRegularEpiClassOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1649
+  (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{RegularMonoClass}", w!"Leanify.Types.OZRegularMonoClassOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1650
+  (cls (SegA4.K0 + 4) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{universally}", w!"Leanify.Types.OZUniversallyOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1651
+  (SQ ⟶ SP ⟶ .prop, w!"\\operatorname{IsClosedUnderLimitsOfShape}", w!"Leanify.Types.OZClosedLimitsOfShapeOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1652
+  (SQ ⟶ SP ⟶ .prop, w!"\\operatorname{IsClosedUnderColimitsOfShape}", w!"Leanify.Types.OZClosedColimitsOfShapeOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1653
+  (cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{NormalEpi}", w!"Leanify.Types.OZNormalEpiOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1654
+  (cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{NormalMono}", w!"Leanify.Types.OZNormalMonoOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1655
+  (cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{StrongMono}", w!"Leanify.Types.OZStrongMonoOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1656
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{IsCoreflexivePair}", w!"Leanify.Types.OZIsCoreflexivePairOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1657
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{HasWeakPullback}", w!"Leanify.Types.OZHasWeakPullbackOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1658
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{HasWeakEqualizer}", w!"Leanify.Types.OZHasWeakEqualizerOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1659
+  (cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{HasWeakKernel}", w!"Leanify.Types.OZHasWeakKernelOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 1660
+  (cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{HasPushoutsAlongMor}", w!"Leanify.Types.OZHasPushoutsAlongMorOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1661
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{HasSplitEqualizer}", w!"Leanify.Types.OZHasSplitEqualizerOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1662
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{HasSplitCoequalizer}", w!"Leanify.Types.OZHasSplitCoequalizerOf", [cls (SegA4.K0 + 3) (P)])]  -- C0 + 1663
+def table19 : List (Ty × Codes × Codes × List Ty) := [
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{BicartesianSq}", w!"Leanify.Types.OZBicartesianSqOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1664
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ Q ⟶ .prop, w!"\\operatorname{IsVanKampenColimit}", w!"Leanify.Types.OZVanKampenColimitPointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1665
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ Q ⟶ .prop, w!"\\operatorname{IsUniversalColimit}", w!"Leanify.Types.OZUniversalColimitPointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1666
+  (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) ⟶ .prop, w!"\\operatorname{Equifibered}", w!"Leanify.Types.OZNatEquifiberedOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1667
+  (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) ⟶ .prop, w!"\\operatorname{Coequifibered}", w!"Leanify.Types.OZNatCoequifiberedOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1668
+  (PQ ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{biproduct.π}", w!"Leanify.Types.OZBiproductPiOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls 21]),  -- C0 + 1669
+  (PQ ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{biproduct.ι}", w!"Leanify.Types.OZBiproductIotaOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls 21]),  -- C0 + 1670
+  (P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{Codiag}", w!"Leanify.Types.OZCodiagOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 27) (P)]),  -- C0 + 1671
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PushoutCodiagonal}", w!"Leanify.Types.OZPushoutCodiagonalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 11) (P)]),  -- C0 + 1672
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ P, w!"\\operatorname{WeakPullback}", w!"Leanify.Types.OZWeakPullbackOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 105) (P)]),  -- C0 + 1673
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{WeakPullbackFst}", w!"Leanify.Types.OZWeakPullbackFstOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 105) (P)]),  -- C0 + 1674
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{WeakPullbackSnd}", w!"Leanify.Types.OZWeakPullbackSndOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 105) (P)]),  -- C0 + 1675
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ P, w!"\\operatorname{WeakEqualizer}", w!"Leanify.Types.OZWeakEqualizerOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 101) (P)]),  -- C0 + 1676
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{WeakEqualizerIota}", w!"Leanify.Types.OZWeakEqualizerIotaOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 101) (P)]),  -- C0 + 1677
+  (cls (SegA4.K0 + 4) ⟶ P, w!"\\operatorname{WeakKernel}", w!"Leanify.Types.OZWeakKernelOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 98) (P)]),  -- C0 + 1678
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{WeakKernelIota}", w!"Leanify.Types.OZWeakKernelIotaOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 98) (P)]),  -- C0 + 1679
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{CoprodBraiding}", w!"Leanify.Types.OZCoprodBraidingOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 27) (P)]),  -- C0 + 1680
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{BiprodBraiding}", w!"Leanify.Types.OZBiprodBraidingOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 1681
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{ProdAssociator}", w!"Leanify.Types.OZProdAssociatorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 26) (P)]),  -- C0 + 1682
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{CoprodAssociator}", w!"Leanify.Types.OZCoprodAssociatorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 27) (P)]),  -- C0 + 1683
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{BiprodAssociator}", w!"Leanify.Types.OZBiprodAssociatorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 1684
+  (P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{ProdLeftUnitor}", w!"Leanify.Types.OZProdLeftUnitorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 14) (P)]),  -- C0 + 1685
+  (P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{ProdRightUnitor}", w!"Leanify.Types.OZProdRightUnitorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 14) (P)]),  -- C0 + 1686
+  (P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{CoprodLeftUnitor}", w!"Leanify.Types.OZCoprodLeftUnitorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 15) (P)]),  -- C0 + 1687
+  (P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{CoprodRightUnitor}", w!"Leanify.Types.OZCoprodRightUnitorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 15) (P)]),  -- C0 + 1688
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PullbackAssoc}", w!"Leanify.Types.OZPullbackAssocOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 10) (P)]),  -- C0 + 1689
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PushoutAssoc}", w!"Leanify.Types.OZPushoutAssocOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 11) (P)]),  -- C0 + 1690
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PullbackLeftPasting}", w!"Leanify.Types.OZPullbackLeftPastingOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 10) (P)]),  -- C0 + 1691
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PullbackRightPasting}", w!"Leanify.Types.OZPullbackRightPastingOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 10) (P)]),  -- C0 + 1692
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PushoutLeftPasting}", w!"Leanify.Types.OZPushoutLeftPastingOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 11) (P)]),  -- C0 + 1693
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PushoutRightPasting}", w!"Leanify.Types.OZPushoutRightPastingOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 11) (P)]),  -- C0 + 1694
+  ((P ⟶ cls (K0 + 19) Q) ⟶ cls (K0 + 19) ⟶ cls (K0 + 19) Q, w!"\\operatorname{QNMeasureBindOf}", w!"Leanify.Types.QNMeasureBindOf", [cls 85, cls 85 Q]),  -- C0 + 1695
+  (cls (K0 + 19) ⟶ SQ ⟶ .prop, w!"\\operatorname{QNSMulInvariantOf}", w!"Leanify.Types.QNSMulInvariantOf", [cls 3 Q, clsOver 178 Q, cls 85]),  -- C0 + 1696
+  (cls (K0 + 19) ⟶ SQ ⟶ .prop, w!"\\operatorname{QNVAddInvariantOf}", w!"Leanify.Types.QNVAddInvariantOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q, cls 85]),  -- C0 + 1697
+  (cls (K0 + 19) ⟶ SQ ⟶ .prop, w!"\\operatorname{QNErgodicSMulOf}", w!"Leanify.Types.QNErgodicSMulOf", [cls 3 Q, clsOver 178 Q, cls 85]),  -- C0 + 1698
+  (cls (K0 + 19) ⟶ SQ ⟶ .prop, w!"\\operatorname{QNErgodicVAddOf}", w!"Leanify.Types.QNErgodicVAddOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q, cls 85]),  -- C0 + 1699
+  (SP ⟶ SQ ⟶ cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNIsFundamentalDomainOf}", w!"Leanify.Types.QNIsFundamentalDomainOf", [cls 4 Q, clsOver 178 Q, cls 85]),  -- C0 + 1700
+  (SP ⟶ SQ ⟶ cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNIsAddFundamentalDomainOf}", w!"Leanify.Types.QNIsAddFundamentalDomainOf", [cls 168 Q, clsOver (SegB1.K0 + 54) Q, cls 85]),  -- C0 + 1701
+  (cls (K0 + 19) ⟶ SQ ⟶ .prop, w!"\\operatorname{QNHasFundamentalDomainOf}", w!"Leanify.Types.QNHasFundamentalDomainOf", [cls 4 Q, clsOver 178 Q, cls 85]),  -- C0 + 1702
+  (cls (K0 + 19) ⟶ SQ ⟶ .prop, w!"\\operatorname{QNHasAddFundamentalDomainOf}", w!"Leanify.Types.QNHasAddFundamentalDomainOf", [cls 168 Q, clsOver (SegB1.K0 + 54) Q, cls 85]),  -- C0 + 1703
+  (cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNIsFiniteMeasureOf}", w!"Leanify.Types.QNIsFiniteMeasureOf", [cls 85]),  -- C0 + 1704
+  (cls (K0 + 19) ⟶ P ⟶ C, w!"\\operatorname{QNCharFunOf}", w!"Leanify.Types.QNCharFunOf", [cls 26, clsR 28, cls 85]),  -- C0 + 1705
+  (cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNIsGaussianOf}", w!"Leanify.Types.QNIsGaussianOf", [cls 26, clsR 27, cls 85, cls 158]),  -- C0 + 1706
+  (PQ ⟶ cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNHasGaussianLawOf}", w!"Leanify.Types.QNHasGaussianLawOf", [cls 85, cls 26 Q, clsR 27 Q, cls 85 Q, cls 158 Q]),  -- C0 + 1707
+  (SP ⟶ cls (K0 + 19), w!"\\operatorname{QNStdGaussianOf}", w!"Leanify.Types.QNStdGaussianOf", [cls 26, clsR 28, cls (K0 + 119), cls 85, cls 158]),  -- C0 + 1708
+  (((P ⟶ Q ⟶ .par 2)) ⟶ cls (K0 + 19) Q ⟶ .prop, w!"\\operatorname{QNIsGaussianProcessOf}", w!"Leanify.Types.QNIsGaussianProcessOf", [cls 85 Q, cls 26 (.par 2), clsR 27 (.par 2), cls 85 (.par 2), cls 158 (.par 2)]),  -- C0 + 1709
+  ((P ⟶ .real) ⟶ cls (K0 + 19) ⟶ (.real ⟶ .prop), w!"\\operatorname{QNIntegrableExpSetOf}", w!"Leanify.Types.QNIntegrableExpSetOf", [cls 85]),  -- C0 + 1710
+  ((P ⟶ .real) ⟶ cls (K0 + 19) ⟶ C ⟶ .prop, w!"\\operatorname{QNComplexMGFDefinedOf}", w!"Leanify.Types.QNComplexMGFDefinedOf", [cls 85]),  -- C0 + 1711
+  ((P ⟶ .real) ⟶ cls (K0 + 19) ⟶ C ⟶ C, w!"\\operatorname{QNComplexMGFOf}", w!"Leanify.Types.QNComplexMGFOf", [cls 85]),  -- C0 + 1712
+  ((P ⟶ .real) ⟶ .real ⟶ cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNMomentDefinedOf}", w!"Leanify.Types.QNMomentDefinedOf", [cls 85]),  -- C0 + 1713
+  ((P ⟶ .real) ⟶ .real ⟶ cls (K0 + 19) ⟶ .real, w!"\\operatorname{QNMomentOf}", w!"Leanify.Types.QNMomentOf", [cls 85]),  -- C0 + 1714
+  (PQ ⟶ cls (K0 + 19) ⟶ cls (K0 + 19) Q ⟶ .prop, w!"\\operatorname{QNHasPDFOf}", w!"Leanify.Types.QNHasPDFOf", [cls 85, cls 85 Q]),  -- C0 + 1715
+  (PQ ⟶ SQ ⟶ cls (K0 + 19) ⟶ cls (K0 + 19) Q ⟶ .prop, w!"\\operatorname{QNIsUniformOf}", w!"Leanify.Types.QNIsUniformOf", [cls 85, cls 85 Q]),  -- C0 + 1716
+  (((P ⟶ Q ⟶ .par 2)) ⟶ cls (K0 + 19) Q ⟶ .prop, w!"\\operatorname{QNHasIndepIncrementsOf}", w!"Leanify.Types.QNHasIndepIncrementsOf", [cls 32, cls 85 Q, cls 85 (.par 2), cls 168 (.par 2)]),  -- C0 + 1717
+  (cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNHasTemperateGrowthOf}", w!"Leanify.Types.QNHasTemperateGrowthOf", [cls 26, cls 85]),  -- C0 + 1718
+  (cls (K0 + 19) ⟶ .real, w!"\\operatorname{QNIntegrablePowerOf}", w!"Leanify.Types.QNIntegrablePowerOf", [cls 26, cls 85]),  -- C0 + 1719
+  (cls (K0 + 19) ⟶ ((SP ⟶ .prop)) ⟶ ((SP ⟶ .prop)) ⟶ .prop, w!"\\operatorname{QNInnerRegularWRTOf}", w!"Leanify.Types.QNInnerRegularWRTOf", [cls 85]),  -- C0 + 1720
+  (cls (K0 + 19) ⟶ SP, w!"\\operatorname{QNMeasureSupportOf}", w!"Leanify.Types.QNMeasureSupportOf", [cls 13, cls 85]),  -- C0 + 1721
+  (((P ⟶ P)) ⟶ cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNConservativeOf}", w!"Leanify.Types.QNConservativeOf", [cls 85]),  -- C0 + 1722
+  (((SP ⟶ .prop)) ⟶ cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNMeasureDenseOf}", w!"Leanify.Types.QNMeasureDenseOf", [cls 85]),  -- C0 + 1723
+  (cls (K0 + 19) ⟶ .prop, w!"\\operatorname{QNIsSeparableOf}", w!"Leanify.Types.QNIsSeparableOf", [cls 85]),  -- C0 + 1724
+  (cls (K0 + 19) ⟶ cls (K0 + 19), w!"\\operatorname{QNToFiniteOf}", w!"Leanify.Types.QNToFiniteOf", [cls 85]),  -- C0 + 1725
+  (cls (K0 + 19) ⟶ .real ⟶ cls (K0 + 19), w!"\\operatorname{QNSFiniteSeqOf}", w!"Leanify.Types.QNSFiniteSeqOf", [cls 85]),  -- C0 + 1726
+  (cls (K0 + 19) ⟶ cls (K0 + 19) ⟶ SP, w!"\\operatorname{QNSigmaFiniteSetWRTOf}", w!"Leanify.Types.QNSigmaFiniteSetWRTOf", [cls 85]),  -- C0 + 1727
+  (SP ⟶ cls (K0 + 19), w!"\\operatorname{QNHaarOf}", w!"Leanify.Types.QNHaarOf", [cls 4, cls 13, cls 86, cls 85, cls 158, cls 62]),  -- C0 + 1728
+  (cls (K0 + 149) ⟶ cls (K0 + 148), w!"\\operatorname{QNMultisetSortOf}", w!"Leanify.Types.QNMultisetSortOf", [cls 34]),  -- C0 + 1729
+  (cls (K0 + 149) ⟶ cls (K0 + 148), w!"\\operatorname{QNMultisetToListOf}", w!"Leanify.Types.QNMultisetToListOf", []),  -- C0 + 1730
+  (cls (K0 + 148) ⟶ cls (K0 + 148) ⟶ ((P ⟶ P ⟶ .prop)) ⟶ .prop, w!"\\operatorname{QNShortlexOf}", w!"Leanify.Types.QNShortlexOf", []),  -- C0 + 1731
+  (cls (K0 + 149) ⟶ ((P ⟶ P ⟶ .prop)) ⟶ .prop, w!"\\operatorname{QNMultisetPairwiseOf}", w!"Leanify.Types.QNMultisetPairwiseOf", []),  -- C0 + 1732
+  (((cls (K0 + 148) ⟶ .prop)) ⟶ .prop, w!"\\operatorname{QNIsUniquelyDecodableOf}", w!"Leanify.Types.QNIsUniquelyDecodableOf", []),  -- C0 + 1733
+  (((cls (K0 + 148) ⟶ .prop)) ⟶ .prop, w!"\\operatorname{QNIsPrefixFreeOf}", w!"Leanify.Types.QNIsPrefixFreeOf", []),  -- C0 + 1734
+  (.real ⟶ (.real ⟶ P) ⟶ cls (K0 + 148), w!"\\operatorname{QNPiNatResOf}", w!"Leanify.Types.QNPiNatResOf", []),  -- C0 + 1735
+  (cls (K0 + 149) ⟶ cls (K0 + 149) ⟶ .prop, w!"\\operatorname{QNIsDershowitzMannaLTOf}", w!"Leanify.Types.QNIsDershowitzMannaLTOf", [cls 32]),  -- C0 + 1736
+  (cls (K0 + 148) .real ⟶ .real, w!"\\operatorname{QNListMultinomialOf}", w!"Leanify.Types.QNListMultinomialOf", [])]  -- C0 + 1737
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -6995,8 +7206,75 @@ def indexed : List Nat := [
   C0 + 1448,
   C0 + 1449,
   C0 + 1518,
-  C0 + 1519
-]
+  C0 + 1519,
+  C0 + 1543,
+  C0 + 1559,
+  C0 + 1560,
+  C0 + 1561,
+  C0 + 1562,
+  C0 + 1563,
+  C0 + 1564,
+  C0 + 1565,
+  C0 + 1566,
+  C0 + 1567,
+  C0 + 1568,
+  C0 + 1593,
+  C0 + 1608,
+  C0 + 1609,
+  C0 + 1610,
+  C0 + 1612,
+  C0 + 1613,
+  C0 + 1614,
+  C0 + 1615,
+  C0 + 1616,
+  C0 + 1617,
+  C0 + 1618,
+  C0 + 1622,
+  C0 + 1628,
+  C0 + 1633,
+  C0 + 1634,
+  C0 + 1635,
+  C0 + 1636,
+  C0 + 1651,
+  C0 + 1654,
+  C0 + 1655,
+  C0 + 1656,
+  C0 + 1657,
+  C0 + 1658,
+  C0 + 1659,
+  C0 + 1660,
+  C0 + 1661,
+  C0 + 1662,
+  C0 + 1663,
+  C0 + 1664,
+  C0 + 1667,
+  C0 + 1668,
+  C0 + 1669,
+  C0 + 1670,
+  C0 + 1671,
+  C0 + 1672,
+  C0 + 1673,
+  C0 + 1674,
+  C0 + 1675,
+  C0 + 1676,
+  C0 + 1677,
+  C0 + 1678,
+  C0 + 1679,
+  C0 + 1680,
+  C0 + 1681,
+  C0 + 1682,
+  C0 + 1683,
+  C0 + 1684,
+  C0 + 1685,
+  C0 + 1686,
+  C0 + 1687,
+  C0 + 1688,
+  C0 + 1689,
+  C0 + 1690,
+  C0 + 1691,
+  C0 + 1692,
+  C0 + 1693,
+  C0 + 1694]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
 -- `Elab.inducedOnProduct`), each with the theorem of the model that says it of Lean's product
@@ -7025,6 +7303,10 @@ def roles : List (Nat × Codes) := [
 def builtThms : List (Nat × Codes) := [
   (C0 + 999, w!"Leanify.Types.uop_built")
 ]
+def kindsQN11 : List Noun := [
+  kindOf phrase!"Borel real normed space" phrase!"Borel real normed spaces" [cls 26, clsR 27, cls 85, cls 158] "a real normed space with the measurable structure of its Borel sets (Mathlib `NormedAddCommGroup E`, `NormedSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
+  kindOf phrase!"Borel real inner product space" phrase!"Borel real inner product spaces" [cls 26, clsR 28, cls 85, cls 158] "a real inner product space with the measurable structure of its Borel sets (Mathlib `InnerProductSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
+  kindOf phrase!"Borel euclidean inner product space" phrase!"Borel euclidean inner product spaces" [cls 26, clsR 28, cls (K0 + 119), cls 85, cls 158] "a real inner product space of finite dimension with the measurable structure of its Borel sets (Mathlib `InnerProductSpace ℝ E`, `FiniteDimensional ℝ E`, `MeasurableSpace E`, `BorelSpace E`)"]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
   kind phrase!"Borel topological group" phrase!"Borel topological groups" [13, 4, 86, 85, 158] "a topological group with the measurable structure of its Borel sets (Mathlib `Group`, `TopologicalSpace`, `IsTopologicalGroup`, `MeasurableSpace`, `BorelSpace`)",
@@ -7142,7 +7424,7 @@ def kinds : List Noun := [
   kindOf phrase!"real convex metric space" phrase!"real convex metric spaces" [clsR (K0 + 8), cls 15, cls (K0 + 9)] "a real convex space with a distance that is convex: the distance of two convex combinations with the same weights is at most the combination of the distances (Mathlib `Convexity.IsConvexDist`)",
   kindOver phrase!"charted space" phrase!"charted spaces" [cls 13, clsOver (K0 + 0) Q] "over a topological space `H` of the article, the model space: a topological space with an atlas of charts into `H` (Mathlib `ChartedSpace H M`)",
   kind phrase!"quiver" phrase!"quivers" [K0 + 1] "a type of vertices with a type of arrows between every two (Mathlib `Quiver`)"
-]
+] ++ kindsQN11
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
   kindRel phrase!"equivalent as a category to $v$" (C0 + 1012) "of two categories: there is an equivalence of categories between them, functors both ways whose composites are isomorphic to the identities (Mathlib `Nonempty (C ≌ D)`)",
@@ -7403,8 +7685,35 @@ def nounsT21 : List Noun := [
   mapNoun phrase!"indexed basis" phrase!"indexed bases" (fun v => app (lift (.constAt (C0 + 1520) [P, Q, .par 2])) v) "of a module over a ring: a family of vectors indexed by a set that is linearly independent and spans the module, every vector a unique finite linear combination of its members (Mathlib `Module.Basis ι R M`, said by its vectors)",
   mapNoun phrase!"real indexed basis" phrase!"real indexed bases" (fun v => app (lift (.constAt (C0 + 1521) [P, Q])) v) "of a real normed space: a family of vectors that is a basis over the real numbers (Mathlib `Module.Basis ι ℝ E`, said by its vectors)",
   mapNoun phrase!"orthonormal indexed basis" phrase!"orthonormal indexed bases" (fun v => app (lift (.constAt (C0 + 1525) [P, Q])) v) "of a real inner product space: a family of vectors indexed by a finite index set that is orthonormal and spans the space (Mathlib `OrthonormalBasis ι ℝ E`, said by its vectors)"]
+def nounsWZ11 : List Noun := [
+  { sing := phrase!"normed quotient homomorphism", plural := phrase!"normed quotient homomorphisms", ty := PQ, pred := close <| lamT (PQ) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1552) [P, Q])) f,
+    doc := "of a map between seminormed groups: a bounded additive group homomorphism that is surjective and with `‖f(x)‖` the infimum of `‖x + m‖` over the kernel, so that the target is the quotient of the source by the kernel with the quotient norm (Mathlib `NormedAddGroupHom.IsQuotient`, of the `NormedAddGroupHom M N` with these values)" }]
+def nounsVZ11 : List Noun := [
+  subsetNoun phrase!"serre class" phrase!"serre classes" (k1 (C0 + 1594)) "of a class of objects of an abelian category (a subset): it contains a zero object and is stable under subobjects, quotients and extensions (Mathlib `CategoryTheory.ObjectProperty.IsSerreClass`)",
+  subsetNoun phrase!"triangulated subcategory" phrase!"triangulated subcategories" (k1 (C0 + 1607)) "of a class of objects of a pretriangulated category (a subset): it contains a zero object, is stable under the shifts, and contains the third object of a distinguished triangle whose two other objects it contains; a triangulated subcategory (Mathlib `CategoryTheory.ObjectProperty.IsTriangulated`)",
+  { sing := phrase!"extremal epimorphism", plural := phrase!"extremal epimorphisms", ty := cls (SegA4.K0 + 4) (P), pred := close (lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1622) [P])) f),
+    doc := "of a morphism: an epimorphism that factors through no monomorphism other than an isomorphism (Mathlib `CategoryTheory.ExtremalEpi f`)" }]
+def nounsOZ11 : List Noun := [
+  { sing := phrase!"normal epimorphism", plural := phrase!"normal epimorphisms", ty := cls (SegA4.K0 + 4), pred := close (lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1654) [P])) f),
+    doc := "of a morphism in a category with zero morphisms: it is a cokernel of some morphism (Mathlib `CategoryTheory.NormalEpi f`, some such structure)" },
+  { sing := phrase!"normal monomorphism", plural := phrase!"normal monomorphisms", ty := cls (SegA4.K0 + 4), pred := close (lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1655) [P])) f),
+    doc := "of a morphism in a category with zero morphisms: it is a kernel of some morphism (Mathlib `CategoryTheory.NormalMono f`, some such structure)" },
+  { sing := phrase!"strong monomorphism", plural := phrase!"strong monomorphisms", ty := cls (SegA4.K0 + 4), pred := close (lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1656) [P])) f),
+    doc := "of a morphism: a monomorphism with the unique right lifting property against every epimorphism (Mathlib `CategoryTheory.StrongMono f`)" },
+  { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
+    arg := some ([w!"of"], (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => lamT (Q) (fun _ => tt) fun l => app (app (lift (.constAt (C0 + 1665) [P, Q])) f) l),
+    needsArg := true,
+    doc := "of a functor `F` from a category `J` to a category `C` (a diagram of shape `J`): an object of `C` that is the point of a colimit cocone that is van Kampen: a cartesian natural transformation into the diagram has a colimit cocone over it exactly where the squares of the cocones are pullbacks (Mathlib `∃ c : Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsVanKampenColimit c`; the property does not depend on the cocone with that point)" },
+  { sing := phrase!"universal colimit", plural := phrase!"universal colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
+    arg := some ([w!"of"], (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => lamT (Q) (fun _ => tt) fun l => app (app (lift (.constAt (C0 + 1666) [P, Q])) f) l),
+    needsArg := true,
+    doc := "of a functor `F` from a category `J` to a category `C` (a diagram of shape `J`): an object of `C` that is the point of a colimit cocone that is universal: its pullback along every morphism into its point is a colimit cocone (Mathlib `∃ c : Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsUniversalColimit c`; the property does not depend on the cocone with that point)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  { sing := phrase!"cochain complex", plural := phrase!"cochain complexes", ty := cls (K0 + 151), pred := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun _k => tt,
+    arg := some ([w!"in"], SP, close <| lamT (SP) (fun _ => tt) fun _c => lamT (cls (K0 + 151)) (fun _ => tt) fun _k => tt),
+    needsArg := true,
+    doc := "in a category with zero morphisms: objects `K^n` for the integers `n` and differentials `K^n\\to K^{n+1}`, two after one another zero: `Let $K$ be a cochain complex in $C$.` (Mathlib `K : CochainComplex C ℤ`); its object and differential in degree `n` are `K.X n`, `K.d n (n+1)`" },
   mapNoun phrase!"additive character" phrase!"additive characters" (kk1 (C0 + 1369)) "of a commutative ring `R` into a commutative ring `S`: `ψ(0) = 1` and `ψ(x + y) = ψ(x) ψ(y)`, the map of an `AddChar R S` of Mathlib",
   mapNoun phrase!"multiplicative character" phrase!"multiplicative characters" (kk1 (C0 + 1370)) "of a commutative ring `R` into a commutative ring `S`: `χ(1) = 1`, `χ(xy) = χ(x) χ(y)` and `χ(x) = 0` where `x` is not a unit, the map of a `MulChar R S` of Mathlib",
   { sing := phrase!"uniformizer", plural := phrase!"uniformizers", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
@@ -7533,7 +7842,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -8211,8 +8520,373 @@ def modsZ51 : List Modifier := [
   { phrase := phrase!"with a pointwise right kan extension along $v$ at $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
     pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (.par 2)) (fun _ => tt) fun x => lamT (.par 2) (fun _ => tt) fun y => lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1513) [P, Q, .par 2])) x) y) f,
     doc := "of a functor `F : C ⥤ H`, a functor `L : C ⥤ D` and an object `Y` of `D`: the category of objects of `C` with a morphism from `Y` to their image has a limit of `F`, the value at `Y` of a pointwise Kan extension of `F` along `L` (Mathlib `CategoryTheory.Functor.HasPointwiseRightKanExtensionAt L F Y`)" }]
+def modsT31 : List Modifier := [
+  { phrase := phrase!"partial bijection from $v$ onto $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun s => lamT (SQ) (fun _ => tt) fun t => lamT (PQ) (fun _ => tt) fun f => app2 (kk1 (C0 + 1530) s) t f,
+    doc := "of a map and a set of its domain and one of its codomain: the map of a partial bijection with that source and target, a bijection of the first set onto the second with an inverse on the second (Mathlib `PartialEquiv`, said by its existence: the inverse outside the target is free)" },
+  { phrase := phrase!"partial homeomorphism from $v$ onto $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun s => lamT (SQ) (fun _ => tt) fun t => lamT (PQ) (fun _ => tt) fun f => app2 (kk1 (C0 + 1531) s) t f,
+    doc := "of a map between topological spaces and an open set of its domain and one of its codomain: the map of a partial homeomorphism between these open sets, a homeomorphism of the first onto the second (Mathlib `OpenPartialHomeomorph`, said by its existence: the inverse outside the target is free)" },
+  { phrase := phrase!"bicontinuous partial bijection from $v$ onto $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun s => lamT (SQ) (fun _ => tt) fun t => lamT (PQ) (fun _ => tt) fun f => app2 (kk1 (C0 + 1532) s) t f,
+    doc := "of a map between topological spaces and a set of its domain and one of its codomain: the map of a partial bijection with that source and target that is continuous on the source and whose inverse is continuous on the target (Mathlib `PartialHomeomorph`, the sets need not be open; said by its existence)" },
+  { phrase := phrase!"inverse to $v$ as a partial bijection from $v$ onto $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun f => lamT (SQ) (fun _ => tt) fun s => lamT (SP) (fun _ => tt) fun t => lamT (PQ) (fun _ => tt) fun g => app2 (kk2 (C0 + 1533) f s) t g,
+    doc := "of a map `g`, a map `f` the other way and a set of the domain of `f` and one of its codomain: `f` and `g` are the map and the inverse of a partial bijection with that source and target (Mathlib `PartialEquiv.symm`, `PartialEquiv.invFun`; then unique)" },
+  { phrase := phrase!"inverse to $v$ as a partial homeomorphism from $v$ onto $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun f => lamT (SQ) (fun _ => tt) fun s => lamT (SP) (fun _ => tt) fun t => lamT (PQ) (fun _ => tt) fun g => app2 (kk2 (C0 + 1534) f s) t g,
+    doc := "of a map `g` between topological spaces, a map `f` the other way and an open set of the domain of `f` and one of its codomain: `f` and `g` are the map and the inverse of a partial homeomorphism between these open sets (Mathlib `OpenPartialHomeomorph.symm`; then unique)" },
+  { phrase := phrase!"inverse to $v$ as a bicontinuous partial bijection from $v$ onto $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun f => lamT (SQ) (fun _ => tt) fun s => lamT (SP) (fun _ => tt) fun t => lamT (PQ) (fun _ => tt) fun g => app2 (kk2 (C0 + 1535) f s) t g,
+    doc := "of a map `g` between topological spaces, a map `f` the other way and a set of the domain of `f` and one of its codomain: `f` and `g` are the map and the inverse of a partial homeomorphism with that source and target (Mathlib `PartialHomeomorph.symm`, the sets need not be open; then unique)" },
+  { phrase := phrase!"atlas chart from $v$ onto $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun s => lamT (SQ) (fun _ => tt) fun t => lamT (PQ) (fun _ => tt) fun f => app2 (kk1 (C0 + 1539) s) t f,
+    doc := "of a map from a charted space to its model space, a set of the space and one of the model space: the map of a chart of the atlas with that domain and image (Mathlib `atlas`)" },
+  { phrase := phrase!"matched with $v$ by the partial bijection $v$ from $v$ onto $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun s => lamT (PQ) (fun _ => tt) fun f => lamT (SP) (fun _ => tt) fun u => lamT (SQ) (fun _ => tt) fun v => lamT (SQ) (fun _ => tt) fun t => app (app2 (kk2 (C0 + 1540) s f) u v) t,
+    doc := "of a set `t`, a set `s`, a map `f` and two sets: `f` is the map of a partial bijection from the third set onto the fourth, and a point of its source lies in `s` exactly when its image lies in `t` (Mathlib `PartialEquiv.IsImage`)" },
+  { phrase := phrase!"matched with $v$ by the partial homeomorphism $v$ from $v$ onto $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun s => lamT (PQ) (fun _ => tt) fun f => lamT (SP) (fun _ => tt) fun u => lamT (SQ) (fun _ => tt) fun v => lamT (SQ) (fun _ => tt) fun t => app (app2 (kk2 (C0 + 1541) s f) u v) t,
+    doc := "of a set `t`, a set `s`, a map `f` between topological spaces and two open sets: `f` is the map of a partial homeomorphism from the third set onto the fourth, and a point of its source lies in `s` exactly when its image lies in `t` (Mathlib `OpenPartialHomeomorph.IsImage`)" }]
+def modsWZ11 : List Modifier := [
+  { phrase := phrase!"perfection-forming for $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (.real) (fun _ => tt) fun x0 => lamT (PQ) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1547) [P, Q])) x0) f,
+    doc := "of a map `f : P → R` between commutative rings and a prime number `p`: `R` and `P` have characteristic `p`, `P` is perfect and `f` is a ring homomorphism that identifies `P` with the perfection of `R`, the sequences of compatible `p`-th roots in `R` (Mathlib `PerfectionMap p f`, of the `P →+* R` with these values; at a real number, the one of its floor)" },
+  { phrase := phrase!"arithmetically frobenius at $v$", prenominal := false, ty := P ⟶ P,
+    pred := close <| lamT (SP) (fun _ => tt) fun x0 => lamT (P ⟶ P) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1548) [P, Q])) x0) f,
+    doc := "of a map `f : S → S` of an algebra over a commutative ring `R` and an ideal `Q` of `S`: `f` is an algebra homomorphism over `R` and `f(x) - x^q ∈ Q` for every `x`, where `q` is the number of elements of `R / (Q ∩ R)`, an arithmetic Frobenius element at `Q` (Mathlib `AlgHom.IsArithFrobAt f Q`, of the `S →ₐ[R] S` with these values)" },
+  { phrase := phrase!"with generalized eigenvalue $v$ of order $v$", prenominal := false, ty := P ⟶ P,
+    pred := close <| lamT (Q) (fun _ => tt) fun x0 => lamT (.real) (fun _ => tt) fun x1 => lamT (P ⟶ P) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1553) [P, Q])) x0) x1) f,
+    doc := "of a map `f : M → M` of a module over a commutative ring `R`, a scalar `μ` and a natural number `k`: `f` is linear and some nonzero `x` has `(f - μ)^k (x) = 0`, a nonzero generalized eigenspace of order `k` (Mathlib `Module.End.HasGenEigenvalue f μ k`, of the `Module.End R M` with these values; at a real number, the one of its floor)" },
+  { phrase := phrase!"norm-bounded", prenominal := true, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1554) [P, Q])) f,
+    doc := "of a map between normed rings: a ring homomorphism with `‖f(x)‖ ≤ C ‖x‖` for some constant `C > 0` and every `x` (Mathlib `RingHom.IsBounded`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"quasi-finite at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SQ) (fun _ => tt) fun x0 => lamT (PQ) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1555) [P, Q])) x0) f,
+    doc := "of a map `f : R → S` between commutative rings and a prime ideal `Q` of `S`: `f` is a ring homomorphism that is quasi-finite at `Q`: the localization of `S` at `Q` is quasi-finite over `R` (Mathlib `RingHom.QuasiFiniteAt f Q`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"mixed over $v$", prenominal := false, ty := P ⟶ C,
+    pred := close <| lamT (SQ) (fun _ => tt) fun x0 => lamT (P ⟶ C) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1556) [P, Q])) x0) f,
+    doc := "of a map `f : L → ℂ` of a field `L` that is an algebra over a field `K` (named by the set of its elements): a ring homomorphism such that its image is not contained in the real numbers while its restriction to `K` has real values (Mathlib `NumberField.ComplexEmbedding.IsMixed K f`, of the `L →+* ℂ` with these values)" },
+  { phrase := phrase!"unmixed over $v$", prenominal := false, ty := P ⟶ C,
+    pred := close <| lamT (SQ) (fun _ => tt) fun x0 => lamT (P ⟶ C) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1557) [P, Q])) x0) f,
+    doc := "of a map `f : L → ℂ` of a field `L` that is an algebra over a field `K` (named by the set of its elements): a ring homomorphism such that its image is contained in the real numbers exactly when that of its restriction to `K` is (Mathlib `NumberField.ComplexEmbedding.IsUnmixed K f`, of the `L →+* ℂ` with these values)" }]
+def modsVZ11 : List Modifier := [
+  { phrase := phrase!"admitting homology before $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1559) [P])) f) g,
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms: `g ∘ f = 0`, and the short complex `X ⟶ Y ⟶ Z` of them has homology in the sense that it has a homology data, a left and a right homology data whose homology objects are compatible (Mathlib `(ShortComplex.mk f g w).HasHomology`)" },
+  { phrase := phrase!"admitting left homology before $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1560) [P])) f) g,
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms: `g ∘ f = 0`, and the short complex `X ⟶ Y ⟶ Z` of them has homology in the sense that it has a left homology data: a kernel `K` of `g` and a cokernel of the morphism from `X` to `K` (Mathlib `(ShortComplex.mk f g w).HasLeftHomology`)" },
+  { phrase := phrase!"admitting right homology before $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1561) [P])) f) g,
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms: `g ∘ f = 0`, and the short complex `X ⟶ Y ⟶ Z` of them has homology in the sense that it has a right homology data: a cokernel `Q` of `f` and a kernel of the morphism from `Q` to `Z` (Mathlib `(ShortComplex.mk f g w).HasRightHomology`)" },
+  { phrase := phrase!"homology object of $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (P) (fun _ => tt) fun h => app (app (app (lift (.constAt (C0 + 1562) [P])) f) g) h,
+    doc := "of an object `H` and two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms: `g ∘ f = 0`, and `H` is isomorphic to its homology, the `left.H` of a chosen homology data of the short complex `X ⟶ Y ⟶ Z` (Mathlib `(ShortComplex.mk f g w).homology`, an object up to isomorphism)" },
+  { phrase := phrase!"cycles object of $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (P) (fun _ => tt) fun h => app (app (app (lift (.constAt (C0 + 1563) [P])) f) g) h,
+    doc := "of an object `H` and two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms: `g ∘ f = 0`, and `H` is isomorphic to its cycles, a kernel of `g` of the short complex `X ⟶ Y ⟶ Z` (Mathlib `(ShortComplex.mk f g w).cycles`, an object up to isomorphism)" },
+  { phrase := phrase!"opcycles object of $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (P) (fun _ => tt) fun h => app (app (app (lift (.constAt (C0 + 1564) [P])) f) g) h,
+    doc := "of an object `H` and two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms: `g ∘ f = 0`, and `H` is isomorphic to its opcycles, a cokernel of `f` of the short complex `X ⟶ Y ⟶ Z` (Mathlib `(ShortComplex.mk f g w).opcycles`, an object up to isomorphism)" },
+  { phrase := phrase!"left homology object of $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (P) (fun _ => tt) fun h => app (app (app (lift (.constAt (C0 + 1565) [P])) f) g) h,
+    doc := "of an object `H` and two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms: `g ∘ f = 0`, and `H` is isomorphic to its left homology, the cokernel of the morphism from `X` to the cycles of the short complex `X ⟶ Y ⟶ Z` (Mathlib `(ShortComplex.mk f g w).leftHomology`, an object up to isomorphism)" },
+  { phrase := phrase!"right homology object of $v$ and $v$", prenominal := false, ty := P,
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (P) (fun _ => tt) fun h => app (app (app (lift (.constAt (C0 + 1566) [P])) f) g) h,
+    doc := "of an object `H` and two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms: `g ∘ f = 0`, and `H` is isomorphic to its right homology, the kernel of the morphism from the opcycles to `Z` of the short complex `X ⟶ Y ⟶ Z` (Mathlib `(ShortComplex.mk f g w).rightHomology`, an object up to isomorphism)" },
+  { phrase := phrase!"preserving the left homology of $v$ and $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun F => app (app (app (lift (.constAt (C0 + 1567) [P, Q])) f) g) F,
+    doc := "of a functor `F : C ⥤ D` between categories with zero morphisms and two composable morphisms `f`, `g` of `C`: `F` preserves zero morphisms, `g ∘ f = 0`, and `F` takes every left homology data of the short complex of `f` and `g` to one of its image (Mathlib `F.PreservesLeftHomologyOf (ShortComplex.mk f g w)`)" },
+  { phrase := phrase!"preserving the right homology of $v$ and $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun F => app (app (app (lift (.constAt (C0 + 1568) [P, Q])) f) g) F,
+    doc := "of a functor `F : C ⥤ D` between categories with zero morphisms and two composable morphisms `f`, `g` of `C`: `F` preserves zero morphisms, `g ∘ f = 0`, and `F` takes every right homology data of the short complex of `f` and `g` to one of its image (Mathlib `F.PreservesRightHomologyOf (ShortComplex.mk f g w)`)" },
+  { phrase := phrase!"monoidal as a class of morphisms", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1579) [P])) w,
+    doc := "of a class of morphisms of a monoidal category: it is multiplicative and stable under whiskering on the left and on the right by objects (Mathlib `CategoryTheory.MorphismProperty.IsMonoidal`)" },
+  { phrase := phrase!"monoidally stable", prenominal := true, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1580) [P])) w,
+    doc := "of a class of morphisms of a monoidal category: it is stable under tensor products and contains the associators and the unitors (Mathlib `CategoryTheory.MorphismProperty.IsMonoidalStable`)" },
+  { phrase := phrase!"with the of-postcomp property with respect to $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun v => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1581) [P])) w) v,
+    doc := "of two classes of morphisms `W`, `W′` of a category: if `g` is in `W′` and `g ∘ f` is in `W`, then `f` is in `W` (Mathlib `CategoryTheory.MorphismProperty.HasOfPostcompProperty W W′`)" },
+  { phrase := phrase!"with the of-precomp property with respect to $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun v => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1582) [P])) w) v,
+    doc := "of two classes of morphisms `W`, `W′` of a category: if `f` is in `W′` and `g ∘ f` is in `W`, then `g` is in `W` (Mathlib `CategoryTheory.MorphismProperty.HasOfPrecompProperty W W′`)" },
+  { phrase := phrase!"factoring all morphisms before $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun v => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1583) [P])) w) v,
+    doc := "of two classes of morphisms `W₁`, `W₂` of a category: every morphism is the composite of a morphism of `W₁` followed by a morphism of `W₂` (Mathlib `CategoryTheory.MorphismProperty.HasFactorization W₁ W₂`)" },
+  { phrase := phrase!"forming a weak factorization system before $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun v => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1584) [P])) w) v,
+    doc := "of two classes of morphisms `W₁`, `W₂` of a category: `W₁` is the class of morphisms with the left lifting property against `W₂`, `W₂` the class with the right lifting property against `W₁`, and every morphism factors as one of `W₁` followed by one of `W₂` (Mathlib `CategoryTheory.MorphismProperty.IsWeakFactorizationSystem W₁ W₂`)" },
+  { phrase := phrase!"descending along $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun v => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1585) [P])) w) v,
+    doc := "of two classes of morphisms `P`, `Q` of a category: whenever `f : X ⟶ Z` is in `Q` and the base change of `g : Y ⟶ Z` along `f` is in `P`, then `g` is in `P` (Mathlib `CategoryTheory.MorphismProperty.DescendsAlong P Q`)" },
+  { phrase := phrase!"codescending along $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun v => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1586) [P])) w) v,
+    doc := "of two classes of morphisms `P`, `Q` of a category: whenever `f : Z ⟶ X` is in `Q` and the cobase change of `g : Z ⟶ Y` along `f` is in `P`, then `g` is in `P` (Mathlib `CategoryTheory.MorphismProperty.CodescendsAlong P Q`)" },
+  { phrase := phrase!"stable under precomposition by $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun v => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1587) [P])) w) v,
+    doc := "of two classes of morphisms `P`, `Q` of a category: if `f` is in `P` and `i` in `Q`, then `f ∘ i` is in `P` (Mathlib `CategoryTheory.MorphismProperty.RespectsLeft P Q`)" },
+  { phrase := phrase!"stable under postcomposition by $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun v => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1588) [P])) w) v,
+    doc := "of two classes of morphisms `P`, `Q` of a category: if `f` is in `P` and `i` in `Q`, then `i ∘ f` is in `P` (Mathlib `CategoryTheory.MorphismProperty.RespectsRight P Q`)" },
+  { phrase := phrase!"respecting $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun v => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1589) [P])) w) v,
+    doc := "of two classes of morphisms `P`, `Q` of a category: `P` is stable under composition on either side with morphisms of `Q` (Mathlib `CategoryTheory.MorphismProperty.Respects P Q`)" },
+  { phrase := phrase!"relatively representable along $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (Q),
+    pred := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun F => lamT (cls (SegA4.K0 + 4) (Q)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1593) [P, Q])) F) f,
+    doc := "of a morphism `f : X ⟶ Y` of a category `D` and a functor `F : C ⥤ D`: for every object `a` of `C` and every morphism `F(a) ⟶ Y` the pullback of `f` along it exists and is the image of an object of `C` (Mathlib `F.relativelyRepresentable f`)" },
+  { phrase := phrase!"stable under subobjects", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1595) [P])) a,
+    doc := "of a class of objects of a category (a subset): the source of a monomorphism into one of its objects is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderSubobjects`)" },
+  { phrase := phrase!"stable under quotients", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1596) [P])) a,
+    doc := "of a class of objects of a category (a subset): the target of an epimorphism from one of its objects is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderQuotients`)" },
+  { phrase := phrase!"stable under extensions", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1597) [P])) a,
+    doc := "of a class of objects of a category (a subset): the middle object of a short exact sequence whose ends are in it is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderExtensions`)" },
+  { phrase := phrase!"stable under kernels", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1598) [P])) a,
+    doc := "of a class of objects of a category with zero morphisms (a subset): the kernel of a morphism between two of its objects is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderKernels`)" },
+  { phrase := phrase!"stable under cokernels", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1599) [P])) a,
+    doc := "of a class of objects of a category with zero morphisms (a subset): the cokernel of a morphism between two of its objects is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderCokernels`)" },
+  { phrase := phrase!"containing a zero object", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1600) [P])) a,
+    doc := "of a class of objects of a category (a subset): one of its objects is a zero object (Mathlib `CategoryTheory.ObjectProperty.ContainsZero`)" },
+  { phrase := phrase!"stable under retracts", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1601) [P])) a,
+    doc := "of a class of objects of a category (a subset): a retract of one of its objects is in it (Mathlib `CategoryTheory.ObjectProperty.IsStableUnderRetracts`)" },
+  { phrase := phrase!"monoidal as a class of objects", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1602) [P])) a,
+    doc := "of a class of objects of a monoidal category (a subset): it contains the unit and the tensor product of two of its objects (Mathlib `CategoryTheory.ObjectProperty.IsMonoidal`)" },
+  { phrase := phrase!"strongly generating as a class of objects", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1603) [P])) a,
+    doc := "of a class of objects of a category (a subset): it is separating, and a monomorphism through which every morphism from one of its objects factors is an isomorphism (Mathlib `CategoryTheory.ObjectProperty.IsStrongGenerator`)" },
+  { phrase := phrase!"detecting as a class of objects", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1604) [P])) a,
+    doc := "of a class of objects of a category (a subset): a morphism `h` such that every morphism from one of its objects to the target of `h` factors uniquely through `h` is an isomorphism (Mathlib `CategoryTheory.ObjectProperty.IsDetecting`)" },
+  { phrase := phrase!"codetecting as a class of objects", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1605) [P])) a,
+    doc := "of a class of objects of a category (a subset): a morphism `h` such that every morphism from the source of `h` to one of its objects factors uniquely through `h` is an isomorphism (Mathlib `CategoryTheory.ObjectProperty.IsCodetecting`)" },
+  { phrase := phrase!"invertible modulo $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (SP) (fun _ => tt) fun a => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1608) [P])) f) a,
+    doc := "of a morphism of an abelian category and a class of objects `A` (a subset): `A` is a Serre class and its kernel and its cokernel are in it (Mathlib `CategoryTheory.ObjectProperty.isoModSerre A f`)" },
+  { phrase := phrase!"monic modulo $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (SP) (fun _ => tt) fun a => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1609) [P])) f) a,
+    doc := "of a morphism of an abelian category and a class of objects `A` (a subset): `A` is a Serre class and its kernel is in it (Mathlib `CategoryTheory.ObjectProperty.monoModSerre A f`)" },
+  { phrase := phrase!"epic modulo $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (SP) (fun _ => tt) fun a => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1610) [P])) f) a,
+    doc := "of a morphism of an abelian category and a class of objects `A` (a subset): `A` is a Serre class and its cokernel is in it (Mathlib `CategoryTheory.ObjectProperty.epiModSerre A f`)" },
+  { phrase := phrase!"local with respect to $v$", prenominal := false, ty := P,
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => lamT (P) (fun _ => tt) fun z => app (app (lift (.constAt (C0 + 1611) [P])) z) w,
+    doc := "of an object `Z` of a category and a class `W` of its morphisms: for every morphism `f : X ⟶ Y` of `W`, precomposition with `f` is a bijection from the morphisms `Y ⟶ Z` onto the morphisms `X ⟶ Z` (Mathlib `CategoryTheory.MorphismProperty.isLocal W Z`)" },
+  { phrase := phrase!"left orthogonal to $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (SP) (fun _ => tt) fun a => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1612) [P])) f) a,
+    doc := "of a morphism `f : X ⟶ Y` of a category and a class of objects (a subset): for every object `Z` in it, precomposition with `f` is a bijection from the morphisms `Y ⟶ Z` onto the morphisms `X ⟶ Z` (Mathlib `CategoryTheory.ObjectProperty.isLocal A f`)" },
+  { phrase := phrase!"right orthogonal to $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (SP) (fun _ => tt) fun a => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1613) [P])) f) a,
+    doc := "of a morphism `f : X ⟶ Y` of a category and a class of objects (a subset): for every object `W` in it, postcomposition with `f` is a bijection from the morphisms `W ⟶ X` onto the morphisms `W ⟶ Y` (Mathlib `CategoryTheory.ObjectProperty.isColocal A f`)" },
+  { phrase := phrase!"deterministic", prenominal := true, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1614) [P])) f,
+    doc := "of a morphism of a copy-discard category: it commutes with copying and discarding, a morphism of comonoids (Mathlib `CategoryTheory.Deterministic`)" },
+  { phrase := phrase!"jointly monic beside $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1615) [P])) f) g,
+    doc := "of two morphisms `p₁ : R ⟶ X₁` and `p₂ : R ⟶ X₂` of a category: two morphisms into `R` that agree after `p₁` and after `p₂` are equal (Mathlib `CategoryTheory.JointlyMono₂ p₁ p₂`)" },
+  { phrase := phrase!"with a right derived functor with respect to $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1619) [P, Q])) w) f,
+    doc := "of a functor `F : C ⥤ H` and a class `W` of morphisms of `C`: `F` has a left Kan extension along the localization functor of `C` at `W` (Mathlib `CategoryTheory.Functor.HasRightDerivedFunctor F W`)" },
+  { phrase := phrase!"with a left derived functor with respect to $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1620) [P, Q])) w) f,
+    doc := "of a functor `F : C ⥤ H` and a class `W` of morphisms of `C`: `F` has a right Kan extension along the localization functor of `C` at `W` (Mathlib `CategoryTheory.Functor.HasLeftDerivedFunctor F W`)" },
+  { phrase := phrase!"stable under finite products", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1623) [P])) a,
+    doc := "of a class of objects of a category (a subset): the product of finitely many of its objects is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts`)" },
+  { phrase := phrase!"stable under finite coproducts", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1624) [P])) a,
+    doc := "of a class of objects of a category (a subset): the coproduct of finitely many of its objects is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderFiniteCoproducts`)" },
+  { phrase := phrase!"stable under the shifts by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SQ) (fun _ => tt) fun m => lamT (SP) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 1625) [P, Q])) a) m,
+    doc := "of a class of objects of a shifted category over an additive monoid `M` (named as the whole set of its elements): the shift `X[a]` of one of its objects by every `a` is in it (Mathlib `CategoryTheory.ObjectProperty.IsStableUnderShift A M`)" },
+  { phrase := phrase!"stable under the shift by $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (Q) (fun _ => tt) fun x => lamT (SP) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 1626) [P, Q])) a) x,
+    doc := "of a class of objects of a shifted category over an additive monoid and an element `a` of it: the shift `X[a]` of one of its objects is in it (Mathlib `CategoryTheory.ObjectProperty.IsStableUnderShiftBy A a`)" },
+  { phrase := phrase!"compatible with the shifts by $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (SQ) (fun _ => tt) fun m => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1627) [P, Q])) w) m,
+    doc := "of a class of morphisms of a shifted category over an additive monoid `M` (named as the whole set of its elements): for every `a`, a morphism is in it exactly if its shift by `a` is (Mathlib `CategoryTheory.MorphismProperty.IsCompatibleWithShift W M`)" },
+  { phrase := phrase!"with a cone in $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (SP) (fun _ => tt) fun a => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1628) [P])) f) a,
+    doc := "of a morphism `f : X ⟶ Y` of a pretriangulated category and a class of objects (a subset): `f` is the first morphism of a distinguished triangle `X ⟶ Y ⟶ Z ⟶ X[1]` whose third object `Z` is in it (Mathlib `CategoryTheory.ObjectProperty.trW A f`)" }]
+def modsOZ11 : List Modifier := [
+  { phrase := phrase!"admitting pullbacks against $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1629) [P])) w) a0,
+    doc := "of two classes `W` and `V` of morphisms of a category: every morphism of `W` has a pullback along every morphism of `V` with the same target (Mathlib `CategoryTheory.MorphismProperty.HasPullbacksAgainst W V`)" },
+  { phrase := phrase!"admitting pushouts against $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1630) [P])) w) a0,
+    doc := "of two classes `W` and `V` of morphisms of a category: every morphism of `W` has a pushout along every morphism of `V` with the same source (Mathlib `CategoryTheory.MorphismProperty.HasPushoutsAgainst W V`)" },
+  { phrase := phrase!"stable under base changes against $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1631) [P])) w) a0,
+    doc := "of two classes `W` and `V` of morphisms of a category: a pullback of a morphism of `W` along a morphism of `V` with the same target is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderBaseChangeAgainst W V`)" },
+  { phrase := phrase!"stable under cobase changes against $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1632) [P])) w) a0,
+    doc := "of two classes `W` and `V` of morphisms of a category: a pushout of a morphism of `W` along a morphism of `V` with the same source is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderCobaseChangeAgainst W V`)" },
+  { phrase := phrase!"stable under base changes along $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1633) [P])) a0) w,
+    doc := "of a class `W` of morphisms of a category and a morphism `f`: a pullback along `f` of a morphism of `W` with the target of `f` is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderBaseChangeAlong W f`)" },
+  { phrase := phrase!"stable under cobase changes along $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1634) [P])) a0) w,
+    doc := "of a class `W` of morphisms of a category and a morphism `f`: a pushout along `f` of a morphism of `W` with the source of `f` is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderCobaseChangeAlong W f`)" },
+  { phrase := phrase!"admitting pullbacks along $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1635) [P])) a0) w,
+    doc := "of a class `W` of morphisms of a category and a morphism `f`: every morphism of `W` with the target of `f` has a pullback along `f` (Mathlib `CategoryTheory.MorphismProperty.HasPullbacksAlong W f`)" },
+  { phrase := phrase!"admitting pushouts along $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1636) [P])) a0) w,
+    doc := "of a class `W` of morphisms of a category and a morphism `f`: every morphism of `W` with the source of `f` has a pushout along `f` (Mathlib `CategoryTheory.MorphismProperty.HasPushoutsAlong W f`)" },
+  { phrase := phrase!"admitting arbitrary pullbacks", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1637) [P])) w,
+    doc := "of a class `W` of morphisms of a category: every morphism of `W` has a pullback with every morphism with the same target (Mathlib `CategoryTheory.MorphismProperty.HasPullbacks W`)" },
+  { phrase := phrase!"admitting arbitrary pushouts", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1638) [P])) w,
+    doc := "of a class `W` of morphisms of a category: every morphism of `W` has a pushout with every morphism with the same source (Mathlib `CategoryTheory.MorphismProperty.HasPushouts W`)" },
+  { phrase := phrase!"stable under colimits of shape $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (Q) ⟶ .prop),
+    pred := close <| lamT (SP) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (Q) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1639) [P, Q])) w) a0,
+    doc := "of a class `W` of morphisms of a category and a category `J` (named as the whole set of its objects): a morphism between colimits of two diagrams of shape `J` induced by a natural transformation whose components are in `W` is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderColimitsOfShape W J`)" },
+  { phrase := phrase!"stable under limits of shape $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (Q) ⟶ .prop),
+    pred := close <| lamT (SP) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4) (Q) ⟶ .prop) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 1640) [P, Q])) w) a0,
+    doc := "of a class `W` of morphisms of a category and a category `J` (named as the whole set of its objects): a morphism between limits of two diagrams of shape `J` induced by a natural transformation whose components are in `W` is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderLimitsOfShape W J`)" },
+  { phrase := phrase!"stable under small coproducts", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1641) [P])) w,
+    doc := "of a class `W` of morphisms of a category: a coproduct of a family of morphisms of `W` indexed by any set is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderCoproducts W`, at the universe of the sets of the article)" },
+  { phrase := phrase!"stable under finite products", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1642) [P])) w,
+    doc := "of a class `W` of morphisms of a category: a product of a finite family of morphisms of `W` is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderFiniteProducts W`)" },
+  { phrase := phrase!"stable under finite coproducts", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1643) [P])) w,
+    doc := "of a class `W` of morphisms of a category: a coproduct of a finite family of morphisms of `W` is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderFiniteCoproducts W`)" },
+  { phrase := phrase!"stable under filtered colimits", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1644) [P])) w,
+    doc := "of a class `W` of morphisms of a category: a morphism between colimits of two diagrams of a filtered shape induced by a natural transformation whose components are in `W` is in `W` (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderFilteredColimits W`, at the universe of the categories of the article)" },
+  { phrase := phrase!"universally in $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1651) [P])) f) w,
+    doc := "of a morphism `f` and a class `W` of morphisms of a category: every pullback of `f` along a morphism into its target is in `W` (Mathlib `CategoryTheory.MorphismProperty.universally W f`)" },
+  { phrase := phrase!"stable under taking limits of shape $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT SP (fun _ => tt) fun j => lamT SQ (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 1652) [P, Q])) a) j,
+    doc := "of a subset of a category (a class of objects) and a category `J` (named as the whole set of its objects): the point of a limit cone of a diagram of shape `J` with all its values in the subset is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape A J`)" },
+  { phrase := phrase!"stable under taking colimits of shape $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT SP (fun _ => tt) fun j => lamT SQ (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 1653) [P, Q])) a) j,
+    doc := "of a subset of a category (a class of objects) and a category `J` (named as the whole set of its objects): the point of a colimit cocone of a diagram of shape `J` with all its values in the subset is in it (Mathlib `CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape A J`)" },
+  { phrase := phrase!"coreflexively paired to $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1657) [P])) s) a0,
+    doc := "of two parallel morphisms: they have a common retraction, a morphism back whose composite after each of them is the identity of their source (Mathlib `CategoryTheory.IsCoreflexivePair f g`)" },
+  { phrase := phrase!"with a weak pullback with $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1658) [P])) s) a0,
+    doc := "of two morphisms with the same target: they have a weak pullback, a commutative square through which every other factors, not necessarily uniquely (Mathlib `CategoryTheory.Limits.HasWeakPullback f g`)" },
+  { phrase := phrase!"with a weak equalizer with $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1659) [P])) s) a0,
+    doc := "of two parallel morphisms: they have a weak equalizer, a fork through which every other factors, not necessarily uniquely (Mathlib `CategoryTheory.Limits.HasWeakEqualizer f g`)" },
+  { phrase := phrase!"with a weak kernel", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1660) [P])) s,
+    doc := "of a morphism in a category with zero morphisms: it has a weak kernel, a morphism into its source with zero composite through which every other such factors, not necessarily uniquely (Mathlib `CategoryTheory.Limits.HasWeakKernel f`)" },
+  { phrase := phrase!"pushout-admitting", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1661) [P])) s,
+    doc := "of a morphism: every morphism with the same source has a pushout with it (Mathlib `CategoryTheory.Limits.HasPushoutsAlong f`)" },
+  { phrase := phrase!"with a split equalizer with $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1662) [P])) s) a0,
+    doc := "of two parallel morphisms: they have a split equalizer, a morphism `e` into their source with retraction `r` and a morphism `t` back from their target with `f ≫ t = 𝟙`, `g ≫ t = r ≫ e` (Mathlib `CategoryTheory.HasSplitEqualizer f g`)" },
+  { phrase := phrase!"with a split coequalizer with $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1663) [P])) s) a0,
+    doc := "of two parallel morphisms: they have a split coequalizer, a morphism `π` out of their target with a section `s` and a morphism `t` into their source with `t ≫ f = 𝟙`, `t ≫ g = π ≫ s` (Mathlib `CategoryTheory.HasSplitCoequalizer f g`)" },
+  { phrase := phrase!"bicartesian-forming beside $v$ over $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a1 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a2 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun s => app (app (app (app (lift (.constAt (C0 + 1664) [P])) s) a0) a1) a2,
+    doc := "of four morphisms `h`, `k`, `f`, `g` that form a square `f ∘ h = g ∘ k`: the square is both a pullback and a pushout square (Mathlib `CategoryTheory.BicartesianSq h k f g`)" },
+  { phrase := phrase!"equifibered", prenominal := true, ty := cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))),
+    pred := close <| lamT (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1667) [P, Q])) a,
+    doc := "of a natural transformation between two functors from a category `J` to a category `C`: every naturality square is a pullback square (Mathlib `CategoryTheory.NatTrans.Equifibered α`)" },
+  { phrase := phrase!"coequifibered", prenominal := true, ty := cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))),
+    pred := close <| lamT (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)))) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1668) [P, Q])) a,
+    doc := "of a natural transformation between two functors from a category `J` to a category `C`: every naturality square is a pushout square (Mathlib `CategoryTheory.NatTrans.Coequifibered α`)" }]
+def modsQN11 : List Modifier := [
+  { phrase := phrase!"invariant under the action of $v$", prenominal := false, ty := cls (K0 + 19),
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1696) [P, Q])) s) a0,
+    doc := "of a measure on a measurable space with an action of a monoid `G`, named as the whole set of its elements: every measurable set has the measure of its preimage under `x ↦ g • x` for every `g` (Mathlib `MeasureTheory.SMulInvariantMeasure G X μ`)" },
+  { phrase := phrase!"invariant under the additive action of $v$", prenominal := false, ty := cls (K0 + 19),
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1697) [P, Q])) s) a0,
+    doc := "of a measure on a measurable space with an additive action of an additive monoid `G`, named as the whole set of its elements: every measurable set has the measure of its preimage under `x ↦ g +ᵥ x` for every `g` (Mathlib `MeasureTheory.VAddInvariantMeasure G X μ`)" },
+  { phrase := phrase!"ergodic under the action of $v$", prenominal := false, ty := cls (K0 + 19),
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1698) [P, Q])) s) a0,
+    doc := "of a measure on a measurable space with an action of a monoid `G`, named as the whole set of its elements: invariant under the action, and every measurable set that is almost invariant under each `x ↦ g • x` is null or conull (Mathlib `ErgodicSMul G X μ`)" },
+  { phrase := phrase!"ergodic under the additive action of $v$", prenominal := false, ty := cls (K0 + 19),
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1699) [P, Q])) s) a0,
+    doc := "of a measure on a measurable space with an additive action of an additive monoid `G`, named as the whole set of its elements: invariant under the action, and every measurable set that is almost invariant under each `x ↦ g +ᵥ x` is null or conull (Mathlib `ErgodicVAdd G X μ`)" },
+  { phrase := phrase!"fundamental for the action of $v$ under $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT (cls (K0 + 19)) (fun _ => tt) fun a1 => lamT (SP) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 1700) [P, Q])) s) a0) a1,
+    doc := "of a subset of a measurable space with an action of a group `G`, named as the whole set of its elements, and a measure: a fundamental domain, null-measurable, its translates cover almost every point and two different translates meet in a null set (Mathlib `MeasureTheory.IsFundamentalDomain G s μ`)" },
+  { phrase := phrase!"fundamental for the additive action of $v$ under $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT (cls (K0 + 19)) (fun _ => tt) fun a1 => lamT (SP) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 1701) [P, Q])) s) a0) a1,
+    doc := "of a subset of a measurable space with an additive action of an additive group `G`, named as the whole set of its elements, and a measure: a fundamental domain, null-measurable, its translates cover almost every point and two different translates meet in a null set (Mathlib `MeasureTheory.IsAddFundamentalDomain G s μ`)" },
+  { phrase := phrase!"with a fundamental domain for the action of $v$", prenominal := false, ty := cls (K0 + 19),
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1702) [P, Q])) s) a0,
+    doc := "of a measure on a measurable space with an action of a group `G`, named as the whole set of its elements: some subset is a fundamental domain of the action for the measure (Mathlib `MeasureTheory.HasFundamentalDomain G X μ`)" },
+  { phrase := phrase!"with a fundamental domain for the additive action of $v$", prenominal := false, ty := cls (K0 + 19),
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1703) [P, Q])) s) a0,
+    doc := "of a measure on a measurable space with an additive action of an additive group `G`, named as the whole set of its elements: some subset is a fundamental domain of the action for the measure (Mathlib `MeasureTheory.HasAddFundamentalDomain G X μ`)" },
+  { phrase := phrase!"gaussian", prenominal := true, ty := cls (K0 + 19),
+    pred := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1706) [P])) s,
+    doc := "of a measure on a real normed space with its Borel sets: a probability measure whose image under every continuous linear functional is a gaussian measure on the real line (Mathlib `ProbabilityTheory.IsGaussian μ`)" },
+  { phrase := phrase!"gaussian under $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun a0 => lamT (PQ) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1707) [P, Q])) s) a0,
+    doc := "of a map from a measurable space into a real normed space with its Borel sets and a measure on its domain: the image of the measure under the map is a gaussian measure (Mathlib `ProbabilityTheory.HasGaussianLaw f μ`)" },
+  { phrase := phrase!"jointly gaussian under $v$", prenominal := false, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT (cls (K0 + 19) Q) (fun _ => tt) fun a0 => lamT ((P ⟶ Q ⟶ .par 2)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1709) [P, Q, .par 2])) s) a0,
+    doc := "of a family `(X_t)` of maps from a measurable space into a real normed space with its Borel sets and a measure on that space: for every finite set of indices the map `ω ↦ (X_t ω)_t` has a gaussian law, a gaussian process (Mathlib `ProbabilityTheory.IsGaussianProcess X μ`)" },
+  { phrase := phrase!"with a law density under $v$ against $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun a0 => lamT (cls (K0 + 19) Q) (fun _ => tt) fun a1 => lamT (PQ) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 1715) [P, Q])) s) a0) a1,
+    doc := "of a map between measurable spaces, a measure `μ` on its domain and a measure `ν` on its codomain: the map is almost everywhere measurable and its law, the image of `μ`, has a Lebesgue decomposition with respect to `ν` and is absolutely continuous with respect to `ν`, so that it has a density (Mathlib `MeasureTheory.HasPDF f μ ν`)" },
+  { phrase := phrase!"uniformly distributed on $v$ under $v$ against $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT (cls (K0 + 19)) (fun _ => tt) fun a1 => lamT (cls (K0 + 19) Q) (fun _ => tt) fun a2 => lamT (PQ) (fun _ => tt) fun s => app (app (app (app (lift (.constAt (C0 + 1716) [P, Q])) s) a0) a1) a2,
+    doc := "of a map between measurable spaces, a subset `s` of its codomain, a measure `μ` on its domain and a measure `ν` on its codomain: the law of the map, the image of `μ`, is `ν` restricted to `s` and normalized, `ν(A ∩ s)/ν(s)` (Mathlib `MeasureTheory.pdf.IsUniform f s μ ν`)" },
+  { phrase := phrase!"with independent increments under $v$", prenominal := false, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT (cls (K0 + 19) Q) (fun _ => tt) fun a0 => lamT ((P ⟶ Q ⟶ .par 2)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1717) [P, Q, .par 2])) s) a0,
+    doc := "of a family `(X_t)` of maps from a measurable space into a measurable additive group, indexed by a preordered set, and a measure: for every increasing finite sequence `t_0 ≤ t_1 ≤ … ≤ t_n` of indices the increments `X_{t_{i+1}} - X_{t_i}` are independent (Mathlib `ProbabilityTheory.HasIndepIncrements X μ`)" },
+  { phrase := phrase!"of temperate growth", prenominal := false, ty := cls (K0 + 19),
+    pred := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1718) [P])) s,
+    doc := "of a measure on a normed group: for some natural number `n` the map `x ↦ (1 + ‖x‖)^(-n)` is integrable, a measure of polynomial growth (Mathlib `MeasureTheory.Measure.HasTemperateGrowth μ`)" },
+  { phrase := phrase!"inner regular on $v$ by $v$", prenominal := false, ty := cls (K0 + 19),
+    pred := close <| lamT ((SP ⟶ .prop)) (fun _ => tt) fun a0 => lamT ((SP ⟶ .prop)) (fun _ => tt) fun a1 => lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 1720) [P])) s) a0) a1,
+    doc := "of a measure and two sets `𝒬`, `𝒫` of subsets: the measure of every member of `𝒬` is the supremum of the measures of its subsets that are members of `𝒫` (Mathlib `MeasureTheory.Measure.InnerRegularWRT μ p q`)" },
+  { phrase := phrase!"conservative under $v$", prenominal := false, ty := (P ⟶ P),
+    pred := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun a0 => lamT ((P ⟶ P)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1722) [P])) s) a0,
+    doc := "of a map of a measurable space to itself and a measure: it is quasi-measure-preserving and almost every point of a measurable set of positive measure returns to the set infinitely often, Poincaré recurrence (Mathlib `MeasureTheory.Conservative f μ`)" },
+  { phrase := phrase!"measure-dense under $v$", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun a0 => lamT ((SP ⟶ .prop)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1723) [P])) s) a0,
+    doc := "of a set of subsets of a measurable space and a measure: its members are measurable, and every measurable set of finite measure is approximated by them, `μ(A ∆ B) < ε` for every `ε > 0` (Mathlib `MeasureTheory.Measure.MeasureDense μ 𝒜`)" },
+  { phrase := phrase!"separable", prenominal := true, ty := cls (K0 + 19),
+    pred := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1724) [P])) s,
+    doc := "of a measure: some countable set of measurable sets is measure-dense, every measurable set of finite measure is approximated by its members (Mathlib `MeasureTheory.IsSeparable μ`)" },
+  { phrase := phrase!"shortlex-smaller than $v$ under $v$", prenominal := false, ty := cls (K0 + 148),
+    pred := close <| lamT (cls (K0 + 148)) (fun _ => tt) fun a0 => lamT ((P ⟶ P ⟶ .prop)) (fun _ => tt) fun a1 => lamT (cls (K0 + 148)) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 1731) [P])) s) a0) a1,
+    doc := "of two lists and a relation on their entries: the first is shorter, or both have the same length and the first is smaller in the lexicographic order of the relation (Mathlib `List.Shortlex r l m`)" },
+  { phrase := phrase!"pairwise related by $v$", prenominal := false, ty := cls (K0 + 149),
+    pred := close <| lamT ((P ⟶ P ⟶ .prop)) (fun _ => tt) fun a0 => lamT (cls (K0 + 149)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1732) [P])) s) a0,
+    doc := "of a multiset and a relation on its elements: some list of its elements has every entry related to every later entry (Mathlib `Multiset.Pairwise r s`)" },
+  { phrase := phrase!"uniquely decodable", prenominal := true, ty := (cls (K0 + 148) ⟶ .prop),
+    pred := close <| lamT ((cls (K0 + 148) ⟶ .prop)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1733) [P])) s,
+    doc := "of a set of lists, the code words: two finite sequences of code words with the same concatenation are equal (Mathlib `InformationTheory.IsUniquelyDecodable S`)" },
+  { phrase := phrase!"prefix-free", prenominal := true, ty := (cls (K0 + 148) ⟶ .prop),
+    pred := close <| lamT ((cls (K0 + 148) ⟶ .prop)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1734) [P])) s,
+    doc := "of a set of lists, the code words: no member is a proper prefix of another (Mathlib `InformationTheory.IsPrefixFree S`)" },
+  { phrase := phrase!"dershowitz-manna-smaller than $v$", prenominal := false, ty := cls (K0 + 149),
+    pred := close <| lamT (cls (K0 + 149)) (fun _ => tt) fun a0 => lamT (cls (K0 + 149)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1736) [P])) s) a0,
+    doc := "of two multisets of elements of a preordered set: the second arises from the first by replacing a nonempty submultiset with a multiset of smaller elements, the Dershowitz-Manna order (Mathlib `Multiset.IsDershowitzMannaLT s t`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
+    pred := close <| lamT (.real) (fun _ => tt) fun n => lamT (cls (K0 + 151)) (fun _ => tt) fun k => app (app (lift (.constAt (C0 + 1544) [P])) k) n,
+    doc := "of a cochain complex and an integer `n`: the short complex of its differentials into and out of degree `n` is exact (Mathlib `K.ExactAt n`)" },
+  { phrase := phrase!"acyclic", prenominal := true, ty := cls (K0 + 151),
+    pred := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => app (lift (.constAt (C0 + 1545) [P])) k,
+    doc := "of a cochain complex: exact in every degree (Mathlib `HomologicalComplex.Acyclic`)" },
   { phrase := phrase!"exact before $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
     pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1518) [P])) f) g,
     doc := "of two composable morphisms `f\\colon X\\to Y` and `g\\colon Y\\to Z` of a category with zero morphisms: `g\\circ f = 0`, and the short complex `X\\to Y\\to Z` of them is exact (Mathlib `(ShortComplex.mk f g w).Exact`)" },
@@ -9369,7 +10043,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -9988,9 +10662,169 @@ def notionsT21 : List Notion := [
     doc := "of a vector of a real normed space and a family of vectors indexed by a finite index set that is a basis over the reals: the point of the lattice spanned by the family whose coordinates are the floors of those of the vector (Mathlib `ZSpan.floor`); `0` where the family is no basis" },
   { name := phrase!"basis parallelepiped of $v$", ty := PQ ⟶ SQ, value := .constAt (C0 + 1529) [P, Q],
     doc := "of a family of vectors of a real normed space indexed by a finite index set that is a basis over the reals: the sums `∑ tᵢ vᵢ` with all `tᵢ` in `[0, 1]`, a compact set with nonempty interior (Mathlib `Module.Basis.parallelepiped`); empty where the family is no basis" }]
+def notionsT31 : List Notion := [
+  { name := phrase!"chart at $v$", ty := P ⟶ PQ, value := close <| lamT (P) (fun _ => tt) fun x => app (kk (C0 + 1536)) x,
+    doc := "of a point of a charted space: the map of the preferred chart at the point, into the model space (Mathlib `chartAt`)" },
+  { name := phrase!"chart domain at $v$", ty := P ⟶ SP, value := close <| lamT (P) (fun _ => tt) fun x => app (kk (C0 + 1537)) x,
+    doc := "of a point of a charted space: the domain (source) of the preferred chart at the point, an open set containing it (Mathlib `(chartAt H x).source`)" },
+  { name := phrase!"chart image at $v$", ty := P ⟶ SQ, value := close <| lamT (P) (fun _ => tt) fun x => app (kk (C0 + 1538)) x,
+    doc := "of a point of a charted space: the image (target) of the preferred chart at the point, an open set of the model space (Mathlib `(chartAt H x).target`)" }]
+def notionsWZ11 : List Notion := [
+  { name := phrase!"image of $v$ under $v$", ty := (cls (K0 + 150)) ⟶ (PQ) ⟶ cls (K0 + 150) Q, value := close <| lamT (cls (K0 + 150)) (fun _ => tt) fun x0 => lamT (PQ) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1546) [P, Q])) x0) x1,
+    doc := "of a formal power series over a commutative ring `R` and a ring homomorphism `f : R → S`: the formal power series whose coefficients are the images under `f` of those of the given one (Mathlib `PowerSeries.map f g`); `0` where `f` is no ring homomorphism" },
+  { name := phrase!"standard character modulo $v$ at $v$", ty := (.real) ⟶ (.real) ⟶ C, value := close <| lamT (.real) (fun _ => tt) fun x0 => lamT (.real) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1549) [])) x0) x1,
+    doc := "of a natural number `n ≥ 1` and an integer `j`: `exp(2πij/n)`, the value at the class of `j` of the standard additive character of the integers modulo `n` (Mathlib `ZMod.stdAddChar`; `ZMod.toCircle` is the same value on the unit circle); `1` for `n = 0`; at real numbers, the ones of their floors" },
+  { name := phrase!"indexed standard character of $v$ modulo $v$ at $v$", ty := (.real) ⟶ (.real) ⟶ (.real) ⟶ C, value := close <| lamT (.real) (fun _ => tt) fun x0 => lamT (.real) (fun _ => tt) fun x1 => lamT (.real) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 1550) [])) x0) x1) x2,
+    doc := "of integers `x`, `y` and a natural number `n ≥ 1`: `exp(2πixy/n)`, the value at the class of `y` of the character of the integers modulo `n` of index `x` (Mathlib `AddChar.zmod n x`, a point of the unit circle); `1` for `n = 0`; at real numbers, the ones of their floors" },
+  { name := phrase!"mahler measure of $v$ under $v$", ty := (POL) ⟶ ((P ⟶ C)) ⟶ .real, value := close <| lamT (POL) (fun _ => tt) fun x0 => lamT ((P ⟶ C)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1551) [P])) x0) x1,
+    doc := "of a polynomial over a commutative ring `A` and a ring homomorphism `f : A → ℂ`: the Mahler measure of the image of the polynomial under `f` (Mathlib `Polynomial.mapMahlerMeasure p f`); `0` where `f` is no ring homomorphism" },
+  { name := phrase!"relative derived set of $v$", ty := (SP) ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1558) [P])) x0,
+    doc := "of a subset `A` of a topological space: its accumulation points that lie in `A`, the derived set of `A` intersected with `A` (Mathlib `relDerivedSet A`)" }]
+def notionsVZ11 : List Notion := [
+  { name := phrase!"class of weak equivalences of $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1569) [P])) s,
+    doc := "of a category with the structure of a model category (named as the set of its objects): the class of its weak equivalences (Mathlib `HomotopicalAlgebra.weakEquivalences C`)" },
+  { name := phrase!"class of fibrations of $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1570) [P])) s,
+    doc := "of a category with the structure of a model category (named as the set of its objects): the class of its fibrations (Mathlib `HomotopicalAlgebra.fibrations C`)" },
+  { name := phrase!"class of cofibrations of $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1571) [P])) s,
+    doc := "of a category with the structure of a model category (named as the set of its objects): the class of its cofibrations (Mathlib `HomotopicalAlgebra.cofibrations C`)" },
+  { name := phrase!"class of trivial fibrations of $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1572) [P])) s,
+    doc := "of a category with the structure of a model category (named as the set of its objects): the morphisms that are fibrations and weak equivalences (Mathlib `HomotopicalAlgebra.trivialFibrations C`)" },
+  { name := phrase!"class of trivial cofibrations of $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1573) [P])) s,
+    doc := "of a category with the structure of a model category (named as the set of its objects): the morphisms that are cofibrations and weak equivalences (Mathlib `HomotopicalAlgebra.trivialCofibrations C`)" },
+  { name := phrase!"class of cofibrant objects of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1574) [P])) s,
+    doc := "of a category with cofibrations or fibrations and an initial or terminal object (named as the set of its objects): the objects whose morphism from the initial object is a cofibration (Mathlib `HomotopicalAlgebra.cofibrantObjects C`)" },
+  { name := phrase!"class of fibrant objects of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1575) [P])) s,
+    doc := "of a category with cofibrations or fibrations and an initial or terminal object (named as the set of its objects): the objects whose morphism to the terminal object is a fibration (Mathlib `HomotopicalAlgebra.fibrantObjects C`)" },
+  { name := phrase!"class of bifibrant objects of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1576) [P])) s,
+    doc := "of a category with cofibrations or fibrations and an initial or terminal object (named as the set of its objects): the objects that are cofibrant and fibrant (Mathlib `HomotopicalAlgebra.bifibrantObjects C`)" },
+  { name := phrase!"class of injective objects of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1577) [P])) s,
+    doc := "of a category (named as the set of its objects): its injective objects (Mathlib `CategoryTheory.isInjective C`)" },
+  { name := phrase!"class of projective objects of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1578) [P])) s,
+    doc := "of a category (named as the set of its objects): its projective objects (Mathlib `CategoryTheory.isProjective C`)" },
+  { name := phrase!"retract closure of $v$", ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1590) [P])) w,
+    doc := "of a class of morphisms of a category: the morphisms that are retracts, as arrows, of one of its morphisms (Mathlib `CategoryTheory.MorphismProperty.retracts`)" },
+  { name := phrase!"image class of $v$ under $v$", ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (cls (SegA4.K0 + 4) (Q) ⟶ .prop), value := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1591) [P, Q])) w) f,
+    doc := "of a class of morphisms of a category `C` and a functor `F : C ⥤ D`: the morphisms of `D` isomorphic, as arrows, to the image under `F` of one of its morphisms (Mathlib `CategoryTheory.MorphismProperty.map`)" },
+  { name := phrase!"image class of $v$ under $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ SQ, value := close <| lamT (SP) (fun _ => tt) fun a => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1592) [P, Q])) a) f,
+    doc := "of a class of objects of a category `C` (a subset) and a functor `F : C ⥤ D`: the objects of `D` isomorphic to the image under `F` of one of its objects, its essential image (Mathlib `CategoryTheory.ObjectProperty.map`)" },
+  { name := phrase!"retract closure of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1606) [P])) a,
+    doc := "of a class of objects of a category (a subset): the objects that are retracts of one of its objects (Mathlib `CategoryTheory.ObjectProperty.retractClosure`)" },
+  { name := phrase!"coimage-image comparison of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := .constAt (C0 + 1616) [P],
+    doc := "of a morphism of an abelian category: the canonical morphism from its abelian coimage to its abelian image, an isomorphism (Mathlib `CategoryTheory.Abelian.coimageImageComparison f`)" },
+  { name := phrase!"abelian image inclusion of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := .constAt (C0 + 1617) [P],
+    doc := "of a morphism of an abelian category: the inclusion of its abelian image, the kernel of its cokernel projection, into its target (Mathlib `CategoryTheory.Abelian.image.ι f`)" },
+  { name := phrase!"abelian coimage projection of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := .constAt (C0 + 1618) [P],
+    doc := "of a morphism of an abelian category: the projection of its source onto its abelian coimage, the cokernel of its kernel inclusion (Mathlib `CategoryTheory.Abelian.coimage.π f`)" },
+  { name := phrase!"class of identities of $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1621) [P])) s,
+    doc := "of a category (named as the set of its objects): the class of its identity morphisms (Mathlib `CategoryTheory.MorphismProperty.identities C`)" }]
+def notionsOZ11 : List Notion := [
+  { name := phrase!"class of pushouts of $v$", ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1645) [P])) w,
+    doc := "of a class `W` of morphisms of a category: the morphisms that are a pushout of a morphism of `W` along some morphism (Mathlib `CategoryTheory.MorphismProperty.pushouts W`)" },
+  { name := phrase!"class of pullbacks of $v$", ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1646) [P])) w,
+    doc := "of a class `W` of morphisms of a category: the morphisms that are a pullback of a morphism of `W` along some morphism (Mathlib `CategoryTheory.MorphismProperty.pullbacks W`)" },
+  { name := phrase!"class of coproducts of $v$", ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1647) [P])) w,
+    doc := "of a class `W` of morphisms of a category: the morphisms isomorphic to a coproduct of a family of morphisms of `W` indexed by some set (Mathlib `CategoryTheory.MorphismProperty.coproducts W`, at the universe of the sets of the article)" },
+  { name := phrase!"pullback-diagonal class of $v$", ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (cls (SegA4.K0 + 4) (P) ⟶ .prop) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1648) [P])) w,
+    doc := "of a class `W` of morphisms of a category with pullbacks: the morphisms `f` whose diagonal, the morphism from the source of `f` to its pullback with itself, is in `W` (Mathlib `CategoryTheory.MorphismProperty.diagonal W`)" },
+  { name := phrase!"class of regular epimorphisms of $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun x => app (lift (.constAt (C0 + 1649) [P])) x,
+    doc := "of a category: the class of its regular epimorphisms (Mathlib `CategoryTheory.MorphismProperty.regularEpi C`)" },
+  { name := phrase!"class of regular monomorphisms of $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun x => app (lift (.constAt (C0 + 1650) [P])) x,
+    doc := "of a category: the class of its regular monomorphisms (Mathlib `CategoryTheory.MorphismProperty.regularMono C`)" },
+  { name := phrase!"biproduct projection of $v$ at $v$", ty := PQ ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1669) [P, Q],
+    doc := "of a finite family of objects of a category with zero morphisms and finite biproducts and an index: the projection of the biproduct of the members onto the member at the index (Mathlib `CategoryTheory.Limits.biproduct.π F i`)" },
+  { name := phrase!"biproduct inclusion of $v$ at $v$", ty := PQ ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1670) [P, Q],
+    doc := "of a finite family of objects of a category with zero morphisms and finite biproducts and an index: the inclusion of the member at the index into the biproduct of the members (Mathlib `CategoryTheory.Limits.biproduct.ι F i`)" },
+  { name := phrase!"coproduct codiagonal of $v$", ty := P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1671) [P],
+    doc := "of an object of a category with binary coproducts: the morphism from its coproduct with itself with both components the identity (Mathlib `CategoryTheory.Limits.codiag X`)" },
+  { name := phrase!"pushout codiagonal of $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1672) [P],
+    doc := "of a morphism in a category with pushouts: the morphism from its pushout with itself with both components the identity of its target (Mathlib `CategoryTheory.Limits.pushout.codiagonal f`)" },
+  { name := phrase!"weak pullback of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ P, value := .constAt (C0 + 1673) [P],
+    doc := "of two morphisms with the same target in a category with weak pullbacks: the chosen weak pullback object (Mathlib `CategoryTheory.Limits.weakPullback f g`)" },
+  { name := phrase!"first weak pullback projection of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1674) [P],
+    doc := "of two morphisms with the same target in a category with weak pullbacks: the projection of their chosen weak pullback to the source of the first (Mathlib `CategoryTheory.Limits.weakPullback.fst f g`)" },
+  { name := phrase!"second weak pullback projection of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1675) [P],
+    doc := "of two morphisms with the same target in a category with weak pullbacks: the projection of their chosen weak pullback to the source of the second (Mathlib `CategoryTheory.Limits.weakPullback.snd f g`)" },
+  { name := phrase!"weak equalizer object of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ P, value := .constAt (C0 + 1676) [P],
+    doc := "of two parallel morphisms in a category with weak equalizers: the chosen weak equalizer object (Mathlib `CategoryTheory.Limits.weakEqualizer f g`)" },
+  { name := phrase!"weak equalizer inclusion of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1677) [P],
+    doc := "of two parallel morphisms in a category with weak equalizers: the morphism from their chosen weak equalizer into their source (Mathlib `CategoryTheory.Limits.weakEqualizer.ι f g`)" },
+  { name := phrase!"weak kernel of $v$", ty := cls (SegA4.K0 + 4) ⟶ P, value := .constAt (C0 + 1678) [P],
+    doc := "of a morphism in a category with zero morphisms and weak kernels: the chosen weak kernel object (Mathlib `CategoryTheory.Limits.weakKernel f`)" },
+  { name := phrase!"weak kernel inclusion of $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1679) [P],
+    doc := "of a morphism in a category with zero morphisms and weak kernels: the morphism from its chosen weak kernel into its source (Mathlib `CategoryTheory.Limits.weakKernel.ι f`)" },
+  { name := phrase!"coproduct braiding of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1680) [P],
+    doc := "of two objects of a category with binary coproducts: the morphism `X ⨿ Y ⟶ Y ⨿ X` that swaps the summands, an isomorphism (Mathlib `(CategoryTheory.Limits.coprod.braiding X Y).hom`)" },
+  { name := phrase!"biproduct braiding of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1681) [P],
+    doc := "of two objects of a category with zero morphisms and binary biproducts: the morphism `X ⊞ Y ⟶ Y ⊞ X` that swaps the summands, an isomorphism (Mathlib `(CategoryTheory.Limits.biprod.braiding X Y).hom`)" },
+  { name := phrase!"product associator of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1682) [P],
+    doc := "of three objects of a category with binary products: the morphism `(X ⨯ Y) ⨯ Z ⟶ X ⨯ (Y ⨯ Z)` of the associativity isomorphism (Mathlib `(CategoryTheory.Limits.prod.associator X Y Z).hom`)" },
+  { name := phrase!"coproduct associator of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1683) [P],
+    doc := "of three objects of a category with binary coproducts: the morphism `(X ⨿ Y) ⨿ Z ⟶ X ⨿ (Y ⨿ Z)` of the associativity isomorphism (Mathlib `(CategoryTheory.Limits.coprod.associator X Y Z).hom`)" },
+  { name := phrase!"biproduct associator of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1684) [P],
+    doc := "of three objects of a category with zero morphisms and binary biproducts: the morphism `(X ⊞ Y) ⊞ Z ⟶ X ⊞ (Y ⊞ Z)` of the associativity isomorphism (Mathlib `(CategoryTheory.Limits.biprod.associator X Y Z).hom`)" },
+  { name := phrase!"product left unitor of $v$", ty := P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1685) [P],
+    doc := "of an object of a category with finite products: the projection `⊤ ⨯ X ⟶ X` of its product with the terminal object, an isomorphism (Mathlib `(CategoryTheory.Limits.prod.leftUnitor X).hom`)" },
+  { name := phrase!"product right unitor of $v$", ty := P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1686) [P],
+    doc := "of an object of a category with finite products: the projection `X ⨯ ⊤ ⟶ X` of its product with the terminal object, an isomorphism (Mathlib `(CategoryTheory.Limits.prod.rightUnitor X).hom`)" },
+  { name := phrase!"coproduct left unitor of $v$", ty := P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1687) [P],
+    doc := "of an object of a category with finite coproducts: the morphism `⊥ ⨿ X ⟶ X` from its coproduct with the initial object, an isomorphism (Mathlib `(CategoryTheory.Limits.coprod.leftUnitor X).hom`)" },
+  { name := phrase!"coproduct right unitor of $v$", ty := P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1688) [P],
+    doc := "of an object of a category with finite coproducts: the morphism `X ⨿ ⊥ ⟶ X` from its coproduct with the initial object, an isomorphism (Mathlib `(CategoryTheory.Limits.coprod.rightUnitor X).hom`)" },
+  { name := phrase!"pullback associator of $v$, $v$, $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1689) [P],
+    doc := "of four morphisms `f₁ : X₁ ⟶ Y₁`, `f₂ : X₂ ⟶ Y₁`, `f₃ : X₂ ⟶ Y₂`, `f₄ : X₃ ⟶ Y₂` in a category with pullbacks: the morphism from the pullback of `f₄` and `snd ≫ f₃` (with `snd` the second projection of the pullback of `f₁` and `f₂`) to the pullback of `f₁` and `fst ≫ f₂` (with `fst` the first projection of the pullback of `f₃` and `f₄`), both the limit of the zigzag, an isomorphism (Mathlib `(CategoryTheory.Limits.pullbackAssoc f₁ f₂ f₃ f₄).hom`)" },
+  { name := phrase!"pushout associator of $v$, $v$, $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1690) [P],
+    doc := "of four morphisms `g₁ : Z₁ ⟶ X₁`, `g₂ : Z₁ ⟶ X₂`, `g₃ : Z₂ ⟶ X₂`, `g₄ : Z₂ ⟶ X₃` in a category with pushouts: the morphism between the two iterated pushouts of the zigzag, both its colimit, an isomorphism (Mathlib `(CategoryTheory.Limits.pushoutAssoc g₁ g₂ g₃ g₄).hom`)" },
+  { name := phrase!"left pullback pasting morphism of $v$, $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1691) [P],
+    doc := "of three morphisms `f : X ⟶ Z`, `g : Y ⟶ Z`, `g' : W ⟶ Y` in a category with pullbacks: the morphism from the pullback of the second projection of the pullback of `f` and `g` along `g'` to the pullback of `f` and `g' ≫ g` given by pasting the two pullback squares, an isomorphism (Mathlib `(CategoryTheory.Limits.pullbackLeftPullbackSndIso f g g').hom`)" },
+  { name := phrase!"right pullback pasting morphism of $v$, $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1692) [P],
+    doc := "of three morphisms `f : X ⟶ Z`, `g : Y ⟶ Z`, `f' : W ⟶ X` in a category with pullbacks: the morphism from the pullback of `f'` and the first projection of the pullback of `f` and `g` to the pullback of `f' ≫ f` and `g` given by pasting the two pullback squares, an isomorphism (Mathlib `(CategoryTheory.Limits.pullbackRightPullbackFstIso f g f').hom`)" },
+  { name := phrase!"left pushout pasting morphism of $v$, $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1693) [P],
+    doc := "of three morphisms `f : X ⟶ Y`, `g : X ⟶ Z`, `g' : Z ⟶ W` in a category with pushouts: the morphism from the pushout of the second inclusion of the pushout of `f` and `g` along `g'` to the pushout of `f` and `g ≫ g'` given by pasting the two pushout squares, an isomorphism (Mathlib `(CategoryTheory.Limits.pushoutLeftPushoutInrIso f g g').hom`)" },
+  { name := phrase!"right pushout pasting morphism of $v$, $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1694) [P],
+    doc := "of three morphisms `f : X ⟶ Y`, `g : X ⟶ Z`, `f' : Y ⟶ W` in a category with pushouts: the morphism from the pushout of `f'` and the first inclusion of the pushout of `f` and `g` to the pushout of `f ≫ f'` and `g` given by pasting the two pushout squares, an isomorphism (Mathlib `(CategoryTheory.Limits.pushoutRightPushoutInlIso f g f').hom`)" }]
+def notionsQN11 : List Notion := [
+  { name := phrase!"mixture of $v$ under $v$", ty := (P ⟶ cls (K0 + 19) Q) ⟶ cls (K0 + 19) ⟶ cls (K0 + 19) Q, value := .constAt (C0 + 1695) [P, Q],
+    doc := "of a family `κ` of measures on `Y` indexed by a measurable space `X` and a measure `μ` on `X`: the measure `A ↦ ∫ κ_x(A) dμ(x)` on `Y`; the zero measure where `x ↦ κ_x` is not almost everywhere measurable for `μ` (Mathlib `μ.bind κ`, the join of the image measure)" },
+  { name := phrase!"characteristic function of the measure $v$ at $v$", ty := cls (K0 + 19) ⟶ P ⟶ C, value := close <| lamT (cls (K0 + 19)) (fun m => app (lift (.constAt (C0 + 1704) [P])) m) fun m => lamT P (fun _ => tt) fun t => app (app (lift (.constAt (C0 + 1705) [P])) m) t,
+    doms := [dom1 (cls (K0 + 19)) (fun m => app (lift (.constAt (C0 + 1704) [P])) m), none],
+    doc := "of a finite measure on a real inner product space and a point `t`: the complex number `∫ exp(i⟪x, t⟫) dμ(x)`, the integral of a bounded continuous function; defined where the measure is finite, which is where the integrand is integrable (Mathlib `MeasureTheory.charFun μ t`)" },
+  { name := phrase!"standard gaussian measure on $v$", ty := SP ⟶ cls (K0 + 19), value := .constAt (C0 + 1708) [P],
+    doc := "of a finite-dimensional real inner product space with its Borel sets, named as the whole set of its elements: the image of the product of standard gaussian measures on the real line under the coordinates of an orthonormal basis, which does not depend on the basis (Mathlib `ProbabilityTheory.stdGaussian E`)" },
+  { name := phrase!"exponential integrability set of $v$ under $v$", ty := (P ⟶ .real) ⟶ cls (K0 + 19) ⟶ (.real ⟶ .prop), value := .constAt (C0 + 1710) [P],
+    doc := "of a real map on a measurable space and a measure: the set of the real numbers `t` for which `x ↦ exp(t f(x))` is integrable, the interval on which the moment generating function is finite (Mathlib `ProbabilityTheory.integrableExpSet f μ`)" },
+  { name := phrase!"complex moment generating function of $v$ under $v$ at $v$", ty := (P ⟶ .real) ⟶ cls (K0 + 19) ⟶ C ⟶ C, value := close <| lamT (P ⟶ .real) (fun _ => tt) fun f => lamT (cls (K0 + 19)) (fun _ => tt) fun m => lamT C (fun z => app (app (app (lift (.constAt (C0 + 1711) [P])) f) m) z) fun z => app (app (app (lift (.constAt (C0 + 1712) [P])) f) m) z,
+    doms := [none, none, dom3 C (fun f m z => app (app (app (lift (.constAt (C0 + 1711) [P])) f) m) z)],
+    doc := "of a real map on a measurable space, a measure and a complex number `z`: the integral `∫ exp(z f(x)) dμ(x)`; defined where `x ↦ exp(z f(x))` is integrable (Mathlib `ProbabilityTheory.complexMGF f μ z`)" },
+  { name := phrase!"moment of $v$ of order $v$ under $v$", ty := (P ⟶ .real) ⟶ .real ⟶ cls (K0 + 19) ⟶ .real, value := close <| lamT (P ⟶ .real) (fun _ => tt) fun f => lamT .real (fun _ => tt) fun p => lamT (cls (K0 + 19)) (fun m => app (app (app (lift (.constAt (C0 + 1713) [P])) f) p) m) fun m => app (app (app (lift (.constAt (C0 + 1714) [P])) f) p) m,
+    doms := [none, none, dom3 (cls (K0 + 19)) (fun f p m => app (app (app (lift (.constAt (C0 + 1713) [P])) f) p) m)],
+    doc := "of a real map on a measurable space, a natural number `p` and a measure: the integral `∫ f(x)^p dμ(x)`; defined where `p` is a natural number and `f^p` is integrable (Mathlib `ProbabilityTheory.moment f p μ`)" },
+  { name := phrase!"temperate growth exponent of $v$", ty := cls (K0 + 19) ⟶ .real, value := .constAt (C0 + 1719) [P],
+    doc := "of a measure on a normed group of temperate growth: a chosen natural number `n` for which `x ↦ (1 + ‖x‖)^(-n)` is integrable; `0` for a measure that is not of temperate growth (Mathlib `MeasureTheory.Measure.integrablePower μ`)" },
+  { name := phrase!"support of $v$", ty := cls (K0 + 19) ⟶ SP, value := .constAt (C0 + 1721) [P],
+    doc := "of a measure on a topological measurable space: the points all of whose neighbourhoods have positive measure (Mathlib `MeasureTheory.Measure.support μ`)" },
+  { name := phrase!"chosen finite equivalent of $v$", ty := cls (K0 + 19) ⟶ cls (K0 + 19), value := .constAt (C0 + 1725) [P],
+    doc := "of an s-finite measure: a chosen finite measure with the same null sets, a probability measure unless the measure is zero; the zero measure where the measure is not s-finite (Mathlib `MeasureTheory.Measure.toFinite μ`)" },
+  { name := phrase!"finite summand of $v$ at $v$", ty := cls (K0 + 19) ⟶ .real ⟶ cls (K0 + 19), value := .constAt (C0 + 1726) [P],
+    doc := "of an s-finite measure and a natural number `n`: the `n`th member of a chosen sequence of finite measures whose sum is the measure; the zero measure where the measure is not s-finite (Mathlib `MeasureTheory.sfiniteSeq μ n`)" },
+  { name := phrase!"relative sigma-finite set of $v$ against $v$", ty := cls (K0 + 19) ⟶ cls (K0 + 19) ⟶ SP, value := .constAt (C0 + 1727) [P],
+    doc := "of two measures: a chosen measurable set on which the first measure is sigma-finite and which is maximal for this up to null sets of the second measure; the empty set where the second measure is not sigma-finite (Mathlib `MeasureTheory.Measure.sigmaFiniteSetWRT μ ν`)" },
+  { name := phrase!"chosen haar measure on $v$", ty := SP ⟶ cls (K0 + 19), value := .constAt (C0 + 1728) [P],
+    doc := "of a locally compact topological group with its Borel sets, named as the whole set of its elements: a chosen left Haar measure (Mathlib `MeasureTheory.Measure.haar`)" },
+  { name := phrase!"increasing list of the elements of $v$", ty := cls (K0 + 149) ⟶ cls (K0 + 148), value := .constAt (C0 + 1729) [P],
+    doc := "of a multiset of elements of a totally ordered set: its elements in increasing order, each as often as in the multiset (Mathlib `Multiset.sort s (· ≤ ·)`)" },
+  { name := phrase!"listing of $v$", ty := cls (K0 + 149) ⟶ cls (K0 + 148), value := .constAt (C0 + 1730) [P],
+    doc := "of a multiset: a list of its elements, each as often as in the multiset, in an order chosen once (Mathlib `Multiset.toList`)" },
+  { name := phrase!"reversed list of the first $v$ terms of $v$", ty := .real ⟶ (.real ⟶ P) ⟶ cls (K0 + 148), value := .constAt (C0 + 1735) [P],
+    doc := "of a natural number `n` and a sequence `x`: the list `[x_{n-1}, …, x_1, x_0]` (Mathlib `PiNat.res x n`)" },
+  { name := phrase!"multinomial coefficient of the list $v$", ty := cls (K0 + 148) .real ⟶ .real, value := .constAt (C0 + 1737) [],
+    doc := "of a list `l` of natural numbers: `(l_1 + ⋯ + l_k)! / (l_1! ⋯ l_k!)`; an entry that is not a natural number counts as its integer part, and as `0` where it is negative (Mathlib `List.multinomial` of the entries rounded down)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
+  { name := phrase!"object of $v$ in degree $v$", ty := cls (K0 + 151) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => lamT (.real) (fun _ => tt) fun n => app (app (lift (.constAt (C0 + 1542) [P])) k) n,
+    doc := "of a cochain complex and an integer `n`: the object of the complex in degree `n` (Mathlib `K.X n`)" },
+  { name := phrase!"differential of $v$ in degree $v$", ty := cls (K0 + 151) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => lamT (.real) (fun _ => tt) fun n => app (app (lift (.constAt (C0 + 1543) [P])) k) n,
+    doc := "of a cochain complex and an integer `n`: its morphism from the object in degree `n` to the object in degree `n+1` (Mathlib `K.d n (n+1)`)" },
   { name := phrase!"absolute norm of $v$", ty := SP ⟶ .real, value := .constAt (C0 + 1364) [P],
     doc := "of an ideal `I` of an infinite Dedekind domain `S`: the number of elements of `S/I`, `0` where it is infinite (Mathlib `Ideal.absNorm`, of the ideal that the set generates)" },
   { name := phrase!"lagrange interpolation polynomial of $v$ with nodes $v$ over the finite set $v$", ty := PQ ⟶ PQ ⟶ SP ⟶ cls 180 Q, value := .constAt (C0 + 1366) [P, Q],
@@ -10927,7 +11761,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51
+] ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11
 -- «SegA: notations»
 def methods : List Method := [
   { ty := cls (K0 + 149), op := .add, const := C0 + 1238, doc := "`s+t` of two multisets: the multiplicities add (Mathlib `s + t`)" },

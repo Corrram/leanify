@@ -1296,13 +1296,26 @@ Not read: `$g^{\mathrm{op}}$ is exact before $f^{\mathrm{op}}$`: the opposite of
 without that structure (`Doc.newOpposite` gives it the classes of a category alone; Mathlib has
 `hasZeroMorphismsOpposite`), so the words about zero morphisms are not read of it.
 
-Designed, not done (step 7, second part):
-- complexes (`HomologicalComplex V c`, `CochainComplex C ℤ`, `ChainComplex C ℕ`, `ComplexShape`): a sort built
-  from the category, as the functors are from two (`Let $K$ be a cochain complex in $C$.`, a class
-  `UCochainComplexOf C := CochainComplex C ℤ` with a constant of the role `built class` for the category of
-  complexes, whose morphisms are the chain maps); its objects `K^n` (`K.X n`) and differentials (`K.d n (n+1)`)
-  need integer indices in the translator (an index read as a real number with an integrality guard, stated at
-  `ℤ`); `exact at $n$` is `K.ExactAt n`, `(K.sc n).Exact` with the short complexes above.
+Read now, checkpoint 5 (tests/GapCatU8):
+- Cochain complexes of a category with zero morphisms: `Let $K$ be a cochain complex in $C$.` binds `K :
+  CochainComplex C ℤ` (`UCochainComplexOf C`, a class of one type as `List X`, with the noun `cochain complex in
+  $C$`); `the object of $K$ in degree $n$` is `K.X n`, `the differential of $K$ in degree $n$` is `K.d n (n+1)`,
+  `$K$ is exact in degree $n$` is `K.ExactAt n`, `acyclic` is `HomologicalComplex.Acyclic`. The index is a number of
+  the article, an integer where a sentence says so (`Let $n\in\mathbb{Z}$`, `isInt n`), and the meaning takes its
+  floor, `K.X ⌊n⌋` (`noncomputable`), as `Polynomial.coeff` is read at `⌊n⌋₊`: no change of the translator. The
+  differentials in degrees `n` and `n+1` compose in Lean (`K.X ⌊n+1⌋` is the end of the one and the start of the
+  other).
+
+Not done (step 7, rest):
+- `the differential of $K$ in degree $n$ is exact before the differential of $K$ in degree $n+1$`: a notion's value in
+  words is no argument `$v$` of a modifier (the sentence is not read); its Lean side holds, the exactness of `K` in
+  degree `n+1` (`HomologicalComplex.exactAt_iff'`).
+- chain complexes (`ChainComplex C ℕ`): their differential in degree `n` goes to degree `n-1`, and `K.X ⌊n+1-1⌋₊` is
+  not `K.X ⌊n⌋₊` by definition, so the differentials in two degrees do not compose as said; a differential into
+  degree `n`, `K.d (n+1) n`, would.
+- the morphisms of complexes (chain maps): the category of complexes is a class of the sort, which `Elab.ensureBuiltSort`
+  reads only of sorts built from two types (the functors); for a sort of one type, `ensureBuiltSort` and the role
+  `built class` would take `.tapp (.tcon k) a`.
 
 
 # Wave 1, batch Z, checkpoint 2 (2026-12-09): the rest of the substructure, member and filter rows with 10 or more uses
@@ -1550,3 +1563,31 @@ the ring); the dual basis (the coordinate functions); bases of products and of s
 Not read (diagnosed, not done): the bases of a given construction (`Pi.basisFun`, `Module.Basis.ofVectorSpace`,
 `gramSchmidtOrthonormalBasis`, eigenvector bases), the Haar measure of a basis, the flag of a basis indexed by `Fin n`,
 the linear extension `Module.Basis.constr` (four types), the Galois correspondence into the order dual of the subgroups.
+
+
+# Wave 3, batch T checkpoint 3 (2026-12-09): the partial bijection device
+
+`scripts/mathlib_gap.py` has the kind `partial bijection` (`PartialEquiv PartialHomeomorph OpenPartialHomeomorph`) in
+`DEVICES`. Read now (tests/GapNewDevT4):
+- A partial bijection is said by its map with its source and target and by its existence (it is not unique: the
+  inverse outside the target is free): `$f$ is a partial bijection from $A$ onto $B$` (`PartialEquiv`), `a partial
+  homeomorphism from $A$ onto $B$` (between open sets, `OpenPartialHomeomorph`), `a bicontinuous partial bijection from
+  $A$ onto $B$` (`PartialHomeomorph`, the sets need not be open); with its inverse map, then unique: `$g$ is an inverse
+  to $f$ as a partial bijection (a partial homeomorphism, a bicontinuous partial bijection) from $A$ onto $B$` (`symm`,
+  `invFun`); `$D$ is matched with $C$ by the partial bijection (the partial homeomorphism) $f$ from $A$ onto $B$`
+  (`IsImage`).
+- The chart at a point of a charted space by its map, domain and image: `the chart at $x$`, `the chart domain at $x$`,
+  `the chart image at $x$` (`chartAt`), `$\varphi$ is an atlas chart from $U$ onto $V$` (`atlas`).
+
+Skipped: partial bijections made from others (the composite `trans`, the restriction `restr`, `subtypeRestr`, products,
+piecewise, the identity `refl`, `ofSet`) or from a bijection, embedding or injective map with the same map
+(`Equiv.toPartialEquiv`, `Homeomorph.toOpenPartialHomeomorph`, `Set.BijOn.toPartialEquiv`), the inclusion of a subset
+(`Set.partialHomeomorphSubtypeCoe`), known functions as partial homeomorphisms (`Real.expPartialHomeomorph`, …), the
+chosen local inverses of the inverse function theorem, `EqOnSource`, and Lean plumbing (simp projections, `ctorIdx`, the
+fields of `ChartedSpace`).
+
+Not read (diagnosed, not done): the concrete partial homeomorphisms of geometry (`polarCoord`, `Complex.polarCoord`,
+`stereographic`, `OpenPartialHomeomorph.univUnitBall`, `univBall`, `unitBallBall`), the coordinate changes of manifolds
+with corners (`ModelWithCorners.extendCoordChange`), `OpenPartialHomeomorph.lift_openEmbedding`,
+`Manifold.IsLocalSourceTargetProperty`, `FiberwiseLinear.openPartialHomeomorph`, `Circle.argPartialEquiv`,
+`Unitary.openPartialHomeomorph`.

@@ -894,7 +894,7 @@ theorem {ns}.Audit.built : Leanify.compileArticle {ns}.vocab {ns}.source = some 
 
 #print axioms {ns}.Audit.built
 "
-  let code ← inTerminal #["env", "lean", file.toString]
+  let code ← inTerminal #["lean", file.toString]
   if code == 0 then
     IO.println s!"The kernel evaluated the compiler on {path}: {ns}.doc is its compilation (theorem {ns}.Audit.built)."
   else IO.eprintln s!"leanify audit: the kernel did not confirm the compilation of {path}"

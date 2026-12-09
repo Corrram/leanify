@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, 2026-12-09, batch QN checkpoint 1): the Giry monad, invariant and ergodic measures of group actions, fundamental domains, characteristic functions, gaussian measures and processes, moments, densities, chosen measures (finite equivalents, summands of s-finite measures, Haar), and lists and multisets (sorting, shortlex order, codes).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said with measures, lists and multisets, batch QN}
+
+\begin{lemma}\label{qninnerregularwrt}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. Let $\mathcal{A}$ be a set of subsets of $X$ and let $\mathcal{B}$ be a set of subsets of $X$. If $\mu$ is inner regular on $\mathcal{B}$ by $\mathcal{A}$, then $\mu$ is inner regular on $\mathcal{B}$ by $\mathcal{A}$.
+\end{lemma}
+
+\begin{lemma}\label{qnmeasuresupport}
+Let $X$ be a Borel space, let $\mu$ be a measure on $X$ and let $A$ be the support of $\mu$. Then $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{qnconservative}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. Let $f\colon X\to X$ be a map. If $f$ is conservative under $\mu$, then $f$ is conservative under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{qnmeasuredense}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. Let $\mathcal{A}$ be a set of subsets of $X$. If $\mathcal{A}$ is measure-dense under $\mu$, then $\mathcal{A}$ is measure-dense under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{qnisseparable}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. If $\mu$ is separable, then $\mu$ is separable.
+\end{lemma}
+
+\begin{lemma}\label{qntofinite}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. Then the chosen finite equivalent of $\mu$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{qnsfiniteseq}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. Let $n\ge0$ be an integer. Then the finite summand of $\mu$ at $n$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{qnsigmafinitesetwrt}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. Let $\nu$ be a measure on $X$ and let $A$ be the relative sigma-finite set of $\mu$ against $\nu$. Then $A\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{qnhaar}
+Let $G$ be a locally compact Borel topological group. Then the chosen haar measure on $G$ is haar.
+\end{lemma}
+
+\begin{lemma}\label{qnmultisetsort}
+Let $X$ be a totally ordered set and let $s$ be a multiset of elements of $X$. Then the length of the increasing list of the elements of $s$ equals the cardinality of $s$.
+\end{lemma}
+
+\begin{lemma}\label{qnmultisettolist}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Then the length of the listing of $s$ equals the cardinality of $s$.
+\end{lemma}
+
+\begin{lemma}\label{qnshortlex}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $l$ and $m$ be lists of elements of $X$. If the length of $l$ is less than the length of $m$, then $l$ is shortlex-smaller than $m$ under $R$.
+\end{lemma}
+
+\begin{lemma}\label{qnmultisetpairwise}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $s$ be a multiset of elements of $X$. If $s$ is pairwise related by $R$, then $s$ is pairwise related by $R$.
+\end{lemma}
+
+\begin{lemma}\label{qnprefixfree}
+Let $X$ be a set and let $S$ be a set of lists of elements of $X$. If $S$ is prefix-free, then $S$ is prefix-free.
+\end{lemma}
+
+\begin{lemma}\label{qnuniquelydecodable}
+Let $X$ be a set and let $S$ be a set of lists of elements of $X$. If $S$ is uniquely decodable, then $S$ is uniquely decodable.
+\end{lemma}
+
+\begin{lemma}\label{qnpinatres}
+Let $X$ be a set, let $(x_k)_{k\ge0}$ be a sequence in $X$ and let $n\ge0$ be an integer. Then the length of the reversed list of the first $n$ terms of $x$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{qndershowitzmanna}
+Let $X$ be a preordered set and let $s$ and $t$ be multisets of elements of $X$. If $s$ is dershowitz-manna-smaller than $t$, then $s$ is dershowitz-manna-smaller than $t$.
+\end{lemma}
+
+\begin{lemma}\label{qnlistmultinomial}
+Let $L$ be a list of natural numbers and let $c$ be the multinomial coefficient of the list $L$. Then $c\ge1$.
+\end{lemma}
+
+\end{document}

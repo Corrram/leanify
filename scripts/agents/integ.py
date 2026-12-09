@@ -28,7 +28,20 @@ def pre(ck):
             sh(f'patch -p1 --no-backup-if-mismatch --dry-run -s < {f}')
             sh(f'patch -p1 --no-backup-if-mismatch -s < {f}')
     env = dict(os.environ, LEANIFY_ROOT=ROOT)
-    sh('python3 ' + one(ck, r'gen\d*\.py'), cwd=ck, env=env)
+    sh(f'"{sys.executable}" ' + one(ck, r'gen\d*\.py'), cwd=ck, env=env)
+    lf()
+
+
+def lf():
+    """A generator run on Windows may write CRLF; the repository is LF."""
+    def git(*a):
+        return subprocess.run(['git'] + list(a), cwd=ROOT, capture_output=True, text=True).stdout.split()
+    for n in git('diff', '--name-only') + git('ls-files', '--others', '--exclude-standard'):
+        f = os.path.join(ROOT, n)
+        if os.path.isfile(f):
+            b = open(f, 'rb').read()
+            if b'\r\n' in b:
+                open(f, 'wb').write(b.replace(b'\r\n', b'\n'))
 
 
 def one(ck, pat):
@@ -109,7 +122,8 @@ def marks(ck):
 
 def post(ck):
     env = dict(os.environ, LEANIFY_ROOT=ROOT)
-    sh('python3 ' + one(ck, r'articles\d*\.py'), cwd=ck, env=env)
+    sh(f'"{sys.executable}" ' + one(ck, r'articles\d*\.py'), cwd=ck, env=env)
+    lf()
     for p in glob.glob(os.path.join(ck, 'proofs', '*.Proofs.lean')):
         name = os.path.basename(p)[:-len('.Proofs.lean')]
         d = os.path.join(ROOT, 'tests', name)

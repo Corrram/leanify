@@ -76,6 +76,11 @@ READABLE |= {"MeasureTheory.Measure", "Quiver.Hom"}
 # transformations between two functors are the morphisms of the category of functors.
 READABLE |= {"CategoryTheory.Functor", "Opposite", "CategoryTheory.NatTrans"}
 
+# Cochain complexes of a category with zero morphisms (2026-12-09): `Let $K$ be a cochain complex in $C$.`
+# (`CochainComplex C ℤ`, a `HomologicalComplex` of the shape `ComplexShape.up ℤ`), its object and differential in
+# degree `n` (`K.X n`, `K.d n (n+1)`; the index is a number of the article, an integer where a sentence says so).
+READABLE |= {"CochainComplex", "HomologicalComplex"}
+
 # Sorts built from types (wave 3, batch S): classes of the field `types` used as type
 # constructors, as `polynomial` is: `a list of elements of $X$` (`List X`), `a multiset of
 # elements of $X$` (`Multiset X`), `a formal power series over $R$` (`PowerSeries R`); a list
@@ -135,6 +140,12 @@ DEVICES = {
     # synonym are the identity, and what is carried along a synonym is the same map or set on values (Lean plumbing,
     # skipped with that reason))
     "synonym": "MulOpposite AddOpposite Multiplicative Additive OrderDual Lex ULift",
+    # (a partial bijection `e : PartialEquiv α β` (`PartialHomeomorph`, `OpenPartialHomeomorph`) is NOT determined by
+    # its map, its inverse outside the target is free: it is said by its map with its source and target and by its
+    # existence, `∃ e, ⇑e = f ∧ e.source = s ∧ e.target = t` (`$f$ is a partial bijection from $s$ onto $t$`, `a partial
+    # homeomorphism`), with its inverse map where a sentence names it (`$g$ is an inverse to $f$ as a partial bijection
+    # from $s$ onto $t$`, unique then); a value of the type, the chart at a point, by its map, domain and image)
+    "partial bijection": "PartialEquiv PartialHomeomorph OpenPartialHomeomorph",
     # (a class of morphisms `W : MorphismProperty C`: the set of its morphisms with their ends, `Set (Σ X Y, X ⟶
     # Y)`, through which Mathlib's is said (`UMorphismPropertyOf W`), `$f\in W$` of a morphism; a class of objects
     # `P : ObjectProperty C`: a subset of the category, `fun X => X ∈ A`)
@@ -149,6 +160,8 @@ DEVICES = {
     # `Σ X Y, X ⟶ Y`), an object of `Over X` (`Under X`) by its morphism into (out of) `X`)
     "short complex": "CategoryTheory.ShortComplex",
     "arrow": "CategoryTheory.Arrow CategoryTheory.Over CategoryTheory.Under",
+    # (the shape of a complex: `ComplexShape.up ℤ`, which the noun `cochain complex` fixes)
+    "complex shape": "ComplexShape",
 }
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 

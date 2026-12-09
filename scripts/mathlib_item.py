@@ -53,6 +53,7 @@ import re
 import collections
 import time
 import random
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -352,7 +353,7 @@ def cmd_gate(a):
     if a.fast or a.quick:
         print("(--fast/--quick: stage 5, the other readings, not run)")
         return 0
-    ok, out = stage("5 readings   (ci.sh checks)", ["bash", "scripts/ci.sh", "checks"], show=30)
+    ok, out = stage("5 readings   (ci.sh checks)", [shutil.which("bash") or "bash", "scripts/ci.sh", "checks"], show=30)
     if ok:
         for l in out.splitlines():
             if "readings unchanged" in l:

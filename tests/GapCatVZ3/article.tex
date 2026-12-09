@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, batch VZ, checkpoint 1) said through the categories, functors and classes of batch U: short complexes said by their two morphisms (homology, cycles, opcycles up to isomorphism), classes of morphisms and of objects of model categories, Serre classes and closure properties of classes of objects, relations of classes of morphisms (factorization systems, descent, cancellation), local objects and morphisms, shifts, and morphisms of abelian categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory rows, batch VZ}
+
+\begin{lemma}\label{serreclosedunderextensions}
+Let $C$ be an abelian category and let $A$ be a serre class of $C$. Then $A$ is stable under extensions.
+\end{lemma}
+
+\begin{lemma}\label{closedunderkernels}
+Let $C$ be a category with zero morphisms and let $A$ be a subset of $C$ stable under kernels. Then $A$ is stable under kernels.
+\end{lemma}
+
+\begin{lemma}\label{closedundercokernels}
+Let $C$ be a category with zero morphisms and let $A$ be a subset of $C$ stable under cokernels. Then $A$ is stable under cokernels.
+\end{lemma}
+
+\begin{lemma}\label{containszero}
+Let $C$ be a category and let $A$ be a subset of $C$ containing a zero object. Then $A$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{serrezero}
+Let $C$ be an abelian category and let $A$ be a serre class of $C$. Then $A$ is containing a zero object.
+\end{lemma}
+
+\begin{lemma}\label{objretracts}
+Let $C$ be a category and let $A$ be a subset of $C$ stable under retracts. Then $A$ is isomorphism-closed.
+\end{lemma}
+
+\begin{lemma}\label{objmonoidal}
+Let $C$ be a monoidal category and let $A$ be a subset of $C$. If $A$ is monoidal as a class of objects, then $A$ is monoidal as a class of objects.
+\end{lemma}
+
+\begin{lemma}\label{stronggen}
+Let $C$ be a category and let $A$ be a subset of $C$. If $A$ is strongly generating as a class of objects, then $A$ is separating as a class of objects.
+\end{lemma}
+
+\begin{lemma}\label{detecting}
+Let $C$ be a category with equalizers and let $A$ be a subset of $C$. If $A$ is detecting as a class of objects, then $A$ is separating as a class of objects.
+\end{lemma}
+
+\begin{lemma}\label{codetecting}
+Let $C$ be a category with coequalizers and let $A$ be a subset of $C$. If $A$ is codetecting as a class of objects, then $A$ is coseparating as a class of objects.
+\end{lemma}
+
+\begin{lemma}\label{objretractclosure}
+Let $C$ be a category, let $A$ be a subset of $C$ and let $X\in A$. Then $X$ lies in the retract closure of $A$.
+\end{lemma}
+
+\begin{lemma}\label{trisub}
+Let $C$ be a pretriangulated preadditive category with zero object and let $A$ be a triangulated subcategory of $C$. Then $A$ is containing a zero object.
+\end{lemma}
+
+\begin{lemma}\label{isomodserre}
+Let $C$ be an abelian category, let $A$ be a serre class of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then $f$ is invertible modulo $A$.
+\end{lemma}
+
+\begin{lemma}\label{monomodserre}
+Let $C$ be an abelian category, let $A$ be a serre class of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a monomorphism, then $f$ is monic modulo $A$.
+\end{lemma}
+
+\begin{lemma}\label{epimodserre}
+Let $C$ be an abelian category, let $A$ be a serre class of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is an epimorphism, then $f$ is epic modulo $A$.
+\end{lemma}
+
+\begin{lemma}\label{islocal}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$ and let $Z\in C$. If $Z$ is local with respect to $W$, then $Z$ is local with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{leftorth}
+Let $C$ be a category, let $A$ be a subset of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be an isomorphism. Then $f$ is left orthogonal to $A$.
+\end{lemma}
+
+\begin{lemma}\label{rightorth}
+Let $C$ be a category, let $A$ be a subset of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be an isomorphism. Then $f$ is right orthogonal to $A$.
+\end{lemma}
+
+\end{document}

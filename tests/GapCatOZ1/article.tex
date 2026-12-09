@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OZ, checkpoint 1): classes of morphisms stable under base change, cobase change, limits and colimits, pullbacks and pushouts along and against a class, normal and strong monomorphisms and epimorphisms, split and weak equalizers, weak pullbacks and kernels, van Kampen and universal colimits, equifibered transformations, biproduct projections and inclusions, and the associators, unitors and braidings of products, coproducts, biproducts, pullbacks and pushouts.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of morphisms, weak limits and canonical isomorphisms, batch OZ}
+
+\begin{lemma}\label{ozhaspbagainst}
+Let $C$ be a category with pullbacks and let $W$ and $V$ be classes of morphisms of $C$. Then $W$ is admitting pullbacks against $V$.
+\end{lemma}
+
+\begin{lemma}\label{ozhaspoagainst}
+Let $C$ be a category with pushouts and let $W$ and $V$ be classes of morphisms of $C$. Then $W$ is admitting pushouts against $V$.
+\end{lemma}
+
+\begin{lemma}\label{ozsbcagainst}
+Let $C$ be a category and let $W$ and $V$ be classes of morphisms of $C$. If $W$ is stable under base change, then $W$ is stable under base changes against $V$.
+\end{lemma}
+
+\begin{lemma}\label{ozscbcagainst}
+Let $C$ be a category and let $W$ and $V$ be classes of morphisms of $C$. If $W$ is stable under cobase change, then $W$ is stable under cobase changes against $V$.
+\end{lemma}
+
+\begin{lemma}\label{ozsbcalong}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $W$ is stable under base change, then $W$ is stable under base changes along $f$.
+\end{lemma}
+
+\begin{lemma}\label{ozscbcalong}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $W$ is stable under cobase change, then $W$ is stable under cobase changes along $f$.
+\end{lemma}
+
+\begin{lemma}\label{ozhaspbalong}
+Let $C$ be a category with pullbacks, let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $W$ is admitting pullbacks along $f$.
+\end{lemma}
+
+\begin{lemma}\label{ozhaspoalong}
+Let $C$ be a category with pushouts, let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $W$ is admitting pushouts along $f$.
+\end{lemma}
+
+\begin{lemma}\label{ozhaspb}
+Let $C$ be a category with pullbacks and let $W$ be a class of morphisms of $C$. Then $W$ is admitting arbitrary pullbacks.
+\end{lemma}
+
+\begin{lemma}\label{ozhaspo}
+Let $C$ be a category with pushouts and let $W$ be a class of morphisms of $C$. Then $W$ is admitting arbitrary pushouts.
+\end{lemma}
+
+\begin{lemma}\label{ozscolimshape}
+Let $C$ and $J$ be categories and let $F\colon J\to C$ be a functor. Then the class of isomorphisms of $C$ is stable under colimits of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{ozslimshape}
+Let $C$ and $J$ be categories, let $F\colon J\to C$ be a functor and let $W$ be a class of morphisms of $C$. If $W$ is stable under limits of shape $J$, then $W$ is stable under limits of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{ozscoprod}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$. If $W$ is stable under small coproducts, then $W$ is stable under finite coproducts.
+\end{lemma}
+
+\begin{lemma}\label{ozisocoprod}
+Let $C$ be a category. Then the class of isomorphisms of $C$ is stable under small coproducts.
+\end{lemma}
+
+\begin{lemma}\label{ozsfinprod}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$. If $W$ is stable under finite products, then $W$ is stable under finite products.
+\end{lemma}
+
+\begin{lemma}\label{ozsfincoprod}
+Let $C$ be a category. Then the class of isomorphisms of $C$ is stable under finite coproducts.
+\end{lemma}
+
+\begin{lemma}\label{ozsfiltcolim}
+Let $C$ be a category, let $J$ be a filtered category, let $F\colon J\to C$ be a functor and let $W$ be a class of morphisms of $C$. If $W$ is stable under filtered colimits, then $W$ is stable under colimits of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{ozpushouts}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f\in W$, then $f$ lies in the class of pushouts of $W$.
+\end{lemma}
+
+\end{document}

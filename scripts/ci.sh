@@ -18,6 +18,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 LEANIFY=.lake/build/bin/leanify
+[ -f "$LEANIFY.exe" ] && LEANIFY=$LEANIFY.exe  # (Python starts it only with its extension on Windows)
 PYTHON=${PYTHON:-python3}
 TMP=${RUNNER_TEMP:-$(mktemp -d)}
 

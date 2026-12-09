@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about cochain complexes of a category with zero morphisms (`Let $K$ be a cochain complex in $C$.`, `CochainComplex C ℤ`): the object and the differential in degree `n` (`K.X n`, `K.d n (n+1)`), exactness in a degree (`K.ExactAt n`) and acyclicity.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cochain complexes as a reader capability (batch U)}
+
+\begin{lemma}\label{acyclicexact}
+Let $C$ be a category with zero morphisms, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If $K$ is acyclic, then $K$ is exact in degree $n$.
+\end{lemma}
+
+\begin{lemma}\label{zeroexact}
+Let $C$ be a category with zero morphisms, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If the object of $K$ in degree $n$ is a zero object, then $K$ is exact in degree $n$.
+\end{lemma}
+
+\begin{lemma}\label{diffmono}
+Let $C$ be a category with zero morphisms, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If the object of $K$ in degree $n$ is a zero object, then the differential of $K$ in degree $n$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{diffepi}
+Let $C$ be a category with zero morphisms, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If the object of $K$ in degree $n+1$ is a zero object, then the differential of $K$ in degree $n$ is an epimorphism.
+\end{lemma}
+
+\end{document}
