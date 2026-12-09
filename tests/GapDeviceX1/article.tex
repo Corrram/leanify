@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations with an argument or a result of a bundled map type (`M →* N`, `M →+ N`, `R →+* S`, `A →ₐ[R] B`, `M →ₗ[R] N`, `E →L[K] F`, `C(X, Y)`, `ℕ →o ℕ`), said of the maps of the article: a predicate holds of the bundled map with these values, a value is taken at it (with a default stated where there is none), a bundled result is its map.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bundled maps said as maps, batch X}
+
+\begin{lemma}\label{addmonoidhom}
+Let $M$ and $N$ be additive monoids and let $f\colon M\to N$ be an additive monoid homomorphism. Then $f(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{addgrouphom}
+Let $M$ and $N$ be additive abelian groups and let $f\colon M\to N$ be a homomorphism of additive groups. Then $f(-x)=-f(x)$ for every $x\in M$.
+\end{lemma}
+
+\begin{lemma}\label{rclikere}
+Let $K$ be an rclike field and let $z\in K$. Let $a$ be the real part of $z$. If $z=0$, then $a=0$.
+\end{lemma}
+
+\begin{lemma}\label{rclikeim}
+Let $K$ be an rclike field and let $z\in K$. Let $b$ be the imaginary part of $z$. If $z=0$, then $b=0$.
+\end{lemma}
+
+\begin{lemma}\label{aeval}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $p$ and $q$ be polynomials over $R$ and let $x\in A$. Let $u$ be the value of $p$ at $x$, let $v$ be the value of $q$ at $x$ and let $w$ be the value of $p+q$ at $x$. Then $w=u+v$.
+\end{lemma}
+
+\begin{lemma}\label{lineardet}
+Let $K$ be a field, let $V$ be a vector space over $K$ and let $T\colon V\to V$ be a linear map. Let $S\colon V\to V$ be a linear map. Then the determinant of $S\circ T$ equals the determinant of $S$ times the determinant of $T$.
+\end{lemma}
+
+\begin{lemma}\label{lineartrace}
+Let $K$ be a field, let $V$ be a vector space over $K$ and let $T\colon V\to V$ be a linear map. Let $t$ be the trace of $T$. Then $t=t$.
+\end{lemma}
+
+\begin{lemma}\label{ringhomfinite}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is finite, then $f$ is of finite type.
+\end{lemma}
+
+\begin{lemma}\label{ringhomintegral}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is finite, then $f$ is integral.
+\end{lemma}
+
+\begin{lemma}\label{ringhomfinpres}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is of finite presentation, then $f$ is of finite type.
+\end{lemma}
+
+\begin{lemma}\label{ringhomessfintype}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is of finite type, then $f$ is essentially of finite type.
+\end{lemma}
+
+\begin{lemma}\label{ringhomsmooth}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is smooth, then $f$ is formally smooth.
+\end{lemma}
+
+\begin{lemma}\label{ringhomstalks}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is surjective, then $f$ is surjective on stalks.
+\end{lemma}
+
+\begin{lemma}\label{ringhomflat}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is flat, then $f$ is flat.
+\end{lemma}
+
+\begin{lemma}\label{hasfderivat}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $f\colon E\to F$ be a map, let $T\colon E\to F$ be a continuous linear map and let $x\in E$. If $f$ is with Fréchet derivative $T$ at $x$, then $f$ is differentiable at $x$.
+\end{lemma}
+
+\begin{lemma}\label{hasfderivwithinat}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $f\colon E\to F$ be a map, let $T\colon E\to F$ be a continuous linear map and let $x\in E$. Let $A\subseteq E$. If $f$ is with Fréchet derivative $T$ at $x$, then $f$ is with Fréchet derivative $T$ at $x$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{hasstrictfderivat}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $f\colon E\to F$ be a map, let $T\colon E\to F$ be a continuous linear map and let $x\in E$. If $f$ is with strict Fréchet derivative $T$ at $x$, then $f$ is with Fréchet derivative $T$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{fderivwithin}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $f\colon E\to F$ be a map, let $A\subseteq E$ and let $x\in E$. Let $T$ be the Fréchet derivative of $f$ within $A$ at $x$. Then $T$ is a continuous linear map.
+\end{lemma}
+
+\end{document}

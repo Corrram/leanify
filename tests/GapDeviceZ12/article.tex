@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{localizationmk}
+Let $R$ be a commutative ring, let $S$ be a commutative algebra over $R$, let $M$ be a submonoid of $R$ with localization $S$, let $x\in R$ and let $y\in M$. Let $z$ be the localized fraction of $x$ by $y$ in $S$ at $M$. Then $z=z$.
+\end{lemma}
+
+\begin{lemma}\label{lineardisjoint}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$ and let $M,N\subseteq A$. If $M$ is linearly disjoint from $N$ over $R$, then $M$ is linearly disjoint from $N$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{minimalprime}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$ and let $P\subseteq R$. If $P$ is minimal prime over $I$, then $P$ is prime as an ideal.
+\end{lemma}
+
+\begin{lemma}\label{maximalrealsubfield}
+Let $K$ be a field. Then $1$ lies in the maximal real subfield of $K$.
+\end{lemma}
+
+\begin{lemma}\label{tendstounifonfilter}
+Let $I$ and $X$ be sets, let $Y$ be a uniform space, let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $g\colon X\to Y$ be a map, let $\mathcal{F}$ be a filter on $I$ and let $\mathcal{G}$ be a filter on $X$. If $f$ is uniformly convergent to $g$ along $\mathcal{F}$ on the filter $\mathcal{G}$, then $f$ is uniformly convergent to $g$ along $\mathcal{F}$ on the filter $\mathcal{G}$.
+\end{lemma}
+
+\begin{lemma}\label{unifcauchyonfilter}
+Let $I$ and $X$ be sets, let $Y$ be a uniform space, let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $\mathcal{F}$ be a filter on $I$ and let $\mathcal{G}$ be a filter on $X$. If $f$ is uniformly cauchy along $\mathcal{F}$ on the filter $\mathcal{G}$, then $f$ is uniformly cauchy along $\mathcal{F}$ on the filter $\mathcal{G}$.
+\end{lemma}
+
+\begin{lemma}\label{superpolydecay}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$ and let $f,k\colon X\to\mathbb{R}$ be maps. If $f$ is superpolynomially decaying relative to $k$ along $\mathcal{F}$, then $f$ is superpolynomially decaying relative to $k$ along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{conductor}
+Let $R$ be a commutative ring, let $S$ be a commutative algebra over $R$ and let $x\in S$. Then $0$ lies in the conductor of $x$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{isfractional}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$, let $S$ be a submonoid of $R$ and let $I\subseteq A$. If $I$ is fractional with respect to $S$, then $I$ is fractional with respect to $S$.
+\end{lemma}
+
+\begin{lemma}\label{subgroupissubnormal}
+Let $G$ be a group and let $H$ be a normal subgroup of $G$. Then $H$ is subnormal.
+\end{lemma}
+
+\begin{lemma}\label{addsubgroupissubnormal}
+Let $G$ be an additive group and let $H$ be an additive subgroup of $G$. If $H$ is normal, then $H$ is subnormal.
+\end{lemma}
+
+\begin{lemma}\label{contentideal}
+Let $R$ be a commutative ring and let $f$ be a polynomial over $R$. Then $0$ lies in the content ideal of $f$.
+\end{lemma}
+
+\begin{lemma}\label{distinguished}
+Let $R$ be a commutative ring, let $f$ be a polynomial over $R$ and let $P$ be an ideal of $R$. If $f$ is distinguished at $P$, then $f$ is weakly eisenstein at $P$.
+\end{lemma}
+
+\begin{lemma}\label{pnilradical}
+Let $R$ be a commutative ring and let $p\ge0$ be an integer. Let $I$ be the $p$-nilradical of $R$. Then $0\in I$.
+\end{lemma}
+
+\begin{lemma}\label{doublystochastic}
+Let $R$ be an ordered semiring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is doubly stochastic, then $A$ is row stochastic.
+\end{lemma}
+
+\begin{lemma}\label{colstochastic}
+Let $R$ be an ordered semiring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is doubly stochastic, then $A$ is column stochastic.
+\end{lemma}
+
+\begin{lemma}\label{addlocalizationmap}
+Let $M$ and $N$ be additive commutative monoids, let $S$ be an additive submonoid of $M$ and let $f\colon M\to N$ be a map. If $f$ is additively localizing at $S$, then $f$ is additively localizing at $S$.
+\end{lemma}
+
+\begin{lemma}\label{perfectclosure}
+Let $K$ be a field and let $L$ be an extension of $K$. Then $1$ lies in the relative perfect closure of $K$ in $L$.
+\end{lemma}
+
+\end{document}

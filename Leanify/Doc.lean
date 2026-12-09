@@ -5211,36 +5211,51 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   -- (letters that are no types of the article): the noun with the two as its complements,
   -- the guards of the indexed sort (`withsource $X$ withtarget $Y$`, words of the nouns of
   -- morphisms alone)
-  let sigAt : Option (Nat × Codes × Codes × Codes) := (List.range np.length).findSome? fun k =>
-    match (np[k]? : Option Chunk) with
-    | some (.m [.id f, c, .id x, a, .id y]) =>
-      let colon := c == MTok.sym 58 || c == MTok.cmd w!"colon"
-      let arrow := a == MTok.cmd w!"to" || a == MTok.cmd w!"rightarrow"
-      -- (objects: variables of the article that are elements of a type of it)
-      let isObj (n : Codes) : Bool :=
-        ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && (match b.ty with | .tvar _ => true | _ => false)) ||
-        (match Elab.lookupLocal outer n with | some (_, .tvar _) => true | _ => false)
-      -- (or objects of a sort that is a category of the vocabulary, functors `F\colon C\to D`
-      -- of whose sort the vocabulary has a noun with the guards: `$\alpha\colon F\to G$`)
-      let guarded (t : Ty) : Bool := match t with
-        | .tapp _ _ => st0.vocab.nouns.any fun nn => match nn.arg with
-          | some (ws, at_, _) => at_ == t && ws == [w!"withsource"]
-          | none => false
-        | _ => false
-      let isSortObj (n : Codes) : Bool :=
-        ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && guarded b.ty) ||
-        (match Elab.lookupLocal outer n with | some (_, t) => guarded t | _ => false)
-      if colon && arrow && ((isObj x && isObj y) || (isSortObj x && isSortObj y)) then some (k, f, x, y) else none
+  -- (a letter of the signature: a Latin one, or a Greek one, `$\alpha\colon F\to G$`)
+  let tokName (t : MTok) : Option Codes := match t with
+    | .id n => some n
+    | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none
     | _ => none
-  if let some (k, f, x, y) := sigAt then
-    let plain := np.take k ++ [Chunk.m [.id f]] ++ np.drop (k + 1)
-    -- (`a monomorphism $f\colon X\to Y$`: a morphism from `X` to `Y`, of which the noun is said)
+  let sigAt : Option (Nat × MTok × MTok × MTok) := (List.range np.length).findSome? fun k =>
+    match (np[k]? : Option Chunk) with
+    | some (.m [ft, c, xt, a, yt]) =>
+      match tokName ft, tokName xt, tokName yt with
+      | some _, some x, some y =>
+        let colon := c == MTok.sym 58 || c == MTok.cmd w!"colon"
+        let arrow := a == MTok.cmd w!"to" || a == MTok.cmd w!"rightarrow"
+        -- (objects: variables of the article that are elements of a type of it)
+        let isObj (n : Codes) : Bool :=
+          ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && (match b.ty with | .tvar _ => true | _ => false)) ||
+          (match Elab.lookupLocal outer n with | some (_, .tvar _) => true | _ => false)
+        -- (or objects of a sort that is a category of the vocabulary, functors `F\colon C\to D`
+        -- of whose sort the vocabulary has a noun with the guards: `$\alpha\colon F\to G$`)
+        let guarded (t : Ty) : Bool := match t with
+          | .tapp _ _ => st0.vocab.nouns.any fun nn => match nn.arg with
+            | some (ws, at_, _) => at_ == t && ws == [w!"withsource"]
+            | none => false
+          | _ => false
+        let isSortObj (n : Codes) : Bool :=
+          ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && guarded b.ty) ||
+          (match Elab.lookupLocal outer n with | some (_, t) => guarded t | _ => false)
+        if colon && arrow && ((isObj x && isObj y) || (isSortObj x && isSortObj y)) then some (k, ft, xt, yt) else none
+      | _, _, _ => none
+    | _ => none
+  if let some (k, ft, xt, yt) := sigAt then
+    let plain := np.take k ++ [Chunk.m [ft]] ++ np.drop (k + 1)
+    -- (`a monomorphism $f\colon X\to Y$`: a morphism from `X` to `Y`, of which the noun is said;
+    -- not where a noun with the guards has the words, `a natural isomorphism $\alpha\colon F\to G$`)
     let kinds := [w!"monomorphism", w!"epimorphism", w!"isomorphism"]
-    let special := plain.any fun (c : Chunk) => match c with | .w w => kinds.contains w | _ => false
-    let asMorphism := plain.map fun (c : Chunk) => match c with
+    let words : List Codes := plain.filterMap fun (c : Chunk) => match c with
+      | .w w => if w == w!"a" || w == w!"an" then none else some w
+      | _ => none
+    let phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with | .w w => some w | _ => none
+    let guardedNoun : Bool := st0.vocab.nouns.any fun nn =>
+      (nn.arg.map (·.1)) == some [w!"withsource"] && (phraseWords nn.sing == words || phraseWords nn.plural == words)
+    let special := !guardedNoun && plain.any fun (c : Chunk) => match c with | .w w => kinds.contains w | _ => false
+    let asMorphism := if guardedNoun then plain else plain.map fun (c : Chunk) => match c with
       | .w w => if kinds.contains w then Chunk.w w!"morphism" else c
       | _ => c
-    let b ← nounPhrase1 (asMorphism ++ [Chunk.w w!"withsource", .m [.id x], .w w!"withtarget", .m [.id y]]) outer
+    let b ← nounPhrase1 (asMorphism ++ [Chunk.w w!"withsource", .m [xt], .w w!"withtarget", .m [yt]]) outer
     if !special then return b
     -- (the noun of the morphism's own sort: of two categories, both have a noun `isomorphism`)
     modify fun st => { st with subjTyPreset := some b.ty }

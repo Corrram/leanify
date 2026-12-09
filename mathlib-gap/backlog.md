@@ -993,6 +993,84 @@ Not read (diagnosed, not done):
   depends on a subgroup and a number).
 
 
+# Wave 1, batch Y (2026-12-09): bijections and embeddings said as maps
+
+The device (DEVICE_BRIEF): an argument `e : X ≃ₗ[K] Y` (`≃+*`, `≃ₐ[K]`, `≃+`, `≃*`, `≃L[K]`, `≃ₜ`, `≃ᵐ`, `≃ᵢ`,
+`≃o`, `↪`, `↪o`) is a map `f : X → Y` that the reader binds, with `∃ e, ⇑e = f` (unique by
+`DFunLike.coe_injective`); a value computed from it is `if h : ∃ e, ⇑e = f then F (Classical.choose h) else
+<default>` (`0` or `1` of an algebraic structure, a constant map of a nonempty domain otherwise: the class
+`nonempty` of the domain is then a need of the entry); a value of a bundled type is said by its map `⇑(F …)`.
+Tests: tests/GapDeviceY1 … Y2, field `types`.
+
+Read now:
+- Nouns of maps: `linear isomorphism`, `linear equivalence` (modules or vector spaces over the same `K`),
+  `continuous linear equivalence`, `continuous linear isomorphism`, `additive isomorphism` (two sets with an
+  addition), `multiplicative isomorphism` (with a multiplication), `measurable equivalence`, `order
+  isomorphism`, `order embedding`, each `∃ e : <bundled type>, ⇑e = f`; of maps of a module to itself
+  `transvection`, `dilatransvection` (Mathlib's sets `LinearEquiv.transvections`, `dilatransvections`, by the
+  member device); `computable in both directions` of a map between primcodable sets (`Equiv.Computable`).
+  `bijection`, `injection`, `homeomorphism`, `group isomorphism`, `ring isomorphism`, `algebra isomorphism`,
+  `bijective isometry` were read and are used as they are (predicates of the map).
+- `an inner product space $V$ over $K$` for an rclike field `K` (a `kindOver`; `inner product space` alone stays
+  the real one), with `finite-dimensional`.
+- The inverse of a bundled bijection: `the inverse linear isomorphism (linear equivalence, continuous linear
+  equivalence, continuous linear isomorphism, algebra isomorphism, ring isomorphism, additive isomorphism,
+  multiplicative isomorphism, group isomorphism, homeomorphism, measurable equivalence, isometry) of $f$`
+  (`LinearEquiv.symm` … `IsometryEquiv.symm`).
+- Named bijections said by their maps: `the frobenius automorphism of $R$ for $p$`, `the iterated frobenius
+  automorphism of $R$ for $p$ and $n$` (perfect rings), `the frobenius automorphism of $L$ over $K$` (an
+  algebraic extension of a finite field), `the permutation extending $\sigma$ along $f$`
+  (`Equiv.Perm.extendDomain` along an injection), `the adjoint of $T$` (finite-dimensional inner product spaces
+  over an rclike field), `the linear map of $A$` and `the matrix of $T$` (square matrices and linear maps of
+  the tuples `I → R`: `Matrix.toLin'`, `LinearMap.toMatrix'`), `the taylor shift of $p$ by $r$`
+  (`Polynomial.taylorEquiv`).
+
+Not read (diagnosed, not done):
+- Linear forms as arguments (`Module.reflection`, `LinearEquiv.transvection` of a form `f` and a vector with
+  `f v = 0`): `$f\colon V\to K$` linear into the scalars is not read (`linear` needs `K` as a module over
+  itself in the class table); the noun `linear form` (`∃ φ : Module.Dual K V, ⇑φ = f`) belongs to the map
+  device.
+- Sets of maps as objects: groups of automorphisms (`IntermediateField.fixingSubgroup`, `fixedField`,
+  `galRestrict`, `AlgEquiv.restrictNormalHom`), bijections between sets of homomorphisms
+  (`MulEquiv.monoidHomCongrLeft`, `….symmEquiv`), morphisms of categories as types.
+- `the reindexing of $A$ along $e$` (`Matrix.reindexAlgEquiv`, a square matrix indexed by `I` and a bijection
+  `e : I → J`): an entry of three types (entries, `I`, `J`) whose third type is an argument of no class of the
+  others is not instanced (`unknown noun`); `Let $B$ be the NOTION` of a matrix or a polynomial is not read
+  either (state the claim with the notion inside: `the matrix of $T$ equals $A$`).
+- Isomorphisms of objects with a universal property over a third (`IsLocalization.algEquiv`,
+  `IsFractionRing.ringEquivOfRingEquiv`, `IsAlgClosure.equivOfEquiv`): four types and the property as a class
+  with ring homomorphisms as arguments.
+- Most rows of the list are constructions that an article does not name and were recorded `skip` (the
+  composition `….trans`, read as `g\circ f`; `….refl`; forgetful coercions `….toX`; promotions `ofBijective`;
+  transports along equalities; canonical isomorphisms of products, function types and `Fin n`; formulas read
+  already such as `Homeomorph.addLeft`; images of subobjects).
+
+
+# Wave 1, batch Y, part 2 (2026-12-09): more kinds of bundled bijections (tests/GapDeviceY3)
+
+Read now:
+- Nouns of maps (the device's `∃ e, ⇑e = f`): `star algebra isomorphism` (star rings that are algebras over the
+  same `K`: `Let $A$ be a star ring and an algebra over $K$`), `uniform isomorphism`, `lie algebra isomorphism`
+  (over the same `K`), `dilation equivalence` (metric spaces), `ordered ring isomorphism`, `isomorphism of
+  ordered rings`, `affine isomorphism`, `affine equivalence`, `continuous affine isomorphism`, `continuous affine
+  equivalence` (the last four between modules or normed spaces as affine spaces over themselves: the special
+  case of Mathlib's `AffineEquiv`, `ContinuousAffineEquiv` between torsors); `carrying $R$ to $S$` of a map
+  between two sets with relations (`RelIso`), read after `is` (`If $f$ is carrying $R$ to $S$, …`).
+- Their inverses: `the inverse star algebra isomorphism (uniform isomorphism, lie algebra isomorphism,
+  dilation equivalence, ordered ring isomorphism, affine isomorphism, continuous affine isomorphism) of $f$`,
+  `the inverse relation isomorphism of $f$ for $R$ and $S$`; `the reflection in $U$` of a subspace of an inner
+  product space over an rclike field (`Submodule.reflection`, where `U` has an orthogonal projection).
+
+Not read (diagnosed, not done):
+- `a bijection carrying $R$ to $S$` in a binder: a postnominal modifier with a participle and two variables is
+  not read inside the noun phrase of `Let $f\colon X\to Y$ be …`, only after `is`.
+- Affine isomorphisms between affine spaces over two different modules (`P₁ ≃ᵃ[k] P₂` with `AddTorsor V₁ P₁`):
+  five types in one entry.
+- Dual spaces, bilinear forms and perfect pairings (`LinearMap.toPerfPair`, `Matrix.toBilin'`,
+  `LinearEquiv.dualMap`), multilinear and alternating maps as objects (`continuousMultilinearCurryFin1`), algebras
+  of functions (`cfcHomTransfer`), characters: they need objects of the map device first.
+
+
 # Wave 1, batch Z (2026-12-09): substructures, elements of a subset and filters, said through a device
 
 Read now (tests/GapDeviceZ1 … Z11; no reader change):
@@ -1066,7 +1144,7 @@ lies in the …` is proved by `apply ZZeroMem` (`ZOneMem`) or `apply zero_mem` (
 the instance problem `ZeroMemClass ?S ?α` stuck.
 
 
-# Category theory as a reader capability, batch U (2026-12-09): functors, the opposite category, relations of functors
+# Category theory as a reader capability, batch U (2026-12-09): functors, the opposite category, natural transformations
 
 Read now (tests/GapCatU1 …):
 - A functor between two categories of the article is an object of a sort that a constructor of the
@@ -1083,7 +1161,17 @@ Read now (tests/GapCatU1 …):
   a category to itself, which the rules of `ensureMaps` exclude; `Elab.builtComposition`).
 - The words about a functor that a formula gives (`$G\circ F$ is faithful`, `the identity functor of
   $C$ is full`) are read at its two categories (`Elab.ensureBuiltSort`, from `Doc.vocabPredicate`).
-- Relations of two functors and of two categories, certified: `$F$ is naturally isomorphic to $G$`
+- Natural transformations (checkpoint 2): the functors from `C` to `D` make a category (a constant of the
+  role `built class` whose type is `SmallCategory (UFunctorOf C D)` and whose meaning is the instance
+  `USmallFunctor`, Mathlib's `Functor.category`); `Elab.ensureBuiltSort` reads the entries of one type at
+  the sort with that class, so its morphisms are the natural transformations: `$\alpha\colon F\to G$`
+  (`Doc.nounPhrase`, `sigAt`: the source and the target may be objects of such a sort; the letter of a
+  signature may be Greek, `$\varphi\colon X\to Y$` of any morphism, which was read of Latin letters
+  alone; `a natural isomorphism $\alpha\colon F\to G$` keeps its noun), `$\beta\circ\alpha$`,
+  `$\mathrm{id}_F$`, `$\alpha$ is an isomorphism`. `\alpha_X` (`Elab.subTm`) and `\alpha(X)` are the
+  component (`α.app X`); of a composite, `(\beta\circ\alpha)(X)` (`Elab.componentAt`: where `(f\circ g)(x)`
+  as `f(g(x))` is not read, in an article with a sort of functors).
+- Relations of two functors and of two categories: `$F$ is naturally isomorphic to $G$`
   (`Nonempty (F ≅ G)`), `$F$ is left adjoint to $G$`, `$G$ is right adjoint to $F$` (`Nonempty (F ⊣ G)`),
   `$C$ is equivalent as a category to $D$` (`Nonempty (C ≌ D)`).
 - Isomorphisms (`X ≅ Y`) are said by a morphism that is one (the ledger's device
@@ -1093,19 +1181,17 @@ Read now (tests/GapCatU1 …):
   translator states as Mathlib's `Cᵒᵖ` (`Translate.builtOpposite`, theorem `uop_built`).
   `X^{\mathrm{op}}`, `f^{\mathrm{op}}` (`Elab.oppositeTerm`, by the roles `op`, `unop`, `hom op`,
   `hom unop` of the list `SegA.roles`): `Opposite.op X`, of an object of `Cᵒᵖ` `Opposite.unop X`,
-  `f.op`, `f.unop`, in Mathlib's names where the type is `Cᵒᵖ`; functors from `C^{\mathrm{op}}`.
+  `f.op`, `f.unop`, in Mathlib's names where the type is `Cᵒᵖ`; functors from `C^{\mathrm{op}}`;
+  `F^{\mathrm{op}}` (role `functor op`, `F.op`) as a functor (`$F^{\mathrm{op}}$ is faithful`).
 - Fixed on the way: `Let $f\colon X\to Y$ be an isomorphism.` (`monomorphism`, `epimorphism`) in an
   article with two categories had two meanings (the nouns of both categories); it takes the noun of the
   morphism's own sort now.
 
 Not read (diagnosed, not done):
-- natural transformations (entries drafted in the vocabulary, the rows not done): the functors from `C`
-  to `D` make a category (a constant of the role `built class`, the instance `USmallFunctor`, Mathlib's
-  `Functor.category`), whose morphisms would be the natural transformations, but `Let $\alpha\colon
-  F\to G$ be a natural transformation.` (and `natural isomorphism`) is a type mismatch for now, and
-  `(\beta\circ\alpha)_X`, `(\mathrm{id}_F)_X` are subscripts on a formula (name the composite first).
-- `F^{\mathrm{op}}(X^{\mathrm{op}})` (role `functor op`): "an element of the opposite where a structure is
-  expected"; `F^{\mathrm{op}}` is drafted, not certified.
+- `F^{\mathrm{op}}(X^{\mathrm{op}})`, the value of the opposite of a functor (role `functor op`): "an
+  element of the opposite where a structure is expected"; the functor `F^{\mathrm{op}}` itself is read.
+- `(\beta\circ\alpha)_X`, a subscript on a formula, is not read: `(\beta\circ\alpha)(X)` is; `(\mathrm{id}_F)(X)`
+  is not ("id is not defined"): the identity is said by a binder, `If $\eta=\mathrm{id}_F$, then …`.
 - functors into a category of functors (`Functor.const`, `curry`, `flip`, `whiskeringLeft`,
   `evaluation`, `yoneda`): the sort `C ⥤ D` is no type of the article, so a functor into it has no
   sort; it would be a type of the article bound like `C^{\mathrm{op}}` (a built type with a class
@@ -1115,3 +1201,67 @@ Not read (diagnosed, not done):
 - large categories (`Type`, `ModuleCat R`, `TopCat`): `Model.base : Nat → Type` and `Ty.kind` are
   universe 0; a category in `Type 1` needs `Ty.kind` with a universe and `Translate.tyExpr` at
   `Type 1` (the design note of REPORT U).
+
+
+# Wave 1, batch Z, checkpoint 2 (2026-12-09): the rest of the substructure, member and filter rows with 10 or more uses
+
+Read now (tests/GapDeviceZ12, Z13; no reader change; generator incremental on checkpoint 1):
+- `the localized fraction of $x$ by $y$ in $S$ at $M$` (`IsLocalization.mk'`, a notion of four arguments whose value
+  lies in a type that only a type argument names, `in $S$`, the set of the elements of a localization `S`), `$M$ and
+  $N$ are linearly disjoint from … over $R$` (`Submodule.LinearDisjoint`, also of subalgebras and intermediate fields
+  by their sets), `minimal prime over $I$`, `fractional with respect to $S$` (`IsFractional`), `the conductor of $x$
+  over $R$`, `the ramification index (inertia degree) of $p$ in $B$` (`Ideal.ramificationIdxIn`, `inertiaDegIn`),
+  `the content ideal of $f$`, `distinguished at $P$`, `the $p$-nilradical of $R$`, `the maximal real subfield of
+  $K$`, `the relative perfect closure of $K$ in $L$`, `subnormal` (of subgroups and additive subgroups), `the focal
+  subgroup of $H$` (`Subgroup.focalSubgroupOf` is it seen in the group), `multiplicatively (additively)
+  saturated`, `additively localizing at $S$`, `doubly (row, column) stochastic` of square matrices over an ordered
+  semiring, `the sigmoid of $x$` (a member of the unit interval, as a real number).
+- Two filters: `uniformly convergent to $g$ along $\mathcal{F}$ on the filter $\mathcal{G}$`
+  (`TendstoUniformlyOnFilter`), `uniformly cauchy along $\mathcal{F}$ on the filter $\mathcal{G}$`; a real function
+  `superpolynomially decaying relative to $k$ along $\mathcal{F}$`.
+- `$0$ lies in the $p$-nilradical of $R$` is not read (`lies in` does not take a phrase that begins with a
+  variable); `Let $I$ be the $p$-nilradical of $R$. Then $0\in I$.` is.
+
+The library of the batch generators (`lib.py`): a second batch appended the names of its chunks of modifiers to the
+last chunk of notions of the first batch (the chunks of a list stand before the marker of that list, so between the
+end of the list before it and its marker): the end of a segment's list is now found before the first `def` after it.
+
+Not read (diagnosed, not done), besides the general cases of the first section:
+- Lie modules over a Lie algebra over a ring (`LieModule R L M`, three types; the vocabulary binds Lie ring modules
+  over a Lie ring): weight spaces, the lower and upper central series of a Lie module, `maxTrivSubmodule`, root spaces.
+- Asymptotics of topological vector spaces (`IsLittleOTVS`, `IsBigOTVS`, `IsThetaTVS`: four types; for normed spaces
+  `IsLittleO`, `IsBigO`); filters on a product type (`Filter.coprod`, `Filter.curry`, `HasDerivAtFilter` on pairs);
+  families of types (cylinders, projective families of measures, `Function.updateFinset`).
+- `eventually empty or universal along $v$` (`Filter.EventuallyEmptyOrUniv`): `or` between adjectives is split.
+- A star algebra over a commutative star ring (`StarAlgebra.adjoin`, `elemental`, `Subalgebra.starClosure`) and a
+  non-unital algebra (`NonUnitalAlgebra.adjoin`) are not nouns of the vocabulary; `subfield of` is a noun of the field
+  `structures` only (`Subfield.relfinrank`, `IntermediateField.relfinrank` would give it a second meaning).
+- Towers of three fields (`IntermediateField.normalClosure`, `IntermediateField.LinearDisjoint` with a field as a
+  type), actions on fields (`FixedPoints.subfield`), the fraction fields of two rings (`differentIdeal`,
+  `Submodule.traceDual`, `Ideal.spanNorm`), a grading as an argument (`Ideal.IsHomogeneous`), parameters in the unit
+  interval of measures of fixed types (`ProbabilityTheory.binomial`, `bernoulliMeasure`).
+
+
+# Wave 1, batch Z, checkpoint 3 (2026-12-09): elements of `ℝ≥0`, `ℕ+`, units, `GL`, `SL` and the circle
+
+Read now (tests/GapDeviceZ14; no reader change; generator incremental on checkpoint 2): a nonnegative real argument
+is a real number (at a negative one the value at `0`, `Real.toNNReal`), a value in `ℝ≥0` is said as a real number,
+the units of a monoid by their values in it:
+- `the set of $k$th roots of unity in $M$` (`rootsOfUnity k M`, a subgroup of the units, as the set of their values),
+  `antilipschitz with constant $K$`, `hölder continuous with exponent $r$` (`MemHolder`), `hölder continuous with
+  constant $C$ and exponent $r$ on $A$` (`HolderOnWith`), `the hölder constant of $f$ with exponent $r$`
+  (`nnHolderNorm`), `subgaussian with parameter $c$ for $\mu$` (`ProbabilityTheory.HasSubgaussianMGF`), `the
+  arithmetic-geometric mean of $x$ and $y$` (`NNReal.agm`).
+- Through the device most other rows of the wave are the device itself (`IsUnit.unit`, `Units.mk0`, `NNReal.mk`,
+  `PNat.val`, `Subgroup.ofUnits`, …) or duplicates of what the reader says of the larger type (`nnnorm`, `nndist`,
+  `PNat.gcd`, `PNat.Prime`, `NNReal.HolderTriple`, `Int.negOnePow`, …).
+
+Not read (diagnosed, not done):
+- Subgroups of `GL(n, R)` and `SL(n, R)` as sets of matrices, and matrices of a fixed size over a fixed ring
+  (`GL(2, ℝ)`, `SL(2, ℤ)`): the congruence subgroups, arithmetic subgroups, modular form classes, the upper half plane.
+- `the group of units of $S$` of a submonoid (`Submonoid.units`): the same words with the same argument types as the
+  group of units of the type.
+- Nouns of subsets with two arguments (`an $\varepsilon$-cover of $A$`, `Metric.IsCover`); stochastic processes
+  indexed by `ℝ≥0`; measures of fixed types with a parameter (Poisson, Cauchy); classes of a measure as instance
+  arguments (Haar measures, doubling measures); a sign `±1` as an argument (`Matrix.detp`, `adjp`); the continuous
+  functional calculus of C*-algebras; normed rings with summable geometric series.

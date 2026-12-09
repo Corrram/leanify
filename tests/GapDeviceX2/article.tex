@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations with an argument or a result of a bundled map type (`M →* N`, `M →+ N`, `R →+* S`, `A →ₐ[R] B`, `M →ₗ[R] N`, `E →L[K] F`, `C(X, Y)`, `ℕ →o ℕ`), said of the maps of the article: a predicate holds of the bundled map with these values, a value is taken at it (with a default stated where there is none), a bundled result is its map.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bundled maps said as maps, batch X}
+
+\begin{lemma}\label{clminvertible}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $T\colon E\to F$ be a map. If $T$ is invertible, then $T$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{homotopic}
+Let $X$ and $Y$ be topological spaces. Let $f,g\colon X\to Y$ be continuous maps. If $f$ is homotopic to $g$, then $g$ is homotopic to $f$.
+\end{lemma}
+
+\begin{lemma}\label{homotopicrel}
+Let $X$ and $Y$ be topological spaces. Let $f,g\colon X\to Y$ be continuous maps and let $A\subseteq X$. If $f$ is homotopic to $g$ relative to $A$, then $f$ is homotopic to $g$.
+\end{lemma}
+
+\begin{lemma}\label{rothnumber}
+Let $n\ge0$ be an integer and let $r$ be the Roth number of $n$. Then $r\le n$.
+\end{lemma}
+
+\begin{lemma}\label{addrothnumber}
+Let $M$ be an additive monoid, let $A\subseteq M$ and let $r$ be the additive Roth number of $A$. Then $r\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{eval2}
+Let $R$ and $S$ be commutative rings, let $f\colon R\to S$ be a ring homomorphism, let $p$ and $q$ be polynomials over $R$ and let $x\in S$. Let $u$ be the value of $p$ at $x$ along $f$, let $v$ be the value of $q$ at $x$ along $f$ and let $w$ be the value of $p+q$ at $x$ along $f$. Then $w=u+v$.
+\end{lemma}
+
+\begin{lemma}\label{algebranorm}
+Let $R$ be a commutative ring, let $S$ be an algebra over $R$ and let $s\in S$. Let $n$ be the norm of $s$ over $R$. If $s=1$, then $n=1$.
+\end{lemma}
+
+\begin{lemma}\label{algebratrace}
+Let $R$ be a commutative ring, let $S$ be a commutative algebra over $R$ and let $s\in S$. Let $t$ be the trace of $s$ over $R$. If $s=0$, then $t=0$.
+\end{lemma}
+
+\begin{lemma}\label{counit}
+Let $R$ be a commutative ring, let $A$ be a coalgebra over $R$ and let $a\in A$. Let $c$ be the counit of $a$. If $a=0$, then $c=0$.
+\end{lemma}
+
+\begin{lemma}\label{antipode}
+Let $R$ be a commutative ring, let $A$ be a Hopf algebra over $R$ and let $a\in A$. Let $b$ be the antipode of $a$. If $a=0$, then $b=0$.
+\end{lemma}
+
+\begin{lemma}\label{linearcharpoly}
+Let $K$ be a field, let $V$ be a finite-dimensional vector space over $K$ and let $T\colon V\to V$ be a linear map. Then the characteristic polynomial of $T$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{clminverse}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $T\colon E\to F$ be a map and let $S$ be the continuous inverse of $T$. If $T$ is invertible, then $S(T(x))=x$ for every $x\in E$.
+\end{lemma}
+
+\begin{lemma}\label{starprojection}
+Let $E$ be an inner product space, let $U\subseteq E$ and let $x\in E$. Let $y$ be the orthogonal projection of $x$ onto $U$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{projectionalong}
+Let $K$ be a field, let $V$ be a vector space over $K$, let $U$ and $W$ be subspaces of $V$ and let $x\in V$. Let $y$ be the projection of $x$ onto $U$ along $W$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{partialsups}
+Let $X$ be a lattice, let $(x_n)$ be a sequence in $X$, let $n\ge0$ be an integer and let $s$ be the $n$th partial supremum of $x$. Then $x_n\le s$.
+\end{lemma}
+
+\begin{lemma}\label{rayleigh}
+Let $E$ be an inner product space, let $T\colon E\to E$ be a map and let $x\in E$. Let $r$ be the Rayleigh quotient of $T$ at $x$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{mulrothnumber}
+Let $M$ be a monoid, let $A\subseteq M$ and let $r$ be the multiplicative Roth number of $A$. Then $r\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{normsq}
+Let $K$ be an rclike field, let $z\in K$ and let $a$ be the squared norm of $z$. Then $a\ge0$.
+\end{lemma}
+
+\end{document}

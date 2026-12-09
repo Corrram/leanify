@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations with an argument or a result of a bundled map type (`M →* N`, `M →+ N`, `R →+* S`, `A →ₐ[R] B`, `M →ₗ[R] N`, `E →L[K] F`, `C(X, Y)`, `ℕ →o ℕ`), said of the maps of the article: a predicate holds of the bundled map with these values, a value is taken at it (with a default stated where there is none), a bundled result is its map.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bundled maps said as maps, batch X}
+
+\begin{lemma}\label{noetherianrange}
+Let $R$ be a ring, let $M$ and $N$ be modules over $R$ and let $f\colon M\to N$ be a linear map. If $f$ is with noetherian range, then $f$ is with finitely generated range.
+\end{lemma}
+
+\begin{lemma}\label{quasiinverse}
+Let $R$ be a commutative ring, let $M$ and $N$ be modules over $R$ and let $u\colon M\to N$ and $v\colon N\to M$ be maps. If $u$ is quasi-inverse to $v$, then $v$ is quasi-inverse to $u$.
+\end{lemma}
+
+\begin{lemma}\label{leftquasiinverse}
+Let $R$ be a commutative ring, let $M$ and $N$ be modules over $R$ and let $u\colon M\to N$ and $v\colon N\to M$ be maps. If $u$ is left quasi-inverse to $v$, then $v$ is right quasi-inverse to $u$.
+\end{lemma}
+
+\begin{lemma}\label{fredholm}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $T\colon E\to F$ be a map. If $T$ is invertible, then $T$ is Fredholm.
+\end{lemma}
+
+\begin{lemma}\label{nullhomotopic}
+Let $X$ and $Y$ be topological spaces. Let $f,g\colon X\to Y$ be continuous maps. If $f$ is homotopic to $g$, then $f$ is nullhomotopic if and only if $g$ is nullhomotopic.
+\end{lemma}
+
+\begin{lemma}\label{idealmorphism}
+Let $R$ be a commutative ring, let $L$ and $M$ be Lie algebras over $R$ and let $f\colon L\to M$ be a Lie algebra homomorphism. If $f$ is surjective, then $f$ is with ideal range.
+\end{lemma}
+
+\begin{lemma}\label{constantcoeff}
+Let $R$ be a commutative ring and let $p$ be a polynomial over $R$. Let $c$ be the constant coefficient of $p$ and let $d$ be the value of $p$ at $0$. Then $c=d$.
+\end{lemma}
+
+\begin{lemma}\label{etale}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is étale, then $f$ is formally unramified.
+\end{lemma}
+
+\begin{lemma}\label{formallyetale}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is formally étale, then $f$ is formally étale.
+\end{lemma}
+
+\begin{lemma}\label{purelyinseparable}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is purely inseparable, then $f$ is purely inseparable.
+\end{lemma}
+
+\begin{lemma}\label{cramer}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $b\colon I\to R$ be a map. Let $c$ be the Cramer vector of $A$ and $b$. Then $c(i)=c(i)$ for every $i\in I$.
+\end{lemma}
+
+\end{document}

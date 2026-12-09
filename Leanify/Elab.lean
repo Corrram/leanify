@@ -3224,6 +3224,17 @@ def twoArgCons : Ty → List Nat
   | .tapp f a => twoArgCons f ++ twoArgCons a
   | _ => []
 
+/-- The value at an argument of a composite that a formula gives, of a sort with components (one that
+names a constructor with a composition, `builtComposition`): `(\beta\circ\alpha)(X)` of two natural
+transformations, the method `.call` of the sort whose argument has the argument's type (Mathlib
+`(α ≫ β).app X`). `none` of any other sort. -/
+def componentAt (c : Tm) (cty : Ty) (a : Tm) (aty : Ty) : M (Option (Tm × Ty)) := do
+  if (← (twoArgCons cty).filterM fun k => do pure (← builtComposition k).isSome).isEmpty then return none
+  let calls ← methodsOf cty .call
+  match calls.find? (fun (_, mty) => match mty with | .fn _ (.fn a' _) => a' == aty | _ => false) with
+  | some (cm, mty) => pure (some (Tm.app (.app cm c) a, resultTy 2 mty))
+  | none => pure none
+
 /-- Whether a superscript is `\mathrm{op}` (`\operatorname{op}`, `\text{op}`): the opposite. -/
 def isOpSup (e : MT) : Bool :=
   match e with
@@ -4094,7 +4105,25 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         applyAll h hty doms [← term f sc pf a]
     -- `(f\circ g)(x)` is `f(g(x))`
     | .app (.app (.id op) [f', g']) args =>
-      if op == w!"\\circ" then term f sc pf (.app f' [.app g' args])
+      if op == w!"\\circ" then do
+        let st0 ← get
+        let r ← tryCatch (Except.ok <$> term f sc pf (.app f' [.app g' args])) fun e => pure (Except.error e)
+        match r with
+        | .ok v => pure v
+        | .error e =>
+          -- (of two natural transformations, `(\beta\circ\alpha)(X)`: the component of the composite;
+          -- only in an article with a sort of functors, `genericAt`)
+          let stE ← get
+          if !(stE.genericAt.any fun t => !(twoArgCons t).isEmpty) then throw e
+          set st0
+          let alt ← tryCatch (do
+              let [a] := args | pure none
+              let (c, cty) ← term f sc pf (.app (.id op) [f', g'])
+              let (ta, tty) ← term f sc pf a
+              componentAt c cty ta tty) fun _ => pure none
+          match alt with
+          | some v => pure v
+          | none => do set stE; throw e
       else do
         let (h, hty, doms) ← head f sc (.app (.id op) [f', g'])
         let xs ← args.mapM (term f sc pf)

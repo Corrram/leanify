@@ -615,6 +615,89 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Analysis.Normed.Group.Hom
+import Mathlib.Analysis.AbsoluteValue.Equivalence
+import Mathlib.LinearAlgebra.Semisimple
+import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Order.FixedPoints
+import Mathlib.RingTheory.RingHom.StandardSmooth
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.RingTheory.Valuation.RankOne
+import Mathlib.RingTheory.Valuation.Discrete.Basic
+import Mathlib.Algebra.Polynomial.AlgebraMap
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import Mathlib.RingTheory.RingHom.Flat
+import Mathlib.RingTheory.RingHom.Smooth
+import Mathlib.RingTheory.SurjectiveOnStalks
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import Mathlib.Topology.Homotopy.Basic
+import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.RingTheory.Norm.Defs
+import Mathlib.RingTheory.Trace.Defs
+import Mathlib.RingTheory.Coalgebra.Basic
+import Mathlib.LinearAlgebra.Charpoly.Basic
+import Mathlib.LinearAlgebra.Projection
+import Mathlib.Order.PartialSups
+import Mathlib.Analysis.InnerProductSpace.Rayleigh
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+import Mathlib.Data.Matrix.Diagonal
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Algebra.Polynomial.HasseDeriv
+import Mathlib.RingTheory.RingHom.FaithfullyFlat
+import Mathlib.RingTheory.RingHom.Unramified
+import Mathlib.RingTheory.RingHom.QuasiFinite
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Algebra.Module.LinearMap.FiniteRange
+import Mathlib.Analysis.Normed.Operator.Fredholm.Basic
+import Mathlib.Algebra.Lie.Ideal
+import Mathlib.Algebra.Polynomial.Coeff
+import Mathlib.RingTheory.RingHom.Etale
+import Mathlib.RingTheory.RingHom.PurelyInseparable
+import Mathlib.RingTheory.RootsOfUnity.Basic
+import Mathlib.Topology.MetricSpace.Antilipschitz
+import Mathlib.Topology.MetricSpace.HolderNorm
+import Mathlib.Topology.MetricSpace.Holder
+import Mathlib.Probability.Moments.SubGaussian
+import Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean
+import Mathlib.LinearAlgebra.LinearDisjoint
+import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
+import Mathlib.Analysis.Asymptotics.SuperpolynomialDecay
+import Mathlib.RingTheory.Conductor
+import Mathlib.RingTheory.FractionalIdeal.Basic
+import Mathlib.GroupTheory.IsSubnormal
+import Mathlib.RingTheory.Polynomial.ContentIdeal
+import Mathlib.RingTheory.Polynomial.Eisenstein.Distinguished
+import Mathlib.FieldTheory.IsPerfectClosure
+import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+import Mathlib.LinearAlgebra.Matrix.Stochastic
+import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+import Mathlib.Analysis.SpecialFunctions.Sigmoid
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.GroupTheory.Focal
+import Mathlib.Algebra.Group.Submonoid.Saturation
+import Mathlib.Order.RelIso.Basic
+import Mathlib.Algebra.Star.StarAlgHom
+import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+import Mathlib.Topology.Algebra.ContinuousAffineEquiv
+import Mathlib.Topology.UniformSpace.Equiv
+import Mathlib.Topology.MetricSpace.DilationEquiv
+import Mathlib.Algebra.Order.Hom.Ring
+import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+import Mathlib.Algebra.Module.Equiv.Defs
+import Mathlib.Algebra.Ring.Equiv
+import Mathlib.Topology.Algebra.Module.Equiv
+import Mathlib.Order.Hom.Basic
+import Mathlib.LinearAlgebra.Transvection.Basic
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.GroupTheory.Perm.Basic
+import Mathlib.Algebra.Polynomial.Taylor
+import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Order.Filter.Defs
 import Mathlib.Order.Filter.AtTopBot.Defs
 import Mathlib.Order.Filter.Cofinite
@@ -4359,6 +4442,280 @@ abbrev UNatIsIsoOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.S
 abbrev UNatIsoRelOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F G : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Iso F G)
 abbrev UAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (G : UFunctorOf D C) : Prop := Nonempty (CategoryTheory.Adjunction F G)
 abbrev UEquivalentCatOf (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] : Prop := Nonempty (CategoryTheory.Equivalence C D)
+abbrev YIsLinearEquivOf {α β γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) : Prop := ∃ e : α ≃ₗ[γ] β, ⇑e = f
+abbrev YIsContinuousLinearEquivOf {α β γ : Type} [Ring γ] [TopologicalSpace α] [AddCommGroup α] [Module γ α] [TopologicalSpace β] [AddCommGroup β] [Module γ β] (f : α → β) : Prop := ∃ e : α ≃L[γ] β, ⇑e = f
+abbrev YIsAddEquivOf {α β : Type} [Add α] [Add β] (f : α → β) : Prop := ∃ e : α ≃+ β, ⇑e = f
+abbrev YIsMulEquivOf {α β : Type} [Mul α] [Mul β] (f : α → β) : Prop := ∃ e : α ≃* β, ⇑e = f
+abbrev YIsMeasurableEquivOf {α β : Type} [MeasurableSpace α] [MeasurableSpace β] (f : α → β) : Prop := ∃ e : α ≃ᵐ β, ⇑e = f
+abbrev YIsOrderIsoOf {α β : Type} [LE α] [LE β] (f : α → β) : Prop := ∃ e : α ≃o β, ⇑e = f
+abbrev YIsOrderEmbeddingOf {α β : Type} [LE α] [LE β] (f : α → β) : Prop := ∃ e : α ↪o β, ⇑e = f
+open Classical in
+noncomputable abbrev YLinearEquivSymmOf {α β γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ₗ[γ] β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YContinuousLinearEquivSymmOf {α β γ : Type} [Ring γ] [TopologicalSpace α] [AddCommGroup α] [Module γ α] [TopologicalSpace β] [AddCommGroup β] [Module γ β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃L[γ] β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YAlgEquivSymmOf {α β γ : Type} [CommRing γ] [Ring α] [Algebra γ α] [Ring β] [Algebra γ β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ₐ[γ] β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YRingEquivSymmOf {α β : Type} [Mul α] [Add α] [Zero α] [Mul β] [Add β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃+* β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YAddEquivSymmOf {α β : Type} [Add α] [Zero α] [Add β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃+ β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YMulEquivSymmOf {α β : Type} [Mul α] [One α] [Mul β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃* β, ⇑e = f then ⇑(Classical.choose h).symm else 1
+open Classical in
+noncomputable abbrev YHomeomorphSymmOf {α β : Type} [TopologicalSpace α] [TopologicalSpace β] [Nonempty α] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ₜ β, ⇑e = f then ⇑(Classical.choose h).symm else fun _ => Classical.arbitrary α
+open Classical in
+noncomputable abbrev YMeasurableEquivSymmOf {α β : Type} [MeasurableSpace α] [MeasurableSpace β] [Nonempty α] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ᵐ β, ⇑e = f then ⇑(Classical.choose h).symm else fun _ => Classical.arbitrary α
+open Classical in
+noncomputable abbrev YIsometryEquivSymmOf {α β : Type} [MetricSpace α] [MetricSpace β] [Nonempty α] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ᵢ β, ⇑e = f then ⇑(Classical.choose h).symm else fun _ => Classical.arbitrary α
+open Classical in
+noncomputable abbrev YFrobeniusEquivOf {α : Type} [CommRing α] (_ : Set α) (p : ℝ) : α → α :=
+  if h : ∃ _ : ExpChar α ⌊p⌋₊, PerfectRing α ⌊p⌋₊ then ⇑(@frobeniusEquiv α ⌊p⌋₊ _ h.fst h.snd) else id
+open Classical in
+noncomputable abbrev YIterateFrobeniusEquivOf {α : Type} [CommRing α] (_ : Set α) (p n : ℝ) : α → α :=
+  if h : ∃ _ : ExpChar α ⌊p⌋₊, PerfectRing α ⌊p⌋₊ then ⇑(@iterateFrobeniusEquiv α ⌊p⌋₊ ⌊n⌋₊ _ h.fst h.snd) else id
+open Classical in
+noncomputable abbrev YPermExtendDomainOf {α β : Type} (σ : α → α) (f : α → β) : β → β :=
+  if h : Function.Injective f then ⇑((permOf σ).extendDomain (Equiv.ofInjective f h)) else id
+abbrev YIsTransvectionOf {α γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] (f : α → α) : Prop :=
+  ∃ e : α ≃ₗ[γ] α, ⇑e = f ∧ e ∈ LinearEquiv.transvections γ α
+abbrev YIsDilatransvectionOf {α γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] (f : α → α) : Prop :=
+  ∃ e : α ≃ₗ[γ] α, ⇑e = f ∧ e ∈ LinearEquiv.dilatransvections γ α
+abbrev YEquivComputableOf {α β : Type} [Primcodable α] [Primcodable β] (f : α → β) : Prop := ∃ e : α ≃ β, ⇑e = f ∧ e.Computable
+noncomputable abbrev YMatrixToLinOf {α ι : Type} [CommRing α] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι α) : (ι → α) → (ι → α) :=
+  ⇑(Matrix.toLin' A)
+open Classical in
+noncomputable abbrev YLinearMapAdjointOf {α β γ : Type} [RCLike γ] [NormedAddCommGroup α] [InnerProductSpace γ α] [Module.Finite γ α] [NormedAddCommGroup β] [InnerProductSpace γ β] [Module.Finite γ β] (f : α → β) : β → α :=
+  if h : ∃ φ : α →ₗ[γ] β, ⇑φ = f then ⇑(LinearMap.adjoint (Classical.choose h)) else 0
+open Classical in
+noncomputable abbrev YLinearMapToMatrixOf {α ι : Type} [CommRing α] [Fintype ι] [DecidableEq ι] (T : (ι → α) → (ι → α)) : SqMatrix ι α :=
+  if h : ∃ φ : (ι → α) →ₗ[α] (ι → α), ⇑φ = T then LinearMap.toMatrix' (Classical.choose h) else 0
+open Classical in
+noncomputable abbrev YFiniteFieldFrobeniusOf {α β : Type} [Field α] [Field β] [Finite β] [Algebra β α] : α → α :=
+  letI := Fintype.ofFinite β
+  if h : Algebra.IsAlgebraic β α then ⇑(@FiniteField.frobeniusAlgEquivOfAlgebraic β _ _ α _ _ h) else id
+noncomputable abbrev YTaylorEquivOf {α : Type} [CommRing α] (p : Polynomial α) (r : α) : Polynomial α := Polynomial.taylorEquiv r p
+abbrev YIsStarAlgEquivOf {α β γ : Type} [CommRing γ] [Ring α] [StarRing α] [Algebra γ α] [Ring β] [StarRing β] [Algebra γ β] (f : α → β) : Prop := ∃ e : α ≃⋆ₐ[γ] β, ⇑e = f
+abbrev YIsUniformEquivOf {α β : Type} [UniformSpace α] [UniformSpace β] (f : α → β) : Prop := ∃ e : α ≃ᵤ β, ⇑e = f
+abbrev YIsLieEquivOf {α β γ : Type} [CommRing γ] [LieRing α] [LieAlgebra γ α] [LieRing β] [LieAlgebra γ β] (f : α → β) : Prop := ∃ e : α ≃ₗ⁅γ⁆ β, ⇑e = f
+abbrev YIsDilationEquivOf {α β : Type} [MetricSpace α] [MetricSpace β] (f : α → β) : Prop := ∃ e : α ≃ᵈ β, ⇑e = f
+abbrev YIsOrderRingIsoOf {α β : Type} [Mul α] [Add α] [LE α] [Mul β] [Add β] [LE β] (f : α → β) : Prop := ∃ e : α ≃+*o β, ⇑e = f
+abbrev YIsAffineEquivOf {α β γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) : Prop := ∃ e : α ≃ᵃ[γ] β, ⇑e = f
+abbrev YIsContinuousAffineEquivOf {α β γ : Type} [Ring γ] [TopologicalSpace α] [AddCommGroup α] [Module γ α] [TopologicalSpace β] [AddCommGroup β] [Module γ β] (f : α → β) : Prop := ∃ e : α ≃ᴬ[γ] β, ⇑e = f
+abbrev YIsRelIsoOf {α β : Type} (r : α → α → Prop) (s : β → β → Prop) (f : α → β) : Prop := ∃ e : r ≃r s, ⇑e = f
+open Classical in
+noncomputable abbrev YRelIsoSymmOf {α β : Type} [Nonempty α] (f : α → β) (r : α → α → Prop) (s : β → β → Prop) : β → α :=
+  if h : ∃ e : r ≃r s, ⇑e = f then ⇑(Classical.choose h).symm else fun _ => Classical.arbitrary α
+open Classical in
+noncomputable abbrev YStarAlgEquivSymmOf {α β γ : Type} [CommRing γ] [Ring α] [StarRing α] [Algebra γ α] [Ring β] [StarRing β] [Algebra γ β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃⋆ₐ[γ] β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YUniformEquivSymmOf {α β : Type} [UniformSpace α] [UniformSpace β] [Nonempty α] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ᵤ β, ⇑e = f then ⇑(Classical.choose h).symm else fun _ => Classical.arbitrary α
+open Classical in
+noncomputable abbrev YLieEquivSymmOf {α β γ : Type} [CommRing γ] [LieRing α] [LieAlgebra γ α] [LieRing β] [LieAlgebra γ β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ₗ⁅γ⁆ β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YDilationEquivSymmOf {α β : Type} [MetricSpace α] [MetricSpace β] [Nonempty α] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ᵈ β, ⇑e = f then ⇑(Classical.choose h).symm else fun _ => Classical.arbitrary α
+open Classical in
+noncomputable abbrev YOrderRingIsoSymmOf {α β : Type} [Mul α] [Add α] [LE α] [Zero α] [Mul β] [Add β] [LE β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃+*o β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YAffineEquivSymmOf {α β γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ᵃ[γ] β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YContinuousAffineEquivSymmOf {α β γ : Type} [Ring γ] [TopologicalSpace α] [AddCommGroup α] [Module γ α] [TopologicalSpace β] [AddCommGroup β] [Module γ β] (f : α → β) : β → α :=
+  if h : ∃ e : α ≃ᴬ[γ] β, ⇑e = f then ⇑(Classical.choose h).symm else 0
+open Classical in
+noncomputable abbrev YSubmoduleReflectionOf {α γ : Type} [RCLike γ] [NormedAddCommGroup α] [InnerProductSpace γ α] (U : Set α) : α → α :=
+  if h : ∃ K : Submodule γ α, (K : Set α) = U ∧ K.HasOrthogonalProjection then
+    haveI := h.choose_spec.2; ⇑(Submodule.reflection h.choose) else id
+open Classical in
+noncomputable def ZLocalizationMkOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (M : Set β) (x y : β) : α :=
+  if h : ∃ K : Submonoid β, (K : Set β) = M ∧ IsLocalization K α ∧ y ∈ K then
+    @IsLocalization.mk' β _ h.choose α _ _ h.choose_spec.2.1 x ⟨y, h.choose_spec.2.2⟩
+  else 0
+abbrev ZSubmoduleLinearDisjointOf {α β : Type} [CommRing β] [Ring α] [Algebra β α] (s t : Set α) : Prop := ∃ M N : Submodule β α, (M : Set α) = s ∧ (N : Set α) = t ∧ M.LinearDisjoint N
+abbrev ZIdealMinimalPrimesOf {α : Type} [CommRing α] (s t : Set α) : Prop := ∃ P : Ideal α, (P : Set α) = s ∧ P ∈ ((ZSubOf (S := Ideal α) t (Ideal.span t))).minimalPrimes
+abbrev ZMaximalRealSubfieldOf {α : Type} [Field α] : Set α := ((NumberField.maximalRealSubfield α) : Set α)
+abbrev ZTendstoUniformlyOnFilterOf {ι α β : Type} [UniformSpace β] (𝒜 : Set (Set ι)) (u : ι → α → β) (f : α → β) (q : Set (Set α)) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ TendstoUniformlyOnFilter u f F (ZFilOf q)
+abbrev ZUniformCauchySeqOnFilterOf {ι α β : Type} [UniformSpace β] (𝒜 : Set (Set ι)) (u : ι → α → β) (q : Set (Set α)) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ UniformCauchySeqOnFilter u F (ZFilOf q)
+abbrev ZSuperpolynomialDecayRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) (k : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ Asymptotics.SuperpolynomialDecay F k u
+abbrev ZConductorOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (x : α) : Set α := (conductor β x : Set α)
+abbrev ZIsFractionalOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (m : Set β) (s : Set α) : Prop := ∃ I : Submodule β α, (I : Set α) = s ∧ IsFractional (ZSubOf (S := Submonoid β) m (Submonoid.closure m)) I
+abbrev ZSubgroupIsSubnormalOf {α : Type} [Group α] (s : Set α) : Prop := ∃ K : Subgroup α, (K : Set α) = s ∧ K.IsSubnormal
+abbrev ZAddSubgroupIsSubnormalOf {α : Type} [AddGroup α] (s : Set α) : Prop := ∃ K : AddSubgroup α, (K : Set α) = s ∧ K.IsSubnormal
+abbrev ZContentIdealOf {α : Type} [CommRing α] (p : Polynomial α) : Set α := (Polynomial.contentIdeal p : Set α)
+abbrev ZIsDistinguishedAtOf {α : Type} [CommRing α] (f : Polynomial α) (s : Set α) : Prop := ∃ P : Ideal α, (P : Set α) = s ∧ Polynomial.IsDistinguishedAt f P
+abbrev ZPNilradicalOf {α : Type} [CommRing α] (p : ℝ) : Set α := (pNilradical α ⌊p⌋₊ : Set α)
+abbrev ZDoublyStochasticOf {α ι : Type} [Semiring α] [PartialOrder α] [IsOrderedRing α] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι α) : Prop := A ∈ doublyStochastic α ι
+abbrev ZRowStochasticOf {α ι : Type} [Semiring α] [PartialOrder α] [IsOrderedRing α] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι α) : Prop := A ∈ Matrix.rowStochastic α ι
+abbrev ZColStochasticOf {α ι : Type} [Semiring α] [PartialOrder α] [IsOrderedRing α] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι α) : Prop := A ∈ Matrix.colStochastic α ι
+abbrev ZAddIsLocalizationMapOf {α β : Type} [AddCommMonoid α] [AddCommMonoid β] (s : Set α) (f : α → β) : Prop := ∃ K : AddSubmonoid α, (K : Set α) = s ∧ K.IsLocalizationMap f
+abbrev ZPerfectClosureOf {α β : Type} [Field β] [Field α] [Algebra β α] : Set α := (perfectClosure β α : Set α)
+noncomputable abbrev ZSigmoidOf (x : ℝ) : ℝ := (unitInterval.sigmoid x : ℝ)
+noncomputable abbrev ZRamificationIdxInOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (p : Set β) : ℝ := ((Ideal.ramificationIdxIn (ZSubOf (S := Ideal β) p (Ideal.span p)) α : ℕ) : ℝ)
+noncomputable abbrev ZInertiaDegInOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (p : Set β) : ℝ := ((Ideal.inertiaDegIn (ZSubOf (S := Ideal β) p (Ideal.span p)) α : ℕ) : ℝ)
+noncomputable abbrev ZSubgroupFocalSubgroupOf {α : Type} [Group α] (a : Set α) : Set α := ((Subgroup.focalSubgroup (ZSubOf (S := Subgroup α) a (Subgroup.closure a))) : Set α)
+abbrev ZSubmonoidMulSaturatedOf {α : Type} [Monoid α] (s : Set α) : Prop := ∃ K : Submonoid α, (K : Set α) = s ∧ K.MulSaturated
+abbrev ZAddSubmonoidAddSaturatedOf {α : Type} [AddMonoid α] (s : Set α) : Prop := ∃ K : AddSubmonoid α, (K : Set α) = s ∧ K.AddSaturated
+abbrev ZRootsOfUnityOf {α : Type} [CommMonoid α] (k : ℝ) : Set α := Units.val '' ((rootsOfUnity ⌊k⌋₊ α : Subgroup αˣ) : Set αˣ)
+abbrev ZAntilipschitzWithOf {α β : Type} [MetricSpace α] [MetricSpace β] (K : ℝ) (f : α → β) : Prop := AntilipschitzWith K.toNNReal f
+abbrev ZMemHolderOf {α β : Type} [MetricSpace α] [MetricSpace β] (r : ℝ) (f : α → β) : Prop := MemHolder r.toNNReal f
+abbrev ZHolderOnWithOf {α β : Type} [MetricSpace α] [MetricSpace β] (C r : ℝ) (f : α → β) (s : Set α) : Prop := HolderOnWith C.toNNReal r.toNNReal f s
+noncomputable abbrev ZNNHolderNormOf {α β : Type} [MetricSpace α] [MetricSpace β] (r : ℝ) (f : α → β) : ℝ := (nnHolderNorm r.toNNReal f : ℝ)
+abbrev ZHasSubgaussianMGFOf {α : Type} [MeasurableSpace α] (c : ℝ) (μ : MeasureTheory.Measure α) (X : α → ℝ) : Prop := ProbabilityTheory.HasSubgaussianMGF X c.toNNReal μ
+noncomputable abbrev ZAgmOf (x y : ℝ) : ℝ := (NNReal.agm x.toNNReal y.toNNReal : ℝ)
+/-- The map device (batch X): a value `if h : ∃ φ, ⇑φ = ⇑ψ then G (Classical.choose h) else d` of
+the map of a bundled morphism `ψ` is `G ψ` (the bundled morphism with given values is unique). -/
+theorem XDite_coe {F α β γ : Type} [FunLike F α β] (ψ : F) (G : F → γ) (d : γ)
+    {_ : Decidable (∃ φ : F, ⇑φ = ⇑ψ)} :
+    (if h : ∃ φ : F, ⇑φ = ⇑ψ then G (Classical.choose h) else d) = G ψ := by
+  have h : ∃ φ : F, ⇑φ = ⇑ψ := ⟨ψ, rfl⟩
+  rw [dite_eq_left_of_eq_true (eq_true h)]
+  exact congrArg G (DFunLike.coe_injective (Classical.choose_spec h))
+open Classical in
+/-- The map device (batch X): the value `G ψ` at the bundled morphism `ψ : F` whose map is `f`, and
+`d` where `f` is the map of none (Mathlib's bundled morphism with given values is unique,
+`DFunLike.coe_injective`). -/
+noncomputable def XAt {F α β γ : Type} [FunLike F α β] (f : α → β) (G : F → γ) (d : γ) : γ :=
+  if h : ∃ ψ : F, ⇑ψ = f then G (Classical.choose h) else d
+/-- The map device (batch X): at the map of a bundled morphism `ψ`, `XAt` is the value at `ψ`. -/
+theorem XAt_coe {F α β γ : Type} [FunLike F α β] (ψ : F) (G : F → γ) (d : γ) : XAt (⇑ψ) G d = G ψ := by
+  unfold XAt; exact XDite_coe ψ G d
+/-- The map device (batch X): `∃ φ, ⇑φ = ⇑ψ ∧ P φ` of the map of a bundled morphism `ψ` is `P ψ`. -/
+theorem XExists_coe {F α β : Type} [FunLike F α β] (ψ : F) (P : F → Prop) :
+    (∃ φ : F, ⇑φ = ⇑ψ ∧ P φ) ↔ P ψ :=
+  ⟨fun ⟨_, h, hp⟩ => DFunLike.coe_injective h ▸ hp, fun h => ⟨ψ, rfl, h⟩⟩
+/-- `f` is the map of a homomorphism of additive monoids (Mathlib `M →+ N`). -/
+abbrev XIsAddMonoidHomOf {M N : Type} [AddMonoid M] [AddMonoid N] (f : M → N) : Prop := ∃ ψ : M →+ N, ⇑ψ = f
+/-- `f` is the map of a homomorphism of additive groups (Mathlib `M →+ N`). -/
+abbrev XIsAddGroupHomOf {M N : Type} [AddGroup M] [AddGroup N] (f : M → N) : Prop := ∃ ψ : M →+ N, ⇑ψ = f
+abbrev XRCLikeReOf {K : Type} [RCLike K] (z : K) : ℝ := RCLike.re z
+abbrev XRCLikeImOf {K : Type} [RCLike K] (z : K) : ℝ := RCLike.im z
+noncomputable abbrev XAevalOf {A R : Type} [CommRing R] [Ring A] [Algebra R A] (p : Polynomial R) (x : A) : A := Polynomial.aeval x p
+noncomputable abbrev XLinearMapTraceOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) : R :=
+  XAt (F := M →ₗ[R] M) f (fun ψ => LinearMap.trace R M ψ) 0
+noncomputable abbrev XLinearMapDetOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) : R :=
+  XAt (F := M →ₗ[R] M) f (fun ψ => LinearMap.det ψ) 1
+abbrev XRingHomFiniteOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.Finite
+abbrev XRingHomFiniteTypeOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.FiniteType
+abbrev XRingHomFinitePresentationOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.FinitePresentation
+abbrev XRingHomIsIntegralOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.IsIntegral
+abbrev XRingHomFlatOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.Flat
+abbrev XRingHomSmoothOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.Smooth
+abbrev XRingHomFormallySmoothOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.FormallySmooth
+abbrev XRingHomEssFiniteTypeOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.EssFiniteType
+abbrev XRingHomSurjectiveOnStalksOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.SurjectiveOnStalks
+abbrev XHasFDerivAtOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f f' : E → F) (x : E) : Prop :=
+  ∃ ψ : E →L[𝕜] F, ⇑ψ = f' ∧ HasFDerivAt f ψ x
+abbrev XHasFDerivWithinAtOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f f' : E → F) (s : Set E) (x : E) : Prop :=
+  ∃ ψ : E →L[𝕜] F, ⇑ψ = f' ∧ HasFDerivWithinAt f ψ s x
+abbrev XHasStrictFDerivAtOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f f' : E → F) (x : E) : Prop :=
+  ∃ ψ : E →L[𝕜] F, ⇑ψ = f' ∧ HasStrictFDerivAt f ψ x
+noncomputable abbrev XFDerivWithinOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) (s : Set E) (x : E) : E → F := ⇑(fderivWithin 𝕜 f s x)
+abbrev XCLMIsInvertibleOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) : Prop := ∃ ψ : E →L[𝕜] F, ⇑ψ = f ∧ ψ.IsInvertible
+abbrev XHomotopicOf {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f g : X → Y) : Prop :=
+  ∃ ψ₀ ψ₁ : C(X, Y), ⇑ψ₀ = f ∧ ⇑ψ₁ = g ∧ ψ₀.Homotopic ψ₁
+abbrev XHomotopicRelOf {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f g : X → Y) (s : Set X) : Prop :=
+  ∃ ψ₀ ψ₁ : C(X, Y), ⇑ψ₀ = f ∧ ⇑ψ₁ = g ∧ ψ₀.HomotopicRel ψ₁ s
+noncomputable abbrev XRothNumberNatOf (n : ℝ) : ℝ := (rothNumberNat ⌊n⌋₊ : ℝ)
+noncomputable abbrev XAddRothNumberOf {α : Type} [AddMonoid α] (s : Set α) : ℝ := by
+  classical exact (addRothNumber (finsetOf s) : ℝ)
+noncomputable abbrev XEval₂Of {R S : Type} [CommRing R] [CommRing S] (p : Polynomial R) (f : R → S) (x : S) : S :=
+  XAt (F := R →+* S) f (fun ψ => Polynomial.eval₂ ψ x p) 0
+noncomputable abbrev XAlgebraNormOf {S R : Type} [CommRing R] [Ring S] [Algebra R S] (s : S) : R := Algebra.norm R s
+noncomputable abbrev XAlgebraTraceOf {S R : Type} [CommRing R] [CommRing S] [Algebra R S] (s : S) : R := Algebra.trace R S s
+abbrev XCounitOf {A R : Type} [CommRing R] [AddCommGroup A] [Module R A] [Coalgebra R A] (a : A) : R := CoalgebraStruct.counit a
+abbrev XAntipodeOf {A R : Type} [CommRing R] [Ring A] [HopfAlgebra R A] (a : A) : A := HopfAlgebraStruct.antipode R a
+noncomputable abbrev XLinearMapCharpolyOf {M K : Type} [Field K] [AddCommGroup M] [Module K M] [Module.Finite K M] (f : M → M) : Polynomial K :=
+  XAt (F := M →ₗ[K] M) f (fun ψ => LinearMap.charpoly ψ) 0
+noncomputable abbrev XCLMInverseOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) : F → E :=
+  XAt (F := E →L[𝕜] F) f (fun ψ => ⇑(ContinuousLinearMap.inverse ψ)) 0
+open Classical in
+noncomputable abbrev XStarProjectionOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x : E) (s : Set E) : E :=
+  if h : ∃ K : Submodule ℝ E, (K : Set E) = s ∧ K.HasOrthogonalProjection then
+    haveI := (Classical.choose_spec h).2; (Classical.choose h).starProjection x else 0
+open Classical in
+noncomputable abbrev XProjectionAlongOf {M R : Type} [Ring R] [AddCommGroup M] [Module R M] (x : M) (s t : Set M) : M :=
+  if h : ∃ pq : Submodule R M × Submodule R M, (pq.1 : Set M) = s ∧ (pq.2 : Set M) = t ∧ IsCompl pq.1 pq.2 then
+    Submodule.projection (Classical.choose h).1 (Classical.choose h).2 (Classical.choose_spec h).2.2 x else 0
+noncomputable abbrev XPartialSupsOf {α : Type} [SemilatticeSup α] (n : ℝ) (f : ℝ → α) : α := partialSups (fun k : ℕ => f k) ⌊n⌋₊
+noncomputable abbrev XRayleighQuotientOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → E) (x : E) : ℝ :=
+  XAt (F := E →L[ℝ] E) f (fun ψ => ψ.rayleighQuotient x) 0
+noncomputable abbrev XMulRothNumberOf {α : Type} [Monoid α] (s : Set α) : ℝ := by
+  classical exact (mulRothNumber (finsetOf s) : ℝ)
+abbrev XRCLikeNormSqOf {K : Type} [RCLike K] (z : K) : ℝ := RCLike.normSq z
+abbrev XRingHomIsIntegralElemOf {R A : Type} [CommRing R] [Ring A] (f : R → A) (x : A) : Prop := ∃ ψ : R →+* A, ⇑ψ = f ∧ ψ.IsIntegralElem x
+abbrev XRingHomIsStandardOpenImmersionOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.IsStandardOpenImmersion
+abbrev XScalarMatrixOf {α ι : Type} [Ring α] [Fintype ι] [DecidableEq ι] (a : α) : SqMatrix ι α := Matrix.scalar ι a
+abbrev XRingHomIsometricOf {R S : Type} [NormedRing R] [NormedRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ RingHomIsometric ψ
+abbrev XLinearMapIsPositiveOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → E) : Prop := ∃ ψ : E →ₗ[ℝ] E, ⇑ψ = f ∧ ψ.IsPositive
+abbrev XIsSymmetricProjectionOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → E) : Prop := ∃ ψ : E →ₗ[ℝ] E, ⇑ψ = f ∧ ψ.IsSymmetricProjection
+noncomputable abbrev XMonomialOf {R : Type} [Ring R] (n : ℝ) (a : R) : Polynomial R := Polynomial.monomial ⌊n⌋₊ a
+noncomputable abbrev XExpandOf {R : Type} [CommRing R] (p : Polynomial R) (n : ℝ) : Polynomial R := Polynomial.expand R ⌊n⌋₊ p
+noncomputable abbrev XTaylorOf {R : Type} [Ring R] (p : Polynomial R) (r : R) : Polynomial R := Polynomial.taylor r p
+noncomputable abbrev XHasseDerivOf {R : Type} [Ring R] (k : ℝ) (p : Polynomial R) : Polynomial R := Polynomial.hasseDeriv ⌊k⌋₊ p
+noncomputable abbrev XPolyMapOf {R S : Type} [CommRing R] [CommRing S] (p : Polynomial R) (f : R → S) : Polynomial S :=
+  XAt (F := R →+* S) f (fun ψ => Polynomial.map ψ p) 0
+/-- `f` is the map of a homomorphism of Lie algebras over the same ring (Mathlib `L →ₗ⁅R⁆ L'`). -/
+abbrev XIsLieHomOf {L L' R : Type} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L'] (f : L → L') : Prop :=
+  ∃ ψ : L →ₗ⁅R⁆ L', ⇑ψ = f
+abbrev XRingHomFaithfullyFlatOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.FaithfullyFlat
+abbrev XRingHomFormallyUnramifiedOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.FormallyUnramified
+abbrev XRingHomQuasiFiniteOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.QuasiFinite
+abbrev XCLMHasLeftInverseOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) : Prop := ∃ ψ : E →L[𝕜] F, ⇑ψ = f ∧ ψ.HasLeftInverse
+abbrev XCLMHasRightInverseOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) : Prop := ∃ ψ : E →L[𝕜] F, ⇑ψ = f ∧ ψ.HasRightInverse
+abbrev XLinearMapHasFiniteRangeOf {M N R : Type} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (f : M → N) : Prop :=
+  ∃ ψ : M →ₗ[R] N, ⇑ψ = f ∧ ψ.HasFiniteRange
+abbrev XLinearMapHasNoetherianRangeOf {M N R : Type} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (f : M → N) : Prop :=
+  ∃ ψ : M →ₗ[R] N, ⇑ψ = f ∧ ψ.HasNoetherianRange
+abbrev XLinearMapIsQuasiInverseOf {M N R : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (u : M → N) (v : N → M) : Prop :=
+  ∃ ψ : M →ₗ[R] N, ∃ φ : N →ₗ[R] M, ⇑ψ = u ∧ ⇑φ = v ∧ ψ.IsQuasiInverse φ
+abbrev XLinearMapIsLeftQuasiInverseOf {M N R : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (u : M → N) (v : N → M) : Prop :=
+  ∃ ψ : M →ₗ[R] N, ∃ φ : N →ₗ[R] M, ⇑ψ = u ∧ ⇑φ = v ∧ ψ.IsLeftQuasiInverse φ
+abbrev XLinearMapIsRightQuasiInverseOf {M N R : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (u : M → N) (v : N → M) : Prop :=
+  ∃ ψ : M →ₗ[R] N, ∃ φ : N →ₗ[R] M, ⇑ψ = u ∧ ⇑φ = v ∧ ψ.IsRightQuasiInverse φ
+abbrev XCLMIsFredholmOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) : Prop := ∃ ψ : E →L[𝕜] F, ⇑ψ = f ∧ ψ.IsFredholm
+abbrev XNullhomotopicOf {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) : Prop := ∃ ψ : C(X, Y), ⇑ψ = f ∧ ψ.Nullhomotopic
+abbrev XLieHomIsIdealMorphismOf {L L' R : Type} [CommRing R] [LieRing L] [LieAlgebra R L] [LieRing L'] [LieAlgebra R L'] (f : L → L') : Prop :=
+  ∃ ψ : L →ₗ⁅R⁆ L', ⇑ψ = f ∧ ψ.IsIdealMorphism
+noncomputable abbrev XConstantCoeffOf {R : Type} [Ring R] (p : Polynomial R) : R := Polynomial.constantCoeff p
+abbrev XRingHomEtaleOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.Etale
+abbrev XRingHomFormallyEtaleOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.FormallyEtale
+abbrev XRingHomIsPurelyInseparableOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.IsPurelyInseparable
+abbrev XCramerOf {α ι : Type} [CommRing α] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι α) (b : ι → α) : ι → α := Matrix.cramer A b
+abbrev XRingHomIsStandardSmoothOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.IsStandardSmooth
+abbrev XRingHomIsStandardSmoothOfRelDimOf {R S : Type} [CommRing R] [CommRing S] (n : ℝ) (f : R → S) : Prop :=
+  ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.IsStandardSmoothOfRelativeDimension ⌊n⌋₊
+abbrev XNormNonincOf {V W : Type} [NormedAddCommGroup V] [NormedAddCommGroup W] (f : V → W) : Prop :=
+  ∃ ψ : NormedAddGroupHom V W, ⇑ψ = f ∧ ψ.NormNoninc
+abbrev XAbsValueIsEquivOf {R : Type} [Semiring R] (v w : R → ℝ) : Prop :=
+  ∃ ψ φ : AbsoluteValue R ℝ, ⇑ψ = v ∧ ⇑φ = w ∧ ψ.IsEquiv φ
+abbrev XAbsValueIsNontrivialOf {R : Type} [Semiring R] (v : R → ℝ) : Prop :=
+  ∃ ψ : AbsoluteValue R ℝ, ⇑ψ = v ∧ ψ.IsNontrivial
+abbrev XEndIsSemisimpleOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) : Prop := ∃ ψ : Module.End R M, ⇑ψ = f ∧ ψ.IsSemisimple
+abbrev XEndIsFinitelySemisimpleOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) : Prop := ∃ ψ : Module.End R M, ⇑ψ = f ∧ ψ.IsFinitelySemisimple
+noncomputable abbrev XMaxGenEigenspaceOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) (μ : R) : Set M :=
+  XAt (F := Module.End R M) f (fun ψ => (ψ.maxGenEigenspace μ : Set M)) ∅
+noncomputable abbrev XQuadraticCharOf {F : Type} [Field F] [Finite F] (a : F) : ℝ := by
+  classical haveI := Fintype.ofFinite F; exact ((quadraticChar F a : ℤ) : ℝ)
+/-- `f` is the map of a valuation (Mathlib `Valuation R G`). -/
+abbrev XIsValuationOf {R G : Type} [Ring R] [LinearOrderedCommMonoidWithZero G] (f : R → G) : Prop := ∃ ψ : Valuation R G, ⇑ψ = f
+abbrev XValuationIsNontrivialOf {R G : Type} [Ring R] [LinearOrderedCommMonoidWithZero G] (f : R → G) : Prop := ∃ ψ : Valuation R G, ⇑ψ = f ∧ ψ.IsNontrivial
+abbrev XValuationIsEquivOf {R G : Type} [Ring R] [LinearOrderedCommMonoidWithZero G] (f g : R → G) : Prop := ∃ ψ φ : Valuation R G, ⇑ψ = f ∧ ⇑φ = g ∧ ψ.IsEquiv φ
+abbrev XValuationRankOneOf {R G : Type} [Ring R] [LinearOrderedCommGroupWithZero G] (f : R → G) : Prop := ∃ ψ : Valuation R G, ⇑ψ = f ∧ Nonempty ψ.RankOne
+abbrev XValuationIsRankOneDiscreteOf {R G : Type} [Ring R] [LinearOrderedCommGroupWithZero G] (f : R → G) : Prop := ∃ ψ : Valuation R G, ⇑ψ = f ∧ ψ.IsRankOneDiscrete
+abbrev XValuedVOf {R G : Type} [LinearOrderedCommGroupWithZero G] [Ring R] [ValuedOver G R] (x : R) : G := Valued.v x
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

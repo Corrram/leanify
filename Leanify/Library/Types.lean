@@ -6372,7 +6372,171 @@ def table10 : List (Ty × Codes × Codes × List Ty) := [
   (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{NatIso}", w!"Leanify.Types.UNatIsoRelOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1010
   (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .tapp (.tapp (.tcon (K0 + 146)) (Q)) (P) ⟶ .prop, w!"\\operatorname{Adjunction}", w!"Leanify.Types.UAdjointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1011
   (.prop, w!"\\operatorname{Equivalent}", w!"Leanify.Types.UEquivalentCatOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)])]  -- C0 + 1012
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10
+def table11 : List (Ty × Codes × Codes × List Ty) := [
+  (PQ ⟶ .prop, w!"\\operatorname{YIsLinearEquivOf}", w!"Leanify.Types.YIsLinearEquivOf", [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1013
+  (PQ ⟶ .prop, w!"\\operatorname{YIsContinuousLinearEquivOf}", w!"Leanify.Types.YIsContinuousLinearEquivOf", [cls 10 (.par 2), cls 13, cls 24, clsOver 35 (.par 2), cls 13 Q, cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1014
+  (PQ ⟶ .prop, w!"\\operatorname{YIsAddEquivOf}", w!"Leanify.Types.YIsAddEquivOf", [cls 6, cls 6 Q]),  -- C0 + 1015
+  (PQ ⟶ .prop, w!"\\operatorname{YIsMulEquivOf}", w!"Leanify.Types.YIsMulEquivOf", [cls 0, cls 0 Q]),  -- C0 + 1016
+  (PQ ⟶ .prop, w!"\\operatorname{YIsMeasurableEquivOf}", w!"Leanify.Types.YIsMeasurableEquivOf", [cls 85, cls 85 Q]),  -- C0 + 1017
+  (PQ ⟶ .prop, w!"\\operatorname{YIsOrderIsoOf}", w!"Leanify.Types.YIsOrderIsoOf", [cls 30, cls 30 Q]),  -- C0 + 1018
+  (PQ ⟶ .prop, w!"\\operatorname{YIsOrderEmbeddingOf}", w!"Leanify.Types.YIsOrderEmbeddingOf", [cls 30, cls 30 Q]),  -- C0 + 1019
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{LinearEquiv.symm}", w!"Leanify.Types.YLinearEquivSymmOf", [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1020
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{ContinuousLinearEquiv.symm}", w!"Leanify.Types.YContinuousLinearEquivSymmOf", [cls 10 (.par 2), cls 13, cls 24, clsOver 35 (.par 2), cls 13 Q, cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1021
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{AlgEquiv.symm}", w!"Leanify.Types.YAlgEquivSymmOf", [cls 11 (.par 2), cls 10, clsOver 37 (.par 2), cls 10 Q, clsOver 37 (.par 2) Q]),  -- C0 + 1022
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{RingEquiv.symm}", w!"Leanify.Types.YRingEquivSymmOf", [cls 0, cls 6, cls 7, cls 0 Q, cls 6 Q]),  -- C0 + 1023
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{AddEquiv.symm}", w!"Leanify.Types.YAddEquivSymmOf", [cls 6, cls 7, cls 6 Q]),  -- C0 + 1024
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{MulEquiv.symm}", w!"Leanify.Types.YMulEquivSymmOf", [cls 0, cls 1, cls 0 Q]),  -- C0 + 1025
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{Homeomorph.symm}", w!"Leanify.Types.YHomeomorphSymmOf", [cls 13, cls 13 Q, cls 20]),  -- C0 + 1026
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{MeasurableEquiv.symm}", w!"Leanify.Types.YMeasurableEquivSymmOf", [cls 85, cls 85 Q, cls 20]),  -- C0 + 1027
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{IsometryEquiv.symm}", w!"Leanify.Types.YIsometryEquivSymmOf", [cls 15, cls 15 Q, cls 20]),  -- C0 + 1028
+  (SP ⟶ .real ⟶ (P ⟶ P), w!"\\operatorname{frobeniusEquiv}", w!"Leanify.Types.YFrobeniusEquivOf", [cls 11]),  -- C0 + 1029
+  (SP ⟶ .real ⟶ .real ⟶ (P ⟶ P), w!"\\operatorname{iterateFrobeniusEquiv}", w!"Leanify.Types.YIterateFrobeniusEquivOf", [cls 11]),  -- C0 + 1030
+  ((P ⟶ P) ⟶ PQ ⟶ (Q ⟶ Q), w!"\\operatorname{Equiv.Perm.extendDomain}", w!"Leanify.Types.YPermExtendDomainOf", []),  -- C0 + 1031
+  ((P ⟶ P) ⟶ .prop, w!"\\operatorname{LinearEquiv.transvections}", w!"Leanify.Types.YIsTransvectionOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 1032
+  ((P ⟶ P) ⟶ .prop, w!"\\operatorname{LinearEquiv.dilatransvections}", w!"Leanify.Types.YIsDilatransvectionOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 1033
+  (PQ ⟶ .prop, w!"\\operatorname{Equiv.Computable}", w!"Leanify.Types.YEquivComputableOf", [cls (K0 + 17), cls (K0 + 17) Q]),  -- C0 + 1034
+  (MAT ⟶ ((Q ⟶ P) ⟶ (Q ⟶ P)), w!"\\operatorname{Matrix.toLin'}", w!"Leanify.Types.YMatrixToLinOf", [cls 11, cls 182 Q, cls 183 Q]),  -- C0 + 1035
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{LinearMap.adjoint}", w!"Leanify.Types.YLinearMapAdjointOf", [cls 38 (.par 2), cls 26, clsOver 41 (.par 2), clsOver 36 (.par 2), cls 26 Q, clsOver 41 (.par 2) Q, clsOver 36 (.par 2) Q]),  -- C0 + 1036
+  (((Q ⟶ P) ⟶ (Q ⟶ P)) ⟶ MAT, w!"\\operatorname{LinearMap.toMatrix'}", w!"Leanify.Types.YLinearMapToMatrixOf", [cls 11, cls 182 Q, cls 183 Q]),  -- C0 + 1037
+  (P ⟶ P, w!"\\operatorname{FiniteField.frobeniusAlgEquivOfAlgebraic}", w!"Leanify.Types.YFiniteFieldFrobeniusOf", [cls 12, cls 12 Q, cls 21 Q, clsOver 37 Q]),  -- C0 + 1038
+  (POL ⟶ P ⟶ POL, w!"\\operatorname{Polynomial.taylorEquiv}", w!"Leanify.Types.YTaylorEquivOf", [cls 11]),  -- C0 + 1039
+  (PQ ⟶ .prop, w!"\\operatorname{YIsStarAlgEquivOf}", w!"Leanify.Types.YIsStarAlgEquivOf", [cls 11 (.par 2), cls 10, cls 93, clsOver 37 (.par 2), cls 10 Q, cls 93 Q, clsOver 37 (.par 2) Q]),  -- C0 + 1040
+  (PQ ⟶ .prop, w!"\\operatorname{YIsUniformEquivOf}", w!"Leanify.Types.YIsUniformEquivOf", [cls 144, cls 144 Q]),  -- C0 + 1041
+  (PQ ⟶ .prop, w!"\\operatorname{YIsLieEquivOf}", w!"Leanify.Types.YIsLieEquivOf", [cls 11 (.par 2), cls 96, clsOver 97 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q]),  -- C0 + 1042
+  (PQ ⟶ .prop, w!"\\operatorname{YIsDilationEquivOf}", w!"Leanify.Types.YIsDilationEquivOf", [cls 15, cls 15 Q]),  -- C0 + 1043
+  (PQ ⟶ .prop, w!"\\operatorname{YIsOrderRingIsoOf}", w!"Leanify.Types.YIsOrderRingIsoOf", [cls 0, cls 6, cls 30, cls 0 Q, cls 6 Q, cls 30 Q]),  -- C0 + 1044
+  (PQ ⟶ .prop, w!"\\operatorname{YIsAffineEquivOf}", w!"Leanify.Types.YIsAffineEquivOf", [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1045
+  (PQ ⟶ .prop, w!"\\operatorname{YIsContinuousAffineEquivOf}", w!"Leanify.Types.YIsContinuousAffineEquivOf", [cls 10 (.par 2), cls 13, cls 24, clsOver 35 (.par 2), cls 13 Q, cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1046
+  (RP ⟶ (Q ⟶ Q ⟶ .prop) ⟶ PQ ⟶ .prop, w!"\\operatorname{YIsRelIsoOf}", w!"Leanify.Types.YIsRelIsoOf", []),  -- C0 + 1047
+  (PQ ⟶ RP ⟶ (Q ⟶ Q ⟶ .prop) ⟶ (Q ⟶ P), w!"\\operatorname{RelIso.symm}", w!"Leanify.Types.YRelIsoSymmOf", [cls 20]),  -- C0 + 1048
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{StarAlgEquiv.symm}", w!"Leanify.Types.YStarAlgEquivSymmOf", [cls 11 (.par 2), cls 10, cls 93, clsOver 37 (.par 2), cls 10 Q, cls 93 Q, clsOver 37 (.par 2) Q]),  -- C0 + 1049
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{UniformEquiv.symm}", w!"Leanify.Types.YUniformEquivSymmOf", [cls 144, cls 144 Q, cls 20]),  -- C0 + 1050
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{LieEquiv.symm}", w!"Leanify.Types.YLieEquivSymmOf", [cls 11 (.par 2), cls 96, clsOver 97 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q]),  -- C0 + 1051
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{DilationEquiv.symm}", w!"Leanify.Types.YDilationEquivSymmOf", [cls 15, cls 15 Q, cls 20]),  -- C0 + 1052
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{OrderRingIso.symm}", w!"Leanify.Types.YOrderRingIsoSymmOf", [cls 0, cls 6, cls 30, cls 7, cls 0 Q, cls 6 Q, cls 30 Q]),  -- C0 + 1053
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{AffineEquiv.symm}", w!"Leanify.Types.YAffineEquivSymmOf", [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1054
+  (PQ ⟶ (Q ⟶ P), w!"\\operatorname{ContinuousAffineEquiv.symm}", w!"Leanify.Types.YContinuousAffineEquivSymmOf", [cls 10 (.par 2), cls 13, cls 24, clsOver 35 (.par 2), cls 13 Q, cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1055
+  (SP ⟶ (P ⟶ P), w!"\\operatorname{Submodule.reflection}", w!"Leanify.Types.YSubmoduleReflectionOf", [cls 38 Q, cls 26, clsOver 41 Q]),  -- C0 + 1056
+  (SQ ⟶ Q ⟶ Q ⟶ P, w!"\\operatorname{IsLocalization.mk'}", w!"Leanify.Types.ZLocalizationMkOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 1057
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Submodule.LinearDisjoint}", w!"Leanify.Types.ZSubmoduleLinearDisjointOf", [cls 11 Q, cls 10, clsOver 37 Q]),  -- C0 + 1058
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Ideal.minimalPrimes}", w!"Leanify.Types.ZIdealMinimalPrimesOf", [cls 11]),  -- C0 + 1059
+  (SP, w!"\\operatorname{MaximalRealSubfield}", w!"Leanify.Types.ZMaximalRealSubfieldOf", [cls 12]),  -- C0 + 1060
+  ((SP ⟶ .prop) ⟶ (P ⟶ Q ⟶ .par 2) ⟶ (Q ⟶ .par 2) ⟶ (SQ ⟶ .prop) ⟶ .prop, w!"\\operatorname{TendstoUniformlyOnFilter}", w!"Leanify.Types.ZTendstoUniformlyOnFilterOf", [cls 144 (.par 2)]),  -- C0 + 1061
+  ((SP ⟶ .prop) ⟶ (P ⟶ Q ⟶ .par 2) ⟶ (SQ ⟶ .prop) ⟶ .prop, w!"\\operatorname{UniformCauchySeqOnFilter}", w!"Leanify.Types.ZUniformCauchySeqOnFilterOf", [cls 144 (.par 2)]),  -- C0 + 1062
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{SuperpolynomialDecayReal}", w!"Leanify.Types.ZSuperpolynomialDecayRealOf", []),  -- C0 + 1063
+  (P ⟶ SP, w!"\\operatorname{conductor}", w!"Leanify.Types.ZConductorOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 1064
+  (SQ ⟶ SP ⟶ .prop, w!"\\operatorname{IsFractional}", w!"Leanify.Types.ZIsFractionalOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 1065
+  (SP ⟶ .prop, w!"\\operatorname{SubgroupIsSubnormal}", w!"Leanify.Types.ZSubgroupIsSubnormalOf", [cls 4]),  -- C0 + 1066
+  (SP ⟶ .prop, w!"\\operatorname{AddSubgroupIsSubnormal}", w!"Leanify.Types.ZAddSubgroupIsSubnormalOf", [cls 168]),  -- C0 + 1067
+  (POL ⟶ SP, w!"\\operatorname{Polynomial.contentIdeal}", w!"Leanify.Types.ZContentIdealOf", [cls 11]),  -- C0 + 1068
+  (POL ⟶ SP ⟶ .prop, w!"\\operatorname{Polynomial.IsDistinguishedAt}", w!"Leanify.Types.ZIsDistinguishedAtOf", [cls 11]),  -- C0 + 1069
+  (.real ⟶ SP, w!"\\operatorname{pNilradical}", w!"Leanify.Types.ZPNilradicalOf", [cls 11]),  -- C0 + 1070
+  (MAT ⟶ .prop, w!"\\operatorname{doublyStochastic}", w!"Leanify.Types.ZDoublyStochasticOf", [cls 142, cls 33, cls 170, cls 182 Q, cls 183 Q]),  -- C0 + 1071
+  (MAT ⟶ .prop, w!"\\operatorname{Matrix.rowStochastic}", w!"Leanify.Types.ZRowStochasticOf", [cls 142, cls 33, cls 170, cls 182 Q, cls 183 Q]),  -- C0 + 1072
+  (MAT ⟶ .prop, w!"\\operatorname{Matrix.colStochastic}", w!"Leanify.Types.ZColStochasticOf", [cls 142, cls 33, cls 170, cls 182 Q, cls 183 Q]),  -- C0 + 1073
+  (SP ⟶ PQ ⟶ .prop, w!"\\operatorname{AddSubmonoid.IsLocalizationMap}", w!"Leanify.Types.ZAddIsLocalizationMapOf", [cls 169, cls 169 Q]),  -- C0 + 1074
+  (SP, w!"\\operatorname{perfectClosure}", w!"Leanify.Types.ZPerfectClosureOf", [cls 12 Q, cls 12, clsOver 37 Q]),  -- C0 + 1075
+  (.real ⟶ .real, w!"\\operatorname{unitInterval.sigmoid}", w!"Leanify.Types.ZSigmoidOf", []),  -- C0 + 1076
+  (SQ ⟶ .real, w!"\\operatorname{Ideal.ramificationIdxIn}", w!"Leanify.Types.ZRamificationIdxInOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 1077
+  (SQ ⟶ .real, w!"\\operatorname{Ideal.inertiaDegIn}", w!"Leanify.Types.ZInertiaDegInOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 1078
+  (SP ⟶ SP, w!"\\operatorname{SubgroupFocalSubgroup}", w!"Leanify.Types.ZSubgroupFocalSubgroupOf", [cls 4]),  -- C0 + 1079
+  (SP ⟶ .prop, w!"\\operatorname{SubmonoidMulSaturated}", w!"Leanify.Types.ZSubmonoidMulSaturatedOf", [cls 3]),  -- C0 + 1080
+  (SP ⟶ .prop, w!"\\operatorname{AddSubmonoidAddSaturated}", w!"Leanify.Types.ZAddSubmonoidAddSaturatedOf", [cls 167]),  -- C0 + 1081
+  (.real ⟶ SP, w!"\\operatorname{rootsOfUnity}", w!"Leanify.Types.ZRootsOfUnityOf", [cls 80]),  -- C0 + 1082
+  (.real ⟶ PQ ⟶ .prop, w!"\\operatorname{AntilipschitzWith}", w!"Leanify.Types.ZAntilipschitzWithOf", [cls 15, cls 15 Q]),  -- C0 + 1083
+  (.real ⟶ PQ ⟶ .prop, w!"\\operatorname{MemHolder}", w!"Leanify.Types.ZMemHolderOf", [cls 15, cls 15 Q]),  -- C0 + 1084
+  (.real ⟶ .real ⟶ PQ ⟶ SP ⟶ .prop, w!"\\operatorname{HolderOnWith}", w!"Leanify.Types.ZHolderOnWithOf", [cls 15, cls 15 Q]),  -- C0 + 1085
+  (.real ⟶ PQ ⟶ .real, w!"\\operatorname{nnHolderNorm}", w!"Leanify.Types.ZNNHolderNormOf", [cls 15, cls 15 Q]),  -- C0 + 1086
+  (.real ⟶ (cls (K0 + 19)) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{ProbabilityTheory.HasSubgaussianMGF}", w!"Leanify.Types.ZHasSubgaussianMGFOf", [cls 85]),  -- C0 + 1087
+  (.real ⟶ .real ⟶ .real, w!"\\operatorname{NNReal.agm}", w!"Leanify.Types.ZAgmOf", [])]  -- C0 + 1088
+def table12 : List (Ty × Codes × Codes × List Ty) := [
+  (PQ ⟶ .prop, w!"\\operatorname{AddMonoidHom}", w!"Leanify.Types.XIsAddMonoidHomOf", [cls 167, cls 167 Q]),  -- C0 + 1089
+  (PQ ⟶ .prop, w!"\\operatorname{AddGroupHom}", w!"Leanify.Types.XIsAddGroupHomOf", [cls 168, cls 168 Q]),  -- C0 + 1090
+  (P ⟶ .real, w!"\\operatorname{re}", w!"Leanify.Types.XRCLikeReOf", [cls 38]),  -- C0 + 1091
+  (P ⟶ .real, w!"\\operatorname{im}", w!"Leanify.Types.XRCLikeImOf", [cls 38]),  -- C0 + 1092
+  (cls 180 Q ⟶ P ⟶ P, w!"\\operatorname{aeval}", w!"Leanify.Types.XAevalOf", [cls 11 Q, cls 10, clsOver 37 Q]),  -- C0 + 1093
+  ((P ⟶ P) ⟶ Q, w!"\\operatorname{tr}", w!"Leanify.Types.XLinearMapTraceOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1094
+  ((P ⟶ P) ⟶ Q, w!"\\operatorname{det}", w!"Leanify.Types.XLinearMapDetOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1095
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.Finite}", w!"Leanify.Types.XRingHomFiniteOf", [cls 11, cls 11 Q]),  -- C0 + 1096
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.FiniteType}", w!"Leanify.Types.XRingHomFiniteTypeOf", [cls 11, cls 11 Q]),  -- C0 + 1097
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.FinitePresentation}", w!"Leanify.Types.XRingHomFinitePresentationOf", [cls 11, cls 11 Q]),  -- C0 + 1098
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.IsIntegral}", w!"Leanify.Types.XRingHomIsIntegralOf", [cls 11, cls 11 Q]),  -- C0 + 1099
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.Flat}", w!"Leanify.Types.XRingHomFlatOf", [cls 11, cls 11 Q]),  -- C0 + 1100
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.Smooth}", w!"Leanify.Types.XRingHomSmoothOf", [cls 11, cls 11 Q]),  -- C0 + 1101
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.FormallySmooth}", w!"Leanify.Types.XRingHomFormallySmoothOf", [cls 11, cls 11 Q]),  -- C0 + 1102
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.EssFiniteType}", w!"Leanify.Types.XRingHomEssFiniteTypeOf", [cls 11, cls 11 Q]),  -- C0 + 1103
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.SurjectiveOnStalks}", w!"Leanify.Types.XRingHomSurjectiveOnStalksOf", [cls 11, cls 11 Q]),  -- C0 + 1104
+  (PQ ⟶ PQ ⟶ P ⟶ .prop, w!"\\operatorname{HasFDerivAt}", w!"Leanify.Types.XHasFDerivAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 1105
+  (PQ ⟶ PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{HasFDerivWithinAt}", w!"Leanify.Types.XHasFDerivWithinAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 1106
+  (PQ ⟶ PQ ⟶ P ⟶ .prop, w!"\\operatorname{HasStrictFDerivAt}", w!"Leanify.Types.XHasStrictFDerivAtOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 1107
+  (PQ ⟶ SP ⟶ P ⟶ PQ, w!"\\operatorname{fderivWithin}", w!"Leanify.Types.XFDerivWithinOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 1108
+  (PQ ⟶ .prop, w!"\\operatorname{IsInvertible}", w!"Leanify.Types.XCLMIsInvertibleOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 1109
+  (PQ ⟶ PQ ⟶ .prop, w!"\\operatorname{Homotopic}", w!"Leanify.Types.XHomotopicOf", [cls 13, cls 13 Q]),  -- C0 + 1110
+  (PQ ⟶ PQ ⟶ SP ⟶ .prop, w!"\\operatorname{HomotopicRel}", w!"Leanify.Types.XHomotopicRelOf", [cls 13, cls 13 Q]),  -- C0 + 1111
+  (.real ⟶ .real, w!"\\operatorname{rothNumberNat}", w!"Leanify.Types.XRothNumberNatOf", []),  -- C0 + 1112
+  (SP ⟶ .real, w!"\\operatorname{addRothNumber}", w!"Leanify.Types.XAddRothNumberOf", [cls 167]),  -- C0 + 1113
+  (POL ⟶ PQ ⟶ Q ⟶ Q, w!"\\operatorname{eval₂}", w!"Leanify.Types.XEval₂Of", [cls 11, cls 11 Q]),  -- C0 + 1114
+  (P ⟶ Q, w!"\\operatorname{Algebra.norm}", w!"Leanify.Types.XAlgebraNormOf", [cls 11 Q, cls 10, clsOver 37 Q]),  -- C0 + 1115
+  (P ⟶ Q, w!"\\operatorname{Algebra.trace}", w!"Leanify.Types.XAlgebraTraceOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 1116
+  (P ⟶ Q, w!"\\operatorname{counit}", w!"Leanify.Types.XCounitOf", [cls 11 Q, cls 24, clsOver 35 Q, clsOver 235 Q]),  -- C0 + 1117
+  (P ⟶ P, w!"\\operatorname{antipode}", w!"Leanify.Types.XAntipodeOf", [cls 11 Q, cls 10, clsOver (SegD1.K0 + 19) Q]),  -- C0 + 1118
+  ((P ⟶ P) ⟶ cls 180 Q, w!"\\operatorname{charpoly}", w!"Leanify.Types.XLinearMapCharpolyOf", [cls 12 Q, cls 24, clsOver 35 Q, clsOver 36 Q]),  -- C0 + 1119
+  (PQ ⟶ Q ⟶ P, w!"\\operatorname{inverse}", w!"Leanify.Types.XCLMInverseOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 1120
+  (P ⟶ SP ⟶ P, w!"\\operatorname{starProjection}", w!"Leanify.Types.XStarProjectionOf", [cls 26, clsR 28]),  -- C0 + 1121
+  (P ⟶ SP ⟶ SP ⟶ P, w!"\\operatorname{projection}", w!"Leanify.Types.XProjectionAlongOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 1122
+  (.real ⟶ (.real ⟶ P) ⟶ P, w!"\\operatorname{partialSups}", w!"Leanify.Types.XPartialSupsOf", [cls 149]),  -- C0 + 1123
+  ((P ⟶ P) ⟶ P ⟶ .real, w!"\\operatorname{rayleighQuotient}", w!"Leanify.Types.XRayleighQuotientOf", [cls 26, clsR 28]),  -- C0 + 1124
+  (SP ⟶ .real, w!"\\operatorname{mulRothNumber}", w!"Leanify.Types.XMulRothNumberOf", [cls 3]),  -- C0 + 1125
+  (P ⟶ .real, w!"\\operatorname{normSq}", w!"Leanify.Types.XRCLikeNormSqOf", [cls 38]),  -- C0 + 1126
+  (PQ ⟶ Q ⟶ .prop, w!"\\operatorname{IsIntegralElem}", w!"Leanify.Types.XRingHomIsIntegralElemOf", [cls 11, cls 10 Q]),  -- C0 + 1127
+  (PQ ⟶ .prop, w!"\\operatorname{IsStandardOpenImmersion}", w!"Leanify.Types.XRingHomIsStandardOpenImmersionOf", [cls 11, cls 11 Q]),  -- C0 + 1128
+  (P ⟶ MAT, w!"\\operatorname{scalar}", w!"Leanify.Types.XScalarMatrixOf", [cls 10, cls 182 Q, cls 183 Q]),  -- C0 + 1129
+  (PQ ⟶ .prop, w!"\\operatorname{RingHomIsometric}", w!"Leanify.Types.XRingHomIsometricOf", [cls 91, cls 91 Q]),  -- C0 + 1130
+  ((P ⟶ P) ⟶ .prop, w!"\\operatorname{IsPositive}", w!"Leanify.Types.XLinearMapIsPositiveOf", [cls 26, clsR 28]),  -- C0 + 1131
+  ((P ⟶ P) ⟶ .prop, w!"\\operatorname{IsSymmetricProjection}", w!"Leanify.Types.XIsSymmetricProjectionOf", [cls 26, clsR 28]),  -- C0 + 1132
+  (.real ⟶ P ⟶ POL, w!"\\operatorname{monomial}", w!"Leanify.Types.XMonomialOf", [cls 10]),  -- C0 + 1133
+  (POL ⟶ .real ⟶ POL, w!"\\operatorname{expand}", w!"Leanify.Types.XExpandOf", [cls 11]),  -- C0 + 1134
+  (POL ⟶ P ⟶ POL, w!"\\operatorname{taylor}", w!"Leanify.Types.XTaylorOf", [cls 10]),  -- C0 + 1135
+  (.real ⟶ POL ⟶ POL, w!"\\operatorname{hasseDeriv}", w!"Leanify.Types.XHasseDerivOf", [cls 10]),  -- C0 + 1136
+  (POL ⟶ PQ ⟶ cls 180 Q, w!"\\operatorname{map}", w!"Leanify.Types.XPolyMapOf", [cls 11, cls 11 Q]),  -- C0 + 1137
+  (PQ ⟶ .prop, w!"\\operatorname{LieHom}", w!"Leanify.Types.XIsLieHomOf", [cls 11 (.par 2), cls 96, clsOver 97 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q]),  -- C0 + 1138
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.FaithfullyFlat}", w!"Leanify.Types.XRingHomFaithfullyFlatOf", [cls 11, cls 11 Q]),  -- C0 + 1139
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.FormallyUnramified}", w!"Leanify.Types.XRingHomFormallyUnramifiedOf", [cls 11, cls 11 Q]),  -- C0 + 1140
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.QuasiFinite}", w!"Leanify.Types.XRingHomQuasiFiniteOf", [cls 11, cls 11 Q]),  -- C0 + 1141
+  (PQ ⟶ .prop, w!"\\operatorname{HasLeftInverse}", w!"Leanify.Types.XCLMHasLeftInverseOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 1142
+  (PQ ⟶ .prop, w!"\\operatorname{HasRightInverse}", w!"Leanify.Types.XCLMHasRightInverseOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 1143
+  (PQ ⟶ .prop, w!"\\operatorname{HasFiniteRange}", w!"Leanify.Types.XLinearMapHasFiniteRangeOf", [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1144
+  (PQ ⟶ .prop, w!"\\operatorname{HasNoetherianRange}", w!"Leanify.Types.XLinearMapHasNoetherianRangeOf", [cls 10 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1145
+  (PQ ⟶ (Q ⟶ P) ⟶ .prop, w!"\\operatorname{IsQuasiInverse}", w!"Leanify.Types.XLinearMapIsQuasiInverseOf", [cls 11 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1146
+  (PQ ⟶ (Q ⟶ P) ⟶ .prop, w!"\\operatorname{IsLeftQuasiInverse}", w!"Leanify.Types.XLinearMapIsLeftQuasiInverseOf", [cls 11 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1147
+  (PQ ⟶ (Q ⟶ P) ⟶ .prop, w!"\\operatorname{IsRightQuasiInverse}", w!"Leanify.Types.XLinearMapIsRightQuasiInverseOf", [cls 11 (.par 2), cls 24, clsOver 35 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1148
+  (PQ ⟶ .prop, w!"\\operatorname{IsFredholm}", w!"Leanify.Types.XCLMIsFredholmOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 1149
+  (PQ ⟶ .prop, w!"\\operatorname{Nullhomotopic}", w!"Leanify.Types.XNullhomotopicOf", [cls 13, cls 13 Q]),  -- C0 + 1150
+  (PQ ⟶ .prop, w!"\\operatorname{IsIdealMorphism}", w!"Leanify.Types.XLieHomIsIdealMorphismOf", [cls 11 (.par 2), cls 96, clsOver 97 (.par 2), cls 96 Q, clsOver 97 (.par 2) Q]),  -- C0 + 1151
+  (POL ⟶ P, w!"\\operatorname{constantCoeff}", w!"Leanify.Types.XConstantCoeffOf", [cls 10]),  -- C0 + 1152
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.Etale}", w!"Leanify.Types.XRingHomEtaleOf", [cls 11, cls 11 Q]),  -- C0 + 1153
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.FormallyEtale}", w!"Leanify.Types.XRingHomFormallyEtaleOf", [cls 11, cls 11 Q]),  -- C0 + 1154
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.IsPurelyInseparable}", w!"Leanify.Types.XRingHomIsPurelyInseparableOf", [cls 11, cls 11 Q]),  -- C0 + 1155
+  (MAT ⟶ (Q ⟶ P) ⟶ Q ⟶ P, w!"\\operatorname{cramer}", w!"Leanify.Types.XCramerOf", [cls 11, cls 182 Q, cls 183 Q])  -- C0 + 1156
+]
+def table13 : List (Ty × Codes × Codes × List Ty) := [
+  (PQ ⟶ .prop, w!"\\operatorname{RingHom.IsStandardSmooth}", w!"Leanify.Types.XRingHomIsStandardSmoothOf", [cls 11, cls 11 Q]),  -- C0 + 1157
+  (.real ⟶ PQ ⟶ .prop, w!"\\operatorname{RingHom.IsStandardSmoothOfRelativeDimension}", w!"Leanify.Types.XRingHomIsStandardSmoothOfRelDimOf", [cls 11, cls 11 Q]),  -- C0 + 1158
+  (PQ ⟶ .prop, w!"\\operatorname{NormNoninc}", w!"Leanify.Types.XNormNonincOf", [cls 26, cls 26 Q]),  -- C0 + 1159
+  ((P ⟶ .real) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{AbsoluteValue.IsEquiv}", w!"Leanify.Types.XAbsValueIsEquivOf", [cls 142]),  -- C0 + 1160
+  ((P ⟶ .real) ⟶ .prop, w!"\\operatorname{AbsoluteValue.IsNontrivial}", w!"Leanify.Types.XAbsValueIsNontrivialOf", [cls 142]),  -- C0 + 1161
+  ((P ⟶ P) ⟶ .prop, w!"\\operatorname{IsSemisimple}", w!"Leanify.Types.XEndIsSemisimpleOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1162
+  ((P ⟶ P) ⟶ .prop, w!"\\operatorname{IsFinitelySemisimple}", w!"Leanify.Types.XEndIsFinitelySemisimpleOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1163
+  ((P ⟶ P) ⟶ Q ⟶ SP, w!"\\operatorname{maxGenEigenspace}", w!"Leanify.Types.XMaxGenEigenspaceOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1164
+  (P ⟶ .real, w!"\\operatorname{quadraticChar}", w!"Leanify.Types.XQuadraticCharOf", [cls 12, cls 21]),  -- C0 + 1165
+  (PQ ⟶ .prop, w!"\\operatorname{Valuation}", w!"Leanify.Types.XIsValuationOf", [cls 10, cls 227 Q]),  -- C0 + 1166
+  (PQ ⟶ .prop, w!"\\operatorname{Valuation.IsNontrivial}", w!"Leanify.Types.XValuationIsNontrivialOf", [cls 10, cls 227 Q]),  -- C0 + 1167
+  (PQ ⟶ PQ ⟶ .prop, w!"\\operatorname{Valuation.IsEquiv}", w!"Leanify.Types.XValuationIsEquivOf", [cls 10, cls 227 Q]),  -- C0 + 1168
+  (PQ ⟶ .prop, w!"\\operatorname{Valuation.RankOne}", w!"Leanify.Types.XValuationRankOneOf", [cls 10, cls 228 Q]),  -- C0 + 1169
+  (PQ ⟶ .prop, w!"\\operatorname{Valuation.IsRankOneDiscrete}", w!"Leanify.Types.XValuationIsRankOneDiscreteOf", [cls 10, cls 228 Q]),  -- C0 + 1170
+  (P ⟶ Q, w!"\\operatorname{Valued.v}", w!"Leanify.Types.XValuedVOf", [cls 228 Q, cls 10, clsOver (K0 + 46) Q])  -- C0 + 1171
+]
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -6418,6 +6582,7 @@ def builtThms : List (Nat × Codes) := [
 ]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kindOver phrase!"inner product space" phrase!"inner product spaces" [cls 26, clsOver 41 Q] "over an rclike field `K` of the article (the real or the complex numbers): `an inner product space $V$ over $K$` (Mathlib `NormedAddCommGroup V`, `InnerProductSpace K V`)",
   kind phrase!"product formula field" phrase!"product formula fields" [12, K0 + 143] "a field with a chosen family of absolute values satisfying the product formula: a finite multiset of archimedean absolute values and a set of nonarchimedean ones, almost all equal to `1` at a nonzero element, whose product at a nonzero element is `1`, the setting of heights (a number field with its places is one; Mathlib `Field K`, `Height.AdmissibleAbsValues K`)",
   kindOver phrase!"real test function space" phrase!"real test function spaces" [clsOver (K0 + 144) Q] "over a set `X` of the article: a set whose elements are real functions on `X` (through an injective coercion), the test functions on which a distribution is a real function (Mathlib `FunLike F X ℝ`)",
   kindOver phrase!"distributively acted additive monoid" phrase!"distributively acted additive monoids" [cls 167, clsOver (K0 + 128) Q] "over a monoid `M` of the article: an additive monoid with an action `m • a` of `M` by additive maps, `m • 0 = 0` and `m • (a + b) = m • a + m • b` (Mathlib `AddMonoid A`, `DistribMulAction M A`)",
@@ -6718,6 +6883,40 @@ def nounsZ1 : List Noun := [
   subsetNoun phrase!"full lattice" phrase!"full lattices" (k1 (C0 + 936)) "of a real normed space: a discrete additive subgroup whose real span is the whole space (Mathlib `IsZLattice ℝ L` of a `Submodule ℤ E` with the discrete topology)"]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  mapNoun phrase!"valuation" phrase!"valuations" (kk1 (C0 + 1166)) "of a ring `R` into a linearly ordered commutative monoid with zero `G`: `v(0) = 0`, `v(1) = 1`, `v(xy) = v(x) v(y)` and `v(x + y) ≤ max(v(x), v(y))`, the map of a `Valuation R G` of Mathlib",
+  mapNoun phrase!"additive monoid homomorphism" phrase!"additive monoid homomorphisms" (kk1 (C0 + 1089)) "of additive monoids: `f(0) = 0` and `f(x + y) = f(x) + f(y)`, the map of a `M →+ N` of Mathlib (`AddMonoidHom`)",
+  mapNoun phrase!"homomorphism of additive monoids" phrase!"homomorphisms of additive monoids" (kk1 (C0 + 1089)) "of additive monoids: `f(0) = 0` and `f(x + y) = f(x) + f(y)`, the map of a `M →+ N` of Mathlib (`AddMonoidHom`)",
+  mapNoun phrase!"additive group homomorphism" phrase!"additive group homomorphisms" (kk1 (C0 + 1090)) "of additive groups: `f(x + y) = f(x) + f(y)`, the map of a `M →+ N` of Mathlib (`AddMonoidHom`)",
+  mapNoun phrase!"homomorphism of additive groups" phrase!"homomorphisms of additive groups" (kk1 (C0 + 1090)) "of additive groups: `f(x + y) = f(x) + f(y)`, the map of a `M →+ N` of Mathlib (`AddMonoidHom`)",
+  mapNoun phrase!"standard open immersion" phrase!"standard open immersions" (kk1 (C0 + 1128)) "of commutative rings: a ring homomorphism `f : R → S` that makes `S` the localization of `R` away from one element, `S ≅ R[1/r]` (Mathlib `RingHom.IsStandardOpenImmersion`, of the `R →+* S` with these values)",
+  { sing := phrase!"symmetric projection", plural := phrase!"symmetric projections", ty := P ⟶ P,
+    pred := close (lamT (P ⟶ P) (fun _ => tt) (k1 (C0 + 1132))),
+    doc := "of a real inner product space: a linear map `T` of it to itself that is symmetric and idempotent, `T ∘ T = T`, the orthogonal projection onto a subspace (Mathlib `LinearMap.IsSymmetricProjection`, of the `E →ₗ[ℝ] E` with these values)" },
+  mapNoun phrase!"Lie algebra homomorphism" phrase!"Lie algebra homomorphisms" (fun f => app (lift (.constAt (C0 + 1138) [P, Q, .par 2])) f) "of Lie algebras over the same commutative ring `R`: a linear map with `f([x, y]) = [f(x), f(y)]`, the map of a `L →ₗ⁅R⁆ L'` of Mathlib (`LieHom`)",
+  mapNoun phrase!"homomorphism of Lie algebras" phrase!"homomorphisms of Lie algebras" (fun f => app (lift (.constAt (C0 + 1138) [P, Q, .par 2])) f) "of Lie algebras over the same commutative ring `R`: a linear map with `f([x, y]) = [f(x), f(y)]`, the map of a `L →ₗ⁅R⁆ L'` of Mathlib (`LieHom`)",
+  mapNoun phrase!"star algebra isomorphism" phrase!"star algebra isomorphisms" (fun f => app (lift (.constAt (C0 + 1040) [P, Q, .par 2])) f) "of star rings that are algebras over the same commutative ring `K`: a bijective algebra homomorphism that keeps the star, the map of an `A ≃⋆ₐ[K] B` of Mathlib (`StarAlgEquiv`)",
+  mapNoun phrase!"uniform isomorphism" phrase!"uniform isomorphisms" (fun f => app (lift (.constAt (C0 + 1041) [P, Q])) f) "of uniform spaces: a uniformly continuous bijection with a uniformly continuous inverse, the map of a `X ≃ᵤ Y` of Mathlib (`UniformEquiv`)",
+  mapNoun phrase!"lie algebra isomorphism" phrase!"lie algebra isomorphisms" (fun f => app (lift (.constAt (C0 + 1042) [P, Q, .par 2])) f) "of Lie algebras over the same commutative ring `K`: a bijective linear map that keeps the bracket, the map of an `L ≃ₗ⁅K⁆ M` of Mathlib (`LieEquiv`)",
+  mapNoun phrase!"dilation equivalence" phrase!"dilation equivalences" (fun f => app (lift (.constAt (C0 + 1043) [P, Q])) f) "of metric spaces: a bijection that multiplies all distances by one positive constant (a similarity), the map of a `X ≃ᵈ Y` of Mathlib (`DilationEquiv`)",
+  mapNoun phrase!"ordered ring isomorphism" phrase!"ordered ring isomorphisms" (fun f => app (lift (.constAt (C0 + 1044) [P, Q])) f) "of two ordered sets with an addition and a multiplication (ordered rings, ordered fields): a ring isomorphism with `f(x) ≤ f(y)` exactly where `x ≤ y`, the map of a `R ≃+*o S` of Mathlib (`OrderRingIso`)",
+  mapNoun phrase!"isomorphism of ordered rings" phrase!"isomorphisms of ordered rings" (fun f => app (lift (.constAt (C0 + 1044) [P, Q])) f) "of two ordered sets with an addition and a multiplication (ordered rings, ordered fields): a ring isomorphism with `f(x) ≤ f(y)` exactly where `x ≤ y`, the map of a `R ≃+*o S` of Mathlib (`OrderRingIso`)",
+  mapNoun phrase!"affine isomorphism" phrase!"affine isomorphisms" (fun f => app (lift (.constAt (C0 + 1045) [P, Q, .par 2])) f) "of modules or vector spaces over the same ring or field `K`, as affine spaces over themselves: a bijection `x ↦ g(x) + b` with `g` linear, the map of a `V ≃ᵃ[K] W` of Mathlib (`AffineEquiv`, the special case of vector spaces)",
+  mapNoun phrase!"affine equivalence" phrase!"affine equivalences" (fun f => app (lift (.constAt (C0 + 1045) [P, Q, .par 2])) f) "of modules or vector spaces over the same ring or field `K`, as affine spaces over themselves: a bijection `x ↦ g(x) + b` with `g` linear, the map of a `V ≃ᵃ[K] W` of Mathlib (`AffineEquiv`, the special case of vector spaces)",
+  mapNoun phrase!"continuous affine isomorphism" phrase!"continuous affine isomorphisms" (fun f => app (lift (.constAt (C0 + 1046) [P, Q, .par 2])) f) "of topological modules or vector spaces over the same ring or field `K`, as affine spaces over themselves: an affine isomorphism that is a homeomorphism, the map of a `V ≃ᴬ[K] W` of Mathlib (`ContinuousAffineEquiv`, the special case of vector spaces)",
+  mapNoun phrase!"continuous affine equivalence" phrase!"continuous affine equivalences" (fun f => app (lift (.constAt (C0 + 1046) [P, Q, .par 2])) f) "of topological modules or vector spaces over the same ring or field `K`, as affine spaces over themselves: an affine isomorphism that is a homeomorphism, the map of a `V ≃ᴬ[K] W` of Mathlib (`ContinuousAffineEquiv`, the special case of vector spaces)",
+  mapNoun phrase!"linear isomorphism" phrase!"linear isomorphisms" (fun f => app (lift (.constAt (C0 + 1013) [P, Q, .par 2])) f) "of modules or vector spaces over the same ring or field `K`: a bijective linear map, the map of a `V ≃ₗ[K] W` of Mathlib (`LinearEquiv`)",
+  mapNoun phrase!"linear equivalence" phrase!"linear equivalences" (fun f => app (lift (.constAt (C0 + 1013) [P, Q, .par 2])) f) "(a linear isomorphism: Mathlib `LinearEquiv`)",
+  mapNoun phrase!"continuous linear equivalence" phrase!"continuous linear equivalences" (fun f => app (lift (.constAt (C0 + 1014) [P, Q, .par 2])) f) "of topological modules or vector spaces over the same ring or field `K`: a linear isomorphism that is a homeomorphism, the map of a `V ≃L[K] W` of Mathlib (`ContinuousLinearEquiv`)",
+  mapNoun phrase!"continuous linear isomorphism" phrase!"continuous linear isomorphisms" (fun f => app (lift (.constAt (C0 + 1014) [P, Q, .par 2])) f) "(a continuous linear equivalence: Mathlib `ContinuousLinearEquiv`)",
+  mapNoun phrase!"additive isomorphism" phrase!"additive isomorphisms" (fun f => app (lift (.constAt (C0 + 1015) [P, Q])) f) "of two sets with an addition (additive groups, additive monoids): a bijective map with `f(x + y) = f(x) + f(y)`, the map of a `A ≃+ B` of Mathlib (`AddEquiv`)",
+  mapNoun phrase!"multiplicative isomorphism" phrase!"multiplicative isomorphisms" (fun f => app (lift (.constAt (C0 + 1016) [P, Q])) f) "of two sets with a multiplication (groups, monoids): a bijective map with `f(xy) = f(x)f(y)`, the map of a `G ≃* H` of Mathlib (`MulEquiv`)",
+  mapNoun phrase!"measurable equivalence" phrase!"measurable equivalences" (fun f => app (lift (.constAt (C0 + 1017) [P, Q])) f) "of measurable spaces: a measurable bijection with a measurable inverse, the map of a `X ≃ᵐ Y` of Mathlib (`MeasurableEquiv`)",
+  mapNoun phrase!"order isomorphism" phrase!"order isomorphisms" (fun f => app (lift (.constAt (C0 + 1018) [P, Q])) f) "of ordered sets: a bijection with `f(x) ≤ f(y)` exactly where `x ≤ y`, the map of a `X ≃o Y` of Mathlib (`OrderIso`)",
+  mapNoun phrase!"order embedding" phrase!"order embeddings" (fun f => app (lift (.constAt (C0 + 1019) [P, Q])) f) "of ordered sets: an injective map with `f(x) ≤ f(y)` exactly where `x ≤ y`, the map of a `X ↪o Y` of Mathlib (`OrderEmbedding`)",
+  { sing := phrase!"transvection", plural := phrase!"transvections", ty := P ⟶ P, pred := close (lamT (P ⟶ P) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1032) [P, Q])) f),
+    doc := "of a module over a ring `K`: a linear automorphism `y ↦ y + f(y) v` for a linear form `f` and a vector `v` with `f(v) = 0` (Mathlib `LinearEquiv.transvections K V`, of the linear isomorphism whose map it is)" },
+  { sing := phrase!"dilatransvection", plural := phrase!"dilatransvections", ty := P ⟶ P, pred := close (lamT (P ⟶ P) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1033) [P, Q])) f),
+    doc := "of a module over a ring `K`: a linear automorphism `y ↦ y + f(y) v` for a linear form `f` and a vector `v` (Mathlib `LinearEquiv.dilatransvections K V`, of the linear isomorphism whose map it is)" },
   { sing := phrase!"functor", plural := phrase!"functors", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun _f => tt,
     doc := "from a category `C` to a category `D` of the article, bound with its signature: `Let $F\\colon C\\to D$ be a functor.` Its value at an object `X` is `F(X)` and at a morphism `f` is `F(f)`; `G\\circ F` is the composite, first `F` (Mathlib `F : C ⥤ D`, `F.obj X`, `F.map f`, `F ⋙ G`)" },
   { sing := phrase!"equivalence of categories", plural := phrase!"equivalences of categories", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 970) [P, Q])) f,
@@ -7086,8 +7285,208 @@ def modsZ2 : List Modifier := [
   { phrase := phrase!"special unitary", prenominal := false, ty := MAT,
     pred := close <| lamT MAT (fun _ => tt) fun a => app (kk (C0 + 961)) a,
     doc := "of a square matrix over a commutative star ring: unitary with determinant `1` (Mathlib `Matrix.specialUnitaryGroup`)" }]
+def modsZ21 : List Modifier := [
+  { phrase := phrase!"linearly disjoint from $v$ over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun s => app2 (kk (C0 + 1058)) s t,
+    doc := "of two subsets `M`, `N` of an algebra `A` over a commutative ring `R` (named as the set of its elements): they are submodules over `R` and the map `M ⊗[R] N → A` of the multiplication is injective (Mathlib `Submodule.LinearDisjoint M N`; for subalgebras and intermediate fields, of their sets)" },
+  { phrase := phrase!"minimal prime over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 1059) s t,
+    doc := "of a subset `P` and an ideal `I` of a commutative ring: `P` is a prime ideal that contains `I` and no smaller prime ideal contains `I` (Mathlib `P ∈ I.minimalPrimes`; of a subset `I` that is no ideal, of the ideal it generates)" },
+  { phrase := phrase!"uniformly convergent to $v$ along $v$ on the filter $v$", prenominal := false, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun f => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT ((SQ ⟶ .prop)) (fun _ => tt) fun x0 => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun u => app (app2 (app (lift (.constAt (C0 + 1061) [P, Q, .par 2])) a) u f) x0,
+    doc := "of a family `(f_i)_(i∈I)` of maps from `X` to a uniform space, a map `f`, a filter on `I` and a filter `G` on `X`: for every entourage `V`, eventually along the product of the two filters `(f(x), f_i(x)) ∈ V` (Mathlib `TendstoUniformlyOnFilter`)" },
+  { phrase := phrase!"uniformly cauchy along $v$ on the filter $v$", prenominal := false, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (SQ ⟶ .prop) (fun _ => tt) fun q => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun u => app2 (app (lift (.constAt (C0 + 1062) [P, Q, .par 2])) a) u q,
+    doc := "of a family `(f_i)_(i∈I)` of maps from `X` to a uniform space, a filter on `I` and a filter `G` on `X`: for every entourage `V`, eventually along the product of the filter on pairs of indices and `G`, `(f_i(x), f_j(x)) ∈ V` (Mathlib `UniformCauchySeqOnFilter`)" },
+  { phrase := phrase!"superpolynomially decaying relative to $v$ along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun x0 => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app (app2 (k (C0 + 1063)) a u) x0,
+    doc := "of real functions `f` and `k` on a type and a filter on it: `k^n f` tends to `0` along the filter for every natural number `n` (Mathlib `Asymptotics.SuperpolynomialDecay F k f`, for real values)" },
+  { phrase := phrase!"fractional with respect to $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SQ (fun _ => tt) fun m => lamT SP (fun _ => tt) fun s => app2 (kk (C0 + 1065)) m s,
+    doc := "of a subset `I` of a commutative algebra `A` over a commutative ring `R` and a submonoid `S` of `R`: `I` is a submodule over `R` and `a I ⊆ R` (the image of `R` in `A`) for some `a ∈ S`, a fractional ideal (Mathlib `IsFractional S I`; of a subset `S` that is no submonoid, of the one it generates)" },
+  { phrase := phrase!"subnormal", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1066)),
+    doc := "of a subset of a group: a subgroup reached from the whole group by a finite chain of subgroups each normal in the one before (Mathlib `Subgroup.IsSubnormal`)" },
+  { phrase := phrase!"subnormal", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1067)),
+    doc := "of a subset of an additive group: an additive subgroup reached from the whole group by a finite chain of additive subgroups each normal in the one before (Mathlib `AddSubgroup.IsSubnormal`)" },
+  { phrase := phrase!"distinguished at $v$", prenominal := false, ty := POL,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT POL (fun _ => tt) fun f => k2 (C0 + 1069) f s,
+    doc := "of a polynomial over a commutative ring and an ideal `I`: monic and weakly Eisenstein at `I`, `X^n + a_1 X^(n-1) + ⋯ + a_n` with every `a_i ∈ I` (Mathlib `Polynomial.IsDistinguishedAt f I`)" },
+  { phrase := phrase!"doubly stochastic", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) fun a => app (kk (C0 + 1071)) a,
+    doc := "of a square matrix over an ordered semiring: nonnegative entries, and every row and every column sums to `1` (Mathlib `doublyStochastic`)" },
+  { phrase := phrase!"row stochastic", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) fun a => app (kk (C0 + 1072)) a,
+    doc := "of a square matrix over an ordered semiring: nonnegative entries, and every row sums to `1` (Mathlib `Matrix.rowStochastic`)" },
+  { phrase := phrase!"column stochastic", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) fun a => app (kk (C0 + 1073)) a,
+    doc := "of a square matrix over an ordered semiring: nonnegative entries, and every column sums to `1` (Mathlib `Matrix.colStochastic`)" },
+  { phrase := phrase!"additively localizing at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 1074) s f,
+    doc := "of a map `f` between additive commutative monoids and an additive submonoid `S` of its domain: `f` is a localization map at `S`, a homomorphism that sends `S` to additive units, every element of the target is `f(x) - f(s)` with `s ∈ S`, and `f(x) = f(y)` exactly if `c + x = c + y` for some `c ∈ S` (Mathlib `AddSubmonoid.IsLocalizationMap S f`)" },
+  { phrase := phrase!"multiplicatively saturated", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1080)),
+    doc := "of a subset of a monoid: a submonoid that contains `x` and `y` whenever it contains `x y` (Mathlib `Submonoid.MulSaturated`)" },
+  { phrase := phrase!"additively saturated", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1081)),
+    doc := "of a subset of an additive monoid: an additive submonoid that contains `x` and `y` whenever it contains `x + y` (Mathlib `AddSubmonoid.AddSaturated`)" }]
+def modsZ31 : List Modifier := [
+  { phrase := phrase!"antilipschitz with constant $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT .real (fun _ => tt) fun K => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 1083)) K f,
+    doc := "of a map between metric spaces and a real number `K ≥ 0`: `d(x, y) ≤ K d(f(x), f(y))` for all `x`, `y` (Mathlib `AntilipschitzWith K f`, `K` in `ℝ≥0`; at a negative `K`, at `0`)" },
+  { phrase := phrase!"hölder continuous with exponent $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT .real (fun _ => tt) fun r => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 1084)) r f,
+    doc := "of a map between metric spaces and a real number `r ≥ 0`: `d(f(x), f(y)) ≤ C d(x, y)^r` for some `C ≥ 0` and all `x`, `y` (Mathlib `MemHolder r f`, `r` in `ℝ≥0`; at a negative `r`, at `0`)" },
+  { phrase := phrase!"hölder continuous with constant $v$ and exponent $v$ on $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT .real (fun _ => tt) fun C => lamT .real (fun _ => tt) fun r => lamT SP (fun _ => tt) fun s => lamT PQ (fun _ => tt) fun f => app (app (app2 (kk (C0 + 1085)) C r) f) s,
+    doc := "of a map between metric spaces, real numbers `C, r ≥ 0` and a subset `A`: `d(f(x), f(y)) ≤ C d(x, y)^r` for `x`, `y` in `A` (Mathlib `HolderOnWith C r f A`, `C` and `r` in `ℝ≥0`; at a negative number, at `0`)" },
+  { phrase := phrase!"subgaussian with parameter $v$ for $v$", prenominal := false, ty := (P ⟶ .real),
+    pred := close <| lamT .real (fun _ => tt) fun c => lamT (cls (K0 + 19)) (fun _ => tt) fun m => lamT (P ⟶ .real) (fun _ => tt) fun X => app (app2 (k (C0 + 1087)) c m) X,
+    doc := "of a real function `X` on a measure space with a measure `μ` and a real number `c ≥ 0`: `X` is integrable after `exp (t X)` for every `t` and its moment generating function satisfies `E[exp (t X)] ≤ exp (c t^2 / 2)` (Mathlib `ProbabilityTheory.HasSubgaussianMGF X c μ`, `c` in `ℝ≥0`; at a negative `c`, at `0`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"standard smooth", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1157)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism that makes `S` a standard smooth algebra over `R`, a quotient of a polynomial ring in finitely many variables by a sequence of equations whose Jacobian is invertible (Mathlib `RingHom.IsStandardSmooth`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"standard smooth of relative dimension $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (.real) (fun _ => tt) fun n => lamT (PQ) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 1158) [P, Q])) n f,
+    doc := "of a map `f` between commutative rings and a natural number `n`: a ring homomorphism that makes `S` a standard smooth algebra over `R` of relative dimension `n`, with `n` more variables than equations (Mathlib `RingHom.IsStandardSmoothOfRelativeDimension n`, of the `R →+* S` with these values; at a real number, the one of its floor)" },
+  { phrase := phrase!"norm-nonincreasing", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1159)),
+    doc := "of a map between normed groups: an additive group homomorphism, bounded, with `‖f(x)‖ ≤ ‖x‖` for every `x` (Mathlib `NormedAddGroupHom.NormNoninc`, of the `NormedAddGroupHom V W` with these values)" },
+  { phrase := phrase!"equivalent as an absolute value to $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (P ⟶ .real) (fun _ => tt) fun w => lamT (P ⟶ .real) (fun _ => tt) fun v => app2 (lift (.constAt (C0 + 1160) [P])) v w,
+    doc := "of two real maps `v` and `w` on a semiring: both are absolute values and `v(x) ≤ v(y)` exactly where `w(x) ≤ w(y)` (Mathlib `AbsoluteValue.IsEquiv`, of the `AbsoluteValue R ℝ` with these values)" },
+  { phrase := phrase!"nontrivial as an absolute value", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (P ⟶ .real) (fun _ => tt) (k1 (C0 + 1161)),
+    doc := "of a real map `v` on a semiring: an absolute value with `v(x) ≠ 1` for some `x ≠ 0` (Mathlib `AbsoluteValue.IsNontrivial`, of the `AbsoluteValue R ℝ` with these values)" },
+  { phrase := phrase!"semisimple", prenominal := true, ty := P ⟶ P,
+    pred := close <| lamT (P ⟶ P) (fun _ => tt) (kk1 (C0 + 1162)),
+    doc := "of a map `T` of a module over a commutative ring to itself: linear, and the module is semisimple as a module over the polynomials with `X` acting as `T` (every `T`-invariant submodule has a `T`-invariant complement; Mathlib `Module.End.IsSemisimple`, of the `Module.End R M` with these values)" },
+  { phrase := phrase!"finitely semisimple", prenominal := true, ty := P ⟶ P,
+    pred := close <| lamT (P ⟶ P) (fun _ => tt) (kk1 (C0 + 1163)),
+    doc := "of a map `T` of a module over a commutative ring to itself: linear, and semisimple on every finitely generated `T`-invariant submodule (Mathlib `Module.End.IsFinitelySemisimple`, of the `Module.End R M` with these values)" },
+  { phrase := phrase!"nontrivial as a valuation", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1167)),
+    doc := "of a map `v` of a ring into a linearly ordered commutative monoid with zero: a valuation with a value other than `0` and `1` (Mathlib `Valuation.IsNontrivial`, of the `Valuation R G` with these values)" },
+  { phrase := phrase!"equivalent as a valuation to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun g => lamT (PQ) (fun _ => tt) fun f => kk2 (C0 + 1168) f g,
+    doc := "of two maps `v` and `w` of a ring into the same linearly ordered commutative monoid with zero: both are valuations and `v(x) ≤ v(y)` exactly where `w(x) ≤ w(y)` (Mathlib `Valuation.IsEquiv`, of the valuations with these values; Mathlib has it for valuations into two different monoids)" },
+  { phrase := phrase!"of rank one", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1169)),
+    doc := "of a map `v` of a ring into a linearly ordered commutative group with zero: a nontrivial valuation with an embedding of its values into the nonnegative real numbers, some such structure exists (Mathlib `Nonempty (Valuation.RankOne v)`, of the `Valuation R G` with these values)" },
+  { phrase := phrase!"discrete of rank one", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1170)),
+    doc := "of a map `v` of a ring into a linearly ordered commutative group with zero: a valuation whose image is a cyclic subgroup with a nontrivial generator below `1`, a discrete valuation (Mathlib `Valuation.IsRankOneDiscrete`, of the `Valuation R G` with these values)" },
+  { phrase := phrase!"finite", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1096)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a finitely generated module over `R` through `f` (Mathlib `RingHom.Finite`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"of finite type", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1097)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a finitely generated algebra over `R` through `f` (Mathlib `RingHom.FiniteType`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"of finite presentation", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1098)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a finitely presented algebra over `R` through `f` (Mathlib `RingHom.FinitePresentation`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"integral", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1099)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which every element of `S` is integral over `R` through `f`, a root of a monic polynomial over `R` mapped by `f` (Mathlib `RingHom.IsIntegral`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"flat", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1100)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a flat module over `R` through `f` (Mathlib `RingHom.Flat`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"smooth", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1101)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a smooth algebra over `R` through `f` (formally smooth and of finite presentation) (Mathlib `RingHom.Smooth`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"formally smooth", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1102)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a formally smooth algebra over `R` through `f`: square-zero thickenings lift (Mathlib `RingHom.FormallySmooth`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"essentially of finite type", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1103)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a localization of an algebra of finite type over `R` through `f` (Mathlib `RingHom.EssFiniteType`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"surjective on stalks", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1104)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which for every prime ideal `Q` of `S` the map of the localizations at `Q` and at its preimage is surjective (Mathlib `RingHom.SurjectiveOnStalks`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"with Fréchet derivative $v$ at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun d => lamT (P) (fun _ => tt) fun x => lamT (PQ) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1105) [P, Q, .par 2])) f) d) x,
+    doc := "of a map `f` between normed spaces over a nontrivially normed field `K`, a continuous linear map `T` between them and a point `x`: `f(y) = f(x) + T(y - x) + o(y - x)` as `y → x`, `T` is the derivative of `f` at `x` (Mathlib `HasFDerivAt f T x`, of the `E →L[K] F` with the values of `T`)" },
+  { phrase := phrase!"with Fréchet derivative $v$ at $v$ within $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun d => lamT (P) (fun _ => tt) fun x => lamT (SP) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun f => app (app (app (app (lift (.constAt (C0 + 1106) [P, Q, .par 2])) f) d) a) x,
+    doc := "of a map `f` between normed spaces over a nontrivially normed field `K`, a continuous linear map `T` between them, a point `x` and a set `A`: `f(y) = f(x) + T(y - x) + o(y - x)` as `y → x` in `A`, `T` is a derivative of `f` at `x` within `A` (Mathlib `HasFDerivWithinAt f T A x`, of the `E →L[K] F` with the values of `T`)" },
+  { phrase := phrase!"with strict Fréchet derivative $v$ at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun d => lamT (P) (fun _ => tt) fun x => lamT (PQ) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1107) [P, Q, .par 2])) f) d) x,
+    doc := "of a map `f` between normed spaces over a nontrivially normed field `K`, a continuous linear map `T` between them and a point `x`: `f(y) - f(z) = T(y - z) + o(y - z)` as `y, z → x`, the strict derivative (Mathlib `HasStrictFDerivAt f T x`, of the `E →L[K] F` with the values of `T`)" },
+  { phrase := phrase!"invertible", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 1109) [P, Q, .par 2])) f,
+    doc := "of a map between normed spaces over a nontrivially normed field: a continuous linear map that is the map of a continuous linear equivalence, a bijection whose inverse is continuous and linear (Mathlib `ContinuousLinearMap.IsInvertible`, of the `E →L[K] F` with these values)" },
+  { phrase := phrase!"homotopic to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun g => lamT (PQ) (fun _ => tt) fun f => kk2 (C0 + 1110) f g,
+    doc := "of two maps between topological spaces: both are continuous and there is a homotopy between them, a continuous map `H : [0, 1] × X → Y` with `H(0, x) = f(x)` and `H(1, x) = g(x)` (Mathlib `ContinuousMap.Homotopic`, of the `C(X, Y)` with these values)" },
+  { phrase := phrase!"homotopic to $v$ relative to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun g => lamT (SP) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun f => app (kk2 (C0 + 1111) f g) a,
+    doc := "of two maps between topological spaces and a subset `A` of the domain: both are continuous and there is a homotopy between them that is constant on `A`, `H(t, a) = f(a)` for every `t` and every `a ∈ A` (Mathlib `ContinuousMap.HomotopicRel`, of the `C(X, Y)` with these values)" },
+  { phrase := phrase!"integral at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q) (fun _ => tt) fun x => lamT (PQ) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1127) [P, Q])) f) x,
+    doc := "of a ring homomorphism `f : R → A` from a commutative ring and an element `x` of `A`: `x` is a root of a monic polynomial over `R` whose coefficients are mapped by `f`, `x` is integral over `R` along `f` (Mathlib `RingHom.IsIntegralElem f x`, of the `R →+* A` with the values of `f`)" },
+  { phrase := phrase!"norm-preserving", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1130)),
+    doc := "of a map between normed rings: a ring homomorphism with `‖f(x)‖ = ‖x‖` for every `x` (Mathlib `RingHomIsometric`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"positive", prenominal := true, ty := P ⟶ P,
+    pred := close <| lamT (P ⟶ P) (fun _ => tt) (k1 (C0 + 1131)),
+    doc := "of a map `T` of a real inner product space to itself: linear, symmetric, and `⟨T x, x⟩ ≥ 0` for every `x` (Mathlib `LinearMap.IsPositive`, of the `E →ₗ[ℝ] E` with these values)" },
+  { phrase := phrase!"faithfully flat", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1139)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a faithfully flat module over `R` through `f` (Mathlib `RingHom.FaithfullyFlat`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"formally unramified", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1140)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a formally unramified algebra over `R` through `f`: its module of Kähler differentials is zero (Mathlib `RingHom.FormallyUnramified`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"quasi-finite", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1141)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a quasi-finite algebra over `R` through `f`: of finite type with finite fibres (Mathlib `RingHom.QuasiFinite`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"continuously left-invertible", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 1142) [P, Q, .par 2])) f,
+    doc := "of a map `f` between normed spaces over a nontrivially normed field: a continuous linear map with a continuous linear map `g` back with `g(f(x)) = x` for every `x` (Mathlib `ContinuousLinearMap.HasLeftInverse`, of the `E →L[K] F` with these values)" },
+  { phrase := phrase!"continuously right-invertible", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 1143) [P, Q, .par 2])) f,
+    doc := "of a map `f` between normed spaces over a nontrivially normed field: a continuous linear map with a continuous linear map `g` back with `f(g(y)) = y` for every `y` (Mathlib `ContinuousLinearMap.HasRightInverse`, of the `E →L[K] F` with these values)" },
+  { phrase := phrase!"with finitely generated range", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 1144) [P, Q, .par 2])) f,
+    doc := "of a map `f` between two modules over the same ring: a linear map such that its range is a finitely generated submodule (Mathlib `LinearMap.HasFiniteRange`, of the `M →ₗ[R] N` with these values)" },
+  { phrase := phrase!"with noetherian range", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 1145) [P, Q, .par 2])) f,
+    doc := "of a map `f` between two modules over the same ring: a linear map such that its range is a noetherian module (Mathlib `LinearMap.HasNoetherianRange`, of the `M →ₗ[R] N` with these values)" },
+  { phrase := phrase!"quasi-inverse to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun v => lamT (PQ) (fun _ => tt) fun u => app (app (lift (.constAt (C0 + 1146) [P, Q, .par 2])) u) v,
+    doc := "of two maps `u : M → N` and `v : N → M` between modules over a commutative ring: both are linear and `u ∘ v` and `v ∘ u` differ from the identity maps by linear maps of finitely generated range (Mathlib `LinearMap.IsQuasiInverse u v`, of the linear maps with these values)" },
+  { phrase := phrase!"left quasi-inverse to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun v => lamT (PQ) (fun _ => tt) fun u => app (app (lift (.constAt (C0 + 1147) [P, Q, .par 2])) u) v,
+    doc := "of two maps `u : M → N` and `v : N → M` between modules over a commutative ring: both are linear and `u ∘ v` differs from the identity map of `N` by a linear map of finitely generated range (Mathlib `LinearMap.IsLeftQuasiInverse u v`, of the linear maps with these values)" },
+  { phrase := phrase!"right quasi-inverse to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun v => lamT (PQ) (fun _ => tt) fun u => app (app (lift (.constAt (C0 + 1148) [P, Q, .par 2])) u) v,
+    doc := "of two maps `u : M → N` and `v : N → M` between modules over a commutative ring: both are linear and `v ∘ u` differs from the identity map of `M` by a linear map of finitely generated range (Mathlib `LinearMap.IsRightQuasiInverse u v`, of the linear maps with these values)" },
+  { phrase := phrase!"Fredholm", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 1149) [P, Q, .par 2])) f,
+    doc := "of a map between normed spaces over a nontrivially normed field: a continuous linear map that is strict, with a closed range of finite codimension and a kernel of finite dimension with a closed complement, a Fredholm operator (Mathlib `ContinuousLinearMap.IsFredholm`, of the `E →L[K] F` with these values)" },
+  { phrase := phrase!"nullhomotopic", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1150)),
+    doc := "of a map between topological spaces: continuous and homotopic to a constant map (Mathlib `ContinuousMap.Nullhomotopic`, of the `C(X, Y)` with these values)" },
+  { phrase := phrase!"with ideal range", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun f => app (lift (.constAt (C0 + 1151) [P, Q, .par 2])) f,
+    doc := "of a map between Lie algebras over a commutative ring: a homomorphism of Lie algebras whose range is an ideal of the codomain (Mathlib `LieHom.IsIdealMorphism`, of the `L →ₗ⁅R⁆ L'` with these values)" },
+  { phrase := phrase!"étale", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1153)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is an étale algebra over `R` through `f`: formally unramified and smooth (Mathlib `RingHom.Etale`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"formally étale", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1154)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is a formally étale algebra over `R` through `f`: formally unramified and formally smooth (Mathlib `RingHom.FormallyEtale`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"purely inseparable", prenominal := true, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) (kk1 (C0 + 1155)),
+    doc := "of a map `f` between commutative rings: a ring homomorphism for which `S` is purely inseparable over `R` through `f`: every element has a power `x^(q^n)` in the image, for the exponential characteristic `q` (Mathlib `RingHom.IsPurelyInseparable`, of the `R →+* S` with these values)" },
+  { phrase := phrase!"carrying $v$ to $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT RP (fun _ => tt) fun r => lamT (Q ⟶ Q ⟶ .prop) (fun _ => tt) fun s => lamT PQ (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1047) [P, Q])) r) s) f,
+    doc := "of a map between two sets with a relation on each, `R` on the domain and `S` on the codomain: a bijection with `S(f x, f y)` exactly where `R(x, y)`, the map of an `R ≃r S` of Mathlib (`RelIso`)" },
+  { phrase := phrase!"computable in both directions", prenominal := false, ty := PQ,
+    pred := mapP (kk1 (C0 + 1034)),
+    doc := "of a map between two primcodable sets: a bijection that is computable and whose inverse is computable (Mathlib `Equiv.Computable`, of the bijection whose map it is)" },
   { phrase := phrase!"full", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
     pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 966) [P, Q])) f,
     doc := "of a functor: surjective on the morphisms between any two objects (Mathlib `CategoryTheory.Functor.Full`)" },
@@ -8025,7 +8424,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsZ1 ++ modsZ2
+] ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -8244,8 +8643,162 @@ def notionsZ2 : List Notion := [
     doc := "of a submonoid `S` of a group: the subgroup of the `x` with `x ∈ S` and `x⁻¹ ∈ S`, as a set (Mathlib `Submonoid.mulSupport`; of a subset that is no submonoid, of the one it generates)" },
   { name := phrase!"commensurator of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 960) [P],
     doc := "of a subgroup `H` of a group: the elements `g` such that `H` and `g H g⁻¹` are commensurable, as a set (Mathlib `Subgroup.Commensurable.commensurator`; of a subset that is no subgroup, of the one it generates)" }]
+def notionsZ21 : List Notion := [
+  { name := phrase!"localized fraction of $v$ by $v$ in $v$ at $v$", ty := Q ⟶ Q ⟶ SP ⟶ SQ ⟶ P, value := close <| lamT Q (fun _ => tt) fun x => lamT Q (fun _ => tt) fun y => lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun m => app2 (app (kk (C0 + 1057)) m) x y,
+    doc := "of elements `x` and `y` of a commutative ring `R`, a localization `S` of `R` at a submonoid `M` (a commutative algebra over `R`, named as the set of its elements) and `M`: the element `x/y` of `S` (Mathlib `IsLocalization.mk' S x ⟨y, h⟩`); `0` where `y` is not in `M` or `S` is no localization at `M`" },
+  { name := phrase!"maximal real subfield of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1060) [P]),
+    doc := "of a field: its subfield of the elements that every complex embedding sends to a real number (totally real, the largest such; Mathlib `NumberField.maximalRealSubfield`), as a set" },
+  { name := phrase!"conductor of $v$ over $v$", ty := P ⟶ SQ ⟶ SP, value := close <| lamT P (fun _ => tt) fun x => lamT SQ (fun _ => tt) fun _ => app (kk (C0 + 1064)) x,
+    doc := "of an element `x` of a commutative algebra `S` over a commutative ring `R` (named as the set of its elements): the largest ideal of `S` inside the subalgebra `R[x]`, the elements `a` with `a S ⊆ R[x]`, as a set (Mathlib `conductor R x`)" },
+  { name := phrase!"content ideal of $v$", ty := POL ⟶ SP, value := .constAt (C0 + 1068) [P],
+    doc := "of a polynomial over a commutative ring: the ideal generated by its coefficients, as a set (Mathlib `Polynomial.contentIdeal`)" },
+  { name := phrase!"$v$-nilradical of $v$", ty := .real ⟶ SP ⟶ SP, value := close <| lamT .real (fun _ => tt) fun p => lamT SP (fun _ => tt) fun _ => app (k (C0 + 1070)) p,
+    doc := "of a natural number `p` and a commutative ring: its nilradical where `p > 1`, the zero ideal where `p ≤ 1`, as a set (Mathlib `pNilradical R p`; at a real number, at its floor)" },
+  { name := phrase!"relative perfect closure of $v$ in $v$", ty := SQ ⟶ SP ⟶ SP, value := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1075) [P, Q]),
+    doc := "of a field `F` in a field extension `E` of it: the elements `x` of `E` some `x^(p^n)` of which lies in `F` (`p` the exponential characteristic), an intermediate field, as a set (Mathlib `perfectClosure F E`)" },
+  { name := phrase!"sigmoid of $v$", ty := .real ⟶ .real, value := .constAt (C0 + 1076) [],
+    doc := "of a real number `x`: `1 / (1 + e^(-x))`, a number in `[0, 1]` (Mathlib `unitInterval.sigmoid x`, a member of the unit interval, here as a real number)" },
+  { name := phrase!"ramification index of $v$ in $v$", ty := SQ ⟶ SP ⟶ .real, value := close <| lamT SQ (fun _ => tt) fun p => lamT SP (fun _ => tt) fun _ => app (kk (C0 + 1077)) p,
+    doc := "of an ideal `p` of a commutative ring `A` in a commutative algebra `B` over it (named as the set of its elements): the ramification index of a prime of `B` over `p`, the same for all of them in a Galois extension (`0` where there is none) (Mathlib `Ideal.ramificationIdxIn p B`; of a subset that is no ideal, of the ideal it generates)" },
+  { name := phrase!"inertia degree of $v$ in $v$", ty := SQ ⟶ SP ⟶ .real, value := close <| lamT SQ (fun _ => tt) fun p => lamT SP (fun _ => tt) fun _ => app (kk (C0 + 1078)) p,
+    doc := "of an ideal `p` of a commutative ring `A` in a commutative algebra `B` over it (named as the set of its elements): the inertia degree of a prime of `B` over `p`, the same for all of them in a Galois extension (`0` where there is none) (Mathlib `Ideal.inertiaDegIn p B`; of a subset that is no ideal, of the ideal it generates)" },
+  { name := phrase!"focal subgroup of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 1079) [P],
+    doc := "of a subgroup `H` of a group: the subgroup generated by the quotients `h⁻¹ k` of elements of `H` that are conjugate in the group, as a set (Mathlib `Subgroup.focalSubgroup H`; `Subgroup.focalSubgroupOf H` is it as a subgroup of `H`; of a subset that is no subgroup, of the one it generates)" }]
+def notionsZ31 : List Notion := [
+  { name := phrase!"set of $v$th roots of unity in $v$", ty := .real ⟶ SP ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => app (k (C0 + 1082)) n,
+    doc := "of a natural number `k` and a commutative monoid: its elements `ζ` with `ζ^k = 1`, units of the monoid (Mathlib `rootsOfUnity k M`, a subgroup of the units, here their values in the monoid; at a real number, at its floor)" },
+  { name := phrase!"hölder constant of $v$ with exponent $v$", ty := PQ ⟶ .real ⟶ .real, value := close <| lamT PQ (fun _ => tt) fun f => lamT .real (fun _ => tt) fun r => app2 (kk (C0 + 1086)) r f,
+    doc := "of a map between metric spaces and a real number `r ≥ 0`: the least `C` with `d(f(x), f(y)) ≤ C d(x, y)^r` for all `x`, `y` (Mathlib `nnHolderNorm r f`, a value in `ℝ≥0`, here a real number; `0` where there is none; at a negative `r`, at `0`)" },
+  { name := phrase!"arithmetic-geometric mean of $v$ and $v$", ty := .real ⟶ .real ⟶ .real, value := .constAt (C0 + 1088) [],
+    doc := "of two real numbers `x, y ≥ 0`: the common limit of the arithmetic and geometric means iterated from `x` and `y` (Mathlib `NNReal.agm`, of numbers in `ℝ≥0`; at a negative number, at `0`)" }]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"generalized eigenspace of $v$ for $v$", ty := (P ⟶ P) ⟶ Q ⟶ SP, value := .constAt (C0 + 1164) [P, Q],
+    doc := "of a linear map `T` of a module over a commutative ring to itself and a scalar `c`: the vectors `v` with `(T - c)^k v = 0` for some `k`, the maximal generalized eigenspace (Mathlib `Module.End.maxGenEigenspace T c`, as a set); empty for a map that is not linear" },
+  { name := phrase!"quadratic character of $v$", ty := P ⟶ .real, value := .constAt (C0 + 1165) [P],
+    doc := "of an element `a` of a finite field: `0` at `0`, `1` at a nonzero square, `-1` otherwise (Mathlib `quadraticChar F a`, the value of the multiplicative character `F → ℤ`)" },
+  { name := phrase!"valuation of $v$", ty := P ⟶ Q, value := .constAt (C0 + 1171) [P, Q],
+    doc := "of an element `x` of a valued ring with values in `G`: its value under the valuation of the ring (Mathlib `Valued.v x`)" },
+  { name := phrase!"real part of $v$", ty := P ⟶ .real, value := .constAt (C0 + 1091) [P],
+    doc := "of an element of an rclike field (the real or the complex numbers): its real part, a real number (Mathlib `RCLike.re z`, the value of the additive homomorphism `RCLike.re : K →+ ℝ`)" },
+  { name := phrase!"imaginary part of $v$", ty := P ⟶ .real, value := .constAt (C0 + 1092) [P],
+    doc := "of an element of an rclike field: its imaginary part, a real number, `0` in the real numbers (Mathlib `RCLike.im z`, the value of the additive homomorphism `RCLike.im : K →+ ℝ`)" },
+  { name := phrase!"value of $v$ at $v$", ty := cls 180 Q ⟶ P ⟶ P, value := .constAt (C0 + 1093) [P, Q],
+    doc := "of a polynomial over a commutative ring `R` and an element `x` of an algebra `A` over `R`: `p(x)`, the image of `p` under the algebra homomorphism `R[X] → A` that sends `X` to `x` (Mathlib `Polynomial.aeval x p`)" },
+  { name := phrase!"trace of $v$", ty := (P ⟶ P) ⟶ Q, value := .constAt (C0 + 1094) [P, Q],
+    doc := "of a linear map `T` of a module over a commutative ring `R` to itself: its trace, the trace of its matrix in any basis where the module is free and finitely generated, `0` otherwise (Mathlib `LinearMap.trace R M T`); `0` for a map that is not linear" },
+  { name := phrase!"determinant of $v$", ty := (P ⟶ P) ⟶ Q, value := .constAt (C0 + 1095) [P, Q],
+    doc := "of a linear map `T` of a module over a commutative ring `R` to itself: its determinant, the determinant of its matrix in any basis where the module is free and finitely generated, `1` otherwise (Mathlib `LinearMap.det T`); `1` for a map that is not linear" },
+  { name := phrase!"Fréchet derivative of $v$ within $v$ at $v$", ty := PQ ⟶ SP ⟶ P ⟶ PQ, value := .constAt (C0 + 1108) [P, Q, .par 2],
+    doc := "of a map `f` between normed spaces over a nontrivially normed field `K`, a set `A` and a point `x`: the derivative of `f` at `x` within `A`, a continuous linear map, where `f` has one there, and `0` otherwise (Mathlib `fderivWithin K f A x`, as a map)" },
+  { name := phrase!"Roth number of $v$", ty := .real ⟶ .real, value := .constAt (C0 + 1112) [],
+    doc := "of a natural number `n`: the largest size of a subset of `{0, …, n - 1}` without a three-term arithmetic progression (Mathlib `rothNumberNat n`, the value of a monotone map `ℕ →o ℕ`; at a real number, the one of its floor)" },
+  { name := phrase!"additive Roth number of $v$", ty := SP ⟶ .real, value := .constAt (C0 + 1113) [P],
+    doc := "of a finite subset `A` of an additive monoid: the largest size of a subset of `A` without a three-term arithmetic progression `a + c = b + b` with `a ≠ c` (Mathlib `addRothNumber A`, the value of a monotone map of finite sets; `0` for an infinite set)" },
+  { name := phrase!"value of $v$ at $v$ along $v$", ty := POL ⟶ Q ⟶ PQ ⟶ Q, value := close <| lamT (POL) (fun _ => tt) fun p => lamT (Q) (fun _ => tt) fun x => lamT (PQ) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1114) [P, Q])) p) f) x,
+    doc := "of a polynomial `p` over a commutative ring `R`, an element `x` of a commutative ring `S` and a ring homomorphism `f : R → S`: the value at `x` of the polynomial whose coefficients are the images of those of `p` under `f`, `Σ f(a_i) x^i` (Mathlib `Polynomial.eval₂ f x p`, of the `R →+* S` with the values of `f`; `0` where `f` is no ring homomorphism)" },
+  { name := phrase!"norm of $v$ over $v$", ty := P ⟶ SQ ⟶ Q, value := close <| lamT (P) (fun _ => tt) fun y => lamT (SQ) (fun _ => tt) fun _k => app (lift (.constAt (C0 + 1115) [P, Q])) y,
+    doc := "of an element `s` of an algebra `S` over a commutative ring `R`, named as the whole set of its elements: the determinant of the multiplication by `s` as a linear map of `S` over `R`, where `S` is free and finitely generated over `R`, `1` otherwise (Mathlib `Algebra.norm R s`, the value of the monoid homomorphism `S →* R`)" },
+  { name := phrase!"trace of $v$ over $v$", ty := P ⟶ SQ ⟶ Q, value := close <| lamT (P) (fun _ => tt) fun y => lamT (SQ) (fun _ => tt) fun _k => app (lift (.constAt (C0 + 1116) [P, Q])) y,
+    doc := "of an element `s` of a commutative algebra `S` over a commutative ring `R`, named as the whole set of its elements: the trace of the multiplication by `s` as a linear map of `S` over `R`, where `S` is free and finitely generated over `R`, `0` otherwise (Mathlib `Algebra.trace R S s`, the value of the linear map `S →ₗ[R] R`)" },
+  { name := phrase!"counit of $v$", ty := P ⟶ Q, value := .constAt (C0 + 1117) [P, Q],
+    doc := "of an element of a coalgebra over a commutative ring `R`: its value under the counit, the linear map `A → R` of the coalgebra (Mathlib `CoalgebraStruct.counit a`)" },
+  { name := phrase!"antipode of $v$", ty := P ⟶ P, value := .constAt (C0 + 1118) [P, Q],
+    doc := "of an element of a Hopf algebra over a commutative ring `R`: its value under the antipode, the linear map `S : A → A` with `μ ∘ (S ⊗ id) ∘ Δ = η ∘ ε` (Mathlib `HopfAlgebraStruct.antipode R a`)" },
+  { name := phrase!"characteristic polynomial of $v$", ty := (P ⟶ P) ⟶ cls 180 Q, value := .constAt (C0 + 1119) [P, Q],
+    doc := "of a linear map `T` of a finite-dimensional vector space over a field `K` to itself: its characteristic polynomial, `det(X - T)`, a monic polynomial over `K` (Mathlib `LinearMap.charpoly T`); `0` for a map that is not linear" },
+  { name := phrase!"continuous inverse of $v$", ty := PQ ⟶ Q ⟶ P, value := .constAt (C0 + 1120) [P, Q, .par 2],
+    doc := "of a map `T` between normed spaces over a nontrivially normed field: the inverse map where `T` is an invertible continuous linear map (the map of a continuous linear equivalence), the zero map otherwise (Mathlib `ContinuousLinearMap.inverse T`, as a map)" },
+  { name := phrase!"orthogonal projection of $v$ onto $v$", ty := P ⟶ SP ⟶ P, value := .constAt (C0 + 1121) [P],
+    doc := "of a point `x` and a subset `U` of a real inner product space: where `U` is a subspace onto which there is an orthogonal projection (a complete subspace), the point of `U` nearest to `x`, with `x - y` orthogonal to `U`, as a point of the space; `0` otherwise (Mathlib `Submodule.starProjection U x`)" },
+  { name := phrase!"projection of $v$ onto $v$ along $v$", ty := P ⟶ SP ⟶ SP ⟶ P, value := .constAt (C0 + 1122) [P, Q],
+    doc := "of a point `x` of a module over a ring and two subsets `U` and `W`: where `U` and `W` are complementary submodules, the component in `U` of `x = u + w` with `u ∈ U` and `w ∈ W`, as a point of the module; `0` otherwise (Mathlib `Submodule.projection U W h x`)" },
+  { name := phrase!"$v$th partial supremum of $v$", ty := .real ⟶ (.real ⟶ P) ⟶ P, value := .constAt (C0 + 1123) [P],
+    doc := "of a natural number `n` and a sequence `x` in a join-semilattice: `x_0 ⊔ x_1 ⊔ … ⊔ x_n` (Mathlib `partialSups x n`, the value of the monotone map `ℕ →o α`; at a real number, the one of its floor)" },
+  { name := phrase!"Rayleigh quotient of $v$ at $v$", ty := (P ⟶ P) ⟶ P ⟶ .real, value := .constAt (C0 + 1124) [P],
+    doc := "of a continuous linear map `T` of a real inner product space to itself and a point `x`: `⟨T x, x⟩ / ‖x‖²` (Mathlib `ContinuousLinearMap.rayleighQuotient T x`); `0` for a map that is not continuous and linear" },
+  { name := phrase!"multiplicative Roth number of $v$", ty := SP ⟶ .real, value := .constAt (C0 + 1125) [P],
+    doc := "of a finite subset `A` of a monoid: the largest size of a subset of `A` without a three-term geometric progression `a c = b b` with `a ≠ c` (Mathlib `mulRothNumber A`, the value of a monotone map of finite sets; `0` for an infinite set)" },
+  { name := phrase!"squared norm of $v$", ty := P ⟶ .real, value := .constAt (C0 + 1126) [P],
+    doc := "of an element `z` of an rclike field (the real or the complex numbers): `re(z)² + im(z)²` (Mathlib `RCLike.normSq z`, the value of the monoid-with-zero homomorphism `K →*₀ ℝ`)" },
+  { name := phrase!"scalar matrix of $v$ indexed by $v$", ty := P ⟶ SQ ⟶ MAT, value := close <| lamT (P) (fun _ => tt) fun a => lamT (SQ) (fun _ => tt) fun _i => app (lift (.constAt (C0 + 1129) [P, Q])) a,
+    doc := "of an element `a` of a ring and a finite index set `I`, named as the whole set of its elements: the square matrix indexed by `I` with `a` on the diagonal and `0` elsewhere (Mathlib `Matrix.scalar I a`, the value of the ring homomorphism `R →+* Matrix I I R`)" },
+  { name := phrase!"monomial of degree $v$ and coefficient $v$", ty := .real ⟶ P ⟶ POL, value := .constAt (C0 + 1133) [P],
+    doc := "of a natural number `n` and an element `a` of a ring: the polynomial `a X^n` (Mathlib `Polynomial.monomial n a`, the value of the linear map `R →ₗ[R] R[X]`; at a real number, the one of its floor)" },
+  { name := phrase!"expansion of $v$ by $v$", ty := POL ⟶ .real ⟶ POL, value := .constAt (C0 + 1134) [P],
+    doc := "of a polynomial `p` over a commutative ring and a natural number `n`: `p(X^n)`, the polynomial with the coefficient `a_i` of `p` at `X^(n i)` (Mathlib `Polynomial.expand R n p`, the value of the algebra homomorphism `R[X] →ₐ[R] R[X]`; at a real number, the one of its floor)" },
+  { name := phrase!"Taylor expansion of $v$ at $v$", ty := POL ⟶ P ⟶ POL, value := .constAt (C0 + 1135) [P],
+    doc := "of a polynomial `p` over a ring and an element `r`: the polynomial `p(X + r)`, whose coefficients are those of the expansion of `p` at `r` (Mathlib `Polynomial.taylor r p`, the value of the linear map `R[X] →ₗ[R] R[X]`)" },
+  { name := phrase!"$v$th Hasse derivative of $v$", ty := .real ⟶ POL ⟶ POL, value := .constAt (C0 + 1136) [P],
+    doc := "of a natural number `k` and a polynomial `p = Σ a_i X^i` over a ring: `Σ (i choose k) a_i X^(i - k)`, the `k`th derivative divided by `k!` (Mathlib `Polynomial.hasseDeriv k p`, the value of a linear map; at a real number, the one of its floor)" },
+  { name := phrase!"image of $v$ under $v$", ty := POL ⟶ PQ ⟶ cls 180 Q, value := .constAt (C0 + 1137) [P, Q],
+    doc := "of a polynomial `p` over a commutative ring `R` and a ring homomorphism `f : R → S` to a commutative ring: the polynomial over `S` whose coefficients are the images under `f` of those of `p` (Mathlib `Polynomial.map f p`, the value of the ring homomorphism `Polynomial.mapRingHom f`); `0` where `f` is no ring homomorphism" },
+  { name := phrase!"constant coefficient of $v$", ty := POL ⟶ P, value := .constAt (C0 + 1152) [P],
+    doc := "of a polynomial over a ring: its coefficient at `X^0` (Mathlib `Polynomial.constantCoeff p`, the value of the ring homomorphism `R[X] →+* R`)" },
+  { name := phrase!"Cramer vector of $v$ and $v$", ty := MAT ⟶ (Q ⟶ P) ⟶ Q ⟶ P, value := .constAt (C0 + 1156) [P, Q],
+    doc := "of a square matrix `A` over a commutative ring indexed by a finite index set `I` and a map `b : I → R`: the map whose value at `i` is the determinant of `A` with its column `i` replaced by `b`, so that `A x = b` has the solution `x = c / det A` where `det A` is invertible (Mathlib `Matrix.cramer A b`, the value of a linear map)" },
+  { name := phrase!"inverse relation isomorphism of $v$ for $v$ and $v$", ty := PQ ⟶ RP ⟶ (Q ⟶ Q ⟶ .prop) ⟶ (Q ⟶ P), value := .constAt (C0 + 1048) [P, Q],
+    doc := "of a bijection `f` of a nonempty set `X` onto a set `Y` that carries a relation `R` on `X` to a relation `S` on `Y`: its inverse, which carries `S` to `R` (Mathlib `RelIso.symm`, of the `R ≃r S` whose map is `f`; a constant map where `f` is none)" },
+  { name := phrase!"inverse star algebra isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1049) [P, Q, .par 2],
+    doc := "of a star algebra isomorphism `f` of star rings that are algebras over a commutative ring `K`: its inverse, a star algebra isomorphism (Mathlib `StarAlgEquiv.symm`, of the `A ≃⋆ₐ[K] B` whose map is `f`; `0` where `f` is none)" },
+  { name := phrase!"inverse uniform isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1050) [P, Q],
+    doc := "of a uniform isomorphism `f` of a nonempty uniform space `X` onto a uniform space: its inverse, a uniform isomorphism (Mathlib `UniformEquiv.symm`, of the `X ≃ᵤ Y` whose map is `f`; a constant map where `f` is none)" },
+  { name := phrase!"inverse lie algebra isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1051) [P, Q, .par 2],
+    doc := "of a Lie algebra isomorphism `f` of Lie algebras over a commutative ring `K`: its inverse, a Lie algebra isomorphism (Mathlib `LieEquiv.symm`, of the `L ≃ₗ⁅K⁆ M` whose map is `f`; `0` where `f` is none)" },
+  { name := phrase!"inverse dilation equivalence of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1052) [P, Q],
+    doc := "of a dilation equivalence `f` of a nonempty metric space `X` onto a metric space: its inverse, a dilation equivalence (Mathlib `DilationEquiv.symm`, of the `X ≃ᵈ Y` whose map is `f`; a constant map where `f` is none)" },
+  { name := phrase!"inverse ordered ring isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1053) [P, Q],
+    doc := "of an ordered ring isomorphism `f` (of ordered rings, ordered fields), the domain with a zero: its inverse, an ordered ring isomorphism (Mathlib `OrderRingIso.symm`, of the `R ≃+*o S` whose map is `f`; `0` where `f` is none)" },
+  { name := phrase!"inverse affine isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1054) [P, Q, .par 2],
+    doc := "of an affine isomorphism `f` of modules or vector spaces over `K` (as affine spaces over themselves): its inverse, an affine isomorphism (Mathlib `AffineEquiv.symm`, of the `V ≃ᵃ[K] W` whose map is `f`, the special case of vector spaces; `0` where `f` is none)" },
+  { name := phrase!"inverse affine equivalence of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1054) [P, Q, .par 2],
+    doc := "of an affine isomorphism `f` of modules or vector spaces over `K` (as affine spaces over themselves): its inverse, an affine isomorphism (Mathlib `AffineEquiv.symm`, of the `V ≃ᵃ[K] W` whose map is `f`, the special case of vector spaces; `0` where `f` is none)" },
+  { name := phrase!"inverse continuous affine isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1055) [P, Q, .par 2],
+    doc := "of a continuous affine isomorphism `f` of topological modules over `K` (as affine spaces over themselves): its inverse, a continuous affine isomorphism (Mathlib `ContinuousAffineEquiv.symm`, of the `V ≃ᴬ[K] W` whose map is `f`, the special case of vector spaces; `0` where `f` is none)" },
+  { name := phrase!"inverse continuous affine equivalence of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1055) [P, Q, .par 2],
+    doc := "of a continuous affine isomorphism `f` of topological modules over `K` (as affine spaces over themselves): its inverse, a continuous affine isomorphism (Mathlib `ContinuousAffineEquiv.symm`, of the `V ≃ᴬ[K] W` whose map is `f`, the special case of vector spaces; `0` where `f` is none)" },
+  { name := phrase!"reflection in $v$", ty := SP ⟶ (P ⟶ P), value := .constAt (C0 + 1056) [P, Q],
+    doc := "of a subspace `U` of an inner product space over an rclike field that has an orthogonal projection (a complete one, every one of a finite-dimensional space): the linear isometry `x ↦ 2 P_U(x) - x` that fixes `U` and reverses its orthogonal complement (Mathlib `Submodule.reflection`; the identity where `U` is no such subspace)" },
+  { name := phrase!"inverse linear isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1020) [P, Q, .par 2],
+    doc := "of a linear isomorphism `f` of modules or vector spaces over `K`: its inverse, a linear isomorphism (Mathlib `LinearEquiv.symm`, of the `V ≃ₗ[K] W` whose map is `f`; `0` where `f` is no linear isomorphism)" },
+  { name := phrase!"inverse linear equivalence of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1020) [P, Q, .par 2],
+    doc := "of a linear isomorphism `f` of modules or vector spaces over `K`: its inverse, a linear isomorphism (Mathlib `LinearEquiv.symm`, of the `V ≃ₗ[K] W` whose map is `f`; `0` where `f` is no linear isomorphism)" },
+  { name := phrase!"inverse continuous linear equivalence of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1021) [P, Q, .par 2],
+    doc := "of a continuous linear equivalence `f` of topological modules over `K`: its inverse, a continuous linear equivalence (Mathlib `ContinuousLinearEquiv.symm`, of the `V ≃L[K] W` whose map is `f`; `0` where `f` is none)" },
+  { name := phrase!"inverse continuous linear isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1021) [P, Q, .par 2],
+    doc := "of a continuous linear equivalence `f` of topological modules over `K`: its inverse, a continuous linear equivalence (Mathlib `ContinuousLinearEquiv.symm`, of the `V ≃L[K] W` whose map is `f`; `0` where `f` is none)" },
+  { name := phrase!"inverse algebra isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1022) [P, Q, .par 2],
+    doc := "of an algebra isomorphism `f` of algebras over a commutative ring or a field `K`: its inverse, an algebra isomorphism (Mathlib `AlgEquiv.symm`, of the `A ≃ₐ[K] B` whose map is `f`; `0` where `f` is none)" },
+  { name := phrase!"inverse ring isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1023) [P, Q],
+    doc := "of a ring isomorphism `f` (a bijection of two sets with an addition and a multiplication that keeps both): its inverse, a ring isomorphism (Mathlib `RingEquiv.symm`, of the `R ≃+* S` whose map is `f`; `0` where `f` is none)" },
+  { name := phrase!"inverse additive isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1024) [P, Q],
+    doc := "of an additive isomorphism `f` of two sets with an addition, the domain with a zero: its inverse, an additive isomorphism (Mathlib `AddEquiv.symm`, of the `A ≃+ B` whose map is `f`; `0` where `f` is none)" },
+  { name := phrase!"inverse multiplicative isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1025) [P, Q],
+    doc := "of a multiplicative isomorphism `f` of two sets with a multiplication (groups, monoids), the domain with a one: its inverse, a multiplicative isomorphism (Mathlib `MulEquiv.symm`, of the `G ≃* H` whose map is `f`; `1` where `f` is none)" },
+  { name := phrase!"inverse group isomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1025) [P, Q],
+    doc := "of a multiplicative isomorphism `f` of two sets with a multiplication (groups, monoids), the domain with a one: its inverse, a multiplicative isomorphism (Mathlib `MulEquiv.symm`, of the `G ≃* H` whose map is `f`; `1` where `f` is none)" },
+  { name := phrase!"inverse homeomorphism of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1026) [P, Q],
+    doc := "of a homeomorphism `f` of a nonempty topological space `X` onto a topological space: its inverse, a homeomorphism (Mathlib `Homeomorph.symm`, of the `X ≃ₜ Y` whose map is `f`; a constant map where `f` is none)" },
+  { name := phrase!"inverse measurable equivalence of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1027) [P, Q],
+    doc := "of a measurable equivalence `f` of a nonempty measurable space `X` onto a measurable space: its inverse, a measurable equivalence (Mathlib `MeasurableEquiv.symm`, of the `X ≃ᵐ Y` whose map is `f`; a constant map where `f` is none)" },
+  { name := phrase!"inverse isometry of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1028) [P, Q],
+    doc := "of a bijective isometry `f` of a nonempty metric space `X` onto a metric space: its inverse, a bijective isometry (Mathlib `IsometryEquiv.symm`, of the `X ≃ᵢ Y` whose map is `f`; a constant map where `f` is none)" },
+  { name := phrase!"frobenius automorphism of $v$ for $v$", ty := SP ⟶ .real ⟶ (P ⟶ P), value := .constAt (C0 + 1029) [P],
+    doc := "of a commutative ring `R` of exponential characteristic `p` in which `x ↦ x ^ p` is bijective (a perfect ring), and the number `p`: the ring automorphism `x ↦ x ^ p` (Mathlib `frobeniusEquiv R p`; the identity where `R` is not so)" },
+  { name := phrase!"iterated frobenius automorphism of $v$ for $v$ and $v$", ty := SP ⟶ .real ⟶ .real ⟶ (P ⟶ P), value := .constAt (C0 + 1030) [P],
+    doc := "of a commutative ring `R` of exponential characteristic `p` in which `x ↦ x ^ p` is bijective (a perfect ring), the number `p` and a natural number `n`: the ring automorphism `x ↦ x ^ (p ^ n)`, the `n`-th power of the Frobenius automorphism (Mathlib `iterateFrobeniusEquiv R p n`; the identity where `R` is not so)" },
+  { name := phrase!"permutation extending $v$ along $v$", ty := (P ⟶ P) ⟶ PQ ⟶ (Q ⟶ Q), value := .constAt (C0 + 1031) [P, Q],
+    doc := "of a bijection `σ` of a set `X` to itself and an injection `f` of `X` into a set `Y`: the bijection of `Y` that is `f σ f⁻¹` on the range of `f` and the identity elsewhere (Mathlib `Equiv.Perm.extendDomain σ (Equiv.ofInjective f _)`; the identity where `f` is not injective, and where `σ` is not bijective the identity on the range too)" },
+  { name := phrase!"linear map of $v$", ty := MAT ⟶ ((Q ⟶ P) ⟶ (Q ⟶ P)), value := .constAt (C0 + 1035) [P, Q],
+    doc := "of a square matrix `A` over a commutative ring indexed by a finite set `I`: the linear map `v ↦ A v` of the tuples `I → R`, with `(A v)_i = ∑_j A_ij v_j` (Mathlib `Matrix.toLin' A`, the special case of square matrices)" },
+  { name := phrase!"adjoint of $v$", ty := PQ ⟶ (Q ⟶ P), value := .constAt (C0 + 1036) [P, Q, .par 2],
+    doc := "of a linear map `T` between finite-dimensional inner product spaces `V` and `W` over an rclike field: the linear map `T*` of `W` into `V` with `⟨T* y, x⟩ = ⟨y, T x⟩` (Mathlib `LinearMap.adjoint`, of the linear map whose map is `T`; `0` where `T` is not linear)" },
+  { name := phrase!"matrix of $v$", ty := ((Q ⟶ P) ⟶ (Q ⟶ P)) ⟶ MAT, value := .constAt (C0 + 1037) [P, Q],
+    doc := "of a linear map `T` of the tuples `I → R` over a commutative ring, `I` a finite index set: the square matrix whose column `j` is `T` of the `j`-th unit tuple, so that `T v = A v` (Mathlib `LinearMap.toMatrix' T`, the special case of square matrices; the zero matrix where `T` is not linear)" },
+  { name := phrase!"frobenius automorphism of $v$ over $v$", ty := SP ⟶ SQ ⟶ (P ⟶ P), value := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun _ => lift (.constAt (C0 + 1038) [P, Q]),
+    doc := "of an algebraic extension `L` of a finite field `K` with `q` elements: the automorphism `x ↦ x ^ q` of `L` over `K` (Mathlib `FiniteField.frobeniusAlgEquivOfAlgebraic K L`; the identity where `L` is not algebraic over `K`)" },
+  { name := phrase!"taylor shift of $v$ by $v$", ty := POL ⟶ P ⟶ POL, value := .constAt (C0 + 1039) [P],
+    doc := "of a polynomial `p` over a commutative ring and an element `r`: the polynomial `p(X + r)`, whose coefficients are the Taylor coefficients of `p` at `r` (Mathlib `Polynomial.taylorEquiv r p`, the algebra automorphism `Polynomial.taylor r`)" },
   { name := phrase!"identity functor of $v$", ty := SP ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (P), value := close <| lamT (SP) (fun _ => tt) fun c => app (lift (.constAt (C0 + 964) [P])) c,
     doc := "of a category: the functor that takes every object and every morphism to itself (Mathlib `𝟭 C`, `CategoryTheory.Functor.id`)" },
   { name := phrase!"monoidal associator of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => lamT (P) (fun _ => tt) fun z => app (app (app (lift (.constAt (C0 + 994) [P])) x) y) z,
@@ -9024,7 +9577,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsZ1 ++ notionsZ2
+] ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31
 -- «SegA: notations»
 def methods : List Method := [
   { ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), op := .call, const := C0 + 962, doc := "`F(X)` of a functor and an object: the object that the functor takes it to (Mathlib `F.obj X`)" },

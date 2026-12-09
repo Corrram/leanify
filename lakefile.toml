@@ -2301,6 +2301,78 @@ name = "GapCatU3"
 srcDir = "tests"
 globs = ["GapCatU3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bijections and embeddings said as maps (wave 1, batch Y).
+name = "GapDeviceY1"
+srcDir = "tests"
+globs = ["GapDeviceY1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bijections and embeddings said as maps (wave 1, batch Y).
+name = "GapDeviceY2"
+srcDir = "tests"
+globs = ["GapDeviceY2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bijections and embeddings said as maps (wave 1, batch Y, part 2).
+name = "GapDeviceY3"
+srcDir = "tests"
+globs = ["GapDeviceY3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ12"
+srcDir = "tests"
+globs = ["GapDeviceZ12.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ13"
+srcDir = "tests"
+globs = ["GapDeviceZ13.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ14"
+srcDir = "tests"
+globs = ["GapDeviceZ14.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Natural transformations as a reader capability (batch U).
+name = "GapCatU4"
+srcDir = "tests"
+globs = ["GapCatU4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X.
+name = "GapDeviceX1"
+srcDir = "tests"
+globs = ["GapDeviceX1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X.
+name = "GapDeviceX2"
+srcDir = "tests"
+globs = ["GapDeviceX2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X.
+name = "GapDeviceX3"
+srcDir = "tests"
+globs = ["GapDeviceX3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X.
+name = "GapDeviceX4"
+srcDir = "tests"
+globs = ["GapDeviceX4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X (2).
+name = "GapDeviceX5"
+srcDir = "tests"
+globs = ["GapDeviceX5.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

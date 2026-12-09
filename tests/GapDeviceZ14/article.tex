@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{rootsofunity}
+Let $M$ be a commutative monoid and let $k\ge1$ be an integer. Then $1$ lies in the set of $k$th roots of unity in $M$.
+\end{lemma}
+
+\begin{lemma}\label{antilipschitz}
+Let $X$ and $Y$ be metric spaces, let $f\colon X\to Y$ be a map and let $K\ge0$ be a real number. If $f$ is antilipschitz with constant $K$, then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{memholder}
+Let $X$ and $Y$ be metric spaces, let $f\colon X\to Y$ be a map and let $r\ge0$ be a real number. If $f$ is hölder continuous with exponent $r$, then $f$ is hölder continuous with exponent $r$.
+\end{lemma}
+
+\begin{lemma}\label{holderonwith}
+Let $X$ and $Y$ be metric spaces, let $f\colon X\to Y$ be a map, let $C\ge0$ and $r\ge0$ be real numbers and let $A\subseteq X$. If $f$ is hölder continuous with constant $C$ and exponent $r$ on $A$, then $f$ is hölder continuous with constant $C$ and exponent $r$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{nnholdernorm}
+Let $X$ and $Y$ be metric spaces, let $f\colon X\to Y$ be a map, let $r\ge0$ be a real number and let $c$ be the hölder constant of $f$ with exponent $r$. Then $0\le c$.
+\end{lemma}
+
+\begin{lemma}\label{subgaussian}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$, let $f\colon X\to\mathbb{R}$ be a map and let $c\ge0$ be a real number. If $f$ is subgaussian with parameter $c$ for $\mu$, then $f$ is subgaussian with parameter $c$ for $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{agm}
+Let $x\ge0$ and $y\ge0$ be real numbers and let $m$ be the arithmetic-geometric mean of $x$ and $y$. Then $0\le m$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,9 @@
+tests/GapDeviceZ13/article.tex:15:61: info: claim 0: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ y=\operatorname{unitInterval.sigmoid}(x)\Rightarrow 0\le y
+tests/GapDeviceZ13/article.tex:19:111: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow (\forall z\in X\to \mathrm{Prop},\ \operatorname{PrimeIdeal}_{(t\in X\mapsto \top)}(z)\Rightarrow 0\le \operatorname{Ideal.ramificationIdxIn}(z)))
+tests/GapDeviceZ13/article.tex:23:111: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow (\forall z\in X\to \mathrm{Prop},\ \operatorname{PrimeIdeal}_{(t\in X\mapsto \top)}(z)\Rightarrow 0\le \operatorname{Ideal.inertiaDegIn}(z)))
+tests/GapDeviceZ13/article.tex:27:54: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Subgroup}(y)\Rightarrow \operatorname{SubgroupFocalSubgroup}(y)(1))
+tests/GapDeviceZ13/article.tex:31:56: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{IsSubmonoid}(y)\Rightarrow \operatorname{SubmonoidMulSaturated}(y)\Rightarrow \operatorname{SubmonoidMulSaturated}(y))
+tests/GapDeviceZ13/article.tex:35:76: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{IsAddSubmonoid}(y)\Rightarrow \operatorname{AddSubmonoidAddSaturated}(y)\Rightarrow \operatorname{AddSubmonoidAddSaturated}(y))
+tests/GapDeviceZ13/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)
