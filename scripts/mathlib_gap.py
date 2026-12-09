@@ -83,11 +83,21 @@ DEVICES = {
         TopologicalSpace.Clopens""",
     "map": """MonoidHom AddMonoidHom RingHom LinearMap AlgHom ContinuousLinearMap ContinuousMap MulHom
         AddHom NonUnitalRingHom OrderHom ZeroHom OneHom MonoidWithZeroHom StarAlgHom LieHom
-        BoundedContinuousFunction ContinuousMultilinearMap MultilinearMap""",
+        BoundedContinuousFunction ContinuousMultilinearMap MultilinearMap
+        Module.End Module.Dual LinearMap.BilinForm LocallyConstant AffineMap ContinuousAffineMap
+        AlternatingMap ContinuousAlternatingMap ProbabilityTheory.Kernel SchwartzMap
+        ZeroAtInftyContinuousMap CompactlySupportedContinuousMap ContinuousMapZero
+        NormedAddGroupHom LinearIsometry AddChar MulChar AbsoluteValue RingNorm Valuation
+        NonUnitalAlgHom NonUnitalStarAlgHom Derivation""",
     "bijection": """Equiv LinearEquiv AlgEquiv RingEquiv MulEquiv AddEquiv Homeomorph MeasurableEquiv
-        OrderIso ContinuousLinearEquiv IsometryEquiv""",
-    "injection": "Function.Embedding OrderEmbedding",
-    "member": "Subtype Set.Elem",
+        OrderIso ContinuousLinearEquiv IsometryEquiv
+        LinearIsometryEquiv AffineEquiv ContinuousAffineEquiv UniformEquiv StarAlgEquiv
+        NonUnitalAlgEquiv DilationEquiv LieEquiv RelIso OrderRingIso""",
+    "injection": "Function.Embedding OrderEmbedding RelEmbedding",
+    # (a positive number, a unit, an invertible matrix: an element of the readable type with
+    # the property; `Units` and the groups of matrices are determined by their value)
+    "member": """Subtype Set.Elem NNReal PNat Units AddUnits Matrix.GeneralLinearGroup
+        Matrix.SpecialLinearGroup Circle""",
     "sets of subsets": "Filter",
 }
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
