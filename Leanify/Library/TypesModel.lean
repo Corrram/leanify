@@ -5849,6 +5849,10 @@ abbrev QNIsPrefixFreeOf {α : Type} (S : Set (List α)) : Prop := InformationThe
 noncomputable abbrev QNPiNatResOf {α : Type} (n : ℝ) (x : ℝ → α) : List α := PiNat.res (fun k : ℕ => x k) ⌊n⌋₊
 abbrev QNIsDershowitzMannaLTOf {α : Type} [Preorder α] (s t : Multiset α) : Prop := Multiset.IsDershowitzMannaLT s t
 noncomputable abbrev QNListMultinomialOf (l : List ℝ) : ℝ := (List.multinomial (l.map fun x => ⌊x⌋₊) : ℝ)
+noncomputable abbrev ULimitOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.limit F
+noncomputable abbrev UColimitOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.colimit F
+noncomputable abbrev ULimitPiOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) (j : J) := CategoryTheory.Limits.limit.π F j
+noncomputable abbrev UColimitIotaOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) (j : J) := CategoryTheory.Limits.colimit.ι F j
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

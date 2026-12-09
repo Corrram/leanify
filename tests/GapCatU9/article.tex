@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about the chosen limit and colimit of a functor into a category with limits or colimits (`the limit of $F$`, `the limit projection of $F$ at $j$`, `the colimit of $F$`, `the colimit inclusion of $F$ at $j$`: Mathlib `limit F`, `limit.π F j`, `colimit F`, `colimit.ι F j`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Limits and colimits as objects (batch U)}
+
+\begin{lemma}\label{limislimit}
+Let $J$ be a category, let $C$ be a category with limits and let $F\colon J\to C$ be a functor. Then the limit of $F$ is a limit of $F$.
+\end{lemma}
+
+\begin{lemma}\label{colimiscolimit}
+Let $J$ be a category, let $C$ be a category with colimits and let $F\colon J\to C$ be a functor. Then the colimit of $F$ is a colimit of $F$.
+\end{lemma}
+
+\begin{lemma}\label{limpimono}
+Let $J$ be a category, let $C$ be a category with limits and let $F\colon J\to C$ be a functor. Let $j\in J$. If the limit projection of $F$ at $j$ is an isomorphism, then the limit projection of $F$ at $j$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{colimiotaepi}
+Let $J$ be a category, let $C$ be a category with colimits and let $F\colon J\to C$ be a functor. Let $j\in J$. If the colimit inclusion of $F$ at $j$ is an isomorphism, then the colimit inclusion of $F$ at $j$ is an epimorphism.
+\end{lemma}
+
+\end{document}

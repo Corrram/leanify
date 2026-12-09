@@ -1306,6 +1306,12 @@ Read now, checkpoint 5 (tests/GapCatU8):
   differentials in degrees `n` and `n+1` compose in Lean (`K.X ⌊n+1⌋` is the end of the one and the start of the
   other).
 
+Read now, checkpoint 6 (tests/GapCatU9):
+- Limits and colimits as objects, in a category with limits (colimits): `the limit of $F$` (`limit F`), `the limit
+  projection of $F$ at $j$` (`limit.π F j`), `the colimit of $F$` (`colimit F`), `the colimit inclusion of $F$ at $j$`
+  (`colimit.ι F j`); the rows that batch Z left for batch U. Vocabulary only (no reader or translator change). The
+  comparison morphisms (`prodComparison`, `pullbackComparison`, `colimMap`, `HasColimit.isoOfNatIso`) are not done.
+
 Not done (step 7, rest):
 - `the differential of $K$ in degree $n$ is exact before the differential of $K$ in degree $n+1$`: a notion's value in
   words is no argument `$v$` of a modifier (the sentence is not read); its Lean side holds, the exactness of `K` in

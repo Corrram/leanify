@@ -7114,7 +7114,11 @@ def table19 : List (Ty × Codes × Codes × List Ty) := [
   (((cls (K0 + 148) ⟶ .prop)) ⟶ .prop, w!"\\operatorname{QNIsPrefixFreeOf}", w!"Leanify.Types.QNIsPrefixFreeOf", []),  -- C0 + 1734
   (.real ⟶ (.real ⟶ P) ⟶ cls (K0 + 148), w!"\\operatorname{QNPiNatResOf}", w!"Leanify.Types.QNPiNatResOf", []),  -- C0 + 1735
   (cls (K0 + 149) ⟶ cls (K0 + 149) ⟶ .prop, w!"\\operatorname{QNIsDershowitzMannaLTOf}", w!"Leanify.Types.QNIsDershowitzMannaLTOf", [cls 32]),  -- C0 + 1736
-  (cls (K0 + 148) .real ⟶ .real, w!"\\operatorname{QNListMultinomialOf}", w!"Leanify.Types.QNListMultinomialOf", [])]  -- C0 + 1737
+  (cls (K0 + 148) .real ⟶ .real, w!"\\operatorname{QNListMultinomialOf}", w!"Leanify.Types.QNListMultinomialOf", []),  -- C0 + 1737
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q, w!"\\operatorname{limit}", w!"Leanify.Types.ULimitOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 28) Q]),  -- C0 + 1738
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q, w!"\\operatorname{colimit}", w!"Leanify.Types.UColimitOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 29) Q]),  -- C0 + 1739
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{limit.π}", w!"Leanify.Types.ULimitPiOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 28) Q]),  -- C0 + 1740
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{colimit.ι}", w!"Leanify.Types.UColimitIotaOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 29) Q])]  -- C0 + 1741
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -7274,7 +7278,9 @@ def indexed : List Nat := [
   C0 + 1691,
   C0 + 1692,
   C0 + 1693,
-  C0 + 1694
+  C0 + 1694,
+  C0 + 1740,
+  C0 + 1741
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -10822,6 +10828,14 @@ def notionsQN11 : List Notion := [
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
+  { name := phrase!"limit of $v$", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q, value := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1738) [P, Q])) f,
+    doc := "of a functor `F\\colon J\\to C` into a category with limits: the point of the chosen limit cone of `F` (Mathlib `CategoryTheory.Limits.limit F`)" },
+  { name := phrase!"colimit of $v$", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q, value := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1739) [P, Q])) f,
+    doc := "of a functor `F\\colon J\\to C` into a category with colimits: the point of the chosen colimit cocone of `F` (Mathlib `CategoryTheory.Limits.colimit F`)" },
+  { name := phrase!"limit projection of $v$ at $v$", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => lamT (P) (fun _ => tt) fun j => app (app (lift (.constAt (C0 + 1740) [P, Q])) f) j,
+    doc := "of a functor `F\\colon J\\to C` into a category with limits and an object `j` of `J`: the morphism from the limit of `F` to `F(j)` (Mathlib `CategoryTheory.Limits.limit.π F j`)" },
+  { name := phrase!"colimit inclusion of $v$ at $v$", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => lamT (P) (fun _ => tt) fun j => app (app (lift (.constAt (C0 + 1741) [P, Q])) f) j,
+    doc := "of a functor `F\\colon J\\to C` into a category with colimits and an object `j` of `J`: the morphism from `F(j)` to the colimit of `F` (Mathlib `CategoryTheory.Limits.colimit.ι F j`)" },
   { name := phrase!"object of $v$ in degree $v$", ty := cls (K0 + 151) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => lamT (.real) (fun _ => tt) fun n => app (app (lift (.constAt (C0 + 1542) [P])) k) n,
     doc := "of a cochain complex and an integer `n`: the object of the complex in degree `n` (Mathlib `K.X n`)" },
   { name := phrase!"differential of $v$ in degree $v$", ty := cls (K0 + 151) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => lamT (.real) (fun _ => tt) fun n => app (app (lift (.constAt (C0 + 1543) [P])) k) n,
