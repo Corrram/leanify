@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about small categories of an article: functors between two categories (`Let $F\colon C\to D$ be a functor.`, `F(X)`, `F(f)`, `G\circ F`, the identity functor, full, faithful, essentially surjective, an equivalence of categories, adjoints, preserving and reflecting limits), canonical isomorphisms by their morphisms (associator, unitors, braidings), the opposite category `C^{\mathrm{op}}` stated as Mathlib's `Cᵒᵖ` (objects and morphisms with `^{\mathrm{op}}`, functors from `C^{\mathrm{op}}`), and relations of functors and of categories (`naturally isomorphic to`, `left adjoint to`, `right adjoint to`, `equivalent as a category to`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory as a reader capability (batch U)}
+
+\begin{lemma}\label{functormapid}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. Let $X\in C$. Then $F(\mathrm{id}_X)=\mathrm{id}_{F(X)}$.
+\end{lemma}
+
+\begin{lemma}\label{functormapcomp}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. Let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Then $F(g\circ f)=F(g)\circ F(f)$.
+\end{lemma}
+
+\begin{lemma}\label{functorcomp}
+Let $C$, $D$ and $E$ be categories and let $F\colon C\to D$ and $G\colon D\to E$ be faithful functors. Then $G\circ F$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{functorid}
+Let $C$ be a category. Then the identity functor of $C$ is full.
+\end{lemma}
+
+\begin{lemma}\label{isequivalence}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be an equivalence of categories. Then $F$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{fullyfaithful}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a fully faithful functor. Then $F$ is full.
+\end{lemma}
+
+\begin{lemma}\label{esssurj}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be an equivalence of categories. Then $F$ is essentially surjective.
+\end{lemma}
+
+\begin{lemma}\label{conservative}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a full faithful functor. Then $F$ is conservative.
+\end{lemma}
+
+\begin{lemma}\label{preservesmono}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor preserving monomorphisms and let $X,Y\in C$. Let $f\colon X\to Y$ be a monomorphism. Then $F(f)$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{preservesepi}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor preserving epimorphisms and let $X,Y\in C$. Let $f\colon X\to Y$ be an epimorphism. Then $F(f)$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{reflectsmono}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor reflecting monomorphisms and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. If $F(f)$ is a monomorphism, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{reflectsepi}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor reflecting epimorphisms and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. If $F(f)$ is an epimorphism, then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $C$ and $D$ be preadditive categories and let $F\colon C\to D$ be an additive functor. Then $F$ is preserving zero morphisms.
+\end{lemma}
+
+\begin{lemma}\label{final}
+Let $C$, $D$ and $E$ be categories and let $F\colon C\to D$ and $G\colon D\to E$ be final functors. Then $G\circ F$ is final.
+\end{lemma}
+
+\begin{lemma}\label{initial}
+Let $C$, $D$ and $E$ be categories and let $F\colon C\to D$ and $G\colon D\to E$ be initial functors. Then $G\circ F$ is initial.
+\end{lemma}
+
+\begin{lemma}\label{leftadjoint}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a left adjoint. Then $F$ is preserving epimorphisms.
+\end{lemma}
+
+\begin{lemma}\label{rightadjoint}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a right adjoint. Then $F$ is preserving monomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{haslimit}
+Let $J$ be a category, let $C$ be a category with limits and let $F\colon J\to C$ be a functor. Then $F$ is a functor with a limit.
+\end{lemma}
+
+\begin{lemma}\label{hascolimit}
+Let $J$ be a category, let $C$ be a category with colimits and let $F\colon J\to C$ be a functor. Then $F$ is a functor with a colimit.
+\end{lemma}
+
+\begin{lemma}\label{preservescolimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a left adjoint. Then $F$ is preserving colimits.
+\end{lemma}
+
+\end{document}

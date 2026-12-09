@@ -4278,6 +4278,87 @@ noncomputable abbrev ZAddSubmonoidSupportOf {α : Type} [AddGroup α] (a : Set �
 noncomputable abbrev ZSubmonoidMulSupportOf {α : Type} [Group α] (a : Set α) : Set α := ((((ZSubOf (S := Submonoid α) a (Submonoid.closure a))).mulSupport) : Set α)
 noncomputable abbrev ZCommensuratorOf {α : Type} [Group α] (a : Set α) : Set α := ((Subgroup.Commensurable.commensurator ((ZSubOf (S := Subgroup α) a (Subgroup.closure a)))) : Set α)
 abbrev ZMatrixSpecialUnitaryOf {α ι : Type} [CommRing α] [StarRing α] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι α) : Prop := A ∈ Matrix.specialUnitaryGroup ι α
+/-- The functors from a category `C` to a category `D` of an article: the sort that `Let $F\colon C\to D$
+be a functor.` binds (Mathlib `C ⥤ D`). -/
+abbrev UFunctorOf (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] : Type := CategoryTheory.Functor C D
+abbrev UFunctorObjOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (X : C) : D := F.obj X
+abbrev UFunctorMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {X Y : C} (F : UFunctorOf C D) (f : X ⟶ Y) : F.obj X ⟶ F.obj Y := F.map f
+abbrev UFunctorIdOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : UFunctorOf C C := CategoryTheory.Functor.id C
+abbrev UFunctorCompOf {C D E : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] (G : UFunctorOf D E) (F : UFunctorOf C D) : UFunctorOf C E := CategoryTheory.Functor.comp F G
+abbrev UFullOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Full
+abbrev UFaithfulOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Faithful
+abbrev UFullyFaithfulOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.FullyFaithful
+abbrev UEssSurjOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.EssSurj
+abbrev UIsEquivalenceOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsEquivalence
+abbrev UReflectsIsosOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsIsomorphisms
+abbrev UPreservesMonosOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesMonomorphisms
+abbrev UPreservesEpisOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesEpimorphisms
+abbrev UReflectsMonosOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsMonomorphisms
+abbrev UReflectsEpisOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsEpimorphisms
+abbrev UPreservesZeroOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : UFunctorOf C D) : Prop := F.PreservesZeroMorphisms
+abbrev UAdditiveOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] (F : UFunctorOf C D) : Prop := F.Additive
+abbrev UFinalOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Final
+abbrev UInitialOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Initial
+abbrev UIsLeftAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsLeftAdjoint
+abbrev UIsRightAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsRightAdjoint
+abbrev UHasLimitOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.HasLimit F
+abbrev UHasColimitOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.HasColimit F
+abbrev UPreservesFiniteLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteLimits F
+abbrev UPreservesFiniteColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteColimits F
+abbrev UPreservesLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesLimitsOfSize.{0, 0} F
+abbrev UPreservesColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesColimitsOfSize.{0, 0} F
+abbrev UReflectsLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsLimitsOfSize.{0, 0} F
+abbrev UReflectsColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsColimitsOfSize.{0, 0} F
+abbrev UPreservesFiniteProductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteProducts F
+abbrev UPreservesFiniteCoproductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteCoproducts F
+abbrev UPreservesFilteredColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFilteredColimitsOfSize.{0, 0} F
+abbrev UReflectsFiniteLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteLimits F
+abbrev UAssociatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y Z : C) := (CategoryTheory.MonoidalCategoryStruct.associator X Y Z).hom
+abbrev ULeftUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) := (CategoryTheory.MonoidalCategoryStruct.leftUnitor X).hom
+abbrev URightUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) := (CategoryTheory.MonoidalCategoryStruct.rightUnitor X).hom
+abbrev UBraidingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X Y : C) := (CategoryTheory.BraidedCategory.braiding X Y).hom
+noncomputable abbrev UProdBraidingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) := (CategoryTheory.Limits.prod.braiding X Y).hom
+/-- A category `O` with the objects and the morphisms of a category `C` reversed, given by functors
+to and from Mathlib's `Cᵒᵖ`. The reading binds `C^{\mathrm{op}}` as a type of the article with this
+class (`Doc.newOpposite`), and the translator states it as `Cᵒᵖ` itself (`uop_built`), where the
+functors are identities. -/
+class UOppositeOf (C : Type) [Leanify.Types.SmallCategory C] (O : Type) [Leanify.Types.SmallCategory O] where
+  toOp : CategoryTheory.Functor O Cᵒᵖ
+  ofOp : CategoryTheory.Functor Cᵒᵖ O
+/-- Mathlib's opposite of a small category is small. -/
+instance USmallOpposite (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory Cᵒᵖ where
+  toCategory := CategoryTheory.Category.opposite
+/-- Mathlib's `Cᵒᵖ` is the opposite of `C`. -/
+@[reducible] instance UOppositeOf.instOp (C : Type) [Leanify.Types.SmallCategory C] : UOppositeOf C Cᵒᵖ :=
+  ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+/-- The type `O` is the opposite of `C`: its functors to and from `Cᵒᵖ` are inverse to each other. -/
+abbrev UIsOppositeOf (O C : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [UOppositeOf C O] : Prop :=
+  CategoryTheory.Functor.comp (UOppositeOf.ofOp (C := C) (O := O)) UOppositeOf.toOp = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (UOppositeOf.toOp (C := C) (O := O)) UOppositeOf.ofOp = CategoryTheory.Functor.id _
+theorem uop_built {C : Type} [Leanify.Types.SmallCategory C] : UIsOppositeOf Cᵒᵖ C := ⟨rfl, rfl⟩
+abbrev UOpObjOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [UOppositeOf C O] (X : C) : O := (UOppositeOf.ofOp (C := C)).obj (Opposite.op X)
+abbrev UUnopObjOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [UOppositeOf C O] (Y : O) : C := ((UOppositeOf.toOp (C := C)).obj Y).unop
+abbrev UHomOpOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [UOppositeOf C O] {X Y : C} (f : X ⟶ Y) : UOpObjOf (O := O) Y ⟶ UOpObjOf X := (UOppositeOf.ofOp (C := C)).map f.op
+abbrev UHomUnopOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [UOppositeOf C O] {X Y : O} (g : X ⟶ Y) : UUnopObjOf (C := C) Y ⟶ UUnopObjOf X := ((UOppositeOf.toOp (C := C)).map g).unop
+abbrev UFunctorOpOf {Cop Dop C D : Type} [Leanify.Types.SmallCategory Cop] [Leanify.Types.SmallCategory Dop] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [UOppositeOf C Cop] [UOppositeOf D Dop] (F : UFunctorOf C D) : UFunctorOf Cop Dop := CategoryTheory.Functor.comp (UOppositeOf.toOp (C := C)) (CategoryTheory.Functor.comp F.op (UOppositeOf.ofOp (C := D)))
+/-- The functors between two small categories make a small category (Mathlib `Functor.category`): its
+morphisms are the natural transformations. -/
+instance USmallFunctor (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] :
+    Leanify.Types.SmallCategory (UFunctorOf C D) where
+  toCategory := CategoryTheory.Functor.category
+
+/-- The natural transformations from a functor `F` to a functor `G` (Mathlib `CategoryTheory.NatTrans F G`,
+the morphisms `F ⟶ G` of the functor category): the sort that `Let $\alpha\colon F\to G$ be a natural
+transformation.` binds. -/
+abbrev UNatHomOf (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F G : UFunctorOf C D) : Type :=
+  CategoryTheory.NatTrans F G
+
+
+abbrev UNatAppOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {F G : UFunctorOf C D} (α : F ⟶ G) (X : C) : F.obj X ⟶ G.obj X := α.app X
+abbrev UNatIsIsoOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {F G : UFunctorOf C D} (α : F ⟶ G) : Prop := CategoryTheory.IsIso α
+abbrev UNatIsoRelOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F G : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Iso F G)
+abbrev UAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (G : UFunctorOf D C) : Prop := Nonempty (CategoryTheory.Adjunction F G)
+abbrev UEquivalentCatOf (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] : Prop := Nonempty (CategoryTheory.Equivalence C D)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

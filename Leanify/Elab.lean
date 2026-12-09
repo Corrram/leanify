@@ -1005,6 +1005,57 @@ def ensureMapFamily (i a b : Ty) : M Unit := do
   let V := V.foursAt classes (ss.map fun s => [i, a, b, s])
   set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, Ty.fn i a, b)], vocab := V }
 
+/-- Two objects of sorts that the constructor `k` builds from two types are composed, the
+second from `a` to `b` and the first from `b` to `c` (two functors `F\colon C\to D` and
+`G\colon D\to E`, `G\circ F`): the entries of the vocabulary about such sorts (those whose types
+name the constructor, `Vocab.pairEntries`) written for three types are read at `[a, b, c]` from
+here on (once; `genericAt` holds the triple as a mark that no type of objects is). A sort of one
+category to itself takes part like any other (`a = b`), which the maps of `ensureMaps` do not. -/
+def ensureBuiltTriple (k : Nat) (a b c : Ty) : M Unit := do
+  let st ← get
+  let mark : Ty := .fn a (.fn b (.fn c (.tcon k)))
+  if st.genericAt.contains mark then return
+  let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+  let V := st.vocab
+  let D := (V.emptiedFor (Vocab.pairEntries [k] V.generic)).instancesFor [a, b, c]
+    (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c)
+  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
+
+/-- The composition of the sorts that the constructor `k` builds from two types (`C ⥤ D`): the
+constant of a method `\circ` of the vocabulary written for three types, on the sort of `(Q, R)`
+with a second argument of the sort of `(P, Q)` and a value of the sort of `(P, R)` (functors:
+first `F`, then `G`). -/
+def builtComposition (k : Nat) : M (Option Nat) := do
+  let V := (← get).vocab
+  let s (a b : Ty) : Ty := .tapp (.tapp (.tcon k) a) b
+  pure ((V.generic.methods.find? fun m => m.op == .fn w!"\\circ" && m.ty == s (.par 1) (.par 2) &&
+    V.consts.getD m.const .prop == .fn (s (.par 1) (.par 2)) (.fn (s (.par 0) (.par 1)) (s (.par 0) (.par 2)))).map (·.const))
+
+/-- An object of a sort that the constructor `k` builds from two types of the article is read (a
+functor `$F\colon C\to D$`, the composite `G\circ F`): the entries of the two types are read at
+them (`ensureMaps`, as for a map between them), and where the vocabulary says that the sort has a
+class (a constant of the role `built class`, whose type is the class at the sort and whose meaning
+is Lean's instance: the functors between two categories are a category, Mathlib's
+`Functor.category`), the entries of one type are read at the sort with that class (its morphisms,
+the natural transformations; `genericAt` holds the sort once it is read). Only of a constructor
+with a composition (`builtComposition`). -/
+def ensureBuiltSort (t : Ty) : M Unit := do
+  let .tapp (.tapp (.tcon k) a) b := t | return
+  let (.tvar _, .tvar _) := (a, b) | return
+  if (← builtComposition k).isNone then return
+  ensureMaps (.fn a b)
+  let st ← get
+  if st.genericAt.contains t then return
+  let V := st.vocab
+  let cls : List Ty := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+    match V.consts.getD i .prop with
+    | .tapp c (.tapp (.tapp (.tcon k') (.par 0)) (.par 1)) => if k' == k then some (.tapp c t) else none
+    | _ => none
+  set { st with genericAt := st.genericAt ++ [t] }
+  if cls.isEmpty then return
+  let st ← get
+  set { st with vocab := st.vocab.instancesAt t cls }
+
 /-- A type `t` is bound with a class that names two other types (`SlashAction β G α`, said `over
 $G$ and over $W$`): the entries of the vocabulary written for three types are read at the
 type, the first of the other two and the second, `[t, s, w]`, from here on (once). -/
@@ -1131,6 +1182,41 @@ def productIn (sc : Scope) (a b : Ty) : M (Option Nat) := do
     if (← pairsOf k) == some (a, b) then return some k
   return none
 
+/-- The constants of the opposite of a category, by their roles in the vocabulary
+(`Vocab.constIncl`): the object `op X` of an object, the object `unop Y` of an object of the
+opposite, the statement that a type is the opposite (`opposite`), the morphisms `f.op` and
+`g.unop`, and the functor `F.op` between the opposites. -/
+def oppositeConsts : M (Option (Nat × Nat × Nat × Nat × Nat × Nat)) := do
+  let V := (← get).vocab
+  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  pure (do some (← at_ w!"op", ← at_ w!"unop", ← at_ w!"opposite", ← at_ w!"hom op", ← at_ w!"hom unop", ← at_ w!"functor op"))
+
+/-- The class that says of a type that it is the opposite of a category (the one that the
+statement of the role `opposite` needs at `[par 1, par 0]`). -/
+def oppositeClass : M (Option Nat) := do
+  let some (_, _, cH, _, _, _) ← oppositeConsts | return none
+  let V := (← get).vocab
+  pure (((V.constNeeds.lookup cH).getD []).findSome? fun c => match c.conApp with
+    | some (k, [.par 1, .par 0]) => some k
+    | _ => none)
+
+/-- The type of the article that the scope has bound as the opposite of the category `c`
+(`Doc.newOpposite`), if any. -/
+def oppositeIn (sc : Scope) (c : Ty) : M (Option Nat) := do
+  let some oc ← oppositeClass | return none
+  let ks : List Nat := (sc.filterMap fun ((_, t) : Local) => match t with | .kind k => some k | _ => none) ++
+    ((← get).envBinders.filterMap fun b => match b.ty with | .kind k => some k | _ => none)
+  for k in ks do
+    if (← classesOf k).any (fun cl => cl.conApp == some (oc, [c, .tvar k])) then return some k
+  return none
+
+/-- The category whose opposite the type number `k` is, if it is one. -/
+def oppositeOf (k : Nat) : M (Option Ty) := do
+  let some oc ← oppositeClass | return none
+  pure ((← classesOf k).findSome? fun cl => match cl.conApp with
+    | some (c, [a, .tvar k']) => if c == oc && k' == k then some a else none
+    | _ => none)
+
 /-- A variable of the scope that is an element of the domain of a set of sets (`$B\in
 \mathcal{A}$` after `$f\colon\mathcal{A}\to X$`), as the set that it is: the term and the type
 of the elements of that set. -/
@@ -1219,6 +1305,18 @@ def method (t : Ty) (op : OpKey) : M (Option (Tm × Ty)) := do
   let V := (← get).vocab
   pure ((V.methods.find? fun m => m.ty == t && m.op == op).map fun m =>
     -- (a constant written for every type, at the types of the method)
+    match V.methodTys.find? fun e => e.1 == t && e.2.1 == op with
+    | some (_, _, tys) => (Tm.constAt m.const tys, (V.consts.getD m.const .prop).instPars tys)
+    | none => (Tm.const m.const, V.consts.getD m.const .prop))
+
+/-- The methods `op` of the type `t`, each with its constant and the constant's type: several
+where a type has one notation for arguments of several types (`F(X)` and `F(f)` of a functor,
+on objects and on morphisms), or for several types of a second argument (the composition `G\circ
+F` of functors with `F` of different sources). -/
+def methodsOf (t : Ty) (op : OpKey) : M (List (Tm × Ty)) := do
+  ensureSetOf t
+  let V := (← get).vocab
+  pure ((V.methods.filter fun m => m.ty == t && m.op == op && m.dom.isNone).map fun m =>
     match V.methodTys.find? fun e => e.1 == t && e.2.1 == op with
     | some (_, _, tys) => (Tm.constAt m.const tys, (V.consts.getD m.const .prop).instPars tys)
     | none => (Tm.const m.const, V.consts.getD m.const .prop))
@@ -1752,6 +1850,13 @@ def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
         let a' ← coerce a aty ty
         let (t, t') ← callMethod ty .mul [head, a']
         pure (t, t', [])
+      -- (an element of a sort with an application of its own that a formula gives, `F^{\mathrm{op}}(X)`
+      -- of a functor: the application of the argument's type, `methodsOf`)
+      else if rest.isEmpty && (match ty with | .tapp (.tapp (.tcon _) _) _ => true | _ => false) &&
+          ((← methodsOf ty .call).any fun (_, cty) => match cty with | .fn _ (.fn a' _) => a' == aty | _ => false) then do
+        let some (c, cty) := (← methodsOf ty .call).find? (fun (_, cty) => match cty with | .fn _ (.fn a' _) => a' == aty | _ => false)
+          | fail E.type
+        pure (Tm.app (.app c head) a, resultTy 2 cty, [])
       -- (and an element of one type acting on one of another: `Q(2y)` of a matrix and a vector)
       else if rest.isEmpty && (← ownTy ty) && (← ownTy aty) then do
         let (t, t') ← arith .mul (head, ty) (a, aty)
@@ -3113,6 +3218,73 @@ def productTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
   if r.isNone then set st0
   pure r
 
+/-- The constructors of two types in a type (`C ⥤ D` in the natural transformations `F ⟶ G`). -/
+def twoArgCons : Ty → List Nat
+  | .tapp (.tapp (.tcon k) a) b => [k] ++ twoArgCons a ++ twoArgCons b
+  | .tapp f a => twoArgCons f ++ twoArgCons a
+  | _ => []
+
+/-- Whether a superscript is `\mathrm{op}` (`\operatorname{op}`, `\text{op}`): the opposite. -/
+def isOpSup (e : MT) : Bool :=
+  match e with
+  | .id n => n == w!"op"
+  | .text n => n == w!"op"
+  | _ => false
+
+/-- `b^{\mathrm{op}}`, read by `T`, where the scope has bound the opposite of a category
+(`Doc.newOpposite`): of the category `C`, all of its opposite (a domain, `$X\in C^{\mathrm{op}}$`);
+of an object `X` of `C`, the object `op X` of the opposite, and of an object of the opposite,
+the object `unop X` of `C`; the same of a morphism (`f.op`, `f.unop`); of a functor `F\colon C\to
+D` where both opposites are bound, the functor `F.op` between them. The constants are the
+vocabulary's by their roles (`oppositeConsts`). `none` for any other formula. -/
+def oppositeTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (b : MT) : M (Option (Tm × Ty)) := do
+  if (lookupLocal sc w!"op").isSome || (← lookupGlob w!"op").isSome then return none
+  let some (cOp, cUnop, _, cHOp, cHUnop, cFOp) ← oppositeConsts | return none
+  let V := (← get).vocab
+  -- (the constructors of the sorts of morphisms and of functors, from the types of the constants)
+  let arrK : Option Nat := match V.consts.getD cHOp .prop with
+    | .fn (.tapp (.tcon k) _) _ => some k
+    | _ => none
+  let funK : Option Nat := match V.consts.getD cFOp .prop with
+    | .fn (.tapp (.tapp (.tcon k) _) _) _ => some k
+    | _ => none
+  -- (the category itself: all of its opposite)
+  if let .id n := b then
+    if let some (_, .kind k) := lookupLocal sc n then
+      if let some o ← oppositeIn sc (.tvar k) then
+        return some (.lam (.tvar o) .tt .tt, .fn (.tvar o) .prop)
+      return none
+  let st0 ← get
+  let some (z, t) ← tryCatch (some <$> T sc pf b) (fun _ => pure none) | do set st0; return none
+  -- (of an object or a morphism of an opposite, the one of the category it is the opposite of:
+  -- `(X^{\mathrm{op}})^{\mathrm{op}}` is `X`)
+  match t with
+  | .tvar k =>
+    if let some c ← oppositeOf k then return some (.app (.constAt cUnop [t, c]) z, c)
+    if let some o ← oppositeIn sc t then return some (.app (.constAt cOp [.tvar o, t]) z, .tvar o)
+  | .tapp (.tcon k) (.tvar j) =>
+    if arrK == some k then
+      if let some c ← oppositeOf j then
+        return some (.app (.constAt cHUnop [.tvar j, c]) z, .tapp (.tcon k) c)
+      if let some o ← oppositeIn sc (.tvar j) then
+        return some (.app (.constAt cHOp [.tvar o, .tvar j]) z, .tapp (.tcon k) (.tvar o))
+  | .tapp (.tapp (.tcon k) a) c =>
+    if funK == some k then
+      if let (.tvar a', .tvar c') := (a, c) then
+        if (← oppositeOf a').isNone && (← oppositeOf c').isNone then
+          if let (some ao, some co) := (← oppositeIn sc a, ← oppositeIn sc c) then
+            let r : Ty := .tapp (.tapp (.tcon k) (.tvar ao)) (.tvar co)
+            ensureBuiltSort r
+            return some (.app (.constAt cFOp [.tvar ao, .tvar co, a, c]) z, r)
+  -- (all of an opposite, `(C^{\mathrm{op}})^{\mathrm{op}}`: all of its opposite, where it is bound)
+  | .fn (.tvar k) .prop =>
+    if z == .lam (.tvar k) .tt .tt then
+      if let some o ← oppositeIn sc (.tvar k) then
+        return some (.lam (.tvar o) .tt .tt, .fn (.tvar o) .prop)
+  | _ => pure ()
+  set st0
+  return none
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 /-- Elaborate a formula. Fuel bounds the recursion (kernel-reducible). -/
@@ -3885,6 +4057,17 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           let argTy : Ty := match ← method t .call with
             | some (_, .fn _ (.fn a' _)) => a'
             | _ => .real
+          -- (a type with an application for arguments of several types, `F(X)` and `F(f)` of a
+          -- functor, on an object and on a morphism: the one of the argument's type)
+          let calls ← methodsOf t .call
+          if calls.length > 1 then
+            let st0 ← get
+            match ← tryCatch (some <$> term f sc pf a) (fun _ => pure none) with
+            | some (v, vt) =>
+              match calls.find? (fun (_, cty) => match cty with | .fn _ (.fn a' _) => a' == vt | _ => false) with
+              | some (c, cty) => return (Tm.app (.app c (.loc i)) v, resultTy 2 cty)
+              | none => set st0
+            | none => set st0
           -- (`\varphi(K)` of a set `K` of such elements: its image, the type's method)
           if argTy != .real then
             let (v, vt) ← term f sc pf a
@@ -4153,6 +4336,33 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           if t == .real && op != w!"\\oplus" then
             return (.app (.app (.prim (if op == w!"\\sqcup" then .max else .min)) a') b', .real)
           callMethod t (.fn op) [a', b']
+        -- `G\circ F` of two objects of sorts that one constructor builds from two types, the
+        -- target of the second the source of the first (functors `F\colon C\to D`, `G\colon
+        -- D\to E`): the composition that the vocabulary writes for three types, of the sort of
+        -- `C` and `E` (`ensureBuiltTriple`; only where the vocabulary has such a composition)
+        else if op == w!"\\circ" && (lookupLocal sc op).isNone && (← lookupGlob op).isNone && (← (do
+            let st ← get
+            let r ← tryCatch (do
+                let (_, t) ← term f sc pf x
+                let (_, t') ← term f sc pf y
+                match t, t' with
+                | .tapp (.tapp (.tcon k) b) c, .tapp (.tapp (.tcon k') a) b' =>
+                  pure (k == k' && b == b' && a.bound && b.bound && c.bound && (← builtComposition k).isSome)
+                | _, _ => pure false) fun _ => pure false
+            set st
+            pure r)) then do
+          let (a', t) ← term f sc pf x
+          let (b', t') ← term f sc pf y
+          let (.tapp (.tapp (.tcon k) b) c, .tapp (.tapp _ a) _) := (t, t') | fail E.type
+          let some cm ← builtComposition k | fail E.type
+          ensureBuiltTriple k a b c
+          let r : Ty := .tapp (.tapp (.tcon k) a) c
+          -- (the composite is an object of the sort of `C` and `E`: the entries about it)
+          ensureBuiltSort r
+          -- (the composition is read where its constant finds its classes at the three types)
+          if !((← get).vocab.methods.any fun m => m.ty == t && m.op == .fn w!"\\circ" && m.const == cm) then
+            fail E.finding (w!"the composition of these two has no meaning: " ++ (← tyName a) ++ w!", " ++ (← tyName b) ++ w!" and " ++ (← tyName c) ++ w!" do not have what it needs")
+          pure (.app (.app (.constAt cm [a, b, c]) a') b', r)
         -- `\psi\circ\varphi`: the composition of a vocabulary's type of maps
         else if op == w!"\\circ" && (← (do
             let (_, t) ← term f sc pf x
@@ -4909,6 +5119,10 @@ where
   supTerm : Nat → Scope → PF → MT → MT → M (Tm × Ty)
     | 0, _, _, _, _ => fail E.unsupported
     | f + 1, sc, pf, b, e => do
+      -- `C^{\mathrm{op}}`, `X^{\mathrm{op}}`, `f^{\mathrm{op}}`, `F^{\mathrm{op}}`: the opposite
+      -- category, and its objects, morphisms and functors (`oppositeTerm`)
+      if isOpSup e then
+        if let some r ← oppositeTerm (term f) sc pf b then return r
       -- `f'` of a function of a vocabulary's type to itself (a complex function): at each
       -- point `z` (of the domain of its signature `f\colon U\to\mathbb{C}`), the one `d` that
       -- the vocabulary's derivative relates to `f` and `z`, defined where there is one
@@ -5766,6 +5980,20 @@ where
                 if a == tty && !r.hasPar then return (.app (.constAt c [tty]) ti, r)
               set stI
             | none => pure ()
+        -- `\alpha_X` of a natural transformation and an object, `F_X` of a functor: the application of
+        -- a sort of the categories of the article (one that names a constructor with a composition,
+        -- `builtComposition`) to an argument of the type of one of its applications
+        if let some (j, t) := lookupLocal sc key then
+          if !(← (twoArgCons t).filterM fun k => do pure (← builtComposition k).isSome).isEmpty then
+            let calls ← methodsOf t .call
+            if !calls.isEmpty then
+              let stI ← get
+              match ← tryCatch (some <$> term f sc none i) (fun _ => do set stI; pure none) with
+              | some (ti, tty) =>
+                match calls.find? (fun (_, cty) => match cty with | .fn _ (.fn a' _) => a' == tty | _ => false) with
+                | some (c, cty) => return (Tm.app (.app c (.loc j)) ti, resultTy 2 cty)
+                | none => set stI
+              | none => pure ()
         -- `A_i` for a family `A` of the scope indexed by the elements of a type of the article
         -- (`Let $(A_i)_{i\in I}$ be a family of subsets of $X$`, `Let $A\colon I\to X$ be a
         -- map`): its member at the index `i`

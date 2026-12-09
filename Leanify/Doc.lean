@@ -2718,7 +2718,8 @@ def domainOf (calculus : Bool) (d : MT) (sc : Scope := []) : M (Ty × Option Tm)
       | none => do
         let (p, t) ← Elab.term 100000 sc none d
         match t with
-        | .fn a .prop => pure (a, some p)
+        -- (all of a type that the article binds, `$C^{\mathrm{op}}$`: nothing is asked)
+        | .fn a .prop => pure (a, match p with | .lam (.tvar _) .tt .tt => none | _ => some p)
         | _ => fail E.unsupported
     | _ => do
       -- any other set of real numbers: `\mathbb{R}\setminus\{0\}`, `\{x\in A : …\}`; or a
@@ -3193,6 +3194,15 @@ def mapType (dt ct : Ty) : M (Option (Ty × Tm)) := do
     | some (Ty.fn (Ty.fn d Ty.prop) (Ty.fn (Ty.fn c Ty.prop) (Ty.fn t Ty.prop))) =>
       if d == dt && c == ct && t == m.ty then some (m.ty, Tm.const m.const) else none
     | _ => none
+
+/-- Whether `t` is a type that one constructor of the vocabulary builds from the two types of a
+signature `dt → ct`, in this order, both types that the article binds (`C ⥤ D` of a functor
+`$F\colon C\to D$`, `Leanify.Types.UFunctorOf C D`): a noun of that sort binds the variable of
+the signature as an object of the sort, not as a map (`headOf`). -/
+def builtOnSig (t dt ct : Ty) : Bool :=
+  match t with
+  | .tapp (.tapp (.tcon _) a) b => a == dt && b == ct && dt.bound && ct.bound
+  | _ => false
 
 /-- The predicate of a map of such a type bound by a signature with the domain and codomain
 predicates `dp`, `cp` (of the scope outside the binder): stated where the variable is bound. -/
@@ -4262,7 +4272,8 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
                 let want := match ← mapType dt ct with
                   | some (mt, _) => mt
                   | none => Ty.fn dt ct
-                if want != n.ty then fail E.type
+                -- (or a noun of a sort built from the two types, `a functor $F\colon C\to D$`)
+                if want != n.ty && !builtOnSig n.ty dt ct then fail E.type
           -- (a noun of maps meant on a domain needs one: without a signature, another noun)
           else if n.onDomain && (← get).sigDomPreset.isNone then fail E.type
           -- (said of a subject, `$f$ is a homomorphism`: the noun of the subject's type)
@@ -4319,6 +4330,27 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
             | none, .m ts :: r' => if (Math.parseSig ts).isSome then some (ts, r') else none
             | some ts, r' => if (Math.parseSig ts).isSome then some (ts, r') else none
             | _, _ => none
+          -- (`a functor $F\colon C\to D$`: a noun of a sort that a constructor builds from the
+          -- two types of the signature binds its variable at that sort, `builtOnSig`; read only
+          -- where the noun has such a sort, which no noun of maps has)
+          let builtSig : Option (Codes × List Chunk) ← match sigVar, n.ty with
+            | some (ts, r'), .tapp (.tapp (.tcon _) _) _ => do
+              let some (.sig (.id f) d c) := Math.parseSig ts | pure none
+              let st1 ← get
+              let ok ← tryCatch (do
+                  let ds ← domainsOf false d outer
+                  let (ct, cp) ← domainOf false c outer
+                  pure (match ds with
+                    | [(dt, none)] => cp.isNone && builtOnSig n.ty dt ct
+                    | _ => false)) fun _ => pure false
+              if ok then pure (some (f, r')) else do set st1; pure none
+            | _, _ => pure none
+          if let some (f, r') := builtSig then
+            -- (the entries about the sort, and of one type at it where it has a class of its own:
+            -- the natural transformations between functors are its morphisms)
+            Elab.ensureBuiltSort n.ty
+            let (extra, rest) ← nounArg n r'
+            return ((n.ty, [← nounPred n] ++ extra, some [.id f], rest), nms)
           match sigVar, (match n.ty with | .fn _ _ => true | t => Elab.isBase t) with
           | some (ts, r'), true =>
             let some (.sig (.id f) d c) := Math.parseSig ts | fail E.unsupported
@@ -5188,7 +5220,17 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       let isObj (n : Codes) : Bool :=
         ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && (match b.ty with | .tvar _ => true | _ => false)) ||
         (match Elab.lookupLocal outer n with | some (_, .tvar _) => true | _ => false)
-      if colon && arrow && isObj x && isObj y then some (k, f, x, y) else none
+      -- (or objects of a sort that is a category of the vocabulary, functors `F\colon C\to D`
+      -- of whose sort the vocabulary has a noun with the guards: `$\alpha\colon F\to G$`)
+      let guarded (t : Ty) : Bool := match t with
+        | .tapp _ _ => st0.vocab.nouns.any fun nn => match nn.arg with
+          | some (ws, at_, _) => at_ == t && ws == [w!"withsource"]
+          | none => false
+        | _ => false
+      let isSortObj (n : Codes) : Bool :=
+        ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && guarded b.ty) ||
+        (match Elab.lookupLocal outer n with | some (_, t) => guarded t | _ => false)
+      if colon && arrow && ((isObj x && isObj y) || (isSortObj x && isSortObj y)) then some (k, f, x, y) else none
     | _ => none
   if let some (k, f, x, y) := sigAt then
     let plain := np.take k ++ [Chunk.m [.id f]] ++ np.drop (k + 1)
@@ -5200,7 +5242,11 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       | _ => c
     let b ← nounPhrase1 (asMorphism ++ [Chunk.w w!"withsource", .m [.id x], .w w!"withtarget", .m [.id y]]) outer
     if !special then return b
-    let b2 ← nounPhrase1 plain outer
+    -- (the noun of the morphism's own sort: of two categories, both have a noun `isomorphism`)
+    modify fun st => { st with subjTyPreset := some b.ty }
+    let b2 ← tryCatch (nounPhrase1 plain outer) fun e => do
+      modify fun st => { st with subjTyPreset := none }
+      throw e
     let pred : Option Tm := match b.pred, b2.pred with
       | some p, some q => some (.lam b.ty .tt (Tm.mkAnd (Notation.headBeta 4 (.app (shift 1 0 p) (.loc 0))) (Notation.headBeta 4 (.app (shift 1 0 q) (.loc 0)))))
       | some p, none => some p
@@ -6345,6 +6391,77 @@ def ensureProducts (ms : List MT) (known : List BindInfo) : M (List BindInfo) :=
           if let some bi ← newProduct ta tb then out := out ++ [bi]
   pure out
 
+/-- The bases of the superscripts `^{\mathrm{op}}` in a formula (`C` of `C^{\mathrm{op}}`), the
+innermost first. -/
+def oppositeNodes : Nat → MT → List MT
+  | 0, _ => []
+  | f + 1, m =>
+    let inner := (mtChildren m).flatMap (oppositeNodes f)
+    match m with
+    | .sup b e => if Elab.isOpSup e then inner ++ [b] else inner
+    | _ => inner
+
+/-- A new type that is the opposite of the category `tc` (`$C^{\mathrm{op}}$`): its binder. The
+type has the classes that the class of opposites asks of it (a category) and that class at `tc`
+(`Leanify.Types.UOppositeOf C`), and the binder says that it is the opposite (the constant of the
+role `opposite`, `Vocab.constIncl`), which the translator states as Mathlib's `Cᵒᵖ`
+(`Translate.builtOpposite`). None in a vocabulary without these constants, or of a type that is
+no category. -/
+def newOpposite (tc : Ty) : M (Option BindInfo) := do
+  let .tvar k := tc | return none
+  let some (_, _, cH, _, _, _) ← Elab.oppositeConsts | return none
+  let some oc ← Elab.oppositeClass | return none
+  let V := (← get).vocab
+  let some tcon := V.tycons[oc]? | return none
+  -- (only of a type with what the class asks of the category it is the opposite of)
+  let have_ ← Elab.classesOf k
+  unless tcon.argNeeds.all (fun c => V.givesClass have_ (Ty.tapp (.tcon c) tc)) do return none
+  let nm : Codes := (((← get).tyVars[k]?).map (·.1)).getD [63]
+  let name : Codes := w!"\\@O" ++ nm
+  let cls : Ty := .tapp (.tapp (.tcon oc) tc) (.par 0)
+  let own : List Ty := tcon.needs.map fun c => Ty.tapp (.tcon c) (.par 0)
+  let n ← Elab.bindType name (own ++ [cls])
+  let O := Ty.tvar n
+  -- (the maps between the two, `op` and `unop`, are entries of the two types)
+  Elab.ensureMaps (.fn O tc)
+  Elab.ensureMaps (.fn tc O)
+  let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [O])
+  pure (some ⟨name, .kind n, some (.lam (.kind n) .tt (says.foldr Tm.and (.constAt cH [O, tc])))⟩)
+
+/-- The binders of the opposites of categories that the formulas `ms` write and that the binders
+`known` do not have yet (`newOpposite`), each read in the scope of `known` and of the opposites
+bound before it: the opposite of an opposite after it. -/
+def ensureOpposites (ms : List MT) (known : List BindInfo) : M (List BindInfo) := do
+  let nodes := ms.flatMap (oppositeNodes 32)
+  if nodes.isEmpty || (← Elab.oppositeConsts).isNone then return []
+  let mut out : List BindInfo := []
+  for b in nodes do
+    let sc : Scope := ((known ++ out).map fun (b : BindInfo) => (b.name, b.ty)).reverse
+    -- (the categories whose opposites the formula names: a letter that the scope binds as a
+    -- type, or the whole of an opposite bound before, `(C^{\mathrm{op}})^{\mathrm{op}}`; the
+    -- category of an object or a morphism (`X^{\mathrm{op}}`), the two of a functor
+    -- (`F^{\mathrm{op}}`), where it is no opposite itself: of an object of an opposite,
+    -- `^{\mathrm{op}}` is the object of the category it is the opposite of)
+    let st0 ← get
+    let plain (k : Nat) : M (List Ty) := do
+      if (← Elab.oppositeOf k).isSome then pure [] else pure [Ty.tvar k]
+    let tys : List Ty ← tryCatch (do
+        if let .id n := b then
+          if let some (_, .kind k) := Elab.lookupLocal sc n then return [Ty.tvar k]
+        let (t, ty) ← Elab.term 100000 sc none b
+        match t, ty with
+        | .lam (.tvar k) .tt .tt, .fn (.tvar _) .prop => pure [Ty.tvar k]
+        | _, .tvar k => plain k
+        | _, .tapp (.tcon _) (.tvar k) => plain k
+        | _, .tapp (.tapp (.tcon _) (.tvar a)) (.tvar c) => pure ((← plain a) ++ (← plain c))
+        | _, _ => pure []) fun _ => pure []
+    set st0
+    for tc in tys do
+      let sc : Scope := ((known ++ out).map fun (b : BindInfo) => (b.name, b.ty)).reverse
+      if (← Elab.oppositeIn sc tc).isNone then
+        if let some bi ← newOpposite tc then out := out ++ [bi]
+  pure out
+
 /-- Whether the formulas among the tokens write a product of three or more factors without
 parentheses (`$X\times Y\times Z$`): two `\times` at one depth of brackets with only
 letters, numerals, decorated letters and bracketed groups between them. -/
@@ -6378,6 +6495,15 @@ before the sentence is read, for the rest of the result. -/
 def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
   modify fun st => { st with timesChained := timesChain toks }
   if inText then return
+  -- (and the opposites of categories of the result, `$C^{\mathrm{op}}$`: before the products, of
+  -- which they may be factors)
+  if (← Elab.oppositeConsts).isSome && toks.any (fun (p : PTok) => p.tok == .cmd w!"mathrm" || p.tok == .cmd w!"operatorname" || p.tok == .cmd w!"text") then
+    let fs := Notation.formulas (toks.length + 1) toks []
+    let ms : List MT := fs.filterMap fun (f : List PTok) =>
+      (Math.simplify (f.length + 1) f).bind fun ts =>
+        (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
+    let new ← ensureOpposites ms (← get).envBinders
+    if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
   if !(toks.any fun (p : PTok) => p.tok == .cmd w!"times") then return
   let fs := Notation.formulas (toks.length + 1) toks []
   -- (also the domain of a list of variables, `$p,q\in X\times Y$`)
@@ -6477,7 +6603,8 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
       match b with
       | .every vs d =>
         -- (a product of types bound before it, `$p,q\in X\times Y$ with …`: bound before
-        -- the variables)
+        -- the variables; and an opposite, `$X\in C^{\mathrm{op}}$`)
+        out := out ++ (← ensureOpposites [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
         out := out ++ (← everyAfter (before ++ out) vs d)
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
@@ -6732,6 +6859,9 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
       | .every _ d => [d]
       | .noun np => (mathsOf np).filterMap fun ts => (Math.parseFormula ts) <|> (Math.parseSig ts)
       | _ => []
+    -- (and the opposite of a category that they have bound, `let $F\colon C^{\mathrm{op}}\to D$ be
+    -- a functor`: bound before the binder, and before a product of which it is a factor)
+    out := out ++ (← ensureOpposites maths (before ++ out))
     out := out ++ (← ensureProducts maths (before ++ out))
     match b with
     | .every vs d =>
@@ -9115,6 +9245,9 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
   -- (of a map between types that the article binds: with the vocabulary's words about maps)
   Elab.ensureMaps x.2
   Elab.ensureSetOf x.2
+  -- (of an object of a sort built from two types of the article, a functor `G\circ F`: with the
+  -- words about that sort, `Elab.ensureBuiltSort`)
+  Elab.ensureBuiltSort x.2
   let V := (← get).vocab
   -- (a noun that the article defines for such objects, with its complement: `$B$ is a blob of
   -- $X$`, the notion before the noun)

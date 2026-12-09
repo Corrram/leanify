@@ -442,6 +442,17 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
         if (← whnf (← inferType x')).isAppOfArity ``Prod 2 then
           let v ← mkAppM (if role == w!"first" then ``Prod.fst else ``Prod.snd) #[x']
           if ← isDefEq v (mkApp f' x') then return v
+      -- (the maps of Mathlib's opposite category, where the opposite that the reading binds is
+      -- `Cᵒᵖ` (`builtOpposite`): `Opposite.op X`, `Opposite.unop X`, `f.op`, `f.unop`, `F.op`)
+      if role == w!"op" || role == w!"unop" || role == w!"hom op" || role == w!"hom unop" || role == w!"functor op" then
+        let lean : Name := if role == w!"op" then `Opposite.op else if role == w!"unop" then `Opposite.unop
+          else if role == w!"hom op" then `Quiver.Hom.op else if role == w!"hom unop" then `Quiver.Hom.unop
+          else `CategoryTheory.Functor.op
+        if (← getEnv).contains lean then
+          let e ← applyArg f' x'
+          let v? ← try some <$> mkAppM lean #[x'] catch _ => pure none
+          if let some v := v? then
+            if ← isDefEq v e then return v
       -- (a constant of the vocabulary that is its argument, a reducible definition: a mark
       -- of the reading, such as the relation that a quotient is taken by)
       if let .const c _ := f'.getAppFn then
@@ -547,6 +558,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     if let some e ← builtType C ls n b then return e
     if let some e ← builtDomain C ls n b then return e
     if let some e ← builtProduct C ls n b then return e
+    if let some e ← builtOpposite C ls n b then return e
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
@@ -774,6 +786,42 @@ where
       if ok then return true
       saved.restore
     return false
+  /-- The type that `$C^{\mathrm{op}}$` binds, stated as Mathlib's opposite category `Cᵒᵖ`. The
+  reading binds a type `O` with the class of an opposite of `C` and the statement of the role
+  `opposite` at `[O, C]` that it is one (`Doc.newOpposite`), with a theorem of the model
+  (`Vocab.constBuilt`, `uop_built`) that says it of `Cᵒᵖ`. The statement is written for `Cᵒᵖ`:
+  its classes are Mathlib's instances, and the hypothesis, which is the theorem, is left out. -/
+  builtOpposite (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
+    let .imp cl body := b | return none
+    let ps := parts cl
+    let thmOf : Tm → Codes
+      | .constAt i [.tvar n', _] => if n' == n && C.vocab.constIncl.getD i [] == w!"opposite" then C.vocab.constBuilt.getD i [] else []
+      | _ => []
+    let some k := ps.findIdx? (fun h => !(thmOf h).isEmpty) | return none
+    let some (.constAt _ [_, tc]) := ps[k]? | return none
+    let OT? ← try
+        pure (some (← mkAppM `Opposite #[← tyExpr C tc]))
+      catch _ => pure none
+    let some OT := OT? | return none
+    let thm ← leanConst "the theorem of a built type" (thmOf (ps.getD k .tt))
+    let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+    let C' := { C with bound := (n, OT) :: C.bound }
+    let ls' := OT :: ls
+    let mut keep : List Tm := []
+    for (h, j) in ps.zipIdx do
+      if j == k then
+        -- (the hypothesis is what the theorem says of Mathlib's type)
+        unless ← isDefEq (← term { C' with names := [] } ls' h) stmt do return none
+      else
+        match h with
+        | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
+        | .tt => pure ()
+        | _ => keep := keep ++ [h]
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do
+        let some i ← synthInstance? (← inferType m) | return none
+        unless ← isDefEq m i do return none
+    some <$> hyps C' ls' keep body
   /-- The type that `$X\times Y$` binds, stated as Lean's product. The reading binds a type
   `P` with the class of two projections and a pairing at the two types, and the hypothesis
   that the three make it the product, said by a constant that only this reading writes

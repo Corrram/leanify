@@ -5336,7 +5336,9 @@ def classes : List TyCon := [
   { name := w!"lower set topology", lean := w!"Topology.IsLowerSet", needs := [13, 32], prop := true },  -- K0 + 142
   { name := w!"admissible absolute values", lean := w!"Height.AdmissibleAbsValues", needs := [12] },  -- K0 + 143
   { name := w!"real test functions", lean := w!"Leanify.Types.WRealFunLikeOf", args := [.par 1] },  -- K0 + 144
-  { name := w!"level-one modular form", lean := w!"Leanify.Types.WLevelOneFormAt" }  -- K0 + 145
+  { name := w!"level-one modular form", lean := w!"Leanify.Types.WLevelOneFormAt" },  -- K0 + 145
+  { name := w!"functor", lean := w!"Leanify.Types.UFunctorOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 146
+  { name := w!"opposite category", lean := w!"Leanify.Types.UOppositeOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] }  -- K0 + 147
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -6318,14 +6320,73 @@ def table10 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP, w!"\\operatorname{AddSubmonoidSupport}", w!"Leanify.Types.ZAddSubmonoidSupportOf", [cls 168]),  -- C0 + 958
   (SP ⟶ SP, w!"\\operatorname{SubmonoidMulSupport}", w!"Leanify.Types.ZSubmonoidMulSupportOf", [cls 4]),  -- C0 + 959
   (SP ⟶ SP, w!"\\operatorname{Commensurator}", w!"Leanify.Types.ZCommensuratorOf", [cls 4]),  -- C0 + 960
-  (MAT ⟶ .prop, w!"\\operatorname{Matrix.specialUnitaryGroup}", w!"Leanify.Types.ZMatrixSpecialUnitaryOf", [cls 11, cls 93, cls 182 Q, cls 183 Q])]  -- C0 + 961
+  (MAT ⟶ .prop, w!"\\operatorname{Matrix.specialUnitaryGroup}", w!"Leanify.Types.ZMatrixSpecialUnitaryOf", [cls 11, cls 93, cls 182 Q, cls 183 Q]),  -- C0 + 961
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ P ⟶ Q, w!"#1(#2)", w!"Leanify.Types.UFunctorObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 962
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (Q), w!"#1(#2)", w!"Leanify.Types.UFunctorMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 963
+  (SP ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (P), w!"\\mathbf{1}_{#}", w!"Leanify.Types.UFunctorIdOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 964
+  (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2) ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (.par 2), w!"#1\\circ #2", w!"Leanify.Types.UFunctorCompOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2)]),  -- C0 + 965
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{Full}", w!"Leanify.Types.UFullOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 966
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{Faithful}", w!"Leanify.Types.UFaithfulOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 967
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{FullyFaithful}", w!"Leanify.Types.UFullyFaithfulOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 968
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{EssSurj}", w!"Leanify.Types.UEssSurjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 969
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{IsEquivalence}", w!"Leanify.Types.UIsEquivalenceOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 970
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{ReflectsIsomorphisms}", w!"Leanify.Types.UReflectsIsosOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 971
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesMonomorphisms}", w!"Leanify.Types.UPreservesMonosOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 972
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesEpimorphisms}", w!"Leanify.Types.UPreservesEpisOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 973
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{ReflectsMonomorphisms}", w!"Leanify.Types.UReflectsMonosOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 974
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{ReflectsEpimorphisms}", w!"Leanify.Types.UReflectsEpisOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 975
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesZeroMorphisms}", w!"Leanify.Types.UPreservesZeroOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) P, cls (SegA4.K0 + 5) Q]),  -- C0 + 976
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{Additive}", w!"Leanify.Types.UAdditiveOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 6) P, cls (SegA4.K0 + 6) Q]),  -- C0 + 977
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{Final}", w!"Leanify.Types.UFinalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 978
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{Initial}", w!"Leanify.Types.UInitialOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 979
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{IsLeftAdjoint}", w!"Leanify.Types.UIsLeftAdjointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 980
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{IsRightAdjoint}", w!"Leanify.Types.UIsRightAdjointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 981
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{HasLimit}", w!"Leanify.Types.UHasLimitOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 982
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{HasColimit}", w!"Leanify.Types.UHasColimitOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 983
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesFiniteLimits}", w!"Leanify.Types.UPreservesFiniteLimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 984
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesFiniteColimits}", w!"Leanify.Types.UPreservesFiniteColimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 985
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesLimits}", w!"Leanify.Types.UPreservesLimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 986
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesColimits}", w!"Leanify.Types.UPreservesColimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 987
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{ReflectsLimits}", w!"Leanify.Types.UReflectsLimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 988
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{ReflectsColimits}", w!"Leanify.Types.UReflectsColimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 989
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesFiniteProducts}", w!"Leanify.Types.UPreservesFiniteProductsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 990
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesFiniteCoproducts}", w!"Leanify.Types.UPreservesFiniteCoproductsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 991
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{PreservesFilteredColimits}", w!"Leanify.Types.UPreservesFilteredColimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 992
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{ReflectsFiniteLimits}", w!"Leanify.Types.UReflectsFiniteLimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 993
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\alpha_{#1,#2,#3}", w!"Leanify.Types.UAssociatorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7)]),  -- C0 + 994
+  (P ⟶ cls (SegA4.K0 + 4) (P), w!"\\lambda_{#}", w!"Leanify.Types.ULeftUnitorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7)]),  -- C0 + 995
+  (P ⟶ cls (SegA4.K0 + 4) (P), w!"\\rho_{#}", w!"Leanify.Types.URightUnitorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7)]),  -- C0 + 996
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\beta_{#1,#2}", w!"Leanify.Types.UBraidingOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7), cls (SegA4.K0 + 35)]),  -- C0 + 997
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{prodBraiding}", w!"Leanify.Types.UProdBraidingOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 26)]),  -- C0 + 998
+  (.prop, w!"\\operatorname{Opposite}", w!"Leanify.Types.UIsOppositeOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 147)) (Q)) (P)]),  -- C0 + 999
+  (Q ⟶ P, w!"#^{\\mathrm{op}}", w!"Leanify.Types.UOpObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 147)) (Q)) (P)]),  -- C0 + 1000
+  (P ⟶ Q, w!"#^{\\mathrm{op}}", w!"Leanify.Types.UUnopObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 147)) (Q)) (P)]),  -- C0 + 1001
+  (cls (SegA4.K0 + 4) (Q) ⟶ cls (SegA4.K0 + 4) (P), w!"#^{\\mathrm{op}}", w!"Leanify.Types.UHomOpOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 147)) (Q)) (P)]),  -- C0 + 1002
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (Q), w!"#^{\\mathrm{op}}", w!"Leanify.Types.UHomUnopOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 147)) (Q)) (P)]),  -- C0 + 1003
+  (.tapp (.tapp (.tcon (K0 + 146)) (.par 2)) (.par 3) ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), w!"#^{\\mathrm{op}}", w!"Leanify.Types.UFunctorOpOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 3) (.par 3), .tapp (.tapp (.tcon (K0 + 147)) (.par 2)) (P), .tapp (.tapp (.tcon (K0 + 147)) (.par 3)) (Q)]),  -- C0 + 1004
+  (cls (SegA4.K0 + 3) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{FunctorCategory}", w!"Leanify.Types.USmallFunctor", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1005
+  (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{source}", w!"Leanify.Types.UNatHomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1006
+  (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{target}", w!"Leanify.Types.UNatHomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1007
+  (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"#1_{#2}", w!"Leanify.Types.UNatAppOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1008
+  (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{IsIso}", w!"Leanify.Types.UNatIsIsoOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1009
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .prop, w!"\\operatorname{NatIso}", w!"Leanify.Types.UNatIsoRelOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1010
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ .tapp (.tapp (.tcon (K0 + 146)) (Q)) (P) ⟶ .prop, w!"\\operatorname{Adjunction}", w!"Leanify.Types.UAdjointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1011
+  (.prop, w!"\\operatorname{Equivalent}", w!"Leanify.Types.UEquivalentCatOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)])]  -- C0 + 1012
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
 def indexed : List Nat := [
   C0 + 532,
-  C0 + 533
+  C0 + 533,
+  C0 + 963,
+  C0 + 994,
+  C0 + 995,
+  C0 + 996,
+  C0 + 997,
+  C0 + 998,
+  C0 + 1008,
+  C0 + 1009
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -6334,6 +6395,26 @@ def indexed : List Nat := [
 def productStructures : List (Nat × Codes) := [
   (C0 + 637, w!"Leanify.Types.prod_fintype"),
   (C0 + 638, w!"Leanify.Types.prod_decEq")
+]
+-- «SegA: roles» the constants of the segment with which the reading builds or reads objects of
+-- types built from types, each with its role (`Vocab.constIncl`): the opposite of a category
+-- (`opposite`, the statement that a type is one; `op`, `unop`, `hom op`, `hom unop`, `functor op`,
+-- its maps: `Doc.newOpposite`, `Elab.oppositeTerm`)
+def roles : List (Nat × Codes) := [
+  (C0 + 999, w!"opposite"),
+  (C0 + 1000, w!"op"),
+  (C0 + 1001, w!"unop"),
+  (C0 + 1002, w!"hom op"),
+  (C0 + 1003, w!"hom unop"),
+  (C0 + 1004, w!"functor op"),
+  (C0 + 1005, w!"built class"),
+  (C0 + 1006, w!"guard"),
+  (C0 + 1007, w!"guard2")
+]
+-- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
+-- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
+def builtThms : List (Nat × Codes) := [
+  (C0 + 999, w!"Leanify.Types.uop_built")
 ]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
@@ -6450,6 +6531,7 @@ def kinds : List Noun := [
 ]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
+  kindRel phrase!"equivalent as a category to $v$" (C0 + 1012) "of two categories: there is an equivalence of categories between them, functors both ways whose composites are isomorphic to the identities (Mathlib `Nonempty (C ≌ D)`)",
   { phrase := phrase!"with the upper set topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 141))),
     doc := "of a topological space with a preorder: its open sets are exactly its upper sets, the Alexandrov topology (Mathlib `Topology.IsUpperSet`)" },
   { phrase := phrase!"with the lower set topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 142))),
@@ -6636,6 +6718,24 @@ def nounsZ1 : List Noun := [
   subsetNoun phrase!"full lattice" phrase!"full lattices" (k1 (C0 + 936)) "of a real normed space: a discrete additive subgroup whose real span is the whole space (Mathlib `IsZLattice ℝ L` of a `Submodule ℤ E` with the discrete topology)"]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  { sing := phrase!"functor", plural := phrase!"functors", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun _f => tt,
+    doc := "from a category `C` to a category `D` of the article, bound with its signature: `Let $F\\colon C\\to D$ be a functor.` Its value at an object `X` is `F(X)` and at a morphism `f` is `F(f)`; `G\\circ F` is the composite, first `F` (Mathlib `F : C ⥤ D`, `F.obj X`, `F.map f`, `F ⋙ G`)" },
+  { sing := phrase!"equivalence of categories", plural := phrase!"equivalences of categories", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 970) [P, Q])) f,
+    doc := "of a functor: full, faithful and essentially surjective, so that it has an inverse up to isomorphism (Mathlib `CategoryTheory.Functor.IsEquivalence`)" },
+  { sing := phrase!"left adjoint", plural := phrase!"left adjoints", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 980) [P, Q])) f,
+    doc := "of a functor: it has a right adjoint (Mathlib `CategoryTheory.Functor.IsLeftAdjoint`)" },
+  { sing := phrase!"right adjoint", plural := phrase!"right adjoints", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 981) [P, Q])) f,
+    doc := "of a functor: it has a left adjoint (Mathlib `CategoryTheory.Functor.IsRightAdjoint`)" },
+  { sing := phrase!"natural transformation", plural := phrase!"natural transformations", ty := cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), pred := close <| lamT (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun _a => tt,
+    arg := some ([w!"withsource"], .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun x => lamT (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 1006) [P, Q])) a) x),
+    arg2 := some ([w!"withtarget"], .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun y => lamT (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 1007) [P, Q])) a) y),
+    needsArg := true,
+    doc := "between two functors from a category `C` to a category `D`, bound with them: `Let $\\alpha\\colon F\\to G$ be a natural transformation.` A morphism of the category of functors from `C` to `D`: `\\alpha_X` (or `\\alpha(X)`) is its component at `X`, `\\beta\\circ\\alpha` the composite, `\\mathrm{id}_F` the identity (Mathlib `α : F ⟶ G`, `CategoryTheory.NatTrans F G`, `α.app X`)" },
+  { sing := phrase!"natural isomorphism", plural := phrase!"natural isomorphisms", ty := cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), pred := close <| lamT (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun a => app (lift (.constAt (C0 + 1009) [P, Q])) a,
+    arg := some ([w!"withsource"], .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun x => lamT (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 1006) [P, Q])) a) x),
+    arg2 := some ([w!"withtarget"], .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun y => lamT (cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 1007) [P, Q])) a) y),
+    needsArg := true,
+    doc := "between two functors from a category `C` to a category `D`: a natural transformation that is an isomorphism of the category of functors, every component an isomorphism (Mathlib `α : F ⟶ G` with `IsIso α`, `F ≅ G`)" },
   { sing := phrase!"level-one modular form", plural := phrase!"level-one modular forms", ty := (.tapp (.tcon (K0 + 145)) .real), pred := close (lamT (.tapp (.tcon (K0 + 145)) .real) (fun _ => tt) fun _ => tt),
     doc := "a modular form of level one and some integer weight `k`, as a variable: a holomorphic function on the upper half plane with `f((az + b)/(cz + d)) = (cz + d)^k f(z)` for the matrices of `SL(2, ℤ)`, bounded at infinity (Mathlib `ModularForm 𝒮ℒ k`, the forms of all weights as one type)" },
   subsetNoun phrase!"block" phrase!"blocks" (kk1 (C0 + 691)) "of a set with an action of an additive monoid: a subset whose translates are equal to it or disjoint from it (Mathlib `AddAction.IsBlock G B`)",
@@ -6988,6 +7088,96 @@ def modsZ2 : List Modifier := [
     doc := "of a square matrix over a commutative star ring: unitary with determinant `1` (Mathlib `Matrix.specialUnitaryGroup`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"full", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 966) [P, Q])) f,
+    doc := "of a functor: surjective on the morphisms between any two objects (Mathlib `CategoryTheory.Functor.Full`)" },
+  { phrase := phrase!"faithful", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 967) [P, Q])) f,
+    doc := "of a functor: injective on the morphisms between any two objects (Mathlib `CategoryTheory.Functor.Faithful`)" },
+  { phrase := phrase!"fully faithful", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 968) [P, Q])) f,
+    doc := "of a functor: bijective on the morphisms between any two objects; some structure of a fully faithful functor exists (Mathlib `Nonempty F.FullyFaithful`)" },
+  { phrase := phrase!"essentially surjective", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 969) [P, Q])) f,
+    doc := "of a functor: every object of the target is isomorphic to the value of the functor at some object (Mathlib `CategoryTheory.Functor.EssSurj`)" },
+  { phrase := phrase!"conservative", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 971) [P, Q])) f,
+    doc := "of a functor: a morphism whose image is an isomorphism is one (Mathlib `CategoryTheory.Functor.ReflectsIsomorphisms`)" },
+  { phrase := phrase!"reflecting isomorphisms", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 971) [P, Q])) f,
+    doc := "of a functor: a morphism whose image is an isomorphism is one (Mathlib `CategoryTheory.Functor.ReflectsIsomorphisms`)" },
+  { phrase := phrase!"preserving monomorphisms", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 972) [P, Q])) f,
+    doc := "of a functor: it takes monomorphisms to monomorphisms (Mathlib `CategoryTheory.Functor.PreservesMonomorphisms`)" },
+  { phrase := phrase!"preserving epimorphisms", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 973) [P, Q])) f,
+    doc := "of a functor: it takes epimorphisms to epimorphisms (Mathlib `CategoryTheory.Functor.PreservesEpimorphisms`)" },
+  { phrase := phrase!"reflecting monomorphisms", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 974) [P, Q])) f,
+    doc := "of a functor: a morphism whose image is a monomorphism is one (Mathlib `CategoryTheory.Functor.ReflectsMonomorphisms`)" },
+  { phrase := phrase!"reflecting epimorphisms", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 975) [P, Q])) f,
+    doc := "of a functor: a morphism whose image is an epimorphism is one (Mathlib `CategoryTheory.Functor.ReflectsEpimorphisms`)" },
+  { phrase := phrase!"preserving zero morphisms", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 976) [P, Q])) f,
+    doc := "of a functor between two categories with zero morphisms: it takes zero morphisms to zero morphisms (Mathlib `CategoryTheory.Functor.PreservesZeroMorphisms`)" },
+  { phrase := phrase!"additive", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 977) [P, Q])) f,
+    doc := "of a functor between two preadditive categories: it is additive on the morphisms between any two objects (Mathlib `CategoryTheory.Functor.Additive`)" },
+  { phrase := phrase!"final", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 978) [P, Q])) f,
+    doc := "of a functor `F\\colon C\\to D`: for every object `d` of `D` the category of morphisms from `d` to values of `F` is connected, so that colimits along `F` are those of the target (Mathlib `CategoryTheory.Functor.Final`)" },
+  { phrase := phrase!"initial", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 979) [P, Q])) f,
+    doc := "of a functor `F\\colon C\\to D`: for every object `d` of `D` the category of morphisms from values of `F` to `d` is connected, so that limits along `F` are those of the target (Mathlib `CategoryTheory.Functor.Initial`)" },
+  { phrase := phrase!"with a limit", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 982) [P, Q])) f,
+    doc := "of a functor from a category `J` (a diagram of shape `J`): it has a limit cone (Mathlib `CategoryTheory.Limits.HasLimit`)" },
+  { phrase := phrase!"with a colimit", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 983) [P, Q])) f,
+    doc := "of a functor from a category `J` (a diagram of shape `J`): it has a colimit cocone (Mathlib `CategoryTheory.Limits.HasColimit`)" },
+  { phrase := phrase!"preserving finite limits", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 984) [P, Q])) f,
+    doc := "of a functor: it takes every limit cone of a finite diagram to a limit cone (Mathlib `CategoryTheory.Limits.PreservesFiniteLimits`)" },
+  { phrase := phrase!"preserving finite colimits", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 985) [P, Q])) f,
+    doc := "of a functor: it takes every colimit cocone of a finite diagram to a colimit cocone (Mathlib `CategoryTheory.Limits.PreservesFiniteColimits`)" },
+  { phrase := phrase!"preserving limits", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 986) [P, Q])) f,
+    doc := "of a functor between small categories: it takes every limit cone of a small diagram to a limit cone (Mathlib `CategoryTheory.Limits.PreservesLimits`, at the universe of the categories)" },
+  { phrase := phrase!"preserving colimits", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 987) [P, Q])) f,
+    doc := "of a functor between small categories: it takes every colimit cocone of a small diagram to a colimit cocone (Mathlib `CategoryTheory.Limits.PreservesColimits`, at the universe of the categories)" },
+  { phrase := phrase!"cocontinuous", prenominal := true, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 987) [P, Q])) f,
+    doc := "of a functor between small categories: it takes every colimit cocone of a small diagram to a colimit cocone (Mathlib `CategoryTheory.Limits.PreservesColimits`, at the universe of the categories)" },
+  { phrase := phrase!"reflecting limits", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 988) [P, Q])) f,
+    doc := "of a functor between small categories: a cone of a small diagram whose image is a limit cone is one (Mathlib `CategoryTheory.Limits.ReflectsLimits`, at the universe of the categories)" },
+  { phrase := phrase!"reflecting colimits", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 989) [P, Q])) f,
+    doc := "of a functor between small categories: a cocone of a small diagram whose image is a colimit cocone is one (Mathlib `CategoryTheory.Limits.ReflectsColimits`, at the universe of the categories)" },
+  { phrase := phrase!"preserving finite products", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 990) [P, Q])) f,
+    doc := "of a functor: it takes every product of finitely many objects to a product (Mathlib `CategoryTheory.Limits.PreservesFiniteProducts`)" },
+  { phrase := phrase!"preserving finite coproducts", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 991) [P, Q])) f,
+    doc := "of a functor: it takes every coproduct of finitely many objects to a coproduct (Mathlib `CategoryTheory.Limits.PreservesFiniteCoproducts`)" },
+  { phrase := phrase!"preserving filtered colimits", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 992) [P, Q])) f,
+    doc := "of a functor between small categories: it takes every colimit cocone of a small filtered diagram to a colimit cocone (Mathlib `CategoryTheory.Limits.PreservesFilteredColimits`, at the universe of the categories)" },
+  { phrase := phrase!"reflecting finite limits", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 993) [P, Q])) f,
+    doc := "of a functor: a cone of a finite diagram whose image is a limit cone is one (Mathlib `CategoryTheory.Limits.ReflectsFiniteLimits`)" },
+  { phrase := phrase!"naturally isomorphic to $v$", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun g => lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1010) [P, Q])) f) g,
+    doc := "of two functors from a category `C` to a category `D`: there is a natural isomorphism between them, an isomorphism of the category of functors (Mathlib `Nonempty (F ≅ G)`)" },
+  { phrase := phrase!"left adjoint to $v$", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) (fun _ => tt) fun g => lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1011) [P, Q])) f) g,
+    doc := "of a functor `F\\colon C\\to D` and a functor `G\\colon D\\to C`: there is an adjunction with `F` left adjoint to `G`, morphisms `F(X) → Y` corresponding naturally to morphisms `X → G(Y)` (Mathlib `Nonempty (F ⊣ G)`)" },
+  { phrase := phrase!"right adjoint to $v$", prenominal := false, ty := .tapp (.tapp (.tcon (K0 + 146)) (Q)) (P),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => lamT (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) (fun _ => tt) fun g => app (app (lift (.constAt (C0 + 1011) [P, Q])) f) g,
+    doc := "of a functor `G\\colon D\\to C` and a functor `F\\colon C\\to D`: there is an adjunction with `F` left adjoint to `G` (Mathlib `Nonempty (F ⊣ G)`)" },
   { phrase := phrase!"lindelöf", prenominal := true, ty := SP,
     pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 710)),
     doc := "of a subset of a topological space: every cover of it by open sets has a countable subcover (Mathlib `IsLindelof`)" },
@@ -8056,6 +8246,18 @@ def notionsZ2 : List Notion := [
     doc := "of a subgroup `H` of a group: the elements `g` such that `H` and `g H g⁻¹` are commensurable, as a set (Mathlib `Subgroup.Commensurable.commensurator`; of a subset that is no subgroup, of the one it generates)" }]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"identity functor of $v$", ty := SP ⟶ .tapp (.tapp (.tcon (K0 + 146)) (P)) (P), value := close <| lamT (SP) (fun _ => tt) fun c => app (lift (.constAt (C0 + 964) [P])) c,
+    doc := "of a category: the functor that takes every object and every morphism to itself (Mathlib `𝟭 C`, `CategoryTheory.Functor.id`)" },
+  { name := phrase!"monoidal associator of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => lamT (P) (fun _ => tt) fun z => app (app (app (lift (.constAt (C0 + 994) [P])) x) y) z,
+    doc := "of three objects of a monoidal category: the morphism `(X ⊗ Y) ⊗ Z ⟶ X ⊗ (Y ⊗ Z)` of the associativity isomorphism (Mathlib `(α_ X Y Z).hom`, `CategoryTheory.MonoidalCategoryStruct.associator`)" },
+  { name := phrase!"left unitor of $v$", ty := P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => app (lift (.constAt (C0 + 995) [P])) x,
+    doc := "of an object of a monoidal category: the morphism `𝟙_ ⊗ X ⟶ X` of the left unit isomorphism (Mathlib `(λ_ X).hom`, `CategoryTheory.MonoidalCategoryStruct.leftUnitor`)" },
+  { name := phrase!"right unitor of $v$", ty := P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => app (lift (.constAt (C0 + 996) [P])) x,
+    doc := "of an object of a monoidal category: the morphism `X ⊗ 𝟙_ ⟶ X` of the right unit isomorphism (Mathlib `(ρ_ X).hom`, `CategoryTheory.MonoidalCategoryStruct.rightUnitor`)" },
+  { name := phrase!"braiding of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => app (app (lift (.constAt (C0 + 997) [P])) x) y,
+    doc := "of two objects of a braided monoidal category: the morphism `X ⊗ Y ⟶ Y ⊗ X` of the braiding isomorphism (Mathlib `(β_ X Y).hom`, `CategoryTheory.BraidedCategory.braiding`)" },
+  { name := phrase!"product braiding of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => app (app (lift (.constAt (C0 + 998) [P])) x) y,
+    doc := "of two objects of a category with binary products: the morphism `X ⨯ Y ⟶ Y ⨯ X` that swaps the factors, an isomorphism (Mathlib `(prod.braiding X Y).hom`)" },
   { name := phrase!"column $v$ of $v$", ty := Q ⟶ (P ⟶ Q ⟶ .par 2) ⟶ P ⟶ .par 2, value := close <| lamT (Q) (fun _ => tt) fun j => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 714) [P, Q, .par 2])) a) j,
     doc := "of an index `j` of the columns and a matrix `A` with rows in `I` and columns in `J` (a family of maps from `J` indexed by `I`): the map of the row indices whose value at `i` is the entry `A_i(j)` (Mathlib `Matrix.col A j`)" },
   { name := phrase!"$v$th column of $v$", ty := Q ⟶ (P ⟶ Q ⟶ .par 2) ⟶ P ⟶ .par 2, value := close <| lamT (Q) (fun _ => tt) fun j => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 714) [P, Q, .par 2])) a) j,
@@ -8825,6 +9027,10 @@ def notions : List Notion := [
 ] ++ notionsZ1 ++ notionsZ2
 -- «SegA: notations»
 def methods : List Method := [
+  { ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), op := .call, const := C0 + 962, doc := "`F(X)` of a functor and an object: the object that the functor takes it to (Mathlib `F.obj X`)" },
+  { ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), op := .call, const := C0 + 963, doc := "`F(f)` of a functor and a morphism: the morphism that the functor takes it to (Mathlib `F.map f`)" },
+  { ty := .tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2), op := .fn w!"\\circ", const := C0 + 965, doc := "`G\\circ F` of two functors, the target of `F` the source of `G`: first `F`, then `G` (Mathlib `F ⋙ G`)" },
+  { ty := cls (SegA4.K0 + 4) (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), op := .call, const := C0 + 1008, doc := "`\\alpha_X`, `\\alpha(X)` of a natural transformation and an object: its component at the object, a morphism from `F(X)` to `G(X)` (Mathlib `α.app X`)" },
   { ty := P, op := .fn w!"@smul", const := C0 + 689, doc := "`g\\cdot p` for an element `g` of a group and a point of a torsor over it (Mathlib `g • p`)" },
   { ty := P, op := .pow, const := C0 + 693, doc := "`x^n` for a natural number `n` in a type with natural powers of its own, a power-associative nonassociative ring (Mathlib `x ^ n` of `Pow M ℕ`)",
     dom := some (close <| lamT P (fun _ => tt) fun _ => lamR fun n => isNat n) },
@@ -8867,7 +9073,8 @@ def vocab : Vocab where
   constLean := tableAll.map (·.2.2.1)
   constStruct := (List.range tableAll.length).map fun i => ((structures.find? (·.1 == i)).map (·.2)).getD []
   constBuilt := (List.range tableAll.length).map fun i =>
-    (((built.find? (·.1 == i)).map (·.2)) <|> ((SegA.productStructures.find? (·.1 == i)).map (·.2))).getD []
+    (((built.find? (·.1 == i)).map (·.2)) <|> ((SegA.productStructures.find? (·.1 == i)).map (·.2)) <|>
+      ((SegA.builtThms.find? (·.1 == i)).map (·.2))).getD []
   constQuot := (List.range tableAll.length).map fun i => ((quotientBy.find? (·.1 == i)).map (·.2)).getD []
   -- (the roles of the constants of the types that the reading builds: the inclusion of a
   -- domain; the projections, the pairing and the law of a product)
@@ -8880,7 +9087,9 @@ def vocab : Vocab where
     else if i == 82 || i == 94 then w!"carrier" else if i == 122 || SegA.productStructures.any (·.1 == i) then w!"product structure"
     -- (indexed sorts: the guard of a sort, and the constants whose Lean meanings take the
     -- indices of their arguments as implicit arguments)
-    else if i == SegA4.C0 + 42 then w!"identity" else if SegA4.guards.contains i then w!"guard" else if SegA4.guards2.contains i then w!"guard2" else if SegA4.indexed.contains i || SegA.indexed.contains i then w!"indexed" else []
+    else if i == SegA4.C0 + 42 then w!"identity" else if SegA4.guards.contains i then w!"guard" else if SegA4.guards2.contains i then w!"guard2" else if SegA4.indexed.contains i || SegA.indexed.contains i then w!"indexed"
+    -- (the roles that the open segment names: the opposite of a category, its maps)
+    else ((SegA.roles.find? (·.1 == i)).map (·.2)).getD []
   constNeeds := (tableAll.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classesAll

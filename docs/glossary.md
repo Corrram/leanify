@@ -3379,6 +3379,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | with continuous star | of a type with a star and a topology: `x ↦ x⋆` is continuous (Mathlib `ContinuousStar`) |
 | compatible through $x$ | of a module over a commutative ring and over an algebra over it: the scalars of the ring act through the algebra, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`) |
 | of commuting scalars over $x$ | of a module over a commutative ring and over an algebra over it: the two actions commute, `r (a m) = a (r m)` (Mathlib `SMulCommClass R A M`) |
+| equivalent as a category to $x$ | of two categories: there is an equivalence of categories between them, functors both ways whose composites are isomorphic to the identities (Mathlib `Nonempty (C ≌ D)`) |
 | with the upper set topology | of a topological space with a preorder: its open sets are exactly its upper sets, the Alexandrov topology (Mathlib `Topology.IsUpperSet`) |
 | with the lower set topology | of a topological space with a preorder: its open sets are exactly its lower sets (Mathlib `Topology.IsLowerSet`) |
 | with monotone left multiplication | of a set with a multiplication and an order: `b ≤ c` gives `a * b ≤ a * c` (Mathlib `MulLeftMono`) |
@@ -3519,6 +3520,23 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | indexed | `Leanify.Types.IsVanKampenOf` |  |
 | product structure | `Leanify.Types.IsProdFintypeOf` | `Leanify.Types.prod_fintype` |
 | product structure | `Leanify.Types.IsProdDecEqOf` | `Leanify.Types.prod_decEq` |
+| indexed | `Leanify.Types.UFunctorMapOf` |  |
+| indexed | `Leanify.Types.UAssociatorOf` |  |
+| indexed | `Leanify.Types.ULeftUnitorOf` |  |
+| indexed | `Leanify.Types.URightUnitorOf` |  |
+| indexed | `Leanify.Types.UBraidingOf` |  |
+| indexed | `Leanify.Types.UProdBraidingOf` |  |
+| opposite | `Leanify.Types.UIsOppositeOf` | `Leanify.Types.uop_built` |
+| op | `Leanify.Types.UOpObjOf` |  |
+| unop | `Leanify.Types.UUnopObjOf` |  |
+| hom op | `Leanify.Types.UHomOpOf` |  |
+| hom unop | `Leanify.Types.UHomUnopOf` |  |
+| functor op | `Leanify.Types.UFunctorOpOf` |  |
+| built class | `Leanify.Types.USmallFunctor` |  |
+| guard | `Leanify.Types.UNatHomOf` |  |
+| guard2 | `Leanify.Types.UNatHomOf` |  |
+| indexed | `Leanify.Types.UNatAppOf` |  |
+| indexed | `Leanify.Types.UNatIsIsoOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -3745,6 +3763,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | pi-system | (α → Prop) → Prop | a set of subsets closed under intersections that are not empty (Mathlib `IsPiSystem`) |
 | semiring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set, is closed under intersections, and in which the difference of two members is a finite disjoint union of members (Mathlib `MeasureTheory.IsSetSemiring`) |
 | ring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`) |
+| functor | Leanify.Types.UFunctorOf α β | from a category `C` to a category `D` of the article, bound with its signature: `Let $F\colon C\to D$ be a functor.` Its value at an object `X` is `F(X)` and at a morphism `f` is `F(f)`; `G\circ F` is the composite, first `F` (Mathlib `F : C ⥤ D`, `F.obj X`, `F.map f`, `F ⋙ G`) |
+| equivalence of categories | Leanify.Types.UFunctorOf α β | of a functor: full, faithful and essentially surjective, so that it has an inverse up to isomorphism (Mathlib `CategoryTheory.Functor.IsEquivalence`) |
+| left adjoint | Leanify.Types.UFunctorOf α β | of a functor: it has a right adjoint (Mathlib `CategoryTheory.Functor.IsLeftAdjoint`) |
+| right adjoint | Leanify.Types.UFunctorOf α β | of a functor: it has a left adjoint (Mathlib `CategoryTheory.Functor.IsRightAdjoint`) |
+| natural transformation | Leanify.Types.ArrowsOf Leanify.Types.UFunctorOf α β | between two functors from a category `C` to a category `D`, bound with them: `Let $\alpha\colon F\to G$ be a natural transformation.` A morphism of the category of functors from `C` to `D`: `\alpha_X` (or `\alpha(X)`) is its component at `X`, `\beta\circ\alpha` the composite, `\mathrm{id}_F` the identity (Mathlib `α : F ⟶ G`, `CategoryTheory.NatTrans F G`, `α.app X`) |
+| natural isomorphism | Leanify.Types.ArrowsOf Leanify.Types.UFunctorOf α β | between two functors from a category `C` to a category `D`: a natural transformation that is an isomorphism of the category of functors, every component an isomorphism (Mathlib `α : F ⟶ G` with `IsIso α`, `F ≅ G`) |
 | level-one modular form | Leanify.Types.WLevelOneFormAt ℝ | a modular form of level one and some integer weight `k`, as a variable: a holomorphic function on the upper half plane with `f((az + b)/(cz + d)) = (cz + d)^k f(z)` for the matrices of `SL(2, ℤ)`, bounded at infinity (Mathlib `ModularForm 𝒮ℒ k`, the forms of all weights as one type) |
 | block | α → Prop | of a set with an action of an additive monoid: a subset whose translates are equal to it or disjoint from it (Mathlib `AddAction.IsBlock G B`) |
 | root of unity | α | of an element of a commutative monoid (a ring, a field): `ζ^n = 1` for some `n ≥ 1` (Mathlib `IsOfFinOrder ζ`, `∃ n, 0 < n ∧ ζ ^ n = 1`); `a primitive $n$th root of unity` is one with `IsPrimitiveRoot ζ n` |
@@ -4226,6 +4250,36 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| full | Leanify.Types.UFunctorOf α β | of a functor: surjective on the morphisms between any two objects (Mathlib `CategoryTheory.Functor.Full`) |
+| faithful | Leanify.Types.UFunctorOf α β | of a functor: injective on the morphisms between any two objects (Mathlib `CategoryTheory.Functor.Faithful`) |
+| fully faithful | Leanify.Types.UFunctorOf α β | of a functor: bijective on the morphisms between any two objects; some structure of a fully faithful functor exists (Mathlib `Nonempty F.FullyFaithful`) |
+| essentially surjective | Leanify.Types.UFunctorOf α β | of a functor: every object of the target is isomorphic to the value of the functor at some object (Mathlib `CategoryTheory.Functor.EssSurj`) |
+| conservative | Leanify.Types.UFunctorOf α β | of a functor: a morphism whose image is an isomorphism is one (Mathlib `CategoryTheory.Functor.ReflectsIsomorphisms`) |
+| reflecting isomorphisms | Leanify.Types.UFunctorOf α β | of a functor: a morphism whose image is an isomorphism is one (Mathlib `CategoryTheory.Functor.ReflectsIsomorphisms`) |
+| preserving monomorphisms | Leanify.Types.UFunctorOf α β | of a functor: it takes monomorphisms to monomorphisms (Mathlib `CategoryTheory.Functor.PreservesMonomorphisms`) |
+| preserving epimorphisms | Leanify.Types.UFunctorOf α β | of a functor: it takes epimorphisms to epimorphisms (Mathlib `CategoryTheory.Functor.PreservesEpimorphisms`) |
+| reflecting monomorphisms | Leanify.Types.UFunctorOf α β | of a functor: a morphism whose image is a monomorphism is one (Mathlib `CategoryTheory.Functor.ReflectsMonomorphisms`) |
+| reflecting epimorphisms | Leanify.Types.UFunctorOf α β | of a functor: a morphism whose image is an epimorphism is one (Mathlib `CategoryTheory.Functor.ReflectsEpimorphisms`) |
+| preserving zero morphisms | Leanify.Types.UFunctorOf α β | of a functor between two categories with zero morphisms: it takes zero morphisms to zero morphisms (Mathlib `CategoryTheory.Functor.PreservesZeroMorphisms`) |
+| additive | Leanify.Types.UFunctorOf α β | of a functor between two preadditive categories: it is additive on the morphisms between any two objects (Mathlib `CategoryTheory.Functor.Additive`) |
+| final | Leanify.Types.UFunctorOf α β | of a functor `F\colon C\to D`: for every object `d` of `D` the category of morphisms from `d` to values of `F` is connected, so that colimits along `F` are those of the target (Mathlib `CategoryTheory.Functor.Final`) |
+| initial | Leanify.Types.UFunctorOf α β | of a functor `F\colon C\to D`: for every object `d` of `D` the category of morphisms from values of `F` to `d` is connected, so that limits along `F` are those of the target (Mathlib `CategoryTheory.Functor.Initial`) |
+| with a limit | Leanify.Types.UFunctorOf α β | of a functor from a category `J` (a diagram of shape `J`): it has a limit cone (Mathlib `CategoryTheory.Limits.HasLimit`) |
+| with a colimit | Leanify.Types.UFunctorOf α β | of a functor from a category `J` (a diagram of shape `J`): it has a colimit cocone (Mathlib `CategoryTheory.Limits.HasColimit`) |
+| preserving finite limits | Leanify.Types.UFunctorOf α β | of a functor: it takes every limit cone of a finite diagram to a limit cone (Mathlib `CategoryTheory.Limits.PreservesFiniteLimits`) |
+| preserving finite colimits | Leanify.Types.UFunctorOf α β | of a functor: it takes every colimit cocone of a finite diagram to a colimit cocone (Mathlib `CategoryTheory.Limits.PreservesFiniteColimits`) |
+| preserving limits | Leanify.Types.UFunctorOf α β | of a functor between small categories: it takes every limit cone of a small diagram to a limit cone (Mathlib `CategoryTheory.Limits.PreservesLimits`, at the universe of the categories) |
+| preserving colimits | Leanify.Types.UFunctorOf α β | of a functor between small categories: it takes every colimit cocone of a small diagram to a colimit cocone (Mathlib `CategoryTheory.Limits.PreservesColimits`, at the universe of the categories) |
+| cocontinuous | Leanify.Types.UFunctorOf α β | of a functor between small categories: it takes every colimit cocone of a small diagram to a colimit cocone (Mathlib `CategoryTheory.Limits.PreservesColimits`, at the universe of the categories) |
+| reflecting limits | Leanify.Types.UFunctorOf α β | of a functor between small categories: a cone of a small diagram whose image is a limit cone is one (Mathlib `CategoryTheory.Limits.ReflectsLimits`, at the universe of the categories) |
+| reflecting colimits | Leanify.Types.UFunctorOf α β | of a functor between small categories: a cocone of a small diagram whose image is a colimit cocone is one (Mathlib `CategoryTheory.Limits.ReflectsColimits`, at the universe of the categories) |
+| preserving finite products | Leanify.Types.UFunctorOf α β | of a functor: it takes every product of finitely many objects to a product (Mathlib `CategoryTheory.Limits.PreservesFiniteProducts`) |
+| preserving finite coproducts | Leanify.Types.UFunctorOf α β | of a functor: it takes every coproduct of finitely many objects to a coproduct (Mathlib `CategoryTheory.Limits.PreservesFiniteCoproducts`) |
+| preserving filtered colimits | Leanify.Types.UFunctorOf α β | of a functor between small categories: it takes every colimit cocone of a small filtered diagram to a colimit cocone (Mathlib `CategoryTheory.Limits.PreservesFilteredColimits`, at the universe of the categories) |
+| reflecting finite limits | Leanify.Types.UFunctorOf α β | of a functor: a cone of a finite diagram whose image is a limit cone is one (Mathlib `CategoryTheory.Limits.ReflectsFiniteLimits`) |
+| naturally isomorphic to $x$ | Leanify.Types.UFunctorOf α β | of two functors from a category `C` to a category `D`: there is a natural isomorphism between them, an isomorphism of the category of functors (Mathlib `Nonempty (F ≅ G)`) |
+| left adjoint to $x$ | Leanify.Types.UFunctorOf α β | of a functor `F\colon C\to D` and a functor `G\colon D\to C`: there is an adjunction with `F` left adjoint to `G`, morphisms `F(X) → Y` corresponding naturally to morphisms `X → G(Y)` (Mathlib `Nonempty (F ⊣ G)`) |
+| right adjoint to $x$ | Leanify.Types.UFunctorOf β α | of a functor `G\colon D\to C` and a functor `F\colon C\to D`: there is an adjunction with `F` left adjoint to `G` (Mathlib `Nonempty (F ⊣ G)`) |
 | lindelöf | α → Prop | of a subset of a topological space: every cover of it by open sets has a countable subcover (Mathlib `IsLindelof`) |
 | lindelof | α → Prop | of a subset of a topological space: every cover of it by open sets has a countable subcover (Mathlib `IsLindelof`) |
 | sigma-compact | α → Prop | of a subset of a topological space: a countable union of compact sets (Mathlib `IsSigmaCompact`) |
@@ -4979,6 +5033,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| identity functor of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α α | of a category: the functor that takes every object and every morphism to itself (Mathlib `𝟭 C`, `CategoryTheory.Functor.id`) |
+| monoidal associator of $a$, $b$ and $c$ | α → α → α → Leanify.Types.ArrowsOf α | of three objects of a monoidal category: the morphism `(X ⊗ Y) ⊗ Z ⟶ X ⊗ (Y ⊗ Z)` of the associativity isomorphism (Mathlib `(α_ X Y Z).hom`, `CategoryTheory.MonoidalCategoryStruct.associator`) |
+| left unitor of $a$ | α → Leanify.Types.ArrowsOf α | of an object of a monoidal category: the morphism `𝟙_ ⊗ X ⟶ X` of the left unit isomorphism (Mathlib `(λ_ X).hom`, `CategoryTheory.MonoidalCategoryStruct.leftUnitor`) |
+| right unitor of $a$ | α → Leanify.Types.ArrowsOf α | of an object of a monoidal category: the morphism `X ⊗ 𝟙_ ⟶ X` of the right unit isomorphism (Mathlib `(ρ_ X).hom`, `CategoryTheory.MonoidalCategoryStruct.rightUnitor`) |
+| braiding of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a braided monoidal category: the morphism `X ⊗ Y ⟶ Y ⊗ X` of the braiding isomorphism (Mathlib `(β_ X Y).hom`, `CategoryTheory.BraidedCategory.braiding`) |
+| product braiding of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a category with binary products: the morphism `X ⨯ Y ⟶ Y ⨯ X` that swaps the factors, an isomorphism (Mathlib `(prod.braiding X Y).hom`) |
 | column $a$ of $b$ | β → (α → β → γ) → α → γ | of an index `j` of the columns and a matrix `A` with rows in `I` and columns in `J` (a family of maps from `J` indexed by `I`): the map of the row indices whose value at `i` is the entry `A_i(j)` (Mathlib `Matrix.col A j`) |
 | $a$ th column of $b$ | β → (α → β → γ) → α → γ | of an index `j` of the columns and a matrix `A` with rows in `I` and columns in `J` (a family of maps from `J` indexed by `I`): the map of the row indices whose value at `i` is the entry `A_i(j)` (Mathlib `Matrix.col A j`) |
 | column $a$ of $b$ | β → Leanify.Types.SqMatrix β α → β → α | of an index `j` and a square matrix `A` indexed by a finite index set `I`: the map of the indices whose value at `i` is the entry of `A` in row `i` and column `j` (Mathlib `Matrix.col A j`) |
@@ -5535,6 +5595,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
 | $\circ$ | Leanify.Types.ArrowsOf α | `g\circ f` of morphisms of a category: first `f`, then `g` (Mathlib `f ≫ g`) |
 | $\operatorname{@dvd}$ | α | `a\mid b` in a monoid: `b = a c` for some `c` (Mathlib `Dvd.dvd`) |
+| $x(t)$ | Leanify.Types.UFunctorOf α β | `F(X)` of a functor and an object: the object that the functor takes it to (Mathlib `F.obj X`) |
+| $x(t)$ | Leanify.Types.UFunctorOf α β | `F(f)` of a functor and a morphism: the morphism that the functor takes it to (Mathlib `F.map f`) |
+| $\circ$ | Leanify.Types.UFunctorOf β γ | `G\circ F` of two functors, the target of `F` the source of `G`: first `F`, then `G` (Mathlib `F ⋙ G`) |
+| $x(t)$ | Leanify.Types.ArrowsOf Leanify.Types.UFunctorOf α β | `\alpha_X`, `\alpha(X)` of a natural transformation and an object: its component at the object, a morphism from `F(X)` to `G(X)` (Mathlib `α.app X`) |
 | $\operatorname{@smul}$ | α | `g\cdot p` for an element `g` of a group and a point of a torsor over it (Mathlib `g • p`) |
 | $x^n$ | α | `x^n` for a natural number `n` in a type with natural powers of its own, a power-associative nonassociative ring (Mathlib `x ^ n` of `Pow M ℕ`) |
 | $\operatorname{@zsmul}$ | α | `n\cdot a`, `na` for an integer `n` and an element of an additive group (Mathlib `n • a`, `zsmul`) |
@@ -6519,6 +6583,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | admissible absolute values | `Height.AdmissibleAbsValues` |  |  |
 | real test functions | `Leanify.Types.WRealFunLikeOf` |  |  |
 | level-one modular form | `Leanify.Types.WLevelOneFormAt` |  |  |
+| functor | `Leanify.Types.UFunctorOf` |  |  |
+| opposite category | `Leanify.Types.UOppositeOf` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

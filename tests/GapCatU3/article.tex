@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about small categories of an article: functors between two categories (`Let $F\colon C\to D$ be a functor.`, `F(X)`, `F(f)`, `G\circ F`, the identity functor, full, faithful, essentially surjective, an equivalence of categories, adjoints, preserving and reflecting limits), canonical isomorphisms by their morphisms (associator, unitors, braidings), the opposite category `C^{\mathrm{op}}` stated as Mathlib's `Cᵒᵖ` (objects and morphisms with `^{\mathrm{op}}`, functors from `C^{\mathrm{op}}`), and relations of functors and of categories (`naturally isomorphic to`, `left adjoint to`, `right adjoint to`, `equivalent as a category to`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory as a reader capability (batch U)}
+
+\begin{lemma}\label{oppushouts}
+Let $C$ be a category with pullbacks. Then $C^{\mathrm{op}}$ has pushouts.
+\end{lemma}
+
+\begin{lemma}\label{opfunctor}
+Let $C$ and $D$ be categories and let $F\colon C^{\mathrm{op}}\to D$ be a functor. Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $F(f^{\mathrm{op}}\circ\mathrm{id}_{Y^{\mathrm{op}}})=F(f^{\mathrm{op}})$.
+\end{lemma}
+
+\begin{lemma}\label{natisorel}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ and $G\colon C\to D$ be functors. If $F$ is naturally isomorphic to $G$, then $G$ is naturally isomorphic to $F$.
+\end{lemma}
+
+\begin{lemma}\label{adjleft}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ and $G\colon D\to C$ be functors. If $F$ is left adjoint to $G$, then $F$ is a left adjoint.
+\end{lemma}
+
+\begin{lemma}\label{adjright}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ and $G\colon D\to C$ be functors. If $G$ is right adjoint to $F$, then $G$ is a right adjoint.
+\end{lemma}
+
+\begin{lemma}\label{equivalentcat}
+Let $C$ and $D$ be categories. If $C$ is equivalent as a category to $D$, then $D$ is equivalent as a category to $C$.
+\end{lemma}
+
+\begin{lemma}\label{equivalencefunctor}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be an equivalence of categories. Then $C$ is equivalent as a category to $D$.
+\end{lemma}
+
+\end{document}

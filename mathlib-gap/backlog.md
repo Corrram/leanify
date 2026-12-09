@@ -1064,3 +1064,54 @@ statement shows the wrappers of the model unfolded (a `simp only [ZFooOf, …]` 
 conclusion `… and …` makes two claims of one lemma (the article then has more claims than proofs); `$0$ (or $1$)
 lies in the …` is proved by `apply ZZeroMem` (`ZOneMem`) or `apply zero_mem` (`one_mem`): `exact ZZeroMem _` leaves
 the instance problem `ZeroMemClass ?S ?α` stuck.
+
+
+# Category theory as a reader capability, batch U (2026-12-09): functors, the opposite category, relations of functors
+
+Read now (tests/GapCatU1 …):
+- A functor between two categories of the article is an object of a sort that a constructor of the
+  vocabulary builds from the two (`functor`, `Leanify.Types.UFunctorOf C D := C ⥤ D`, used as
+  `.tapp (.tapp (.tcon UF) C) D`, as `Matrix I I R` is built from two types; no change of `Ty`).
+  `Let $F\colon C\to D$ be a functor.`: `Doc.headOf` binds the variable of a signature at a sort that
+  one constructor builds from the two types of the signature (`Doc.builtOnSig`), where the noun has
+  such a sort (before: the noun's type had to be `C → D`, an `E.type`). The entries of two types about
+  functors are read at `(C, D)` by `Elab.ensureMaps`, as for a map.
+- `F(X)` and `F(f)`: two methods `.call` of the sort; `Elab.term` takes, of several `.call` methods
+  of a type, the one of the argument's type (`Elab.methodsOf`; also of a head that a formula gives,
+  `F^{\mathrm{op}}(X)`, `Elab.applyArgs`). `G\circ F`: a method `\circ` written for three types,
+  read at `(C, D, E)` where the composite is formed (`Elab.ensureBuiltTriple`, also for functors of
+  a category to itself, which the rules of `ensureMaps` exclude; `Elab.builtComposition`).
+- The words about a functor that a formula gives (`$G\circ F$ is faithful`, `the identity functor of
+  $C$ is full`) are read at its two categories (`Elab.ensureBuiltSort`, from `Doc.vocabPredicate`).
+- Relations of two functors and of two categories, certified: `$F$ is naturally isomorphic to $G$`
+  (`Nonempty (F ≅ G)`), `$F$ is left adjoint to $G$`, `$G$ is right adjoint to $F$` (`Nonempty (F ⊣ G)`),
+  `$C$ is equivalent as a category to $D$` (`Nonempty (C ≌ D)`).
+- Isomorphisms (`X ≅ Y`) are said by a morphism that is one (the ledger's device
+  `via:isomorphism(CategoryTheory.Iso)`), canonical ones by their morphism (`(α_ X Y Z).hom`).
+- `$C^{\mathrm{op}}$` binds a type of the article (`Doc.newOpposite`, as `X\times Y` binds a product):
+  a category with the class `UOppositeOf C` and the statement of the role `opposite`, which the
+  translator states as Mathlib's `Cᵒᵖ` (`Translate.builtOpposite`, theorem `uop_built`).
+  `X^{\mathrm{op}}`, `f^{\mathrm{op}}` (`Elab.oppositeTerm`, by the roles `op`, `unop`, `hom op`,
+  `hom unop` of the list `SegA.roles`): `Opposite.op X`, of an object of `Cᵒᵖ` `Opposite.unop X`,
+  `f.op`, `f.unop`, in Mathlib's names where the type is `Cᵒᵖ`; functors from `C^{\mathrm{op}}`.
+- Fixed on the way: `Let $f\colon X\to Y$ be an isomorphism.` (`monomorphism`, `epimorphism`) in an
+  article with two categories had two meanings (the nouns of both categories); it takes the noun of the
+  morphism's own sort now.
+
+Not read (diagnosed, not done):
+- natural transformations (entries drafted in the vocabulary, the rows not done): the functors from `C`
+  to `D` make a category (a constant of the role `built class`, the instance `USmallFunctor`, Mathlib's
+  `Functor.category`), whose morphisms would be the natural transformations, but `Let $\alpha\colon
+  F\to G$ be a natural transformation.` (and `natural isomorphism`) is a type mismatch for now, and
+  `(\beta\circ\alpha)_X`, `(\mathrm{id}_F)_X` are subscripts on a formula (name the composite first).
+- `F^{\mathrm{op}}(X^{\mathrm{op}})` (role `functor op`): "an element of the opposite where a structure is
+  expected"; `F^{\mathrm{op}}` is drafted, not certified.
+- functors into a category of functors (`Functor.const`, `curry`, `flip`, `whiskeringLeft`,
+  `evaluation`, `yoneda`): the sort `C ⥤ D` is no type of the article, so a functor into it has no
+  sort; it would be a type of the article bound like `C^{\mathrm{op}}` (a built type with a class
+  `UFunctorCategoryOf C D` and the translator writing `C ⥤ D`).
+- `Let $I$ be the identity functor of $C$.`: a notion whose value is of a built sort is not read
+  after `Let`; say a property of it.
+- large categories (`Type`, `ModuleCat R`, `TopCat`): `Model.base : Nat → Type` and `Ty.kind` are
+  universe 0; a category in `Type 1` needs `Ty.kind` with a universe and `Translate.tyExpr` at
+  `Type 1` (the design note of REPORT U).

@@ -70,6 +70,12 @@ READABLE = {
 # the morphisms between two objects of a category (`$f\colon X\to Y$`).
 READABLE |= {"MeasureTheory.Measure", "Quiver.Hom"}
 
+# Category theory (2026-12-09): the functors between two small categories of an article (`Let
+# $F\colon C\to D$ be a functor.`, the sort `C ⥤ D`, `F(X)`, `F(f)`, `G\circ F`) and the opposite of
+# a category (`C^{\mathrm{op}}`, a type of the article that the translator states as `Cᵒᵖ`); the natural
+# transformations between two functors are the morphisms of the category of functors.
+READABLE |= {"CategoryTheory.Functor", "Opposite", "CategoryTheory.NatTrans"}
+
 # Types whose objects a sentence does not bind, but says through an object the core reads and
 # a property; the meaning chooses the bundled object (`if h : ∃ K : Subgroup G, ↑K = s then …
 # (Classical.choose h) else …`), and a result of such a type is said by its coercion. A row
@@ -99,6 +105,13 @@ DEVICES = {
     "member": """Subtype Set.Elem NNReal PNat Units AddUnits Matrix.GeneralLinearGroup
         Matrix.SpecialLinearGroup Circle""",
     "sets of subsets": "Filter",
+    # (an isomorphism `e : X ≅ Y` of a category: the morphism `f = e.hom` with `IsIso f`, `∃ e : X ≅ Y,
+    # e.hom = f ∧ P e`, unique by `Iso.ext`; a result of the type by its morphism `.hom`; an isomorphism of
+    # functors is one of the category of functors)
+    "isomorphism": "CategoryTheory.Iso",
+    # (an adjunction `F ⊣ G`, an equivalence `C ≌ D`: said of the functors, `Nonempty (F ⊣ G)`,
+    # `F.IsEquivalence` / `Nonempty (C ≌ D)`; a result by its functors)
+    "adjunction": "CategoryTheory.Adjunction CategoryTheory.Equivalence",
 }
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
