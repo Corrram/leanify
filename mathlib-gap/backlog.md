@@ -1133,6 +1133,39 @@ Not read (diagnosed):
   products of measurable spaces as spaces of measures (`Measure.pi`, `Measure.fst`), sets of measures.
 
 
+# Wave 1, direct rows, batch Y, part 4 (2026-12-09): abelian images, weak limits, chosen morphisms, ergodic notions (tests/GapDeviceY11, GapDeviceY13, GapDeviceY14)
+
+Read now (no reader change; the batch's modifiers and notions are in lists of their own, `modsY4`, `notionsY4`):
+- Notions over morphisms: `coimage-image comparison of`, `abelian image inclusion of`, `abelian coimage projection
+  of`, `abelian image corestriction of`, `abelian coimage factor of`, `weak pullback of $f$ and $g$` and its two
+  projections, `weak equalizer of` and its inclusion, `weak kernel of` and its inclusion, `pushout codiagonal of`,
+  `image precomposition comparison of $f$ and $g$`; over objects: `coproduct codiagonal of`, `first coproduct
+  projection of`, `injective inclusion of`, `truth morphism of $C$`.
+- Measures: `finitely strongly measurable under`, `null-measurable under`, `pre-ergodic for`,
+  `quasi-ergodic for`, `independent of $B$ under $\mu$` of sets, `mutually independent under` of families of sets,
+  `everywhere positive under`, `hahn-decomposing $\mu$ against $\nu$`; adjectives `complete`,
+  `dichotomous` (`IsZeroOneMeasure`); notions `essential infimum of`, `inversion image of`, `negation image of`,
+  `everywhere-positive part of $A$ under $\mu$`, `levy-prokhorov distance of`, `central moment of $f$ of order $p$
+  under`, `spanning set of $\mu$ at $n$`, `sigma-finite set of`, `chosen additive haar measure on`.
+
+Drafted, not yet certified (left for a later batch): over families of objects `coproduct projection of $X$ at $i$`,
+`product inclusion of $X$ at $i$`, `biproduct projection of`, `biproduct inclusion of`; relations of morphisms
+`jointly monomorphic alongside`, `coreflexively paired to`, `with a weak pullback with`, `with a weak equalizer with`,
+`with a weak kernel`, `pushout-admitting`, `with a split coequalizer with`, `with a split equalizer with`,
+`equivalence-relation-forming beside`, `deterministic`; nouns `strong monomorphism`, `extremal epimorphism`, `normal
+epimorphism`, `normal monomorphism`.
+
+Not read (diagnosed): families of parallel morphisms (`wideEqualizer`), dependent families of morphisms (`biproduct.lift`,
+`Sigma.map`, wide pushouts), morphisms under a proof or an instance hypothesis (`imageToKernel`, `retraction`, `χ`),
+the internal hom (a functor), quivers, subobjects as a type, complexes and simplicial objects, chosen witnesses of a
+property (`IsRegularEpi.W`, `IsFiltered.coeq`: skip). An adjective whose phrase ends in `with $v$` is not read
+(tested: `$f$ is jointly monomorphic with $g$`, `… together with $g$`), nor `$f$ forms a jointly monomorphic pair
+with $g$` (read as a noun): the draft phrase of `JointlyMono₂` is `jointly monomorphic alongside $g$`.
+Left open because their modules have no `.olean.private` here (a build of TypesModel that imports them would
+compile them): `BicartesianSq`, `Conservative`, `MeasureDense`,
+`IsSeparable` of a measure, `Measure.toFinite`.
+
+
 # Wave 1, batch Z (2026-12-09): substructures, elements of a subset and filters, said through a device
 
 Read now (tests/GapDeviceZ1 … Z11; no reader change):

@@ -615,6 +615,7 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.CategoryTheory.Whiskering
 import Mathlib.CategoryTheory.Functor.Category
 import Mathlib.CategoryTheory.Limits.HasLimits
@@ -5870,6 +5871,44 @@ noncomputable abbrev ZColimitPreOf {K J C : Type} [Leanify.Types.SmallCategory K
 noncomputable abbrev ZLimitPostOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasLimits C] [CategoryTheory.Limits.HasLimits D] (F : UFunctorOf J C) (G : UFunctorOf C D) : G.obj (CategoryTheory.Limits.limit F) ⟶ CategoryTheory.Limits.limit (UFunctorCompOf G F) := CategoryTheory.Limits.limit.post F G
 abbrev ZPreservesCofilteredLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesCofilteredLimitsOfSize.{0, 0} F
 abbrev ZPreservesPullbacksOfInclusionsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryCoproducts C] (F : UFunctorOf C D) : Prop := CategoryTheory.PreservesPullbacksOfInclusions F
+noncomputable abbrev YCoimageImageComparisonOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.coimageImageComparison f
+noncomputable abbrev YAbelianImageIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.image.ι f
+noncomputable abbrev YAbelianCoimagePiOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.coimage.π f
+noncomputable abbrev YAbelianFactorThruImageOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.factorThruImage f
+noncomputable abbrev YAbelianFactorThruCoimageOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.factorThruCoimage f
+noncomputable abbrev YWeakPullbackOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) := CategoryTheory.Limits.weakPullback f g
+noncomputable abbrev YWeakPullbackFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) := CategoryTheory.Limits.weakPullback.fst f g
+noncomputable abbrev YWeakPullbackSndOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) := CategoryTheory.Limits.weakPullback.snd f g
+noncomputable abbrev YWeakEqualizerOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) := CategoryTheory.Limits.weakEqualizer f g
+noncomputable abbrev YWeakEqualizerIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) := CategoryTheory.Limits.weakEqualizer.ι f g
+noncomputable abbrev YWeakKernelOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Limits.weakKernel f
+noncomputable abbrev YWeakKernelIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Limits.weakKernel.ι f
+noncomputable abbrev YPushoutCodiagonalOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Limits.pushout.codiagonal f
+noncomputable abbrev YImagePreCompOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) := CategoryTheory.Limits.image.preComp f g
+noncomputable abbrev YCodiagOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X : C) := CategoryTheory.Limits.codiag X
+noncomputable abbrev YCoprodFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) := CategoryTheory.Limits.coprod.fst X Y
+noncomputable abbrev YInjectiveIotaOf {C : Type} [SmallCategory C] [CategoryTheory.EnoughInjectives C] (X : C) := CategoryTheory.Injective.ι X
+noncomputable abbrev YTruthOf {C : Type} [SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) := CategoryTheory.HasSubobjectClassifier.truth C
+abbrev YFinStronglyMeasurableOf {α β : Type} [MeasurableSpace α] [TopologicalSpace β] [Zero β] (f : α → β) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.FinStronglyMeasurable f μ
+abbrev YNullMeasurableOf {α β : Type} [MeasurableSpace α] [MeasurableSpace β] (f : α → β) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.NullMeasurable f μ
+abbrev YPreErgodicOf {α : Type} [MeasurableSpace α] (f : α → α) (μ : MeasureTheory.Measure α) : Prop := PreErgodic f μ
+abbrev YQuasiErgodicOf {α : Type} [MeasurableSpace α] (f : α → α) (μ : MeasureTheory.Measure α) : Prop := QuasiErgodic f μ
+abbrev YIndepSetOf {Ω : Type} [MeasurableSpace Ω] (s t : Set Ω) (μ : MeasureTheory.Measure Ω) : Prop := ProbabilityTheory.IndepSet s t μ
+abbrev YiIndepSetOf {ι Ω : Type} [MeasurableSpace Ω] (s : ι → Set Ω) (μ : MeasureTheory.Measure Ω) : Prop := ProbabilityTheory.iIndepSet s μ
+abbrev YIsEverywherePosOf {α : Type} [TopologicalSpace α] [MeasurableSpace α] (s : Set α) (μ : MeasureTheory.Measure α) : Prop := μ.IsEverywherePos s
+abbrev YIsHahnDecompositionOf {α : Type} [MeasurableSpace α] (s : Set α) (μ ν : MeasureTheory.Measure α) : Prop := MeasureTheory.IsHahnDecomposition μ ν s
+abbrev YMeasureIsCompleteOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.Measure.IsComplete μ
+abbrev YIsZeroOneMeasureOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.IsZeroOneMeasure μ
+noncomputable abbrev YEssInfOf {α β : Type} [MeasurableSpace α] [ConditionallyCompleteLattice β] (f : α → β) (μ : MeasureTheory.Measure α) : β := essInf f μ
+noncomputable abbrev YMeasureInvOf {G : Type} [MeasurableSpace G] [Inv G] (μ : MeasureTheory.Measure G) : MeasureTheory.Measure G := μ.inv
+noncomputable abbrev YMeasureNegOf {G : Type} [MeasurableSpace G] [Neg G] (μ : MeasureTheory.Measure G) : MeasureTheory.Measure G := μ.neg
+abbrev YEverywherePosSubsetOf {α : Type} [TopologicalSpace α] [MeasurableSpace α] (s : Set α) (μ : MeasureTheory.Measure α) : Set α := μ.everywherePosSubset s
+noncomputable abbrev YLevyProkhorovDistOf {Ω : Type} [MeasurableSpace Ω] [PseudoEMetricSpace Ω] (μ ν : MeasureTheory.Measure Ω) : ℝ := MeasureTheory.levyProkhorovDist μ ν
+noncomputable abbrev YCentralMomentOf {Ω : Type} [MeasurableSpace Ω] (f : Ω → ℝ) (p : ℝ) (μ : MeasureTheory.Measure Ω) : ℝ := ProbabilityTheory.centralMoment f ⌊p⌋₊ μ
+open Classical in
+noncomputable abbrev YSpanningSetOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) (n : ℝ) : Set α := if h : MeasureTheory.SigmaFinite μ then @MeasureTheory.spanningSets α _ μ h ⌊n⌋₊ else ∅
+noncomputable abbrev YSigmaFiniteSetOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Set α := μ.sigmaFiniteSet
+noncomputable abbrev YMeasureAddHaarOf {G : Type} [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] [LocallyCompactSpace G] (_ : Set G) : MeasureTheory.Measure G := MeasureTheory.Measure.addHaar
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

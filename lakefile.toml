@@ -2613,6 +2613,24 @@ name = "GapDeviceZ19"
 srcDir = "tests"
 globs = ["GapDeviceZ19.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Abelian images, weak limits, chosen morphisms, measures and independence (wave 1 direct rows, batch Y, part 4).
+name = "GapDeviceY11"
+srcDir = "tests"
+globs = ["GapDeviceY11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Abelian images, weak limits, chosen morphisms, measures and independence (wave 1 direct rows, batch Y, part 4).
+name = "GapDeviceY13"
+srcDir = "tests"
+globs = ["GapDeviceY13.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Abelian images, weak limits, chosen morphisms, measures and independence (wave 1 direct rows, batch Y, part 4).
+name = "GapDeviceY14"
+srcDir = "tests"
+globs = ["GapDeviceY14.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

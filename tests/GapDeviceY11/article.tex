@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations of wave 1 that need no device, the next ones by uses: maps of the abelian image and coimage, weak pullbacks, equalizers and kernels, codiagonals, chosen morphisms of a category; ergodic notions, independence of sets, essential infimum, inverted and negated measures, everywhere-positive sets, the Levy-Prokhorov distance.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Abelian images, weak limits, chosen morphisms, measures and independence (wave 1 direct rows, batch Y, part 4)}
+
+\begin{lemma}\label{ycoimageimagecomparison}
+Let $C$ be a abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the coimage-image comparison of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yabelianimageι}
+Let $C$ be a abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the abelian image inclusion of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yabeliancoimageπ}
+Let $C$ be a abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the abelian coimage projection of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yabelianfactorthruimage}
+Let $C$ be a abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the abelian image corestriction of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yabelianfactorthrucoimage}
+Let $C$ be a abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the abelian coimage factor of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yweakpullback}
+Let $C$ be a category with weak pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. Let $P$ be the weak pullback of $f$ and $g$. Then $\mathrm{id}_P$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yweakpullbackfst}
+Let $C$ be a category with weak pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. If the first weak pullback projection of $f$ and $g$ is a monomorphism, then the first weak pullback projection of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yweakpullbacksnd}
+Let $C$ be a category with weak pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. If the second weak pullback projection of $f$ and $g$ is a monomorphism, then the second weak pullback projection of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yweakequalizer}
+Let $C$ be a category with weak equalizers, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. Let $E$ be the weak equalizer of $f$ and $g$. Then $\mathrm{id}_E$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yweakequalizerι}
+Let $C$ be a category with weak equalizers, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If the weak equalizer inclusion of $f$ and $g$ is a monomorphism, then the weak equalizer inclusion of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yweakkernel}
+Let $C$ be a preadditive category with weak kernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $K$ be the weak kernel of $f$. Then $\mathrm{id}_K$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yweakkernelι}
+Let $C$ be a preadditive category with weak kernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If the weak kernel inclusion of $f$ is a monomorphism, then the weak kernel inclusion of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycodiagonal}
+Let $C$ be a category with pushouts, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the pushout codiagonal of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yimageprecomp}
+Let $C$ be a category with images, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If the image precomposition comparison of $f$ and $g$ is a monomorphism, then the image precomposition comparison of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycodiag}
+Let $C$ be a category with binary coproducts and let $X\in C$. Then the coproduct codiagonal of $X$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycoprodfst}
+Let $C$ be a preadditive category with binary coproducts and let $X,Y\in C$. If the first coproduct projection of $X$ and $Y$ is an epimorphism, then the first coproduct projection of $X$ and $Y$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yinjectiveι}
+Let $C$ be a category with enough injectives and let $X\in C$. Then the injective inclusion of $X$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ytruth}
+Let $C$ be a category with subobject classifier. If the truth morphism of $C$ is a monomorphism, then the truth morphism of $C$ is a monomorphism.
+\end{lemma}
+
+\end{document}
