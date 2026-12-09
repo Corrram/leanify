@@ -615,6 +615,22 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.LinearAlgebra.Basis.Defs
+import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
+import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
+import Mathlib.CategoryTheory.IsoCat
+import Mathlib.CategoryTheory.Monoidal.Closed.Ideal
+import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
+import Mathlib.MeasureTheory.Measure.Hausdorff
+import Mathlib.Probability.Moments.Basic
+import Mathlib.Algebra.Polynomial.SumIteratedDerivative
+import Mathlib.FieldTheory.NormalizedTrace
+import Mathlib.NumberTheory.GaussSum
+import Mathlib.NumberTheory.JacobiSum.Basic
+import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+import Mathlib.NumberTheory.MulChar.Basic
+import Mathlib.Algebra.Order.AbsoluteValue.Euclidean
 import Mathlib.CategoryTheory.Monoidal.Functor
 import Mathlib.CategoryTheory.Adjunction.Reflective
 import Mathlib.CategoryTheory.Monad.Adjunction
@@ -5259,6 +5275,224 @@ abbrev ZHasPointwiseLeftKanExtensionOf {C D J : Type} [Leanify.Types.SmallCatego
 abbrev ZHasPointwiseRightKanExtensionOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseRightKanExtension K F
 abbrev ZFunctorCommShiftOf {C D A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [AddMonoid A] [Leanify.Types.HasShiftBy A C] [Leanify.Types.HasShiftBy A D] (_ : Set A) (F : UFunctorOf C D) : Prop := Nonempty (F.CommShift A)
 abbrev ZFunctorLinearOf {C D A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Semiring A] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Linear A C] [CategoryTheory.Linear A D] (_ : Set A) (F : UFunctorOf C D) : Prop := ∃ _ : F.Additive, CategoryTheory.Functor.Linear A F
+noncomputable abbrev XIdealAbsNormOf {S : Type} [CommRing S] [IsDedekindDomain S] [Infinite S] (I : Set S) : ℝ :=
+  ((Ideal.absNorm (Ideal.span I) : ℕ) : ℝ)
+abbrev XIsPRadicalOf {R S : Type} [CommRing R] [CommRing S] (p : ℝ) (f : R → S) : Prop :=
+  ∃ ψ : R →+* S, ⇑ψ = f ∧ IsPRadical ψ ⌊p⌋₊
+noncomputable abbrev XLagrangeInterpolateOf {ι F : Type} [Field F] (r v : ι → F) (s : Set ι) : Polynomial F := by
+  classical exact Lagrange.interpolate (finsetOf s) v r
+noncomputable abbrev XSumIDerivOf {R : Type} [Ring R] (p : Polynomial R) : Polynomial R := Polynomial.sumIDeriv p
+noncomputable abbrev XNormalizedTraceOf {K F : Type} [Field F] [Field K] [Algebra F K] [CharZero F] [Algebra.IsIntegral F K] (a : K) : F :=
+  Algebra.normalizedTrace F K a
+/-- `f` is the map of an additive character (Mathlib `AddChar R S`). -/
+abbrev XIsAddCharOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : AddChar R S, ⇑ψ = f
+/-- `f` is the map of a multiplicative character (Mathlib `MulChar R S`). -/
+abbrev XIsMulCharOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : MulChar R S, ⇑ψ = f
+abbrev XAddCharIsPrimitiveOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : AddChar R S, ⇑ψ = f ∧ ψ.IsPrimitive
+abbrev XMulCharIsQuadraticOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : MulChar R S, ⇑ψ = f ∧ ψ.IsQuadratic
+noncomputable abbrev XGaussSumOf {R S : Type} [CommRing R] [Finite R] [CommRing S] (χ ψ : R → S) : S := by
+  classical haveI := Fintype.ofFinite R; exact XAt (F := MulChar R S) χ (fun χ' => XAt (F := AddChar R S) ψ (fun ψ' => gaussSum χ' ψ') 0) 0
+noncomputable abbrev XJacobiSumOf {R S : Type} [CommRing R] [Finite R] [CommRing S] (χ ψ : R → S) : S := by
+  classical haveI := Fintype.ofFinite R; exact XAt (F := MulChar R S) χ (fun χ' => XAt (F := MulChar R S) ψ (fun ψ' => jacobiSum χ' ψ') 0) 0
+abbrev XDifferentialDerivOf {R : Type} [CommRing R] [Differential R] (x : R) : R := Differential.deriv x
+abbrev XIsUniformizerOf {R G : Type} [Ring R] [LinearOrderedCommGroupWithZero G] (v : R → G) (π : R) : Prop :=
+  ∃ ψ : Valuation R G, ⇑ψ = v ∧ ∃ h : ψ.IsRankOneDiscrete, @Valuation.IsUniformizer G _ R _ ψ h π
+abbrev XValuationRankLeOneOf {R G : Type} [Ring R] [LinearOrderedCommGroupWithZero G] (f : R → G) : Prop := ∃ ψ : Valuation R G, ⇑ψ = f ∧ Nonempty ψ.RankLeOne
+abbrev XAbsValueIsEuclideanOf {R : Type} [EuclideanDomain R] (v : R → ℝ) : Prop :=
+  ∃ ψ : AbsoluteValue R ℝ, ⇑ψ = v ∧ ψ.IsEuclidean
+noncomputable abbrev YPullbackOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : C := CategoryTheory.Limits.pullback f g
+noncomputable abbrev YPushoutOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : C := CategoryTheory.Limits.pushout f g
+noncomputable abbrev YKernelObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.kernel f
+noncomputable abbrev YCokernelObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.cokernel f
+noncomputable abbrev YImageObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.image f
+noncomputable abbrev YEqualizerObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] {X Y : C} (f g : X ⟶ Y) : C := CategoryTheory.Limits.equalizer f g
+noncomputable abbrev YCoequalizerObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] {X Y : C} (f g : X ⟶ Y) : C := CategoryTheory.Limits.coequalizer f g
+noncomputable abbrev YAbelianImageOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Abelian.image f
+noncomputable abbrev YAbelianCoimageOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Abelian.coimage f
+noncomputable abbrev YPullbackDiagonalObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.pullback.diagonalObj f
+noncomputable abbrev YPullbackFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.pullback f g ⟶ X := CategoryTheory.Limits.pullback.fst f g
+noncomputable abbrev YPullbackSndOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.pullback f g ⟶ Y := CategoryTheory.Limits.pullback.snd f g
+noncomputable abbrev YPushoutInlOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : Y ⟶ CategoryTheory.Limits.pushout f g := CategoryTheory.Limits.pushout.inl f g
+noncomputable abbrev YPushoutInrOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : Z ⟶ CategoryTheory.Limits.pushout f g := CategoryTheory.Limits.pushout.inr f g
+noncomputable abbrev YKernelIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.kernel f ⟶ X := CategoryTheory.Limits.kernel.ι f
+noncomputable abbrev YCokernelPiOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y : C} (f : X ⟶ Y) : Y ⟶ CategoryTheory.Limits.cokernel f := CategoryTheory.Limits.cokernel.π f
+noncomputable abbrev YImageIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.image f ⟶ Y := CategoryTheory.Limits.image.ι f
+noncomputable abbrev YFactorThruImageOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Limits.image f := CategoryTheory.Limits.factorThruImage f
+noncomputable abbrev YEqualizerIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] {X Y : C} (f g : X ⟶ Y) : CategoryTheory.Limits.equalizer f g ⟶ X := CategoryTheory.Limits.equalizer.ι f g
+noncomputable abbrev YCoequalizerPiOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] {X Y : C} (f g : X ⟶ Y) : Y ⟶ CategoryTheory.Limits.coequalizer f g := CategoryTheory.Limits.coequalizer.π f g
+noncomputable abbrev YPullbackDiagonalOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Limits.pullback f f := CategoryTheory.Limits.pullback.diagonal f
+noncomputable abbrev YProdLiftOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] {W X Y : C} (f : W ⟶ X) (g : W ⟶ Y) : W ⟶ CategoryTheory.Limits.prod X Y := CategoryTheory.Limits.prod.lift f g
+noncomputable abbrev YCoprodDescOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] {W X Y : C} (f : X ⟶ W) (g : Y ⟶ W) : CategoryTheory.Limits.coprod X Y ⟶ W := CategoryTheory.Limits.coprod.desc f g
+noncomputable abbrev YProdMapOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) : CategoryTheory.Limits.prod W X ⟶ CategoryTheory.Limits.prod Y Z := CategoryTheory.Limits.prod.map f g
+noncomputable abbrev YCoprodMapOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) : CategoryTheory.Limits.coprod W X ⟶ CategoryTheory.Limits.coprod Y Z := CategoryTheory.Limits.coprod.map f g
+noncomputable abbrev YBiprodLiftOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] {W X Y : C} (f : W ⟶ X) (g : W ⟶ Y) : W ⟶ CategoryTheory.Limits.biprod X Y := CategoryTheory.Limits.biprod.lift f g
+noncomputable abbrev YBiprodDescOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] {W X Y : C} (f : X ⟶ W) (g : Y ⟶ W) : CategoryTheory.Limits.biprod X Y ⟶ W := CategoryTheory.Limits.biprod.desc f g
+noncomputable abbrev YBiprodMapOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) : CategoryTheory.Limits.biprod W X ⟶ CategoryTheory.Limits.biprod Y Z := CategoryTheory.Limits.biprod.map f g
+noncomputable abbrev YWhiskerLeftOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] {Y₁ Y₂ : C} (f : Y₁ ⟶ Y₂) (X : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₁ ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₂ := CategoryTheory.MonoidalCategoryStruct.whiskerLeft X f
+noncomputable abbrev YWhiskerRightOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] {X₁ X₂ : C} (f : X₁ ⟶ X₂) (Y : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ Y ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X₂ Y := CategoryTheory.MonoidalCategoryStruct.whiskerRight f Y
+noncomputable abbrev YTensorHomOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] {X₁ Y₁ X₂ Y₂ : C} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) : CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ X₂ ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj Y₁ Y₂ := CategoryTheory.MonoidalCategoryStruct.tensorHom f g
+noncomputable abbrev YCartesianLiftOf {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {T X Y : C} (f : T ⟶ X) (g : T ⟶ Y) : T ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X Y := CategoryTheory.CartesianMonoidalCategory.lift f g
+noncomputable abbrev YProdFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : CategoryTheory.Limits.prod X Y ⟶ X := CategoryTheory.Limits.prod.fst
+noncomputable abbrev YProdSndOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : CategoryTheory.Limits.prod X Y ⟶ Y := CategoryTheory.Limits.prod.snd
+noncomputable abbrev YCoprodInlOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : X ⟶ CategoryTheory.Limits.coprod X Y := CategoryTheory.Limits.coprod.inl
+noncomputable abbrev YCoprodInrOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : Y ⟶ CategoryTheory.Limits.coprod X Y := CategoryTheory.Limits.coprod.inr
+noncomputable abbrev YBiprodInlOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : X ⟶ CategoryTheory.Limits.biprod X Y := CategoryTheory.Limits.biprod.inl
+noncomputable abbrev YBiprodInrOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : Y ⟶ CategoryTheory.Limits.biprod X Y := CategoryTheory.Limits.biprod.inr
+noncomputable abbrev YBiprodFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : CategoryTheory.Limits.biprod X Y ⟶ X := CategoryTheory.Limits.biprod.fst
+noncomputable abbrev YBiprodSndOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : CategoryTheory.Limits.biprod X Y ⟶ Y := CategoryTheory.Limits.biprod.snd
+noncomputable abbrev YTerminalFromOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasTerminal C] (X : C) : X ⟶ CategoryTheory.Limits.terminal C := CategoryTheory.Limits.terminal.from X
+noncomputable abbrev YInitialToOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasInitial C] (X : C) : CategoryTheory.Limits.initial C ⟶ X := CategoryTheory.Limits.initial.to X
+noncomputable abbrev YProdDiagOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X : C) : X ⟶ CategoryTheory.Limits.prod X X := CategoryTheory.Limits.diag X
+noncomputable abbrev YTensorFstOf {C : Type} [SmallCategory C] [CategoryTheory.SemiCartesianMonoidalCategory C] (X Y : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y ⟶ X := CategoryTheory.SemiCartesianMonoidalCategory.fst X Y
+noncomputable abbrev YTensorSndOf {C : Type} [SmallCategory C] [CategoryTheory.SemiCartesianMonoidalCategory C] (X Y : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y ⟶ Y := CategoryTheory.SemiCartesianMonoidalCategory.snd X Y
+noncomputable abbrev YToUnitOf {C : Type} [SmallCategory C] [CategoryTheory.SemiCartesianMonoidalCategory C] (X : C) : X ⟶ CategoryTheory.MonoidalCategoryStruct.tensorUnit C := CategoryTheory.SemiCartesianMonoidalCategory.toUnit X
+abbrev YGroupoidInvOf {C : Type} [SmallGroupoid C] {X Y : C} (f : X ⟶ Y) : Y ⟶ X := CategoryTheory.Groupoid.inv f
+noncomputable abbrev YSigmaIotaOf {ι C : Type} [SmallCategory C] [HasCoproductsOf C] (F : ι → C) (i : ι) : F i ⟶ CategoryTheory.Limits.sigmaObj F := CategoryTheory.Limits.Sigma.ι F i
+noncomputable abbrev YPiPiOf {ι C : Type} [SmallCategory C] [HasProductsOf C] (F : ι → C) (i : ι) : CategoryTheory.Limits.piObj F ⟶ F i := CategoryTheory.Limits.Pi.π F i
+abbrev YHasPullbackOf {C : Type} [SmallCategory C]  {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.Limits.HasPullback f g
+abbrev YHasPushoutOf {C : Type} [SmallCategory C]  {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : Prop := CategoryTheory.Limits.HasPushout f g
+abbrev YHasKernelOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasKernel f
+abbrev YHasCokernelOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasCokernel f
+abbrev YHasImageOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasImage f
+abbrev YHasEqualizerOf {C : Type} [SmallCategory C]  {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.Limits.HasEqualizer f g
+abbrev YHasCoequalizerOf {C : Type} [SmallCategory C]  {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.Limits.HasCoequalizer f g
+abbrev YIsPullbackOf {C : Type} [SmallCategory C]  {P X Y Z : C} (h : P ⟶ X) (k : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.IsPullback h k f g
+abbrev YIsPushoutOf {C : Type} [SmallCategory C]  {X Y Z P : C} (h : Y ⟶ P) (i : Z ⟶ P) (f : X ⟶ Y) (g : X ⟶ Z) : Prop := CategoryTheory.IsPushout f g h i
+abbrev YIsSplitEpiOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsSplitEpi f
+abbrev YIsSplitMonoOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsSplitMono f
+abbrev YIsRegularEpiOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsRegularEpi f
+abbrev YIsRegularMonoOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsRegularMono f
+abbrev YStrongEpiOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.StrongEpi f
+abbrev YEffectiveEpiOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.EffectiveEpi f
+abbrev YWeakEquivalenceOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] {X Y : C} (f : X ⟶ Y) : Prop := HomotopicalAlgebra.WeakEquivalence f
+abbrev YFibrationOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] {X Y : C} (f : X ⟶ Y) : Prop := HomotopicalAlgebra.Fibration f
+abbrev YCofibrationOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] {X Y : C} (f : X ⟶ Y) : Prop := HomotopicalAlgebra.Cofibration f
+abbrev YHasLiftingPropertyOf {C : Type} [SmallCategory C]  {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y) : Prop := CategoryTheory.HasLiftingProperty i p
+abbrev YIsKernelPairOf {C : Type} [SmallCategory C]  {R X Y : C} (a b : R ⟶ X) (f : X ⟶ Y) : Prop := CategoryTheory.IsKernelPair f a b
+abbrev YIsReflexivePairOf {C : Type} [SmallCategory C]  {A B : C} (f g : A ⟶ B) : Prop := CategoryTheory.IsReflexivePair f g
+abbrev YHasPullbacksAlongOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasPullbacksAlong f
+abbrev YSigmaFiniteOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.SigmaFinite μ
+abbrev YSFiniteOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.SFinite μ
+abbrev YIsLocallyFiniteMeasureOf {α : Type} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.IsLocallyFiniteMeasure μ
+abbrev YIsFiniteMeasureOnCompactsOf {α : Type} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.IsFiniteMeasureOnCompacts μ
+abbrev YIsAddHaarMeasureOf {G : Type} [AddGroup G] [TopologicalSpace G] [MeasurableSpace G] (μ : MeasureTheory.Measure G) : Prop := MeasureTheory.Measure.IsAddHaarMeasure μ
+abbrev YIsHaarMeasureOf {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] (μ : MeasureTheory.Measure G) : Prop := MeasureTheory.Measure.IsHaarMeasure μ
+abbrev YIsOpenPosMeasureOf {α : Type} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.Measure.IsOpenPosMeasure μ
+abbrev YIsAddLeftInvariantOf {G : Type} [MeasurableSpace G] [Add G] (μ : MeasureTheory.Measure G) : Prop := MeasureTheory.Measure.IsAddLeftInvariant μ
+abbrev YIsAddRightInvariantOf {G : Type} [MeasurableSpace G] [Add G] (μ : MeasureTheory.Measure G) : Prop := MeasureTheory.Measure.IsAddRightInvariant μ
+abbrev YIsMulLeftInvariantOf {G : Type} [MeasurableSpace G] [Mul G] (μ : MeasureTheory.Measure G) : Prop := MeasureTheory.Measure.IsMulLeftInvariant μ
+abbrev YIsMulRightInvariantOf {G : Type} [MeasurableSpace G] [Mul G] (μ : MeasureTheory.Measure G) : Prop := MeasureTheory.Measure.IsMulRightInvariant μ
+abbrev YIsNegInvariantOf {G : Type} [MeasurableSpace G] [Neg G] (μ : MeasureTheory.Measure G) : Prop := MeasureTheory.Measure.IsNegInvariant μ
+abbrev YIsInvInvariantOf {G : Type} [MeasurableSpace G] [Inv G] (μ : MeasureTheory.Measure G) : Prop := MeasureTheory.Measure.IsInvInvariant μ
+abbrev YNullSingletonOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.NullSingletonClass μ
+abbrev YAbsContOf {α : Type} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α) : Prop := MeasureTheory.Measure.AbsolutelyContinuous μ ν
+abbrev YHaveLebesgueDecompositionOf {α : Type} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α) : Prop := μ.HaveLebesgueDecomposition ν
+abbrev YRegularOf {α : Type} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.Measure.Regular μ
+abbrev YOuterRegularOf {α : Type} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.Measure.OuterRegular μ
+abbrev YInnerRegularOf {α : Type} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.Measure.InnerRegular μ
+abbrev YWeaklyRegularOf {α : Type} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.Measure.WeaklyRegular μ
+abbrev YInnerRegularCompactLTTopOf {α : Type} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.Measure.InnerRegularCompactLTTop μ
+abbrev YIsZeroOrProbabilityMeasureOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.IsZeroOrProbabilityMeasure μ
+abbrev YIsUnifLocDoublingMeasureOf {α : Type} [PseudoMetricSpace α] [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Prop := IsUnifLocDoublingMeasure μ
+noncomputable abbrev YMeasureMapOf {α β : Type} [MeasurableSpace α] [MeasurableSpace β] (μ : MeasureTheory.Measure α) (f : α → β) : MeasureTheory.Measure β := μ.map f
+noncomputable abbrev YMeasureComapOf {α β : Type} [MeasurableSpace α] [MeasurableSpace β] (ν : MeasureTheory.Measure β) (f : α → β) : MeasureTheory.Measure α := ν.comap f
+noncomputable abbrev YMeasureRealOf {α : Type} [MeasurableSpace α] (s : Set α) (μ : MeasureTheory.Measure α) : ℝ := μ.real s
+noncomputable abbrev YTiltedOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) (f : α → ℝ) : MeasureTheory.Measure α := μ.tilted f
+noncomputable abbrev YCountOf {α : Type} [MeasurableSpace α] (_ : Set α) : MeasureTheory.Measure α := MeasureTheory.Measure.count
+noncomputable abbrev YSingularPartOf {α : Type} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α) : MeasureTheory.Measure α := μ.singularPart ν
+noncomputable abbrev YCondOf {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (s : Set Ω) : MeasureTheory.Measure Ω := ProbabilityTheory.cond μ s
+noncomputable abbrev YToMeasurableOf {α : Type} [MeasurableSpace α] (s : Set α) (μ : MeasureTheory.Measure α) : Set α := MeasureTheory.toMeasurable μ s
+noncomputable abbrev YConvOf {M : Type} [AddMonoid M] [MeasurableSpace M] (μ ν : MeasureTheory.Measure M) : MeasureTheory.Measure M := MeasureTheory.Measure.conv μ ν
+noncomputable abbrev YMconvOf {M : Type} [Monoid M] [MeasurableSpace M] (μ ν : MeasureTheory.Measure M) : MeasureTheory.Measure M := MeasureTheory.Measure.mconv μ ν
+noncomputable abbrev YHausdorffMeasureOf {X : Type} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X] (d : ℝ) (_ : Set X) : MeasureTheory.Measure X := MeasureTheory.Measure.hausdorffMeasure d
+noncomputable abbrev YAverageOf {α E : Type} [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E] (f : α → E) (μ : MeasureTheory.Measure α) : E := MeasureTheory.average μ f
+noncomputable abbrev YCovarianceOf {Ω : Type} [MeasurableSpace Ω] (f g : Ω → ℝ) (μ : MeasureTheory.Measure Ω) : ℝ := ProbabilityTheory.covariance f g μ
+noncomputable abbrev YMgfOf {Ω : Type} [MeasurableSpace Ω] (f : Ω → ℝ) (μ : MeasureTheory.Measure Ω) (t : ℝ) : ℝ := ProbabilityTheory.mgf f μ t
+noncomputable abbrev YCgfOf {Ω : Type} [MeasurableSpace Ω] (f : Ω → ℝ) (μ : MeasureTheory.Measure Ω) (t : ℝ) : ℝ := ProbabilityTheory.cgf f μ t
+noncomputable abbrev YLlrOf {α : Type} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α) (x : α) : ℝ := MeasureTheory.llr μ ν x
+abbrev YQuasiMeasurePreservingOf {α β : Type} [MeasurableSpace α] [MeasurableSpace β] (f : α → β) (μ : MeasureTheory.Measure α) (ν : MeasureTheory.Measure β) : Prop := MeasureTheory.Measure.QuasiMeasurePreserving f μ ν
+abbrev YHasLawOf {Ω β : Type} [MeasurableSpace Ω] [MeasurableSpace β] (f : Ω → β) (ν : MeasureTheory.Measure β) (μ : MeasureTheory.Measure Ω) : Prop := ProbabilityTheory.HasLaw f ν μ
+abbrev YIdentDistribOf {Ω β : Type} [MeasurableSpace Ω] [MeasurableSpace β] (f g : Ω → β) (μ ν : MeasureTheory.Measure Ω) : Prop := ProbabilityTheory.IdentDistrib f g μ ν
+abbrev YIndepFunOf {Ω β γ : Type} [MeasurableSpace Ω] [MeasurableSpace β] [MeasurableSpace γ] (f : Ω → β) (g : Ω → γ) (μ : MeasureTheory.Measure Ω) : Prop := ProbabilityTheory.IndepFun f g μ
+abbrev YIndepSetsOf {Ω : Type} [MeasurableSpace Ω] (S T : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) : Prop := ProbabilityTheory.IndepSets S T μ
+abbrev YiIndepFunOf {ι Ω β : Type} [MeasurableSpace Ω] [MeasurableSpace β] (F : ι → Ω → β) (μ : MeasureTheory.Measure Ω) : Prop := ProbabilityTheory.iIndepFun F μ
+abbrev YAEDisjointOf {α : Type} [MeasurableSpace α] (s t : Set α) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.AEDisjoint μ s t
+abbrev YErgodicOf {α : Type} [MeasurableSpace α] (f : α → α) (μ : MeasureTheory.Measure α) : Prop := Ergodic f μ
+abbrev YHasFiniteIntegralOf {α E : Type} [MeasurableSpace α] [NormedAddCommGroup E] (f : α → E) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.HasFiniteIntegral f μ
+abbrev YLocallyIntegrableOf {α E : Type} [MeasurableSpace α] [TopologicalSpace α] [NormedAddCommGroup E] (f : α → E) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.LocallyIntegrable f μ
+abbrev YLocallyIntegrableOnOf {α E : Type} [MeasurableSpace α] [TopologicalSpace α] [NormedAddCommGroup E] (f : α → E) (s : Set α) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.LocallyIntegrableOn f s μ
+abbrev ZCreatesFiniteCoproductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteCoproducts F)
+abbrev ZReflectsFiniteProductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteProducts F
+abbrev ZReflectsFiniteCoproductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteCoproducts F
+abbrev ZReflectsEffectiveEpisOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsEffectiveEpis
+abbrev ZPreservesFiniteEffectiveEpiFamiliesOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesFiniteEffectiveEpiFamilies
+abbrev ZReflectsFiniteEffectiveEpiFamiliesOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsFiniteEffectiveEpiFamilies
+abbrev ZPreservesProjectiveObjectsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesProjectiveObjects
+abbrev ZPreservesInjectiveObjectsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesInjectiveObjects
+abbrev ZFunctorIsIsoOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsIso
+abbrev ZExponentialIdealOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.CartesianMonoidalCategory D] [CategoryTheory.MonoidalClosed D] (F : UFunctorOf C D) : Prop := CategoryTheory.ExponentialIdeal F
+abbrev ZPreservesBinaryBiproductOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (X Y : C) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBinaryBiproduct X Y F
+abbrev ZPreservesBiproductOf {J C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (f : J → C) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBiproduct f F
+abbrev ZHasPointwiseLeftKanExtensionAtOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (Y : J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseLeftKanExtensionAt K F Y
+abbrev ZHasPointwiseRightKanExtensionAtOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (Y : J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseRightKanExtensionAt K F Y
+abbrev ZTensorLeftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorLeft X
+abbrev ZTensorRightOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorRight X
+abbrev ZTensorUnitLeftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (_ : Set C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorUnitLeft C
+abbrev ZTensorUnitRightOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (_ : Set C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorUnitRight C
+abbrev UExactBeforeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
+  ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).Exact
+abbrev UShortExactBeforeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
+  ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).ShortExact
+open Classical in
+/-- The family device (batch T): the value `G B` at the basis `B` whose vectors are the family `v`, and `d` where `v`
+is no basis (a basis is determined by its vectors, `DFunLike.coe_injective`). -/
+noncomputable def TBasisAt {ι R M γ : Type} [Semiring R] [AddCommMonoid M] [Module R M] (v : ι → M)
+    (G : Module.Basis ι R M → γ) (d : γ) : γ :=
+  if h : ∃ B : Module.Basis ι R M, ⇑B = v then G h.choose else d
+/-- The family device (batch T): at the vectors of a basis `B`, `TBasisAt` is the value at `B`. -/
+theorem TBasisAt_coe {ι R M γ : Type} [Semiring R] [AddCommMonoid M] [Module R M] (B : Module.Basis ι R M)
+    (G : Module.Basis ι R M → γ) (d : γ) : TBasisAt (⇑B) G d = G B := by
+  have h : ∃ B' : Module.Basis ι R M, ⇑B' = ⇑B := ⟨B, rfl⟩
+  unfold TBasisAt
+  rw [TDite_pos h]
+  exact congrArg G (DFunLike.coe_injective h.choose_spec)
+/-- The family device (batch T): the family `v` is a basis of the module (Mathlib `Module.Basis ι R M`, by its
+vectors: `∃ B : Module.Basis ι R M, ⇑B = v`). -/
+abbrev TIsBasisFamOf {ι M R : Type} [Ring R] [AddCommGroup M] [Module R M] (v : ι → M) : Prop := ∃ B : Module.Basis ι R M, ⇑B = v
+/-- The family device (batch T): the family `v` is a basis of the real normed space over the real numbers (Mathlib
+`Module.Basis ι ℝ E`, by its vectors). -/
+abbrev TIsRealBasisFamOf {ι E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (v : ι → E) : Prop := ∃ B : Module.Basis ι ℝ E, ⇑B = v
+/-- The family device (batch T): the coordinate at the index `i` of the vector `x` with respect to the basis whose
+vectors are `v` (Mathlib `B.repr x i`); `0` where `v` is no basis. -/
+noncomputable abbrev TBasisReprOf {ι M R : Type} [Ring R] [AddCommGroup M] [Module R M] (x : M) (i : ι) (v : ι → M) : R := TBasisAt v (fun B => B.repr x i) 0
+/-- The family device (batch T): the sum of the coordinates of `x` with respect to the basis whose vectors are `v`
+(Mathlib `B.sumCoords x`); `0` where `v` is no basis. -/
+noncomputable abbrev TBasisSumCoordsOf {ι M R : Type} [Ring R] [AddCommGroup M] [Module R M] (x : M) (v : ι → M) : R := TBasisAt v (fun B => B.sumCoords x) 0
+/-- The family device (batch T): the determinant of the family `w` with respect to the basis whose vectors are `v`,
+the determinant of the matrix of the coordinates of `w` (Mathlib `B.det w`); `0` where `v` is no basis. -/
+noncomputable abbrev TBasisDetOf {ι M R : Type} [CommRing R] [AddCommGroup M] [Module R M] [Fintype ι] [DecidableEq ι] (w v : ι → M) : R := TBasisAt v (fun B => B.det w) 0
+/-- The family device (batch T): the family `v`, indexed by a finite type, is an orthonormal basis of the real inner
+product space (Mathlib `OrthonormalBasis ι ℝ E`, by its vectors: `∃ B, ⇑B = v`; unique, `DFunLike.coe_injective`). -/
+abbrev TIsOrthonormalBasisFamOf {ι E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fintype ι] (v : ι → E) : Prop :=
+  ∃ B : OrthonormalBasis ι ℝ E, ⇑B = v
+/-- The family device (batch T): the fundamental domain of the lattice spanned by the basis whose vectors are `v`,
+the points whose coordinates lie in `[0, 1)` (Mathlib `ZSpan.fundamentalDomain`); empty where `v` is no basis. -/
+noncomputable abbrev TZSpanFundamentalDomainOf {ι E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (v : ι → E) : Set E :=
+  TBasisAt v (fun B : Module.Basis ι ℝ E => ZSpan.fundamentalDomain B) ∅
+/-- The family device (batch T): the fractional part of `x` with respect to the lattice spanned by the basis whose
+vectors are `v`, indexed by a finite type: `x` minus the lattice point with the floors of its coordinates (Mathlib
+`ZSpan.fract`); `x` where `v` is no basis. -/
+noncomputable abbrev TZSpanFractOf {ι E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι] (x : E) (v : ι → E) : E :=
+  TBasisAt v (fun B : Module.Basis ι ℝ E => ZSpan.fract B x) x
+/-- The family device (batch T): the lattice point whose coordinates are the floors of the coordinates of `x` with
+respect to the basis whose vectors are `v` (Mathlib `ZSpan.floor`, as a vector); `0` where `v` is no basis. -/
+noncomputable abbrev TZSpanFloorOf {ι E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι] (x : E) (v : ι → E) : E :=
+  TBasisAt v (fun B : Module.Basis ι ℝ E => (ZSpan.floor B x : E)) 0
+/-- The family device (batch T): the parallelepiped spanned by the basis whose vectors are `v`, indexed by a finite
+type (Mathlib `Module.Basis.parallelepiped`, as a set: the sums `∑ tᵢ vᵢ` with `tᵢ ∈ [0, 1]`); empty where `v` is no
+basis. -/
+noncomputable abbrev TBasisParallelepipedOf {ι E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι] (v : ι → E) : Set E :=
+  TBasisAt v (fun B : Module.Basis ι ℝ E => (B.parallelepiped : Set E)) ∅
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

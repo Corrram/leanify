@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations of wave 1 that need no device: objects and morphisms built from morphisms of a category (pullbacks, pushouts, kernels, cokernels, images, equalizers, products, coproducts, biproducts), relations and kinds of morphisms, whiskering and tensor products of morphisms; adjectives and relations of measures, measures built from measures, independence, laws and moments.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3)}
+
+\begin{lemma}\label{ybiprodinl}
+Let $C$ be a preadditive category with binary biproducts and let $X,Y\in C$. Then the first biproduct inclusion of $X$ and $Y$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ybiprodinr}
+Let $C$ be a preadditive category with binary biproducts and let $X,Y\in C$. Then the second biproduct inclusion of $X$ and $Y$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ybiprodfst}
+Let $C$ be a preadditive category with binary biproducts and let $X,Y\in C$. Then the first biproduct projection of $X$ and $Y$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ybiprodsnd}
+Let $C$ be a preadditive category with binary biproducts and let $X,Y\in C$. Then the second biproduct projection of $X$ and $Y$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yterminalfrom}
+Let $C$ be a category with terminal object and let $X\in C$. If $X$ is a zero object, then the terminal morphism of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yinitialto}
+Let $C$ be a category with initial object and let $X\in C$. If $X$ is a zero object, then the initial morphism of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yproddiag}
+Let $C$ be a category with binary products and let $X\in C$. Then the product diagonal of $X$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ytensorfst}
+Let $C$ be a semicartesian monoidal category and let $X,Y\in C$. If the first tensor projection of $X$ and $Y$ is a monomorphism, then the first tensor projection of $X$ and $Y$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ytensorsnd}
+Let $C$ be a semicartesian monoidal category and let $X,Y\in C$. If the second tensor projection of $X$ and $Y$ is a monomorphism, then the second tensor projection of $X$ and $Y$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ytounit}
+Let $C$ be a semicartesian monoidal category and let $X\in C$. If the discard morphism of $X$ is an isomorphism, then the discard morphism of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ygroupoidinv}
+Let $C$ be a groupoid, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the groupoid inverse of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ysigmaι}
+Let $C$ be a category with coproducts and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$ and let $i\in I$. If the coproduct inclusion of $X$ at $i$ is a monomorphism, then the coproduct inclusion of $X$ at $i$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ypiπ}
+Let $C$ be a category with products and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$ and let $i\in I$. If the product projection of $X$ at $i$ is an epimorphism, then the product projection of $X$ at $i$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yhaspullback}
+Let $C$ be a category with pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. Then $f$ has a pullback with $g$.
+\end{lemma}
+
+\begin{lemma}\label{yhaspushout}
+Let $C$ be a category with pushouts, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon X\to Z$ be morphisms. Then $f$ has a pushout with $g$.
+\end{lemma}
+
+\begin{lemma}\label{yhaskernel}
+Let $C$ be a preadditive category with kernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $f$ has a kernel.
+\end{lemma}
+
+\begin{lemma}\label{yhascokernel}
+Let $C$ be a preadditive category with cokernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $f$ has a cokernel.
+\end{lemma}
+
+\begin{lemma}\label{yhasimage}
+Let $C$ be a category with images, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $f$ has an image.
+\end{lemma}
+
+\end{document}

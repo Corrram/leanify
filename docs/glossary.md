@@ -2727,6 +2727,10 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | normed space | over a normed field `K` of the article: `a normed space $E$ over $K$` (Mathlib `NormedAddCommGroup E`, `NormedSpace K E`) |
 | normalized gcd domain | a commutative ring with normal greatest common divisors, which is then an integral domain (Mathlib `CommRing`, `NormalizedGCDMonoid`) |
 | normalized unique factorization domain | a unique factorization domain with a choice of a normal associate of each element (Mathlib `CommRing`, `IsDomain`, `UniqueFactorizationMonoid`, `NormalizationMonoid`) |
+| borel topological group | a topological group with the measurable structure of its Borel sets (Mathlib `Group`, `TopologicalSpace`, `IsTopologicalGroup`, `MeasurableSpace`, `BorelSpace`) |
+| borel topological additive group | an additive abelian topological group with the measurable structure of its Borel sets (Mathlib `AddCommGroup`, `TopologicalSpace`, `IsTopologicalAddGroup`, `MeasurableSpace`, `BorelSpace`) |
+| borel topological abelian group | an abelian topological group with the measurable structure of its Borel sets (Mathlib `CommGroup`, `TopologicalSpace`, `IsTopologicalGroup`, `MeasurableSpace`, `BorelSpace`) |
+| borel metric space | a metric space with the measurable structure of its Borel sets (Mathlib `MetricSpace`, `MeasurableSpace`, `BorelSpace`) |
 | inner product space | over an rclike field `K` of the article (the real or the complex numbers): `an inner product space $V$ over $K$` (Mathlib `NormedAddCommGroup V`, `InnerProductSpace K V`) |
 | product formula field | a field with a chosen family of absolute values satisfying the product formula: a finite multiset of archimedean absolute values and a set of nonarchimedean ones, almost all equal to `1` at a nonzero element, whose product at a nonzero element is `1`, the setting of heights (a number field with its places is one; Mathlib `Field K`, `Height.AdmissibleAbsValues K`) |
 | real test function space | over a set `X` of the article: a set whose elements are real functions on `X` (through an injective coercion), the test functions on which a distribution is a real function (Mathlib `FunLike F X ℝ`) |
@@ -3565,6 +3569,79 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | indexed | `Leanify.Types.UIsCoequalizerOf` |  |
 | indexed | `Leanify.Types.UIsKernelOf` |  |
 | indexed | `Leanify.Types.UIsCokernelOf` |  |
+| indexed | `Leanify.Types.YPullbackOf` |  |
+| indexed | `Leanify.Types.YPushoutOf` |  |
+| indexed | `Leanify.Types.YKernelObjOf` |  |
+| indexed | `Leanify.Types.YCokernelObjOf` |  |
+| indexed | `Leanify.Types.YImageObjOf` |  |
+| indexed | `Leanify.Types.YEqualizerObjOf` |  |
+| indexed | `Leanify.Types.YCoequalizerObjOf` |  |
+| indexed | `Leanify.Types.YAbelianImageOf` |  |
+| indexed | `Leanify.Types.YAbelianCoimageOf` |  |
+| indexed | `Leanify.Types.YPullbackDiagonalObjOf` |  |
+| indexed | `Leanify.Types.YPullbackFstOf` |  |
+| indexed | `Leanify.Types.YPullbackSndOf` |  |
+| indexed | `Leanify.Types.YPushoutInlOf` |  |
+| indexed | `Leanify.Types.YPushoutInrOf` |  |
+| indexed | `Leanify.Types.YKernelIotaOf` |  |
+| indexed | `Leanify.Types.YCokernelPiOf` |  |
+| indexed | `Leanify.Types.YImageIotaOf` |  |
+| indexed | `Leanify.Types.YFactorThruImageOf` |  |
+| indexed | `Leanify.Types.YEqualizerIotaOf` |  |
+| indexed | `Leanify.Types.YCoequalizerPiOf` |  |
+| indexed | `Leanify.Types.YPullbackDiagonalOf` |  |
+| indexed | `Leanify.Types.YProdLiftOf` |  |
+| indexed | `Leanify.Types.YCoprodDescOf` |  |
+| indexed | `Leanify.Types.YProdMapOf` |  |
+| indexed | `Leanify.Types.YCoprodMapOf` |  |
+| indexed | `Leanify.Types.YBiprodLiftOf` |  |
+| indexed | `Leanify.Types.YBiprodDescOf` |  |
+| indexed | `Leanify.Types.YBiprodMapOf` |  |
+| indexed | `Leanify.Types.YWhiskerLeftOf` |  |
+| indexed | `Leanify.Types.YWhiskerRightOf` |  |
+| indexed | `Leanify.Types.YTensorHomOf` |  |
+| indexed | `Leanify.Types.YCartesianLiftOf` |  |
+| indexed | `Leanify.Types.YProdFstOf` |  |
+| indexed | `Leanify.Types.YProdSndOf` |  |
+| indexed | `Leanify.Types.YCoprodInlOf` |  |
+| indexed | `Leanify.Types.YCoprodInrOf` |  |
+| indexed | `Leanify.Types.YBiprodInlOf` |  |
+| indexed | `Leanify.Types.YBiprodInrOf` |  |
+| indexed | `Leanify.Types.YBiprodFstOf` |  |
+| indexed | `Leanify.Types.YBiprodSndOf` |  |
+| indexed | `Leanify.Types.YTerminalFromOf` |  |
+| indexed | `Leanify.Types.YInitialToOf` |  |
+| indexed | `Leanify.Types.YProdDiagOf` |  |
+| indexed | `Leanify.Types.YTensorFstOf` |  |
+| indexed | `Leanify.Types.YTensorSndOf` |  |
+| indexed | `Leanify.Types.YToUnitOf` |  |
+| indexed | `Leanify.Types.YGroupoidInvOf` |  |
+| indexed | `Leanify.Types.YSigmaIotaOf` |  |
+| indexed | `Leanify.Types.YPiPiOf` |  |
+| indexed | `Leanify.Types.YHasPullbackOf` |  |
+| indexed | `Leanify.Types.YHasPushoutOf` |  |
+| indexed | `Leanify.Types.YHasKernelOf` |  |
+| indexed | `Leanify.Types.YHasCokernelOf` |  |
+| indexed | `Leanify.Types.YHasImageOf` |  |
+| indexed | `Leanify.Types.YHasEqualizerOf` |  |
+| indexed | `Leanify.Types.YHasCoequalizerOf` |  |
+| indexed | `Leanify.Types.YIsPullbackOf` |  |
+| indexed | `Leanify.Types.YIsPushoutOf` |  |
+| indexed | `Leanify.Types.YIsSplitEpiOf` |  |
+| indexed | `Leanify.Types.YIsSplitMonoOf` |  |
+| indexed | `Leanify.Types.YIsRegularEpiOf` |  |
+| indexed | `Leanify.Types.YIsRegularMonoOf` |  |
+| indexed | `Leanify.Types.YStrongEpiOf` |  |
+| indexed | `Leanify.Types.YEffectiveEpiOf` |  |
+| indexed | `Leanify.Types.YWeakEquivalenceOf` |  |
+| indexed | `Leanify.Types.YFibrationOf` |  |
+| indexed | `Leanify.Types.YCofibrationOf` |  |
+| indexed | `Leanify.Types.YHasLiftingPropertyOf` |  |
+| indexed | `Leanify.Types.YIsKernelPairOf` |  |
+| indexed | `Leanify.Types.YIsReflexivePairOf` |  |
+| indexed | `Leanify.Types.YHasPullbacksAlongOf` |  |
+| indexed | `Leanify.Types.UExactBeforeOf` |  |
+| indexed | `Leanify.Types.UShortExactBeforeOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -3791,6 +3868,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | pi-system | (α → Prop) → Prop | a set of subsets closed under intersections that are not empty (Mathlib `IsPiSystem`) |
 | semiring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set, is closed under intersections, and in which the difference of two members is a finite disjoint union of members (Mathlib `MeasureTheory.IsSetSemiring`) |
 | ring of sets | (α → Prop) → Prop | a set of subsets that contains the empty set and is closed under unions and differences (Mathlib `MeasureTheory.IsSetRing`) |
+| additive character | α → β | of a commutative ring `R` into a commutative ring `S`: `ψ(0) = 1` and `ψ(x + y) = ψ(x) ψ(y)`, the map of an `AddChar R S` of Mathlib |
+| multiplicative character | α → β | of a commutative ring `R` into a commutative ring `S`: `χ(1) = 1`, `χ(xy) = χ(x) χ(y)` and `χ(x) = 0` where `x` is not a unit, the map of a `MulChar R S` of Mathlib |
+| uniformizer | α | of a valuation `v` of a ring into a linearly ordered commutative group with zero, said of an element `π`: `v` is a discrete valuation of rank one and `v(π)` is the generator below `1` of its values (Mathlib `Valuation.IsUniformizer`, of the `Valuation R G` with these values) |
 | class of morphisms | Leanify.Types.ArrowsOf α → Prop | of a category: a set of its morphisms, each with its source and target, `Let $W$ be a class of morphisms of $C$.`; `$f\in W$` of a morphism `f\colon X\to Y` (Mathlib `W : MorphismProperty C`, `W f`, said through `Set (Σ X Y, X ⟶ Y)`) |
 | limit | β | of a functor `F\colon J\to C` (a diagram of shape `J`): an object of `C` that is the point of a limit cone of `F` (Mathlib `∃ c : Limits.Cone F, c.pt = L ∧ Nonempty (Limits.IsLimit c)`) |
 | colimit | β | of a functor `F\colon J\to C` (a diagram of shape `J`): an object of `C` that is the point of a colimit cocone of `F` (Mathlib `∃ c : Limits.Cocone F, c.pt = L ∧ Nonempty (Limits.IsColimit c)`) |
@@ -3870,6 +3950,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | commutative ring object | α | of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`) |
 | commutative group object | α | of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`) |
 | connecting root | α | of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`) |
+| indexed basis | α → β | of a module over a ring: a family of vectors indexed by a set that is linearly independent and spans the module, every vector a unique finite linear combination of its members (Mathlib `Module.Basis ι R M`, said by its vectors) |
+| real indexed basis | α → β | of a real normed space: a family of vectors that is a basis over the real numbers (Mathlib `Module.Basis ι ℝ E`, said by its vectors) |
+| orthonormal indexed basis | α → β | of a real inner product space: a family of vectors indexed by a finite index set that is orthonormal and spans the space (Mathlib `OrthonormalBasis ι ℝ E`, said by its vectors) |
 | filter | (α → Prop) → Prop | on a type: a set of subsets that contains the whole type, every superset of a member and the intersection of two members (Mathlib `Filter X`, by its sets `F.sets`): `Let $\mathcal{F}$ be a filter on $X$` |
 | ultrafilter | (α → Prop) → Prop | on a type: a filter without the empty set that contains every subset or its complement, a maximal proper filter (Mathlib `Ultrafilter X`, by its sets) |
 | entourage | α → α → Prop | of a uniform space: a relation whose set of pairs is a member of the uniformity, the filter of the entourages (Mathlib `uniformity X`, `𝓤 X`) |
@@ -3894,6 +3977,17 @@ maps `α → β`, between two such types (or from one into the numbers):
 | element | ℝ | of a multiset of numbers: a number that occurs in it (Mathlib `x ∈ s`) |
 | formal power series | PowerSeries α | a formal power series in one variable over a ring that a sentence binds: `Let $f$ be a formal power series over $R$` (Mathlib `f : PowerSeries R`, `R⟦X⟧`) |
 | power series | PowerSeries α | a formal power series in one variable over a ring that a sentence binds: `Let $f$ be a formal power series over $R$` (Mathlib `f : PowerSeries R`, `R⟦X⟧`) |
+| split epimorphism | Leanify.Types.ArrowsOf α | of a morphism: it has a section, a morphism back whose composite with it is the identity of its target (Mathlib `CategoryTheory.IsSplitEpi f`) |
+| split monomorphism | Leanify.Types.ArrowsOf α | of a morphism: it has a retraction, a morphism back whose composite with it is the identity of its source (Mathlib `CategoryTheory.IsSplitMono f`) |
+| regular epimorphism | Leanify.Types.ArrowsOf α | of a morphism: it is the coequalizer of some pair of morphisms (Mathlib `CategoryTheory.IsRegularEpi f`) |
+| regular monomorphism | Leanify.Types.ArrowsOf α | of a morphism: it is the equalizer of some pair of morphisms (Mathlib `CategoryTheory.IsRegularMono f`) |
+| strong epimorphism | Leanify.Types.ArrowsOf α | of a morphism: an epimorphism with the left lifting property against every monomorphism (Mathlib `CategoryTheory.StrongEpi f`) |
+| effective epimorphism | Leanify.Types.ArrowsOf α | of a morphism: it is the coequalizer of its kernel pair in the strong sense that morphisms from its source that agree on it factor through it uniquely (Mathlib `CategoryTheory.EffectiveEpi f`) |
+| weak equivalence | Leanify.Types.ArrowsOf α | of a morphism of a category with weak equivalences: it is one of them (Mathlib `HomotopicalAlgebra.WeakEquivalence f`) |
+| fibration | Leanify.Types.ArrowsOf α | of a morphism of a category with fibrations: it is one of them (Mathlib `HomotopicalAlgebra.Fibration f`) |
+| cofibration | Leanify.Types.ArrowsOf α | of a morphism of a category with cofibrations: it is one of them (Mathlib `HomotopicalAlgebra.Cofibration f`) |
+| isomorphism of categories | Leanify.Types.UFunctorOf α β | of a functor: full, faithful and bijective on objects, so that it has a strict inverse (Mathlib `CategoryTheory.Functor.IsIso`) |
+| exponential ideal | Leanify.Types.UFunctorOf α β | of a functor `i : D ⥤ C` into a cartesian monoidal closed category (the inclusion of a subcategory): for every object `B` in its essential image and every object `A`, the exponential `A ⟹ B` is in its essential image (Mathlib `CategoryTheory.ExponentialIdeal i`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -4324,6 +4418,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | sup-independent | α → β | of a family of elements of a complete lattice: each member is disjoint from the supremum of the others (Mathlib `iSupIndep`) |
 | commutes additively with $x$ | α | of two elements of a type with an addition: `a + b = b + a` (Mathlib `AddCommute a b`) |
 | differentiable | α → β | of a map between normed spaces over a nontrivially normed field: differentiable at every point (Mathlib `Differentiable 𝕜`) |
+| exact before $x$ | Leanify.Types.ArrowsOf α | of two composable morphisms `f\colon X\to Y` and `g\colon Y\to Z` of a category with zero morphisms: `g\circ f = 0`, and the short complex `X\to Y\to Z` of them is exact (Mathlib `(ShortComplex.mk f g w).Exact`) |
+| short exact before $x$ | Leanify.Types.ArrowsOf α | of two composable morphisms `f\colon X\to Y` and `g\colon Y\to Z` of a category with zero morphisms: `g\circ f = 0`, and the short complex of them is short exact, exact with `f` a monomorphism and `g` an epimorphism (Mathlib `(ShortComplex.mk f g w).ShortExact`) |
+| $x$-radical | α → β | of a map `f` between commutative rings and a natural number `p`: a ring homomorphism such that every element of `S` has a power `x^(p^n)` in the image, and whose kernel is in the `p`-nilradical of `R` (Mathlib `IsPRadical f p`, of the `R →+* S` with these values; at a real number, the one of its floor); with `S` perfect of exponential characteristic `p`, `S` is a perfect closure of `R` (Mathlib `IsPerfectClosure`) |
+| primitive | α → β | of a map `ψ` between commutative rings: an additive character whose shifts `x ↦ ψ(ax)` by the elements `a ≠ 0` are all nontrivial (Mathlib `AddChar.IsPrimitive`, of the `AddChar R S` with these values) |
+| quadratic | α → β | of a map `χ` between commutative rings: a multiplicative character with only the values `0`, `1` and `-1` (Mathlib `MulChar.IsQuadratic`, of the `MulChar R S` with these values) |
+| of rank at most one | α → β | of a map `v` of a ring into a linearly ordered commutative group with zero: a valuation with an order embedding of its values into the nonnegative real numbers, some such structure exists (Mathlib `Nonempty (Valuation.RankLeOne v)`, of the `Valuation R G` with these values) |
+| euclidean as an absolute value | α → ℝ | of a real map `v` on a euclidean domain: an absolute value, strictly monotone for the well-founded relation of the division (`v(x) < v(y)` exactly where `x ≺ y`; Mathlib `AbsoluteValue.IsEuclidean`, of the `AbsoluteValue R ℝ` with these values) |
 | multiplicative | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: it contains the identities and is closed under composition (Mathlib `CategoryTheory.MorphismProperty.IsMultiplicative`) |
 | respecting isomorphisms | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: a morphism composed with isomorphisms on either side is in it exactly if it is (Mathlib `CategoryTheory.MorphismProperty.RespectsIso`) |
 | stable under composition | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a category: the composite of two of its morphisms is in it (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderComposition`) |
@@ -4867,6 +4968,65 @@ maps `α → β`, between two such types (or from one into the numbers):
 | with a pointwise right kan extension along $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ H` and a functor `L : C ⥤ D`: a pointwise right Kan extension of `F` along `L` exists (Mathlib `CategoryTheory.Functor.HasPointwiseRightKanExtension L F`) |
 | commuting with the shifts by $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ D` between shifted categories over an additive monoid `A` (named as the whole set of its elements): it has some isomorphisms `F(X[a]) ≅ F(X)[a]`, natural in `X` and compatible with the shifts by `0` and by sums (Mathlib `CategoryTheory.Functor.CommShift F A`, some such structure) |
 | linear over $x$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ D` between linear categories over a semiring `R` (named as the whole set of its elements): it is additive and `F(r • f) = r • F(f)` for every morphism `f` and every `r` of `R` (Mathlib `CategoryTheory.Functor.Linear R F`, with `F` additive) |
+| with a pullback with $x$ | Leanify.Types.ArrowsOf α | of two morphisms with the same target: they have a pullback (Mathlib `CategoryTheory.Limits.HasPullback f g`) |
+| with a pushout with $x$ | Leanify.Types.ArrowsOf α | of two morphisms with the same source: they have a pushout (Mathlib `CategoryTheory.Limits.HasPushout f g`) |
+| with a kernel | Leanify.Types.ArrowsOf α | of a morphism in a category with zero morphisms: it has a kernel (Mathlib `CategoryTheory.Limits.HasKernel f`) |
+| with a cokernel | Leanify.Types.ArrowsOf α | of a morphism in a category with zero morphisms: it has a cokernel (Mathlib `CategoryTheory.Limits.HasCokernel f`) |
+| with an image | Leanify.Types.ArrowsOf α | of a morphism: it has an image, a smallest monomorphism through which it factors (Mathlib `CategoryTheory.Limits.HasImage f`) |
+| with an equalizer with $x$ | Leanify.Types.ArrowsOf α | of two parallel morphisms: they have an equalizer (Mathlib `CategoryTheory.Limits.HasEqualizer f g`) |
+| with a coequalizer with $x$ | Leanify.Types.ArrowsOf α | of two parallel morphisms: they have a coequalizer (Mathlib `CategoryTheory.Limits.HasCoequalizer f g`) |
+| pullback-forming beside $x$ over $a$ and $b$ | Leanify.Types.ArrowsOf α | of four morphisms `h`, `k`, `f`, `g` that form a square `f ∘ h = g ∘ k`: the square is a pullback square, `h` and `k` the projections of a pullback of `f` and `g` (Mathlib `CategoryTheory.IsPullback h k f g`) |
+| pushout-forming beside $x$ over $a$ and $b$ | Leanify.Types.ArrowsOf α | of four morphisms `h`, `i`, `f`, `g` that form a square `h ∘ f = i ∘ g`: the square is a pushout square, `h` and `i` the inclusions of a pushout of `f` and `g` (Mathlib `CategoryTheory.IsPushout f g h i`) |
+| left-lifting against $x$ | Leanify.Types.ArrowsOf α | of two morphisms `i` and `p`: every commutative square with `i` on the left and `p` on the right has a diagonal filler (Mathlib `CategoryTheory.HasLiftingProperty i p`) |
+| kernel-pair-forming beside $x$ over $a$ | Leanify.Types.ArrowsOf α | of three morphisms `a`, `b` with the same source and target and `f` from that target: `a` and `b` are the projections of a pullback of `f` with itself (Mathlib `CategoryTheory.IsKernelPair f a b`) |
+| reflexively paired to $x$ | Leanify.Types.ArrowsOf α | of two parallel morphisms: they have a common section, a morphism back whose composite with each of them is the identity of their target (Mathlib `CategoryTheory.IsReflexivePair f g`) |
+| pullback-admitting | Leanify.Types.ArrowsOf α | of a morphism: every morphism with the same target has a pullback with it (Mathlib `CategoryTheory.Limits.HasPullbacksAlong f`) |
+| sigma-finite | MeasureTheory.Measure α | of a measure: the space is a countable union of sets of finite measure (Mathlib `MeasureTheory.SigmaFinite μ`) |
+| s-finite | MeasureTheory.Measure α | of a measure: it is a countable sum of finite measures (Mathlib `MeasureTheory.SFinite μ`) |
+| locally finite | MeasureTheory.Measure α | of a measure on a topological space: every point has a neighbourhood of finite measure (Mathlib `MeasureTheory.IsLocallyFiniteMeasure μ`) |
+| finite on compact sets | MeasureTheory.Measure α | of a measure on a topological space: every compact set has finite measure (Mathlib `MeasureTheory.IsFiniteMeasureOnCompacts μ`) |
+| additive haar | MeasureTheory.Measure α | of a measure on an additive topological group: invariant under translations, finite on compact sets and positive on nonempty open sets (Mathlib `MeasureTheory.Measure.IsAddHaarMeasure μ`) |
+| haar | MeasureTheory.Measure α | of a measure on a topological group: invariant under left multiplication, finite on compact sets and positive on nonempty open sets (Mathlib `MeasureTheory.Measure.IsHaarMeasure μ`) |
+| with positive mass on nonempty open sets | MeasureTheory.Measure α | of a measure on a topological space: every nonempty open set has positive measure (Mathlib `MeasureTheory.Measure.IsOpenPosMeasure μ`) |
+| invariant under left addition | MeasureTheory.Measure α | of a measure on a type with an addition: `μ (g + A) = μ A` for every `g` and every set `A` (Mathlib `MeasureTheory.Measure.IsAddLeftInvariant μ`) |
+| invariant under right addition | MeasureTheory.Measure α | of a measure on a type with an addition: `μ (A + g) = μ A` for every `g` and every set `A` (Mathlib `MeasureTheory.Measure.IsAddRightInvariant μ`) |
+| invariant under left multiplication | MeasureTheory.Measure α | of a measure on a type with a multiplication: `μ (g A) = μ A` for every `g` and every set `A` (Mathlib `MeasureTheory.Measure.IsMulLeftInvariant μ`) |
+| invariant under right multiplication | MeasureTheory.Measure α | of a measure on a type with a multiplication: `μ (A g) = μ A` for every `g` and every set `A` (Mathlib `MeasureTheory.Measure.IsMulRightInvariant μ`) |
+| invariant under negation | MeasureTheory.Measure α | of a measure on a type with a negation: `μ (-A) = μ A` for every set `A` (Mathlib `MeasureTheory.Measure.IsNegInvariant μ`) |
+| invariant under inversion | MeasureTheory.Measure α | of a measure on a type with an inverse: `μ (A⁻¹) = μ A` for every set `A` (Mathlib `MeasureTheory.Measure.IsInvInvariant μ`) |
+| with null singletons | MeasureTheory.Measure α | of a measure: every single point has measure zero (Mathlib `MeasureTheory.NullSingletonClass μ`) |
+| absolutely continuous with respect to $x$ | MeasureTheory.Measure α | of two measures on the same space: every set of measure zero for the second has measure zero for the first (Mathlib `μ ≪ ν`, `MeasureTheory.Measure.AbsolutelyContinuous`) |
+| with a lebesgue decomposition against $x$ | MeasureTheory.Measure α | of two measures on the same space: the first is the sum of a measure singular to the second and of one with a density with respect to the second (Mathlib `MeasureTheory.Measure.HaveLebesgueDecomposition μ ν`) |
+| regular | MeasureTheory.Measure α | of a measure on a topological space: finite on compact sets, outer regular, and the measure of an open set is the supremum of the measures of its compact subsets (Mathlib `MeasureTheory.Measure.Regular μ`) |
+| outer regular | MeasureTheory.Measure α | of a measure on a topological space: the measure of a measurable set is the infimum of the measures of the open sets that contain it (Mathlib `MeasureTheory.Measure.OuterRegular μ`) |
+| inner regular | MeasureTheory.Measure α | of a measure on a topological space: the measure of a measurable set is the supremum of the measures of its compact subsets (Mathlib `MeasureTheory.Measure.InnerRegular μ`) |
+| weakly regular | MeasureTheory.Measure α | of a measure on a topological space: outer regular, and the measure of an open set is the supremum of the measures of its closed subsets (Mathlib `MeasureTheory.Measure.WeaklyRegular μ`) |
+| inner regular on sets of finite measure | MeasureTheory.Measure α | of a measure on a topological space: the measure of a measurable set of finite measure is the supremum of the measures of its compact subsets (Mathlib `MeasureTheory.Measure.InnerRegularCompactLTTop μ`) |
+| zero-or-probability | MeasureTheory.Measure α | of a measure: the measure of the whole space is `0` or `1` (Mathlib `MeasureTheory.IsZeroOrProbabilityMeasure μ`) |
+| uniformly locally doubling | MeasureTheory.Measure α | of a measure on a pseudometric space: for small radii the measure of the ball of twice the radius is at most a constant times that of the ball (Mathlib `IsUnifLocDoublingMeasure μ`) |
+| quasi-measure-preserving for $x$ and $a$ | α → β | of a map and two measures on its domain and its codomain: the map is measurable and the image of the first measure is absolutely continuous with respect to the second (Mathlib `MeasureTheory.Measure.QuasiMeasurePreserving f μ ν`) |
+| distributed according to $x$ under $a$ | α → β | of a map, a measure on its codomain and a measure on its domain: the map is almost everywhere measurable and the image of the second measure is the first (Mathlib `ProbabilityTheory.HasLaw f ν μ`) |
+| identically distributed to $x$ under $a$ and $b$ | α → β | of two maps from one space into one measurable space and two measures on the first: both maps are almost everywhere measurable and the images of the two measures are equal (Mathlib `ProbabilityTheory.IdentDistrib f g μ ν`, both maps on one space) |
+| independent of $x$ under $a$ | α → β | of two maps from one measurable space into two others and a measure on the first: the preimages of measurable sets under the first are independent of those under the second (Mathlib `ProbabilityTheory.IndepFun f g μ`) |
+| independent of $x$ under $a$ | (α → Prop) → Prop | of two sets of subsets of a measurable space and a measure: every member of the first is independent of every member of the second (Mathlib `ProbabilityTheory.IndepSets S T μ`) |
+| mutually independent under $x$ | α → β → γ | of a family of maps from one measurable space into another and a measure on the first: the preimages of measurable sets under the members are mutually independent (Mathlib `ProbabilityTheory.iIndepFun F μ`, members with one codomain) |
+| ae-disjoint from $x$ under $a$ | α → Prop | of two sets and a measure: their intersection has measure zero (Mathlib `MeasureTheory.AEDisjoint μ s t`) |
+| ergodic for $x$ | α → α | of a map of a measurable space to itself and a measure: the map preserves the measure and every measurable set invariant under it is null or conull (Mathlib `Ergodic f μ`) |
+| with a finite integral under $x$ | α → β | of a map into a normed group and a measure on its domain: the integral of its norm is finite (Mathlib `MeasureTheory.HasFiniteIntegral f μ`) |
+| locally integrable under $x$ | α → β | of a map from a topological measurable space into a normed group and a measure: every point has a neighbourhood on which it is integrable (Mathlib `MeasureTheory.LocallyIntegrable f μ`) |
+| locally integrable on $x$ under $a$ | α → β | of a map from a topological measurable space into a normed group, a set and a measure: every point of the set has a neighbourhood within the set on which it is integrable (Mathlib `MeasureTheory.LocallyIntegrableOn f s μ`) |
+| creating finite coproducts | Leanify.Types.UFunctorOf α β | of a functor: it creates the colimits of every diagram on a finite discrete category, the finite coproducts (Mathlib `CategoryTheory.Limits.CreatesFiniteCoproducts`, some such structure) |
+| reflecting finite products | Leanify.Types.UFunctorOf α β | of a functor: a cone over a finite family of objects whose image is a product cone is one (Mathlib `CategoryTheory.Limits.ReflectsFiniteProducts`) |
+| reflecting finite coproducts | Leanify.Types.UFunctorOf α β | of a functor: a cocone over a finite family of objects whose image is a coproduct cocone is one (Mathlib `CategoryTheory.Limits.ReflectsFiniteCoproducts`) |
+| reflecting effective epimorphisms | Leanify.Types.UFunctorOf α β | of a functor: a morphism whose image is an effective epimorphism is one (Mathlib `CategoryTheory.Functor.ReflectsEffectiveEpis`) |
+| preserving finite effective epimorphic families | Leanify.Types.UFunctorOf α β | of a functor: it takes every finite effective epimorphic family to one (Mathlib `CategoryTheory.Functor.PreservesFiniteEffectiveEpiFamilies`) |
+| reflecting finite effective epimorphic families | Leanify.Types.UFunctorOf α β | of a functor: a finite family of morphisms with a common target whose image is effective epimorphic is (Mathlib `CategoryTheory.Functor.ReflectsFiniteEffectiveEpiFamilies`) |
+| preserving projective objects | Leanify.Types.UFunctorOf α β | of a functor: it takes projective objects to projective objects (Mathlib `CategoryTheory.Functor.PreservesProjectiveObjects`) |
+| preserving injective objects | Leanify.Types.UFunctorOf α β | of a functor: it takes injective objects to injective objects (Mathlib `CategoryTheory.Functor.PreservesInjectiveObjects`) |
+| preserving the biproduct of $x$ and $a$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ D` between categories with zero morphisms and two objects `X`, `Y` of `C`: it preserves zero morphisms and takes every bilimit bicone over `X` and `Y` to a bilimit bicone over `F(X)` and `F(Y)` (Mathlib `CategoryTheory.Limits.PreservesBinaryBiproduct X Y F`, with `F` preserving zero morphisms) |
+| preserving the biproduct of $x$ | Leanify.Types.UFunctorOf β γ | of a functor `F : C ⥤ D` between categories with zero morphisms and a family `f : J → C` of objects: it preserves zero morphisms and takes every bilimit bicone over `f` to a bilimit bicone over `F ∘ f` (Mathlib `CategoryTheory.Limits.PreservesBiproduct f F`, with `F` preserving zero morphisms) |
+| with a pointwise left kan extension along $x$ at $a$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ H`, a functor `L : C ⥤ D` and an object `Y` of `D`: the category of objects of `C` with a morphism from their image to `Y` has a colimit of `F`, the value at `Y` of a pointwise Kan extension of `F` along `L` (Mathlib `CategoryTheory.Functor.HasPointwiseLeftKanExtensionAt L F Y`) |
+| with a pointwise right kan extension along $x$ at $a$ | Leanify.Types.UFunctorOf α β | of a functor `F : C ⥤ H`, a functor `L : C ⥤ D` and an object `Y` of `D`: the category of objects of `C` with a morphism from `Y` to their image has a limit of `F`, the value at `Y` of a pointwise Kan extension of `F` along `L` (Mathlib `CategoryTheory.Functor.HasPointwiseRightKanExtensionAt L F Y`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -5240,6 +5400,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with zero, a set and a point: the value of the map at the point if it is in the set, and `0` otherwise (Mathlib `Set.indicator A f x`) |
 | multiplicative indicator of $a$ on $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map into a type with one, a set and a point: the value of the map at the point if it is in the set, and `1` otherwise (Mathlib `Set.mulIndicator A f x`) |
 | derivative of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → β | of a map from a nontrivially normed field to a normed space over it: its derivative at the point along the set, `0` where there is none (Mathlib `derivWithin f s x`) |
+| absolute norm of $a$ | (α → Prop) → ℝ | of an ideal `I` of an infinite Dedekind domain `S`: the number of elements of `S/I`, `0` where it is infinite (Mathlib `Ideal.absNorm`, of the ideal that the set generates) |
+| lagrange interpolation polynomial of $a$ with nodes $b$ over the finite set $c$ | (α → β) → (α → β) → (α → Prop) → Polynomial β | of a map `r` of a set `I` into a field (the values), a map `v : I → F` (the nodes) and a finite subset `A` of `I`: the polynomial of degree less than the number of elements of `A` with value `r(i)` at `v(i)` for `i ∈ A` where `v` is injective on `A` (Mathlib `Lagrange.interpolate A v r`) |
+| sum of the iterated derivatives of $a$ | Polynomial α → Polynomial α | of a polynomial `p`: `p + p′ + p″ + ⋯`, a finite sum (Mathlib `Polynomial.sumIDeriv p`) |
+| normalized trace of $a$ over $b$ | α → (β → Prop) → β | of an element `a` of an integral (algebraic) extension `K` of a field `F` of characteristic zero: the trace of `a` over `F` in a finite subextension that contains it, divided by its degree; on `F` the identity (Mathlib `Algebra.normalizedTrace F K a`) |
+| gauss sum of $a$ and $b$ | (α → β) → (α → β) → β | of a multiplicative character `χ` and an additive character `ψ` of a finite commutative ring `R` into a commutative ring: `∑ χ(a) ψ(a)` over the elements `a` of `R` (Mathlib `gaussSum χ ψ`); `0` where the maps are not characters |
+| jacobi sum of $a$ and $b$ | (α → β) → (α → β) → β | of two multiplicative characters `χ`, `ψ` of a finite commutative ring `R` into a commutative ring: `∑ χ(x) ψ(1 - x)` over the elements `x` of `R` (Mathlib `jacobiSum χ ψ`); `0` where the maps are not characters |
+| derivative of $a$ | α → α | of an element `x` of a differential ring: its image `x′` under the derivation of the ring (Mathlib `Differential.deriv x`) |
 | class of monomorphisms of $a$ | (α → Prop) → Leanify.Types.ArrowsOf α → Prop | of a category: the class of the monomorphisms (Mathlib `CategoryTheory.MorphismProperty.monomorphisms C`) |
 | class of epimorphisms of $a$ | (α → Prop) → Leanify.Types.ArrowsOf α → Prop | of a category: the class of the epimorphisms (Mathlib `CategoryTheory.MorphismProperty.epimorphisms C`) |
 | class of isomorphisms of $a$ | (α → Prop) → Leanify.Types.ArrowsOf α → Prop | of a category: the class of the isomorphisms (Mathlib `CategoryTheory.MorphismProperty.isomorphisms C`) |
@@ -5701,6 +5868,13 @@ maps `α → β`, between two such types (or from one into the numbers):
 | additive period of $a$ under $b$ | α → β → ℝ | of a point of a set with an additive action and an element that acts: the least positive `n` with `n • g +ᵥ x = x`, `0` where there is none (Mathlib `AddAction.period`) |
 | root of the arborescence $a$ | (α → Prop) → α | of an arborescence: its root (Mathlib `Quiver.root`) |
 | value set of $a$ on $b$ | ((α → β) → Prop) → (α → Prop) → β → Prop | of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`) |
+| coordinate of $a$ at $b$ with respect to $c$ | β → α → (α → β) → γ | of a vector, an index and a family of vectors that is a basis: the coefficient of the basis vector of that index in the expansion of the vector (Mathlib `Module.Basis.repr`); `0` for a family that is no basis |
+| coordinate sum of $a$ with respect to $b$ | β → (α → β) → γ | of a vector and a family of vectors that is a basis: the sum of the coordinates of the vector (Mathlib `Module.Basis.sumCoords`); `0` for a family that is no basis |
+| basis determinant of $a$ with respect to $b$ | (α → β) → (α → β) → γ | of two families of vectors indexed by a finite index set, the second a basis of a module over a commutative ring: the determinant of the matrix of the coordinates of the first in the second (Mathlib `Module.Basis.det`); `0` where the second is no basis |
+| fundamental domain of $a$ | (α → β) → β → Prop | of a family of vectors of a real normed space that is a basis over the reals: the points whose coordinates all lie in `[0, 1)`, a fundamental domain of the lattice that the family spans over the integers (Mathlib `ZSpan.fundamentalDomain`); empty where the family is no basis |
+| lattice remainder of $a$ with respect to $b$ | β → (α → β) → β | of a vector of a real normed space and a family of vectors indexed by a finite index set that is a basis over the reals: the vector minus the lattice point whose coordinates are the floors of its coordinates, the representative of its class in the fundamental domain (Mathlib `ZSpan.fract`); the vector itself where the family is no basis |
+| lattice floor of $a$ with respect to $b$ | β → (α → β) → β | of a vector of a real normed space and a family of vectors indexed by a finite index set that is a basis over the reals: the point of the lattice spanned by the family whose coordinates are the floors of those of the vector (Mathlib `ZSpan.floor`); `0` where the family is no basis |
+| basis parallelepiped of $a$ | (α → β) → β → Prop | of a family of vectors of a real normed space indexed by a finite index set that is a basis over the reals: the sums `∑ tᵢ vᵢ` with all `tᵢ` in `[0, 1]`, a compact set with nonempty interior (Mathlib `Module.Basis.parallelepiped`); empty where the family is no basis |
 | image filter of $a$ under $b$ | ((α → Prop) → Prop) → (α → β) → (β → Prop) → Prop | of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets) |
 | preimage filter of $a$ under $b$ | ((β → Prop) → Prop) → (α → β) → (α → Prop) → Prop | of a filter `G` on `Y` under a map `f` from `X` to `Y`: the filter of the subsets of `X` that contain the preimage of a member of `G` (Mathlib `Filter.comap f G`; of a set of subsets that is no filter, that of the filter of all subsets) |
 | at-bottom filter of $a$ | (α → Prop) → (α → Prop) → Prop | of an ordered set: the filter of the subsets that contain all the elements below some element, the limit at the bottom of the order (Mathlib `Filter.atBot`) |
@@ -5928,6 +6102,75 @@ maps `α → β`, between two such types (or from one into the numbers):
 | quotient of $a$ by its largest power of the variable | PowerSeries α → PowerSeries α | of a nonzero formal power series: the series divided by the largest power `X^k` that divides it, `0` for `0` (Mathlib `PowerSeries.divXPowOrder`) |
 | inverse of the $a$ th power of one minus the variable over $b$ | ℝ → (α → Prop) → PowerSeries α | of a natural number `d` and a commutative ring: the formal power series `1/(1 - X)^d`, the inverse of `(1 - X)^d` (Mathlib `PowerSeries.invOneSubPow`) |
 | shift functor of $a$ by $b$ | (α → Prop) → β → Leanify.Types.UFunctorOf α α | of a shifted category `C` over an additive monoid `A` and an element `a` of `A`: the functor `C ⥤ C` of the shift by `a`, `X ↦ X[a]` (Mathlib `CategoryTheory.shiftFunctor C a`) |
+| pullback of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → α | of two morphisms with the same target in a category with pullbacks: the chosen pullback object (Mathlib `CategoryTheory.Limits.pullback f g`) |
+| pushout of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → α | of two morphisms with the same source in a category with pushouts: the chosen pushout object (Mathlib `CategoryTheory.Limits.pushout f g`) |
+| kernel of $a$ | Leanify.Types.ArrowsOf α → α | of a morphism in a category with zero morphisms and kernels: the chosen kernel object, the equalizer with the zero morphism (Mathlib `CategoryTheory.Limits.kernel f`) |
+| cokernel of $a$ | Leanify.Types.ArrowsOf α → α | of a morphism in a category with zero morphisms and cokernels: the chosen cokernel object, the coequalizer with the zero morphism (Mathlib `CategoryTheory.Limits.cokernel f`) |
+| image of $a$ | Leanify.Types.ArrowsOf α → α | of a morphism in a category with images: the chosen image object, through which the morphism factors by an epimorphism-like map and a monomorphism (Mathlib `CategoryTheory.Limits.image f`) |
+| equalizer of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → α | of two parallel morphisms in a category with equalizers: the chosen equalizer object (Mathlib `CategoryTheory.Limits.equalizer f g`) |
+| coequalizer of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → α | of two parallel morphisms in a category with coequalizers: the chosen coequalizer object (Mathlib `CategoryTheory.Limits.coequalizer f g`) |
+| abelian image of $a$ | Leanify.Types.ArrowsOf α → α | of a morphism in an abelian category: the kernel of its cokernel projection (Mathlib `CategoryTheory.Abelian.image f`) |
+| abelian coimage of $a$ | Leanify.Types.ArrowsOf α → α | of a morphism in an abelian category: the cokernel of its kernel inclusion (Mathlib `CategoryTheory.Abelian.coimage f`) |
+| self-pullback of $a$ | Leanify.Types.ArrowsOf α → α | of a morphism in a category with pullbacks: the pullback of the morphism with itself, the source of its diagonal (Mathlib `CategoryTheory.Limits.pullback.diagonalObj f`) |
+| first pullback projection of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms with the same target in a category with pullbacks: the projection of their pullback to the source of the first (Mathlib `CategoryTheory.Limits.pullback.fst f g`) |
+| second pullback projection of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms with the same target in a category with pullbacks: the projection of their pullback to the source of the second (Mathlib `CategoryTheory.Limits.pullback.snd f g`) |
+| first pushout inclusion of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms with the same source in a category with pushouts: the morphism from the target of the first to their pushout (Mathlib `CategoryTheory.Limits.pushout.inl f g`) |
+| second pushout inclusion of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms with the same source in a category with pushouts: the morphism from the target of the second to their pushout (Mathlib `CategoryTheory.Limits.pushout.inr f g`) |
+| kernel inclusion of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism in a category with zero morphisms and kernels: the inclusion of its kernel into its source (Mathlib `CategoryTheory.Limits.kernel.ι f`) |
+| cokernel projection of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism in a category with zero morphisms and cokernels: the projection of its target onto its cokernel (Mathlib `CategoryTheory.Limits.cokernel.π f`) |
+| image inclusion of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism in a category with images: the inclusion of its image into its target, a monomorphism (Mathlib `CategoryTheory.Limits.image.ι f`) |
+| image corestriction of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism in a category with images: the morphism from its source to its image through which it factors (Mathlib `CategoryTheory.Limits.factorThruImage f`) |
+| equalizer inclusion of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two parallel morphisms in a category with equalizers: the inclusion of their equalizer into their source (Mathlib `CategoryTheory.Limits.equalizer.ι f g`) |
+| coequalizer projection of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two parallel morphisms in a category with coequalizers: the projection of their target onto their coequalizer (Mathlib `CategoryTheory.Limits.coequalizer.π f g`) |
+| pullback diagonal of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism in a category with pullbacks: the morphism from its source to its pullback with itself with both projections the identity (Mathlib `CategoryTheory.Limits.pullback.diagonal f`) |
+| pairing of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms with the same source in a category with binary products: the morphism into the product of their targets with these two components (Mathlib `CategoryTheory.Limits.prod.lift f g`) |
+| copairing of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms with the same target in a category with binary coproducts: the morphism from the coproduct of their sources with these two components (Mathlib `CategoryTheory.Limits.coprod.desc f g`) |
+| product morphism of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms in a category with binary products: the morphism between the products of their sources and of their targets acting on each factor (Mathlib `CategoryTheory.Limits.prod.map f g`) |
+| coproduct morphism of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms in a category with binary coproducts: the morphism between the coproducts of their sources and of their targets acting on each summand (Mathlib `CategoryTheory.Limits.coprod.map f g`) |
+| biproduct pairing of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms with the same source in a category with zero morphisms and binary biproducts: the morphism into the biproduct of their targets with these two components (Mathlib `CategoryTheory.Limits.biprod.lift f g`) |
+| biproduct copairing of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms with the same target in a category with zero morphisms and binary biproducts: the morphism from the biproduct of their sources with these two components (Mathlib `CategoryTheory.Limits.biprod.desc f g`) |
+| biproduct morphism of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms in a category with zero morphisms and binary biproducts: the morphism between the biproducts of their sources and of their targets acting on each summand (Mathlib `CategoryTheory.Limits.biprod.map f g`) |
+| left whiskering of $a$ by $b$ | Leanify.Types.ArrowsOf α → α → Leanify.Types.ArrowsOf α | of a morphism and an object of a monoidal category: the tensor product of the identity of the object with the morphism, the object on the left (Mathlib `X ◁ f`) |
+| right whiskering of $a$ by $b$ | Leanify.Types.ArrowsOf α → α → Leanify.Types.ArrowsOf α | of a morphism and an object of a monoidal category: the tensor product of the morphism with the identity of the object, the object on the right (Mathlib `f ▷ Y`) |
+| tensor morphism of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms of a monoidal category: their tensor product, a morphism between the tensor products of their sources and of their targets (Mathlib `f ⊗ₘ g`) |
+| tensor pairing of $a$ and $b$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of two morphisms with the same source in a cartesian monoidal category: the morphism into the tensor product of their targets with these two components (Mathlib `CategoryTheory.CartesianMonoidalCategory.lift f g`) |
+| first product projection of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a category with binary products: the projection of their product onto the first (Mathlib `CategoryTheory.Limits.prod.fst`) |
+| second product projection of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a category with binary products: the projection of their product onto the second (Mathlib `CategoryTheory.Limits.prod.snd`) |
+| first coproduct inclusion of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a category with binary coproducts: the inclusion of the first into their coproduct (Mathlib `CategoryTheory.Limits.coprod.inl`) |
+| second coproduct inclusion of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a category with binary coproducts: the inclusion of the second into their coproduct (Mathlib `CategoryTheory.Limits.coprod.inr`) |
+| first biproduct inclusion of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a category with zero morphisms and binary biproducts: the inclusion of the first into their biproduct (Mathlib `CategoryTheory.Limits.biprod.inl`) |
+| second biproduct inclusion of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a category with zero morphisms and binary biproducts: the inclusion of the second into their biproduct (Mathlib `CategoryTheory.Limits.biprod.inr`) |
+| first biproduct projection of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a category with zero morphisms and binary biproducts: the projection of their biproduct onto the first (Mathlib `CategoryTheory.Limits.biprod.fst`) |
+| second biproduct projection of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a category with zero morphisms and binary biproducts: the projection of their biproduct onto the second (Mathlib `CategoryTheory.Limits.biprod.snd`) |
+| terminal morphism of $a$ | α → Leanify.Types.ArrowsOf α | of an object of a category with a terminal object: the unique morphism from it to the terminal object (Mathlib `CategoryTheory.Limits.terminal.from X`) |
+| initial morphism of $a$ | α → Leanify.Types.ArrowsOf α | of an object of a category with an initial object: the unique morphism from the initial object to it (Mathlib `CategoryTheory.Limits.initial.to X`) |
+| product diagonal of $a$ | α → Leanify.Types.ArrowsOf α | of an object of a category with binary products: the morphism into its product with itself with both components the identity (Mathlib `CategoryTheory.Limits.diag X`) |
+| first tensor projection of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a semicartesian monoidal category: the projection of their tensor product onto the first, through the unit (Mathlib `CategoryTheory.SemiCartesianMonoidalCategory.fst X Y`) |
+| second tensor projection of $a$ and $b$ | α → α → Leanify.Types.ArrowsOf α | of two objects of a semicartesian monoidal category: the projection of their tensor product onto the second, through the unit (Mathlib `CategoryTheory.SemiCartesianMonoidalCategory.snd X Y`) |
+| discard morphism of $a$ | α → Leanify.Types.ArrowsOf α | of an object of a semicartesian monoidal category: the unique morphism from it to the tensor unit, a terminal object (Mathlib `CategoryTheory.SemiCartesianMonoidalCategory.toUnit X`) |
+| groupoid inverse of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism of a groupoid: its inverse (Mathlib `CategoryTheory.Groupoid.inv f`) |
+| coproduct inclusion of $a$ at $b$ | (α → β) → α → Leanify.Types.ArrowsOf β | of a family of objects of a category with coproducts and an index: the inclusion of the member at the index into the coproduct of the members (Mathlib `CategoryTheory.Limits.Sigma.ι X i`) |
+| product projection of $a$ at $b$ | (α → β) → α → Leanify.Types.ArrowsOf β | of a family of objects of a category with products and an index: the projection of the product of the members onto the member at the index (Mathlib `CategoryTheory.Limits.Pi.π X i`) |
+| pushforward of $a$ under $b$ | MeasureTheory.Measure α → (α → β) → MeasureTheory.Measure β | of a measure and a map from its space: the image measure, `A ↦ μ (f⁻¹ A)` where the map is almost everywhere measurable (Mathlib `MeasureTheory.Measure.map f μ`) |
+| pullback measure of $a$ under $b$ | MeasureTheory.Measure β → (α → β) → MeasureTheory.Measure α | of a measure and a map into its space: `A ↦ ν (f A)` where the map is injective and takes measurable sets to null-measurable sets, `0` otherwise (Mathlib `MeasureTheory.Measure.comap f ν`) |
+| real measure of $a$ under $b$ | (α → Prop) → MeasureTheory.Measure α → ℝ | of a set and a measure: its measure as a real number, `0` where it is infinite (Mathlib `μ.real A`) |
+| tilted measure of $a$ by $b$ | MeasureTheory.Measure α → (α → ℝ) → MeasureTheory.Measure α | of a measure and a real function: the measure with density `exp f / ∫ exp f dμ`, `0` where `exp f` is not integrable (Mathlib `μ.tilted f`) |
+| counting measure on $a$ | (α → Prop) → MeasureTheory.Measure α | of a measurable space: the measure that counts the points of a set, infinite on infinite sets (Mathlib `MeasureTheory.Measure.count`) |
+| singular part of $a$ with respect to $b$ | MeasureTheory.Measure α → MeasureTheory.Measure α → MeasureTheory.Measure α | of two measures on the same space: the part of the first that is singular to the second in its Lebesgue decomposition, `0` where it has none (Mathlib `μ.singularPart ν`) |
+| conditional measure of $a$ on $b$ | MeasureTheory.Measure α → (α → Prop) → MeasureTheory.Measure α | of a measure and a set: the measure restricted to the set and divided by the measure of the set, the conditional probability given the set (Mathlib `μ[\|s]`, `ProbabilityTheory.cond`) |
+| measurable hull of $a$ under $b$ | (α → Prop) → MeasureTheory.Measure α → α → Prop | of a set and a measure: a chosen measurable set that contains it and has the same measure (Mathlib `MeasureTheory.toMeasurable μ s`) |
+| convolution of $a$ and $b$ | MeasureTheory.Measure α → MeasureTheory.Measure α → MeasureTheory.Measure α | of two measures on an additive monoid: the image of their product measure under the addition (Mathlib `μ ∗ ν`, `MeasureTheory.Measure.conv`) |
+| multiplicative convolution of $a$ and $b$ | MeasureTheory.Measure α → MeasureTheory.Measure α → MeasureTheory.Measure α | of two measures on a monoid: the image of their product measure under the multiplication (Mathlib `μ ∗ₘ ν`, `MeasureTheory.Measure.mconv`) |
+| hausdorff measure of dimension $a$ on $b$ | ℝ → (α → Prop) → MeasureTheory.Measure α | of a real number `d` and a metric space with its Borel sets: the `d`-dimensional Hausdorff measure (Mathlib `μH[d]`, `MeasureTheory.Measure.hausdorffMeasure d`) |
+| average of $a$ under $b$ | (α → β) → MeasureTheory.Measure α → β | of a map into a real normed space and a measure on its domain: its integral divided by the measure of the whole space (Mathlib `⨍ x, f x ∂μ`, `MeasureTheory.average`) |
+| covariance of $a$ and $b$ under $c$ | (α → ℝ) → (α → ℝ) → MeasureTheory.Measure α → ℝ | of two real functions and a measure: the integral of the product of their deviations from their means (Mathlib `cov[f, g; μ]`, `ProbabilityTheory.covariance`) |
+| moment generating function of $a$ under $b$ at $c$ | (α → ℝ) → MeasureTheory.Measure α → ℝ → ℝ | of a real function, a measure and a real number `t`: the integral of `exp (t f)` (Mathlib `ProbabilityTheory.mgf f μ t`) |
+| cumulant generating function of $a$ under $b$ at $c$ | (α → ℝ) → MeasureTheory.Measure α → ℝ → ℝ | of a real function, a measure and a real number `t`: the logarithm of its moment generating function at `t` (Mathlib `ProbabilityTheory.cgf f μ t`) |
+| log-likelihood ratio of $a$ and $b$ at $c$ | MeasureTheory.Measure α → MeasureTheory.Measure α → α → ℝ | of two measures on the same space and a point: the logarithm of the Radon-Nikodym derivative of the first with respect to the second at the point (Mathlib `MeasureTheory.llr μ ν x`) |
+| left tensor functor of $a$ | α → Leanify.Types.UFunctorOf α α | of an object `X` of a monoidal category `C`: the functor `X ⊗ -`, a functor `C ⥤ C` (Mathlib `CategoryTheory.MonoidalCategory.tensorLeft X`) |
+| right tensor functor of $a$ | α → Leanify.Types.UFunctorOf α α | of an object `X` of a monoidal category `C`: the functor `- ⊗ X`, a functor `C ⥤ C` (Mathlib `CategoryTheory.MonoidalCategory.tensorRight X`) |
+| left unit tensor functor of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α α | of a monoidal category `C`, named as the set of its objects: the functor `𝟙_ C ⊗ -`, a functor `C ⥤ C` isomorphic to the identity by the unitors (Mathlib `CategoryTheory.MonoidalCategory.tensorUnitLeft C`) |
+| right unit tensor functor of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α α | of a monoidal category `C`, named as the set of its objects: the functor `- ⊗ 𝟙_ C`, a functor `C ⥤ C` isomorphic to the identity by the unitors (Mathlib `CategoryTheory.MonoidalCategory.tensorUnitRight C`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |

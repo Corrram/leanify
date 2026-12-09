@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations of wave 1 that need no device: objects and morphisms built from morphisms of a category (pullbacks, pushouts, kernels, cokernels, images, equalizers, products, coproducts, biproducts), relations and kinds of morphisms, whiskering and tensor products of morphisms; adjectives and relations of measures, measures built from measures, independence, laws and moments.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3)}
+
+\begin{lemma}\label{yweaklyregular}
+Let $X$ be a Borel space and let $\mu$ be a weakly regular measure on $X$. Then $\mu$ is outer regular.
+\end{lemma}
+
+\begin{lemma}\label{yzeroorprob}
+Let $X$ be a measurable space and let $\mu$ be a zero-or-probability measure on $X$. Then $\mu$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{yunifdoubling}
+Let $X$ be a Borel metric space and let $\mu$ be a uniformly locally doubling measure on $X$. If $\mu$ is absolutely continuous with respect to $\mu$, then $\mu$ is uniformly locally doubling.
+\end{lemma}
+
+\begin{lemma}\label{ymeasuremap}
+Let $X$ and $Y$ be measurable spaces, let $\mu$ be a measure on $X$, let $\nu$ be a measure on $Y$ and let $f\colon X\to Y$ be a map. If $f$ is distributed according to $\nu$ under $\mu$, then the pushforward of $\mu$ under $f$ is absolutely continuous with respect to $\nu$.
+\end{lemma}
+
+\begin{lemma}\label{ymeasurecomap}
+Let $X$ and $Y$ be measurable spaces, let $\nu$ be a measure on $Y$ and let $f\colon X\to Y$ be a map. If the pullback measure of $\nu$ under $f$ is s-finite, then the pullback measure of $\nu$ under $f$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{ymeasurereal}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $A\subseteq X$. Let $r$ be the real measure of $A$ under $\mu$. Then $r\ge 0$.
+\end{lemma}
+
+\begin{lemma}\label{ytilted}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $f\colon X\to\mathbb{R}$ be a map. Then the tilted measure of $\mu$ by $f$ is absolutely continuous with respect to $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{ycount}
+Let $X$ be a countable measurable space with measurable singletons. Then the counting measure on $X$ is sigma-finite.
+\end{lemma}
+
+\begin{lemma}\label{ysingularpart}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $\nu$ be a measure on $X$. Then the singular part of $\mu$ with respect to $\nu$ is absolutely continuous with respect to $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{ycond}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $A\subseteq X$. Then the conditional measure of $\mu$ on $A$ is absolutely continuous with respect to $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{ytomeasurable}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $A\subseteq X$. Let $B$ be the measurable hull of $A$ under $\mu$. Then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{yconv}
+Let $G$ be a measurable additive group, let $\mu$ be a measure on $G$ and let $\nu$ be a measure on $G$. If the convolution of $\mu$ and $\nu$ is s-finite, then the convolution of $\mu$ and $\nu$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{ymconv}
+Let $G$ be a measurable group, let $\mu$ be a measure on $G$ and let $\nu$ be a measure on $G$. If the multiplicative convolution of $\mu$ and $\nu$ is s-finite, then the multiplicative convolution of $\mu$ and $\nu$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{yhausdorff}
+Let $X$ be a Borel metric space and let $d\in\mathbb{R}$. If the hausdorff measure of dimension $d$ on $X$ is s-finite, then the hausdorff measure of dimension $d$ on $X$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{yaverage}
+Let $X$ be a measurable space, let $E$ be a real normed space, let $\mu$ be a measure on $X$ and let $f\colon X\to E$ be a map. Let $a$ be the average of $f$ under $\mu$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{ycovariance}
+Let $T$ be a measurable space, let $\mu$ be a measure on $T$ and let $f\colon T\to\mathbb{R}$ and $g\colon T\to\mathbb{R}$ be maps. Let $c$ be the covariance of $f$ and $g$ under $\mu$ and let $d$ be the covariance of $g$ and $f$ under $\mu$. Then $c=d$.
+\end{lemma}
+
+\begin{lemma}\label{ymgf}
+Let $T$ be a measurable space, let $\mu$ be a measure on $T$, let $f\colon T\to\mathbb{R}$ be a map and let $t\in\mathbb{R}$. Let $m$ be the moment generating function of $f$ under $\mu$ at $t$. Then $m\ge 0$.
+\end{lemma}
+
+\begin{lemma}\label{ycgf}
+Let $T$ be a measurable space, let $\mu$ be a measure on $T$, let $f\colon T\to\mathbb{R}$ be a map and let $t\in\mathbb{R}$. Let $c$ be the cumulant generating function of $f$ under $\mu$ at $t$. Then $c=c$.
+\end{lemma}
+
+\end{document}

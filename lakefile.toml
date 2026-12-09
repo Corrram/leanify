@@ -2439,6 +2439,78 @@ name = "GapDeviceZ16"
 srcDir = "tests"
 globs = ["GapDeviceZ16.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X (3).
+name = "GapDeviceX6"
+srcDir = "tests"
+globs = ["GapDeviceX6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY4"
+srcDir = "tests"
+globs = ["GapDeviceY4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY5"
+srcDir = "tests"
+globs = ["GapDeviceY5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY6"
+srcDir = "tests"
+globs = ["GapDeviceY6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY7"
+srcDir = "tests"
+globs = ["GapDeviceY7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY8"
+srcDir = "tests"
+globs = ["GapDeviceY8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY9"
+srcDir = "tests"
+globs = ["GapDeviceY9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY10"
+srcDir = "tests"
+globs = ["GapDeviceY10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ17"
+srcDir = "tests"
+globs = ["GapDeviceZ17.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ18"
+srcDir = "tests"
+globs = ["GapDeviceZ18.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a new device, batch T.
+name = "GapNewDevT3"
+srcDir = "tests"
+globs = ["GapNewDevT3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Short complexes as a reader capability (batch U).
+name = "GapCatU7"
+srcDir = "tests"
+globs = ["GapCatU7.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

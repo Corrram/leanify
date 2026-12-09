@@ -1071,6 +1071,68 @@ Not read (diagnosed, not done):
   of functions (`cfcHomTransfer`), characters: they need objects of the map device first.
 
 
+# Wave 1, direct rows, batch Y, part 3 (2026-12-09): limits, monoidal morphisms, measures, probability (tests/GapDeviceY4 …)
+
+Read now (no reader change; constants over morphisms in `SegA.indexed`, which take the objects of their
+morphisms as implicit arguments):
+- Objects built from morphisms, as notions (`Let $P$ be the pullback of $f$ and $g$`): `pullback of $f$ and $g$`,
+  `pushout of`, `kernel of`, `cokernel of`, `image of`, `equalizer of`, `coequalizer of`, `abelian image of`,
+  `abelian coimage of`, `self-pullback of` (`pullback.diagonalObj`); each needs its class of the category (`a
+  category with pullbacks`, `a preadditive category with kernels`, `an abelian category`, …).
+- Morphisms built from morphisms or objects, as notions that a sentence uses as subjects (`the first pullback
+  projection of $f$ and $g$ is a monomorphism`): pullback projections, pushout inclusions, kernel inclusion, cokernel
+  projection, image inclusion and corestriction, equalizer inclusion, coequalizer projection, pullback diagonal,
+  pairing and copairing, product, coproduct and biproduct morphisms, product, coproduct and biproduct projections and
+  inclusions, terminal and initial morphisms, product diagonal, coproduct inclusion and product projection of a family
+  at an index, left and right whiskering, tensor morphism, tensor pairing, tensor projections and discard morphism of
+  a semicartesian monoidal category, groupoid inverse.
+- Relations of morphisms (`$f$ has a pullback with $g$`, `with a kernel`, `with an image`, `with an equalizer with`,
+  `pullback-forming beside $k$ over $f$ and $g$` = `IsPullback h k f g`, `pushout-forming beside`,
+  `kernel-pair-forming beside $b$ over $f$`, `reflexively paired to`, `pullback-admitting`, `left-lifting against`),
+  nouns of morphisms said of a bound morphism (`If $f$ is a split epimorphism, …`: `split epimorphism`, `split
+  monomorphism`, `regular epimorphism`, `regular monomorphism`, `strong epimorphism`, `effective epimorphism`, `weak
+  equivalence`, `fibration`, `cofibration`).
+- Measures: adjectives (`sigma-finite`, `s-finite`, `locally finite`, `haar`, `additive haar`, `regular`, `outer
+  regular`, `inner regular`, `weakly regular`, `zero-or-probability`, `uniformly locally doubling`; `finite on compact
+  sets`, `invariant under left addition` and its variants, `with null singletons`,
+  `inner regular on sets of finite measure`, `with positive mass on nonempty open sets`), relations (`absolutely continuous with respect to $\nu$`, `with a
+  lebesgue decomposition against`, `quasi-measure-preserving for $\mu$ and $\nu$`, `distributed according to $\nu$ under $\mu$`,
+  `identically distributed to $g$ under $\mu$ and $\nu$`, `independent of $g$ under $\mu$` of maps and of sets of
+  subsets, `mutually independent under`, `ae-disjoint from $B$ under $\mu$`, `ergodic for`, `with a finite
+  integral under`, `locally integrable (on $A$) under`), notions (`pushforward of $\mu$ under $f$`, `pullback measure of`,
+  `real measure of $A$ under $\mu$`, `tilted measure of`, `counting measure on`, `singular part of $\mu$ with respect
+  to $\nu$`, `conditional measure of $\mu$ on $A$`, `measurable hull of`, `convolution of`, `multiplicative
+  convolution of`, `hausdorff measure of dimension $d$ on`, `average of`,
+  `covariance of $f$ and $g$ under $\mu$`, `moment generating function of`, `cumulant generating function of`,
+  `log-likelihood ratio of`).
+- New kinds: `Borel topological group`, `Borel topological additive group`, `Borel topological abelian group`, `Borel
+  metric space` (a topological structure with the measurable structure of its Borel sets: two structures that one
+  binder cannot combine with `and`).
+
+Not read (diagnosed):
+- A morphism-valued notion cannot be bound by `Let $p$ be the …` (unsupported construction: the binder would be of the
+  sort of morphisms without its guards); the claims use such notions as subjects. The claims with measure-valued
+  notions also use them as subjects (`Then the tilted measure of $\mu$ by $f$ is absolutely continuous with respect
+  to $\mu$`).
+- A noun of morphisms of two words is not read in a binder with a signature (`let $f\colon X\to Y$ be a split
+  epimorphism`: read as `split` and `morphism withsource withtarget`); it is read after `is`. In a binder of a model
+  category, `let $f\colon X\to Y$ be an isomorphism` is ambiguous (several nouns `isomorphism`).
+- `has` before a `with` phrase is read for `with null singletons`, `with a kernel`, `with a finite integral under $v$`,
+  not for `with law $v$ under $v$` or `with finite integral under $v$`; a modifier that begins with a word of another
+  reading is not read past it (`positive on …`, `open-positive`).
+- A notion that begins with a variable is not read as a subject (`the $d$-dimensional hausdorff measure on $X$ is …`).
+- A family of measures indexed by the points of a space as an argument (`Measure.bind`); the support of a measure
+  (its module `Mathlib.MeasureTheory.Measure.Support` has no `.olean.private` here).
+- Two `with` classes in one binder of a category (`a category with images and equalizers`) and two kinds joined by
+  `and` (`a topological group and a Borel space`) are not read; the second class can be a hypothesis (`suppose that $C$
+  has equalizers`).
+- The chosen structure morphisms of an object (`MonObj.mul`, `ComonObj.comul`, …), data chosen on a morphism
+  (`ChosenPullbacksAlong`), morphisms defined under a proof (`pullback.lift`, `kernel.lift`, `pullback.map`),
+  dependent families of morphisms (`Sigma.desc`, wide pullbacks), bicategories, actions of monoidal categories,
+  concrete categories, a preordered set as a category, two measurable structures on one type (`Measure.trim`),
+  products of measurable spaces as spaces of measures (`Measure.pi`, `Measure.fst`), sets of measures.
+
+
 # Wave 1, batch Z (2026-12-09): substructures, elements of a subset and filters, said through a device
 
 Read now (tests/GapDeviceZ1 … Z11; no reader change):
@@ -1222,6 +1284,25 @@ Read now, checkpoint 3 (tests/GapCatU5 … U6):
   Also the notions `the right (left) lifting class of $W$` (`rlp`, `llp`) and `the preimage class of $W$ under
   $F$` (`inverseImage`). The chosen limit and colimit of a functor and their projections (`limit F`, `limit.π`)
   are batch Z's rows (wave2_ct.tsv): no entries here.
+
+Read now, checkpoint 4 (tests/GapCatU7):
+- Short complexes of a category with zero morphisms, said by their two morphisms: `$f$ is exact before $g$`
+  (`∃ w : f ≫ g = 0, (ShortComplex.mk f g w).Exact`) and `$f$ is short exact before $g$` (`ShortExact`), as a
+  kernel is said by its fork. The ledger's devices `short complex` (`ShortComplex`) and `arrow` (`Arrow`, `Over`,
+  `Under`: an arrow by its morphism with its ends, an object over or under `X` by its morphism into or out of
+  `X`) open the rows that need these types.
+
+Not read: `$g^{\mathrm{op}}$ is exact before $f^{\mathrm{op}}$`: the opposite of a category with zero morphisms is bound
+without that structure (`Doc.newOpposite` gives it the classes of a category alone; Mathlib has
+`hasZeroMorphismsOpposite`), so the words about zero morphisms are not read of it.
+
+Designed, not done (step 7, second part):
+- complexes (`HomologicalComplex V c`, `CochainComplex C ℤ`, `ChainComplex C ℕ`, `ComplexShape`): a sort built
+  from the category, as the functors are from two (`Let $K$ be a cochain complex in $C$.`, a class
+  `UCochainComplexOf C := CochainComplex C ℤ` with a constant of the role `built class` for the category of
+  complexes, whose morphisms are the chain maps); its objects `K^n` (`K.X n`) and differentials (`K.d n (n+1)`)
+  need integer indices in the translator (an index read as a real number with an integrality guard, stated at
+  `ℤ`); `exact at $n$` is `K.ExactAt n`, `(K.sc n).Exact` with the short complexes above.
 
 
 # Wave 1, batch Z, checkpoint 2 (2026-12-09): the rest of the substructure, member and filter rows with 10 or more uses
@@ -1395,3 +1476,77 @@ Skipped: the isomorphism device itself (`Iso.refl`, `Iso.trans`, `Functor.mapIso
 the size-generic classes (`PreservesLimitsOfSize`, `PreservesColimitsOfSize`, `ReflectsLimitsOfSize`,
 `ReflectsColimitsOfSize`, `PreservesFilteredColimitsOfSize`) that batch U says at the universe of the categories;
 `Functor.EffectivelyEnough` (no prose name of the functor).
+
+
+# Wave 2, batch Z, checkpoint 5 (2026-12-09): more category theory rows said through the functors of batch U
+
+Read now (tests/GapDeviceZ17 …; no reader change; generator incremental on checkpoint 4): the rows of
+/tmp/probe/wave2_ct.tsv by uses after checkpoint 4 that are properties of a functor `F : C ⥤ D` of batch U's sort:
+- Properties: `creating finite coproducts` (some such structure), `reflecting finite products`, `reflecting finite
+  coproducts`, `reflecting effective epimorphisms`, `preserving finite effective epimorphic families`, `reflecting
+  finite effective epimorphic families`, `preserving projective objects`, `preserving injective objects`.
+- Nouns of functors: `isomorphism of categories` (`Functor.IsIso`: full, faithful, bijective on objects; `the identity
+  functor of $C$ is an isomorphism of categories`), `exponential ideal` (`ExponentialIdeal i`, into a cartesian
+  monoidal closed category).
+- `preserving the biproduct of $X$ and $Y$` (two objects, with `F` preserving zero morphisms), `preserving the
+  biproduct of $f$` (a family `f : J → C` of objects: read at `[J, C, D]`, a map and a functor one after the other, as
+  the relations with a diagram of checkpoint 4), `with a pointwise left kan extension along $L$ at $Y$` (right; an
+  object `Y` of the target of `L`, read at `[C, H, D]`).
+- Functors as values of notions, said in statements about them (`Then the left tensor functor of $X$ is a left
+  adjoint.`): `the left tensor functor of $X$`, `the right tensor functor of $X$` (`tensorLeft X`, `tensorRight X`;
+  blocked in checkpoint 4, drafted here), `the left unit tensor functor of $C$`, `the right unit tensor functor of $C$`
+  (`tensorUnitLeft C`, `tensorUnitRight C`).
+
+Not read (diagnosed, not done; the reason of each row in ckpt-5/stuck.tsv):
+- A notion of a functor is read as the subject of a conclusion (`Then the shift functor of $C$ by $a$ is faithful.`),
+  not of a hypothesis (`If the identity functor of $C$ is faithful, …`) nor as the argument of a relation (`naturally
+  isomorphic to the identity functor of $C$`: the slot takes a variable). After such a notion `faithful` is read and
+  `full`, `fully faithful` are not (`Then the identity functor of $C$ is full.` is not read in this base, which batch
+  U's notes list as read; `$F$ is full` is).
+- As in checkpoint 4: functors into or out of a category of functors (`prod.functor`, `Pi.functor`, `Sigma.functor`,
+  ends and coends, `currying`, `flipping`, `whiskeringLeft₃`, `curriedTensorPostPost`, …), natural transformations as
+  values (`NatTrans.unop`, `leftOp`, `rightOp`, `NatIso.op`, `ofComponents'`, `ihom.coev`), limits as objects and
+  comparison morphisms (`limit.pre`, `colimit.pre`, `pullbackComparison`, `piComparison`, `biprodComparison`, the
+  isomorphisms of pullbacks, pushouts, biproducts, kernels and images): these may open with batch U checkpoints 2 and
+  3 after the refresh. Large categories (`FunctorToTypes`, `cones`, `cocones`, `sieves`, `forget₂`, presheaves),
+  equivalences, adjunctions and Kan extensions as data, bicategories, fibered categories, products of categories,
+  shapes of limits (`PreservesBiproductsOfShape`).
+- New mechanisms: families of categories (`JointlyReflectIsomorphisms`, `Pi.comap`, `pointwiseProduct`), ordered sets as
+  categories (`OrderHom.toFunctor`, `OrderIso.equivalence`, well-ordered shapes, the small object argument), actions of
+  a monoidal category on a category and the functors linear for them (`LaxLeftLinear`, `OplaxRightLinear`,
+  `LeftLinear`, their structure morphisms), relations of three functors between four categories
+  (`PreservesLeftKanExtension`, `PreservesPointwiseLeftKanExtension`: the entries of four types are read only at two
+  maps between four distinct types), parallel pairs of morphisms (`IsSplitPair`, `IsCosplitPair`), values that need a
+  property of the functor as an instance (`Functor.preimage` of a full functor), graded objects, points of
+  Grothendieck topologies, accessibility relative to a universe of cardinals (`Functor.IsAccessible`), derived functors
+  in degree 0.
+
+Skipped: the isomorphism device itself (`Iso.unop`, `tensorIso`, `whiskerLeftIso`, `whiskerRightIso`).
+
+
+# Wave 3, batch T checkpoint 2 (2026-12-09): the family device (bases) and the synonym device
+
+`scripts/mathlib_gap.py` has the kinds `family` (`Module.Basis OrthonormalBasis`) and `synonym` (`MulOpposite AddOpposite
+Multiplicative Additive OrderDual Lex ULift`) in `DEVICES`. Read now (tests/GapNewDevT3 …):
+- A basis is a family of vectors (`Let $(v_i)_{i\in I}$ be a family of elements of $V$.`) with a property: `$v$ is an
+  indexed basis` (`∃ B : Module.Basis I K V, ⇑B = v`, at the types indices, module, ring as `linearly independent`), `a
+  real indexed basis` of a real normed space, `an orthonormal indexed basis` of a real inner product space (a finite index
+  set). A basis is determined by its vectors (`DFunLike.coe_injective`), so a value at it is taken of the chosen one
+  (`Leanify.Types.TBasisAt`, with a default where the family is no basis): `the coordinate of $x$ at $i$ with respect to
+  $v$` (`Module.Basis.repr`), `the coordinate sum of $x$ with respect to $v$`, `the basis determinant of $w$ with respect
+  to $v$` (`Module.Basis.det`), `the fundamental domain of $v$`, `the lattice floor of $x$ with respect to $v$`, `the
+  lattice remainder of $x$ with respect to $v$` (`ZSpan.fundamentalDomain`, `floor`, `fract`), `the basis parallelepiped
+  of $v$`.
+- An element of a type synonym is said by its value; what is carried along a synonym (`op`, `unop`, `ofAdd`, `toDual`,
+  `toLex`, `ULift`, the substructures `Subgroup.op`, the maps `MonoidHom.toAdditive`, `OrderHom.dual`, …) is the same on
+  values: skipped as Lean plumbing, with the maps that are a known operation on values (`x⁻¹`, `star`, the transpose,
+  `exp`, the powers `x ^ n`) said by that operation.
+
+Skipped for bases: the coordinates as a bundled map or a matrix (`coord`, `equivFun`, `toMatrix`), the matrices of linear
+and bilinear maps in bases (`LinearMap.toMatrix`, `Matrix.toLin`, `BilinForm.toMatrix`, `leftMulMatrix`): their entries
+are coordinates; bases built from others with the same or transported vectors (`map`, `reindex`, `unitsSMul`, changes of
+the ring); the dual basis (the coordinate functions); bases of products and of spaces of maps.
+
+Not read (diagnosed, not done): the bases of a given construction (`Pi.basisFun`, `Module.Basis.ofVectorSpace`,
+`gramSchmidtOrthonormalBasis`, eigenvector bases), the Haar measure of a basis, the flag of a basis indexed by `Fin n`,
+the linear extension `Module.Basis.constr` (four types), the Galois correspondence into the order dual of the subgroups.

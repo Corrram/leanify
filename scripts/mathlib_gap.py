@@ -125,6 +125,16 @@ DEVICES = {
     # equation of classes (`$f$ is ae-equivalent to $g$ under $\mu$`); `ZMod n` is the integers modulo `n`, its
     # results by their representative in `0, …, n-1` (`ZMod.val`); `AEEqFun` the maps up to a.e. equality)
     "class": "HasQuotient.Quotient Quotient ZMod MeasureTheory.AEEqFun",
+    # (a basis is a family of vectors with a property: `B : Basis ι R M` is the family `v : ι → M` with
+    # `∃ B : Basis ι R M, ⇑B = v` (`an indexed basis`, `an orthonormal indexed basis`); a basis is determined by its
+    # vectors (`DFunLike.coe_injective`), so ∃ and ∀ agree, and a value at the basis is taken of the chosen one, with
+    # a default where the family is none (`the coordinate of $x$ at $i$ with respect to $v$`))
+    "family": "Module.Basis OrthonormalBasis",
+    # (a type synonym is the same type with other structure: an element of `αᵐᵒᵖ`, `αᵃᵒᵖ`, `Multiplicative α`,
+    # `Additive α`, `αᵒᵈ`, `Lex α`, `ULift α` is said by its value in `α` (`op x` by `x`); the maps between a type and its
+    # synonym are the identity, and what is carried along a synonym is the same map or set on values (Lean plumbing,
+    # skipped with that reason))
+    "synonym": "MulOpposite AddOpposite Multiplicative Additive OrderDual Lex ULift",
     # (a class of morphisms `W : MorphismProperty C`: the set of its morphisms with their ends, `Set (Σ X Y, X ⟶
     # Y)`, through which Mathlib's is said (`UMorphismPropertyOf W`), `$f\in W$` of a morphism; a class of objects
     # `P : ObjectProperty C`: a subset of the category, `fun X => X ∈ A`)
@@ -134,6 +144,11 @@ DEVICES = {
     # a fork by its morphism: `$e$ is an equalizer of $f$ and $g$`, a coequalizer, a kernel, a cokernel)
     "limit": "CategoryTheory.Limits.Cone CategoryTheory.Limits.Cocone CategoryTheory.Limits.IsLimit CategoryTheory.Limits.IsColimit",
     "fork": "CategoryTheory.Limits.Fork CategoryTheory.Limits.Cofork CategoryTheory.Limits.KernelFork CategoryTheory.Limits.CokernelCofork",
+    # (a short complex `S : ShortComplex C` of a category with zero morphisms: said by its two morphisms `f`, `g`
+    # with `g ∘ f = 0`, `$f$ is exact before $g$`; an arrow `Arrow C` by its morphism with its ends (`ArrowsOf C`,
+    # `Σ X Y, X ⟶ Y`), an object of `Over X` (`Under X`) by its morphism into (out of) `X`)
+    "short complex": "CategoryTheory.ShortComplex",
+    "arrow": "CategoryTheory.Arrow CategoryTheory.Over CategoryTheory.Under",
 }
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 

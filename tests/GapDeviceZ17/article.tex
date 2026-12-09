@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (wave 2 of full Mathlib support, 2026-12-09, after checkpoint 4) said through the categories and functors of batch U: properties of a functor (creating finite coproducts, reflecting finite products and coproducts, reflecting effective epimorphisms, finite effective epimorphic families, projective and injective objects), isomorphisms of categories and exponential ideals, preserving biproducts, pointwise Kan extensions at an object, and the tensor functors of a monoidal category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{createsfinitecoproducts}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor creating colimits. Then $F$ is creating finite coproducts.
+\end{lemma}
+
+\begin{lemma}\label{reflectsfiniteproducts}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor reflecting limits. Then $F$ is reflecting finite products.
+\end{lemma}
+
+\begin{lemma}\label{reflectsfinitecoproducts}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor reflecting colimits. Then $F$ is reflecting finite coproducts.
+\end{lemma}
+
+\begin{lemma}\label{reflectseffepi}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. If $F$ is an equivalence of categories, then $F$ is reflecting effective epimorphisms.
+\end{lemma}
+
+\begin{lemma}\label{presfineffepifam}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor preserving finite effective epimorphic families. Then $F$ is preserving effective epimorphisms.
+\end{lemma}
+
+\begin{lemma}\label{reflfineffepifam}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor reflecting finite effective epimorphic families. Then $F$ is reflecting effective epimorphisms.
+\end{lemma}
+
+\begin{lemma}\label{presprojective}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. If $F$ is an equivalence of categories, then $F$ is preserving projective objects.
+\end{lemma}
+
+\begin{lemma}\label{presinjective}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor preserving injective objects. Then $F$ is preserving injective objects.
+\end{lemma}
+
+\begin{lemma}\label{isocat}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be an isomorphism of categories. Then $F$ is an equivalence of categories.
+\end{lemma}
+
+\begin{lemma}\label{isocatid}
+Let $C$ be a category. Then the identity functor of $C$ is an isomorphism of categories.
+\end{lemma}
+
+\begin{lemma}\label{expideal}
+Let $C$ be a category, let $D$ be a cartesian monoidal closed category and let $F\colon C\to D$ be a functor. If $F$ is an exponential ideal, then $F$ is an exponential ideal.
+\end{lemma}
+
+\begin{lemma}\label{presbinbiprod}
+Let $C$ and $D$ be preadditive categories, let $X,Y\in C$ and let $F\colon C\to D$ be a functor. If $F$ is preserving the biproduct of $X$ and $Y$, then $F$ is preserving zero morphisms.
+\end{lemma}
+
+\begin{lemma}\label{presbiprod}
+Let $J$ be a finite set, let $C$ and $D$ be preadditive categories, let $f\colon J\to C$ be a map and let $F\colon C\to D$ be a functor. If $F$ is additive, then $F$ is preserving the biproduct of $f$.
+\end{lemma}
+
+\begin{lemma}\label{pwleftkanat}
+Let $C$, $D$ and $H$ be categories, let $L\colon C\to D$ and $F\colon C\to H$ be functors and let $Y\in D$. If $F$ is with a pointwise left kan extension along $L$, then $F$ is with a pointwise left kan extension along $L$ at $Y$.
+\end{lemma}
+
+\begin{lemma}\label{pwrightkanat}
+Let $C$, $D$ and $H$ be categories, let $L\colon C\to D$ and $F\colon C\to H$ be functors and let $Y\in D$. If $F$ is with a pointwise right kan extension along $L$, then $F$ is with a pointwise right kan extension along $L$ at $Y$.
+\end{lemma}
+
+\begin{lemma}\label{tensorleft}
+Let $C$ be a monoidal closed category and let $X\in C$. Then the left tensor functor of $X$ is a left adjoint.
+\end{lemma}
+
+\begin{lemma}\label{tensorright}
+Let $C$ be a preadditive monoidal category with additive tensor product and let $X\in C$. Then the right tensor functor of $X$ is additive.
+\end{lemma}
+
+\begin{lemma}\label{tensorunitleft}
+Let $C$ be a monoidal category. Then the left unit tensor functor of $C$ is faithful.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations of wave 1 that need no device: objects and morphisms built from morphisms of a category (pullbacks, pushouts, kernels, cokernels, images, equalizers, products, coproducts, biproducts), relations and kinds of morphisms, whiskering and tensor products of morphisms; adjectives and relations of measures, measures built from measures, independence, laws and moments.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3)}
+
+\begin{lemma}\label{yhasequalizer}
+Let $C$ be a category with equalizers, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. Then $f$ has an equalizer with $g$.
+\end{lemma}
+
+\begin{lemma}\label{yhascoequalizer}
+Let $C$ be a category with coequalizers, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. Then $f$ has a coequalizer with $g$.
+\end{lemma}
+
+\begin{lemma}\label{yispullback}
+Let $C$ be a category, let $P,X,Y,Z\in C$ and let $h\colon P\to X$, $k\colon P\to Y$, $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. If $h$ is pullback-forming beside $k$ over $f$ and $g$, then $f\circ h=g\circ k$.
+\end{lemma}
+
+\begin{lemma}\label{yispushout}
+Let $C$ be a category, let $X,Y,Z,P\in C$ and let $f\colon X\to Y$, $g\colon X\to Z$, $h\colon Y\to P$ and $i\colon Z\to P$ be morphisms. If $h$ is pushout-forming beside $i$ over $f$ and $g$, then $h\circ f=i\circ g$.
+\end{lemma}
+
+\begin{lemma}\label{yissplitepi}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a split epimorphism, then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yissplitmono}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a split monomorphism, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yisregularepi}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a regular epimorphism, then $f$ is a strong epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yisregularmono}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a regular monomorphism, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ystrongepi}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a strong epimorphism, then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yeffectiveepi}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a effective epimorphism, then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yweakequivalence}
+Let $C$ be a model category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a weak equivalence, then $f$ is a weak equivalence.
+\end{lemma}
+
+\begin{lemma}\label{yfibration}
+Let $C$ be a model category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a fibration, then $f$ is a fibration.
+\end{lemma}
+
+\begin{lemma}\label{ycofibration}
+Let $C$ be a model category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a cofibration, then $f$ is a cofibration.
+\end{lemma}
+
+\begin{lemma}\label{yhasliftingproperty}
+Let $C$ be a category, let $A,B,X,Y\in C$ and let $i\colon A\to B$ and $p\colon X\to Y$ be morphisms. If $i$ is an isomorphism, then $i$ is left-lifting against $p$.
+\end{lemma}
+
+\begin{lemma}\label{yiskernelpair}
+Let $C$ be a category, let $R,X,Y\in C$, let $f\colon X\to Y$ be a morphism and let $a\colon R\to X$ and $b\colon R\to X$ be morphisms. If $a$ is kernel-pair-forming beside $b$ over $f$, then $f\circ a=f\circ b$.
+\end{lemma}
+
+\begin{lemma}\label{yisreflexivepair}
+Let $C$ be a category, let $A,B\in C$ and let $f\colon A\to B$ and $g\colon A\to B$ be morphisms. If $f$ is reflexively paired to $g$, then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yhaspullbacksalong}
+Let $C$ be a category with pullbacks, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $f$ is pullback-admitting.
+\end{lemma}
+
+\begin{lemma}\label{ysigmafinite}
+Let $X$ be a measurable space and let $\mu$ be a sigma-finite measure on $X$. Then $\mu$ is s-finite.
+\end{lemma}
+
+\end{document}

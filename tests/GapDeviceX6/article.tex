@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations with an argument or a result of a bundled type said of the objects of the article: the absolute norm of an ideal, p-radical ring homomorphisms, Lagrange interpolation and the sum of the iterated derivatives of a polynomial, the normalized trace of an algebraic extension, additive and multiplicative characters with their Gauss and Jacobi sums, the derivative of a differential ring, uniformizers and valuations of rank at most one, Euclidean absolute values.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bundled maps said as maps, batch X (3)}
+
+\begin{lemma}\label{absnorm}
+Let $S$ be an infinite Dedekind domain, let $I$ be an ideal of $S$ and let $n$ be the absolute norm of $I$. If $n=1$, then $1\in I$.
+\end{lemma}
+
+\begin{lemma}\label{pradical}
+Let $K$, $L$ and $M$ be commutative rings, let $p\ge1$ be an integer, let $f\colon K\to L$ be a ring homomorphism and let $g\colon L\to M$ be a ring homomorphism. If $f$ is $p$-radical and $g$ is $p$-radical, then $g\circ f$ is $p$-radical.
+\end{lemma}
+
+\begin{lemma}\label{lagrange}
+Let $F$ be a field, let $I$ be a set, let $v\colon I\to F$ be a map, let $r\colon I\to F$ be a map and let $A\subseteq I$ be finite. If the Lagrange interpolation polynomial of $r$ with nodes $v$ over the finite set $A$ is monic, then the Lagrange interpolation polynomial of $r$ with nodes $v$ over the finite set $A$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{sumideriv}
+Let $R$ be a commutative ring and let $p$ be a polynomial over $R$. If the sum of the iterated derivatives of $p$ is monic, then the sum of the iterated derivatives of $p$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{normalizedtrace}
+Let $F$ be a field of characteristic zero, let $K$ be an integral extension of $F$ and let $a,b\in K$. Let $s$ be the normalized trace of $a$ over $F$, let $t$ be the normalized trace of $b$ over $F$ and let $u$ be the normalized trace of $a+b$ over $F$. Then $u=s+t$.
+\end{lemma}
+
+\begin{lemma}\label{addcharprimitive}
+Let $F$ be a field, let $K$ be a commutative ring and let $\psi\colon F\to K$ be an additive character. If there is $a\in F$ with $\psi(a)\ne1$, then $\psi$ is primitive.
+\end{lemma}
+
+\begin{lemma}\label{mulcharquadratic}
+Let $R$ and $K$ be commutative rings, let $\chi\colon R\to K$ be a multiplicative character and let $a\in R$. If $\chi$ is quadratic, then $\chi(a)=0$ or $\chi(a)=1$ or $\chi(a)+1=0$.
+\end{lemma}
+
+\begin{lemma}\label{gausssum}
+Let $R$ be a finite commutative ring, let $K$ be a field, let $\chi\colon R\to K$ be a multiplicative character, let $\psi\colon R\to K$ be an additive character and let $a\in R$. Let $g$ be the Gauss sum of $\chi$ and $\psi$. If $\chi(a)\ne0$ and $\chi(a)\ne1$ and $\psi(x)=1$ for every $x\in R$, then $g=0$.
+\end{lemma}
+
+\begin{lemma}\label{jacobisum}
+Let $R$ be a finite commutative ring, let $K$ be a commutative ring, let $\chi\colon R\to K$ be a multiplicative character and let $\psi\colon R\to K$ be a multiplicative character. Let $a$ be the Jacobi sum of $\chi$ and $\psi$ and let $b$ be the Jacobi sum of $\psi$ and $\chi$. Then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{differentialderiv}
+Let $R$ be a differential ring and let $x,y\in R$. Let $a$ be the derivative of $x$, let $b$ be the derivative of $y$ and let $c$ be the derivative of $xy$. Then $c=ay+xb$.
+\end{lemma}
+
+\begin{lemma}\label{uniformizer}
+Let $R$ be a commutative ring, let $G$ be a linearly ordered commutative group with zero, let $v\colon R\to G$ be a valuation and let $\pi\in R$. If $\pi$ is a uniformizer of $v$, then $v(\pi)<1$.
+\end{lemma}
+
+\begin{lemma}\label{valrankleone}
+Let $R$ be a commutative ring, let $G$ be a linearly ordered commutative group with zero and let $v\colon R\to G$ be a valuation. If $v$ is of rank one, then $v$ is of rank at most one.
+\end{lemma}
+
+\begin{lemma}\label{abseuclidean}
+Let $R$ be a euclidean domain, let $v\colon R\to\mathbb{R}$ be a map and let $a,b\in R$. Let $r$ be the remainder of $a$ on division by $b$. If $v$ is euclidean as an absolute value and $b\ne0$, then $v(r)<v(b)$.
+\end{lemma}
+
+\end{document}
