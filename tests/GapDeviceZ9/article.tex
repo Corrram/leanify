@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{filtersubsingleton}
+Let $X$ be a set and let $\mathcal{F}$ be a filter on $X$. If $\mathcal{F}$ is with a subsingleton member, then $\mathcal{F}$ is with a subsingleton member.
+\end{lemma}
+
+\begin{lemma}\label{colindelof}
+Let $X$ be a topological space and let $K\subseteq X$ be compact. Then the complement of $K$ lies in the co-lindelöf filter on $X$.
+\end{lemma}
+
+\begin{lemma}\label{extr}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$, let $f\colon X\to\mathbb{R}$ be a map and let $a\in X$. If $f$ is maximized at $a$ along $\mathcal{F}$, then $f$ is extremized at $a$ along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{boundedat}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$ and let $f\colon X\to\mathbb{R}$ be a map. If $f$ is eventually bounded in absolute value along $\mathcal{F}$, then $f$ is eventually bounded in absolute value along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{zeroat}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$ and let $f\colon X\to\mathbb{R}$ be a map. If $f$ is convergent to zero along $\mathcal{F}$, then $f$ is eventually bounded in absolute value along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{countablebasis}
+Let $X$ and $I$ be sets, let $\mathcal{F}$ be a filter on $X$, let $(s_i)_{i\in I}$ be a family of subsets of $X$ and let $J\subseteq I$. If $\mathcal{F}$ is countably based on $s$ over $J$, then $\mathcal{F}$ is based on $s$ over $J$.
+\end{lemma}
+
+\begin{lemma}\label{tendstolocunif}
+Let $I$ be a set, let $X$ be a topological space, let $Y$ be a uniform space, let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $g\colon X\to Y$ be a map and let $\mathcal{F}$ be a filter on $I$. If $f$ is uniformly convergent to $g$ along $\mathcal{F}$, then $f$ is locally uniformly convergent to $g$ along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{istopcompl}
+Let $R$ be a ring, let $M$ be a topological space and a module over $R$, and let $K$ and $L$ be submodules of $M$. If $K$ is topologically complementary to $L$, then $K$ is topologically complementary to $L$.
+\end{lemma}
+
+\begin{lemma}\label{closedcompl}
+Let $R$ be a ring, let $M$ be a topological space and a module over $R$, and let $K$ be a submodule of $M$. If $K$ is topologically complemented, then $K$ is topologically complemented.
+\end{lemma}
+
+\begin{lemma}\label{ramificationidx}
+Let $A$ be a commutative ring, let $B$ be a commutative algebra over $A$ and let $P$ be a prime ideal of $B$. Then the ramification index of $P$ over $A$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{inertiadeg}
+Let $A$ be a commutative ring, let $B$ be a commutative algebra over $A$ and let $P$ be a prime ideal of $B$. Then the inertia degree of $P$ over $A$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{ramificationexp}
+Let $A$ be a commutative ring, let $B$ be a commutative algebra over $A$, let $P$ be an ideal of $B$ and let $p$ be an ideal of $A$. Then the ramification exponent of $P$ over $p$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{colon}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $N$ be a submodule of $M$ and let $S\subseteq M$. Then $0$ lies in the colon ideal of $N$ by $S$.
+\end{lemma}
+
+\begin{lemma}\label{unitsphere}
+Let $K$ be a normed division ring. Then $1$ lies in the unit sphere of $K$.
+\end{lemma}
+
+\begin{lemma}\label{liealgebracenter}
+Let $K$ be a field and let $L$ be a Lie algebra over $K$. Then $0$ lies in the lie centre of $L$.
+\end{lemma}
+
+\begin{lemma}\label{liederived}
+Let $K$ be a field, let $L$ be a Lie algebra over $K$ and let $n\ge0$ be an integer. Then $0$ lies in the $n$th term of the derived series of $L$.
+\end{lemma}
+
+\begin{lemma}\label{adduppercentral}
+Let $G$ be an additive group and let $n\ge0$ be an integer. Then $0$ lies in the $n$th term of the upper central series of $G$.
+\end{lemma}
+
+\begin{lemma}\label{submonoidleftinv}
+Let $M$ be a monoid and let $S$ be a submonoid of $M$. Then $1$ lies in the submonoid of left inverses of $S$.
+\end{lemma}
+
+\end{document}

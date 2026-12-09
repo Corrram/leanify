@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{integralclosure}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Then $1$ lies in the integral closure of $R$ in $A$.
+\end{lemma}
+
+\begin{lemma}\label{modulejacobson}
+Let $R$ be a ring and let $M$ be a module over $R$. Then $0$ lies in the jacobson radical of the module $M$.
+\end{lemma}
+
+\begin{lemma}\label{coclosedcompact}
+Let $X$ be a topological space and let $K\subseteq X$ be closed and compact. Then the complement of $K$ lies in the coclosed-compact filter on $X$.
+\end{lemma}
+
+\begin{lemma}\label{residual}
+Let $X$ be a topological space and let $U\subseteq X$ be open and dense. Then $U$ lies in the residual filter on $X$.
+\end{lemma}
+
+\begin{lemma}\label{filtertotbdd}
+Let $X$ be a uniform space and let $\mathcal{F}$ be a filter on $X$. If $\mathcal{F}$ is totally bounded, then $\mathcal{F}$ is totally bounded.
+\end{lemma}
+
+\begin{lemma}\label{antitonebasis}
+Let $X$ be a set, let $I$ be a preordered set, let $\mathcal{F}$ be a filter on $X$ and let $(s_i)_{i\in I}$ be a family of subsets of $X$. If $\mathcal{F}$ is antitonely based on $s$, then $\mathcal{F}$ is antitonely based on $s$.
+\end{lemma}
+
+\begin{lemma}\label{blimsup}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$, let $f\colon X\to\mathbb{R}$ be a map and let $A\subseteq X$. Let $a$ be the limit superior of $f$ along $\mathcal{F}$ over $A$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{limssup}
+Let $X$ be a conditionally complete lattice, let $\mathcal{F}$ be a filter on $X$ and let $a$ be the limit superior of $\mathcal{F}$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{isunramifiedat}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ and let $P$ be a prime ideal of $A$. If $P$ is unramified over $R$, then $P$ is unramified over $R$.
+\end{lemma}
+
+\begin{lemma}\label{quasifiniteat}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ and let $P$ be a prime ideal of $A$. If $P$ is quasi-finite over $R$, then $P$ is quasi-finite over $R$.
+\end{lemma}
+
+\begin{lemma}\label{addcommutator}
+Let $G$ be an additive group. Then $0$ lies in the additive commutator subgroup of $G$.
+\end{lemma}
+
+\begin{lemma}\label{commmonoidtorsion}
+Let $M$ be a commutative monoid. Then $1$ lies in the torsion submonoid of $M$.
+\end{lemma}
+
+\begin{lemma}\label{commgrouptorsion}
+Let $G$ be an abelian group. Then $1$ lies in the torsion subgroup of $G$.
+\end{lemma}
+
+\begin{lemma}\label{addcommmonoidaddtorsion}
+Let $M$ be an additive commutative monoid. Then $0$ lies in the torsion submonoid of $M$.
+\end{lemma}
+
+\begin{lemma}\label{lieradical}
+Let $K$ be a field and let $L$ be a Lie algebra over $K$. Then $0$ lies in the solvable radical of $L$.
+\end{lemma}
+
+\begin{lemma}\label{lienormalizer}
+Let $K$ be a field, let $L$ be a Lie algebra over $K$ and let $H\subseteq L$. Then $0$ lies in the lie normalizer of $H$.
+\end{lemma}
+
+\begin{lemma}\label{engel}
+Let $K$ be a field, let $L$ be a Lie algebra over $K$ and let $x\in L$. Then $x$ lies in the engel subalgebra of $x$.
+\end{lemma}
+
+\begin{lemma}\label{centralizer}
+Let $M$ be a monoid and let $A\subseteq M$. Then $1$ lies in the commutant of $A$.
+\end{lemma}
+
+\end{document}

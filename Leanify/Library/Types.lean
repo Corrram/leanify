@@ -6103,9 +6103,223 @@ def table8 : List (Ty × Codes × Codes × List Ty) := [
   ((Q ⟶ P) ⟶ MAT, w!"\\operatorname{diagonal}", w!"Leanify.Types.WDiagonalOf", [cls 7, cls 183 Q]),  -- C0 + 746
   (PQ ⟶ SP ⟶ .prop, w!"\\operatorname{AnalyticOn}", w!"Leanify.Types.WAnalyticOnOf", [cls 145 (.par 2), cls 26, clsOver 40 (.par 2), cls 26 Q, clsOver 40 (.par 2) Q]),  -- C0 + 747
   (SP ⟶ P, w!"\\operatorname{sSup}", w!"Leanify.Types.WSSupOf", [cls 83]),  -- C0 + 748
-  (SP ⟶ P, w!"\\operatorname{sInf}", w!"Leanify.Types.WSInfOf", [cls 83])  -- C0 + 749
+  (SP ⟶ P, w!"\\operatorname{sInf}", w!"Leanify.Types.WSInfOf", [cls 83]),  -- C0 + 749
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{Filter}", w!"Leanify.Types.ZIsFilterOf", []),  -- C0 + 750
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{Ultrafilter}", w!"Leanify.Types.ZIsUltrafilterOf", []),  -- C0 + 751
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FilterNeBot}", w!"Leanify.Types.ZFilterNeBotOf", []),  -- C0 + 752
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FilterIsCountablyGenerated}", w!"Leanify.Types.ZFilterIsCountablyGeneratedOf", []),  -- C0 + 753
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{CountableInterFilter}", w!"Leanify.Types.ZCountableInterFilterOf", []),  -- C0 + 754
+  ((SP ⟶ .prop) ⟶ PQ ⟶ PQ ⟶ .prop, w!"\\operatorname{FilterEventuallyEq}", w!"Leanify.Types.ZFilterEventuallyEqOf", []),  -- C0 + 755
+  ((SP ⟶ .prop) ⟶ PQ ⟶ PQ ⟶ .prop, w!"\\operatorname{FilterEventuallyLE}", w!"Leanify.Types.ZFilterEventuallyLEOf", [cls 30 Q]),  -- C0 + 756
+  ((SP ⟶ .prop) ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{FilterEventuallyEqSet}", w!"Leanify.Types.ZFilterEventuallyEqSetOf", []),  -- C0 + 757
+  ((SP ⟶ .prop) ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{FilterEventuallySubset}", w!"Leanify.Types.ZFilterEventuallySubsetOf", []),  -- C0 + 758
+  ((SP ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{FilterFrequently}", w!"Leanify.Types.ZFilterFrequentlyOf", []),  -- C0 + 759
+  (PQ ⟶ (SP ⟶ .prop) ⟶ (SQ ⟶ .prop), w!"\\operatorname{Filter.map}", w!"Leanify.Types.ZFilterMapOf", []),  -- C0 + 760
+  (PQ ⟶ (SQ ⟶ .prop) ⟶ (SP ⟶ .prop), w!"\\operatorname{Filter.comap}", w!"Leanify.Types.ZFilterComapOf", []),  -- C0 + 761
+  ((SP ⟶ .prop), w!"\\operatorname{FilterAtBot}", w!"Leanify.Types.ZFilterAtBotOf", [cls 32]),  -- C0 + 762
+  ((SP ⟶ .prop), w!"\\operatorname{FilterCofinite}", w!"Leanify.Types.ZFilterCofiniteOf", []),  -- C0 + 763
+  ((SP ⟶ .prop), w!"\\operatorname{FilterCocompact}", w!"Leanify.Types.ZFilterCocompactOf", [cls 13]),  -- C0 + 764
+  ((SP ⟶ .prop), w!"\\operatorname{BornologyCobounded}", w!"Leanify.Types.ZBornologyCoboundedOf", [cls 15]),  -- C0 + 765
+  (SP ⟶ (SP ⟶ .prop), w!"\\operatorname{nhdsSet}", w!"Leanify.Types.ZNhdsSetOf", [cls 13]),  -- C0 + 766
+  (RP ⟶ .prop, w!"\\operatorname{uniformity}", w!"Leanify.Types.ZIsEntourageOf", [cls 144]),  -- C0 + 767
+  ((SQ ⟶ .prop) ⟶ SP ⟶ (P ⟶ SQ) ⟶ .prop, w!"\\operatorname{Filter.HasBasis}", w!"Leanify.Types.ZFilterHasBasisOf", []),  -- C0 + 768
+  (SP ⟶ .prop, w!"\\operatorname{IsAddSubgroup}", w!"Leanify.Types.ZIsAddSubgroupOf", [cls 168]),  -- C0 + 769
+  (SP ⟶ .prop, w!"\\operatorname{IsSubmonoid}", w!"Leanify.Types.ZIsSubmonoidOf", [cls 3]),  -- C0 + 770
+  (SP ⟶ .prop, w!"\\operatorname{IsAddSubmonoid}", w!"Leanify.Types.ZIsAddSubmonoidOf", [cls 167]),  -- C0 + 771
+  (SP ⟶ SP, w!"\\operatorname{AddSubgroupClosure}", w!"Leanify.Types.ZAddSubgroupClosureOf", [cls 168]),  -- C0 + 772
+  (P ⟶ SP, w!"\\operatorname{AddSubgroupZmultiples}", w!"Leanify.Types.ZAddSubgroupZmultiplesOf", [cls 168]),  -- C0 + 773
+  (SP ⟶ SP, w!"\\operatorname{SubmonoidClosure}", w!"Leanify.Types.ZSubmonoidClosureOf", [cls 3]),  -- C0 + 774
+  (SP ⟶ SP, w!"\\operatorname{AddSubmonoidClosure}", w!"Leanify.Types.ZAddSubmonoidClosureOf", [cls 167]),  -- C0 + 775
+  (SP ⟶ SP, w!"\\operatorname{AlgebraAdjoin}", w!"Leanify.Types.ZAlgebraAdjoinOf", [cls 11 Q, cls 10, clsOver 37 Q]),  -- C0 + 776
+  (SP ⟶ SP, w!"\\operatorname{IntermediateFieldAdjoin}", w!"Leanify.Types.ZIntermediateFieldAdjoinOf", [cls 12 Q, cls 12, clsOver 37 Q]),  -- C0 + 777
+  (SP, w!"\\operatorname{NonZeroDivisors}", w!"Leanify.Types.ZNonZeroDivisorsOf", [cls 185]),  -- C0 + 778
+  (SP, w!"\\operatorname{MaximalIdeal}", w!"Leanify.Types.ZMaximalIdealOf", [cls 11, cls 49]),  -- C0 + 779
+  (SP, w!"\\operatorname{Unitary}", w!"Leanify.Types.ZUnitaryOf", [cls 10, cls 93]),  -- C0 + 780
+  (SP, w!"\\operatorname{SelfAdjoint}", w!"Leanify.Types.ZSelfAdjointOf", [cls 10, cls 93]),  -- C0 + 781
+  (SP ⟶ .prop, w!"\\operatorname{AddSubgroupNormal}", w!"Leanify.Types.ZAddSubgroupNormalOf", [cls 168]),  -- C0 + 782
+  (SP ⟶ .prop, w!"\\operatorname{IdealFG}", w!"Leanify.Types.ZIdealFGOf", [cls 11]),  -- C0 + 783
+  (SP ⟶ .prop, w!"\\operatorname{SubmoduleFG}", w!"Leanify.Types.ZSubmoduleFGOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 784
+  (SP ⟶ .prop, w!"\\operatorname{IdealIsTwoSided}", w!"Leanify.Types.ZIdealIsTwoSidedOf", [cls 10]),  -- C0 + 785
+  (SP ⟶ .prop, w!"\\operatorname{OreSet}", w!"Leanify.Types.ZOreSetOf", [cls 3]),  -- C0 + 786
+  (SP ⟶ .prop, w!"\\operatorname{IsCartanSubalgebra}", w!"Leanify.Types.ZIsCartanSubalgebraOf", [cls 11 Q, cls 96, clsOver 97 Q]),  -- C0 + 787
+  (SP ⟶ .prop, w!"\\operatorname{HasOrthogonalProjection}", w!"Leanify.Types.ZHasOrthogonalProjectionOf", [cls 26, clsR 28]),  -- C0 + 788
+  (SP ⟶ SP ⟶ .real, w!"\\operatorname{AddSubgroup.relIndex}", w!"Leanify.Types.ZAddRelIndexOf", [cls 168]),  -- C0 + 789
+  (PQ ⟶ SP ⟶ SQ, w!"\\operatorname{Ideal.map}", w!"Leanify.Types.ZIdealMapOf", [cls 11, cls 11 Q]),  -- C0 + 790
+  (SQ ⟶ .prop, w!"\\operatorname{IsLocalization}", w!"Leanify.Types.ZIsLocalizationOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 791
+  (SP ⟶ PQ ⟶ PQ, w!"\\operatorname{Set.domRestrict}", w!"Leanify.Types.ZDomRestrictOf", []),  -- C0 + 792
+  (RP ⟶ SP ⟶ RP, w!"\\operatorname{Subrel}", w!"Leanify.Types.ZSubrelOf", []),  -- C0 + 793
+  (GR ⟶ SP ⟶ GR, w!"\\operatorname{SimpleGraph.induce}", w!"Leanify.Types.ZInduceOf", []),  -- C0 + 794
+  ((SP ⟶ .prop) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{IsBoundedAboveUnder}", w!"Leanify.Types.ZIsBoundedAboveUnderOf", [cls 32 Q]),  -- C0 + 795
+  ((SP ⟶ .prop) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{IsBoundedBelowUnder}", w!"Leanify.Types.ZIsBoundedBelowUnderOf", [cls 32 Q]),  -- C0 + 796
+  ((SP ⟶ .prop) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{IsCoboundedAboveUnder}", w!"Leanify.Types.ZIsCoboundedAboveUnderOf", [cls 32 Q]),  -- C0 + 797
+  ((SP ⟶ .prop) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{IsCoboundedBelowUnder}", w!"Leanify.Types.ZIsCoboundedBelowUnderOf", [cls 32 Q]),  -- C0 + 798
+  ((SP ⟶ .prop) ⟶ (PQ) ⟶ P ⟶ .prop, w!"\\operatorname{IsMaxFilter}", w!"Leanify.Types.ZIsMaxFilterOf", [cls 32 Q])  -- C0 + 799
 ]
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8
+def table9 : List (Ty × Codes × Codes × List Ty) := [
+  ((SP ⟶ .prop) ⟶ (PQ) ⟶ P ⟶ .prop, w!"\\operatorname{IsMinFilter}", w!"Leanify.Types.ZIsMinFilterOf", [cls 32 Q]),  -- C0 + 800
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{IsBoundedAboveUnderReal}", w!"Leanify.Types.ZIsBoundedAboveUnderRealOf", []),  -- C0 + 801
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{IsBoundedBelowUnderReal}", w!"Leanify.Types.ZIsBoundedBelowUnderRealOf", []),  -- C0 + 802
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{IsCoboundedAboveUnderReal}", w!"Leanify.Types.ZIsCoboundedAboveUnderRealOf", []),  -- C0 + 803
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{IsCoboundedBelowUnderReal}", w!"Leanify.Types.ZIsCoboundedBelowUnderRealOf", []),  -- C0 + 804
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ P ⟶ .prop, w!"\\operatorname{IsMaxFilterReal}", w!"Leanify.Types.ZIsMaxFilterRealOf", []),  -- C0 + 805
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ P ⟶ .prop, w!"\\operatorname{IsMinFilterReal}", w!"Leanify.Types.ZIsMinFilterRealOf", []),  -- C0 + 806
+  ((SP ⟶ .prop) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{FilterEventuallyConst}", w!"Leanify.Types.ZFilterEventuallyConstOf", []),  -- C0 + 807
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FilterIsBoundedAbove}", w!"Leanify.Types.ZFilterIsBoundedAboveOf", [cls 32]),  -- C0 + 808
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FilterIsBoundedBelow}", w!"Leanify.Types.ZFilterIsBoundedBelowOf", [cls 32]),  -- C0 + 809
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FilterIsCoboundedAbove}", w!"Leanify.Types.ZFilterIsCoboundedAboveOf", [cls 32]),  -- C0 + 810
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FilterIsCoboundedBelow}", w!"Leanify.Types.ZFilterIsCoboundedBelowOf", [cls 32]),  -- C0 + 811
+  ((SP ⟶ .prop) ⟶ P ⟶ .prop, w!"\\operatorname{ClusterPt}", w!"Leanify.Types.ZClusterPtOf", [cls 13]),  -- C0 + 812
+  ((SP ⟶ .prop) ⟶ PQ ⟶ Q ⟶ .prop, w!"\\operatorname{MapClusterPt}", w!"Leanify.Types.ZMapClusterPtOf", [cls 13 Q]),  -- C0 + 813
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{Cauchy}", w!"Leanify.Types.ZCauchyOf", [cls 144]),  -- C0 + 814
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FilterIsMeasurablyGenerated}", w!"Leanify.Types.ZFilterIsMeasurablyGeneratedOf", [cls 85]),  -- C0 + 815
+  ((SP ⟶ .prop) ⟶ (SP ⟶ .prop), w!"\\operatorname{Filter.generate}", w!"Leanify.Types.ZFilterGenerateOf", []),  -- C0 + 816
+  ((SP ⟶ .prop), w!"\\operatorname{FilterCodiscrete}", w!"Leanify.Types.ZFilterCodiscreteOf", [cls 13]),  -- C0 + 817
+  (SP ⟶ (SP ⟶ .prop), w!"\\operatorname{Filter.codiscreteWithin}", w!"Leanify.Types.ZCodiscreteWithinOf", [cls 13]),  -- C0 + 818
+  (SP ⟶ SP ⟶ (SP ⟶ .prop), w!"\\operatorname{nhdsSetWithin}", w!"Leanify.Types.ZNhdsSetWithinOf", [cls 13]),  -- C0 + 819
+  ((SP ⟶ .prop) ⟶ SP, w!"\\operatorname{Filter.ker}", w!"Leanify.Types.ZFilterKerOf", []),  -- C0 + 820
+  ((SP ⟶ .prop) ⟶ ((SP ⟶ .prop) ⟶ .prop), w!"\\operatorname{Filter.smallSets}", w!"Leanify.Types.ZFilterSmallSetsOf", []),  -- C0 + 821
+  (.real ⟶ (SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{Asymptotics.IsBigOWith}", w!"Leanify.Types.ZIsBigOWithRealOf", []),  -- C0 + 822
+  ((SP ⟶ .prop) ⟶ (P ⟶ Q ⟶ .par 2) ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{TendstoUniformly}", w!"Leanify.Types.ZTendstoUniformlyOf", [cls 144 (.par 2)]),  -- C0 + 823
+  ((SP ⟶ .prop) ⟶ (P ⟶ Q ⟶ .par 2) ⟶ (Q ⟶ .par 2) ⟶ SQ ⟶ .prop, w!"\\operatorname{TendstoUniformlyOn}", w!"Leanify.Types.ZTendstoUniformlyOnOf", [cls 144 (.par 2)]),  -- C0 + 824
+  ((SP ⟶ .prop) ⟶ (P ⟶ Q ⟶ .par 2) ⟶ SQ ⟶ .prop, w!"\\operatorname{UniformCauchySeqOn}", w!"Leanify.Types.ZUniformCauchySeqOnOf", [cls 144 (.par 2)]),  -- C0 + 825
+  (SP ⟶ SP, w!"\\operatorname{SubringClosure}", w!"Leanify.Types.ZSubringClosureOf", [cls 10]),  -- C0 + 826
+  (SP ⟶ SP, w!"\\operatorname{SubsemiringClosure}", w!"Leanify.Types.ZSubsemiringClosureOf", [cls 142]),  -- C0 + 827
+  (SP ⟶ SP, w!"\\operatorname{SubfieldClosure}", w!"Leanify.Types.ZSubfieldClosureOf", [cls 12]),  -- C0 + 828
+  (SP ⟶ SP, w!"\\operatorname{SubsemigroupClosure}", w!"Leanify.Types.ZSubsemigroupClosureOf", [cls 79]),  -- C0 + 829
+  (SP ⟶ SP, w!"\\operatorname{AddSubsemigroupClosure}", w!"Leanify.Types.ZAddSubsemigroupClosureOf", [cls 215]),  -- C0 + 830
+  (SP ⟶ SP, w!"\\operatorname{NonUnitalSubringClosure}", w!"Leanify.Types.ZNonUnitalSubringClosureOf", [cls 191]),  -- C0 + 831
+  (SP ⟶ SP, w!"\\operatorname{NonUnitalSubsemiringClosure}", w!"Leanify.Types.ZNonUnitalSubsemiringClosureOf", [cls 188]),  -- C0 + 832
+  (SP ⟶ SP, w!"\\operatorname{SubgroupNormalClosure}", w!"Leanify.Types.ZSubgroupNormalClosureOf", [cls 4]),  -- C0 + 833
+  (SP ⟶ SP, w!"\\operatorname{LieSubalgebraLieSpan}", w!"Leanify.Types.ZLieSubalgebraLieSpanOf", [cls 11 Q, cls 96, clsOver 97 Q]),  -- C0 + 834
+  (P ⟶ SP, w!"\\operatorname{AddSubmonoidMultiples}", w!"Leanify.Types.ZAddSubmonoidMultiplesOf", [cls 167]),  -- C0 + 835
+  (SP, w!"\\operatorname{IsUnitSubmonoid}", w!"Leanify.Types.ZIsUnitSubmonoidOf", [cls 3]),  -- C0 + 836
+  (SP, w!"\\operatorname{AddSubgroupCenter}", w!"Leanify.Types.ZAddSubgroupCenterOf", [cls 168]),  -- C0 + 837
+  (SP, w!"\\operatorname{Nilradical}", w!"Leanify.Types.ZNilradicalOf", [cls 11]),  -- C0 + 838
+  (SP, w!"\\operatorname{RingJacobson}", w!"Leanify.Types.ZRingJacobsonOf", [cls 10]),  -- C0 + 839
+  (SP, w!"\\operatorname{SkewAdjoint}", w!"Leanify.Types.ZSkewAdjointOf", [cls 10, cls 93]),  -- C0 + 840
+  (.real ⟶ SP, w!"\\operatorname{Subgroup.upperCentralSeries}", w!"Leanify.Types.ZUpperCentralSeriesOf", [cls 4]),  -- C0 + 841
+  (SP ⟶ SP, w!"\\operatorname{AddSubgroupNormalizer}", w!"Leanify.Types.ZAddSubgroupNormalizerOf", [cls 168]),  -- C0 + 842
+  (SP ⟶ SP, w!"\\operatorname{AddSubgroupCentralizer}", w!"Leanify.Types.ZAddSubgroupCentralizerOf", [cls 168]),  -- C0 + 843
+  (SP ⟶ SQ, w!"\\operatorname{fixingSubgroup}", w!"Leanify.Types.ZFixingSubgroupOf", [cls 4 Q, clsOver 178 Q]),  -- C0 + 844
+  (SP ⟶ SQ, w!"\\operatorname{fixingAddSubgroup}", w!"Leanify.Types.ZFixingAddSubgroupOf", [cls 168 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 845
+  (P ⟶ SQ, w!"\\operatorname{AddAction.stabilizer}", w!"Leanify.Types.ZAddStabilizerOf", [cls 168 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 846
+  (SP ⟶ .prop, w!"\\operatorname{AddSubgroupFiniteIndex}", w!"Leanify.Types.ZAddSubgroupFiniteIndexOf", [cls 168]),  -- C0 + 847
+  (SP ⟶ .prop, w!"\\operatorname{SubgroupCharacteristic}", w!"Leanify.Types.ZSubgroupCharacteristicOf", [cls 4]),  -- C0 + 848
+  (SP ⟶ .prop, w!"\\operatorname{AddSubgroupCharacteristic}", w!"Leanify.Types.ZAddSubgroupCharacteristicOf", [cls 168]),  -- C0 + 849
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Subgroup.Commensurable}", w!"Leanify.Types.ZSubgroupCommensurableOf", [cls 4]),  -- C0 + 850
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Subgroup.IsFiniteRelIndex}", w!"Leanify.Types.ZSubgroupIsFiniteRelIndexOf", [cls 4]),  -- C0 + 851
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{AddSubgroup.IsFiniteRelIndex}", w!"Leanify.Types.ZAddSubgroupIsFiniteRelIndexOf", [cls 168]),  -- C0 + 852
+  (SP ⟶ .prop, w!"\\operatorname{IdealIsRadical}", w!"Leanify.Types.ZIdealIsRadicalOf", [cls 11]),  -- C0 + 853
+  (SP ⟶ .prop, w!"\\operatorname{SubmoduleCoFG}", w!"Leanify.Types.ZSubmoduleCoFGOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 854
+  (SP ⟶ P ⟶ P ⟶ .prop, w!"\\operatorname{SModEq}", w!"Leanify.Types.ZSModEqOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 855
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Submodule.IsOrtho}", w!"Leanify.Types.ZSubmoduleIsOrthoOf", [cls 26, clsR 28]),  -- C0 + 856
+  (SP ⟶ .real, w!"\\operatorname{Submodule.spanFinrank}", w!"Leanify.Types.ZSpanFinrankOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 857
+  (SP ⟶ SQ, w!"\\operatorname{Submodule.annihilator}", w!"Leanify.Types.ZAnnihilatorOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 858
+  (SP ⟶ .prop, w!"\\operatorname{SubgroupFG}", w!"Leanify.Types.ZSubgroupFGOf", [cls 4]),  -- C0 + 859
+  (SP ⟶ .prop, w!"\\operatorname{AddSubgroupFG}", w!"Leanify.Types.ZAddSubgroupFGOf", [cls 168]),  -- C0 + 860
+  (SP ⟶ .prop, w!"\\operatorname{SubmonoidFG}", w!"Leanify.Types.ZSubmonoidFGOf", [cls 3]),  -- C0 + 861
+  (SP ⟶ .prop, w!"\\operatorname{AddSubmonoidFG}", w!"Leanify.Types.ZAddSubmonoidFGOf", [cls 167]),  -- C0 + 862
+  (SP ⟶ .prop, w!"\\operatorname{SubalgebraFG}", w!"Leanify.Types.ZSubalgebraFGOf", [cls 11 Q, cls 10, clsOver 37 Q]),  -- C0 + 863
+  (SP ⟶ .prop, w!"\\operatorname{IdealFiniteHeight}", w!"Leanify.Types.ZIdealFiniteHeightOf", [cls 11]),  -- C0 + 864
+  (SP, w!"\\operatorname{AddCommGroupTorsion}", w!"Leanify.Types.ZAddCommGroupTorsionOf", [cls 24]),  -- C0 + 865
+  (SP, w!"\\operatorname{IsAddUnitAddSubmonoid}", w!"Leanify.Types.ZIsAddUnitAddSubmonoidOf", [cls 167]),  -- C0 + 866
+  (SP, w!"\\operatorname{NonZeroDivisorsLeft}", w!"Leanify.Types.ZNonZeroDivisorsLeftOf", [cls 185]),  -- C0 + 867
+  (SP, w!"\\operatorname{NonZeroDivisorsRight}", w!"Leanify.Types.ZNonZeroDivisorsRightOf", [cls 185]),  -- C0 + 868
+  (.real ⟶ SP, w!"\\operatorname{derivedSeries}", w!"Leanify.Types.ZDerivedSeriesOf", [cls 4]),  -- C0 + 869
+  (SP ⟶ .real ⟶ SP, w!"\\operatorname{Subgroup.lowerCentralSeries}", w!"Leanify.Types.ZSubgroupLowerCentralSeriesOf", [cls 4]),  -- C0 + 870
+  (SP ⟶ .real ⟶ SP, w!"\\operatorname{AddSubgroup.lowerCentralSeries}", w!"Leanify.Types.ZAddSubgroupLowerCentralSeriesOf", [cls 168]),  -- C0 + 871
+  (SP ⟶ SP, w!"\\operatorname{AddSubgroupNormalClosure}", w!"Leanify.Types.ZAddSubgroupNormalClosureOf", [cls 168]),  -- C0 + 872
+  (SP, w!"\\operatorname{separableClosure}", w!"Leanify.Types.ZSeparableClosureOf", [cls 12 Q, cls 12, clsOver 37 Q]),  -- C0 + 873
+  (SP, w!"\\operatorname{algebraicClosure}", w!"Leanify.Types.ZAlgebraicClosureOf", [cls 12 Q, cls 12, clsOver 37 Q]),  -- C0 + 874
+  (SP, w!"\\operatorname{integralClosure}", w!"Leanify.Types.ZIntegralClosureOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 875
+  (SP, w!"\\operatorname{Module.jacobson}", w!"Leanify.Types.ZModuleJacobsonOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 876
+  ((SP ⟶ .prop), w!"\\operatorname{FilterCoclosedCompact}", w!"Leanify.Types.ZFilterCoclosedCompactOf", [cls 13]),  -- C0 + 877
+  ((SP ⟶ .prop), w!"\\operatorname{Residual}", w!"Leanify.Types.ZResidualOf", [cls 13]),  -- C0 + 878
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FilterTotallyBounded}", w!"Leanify.Types.ZFilterTotallyBoundedOf", [cls 144]),  -- C0 + 879
+  ((SQ ⟶ .prop) ⟶ (P ⟶ SQ) ⟶ .prop, w!"\\operatorname{Filter.HasAntitoneBasis}", w!"Leanify.Types.ZFilterHasAntitoneBasisOf", [cls 32]),  -- C0 + 880
+  ((P ⟶ .real) ⟶ (SP ⟶ .prop) ⟶ SP ⟶ .real, w!"\\operatorname{Filter.blimsup}", w!"Leanify.Types.ZFilterBlimsupOf", []),  -- C0 + 881
+  ((P ⟶ .real) ⟶ (SP ⟶ .prop) ⟶ SP ⟶ .real, w!"\\operatorname{Filter.bliminf}", w!"Leanify.Types.ZFilterBliminfOf", []),  -- C0 + 882
+  ((SP ⟶ .prop) ⟶ P, w!"\\operatorname{Filter.limsSup}", w!"Leanify.Types.ZFilterLimsSupOf", [cls 207]),  -- C0 + 883
+  ((SP ⟶ .prop) ⟶ P, w!"\\operatorname{Filter.limsInf}", w!"Leanify.Types.ZFilterLimsInfOf", [cls 207]),  -- C0 + 884
+  (SP ⟶ .prop, w!"\\operatorname{Algebra.IsUnramifiedAt}", w!"Leanify.Types.ZIsUnramifiedAtOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 885
+  (SP ⟶ .prop, w!"\\operatorname{Algebra.QuasiFiniteAt}", w!"Leanify.Types.ZQuasiFiniteAtOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 886
+  (SP, w!"\\operatorname{AddCommutator}", w!"Leanify.Types.ZAddCommutatorOf", [cls 168]),  -- C0 + 887
+  (SP, w!"\\operatorname{CommMonoidTorsion}", w!"Leanify.Types.ZCommMonoidTorsionOf", [cls 80]),  -- C0 + 888
+  (SP, w!"\\operatorname{CommGroupTorsion}", w!"Leanify.Types.ZCommGroupTorsionOf", [cls 5]),  -- C0 + 889
+  (SP, w!"\\operatorname{AddCommMonoidAddTorsion}", w!"Leanify.Types.ZAddCommMonoidAddTorsionOf", [cls 169]),  -- C0 + 890
+  (SP, w!"\\operatorname{LieAlgebra.radical}", w!"Leanify.Types.ZLieRadicalOf", [cls 11 Q, cls 96, clsOver 97 Q]),  -- C0 + 891
+  (SP ⟶ SP, w!"\\operatorname{LieSubalgebraNormalizer}", w!"Leanify.Types.ZLieSubalgebraNormalizerOf", [cls 11 Q, cls 96, clsOver 97 Q]),  -- C0 + 892
+  (P ⟶ SP, w!"\\operatorname{LieSubalgebraEngel}", w!"Leanify.Types.ZLieSubalgebraEngelOf", [cls 11 Q, cls 96, clsOver 97 Q]),  -- C0 + 893
+  (SP ⟶ SP, w!"\\operatorname{SubmonoidCentralizer}", w!"Leanify.Types.ZSubmonoidCentralizerOf", [cls 3]),  -- C0 + 894
+  (SP ⟶ SP, w!"\\operatorname{SubgroupNormalCore}", w!"Leanify.Types.ZSubgroupNormalCoreOf", [cls 4]),  -- C0 + 895
+  (SP ⟶ SP, w!"\\operatorname{AddSubgroupNormalCore}", w!"Leanify.Types.ZAddSubgroupNormalCoreOf", [cls 168]),  -- C0 + 896
+  (SP, w!"\\operatorname{Submodule.torsion}", w!"Leanify.Types.ZSubmoduleTorsionOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 897
+  (Q ⟶ SP, w!"\\operatorname{Submodule.torsionBy}", w!"Leanify.Types.ZTorsionByOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 898
+  (SQ ⟶ SP, w!"\\operatorname{Submodule.torsionBySet}", w!"Leanify.Types.ZTorsionBySetOf", [cls 11 Q, cls 24, clsOver 35 Q])]  -- C0 + 899
+def table10 : List (Ty × Codes × Codes × List Ty) := [
+  (P ⟶ SQ, w!"\\operatorname{Ideal.torsionOf}", w!"Leanify.Types.ZTorsionOfOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 900
+  (SP ⟶ .prop, w!"\\operatorname{IdealIsPrimary}", w!"Leanify.Types.ZIdealIsPrimaryOf", [cls 11]),  -- C0 + 901
+  (SP ⟶ .prop, w!"\\operatorname{SubmoduleIsPrimary}", w!"Leanify.Types.ZSubmoduleIsPrimaryOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 902
+  (SP ⟶ .prop, w!"\\operatorname{SubmoduleIsFullyInvariant}", w!"Leanify.Types.ZSubmoduleIsFullyInvariantOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 903
+  (SP ⟶ .prop, w!"\\operatorname{SubgroupIsFinitelyNormallyGenerated}", w!"Leanify.Types.ZSubgroupIsFinitelyNormallyGeneratedOf", [cls 4]),  -- C0 + 904
+  (SP ⟶ .prop, w!"\\operatorname{AddSubgroupIsFinitelyNormallyGenerated}", w!"Leanify.Types.ZAddSubgroupIsFinitelyNormallyGeneratedOf", [cls 168]),  -- C0 + 905
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{AddSubgroup.Commensurable}", w!"Leanify.Types.ZAddSubgroupCommensurableOf", [cls 168]),  -- C0 + 906
+  (SP ⟶ .real, w!"\\operatorname{Submodule.cardQuot}", w!"Leanify.Types.ZCardQuotOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 907
+  (POL ⟶ SP ⟶ .prop, w!"\\operatorname{Polynomial.IsEisensteinAt}", w!"Leanify.Types.ZIsEisensteinAtOf", [cls 11]),  -- C0 + 908
+  (POL ⟶ SP ⟶ .prop, w!"\\operatorname{Polynomial.IsWeaklyEisensteinAt}", w!"Leanify.Types.ZIsWeaklyEisensteinAtOf", [cls 11]),  -- C0 + 909
+  (SP ⟶ SQ, w!"\\operatorname{Ideal.under}", w!"Leanify.Types.ZIdealUnderOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 910
+  (SP ⟶ SQ ⟶ .prop, w!"\\operatorname{Ideal.LiesOver}", w!"Leanify.Types.ZIdealLiesOverOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 911
+  (SQ ⟶ SP, w!"\\operatorname{Algebra.algebraMapSubmonoid}", w!"Leanify.Types.ZAlgebraMapSubmonoidOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 912
+  ((SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{FilterSubsingleton}", w!"Leanify.Types.ZFilterSubsingletonOf", []),  -- C0 + 913
+  ((SP ⟶ .prop), w!"\\operatorname{FilterCoLindelof}", w!"Leanify.Types.ZFilterCoLindelofOf", [cls 13]),  -- C0 + 914
+  ((SP ⟶ .prop) ⟶ (PQ) ⟶ P ⟶ .prop, w!"\\operatorname{IsExtrFilter}", w!"Leanify.Types.ZIsExtrFilterOf", [cls 32 Q]),  -- C0 + 915
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ P ⟶ .prop, w!"\\operatorname{IsExtrFilterReal}", w!"Leanify.Types.ZIsExtrFilterRealOf", []),  -- C0 + 916
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{BoundedAtFilterReal}", w!"Leanify.Types.ZBoundedAtFilterRealOf", []),  -- C0 + 917
+  ((SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{ZeroAtFilterReal}", w!"Leanify.Types.ZZeroAtFilterRealOf", []),  -- C0 + 918
+  ((SQ ⟶ .prop) ⟶ SP ⟶ (P ⟶ SQ) ⟶ .prop, w!"\\operatorname{Filter.HasCountableBasis}", w!"Leanify.Types.ZFilterHasCountableBasisOf", []),  -- C0 + 919
+  ((SP ⟶ .prop) ⟶ (P ⟶ Q ⟶ .par 2) ⟶ (Q ⟶ .par 2) ⟶ .prop, w!"\\operatorname{TendstoLocallyUniformly}", w!"Leanify.Types.ZTendstoLocallyUniformlyOf", [cls 144 (.par 2), cls 13 Q]),  -- C0 + 920
+  ((SP ⟶ .prop) ⟶ (P ⟶ Q ⟶ .par 2) ⟶ (Q ⟶ .par 2) ⟶ SQ ⟶ .prop, w!"\\operatorname{TendstoLocallyUniformlyOn}", w!"Leanify.Types.ZTendstoLocallyUniformlyOnOf", [cls 144 (.par 2), cls 13 Q]),  -- C0 + 921
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{Submodule.IsTopCompl}", w!"Leanify.Types.ZSubmoduleIsTopComplOf", [cls 10 Q, cls 13, cls 24, clsOver 35 Q]),  -- C0 + 922
+  (SP ⟶ .prop, w!"\\operatorname{SubmoduleClosedComplemented}", w!"Leanify.Types.ZSubmoduleClosedComplementedOf", [cls 10 Q, cls 13, cls 24, clsOver 35 Q]),  -- C0 + 923
+  (SP ⟶ .real, w!"\\operatorname{Ideal.ramificationIdx}", w!"Leanify.Types.ZRamificationIdxOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 924
+  (SP ⟶ .real, w!"\\operatorname{Ideal.inertiaDeg}", w!"Leanify.Types.ZInertiaDegOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 925
+  (SQ ⟶ SP ⟶ .real, w!"\\operatorname{Ideal.ramificationIdx'}", w!"Leanify.Types.ZRamificationIdxPrimeOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 926
+  (SP ⟶ SP ⟶ SQ, w!"\\operatorname{Submodule.colon}", w!"Leanify.Types.ZSubmoduleColonOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 927
+  (SP, w!"\\operatorname{UnitSphere}", w!"Leanify.Types.ZUnitSphereOf", [cls 208]),  -- C0 + 928
+  (SP, w!"\\operatorname{LieAlgebraCenter}", w!"Leanify.Types.ZLieAlgebraCenterOf", [cls 11 Q, cls 96, clsOver 97 Q]),  -- C0 + 929
+  (.real ⟶ SP, w!"\\operatorname{LieAlgebra.derivedSeries}", w!"Leanify.Types.ZLieDerivedSeriesOf", [cls 11 Q, cls 96, clsOver 97 Q]),  -- C0 + 930
+  (.real ⟶ SP, w!"\\operatorname{AddSubgroup.upperCentralSeries}", w!"Leanify.Types.ZAddUpperCentralSeriesOf", [cls 168]),  -- C0 + 931
+  (SP ⟶ SP, w!"\\operatorname{SubmonoidleftInv}", w!"Leanify.Types.ZSubmonoidleftInvOf", [cls 3]),  -- C0 + 932
+  (SP ⟶ SP, w!"\\operatorname{AddSubmonoidleftNeg}", w!"Leanify.Types.ZAddSubmonoidleftNegOf", [cls 167]),  -- C0 + 933
+  (SP ⟶ PQ ⟶ .prop, w!"\\operatorname{Submonoid.IsLocalizationMap}", w!"Leanify.Types.ZIsLocalizationMapOf", [cls 80, cls 80 Q]),  -- C0 + 934
+  (SP ⟶ .prop, w!"\\operatorname{AddOreSet}", w!"Leanify.Types.ZAddOreSetOf", [cls 167]),  -- C0 + 935
+  (SP ⟶ .prop, w!"\\operatorname{IsZLattice}", w!"Leanify.Types.ZIsZLatticeOf", [cls 26, clsR 27]),  -- C0 + 936
+  (SP, w!"\\operatorname{ValuativeRel.posSubmonoid}", w!"Leanify.Types.ZValuativePosSubmonoidOf", [cls 11, cls (SegD3.K0 + 0)]),  -- C0 + 937
+  (MAT ⟶ .prop, w!"\\operatorname{Matrix.unitaryGroup}", w!"Leanify.Types.ZMatrixUnitaryOf", [cls 11, cls 93, cls 182 Q, cls 183 Q]),  -- C0 + 938
+  ((cls (K0 + 19)) ⟶ (SP ⟶ .prop) ⟶ .prop, w!"\\operatorname{MeasureTheory.Measure.FiniteAtFilter}", w!"Leanify.Types.ZFiniteAtFilterOf", [cls 85]),  -- C0 + 939
+  ((cls (K0 + 19) Q) ⟶ (SP ⟶ .prop) ⟶ (P ⟶ SQ) ⟶ .prop, w!"\\operatorname{MeasureTheory.AECover}", w!"Leanify.Types.ZAECoverOf", [cls 85 Q]),  -- C0 + 940
+  ((cls (K0 + 19)) ⟶ (SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{MeasureTheory.IntegrableAtFilter}", w!"Leanify.Types.ZIntegrableAtFilterOf", [cls 85]),  -- C0 + 941
+  ((cls (K0 + 19)) ⟶ (SP ⟶ .prop) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{StronglyMeasurableAtFilter}", w!"Leanify.Types.ZStronglyMeasurableAtFilterOf", [cls 85]),  -- C0 + 942
+  ((cls (K0 + 19) Q) ⟶ (SP ⟶ .prop) ⟶ (P ⟶ Q ⟶ .real) ⟶ (Q ⟶ .real) ⟶ .prop, w!"\\operatorname{MeasureTheory.TendstoInMeasure}", w!"Leanify.Types.ZTendstoInMeasureRealOf", [cls 85 Q]),  -- C0 + 943
+  (SQ ⟶ .prop, w!"\\operatorname{IsAdicComplete}", w!"Leanify.Types.ZIsAdicCompleteOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 944
+  (SQ ⟶ .prop, w!"\\operatorname{IsHausdorff}", w!"Leanify.Types.ZIsHausdorffOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 945
+  (SQ ⟶ .prop, w!"\\operatorname{IsPrecomplete}", w!"Leanify.Types.ZIsPrecompleteOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 946
+  (SQ ⟶ .prop, w!"\\operatorname{IsLocalization.AtPrime}", w!"Leanify.Types.ZIsLocalizationAtPrimeOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 947
+  (SQ ⟶ .prop, w!"\\operatorname{IsAssociatedPrime}", w!"Leanify.Types.ZIsAssociatedPrimeOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 948
+  (SP ⟶ .prop, w!"\\operatorname{IdealIsPrimeAs}", w!"Leanify.Types.ZIdealIsPrimeAsOf", [cls 11]),  -- C0 + 949
+  (SP, w!"\\operatorname{AddSubmonoidNonneg}", w!"Leanify.Types.ZAddSubmonoidNonnegOf", [cls 169, cls 33, cls 171]),  -- C0 + 950
+  ((P ⟶ SQ) ⟶ .prop, w!"\\operatorname{RingSubgroupsBasis}", w!"Leanify.Types.ZRingSubgroupsBasisOf", [cls 10 Q]),  -- C0 + 951
+  ((cls (K0 + 19)) ⟶ (SP ⟶ .prop), w!"\\operatorname{MeasureTheory.Measure.cofinite}", w!"Leanify.Types.ZMeasureCofiniteOf", [cls 85]),  -- C0 + 952
+  ((SP ⟶ .prop) ⟶ P, w!"\\operatorname{Filter.lim}", w!"Leanify.Types.ZFilterLimOf", [cls 13, cls 20]),  -- C0 + 953
+  ((SP ⟶ .prop), w!"\\operatorname{FilterCoclosedLindelof}", w!"Leanify.Types.ZFilterCoclosedLindelofOf", [cls 13]),  -- C0 + 954
+  (SP ⟶ .prop, w!"\\operatorname{IdealIsLocal}", w!"Leanify.Types.ZIdealIsLocalOf", [cls 11]),  -- C0 + 955
+  (SP ⟶ .prop, w!"\\operatorname{AddSubmonoidIsPointed}", w!"Leanify.Types.ZAddSubmonoidIsPointedOf", [cls 168]),  -- C0 + 956
+  (SP ⟶ .prop, w!"\\operatorname{SubmonoidIsMulPointed}", w!"Leanify.Types.ZSubmonoidIsMulPointedOf", [cls 4]),  -- C0 + 957
+  (SP ⟶ SP, w!"\\operatorname{AddSubmonoidSupport}", w!"Leanify.Types.ZAddSubmonoidSupportOf", [cls 168]),  -- C0 + 958
+  (SP ⟶ SP, w!"\\operatorname{SubmonoidMulSupport}", w!"Leanify.Types.ZSubmonoidMulSupportOf", [cls 4]),  -- C0 + 959
+  (SP ⟶ SP, w!"\\operatorname{Commensurator}", w!"Leanify.Types.ZCommensuratorOf", [cls 4]),  -- C0 + 960
+  (MAT ⟶ .prop, w!"\\operatorname{Matrix.specialUnitaryGroup}", w!"Leanify.Types.ZMatrixSpecialUnitaryOf", [cls 11, cls 93, cls 182 Q, cls 183 Q])]  -- C0 + 961
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -6400,6 +6614,26 @@ def kindMods : List Modifier := [
   kindNum phrase!"with only trivial solutions of the Fermat equation of exponent $v$" (.app (.constAt (C0 + 5) [P]) (.loc 1))
     "of a commutative ring and a number `n`: every solution of `a ^ n + b ^ n = c ^ n` with nonzero terms is a multiple of a solution in units (Mathlib `FermatLastTheoremWith'`)"
 ]
+def nounsZ1 : List Noun := [
+  { sing := phrase!"filter", plural := phrase!"filters", ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 750) a,
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (SP ⟶ .prop) (fun _ => tt) fun _ => allT P fun x => app a x), needsArg := true,
+    doc := "on a type: a set of subsets that contains the whole type, every superset of a member and the intersection of two members (Mathlib `Filter X`, by its sets `F.sets`): `Let $\\mathcal{F}$ be a filter on $X$`" },
+  { sing := phrase!"ultrafilter", plural := phrase!"ultrafilters", ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 751) a,
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (SP ⟶ .prop) (fun _ => tt) fun _ => allT P fun x => app a x), needsArg := true,
+    doc := "on a type: a filter without the empty set that contains every subset or its complement, a maximal proper filter (Mathlib `Ultrafilter X`, by its sets)" },
+  relationNoun phrase!"entourage" phrase!"entourages" (k1 (C0 + 767)) "of a uniform space: a relation whose set of pairs is a member of the uniformity, the filter of the entourages (Mathlib `uniformity X`, `𝓤 X`)",
+  subsetNoun phrase!"additive subgroup" phrase!"additive subgroups" (k1 (C0 + 769)) "of an additive group: a subset that contains `0`, the sum of two of its elements and the negative of each (Mathlib `AddSubgroup G`)",
+  subsetNoun phrase!"submonoid" phrase!"submonoids" (k1 (C0 + 770)) "of a monoid: a subset that contains `1` and the product of two of its elements (Mathlib `Submonoid M`)",
+  subsetNoun phrase!"additive submonoid" phrase!"additive submonoids" (k1 (C0 + 771)) "of an additive monoid: a subset that contains `0` and the sum of two of its elements (Mathlib `AddSubmonoid M`)",
+  subsetNoun phrase!"left ore set" phrase!"left ore sets" (k1 (C0 + 786)) "of a subset of a monoid: a submonoid that satisfies the left Ore condition, so that fractions with denominators in it can be formed on the left (Mathlib `OreLocalization.OreSet`, some such structure)",
+  subsetNoun phrase!"cartan subalgebra" phrase!"cartan subalgebras" (kk1 (C0 + 787)) "of a subset of a Lie algebra over a commutative ring: a nilpotent Lie subalgebra that is its own normalizer (Mathlib `LieSubalgebra.IsCartanSubalgebra`)",
+  { sing := phrase!"cluster point", plural := phrase!"cluster points", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], (SP ⟶ .prop), close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT P (fun _ => tt) fun x => k2 (C0 + 812) a x),
+    doc := "of a filter on a topological space: a point every neighbourhood of which meets every member of the filter (Mathlib `ClusterPt x F`)" },
+  subsetNoun phrase!"left additive ore set" phrase!"left additive ore sets" (k1 (C0 + 935)) "of a subset of an additive monoid: an additive submonoid that satisfies the left Ore condition, so that differences with subtrahends in it can be formed on the left (Mathlib `AddOreLocalization.AddOreSet`, some such structure)",
+  subsetNoun phrase!"full lattice" phrase!"full lattices" (k1 (C0 + 936)) "of a real normed space: a discrete additive subgroup whose real span is the whole space (Mathlib `IsZLattice ℝ L` of a `Submodule ℤ E` with the discrete topology)"]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"level-one modular form", plural := phrase!"level-one modular forms", ty := (.tapp (.tcon (K0 + 145)) .real), pred := close (lamT (.tapp (.tcon (K0 + 145)) .real) (fun _ => tt) fun _ => tt),
@@ -6461,7 +6695,297 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-]
+] ++ nounsZ1
+def modsZ1 : List Modifier := [
+  { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
+    doc := "of a set of subsets of a type: a filter that does not contain the empty set (Mathlib `Filter.NeBot`)" },
+  { phrase := phrase!"countably generated", prenominal := true, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 753)),
+    doc := "of a set of subsets of a type: a filter generated by countably many sets (Mathlib `Filter.IsCountablyGenerated`)" },
+  { phrase := phrase!"stable under countable intersections", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 754)),
+    doc := "of a set of subsets of a type: a filter that contains the intersection of countably many members (Mathlib `CountableInterFilter`)" },
+  { phrase := phrase!"eventually equal to $v$ along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun g => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (app (kk (C0 + 755)) a) f g,
+    doc := "of two maps from a type `X` and a filter on `X`: the set of the points where they agree is a member of the filter (Mathlib `Filter.EventuallyEq`, `f =ᶠ[F] g`)" },
+  { phrase := phrase!"eventually at most $v$ along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT PQ (fun _ => tt) fun g => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (app (kk (C0 + 756)) a) f g,
+    doc := "of two maps from a type `X` to an ordered set and a filter on `X`: the set of the points where the first is at most the second is a member of the filter (Mathlib `Filter.EventuallyLE`, `f ≤ᶠ[F] g`)" },
+  { phrase := phrase!"eventually equal to $v$ along $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT SP (fun _ => tt) fun s => app2 (app (k (C0 + 757)) a) s t,
+    doc := "of two subsets of a type and a filter on it: the set of the points that lie in both or in neither is a member of the filter (Mathlib `Filter.EventuallyEqSet`, `s =ᶠ[F] t`)" },
+  { phrase := phrase!"eventually contained in $v$ along $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT SP (fun _ => tt) fun s => app2 (app (k (C0 + 758)) a) s t,
+    doc := "of two subsets of a type and a filter on it: the set of the points of the first that lie in the second is a member of the filter (Mathlib `Filter.EventuallySubset`, `s ⊆ᶠ[F] t`)" },
+  { phrase := phrase!"frequently met along $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT SP (fun _ => tt) fun s => app (app (k (C0 + 759)) a) s,
+    doc := "of a subset of a type and a filter on it: the subset meets every member of the filter, the points of the subset are frequent along it (Mathlib `Filter.Frequently (· ∈ s) F`, `∃ᶠ x in F, x ∈ s`)" },
+  { phrase := phrase!"based on $v$ over $v$", prenominal := false, ty := (SQ ⟶ .prop),
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun s => lamT SP (fun _ => tt) fun p => lamT (SQ ⟶ .prop) (fun _ => tt) fun a => app2 (app (kk (C0 + 768)) a) p s,
+    doc := "of a filter on `X`, a family `(s_i)_(i∈I)` of subsets of `X` and a subset `J` of `I`: a subset of `X` is a member of the filter exactly if it contains some `s_j` with `j ∈ J` (Mathlib `Filter.HasBasis F (· ∈ J) s`)" },
+  { phrase := phrase!"normal", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 782)),
+    doc := "of a subset of an additive group: an additive subgroup that is closed under conjugation, `g + h - g ∈ H` (Mathlib `AddSubgroup.Normal`)" },
+  { phrase := phrase!"finitely generated as an ideal", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 783)),
+    doc := "of a subset of a commutative ring: an ideal generated by finitely many elements (Mathlib `Ideal.FG`)" },
+  { phrase := phrase!"finitely generated as a submodule", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (kk1 (C0 + 784)),
+    doc := "of a subset of a module: a submodule spanned by finitely many elements (Mathlib `Submodule.FG`)" },
+  { phrase := phrase!"two-sided", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 785)),
+    doc := "of a subset of a ring: a left ideal that is also closed under multiplication from the right (Mathlib `Ideal.IsTwoSided`)" },
+  { phrase := phrase!"with an orthogonal projection", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 788)),
+    doc := "of a subset of an inner product space over the real or complex numbers: a subspace onto which every vector has an orthogonal projection, a nearest point with the difference orthogonal to it (Mathlib `Submodule.HasOrthogonalProjection`)" },
+  { phrase := phrase!"with localization $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun m => app (kk (C0 + 791)) m,
+    doc := "of a submonoid `M` of a commutative ring `R` and a commutative algebra `S` over `R` (named as the set of its elements): `S` is the localization of `R` at `M` (Mathlib `IsLocalization M S`)" },
+  { phrase := phrase!"eventually bounded above along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun u => app2 (kk (C0 + 795)) a u,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers) and a filter on `X`: some value bounds it from above on a member of the filter (Mathlib `Filter.IsBoundedUnder (· ≤ ·) F u`)" },
+  { phrase := phrase!"eventually bounded below along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun u => app2 (kk (C0 + 796)) a u,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers) and a filter on `X`: some value bounds it from below on a member of the filter (Mathlib `Filter.IsBoundedUnder (· ≥ ·) F u`)" },
+  { phrase := phrase!"cobounded above along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun u => app2 (kk (C0 + 797)) a u,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers) and a filter on `X`: some value lies below every bound from above of the map on a member of the filter (Mathlib `Filter.IsCoboundedUnder (· ≤ ·) F u`)" },
+  { phrase := phrase!"cobounded below along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun u => app2 (kk (C0 + 798)) a u,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers) and a filter on `X`: some value lies above every bound from below of the map on a member of the filter (Mathlib `Filter.IsCoboundedUnder (· ≥ ·) F u`)" },
+  { phrase := phrase!"maximized at $v$ along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun u => app (app2 (kk (C0 + 799)) a u) x0,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers), a point `a` of `X` and a filter on `X`: on a member of the filter its values are at most its value at `a` (Mathlib `IsMaxFilter u F a`)" },
+  { phrase := phrase!"minimized at $v$ along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun u => app (app2 (kk (C0 + 800)) a u) x0,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers), a point `a` of `X` and a filter on `X`: on a member of the filter its values are at least its value at `a` (Mathlib `IsMinFilter u F a`)" },
+  { phrase := phrase!"eventually bounded above along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app2 (k (C0 + 801)) a u,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers) and a filter on `X`: some value bounds it from above on a member of the filter (Mathlib `Filter.IsBoundedUnder (· ≤ ·) F u`)" },
+  { phrase := phrase!"eventually bounded below along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app2 (k (C0 + 802)) a u,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers) and a filter on `X`: some value bounds it from below on a member of the filter (Mathlib `Filter.IsBoundedUnder (· ≥ ·) F u`)" },
+  { phrase := phrase!"cobounded above along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app2 (k (C0 + 803)) a u,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers) and a filter on `X`: some value lies below every bound from above of the map on a member of the filter (Mathlib `Filter.IsCoboundedUnder (· ≤ ·) F u`)" },
+  { phrase := phrase!"cobounded below along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app2 (k (C0 + 804)) a u,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers) and a filter on `X`: some value lies above every bound from below of the map on a member of the filter (Mathlib `Filter.IsCoboundedUnder (· ≥ ·) F u`)" },
+  { phrase := phrase!"maximized at $v$ along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app (app2 (k (C0 + 805)) a u) x0,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers), a point `a` of `X` and a filter on `X`: on a member of the filter its values are at most its value at `a` (Mathlib `IsMaxFilter u F a`)" },
+  { phrase := phrase!"minimized at $v$ along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app (app2 (k (C0 + 806)) a u) x0,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers), a point `a` of `X` and a filter on `X`: on a member of the filter its values are at least its value at `a` (Mathlib `IsMinFilter u F a`)" },
+  { phrase := phrase!"eventually constant along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun u => app2 (kk (C0 + 807)) a u,
+    doc := "of a map from a type `X` and a filter on `X`: it is constant on a member of the filter (Mathlib `Filter.EventuallyConst u F`)" },
+  { phrase := phrase!"eventually bounded above", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 808)),
+    doc := "of a filter on an ordered set: some element bounds a member of it from above (Mathlib `Filter.IsBounded (· ≤ ·) F`)" },
+  { phrase := phrase!"eventually bounded below", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 809)),
+    doc := "of a filter on an ordered set: some element bounds a member of it from below (Mathlib `Filter.IsBounded (· ≥ ·) F`)" },
+  { phrase := phrase!"cobounded above", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 810)),
+    doc := "of a filter on an ordered set: some element lies on the other side of every bound of a member of it from above (Mathlib `Filter.IsCobounded (· ≤ ·) F`)" },
+  { phrase := phrase!"cobounded below", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 811)),
+    doc := "of a filter on an ordered set: some element lies on the other side of every bound of a member of it from below (Mathlib `Filter.IsCobounded (· ≥ ·) F`)" },
+  { phrase := phrase!"clustering at $v$ along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT Q (fun _ => tt) fun x => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun u => app (app2 (kk (C0 + 813)) a u) x,
+    doc := "of a map `u` from a type `I` to a topological space, a point `x` and a filter on `I`: `x` is a cluster point of the image filter of the filter under `u`, `u` comes back near `x` along it (Mathlib `MapClusterPt x F u`)" },
+  { phrase := phrase!"cauchy", prenominal := true, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 814)),
+    doc := "of a filter on a uniform space, such as a metric space: proper, and every entourage contains the product of a member with itself (Mathlib `Cauchy`)" },
+  { phrase := phrase!"measurably generated", prenominal := true, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 815)),
+    doc := "of a filter on a measurable space: every member contains a measurable member (Mathlib `Filter.IsMeasurablyGenerated`)" },
+  { phrase := phrase!"dominated by $v$ along $v$ up to the factor $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (P ⟶ .real) (fun _ => tt) fun g => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT .real (fun _ => tt) fun r => lamT (P ⟶ .real) (fun _ => tt) fun f => app2 (app2 (k (C0 + 822)) r a) f g,
+    doc := "of two real functions on a type `X`, a filter on `X` and a number `c`: `|f(x)| ≤ c |g(x)|` for the points `x` of a member of the filter (Mathlib `Asymptotics.IsBigOWith c F f g`)" },
+  { phrase := phrase!"uniformly convergent to $v$ along $v$", prenominal := false, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun f => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun u => app2 (app (lift (.constAt (C0 + 823) [P, Q, .par 2])) a) u f,
+    doc := "of a family `(f_i)_(i∈I)` of maps from `X` to a uniform space (such as a metric space or the real numbers), a map `f` and a filter on `I`: for every entourage `V`, eventually along the filter `(f(x), f_i(x)) ∈ V` for all `x` (Mathlib `TendstoUniformly`)" },
+  { phrase := phrase!"uniformly convergent to $v$ along $v$ on $v$", prenominal := false, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun f => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (SQ) (fun _ => tt) fun x0 => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun u => app (app2 (app (lift (.constAt (C0 + 824) [P, Q, .par 2])) a) u f) x0,
+    doc := "of a family `(f_i)_(i∈I)` of maps from `X` to a uniform space (such as a metric space or the real numbers), a map `f`, a filter on `I` and a subset `A` of `X`: uniform convergence on `A` (Mathlib `TendstoUniformlyOn`)" },
+  { phrase := phrase!"uniformly cauchy along $v$ on $v$", prenominal := false, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT SQ (fun _ => tt) fun s => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun u => app2 (app (lift (.constAt (C0 + 825) [P, Q, .par 2])) a) u s,
+    doc := "of a family `(f_i)_(i∈I)` of maps from `X` to a uniform space (or to the real numbers), a filter on `I` and a subset `A` of `X`: for every entourage `V`, eventually along the filter in both indices `(f_i(x), f_j(x)) ∈ V` for all `x ∈ A` (Mathlib `UniformCauchySeqOn`)" },
+  { phrase := phrase!"of finite index", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 847)),
+    doc := "of a subset of an additive group: an additive subgroup with finitely many cosets (Mathlib `AddSubgroup.FiniteIndex`)" },
+  { phrase := phrase!"characteristic", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 848)),
+    doc := "of a subset of a group: a subgroup that every automorphism of the group maps onto itself (Mathlib `Subgroup.Characteristic`)" },
+  { phrase := phrase!"characteristic", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 849)),
+    doc := "of a subset of an additive group: an additive subgroup that every automorphism of the group maps onto itself (Mathlib `AddSubgroup.Characteristic`)" },
+  { phrase := phrase!"commensurable to $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 850) s t,
+    doc := "of two subgroups of a group: their intersection has finite index in each (Mathlib `Subgroup.Commensurable`)" },
+  { phrase := phrase!"of finite index in $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 851) s t,
+    doc := "of two subgroups `H`, `K`: `H ∩ K` has finitely many cosets in `K` (Mathlib `Subgroup.IsFiniteRelIndex`)" },
+  { phrase := phrase!"of finite index in $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 852) s t,
+    doc := "of two additive subgroups `H`, `K`: `H ∩ K` has finitely many cosets in `K` (Mathlib `AddSubgroup.IsFiniteRelIndex`)" },
+  { phrase := phrase!"radical", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 853)),
+    doc := "of a subset of a commutative ring: an ideal that contains every element some power of which it contains, equal to its radical (Mathlib `Ideal.IsRadical`)" },
+  { phrase := phrase!"of finitely generated quotient", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (kk1 (C0 + 854)),
+    doc := "of a subset of a module over a ring: a submodule `N` of `M` with `M/N` finitely generated (Mathlib `Submodule.CoFG`)" },
+  { phrase := phrase!"congruent to $v$ modulo $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT SP (fun _ => tt) fun U => lamT P (fun _ => tt) fun x => app2 (app (kk (C0 + 855)) U) x y,
+    doc := "of two elements `x`, `y` of a module and a submodule `U`: `x - y ∈ U`, they have the same image in `M/U` (Mathlib `SModEq U x y`, `x ≡ y [SMOD U]`)" },
+  { phrase := phrase!"orthogonal to $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun v => lamT SP (fun _ => tt) fun u => k2 (C0 + 856) u v,
+    doc := "of two subspaces of a real inner product space: every vector of the one is orthogonal to every vector of the other (Mathlib `Submodule.IsOrtho`, `U ⟂ V`)" },
+  { phrase := phrase!"finitely generated as a subgroup", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 859)),
+    doc := "of a subset of a group: a subgroup generated by finitely many elements (Mathlib `Subgroup.FG`)" },
+  { phrase := phrase!"finitely generated as an additive subgroup", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 860)),
+    doc := "of a subset of an additive group: an additive subgroup generated by finitely many elements (Mathlib `AddSubgroup.FG`)" },
+  { phrase := phrase!"finitely generated as a submonoid", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 861)),
+    doc := "of a subset of a monoid: a submonoid generated by finitely many elements (Mathlib `Submonoid.FG`)" },
+  { phrase := phrase!"finitely generated as an additive submonoid", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 862)),
+    doc := "of a subset of an additive monoid: an additive submonoid generated by finitely many elements (Mathlib `AddSubmonoid.FG`)" },
+  { phrase := phrase!"finitely generated as a subalgebra", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (kk1 (C0 + 863)),
+    doc := "of a subset of an algebra over a commutative ring: a subalgebra generated by finitely many elements (Mathlib `Subalgebra.FG`)" },
+  { phrase := phrase!"of finite height", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 864)),
+    doc := "of a subset of a commutative ring: an ideal that is the whole ring or has finite height, the supremum of the lengths of chains of primes below the minimal primes over it (Mathlib `Ideal.FiniteHeight`)" },
+  { phrase := phrase!"totally bounded", prenominal := true, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 879)),
+    doc := "of a filter on a uniform space: for every entourage `V`, the `V`-neighbourhood of some finite set is a member (Mathlib `Filter.TotallyBounded`)" },
+  { phrase := phrase!"antitonely based on $v$", prenominal := false, ty := (SQ ⟶ .prop),
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun s => lamT (SQ ⟶ .prop) (fun _ => tt) fun a => app2 (kk (C0 + 880)) a s,
+    doc := "of a filter on `X` and a family `(s_i)_(i∈I)` of subsets of `X` indexed by a preordered set: the family is decreasing and a set is a member exactly if it contains some `s_i` (Mathlib `Filter.HasAntitoneBasis`)" },
+  { phrase := phrase!"unramified over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun s => app (kk (C0 + 885)) s,
+    doc := "of a subset `q` of a commutative algebra `A` over a commutative ring `R`, said with `R`: `q` is a prime ideal and the localization of `A` at `q` is formally unramified over `R` (Mathlib `Algebra.IsUnramifiedAt R q`)" },
+  { phrase := phrase!"quasi-finite over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun s => app (kk (C0 + 886)) s,
+    doc := "of a subset `q` of a commutative algebra `A` over a commutative ring `R`, said with `R`: `q` is a prime ideal and the localization of `A` at `q` is quasi-finite over `R` (Mathlib `Algebra.QuasiFiniteAt R q`)" },
+  { phrase := phrase!"primary", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 901)),
+    doc := "of a subset of a commutative ring: a proper ideal that contains `x` or a power of `y` whenever it contains `x y` (Mathlib `Ideal.IsPrimary`)" },
+  { phrase := phrase!"primary as a submodule", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (kk1 (C0 + 902)),
+    doc := "of a subset of a module over a commutative ring: a proper submodule `N` such that a scalar `r` either kills the quotient `M/N` after some power or acts injectively on it (Mathlib `Submodule.IsPrimary`)" },
+  { phrase := phrase!"fully invariant", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (kk1 (C0 + 903)),
+    doc := "of a subset of a module over a ring: a submodule that every linear map of the module to itself maps into itself (Mathlib `Submodule.IsFullyInvariant`)" },
+  { phrase := phrase!"finitely normally generated", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 904)),
+    doc := "of a subset of a group: a subgroup that is the normal closure of a finite set (Mathlib `Subgroup.IsFinitelyNormallyGenerated`)" },
+  { phrase := phrase!"finitely normally generated", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 905)),
+    doc := "of a subset of an additive group: an additive subgroup that is the normal closure of a finite set (Mathlib `AddSubgroup.IsFinitelyNormallyGenerated`)" },
+  { phrase := phrase!"commensurable to $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => k2 (C0 + 906) s t,
+    doc := "of two additive subgroups of an additive group: their intersection has finite index in each (Mathlib `AddSubgroup.Commensurable`)" },
+  { phrase := phrase!"eisenstein at $v$", prenominal := false, ty := POL,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT POL (fun _ => tt) fun f => k2 (C0 + 908) f s,
+    doc := "of a polynomial over a commutative ring and an ideal `P`: its leading coefficient is not in `P`, its other coefficients are, and its constant coefficient is not in `P^2` (Mathlib `Polynomial.IsEisensteinAt f P`)" },
+  { phrase := phrase!"weakly eisenstein at $v$", prenominal := false, ty := POL,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT POL (fun _ => tt) fun f => k2 (C0 + 909) f s,
+    doc := "of a polynomial over a commutative ring and an ideal `P`: its coefficients other than the leading one are in `P` (Mathlib `Polynomial.IsWeaklyEisensteinAt f P`)" },
+  { phrase := phrase!"lies over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SQ (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => kk2 (C0 + 911) s t,
+    doc := "of an ideal `P` of a commutative algebra `B` over a commutative ring `A` and an ideal `p` of `A`: `p` is the ideal of `A` under `P`, the elements whose image lies in `P` (Mathlib `Ideal.LiesOver P p`)" },
+  { phrase := phrase!"with a subsingleton member", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 913)),
+    doc := "of a filter on a type: one of its members has at most one element (Mathlib `Filter.Subsingleton`)" },
+  { phrase := phrase!"extremized at $v$ along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (PQ) (fun _ => tt) fun u => app (app2 (kk (C0 + 915)) a u) x0,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers), a point `a` of `X` and a filter on `X`: it attains a maximum or a minimum at `a` along the filter (Mathlib `IsExtrFilter u F a`)" },
+  { phrase := phrase!"extremized at $v$ along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app (app2 (k (C0 + 916)) a u) x0,
+    doc := "of a map from a type `X` to an ordered set (or to the real numbers), a point `a` of `X` and a filter on `X`: it attains a maximum or a minimum at `a` along the filter (Mathlib `IsExtrFilter u F a`)" },
+  { phrase := phrase!"eventually bounded in absolute value along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app2 (k (C0 + 917)) a u,
+    doc := "of a real function on a type `X` and a filter on `X`: `|f(x)| ≤ C` for some `C` and the points `x` of a member of the filter, `f = O(1)` (Mathlib `Filter.BoundedAtFilter F f`)" },
+  { phrase := phrase!"convergent to zero along $v$", prenominal := false, ty := P ⟶ .real,
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun u => app2 (k (C0 + 918)) a u,
+    doc := "of a real function on a type `X` and a filter on `X`: it tends to `0` along the filter (Mathlib `Filter.ZeroAtFilter F f`)" },
+  { phrase := phrase!"countably based on $v$ over $v$", prenominal := false, ty := (SQ ⟶ .prop),
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun s => lamT SP (fun _ => tt) fun p => lamT (SQ ⟶ .prop) (fun _ => tt) fun a => app2 (app (kk (C0 + 919)) a) p s,
+    doc := "of a filter on `X`, a family `(s_i)_(i∈I)` of subsets of `X` and a countable subset `J` of `I`: a subset of `X` is a member of the filter exactly if it contains some `s_j` with `j ∈ J`, and `J` is countable (Mathlib `Filter.HasCountableBasis F (· ∈ J) s`)" },
+  { phrase := phrase!"locally uniformly convergent to $v$ along $v$", prenominal := false, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun f => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun u => app2 (app (lift (.constAt (C0 + 920) [P, Q, .par 2])) a) u f,
+    doc := "of a family `(f_i)_(i∈I)` of maps from a topological space `X` to a uniform space (or to the real numbers), a map `f` and a filter on `I`: every point has a neighbourhood on which the family converges to `f` uniformly (Mathlib `TendstoLocallyUniformly`)" },
+  { phrase := phrase!"locally uniformly convergent to $v$ along $v$ on $v$", prenominal := false, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT (Q ⟶ .par 2) (fun _ => tt) fun f => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (SQ) (fun _ => tt) fun x0 => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun u => app (app2 (app (lift (.constAt (C0 + 921) [P, Q, .par 2])) a) u f) x0,
+    doc := "of a family `(f_i)_(i∈I)` of maps from a topological space `X` to a uniform space (or to the real numbers), a map `f`, a filter on `I` and a subset `A` of `X`: every point of `A` has a neighbourhood within `A` on which the family converges to `f` uniformly (Mathlib `TendstoLocallyUniformlyOn`)" },
+  { phrase := phrase!"topologically complementary to $v$", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) fun t => lamT SP (fun _ => tt) fun s => kk2 (C0 + 922) s t,
+    doc := "of two submodules of a topological module over a ring: they are complements and the projections of the direct sum onto them are continuous, the sum map `K × L → M` is a homeomorphism (Mathlib `Submodule.IsTopCompl`)" },
+  { phrase := phrase!"topologically complemented", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (kk1 (C0 + 923)),
+    doc := "of a submodule of a topological module over a ring: there is a continuous linear projection onto it, so that it has a closed complement (Mathlib `Submodule.ClosedComplemented`)" },
+  { phrase := phrase!"localizing at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT SP (fun _ => tt) fun s => lamT PQ (fun _ => tt) fun f => kk2 (C0 + 934) s f,
+    doc := "of a map `f` between commutative monoids and a submonoid `S` of its domain: `f` is a localization map at `S`: a homomorphism that sends `S` to units, every element of the target is `f(x) f(s)⁻¹` with `s ∈ S`, and `f(x) = f(y)` exactly if `c x = c y` for some `c ∈ S` (Mathlib `Submonoid.IsLocalizationMap S f`)" },
+  { phrase := phrase!"unitary", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) fun a => app (kk (C0 + 938)) a,
+    doc := "of a square matrix over a commutative star ring: `A⋆ A = A A⋆ = 1`, an element of the unitary group (Mathlib `Matrix.unitaryGroup`)" }]
+def modsZ2 : List Modifier := [
+  { phrase := phrase!"finite at $v$", prenominal := false, ty := (cls (K0 + 19)),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (cls (K0 + 19)) (fun _ => tt) fun m => k2 (C0 + 939) m a,
+    doc := "of a measure on a measurable space and a filter on it: some member of the filter has finite measure (Mathlib `MeasureTheory.Measure.FiniteAtFilter`)" },
+  { phrase := phrase!"almost-everywhere covering along $v$ for $v$", prenominal := false, ty := (P ⟶ SQ),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (cls (K0 + 19) Q) (fun _ => tt) fun m => lamT (P ⟶ SQ) (fun _ => tt) fun s => app2 (app (kk (C0 + 940)) m) a s,
+    doc := "of a family `(s_i)_(i∈I)` of subsets of a measurable space, a filter on `I` and a measure: eventually along the filter the members are measurable, and almost every point lies in them eventually (Mathlib `MeasureTheory.AECover μ F s`)" },
+  { phrase := phrase!"integrable along $v$ for $v$", prenominal := false, ty := (P ⟶ .real),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (cls (K0 + 19)) (fun _ => tt) fun m => lamT (P ⟶ .real) (fun _ => tt) fun f => app (k2 (C0 + 941) m a) f,
+    doc := "of a real function on a measurable space, a filter on it and a measure: the function is integrable on some member of the filter (Mathlib `MeasureTheory.IntegrableAtFilter f F μ`)" },
+  { phrase := phrase!"strongly measurable along $v$ for $v$", prenominal := false, ty := (P ⟶ .real),
+    pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (cls (K0 + 19)) (fun _ => tt) fun m => lamT (P ⟶ .real) (fun _ => tt) fun f => app (k2 (C0 + 942) m a) f,
+    doc := "of a real function on a measurable space, a filter on it and a measure: the function is almost everywhere strongly measurable on some member of the filter (Mathlib `StronglyMeasurableAtFilter f F μ`)" },
+  { phrase := phrase!"convergent in measure to $v$ along $v$ for $v$", prenominal := false, ty := (P ⟶ Q ⟶ .real),
+    pred := close <| lamT (Q ⟶ .real) (fun _ => tt) fun f => lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT (cls (K0 + 19) Q) (fun _ => tt) fun m => lamT (P ⟶ Q ⟶ .real) (fun _ => tt) fun u => app2 (app2 (kk (C0 + 943)) m a) u f,
+    doc := "of a family `(f_i)_(i∈I)` of real functions on a measurable space, a real function `f`, a filter on `I` and a measure: for every `ε > 0` the measure of the set where `|f_i - f| ≥ ε` tends to `0` along the filter (Mathlib `MeasureTheory.TendstoInMeasure μ f F g`)" },
+  { phrase := phrase!"adically complete on $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun i => app (kk (C0 + 944)) i,
+    doc := "of an ideal `I` of a commutative ring `R` and a module `M` over `R` (named as the set of its elements): `M` is complete in the `I`-adic topology: Hausdorff, and every sequence that is Cauchy for the powers of `I` converges (Mathlib `IsAdicComplete I M`)" },
+  { phrase := phrase!"adically separated on $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun i => app (kk (C0 + 945)) i,
+    doc := "of an ideal `I` of a commutative ring `R` and a module `M` over `R` (named as the set of its elements): `M` is Hausdorff in the `I`-adic topology: the intersection of the submodules `I^n M` is `0` (Mathlib `IsHausdorff I M`)" },
+  { phrase := phrase!"adically precomplete on $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun i => app (kk (C0 + 946)) i,
+    doc := "of an ideal `I` of a commutative ring `R` and a module `M` over `R` (named as the set of its elements): every sequence of `M` that is Cauchy for the powers of `I` has a limit in the `I`-adic topology (Mathlib `IsPrecomplete I M`)" },
+  { phrase := phrase!"with prime localization $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun i => app (kk (C0 + 947)) i,
+    doc := "of a prime ideal `P` of a commutative ring `R` and a commutative algebra `S` over `R` (named as the set of its elements): `S` is the localization of `R` at `P`, at the complement of `P` (Mathlib `IsLocalization.AtPrime S P`)" },
+  { phrase := phrase!"associated to $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun i => app (kk (C0 + 948)) i,
+    doc := "of an ideal `P` of a commutative ring `R` and a module `M` over `R` (named as the set of its elements): `P` is a prime ideal that is the annihilator of some element of `M`, an associated prime of `M` (Mathlib `IsAssociatedPrime P M`; the set of them is `associatedPrimes R M`)" },
+  { phrase := phrase!"prime as an ideal", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 949)),
+    doc := "of a subset of a commutative ring: a prime ideal (Mathlib `Ideal.IsPrime`; the noun `prime ideal` says it too)" },
+  { phrase := phrase!"ring-subgroups-basic", prenominal := false, ty := (P ⟶ SQ),
+    pred := close <| lamT (P ⟶ SQ) (fun _ => tt) fun s => app (kk (C0 + 951)) s,
+    doc := "of a family `(B_i)_(i∈I)` of subsets of a ring: additive subgroups that form a basis of neighbourhoods of `0` for a ring topology: any two contain a third, each contains the product of one with itself, and each is reached from one by left and right multiplication by any element (Mathlib `RingSubgroupsBasis`)" },
+  { phrase := phrase!"local as an ideal", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 955)),
+    doc := "of a subset of a commutative ring: an ideal whose Jacobson radical is a maximal ideal (Mathlib `Ideal.IsLocal`)" },
+  { phrase := phrase!"pointed", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 956)),
+    doc := "of an additive submonoid `S` of an additive group: `x ∈ S` and `-x ∈ S` only for `x = 0` (Mathlib `AddSubmonoid.IsPointed`)" },
+  { phrase := phrase!"pointed", prenominal := true, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 957)),
+    doc := "of a submonoid `S` of a group: `x ∈ S` and `x⁻¹ ∈ S` only for `x = 1` (Mathlib `Submonoid.IsMulPointed`)" },
+  { phrase := phrase!"special unitary", prenominal := false, ty := MAT,
+    pred := close <| lamT MAT (fun _ => tt) fun a => app (kk (C0 + 961)) a,
+    doc := "of a square matrix over a commutative star ring: unitary with determinant `1` (Mathlib `Matrix.specialUnitaryGroup`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"lindelöf", prenominal := true, ty := SP,
@@ -7311,7 +7835,225 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-]
+] ++ modsZ1 ++ modsZ2
+def notionsZ1 : List Notion := [
+  { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
+    doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
+  { name := phrase!"preimage filter of $v$ under $v$", ty := (SQ ⟶ .prop) ⟶ PQ ⟶ (SP ⟶ .prop), value := close <| lamT (SQ ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 761)) f a,
+    doc := "of a filter `G` on `Y` under a map `f` from `X` to `Y`: the filter of the subsets of `X` that contain the preimage of a member of `G` (Mathlib `Filter.comap f G`; of a set of subsets that is no filter, that of the filter of all subsets)" },
+  { name := phrase!"at-bottom filter of $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 762) [P]),
+    doc := "of an ordered set: the filter of the subsets that contain all the elements below some element, the limit at the bottom of the order (Mathlib `Filter.atBot`)" },
+  { name := phrase!"cofinite filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 763) [P]),
+    doc := "of a type: the filter of the subsets with a finite complement (Mathlib `Filter.cofinite`)" },
+  { name := phrase!"cocompact filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 764) [P]),
+    doc := "of a topological space: the filter generated by the complements of the compact subsets (Mathlib `Filter.cocompact`)" },
+  { name := phrase!"cobounded filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 765) [P]),
+    doc := "of a metric space: the filter of the complements of the bounded subsets (Mathlib `Bornology.cobounded`, of the bornology of the metric)" },
+  { name := phrase!"neighbourhood filter of $v$", ty := SP ⟶ (SP ⟶ .prop), value := .constAt (C0 + 766) [P],
+    doc := "of a subset of a topological space: the filter of the sets that contain an open set containing it, its neighbourhoods (Mathlib `nhdsSet`, `𝓝ˢ s`)" },
+  { name := phrase!"additive subgroup generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 772) [P],
+    doc := "by a subset of an additive group: the least additive subgroup that contains it, as a set (Mathlib `AddSubgroup.closure`)" },
+  { name := phrase!"additive subgroup generated by $v$", ty := P ⟶ SP, value := .constAt (C0 + 773) [P],
+    doc := "by an element of an additive group: its integer multiples, as a set (Mathlib `AddSubgroup.zmultiples`)" },
+  { name := phrase!"submonoid generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 774) [P],
+    doc := "by a subset of a monoid: the least submonoid that contains it, as a set (Mathlib `Submonoid.closure`)" },
+  { name := phrase!"additive submonoid generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 775) [P],
+    doc := "by a subset of an additive monoid: the least additive submonoid that contains it, as a set (Mathlib `AddSubmonoid.closure`)" },
+  { name := phrase!"subalgebra generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 776) [P, Q],
+    doc := "by a subset of an algebra over a commutative ring: the least subalgebra that contains it, as a set (Mathlib `Algebra.adjoin`)" },
+  { name := phrase!"intermediate field generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 777) [P, Q],
+    doc := "by a subset of a field extension `E` of `F`: the least subfield of `E` that contains `F` and the subset, `F(S)`, as a set (Mathlib `IntermediateField.adjoin F S`)" },
+  { name := phrase!"submonoid of nonzerodivisors of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 778) [P]),
+    doc := "of a monoid with zero, such as a commutative ring: the elements `x` with `y x = 0 → y = 0` for every `y`, as a set (Mathlib `nonZeroDivisors`)" },
+  { name := phrase!"unique maximal ideal of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 779) [P]),
+    doc := "of a local commutative ring: its ideal of the non-units, as a set (Mathlib `IsLocalRing.maximalIdeal`)" },
+  { name := phrase!"unitary submonoid of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 780) [P]),
+    doc := "of a ring with a star operation: its elements `U` with `U⋆ U = U U⋆ = 1`, as a set (Mathlib `unitary`)" },
+  { name := phrase!"selfadjoint part of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 781) [P]),
+    doc := "of a star ring: its elements `x` with `x⋆ = x`, as a set (Mathlib `selfAdjoint`, which needs only an additive group with a star operation)" },
+  { name := phrase!"additive subgroup of selfadjoint elements of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 781) [P]),
+    doc := "of a star ring: its elements `x` with `x⋆ = x`, as a set (Mathlib `selfAdjoint`, which needs only an additive group with a star operation)" },
+  { name := phrase!"index of $v$ in $v$", ty := SP ⟶ SP ⟶ .real, value := close <| lamT SP (fun _ => tt) fun h => lamT SP (fun _ => tt) fun g => k2 (C0 + 789) g h,
+    doc := "of an additive subgroup `H` in an additive subgroup `K` of an additive group, or in the whole group: the number of cosets of `H ∩ K` in `K`, `0` where it is infinite (Mathlib `AddSubgroup.relIndex`, in the whole group `AddSubgroup.index`); of a subset that is no additive subgroup, the additive subgroup it generates" },
+  { name := phrase!"extension of $v$ along $v$", ty := SP ⟶ PQ ⟶ SQ, value := close <| lamT SP (fun _ => tt) fun s => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 790)) f s,
+    doc := "of an ideal `I` of a commutative ring `R` along a ring homomorphism `f` from `R` to `S`: the ideal of `S` generated by `f(I)`, as a set (Mathlib `Ideal.map f I`); where `f` is no ring homomorphism, the ideal generated by `f(I)`, and of a subset that is no ideal, the ideal it generates" },
+  { name := phrase!"restriction of $v$ to $v$", ty := PQ ⟶ SP ⟶ PQ, value := close <| lamT PQ (fun _ => tt) fun f => lamT SP (fun _ => tt) fun s => app2 (kk (C0 + 792)) s f,
+    doc := "of a map from `X` to `Y` to a subset `A` of `X`: the map on `A` with the same values (Mathlib `Set.domRestrict A f`, a map on the subtype `↥A`); a map on `X` here, whose values off `A` are those of `f`, so statements about it are made at the points of `A`" },
+  { name := phrase!"restriction of $v$ to $v$", ty := RP ⟶ SP ⟶ RP, value := close <| lamT RP (fun _ => tt) fun r => lamT SP (fun _ => tt) fun s => app2 (k (C0 + 793)) r s,
+    doc := "of a relation on a type to a subset `A`: the relation between the elements of `A` (Mathlib `Subrel r A`, a relation on the subtype `↥A`); here a relation on the type that holds only between elements of `A`" },
+  { name := phrase!"induced subgraph of $v$ on $v$", ty := GR ⟶ SP ⟶ GR, value := .constAt (C0 + 794) [P],
+    doc := "of a simple graph and a set `A` of its vertices: the edges of the graph between vertices of `A` (Mathlib `G.induce A`, a graph on the subtype `↥A`); here a graph on all the vertices, without edges at the vertices off `A` (Mathlib `(G.induce A).spanningCoe`)" },
+  { name := phrase!"filter generated by $v$", ty := (SP ⟶ .prop) ⟶ (SP ⟶ .prop), value := .constAt (C0 + 816) [P],
+    doc := "of a set of subsets of a type: the least filter that contains its members, the sets that contain a finite intersection of members (Mathlib `Filter.generate`)" },
+  { name := phrase!"codiscrete filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 817) [P]),
+    doc := "of a topological space: the filter of the subsets whose complement is discrete and closed, the codiscrete sets (Mathlib `Filter.codiscrete`)" },
+  { name := phrase!"codiscrete filter within $v$", ty := SP ⟶ (SP ⟶ .prop), value := .constAt (C0 + 818) [P],
+    doc := "of a subset `U` of a topological space: the filter of the subsets that contain all points of `U` but a set without accumulation points in `U` (Mathlib `Filter.codiscreteWithin U`)" },
+  { name := phrase!"neighbourhood filter of $v$ within $v$", ty := SP ⟶ SP ⟶ (SP ⟶ .prop), value := .constAt (C0 + 819) [P],
+    doc := "of two subsets `A`, `B` of a topological space: the neighbourhood filter of `A` restricted to `B`, the filter of the sets that contain the intersection of `B` with a neighbourhood of `A` (Mathlib `nhdsSetWithin A B`)" },
+  { name := phrase!"kernel of $v$", ty := (SP ⟶ .prop) ⟶ SP, value := .constAt (C0 + 820) [P],
+    doc := "of a filter on a type: the intersection of its members (Mathlib `Filter.ker`; of a set of subsets that is no filter, the empty set)" },
+  { name := phrase!"small-sets filter of $v$", ty := (SP ⟶ .prop) ⟶ ((SP ⟶ .prop) ⟶ .prop), value := .constAt (C0 + 821) [P],
+    doc := "of a filter on a type: the filter on the sets of subsets of the type whose members contain all subsets of some member of the filter (Mathlib `Filter.smallSets`; of a set of subsets that is no filter, that of the filter of all subsets)" },
+  { name := phrase!"subring generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 826) [P],
+    doc := "by a subset of a ring: the least subring that contains it, as a set (Mathlib `Subring.closure`)" },
+  { name := phrase!"subsemiring generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 827) [P],
+    doc := "by a subset of a semiring: the least subsemiring that contains it, as a set (Mathlib `Subsemiring.closure`)" },
+  { name := phrase!"subfield generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 828) [P],
+    doc := "by a subset of a field: the least subfield that contains it, as a set (Mathlib `Subfield.closure`)" },
+  { name := phrase!"subsemigroup generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 829) [P],
+    doc := "by a subset of a semigroup: the least subsemigroup that contains it, as a set (Mathlib `Subsemigroup.closure`)" },
+  { name := phrase!"additive subsemigroup generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 830) [P],
+    doc := "by a subset of an additive semigroup: the least additive subsemigroup that contains it, as a set (Mathlib `AddSubsemigroup.closure`)" },
+  { name := phrase!"nonunital subring generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 831) [P],
+    doc := "by a subset of a non-unital ring: the least nonunital subring that contains it, as a set (Mathlib `NonUnitalSubring.closure`)" },
+  { name := phrase!"nonunital subsemiring generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 832) [P],
+    doc := "by a subset of a non-unital semiring: the least nonunital subsemiring that contains it, as a set (Mathlib `NonUnitalSubsemiring.closure`)" },
+  { name := phrase!"normal closure of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 833) [P],
+    doc := "by a subset of a group: the least normal closure of $v$ that contains it, as a set (Mathlib `Subgroup.normalClosure`)" },
+  { name := phrase!"lie subalgebra generated by $v$", ty := SP ⟶ SP, value := .constAt (C0 + 834) [P, Q],
+    doc := "by a subset of a Lie algebra over a commutative ring: the least lie subalgebra that contains it, as a set (Mathlib `LieSubalgebra.lieSpan`)" },
+  { name := phrase!"additive submonoid generated by $v$", ty := P ⟶ SP, value := .constAt (C0 + 835) [P],
+    doc := "by an element of an additive monoid: its natural multiples, as a set (Mathlib `AddSubmonoid.multiples`)" },
+  { name := phrase!"submonoid of units of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 836) [P]),
+    doc := "of a monoid: its elements with an inverse, as a set (Mathlib `IsUnit.submonoid`)" },
+  { name := phrase!"additive centre of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 837) [P]),
+    doc := "of an additive group: its elements `z` with `z + g = g + z` for every `g`, as a set (Mathlib `AddSubgroup.center`)" },
+  { name := phrase!"nilradical of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 838) [P]),
+    doc := "of a commutative ring: its nilpotent elements, as a set (Mathlib `nilradical`)" },
+  { name := phrase!"jacobson radical of the ring $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 839) [P]),
+    doc := "of a ring: the intersection of its maximal left ideals, as a set (Mathlib `Ring.jacobson`)" },
+  { name := phrase!"skewadjoint part of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 840) [P]),
+    doc := "of a star ring: its elements `x` with `x⋆ = -x`, as a set (Mathlib `skewAdjoint`, which needs only an additive abelian group with a star operation)" },
+  { name := phrase!"$v$th term of the upper central series of $v$", ty := .real ⟶ SP ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => app (k (C0 + 841)) n,
+    doc := "of a natural number `n` and a group: the `n`th term of its upper central series, `Z_0 = 1` and `Z_(n+1)/Z_n` the centre of `G/Z_n`, as a set (Mathlib `Subgroup.upperCentralSeries`; at a real number, at its floor)" },
+  { name := phrase!"normalizer of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 842) [P],
+    doc := "of a subset of an additive group: the elements `g` with `g + h - g ∈ S ↔ h ∈ S` for every `h`, as a set (Mathlib `AddSubgroup.normalizer`)" },
+  { name := phrase!"centralizer of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 843) [P],
+    doc := "of a subset of an additive group: the elements that commute with each of its elements, `g + s = s + g`, as a set (Mathlib `AddSubgroup.centralizer`)" },
+  { name := phrase!"fixing subgroup of $v$", ty := SP ⟶ SQ, value := .constAt (C0 + 844) [P, Q],
+    doc := "of a subset `A` of a set with an action of a group `G`: the elements of `G` that fix every point of `A`, as a set (Mathlib `fixingSubgroup G A`)" },
+  { name := phrase!"fixing subgroup of $v$", ty := SP ⟶ SQ, value := .constAt (C0 + 845) [P, Q],
+    doc := "of a subset `A` of a set with an action of an additive group `G`: the elements of `G` that fix every point of `A`, as a set (Mathlib `fixingAddSubgroup G A`)" },
+  { name := phrase!"stabilizer of $v$", ty := P ⟶ SQ, value := .constAt (C0 + 846) [P, Q],
+    doc := "of a point `x` of a set with an action of an additive group `G`: the elements `g` of `G` with `g +ᵥ x = x`, as a set (Mathlib `AddAction.stabilizer G x`)" },
+  { name := phrase!"span rank of $v$", ty := SP ⟶ .real, value := .constAt (C0 + 857) [P, Q],
+    doc := "of a submodule of a module over a ring: the least number of elements that span it, `0` where no finite set does (Mathlib `Submodule.spanFinrank`); of a subset that is no submodule, that of its span" },
+  { name := phrase!"annihilator of $v$", ty := SP ⟶ SQ, value := .constAt (C0 + 858) [P, Q],
+    doc := "of a submodule `N` of a module over a commutative ring `R`, or of the whole module: the elements `r` of `R` with `r • n = 0` for every `n ∈ N`, as a set (Mathlib `Submodule.annihilator`, of the whole module `Module.annihilator`); of a subset that is no submodule, that of its span" },
+  { name := phrase!"torsion subgroup of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 865) [P]),
+    doc := "of an additive abelian group: its elements of finite additive order, as a set (Mathlib `AddCommGroup.torsion`)" },
+  { name := phrase!"additive submonoid of additive units of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 866) [P]),
+    doc := "of an additive monoid: its elements with a negative, as a set (Mathlib `IsAddUnit.addSubmonoid`)" },
+  { name := phrase!"submonoid of left nonzerodivisors of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 867) [P]),
+    doc := "of a monoid with zero, such as a ring: the elements `x` with `x y = 0 → y = 0` for every `y`, as a set (Mathlib `nonZeroDivisorsLeft`)" },
+  { name := phrase!"submonoid of right nonzerodivisors of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 868) [P]),
+    doc := "of a monoid with zero, such as a ring: the elements `x` with `y x = 0 → y = 0` for every `y`, as a set (Mathlib `nonZeroDivisorsRight`)" },
+  { name := phrase!"$v$th term of the derived series of $v$", ty := .real ⟶ SP ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => app (k (C0 + 869)) n,
+    doc := "of a natural number `n` and a group: the `n`th term of its derived series, `G^(0) = G` and `G^(n+1)` the commutator subgroup of `G^(n)`, as a set (Mathlib `derivedSeries`; at a real number, at its floor)" },
+  { name := phrase!"$v$th term of the lower central series of $v$", ty := .real ⟶ SP ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun s => app2 (k (C0 + 870)) s n,
+    doc := "of a natural number `n` and a subgroup `S` of a group, or the whole group: the `n`th term of the lower central series of `S` computed in the group, `S_0 = S` and `S_(n+1) = ⁅S_n, S⁆`, as a set (Mathlib `Subgroup.lowerCentralSeries`; at a real number, at its floor; of a subset that is no subgroup, of the subgroup it generates)" },
+  { name := phrase!"$v$th term of the lower central series of $v$", ty := .real ⟶ SP ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun s => app2 (k (C0 + 871)) s n,
+    doc := "of a natural number `n` and an additive subgroup `S` of an additive group, or the whole group: the `n`th term of the lower central series of `S` computed in the group, `S_0 = S` and `S_(n+1) = ⁅S_n, S⁆`, as a set (Mathlib `AddSubgroup.lowerCentralSeries`; at a real number, at its floor; of a subset that is no subgroup, of the subgroup it generates)" },
+  { name := phrase!"normal closure of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 872) [P],
+    doc := "by a subset of an additive group: the least normal closure of $v$ that contains it, as a set (Mathlib `AddSubgroup.normalClosure`)" },
+  { name := phrase!"relative separable closure of $v$ in $v$", ty := SQ ⟶ SP ⟶ SP, value := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 873) [P, Q]),
+    doc := "of a field `F` in a field extension `E` of it: the elements of `E` that are separable over `F`, an intermediate field, as a set (Mathlib `separableClosure F E`)" },
+  { name := phrase!"relative algebraic closure of $v$ in $v$", ty := SQ ⟶ SP ⟶ SP, value := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 874) [P, Q]),
+    doc := "of a field `F` in a field extension `E` of it: the elements of `E` that are algebraic over `F`, an intermediate field, as a set (Mathlib `algebraicClosure F E`)" },
+  { name := phrase!"integral closure of $v$ in $v$", ty := SQ ⟶ SP ⟶ SP, value := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 875) [P, Q]),
+    doc := "of a commutative ring `R` in a commutative algebra `A` over it: the elements of `A` that are roots of monic polynomials over `R`, a subalgebra, as a set (Mathlib `integralClosure R A`)" },
+  { name := phrase!"jacobson radical of the module $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 876) [P, Q]),
+    doc := "of a module over a ring: the intersection of its maximal submodules, as a set (Mathlib `Module.jacobson`)" },
+  { name := phrase!"coclosed-compact filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 877) [P]),
+    doc := "of a topological space: the filter generated by the complements of the closed compact subsets (Mathlib `Filter.coclosedCompact`)" },
+  { name := phrase!"residual filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 878) [P]),
+    doc := "of a topological space: the filter of the sets that contain a countable intersection of dense open sets, the residual sets (Mathlib `residual`)" },
+  { name := phrase!"limit superior of $v$ along $v$ over $v$", ty := (P ⟶ .real) ⟶ (SP ⟶ .prop) ⟶ SP ⟶ .real, value := .constAt (C0 + 881) [P],
+    doc := "of a real function `f` on a type, a filter on the type and a subset `A`: the infimum of the numbers `a` with `f(x) ≤ a` for the points `x` of `A` in a member of the filter (Mathlib `Filter.blimsup f F (· ∈ A)`, in the conditionally complete lattice of the real numbers, where the empty set has the infimum and supremum `0`; of a set of subsets that is no filter, that of the filter of all subsets)" },
+  { name := phrase!"limit inferior of $v$ along $v$ over $v$", ty := (P ⟶ .real) ⟶ (SP ⟶ .prop) ⟶ SP ⟶ .real, value := .constAt (C0 + 882) [P],
+    doc := "of a real function `f` on a type, a filter on the type and a subset `A`: the supremum of the numbers `a` with `a ≤ f(x)` for the points `x` of `A` in a member of the filter (Mathlib `Filter.bliminf f F (· ∈ A)`, in the conditionally complete lattice of the real numbers, where the empty set has the infimum and supremum `0`; of a set of subsets that is no filter, that of the filter of all subsets)" },
+  { name := phrase!"limit superior of $v$", ty := (SP ⟶ .prop) ⟶ P, value := .constAt (C0 + 883) [P],
+    doc := "of a filter on a conditionally complete lattice: the infimum of the elements `a` such that the elements at most `a` form a member of the filter (Mathlib `Filter.limsSup`; of a set of subsets that is no filter, that of the filter of all subsets)" },
+  { name := phrase!"limit inferior of $v$", ty := (SP ⟶ .prop) ⟶ P, value := .constAt (C0 + 884) [P],
+    doc := "of a filter on a conditionally complete lattice: the supremum of the elements `a` such that the elements at least `a` form a member of the filter (Mathlib `Filter.limsInf`; of a set of subsets that is no filter, that of the filter of all subsets)" },
+  { name := phrase!"additive commutator subgroup of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 887) [P]),
+    doc := "of an additive group: the additive subgroup generated by the elements `a + b - a - b`, as a set (Mathlib `addCommutator`)" },
+  { name := phrase!"torsion submonoid of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 888) [P]),
+    doc := "of a commutative monoid: its elements of finite order, as a set (Mathlib `CommMonoid.torsion`)" },
+  { name := phrase!"torsion subgroup of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 889) [P]),
+    doc := "of an abelian group: its elements of finite order, as a set (Mathlib `CommGroup.torsion`)" },
+  { name := phrase!"torsion submonoid of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 890) [P]),
+    doc := "of an additive commutative monoid: its elements of finite additive order, as a set (Mathlib `AddCommMonoid.addTorsion`)" },
+  { name := phrase!"solvable radical of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 891) [P, Q]),
+    doc := "of a Lie algebra over a commutative ring: its largest solvable ideal, the sum of all solvable ideals, as a set (Mathlib `LieAlgebra.radical`)" },
+  { name := phrase!"lie normalizer of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 892) [P, Q],
+    doc := "of a Lie subalgebra `H` of a Lie algebra: the elements `x` with `[x, h] ∈ H` for every `h ∈ H`, as a set (Mathlib `LieSubalgebra.normalizer`; of a subset that is no Lie subalgebra, of the one it generates)" },
+  { name := phrase!"engel subalgebra of $v$", ty := P ⟶ SP, value := .constAt (C0 + 893) [P, Q],
+    doc := "of an element `x` of a Lie algebra over a commutative ring: the elements `y` with `(ad x)^n y = 0` for some `n`, as a set (Mathlib `LieSubalgebra.engel`)" },
+  { name := phrase!"commutant of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 894) [P],
+    doc := "of a subset of a monoid (a group, a ring): the elements that commute with each of its elements, as a set (Mathlib `Submonoid.centralizer`, the set of `Subgroup.centralizer` and `Subring.centralizer`)" },
+  { name := phrase!"normal core of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 895) [P],
+    doc := "of a subgroup of a group: the largest normal subgroup inside it, the intersection of its conjugates, as a set (Mathlib `Subgroup.normalCore`; of a subset that is no subgroup, of the one it generates)" },
+  { name := phrase!"normal core of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 896) [P],
+    doc := "of an additive subgroup of an additive group: the largest normal subgroup inside it, the intersection of its conjugates, as a set (Mathlib `AddSubgroup.normalCore`; of a subset that is no subgroup, of the one it generates)" }]
+def notionsZ2 : List Notion := [
+  { name := phrase!"torsion submodule of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 897) [P, Q]),
+    doc := "of a module over a commutative ring: its elements that some non-zero-divisor of the ring sends to `0`, as a set (Mathlib `Submodule.torsion`)" },
+  { name := phrase!"torsion of $v$ by $v$", ty := SP ⟶ Q ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lamT Q (fun _ => tt) fun a => app (kk (C0 + 898)) a,
+    doc := "of a module over a commutative ring and a scalar `a`: the elements `m` with `a • m = 0`, as a set (Mathlib `Submodule.torsionBy`)" },
+  { name := phrase!"torsion of $v$ by $v$", ty := SP ⟶ SQ ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lamT SQ (fun _ => tt) fun a => app (kk (C0 + 899)) a,
+    doc := "of a module over a commutative ring and a set `S` of scalars: the elements `m` with `a • m = 0` for every `a ∈ S`, as a set (Mathlib `Submodule.torsionBySet`)" },
+  { name := phrase!"annihilator of $v$", ty := P ⟶ SQ, value := .constAt (C0 + 900) [P, Q],
+    doc := "of an element `x` of a module over a commutative ring `R`: the elements `r` of `R` with `r • x = 0`, as a set (Mathlib `Ideal.torsionOf R M x`)" },
+  { name := phrase!"number of cosets of $v$", ty := SP ⟶ .real, value := .constAt (C0 + 907) [P, Q],
+    doc := "of a submodule `N` of a module `M` over a ring: the number of elements of `M/N`, `0` where it is infinite (Mathlib `Submodule.cardQuot`; of a subset that is no submodule, that of its span)" },
+  { name := phrase!"contraction of $v$ to $v$", ty := SP ⟶ SQ ⟶ SQ, value := close <| lamT SP (fun _ => tt) fun s => lamT SQ (fun _ => tt) fun _ => app (kk (C0 + 910)) s,
+    doc := "of an ideal `P` of a commutative algebra `B` over a commutative ring `A`, to `A`: the elements of `A` whose image in `B` lies in `P`, the ideal of `A` under `P`, as a set (Mathlib `Ideal.under A P`; of a subset that is no ideal, of the ideal it generates)" },
+  { name := phrase!"image of $v$ in $v$", ty := SQ ⟶ SP ⟶ SP, value := close <| lamT SQ (fun _ => tt) fun s => lamT SP (fun _ => tt) fun _ => app (kk (C0 + 912)) s,
+    doc := "of a submonoid `M` of a commutative ring `R` in a commutative algebra `S` over `R`: the images of the elements of `M` under the map of the algebra, as a set (Mathlib `Algebra.algebraMapSubmonoid S M`; of a subset that is no submonoid, of the one it generates)" },
+  { name := phrase!"co-lindelöf filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 914) [P]),
+    doc := "of a topological space: the filter generated by the complements of the Lindelöf subsets (Mathlib `Filter.coLindelof`)" },
+  { name := phrase!"co-lindelof filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 914) [P]),
+    doc := "of a topological space: the filter generated by the complements of the Lindelöf subsets (Mathlib `Filter.coLindelof`)" },
+  { name := phrase!"ramification index of $v$ over $v$", ty := SP ⟶ SQ ⟶ .real, value := close <| lamT SP (fun _ => tt) fun s => lamT SQ (fun _ => tt) fun _ => app (kk (C0 + 924)) s,
+    doc := "of an ideal `P` of a commutative algebra `B` over a commutative ring `A`, over `A`: the length of the localization of `B` at `P` modulo the extension of the ideal under `P`, `0` where `P` is not prime (Mathlib `Ideal.ramificationIdx P A`; of a subset that is no ideal, of the ideal it generates)" },
+  { name := phrase!"inertia degree of $v$ over $v$", ty := SP ⟶ SQ ⟶ .real, value := close <| lamT SP (fun _ => tt) fun s => lamT SQ (fun _ => tt) fun _ => app (kk (C0 + 925)) s,
+    doc := "of an ideal `P` of a commutative algebra `B` over a commutative ring `A`, over `A`: the degree of the residue field of `P` over the residue field of the ideal under `P`, `0` where `P` is not maximal (Mathlib `Ideal.inertiaDeg P A`; of a subset that is no ideal, of the ideal it generates)" },
+  { name := phrase!"ramification exponent of $v$ over $v$", ty := SP ⟶ SQ ⟶ .real, value := close <| lamT SP (fun _ => tt) fun s => lamT SQ (fun _ => tt) fun p => app2 (kk (C0 + 926)) p s,
+    doc := "of an ideal `P` of a commutative algebra `B` over a commutative ring `A` and an ideal `p` of `A`: the largest `n` with `p B ⊆ P^n`, `0` where there is none (Mathlib `Ideal.ramificationIdx' p P`; of subsets that are no ideals, of the ideals they generate)" },
+  { name := phrase!"colon ideal of $v$ by $v$", ty := SP ⟶ SP ⟶ SQ, value := .constAt (C0 + 927) [P, Q],
+    doc := "of a submodule `N` and a subset `S` of a module over a commutative ring `R`: the elements `r` of `R` with `r • s ∈ N` for every `s ∈ S`, `(N : S)`, as a set (Mathlib `Submodule.colon N S`; of a subset `N` that is no submodule, of its span)" },
+  { name := phrase!"unit sphere of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 928) [P]),
+    doc := "of a normed division ring: its elements of norm `1`, a submonoid, as a set (Mathlib `Submonoid.unitSphere`)" },
+  { name := phrase!"lie centre of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 929) [P, Q]),
+    doc := "of a Lie algebra over a commutative ring: its elements `z` with `[z, x] = 0` for every `x`, an ideal, as a set (Mathlib `LieAlgebra.center`)" },
+  { name := phrase!"$v$th term of the derived series of $v$", ty := .real ⟶ SP ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => app (kk (C0 + 930)) n,
+    doc := "of a natural number `n` and a Lie algebra over a commutative ring: the `n`th term of its derived series, `L^(0) = L` and `L^(n+1) = [L^(n), L^(n)]`, as a set (Mathlib `LieAlgebra.derivedSeries`; at a real number, at its floor)" },
+  { name := phrase!"$v$th term of the upper central series of $v$", ty := .real ⟶ SP ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => app (k (C0 + 931)) n,
+    doc := "of a natural number `n` and an additive group: the `n`th term of its upper central series, as a set (Mathlib `AddSubgroup.upperCentralSeries`; at a real number, at its floor)" },
+  { name := phrase!"submonoid of left inverses of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 932) [P],
+    doc := "of a submonoid `S` of a monoid: the elements `x` with `x y = 1` for some `y` of it, as a set (Mathlib `Submonoid.leftInv`; of a subset that is no submonoid, of the one it generates)" },
+  { name := phrase!"additive submonoid of left negatives of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 933) [P],
+    doc := "of a submonoid `S` of an additive monoid: the elements `x` with `x + y = 0` for some `y` of it, as a set (Mathlib `AddSubmonoid.leftNeg`; of a subset that is no submonoid, of the one it generates)" },
+  { name := phrase!"valuatively positive part of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => k (C0 + 937),
+    doc := "of a commutative ring with a valuative relation: its elements that are not valuatively at most `0`, a submonoid, as a set (Mathlib `ValuativeRel.posSubmonoid`)" },
+  { name := phrase!"nonnegative cone of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 950) [P]),
+    doc := "of an ordered additive commutative monoid: its elements `x` with `0 ≤ x`, an additive submonoid, as a set (Mathlib `AddSubmonoid.nonneg`)" },
+  { name := phrase!"cofinite filter of $v$", ty := (cls (K0 + 19)) ⟶ (SP ⟶ .prop), value := .constAt (C0 + 952) [P],
+    doc := "of a measure on a measurable space: the filter of the sets whose complement has finite measure (Mathlib `MeasureTheory.Measure.cofinite`)" },
+  { name := phrase!"chosen limit of $v$", ty := (SP ⟶ .prop) ⟶ P, value := .constAt (C0 + 953) [P],
+    doc := "of a filter on a nonempty topological space: a chosen point that the filter converges to where there is one, and some point otherwise (Mathlib `Filter.lim`; of a set of subsets that is no filter, that of the filter of all subsets)" },
+  { name := phrase!"coclosed-lindelöf filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 954) [P]),
+    doc := "of a topological space: the filter generated by the complements of the closed Lindelöf subsets (Mathlib `Filter.coclosedLindelof`)" },
+  { name := phrase!"coclosed-lindelof filter on $v$", ty := SP ⟶ (SP ⟶ .prop), value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 954) [P]),
+    doc := "of a topological space: the filter generated by the complements of the closed Lindelöf subsets (Mathlib `Filter.coclosedLindelof`)" },
+  { name := phrase!"group support of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 958) [P],
+    doc := "of an additive submonoid `S` of an additive group: the additive subgroup of the `x` with `x ∈ S` and `-x ∈ S`, as a set (Mathlib `AddSubmonoid.support`; of a subset that is no additive submonoid, of the one it generates)" },
+  { name := phrase!"group support of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 959) [P],
+    doc := "of a submonoid `S` of a group: the subgroup of the `x` with `x ∈ S` and `x⁻¹ ∈ S`, as a set (Mathlib `Submonoid.mulSupport`; of a subset that is no submonoid, of the one it generates)" },
+  { name := phrase!"commensurator of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 960) [P],
+    doc := "of a subgroup `H` of a group: the elements `g` such that `H` and `g H g⁻¹` are commensurable, as a set (Mathlib `Subgroup.Commensurable.commensurator`; of a subset that is no subgroup, of the one it generates)" }]
 -- «SegA: notions»
 def notions : List Notion := [
   { name := phrase!"column $v$ of $v$", ty := Q ⟶ (P ⟶ Q ⟶ .par 2) ⟶ P ⟶ .par 2, value := close <| lamT (Q) (fun _ => tt) fun j => lamT (P ⟶ Q ⟶ .par 2) (fun _ => tt) fun a => app (app (lift (.constAt (C0 + 714) [P, Q, .par 2])) a) j,
@@ -8080,7 +8822,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-]
+] ++ notionsZ1 ++ notionsZ2
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .fn w!"@smul", const := C0 + 689, doc := "`g\\cdot p` for an element `g` of a group and a point of a torsor over it (Mathlib `g • p`)" },

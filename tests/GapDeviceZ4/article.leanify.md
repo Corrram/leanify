@@ -1,0 +1,41 @@
+# Leanify report: article.tex
+
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:27df14ceba4fe8c8`, each time the article is compiled or certified. Do not edit.
+
+## Summary
+
+- **Claims:** 18 read from the article: 0 derived in the text from the claims they cite, 18 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Definitions:** 0, of which 0 are shown to be well defined.
+- **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
+- **Sentences:** 36 of 36 are read. Of the 36 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+
+## Results
+
+| Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |
+|---|---|---|---|---|---|---|
+| lemma `codiscrete` | 15 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `nhdssetwithin` | 19 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `filterker` | 23 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `bigowith` | 27 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `tendstounif` | 31 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `tendstounifon` | 35 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `unifcauchy` | 39 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `subringclosure` | 43 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `subsemiringclosure` | 47 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `subfieldclosure` | 51 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `subsemigroupclosure` | 55 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `addsubsemigroupclosure` | 59 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `nonunitalsubringclosure` | 63 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `nonunitalsubsemiringclosure` | 67 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `subgroupnormalclosure` | 71 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `liesubalgebraliespan` | 75 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `multiples` | 79 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `isunitsubmonoid` | 83 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+
+## Claims in the running text
+
+0 claims are made outside results and proofs: none.
+
+## Sentences of results and proofs that are not read
+
+None.

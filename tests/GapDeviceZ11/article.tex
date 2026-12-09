@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{measurecofinite}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. Then the cofinite filter of $\mu$ is a filter on $X$.
+\end{lemma}
+
+\begin{lemma}\label{filterlim}
+Let $X$ be a nonempty topological space, let $\mathcal{F}$ be a filter on $X$ and let $x$ be the chosen limit of $\mathcal{F}$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{coclosedlindelof}
+Let $X$ be a topological space. Then the coclosed-lindelöf filter on $X$ is a filter on $X$.
+\end{lemma}
+
+\begin{lemma}\label{idealislocal}
+Let $R$ be a commutative ring and let $I$ be an ideal of $R$. If $I$ is local as an ideal, then $I$ is local as an ideal.
+\end{lemma}
+
+\begin{lemma}\label{addsubmonoidispointed}
+Let $G$ be an additive group and let $S$ be an additive submonoid of $G$. If $S$ is pointed, then $S$ is pointed.
+\end{lemma}
+
+\begin{lemma}\label{submonoidismulpointed}
+Let $G$ be a group and let $S$ be a submonoid of $G$. If $S$ is pointed, then $S$ is pointed.
+\end{lemma}
+
+\begin{lemma}\label{addsupport}
+Let $G$ be an additive group and let $S$ be an additive submonoid of $G$. Then $0$ lies in the group support of $S$.
+\end{lemma}
+
+\begin{lemma}\label{mulsupport}
+Let $G$ be a group and let $S$ be a submonoid of $G$. Then $1$ lies in the group support of $S$.
+\end{lemma}
+
+\begin{lemma}\label{commensurator}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then $1$ lies in the commensurator of $H$.
+\end{lemma}
+
+\begin{lemma}\label{specialunitary}
+Let $R$ be a commutative star ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is special unitary, then $A$ is unitary.
+\end{lemma}
+
+\begin{lemma}\label{smallsets}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$ and let $\mathcal{A}$ be a set of subsets of $X$. If $\mathcal{A}$ lies in the small-sets filter of $\mathcal{F}$, then $\mathcal{A}$ lies in the small-sets filter of $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{codiscretefilter}
+Let $X$ be a topological space and let $A\subseteq X$. If $A$ lies in the codiscrete filter on $X$, then $A$ lies in the codiscrete filter on $X$.
+\end{lemma}
+
+\begin{lemma}\label{bliminf}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$, let $f\colon X\to\mathbb{R}$ be a map and let $A\subseteq X$. Let $a$ be the limit inferior of $f$ along $\mathcal{F}$ over $A$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{limsinf}
+Let $X$ be a conditionally complete lattice, let $\mathcal{F}$ be a filter on $X$ and let $a$ be the limit inferior of $\mathcal{F}$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{tendstolocunifon}
+Let $I$ be a set, let $T$ be a topological space, let $Y$ be a uniform space, let $(f_i)_{i\in I}$ be a family of maps from $T$ to $Y$, let $g\colon T\to Y$ be a map, let $\mathcal{F}$ be a filter on $I$ and let $A\subseteq T$. If $f$ is locally uniformly convergent to $g$ along $\mathcal{F}$ on $A$, then $f$ is locally uniformly convergent to $g$ along $\mathcal{F}$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{induce}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $A\subseteq V$. Then the support of the induced subgraph of $G$ on $A$ is a subset of $A$.
+\end{lemma}
+
+\end{document}

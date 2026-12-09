@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{filterultra}
+Let $X$ be a set and let $\mathcal{U}$ be an ultrafilter on $X$. Then $\mathcal{U}$ is proper.
+\end{lemma}
+
+\begin{lemma}\label{filtermem}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$ and let $A,B\subseteq X$. If $A\in\mathcal{F}$ and $B\in\mathcal{F}$, then $A\cap B\in\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{filtercountable}
+Let $X$ be a set and let $\mathcal{F}$ be a filter on $X$. If $\mathcal{F}$ is countably generated, then $\mathcal{F}$ is countably generated.
+\end{lemma}
+
+\begin{lemma}\label{filtercountableinter}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$ and let $A\subseteq X$. If $\mathcal{F}$ is stable under countable intersections and $A\in\mathcal{F}$, then $A\cap A\in\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{eventuallyeq}
+Let $X$ and $Y$ be sets, let $\mathcal{F}$ be a filter on $X$ and let $f\colon X\to Y$ be a map. Then $f$ is eventually equal to $f$ along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{eventuallyle}
+Let $X$ be a set, let $Y$ be a preordered set, let $\mathcal{F}$ be a filter on $X$ and let $f,g\colon X\to Y$ be maps. If $f$ is eventually equal to $g$ along $\mathcal{F}$, then $f$ is eventually at most $g$ along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{eventuallyeqset}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$ and let $A\subseteq X$. Then $A$ is eventually equal to $A$ along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{eventuallysubset}
+Let $X$ be a set, let $\mathcal{F}$ be a filter on $X$ and let $A,B\subseteq X$. If $A\subseteq B$, then $A$ is eventually contained in $B$ along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{frequently}
+Let $X$ be a set, let $\mathcal{F}$ be a proper filter on $X$ and let $A\subseteq X$. If $A\in\mathcal{F}$, then $A$ is frequently met along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{filtermap}
+Let $X$ and $Y$ be sets, let $\mathcal{F}$ be a filter on $X$, let $f\colon X\to Y$ be a map and let $B\subseteq Y$. If $f^{-1}(B)\in\mathcal{F}$, then $B$ lies in the image filter of $\mathcal{F}$ under $f$.
+\end{lemma}
+
+\begin{lemma}\label{filtercomap}
+Let $X$ and $Y$ be sets, let $\mathcal{G}$ be a filter on $Y$, let $f\colon X\to Y$ be a map and let $B\subseteq Y$. If $B\in\mathcal{G}$, then $f^{-1}(B)$ lies in the preimage filter of $\mathcal{G}$ under $f$.
+\end{lemma}
+
+\begin{lemma}\label{atbot}
+Let $X$ be a preordered set and let $a\in X$. Let $A$ be the set of all $x\in X$ with $x\le a$. Then $A$ lies in the at-bottom filter of $X$.
+\end{lemma}
+
+\begin{lemma}\label{cofinite}
+Let $X$ be a set and let $A\subseteq X$ be finite. Then the complement of $A$ lies in the cofinite filter on $X$.
+\end{lemma}
+
+\begin{lemma}\label{cocompact}
+Let $X$ be a topological space and let $K\subseteq X$ be compact. Then the complement of $K$ lies in the cocompact filter on $X$.
+\end{lemma}
+
+\begin{lemma}\label{cobounded}
+Let $X$ be a metric space and let $A\subseteq X$ be bounded. Then the complement of $A$ lies in the cobounded filter on $X$.
+\end{lemma}
+
+\begin{lemma}\label{nhdsset}
+Let $X$ be a topological space and let $A,U\subseteq X$. If $U$ is open and $A\subseteq U$, then $U$ lies in the neighbourhood filter of $A$.
+\end{lemma}
+
+\begin{lemma}\label{entourage}
+Let $X$ be a uniform space, let $V$ be an entourage on $X$ and let $x\in X$. Then $V(x,x)$.
+\end{lemma}
+
+\begin{lemma}\label{hasbasis}
+Let $X$ and $I$ be sets, let $\mathcal{F}$ be a filter on $X$, let $(s_i)_{i\in I}$ be a family of subsets of $X$ and let $J\subseteq I$. If $\mathcal{F}$ is based on $s$ over $J$, then $\mathcal{F}$ is based on $s$ over $J$.
+\end{lemma}
+
+\end{document}

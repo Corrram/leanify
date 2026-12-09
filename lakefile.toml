@@ -2217,6 +2217,72 @@ name = "GapReopenedB4"
 srcDir = "tests"
 globs = ["GapReopenedB4.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ1"
+srcDir = "tests"
+globs = ["GapDeviceZ1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ2"
+srcDir = "tests"
+globs = ["GapDeviceZ2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ3"
+srcDir = "tests"
+globs = ["GapDeviceZ3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ4"
+srcDir = "tests"
+globs = ["GapDeviceZ4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ5"
+srcDir = "tests"
+globs = ["GapDeviceZ5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ6"
+srcDir = "tests"
+globs = ["GapDeviceZ6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ7"
+srcDir = "tests"
+globs = ["GapDeviceZ7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ8"
+srcDir = "tests"
+globs = ["GapDeviceZ8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ9"
+srcDir = "tests"
+globs = ["GapDeviceZ9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ10"
+srcDir = "tests"
+globs = ["GapDeviceZ10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ11"
+srcDir = "tests"
+globs = ["GapDeviceZ11.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

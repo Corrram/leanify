@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{addsubmonoidleftneg}
+Let $M$ be an additive monoid and let $S$ be an additive submonoid of $M$. Then $0$ lies in the additive submonoid of left negatives of $S$.
+\end{lemma}
+
+\begin{lemma}\label{localizationmap}
+Let $M$ and $N$ be commutative monoids, let $S$ be a submonoid of $M$ and let $f\colon M\to N$ be a map. If $f$ is localizing at $S$, then $f$ is localizing at $S$.
+\end{lemma}
+
+\begin{lemma}\label{addoreset}
+Let $M$ be an additive commutative monoid and let $S$ be an additive submonoid of $M$. Then $S$ is a left additive Ore set.
+\end{lemma}
+
+\begin{lemma}\label{zlattice}
+Let $E$ be a normed space and let $L\subseteq E$. If $L$ is a full lattice, then $L$ is a full lattice.
+\end{lemma}
+
+\begin{lemma}\label{valpos}
+Let $R$ be a commutative ring with a valuative relation. Then $1$ lies in the valuatively positive part of $R$.
+\end{lemma}
+
+\begin{lemma}\label{unitarymatrix}
+Let $R$ be a commutative star ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. If $A$ is unitary, then $A$ is unitary.
+\end{lemma}
+
+\begin{lemma}\label{finiteatfilter}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $\mathcal{F}$ be a filter on $X$. If $\mu$ is finite at $\mathcal{F}$, then $\mu$ is finite at $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{aecover}
+Let $I$ be a set, let $X$ be a measurable space, let $\mu$ be a measure on $X$, let $\mathcal{F}$ be a filter on $I$ and let $(s_i)_{i\in I}$ be a family of subsets of $X$. If $s$ is almost-everywhere covering along $\mathcal{F}$ for $\mu$, then $s$ is almost-everywhere covering along $\mathcal{F}$ for $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{integrableatfilter}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$, let $\mathcal{F}$ be a filter on $X$ and let $f\colon X\to\mathbb{R}$ be a map. If $f$ is integrable along $\mathcal{F}$ for $\mu$, then $f$ is integrable along $\mathcal{F}$ for $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{stronglymeasurableat}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$, let $\mathcal{F}$ be a filter on $X$ and let $f\colon X\to\mathbb{R}$ be a map. If $f$ is strongly measurable along $\mathcal{F}$ for $\mu$, then $f$ is strongly measurable along $\mathcal{F}$ for $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{tendstoinmeasure}
+Let $I$ be a set, let $X$ be a measurable space, let $\mu$ be a measure on $X$, let $\mathcal{F}$ be a filter on $I$, let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$ and let $g\colon X\to\mathbb{R}$ be a map. If $f$ is convergent in measure to $g$ along $\mathcal{F}$ for $\mu$, then $f$ is convergent in measure to $g$ along $\mathcal{F}$ for $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{adiccomplete}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $I$ be an ideal of $R$. If $I$ is adically complete on $M$, then $I$ is adically separated on $M$.
+\end{lemma}
+
+\begin{lemma}\label{adicprecomplete}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $I$ be an ideal of $R$. If $I$ is adically complete on $M$, then $I$ is adically precomplete on $M$.
+\end{lemma}
+
+\begin{lemma}\label{localizationatprime}
+Let $R$ be a commutative ring, let $S$ be a commutative algebra over $R$ and let $P$ be a prime ideal of $R$ with prime localization $S$. Then $0\in P$.
+\end{lemma}
+
+\begin{lemma}\label{associatedprime}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $P$ be an ideal of $R$. If $P$ is associated to $M$, then $P$ is prime as an ideal.
+\end{lemma}
+
+\begin{lemma}\label{idealisprimeas}
+Let $R$ be a commutative ring and let $P$ be a prime ideal of $R$. Then $P$ is prime as an ideal.
+\end{lemma}
+
+\begin{lemma}\label{addsubmonoidnonneg}
+Let $M$ be an ordered additive monoid. Then $0$ lies in the nonnegative cone of $M$.
+\end{lemma}
+
+\begin{lemma}\label{ringsubgroupsbasis}
+Let $R$ be a ring, let $I$ be a set and let $(B_i)_{i\in I}$ be a family of subsets of $R$. If $B$ is ring-subgroups-basic, then $B$ is ring-subgroups-basic.
+\end{lemma}
+
+\end{document}

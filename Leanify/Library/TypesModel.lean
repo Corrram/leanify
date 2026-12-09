@@ -615,6 +615,91 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Order.Filter.Defs
+import Mathlib.Order.Filter.AtTopBot.Defs
+import Mathlib.Order.Filter.Cofinite
+import Mathlib.Topology.Defs.Filter
+import Mathlib.Topology.Bornology.Basic
+import Mathlib.Algebra.Group.Subgroup.Lattice
+import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import Mathlib.Algebra.Group.Submonoid.Basic
+import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+import Mathlib.Algebra.Star.Unitary
+import Mathlib.Algebra.Group.Subgroup.Defs
+import Mathlib.RingTheory.Ideal.Defs
+import Mathlib.GroupTheory.OreLocalization.OreSet
+import Mathlib.Algebra.Lie.CartanSubalgebra
+import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.RingTheory.Localization.Defs
+import Mathlib.Data.Set.Restrict
+import Mathlib.Order.RelIso.Set
+import Mathlib.Order.Filter.EventuallyConst
+import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
+import Mathlib.Order.Filter.Basic
+import Mathlib.Order.Filter.SmallSets
+import Mathlib.Analysis.Asymptotics.Defs
+import Mathlib.Topology.UniformSpace.UniformConvergence
+import Mathlib.Algebra.Ring.Subring.Basic
+import Mathlib.Algebra.Ring.Subsemiring.Basic
+import Mathlib.Algebra.Group.Subsemigroup.Basic
+import Mathlib.RingTheory.NonUnitalSubring.Basic
+import Mathlib.RingTheory.NonUnitalSubsemiring.Basic
+import Mathlib.Algebra.Lie.Subalgebra
+import Mathlib.Algebra.Group.Submonoid.Membership
+import Mathlib.GroupTheory.Subgroup.Center
+import Mathlib.RingTheory.Nilpotent.Lemmas
+import Mathlib.RingTheory.Jacobson.Radical
+import Mathlib.GroupTheory.Subgroup.Centralizer
+import Mathlib.GroupTheory.GroupAction.FixingSubgroup
+import Mathlib.GroupTheory.Commensurable
+import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.RingTheory.Finiteness.Cofinite
+import Mathlib.LinearAlgebra.SModEq.Basic
+import Mathlib.Algebra.Module.SpanRank
+import Mathlib.RingTheory.Adjoin.FG
+import Mathlib.RingTheory.Ideal.Height
+import Mathlib.FieldTheory.AlgebraicClosure
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import Mathlib.Order.LiminfLimsup
+import Mathlib.RingTheory.Unramified.Locus
+import Mathlib.Algebra.Lie.Normalizer
+import Mathlib.Algebra.Lie.EngelSubalgebra
+import Mathlib.GroupTheory.Submonoid.Centralizer
+import Mathlib.RingTheory.Ideal.IsPrimary
+import Mathlib.RingTheory.IsPrimary
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
+import Mathlib.RingTheory.Ideal.Over
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Order.Filter.Subsingleton
+import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
+import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+import Mathlib.Topology.Algebra.Module.Complement
+import Mathlib.RingTheory.RamificationInertia.Ramification
+import Mathlib.RingTheory.RamificationInertia.Inertia
+import Mathlib.NumberTheory.RamificationInertia.Ramification
+import Mathlib.RingTheory.Ideal.Colon
+import Mathlib.Analysis.Normed.Field.UnitBall
+import Mathlib.GroupTheory.Submonoid.Inverses
+import Mathlib.GroupTheory.MonoidLocalization.Basic
+import Mathlib.Algebra.Module.ZLattice.Basic
+import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.MeasureTheory.Integral.IntegrableOn
+import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
+import Mathlib.Algebra.Order.Monoid.Submonoid
+import Mathlib.Topology.Algebra.Nonarchimedean.Bases
+import Mathlib.MeasureTheory.Measure.Filter
+import Mathlib.RingTheory.Jacobson.Ideal
+import Mathlib.Algebra.Group.Submonoid.Support
 import Mathlib.Topology.Order.UpperLowerSetTopology
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Data.Set.Operations
@@ -3959,6 +4044,240 @@ abbrev WDiagonalOf {α ι : Type} [Zero α] [DecidableEq ι] (d : ι → α) : S
 abbrev WAnalyticOnOf {E F 𝕜 : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) (s : Set E) : Prop := AnalyticOn 𝕜 f s
 abbrev WSSupOf {α : Type} [CompleteLattice α] (s : Set α) : α := sSup s
 abbrev WSInfOf {α : Type} [CompleteLattice α] (s : Set α) : α := sInf s
+/-! Batch Z: the devices of wave 1. `ZSubOf s d` is the substructure (of any `SetLike` type: subgroups,
+ideals, submodules, …) whose set is `s`, and `d` where there is none; `ZFilOf 𝒜` is the filter whose sets are
+`𝒜`, and `⊥` (the filter of all subsets) where there is none. Both are unique where they exist. -/
+open Classical in
+noncomputable def ZSubOf {S α : Type} [SetLike S α] (s : Set α) (d : S) : S :=
+  if h : ∃ K : S, (K : Set α) = s then h.choose else d
+theorem ZSubOf_coe {S α : Type} [SetLike S α] (K : S) (d : S) : ZSubOf (K : Set α) d = K := by
+  have h : ∃ K' : S, (K' : Set α) = K := ⟨K, rfl⟩
+  unfold ZSubOf; rw [dite_eq_left h]; exact SetLike.coe_injective h.choose_spec
+open Classical in
+noncomputable def ZFilOf {α : Type} (𝒜 : Set (Set α)) : Filter α :=
+  if h : ∃ F : Filter α, F.sets = 𝒜 then h.choose else ⊥
+theorem ZFilOf_sets {α : Type} (F : Filter α) : ZFilOf F.sets = F := by
+  have h : ∃ G : Filter α, G.sets = F.sets := ⟨F, rfl⟩
+  unfold ZFilOf; rw [dite_eq_left h]; exact Filter.filter_eq h.choose_spec
+/-- `1` (`0`) lies in the set of a substructure: the form in which the claims state it (membership in a set of
+the model that is the set of a substructure), for `apply`, which finds the substructure by unification. -/
+theorem ZOneMem {S α : Type} [One α] [SetLike S α] [OneMemClass S α] (K : S) : (1 : α) ∈ (K : Set α) := one_mem K
+theorem ZZeroMem {S α : Type} [Zero α] [SetLike S α] [ZeroMemClass S α] (K : S) : (0 : α) ∈ (K : Set α) := zero_mem K
+abbrev ZIsFilterOf {α : Type} (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜
+abbrev ZIsUltrafilterOf {α : Type} (𝒜 : Set (Set α)) : Prop := ∃ U : Ultrafilter α, (U : Filter α).sets = 𝒜
+abbrev ZFilterNeBotOf {α : Type} (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.NeBot
+abbrev ZFilterIsCountablyGeneratedOf {α : Type} (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsCountablyGenerated
+abbrev ZCountableInterFilterOf {α : Type} (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ CountableInterFilter F
+abbrev ZFilterEventuallyEqOf {α β : Type} (𝒜 : Set (Set α)) (f : α → β) (g : α → β) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.EventuallyEq f g
+abbrev ZFilterEventuallyLEOf {α β : Type} [LE β] (𝒜 : Set (Set α)) (f : α → β) (g : α → β) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.EventuallyLE f g
+abbrev ZFilterEventuallyEqSetOf {α : Type} (𝒜 : Set (Set α)) (s : Set α) (t : Set α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.EventuallyEqSet s t
+abbrev ZFilterEventuallySubsetOf {α : Type} (𝒜 : Set (Set α)) (s : Set α) (t : Set α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.EventuallySubset s t
+abbrev ZFilterFrequentlyOf {α : Type} (𝒜 : Set (Set α)) (s : Set α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ ∃ᶠ x in F, x ∈ s
+noncomputable abbrev ZFilterMapOf {α β : Type} (f : α → β) (𝒜 : Set (Set α)) : Set (Set β) := (Filter.map f (ZFilOf 𝒜)).sets
+noncomputable abbrev ZFilterComapOf {α β : Type} (f : α → β) (𝒜 : Set (Set β)) : Set (Set α) := (Filter.comap f (ZFilOf 𝒜)).sets
+abbrev ZFilterAtBotOf {α : Type} [Preorder α] : Set (Set α) := (Filter.atBot).sets
+abbrev ZFilterCofiniteOf {α : Type} : Set (Set α) := (Filter.cofinite).sets
+abbrev ZFilterCocompactOf {α : Type} [TopologicalSpace α] : Set (Set α) := (Filter.cocompact α).sets
+abbrev ZBornologyCoboundedOf {α : Type} [MetricSpace α] : Set (Set α) := (Bornology.cobounded α).sets
+abbrev ZNhdsSetOf {α : Type} [TopologicalSpace α] (s : Set α) : Set (Set α) := (nhdsSet s).sets
+abbrev ZIsEntourageOf {α : Type} [UniformSpace α] (r : α → α → Prop) : Prop := {p : α × α | r p.1 p.2} ∈ uniformity α
+abbrev ZFilterHasBasisOf {ι α : Type} (𝒜 : Set (Set α)) (p : Set ι) (s : ι → Set α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.HasBasis (fun i => i ∈ p) s
+abbrev ZIsAddSubgroupOf {α : Type} [AddGroup α] (s : Set α) : Prop := ∃ K : AddSubgroup α, (K : Set α) = s
+abbrev ZIsSubmonoidOf {α : Type} [Monoid α] (s : Set α) : Prop := ∃ K : Submonoid α, (K : Set α) = s
+abbrev ZIsAddSubmonoidOf {α : Type} [AddMonoid α] (s : Set α) : Prop := ∃ K : AddSubmonoid α, (K : Set α) = s
+abbrev ZAddSubgroupClosureOf {α : Type} [AddGroup α] (a : Set α) : Set α := ((AddSubgroup.closure a) : Set α)
+abbrev ZAddSubgroupZmultiplesOf {α : Type} [AddGroup α] (a : α) : Set α := ((AddSubgroup.zmultiples a) : Set α)
+abbrev ZSubmonoidClosureOf {α : Type} [Monoid α] (a : Set α) : Set α := ((Submonoid.closure a) : Set α)
+abbrev ZAddSubmonoidClosureOf {α : Type} [AddMonoid α] (a : Set α) : Set α := ((AddSubmonoid.closure a) : Set α)
+abbrev ZAlgebraAdjoinOf {α β : Type} [CommRing β] [Ring α] [Algebra β α] (a : Set α) : Set α := ((Algebra.adjoin β a) : Set α)
+abbrev ZIntermediateFieldAdjoinOf {α β : Type} [Field β] [Field α] [Algebra β α] (a : Set α) : Set α := ((IntermediateField.adjoin β a) : Set α)
+abbrev ZNonZeroDivisorsOf {α : Type} [MonoidWithZero α] : Set α := ((nonZeroDivisors α) : Set α)
+abbrev ZMaximalIdealOf {α : Type} [CommRing α] [IsLocalRing α] : Set α := ((IsLocalRing.maximalIdeal α) : Set α)
+abbrev ZUnitaryOf {α : Type} [Ring α] [StarRing α] : Set α := ((unitary α) : Set α)
+abbrev ZSelfAdjointOf {α : Type} [Ring α] [StarRing α] : Set α := ((selfAdjoint α) : Set α)
+abbrev ZAddSubgroupNormalOf {α : Type} [AddGroup α] (s : Set α) : Prop := ∃ K : AddSubgroup α, (K : Set α) = s ∧ K.Normal
+abbrev ZIdealFGOf {α : Type} [CommRing α] (s : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = s ∧ K.FG
+abbrev ZSubmoduleFGOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Prop := ∃ K : Submodule β α, (K : Set α) = s ∧ K.FG
+abbrev ZIdealIsTwoSidedOf {α : Type} [Ring α] (s : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = s ∧ K.IsTwoSided
+abbrev ZOreSetOf {α : Type} [Monoid α] (s : Set α) : Prop := ∃ K : Submonoid α, (K : Set α) = s ∧ Nonempty (OreLocalization.OreSet K)
+abbrev ZIsCartanSubalgebraOf {α β : Type} [CommRing β] [LieRing α] [LieAlgebra β α] (s : Set α) : Prop := ∃ K : LieSubalgebra β α, (K : Set α) = s ∧ K.IsCartanSubalgebra
+abbrev ZHasOrthogonalProjectionOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (s : Set α) : Prop := ∃ K : Submodule ℝ α, (K : Set α) = s ∧ K.HasOrthogonalProjection
+noncomputable abbrev ZAddRelIndexOf {α : Type} [AddGroup α] (k h : Set α) : ℝ := (((ZSubOf (S := AddSubgroup α) h (AddSubgroup.closure h))).relIndex (ZSubOf (S := AddSubgroup α) k (AddSubgroup.closure k)) : ℝ)
+open Classical in
+noncomputable abbrev ZIdealMapOf {α β : Type} [CommRing α] [CommRing β] (f : α → β) (s : Set α) : Set β :=
+  if h : ∃ φ : α →+* β, ⇑φ = f then ((Ideal.map h.choose (ZSubOf (S := Ideal α) s (Ideal.span s))) : Set β) else (Ideal.span (f '' s) : Set β)
+abbrev ZIsLocalizationOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (M : Set β) : Prop := ∃ K : Submonoid β, (K : Set β) = M ∧ IsLocalization K α
+open Classical in
+noncomputable abbrev ZDomRestrictOf {α β : Type} (s : Set α) (f : α → β) : α → β := fun x => if h : x ∈ s then Set.domRestrict s f ⟨x, h⟩ else f x
+abbrev ZSubrelOf {α : Type} (r : α → α → Prop) (s : Set α) : α → α → Prop := fun x y => ∃ (hx : x ∈ s) (hy : y ∈ s), Subrel r (· ∈ s) ⟨x, hx⟩ ⟨y, hy⟩
+abbrev ZInduceOf {α : Type} (G : SimpleGraph α) (s : Set α) : SimpleGraph α := (G.induce s).spanningCoe
+abbrev ZIsBoundedAboveUnderOf {α β : Type} [Preorder β] (𝒜 : Set (Set α)) (u : α → β) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsBoundedUnder (· ≤ ·) u
+abbrev ZIsBoundedBelowUnderOf {α β : Type} [Preorder β] (𝒜 : Set (Set α)) (u : α → β) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsBoundedUnder (· ≥ ·) u
+abbrev ZIsCoboundedAboveUnderOf {α β : Type} [Preorder β] (𝒜 : Set (Set α)) (u : α → β) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsCoboundedUnder (· ≤ ·) u
+abbrev ZIsCoboundedBelowUnderOf {α β : Type} [Preorder β] (𝒜 : Set (Set α)) (u : α → β) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsCoboundedUnder (· ≥ ·) u
+abbrev ZIsMaxFilterOf {α β : Type} [Preorder β] (𝒜 : Set (Set α)) (u : α → β) (x0 : α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ IsMaxFilter u F x0
+abbrev ZIsMinFilterOf {α β : Type} [Preorder β] (𝒜 : Set (Set α)) (u : α → β) (x0 : α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ IsMinFilter u F x0
+abbrev ZIsBoundedAboveUnderRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsBoundedUnder (· ≤ ·) u
+abbrev ZIsBoundedBelowUnderRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsBoundedUnder (· ≥ ·) u
+abbrev ZIsCoboundedAboveUnderRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsCoboundedUnder (· ≤ ·) u
+abbrev ZIsCoboundedBelowUnderRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsCoboundedUnder (· ≥ ·) u
+abbrev ZIsMaxFilterRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) (x0 : α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ IsMaxFilter u F x0
+abbrev ZIsMinFilterRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) (x0 : α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ IsMinFilter u F x0
+abbrev ZFilterEventuallyConstOf {α β : Type} (𝒜 : Set (Set α)) (u : α → β) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.EventuallyConst u
+abbrev ZFilterIsBoundedAboveOf {α : Type} [Preorder α] (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsBounded (· ≤ ·)
+abbrev ZFilterIsBoundedBelowOf {α : Type} [Preorder α] (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsBounded (· ≥ ·)
+abbrev ZFilterIsCoboundedAboveOf {α : Type} [Preorder α] (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsCobounded (· ≤ ·)
+abbrev ZFilterIsCoboundedBelowOf {α : Type} [Preorder α] (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsCobounded (· ≥ ·)
+abbrev ZClusterPtOf {α : Type} [TopologicalSpace α] (𝒜 : Set (Set α)) (x : α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ ClusterPt x F
+abbrev ZMapClusterPtOf {ι α : Type} [TopologicalSpace α] (𝒜 : Set (Set ι)) (u : ι → α) (x : α) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ MapClusterPt x F u
+abbrev ZCauchyOf {α : Type} [UniformSpace α] (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ Cauchy F
+abbrev ZFilterIsMeasurablyGeneratedOf {α : Type} [MeasurableSpace α] (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsMeasurablyGenerated
+abbrev ZFilterGenerateOf {α : Type} (𝒜 : Set (Set α)) : Set (Set α) := (Filter.generate 𝒜).sets
+abbrev ZFilterCodiscreteOf {α : Type} [TopologicalSpace α] : Set (Set α) := (Filter.codiscrete α).sets
+abbrev ZCodiscreteWithinOf {α : Type} [TopologicalSpace α] (s : Set α) : Set (Set α) := (Filter.codiscreteWithin s).sets
+abbrev ZNhdsSetWithinOf {α : Type} [TopologicalSpace α] (s t : Set α) : Set (Set α) := (nhdsSetWithin s t).sets
+noncomputable abbrev ZFilterKerOf {α : Type} (𝒜 : Set (Set α)) : Set α := Filter.ker (ZFilOf 𝒜)
+noncomputable abbrev ZFilterSmallSetsOf {α : Type} (𝒜 : Set (Set α)) : Set (Set (Set α)) := (ZFilOf 𝒜).smallSets.sets
+abbrev ZIsBigOWithRealOf {α : Type} (c : ℝ) (𝒜 : Set (Set α)) (f g : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ Asymptotics.IsBigOWith c F f g
+abbrev ZTendstoUniformlyOf {ι α β : Type} [UniformSpace β] (𝒜 : Set (Set ι)) (u : ι → α → β) (f : α → β) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ TendstoUniformly u f F
+abbrev ZTendstoUniformlyOnOf {ι α β : Type} [UniformSpace β] (𝒜 : Set (Set ι)) (u : ι → α → β) (f : α → β) (s : Set α) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ TendstoUniformlyOn u f F s
+abbrev ZUniformCauchySeqOnOf {ι α β : Type} [UniformSpace β] (𝒜 : Set (Set ι)) (u : ι → α → β) (s : Set α) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ UniformCauchySeqOn u F s
+abbrev ZSubringClosureOf {α : Type} [Ring α] (a : Set α) : Set α := ((Subring.closure a) : Set α)
+abbrev ZSubsemiringClosureOf {α : Type} [Semiring α] (a : Set α) : Set α := ((Subsemiring.closure a) : Set α)
+abbrev ZSubfieldClosureOf {α : Type} [Field α] (a : Set α) : Set α := ((Subfield.closure a) : Set α)
+abbrev ZSubsemigroupClosureOf {α : Type} [Semigroup α] (a : Set α) : Set α := ((Subsemigroup.closure a) : Set α)
+abbrev ZAddSubsemigroupClosureOf {α : Type} [AddSemigroup α] (a : Set α) : Set α := ((AddSubsemigroup.closure a) : Set α)
+abbrev ZNonUnitalSubringClosureOf {α : Type} [NonUnitalRing α] (a : Set α) : Set α := ((NonUnitalSubring.closure a) : Set α)
+abbrev ZNonUnitalSubsemiringClosureOf {α : Type} [NonUnitalSemiring α] (a : Set α) : Set α := ((NonUnitalSubsemiring.closure a) : Set α)
+abbrev ZSubgroupNormalClosureOf {α : Type} [Group α] (a : Set α) : Set α := ((Subgroup.normalClosure a) : Set α)
+abbrev ZLieSubalgebraLieSpanOf {α β : Type} [CommRing β] [LieRing α] [LieAlgebra β α] (a : Set α) : Set α := ((LieSubalgebra.lieSpan β α a) : Set α)
+abbrev ZAddSubmonoidMultiplesOf {α : Type} [AddMonoid α] (a : α) : Set α := ((AddSubmonoid.multiples a) : Set α)
+abbrev ZIsUnitSubmonoidOf {α : Type} [Monoid α] : Set α := ((IsUnit.submonoid α) : Set α)
+abbrev ZAddSubgroupCenterOf {α : Type} [AddGroup α] : Set α := ((AddSubgroup.center α) : Set α)
+abbrev ZNilradicalOf {α : Type} [CommRing α] : Set α := ((nilradical α) : Set α)
+abbrev ZRingJacobsonOf {α : Type} [Ring α] : Set α := ((Ring.jacobson α) : Set α)
+abbrev ZSkewAdjointOf {α : Type} [Ring α] [StarRing α] : Set α := ((skewAdjoint α) : Set α)
+abbrev ZUpperCentralSeriesOf {α : Type} [Group α] (n : ℝ) : Set α := (Subgroup.upperCentralSeries α ⌊n⌋₊ : Set α)
+abbrev ZAddSubgroupNormalizerOf {α : Type} [AddGroup α] (a : Set α) : Set α := ((AddSubgroup.normalizer a) : Set α)
+abbrev ZAddSubgroupCentralizerOf {α : Type} [AddGroup α] (a : Set α) : Set α := ((AddSubgroup.centralizer a) : Set α)
+abbrev ZFixingSubgroupOf {α β : Type} [Group β] [MulAction β α] (s : Set α) : Set β := (fixingSubgroup β s : Set β)
+abbrev ZFixingAddSubgroupOf {α β : Type} [AddGroup β] [AddAction β α] (s : Set α) : Set β := (fixingAddSubgroup β s : Set β)
+abbrev ZAddStabilizerOf {α β : Type} [AddGroup β] [AddAction β α] (x : α) : Set β := (AddAction.stabilizer β x : Set β)
+abbrev ZAddSubgroupFiniteIndexOf {α : Type} [AddGroup α] (s : Set α) : Prop := ∃ K : AddSubgroup α, (K : Set α) = s ∧ K.FiniteIndex
+abbrev ZSubgroupCharacteristicOf {α : Type} [Group α] (s : Set α) : Prop := ∃ K : Subgroup α, (K : Set α) = s ∧ K.Characteristic
+abbrev ZAddSubgroupCharacteristicOf {α : Type} [AddGroup α] (s : Set α) : Prop := ∃ K : AddSubgroup α, (K : Set α) = s ∧ K.Characteristic
+abbrev ZSubgroupCommensurableOf {α : Type} [Group α] (s t : Set α) : Prop := ∃ H K : Subgroup α, (H : Set α) = s ∧ (K : Set α) = t ∧ H.Commensurable K
+abbrev ZSubgroupIsFiniteRelIndexOf {α : Type} [Group α] (s t : Set α) : Prop := ∃ H K : Subgroup α, (H : Set α) = s ∧ (K : Set α) = t ∧ H.IsFiniteRelIndex K
+abbrev ZAddSubgroupIsFiniteRelIndexOf {α : Type} [AddGroup α] (s t : Set α) : Prop := ∃ H K : AddSubgroup α, (H : Set α) = s ∧ (K : Set α) = t ∧ H.IsFiniteRelIndex K
+abbrev ZIdealIsRadicalOf {α : Type} [CommRing α] (s : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = s ∧ K.IsRadical
+abbrev ZSubmoduleCoFGOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Prop := ∃ K : Submodule β α, (K : Set α) = s ∧ K.CoFG
+abbrev ZSModEqOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (U : Set α) (x y : α) : Prop := ∃ K : Submodule β α, (K : Set α) = U ∧ SModEq K x y
+abbrev ZSubmoduleIsOrthoOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (U V : Set α) : Prop := ∃ K L : Submodule ℝ α, (K : Set α) = U ∧ (L : Set α) = V ∧ K.IsOrtho L
+noncomputable abbrev ZSpanFinrankOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : ℝ := (((ZSubOf (S := Submodule β α) s (Submodule.span β s))).spanFinrank : ℝ)
+noncomputable abbrev ZAnnihilatorOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (s : Set α) : Set β := (((ZSubOf (S := Submodule β α) s (Submodule.span β s))).annihilator : Set β)
+abbrev ZSubgroupFGOf {α : Type} [Group α] (s : Set α) : Prop := ∃ K : Subgroup α, (K : Set α) = s ∧ K.FG
+abbrev ZAddSubgroupFGOf {α : Type} [AddGroup α] (s : Set α) : Prop := ∃ K : AddSubgroup α, (K : Set α) = s ∧ K.FG
+abbrev ZSubmonoidFGOf {α : Type} [Monoid α] (s : Set α) : Prop := ∃ K : Submonoid α, (K : Set α) = s ∧ K.FG
+abbrev ZAddSubmonoidFGOf {α : Type} [AddMonoid α] (s : Set α) : Prop := ∃ K : AddSubmonoid α, (K : Set α) = s ∧ K.FG
+abbrev ZSubalgebraFGOf {α β : Type} [CommRing β] [Ring α] [Algebra β α] (s : Set α) : Prop := ∃ K : Subalgebra β α, (K : Set α) = s ∧ K.FG
+abbrev ZIdealFiniteHeightOf {α : Type} [CommRing α] (s : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = s ∧ K.FiniteHeight
+abbrev ZAddCommGroupTorsionOf {α : Type} [AddCommGroup α] : Set α := ((AddCommGroup.torsion α) : Set α)
+abbrev ZIsAddUnitAddSubmonoidOf {α : Type} [AddMonoid α] : Set α := ((IsAddUnit.addSubmonoid α) : Set α)
+abbrev ZNonZeroDivisorsLeftOf {α : Type} [MonoidWithZero α] : Set α := ((nonZeroDivisorsLeft α) : Set α)
+abbrev ZNonZeroDivisorsRightOf {α : Type} [MonoidWithZero α] : Set α := ((nonZeroDivisorsRight α) : Set α)
+abbrev ZDerivedSeriesOf {α : Type} [Group α] (n : ℝ) : Set α := (derivedSeries α ⌊n⌋₊ : Set α)
+noncomputable abbrev ZSubgroupLowerCentralSeriesOf {α : Type} [Group α] (s : Set α) (n : ℝ) : Set α := ((ZSubOf (S := Subgroup α) s (Subgroup.closure s)).lowerCentralSeries ⌊n⌋₊ : Set α)
+noncomputable abbrev ZAddSubgroupLowerCentralSeriesOf {α : Type} [AddGroup α] (s : Set α) (n : ℝ) : Set α := ((ZSubOf (S := AddSubgroup α) s (AddSubgroup.closure s)).lowerCentralSeries ⌊n⌋₊ : Set α)
+abbrev ZAddSubgroupNormalClosureOf {α : Type} [AddGroup α] (a : Set α) : Set α := ((AddSubgroup.normalClosure a) : Set α)
+abbrev ZSeparableClosureOf {α β : Type} [Field β] [Field α] [Algebra β α] : Set α := (separableClosure β α : Set α)
+abbrev ZAlgebraicClosureOf {α β : Type} [Field β] [Field α] [Algebra β α] : Set α := (algebraicClosure β α : Set α)
+abbrev ZIntegralClosureOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] : Set α := (integralClosure β α : Set α)
+abbrev ZModuleJacobsonOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] : Set α := (Module.jacobson β α : Set α)
+abbrev ZFilterCoclosedCompactOf {α : Type} [TopologicalSpace α] : Set (Set α) := (Filter.coclosedCompact α).sets
+abbrev ZResidualOf {α : Type} [TopologicalSpace α] : Set (Set α) := (residual α).sets
+abbrev ZFilterTotallyBoundedOf {α : Type} [UniformSpace α] (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.TotallyBounded
+abbrev ZFilterHasAntitoneBasisOf {ι α : Type} [Preorder ι] (𝒜 : Set (Set α)) (s : ι → Set α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.HasAntitoneBasis s
+noncomputable abbrev ZFilterBlimsupOf {α : Type} (u : α → ℝ) (𝒜 : Set (Set α)) (s : Set α) : ℝ := Filter.blimsup u (ZFilOf 𝒜) (· ∈ s)
+noncomputable abbrev ZFilterBliminfOf {α : Type} (u : α → ℝ) (𝒜 : Set (Set α)) (s : Set α) : ℝ := Filter.bliminf u (ZFilOf 𝒜) (· ∈ s)
+noncomputable abbrev ZFilterLimsSupOf {α : Type} [ConditionallyCompleteLattice α] (𝒜 : Set (Set α)) : α := Filter.limsSup (ZFilOf 𝒜)
+noncomputable abbrev ZFilterLimsInfOf {α : Type} [ConditionallyCompleteLattice α] (𝒜 : Set (Set α)) : α := Filter.limsInf (ZFilOf 𝒜)
+abbrev ZIsUnramifiedAtOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : Prop := ∃ q : Ideal α, (q : Set α) = s ∧ ∃ _ : q.IsPrime, Algebra.IsUnramifiedAt β q
+abbrev ZQuasiFiniteAtOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : Prop := ∃ q : Ideal α, (q : Set α) = s ∧ ∃ _ : q.IsPrime, Algebra.QuasiFiniteAt β q
+abbrev ZAddCommutatorOf {α : Type} [AddGroup α] : Set α := ((addCommutator α) : Set α)
+abbrev ZCommMonoidTorsionOf {α : Type} [CommMonoid α] : Set α := ((CommMonoid.torsion α) : Set α)
+abbrev ZCommGroupTorsionOf {α : Type} [CommGroup α] : Set α := ((CommGroup.torsion α) : Set α)
+abbrev ZAddCommMonoidAddTorsionOf {α : Type} [AddCommMonoid α] : Set α := ((AddCommMonoid.addTorsion α) : Set α)
+abbrev ZLieRadicalOf {α β : Type} [CommRing β] [LieRing α] [LieAlgebra β α] : Set α := (LieAlgebra.radical β α : Set α)
+noncomputable abbrev ZLieSubalgebraNormalizerOf {α β : Type} [CommRing β] [LieRing α] [LieAlgebra β α] (a : Set α) : Set α := ((((ZSubOf (S := LieSubalgebra β α) a (LieSubalgebra.lieSpan β α a))).normalizer) : Set α)
+abbrev ZLieSubalgebraEngelOf {α β : Type} [CommRing β] [LieRing α] [LieAlgebra β α] (a : α) : Set α := ((LieSubalgebra.engel β a) : Set α)
+abbrev ZSubmonoidCentralizerOf {α : Type} [Monoid α] (a : Set α) : Set α := ((Submonoid.centralizer a) : Set α)
+noncomputable abbrev ZSubgroupNormalCoreOf {α : Type} [Group α] (a : Set α) : Set α := ((((ZSubOf (S := Subgroup α) a (Subgroup.closure a))).normalCore) : Set α)
+noncomputable abbrev ZAddSubgroupNormalCoreOf {α : Type} [AddGroup α] (a : Set α) : Set α := ((((ZSubOf (S := AddSubgroup α) a (AddSubgroup.closure a))).normalCore) : Set α)
+abbrev ZSubmoduleTorsionOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] : Set α := (Submodule.torsion β α : Set α)
+abbrev ZTorsionByOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : β) : Set α := (Submodule.torsionBy β α a : Set α)
+abbrev ZTorsionBySetOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (s : Set β) : Set α := (Submodule.torsionBySet β α s : Set α)
+abbrev ZTorsionOfOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (x : α) : Set β := (Ideal.torsionOf β α x : Set β)
+abbrev ZIdealIsPrimaryOf {α : Type} [CommRing α] (s : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = s ∧ K.IsPrimary
+abbrev ZSubmoduleIsPrimaryOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (s : Set α) : Prop := ∃ K : Submodule β α, (K : Set α) = s ∧ K.IsPrimary
+abbrev ZSubmoduleIsFullyInvariantOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Prop := ∃ K : Submodule β α, (K : Set α) = s ∧ K.IsFullyInvariant
+abbrev ZSubgroupIsFinitelyNormallyGeneratedOf {α : Type} [Group α] (s : Set α) : Prop := ∃ K : Subgroup α, (K : Set α) = s ∧ K.IsFinitelyNormallyGenerated
+abbrev ZAddSubgroupIsFinitelyNormallyGeneratedOf {α : Type} [AddGroup α] (s : Set α) : Prop := ∃ K : AddSubgroup α, (K : Set α) = s ∧ K.IsFinitelyNormallyGenerated
+abbrev ZAddSubgroupCommensurableOf {α : Type} [AddGroup α] (s t : Set α) : Prop := ∃ H K : AddSubgroup α, (H : Set α) = s ∧ (K : Set α) = t ∧ H.Commensurable K
+noncomputable abbrev ZCardQuotOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : ℝ := (((ZSubOf (S := Submodule β α) s (Submodule.span β s))).cardQuot : ℝ)
+abbrev ZIsEisensteinAtOf {α : Type} [CommRing α] (f : Polynomial α) (s : Set α) : Prop := ∃ P : Ideal α, (P : Set α) = s ∧ Polynomial.IsEisensteinAt f P
+abbrev ZIsWeaklyEisensteinAtOf {α : Type} [CommRing α] (f : Polynomial α) (s : Set α) : Prop := ∃ P : Ideal α, (P : Set α) = s ∧ Polynomial.IsWeaklyEisensteinAt f P
+noncomputable abbrev ZIdealUnderOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : Set β := (Ideal.under β (ZSubOf (S := Ideal α) s (Ideal.span s)) : Set β)
+abbrev ZIdealLiesOverOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) (t : Set β) : Prop := ∃ (P : Ideal α) (p : Ideal β), (P : Set α) = s ∧ (p : Set β) = t ∧ P.LiesOver p
+noncomputable abbrev ZAlgebraMapSubmonoidOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set β) : Set α := (Algebra.algebraMapSubmonoid α (ZSubOf (S := Submonoid β) s (Submonoid.closure s)) : Set α)
+abbrev ZFilterSubsingletonOf {α : Type} (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.Subsingleton
+abbrev ZFilterCoLindelofOf {α : Type} [TopologicalSpace α] : Set (Set α) := (Filter.coLindelof α).sets
+abbrev ZIsExtrFilterOf {α β : Type} [Preorder β] (𝒜 : Set (Set α)) (u : α → β) (x0 : α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ IsExtrFilter u F x0
+abbrev ZIsExtrFilterRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) (x0 : α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ IsExtrFilter u F x0
+abbrev ZBoundedAtFilterRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.BoundedAtFilter u
+abbrev ZZeroAtFilterRealOf {α : Type} (𝒜 : Set (Set α)) (u : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.ZeroAtFilter u
+abbrev ZFilterHasCountableBasisOf {ι α : Type} (𝒜 : Set (Set α)) (p : Set ι) (s : ι → Set α) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.HasCountableBasis (fun i => i ∈ p) s
+abbrev ZTendstoLocallyUniformlyOf {ι α β : Type} [UniformSpace β] [TopologicalSpace α] (𝒜 : Set (Set ι)) (u : ι → α → β) (f : α → β) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ TendstoLocallyUniformly u f F
+abbrev ZTendstoLocallyUniformlyOnOf {ι α β : Type} [UniformSpace β] [TopologicalSpace α] (𝒜 : Set (Set ι)) (u : ι → α → β) (f : α → β) (s : Set α) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ TendstoLocallyUniformlyOn u f F s
+abbrev ZSubmoduleIsTopComplOf {α β : Type} [Ring β] [TopologicalSpace α] [AddCommGroup α] [Module β α] (s t : Set α) : Prop := ∃ K L : Submodule β α, (K : Set α) = s ∧ (L : Set α) = t ∧ K.IsTopCompl L
+abbrev ZSubmoduleClosedComplementedOf {α β : Type} [Ring β] [TopologicalSpace α] [AddCommGroup α] [Module β α] (s : Set α) : Prop := ∃ K : Submodule β α, (K : Set α) = s ∧ K.ClosedComplemented
+noncomputable abbrev ZRamificationIdxOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : ℝ := ((Ideal.ramificationIdx (ZSubOf (S := Ideal α) s (Ideal.span s)) β : ℕ) : ℝ)
+noncomputable abbrev ZInertiaDegOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : ℝ := ((Ideal.inertiaDeg (ZSubOf (S := Ideal α) s (Ideal.span s)) β : ℕ) : ℝ)
+noncomputable abbrev ZRamificationIdxPrimeOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (p : Set β) (s : Set α) : ℝ := ((Ideal.ramificationIdx' (ZSubOf (S := Ideal β) p (Ideal.span p)) (ZSubOf (S := Ideal α) s (Ideal.span s)) : ℕ) : ℝ)
+noncomputable abbrev ZSubmoduleColonOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (s t : Set α) : Set β := (((ZSubOf (S := Submodule β α) s (Submodule.span β s))).colon t : Set β)
+abbrev ZUnitSphereOf {α : Type} [NormedDivisionRing α] : Set α := ((Submonoid.unitSphere α) : Set α)
+abbrev ZLieAlgebraCenterOf {α β : Type} [CommRing β] [LieRing α] [LieAlgebra β α] : Set α := ((LieAlgebra.center β α) : Set α)
+abbrev ZLieDerivedSeriesOf {α β : Type} [CommRing β] [LieRing α] [LieAlgebra β α] (n : ℝ) : Set α := (LieAlgebra.derivedSeries β α ⌊n⌋₊ : Set α)
+abbrev ZAddUpperCentralSeriesOf {α : Type} [AddGroup α] (n : ℝ) : Set α := (AddSubgroup.upperCentralSeries α ⌊n⌋₊ : Set α)
+noncomputable abbrev ZSubmonoidleftInvOf {α : Type} [Monoid α] (a : Set α) : Set α := ((((ZSubOf (S := Submonoid α) a (Submonoid.closure a))).leftInv) : Set α)
+noncomputable abbrev ZAddSubmonoidleftNegOf {α : Type} [AddMonoid α] (a : Set α) : Set α := ((((ZSubOf (S := AddSubmonoid α) a (AddSubmonoid.closure a))).leftNeg) : Set α)
+abbrev ZIsLocalizationMapOf {α β : Type} [CommMonoid α] [CommMonoid β] (s : Set α) (f : α → β) : Prop := ∃ K : Submonoid α, (K : Set α) = s ∧ K.IsLocalizationMap f
+abbrev ZAddOreSetOf {α : Type} [AddMonoid α] (s : Set α) : Prop := ∃ K : AddSubmonoid α, (K : Set α) = s ∧ Nonempty (AddOreLocalization.AddOreSet K)
+abbrev ZIsZLatticeOf {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Prop := ∃ L : Submodule ℤ α, (L : Set α) = s ∧ ∃ _ : DiscreteTopology L, IsZLattice ℝ L
+abbrev ZValuativePosSubmonoidOf {α : Type} [CommRing α] [ValuativeRel α] : Set α := (ValuativeRel.posSubmonoid α : Set α)
+abbrev ZMatrixUnitaryOf {α ι : Type} [CommRing α] [StarRing α] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι α) : Prop := A ∈ Matrix.unitaryGroup ι α
+abbrev ZFiniteAtFilterOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ μ.FiniteAtFilter F
+abbrev ZAECoverOf {ι α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) (𝒜 : Set (Set ι)) (s : ι → Set α) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ MeasureTheory.AECover μ F s
+abbrev ZIntegrableAtFilterOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) (𝒜 : Set (Set α)) (f : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ MeasureTheory.IntegrableAtFilter f F μ
+abbrev ZStronglyMeasurableAtFilterOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) (𝒜 : Set (Set α)) (f : α → ℝ) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ StronglyMeasurableAtFilter f F μ
+abbrev ZTendstoInMeasureRealOf {ι α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) (𝒜 : Set (Set ι)) (u : ι → α → ℝ) (f : α → ℝ) : Prop := ∃ F : Filter ι, F.sets = 𝒜 ∧ MeasureTheory.TendstoInMeasure μ u F f
+abbrev ZIsAdicCompleteOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (I : Set β) : Prop := ∃ J : Ideal β, (J : Set β) = I ∧ IsAdicComplete J α
+abbrev ZIsHausdorffOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (I : Set β) : Prop := ∃ J : Ideal β, (J : Set β) = I ∧ IsHausdorff J α
+abbrev ZIsPrecompleteOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (I : Set β) : Prop := ∃ J : Ideal β, (J : Set β) = I ∧ IsPrecomplete J α
+abbrev ZIsLocalizationAtPrimeOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (I : Set β) : Prop := ∃ J : Ideal β, (J : Set β) = I ∧ ∃ _ : J.IsPrime, IsLocalization.AtPrime α J
+abbrev ZIsAssociatedPrimeOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (I : Set β) : Prop := ∃ J : Ideal β, (J : Set β) = I ∧ IsAssociatedPrime J α
+abbrev ZIdealIsPrimeAsOf {α : Type} [CommRing α] (s : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = s ∧ K.IsPrime
+abbrev ZAddSubmonoidNonnegOf {α : Type} [AddCommMonoid α] [PartialOrder α] [IsOrderedAddMonoid α] : Set α := ((AddSubmonoid.nonneg α) : Set α)
+abbrev ZRingSubgroupsBasisOf {ι α : Type} [Ring α] (s : ι → Set α) : Prop := ∃ B : ι → AddSubgroup α, (∀ i, (B i : Set α) = s i) ∧ RingSubgroupsBasis B
+abbrev ZMeasureCofiniteOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Set (Set α) := μ.cofinite.sets
+noncomputable abbrev ZFilterLimOf {α : Type} [TopologicalSpace α] [Nonempty α] (𝒜 : Set (Set α)) : α := Filter.lim (ZFilOf 𝒜)
+abbrev ZFilterCoclosedLindelofOf {α : Type} [TopologicalSpace α] : Set (Set α) := (Filter.coclosedLindelof α).sets
+abbrev ZIdealIsLocalOf {α : Type} [CommRing α] (s : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = s ∧ K.IsLocal
+abbrev ZAddSubmonoidIsPointedOf {α : Type} [AddGroup α] (s : Set α) : Prop := ∃ K : AddSubmonoid α, (K : Set α) = s ∧ K.IsPointed
+abbrev ZSubmonoidIsMulPointedOf {α : Type} [Group α] (s : Set α) : Prop := ∃ K : Submonoid α, (K : Set α) = s ∧ K.IsMulPointed
+noncomputable abbrev ZAddSubmonoidSupportOf {α : Type} [AddGroup α] (a : Set α) : Set α := ((((ZSubOf (S := AddSubmonoid α) a (AddSubmonoid.closure a))).support) : Set α)
+noncomputable abbrev ZSubmonoidMulSupportOf {α : Type} [Group α] (a : Set α) : Set α := ((((ZSubOf (S := Submonoid α) a (Submonoid.closure a))).mulSupport) : Set α)
+noncomputable abbrev ZCommensuratorOf {α : Type} [Group α] (a : Set α) : Set α := ((Subgroup.Commensurable.commensurator ((ZSubOf (S := Subgroup α) a (Subgroup.closure a)))) : Set α)
+abbrev ZMatrixSpecialUnitaryOf {α ι : Type} [CommRing α] [StarRing α] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι α) : Prop := A ∈ Matrix.specialUnitaryGroup ι α
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
