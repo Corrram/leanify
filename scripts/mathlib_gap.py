@@ -66,6 +66,32 @@ READABLE = {
     "SimpleGraph", "EuclideanSpace", "unitInterval",
 }
 
+# Types that the core binds since the ledger was first made: measures (`a measure on $X$`) and
+# the morphisms between two objects of a category (`$f\colon X\to Y$`).
+READABLE |= {"MeasureTheory.Measure", "Quiver.Hom"}
+
+# Types whose objects a sentence does not bind, but says through an object the core reads and
+# a property; the meaning chooses the bundled object (`if h : ∃ K : Subgroup G, ↑K = s then …
+# (Classical.choose h) else …`), and a result of such a type is said by its coercion. A row
+# that needs only these is `open`; `needs` says which device (`via:subset(Subgroup)`).
+DEVICES = {
+    "subset": """Subgroup AddSubgroup Submonoid AddSubmonoid Subring Subsemiring Subfield Submodule
+        Ideal Subalgebra IntermediateField Subsemigroup AddSubsemigroup NonUnitalSubring
+        NonUnitalSubalgebra NonUnitalSubsemiring StarSubalgebra LieSubalgebra LieSubmodule LieIdeal
+        Sublattice TopologicalSpace.Opens TopologicalSpace.Closeds TopologicalSpace.Compacts
+        TopologicalSpace.NonemptyCompacts TopologicalSpace.PositiveCompacts
+        TopologicalSpace.Clopens""",
+    "map": """MonoidHom AddMonoidHom RingHom LinearMap AlgHom ContinuousLinearMap ContinuousMap MulHom
+        AddHom NonUnitalRingHom OrderHom ZeroHom OneHom MonoidWithZeroHom StarAlgHom LieHom
+        BoundedContinuousFunction ContinuousMultilinearMap MultilinearMap""",
+    "bijection": """Equiv LinearEquiv AlgEquiv RingEquiv MulEquiv AddEquiv Homeomorph MeasurableEquiv
+        OrderIso ContinuousLinearEquiv IsometryEquiv""",
+    "injection": "Function.Embedding OrderEmbedding",
+    "member": "Subtype Set.Elem",
+    "sets of subsets": "Filter",
+}
+DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
+
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run
 
 RECIPE = {
@@ -253,10 +279,14 @@ def main():
             status = "blocked"
             needs = sorted(set(needs) | {name if r.get("projOf") != "structure" else name.rsplit(".", 1)[0]})
         else:
-            status = "blocked" if needs else "open"
+            real = [h for h in needs if h not in DEVICE_OF]
+            status = "blocked" if real else "open"
+            if not real and needs:
+                needs = [f"via:{DEVICE_OF[h]}({h})" for h in needs]
         for n in needs:
-            needs_all[n] += 1
-        if len(needs) == 1:
+            if not n.startswith("via:"):
+                needs_all[n] += 1
+        if len(needs) == 1 and not needs[0].startswith("via:"):
             needs_only[needs[0]] += 1
         prev = old.get(name)
         note = ""

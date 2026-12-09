@@ -1067,6 +1067,26 @@ def pairConsts : M (Option (Nat × Nat × Nat × Nat)) := do
   let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
   pure (do some (← at_ w!"first", ← at_ w!"second", ← at_ w!"pair", ← at_ w!"product"))
 
+/-- A product `p` of the types `a` and `b` is bound: the entries of the vocabulary written for
+four types about it (`Vocab.productFourEntries`: one of their constants needs the class of
+the product at the three) are read at the product, its two factors and each other type `s`
+that the article has bound before (and the real and the complex numbers), `[p, a, b, s]`:
+two matrices over `s` indexed by the two factors and their Kronecker product indexed by the
+pairs, a matrix whose rows and columns are the two factors and the vector of its entries,
+two maps of `s` into the factors and the map into the pairs. Only those entries are looked
+at, each where its constants find their classes (`Vocab.productFoursAt`). -/
+def ensureProductFours (p a b : Ty) : M Unit := do
+  let some (cF, _, _, _) ← pairConsts | return
+  let st ← get
+  let V := st.vocab
+  let some tc := (((V.constNeeds.lookup cF).getD []).head?.bind (·.conApp)).map (·.1) | return
+  let pc : Ty := .tapp (.tapp (.tapp (.tcon tc) (.par 1)) (.par 2)) (.par 0)
+  let ss := ((List.range st.tyVars.length).map Ty.tvar ++ V.tyClasses.map (·.1)).filter fun s =>
+    s != p && s != a && s != b
+  if ss.isEmpty then return
+  let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+  set { st with vocab := V.productFoursAt classes pc (ss.map fun s => [p, a, b, s]) }
+
 /-- The structures that the product of the types `ta` and `tb` has from them: each as its
 class at the new type (`par 0`), with the constant that says so of the projections, and
 whether the constant is said of the two together (`Vocab.constIncl`, the role `product
@@ -1481,6 +1501,16 @@ def arith (op : OpKey) (a b : Tm × Ty) : M (Tm × Ty) := do
           if let .tvar _ := a.2 then
             fail E.finding (w!"an element of " ++ (← tyName a.2) ++ w!" stands before an element of " ++ (← tyName b.2) ++
               w!", whose scalars are the elements of " ++ (← tyName s) ++ w!": the product of the two has no meaning in the vocabulary")
+  -- a number before an element of a type that the article binds without a product and without
+  -- scalars, an additive monoid or group (`n\cdot a`, `na`): the multiple by an integer, or by a
+  -- natural number, the type's method `@zsmul` or `@nsmul` (Mathlib `n • a`). Nothing else reads
+  -- a number before such an element (it is no element of the type)
+  if op == .mul && a.2 == .real then
+    if let .tvar _ := b.2 then
+      if (← method b.2 .mul).isNone && (← method b.2 (.fn w!"@smul")).isNone then
+        for key in [w!"@zsmul", w!"@nsmul"] do
+          if (← method b.2 (.fn key)).isSome then
+            return ← callMethod b.2 (.fn key) [a.1, b.1]
   let mixed := (← ownTy a.2) && (← ownTy b.2) && a.2 != b.2
   -- an element of one type acting on an element of another (`AX` of a matrix and a random
   -- vector): the method `@act` of the second type for the first
@@ -1837,6 +1867,41 @@ def declaredInt (st : St) (v : Codes) (x : Tm) : Tm :=
 /-- The exponent mentions an index. -/
 def indexExp (e : MT) : Bool := (mtIds 32 e).any indexNames.contains
 
+/-- The conjuncts of a statement. -/
+def conjunctsOf : Nat → Tm → List Tm
+  | f + 1, .and p q => conjunctsOf f p ++ conjunctsOf f q
+  | _, t => [t]
+
+/-- Whether the predicate of a binder of a number (`fun x => …`) says that it is an integer, or
+(`natural`) a natural number: `x ∈ ℕ`, or `x ∈ ℤ` with a lower bound `c ≤ x` or `c < x` by a
+numeral (`Let $n\ge0$ be an integer.`, `a positive integer $n$`). -/
+def predSaysInt (natural : Bool) : Tm → Bool
+  | .lam _ _ body =>
+    let cs := conjunctsOf 64 body
+    let nat := cs.any (· == .app (.prim .isNat) (.loc 0))
+    let int := nat || cs.any (· == .app (.prim .isInt) (.loc 0))
+    let lower := cs.any fun c => match c with
+      | .le (.num _) (.loc 0) | .lt (.num _) (.loc 0) => true
+      | _ => false
+    if natural then nat || (int && lower) else int
+  | _ => false
+
+/-- Whether an exponent is an integer, or (`natural`) a natural number, by its letters: built
+from numerals and from letters that the result or the running text binds as such numbers (its
+`Let`), with `+` and products (and, for an integer, `-`). A letter bound otherwise, or another
+formula, is neither (`false`). -/
+def intExp (natural : Bool) : Nat → MT → M Bool
+  | 0, _ => pure false
+  | _ + 1, .num _ => pure true
+  | _ + 1, .id v => do
+    let st ← get
+    pure ((((st.envBinders ++ st.fixed.map (·.2)).find? fun b => b.name == v && b.ty == .real).bind (·.pred)).map
+      (predSaysInt natural) |>.getD false)
+  | f + 1, .add x y | f + 1, .mul x y => do pure ((← intExp natural f x) && (← intExp natural f y))
+  | f + 1, .minus x y => do pure (!natural && (← intExp natural f x) && (← intExp natural f y))
+  | f + 1, .neg x => do pure (!natural && (← intExp natural f x))
+  | _ + 1, _ => pure false
+
 /-- The exponent is written as a quotient (`x^{1/k}`, `x^{\frac{1}{2k}}`): a root, so a
 real power, whatever letters it is built from. -/
 def quotientExp : MT → Bool
@@ -1977,17 +2042,26 @@ def typeRel (phrase : Phrase) (said : Codes) (a b : Nat) : M (Option Tm) := do
   -- (each type of scalars in turn: a module over an algebra `A` and over its ring `R` has
   -- both, and a relation of it with `A` is over `R`)
   let mut fits0 : List Tm := []
-  for sc in (if scalars.isEmpty then [none] else scalars.map some) do
-    let ofScalars ← match sc with
-      | some (.tvar k) => classesOf k
-      | _ => pure []
-    let have_ := (← classesOf a) ++ (← classesOf b) ++ ofScalars
-    fits0 := fits0 ++ cands.filterMap fun m => match m.pred with
-      | .lam (.kind _) .tt (.lam (.kind _) .tt body) =>
-        let t := body.instPars ([Ty.tvar a, .tvar b] ++ sc.toList)
-        if t.anyTy Ty.hasPar then none
-        else if (V.needsOf t).all (V.givesClass have_) then some t else none
-      | _ => none
+  -- (the properties that the binders of the types state of them, `IsStrictOrderedRing R`, are
+  -- looked at only where no meaning has the structures alone: a relation of two convex spaces
+  -- over ordered rings)
+  for withProps in [false, true] do
+    if withProps && !fits0.isEmpty then continue
+    for sc in (if scalars.isEmpty then [none] else scalars.map some) do
+      let ofScalars ← match sc with
+        | some (.tvar k) => do
+          let ps ← propsOf k
+          pure ((← classesOf k) ++ (if withProps then ps else []))
+        | _ => pure []
+      let pa ← propsOf a
+      let pb ← propsOf b
+      let have_ := (← classesOf a) ++ (← classesOf b) ++ ofScalars ++ (if withProps then pa ++ pb else [])
+      fits0 := fits0 ++ cands.filterMap fun m => match m.pred with
+        | .lam (.kind _) .tt (.lam (.kind _) .tt body) =>
+          let t := body.instPars ([Ty.tvar a, .tvar b] ++ sc.toList)
+          if t.anyTy Ty.hasPar then none
+          else if (V.needsOf t).all (V.givesClass have_) then some t else none
+        | _ => none
   let fits := fits0.eraseDups
   -- (two types with several such structures, of which one gives the others, two algebras
   -- over a field: the relation of that structure, `isomorphic` as algebras)
@@ -4946,6 +5020,14 @@ where
           | .neg (.num n) => return (← arith .div (.num 1, .real) (← powLit t z n))
           | _ => do
             let p ← asReal (← term f sc pf e)
+            -- (an exponent that is an integer and not known to be a natural number, `g^n` for
+            -- an integer `n`, `g^{-n}`, `g^{m-n}`, in a type with integer powers (a group): the
+            -- integer power, the type's method `@zpow`; a natural exponent keeps the power of
+            -- the monoid)
+            if (← method t (.fn w!"@zpow")).isSome then
+              if (← intExp false 32 e) && !(← intExp true 32 e) then
+                let (r, rty) ← callMethod t (.fn w!"@zpow") [z, p]
+                return (.guard (.app (.prim .isInt) p) r, rty)
             let (r, rty) ← callMethod t .pow [z, p]
             return (.guard (.app (.prim .isNat) p) r, rty)
       set st0

@@ -874,6 +874,28 @@ def foursAt (V : Vocab) (classes : List (List Ty)) (qs : List (List Ty)) : Vocab
     D.instancesFor q (q.flatMap (V.classesAt classes))) (V.emptiedFor P)
   V.withInstancesOf D
 
+/-- The entries of `G` written for four types (`fourEntries`) about the product of two of
+them: those one of whose constants needs the class `pc` of the product at the types `par 1`,
+`par 2` and `par 0` (the class of the projections, `Pairs (par 1) (par 2) (par 0)`). -/
+def productFourEntries (V : Vocab) (pc : Ty) (G : Generic) : Generic :=
+  let F := fourEntries G
+  let about (t : Tm) : Bool := (V.needsOf t).contains pc
+  { nouns := F.nouns.filter fun n => about n.pred
+    mods := F.mods.filter fun m => about m.pred
+    adjectives := F.adjectives.filter fun a => about a.pred
+    notions := F.notions.filter fun n => about n.value }
+
+/-- The entries of four types about a product (`productFourEntries`), read at each of the
+quadruples `qs` (`[p, a, b, s]`: the product `p` of `a` and `b`, and another type `s`), each
+where its constants find their classes. A vocabulary without such entries is as it was. -/
+def productFoursAt (V : Vocab) (classes : List (List Ty)) (pc : Ty) (qs : List (List Ty)) : Vocab :=
+  if qs.isEmpty then V else
+  let P := V.productFourEntries pc V.generic
+  if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then V else
+  let D := qs.foldl (fun (D : Vocab) q =>
+    D.instancesFor q (q.flatMap (V.classesAt classes))) (V.emptiedFor P)
+  V.withInstancesOf D
+
 /-- The entries written for two types, read for the maps from `a` to `b`. -/
 def withMaps (V : Vocab) (classes : List (List Ty)) (a b : Ty) : Vocab :=
   V.instancesFor [a, b] (V.classesAt classes a ++ V.classesAt classes b)

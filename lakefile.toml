@@ -2145,6 +2145,54 @@ name = "GapNumbersAnalysis3"
 srcDir = "tests"
 globs = ["GapNumbersAnalysis3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch R.
+name = "GapStructuralRest1"
+srcDir = "tests"
+globs = ["GapStructuralRest1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch R.
+name = "GapStructuralRest2"
+srcDir = "tests"
+globs = ["GapStructuralRest2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch Q.
+name = "GapTheories1"
+srcDir = "tests"
+globs = ["GapTheories1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch Q.
+name = "GapTheories2"
+srcDir = "tests"
+globs = ["GapTheories2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch V.
+name = "GapReopenedA1"
+srcDir = "tests"
+globs = ["GapReopenedA1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch V.
+name = "GapReopenedA2"
+srcDir = "tests"
+globs = ["GapReopenedA2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch V.
+name = "GapReopenedA3"
+srcDir = "tests"
+globs = ["GapReopenedA3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch V.
+name = "GapReopenedA4"
+srcDir = "tests"
+globs = ["GapReopenedA4.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

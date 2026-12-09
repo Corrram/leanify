@@ -615,6 +615,44 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.Order.Sub.Defs
+import Mathlib.Algebra.Order.Sub.Basic
+import Mathlib.Algebra.Group.NatPowAssoc
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+import Mathlib.Data.Finset.NoncommProd
+import Mathlib.Computability.AkraBazzi.GrowsPolynomially
+import Mathlib.NumberTheory.FunctionField
+import Mathlib.Order.Heyting.Regular
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import Mathlib.Geometry.Manifold.LocalInvariantProperties
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.ModelTheory.Algebra.Ring.Basic
+import Mathlib.ModelTheory.ElementarySubstructures
+import Mathlib.ModelTheory.Graph
+import Mathlib.RingTheory.WittVector.Isocrystal
+import Mathlib.RingTheory.WittVector.MulCoeff
+import Mathlib.RingTheory.WittVector.FrobeniusFractionField
+import Mathlib.LinearAlgebra.RootSystem.Chain
+import Mathlib.Combinatorics.Graph.Basic
+import Mathlib.Algebra.Group.WithOne.Defs
+import Mathlib.Geometry.Euclidean.MongePoint
+import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
+import Mathlib.LinearAlgebra.Orientation
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.LinearAlgebra.Matrix.Vec
+import Mathlib.Data.Matrix.Block
+import Mathlib.MeasureTheory.Constructions.Cylinders
+import Mathlib.MeasureTheory.Constructions.ClosedCompactCylinders
+import Mathlib.Logic.Function.DependsOn
+import Mathlib.Topology.Hom.ContinuousEval
+import Mathlib.Topology.Hom.ContinuousEvalConst
+import Mathlib.Analysis.Normed.MulAction
+import Mathlib.Analysis.Normed.Operator.Mul
+import Mathlib.RingTheory.IsTensorProduct
+import Mathlib.Topology.Convenient.ContinuousMapGeneratedBy
+import Mathlib.Order.Filter.CardinalInter
+import Mathlib.LinearAlgebra.QuadraticForm.Radical
+import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib.Data.Nat.Count
 import Mathlib.Combinatorics.Schnirelmann
 import Mathlib.Analysis.PSeries
@@ -3616,6 +3654,221 @@ noncomputable abbrev PTorusIntegralOf {ι E : Type} [Fintype ι] [NormedAddCommG
   torusIntegral (fun z : Fin (Fintype.card ι) → ℂ => f (fun i => z (Fintype.equivFin ι i))) (fun k => c ((Fintype.equivFin ι).symm k)) (fun k => R ((Fintype.equivFin ι).symm k))
 abbrev PTorusIntegrableOf {ι E : Type} [Fintype ι] [NormedAddCommGroup E] (f : (ι → ℂ) → E) (c : ι → ℂ) (R : ι → ℝ) : Prop :=
   TorusIntegrable (fun z : Fin (Fintype.card ι) → ℂ => f (fun i => z (Fintype.equivFin ι i))) (fun k => c ((Fintype.equivFin ι).symm k)) (fun k => R ((Fintype.equivFin ι).symm k))
+/-- The finite type structure of a type with two projections is that of the product of the two
+finite types: it has as many elements as the product. -/
+abbrev IsProdFintypeOf {γ α β : Type} [Fintype γ] [Fintype α] [Fintype β] (_p₁ : γ → α) (_p₂ : γ → β) : Prop :=
+  Fintype.card γ = Fintype.card α * Fintype.card β
+theorem prod_fintype {α β : Type} [Fintype α] [Fintype β] :
+    IsProdFintypeOf (fstOf (β := β) : α × β → α) (sndOf (α := α) : α × β → β) := Fintype.card_prod α β
+/-- The decidable equality of a type with two projections is that of the pairs: two elements are
+equal exactly where both components are. -/
+abbrev IsProdDecEqOf {γ α β : Type} [DecidableEq γ] [DecidableEq α] [DecidableEq β] (p₁ : γ → α) (p₂ : γ → β) : Prop :=
+  ∀ x y : γ, decide (x = y) = (decide (p₁ x = p₁ y) && decide (p₂ x = p₂ y))
+theorem prod_decEq {α β : Type} [DecidableEq α] [DecidableEq β] :
+    IsProdDecEqOf (fstOf (β := β) : α × β → α) (sndOf (α := α) : α × β → β) := by
+  intro x y
+  show decide (x = y) = (decide (x.1 = y.1) && decide (x.2 = y.2))
+  simp [Prod.ext_iff]
+abbrev kroneckerOf {γ α β R : Type} [Pairs α β γ] [Mul R] (A : SqMatrix α R) (B : SqMatrix β R) : SqMatrix γ R :=
+  fun p q => Matrix.kronecker A B (@fstOf γ α β _ p, @sndOf γ α β _ p) (@fstOf γ α β _ q, @sndOf γ α β _ q)
+abbrev kroneckerMapOf {γ α β R : Type} [Pairs α β γ] (f : R → R → R) (A : SqMatrix α R) (B : SqMatrix β R) : SqMatrix γ R :=
+  fun p q => Matrix.kroneckerMap f A B (@fstOf γ α β _ p, @sndOf γ α β _ p) (@fstOf γ α β _ q, @sndOf γ α β _ q)
+abbrev matVecOf {γ β α R : Type} [Pairs β α γ] (A : α → β → R) : γ → R :=
+  fun p => Matrix.vec (Matrix.of A) (@fstOf γ β α _ p, @sndOf γ β α _ p)
+abbrev blockDiagOf {γ α β R : Type} [Pairs α β γ] (C : SqMatrix γ R) (k : β) : SqMatrix α R :=
+  Matrix.blockDiag (fun (p q : α × β) => C (@pairOf γ α β _ p.1 p.2) (@pairOf γ α β _ q.1 q.2)) k
+abbrev IsBlockDiagonalOf {γ α β R : Type} [Pairs α β γ] [Zero R] [DecidableEq β] (C : SqMatrix γ R) : Prop :=
+  ∀ p q : γ, C p q = Matrix.blockDiagonal (fun (k : β) (i j : α) => C (@pairOf γ α β _ i k) (@pairOf γ α β _ j k))
+    (@fstOf γ α β _ p, @sndOf γ α β _ p) (@fstOf γ α β _ q, @sndOf γ α β _ q)
+noncomputable abbrev equipartiteAdjOf {γ α β : Type} [Pairs α β γ] [Fintype α] [Fintype β] (p q : γ) : Prop :=
+  (SimpleGraph.completeEquipartiteGraph (Fintype.card α) (Fintype.card β)).Adj
+    (Fintype.equivFin α (@fstOf γ α β _ p), Fintype.equivFin β (@sndOf γ α β _ p))
+    (Fintype.equivFin α (@fstOf γ α β _ q), Fintype.equivFin β (@sndOf γ α β _ q))
+/-- A module `M` over an ordered commutative ring `R` with a chosen orientation for the index type
+`ι` (Mathlib `Module.Oriented R M ι`), with `M` last. -/
+abbrev ROrientedOf (ι R M : Type) [CommRing R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] : Type :=
+  Module.Oriented R M ι
+noncomputable abbrev IsPosOrientedOf {ι M R : Type} [Fintype ι] [DecidableEq ι] [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
+    [AddCommGroup M] [Module R M] [ROrientedOf ι R M] (e : ι → M) : Prop :=
+  ∃ h : LinearIndependent R e ∧ ⊤ ≤ Submodule.span R (Set.range e),
+    (Module.Basis.mk h.1 h.2).orientation = Module.Oriented.positiveOrientation
+/-- Four maps of commutative rings, `f : R → S`, `g : R → R'`, `h : S → S'` and `k : R' → S'`, are ring
+homomorphisms with `h ∘ f = k ∘ g`, and with the algebras that they make the square is a pushout:
+`S'` is the tensor product of `S` and `R'` over `R` (Mathlib `Algebra.IsPushout R S R' S'`). -/
+abbrev IsAlgPushoutOf {R S R' S' : Type} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
+    (f : R → S) (g : R → R') (h : S → S') (k : R' → S') : Prop :=
+  ∃ (f' : R →+* S) (g' : R →+* R') (h' : S →+* S') (k' : R' →+* S') (_ : ⇑f' = f) (_ : ⇑g' = g) (_ : ⇑h' = h) (_ : ⇑k' = k)
+    (hc : h'.comp f' = k'.comp g'),
+    letI := f'.toAlgebra; letI := g'.toAlgebra; letI := h'.toAlgebra; letI := k'.toAlgebra
+    letI : Algebra R S' := (k'.comp g').toAlgebra
+    haveI : IsScalarTower R R' S' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    haveI : IsScalarTower R S S' := IsScalarTower.of_algebraMap_eq (fun x => (RingHom.congr_fun hc x).symm)
+    Algebra.IsPushout R S R' S'
+abbrev ENormSMulOf (E K : Type) [NormedField K] [SeminormedAddCommGroup E] [Module K E] : Prop := ENormSMulClass K E
+abbrev IsRegularNormedOf (R K : Type) [NontriviallyNormedField K] [NonUnitalNormedRing R] [NormedSpace K R] : Prop :=
+  ∃ (_ : IsScalarTower K R R) (_ : SMulCommClass K R R), RegularNormedAlgebra K R
+abbrev IsNondegQuadOf {M P R : Type} [CommRing R] [AddCommGroup M] [AddCommGroup P] [Module R M] [Module R P] (q : M → P) : Prop :=
+  ∃ Q : QuadraticMap R M P, ⇑Q = q ∧ Q.Nondegenerate
+abbrev CardGenSetsOf {κ α : Type} (S : Set κ) (g : Set (Set α)) (s : Set α) : Prop :=
+  Filter.CardinalGenerateSets (c := Cardinal.mk S) g s
+/-- The choosing map of a family given as one type that an element of the product of the members is
+(Lean's dependent function): its value at `i` is the element of the member at `i`. -/
+noncomputable abbrev famSectionOf {ι E : Type} [TypeFamilyOf ι E] (x : (i : ι) → famOf ι E i) : ι → E :=
+  fun i => (famEquivOf ι E).symm ⟨i, x i⟩
+class RMeasFamilyOf (ι E : Type) [TypeFamilyOf ι E] where
+  str : ∀ i, MeasurableSpace (famOf ι E i)
+instance RMeasFamilyOf.inst {ι E : Type} [TypeFamilyOf ι E] [RMeasFamilyOf ι E] (i : ι) : MeasurableSpace (famOf ι E i) :=
+  RMeasFamilyOf.str i
+abbrev IsMeasCylinderOf {ι E : Type} [TypeFamilyOf ι E] [RMeasFamilyOf ι E] (S : Set (ι → E)) : Prop :=
+  {x : (i : ι) → famOf ι E i | famSectionOf x ∈ S} ∈ MeasureTheory.measurableCylinders (famOf ι E)
+abbrev IsClosedCompactCylinderOf {ι E : Type} [TypeFamilyOf ι E] [TopFamilyOf ι E] (S : Set (ι → E)) : Prop :=
+  {x : (i : ι) → famOf ι E i | famSectionOf x ∈ S} ∈ MeasureTheory.closedCompactCylinders (famOf ι E)
+abbrev IsSquareCylinderOf {ι E : Type} [TypeFamilyOf ι E] (C : ι → Set (Set E)) (S : Set (ι → E)) : Prop :=
+  {x : (i : ι) → famOf ι E i | famSectionOf x ∈ S} ∈
+    MeasureTheory.squareCylinders (fun i => {A : Set (famOf ι E i) | (fun a => (famEquivOf ι E).symm ⟨i, a⟩) '' A ∈ C i})
+abbrev DependsOnFamOf {ι E : Type} [TypeFamilyOf ι E] (S : Set (ι → E)) (J : Set ι) : Prop :=
+  DependsOn (fun x : (i : ι) → famOf ι E i => famSectionOf x ∈ S) J
+abbrev famPairingOf {γ M N ι : Type} [Pairs M N γ] (f : ι → M) (g : ι → N) : ι → γ :=
+  fun i => @pairOf γ M N _ (Function.prod f g i).1 (Function.prod f g i).2
+abbrev ContGenByOf {Y Z X ι : Type} [TopologicalSpace Y] [TopologicalSpace Z] [TypeFamilyOf ι X] [TopFamilyOf ι X]
+    (S : Set X) (f : Y → Z) : Prop :=
+  Topology.ContinuousGeneratedBy (fun i : {i : ι // ∃ x ∈ S, fibreIndexOf x = i} => famOf ι X i.1) f
+/-- A type `F` whose elements are maps from `X` to `Y` (Mathlib `FunLike F X Y`), with `F` last. -/
+abbrev RFunLikeOf (Y X F : Type) : Type := FunLike F X Y
+abbrev ContinuousEvalOf {F X Y : Type} [RFunLikeOf Y X F] [TopologicalSpace F] [TopologicalSpace X] [TopologicalSpace Y] : Prop :=
+  ContinuousEval F X Y
+abbrev ContinuousEvalConstOf {F X Y : Type} [RFunLikeOf Y X F] [TopologicalSpace F] [TopologicalSpace Y] : Prop :=
+  ContinuousEvalConst F X Y
+/-- The partial order of a non-unital C*-algebra is a star order: the nonnegative elements are the
+closure of the sums of elements `a^* a` (Mathlib `StarOrderedRing A`), as a property of the order. -/
+class RStarOrderedOf (A : Type) [NonUnitalCStarAlgebra A] [PartialOrder A] : Prop where
+  out : StarOrderedRing A
+instance RStarOrderedOf.inst {A : Type} [NonUnitalCStarAlgebra A] [PartialOrder A] [h : RStarOrderedOf A] : StarOrderedRing A := h.out
+abbrev CPMapClassOf {F A B : Type} [RFunLikeOf B A F] [NonUnitalCStarAlgebra A] [PartialOrder A] [RStarOrderedOf A]
+    [NonUnitalCStarAlgebra B] [PartialOrder B] [RStarOrderedOf B] : Prop :=
+  Nonempty (CompletelyPositiveMapClass F A B)
+/-- A family of topological spaces over a topological space `B`, given as one topological type `E`, with a
+chosen structure of a fibre bundle of fibre `F` (Mathlib `FiberBundle F E`, the topology of the total space
+being that of `E`), with `E` last. -/
+class RFiberBundleOf (F B E : Type) [TopologicalSpace F] [TopologicalSpace B] [TopologicalSpace E] [TypeFamilyOf B E] [TopFamilyOf B E] where
+  str : @FiberBundle B F _ _ (famOf B E) (totalSpaceTopologyOf F B E) _
+noncomputable abbrev bundleExtendOf {E B F : Type} [TopologicalSpace F] [TopologicalSpace B] [TopologicalSpace E] [TypeFamilyOf B E]
+    [TopFamilyOf B E] [AddCommMonoidFamilyOf B E] [RFiberBundleOf F B E] (v : E) : B → E :=
+  letI := totalSpaceTopologyOf F B E
+  haveI : FiberBundle F (famOf B E) := RFiberBundleOf.str
+  fun x' => (famEquivOf B E).symm ⟨x', FiberBundle.extend F (famEquivOf B E v).2 x'⟩
+/-- A family of types `M` over a set `ι` with an addition, given as one type, with a chosen graded scalar
+multiplication `A i → M j → M (i + j)` by another such family `A` (Mathlib `GradedMonoid.GSMul A M`), with
+`M` last. -/
+class RGSMulOf (A ι M : Type) [Add ι] [TypeFamilyOf ι A] [TypeFamilyOf ι M] where
+  str : GradedMonoid.GSMul (famOf ι A) (famOf ι M)
+noncomputable abbrev gsmulOf {M ι A : Type} [Add ι] [TypeFamilyOf ι A] [TypeFamilyOf ι M] [RGSMulOf A ι M] (m : M) (a : A) : M :=
+  (famEquivOf ι M).symm ⟨(famEquivOf ι A a).1 +ᵥ (famEquivOf ι M m).1,
+    @GradedMonoid.GSMul.smul ι ι (famOf ι A) (famOf ι M) _ RGSMulOf.str _ _ (famEquivOf ι A a).2 (famEquivOf ι M m).2⟩
+/-- A topological space `H` with a chosen model with corners on the real normed space `E` (Mathlib `ModelWithCorners ℝ E H`, a structure, as the class of the model space over the space of its vectors: a statement about every `H` with the class is one about every model with corners). -/
+class QCornerModel (E H : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] where
+  model : ModelWithCorners ℝ E H
+abbrev QManifoldBoundaryOf {M H E : Type} [TopologicalSpace M] [TopologicalSpace H] [ChartedSpace H M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QCornerModel E H] : Set M := (QCornerModel.model (E := E) (H := H)).boundary M
+abbrev QManifoldInteriorOf {M H E : Type} [TopologicalSpace M] [TopologicalSpace H] [ChartedSpace H M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QCornerModel E H] : Set M := (QCornerModel.model (E := E) (H := H)).interior M
+abbrev QLiftPropWithinAtOf {M N H : Type} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace H] [ChartedSpace H M] [ChartedSpace H N] (P : (H → H) → Set H → H → Prop) (f : M → N) (s : Set M) (x : M) : Prop := ChartedSpace.LiftPropWithinAt P f s x
+abbrev QLiftPropOnOf {M N H : Type} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace H] [ChartedSpace H M] [ChartedSpace H N] (P : (H → H) → Set H → H → Prop) (f : M → N) (s : Set M) : Prop := ChartedSpace.LiftPropOn P f s
+abbrev QLiftPropAtOf {M N H : Type} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace H] [ChartedSpace H M] [ChartedSpace H N] (P : (H → H) → Set H → H → Prop) (f : M → N) (x : M) : Prop := ChartedSpace.LiftPropAt P f x
+abbrev QLiftPropOf {M N H : Type} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace H] [ChartedSpace H M] [ChartedSpace H N] (P : (H → H) → Set H → H → Prop) (f : M → N) : Prop := ChartedSpace.LiftProp P f
+/-- A real normed space of finite dimension (Mathlib `FiniteDimensional ℝ E`), as a property of the normed space. -/
+abbrev QFiniteDimReal (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] : Prop := FiniteDimensional ℝ E
+noncomputable abbrev QIsPlotOf {E X : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [QFiniteDimReal E] [DiffeologicalSpace X] (p : E → X) : Prop := Diffeology.IsPlot (p ∘ (stdOrthonormalBasis ℝ E).repr.symm)
+/-- A structure for the first-order language of graphs, with one binary relation (Mathlib `FirstOrder.Language.graph.Structure V`). -/
+abbrev QGraphLangStructure (V : Type) : Type := FirstOrder.Language.graph.Structure V
+/-- A structure for the language of graphs that is a model of the theory of simple graphs (Mathlib `V ⊨ FirstOrder.Language.Theory.simpleGraph`). -/
+abbrev QSimpleGraphModel (V : Type) [QGraphLangStructure V] : Prop := FirstOrder.Language.Theory.Model V FirstOrder.Language.Theory.simpleGraph
+abbrev QSimpleGraphOfStructure {V : Type} [QGraphLangStructure V] [QSimpleGraphModel V] : SimpleGraph V := FirstOrder.Language.simpleGraphOfStructure V
+/-- A type with a structure for some first-order language (Mathlib `L.Structure M` for a language `L : FirstOrder.Language`, both chosen: a statement about every type with the class is one about every structure of every language, in the lowest universe). -/
+class QFirstOrderStructure (M : Type) where
+  lang : FirstOrder.Language.{0, 0}
+  [str : lang.Structure M]
+abbrev QMeetsDefinableOf {M : Type} [QFirstOrderStructure M] (s : Set M) : Prop := letI := QFirstOrderStructure.str (M := M); (QFirstOrderStructure.lang M).MeetsDefinable s
+abbrev QIsocrystalOver {V k : Type} [AddCommGroup V] [CommRing k] : Prop := ∃ (p : ℕ) (_ : Fact p.Prime) (_ : CharP k p) (_ : PerfectRing k p), Nonempty (WittVector.Isocrystal p k V)
+open Classical in
+noncomputable abbrev QWittNthRemainderOf {k : Type} [CommRing k] (x y : ℝ → k) (n : ℝ) : k :=
+  if h : (ringChar k).Prime then haveI := Fact.mk h; WittVector.nthRemainder (ringChar k) ⌊n⌋₊ (fun i => x i) (fun i => y i) else 0
+open Classical in
+noncomputable abbrev QFrobeniusRotationCoeffOf {k : Type} [Field k] [IsAlgClosed k] (x y : ℝ → k) (n : ℝ) : k :=
+  if h : (ringChar k).Prime ∧ x 0 ≠ 0 ∧ y 0 ≠ 0 then haveI := Fact.mk h.1
+    WittVector.frobeniusRotationCoeff (ringChar k) (a₁ := WittVector.mk (ringChar k) fun i => x i) (a₂ := WittVector.mk (ringChar k) fun i => y i) (by simpa using h.2.1) (by simpa using h.2.2) ⌊n⌋₊ else 0
+open Classical in
+noncomputable abbrev QChainTopCoeffOf {ι M R : Type} [AddCommGroup M] [CommRing R] [Module R M] (a : ι → M) (i j : ι) : ℝ :=
+  if h : Finite ι ∧ CharZero R ∧ IsDomain R ∧ ∃ P : RootPairing ι R M (Module.Dual R M), P.IsCrystallographic ∧ ⇑P.root = a then
+    haveI := h.1; haveI := h.2.1; haveI := h.2.2.1; haveI := h.2.2.2.choose_spec.1
+    (h.2.2.2.choose.chainTopCoeff i j : ℝ) else 0
+open Classical in
+noncomputable abbrev QChainBotCoeffOf {ι M R : Type} [AddCommGroup M] [CommRing R] [Module R M] (a : ι → M) (i j : ι) : ℝ :=
+  if h : Finite ι ∧ CharZero R ∧ IsDomain R ∧ ∃ P : RootPairing ι R M (Module.Dual R M), P.IsCrystallographic ∧ ⇑P.root = a then
+    haveI := h.1; haveI := h.2.1; haveI := h.2.2.1; haveI := h.2.2.2.choose_spec.1
+    (h.2.2.2.choose.chainBotCoeff i j : ℝ) else 0
+open Classical in
+noncomputable abbrev QChainTopIdxOf {ι M R : Type} [AddCommGroup M] [CommRing R] [Module R M] (a : ι → M) (i j : ι) : ι :=
+  if h : Finite ι ∧ CharZero R ∧ IsDomain R ∧ ∃ P : RootPairing ι R M (Module.Dual R M), P.IsCrystallographic ∧ ⇑P.root = a then
+    haveI := h.1; haveI := h.2.1; haveI := h.2.2.1; haveI := h.2.2.2.choose_spec.1
+    h.2.2.2.choose.chainTopIdx i j else j
+open Classical in
+noncomputable abbrev QChainBotIdxOf {ι M R : Type} [AddCommGroup M] [CommRing R] [Module R M] (a : ι → M) (i j : ι) : ι :=
+  if h : Finite ι ∧ CharZero R ∧ IsDomain R ∧ ∃ P : RootPairing ι R M (Module.Dual R M), P.IsCrystallographic ∧ ⇑P.root = a then
+    haveI := h.1; haveI := h.2.1; haveI := h.2.2.1; haveI := h.2.2.2.choose_spec.1
+    h.2.2.2.choose.chainBotIdx i j else j
+/-- A type `E` of edge labels with a chosen multigraph on the vertices `V` (Mathlib `Graph V E`, a structure, as the class of the edges over the vertices: a statement about every `E` with the class is one about every multigraph). -/
+class QMultigraphOver (V E : Type) where
+  graph : Graph V E
+abbrev QIncidenceSetOf {E V : Type} [QMultigraphOver V E] (x : V) : Set E := (QMultigraphOver.graph (V := V) (E := E)).incidenceSet x
+abbrev QLoopSetOf {E V : Type} [QMultigraphOver V E] (x : V) : Set E := (QMultigraphOver.graph (V := V) (E := E)).loopSet x
+open Classical in
+noncomputable abbrev QIncOtherOf {E V : Type} [QMultigraphOver V E] (e : E) (x : V) : V :=
+  if h : (QMultigraphOver.graph (V := V) (E := E)).Inc e x then h.other else x
+/-- A type `W` identified with the type `α` with a zero adjoined (Mathlib `WithZero α`): every `WithZero α` is one, by the identity. -/
+class QWithZeroOver (α W : Type) where
+  equiv : W ≃ WithZero α
+open Classical in
+noncomputable abbrev QUnzeroOf {W α : Type} [QWithZeroOver α W] [Nonempty α] (x : W) : α :=
+  if h : QWithZeroOver.equiv (α := α) x ≠ 0 then WithZero.unzero h else Classical.arbitrary α
+abbrev QWithZeroCoeOf {W α : Type} [QWithZeroOver α W] (a : α) : W := (QWithZeroOver.equiv (α := α)).symm (a : WithZero α)
+/-- A type `W` identified with the type `α` with a one adjoined (Mathlib `WithOne α`): every `WithOne α` is one, by the identity. -/
+class QWithOneOver (α W : Type) where
+  equiv : W ≃ WithOne α
+open Classical in
+noncomputable abbrev QUnoneOf {W α : Type} [QWithOneOver α W] [Nonempty α] (x : W) : α :=
+  if h : QWithOneOver.equiv (α := α) x ≠ 1 then WithOne.unone h else Classical.arbitrary α
+abbrev QWithOneCoeOf {W α : Type} [QWithOneOver α W] (a : α) : W := (QWithOneOver.equiv (α := α)).symm (a : WithOne α)
+abbrev QOrthocentricSystemOf {P V : Type} [MetricSpace P] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [NormedAddTorsor V P] (s : Set P) : Prop := EuclideanGeometry.OrthocentricSystem s
+abbrev QConvexCombCommOf {X S R : Type} [Ring S] [PartialOrder S] [IsStrictOrderedRing S] [Ring R] [PartialOrder R] [IsStrictOrderedRing R] [Convexity.ConvexSpace S X] [Convexity.ConvexSpace R X] : Prop := Convexity.IsConvexCombComm R S X
+abbrev QAffineConvexOf {P V R : Type} [Ring R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup V] [Module R V] [AddTorsor V P] [Convexity.ConvexSpace R P] : Prop := Convexity.IsAffineConvexSpace R V P
+abbrev VTorsorQuotOf {α β : Type} [Group β] [Torsor β α] (p q : α) : β := p /ₛ q
+abbrev VTorsorActOf {α β : Type} [Group β] [Torsor β α] (g : β) (p : α) : α := g • p
+abbrev VAddOrbitOf {α β : Type} [AddMonoid β] [AddAction β α] (x : α) : Set α := AddAction.orbit β x
+abbrev VIsAddBlockOf {α : Type} (β : Type) [AddMonoid β] [AddAction β α] (B : Set α) : Prop := AddAction.IsBlock β B
+abbrev VAddFixedByOf {α β : Type} [AddMonoid β] [AddAction β α] (g : β) (_ : Set α) : Set α := AddAction.fixedBy α g
+abbrev VNatPow (M : Type) : Type := Pow M ℕ
+noncomputable abbrev VNatPowOf {α : Type} [VNatPow α] (a : α) (n : ℝ) : α := a ^ ⌊n⌋₊
+noncomputable abbrev VResultantOf {α : Type} [CommRing α] (f g : Polynomial α) : α := Polynomial.resultant f g
+noncomputable abbrev VPrimitiveRootsOf {α : Type} [CommRing α] [IsDomain α] (k : ℝ) : Set α := ↑(primitiveRoots ⌊k⌋₊ α)
+abbrev VIsPrimitiveRootOf {α : Type} [CommMonoid α] (x : α) (n : ℝ) : Prop := IsPrimitiveRoot x ⌊n⌋₊
+abbrev VIsRootOfUnityOf {α : Type} [CommMonoid α] (x : α) : Prop := ∃ n : ℕ, 0 < n ∧ x ^ n = 1
+abbrev VGrowsPolynomiallyOf (f : ℝ → ℝ) : Prop := AkraBazziRecurrence.GrowsPolynomially f
+noncomputable def VNoncommProdOf {ι M : Type} [Monoid M] (g : ι → M) (A : Set ι) : M := by
+  classical exact if h : A.Finite ∧ A.Pairwise (fun i j => Commute (g i) (g j)) then h.1.toFinset.noncommProd g (by rw [Set.Finite.coe_toFinset]; exact h.2) else 1
+noncomputable def VNoncommSumOf {ι M : Type} [AddMonoid M] (g : ι → M) (A : Set ι) : M := by
+  classical exact if h : A.Finite ∧ A.Pairwise (fun i j => AddCommute (g i) (g j)) then h.1.toFinset.noncommSum g (by rw [Set.Finite.coe_toFinset]; exact h.2) else 0
+noncomputable abbrev VPrimeFactorsOf {α : Type} [CommRing α] [NormalizationMonoid α] [UniqueFactorizationMonoid α] (a : α) : Set α := ↑(UniqueFactorizationMonoid.primeFactors a)
+/-- `K` is a function field over `F`: a finite extension of the rational functions `F(t)`, for some
+algebra structure of `F(t)` on `K` that has `F` in it (`FunctionField F K`). -/
+class VFunctionFieldOf (β α : Type) [Field β] [Field α] : Prop where
+  out : ∃ _ : Algebra (RatFunc β) α, FunctionField β α
+abbrev VHeytingRegularOf {α : Type} [HeytingAlgebra α] (a : α) : Prop := Heyting.IsRegular a
+abbrev VPseudocomplOf {α : Type} [HeytingAlgebra α] (a : α) : α := aᶜ
+abbrev VIsTorsionPowersOf {R M : Type} [Ring R] [AddCommGroup M] [Module R M] (p : R) (_ : Set M) : Prop := Module.IsTorsion' M (Submonoid.powers p)
+noncomputable abbrev VNsmulOf {α : Type} [AddMonoid α] (n : ℝ) (a : α) : α := ⌊n⌋₊ • a
+noncomputable abbrev VZsmulOf {α : Type} [AddGroup α] (n : ℝ) (a : α) : α := ⌊n⌋ • a
+noncomputable abbrev VZpowOf {α : Type} [Group α] (a : α) (n : ℝ) : α := a ^ ⌊n⌋
+abbrev VOneLePartOf {α : Type} [Lattice α] [Group α] (a : α) : α := a⁺ᵐ
+abbrev VLeOnePartOf {α : Type} [Lattice α] [Group α] (a : α) : α := a⁻ᵐ
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

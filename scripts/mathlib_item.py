@@ -48,6 +48,9 @@ import argparse
 import csv
 import os
 import re
+import collections
+import time
+import random
 import subprocess
 import sys
 import tempfile
@@ -212,6 +215,60 @@ def stage(name, cmd, show=25):
     return False, r.stdout
 
 
+STAMP = os.path.join(ROOT, ".lake", "gate-full.stamp")
+SAMPLE = 12
+
+
+def git(*args):
+    r = subprocess.run(["git"] + list(args), cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def norm_lines(text):
+    """The lines of a vocabulary file as a multiset that ignores layout: a table split into
+    chunks (`def table3 … := [`, `]`, a trailing comma) is the same table."""
+    c = collections.Counter()
+    for l in text.splitlines():
+        l = l.strip().rstrip(",")
+        if not l or l in ("]", "[") or re.match(r"def table\d* ", l) or l.startswith("def table :"):
+            continue
+        c[l] += 1
+    return c
+
+
+def full_gate_reason(a):
+    """Why the certificates of all articles must be built (None: the new and changed ones and a
+    sample suffice). The full build is needed when the core changed, or when a vocabulary file
+    lost or changed a line (a meaning an old certificate may use); entries only added are
+    seen by stage 5, which compares every reading."""
+    if a.full:
+        return "asked with --full"
+    if not os.path.exists(STAMP):
+        return "no full gate recorded yet"
+    stamp = open(STAMP, encoding="utf-8").read().strip()
+    if git("cat-file", "-e", stamp + "^{commit}") is None:
+        return "the commit of the last full gate is unknown"
+    files = (git("diff", "--name-only", stamp, "--", "Leanify") or "").split()
+    files += [f for f in (git("ls-files", "--others", "--exclude-standard", "Leanify") or "").split()]
+    for f in sorted(set(files)):
+        if not f.startswith("Leanify/Library/"):
+            return f"the core changed ({f})"
+        old = git("show", f"{stamp}:{f}")
+        if old is None:
+            continue   # a new file of the vocabulary
+        new = open(os.path.join(ROOT, f), encoding="utf-8").read()
+        if norm_lines(old) - norm_lines(new):
+            return f"{f} lost or changed a line"
+    return None
+
+
+def changed_articles():
+    stamp = open(STAMP, encoding="utf-8").read().strip()
+    names = (git("diff", "--name-only", stamp, "--", "tests") or "").split()
+    names += (git("ls-files", "--others", "--exclude-standard", "tests") or "").split()
+    return {n.split("/")[1] for n in names if n.count("/") >= 2}
+
+
 def cmd_gate(a):
     ok, _ = stage("1 build     (lake build leanify glossary)", [LEAN, "build", "leanify", "glossary"])
     if not ok:
@@ -254,8 +311,21 @@ def cmd_gate(a):
             print(f"ok    4 article    {art}: pin updated" if r.returncode == 0 else "FAIL  prepare\n" + r.stdout[:600])
     # (one `lake build` of all the certificates: lake starts once and uses every core; the
     # loop below then finds each article built and only reports it)
+    full = True
     if not a.article:
         libs = [os.path.basename(os.path.dirname(art)) for art in articles]
+        why = full_gate_reason(a)
+        full = why is not None
+        if full:
+            print(f"      all {len(libs)} certificates: {why}")
+        else:
+            changed = changed_articles() & set(libs)
+            rest = sorted(set(libs) - changed)
+            rnd = random.Random(time.strftime("%Y%m%d%H"))
+            sample = rnd.sample(rest, min(SAMPLE, len(rest)))
+            print(f"      incremental: the {len(changed)} new or changed articles and {len(sample)} of the other "
+                  f"{len(rest)} at random (the vocabulary only grew; stage 5 compares every reading; --full builds all)")
+            libs = sorted(changed) + sample
         ok, _ = stage(f"4 articles   ({len(libs)} certificates in one lake build)", [LEAN, "build"] + libs, show=40)
         if not ok:
             return 1
@@ -279,6 +349,11 @@ def cmd_gate(a):
         for l in out.splitlines():
             if "readings unchanged" in l:
                 print("      " + l)
+        # (a passed full gate of a committed state is the base of the next incremental ones)
+        if full and not a.article and not (git("status", "--porcelain", "--", "Leanify") or "").strip():
+            with open(STAMP, "w", encoding="utf-8") as f:
+                f.write((git("rev-parse", "HEAD") or "").strip() + "\n")
+            print("      recorded as the last full gate (.lake/gate-full.stamp)")
     return 0 if ok else 1
 
 
@@ -457,6 +532,7 @@ def main():
     g = s.add_parser("gate")
     g.add_argument("article", nargs="?")
     g.add_argument("--fast", action="store_true")
+    g.add_argument("--full", action="store_true")
     g.add_argument("--accept", action="store_true")
     g.set_defaults(f=cmd_gate)
     cv = s.add_parser("covered")

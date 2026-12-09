@@ -5302,7 +5302,36 @@ def classes : List TyCon := [
   { name := w!"type-graded commutative ring", lean := w!"Leanify.Types.GCommRingOf", args := [.par 1], needs := [K0 + 95, K0 + 97], argNeeds := [169], gives := [K0 + 107, K0 + 106] },  -- K0 + 108
   { name := w!"riemannian bundle metric", lean := w!"Leanify.Types.RiemannianBundleOf", args := [.par 1], needs := [K0 + 95, K0 + 98, K0 + 97, K0 + 99] },  -- K0 + 109
   { name := w!"fibrewise inner product", lean := w!"Leanify.Types.InnerProductFamilyOf", args := [.par 1], needs := [K0 + 95] },  -- K0 + 110
-  { name := w!"bounding sieve", lean := w!"Leanify.Types.PBoundingSieveAt" }  -- K0 + 111
+  { name := w!"bounding sieve", lean := w!"Leanify.Types.PBoundingSieveAt" },  -- K0 + 111
+  { name := w!"orientation", lean := w!"Leanify.Types.ROrientedOf", args := [.par 2, .par 1], needs := [24, 35], argNeeds := [11, 33, 107] },  -- K0 + 112
+  { name := w!"fibrewise measurable space", lean := w!"Leanify.Types.RMeasFamilyOf", args := [.par 1], needs := [K0 + 95] },  -- K0 + 113
+  { name := w!"bundled maps", lean := w!"Leanify.Types.RFunLikeOf", args := [.par 2, .par 1] },  -- K0 + 114
+  { name := w!"star order", lean := w!"Leanify.Types.RStarOrderedOf", needs := [SegF3.K0 + 1, 33], prop := true },  -- K0 + 115
+  { name := w!"fibre bundle structure", lean := w!"Leanify.Types.RFiberBundleOf", args := [.par 2, .par 1], needs := [13, K0 + 95, K0 + 98], argNeeds := [13] },  -- K0 + 116
+  { name := w!"graded scalar multiplication", lean := w!"Leanify.Types.RGSMulOf", args := [.par 2, .par 1], needs := [K0 + 95], argNeeds := [6, K0 + 95] },  -- K0 + 117
+  { name := w!"model with corners", lean := w!"Leanify.Types.QCornerModel", args := [.par 1], needs := [13], argNeeds := [26, 27] },  -- K0 + 118
+  { name := w!"finite-dimensional real normed space", lean := w!"Leanify.Types.QFiniteDimReal", needs := [26, 27], prop := true },  -- K0 + 119
+  { name := w!"compatible ring structure", lean := w!"FirstOrder.Ring.CompatibleRing", needs := [6, 0, 8, 1, 7] },  -- K0 + 120
+  { name := w!"graph-language structure", lean := w!"Leanify.Types.QGraphLangStructure" },  -- K0 + 121
+  { name := w!"model of the theory of simple graphs", lean := w!"Leanify.Types.QSimpleGraphModel", needs := [K0 + 121], prop := true },  -- K0 + 122
+  { name := w!"first-order structure", lean := w!"Leanify.Types.QFirstOrderStructure" },  -- K0 + 123
+  { name := w!"multigraph", lean := w!"Leanify.Types.QMultigraphOver", args := [.par 1] },  -- K0 + 124
+  { name := w!"zero adjunction", lean := w!"Leanify.Types.QWithZeroOver", args := [.par 1] },  -- K0 + 125
+  { name := w!"one adjunction", lean := w!"Leanify.Types.QWithOneOver", args := [.par 1] },  -- K0 + 126
+  { name := w!"convex space", lean := w!"Convexity.ConvexSpace", args := [.par 1], argNeeds := [10, 33, 107] },  -- K0 + 127
+  { name := w!"distributive action", lean := w!"DistribMulAction", args := [.par 1], needs := [167], argNeeds := [3], gives := [178] },  -- K0 + 128
+  { name := w!"multiplicative distributive action", lean := w!"MulDistribMulAction", args := [.par 1], needs := [3], argNeeds := [3], gives := [178] },  -- K0 + 129
+  { name := w!"monotone left multiplication", lean := w!"MulLeftMono", needs := [0, 30], prop := true },  -- K0 + 130
+  { name := w!"monotone right multiplication", lean := w!"MulRightMono", needs := [0, 30], prop := true },  -- K0 + 131
+  { name := w!"truncated subtraction", lean := w!"OrderedSub", needs := [30, 6, 9], prop := true },  -- K0 + 132
+  { name := w!"preprimitive additive action", lean := w!"AddAction.IsPreprimitive", args := [.par 1], needs := [SegB1.K0 + 54], argNeeds := [168], prop := true },  -- K0 + 133
+  { name := w!"natural powers", lean := w!"Leanify.Types.VNatPow" },  -- K0 + 134
+  { name := w!"power-associative natural powers", lean := w!"NatPowAssoc", needs := [192, K0 + 134], prop := true },  -- K0 + 135
+  { name := w!"multiplicative normed group", lean := w!"NormedGroup", gives := [SegC1.K0 + 42, 15] },  -- K0 + 136
+  { name := w!"Klein four-group", lean := w!"IsKleinFour", needs := [4], prop := true },  -- K0 + 137
+  { name := w!"function field", lean := w!"Leanify.Types.VFunctionFieldOf", args := [.par 1], needs := [12], argNeeds := [12], prop := true },  -- K0 + 138
+  { name := w!"semisimple Lie algebra", lean := w!"LieAlgebra.IsSemisimple", args := [.par 1], needs := [97], argNeeds := [11], prop := true },  -- K0 + 139
+  { name := w!"finitely presented additive group", lean := w!"AddGroup.IsFinitelyPresented", needs := [168], prop := true }  -- K0 + 140
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -5954,9 +5983,84 @@ def table7 : List (Ty × Codes × Codes × List Ty) := [
   ((C ⟶ P) ⟶ (C ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsConservativeOn}", w!"Leanify.Types.PIsConservativeOnOf", [cls 26, clsOver 40 C]),  -- C0 + 633
   ((C ⟶ P) ⟶ (C ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsExactOn}", w!"Leanify.Types.PIsExactOnOf", [cls 26, clsOver 40 C]),  -- C0 + 634
   (((P ⟶ C) ⟶ Q) ⟶ (P ⟶ C) ⟶ (P ⟶ .real) ⟶ Q, w!"\\oiint", w!"Leanify.Types.PTorusIntegralOf", [cls 182, cls 26 Q, clsOver 40 C Q]),  -- C0 + 635
-  (((P ⟶ C) ⟶ Q) ⟶ (P ⟶ C) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{TorusIntegrable}", w!"Leanify.Types.PTorusIntegrableOf", [cls 182, cls 26 Q])  -- C0 + 636
+  (((P ⟶ C) ⟶ Q) ⟶ (P ⟶ C) ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{TorusIntegrable}", w!"Leanify.Types.PTorusIntegrableOf", [cls 182, cls 26 Q]),  -- C0 + 636
+  ((P ⟶ .par 1) ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{ProductFintype}", w!"Leanify.Types.IsProdFintypeOf", [cls 182, cls 182 Q, cls 182 (.par 2)]),  -- C0 + 637
+  ((P ⟶ .par 1) ⟶ (P ⟶ .par 2) ⟶ .prop, w!"\\operatorname{ProductDecidableEq}", w!"Leanify.Types.IsProdDecEqOf", [cls 183, cls 183 Q, cls 183 (.par 2)]),  -- C0 + 638
+  (.tapp (.tapp (.tcon 184) (Q)) (.par 3) ⟶ .tapp (.tapp (.tcon 184) (.par 2)) (.par 3) ⟶ .tapp (.tapp (.tcon 184) (P)) (.par 3), w!"\\operatorname{kron}", w!"Leanify.Types.kroneckerOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P, cls 0 (.par 3)]),  -- C0 + 639
+  ((.par 3 ⟶ .par 3 ⟶ .par 3) ⟶ .tapp (.tapp (.tcon 184) (Q)) (.par 3) ⟶ .tapp (.tapp (.tcon 184) (.par 2)) (.par 3) ⟶ .tapp (.tapp (.tcon 184) (P)) (.par 3), w!"\\operatorname{kronMap}", w!"Leanify.Types.kroneckerMapOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P]),  -- C0 + 640
+  ((.par 2 ⟶ Q ⟶ .par 3) ⟶ P ⟶ .par 3, w!"\\operatorname{vec}", w!"Leanify.Types.matVecOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P]),  -- C0 + 641
+  (.tapp (.tapp (.tcon 184) (P)) (.par 3) ⟶ .par 2 ⟶ .tapp (.tapp (.tcon 184) (Q)) (.par 3), w!"\\operatorname{blockDiag}", w!"Leanify.Types.blockDiagOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P]),  -- C0 + 642
+  (.tapp (.tapp (.tcon 184) (P)) (.par 3) ⟶ .prop, w!"\\operatorname{BlockDiagonal}", w!"Leanify.Types.IsBlockDiagonalOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P, cls 7 (.par 3), cls 183 (.par 2)]),  -- C0 + 643
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{CEP}", w!"Leanify.Types.equipartiteAdjOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P, cls 182 Q, cls 182 (.par 2)]),  -- C0 + 644
+  (PQ ⟶ .prop, w!"\\operatorname{PosOriented}", w!"Leanify.Types.IsPosOrientedOf", [cls 182, cls 183, cls 11 (.par 2), cls 33 (.par 2), cls 107 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q, .tapp (.tapp (.tapp (.tcon (K0 + 112)) (P)) (.par 2)) Q]),  -- C0 + 645
+  ((P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ (Q ⟶ .par 3) ⟶ (.par 2 ⟶ .par 3) ⟶ .prop, w!"\\operatorname{IsPushout}", w!"Leanify.Types.IsAlgPushoutOf", [cls 11, cls 11 Q, cls 11 (.par 2), cls 11 (.par 3)]),  -- C0 + 646
+  (.prop, w!"\\operatorname{ENormSMulClass}", w!"Leanify.Types.ENormSMulOf", [cls 39 Q, cls 198, clsOver 35 Q]),  -- C0 + 647
+  (.prop, w!"\\operatorname{RegularNormedAlgebra}", w!"Leanify.Types.IsRegularNormedOf", [cls 145 Q, cls 209, clsOver 40 Q]),  -- C0 + 648
+  (PQ ⟶ .prop, w!"\\operatorname{QuadNondegenerate}", w!"Leanify.Types.IsNondegQuadOf", [cls 11 (.par 2), cls 24, cls 24 Q, clsOver 35 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 649
+  (SP ⟶ (SQ ⟶ .prop) ⟶ SQ ⟶ .prop, w!"\\operatorname{CardinalGenerateSets}", w!"Leanify.Types.CardGenSetsOf", []),  -- C0 + 650
+  ((PQ ⟶ .prop) ⟶ .prop, w!"\\operatorname{MeasurableCylinder}", w!"Leanify.Types.IsMeasCylinderOf", [clsOver (K0 + 95) P Q, clsOver (K0 + 113) P Q]),  -- C0 + 651
+  ((PQ ⟶ .prop) ⟶ .prop, w!"\\operatorname{ClosedCompactCylinder}", w!"Leanify.Types.IsClosedCompactCylinderOf", [clsOver (K0 + 95) P Q, clsOver (K0 + 98) P Q]),  -- C0 + 652
+  ((P ⟶ SQ ⟶ .prop) ⟶ (PQ ⟶ .prop) ⟶ .prop, w!"\\operatorname{SquareCylinder}", w!"Leanify.Types.IsSquareCylinderOf", [clsOver (K0 + 95) P Q]),  -- C0 + 653
+  ((PQ ⟶ .prop) ⟶ SP ⟶ .prop, w!"\\operatorname{DependsOn}", w!"Leanify.Types.DependsOnFamOf", [clsOver (K0 + 95) P Q]),  -- C0 + 654
+  ((.par 3 ⟶ Q) ⟶ (.par 3 ⟶ .par 2) ⟶ .par 3 ⟶ P, w!"\\operatorname{prod}", w!"Leanify.Types.famPairingOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) (.par 2)) P]),  -- C0 + 655
+  ((.par 2 ⟶ .prop) ⟶ PQ ⟶ .prop, w!"\\operatorname{ContinuousGeneratedBy}", w!"Leanify.Types.ContGenByOf", [cls 13, cls 13 Q, clsOver (K0 + 95) (.par 3) (.par 2), clsOver (K0 + 98) (.par 3) (.par 2)]),  -- C0 + 656
+  (.prop, w!"\\operatorname{ContinuousEval}", w!"Leanify.Types.ContinuousEvalOf", [.tapp (.tapp (.tapp (.tcon (K0 + 114)) (.par 2)) (Q)) P, cls 13, cls 13 Q, cls 13 (.par 2)]),  -- C0 + 657
+  (.prop, w!"\\operatorname{ContinuousEvalConst}", w!"Leanify.Types.ContinuousEvalConstOf", [.tapp (.tapp (.tapp (.tcon (K0 + 114)) (.par 2)) (Q)) P, cls 13, cls 13 (.par 2)]),  -- C0 + 658
+  (.prop, w!"\\operatorname{CompletelyPositiveMapClass}", w!"Leanify.Types.CPMapClassOf", [.tapp (.tapp (.tapp (.tcon (K0 + 114)) (.par 2)) (Q)) P, cls (SegF3.K0 + 1) Q, cls 33 Q, cls (K0 + 115) Q, cls (SegF3.K0 + 1) (.par 2), cls 33 (.par 2), cls (K0 + 115) (.par 2)]),  -- C0 + 659
+  (P ⟶ Q ⟶ P, w!"\\operatorname{extend}", w!"Leanify.Types.bundleExtendOf", [cls 13 (.par 2), cls 13 Q, cls 13, clsOver (K0 + 95) Q, clsOver (K0 + 98) Q, clsOver (K0 + 96) Q, .tapp (.tapp (.tapp (.tcon (K0 + 116)) (.par 2)) (Q)) P]),  -- C0 + 660
+  (P ⟶ .par 2 ⟶ P, w!"\\operatorname{gsmul}", w!"Leanify.Types.gsmulOf", [cls 6 Q, clsOver (K0 + 95) Q (.par 2), clsOver (K0 + 95) Q, .tapp (.tapp (.tapp (.tcon (K0 + 117)) (.par 2)) (Q)) P]),  -- C0 + 661
+  (SP, w!"\\operatorname{Mboundary}", w!"Leanify.Types.QManifoldBoundaryOf", [cls 13, cls 13 Q, clsOver (K0 + 0) Q, cls 26 (.par 2), clsR 27 (.par 2), clsOver (K0 + 118) (.par 2) Q]),  -- C0 + 662
+  (SP, w!"\\operatorname{Minterior}", w!"Leanify.Types.QManifoldInteriorOf", [cls 13, cls 13 Q, clsOver (K0 + 0) Q, cls 26 (.par 2), clsR 27 (.par 2), clsOver (K0 + 118) (.par 2) Q]),  -- C0 + 663
+  (((.par 2 ⟶ .par 2) ⟶ (.par 2 ⟶ .prop) ⟶ .par 2 ⟶ .prop) ⟶ PQ ⟶ SP ⟶ P ⟶ .prop, w!"\\operatorname{LiftPropWithinAt}", w!"Leanify.Types.QLiftPropWithinAtOf", [cls 13, cls 13 Q, cls 13 (.par 2), clsOver (K0 + 0) (.par 2), clsOver (K0 + 0) (.par 2) Q]),  -- C0 + 664
+  (((.par 2 ⟶ .par 2) ⟶ (.par 2 ⟶ .prop) ⟶ .par 2 ⟶ .prop) ⟶ PQ ⟶ SP ⟶ .prop, w!"\\operatorname{LiftPropOn}", w!"Leanify.Types.QLiftPropOnOf", [cls 13, cls 13 Q, cls 13 (.par 2), clsOver (K0 + 0) (.par 2), clsOver (K0 + 0) (.par 2) Q]),  -- C0 + 665
+  (((.par 2 ⟶ .par 2) ⟶ (.par 2 ⟶ .prop) ⟶ .par 2 ⟶ .prop) ⟶ PQ ⟶ P ⟶ .prop, w!"\\operatorname{LiftPropAt}", w!"Leanify.Types.QLiftPropAtOf", [cls 13, cls 13 Q, cls 13 (.par 2), clsOver (K0 + 0) (.par 2), clsOver (K0 + 0) (.par 2) Q]),  -- C0 + 666
+  (((.par 2 ⟶ .par 2) ⟶ (.par 2 ⟶ .prop) ⟶ .par 2 ⟶ .prop) ⟶ PQ ⟶ .prop, w!"\\operatorname{LiftProp}", w!"Leanify.Types.QLiftPropOf", [cls 13, cls 13 Q, cls 13 (.par 2), clsOver (K0 + 0) (.par 2), clsOver (K0 + 0) (.par 2) Q]),  -- C0 + 667
+  (PQ ⟶ .prop, w!"\\operatorname{IsPlot}", w!"Leanify.Types.QIsPlotOf", [cls 26, clsR 28, cls (K0 + 119), cls (SegF3.K0 + 16) Q]),  -- C0 + 668
+  (GR, w!"\\operatorname{graphOfStructure}", w!"Leanify.Types.QSimpleGraphOfStructure", [cls (K0 + 121), cls (K0 + 122)]),  -- C0 + 669
+  (SP ⟶ .prop, w!"\\operatorname{MeetsDefinable}", w!"Leanify.Types.QMeetsDefinableOf", [cls (K0 + 123)]),  -- C0 + 670
+  (.prop, w!"\\operatorname{Isocrystal}", w!"Leanify.Types.QIsocrystalOver", [cls 24, cls 11 Q]),  -- C0 + 671
+  (SEQ ⟶ SEQ ⟶ .real ⟶ P, w!"\\operatorname{nthRemainder}", w!"Leanify.Types.QWittNthRemainderOf", [cls 11]),  -- C0 + 672
+  (SEQ ⟶ SEQ ⟶ .real ⟶ P, w!"\\operatorname{frobeniusRotationCoeff}", w!"Leanify.Types.QFrobeniusRotationCoeffOf", [cls 12, cls 56]),  -- C0 + 673
+  (PQ ⟶ P ⟶ P ⟶ .real, w!"\\operatorname{chainTopCoeff}", w!"Leanify.Types.QChainTopCoeffOf", [cls 24 Q, cls 11 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 674
+  (PQ ⟶ P ⟶ P ⟶ .real, w!"\\operatorname{chainBotCoeff}", w!"Leanify.Types.QChainBotCoeffOf", [cls 24 Q, cls 11 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 675
+  (PQ ⟶ P ⟶ P ⟶ P, w!"\\operatorname{chainTopIdx}", w!"Leanify.Types.QChainTopIdxOf", [cls 24 Q, cls 11 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 676
+  (PQ ⟶ P ⟶ P ⟶ P, w!"\\operatorname{chainBotIdx}", w!"Leanify.Types.QChainBotIdxOf", [cls 24 Q, cls 11 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 677
+  (Q ⟶ SP, w!"\\operatorname{incidenceSet}", w!"Leanify.Types.QIncidenceSetOf", [clsOver (K0 + 124) Q]),  -- C0 + 678
+  (Q ⟶ SP, w!"\\operatorname{loopSet}", w!"Leanify.Types.QLoopSetOf", [clsOver (K0 + 124) Q]),  -- C0 + 679
+  (P ⟶ Q ⟶ Q, w!"\\operatorname{other}", w!"Leanify.Types.QIncOtherOf", [clsOver (K0 + 124) Q]),  -- C0 + 680
+  (PQ, w!"\\operatorname{unzero}", w!"Leanify.Types.QUnzeroOf", [clsOver (K0 + 125) Q, cls 20 Q]),  -- C0 + 681
+  (Q ⟶ P, w!"\\operatorname{coe}", w!"Leanify.Types.QWithZeroCoeOf", [clsOver (K0 + 125) Q]),  -- C0 + 682
+  (PQ, w!"\\operatorname{unone}", w!"Leanify.Types.QUnoneOf", [clsOver (K0 + 126) Q, cls 20 Q]),  -- C0 + 683
+  (Q ⟶ P, w!"\\operatorname{coe}", w!"Leanify.Types.QWithOneCoeOf", [clsOver (K0 + 126) Q]),  -- C0 + 684
+  (SP ⟶ .prop, w!"\\operatorname{OrthocentricSystem}", w!"Leanify.Types.QOrthocentricSystemOf", [cls 15, cls 26 Q, clsR 28 Q, clsOver (SegC2.K0 + 39) Q]),  -- C0 + 685
+  (.prop, w!"\\operatorname{IsConvexCombComm}", w!"Leanify.Types.QConvexCombCommOf", [cls 10 Q, cls 33 Q, cls 107 Q, cls 10 (.par 2), cls 33 (.par 2), cls 107 (.par 2), clsOver (K0 + 127) Q, clsOver (K0 + 127) (.par 2)]),  -- C0 + 686
+  (.prop, w!"\\operatorname{IsAffineConvexSpace}", w!"Leanify.Types.QAffineConvexOf", [cls 10 (.par 2), cls 33 (.par 2), cls 107 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q, clsOver 179 Q, clsOver (K0 + 127) (.par 2)]),  -- C0 + 687
+  (P ⟶ P ⟶ Q, w!"\\operatorname{sdiv}", w!"Leanify.Types.VTorsorQuotOf", [cls 4 Q, clsOver (SegB1.K0 + 53) Q]),  -- C0 + 688
+  (Q ⟶ P ⟶ P, w!"#1\\cdot #2", w!"Leanify.Types.VTorsorActOf", [cls 4 Q, clsOver (SegB1.K0 + 53) Q]),  -- C0 + 689
+  (P ⟶ SP, w!"\\operatorname{Orb}", w!"Leanify.Types.VAddOrbitOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 690
+  (SP ⟶ .prop, w!"\\operatorname{Block}", w!"Leanify.Types.VIsAddBlockOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 691
+  (Q ⟶ SP ⟶ SP, w!"\\operatorname{fixedBy}", w!"Leanify.Types.VAddFixedByOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 692
+  (P ⟶ .real ⟶ P, w!"^", w!"Leanify.Types.VNatPowOf", [cls (K0 + 134)]),  -- C0 + 693
+  (POL ⟶ POL ⟶ P, w!"\\operatorname{Res}", w!"Leanify.Types.VResultantOf", [cls 11]),  -- C0 + 694
+  (.real ⟶ SP, w!"\\operatorname{primitiveRoots}", w!"Leanify.Types.VPrimitiveRootsOf", [cls 11, cls 48]),  -- C0 + 695
+  (P ⟶ .real ⟶ .prop, w!"\\operatorname{IsPrimitiveRoot}", w!"Leanify.Types.VIsPrimitiveRootOf", [cls 80]),  -- C0 + 696
+  (P ⟶ .prop, w!"\\operatorname{IsRootOfUnity}", w!"Leanify.Types.VIsRootOfUnityOf", [cls 80]),  -- C0 + 697
+  ((.real ⟶ .real) ⟶ .prop, w!"\\operatorname{GrowsPolynomially}", w!"Leanify.Types.VGrowsPolynomiallyOf", []),  -- C0 + 698
+  (PQ ⟶ SP ⟶ Q, w!"\\prod^{\\mathrm{nc}}", w!"Leanify.Types.VNoncommProdOf", [cls 3 Q])  -- C0 + 699
 ]
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7
+def table8 : List (Ty × Codes × Codes × List Ty) := [
+  (PQ ⟶ SP ⟶ Q, w!"\\sum^{\\mathrm{nc}}", w!"Leanify.Types.VNoncommSumOf", [cls 167 Q]),  -- C0 + 700
+  (P ⟶ SP, w!"\\operatorname{primeFactors}", w!"Leanify.Types.VPrimeFactorsOf", [cls 11, cls (SegB2.K0 + 3), cls 53]),  -- C0 + 701
+  (P ⟶ .prop, w!"\\operatorname{HeytingRegular}", w!"Leanify.Types.VHeytingRegularOf", [cls 129]),  -- C0 + 702
+  (P ⟶ P, w!"#^{\\complement}", w!"Leanify.Types.VPseudocomplOf", [cls 129]),  -- C0 + 703
+  (P ⟶ SQ ⟶ .prop, w!"\\operatorname{IsTorsion}", w!"Leanify.Types.VIsTorsionPowersOf", [cls 10, cls 24 Q, clsOver 35 P Q]),  -- C0 + 704
+  (.real ⟶ P ⟶ P, w!"#1\\cdot #2", w!"Leanify.Types.VNsmulOf", [cls 167]),  -- C0 + 705
+  (.real ⟶ P ⟶ P, w!"#1\\cdot #2", w!"Leanify.Types.VZsmulOf", [cls 168]),  -- C0 + 706
+  (P ⟶ .real ⟶ P, w!"^", w!"Leanify.Types.VZpowOf", [cls 4]),  -- C0 + 707
+  (P ⟶ P, w!"#^{+}", w!"Leanify.Types.VOneLePartOf", [cls 81, cls 4]),  -- C0 + 708
+  (P ⟶ P, w!"#^{-}", w!"Leanify.Types.VLeOnePartOf", [cls 81, cls 4])  -- C0 + 709
+]
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -5964,8 +6068,50 @@ def indexed : List Nat := [
   C0 + 532,
   C0 + 533
 ]
+-- «SegA: product structures» the constants of the segment that say of the two projections of a
+-- product that a structure of it is the one from its factors (the role `product structure`,
+-- `Elab.inducedOnProduct`), each with the theorem of the model that says it of Lean's product
+-- (`Vocab.constBuilt`)
+def productStructures : List (Nat × Codes) := [
+  (C0 + 637, w!"Leanify.Types.prod_fintype"),
+  (C0 + 638, w!"Leanify.Types.prod_decEq")
+]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
+  kindOver phrase!"distributively acted additive monoid" phrase!"distributively acted additive monoids" [cls 167, clsOver (K0 + 128) Q] "over a monoid `M` of the article: an additive monoid with an action `m • a` of `M` by additive maps, `m • 0 = 0` and `m • (a + b) = m • a + m • b` (Mathlib `AddMonoid A`, `DistribMulAction M A`)",
+  kindOver phrase!"distributively acted additive abelian group" phrase!"distributively acted additive abelian groups" [cls 24, clsOver (K0 + 128) Q] "over a group `G` of the article: an additive abelian group with an action `g • a` of `G` by additive maps, a `G`-module of group cohomology (Mathlib `AddCommGroup A`, `DistribMulAction G A`)",
+  kindOver phrase!"distributively acted abelian group" phrase!"distributively acted abelian groups" [cls 5, clsOver (K0 + 129) Q] "over a group `G` of the article: an abelian group, written multiplicatively, with an action `g • a` of `G` by group homomorphisms, `g • (a b) = (g • a) (g • b)` (a multiplicative `G`-module: the units of a Galois extension; Mathlib `CommGroup M`, `MulDistribMulAction G M`)",
+  kindOver phrase!"distributively acted monoid" phrase!"distributively acted monoids" [cls 3, clsOver (K0 + 129) Q] "over a monoid `M` of the article: a monoid with an action of `M` by monoid homomorphisms (Mathlib `Monoid A`, `MulDistribMulAction M A`)",
+  kind phrase!"left-ordered group" phrase!"left-ordered groups" [4, 34, K0 + 130] "a group with a total order that multiplication on the left preserves: `b ≤ c` gives `a b ≤ a c` (Mathlib `Group G`, `LinearOrder G`, `MulLeftMono G`)",
+  kind phrase!"right-ordered group" phrase!"right-ordered groups" [4, 34, K0 + 131] "a group with a total order that multiplication on the right preserves: `b ≤ c` gives `b a ≤ c a` (Mathlib `Group G`, `LinearOrder G`, `MulRightMono G`)",
+  kind phrase!"bi-ordered group" phrase!"bi-ordered groups" [4, 34, K0 + 130, K0 + 131] "a group with a total order that multiplication on both sides preserves (Mathlib `Group G`, `LinearOrder G`, `MulLeftMono G`, `MulRightMono G`)",
+  kind phrase!"canonically ordered additive monoid with truncated subtraction" phrase!"canonically ordered additive monoids with truncated subtraction" [169, 33, 171, 231, 9, K0 + 132] "a canonically ordered additive monoid with a subtraction `a - b`, the least `c` with `a ≤ b + c` (a monus: the natural numbers, the nonnegative reals, multisets; Mathlib `CanonicallyOrderedAdd`, `Sub`, `OrderedSub`)",
+  kind phrase!"boolean ring" phrase!"boolean rings" [147] "a ring in which every element is idempotent, `a a = a` (Mathlib `BooleanRing`; an adjective `boolean` that an article defines is read before this noun)",
+  kind phrase!"power-associative nonassociative ring" phrase!"power-associative nonassociative rings" [192, K0 + 134, K0 + 135] "a nonassociative ring with natural powers `a^n` for which `a^(m+n) = a^m a^n` (Mathlib `NonAssocRing A`, `Pow A ℕ`, `NatPowAssoc A`)",
+  kind phrase!"multiplicative normed group" phrase!"multiplicative normed groups" [K0 + 136] "a group, written multiplicatively, with a norm: a metric space with `dist x y = ‖x⁻¹ * y‖` (Mathlib `NormedGroup`)",
+  kind phrase!"klein four-group" phrase!"klein four-groups" [4, K0 + 137] "a group with four elements, all of order at most two (Mathlib `Group G`, `IsKleinFour G`; the field `structures` has the group `V_4` itself as a constant)",
+  kindOver phrase!"function field" phrase!"function fields" [cls 12, clsOver (K0 + 138) Q] "over a field `F` of the article: a field that is a finite extension of the field `F(t)` of rational functions, for some such structure (Mathlib `∃ _ : Algebra (RatFunc F) K, FunctionField F K`)",
+  kindOver phrase!"semisimple lie algebra" phrase!"semisimple lie algebras" [cls 96, clsOver 97 Q, clsOver (K0 + 139) Q] "over a commutative ring or a field `K` of the article: its ideals are independent, generate it and are not abelian, the sum of simple ideals (Mathlib `LieAlgebra.IsSemisimple K L`; the adjective `semisimple` alone is said of modules)",
+  kind phrase!"lattice-ordered commutative group" phrase!"lattice-ordered commutative groups" [5, 81, K0 + 85] "a commutative group, written multiplicatively, that is a lattice, with multiplication monotone (an l-group; Mathlib `CommGroup`, `Lattice`, `IsOrderedMonoid`)",
+  kindOver phrase!"model space with corners" phrase!"model spaces with corners" [cls 13, clsOver (K0 + 118) Q] "over a real normed space `E` of the article: a topological space `H` with a model with corners, an embedding of `H` into `E` with a continuous left inverse whose range is a closed set with dense interior, as a half-space or a quadrant (Mathlib `ModelWithCorners ℝ E H`, a chosen one)",
+  kindOf phrase!"euclidean inner product space" phrase!"euclidean inner product spaces" [cls 26, clsR 28, cls (K0 + 119)] "a real inner product space of finite dimension, which is isometric to a space `ℝⁿ` with its Euclidean norm (Mathlib `InnerProductSpace ℝ E`, `FiniteDimensional ℝ E`)",
+  kind phrase!"language-compatible ring" phrase!"language-compatible rings" [10, K0 + 120] "a ring with a structure for the first-order language of rings whose function symbols are interpreted by the operations of the ring (Mathlib `Ring`, `FirstOrder.Ring.CompatibleRing`)",
+  kind phrase!"language-compatible field" phrase!"language-compatible fields" [12, K0 + 120] "a field with a structure for the first-order language of rings whose function symbols are interpreted by the operations of the field (Mathlib `Field`, `FirstOrder.Ring.CompatibleRing`)",
+  kind phrase!"simple-graph structure" phrase!"simple-graph structures" [K0 + 121, K0 + 122] "a set with a structure for the first-order language of graphs, one binary relation, that is a model of the theory of simple graphs: the relation is irreflexive and symmetric (Mathlib `FirstOrder.Language.graph.Structure V`, `V ⊨ FirstOrder.Language.Theory.simpleGraph`)",
+  kind phrase!"first-order structure" phrase!"first-order structures" [K0 + 123] "a set with a structure for a first-order language: an interpretation of the function and relation symbols of the language, both chosen with the set (Mathlib `FirstOrder.Language`, `L.Structure M`)",
+  kindOver phrase!"multigraph edge set" phrase!"multigraph edge sets" [clsOver (K0 + 124) Q] "over a set `V` of the article, the vertices: a set `E` of edge labels with a multigraph, a set of vertices, a set of edges and for each edge its one or two ends; loops and parallel edges are allowed (Mathlib `Graph V E`, a chosen one)",
+  kindOver phrase!"zero-adjoined copy" phrase!"zero-adjoined copies" [clsOver (K0 + 125) Q] "over a set `A` of the article: a set identified with `A` and one more element, a zero adjoined to it (Mathlib `WithZero A`, along a chosen bijection)",
+  kindOver phrase!"one-adjoined copy" phrase!"one-adjoined copies" [clsOver (K0 + 126) Q] "over a set `A` of the article: a set identified with `A` and one more element, a one adjoined to it (Mathlib `WithOne A`, along a chosen bijection)",
+  kindOver phrase!"euclidean affine space" phrase!"euclidean affine spaces" [cls 15, clsOver (SegC2.K0 + 39) Q] "over a normed group `V` of the article (an inner product space): a metric space that is an affine space over `V` with the distance `d(p, q) = ‖p - q‖` (Mathlib `MetricSpace P`, `NormedAddTorsor V P`)",
+  kindOver phrase!"convex space" phrase!"convex spaces" [clsOver (K0 + 127) Q] "over an ordered ring `R` of the article: a set with convex combinations of its points with weights in `R`, by families of weights of finite support (Mathlib `Convexity.ConvexSpace R X`)",
+  kindOver phrase!"oriented module" phrase!"oriented modules" [cls 24, clsOver 35 Q, .tapp (.tapp (.tapp (.tcon (K0 + 112)) (.par 2)) (Q)) P] "over an ordered commutative ring `R` and over a set `I` of indices, both of the article: `an oriented module $M$ over $R$ and over $I$`, a module with a chosen orientation of its alternating maps of `I` arguments, its positive orientation (Mathlib `AddCommGroup M`, `Module R M`, `Module.Oriented R M I`)",
+  kindOver phrase!"fibred measurable space" phrase!"fibred measurable spaces" [clsOver (K0 + 95) Q, clsOver (K0 + 113) Q] "over a set `I` of the article, also bound as `Let $(M_i)_{i\\in I}$ be a family of measurable spaces.`: a family of measurable spaces indexed by `I`, given as one type, the disjoint union of the family (the type and its family of members, `Leanify.Types.TypeFamilyOf`, with `MeasurableSpace (M i)` for every `i`)",
+  kindOver phrase!"bundled map space" phrase!"bundled map spaces" [.tapp (.tapp (.tapp (.tcon (K0 + 114)) (.par 2)) (Q)) P] "over two sets `X` and `Y` of the article: `a bundled map space $F$ over $X$ and over $Y$`, a set whose elements are maps from `X` to `Y`, injectively (Mathlib `FunLike F X Y`)",
+  kindOver phrase!"topological bundled map space" phrase!"topological bundled map spaces" [.tapp (.tapp (.tapp (.tcon (K0 + 114)) (.par 2)) (Q)) P, cls 13] "over two sets `X` and `Y` of the article: a set of maps from `X` to `Y` with a topology (Mathlib `FunLike F X Y`, `TopologicalSpace F`)",
+  kind [PItem.w w!"ordered", PItem.w w!"nonunital", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebra"] [PItem.w w!"ordered", PItem.w w!"nonunital", PItem.m cstar, PItem.w w!"-", PItem.w w!"algebras"] [SegF3.K0 + 1, 33, K0 + 115] "a non-unital C*-algebra with a partial order whose nonnegative elements are the closure of the sums of elements `a^* a` (Mathlib `NonUnitalCStarAlgebra A`, `PartialOrder A`, `StarOrderedRing A`)",
+  kindOver phrase!"fibre bundle" phrase!"fibre bundles" [cls 13, clsOver (K0 + 95) Q, clsOver (K0 + 98) Q, .tapp (.tapp (.tapp (.tcon (K0 + 116)) (.par 2)) (Q)) P] "over a topological space `B` and of a topological space `F`, both of the article: `a fibre bundle $E$ over $B$ of $F$`, a family of topological spaces indexed by `B` given as one topological type, with a chosen structure of a fibre bundle of fibre `F` (Mathlib `FiberBundle F E`)",
+  kindOver phrase!"additive fibre bundle" phrase!"additive fibre bundles" [cls 13, clsOver (K0 + 95) Q, clsOver (K0 + 98) Q, clsOver (K0 + 96) Q, .tapp (.tapp (.tapp (.tcon (K0 + 116)) (.par 2)) (Q)) P] "over a topological space `B` and of a topological space `F`, both of the article: a fibre bundle whose fibres are additive commutative monoids (Mathlib `FiberBundle F E`, `AddCommMonoid (E b)`)",
+  kindOver phrase!"graded-scaled fibred set" phrase!"graded-scaled fibred sets" [clsOver (K0 + 95) Q, .tapp (.tapp (.tapp (.tcon (K0 + 117)) (.par 2)) (Q)) P] "over a set `I` with an addition and of a fibred set `A` over `I`, both of the article: `a graded-scaled fibred set $M$ over $I$ of $A$`, a family of types indexed by `I` given as one type, with a chosen scalar multiplication `A_i → M_j → M_(i+j)` (Mathlib `GradedMonoid.GSMul A M`)",
   kindOver phrase!"fibred set" phrase!"fibred sets" [clsOver (K0 + 95) Q] "over a set `I` of the article, also bound as `Let $(M_i)_{i\\in I}$ be a family of sets.`: a family of types indexed by `I`, given as one type, the disjoint union of the family (the type of the pairs of an index `i` and an element of `M_i`; `$M_i$` is the set of its elements over `i`). A statement about every such type is one about every family of types `A : I → Type` (Lean `Leanify.Types.TypeFamilyOf`, with `Σ i, A i` as the type)",
   kindOver phrase!"fibred additive commutative monoid" phrase!"fibred additive commutative monoids" [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q] "over a set `I` of the article, also bound as `Let $(M_i)_{i\\in I}$ be a family of additive commutative monoids.`: a family of additive commutative monoids indexed by `I`, given as one type, the disjoint union of the family (the type of the pairs of an index `i` and an element of `M_i`; `$M_i$` is the set of its elements over `i`). (Mathlib `∀ i, AddCommMonoid (A i)`)",
   kindOver phrase!"fibred additive abelian group" phrase!"fibred additive abelian groups" [clsOver (K0 + 95) Q, clsOver (K0 + 97) Q] "over a set `I` of the article, also bound as `Let $(M_i)_{i\\in I}$ be a family of additive abelian groups.`: a family of additive abelian groups indexed by `I`, given as one type, the disjoint union of the family (the type of the pairs of an index `i` and an element of `M_i`; `$M_i$` is the set of its elements over `i`). (Mathlib `∀ i, AddCommGroup (A i)`)",
@@ -6043,6 +6189,24 @@ def kinds : List Noun := [
 ]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
+  { phrase := phrase!"with monotone left multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 130))),
+    doc := "of a set with a multiplication and an order: `b ≤ c` gives `a * b ≤ a * c` (Mathlib `MulLeftMono`)" },
+  { phrase := phrase!"with monotone right multiplication", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 131))),
+    doc := "of a set with a multiplication and an order: `b ≤ c` gives `b * a ≤ c * a` (Mathlib `MulRightMono`)" },
+  { phrase := phrase!"preprimitive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 133) Q)),
+    doc := "of a set with an action of an additive group: the action is transitive and has only trivial blocks (Mathlib `AddAction.IsPreprimitive G X`)" },
+  kindAdj phrase!"finitely presented" (K0 + 140) "of an additive group (Mathlib `AddGroup.IsFinitelyPresented`)",
+  kindRel phrase!"isocrystalline over $v$" (C0 + 671) "of an additive abelian group `V` and a commutative ring `k`: `k` is a perfect ring of prime characteristic `p`, and `V` has the structure of an isocrystal over it, a vector space over the field of fractions of the Witt vectors of `k` with a Frobenius-semilinear automorphism (some structure Mathlib `WittVector.Isocrystal p k V`; the prime is the characteristic of `k`)",
+  kindRel phrase!"combination-commuting over $v$" (C0 + 686) "of a convex space over two ordered rings `R` and `S`, said of the space about `S`: the convex combinations with weights in `R` commute with those with weights in `S`, a combination over `R` of combinations over `S` is the combination over `S` of the combinations over `R` (Mathlib `Convexity.IsConvexCombComm R S X`)" true,
+  kindRel phrase!"affinely convex over $v$" (C0 + 687) "of an affine space over a module `V` that is a convex space over the ordered ring `R` of the scalars of `V`, said of the space about `V`: its convex combinations are the affine combinations (Mathlib `Convexity.IsAffineConvexSpace R V P`)" true,
+  kindRel phrase!"extended-norm-multiplicative over $v$" (C0 + 647) "of a seminormed additive group that is a module over a normed field: the extended norm of a multiple is the product of the extended norms, `‖r • x‖ₑ = ‖r‖ₑ * ‖x‖ₑ` (Mathlib `ENormSMulClass K E`)",
+  kindRel phrase!"regularly normed over $v$" (C0 + 648) "of a normed ring, not necessarily with a `1`, that is a normed space over a nontrivially normed field `K` whose scalars commute with the multiplication: the map of an element to its left multiplication, a continuous linear map of the ring, is an isometry (Mathlib `RegularNormedAlgebra K R`, with `IsScalarTower K R R` and `SMulCommClass K R R`)",
+  { phrase := phrase!"evaluation-continuous", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.constAt (C0 + 657) [P, Q, .par 2]),
+    doc := "of a topological space `F` of maps between two topological spaces `X` and `Y`: the evaluation `(f, x) ↦ f x` is continuous on `F × X` (Mathlib `ContinuousEval F X Y`)" },
+  { phrase := phrase!"pointwise evaluation-continuous", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.constAt (C0 + 658) [P, Q, .par 2]),
+    doc := "of a topological space `F` of maps from a set `X` into a topological space `Y`: for every `x`, the evaluation `f ↦ f x` is continuous on `F` (Mathlib `ContinuousEvalConst F X Y`)" },
+  { phrase := phrase!"completely positive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.constAt (C0 + 659) [P, Q, .par 2]),
+    doc := "of a space `F` of maps between two ordered non-unital C*-algebras: every map of `F` is completely positive, it sends the nonnegative square matrices over the first to nonnegative ones over the second, entrywise (Mathlib `CompletelyPositiveMapClass F A B`, some structure of it)" },
   kindRel phrase!"graded-scalable by $v$" (C0 + 589) "of two families of types over the same indices, a set with an addition: there is a scalar multiplication `A_i → M_j → M_{i+j}` of the second on the first (some structure Mathlib `GradedMonoid.GSMul A M`, for one index type acting on itself by addition)" true,
   kindRel phrase!"graded-actable by $v$" (C0 + 590) "of a family of types and a type-graded monoid over the same indices: there is a scalar multiplication `A_i → M_j → M_{i+j}` that is an action of the graded monoid (some structure Mathlib `GradedMonoid.GMulAction A M`, for one index type acting on itself by addition)" true,
   kindRel phrase!"graded-algebraic by $v$" (C0 + 591) "of a type-graded semiring and a commutative semiring `R`: there are module structures over `R` at every index and a map of `R` into `A_0` that make the direct sum an algebra over `R` (some structure Mathlib `DirectSum.GAlgebra R A`)" true,
@@ -6187,6 +6351,14 @@ def kindMods : List Modifier := [
 ]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  subsetNoun phrase!"block" phrase!"blocks" (kk1 (C0 + 691)) "of a set with an action of an additive monoid: a subset whose translates are equal to it or disjoint from it (Mathlib `AddAction.IsBlock G B`)",
+  elemNoun phrase!"root of unity" phrase!"roots of unity" (fun x => k1 (C0 + 697) x) "of an element of a commutative monoid (a ring, a field): `ζ^n = 1` for some `n ≥ 1` (Mathlib `IsOfFinOrder ζ`, `∃ n, 0 < n ∧ ζ ^ n = 1`); `a primitive $n$th root of unity` is one with `IsPrimitiveRoot ζ n`",
+  { sing := phrase!"germ property", plural := phrase!"germ properties", ty := (P ⟶ P) ⟶ SP ⟶ P ⟶ .prop, pred := close (lamT ((P ⟶ P) ⟶ SP ⟶ P ⟶ .prop) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT ((P ⟶ P) ⟶ SP ⟶ P ⟶ .prop) (fun _ => tt) fun _ => allT P fun x => app a x),
+    needsArg := true,
+    doc := "a property of a map of a type into itself, a set and a point (of the germ of the map within the set at the point), as a variable: `Let $T$ be a germ property on $H$`; what a local invariant property of the maps between charted spaces over `H` is lifted from (Mathlib `P : (H → H) → Set H → H → Prop`)" },
+  mapNoun phrase!"plot" phrase!"plots" (kk1 (C0 + 668)) "of a map from a real inner product space of finite dimension to a diffeological space: read in the coordinates of an orthonormal basis, a map of `ℝⁿ`, it is one of the plots of the diffeology; the plots are closed under smooth reparametrisation, so every orthonormal basis gives the same (Mathlib `Diffeology.IsPlot`, the set `DiffeologicalSpace.plots n`, of the map composed with the isometry `EuclideanSpace ℝ (Fin n) ≃ E` of the standard orthonormal basis)",
+  subsetNoun phrase!"orthocentric system" phrase!"orthocentric systems" (kk1 (C0 + 685)) "of a set of points of a Euclidean affine space: the three vertices of a triangle and its orthocenter, which is none of the vertices (Mathlib `EuclideanGeometry.OrthocentricSystem`)",
   { sing := phrase!"bounding sieve", plural := phrase!"bounding sieves", ty := (.tapp (.tcon (K0 + 111)) .real), pred := close (lamT (.tapp (.tcon (K0 + 111)) .real) (fun _ => tt) fun _ => tt),
     doc := "a sieve problem, as a variable: a finite set of natural numbers with nonnegative weights, a squarefree product of the sifting primes, a total mass `X` and a multiplicative density `ν` with `0 < ν(p) < 1` at these primes: `Let $s$ be a bounding sieve.` (Mathlib `s : BoundingSieve`)" },
   { sing := phrase!"bivariate polynomial", plural := phrase!"bivariate polynomials", ty := (cls 180 POL), pred := close (lamT (cls 180 POL) (fun _ => tt) fun _ => tt),
@@ -6239,6 +6411,63 @@ def nouns : List Noun := [
 ]
 -- «SegA: modifiers»
 def mods : List Modifier := [
+  { phrase := phrase!"primitive $v$th", prenominal := true, ty := P,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT P (fun _ => tt) fun x => k2 (C0 + 696) x n,
+    doc := "of an element of a commutative monoid (a ring, a field) and a natural number `n`, before `root of unity`: `ζ^n = 1`, and `ζ^l ≠ 1` for `0 < l < n` (Mathlib `IsPrimitiveRoot ζ n`)" },
+  { phrase := phrase!"of akra-bazzi growth", prenominal := false, ty := .real ⟶ .real,
+    pred := close <| lamT (.real ⟶ .real) (fun _ => tt) fun f => app (lift (.constAt (C0 + 698) [])) f,
+    doc := "of a function of the real numbers: for every `b` in `(0, 1)` there are `c₁, c₂ > 0` with `c₁ f(x) ≤ f(u) ≤ c₂ f(x)` for `u` in `[b x, x]` and all large `x` (the growth condition on `g` of the Akra-Bazzi theorem; Mathlib `AkraBazziRecurrence.GrowsPolynomially f`)" },
+  { phrase := phrase!"heyting-regular", prenominal := true, ty := P, pred := close <| lamT P (fun _ => tt) fun x => k1 (C0 + 702) x,
+    doc := "of an element of a Heyting algebra: it is its double pseudocomplement, `aᶜᶜ = a` (regular elements, regular open sets; Mathlib `Heyting.IsRegular a`)" },
+  { phrase := phrase!"power-annihilating on $v$", prenominal := false, ty := Q,
+    pred := close <| lamT (SP) (fun _ => tt) fun m => lamT (Q) (fun _ => tt) fun a => app2 (lift (.constAt (C0 + 704) [Q, P])) a m,
+    doc := "of an element `p` of a ring and a module over it, named as the whole set of its elements: every element of the module is killed by a power of `p`, the module is `p`-primary (Mathlib `Module.IsTorsion' M (Submonoid.powers p)`)" },
+  { phrase := phrase!"chart-lifted within $v$ at $v$ for $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun s => lamT (P) (fun _ => tt) fun x => lamT ((.par 2 ⟶ .par 2) ⟶ (.par 2 ⟶ .prop) ⟶ .par 2 ⟶ .prop) (fun _ => tt) fun p => lamT (PQ) (fun _ => tt) fun f => app (app (app (app (lift (.constAt (C0 + 664) [P, Q, .par 2])) p) f) s) x,
+    doc := "of a map between two charted spaces over the same model space and a property of germs of maps of the model space, a set and a point: the map is continuous within the set at the point, and the property holds of the map read in the preferred charts at the point and at its image, within the preimage of the set (Mathlib `ChartedSpace.LiftPropWithinAt`, for two charted spaces over one model space)" },
+  { phrase := phrase!"chart-lifted on $v$ for $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun s => lamT ((.par 2 ⟶ .par 2) ⟶ (.par 2 ⟶ .prop) ⟶ .par 2 ⟶ .prop) (fun _ => tt) fun p => lamT (PQ) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 665) [P, Q, .par 2])) p) f) s,
+    doc := "of a map between two charted spaces over the same model space and a property of germs of maps of the model space and a set: the lifted property holds within the set at every point of it (Mathlib `ChartedSpace.LiftPropOn`, for two charted spaces over one model space)" },
+  { phrase := phrase!"chart-lifted at $v$ for $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (P) (fun _ => tt) fun x => lamT ((.par 2 ⟶ .par 2) ⟶ (.par 2 ⟶ .prop) ⟶ .par 2 ⟶ .prop) (fun _ => tt) fun p => lamT (PQ) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 666) [P, Q, .par 2])) p) f) x,
+    doc := "of a map between two charted spaces over the same model space and a property of germs of maps of the model space and a point: the map is continuous at the point, and the property holds of the map read in the preferred charts at the point and at its image (Mathlib `ChartedSpace.LiftPropAt`, for two charted spaces over one model space)" },
+  { phrase := phrase!"chart-lifted for $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT ((.par 2 ⟶ .par 2) ⟶ (.par 2 ⟶ .prop) ⟶ .par 2 ⟶ .prop) (fun _ => tt) fun p => lamT (PQ) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 667) [P, Q, .par 2])) p) f,
+    doc := "of a map between two charted spaces over the same model space and a property of germs of maps of the model space: the lifted property holds at every point (Mathlib `ChartedSpace.LiftProp`, for two charted spaces over one model space)" },
+  preS phrase!"definable-meeting" (k1 (C0 + 670)) "of a subset of a first-order structure: it meets every nonempty subset that is definable with parameters from it, the condition of the Tarski-Vaught test (Mathlib `FirstOrder.Language.MeetsDefinable`)",
+  { phrase := phrase!"block-diagonal", prenominal := true, ty := .tapp (.tapp (.tcon 184) (P)) (.par 3),
+    pred := close <| lamT (.tapp (.tapp (.tcon 184) (P)) (.par 3)) (fun _ => tt) fun c => app (lift (.constAt (C0 + 643) [P, Q, .par 2, .par 3])) c,
+    doc := "of a square matrix indexed by the pairs of `I × K` (two finite index sets): it is the block diagonal matrix of its diagonal blocks, its entry at `(i, k)` and `(j, l)` being `0` where `k ≠ l` (Mathlib `Matrix.blockDiagonal`, of the family of its blocks `Matrix.blockDiag`)" },
+  { phrase := phrase!"equipartite-adjacent to $v$", prenominal := false, ty := P,
+    pred := close <| lamT (P) (fun _ => tt) fun q => lamT (P) (fun _ => tt) fun p => app (app (lift (.constAt (C0 + 644) [P, Q, .par 2])) p) q,
+    doc := "of two pairs of the product of two finite index sets `I` and `J`: they are adjacent in the complete equipartite graph with `|I|` parts of `|J|` vertices each, along the bijections of the index sets with `Fin |I|` and `Fin |J|`: their first components differ (Mathlib `SimpleGraph.completeEquipartiteGraph`, by its adjacency)" },
+  { phrase := phrase!"positively oriented", prenominal := true, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun e => app (lift (.constAt (C0 + 645) [P, Q, .par 2])) e,
+    doc := "of a family of vectors of an oriented module indexed by its finite index set: a basis whose orientation is the positive orientation of the module (Mathlib `Module.Basis.orientation`, `Module.Oriented.positiveOrientation`)" },
+  { phrase := phrase!"algebra-pushout-glued beside $v$ over $v$ and $v$", prenominal := false, ty := Q ⟶ .par 3,
+    pred := close <| lamT (.par 2 ⟶ .par 3) (fun _ => tt) fun k => lamT (P ⟶ Q) (fun _ => tt) fun f => lamT (P ⟶ .par 2) (fun _ => tt) fun g => lamT (Q ⟶ .par 3) (fun _ => tt) fun h => app (app (app (app (lift (.constAt (C0 + 646) [P, Q, .par 2, .par 3])) f) g) h) k,
+    doc := "of four maps of commutative rings, `h : S → S'`, `k : R' → S'`, `f : R → S` and `g : R → R'`: they are ring homomorphisms with `h ∘ f = k ∘ g`, and with the algebras that they make, `S'` is the tensor product of `S` and `R'` over `R` (Mathlib `Algebra.IsPushout R S R' S'`)" },
+  { phrase := phrase!"quadratically nondegenerate", prenominal := true, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun q => app (lift (.constAt (C0 + 649) [P, Q, .par 2])) q,
+    doc := "of a map between two modules over a commutative ring: it is a quadratic map whose radical is zero and whose polar bilinear map has a kernel of rank at most one (Mathlib `QuadraticMap.Nondegenerate`)" },
+  { phrase := phrase!"in the filter generated by $v$ below the cardinality of $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT (SQ ⟶ .prop) (fun _ => tt) fun g => lamT (SP) (fun _ => tt) fun s => lamT (SQ) (fun _ => tt) fun a => app (app (app (lift (.constAt (C0 + 650) [P, Q])) s) g) a,
+    doc := "of a subset of a type, a set `g` of its subsets and a subset `S` of another type (the cardinal `c` is the number of elements of `S`): the subset is in the greatest filter, closed under intersections of fewer than `c` of its members, that contains the members of `g` (Mathlib `Filter.CardinalGenerateSets g`)" },
+  { phrase := phrase!"measurably cylindrical", prenominal := true, ty := (PQ ⟶ .prop),
+    pred := close <| lamT ((PQ ⟶ .prop)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 651) [P, Q])) s,
+    doc := "of a set of maps of a set `I` into a family of measurable spaces indexed by `I` (a fibred measurable space over `I`), as a set of choosing maps (elements of the product of the members; maps that are not choosing are not looked at): a measurable cylinder, the set of those whose values at finitely many indices are in a measurable set of the product of the members at these indices (Mathlib `MeasureTheory.measurableCylinders`)" },
+  { phrase := phrase!"compactly cylindrical", prenominal := true, ty := (PQ ⟶ .prop),
+    pred := close <| lamT ((PQ ⟶ .prop)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 652) [P, Q])) s,
+    doc := "of a set of maps of a set `I` into a family of topological spaces indexed by `I` (a fibred topological space over `I`), as a set of choosing maps: the set of those whose values at finitely many indices are in a closed compact set of the product of the members at these indices (Mathlib `MeasureTheory.closedCompactCylinders`)" },
+  { phrase := phrase!"square-cylindrical along $v$", prenominal := false, ty := (PQ ⟶ .prop),
+    pred := close <| lamT (P ⟶ SQ ⟶ .prop) (fun _ => tt) fun c => lamT ((PQ ⟶ .prop)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 653) [P, Q])) c) s,
+    doc := "of a set of maps of a set `I` into a family of sets indexed by `I` (a fibred set over `I`), as a set of choosing maps, and a family `C` of sets of subsets of the family indexed by `I` (at `i`, of those subsets that are subsets of the member at `i`): the set of those whose values at the indices of a finite set are in members of `C` at these indices, and free at the others (Mathlib `MeasureTheory.squareCylinders`)" },
+  { phrase := phrase!"determined by the coordinates in $v$", prenominal := false, ty := (PQ ⟶ .prop),
+    pred := close <| lamT (SP) (fun _ => tt) fun j => lamT ((PQ ⟶ .prop)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 654) [P, Q])) s) j,
+    doc := "of a set of maps of a set `I` into a family of sets indexed by `I` (a fibred set over `I`), as a set of choosing maps, and a set `J` of indices: whether a choosing map is in the set depends only on its values at the indices in `J` (Mathlib `DependsOn`, of the indicator of the set on the product of the members)" },
+  { phrase := phrase!"member-continuous along $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT (.par 2 ⟶ .prop) (fun _ => tt) fun s => lamT (PQ) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 656) [P, Q, .par 2, .par 3])) s) f,
+    doc := "of a map between two topological spaces and a set `S` of elements of a family of topological spaces given as one type (the whole family where the article writes its letter): the map is continuous after every continuous map from a member of the family that meets `S` (Mathlib `Topology.ContinuousGeneratedBy`, of these members)" },
   { phrase := phrase!"primitive recursive", prenominal := true, ty := (.real ⟶ .real),
     pred := close <| lamT ((.real ⟶ .real)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 603) [])) s,
     doc := "of a sequence of natural numbers, a function `ℕ → ℕ`: built from zero, the successor and the pairing functions by composition and primitive recursion (Mathlib `Nat.Primrec`)" },
@@ -7005,6 +7234,74 @@ def mods : List Modifier := [
 ]
 -- «SegA: notions»
 def notions : List Notion := [
+  { name := phrase!"torsor quotient of $v$ by $v$", ty := P ⟶ P ⟶ Q, value := .constAt (C0 + 688) [P, Q],
+    doc := "of two points of a torsor over a group: the element `g` of the group with `g • q = p` (Mathlib `p /ₛ q`, `SDiv.sdiv`)" },
+  { name := phrase!"orbit of $v$", ty := P ⟶ SP, value := .constAt (C0 + 690) [P, Q],
+    doc := "of an element of a set with an additive action of an additive monoid: the elements `g +ᵥ x` that it is moved to (Mathlib `AddAction.orbit G x`)" },
+  { name := phrase!"fixed set of $v$ in $v$", ty := Q ⟶ SP ⟶ SP, value := .constAt (C0 + 692) [P, Q],
+    doc := "of an element of an additive monoid that acts on a set, named as the whole set of its elements: the points that it fixes (Mathlib `AddAction.fixedBy`)" },
+  { name := phrase!"resultant of $v$ and $v$", ty := POL ⟶ POL ⟶ P, value := .constAt (C0 + 694) [P],
+    doc := "of two polynomials over a commutative ring: the determinant of their Sylvester matrix, of the degrees of the two (Mathlib `Polynomial.resultant f g`)" },
+  { name := phrase!"set of primitive $v$th roots of unity in $v$", ty := .real ⟶ SP ⟶ SP, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun _ => tt) fun _ => k1 (C0 + 695) n,
+    doc := "of an integral domain and a natural number `k`: its elements `ζ` with `ζ^k = 1` and `ζ^l ≠ 1` for `0 < l < k` (Mathlib `primitiveRoots k R`, as a set)" },
+  { name := phrase!"pairwise-commuting product of $v$ over $v$", ty := PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 699) [P, Q],
+    doc := "of a family of elements of a monoid and a finite set `A` of its indices whose members commute pairwise: their product, in any order (Mathlib `Finset.noncommProd`; `1` where `A` is infinite or two members do not commute)" },
+  { name := phrase!"pairwise-commuting sum of $v$ over $v$", ty := PQ ⟶ SP ⟶ Q, value := .constAt (C0 + 700) [P, Q],
+    doc := "of a family of elements of an additive monoid and a finite set `A` of its indices whose members commute pairwise: their sum, in any order (Mathlib `Finset.noncommSum`; `0` where `A` is infinite or two members do not commute)" },
+  { name := phrase!"set of prime factors of $v$", ty := P ⟶ SP, value := .constAt (C0 + 701) [P],
+    doc := "of an element of a normalized unique factorization domain: its normalized prime factors, without multiplicity (Mathlib `UniqueFactorizationMonoid.primeFactors a`, a finite set)" },
+  { name := phrase!"pseudocomplement of $v$", ty := P ⟶ P, value := .constAt (C0 + 703) [P],
+    doc := "of an element of a Heyting algebra: `a ⇨ ⊥`, the greatest element disjoint from it (Mathlib `aᶜ`)" },
+  { name := phrase!"positive part of $v$", ty := P ⟶ P, value := .constAt (C0 + 708) [P],
+    doc := "of an element of a multiplicatively written lattice-ordered group: `a ⊔ 1` (Mathlib `a⁺ᵐ`, `OneLePart.oneLePart`)" },
+  { name := phrase!"negative part of $v$", ty := P ⟶ P, value := .constAt (C0 + 709) [P],
+    doc := "of an element of a multiplicatively written lattice-ordered group: `a⁻¹ ⊔ 1` (Mathlib `a⁻ᵐ`, `LeOnePart.leOnePart`)" },
+  { name := phrase!"manifold boundary of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun _ => lift (.constAt (C0 + 662) [P, Q, .par 2]),
+    doc := "of a charted space over a model space with corners (said of the whole space, `the manifold boundary of $M$`): the points that the extended chart at the point takes into the frontier of the range of the model with corners, the boundary points of the manifold (Mathlib `ModelWithCorners.boundary`, over the real numbers)" },
+  { name := phrase!"manifold interior of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun _ => lift (.constAt (C0 + 663) [P, Q, .par 2]),
+    doc := "of a charted space over a model space with corners (said of the whole space, `the manifold interior of $M$`): the points that the extended chart at the point takes into the interior of the range of the model with corners, the interior points of the manifold (Mathlib `ModelWithCorners.interior`, over the real numbers)" },
+  { name := phrase!"structure graph on $v$", ty := SP ⟶ GR, value := close <| lamT (SP) (fun _ => tt) fun _ => k (C0 + 669),
+    doc := "on a set with a structure for the language of graphs that is a model of the theory of simple graphs (said of the whole set): the simple graph in which two elements are adjacent where the relation of the structure holds of them (Mathlib `FirstOrder.Language.simpleGraphOfStructure`)" },
+  { name := phrase!"witt product remainder of $v$ and $v$ at $v$", ty := SEQ ⟶ SEQ ⟶ .real ⟶ P, value := .constAt (C0 + 672) [P],
+    doc := "of two sequences in a commutative ring of prime characteristic `p` (the coefficients of two Witt vectors) and a natural number `n`: the part of the coefficient `n + 1` of the product of the Witt vectors that depends only on their coefficients up to `n`, so that the coefficient is `x_{n+1} y_0^{p^{n+1}} + y_{n+1} x_0^{p^{n+1}}` plus it; `0` where the characteristic is no prime (Mathlib `WittVector.nthRemainder`, of the first `n + 1` terms of the sequences)" },
+  { name := phrase!"frobenius rotation coefficient of $v$ and $v$ at $v$", ty := SEQ ⟶ SEQ ⟶ .real ⟶ P, value := .constAt (C0 + 673) [P],
+    doc := "of two sequences in an algebraically closed field of prime characteristic `p` whose terms at `0` are not zero (the coefficients of two Witt vectors `a₁`, `a₂`) and a natural number `n`: the coefficient at `n` of the Witt vector `b` constructed with `φ(b) * a₁ = b * a₂` for the Frobenius `φ`; `0` otherwise (Mathlib `WittVector.frobeniusRotationCoeff`)" },
+  { name := phrase!"chain top coefficient of $v$ and $v$ along $v$", ty := P ⟶ P ⟶ PQ ⟶ .real, value := close <| lamT (P) (fun _ => tt) fun i => lamT (P) (fun _ => tt) fun j => lamT (PQ) (fun _ => tt) fun a => app (app (app (lift (.constAt (C0 + 674) [P, Q, .par 2])) a) i) j,
+    doc := "of a family of vectors of a module over a commutative ring and two indices `i`, `j`, where the family is the family of roots of a crystallographic root pairing with finitely many roots over a domain of characteristic zero and the roots `α` at `i` and `β` at `j` are linearly independent: the number `p ≥ 0` for which `β - q α, …, β, …, β + p α` is the `α`-chain of roots through `β`; `0` otherwise (Mathlib `RootPairing.chainTopCoeff`, of a root pairing with these roots and the dual module as the space of the coroots; the chain depends on the roots alone)" },
+  { name := phrase!"chain bottom coefficient of $v$ and $v$ along $v$", ty := P ⟶ P ⟶ PQ ⟶ .real, value := close <| lamT (P) (fun _ => tt) fun i => lamT (P) (fun _ => tt) fun j => lamT (PQ) (fun _ => tt) fun a => app (app (app (lift (.constAt (C0 + 675) [P, Q, .par 2])) a) i) j,
+    doc := "of a family of vectors of a module over a commutative ring and two indices `i`, `j`, where the family is the family of roots of a crystallographic root pairing with finitely many roots over a domain of characteristic zero and the roots `α` at `i` and `β` at `j` are linearly independent: the number `q ≥ 0` for which `β - q α, …, β, …, β + p α` is the `α`-chain of roots through `β`; `0` otherwise (Mathlib `RootPairing.chainBotCoeff`, of a root pairing with these roots and the dual module as the space of the coroots; the chain depends on the roots alone)" },
+  { name := phrase!"chain top index of $v$ and $v$ along $v$", ty := P ⟶ P ⟶ PQ ⟶ P, value := close <| lamT (P) (fun _ => tt) fun i => lamT (P) (fun _ => tt) fun j => lamT (PQ) (fun _ => tt) fun a => app (app (app (lift (.constAt (C0 + 676) [P, Q, .par 2])) a) i) j,
+    doc := "of a family of vectors of a module over a commutative ring and two indices `i`, `j`, where the family is the family of roots of a crystallographic root pairing with finitely many roots over a domain of characteristic zero and the roots `α` at `i` and `β` at `j` are linearly independent: the index of the root `β + p α` at the top of the `α`-chain through `β`; `j` otherwise (Mathlib `RootPairing.chainTopIdx`, of a root pairing with these roots and the dual module as the space of the coroots)" },
+  { name := phrase!"chain bottom index of $v$ and $v$ along $v$", ty := P ⟶ P ⟶ PQ ⟶ P, value := close <| lamT (P) (fun _ => tt) fun i => lamT (P) (fun _ => tt) fun j => lamT (PQ) (fun _ => tt) fun a => app (app (app (lift (.constAt (C0 + 677) [P, Q, .par 2])) a) i) j,
+    doc := "of a family of vectors of a module over a commutative ring and two indices `i`, `j`, where the family is the family of roots of a crystallographic root pairing with finitely many roots over a domain of characteristic zero and the roots `α` at `i` and `β` at `j` are linearly independent: the index of the root `β - q α` at the bottom of the `α`-chain through `β`; `j` otherwise (Mathlib `RootPairing.chainBotIdx`, of a root pairing with these roots and the dual module as the space of the coroots)" },
+  { name := phrase!"incidence set of $v$", ty := Q ⟶ SP, value := .constAt (C0 + 678) [P, Q],
+    doc := "of a vertex of a multigraph: the edges of which it is an end (Mathlib `Graph.incidenceSet`)" },
+  { name := phrase!"loop set of $v$", ty := Q ⟶ SP, value := .constAt (C0 + 679) [P, Q],
+    doc := "of a vertex of a multigraph: the edges both of whose ends are the vertex (Mathlib `Graph.loopSet`)" },
+  { name := phrase!"opposite end of $v$ from $v$", ty := P ⟶ Q ⟶ Q, value := .constAt (C0 + 680) [P, Q],
+    doc := "of an edge of a multigraph and a vertex that is one of its ends: the other end, the vertex itself for a loop; the vertex where it is no end of the edge (Mathlib `Graph.Inc.other`)" },
+  { name := phrase!"zero-stripped value of $v$", ty := PQ, value := .constAt (C0 + 681) [P, Q],
+    doc := "of an element of a set with a zero adjoined that is not the adjoined zero: the element of the set that it is; an arbitrary element for the adjoined zero (Mathlib `WithZero.unzero`)" },
+  { name := phrase!"zero-adjoined image of $v$", ty := Q ⟶ P, value := .constAt (C0 + 682) [P, Q],
+    doc := "of an element of a set: the element as an element of the set with a zero adjoined (Mathlib the coercion `α → WithZero α`)" },
+  { name := phrase!"one-stripped value of $v$", ty := PQ, value := .constAt (C0 + 683) [P, Q],
+    doc := "of an element of a set with a one adjoined that is not the adjoined one: the element of the set that it is; an arbitrary element for the adjoined one (Mathlib `WithOne.unone`)" },
+  { name := phrase!"one-adjoined image of $v$", ty := Q ⟶ P, value := .constAt (C0 + 684) [P, Q],
+    doc := "of an element of a set: the element as an element of the set with a one adjoined (Mathlib the coercion `α → WithOne α`)" },
+  { name := phrase!"kronecker product of $v$ and $v$", ty := .tapp (.tapp (.tcon 184) (Q)) (.par 3) ⟶ .tapp (.tapp (.tcon 184) (.par 2)) (.par 3) ⟶ .tapp (.tapp (.tcon 184) (P)) (.par 3), value := .constAt (C0 + 639) [P, Q, .par 2, .par 3],
+    doc := "of a square matrix `A` indexed by a finite index set `I` and one `B` indexed by `J`, over the same ring: the square matrix indexed by the pairs of `I × J` whose entry at `(i, j)` and `(k, l)` is `A i k * B j l` (Mathlib `Matrix.kronecker A B`, `A ⊗ₖ B`); read where the article writes the product of the two index sets" },
+  { name := phrase!"kronecker map of $v$ and $v$ under $v$", ty := .tapp (.tapp (.tcon 184) (Q)) (.par 3) ⟶ .tapp (.tapp (.tcon 184) (.par 2)) (.par 3) ⟶ (.par 3 ⟶ .par 3 ⟶ .par 3) ⟶ .tapp (.tapp (.tcon 184) (P)) (.par 3), value := close <| lamT (.tapp (.tapp (.tcon 184) (Q)) (.par 3)) (fun _ => tt) fun a => lamT (.tapp (.tapp (.tcon 184) (.par 2)) (.par 3)) (fun _ => tt) fun b => lamT (.par 3 ⟶ .par 3 ⟶ .par 3) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 640) [P, Q, .par 2, .par 3])) f) a) b,
+    doc := "of a square matrix `A` indexed by a finite index set `I`, one `B` indexed by `J` over the same ring, and a map `f` of two arguments of the ring (a family of maps of the ring into itself indexed by its elements): the square matrix indexed by the pairs of `I × J` whose entry at `(i, j)` and `(k, l)` is `f (A i k) (B j l)` (Mathlib `Matrix.kroneckerMap f A B`, of matrices over one ring)" },
+  { name := phrase!"vectorization of $v$", ty := (.par 2 ⟶ Q ⟶ .par 3) ⟶ P ⟶ .par 3, value := .constAt (C0 + 641) [P, Q, .par 2, .par 3],
+    doc := "of a matrix with rows indexed by a set `I` and columns by a set `J` (a family of maps from `J` to the ring indexed by `I`): the map of the pairs of `J × I` into the ring whose value at `(j, i)` is the entry in row `i` and column `j`, the columns stacked one after the other (Mathlib `Matrix.vec`); read where the article writes the product `J × I`" },
+  { name := phrase!"diagonal block of $v$ at $v$", ty := .tapp (.tapp (.tcon 184) (P)) (.par 3) ⟶ .par 2 ⟶ .tapp (.tapp (.tcon 184) (Q)) (.par 3), value := .constAt (C0 + 642) [P, Q, .par 2, .par 3],
+    doc := "of a square matrix indexed by the pairs of `I × K` (two finite index sets) and an element `k` of `K`: the square matrix indexed by `I` whose entry at `i` and `j` is the entry of the matrix at `(i, k)` and `(j, k)` (Mathlib `Matrix.blockDiag`)" },
+  { name := phrase!"pairing of $v$ and $v$", ty := (.par 3 ⟶ Q) ⟶ (.par 3 ⟶ .par 2) ⟶ .par 3 ⟶ P, value := .constAt (C0 + 655) [P, Q, .par 2, .par 3],
+    doc := "of two maps of a set `I` into two sets (two choosing maps of two families indexed by `I`, each given as one type): the map of `I` into the product of the two sets whose value at `i` is the pair of their values, in the product of the members at `i` for choosing maps (Mathlib `Function.prod f g`); read where the article writes the product of the two sets after the maps" },
+  { name := phrase!"bundle extension of $v$", ty := P ⟶ Q ⟶ P, value := .constAt (C0 + 660) [P, Q, .par 2],
+    doc := "of an element `v` of a fibre bundle whose fibres are additive commutative monoids: the choosing map of the base into the bundle that the trivialization at the point of `v` gives, constant in the trivialization, with value `v` at that point (Mathlib `FiberBundle.extend`)" },
+  { name := phrase!"graded scalar multiple of $v$ by $v$", ty := P ⟶ .par 2 ⟶ P, value := .constAt (C0 + 661) [P, Q, .par 2],
+    doc := "of an element `m` of a graded-scaled fibred set (in the member at `j`) and an element `a` of the family of its scalars (in the member at `i`): the scalar multiple `a • m`, in the member at `i + j` (Mathlib `GradedMonoid.GSMul.smul`)" },
   { name := phrase!"counting function of $v$ at $v$", ty := (.real ⟶ .prop) ⟶ .real ⟶ .real, value := .constAt (C0 + 600) [],
     doc := "of a set of natural numbers (a decidable predicate of them) and a natural number `n`: the number of the elements of the set below `n` (Mathlib `Nat.count`)" },
   { name := phrase!"last member of $v$ up to $v$", ty := (.real ⟶ .prop) ⟶ .real ⟶ .real, value := .constAt (C0 + 601) [],
@@ -7637,7 +7934,16 @@ def notions : List Notion := [
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
 ]
 -- «SegA: notations»
-def methods : List Method := []
+def methods : List Method := [
+  { ty := P, op := .fn w!"@smul", const := C0 + 689, doc := "`g\\cdot p` for an element `g` of a group and a point of a torsor over it (Mathlib `g • p`)" },
+  { ty := P, op := .pow, const := C0 + 693, doc := "`x^n` for a natural number `n` in a type with natural powers of its own, a power-associative nonassociative ring (Mathlib `x ^ n` of `Pow M ℕ`)",
+    dom := some (close <| lamT P (fun _ => tt) fun _ => lamR fun n => isNat n) },
+  { ty := P, op := .fn w!"@zsmul", const := C0 + 706, doc := "`n\\cdot a`, `na` for an integer `n` and an element of an additive group (Mathlib `n • a`, `zsmul`)",
+    dom := some (close <| lamR fun n => lamT P (fun _ => tt) fun _ => isInt n) },
+  { ty := P, op := .fn w!"@nsmul", const := C0 + 705, doc := "`n\\cdot a`, `na` for a natural number `n` and an element of an additive monoid (Mathlib `n • a`, `nsmul`)",
+    dom := some (close <| lamR fun n => lamT P (fun _ => tt) fun _ => isNat n) },
+  { ty := P, op := .fn w!"@zpow", const := C0 + 707, doc := "`g^n` for an integer `n` that is not known to be a natural number (`g^{-n}`, `g^n` for an integer `n`) and an element of a group (Mathlib `g ^ n`, `zpow`)",
+    dom := some (close <| lamT P (fun _ => tt) fun _ => lamR fun n => isInt n) }]
 end SegA
 #guard SegA.K0 == SegA4.K0 + SegA4.classes.length
 #guard SegA.C0 == SegA4.C0 + SegA4.table.length
@@ -7670,7 +7976,8 @@ def vocab : Vocab where
   constNames := tableAll.map (·.2.1)
   constLean := tableAll.map (·.2.2.1)
   constStruct := (List.range tableAll.length).map fun i => ((structures.find? (·.1 == i)).map (·.2)).getD []
-  constBuilt := (List.range tableAll.length).map fun i => ((built.find? (·.1 == i)).map (·.2)).getD []
+  constBuilt := (List.range tableAll.length).map fun i =>
+    (((built.find? (·.1 == i)).map (·.2)) <|> ((SegA.productStructures.find? (·.1 == i)).map (·.2))).getD []
   constQuot := (List.range tableAll.length).map fun i => ((quotientBy.find? (·.1 == i)).map (·.2)).getD []
   -- (the roles of the constants of the types that the reading builds: the inclusion of a
   -- domain; the projections, the pairing and the law of a product)
@@ -7680,7 +7987,7 @@ def vocab : Vocab where
     -- (the structure of a subset from its type, said of the inclusion; of a subset that
     -- carries it; and of a product from its factors, said of the two projections)
     else if i == 31 || i == 32 then w!"induced" else if i == 38 || i == 39 then w!"induced carrier"
-    else if i == 82 || i == 94 then w!"carrier" else if i == 122 then w!"product structure"
+    else if i == 82 || i == 94 then w!"carrier" else if i == 122 || SegA.productStructures.any (·.1 == i) then w!"product structure"
     -- (indexed sorts: the guard of a sort, and the constants whose Lean meanings take the
     -- indices of their arguments as implicit arguments)
     else if i == SegA4.C0 + 42 then w!"identity" else if SegA4.guards.contains i then w!"guard" else if SegA4.guards2.contains i then w!"guard2" else if SegA4.indexed.contains i || SegA.indexed.contains i then w!"indexed" else []
@@ -7726,7 +8033,7 @@ def vocab : Vocab where
       kindOf phrase!"real hilbert space" phrase!"real hilbert spaces" [cls 26, clsR 28, cls 29] "a complete real inner product space",
       -- (over a ring or a field that the article binds; over the real numbers)
       kindOver phrase!"affine space" phrase!"affine spaces" [clsOver 179 Q]
-        "over an additive group (a vector space) `V` of the article: `an affine space $A$ over $V$`, its points `p`, with `\\operatorname{vadd}(v,p)` the translate of a point by a vector and `\\operatorname{vsub}(p,q)` the vector from `q` to `p` (Mathlib `AddTorsor V A`)",
+        "over an additive group (a vector space) `V` of the article: `an affine space $A$ over $V$`, its points `p`, with the notions `the translate by $v$ of $p$` (Mathlib `v +ᵥ p`) and `the vector difference of $p$ and $q$`, the vector from `q` to `p` (Mathlib `p -ᵥ q`) (a reading names them `\\operatorname{vadd}` and `\\operatorname{vsub}`; that notation is not read in an article) (Mathlib `AddTorsor V A`)",
       kindOver phrase!"action set" phrase!"action sets" [clsOver 178 Q]
         "over a group `G` of the article: `an action set $X$ over $G$`, `a $G$-action set $X$` (a set with an action of `G`; Mathlib `MulAction G X`)",
       kindOver phrase!"module" phrase!"modules" [cls 24, clsOver 35 Q] "over a ring `R` of the article: `a module $M$ over $R$`, `an $R$-module $M$` (Mathlib `AddCommGroup M`, `Module R M`)",

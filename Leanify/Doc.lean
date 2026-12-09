@@ -3623,11 +3623,26 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
     (cands.foldl (fun (best : Option (Noun × List MTok × List (Modifier × Option (List MTok)) × Nat)) c => match best with
       | some b => if c.2.2.2 > b.2.2.2 then some c else best
       | none => some c) none).map fun (n, v, ms, _) => (n, v, ms)
+  -- (an adjective that the article defines, where a noun of the vocabulary begins with its
+  -- words and the words after them are a noun: the article's word, `a boolean ring` after `We
+  -- say that $R$ is boolean if …`, as a word that the article defines is the article's)
+  let ownAdj (n : Noun) (cs : List Chunk) : Option (Modifier × List Chunk) :=
+    if n.field == w!"this article" then none else
+    G.kindMods.findSome? fun m =>
+      if m.field != w!"this article" || !m.prenominal || !noSlot m.phrase then none else
+      let k := m.phrase.length
+      if !(n.sing.take k == m.phrase || n.plural.take k == m.phrase) then none else
+      match matchPhrase m.phrase cs with
+      | some (none, r) => if (nounAt r).isSome then some (m, r) else none
+      | _ => none
   let rec pre : Nat → List Chunk → List Modifier → Option (List Modifier × Noun × List MTok × List (Modifier × Option (List MTok)))
     | 0, _, _ => none
     | f + 1, cs, acc =>
       match nounAt cs with
-      | some (n, v, ms) => some (acc, n, v, ms)
+      | some (n, v, ms) =>
+        match ownAdj n cs with
+        | some (m, r) => pre f r (acc ++ [m])
+        | none => some (acc, n, v, ms)
       | none =>
         -- (the adjective with the most words: `finite-dimensional` before `finite`)
         let cands := G.kindMods.filterMap fun m => if !m.prenominal || !noSlot m.phrase then none else
@@ -3698,14 +3713,17 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       | some m => pure (some (Ty.tvar m))
       | none => fail E.finding (w!"$" ++ k ++ w!"$ is no ring or field that the article has bound: bind it first (Let $" ++ k ++ w!"$ be a field.)")
   let some said := ([n.pred] ++ (pres ++ posts).map (·.pred) ++ nums).mapM kindParts | fail E.unsupported
+  let twoOthers : Bool := (said.flatMap (·.1)).any (Ty.hasParAt 2)
   let cls := ((said.flatMap (·.1)).eraseDups).flatMap fun c => match other with
     | some s =>
       let c1 := c.instPars [.par 0, s]
       match other2 with
       -- (a class that names two other types, `SlashAction β G α`: the type after the first
       -- `over` is its `par 1`, the one after the second its `par 2`, and it is one structure)
+      -- (where the phrase has such a class, a class over `par 1` alone is over the first type:
+      -- `an oriented module $M$ over $K$ and over $I$`, a module over `K` alone)
       | some s2 => if c.hasParAt 2 then [c.instPars [.par 0, s, s2]] else
-          if c.hasParAt 1 then [c1, c.instPars [.par 0, s2]] else [c1]
+          if c.hasParAt 1 then (if twoOthers then [c1] else [c1, c.instPars [.par 0, s2]]) else [c1]
       | none => [c1]
     | none => [c]
   if cls.any (Ty.hasParAt 2) then
@@ -3759,6 +3777,9 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
         -- (a class over the other type needs its classes over that type too)
         let needTy := match a.conApp with
           | some (_, [s, _]) => needTy.instPars [.par 0, s]
+          -- (a class that names two other types, `par 2` before `par 1`: what it needs over
+          -- another type is over the first of the two, a module over the ring)
+          | some (_, [w, s, _]) => needTy.instPars [.par 0, s, w]
           | _ => needTy
         if !V.givesClass kept needTy then
           fail E.finding (w!"`" ++ name a ++ w!"` is said of a type with the structure `" ++
@@ -3768,7 +3789,9 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
         let s : Ty := .tvar m
         if other == some s || other2 == some s || second?.isSome then
           for need in ((V.tycons[c]?).map (·.argNeeds)).getD [] do
-            if !V.givesClass (← Elab.classesOf m) (V.classAt need s) then
+            -- (or a property that the binder of the other type states of it: the ordered ring
+            -- of a convex space, `IsStrictOrderedRing R`)
+            if !V.givesClass ((← Elab.classesOf m) ++ (← Elab.propsOf m)) (V.classAt need s) then
               fail E.finding (w!"`" ++ name a ++ w!"` is over a type with the structure `" ++
                 (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName s) ++ w!" was bound without")
   let k ← Elab.bindType v (kept.filter (!isProp ·)) (kept.filter isProp)
@@ -6265,6 +6288,9 @@ def newProduct (ta tb : Ty) : M (Option BindInfo) := do
   let P := Ty.tvar k
   Elab.ensureMaps (.fn P ta)
   Elab.ensureMaps (.fn P tb)
+  -- (the entries of four types about the product, its factors and a fourth type that the
+  -- article has tied to both factors, `Elab.ensureProductFours`)
+  Elab.ensureProductFours P ta tb
   let c (i : Nat) : Tm := .constAt i [P, ta, tb]
   let says : List Tm := induced.flatMap fun ((ic, i, both) : Ty × Nat × Bool) =>
     [Tm.inst (ic.instPars [P])] ++
@@ -8919,7 +8945,18 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   -- multiplication: the statement at the type, whose structure has what it names)
   if cls.isEmpty && !others.isEmpty then
     let have_ ← Elab.classesOf k
-    let ts := others.map (Tm.instPars [.tvar k])
+    -- (of a type bound over two other types by one class, `a map-like set $F$ over $X$ and over
+    -- $Y$`: a statement that names them, `par 1` and `par 2`, is the statement at the three,
+    -- whose structures are those of the three types)
+    let overTwo : List Ty := (have_.findSome? fun c => match c.conApp with
+      | some (j, [w, s, _]) => if ((V.tycons[j]?).map (·.args.length)) == some 2 then some [s, w] else none
+      | _ => none).getD []
+    let three : Bool := !overTwo.isEmpty && others.any fun o => o.anyTy (Ty.hasParAt 2)
+    let mut have_ := have_
+    if three then
+      for u in overTwo do
+        if let .tvar m := u then have_ := have_ ++ (← Elab.classesOf m) ++ (← Elab.propsOf m)
+    let ts := others.map (Tm.instPars (if three then [.tvar k] ++ overTwo else [.tvar k]))
     for t in ts do
       if let some c := ((V.needsOf t).filter fun c => !V.givesClass have_ c).head? then
         let cname := ((c.conApp.map (·.1)).bind fun j => (V.tycons[j]?).map (·.name)).getD w!"structure"

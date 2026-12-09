@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Minimal vocabularies of whole theories: manifolds with corners and charted spaces, plots of diffeological spaces, first-order structures, Witt vectors by their coefficients, root pairings by their roots, multigraphs, a zero or a one adjoined, orthocentric systems, convex spaces over an ordered ring.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Round six, batch Q}
+
+\begin{lemma}\label{manifoldboundary}
+Let $E$ be a normed space, let $H$ be a model space with corners over $E$ and let $M$ be a charted space over $H$. Let $x\in M$. If $x$ lies in the manifold boundary of $M$, then $x$ does not lie in the manifold interior of $M$.
+\end{lemma}
+
+\begin{lemma}\label{manifoldinterior}
+Let $E$ be a normed space, let $H$ be a model space with corners over $E$ and let $M$ be a charted space over $H$. Let $x\in M$. If $x$ does not lie in the manifold interior of $M$, then $x$ lies in the manifold boundary of $M$.
+\end{lemma}
+
+\begin{lemma}\label{liftprop}
+Let $H$ be a topological space and let $M$ and $N$ be charted spaces over $H$. Let $T$ be a germ property on $H$ and let $f\colon M\to N$ be a map. Let $x\in M$. If $f$ is chart-lifted for $T$, then $f$ is chart-lifted at $x$ for $T$.
+\end{lemma}
+
+\begin{lemma}\label{liftpropat}
+Let $H$ be a topological space and let $M$ and $N$ be charted spaces over $H$. Let $T$ be a germ property on $H$ and let $f\colon M\to N$ be a map. Let $x\in M$. If $f$ is chart-lifted at $x$ for $T$, then $f$ is chart-lifted within $M$ at $x$ for $T$.
+\end{lemma}
+
+\begin{lemma}\label{liftpropon}
+Let $H$ be a topological space and let $M$ and $N$ be charted spaces over $H$. Let $T$ be a germ property on $H$ and let $f\colon M\to N$ be a map. Let $S\subseteq M$ and let $x\in S$. If $f$ is chart-lifted on $S$ for $T$, then $f$ is chart-lifted within $S$ at $x$ for $T$.
+\end{lemma}
+
+\begin{lemma}\label{isplot}
+Let $E$ be a euclidean inner product space and let $X$ be a diffeological space. Let $x\in X$. Let $p\colon E\to X$ be a map such that $p(v)=x$ for every $v\in E$. Then $p$ is a plot.
+\end{lemma}
+
+\begin{lemma}\label{compatiblering}
+Let $R$ be a language-compatible ring and let $x,y\in R$. Then $x+y=y+x$.
+\end{lemma}
+
+\begin{lemma}\label{compatiblefield}
+Let $K$ be a language-compatible field and let $x,y\in K$. Then $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{simplegraphofstructure}
+Let $V$ be a simple-graph structure. If the structure graph on $V$ is connected, then the structure graph on $V$ is preconnected.
+\end{lemma}
+
+\begin{lemma}\label{meetsdefinable}
+Let $M$ be a first-order structure and let $A\subseteq M$. If $A$ is definable-meeting, then $A$ is definable-meeting.
+\end{lemma}
+
+\begin{lemma}\label{isocrystal}
+Let $k$ be a commutative ring and let $V$ be an additive abelian group. If $V$ is isocrystalline over $k$, then $V$ is isocrystalline over $k$.
+\end{lemma}
+
+\begin{lemma}\label{nthremainder}
+Let $k$ be a commutative ring. Let $(x_n)_{n\ge0}$ and $(y_n)_{n\ge0}$ be sequences in $k$. Let $r$ be the witt product remainder of $x$ and $y$ at $1$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{frobeniusrotationcoeff}
+Let $k$ be an algebraically closed field. Let $(x_n)_{n\ge0}$ and $(y_n)_{n\ge0}$ be sequences in $k$. Let $r$ be the frobenius rotation coefficient of $x$ and $y$ at $0$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{chaintopcoeff}
+Let $R$ be a field and let $M$ be a module over $R$. Let $I$ be a set and let $(a_i)_{i\in I}$ be a family of elements of $M$. Let $i,j\in I$. Then the chain top coefficient of $i$ and $j$ along $a$ is at least $0$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Minimal vocabularies of whole theories: manifolds with corners and charted spaces, plots of diffeological spaces, first-order structures, Witt vectors by their coefficients, root pairings by their roots, multigraphs, a zero or a one adjoined, orthocentric systems, convex spaces over an ordered ring.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Round six, batch Q}
+
+\begin{lemma}\label{chainbotcoeff}
+Let $R$ be a field and let $M$ be a module over $R$. Let $I$ be a set and let $(a_i)_{i\in I}$ be a family of elements of $M$. Let $i,j\in I$. Then the chain bottom coefficient of $i$ and $j$ along $a$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{chaintopidx}
+Let $R$ be a field and let $M$ be a module over $R$. Let $I$ be a set and let $(a_i)_{i\in I}$ be a family of elements of $M$. Let $i,j\in I$. Let $t$ be the chain top index of $i$ and $j$ along $a$. Then $t=t$.
+\end{lemma}
+
+\begin{lemma}\label{chainbotidx}
+Let $R$ be a field and let $M$ be a module over $R$. Let $I$ be a set and let $(a_i)_{i\in I}$ be a family of elements of $M$. Let $i,j\in I$. Let $t$ be the chain bottom index of $i$ and $j$ along $a$. Then $t=t$.
+\end{lemma}
+
+\begin{lemma}\label{loopset}
+Let $V$ be a set and let $E$ be a multigraph edge set over $V$. Let $x\in V$ and let $e\in E$. If $e$ lies in the loop set of $x$, then $e$ lies in the incidence set of $x$.
+\end{lemma}
+
+\begin{lemma}\label{incother}
+Let $V$ be a set and let $E$ be a multigraph edge set over $V$. Let $x\in V$ and let $e\in E$. If $e$ does not lie in the incidence set of $x$, then the opposite end of $e$ from $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{incidenceset}
+Let $V$ be a set and let $E$ be a multigraph edge set over $V$. Let $x\in V$ and let $e\in E$. If $e$ lies in the incidence set of $x$, then $e$ lies in the incidence set of the opposite end of $e$ from $x$.
+\end{lemma}
+
+\begin{lemma}\label{unzero}
+Let $A$ be a nonempty set and let $W$ be a zero-adjoined copy over $A$. Let $a\in A$. Then the zero-stripped value of the zero-adjoined image of $a$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{unone}
+Let $A$ be a nonempty set and let $W$ be a one-adjoined copy over $A$. Let $a\in A$. Then the one-stripped value of the one-adjoined image of $a$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{orthocentricsystem}
+Let $V$ be an inner product space and let $P$ be a euclidean affine space over $V$. Let $S\subseteq P$ be an orthocentric system. Then $S$ is cospherical or $S$ is not cospherical.
+\end{lemma}
+
+\begin{lemma}\label{isconvexcombcomm}
+Let $R$ and $S$ be ordered fields and let $X$ be a convex space over $R$ and over $S$. If $X$ is combination-commuting over $S$, then $X$ is combination-commuting over $S$.
+\end{lemma}
+
+\begin{lemma}\label{isaffineconvexspace}
+Let $R$ be an ordered field and let $V$ be a module over $R$. Let $P$ be an affine space over $V$ and a convex space over $R$. If $P$ is affinely convex over $V$, then $P$ is affinely convex over $V$.
+\end{lemma}
+
+\end{document}

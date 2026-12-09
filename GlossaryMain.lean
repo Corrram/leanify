@@ -259,8 +259,17 @@ def modelsFile : List String :=
       -- (a class over another type of the article, `Module β α`: that type and its classes)
       let other := if c.args.any Ty.hasPar then
           -- (every other type that the class takes: `Pairs β γ α` has two)
-          " ".intercalate ((List.range ((c.args.map parCount).foldl max 2 - 1)).map fun j =>
-            "{" ++ leanTy V (.par (j + 1)) ++ " : Type}") ++ " " ++ " ".intercalate (c.argNeeds.map fun g => "[" ++ ((V.tycons[g]?).map fun x => Codes.toString x.lean ++ " β").getD "" ++ "]") ++ " "
+          let n := (c.args.map parCount).foldl max 2 - 1
+          " ".intercalate ((List.range n).map fun j =>
+            "{" ++ leanTy V (.par (j + 1)) ++ " : Type}") ++ " " ++ " ".intercalate ((c.argNeeds.filter fun g => !(((V.tycons[g]?).map fun x => x.args.any Ty.hasPar).getD false)).map fun g => "[" ++ ((V.tycons[g]?).map fun x =>
+              -- (with the class's own arguments: a class over the real numbers, `NormedSpace ℝ β`)
+              " ".intercalate ([Codes.toString x.lean] ++ x.args.map (leanTy V) ++ ["β"])).getD "" ++ "]") ++ " " ++
+          -- (of a class that names two other types, `SlashAction γ β α`: what it asks of the other
+          -- types is said of the second as well, and a class over another type that it asks,
+          -- `TypeFamilyOf β γ`, is said of the second over the first)
+          (if n < 2 then "" else
+            " ".intercalate (c.argNeeds.filterMap fun g => (V.tycons[g]?).map fun x =>
+              if x.args == [.par 1] then "[" ++ Codes.toString x.lean ++ " β γ]" else "[" ++ Codes.toString x.lean ++ " γ]") ++ " ")
         else ""
       -- (what it needs, with what that needs: `Module.Finite β α` needs `Module β α`, which
       -- needs `AddCommGroup α`)

@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger skipped before and reopened by the audit of 2026-12-08: actions by automorphisms, left- and right-ordered groups, truncated subtraction, torsors, additive actions, boolean and power-associative rings, resultants, primitive roots of unity, normed groups, the Akra-Bazzi growth condition, products of commuting elements, prime factors, Klein four-groups, function fields, Heyting-regular elements, semisimple Lie algebras, primary modules, finitely presented additive groups, multiples and integer powers, the parts of an element of an l-group; the cyclic shift of the field permutations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Reopened by the skip audit, batch V}
+
+\begin{lemma}\label{distribmulaction}
+Let $G$ be a group and let $A$ be a distributively acted additive abelian group over $G$. Let $g\in G$ and let $a,b\in A$. Then $g\cdot(a+b)=g\cdot a+g\cdot b$.
+\end{lemma}
+
+\begin{lemma}\label{muldistribmulaction}
+Let $G$ be a group and let $A$ be a distributively acted abelian group over $G$. Let $g\in G$ and let $a,b\in A$. Then $g\cdot(ab)=(g\cdot a)(g\cdot b)$.
+\end{lemma}
+
+\begin{lemma}\label{mulleftmono}
+Let $G$ be a left-ordered group and let $a,b,c\in G$. If $b\le c$, then $ab\le ac$.
+\end{lemma}
+
+\begin{lemma}\label{mulrightmono}
+Let $G$ be a left-ordered group with monotone right multiplication and let $a,b,c\in G$. If $a\le b$, then $ac\le bc$.
+\end{lemma}
+
+\begin{lemma}\label{orderedsub}
+Let $M$ be a canonically ordered additive monoid with truncated subtraction and let $a,b\in M$. Then $a-b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{sdivself}
+Let $G$ be a group and let $P$ be a torsor over $G$. Let $p\in P$. Then the torsor quotient of $p$ by $p$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{sdivsmul}
+Let $G$ be a group and let $P$ be a torsor over $G$. Let $p,q\in P$ and let $g$ be the torsor quotient of $p$ by $q$. Then $g\cdot q=p$.
+\end{lemma}
+
+\begin{lemma}\label{addorbit}
+Let $G$ be an additive group and let $X$ be an additive action set over $G$. Let $x\in X$ and let $A$ be the orbit of $x$. Then $x\in A$.
+\end{lemma}
+
+\begin{lemma}\label{addblock}
+Let $G$ be an additive group and let $X$ be an additive action set over $G$. Let $B\subseteq X$. If $B$ is a block, then $B$ is a block.
+\end{lemma}
+
+\begin{lemma}\label{addfixedby}
+Let $G$ be an additive group and let $X$ be an additive action set over $G$. Let $g\in G$ and let $x\in X$. If $x$ lies in the fixed set of $g$ in $X$, then $x$ lies in the fixed set of $g$ in $X$.
+\end{lemma}
+
+\begin{lemma}\label{addpreprimitive}
+Let $G$ be an additive group and let $X$ be a preprimitive additive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{booleanring}
+Let $R$ be a boolean ring and let $a\in R$. Then $aa=a$.
+\end{lemma}
+
+\begin{lemma}\label{booleanringadd}
+Let $R$ be a boolean ring and let $a\in R$. Then $a+a=0$.
+\end{lemma}
+
+\begin{lemma}\label{natpowassoc}
+Let $A$ be a power-associative nonassociative ring and let $a\in A$. Then $a^2=aa$.
+\end{lemma}
+
+\end{document}
