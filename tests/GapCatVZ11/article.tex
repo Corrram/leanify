@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The product of two categories of the article, written $C\times D$, as the product that the reading builds and the Lean statement writes as Mathlib's `C × D`, with the category of the pairs of morphisms (full Mathlib support, batch VZ, checkpoint 6): its objects are the pairs (`(c,d)`, `X_1`, `X_2`), a morphism has components (`f_1`, `f_2`) and two morphisms make a pair (`(f,g)`), two functors have a product (`F\times G`, from `A\times B` to `C\times D`) and two functors with one domain a pair (`(F,G)`). Then the rows of the ledger that need it: the two projection functors, the diagonal functor, and the triple tensor products of a monoidal category, associated to the left and to the right, as functors on `C\times(C\times C)`.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Product categories, batch VZ (6)}
+
+\begin{lemma}\label{prodcatmono}
+Let $C$ and $D$ be categories, let $X,Y\in C\times D$ and let $f\colon X\to Y$ be an isomorphism. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{prodcatobj}
+Let $C$ and $D$ be categories and let $X\in C\times D$. Then $X=(X_1,X_2)$.
+\end{lemma}
+
+\begin{lemma}\label{prodcathom}
+Let $C$ and $D$ be categories, let $X,Y\in C\times D$ and let $f\colon X\to Y$ be a morphism. Then $(f_1,f_2)=f$.
+\end{lemma}
+
+\begin{lemma}\label{prodcatiso}
+Let $C$ and $D$ be categories, let $X,Y\in C\times D$ and let $h\colon X\to Y$ be a morphism. If $h_1$ is an isomorphism and $h_2$ is an isomorphism, then $h$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{prodcatcompfst}
+Let $C$ and $D$ be categories, let $X,Y,Z\in C\times D$ and let $f\colon X\to Y$, $g\colon Y\to Z$ and $h\colon X\to Z$ be morphisms. If $h=g\circ f$, then $h_1=g_1\circ f_1$.
+\end{lemma}
+
+\begin{lemma}\label{prodcatfunctorprod}
+Let $A$, $B$, $C$ and $D$ be categories, let $F\colon A\to C$ and $G\colon B\to D$ be functors, let $H\colon A\times B\to C\times D$ be a functor and let $X\in A\times B$. If $H=F\times G$, then $H(X)=(F(X_1),G(X_2))$.
+\end{lemma}
+
+\begin{lemma}\label{prodcatfunctorpair}
+Let $A$, $C$ and $D$ be categories, let $F\colon A\to C$ and $G\colon A\to D$ be functors, let $H\colon A\to C\times D$ be a functor and let $a\in A$. If $H=(F,G)$, then $H(a)=(F(a),G(a))$.
+\end{lemma}
+
+\begin{lemma}\label{prodcatfst}
+Let $C$ and $D$ be categories, let $P\colon C\times D\to C$ be a functor and let $X\in C\times D$. If $P$ is equal to the first projection functor of $C\times D$, then $P(X)=X_1$.
+\end{lemma}
+
+\begin{lemma}\label{prodcatsnd}
+Let $C$ and $D$ be categories, let $Q\colon C\times D\to D$ be a functor and let $X\in C\times D$. If $Q$ is equal to the second projection functor of $C\times D$, then $Q(X)=X_2$.
+\end{lemma}
+
+\begin{lemma}\label{prodcatdiag}
+Let $C$ be a category, let $E\colon C\to C\times C$ be a functor and let $X\in C$. If $E$ is equal to the diagonal functor of $C$, then $E(X)=(X,X)$.
+\end{lemma}
+
+\begin{lemma}\label{leftassoctensor}
+Let $C$ be a monoidal category, let $T\colon C\times(C\times C)\to C$ be a functor, let $X,Y,Z\in C$ and let $W$ be the tensor product of the objects $X$ and $Y$. If $T$ is equal to the left-associated tensor functor on $C\times(C\times C)$, then $T((X,(Y,Z)))$ is equal to the tensor product of the objects $W$ and $Z$.
+\end{lemma}
+
+\begin{lemma}\label{rightassoctensor}
+Let $C$ be a monoidal category, let $T\colon C\times(C\times C)\to C$ be a functor, let $X,Y,Z\in C$ and let $W$ be the tensor product of the objects $Y$ and $Z$. If $T$ is equal to the right-associated tensor functor on $C\times(C\times C)$, then $T((X,(Y,Z)))$ is equal to the tensor product of the objects $X$ and $W$.
+\end{lemma}
+
+\end{document}

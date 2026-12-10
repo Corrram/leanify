@@ -6361,18 +6361,26 @@ def newProduct (ta tb : Ty) : M (Option BindInfo) := do
   let cls : Ty := .tapp (.tapp (.tapp (.tcon tc) ta) tb) (.par 0)
   -- (with the structures that the product has from its factors, `Elab.inducedOnProduct`)
   let induced ← Elab.inducedOnProduct ta tb
-  let k ← Elab.bindType name ([cls] ++ induced.map (·.1))
+  -- (of two categories, their product category: its classes, and the statement of the role
+  -- `product category` about the two projections, `Elab.prodCatClasses`)
+  let pcat ← Elab.prodCatClasses ta tb
+  let pcls : List Ty := (pcat.map (·.1)).getD []
+  let k ← Elab.bindType name ([cls] ++ induced.map (·.1) ++ pcls)
   let P := Ty.tvar k
   Elab.ensureMaps (.fn P ta)
   Elab.ensureMaps (.fn P tb)
   -- (the entries of four types about the product, its factors and a fourth type that the
   -- article has tied to both factors, `Elab.ensureProductFours`)
   Elab.ensureProductFours P ta tb
+  if pcat.isSome then Elab.ensureProdCatEntries P ta tb
   let c (i : Nat) : Tm := .constAt i [P, ta, tb]
   let says : List Tm := induced.flatMap fun ((ic, i, both) : Ty × Nat × Bool) =>
     [Tm.inst (ic.instPars [P])] ++
       (if both then [Tm.app (.app (.constAt i [P, ta, tb]) (c cF)) (c cS)]
        else [Tm.app (.constAt i [P, ta]) (c cF), Tm.app (.constAt i [P, tb]) (c cS)])
+  let says : List Tm := says ++ pcls.map (fun t => Tm.inst (t.instPars [P])) ++ (match pcat with
+    | some (_, cH) => [Tm.app (.app (c cH) (c cF)) (c cS)]
+    | none => [])
   pure (some ⟨name, .kind k, some (.lam (.kind k) .tt
     (says.foldl Tm.and (.and (.inst (cls.instPars [P])) (.app (.app (.app (c cP) (c cF)) (c cS)) (c cM)))))⟩)
 

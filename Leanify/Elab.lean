@@ -1372,13 +1372,12 @@ def functorCatIn (sc : Scope) (d e : Ty) : M (Option Nat) := do
     if (← classesOf k).any (fun cl => cl.conApp == some (fc, [d, e, .tvar k])) then return some k
   return none
 
-/-- The entries of the vocabulary about the category `o` of the functors from `d` to `e`: those
-whose constants need the class of such a category (`functorCatClass`), read at `[o, d, e]`, and
-at `[o, d]` where `d` is `e` (a functor of a category into its own functors, `C ⥤ (C ⥤ C)`). Once
-for each such category (`genericAt` holds the triple). Only these entries, so that the
-vocabulary of an article without `\mathrm{Fun}` is as it was. -/
-def ensureFunctorCatEntries (o d e : Ty) : M Unit := do
-  let some fc ← functorCatClass | return
+/-- The entries of the vocabulary whose constants need the class `fc` of a type that the reading
+builds from two others (a category of functors, a product category), read at `[o, d, e]`, and at
+`[o, d]` where `d` is `e` (a functor of a category into its own functors, `C ⥤ (C ⥤ C)`). Once
+for each triple (`genericAt` holds it). Only these entries, so that the vocabulary of an article
+without such a type is as it was. -/
+def ensureClassEntries (fc : Nat) (o d e : Ty) : M Unit := do
   let st ← get
   let mark : Ty := .fn o (.fn d (.fn e (.tcon fc)))
   if st.genericAt.contains mark then return
@@ -1398,6 +1397,62 @@ def ensureFunctorCatEntries (o d e : Ty) : M Unit := do
   let D := (V.emptiedFor P).instancesFor [o, d, e] cl
   let D := if d == e then D.instancesFor [o, d] cl else D
   set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
+
+/-- The entries of the vocabulary about the category `o` of the functors from `d` to `e`: those
+whose constants need the class of such a category (`functorCatClass`, `ensureClassEntries`). -/
+def ensureFunctorCatEntries (o d e : Ty) : M Unit := do
+  let some fc ← functorCatClass | return
+  ensureClassEntries fc o d e
+
+/-- The constant of the role `product category` in the vocabulary (`Vocab.constIncl`): the
+statement that a product of two categories (`$C\times D$`, `Doc.newProduct`) is their product
+category, said of its two projections. -/
+def prodCatConst : M (Option Nat) := do
+  pure ((← get).vocab.constIncl.findIdx? (· == w!"product category"))
+
+/-- The class that says of a type that it is the product category of two categories (the one that
+the statement of the role `product category` needs at `[par 1, par 2, par 0]`). -/
+def prodCatClass : M (Option Nat) := do
+  let some cH ← prodCatConst | return none
+  let V := (← get).vocab
+  pure (((V.constNeeds.lookup cH).getD []).findSome? fun c => match c.conApp with
+    | some (k, [.par 1, .par 2, .par 0]) => some k
+    | _ => none)
+
+/-- The classes that the product of the types `ta` and `tb` has as their product category, each
+at `par 0` (what the class of a product category asks of the type, and that class), and the
+constant of the statement: none where the vocabulary has no product categories or one of the
+two types is no category. -/
+def prodCatClasses (ta tb : Ty) : M (Option (List Ty × Nat)) := do
+  let (.tvar ka, .tvar kb) := (ta, tb) | return none
+  let some cH ← prodCatConst | return none
+  let some pc ← prodCatClass | return none
+  let V := (← get).vocab
+  let some tcon := V.tycons[pc]? | return none
+  let ha ← classesOf ka
+  let hb ← classesOf kb
+  unless tcon.argNeeds.all (fun c => V.givesClass ha (Ty.tapp (.tcon c) ta) && V.givesClass hb (Ty.tapp (.tcon c) tb)) do
+    return none
+  let own : List Ty := tcon.needs.map fun c => Ty.tapp (.tcon c) (.par 0)
+  pure (some (own ++ [.tapp (.tapp (.tapp (.tcon pc) ta) tb) (.par 0)], cH))
+
+/-- The two categories of which the type `k` of the article is the product category. -/
+def prodCatOf (k : Nat) : M (Option (Ty × Ty)) := do
+  let some pc ← prodCatClass | return none
+  pure ((← classesOf k).findSome? fun cl => match cl.conApp with
+    | some (c, [a, b, .tvar k']) => if c == pc && k' == k then some (a, b) else none
+    | _ => none)
+
+/-- The product category of `a` and `b` that the scope has bound (`productIn`), if any. -/
+def prodCatIn (sc : Scope) (a b : Ty) : M (Option Nat) := do
+  let some k ← productIn sc a b | return none
+  if (← prodCatOf k) == some (a, b) then return some k else return none
+
+/-- The entries of the vocabulary about the product category `p` of `a` and `b` (`Doc.newProduct`):
+those whose constants need the class of a product category (`ensureClassEntries`). -/
+def ensureProdCatEntries (p a b : Ty) : M Unit := do
+  let some pc ← prodCatClass | return
+  ensureClassEntries pc p a b
 
 /-- A variable of the scope that is an element of the domain of a set of sets (`$B\in
 \mathcal{A}$` after `$f\colon\mathcal{A}\to X$`), as the set that it is: the term and the type
@@ -3559,6 +3614,85 @@ def tensorTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF)
   if r.isNone then set st0
   pure r
 
+/-- The constants of a product category by their roles in the vocabulary (`Vocab.constIncl`):
+the two components of a morphism (`hom first`, `hom second`), the pair of two morphisms
+(`hom pair`), the product of two functors (`functor prod`) and the pair of two functors with one
+domain (`functor pair`). -/
+def prodCatConsts : M (Option (Nat × Nat × Nat × Nat × Nat)) := do
+  let V := (← get).vocab
+  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  pure (do some (← at_ w!"hom first", ← at_ w!"hom second", ← at_ w!"hom pair", ← at_ w!"functor prod", ← at_ w!"functor pair"))
+
+/-- The notation of a product category `P` of `C` and `D` (`Doc.newProduct`, `prodCatOf`) for its
+morphisms and its functors, read by `T`: `$(f,g)$` of a morphism of `C` and one of `D` is the
+morphism of `P` (Mathlib `(f, g)`); `$h_1$`, `$h_2$` of a morphism of `P` are its components
+(`h.1`, `h.2`); `$F\times G$` of functors `F\colon A\to C`, `G\colon B\to D` is the functor from
+the product category of `A` and `B` to that of `C` and `D` (`F.prod G`); `$(F,G)$` of functors
+`F\colon A\to C`, `G\colon A\to D` is the functor from `A` to `P` (`F.prod' G`). Each where the
+scope has bound the product categories. `none` for any other formula. (The objects are the
+pairs of a product, `productTerm`.) -/
+def prodCatTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  let shaped : Bool := match m with
+    | .app (.id op) [_, _] => op == w!"\\times"
+    | .tuple [_, _] => true
+    | .sub (.id _) (.num i) => i == 1 || i == 2
+    | _ => false
+  if !shaped then return none
+  -- (only where the article has bound a product category)
+  let some pc ← prodCatClass | return none
+  unless (← get).tyVars.any (fun (e : Codes × List Ty) => e.2.any fun cl => (cl.conApp.map (·.1)) == some pc) do return none
+  let some (cHF, cHS, cHP, cFP, cFQ) ← prodCatConsts | return none
+  let V := (← get).vocab
+  -- (the constructors of the sorts of morphisms and of functors, from the types of the constants)
+  let arrK : Option Nat := match V.consts.getD cHF .prop with
+    | .fn (.tapp (.tcon k) _) _ => some k
+    | _ => none
+  let funK : Option Nat := match V.consts.getD cFP .prop with
+    | .fn (.tapp (.tapp (.tcon k) _) _) _ => some k
+    | _ => none
+  let (some arrK, some funK) := (arrK, funK) | return none
+  let st0 ← get
+  let r ← tryCatch (do
+      match m with
+      | .sub (.id v) (.num i) =>
+        -- (a letter with the subscript as its name is that variable)
+        if (lookupLocal sc (v ++ [95] ++ (Nat.toDigits 10 i).map Char.toNat)).isSome then pure none else
+        if (lookupLocal sc v).isNone then pure none else
+        let (t, ty) ← T sc pf (.id v)
+        let .tapp (.tcon k) (.tvar p) := ty | pure none
+        if k != arrK then pure none else
+        let some (a, b) ← prodCatOf p | pure none
+        if i == 1 then pure (some (Tm.app (.constAt cHF [.tvar p, a, b]) t, Ty.tapp (.tcon k) a))
+        else pure (some (Tm.app (.constAt cHS [.tvar p, a, b]) t, Ty.tapp (.tcon k) b))
+      | .tuple [x, y] =>
+        let (xt, xty) ← T sc pf x
+        let (yt, yty) ← T sc pf y
+        match xty, yty with
+        | .tapp (.tcon k) a, .tapp (.tcon k') b =>
+          if k != arrK || k' != arrK then pure none else
+          let some p ← prodCatIn sc a b | pure none
+          pure (some (Tm.app (.app (.constAt cHP [.tvar p, a, b]) xt) yt, Ty.tapp (.tcon k) (.tvar p)))
+        | .tapp (.tapp (.tcon k) a) c, .tapp (.tapp (.tcon k') a') d =>
+          if k != funK || k' != funK || a != a' then pure none else
+          let some p ← prodCatIn sc c d | pure none
+          let r : Ty := .tapp (.tapp (.tcon k) a) (.tvar p)
+          ensureBuiltSort r
+          pure (some (Tm.app (.app (.constAt cFQ [.tvar p, c, d, a]) xt) yt, r))
+        | _, _ => pure none
+      | .app (.id _) [x, y] =>
+        let (xt, xty) ← T sc pf x
+        let (yt, yty) ← T sc pf y
+        let (.tapp (.tapp (.tcon k) a) c, .tapp (.tapp (.tcon k') b) d) := (xty, yty) | pure none
+        if k != funK || k' != funK then pure none else
+        let some p ← prodCatIn sc a b | pure none
+        let some q ← prodCatIn sc c d | pure none
+        let r : Ty := .tapp (.tapp (.tcon k) (.tvar p)) (.tvar q)
+        ensureBuiltSort r
+        pure (some (Tm.app (.app (.constAt cFP [.tvar p, .tvar q, a, b, c, d]) xt) yt, r))
+      | _ => pure none) fun _ => pure none
+  if r.isNone then set st0
+  pure r
+
 /-- A formula that names a type of the article as a whole: a letter that the scope binds as a
 type (`D`), or a formula that `T` reads as all of a type (`C^{\mathrm{op}}`,
 `\mathrm{Fun}(C,D)`). -/
@@ -3597,6 +3731,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
   | 0, _, _, _ => fail E.unsupported
   | f + 1, sc, pf, m0 => do
     -- (a product of two types of the article, a pair, a component)
+    if let some r ← prodCatTerm (term f) sc pf m0 then return r
     if let some r ← productTerm (term f) sc pf m0 then return r
     -- (a tensor product of two modules, a pure tensor)
     if let some r ← tensorTerm (term f) sc pf m0 then return r

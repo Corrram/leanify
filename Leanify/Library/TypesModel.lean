@@ -615,6 +615,7 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Products.Basic
 import Mathlib.CategoryTheory.Adjunction.Evaluation
 import Mathlib.RingTheory.PowerSeries.Restricted
 import Mathlib.RingTheory.PowerSeries.GaussNorm
@@ -6808,6 +6809,53 @@ noncomputable abbrev VZEvalLeftAdjointOf {O C D : Type} [Leanify.Types.SmallCate
   CategoryTheory.Functor.comp (CategoryTheory.evaluationLeftAdjoint D c) VZFunctorCatOf.ofFun
 noncomputable abbrev VZEvalRightAdjointOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [HasProductsOf D] (c : C) (_ : Set O) : UFunctorOf D O :=
   CategoryTheory.Functor.comp (CategoryTheory.evaluationRightAdjoint D c) VZFunctorCatOf.ofFun
+/-- (VZ, checkpoint 6) Mathlib's product of two small categories is small (`CategoryTheory.uniformProd`): its
+morphisms are the pairs of morphisms. -/
+instance VZSmallProd (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] :
+    Leanify.Types.SmallCategory (C × D) where
+  toCategory := CategoryTheory.uniformProd C D
+/-- (VZ, checkpoint 6) A category `P` that is the product category of `C` and `D`, given by functors to and from
+Mathlib's `C × D`. The reading gives a product `$C\times D$` of two categories this class (`Doc.newProduct`), and the
+translator states it as `C × D` itself (`vzprodcat_built`), where the functors are identities. -/
+class VZProdCatOf (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (P : Type) [Leanify.Types.SmallCategory P] where
+  toProd : CategoryTheory.Functor P (C × D)
+  ofProd : CategoryTheory.Functor (C × D) P
+/-- Mathlib's `C × D` is the product category of `C` and `D`. -/
+@[reducible] instance VZProdCatOf.instProd (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] : VZProdCatOf C D (C × D) :=
+  ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+/-- The type `P` with the projections `p₁`, `p₂` is the product category of `C` and `D`: its functors to and from
+`C × D` are inverse to each other, and the first takes an object to its two projections. -/
+abbrev VZIsProdCatOf (P C D : Type) [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] (p₁ : P → C) (p₂ : P → D) : Prop :=
+  CategoryTheory.Functor.comp (VZProdCatOf.ofProd (C := C) (D := D) (P := P)) VZProdCatOf.toProd = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := D) (P := P)) VZProdCatOf.ofProd = CategoryTheory.Functor.id _ ∧
+    ∀ X : P, (VZProdCatOf.toProd (C := C) (D := D)).obj X = (p₁ X, p₂ X)
+theorem vzprodcat_built {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] :
+    VZIsProdCatOf (C × D) C D (fstOf (β := D)) (sndOf (α := C)) := ⟨rfl, rfl, fun _ => rfl⟩
+abbrev VZProdHomFstOf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] {X Y : P} (f : X ⟶ Y) :
+    ((VZProdCatOf.toProd (C := C) (D := D)).obj X).1 ⟶ ((VZProdCatOf.toProd (C := C) (D := D)).obj Y).1 :=
+  ((VZProdCatOf.toProd (C := C) (D := D)).map f).1
+abbrev VZProdHomSndOf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] {X Y : P} (f : X ⟶ Y) :
+    ((VZProdCatOf.toProd (C := C) (D := D)).obj X).2 ⟶ ((VZProdCatOf.toProd (C := C) (D := D)).obj Y).2 :=
+  ((VZProdCatOf.toProd (C := C) (D := D)).map f).2
+abbrev VZProdHomPairOf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] {a a' : C} {b b' : D} (f : a ⟶ a') (g : b ⟶ b') :
+    (VZProdCatOf.ofProd (P := P)).obj (a, b) ⟶ (VZProdCatOf.ofProd (P := P)).obj (a', b') :=
+  (VZProdCatOf.ofProd (P := P)).map (X := (a, b)) (Y := (a', b')) (f, g)
+abbrev VZFunctorProdOf {P Q A B C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory Q] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf A B P] [VZProdCatOf C D Q] (F : UFunctorOf A C) (G : UFunctorOf B D) : UFunctorOf P Q :=
+  CategoryTheory.Functor.comp VZProdCatOf.toProd (CategoryTheory.Functor.comp (CategoryTheory.Functor.prod F G) VZProdCatOf.ofProd)
+abbrev VZFunctorPairOf {P C D A : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [VZProdCatOf C D P] (F : UFunctorOf A C) (G : UFunctorOf A D) : UFunctorOf A P :=
+  CategoryTheory.Functor.comp (CategoryTheory.Functor.prod' F G) VZProdCatOf.ofProd
+abbrev VZProdFstFunctorOf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] (_ : Set P) : UFunctorOf P C :=
+  CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := D)) (CategoryTheory.Prod.fst C D)
+abbrev VZProdSndFunctorOf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] (_ : Set P) : UFunctorOf P D :=
+  CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := D)) (CategoryTheory.Prod.snd C D)
+abbrev VZDiagFunctorOf {P C : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [VZProdCatOf C C P] (_ : Set C) : UFunctorOf C P :=
+  CategoryTheory.Functor.comp (CategoryTheory.Functor.diag C) VZProdCatOf.ofProd
+abbrev VZLeftAssocTensorOf {P C Q : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory Q] [CategoryTheory.MonoidalCategory C] [VZProdCatOf C Q P] [VZProdCatOf C C Q] (_ : Set P) : UFunctorOf P C :=
+  CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := Q) (P := P))
+    (CategoryTheory.Functor.comp (CategoryTheory.Functor.prod (CategoryTheory.Functor.id C) (VZProdCatOf.toProd (C := C) (D := C) (P := Q))) (CategoryTheory.MonoidalCategory.leftAssocTensor C))
+abbrev VZRightAssocTensorOf {P C Q : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory Q] [CategoryTheory.MonoidalCategory C] [VZProdCatOf C Q P] [VZProdCatOf C C Q] (_ : Set P) : UFunctorOf P C :=
+  CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := Q) (P := P))
+    (CategoryTheory.Functor.comp (CategoryTheory.Functor.prod (CategoryTheory.Functor.id C) (VZProdCatOf.toProd (C := C) (D := C) (P := Q))) (CategoryTheory.MonoidalCategory.rightAssocTensor C))
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

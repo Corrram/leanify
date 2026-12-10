@@ -867,7 +867,7 @@ where
       | .constAt i _ => some i
       | _ => none
     let some i := head h | return false
-    unless [w!"induced", w!"induced carrier", w!"product structure"].contains (C.vocab.constIncl.getD i []) do return false
+    unless [w!"induced", w!"induced carrier", w!"product structure", w!"product category"].contains (C.vocab.constIncl.getD i []) do return false
     let e ← try instantiateMVars (← term { C with names := [] } ls h) catch _ => return false
     for thmName in ((C.vocab.constBuilt.getD i []).splitOn 32).filter (!·.isEmpty) do
       let saved ← saveState
