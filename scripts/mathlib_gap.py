@@ -118,6 +118,14 @@ READABLE |= {"AlgebraicGeometry.Scheme"}
 # sets: `Let $R$ be an object of the category of commutative rings.`, `Let $X$ be a simplicial set.`; agent LZ)
 READABLE |= {"CommRingCat", "RingCat", "TopCat", "GrpCat", "AddCommGrpCat", "SSet"}
 
+# Structures chosen on objects of a category (batch VY): `Let $\mu$ be a monoid structure on $X$.` binds `μ :
+# MonObj X` (a sort indexed by the object, the guard of role `guard1`); the same for additive monoid, comonoid,
+# group, additive group, bimonoid and Hopf monoid structures and chosen duals; `an exact pairing of $X$ with $Y$`
+# (`ExactPairing X Y`) and `a structure morphism of $X$ over $S$` (`OverClass X S`), indexed by two objects.
+READABLE |= {"CategoryTheory.MonObj", "CategoryTheory.AddMonObj", "CategoryTheory.ComonObj", "CategoryTheory.GrpObj",
+             "CategoryTheory.AddGrpObj", "CategoryTheory.BimonObj", "CategoryTheory.HopfObj", "CategoryTheory.HasLeftDual",
+             "CategoryTheory.HasRightDual", "CategoryTheory.ExactPairing", "CategoryTheory.OverClass"}
+
 # Types whose objects a sentence does not bind, but says through an object the core reads and
 # a property; the meaning chooses the bundled object (`if h : ∃ K : Subgroup G, ↑K = s then …
 # (Classical.choose h) else …`), and a result of such a type is said by its coercion. A row

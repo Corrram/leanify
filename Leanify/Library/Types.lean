@@ -5367,7 +5367,18 @@ def classes : List TyCon := [
   { name := w!"slice category", lean := w!"Leanify.Types.OYOverOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 173
   { name := w!"coslice category", lean := w!"Leanify.Types.OYUnderOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 174
   { name := w!"arrow category", lean := w!"Leanify.Types.OXArrowOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 175
-  { name := w!"poset of subobjects", lean := w!"Leanify.Types.OXSubobjectOf", args := [.par 1], needs := [33], argNeeds := [SegA4.K0 + 3] }  -- K0 + 176
+  { name := w!"poset of subobjects", lean := w!"Leanify.Types.OXSubobjectOf", args := [.par 1], needs := [33], argNeeds := [SegA4.K0 + 3] },  -- K0 + 176
+  { name := w!"monoid structure", lean := w!"Leanify.Types.VYMonoidStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 177
+  { name := w!"additive monoid structure", lean := w!"Leanify.Types.VYAdditiveMonoidStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 178
+  { name := w!"comonoid structure", lean := w!"Leanify.Types.VYComonoidStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 179
+  { name := w!"group structure", lean := w!"Leanify.Types.VYGroupStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 43] },  -- K0 + 180
+  { name := w!"additive group structure", lean := w!"Leanify.Types.VYAdditiveGroupStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 43] },  -- K0 + 181
+  { name := w!"bimonoid structure", lean := w!"Leanify.Types.VYBimonoidStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7, SegA4.K0 + 35] },  -- K0 + 182
+  { name := w!"Hopf monoid structure", lean := w!"Leanify.Types.VYHopfMonoidStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7, SegA4.K0 + 35] },  -- K0 + 183
+  { name := w!"left dual structure", lean := w!"Leanify.Types.VYLeftDualStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 184
+  { name := w!"right dual structure", lean := w!"Leanify.Types.VYRightDualStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 185
+  { name := w!"exact pairing", lean := w!"Leanify.Types.VYExactPairingsOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 186
+  { name := w!"structure morphism", lean := w!"Leanify.Types.VYStructureMorphismsOf", needs := [SegA4.K0 + 3] }  -- K0 + 187
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7877,8 +7888,48 @@ def table27 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (Q)) ⟶ SP, w!"\\operatorname{preservesLimit}", w!"Leanify.Types.VYPreservesLimitClassOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2463
   (SP ⟶ ((.par 3) ⟶ .prop) ⟶ SP, w!"\\operatorname{preservesLimitsOfShape}", w!"Leanify.Types.VYPreservesLimitsOfShapeClassOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2464
   ((cls (SegA4.K0 + 4) ((.par 3)) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (Q) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (P)) ⟶ .prop, w!"\\operatorname{IsInvertedBy₂}", w!"Leanify.Types.VYIsInvertedBy₂Of", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2465
-  (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 4)))) ⟶ cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) ((.par 5)))) ⟶ cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))), w!"#1\\times #2", w!"Leanify.Types.VYNatProdOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), cls (SegA4.K0 + 3) ((.par 4)), cls (SegA4.K0 + 3) ((.par 5)), .tapp (.tapp (.tapp (.tcon (K0 + 163)) ((.par 2))) ((.par 3))) (P), .tapp (.tapp (.tapp (.tcon (K0 + 163)) ((.par 4))) ((.par 5))) (Q)])]  -- C0 + 2466
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27
+  (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 4)))) ⟶ cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) ((.par 5)))) ⟶ cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))), w!"#1\\times #2", w!"Leanify.Types.VYNatProdOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), cls (SegA4.K0 + 3) ((.par 4)), cls (SegA4.K0 + 3) ((.par 5)), .tapp (.tapp (.tapp (.tcon (K0 + 163)) ((.par 2))) ((.par 3))) (P), .tapp (.tapp (.tapp (.tcon (K0 + 163)) ((.par 4))) ((.par 5))) (Q)]),  -- C0 + 2466
+  (cls (K0 + 177) ⟶ P ⟶ .prop, w!"\\operatorname{MonObj}", w!"Leanify.Types.VYMonoidStructureAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2467
+  (cls (K0 + 178) ⟶ P ⟶ .prop, w!"\\operatorname{AddMonObj}", w!"Leanify.Types.VYAdditiveMonoidStructureAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2468
+  (cls (K0 + 179) ⟶ P ⟶ .prop, w!"\\operatorname{ComonObj}", w!"Leanify.Types.VYComonoidStructureAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2469
+  (cls (K0 + 180) ⟶ P ⟶ .prop, w!"\\operatorname{GrpObj}", w!"Leanify.Types.VYGroupStructureAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2470
+  (cls (K0 + 181) ⟶ P ⟶ .prop, w!"\\operatorname{AddGrpObj}", w!"Leanify.Types.VYAdditiveGroupStructureAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2471
+  (cls (K0 + 182) ⟶ P ⟶ .prop, w!"\\operatorname{BimonObj}", w!"Leanify.Types.VYBimonoidStructureAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 35) (P)]),  -- C0 + 2472
+  (cls (K0 + 183) ⟶ P ⟶ .prop, w!"\\operatorname{HopfObj}", w!"Leanify.Types.VYHopfMonoidStructureAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 35) (P)]),  -- C0 + 2473
+  (cls (K0 + 184) ⟶ P ⟶ .prop, w!"\\operatorname{HasLeftDual}", w!"Leanify.Types.VYLeftDualStructureAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2474
+  (cls (K0 + 185) ⟶ P ⟶ .prop, w!"\\operatorname{HasRightDual}", w!"Leanify.Types.VYRightDualStructureAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2475
+  (cls (K0 + 186) ⟶ P ⟶ .prop, w!"\\operatorname{ExactPairingOf}", w!"Leanify.Types.VYExactPairingAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2476
+  (cls (K0 + 186) ⟶ P ⟶ .prop, w!"\\operatorname{ExactPairingWith}", w!"Leanify.Types.VYExactPairingAt", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2477
+  (cls (K0 + 187) ⟶ P ⟶ .prop, w!"\\operatorname{OverClassOf}", w!"Leanify.Types.VYStructureMorphismAt", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 2478
+  (cls (K0 + 187) ⟶ P ⟶ .prop, w!"\\operatorname{OverClassOver}", w!"Leanify.Types.VYStructureMorphismAt", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 2479
+  (cls (K0 + 177) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{mul}", w!"Leanify.Types.VYMonMulOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2480
+  (cls (K0 + 177) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{one}", w!"Leanify.Types.VYMonOneOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2481
+  (cls (K0 + 178) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{add}", w!"Leanify.Types.VYAddMonAddOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2482
+  (cls (K0 + 178) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{zero}", w!"Leanify.Types.VYAddMonZeroOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2483
+  (cls (K0 + 179) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{comul}", w!"Leanify.Types.VYComonComulOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2484
+  (cls (K0 + 179) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{counit}", w!"Leanify.Types.VYComonCounitOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2485
+  (cls (K0 + 180) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{inv}", w!"Leanify.Types.VYGrpInvOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2486
+  (cls (K0 + 181) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{neg}", w!"Leanify.Types.VYAddGrpNegOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2487
+  (cls (K0 + 180) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{commutator}", w!"Leanify.Types.VYGrpCommutatorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2488
+  (cls (K0 + 180) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{conj}", w!"Leanify.Types.VYGrpConjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2489
+  (cls (K0 + 181) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{addCommutator}", w!"Leanify.Types.VYAddGrpCommutatorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2490
+  (cls (K0 + 181) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{addConj}", w!"Leanify.Types.VYAddGrpConjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2491
+  (cls (K0 + 183) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{antipode}", w!"Leanify.Types.VYHopfAntipodeOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 35) (P)]),  -- C0 + 2492
+  (cls (K0 + 187) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{over}", w!"Leanify.Types.VYOverHomOf", [cls (SegA4.K0 + 3) (P)])]  -- C0 + 2493
+def table28 : List (Ty × Codes × Codes × List Ty) := [
+  (cls (K0 + 186) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{coevaluation}", w!"Leanify.Types.VYCoevaluationOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2494
+  (cls (K0 + 186) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{evaluation}", w!"Leanify.Types.VYEvaluationOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2495
+  (cls (K0 + 177) ⟶ cls (K0 + 177) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{IsMonHom}", w!"Leanify.Types.VYIsMonHomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2496
+  (cls (K0 + 178) ⟶ cls (K0 + 178) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{IsAddMonHom}", w!"Leanify.Types.VYIsAddMonHomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2497
+  (cls (K0 + 179) ⟶ cls (K0 + 179) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{IsComonHom}", w!"Leanify.Types.VYIsComonHomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2498
+  (cls (K0 + 182) ⟶ cls (K0 + 182) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{IsBimonHom}", w!"Leanify.Types.VYIsBimonHomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 35) (P)]),  -- C0 + 2499
+  (cls (K0 + 187) ⟶ cls (K0 + 187) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{HomIsOver}", w!"Leanify.Types.VYHomIsOverOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 2500
+  (cls (K0 + 180) ⟶ cls (K0 + 180) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{IsMonHom.Normal}", w!"Leanify.Types.VYIsMonHomNormalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2501
+  (cls (K0 + 181) ⟶ cls (K0 + 181) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{IsAddMonHom.Normal}", w!"Leanify.Types.VYIsAddMonHomNormalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2502
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ cls (K0 + 179) ⟶ .prop, w!"\\operatorname{IsStableUnderComonoid}", w!"Leanify.Types.VYIsStableUnderComonoidOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2503
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (K0 + 184) ⟶ cls (K0 + 184) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{leftAdjointMate}", w!"Leanify.Types.VYLeftAdjointMateOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2504
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (K0 + 185) ⟶ cls (K0 + 185) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{rightAdjointMate}", w!"Leanify.Types.VYRightAdjointMateOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)])]  -- C0 + 2505
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -8192,7 +8243,33 @@ def indexed : List Nat := [
   C0 + 2423,
   C0 + 2439,
   C0 + 2449,
-  C0 + 2451
+  C0 + 2451,
+  C0 + 2480,
+  C0 + 2481,
+  C0 + 2482,
+  C0 + 2483,
+  C0 + 2484,
+  C0 + 2485,
+  C0 + 2486,
+  C0 + 2487,
+  C0 + 2488,
+  C0 + 2489,
+  C0 + 2490,
+  C0 + 2491,
+  C0 + 2492,
+  C0 + 2493,
+  C0 + 2494,
+  C0 + 2495,
+  C0 + 2496,
+  C0 + 2497,
+  C0 + 2498,
+  C0 + 2499,
+  C0 + 2500,
+  C0 + 2501,
+  C0 + 2502,
+  C0 + 2503,
+  C0 + 2504,
+  C0 + 2505
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -8241,7 +8318,20 @@ def roles : List (Nat × Codes) := [
   (C0 + 2413, w!"under"),
   (C0 + 2433, w!"built:Arr"),
   (C0 + 2434, w!"built:Sub"),
-  (C0 + 2466, w!"nat prod")
+  (C0 + 2466, w!"nat prod"),
+  (C0 + 2467, w!"guard1"),
+  (C0 + 2468, w!"guard1"),
+  (C0 + 2469, w!"guard1"),
+  (C0 + 2470, w!"guard1"),
+  (C0 + 2471, w!"guard1"),
+  (C0 + 2472, w!"guard1"),
+  (C0 + 2473, w!"guard1"),
+  (C0 + 2474, w!"guard1"),
+  (C0 + 2475, w!"guard1"),
+  (C0 + 2476, w!"guard"),
+  (C0 + 2477, w!"guard2"),
+  (C0 + 2478, w!"guard"),
+  (C0 + 2479, w!"guard2")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
@@ -8762,6 +8852,53 @@ def nounsKS21 : List Noun := [
 def nounsKS31 : List Noun := [
   { sing := phrase!"extended natural number", plural := phrase!"extended natural numbers", ty := (.base 2), pred := close (lamT (.base 2) (fun _ => tt) fun _ => tt),
     doc := "a natural number or `∞` (Mathlib `ℕ∞`, `ENat`): `Let $n$ be an extended natural number`; a natural number is one of them, and `$n$ is infinite` says that `n = ∞`" }]
+def nounsVY21 : List Noun := [
+  { sing := phrase!"monoid structure", plural := phrase!"monoid structures", ty := cls (K0 + 177), pred := close (lamT (cls (K0 + 177)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 177)) (fun _ => tt) fun m => k2 (C0 + 2467) m x),
+    needsArg := true,
+    doc := "on an object `X` of a monoidal category, as data: a unit `𝟙_ C ⟶ X` and a multiplication `X ⊗ X ⟶ X`, unital and associative: `Let $\\mu$ be a monoid structure on $X$.` (Mathlib `μ : CategoryTheory.MonObj X`)" },
+  { sing := phrase!"additive monoid structure", plural := phrase!"additive monoid structures", ty := cls (K0 + 178), pred := close (lamT (cls (K0 + 178)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 178)) (fun _ => tt) fun m => k2 (C0 + 2468) m x),
+    needsArg := true,
+    doc := "on an object `X` of a monoidal category, as data: a monoid structure written additively, a zero `𝟙_ C ⟶ X` and an addition `X ⊗ X ⟶ X` (Mathlib `CategoryTheory.AddMonObj X`)" },
+  { sing := phrase!"comonoid structure", plural := phrase!"comonoid structures", ty := cls (K0 + 179), pred := close (lamT (cls (K0 + 179)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 179)) (fun _ => tt) fun m => k2 (C0 + 2469) m x),
+    needsArg := true,
+    doc := "on an object `X` of a monoidal category, as data: a counit `X ⟶ 𝟙_ C` and a comultiplication `X ⟶ X ⊗ X`, counital and coassociative (Mathlib `CategoryTheory.ComonObj X`)" },
+  { sing := phrase!"group structure", plural := phrase!"group structures", ty := cls (K0 + 180), pred := close (lamT (cls (K0 + 180)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 180)) (fun _ => tt) fun m => k2 (C0 + 2470) m x),
+    needsArg := true,
+    doc := "on an object `X` of a cartesian monoidal category, as data: a monoid structure with an inverse `X ⟶ X` (Mathlib `CategoryTheory.GrpObj X`)" },
+  { sing := phrase!"additive group structure", plural := phrase!"additive group structures", ty := cls (K0 + 181), pred := close (lamT (cls (K0 + 181)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 181)) (fun _ => tt) fun m => k2 (C0 + 2471) m x),
+    needsArg := true,
+    doc := "on an object `X` of a cartesian monoidal category, as data: an additive monoid structure with a negation `X ⟶ X` (Mathlib `CategoryTheory.AddGrpObj X`)" },
+  { sing := phrase!"bimonoid structure", plural := phrase!"bimonoid structures", ty := cls (K0 + 182), pred := close (lamT (cls (K0 + 182)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 182)) (fun _ => tt) fun m => k2 (C0 + 2472) m x),
+    needsArg := true,
+    doc := "on an object `X` of a braided monoidal category, as data: a monoid and a comonoid structure whose comultiplication and counit are morphisms of monoids (Mathlib `CategoryTheory.BimonObj X`)" },
+  { sing := phrase!"Hopf monoid structure", plural := phrase!"Hopf monoid structures", ty := cls (K0 + 183), pred := close (lamT (cls (K0 + 183)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 183)) (fun _ => tt) fun m => k2 (C0 + 2473) m x),
+    needsArg := true,
+    doc := "on an object `X` of a braided monoidal category, as data: a bimonoid structure with an antipode `X ⟶ X` (Mathlib `CategoryTheory.HopfObj X`)" },
+  { sing := phrase!"left dual structure", plural := phrase!"left dual structures", ty := cls (K0 + 184), pred := close (lamT (cls (K0 + 184)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 184)) (fun _ => tt) fun m => k2 (C0 + 2474) m x),
+    needsArg := true,
+    doc := "on an object `X` of a monoidal category, as data: a chosen left dual `ᘁX` with an exact pairing of `ᘁX` with `X` (Mathlib `CategoryTheory.HasLeftDual X`)" },
+  { sing := phrase!"right dual structure", plural := phrase!"right dual structures", ty := cls (K0 + 185), pred := close (lamT (cls (K0 + 185)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"on"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 185)) (fun _ => tt) fun m => k2 (C0 + 2475) m x),
+    needsArg := true,
+    doc := "on an object `X` of a monoidal category, as data: a chosen right dual `Xᘁ` with an exact pairing of `X` with `Xᘁ` (Mathlib `CategoryTheory.HasRightDual X`)" },
+  { sing := phrase!"exact pairing", plural := phrase!"exact pairings", ty := cls (K0 + 186), pred := close (lamT (cls (K0 + 186)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"of"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 186)) (fun _ => tt) fun m => k2 (C0 + 2476) m x),
+    arg2 := some ([w!"with"], P, close <| lamT P (fun _ => tt) fun y => lamT (cls (K0 + 186)) (fun _ => tt) fun m => k2 (C0 + 2477) m y),
+    needsArg := true,
+    doc := "of two objects `X` and `Y` of a monoidal category, as data: a coevaluation `𝟙_ C ⟶ X ⊗ Y` and an evaluation `Y ⊗ X ⟶ 𝟙_ C` with the two triangle identities, `Y` right dual to `X`: `Let $e$ be an exact pairing of $X$ with $Y$.` (Mathlib `e : CategoryTheory.ExactPairing X Y`)" },
+  { sing := phrase!"structure morphism", plural := phrase!"structure morphisms", ty := cls (K0 + 187), pred := close (lamT (cls (K0 + 187)) (fun _ => tt) fun _ => tt),
+    arg := some ([w!"of"], P, close <| lamT P (fun _ => tt) fun x => lamT (cls (K0 + 187)) (fun _ => tt) fun m => k2 (C0 + 2478) m x),
+    arg2 := some ([w!"over"], P, close <| lamT P (fun _ => tt) fun y => lamT (cls (K0 + 187)) (fun _ => tt) fun m => k2 (C0 + 2479) m y),
+    needsArg := true,
+    doc := "of an object `X` over an object `S` of a category, as data: a morphism `X ⟶ S` that makes `X` an object over `S`: `Let $\\sigma$ be a structure morphism of $X$ over $S$.` (Mathlib `σ : CategoryTheory.OverClass X S`)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -8904,7 +9041,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31 ++ nounsVY21
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -10548,6 +10685,31 @@ def modsVY11 : List Modifier := [
   { phrase := phrase!"inverting $v$ and $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (P)),
     pred := close <| lamT ((cls (SegA4.K0 + 4) ((.par 3)) ⟶ .prop)) (fun _ => tt) fun w => lamT ((cls (SegA4.K0 + 4) (Q) ⟶ .prop)) (fun _ => tt) fun v => lamT ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (P))) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2465) [P, Q, (.par 2), (.par 3)])) w) v) f,
     doc := "of a functor of two variables `F : C₁ ⥤ Fun(C₂, E)` and classes of morphisms `W₁` of `C₁` and `W₂` of `C₂`: the functor of the pairs, `C₁ × C₂ ⥤ E`, takes each pair of a morphism of `W₁` and one of `W₂` to an isomorphism (Mathlib `CategoryTheory.MorphismProperty.IsInvertedBy₂`)" }]
+def modsVY21 : List Modifier := [
+  { phrase := phrase!"compatible with the monoid structures $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (K0 + 177)) (fun _ => tt) fun s => lamT (cls (K0 + 177)) (fun _ => tt) fun t => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2496) [P])) s) t) f,
+    doc := "of a morphism `f : X ⟶ Y` and monoid structures on `X` and on `Y`: `f` preserves the units and the multiplications (Mathlib `CategoryTheory.IsMonHom f`)" },
+  { phrase := phrase!"compatible with the additive monoid structures $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (K0 + 178)) (fun _ => tt) fun s => lamT (cls (K0 + 178)) (fun _ => tt) fun t => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2497) [P])) s) t) f,
+    doc := "of a morphism `f : X ⟶ Y` and additive monoid structures on `X` and on `Y`: `f` preserves the zeros and the additions (Mathlib `CategoryTheory.IsAddMonHom f`)" },
+  { phrase := phrase!"compatible with the comonoid structures $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (K0 + 179)) (fun _ => tt) fun s => lamT (cls (K0 + 179)) (fun _ => tt) fun t => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2498) [P])) s) t) f,
+    doc := "of a morphism `f : X ⟶ Y` and comonoid structures on `X` and on `Y`: `f` preserves the counits and the comultiplications (Mathlib `CategoryTheory.IsComonHom f`)" },
+  { phrase := phrase!"compatible with the bimonoid structures $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (K0 + 182)) (fun _ => tt) fun s => lamT (cls (K0 + 182)) (fun _ => tt) fun t => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2499) [P])) s) t) f,
+    doc := "of a morphism `f : X ⟶ Y` and bimonoid structures on `X` and on `Y`: `f` is a morphism of the monoids and of the comonoids (Mathlib `CategoryTheory.IsBimonHom f`)" },
+  { phrase := phrase!"compatible with the structure morphisms $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (K0 + 187)) (fun _ => tt) fun s => lamT (cls (K0 + 187)) (fun _ => tt) fun t => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2500) [P])) s) t) f,
+    doc := "of a morphism `f : X ⟶ Y` and structure morphisms of `X` and of `Y` over one object `S`: `f` followed by the one of `Y` is the one of `X` (Mathlib `CategoryTheory.HomIsOver f S`)" },
+  { phrase := phrase!"normal for the group structures $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (K0 + 180)) (fun _ => tt) fun s => lamT (cls (K0 + 180)) (fun _ => tt) fun t => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2501) [P])) s) t) f,
+    doc := "of a morphism `φ : H ⟶ G` and group structures on `H` and on `G` of a cartesian monoidal category: `φ` is a monomorphism and a monoid morphism, and the conjugation `G ⊗ H ⟶ G` factors through it (Mathlib `CategoryTheory.IsMonHom.Normal φ`)" },
+  { phrase := phrase!"normal for the additive group structures $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (K0 + 181)) (fun _ => tt) fun s => lamT (cls (K0 + 181)) (fun _ => tt) fun t => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2502) [P])) s) t) f,
+    doc := "of a morphism `φ : H ⟶ G` and additive group structures on `H` and on `G` of a cartesian monoidal category: `φ` is a monomorphism and an additive monoid morphism, and the conjugation `G ⊗ H ⟶ G` factors through it (Mathlib `CategoryTheory.IsAddMonHom.Normal φ`)" },
+  { phrase := phrase!"stable under the comonoid structure $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
+    pred := close <| lamT (cls (K0 + 179)) (fun _ => tt) fun s => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 2503) [P])) w) s,
+    doc := "of a class of morphisms of a monoidal category and a comonoid structure on an object: the class contains its counit and its comultiplication (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderComonoid`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11712,7 +11874,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -13520,6 +13682,43 @@ def notionsVY11 : List Notion := [
     doc := "of the category `Fun(C, D)` of the functors between two categories and a diagram `K : J ⥤ C`: the functors that preserve the limit of `K` (Mathlib `CategoryTheory.ObjectProperty.preservesLimit`)" },
   { name := phrase!"class of functors in $v$ preserving limits of shape $v$", ty := SP ⟶ ((.par 3) ⟶ .prop) ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun a => lamT (((.par 3) ⟶ .prop)) (fun _ => tt) fun z => app (app (lift (.constAt (C0 + 2464) [P, Q, (.par 2), (.par 3)])) a) z,
     doc := "of the category `Fun(C, D)` of the functors between two categories and a category of indices `J`: the functors that preserve the limits of the diagrams of shape `J` (Mathlib `CategoryTheory.ObjectProperty.preservesLimitsOfShape`)" }]
+def notionsVY21 : List Notion := [
+  { name := phrase!"multiplication morphism of $v$", ty := cls (K0 + 177) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 177)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2480) [P])) s,
+    doc := "of a monoid structure on an object `X`: its multiplication `X ⊗ X ⟶ X` (Mathlib `CategoryTheory.MonObj.mul`)" },
+  { name := phrase!"unit morphism of $v$", ty := cls (K0 + 177) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 177)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2481) [P])) s,
+    doc := "of a monoid structure on an object `X`: its unit `𝟙_ C ⟶ X` (Mathlib `CategoryTheory.MonObj.one`)" },
+  { name := phrase!"addition morphism of $v$", ty := cls (K0 + 178) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 178)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2482) [P])) s,
+    doc := "of an additive monoid structure on an object `X`: its addition `X ⊗ X ⟶ X` (Mathlib `CategoryTheory.AddMonObj.add`)" },
+  { name := phrase!"zero element morphism of $v$", ty := cls (K0 + 178) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 178)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2483) [P])) s,
+    doc := "of an additive monoid structure on an object `X`: its zero `𝟙_ C ⟶ X` (Mathlib `CategoryTheory.AddMonObj.zero`)" },
+  { name := phrase!"comultiplication morphism of $v$", ty := cls (K0 + 179) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 179)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2484) [P])) s,
+    doc := "of a comonoid structure on an object `X`: its comultiplication `X ⟶ X ⊗ X` (Mathlib `CategoryTheory.ComonObj.comul`)" },
+  { name := phrase!"counit morphism of $v$", ty := cls (K0 + 179) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 179)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2485) [P])) s,
+    doc := "of a comonoid structure on an object `X`: its counit `X ⟶ 𝟙_ C` (Mathlib `CategoryTheory.ComonObj.counit`)" },
+  { name := phrase!"inversion morphism of $v$", ty := cls (K0 + 180) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 180)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2486) [P])) s,
+    doc := "of a group structure on an object `X`: its inverse `X ⟶ X` (Mathlib `CategoryTheory.GrpObj.inv`)" },
+  { name := phrase!"negation morphism of $v$", ty := cls (K0 + 181) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 181)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2487) [P])) s,
+    doc := "of an additive group structure on an object `X`: its negation `X ⟶ X` (Mathlib `CategoryTheory.AddGrpObj.neg`)" },
+  { name := phrase!"commutator morphism of $v$", ty := cls (K0 + 180) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 180)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2488) [P])) s,
+    doc := "of a group structure on an object `G` of a cartesian monoidal category: the morphism `G ⊗ G ⟶ G`, `(x, y) ↦ x y x⁻¹ y⁻¹` (Mathlib `CategoryTheory.GrpObj.commutator`)" },
+  { name := phrase!"conjugation morphism of $v$", ty := cls (K0 + 180) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 180)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2489) [P])) s,
+    doc := "of a group structure on an object `G` of a cartesian monoidal category: the morphism `G ⊗ G ⟶ G`, `(x, y) ↦ x y x⁻¹` (Mathlib `CategoryTheory.GrpObj.conj`)" },
+  { name := phrase!"additive commutator morphism of $v$", ty := cls (K0 + 181) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 181)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2490) [P])) s,
+    doc := "of an additive group structure on an object `G` of a cartesian monoidal category: the morphism `G ⊗ G ⟶ G`, `(x, y) ↦ x + y - x - y` (Mathlib `CategoryTheory.AddGrpObj.addCommutator`)" },
+  { name := phrase!"additive conjugation morphism of $v$", ty := cls (K0 + 181) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 181)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2491) [P])) s,
+    doc := "of an additive group structure on an object `G` of a cartesian monoidal category: the morphism `G ⊗ G ⟶ G`, `(x, y) ↦ x + y - x` (Mathlib `CategoryTheory.AddGrpObj.addConj`)" },
+  { name := phrase!"antipode morphism of $v$", ty := cls (K0 + 183) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 183)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2492) [P])) s,
+    doc := "of a Hopf monoid structure on an object `X` of a braided monoidal category: its antipode `X ⟶ X` (Mathlib `CategoryTheory.HopfObj.antipode`)" },
+  { name := phrase!"underlying morphism of $v$", ty := cls (K0 + 187) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 187)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2493) [P])) s,
+    doc := "of a structure morphism of an object `X` over `S` (`OverClass X S`): the morphism `X ⟶ S` itself (Mathlib `CategoryTheory.OverClass.hom`, written `X ↘ S`)" },
+  { name := phrase!"coevaluation morphism of $v$", ty := cls (K0 + 186) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 186)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2494) [P])) s,
+    doc := "of an exact pairing of two objects `X` and `Y` of a monoidal category: its coevaluation `𝟙_ C ⟶ X ⊗ Y` (Mathlib `CategoryTheory.ExactPairing.coevaluation`, the field `coevaluation'`)" },
+  { name := phrase!"evaluation morphism of $v$", ty := cls (K0 + 186) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 186)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2495) [P])) s,
+    doc := "of an exact pairing of two objects `X` and `Y` of a monoidal category: its evaluation `Y ⊗ X ⟶ 𝟙_ C` (Mathlib `CategoryTheory.ExactPairing.evaluation`, the field `evaluation'`)" },
+  { name := phrase!"left adjoint mate of $v$ for $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (K0 + 184) ⟶ cls (K0 + 184) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (K0 + 184)) (fun _ => tt) fun s => lamT (cls (K0 + 184)) (fun _ => tt) fun t => app (app (app (lift (.constAt (C0 + 2504) [P])) f) s) t,
+    doc := "of a morphism `f : X ⟶ Y` of a monoidal category and chosen left duals of `X` and `Y`: the morphism `ᘁY ⟶ ᘁX` (Mathlib `CategoryTheory.leftAdjointMate`)" },
+  { name := phrase!"right adjoint mate of $v$ for $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (K0 + 185) ⟶ cls (K0 + 185) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (K0 + 185)) (fun _ => tt) fun s => lamT (cls (K0 + 185)) (fun _ => tt) fun t => app (app (app (lift (.constAt (C0 + 2505) [P])) f) s) t,
+    doc := "of a morphism `f : X ⟶ Y` of a monoidal category and chosen right duals of `X` and `Y`: the morphism `Yᘁ ⟶ Xᘁ` (Mathlib `CategoryTheory.rightAdjointMate`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -14471,7 +14670,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },

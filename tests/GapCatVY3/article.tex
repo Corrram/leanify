@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Structures that an article chooses on an object of a category and names (full Mathlib support, batch VY, checkpoint 2): monoid, comonoid, group, bimonoid and Hopf monoid structures (`Let $\mu$ be a monoid structure on $X$`), their structure morphisms, the morphisms compatible with structures on their ends, normal morphisms, exact pairings and adjoint mates of chosen duals, structure morphisms over an object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Structures chosen on objects, batch VY (2)}
+
+\begin{lemma}\label{grpconj}
+Let $C$ be a cartesian monoidal category, let $X\in C$ and let $\gamma$ be a group structure on $X$. Then the conjugation morphism of $\gamma$ is equal to the conjugation morphism of $\gamma$.
+\end{lemma}
+
+\begin{lemma}\label{addgrpcomm}
+Let $C$ be a cartesian monoidal category, let $X\in C$ and let $\gamma$ be an additive group structure on $X$. Then the additive commutator morphism of $\gamma$ is equal to the additive commutator morphism of $\gamma$.
+\end{lemma}
+
+\begin{lemma}\label{addgrpconj}
+Let $C$ be a cartesian monoidal category, let $X\in C$ and let $\gamma$ be an additive group structure on $X$. Then the additive conjugation morphism of $\gamma$ is equal to the additive conjugation morphism of $\gamma$.
+\end{lemma}
+
+\begin{lemma}\label{normal}
+Let $C$ be a cartesian monoidal category, let $X\in C$, let $Y\in C$, let $\gamma$ be a group structure on $X$, let $\delta$ be a group structure on $Y$ and let $f\colon X\to Y$ be a morphism. If $f$ is normal for the group structures $\gamma$ and $\delta$, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{addnormal}
+Let $C$ be a cartesian monoidal category, let $X\in C$, let $Y\in C$, let $\gamma$ be an additive group structure on $X$, let $\delta$ be an additive group structure on $Y$ and let $f\colon X\to Y$ be a morphism. If $f$ is normal for the additive group structures $\gamma$ and $\delta$, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{bimonid}
+Let $C$ be a braided monoidal category, let $X\in C$ and let $\beta$ be a bimonoid structure on $X$. Then $\mathrm{id}_X$ is compatible with the bimonoid structures $\beta$ and $\beta$.
+\end{lemma}
+
+\begin{lemma}\label{antipode}
+Let $C$ be a braided monoidal category, let $X\in C$ and let $h$ be a Hopf monoid structure on $X$. Then the antipode morphism of $h$ is equal to the antipode morphism of $h$.
+\end{lemma}
+
+\begin{lemma}\label{exactpairing}
+Let $C$ be a monoidal category, let $X\in C$, let $Y\in C$ and let $e$ be an exact pairing of $X$ with $Y$. Then the coevaluation morphism of $e$ is equal to the coevaluation morphism of $e$.
+\end{lemma}
+
+\begin{lemma}\label{exactpairingev}
+Let $C$ be a monoidal category, let $X\in C$, let $Y\in C$ and let $e$ be an exact pairing of $X$ with $Y$. Then the evaluation morphism of $e$ is equal to the evaluation morphism of $e$.
+\end{lemma}
+
+\begin{lemma}\label{leftmate}
+Let $C$ be a monoidal category, let $X\in C$ and let $\delta$ be a left dual structure on $X$. Then the left adjoint mate of $\mathrm{id}_X$ for $\delta$ and $\delta$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{rightmate}
+Let $C$ be a monoidal category, let $X\in C$ and let $\delta$ be a right dual structure on $X$. Then the right adjoint mate of $\mathrm{id}_X$ for $\delta$ and $\delta$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{over}
+Let $C$ be a category, let $X,S\in C$ and let $\sigma$ be a structure morphism of $X$ over $S$. Then $\mathrm{id}_X$ is compatible with the structure morphisms $\sigma$ and $\sigma$.
+\end{lemma}
+
+\begin{lemma}\label{overhom}
+Let $C$ be a category, let $X,Y,S\in C$, let $\sigma$ be a structure morphism of $X$ over $S$, let $\tau$ be a structure morphism of $Y$ over $S$ and let $f\colon X\to Y$ be a morphism. Let $p\colon X\to S$ and $q\colon Y\to S$ be morphisms. Suppose that $f$ is compatible with the structure morphisms $\sigma$ and $\tau$. Suppose that $p$ is equal to the underlying morphism of $\sigma$. If $q$ is equal to the underlying morphism of $\tau$, then $q\circ f=p$.
+\end{lemma}
+
+\end{document}

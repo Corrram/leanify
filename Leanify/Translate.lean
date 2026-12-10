@@ -1247,9 +1247,10 @@ where
   commutative rings. `all`: the variable is bound by `∀`, and `b` is an implication; else
   by `∃`, and `b` is a conjunction. -/
   -- Hypotheses on the variable `loc 0` that hold the guards of an indexed sort (constants
-  -- with the roles `guard` and `guard2`, the source and the target of a morphism): the Lean
-  -- type that they name for the variable (`X ⟶ Y`, the Lean meaning of the guard at the
-  -- indices), and the other hypotheses.
+  -- with the roles `guard` and `guard2`, the source and the target of a morphism; or one
+  -- constant with the role `guard1`, the object of a structure chosen on it): the Lean type
+  -- that they name for the variable (`X ⟶ Y`, `MonObj X`: the Lean meaning of the guard at
+  -- the indices), and the other hypotheses.
   guardType (C : Ctx) (ls : List Expr) (p : Tm) : TermElabM (Option (Expr × List Tm)) := do
     let ps := parts p
     let isGuard (role : Codes) (t : Tm) : Option (Nat × List Ty × Tm) := match t with
@@ -1258,7 +1259,17 @@ where
           some (i, tys, Tm.subst (.num 0) 0 a)
         else none
       | _ => none
-    let some g1 := ps.find? (fun t => (isGuard w!"guard" t).isSome) | return none
+    -- (a sort indexed by one object, a structure chosen on it: the guard of role `guard1`, and the
+    -- type that it names for the variable, `μ : MonObj X`)
+    let some g1 := ps.find? (fun t => (isGuard w!"guard" t).isSome) | do
+      -- (the guard may stand applied to the variable, `(fun s => guard s X) μ`: a noun of the
+      -- article read after another binder)
+      let some g := ps.find? (fun t => (isGuard w!"guard1" (betaNorm t)).isSome) | return none
+      let some (i, tys, x) := isGuard w!"guard1" (betaNorm g) | return none
+      let c ← leanConst s!"the sort of its constant {i}" (C.vocab.constLean.getD i [])
+      let fam ← atTypes m!"{c}" c (← tys.mapM fun t => tyExpr C t)
+      let T ← whnfR (← applyArg fam (← term C ls x))
+      return some (T, ps.filter (fun t => t != g))
     let some g2 := ps.find? (fun t => (isGuard w!"guard2" t).isSome)
       | throwError "a morphism is bound with its source and without its target"
     let some (i, tys, x) := isGuard w!"guard" g1 | return none

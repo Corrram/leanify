@@ -615,6 +615,11 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Monoidal.Mon
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+import Mathlib.CategoryTheory.Monoidal.Bimon_
+import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
+import Mathlib.CategoryTheory.CopyDiscardCategory.Widesubcategory
 import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits
 import Mathlib.CategoryTheory.Localization.Bifunctor
 import Mathlib.CategoryTheory.Subobject.Limits
@@ -7365,9 +7370,9 @@ abbrev VYSectLOf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.S
   CategoryTheory.Functor.comp (CategoryTheory.Prod.sectL C Z) (VZProdCatOf.ofProd (C := C) (D := D) (P := P))
 abbrev VYSectROf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] (Z : C) (_ : Set P) : UFunctorOf D P :=
   CategoryTheory.Functor.comp (CategoryTheory.Prod.sectR Z D) (VZProdCatOf.ofProd (C := C) (D := D) (P := P))
-abbrev VYSwapOf {P C D S : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory S] [VZProdCatOf C D P] [VZProdCatOf D C S] (_ : Set P) : UFunctorOf P S :=
+abbrev VYSwapOf {P C D S : Type} [Pairs C D P] [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory S] [VZProdCatOf C D P] [VZProdCatOf D C S] (_ : Set P) : UFunctorOf P S :=
   CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := D) (P := P)) (CategoryTheory.Functor.comp (CategoryTheory.Prod.swap C D) (VZProdCatOf.ofProd (C := D) (D := C) (P := S)))
-abbrev VYEvalUncurriedOf {P C O D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory D] [VZProdCatOf C O P] [VZFunctorCatOf C D O] (_ : Set P) : UFunctorOf P D :=
+abbrev VYEvalUncurriedOf {P C O D : Type} [Pairs C O P] [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory D] [VZProdCatOf C O P] [VZFunctorCatOf C D O] (_ : Set P) : UFunctorOf P D :=
   CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := O) (P := P)) (CategoryTheory.Functor.comp (CategoryTheory.Functor.prod (CategoryTheory.Functor.id C) (VZFunctorCatOf.toFun (D := C) (E := D) (O := O))) (CategoryTheory.evaluationUncurried C D))
 abbrev VYPreservesLimitClassOf {O C D J : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] [VZFunctorCatOf C D O] (_ : Set O) (K : UFunctorOf J C) : Set O :=
   {X : O | CategoryTheory.ObjectProperty.preservesLimit K ((VZFunctorCatOf.toFun (D := C) (E := D) (O := O)).obj X)}
@@ -7379,6 +7384,113 @@ abbrev VYIsInvertedBy₂Of {O C D J : Type} [Leanify.Types.SmallCategory O] [Lea
 abbrev VYNatProdOf {P Q A B C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory Q] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf A B P] [VZProdCatOf C D Q]
     {F G : UFunctorOf A C} {H K : UFunctorOf B D} (α : F ⟶ G) (β : H ⟶ K) : VZFunctorProdOf (P := P) (Q := Q) F H ⟶ VZFunctorProdOf (P := P) (Q := Q) G K :=
   CategoryTheory.Functor.whiskerLeft VZProdCatOf.toProd (CategoryTheory.Functor.whiskerRight (CategoryTheory.NatTrans.prod α β) VZProdCatOf.ofProd)
+/-- (VY) The monoid structures on the objects of a category, each with its object: a sort over the category, indexed by
+the object (`VYMonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.MonObj X`. -/
+def VYMonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.MonObj X
+/-- The monoid structures on the object `X` (Mathlib `CategoryTheory.MonObj X`, the data). -/
+abbrev VYMonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.MonObj X
+/-- (VY) The additive monoid structures on the objects of a category, each with its object: a sort over the category, indexed by
+the object (`VYAdditiveMonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.AddMonObj X`. -/
+def VYAdditiveMonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.AddMonObj X
+/-- The additive monoid structures on the object `X` (Mathlib `CategoryTheory.AddMonObj X`, the data). -/
+abbrev VYAdditiveMonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.AddMonObj X
+/-- (VY) The comonoid structures on the objects of a category, each with its object: a sort over the category, indexed by
+the object (`VYComonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.ComonObj X`. -/
+def VYComonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.ComonObj X
+/-- The comonoid structures on the object `X` (Mathlib `CategoryTheory.ComonObj X`, the data). -/
+abbrev VYComonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.ComonObj X
+/-- (VY) The group structures on the objects of a category, each with its object: a sort over the category, indexed by
+the object (`VYGroupStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.GrpObj X`. -/
+def VYGroupStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] : Type := Σ X : C, CategoryTheory.GrpObj X
+/-- The group structures on the object `X` (Mathlib `CategoryTheory.GrpObj X`, the data). -/
+abbrev VYGroupStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Type := CategoryTheory.GrpObj X
+/-- (VY) The additive group structures on the objects of a category, each with its object: a sort over the category, indexed by
+the object (`VYAdditiveGroupStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.AddGrpObj X`. -/
+def VYAdditiveGroupStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] : Type := Σ X : C, CategoryTheory.AddGrpObj X
+/-- The additive group structures on the object `X` (Mathlib `CategoryTheory.AddGrpObj X`, the data). -/
+abbrev VYAdditiveGroupStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Type := CategoryTheory.AddGrpObj X
+/-- (VY) The bimonoid structures on the objects of a category, each with its object: a sort over the category, indexed by
+the object (`VYBimonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.BimonObj X`. -/
+def VYBimonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] : Type := Σ X : C, CategoryTheory.BimonObj X
+/-- The bimonoid structures on the object `X` (Mathlib `CategoryTheory.BimonObj X`, the data). -/
+abbrev VYBimonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Type := CategoryTheory.BimonObj X
+/-- (VY) The Hopf monoid structures on the objects of a category, each with its object: a sort over the category, indexed by
+the object (`VYHopfMonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.HopfObj X`. -/
+def VYHopfMonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] : Type := Σ X : C, CategoryTheory.HopfObj X
+/-- The Hopf monoid structures on the object `X` (Mathlib `CategoryTheory.HopfObj X`, the data). -/
+abbrev VYHopfMonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Type := CategoryTheory.HopfObj X
+/-- (VY) The left dual structures on the objects of a category, each with its object: a sort over the category, indexed by
+the object (`VYLeftDualStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.HasLeftDual X`. -/
+def VYLeftDualStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.HasLeftDual X
+/-- The left dual structures on the object `X` (Mathlib `CategoryTheory.HasLeftDual X`, the data). -/
+abbrev VYLeftDualStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.HasLeftDual X
+/-- (VY) The right dual structures on the objects of a category, each with its object: a sort over the category, indexed by
+the object (`VYRightDualStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.HasRightDual X`. -/
+def VYRightDualStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.HasRightDual X
+/-- The right dual structures on the object `X` (Mathlib `CategoryTheory.HasRightDual X`, the data). -/
+abbrev VYRightDualStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.HasRightDual X
+/-- (VY) The exact pairings of two objects of a category, each with its objects: a sort over the category, indexed by
+the two objects (`VYExactPairingAt`, the guards of roles `guard` and `guard2`); a claim binds a variable of it at `CategoryTheory.ExactPairing X Y`. -/
+def VYExactPairingsOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X Y : C, CategoryTheory.ExactPairing X Y
+/-- The exact pairings of the objects `X` and `Y` (Mathlib `CategoryTheory.ExactPairing X Y`, the data). -/
+abbrev VYExactPairingAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y : C) : Type := CategoryTheory.ExactPairing X Y
+/-- (VY) The structure morphisms of two objects of a category, each with its objects: a sort over the category, indexed by
+the two objects (`VYStructureMorphismAt`, the guards of roles `guard` and `guard2`); a claim binds a variable of it at `CategoryTheory.OverClass X Y`. -/
+def VYStructureMorphismsOf (C : Type) [Leanify.Types.SmallCategory C] : Type := Σ X Y : C, CategoryTheory.OverClass X Y
+/-- The structure morphisms of the objects `X` and `Y` (Mathlib `CategoryTheory.OverClass X Y`, the data). -/
+abbrev VYStructureMorphismAt {C : Type} [Leanify.Types.SmallCategory C] (X Y : C) : Type := CategoryTheory.OverClass X Y
+abbrev VYMonMulOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.MonObj X) :=
+  s.mul
+abbrev VYMonOneOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.MonObj X) :=
+  s.one
+abbrev VYAddMonAddOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.AddMonObj X) :=
+  s.add
+abbrev VYAddMonZeroOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.AddMonObj X) :=
+  s.zero
+abbrev VYComonComulOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.ComonObj X) :=
+  s.comul
+abbrev VYComonCounitOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.ComonObj X) :=
+  s.counit
+abbrev VYGrpInvOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.GrpObj X) :=
+  s.inv
+abbrev VYAddGrpNegOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.AddGrpObj X) :=
+  s.neg
+abbrev VYGrpCommutatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.GrpObj X) :=
+  @CategoryTheory.GrpObj.commutator C _ _ X s
+abbrev VYGrpConjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.GrpObj X) :=
+  @CategoryTheory.GrpObj.conj C _ _ X s
+abbrev VYAddGrpCommutatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.AddGrpObj X) :=
+  @CategoryTheory.AddGrpObj.addCommutator C _ _ X s
+abbrev VYAddGrpConjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.AddGrpObj X) :=
+  @CategoryTheory.AddGrpObj.addConj C _ _ X s
+abbrev VYHopfAntipodeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] {X : C} (s : CategoryTheory.HopfObj X) :=
+  s.antipode
+abbrev VYOverHomOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (s : CategoryTheory.OverClass X Y) :=
+  s.hom
+abbrev VYCoevaluationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.ExactPairing X Y) :=
+  s.coevaluation'
+abbrev VYEvaluationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.ExactPairing X Y) :=
+  s.evaluation'
+abbrev VYIsMonHomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.MonObj X) (t : CategoryTheory.MonObj Y) (f : X ⟶ Y) : Prop :=
+  @CategoryTheory.IsMonHom C _ _ X Y s t f
+abbrev VYIsAddMonHomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.AddMonObj X) (t : CategoryTheory.AddMonObj Y) (f : X ⟶ Y) : Prop :=
+  @CategoryTheory.IsAddMonHom C _ _ X Y s t f
+abbrev VYIsComonHomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.ComonObj X) (t : CategoryTheory.ComonObj Y) (f : X ⟶ Y) : Prop :=
+  @CategoryTheory.IsComonHom C _ _ X Y s t f
+abbrev VYIsBimonHomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] {X Y : C} (s : CategoryTheory.BimonObj X) (t : CategoryTheory.BimonObj Y) (f : X ⟶ Y) : Prop :=
+  @CategoryTheory.IsBimonHom C _ _ _ X Y s t f
+abbrev VYHomIsOverOf {C : Type} [Leanify.Types.SmallCategory C] {X Y S : C} (s : CategoryTheory.OverClass X S) (t : CategoryTheory.OverClass Y S) (f : X ⟶ Y) : Prop :=
+  @CategoryTheory.HomIsOver C _ X Y f S s t
+abbrev VYIsMonHomNormalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X Y : C} (s : CategoryTheory.GrpObj X) (t : CategoryTheory.GrpObj Y) (f : X ⟶ Y) : Prop :=
+  @CategoryTheory.IsMonHom.Normal C _ _ Y X t s f
+abbrev VYIsAddMonHomNormalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X Y : C} (s : CategoryTheory.AddGrpObj X) (t : CategoryTheory.AddGrpObj Y) (f : X ⟶ Y) : Prop :=
+  @CategoryTheory.IsAddMonHom.Normal C _ _ Y X t s f
+abbrev VYIsStableUnderComonoidOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (W : Set (ArrowsOf C)) (s : CategoryTheory.ComonObj X) : Prop :=
+  @CategoryTheory.MorphismProperty.IsStableUnderComonoid C _ _ (UMorphismPropertyOf W) X s
+abbrev VYLeftAdjointMateOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (f : X ⟶ Y) (s : CategoryTheory.HasLeftDual X) (t : CategoryTheory.HasLeftDual Y) :=
+  @CategoryTheory.leftAdjointMate C _ _ X Y s t f
+abbrev VYRightAdjointMateOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (f : X ⟶ Y) (s : CategoryTheory.HasRightDual X) (t : CategoryTheory.HasRightDual Y) :=
+  @CategoryTheory.rightAdjointMate C _ _ X Y s t f
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
