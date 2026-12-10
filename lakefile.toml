@@ -2859,6 +2859,18 @@ name = "GapLargeLZ2"
 srcDir = "tests"
 globs = ["GapLargeLZ2.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Large categories as sorts of the vocabulary: rings, spaces, groups, simplicial sets (agent LZ).
+name = "GapLargeLZ3"
+srcDir = "tests"
+globs = ["GapLargeLZ3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Grothendieck topologies on a category (agent LZ).
+name = "GapLargeLZ4"
+srcDir = "tests"
+globs = ["GapLargeLZ4.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

@@ -3391,7 +3391,9 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
         let p := pred.instPars ts
         if !(p.anyTy Ty.hasPar) then
           let have_ := ts.flatMap (V.classesAt classes)
-          if let some c := ((V.needsOf p).filter fun c => !V.givesClass have_ c).head? then
+          -- (and those that the type of the entry needs, `a measure on $X$`)
+          if let some c := ((V.needsOf p ++ V.tyNeedsMissing ts (V.givesClass have_) (ty.instPars ts)).filter
+              fun c => !V.givesClass have_ c).head? then
             if let some (k, args) := c.conApp then
               let cname := ((V.tycons[k]?).map (·.name)).getD w!"structure"
               let tname ← Elab.tyName (args.getLast?.getD (.par 0))
@@ -9551,6 +9553,10 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
   -- (of an object of a sort built from two types of the article, a functor `G\circ F`: with the
   -- words about that sort, `Elab.ensureBuiltSort`)
   Elab.ensureBuiltSort x.2
+  -- (of a morphism of a sort of the vocabulary that no type of the article builds, the value of a
+  -- notion, `the morphism of spectra induced by $f$` where no scheme is bound: with the words
+  -- about that sort's morphisms)
+  if let .tapp _ (.tcon k) := x.2 then Elab.ensureBuiltSort (.tcon k)
   let V := (← get).vocab
   -- (a noun that the article defines for such objects, with its complement: `$B$ is a blob of
   -- $X$`, the notion before the noun)

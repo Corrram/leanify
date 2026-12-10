@@ -727,10 +727,26 @@ def isPropClass (V : Vocab) (c : Ty) : Bool :=
 def propsMissing (V : Vocab) (have_ : List Ty) (t : Tm) : List Ty :=
   (V.needsOf t).filter fun c => V.isPropClass c && !V.givesClass have_ c
 
+/-- The classes that the type constructors of one argument in the type need at their
+argument, where that argument is one of the types `ts`, and that `fits` does not find: the
+measures on `X` (`MeasureTheory.Measure X`) need a measurable space `X`, the Grothendieck
+topologies on `C` a category `C`. -/
+def tyNeedsMissing (V : Vocab) (ts : List Ty) (fits : Ty → Bool) : Ty → List Ty
+  | .tapp f a =>
+    (match f with
+     | .tcon c =>
+       if ts.contains a then
+         ((V.tycons[c]?).map fun tc =>
+           if tc.args.isEmpty then (tc.needs.map fun n => Ty.tapp (.tcon n) a).filter (!fits ·) else []).getD []
+       else []
+     | _ => []) ++ tyNeedsMissing V ts fits f ++ tyNeedsMissing V ts fits a
+  | .fn a b => tyNeedsMissing V ts fits a ++ tyNeedsMissing V ts fits b
+  | _ => []
+
 /-- The vocabulary with its entries written for the types `ts` read at these types, whose
 structures are `cls`: each entry with as many type parameters (the last of them occurs in
-it) whose constants find the classes they need. They follow the other entries, as entries
-of these types. -/
+it) whose constants find the classes they need, and whose types find the classes that their
+constructors need (`tyNeedsMissing`). They follow the other entries, as entries of these types. -/
 def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
   let top := ts.length - 1
   -- (an entry of fewer parameters is read at each type alone, not once more with every other)
@@ -744,6 +760,7 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
   let fits (c : Ty) : Bool := V.givesClass cls c || V.isPropClass c
   let ok (tys : List Ty) (tms : List Tm) : Bool :=
     uses tys tms && !tys.any (fun t => (it t).hasPar) && !tms.any (fun t => (im t).anyTy Ty.hasPar) &&
+      tys.all (fun t => (V.tyNeedsMissing ts fits (it t)).isEmpty) &&
       tms.all fun t => (V.needsOf (im t)).all fits
   let needsConst (i : Nat) : Bool :=
     ((V.constNeeds.lookup i).getD []).all fun c => fits (c.instPars ts)

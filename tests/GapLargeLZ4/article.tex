@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about Grothendieck topologies (Mathlib `CategoryTheory.GrothendieckTopology C`, `Subcanonical`, the order of the topologies), read as variables on a category that the article binds: `Let $J$ be a Grothendieck topology on $C$.`
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Grothendieck topologies on a category (agent LZ)}
+
+\begin{lemma}\label{gtfinerrefl}
+Let $C$ be a category and let $J$ be a Grothendieck topology on $C$. Then $J$ is finer than $J$.
+\end{lemma}
+
+\begin{lemma}\label{gtfinertrans}
+Let $C$ be a category and let $J$, $K$ and $L$ be Grothendieck topologies on $C$. If $J$ is finer than $K$ and $K$ is finer than $L$, then $J$ is finer than $L$.
+\end{lemma}
+
+\begin{lemma}\label{gtfinerantisymm}
+Let $C$ be a category and let $J$ and $K$ be Grothendieck topologies on $C$. If $J$ is finer than $K$ and $K$ is finer than $J$, then $J=K$.
+\end{lemma}
+
+\begin{lemma}\label{gtcoarserfiner}
+Let $C$ be a category and let $J$ and $K$ be Grothendieck topologies on $C$. If $J$ is coarser than $K$, then $K$ is finer than $J$.
+\end{lemma}
+
+\begin{lemma}\label{gtsubcanle}
+Let $C$ be a category and let $J$ and $K$ be Grothendieck topologies on $C$. If $K$ is subcanonical and $K$ is finer than $J$, then $J$ is subcanonical.
+\end{lemma}
+
+\begin{lemma}\label{gtsubcanle2}
+Let $C$ be a category, let $K$ be a subcanonical Grothendieck topology on $C$ and let $J$ be a Grothendieck topology on $C$. If $J$ is coarser than $K$, then $J$ is subcanonical.
+\end{lemma}
+
+\end{document}

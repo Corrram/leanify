@@ -615,6 +615,15 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Sites.Canonical
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
+import Mathlib.AlgebraicGeometry.Geometrically.Reduced
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.AlgebraicTopology.Quasicategory.Basic
+import Mathlib.Algebra.Category.Grp.Basic
+import Mathlib.Algebra.Category.Ring.Basic
+import Mathlib.Topology.Category.TopCat.Basic
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.AlgebraicGeometry.Morphisms.Etale
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
@@ -6922,6 +6931,68 @@ abbrev LZIsSchemeTheoreticallyDominantOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop
 /-- LZ: the spectrum of a commutative ring of the article, as a scheme (the ring named as the set of its
 elements). -/
 noncomputable abbrev LZSpecOf {R : Type} [CommRing R] (_ : Set R) : LZSchemeOf := AlgebraicGeometry.Spec (CommRingCat.of R)
+/-- LZ: a commutative ring as an object of the category of commutative rings (Mathlib `CommRingCat`), a sort of the vocabulary in `Type 1`: a large category, whose
+objects the article binds. -/
+abbrev LZCommRingCatOf : Type 1 := CommRingCat.{0}
+/-- LZ: the category of commutative rings, as a category of the vocabulary (its morphisms in `Type`). -/
+instance LZCommRingCatCat : SmallCategory.{1} LZCommRingCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} CommRingCat.{0})
+/-- LZ: a ring as an object of the category of rings (Mathlib `RingCat`), a sort of the vocabulary in `Type 1`: a large category, whose
+objects the article binds. -/
+abbrev LZRingCatOf : Type 1 := RingCat.{0}
+/-- LZ: the category of rings, as a category of the vocabulary (its morphisms in `Type`). -/
+instance LZRingCatCat : SmallCategory.{1} LZRingCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} RingCat.{0})
+/-- LZ: a topological space as an object of the category of topological spaces (Mathlib `TopCat`), a sort of the vocabulary in `Type 1`: a large category, whose
+objects the article binds. -/
+abbrev LZTopCatOf : Type 1 := TopCat.{0}
+/-- LZ: the category of topological spaces, as a category of the vocabulary (its morphisms in `Type`). -/
+instance LZTopCatCat : SmallCategory.{1} LZTopCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} TopCat.{0})
+/-- LZ: a group as an object of the category of groups (Mathlib `GrpCat`), a sort of the vocabulary in `Type 1`: a large category, whose
+objects the article binds. -/
+abbrev LZGrpCatOf : Type 1 := GrpCat.{0}
+/-- LZ: the category of groups, as a category of the vocabulary (its morphisms in `Type`). -/
+instance LZGrpCatCat : SmallCategory.{1} LZGrpCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} GrpCat.{0})
+/-- LZ: an abelian group, written additively, as an object of the category of abelian groups (Mathlib `AddCommGrpCat`), a sort of the vocabulary in `Type 1`: a large category, whose
+objects the article binds. -/
+abbrev LZAddCommGrpCatOf : Type 1 := AddCommGrpCat.{0}
+/-- LZ: the category of abelian groups, as a category of the vocabulary (its morphisms in `Type`). -/
+instance LZAddCommGrpCatCat : SmallCategory.{1} LZAddCommGrpCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} AddCommGrpCat.{0})
+/-- LZ: a simplicial set, a functor from the opposite of the simplex category to the category of types (Mathlib `SSet`), a sort of the vocabulary in `Type 1`: a large category, whose
+objects the article binds. -/
+abbrev LZSSetOf : Type 1 := SSet.{0}
+/-- LZ: the category of simplicial sets, as a category of the vocabulary (its morphisms in `Type`). -/
+instance LZSSetCat : SmallCategory.{1} LZSSetOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} SSet.{0})
+abbrev LZKanComplexOf (X : LZSSetOf) : Prop := SSet.KanComplex X
+abbrev LZQuasicategoryOf (X : LZSSetOf) : Prop := SSet.Quasicategory X
+abbrev LZGeometricallyIrreducibleOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.GeometricallyIrreducible f
+abbrev LZGeometricallyIntegralOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.GeometricallyIntegral f
+abbrev LZGeometricallyConnectedOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.GeometricallyConnected f
+abbrev LZGeometricallyReducedOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.GeometricallyReduced f
+abbrev LZSchemeIsoRelOf (X Y : LZSchemeOf) : Prop := Nonempty (CategoryTheory.Iso X Y)
+/-- LZ: the spectrum of an object of the category of commutative rings. -/
+noncomputable abbrev LZSpecObjOf (R : LZCommRingCatOf) : LZSchemeOf := AlgebraicGeometry.Spec R
+/-- LZ: the ring of global sections of a scheme, `Γ(X, ⊤)`. -/
+noncomputable abbrev LZGlobalSectionsOf (X : LZSchemeOf) : LZCommRingCatOf := AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X)
+/-- LZ: the morphism of spectra that a morphism of commutative rings induces (in the other direction). -/
+noncomputable abbrev LZSpecMapOf {R S : LZCommRingCatOf} (f : R ⟶ S) : LZSpecObjOf S ⟶ LZSpecObjOf R :=
+  AlgebraicGeometry.Spec.map f
+/-- LZ: the map on global sections that a morphism of schemes induces (in the other direction). -/
+noncomputable abbrev LZAppTopOf {X Y : LZSchemeOf} (f : X ⟶ Y) : LZGlobalSectionsOf Y ⟶ LZGlobalSectionsOf X :=
+  AlgebraicGeometry.Scheme.Γ.map f.op
+/-- LZ: the Grothendieck topologies on a category of the article (Mathlib `CategoryTheory.GrothendieckTopology C`). -/
+abbrev LZGrothendieckTopologyOf.{u} (C : Type u) [SmallCategory.{u} C] : Type u := CategoryTheory.GrothendieckTopology C
+/-- LZ: `J` is finer than `K`: every sieve that covers for `K` covers for `J` (`K ≤ J` in Mathlib's order). -/
+abbrev LZFinerOf.{u} {C : Type u} [SmallCategory.{u} C] (J K : LZGrothendieckTopologyOf C) : Prop := K ≤ J
+/-- LZ: `J` is coarser than `K`: every sieve that covers for `J` covers for `K` (`J ≤ K` in Mathlib's order). -/
+abbrev LZCoarserOf.{u} {C : Type u} [SmallCategory.{u} C] (J K : LZGrothendieckTopologyOf C) : Prop := J ≤ K
+/-- LZ: a subcanonical Grothendieck topology: every representable presheaf is a sheaf. -/
+abbrev LZSubcanonicalOf.{u} {C : Type u} [SmallCategory.{u} C] (J : LZGrothendieckTopologyOf C) : Prop :=
+  CategoryTheory.GrothendieckTopology.Subcanonical J
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

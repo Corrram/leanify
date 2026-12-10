@@ -104,6 +104,9 @@ READABLE |= {"TensorProduct"}
 # with the category class at its universe (`Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a
 # proper morphism.`, `Leanify.Types.LZSchemeOf`); their morphisms are `Quiver.Hom`.
 READABLE |= {"AlgebraicGeometry.Scheme"}
+# (the same for the categories of commutative rings, rings, topological spaces, groups, abelian groups and simplicial
+# sets: `Let $R$ be an object of the category of commutative rings.`, `Let $X$ be a simplicial set.`; agent LZ)
+READABLE |= {"CommRingCat", "RingCat", "TopCat", "GrpCat", "AddCommGrpCat", "SSet"}
 
 # Types whose objects a sentence does not bind, but says through an object the core reads and
 # a property; the meaning chooses the bundled object (`if h : ∃ K : Subgroup G, ↑K = s then …
