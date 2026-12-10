@@ -2094,20 +2094,22 @@ def notionSubj (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chun
     | _ + 1, .m _ :: .p 44 :: r => listOf 9 r
     | _ + 1, .m _ :: .w a :: .m _ :: _ => a == w!"and"
     | _, _ => false
-  -- (as an object, a second `and` before a formula and a verb begins the next clause: `$W$ is
-  -- equal to the tensor product of the objects $X$ and $Y$ and $V$ is equal to …`)
-  let rec bodyOf : Nat → Bool → List Chunk → List Chunk
-    | 0, _, _ => []
-    | f + 1, sa, .w w :: r =>
+  -- (as an object, `and` before a formula and a verb begins the next clause: `$W$ is equal to
+  -- the tensor product of the objects $X$ and $Y$ and $V$ is equal to …`, `$r$ lies in the
+  -- spectrum of $a$ over $R$ and $s$ lies in …`; the arguments of a notion that `and` joins are
+  -- not followed by a verb)
+  let rec bodyOf : Nat → List Chunk → List Chunk
+    | 0, _ => []
+    | f + 1, .w w :: r =>
       if verbs.contains w then [] else
-      if obj && sa && w == w!"and" && (match r with | .m _ :: .w v :: _ => verbs.contains v | _ => false) then [] else
-      .w w :: bodyOf f (sa || w == w!"and") r
-    | f + 1, sa, .m t :: r => .m t :: bodyOf f sa r
-    | f + 1, sa, .p 45 :: r@(.w v :: _) =>
-      if v == w!"th" || v == w!"st" || v == w!"nd" || v == w!"rd" then [] else .p 45 :: bodyOf f sa r
-    | f + 1, sa, .p 44 :: r => if listOf 9 r then .p 44 :: bodyOf f sa r else []
-    | _, _, _ => []
-  let body := bodyOf (r.length + 1) false r
+      if obj && w == w!"and" && (match r with | .m _ :: .w v :: _ => verbs.contains v | _ => false) then [] else
+      .w w :: bodyOf f r
+    | f + 1, .m t :: r => .m t :: bodyOf f r
+    | f + 1, .p 45 :: r@(.w v :: _) =>
+      if v == w!"th" || v == w!"st" || v == w!"nd" || v == w!"rd" then [] else .p 45 :: bodyOf f r
+    | f + 1, .p 44 :: r => if listOf 9 r then .p 44 :: bodyOf f r else []
+    | _, _ => []
+  let body := bodyOf (r.length + 1) r
   let rest := r.drop body.length
   -- (an object, `… divides the order of $G$`, ends the sentence or a clause)
   match rest with
@@ -2802,12 +2804,14 @@ def moreWords (r : List Chunk) : Bool :=
   | .w w :: .w w2 :: _ =>
     w == w!"and" || w == w!"at" || w == w!"below" || w == w!"above" || (w == w!"with" && w2 == w!"respect") ||
       -- (`Lipschitz in the second variable`)
-      (w == w!"in" && w2 == w!"the")
+      (w == w!"in" && w2 == w!"the") || !notionStops.contains w
   | .w w :: .m _ :: .p 45 :: .w _ :: _ => w == w!"and"
   -- (`open in $\tau$`, `continuous from $\tau$ to $\sigma$`: with a topology of the vocabulary)
   | .w w :: .m _ :: _ => w == w!"in" || w == w!"from"
   | .p 44 :: .w _ :: _ => true
-  | .w w :: _ => w == w!"below" || w == w!"above"
+  -- (`continuous multilinear`: a further word that ends no clause, an adjective of the
+  -- vocabulary that begins with a standard one)
+  | .w w :: _ => w == w!"below" || w == w!"above" || !notionStops.contains w
   | _ => false
 
 /-- `v` is the index of a subscript in the formula (`a_n` for `n`). -/

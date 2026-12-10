@@ -2988,4 +2988,10 @@ name = "GapReaderRD2"
 srcDir = "tests"
 globs = ["GapReaderRD2.+"]
 
+[[lean_lib]]
+# The reader: sentences that the agents adding vocabulary found it could not read, or read wrongly (batch RE, 1).
+name = "GapReaderRE1"
+srcDir = "tests"
+globs = ["GapReaderRE1.+"]
+
 # (end of the numbers)

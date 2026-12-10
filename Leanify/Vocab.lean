@@ -1349,6 +1349,10 @@ def phraseOf (s : String) : Except String Phrase := do
     | 0, _, _ => throw "phrase too long"
     | _ + 1, [], acc => pure acc.reverse
     | f + 1, t :: ts, acc =>
+      -- (`non-unital`: one word, `nonunital`, as the reader writes the sentence, `Lex.nonJoin`)
+      match Lex.nonJoin (t :: ts) with
+      | some (w, rest) => go f rest (.w w :: acc)
+      | none =>
       match t.tok with
       | .word w => go f ts (.w (w.map fun x => if 65 ≤ x && x ≤ 90 then x + 32 else x) :: acc)
       | .mopen =>

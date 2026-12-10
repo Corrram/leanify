@@ -137,8 +137,6 @@ def vocab : Vocab where
       "the union of `n` intervals, some of which may be empty or equal (Mathlib `Set.OrdConnected`)",
     mod phrase!"nondegenerate" true (sPred fun s => exR fun x => exR fun y => and (and (app s x) (app s y)) (lt x y))
       "with more than one point (of an interval: of positive length; Mathlib `Set.Nontrivial`)",
-    mod phrase!"non-degenerate" true (sPred fun s => exR fun x => exR fun y => and (and (app s x) (app s y)) (lt x y))
-      "with more than one point",
     mod phrase!"infinite" true (sPred fun s => not (c1 9 s)) "(Mathlib `Set.Infinite`)",
     mod phrase!"countable" true (.const 10) "finite or countably infinite (Mathlib `Set.Countable`)",
     mod phrase!"uncountable" true (sPred fun s => not (c1 10 s)) "not countable",

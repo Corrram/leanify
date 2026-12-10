@@ -689,8 +689,126 @@ def _root_.Leanify.St.symMacroFor (st : St) (h : Codes) : Option SymMacro :=
   (st.symMacros.filter fun (c : SymMacro) => c.sym == h &&
     c.env.all fun e => e == st.curEnv || st.curProved == some e || st.sentEnv == some e).getLast?
 
+/-- The constants with which the reading follows the ends of morphisms (`Vocab.constIncl`): the
+guards of an indexed sort (the source and the target of a morphism, `guard` and `guard2`), the
+identity (`identity`), and the composition (the method `\circ` of the sort of the guards). -/
+structure EndsConsts where
+  guard : Nat
+  guard2 : Nat
+  ident : Option Nat
+  comps : List Nat
+
+def endsConsts (V : Vocab) : Option EndsConsts := do
+  let g ← V.constIncl.findIdx? (· == w!"guard")
+  let g2 ← V.constIncl.findIdx? (· == w!"guard2")
+  let s ← match V.consts.getD g .prop with
+    | .fn s _ => some s
+    | _ => none
+  let comps := (V.generic.methods.filter fun m => m.op == .fn w!"\\circ" && m.ty == s &&
+    V.consts.getD m.const .prop == .fn s (.fn s s)).map (·.const)
+  pure { guard := g, guard2 := g2, ident := V.constIncl.findIdx? (· == w!"identity"), comps }
+
+/-- The source and the target of a morphism that a hypothesis of the variable `loc 0` names
+(`source(f)(X) ∧ target(f)(Y)`, as the translator binds it, `f : X ⟶ Y`): where both are there
+and do not name the variable. -/
+def guardEnds (R : EndsConsts) (hyp : Tm) : Option (Tm × Tm) :=
+  -- (the predicate of the binder applied to the variable, `(fun f => source f X ∧ …) f`)
+  let rec parts : Nat → Tm → List Tm
+    | 0, t => [t]
+    | f + 1, .and p q => parts f p ++ parts f q
+    | f + 1, .app (.lam _ .tt b) x => parts f (Tm.subst x 0 b)
+    | _, .tt => []
+    | _, t => [t]
+  let ps := parts 16 hyp
+  let endOf (g : Nat) : Option Tm := ps.findSome? fun p => match p with
+    | .app (.app (.constAt i _) (.loc 0)) a =>
+      if i == g && Tm.shift 1 0 (Tm.subst (.num 0) 0 a) == a then some a else none
+    | _ => none
+  match endOf R.guard, endOf R.guard2 with
+  | some a, some b => some (a, b)
+  | _, _ => none
+
+/-- The ends of a morphism, where the reading knows them: a variable bound with its source and
+target, an identity, a composite. `env`: the ends of the variables, the nearest first. -/
+def termEnds (R : EndsConsts) (env : List (Option (Tm × Tm))) : Tm → Option (Tm × Tm)
+  | .loc i => (env[i]?).join
+  | .guard _ e => termEnds R env e
+  | .app (.constAt c _) x => if R.ident == some c then some (x, x) else none
+  | .app (.app (.constAt c _) g) f =>
+    if R.comps.contains c then
+      match termEnds R env f, termEnds R env g with
+      | some (a, _), some (_, d) => some (a, d)
+      | _, _ => none
+    else none
+  | _ => none
+
+/-- Two objects that are not the same object in Lean, whatever the variables are: two
+different variables. Of other objects the reading does not decide (Lean may unfold them). -/
+def objsDiffer : Tm → Tm → Bool
+  | .loc i, .loc j => i != j
+  | _, _ => false
+
+/-- The ends of the variables under one more binder, whose own ends are `e`. -/
+def pushEnds (e : Option (Tm × Tm)) (env : List (Option (Tm × Tm))) : List (Option (Tm × Tm)) :=
+  e :: env.map (Option.map fun (a, b) => (Tm.shift 1 0 a, Tm.shift 1 0 b))
+
+/-- An equation of two morphisms whose ends differ (`f = g` with `f : X ⟶ Y` and `g : X ⟶ Z`),
+or a composite `g ∘ f` where `f` does not end where `g` begins: no statement of Lean, where a
+morphism has its ends in its type. The finding, or `none`. Structural on the term. -/
+def endsClash (R : EndsConsts) (env : List (Option (Tm × Tm))) : Tm → Option Codes
+  | .all _ b =>
+    let e := match b with
+      | .imp p _ => guardEnds R p
+      | _ => none
+    endsClash R (pushEnds e env) b
+  | .ex _ b => endsClash R (pushEnds (guardEnds R b) env) b
+  | .lam _ d b => endsClash R (pushEnds none env) d <|> endsClash R (pushEnds none env) b
+  | .the _ b => endsClash R (pushEnds none env) b
+  | .eq x y =>
+    let here : Option Codes := match termEnds R env x, termEnds R env y with
+      | some (a, b), some (c, d) =>
+        if objsDiffer a c || objsDiffer b d then
+          some w!"the two sides of this equation are morphisms between different objects, so they cannot be equal: say what is meant of each (as an equation of morphisms with the same source and the same target)"
+        else none
+      | _, _ => none
+    here <|> endsClash R env x <|> endsClash R env y
+  | .app f x =>
+    let here : Option Codes := match f with
+      | .app (.constAt c _) g =>
+        if R.comps.contains c then
+          match termEnds R env x, termEnds R env g with
+          | some (_, b), some (b', _) =>
+            if objsDiffer b b' then
+              some w!"this composite is not defined: the first morphism does not end where the second begins"
+            else none
+          | _, _ => none
+        else none
+      | _ => none
+    here <|> endsClash R env f <|> endsClash R env x
+  | .add x y | .sub x y | .mul x y | .div x y | .lt x y | .le x y | .and x y | .or x y | .imp x y
+  | .iff x y | .guard x y => endsClash R env x <|> endsClash R env y
+  | .neg x | .abs x | .powNat x _ | .not x => endsClash R env x
+  | .cases c v r => endsClash R env c <|> endsClash R env v <|> endsClash R env r
+  | _ => none
+
+/-- Whether a term binds a variable of a structure type (`Ty.tapp`), as a morphism of a
+category is: only then does `addClaim` look for the constants of `endsConsts`. -/
+def bindsTapp : Tm → Bool
+  | .all t b | .ex t b | .the t b => (match t with | .tapp _ _ => true | _ => false) || bindsTapp b
+  | .lam t d b => (match t with | .tapp _ _ => true | _ => false) || bindsTapp d || bindsTapp b
+  | .app f x | .add f x | .sub f x | .mul f x | .div f x | .eq f x | .lt f x | .le f x | .and f x
+  | .or f x | .imp f x | .iff f x | .guard f x => bindsTapp f || bindsTapp x
+  | .neg x | .abs x | .powNat x _ | .not x => bindsTapp x
+  | .cases c v r => bindsTapp c || bindsTapp v || bindsTapp r
+  | _ => false
+
 def addClaim (c : Claim) : M Nat := do
   let st ← get
+  -- (an equation or a composite of morphisms whose ends do not fit: refused, not given to Lean,
+  -- where a morphism has its ends in its type, `endsClash`)
+  if bindsTapp c.body then
+    if let some R := endsConsts st.vocab then
+      if let some msg := endsClash R [] c.body then fail E.finding msg
   -- (a claim about a type that the article binds: said of every such type, also where no
   -- formula of the sentence names the type (`Then $gh=hg$.` after `Let $G$ be an abelian
   -- group and $g,h\in G$`), with the classes of the binder in force or else those the
@@ -1025,11 +1143,14 @@ def ensureBuiltTriple (k : Nat) (a b c : Ty) : M Unit := do
 constant of a method `\circ` of the vocabulary written for three types, on the sort of `(Q, R)`
 with a second argument of the sort of `(P, Q)` and a value of the sort of `(P, R)` (functors:
 first `F`, then `G`). -/
-def builtComposition (k : Nat) : M (Option Nat) := do
-  let V := (← get).vocab
+def builtCompositionOf (V : Vocab) (k : Nat) : Option Nat :=
   let s (a b : Ty) : Ty := .tapp (.tapp (.tcon k) a) b
-  pure ((V.generic.methods.find? fun m => m.op == .fn w!"\\circ" && m.ty == s (.par 1) (.par 2) &&
-    V.consts.getD m.const .prop == .fn (s (.par 1) (.par 2)) (.fn (s (.par 0) (.par 1)) (s (.par 0) (.par 2)))).map (·.const))
+  (V.generic.methods.find? fun m => m.op == .fn w!"\\circ" && m.ty == s (.par 1) (.par 2) &&
+    V.consts.getD m.const .prop == .fn (s (.par 1) (.par 2)) (.fn (s (.par 0) (.par 1)) (s (.par 0) (.par 2)))).map (·.const)
+
+/-- `builtCompositionOf` in the vocabulary of the article. -/
+def builtComposition (k : Nat) : M (Option Nat) := do
+  pure (builtCompositionOf (← get).vocab k)
 
 /-- An object of a sort that the constructor `k` builds from two types of the article is read (a
 functor `$F\colon C\to D$`, the composite `G\circ F`): the entries of the two types are read at

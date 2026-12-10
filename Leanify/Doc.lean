@@ -1008,12 +1008,10 @@ def standardForms : Nat → Bool → Bool → Option PTok → List PTok → List
         | _ => t :: standardForms f there cond (some t) ts
       -- `non-abelian`, `non-empty`: one word, `nonabelian` (the negation of the adjective,
       -- where the vocabulary does not name the word itself)
-      else if v == w!"non" && (match ts with
-          | h :: x :: _ => h.tok == .punct 45 && (lw x).isSome
-          | _ => false) then
-        match ts with
-        | _ :: x :: rest => standardForms f there cond prev (word (w!"non" ++ (lw x).getD []) :: rest)
-        | _ => t :: standardForms f there cond (some t) ts
+      else if (Lex.nonJoin (t :: ts)).isSome then
+        match Lex.nonJoin (t :: ts) with
+        | some (w, rest) => standardForms f there cond prev (word w :: rest)
+        | none => t :: standardForms f there cond (some t) ts
       -- `for all real $x$`
       -- (not before a size and the noun it qualifies, `a real $2\times2$ matrix`, `a real
       -- $n$-vector`)
@@ -5809,10 +5807,15 @@ def envSubKeys (st : St) (bound : List Codes) (m : MT) : List Codes :=
     !bound.contains n && (st.envBinders.any (·.name == n) || st.fixed.any (·.2.name == n))
 
 /-- The variables of the result or the proof that a formula uses as the base of a subscript,
-when no family of the article has that name: a kernel `F` in its component `F_S`. -/
+when no family of the article has that name: a kernel `F` in its component `F_S`; a natural
+transformation `\alpha` in its component `\alpha_X`, a functor `F` in `F_X` (an object of a sort
+of categories, one whose constructor has a composition, `Elab.builtCompositionOf`). -/
 def subBaseVars (st : St) (bound : List Codes) (m : MT) : List Codes :=
   (subBases 64 m).eraseDups.filter fun k =>
-    !bound.contains k && st.envBinders.any (fun b => b.name == k && match b.ty with | .fn _ _ => true | _ => false) &&
+    !bound.contains k && st.envBinders.any (fun b => b.name == k && match b.ty with
+      | .fn _ _ => true
+      | .tapp _ _ => (Elab.twoArgCons b.ty).any fun c => (Elab.builtCompositionOf st.vocab c).isSome
+      | _ => false) &&
       !(st.globs.any fun g => g.key == k && g.family)
 
 /-- The superscripts `c` of the sets `A` in a formula (`A^c`, with `isSet` on the names), with
@@ -9867,7 +9870,11 @@ def vocabPredicate (sc : Scope) (x : Tm × Ty) (cs : List Chunk) : M Tm := do
         pure (some (Tm.all .real (.eq (.app (shift 1 0 x.1) (.loc 0)) (.app (shift 1 0 v) (.loc 0)))))
       -- (an object of a vocabulary's type: `$G$ is the complete graph on $5$ vertices`)
       else if Elab.isBase vty then pure (some (Tm.eq x.1 v))
-      else fail E.type
+      -- (a set, `$H$ is the center of $G$`: the same elements; an object of a type that the
+      -- article binds or of a sort built from such types, `$F$ is the identity functor of $C$`:
+      -- the equation, as `$F$ is equal to the identity functor of $C$`)
+      else if Elab.isPredTy vty then pure (some (Elab.setEq vty x.1 v))
+      else pure (some (← Elab.relTm .eq x (v, vty)))
     | none => pure none
   match np, notion with
   | _, some p => pure p
@@ -11592,6 +11599,10 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   -- `If $n$ is an even integer,`, `If $a$ and $b$ are positive,` about variables that are
   -- already bound (by the result, or by a binder before it): a hypothesis about them;
   -- otherwise binders
+  -- (a name with a subscript whose base is bound, `lpha_X` of a natural transformation
+  -- `lpha`, `subBaseVars`, is a term of it, not a new variable)
+  let isKnown (known : List Codes) (m : MT) (v : Codes) : Bool :=
+    known.contains v || (subBaseVars st0 [] m).any known.contains
   let hypNoun (known : List Codes) (b : Bind) : Option Clause := match b with
     -- (`If $p$ is a prime with $p>3$` about a `p` bound before: both)
     | .noun np =>
@@ -11601,7 +11612,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
           let m ← Math.parseFormula ts
           let v ← Elab.symKey m
           let c ← Math.parseFormula φ
-          if known.contains v then some (Clause.both [Clause.isA m rest.reverse false, .fact c]) else none
+          if isKnown known m v then some (Clause.both [Clause.isA m rest.reverse false, .fact c]) else none
         | _ => none
       if withForm.isSome then withForm else
       match np.reverse with
@@ -11612,7 +11623,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         | none => do
           let m ← Math.parseFormula ts
           let v ← Elab.symKey m
-          if known.contains v then some (Clause.isA m rest.reverse false) else none
+          if isKnown known m v then some (Clause.isA m rest.reverse false) else none
       | _ => none
     | .ifCond φ => some (.fact φ)
     | _ => none
@@ -12095,7 +12106,12 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
   if c.ctx.kind == .text then fail E.prose
   let st ← get
   let known := st.envBinders.map (·.name) ++ (st.fixedAt c.ctx.sec).map (·.name)
-  let newVars (b : Bind) : Bool := (bindNames st known [b]).any (!known.contains ·)
+  -- (`lpha_X` of a natural transformation `lpha` that the result binds, `subBaseVars`: a
+  -- term of it, no new variable)
+  let newVars (b : Bind) : Bool :=
+    let subs := ((bindMaths [b]).flatMap (subBaseVars st [])).filter known.contains
+    (bindNames st known [b]).any fun n =>
+      !known.contains n && !(subs.any fun k => n.take (k.length + 1) == k ++ [95])
   -- (a symbol that the article or the result has defined is no new variable: `Suppose that
   -- $K\subseteq A$.` about the set `K` defined before is a hypothesis)
   let defined ← match asBinder with

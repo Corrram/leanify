@@ -226,6 +226,19 @@ def kindAbbrevs : List (Codes × Codes) :=
 
 def lower (c : Nat) : Nat := if 65 ≤ c && c ≤ 90 then c + 32 else c
 
+/-- `non-abelian`, `non-zero`, `non-unital`: the word `non`, a hyphen and a word are one word in
+lower case (`nonabelian`, `nonzero`, `nonunital`), and the rest of the tokens. The reader writes
+a sentence so (`Doc.standardForms`), and `phrase!` a phrase of the vocabulary, so that the two
+agree: `non-zero-divisor` is `nonzero-divisor` in both. -/
+def nonJoin (ts : List PTok) : Option (Codes × List PTok) :=
+  match ts with
+  | n :: h :: x :: rest =>
+    match n.tok, h.tok, x.tok with
+    | .word v, .punct 45, .word w =>
+      if !n.math && !x.math && v.map lower == w!"non" then some (w!"non" ++ w.map lower, rest) else none
+    | _, _, _ => none
+  | _ => none
+
 /-- The letter runs of a printed name that are not command names, in lower case. -/
 def nameWords : Codes → Bool → List Codes → Codes → List Codes
   | [], _, acc, cur => (if cur.isEmpty then acc else cur.reverse :: acc).reverse

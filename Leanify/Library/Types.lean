@@ -10710,6 +10710,11 @@ def modsVY21 : List Modifier := [
   { phrase := phrase!"stable under the comonoid structure $v$", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
     pred := close <| lamT (cls (K0 + 179)) (fun _ => tt) fun s => lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (app (lift (.constAt (C0 + 2503) [P])) w) s,
     doc := "of a class of morphisms of a monoidal category and a comonoid structure on an object: the class contains its counit and its comultiplication (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderComonoid`)" }]
+/-- Adjectives of the reader's batch RE: the property of a noun of the field, said after `is`. -/
+def modsRE1 : List Modifier := [
+  { phrase := phrase!"continuous multilinear", prenominal := true, ty := ((P ⟶ Q) ⟶ .par 2),
+    pred := close <| lamT (((P ⟶ Q) ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1924) [P, Q, .par 2])) f,
+    doc := "of a map `f` of the families of elements of a real normed space into a real normed space (`$f$ is continuous multilinear`): as the noun `continuous multilinear map`" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11874,7 +11879,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -14834,6 +14839,7 @@ def vocabCore : Vocab where
       kind phrase!"baire space" phrase!"baire spaces" [13, 74] "(Mathlib `BaireSpace`)",
       kind phrase!"topological group" phrase!"topological groups" [13, 4, 86] "(Mathlib `Group`, `TopologicalSpace`, `IsTopologicalGroup`)",
       kind phrase!"topological ring" phrase!"topological rings" [13, 10, 87] "(Mathlib `Ring`, `TopologicalSpace`, `IsTopologicalRing`)",
+      kind phrase!"commutative topological ring" phrase!"commutative topological rings" [13, 11, 87] "(Mathlib `CommRing`, `TopologicalSpace`, `IsTopologicalRing`)",
       kindOf phrase!"topological vector space" phrase!"topological vector spaces" [cls 24, clsOver 35 .real, cls 13, cls 88, clsR 89]
         "over the real numbers (Mathlib `AddCommGroup`, `Module ℝ`, `TopologicalSpace`, `IsTopologicalAddGroup`, `ContinuousSMul ℝ`)",
       kindOf phrase!"locally convex space" phrase!"locally convex spaces" [cls 24, clsOver 35 .real, cls 13, cls 88, clsR 89, clsR 90]
@@ -14975,7 +14981,6 @@ def vocabCore : Vocab where
       kind phrase!"topological monoid" phrase!"topological monoids" [13, 3, 159] "a monoid with a topology in which the multiplication is continuous (Mathlib `ContinuousMul`)"] ++ Segments.kinds
     kindMods := [
       kindAdj phrase!"nonempty" 20 "(Mathlib `Nonempty`)",
-      kindAdj phrase!"non-empty" 20 "(Mathlib `Nonempty`)",
       kindAdj phrase!"finite" 21 "(Mathlib `Finite`)",
       kindAdj phrase!"infinite" 22 "(Mathlib `Infinite`)",
       kindAdj phrase!"compact" 16 "(Mathlib `CompactSpace`)",
@@ -15070,7 +15075,6 @@ def vocabCore : Vocab where
       kindAdj phrase!"countable" 113 "(Mathlib `Countable`)",
       kindAdj phrase!"uncountable" 114 "(Mathlib `Uncountable`)",
       kindAdj phrase!"nontrivial" 115 "more than one element (Mathlib `Nontrivial`)",
-      kindAdj phrase!"non-trivial" 115 "more than one element (Mathlib `Nontrivial`)",
       -- (of a group, of an ordered field, of a ring, of a lattice)
       kindAdj phrase!"free" 116 "of a group (Mathlib `IsFreeGroup`)",
       kindAdj phrase!"torsion-free" 127 "of a group (Mathlib `IsMulTorsionFree`)",
@@ -15132,9 +15136,6 @@ def vocabCore : Vocab where
       { phrase := phrase!"nonabelian", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (close <| not (allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a))),
         doc := "of a group: `a * b ≠ b * a` for some `a`, `b`" },
-      { phrase := phrase!"non-abelian", prenominal := true, ty := .kind 0,
-        pred := .lam (.kind 0) .tt (close <| not (allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a))),
-        doc := "as `nonabelian`" },
       { phrase := phrase!"noncommutative", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (close <| not (allT P fun a => allT P fun b => eq (k2 0 a b) (k2 0 b a))),
         doc := "of a ring: `a * b ≠ b * a` for some `a`, `b`" },
