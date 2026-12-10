@@ -497,7 +497,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapNewDevT1",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapNewDevT1.Proofs",
  "definitions": [],
  "claims":

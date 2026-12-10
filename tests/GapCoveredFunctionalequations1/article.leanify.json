@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredFunctionalequations1",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapCoveredFunctionalequations1.Proofs",
  "definitions": [],
  "claims":

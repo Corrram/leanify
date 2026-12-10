@@ -211,7 +211,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCatOY2",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapCatOY2.Proofs",
  "definitions": [],
  "claims":

@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapTuplesMatrices2",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapTuplesMatrices2.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapReopenedB4",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapReopenedB4.Proofs",
  "definitions": [],
  "claims":

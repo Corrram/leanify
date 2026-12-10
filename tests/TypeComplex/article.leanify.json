@@ -263,7 +263,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "TypeComplex",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "TypeComplex.Proofs",
  "definitions": [],
  "claims":

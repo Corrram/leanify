@@ -406,7 +406,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapCoveredTypes1",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapCoveredTypes1.Proofs",
  "definitions": [],
  "claims":

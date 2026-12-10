@@ -497,7 +497,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapReopenedB2",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapReopenedB2.Proofs",
  "definitions": [],
  "claims":

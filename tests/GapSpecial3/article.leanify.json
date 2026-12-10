@@ -406,7 +406,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapSpecial3",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapSpecial3.Proofs",
  "definitions":
  [{"wellDefined": "True",

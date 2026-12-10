@@ -289,7 +289,7 @@
    "claims": [20]}],
  "notDefined": [],
  "namespace": "GapNumbers",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapNumbers.Proofs",
  "definitions":
  [{"wellDefined": "True",

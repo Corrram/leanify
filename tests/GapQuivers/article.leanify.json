@@ -432,7 +432,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapQuivers",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapQuivers.Proofs",
  "definitions": [],
  "claims":

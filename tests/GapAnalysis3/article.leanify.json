@@ -1055,7 +1055,7 @@
    "claims": [37]}],
  "notDefined": [],
  "namespace": "GapAnalysis3",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapAnalysis3.Proofs",
  "definitions": [],
  "claims":

@@ -640,7 +640,7 @@
    "claims": [22]}],
  "notDefined": [],
  "namespace": "GapConvex",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapConvex.Proofs",
  "definitions": [],
  "claims":

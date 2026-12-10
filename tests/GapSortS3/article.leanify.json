@@ -640,7 +640,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortS3",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapSortS3.Proofs",
  "definitions": [],
  "claims":

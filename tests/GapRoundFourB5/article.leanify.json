@@ -380,7 +380,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapRoundFourB5",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapRoundFourB5.Proofs",
  "definitions": [],
  "claims":

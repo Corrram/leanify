@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapReaderRD2",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapReaderRD2.Proofs",
  "definitions": [],
  "claims":

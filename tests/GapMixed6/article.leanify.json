@@ -289,7 +289,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapMixed6",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapMixed6.Proofs",
  "definitions": [],
  "claims":

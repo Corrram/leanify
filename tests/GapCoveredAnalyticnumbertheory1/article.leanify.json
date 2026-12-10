@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredAnalyticnumbertheory1",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapCoveredAnalyticnumbertheory1.Proofs",
  "definitions": [],
  "claims":

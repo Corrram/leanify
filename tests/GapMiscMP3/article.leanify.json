@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMiscMP3",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapMiscMP3.Proofs",
  "definitions": [],
  "claims":

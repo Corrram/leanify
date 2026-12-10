@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapScalars",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapScalars.Proofs",
  "definitions": [],
  "claims":

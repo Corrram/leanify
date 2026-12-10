@@ -198,7 +198,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCoveredNumbersArithmetic1",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapCoveredNumbersArithmetic1.Proofs",
  "definitions": [],
  "claims":

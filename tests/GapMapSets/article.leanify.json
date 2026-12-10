@@ -328,7 +328,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapMapSets",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapMapSets.Proofs",
  "definitions": [],
  "claims":

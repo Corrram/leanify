@@ -867,7 +867,7 @@
    "claims": [31]}],
  "notDefined": [],
  "namespace": "GapSpaces",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapSpaces.Proofs",
  "definitions": [],
  "claims":

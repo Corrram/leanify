@@ -484,7 +484,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceZ7",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapDeviceZ7.Proofs",
  "definitions": [],
  "claims":

@@ -549,7 +549,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapMiscMP2",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapMiscMP2.Proofs",
  "definitions": [],
  "claims":

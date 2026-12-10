@@ -419,7 +419,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapSortKT4",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "GapSortKT4.Proofs",
  "definitions": [],
  "claims":
