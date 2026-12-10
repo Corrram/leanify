@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, 2026-12-10, batch QB checkpoint 1): predicates of prime ideals of algebras (etale, smooth, unramified, separable residue fields, Zariski main property), of submodules (associated primes, prime-cyclic quotients), Oka families of ideals, ideals of leading coefficients, annihilating and equalizing ideals, the valuative support, orthogonal and self-adjoint square matrices, the cocountable and kernel image filters, Haar measures normalized on a compact set with interior, and the subgroups of powers of a nonempty subset of a finite group.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Primes of algebras, submodules, matrices, filters and Haar measures, batch QB}
+
+\begin{lemma}\label{qbisetaleat}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ and let $P$ be a prime ideal of $A$. If $P$ is étale over $R$, then $P$ is unramified over $R$.
+\end{lemma}
+
+\begin{lemma}\label{qbissmoothat}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ and let $P$ be a prime ideal of $A$. If $P$ is étale over $R$, then $P$ is smooth over $R$.
+\end{lemma}
+
+\begin{lemma}\label{qbzariskismainproperty}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ and let $P$ be a prime ideal of $A$. If $P$ is with the zariski main property over $R$, then $P$ is with the zariski main property over $R$.
+\end{lemma}
+
+\begin{lemma}\label{qbisunramifiedin}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ and let $p$ be a prime ideal of $R$. If $p$ is unramified in $A$, then $p$ is unramified in $A$.
+\end{lemma}
+
+\begin{lemma}\label{qbhasseparableresiduefieldsat}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ and let $p$ be a prime ideal of $R$. If $p$ is with separable residue fields in $A$, then $p$ is with separable residue fields in $A$.
+\end{lemma}
+
+\begin{lemma}\label{qbisquotientequivquotientprime}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $N$ be a submodule of $M$ and let $L$ be a submodule of $M$. If $L$ is prime-cyclic over $N$, then $N\subseteq L$.
+\end{lemma}
+
+\begin{lemma}\label{qbisassociatedprime}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $N$ be a submodule of $M$ and let $I$ be an ideal of $R$. If $I$ is associated-prime to $N$, then $I$ is prime as an ideal.
+\end{lemma}
+
+\begin{lemma}\label{qbidealisoka}
+Let $R$ be a commutative ring and let $\mathcal{P}$ be a set of subsets of $R$. If $\mathcal{P}$ is oka, then $R\in\mathcal{P}$.
+\end{lemma}
+
+\begin{lemma}\label{qbidealleadingcoeff}
+Let $R$ be a commutative ring and let $I$ be a set of polynomials over $R$. Then $0$ lies in the ideal of leading coefficients of $I$.
+\end{lemma}
+
+\begin{lemma}\label{qbidealleadingcoeffnth}
+Let $R$ be a commutative ring, let $I$ be a set of polynomials over $R$ and let $n\ge0$ be an integer. Then $0$ lies in the degree-bounded leading coefficient ideal of $I$ at $n$.
+\end{lemma}
+
+\begin{lemma}\label{qbannideal}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$, let $a\in A$ and let $p$ be a polynomial over $R$. If $p$ lies in the annihilating ideal of $a$ over $R$, then $p+p$ lies in the annihilating ideal of $a$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{qbmoduleeqideal}
+Let $R$ be a ring, let $M$ be a module over $R$ and let $m\in M$. Then $1$ lies in the equalizing ideal of $m$ and $m$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{qbvaluativesupp}
+Let $R$ be a commutative ring with a valuative relation. Then $0$ lies in the valuative support of $R$.
+\end{lemma}
+
+\begin{lemma}\label{qborthogonalgroup}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. If $A$ is orthogonal as a matrix and $B$ is orthogonal as a matrix, then $AB$ is orthogonal as a matrix.
+\end{lemma}
+
+\begin{lemma}\label{qbspecialorthogonalgroup}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $B$ be a square matrix over $R$ indexed by $I$. If $A$ is special orthogonal as a matrix and $B$ is special orthogonal as a matrix, then $AB$ is special orthogonal as a matrix.
+\end{lemma}
+
+\begin{lemma}\label{qbselfadjointmatrices}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$, let $B$ be a square matrix over $R$ indexed by $I$ and let $J$ be a square matrix over $R$ indexed by $I$. If $A$ is self-adjoint with respect to $J$ and $B$ is self-adjoint with respect to $J$, then $A+B$ is self-adjoint with respect to $J$.
+\end{lemma}
+
+\begin{lemma}\label{qbpairselfadjointmatrices}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$, let $B$ be a square matrix over $R$ indexed by $I$, let $J$ be a square matrix over $R$ indexed by $I$ and let $K$ be a square matrix over $R$ indexed by $I$. If $A$ is pair-self-adjoint with respect to $J$ and $K$ and $B$ is pair-self-adjoint with respect to $J$ and $K$, then $A+B$ is pair-self-adjoint with respect to $J$ and $K$.
+\end{lemma}
+
+\begin{lemma}\label{qbfiltercocountable}
+Let $X$ be a set. Then $X$ lies in the cocountable filter on $X$.
+\end{lemma}
+
+\end{document}

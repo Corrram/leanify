@@ -615,6 +615,15 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.RingTheory.Etale.Locus
+import Mathlib.RingTheory.Smooth.Locus
+import Mathlib.RingTheory.ZariskisMainTheorem
+import Mathlib.RingTheory.LocalRing.ResidueField.Separable
+import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+import Mathlib.RingTheory.Ideal.Oka
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Order.Filter.Cocardinal
+import Mathlib.Order.Filter.Map
 import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.Algebra.Homology.ShortComplex.Abelian
 import Mathlib.Algebra.Homology.ImageToKernel
@@ -6661,6 +6670,31 @@ noncomputable abbrev WZBilinSymmCompOf {V K : Type} [Field K] [AddCommGroup V] [
   open Classical in if h : (∃ β : LinearMap.BilinForm K V, (fun u w => β u w) = B₁) ∧ ∃ γ : LinearMap.BilinForm K V, (fun u w => γ u w) = B₂ ∧ γ.Nondegenerate then h.1.choose.symmCompOfNondegenerate h.2.choose h.2.choose_spec.2 x else x
 noncomputable abbrev WZBasisToDualFlipOf {ι M R : Type} [CommRing R] [AddCommGroup M] [Module R M] [DecidableEq ι] (x : M) (y : M) (v : ι → M) : R :=
   open Classical in if h : ∃ b : Module.Basis ι R M, ⇑b = v then h.choose.toDualFlip x y else 0
+abbrev QBIsEtaleAtOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : Prop := ∃ q : Ideal α, (q : Set α) = s ∧ ∃ _ : q.IsPrime, Algebra.IsEtaleAt β q
+abbrev QBIsSmoothAtOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : Prop := ∃ q : Ideal α, (q : Set α) = s ∧ ∃ _ : q.IsPrime, Algebra.IsSmoothAt β q
+abbrev QBZariskisMainPropertyOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : Prop := ∃ q : Ideal α, (q : Set α) = s ∧ ∃ _ : q.IsPrime, Algebra.ZariskisMainProperty β q
+abbrev QBIsUnramifiedInOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set β) : Prop := ∃ p : Ideal β, (p : Set β) = s ∧ ∃ _ : p.IsPrime, Algebra.IsUnramifiedIn α p
+abbrev QBHasSeparableResidueFieldsAtOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set β) : Prop := ∃ p : Ideal β, (p : Set β) = s ∧ ∃ _ : p.IsPrime, Algebra.HasSeparableResidueFieldsAt β α p
+abbrev QBIsQuotientEquivQuotientPrimeOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (s t : Set α) : Prop := ∃ N₂ : Submodule β α, (N₂ : Set α) = s ∧ ∃ N₁ : Submodule β α, (N₁ : Set α) = t ∧ Submodule.IsQuotientEquivQuotientPrime N₁ N₂
+abbrev QBIsAssociatedPrimeOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (s : Set β) (t : Set α) : Prop := ∃ I : Ideal β, (I : Set β) = s ∧ ∃ N : Submodule β α, (N : Set α) = t ∧ N.IsAssociatedPrime I
+abbrev QBIdealIsOkaOf {α : Type} [CommRing α] (s : Set (Set α)) : Prop := Ideal.IsOka (fun I : Ideal α => (I : Set α) ∈ s)
+noncomputable abbrev QBIdealLeadingCoeffOf {α : Type} [CommRing α] (s : Set (Polynomial α)) : Set α := ((Ideal.leadingCoeff (ZSubOf (S := Ideal (Polynomial α)) s (Ideal.span s))) : Set α)
+noncomputable abbrev QBIdealLeadingCoeffNthOf {α : Type} [CommRing α] (s : Set (Polynomial α)) (n : ℝ) : Set α := ((Ideal.leadingCoeffNth (ZSubOf (S := Ideal (Polynomial α)) s (Ideal.span s)) ⌊n⌋₊) : Set α)
+noncomputable abbrev QBAnnIdealOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (a : α) : Set (Polynomial β) := ((Polynomial.annIdeal β a : Ideal (Polynomial β)) : Set (Polynomial β))
+noncomputable abbrev QBModuleEqIdealOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (m m' : α) : Set β := ((Module.eqIdeal β m m' : Ideal β) : Set β)
+noncomputable abbrev QBValuativeSuppOf {α : Type} [CommRing α] [ValuativeRel α] : Set α := ((ValuativeRel.supp α : Ideal α) : Set α)
+abbrev QBIsOrthogonalMatOf {α β : Type} [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := A ∈ Matrix.orthogonalGroup β α
+abbrev QBIsSpecialOrthogonalMatOf {α β : Type} [CommRing α] [Fintype β] [DecidableEq β] (A : SqMatrix β α) : Prop := A ∈ Matrix.specialOrthogonalGroup β α
+abbrev QBIsSelfAdjointMatOf {α β : Type} [CommRing α] [Fintype β] [DecidableEq β] (A J : SqMatrix β α) : Prop := A ∈ selfAdjointMatricesSubmodule J
+abbrev QBIsPairSelfAdjointMatOf {α β : Type} [CommRing α] [Fintype β] [DecidableEq β] (A J J₂ : SqMatrix β α) : Prop := A ∈ pairSelfAdjointMatricesSubmodule J J₂
+noncomputable abbrev QBFilterCocountableOf {α : Type} : Set (Set α) := (Filter.cocountable : Filter α).sets
+noncomputable abbrev QBFilterKernMapOf {α β : Type} (f : α → β) (𝒜 : Set (Set α)) : Set (Set β) := (Filter.kernMap f (ZFilOf 𝒜)).sets
+abbrev QBIsPositiveCompactOf {α : Type} [TopologicalSpace α] (s : Set α) : Prop := IsCompact s ∧ (interior s).Nonempty
+noncomputable abbrev QBHaarMeasureOf {α : Type} [Group α] [TopologicalSpace α] [IsTopologicalGroup α] [MeasurableSpace α] [BorelSpace α] (s : Set α) : MeasureTheory.Measure α := @dite _ (QBIsPositiveCompactOf s) (Classical.propDecidable _) (fun h => MeasureTheory.Measure.haarMeasure ⟨⟨s, h.1⟩, h.2⟩) (fun _ => 0)
+noncomputable abbrev QBAddHaarMeasureOf {α : Type} [AddGroup α] [TopologicalSpace α] [IsTopologicalAddGroup α] [MeasurableSpace α] [BorelSpace α] (s : Set α) : MeasureTheory.Measure α := @dite _ (QBIsPositiveCompactOf s) (Classical.propDecidable _) (fun h => MeasureTheory.Measure.addHaarMeasure ⟨⟨s, h.1⟩, h.2⟩) (fun _ => 0)
+abbrev QBSetNonemptyOf {α : Type} (s : Set α) : Prop := s.Nonempty
+noncomputable abbrev QBPowCardSubgroupOf {α : Type} [Group α] [Finite α] (s : Set α) : Set α := @dite _ (s.Nonempty) (Classical.propDecidable _) (fun h => ((@powCardSubgroup α _ (Fintype.ofFinite α) s h : Subgroup α) : Set α)) (fun _ => ∅)
+noncomputable abbrev QBSMulCardAddSubgroupOf {α : Type} [AddGroup α] [Finite α] (s : Set α) : Set α := @dite _ (s.Nonempty) (Classical.propDecidable _) (fun h => ((@smulCardAddSubgroup α _ (Fintype.ofFinite α) s h : AddSubgroup α) : Set α)) (fun _ => ∅)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

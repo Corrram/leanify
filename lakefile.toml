@@ -2799,6 +2799,18 @@ name = "GapDeviceWZ7"
 srcDir = "tests"
 globs = ["GapDeviceWZ7.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Primes of algebras, submodules, matrices, filters and Haar measures, batch QB.
+name = "GapDeviceQB1"
+srcDir = "tests"
+globs = ["GapDeviceQB1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Primes of algebras, submodules, matrices, filters and Haar measures, batch QB.
+name = "GapDeviceQB2"
+srcDir = "tests"
+globs = ["GapDeviceQB2.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

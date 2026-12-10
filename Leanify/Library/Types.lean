@@ -7534,7 +7534,32 @@ def table24 : List (Ty × Codes × Codes × List Ty) := [
   (((P ⟶ C)) ⟶ .prop, w!"\\operatorname{RingHomToComplex}", w!"Leanify.Types.WZRingHomToComplexOf", [cls 11]),  -- C0 + 2139
   (((P ⟶ Q)) ⟶ ((Q ⟶ Q ⟶ .par 2)) ⟶ (P ⟶ Q), w!"\\operatorname{BilinDualBasis}", w!"Leanify.Types.WZBilinDualBasisOf", [cls 12 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q, cls 182, cls 183]),  -- C0 + 2140
   (((P ⟶ P ⟶ Q)) ⟶ ((P ⟶ P ⟶ Q)) ⟶ (P) ⟶ P, w!"\\operatorname{BilinSymmComp}", w!"Leanify.Types.WZBilinSymmCompOf", [cls 12 Q, cls 24, clsOver 35 Q, clsOver 36 Q]),  -- C0 + 2141
-  ((Q) ⟶ (Q) ⟶ ((P ⟶ Q)) ⟶ .par 2, w!"\\operatorname{BasisToDualFlip}", w!"Leanify.Types.WZBasisToDualFlipOf", [cls 11 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q, cls 183])]  -- C0 + 2142
+  ((Q) ⟶ (Q) ⟶ ((P ⟶ Q)) ⟶ .par 2, w!"\\operatorname{BasisToDualFlip}", w!"Leanify.Types.WZBasisToDualFlipOf", [cls 11 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q, cls 183]),  -- C0 + 2142
+  (SP ⟶ .prop, w!"\\operatorname{IsEtaleAt}", w!"Leanify.Types.QBIsEtaleAtOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2143
+  (SP ⟶ .prop, w!"\\operatorname{IsSmoothAt}", w!"Leanify.Types.QBIsSmoothAtOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2144
+  (SP ⟶ .prop, w!"\\operatorname{ZariskisMainProperty}", w!"Leanify.Types.QBZariskisMainPropertyOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2145
+  (SQ ⟶ .prop, w!"\\operatorname{IsUnramifiedIn}", w!"Leanify.Types.QBIsUnramifiedInOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2146
+  (SQ ⟶ .prop, w!"\\operatorname{HasSeparableResidueFieldsAt}", w!"Leanify.Types.QBHasSeparableResidueFieldsAtOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2147
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsQuotientEquivQuotientPrime}", w!"Leanify.Types.QBIsQuotientEquivQuotientPrimeOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 2148
+  (SQ ⟶ SP ⟶ .prop, w!"\\operatorname{IsAssociatedPrime}", w!"Leanify.Types.QBIsAssociatedPrimeOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 2149
+  (((SP ⟶ .prop)) ⟶ .prop, w!"\\operatorname{IsOka}", w!"Leanify.Types.QBIdealIsOkaOf", [cls 11]),  -- C0 + 2150
+  (((POL ⟶ .prop)) ⟶ SP, w!"\\operatorname{leadingCoeff}", w!"Leanify.Types.QBIdealLeadingCoeffOf", [cls 11]),  -- C0 + 2151
+  (((POL ⟶ .prop)) ⟶ .real ⟶ SP, w!"\\operatorname{leadingCoeffNth}", w!"Leanify.Types.QBIdealLeadingCoeffNthOf", [cls 11]),  -- C0 + 2152
+  (P ⟶ ((cls 180 Q ⟶ .prop)), w!"\\operatorname{annIdeal}", w!"Leanify.Types.QBAnnIdealOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2153
+  (P ⟶ P ⟶ SQ, w!"\\operatorname{eqIdeal}", w!"Leanify.Types.QBModuleEqIdealOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 2154
+  (SP, w!"\\operatorname{supp}", w!"Leanify.Types.QBValuativeSuppOf", [cls 11, cls (SegD3.K0 + 0)]),  -- C0 + 2155
+  (MAT ⟶ .prop, w!"\\operatorname{orthogonalGroup}", w!"Leanify.Types.QBIsOrthogonalMatOf", [cls 11, cls 182 Q, cls 183 Q]),  -- C0 + 2156
+  (MAT ⟶ .prop, w!"\\operatorname{specialOrthogonalGroup}", w!"Leanify.Types.QBIsSpecialOrthogonalMatOf", [cls 11, cls 182 Q, cls 183 Q]),  -- C0 + 2157
+  (MAT ⟶ MAT ⟶ .prop, w!"\\operatorname{selfAdjointMatricesSubmodule}", w!"Leanify.Types.QBIsSelfAdjointMatOf", [cls 11, cls 182 Q, cls 183 Q]),  -- C0 + 2158
+  (MAT ⟶ MAT ⟶ MAT ⟶ .prop, w!"\\operatorname{pairSelfAdjointMatricesSubmodule}", w!"Leanify.Types.QBIsPairSelfAdjointMatOf", [cls 11, cls 182 Q, cls 183 Q]),  -- C0 + 2159
+  (((SP ⟶ .prop)), w!"\\operatorname{cocountable}", w!"Leanify.Types.QBFilterCocountableOf", []),  -- C0 + 2160
+  (PQ ⟶ ((SP ⟶ .prop)) ⟶ ((SQ ⟶ .prop)), w!"\\operatorname{kernMap}", w!"Leanify.Types.QBFilterKernMapOf", []),  -- C0 + 2161
+  (SP ⟶ .prop, w!"\\operatorname{PositiveCompact}", w!"Leanify.Types.QBIsPositiveCompactOf", [cls 13]),  -- C0 + 2162
+  (SP ⟶ cls (K0 + 19), w!"\\operatorname{haarMeasure}", w!"Leanify.Types.QBHaarMeasureOf", [cls 4, cls 13, cls 86, cls 85, cls 158]),  -- C0 + 2163
+  (SP ⟶ cls (K0 + 19), w!"\\operatorname{addHaarMeasure}", w!"Leanify.Types.QBAddHaarMeasureOf", [cls 168, cls 13, cls 88, cls 85, cls 158]),  -- C0 + 2164
+  (SP ⟶ .prop, w!"\\operatorname{Nonempty}", w!"Leanify.Types.QBSetNonemptyOf", []),  -- C0 + 2165
+  (SP ⟶ SP, w!"\\operatorname{powCardSubgroup}", w!"Leanify.Types.QBPowCardSubgroupOf", [cls 4, cls 21]),  -- C0 + 2166
+  (SP ⟶ SP, w!"\\operatorname{smulCardAddSubgroup}", w!"Leanify.Types.QBSMulCardAddSubgroupOf", [cls 168, cls 21])]  -- C0 + 2167
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -9819,6 +9844,43 @@ def modsWZ41 : List Modifier := [
   { phrase := phrase!"multiplicatively bounded", prenominal := true, ty := (P ⟶ .real),
     pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2138) [P])) f,
     doc := "of a real map `f` on a monoid: there is a constant `c` with `f(uw) ≤ c f(u) f(w)` for all `u`, `w`" }]
+def modsQB11 : List Modifier := [
+  { phrase := phrase!"étale over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SQ) (fun _ => tt) fun _ => lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2143) [P, Q])) s,
+    doc := "of a subset `q` of a commutative algebra `A` over a commutative ring `R`, said with `R`: `q` is a prime ideal and the localization of `A` at `q` is formally étale over `R` (Mathlib `Algebra.IsEtaleAt R q`); also `etale over`" },
+  { phrase := phrase!"smooth over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SQ) (fun _ => tt) fun _ => lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2144) [P, Q])) s,
+    doc := "of a subset `p` of a commutative algebra `A` over a commutative ring `R`, said with `R`: `p` is a prime ideal and the localization of `A` at `p` is formally smooth over `R` (Mathlib `Algebra.IsSmoothAt R p`)" },
+  { phrase := phrase!"with the zariski main property over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SQ) (fun _ => tt) fun _ => lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2145) [P, Q])) s,
+    doc := "of a subset `p` of a commutative algebra `S` over a commutative ring `R`, said with `R`: `p` is a prime ideal and some `r ∉ p` of the integral closure `S′` of `R` in `S` has `S′[1/r] = S[1/r]` (Mathlib `Algebra.ZariskisMainProperty R p`; Zariski's main property at `p`)" },
+  { phrase := phrase!"unramified in $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun _ => lamT (SQ) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2146) [P, Q])) s,
+    doc := "of a subset `p` of a commutative ring `R` and a commutative algebra `A` over it, said with `A`: `p` is a prime ideal and every prime ideal of `A` over `p` is unramified, the localization at it formally unramified over `R` (Mathlib `Algebra.IsUnramifiedIn A p`)" },
+  { phrase := phrase!"with separable residue fields in $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun _ => lamT (SQ) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2147) [P, Q])) s,
+    doc := "of a subset `p` of a commutative ring `A` and a commutative algebra `B` over it, said with `B`: `p` is a prime ideal and for every prime ideal `q` of `B` over `p` the residue field of `q` is separable over the residue field of `p` (Mathlib `Algebra.HasSeparableResidueFieldsAt A B p`)" },
+  { phrase := phrase!"prime-cyclic over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a0 => lamT (SP) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 2148) [P, Q])) s) a0,
+    doc := "of two subsets `N₂` and `N₁` of a module over a commutative ring `A`: both are submodules, `N₁ ⊆ N₂`, and `N₂/N₁` is isomorphic to `A/p` for a prime ideal `p` of `A` (Mathlib `Submodule.IsQuotientEquivQuotientPrime N₁ N₂`; false where a subset is no submodule)" },
+  { phrase := phrase!"associated-prime to $v$", prenominal := false, ty := SQ,
+    pred := close <| lamT (SP) (fun _ => tt) fun a0 => lamT (SQ) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 2149) [P, Q])) s) a0,
+    doc := "of a subset `I` of a commutative ring `R` and a subset `N` of a module over `R`: `I` is an ideal, `N` a submodule, and `I` is an associated prime of `N`: a prime ideal that is the radical of `N : x` for some `x` (Mathlib `Submodule.IsAssociatedPrime N I`; `Submodule.associatedPrimes N` is the set of these `I`)" },
+  { phrase := phrase!"oka", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT ((SP ⟶ .prop)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2150) [P])) s,
+    doc := "of a set `𝒫` of subsets of a commutative ring, said of the ideals in it: the whole ring is in it, and an ideal `I` is in it as soon as `I + (a)` and `I : (a)` are for some `a` (Mathlib `Ideal.IsOka`; an Oka family of ideals)" },
+  { phrase := phrase!"orthogonal as a matrix", prenominal := false, ty := MAT,
+    pred := close <| lamT (MAT) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2156) [P, Q])) s,
+    doc := "of a square matrix over a commutative ring: its transpose is its inverse, `Aᵀ A = A Aᵀ = 1` (Mathlib `Matrix.orthogonalGroup n R`, membership)" },
+  { phrase := phrase!"special orthogonal as a matrix", prenominal := false, ty := MAT,
+    pred := close <| lamT (MAT) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2157) [P, Q])) s,
+    doc := "of a square matrix over a commutative ring: orthogonal, `Aᵀ A = A Aᵀ = 1`, with determinant `1` (Mathlib `Matrix.specialOrthogonalGroup n R`, membership)" },
+  { phrase := phrase!"self-adjoint with respect to $v$", prenominal := false, ty := MAT,
+    pred := close <| lamT (MAT) (fun _ => tt) fun a0 => lamT (MAT) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 2158) [P, Q])) s) a0,
+    doc := "of two square matrices `A` and `J` over a commutative ring: `Aᵀ J = J A`, `A` is self-adjoint for the bilinear form of `J` (Mathlib `Matrix.IsSelfAdjoint J A`, `selfAdjointMatricesSubmodule J`)" },
+  { phrase := phrase!"pair-self-adjoint with respect to $v$ and $v$", prenominal := false, ty := MAT,
+    pred := close <| lamT (MAT) (fun _ => tt) fun a0 => lamT (MAT) (fun _ => tt) fun a1 => lamT (MAT) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 2159) [P, Q])) s) a0) a1,
+    doc := "of three square matrices `A`, `J` and `J₂` over a commutative ring: `Aᵀ J = J₂ A`, `(A, A)` is an adjoint pair for the bilinear forms of `J` and `J₂` (Mathlib `Matrix.IsAdjointPair J J₂ A A`, `pairSelfAdjointMatricesSubmodule J J₂`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10983,7 +11045,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -12371,6 +12433,33 @@ def notionsWZ41 : List Notion := [
   { name := phrase!"coordinate pairing of $v$ and $v$ with respect to $v$", ty := (Q) ⟶ (Q) ⟶ ((P ⟶ Q)) ⟶ .par 2, doms := [none, none, dom3 ((P ⟶ Q)) fun _ _ x2 => app (lift (.constAt (C0 + 1520) [P, Q, .par 2])) x2],
     value := close <| lamT (Q) (fun _ => tt) fun x0 => lamT (Q) (fun _ => tt) fun x1 => lamT ((P ⟶ Q)) (fun x2 => app (lift (.constAt (C0 + 1520) [P, Q, .par 2])) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2142) [P, Q, .par 2])) x0) x1) x2,
     doc := "of vectors `x`, `y` of a module over a commutative ring and a basis `v` of it: `∑_i x_i y_i`, the sum of the products of their coordinates (Mathlib `Module.Basis.toDualFlip v x y`, `Module.Basis.toDual v y x`, of the bundled basis with these values); defined where `v` is a basis" }]
+def notionsQB11 : List Notion := [
+  { name := phrase!"ideal of leading coefficients of $v$", ty := ((POL ⟶ .prop)) ⟶ SP, value := close <| lamT ((POL ⟶ .prop)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2151) [P])) x0,
+    doc := "of a set `I` of polynomials over a ring `R`: the leading coefficients of the members of the ideal `I`, an ideal of `R`, as a set (Mathlib `Ideal.leadingCoeff I`; of a set that is no ideal, of the ideal it generates)" },
+  { name := phrase!"degree-bounded leading coefficient ideal of $v$ at $v$", ty := ((POL ⟶ .prop)) ⟶ .real ⟶ SP, value := close <| lamT ((POL ⟶ .prop)) (fun _ => tt) fun x0 => lamT (.real) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2152) [P])) x0) x1,
+    doc := "of a natural number `n` and a set `I` of polynomials over a ring `R`: the coefficients of degree `n` of the members of the ideal `I` of degree at most `n`, an ideal of `R`, as a set; a number that is not a natural number counts as its integer part, and as `0` where it is negative (Mathlib `Ideal.leadingCoeffNth I n`; of a set that is no ideal, of the ideal it generates)" },
+  { name := phrase!"annihilating ideal of $v$ over $v$", ty := P ⟶ SQ ⟶ ((cls 180 Q ⟶ .prop)), value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SQ) (fun _ => tt) fun _ => app (lift (.constAt (C0 + 2153) [P, Q])) x0,
+    doc := "of an element `a` of an algebra `A` over a commutative ring `R`, said with `R`: the polynomials `p` over `R` with `p(a) = 0`, an ideal, as a set (Mathlib `Polynomial.annIdeal R a`)" },
+  { name := phrase!"equalizing ideal of $v$ and $v$ over $v$", ty := P ⟶ P ⟶ SQ ⟶ SQ, value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => lamT (SQ) (fun _ => tt) fun _ => app (app (lift (.constAt (C0 + 2154) [P, Q])) x0) x1,
+    doc := "of two elements `m`, `m′` of a module over a ring `R`, said with `R`: the scalars `r` with `r m = r m′`, an ideal, as a set (Mathlib `Module.eqIdeal R m m′`)" },
+  { name := phrase!"valuative support of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun _ => lift (.constAt (C0 + 2155) [P]),
+    doc := "of a commutative ring with a valuative relation: the elements valuatively equal to `0`, the support of its valuations, an ideal, as a set (Mathlib `ValuativeRel.supp R`)" },
+  { name := phrase!"cocountable filter on $v$", ty := SP ⟶ ((SP ⟶ .prop)), value := close <| lamT (SP) (fun _ => tt) fun _ => lift (.constAt (C0 + 2160) [P]),
+    doc := "of a type: the filter of the subsets with a countable complement (Mathlib `Filter.cocountable`)" },
+  { name := phrase!"kernel image filter of $v$ under $v$", ty := ((SP ⟶ .prop)) ⟶ PQ ⟶ ((SQ ⟶ .prop)), value := close <| lamT ((SP ⟶ .prop)) (fun _ => tt) fun x0 => lamT (PQ) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2161) [P, Q])) x1) x0,
+    doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets `B` of `Y` that contain the image of the complement of `f⁻¹(B)`, the kernel images `{y | f⁻¹({y}) ⊆ A}` of the members `A` of `F` and their supersets (Mathlib `Filter.kernMap f F`; of a set of subsets that is no filter, the filter of all subsets)" },
+  { name := phrase!"haar measure normalized on $v$", ty := SP ⟶ cls (K0 + 19), value := close <| lamT (SP) (fun x0 => app (lift (.constAt (C0 + 2162) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2163) [P])) x0,
+    doms := [dom1 (SP) fun x => app (lift (.constAt (C0 + 2162) [P])) x],
+    doc := "of a compact subset `K₀` with nonempty interior of a topological group with its Borel sets: the left Haar measure that gives `K₀` the measure `1` (Mathlib `MeasureTheory.Measure.haarMeasure K₀`; defined where `K₀` is compact with nonempty interior)" },
+  { name := phrase!"additive haar measure normalized on $v$", ty := SP ⟶ cls (K0 + 19), value := close <| lamT (SP) (fun x0 => app (lift (.constAt (C0 + 2162) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2164) [P])) x0,
+    doms := [dom1 (SP) fun x => app (lift (.constAt (C0 + 2162) [P])) x],
+    doc := "of a compact subset `K₀` with nonempty interior of an additive topological group with its Borel sets: the Haar measure, invariant under translations, that gives `K₀` the measure `1` (Mathlib `MeasureTheory.Measure.addHaarMeasure K₀`; defined where `K₀` is compact with nonempty interior)" },
+  { name := phrase!"order-power subgroup of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun x0 => app (lift (.constAt (C0 + 2165) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2166) [P])) x0,
+    doms := [dom1 (SP) fun x => app (lift (.constAt (C0 + 2165) [P])) x],
+    doc := "of a nonempty subset `S` of a finite group `G`: the set `S^|G|` of the products of `|G|` elements of `S`, a subgroup (Mathlib `powCardSubgroup S`; defined where `S` is nonempty)" },
+  { name := phrase!"order-multiple subgroup of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun x0 => app (lift (.constAt (C0 + 2165) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2167) [P])) x0,
+    doms := [dom1 (SP) fun x => app (lift (.constAt (C0 + 2165) [P])) x],
+    doc := "of a nonempty subset `S` of a finite additive group `G`: the set `|G| • S` of the sums of `|G|` elements of `S`, an additive subgroup (Mathlib `smulCardAddSubgroup S`; defined where `S` is nonempty)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13322,7 +13411,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11
 -- «SegA: notations»
 def methods : List Method := [
       { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },

@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, 2026-12-10, batch QB checkpoint 1): predicates of prime ideals of algebras (etale, smooth, unramified, separable residue fields, Zariski main property), of submodules (associated primes, prime-cyclic quotients), Oka families of ideals, ideals of leading coefficients, annihilating and equalizing ideals, the valuative support, orthogonal and self-adjoint square matrices, the cocountable and kernel image filters, Haar measures normalized on a compact set with interior, and the subgroups of powers of a nonempty subset of a finite group.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Primes of algebras, submodules, matrices, filters and Haar measures, batch QB}
+
+\begin{lemma}\label{qbfilterkernmap}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $\mathcal{F}$ be a filter on $X$. Then $Y$ lies in the kernel image filter of $\mathcal{F}$ under $f$.
+\end{lemma}
+
+\begin{lemma}\label{qbhaarmeasure}
+Let $G$ be a locally compact Borel topological group and let $K\subseteq G$ be compact. If the interior of $K$ is nonempty, then the haar measure normalized on $K$ is haar.
+\end{lemma}
+
+\begin{lemma}\label{qbaddhaarmeasure}
+Let $G$ be a locally compact Borel topological additive group and let $K\subseteq G$ be compact. If the interior of $K$ is nonempty, then the additive haar measure normalized on $K$ is additive haar.
+\end{lemma}
+
+\begin{lemma}\label{qbpowcardsubgroup}
+Let $G$ be a finite group and let $S\subseteq G$ be nonempty. Then $1$ lies in the order-power subgroup of $S$.
+\end{lemma}
+
+\begin{lemma}\label{qbsmulcardaddsubgroup}
+Let $G$ be a finite additive group and let $S\subseteq G$ be nonempty. Then $0$ lies in the order-multiple subgroup of $S$.
+\end{lemma}
+
+\end{document}
