@@ -615,6 +615,17 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.RingTheory.MvPowerSeries.Equiv
+import Mathlib.RingTheory.MvPowerSeries.Order
+import Mathlib.RingTheory.MvPowerSeries.Trunc
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.MvPowerSeries.Expand
+import Mathlib.RingTheory.MvPowerSeries.Derivative
+import Mathlib.RingTheory.MvPowerSeries.GaussNorm
+import Mathlib.RingTheory.MvPowerSeries.Restricted
+import Mathlib.RingTheory.MvPowerSeries.Substitution
+import Mathlib.RingTheory.PowerSeries.Substitution
 import Mathlib.CategoryTheory.Sites.Canonical
 import Mathlib.AlgebraicGeometry.Geometrically.Integral
 import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
@@ -6993,6 +7004,29 @@ abbrev LZCoarserOf.{u} {C : Type u} [SmallCategory.{u} C] (J K : LZGrothendieckT
 /-- LZ: a subcanonical Grothendieck topology: every representable presheaf is a sheaf. -/
 abbrev LZSubcanonicalOf.{u} {C : Type u} [SmallCategory.{u} C] (J : LZGrothendieckTopologyOf C) : Prop :=
   CategoryTheory.GrothendieckTopology.Subcanonical J
+noncomputable abbrev KSMvPSCoeffOf {α β : Type} [Ring α] (f : MvPowerSeries β α) (m : KNMultiIndex β) : α := MvPowerSeries.coeff m f
+noncomputable abbrev KSMvPSConstantCoeffOf {α β : Type} [Ring α] (f : MvPowerSeries β α) : α := MvPowerSeries.constantCoeff f
+noncomputable abbrev KSMvPSXOf {α β : Type} [Ring α] (i : β) (_ : Set α) : MvPowerSeries β α := MvPowerSeries.X i
+noncomputable abbrev KSMvPSCOf {α β : Type} [Ring α] (a : α) (_ : Set β) : MvPowerSeries β α := MvPowerSeries.C a
+noncomputable abbrev KSMvPSMonomialOf {α β : Type} [Ring α] (m : KNMultiIndex β) (a : α) : MvPowerSeries β α := MvPowerSeries.monomial m a
+noncomputable abbrev KSMvPSOfPolyOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : MvPowerSeries β α := (p : MvPowerSeries β α)
+noncomputable abbrev KSMvPSHasSubstOf {α β : Type} [CommRing α] (f : MvPowerSeries β α) : Prop := PowerSeries.HasSubst f
+noncomputable abbrev KSMvPSTruncTotalOf {α β : Type} [CommRing α] [Finite β] (f : MvPowerSeries β α) (n : ℝ) : MvPolynomial β α := MvPowerSeries.truncTotal ⌊n⌋₊ f
+noncomputable abbrev KSMvPSTruncOf {α β : Type} [CommRing α] (f : MvPowerSeries β α) (m : KNMultiIndex β) : MvPolynomial β α := by classical exact MvPowerSeries.trunc α m f
+noncomputable abbrev KSMvPSTruncLeOf {α β : Type} [CommRing α] (f : MvPowerSeries β α) (m : KNMultiIndex β) : MvPolynomial β α := by classical exact MvPowerSeries.trunc' α m f
+noncomputable abbrev KSMvPSHomCompOf {α β : Type} [Ring α] (n : ℝ) (f : MvPowerSeries β α) : MvPowerSeries β α := MvPowerSeries.homogeneousComponent ⌊n⌋₊ f
+noncomputable abbrev KSMvPSRescaleOf {α β : Type} [CommRing α] (a : β → α) (f : MvPowerSeries β α) : MvPowerSeries β α := MvPowerSeries.rescale a f
+noncomputable abbrev KSPSToMvOf {α β : Type} [CommRing α] (f : PowerSeries α) (i : β) : MvPowerSeries β α := PowerSeries.toMvPowerSeries i f
+noncomputable abbrev KSMvPSExpandOf {α β : Type} [CommRing α] (f : MvPowerSeries β α) (p : ℝ) : MvPowerSeries β α := if h : ⌊p⌋₊ ≠ 0 then MvPowerSeries.expand ⌊p⌋₊ h f else f
+noncomputable abbrev KSMvPSIsHomogeneousOf {α β : Type} [Ring α] (n : ℝ) (f : MvPowerSeries β α) : Prop := ∃ k : ℕ, (k : ℝ) = n ∧ f.IsHomogeneous k
+noncomputable abbrev KSMvPSIsWeightedHomogeneousOf {α β : Type} [Ring α] (n : ℝ) (w : β → ℝ) (f : MvPowerSeries β α) : Prop := ∃ k : ℕ, (k : ℝ) = n ∧ ∃ w' : β → ℕ, (fun i => (w' i : ℝ)) = w ∧ MvPowerSeries.IsWeightedHomogeneous w' f k
+noncomputable abbrev KSMvPSWHomCompOf {α β : Type} [Ring α] (n : ℝ) (w : β → ℝ) (f : MvPowerSeries β α) : MvPowerSeries β α := MvPowerSeries.weightedHomogeneousComponent (fun i => ⌊w i⌋₊) ⌊n⌋₊ f
+noncomputable abbrev KSMvPSInvOf {α β : Type} [Field α] (f : MvPowerSeries β α) : MvPowerSeries β α := f⁻¹
+noncomputable abbrev KSMvPSConstantCoeffFOf {α β : Type} [Field α] (f : MvPowerSeries β α) : α := MvPowerSeries.constantCoeff f
+noncomputable abbrev KSMvPSPderivOf {α β : Type} [CommRing α] (i : β) (f : MvPowerSeries β α) : MvPowerSeries β α := MvPowerSeries.pderiv i f
+noncomputable abbrev KSMvPSHasGaussNormOf {α β : Type} [Ring α] (v : α → ℝ) (s : β → ℝ) (f : MvPowerSeries β α) : Prop := MvPowerSeries.HasGaussNorm v s f
+noncomputable abbrev KSMvPSGaussNormOf {α β : Type} [Ring α] (v : α → ℝ) (s : β → ℝ) (f : MvPowerSeries β α) : ℝ := MvPowerSeries.gaussNorm v s f
+noncomputable abbrev KSMvPSIsRestrictedOf {α β : Type} [NormedRing α] (c : β → ℝ) (f : MvPowerSeries β α) : Prop := MvPowerSeries.IsRestricted c f
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

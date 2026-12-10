@@ -5362,7 +5362,8 @@ def classes : List TyCon := [
   { name := w!"group as an object of a category", lean := w!"Leanify.Types.LZGrpCatOf" },  -- K0 + 168
   { name := w!"abelian group as an object of a category", lean := w!"Leanify.Types.LZAddCommGrpCatOf" },  -- K0 + 169
   { name := w!"simplicial set", lean := w!"Leanify.Types.LZSSetOf" },  -- K0 + 170
-  { name := w!"Grothendieck topology", lean := w!"Leanify.Types.LZGrothendieckTopologyOf", needs := [SegA4.K0 + 3] }  -- K0 + 171
+  { name := w!"Grothendieck topology", lean := w!"Leanify.Types.LZGrothendieckTopologyOf", needs := [SegA4.K0 + 3] },  -- K0 + 171
+  { name := w!"multivariate power series", lean := w!"MvPowerSeries", args := [.par 1], needs := [10], pairs := true }  -- K0 + 172
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7686,8 +7687,32 @@ def table25 : List (Ty × Codes × Codes × List Ty) := [
   ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 165))), w!"\\operatorname{appTop}", w!"Leanify.Types.LZAppTopOf", []),  -- C0 + 2279
   ((cls (K0 + 171)) ⟶ (cls (K0 + 171)) ⟶ .prop, w!"\\operatorname{finer}", w!"Leanify.Types.LZFinerOf", [cls (SegA4.K0 + 3)]),  -- C0 + 2280
   ((cls (K0 + 171)) ⟶ (cls (K0 + 171)) ⟶ .prop, w!"\\operatorname{coarser}", w!"Leanify.Types.LZCoarserOf", [cls (SegA4.K0 + 3)]),  -- C0 + 2281
-  ((cls (K0 + 171)) ⟶ .prop, w!"\\operatorname{Subcanonical}", w!"Leanify.Types.LZSubcanonicalOf", [cls (SegA4.K0 + 3)])]  -- C0 + 2282
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25
+  ((cls (K0 + 171)) ⟶ .prop, w!"\\operatorname{Subcanonical}", w!"Leanify.Types.LZSubcanonicalOf", [cls (SegA4.K0 + 3)]),  -- C0 + 2282
+  ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ P, w!"\\operatorname{coeff}", w!"Leanify.Types.KSMvPSCoeffOf", [cls 10]),  -- C0 + 2283
+  ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ P, w!"\\operatorname{constantCoeff}", w!"Leanify.Types.KSMvPSConstantCoeffOf", [cls 10]),  -- C0 + 2284
+  (Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{X}", w!"Leanify.Types.KSMvPSXOf", [cls 10]),  -- C0 + 2285
+  (P ⟶ SQ ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{C}", w!"Leanify.Types.KSMvPSCOf", [cls 10]),  -- C0 + 2286
+  ((cls (K0 + 158) (Q)) ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{monomial}", w!"Leanify.Types.KSMvPSMonomialOf", [cls 10]),  -- C0 + 2287
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{toMvPowerSeries}", w!"Leanify.Types.KSMvPSOfPolyOf", [cls 11]),  -- C0 + 2288
+  ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{HasSubst}", w!"Leanify.Types.KSMvPSHasSubstOf", [cls 11]),  -- C0 + 2289
+  ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .real ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{truncTotal}", w!"Leanify.Types.KSMvPSTruncTotalOf", [cls 11, cls 21 Q]),  -- C0 + 2290
+  ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{trunc}", w!"Leanify.Types.KSMvPSTruncOf", [cls 11]),  -- C0 + 2291
+  ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{trunc'}", w!"Leanify.Types.KSMvPSTruncLeOf", [cls 11]),  -- C0 + 2292
+  (.real ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{homogeneousComponent}", w!"Leanify.Types.KSMvPSHomCompOf", [cls 10])]  -- C0 + 2293
+def table26 : List (Ty × Codes × Codes × List Ty) := [
+  ((Q ⟶ P) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{rescale}", w!"Leanify.Types.KSMvPSRescaleOf", [cls 11]),  -- C0 + 2294
+  ((cls (K0 + 150) (P)) ⟶ Q ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{toMvPowerSeries}", w!"Leanify.Types.KSPSToMvOf", [cls 11]),  -- C0 + 2295
+  ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .real ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{expand}", w!"Leanify.Types.KSMvPSExpandOf", [cls 11]),  -- C0 + 2296
+  (.real ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{IsHomogeneous}", w!"Leanify.Types.KSMvPSIsHomogeneousOf", [cls 10]),  -- C0 + 2297
+  (.real ⟶ (Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{IsWeightedHomogeneous}", w!"Leanify.Types.KSMvPSIsWeightedHomogeneousOf", [cls 10]),  -- C0 + 2298
+  (.real ⟶ (Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{weightedHomogeneousComponent}", w!"Leanify.Types.KSMvPSWHomCompOf", [cls 10]),  -- C0 + 2299
+  ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{inv}", w!"Leanify.Types.KSMvPSInvOf", [cls 12]),  -- C0 + 2300
+  ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ P, w!"\\operatorname{constantCoeff}", w!"Leanify.Types.KSMvPSConstantCoeffFOf", [cls 12]),  -- C0 + 2301
+  (Q ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{pderiv}", w!"Leanify.Types.KSMvPSPderivOf", [cls 11]),  -- C0 + 2302
+  ((P ⟶ .real) ⟶ (Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{HasGaussNorm}", w!"Leanify.Types.KSMvPSHasGaussNormOf", [cls 10]),  -- C0 + 2303
+  ((P ⟶ .real) ⟶ (Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .real, w!"\\operatorname{gaussNorm}", w!"Leanify.Types.KSMvPSGaussNormOf", [cls 10]),  -- C0 + 2304
+  ((Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{IsRestricted}", w!"Leanify.Types.KSMvPSIsRestrictedOf", [cls 91])]  -- C0 + 2305
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -8540,6 +8565,11 @@ def nounsLZ2b1 : List Noun := [
     arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls (K0 + 171)) (fun _ => tt) fun _ => allT P fun x => app a x),
     needsArg := true,
     doc := "a Grothendieck topology on a category that a sentence binds, as a variable: `Let $J$ be a Grothendieck topology on $C$` (Mathlib `J : CategoryTheory.GrothendieckTopology C`)" }]
+def nounsKS11 : List Noun := [
+  { sing := phrase!"multivariate power series", plural := phrase!"multivariate power series", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), pred := close (lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"over"], SP, close <| lamT SP (fun _ => tt) fun r => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => allT (cls (K0 + 158) (Q)) fun m => app r (app2 (lift (.constAt (C0 + 2283) [P, Q])) f m)),
+    arg2 := some ([w!"with", w!"variables", w!"in"], SQ, close <| lamT SQ (fun _ => tt) fun a => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => allT (cls (K0 + 158) (Q)) fun m => imp (ne (app2 (lift (.constAt (C0 + 2283) [P, Q])) f m) (lift (.numAt 0 P))) (allT Q fun i => imp (ne (app2 (lift (.constAt (C0 + 2041) [Q])) m i) (num 0)) (app a i))),
+    doc := "over a ring `R`, in variables indexed by a type `X`: a formal sum of monomials, a coefficient for each multi-index, with no condition of finiteness: `Let $f$ be a multivariate power series over $R$ with variables in $X$` (Mathlib `MvPowerSeries X R`); over a subset `B` of `R`, one whose coefficients are in `B`, and with variables in a subset `A` of `X`, one whose monomials with a nonzero coefficient have their variables in `A`" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -8682,7 +8712,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -10256,6 +10286,22 @@ def modsLZ2b1 : List Modifier := [
   { phrase := phrase!"subcanonical", prenominal := true, ty := (cls (K0 + 171)),
     pred := close (lamT (cls (K0 + 171)) (fun _ => tt) fun j => k1 (C0 + 2282) j),
     doc := "of a Grothendieck topology on a category: every representable presheaf is a sheaf for it (Mathlib `CategoryTheory.GrothendieckTopology.Subcanonical`)" }]
+def modsKS11 : List Modifier := [
+  { phrase := phrase!"admissible for substitution", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2289) [P, Q])) f,
+    doc := "of a multivariate power series over a commutative ring: its constant coefficient is nilpotent, so that it can be substituted for the variable of a power series in one variable (Mathlib `PowerSeries.HasSubst`)" },
+  { phrase := phrase!"homogeneous of total degree $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)),
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2297) [P, Q])) n f,
+    doc := "of a multivariate power series and a natural number `n`: each of its monomials with a nonzero coefficient has total degree `n` (Mathlib `MvPowerSeries.IsHomogeneous`)" },
+  { phrase := phrase!"weighted homogeneous of degree $v$ for the weights $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)),
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT (Q ⟶ .real) (fun _ => tt) fun w => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 2298) [P, Q])) n w) f,
+    doc := "of a multivariate power series, a natural number `n` and a weight `w(i)`, a natural number, for each variable: each of its monomials `X^m` with a nonzero coefficient has weighted degree `Σ w(i) m(i) = n` (Mathlib `MvPowerSeries.IsWeightedHomogeneous w f n`)" },
+  { phrase := phrase!"of bounded Gauss norm with respect to $v$ and $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)),
+    pred := close <| lamT (P ⟶ .real) (fun _ => tt) fun v => lamT (Q ⟶ .real) (fun _ => tt) fun s => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 2303) [P, Q])) v s) f,
+    doc := "of a multivariate power series over a ring, a real map `v` on the ring and a real number `s(i)` for each variable: the numbers `v(a_m) ∏ s(i)^(m_i)`, `a_m` the coefficient at `m`, are bounded above (Mathlib `MvPowerSeries.HasGaussNorm v s f`)" },
+  { phrase := phrase!"restricted with respect to $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)),
+    pred := close <| lamT (Q ⟶ .real) (fun _ => tt) fun r => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2305) [P, Q])) r f,
+    doc := "of a multivariate power series over a normed ring and a real number `c(i)` for each variable: the numbers `‖a_m‖ ∏ c(i)^(m_i)`, `a_m` the coefficient at `m`, tend to `0` as `m` leaves the finite sets of multi-indices (Mathlib `MvPowerSeries.IsRestricted c f`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11420,7 +11466,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -12922,6 +12968,47 @@ def notionsLZ21 : List Notion := [
     doc := "of a morphism `f : R ⟶ S` of commutative rings: the morphism `Spec S ⟶ Spec R` of schemes (Mathlib `AlgebraicGeometry.Spec.map f`)" },
   { name := phrase!"morphism of global sections induced by $v$", ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 165))), value := .constAt (C0 + 2279) [],
     doc := "of a morphism `f : X ⟶ Y` of schemes: the morphism of the rings of global sections from that of `Y` to that of `X` (Mathlib `Scheme.Γ.map f.op`, `f.appTop`)" }]
+def notionsKS11 : List Notion := [
+  { name := phrase!"coefficient of $v$ at $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ P, value := .constAt (C0 + 2283) [P, Q],
+    doc := "of a multivariate power series and a multi-index `m`: the coefficient of its monomial with exponents `m` (Mathlib `MvPowerSeries.coeff m f`)" },
+  { name := phrase!"constant coefficient of $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ P, value := .constAt (C0 + 2284) [P, Q],
+    doc := "of a multivariate power series: the coefficient of its monomial with all exponents `0` (Mathlib `MvPowerSeries.constantCoeff`)" },
+  { name := phrase!"power series indeterminate of $v$ over $v$", ty := Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := .constAt (C0 + 2285) [P, Q],
+    doc := "of an index `i` and a ring `R`, named as the set of all its elements: the variable `X_i` as a multivariate power series over `R` (Mathlib `MvPowerSeries.X i`)" },
+  { name := phrase!"constant power series of $v$ with variables in $v$", ty := P ⟶ SQ ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := .constAt (C0 + 2286) [P, Q],
+    doc := "of an element `a` of a ring and a type `X` of variables, named as the set of all its elements: the multivariate power series `a`, with no variable (Mathlib `MvPowerSeries.C a`)" },
+  { name := phrase!"monomial power series with exponents $v$ and coefficient $v$", ty := (cls (K0 + 158) (Q)) ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := .constAt (C0 + 2287) [P, Q],
+    doc := "of a multi-index `m` and an element `a` of a ring: the multivariate power series `a X^m`, with the coefficient `a` at `m` and `0` elsewhere (Mathlib `MvPowerSeries.monomial m a`)" },
+  { name := phrase!"power series of $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := .constAt (C0 + 2288) [P, Q],
+    doc := "of a multivariate polynomial over a commutative ring: the same polynomial as a multivariate power series, with the same coefficients (Mathlib `MvPolynomial.toMvPowerSeries`, `↑p`)" },
+  { name := phrase!"truncation of $v$ below total degree $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .real ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => lamT .real (fun n => isNat n) fun n => app2 (lift (.constAt (C0 + 2290) [P, Q])) f n,
+    doms := [none, some (close <| lamR fun n => isNat n)],
+    doc := "of a multivariate power series in finitely many variables over a commutative ring and a natural number `n`: the polynomial of its terms of total degree less than `n` (Mathlib `MvPowerSeries.truncTotal n f`); defined for a natural number `n`" },
+  { name := phrase!"truncation of $v$ below the multi-index $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2291) [P, Q],
+    doc := "of a multivariate power series over a commutative ring and a multi-index `m`: the polynomial of its terms whose multi-index is less than `m` (at most `m` at each variable and not `m`) (Mathlib `MvPowerSeries.trunc R m f`)" },
+  { name := phrase!"truncation of $v$ up to the multi-index $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2292) [P, Q],
+    doc := "of a multivariate power series over a commutative ring and a multi-index `m`: the polynomial of its terms whose multi-index is at most `m` at each variable (Mathlib `MvPowerSeries.trunc' R m f`)" },
+  { name := phrase!"homogeneous component of degree $v$ of $v$", ty := .real ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := close <| lamT .real (fun n => isNat n) fun n => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2293) [P, Q])) n f,
+    doms := [some (close <| lamR fun n => isNat n), none],
+    doc := "of a natural number `n` and a multivariate power series: the power series of its terms of total degree `n` (Mathlib `MvPowerSeries.homogeneousComponent n f`); defined for a natural number `n`" },
+  { name := phrase!"rescaling by $v$ of $v$", ty := (Q ⟶ P) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := .constAt (C0 + 2294) [P, Q],
+    doc := "of a map `a` of the variables into a commutative ring and a multivariate power series `f`: `f(a_1 X_1, a_2 X_2, …)`, whose coefficient at `m` is `∏ a_i^(m_i)` times that of `f` (Mathlib `MvPowerSeries.rescale a f`)" },
+  { name := phrase!"multivariate copy of $v$ in the variable $v$", ty := (cls (K0 + 150) (P)) ⟶ Q ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := .constAt (C0 + 2295) [P, Q],
+    doc := "of a formal power series `f` in one variable over a commutative ring and a variable `i`: the multivariate power series `f(X_i)` (Mathlib `PowerSeries.toMvPowerSeries i f`)" },
+  { name := phrase!"expansion of $v$ by $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .real ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => lamT .real (fun p => and (isNat p) (le (num 1) p)) fun p => app2 (lift (.constAt (C0 + 2296) [P, Q])) f p,
+    doms := [none, some (close <| lamR fun p => and (isNat p) (le (num 1) p))],
+    doc := "of a multivariate power series `f` over a commutative ring and a natural number `p ≥ 1`: `f(X_1^p, X_2^p, …)` (Mathlib `MvPowerSeries.expand p`); defined for a natural number `p ≥ 1`" },
+  { name := phrase!"weighted homogeneous component of degree $v$ for the weights $v$ of $v$", ty := .real ⟶ (Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := close <| lamT .real (fun n => isNat n) fun n => lamT (Q ⟶ .real) (fun w => allT Q fun i => isNat (app w i)) fun w => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 2299) [P, Q])) n w) f,
+    doms := [some (close <| lamR fun n => isNat n), some (close <| lamT (Q ⟶ .real) (fun _ => tt) fun w => allT Q fun i => isNat (app w i)), none],
+    doc := "of a natural number `n`, a weight `w(i)`, a natural number, for each variable, and a multivariate power series: the power series of its terms `X^m` of weighted degree `Σ w(i) m(i) = n` (Mathlib `MvPowerSeries.weightedHomogeneousComponent w n f`); defined for a natural number `n` and natural weights" },
+  { name := phrase!"inverse power series of $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun f => ne (app (lift (.constAt (C0 + 2301) [P, Q])) f) (lift (.numAt 0 P))) fun f => app (lift (.constAt (C0 + 2300) [P, Q])) f,
+    doms := [some (close <| lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => ne (app (lift (.constAt (C0 + 2301) [P, Q])) f) (lift (.numAt 0 P)))],
+    doc := "of a multivariate power series over a field with a nonzero constant coefficient: the power series `g` with `fg = 1` (Mathlib `MvPowerSeries.inv`, `f⁻¹`); defined where the constant coefficient is not `0`" },
+  { name := phrase!"formal partial derivative in the variable $v$ of $v$", ty := Q ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := .constAt (C0 + 2302) [P, Q],
+    doc := "of a variable `i` and a multivariate power series over a commutative ring: its formal partial derivative with respect to `X_i`, term by term (Mathlib `MvPowerSeries.pderiv i f`)" },
+  { name := phrase!"Gauss norm of $v$ with respect to $v$ and $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (P ⟶ .real) ⟶ (Q ⟶ .real) ⟶ .real, value := close <| lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => lamT (P ⟶ .real) (fun _ => tt) fun v => lamT (Q ⟶ .real) (fun s => app (app2 (lift (.constAt (C0 + 2303) [P, Q])) v s) f) fun s => app (app2 (lift (.constAt (C0 + 2304) [P, Q])) v s) f,
+    doms := [none, none, dom3 (Q ⟶ .real) (fun f v s => app (app2 (lift (.constAt (C0 + 2303) [P, Q])) v s) f)],
+    doc := "of a multivariate power series over a ring, a real map `v` on the ring and a real number `s(i)` for each variable: the least upper bound of the numbers `v(a_m) ∏ s(i)^(m_i)`, `a_m` the coefficient at `m` (Mathlib `MvPowerSeries.gaussNorm v s f`); defined where they are bounded above" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13873,7 +13960,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },
