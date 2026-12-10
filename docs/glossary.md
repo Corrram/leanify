@@ -199,7 +199,6 @@ except a notion whose meanings take arguments of different types, which the type
 | real | ℝ | a real number (`ℝ`), as in `for every real $x$` |
 | integer | ℝ | an integer: `x ∈ ℤ` (Mathlib `Int`, as a real number) |
 | nonnegative integer | ℝ | `x ∈ ℤ`, `0 ≤ x` (Mathlib `ℕ`) |
-| non-negative integer | ℝ | a nonnegative integer |
 | positive integer | ℝ | `x ∈ ℤ`, `0 < x` (Mathlib `ℕ+`) |
 | negative integer | ℝ | `x ∈ ℤ`, `x < 0` |
 | natural number | ℝ | with 0, as in Mathlib (`ℕ`) |
@@ -1155,7 +1154,6 @@ except a notion whose meanings take arguments of different types, which the type
 | with $x$ elements | ℝ → Prop | finite, with `n` elements (Mathlib `Set.ncard`) |
 | union of at most $x$ intervals | ℝ → Prop | the union of `n` intervals, some of which may be empty or equal (Mathlib `Set.OrdConnected`) |
 | nondegenerate | ℝ → Prop | with more than one point (of an interval: of positive length; Mathlib `Set.Nontrivial`) |
-| non-degenerate | ℝ → Prop | with more than one point |
 | infinite | ℝ → Prop | (Mathlib `Set.Infinite`) |
 | countable | ℝ → Prop | finite or countably infinite (Mathlib `Set.Countable`) |
 | uncountable | ℝ → Prop | not countable |
@@ -2213,6 +2211,9 @@ except a notion whose meanings take arguments of different types, which the type
 | simplicial set | C1000 | a simplicial set, a functor from the opposite of the simplex category to the category of types, an object of a large category: `Let $X$ and $Y$ be simplicial sets.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : SSet`) |
 | kan complex | C1000 | of a simplicial set: every horn has a filler (a fibrant object) (Mathlib `SSet.KanComplex`) |
 | quasicategory | C1000 | of a simplicial set: every inner horn has a filler (Mathlib `SSet.Quasicategory`) |
+| extended nonnegative real number | $[0,\infty]$ | an element of `[0,∞]`, a nonnegative real number or `∞` (Mathlib `ℝ≥0∞`, `ENNReal`); also `Let $a\in[0,\infty]$` |
+| extended natural number | $\mathbb{N}_\infty$ | a natural number or `∞` (Mathlib `ℕ∞`, `ENat`): `Let $n$ be an extended natural number`; a natural number is one of them, and `$n$ is infinite` says that `n = ∞` |
+| extended real number | $[-\infty,\infty]$ | a real number, `∞` or `-∞` (Mathlib `EReal`); also `Let $x\in[-\infty,\infty]$`; `positively infinite`, `negatively infinite` and `finite` say which |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -2274,6 +2275,13 @@ except a notion whose meanings take arguments of different types, which the type
 | geometrically connected | C685 C994 | of a morphism of schemes: its fibres over geometric points are connected (Mathlib `AlgebraicGeometry.GeometricallyConnected`) |
 | geometrically reduced | C685 C994 | of a morphism of schemes: its fibres over geometric points are reduced (Mathlib `AlgebraicGeometry.GeometricallyReduced`) |
 | isomorphic to $x$ | C994 | of two schemes: there is an isomorphism of schemes between them (Mathlib `Nonempty (X ≅ Y)`) |
+| hölder conjugate to $x$ | $[0,\infty]$ | of two elements `p` and `q` of `[0,∞]`: `1/p + 1/q = 1`, with `1/0 = ∞` and `1/∞ = 0` (Mathlib `ENNReal.HolderConjugate p q`) |
+| hölder conjugate to $x$ with sum $a$ | $[0,\infty]$ | of three elements `p`, `q`, `r` of `[0,∞]`: `1/p + 1/q = 1/r`, with `1/0 = ∞` and `1/∞ = 0` (Mathlib `ENNReal.HolderTriple p q r`) |
+| infinite | $\mathbb{N}_\infty$ | of an extended natural number: it is `∞` (Mathlib `n = ⊤` in `ℕ∞`) |
+| finite | $\mathbb{N}_\infty$ | of an extended natural number: it is a natural number, not `∞` (Mathlib `n ≠ ⊤` in `ℕ∞`) |
+| positively infinite | $[-\infty,\infty]$ | of an extended real number: it is `∞` (Mathlib `x = ⊤` in `EReal`) |
+| negatively infinite | $[-\infty,\infty]$ | of an extended real number: it is `-∞` (Mathlib `x = ⊥` in `EReal`) |
+| finite | $[-\infty,\infty]$ | of an extended real number: it is a real number, neither `∞` nor `-∞` (Mathlib `x ≠ ⊤ ∧ x ≠ ⊥` in `EReal`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -2308,8 +2316,8 @@ except a notion whose meanings take arguments of different types, which the type
 | mahler measure of $a$ | C180 $\mathbb{C}$ → ℝ | of a polynomial over the complex numbers: the exponential of the mean of `log \|p\|` over the unit circle, the absolute value of the leading coefficient times the product of the absolute values of the roots outside the unit disc; `0` for the zero polynomial (Mathlib `Polynomial.mahlerMeasure`) |
 | logarithmic mahler measure of $a$ | C180 $\mathbb{C}$ → ℝ | of a polynomial over the complex numbers: the mean of `log \|p\|` over the unit circle (Mathlib `Polynomial.logMahlerMeasure`) |
 | gauss-lucas weight of $a$ at $b$ for the root $c$ | C180 $\mathbb{C}$ → $\mathbb{C}$ → $\mathbb{C}$ → ℝ | of a polynomial over the complex numbers `p`, a root `z` of its derivative and a root `w` of `p`: the weight of `w` in the convex combination of the roots of `p` that is `z`: the multiplicity of `w` divided by `\|z - w\|²`, and `1` at `w = z`, `0` elsewhere, where `p(z) = 0` (Mathlib `Polynomial.derivRootWeight`) |
-| lower linear growth rate of $a$ | (ℝ → ℝ) → ℝ | of a sequence of real numbers: the lower limit of `u n / n` in the extended real numbers, as a real number, `0` where it is infinite (Mathlib `LinearGrowth.linearGrowthInf`, of the sequence in `EReal`) |
-| upper linear growth rate of $a$ | (ℝ → ℝ) → ℝ | of a sequence of real numbers: the upper limit of `u n / n` in the extended real numbers, as a real number, `0` where it is infinite (Mathlib `LinearGrowth.linearGrowthSup`, of the sequence in `EReal`) |
+| lower linear growth rate of $a$ | (ℝ → ℝ) → $[-\infty,\infty]$ | of a sequence of real numbers: the lower limit of `u n / n` in the extended real numbers, an extended real number, `∞` or `-∞` where it is infinite (Mathlib `LinearGrowth.linearGrowthInf`, of the sequence in `EReal`) |
+| upper linear growth rate of $a$ | (ℝ → ℝ) → $[-\infty,\infty]$ | of a sequence of real numbers: the upper limit of `u n / n` in the extended real numbers, an extended real number, `∞` or `-∞` where it is infinite (Mathlib `LinearGrowth.linearGrowthSup`, of the sequence in `EReal`) |
 | kullback-leibler function at $a$ | ℝ → ℝ | of a real number `x`: `x log x + 1 - x` (Mathlib `InformationTheory.klFun`) |
 | real beta function of $a$ and $b$ | ℝ → ℝ → ℝ | of two real numbers: `Γ(a) Γ(b) / Γ(a + b)` (Mathlib `ProbabilityTheory.beta`) |
 | beta density of parameters $a$ and $b$ at $c$ | ℝ → ℝ → ℝ → ℝ | of two parameters and a real number `x`: `x ^ (a - 1) (1 - x) ^ (b - 1) / B(a, b)` for `0 < x < 1`, and `0` elsewhere (Mathlib `ProbabilityTheory.betaPDFReal`) |
@@ -2361,6 +2369,59 @@ except a notion whose meanings take arguments of different types, which the type
 | ring of global sections of $a$ | C994 → C995 | of a scheme: the commutative ring of its sections over the whole scheme (Mathlib `AlgebraicGeometry.Scheme.Γ.obj (op X)`) |
 | morphism of spectra induced by $a$ | C685 C995 → C685 C994 | of a morphism `f : R ⟶ S` of commutative rings: the morphism `Spec S ⟶ Spec R` of schemes (Mathlib `AlgebraicGeometry.Spec.map f`) |
 | morphism of global sections induced by $a$ | C685 C994 → C685 C995 | of a morphism `f : X ⟶ Y` of schemes: the morphism of the rings of global sections from that of `Y` to that of `X` (Mathlib `Scheme.Γ.map f.op`, `f.appTop`) |
+| real value of $a$ | $[0,\infty]$ → ℝ | of an element `a` of `[0,∞]` other than `∞`: `a` as a real number (Mathlib `ENNReal.toReal`); defined for `a ≠ ∞` |
+| natural value of $a$ | $\mathbb{N}_\infty$ → ℝ | of a finite extended natural number: the natural number it is (Mathlib `ENat.toNat`); defined for `n ≠ ∞` |
+| nonnegative real value of $a$ | $[0,\infty]$ → ℝ | of an element `a` of `[0,∞]` other than `∞`: `a` as a nonnegative real number (Mathlib `ENNReal.toNNReal a`); defined for `a ≠ ∞` |
+| extended ceiling of $a$ | $[0,\infty]$ → $\mathbb{N}_\infty$ | of an element `a` of `[0,∞]`: the least extended natural number `n` with `a ≤ n` (Mathlib `ENat.ceil a`, `⌈a⌉ₑ`) |
+| extended floor of $a$ | $[0,\infty]$ → $\mathbb{N}_\infty$ | of an element `a` of `[0,∞]`: the greatest extended natural number `n` with `n ≤ a` (Mathlib `ENat.floor a`, `⌊a⌋ₑ`) |
+| extended gaussian density with mean $a$ and variance $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of a mean `m`, a variance `v > 0` and a real number `x`: `exp(-(x - m)^2/(2v)) / √(2πv)` as an element of `[0,∞]` (Mathlib `ProbabilityTheory.gaussianPDF m v x`); defined for `v > 0` |
+| extended cauchy density with location $a$ and scale $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of a location `m`, a scale `γ > 0` and a real number `x`: `γ / (π (γ^2 + (x - m)^2))` as an element of `[0,∞]` (Mathlib `ProbabilityTheory.cauchyPDF m γ x`); defined for `γ > 0` |
+| extended exponential density with rate $a$ at $b$ | ℝ → ℝ → $[0,\infty]$ | of a rate `r > 0` and a real number `x`: `r exp(-r x)` for `x ≥ 0` and `0` for `x < 0`, as an element of `[0,∞]` (Mathlib `ProbabilityTheory.exponentialPDF r x`); defined for `r > 0` |
+| extended gamma density with shape $a$ and rate $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of a shape `a > 0`, a rate `r > 0` and a real number `x`: `r^a x^(a-1) exp(-r x) / Γ(a)` for `x ≥ 0` and `0` for `x < 0`, as an element of `[0,∞]` (Mathlib `ProbabilityTheory.gammaPDF a r x`); defined for `a, r > 0` |
+| extended beta density with parameters $a$ and $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of two parameters `α, β > 0` and a real number `x`: `x^(α-1) (1-x)^(β-1) / B(α, β)` for `0 < x < 1` and `0` elsewhere, as an element of `[0,∞]` (Mathlib `ProbabilityTheory.betaPDF α β x`); defined for `α, β > 0` |
+| extended pareto density with scale $a$ and shape $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of a scale `t > 0`, a shape `r > 0` and a real number `x`: `r t^r / x^(r+1)` for `x ≥ t` and `0` elsewhere, as an element of `[0,∞]` (Mathlib `ProbabilityTheory.paretoPDF t r x`); defined for `t, r > 0` |
+| quasi-triangle constant of exponent $a$ | $[0,\infty]$ → $[0,\infty]$ | of an exponent `p` in `[0,∞]`: `2^(1/p - 1)` for `0 < p < 1` and `1` otherwise, the constant `C` of `‖f + g‖_p ≤ C (‖f‖_p + ‖g‖_p)` (Mathlib `ENNReal.LpAddConst p`) |
+| real truncation at $a$ of $b$ | $[0,\infty]$ → $[0,\infty]$ → ℝ | of an element `t` of `[0,∞]` other than `∞` and an element `x` of `[0,∞]`: `min(t, x)` as a real number (Mathlib `ENNReal.truncateToReal t x`); defined for `t ≠ ∞` |
+| conjugate exponent of $a$ | $[0,\infty]$ → $[0,\infty]$ | of an exponent `p` in `[0,∞]`: the `q` in `[0,∞]` with `1/p + 1/q = 1`, `1 + 1/(p - 1)`, with `1/0 = ∞` and `1/∞ = 0` (Mathlib `ENNReal.conjExponent p`) |
+| polar radius of the point with coordinates $a$ and $b$ | ℝ → ℝ → ℝ | of two real numbers `x` and `y`: the distance `√(x² + y²)` of the point `(x, y)` from the origin, the first polar coordinate (Mathlib `polarCoord`, the polar coordinates of the plane minus the closed negative half-line); defined where `x > 0` or `y ≠ 0` |
+| polar angle of the point with coordinates $a$ and $b$ | ℝ → ℝ → ℝ | of two real numbers `x` and `y`: the angle in `(-π, π)` of the point `(x, y)`, the argument of `x + iy`, the second polar coordinate (Mathlib `polarCoord`, the polar coordinates of the plane minus the closed negative half-line); defined where `x > 0` or `y ≠ 0` |
+| extended real value of $a$ | $[0,\infty]$ → $[-\infty,\infty]$ | of an element `a` of `[0,∞]`: `a` as an extended real number (Mathlib `ENNReal.toEReal`) |
+| nonnegative extended value of $a$ | $[-\infty,\infty]$ → $[0,\infty]$ | of an extended real number `x ≥ 0`: `x` as an element of `[0,∞]` (Mathlib `EReal.toENNReal`); defined for `x ≥ 0` |
+| extended absolute value of $a$ | $[-\infty,\infty]$ → $[0,\infty]$ | of an extended real number: its absolute value, an element of `[0,∞]`, `∞` at `∞` and `-∞` (Mathlib `EReal.abs`) |
+| abscissa of absolute convergence of $a$ | (ℝ → $\mathbb{C}$) → $[-\infty,\infty]$ | of a sequence `f` of complex numbers: the infimum of the real numbers `s` at which the L-series `∑ f(n) n^{-s}` converges absolutely, `∞` if there is none, `-∞` if every `s` is one (Mathlib `LSeries.abscissaOfAbsConv`) |
+| upper exponential growth of $a$ | (ℝ → $[0,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` in `[0,∞]`: the upper limit of `log(u n)/n`, an extended real number (Mathlib `ExpGrowth.expGrowthSup`) |
+| lower exponential growth of $a$ | (ℝ → $[0,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` in `[0,∞]`: the lower limit of `log(u n)/n`, an extended real number (Mathlib `ExpGrowth.expGrowthInf`) |
+| upper linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the upper limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthSup` in `EReal`) |
+| lower linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the lower limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthInf` in `EReal`) |
+
+| Symbol | Type | Meaning |
+| --- | --- | --- |
+| $\infty$ | $[0,\infty]$ | the greatest element `∞` of `[0,∞]` (Mathlib `⊤ : ℝ≥0∞`) |
+| $[0,\infty]$ | $[0,\infty]$ | the extended nonnegative real numbers `[0,∞]` (Mathlib `ℝ≥0∞`, `ENNReal`), as a domain: `Let $a\in[0,\infty]$` |
+| $[-\infty,\infty]$ | $[-\infty,\infty]$ | the extended real numbers `[-∞,∞]` (Mathlib `EReal`), as a domain: `Let $x\in[-\infty,\infty]$` |
+
+| Notation | On | Meaning |
+| --- | --- | --- |
+| a real number | $[0,\infty]$ | a nonnegative real number `x` as an element of `[0,∞]` (Mathlib `ENNReal.ofReal x`); defined for `x ≥ 0` |
+| $+$ | $[0,\infty]$ | `a+b` of two elements of `[0,∞]`, `∞` if one of them is `∞` (Mathlib `a + b` in `ℝ≥0∞`) |
+| $\cdot$ | $[0,\infty]$ | `ab` of two elements of `[0,∞]`, with `0 · ∞ = 0` (Mathlib `a * b` in `ℝ≥0∞`) |
+| $\le$ | $[0,\infty]$ | `a\le b` of two elements of `[0,∞]`, where `∞` is above every number (Mathlib `a ≤ b` in `ℝ≥0∞`) |
+| $<$ | $[0,\infty]$ | `a<b` (`a>b`) of two elements of `[0,∞]` |
+| $x^n$ | $[0,\infty]$ | `a^x` of an element of `[0,∞]` and a real number `x ≥ 0` (Mathlib `a ^ x`, `ENNReal.rpow`; `a ^ n` for a natural `n`); defined for `x ≥ 0` |
+| a real number | $\mathbb{N}_\infty$ | a natural number `n` as an extended natural number (Mathlib `(n : ℕ∞)`); defined for a natural number |
+| $+$ | $\mathbb{N}_\infty$ | `a+b` of two extended natural numbers, `∞` if one of them is `∞` (Mathlib `a + b` in `ℕ∞`) |
+| $\cdot$ | $\mathbb{N}_\infty$ | `ab` of two extended natural numbers, with `0 · ∞ = 0` (Mathlib `a * b` in `ℕ∞`) |
+| $\le$ | $\mathbb{N}_\infty$ | `a\le b` of two extended natural numbers, where `∞` is above every number (Mathlib `a ≤ b` in `ℕ∞`) |
+| $<$ | $\mathbb{N}_\infty$ | `a<b` (`a>b`) of two extended natural numbers |
+| a real number | $[-\infty,\infty]$ | a real number `x` as an extended real number (Mathlib `(x : EReal)`) |
+| $+$ | $[-\infty,\infty]$ | `a+b` of two extended real numbers (Mathlib `a + b` in `EReal`); defined where it is not `∞+(-∞)` or `(-∞)+∞` |
+| $-$ (sign) | $[-\infty,\infty]$ | `-a` of an extended real number, `-∞` for `∞` (Mathlib `-a` in `EReal`) |
+| $-$ | $[-\infty,\infty]$ | `a-b` of two extended real numbers (Mathlib `a - b` in `EReal`); defined where it is not `∞-∞` or `(-∞)-(-∞)` |
+| $\cdot$ | $[-\infty,\infty]$ | `ab` of two extended real numbers, with `0 · (±∞) = 0` (Mathlib `a * b` in `EReal`) |
+| $\le$ | $[-\infty,\infty]$ | `a\le b` of two extended real numbers, `-∞` below and `∞` above every real number (Mathlib `a ≤ b` in `EReal`) |
+| $<$ | $[-\infty,\infty]$ | `a<b` (`a>b`) of two extended real numbers |
+| $\exp$ | $[-\infty,\infty]$ | `\exp x` of an extended real number, an element of `[0,∞]`: `0` at `-∞`, `∞` at `∞` (Mathlib `EReal.exp`) |
+| $\log$ | $[0,\infty]$ | `\log a` of an element of `[0,∞]`, an extended real number: `-∞` at `0`, `∞` at `∞` (Mathlib `ENNReal.log`) |
 
 A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the adjectives after them:
 
@@ -2409,6 +2470,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | baire space | (Mathlib `BaireSpace`) |
 | topological group | (Mathlib `Group`, `TopologicalSpace`, `IsTopologicalGroup`) |
 | topological ring | (Mathlib `Ring`, `TopologicalSpace`, `IsTopologicalRing`) |
+| commutative topological ring | (Mathlib `CommRing`, `TopologicalSpace`, `IsTopologicalRing`) |
 | topological vector space | over the real numbers (Mathlib `AddCommGroup`, `Module ℝ`, `TopologicalSpace`, `IsTopologicalAddGroup`, `ContinuousSMul ℝ`) |
 | locally convex space | over the real numbers: a topological vector space that is locally convex (Mathlib `LocallyConvexSpace ℝ`) |
 | measurable space | (Mathlib `MeasurableSpace`) |
@@ -2913,7 +2975,6 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | Adjective of such a noun | Meaning |
 | --- | --- |
 | nonempty | (Mathlib `Nonempty`) |
-| non-empty | (Mathlib `Nonempty`) |
 | finite | (Mathlib `Finite`) |
 | infinite | (Mathlib `Infinite`) |
 | compact | (Mathlib `CompactSpace`) |
@@ -2995,7 +3056,6 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | countable | (Mathlib `Countable`) |
 | uncountable | (Mathlib `Uncountable`) |
 | nontrivial | more than one element (Mathlib `Nontrivial`) |
-| non-trivial | more than one element (Mathlib `Nontrivial`) |
 | free | of a group (Mathlib `IsFreeGroup`) |
 | torsion-free | of a group (Mathlib `IsMulTorsionFree`) |
 | torsion free | of a group (Mathlib `IsMulTorsionFree`) |
@@ -3027,7 +3087,6 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | with unity | as `with identity` |
 | with $1$ | `a ring with $1$`: as `with identity` |
 | nonabelian | of a group: `a * b ≠ b * a` for some `a`, `b` |
-| non-abelian | as `nonabelian` |
 | noncommutative | of a ring: `a * b ≠ b * a` for some `a`, `b` |
 | of prime order | of a group: finite, with a prime number of elements |
 | of odd order | finite, with an odd number of elements |
@@ -3940,6 +3999,76 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | indexed | `Leanify.Types.LZGeometricallyReducedOf` |  |
 | indexed | `Leanify.Types.LZSpecMapOf` |  |
 | indexed | `Leanify.Types.LZAppTopOf` |  |
+| over | `Leanify.Types.OYIsOverOf` | `Leanify.Types.oyover_built` |
+| under | `Leanify.Types.OYIsUnderOf` | `Leanify.Types.oyunder_built` |
+| indexed | `Leanify.Types.OYOverMapDomOf` |  |
+| indexed | `Leanify.Types.OYOverMapOf` |  |
+| indexed | `Leanify.Types.OYUnderMapDomOf` |  |
+| indexed | `Leanify.Types.OYUnderMapOf` |  |
+| indexed | `Leanify.Types.OYOverPullbackDomOf` |  |
+| indexed | `Leanify.Types.OYOverPullbackOf` |  |
+| indexed | `Leanify.Types.OYUnderPushoutDomOf` |  |
+| indexed | `Leanify.Types.OYUnderPushoutOf` |  |
+| built:Arr | `Leanify.Types.OXIsArrowOf` | `Leanify.Types.oxarrow_built` |
+| built:Sub | `Leanify.Types.OXIsSubobjectOf` | `Leanify.Types.oxsub_built` |
+| indexed | `Leanify.Types.OXSubArrowOf` |  |
+| indexed | `Leanify.Types.OXSubMkDomOf` |  |
+| indexed | `Leanify.Types.OXSubMkOf` |  |
+| indexed | `Leanify.Types.OXKernelSubDomOf` |  |
+| indexed | `Leanify.Types.OXKernelSubOf` |  |
+| indexed | `Leanify.Types.OXImageSubDomOf` |  |
+| indexed | `Leanify.Types.OXImageSubOf` |  |
+| indexed | `Leanify.Types.OXEqualizerSubDomOf` |  |
+| indexed | `Leanify.Types.OXEqualizerSubOf` |  |
+| indexed | `Leanify.Types.OXSubFactorsOf` |  |
+| indexed | `Leanify.Types.OXSubFactorThruOf` |  |
+| indexed | `Leanify.Types.OXSubOfLEOf` |  |
+| indexed | `Leanify.Types.OXSubPullbackDomOf` |  |
+| indexed | `Leanify.Types.OXSubPullbackOf` |  |
+| indexed | `Leanify.Types.OXSubExistsDomOf` |  |
+| indexed | `Leanify.Types.OXSubExistsOf` |  |
+| indexed | `Leanify.Types.OXSubMapDomOf` |  |
+| indexed | `Leanify.Types.OXSubMapOf` |  |
+| nat prod | `Leanify.Types.VYNatProdOf` |  |
+| guard1 | `Leanify.Types.VYMonoidStructureAt` |  |
+| guard1 | `Leanify.Types.VYAdditiveMonoidStructureAt` |  |
+| guard1 | `Leanify.Types.VYComonoidStructureAt` |  |
+| guard1 | `Leanify.Types.VYGroupStructureAt` |  |
+| guard1 | `Leanify.Types.VYAdditiveGroupStructureAt` |  |
+| guard1 | `Leanify.Types.VYBimonoidStructureAt` |  |
+| guard1 | `Leanify.Types.VYHopfMonoidStructureAt` |  |
+| guard1 | `Leanify.Types.VYLeftDualStructureAt` |  |
+| guard1 | `Leanify.Types.VYRightDualStructureAt` |  |
+| guard | `Leanify.Types.VYExactPairingAt` |  |
+| guard2 | `Leanify.Types.VYExactPairingAt` |  |
+| guard | `Leanify.Types.VYStructureMorphismAt` |  |
+| guard2 | `Leanify.Types.VYStructureMorphismAt` |  |
+| indexed | `Leanify.Types.VYMonMulOf` |  |
+| indexed | `Leanify.Types.VYMonOneOf` |  |
+| indexed | `Leanify.Types.VYAddMonAddOf` |  |
+| indexed | `Leanify.Types.VYAddMonZeroOf` |  |
+| indexed | `Leanify.Types.VYComonComulOf` |  |
+| indexed | `Leanify.Types.VYComonCounitOf` |  |
+| indexed | `Leanify.Types.VYGrpInvOf` |  |
+| indexed | `Leanify.Types.VYAddGrpNegOf` |  |
+| indexed | `Leanify.Types.VYGrpCommutatorOf` |  |
+| indexed | `Leanify.Types.VYGrpConjOf` |  |
+| indexed | `Leanify.Types.VYAddGrpCommutatorOf` |  |
+| indexed | `Leanify.Types.VYAddGrpConjOf` |  |
+| indexed | `Leanify.Types.VYHopfAntipodeOf` |  |
+| indexed | `Leanify.Types.VYOverHomOf` |  |
+| indexed | `Leanify.Types.VYCoevaluationOf` |  |
+| indexed | `Leanify.Types.VYEvaluationOf` |  |
+| indexed | `Leanify.Types.VYIsMonHomOf` |  |
+| indexed | `Leanify.Types.VYIsAddMonHomOf` |  |
+| indexed | `Leanify.Types.VYIsComonHomOf` |  |
+| indexed | `Leanify.Types.VYIsBimonHomOf` |  |
+| indexed | `Leanify.Types.VYHomIsOverOf` |  |
+| indexed | `Leanify.Types.VYIsMonHomNormalOf` |  |
+| indexed | `Leanify.Types.VYIsAddMonHomNormalOf` |  |
+| indexed | `Leanify.Types.VYIsStableUnderComonoidOf` |  |
+| indexed | `Leanify.Types.VYLeftAdjointMateOf` |  |
+| indexed | `Leanify.Types.VYRightAdjointMateOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -4330,6 +4459,21 @@ maps `α → β`, between two such types (or from one into the numbers):
 | kan complex | Leanify.Types.LZSSetOf | of a simplicial set: every horn has a filler (a fibrant object) (Mathlib `SSet.KanComplex`) |
 | quasicategory | Leanify.Types.LZSSetOf | of a simplicial set: every inner horn has a filler (Mathlib `SSet.Quasicategory`) |
 | grothendieck topology | Leanify.Types.LZGrothendieckTopologyOf α | a Grothendieck topology on a category that a sentence binds, as a variable: `Let $J$ be a Grothendieck topology on $C$` (Mathlib `J : CategoryTheory.GrothendieckTopology C`) |
+| multivariate power series | MvPowerSeries β α | over a ring `R`, in variables indexed by a type `X`: a formal sum of monomials, a coefficient for each multi-index, with no condition of finiteness: `Let $f$ be a multivariate power series over $R$ with variables in $X$` (Mathlib `MvPowerSeries X R`); over a subset `B` of `R`, one whose coefficients are in `B`, and with variables in a subset `A` of `X`, one whose monomials with a nonzero coefficient have their variables in `A` |
+| extended nonnegative real number | $[0,\infty]$ | an element of `[0,∞]`, a nonnegative real number or `∞` (Mathlib `ℝ≥0∞`, `ENNReal`); also `Let $a\in[0,\infty]$` |
+| extended natural number | $\mathbb{N}_\infty$ | a natural number or `∞` (Mathlib `ℕ∞`, `ENat`): `Let $n$ be an extended natural number`; a natural number is one of them, and `$n$ is infinite` says that `n = ∞` |
+| monoid structure | Leanify.Types.VYMonoidStructuresOf α | on an object `X` of a monoidal category, as data: a unit `𝟙_ C ⟶ X` and a multiplication `X ⊗ X ⟶ X`, unital and associative: `Let $\mu$ be a monoid structure on $X$.` (Mathlib `μ : CategoryTheory.MonObj X`) |
+| additive monoid structure | Leanify.Types.VYAdditiveMonoidStructuresOf α | on an object `X` of a monoidal category, as data: a monoid structure written additively, a zero `𝟙_ C ⟶ X` and an addition `X ⊗ X ⟶ X` (Mathlib `CategoryTheory.AddMonObj X`) |
+| comonoid structure | Leanify.Types.VYComonoidStructuresOf α | on an object `X` of a monoidal category, as data: a counit `X ⟶ 𝟙_ C` and a comultiplication `X ⟶ X ⊗ X`, counital and coassociative (Mathlib `CategoryTheory.ComonObj X`) |
+| group structure | Leanify.Types.VYGroupStructuresOf α | on an object `X` of a cartesian monoidal category, as data: a monoid structure with an inverse `X ⟶ X` (Mathlib `CategoryTheory.GrpObj X`) |
+| additive group structure | Leanify.Types.VYAdditiveGroupStructuresOf α | on an object `X` of a cartesian monoidal category, as data: an additive monoid structure with a negation `X ⟶ X` (Mathlib `CategoryTheory.AddGrpObj X`) |
+| bimonoid structure | Leanify.Types.VYBimonoidStructuresOf α | on an object `X` of a braided monoidal category, as data: a monoid and a comonoid structure whose comultiplication and counit are morphisms of monoids (Mathlib `CategoryTheory.BimonObj X`) |
+| hopf monoid structure | Leanify.Types.VYHopfMonoidStructuresOf α | on an object `X` of a braided monoidal category, as data: a bimonoid structure with an antipode `X ⟶ X` (Mathlib `CategoryTheory.HopfObj X`) |
+| left dual structure | Leanify.Types.VYLeftDualStructuresOf α | on an object `X` of a monoidal category, as data: a chosen left dual `ᘁX` with an exact pairing of `ᘁX` with `X` (Mathlib `CategoryTheory.HasLeftDual X`) |
+| right dual structure | Leanify.Types.VYRightDualStructuresOf α | on an object `X` of a monoidal category, as data: a chosen right dual `Xᘁ` with an exact pairing of `X` with `Xᘁ` (Mathlib `CategoryTheory.HasRightDual X`) |
+| exact pairing | Leanify.Types.VYExactPairingsOf α | of two objects `X` and `Y` of a monoidal category, as data: a coevaluation `𝟙_ C ⟶ X ⊗ Y` and an evaluation `Y ⊗ X ⟶ 𝟙_ C` with the two triangle identities, `Y` right dual to `X`: `Let $e$ be an exact pairing of $X$ with $Y$.` (Mathlib `e : CategoryTheory.ExactPairing X Y`) |
+| structure morphism | Leanify.Types.VYStructureMorphismsOf α | of an object `X` over an object `S` of a category, as data: a morphism `X ⟶ S` that makes `X` an object over `S`: `Let $\sigma$ be a structure morphism of $X$ over $S$.` (Mathlib `σ : CategoryTheory.OverClass X S`) |
+| extended real number | $[-\infty,\infty]$ | a real number, `∞` or `-∞` (Mathlib `EReal`); also `Let $x\in[-\infty,\infty]$`; `positively infinite`, `negatively infinite` and `finite` say which |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -5661,6 +5805,44 @@ maps `α → β`, between two such types (or from one into the numbers):
 | finer than $x$ | Leanify.Types.LZGrothendieckTopologyOf α | of two Grothendieck topologies on a category: every sieve that covers for the other covers for this one (Mathlib `K ≤ J`) |
 | coarser than $x$ | Leanify.Types.LZGrothendieckTopologyOf α | of two Grothendieck topologies on a category: every sieve that covers for this one covers for the other (Mathlib `J ≤ K`) |
 | subcanonical | Leanify.Types.LZGrothendieckTopologyOf α | of a Grothendieck topology on a category: every representable presheaf is a sheaf for it (Mathlib `CategoryTheory.GrothendieckTopology.Subcanonical`) |
+| admissible for substitution | MvPowerSeries β α | of a multivariate power series over a commutative ring: its constant coefficient is nilpotent, so that it can be substituted for the variable of a power series in one variable (Mathlib `PowerSeries.HasSubst`) |
+| homogeneous of total degree $x$ | MvPowerSeries β α | of a multivariate power series and a natural number `n`: each of its monomials with a nonzero coefficient has total degree `n` (Mathlib `MvPowerSeries.IsHomogeneous`) |
+| weighted homogeneous of degree $x$ for the weights $a$ | MvPowerSeries β α | of a multivariate power series, a natural number `n` and a weight `w(i)`, a natural number, for each variable: each of its monomials `X^m` with a nonzero coefficient has weighted degree `Σ w(i) m(i) = n` (Mathlib `MvPowerSeries.IsWeightedHomogeneous w f n`) |
+| of bounded gauss norm with respect to $x$ and $a$ | MvPowerSeries β α | of a multivariate power series over a ring, a real map `v` on the ring and a real number `s(i)` for each variable: the numbers `v(a_m) ∏ s(i)^(m_i)`, `a_m` the coefficient at `m`, are bounded above (Mathlib `MvPowerSeries.HasGaussNorm v s f`) |
+| restricted with respect to $x$ | MvPowerSeries β α | of a multivariate power series over a normed ring and a real number `c(i)` for each variable: the numbers `‖a_m‖ ∏ c(i)^(m_i)`, `a_m` the coefficient at `m`, tend to `0` as `m` leaves the finite sets of multi-indices (Mathlib `MvPowerSeries.IsRestricted c f`) |
+| hölder conjugate to $x$ | $[0,\infty]$ | of two elements `p` and `q` of `[0,∞]`: `1/p + 1/q = 1`, with `1/0 = ∞` and `1/∞ = 0` (Mathlib `ENNReal.HolderConjugate p q`) |
+| hölder conjugate to $x$ with sum $a$ | $[0,\infty]$ | of three elements `p`, `q`, `r` of `[0,∞]`: `1/p + 1/q = 1/r`, with `1/0 = ∞` and `1/∞ = 0` (Mathlib `ENNReal.HolderTriple p q r`) |
+| integrable under $x$ | α → ℝ | of a real map on a measurable space and a measure `μ`: it is almost everywhere strongly measurable and `∫ \|f\| dμ < ∞` (Mathlib `MeasureTheory.Integrable f μ`) |
+| infinite | $\mathbb{N}_\infty$ | of an extended natural number: it is `∞` (Mathlib `n = ⊤` in `ℕ∞`) |
+| finite | $\mathbb{N}_\infty$ | of an extended natural number: it is a natural number, not `∞` (Mathlib `n ≠ ⊤` in `ℕ∞`) |
+| in the lebesgue space of exponent $x$ with respect to $a$ | α → β | of a map `f` from a measurable space to a normed group, an exponent `p` in `[0,∞]` and a measure `μ`: `f` is almost everywhere strongly measurable and its class up to almost everywhere equality lies in the Lebesgue space `L^p(μ)`, that is `‖f‖_p < ∞` (Mathlib `MeasureTheory.Lp`, `MeasureTheory.MemLp`) |
+| of a simple class in the lebesgue space of exponent $x$ with respect to $a$ | α → β | of a map `f` from a measurable space to a normed group, an exponent `p` and a measure `μ`: the class of `f` in `L^p(μ)` is the class of a simple function, a measurable map with finitely many values (Mathlib `MeasureTheory.Lp.simpleFunc`) |
+| in the sequence space of exponent $x$ | α → β | of a map `f` from a type to a normed group and an exponent `p` in `[0,∞]`: `f` lies in `ℓ^p`, that is it has finite support for `p = 0`, bounded norms for `p = ∞`, and `Σ ‖f(i)‖^p < ∞` otherwise (Mathlib `Memℓp f p`) |
+| separated at scale $x$ | α → Prop | of a subset `s` of a metric space and an element `ε` of `[0,∞]`: any two distinct points of `s` are at distance greater than `ε` (Mathlib `Metric.IsSeparated ε s`) |
+| of covering exponent $x$ with constant $a$ | α → Prop | of a subset `A` of a metric space, an exponent `d` in `[0,∞]` and a real constant `C`: for every `0 < ε ≤ 1` the least number of sets of diameter at most `ε` that cover `A` is at most `C ε^(-d)` (Mathlib `Metric.HasCoveringExponent A d C`) |
+| with uniform generalized eigenvalue $x$ of order $a$ | α → α | of a map `T : M → M` of a module over a commutative ring, a scalar `c` and an extended natural number `k`: `T` is linear and its generalized eigenspace of order `k` for `c` is not `0` (Mathlib `Module.End.HasUnifEigenvalue T c k`) |
+| of differentiability class $x$ at $a$ | α → β | of a map between normed spaces over a nontrivially normed field, an extended natural number `n` and a point `x`: on a neighbourhood of `x` the map has `n` continuous derivatives (for `n = ∞` derivatives of every order), the derivative of order `n` continuous at `x` (Mathlib `ContDiffAt 𝕜 n f x`, `n` in `ℕ∞`) |
+| of differentiability class $x$ within $a$ at $b$ | α → β | of a map between normed spaces over a nontrivially normed field, an extended natural number `n`, a set `s` and a point `x`: the map has `n` continuous derivatives within `s` on a neighbourhood of `x` in `s ∪ {x}` (Mathlib `ContDiffWithinAt 𝕜 n f s x`, `n` in `ℕ∞`) |
+| pseudo-equal to $x$ | α | of two objects `A`, `B` of the slice category `C/X` of an abelian category: there are an object `T` and epimorphisms `p : T → A`, `q : T → B` with the same composite to `X` (Mathlib `Abelian.PseudoEqual`) |
+| factors through $x$ | Leanify.Types.ArrowsOf β | of a morphism `f : W → X` and a subobject `P` of `X`: `f` is the composite of a morphism into the underlying object of `P` and its inclusion (Mathlib `Subobject.Factors P f`) |
+| inverting $x$ and $a$ | Leanify.Types.UFunctorOf α3 α | of a functor of two variables `F : C₁ ⥤ Fun(C₂, E)` and classes of morphisms `W₁` of `C₁` and `W₂` of `C₂`: the functor of the pairs, `C₁ × C₂ ⥤ E`, takes each pair of a morphism of `W₁` and one of `W₂` to an isomorphism (Mathlib `CategoryTheory.MorphismProperty.IsInvertedBy₂`) |
+| compatible with the monoid structures $x$ and $a$ | Leanify.Types.ArrowsOf α | of a morphism `f : X ⟶ Y` and monoid structures on `X` and on `Y`: `f` preserves the units and the multiplications (Mathlib `CategoryTheory.IsMonHom f`) |
+| compatible with the additive monoid structures $x$ and $a$ | Leanify.Types.ArrowsOf α | of a morphism `f : X ⟶ Y` and additive monoid structures on `X` and on `Y`: `f` preserves the zeros and the additions (Mathlib `CategoryTheory.IsAddMonHom f`) |
+| compatible with the comonoid structures $x$ and $a$ | Leanify.Types.ArrowsOf α | of a morphism `f : X ⟶ Y` and comonoid structures on `X` and on `Y`: `f` preserves the counits and the comultiplications (Mathlib `CategoryTheory.IsComonHom f`) |
+| compatible with the bimonoid structures $x$ and $a$ | Leanify.Types.ArrowsOf α | of a morphism `f : X ⟶ Y` and bimonoid structures on `X` and on `Y`: `f` is a morphism of the monoids and of the comonoids (Mathlib `CategoryTheory.IsBimonHom f`) |
+| compatible with the structure morphisms $x$ and $a$ | Leanify.Types.ArrowsOf α | of a morphism `f : X ⟶ Y` and structure morphisms of `X` and of `Y` over one object `S`: `f` followed by the one of `Y` is the one of `X` (Mathlib `CategoryTheory.HomIsOver f S`) |
+| normal for the group structures $x$ and $a$ | Leanify.Types.ArrowsOf α | of a morphism `φ : H ⟶ G` and group structures on `H` and on `G` of a cartesian monoidal category: `φ` is a monomorphism and a monoid morphism, and the conjugation `G ⊗ H ⟶ G` factors through it (Mathlib `CategoryTheory.IsMonHom.Normal φ`) |
+| normal for the additive group structures $x$ and $a$ | Leanify.Types.ArrowsOf α | of a morphism `φ : H ⟶ G` and additive group structures on `H` and on `G` of a cartesian monoidal category: `φ` is a monomorphism and an additive monoid morphism, and the conjugation `G ⊗ H ⟶ G` factors through it (Mathlib `CategoryTheory.IsAddMonHom.Normal φ`) |
+| stable under the comonoid structure $x$ | Leanify.Types.ArrowsOf α → Prop | of a class of morphisms of a monoidal category and a comonoid structure on an object: the class contains its counit and its comultiplication (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderComonoid`) |
+| continuous multilinear | (α → β) → γ | of a map `f` of the families of elements of a real normed space into a real normed space (`$f$ is continuous multilinear`): as the noun `continuous multilinear map` |
+| weighted homogeneous of degree $x$ for the weights $a$ | MvPolynomial α β | of a multivariate polynomial with variables in `X`, an element `m` and weights `w : X → M` in an additive commutative monoid: each of its monomials with a nonzero coefficient has weighted degree `Σ_i e_i w(i) = m` (Mathlib `MvPolynomial.IsWeightedHomogeneous w p m`) |
+| of meromorphic order $x$ at $a$ | α → β | of a map `f` from a nontrivially normed field to a normed space over it, an integer `n` and a point `z`: `f` is meromorphic at `z` and `f(x) = (x - z)^n g(x)` near `z` (`x ≠ z`) with `g` analytic at `z` and `g(z) ≠ 0` (Mathlib `meromorphicOrderAt f z = n`) |
+| of infinite meromorphic order at $x$ | α → β | of a map `f` from a nontrivially normed field to a normed space over it and a point `z`: `f` is meromorphic at `z` and vanishes at every point near `z` other than `z` (Mathlib `meromorphicOrderAt f z = ⊤`) |
+| meromorphic on the complex plane | $\mathbb{C}$ → α | of a map of the complex numbers into a complex normed space: meromorphic at every point (Mathlib `MeromorphicOn f Set.univ`) |
+| adjacent to $x$ in the line graph of $a$ | Sym2 α | of two unordered pairs `e`, `f` of vertices and a simple graph `G`: `e` and `f` are different edges of `G` with a common vertex, adjacent vertices of the line graph of `G`, whose vertices are the edges of `G` (Mathlib `SimpleGraph.lineGraph`) |
+| positively infinite | $[-\infty,\infty]$ | of an extended real number: it is `∞` (Mathlib `x = ⊤` in `EReal`) |
+| negatively infinite | $[-\infty,\infty]$ | of an extended real number: it is `-∞` (Mathlib `x = ⊥` in `EReal`) |
+| finite | $[-\infty,\infty]$ | of an extended real number: it is a real number, neither `∞` nor `-∞` (Mathlib `x ≠ ⊤ ∧ x ≠ ⊥` in `EReal`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -6249,8 +6431,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | right product extension of $a$ at $b$ | (γ → γ) → β → α → α | of a bijection `e` of a second set to itself and an element `a` of a first set: the map of the product of the two sets that applies `e` to the second component of the pairs whose first component is `a` and fixes the others (Mathlib `Equiv.Perm.prodExtendRight a e`, of the permutation that `e` is; the identity where `e` is no bijection) |
 | union-intersection system of $a$ on $b$ | (α → (β → Prop) → Prop) → (α → Prop) → (β → Prop) → Prop | of a family of sets of subsets of a type and a set `S` of indices: the finite intersections of sets `f i` with `f i` in the member at `i`, over the finite sets of indices in `S`; a π-system where every member is one (Mathlib `piiUnionInter`) |
 | upcrossing strategy of $a$ between $b$ and $c$ before $d$ at time $e$ at $y$ | (ℝ → α → ℝ) → ℝ → ℝ → ℝ → ℝ → α → ℝ | of a sequence of real functions on a type, two numbers `a` and `b`, two natural numbers `N`, `n` and a point: `1` where the time `n` lies between a lower crossing time and the next upper crossing time of the sequence before `N` at the point, the strategy that holds the process while it crosses from below `a` to above `b`, and `0` otherwise (Mathlib `MeasureTheory.upcrossingStrat`) |
-| lower linear growth rate of $a$ | (ℝ → ℝ) → ℝ | of a sequence of real numbers: the lower limit of `u n / n` in the extended real numbers, as a real number, `0` where it is infinite (Mathlib `LinearGrowth.linearGrowthInf`, of the sequence in `EReal`) |
-| upper linear growth rate of $a$ | (ℝ → ℝ) → ℝ | of a sequence of real numbers: the upper limit of `u n / n` in the extended real numbers, as a real number, `0` where it is infinite (Mathlib `LinearGrowth.linearGrowthSup`, of the sequence in `EReal`) |
+| lower linear growth rate of $a$ | (ℝ → ℝ) → $[-\infty,\infty]$ | of a sequence of real numbers: the lower limit of `u n / n` in the extended real numbers, an extended real number, `∞` or `-∞` where it is infinite (Mathlib `LinearGrowth.linearGrowthInf`, of the sequence in `EReal`) |
+| upper linear growth rate of $a$ | (ℝ → ℝ) → $[-\infty,\infty]$ | of a sequence of real numbers: the upper limit of `u n / n` in the extended real numbers, an extended real number, `∞` or `-∞` where it is infinite (Mathlib `LinearGrowth.linearGrowthSup`, of the sequence in `EReal`) |
 | termwise total of $a$ against $b$ | Polynomial α → (ℝ → α → β) → β | of a polynomial over a ring and a sequence of maps from the ring into an additive abelian group: the sum of the values `f n a` of the `n`-th map at the coefficient `a` of degree `n`, over the degrees with a nonzero coefficient (Mathlib `Polynomial.sum`) |
 | picard iterate of $a$ along $b$ from $c$ and $d$ at $e$ | (α → β) → (ℝ → β) → ℝ → β → ℝ → β | of a time-dependent vector field `f (t, x)` on a real normed space (a map of the product of the real numbers with the space), a curve `α`, an initial time `s`, an initial point `x` and a time `t`: `x + ∫ τ in s..t, f (τ, α τ)`, the Picard iteration (Mathlib `ODE.picard f s x α t`) |
 | extension of $a$ along $b$ by $c$ at $d$ | (α → γ) → (α → β) → (β → γ) → β → γ | of a map `g` on a type, a map `f` from that type to a second one, a map `e` on the second with the same target as `g`, and a point `y` of the second: `g x` for a chosen `x` with `f x = y`, and `e y` where there is none (Mathlib `Function.extend`) |
@@ -7189,6 +7371,196 @@ maps `α → β`, between two such types (or from one into the numbers):
 | ring of global sections of $a$ | Leanify.Types.LZSchemeOf → Leanify.Types.LZCommRingCatOf | of a scheme: the commutative ring of its sections over the whole scheme (Mathlib `AlgebraicGeometry.Scheme.Γ.obj (op X)`) |
 | morphism of spectra induced by $a$ | Leanify.Types.ArrowsOf Leanify.Types.LZCommRingCatOf → Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism `f : R ⟶ S` of commutative rings: the morphism `Spec S ⟶ Spec R` of schemes (Mathlib `AlgebraicGeometry.Spec.map f`) |
 | morphism of global sections induced by $a$ | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf → Leanify.Types.ArrowsOf Leanify.Types.LZCommRingCatOf | of a morphism `f : X ⟶ Y` of schemes: the morphism of the rings of global sections from that of `Y` to that of `X` (Mathlib `Scheme.Γ.map f.op`, `f.appTop`) |
+| coefficient of $a$ at $b$ | MvPowerSeries β α → Leanify.Types.KNMultiIndex β → α | of a multivariate power series and a multi-index `m`: the coefficient of its monomial with exponents `m` (Mathlib `MvPowerSeries.coeff m f`) |
+| constant coefficient of $a$ | MvPowerSeries β α → α | of a multivariate power series: the coefficient of its monomial with all exponents `0` (Mathlib `MvPowerSeries.constantCoeff`) |
+| power series indeterminate of $a$ over $b$ | β → (α → Prop) → MvPowerSeries β α | of an index `i` and a ring `R`, named as the set of all its elements: the variable `X_i` as a multivariate power series over `R` (Mathlib `MvPowerSeries.X i`) |
+| constant power series of $a$ with variables in $b$ | α → (β → Prop) → MvPowerSeries β α | of an element `a` of a ring and a type `X` of variables, named as the set of all its elements: the multivariate power series `a`, with no variable (Mathlib `MvPowerSeries.C a`) |
+| monomial power series with exponents $a$ and coefficient $b$ | Leanify.Types.KNMultiIndex β → α → MvPowerSeries β α | of a multi-index `m` and an element `a` of a ring: the multivariate power series `a X^m`, with the coefficient `a` at `m` and `0` elsewhere (Mathlib `MvPowerSeries.monomial m a`) |
+| power series of $a$ | MvPolynomial β α → MvPowerSeries β α | of a multivariate polynomial over a commutative ring: the same polynomial as a multivariate power series, with the same coefficients (Mathlib `MvPolynomial.toMvPowerSeries`, `↑p`) |
+| truncation of $a$ below total degree $b$ | MvPowerSeries β α → ℝ → MvPolynomial β α | of a multivariate power series in finitely many variables over a commutative ring and a natural number `n`: the polynomial of its terms of total degree less than `n` (Mathlib `MvPowerSeries.truncTotal n f`); defined for a natural number `n` |
+| truncation of $a$ below the multi-index $b$ | MvPowerSeries β α → Leanify.Types.KNMultiIndex β → MvPolynomial β α | of a multivariate power series over a commutative ring and a multi-index `m`: the polynomial of its terms whose multi-index is less than `m` (at most `m` at each variable and not `m`) (Mathlib `MvPowerSeries.trunc R m f`) |
+| truncation of $a$ up to the multi-index $b$ | MvPowerSeries β α → Leanify.Types.KNMultiIndex β → MvPolynomial β α | of a multivariate power series over a commutative ring and a multi-index `m`: the polynomial of its terms whose multi-index is at most `m` at each variable (Mathlib `MvPowerSeries.trunc' R m f`) |
+| homogeneous component of degree $a$ of $b$ | ℝ → MvPowerSeries β α → MvPowerSeries β α | of a natural number `n` and a multivariate power series: the power series of its terms of total degree `n` (Mathlib `MvPowerSeries.homogeneousComponent n f`); defined for a natural number `n` |
+| rescaling by $a$ of $b$ | (β → α) → MvPowerSeries β α → MvPowerSeries β α | of a map `a` of the variables into a commutative ring and a multivariate power series `f`: `f(a_1 X_1, a_2 X_2, …)`, whose coefficient at `m` is `∏ a_i^(m_i)` times that of `f` (Mathlib `MvPowerSeries.rescale a f`) |
+| multivariate copy of $a$ in the variable $b$ | PowerSeries α → β → MvPowerSeries β α | of a formal power series `f` in one variable over a commutative ring and a variable `i`: the multivariate power series `f(X_i)` (Mathlib `PowerSeries.toMvPowerSeries i f`) |
+| expansion of $a$ by $b$ | MvPowerSeries β α → ℝ → MvPowerSeries β α | of a multivariate power series `f` over a commutative ring and a natural number `p ≥ 1`: `f(X_1^p, X_2^p, …)` (Mathlib `MvPowerSeries.expand p`); defined for a natural number `p ≥ 1` |
+| weighted homogeneous component of degree $a$ for the weights $b$ of $c$ | ℝ → (β → ℝ) → MvPowerSeries β α → MvPowerSeries β α | of a natural number `n`, a weight `w(i)`, a natural number, for each variable, and a multivariate power series: the power series of its terms `X^m` of weighted degree `Σ w(i) m(i) = n` (Mathlib `MvPowerSeries.weightedHomogeneousComponent w n f`); defined for a natural number `n` and natural weights |
+| inverse power series of $a$ | MvPowerSeries β α → MvPowerSeries β α | of a multivariate power series over a field with a nonzero constant coefficient: the power series `g` with `fg = 1` (Mathlib `MvPowerSeries.inv`, `f⁻¹`); defined where the constant coefficient is not `0` |
+| formal partial derivative in the variable $a$ of $b$ | β → MvPowerSeries β α → MvPowerSeries β α | of a variable `i` and a multivariate power series over a commutative ring: its formal partial derivative with respect to `X_i`, term by term (Mathlib `MvPowerSeries.pderiv i f`) |
+| gauss norm of $a$ with respect to $b$ and $c$ | MvPowerSeries β α → (α → ℝ) → (β → ℝ) → ℝ | of a multivariate power series over a ring, a real map `v` on the ring and a real number `s(i)` for each variable: the least upper bound of the numbers `v(a_m) ∏ s(i)^(m_i)`, `a_m` the coefficient at `m` (Mathlib `MvPowerSeries.gaussNorm v s f`); defined where they are bounded above |
+| real value of $a$ | $[0,\infty]$ → ℝ | of an element `a` of `[0,∞]` other than `∞`: `a` as a real number (Mathlib `ENNReal.toReal`); defined for `a ≠ ∞` |
+| measure of $a$ under $b$ | (α → Prop) → MeasureTheory.Measure α → $[0,\infty]$ | of a set `A` of a measurable space and a measure `μ` on it: `μ(A)`, an element of `[0,∞]` (Mathlib `μ A`, the outer measure for a set that is not measurable) |
+| measure with density $a$ with respect to $b$ | (α → $[0,\infty]$) → MeasureTheory.Measure α → MeasureTheory.Measure α | of a map `f` of a measurable space into `[0,∞]` and a measure `μ`: the measure `A ↦ ∫_A f dμ` (Mathlib `μ.withDensity f`) |
+| extended integral of $a$ with respect to $b$ | (α → $[0,\infty]$) → MeasureTheory.Measure α → $[0,\infty]$ | of a map `f` of a measurable space into `[0,∞]` and a measure `μ`: the Lebesgue integral `∫ f dμ`, an element of `[0,∞]`, the supremum of the integrals of the measurable simple functions below `f` (Mathlib `∫⁻ x, f x ∂μ`) |
+| extended average of $a$ with respect to $b$ | (α → $[0,\infty]$) → MeasureTheory.Measure α → $[0,\infty]$ | of a map `f` of a measurable space into `[0,∞]` and a measure `μ`: `∫ f dμ / μ(X)`, the integral for the normalized measure, `0` for the zero measure (Mathlib `MeasureTheory.laverage μ f`) |
+| extended variance of $a$ under $b$ | (α → ℝ) → MeasureTheory.Measure α → $[0,\infty]$ | of an integrable real map `X` on a measure space with the measure `μ`: `∫ (X - m)^2 dμ`, `m` the integral of `X`, an element of `[0,∞]` (Mathlib `ProbabilityTheory.evariance X μ`); defined for an integrable map |
+| radon-nikodym derivative of $a$ with respect to $b$ | MeasureTheory.Measure α → MeasureTheory.Measure α → α → $[0,\infty]$ | of two measures `μ` and `ν` on a measurable space such that `μ` has a Lebesgue decomposition with respect to `ν`: the measurable map `f` into `[0,∞]` with `μ = ν.withDensity f + μ_s`, `μ_s` singular to `ν` (Mathlib `μ.rnDeriv ν`); defined where the decomposition exists |
+| extended norm of $a$ | α → $[0,\infty]$ | of an element `x` of a normed group: its norm `‖x‖` as an element of `[0,∞]` (Mathlib `‖x‖ₑ`, `ENorm.enorm`) |
+| extended distance between $a$ and $b$ | α → α → $[0,\infty]$ | of two points `x` and `y` of a metric space: their distance as an element of `[0,∞]` (Mathlib `edist x y`) |
+| extended diameter of $a$ | (α → Prop) → $[0,\infty]$ | of a set `A` of a metric space: the supremum of the distances of its points, an element of `[0,∞]`, `∞` for an unbounded set (Mathlib `Metric.ediam A`) |
+| extended ball of radius $a$ around $b$ | $[0,\infty]$ → α → α → Prop | of an element `r` of `[0,∞]` and a point `x` of a metric space: the points at distance less than `r` from `x`, the whole space for `r = ∞` (Mathlib `Metric.eball x r`) |
+| closed extended ball of radius $a$ around $b$ | $[0,\infty]$ → α → α → Prop | of an element `r` of `[0,∞]` and a point `x` of a metric space: the points at distance at most `r` from `x` (Mathlib `Metric.closedEBall x r`) |
+| extended distance from $a$ to $b$ | α → (α → Prop) → $[0,\infty]$ | of a point `x` and a set `A` of a metric space: the infimum of the distances from `x` to the points of `A`, an element of `[0,∞]`, `∞` for the empty set (Mathlib `Metric.infEDist x A`) |
+| extended hausdorff distance between $a$ and $b$ | (α → Prop) → (α → Prop) → $[0,\infty]$ | of two sets of a metric space: the least `r` in `[0,∞]` such that each set lies within distance `r` of the other (Mathlib `Metric.hausdorffEDist A B`) |
+| extended separation of $a$ | (α → Prop) → $[0,\infty]$ | of a set of a metric space: the infimum of the distances between two distinct points of it, an element of `[0,∞]`, `∞` for a set with at most one point (Mathlib `Set.einfsep`) |
+| natural value of $a$ | $\mathbb{N}_\infty$ → ℝ | of a finite extended natural number: the natural number it is (Mathlib `ENat.toNat`); defined for `n ≠ ∞` |
+| extended cardinality of $a$ | (α → Prop) → $\mathbb{N}_\infty$ | of a set: the number of its elements, `∞` for an infinite set (Mathlib `Set.encard`; of the set of all elements of a type, `ENat.card`) |
+| extended multiplicity of $a$ in $b$ | α → α → $\mathbb{N}_\infty$ | of two elements `a` and `b` of a monoid: the greatest `n` with `a^n` dividing `b`, `∞` if every power of `a` divides `b` (Mathlib `emultiplicity a b`) |
+| order of the power series $a$ | PowerSeries α → $\mathbb{N}_\infty$ | of a formal power series: the least `n` whose coefficient of `X^n` is not `0`, `∞` for the zero series (Mathlib `PowerSeries.order`) |
+| order of the power series $a$ | MvPowerSeries β α → $\mathbb{N}_\infty$ | of a multivariate power series: the least total degree of a monomial with a nonzero coefficient, `∞` for the zero series (Mathlib `MvPowerSeries.order`) |
+| extended trailing degree of $a$ | Polynomial α → $\mathbb{N}_\infty$ | of a polynomial: the least `n` whose coefficient of `X^n` is not `0`, `∞` for the zero polynomial (Mathlib `Polynomial.trailingDegree`) |
+| height of $a$ | α → $\mathbb{N}_\infty$ | of an element `x` of a preordered set: the supremum of the lengths `n` of the chains `x_0 < x_1 < ⋯ < x_n = x`, an extended natural number (Mathlib `Order.height`) |
+| coheight of $a$ | α → $\mathbb{N}_\infty$ | of an element `x` of a preordered set: the supremum of the lengths `n` of the chains `x = x_0 < x_1 < ⋯ < x_n`, an extended natural number (Mathlib `Order.coheight`) |
+| extended distance in $a$ between $b$ and $c$ | SimpleGraph α → α → α → $\mathbb{N}_\infty$ | of a simple graph and two vertices: the length of a shortest walk between them, `∞` if there is none (Mathlib `SimpleGraph.edist`) |
+| extended diameter of the graph $a$ | SimpleGraph α → $\mathbb{N}_\infty$ | of a simple graph: the supremum of the distances between its vertices, `∞` for a graph that is not connected or not of bounded distances (Mathlib `SimpleGraph.ediam`) |
+| eccentricity of $a$ in $b$ | α → SimpleGraph α → $\mathbb{N}_\infty$ | of a vertex `v` of a simple graph: the supremum of the distances from `v` to the vertices, an extended natural number (Mathlib `SimpleGraph.eccent`) |
+| radius of the graph $a$ | SimpleGraph α → $\mathbb{N}_\infty$ | of a simple graph: the least eccentricity of its vertices, an extended natural number (Mathlib `SimpleGraph.radius`) |
+| extended girth of $a$ | SimpleGraph α → $\mathbb{N}_\infty$ | of a simple graph: the length of a shortest cycle, `∞` for a graph without cycles (Mathlib `SimpleGraph.egirth`) |
+| vertex cover number of $a$ | SimpleGraph α → $\mathbb{N}_\infty$ | of a simple graph: the least number of vertices that meet every edge, an extended natural number (Mathlib `SimpleGraph.vertexCoverNum`) |
+| lebesgue norm of exponent $a$ of $b$ with respect to $c$ | $[0,\infty]$ → (α → β) → MeasureTheory.Measure α → ℝ | of an exponent `p` in `(0,∞]`, a map `f` in `L^p(μ)` from a measurable space to a normed group and a measure `μ`: `(∫ ‖f‖^p dμ)^{1/p}` for `p < ∞`, the essential supremum of `‖f‖` for `p = ∞`, a real number (Mathlib `MeasureTheory.lpNorm f p μ`, the norm of the class of `f` in `MeasureTheory.Lp`); defined for `p ≠ 0` and `f` in `L^p(μ)` |
+| extended lebesgue norm of exponent $a$ of $b$ with respect to $c$ | $[0,\infty]$ → (α → β) → MeasureTheory.Measure α → $[0,\infty]$ | of an exponent `p` in `(0,∞]`, a map `f` from a measurable space to a normed group and a measure `μ`: `(∫ ‖f‖^p dμ)^{1/p}` for `p < ∞` and the essential supremum of `‖f‖` for `p = ∞`, an element of `[0,∞]` (Mathlib `MeasureTheory.eLpNorm f p μ`); defined for `p ≠ 0` |
+| extended lebesgue norm of real exponent $a$ of $b$ with respect to $c$ | ℝ → (α → β) → MeasureTheory.Measure α → $[0,\infty]$ | of a real exponent `q > 0`, a map `f` from a measurable space to a normed group and a measure `μ`: `(∫ ‖f‖^q dμ)^{1/q}`, an element of `[0,∞]` (Mathlib `MeasureTheory.eLpNorm' f q μ`); defined for `q > 0` |
+| essential supremum of the extended norm of $a$ with respect to $b$ | (α → β) → MeasureTheory.Measure α → $[0,\infty]$ | of a map `f` from a measurable space to a normed group and a measure `μ`: the least `c` in `[0,∞]` with `‖f(x)‖ ≤ c` for almost every `x` (Mathlib `MeasureTheory.eLpNormEssSup f μ`) |
+| extended gauge of $a$ at $b$ | (α → Prop) → α → $[0,\infty]$ | of a subset `s` of a real normed space and a point `x`: the infimum of `\|c\|` over the scalars `c` with `x ∈ c • s`, an element of `[0,∞]`, `∞` if there is none (Mathlib `egauge ℝ s x`) |
+| spectral radius of $a$ over $b$ | α → (β → Prop) → $[0,\infty]$ | of an element `a` of a normed algebra over a normed field `K` (named as the set of its elements): the supremum of `‖k‖` over the scalars `k` with `a - k` not invertible, an element of `[0,∞]` (Mathlib `spectralRadius K a`) |
+| nonnegative real value of $a$ | $[0,\infty]$ → ℝ | of an element `a` of `[0,∞]` other than `∞`: `a` as a nonnegative real number (Mathlib `ENNReal.toNNReal a`); defined for `a ≠ ∞` |
+| extended ceiling of $a$ | $[0,\infty]$ → $\mathbb{N}_\infty$ | of an element `a` of `[0,∞]`: the least extended natural number `n` with `a ≤ n` (Mathlib `ENat.ceil a`, `⌈a⌉ₑ`) |
+| extended floor of $a$ | $[0,\infty]$ → $\mathbb{N}_\infty$ | of an element `a` of `[0,∞]`: the greatest extended natural number `n` with `n ≤ a` (Mathlib `ENat.floor a`, `⌊a⌋ₑ`) |
+| lévy-prokhorov distance between $a$ and $b$ | MeasureTheory.Measure α → MeasureTheory.Measure α → $[0,\infty]$ | of two measures `μ` and `ν` on a metric space with a measurable structure: the infimum of the `r ≥ 0` with `μ(B) ≤ ν(B_r) + r` and `ν(B) ≤ μ(B_r) + r` for every measurable `B`, `B_r` its open `r`-thickening, an element of `[0,∞]` (Mathlib `MeasureTheory.levyProkhorovEDist`) |
+| extended convolution of $a$ and $b$ with respect to $c$ | (α → $[0,\infty]$) → (α → $[0,\infty]$) → MeasureTheory.Measure α → α → $[0,\infty]$ | of two maps `f` and `g` from an additive group with a measure `μ` to `[0,∞]`: the map `x ↦ ∫⁻ f(y) g(x - y) dμ(y)` into `[0,∞]` (Mathlib `MeasureTheory.lconvolution f g μ`) |
+| extended multiplicative convolution of $a$ and $b$ with respect to $c$ | (α → $[0,\infty]$) → (α → $[0,\infty]$) → MeasureTheory.Measure α → α → $[0,\infty]$ | of two maps `f` and `g` from a group with a measure `μ` to `[0,∞]`: the map `x ↦ ∫⁻ f(y) g(y⁻¹ x) dμ(y)` into `[0,∞]` (Mathlib `MeasureTheory.mlconvolution f g μ`) |
+| extended gaussian density with mean $a$ and variance $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of a mean `m`, a variance `v > 0` and a real number `x`: `exp(-(x - m)^2/(2v)) / √(2πv)` as an element of `[0,∞]` (Mathlib `ProbabilityTheory.gaussianPDF m v x`); defined for `v > 0` |
+| extended cauchy density with location $a$ and scale $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of a location `m`, a scale `γ > 0` and a real number `x`: `γ / (π (γ^2 + (x - m)^2))` as an element of `[0,∞]` (Mathlib `ProbabilityTheory.cauchyPDF m γ x`); defined for `γ > 0` |
+| extended exponential density with rate $a$ at $b$ | ℝ → ℝ → $[0,\infty]$ | of a rate `r > 0` and a real number `x`: `r exp(-r x)` for `x ≥ 0` and `0` for `x < 0`, as an element of `[0,∞]` (Mathlib `ProbabilityTheory.exponentialPDF r x`); defined for `r > 0` |
+| extended gamma density with shape $a$ and rate $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of a shape `a > 0`, a rate `r > 0` and a real number `x`: `r^a x^(a-1) exp(-r x) / Γ(a)` for `x ≥ 0` and `0` for `x < 0`, as an element of `[0,∞]` (Mathlib `ProbabilityTheory.gammaPDF a r x`); defined for `a, r > 0` |
+| extended beta density with parameters $a$ and $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of two parameters `α, β > 0` and a real number `x`: `x^(α-1) (1-x)^(β-1) / B(α, β)` for `0 < x < 1` and `0` elsewhere, as an element of `[0,∞]` (Mathlib `ProbabilityTheory.betaPDF α β x`); defined for `α, β > 0` |
+| extended pareto density with scale $a$ and shape $b$ at $c$ | ℝ → ℝ → ℝ → $[0,\infty]$ | of a scale `t > 0`, a shape `r > 0` and a real number `x`: `r t^r / x^(r+1)` for `x ≥ t` and `0` elsewhere, as an element of `[0,∞]` (Mathlib `ProbabilityTheory.paretoPDF t r x`); defined for `t, r > 0` |
+| extended uniform density of $a$ under $b$ at $c$ | (α → Prop) → MeasureTheory.Measure α → α → $[0,\infty]$ | of a set `s` of measure `μ(s)` with `0 < μ(s) < ∞` and a point `x`: `1/μ(s)` for `x ∈ s` and `0` elsewhere, an element of `[0,∞]` (Mathlib `MeasureTheory.pdf.uniformPDF s x μ`); defined for `0 < μ(s) < ∞` |
+| extended hölder norm of exponent $a$ of $b$ | ℝ → (α → β) → $[0,\infty]$ | of an exponent `r ≥ 0` and a map `f` between metric spaces: the least `C` in `[0,∞]` with `d(f(x), f(y)) ≤ C d(x, y)^r` for all `x`, `y`, `∞` if there is none (Mathlib `eHolderNorm r f`); defined for `r ≥ 0` |
+| metric measure with gauge $a$ | ($[0,\infty]$ → $[0,\infty]$) → MeasureTheory.Measure α | of a map `m` from `[0,∞]` to itself, on a Borel metric space: the measure `A ↦ lim_{r→0} inf Σ m(diam t_i)` over the countable covers of `A` by sets `t_i` of diameter at most `r`; for `m(d) = d^s` the `s`-dimensional Hausdorff measure (Mathlib `MeasureTheory.Measure.mkMetric m`) |
+| quasi-triangle constant of exponent $a$ | $[0,\infty]$ → $[0,\infty]$ | of an exponent `p` in `[0,∞]`: `2^(1/p - 1)` for `0 < p < 1` and `1` otherwise, the constant `C` of `‖f + g‖_p ≤ C (‖f‖_p + ‖g‖_p)` (Mathlib `ENNReal.LpAddConst p`) |
+| real truncation at $a$ of $b$ | $[0,\infty]$ → $[0,\infty]$ → ℝ | of an element `t` of `[0,∞]` other than `∞` and an element `x` of `[0,∞]`: `min(t, x)` as a real number (Mathlib `ENNReal.truncateToReal t x`); defined for `t ≠ ∞` |
+| oscillation of $a$ at $b$ | (α → β) → α → $[0,\infty]$ | of a map `f` from a topological space to a metric space and a point `x`: the infimum over the neighbourhoods `U` of `x` of the diameter of `f(U)`, an element of `[0,∞]` (Mathlib `oscillation f x`) |
+| oscillation of $a$ within $b$ at $c$ | (α → β) → (α → Prop) → α → $[0,\infty]$ | of a map `f` from a topological space to a metric space, a set `D` and a point `x`: the infimum over the neighbourhoods `U` of `x` of the diameter of `f(U ∩ D)`, an element of `[0,∞]` (Mathlib `oscillationWithin f D x`) |
+| conjugate exponent of $a$ | $[0,\infty]$ → $[0,\infty]$ | of an exponent `p` in `[0,∞]`: the `q` in `[0,∞]` with `1/p + 1/q = 1`, `1 + 1/(p - 1)`, with `1/0 = ∞` and `1/∞ = 0` (Mathlib `ENNReal.conjExponent p`) |
+| krull dimension of $a$ | (α → Prop) → $\mathbb{N}_\infty$ | of a nonzero commutative ring `R` (named as the set of its elements): the supremum of the lengths `n` of the chains `p_0 ⊊ p_1 ⊊ ⋯ ⊊ p_n` of prime ideals, an extended natural number (Mathlib `ringKrullDim R`); defined for a nonzero ring, where it is not `⊥` |
+| krull dimension of the order $a$ | (α → Prop) → $\mathbb{N}_\infty$ | of a nonempty preordered set `X` (named as the set of its elements): the supremum of the lengths `n` of the chains `x_0 < x_1 < ⋯ < x_n`, an extended natural number (Mathlib `Order.krullDim X`); defined for a nonempty set, where it is not `⊥` |
+| krull dimension of the space $a$ | (α → Prop) → $\mathbb{N}_\infty$ | of a nonempty topological space `X` (named as the set of its elements): the supremum of the lengths `n` of the chains `Z_0 ⊊ Z_1 ⊊ ⋯ ⊊ Z_n` of irreducible closed subsets, an extended natural number (Mathlib `topologicalKrullDim X`); defined for a nonempty space, where it is not `⊥` |
+| length of the module $a$ | (α → Prop) → $\mathbb{N}_\infty$ | of a module `M` over a ring (named as the set of its elements): the supremum of the lengths `n` of the chains `0 = M_0 ⊊ M_1 ⊊ ⋯ ⊊ M_n` of submodules, `∞` if there is no bound (Mathlib `Module.length R M`) |
+| support dimension of the module $a$ | (α → Prop) → $\mathbb{N}_\infty$ | of a nonzero module `M` over a commutative ring `R` (named as the set of its elements): the Krull dimension of its support, the prime ideals `p` with `M_p ≠ 0`, an extended natural number (Mathlib `Module.supportDim R M`); defined for a nonzero module, where it is not `⊥` |
+| extended order of vanishing of $a$ at $b$ | (α → β) → α → $\mathbb{N}_\infty$ | of a map `f` from a nontrivially normed field to a normed space over it, analytic at the point `z`: the order of the zero of `f` at `z`, the least `n` with a nonzero `n`th coefficient of the power series of `f` at `z`, `∞` where `f` vanishes near `z` (Mathlib `analyticOrderAt f z`); defined where `f` is analytic at `z` |
+| ring-theoretic order of vanishing of $a$ | α → $\mathbb{N}_\infty$ | of an element `x` of a ring `R`: the length of the module `R/xR` over `R`, an extended natural number, the order of vanishing of `x` for a one-dimensional noetherian local domain (Mathlib `Ring.ord R x`) |
+| generalized eigenspace of order $a$ of $b$ for $c$ | $\mathbb{N}_\infty$ → (α → α) → β → α → Prop | of an extended natural number `k`, a linear map `T` of a module over a commutative ring to itself and a scalar `c`: the vectors `v` with `(T - c)^j v = 0` for some natural `j ≤ k` (Mathlib `Module.End.genEigenspace T c k`, as a set); empty for a map that is not linear |
+| generalized eigenrange of order $a$ of $b$ for $c$ | $\mathbb{N}_\infty$ → (α → α) → β → α → Prop | of an extended natural number `k`, a linear map `T` of a module over a commutative ring to itself and a scalar `c`: the intersection of the ranges of `(T - c)^j` over the natural `j ≤ k` (Mathlib `Module.End.genEigenrange T c k`, as a set); empty for a map that is not linear |
+| covering number of $a$ at scale $b$ | (α → Prop) → ℝ → $\mathbb{N}_\infty$ | of a subset `A` of a metric space and a radius `ε ≥ 0`: the least number of points of `A` such that every point of `A` is at distance at most `ε` from one of them, an extended natural number (Mathlib `Metric.coveringNumber ε A`); defined for `ε ≥ 0` |
+| external covering number of $a$ at scale $b$ | (α → Prop) → ℝ → $\mathbb{N}_\infty$ | of a subset `A` of a metric space and a radius `ε ≥ 0`: the least number of points of the space such that every point of `A` is at distance at most `ε` from one of them, an extended natural number (Mathlib `Metric.externalCoveringNumber ε A`); defined for `ε ≥ 0` |
+| packing number of $a$ at scale $b$ | (α → Prop) → ℝ → $\mathbb{N}_\infty$ | of a subset `A` of a metric space and a radius `ε ≥ 0`: the greatest number of points of `A` at pairwise distances greater than `ε`, an extended natural number (Mathlib `Metric.packingNumber ε A`); defined for `ε ≥ 0` |
+| chain height of $a$ under $b$ | (α → Prop) → (α → α → Prop) → $\mathbb{N}_\infty$ | of a set `s` and a relation `r` on its type: the supremum of the lengths of the lists `x_1, …, x_n` of elements of `s` with `r x_(i+1) x_i` for each `i`, an extended natural number (Mathlib `Set.chainHeight s r`) |
+| minimal order of $a$ | (α → Prop) → $\mathbb{N}_\infty$ | of a monoid `G` (named as the set of its elements): the least order of an element of finite order other than `1`, `∞` if there is none (Mathlib `Monoid.minOrder G`) |
+| minimal additive order of $a$ | (α → Prop) → $\mathbb{N}_\infty$ | of an additive monoid `G` (named as the set of its elements): the least additive order of an element of finite order other than `0`, `∞` if there is none (Mathlib `AddMonoid.minOrder G`) |
+| graph ball of radius $a$ around $b$ in $c$ | $\mathbb{N}_\infty$ → α → SimpleGraph α → α → Prop | of an extended natural number `r`, a vertex `v` and a simple graph `G`: the vertices at distance less than `r` from `v` in `G` (Mathlib `SimpleGraph.ball v r`) |
+| extended rank of $a$ | Leanify.Types.SqMatrix β α → $\mathbb{N}_\infty$ | of a square matrix over a ring: the dimension of the span of its columns, an extended natural number (Mathlib `Matrix.eRank`) |
+| substitution of $a$ into the power series $b$ | MvPowerSeries β α → PowerSeries α → MvPowerSeries β α | of a multivariate power series `a` over a commutative ring `R`, admissible for substitution, and a power series `f` in one variable over `R`: the power series `f(a) = Σ c_n a^n` (Mathlib `PowerSeries.subst a f`); defined for an admissible `a` (its constant coefficient nilpotent) |
+| weighted order of $a$ for the weights $b$ | MvPowerSeries β α → (β → ℝ) → $\mathbb{N}_\infty$ | of a multivariate power series `f` and a weight `w(i)`, a natural number, for each variable: the least weighted degree `Σ w(i) m(i)` of a monomial `X^m` with a nonzero coefficient, `∞` for the zero series (Mathlib `MvPowerSeries.weightedOrder w f`); defined for natural weights |
+| coefficientwise image of $a$ under $b$ | MvPowerSeries β α → (α → α) → MvPowerSeries β α | of a multivariate power series `f` over a commutative ring `R` and a ring homomorphism `φ` of `R` to itself: the power series whose coefficients are the images under `φ` of those of `f` (Mathlib `MvPowerSeries.map φ f`); defined for a ring homomorphism |
+| forgetful functor of the slice category $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of the slice category `C/X`: the functor to `C` that takes an object to its source (Mathlib `Over.forget X`) |
+| forgetful functor of the coslice category $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of the coslice category `X/C`: the functor to `C` that takes an object to its target (Mathlib `Under.forget X`) |
+| postcomposition functor of $a$ from $b$ to $c$ | Leanify.Types.ArrowsOf γ → (α → Prop) → (β → Prop) → Leanify.Types.UFunctorOf α β | of a morphism `f : X → Y` of a category `C`, from `C/X` to `C/Y`: the functor that composes the morphism of an object with `f` (Mathlib `Over.map f`) |
+| precomposition functor of $a$ from $b$ to $c$ | Leanify.Types.ArrowsOf γ → (α → Prop) → (β → Prop) → Leanify.Types.UFunctorOf α β | of a morphism `f : X → Y` of a category `C`, from `Y/C` to `X/C`: the functor that composes the morphism of an object with `f` (Mathlib `Under.map f`) |
+| pullback functor of $a$ from $b$ to $c$ | Leanify.Types.ArrowsOf γ → (α → Prop) → (β → Prop) → Leanify.Types.UFunctorOf α β | of a morphism `f : X → Y` of a category `C` with pullbacks, from `C/Y` to `C/X`: the functor that takes an object to its pullback along `f` (Mathlib `Over.pullback f`) |
+| pushout functor of $a$ from $b$ to $c$ | Leanify.Types.ArrowsOf γ → (α → Prop) → (β → Prop) → Leanify.Types.UFunctorOf α β | of a morphism `f : X → Y` of a category `C` with pushouts, from `X/C` to `Y/C`: the functor that takes an object to its pushout along `f` (Mathlib `Under.pushout f`) |
+| slice functor of $a$ from $b$ to $c$ | Leanify.Types.UFunctorOf γ α3 → (α → Prop) → (β → Prop) → Leanify.Types.UFunctorOf α β | of a functor `F : C → D`, from `C/X` to `D/Y` where `F(X) = Y`: the functor that applies `F` to the objects and their morphisms (Mathlib `Over.post F`) |
+| coslice functor of $a$ from $b$ to $c$ | Leanify.Types.UFunctorOf γ α3 → (α → Prop) → (β → Prop) → Leanify.Types.UFunctorOf α β | of a functor `F : C → D`, from `X/C` to `Y/D` where `F(X) = Y`: the functor that applies `F` to the objects and their morphisms (Mathlib `Under.post F`) |
+| product functor of the slice category $a$ | (α → Prop) → Leanify.Types.UFunctorOf β α | of the slice category `C/X` of a category with binary products: the functor from `C` that takes `Y` to the projection `X × Y → X` (Mathlib `Over.star X`) |
+| coproduct functor of the coslice category $a$ | (α → Prop) → Leanify.Types.UFunctorOf β α | of the coslice category `X/C` of a category with binary coproducts: the functor from `C` that takes `Y` to the inclusion `X → X ⨿ Y` (Mathlib `Under.costar X`) |
+| class of morphisms of the slice category $a$ with underlying morphism in $b$ | (α → Prop) → (Leanify.Types.ArrowsOf β → Prop) → Leanify.Types.ArrowsOf α → Prop | of the slice category `C/X` and a class `W` of morphisms of `C`: the morphisms whose morphism of `C` is in `W` (Mathlib `MorphismProperty.over`) |
+| class of morphisms of the coslice category $a$ with underlying morphism in $b$ | (α → Prop) → (Leanify.Types.ArrowsOf β → Prop) → Leanify.Types.ArrowsOf α → Prop | of the coslice category `X/C` and a class `W` of morphisms of `C`: the morphisms whose morphism of `C` is in `W` (Mathlib `MorphismProperty.under`) |
+| source functor of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of the arrow category `Arr(C)` of a category `C`: the functor to `C` that takes an arrow to its source (Mathlib `Arrow.leftFunc`) |
+| target functor of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of the arrow category `Arr(C)` of a category `C`: the functor to `C` that takes an arrow to its target (Mathlib `Arrow.rightFunc`) |
+| pushout product of $a$ and $b$ | α → α → α | of two objects `f : X → Y`, `g : Z → W` of the arrow category of a monoidal category with pushouts: the morphism from the pushout of `f ▷ Z` and `X ◁ g` to `Y ⊗ W` induced by `Y ◁ g` and `f ▷ W`, as an object of the arrow category (Mathlib `Arrow.pushoutProduct`) |
+| underlying object of $a$ | α → β | of a subobject `P` of an object `X` of a category: the source of a monomorphism into `X` that represents it (Mathlib `Subobject.underlying.obj P`) |
+| inclusion morphism of $a$ | α → Leanify.Types.ArrowsOf β | of a subobject `P` of an object `X` of a category: the monomorphism from its underlying object into `X` (Mathlib `Subobject.arrow`) |
+| subobject of $a$ in $b$ | Leanify.Types.ArrowsOf β → (α → Prop) → α | of a monomorphism `f : A → X` of a category, in the subobjects of `X`: the subobject that it represents (Mathlib `Subobject.mk f`); defined where `f` is a monomorphism and the subobjects are those of its target |
+| kernel subobject of $a$ in $b$ | Leanify.Types.ArrowsOf β → (α → Prop) → α | of a morphism `f : X → Y` of a category with zero morphisms and kernels, in the subobjects of `X`: the subobject that its kernel represents (Mathlib `Limits.kernelSubobject f`); defined where the subobjects are those of its source |
+| image subobject of $a$ in $b$ | Leanify.Types.ArrowsOf β → (α → Prop) → α | of a morphism `f : X → Y` of a category with images, in the subobjects of `Y`: the subobject that its image represents (Mathlib `Limits.imageSubobject f`); defined where the subobjects are those of its target |
+| equalizer subobject of $a$ and $b$ in $c$ | Leanify.Types.ArrowsOf β → Leanify.Types.ArrowsOf β → (α → Prop) → α | of two parallel morphisms `f, g : X → Y` of a category with equalizers, in the subobjects of `X`: the subobject that their equalizer represents (Mathlib `Limits.equalizerSubobject f g`); defined where the subobjects are those of their source |
+| factorization of $a$ through the subobject $b$ | Leanify.Types.ArrowsOf β → α → Leanify.Types.ArrowsOf β | of a morphism `f : W → X` that factors through a subobject `P` of `X`: the morphism from `W` to the underlying object of `P` whose composite with the inclusion of `P` is `f` (Mathlib `Subobject.factorThru P f h`); defined where `f` factors through `P` |
+| inclusion of $a$ into $b$ | α → α → Leanify.Types.ArrowsOf β | of two subobjects `P ≤ Q` of an object of a category: the morphism between their underlying objects that commutes with their inclusions (Mathlib `Subobject.ofLE P Q h`); defined where `P ≤ Q` |
+| intersection of the subobjects $a$ and $b$ | α → α → α | of two subobjects of an object of a category with pullbacks: their greatest lower bound, the subobject that the pullback of their inclusions represents (Mathlib `Subobject.inf`, `P ⊓ Q`) |
+| pullback of the subobject $a$ along $b$ in $c$ | α → Leanify.Types.ArrowsOf γ → (β → Prop) → β | of a subobject `P` of `Y` along a morphism `f : X → Y` of a category with pullbacks, in the subobjects of `X`: the subobject that the pullback of its inclusion along `f` represents (Mathlib `(Subobject.pullback f).obj P`); defined where the subobjects are those of the ends of `f` |
+| image of the subobject $a$ along $b$ in $c$ | α → Leanify.Types.ArrowsOf γ → (β → Prop) → β | of a subobject `P` of `X` along a morphism `f : X → Y` of a category with images, in the subobjects of `Y`: the image of the composite of its inclusion with `f` (Mathlib `(Subobject.exists f).obj P`); defined where the subobjects are those of the ends of `f` |
+| composite of the subobject $a$ with $b$ in $c$ | α → Leanify.Types.ArrowsOf γ → (β → Prop) → β | of a subobject `P` of `X` and a monomorphism `f : X → Y` of a category, in the subobjects of `Y`: the subobject that the composite of its inclusion with `f` represents (Mathlib `(Subobject.map f).obj P`); defined where `f` is a monomorphism and the subobjects are those of its ends |
+| left section functor at $a$ into $b$ | γ → (α → Prop) → Leanify.Types.UFunctorOf β α | of an object `Z` of a category `D`, into the product category `C × D`: the functor `C ⥤ C × D`, `X ↦ (X, Z)` (Mathlib `CategoryTheory.Prod.sectL`) |
+| right section functor at $a$ into $b$ | β → (α → Prop) → Leanify.Types.UFunctorOf γ α | of an object `Z` of a category `C`, into the product category `C × D`: the functor `D ⥤ C × D`, `X ↦ (Z, X)` (Mathlib `CategoryTheory.Prod.sectR`) |
+| swap functor of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α α3 | of the product category `C × D` of two categories, into the product category `D × C`: the functor `C × D ⥤ D × C`, `(X, Y) ↦ (Y, X)` (Mathlib `CategoryTheory.Prod.swap`) |
+| uncurried evaluation functor on $a$ | (α → Prop) → Leanify.Types.UFunctorOf α α3 | of the product category `C × Fun(C, D)` of a category `C` and the category of the functors from `C` to a category `D`: the functor `C × Fun(C, D) ⥤ D`, `(X, F) ↦ F(X)` (Mathlib `CategoryTheory.evaluationUncurried`) |
+| class of functors in $a$ preserving the limit of $b$ | (α → Prop) → Leanify.Types.UFunctorOf α3 β → α → Prop | of the category `Fun(C, D)` of the functors between two categories and a diagram `K : J ⥤ C`: the functors that preserve the limit of `K` (Mathlib `CategoryTheory.ObjectProperty.preservesLimit`) |
+| class of functors in $a$ preserving limits of shape $b$ | (α → Prop) → (α3 → Prop) → α → Prop | of the category `Fun(C, D)` of the functors between two categories and a category of indices `J`: the functors that preserve the limits of the diagrams of shape `J` (Mathlib `CategoryTheory.ObjectProperty.preservesLimitsOfShape`) |
+| multiplication morphism of $a$ | Leanify.Types.VYMonoidStructuresOf α → Leanify.Types.ArrowsOf α | of a monoid structure on an object `X`: its multiplication `X ⊗ X ⟶ X` (Mathlib `CategoryTheory.MonObj.mul`) |
+| unit morphism of $a$ | Leanify.Types.VYMonoidStructuresOf α → Leanify.Types.ArrowsOf α | of a monoid structure on an object `X`: its unit `𝟙_ C ⟶ X` (Mathlib `CategoryTheory.MonObj.one`) |
+| addition morphism of $a$ | Leanify.Types.VYAdditiveMonoidStructuresOf α → Leanify.Types.ArrowsOf α | of an additive monoid structure on an object `X`: its addition `X ⊗ X ⟶ X` (Mathlib `CategoryTheory.AddMonObj.add`) |
+| zero element morphism of $a$ | Leanify.Types.VYAdditiveMonoidStructuresOf α → Leanify.Types.ArrowsOf α | of an additive monoid structure on an object `X`: its zero `𝟙_ C ⟶ X` (Mathlib `CategoryTheory.AddMonObj.zero`) |
+| comultiplication morphism of $a$ | Leanify.Types.VYComonoidStructuresOf α → Leanify.Types.ArrowsOf α | of a comonoid structure on an object `X`: its comultiplication `X ⟶ X ⊗ X` (Mathlib `CategoryTheory.ComonObj.comul`) |
+| counit morphism of $a$ | Leanify.Types.VYComonoidStructuresOf α → Leanify.Types.ArrowsOf α | of a comonoid structure on an object `X`: its counit `X ⟶ 𝟙_ C` (Mathlib `CategoryTheory.ComonObj.counit`) |
+| inversion morphism of $a$ | Leanify.Types.VYGroupStructuresOf α → Leanify.Types.ArrowsOf α | of a group structure on an object `X`: its inverse `X ⟶ X` (Mathlib `CategoryTheory.GrpObj.inv`) |
+| negation morphism of $a$ | Leanify.Types.VYAdditiveGroupStructuresOf α → Leanify.Types.ArrowsOf α | of an additive group structure on an object `X`: its negation `X ⟶ X` (Mathlib `CategoryTheory.AddGrpObj.neg`) |
+| commutator morphism of $a$ | Leanify.Types.VYGroupStructuresOf α → Leanify.Types.ArrowsOf α | of a group structure on an object `G` of a cartesian monoidal category: the morphism `G ⊗ G ⟶ G`, `(x, y) ↦ x y x⁻¹ y⁻¹` (Mathlib `CategoryTheory.GrpObj.commutator`) |
+| conjugation morphism of $a$ | Leanify.Types.VYGroupStructuresOf α → Leanify.Types.ArrowsOf α | of a group structure on an object `G` of a cartesian monoidal category: the morphism `G ⊗ G ⟶ G`, `(x, y) ↦ x y x⁻¹` (Mathlib `CategoryTheory.GrpObj.conj`) |
+| additive commutator morphism of $a$ | Leanify.Types.VYAdditiveGroupStructuresOf α → Leanify.Types.ArrowsOf α | of an additive group structure on an object `G` of a cartesian monoidal category: the morphism `G ⊗ G ⟶ G`, `(x, y) ↦ x + y - x - y` (Mathlib `CategoryTheory.AddGrpObj.addCommutator`) |
+| additive conjugation morphism of $a$ | Leanify.Types.VYAdditiveGroupStructuresOf α → Leanify.Types.ArrowsOf α | of an additive group structure on an object `G` of a cartesian monoidal category: the morphism `G ⊗ G ⟶ G`, `(x, y) ↦ x + y - x` (Mathlib `CategoryTheory.AddGrpObj.addConj`) |
+| antipode morphism of $a$ | Leanify.Types.VYHopfMonoidStructuresOf α → Leanify.Types.ArrowsOf α | of a Hopf monoid structure on an object `X` of a braided monoidal category: its antipode `X ⟶ X` (Mathlib `CategoryTheory.HopfObj.antipode`) |
+| underlying morphism of $a$ | Leanify.Types.VYStructureMorphismsOf α → Leanify.Types.ArrowsOf α | of a structure morphism of an object `X` over `S` (`OverClass X S`): the morphism `X ⟶ S` itself (Mathlib `CategoryTheory.OverClass.hom`, written `X ↘ S`) |
+| coevaluation morphism of $a$ | Leanify.Types.VYExactPairingsOf α → Leanify.Types.ArrowsOf α | of an exact pairing of two objects `X` and `Y` of a monoidal category: its coevaluation `𝟙_ C ⟶ X ⊗ Y` (Mathlib `CategoryTheory.ExactPairing.coevaluation`, the field `coevaluation'`) |
+| evaluation morphism of $a$ | Leanify.Types.VYExactPairingsOf α → Leanify.Types.ArrowsOf α | of an exact pairing of two objects `X` and `Y` of a monoidal category: its evaluation `Y ⊗ X ⟶ 𝟙_ C` (Mathlib `CategoryTheory.ExactPairing.evaluation`, the field `evaluation'`) |
+| left adjoint mate of $a$ for $b$ and $c$ | Leanify.Types.ArrowsOf α → Leanify.Types.VYLeftDualStructuresOf α → Leanify.Types.VYLeftDualStructuresOf α → Leanify.Types.ArrowsOf α | of a morphism `f : X ⟶ Y` of a monoidal category and chosen left duals of `X` and `Y`: the morphism `ᘁY ⟶ ᘁX` (Mathlib `CategoryTheory.leftAdjointMate`) |
+| right adjoint mate of $a$ for $b$ and $c$ | Leanify.Types.ArrowsOf α → Leanify.Types.VYRightDualStructuresOf α → Leanify.Types.VYRightDualStructuresOf α → Leanify.Types.ArrowsOf α | of a morphism `f : X ⟶ Y` of a monoidal category and chosen right duals of `X` and `Y`: the morphism `Yᘁ ⟶ Xᘁ` (Mathlib `CategoryTheory.rightAdjointMate`) |
+| constant coefficient of $a$ | MvPolynomial β α → α | of a multivariate polynomial: its coefficient at the multi-index `0`, the value of the polynomial when every variable is `0` (Mathlib `MvPolynomial.constantCoeff`) |
+| expansion of $a$ with exponent $b$ | MvPolynomial β α → ℝ → MvPolynomial β α | of a multivariate polynomial `p` and a natural number `n`: the polynomial obtained from `p` by replacing each variable `X_i` by `X_i^n` (Mathlib `MvPolynomial.expand n p`); defined where `n` is a natural number |
+| homogeneous component of degree $a$ of $b$ | ℝ → MvPolynomial β α → MvPolynomial β α | of a natural number `n` and a multivariate polynomial: the sum of its terms whose monomials have total degree `n` (Mathlib `MvPolynomial.homogeneousComponent n p`); defined where `n` is a natural number |
+| elementary symmetric polynomial of degree $a$ in the variables $b$ over $c$ | ℝ → (β → Prop) → (α → Prop) → MvPolynomial β α | of a natural number `n`, a finite type `X` of variables and a commutative ring `R`, named as the sets of their elements: the sum of the products of `n` distinct variables, `e_n = Σ_{\|s\| = n} Π_{i ∈ s} X_i` (Mathlib `MvPolynomial.esymm X R n`); defined where `n` is a natural number |
+| power sum polynomial of degree $a$ in the variables $b$ over $c$ | ℝ → (β → Prop) → (α → Prop) → MvPolynomial β α | of a natural number `n`, a finite type `X` of variables and a commutative ring `R`, named as the sets of their elements: `p_n = Σ_i X_i^n` (Mathlib `MvPolynomial.psum X R n`); defined where `n` is a natural number |
+| complete homogeneous symmetric polynomial of degree $a$ in the variables $b$ over $c$ | ℝ → (β → Prop) → (α → Prop) → MvPolynomial β α | of a natural number `n`, a finite type `X` of variables and a commutative ring `R`, named as the sets of their elements: the sum of all monomials of total degree `n` (Mathlib `MvPolynomial.hsymm X R n`); defined where `n` is a natural number |
+| symmetric subalgebra in the variables $a$ over $b$ | (β → Prop) → (α → Prop) → MvPolynomial β α → Prop | of a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the set of the symmetric multivariate polynomials over `R` with variables in `X`, a subalgebra (Mathlib `MvPolynomial.symmetricSubalgebra X R`) |
+| ideal of the variables $a$ over $b$ | (β → Prop) → (α → Prop) → MvPolynomial β α → Prop | of a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the ideal generated by the variables `X_i`, the polynomials with constant coefficient `0` (Mathlib `MvPolynomial.idealOfVars X R`) |
+| space of homogeneous polynomials of degree $a$ in the variables $b$ over $c$ | ℝ → (β → Prop) → (α → Prop) → MvPolynomial β α → Prop | of a natural number `n`, a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the set of the multivariate polynomials homogeneous of total degree `n`, a submodule (Mathlib `MvPolynomial.homogeneousSubmodule X R n`); defined where `n` is a natural number |
+| space of polynomials of total degree at most $a$ in the variables $b$ over $c$ | ℝ → (β → Prop) → (α → Prop) → MvPolynomial β α → Prop | of a natural number `n`, a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the set of the multivariate polynomials of total degree at most `n`, a submodule (Mathlib `MvPolynomial.restrictTotalDegree X R n`); defined where `n` is a natural number |
+| space of polynomials of degree at most $a$ in each of the variables $b$ over $c$ | ℝ → (β → Prop) → (α → Prop) → MvPolynomial β α → Prop | of a natural number `n`, a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the set of the multivariate polynomials in which each variable has degree at most `n`, a submodule (Mathlib `MvPolynomial.restrictDegree X R n`); defined where `n` is a natural number |
+| space of polynomials with degree multiset at most $a$ over $b$ | Multiset β → (α → Prop) → MvPolynomial β α → Prop | of a multiset `s` of variables and a commutative ring `R`, named as the set of its elements: the set of the multivariate polynomials whose degree multiset is at most `s`, each variable occurring with degree at most its multiplicity in `s` (Mathlib `MvPolynomial.degreesLE R X s`) |
+| space of polynomials supported on the multi-indices in $a$ over $b$ | (Leanify.Types.KNMultiIndex β → Prop) → (α → Prop) → MvPolynomial β α → Prop | of a set `S` of multi-indices on the variables and a commutative ring `R`, named as the set of its elements: the set of the multivariate polynomials whose monomials with a nonzero coefficient have their multi-index in `S` (Mathlib `MvPolynomial.restrictSupport R S`) |
+| zero locus of $a$ | (MvPolynomial β α → Prop) → (β → α) → Prop | of a set of multivariate polynomials over a field `K` with variables in `X`: the set of the points `x : X → K` at which every polynomial of the ideal it generates (so every polynomial of the set) has the value `0` (Mathlib `MvPolynomial.zeroLocus K I`, over the field of the coefficients) |
+| vanishing ideal of $a$ | ((β → α) → Prop) → MvPolynomial β α → Prop | of a set `V` of points `x : X → K` of a field `K`: the ideal of the multivariate polynomials over `K` with variables in `X` whose value at every point of `V` is `0` (Mathlib `MvPolynomial.vanishingIdeal K V`, over the field of the coefficients) |
+| indicator polynomial of the point $a$ | (β → α) → MvPolynomial β α | of a point `x : X → K` of a finite field `K`, `X` finite: the multivariate polynomial `Π_i (1 - (X_i - x_i)^{q-1})` whose value is `1` at `x` and `0` at every other point (Mathlib `MvPolynomial.indicator x`) |
+| multivariate copy of $a$ in the variable $b$ | Polynomial α → β → MvPolynomial β α | of a polynomial `q` over a commutative ring and a variable `i`: the multivariate polynomial `q(X_i)` (Mathlib `Polynomial.toMvPolynomial i q`) |
+| space of polynomials of degree at most $a$ over $b$ | ℝ → (α → Prop) → Polynomial α → Prop | of a natural number `n` and a commutative ring `R`, named as the set of its elements: the set of the polynomials over `R` of degree at most `n` (the zero polynomial included), a submodule (Mathlib `Polynomial.degreeLE R n`); defined where `n` is a natural number |
+| renaming of $a$ along $b$ | MvPolynomial α β → (α → γ) → MvPolynomial γ β | of a multivariate polynomial with variables in `X` and a map `f : X → Y`: the polynomial with variables in `Y` obtained by replacing each variable `X_i` by `X_{f(i)}` (Mathlib `MvPolynomial.rename f p`) |
+| inverse renaming of $a$ along $b$ | MvPolynomial γ β → (α → γ) → MvPolynomial α β | of a multivariate polynomial with variables in `Y` and an injective map `f : X → Y`: the polynomial with variables in `X` obtained by replacing `X_{f(i)}` by `X_i` and every variable outside the image of `f` by `0`, a left inverse of the renaming along `f` (Mathlib `MvPolynomial.killCompl`); defined where `f` is injective |
+| value of $a$ at $b$ | MvPolynomial α β → (α → γ) → γ | of a multivariate polynomial over `R` with variables in `X` and a point `x : X → S` of a commutative algebra `S` over `R`: the element of `S` it takes when each variable `X_i` is `x(i)` (Mathlib `MvPolynomial.aeval x p`) |
+| coefficientwise image of $a$ under $b$ | MvPolynomial β α → (α → γ) → MvPolynomial β γ | of a multivariate polynomial over a commutative ring `R` and a ring homomorphism `f : R → S`: the polynomial over `S` whose coefficients are the images under `f` of those of the given one (Mathlib `MvPolynomial.map f p`); defined where `f` is a ring homomorphism |
+| value of $a$ under $b$ at $c$ | MvPolynomial β α → (α → γ) → (β → γ) → γ | of a multivariate polynomial over a commutative ring `R` with variables in `X`, a ring homomorphism `f : R → S` and a point `x : X → S`: the element `Σ f(c_m) x^m` of `S`, the value at `x` of the polynomial with coefficients mapped by `f` (Mathlib `MvPolynomial.eval₂ f x p`); defined where `f` is a ring homomorphism |
+| weighted homogeneous component of degree $a$ for the weights $b$ of $c$ | γ → (α → γ) → MvPolynomial α β → MvPolynomial α β | of an element `m`, weights `w : X → M` in an additive commutative monoid and a multivariate polynomial with variables in `X`: the sum of its terms whose monomials have weighted degree `m` (Mathlib `MvPolynomial.weightedHomogeneousComponent w m p`) |
+| space of weighted homogeneous polynomials of degree $a$ for the weights $b$ over $c$ | γ → (α → γ) → (β → Prop) → MvPolynomial α β → Prop | of an element `m`, weights `w : X → M` in an additive commutative monoid and a commutative ring `R`, named as the set of its elements: the set of the multivariate polynomials over `R` with variables in `X` weighted homogeneous of degree `m`, a submodule (Mathlib `MvPolynomial.weightedHomogeneousSubmodule R w m`) |
+| meromorphic order of $a$ at $b$ | (α → β) → α → ℝ | of a map `f` from a nontrivially normed field to a normed space over it and a point `z`: the integer `n` with `f(x) = (x - z)^n g(x)` near `z` (`x ≠ z`), `g` analytic at `z` and `g(z) ≠ 0` (Mathlib `meromorphicOrderAt f z`); defined where `f` is meromorphic at `z` and does not vanish near `z` |
+| proximity function of $a$ for the value $b$ at $c$ | ($\mathbb{C}$ → α) → WithTop α → ℝ → ℝ | of a map `f` of the complex numbers into a complex normed space, a value `a` in `E ∪ {∞}` and a radius `r`: the mean over the circle of radius `r` of `log⁺ ‖f - a‖⁻¹` (of `log⁺ ‖f‖` for `a = ∞`), Nevanlinna's `m(r, a)` (Mathlib `ValueDistribution.proximity f a r`); defined where `f` is meromorphic on the complex plane |
+| logarithmic counting function of $a$ for the value $b$ at $c$ | ($\mathbb{C}$ → α) → WithTop α → ℝ → ℝ | of a map `f` of the complex numbers into a complex normed space, a value `a` in `E ∪ {∞}` and a radius `r`: `Σ n(a) log(r/\|z\|)` over the `a`-points `z` (the poles for `a = ∞`) with `0 < \|z\| ≤ r`, with multiplicity, plus `n(0) log r`, Nevanlinna's `N(r, a)` (Mathlib `ValueDistribution.logCounting f a r`, over `ℂ`); defined where `f` is meromorphic on the complex plane |
+| nevanlinna characteristic of $a$ for the value $b$ at $c$ | ($\mathbb{C}$ → α) → WithTop α → ℝ → ℝ | of a map `f` of the complex numbers into a complex normed space, a value `a` in `E ∪ {∞}` and a radius `r`: the sum `m(r, a) + N(r, a)` of the proximity and the logarithmic counting function, Nevanlinna's `T(r, a)` (Mathlib `ValueDistribution.characteristic f a r`); defined where `f` is meromorphic on the complex plane |
+| stopped value of $a$ under $b$ at $c$ | (α → β → γ) → (β → α) → β → γ | of a family `(f_i)` of maps from `X` to `Y` (a process), a map `τ : X → I` (a random time with finite values) and a point `x`: `f_{τ(x)}(x)` (Mathlib `MeasureTheory.stoppedValue`, at a stopping time that does not take the value `∞`) |
+| stopped process of $a$ under $b$ at time $c$ at $d$ | (α → β → γ) → (β → α) → α → β → γ | of a family `(f_i)` of maps from `X` to `Y` indexed by a linear order (a process), a map `τ : X → I` (a random time with finite values), an index `j` and a point `x`: `f_{min(j, τ(x))}(x)`, the process stopped at `τ` (Mathlib `MeasureTheory.stoppedProcess`, at a stopping time that does not take the value `∞`) |
+| first hitting time of $a$ in $b$ after $c$ at $d$ | (α → β → γ) → (γ → Prop) → α → β → WithTop α | of a family `(f_i)` of maps from `X` to `Y` indexed by a conditionally complete linear order (a process), a subset `B` of `Y`, an index `n` and a point `x`: the least index `j ≥ n` with `f_j(x) ∈ B`, a top-extended element of `I`, and `∞` where there is none (Mathlib `MeasureTheory.hittingAfter`) |
+| least time at which $a$ reaches $b$ at $c$ | (α → β → γ) → γ → β → WithTop α | of a family `(f_i)` of maps from `X` to a preordered set `Y` indexed by a conditionally complete linear order with a least element (a process), a level `r` and a point `x`: the least index `j` with `f_j(x) ≥ r`, a top-extended element of `I`, and `∞` where there is none (Mathlib `MeasureTheory.leastGE`) |
+| polar radius of the point with coordinates $a$ and $b$ | ℝ → ℝ → ℝ | of two real numbers `x` and `y`: the distance `√(x² + y²)` of the point `(x, y)` from the origin, the first polar coordinate (Mathlib `polarCoord`, the polar coordinates of the plane minus the closed negative half-line); defined where `x > 0` or `y ≠ 0` |
+| polar angle of the point with coordinates $a$ and $b$ | ℝ → ℝ → ℝ | of two real numbers `x` and `y`: the angle in `(-π, π)` of the point `(x, y)`, the argument of `x + iy`, the second polar coordinate (Mathlib `polarCoord`, the polar coordinates of the plane minus the closed negative half-line); defined where `x > 0` or `y ≠ 0` |
+| radial contraction of $a$ | α → α | of a point `x` of a real normed space: the point `x / √(1 + ‖x‖²)` of the open unit ball, the value at `x` of a homeomorphism of the space onto its open unit ball (Mathlib `OpenPartialHomeomorph.univUnitBall`) |
+| discrete valuation order of $a$ | α → ℝ | of a nonzero element `x` of a discrete valuation ring: the natural number `n` with `x = u ϖ^n` for a unit `u` and a uniformizer `ϖ` (Mathlib `IsDiscreteValuationRing.toWithBotNat`, which is `⊥` at `0`); defined where `x ≠ 0` |
+| extended real value of $a$ | $[0,\infty]$ → $[-\infty,\infty]$ | of an element `a` of `[0,∞]`: `a` as an extended real number (Mathlib `ENNReal.toEReal`) |
+| nonnegative extended value of $a$ | $[-\infty,\infty]$ → $[0,\infty]$ | of an extended real number `x ≥ 0`: `x` as an element of `[0,∞]` (Mathlib `EReal.toENNReal`); defined for `x ≥ 0` |
+| extended absolute value of $a$ | $[-\infty,\infty]$ → $[0,\infty]$ | of an extended real number: its absolute value, an element of `[0,∞]`, `∞` at `∞` and `-∞` (Mathlib `EReal.abs`) |
+| abscissa of absolute convergence of $a$ | (ℝ → $\mathbb{C}$) → $[-\infty,\infty]$ | of a sequence `f` of complex numbers: the infimum of the real numbers `s` at which the L-series `∑ f(n) n^{-s}` converges absolutely, `∞` if there is none, `-∞` if every `s` is one (Mathlib `LSeries.abscissaOfAbsConv`) |
+| upper exponential growth of $a$ | (ℝ → $[0,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` in `[0,∞]`: the upper limit of `log(u n)/n`, an extended real number (Mathlib `ExpGrowth.expGrowthSup`) |
+| lower exponential growth of $a$ | (ℝ → $[0,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` in `[0,∞]`: the lower limit of `log(u n)/n`, an extended real number (Mathlib `ExpGrowth.expGrowthInf`) |
+| upper linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the upper limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthSup` in `EReal`) |
+| lower linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the lower limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthInf` in `EReal`) |
+| upper topological entropy of $a$ on $b$ | (α → α) → (α → Prop) → $[-\infty,\infty]$ | of a map `T` of a uniform space to itself and a set `F`: the topological entropy of `T` restricted to `F`, the supremum over the entourages of the upper exponential growth rate of the least size of a dynamical cover of `F` (Mathlib `Dynamics.coverEntropy`) |
+| lower topological entropy of $a$ on $b$ | (α → α) → (α → Prop) → $[-\infty,\infty]$ | of a map `T` of a uniform space to itself and a set `F`: the same with the lower exponential growth rate (Mathlib `Dynamics.coverEntropyInf`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -8284,6 +8656,22 @@ maps `α → β`, between two such types (or from one into the numbers):
 | abelian group as an object of a category | `Leanify.Types.LZAddCommGrpCatOf` |  |  |
 | simplicial set | `Leanify.Types.LZSSetOf` |  |  |
 | Grothendieck topology | `Leanify.Types.LZGrothendieckTopologyOf` |  |  |
+| multivariate power series | `MvPowerSeries` |  |  |
+| slice category | `Leanify.Types.OYOverOf` |  |  |
+| coslice category | `Leanify.Types.OYUnderOf` |  |  |
+| arrow category | `Leanify.Types.OXArrowOf` |  |  |
+| poset of subobjects | `Leanify.Types.OXSubobjectOf` |  |  |
+| monoid structure | `Leanify.Types.VYMonoidStructuresOf` |  |  |
+| additive monoid structure | `Leanify.Types.VYAdditiveMonoidStructuresOf` |  |  |
+| comonoid structure | `Leanify.Types.VYComonoidStructuresOf` |  |  |
+| group structure | `Leanify.Types.VYGroupStructuresOf` |  |  |
+| additive group structure | `Leanify.Types.VYAdditiveGroupStructuresOf` |  |  |
+| bimonoid structure | `Leanify.Types.VYBimonoidStructuresOf` |  |  |
+| Hopf monoid structure | `Leanify.Types.VYHopfMonoidStructuresOf` |  |  |
+| left dual structure | `Leanify.Types.VYLeftDualStructuresOf` |  |  |
+| right dual structure | `Leanify.Types.VYRightDualStructuresOf` |  |  |
+| exact pairing | `Leanify.Types.VYExactPairingsOf` |  |  |
+| structure morphism | `Leanify.Types.VYStructureMorphismsOf` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
@@ -10368,7 +10756,6 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
 | nonnegative | $\mathrm{RV}$ | `X ≥ 0` almost surely |
-| non-negative | $\mathrm{RV}$ | `X ≥ 0` almost surely |
 | positive | $\mathrm{RV}$ | `X > 0` almost surely |
 | with values in $x$ | $\mathrm{RV}$ | `X ∈ S` almost surely |
 | integrable | $\mathrm{RV}$ | `𝔼\|X\| < ∞` (Mathlib `Integrable`) |
