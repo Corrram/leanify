@@ -7584,7 +7584,7 @@ def table24 : List (Ty × Codes × Codes × List Ty) := [
   (((.real ⟶ SP)) ⟶ .prop, w!"\\operatorname{IsAscendingCentralSeries}", w!"Leanify.Types.QBAddAscendingCentralOf", [cls 168]),  -- C0 + 2178
   (((.real ⟶ SP)) ⟶ .prop, w!"\\operatorname{IsDescendingCentralSeries}", w!"Leanify.Types.QBAddDescendingCentralOf", [cls 168]),  -- C0 + 2179
   (SP ⟶ SQ, w!"\\operatorname{inertia}", w!"Leanify.Types.QBAddSubgroupInertiaOf", [cls 24, cls 4 Q, clsOver 178 Q]),  -- C0 + 2180
-  (SQ ⟶ ((SP ⟶ .prop)), w!"\\operatorname{primesOverFinset}", w!"Leanify.Types.QBPrimesOverFinsetOf", [cls 11 Q, cls 104, clsOver 37 Q]),  -- C0 + 2181
+  (SQ ⟶ ((SP ⟶ .prop)), w!"\\operatorname{primesOverFinset}", w!"Leanify.Types.QBPrimesOverFinsetOf", [cls 11 Q, cls 11, cls 104, clsOver 37 Q]),  -- C0 + 2181
   (cls (K0 + 150) ⟶ .prop, w!"\\operatorname{QBLogOfDomOf}", w!"Leanify.Types.QBLogOfDomOf", [cls 11]),  -- C0 + 2182
   (cls (K0 + 150) ⟶ cls (K0 + 150), w!"\\operatorname{logOf}", w!"Leanify.Types.QBPowerSeriesLogOfOf", [cls 12, cls 58]),  -- C0 + 2183
   (SP ⟶ ((SP ⟶ .prop)), w!"\\operatorname{absorbing}", w!"Leanify.Types.QBFilterAbsorbingOf", [cls 39 Q, cls 24, clsOver 35 Q]),  -- C0 + 2184

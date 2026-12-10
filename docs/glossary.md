@@ -2199,6 +2199,20 @@ except a notion whose meanings take arguments of different types, which the type
 | complex-coefficient polynomial | C180 $\mathbb{C}$ | a polynomial in one variable over the complex numbers: `Let $p$ be a complex-coefficient polynomial.` (Mathlib `p : Polynomial ℂ`; the noun `complex polynomial` of the field `complex` is a polynomial function) |
 | list of natural numbers | C978 ℝ | a finite list of natural numbers, in order and with repetitions: `Let $L$ be a list of natural numbers` (Lean `List ℕ`, as a list of real numbers whose entries are natural numbers) |
 | multiset of natural numbers | C979 ℝ | a finite multiset of natural numbers: `Let $s$ be a multiset of natural numbers` (Mathlib `Multiset ℕ`, as a multiset of real numbers whose elements are natural numbers) |
+| scheme | C994 | a scheme, an object of the large category of schemes: `Let $X$ and $Y$ be schemes.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : AlgebraicGeometry.Scheme`) |
+| closed immersion | C685 C994 | of a morphism of schemes: a homeomorphism onto a closed subset, surjective on the sheaves of rings (Mathlib `AlgebraicGeometry.IsClosedImmersion`) |
+| open immersion | C685 C994 | of a morphism of schemes: an isomorphism onto an open subscheme (Mathlib `AlgebraicGeometry.IsOpenImmersion`) |
+| immersion | C685 C994 | of a morphism of schemes: a closed immersion into an open subscheme (Mathlib `AlgebraicGeometry.IsImmersion`) |
+| preimmersion | C685 C994 | of a morphism of schemes: an embedding on the points, surjective on the stalks (Mathlib `AlgebraicGeometry.IsPreimmersion`) |
+| local isomorphism | C685 C994 | of a morphism of schemes: every point of the source has an open neighbourhood on which it is an open immersion (Mathlib `AlgebraicGeometry.IsLocalIso`) |
+| object of the category of commutative rings | C995 | a commutative ring as an object of the category of commutative rings, an object of a large category: `Let $X$ and $Y$ be objects of the category of commutative rings.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : CommRingCat`) |
+| object of the category of rings | C996 | a ring as an object of the category of rings, an object of a large category: `Let $X$ and $Y$ be objects of the category of rings.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : RingCat`) |
+| object of the category of topological spaces | C997 | a topological space as an object of the category of topological spaces, an object of a large category: `Let $X$ and $Y$ be objects of the category of topological spaces.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : TopCat`) |
+| object of the category of groups | C998 | a group as an object of the category of groups, an object of a large category: `Let $X$ and $Y$ be objects of the category of groups.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : GrpCat`) |
+| object of the category of abelian groups | C999 | an abelian group, written additively, as an object of the category of abelian groups, an object of a large category: `Let $X$ and $Y$ be objects of the category of abelian groups.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : AddCommGrpCat`) |
+| simplicial set | C1000 | a simplicial set, a functor from the opposite of the simplex category to the category of types, an object of a large category: `Let $X$ and $Y$ be simplicial sets.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : SSet`) |
+| kan complex | C1000 | of a simplicial set: every horn has a filler (a fibrant object) (Mathlib `SSet.KanComplex`) |
+| quasicategory | C1000 | of a simplicial set: every inner horn has a filler (Mathlib `SSet.Quasicategory`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -2222,6 +2236,44 @@ except a notion whose meanings take arguments of different types, which the type
 | zeckendorf | C978 ℝ | of a list of natural numbers: its entries are indices `≥ 2` of non-consecutive Fibonacci numbers, decreasing, as in a Zeckendorf representation (Mathlib `List.IsZeckendorfRep`) |
 | admissible for $x$ | C978 ℝ | of a list `i_0, …, i_n` of natural numbers and a natural number `m`: `i_0 < ⋯ < i_n` and `i_k ≤ m + k` for every `k`, the normal form of a word in the degeneracies of the simplex category (Mathlib `SimplexCategoryGenRel.IsAdmissible`) |
 | half-line convolvable with $x$ at $a$ | ℝ → ℝ | of real functions `f`, `g` and a real number `x ≥ 0`: `t ↦ f(t) g(x - t)` is integrable on `[0, x]`, so that the one-sided convolution integral of `f` and `g` at `x` exists |
+| affine | C994 | of a scheme: isomorphic to the spectrum of a commutative ring (Mathlib `AlgebraicGeometry.IsAffine`) |
+| integral | C994 | of a scheme: nonempty, with integral domains as the sections over its nonempty open sets (Mathlib `AlgebraicGeometry.IsIntegral`) |
+| reduced | C994 | of a scheme: its rings of sections have no nonzero nilpotents (Mathlib `AlgebraicGeometry.IsReduced`) |
+| locally noetherian | C994 | of a scheme: the sections over its affine open sets are noetherian rings (Mathlib `AlgebraicGeometry.IsLocallyNoetherian`) |
+| noetherian | C994 | of a scheme: locally noetherian and quasi-compact (Mathlib `AlgebraicGeometry.IsNoetherian`) |
+| locally artinian | C994 | of a scheme: the sections over its affine open sets are artinian rings (Mathlib `AlgebraicGeometry.IsLocallyArtinian`) |
+| artinian | C994 | of a scheme: locally artinian and quasi-compact (Mathlib `AlgebraicGeometry.IsArtinianScheme`) |
+| quasi-affine | C994 | of a scheme: quasi-compact, and an open subscheme of an affine scheme (Mathlib `AlgebraicGeometry.Scheme.IsQuasiAffine`) |
+| separated | C994 | of a scheme: its morphism to the terminal scheme is separated (Mathlib `AlgebraicGeometry.Scheme.IsSeparated`) |
+| proper | C685 C994 | of a morphism of schemes: separated, universally closed and locally of finite type (Mathlib `AlgebraicGeometry.IsProper`) |
+| quasi-compact | C685 C994 | of a morphism of schemes: the preimage of a quasi-compact open set is quasi-compact (Mathlib `AlgebraicGeometry.QuasiCompact`) |
+| quasi-separated | C685 C994 | of a morphism of schemes: its diagonal is quasi-compact (Mathlib `AlgebraicGeometry.QuasiSeparated`) |
+| separated | C685 C994 | of a morphism of schemes: its diagonal is a closed immersion (Mathlib `AlgebraicGeometry.IsSeparated`) |
+| affine | C685 C994 | of a morphism of schemes: the preimage of an affine open set is affine (Mathlib `AlgebraicGeometry.IsAffineHom`) |
+| flat | C685 C994 | of a morphism of schemes: the maps of its stalks are flat (Mathlib `AlgebraicGeometry.Flat`) |
+| étale | C685 C994 | of a morphism of schemes: smooth of relative dimension zero (Mathlib `AlgebraicGeometry.Etale`) |
+| etale | C685 C994 | of a morphism of schemes: smooth of relative dimension zero (Mathlib `AlgebraicGeometry.Etale`) |
+| smooth | C685 C994 | of a morphism of schemes: locally a standard smooth map of rings (Mathlib `AlgebraicGeometry.Smooth`) |
+| finite | C685 C994 | of a morphism of schemes: affine, and finite on the rings of sections over affine open sets (Mathlib `AlgebraicGeometry.IsFinite`) |
+| integral | C685 C994 | of a morphism of schemes: affine, and integral on the rings of sections over affine open sets (Mathlib `AlgebraicGeometry.IsIntegralHom`) |
+| surjective | C685 C994 | of a morphism of schemes: surjective on the points (Mathlib `AlgebraicGeometry.Surjective`) |
+| dominant | C685 C994 | of a morphism of schemes: its image is dense (Mathlib `AlgebraicGeometry.IsDominant`) |
+| locally of finite type | C685 C994 | of a morphism of schemes: locally a map of finite type of rings (Mathlib `AlgebraicGeometry.LocallyOfFiniteType`) |
+| locally of finite presentation | C685 C994 | of a morphism of schemes: locally a map of finite presentation of rings (Mathlib `AlgebraicGeometry.LocallyOfFinitePresentation`) |
+| universally closed | C685 C994 | of a morphism of schemes: every base change of it is closed on the points (Mathlib `AlgebraicGeometry.UniversallyClosed`) |
+| universally open | C685 C994 | of a morphism of schemes: every base change of it is open on the points (Mathlib `AlgebraicGeometry.UniversallyOpen`) |
+| universally injective | C685 C994 | of a morphism of schemes: every base change of it is injective on the points (Mathlib `AlgebraicGeometry.UniversallyInjective`) |
+| formally unramified | C685 C994 | of a morphism of schemes: locally a formally unramified map of rings (Mathlib `AlgebraicGeometry.FormallyUnramified`) |
+| weakly étale | C685 C994 | of a morphism of schemes: flat, with a flat diagonal (Mathlib `AlgebraicGeometry.WeaklyEtale`) |
+| weakly etale | C685 C994 | of a morphism of schemes: flat, with a flat diagonal (Mathlib `AlgebraicGeometry.WeaklyEtale`) |
+| surjective on stalks | C685 C994 | of a morphism of schemes: the maps of its stalks are surjective (Mathlib `AlgebraicGeometry.SurjectiveOnStalks`) |
+| locally quasi-finite | C685 C994 | of a morphism of schemes: locally a quasi-finite map of rings (Mathlib `AlgebraicGeometry.LocallyQuasiFinite`) |
+| scheme-theoretically dominant | C685 C994 | of a morphism of schemes: the map of the structure sheaf into the direct image is injective (Mathlib `AlgebraicGeometry.IsSchemeTheoreticallyDominant`) |
+| geometrically irreducible | C685 C994 | of a morphism of schemes: its fibres over geometric points are irreducible (Mathlib `AlgebraicGeometry.GeometricallyIrreducible`) |
+| geometrically integral | C685 C994 | of a morphism of schemes: its fibres over geometric points are integral (Mathlib `AlgebraicGeometry.GeometricallyIntegral`) |
+| geometrically connected | C685 C994 | of a morphism of schemes: its fibres over geometric points are connected (Mathlib `AlgebraicGeometry.GeometricallyConnected`) |
+| geometrically reduced | C685 C994 | of a morphism of schemes: its fibres over geometric points are reduced (Mathlib `AlgebraicGeometry.GeometricallyReduced`) |
+| isomorphic to $x$ | C994 | of two schemes: there is an isomorphism of schemes between them (Mathlib `Nonempty (X ≅ Y)`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -2304,6 +2356,11 @@ except a notion whose meanings take arguments of different types, which the type
 | multinomial coefficient of the list $a$ | C978 ℝ → ℝ | of a list `l` of natural numbers: `(l_1 + ⋯ + l_k)! / (l_1! ⋯ l_k!)`; an entry that is not a natural number counts as its integer part, and as `0` where it is negative (Mathlib `List.multinomial` of the entries rounded down) |
 | bernstein approximation of order $a$ of $b$ at $c$ | ℝ → (ℝ → ℝ) → ℝ → ℝ | of an integer `n ≥ 0`, a real function `f` continuous on `[0, 1]` and a point `x` of `[0, 1]`: `∑_{k=0}^{n} f(k/n) \binom{n}{k} x^k (1-x)^{n-k}`, the value at `x` of the `n`th Bernstein polynomial approximation of `f` (Mathlib `bernsteinApproximation`); defined where `n` is an integer `≥ 0`, `f` is continuous on `[0, 1]` and `x` lies in `[0, 1]` |
 | one-sided convolution integral of $a$ and $b$ at $c$ | (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ | of real functions `f`, `g` and a real number `x ≥ 0`: `∫_0^x f(t) g(x - t) dt`, the convolution of `f` and `g` restricted to the positive half-line (Mathlib `MeasureTheory.posConvolution f g (mul ℝ ℝ) volume x`); defined where `t ↦ f(t) g(x - t)` is integrable on `[0, x]` |
+| anticlockwise arc length from $a$ to $b$ | $\mathbb{C}$ → $\mathbb{C}$ → ℝ | of two complex numbers `z` and `w` of absolute value `1`: the length of the arc of the unit circle from `z` anticlockwise to `w`, a number in `[0, 2π)` (Mathlib `Circle.angleDiff`; defined where `\|z\| = \|w\| = 1`) |
+| spectrum of $a$ | C995 → C994 | of an object of the category of commutative rings: its prime spectrum as a scheme (Mathlib `AlgebraicGeometry.Spec R`) |
+| ring of global sections of $a$ | C994 → C995 | of a scheme: the commutative ring of its sections over the whole scheme (Mathlib `AlgebraicGeometry.Scheme.Γ.obj (op X)`) |
+| morphism of spectra induced by $a$ | C685 C995 → C685 C994 | of a morphism `f : R ⟶ S` of commutative rings: the morphism `Spec S ⟶ Spec R` of schemes (Mathlib `AlgebraicGeometry.Spec.map f`) |
+| morphism of global sections induced by $a$ | C685 C994 → C685 C995 | of a morphism `f : X ⟶ Y` of schemes: the morphism of the rings of global sections from that of `Y` to that of `X` (Mathlib `Scheme.Γ.map f.op`, `f.appTop`) |
 
 A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the adjectives after them:
 
@@ -3832,6 +3889,57 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | indexed | `Leanify.Types.VZAbelianImageToKernelOf` |  |
 | indexed | `Leanify.Types.VZCokernelToAbelianCoimageOf` |  |
 | indexed | `Leanify.Types.VZImageToKernelOf` |  |
+| sigma value | `Leanify.Types.MNsigmaValueOf` |  |
+| sigma | `Leanify.Types.MNIsSigmaOf` | `Leanify.Types.MNsigma_built` |
+| functor category | `Leanify.Types.VZIsFunctorCatOf` | `Leanify.Types.vzfuncat_built` |
+| indexed | `Leanify.Types.VZFunCatMapOf` |  |
+| indexed | `Leanify.Types.VZFunCatAppOf` |  |
+| product category | `Leanify.Types.VZIsProdCatOf` | `Leanify.Types.vzprodcat_built` |
+| hom first | `Leanify.Types.VZProdHomFstOf` |  |
+| hom second | `Leanify.Types.VZProdHomSndOf` |  |
+| hom pair | `Leanify.Types.VZProdHomPairOf` |  |
+| functor prod | `Leanify.Types.VZFunctorProdOf` |  |
+| functor pair | `Leanify.Types.VZFunctorPairOf` |  |
+| built class | `Leanify.Types.LZSchemeCat` |  |
+| indexed | `Leanify.Types.LZIsProperOf` |  |
+| indexed | `Leanify.Types.LZQuasiCompactOf` |  |
+| indexed | `Leanify.Types.LZQuasiSeparatedOf` |  |
+| indexed | `Leanify.Types.LZIsSeparatedOf` |  |
+| indexed | `Leanify.Types.LZIsAffineHomOf` |  |
+| indexed | `Leanify.Types.LZFlatOf` |  |
+| indexed | `Leanify.Types.LZEtaleOf` |  |
+| indexed | `Leanify.Types.LZSmoothOf` |  |
+| indexed | `Leanify.Types.LZIsFiniteOf` |  |
+| indexed | `Leanify.Types.LZIsIntegralHomOf` |  |
+| indexed | `Leanify.Types.LZSurjectiveOf` |  |
+| indexed | `Leanify.Types.LZIsDominantOf` |  |
+| indexed | `Leanify.Types.LZIsClosedImmersionOf` |  |
+| indexed | `Leanify.Types.LZIsOpenImmersionOf` |  |
+| indexed | `Leanify.Types.LZIsImmersionOf` |  |
+| indexed | `Leanify.Types.LZIsPreimmersionOf` |  |
+| indexed | `Leanify.Types.LZLocallyOfFiniteTypeOf` |  |
+| indexed | `Leanify.Types.LZLocallyOfFinitePresentationOf` |  |
+| indexed | `Leanify.Types.LZUniversallyClosedOf` |  |
+| indexed | `Leanify.Types.LZUniversallyOpenOf` |  |
+| indexed | `Leanify.Types.LZUniversallyInjectiveOf` |  |
+| indexed | `Leanify.Types.LZFormallyUnramifiedOf` |  |
+| indexed | `Leanify.Types.LZWeaklyEtaleOf` |  |
+| indexed | `Leanify.Types.LZSurjectiveOnStalksOf` |  |
+| indexed | `Leanify.Types.LZLocallyQuasiFiniteOf` |  |
+| indexed | `Leanify.Types.LZIsLocalIsoOf` |  |
+| indexed | `Leanify.Types.LZIsSchemeTheoreticallyDominantOf` |  |
+| built class | `Leanify.Types.LZCommRingCatCat` |  |
+| built class | `Leanify.Types.LZRingCatCat` |  |
+| built class | `Leanify.Types.LZTopCatCat` |  |
+| built class | `Leanify.Types.LZGrpCatCat` |  |
+| built class | `Leanify.Types.LZAddCommGrpCatCat` |  |
+| built class | `Leanify.Types.LZSSetCat` |  |
+| indexed | `Leanify.Types.LZGeometricallyIrreducibleOf` |  |
+| indexed | `Leanify.Types.LZGeometricallyIntegralOf` |  |
+| indexed | `Leanify.Types.LZGeometricallyConnectedOf` |  |
+| indexed | `Leanify.Types.LZGeometricallyReducedOf` |  |
+| indexed | `Leanify.Types.LZSpecMapOf` |  |
+| indexed | `Leanify.Types.LZAppTopOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -4207,6 +4315,21 @@ maps `α → β`, between two such types (or from one into the numbers):
 | normed group homomorphism | α → β | of a map between seminormed groups: an additive group homomorphism with `‖f(x)‖ ≤ C ‖x‖` for some constant `C` (Mathlib `NormedAddGroupHom M N`, the bundled map with these values) |
 | ring seminorm | α → ℝ | of a real map `g` on a ring: `g(0) = 0`, `g(x + y) ≤ g(x) + g(y)`, `g(-x) = g(x)` and `g(xy) ≤ g(x) g(y)` for all `x`, `y` (Mathlib `RingSeminorm R`, the bundled seminorm with these values) |
 | additive group norm | α → ℝ | of a real map `f` on an additive abelian group: `f(0) = 0`, `f(x + y) ≤ f(x) + f(y)`, `f(-x) = f(x)` for all `x`, `y`, and `f(x) = 0` only for `x = 0` (Mathlib `AddGroupNorm R`, the bundled norm with these values) |
+| scheme | Leanify.Types.LZSchemeOf | a scheme, an object of the large category of schemes: `Let $X$ and $Y$ be schemes.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : AlgebraicGeometry.Scheme`) |
+| closed immersion | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: a homeomorphism onto a closed subset, surjective on the sheaves of rings (Mathlib `AlgebraicGeometry.IsClosedImmersion`) |
+| open immersion | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: an isomorphism onto an open subscheme (Mathlib `AlgebraicGeometry.IsOpenImmersion`) |
+| immersion | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: a closed immersion into an open subscheme (Mathlib `AlgebraicGeometry.IsImmersion`) |
+| preimmersion | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: an embedding on the points, surjective on the stalks (Mathlib `AlgebraicGeometry.IsPreimmersion`) |
+| local isomorphism | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: every point of the source has an open neighbourhood on which it is an open immersion (Mathlib `AlgebraicGeometry.IsLocalIso`) |
+| object of the category of commutative rings | Leanify.Types.LZCommRingCatOf | a commutative ring as an object of the category of commutative rings, an object of a large category: `Let $X$ and $Y$ be objects of the category of commutative rings.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : CommRingCat`) |
+| object of the category of rings | Leanify.Types.LZRingCatOf | a ring as an object of the category of rings, an object of a large category: `Let $X$ and $Y$ be objects of the category of rings.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : RingCat`) |
+| object of the category of topological spaces | Leanify.Types.LZTopCatOf | a topological space as an object of the category of topological spaces, an object of a large category: `Let $X$ and $Y$ be objects of the category of topological spaces.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : TopCat`) |
+| object of the category of groups | Leanify.Types.LZGrpCatOf | a group as an object of the category of groups, an object of a large category: `Let $X$ and $Y$ be objects of the category of groups.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : GrpCat`) |
+| object of the category of abelian groups | Leanify.Types.LZAddCommGrpCatOf | an abelian group, written additively, as an object of the category of abelian groups, an object of a large category: `Let $X$ and $Y$ be objects of the category of abelian groups.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : AddCommGrpCat`) |
+| simplicial set | Leanify.Types.LZSSetOf | a simplicial set, a functor from the opposite of the simplex category to the category of types, an object of a large category: `Let $X$ and $Y$ be simplicial sets.`; its morphisms `$f\colon X\to Y$` are those of the category (Mathlib `X : SSet`) |
+| kan complex | Leanify.Types.LZSSetOf | of a simplicial set: every horn has a filler (a fibrant object) (Mathlib `SSet.KanComplex`) |
+| quasicategory | Leanify.Types.LZSSetOf | of a simplicial set: every inner horn has a filler (Mathlib `SSet.Quasicategory`) |
+| grothendieck topology | Leanify.Types.LZGrothendieckTopologyOf α | a Grothendieck topology on a category that a sentence binds, as a variable: `Let $J$ be a Grothendieck topology on $C$` (Mathlib `J : CategoryTheory.GrothendieckTopology C`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -5475,6 +5598,69 @@ maps `α → β`, between two such types (or from one into the numbers):
 | trivially composing before $x$ | Leanify.Types.ArrowsOf α | of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms, said of `f`: the composite `g ∘ f` is the zero morphism |
 | eventually constant | ℝ → α | of a sequence `s`: there is an index `m` with `s_n = s_m` for all `n ≥ m` |
 | multiplicatively bounded | α → ℝ | of a real map `f` on a monoid: there is a constant `c` with `f(uw) ≤ c f(u) f(w)` for all `u`, `w` |
+| étale over $x$ | α → Prop | of a subset `q` of a commutative algebra `A` over a commutative ring `R`, said with `R`: `q` is a prime ideal and the localization of `A` at `q` is formally étale over `R` (Mathlib `Algebra.IsEtaleAt R q`); also `etale over` |
+| smooth over $x$ | α → Prop | of a subset `p` of a commutative algebra `A` over a commutative ring `R`, said with `R`: `p` is a prime ideal and the localization of `A` at `p` is formally smooth over `R` (Mathlib `Algebra.IsSmoothAt R p`) |
+| with the zariski main property over $x$ | α → Prop | of a subset `p` of a commutative algebra `S` over a commutative ring `R`, said with `R`: `p` is a prime ideal and some `r ∉ p` of the integral closure `S′` of `R` in `S` has `S′[1/r] = S[1/r]` (Mathlib `Algebra.ZariskisMainProperty R p`; Zariski's main property at `p`) |
+| unramified in $x$ | β → Prop | of a subset `p` of a commutative ring `R` and a commutative algebra `A` over it, said with `A`: `p` is a prime ideal and every prime ideal of `A` over `p` is unramified, the localization at it formally unramified over `R` (Mathlib `Algebra.IsUnramifiedIn A p`) |
+| with separable residue fields in $x$ | β → Prop | of a subset `p` of a commutative ring `A` and a commutative algebra `B` over it, said with `B`: `p` is a prime ideal and for every prime ideal `q` of `B` over `p` the residue field of `q` is separable over the residue field of `p` (Mathlib `Algebra.HasSeparableResidueFieldsAt A B p`) |
+| prime-cyclic over $x$ | α → Prop | of two subsets `N₂` and `N₁` of a module over a commutative ring `A`: both are submodules, `N₁ ⊆ N₂`, and `N₂/N₁` is isomorphic to `A/p` for a prime ideal `p` of `A` (Mathlib `Submodule.IsQuotientEquivQuotientPrime N₁ N₂`; false where a subset is no submodule) |
+| associated-prime to $x$ | β → Prop | of a subset `I` of a commutative ring `R` and a subset `N` of a module over `R`: `I` is an ideal, `N` a submodule, and `I` is an associated prime of `N`: a prime ideal that is the radical of `N : x` for some `x` (Mathlib `Submodule.IsAssociatedPrime N I`; `Submodule.associatedPrimes N` is the set of these `I`) |
+| oka | (α → Prop) → Prop | of a set `𝒫` of subsets of a commutative ring, said of the ideals in it: the whole ring is in it, and an ideal `I` is in it as soon as `I + (a)` and `I : (a)` are for some `a` (Mathlib `Ideal.IsOka`; an Oka family of ideals) |
+| orthogonal as a matrix | Leanify.Types.SqMatrix β α | of a square matrix over a commutative ring: its transpose is its inverse, `Aᵀ A = A Aᵀ = 1` (Mathlib `Matrix.orthogonalGroup n R`, membership) |
+| special orthogonal as a matrix | Leanify.Types.SqMatrix β α | of a square matrix over a commutative ring: orthogonal, `Aᵀ A = A Aᵀ = 1`, with determinant `1` (Mathlib `Matrix.specialOrthogonalGroup n R`, membership) |
+| self-adjoint with respect to $x$ | Leanify.Types.SqMatrix β α | of two square matrices `A` and `J` over a commutative ring: `Aᵀ J = J A`, `A` is self-adjoint for the bilinear form of `J` (Mathlib `Matrix.IsSelfAdjoint J A`, `selfAdjointMatricesSubmodule J`) |
+| pair-self-adjoint with respect to $x$ and $a$ | Leanify.Types.SqMatrix β α | of three square matrices `A`, `J` and `J₂` over a commutative ring: `Aᵀ J = J₂ A`, `(A, A)` is an adjoint pair for the bilinear forms of `J` and `J₂` (Mathlib `Matrix.IsAdjointPair J J₂ A A`, `pairSelfAdjointMatricesSubmodule J J₂`) |
+| restricted at radius $x$ | PowerSeries α | of a power series `f` over a normed ring and a real number `c`: `‖aₙ‖ \|c\|ⁿ → 0` (Mathlib `PowerSeries.IsRestricted c f`) |
+| gauss-bounded for $x$ at $a$ | PowerSeries α | of a power series `f` over a ring, a map `v` from the ring to the real numbers and a real number `c`: the numbers `v(aₙ) cⁿ` are bounded above (Mathlib `PowerSeries.HasGaussNorm v c f`) |
+| ascending central as a sequence of additive subgroups | ℝ → α → Prop | of a sequence `(Hₙ)` of subsets of an additive group: additive subgroups with `H₀ = 0` and `x + g - x - g ∈ Hₙ` for `x ∈ Hₙ₊₁` and every `g` (Mathlib `AddSubgroup.IsAscendingCentralSeries`) |
+| descending central as a sequence of additive subgroups | ℝ → α → Prop | of a sequence `(Hₙ)` of subsets of an additive group: additive subgroups with `H₀` the whole group and `x + g - x - g ∈ Hₙ₊₁` for `x ∈ Hₙ` and every `g` (Mathlib `AddSubgroup.IsDescendingCentralSeries`) |
+| approximating the identity | (α → Prop) → Prop | of a filter on a topological space with a multiplication: it is not the filter of all subsets, and `a m` tends to `m` along it for every `m` (Mathlib `Filter.IsApproximateUnit`) |
+| vertically integrable at $x$ | $\mathbb{C}$ → α | of a function from the complex numbers to a normed group and a real number `σ`: `t ↦ f(σ + i t)` is integrable on the real line (Mathlib `Complex.VerticalIntegrable f σ`) |
+| augmenting over $x$ | α → Prop | of a subset `I` of an algebra `A` over a commutative ring `R`, said with `R`: an ideal of `A` that is a complement of the image of `R` as an `R`-submodule, `A = R ⊕ I` (Mathlib `Ideal.IsAugmentation R I`) |
+| adically cauchy for $x$ | ℝ → α | of a sequence `(fₙ)` in a module over a commutative ring and an ideal `I`: `f_m - f_n ∈ I^m M` for `m ≤ n` (Mathlib `AdicCompletion.AdicCauchySequence.submodule I M`; of a set that is no ideal, of the ideal it generates) |
+| exceptional as a linear automorphism over $x$ | α → α | of a map from a vector space over a division ring `K` to itself, said with `K`: a linear automorphism `e` such that `e - 1` has rank one and is not a transvection, i.e. a dilatation (Mathlib `LinearEquiv.IsExceptional`) |
+| hecke-compatible with $x$ and $a$ | α → Prop | of three subsets `Δ`, `H₁`, `H₂` of a group: `Δ` is a submonoid, `H₁` and `H₂` subgroups contained in it, and the double cosets `H₁ g H₂` with `g ∈ Δ` are finite unions of left cosets of `H₂` (Mathlib `IsHeckeTriple Δ H₁ H₂`) |
+| affine | Leanify.Types.LZSchemeOf | of a scheme: isomorphic to the spectrum of a commutative ring (Mathlib `AlgebraicGeometry.IsAffine`) |
+| integral | Leanify.Types.LZSchemeOf | of a scheme: nonempty, with integral domains as the sections over its nonempty open sets (Mathlib `AlgebraicGeometry.IsIntegral`) |
+| reduced | Leanify.Types.LZSchemeOf | of a scheme: its rings of sections have no nonzero nilpotents (Mathlib `AlgebraicGeometry.IsReduced`) |
+| locally noetherian | Leanify.Types.LZSchemeOf | of a scheme: the sections over its affine open sets are noetherian rings (Mathlib `AlgebraicGeometry.IsLocallyNoetherian`) |
+| noetherian | Leanify.Types.LZSchemeOf | of a scheme: locally noetherian and quasi-compact (Mathlib `AlgebraicGeometry.IsNoetherian`) |
+| locally artinian | Leanify.Types.LZSchemeOf | of a scheme: the sections over its affine open sets are artinian rings (Mathlib `AlgebraicGeometry.IsLocallyArtinian`) |
+| artinian | Leanify.Types.LZSchemeOf | of a scheme: locally artinian and quasi-compact (Mathlib `AlgebraicGeometry.IsArtinianScheme`) |
+| quasi-affine | Leanify.Types.LZSchemeOf | of a scheme: quasi-compact, and an open subscheme of an affine scheme (Mathlib `AlgebraicGeometry.Scheme.IsQuasiAffine`) |
+| separated | Leanify.Types.LZSchemeOf | of a scheme: its morphism to the terminal scheme is separated (Mathlib `AlgebraicGeometry.Scheme.IsSeparated`) |
+| proper | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: separated, universally closed and locally of finite type (Mathlib `AlgebraicGeometry.IsProper`) |
+| quasi-compact | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: the preimage of a quasi-compact open set is quasi-compact (Mathlib `AlgebraicGeometry.QuasiCompact`) |
+| quasi-separated | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: its diagonal is quasi-compact (Mathlib `AlgebraicGeometry.QuasiSeparated`) |
+| separated | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: its diagonal is a closed immersion (Mathlib `AlgebraicGeometry.IsSeparated`) |
+| affine | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: the preimage of an affine open set is affine (Mathlib `AlgebraicGeometry.IsAffineHom`) |
+| flat | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: the maps of its stalks are flat (Mathlib `AlgebraicGeometry.Flat`) |
+| étale | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: smooth of relative dimension zero (Mathlib `AlgebraicGeometry.Etale`) |
+| etale | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: smooth of relative dimension zero (Mathlib `AlgebraicGeometry.Etale`) |
+| smooth | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: locally a standard smooth map of rings (Mathlib `AlgebraicGeometry.Smooth`) |
+| finite | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: affine, and finite on the rings of sections over affine open sets (Mathlib `AlgebraicGeometry.IsFinite`) |
+| integral | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: affine, and integral on the rings of sections over affine open sets (Mathlib `AlgebraicGeometry.IsIntegralHom`) |
+| surjective | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: surjective on the points (Mathlib `AlgebraicGeometry.Surjective`) |
+| dominant | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: its image is dense (Mathlib `AlgebraicGeometry.IsDominant`) |
+| locally of finite type | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: locally a map of finite type of rings (Mathlib `AlgebraicGeometry.LocallyOfFiniteType`) |
+| locally of finite presentation | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: locally a map of finite presentation of rings (Mathlib `AlgebraicGeometry.LocallyOfFinitePresentation`) |
+| universally closed | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: every base change of it is closed on the points (Mathlib `AlgebraicGeometry.UniversallyClosed`) |
+| universally open | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: every base change of it is open on the points (Mathlib `AlgebraicGeometry.UniversallyOpen`) |
+| universally injective | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: every base change of it is injective on the points (Mathlib `AlgebraicGeometry.UniversallyInjective`) |
+| formally unramified | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: locally a formally unramified map of rings (Mathlib `AlgebraicGeometry.FormallyUnramified`) |
+| weakly étale | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: flat, with a flat diagonal (Mathlib `AlgebraicGeometry.WeaklyEtale`) |
+| weakly etale | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: flat, with a flat diagonal (Mathlib `AlgebraicGeometry.WeaklyEtale`) |
+| surjective on stalks | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: the maps of its stalks are surjective (Mathlib `AlgebraicGeometry.SurjectiveOnStalks`) |
+| locally quasi-finite | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: locally a quasi-finite map of rings (Mathlib `AlgebraicGeometry.LocallyQuasiFinite`) |
+| scheme-theoretically dominant | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: the map of the structure sheaf into the direct image is injective (Mathlib `AlgebraicGeometry.IsSchemeTheoreticallyDominant`) |
+| geometrically irreducible | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: its fibres over geometric points are irreducible (Mathlib `AlgebraicGeometry.GeometricallyIrreducible`) |
+| geometrically integral | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: its fibres over geometric points are integral (Mathlib `AlgebraicGeometry.GeometricallyIntegral`) |
+| geometrically connected | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: its fibres over geometric points are connected (Mathlib `AlgebraicGeometry.GeometricallyConnected`) |
+| geometrically reduced | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism of schemes: its fibres over geometric points are reduced (Mathlib `AlgebraicGeometry.GeometricallyReduced`) |
+| isomorphic to $x$ | Leanify.Types.LZSchemeOf | of two schemes: there is an isomorphism of schemes between them (Mathlib `Nonempty (X ≅ Y)`) |
+| finer than $x$ | Leanify.Types.LZGrothendieckTopologyOf α | of two Grothendieck topologies on a category: every sieve that covers for the other covers for this one (Mathlib `K ≤ J`) |
+| coarser than $x$ | Leanify.Types.LZGrothendieckTopologyOf α | of two Grothendieck topologies on a category: every sieve that covers for this one covers for the other (Mathlib `J ≤ K`) |
+| subcanonical | Leanify.Types.LZGrothendieckTopologyOf α | of a Grothendieck topology on a category: every representable presheaf is a sheaf for it (Mathlib `CategoryTheory.GrothendieckTopology.Subcanonical`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -6955,6 +7141,54 @@ maps `α → β`, between two such types (or from one into the numbers):
 | dual basis of $a$ with respect to $b$ | (α → β) → (β → β → γ) → α → β | of a basis `v` of a vector space `V` over a field `K`, indexed by a finite index set, and a nondegenerate bilinear form `B` on `V` (a family of maps `B_x : V → K`): the basis `w` with `B_{w_i}(v_j) = 1` for `i = j` and `0` otherwise (Mathlib `LinearMap.BilinForm.dualBasis`, of the bundled basis and form with these values); defined where `v` is a basis and `B` is nondegenerate |
 | representing map of $a$ with respect to $b$ at $c$ | (α → α → β) → (α → α → β) → α → α | of bilinear forms `B`, `C` on a finite-dimensional vector space `V` (families of maps `B_x`, `C_x : V → K`), `C` nondegenerate, and a vector `x`: the value at `x` of the linear map `φ` with `C_{φ(x)}(y) = B_x(y)` for all `x`, `y` (Mathlib `LinearMap.BilinForm.symmCompOfNondegenerate B C`, of the bundled forms with these values); defined where `B` is a bilinear form and `C` is nondegenerate |
 | coordinate pairing of $a$ and $b$ with respect to $c$ | β → β → (α → β) → γ | of vectors `x`, `y` of a module over a commutative ring and a basis `v` of it: `∑_i x_i y_i`, the sum of the products of their coordinates (Mathlib `Module.Basis.toDualFlip v x y`, `Module.Basis.toDual v y x`, of the bundled basis with these values); defined where `v` is a basis |
+| ideal of leading coefficients of $a$ | (Polynomial α → Prop) → α → Prop | of a set `I` of polynomials over a ring `R`: the leading coefficients of the members of the ideal `I`, an ideal of `R`, as a set (Mathlib `Ideal.leadingCoeff I`; of a set that is no ideal, of the ideal it generates) |
+| degree-bounded leading coefficient ideal of $a$ at $b$ | (Polynomial α → Prop) → ℝ → α → Prop | of a natural number `n` and a set `I` of polynomials over a ring `R`: the coefficients of degree `n` of the members of the ideal `I` of degree at most `n`, an ideal of `R`, as a set; a number that is not a natural number counts as its integer part, and as `0` where it is negative (Mathlib `Ideal.leadingCoeffNth I n`; of a set that is no ideal, of the ideal it generates) |
+| annihilating ideal of $a$ over $b$ | α → (β → Prop) → Polynomial β → Prop | of an element `a` of an algebra `A` over a commutative ring `R`, said with `R`: the polynomials `p` over `R` with `p(a) = 0`, an ideal, as a set (Mathlib `Polynomial.annIdeal R a`) |
+| equalizing ideal of $a$ and $b$ over $c$ | α → α → (β → Prop) → β → Prop | of two elements `m`, `m′` of a module over a ring `R`, said with `R`: the scalars `r` with `r m = r m′`, an ideal, as a set (Mathlib `Module.eqIdeal R m m′`) |
+| valuative support of $a$ | (α → Prop) → α → Prop | of a commutative ring with a valuative relation: the elements valuatively equal to `0`, the support of its valuations, an ideal, as a set (Mathlib `ValuativeRel.supp R`) |
+| cocountable filter on $a$ | (α → Prop) → (α → Prop) → Prop | of a type: the filter of the subsets with a countable complement (Mathlib `Filter.cocountable`) |
+| kernel image filter of $a$ under $b$ | ((α → Prop) → Prop) → (α → β) → (β → Prop) → Prop | of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets `B` of `Y` that contain the image of the complement of `f⁻¹(B)`, the kernel images `{y \| f⁻¹({y}) ⊆ A}` of the members `A` of `F` and their supersets (Mathlib `Filter.kernMap f F`; of a set of subsets that is no filter, the filter of all subsets) |
+| haar measure normalized on $a$ | (α → Prop) → MeasureTheory.Measure α | of a compact subset `K₀` with nonempty interior of a topological group with its Borel sets: the left Haar measure that gives `K₀` the measure `1` (Mathlib `MeasureTheory.Measure.haarMeasure K₀`; defined where `K₀` is compact with nonempty interior) |
+| additive haar measure normalized on $a$ | (α → Prop) → MeasureTheory.Measure α | of a compact subset `K₀` with nonempty interior of an additive topological group with its Borel sets: the Haar measure, invariant under translations, that gives `K₀` the measure `1` (Mathlib `MeasureTheory.Measure.addHaarMeasure K₀`; defined where `K₀` is compact with nonempty interior) |
+| order-power subgroup of $a$ | (α → Prop) → α → Prop | of a nonempty subset `S` of a finite group `G`: the set `S^\|G\|` of the products of `\|G\|` elements of `S`, a subgroup (Mathlib `powCardSubgroup S`; defined where `S` is nonempty) |
+| order-multiple subgroup of $a$ | (α → Prop) → α → Prop | of a nonempty subset `S` of a finite additive group `G`: the set `\|G\| • S` of the sums of `\|G\|` elements of `S`, an additive subgroup (Mathlib `smulCardAddSubgroup S`; defined where `S` is nonempty) |
+| maximal nilpotent ideal of $a$ | (α → Prop) → α → Prop | of a Lie algebra over a commutative ring: the sum of its nilpotent ideals, as a set (Mathlib `LieAlgebra.maxNilpotentIdeal`) |
+| gauss norm of $a$ for $b$ at $c$ | PowerSeries α → (α → ℝ) → ℝ → ℝ | of a power series `f` over a ring, a map `v` from the ring to the real numbers and a real number `c`: the supremum of the numbers `v(aₙ) cⁿ` (Mathlib `PowerSeries.gaussNorm v c f`; defined where they are bounded above) |
+| formal inverse of $a$ for the unit $b$ | PowerSeries α → α → PowerSeries α | of a power series `f` over a ring and a unit `u` of the ring: the power series `g` with `g₀ = u⁻¹` and `∑_{i+j=n} fᵢ gⱼ = 0` for `n > 0`, the inverse of `f` where `f₀ = u` (Mathlib `PowerSeries.invOfUnit f u`; defined where `u` is a unit) |
+| formal inverse of the unit $a$ minus the variable | α → PowerSeries α | of a unit `u` of a ring: the power series `∑ u⁻⁽ⁿ⁺¹⁾ Xⁿ`, the inverse of `u - X` (Mathlib `PowerSeries.invUnitsSub u`; defined where `u` is a unit) |
+| bernoulli power series over $a$ | (α → Prop) → PowerSeries α | of a field of characteristic zero: the exponential generating function `∑ Bₙ Xⁿ / n!` of the Bernoulli numbers with `B₁ = -1/2`, the power series of `X / (eˣ - 1)` (Mathlib `bernoulliPowerSeries`) |
+| positive bernoulli power series over $a$ | (α → Prop) → PowerSeries α | of a field of characteristic zero: the exponential generating function `∑ B′ₙ Xⁿ / n!` of the Bernoulli numbers with `B′₁ = 1/2`, the power series of `X eˣ / (eˣ - 1)` (Mathlib `bernoulli'PowerSeries`) |
+| inertia subgroup of $a$ in $b$ | (α → Prop) → (β → Prop) → β → Prop | of an additive subgroup `N` of an additive group `M` on which a group `G` acts, said with `G`: the elements `g` of `G` with `g x - x ∈ N` for every `x` (Mathlib `AddSubgroup.inertia N G`; of a set that is no additive subgroup, of the additive subgroup it generates) |
+| finite set of primes over $a$ in $b$ | (β → Prop) → (α → Prop) → (α → Prop) → Prop | of an ideal `p` of a commutative ring `R` and a Dedekind domain `B` that is an algebra over `R`: the prime factors of the ideal `p B` of `B`, as a set of subsets (Mathlib `IsDedekindDomain.primesOverFinset p B`; of a set that is no ideal, of the ideal it generates) |
+| formal logarithm of $a$ | PowerSeries α → PowerSeries α | of a power series `f` over a field of characteristic zero whose constant coefficient is `1`: the power series `log(1 + X)` with `f - 1` put in for `X` (Mathlib `PowerSeries.logOf f`; defined where `f₀ = 1`; over a field these are the series for which the substitution is defined, `f₀ - 1` nilpotent) |
+| absorbing filter of $a$ over $b$ | (α → Prop) → (β → Prop) → (α → Prop) → Prop | of a subset `s` of a vector space over a normed field `K`, said with `K`: the filter of the subsets that absorb `s`, that contain `a s` for all scalars `a` of large norm (Mathlib `Filter.absorbing K s`) |
+| least exponent of $a$ giving $b$ | α → α → ℝ | of two elements `n` and `x` of a monoid with `x` a power of `n`: the least natural number `k` with `nᵏ = x` (Mathlib `Submonoid.log ⟨x, h⟩`; defined where `x` is a power of `n`) |
+| anticlockwise arc length from $a$ to $b$ | $\mathbb{C}$ → $\mathbb{C}$ → ℝ | of two complex numbers `z` and `w` of absolute value `1`: the length of the arc of the unit circle from `z` anticlockwise to `w`, a number in `[0, 2π)` (Mathlib `Circle.angleDiff`; defined where `\|z\| = \|w\| = 1`) |
+| primary component of $a$ for the ideal $b$ | (α → Prop) → (β → Prop) → α → Prop | of a module `M` over a commutative ring and an ideal `I`: the elements of `M` killed by a power of `I` (Mathlib `Ideal.primaryComponent M I`; of a set that is no ideal, of the ideal it generates) |
+| set of isotypic components of $a$ | (α → Prop) → (α → Prop) → Prop | of a module over a ring: its isotypic components, the sums of all simple submodules isomorphic to a given one, as a set of subsets (Mathlib `isotypicComponents R M`) |
+| regular scalars of $a$ on $b$ | (β → Prop) → (α → Prop) → β → Prop | of a module `M` over a commutative ring `R`: the scalars `r` with `r m = 0` only for `m = 0`, a submonoid of `R` (Mathlib `nonZeroSMulDivisors R M`) |
+| submonoid of inverses of $a$ | (β → Prop) → α → Prop | of a submonoid `M` of a commutative ring `R`, in a commutative algebra `S` over `R`: the elements of `S` that are inverse to the image of an element of `M` (Mathlib `IsLocalization.invSubmonoid M S`; of a set that is no submonoid, of the submonoid it generates) |
+| submonoid of $a$ with the preimage of $b$ | (β → Prop) → (α → Prop) → β → Prop | of a submonoid `M` of a commutative ring `R` and a submonoid `N` of a commutative algebra `S` over `R`: the submonoid of `R` generated by `M` and the preimage of `N`, at which the localization of `S` at `N` is a localization of `R` (Mathlib `IsLocalization.localizationLocalizationSubmodule M N`; of sets that are no submonoids, of the submonoids they generate) |
+| closed subalgebra generated by $a$ over $b$ | α → (β → Prop) → α → Prop | of an element `a` of a topological algebra over a commutative ring `R`, said with `R`: the closure of the subalgebra generated by `a` (Mathlib `Algebra.elemental R a`) |
+| closed nonunital subalgebra generated by $a$ over $b$ | α → (β → Prop) → α → Prop | of an element `a` of a topological algebra over a commutative ring `R`, said with `R`: the closure of the non-unital subalgebra generated by `a`, the closure of the polynomials in `a` without constant term (Mathlib `NonUnitalAlgebra.elemental R a`) |
+| saturation of $a$ by $b$ | (α → Prop) → (α → Prop) → α → Prop | of a subalgebra `B` of a commutative algebra over a commutative ring and a submonoid `M` contained in `B`: the elements `x` with `m x ∈ B` for some `m ∈ M`, a subalgebra (Mathlib `Subalgebra.saturation B M h`; defined where `B` is a subalgebra and `M` a submonoid contained in it) |
+| underlying element of $a$ | α → γ | of an element `z = (i, x)` of the disjoint union `⊔ A_i` of a family of subsets of a set `X`: the element `x` of `X` (Mathlib `Function.Embedding.sigmaSet`, `Set.sigmaToiUnion`, `Equiv.sigmaFiberEquiv` as functions) |
+| copy of $a$ at $b$ | γ → β → α | of an element `x` of a set `X` and an index `i` with `x ∈ A_i`, for the disjoint union `⊔ A_i` of a family of subsets of `X`: the element `(i, x)` of the disjoint union, defined where `x ∈ A_i` (Mathlib `Sigma.mk`, `Function.Embedding.sigmaMk`) |
+| copy of $a$ | γ → α | of an element `x` of a set `X` that lies in exactly one member of a family `(A_i)` of subsets of `X`, for the disjoint union `⊔ A_i`: the element `(i, x)` with the index `i` of that member, defined where there is exactly one (Mathlib `Set.unionEqSigmaOfDisjoint`, of a pairwise disjoint family) |
+| left tensoring functor of $a$ | (β → Prop) → Leanify.Types.UFunctorOf β α | of a monoidal category `C`: the functor `C ⥤ Fun(C, C)` that takes `X` to the functor `Y ↦ X ⊗ Y` (Mathlib `CategoryTheory.MonoidalCategory.tensoringLeft`) |
+| right tensoring functor of $a$ | (β → Prop) → Leanify.Types.UFunctorOf β α | of a monoidal category `C`: the functor `C ⥤ Fun(C, C)` that takes `X` to the functor `Y ↦ Y ⊗ X` (Mathlib `CategoryTheory.MonoidalCategory.tensoringRight`) |
+| left adjoint of evaluation at $a$ on $b$ | β → (α → Prop) → Leanify.Types.UFunctorOf γ α | of an object `c` of a category `C` and the category of the functors from `C` to a category `D` with coproducts: the functor `D ⥤ Fun(C, D)` left adjoint to the evaluation at `c`, `d ↦ (c' ↦ ∐_{c ⟶ c'} d)` (Mathlib `CategoryTheory.evaluationLeftAdjoint`) |
+| right adjoint of evaluation at $a$ on $b$ | β → (α → Prop) → Leanify.Types.UFunctorOf γ α | of an object `c` of a category `C` and the category of the functors from `C` to a category `D` with products: the functor `D ⥤ Fun(C, D)` right adjoint to the evaluation at `c`, `d ↦ (c' ↦ ∏_{c' ⟶ c} d)` (Mathlib `CategoryTheory.evaluationRightAdjoint`) |
+| first projection functor of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of the product category `C × D` of two categories: the functor `C × D ⥤ C` that takes a pair to its first component (Mathlib `CategoryTheory.Prod.fst`) |
+| second projection functor of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α γ | of the product category `C × D` of two categories: the functor `C × D ⥤ D` that takes a pair to its second component (Mathlib `CategoryTheory.Prod.snd`) |
+| diagonal functor of $a$ | (β → Prop) → Leanify.Types.UFunctorOf β α | of a category `C`, into its product category `C × C` with itself: the functor `C ⥤ C × C`, `X ↦ (X, X)` (Mathlib `CategoryTheory.Functor.diag`) |
+| left-associated tensor functor on $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of a monoidal category `C`, on the product category `C × (C × C)`: the functor that takes `(X, (Y, Z))` to `(X ⊗ Y) ⊗ Z` (Mathlib `CategoryTheory.MonoidalCategory.leftAssocTensor`) |
+| right-associated tensor functor on $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of a monoidal category `C`, on the product category `C × (C × C)`: the functor that takes `(X, (Y, Z))` to `X ⊗ (Y ⊗ Z)` (Mathlib `CategoryTheory.MonoidalCategory.rightAssocTensor`) |
+| spectrum of $a$ | (α → Prop) → Leanify.Types.LZSchemeOf | of a commutative ring: its prime spectrum as a scheme, `the spectrum of $R$` (Mathlib `AlgebraicGeometry.Spec (CommRingCat.of R)`) |
+| spectrum of $a$ | Leanify.Types.LZCommRingCatOf → Leanify.Types.LZSchemeOf | of an object of the category of commutative rings: its prime spectrum as a scheme (Mathlib `AlgebraicGeometry.Spec R`) |
+| ring of global sections of $a$ | Leanify.Types.LZSchemeOf → Leanify.Types.LZCommRingCatOf | of a scheme: the commutative ring of its sections over the whole scheme (Mathlib `AlgebraicGeometry.Scheme.Γ.obj (op X)`) |
+| morphism of spectra induced by $a$ | Leanify.Types.ArrowsOf Leanify.Types.LZCommRingCatOf → Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | of a morphism `f : R ⟶ S` of commutative rings: the morphism `Spec S ⟶ Spec R` of schemes (Mathlib `AlgebraicGeometry.Spec.map f`) |
+| morphism of global sections induced by $a$ | Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf → Leanify.Types.ArrowsOf Leanify.Types.LZCommRingCatOf | of a morphism `f : X ⟶ Y` of schemes: the morphism of the rings of global sections from that of `Y` to that of `X` (Mathlib `Scheme.Γ.map f.op`, `f.appTop`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -7020,6 +7254,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
 | $\circ$ | Leanify.Types.ArrowsOf α | `g\circ f` of morphisms of a category: first `f`, then `g` (Mathlib `f ≫ g`) |
 | $\operatorname{@dvd}$ | α | `a\mid b` in a monoid: `b = a c` for some `c` (Mathlib `Dvd.dvd`) |
+| $x(t)$ | α | `X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`) |
+| $x(t)$ | α | `X(g)` of an object of the category of the functors from `D` to `E` and a morphism of `D`: the morphism that the functor takes it to (Mathlib `X.map g`) |
+| $x(t)$ | Leanify.Types.ArrowsOf α | `\alpha_d`, `\alpha(d)` of a morphism of the category of the functors from `D` to `E` (a natural transformation) and an object of `D`: its component at the object (Mathlib `α.app d`) |
 | $x(t)$ | Finsupp α β | `f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`) |
 | $x(t)$ | Leanify.Types.KNMultiIndex α | `m(x)` of a multi-index and a point: its exponent there, a natural number (Mathlib `m x`) |
 | $\le$ | WithTop α | `a\le b` of two elements of a preordered type with a top adjoined (Mathlib `WithTop`, where `⊤` is above every element) |
@@ -8036,6 +8273,17 @@ maps `α → β`, between two such types (or from one into the numbers):
 | multi-index | `Leanify.Types.KNMultiIndex` |  |  |
 | multivariate polynomial | `MvPolynomial` |  |  |
 | tensor product of modules | `Leanify.Types.MNTensorOf` |  |  |
+| disjoint union of a family of subsets | `Leanify.Types.MNSigmaValOf` |  |  |
+| functor category | `Leanify.Types.VZFunctorCatOf` |  |  |
+| product category | `Leanify.Types.VZProdCatOf` |  |  |
+| scheme | `Leanify.Types.LZSchemeOf` |  |  |
+| commutative ring as an object of a category | `Leanify.Types.LZCommRingCatOf` |  |  |
+| ring as an object of a category | `Leanify.Types.LZRingCatOf` |  |  |
+| topological space as an object of a category | `Leanify.Types.LZTopCatOf` |  |  |
+| group as an object of a category | `Leanify.Types.LZGrpCatOf` |  |  |
+| abelian group as an object of a category | `Leanify.Types.LZAddCommGrpCatOf` |  |  |
+| simplicial set | `Leanify.Types.LZSSetOf` |  |  |
+| Grothendieck topology | `Leanify.Types.LZGrothendieckTopologyOf` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
