@@ -665,8 +665,17 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   | .the ty b => do
     let T ← tyExpr C ty
     let u ← getLevel T
-    let ne ← try synthInstance (mkApp (Lean.mkConst ``Nonempty [u]) T) catch _ =>
-      throwError "a description (`the …`) of an element of {T}, which may be empty"
+    -- (a type with no instance that says it has an element, a type that the article builds
+    -- (`Σ i, ↥(A i)`): it has one where a variable of the claim before the description is one.
+    -- `Nonempty` is a proposition, so the description is the same whichever element says it)
+    let ne ← try synthInstance (mkApp (Lean.mkConst ``Nonempty [u]) T) catch _ => do
+      let mut found : Option Expr := none
+      for x in ls do
+        if found.isNone then
+          if ← isDefEq (← inferType x) T then found := some x
+      match found with
+      | some x => mkAppM ``Nonempty.intro #[x]
+      | none => throwError "a description (`the …`) of an element of {T}, which may be empty"
     withVar (C.varName ls.length) T fun v => do
       let p ← mkLambdaFVars #[v] (← term C (v :: ls) b)
       pure (mkApp3 (Lean.mkConst ``Classical.epsilon [u]) T ne p)
@@ -1024,7 +1033,10 @@ where
     let ps := parts cl
     let thmOf : Tm → Codes
       | .app (.app (.constAt i _) _) _ =>
-        if C.vocab.constIncl.getD i [] == w!"domain" then C.vocab.constBuilt.getD i [] else []
+        -- (and the disjoint union of a family of subsets, `Doc.newSigma`: the statement of the
+        -- role `sigma`, of its map into the type of the elements and the family, stated as
+        -- Mathlib's `Σ i, ↥(A i)`, the domain of that map in the theorem)
+        if [w!"domain", w!"sigma"].contains (C.vocab.constIncl.getD i []) then C.vocab.constBuilt.getD i [] else []
       | _ => []
     let some k := ps.findIdx? (fun h => !(thmOf h).isEmpty) | return none
     let some (.app _ N) := ps[k]? | return none

@@ -5351,7 +5351,8 @@ def classes : List TyCon := [
   { name := w!"finitely supported function", lean := w!"Finsupp", args := [.par 1], needs := [7], pairs := true },  -- K0 + 157
   { name := w!"multi-index", lean := w!"Leanify.Types.KNMultiIndex" },  -- K0 + 158
   { name := w!"multivariate polynomial", lean := w!"MvPolynomial", args := [.par 1], needs := [143], pairs := true },  -- K0 + 159
-  { name := w!"tensor product of modules", lean := w!"Leanify.Types.MNTensorOf", args := [.par 1, .par 2, .par 3], needs := [24, 35], argNeeds := [11, 35] }  -- K0 + 160
+  { name := w!"tensor product of modules", lean := w!"Leanify.Types.MNTensorOf", args := [.par 1, .par 2, .par 3], needs := [24, 35], argNeeds := [11, 35] },  -- K0 + 160
+  { name := w!"disjoint union of a family of subsets", lean := w!"Leanify.Types.MNSigmaValOf", args := [.par 1, .par 2] }  -- K0 + 161
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7596,7 +7597,9 @@ def table25 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ SP, w!"\\operatorname{elemental}", w!"Leanify.Types.QBAlgebraElementalOf", [cls 11 Q, cls 10, clsOver 37 Q, cls 13, cls 87]),  -- C0 + 2200
   (P ⟶ SP, w!"\\operatorname{elemental}", w!"Leanify.Types.QBNonUnitalElementalOf", [cls 11 Q, cls 10, clsOver 37 Q, cls 13, cls 87]),  -- C0 + 2201
   (SP ⟶ SP ⟶ .prop, w!"\\operatorname{QBSaturationDomOf}", w!"Leanify.Types.QBSaturationDomOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2202
-  (SP ⟶ SP ⟶ SP, w!"\\operatorname{saturation}", w!"Leanify.Types.QBSubalgebraSaturationOf", [cls 11 Q, cls 11, clsOver 37 Q])]  -- C0 + 2203
+  (SP ⟶ SP ⟶ SP, w!"\\operatorname{saturation}", w!"Leanify.Types.QBSubalgebraSaturationOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2203
+  (P ⟶ .par 2, w!"\\operatorname{val}", w!"Leanify.Types.MNsigmaValueOf", [(.tapp (.tapp (.tapp (.tcon (K0 + 161)) (Q)) (.par 2)) (P))]),  -- C0 + 2204
+  ((P ⟶ .par 2) ⟶ (Q ⟶ .par 2 ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsSigma}", w!"Leanify.Types.MNIsSigmaOf", [clsOver (K0 + 95) Q, (.tapp (.tapp (.tapp (.tcon (K0 + 161)) (Q)) (.par 2)) (P))])]  -- C0 + 2205
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -7893,7 +7896,9 @@ def roles : List (Nat × Codes) := [
   (C0 + 2062, w!"tmul"),
   (C0 + 2063, w!"tensor map"),
   (C0 + 2097, w!"tensor algebra"),
-  (C0 + 2098, w!"tensor base change")
+  (C0 + 2098, w!"tensor base change"),
+  (C0 + 2204, w!"sigma value"),
+  (C0 + 2205, w!"sigma")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
@@ -7901,7 +7906,8 @@ def builtThms : List (Nat × Codes) := [
   (C0 + 999, w!"Leanify.Types.uop_built"),
   (C0 + 2061, w!"Leanify.Types.MNtensor_built"),
   (C0 + 2097, w!"Leanify.Types.MNalgTensor_built"),
-  (C0 + 2098, w!"Leanify.Types.MNbaseChange_built")
+  (C0 + 2098, w!"Leanify.Types.MNbaseChange_built"),
+  (C0 + 2205, w!"Leanify.Types.MNsigma_built")
 ]
 def kindsQN11 : List Noun := [
   kindOf phrase!"Borel real normed space" phrase!"Borel real normed spaces" [cls 26, clsR 27, cls 85, cls 158] "a real normed space with the measurable structure of its Borel sets (Mathlib `NormedAddCommGroup E`, `NormedSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
@@ -12576,6 +12582,13 @@ def notionsQB21 : List Notion := [
   { name := phrase!"saturation of $v$ by $v$", ty := SP ⟶ SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun x0 => lamT (SP) (fun x1 => app (app (lift (.constAt (C0 + 2202) [P, Q])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2203) [P, Q])) x0) x1,
     doms := [none, dom2 (SP) fun x0 x1 => app (app (lift (.constAt (C0 + 2202) [P, Q])) x0) x1],
     doc := "of a subalgebra `B` of a commutative algebra over a commutative ring and a submonoid `M` contained in `B`: the elements `x` with `m x ∈ B` for some `m ∈ M`, a subalgebra (Mathlib `Subalgebra.saturation B M h`; defined where `B` is a subalgebra and `M` a submonoid contained in it)" }]
+def notionsMN51 : List Notion := [
+  { name := phrase!"underlying element of $v$", ty := P ⟶ .par 2, value := .constAt (C0 + 2204) [P, Q, .par 2],
+    doc := "of an element `z = (i, x)` of the disjoint union `⊔ A_i` of a family of subsets of a set `X`: the element `x` of `X` (Mathlib `Function.Embedding.sigmaSet`, `Set.sigmaToiUnion`, `Equiv.sigmaFiberEquiv` as functions)" },
+  { name := phrase!"copy of $v$ at $v$", ty := .par 2 ⟶ Q ⟶ P, value := close <| lamT (.par 2) (fun _ => tt) fun x => lamT Q (fun _ => tt) fun i => theT P fun z => and (eq (app (lift (.constAt (C0 + 582) [P, Q])) z) i) (eq (app (lift (.constAt (C0 + 2204) [P, Q, .par 2])) z) x),
+    doc := "of an element `x` of a set `X` and an index `i` with `x ∈ A_i`, for the disjoint union `⊔ A_i` of a family of subsets of `X`: the element `(i, x)` of the disjoint union, defined where `x ∈ A_i` (Mathlib `Sigma.mk`, `Function.Embedding.sigmaMk`)" },
+  { name := phrase!"copy of $v$", ty := .par 2 ⟶ P, value := close <| lamT (.par 2) (fun _ => tt) fun x => theT P fun z => eq (app (lift (.constAt (C0 + 2204) [P, Q, .par 2])) z) x,
+    doc := "of an element `x` of a set `X` that lies in exactly one member of a family `(A_i)` of subsets of `X`, for the disjoint union `⊔ A_i`: the element `(i, x)` with the index `i` of that member, defined where there is exactly one (Mathlib `Set.unionEqSigmaOfDisjoint`, of a pairwise disjoint family)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13527,7 +13540,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51
 -- «SegA: notations»
 def methods : List Method := [
       { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },

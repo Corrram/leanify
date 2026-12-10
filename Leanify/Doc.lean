@@ -6520,6 +6520,61 @@ def ensureTensors (ms : List MT) (known : List BindInfo) : M (List BindInfo) := 
             if let some bi ← newTensor tr ta tb then out := out ++ [bi]
   pure out
 
+/-- The disjoint unions `$\bigsqcup_{i\in I}A_i$` of a family letter over an index letter that a
+formula writes (`Elab.sigmaParts`), the inner ones first. -/
+def sigmaNodes : Nat → MT → List (Codes × Codes)
+  | 0, _ => []
+  | f + 1, m => (mtChildren m).flatMap (sigmaNodes f) ++ (Elab.sigmaParts m).toList
+
+/-- A new type that is the disjoint union `$\bigsqcup_{i\in I}A_i$` of the family `fam` of
+subsets of the type `tx` indexed by the type `ti`: its binder, under the name `name`
+(`Elab.sigmaName`). The type has the classes that the statement of the role `sigma` asks of it
+(a family of types over `I` given as one type, `Leanify.Types.TypeFamilyOf I S`, and a map into
+`X`, the constant of the role `sigma value`), and the binder says that it is the disjoint union
+(the statement of the role `sigma`: the map `z ↦ (i, x)` of an element to its index and its
+value is injective, and its values are the pairs with `x ∈ A_i`), which the translator states
+as Mathlib's `Σ i, ↥(A i)` itself (`Translate.builtDomain`). None in a vocabulary without these
+constants. -/
+def newSigma (ti tx : Ty) (fam : Tm) (name : Codes) : M (Option BindInfo) := do
+  let some (cS, cV) ← Elab.sigmaConsts | return none
+  let V := (← get).vocab
+  let own : List Ty := (((V.constNeeds.lookup cS).getD []).filter (·.hasParAt 0)).map (Ty.instPars [.par 0, ti, tx])
+  let k ← Elab.bindType name own
+  let S := Ty.tvar k
+  -- (the entries about it are those of maps from it to the indices and to `X`, read for the
+  -- three: the index of an element, its element of `X`)
+  Elab.ensureMaps (.fn S ti)
+  Elab.ensureMaps (.fn S tx)
+  let says : List Tm := own.map fun c => Tm.inst (c.instPars [S])
+  -- (the family, a term of the scope before the binder: the predicate is applied to the type
+  -- where it is bound, so it is shifted past the type and its own argument)
+  let stmt : Tm := .app (.app (.constAt cS [S, ti, tx]) (.constAt cV [S, ti, tx])) (shift 2 0 fam)
+  pure (some ⟨name, .kind k, some (.lam (.kind k) .tt (says.foldr Tm.and stmt))⟩)
+
+/-- The binders of the disjoint unions that the formulas `ms` write and that the binders `known`
+do not have yet (`newSigma`): `$\bigsqcup_{i\in I}A_i$` of a family `(A_i)_{i\in I}` of subsets
+of a type `X` of the article over a type `I` of the article. Another family, or an index set that
+is no type of the article, binds nothing. -/
+def ensureSigmas (ms : List MT) (known : List BindInfo) : M (List BindInfo) := do
+  let nodes := (ms.flatMap (sigmaNodes 32)).eraseDups
+  if nodes.isEmpty || (← Elab.sigmaConsts).isNone then return []
+  let mut out : List BindInfo := []
+  for (a, i) in nodes do
+    let sc : Scope := ((known ++ out).map fun (b : BindInfo) => (b.name, b.ty)).reverse
+    if (← Elab.sigmaIn sc a i).isSome then continue
+    let st0 ← get
+    let r : Option (Ty × Ty × Tm) ← tryCatch (do
+        let (it, ity) ← Elab.term 100000 sc none (.id i)
+        let (ft, fty) ← Elab.term 100000 sc none (.id a)
+        match it, ity, fty with
+        | .lam (.tvar k) .tt .tt, .fn (.tvar k') .prop, .fn (.tvar ki) (.fn (.tvar kx) .prop) =>
+          pure (if k == k' && ki == k then some (.tvar k, .tvar kx, ft) else none)
+        | _, _, _ => pure none) fun _ => pure none
+    set st0
+    if let some (ti, tx, ft) := r then
+      if let some bi ← newSigma ti tx ft (Elab.sigmaName a i) then out := out ++ [bi]
+  pure out
+
 /-- The bases of the superscripts `^{\mathrm{op}}` in a formula (`C` of `C^{\mathrm{op}}`), the
 innermost first. -/
 def oppositeNodes : Nat → MT → List MT
@@ -6642,6 +6697,14 @@ def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
         (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
     let new ← ensureTensors ms (← get).envBinders
     if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
+  -- (the disjoint unions of families of subsets of the result, `$\bigsqcup_{i\in I}A_i$`)
+  if toks.any (fun (p : PTok) => p.tok == .cmd w!"bigsqcup") && (← Elab.sigmaConsts).isSome then
+    let fs := Notation.formulas (toks.length + 1) toks []
+    let ms : List MT := fs.filterMap fun (f : List PTok) =>
+      (Math.simplify (f.length + 1) f).bind fun ts =>
+        (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
+    let new ← ensureSigmas ms (← get).envBinders
+    if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
   if !(toks.any fun (p : PTok) => p.tok == .cmd w!"times") then return
   let fs := Notation.formulas (toks.length + 1) toks []
   -- (also the domain of a list of variables, `$p,q\in X\times Y$`)
@@ -6744,6 +6807,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
         -- the variables; and an opposite, `$X\in C^{\mathrm{op}}$`)
         out := out ++ (← ensureOpposites [d] (before ++ out))
         out := out ++ (← ensureTensors [d] (before ++ out))
+        out := out ++ (← ensureSigmas [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
         out := out ++ (← everyAfter (before ++ out) vs d)
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
@@ -7002,6 +7066,7 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
     -- a functor`: bound before the binder, and before a product of which it is a factor)
     out := out ++ (← ensureOpposites maths (before ++ out))
     out := out ++ (← ensureTensors maths (before ++ out))
+    out := out ++ (← ensureSigmas maths (before ++ out))
     out := out ++ (← ensureProducts maths (before ++ out))
     match b with
     | .every vs d =>

@@ -2829,6 +2829,12 @@ name = "GapDeviceQB5"
 srcDir = "tests"
 globs = ["GapDeviceQB5.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Disjoint unions of families of subsets, batch MN.
+name = "GapSigmaMN1"
+srcDir = "tests"
+globs = ["GapSigmaMN1.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

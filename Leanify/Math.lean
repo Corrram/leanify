@@ -535,7 +535,7 @@ def startsFactor : MTok → Bool
   | .cmd n => n == w!"frac" || n == w!"int" || n == w!"min" || n == w!"max" || n == w!"sup" ||
       n == w!"limsup" || n == w!"liminf" || n == w!"lVert" ||
       n == w!"inf" || n == w!"sum" || n == w!"prod" || n == w!"lim" || n == w!"binom" ||
-      n == w!"bigcap" || n == w!"bigcup" ||
+      n == w!"bigcap" || n == w!"bigcup" || n == w!"bigsqcup" ||
       n == w!"tbinom" || n == w!"dbinom" || n == w!"widehat"
       || n == w!"hat" || (!(relOf (.cmd n)).isSome && n != w!"not" && (negRel n).isNone && n != w!"mapsto" && n != w!"to" &&
         n != w!"cdot" && n != w!"qquad" && n != w!"quad" && n != w!"times" && n != w!"top" && n != w!"perp" &&
@@ -1043,6 +1043,18 @@ def run : Nat → Mode → List MTok → R
         | r => do
           let (arg, r2) ← run f (.product false) r
           some (.app (.id op) [.id w!"@S", .text w!"in", arg, .id w!"@S"], r2)
+      else if n == w!"bigsqcup" then
+        -- `\bigsqcup_{i\in I} A_i`: the disjoint union of a family over the elements of a type
+        -- of indices (`Doc.newSigma`)
+        match rest with
+        | .sym 95 :: r => do
+          let (b, r1) ← run f .group r
+          match b with
+          | .chain (.id v) [(.mem, dom)] => do
+            let (body, r2) ← run f (.product false) r1
+            some (.app (.id w!"@bigsqcup") [.id v, .text w!"in", dom, body], r2)
+          | _ => none
+        | _ => none
       else if n == w!"sup" || n == w!"inf" then
         let isSup := n == w!"sup"
         match rest with

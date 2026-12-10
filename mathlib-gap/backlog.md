@@ -1772,3 +1772,21 @@ multisets of dependent pairs (`List.NodupKeys`, `keys`); families of categories;
 - Monotone sequences in a preordered type (`$s$ is monotone` is not read of a sequence).
 - Earlier backlog items of checkpoint 3 stand (QuadraticMap.Equivalent, sesquilinear forms, forms over ordered rings,
   continuous bilinear maps as arguments, Basis.multilinearMap).
+
+# Reader capability, batch MN (2026-12-10): the disjoint union of a family of subsets
+
+`$\bigsqcup_{i\in I}A_i$` of a family `(A_i)_{i\in I}` of subsets of a set `X` binds a type of the article
+(`Doc.newSigma`, `Elab.sigmaParts`): a family of sets over `I` given as one type (`TypeFamilyOf`, batch L) with a map
+into `X` (the class `Leanify.Types.MNSigmaValOf`) and the statement `MNIsSigmaOf` (role `sigma`) that the map
+`z ↦ (i, x)` is injective with the pairs `x ∈ A_i` as its values. The translator states the claim at Mathlib's
+`Σ i, ↥(A i)` (`Translate.builtDomain`, the theorem `MNsigma_built`); a description of an element of such a type
+(`the copy of $x$`) is written with `Classical.epsilon` and the element of a variable of the claim before it
+(`Translate.term`, `.the`). Read now (tests/GapSigmaMN1): `the underlying element of $z$`
+(`Function.Embedding.sigmaSet`), `the copy of $x$ at $i$` (`Function.Embedding.sigmaMk`), `the copy of $x$`
+(`Set.unionEqSigmaOfDisjoint`). Skipped as the same function: `Set.sigmaToiUnion`, `Equiv.sigmaFiberEquiv`,
+`Set.biUnionEqSigmaOfDisjoint`.
+
+Not read (by what they need): maps and equivalences between two disjoint unions (`Sigma.map`, `Equiv.sigmaCongr*`,
+`Equiv.sigmaAssoc`, entries over two built types); `Σ` of a constant family as a product (`Equiv.sigmaEquivProd`);
+lists and multisets of dependent pairs; finitely supported maps on `Σ` (`Finsupp.curry`, `split`); orders on `Σ`
+(`Sigma.Lex`).

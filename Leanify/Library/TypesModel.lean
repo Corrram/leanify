@@ -6746,6 +6746,35 @@ noncomputable abbrev QBAlgebraElementalOf {α β : Type} [CommRing β] [Ring α]
 noncomputable abbrev QBNonUnitalElementalOf {α β : Type} [CommRing β] [Ring α] [Algebra β α] [TopologicalSpace α] [IsTopologicalRing α] (a : α) : Set α := ((NonUnitalAlgebra.elemental β a : NonUnitalSubalgebra β α) : Set α)
 abbrev QBSaturationDomOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s m : Set α) : Prop := ∃ (K : Subalgebra β α) (N : Submonoid α), (K : Set α) = s ∧ (N : Set α) = m ∧ N ≤ K.toSubmonoid
 noncomputable abbrev QBSubalgebraSaturationOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s m : Set α) : Set α := @dite _ (∃ (K : Subalgebra β α) (N : Submonoid α), (K : Set α) = s ∧ (N : Set α) = m ∧ N ≤ K.toSubmonoid) (Classical.propDecidable _) (fun h => ((h.choose.saturation h.choose_spec.choose h.choose_spec.choose_spec.2.2 : Subalgebra β α) : Set α)) (fun _ => ∅)
+/-- A type `S` with a map into a type `X`: the reading binds `$\bigsqcup_{i\in I}A_i$`, the disjoint union of a
+family of subsets of `X`, as a type of the article with this class and the class of a family of types over `I`
+(`TypeFamilyOf I S`), and the statement `MNIsSigmaOf` that the map `z ↦ (i, x)` to the index and the value is injective
+with the pairs `x ∈ A_i` as its values (`Doc.newSigma`); the translator states it as `Σ i, ↥(A i)` (`MNsigma_built`). -/
+class MNSigmaValOf (ι X S : Type) where
+  val : S → X
+/-- Mathlib's `Σ i, ↥(A i)`: the value of `⟨i, x⟩` is `x`. -/
+@[reducible] instance MNSigmaValOf.inst {ι X : Type} (A : ι → Set X) : MNSigmaValOf ι X (Σ i, ↥(A i)) := ⟨fun z => z.2.1⟩
+/-- The element of `X` of an element `⟨i, x⟩` of the disjoint union `⊔ A_i` of a family of subsets of `X`: `x`
+(Mathlib `Function.Embedding.sigmaSet`, `Set.sigmaToiUnion`, as functions). -/
+abbrev MNsigmaValueOf {S ι X : Type} [MNSigmaValOf ι X S] (z : S) : X := MNSigmaValOf.val (ι := ι) z
+/-- The type `S` with an index map into `ι` and the map `v` into `X` is the disjoint union of the family `A` of
+subsets of `X`: `z ↦ (i, v z)` is injective, and its values are the pairs with `v z ∈ A i`. -/
+def MNIsSigmaOf {S ι X : Type} [TypeFamilyOf ι S] [MNSigmaValOf ι X S] (v : S → X) (A : ι → Set X) : Prop :=
+  Function.Injective (fun z : S => (fibreIndexOf (ι := ι) z, v z)) ∧
+    ∀ (i : ι) (x : X), (∃ z : S, fibreIndexOf (ι := ι) z = i ∧ v z = x) ↔ x ∈ A i
+/-- Mathlib's `Σ i, ↥(A i)` is the disjoint union. -/
+theorem MNsigma_built {ι X : Type} (A : ι → Set X) : MNIsSigmaOf (MNsigmaValueOf (ι := ι) : (Σ i, ↥(A i)) → X) A := by
+  refine ⟨?_, fun i x => ⟨?_, fun h => ⟨⟨i, x, h⟩, rfl, rfl⟩⟩⟩
+  · rintro ⟨i, x, hx⟩ ⟨j, y, hy⟩ h
+    simp only [Prod.mk.injEq] at h
+    obtain ⟨h1, h2⟩ := h
+    change i = j at h1
+    change x = y at h2
+    subst h1; subst h2; rfl
+  · rintro ⟨⟨j, y, hy⟩, h1, h2⟩
+    change j = i at h1
+    change y = x at h2
+    subst h1; subst h2; exact hy
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

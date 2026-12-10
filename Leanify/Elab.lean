@@ -1318,6 +1318,34 @@ def oppositeOf (k : Nat) : M (Option Ty) := do
     | some (c, [a, .tvar k']) => if c == oc && k' == k then some a else none
     | _ => none)
 
+/-- The constant of the role `sigma`: the statement that a type with a map into a type `X` and
+an index map into a type `I` is the disjoint union `⊔ A_i` of a family of subsets of `X`
+(`Doc.newSigma`); and the constant of the role `sigma value`, that map. -/
+def sigmaConsts : M (Option (Nat × Nat)) := do
+  let V := (← get).vocab
+  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  pure (do some (← at_ w!"sigma", ← at_ w!"sigma value"))
+
+/-- The name of the type that `$\bigsqcup_{i\in I}A_i$` binds (`Doc.newSigma`), of the family
+`A` over the indices `I`: no letter of an article. -/
+def sigmaName (a i : Codes) : Codes := w!"\\@U" ++ a ++ w!"_{" ++ i ++ w!"}"
+
+/-- The family and the index type of `$\bigsqcup_{i\in I}A_i$`: the letters `A` and `I`, where
+the formula is the disjoint union of a family letter over its index letter. -/
+def sigmaParts (m : MT) : Option (Codes × Codes) :=
+  match m with
+  | .app (.id h) [.id v, .text tx, .id i, .sub (.id a) (.id v')] =>
+    if h == w!"@bigsqcup" && tx == w!"in" && v == v' then some (a, i) else none
+  | _ => none
+
+/-- The type that the scope (a binder of the scope, or of the result) has bound as the disjoint
+union of the family `a` over `i` (`Doc.newSigma`), by its name. -/
+def sigmaIn (sc : Scope) (a i : Codes) : M (Option Nat) := do
+  let st ← get
+  let ks : List Nat := (sc.filterMap fun ((_, t) : Local) => match t with | .kind k => some k | _ => none) ++
+    (st.envBinders.filterMap fun b => match b.ty with | .kind k => some k | _ => none)
+  pure (ks.find? fun k => ((st.tyVars[k]?).map (·.1)) == some (sigmaName a i))
+
 /-- A variable of the scope that is an element of the domain of a set of sets (`$B\in
 \mathcal{A}$` after `$f\colon\mathcal{A}\to X$`), as the set that it is: the term and the type
 of the elements of that set. -/
@@ -3462,6 +3490,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     if let some r ← productTerm (term f) sc pf m0 then return r
     -- (a tensor product of two modules, a pure tensor)
     if let some r ← tensorTerm (term f) sc pf m0 then return r
+    -- (the disjoint union of a family of subsets, `$\bigsqcup_{i\in I}A_i$`, where the scope
+    -- has bound it, `Doc.newSigma`: all of it)
+    if let some (a, i) := sigmaParts m0 then
+      if let some k ← sigmaIn sc a i then return (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
     -- `Q(\nu)` for the `Q` of `there is $Q=Q(\nu)$`
     let als : List (Codes × List Codes × MT) := (← get).aliases
     let m : MT := match m0 with
