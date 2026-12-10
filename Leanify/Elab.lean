@@ -1182,6 +1182,107 @@ def productIn (sc : Scope) (a b : Ty) : M (Option Nat) := do
     if (← pairsOf k) == some (a, b) then return some k
   return none
 
+/-- The constants of a tensor product of two modules over a commutative ring, by their roles in
+the vocabulary (`Vocab.constIncl`): the statement that a type is the tensor product (`tensor`,
+of the types `[T, R, M, N]`: the tensor product, the ring, the two modules), and the pure
+tensor `m ⊗ n` of two elements (`tmul`). -/
+def tensorConsts : M (Option (Nat × Nat)) := do
+  let V := (← get).vocab
+  let at_ (r : Codes) : Option Nat := V.constIncl.findIdx? (· == r)
+  pure (do some (← at_ w!"tensor", ← at_ w!"tmul"))
+
+/-- The class of the tensor products: the last class that the statement of the role `tensor`
+needs (`Leanify.Types.MNTensorOf R M N T`). -/
+def tensorClass : M (Option Nat) := do
+  let some (cT, _) ← tensorConsts | return none
+  let V := (← get).vocab
+  pure ((((V.constNeeds.lookup cT).getD []).getLast?).bind fun c => c.conApp.map (·.1))
+
+/-- The type number `k` that the article binds, as the tensor product of two modules
+(`Doc.newTensor`): its ring and its two factors. -/
+def tensorOf (k : Nat) : M (Option (Ty × Ty × Ty)) := do
+  let some tc ← tensorClass | return none
+  for cl in ← classesOf k do
+    if let some (c', [r, m, n, .tvar k']) := cl.conApp then
+      if c' == tc && k' == k then return some (r, m, n)
+  return none
+
+/-- The tensor product of the modules `m` and `n` over the ring `r` (over the one ring of the
+tensor products of the two that are bound, where `r` is none) that the scope has bound (a
+binder of the scope, or of the result), with its ring; none where there is none, or where
+several rings would do. -/
+def tensorIn (sc : Scope) (r : Option Ty) (m n : Ty) : M (Option (Nat × Ty)) := do
+  let ks : List Nat := (sc.filterMap fun ((_, t) : Local) => match t with | .kind k => some k | _ => none) ++
+    ((← get).envBinders.filterMap fun b => match b.ty with | .kind k => some k | _ => none)
+  let mut found : List (Nat × Ty) := []
+  for k in ks do
+    if let some (r', m', n') ← tensorOf k then
+      if m' == m && n' == n && (r.isNone || r == some r') && !found.any (·.1 == k) then
+        found := found ++ [(k, r')]
+  match found with
+  | [one] => pure (some one)
+  | _ => pure none
+
+/-- Whether the types `m` and `n` are modules over the type `r` as the tensor products of the
+vocabulary ask (the classes that the statement of the role `tensor` needs of the ring and of the
+two factors, `[T, R, M, N]`): of the ring, the ones it asks of `par 1` alone; of a factor, the
+ones it asks of `par 2` with `par 1`, or the factor is the ring itself (a commutative ring is a
+module over itself, Mathlib `Semiring.toModule`). -/
+def tensorFactorsOk (r m n : Ty) : M Bool := do
+  let some (cT, _) ← tensorConsts | return false
+  let st ← get
+  let V := st.vocab
+  let classes := st.tyVars.map (·.2)
+  let ns := (V.constNeeds.lookup cT).getD []
+  let only (c : Ty) (ks : List Nat) : Bool :=
+    (List.range 4).all fun j => !c.hasParAt j || ks.contains j
+  let ringNeeds := ns.filter fun c => c.hasParAt 1 && only c [1]
+  let factorNeeds := ns.filter fun c => c.hasParAt 2 && only c [1, 2]
+  let ringOk := ringNeeds.all fun c => V.givesClass (V.classesAt classes r) (c.instPars [.par 0, r])
+  let factorOk (f : Ty) : Bool := f == r ||
+    factorNeeds.all fun c => V.givesClass (V.classesAt classes r ++ V.classesAt classes f) (c.instPars [.par 0, r, f])
+  pure (ringOk && factorOk m && factorOk n && r.bound && m.bound && n.bound)
+
+/-- The rings over which the type `f` is a module as the tensor products ask (`tensorFactorsOk`),
+among the types that the article binds; of a ring, itself among them. -/
+def tensorRingsOf (f : Ty) : M (List Ty) := do
+  let st ← get
+  let .tvar kf := f | return []
+  let cls ← classesOf kf
+  let rs := (List.range st.tyVars.length).map Ty.tvar
+  rs.filterM fun r => do
+    if r == f then tensorFactorsOk r f f
+    else
+      -- (the rings that the classes of `f` name: a class of `f` over `r`)
+      let named := cls.any fun c => match c.conApp with
+        | some (_, [r', f']) => r' == r && f' == f
+        | _ => false
+      if named then tensorFactorsOk r f f else pure false
+
+/-- The entries of the vocabulary about tensor products (`Vocab.tensorsAt`), read where the
+tensor product `k` is bound: at `[T, R, M, N]` (the tensor product, its ring and its two
+factors), and with each tensor product `U` over the same ring bound before it, and with itself,
+at the tuples that the entries about two tensor products are written for: `[X, Y, R, M, N]`
+(`M ⊗ N` and another, `N ⊗ M`), `[X, Y, R, M, N, M']` (`M ⊗ N` and `M' ⊗ N`), `[X, Y, R, M, N,
+N']` (`M ⊗ N` and `M ⊗ N'`), `[X, Y, R, M, N, M', N']`, for the two orders of `T` and `U`. An
+entry is read where its constants find their classes (the class of each tensor product at its
+own factors), so that only the tensor products whose factors fit are tied. -/
+def ensureTensorEntries (k : Nat) : M Unit := do
+  let some tc ← tensorClass | return
+  let some (r, m, n) ← tensorOf k | return
+  let mut others : List (Nat × Ty × Ty) := []
+  for j in List.range ((← get).tyVars.length) do
+    if let some (r', m', n') ← tensorOf j then
+      if r' == r then others := others ++ [(j, m', n')]
+  let T := Ty.tvar k
+  let two (X Y mx nx my ny : Ty) : List (List Ty) :=
+    [[X, Y, r, mx, nx], [X, Y, r, mx, nx, my], [X, Y, r, mx, nx, ny], [X, Y, r, mx, nx, my, ny]]
+  let tuples : List (List Ty) := [[T, r, m, n]] ++ others.flatMap fun (j, m', n') =>
+    two T (.tvar j) m n m' n' ++ (if j == k then [] else two (.tvar j) T m' n' m n)
+  let st ← get
+  let classes := st.tyVars.map (·.2)
+  set { st with vocab := st.vocab.tensorsAt classes tc tuples.eraseDups }
+
 /-- The constants of the opposite of a category, by their roles in the vocabulary
 (`Vocab.constIncl`): the object `op X` of an object, the object `unop Y` of an object of the
 opposite, the statement that a type is the opposite (`opposite`), the morphisms `f.op` and
@@ -1331,6 +1432,8 @@ def tyName (t : Ty) : M Codes := do
     | some (92 :: 64 :: 83 :: a) => pure (w!"the subset $" ++ a ++ w!"$ as a domain")
     -- (the product of two types, `Compile.newProduct`: its name has the two)
     | some (92 :: 64 :: 80 :: a) => pure (w!"$" ++ a ++ w!"$")
+    -- (the tensor product of two modules, `Doc.newTensor`: its name has the three)
+    | some (92 :: 64 :: 84 :: a) => pure (w!"$" ++ a ++ w!"$")
     | some nm => pure (w!"$" ++ nm ++ w!"$")
     | none => pure w!"this type"
   | _ => pure w!"this type"
@@ -1360,6 +1463,7 @@ def kindName (t : Ty) : M Codes := do
     match ((← get).tyVars[n]?).map (·.1) with
     | some (92 :: 64 :: 83 :: a) => pure (w!"an element of the subset $" ++ a ++ w!"$ as a domain")
     | some (92 :: 64 :: 80 :: a) => pure (w!"an element of $" ++ a ++ w!"$")
+    | some (92 :: 64 :: 84 :: a) => pure (w!"an element of $" ++ a ++ w!"$")
     | some nm => pure (w!"an element of $" ++ nm ++ w!"$")
     | none => pure w!"an element of a type of the article"
   | .kind _ => pure w!"a type of the article"
@@ -3296,6 +3400,58 @@ def oppositeTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : P
   set st0
   return none
 
+/-- `$M\otimes_R N$` and `$m\otimes n$`, read by `T`, where the scope has bound the tensor
+product (`Doc.newTensor`): of two modules, all of the tensor product (a domain, `$t\in
+M\otimes_R N$`); of two elements, their pure tensor (the constant of the role `tmul`, Mathlib
+`m ⊗ₜ[R] n`); of two linear maps, their tensor product (the constant of the role `tensor map`, Mathlib
+`TensorProduct.map f g`). Without the subscript, the tensor product of the two over the one ring over
+which the scope has bound one. `none` for any other formula. -/
+def tensorTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  let .app (.id h) args := m | return none
+  if h != w!"\\otimes" then return none
+  let some (_, cM) ← tensorConsts | return none
+  let (a, b, r?) ← match args with
+    | [a, b] => pure (a, b, none)
+    | [a, b, r] => pure (a, b, some r)
+    | _ => return none
+  let st0 ← get
+  let r ← tryCatch (do
+      -- (the ring of the subscript: a type of the article, all of it)
+      let rt? : Option (Option Ty) ← match r? with
+        | some r => do
+          let (rtm, rty) ← T sc pf r
+          match rtm, rty with
+          | .lam (.tvar k) .tt .tt, .fn (.tvar k') .prop => pure (if k == k' then some (some (Ty.tvar k)) else none)
+          | _, _ => pure none
+        | none => pure (some none)
+      let some rt := rt? | return none
+      let (at_, aty) ← T sc pf a
+      let (bt, bty) ← T sc pf b
+      match at_, aty, bt, bty with
+      -- (two modules: all of their tensor product)
+      | .lam (.tvar ka) .tt .tt, .fn (.tvar ka') .prop, .lam (.tvar kb) .tt .tt, .fn (.tvar kb') .prop =>
+        if ka != ka' || kb != kb' then return none
+        let some (k, _) ← tensorIn sc rt (.tvar ka) (.tvar kb) | return none
+        pure (some (Tm.lam (.tvar k) .tt .tt, Ty.fn (.tvar k) .prop))
+      -- (two elements: their pure tensor)
+      | _, .tvar ka, _, .tvar kb =>
+        let some (k, tr) ← tensorIn sc rt (.tvar ka) (.tvar kb) | return none
+        pure (some (Tm.app (.app (.constAt cM [.tvar k, tr, .tvar ka, .tvar kb]) at_) bt, Ty.tvar k))
+      -- (two maps `f\colon M\to M'`, `g\colon N\to N'`: their tensor product, the map from `M ⊗ N` to
+      -- `M' ⊗ N'` of the constant of the role `tensor map`, where both tensor products are bound)
+      | _, .fn (.tvar ka) (.tvar ka'), _, .fn (.tvar kb) (.tvar kb') =>
+        let some cMap := (← get).vocab.constIncl.findIdx? (· == w!"tensor map") | return none
+        let some (kx, tr) ← tensorIn sc rt (.tvar ka) (.tvar kb) | return none
+        let some (ky, _) ← tensorIn sc (some tr) (.tvar ka') (.tvar kb') | return none
+        -- (with the domains of the notion of the constant: the maps are linear, which the claim
+        -- asks where it is made; without such a notion nothing is read)
+        let v : Tm := .constAt cMap [.tvar kx, .tvar ky, tr, .tvar ka, .tvar kb, .tvar ka', .tvar kb']
+        let some n := (← get).vocab.notions.find? (·.value == v) | return none
+        pure (some (← applyAll n.value n.ty n.doms [(at_, aty), (bt, bty)]))
+      | _, _, _, _ => pure none) fun _ => pure none
+  if r.isNone then set st0
+  pure r
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 /-- Elaborate a formula. Fuel bounds the recursion (kernel-reducible). -/
@@ -3304,6 +3460,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
   | f + 1, sc, pf, m0 => do
     -- (a product of two types of the article, a pair, a component)
     if let some r ← productTerm (term f) sc pf m0 then return r
+    -- (a tensor product of two modules, a pure tensor)
+    if let some r ← tensorTerm (term f) sc pf m0 then return r
     -- `Q(\nu)` for the `Q` of `there is $Q=Q(\nu)$`
     let als : List (Codes × List Codes × MT) := (← get).aliases
     let m : MT := match m0 with
@@ -4233,6 +4391,17 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             let ok ← tryCatch (do let _ ← applyAll n.value n.ty n.doms ts; pure true) fun _ => pure false
             set st0
             pure ok
+          -- (of several, not one whose type has a tensor product that an earlier result
+          -- built and that this sentence does not bind, `Doc.newTensor`: `the left inclusion of
+          -- $a$` with `A\otimes_R B` here and `A\otimes_R A` in a result before)
+          let fits ← if fits.length < 2 then pure fits else do
+            let st1 ← get
+            let inScope : List Nat := (sc.filterMap fun ((_, t) : Local) => match t with | .kind k => some k | _ => none) ++
+              (st1.envBinders.filterMap fun b => match b.ty with | .kind k => some k | _ => none)
+            let stale (k : Nat) : Bool := !inScope.contains k &&
+              (match (st1.tyVars[k]?).map (·.1) with | some (92 :: 64 :: 84 :: _) => true | _ => false)
+            let kept := fits.filter fun n => !(n.ty.tvars.any stale)
+            pure (if kept.isEmpty then fits else kept)
           let words := (pat.filterMap id).intersperse [32]
           match fits with
           | [n] => return (← applyAll n.value n.ty n.doms ts)

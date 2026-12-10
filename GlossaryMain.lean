@@ -267,9 +267,20 @@ def modelsFile : List String :=
           -- (of a class that names two other types, `SlashAction γ β α`: what it asks of the other
           -- types is said of the second as well, and a class over another type that it asks,
           -- `TypeFamilyOf β γ`, is said of the second over the first)
-          (if n < 2 then "" else
+          (if n < 2 then "" else if n == 2 then
             " ".intercalate (c.argNeeds.filterMap fun g => (V.tycons[g]?).map fun x =>
-              if x.args == [.par 1] then "[" ++ Codes.toString x.lean ++ " β γ]" else "[" ++ Codes.toString x.lean ++ " γ]") ++ " ")
+              if x.args == [.par 1] then "[" ++ Codes.toString x.lean ++ " β γ]" else "[" ++ Codes.toString x.lean ++ " γ]") ++ " "
+          -- (of a class that names three or more, the ring and two modules of `MNTensorOf β γ α3 α`:
+          -- the first has the classes that it asks without another type, each other one the
+          -- classes over the first, with what they need, `[AddCommGroup γ] [Module β γ]`)
+          else
+            " ".intercalate ((List.range (n - 1)).flatMap fun j =>
+              let y := leanTy V (.par (j + 2))
+              c.argNeeds.filterMap fun g => (V.tycons[g]?).bind fun x =>
+                if x.args == [.par 1] then
+                  some (" ".intercalate ((x.needs.filterMap fun h => (V.tycons[h]?).map fun z =>
+                    "[" ++ Codes.toString z.lean ++ " " ++ y ++ "]") ++ ["[" ++ Codes.toString x.lean ++ " β " ++ y ++ "]"]))
+                else none) ++ " ")
         else ""
       -- (what it needs, with what that needs: `Module.Finite β α` needs `Module β α`, which
       -- needs `AddCommGroup α`)

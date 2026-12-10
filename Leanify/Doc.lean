@@ -6406,6 +6406,98 @@ def ensureProducts (ms : List MT) (known : List BindInfo) : M (List BindInfo) :=
           if let some bi ← newProduct ta tb then out := out ++ [bi]
   pure out
 
+/-- The tensor products `$M\otimes_R N$` and the pure tensors `$m\otimes n$` that a formula
+writes, each as its two sides and the ring of its subscript (where it is written), the inner
+ones first. -/
+def tensorNodes : Nat → MT → List (MT × MT × Option MT)
+  | 0, _ => []
+  | f + 1, m =>
+    let inner := (mtChildren m).flatMap (tensorNodes f)
+    match m with
+    | .app (.id t) [a, b] => if t == w!"\\otimes" then inner ++ [(a, b, none)] else inner
+    | .app (.id t) [a, b, r] => if t == w!"\\otimes" then inner ++ [(a, b, some r)] else inner
+    | _ => inner
+
+/-- A new type that is the tensor product of the modules `tm` and `tn` over the commutative ring
+`tr` (`$M\otimes_R N$`): its binder. The type has the structures that the statement of the role
+`tensor` asks of it (an additive group, a module over `tr`) and the class of the tensor products
+at the three (`Leanify.Types.MNTensorOf R M N T`: linear maps to and from Mathlib's `M ⊗[R] N`),
+and the binder says that it is the tensor product (the constant of the role `tensor`: the two
+maps are inverse to each other), which the translator states as Mathlib's `M ⊗[R] N` itself
+(`Translate.builtTensor`). The entries of the vocabulary about tensor products are read at it
+(`Elab.ensureTensorEntries`). None in a vocabulary without these constants. -/
+def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
+  let some (cT, _) ← Elab.tensorConsts | return none
+  let some tc ← Elab.tensorClass | return none
+  let V := (← get).vocab
+  -- (its name has the names of the three types, for the findings)
+  let nameOf (t : Ty) : M Codes := do
+    match t with
+    | .tvar k => pure ((((← get).tyVars[k]?).map fun (e : Codes × List Ty) => match e.1 with
+        | 92 :: 64 :: _ :: a => [40] ++ a ++ [41]
+        | nm => nm).getD [63])
+    | _ => pure [63]
+  let name : Codes := w!"\\@T" ++ (← nameOf tm) ++ w!"\\otimes_{" ++ (← nameOf tr) ++ w!"} " ++ (← nameOf tn)
+  let ns := (V.constNeeds.lookup cT).getD []
+  let own : List Ty := (ns.filter fun c => c.hasParAt 0 && (c.conApp.map (·.1)) != some tc).map
+    (Ty.instPars [.par 0, tr, tm, tn])
+  let cls : Ty := .tapp (.tapp (.tapp (.tapp (.tcon tc) tr) tm) tn) (.par 0)
+  let k ← Elab.bindType name (own ++ [cls])
+  let T := Ty.tvar k
+  -- (a module over the ring, as a module that a binder states: the notation between the two,
+  -- `rt` of a scalar and an element, is read from here on)
+  for c in own.map (Ty.instPars [T]) do
+    if let some (j, [s, _]) := c.conApp then
+      if ((V.tycons[j]?).map (·.args)) == some [.par 1] && s != T then
+        Elab.ensureMaps (.fn T s)
+  Elab.ensureTensorEntries k
+  let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [T])
+  pure (some ⟨name, .kind k, some (.lam (.kind k) .tt (says.foldr Tm.and (.constAt cT [T, tr, tm, tn])))⟩)
+
+/-- The binders of the tensor products that the formulas `ms` write and that the binders `known`
+do not have yet (`newTensor`): `$M\otimes_R N$` of two modules over the ring `R` (the ring of
+the subscript; without it, the one ring over which both are modules), and `$m\otimes n$` of two
+elements, of their modules. A side that is no type of the article or element of one, or two
+modules that are no modules over the ring, bind nothing. Each is read in the scope of `known`
+and of the tensor products bound before it, so a tensor product of a tensor product is bound
+after it. -/
+def ensureTensors (ms : List MT) (known : List BindInfo) : M (List BindInfo) := do
+  let nodes := ms.flatMap (tensorNodes 32)
+  if nodes.isEmpty || (← Elab.tensorConsts).isNone then return []
+  let mut out : List BindInfo := []
+  for (a, b, r?) in nodes do
+    let sc : Scope := ((known ++ out).map fun (b : BindInfo) => (b.name, b.ty)).reverse
+    let st0 ← get
+    -- (a side: a type of the article, all of it (`true`), or an element of one)
+    let side (x : MT) : M (Option (Ty × Bool)) := do
+      let (t, ty) ← Elab.term 100000 sc none x
+      match t, ty with
+      | .lam (.tvar k) .tt .tt, .fn (.tvar k') .prop => pure (if k == k' then some (.tvar k, true) else none)
+      | _, .tvar k => pure (some (.tvar k, false))
+      | _, _ => pure none
+    let tys : Option (Ty × Ty × Option Ty) ← tryCatch (do
+        let some (ta, wa) ← side a | pure none
+        let some (tb, wb) ← side b | pure none
+        if wa != wb then return none
+        match r? with
+        | some r =>
+          let some (tr, true) ← side r | pure none
+          pure (some (ta, tb, some tr))
+        | none => pure (some (ta, tb, none))) fun _ => pure none
+    set st0
+    if let some (ta, tb, tr?) := tys then
+      let rings ← match tr? with
+        | some tr => pure [tr]
+        | none => do
+          let ra ← Elab.tensorRingsOf ta
+          let rb ← Elab.tensorRingsOf tb
+          pure (ra.filter rb.contains)
+      if let [tr] := rings then
+        if ← Elab.tensorFactorsOk tr ta tb then
+          if (← Elab.tensorIn sc (some tr) ta tb).isNone then
+            if let some bi ← newTensor tr ta tb then out := out ++ [bi]
+  pure out
+
 /-- The bases of the superscripts `^{\mathrm{op}}` in a formula (`C` of `C^{\mathrm{op}}`), the
 innermost first. -/
 def oppositeNodes : Nat → MT → List MT
@@ -6519,6 +6611,15 @@ def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
         (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
     let new ← ensureOpposites ms (← get).envBinders
     if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
+  -- (the tensor products of modules of the result, `$M\otimes_R N$`, and those of the pure tensors
+  -- `$m\otimes n$` of its elements: before the products, of which they may be factors)
+  if toks.any (fun (p : PTok) => p.tok == .cmd w!"otimes") && (← Elab.tensorConsts).isSome then
+    let fs := Notation.formulas (toks.length + 1) toks []
+    let ms : List MT := fs.filterMap fun (f : List PTok) =>
+      (Math.simplify (f.length + 1) f).bind fun ts =>
+        (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
+    let new ← ensureTensors ms (← get).envBinders
+    if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
   if !(toks.any fun (p : PTok) => p.tok == .cmd w!"times") then return
   let fs := Notation.formulas (toks.length + 1) toks []
   -- (also the domain of a list of variables, `$p,q\in X\times Y$`)
@@ -6620,6 +6721,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
         -- (a product of types bound before it, `$p,q\in X\times Y$ with …`: bound before
         -- the variables; and an opposite, `$X\in C^{\mathrm{op}}$`)
         out := out ++ (← ensureOpposites [d] (before ++ out))
+        out := out ++ (← ensureTensors [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
         out := out ++ (← everyAfter (before ++ out) vs d)
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
@@ -6877,6 +6979,7 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
     -- (and the opposite of a category that they have bound, `let $F\colon C^{\mathrm{op}}\to D$ be
     -- a functor`: bound before the binder, and before a product of which it is a factor)
     out := out ++ (← ensureOpposites maths (before ++ out))
+    out := out ++ (← ensureTensors maths (before ++ out))
     out := out ++ (← ensureProducts maths (before ++ out))
     match b with
     | .every vs d =>

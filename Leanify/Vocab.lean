@@ -444,6 +444,10 @@ structure Vocab where
   inclusion of a domain whose set a constant of the role `carrier` says to carry the
   structure (a homomorphism, of a subgroup), and of the two projections of a product;
   `product structure`, said of two projections, of those of a product (its topology).
+  `tensor`: the statement that a type is the tensor product of two modules over a commutative
+  ring (`$M\otimes_R N$`, at `[T, R, M, N]`), whose last class is the class of such types;
+  `tmul`: the pure tensor `m ⊗ n` of two elements; `tensor map`: the tensor product `f ⊗ g` of two
+  linear maps (at `[X, Y, R, M, N, M', N']`, `X` of `M` and `N`, `Y` of `M'` and `N'`).
   Empty for the other constants. -/
   constIncl : List Codes := []
   /-- The Lean meaning of each base type: the name of the type and of an element of it
@@ -893,6 +897,28 @@ where its constants find their classes. A vocabulary without such entries is as 
 def productFoursAt (V : Vocab) (classes : List (List Ty)) (pc : Ty) (qs : List (List Ty)) : Vocab :=
   if qs.isEmpty then V else
   let P := V.productFourEntries pc V.generic
+  if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then V else
+  let D := qs.foldl (fun (D : Vocab) q =>
+    D.instancesFor q (q.flatMap (V.classesAt classes))) (V.emptiedFor P)
+  V.withInstancesOf D
+
+/-- The entries of `G` about tensor products: those one of whose constants needs the class `tc`
+of the tensor products (`Leanify.Types.MNTensorOf R M N T`), at any of its types. -/
+def tensorEntries (V : Vocab) (tc : Nat) (G : Generic) : Generic :=
+  let about (t : Tm) : Bool := (V.needsOf t).any fun c => (c.conApp.map (·.1)) == some tc
+  { nouns := G.nouns.filter fun n => about n.pred || (n.arg.any fun a => about a.2.2) || (n.arg2.any fun a => about a.2.2)
+    mods := G.mods.filter fun m => about m.pred
+    adjectives := G.adjectives.filter fun a => about a.pred
+    notions := G.notions.filter fun n => about n.value }
+
+/-- The entries about tensor products (`tensorEntries`), read at each of the tuples `qs` of types
+(`Elab.ensureTensorEntries`: a tensor product, its ring and its factors, and another tensor
+product with its factors), each where its constants find their classes. An entry is read at the
+tuples of as many types as it has parameters (`instancesFor`). A vocabulary without such entries
+is as it was. -/
+def tensorsAt (V : Vocab) (classes : List (List Ty)) (tc : Nat) (qs : List (List Ty)) : Vocab :=
+  if qs.isEmpty then V else
+  let P := V.tensorEntries tc V.generic
   if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then V else
   let D := qs.foldl (fun (D : Vocab) q =>
     D.instancesFor q (q.flatMap (V.classesAt classes))) (V.emptiedFor P)

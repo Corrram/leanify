@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Tensor products of two modules over a commutative ring (batch MN, 2026-12-09): $M\otimes_R N$ as a type of the article, the pure tensors $m\otimes n$, the tensor product of two linear maps, tensoring a linear map on one side, the swap of the factors, the ring as a factor, the comultiplication of a coalgebra, the multiplication of an algebra and the inclusions of two algebras into their tensor product.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products of modules, batch MN}
+
+\begin{lemma}\label{mntmulzero}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $m\in M$, let $n\in N$ and let $t\in M\otimes_R N$. If $n=0$, then $m\otimes n=0$.
+\end{lemma}
+
+\begin{lemma}\label{mntmuladd}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $m,p\in M$ and let $n\in N$. Then $(m+p)\otimes n=m\otimes n+p\otimes n$.
+\end{lemma}
+
+\begin{lemma}\label{mnelem}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $t\in M\otimes_R N$. Then $t+t=t+t$.
+\end{lemma}
+
+\begin{lemma}\label{mnpure}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $m\in M$, let $n\in N$ and let $t\in M\otimes_R N$. If $t$ is the pure tensor of $m$ and $n$, then $t=m\otimes n$.
+\end{lemma}
+
+\begin{lemma}\label{mnsmul}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $r\in R$, let $m\in M$ and let $n\in N$. Then $(rm)\otimes n=m\otimes(rn)$.
+\end{lemma}
+
+\begin{lemma}\label{mnswap}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $m\in M$, let $n\in N$ and let $s\in N\otimes_R M$. Then the factor swap of $m\otimes n$ equals $n\otimes m$.
+\end{lemma}
+
+\begin{lemma}\label{mnswap2}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $t\in M\otimes_R N$ and let $s\in N\otimes_R M$. Then the factor swap of the factor swap of $t$ equals $t$.
+\end{lemma}
+
+\begin{lemma}\label{mnmap}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $P$ and $Q$ be modules over $R$, let $f\colon M\to P$ and $g\colon N\to Q$ be linear maps, let $h\colon M\otimes_R N\to P\otimes_R Q$ be a map and let $m\in M$ and $n\in N$. If $h$ equals the tensor product of the maps $f$ and $g$, then $h(m\otimes n)=f(m)\otimes g(n)$.
+\end{lemma}
+
+\begin{lemma}\label{mnmapnot}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $P$ and $Q$ be modules over $R$, let $f\colon M\to P$ and $g\colon N\to Q$ be linear maps, let $m\in M$, let $n\in N$ and let $s\in P\otimes_R Q$. Then $(f\otimes g)(m\otimes n)=f(m)\otimes g(n)$.
+\end{lemma}
+
+\begin{lemma}\label{mnrtensor}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $P$ be a module over $R$, let $f\colon M\to P$ be a linear map, let $h\colon M\otimes_R N\to P\otimes_R N$ be a map and let $m\in M$ and $n\in N$. If $h$ equals the right tensoring of $f$, then $h(m\otimes n)=f(m)\otimes n$.
+\end{lemma}
+
+\begin{lemma}\label{mnltensor}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $Q$ be a module over $R$, let $g\colon N\to Q$ be a linear map, let $h\colon M\otimes_R N\to M\otimes_R Q$ be a map and let $m\in M$ and $n\in N$. If $h$ equals the left tensoring of $g$, then $h(m\otimes n)=m\otimes g(n)$.
+\end{lemma}
+
+\begin{lemma}\label{mnlid}
+Let $R$ be a commutative ring, let $N$ be a module over $R$, let $r\in R$ and let $n\in N$. Then the left unit contraction of $r\otimes n$ equals $rn$.
+\end{lemma}
+
+\begin{lemma}\label{mnrid}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $r\in R$ and let $m\in M$. Then the right unit contraction of $m\otimes r$ equals $rm$.
+\end{lemma}
+
+\begin{lemma}\label{mncomul}
+Let $R$ be a commutative ring, let $A$ be a coalgebra over $R$ and let $t\in A\otimes_R A$. Let $a\in A$. If $t$ is the comultiplication of $a$, then $t$ is the comultiplication of $a$.
+\end{lemma}
+
+\begin{lemma}\label{mnmulmap}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$ and let $a,c\in A$. Then the multiplied-out value of $a\otimes c$ equals $ac$.
+\end{lemma}
+
+\begin{lemma}\label{mnincl}
+Let $R$ be a commutative ring, let $A$ and $B$ be algebras over $R$, let $a\in A$ and let $t\in A\otimes_R B$. If the left inclusion of $a$ equals $t$, then the left inclusion of $a+a$ equals $t+t$.
+\end{lemma}
+
+\begin{lemma}\label{mnincr}
+Let $R$ be a commutative ring, let $A$ and $B$ be algebras over $R$, let $c\in B$ and let $t\in A\otimes_R B$. If the right inclusion of $c$ equals $t$, then the right inclusion of $c+c$ equals $t+t$.
+\end{lemma}
+
+\begin{lemma}\label{mnfield}
+Let $K$ be a field, let $V$ and $W$ be vector spaces over $K$, let $v,u\in V$ and let $w\in W$. Then $v\otimes w+u\otimes w=(v+u)\otimes w$.
+\end{lemma}
+
+\end{document}

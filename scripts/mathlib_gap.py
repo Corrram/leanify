@@ -95,6 +95,11 @@ READABLE |= {"Sym2", "WithTop", "WithBot"}
 # $X$` (`MvPolynomial X R`).
 READABLE |= {"Sum", "Finsupp", "MvPolynomial"}
 
+# Tensor products (batch MN): `$M\otimes_R N$` of two modules over a commutative ring of an article is a type of the
+# article (a module over `R` with the class `Leanify.Types.MNTensorOf R M N T`), which the translator states as Mathlib's
+# `M ⊗[R] N`; `$m\otimes n$` is the pure tensor `m ⊗ₜ[R] n`.
+READABLE |= {"TensorProduct"}
+
 # Types whose objects a sentence does not bind, but says through an object the core reads and
 # a property; the meaning chooses the bundled object (`if h : ∃ K : Subgroup G, ↑K = s then …
 # (Classical.choose h) else …`), and a result of such a type is said by its coercion. A row

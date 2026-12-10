@@ -6315,6 +6315,71 @@ noncomputable abbrev KNMvIsSymmetricOf {α β : Type} [CommRing α] (p : MvPolyn
 noncomputable abbrev KNMvPderivOf {α β : Type} [CommRing α] (i : β) (p : MvPolynomial β α) : MvPolynomial β α := MvPolynomial.pderiv i p
 noncomputable abbrev KNMvDivMonomialOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (m : KNMultiIndex β) : MvPolynomial β α := p.divMonomial m
 noncomputable abbrev KNMvModMonomialOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (m : KNMultiIndex β) : MvPolynomial β α := p.modMonomial m
+/-- A module `T` over `R` with linear maps to and from Mathlib's tensor product `M ⊗[R] N`. The reading binds
+`$M\otimes_R N$` as a type of the article with this class and the statement `MNIsTensorOf` that the two maps are inverse
+to each other (`Doc.newTensor`), and the translator states it as `M ⊗[R] N` itself (`MNtensor_built`), where both maps are
+the identity. -/
+class MNTensorOf (R : Type) [CommRing R] (M : Type) [AddCommGroup M] [Module R M] (N : Type) [AddCommGroup N]
+    [Module R N] (T : Type) [AddCommGroup T] [Module R T] where
+  toTP : T →ₗ[R] TensorProduct R M N
+  ofTP : TensorProduct R M N →ₗ[R] T
+/-- Mathlib's tensor product, with the identity both ways. -/
+@[reducible] instance MNTensorOf.instTP (R : Type) [CommRing R] (M : Type) [AddCommGroup M] [Module R M] (N : Type)
+    [AddCommGroup N] [Module R N] : MNTensorOf R M N (TensorProduct R M N) := ⟨LinearMap.id, LinearMap.id⟩
+@[simp] theorem MNTensorOf.toTP_tp {R M N : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
+    [Module R N] (t : TensorProduct R M N) : MNTensorOf.toTP (R := R) (M := M) (N := N) t = t := rfl
+@[simp] theorem MNTensorOf.ofTP_tp {R M N : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
+    [Module R N] (t : TensorProduct R M N) : MNTensorOf.ofTP (R := R) (M := M) (N := N) (T := TensorProduct R M N) t = t := rfl
+/-- The type `T` is the tensor product of `M` and `N` over `R`: its maps to and from `M ⊗[R] N` are inverse to each other. -/
+abbrev MNIsTensorOf {T R M N : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup T] [Module R T] [MNTensorOf R M N T] : Prop :=
+  (MNTensorOf.toTP (R := R) (M := M) (N := N) (T := T)).comp MNTensorOf.ofTP = LinearMap.id ∧
+    (MNTensorOf.ofTP (R := R) (M := M) (N := N) (T := T)).comp MNTensorOf.toTP = LinearMap.id
+theorem MNtensor_built {R M N : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] :
+    MNIsTensorOf (T := TensorProduct R M N) (R := R) (M := M) (N := N) := ⟨rfl, rfl⟩
+/-- The pure tensor `m ⊗ n` (Mathlib `TensorProduct.tmul R m n`, `m ⊗ₜ[R] n`). -/
+abbrev MNtmulOf {T R M N : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup T] [Module R T] [MNTensorOf R M N T] (m : M) (n : N) : T := MNTensorOf.ofTP (TensorProduct.tmul R m n)
+open Classical in
+/-- The tensor product `f ⊗ g` of two linear maps `f : M → M'`, `g : N → N'`: the linear map `M ⊗ N → M' ⊗ N'` with
+`m ⊗ n ↦ f m ⊗ g n` (Mathlib `TensorProduct.map f g`); the zero map where `f` or `g` is not linear. -/
+noncomputable abbrev MNmapOf {X Y R M N M' N' : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M'] [AddCommGroup N'] [Module R N'] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [MNTensorOf R M N X] [MNTensorOf R M' N' Y] (f : M → M') (g : N → N') : X → Y :=
+  if h : IsLinearMap R f ∧ IsLinearMap R g then fun x =>
+    MNTensorOf.ofTP (TensorProduct.map (IsLinearMap.mk' f h.1) (IsLinearMap.mk' g h.2) (MNTensorOf.toTP (R := R) (M := M) (N := N) x))
+  else fun _ => 0
+open Classical in
+/-- `f ⊗ id_N : M ⊗ N → M' ⊗ N` of a linear map `f : M → M'` (Mathlib `LinearMap.rTensor N f`); the zero map where `f`
+is not linear. -/
+noncomputable abbrev MNrTensorOf {X Y R M N M' : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M'] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [MNTensorOf R M N X] [MNTensorOf R M' N Y] (f : M → M') : X → Y :=
+  if h : IsLinearMap R f then fun x =>
+    MNTensorOf.ofTP (LinearMap.rTensor N (IsLinearMap.mk' f h) (MNTensorOf.toTP (R := R) (M := M) (N := N) x))
+  else fun _ => 0
+open Classical in
+/-- `id_M ⊗ g : M ⊗ N → M ⊗ N'` of a linear map `g : N → N'` (Mathlib `LinearMap.lTensor M g`); the zero map where `g`
+is not linear. -/
+noncomputable abbrev MNlTensorOf {X Y R M N M' : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup M'] [Module R M'] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [MNTensorOf R M N X] [MNTensorOf R M M' Y] (g : N → M') : X → Y :=
+  if h : IsLinearMap R g then fun x =>
+    MNTensorOf.ofTP (LinearMap.lTensor M (IsLinearMap.mk' g h) (MNTensorOf.toTP (R := R) (M := M) (N := N) x))
+  else fun _ => 0
+/-- The linear isomorphism `M ⊗ N ≃ N ⊗ M` with `m ⊗ n ↦ n ⊗ m` (Mathlib `TensorProduct.comm R M N`). -/
+abbrev MNcommOf {X Y R M N : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [MNTensorOf R M N X] [MNTensorOf R N M Y] (x : X) : Y :=
+  MNTensorOf.ofTP (TensorProduct.comm R M N (MNTensorOf.toTP (R := R) (M := M) (N := N) x))
+/-- The linear isomorphism `R ⊗ N ≃ N` with `r ⊗ n ↦ r • n` (Mathlib `TensorProduct.lid R N`). -/
+abbrev MNlidOf {T R N : Type} [CommRing R] [AddCommGroup N] [Module R N] [AddCommGroup T] [Module R T] [MNTensorOf R R N T]
+    (t : T) : N := TensorProduct.lid R N (MNTensorOf.toTP (R := R) (M := R) (N := N) t)
+/-- The linear isomorphism `M ⊗ R ≃ M` with `m ⊗ r ↦ r • m` (Mathlib `TensorProduct.rid R M`). -/
+abbrev MNridOf {T M R : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup T] [Module R T] [MNTensorOf R M R T]
+    (t : T) : M := TensorProduct.rid R M (MNTensorOf.toTP (R := R) (M := M) (N := R) t)
+/-- The comultiplication `Δ : A → A ⊗ A` of a coalgebra (Mathlib `CoalgebraStruct.comul`). -/
+abbrev MNcomulOf {T R A : Type} [CommRing R] [AddCommGroup A] [Module R A] [AddCommGroup T] [Module R T] [Coalgebra R A]
+    [MNTensorOf R A A T] (a : A) : T := MNTensorOf.ofTP (CoalgebraStruct.comul (R := R) a)
+/-- The multiplication `A ⊗ A → A`, `a ⊗ b ↦ a b`, of an algebra over a commutative ring (Mathlib `LinearMap.mul' R A`). -/
+abbrev MNmulMapOf {T R A : Type} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup T] [Module R T] [MNTensorOf R A A T]
+    (t : T) : A := LinearMap.mul' R A (MNTensorOf.toTP (R := R) (M := A) (N := A) t)
+/-- The algebra map `A → A ⊗ B`, `a ↦ a ⊗ 1` (Mathlib `Algebra.TensorProduct.includeLeft`). -/
+abbrev MNincludeLeftOf {T R A B : Type} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R B] [AddCommGroup T] [Module R T] [MNTensorOf R A B T] (a : A) : T :=
+  MNTensorOf.ofTP ((Algebra.TensorProduct.includeLeft : A →ₐ[R] TensorProduct R A B) a)
+/-- The algebra map `B → A ⊗ B`, `b ↦ 1 ⊗ b` (Mathlib `Algebra.TensorProduct.includeRight`). -/
+abbrev MNincludeRightOf {T R A B : Type} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R B] [AddCommGroup T] [Module R T] [MNTensorOf R A B T] (b : B) : T :=
+  MNTensorOf.ofTP ((Algebra.TensorProduct.includeRight : B →ₐ[R] TensorProduct R A B) b)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

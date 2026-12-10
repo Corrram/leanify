@@ -1695,3 +1695,31 @@ transfer into the quotient by the focal subgroup (`Subgroup.transferFocal`, `Add
 Not done (open): `ZMod.stdAddChar`, `ZMod.dft`, `ZMod.LFunction`, `ZMod.completedLFunction` (entries at integer
 representatives were drafted, their test claims not yet certified), `ArithmeticFunction.vonMangoldt.residueClass` (its
 module `Mathlib.NumberTheory.LSeries.PrimesInAP` has no build trace in the shared Mathlib package).
+
+# Reader capability, batch MN (2026-12-09): the tensor product of two modules
+
+`$M\otimes_R N$` of two modules over a commutative ring of the result (`$m\otimes n$` of two elements, without the
+subscript over the one ring of both) binds a type of the article, as `$X\times Y$` does (`Doc.newTensor`,
+`Elab.tensorTerm`): a module over `R` with the class `Leanify.Types.MNTensorOf R M N T` (two linear maps to and from
+`M ⊗[R] N`) and the statement `MNIsTensorOf` that they are inverse; the translator states the claim at Mathlib's
+`TensorProduct R M N` itself (`Translate.builtTensor`, the theorem `MNtensor_built`, role `tensor`). The entries about it
+are written for the tuples `[T, R, M, N]` and for two tensor products `[X, Y, R, M, N, M', N']` (and the shorter ones),
+and are read where a sentence binds a tensor product (`Vocab.tensorsAt`). `scripts/mathlib_gap.py` has `TensorProduct`
+among the readable heads: 293 rows opened (open 4370 → 4663, blocked 29301 → 29008). Read now (tests/GapTensorMN1): the
+pure tensor (`TensorProduct.tmul`, role `tmul`), `$f\otimes g$` and `the tensor product of the maps $f$ and $g$`
+(`TensorProduct.map`, role `tensor map`), `the right tensoring of $f$` / `the left tensoring of $g$` (`rTensor`,
+`lTensor`), `the factor swap of $t$` (`comm`), `the left unit contraction of $t$` / `the right unit contraction of $t$`
+(`lid`, `rid`), `the comultiplication of $a$` of a coalgebra, `the multiplied-out value of $t$` of an algebra
+(`LinearMap.mul'`), `the left inclusion of $a$` / `the right inclusion of $b$` of two algebras
+(`Algebra.TensorProduct.includeLeft`, `includeRight`, as maps into the module tensor product).
+
+Skipped as the same function as a row read: `TensorProduct.mk`, `congr`, `LinearEquiv.rTensor`, `lTensor`, and the
+algebra-hom versions (`Algebra.TensorProduct.map`, `comm`, `lid`, `rid`, `includeLeftRingHom`, `lmul'`, `rTensor`,
+`lTensor`, `Bialgebra.comulAlgHom`).
+
+Not read (stuck, by what they need): the tensor product as an algebra (its multiplication); base change and the algebra
+tensor module (`A ⊗[R] M` as an `A`-module, `AlgebraTensorModule`, `baseChange`, `IsBaseChange`); bilinear maps
+(`lift`, `curry`, `uncurry`, `mk` as a bilinear map); three and four factors (`assoc`, `leftComm`,
+`tensorTensorTensorComm`: tuples of eight or more types); the dual module (`dualTensorHom`, `contractLeft`); normed
+tensor products (isometries, continuous maps); quotients, submodules and subalgebras tensored; families and products of
+factors (`piRight`, `prodLeft`); matrix and polynomial algebras as tensor products; bases of the tensor product.

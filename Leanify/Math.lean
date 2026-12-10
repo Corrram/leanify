@@ -1395,6 +1395,17 @@ where
       | .cmd [116, 105, 109, 101, 115] :: rest => do
         let (y, rest') ← run g (.factor bar) rest
         mulRest g bar (.app (.id w!"\\times") [x, y]) rest'
+      -- `M\otimes_R N`, `m\otimes n`: a tensor product of two modules over the ring in the
+      -- subscript (the third argument, where it is written), or a pure tensor
+      | .cmd [111, 116, 105, 109, 101, 115] :: rest =>
+        match rest with
+        | .sym 95 :: r0 => do
+          let (s, r1) ← run g (.atom false) r0
+          let (y, rest') ← run g (.factor bar) r1
+          mulRest g bar (.app (.id w!"\\otimes") [x, y, s]) rest'
+        | _ => do
+          let (y, rest') ← run g (.factor bar) rest
+          mulRest g bar (.app (.id w!"\\otimes") [x, y]) rest'
       -- `A\cap B`
       | .cmd [99, 97, 112] :: rest => do
         let (y, rest') ← run g (.factor bar) rest

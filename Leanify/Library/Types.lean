@@ -5350,7 +5350,8 @@ def classes : List TyCon := [
   { name := w!"disjoint union", lean := w!"Sum", args := [.par 1], pairs := true },  -- K0 + 156
   { name := w!"finitely supported function", lean := w!"Finsupp", args := [.par 1], needs := [7], pairs := true },  -- K0 + 157
   { name := w!"multi-index", lean := w!"Leanify.Types.KNMultiIndex" },  -- K0 + 158
-  { name := w!"multivariate polynomial", lean := w!"MvPolynomial", args := [.par 1], needs := [143], pairs := true }  -- K0 + 159
+  { name := w!"multivariate polynomial", lean := w!"MvPolynomial", args := [.par 1], needs := [143], pairs := true },  -- K0 + 159
+  { name := w!"tensor product of modules", lean := w!"Leanify.Types.MNTensorOf", args := [.par 1, .par 2, .par 3], needs := [24, 35], argNeeds := [11, 35] }  -- K0 + 160
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7450,7 +7451,19 @@ def table23 : List (Ty × Codes × Codes × List Ty) := [
   ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{IsSymmetric}", w!"Leanify.Types.KNMvIsSymmetricOf", [cls 11]),  -- C0 + 2057
   (Q ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{pderiv}", w!"Leanify.Types.KNMvPderivOf", [cls 11]),  -- C0 + 2058
   ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{divMonomial}", w!"Leanify.Types.KNMvDivMonomialOf", [cls 11]),  -- C0 + 2059
-  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{modMonomial}", w!"Leanify.Types.KNMvModMonomialOf", [cls 11])]  -- C0 + 2060
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{modMonomial}", w!"Leanify.Types.KNMvModMonomialOf", [cls 11]),  -- C0 + 2060
+  (.prop, w!"\\operatorname{IsTensorProduct}", w!"Leanify.Types.MNIsTensorOf", [cls 11 Q, cls 24 (.par 2), clsOver 35 (Q) (.par 2), cls 24 (.par 3), clsOver 35 (Q) (.par 3), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))]),  -- C0 + 2061
+  (.par 2 ⟶ .par 3 ⟶ P, w!"#1\\otimes #2", w!"Leanify.Types.MNtmulOf", [cls 11 Q, cls 24 (.par 2), clsOver 35 (Q) (.par 2), cls 24 (.par 3), clsOver 35 (Q) (.par 3), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))]),  -- C0 + 2062
+  ((.par 3 ⟶ .par 5) ⟶ (.par 4 ⟶ .par 6) ⟶ P ⟶ Q, w!"#1\\otimes #2", w!"Leanify.Types.MNmapOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 5)) (.par 6)) (Q))]),  -- C0 + 2063
+  ((.par 3 ⟶ .par 5) ⟶ P ⟶ Q, w!"\\operatorname{rTensor}", w!"Leanify.Types.MNrTensorOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 5)) (.par 4)) (Q))]),  -- C0 + 2064
+  ((.par 4 ⟶ .par 5) ⟶ P ⟶ Q, w!"\\operatorname{lTensor}", w!"Leanify.Types.MNlTensorOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 5)) (Q))]),  -- C0 + 2065
+  (P ⟶ Q, w!"\\operatorname{comm}", w!"Leanify.Types.MNcommOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 4)) (.par 3)) (Q))]),  -- C0 + 2066
+  (P ⟶ .par 2, w!"\\operatorname{lid}", w!"Leanify.Types.MNlidOf", [cls 11 Q, cls 24 (.par 2), clsOver 35 (Q) (.par 2), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (Q)) (.par 2)) (P))]),  -- C0 + 2067
+  (P ⟶ Q, w!"\\operatorname{rid}", w!"Leanify.Types.MNridOf", [cls 11 (.par 2), cls 24 (Q), clsOver 35 (.par 2) (Q), cls 24 (P), clsOver 35 (.par 2) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (Q)) (.par 2)) (P))]),  -- C0 + 2068
+  (.par 2 ⟶ P, w!"\\operatorname{comul}", w!"Leanify.Types.MNcomulOf", [cls 11 Q, cls 24 (.par 2), clsOver 35 (Q) (.par 2), cls 24 (P), clsOver 35 (Q) (P), clsOver 235 Q (.par 2), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 2)) (P))]),  -- C0 + 2069
+  (P ⟶ .par 2, w!"\\operatorname{mul}", w!"Leanify.Types.MNmulMapOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 2)) (P))]),  -- C0 + 2070
+  (.par 2 ⟶ P, w!"\\operatorname{includeLeft}", w!"Leanify.Types.MNincludeLeftOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 10 (.par 3), clsOver 37 Q (.par 3), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))]),  -- C0 + 2071
+  (.par 3 ⟶ P, w!"\\operatorname{includeRight}", w!"Leanify.Types.MNincludeRightOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 10 (.par 3), clsOver 37 Q (.par 3), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))])]  -- C0 + 2072
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -7707,12 +7720,16 @@ def roles : List (Nat × Codes) := [
   (C0 + 1004, w!"functor op"),
   (C0 + 1005, w!"built class"),
   (C0 + 1006, w!"guard"),
-  (C0 + 1007, w!"guard2")
+  (C0 + 1007, w!"guard2"),
+  (C0 + 2061, w!"tensor"),
+  (C0 + 2062, w!"tmul"),
+  (C0 + 2063, w!"tensor map")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
 def builtThms : List (Nat × Codes) := [
-  (C0 + 999, w!"Leanify.Types.uop_built")
+  (C0 + 999, w!"Leanify.Types.uop_built"),
+  (C0 + 2061, w!"Leanify.Types.MNtensor_built")
 ]
 def kindsQN11 : List Noun := [
   kindOf phrase!"Borel real normed space" phrase!"Borel real normed spaces" [cls 26, clsR 27, cls 85, cls 158] "a real normed space with the measurable structure of its Borel sets (Mathlib `NormedAddCommGroup E`, `NormedSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
@@ -12010,6 +12027,29 @@ def notionsKN21 : List Notion := [
     doc := "of a multivariate polynomial `p` and a multi-index `m`: the sum of the terms of `p` divisible by the monomial `X^m`, each divided by it (Mathlib `MvPolynomial.divMonomial`)" },
   { name := phrase!"remainder of $v$ by the monomial with exponents $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2060) [P, Q],
     doc := "of a multivariate polynomial `p` and a multi-index `m`: the sum of the terms of `p` not divisible by the monomial `X^m` (Mathlib `MvPolynomial.modMonomial`)" }]
+def notionsMN11 : List Notion := [
+  { name := phrase!"pure tensor of $v$ and $v$", ty := .par 2 ⟶ .par 3 ⟶ P, value := .constAt (C0 + 2062) [P, Q, .par 2, .par 3],
+    doc := "of an element of a module `M` and one of a module `N` over a commutative ring `R`: their tensor in `M ⊗ N`, written `m ⊗ n` (Mathlib `TensorProduct.tmul R m n`)" },
+  { name := phrase!"tensor product of the maps $v$ and $v$", ty := (.par 3 ⟶ .par 5) ⟶ (.par 4 ⟶ .par 6) ⟶ (P ⟶ Q), value := .constAt (C0 + 2063) [P, Q, .par 2, .par 3, .par 4, .par 5, .par 6], doms := [(dom1 (.par 3 ⟶ .par 5) fun f => app (lift (.constAt 58 [.par 3, .par 5, .par 2])) f), (dom1 (.par 4 ⟶ .par 6) fun f => app (lift (.constAt 58 [.par 4, .par 6, .par 2])) f)],
+    doc := "of two linear maps `f : M → M'` and `g : N → N'` of modules over a commutative ring: the linear map `M ⊗ N → M' ⊗ N'` with `m ⊗ n ↦ f m ⊗ g n`, written `f ⊗ g` (Mathlib `TensorProduct.map f g`); the zero map where `f` or `g` is not linear" },
+  { name := phrase!"right tensoring of $v$", ty := (.par 3 ⟶ .par 5) ⟶ (P ⟶ Q), value := .constAt (C0 + 2064) [P, Q, .par 2, .par 3, .par 4, .par 5], doms := [(dom1 (.par 3 ⟶ .par 5) fun f => app (lift (.constAt 58 [.par 3, .par 5, .par 2])) f)],
+    doc := "of a linear map `f : M → M'` of modules over a commutative ring, with the tensor products `M ⊗ N` and `M' ⊗ N`: the linear map `f ⊗ id_N`, `m ⊗ n ↦ f m ⊗ n` (Mathlib `LinearMap.rTensor N f`); the zero map where `f` is not linear" },
+  { name := phrase!"left tensoring of $v$", ty := (.par 4 ⟶ .par 5) ⟶ (P ⟶ Q), value := .constAt (C0 + 2065) [P, Q, .par 2, .par 3, .par 4, .par 5], doms := [(dom1 (.par 4 ⟶ .par 5) fun f => app (lift (.constAt 58 [.par 4, .par 5, .par 2])) f)],
+    doc := "of a linear map `g : N → N'` of modules over a commutative ring, with the tensor products `M ⊗ N` and `M ⊗ N'`: the linear map `id_M ⊗ g`, `m ⊗ n ↦ m ⊗ g n` (Mathlib `LinearMap.lTensor M g`); the zero map where `g` is not linear" },
+  { name := phrase!"factor swap of $v$", ty := P ⟶ Q, value := .constAt (C0 + 2066) [P, Q, .par 2, .par 3, .par 4],
+    doc := "of an element of the tensor product `M ⊗ N` of two modules over a commutative ring: its image in `N ⊗ M` under the linear isomorphism with `m ⊗ n ↦ n ⊗ m` (Mathlib `TensorProduct.comm R M N`)" },
+  { name := phrase!"left unit contraction of $v$", ty := P ⟶ .par 3, value := .constAt (C0 + 2067) [P, Q, .par 3],
+    doc := "of an element of the tensor product `R ⊗ N` of a commutative ring and a module over it: its image in `N` under the linear isomorphism with `r ⊗ n ↦ r • n` (Mathlib `TensorProduct.lid R N`)" },
+  { name := phrase!"right unit contraction of $v$", ty := P ⟶ .par 2, value := .constAt (C0 + 2068) [P, .par 2, .par 3],
+    doc := "of an element of the tensor product `M ⊗ R` of a module over a commutative ring and the ring: its image in `M` under the linear isomorphism with `m ⊗ r ↦ r • m` (Mathlib `TensorProduct.rid R M`)" },
+  { name := phrase!"comultiplication of $v$", ty := .par 3 ⟶ P, value := .constAt (C0 + 2069) [P, Q, .par 3],
+    doc := "of an element of a coalgebra `A` over a commutative ring `R`: its image `Δ a` in `A ⊗ A` under the comultiplication (Mathlib `CoalgebraStruct.comul a`)" },
+  { name := phrase!"multiplied-out value of $v$", ty := P ⟶ .par 3, value := .constAt (C0 + 2070) [P, Q, .par 3],
+    doc := "of an element of the tensor product `A ⊗ A` of an algebra over a commutative ring with itself: its image in `A` under the linear map with `a ⊗ b ↦ a b` (Mathlib `LinearMap.mul' R A`)" },
+  { name := phrase!"left inclusion of $v$", ty := .par 2 ⟶ P, value := .constAt (C0 + 2071) [P, Q, .par 2, .par 3],
+    doc := "of an element `a` of an algebra `A` over a commutative ring, with the tensor product `A ⊗ B` of `A` and another algebra: `a ⊗ 1` (Mathlib `Algebra.TensorProduct.includeLeft`)" },
+  { name := phrase!"right inclusion of $v$", ty := .par 3 ⟶ P, value := .constAt (C0 + 2072) [P, Q, .par 2, .par 3],
+    doc := "of an element `b` of an algebra `B` over a commutative ring, with the tensor product `A ⊗ B` of another algebra and `B`: `1 ⊗ b` (Mathlib `Algebra.TensorProduct.includeRight`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -12961,7 +13001,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11
 -- «SegA: notations»
 def methods : List Method := [
       { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },
