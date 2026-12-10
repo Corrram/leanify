@@ -1826,7 +1826,12 @@ def coerce (t : Tm) (src dst : Ty) : M Tm := do
     -- a real number as an element of a type of the vocabulary (its method `ofReal`)
     if isBase dst then
       match ← method dst .ofReal with
-      | some (c, _) => pure (.app c t)
+      | some (c, _) =>
+        -- (defined where the method's domain holds: a nonnegative number as an element of
+        -- `[0,\infty]`)
+        match ((← get).vocab.methods.find? fun m => m.ty == dst && m.op == .ofReal).bind (·.dom) with
+        | some d => pure (.guard (.app d t) (.app c t))
+        | none => pure (.app c t)
       | none => kindMismatch src dst
     else kindMismatch src dst
 

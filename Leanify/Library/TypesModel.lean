@@ -615,6 +615,12 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Probability.Moments.Variance
+import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+import Mathlib.Topology.EMetricSpace.Diam
+import Mathlib.MeasureTheory.Integral.Average
+import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+import Mathlib.Analysis.MeanInequalities
 import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.RingTheory.MvPowerSeries.Equiv
 import Mathlib.RingTheory.MvPowerSeries.Order
@@ -7027,6 +7033,34 @@ noncomputable abbrev KSMvPSPderivOf {α β : Type} [CommRing α] (i : β) (f : M
 noncomputable abbrev KSMvPSHasGaussNormOf {α β : Type} [Ring α] (v : α → ℝ) (s : β → ℝ) (f : MvPowerSeries β α) : Prop := MvPowerSeries.HasGaussNorm v s f
 noncomputable abbrev KSMvPSGaussNormOf {α β : Type} [Ring α] (v : α → ℝ) (s : β → ℝ) (f : MvPowerSeries β α) : ℝ := MvPowerSeries.gaussNorm v s f
 noncomputable abbrev KSMvPSIsRestrictedOf {α β : Type} [NormedRing α] (c : β → ℝ) (f : MvPowerSeries β α) : Prop := MvPowerSeries.IsRestricted c f
+/-- The element of `[0,∞]` that the model of an article takes as its default (`Vocab.typeLean`). -/
+noncomputable def KSENNRealZero : ENNReal := 0
+noncomputable abbrev KSENNOfRealOf (x : ℝ) : ENNReal := ENNReal.ofReal x
+noncomputable abbrev KSENNAddOf (a b : ENNReal) : ENNReal := a + b
+noncomputable abbrev KSENNMulOf (a b : ENNReal) : ENNReal := a * b
+noncomputable abbrev KSENNLeOf (a b : ENNReal) : Prop := a ≤ b
+noncomputable abbrev KSENNLtOf (a b : ENNReal) : Prop := a < b
+noncomputable abbrev KSENNPowOf (a : ENNReal) (n : ℝ) : ENNReal := a ^ ⌊n⌋₊
+noncomputable abbrev KSENNTopOf : ENNReal := ⊤
+noncomputable abbrev KSENNToRealOf (a : ENNReal) : ℝ := a.toReal
+noncomputable abbrev KSENNHolderConjOf (q p : ENNReal) : Prop := p.HolderConjugate q
+noncomputable abbrev KSENNHolderTripleOf (q r p : ENNReal) : Prop := ENNReal.HolderTriple p q r
+noncomputable abbrev KSMeasureOf {α : Type} [MeasurableSpace α] (A : Set α) (μ : MeasureTheory.Measure α) : ENNReal := μ A
+noncomputable abbrev KSWithDensityOf {α : Type} [MeasurableSpace α] (f : α → ENNReal) (μ : MeasureTheory.Measure α) : MeasureTheory.Measure α := μ.withDensity f
+noncomputable abbrev KSLIntegralOf {α : Type} [MeasurableSpace α] (f : α → ENNReal) (μ : MeasureTheory.Measure α) : ENNReal := ∫⁻ x, f x ∂μ
+noncomputable abbrev KSLAverageOf {α : Type} [MeasurableSpace α] (f : α → ENNReal) (μ : MeasureTheory.Measure α) : ENNReal := MeasureTheory.laverage μ f
+noncomputable abbrev KSIntegrableOf {α : Type} [MeasurableSpace α] (X : α → ℝ) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.Integrable X μ
+noncomputable abbrev KSEVarianceOf {α : Type} [MeasurableSpace α] (X : α → ℝ) (μ : MeasureTheory.Measure α) : ENNReal := ProbabilityTheory.evariance X μ
+noncomputable abbrev KSHaveLebDecOf {α : Type} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α) : Prop := μ.HaveLebesgueDecomposition ν
+noncomputable abbrev KSRNDerivOf {α : Type} [MeasurableSpace α] (μ ν : MeasureTheory.Measure α) : α → ENNReal := μ.rnDeriv ν
+noncomputable abbrev KSENormOf {α : Type} [NormedAddCommGroup α] (x : α) : ENNReal := ‖x‖ₑ
+noncomputable abbrev KSEDistOf {α : Type} [MetricSpace α] (x y : α) : ENNReal := edist x y
+noncomputable abbrev KSEDiamOf {α : Type} [MetricSpace α] (A : Set α) : ENNReal := Metric.ediam A
+noncomputable abbrev KSEBallOf {α : Type} [MetricSpace α] (r : ENNReal) (x : α) : Set α := Metric.eball x r
+noncomputable abbrev KSClosedEBallOf {α : Type} [MetricSpace α] (r : ENNReal) (x : α) : Set α := Metric.closedEBall x r
+noncomputable abbrev KSInfEDistOf {α : Type} [MetricSpace α] (x : α) (A : Set α) : ENNReal := Metric.infEDist x A
+noncomputable abbrev KSHausdorffEDistOf {α : Type} [MetricSpace α] (A B : Set α) : ENNReal := Metric.hausdorffEDist A B
+noncomputable abbrev KSEInfSepOf {α : Type} [MetricSpace α] (A : Set α) : ENNReal := A.einfsep
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

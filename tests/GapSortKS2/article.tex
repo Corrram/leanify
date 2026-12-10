@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) said through the extended nonnegative real numbers `[0,\infty]` (Mathlib `ENNReal`), a base type of the field `types` with its notation (`\infty`, sums, products, order, nonnegative real numbers as elements): the real value of an element, Hölder conjugate exponents, the measure of a set, measures with a density, integrals and averages of maps into `[0,\infty]`, the extended variance, extended norms, distances, diameters, balls, distances to a set, Hausdorff distances and separations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Extended nonnegative real numbers, batch KS}
+
+\begin{lemma}\label{ennsum}
+Let $a,b\in[0,\infty]$. If $a<\infty$ and $b<\infty$, then $a+b<\infty$.
+\end{lemma}
+
+\begin{lemma}\label{ennof}
+Let $a\in[0,\infty]$. If $a=2$, then $a<\infty$.
+\end{lemma}
+
+\begin{lemma}\label{enntoreal}
+Let $a\in[0,\infty]$. If $a<\infty$, then the real value of $a$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{ennnoun}
+Let $a$ be an extended nonnegative real number. Then $a\le\infty$.
+\end{lemma}
+
+\begin{lemma}\label{ennholder}
+Let $p\in[0,\infty]$. If $p=2$, then $p$ is Hölder conjugate to $p$.
+\end{lemma}
+
+\begin{lemma}\label{measmono}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, and let $A$ and $B$ be subsets of $X$. If $A\subseteq B$, then the measure of $A$ under $\mu$ is at most the measure of $B$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{withdensity}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, let $\nu$ be a measure on $X$, let $f\colon X\to[0,\infty]$ be a map and let $A$ be a subset of $X$. Suppose that $\nu$ equals the measure with density $f$ with respect to $\mu$. If the measure of $A$ under $\mu$ equals $0$, then the measure of $A$ under $\nu$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{lintegralmono}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$ and let $f\colon X\to[0,\infty]$ and $g\colon X\to[0,\infty]$ be maps. If $f(x)\le g(x)$ for every $x\in X$, then the extended integral of $f$ with respect to $\mu$ is at most the extended integral of $g$ with respect to $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{enorm}
+Let $V$ be a normed space and let $x\in V$. Then the extended norm of $x$ is less than $\infty$.
+\end{lemma}
+
+\begin{lemma}\label{edist}
+Let $X$ be a metric space and let $x\in X$. Then the extended distance between $x$ and $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{ediam}
+Let $X$ be a metric space and let $A$ and $B$ be subsets of $X$. If $A\subseteq B$, then the extended diameter of $A$ is at most the extended diameter of $B$.
+\end{lemma}
+
+\begin{lemma}\label{eball}
+Let $X$ be a metric space, let $x\in X$ and let $r\in[0,\infty]$. If $0<r$, then $x$ lies in the extended ball of radius $r$ around $x$.
+\end{lemma}
+
+\begin{lemma}\label{closedeball}
+Let $X$ be a metric space, let $x\in X$ and let $r\in[0,\infty]$. Then $x$ lies in the closed extended ball of radius $r$ around $x$.
+\end{lemma}
+
+\begin{lemma}\label{infedist}
+Let $X$ be a metric space, let $A$ be a subset of $X$ and let $x\in A$. Then the extended distance from $x$ to $A$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{hausdorffedist}
+Let $X$ be a metric space and let $A$ be a subset of $X$. Then the extended Hausdorff distance between $A$ and $A$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{einfsep}
+Let $X$ be a metric space and let $x\in X$. Then the extended separation of $\{x\}$ equals $\infty$.
+\end{lemma}
+
+\begin{lemma}\label{rnderiv}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, let $\nu$ be a measure on $X$, let $g\colon X\to[0,\infty]$ be a map and let $x\in X$. Suppose that $\mu$ has a lebesgue decomposition against $\nu$. If $g$ equals the Radon-Nikodym derivative of $\mu$ with respect to $\nu$, then $g(x)\le\infty$.
+\end{lemma}
+
+\begin{lemma}\label{laverage}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$ and let $f\colon X\to[0,\infty]$ be a map. If $f(x)=0$ for every $x\in X$, then the extended average of $f$ with respect to $\mu$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{evariance}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $Y\colon X\to\mathbb{R}$ be a map. If $Y$ is integrable under $\mu$, then the extended variance of $Y$ under $\mu$ is at least $0$.
+\end{lemma}
+
+\end{document}

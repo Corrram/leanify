@@ -7711,7 +7711,33 @@ def table26 : List (Ty × Codes × Codes × List Ty) := [
   (Q ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{pderiv}", w!"Leanify.Types.KSMvPSPderivOf", [cls 11]),  -- C0 + 2302
   ((P ⟶ .real) ⟶ (Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{HasGaussNorm}", w!"Leanify.Types.KSMvPSHasGaussNormOf", [cls 10]),  -- C0 + 2303
   ((P ⟶ .real) ⟶ (Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .real, w!"\\operatorname{gaussNorm}", w!"Leanify.Types.KSMvPSGaussNormOf", [cls 10]),  -- C0 + 2304
-  ((Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{IsRestricted}", w!"Leanify.Types.KSMvPSIsRestrictedOf", [cls 91])]  -- C0 + 2305
+  ((Q ⟶ .real) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{IsRestricted}", w!"Leanify.Types.KSMvPSIsRestrictedOf", [cls 91]),  -- C0 + 2305
+  (.real ⟶ (.base 1), w!"", w!"Leanify.Types.KSENNOfRealOf", []),  -- C0 + 2306
+  ((.base 1) ⟶ (.base 1) ⟶ (.base 1), w!"+", w!"Leanify.Types.KSENNAddOf", []),  -- C0 + 2307
+  ((.base 1) ⟶ (.base 1) ⟶ (.base 1), w!"\\cdot", w!"Leanify.Types.KSENNMulOf", []),  -- C0 + 2308
+  ((.base 1) ⟶ (.base 1) ⟶ .prop, w!"\\le", w!"Leanify.Types.KSENNLeOf", []),  -- C0 + 2309
+  ((.base 1) ⟶ (.base 1) ⟶ .prop, w!"<", w!"Leanify.Types.KSENNLtOf", []),  -- C0 + 2310
+  ((.base 1) ⟶ .real ⟶ (.base 1), w!"^", w!"Leanify.Types.KSENNPowOf", []),  -- C0 + 2311
+  ((.base 1), w!"\\infty", w!"Leanify.Types.KSENNTopOf", []),  -- C0 + 2312
+  ((.base 1) ⟶ .real, w!"\\operatorname{toReal}", w!"Leanify.Types.KSENNToRealOf", []),  -- C0 + 2313
+  ((.base 1) ⟶ (.base 1) ⟶ .prop, w!"\\operatorname{HolderConjugate}", w!"Leanify.Types.KSENNHolderConjOf", []),  -- C0 + 2314
+  ((.base 1) ⟶ (.base 1) ⟶ (.base 1) ⟶ .prop, w!"\\operatorname{HolderTriple}", w!"Leanify.Types.KSENNHolderTripleOf", []),  -- C0 + 2315
+  (SP ⟶ (cls (K0 + 19)) ⟶ (.base 1), w!"\\operatorname{measure}", w!"Leanify.Types.KSMeasureOf", [cls 85]),  -- C0 + 2316
+  ((P ⟶ (.base 1)) ⟶ (cls (K0 + 19)) ⟶ (cls (K0 + 19)), w!"\\operatorname{withDensity}", w!"Leanify.Types.KSWithDensityOf", [cls 85]),  -- C0 + 2317
+  ((P ⟶ (.base 1)) ⟶ (cls (K0 + 19)) ⟶ (.base 1), w!"\\operatorname{lintegral}", w!"Leanify.Types.KSLIntegralOf", [cls 85]),  -- C0 + 2318
+  ((P ⟶ (.base 1)) ⟶ (cls (K0 + 19)) ⟶ (.base 1), w!"\\operatorname{laverage}", w!"Leanify.Types.KSLAverageOf", [cls 85]),  -- C0 + 2319
+  ((P ⟶ .real) ⟶ (cls (K0 + 19)) ⟶ .prop, w!"\\operatorname{Integrable}", w!"Leanify.Types.KSIntegrableOf", [cls 85]),  -- C0 + 2320
+  ((P ⟶ .real) ⟶ (cls (K0 + 19)) ⟶ (.base 1), w!"\\operatorname{evariance}", w!"Leanify.Types.KSEVarianceOf", [cls 85]),  -- C0 + 2321
+  ((cls (K0 + 19)) ⟶ (cls (K0 + 19)) ⟶ .prop, w!"\\operatorname{HaveLebesgueDecomposition}", w!"Leanify.Types.KSHaveLebDecOf", [cls 85]),  -- C0 + 2322
+  ((cls (K0 + 19)) ⟶ (cls (K0 + 19)) ⟶ (P ⟶ (.base 1)), w!"\\operatorname{rnDeriv}", w!"Leanify.Types.KSRNDerivOf", [cls 85]),  -- C0 + 2323
+  (P ⟶ (.base 1), w!"\\operatorname{enorm}", w!"Leanify.Types.KSENormOf", [cls 26]),  -- C0 + 2324
+  (P ⟶ P ⟶ (.base 1), w!"\\operatorname{edist}", w!"Leanify.Types.KSEDistOf", [cls 15]),  -- C0 + 2325
+  (SP ⟶ (.base 1), w!"\\operatorname{ediam}", w!"Leanify.Types.KSEDiamOf", [cls 15]),  -- C0 + 2326
+  ((.base 1) ⟶ P ⟶ SP, w!"\\operatorname{eball}", w!"Leanify.Types.KSEBallOf", [cls 15]),  -- C0 + 2327
+  ((.base 1) ⟶ P ⟶ SP, w!"\\operatorname{closedEBall}", w!"Leanify.Types.KSClosedEBallOf", [cls 15]),  -- C0 + 2328
+  (P ⟶ SP ⟶ (.base 1), w!"\\operatorname{infEDist}", w!"Leanify.Types.KSInfEDistOf", [cls 15]),  -- C0 + 2329
+  (SP ⟶ SP ⟶ (.base 1), w!"\\operatorname{hausdorffEDist}", w!"Leanify.Types.KSHausdorffEDistOf", [cls 15]),  -- C0 + 2330
+  (SP ⟶ (.base 1), w!"\\operatorname{einfsep}", w!"Leanify.Types.KSEInfSepOf", [cls 15])]  -- C0 + 2331
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -8570,6 +8596,9 @@ def nounsKS11 : List Noun := [
     arg := some ([w!"over"], SP, close <| lamT SP (fun _ => tt) fun r => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => allT (cls (K0 + 158) (Q)) fun m => app r (app2 (lift (.constAt (C0 + 2283) [P, Q])) f m)),
     arg2 := some ([w!"with", w!"variables", w!"in"], SQ, close <| lamT SQ (fun _ => tt) fun a => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => allT (cls (K0 + 158) (Q)) fun m => imp (ne (app2 (lift (.constAt (C0 + 2283) [P, Q])) f m) (lift (.numAt 0 P))) (allT Q fun i => imp (ne (app2 (lift (.constAt (C0 + 2041) [Q])) m i) (num 0)) (app a i))),
     doc := "over a ring `R`, in variables indexed by a type `X`: a formal sum of monomials, a coefficient for each multi-index, with no condition of finiteness: `Let $f$ be a multivariate power series over $R$ with variables in $X$` (Mathlib `MvPowerSeries X R`); over a subset `B` of `R`, one whose coefficients are in `B`, and with variables in a subset `A` of `X`, one whose monomials with a nonzero coefficient have their variables in `A`" }]
+def nounsKS21 : List Noun := [
+  { sing := phrase!"extended nonnegative real number", plural := phrase!"extended nonnegative real numbers", ty := (.base 1), pred := close (lamT (.base 1) (fun _ => tt) fun _ => tt),
+    doc := "an element of `[0,∞]`, a nonnegative real number or `∞` (Mathlib `ℝ≥0∞`, `ENNReal`); also `Let $a\\in[0,\\infty]$`" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -8712,7 +8741,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -10302,6 +10331,16 @@ def modsKS11 : List Modifier := [
   { phrase := phrase!"restricted with respect to $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)),
     pred := close <| lamT (Q ⟶ .real) (fun _ => tt) fun r => lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2305) [P, Q])) r f,
     doc := "of a multivariate power series over a normed ring and a real number `c(i)` for each variable: the numbers `‖a_m‖ ∏ c(i)^(m_i)`, `a_m` the coefficient at `m`, tend to `0` as `m` leaves the finite sets of multi-indices (Mathlib `MvPowerSeries.IsRestricted c f`)" }]
+def modsKS21 : List Modifier := [
+  { phrase := phrase!"Hölder conjugate to $v$", prenominal := false, ty := (.base 1),
+    pred := close <| lamT (.base 1) (fun _ => tt) fun q => lamT (.base 1) (fun _ => tt) fun p => app2 (lift (.constAt (C0 + 2314) [])) q p,
+    doc := "of two elements `p` and `q` of `[0,∞]`: `1/p + 1/q = 1`, with `1/0 = ∞` and `1/∞ = 0` (Mathlib `ENNReal.HolderConjugate p q`)" },
+  { phrase := phrase!"Hölder conjugate to $v$ with sum $v$", prenominal := false, ty := (.base 1),
+    pred := close <| lamT (.base 1) (fun _ => tt) fun q => lamT (.base 1) (fun _ => tt) fun r => lamT (.base 1) (fun _ => tt) fun p => app (app2 (lift (.constAt (C0 + 2315) [])) q r) p,
+    doc := "of three elements `p`, `q`, `r` of `[0,∞]`: `1/p + 1/q = 1/r`, with `1/0 = ∞` and `1/∞ = 0` (Mathlib `ENNReal.HolderTriple p q r`)" },
+  { phrase := phrase!"integrable under $v$", prenominal := false, ty := (P ⟶ .real),
+    pred := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun m => lamT (P ⟶ .real) (fun _ => tt) fun x => app2 (lift (.constAt (C0 + 2320) [P])) x m,
+    doc := "of a real map on a measurable space and a measure `μ`: it is almost everywhere strongly measurable and `∫ |f| dμ < ∞` (Mathlib `MeasureTheory.Integrable f μ`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11466,7 +11505,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -13009,6 +13048,40 @@ def notionsKS11 : List Notion := [
   { name := phrase!"Gauss norm of $v$ with respect to $v$ and $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (P ⟶ .real) ⟶ (Q ⟶ .real) ⟶ .real, value := close <| lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => lamT (P ⟶ .real) (fun _ => tt) fun v => lamT (Q ⟶ .real) (fun s => app (app2 (lift (.constAt (C0 + 2303) [P, Q])) v s) f) fun s => app (app2 (lift (.constAt (C0 + 2304) [P, Q])) v s) f,
     doms := [none, none, dom3 (Q ⟶ .real) (fun f v s => app (app2 (lift (.constAt (C0 + 2303) [P, Q])) v s) f)],
     doc := "of a multivariate power series over a ring, a real map `v` on the ring and a real number `s(i)` for each variable: the least upper bound of the numbers `v(a_m) ∏ s(i)^(m_i)`, `a_m` the coefficient at `m` (Mathlib `MvPowerSeries.gaussNorm v s f`); defined where they are bounded above" }]
+def notionsKS21 : List Notion := [
+  { name := phrase!"real value of $v$", ty := (.base 1) ⟶ .real, value := close <| lamT (.base 1) (fun a => ne a (lift (.constAt (C0 + 2312) []))) fun a => app (lift (.constAt (C0 + 2313) [])) a,
+    doms := [some (close <| lamT (.base 1) (fun _ => tt) fun a => ne a (lift (.constAt (C0 + 2312) [])))],
+    doc := "of an element `a` of `[0,∞]` other than `∞`: `a` as a real number (Mathlib `ENNReal.toReal`); defined for `a ≠ ∞`" },
+  { name := phrase!"measure of $v$ under $v$", ty := SP ⟶ (cls (K0 + 19)) ⟶ (.base 1), value := .constAt (C0 + 2316) [P],
+    doc := "of a set `A` of a measurable space and a measure `μ` on it: `μ(A)`, an element of `[0,∞]` (Mathlib `μ A`, the outer measure for a set that is not measurable)" },
+  { name := phrase!"measure with density $v$ with respect to $v$", ty := (P ⟶ (.base 1)) ⟶ (cls (K0 + 19)) ⟶ (cls (K0 + 19)), value := .constAt (C0 + 2317) [P],
+    doc := "of a map `f` of a measurable space into `[0,∞]` and a measure `μ`: the measure `A ↦ ∫_A f dμ` (Mathlib `μ.withDensity f`)" },
+  { name := phrase!"extended integral of $v$ with respect to $v$", ty := (P ⟶ (.base 1)) ⟶ (cls (K0 + 19)) ⟶ (.base 1), value := .constAt (C0 + 2318) [P],
+    doc := "of a map `f` of a measurable space into `[0,∞]` and a measure `μ`: the Lebesgue integral `∫ f dμ`, an element of `[0,∞]`, the supremum of the integrals of the measurable simple functions below `f` (Mathlib `∫⁻ x, f x ∂μ`)" },
+  { name := phrase!"extended average of $v$ with respect to $v$", ty := (P ⟶ (.base 1)) ⟶ (cls (K0 + 19)) ⟶ (.base 1), value := .constAt (C0 + 2319) [P],
+    doc := "of a map `f` of a measurable space into `[0,∞]` and a measure `μ`: `∫ f dμ / μ(X)`, the integral for the normalized measure, `0` for the zero measure (Mathlib `MeasureTheory.laverage μ f`)" },
+  { name := phrase!"extended variance of $v$ under $v$", ty := (P ⟶ .real) ⟶ (cls (K0 + 19)) ⟶ (.base 1), value := close <| lamT (P ⟶ .real) (fun _ => tt) fun x => lamT (cls (K0 + 19)) (fun m => app2 (lift (.constAt (C0 + 2320) [P])) x m) fun m => app2 (lift (.constAt (C0 + 2321) [P])) x m,
+    doms := [none, dom2 (cls (K0 + 19)) (fun x m => app2 (lift (.constAt (C0 + 2320) [P])) x m)],
+    doc := "of an integrable real map `X` on a measure space with the measure `μ`: `∫ (X - m)^2 dμ`, `m` the integral of `X`, an element of `[0,∞]` (Mathlib `ProbabilityTheory.evariance X μ`); defined for an integrable map" },
+  { name := phrase!"Radon-Nikodym derivative of $v$ with respect to $v$", ty := (cls (K0 + 19)) ⟶ (cls (K0 + 19)) ⟶ (P ⟶ (.base 1)), value := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun m => lamT (cls (K0 + 19)) (fun n => app2 (lift (.constAt (C0 + 2322) [P])) m n) fun n => app2 (lift (.constAt (C0 + 2323) [P])) m n,
+    doms := [none, dom2 (cls (K0 + 19)) (fun m n => app2 (lift (.constAt (C0 + 2322) [P])) m n)],
+    doc := "of two measures `μ` and `ν` on a measurable space such that `μ` has a Lebesgue decomposition with respect to `ν`: the measurable map `f` into `[0,∞]` with `μ = ν.withDensity f + μ_s`, `μ_s` singular to `ν` (Mathlib `μ.rnDeriv ν`); defined where the decomposition exists" },
+  { name := phrase!"extended norm of $v$", ty := P ⟶ (.base 1), value := .constAt (C0 + 2324) [P],
+    doc := "of an element `x` of a normed group: its norm `‖x‖` as an element of `[0,∞]` (Mathlib `‖x‖ₑ`, `ENorm.enorm`)" },
+  { name := phrase!"extended distance between $v$ and $v$", ty := P ⟶ P ⟶ (.base 1), value := .constAt (C0 + 2325) [P],
+    doc := "of two points `x` and `y` of a metric space: their distance as an element of `[0,∞]` (Mathlib `edist x y`)" },
+  { name := phrase!"extended diameter of $v$", ty := SP ⟶ (.base 1), value := .constAt (C0 + 2326) [P],
+    doc := "of a set `A` of a metric space: the supremum of the distances of its points, an element of `[0,∞]`, `∞` for an unbounded set (Mathlib `Metric.ediam A`)" },
+  { name := phrase!"extended ball of radius $v$ around $v$", ty := (.base 1) ⟶ P ⟶ SP, value := .constAt (C0 + 2327) [P],
+    doc := "of an element `r` of `[0,∞]` and a point `x` of a metric space: the points at distance less than `r` from `x`, the whole space for `r = ∞` (Mathlib `Metric.eball x r`)" },
+  { name := phrase!"closed extended ball of radius $v$ around $v$", ty := (.base 1) ⟶ P ⟶ SP, value := .constAt (C0 + 2328) [P],
+    doc := "of an element `r` of `[0,∞]` and a point `x` of a metric space: the points at distance at most `r` from `x` (Mathlib `Metric.closedEBall x r`)" },
+  { name := phrase!"extended distance from $v$ to $v$", ty := P ⟶ SP ⟶ (.base 1), value := .constAt (C0 + 2329) [P],
+    doc := "of a point `x` and a set `A` of a metric space: the infimum of the distances from `x` to the points of `A`, an element of `[0,∞]`, `∞` for the empty set (Mathlib `Metric.infEDist x A`)" },
+  { name := phrase!"extended Hausdorff distance between $v$ and $v$", ty := SP ⟶ SP ⟶ (.base 1), value := .constAt (C0 + 2330) [P],
+    doc := "of two sets of a metric space: the least `r` in `[0,∞]` such that each set lies within distance `r` of the other (Mathlib `Metric.hausdorffEDist A B`)" },
+  { name := phrase!"extended separation of $v$", ty := SP ⟶ (.base 1), value := .constAt (C0 + 2331) [P],
+    doc := "of a set of a metric space: the infimum of the distances between two distinct points of it, an element of `[0,∞]`, `∞` for a set with at most one point (Mathlib `Set.einfsep`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13960,7 +14033,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },
@@ -14014,13 +14087,24 @@ namespace Segments
 @[noinline] def closedNotions : List Notion := notions.filter fun n => !n.ty.hasPar && !n.value.anyTy Ty.hasPar
 -- (and the nouns of objects of a fixed type: `a complex polynomial`, a polynomial over `ℂ`)
 @[noinline] def closedNouns : List Noun := nouns.filter fun n => !n.ty.hasPar && !n.pred.anyTy Ty.hasPar && n.arg.isNone && n.arg2.isNone
+-- The methods and the symbols of the base types of the field (`[0,∞]`: batch KS).
+@[noinline] def baseMethods : List Method := [
+    { ty := (.base 1), op := .ofReal, const := SegA.C0 + 2306, dom := some (close <| lamR fun x => le (num 0) x), doc := "a nonnegative real number `x` as an element of `[0,∞]` (Mathlib `ENNReal.ofReal x`); defined for `x ≥ 0`" },
+    { ty := (.base 1), op := .add, const := SegA.C0 + 2307, doc := "`a+b` of two elements of `[0,∞]`, `∞` if one of them is `∞` (Mathlib `a + b` in `ℝ≥0∞`)" },
+    { ty := (.base 1), op := .mul, const := SegA.C0 + 2308, doc := "`ab` of two elements of `[0,∞]`, with `0 · ∞ = 0` (Mathlib `a * b` in `ℝ≥0∞`)" },
+    { ty := (.base 1), op := .le, const := SegA.C0 + 2309, doc := "`a\\le b` of two elements of `[0,∞]`, where `∞` is above every number (Mathlib `a ≤ b` in `ℝ≥0∞`)" },
+    { ty := (.base 1), op := .lt, const := SegA.C0 + 2310, doc := "`a<b` (`a>b`) of two elements of `[0,∞]`" },
+    { ty := (.base 1), op := .pow, const := SegA.C0 + 2311, dom := some (close <| lamT (.base 1) (fun _ => tt) fun _ => lamR fun n => isNat n), doc := "`a^n` of an element of `[0,∞]` and a natural number `n` (Mathlib `a ^ n`); defined for a natural number `n`" }]
+@[noinline] def baseSymbols : List Symbol := [
+    { sym := w!"\\infty", ty := (.base 1), const := some (SegA.C0 + 2312), doc := "the greatest element `∞` of `[0,∞]` (Mathlib `⊤ : ℝ≥0∞`)" },
+    { sym := w!"[0,\\infty]", ty := (.base 1), doc := "the extended nonnegative real numbers `[0,∞]` (Mathlib `ℝ≥0∞`, `ENNReal`), as a domain: `Let $a\\in[0,\\infty]$`" }]
 end Segments
 
 /-- The classes and the constants with those of the segments. -/
 def classesAll : List TyCon := classes ++ SegA1.classes ++ SegB1.classes ++ SegC1.classes ++ SegD1.classes ++ SegA2.classes ++ SegB2.classes ++ SegC2.classes ++ SegD2.classes ++ SegE2.classes ++ SegA3.classes ++ SegB3.classes ++ SegC3.classes ++ SegD3.classes ++ SegE3.classes ++ SegF3.classes ++ SegA4.classes ++ SegA.classes
 def tableAll : List (Ty × Codes × Codes × List Ty) := table ++ SegA1.table ++ SegB1.table ++ SegC1.table ++ SegD1.table ++ SegA2.table ++ SegB2.table ++ SegC2.table ++ SegD2.table ++ SegE2.table ++ SegA3.table ++ SegB3.table ++ SegC3.table ++ SegD3.table ++ SegE3.table ++ SegF3.table ++ SegA4.table ++ SegA.table
 
-def vocab : Vocab where
+def vocabCore : Vocab where
   consts := tableAll.map (·.1)
   constNames := tableAll.map (·.2.1)
   constLean := tableAll.map (·.2.2.1)
@@ -15114,5 +15198,14 @@ def vocab : Vocab where
       { ty := P, op := .sub, const := 5, doc := "`x - y`" },
       { ty := P, op := .fn w!"@tendsto", const := 69, doc := "`x_n\\to a` for a sequence in a topological space and a point of it (Mathlib `Filter.Tendsto x atTop (nhds a)`)" },
       { ty := P, op := .fn w!"d", const := 23, doc := "`d(x,y)`, the distance of a metric space (Mathlib `dist x y`)" }] ++ Segments.methods }
+
+
+/-- The vocabulary of the field, with its base types beyond `ℂ` (the extended nonnegative real numbers `[0,∞]`,
+with their notation: batch KS): an update of `vocabCore`, so that the code generator takes it. -/
+def vocab : Vocab := { vocabCore with
+  types := [w!"\\mathbb{C}", w!"[0,\\infty]"]
+  typeLean := [(w!"Complex", w!"Leanify.Types.complexZero"), (w!"ENNReal", w!"Leanify.Types.KSENNRealZero")]
+  methods := Segments.baseMethods
+  symbols := Segments.baseSymbols }
 
 end Leanify.Types

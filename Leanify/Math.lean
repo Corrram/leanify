@@ -805,7 +805,12 @@ def run : Nat → Mode → List MTok → R
       let r2 ← expect (.sym 44) r1
       let (b, r3) ← run f (.additive false) r2
       match r3 with
-      | .sym 93 :: r4 => some (.interval a b, r4)
+      | .sym 93 :: r4 =>
+        -- (`[0,\infty]`: the extended nonnegative real numbers, the identifier of a symbol that a
+        -- vocabulary may name; an interval with a closed infinite end is no set of numbers)
+        match a, b with
+        | .num 0, .id n => if n == w!"\\infty" then some (.id w!"[0,\\infty]", r4) else some (.interval a b, r4)
+        | _, _ => some (.interval a b, r4)
       | .sym 41 :: r4 => some (.ival a b false true, r4)
       | _ => none
     -- `|x|`; inside bars, a bar where an operand begins opens another (`||x|-|y||`)
