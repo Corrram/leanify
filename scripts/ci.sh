@@ -357,7 +357,7 @@ audit() {
   # AUDIT_CACHE set to a folder, a file named by the key of the audit (`audit_keys`) records
   # that it passed. A failed audit records nothing.
   local list key skipped=0
-  list=$(audit_keys $(articles_by_size | sample | shard))
+  list=$(audit_keys $(articles_by_size | sample | shard) | tr -d '\r')  # (Python on Windows ends lines with \r\n)
   while read -r key a; do
     [ -n "$a" ] || continue
     if [ -n "${AUDIT_CACHE:-}" ] && [ -e "$AUDIT_CACHE/$key" ]; then skipped=$((skipped + 1)); continue; fi
