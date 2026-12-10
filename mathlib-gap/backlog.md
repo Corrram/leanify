@@ -1758,3 +1758,17 @@ finitely supported maps); a change of the domain by an embedding or a subtype (`
 in another type (`DFinsupp.sum`, `sumAddHom`); operations with a second family (`DFinsupp.mapRange`, `zipWith`);
 types `Σ i, A i` built by the reading and maps or equivalences between them (`Sigma.map`, `Equiv.sigma*`); lists and
 multisets of dependent pairs (`List.NodupKeys`, `keys`); families of categories; block-diagonal matrices of a family.
+
+# Wave 1, batch WZ, checkpoint 4 (2026-12-10): what the dual spaces and the domains left open
+
+- The dual lattice `LinearMap.BilinForm.dualSubmodule` (15 uses) and its two maps: needs an `R`-module that is a
+  vector space over a field `S ⊇ R` with `IsScalarTower R S M`, which a sentence cannot bind.
+- Quotients and duals as types: `Submodule.dualPairing`, `dualCopairing`, `dualQuotEquivDualAnnihilator`,
+  `quotDualCoannihilatorToDual`, `Module.Dual.eval`, `Module.Dual.transpose` (the last two would be values `x ↦ (φ ↦
+  φ x)` and `φ ↦ φ ∘ f` over a noun `linear form` of maps `M → R`, if the ledger wants them).
+- `InnerProductSpace.continuousLinearMapOfBilin` (9 uses): the vector `B♯ x` with `⟪B♯ x, y⟫ = B x y` on a real
+  Hilbert space; needs a noun `continuous bilinear form` and the conversion from `E →L[ℝ] E →L[ℝ] ℝ` to
+  `E →L⋆[ℝ] E →L[ℝ] ℝ`.
+- Monotone sequences in a preordered type (`$s$ is monotone` is not read of a sequence).
+- Earlier backlog items of checkpoint 3 stand (QuadraticMap.Equivalent, sesquilinear forms, forms over ordered rings,
+  continuous bilinear maps as arguments, Basis.multilinearMap).

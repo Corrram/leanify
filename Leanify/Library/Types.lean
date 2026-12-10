@@ -7525,7 +7525,16 @@ def table24 : List (Ty × Codes × Codes × List Ty) := [
   (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{LeftRightHomologyComparison}", w!"Leanify.Types.VZLeftRightHomologyComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2130
   (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{AbelianImageToKernel}", w!"Leanify.Types.VZAbelianImageToKernelOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2131
   (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{CokernelToAbelianCoimage}", w!"Leanify.Types.VZCokernelToAbelianCoimageOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2132
-  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{ImageToKernel}", w!"Leanify.Types.VZImageToKernelOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 20) (P), cls (SegA4.K0 + 30) (P)])]  -- C0 + 2133
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{ImageToKernel}", w!"Leanify.Types.VZImageToKernelOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 20) (P), cls (SegA4.K0 + 30) (P)]),  -- C0 + 2133
+  (((.real ⟶ P)) ⟶ .prop, w!"\\operatorname{EventuallyConstSeq}", w!"Leanify.Types.WZEventuallyConstSeqOf", []),  -- C0 + 2134
+  ((PQ) ⟶ .prop, w!"\\operatorname{IsNormedAddGroupHom}", w!"Leanify.Types.WZIsNormedAddGroupHomOf", [cls 198, cls 198 Q]),  -- C0 + 2135
+  (((P ⟶ .real)) ⟶ .prop, w!"\\operatorname{RingSeminorm}", w!"Leanify.Types.WZRingSeminormOf", [cls 10]),  -- C0 + 2136
+  (((P ⟶ .real)) ⟶ .prop, w!"\\operatorname{AddGroupNorm}", w!"Leanify.Types.WZAddGroupNormOf", [cls 24]),  -- C0 + 2137
+  (((P ⟶ .real)) ⟶ .prop, w!"\\operatorname{MulBounded}", w!"Leanify.Types.WZMulBoundedOf", [cls 3]),  -- C0 + 2138
+  (((P ⟶ C)) ⟶ .prop, w!"\\operatorname{RingHomToComplex}", w!"Leanify.Types.WZRingHomToComplexOf", [cls 11]),  -- C0 + 2139
+  (((P ⟶ Q)) ⟶ ((Q ⟶ Q ⟶ .par 2)) ⟶ (P ⟶ Q), w!"\\operatorname{BilinDualBasis}", w!"Leanify.Types.WZBilinDualBasisOf", [cls 12 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q, cls 182, cls 183]),  -- C0 + 2140
+  (((P ⟶ P ⟶ Q)) ⟶ ((P ⟶ P ⟶ Q)) ⟶ (P) ⟶ P, w!"\\operatorname{BilinSymmComp}", w!"Leanify.Types.WZBilinSymmCompOf", [cls 12 Q, cls 24, clsOver 35 Q, clsOver 36 Q]),  -- C0 + 2141
+  ((Q) ⟶ (Q) ⟶ ((P ⟶ Q)) ⟶ .par 2, w!"\\operatorname{BasisToDualFlip}", w!"Leanify.Types.WZBasisToDualFlipOf", [cls 11 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q, cls 183])]  -- C0 + 2142
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -8281,6 +8290,13 @@ def nounsKN21 : List Noun := [
     arg := some ([w!"over"], SP, close <| lamT SP (fun _ => tt) fun r => lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => allT P fun c => imp (app (app (lift (.constAt (C0 + 2047) [P, Q])) p) c) (app r c)),
     arg2 := some ([w!"with", w!"variables", w!"in"], SQ, close <| lamT SQ (fun _ => tt) fun a => lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => allT Q fun i => imp (app (app (lift (.constAt (C0 + 2046) [P, Q])) p) i) (app a i)),
     doc := "over a commutative ring `R`, in variables indexed by a type `X`: a finite sum of monomials, each a coefficient times a product of variables: `Let $p$ be a multivariate polynomial over $R$ with variables in $X$` (Mathlib `MvPolynomial X R`); over a subset `B` of `R`, one whose coefficients are in `B`, and with variables in a subset `A` of `X`, one whose variables are in `A`" }]
+def nounsWZ41 : List Noun := [
+  { sing := phrase!"normed group homomorphism", plural := phrase!"normed group homomorphisms", ty := PQ, pred := close <| lamT (PQ) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2135) [P, Q])) f,
+    doc := "of a map between seminormed groups: an additive group homomorphism with `‖f(x)‖ ≤ C ‖x‖` for some constant `C` (Mathlib `NormedAddGroupHom M N`, the bundled map with these values)" },
+  { sing := phrase!"ring seminorm", plural := phrase!"ring seminorms", ty := (P ⟶ .real), pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2136) [P])) f,
+    doc := "of a real map `g` on a ring: `g(0) = 0`, `g(x + y) ≤ g(x) + g(y)`, `g(-x) = g(x)` and `g(xy) ≤ g(x) g(y)` for all `x`, `y` (Mathlib `RingSeminorm R`, the bundled seminorm with these values)" },
+  { sing := phrase!"additive group norm", plural := phrase!"additive group norms", ty := (P ⟶ .real), pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2137) [P])) f,
+    doc := "of a real map `f` on an additive abelian group: `f(0) = 0`, `f(x + y) ≤ f(x) + f(y)`, `f(-x) = f(x)` for all `x`, `y`, and `f(x) = 0` only for `x = 0` (Mathlib `AddGroupNorm R`, the bundled norm with these values)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -8423,7 +8439,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -9796,6 +9812,13 @@ def modsVZ41 : List Modifier := [
   { phrase := phrase!"trivially composing before $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
     pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 2127) [P])) f) g,
     doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms, said of `f`: the composite `g ∘ f` is the zero morphism" }]
+def modsWZ41 : List Modifier := [
+  { phrase := phrase!"eventually constant", prenominal := true, ty := (.real ⟶ P),
+    pred := close <| lamT ((.real ⟶ P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2134) [P])) f,
+    doc := "of a sequence `s`: there is an index `m` with `s_n = s_m` for all `n ≥ m`" },
+  { phrase := phrase!"multiplicatively bounded", prenominal := true, ty := (P ⟶ .real),
+    pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2138) [P])) f,
+    doc := "of a real map `f` on a monoid: there is a constant `c` with `f(uw) ≤ c f(u) f(w)` for all `u`, `w`" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10960,7 +10983,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -11587,14 +11610,18 @@ def notionsT31 : List Notion := [
   { name := phrase!"chart image at $v$", ty := P ⟶ SQ, value := close <| lamT (P) (fun _ => tt) fun x => app (kk (C0 + 1538)) x,
     doc := "of a point of a charted space: the image (target) of the preferred chart at the point, an open set of the model space (Mathlib `(chartAt H x).target`)" }]
 def notionsWZ11 : List Notion := [
-  { name := phrase!"image of $v$ under $v$", ty := (cls (K0 + 150)) ⟶ (PQ) ⟶ cls (K0 + 150) Q, value := close <| lamT (cls (K0 + 150)) (fun _ => tt) fun x0 => lamT (PQ) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1546) [P, Q])) x0) x1,
-    doc := "of a formal power series over a commutative ring `R` and a ring homomorphism `f : R → S`: the formal power series whose coefficients are the images under `f` of those of the given one (Mathlib `PowerSeries.map f g`); `0` where `f` is no ring homomorphism" },
-  { name := phrase!"standard character modulo $v$ at $v$", ty := (.real) ⟶ (.real) ⟶ C, value := close <| lamT (.real) (fun _ => tt) fun x0 => lamT (.real) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1549) [])) x0) x1,
-    doc := "of a natural number `n ≥ 1` and an integer `j`: `exp(2πij/n)`, the value at the class of `j` of the standard additive character of the integers modulo `n` (Mathlib `ZMod.stdAddChar`; `ZMod.toCircle` is the same value on the unit circle); `1` for `n = 0`; at real numbers, the ones of their floors" },
-  { name := phrase!"indexed standard character of $v$ modulo $v$ at $v$", ty := (.real) ⟶ (.real) ⟶ (.real) ⟶ C, value := close <| lamT (.real) (fun _ => tt) fun x0 => lamT (.real) (fun _ => tt) fun x1 => lamT (.real) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 1550) [])) x0) x1) x2,
-    doc := "of integers `x`, `y` and a natural number `n ≥ 1`: `exp(2πixy/n)`, the value at the class of `y` of the character of the integers modulo `n` of index `x` (Mathlib `AddChar.zmod n x`, a point of the unit circle); `1` for `n = 0`; at real numbers, the ones of their floors" },
-  { name := phrase!"mahler measure of $v$ under $v$", ty := (POL) ⟶ ((P ⟶ C)) ⟶ .real, value := close <| lamT (POL) (fun _ => tt) fun x0 => lamT ((P ⟶ C)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1551) [P])) x0) x1,
-    doc := "of a polynomial over a commutative ring `A` and a ring homomorphism `f : A → ℂ`: the Mahler measure of the image of the polynomial under `f` (Mathlib `Polynomial.mapMahlerMeasure p f`); `0` where `f` is no ring homomorphism" },
+  { name := phrase!"image of $v$ under $v$", ty := (cls (K0 + 150)) ⟶ (PQ) ⟶ cls (K0 + 150) Q, doms := [none, dom2 (PQ) fun _ x1 => app (lift (.constAt 39 [P, Q])) x1],
+    value := close <| lamT (cls (K0 + 150)) (fun _ => tt) fun x0 => lamT (PQ) (fun x1 => app (lift (.constAt 39 [P, Q])) x1) fun x1 => app (app (lift (.constAt (C0 + 1546) [P, Q])) x0) x1,
+    doc := "of a formal power series over a commutative ring `R` and a ring homomorphism `f : R → S`: the formal power series whose coefficients are the images under `f` of those of the given one (Mathlib `PowerSeries.map f g`); defined where `f` is a ring homomorphism" },
+  { name := phrase!"standard character modulo $v$ at $v$", ty := (.real) ⟶ (.real) ⟶ C, doms := [dom1 (.real) fun x0 => and (isInt x0) (le (num 1) x0), dom2 (.real) fun _ x1 => isInt x1],
+    value := close <| lamT (.real) (fun x0 => and (isInt x0) (le (num 1) x0)) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 1549) [])) x0) x1,
+    doc := "of an integer `n ≥ 1` and an integer `j`: `exp(2πij/n)`, the value at the class of `j` of the standard additive character of the integers modulo `n` (Mathlib `ZMod.stdAddChar`; `ZMod.toCircle` is the same value on the unit circle); defined for integers `n ≥ 1` and `j`" },
+  { name := phrase!"indexed standard character of $v$ modulo $v$ at $v$", ty := (.real) ⟶ (.real) ⟶ (.real) ⟶ C, doms := [dom1 (.real) fun x0 => isInt x0, dom2 (.real) fun _ x1 => and (isInt x1) (le (num 1) x1), dom3 (.real) fun _ _ x2 => isInt x2],
+    value := close <| lamT (.real) (fun x0 => isInt x0) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (le (num 1) x1)) fun x1 => lamT (.real) (fun x2 => isInt x2) fun x2 => app (app (app (lift (.constAt (C0 + 1550) [])) x0) x1) x2,
+    doc := "of integers `x`, `y` and an integer `n ≥ 1`: `exp(2πixy/n)`, the value at the class of `y` of the character of the integers modulo `n` of index `x` (Mathlib `AddChar.zmod n x`, a point of the unit circle); defined for integers `x`, `y` and `n ≥ 1`" },
+  { name := phrase!"mahler measure of $v$ under $v$", ty := (POL) ⟶ ((P ⟶ C)) ⟶ .real, doms := [none, dom2 ((P ⟶ C)) fun _ x1 => app (lift (.constAt (C0 + 2139) [P])) x1],
+    value := close <| lamT (POL) (fun _ => tt) fun x0 => lamT ((P ⟶ C)) (fun x1 => app (lift (.constAt (C0 + 2139) [P])) x1) fun x1 => app (app (lift (.constAt (C0 + 1551) [P])) x0) x1,
+    doc := "of a polynomial over a commutative ring `A` and a ring homomorphism `f : A → ℂ`: the Mahler measure of the image of the polynomial under `f` (Mathlib `Polynomial.mapMahlerMeasure p f`); defined where `f` is a ring homomorphism" },
   { name := phrase!"relative derived set of $v$", ty := (SP) ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1558) [P])) x0,
     doc := "of a subset `A` of a topological space: its accumulation points that lie in `A`, the derived set of `A` intersected with `A` (Mathlib `relDerivedSet A`)" }]
 def notionsVZ11 : List Notion := [
@@ -11938,29 +11965,39 @@ def notionsOZ31 : List Notion := [
   { name := phrase!"coproduct-colimit morphism of $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1883) [P, Q],
     doc := "of a functor `F` from a category `J` to a category `C` with colimits: the morphism from the coproduct of the values of `F` to its colimit, an epimorphism (Mathlib `CategoryTheory.Limits.colimitQuotientCoproduct F`)" }]
 def notionsWZ21 : List Notion := [
-  { name := phrase!"eventual value of $v$", ty := ((.real ⟶ P)) ⟶ P, value := close <| lamT ((.real ⟶ P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1887) [P])) x0,
-    doc := "of a sequence `s` in a preordered type that is monotone and constant from some index on: that constant value (Mathlib `monotonicSequenceLimit`, of the monotone map `ℕ → α` with these values); `s 0` where `s` is not monotone or not eventually constant" },
-  { name := phrase!"stabilization index of $v$", ty := ((.real ⟶ P)) ⟶ .real, value := close <| lamT ((.real ⟶ P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1888) [P])) x0,
-    doc := "of a sequence `s` in a preordered type that is monotone and constant from some index on: the least index from which it is constant (Mathlib `monotonicSequenceLimitIndex`, of the monotone map `ℕ → α` with these values); `0` where `s` is not monotone or not eventually constant" },
-  { name := phrase!"maximal generalized eigenspace index of $v$ for $v$", ty := ((P ⟶ P)) ⟶ (Q) ⟶ .real, value := close <| lamT ((P ⟶ P)) (fun _ => tt) fun x0 => lamT (Q) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1890) [P, Q])) x0) x1,
-    doc := "of a linear map `f` of a module over a commutative ring to itself and a scalar `μ`: the least `k` such that the kernel of `(f - μ)^k` is the maximal generalized eigenspace, where the kernels of the powers become constant (Mathlib `Module.End.maxGenEigenspaceIndex f μ`); `0` where they do not become constant, as Mathlib has it, and where `f` is not linear" },
-  { name := phrase!"operator norm of $v$", ty := (PQ) ⟶ .real, value := close <| lamT (PQ) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1892) [P, Q])) x0,
-    doc := "of a map between seminormed groups: where it is an additive group homomorphism with `‖f(x)‖ ≤ C ‖x‖` for some `C`, the least such `C ≥ 0` (Mathlib `NormedAddGroupHom.opNorm`, of the `NormedAddGroupHom M N` with these values); `0` otherwise" },
-  { name := phrase!"form adjoint of $v$ for $v$ at $v$", ty := ((P ⟶ P)) ⟶ ((P ⟶ P ⟶ Q)) ⟶ (P) ⟶ P, value := close <| lamT ((P ⟶ P)) (fun _ => tt) fun x0 => lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun x1 => lamT (P) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 1897) [P, Q])) x0) x1) x2,
-    doc := "of a map `f` of a finite-dimensional vector space `V` to itself, a bilinear form `B` on `V` (a family of maps `B_x : V → K`) and a vector `x`: where `B` is bilinear and nondegenerate and `f` is linear, the value at `x` of the left adjoint of `f`, the linear map `g` with `B_{g(x)}(y) = B_x(f(y))` for all `x`, `y` (Mathlib `LinearMap.BilinForm.leftAdjointOfNondegenerate B _ f`); `0` otherwise" },
-  { name := phrase!"least fixed point of $v$ above $v$", ty := ((P ⟶ P)) ⟶ (P) ⟶ P, value := close <| lamT ((P ⟶ P)) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1898) [P])) x0) x1,
-    doc := "of a monotone map `f` of a complete lattice to itself and an element `x` with `x ≤ f x`: the least fixed point `y` of `f` with `x ≤ y` (Mathlib `OrderHom.nextFixed f x`, of the monotone map with these values); `x` where `f` is not monotone or `x ≤ f x` fails" },
-  { name := phrase!"greatest fixed point of $v$ below $v$", ty := ((P ⟶ P)) ⟶ (P) ⟶ P, value := close <| lamT ((P ⟶ P)) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1899) [P])) x0) x1,
-    doc := "of a monotone map `f` of a complete lattice to itself and an element `x` with `f x ≤ x`: the greatest fixed point `y` of `f` with `y ≤ x` (Mathlib `OrderHom.prevFixed f x`, of the monotone map with these values); `x` where `f` is not monotone or `f x ≤ x` fails" },
-  { name := phrase!"bernstein approximation of order $v$ of $v$ at $v$", ty := (.real) ⟶ ((.real ⟶ .real)) ⟶ (.real) ⟶ .real, value := close <| lamT (.real) (fun _ => tt) fun x0 => lamT ((.real ⟶ .real)) (fun _ => tt) fun x1 => lamT (.real) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 1900) [])) x0) x1) x2,
-    doc := "of a natural number `n`, a real function `f` continuous on `[0, 1]` and a point `x` of `[0, 1]`: `∑_{k=0}^{n} f(k/n) \\binom{n}{k} x^k (1-x)^{n-k}`, the value at `x` of the `n`th Bernstein polynomial approximation of `f` (Mathlib `bernsteinApproximation n f x`); `0` where `f` is not continuous on `[0, 1]` or `x` is not in it; at a real number `n`, the one of its floor" },
+  { name := phrase!"eventual value of $v$", ty := ((.real ⟶ P)) ⟶ P, doms := [dom1 ((.real ⟶ P)) fun x0 => app (lift (.constAt (C0 + 2134) [P])) x0],
+    value := close <| lamT ((.real ⟶ P)) (fun x0 => app (lift (.constAt (C0 + 2134) [P])) x0) fun x0 => app (lift (.constAt (C0 + 1887) [P])) x0,
+    doc := "of an eventually constant sequence `s`: its value `s_m` at the least index `m` from which it is constant (Mathlib `monotonicSequenceLimit`, which is this value for a monotone sequence); defined where `s` is eventually constant" },
+  { name := phrase!"stabilization index of $v$", ty := ((.real ⟶ P)) ⟶ .real, doms := [dom1 ((.real ⟶ P)) fun x0 => app (lift (.constAt (C0 + 2134) [P])) x0],
+    value := close <| lamT ((.real ⟶ P)) (fun x0 => app (lift (.constAt (C0 + 2134) [P])) x0) fun x0 => app (lift (.constAt (C0 + 1888) [P])) x0,
+    doc := "of an eventually constant sequence `s`: the least index `m` with `s_n = s_m` for all `n ≥ m` (Mathlib `monotonicSequenceLimitIndex`, which is this index for a monotone sequence); defined where `s` is eventually constant" },
+  { name := phrase!"maximal generalized eigenspace index of $v$ for $v$", ty := ((P ⟶ P)) ⟶ (Q) ⟶ .real, doms := [dom1 ((P ⟶ P)) fun x0 => app (lift (.constAt 58 [P, P, Q])) x0],
+    value := close <| lamT ((P ⟶ P)) (fun x0 => app (lift (.constAt 58 [P, P, Q])) x0) fun x0 => lamT (Q) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1890) [P, Q])) x0) x1,
+    doc := "of a linear map `f` of a module over a commutative ring to itself and a scalar `μ`: the least `k` such that the kernel of `(f - μ)^k` is the maximal generalized eigenspace, where the kernels of the powers become constant (Mathlib `Module.End.maxGenEigenspaceIndex f μ`); `0` where they do not become constant, as Mathlib has it; defined where `f` is linear" },
+  { name := phrase!"operator norm of $v$", ty := (PQ) ⟶ .real, doms := [dom1 (PQ) fun x0 => app (lift (.constAt (C0 + 2135) [P, Q])) x0],
+    value := close <| lamT (PQ) (fun x0 => app (lift (.constAt (C0 + 2135) [P, Q])) x0) fun x0 => app (lift (.constAt (C0 + 1892) [P, Q])) x0,
+    doc := "of a normed group homomorphism `f` (an additive group homomorphism between seminormed groups with `‖f(x)‖ ≤ C ‖x‖` for some `C`): the least such `C ≥ 0` (Mathlib `NormedAddGroupHom.opNorm`, of the `NormedAddGroupHom M N` with these values); defined where `f` is a normed group homomorphism" },
+  { name := phrase!"form adjoint of $v$ for $v$ at $v$", ty := ((P ⟶ P)) ⟶ ((P ⟶ P ⟶ Q)) ⟶ (P) ⟶ P, doms := [none, none, dom3 (P) fun x0 x1 _ => and (app (lift (.constAt (C0 + 1911) [P, P, Q])) x1) (app (lift (.constAt 58 [P, P, Q])) x0)],
+    value := close <| lamT ((P ⟶ P)) (fun _ => tt) fun x0 => lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun x1 => lamT (P) (fun _ => and (app (lift (.constAt (C0 + 1911) [P, P, Q])) x1) (app (lift (.constAt 58 [P, P, Q])) x0)) fun x2 => app (app (app (lift (.constAt (C0 + 1897) [P, Q])) x0) x1) x2,
+    doc := "of a linear map `f` of a finite-dimensional vector space `V` to itself, a nondegenerate bilinear form `B` on `V` (a family of maps `B_x : V → K`) and a vector `x`: the value at `x` of the left adjoint of `f`, the linear map `g` with `B_{g(x)}(y) = B_x(f(y))` for all `x`, `y` (Mathlib `LinearMap.BilinForm.leftAdjointOfNondegenerate B _ f`); defined where `B` is nondegenerate and `f` is linear" },
+  { name := phrase!"least fixed point of $v$ above $v$", ty := ((P ⟶ P)) ⟶ (P) ⟶ P, doms := [none, dom2 (P) fun x0 x1 => and (app (lift (.constAt 53 [P, P])) x0) (le x1 (app x0 x1))],
+    value := close <| lamT ((P ⟶ P)) (fun _ => tt) fun x0 => lamT (P) (fun x1 => and (app (lift (.constAt 53 [P, P])) x0) (le x1 (app x0 x1))) fun x1 => app (app (lift (.constAt (C0 + 1898) [P])) x0) x1,
+    doc := "of a monotone map `f` of a complete lattice to itself and an element `x` with `x ≤ f x`: the least fixed point `y` of `f` with `x ≤ y` (Mathlib `OrderHom.nextFixed f x`, of the monotone map with these values); defined where `f` is monotone and `x ≤ f x`" },
+  { name := phrase!"greatest fixed point of $v$ below $v$", ty := ((P ⟶ P)) ⟶ (P) ⟶ P, doms := [none, dom2 (P) fun x0 x1 => and (app (lift (.constAt 53 [P, P])) x0) (le (app x0 x1) x1)],
+    value := close <| lamT ((P ⟶ P)) (fun _ => tt) fun x0 => lamT (P) (fun x1 => and (app (lift (.constAt 53 [P, P])) x0) (le (app x0 x1) x1)) fun x1 => app (app (lift (.constAt (C0 + 1899) [P])) x0) x1,
+    doc := "of a monotone map `f` of a complete lattice to itself and an element `x` with `f x ≤ x`: the greatest fixed point `y` of `f` with `y ≤ x` (Mathlib `OrderHom.prevFixed f x`, of the monotone map with these values); defined where `f` is monotone and `f x ≤ x`" },
+  { name := phrase!"bernstein approximation of order $v$ of $v$ at $v$", ty := (.real) ⟶ ((.real ⟶ .real)) ⟶ (.real) ⟶ .real, doms := [dom1 (.real) fun x0 => and (isInt x0) (le (num 0) x0), dom2 ((.real ⟶ .real)) fun _ x1 => app2 (prim .continuousOn) x1 (lamR fun t => and (le (num 0) t) (le t (num 1))), dom3 (.real) fun _ _ x2 => and (le (num 0) x2) (le x2 (num 1))],
+    value := close <| lamT (.real) (fun x0 => and (isInt x0) (le (num 0) x0)) fun x0 => lamT ((.real ⟶ .real)) (fun x1 => app2 (prim .continuousOn) x1 (lamR fun t => and (le (num 0) t) (le t (num 1)))) fun x1 => lamT (.real) (fun x2 => and (le (num 0) x2) (le x2 (num 1))) fun x2 => app (app (app (lift (.constAt (C0 + 1900) [])) x0) x1) x2,
+    doc := "of an integer `n ≥ 0`, a real function `f` continuous on `[0, 1]` and a point `x` of `[0, 1]`: `∑_{k=0}^{n} f(k/n) \\binom{n}{k} x^k (1-x)^{n-k}`, the value at `x` of the `n`th Bernstein polynomial approximation of `f` (Mathlib `bernsteinApproximation`); defined where `n` is an integer `≥ 0`, `f` is continuous on `[0, 1]` and `x` lies in `[0, 1]`" },
   { name := phrase!"one-sided convolution integral of $v$ and $v$ at $v$", ty := ((.real ⟶ .real)) ⟶ ((.real ⟶ .real)) ⟶ (.real) ⟶ .real, doms := [none, none, dom3 (.real) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 1933) [])) x1) x2) x0],
     value := close <| lamT ((.real ⟶ .real)) (fun _ => tt) fun x0 => lamT ((.real ⟶ .real)) (fun _ => tt) fun x1 => lamT (.real) (fun x2 => app (app (app (lift (.constAt (C0 + 1933) [])) x1) x2) x0) fun x2 => app (app (app (lift (.constAt (C0 + 1901) [])) x0) x1) x2,
     doc := "of real functions `f`, `g` and a real number `x ≥ 0`: `∫_0^x f(t) g(x - t) dt`, the convolution of `f` and `g` restricted to the positive half-line (Mathlib `MeasureTheory.posConvolution f g (mul ℝ ℝ) volume x`); defined where `t ↦ f(t) g(x - t)` is integrable on `[0, x]`" },
-  { name := phrase!"norm induced by $v$ and $v$ at $v$", ty := ((P ⟶ .real)) ⟶ (P) ⟶ (P) ⟶ .real, value := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => lamT (P) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 1904) [P])) x0) x1) x2,
-    doc := "of a real map `g` on a field and elements `c`, `x`: where `g` is a power-multiplicative ring seminorm (`g(y^n) = g(y)^n`) with `g(c) ≠ 0`, the limit of `g(x c^n) / g(c^n)`, a ring norm on the field (Mathlib `normFromConst`, the seminorm `seminormFromConst' c g`); `0` otherwise" },
-  { name := phrase!"multiplicative regularization of $v$ at $v$", ty := ((P ⟶ .real)) ⟶ (P) ⟶ .real, value := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1905) [P])) x0) x1,
-    doc := "of a real map `f` on a commutative ring and an element `x`: where `f` is nonnegative, even and subadditive, vanishes exactly at `0` and has `f(uw) ≤ c f(u) f(w)` for some constant `c`, the supremum of `f(xy)/f(y)` over the `y` with `f(y) ≠ 0`, a ring norm (Mathlib `normFromBounded`, the seminorm `seminormFromBounded' f`); `0` otherwise" },
+  { name := phrase!"norm induced by $v$ and $v$ at $v$", ty := ((P ⟶ .real)) ⟶ (P) ⟶ (P) ⟶ .real, doms := [none, none, dom3 (P) fun x0 x1 _ => and (app (lift (.constAt (C0 + 2136) [P])) x0) (and (app (lift (.constAt (SegA2.C0 + 31) [P])) x0) (not (eq (app x0 x1) (num 0))))],
+    value := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => lamT (P) (fun _ => and (app (lift (.constAt (C0 + 2136) [P])) x0) (and (app (lift (.constAt (SegA2.C0 + 31) [P])) x0) (not (eq (app x0 x1) (num 0))))) fun x2 => app (app (app (lift (.constAt (C0 + 1904) [P])) x0) x1) x2,
+    doc := "of a power-multiplicative ring seminorm `g` (`g(y^n) = g(y)^n`) on a field, an element `c` with `g(c) ≠ 0` and an element `x`: the limit of `g(x c^n) / g(c^n)`, a ring norm on the field (Mathlib `normFromConst`, the seminorm `seminormFromConst' c g`); defined where `g` is a power-multiplicative ring seminorm with `g(c) ≠ 0`" },
+  { name := phrase!"multiplicative regularization of $v$ at $v$", ty := ((P ⟶ .real)) ⟶ (P) ⟶ .real, doms := [none, dom2 (P) fun x0 _ => and (app (lift (.constAt (C0 + 2137) [P])) x0) (app (lift (.constAt (C0 + 2138) [P])) x0)],
+    value := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun x0 => lamT (P) (fun _ => and (app (lift (.constAt (C0 + 2137) [P])) x0) (app (lift (.constAt (C0 + 2138) [P])) x0)) fun x1 => app (app (lift (.constAt (C0 + 1905) [P])) x0) x1,
+    doc := "of a multiplicatively bounded additive group norm `f` on a commutative ring (`f(uw) ≤ c f(u) f(w)` for a constant `c`) and an element `x`: the supremum of `f(xy)/f(y)` over the `y` with `f(y) ≠ 0`, a ring norm (Mathlib `normFromBounded`, the seminorm `seminormFromBounded' f`); defined where `f` is a multiplicatively bounded additive group norm" },
   { name := phrase!"modular character at $v$", ty := (P) ⟶ .real, value := close <| lamT (P) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1906) [P])) x0,
     doc := "of an element `g` of a locally compact topological group: the positive number `Δ(g)` with `μ(E g⁻¹) = Δ(g) μ(E)` for a left Haar measure `μ` and every Borel set `E` (Mathlib `MeasureTheory.Measure.modularCharacter g`)" }]
 def notionsWZ31 : List Notion := [
@@ -12324,6 +12361,16 @@ def notionsVZ41 : List Notion := [
   { name := phrase!"image-kernel morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 2127) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2133) [P])) x0) x1,
     doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2127) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
     doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms, kernels and images, with `g ∘ f = 0`: the morphism from the image of `f` to the kernel of `g` (Mathlib `imageToKernel' f g w`); defined where `g ∘ f = 0`" }]
+def notionsWZ41 : List Notion := [
+  { name := phrase!"dual basis of $v$ with respect to $v$", ty := ((P ⟶ Q)) ⟶ ((Q ⟶ Q ⟶ .par 2)) ⟶ (P ⟶ Q), doms := [none, dom2 ((Q ⟶ Q ⟶ .par 2)) fun x0 x1 => and (app (lift (.constAt (C0 + 1520) [P, Q, .par 2])) x0) (app (lift (.constAt (C0 + 1911) [Q, Q, .par 2])) x1)],
+    value := close <| lamT ((P ⟶ Q)) (fun _ => tt) fun x0 => lamT ((Q ⟶ Q ⟶ .par 2)) (fun x1 => and (app (lift (.constAt (C0 + 1520) [P, Q, .par 2])) x0) (app (lift (.constAt (C0 + 1911) [Q, Q, .par 2])) x1)) fun x1 => app (app (lift (.constAt (C0 + 2140) [P, Q, .par 2])) x0) x1,
+    doc := "of a basis `v` of a vector space `V` over a field `K`, indexed by a finite index set, and a nondegenerate bilinear form `B` on `V` (a family of maps `B_x : V → K`): the basis `w` with `B_{w_i}(v_j) = 1` for `i = j` and `0` otherwise (Mathlib `LinearMap.BilinForm.dualBasis`, of the bundled basis and form with these values); defined where `v` is a basis and `B` is nondegenerate" },
+  { name := phrase!"representing map of $v$ with respect to $v$ at $v$", ty := ((P ⟶ P ⟶ Q)) ⟶ ((P ⟶ P ⟶ Q)) ⟶ (P) ⟶ P, doms := [none, none, dom3 (P) fun x0 x1 _ => and (app (lift (.constAt (C0 + 1907) [P, Q])) x0) (app (lift (.constAt (C0 + 1911) [P, P, Q])) x1)],
+    value := close <| lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun x0 => lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun x1 => lamT (P) (fun _ => and (app (lift (.constAt (C0 + 1907) [P, Q])) x0) (app (lift (.constAt (C0 + 1911) [P, P, Q])) x1)) fun x2 => app (app (app (lift (.constAt (C0 + 2141) [P, Q])) x0) x1) x2,
+    doc := "of bilinear forms `B`, `C` on a finite-dimensional vector space `V` (families of maps `B_x`, `C_x : V → K`), `C` nondegenerate, and a vector `x`: the value at `x` of the linear map `φ` with `C_{φ(x)}(y) = B_x(y)` for all `x`, `y` (Mathlib `LinearMap.BilinForm.symmCompOfNondegenerate B C`, of the bundled forms with these values); defined where `B` is a bilinear form and `C` is nondegenerate" },
+  { name := phrase!"coordinate pairing of $v$ and $v$ with respect to $v$", ty := (Q) ⟶ (Q) ⟶ ((P ⟶ Q)) ⟶ .par 2, doms := [none, none, dom3 ((P ⟶ Q)) fun _ _ x2 => app (lift (.constAt (C0 + 1520) [P, Q, .par 2])) x2],
+    value := close <| lamT (Q) (fun _ => tt) fun x0 => lamT (Q) (fun _ => tt) fun x1 => lamT ((P ⟶ Q)) (fun x2 => app (lift (.constAt (C0 + 1520) [P, Q, .par 2])) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2142) [P, Q, .par 2])) x0) x1) x2,
+    doc := "of vectors `x`, `y` of a module over a commutative ring and a basis `v` of it: `∑_i x_i y_i`, the sum of the products of their coordinates (Mathlib `Module.Basis.toDualFlip v x y`, `Module.Basis.toDual v y x`, of the bundled basis with these values); defined where `v` is a basis" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13275,7 +13322,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41
 -- «SegA: notations»
 def methods : List Method := [
       { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },

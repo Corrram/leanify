@@ -615,6 +615,7 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.Algebra.Homology.ShortComplex.Abelian
 import Mathlib.Algebra.Homology.ImageToKernel
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
@@ -6098,9 +6099,9 @@ abbrev WZIsFinitePlaceOf {K : Type} [Field K] [NumberField K] (v : K → ℝ) : 
 abbrev WZIsInfinitePlaceOf {K : Type} [Field K] (v : K → ℝ) : Prop :=
   ∃ ψ : AbsoluteValue K ℝ, ⇑ψ = v ∧ NumberField.IsInfinitePlace ψ
 noncomputable abbrev WZMonotonicSequenceLimitOf {α : Type} [Preorder α] (s : ℝ → α) : α :=
-  open Classical in if h : Monotone (fun n : ℕ => s n) ∧ ∃ m : ℕ, ∀ n : ℕ, m ≤ n → s m = s n then monotonicSequenceLimit ⟨fun n : ℕ => s n, h.1⟩ else s 0
+  s ((sInf {n : ℕ | ∀ m : ℕ, n ≤ m → s n = s m} : ℕ) : ℝ)
 noncomputable abbrev WZMonotonicSequenceLimitIndexOf {α : Type} [Preorder α] (s : ℝ → α) : ℝ :=
-  open Classical in if h : Monotone (fun n : ℕ => s n) ∧ ∃ m : ℕ, ∀ n : ℕ, m ≤ n → s m = s n then (monotonicSequenceLimitIndex ⟨fun n : ℕ => s n, h.1⟩ : ℝ) else 0
+  ((sInf {n : ℕ | ∀ m : ℕ, n ≤ m → s n = s m} : ℕ) : ℝ)
 abbrev WZHasGenEigenvectorOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (x : M) (μ : R) (k : ℝ) (f : M → M) : Prop :=
   ∃ ψ : Module.End R M, ⇑ψ = f ∧ ψ.HasGenEigenvector μ ⌊k⌋₊ x
 noncomputable abbrev WZMaxGenEigenspaceIndexOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) (μ : R) : ℝ :=
@@ -6642,6 +6643,24 @@ noncomputable abbrev VZCokernelToAbelianCoimageOf {C : Type} [Leanify.Types.Smal
 open CategoryTheory in
 noncomputable abbrev VZImageToKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.image f ⟶ CategoryTheory.Limits.kernel g :=
   @dite _ (CategoryTheory.CategoryStruct.comp f g = 0) (Classical.propDecidable _) (fun h => imageToKernel' f g h) (fun _ => 0)
+abbrev WZEventuallyConstSeqOf {α : Type} (s : ℝ → α) : Prop :=
+  ∃ m : ℕ, ∀ n : ℕ, m ≤ n → s n = s m
+abbrev WZIsNormedAddGroupHomOf {M N : Type} [SeminormedAddCommGroup M] [SeminormedAddCommGroup N] (f : M → N) : Prop :=
+  ∃ ψ : NormedAddGroupHom M N, ⇑ψ = f
+abbrev WZRingSeminormOf {R : Type} [Ring R] (g : R → ℝ) : Prop :=
+  ∃ ψ : RingSeminorm R, ⇑ψ = g
+abbrev WZAddGroupNormOf {R : Type} [AddCommGroup R] (f : R → ℝ) : Prop :=
+  ∃ ψ : AddGroupNorm R, ⇑ψ = f
+abbrev WZMulBoundedOf {R : Type} [Monoid R] (f : R → ℝ) : Prop :=
+  ∃ c : ℝ, ∀ u w : R, f (u * w) ≤ c * f u * f w
+abbrev WZRingHomToComplexOf {A : Type} [CommRing A] (f : A → ℂ) : Prop :=
+  ∃ ψ : A →+* ℂ, ⇑ψ = f
+noncomputable abbrev WZBilinDualBasisOf {ι V K : Type} [Field K] [AddCommGroup V] [Module K V] [Fintype ι] [DecidableEq ι] (v : ι → V) (B : V → V → K) : ι → V :=
+  open Classical in if h : (∃ b : Module.Basis ι K V, ⇑b = v) ∧ ∃ β : LinearMap.BilinForm K V, (fun u w => β u w) = B ∧ β.Nondegenerate then ⇑(h.2.choose.dualBasis h.2.choose_spec.2 h.1.choose) else v
+noncomputable abbrev WZBilinSymmCompOf {V K : Type} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] (B₁ : V → V → K) (B₂ : V → V → K) (x : V) : V :=
+  open Classical in if h : (∃ β : LinearMap.BilinForm K V, (fun u w => β u w) = B₁) ∧ ∃ γ : LinearMap.BilinForm K V, (fun u w => γ u w) = B₂ ∧ γ.Nondegenerate then h.1.choose.symmCompOfNondegenerate h.2.choose h.2.choose_spec.2 x else x
+noncomputable abbrev WZBasisToDualFlipOf {ι M R : Type} [CommRing R] [AddCommGroup M] [Module R M] [DecidableEq ι] (x : M) (y : M) (v : ι → M) : R :=
+  open Classical in if h : ∃ b : Module.Basis ι R M, ⇑b = v then h.choose.toDualFlip x y else 0
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

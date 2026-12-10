@@ -10,7 +10,7 @@ Mathlib's and its proof is an instance or a lemma of Mathlib.
 namespace GapDeviceWZ1.Proofs
 open GapDeviceWZ1 Leanify.Types
 
-theorem proof0 : obligation0 := ⟨True.intro, by
+theorem proof0 : obligation0 := ⟨by unfold meaningful0; intros; assumption, by
   unfold claim0; intros; subst_vars; rename_i h _ _ _; obtain ⟨ψ, rfl⟩ := h; simp only [XAt_coe, PowerSeries.coeff_map]⟩
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1; intros; rename_i h; obtain ⟨ψ, rfl, -⟩ := h; exact ⟨ψ, rfl⟩⟩

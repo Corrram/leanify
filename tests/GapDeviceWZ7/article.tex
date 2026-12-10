@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about dual spaces, said through the map device (wave 1 of full Mathlib support, checkpoint 4, 2026-12-10): the dual basis of a basis with respect to a nondegenerate bilinear form, the map representing one bilinear form with respect to a nondegenerate one, and the coordinate pairing of two vectors in a basis; each defined only where its forms and bases are what Mathlib asks.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Dual spaces said by the map device, batch WZ}
+
+\begin{lemma}\label{bilindualbasis}
+Let $K$ be a field, let $V$ be a vector space over $K$, let $I$ be a finite index set, let $v\colon I\to V$ be an indexed basis and let $(B_x)_{x\in V}$ be a family of maps from $V$ to $K$. If $B$ is nondegenerate, then the dual basis of $v$ with respect to $B$ is an indexed basis.
+\end{lemma}
+
+\begin{lemma}\label{bilinsymmcomp}
+Let $K$ be a field, let $V$ be a finite-dimensional vector space over $K$ and let $(B_x)_{x\in V}$ be a family of maps from $V$ to $K$ and let $(C_x)_{x\in V}$ be a family of maps from $V$ to $K$. If $B$ is a bilinear form and $C$ is nondegenerate, then the representing map of $B$ with respect to $C$ at $0$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{basistodualflip}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $I$ be a finite index set, let $v\colon I\to M$ be an indexed basis, let $x\in M$ and let $i\in I$. Then the coordinate pairing of $x$ and $v_i$ with respect to $v$ equals the coordinate of $x$ at $i$ with respect to $v$.
+\end{lemma}
+
+\end{document}

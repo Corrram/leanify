@@ -24,11 +24,11 @@ Let $K$ be a field and let $v\colon K\to\mathbb{R}$ be an infinite place. Then $
 \end{lemma}
 
 \begin{lemma}\label{monotonicsequencelimit}
-Let $P$ be a preordered set and let $s$ be a sequence in $P$. Then the eventual value of $s$ equals the eventual value of $s$.
+Let $P$ be a preordered set and let $s$ be a sequence in $P$. If $s_n=s_0$ for all $n\in\mathbb{N}$, then the eventual value of $s$ equals $s_0$.
 \end{lemma}
 
 \begin{lemma}\label{monotonicsequencelimitindex}
-Let $P$ be a preordered set and let $s$ be a sequence in $P$. Then the stabilization index of $s$ is at least $0$.
+Let $P$ be a preordered set and let $s$ be a sequence in $P$. If $s$ is eventually constant, then the stabilization index of $s$ is at least $0$.
 \end{lemma}
 
 \begin{lemma}\label{hasgeneigenvector}
@@ -40,7 +40,7 @@ Let $R$ be a commutative ring, let $M$ be a module over $R$, let $f\colon M\to M
 \end{lemma}
 
 \begin{lemma}\label{maxgeneigenspaceindex}
-Let $R$ be a commutative ring, let $M$ be a module over $R$, let $f\colon M\to M$ be a map and let $c\in R$. Then the maximal generalized eigenspace index of $f$ for $c$ is at least $0$.
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $f\colon M\to M$ be a map and let $c\in R$. If $f$ is linear, then the maximal generalized eigenspace index of $f$ for $c$ is at least $0$.
 \end{lemma}
 
 \begin{lemma}\label{isboundedwrt}
@@ -48,7 +48,7 @@ Let $R$ and $S$ be rings, let $f\colon R\to S$ be a map, let $p\colon R\to\mathb
 \end{lemma}
 
 \begin{lemma}\label{opnorm}
-Let $M$ and $N$ be seminormed groups and let $f\colon M\to N$ be a normed quotient homomorphism. Then the operator norm of $f$ is at least $0$.
+Let $M$ and $N$ be seminormed groups and let $f\colon M\to N$ be a normed group homomorphism. Then the operator norm of $f$ is at least $0$.
 \end{lemma}
 
 \begin{lemma}\label{isselfadjoint}
@@ -64,19 +64,19 @@ Let $S$ be a commutative ring, let $N$ be a module over $S$, let $(B_x)_{x\in N}
 \end{lemma}
 
 \begin{lemma}\label{leftadjoint}
-Let $K$ be a field, let $V$ be a finite-dimensional vector space over $K$, let $(B_x)_{x\in V}$ be a family of maps from $V$ to $K$, let $f\colon V\to V$ be a map and let $x\in V$. Let $y$ be the form adjoint of $f$ for $B$ at $x$. Then $y=y$.
+Let $K$ be a field, let $V$ be a finite-dimensional vector space over $K$, let $(B_x)_{x\in V}$ be a family of maps from $V$ to $K$, let $f\colon V\to V$ be a map and let $x\in V$. If $B$ is nondegenerate and $f$ is linear, then the form adjoint of $f$ for $B$ at $x$ equals the form adjoint of $f$ for $B$ at $x$.
 \end{lemma}
 
 \begin{lemma}\label{nextfixed}
-Let $L$ be a complete lattice, let $f\colon L\to L$ be a map and let $x\in L$. Then the least fixed point of $f$ above $x$ equals the least fixed point of $f$ above $x$.
+Let $L$ be a complete lattice, let $f\colon L\to L$ be a map and let $x\in L$. If $f$ is monotone and $x\le f(x)$, then the least fixed point of $f$ above $x$ equals the least fixed point of $f$ above $x$.
 \end{lemma}
 
 \begin{lemma}\label{prevfixed}
-Let $L$ be a complete lattice, let $f\colon L\to L$ be a map and let $x\in L$. Then the greatest fixed point of $f$ below $x$ equals the greatest fixed point of $f$ below $x$.
+Let $L$ be a complete lattice, let $f\colon L\to L$ be a map and let $x\in L$. If $f$ is monotone and $f(x)\le x$, then the greatest fixed point of $f$ below $x$ equals the greatest fixed point of $f$ below $x$.
 \end{lemma}
 
 \begin{lemma}\label{bernsteinapprox}
-Let $f\colon\mathbb{R}\to\mathbb{R}$ be a map, let $n\ge0$ be an integer and let $x\in\mathbb{R}$. Let $y$ be the bernstein approximation of order $n$ of $f$ at $x$. Then $y=y$.
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a map, let $n\ge0$ be an integer and let $x\in[0,1]$. If $f$ is continuous on $[0,1]$, then the bernstein approximation of order $n$ of $f$ at $x$ equals the bernstein approximation of order $n$ of $f$ at $x$.
 \end{lemma}
 
 \begin{lemma}\label{posconvolution}

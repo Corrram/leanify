@@ -20,15 +20,35 @@ Let $M$ be an additive monoid and let $R$ be a topological ring. Let $f\colon M\
 \end{lemma}
 
 \begin{lemma}\label{normfromconst}
-Let $K$ be a field, let $g\colon K\to\mathbb{R}$ be a map and let $c\in K$ and $x\in K$. Let $y$ be the norm induced by $g$ and $c$ at $x$. Then $y=y$.
+Let $K$ be a field, let $g\colon K\to\mathbb{R}$ be a ring seminorm and let $c\in K$ and $x\in K$. If $g$ is power-multiplicative and $g(c)\neq0$, then the norm induced by $g$ and $c$ at $x$ equals the norm induced by $g$ and $c$ at $x$.
 \end{lemma}
 
 \begin{lemma}\label{normfrombounded}
-Let $R$ be a commutative ring, let $f\colon R\to\mathbb{R}$ be a map and let $x\in R$. Let $y$ be the multiplicative regularization of $f$ at $x$. Then $y=y$.
+Let $R$ be a commutative ring, let $f\colon R\to\mathbb{R}$ be an additive group norm and let $x\in R$. If $f$ is multiplicatively bounded, then the multiplicative regularization of $f$ at $x$ equals the multiplicative regularization of $f$ at $x$.
 \end{lemma}
 
 \begin{lemma}\label{modularcharacter}
 Let $G$ be a locally compact topological group and let $g\in G$. Let $y$ be the modular character at $g$. Then $0<y$.
+\end{lemma}
+
+\begin{lemma}\label{eventuallyconst}
+Let $P$ be a preordered set and let $s$ be a sequence in $P$. If $s_n=s_0$ for all $n\in\mathbb{N}$, then $s$ is eventually constant.
+\end{lemma}
+
+\begin{lemma}\label{ringseminorm}
+Let $K$ be a field and let $g\colon K\to\mathbb{R}$ be a ring seminorm. Then $g(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{addgroupnorm}
+Let $R$ be a commutative ring and let $f\colon R\to\mathbb{R}$ be an additive group norm. Then $f(x)\ge0$ for all $x\in R$.
+\end{lemma}
+
+\begin{lemma}\label{mulbounded}
+Let $R$ be a commutative ring and let $f\colon R\to\mathbb{R}$ be a ring seminorm. Then $f$ is multiplicatively bounded.
+\end{lemma}
+
+\begin{lemma}\label{normedaddgrouphom}
+Let $M$ and $N$ be seminormed groups and let $f\colon M\to N$ be a normed quotient homomorphism. Then $f$ is a normed group homomorphism.
 \end{lemma}
 
 \end{document}
