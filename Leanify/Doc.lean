@@ -5206,6 +5206,16 @@ def objNounName (tbl : List (List Codes × List Codes × Option (Codes × List M
 natural numbers whose terms `U_n` are each as the noun phrase says (its values elsewhere are not
 used). -/
 def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
+  -- (the objects of a signature `$f\colon X\to Y$` that are of a sort of the vocabulary which no
+  -- type of the article builds, schemes: the entries of one type at that sort, its morphisms
+  -- among them, where a built class makes it a category; `Elab.ensureBuiltSort`)
+  for c in np do
+    if let .m [_, _, .id x, _, .id y] := c then
+      for n in [x, y] do
+        let st ← get
+        let ty? : Option Ty := ((st.envBinders ++ st.fixed.map (·.2)).find? (·.name == n)).map (·.ty) <|>
+          (Elab.lookupLocal outer n).map (·.2)
+        if let some (.tcon k) := ty? then Elab.ensureBuiltSort (.tcon k)
   let st0 ← get
   -- a morphism with its source and target, `$f\colon X\to Y$` where `X` and `Y` are objects
   -- (letters that are no types of the article): the noun with the two as its complements,
@@ -5229,8 +5239,9 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
           (match Elab.lookupLocal outer n with | some (_, .tvar _) => true | _ => false)
         -- (or objects of a sort that is a category of the vocabulary, functors `F\colon C\to D`
         -- of whose sort the vocabulary has a noun with the guards: `$\alpha\colon F\to G$`)
+        -- (or of a sort of the vocabulary that no type of the article builds, schemes)
         let guarded (t : Ty) : Bool := match t with
-          | .tapp _ _ => st0.vocab.nouns.any fun nn => match nn.arg with
+          | .tapp _ _ | .tcon _ => st0.vocab.nouns.any fun nn => match nn.arg with
             | some (ws, at_, _) => at_ == t && ws == [w!"withsource"]
             | none => false
           | _ => false
@@ -5251,10 +5262,18 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     let phraseWords (p : Phrase) : List Codes := p.filterMap fun i => match i with | .w w => some w | _ => none
     let guardedNoun : Bool := st0.vocab.nouns.any fun nn =>
       (nn.arg.map (·.1)) == some [w!"withsource"] && (phraseWords nn.sing == words || phraseWords nn.plural == words)
-    let special := !guardedNoun && plain.any fun (c : Chunk) => match c with | .w w => kinds.contains w | _ => false
-    let asMorphism := if guardedNoun then plain else plain.map fun (c : Chunk) => match c with
-      | .w w => if kinds.contains w then Chunk.w w!"morphism" else c
-      | _ => c
+    -- (a noun of the morphisms of a sort of the vocabulary that no type of the article builds,
+    -- `a closed immersion $f\colon X\to Y$` of schemes: a morphism from `X` to `Y`, of which the
+    -- noun is said)
+    let fixedNoun : Bool := !guardedNoun && st0.vocab.nouns.any fun nn =>
+      nn.arg.isNone && phraseWords nn.sing == words && (match nn.ty with | .tapp (.tcon _) (.tcon _) => true | _ => false)
+    let special := fixedNoun || (!guardedNoun && plain.any fun (c : Chunk) => match c with | .w w => kinds.contains w | _ => false)
+    let asMorphism := if guardedNoun then plain
+      else if fixedNoun then (plain.filter fun (c : Chunk) => match c with
+        | .w w => w == w!"a" || w == w!"an" | _ => false) ++ [Chunk.w w!"morphism", Chunk.m [ft]]
+      else plain.map fun (c : Chunk) => match c with
+        | .w w => if kinds.contains w then Chunk.w w!"morphism" else c
+        | _ => c
     let b ← nounPhrase1 (asMorphism ++ [Chunk.w w!"withsource", .m [xt], .w w!"withtarget", .m [yt]]) outer
     if !special then return b
     -- (the noun of the morphism's own sort: of two categories, both have a noun `isomorphism`)

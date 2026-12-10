@@ -100,6 +100,11 @@ READABLE |= {"Sum", "Finsupp", "MvPolynomial"}
 # `M ⊗[R] N`; `$m\otimes n$` is the pure tensor `m ⊗ₜ[R] n`.
 READABLE |= {"TensorProduct"}
 
+# Large categories as sorts of the vocabulary (agent LZ, 2026-12-09): the schemes, a sort in `Type 1`
+# with the category class at its universe (`Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a
+# proper morphism.`, `Leanify.Types.LZSchemeOf`); their morphisms are `Quiver.Hom`.
+READABLE |= {"AlgebraicGeometry.Scheme"}
+
 # Types whose objects a sentence does not bind, but says through an object the core reads and
 # a property; the meaning chooses the bundled object (`if h : ∃ K : Subgroup G, ↑K = s then …
 # (Classical.choose h) else …`), and a result of such a type is said by its coercion. A row
@@ -183,6 +188,11 @@ DEVICES = {
     "arrow": "CategoryTheory.Arrow CategoryTheory.Over CategoryTheory.Under",
     # (the shape of a complex: `ComplexShape.up ℤ`, which the noun `cochain complex` fixes)
     "complex shape": "ComplexShape",
+    # (an object of a large concrete category by the type of the article that it bundles: `R : CommRingCat` is
+    # `CommRingCat.of R` of a commutative ring of the article (every object is one, `CommRingCat.of R.carrier`), a
+    # morphism by its ring homomorphism (`CommRingCat.ofHom`, the map device): `the spectrum of $R$` is
+    # `Spec (CommRingCat.of R)`; agent LZ)
+    "bundle": "CommRingCat",
 }
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 

@@ -1038,8 +1038,24 @@ class (a constant of the role `built class`, whose type is the class at the sort
 is Lean's instance: the functors between two categories are a category, Mathlib's
 `Functor.category`), the entries of one type are read at the sort with that class (its morphisms,
 the natural transformations; `genericAt` holds the sort once it is read). Only of a constructor
-with a composition (`builtComposition`). -/
+with a composition (`builtComposition`).
+
+A sort of the vocabulary that no type of the article builds (`.tcon k`: the schemes, a large
+category whose objects live in a higher universe) is read in the same way where a constant of the
+role `built class` gives it a class: the entries of one type are read at it with that class (its
+morphisms, the words about morphisms of a category). -/
 def ensureBuiltSort (t : Ty) : M Unit := do
+  if let .tcon k := t then
+    let st ← get
+    if st.genericAt.contains t then return
+    let V := st.vocab
+    let cls : List Ty := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+      match V.consts.getD i .prop with
+      | .tapp c (.tcon k') => if k' == k then some (.tapp c t) else none
+      | _ => none
+    if cls.isEmpty then return
+    set { st with genericAt := st.genericAt ++ [t], vocab := V.instancesAt t cls }
+    return
   let .tapp (.tapp (.tcon k) a) b := t | return
   let (.tvar _, .tvar _) := (a, b) | return
   if (← builtComposition k).isNone then return

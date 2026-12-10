@@ -5354,7 +5354,8 @@ def classes : List TyCon := [
   { name := w!"tensor product of modules", lean := w!"Leanify.Types.MNTensorOf", args := [.par 1, .par 2, .par 3], needs := [24, 35], argNeeds := [11, 35] },  -- K0 + 160
   { name := w!"disjoint union of a family of subsets", lean := w!"Leanify.Types.MNSigmaValOf", args := [.par 1, .par 2] },  -- K0 + 161
   { name := w!"functor category", lean := w!"Leanify.Types.VZFunctorCatOf", args := [.par 1, .par 2], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 162
-  { name := w!"product category", lean := w!"Leanify.Types.VZProdCatOf", args := [.par 1, .par 2], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] }  -- K0 + 163
+  { name := w!"product category", lean := w!"Leanify.Types.VZProdCatOf", args := [.par 1, .par 2], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 163
+  { name := w!"scheme", lean := w!"Leanify.Types.LZSchemeOf" }  -- K0 + 164
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7620,7 +7621,45 @@ def table25 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) ((.par 2))), w!"\\operatorname{Prod.snd}", w!"Leanify.Types.VZProdSndFunctorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) ((.par 2))) (P)]),  -- C0 + 2221
   (SQ ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), w!"\\operatorname{diag}", w!"Leanify.Types.VZDiagFunctorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) (Q)) (P)]),  -- C0 + 2222
   (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{leftAssocTensor}", w!"Leanify.Types.VZLeftAssocTensorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 7) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) ((.par 2))) (P), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) (Q)) ((.par 2))]),  -- C0 + 2223
-  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{rightAssocTensor}", w!"Leanify.Types.VZRightAssocTensorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 7) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) ((.par 2))) (P), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) (Q)) ((.par 2))])]  -- C0 + 2224
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{rightAssocTensor}", w!"Leanify.Types.VZRightAssocTensorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 7) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) ((.par 2))) (P), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) (Q)) ((.par 2))]),  -- C0 + 2224
+  (cls (SegA4.K0 + 3) (.tcon (K0 + 164)), w!"\\operatorname{SchemeCategory}", w!"Leanify.Types.LZSchemeCat", []),  -- C0 + 2225
+  ((.tcon (K0 + 164)) ⟶ .prop, w!"\\operatorname{IsAffine}", w!"Leanify.Types.LZSchemeIsAffineOf", []),  -- C0 + 2226
+  ((.tcon (K0 + 164)) ⟶ .prop, w!"\\operatorname{IsIntegral}", w!"Leanify.Types.LZSchemeIsIntegralOf", []),  -- C0 + 2227
+  ((.tcon (K0 + 164)) ⟶ .prop, w!"\\operatorname{IsReduced}", w!"Leanify.Types.LZSchemeIsReducedOf", []),  -- C0 + 2228
+  ((.tcon (K0 + 164)) ⟶ .prop, w!"\\operatorname{IsLocallyNoetherian}", w!"Leanify.Types.LZSchemeIsLocallyNoetherianOf", []),  -- C0 + 2229
+  ((.tcon (K0 + 164)) ⟶ .prop, w!"\\operatorname{IsNoetherian}", w!"Leanify.Types.LZSchemeIsNoetherianOf", []),  -- C0 + 2230
+  ((.tcon (K0 + 164)) ⟶ .prop, w!"\\operatorname{IsLocallyArtinian}", w!"Leanify.Types.LZSchemeIsLocallyArtinianOf", []),  -- C0 + 2231
+  ((.tcon (K0 + 164)) ⟶ .prop, w!"\\operatorname{IsArtinianScheme}", w!"Leanify.Types.LZSchemeIsArtinianSchemeOf", []),  -- C0 + 2232
+  ((.tcon (K0 + 164)) ⟶ .prop, w!"\\operatorname{IsQuasiAffine}", w!"Leanify.Types.LZSchemeIsQuasiAffineOf", []),  -- C0 + 2233
+  ((.tcon (K0 + 164)) ⟶ .prop, w!"\\operatorname{IsSeparated}", w!"Leanify.Types.LZSchemeIsSeparatedOf", []),  -- C0 + 2234
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsProper}", w!"Leanify.Types.LZIsProperOf", []),  -- C0 + 2235
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{QuasiCompact}", w!"Leanify.Types.LZQuasiCompactOf", []),  -- C0 + 2236
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{QuasiSeparated}", w!"Leanify.Types.LZQuasiSeparatedOf", []),  -- C0 + 2237
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsSeparated}", w!"Leanify.Types.LZIsSeparatedOf", []),  -- C0 + 2238
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsAffineHom}", w!"Leanify.Types.LZIsAffineHomOf", []),  -- C0 + 2239
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{Flat}", w!"Leanify.Types.LZFlatOf", []),  -- C0 + 2240
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{Etale}", w!"Leanify.Types.LZEtaleOf", []),  -- C0 + 2241
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{Smooth}", w!"Leanify.Types.LZSmoothOf", []),  -- C0 + 2242
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsFinite}", w!"Leanify.Types.LZIsFiniteOf", []),  -- C0 + 2243
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsIntegralHom}", w!"Leanify.Types.LZIsIntegralHomOf", []),  -- C0 + 2244
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{Surjective}", w!"Leanify.Types.LZSurjectiveOf", []),  -- C0 + 2245
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsDominant}", w!"Leanify.Types.LZIsDominantOf", []),  -- C0 + 2246
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsClosedImmersion}", w!"Leanify.Types.LZIsClosedImmersionOf", []),  -- C0 + 2247
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsOpenImmersion}", w!"Leanify.Types.LZIsOpenImmersionOf", []),  -- C0 + 2248
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsImmersion}", w!"Leanify.Types.LZIsImmersionOf", []),  -- C0 + 2249
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsPreimmersion}", w!"Leanify.Types.LZIsPreimmersionOf", []),  -- C0 + 2250
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{LocallyOfFiniteType}", w!"Leanify.Types.LZLocallyOfFiniteTypeOf", []),  -- C0 + 2251
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{LocallyOfFinitePresentation}", w!"Leanify.Types.LZLocallyOfFinitePresentationOf", []),  -- C0 + 2252
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{UniversallyClosed}", w!"Leanify.Types.LZUniversallyClosedOf", []),  -- C0 + 2253
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{UniversallyOpen}", w!"Leanify.Types.LZUniversallyOpenOf", []),  -- C0 + 2254
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{UniversallyInjective}", w!"Leanify.Types.LZUniversallyInjectiveOf", []),  -- C0 + 2255
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{FormallyUnramified}", w!"Leanify.Types.LZFormallyUnramifiedOf", []),  -- C0 + 2256
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{WeaklyEtale}", w!"Leanify.Types.LZWeaklyEtaleOf", []),  -- C0 + 2257
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{SurjectiveOnStalks}", w!"Leanify.Types.LZSurjectiveOnStalksOf", []),  -- C0 + 2258
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{LocallyQuasiFinite}", w!"Leanify.Types.LZLocallyQuasiFiniteOf", []),  -- C0 + 2259
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsLocalIso}", w!"Leanify.Types.LZIsLocalIsoOf", []),  -- C0 + 2260
+  ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) ⟶ .prop, w!"\\operatorname{IsSchemeTheoreticallyDominant}", w!"Leanify.Types.LZIsSchemeTheoreticallyDominantOf", []),  -- C0 + 2261
+  (SP ⟶ (.tcon (K0 + 164)), w!"\\operatorname{Spec}", w!"Leanify.Types.LZSpecOf", [cls 11])]  -- C0 + 2262
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -7891,7 +7930,34 @@ def indexed : List Nat := [
   C0 + 2132,
   C0 + 2133,
   C0 + 2208,
-  C0 + 2209
+  C0 + 2209,
+  C0 + 2235,
+  C0 + 2236,
+  C0 + 2237,
+  C0 + 2238,
+  C0 + 2239,
+  C0 + 2240,
+  C0 + 2241,
+  C0 + 2242,
+  C0 + 2243,
+  C0 + 2244,
+  C0 + 2245,
+  C0 + 2246,
+  C0 + 2247,
+  C0 + 2248,
+  C0 + 2249,
+  C0 + 2250,
+  C0 + 2251,
+  C0 + 2252,
+  C0 + 2253,
+  C0 + 2254,
+  C0 + 2255,
+  C0 + 2256,
+  C0 + 2257,
+  C0 + 2258,
+  C0 + 2259,
+  C0 + 2260,
+  C0 + 2261
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -7928,7 +7994,8 @@ def roles : List (Nat × Codes) := [
   (C0 + 2216, w!"hom second"),
   (C0 + 2217, w!"hom pair"),
   (C0 + 2218, w!"functor prod"),
-  (C0 + 2219, w!"functor pair")
+  (C0 + 2219, w!"functor pair"),
+  (C0 + 2225, w!"built class")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
@@ -8397,6 +8464,19 @@ def nounsWZ41 : List Noun := [
     doc := "of a real map `g` on a ring: `g(0) = 0`, `g(x + y) ≤ g(x) + g(y)`, `g(-x) = g(x)` and `g(xy) ≤ g(x) g(y)` for all `x`, `y` (Mathlib `RingSeminorm R`, the bundled seminorm with these values)" },
   { sing := phrase!"additive group norm", plural := phrase!"additive group norms", ty := (P ⟶ .real), pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2137) [P])) f,
     doc := "of a real map `f` on an additive abelian group: `f(0) = 0`, `f(x + y) ≤ f(x) + f(y)`, `f(-x) = f(x)` for all `x`, `y`, and `f(x) = 0` only for `x = 0` (Mathlib `AddGroupNorm R`, the bundled norm with these values)" }]
+def nounsLZ11 : List Noun := [
+  { sing := phrase!"scheme", plural := phrase!"schemes", ty := (.tcon (K0 + 164)), pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun _ => tt),
+    doc := "a scheme, an object of the large category of schemes: `Let $X$ and $Y$ be schemes.`; its morphisms `$f\\colon X\\to Y$` are those of the category (Mathlib `X : AlgebraicGeometry.Scheme`)" },
+  { sing := phrase!"closed immersion", plural := phrase!"closed immersions", ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))), pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2247) [])) f),
+    doc := "of a morphism of schemes: a homeomorphism onto a closed subset, surjective on the sheaves of rings (Mathlib `AlgebraicGeometry.IsClosedImmersion`)" },
+  { sing := phrase!"open immersion", plural := phrase!"open immersions", ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))), pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2248) [])) f),
+    doc := "of a morphism of schemes: an isomorphism onto an open subscheme (Mathlib `AlgebraicGeometry.IsOpenImmersion`)" },
+  { sing := phrase!"immersion", plural := phrase!"immersions", ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))), pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2249) [])) f),
+    doc := "of a morphism of schemes: a closed immersion into an open subscheme (Mathlib `AlgebraicGeometry.IsImmersion`)" },
+  { sing := phrase!"preimmersion", plural := phrase!"preimmersions", ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))), pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2250) [])) f),
+    doc := "of a morphism of schemes: an embedding on the points, surjective on the stalks (Mathlib `AlgebraicGeometry.IsPreimmersion`)" },
+  { sing := phrase!"local isomorphism", plural := phrase!"local isomorphisms", ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))), pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2260) [])) f),
+    doc := "of a morphism of schemes: every point of the source has an open neighbourhood on which it is an open immersion (Mathlib `AlgebraicGeometry.IsLocalIso`)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -8539,7 +8619,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -9987,6 +10067,106 @@ def modsQB21 : List Modifier := [
   { phrase := phrase!"hecke-compatible with $v$ and $v$", prenominal := false, ty := SP,
     pred := close <| lamT (SP) (fun _ => tt) fun a0 => lamT (SP) (fun _ => tt) fun a1 => lamT (SP) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 2199) [P])) s) a0) a1,
     doc := "of three subsets `Δ`, `H₁`, `H₂` of a group: `Δ` is a submonoid, `H₁` and `H₂` subgroups contained in it, and the double cosets `H₁ g H₂` with `g ∈ Δ` are finite unions of left cosets of `H₂` (Mathlib `IsHeckeTriple Δ H₁ H₂`)" }]
+def modsLZ11 : List Modifier := [
+  { phrase := phrase!"affine", prenominal := true, ty := (.tcon (K0 + 164)),
+    pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2226) [])) x),
+    doc := "of a scheme: isomorphic to the spectrum of a commutative ring (Mathlib `AlgebraicGeometry.IsAffine`)" },
+  { phrase := phrase!"integral", prenominal := true, ty := (.tcon (K0 + 164)),
+    pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2227) [])) x),
+    doc := "of a scheme: nonempty, with integral domains as the sections over its nonempty open sets (Mathlib `AlgebraicGeometry.IsIntegral`)" },
+  { phrase := phrase!"reduced", prenominal := true, ty := (.tcon (K0 + 164)),
+    pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2228) [])) x),
+    doc := "of a scheme: its rings of sections have no nonzero nilpotents (Mathlib `AlgebraicGeometry.IsReduced`)" },
+  { phrase := phrase!"locally noetherian", prenominal := true, ty := (.tcon (K0 + 164)),
+    pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2229) [])) x),
+    doc := "of a scheme: the sections over its affine open sets are noetherian rings (Mathlib `AlgebraicGeometry.IsLocallyNoetherian`)" },
+  { phrase := phrase!"noetherian", prenominal := true, ty := (.tcon (K0 + 164)),
+    pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2230) [])) x),
+    doc := "of a scheme: locally noetherian and quasi-compact (Mathlib `AlgebraicGeometry.IsNoetherian`)" },
+  { phrase := phrase!"locally artinian", prenominal := true, ty := (.tcon (K0 + 164)),
+    pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2231) [])) x),
+    doc := "of a scheme: the sections over its affine open sets are artinian rings (Mathlib `AlgebraicGeometry.IsLocallyArtinian`)" },
+  { phrase := phrase!"artinian", prenominal := true, ty := (.tcon (K0 + 164)),
+    pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2232) [])) x),
+    doc := "of a scheme: locally artinian and quasi-compact (Mathlib `AlgebraicGeometry.IsArtinianScheme`)" },
+  { phrase := phrase!"quasi-affine", prenominal := true, ty := (.tcon (K0 + 164)),
+    pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2233) [])) x),
+    doc := "of a scheme: quasi-compact, and an open subscheme of an affine scheme (Mathlib `AlgebraicGeometry.Scheme.IsQuasiAffine`)" },
+  { phrase := phrase!"separated", prenominal := true, ty := (.tcon (K0 + 164)),
+    pred := close (lamT (.tcon (K0 + 164)) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2234) [])) x),
+    doc := "of a scheme: its morphism to the terminal scheme is separated (Mathlib `AlgebraicGeometry.Scheme.IsSeparated`)" },
+  { phrase := phrase!"proper", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2235) [])) f),
+    doc := "of a morphism of schemes: separated, universally closed and locally of finite type (Mathlib `AlgebraicGeometry.IsProper`)" },
+  { phrase := phrase!"quasi-compact", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2236) [])) f),
+    doc := "of a morphism of schemes: the preimage of a quasi-compact open set is quasi-compact (Mathlib `AlgebraicGeometry.QuasiCompact`)" },
+  { phrase := phrase!"quasi-separated", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2237) [])) f),
+    doc := "of a morphism of schemes: its diagonal is quasi-compact (Mathlib `AlgebraicGeometry.QuasiSeparated`)" },
+  { phrase := phrase!"separated", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2238) [])) f),
+    doc := "of a morphism of schemes: its diagonal is a closed immersion (Mathlib `AlgebraicGeometry.IsSeparated`)" },
+  { phrase := phrase!"affine", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2239) [])) f),
+    doc := "of a morphism of schemes: the preimage of an affine open set is affine (Mathlib `AlgebraicGeometry.IsAffineHom`)" },
+  { phrase := phrase!"flat", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2240) [])) f),
+    doc := "of a morphism of schemes: the maps of its stalks are flat (Mathlib `AlgebraicGeometry.Flat`)" },
+  { phrase := phrase!"étale", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2241) [])) f),
+    doc := "of a morphism of schemes: smooth of relative dimension zero (Mathlib `AlgebraicGeometry.Etale`)" },
+  { phrase := phrase!"etale", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2241) [])) f),
+    doc := "of a morphism of schemes: smooth of relative dimension zero (Mathlib `AlgebraicGeometry.Etale`)" },
+  { phrase := phrase!"smooth", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2242) [])) f),
+    doc := "of a morphism of schemes: locally a standard smooth map of rings (Mathlib `AlgebraicGeometry.Smooth`)" },
+  { phrase := phrase!"finite", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2243) [])) f),
+    doc := "of a morphism of schemes: affine, and finite on the rings of sections over affine open sets (Mathlib `AlgebraicGeometry.IsFinite`)" },
+  { phrase := phrase!"integral", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2244) [])) f),
+    doc := "of a morphism of schemes: affine, and integral on the rings of sections over affine open sets (Mathlib `AlgebraicGeometry.IsIntegralHom`)" },
+  { phrase := phrase!"surjective", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2245) [])) f),
+    doc := "of a morphism of schemes: surjective on the points (Mathlib `AlgebraicGeometry.Surjective`)" },
+  { phrase := phrase!"dominant", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2246) [])) f),
+    doc := "of a morphism of schemes: its image is dense (Mathlib `AlgebraicGeometry.IsDominant`)" },
+  { phrase := phrase!"locally of finite type", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2251) [])) f),
+    doc := "of a morphism of schemes: locally a map of finite type of rings (Mathlib `AlgebraicGeometry.LocallyOfFiniteType`)" },
+  { phrase := phrase!"locally of finite presentation", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2252) [])) f),
+    doc := "of a morphism of schemes: locally a map of finite presentation of rings (Mathlib `AlgebraicGeometry.LocallyOfFinitePresentation`)" },
+  { phrase := phrase!"universally closed", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2253) [])) f),
+    doc := "of a morphism of schemes: every base change of it is closed on the points (Mathlib `AlgebraicGeometry.UniversallyClosed`)" },
+  { phrase := phrase!"universally open", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2254) [])) f),
+    doc := "of a morphism of schemes: every base change of it is open on the points (Mathlib `AlgebraicGeometry.UniversallyOpen`)" },
+  { phrase := phrase!"universally injective", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2255) [])) f),
+    doc := "of a morphism of schemes: every base change of it is injective on the points (Mathlib `AlgebraicGeometry.UniversallyInjective`)" },
+  { phrase := phrase!"formally unramified", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2256) [])) f),
+    doc := "of a morphism of schemes: locally a formally unramified map of rings (Mathlib `AlgebraicGeometry.FormallyUnramified`)" },
+  { phrase := phrase!"weakly étale", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2257) [])) f),
+    doc := "of a morphism of schemes: flat, with a flat diagonal (Mathlib `AlgebraicGeometry.WeaklyEtale`)" },
+  { phrase := phrase!"weakly etale", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2257) [])) f),
+    doc := "of a morphism of schemes: flat, with a flat diagonal (Mathlib `AlgebraicGeometry.WeaklyEtale`)" },
+  { phrase := phrase!"surjective on stalks", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2258) [])) f),
+    doc := "of a morphism of schemes: the maps of its stalks are surjective (Mathlib `AlgebraicGeometry.SurjectiveOnStalks`)" },
+  { phrase := phrase!"locally quasi-finite", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2259) [])) f),
+    doc := "of a morphism of schemes: locally a quasi-finite map of rings (Mathlib `AlgebraicGeometry.LocallyQuasiFinite`)" },
+  { phrase := phrase!"scheme-theoretically dominant", prenominal := true, ty := (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))),
+    pred := close (lamT (.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 164))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2261) [])) f),
+    doc := "of a morphism of schemes: the map of the structure sheaf into the direct image is injective (Mathlib `AlgebraicGeometry.IsSchemeTheoreticallyDominant`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11151,7 +11331,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -12641,6 +12821,9 @@ def notionsVZ61 : List Notion := [
     doc := "of a monoidal category `C`, on the product category `C × (C × C)`: the functor that takes `(X, (Y, Z))` to `(X ⊗ Y) ⊗ Z` (Mathlib `CategoryTheory.MonoidalCategory.leftAssocTensor`)" },
   { name := phrase!"right-associated tensor functor on $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := close <| lamT (SP) (fun _ => tt) fun c => app (lift (.constAt (C0 + 2224) [P, Q, (.par 2)])) c,
     doc := "of a monoidal category `C`, on the product category `C × (C × C)`: the functor that takes `(X, (Y, Z))` to `X ⊗ (Y ⊗ Z)` (Mathlib `CategoryTheory.MonoidalCategory.rightAssocTensor`)" }]
+def notionsLZ11 : List Notion := [
+  { name := phrase!"spectrum of $v$", ty := SP ⟶ (.tcon (K0 + 164)), value := .constAt (C0 + 2262) [P],
+    doc := "of a commutative ring: its prime spectrum as a scheme, `the spectrum of $R$` (Mathlib `AlgebraicGeometry.Spec (CommRingCat.of R)`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13592,7 +13775,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },

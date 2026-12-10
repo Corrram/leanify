@@ -254,7 +254,14 @@ def modelsFile : List String :=
     -- (a class at the type `α`, with the types it takes before it: `NormedSpace ℝ α`)
     let at_ (x : TyCon) : String :=
       " ".intercalate ([Codes.toString x.lean] ++ x.args.map (leanTy V) ++ ["α"])
-    let cls := V.tycons.flatMap fun c =>
+    -- (a sort of the vocabulary without a type argument, `Scheme`: a class that a constant of the
+    -- role `built class` names alone, as `Elab.ensureBuiltSort` reads it; it is a type, in `Type 1`)
+    let bare : List Nat := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+      match V.consts.getD i .prop with
+      | .tapp _ (.tcon k) => some k
+      | _ => none
+    let cls := V.tycons.zipIdx.flatMap fun (c, k) =>
+      if bare.contains k then ["example : Type _ := " ++ Codes.toString c.lean] else
       let L := at_ c
       -- (a class over another type of the article, `Module β α`: that type and its classes)
       let other := if c.args.any Ty.hasPar then

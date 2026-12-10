@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about schemes (Mathlib `AlgebraicGeometry.Scheme`, a large category: its objects in `Type 1`), read as objects of a sort of the vocabulary with the category class at its universe: properties of a scheme and of a morphism of schemes, composites of morphisms, and the spectrum of a commutative ring of the article.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Large categories as sorts of the vocabulary: schemes (agent LZ)}
+
+\begin{lemma}\label{weaklyflat}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a weakly étale morphism. Then $f$ is flat.
+\end{lemma}
+
+\begin{lemma}\label{lfplft}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a morphism. If $f$ is locally of finite presentation, then $f$ is locally of finite type.
+\end{lemma}
+
+\begin{lemma}\label{closedui}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a closed immersion. Then $f$ is universally injective.
+\end{lemma}
+
+\begin{lemma}\label{openuo}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be an open immersion. Then $f$ is universally open.
+\end{lemma}
+
+\begin{lemma}\label{compproper}
+Let $X$, $Y$ and $Z$ be schemes and let $f\colon X\to Y$ and $g\colon Y\to Z$ be proper morphisms. Then $g\circ f$ is proper.
+\end{lemma}
+
+\begin{lemma}\label{competale}
+Let $X$, $Y$ and $Z$ be schemes and let $f\colon X\to Y$ and $g\colon Y\to Z$ be étale morphisms. Then $g\circ f$ is étale.
+\end{lemma}
+
+\begin{lemma}\label{noethlocal}
+Let $X$ be a noetherian scheme. Then $X$ is locally noetherian.
+\end{lemma}
+
+\begin{lemma}\label{intred}
+Let $X$ be an integral scheme. Then $X$ is reduced.
+\end{lemma}
+
+\begin{lemma}\label{artnoeth}
+Let $X$ be an artinian scheme. Then $X$ is noetherian.
+\end{lemma}
+
+\begin{lemma}\label{artlocal}
+Let $X$ be an artinian scheme. Then $X$ is locally artinian.
+\end{lemma}
+
+\begin{lemma}\label{affqa}
+Let $X$ be an affine scheme. Then $X$ is quasi-affine.
+\end{lemma}
+
+\begin{lemma}\label{affsep}
+Let $X$ be an affine scheme. Then $X$ is separated.
+\end{lemma}
+
+\begin{lemma}\label{specaff}
+Let $R$ be a commutative ring. Then the spectrum of $R$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{specint}
+Let $R$ be an integral domain. Then the spectrum of $R$ is integral.
+\end{lemma}
+
+\begin{lemma}\label{closedpre}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a closed immersion. Then $f$ is a preimmersion.
+\end{lemma}
+
+\begin{lemma}\label{opensos}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be an open immersion. Then $f$ is surjective on stalks.
+\end{lemma}
+
+\begin{lemma}\label{immlqf}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be an immersion. Then $f$ is locally quasi-finite.
+\end{lemma}
+
+\begin{lemma}\label{isostd}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be an isomorphism. Then $f$ is scheme-theoretically dominant.
+\end{lemma}
+
+\begin{lemma}\label{specnoeth}
+Let $R$ be a noetherian commutative ring. Then the spectrum of $R$ is noetherian.
+\end{lemma}
+
+\end{document}

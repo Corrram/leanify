@@ -615,6 +615,25 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.AlgebraicGeometry.Morphisms.Flat
+import Mathlib.AlgebraicGeometry.Morphisms.Finite
+import Mathlib.AlgebraicGeometry.Morphisms.Integral
+import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
+import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+import Mathlib.AlgebraicGeometry.Morphisms.SurjectiveOnStalks
+import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+import Mathlib.AlgebraicGeometry.Morphisms.LocalIso
+import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.AlgebraicGeometry.Artinian
+import Mathlib.AlgebraicGeometry.QuasiAffine
 import Mathlib.CategoryTheory.Products.Basic
 import Mathlib.CategoryTheory.Adjunction.Evaluation
 import Mathlib.RingTheory.PowerSeries.Restricted
@@ -2929,18 +2948,20 @@ abbrev DiffContOnClOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommG
 abbrev LinIndepFam (ι M R : Type) [Ring R] [AddCommGroup M] [Module R M] (v : ι → M) : Prop := LinearIndependent R v
 abbrev LinIndepOnFam (ι M R : Type) [Ring R] [AddCommGroup M] [Module R M] (v : ι → M) (s : Set ι) : Prop := LinearIndepOn R v s
 abbrev addCommuteOf {α : Type} [Add α] (a b : α) : Prop := AddCommute a b
-/-- A small category (objects and morphisms in `Type`). -/
-class SmallCategory (C : Type) extends CategoryTheory.Category.{0, 0} C
+/-- A category of the article: its morphisms in `Type`, its objects in `Type` (a category that
+the article binds) or in a higher universe (a category of the vocabulary built from types:
+`ModuleCat R`, schemes, in `Type 1`). -/
+class SmallCategory.{u} (C : Type u) extends CategoryTheory.Category.{0, u} C
 /-- The morphisms of a category as one type: the type of a morphism before its source and
 target are said. A claim binds a morphism at `HomOf C X Y`. -/
-def ArrowsOf (C : Type) [SmallCategory C] : Type := Σ X Y : C, (X ⟶ Y)
+def ArrowsOf.{u} (C : Type u) [SmallCategory C] : Type u := Σ X Y : C, (X ⟶ Y)
 /-- The sort of the morphisms from `X` to `Y`. -/
-abbrev HomOf (C : Type) [SmallCategory C] (X Y : C) : Type := X ⟶ Y
-abbrev compOf {C : Type} [SmallCategory C] {X Y Z : C} (g : Y ⟶ Z) (f : X ⟶ Y) : X ⟶ Z := CategoryTheory.CategoryStruct.comp f g
-abbrev idOf (C : Type) [SmallCategory C] (X : C) : X ⟶ X := CategoryTheory.CategoryStruct.id X
-abbrev MonoOf {C : Type} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Mono f
-abbrev EpiOf {C : Type} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Epi f
-abbrev IsIsoOf {C : Type} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsIso f
+abbrev HomOf.{u} (C : Type u) [SmallCategory C] (X Y : C) : Type := X ⟶ Y
+abbrev compOf.{u} {C : Type u} [SmallCategory C] {X Y Z : C} (g : Y ⟶ Z) (f : X ⟶ Y) : X ⟶ Z := CategoryTheory.CategoryStruct.comp f g
+abbrev idOf.{u} (C : Type u) [SmallCategory C] (X : C) : X ⟶ X := CategoryTheory.CategoryStruct.id X
+abbrev MonoOf.{u} {C : Type u} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Mono f
+abbrev EpiOf.{u} {C : Type u} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Epi f
+abbrev IsIsoOf.{u} {C : Type u} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsIso f
 noncomputable abbrev prodObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : C := CategoryTheory.Limits.prod X Y
 noncomputable abbrev coprodObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : C := CategoryTheory.Limits.coprod X Y
 noncomputable abbrev biprodObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : C := CategoryTheory.Limits.biprod X Y
@@ -6856,6 +6877,51 @@ abbrev VZLeftAssocTensorOf {P C Q : Type} [Leanify.Types.SmallCategory P] [Leani
 abbrev VZRightAssocTensorOf {P C Q : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory Q] [CategoryTheory.MonoidalCategory C] [VZProdCatOf C Q P] [VZProdCatOf C C Q] (_ : Set P) : UFunctorOf P C :=
   CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := Q) (P := P))
     (CategoryTheory.Functor.comp (CategoryTheory.Functor.prod (CategoryTheory.Functor.id C) (VZProdCatOf.toProd (C := C) (D := C) (P := Q))) (CategoryTheory.MonoidalCategory.rightAssocTensor C))
+/-- LZ: the schemes (Mathlib `AlgebraicGeometry.Scheme`), a sort of the vocabulary in `Type 1`: a large
+category, whose objects the article binds (`Let $X$ be a scheme.`). -/
+abbrev LZSchemeOf : Type 1 := AlgebraicGeometry.Scheme.{0}
+/-- LZ: the category of schemes, as a category of the vocabulary (its morphisms in `Type`). -/
+instance LZSchemeCat : SmallCategory.{1} LZSchemeOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} AlgebraicGeometry.Scheme.{0})
+abbrev LZSchemeIsAffineOf (X : LZSchemeOf) : Prop := AlgebraicGeometry.IsAffine X
+abbrev LZSchemeIsIntegralOf (X : LZSchemeOf) : Prop := AlgebraicGeometry.IsIntegral X
+abbrev LZSchemeIsReducedOf (X : LZSchemeOf) : Prop := AlgebraicGeometry.IsReduced X
+abbrev LZSchemeIsLocallyNoetherianOf (X : LZSchemeOf) : Prop := AlgebraicGeometry.IsLocallyNoetherian X
+abbrev LZSchemeIsNoetherianOf (X : LZSchemeOf) : Prop := AlgebraicGeometry.IsNoetherian X
+abbrev LZSchemeIsLocallyArtinianOf (X : LZSchemeOf) : Prop := AlgebraicGeometry.IsLocallyArtinian X
+abbrev LZSchemeIsArtinianSchemeOf (X : LZSchemeOf) : Prop := AlgebraicGeometry.IsArtinianScheme X
+abbrev LZSchemeIsQuasiAffineOf (X : LZSchemeOf) : Prop := AlgebraicGeometry.Scheme.IsQuasiAffine X
+abbrev LZSchemeIsSeparatedOf (X : LZSchemeOf) : Prop := AlgebraicGeometry.Scheme.IsSeparated X
+abbrev LZIsProperOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsProper f
+abbrev LZQuasiCompactOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.QuasiCompact f
+abbrev LZQuasiSeparatedOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.QuasiSeparated f
+abbrev LZIsSeparatedOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsSeparated f
+abbrev LZIsAffineHomOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsAffineHom f
+abbrev LZFlatOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.Flat f
+abbrev LZEtaleOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.Etale f
+abbrev LZSmoothOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.Smooth f
+abbrev LZIsFiniteOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsFinite f
+abbrev LZIsIntegralHomOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsIntegralHom f
+abbrev LZSurjectiveOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.Surjective f
+abbrev LZIsDominantOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsDominant f
+abbrev LZIsClosedImmersionOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsClosedImmersion f
+abbrev LZIsOpenImmersionOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsOpenImmersion f
+abbrev LZIsImmersionOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsImmersion f
+abbrev LZIsPreimmersionOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsPreimmersion f
+abbrev LZLocallyOfFiniteTypeOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.LocallyOfFiniteType f
+abbrev LZLocallyOfFinitePresentationOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.LocallyOfFinitePresentation f
+abbrev LZUniversallyClosedOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.UniversallyClosed f
+abbrev LZUniversallyOpenOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.UniversallyOpen f
+abbrev LZUniversallyInjectiveOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.UniversallyInjective f
+abbrev LZFormallyUnramifiedOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.FormallyUnramified f
+abbrev LZWeaklyEtaleOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.WeaklyEtale f
+abbrev LZSurjectiveOnStalksOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.SurjectiveOnStalks f
+abbrev LZLocallyQuasiFiniteOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.LocallyQuasiFinite f
+abbrev LZIsLocalIsoOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsLocalIso f
+abbrev LZIsSchemeTheoreticallyDominantOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.IsSchemeTheoreticallyDominant f
+/-- LZ: the spectrum of a commutative ring of the article, as a scheme (the ring named as the set of its
+elements). -/
+noncomputable abbrev LZSpecOf {R : Type} [CommRing R] (_ : Set R) : LZSchemeOf := AlgebraicGeometry.Spec (CommRingCat.of R)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
