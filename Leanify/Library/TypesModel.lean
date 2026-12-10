@@ -615,6 +615,9 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Data.Set.Card
+import Mathlib.Combinatorics.SimpleGraph.Metric
+import Mathlib.Combinatorics.SimpleGraph.Girth
 import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 import Mathlib.Topology.EMetricSpace.Diam
@@ -7061,6 +7064,28 @@ noncomputable abbrev KSClosedEBallOf {α : Type} [MetricSpace α] (r : ENNReal) 
 noncomputable abbrev KSInfEDistOf {α : Type} [MetricSpace α] (x : α) (A : Set α) : ENNReal := Metric.infEDist x A
 noncomputable abbrev KSHausdorffEDistOf {α : Type} [MetricSpace α] (A B : Set α) : ENNReal := Metric.hausdorffEDist A B
 noncomputable abbrev KSEInfSepOf {α : Type} [MetricSpace α] (A : Set α) : ENNReal := A.einfsep
+/-- The element of `ℕ∞` that the model of an article takes as its default (`Vocab.typeLean`). -/
+noncomputable def KSENatZero : ℕ∞ := 0
+noncomputable abbrev KSENatOfRealOf (x : ℝ) : ℕ∞ := ((⌊x⌋₊ : ℕ) : ℕ∞)
+noncomputable abbrev KSENatAddOf (a b : ℕ∞) : ℕ∞ := a + b
+noncomputable abbrev KSENatMulOf (a b : ℕ∞) : ℕ∞ := a * b
+noncomputable abbrev KSENatLeOf (a b : ℕ∞) : Prop := a ≤ b
+noncomputable abbrev KSENatLtOf (a b : ℕ∞) : Prop := a < b
+noncomputable abbrev KSENatTopOf : ℕ∞ := ⊤
+noncomputable abbrev KSENatToRealOf (n : ℕ∞) : ℝ := (n.toNat : ℝ)
+noncomputable abbrev KSEncardOf {α : Type} (A : Set α) : ℕ∞ := A.encard
+noncomputable abbrev KSEMultiplicityOf {α : Type} [Monoid α] (a b : α) : ℕ∞ := emultiplicity a b
+noncomputable abbrev KSPSOrderOf {α : Type} [Ring α] (f : PowerSeries α) : ℕ∞ := f.order
+noncomputable abbrev KSMvPSOrderOf {α β : Type} [Ring α] (f : MvPowerSeries β α) : ℕ∞ := f.order
+noncomputable abbrev KSTrailingDegreeOf {α : Type} [Ring α] (p : Polynomial α) : ℕ∞ := p.trailingDegree
+noncomputable abbrev KSHeightOf {α : Type} [Preorder α] (x : α) : ℕ∞ := Order.height x
+noncomputable abbrev KSCoheightOf {α : Type} [Preorder α] (x : α) : ℕ∞ := Order.coheight x
+noncomputable abbrev KSGraphEDistOf {α : Type} (G : SimpleGraph α) (u v : α) : ℕ∞ := G.edist u v
+noncomputable abbrev KSGraphEDiamOf {α : Type} (G : SimpleGraph α) : ℕ∞ := G.ediam
+noncomputable abbrev KSGraphEccentOf {α : Type} (G : SimpleGraph α) (v : α) : ℕ∞ := G.eccent v
+noncomputable abbrev KSGraphRadiusOf {α : Type} (G : SimpleGraph α) : ℕ∞ := G.radius
+noncomputable abbrev KSGraphEGirthOf {α : Type} (G : SimpleGraph α) : ℕ∞ := G.egirth
+noncomputable abbrev KSGraphVertexCoverNumOf {α : Type} (G : SimpleGraph α) : ℕ∞ := G.vertexCoverNum
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

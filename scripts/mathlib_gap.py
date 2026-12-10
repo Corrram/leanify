@@ -99,6 +99,11 @@ READABLE |= {"Sum", "Finsupp", "MvPolynomial"}
 # article (a module over `R` with the class `Leanify.Types.MNTensorOf R M N T`), which the translator states as Mathlib's
 # `M ⊗[R] N`; `$m\otimes n$` is the pure tensor `m ⊗ₜ[R] n`.
 READABLE |= {"TensorProduct"}
+# (batch KS) `a multivariate power series over $R$ with variables in $X$` (`MvPowerSeries X R`), a sort of
+# two types; the extended nonnegative real numbers `[0,\infty]` (`ENNReal`), a base type of the field `types`
+# with its notation (`\infty`, `+`, `\le`, a nonnegative real number as an element); the extended natural
+# numbers (`ENat`, `an extended natural number`), a base type the same way.
+READABLE |= {"MvPowerSeries", "ENNReal", "ENat"}
 
 # Large categories as sorts of the vocabulary (agent LZ, 2026-12-09): the schemes, a sort in `Type 1`
 # with the category class at its universe (`Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a
