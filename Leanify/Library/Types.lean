@@ -5343,7 +5343,7 @@ def classes : List TyCon := [
   { name := w!"multiset", lean := w!"Multiset" },  -- K0 + 149
   { name := w!"power series", lean := w!"PowerSeries", needs := [10] },  -- K0 + 150
   { name := w!"cochain complex", lean := w!"Leanify.Types.UCochainComplexOf", needs := [SegA4.K0 + 3, SegA4.K0 + 5] },  -- K0 + 151
-  { name := w!"commutative semigroup", lean := w!"CommSemigroup", gives := [79, K0 + 0], carried := [.mul] }  -- K0 + 152
+  { name := w!"commutative semigroup", lean := w!"CommSemigroup", gives := [79, SegB1.K0 + 0], carried := [.mul] }  -- K0 + 152
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
