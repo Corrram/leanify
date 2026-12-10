@@ -807,9 +807,13 @@ def run : Nat → Mode → List MTok → R
       match r3 with
       | .sym 93 :: r4 =>
         -- (`[0,\infty]`: the extended nonnegative real numbers, the identifier of a symbol that a
-        -- vocabulary may name; an interval with a closed infinite end is no set of numbers)
+        -- vocabulary may name; an interval with a closed infinite end is no set of numbers;
+        -- `[-\infty,\infty]`: the extended real numbers, the same way)
         match a, b with
         | .num 0, .id n => if n == w!"\\infty" then some (.id w!"[0,\\infty]", r4) else some (.interval a b, r4)
+        | .neg (.id m), .id n =>
+          if m == w!"\\infty" && n == w!"\\infty" then some (.id w!"[-\\infty,\\infty]", r4)
+          else some (.interval a b, r4)
         | _, _ => some (.interval a b, r4)
       | .sym 41 :: r4 => some (.ival a b false true, r4)
       | _ => none

@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) that the base type `[-\infty,\infty]` (Mathlib `EReal`) opens: its arithmetic, `\exp` and `\log` between `[-\infty,\infty]` and `[0,\infty]`, the abscissa of absolute convergence of an L-series, exponential and linear growth rates, topological entropy.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The extended real numbers, batch KT}
+
+\begin{lemma}\label{abscissa}
+Let $f\colon\mathbb{N}\to\mathbb{C}$. Then the abscissa of absolute convergence of $f$ is at most the abscissa of absolute convergence of $f$.
+\end{lemma}
+
+\end{document}

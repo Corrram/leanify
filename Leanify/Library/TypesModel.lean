@@ -615,6 +615,13 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.EReal.Inv
+import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
+import Mathlib.Analysis.SpecialFunctions.Log.ERealExp
+import Mathlib.Analysis.Asymptotics.ExpGrowth
+import Mathlib.NumberTheory.LSeries.Convergence
+import Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
 import Mathlib.Analysis.Meromorphic.Order
 import Mathlib.Analysis.Complex.ValueDistribution.CharacteristicFunction
 import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
@@ -7569,6 +7576,33 @@ noncomputable abbrev MPDvrOrderOf {R : Type} [CommRing R] [IsDomain R] [IsDiscre
   (((IsDiscreteValuationRing.toWithBotNat x).unbotD 0 : ℕ) : ℝ)
 abbrev MPLineGraphAdjOf {V : Type} (f : Sym2 V) (G : SimpleGraph V) (e : Sym2 V) : Prop :=
   ∃ he : e ∈ G.edgeSet, ∃ hf : f ∈ G.edgeSet, G.lineGraph.Adj ⟨e, he⟩ ⟨f, hf⟩
+/-- The element of `[-∞,∞]` that the model of an article takes as its default (`Vocab.typeLean`). -/
+noncomputable def KTERealZero : EReal := 0
+noncomputable abbrev KTERealOfRealOf (x : ℝ) : EReal := (x : EReal)
+noncomputable abbrev KTERealAddableOf (a b : EReal) : Prop := ¬ (a = ⊤ ∧ b = ⊥) ∧ ¬ (a = ⊥ ∧ b = ⊤)
+noncomputable abbrev KTERealAddOf (a b : EReal) : EReal := a + b
+noncomputable abbrev KTERealNegOf (a : EReal) : EReal := -a
+noncomputable abbrev KTERealSubOf (a b : EReal) : EReal := a - b
+noncomputable abbrev KTERealMulOf (a b : EReal) : EReal := a * b
+noncomputable abbrev KTERealLeOf (a b : EReal) : Prop := a ≤ b
+noncomputable abbrev KTERealLtOf (a b : EReal) : Prop := a < b
+noncomputable abbrev KTERealExpOf (x : EReal) : ENNReal := EReal.exp x
+noncomputable abbrev KTENNLogOf (a : ENNReal) : EReal := ENNReal.log a
+noncomputable abbrev KTERealTopOf : EReal := ⊤
+noncomputable abbrev KTERealBotOf : EReal := ⊥
+noncomputable abbrev KTENNToERealOf (a : ENNReal) : EReal := (a : EReal)
+noncomputable abbrev KTERealNonnegOf (x : EReal) : Prop := 0 ≤ x
+noncomputable abbrev KTERealToENNOf (x : EReal) : ENNReal := x.toENNReal
+noncomputable abbrev KTERealAbsOf (x : EReal) : ENNReal := x.abs
+noncomputable abbrev KTAbscissaOfAbsConvOf (f : ℝ → ℂ) : EReal := LSeries.abscissaOfAbsConv (fun n : ℕ => f n)
+noncomputable abbrev KTExpGrowthSupOf (u : ℝ → ENNReal) : EReal := ExpGrowth.expGrowthSup (fun n : ℕ => u n)
+noncomputable abbrev KTExpGrowthInfOf (u : ℝ → ENNReal) : EReal := ExpGrowth.expGrowthInf (fun n : ℕ => u n)
+noncomputable abbrev KTERealLinGrowthSupOf (u : ℝ → EReal) : EReal := LinearGrowth.linearGrowthSup (fun n : ℕ => u n)
+noncomputable abbrev KTERealLinGrowthInfOf (u : ℝ → EReal) : EReal := LinearGrowth.linearGrowthInf (fun n : ℕ => u n)
+noncomputable abbrev KTCoverEntropyOf {α : Type} [UniformSpace α] (T : α → α) (F : Set α) : EReal := Dynamics.coverEntropy T F
+noncomputable abbrev KTCoverEntropyInfOf {α : Type} [UniformSpace α] (T : α → α) (F : Set α) : EReal := Dynamics.coverEntropyInf T F
+noncomputable abbrev KTRealLinGrowthSupOf (u : ℝ → ℝ) : EReal := LinearGrowth.linearGrowthSup (fun n : ℕ => ((u n : ℝ) : EReal))
+noncomputable abbrev KTRealLinGrowthInfOf (u : ℝ → ℝ) : EReal := LinearGrowth.linearGrowthInf (fun n : ℕ => ((u n : ℝ) : EReal))
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

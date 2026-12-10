@@ -109,6 +109,9 @@ READABLE |= {"TensorProduct"}
 # with its notation (`\infty`, `+`, `\le`, a nonnegative real number as an element); the extended natural
 # numbers (`ENat`, `an extended natural number`), a base type the same way.
 READABLE |= {"MvPowerSeries", "ENNReal", "ENat"}
+# (batch KT) the extended real numbers `[-\infty,\infty]` (`EReal`, `an extended real number`), a base type of the
+# field `types` the same way (`+`, `-`, `\le`, `\exp`, a real number as an element).
+READABLE |= {"EReal"}
 
 # Large categories as sorts of the vocabulary (agent LZ, 2026-12-09): the schemes, a sort in `Type 1`
 # with the category class at its universe (`Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a

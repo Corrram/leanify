@@ -7972,7 +7972,32 @@ def table28 : List (Ty × Codes × Codes × List Ty) := [
   (.real ⟶ .real ⟶ .real, w!"\\operatorname{polarCoord}", w!"Leanify.Types.MPPolarAngleOf", []),  -- C0 + 2546
   (P ⟶ P, w!"\\operatorname{OpenPartialHomeomorph.univUnitBall}", w!"Leanify.Types.MPUnivUnitBallOf", [cls 26, clsR 27]),  -- C0 + 2547
   (P ⟶ .real, w!"\\operatorname{IsDiscreteValuationRing.toWithBotNat}", w!"Leanify.Types.MPDvrOrderOf", [cls 11, cls 48, cls 105]),  -- C0 + 2548
-  ((cls (K0 + 153) (P)) ⟶ GR ⟶ (cls (K0 + 153) (P)) ⟶ .prop, w!"\\operatorname{SimpleGraph.lineGraph}", w!"Leanify.Types.MPLineGraphAdjOf", [])]  -- C0 + 2549
+  ((cls (K0 + 153) (P)) ⟶ GR ⟶ (cls (K0 + 153) (P)) ⟶ .prop, w!"\\operatorname{SimpleGraph.lineGraph}", w!"Leanify.Types.MPLineGraphAdjOf", []),  -- C0 + 2549
+  (.real ⟶ (.base 3), w!"", w!"Leanify.Types.KTERealOfRealOf", []),  -- C0 + 2550
+  ((.base 3) ⟶ (.base 3) ⟶ .prop, w!"", w!"Leanify.Types.KTERealAddableOf", []),  -- C0 + 2551
+  ((.base 3) ⟶ (.base 3) ⟶ (.base 3), w!"+", w!"Leanify.Types.KTERealAddOf", []),  -- C0 + 2552
+  ((.base 3) ⟶ (.base 3), w!"-", w!"Leanify.Types.KTERealNegOf", []),  -- C0 + 2553
+  ((.base 3) ⟶ (.base 3) ⟶ (.base 3), w!"-", w!"Leanify.Types.KTERealSubOf", []),  -- C0 + 2554
+  ((.base 3) ⟶ (.base 3) ⟶ (.base 3), w!"\\cdot", w!"Leanify.Types.KTERealMulOf", []),  -- C0 + 2555
+  ((.base 3) ⟶ (.base 3) ⟶ .prop, w!"\\le", w!"Leanify.Types.KTERealLeOf", []),  -- C0 + 2556
+  ((.base 3) ⟶ (.base 3) ⟶ .prop, w!"<", w!"Leanify.Types.KTERealLtOf", []),  -- C0 + 2557
+  ((.base 3) ⟶ (.base 1), w!"\\exp", w!"Leanify.Types.KTERealExpOf", []),  -- C0 + 2558
+  ((.base 1) ⟶ (.base 3), w!"\\log", w!"Leanify.Types.KTENNLogOf", []),  -- C0 + 2559
+  ((.base 3), w!"\\infty", w!"Leanify.Types.KTERealTopOf", []),  -- C0 + 2560
+  ((.base 3), w!"-\\infty", w!"Leanify.Types.KTERealBotOf", []),  -- C0 + 2561
+  ((.base 1) ⟶ (.base 3), w!"\\operatorname{toEReal}", w!"Leanify.Types.KTENNToERealOf", []),  -- C0 + 2562
+  ((.base 3) ⟶ .prop, w!"", w!"Leanify.Types.KTERealNonnegOf", []),  -- C0 + 2563
+  ((.base 3) ⟶ (.base 1), w!"\\operatorname{toENNReal}", w!"Leanify.Types.KTERealToENNOf", []),  -- C0 + 2564
+  ((.base 3) ⟶ (.base 1), w!"\\operatorname{abs}", w!"Leanify.Types.KTERealAbsOf", []),  -- C0 + 2565
+  ((.real ⟶ (.base 0)) ⟶ (.base 3), w!"\\operatorname{abscissaOfAbsConv}", w!"Leanify.Types.KTAbscissaOfAbsConvOf", []),  -- C0 + 2566
+  ((.real ⟶ (.base 1)) ⟶ (.base 3), w!"\\operatorname{expGrowthSup}", w!"Leanify.Types.KTExpGrowthSupOf", []),  -- C0 + 2567
+  ((.real ⟶ (.base 1)) ⟶ (.base 3), w!"\\operatorname{expGrowthInf}", w!"Leanify.Types.KTExpGrowthInfOf", []),  -- C0 + 2568
+  ((.real ⟶ (.base 3)) ⟶ (.base 3), w!"\\operatorname{linearGrowthSup}", w!"Leanify.Types.KTERealLinGrowthSupOf", []),  -- C0 + 2569
+  ((.real ⟶ (.base 3)) ⟶ (.base 3), w!"\\operatorname{linearGrowthInf}", w!"Leanify.Types.KTERealLinGrowthInfOf", []),  -- C0 + 2570
+  ((P ⟶ P) ⟶ SP ⟶ (.base 3), w!"\\operatorname{coverEntropy}", w!"Leanify.Types.KTCoverEntropyOf", [cls 144]),  -- C0 + 2571
+  ((P ⟶ P) ⟶ SP ⟶ (.base 3), w!"\\operatorname{coverEntropyInf}", w!"Leanify.Types.KTCoverEntropyInfOf", [cls 144]),  -- C0 + 2572
+  ((.real ⟶ .real) ⟶ (.base 3), w!"\\operatorname{linearGrowthSup}", w!"Leanify.Types.KTRealLinGrowthSupOf", []),  -- C0 + 2573
+  ((.real ⟶ .real) ⟶ (.base 3), w!"\\operatorname{linearGrowthInf}", w!"Leanify.Types.KTRealLinGrowthInfOf", [])]  -- C0 + 2574
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -8943,6 +8968,9 @@ def nounsVY21 : List Noun := [
     arg2 := some ([w!"over"], P, close <| lamT P (fun _ => tt) fun y => lamT (cls (K0 + 187)) (fun _ => tt) fun m => k2 (C0 + 2479) m y),
     needsArg := true,
     doc := "of an object `X` over an object `S` of a category, as data: a morphism `X ⟶ S` that makes `X` an object over `S`: `Let $\\sigma$ be a structure morphism of $X$ over $S$.` (Mathlib `σ : CategoryTheory.OverClass X S`)" }]
+def nounsKT21 : List Noun := [
+  { sing := phrase!"extended real number", plural := phrase!"extended real numbers", ty := (.base 3), pred := close (lamT (.base 3) (fun _ => tt) fun _ => tt),
+    doc := "a real number, `∞` or `-∞` (Mathlib `EReal`); also `Let $x\\in[-\\infty,\\infty]$`; `positively infinite`, `negatively infinite` and `finite` say which" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -9085,7 +9113,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31 ++ nounsVY21
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31 ++ nounsVY21 ++ nounsKT21
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -10776,6 +10804,16 @@ def modsMP21 : List Modifier := [
   { phrase := phrase!"adjacent to $v$ in the line graph of $v$", prenominal := false, ty := (cls (K0 + 153) (P)),
     pred := close <| lamT (cls (K0 + 153) (P)) (fun _ => tt) fun f => lamT GR (fun _ => tt) fun g => lamT (cls (K0 + 153) (P)) (fun _ => tt) fun e => app (app2 (lift (.constAt (C0 + 2549) [P])) f g) e,
     doc := "of two unordered pairs `e`, `f` of vertices and a simple graph `G`: `e` and `f` are different edges of `G` with a common vertex, adjacent vertices of the line graph of `G`, whose vertices are the edges of `G` (Mathlib `SimpleGraph.lineGraph`)" }]
+def modsKT21 : List Modifier := [
+  { phrase := phrase!"positively infinite", prenominal := false, ty := (.base 3),
+    pred := close <| lamT (.base 3) (fun _ => tt) fun x => eq x (lift (.constAt (C0 + 2560) [])),
+    doc := "of an extended real number: it is `∞` (Mathlib `x = ⊤` in `EReal`)" },
+  { phrase := phrase!"negatively infinite", prenominal := false, ty := (.base 3),
+    pred := close <| lamT (.base 3) (fun _ => tt) fun x => eq x (lift (.constAt (C0 + 2561) [])),
+    doc := "of an extended real number: it is `-∞` (Mathlib `x = ⊥` in `EReal`)" },
+  { phrase := phrase!"finite", prenominal := false, ty := (.base 3),
+    pred := close <| lamT (.base 3) (fun _ => tt) fun x => and (ne x (lift (.constAt (C0 + 2560) []))) (ne x (lift (.constAt (C0 + 2561) []))),
+    doc := "of an extended real number: it is a real number, neither `∞` nor `-∞` (Mathlib `x ≠ ⊤ ∧ x ≠ ⊥` in `EReal`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11940,7 +11978,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21 ++ modsKT21
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -13880,6 +13918,28 @@ def notionsMP21 : List Notion := [
   { name := phrase!"discrete valuation order of $v$", ty := P ⟶ .real, value := close <| lamT P (fun x => not (eq x (lift (.numAt 0 P)))) fun x => app (lift (.constAt (C0 + 2548) [P])) x,
     doms := [dom1 P fun x => not (eq x (lift (.numAt 0 P)))],
     doc := "of a nonzero element `x` of a discrete valuation ring: the natural number `n` with `x = u ϖ^n` for a unit `u` and a uniformizer `ϖ` (Mathlib `IsDiscreteValuationRing.toWithBotNat`, which is `⊥` at `0`); defined where `x ≠ 0`" }]
+def notionsKT21 : List Notion := [
+  { name := phrase!"extended real value of $v$", ty := (.base 1) ⟶ (.base 3), value := .constAt (C0 + 2562) [],
+    doc := "of an element `a` of `[0,∞]`: `a` as an extended real number (Mathlib `ENNReal.toEReal`)" },
+  { name := phrase!"nonnegative extended value of $v$", ty := (.base 3) ⟶ (.base 1), value := close <| lamT (.base 3) (fun x => app (lift (.constAt (C0 + 2563) [])) x) fun x => app (lift (.constAt (C0 + 2564) [])) x,
+    doms := [some (close <| lamT (.base 3) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2563) [])) x)],
+    doc := "of an extended real number `x ≥ 0`: `x` as an element of `[0,∞]` (Mathlib `EReal.toENNReal`); defined for `x ≥ 0`" },
+  { name := phrase!"extended absolute value of $v$", ty := (.base 3) ⟶ (.base 1), value := .constAt (C0 + 2565) [],
+    doc := "of an extended real number: its absolute value, an element of `[0,∞]`, `∞` at `∞` and `-∞` (Mathlib `EReal.abs`)" },
+  { name := phrase!"abscissa of absolute convergence of $v$", ty := (.real ⟶ (.base 0)) ⟶ (.base 3), value := .constAt (C0 + 2566) [],
+    doc := "of a sequence `f` of complex numbers: the infimum of the real numbers `s` at which the L-series `∑ f(n) n^{-s}` converges absolutely, `∞` if there is none, `-∞` if every `s` is one (Mathlib `LSeries.abscissaOfAbsConv`)" },
+  { name := phrase!"upper exponential growth of $v$", ty := (.real ⟶ (.base 1)) ⟶ (.base 3), value := .constAt (C0 + 2567) [],
+    doc := "of a sequence `u` in `[0,∞]`: the upper limit of `log(u n)/n`, an extended real number (Mathlib `ExpGrowth.expGrowthSup`)" },
+  { name := phrase!"lower exponential growth of $v$", ty := (.real ⟶ (.base 1)) ⟶ (.base 3), value := .constAt (C0 + 2568) [],
+    doc := "of a sequence `u` in `[0,∞]`: the lower limit of `log(u n)/n`, an extended real number (Mathlib `ExpGrowth.expGrowthInf`)" },
+  { name := phrase!"upper linear growth rate of $v$", ty := (.real ⟶ (.base 3)) ⟶ (.base 3), value := .constAt (C0 + 2569) [],
+    doc := "of a sequence `u` of extended real numbers: the upper limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthSup` in `EReal`)" },
+  { name := phrase!"lower linear growth rate of $v$", ty := (.real ⟶ (.base 3)) ⟶ (.base 3), value := .constAt (C0 + 2570) [],
+    doc := "of a sequence `u` of extended real numbers: the lower limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthInf` in `EReal`)" },
+  { name := phrase!"upper topological entropy of $v$ on $v$", ty := (P ⟶ P) ⟶ SP ⟶ (.base 3), value := .constAt (C0 + 2571) [P],
+    doc := "of a map `T` of a uniform space to itself and a set `F`: the topological entropy of `T` restricted to `F`, the supremum over the entourages of the upper exponential growth rate of the least size of a dynamical cover of `F` (Mathlib `Dynamics.coverEntropy`)" },
+  { name := phrase!"lower topological entropy of $v$ on $v$", ty := (P ⟶ P) ⟶ SP ⟶ (.base 3), value := .constAt (C0 + 2572) [P],
+    doc := "of a map `T` of a uniform space to itself and a set `F`: the same with the lower exponential growth rate (Mathlib `Dynamics.coverEntropyInf`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -14313,10 +14373,10 @@ def notions : List Notion := [
     doc := "of a family of sets of subsets of a type and a set `S` of indices: the finite intersections of sets `f i` with `f i` in the member at `i`, over the finite sets of indices in `S`; a π-system where every member is one (Mathlib `piiUnionInter`)" },
   { name := phrase!"upcrossing strategy of $v$ between $v$ and $v$ before $v$ at time $v$ at $v$", ty := (.real ⟶ P ⟶ .real) ⟶ .real ⟶ .real ⟶ .real ⟶ .real ⟶ P ⟶ .real, value := close <| lamT ((.real ⟶ P ⟶ .real)) (fun _ => tt) fun f => lamT (.real) (fun _ => tt) fun a => lamT (.real) (fun _ => tt) fun b => lamT (.real) (fun _ => tt) fun N => lamT (.real) (fun _ => tt) fun n => lamT (P) (fun _ => tt) fun w => app (app (app (app (app (app (lift (.constAt (C0 + 545) [P])) a) b) f) N) n) w,
     doc := "of a sequence of real functions on a type, two numbers `a` and `b`, two natural numbers `N`, `n` and a point: `1` where the time `n` lies between a lower crossing time and the next upper crossing time of the sequence before `N` at the point, the strategy that holds the process while it crosses from below `a` to above `b`, and `0` otherwise (Mathlib `MeasureTheory.upcrossingStrat`)" },
-  { name := phrase!"lower linear growth rate of $v$", ty := (.real ⟶ .real) ⟶ .real, value := .constAt (C0 + 548) [],
-    doc := "of a sequence of real numbers: the lower limit of `u n / n` in the extended real numbers, as a real number, `0` where it is infinite (Mathlib `LinearGrowth.linearGrowthInf`, of the sequence in `EReal`)" },
-  { name := phrase!"upper linear growth rate of $v$", ty := (.real ⟶ .real) ⟶ .real, value := .constAt (C0 + 549) [],
-    doc := "of a sequence of real numbers: the upper limit of `u n / n` in the extended real numbers, as a real number, `0` where it is infinite (Mathlib `LinearGrowth.linearGrowthSup`, of the sequence in `EReal`)" },
+  { name := phrase!"lower linear growth rate of $v$", ty := (.real ⟶ .real) ⟶ (.base 3), value := .constAt (C0 + 2574) [],
+    doc := "of a sequence of real numbers: the lower limit of `u n / n` in the extended real numbers, an extended real number, `∞` or `-∞` where it is infinite (Mathlib `LinearGrowth.linearGrowthInf`, of the sequence in `EReal`)" },
+  { name := phrase!"upper linear growth rate of $v$", ty := (.real ⟶ .real) ⟶ (.base 3), value := .constAt (C0 + 2573) [],
+    doc := "of a sequence of real numbers: the upper limit of `u n / n` in the extended real numbers, an extended real number, `∞` or `-∞` where it is infinite (Mathlib `LinearGrowth.linearGrowthSup`, of the sequence in `EReal`)" },
   { name := phrase!"termwise total of $v$ against $v$", ty := POL ⟶ (.real ⟶ P ⟶ Q) ⟶ Q, value := .constAt (C0 + 550) [P, Q],
     doc := "of a polynomial over a ring and a sequence of maps from the ring into an additive abelian group: the sum of the values `f n a` of the `n`-th map at the coefficient `a` of degree `n`, over the degrees with a nonzero coefficient (Mathlib `Polynomial.sum`)" },
   { name := phrase!"picard iterate of $v$ along $v$ from $v$ and $v$ at $v$", ty := (P ⟶ Q) ⟶ (.real ⟶ Q) ⟶ .real ⟶ Q ⟶ .real ⟶ Q, value := close <| lamT (P ⟶ Q) (fun _ => tt) fun f => lamT (.real ⟶ Q) (fun _ => tt) fun al => lamT (.real) (fun _ => tt) fun s => lamT (Q) (fun _ => tt) fun x => lamT (.real) (fun _ => tt) fun t => app (app (app (app (app (lift (.constAt (C0 + 551) [P, Q])) f) s) x) al) t,
@@ -14831,7 +14891,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },
@@ -14897,10 +14957,20 @@ namespace Segments
     { ty := (.base 2), op := .add, const := SegA.C0 + 2333, doc := "`a+b` of two extended natural numbers, `∞` if one of them is `∞` (Mathlib `a + b` in `ℕ∞`)" },
     { ty := (.base 2), op := .mul, const := SegA.C0 + 2334, doc := "`ab` of two extended natural numbers, with `0 · ∞ = 0` (Mathlib `a * b` in `ℕ∞`)" },
     { ty := (.base 2), op := .le, const := SegA.C0 + 2335, doc := "`a\\le b` of two extended natural numbers, where `∞` is above every number (Mathlib `a ≤ b` in `ℕ∞`)" },
-    { ty := (.base 2), op := .lt, const := SegA.C0 + 2336, doc := "`a<b` (`a>b`) of two extended natural numbers" }]
+    { ty := (.base 2), op := .lt, const := SegA.C0 + 2336, doc := "`a<b` (`a>b`) of two extended natural numbers" },
+    { ty := (.base 3), op := .ofReal, const := SegA.C0 + 2550, doc := "a real number `x` as an extended real number (Mathlib `(x : EReal)`)" },
+    { ty := (.base 3), op := .add, const := SegA.C0 + 2552, dom := some (close <| lamT (.base 3) (fun _ => tt) fun a => lamT (.base 3) (fun _ => tt) fun b => app2 (lift (.constAt (SegA.C0 + 2551) [])) a b), doc := "`a+b` of two extended real numbers (Mathlib `a + b` in `EReal`); defined where it is not `∞+(-∞)` or `(-∞)+∞`" },
+    { ty := (.base 3), op := .neg, const := SegA.C0 + 2553, doc := "`-a` of an extended real number, `-∞` for `∞` (Mathlib `-a` in `EReal`)" },
+    { ty := (.base 3), op := .sub, const := SegA.C0 + 2554, dom := some (close <| lamT (.base 3) (fun _ => tt) fun a => lamT (.base 3) (fun _ => tt) fun b => app2 (lift (.constAt (SegA.C0 + 2551) [])) a (app (lift (.constAt (SegA.C0 + 2553) [])) b)), doc := "`a-b` of two extended real numbers (Mathlib `a - b` in `EReal`); defined where it is not `∞-∞` or `(-∞)-(-∞)`" },
+    { ty := (.base 3), op := .mul, const := SegA.C0 + 2555, doc := "`ab` of two extended real numbers, with `0 · (±∞) = 0` (Mathlib `a * b` in `EReal`)" },
+    { ty := (.base 3), op := .le, const := SegA.C0 + 2556, doc := "`a\\le b` of two extended real numbers, `-∞` below and `∞` above every real number (Mathlib `a ≤ b` in `EReal`)" },
+    { ty := (.base 3), op := .lt, const := SegA.C0 + 2557, doc := "`a<b` (`a>b`) of two extended real numbers" },
+    { ty := (.base 3), op := (.fn w!"\\exp"), const := SegA.C0 + 2558, doc := "`\\exp x` of an extended real number, an element of `[0,∞]`: `0` at `-∞`, `∞` at `∞` (Mathlib `EReal.exp`)" },
+    { ty := (.base 1), op := (.fn w!"\\log"), const := SegA.C0 + 2559, doc := "`\\log a` of an element of `[0,∞]`, an extended real number: `-∞` at `0`, `∞` at `∞` (Mathlib `ENNReal.log`)" }]
 @[noinline] def baseSymbols : List Symbol := [
     { sym := w!"\\infty", ty := (.base 1), const := some (SegA.C0 + 2312), doc := "the greatest element `∞` of `[0,∞]` (Mathlib `⊤ : ℝ≥0∞`)" },
-    { sym := w!"[0,\\infty]", ty := (.base 1), doc := "the extended nonnegative real numbers `[0,∞]` (Mathlib `ℝ≥0∞`, `ENNReal`), as a domain: `Let $a\\in[0,\\infty]$`" }]
+    { sym := w!"[0,\\infty]", ty := (.base 1), doc := "the extended nonnegative real numbers `[0,∞]` (Mathlib `ℝ≥0∞`, `ENNReal`), as a domain: `Let $a\\in[0,\\infty]$`" },
+    { sym := w!"[-\\infty,\\infty]", ty := (.base 3), doc := "the extended real numbers `[-∞,∞]` (Mathlib `EReal`), as a domain: `Let $x\\in[-\\infty,\\infty]$`" }]
 end Segments
 
 /-- The classes and the constants with those of the segments. -/
@@ -16002,8 +16072,8 @@ def vocabCore : Vocab where
 /-- The vocabulary of the field, with its base types beyond `ℂ` (the extended nonnegative real numbers `[0,∞]`,
 with their notation: batch KS): an update of `vocabCore`, so that the code generator takes it. -/
 def vocab : Vocab := { vocabCore with
-  types := [w!"\\mathbb{C}", w!"[0,\\infty]", w!"\\mathbb{N}_\\infty"]
-  typeLean := [(w!"Complex", w!"Leanify.Types.complexZero"), (w!"ENNReal", w!"Leanify.Types.KSENNRealZero"), (w!"ENat", w!"Leanify.Types.KSENatZero")]
+  types := [w!"\\mathbb{C}", w!"[0,\\infty]", w!"\\mathbb{N}_\\infty", w!"[-\\infty,\\infty]"]
+  typeLean := [(w!"Complex", w!"Leanify.Types.complexZero"), (w!"ENNReal", w!"Leanify.Types.KSENNRealZero"), (w!"ENat", w!"Leanify.Types.KSENatZero"), (w!"EReal", w!"Leanify.Types.KTERealZero")]
   methods := Segments.baseMethods
   symbols := Segments.baseSymbols }
 

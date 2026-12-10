@@ -1,0 +1,22 @@
+tests/GapSortKT4/article.tex:15:31: info: claim 0: \forall x\in [-\infty,\infty],\ \forall y\in [-\infty,\infty],\ \le(x)(y)\land \le(y)(x)\Rightarrow x=y
+tests/GapSortKT4/article.tex:19:31: info: claim 1: \forall x\in [-\infty,\infty],\ --x=x
+tests/GapSortKT4/article.tex:23:31: info: claim 2: \forall x\in [-\infty,\infty],\ \forall y\in [-\infty,\infty],\ (\neg (x=\infty)\land \neg (x=-\infty))\land \neg (y=\infty)\land \neg (y=-\infty)\Rightarrow x+y=y+x
+tests/GapSortKT4/article.tex:23:31: info: claim 2 is meaningful if: \forall x\in [-\infty,\infty],\ \forall y\in [-\infty,\infty],\ (\neg (x=\infty)\land \neg (x=-\infty))\land \neg (y=\infty)\land \neg (y=-\infty)\Rightarrow x(y)\land y(x)
+tests/GapSortKT4/article.tex:27:31: info: claim 3: \forall x\in [-\infty,\infty],\ \neg (x=\infty)\land \neg (x=-\infty)\Rightarrow x-x=0
+tests/GapSortKT4/article.tex:27:31: info: claim 3 is meaningful if: \forall x\in [-\infty,\infty],\ \neg (x=\infty)\land \neg (x=-\infty)\Rightarrow x(-x)
+tests/GapSortKT4/article.tex:31:31: info: claim 4: \forall x\in [-\infty,\infty],\ 1\,x=x
+tests/GapSortKT4/article.tex:35:37: info: claim 5: \forall x\in [-\infty,\infty],\ x=\infty\Rightarrow \neg (\neg (x=\infty)\land \neg (x=-\infty))
+tests/GapSortKT4/article.tex:39:54: info: claim 6: \forall x\in \mathbb{R},\ \forall y\in [-\infty,\infty],\ y=x\Rightarrow \neg (y=\infty)\land \neg (y=-\infty)
+tests/GapSortKT4/article.tex:43:31: info: claim 7: \forall x\in [-\infty,\infty],\ \forall y\in [-\infty,\infty],\ \le(x)(y)\Rightarrow \le(\exp(x))(\exp(y))
+tests/GapSortKT4/article.tex:47:23: info: claim 8: \forall x\in [0,\infty],\ \exp(\log(x))=x
+tests/GapSortKT4/article.tex:51:23: info: claim 9: \forall x\in [0,\infty],\ \le(0)(\operatorname{toEReal}(x))
+tests/GapSortKT4/article.tex:55:29: info: claim 10: \forall x\in [-\infty,\infty],\ \le(0)(x)\Rightarrow \operatorname{toEReal}(\operatorname{toENNReal}(x))=x
+tests/GapSortKT4/article.tex:55:29: info: claim 10 is meaningful if: \forall x\in [-\infty,\infty],\ \le(0)(x)\Rightarrow x
+tests/GapSortKT4/article.tex:59:29: info: claim 11: \forall x\in [-\infty,\infty],\ \operatorname{abs}(-x)=\operatorname{abs}(x)
+tests/GapSortKT4/article.tex:63:39: info: claim 12: \forall x\in \mathbb{R}\to [0,\infty],\ \le(\operatorname{expGrowthInf}(x))(\operatorname{expGrowthSup}(x))
+tests/GapSortKT4/article.tex:67:45: info: claim 13: \forall x\in \mathbb{R}\to [-\infty,\infty],\ \le(\operatorname{linearGrowthInf}(x))(\operatorname{linearGrowthSup}(x))
+tests/GapSortKT4/article.tex:71:83: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\Rightarrow (\forall y\in X\to X,\ \forall z\in X\to \mathrm{Prop},\ \le(\operatorname{coverEntropyInf}(y)(z))(\operatorname{coverEntropy}(y)(z)))
+tests/GapSortKT4/article.tex:75:39: info: claim 15: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ \neg z\in \mathbb{N}\Rightarrow x(z)=0)\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{N}\Rightarrow x(y)=0)\Rightarrow \operatorname{linearGrowthSup}(x)=0
+tests/GapSortKT4/article.tex: 0 definitions, 16 claims
+  results: 32 compiled, 0 failed, 0 prose (of 32)
+  all: 32 compiled, 0 failed, 0 prose (of 32)
