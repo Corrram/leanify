@@ -7216,7 +7216,46 @@ def table21 : List (Ty × Codes × Codes × List Ty) := [
   (cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls 180, w!"\\operatorname{weierstrassMod}", w!"Leanify.Types.QNWeierstrassModOf", [cls 11, cls 49]),  -- C0 + 1833
   (cls (K0 + 150) ⟶ .prop, w!"\\operatorname{WeierstrassPrepDefined}", w!"Leanify.Types.QNWeierstrassPrepDefinedOf", [cls 11, cls 49]),  -- C0 + 1834
   (cls (K0 + 150) ⟶ cls 180, w!"\\operatorname{weierstrassDistinguished}", w!"Leanify.Types.QNWeierstrassPolyOf", [cls 11, cls 49]),  -- C0 + 1835
-  (cls (K0 + 150) ⟶ cls (K0 + 150), w!"\\operatorname{weierstrassUnit}", w!"Leanify.Types.QNWeierstrassUnitOf", [cls 11, cls 49])  -- C0 + 1836
+  (cls (K0 + 150) ⟶ cls (K0 + 150), w!"\\operatorname{weierstrassUnit}", w!"Leanify.Types.QNWeierstrassUnitOf", [cls 11, cls 49]),  -- C0 + 1836
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PushoutProduct}", w!"Leanify.Types.OZPushoutProductOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 11) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 1837
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PullbackHom}", w!"Leanify.Types.OZPullbackHomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 10) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 1838
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ .prop, w!"\\operatorname{HasImageMap}", w!"Leanify.Types.OZHasImageMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 30) (P)]),  -- C0 + 1839
+  (SP ⟶ SQ ⟶ SQ, w!"\\operatorname{limitsOfShape}", w!"Leanify.Types.OZLimitsOfShapeClassOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1840
+  (cls (SegA4.K0 + 4) ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PullbackProdFst}", w!"Leanify.Types.OZPullbackProdFstOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 10) (P), cls (SegA4.K0 + 26) (P)]),  -- C0 + 1841
+  (cls (SegA4.K0 + 4) ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PullbackProdSnd}", w!"Leanify.Types.OZPullbackProdSndOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 10) (P), cls (SegA4.K0 + 26) (P)]),  -- C0 + 1842
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PullbackDiagonalMapId}", w!"Leanify.Types.OZPullbackDiagonalMapIdOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 10) (P)]),  -- C0 + 1843
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{PushoutComparison}", w!"Leanify.Types.OZPushoutComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 11) (P), cls (SegA4.K0 + 11) (Q)]),  -- C0 + 1844
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{PullbackComparison}", w!"Leanify.Types.OZPullbackComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 10) (P), cls (SegA4.K0 + 10) (Q)]),  -- C0 + 1845
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{EqualizerComparison}", w!"Leanify.Types.OZEqualizerComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 18) (P), cls (SegA4.K0 + 18) (Q)]),  -- C0 + 1846
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{CoequalizerComparison}", w!"Leanify.Types.OZCoequalizerComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 19) (P), cls (SegA4.K0 + 19) (Q)]),  -- C0 + 1847
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{InitialComparison}", w!"Leanify.Types.OZInitialComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 12) (P), cls (SegA4.K0 + 12) (Q)]),  -- C0 + 1848
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{TerminalComparison}", w!"Leanify.Types.OZTerminalComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 13) (P), cls (SegA4.K0 + 13) (Q)]),  -- C0 + 1849
+  (P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{BiprodComparison}", w!"Leanify.Types.OZBiprodComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 22) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 22) (Q)]),  -- C0 + 1850
+  (P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{BiprodCocomparison}", w!"Leanify.Types.OZBiprodCocomparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 22) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 22) (Q)]),  -- C0 + 1851
+  ((P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), w!"\\operatorname{SigmaComparison}", w!"Leanify.Types.OZSigmaComparisonOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 45) (Q), cls (SegA4.K0 + 45) (.par 2)]),  -- C0 + 1852
+  ((P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), w!"\\operatorname{PiComparison}", w!"Leanify.Types.OZPiComparisonOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 46) (Q), cls (SegA4.K0 + 46) (.par 2)]),  -- C0 + 1853
+  ((P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), w!"\\operatorname{BiproductComparison}", w!"Leanify.Types.OZBiproductComparisonOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls (SegA4.K0 + 5) (.par 2), cls (SegA4.K0 + 23) (.par 2), cls 21]),  -- C0 + 1854
+  ((P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), w!"\\operatorname{BiproductCocomparison}", w!"Leanify.Types.OZBiproductCocomparisonOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls (SegA4.K0 + 5) (.par 2), cls (SegA4.K0 + 23) (.par 2), cls 21]),  -- C0 + 1855
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), w!"\\operatorname{LimitComparison}", w!"Leanify.Types.OZLimitComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 28) (Q), cls (SegA4.K0 + 28) (.par 2)]),  -- C0 + 1856
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), w!"\\operatorname{ColimitComparison}", w!"Leanify.Types.OZColimitComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 29) (Q), cls (SegA4.K0 + 29) (.par 2)]),  -- C0 + 1857
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{PreservesCofilteredLimits}", w!"Leanify.Types.OZPreservesCofilteredLimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1858
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{ReflectsCofilteredLimits}", w!"Leanify.Types.OZReflectsCofilteredLimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1859
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{ReflectsFilteredColimits}", w!"Leanify.Types.OZReflectsFilteredColimitsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1860
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{PreservesBinaryBiproducts}", w!"Leanify.Types.OZPreservesBinaryBiproductsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 5) (Q)]),  -- C0 + 1861
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{PreservesFiniteBiproducts}", w!"Leanify.Types.OZPreservesFiniteBiproductsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 5) (Q)]),  -- C0 + 1862
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{PreservesBiproducts}", w!"Leanify.Types.OZPreservesBiproductsOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 5) (Q)]),  -- C0 + 1863
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{ProdPullback}", w!"Leanify.Types.OZProdPullbackOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 13) (P), cls (SegA4.K0 + 10) (P), cls (SegA4.K0 + 26) (P)]),  -- C0 + 1864
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{CoprodPushout}", w!"Leanify.Types.OZCoprodPushoutOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 12) (P), cls (SegA4.K0 + 11) (P), cls (SegA4.K0 + 27) (P)]),  -- C0 + 1865
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{CoprodFst}", w!"Leanify.Types.OZCoprodFstOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 27) (P)]),  -- C0 + 1866
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{CoprodSnd}", w!"Leanify.Types.OZCoprodSndOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 27) (P)]),  -- C0 + 1867
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{ProdInl}", w!"Leanify.Types.OZProdInlOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 26) (P)]),  -- C0 + 1868
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{ProdInr}", w!"Leanify.Types.OZProdInrOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 26) (P)]),  -- C0 + 1869
+  (P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{ProdComparison}", w!"Leanify.Types.OZProdComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 26) (P), cls (SegA4.K0 + 26) (Q)]),  -- C0 + 1870
+  (P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{CoprodComparison}", w!"Leanify.Types.OZCoprodComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 27) (P), cls (SegA4.K0 + 27) (Q)]),  -- C0 + 1871
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{ImagePreComp}", w!"Leanify.Types.OZImagePreCompOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 30) (P)]),  -- C0 + 1872
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{KernelFactorThruImage}", w!"Leanify.Types.OZKernelFactorThruImageOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 30) (P), cls (SegA4.K0 + 20) (P)]),  -- C0 + 1873
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PullbackZeroZero}", w!"Leanify.Types.OZPullbackZeroZeroOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 9) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 26) (P)]),  -- C0 + 1874
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PushoutZeroZero}", w!"Leanify.Types.OZPushoutZeroZeroOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 9) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 27) (P)])  -- C0 + 1875
 ]
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
@@ -7406,7 +7445,39 @@ def indexed : List Nat := [
   C0 + 1769,
   C0 + 1770,
   C0 + 1771,
-  C0 + 1772
+  C0 + 1772,
+  C0 + 1837,
+  C0 + 1838,
+  C0 + 1839,
+  C0 + 1841,
+  C0 + 1842,
+  C0 + 1843,
+  C0 + 1844,
+  C0 + 1845,
+  C0 + 1846,
+  C0 + 1847,
+  C0 + 1848,
+  C0 + 1849,
+  C0 + 1850,
+  C0 + 1851,
+  C0 + 1852,
+  C0 + 1853,
+  C0 + 1854,
+  C0 + 1855,
+  C0 + 1856,
+  C0 + 1857,
+  C0 + 1864,
+  C0 + 1865,
+  C0 + 1866,
+  C0 + 1867,
+  C0 + 1868,
+  C0 + 1869,
+  C0 + 1870,
+  C0 + 1871,
+  C0 + 1872,
+  C0 + 1873,
+  C0 + 1874,
+  C0 + 1875
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -9105,6 +9176,28 @@ def modsQN31 : List Modifier := [
   { phrase := phrase!"weierstrass-admissible", prenominal := false, ty := cls (K0 + 150),
     pred := close <| lamT (cls (K0 + 150)) (fun _ => tt) (k1 (C0 + 1830)),
     doc := "of a power series `g` over a local commutative ring: the coefficient of `g` at the order of its image modulo the maximal ideal is a unit, so that every power series can be divided by `g` with a polynomial remainder (Mathlib `PowerSeries.IsWeierstrassDivisor g`)" }]
+def modsOZ21 : List Modifier := [
+  { phrase := phrase!"admitting an image map to $v$ along $v$ and $v$", prenominal := false, ty := cls (SegA4.K0 + 4),
+    pred := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a0 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a1 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun a2 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun s => app (app (app (app (lift (.constAt (C0 + 1839) [P])) s) a0) a1) a2,
+    doc := "of four morphisms `f : W ⟶ X`, `g : Y ⟶ Z`, `u : W ⟶ Y`, `v : X ⟶ Z` of a category with images: the square is commutative, `u ≫ g = f ≫ v`, and there is a morphism from the image of `f` to the image of `g` that commutes with the factorisations (Mathlib `∃ h : CategoryTheory.CategoryStruct.comp u g = CategoryTheory.CategoryStruct.comp f v, CategoryTheory.Limits.HasImageMap (Arrow.homMk u v h)`)" },
+  { phrase := phrase!"preserving cofiltered limits", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1858) [P, Q])) f,
+    doc := "of a functor between small categories: it takes every limit cone of a small cofiltered diagram to a limit cone (Mathlib `CategoryTheory.Limits.PreservesCofilteredLimitsOfSize F`, at the universe of the categories)" },
+  { phrase := phrase!"reflecting cofiltered limits", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1859) [P, Q])) f,
+    doc := "of a functor between small categories: a cone of a small cofiltered diagram whose image is a limit cone is one (Mathlib `CategoryTheory.Limits.ReflectsCofilteredLimitsOfSize F`, at the universe of the categories)" },
+  { phrase := phrase!"reflecting filtered colimits", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1860) [P, Q])) f,
+    doc := "of a functor between small categories: a cocone of a small filtered diagram whose image is a colimit cocone is one (Mathlib `CategoryTheory.Limits.ReflectsFilteredColimitsOfSize F`, at the universe of the categories)" },
+  { phrase := phrase!"preserving binary biproducts", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1861) [P, Q])) f,
+    doc := "of a functor between categories with zero morphisms: it preserves zero morphisms and takes every bilimit bicone over two objects to a bilimit bicone (Mathlib `CategoryTheory.Limits.PreservesBinaryBiproducts F`, with `F` preserving zero morphisms)" },
+  { phrase := phrase!"preserving finite biproducts", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1862) [P, Q])) f,
+    doc := "of a functor between categories with zero morphisms: it preserves zero morphisms and takes every bilimit bicone over a finite family to a bilimit bicone (Mathlib `CategoryTheory.Limits.PreservesFiniteBiproducts F`, with `F` preserving zero morphisms)" },
+  { phrase := phrase!"preserving small biproducts", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1863) [P, Q])) f,
+    doc := "of a functor between categories with zero morphisms: it preserves zero morphisms and takes every bilimit bicone over a family indexed by a set to a bilimit bicone (Mathlib `CategoryTheory.Limits.PreservesBiproducts F`, with `F` preserving zero morphisms)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10269,7 +10362,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -11184,6 +11277,71 @@ def notionsQN31 : List Notion := [
   { name := phrase!"weierstrass unit of $v$", ty := cls (K0 + 150) ⟶ cls (K0 + 150), value := close <| lamT (cls (K0 + 150)) (fun g => app (lift (.constAt (C0 + 1834) [P])) g) fun g => app (lift (.constAt (C0 + 1836) [P])) g,
     doms := [dom1 (cls (K0 + 150)) (fun g => app (lift (.constAt (C0 + 1834) [P])) g)],
     doc := "of a power series `g` over a local commutative ring that is complete for its maximal ideal, with `g` nonzero modulo the maximal ideal: the unit `h` with `g = f h` for the weierstrass polynomial `f` of `g`, as chosen by Mathlib; defined where the ring is complete and `g` is nonzero modulo the maximal ideal (Mathlib `PowerSeries.weierstrassUnit g hg`)" }]
+def notionsOZ21 : List Notion := [
+  { name := phrase!"pushout-product of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1837) [P],
+    doc := "of two morphisms `f : X ⟶ Y` and `g : Z ⟶ W` of a monoidal category with pushouts: the morphism from the pushout of `f ▷ Z` and `X ◁ g` to `Y ⊗ W` induced by `Y ◁ g` and `f ▷ W` (Mathlib `((CategoryTheory.MonoidalCategory.Arrow.pushoutProduct.obj (Arrow.mk f)).obj (Arrow.mk g)).hom`)" },
+  { name := phrase!"pullback-hom of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1838) [P],
+    doc := "of two morphisms `f : X ⟶ Y` and `g : Z ⟶ W` of a monoidal closed category with pullbacks: the morphism from the internal hom `[Y, Z]` to the pullback of `[X, g]` and `[f, W]` induced by `[f, Z]` and `[Y, g]` (Mathlib `((CategoryTheory.MonoidalCategory.Arrow.pullbackHom.obj (op (Arrow.mk f))).obj (Arrow.mk g)).hom`)" },
+  { name := phrase!"class of limits of shape $v$ in $v$", ty := SP ⟶ SQ ⟶ SQ, value := .constAt (C0 + 1840) [P, Q],
+    doc := "of a category `J` (named as the whole set of its objects) and a subset `A` of a category: the objects that are the point of a limit cone of a diagram of shape `J` with all its values in `A` (Mathlib `CategoryTheory.ObjectProperty.limitsOfShape A J`)" },
+  { name := phrase!"pullback-product morphism of $v$ and $v$ along the first projection", ty := cls (SegA4.K0 + 4) ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1841) [P],
+    doc := "of a morphism `f : X ⟶ Y` and an object `Z` of a category with pullbacks and binary products: the morphism from the pullback of `f` and the first projection `Y ⨯ Z ⟶ Y` to `X ⨯ Z`, an isomorphism (Mathlib `(CategoryTheory.Limits.pullbackProdFstIsoProd f Z).hom`)" },
+  { name := phrase!"pullback-product morphism of $v$ and $v$ along the second projection", ty := cls (SegA4.K0 + 4) ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1842) [P],
+    doc := "of a morphism `f : X ⟶ Y` and an object `Z` of a category with pullbacks and binary products: the morphism from the pullback of the second projection `Z ⨯ Y ⟶ Y` and `f` to `Z ⨯ X`, an isomorphism (Mathlib `(CategoryTheory.Limits.pullbackProdSndIsoProd f Z).hom`)" },
+  { name := phrase!"pullback-diagonal morphism of $v$ and $v$ over $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1843) [P],
+    doc := "of three morphisms `f : X ⟶ T`, `g : Y ⟶ T`, `i : T ⟶ S` of a category with pullbacks: the morphism from the pullback of the diagonal of `i` and the morphism `X ×_S Y ⟶ T ×_S T` induced by `f` and `g` to the pullback of `f` and `g`, an isomorphism (Mathlib `(CategoryTheory.Limits.pullbackDiagonalMapIdIso f g i).hom`)" },
+  { name := phrase!"pushout comparison of $v$ and $v$ under $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1844) [P, Q],
+    doc := "of two morphisms `f : X ⟶ Y`, `g : X ⟶ Z` of a category with pushouts and a functor `G` into a category with pushouts: the morphism from the pushout of `G(f)` and `G(g)` to the image under `G` of the pushout of `f` and `g` (Mathlib `CategoryTheory.Limits.pushoutComparison G f g`)" },
+  { name := phrase!"pullback comparison of $v$ and $v$ under $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1845) [P, Q],
+    doc := "of two morphisms `f : X ⟶ Z`, `g : Y ⟶ Z` of a category with pullbacks and a functor `G` into a category with pullbacks: the morphism from the image under `G` of the pullback of `f` and `g` to the pullback of `G(f)` and `G(g)` (Mathlib `CategoryTheory.Limits.pullbackComparison G f g`)" },
+  { name := phrase!"equalizer comparison of $v$ and $v$ under $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1846) [P, Q],
+    doc := "of two parallel morphisms `f g : X ⟶ Y` of a category with equalizers and a functor `G` into a category with equalizers: the morphism from the image under `G` of the equalizer of `f` and `g` to the equalizer of `G(f)` and `G(g)` (Mathlib `CategoryTheory.Limits.equalizerComparison f g G`)" },
+  { name := phrase!"coequalizer comparison of $v$ and $v$ under $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1847) [P, Q],
+    doc := "of two parallel morphisms `f g : X ⟶ Y` of a category with coequalizers and a functor `G` into a category with coequalizers: the morphism from the coequalizer of `G(f)` and `G(g)` to the image under `G` of the coequalizer of `f` and `g` (Mathlib `CategoryTheory.Limits.coequalizerComparison f g G`)" },
+  { name := phrase!"comparison of initial objects under $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1848) [P, Q],
+    doc := "of a functor `G` between categories with initial objects: the unique morphism from the initial object to the image under `G` of the initial object (Mathlib `CategoryTheory.Limits.initialComparison G`)" },
+  { name := phrase!"comparison of terminal objects under $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1849) [P, Q],
+    doc := "of a functor `G` between categories with terminal objects: the unique morphism from the image under `G` of the terminal object to the terminal object (Mathlib `CategoryTheory.Limits.terminalComparison G`)" },
+  { name := phrase!"binary biproduct comparison of $v$ and $v$ under $v$", ty := P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1850) [P, Q],
+    doc := "of two objects `X`, `Y` of a category with zero morphisms and binary biproducts and a functor `G` into such a category: the morphism `G(X ⊞ Y) ⟶ G(X) ⊞ G(Y)` with components the images of the projections (Mathlib `CategoryTheory.Functor.biprodComparison G X Y`)" },
+  { name := phrase!"binary biproduct cocomparison of $v$ and $v$ under $v$", ty := P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1851) [P, Q],
+    doc := "of two objects `X`, `Y` of a category with zero morphisms and binary biproducts and a functor `G` into such a category: the morphism `G(X) ⊞ G(Y) ⟶ G(X ⊞ Y)` with components the images of the inclusions (Mathlib `CategoryTheory.Functor.biprodComparison' G X Y`)" },
+  { name := phrase!"coproduct comparison of $v$ under $v$", ty := (P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), value := .constAt (C0 + 1852) [P, Q, .par 2],
+    doc := "of a family `f : J → C` of objects of a category with coproducts and a functor `G` into a category with coproducts: the morphism from the coproduct of the images `G(f j)` to the image under `G` of the coproduct of `f` (Mathlib `CategoryTheory.Limits.sigmaComparison G f`)" },
+  { name := phrase!"product comparison of $v$ under $v$", ty := (P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), value := .constAt (C0 + 1853) [P, Q, .par 2],
+    doc := "of a family `f : J → C` of objects of a category with products and a functor `G` into a category with products: the morphism from the image under `G` of the product of `f` to the product of the images `G(f j)` (Mathlib `CategoryTheory.Limits.piComparison G f`)" },
+  { name := phrase!"biproduct comparison of $v$ under $v$", ty := (P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), value := .constAt (C0 + 1854) [P, Q, .par 2],
+    doc := "of a finite family `f : J → C` of objects of a category with zero morphisms and finite biproducts and a functor `G` into such a category: the morphism from the image under `G` of the biproduct of `f` to the biproduct of the images `G(f j)` (Mathlib `CategoryTheory.Functor.biproductComparison G f`)" },
+  { name := phrase!"biproduct cocomparison of $v$ under $v$", ty := (P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), value := .constAt (C0 + 1855) [P, Q, .par 2],
+    doc := "of a finite family `f : J → C` of objects of a category with zero morphisms and finite biproducts and a functor `G` into such a category: the morphism from the biproduct of the images `G(f j)` to the image under `G` of the biproduct of `f` (Mathlib `CategoryTheory.Functor.biproductComparison' G f`)" },
+  { name := phrase!"limit comparison of $v$ under $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), value := .constAt (C0 + 1856) [P, Q, .par 2],
+    doc := "of a diagram `F : J ⥤ C` in a category with limits and a functor `G : C ⥤ D` into such a category: the morphism from the image under `G` of the limit of `F` to the limit of `F ⋙ G` (Mathlib `CategoryTheory.Limits.limit.post F G`)" },
+  { name := phrase!"colimit comparison of $v$ under $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (.par 2)) ⟶ cls (SegA4.K0 + 4) (.par 2), value := .constAt (C0 + 1857) [P, Q, .par 2],
+    doc := "of a diagram `F : J ⥤ C` in a category with colimits and a functor `G : C ⥤ D` into such a category: the morphism from the colimit of `F ⋙ G` to the image under `G` of the colimit of `F` (Mathlib `CategoryTheory.Limits.colimit.post F G`)" },
+  { name := phrase!"product-pullback morphism of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1864) [P],
+    doc := "of two objects of a category with a terminal object and pullbacks: the morphism from the chosen product `X ⨯ Y` to the pullback of the two morphisms to the terminal object, an isomorphism (Mathlib `(prodIsoPullback X Y).hom`)" },
+  { name := phrase!"coproduct-pushout morphism of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1865) [P],
+    doc := "of two objects of a category with an initial object and pushouts: the morphism from the chosen coproduct `X ⨿ Y` to the pushout of the two morphisms from the initial object, an isomorphism (Mathlib `(coprodIsoPushout X Y).hom`)" },
+  { name := phrase!"first coproduct projection of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1866) [P],
+    doc := "of two objects of a category with zero morphisms and binary coproducts: the morphism `X ⨿ Y ⟶ X` that is the identity on `X` and zero on `Y` (Mathlib `CategoryTheory.Limits.coprod.fst`)" },
+  { name := phrase!"second coproduct projection of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1867) [P],
+    doc := "of two objects of a category with zero morphisms and binary coproducts: the morphism `X ⨿ Y ⟶ Y` that is zero on `X` and the identity on `Y` (Mathlib `CategoryTheory.Limits.coprod.snd`)" },
+  { name := phrase!"first product inclusion of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1868) [P],
+    doc := "of two objects of a category with zero morphisms and binary products: the morphism `X ⟶ X ⨯ Y` with components the identity and zero (Mathlib `CategoryTheory.Limits.prod.inl`)" },
+  { name := phrase!"second product inclusion of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1869) [P],
+    doc := "of two objects of a category with zero morphisms and binary products: the morphism `Y ⟶ X ⨯ Y` with components zero and the identity (Mathlib `CategoryTheory.Limits.prod.inr`)" },
+  { name := phrase!"binary product comparison of $v$ and $v$ under $v$", ty := P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1870) [P, Q],
+    doc := "of two objects `X`, `Y` of a category with binary products and a functor `G` into a category with binary products: the morphism from the image under `G` of the product `X ⨯ Y` to the product of `G(X)` and `G(Y)` (Mathlib `CategoryTheory.Limits.prodComparison G X Y`)" },
+  { name := phrase!"binary coproduct comparison of $v$ and $v$ under $v$", ty := P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1871) [P, Q],
+    doc := "of two objects `X`, `Y` of a category with binary coproducts and a functor `G` into a category with binary coproducts: the morphism from the coproduct of `G(X)` and `G(Y)` to the image under `G` of the coproduct `X ⨿ Y` (Mathlib `CategoryTheory.Limits.coprodComparison G X Y`)" },
+  { name := phrase!"image precomposition morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1872) [P],
+    doc := "of two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with images: the morphism from the image of `f ≫ g` to the image of `g` (Mathlib `CategoryTheory.Limits.image.preComp f g`)" },
+  { name := phrase!"image-kernel comparison of $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1873) [P],
+    doc := "of a morphism `f` of a category with zero morphisms, images and kernels: the morphism from the kernel of the morphism from the source of `f` to its image to the kernel of `f`, an isomorphism (Mathlib `(CategoryTheory.Limits.kernelFactorThruImage f).hom`)" },
+  { name := phrase!"zero-pullback morphism of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1874) [P],
+    doc := "of two objects of a category with a zero object, zero morphisms and binary products: the morphism from the pullback of the two zero morphisms `X ⟶ 0` and `Y ⟶ 0` to the product `X ⨯ Y`, an isomorphism (Mathlib `(CategoryTheory.Limits.pullbackZeroZeroIso X Y).hom`)" },
+  { name := phrase!"zero-pushout morphism of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1875) [P],
+    doc := "of two objects of a category with a zero object, zero morphisms and binary coproducts: the morphism from the pushout of the two zero morphisms `0 ⟶ X` and `0 ⟶ Y` to the coproduct `X ⨿ Y`, an isomorphism (Mathlib `(CategoryTheory.Limits.pushoutZeroZeroIso X Y).hom`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -12135,7 +12293,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21
 -- «SegA: notations»
 def methods : List Method := [
   { ty := cls (K0 + 149), op := .add, const := C0 + 1238, doc := "`s+t` of two multisets: the multiplicities add (Mathlib `s + t`)" },

@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OZ, checkpoint 2): the comparison morphisms of a functor for pullbacks, pushouts, equalizers, coequalizers, initial and terminal objects, products, coproducts, biproducts and limits and colimits of a diagram, the pushout-product and the pullback-hom of two morphisms, image maps of a commutative square, the limits of a shape of the objects of a class, and canonical isomorphisms of pullbacks with products and diagonals, the binary product comparisons, and the zero-pullback, image precomposition and image-kernel morphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Comparison morphisms, pushout-products and image maps, batch OZ}
+
+\begin{lemma}\label{ozpushoutproduct}
+Let $C$ be a monoidal category with pushouts, let $A,B,D,E\in C$ and let $f\colon A\to B$ and $g\colon D\to E$ be morphisms. If the pushout-product of $f$ and $g$ is an isomorphism, then the pushout-product of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpullbackhom}
+Let $C$ be a monoidal closed category with pullbacks, let $A,B,D,E\in C$ and let $f\colon A\to B$ and $g\colon D\to E$ be morphisms. If the pullback-hom of $f$ and $g$ is an isomorphism, then the pullback-hom of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozhasimagemap}
+Let $C$ be a category with images with image maps, let $A,B,D,E\in C$, let $f\colon A\to B$ and $g\colon D\to E$ be morphisms and let $u\colon A\to D$ and $v\colon B\to E$ be morphisms. If $g\circ u=v\circ f$, then $f$ is admitting an image map to $g$ along $u$ and $v$.
+\end{lemma}
+
+\begin{lemma}\label{ozlimitsofshape}
+Let $C$ and $J$ be categories, let $F\colon J\to C$ be a functor, let $A$ be a subset of $C$ and let $X\in C$. Suppose that $A$ is stable under taking limits of shape $J$. If $X$ lies in the class of limits of shape $J$ in $A$, then $X\in A$.
+\end{lemma}
+
+\begin{lemma}\label{ozpbprodfst}
+Let $C$ be a category with pullbacks with binary products, let $A,B,D\in C$ and let $f\colon A\to B$ be a morphism. Then the pullback-product morphism of $f$ and $D$ along the first projection is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpbprodsnd}
+Let $C$ be a category with pullbacks with binary products, let $A,B,D\in C$ and let $f\colon A\to B$ be a morphism. Then the pullback-product morphism of $f$ and $D$ along the second projection is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpbdiagid}
+Let $C$ be a category with pullbacks, let $A,B,D,E\in C$, let $f\colon A\to D$ and $g\colon B\to D$ be morphisms and let $i\colon D\to E$ be a morphism. Then the pullback-diagonal morphism of $f$ and $g$ over $i$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpushoutcomp}
+Let $C$ and $D$ be categories with pushouts, let $G\colon C\to D$ be a functor, let $A,B,E\in C$ and let $f\colon A\to B$ and $g\colon A\to E$ be morphisms. If $G$ is preserving colimits, then the pushout comparison of $f$ and $g$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpullbackcomp}
+Let $C$ and $D$ be categories with pullbacks, let $G\colon C\to D$ be a functor, let $A,B,E\in C$ and let $f\colon A\to E$ and $g\colon B\to E$ be morphisms. If $G$ is preserving limits, then the pullback comparison of $f$ and $g$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozeqcomp}
+Let $C$ and $D$ be categories with equalizers, let $G\colon C\to D$ be a functor, let $A,B\in C$ and let $f\colon A\to B$ and $g\colon A\to B$ be morphisms. If $G$ is preserving limits, then the equalizer comparison of $f$ and $g$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoeqcomp}
+Let $C$ and $D$ be categories with coequalizers, let $G\colon C\to D$ be a functor, let $A,B\in C$ and let $f\colon A\to B$ and $g\colon A\to B$ be morphisms. If $G$ is preserving colimits, then the coequalizer comparison of $f$ and $g$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozinitcomp}
+Let $C$ and $D$ be categories with initial object and let $G\colon C\to D$ be a functor. If $G$ is preserving colimits, then the comparison of initial objects under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{oztermcomp}
+Let $C$ and $D$ be categories with terminal object and let $G\colon C\to D$ be a functor. If $G$ is preserving limits, then the comparison of terminal objects under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozbiprodcomp}
+Let $C$ and $D$ be preadditive categories with binary biproducts, let $G\colon C\to D$ be a functor and let $X,Y\in C$. If $G$ is preserving zero morphisms, then the binary biproduct comparison of $X$ and $Y$ under $G$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozbiprodcocomp}
+Let $C$ and $D$ be preadditive categories with binary biproducts, let $G\colon C\to D$ be a functor and let $X,Y\in C$. If $G$ is preserving zero morphisms, then the binary biproduct cocomparison of $X$ and $Y$ under $G$ is a split monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozsigmacomp}
+Let $J$ be a set, let $C$ and $D$ be categories with coproducts, let $X\colon J\to C$ be a map and let $G\colon C\to D$ be a functor. If $G$ is preserving colimits, then the coproduct comparison of $X$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpicomp}
+Let $J$ be a set, let $C$ and $D$ be categories with products, let $X\colon J\to C$ be a map and let $G\colon C\to D$ be a functor. If $G$ is preserving limits, then the product comparison of $X$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozbipcomp}
+Let $J$ be a finite set, let $C$ and $D$ be preadditive categories with finite biproducts, let $X\colon J\to C$ be a map and let $G\colon C\to D$ be a functor. If $G$ is preserving zero morphisms, then the biproduct comparison of $X$ under $G$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozbipcocomp}
+Let $J$ be a finite set, let $C$ and $D$ be preadditive categories with finite biproducts, let $X\colon J\to C$ be a map and let $G\colon C\to D$ be a functor. If $G$ is preserving zero morphisms, then the biproduct cocomparison of $X$ under $G$ is a split monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozlimcomp}
+Let $J$ be a category, let $C$ and $D$ be categories with limits and let $F\colon J\to C$ and $G\colon C\to D$ be functors. If $G$ is preserving limits, then the limit comparison of $F$ under $G$ is an isomorphism.
+\end{lemma}
+
+\end{document}

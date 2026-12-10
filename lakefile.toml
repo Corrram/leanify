@@ -2661,6 +2661,18 @@ name = "GapDeviceQN6"
 srcDir = "tests"
 globs = ["GapDeviceQN6.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Comparison morphisms, pushout-products and image maps, batch OZ.
+name = "GapCatOZ5"
+srcDir = "tests"
+globs = ["GapCatOZ5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Comparison morphisms, pushout-products and image maps, batch OZ.
+name = "GapCatOZ6"
+srcDir = "tests"
+globs = ["GapCatOZ6.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

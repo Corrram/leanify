@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OZ, checkpoint 2): the comparison morphisms of a functor for pullbacks, pushouts, equalizers, coequalizers, initial and terminal objects, products, coproducts, biproducts and limits and colimits of a diagram, the pushout-product and the pullback-hom of two morphisms, image maps of a commutative square, the limits of a shape of the objects of a class, and canonical isomorphisms of pullbacks with products and diagonals, the binary product comparisons, and the zero-pullback, image precomposition and image-kernel morphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Comparison morphisms, pushout-products and image maps, batch OZ}
+
+\begin{lemma}\label{ozcolimcomp}
+Let $J$ be a category, let $C$ and $D$ be categories with colimits and let $F\colon J\to C$ and $G\colon C\to D$ be functors. If $G$ is preserving colimits, then the colimit comparison of $F$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozprescofilt}
+Let $C$ and $D$ be categories and let $G\colon C\to D$ be a functor. If $G$ is preserving limits, then $G$ is preserving cofiltered limits.
+\end{lemma}
+
+\begin{lemma}\label{ozreflcofilt}
+Let $C$ and $D$ be categories and let $G\colon C\to D$ be a functor. If $G$ is reflecting limits, then $G$ is reflecting cofiltered limits.
+\end{lemma}
+
+\begin{lemma}\label{ozreflfilt}
+Let $C$ and $D$ be categories and let $G\colon C\to D$ be a functor. If $G$ is reflecting colimits, then $G$ is reflecting filtered colimits.
+\end{lemma}
+
+\begin{lemma}\label{ozpresbinbip}
+Let $C$ and $D$ be preadditive categories with finite biproducts and let $G\colon C\to D$ be a functor. If $G$ is additive, then $G$ is preserving binary biproducts.
+\end{lemma}
+
+\begin{lemma}\label{ozpresfinbip}
+Let $C$ and $D$ be preadditive categories with finite biproducts and let $G\colon C\to D$ be a functor. If $G$ is additive, then $G$ is preserving finite biproducts.
+\end{lemma}
+
+\begin{lemma}\label{ozpresbip}
+Let $C$ and $D$ be preadditive categories and let $G\colon C\to D$ be a functor. If $G$ is preserving small biproducts, then $G$ is preserving zero morphisms.
+\end{lemma}
+
+\begin{lemma}\label{ozprodpb}
+Let $C$ be a category with terminal object with pullbacks with binary products and let $X,Y\in C$. Then the product-pullback morphism of $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoprodpo}
+Let $C$ be a category with initial object with pushouts with binary coproducts and let $X,Y\in C$. Then the coproduct-pushout morphism of $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoprodfst}
+Let $C$ be a category with zero morphisms with binary coproducts and let $X,Y\in C$. Then the first coproduct projection of $X$ and $Y$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoprodsnd}
+Let $C$ be a category with zero morphisms with binary coproducts and let $X,Y\in C$. Then the second coproduct projection of $X$ and $Y$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozprodinl}
+Let $C$ be a category with zero morphisms with binary products and let $X,Y\in C$. Then the first product inclusion of $X$ and $Y$ is a split monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozprodinr}
+Let $C$ be a category with zero morphisms with binary products and let $X,Y\in C$. Then the second product inclusion of $X$ and $Y$ is a split monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozprodcomparison}
+Let $C$ and $D$ be categories with binary products, let $G\colon C\to D$ be a functor and let $X,Y\in C$. If $G$ is preserving limits, then the binary product comparison of $X$ and $Y$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoprodcomparison}
+Let $C$ and $D$ be categories with binary coproducts, let $G\colon C\to D$ be a functor and let $X,Y\in C$. If $G$ is preserving colimits, then the binary coproduct comparison of $X$ and $Y$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozimageprecomp}
+Let $C$ be a category with images, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Then the image precomposition morphism of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozkerfactimage}
+Let $C$ be a category with zero morphisms with images with kernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the image-kernel comparison of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpullbackzerozero}
+Let $C$ be a category with zero object with zero morphisms with binary products and let $X,Y\in C$. Then the zero-pullback morphism of $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpushoutzerozero}
+Let $C$ be a category with zero object with zero morphisms with binary coproducts and let $X,Y\in C$. Then the zero-pushout morphism of $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\end{document}
