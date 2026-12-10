@@ -242,7 +242,8 @@
    "premises": [],
    "note": "",
    "module": "GapDeviceWZ1.Proofs",
-   "meaningful": "True",
+   "meaningful":
+   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (z : R → S),\n  Leanify.Types.IsRingHom z →\n    ∀ (s : PowerSeries R) (t : ℝ),\n      isInt t ∧ 0 ≤ t → ∀ (a : R), a = (PowerSeries.coeff ⌊t⌋₊) s → Leanify.Types.IsRingHom z",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (f : R → S),\n  Leanify.Types.IsRingHom f →\n    ∀ (g : PowerSeries R) (n : ℝ),\n      isInt n ∧ 0 ≤ n →\n        ∀ (a : R),\n          a = (PowerSeries.coeff ⌊n⌋₊) g →\n            (PowerSeries.coeff ⌊n⌋₊) (Leanify.Types.XAt f (fun ψ => (PowerSeries.map ψ) g) 0) = f a",
    "justification": "GapDeviceWZ1.Proofs.proof0",

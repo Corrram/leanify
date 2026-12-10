@@ -151,7 +151,7 @@
    "premises": [],
    "note": "",
    "module": "GapDeviceWZ2.Proofs",
-   "meaningful": "True",
+   "meaningful": "∀ (x : ℝ), isInt x ∧ 1 ≤ x → ∀ (y : ℂ), isInt 0 ∧ isInt x ∧ 1 ≤ x",
    "lean":
    "∀ (n : ℝ), isInt n ∧ 1 ≤ n → ∀ (z : ℂ), (z = if h : 0 < ⌊n⌋₊ then ZMod.stdAddChar ↑⌊0⌋ else 1) → z = ↑1",
    "justification": "GapDeviceWZ2.Proofs.proof0",
@@ -168,12 +168,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow (t\\in \\mathbb{R}\\mapsto \\operatorname{AddCharZMod}(y)(x)(t))(0)=1)",
+   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow \\operatorname{AddCharZMod}(y)(x)(0)=1)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceWZ2.Proofs",
-   "meaningful": "True",
+   "meaningful":
+   "∀ (x : ℝ),\n  isInt x ∧ 1 ≤ x →\n    ∀ (y : ℝ),\n      isInt y → isInt 0 ∧ (isInt x ∧ 1 ≤ x) ∧ isInt y",
    "lean":
    "∀ (n : ℝ),\n  isInt n ∧ 1 ≤ n →\n    ∀ (x : ℝ), isInt x → (if h : 0 < ⌊n⌋₊ then ↑((AddChar.zmod ⌊n⌋₊ ↑⌊x⌋) ↑⌊0⌋) else 1) = ↑1",
    "justification": "GapDeviceWZ2.Proofs.proof1",
@@ -195,7 +196,8 @@
    "premises": [],
    "note": "",
    "module": "GapDeviceWZ2.Proofs",
-   "meaningful": "True",
+   "meaningful":
+   "∀ (R : Type) [inst : CommRing R] (y : R → ℂ), Leanify.Types.IsRingHom y → ∀ (z : Polynomial R), ∃ ψ, ⇑ψ = y",
    "lean":
    "∀ (R : Type) [inst : CommRing R] (f : R → ℂ),\n  Leanify.Types.IsRingHom f → ∀ (p : Polynomial R), 0 ≤ Leanify.Types.XAt f (fun ψ => p.mapMahlerMeasure ψ) 0",
    "justification": "GapDeviceWZ2.Proofs.proof2",

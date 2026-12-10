@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.10.0 for the article with pin `fnv1a64:046f934428298c87`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.10.0 for the article with pin `fnv1a64:7d92825cbc607af5`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 5 read from the article: 0 derived in the text from the claims they cite, 5 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Claims:** 10 read from the article: 0 derived in the text from the claims they cite, 10 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 15 of 15 are read. Of the 15 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 23 of 23 are read. Of the 23 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -15,9 +15,14 @@ Written by Leanify 0.10.0 for the article with pin `fnv1a64:046f934428298c87`, e
 |---|---|---|---|---|---|---|
 | lemma `convolutionexistsat` | 15 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `addconvolutionexistsat` | 19 | 3 of 3 | 1 | 1 companion proof | no proof |  |
-| lemma `normfromconst` | 23 | 3 of 3 | 1 | 1 companion proof | no proof |  |
-| lemma `normfrombounded` | 27 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `normfromconst` | 23 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `normfrombounded` | 27 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `modularcharacter` | 31 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `eventuallyconst` | 35 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `ringseminorm` | 39 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `addgroupnorm` | 43 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mulbounded` | 47 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `normedaddgrouphom` | 51 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 
