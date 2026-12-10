@@ -2673,6 +2673,12 @@ name = "GapCatOZ6"
 srcDir = "tests"
 globs = ["GapCatOZ6.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Morphisms under a condition, kernels of composites and limits in products, batch OZ.
+name = "GapCatOZ7"
+srcDir = "tests"
+globs = ["GapCatOZ7.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

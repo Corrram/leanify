@@ -7255,7 +7255,15 @@ def table21 : List (Ty × Codes × Codes × List Ty) := [
   (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{ImagePreComp}", w!"Leanify.Types.OZImagePreCompOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 30) (P)]),  -- C0 + 1872
   (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{KernelFactorThruImage}", w!"Leanify.Types.OZKernelFactorThruImageOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 30) (P), cls (SegA4.K0 + 20) (P)]),  -- C0 + 1873
   (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PullbackZeroZero}", w!"Leanify.Types.OZPullbackZeroZeroOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 9) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 26) (P)]),  -- C0 + 1874
-  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PushoutZeroZero}", w!"Leanify.Types.OZPushoutZeroZeroOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 9) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 27) (P)])  -- C0 + 1875
+  (P ⟶ P ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{PushoutZeroZero}", w!"Leanify.Types.OZPushoutZeroZeroOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 9) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 27) (P)]),  -- C0 + 1875
+  (cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{KernelComparison}", w!"Leanify.Types.OZKernelComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 20) (P), cls (SegA4.K0 + 20) (Q)]),  -- C0 + 1876
+  (cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{CokernelComparison}", w!"Leanify.Types.OZCokernelComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 21) (P), cls (SegA4.K0 + 21) (Q)]),  -- C0 + 1877
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{KernelCompMono}", w!"Leanify.Types.OZKernelCompMonoOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 20) (P)]),  -- C0 + 1878
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{KernelIsIsoComp}", w!"Leanify.Types.OZKernelIsIsoCompOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 20) (P)]),  -- C0 + 1879
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{CokernelCompIsIso}", w!"Leanify.Types.OZCokernelCompIsIsoOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 21) (P)]),  -- C0 + 1880
+  (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{CokernelEpiComp}", w!"Leanify.Types.OZCokernelEpiCompOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 21) (P)]),  -- C0 + 1881
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{LimitProduct}", w!"Leanify.Types.OZLimitProductOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 28) (Q)]),  -- C0 + 1882
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{CoproductColimit}", w!"Leanify.Types.OZCoproductColimitOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 29) (Q)])  -- C0 + 1883
 ]
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
@@ -7477,7 +7485,15 @@ def indexed : List Nat := [
   C0 + 1872,
   C0 + 1873,
   C0 + 1874,
-  C0 + 1875
+  C0 + 1875,
+  C0 + 1876,
+  C0 + 1877,
+  C0 + 1878,
+  C0 + 1879,
+  C0 + 1880,
+  C0 + 1881,
+  C0 + 1882,
+  C0 + 1883
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -11342,6 +11358,29 @@ def notionsOZ21 : List Notion := [
     doc := "of two objects of a category with a zero object, zero morphisms and binary products: the morphism from the pullback of the two zero morphisms `X ⟶ 0` and `Y ⟶ 0` to the product `X ⨯ Y`, an isomorphism (Mathlib `(CategoryTheory.Limits.pullbackZeroZeroIso X Y).hom`)" },
   { name := phrase!"zero-pushout morphism of $v$ and $v$", ty := P ⟶ P ⟶ cls (SegA4.K0 + 4), value := .constAt (C0 + 1875) [P],
     doc := "of two objects of a category with a zero object, zero morphisms and binary coproducts: the morphism from the pushout of the two zero morphisms `0 ⟶ X` and `0 ⟶ Y` to the coproduct `X ⨿ Y`, an isomorphism (Mathlib `(CategoryTheory.Limits.pushoutZeroZeroIso X Y).hom`)" }]
+def notionsOZ31 : List Notion := [
+  { name := phrase!"kernel comparison of $v$ under $v$", ty := cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun x0 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun x1 => app (lift (.constAt (C0 + 976) [P, Q])) x1) fun x1 => app (app (lift (.constAt (C0 + 1876) [P, Q])) x0) x1,
+    doms := [none, dom2 ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) fun _ x => app (lift (.constAt (C0 + 976) [P, Q])) x],
+    doc := "of a morphism `f` of a category with zero morphisms and kernels and a functor `G` that preserves zero morphisms into such a category: the morphism from the image under `G` of the kernel of `f` to the kernel of `G(f)` (Mathlib `CategoryTheory.Limits.kernelComparison f G`); defined where `G` preserves zero morphisms" },
+  { name := phrase!"cokernel comparison of $v$ under $v$", ty := cls (SegA4.K0 + 4) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun x0 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun x1 => app (lift (.constAt (C0 + 976) [P, Q])) x1) fun x1 => app (app (lift (.constAt (C0 + 1877) [P, Q])) x0) x1,
+    doms := [none, dom2 ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) fun _ x => app (lift (.constAt (C0 + 976) [P, Q])) x],
+    doc := "of a morphism `f` of a category with zero morphisms and cokernels and a functor `G` that preserves zero morphisms into such a category: the morphism from the cokernel of `G(f)` to the image under `G` of the cokernel of `f` (Mathlib `CategoryTheory.Limits.cokernelComparison f G`); defined where `G` preserves zero morphisms" },
+  { name := phrase!"first composite-kernel morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4)) (fun x1 => app (lift (.constAt (SegA4.C0 + 43) [P])) x1) fun x1 => app (app (lift (.constAt (C0 + 1878) [P])) x0) x1,
+    doms := [none, dom2 (cls (SegA4.K0 + 4)) fun _ x => app (lift (.constAt (SegA4.C0 + 43) [P])) x],
+    doc := "of two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms and kernels: the morphism from the kernel of `f ≫ g` to the kernel of `f`, where `g` is a monomorphism, an isomorphism (Mathlib `(CategoryTheory.Limits.kernelCompMono f g).hom`); defined where `Mono g`" },
+  { name := phrase!"second composite-kernel morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := close <| lamT (cls (SegA4.K0 + 4)) (fun x0 => app (lift (.constAt (SegA4.C0 + 45) [P])) x0) fun x0 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1879) [P])) x0) x1,
+    doms := [dom1 (cls (SegA4.K0 + 4)) fun x => app (lift (.constAt (SegA4.C0 + 45) [P])) x, none],
+    doc := "of two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms and kernels: the morphism from the kernel of `f ≫ g` to the kernel of `g`, where `f` is an isomorphism, an isomorphism (Mathlib `(CategoryTheory.Limits.kernelIsIsoComp f g).hom`); defined where `IsIso f`" },
+  { name := phrase!"first composite-cokernel morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := close <| lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4)) (fun x1 => app (lift (.constAt (SegA4.C0 + 45) [P])) x1) fun x1 => app (app (lift (.constAt (C0 + 1880) [P])) x0) x1,
+    doms := [none, dom2 (cls (SegA4.K0 + 4)) fun _ x => app (lift (.constAt (SegA4.C0 + 45) [P])) x],
+    doc := "of two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms and cokernels: the morphism from the cokernel of `f ≫ g` to the cokernel of `f`, where `g` is an isomorphism, an isomorphism (Mathlib `(CategoryTheory.Limits.cokernelCompIsIso f g).hom`); defined where `IsIso g`" },
+  { name := phrase!"second composite-cokernel morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), value := close <| lamT (cls (SegA4.K0 + 4)) (fun x0 => app (lift (.constAt (SegA4.C0 + 44) [P])) x0) fun x0 => lamT (cls (SegA4.K0 + 4)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1881) [P])) x0) x1,
+    doms := [dom1 (cls (SegA4.K0 + 4)) fun x => app (lift (.constAt (SegA4.C0 + 44) [P])) x, none],
+    doc := "of two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms and cokernels: the morphism from the cokernel of `f ≫ g` to the cokernel of `g`, where `f` is an epimorphism, an isomorphism (Mathlib `(CategoryTheory.Limits.cokernelEpiComp f g).hom`); defined where `Epi f`" },
+  { name := phrase!"limit-product morphism of $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1882) [P, Q],
+    doc := "of a functor `F` from a category `J` to a category `C` with limits: the morphism from the limit of `F` to the product of its values, a monomorphism (Mathlib `CategoryTheory.Limits.limitSubobjectProduct F`)" },
+  { name := phrase!"coproduct-colimit morphism of $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 1883) [P, Q],
+    doc := "of a functor `F` from a category `J` to a category `C` with colimits: the morphism from the coproduct of the values of `F` to its colimit, an epimorphism (Mathlib `CategoryTheory.Limits.colimitQuotientCoproduct F`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -12293,7 +12332,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31
 -- «SegA: notations»
 def methods : List Method := [
   { ty := cls (K0 + 149), op := .add, const := C0 + 1238, doc := "`s+t` of two multisets: the multiplicities add (Mathlib `s + t`)" },
