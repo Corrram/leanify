@@ -7172,7 +7172,11 @@ def table20 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ cls (K0 + 19), w!"\\operatorname{YMeasureAddHaarOf}", w!"Leanify.Types.YMeasureAddHaarOf", [cls 168, cls 13, cls 88, cls 85, cls 158, cls 62]),  -- C0 + 1791
   (P ⟶ SP ⟶ SP ⟶ P, w!"\\operatorname{Subgroup.IsComplement.rightQuotientEquiv}", w!"Leanify.Types.TRightQuotientEquivOf", [cls 4]),  -- C0 + 1792
   (P ⟶ SP ⟶ SP ⟶ P, w!"\\operatorname{AddSubgroup.IsComplement.rightQuotientEquiv}", w!"Leanify.Types.TAddRightQuotientEquivOf", [cls 168])]  -- C0 + 1793
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20
+def table21 : List (Ty × Codes × Codes × List Ty) := [
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q ⟶ .prop, w!"\\operatorname{IsVanKampenColimit}", w!"Leanify.Types.XIsVanKampenColimitPointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1794
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q ⟶ .prop, w!"\\operatorname{IsUniversalColimit}", w!"Leanify.Types.XIsUniversalColimitPointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)])  -- C0 + 1795
+]
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -7797,6 +7801,14 @@ def nounsOZ11 : List Noun := [
     doc := "of a functor `F` from a category `J` to a category `C` (a diagram of shape `J`): an object of `C` that is the point of a colimit cocone that is universal: its pullback along every morphism into its point is a colimit cocone (Mathlib `∃ c : Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsUniversalColimit c`; the property does not depend on the cocone with that point)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
+  { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
+    arg := some ([w!"of"], .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => lamT (Q) (fun _ => tt) fun l => app (app (lift (.constAt (C0 + 1794) [P, Q])) f) l),
+    needsArg := true,
+    doc := "of a functor `F\\colon J\\to C`: an object of `C` that is the point of a van Kampen colimit cocone of `F`, a colimit stable under pullbacks along equifibered transformations, and conversely (Mathlib `∃ c : Limits.Cocone F, c.pt = L ∧ IsVanKampenColimit c`)" },
+  { sing := phrase!"universal colimit", plural := phrase!"universal colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
+    arg := some ([w!"of"], .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q), close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => lamT (Q) (fun _ => tt) fun l => app (app (lift (.constAt (C0 + 1795) [P, Q])) f) l),
+    needsArg := true,
+    doc := "of a functor `F\\colon J\\to C`: an object of `C` that is the point of a universal colimit cocone of `F`, a colimit whose pullbacks along equifibered transformations are colimits (Mathlib `∃ c : Limits.Cocone F, c.pt = L ∧ IsUniversalColimit c`)" },
   { sing := phrase!"cochain complex", plural := phrase!"cochain complexes", ty := cls (K0 + 151), pred := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun _k => tt,
     arg := some ([w!"in"], SP, close <| lamT (SP) (fun _ => tt) fun _c => lamT (cls (K0 + 151)) (fun _ => tt) fun _k => tt),
     needsArg := true,

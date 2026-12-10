@@ -5925,6 +5925,10 @@ noncomputable abbrev TAddRightQuotientEquivOf {α : Type} [AddGroup α] (x : α)
   if h : ∃ K : AddSubgroup α, (K : Set α) = s ∧ AddSubgroup.IsComplement (K : Set α) S then
     ((h.choose_spec.2.rightQuotientEquiv (Quotient.mk'' x : Quotient (QuotientAddGroup.rightRel h.choose)) : S) : α)
   else x
+abbrev XIsVanKampenColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
+  ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsVanKampenColimit c
+abbrev XIsUniversalColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
+  ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsUniversalColimit c
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
