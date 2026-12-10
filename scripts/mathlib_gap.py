@@ -81,6 +81,11 @@ READABLE |= {"CategoryTheory.Functor", "Opposite", "CategoryTheory.NatTrans"}
 # degree `n` (`K.X n`, `K.d n (n+1)`; the index is a number of the article, an integer where a sentence says so).
 READABLE |= {"CochainComplex", "HomologicalComplex"}
 
+# Types built by an operator name (agent OX, 2026-12-10): `$\mathrm{Arr}(C)$` of a category (Mathlib's `Arrow C`)
+# and `$\mathrm{Sub}(X)$` of an object (`Subobject X`, ordered by inclusion), types of the article that the translator
+# states as Mathlib's (`Translate.builtNamed`, roles `built:Arr`, `built:Sub`).
+READABLE |= {"CategoryTheory.Arrow", "CategoryTheory.Subobject"}
+
 # Sorts built from types (wave 3, batch S): classes of the field `types` used as type
 # constructors, as `polynomial` is: `a list of elements of $X$` (`List X`), `a multiset of
 # elements of $X$` (`Multiset X`), `a formal power series over $R$` (`PowerSeries R`); a list

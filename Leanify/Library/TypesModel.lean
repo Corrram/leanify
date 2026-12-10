@@ -615,6 +615,9 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Subobject.Limits
+import Mathlib.CategoryTheory.Monoidal.Arrow
+import Mathlib.CategoryTheory.Subobject.Lattice
 import Mathlib.CategoryTheory.Comma.Over.Pullback
 import Mathlib.CategoryTheory.Abelian.Pseudoelements
 import Mathlib.CategoryTheory.MorphismProperty.Comma
@@ -7269,6 +7272,93 @@ noncomputable abbrev OYUnderCostarOf {O C : Type} [Leanify.Types.SmallCategory O
 abbrev OYOverMorPropOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O] (_ : Set O) (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf O) := fun g => (Leanify.Types.UMorphismPropertyOf W).over ((OYOverOf.toOver (C := C) (O := O)).map g.2.2)
 abbrev OYUnderMorPropOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYUnderOf C O] (_ : Set O) (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf O) := fun g => (Leanify.Types.UMorphismPropertyOf W).under ((OYUnderOf.toUnder (C := C) (O := O)).map g.2.2)
 abbrev OYPseudoEqualOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O] [CategoryTheory.Abelian C] (A B : O) : Prop := CategoryTheory.Abelian.PseudoEqual (OYOverOf.base (C := C) (O := O)) ((OYOverOf.toOver (C := C) (O := O)).obj A) ((OYOverOf.toOver (C := C) (O := O)).obj B)
+/-- A category `A` that is the arrow category of a category `C`, given by functors to and from Mathlib's
+`Arrow C`. The reading binds `\mathrm{Arr}(C)` as a type of the article with this class (`Doc.newBuilt`,
+role `built:Arr`), and the translator states it as `Arrow C` itself (`oxarrow_built`), where the functors
+are identities. -/
+class OXArrowOf (C : Type) [Leanify.Types.SmallCategory C] (A : Type) [Leanify.Types.SmallCategory A] where
+  toArrow : CategoryTheory.Functor A (CategoryTheory.Arrow C)
+  ofArrow : CategoryTheory.Functor (CategoryTheory.Arrow C) A
+/-- Mathlib's arrow category of a small category is small. -/
+instance OXSmallArrow {C : Type} [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (CategoryTheory.Arrow C) where
+  toCategory := inferInstance
+@[reducible] instance OXArrowOf.instArrow (C : Type) [Leanify.Types.SmallCategory C] : OXArrowOf C (CategoryTheory.Arrow C) :=
+  ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+/-- The type `A` is the arrow category of `C`: its functors to and from `Arrow C` are inverse to each other. -/
+abbrev OXIsArrowOf (A C : Type) [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [OXArrowOf C A] : Prop :=
+  CategoryTheory.Functor.comp (OXArrowOf.ofArrow (C := C) (A := A)) OXArrowOf.toArrow = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (OXArrowOf.toArrow (C := C) (A := A)) OXArrowOf.ofArrow = CategoryTheory.Functor.id _
+theorem oxarrow_built (C : Type) [Leanify.Types.SmallCategory C] : OXIsArrowOf (CategoryTheory.Arrow C) C := ⟨rfl, rfl⟩
+@[simp] theorem OXArrowOf.toArrow_arrow (C : Type) [Leanify.Types.SmallCategory C] : OXArrowOf.toArrow (C := C) (A := CategoryTheory.Arrow C) = CategoryTheory.Functor.id _ := rfl
+@[simp] theorem OXArrowOf.ofArrow_arrow (C : Type) [Leanify.Types.SmallCategory C] : OXArrowOf.ofArrow (C := C) (A := CategoryTheory.Arrow C) = CategoryTheory.Functor.id _ := rfl
+/-- A partially ordered set `S` that is the set of subobjects of an object `base` of a category `C`, given by
+an isomorphism of orders with Mathlib's `Subobject base`. The reading binds `\mathrm{Sub}(X)` as a type of the
+article with this class (`Doc.newBuilt`, role `built:Sub`), and the translator states it as `Subobject X`
+itself (`oxsub_built`), where the base is `X` and the isomorphism is the identity. -/
+class OXSubobjectOf (C : Type) [Leanify.Types.SmallCategory C] (S : Type) [PartialOrder S] where
+  base : C
+  iso : S ≃o CategoryTheory.Subobject base
+@[reducible] instance OXSubobjectOf.instSub {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OXSubobjectOf C (CategoryTheory.Subobject X) :=
+  ⟨X, OrderIso.refl _⟩
+/-- The type `S` is the set of subobjects of `X`: its base is `X`. -/
+abbrev OXIsSubobjectOf (S C : Type) [PartialOrder S] [Leanify.Types.SmallCategory C] [OXSubobjectOf C S] (X : C) : Prop :=
+  OXSubobjectOf.base (C := C) (S := S) = X
+theorem oxsub_built {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OXIsSubobjectOf (CategoryTheory.Subobject X) C X := rfl
+/-- The subobjects of `X` as those of `Y`, where `X = Y`. -/
+def OXSubCast {C : Type} [CategoryTheory.Category C] {X Y : C} (h : X = Y) : CategoryTheory.Subobject X → CategoryTheory.Subobject Y := by
+  subst h; exact id
+@[simp] theorem OXSubCast_rfl {C : Type} [CategoryTheory.Category C] (X : C) (P : CategoryTheory.Subobject X) : OXSubCast (rfl : X = X) P = P := rfl
+@[simp] theorem OXSubobjectOf.base_sub {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OXSubobjectOf.base (C := C) (S := CategoryTheory.Subobject X) = X := rfl
+@[simp] theorem OXSubobjectOf.iso_sub {C : Type} [Leanify.Types.SmallCategory C] (X : C) (P : CategoryTheory.Subobject X) : OXSubobjectOf.iso (C := C) (S := CategoryTheory.Subobject X) P = P := rfl
+@[simp] theorem OXSubobjectOf.iso_symm_sub {C : Type} [Leanify.Types.SmallCategory C] (X : C) (P : CategoryTheory.Subobject X) : (OXSubobjectOf.iso (C := C) (S := CategoryTheory.Subobject X)).symm P = P := rfl
+/-- The two parts of a proof of `∃ h : p, q h` (`p` a proposition). -/
+theorem OXExFst {p : Prop} {q : p → Prop} (h : Exists q) : p := let ⟨x, _⟩ := h; x
+theorem OXExSnd {p : Prop} {q : p → Prop} (h : Exists q) : q (OXExFst h) := let ⟨_, y⟩ := h; y
+abbrev OXArrowLeftOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.OXArrowOf C A] (_ : Set A) : Leanify.Types.UFunctorOf A C := (CategoryTheory.Functor.comp (Leanify.Types.OXArrowOf.toArrow (C := C) (A := A)) CategoryTheory.Arrow.leftFunc)
+abbrev OXArrowRightOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.OXArrowOf C A] (_ : Set A) : Leanify.Types.UFunctorOf A C := (CategoryTheory.Functor.comp (Leanify.Types.OXArrowOf.toArrow (C := C) (A := A)) CategoryTheory.Arrow.rightFunc)
+noncomputable abbrev OXPushoutProductOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.OXArrowOf C A] [CategoryTheory.Limits.HasPushouts C] [CategoryTheory.MonoidalCategory C] (X Y : A) : A := (Leanify.Types.OXArrowOf.ofArrow (C := C) (A := A)).obj ((CategoryTheory.MonoidalCategory.Arrow.pushoutProduct.obj ((Leanify.Types.OXArrowOf.toArrow (C := C) (A := A)).obj X)).obj ((Leanify.Types.OXArrowOf.toArrow (C := C) (A := A)).obj Y))
+noncomputable abbrev OXSubUnderOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] (P : S) : C := CategoryTheory.Subobject.underlying.obj ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) P)
+noncomputable abbrev OXSubArrowOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] (P : S) : CategoryTheory.Subobject.underlying.obj ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) P) ⟶ (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) := ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) P).arrow
+abbrev OXSubMkDomOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] {A X : C} (f : A ⟶ X) (_ : Set S) : Prop := (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X ∧ CategoryTheory.Mono f
+open Classical in
+noncomputable abbrev OXSubMkOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] {A X : C} (f : A ⟶ X) (_ : Set S) : S :=
+  if h : (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X ∧ CategoryTheory.Mono f then (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).symm (Leanify.Types.OXSubCast h.1.symm (haveI := h.2; (CategoryTheory.Subobject.mk f)))
+  else (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).symm ⊤
+abbrev OXKernelSubDomOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (_f : X ⟶ Y) (_ : Set S) : Prop := (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X
+open Classical in
+noncomputable abbrev OXKernelSubOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (f : X ⟶ Y) (_ : Set S) : S :=
+  if h : (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X then (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).symm (Leanify.Types.OXSubCast h.symm (CategoryTheory.Limits.kernelSubobject f))
+  else (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).symm ⊤
+abbrev OXImageSubDomOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [CategoryTheory.Limits.HasImages C] {X Y : C} (_f : X ⟶ Y) (_ : Set S) : Prop := (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = Y
+open Classical in
+noncomputable abbrev OXImageSubOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) (_ : Set S) : S :=
+  if h : (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = Y then (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).symm (Leanify.Types.OXSubCast h.symm (CategoryTheory.Limits.imageSubobject f))
+  else (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).symm ⊤
+abbrev OXEqualizerSubDomOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [CategoryTheory.Limits.HasEqualizers C] {X Y : C} (_f _g : X ⟶ Y) (_ : Set S) : Prop := (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X
+open Classical in
+noncomputable abbrev OXEqualizerSubOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [CategoryTheory.Limits.HasEqualizers C] {X Y : C} (f g : X ⟶ Y) (_ : Set S) : S :=
+  if h : (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X then (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).symm (Leanify.Types.OXSubCast h.symm (CategoryTheory.Limits.equalizerSubobject f g))
+  else (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).symm ⊤
+abbrev OXSubFactorsOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] {X Y : C} (f : X ⟶ Y) (P : S) : Prop := ∃ h : Y = (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)), ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) P).Factors (CategoryTheory.CategoryStruct.comp f (CategoryTheory.eqToHom h))
+noncomputable abbrev OXSubFactorThruOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] {X Y : C} (f : X ⟶ Y) (P : S) (h : OXSubFactorsOf f P) : X ⟶ CategoryTheory.Subobject.underlying.obj ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) P) := ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) P).factorThru (CategoryTheory.CategoryStruct.comp f (CategoryTheory.eqToHom (Leanify.Types.OXExFst h))) (Leanify.Types.OXExSnd h)
+abbrev OXSubLeOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] (x y : S) : Prop := x ≤ y
+noncomputable abbrev OXSubOfLEOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] (x y : S) (h : OXSubLeOf (C := C) x y) : CategoryTheory.Subobject.underlying.obj ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) x) ⟶ CategoryTheory.Subobject.underlying.obj ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) y) := CategoryTheory.Subobject.ofLE _ _ ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).monotone h)
+noncomputable abbrev OXSubInfOf {S C : Type} [PartialOrder S] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [CategoryTheory.Limits.HasPullbacks C] (x y : S) : S := (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)).symm ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) x ⊓ (Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) y)
+abbrev OXSubPullbackDomOf {S T C : Type} [PartialOrder S] [PartialOrder T] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [Leanify.Types.OXSubobjectOf C T] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (_x : S) (_f : X ⟶ Y) (_ : Set T) : Prop := (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = Y ∧ (Leanify.Types.OXSubobjectOf.base (C := C) (S := T)) = X
+open Classical in
+noncomputable abbrev OXSubPullbackOf {S T C : Type} [PartialOrder S] [PartialOrder T] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [Leanify.Types.OXSubobjectOf C T] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (x : S) (f : X ⟶ Y) (_ : Set T) : T :=
+  if h : (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = Y ∧ (Leanify.Types.OXSubobjectOf.base (C := C) (S := T)) = X then (Leanify.Types.OXSubobjectOf.iso (C := C) (S := T)).symm (Leanify.Types.OXSubCast h.2.symm ((CategoryTheory.Subobject.pullback f).obj (Leanify.Types.OXSubCast h.1 ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) x))))
+  else (Leanify.Types.OXSubobjectOf.iso (C := C) (S := T)).symm ⊤
+abbrev OXSubExistsDomOf {S T C : Type} [PartialOrder S] [PartialOrder T] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [Leanify.Types.OXSubobjectOf C T] [CategoryTheory.Limits.HasImages C] {X Y : C} (_x : S) (_f : X ⟶ Y) (_ : Set T) : Prop := (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X ∧ (Leanify.Types.OXSubobjectOf.base (C := C) (S := T)) = Y
+open Classical in
+noncomputable abbrev OXSubExistsOf {S T C : Type} [PartialOrder S] [PartialOrder T] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [Leanify.Types.OXSubobjectOf C T] [CategoryTheory.Limits.HasImages C] {X Y : C} (x : S) (f : X ⟶ Y) (_ : Set T) : T :=
+  if h : (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X ∧ (Leanify.Types.OXSubobjectOf.base (C := C) (S := T)) = Y then (Leanify.Types.OXSubobjectOf.iso (C := C) (S := T)).symm (Leanify.Types.OXSubCast h.2.symm ((CategoryTheory.Subobject.exists f).obj (Leanify.Types.OXSubCast h.1 ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) x))))
+  else (Leanify.Types.OXSubobjectOf.iso (C := C) (S := T)).symm ⊤
+abbrev OXSubMapDomOf {S T C : Type} [PartialOrder S] [PartialOrder T] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [Leanify.Types.OXSubobjectOf C T] {X Y : C} (_x : S) (f : X ⟶ Y) (_ : Set T) : Prop := (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X ∧ (Leanify.Types.OXSubobjectOf.base (C := C) (S := T)) = Y ∧ CategoryTheory.Mono f
+open Classical in
+noncomputable abbrev OXSubMapOf {S T C : Type} [PartialOrder S] [PartialOrder T] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [Leanify.Types.OXSubobjectOf C T] {X Y : C} (x : S) (f : X ⟶ Y) (_ : Set T) : T :=
+  if h : (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X ∧ (Leanify.Types.OXSubobjectOf.base (C := C) (S := T)) = Y ∧ CategoryTheory.Mono f then (Leanify.Types.OXSubobjectOf.iso (C := C) (S := T)).symm (Leanify.Types.OXSubCast h.2.1.symm ((haveI := h.2.2; (CategoryTheory.Subobject.map f)).obj (Leanify.Types.OXSubCast h.1 ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) x))))
+  else (Leanify.Types.OXSubobjectOf.iso (C := C) (S := T)).symm ⊤
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

@@ -6793,6 +6793,82 @@ def ensureSlices (ms : List MT) (known : List BindInfo) : M (List BindInfo) := d
     | _, _ => pure ()
   pure out
 
+/-- The operator names applied to one letter in a formula (`Arr` and `C` of `$\mathrm{Arr}(C)$`), the
+innermost first. -/
+def builtNodes : Nat → MT → List (Codes × Codes)
+  | 0, _ => []
+  | f + 1, m =>
+    let inner := (mtChildren m).flatMap (builtNodes f)
+    match m with
+    | .app (.id nm) [.id a] => inner ++ [(nm, a)]
+    | _ => inner
+
+/-- A new type that the vocabulary builds from the category `tc` by its role `built:N`
+(`$\mathrm{N}(C)$`, the letter `a`), or from the object `x` of `tc` with the letter `a`
+(`$\mathrm{N}(X)$`): its binder. The type has the classes that the class of the role asks of it and
+that class at `tc` (`Leanify.Types.OXArrowOf C`, whose data are functors to and from Mathlib's type),
+and the binder says that it is the type that `N` builds (the constant of the role), which the
+translator states as Mathlib's type (`Translate.builtNamed`). None in a vocabulary without the role, or
+of a type that does not have what the class asks. The entries about the type and its category, and
+about two such types, are read at it (`Elab.ensureBuiltTuples`). -/
+def newBuilt (nm : Codes) (tc : Ty) (a : Codes) (x : Option Tm) : M (Option BindInfo) := do
+  let .tvar k := tc | return none
+  let some (cH, oc, _) ← Elab.builtRole nm | return none
+  let V := (← get).vocab
+  let some tcon := V.tycons[oc]? | return none
+  -- (only of a type with what the class asks of the category it is built from)
+  let have_ ← Elab.classesOf k
+  unless tcon.argNeeds.all (fun c => V.givesClass have_ (Ty.tapp (.tcon c) tc)) do return none
+  let name := Elab.builtName nm a
+  let cls : Ty := .tapp (.tapp (.tcon oc) tc) (.par 0)
+  let own : List Ty := tcon.needs.map fun c => Ty.tapp (.tcon c) (.par 0)
+  let n ← Elab.bindType name (own ++ [cls])
+  let O := Ty.tvar n
+  Elab.ensureMaps (.fn O tc)
+  Elab.ensureMaps (.fn tc O)
+  Elab.ensureBuiltTuples n
+  let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [O])
+  -- (the predicate of a binder is applied under the binder, `wrap`: `x` is two binders further out)
+  let stmt : Tm := match x with
+    | some x => .app (.constAt cH [O, tc]) (shift 2 0 x)
+    | none => .constAt cH [O, tc]
+  pure (some ⟨name, .kind n, some (.lam (.kind n) .tt (says.foldr Tm.and stmt))⟩)
+
+/-- The binders of the types that the formulas `ms` build by a role `built:N` of the vocabulary
+(`$\mathrm{N}(C)$` of a letter that the scope binds as a category, `$\mathrm{N}(X)$` of a letter that
+it binds as an object of one) and that the binders `known` do not have yet (`newBuilt`). Nothing where
+the article gives `N` a meaning of its own. -/
+def ensureBuilts (ms : List MT) (known : List BindInfo) : M (List BindInfo) := do
+  let nodes := ms.flatMap (builtNodes 32)
+  if nodes.isEmpty then return []
+  let mut out : List BindInfo := []
+  for (nm, a) in nodes do
+    let sc : Scope := ((known ++ out).map fun (b : BindInfo) => (b.name, b.ty)).reverse
+    if (Elab.lookupLocal sc nm).isSome then continue
+    let ta? : Option Ty := (Elab.lookupLocal sc a).map (·.2)
+    match ta? with
+    | some (Ty.kind _) | some (Ty.tvar _) => pure ()
+    | _ => continue
+    let some (_, _, obj) ← Elab.builtRole nm | continue
+    if (← Elab.lookupGlob nm).isSome then continue
+    match Elab.lookupLocal sc a with
+    | some (_, .kind k) =>
+      if !obj && (← Elab.builtIn sc nm (.tvar k) a).isNone then
+        if let some bi ← newBuilt nm (.tvar k) a none then out := out ++ [bi]
+    | some (j, .tvar k) =>
+      if obj && (← Elab.builtIn sc nm (.tvar k) a).isNone then
+        if let some bi ← newBuilt nm (.tvar k) a (some (.loc j)) then out := out ++ [bi]
+    | _ => pure ()
+  pure out
+
+/-- Whether the letters of the formulas among the tokens contain the letters of the name `nm` in a
+row (`Arr` of `$\mathrm{Arr}(C)$`): a cheap test before the formulas are parsed. -/
+def lettersIn (nm : Codes) (toks : List PTok) : Bool :=
+  let cs : List Nat := toks.filterMap fun (p : PTok) => match p.tok with
+    | .mvar c => if p.math then some c else none
+    | _ => none
+  (List.range (cs.length + 1)).any fun i => nm.isPrefixOf (cs.drop i)
+
 /-- Whether the formulas among the tokens write a product of three or more factors without
 parentheses (`$X\times Y\times Z$`): two `\times` at one depth of brackets with only
 letters, numerals, decorated letters and bracketed groups between them. -/
@@ -6868,6 +6944,16 @@ def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
       (Math.simplify (f.length + 1) f).bind fun ts =>
         (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
     let new ← ensureSlices ms (← get).envBinders
+    if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
+  -- (and the types that the vocabulary builds from a category or an object of the result,
+  -- `$\mathrm{Arr}(C)$`, `$\mathrm{Sub}(X)$`: `ensureBuilts`)
+  let bns ← Elab.builtNames
+  if bns.any (fun nm => lettersIn nm toks) then
+    let fs := Notation.formulas (toks.length + 1) toks []
+    let ms : List MT := fs.filterMap fun (f : List PTok) =>
+      (Math.simplify (f.length + 1) f).bind fun ts =>
+        (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
+    let new ← ensureBuilts ms (← get).envBinders
     if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
   if !(toks.any fun (p : PTok) => p.tok == .cmd w!"times") then return
   let fs := Notation.formulas (toks.length + 1) toks []
@@ -6974,6 +7060,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
         out := out ++ (← ensureSigmas [d] (before ++ out))
         out := out ++ (← ensureFunctorCats [d] (before ++ out))
         out := out ++ (← ensureSlices [d] (before ++ out))
+        out := out ++ (← ensureBuilts [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
         out := out ++ (← everyAfter (before ++ out) vs d)
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
@@ -7236,6 +7323,7 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
     -- (and a category of functors, `let $F\colon C\to\mathrm{Fun}(D,E)$ be a functor`)
     out := out ++ (← ensureFunctorCats maths (before ++ out))
     out := out ++ (← ensureSlices maths (before ++ out))
+    out := out ++ (← ensureBuilts maths (before ++ out))
     out := out ++ (← ensureProducts maths (before ++ out))
     match b with
     | .every vs d =>

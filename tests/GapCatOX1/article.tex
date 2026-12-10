@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OX, checkpoint 1): the arrow category Arr(C) and the subobjects Sub(X) of an object as types that the reading builds (stated as Mathlib Arrow C and Subobject X), the source and target functors, the pushout product, the underlying object and the inclusion of a subobject, the subobjects of a monomorphism, a kernel, an image and an equalizer, factorization through a subobject, intersections, pullbacks and images of subobjects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Arrow categories and subobjects, batch OX}
+
+\begin{lemma}\label{oxarrleft}
+Let $C$ be a category. Then the source functor of $\mathrm{Arr}(C)$ is essentially surjective.
+\end{lemma}
+
+\begin{lemma}\label{oxarrright}
+Let $C$ be a category. Then the target functor of $\mathrm{Arr}(C)$ is essentially surjective.
+\end{lemma}
+
+\begin{lemma}\label{oxppbraid}
+Let $C$ be a braided monoidal category with pushouts and let $A,B,D\in\mathrm{Arr}(C)$. If the pushout product of $A$ and $B$ is isomorphic as an object to $D$, then the pushout product of $B$ and $A$ is isomorphic as an object to $D$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubmono}
+Let $C$ be a category, let $X\in C$ and let $P\in\mathrm{Sub}(X)$. Then the inclusion morphism of $P$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{oxsubmk}
+Let $C$ be a category, let $X,A,K\in C$ and let $f\colon A\to X$ be a morphism. If $f$ is a monomorphism and $A$ is isomorphic as an object to $K$, then the underlying object of the subobject of $f$ in $\mathrm{Sub}(X)$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubker}
+Let $C$ be a category with zero morphisms with kernels, let $X,Y,K\in C$ and let $f\colon X\to Y$ be a morphism. If the kernel of $f$ is isomorphic as an object to $K$, then the underlying object of the kernel subobject of $f$ in $\mathrm{Sub}(X)$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubim}
+Let $C$ be a category with images, let $X,Y,K\in C$ and let $f\colon X\to Y$ be a morphism. If the image of $f$ is isomorphic as an object to $K$, then the underlying object of the image subobject of $f$ in $\mathrm{Sub}(Y)$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubimfac}
+Let $C$ be a category with images, let $X,Y,K\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a monomorphism and $X$ is isomorphic as an object to $K$, then the underlying object of the image subobject of $f$ in $\mathrm{Sub}(Y)$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubeq}
+Let $C$ be a category with equalizers, let $X,Y,K\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If the equalizer object of $f$ and $g$ is isomorphic as an object to $K$, then the underlying object of the equalizer subobject of $f$ and $g$ in $\mathrm{Sub}(X)$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubfacle}
+Let $C$ be a category, let $X,W\in C$, let $P,Q\in\mathrm{Sub}(X)$ and let $f\colon W\to X$ be a morphism. If $f$ factors through $P$ and $P\le Q$, then $f$ factors through $Q$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubfacthru}
+Let $C$ be a category, let $X,W\in C$, let $P\in\mathrm{Sub}(X)$ and let $f\colon W\to X$ be a morphism. If $f$ factors through $P$ and $f$ is a monomorphism, then the factorization of $f$ through the subobject $P$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{oxsubofle}
+Let $C$ be a category, let $X\in C$ and let $P,Q\in\mathrm{Sub}(X)$. If $P\le Q$, then the inclusion of $P$ into $Q$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{oxsubinf}
+Let $C$ be a category with pullbacks, let $X\in C$ and let $P,Q\in\mathrm{Sub}(X)$. Then the intersection of the subobjects $P$ and $Q$ is at most $P$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubpb}
+Let $C$ be a category with pullbacks, let $Y,K\in C$ and let $P\in\mathrm{Sub}(Y)$. If the underlying object of $P$ is isomorphic as an object to $K$, then the underlying object of the pullback of the subobject $P$ along $\mathrm{id}_Y$ in $\mathrm{Sub}(Y)$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubex}
+Let $C$ be a category with images, let $X,Y\in C$, let $f\colon X\to Y$ be a morphism and let $P\in\mathrm{Sub}(X)$. Then the inclusion morphism of the image of the subobject $P$ along $f$ in $\mathrm{Sub}(Y)$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{oxsubmap}
+Let $C$ be a category, let $X,Y\in C$, let $f\colon X\to Y$ be a morphism and let $P\in\mathrm{Sub}(X)$. If $f$ is a monomorphism, then the inclusion morphism of the composite of the subobject $P$ with $f$ in $\mathrm{Sub}(Y)$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{oxsubimcomp}
+Let $C$ be a category with images with equalizers, let $X,Y,Z,K\in C$ and let $f\colon X\to Y$ and $h\colon Y\to Z$ be morphisms. If the underlying object of the image subobject of $f$ in $\mathrm{Sub}(Y)$ is isomorphic as an object to $K$ and $h$ is an isomorphism, then the underlying object of the image subobject of $h\circ f$ in $\mathrm{Sub}(Z)$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\begin{lemma}\label{oxsubkercomp}
+Let $C$ be a category with zero morphisms with kernels, let $W,X,Y,K\in C$ and let $f\colon W\to X$ and $g\colon X\to Y$ be morphisms. If the underlying object of the kernel subobject of $g$ in $\mathrm{Sub}(X)$ is isomorphic as an object to $K$ and $f$ is an isomorphism, then the underlying object of the kernel subobject of $g\circ f$ in $\mathrm{Sub}(W)$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\end{document}

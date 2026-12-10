@@ -1547,6 +1547,96 @@ def sliceTerm (sc : Scope) (a b : MT) : M (Option (Tm × Ty)) := do
     return some (.lam (.tvar o) .tt .tt, .fn (.tvar o) .prop)
   | _, _ => return none
 
+/-- The constant of the role `built:N` of the vocabulary (`$\mathrm{N}(C)$`, `$\mathrm{N}(X)$`: a type
+that the reading builds from a category or from an object of a category, such as the arrow category
+`$\mathrm{Arr}(C)$` or the subobjects `$\mathrm{Sub}(X)$`), with the class that it needs at
+`[par 1, par 0]` (`Leanify.Types.OXArrowOf C A`), and whether its argument is an object (the
+statement of the role then takes it, `C ⟶ prop`) rather than the category itself. -/
+def builtRole (nm : Codes) : M (Option (Nat × Nat × Bool)) := do
+  let V := (← get).vocab
+  let some cH := V.constIncl.findIdx? (· == w!"built:" ++ nm) | return none
+  let some oc := ((V.constNeeds.lookup cH).getD []).findSome? (fun c => match c.conApp with
+    | some (k, [.par 1, .par 0]) => some k
+    | _ => none) | return none
+  let obj : Bool := match V.consts.getD cH .prop with
+    | .prop => false
+    | _ => true
+  pure (some (cH, oc, obj))
+
+/-- The names `N` of the roles `built:N` of the vocabulary. -/
+def builtNames : M (List Codes) := do
+  let pre := w!"built:"
+  pure ((← get).vocab.constIncl.filterMap fun r => if pre.isPrefixOf r then some (r.drop pre.length) else none)
+
+/-- The name of the type that `$\mathrm{N}(a)$` binds (`Doc.newBuilt`): no letter of an article, since
+a command of LaTeX has no `@`. -/
+def builtName (nm a : Codes) : Codes := w!"\\@B" ++ nm ++ [40] ++ a ++ [41]
+
+/-- The category from which the type number `k` is built (`$\mathrm{N}(C)$`, or the category of the
+object of `$\mathrm{N}(X)$`), if it is one. -/
+def builtOf (k : Nat) : M (Option Ty) := do
+  let mut out : Option Ty := none
+  for nm in ← builtNames do
+    if let some (_, oc, _) ← builtRole nm then
+      if let some a := (← classesOf k).findSome? (fun cl => match cl.conApp with
+          | some (c, [a, .tvar k']) => if c == oc && k' == k then some a else none
+          | _ => none) then out := some a
+  pure out
+
+/-- The type of the scope that `$\mathrm{N}(a)$` has bound (`Doc.newBuilt`), for the category `c` (of
+the letter `a`, or of the object with the letter `a`): the innermost binder of that name, bound after
+the binder of `a`, so that a later binder of the letter is another category or object. -/
+def builtIn (sc : Scope) (nm : Codes) (c : Ty) (a : Codes) : M (Option Nat) := do
+  let some (_, oc, _) ← builtRole nm | return none
+  let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+  let some (_, .kind k) := (lookupLocal sc (builtName nm a)) <|> (lookupLocal env (builtName nm a)) | return none
+  if (← classesOf k).any (fun cl => cl.conApp == some (oc, [c, .tvar k])) then return some k
+  return none
+
+/-- The entries written for three types (two built types of one category, `[B, B', C]`) or for four
+(of two categories, `[B, B', C, D]`), read at the built type `n` and each built type bound before it,
+in both orders, once (`Doc.newBuilt`): the functors between two arrow categories
+(`Functor.mapArrow`), between the subobjects of two objects (`Subobject.pullback`). Nothing in an
+article without built types. -/
+def ensureBuiltTuples (n : Nat) : M Unit := do
+  let some c ← builtOf n | return
+  for m in List.range (← get).tyVars.length do
+    let some c' ← builtOf m | continue
+    let st ← get
+    let mark : Ty := .fn (.fn (.tvar n) (.tvar m)) .prop
+    if st.tyMaps.any fun e => e.2.1 == mark then continue
+    let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+    let tss : List (List Ty) := if m == n then [[.tvar n, .tvar n, c], [.tvar n, .tvar n, c, c]]
+      else if c' == c then [[.tvar m, .tvar n, c], [.tvar n, .tvar m, c], [.tvar m, .tvar n, c, c],
+        [.tvar n, .tvar m, c, c]]
+      else [[.tvar m, .tvar n, c', c], [.tvar n, .tvar m, c, c']]
+    let V := tss.foldl (fun (V : Vocab) ts => V.instancesFor ts (ts.flatMap (V.classesAt classes))) st.vocab
+    set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, mark, Ty.prop)], vocab := V }
+    ensureMaps (.fn (.tvar m) (.tvar n))
+    ensureMaps (.fn (.tvar n) (.tvar m))
+
+/-- `$\mathrm{N}(a)$` of a letter `a` that the scope binds as a category (or as an object of one, where
+the role takes an object), where the scope has bound the type that it builds (`Doc.newBuilt`): all of
+that type, as a domain (`$A\in\mathrm{Arr}(C)$`) or an argument of an entry. `none` for any other
+formula, and where the article gives `N` a meaning of its own. -/
+def builtTerm (sc : Scope) (m : MT) : M (Option (Tm × Ty)) := do
+  let .app (.id nm) [.id a] := m | return none
+  if (lookupLocal sc nm).isSome then return none
+  let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+  -- (the argument: a letter of a category or of an object, before the vocabulary is searched)
+  let some (_, ta) := lookupLocal sc a <|> lookupLocal env a | return none
+  match ta with
+  | .kind _ | .tvar _ => pure ()
+  | _ => return none
+  let some (_, _, obj) ← builtRole nm | return none
+  if (← lookupGlob nm).isSome then return none
+  let some c := (match ta with
+    | .kind k => if obj then none else some (Ty.tvar k)
+    | .tvar k => if obj then some (Ty.tvar k) else none
+    | _ => none) | return none
+  let some o ← builtIn sc nm c a | return none
+  return some (.lam (.tvar o) .tt .tt, .fn (.tvar o) .prop)
+
 /-- A variable of the scope that is an element of the domain of a set of sets (`$B\in
 \mathcal{A}$` after `$f\colon\mathcal{A}\to X$`), as the set that it is: the term and the type
 of the elements of that set. -/
@@ -3839,6 +3929,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if let some k ← sigmaIn sc a i then return (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
     -- (the category of the functors between two categories of the article, `\mathrm{Fun}(D,E)`)
     if let some r ← functorCatTerm (term f) sc pf m0 then return r
+    -- (a type that the reading builds from a category or an object, `$\mathrm{Arr}(C)$`, `builtTerm`)
+    if let some r ← builtTerm sc m0 then return r
     -- `Q(\nu)` for the `Q` of `there is $Q=Q(\nu)$`
     let als : List (Codes × List Codes × MT) := (← get).aliases
     let m : MT := match m0 with

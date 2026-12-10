@@ -637,6 +637,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     if let some e ← builtTensor C ls n b then return e
     if let some e ← builtFunctorCat C ls n b then return e
     if let some e ← builtSlice C ls n b then return e
+    if let some e ← builtNamed C ls n b then return e
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
@@ -1047,6 +1048,71 @@ where
     let some OT := OT? | return none
     let thm ← leanConst "the theorem of a built type" thmName
     let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+    let C' := { C with bound := (n, OT) :: C.bound }
+    let ls' := OT :: ls
+    let mut keep : List Tm := []
+    for (h, j) in ps.zipIdx do
+      if j == k then
+        -- (the hypothesis is what the theorem says of Mathlib's type)
+        unless ← isDefEq (← term { C' with names := [] } ls' h) stmt do return none
+      else
+        match h with
+        | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
+        | .tt => pure ()
+        | _ => keep := keep ++ [h]
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do
+        let some i ← synthInstance? (← inferType m) | return none
+        unless ← isDefEq m i do return none
+    some <$> hyps C' ls' keep body
+  /-- The type that `$\mathrm{N}(C)$` (or `$\mathrm{N}(X)$`) binds by a role `built:N` of the
+  vocabulary, stated as Mathlib's type (`Arrow C`, `Subobject X`). The reading binds a type `B` with the
+  class of the role (functors to and from Mathlib's type) and the statement of the role at `[B, C]`
+  (applied to the object `X`, where the role takes one) that it is that type (`Doc.newBuilt`), with a
+  theorem of the model (`Vocab.constBuilt`, `oxarrow_built`) that says it of Mathlib's type. The
+  theorem's statement names Mathlib's type as its first argument, the category as its second and the
+  object (where the role takes one) as its last: the translator unifies these with the translation of
+  the category (or the object), and the claim is written for that type: its classes are Mathlib's
+  instances, and the hypothesis, which is the theorem, is left out. -/
+  builtNamed (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
+    let .imp cl body := b | return none
+    let ps := parts cl
+    let roleOf : Tm → Codes
+      | .app (.constAt i [.tvar n', _]) _ => if n' == n then C.vocab.constIncl.getD i [] else []
+      | .constAt i [.tvar n', _] => if n' == n then C.vocab.constIncl.getD i [] else []
+      | _ => []
+    let isBuilt (h : Tm) : Bool := (w!"built:").isPrefixOf (roleOf h)
+    let some k := ps.findIdx? isBuilt | return none
+    let some (i, c, x?) := (match ps[k]? with
+      | some (.app (.constAt i [_, c]) x) => some (i, c, some x)
+      | some (.constAt i [_, c]) => some (i, c, none)
+      | _ => none) | return none
+    let thmName := C.vocab.constBuilt.getD i []
+    if thmName.isEmpty then return none
+    let thm ← leanConst "the theorem of a built type" thmName
+    let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+    -- (the explicit argument of Mathlib's type: the object, a term of the scope outside the type; or
+    -- the category)
+    let e? ← withLocalDeclD `O (mkSort (Level.succ Level.zero)) fun q => do
+      try
+        let e ← match x? with
+          | some x => do instantiateMVars (← term { C with names := [] } (q :: ls) x)
+          | none => do instantiateMVars (← tyExpr { C with names := [] } c)
+        if e.containsFVar q.fvarId! then return none
+        pure (some e)
+      catch _ => pure none
+    let some e := e? | return none
+    -- (Mathlib's type: the first argument of the theorem's statement, at that argument, which is the
+    -- statement's last argument (the object) or its second (the category))
+    unless stmt.getAppNumArgs ≥ 2 do return none
+    unless ← isDefEq (if x?.isSome then stmt.appArg! else stmt.getArg! 1) e do return none
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do
+        if (← isClass? (← inferType m)).isSome then
+          if let some i ← synthInstance? (← inferType m) then
+            unless ← isDefEq m i do return none
+    let OT ← instantiateMVars (stmt.getArg! 0)
+    if OT.hasMVar then return none
     let C' := { C with bound := (n, OT) :: C.bound }
     let ls' := OT :: ls
     let mut keep : List Tm := []
