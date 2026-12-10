@@ -615,6 +615,12 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Monad.Monadicity
+import Mathlib.CategoryTheory.Monad.Comonadicity
+import Mathlib.CategoryTheory.Adjunction.AdjointFunctorTheorems
+import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+import Mathlib.CategoryTheory.Abelian.EpiWithInjectiveKernel
+import Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition
 import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
 import Mathlib.CategoryTheory.ObjectProperty.Orthogonal
 import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
@@ -6208,6 +6214,27 @@ abbrev VZHasPointwiseRightDerivedFunctorOf {C D : Type} [Leanify.Types.SmallCate
 abbrev VZHasPointwiseLeftDerivedFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseLeftDerivedFunctor (UMorphismPropertyOf W)
 abbrev VZHasPointwiseRightDerivedFunctorAtOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : C) (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseRightDerivedFunctorAt (UMorphismPropertyOf W) X
 abbrev VZHasPointwiseLeftDerivedFunctorAtOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : C) (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseLeftDerivedFunctorAt (UMorphismPropertyOf W) X
+abbrev VZHasCoeqOfSplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.HasCoequalizerOfIsSplitPair F
+abbrev VZPresCoeqOfSplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.PreservesColimitOfIsSplitPair F
+abbrev VZRefCoeqOfSplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.ReflectsColimitOfIsSplitPair F
+abbrev VZPresCoeqOfReflexivePairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.PreservesColimitOfIsReflexivePair F
+abbrev VZHasEqOfCosplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.HasEqualizerOfIsCosplitPair F
+abbrev VZPresEqOfCosplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.PreservesLimitOfIsCosplitPair F
+abbrev VZRefEqOfCosplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.ReflectsLimitOfIsCosplitPair F
+abbrev VZPresEqOfCoreflexivePairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.PreservesLimitOfIsCoreflexivePair F
+abbrev VZSolutionSetConditionOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.SolutionSetCondition.{0} F
+abbrev VZPreservesIsConnectedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.PreGaloisCategory.PreservesIsConnected F
+abbrev VZFunctorKernelOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Set C := fun X => (CategoryTheory.Functor.kernel F) X
+abbrev VZPresPointwiseLeftKansOf {B D A C : Type} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesPointwiseLeftKanExtensions G L
+abbrev VZPresLeftKansOf {B D A C : Type} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesLeftKanExtensions G L
+abbrev VZPresPointwiseRightKansOf {B D A C : Type} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesPointwiseRightKanExtensions G L
+abbrev VZPresRightKansOf {B D A C : Type} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesRightKanExtensions G L
+abbrev VZEpiWithInjectiveKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.Abelian.epiWithInjectiveKernel (C := C))
+abbrev VZConcInjectiveOf {C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.injective C)
+abbrev VZConcSurjectiveOf {C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.surjective C)
+abbrev VZConcBijectiveOf {C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.bijective C)
+abbrev VZFinPresMorphismsOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.isFinitelyPresentable.{0} C)
+abbrev VZStableUnderInfiniteCompositionOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderInfiniteComposition
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, batch VZ, checkpoint 3) said through the categories, functors and classes of batch U: the conditions of Beck's monadicity and comonadicity theorems (coequalizers of split pairs and of reflexive pairs, equalizers of cosplit and coreflexive pairs), the solution set condition, functors preserving connected objects and Kan extensions, the class of objects a functor sends to zero objects, the injective, surjective and bijective morphisms of a concrete category, the epimorphisms with injective kernels of an abelian category, finitely presentable morphisms, and classes of morphisms stable under infinite compositions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory rows, batch VZ (3)}
+
+\begin{lemma}\label{kanleftpointwise}
+Let $A$, $B$, $C$ and $D$ be categories and let $F\colon A\to B$, $L\colon A\to C$ and $G\colon B\to D$ be functors. If $F$ is with a pointwise left kan extension along $L$ and $G$ is preserving pointwise left kan extensions along $L$, then $G\circ F$ is with a pointwise left kan extension along $L$.
+\end{lemma}
+
+\begin{lemma}\label{kanrightcomp}
+Let $A$, $B$, $C$ and $D$ be categories and let $F\colon A\to B$, $L\colon A\to C$ and $G\colon B\to D$ be functors. If $F$ is with a right kan extension along $L$ and $G$ is preserving right kan extensions along $L$, then $G\circ F$ is with a right kan extension along $L$.
+\end{lemma}
+
+\begin{lemma}\label{kanrightpointwise}
+Let $A$, $B$, $C$ and $D$ be categories and let $F\colon A\to B$, $L\colon A\to C$ and $G\colon B\to D$ be functors. If $F$ is with a pointwise right kan extension along $L$ and $G$ is preserving pointwise right kan extensions along $L$, then $G\circ F$ is with a pointwise right kan extension along $L$.
+\end{lemma}
+
+\begin{lemma}\label{epiwithinjker}
+Let $C$ be an abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ lies in the class of epimorphisms of $C$ with injective kernels, then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{injectivemult}
+Let $C$ be a concrete category. Then the class of injective morphisms of $C$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{surjectivemult}
+Let $C$ be a concrete category. Then the class of surjective morphisms of $C$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{bijectivemult}
+Let $C$ be a concrete category. Then the class of bijective morphisms of $C$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{injectivemono}
+Let $C$ be a concrete category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ lies in the class of injective morphisms of $C$, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{surjectiveepi}
+Let $C$ be a concrete category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ lies in the class of surjective morphisms of $C$, then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{finpresmorph}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ lies in the class of finitely presentable morphisms of $C$, then $f$ lies in the class of finitely presentable morphisms of $C$.
+\end{lemma}
+
+\begin{lemma}\label{isoinfcomp}
+Let $C$ be a category. Then the class of isomorphisms of $C$ is stable under infinite compositions.
+\end{lemma}
+
+\end{document}
