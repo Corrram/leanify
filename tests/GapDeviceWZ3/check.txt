@@ -15,7 +15,8 @@ tests/GapDeviceWZ3/article.tex:67:233: info: claim 13: \forall X\in \mathrm{Type
 tests/GapDeviceWZ3/article.tex:71:80: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow (\forall y\in X\to X,\ \forall z\in X,\ \operatorname{OrderHomNextFixed}(y)(z)=\operatorname{OrderHomNextFixed}(y)(z))
 tests/GapDeviceWZ3/article.tex:75:80: info: claim 15: \forall X\in \mathrm{Type},\ \operatorname{CompleteLattice}(X)\Rightarrow (\forall y\in X\to X,\ \forall z\in X,\ \operatorname{OrderHomPrevFixed}(y)(z)=\operatorname{OrderHomPrevFixed}(y)(z))
 tests/GapDeviceWZ3/article.tex:79:167: info: claim 16: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0\le y\Rightarrow (\forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ s=(p\in \mathbb{R}\mapsto \operatorname{BernsteinApproximation}(y)(x)(p))(z)\Rightarrow s=s)
-tests/GapDeviceWZ3/article.tex:83:178: info: claim 17: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ s=(p\in \mathbb{R}\mapsto \operatorname{PosConvolution}(x)(y)(p))(z)\Rightarrow s=s
+tests/GapDeviceWZ3/article.tex:83:109: info: claim 17: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R},\ \forall z\in \mathbb{R},\ \operatorname{PosConvolvable}(y)(z)(x)\Rightarrow (a\in \mathbb{R}\,[\operatorname{PosConvolvable}(y)(a)(x)]\mapsto \operatorname{PosConvolution}(x)(y)(a))(z)=(a\in \mathbb{R}\,[\operatorname{PosConvolvable}(y)(a)(x)]\mapsto \operatorname{PosConvolution}(x)(y)(a))(z)
+tests/GapDeviceWZ3/article.tex:83:109: info: claim 17 is meaningful if: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R},\ \forall z\in \mathbb{R},\ \operatorname{PosConvolvable}(y)(z)(x)\Rightarrow \operatorname{PosConvolvable}(y)(z)(x)\land \operatorname{PosConvolvable}(y)(z)(x)
 tests/GapDeviceWZ3/article.tex: 0 definitions, 18 claims
-  results: 39 compiled, 0 failed, 0 prose (of 39)
-  all: 39 compiled, 0 failed, 0 prose (of 39)
+  results: 38 compiled, 0 failed, 0 prose (of 38)
+  all: 38 compiled, 0 failed, 0 prose (of 38)

@@ -52,7 +52,7 @@ theorem proof15 : obligation15 := ⟨True.intro, by
 
 theorem proof16 : obligation16 := ⟨True.intro, by
   unfold claim16; intros; rfl⟩
-theorem proof17 : obligation17 := ⟨True.intro, by
+theorem proof17 : obligation17 := ⟨by unfold meaningful17; intros; simp_all, by
   unfold claim17; intros; rfl⟩
 
 end GapDeviceWZ3.Proofs

@@ -615,6 +615,11 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import Mathlib.Analysis.Normed.Operator.NormedSpace
+import Mathlib.LinearAlgebra.Alternating.Basic
+import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 import Mathlib.Algebra.Polynomial.DenomsClearable
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.Order.OrderIsoNat
@@ -6100,7 +6105,7 @@ noncomputable abbrev WZOrderHomPrevFixedOf {α : Type} [CompleteLattice α] (f :
 noncomputable abbrev WZBernsteinApproximationOf  (n : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   open Classical in if h : ContinuousOn f (Set.Icc 0 1) ∧ x ∈ Set.Icc (0 : ℝ) 1 then bernsteinApproximation ⌊n⌋₊ ⟨Set.domRestrict (Set.Icc 0 1) f, h.1.domRestrict⟩ ⟨x, h.2⟩ else 0
 noncomputable abbrev WZPosConvolutionOf  (f : ℝ → ℝ) (g : ℝ → ℝ) (x : ℝ) : ℝ :=
-  open Classical in if IntervalIntegrable (fun t => f t * g (x - t)) MeasureTheory.volume 0 x then MeasureTheory.posConvolution f g (ContinuousLinearMap.mul ℝ ℝ) MeasureTheory.volume x else 0
+  MeasureTheory.posConvolution f g (ContinuousLinearMap.mul ℝ ℝ) MeasureTheory.volume x
 abbrev WZConvolutionExistsAtOf {M R : Type} [Monoid M] [Ring R] [TopologicalSpace R] (g : M → R) (x : M) (f : M → R) : Prop :=
   DiscreteConvolution.ConvolutionExistsAt (LinearMap.mul ℕ R) f g x
 abbrev WZAddConvolutionExistsAtOf {M R : Type} [AddMonoid M] [Ring R] [TopologicalSpace R] (g : M → R) (x : M) (f : M → R) : Prop :=
@@ -6111,6 +6116,60 @@ noncomputable abbrev WZNormFromBoundedOf {R : Type} [CommRing R] (f : R → ℝ)
   open Classical in if h : ∃ c : ℝ, f 0 = 0 ∧ 0 ≤ f ∧ (∀ u w, f (u * w) ≤ c * f u * f w) ∧ (∀ u w, f (u + w) ≤ f u + f w) ∧ (∀ u, f (-u) = f u) ∧ f ⁻¹' {0} = {0} then normFromBounded h.choose_spec.1 h.choose_spec.2.1 h.choose_spec.2.2.1 h.choose_spec.2.2.2.1 h.choose_spec.2.2.2.2.1 h.choose_spec.2.2.2.2.2 x else 0
 noncomputable abbrev WZModularCharacterOf {G : Type} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [LocallyCompactSpace G] (g : G) : ℝ :=
   ((MeasureTheory.Measure.modularCharacter g : NNReal) : ℝ)
+abbrev WZBilinFormOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (B : M → M → R) : Prop :=
+  ∃ β : LinearMap.BilinForm R M, (fun u w => β u w) = B
+abbrev WZBilinIsSymmOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (B : M → M → R) : Prop :=
+  ∃ β : LinearMap.BilinForm R M, (fun u w => β u w) = B ∧ β.IsSymm
+abbrev WZBilinIsReflOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (B : M → M → R) : Prop :=
+  ∃ β : LinearMap.BilinForm R M, (fun u w => β u w) = B ∧ β.IsRefl
+abbrev WZBilinIsAltOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (B : M → M → R) : Prop :=
+  ∃ β : LinearMap.BilinForm R M, (fun u w => β u w) = B ∧ β.IsAlt
+abbrev WZPairNondegenerateOf {M N R : Type} [CommRing R] [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N] (B : M → N → R) : Prop :=
+  ∃ β : M →ₗ[R] N →ₗ[R] R, (fun u w => β u w) = B ∧ β.Nondegenerate
+abbrev WZPairSeparatingLeftOf {M N R : Type} [CommRing R] [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N] (B : M → N → R) : Prop :=
+  ∃ β : M →ₗ[R] N →ₗ[R] R, (fun u w => β u w) = B ∧ β.SeparatingLeft
+abbrev WZPairSeparatingRightOf {M N R : Type} [CommRing R] [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N] (B : M → N → R) : Prop :=
+  ∃ β : M →ₗ[R] N →ₗ[R] R, (fun u w => β u w) = B ∧ β.SeparatingRight
+abbrev WZPairIsOrthoOf {M N R : Type} [CommRing R] [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N] (y : N) (B : M → N → R) (x : M) : Prop :=
+  ∃ β : M →ₗ[R] N →ₗ[R] R, (fun u w => β u w) = B ∧ β x y = 0
+abbrev WZBilinIIsOrthoOf {ι M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (B : M → M → R) (v : ι → M) : Prop :=
+  ∃ β : LinearMap.BilinForm R M, (fun u w => β u w) = B ∧ β.iIsOrtho v
+abbrev WZBilinIsOrthogonalOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (B : M → M → R) (f : M → M) : Prop :=
+  ∃ β : LinearMap.BilinForm R M, (fun u w => β u w) = B ∧ LinearMap.IsOrthogonal β f
+abbrev WZFormsIsAdjointPairOf {M N R : Type} [CommRing R] [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N] (g : N → M) (B : M → M → R) (C : N → N → R) (f : M → N) : Prop :=
+  ∃ β : LinearMap.BilinForm R M, (fun u w => β u w) = B ∧ ∃ γ : LinearMap.BilinForm R N, (fun u w => γ u w) = C ∧ LinearMap.IsAdjointPair β γ f g
+abbrev WZBilinIsPosSemidefOf {V : Type} [AddCommGroup V] [Module ℝ V] (B : V → V → ℝ) : Prop :=
+  ∃ β : LinearMap.BilinForm ℝ V, (fun u w => β u w) = B ∧ β.IsPosSemidef
+abbrev WZBilinIsCoerciveOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (B : E → E → ℝ) : Prop :=
+  ∃ β : E →L[ℝ] E →L[ℝ] ℝ, (fun u w => β u w) = B ∧ IsCoercive β
+noncomputable abbrev WZBilinOrthogonalOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (S : Set M) (B : M → M → R) : Set M :=
+  open Classical in if h : ∃ β : LinearMap.BilinForm R M, (fun u w => β u w) = B then ((h.choose.orthogonal (Submodule.span R S) : Submodule R M) : Set M) else ∅
+abbrev WZMultilinearOf {ι M N R : Type} [AddCommGroup M] [AddCommGroup N] [CommRing R] [Module R M] [Module R N] (f : (ι → M) → N) : Prop :=
+  ∃ φ : MultilinearMap R (fun _ : ι => M) N, ⇑φ = f
+abbrev WZAlternatingOf {ι M N R : Type} [AddCommGroup M] [AddCommGroup N] [CommRing R] [Module R M] [Module R N] (f : (ι → M) → N) : Prop :=
+  ∃ φ : M [⋀^ι]→ₗ[R] N, ⇑φ = f
+noncomputable abbrev WZAlternatizationOf {ι M N R : Type} [AddCommGroup M] [AddCommGroup N] [CommRing R] [Module R M] [Module R N] [Fintype ι] [DecidableEq ι] (f : (ι → M) → N) : (ι → M) → N :=
+  open Classical in if h : ∃ φ : MultilinearMap R (fun _ : ι => M) N, ⇑φ = f then ⇑(MultilinearMap.alternatization h.choose) else fun _ => 0
+abbrev WZContinuousMultilinearOf {ι E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (f : (ι → E) → F) : Prop :=
+  ∃ φ : ContinuousMultilinearMap ℝ (fun _ : ι => E) F, ⇑φ = f
+noncomputable abbrev WZMultilinearOpNormOf {ι E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [Fintype ι] (f : (ι → E) → F) : ℝ :=
+  XAt (F := ContinuousMultilinearMap ℝ (fun _ : ι => E) F) f (fun ψ => ‖ψ‖) 0
+abbrev WZQuadraticFormOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (q : M → R) : Prop :=
+  ∃ φ : QuadraticForm R M, ⇑φ = q
+abbrev WZQuadraticAnisotropicOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (q : M → R) : Prop :=
+  ∃ φ : QuadraticForm R M, ⇑φ = q ∧ φ.Anisotropic
+abbrev WZQuadraticPosDefOf {V : Type} [AddCommGroup V] [Module ℝ V] (q : V → ℝ) : Prop :=
+  ∃ φ : QuadraticForm ℝ V, ⇑φ = q ∧ φ.PosDef
+abbrev WZQuadraticIsOrthoOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (y : M) (q : M → R) (x : M) : Prop :=
+  ∃ φ : QuadraticForm R M, ⇑φ = q ∧ φ.IsOrtho x y
+noncomputable abbrev WZQuadraticRadicalOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (q : M → R) : Set M :=
+  open Classical in if h : ∃ φ : QuadraticForm R M, ⇑φ = q then ((QuadraticMap.radical h.choose : Submodule R M) : Set M) else ∅
+abbrev WZQuadraticFormRealOf {V : Type} [AddCommGroup V] [Module ℝ V] (q : V → ℝ) : Prop :=
+  ∃ φ : QuadraticForm ℝ V, ⇑φ = q
+noncomputable abbrev WZQuadraticAssociatedOf {V : Type} [AddCommGroup V] [Module ℝ V] (q : V → ℝ) : V → V → ℝ :=
+  open Classical in if h : ∃ φ : QuadraticForm ℝ V, ⇑φ = q then (letI : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero; fun x y => QuadraticMap.associated h.choose x y) else fun _ _ => 0
+abbrev WZPosConvolvableOf  (g : ℝ → ℝ) (x : ℝ) (f : ℝ → ℝ) : Prop :=
+  0 ≤ x ∧ IntervalIntegrable (fun t => f t * g (x - t)) MeasureTheory.volume 0 x
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

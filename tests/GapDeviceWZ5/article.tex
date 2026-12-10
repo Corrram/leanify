@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger said through the map device (wave 1 of full Mathlib support, checkpoint 3, 2026-12-10): bilinear forms and pairings as families of maps (symmetric, reflexive, alternating, nondegenerate, left- and right-separating, positive semidefinite and coercive forms, orthogonal elements, families and maps, adjoint pairs, the orthogonal complement), multilinear and alternating maps of families (the alternatization, the operator norm of a continuous multilinear map), quadratic forms (anisotropic, positive definite, orthogonal elements, equivalent forms, the radical, the associated bilinear form), and the domain of the one-sided convolution integral.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bilinear, multilinear and quadratic maps, batch WZ}
+
+\begin{lemma}\label{bilinform}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $R$. If $B$ is a bilinear form, then $B_x(0)=0$ for all $x\in M$.
+\end{lemma}
+
+\begin{lemma}\label{bilinissymm}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $R$. If $B$ is symmetric, then $B$ is reflexive.
+\end{lemma}
+
+\begin{lemma}\label{bilinisalt}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $R$. If $B$ is alternating, then $B$ is reflexive.
+\end{lemma}
+
+\begin{lemma}\label{bilinisalt2}
+Let $S$ be a commutative ring and let $L$ be a module over $S$. Let $(D_u)_{u\in L}$ be a family of maps from $L$ to $S$. If $D$ is alternating, then $D_u(u)=0$ for all $u\in L$.
+\end{lemma}
+
+\begin{lemma}\label{pairnondegenerate}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $N$ to $R$. If $B$ is nondegenerate, then $B$ is right-separating.
+\end{lemma}
+
+\begin{lemma}\label{pairnondegenerate2}
+Let $S$ be a commutative ring and let $L$ be a module over $S$. Let $(D_u)_{u\in L}$ be a family of maps from $L$ to $S$. If $D$ is nondegenerate, then $D$ is left-separating.
+\end{lemma}
+
+\begin{lemma}\label{pairisortho}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $N$ to $R$. Let $x\in M$ and $y\in N$. If $x$ is orthogonal to $y$ with respect to $B$, then $B_x(y)=0$.
+\end{lemma}
+
+\begin{lemma}\label{biliniisortho}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $R$. Let $I$ be a set and let $(v_i)_{i\in I}$ be a family of elements of $M$. If $v$ is pairwise orthogonal with respect to $B$, then $B_{v_i}(v_j)=0$ for all $i,j\in I$ with $i\neq j$.
+\end{lemma}
+
+\begin{lemma}\label{bilinisorthogonal}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $R$. Let $f\colon M\to M$ be a map. If $f$ is orthogonal with respect to $B$, then $B_{f(x)}(f(y))=B_x(y)$ for all $x,y\in M$.
+\end{lemma}
+
+\begin{lemma}\label{formsisadjointpair}
+Let $R$ be a commutative ring and let $M$ and $N$ be modules over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $R$ and let $(C_y)_{y\in N}$ be a family of maps from $N$ to $R$. Let $f\colon M\to N$ and $g\colon N\to M$ be maps. If $f$ is adjoint to $g$ with respect to $B$ and $C$, then $C_{f(x)}(y)=B_x(g(y))$ for all $x\in M$ and $y\in N$.
+\end{lemma}
+
+\begin{lemma}\label{bilinisposdef}
+Let $V$ be a real vector space and let $(B_x)_{x\in V}$ be a family of maps from $V$ to $\mathbb{R}$. If $B$ is positive semidefinite, then $B_x(x)\ge0$ for all $x\in V$.
+\end{lemma}
+
+\begin{lemma}\label{biliniscoercive}
+Let $E$ be a real normed space and let $(B_x)_{x\in E}$ be a family of maps from $E$ to $\mathbb{R}$. If $B$ is coercive, then $B_x(x)\ge0$ for all $x\in E$.
+\end{lemma}
+
+\begin{lemma}\label{bilinorthogonal}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $R$. Let $S$ be a subset of $M$. If $B$ is a bilinear form, then $0$ belongs to the orthogonal complement of $S$ with respect to $B$.
+\end{lemma}
+
+\begin{lemma}\label{alternating}
+Let $R$ be a commutative ring, let $M$ and $N$ be modules over $R$ and let $I$ be a finite index set. Let $f$ be a functional of maps from $I$ to $M$ with values in $N$. If $f$ is alternating, then $f$ is multilinear.
+\end{lemma}
+
+\begin{lemma}\label{alternatization}
+Let $R$ be a commutative ring, let $M$ and $N$ be modules over $R$ and let $I$ be a finite index set. Let $f$ be a functional of maps from $I$ to $M$ with values in $N$. If $f$ is multilinear, then the alternatization of $f$ is alternating.
+\end{lemma}
+
+\begin{lemma}\label{multilinearopnorm}
+Let $E$ and $F$ be real normed spaces and let $I$ be a finite index set. Let $f$ be a functional of maps from $I$ to $E$ with values in $F$. If $f$ is a continuous multilinear map, then the operator norm of $f$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{quadraticform}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $q\colon M\to R$ be a map. If $q$ is a quadratic form, then $q(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{quadraticanisotropic}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $q\colon M\to R$ be a map. Let $x\in M$. If $q$ is anisotropic and $q(x)=0$, then $x=0$.
+\end{lemma}
+
+\end{document}

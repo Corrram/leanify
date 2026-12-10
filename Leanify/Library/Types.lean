@@ -7288,7 +7288,34 @@ def table22 : List (Ty × Codes × Codes × List Ty) := [
   ((PQ) ⟶ (P) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{AddConvolutionExistsAt}", w!"Leanify.Types.WZAddConvolutionExistsAtOf", [cls 167, cls 10 Q, cls 13 Q]),  -- C0 + 1903
   (((P ⟶ .real)) ⟶ (P) ⟶ (P) ⟶ .real, w!"\\operatorname{NormFromConst}", w!"Leanify.Types.WZNormFromConstOf", [cls 12]),  -- C0 + 1904
   (((P ⟶ .real)) ⟶ (P) ⟶ .real, w!"\\operatorname{NormFromBounded}", w!"Leanify.Types.WZNormFromBoundedOf", [cls 11]),  -- C0 + 1905
-  ((P) ⟶ .real, w!"\\operatorname{ModularCharacter}", w!"Leanify.Types.WZModularCharacterOf", [cls 13, cls 4, cls 86, cls 62])]  -- C0 + 1906
+  ((P) ⟶ .real, w!"\\operatorname{ModularCharacter}", w!"Leanify.Types.WZModularCharacterOf", [cls 13, cls 4, cls 86, cls 62]),  -- C0 + 1906
+  (((P ⟶ P ⟶ Q)) ⟶ .prop, w!"\\operatorname{BilinForm}", w!"Leanify.Types.WZBilinFormOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1907
+  (((P ⟶ P ⟶ Q)) ⟶ .prop, w!"\\operatorname{BilinIsSymm}", w!"Leanify.Types.WZBilinIsSymmOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1908
+  (((P ⟶ P ⟶ Q)) ⟶ .prop, w!"\\operatorname{BilinIsRefl}", w!"Leanify.Types.WZBilinIsReflOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1909
+  (((P ⟶ P ⟶ Q)) ⟶ .prop, w!"\\operatorname{BilinIsAlt}", w!"Leanify.Types.WZBilinIsAltOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1910
+  (((P ⟶ Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{PairNondegenerate}", w!"Leanify.Types.WZPairNondegenerateOf", [cls 11 (.par 2), cls 24, cls 24 Q, clsOver 35 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 1911
+  (((P ⟶ Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{PairSeparatingLeft}", w!"Leanify.Types.WZPairSeparatingLeftOf", [cls 11 (.par 2), cls 24, cls 24 Q, clsOver 35 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 1912
+  (((P ⟶ Q ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{PairSeparatingRight}", w!"Leanify.Types.WZPairSeparatingRightOf", [cls 11 (.par 2), cls 24, cls 24 Q, clsOver 35 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 1913
+  ((Q) ⟶ ((P ⟶ Q ⟶ .par 2)) ⟶ (P) ⟶ .prop, w!"\\operatorname{PairIsOrtho}", w!"Leanify.Types.WZPairIsOrthoOf", [cls 11 (.par 2), cls 24, cls 24 Q, clsOver 35 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 1914
+  (((Q ⟶ Q ⟶ .par 2)) ⟶ ((P ⟶ Q)) ⟶ .prop, w!"\\operatorname{BilinIIsOrtho}", w!"Leanify.Types.WZBilinIIsOrthoOf", [cls 11 (.par 2), cls 24 Q, clsOver 35 (.par 2) Q]),  -- C0 + 1915
+  (((P ⟶ P ⟶ Q)) ⟶ ((P ⟶ P)) ⟶ .prop, w!"\\operatorname{BilinIsOrthogonal}", w!"Leanify.Types.WZBilinIsOrthogonalOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1916
+  (((Q ⟶ P)) ⟶ ((P ⟶ P ⟶ .par 2)) ⟶ ((Q ⟶ Q ⟶ .par 2)) ⟶ ((P ⟶ Q)) ⟶ .prop, w!"\\operatorname{FormsIsAdjointPair}", w!"Leanify.Types.WZFormsIsAdjointPairOf", [cls 11 (.par 2), cls 24, cls 24 Q, clsOver 35 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 1917
+  (((P ⟶ P ⟶ .real)) ⟶ .prop, w!"\\operatorname{BilinIsPosSemidef}", w!"Leanify.Types.WZBilinIsPosSemidefOf", [cls 24, clsOver 35 .real]),  -- C0 + 1918
+  (((P ⟶ P ⟶ .real)) ⟶ .prop, w!"\\operatorname{BilinIsCoercive}", w!"Leanify.Types.WZBilinIsCoerciveOf", [cls 26, clsR 27]),  -- C0 + 1919
+  ((SP) ⟶ ((P ⟶ P ⟶ Q)) ⟶ SP, w!"\\operatorname{BilinOrthogonal}", w!"Leanify.Types.WZBilinOrthogonalOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1920
+  ((((P ⟶ Q) ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{Multilinear}", w!"Leanify.Types.WZMultilinearOf", [cls 24 Q, cls 24 (.par 2), cls 11 (.par 3), clsOver 35 (.par 3) Q, clsOver 35 (.par 3) (.par 2)]),  -- C0 + 1921
+  ((((P ⟶ Q) ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{Alternating}", w!"Leanify.Types.WZAlternatingOf", [cls 24 Q, cls 24 (.par 2), cls 11 (.par 3), clsOver 35 (.par 3) Q, clsOver 35 (.par 3) (.par 2)]),  -- C0 + 1922
+  ((((P ⟶ Q) ⟶ .par 2)) ⟶ ((P ⟶ Q) ⟶ .par 2), w!"\\operatorname{Alternatization}", w!"Leanify.Types.WZAlternatizationOf", [cls 24 Q, cls 24 (.par 2), cls 11 (.par 3), clsOver 35 (.par 3) Q, clsOver 35 (.par 3) (.par 2), cls 182, cls 183]),  -- C0 + 1923
+  ((((P ⟶ Q) ⟶ .par 2)) ⟶ .prop, w!"\\operatorname{ContinuousMultilinear}", w!"Leanify.Types.WZContinuousMultilinearOf", [cls 26 Q, clsR 27 Q, cls 26 (.par 2), clsR 27 (.par 2)]),  -- C0 + 1924
+  ((((P ⟶ Q) ⟶ .par 2)) ⟶ .real, w!"\\operatorname{MultilinearOpNorm}", w!"Leanify.Types.WZMultilinearOpNormOf", [cls 26 Q, clsR 27 Q, cls 26 (.par 2), clsR 27 (.par 2), cls 182]),  -- C0 + 1925
+  ((PQ) ⟶ .prop, w!"\\operatorname{QuadraticForm}", w!"Leanify.Types.WZQuadraticFormOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1926
+  ((PQ) ⟶ .prop, w!"\\operatorname{QuadraticAnisotropic}", w!"Leanify.Types.WZQuadraticAnisotropicOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1927
+  (((P ⟶ .real)) ⟶ .prop, w!"\\operatorname{QuadraticPosDef}", w!"Leanify.Types.WZQuadraticPosDefOf", [cls 24, clsOver 35 .real]),  -- C0 + 1928
+  ((P) ⟶ (PQ) ⟶ (P) ⟶ .prop, w!"\\operatorname{QuadraticIsOrtho}", w!"Leanify.Types.WZQuadraticIsOrthoOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1929
+  ((PQ) ⟶ SP, w!"\\operatorname{QuadraticRadical}", w!"Leanify.Types.WZQuadraticRadicalOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 1930
+  (((P ⟶ .real)) ⟶ .prop, w!"\\operatorname{QuadraticFormReal}", w!"Leanify.Types.WZQuadraticFormRealOf", [cls 24, clsOver 35 .real]),  -- C0 + 1931
+  (((P ⟶ .real)) ⟶ (P ⟶ P ⟶ .real), w!"\\operatorname{QuadraticAssociated}", w!"Leanify.Types.WZQuadraticAssociatedOf", [cls 24, clsOver 35 .real]),  -- C0 + 1932
+  (((.real ⟶ .real)) ⟶ (.real) ⟶ ((.real ⟶ .real)) ⟶ .prop, w!"\\operatorname{PosConvolvable}", w!"Leanify.Types.WZPosConvolvableOf", [])]  -- C0 + 1933
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -7959,6 +7986,15 @@ def nounsWZ21 : List Noun := [
     doc := "of a real map `v` on a number field `K`: an absolute value that is the `𝔭`-adic absolute value of a maximal ideal `𝔭` of the ring of integers (Mathlib `NumberField.IsFinitePlace`, of the `AbsoluteValue K ℝ` with these values)" },
   { sing := phrase!"infinite place", plural := phrase!"infinite places", ty := P ⟶ .real, pred := close <| lamT (P ⟶ .real) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1886) [P])) f,
     doc := "of a real map `v` on a field `K`: an absolute value of the form `x ↦ |φ(x)|` for a ring homomorphism `φ : K → ℂ` (Mathlib `NumberField.IsInfinitePlace`, of the `AbsoluteValue K ℝ` with these values)" }]
+def nounsWZ31 : List Noun := [
+  { sing := phrase!"bilinear form", plural := phrase!"bilinear forms", ty := (P ⟶ P ⟶ Q), pred := close <| lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1907) [P, Q])) f,
+    doc := "of a family `(B_x)_{x ∈ M}` of maps from a module `M` over a commutative ring `R` to `R` (a map `B x y` of two arguments): `B` is linear in each argument (Mathlib `LinearMap.BilinForm R M`, the bundled form with these values)" },
+  { sing := phrase!"continuous multilinear map", plural := phrase!"continuous multilinear maps", ty := ((P ⟶ Q) ⟶ .par 2), pred := close <| lamT (((P ⟶ Q) ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1924) [P, Q, .par 2])) f,
+    doc := "of a map `f` of the families `(x_i)_{i ∈ I}` of elements of a real normed space `E` into a real normed space `F`: continuous, and linear in each `x_i` when the others are fixed (Mathlib `ContinuousMultilinearMap ℝ (fun _ : ι => E) F`, the bundled map with these values)" },
+  { sing := phrase!"quadratic form", plural := phrase!"quadratic forms", ty := PQ, pred := close <| lamT (PQ) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1926) [P, Q])) f,
+    doc := "of a map `q` from a module `M` over a commutative ring `R` to `R`: `q(a x) = a² q(x)` for all `a`, `x`, and `(x, y) ↦ q(x + y) - q(x) - q(y)` is bilinear (Mathlib `QuadraticForm R M`, the bundled form with these values)" },
+  { sing := phrase!"real quadratic form", plural := phrase!"real quadratic forms", ty := (P ⟶ .real), pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1931) [P])) f,
+    doc := "of a real map `q` on a real vector space `V`: `q(a x) = a² q(x)` for all real `a` and all `x`, and `(x, y) ↦ q(x + y) - q(x) - q(y)` is bilinear (Mathlib `QuadraticForm ℝ V`, the bundled form with these values)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -8101,7 +8137,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -9271,6 +9307,61 @@ def modsWZ21 : List Modifier := [
   { phrase := phrase!"additively convolvable with $v$ at $v$", prenominal := false, ty := PQ,
     pred := close <| lamT (PQ) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => lamT (PQ) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1903) [P, Q])) x0) x1) f,
     doc := "of maps `f`, `g` from an additive monoid to a ring with a topology and an element `x`: the family of the products `f(a) g(b)` over the pairs with `a + b = x` is summable, so that the convolution sum of `f` and `g` at `x` exists (Mathlib `DiscreteConvolution.AddConvolutionExistsAt (mul ℕ R) f g x`)" }]
+def modsWZ31 : List Modifier := [
+  { phrase := phrase!"symmetric", prenominal := true, ty := (P ⟶ P ⟶ Q),
+    pred := close <| lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1908) [P, Q])) f,
+    doc := "of a family `(B_x)_{x ∈ M}` of maps from a module `M` over a commutative ring `R` to `R` (a map `B x y` of two arguments): a bilinear form with `B x y = B y x` for all `x`, `y` (Mathlib `LinearMap.BilinForm.IsSymm`, of the bundled form with these values)" },
+  { phrase := phrase!"reflexive", prenominal := true, ty := (P ⟶ P ⟶ Q),
+    pred := close <| lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1909) [P, Q])) f,
+    doc := "of a family `(B_x)_{x ∈ M}` of maps from a module `M` over a commutative ring `R` to `R` (a map `B x y` of two arguments): a bilinear form with `B y x = 0` wherever `B x y = 0` (Mathlib `LinearMap.BilinForm.IsRefl`, of the bundled form with these values)" },
+  { phrase := phrase!"alternating", prenominal := true, ty := (P ⟶ P ⟶ Q),
+    pred := close <| lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1910) [P, Q])) f,
+    doc := "of a family `(B_x)_{x ∈ M}` of maps from a module `M` over a commutative ring `R` to `R` (a map `B x y` of two arguments): a bilinear form with `B x x = 0` for all `x` (Mathlib `LinearMap.BilinForm.IsAlt`, of the bundled form with these values)" },
+  { phrase := phrase!"nondegenerate", prenominal := true, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT ((P ⟶ Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1911) [P, Q, .par 2])) f,
+    doc := "of a family `(B_x)_{x ∈ M}` of maps from a module `N` to `R`, both modules over a commutative ring `R` (a bilinear form where `N = M`): bilinear, and only `x = 0` has `B x y = 0` for all `y`, and only `y = 0` has `B x y = 0` for all `x` (Mathlib `LinearMap.Nondegenerate`, `LinearMap.BilinForm.Nondegenerate`, of the bundled map with these values)" },
+  { phrase := phrase!"left-separating", prenominal := true, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT ((P ⟶ Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1912) [P, Q, .par 2])) f,
+    doc := "of a family `(B_x)_{x ∈ M}` of maps from a module `N` to `R`, both modules over a commutative ring `R`: bilinear, and only `x = 0` has `B x y = 0` for all `y` (Mathlib `LinearMap.SeparatingLeft`, of the bundled map with these values)" },
+  { phrase := phrase!"right-separating", prenominal := true, ty := (P ⟶ Q ⟶ .par 2),
+    pred := close <| lamT ((P ⟶ Q ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1913) [P, Q, .par 2])) f,
+    doc := "of a family `(B_x)_{x ∈ M}` of maps from a module `N` to `R`, both modules over a commutative ring `R`: bilinear, and only `y = 0` has `B x y = 0` for all `x` (Mathlib `LinearMap.SeparatingRight`, of the bundled map with these values)" },
+  { phrase := phrase!"orthogonal to $v$ with respect to $v$", prenominal := false, ty := P,
+    pred := close <| lamT (Q) (fun _ => tt) fun x0 => lamT ((P ⟶ Q ⟶ .par 2)) (fun _ => tt) fun x1 => lamT (P) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1914) [P, Q, .par 2])) x0) x1) f,
+    doc := "of an element `x` of a module `M`, an element `y` of a module `N` and a family `(B_x)_{x ∈ M}` of maps from `N` to `R`, both modules over a commutative ring `R`: `B` is bilinear and `B x y = 0` (the deprecated Mathlib `LinearMap.IsOrtho`, replaced by `B x y = 0`, of the bundled map with these values)" },
+  { phrase := phrase!"pairwise orthogonal with respect to $v$", prenominal := false, ty := (P ⟶ Q),
+    pred := close <| lamT ((Q ⟶ Q ⟶ .par 2)) (fun _ => tt) fun x0 => lamT ((P ⟶ Q)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1915) [P, Q, .par 2])) x0) f,
+    doc := "of a family `(v_i)_{i ∈ I}` of elements of a module `M` over a commutative ring `R` and a family `(B_x)_{x ∈ M}` of maps from `M` to `R`: `B` is a bilinear form and `B (v i) (v j) = 0` for all indices `i ≠ j` (Mathlib `LinearMap.BilinForm.iIsOrtho`, of the bundled form with these values)" },
+  { phrase := phrase!"orthogonal with respect to $v$", prenominal := false, ty := (P ⟶ P),
+    pred := close <| lamT ((P ⟶ P ⟶ Q)) (fun _ => tt) fun x0 => lamT ((P ⟶ P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 1916) [P, Q])) x0) f,
+    doc := "of a map `f` of a module `M` over a commutative ring `R` to itself and a family `(B_x)_{x ∈ M}` of maps from `M` to `R`: `B` is a bilinear form and `B (f x) (f y) = B x y` for all `x`, `y` (Mathlib `LinearMap.IsOrthogonal`, of the bundled form with these values)" },
+  { phrase := phrase!"adjoint to $v$ with respect to $v$ and $v$", prenominal := false, ty := (P ⟶ Q),
+    pred := close <| lamT ((Q ⟶ P)) (fun _ => tt) fun x0 => lamT ((P ⟶ P ⟶ .par 2)) (fun _ => tt) fun x1 => lamT ((Q ⟶ Q ⟶ .par 2)) (fun _ => tt) fun x2 => lamT ((P ⟶ Q)) (fun _ => tt) fun f => app (app (app (app (lift (.constAt (C0 + 1917) [P, Q, .par 2])) x0) x1) x2) f,
+    doc := "of a map `f` from a module `M` to a module `N`, a map `g` from `N` to `M` and families `(B_x)_{x ∈ M}`, `(C_y)_{y ∈ N}` of maps from `M` and from `N` to `R`, all modules over a commutative ring `R`: `B` and `C` are bilinear forms and `C (f x) y = B x (g y)` for all `x`, `y` (Mathlib `LinearMap.IsAdjointPair`, of the bundled forms with these values)" },
+  { phrase := phrase!"positive semidefinite", prenominal := true, ty := (P ⟶ P ⟶ .real),
+    pred := close <| lamT ((P ⟶ P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1918) [P])) f,
+    doc := "of a family `(B_x)_{x ∈ V}` of maps from a real vector space `V` to the real numbers (a map `B x y` of two arguments): a symmetric bilinear form with `B x x ≥ 0` for all `x` (Mathlib `LinearMap.BilinForm.IsPosSemidef`, of the bundled form with these values)" },
+  { phrase := phrase!"coercive", prenominal := true, ty := (P ⟶ P ⟶ .real),
+    pred := close <| lamT ((P ⟶ P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1919) [P])) f,
+    doc := "of a family `(B_x)_{x ∈ E}` of maps from a real normed space `E` to the real numbers (a map `B x y` of two arguments): a continuous bilinear form with `B x x ≥ C ‖x‖²` for some `C > 0` and all `x` (Mathlib `IsCoercive`, of the bundled form with these values)" },
+  { phrase := phrase!"multilinear", prenominal := true, ty := ((P ⟶ Q) ⟶ .par 2),
+    pred := close <| lamT (((P ⟶ Q) ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1921) [P, Q, .par 2, .par 3])) f,
+    doc := "of a map `f` of the families `(x_i)_{i ∈ I}` of elements of a module `M` into a module `N`, both over a commutative ring `R`: linear in each `x_i` when the others are fixed (Mathlib `MultilinearMap R (fun _ : ι => M) N`, the bundled map with these values)" },
+  { phrase := phrase!"alternating", prenominal := true, ty := ((P ⟶ Q) ⟶ .par 2),
+    pred := close <| lamT (((P ⟶ Q) ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1922) [P, Q, .par 2, .par 3])) f,
+    doc := "of a map `f` of the families `(x_i)_{i ∈ I}` of elements of a module `M` into a module `N`, both over a commutative ring `R`: multilinear, and `0` at every family with `x_i = x_j` for two indices `i ≠ j` (Mathlib `AlternatingMap`, `M [⋀^ι]→ₗ[R] N`, the bundled map with these values)" },
+  { phrase := phrase!"anisotropic", prenominal := true, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1927) [P, Q])) f,
+    doc := "of a map `q` from a module `M` over a commutative ring `R` to `R`: a quadratic form with `q(x) = 0` only at `x = 0` (Mathlib `QuadraticMap.Anisotropic`, of the bundled form with these values)" },
+  { phrase := phrase!"positive definite", prenominal := true, ty := (P ⟶ .real),
+    pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1928) [P])) f,
+    doc := "of a real map `q` on a real vector space `V`: a quadratic form with `q(x) > 0` for all `x ≠ 0` (Mathlib `QuadraticMap.PosDef`, of the bundled form with these values)" },
+  { phrase := phrase!"orthogonal to $v$ with respect to $v$", prenominal := false, ty := P,
+    pred := close <| lamT (P) (fun _ => tt) fun x0 => lamT (PQ) (fun _ => tt) fun x1 => lamT (P) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1929) [P, Q])) x0) x1) f,
+    doc := "of elements `x`, `y` of a module `M` over a commutative ring `R` and a map `q` from `M` to `R`: `q` is a quadratic form and `q(x + y) = q(x) + q(y)` (Mathlib `QuadraticMap.IsOrtho`, of the bundled form with these values)" },
+  { phrase := phrase!"half-line convolvable with $v$ at $v$", prenominal := false, ty := (.real ⟶ .real),
+    pred := close <| lamT ((.real ⟶ .real)) (fun _ => tt) fun x0 => lamT (.real) (fun _ => tt) fun x1 => lamT ((.real ⟶ .real)) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 1933) [])) x0) x1) f,
+    doc := "of real functions `f`, `g` and a real number `x ≥ 0`: `t ↦ f(t) g(x - t)` is integrable on `[0, x]`, so that the one-sided convolution integral of `f` and `g` at `x` exists" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10435,7 +10526,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -11455,14 +11546,31 @@ def notionsWZ21 : List Notion := [
     doc := "of a monotone map `f` of a complete lattice to itself and an element `x` with `f x ≤ x`: the greatest fixed point `y` of `f` with `y ≤ x` (Mathlib `OrderHom.prevFixed f x`, of the monotone map with these values); `x` where `f` is not monotone or `f x ≤ x` fails" },
   { name := phrase!"bernstein approximation of order $v$ of $v$ at $v$", ty := (.real) ⟶ ((.real ⟶ .real)) ⟶ (.real) ⟶ .real, value := close <| lamT (.real) (fun _ => tt) fun x0 => lamT ((.real ⟶ .real)) (fun _ => tt) fun x1 => lamT (.real) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 1900) [])) x0) x1) x2,
     doc := "of a natural number `n`, a real function `f` continuous on `[0, 1]` and a point `x` of `[0, 1]`: `∑_{k=0}^{n} f(k/n) \\binom{n}{k} x^k (1-x)^{n-k}`, the value at `x` of the `n`th Bernstein polynomial approximation of `f` (Mathlib `bernsteinApproximation n f x`); `0` where `f` is not continuous on `[0, 1]` or `x` is not in it; at a real number `n`, the one of its floor" },
-  { name := phrase!"one-sided convolution integral of $v$ and $v$ at $v$", ty := ((.real ⟶ .real)) ⟶ ((.real ⟶ .real)) ⟶ (.real) ⟶ .real, value := close <| lamT ((.real ⟶ .real)) (fun _ => tt) fun x0 => lamT ((.real ⟶ .real)) (fun _ => tt) fun x1 => lamT (.real) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 1901) [])) x0) x1) x2,
-    doc := "of real functions `f`, `g` and a real number `x`: `∫_0^x f(t) g(x - t) dt` for `x > 0` and `0` for `x ≤ 0`, the convolution of `f` and `g` restricted to the positive half-line (Mathlib `MeasureTheory.posConvolution f g (mul ℝ ℝ) volume x`); `0` where `t ↦ f(t) g(x - t)` is not integrable on the interval between `0` and `x`" },
+  { name := phrase!"one-sided convolution integral of $v$ and $v$ at $v$", ty := ((.real ⟶ .real)) ⟶ ((.real ⟶ .real)) ⟶ (.real) ⟶ .real, doms := [none, none, dom3 (.real) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 1933) [])) x1) x2) x0],
+    value := close <| lamT ((.real ⟶ .real)) (fun _ => tt) fun x0 => lamT ((.real ⟶ .real)) (fun _ => tt) fun x1 => lamT (.real) (fun x2 => app (app (app (lift (.constAt (C0 + 1933) [])) x1) x2) x0) fun x2 => app (app (app (lift (.constAt (C0 + 1901) [])) x0) x1) x2,
+    doc := "of real functions `f`, `g` and a real number `x ≥ 0`: `∫_0^x f(t) g(x - t) dt`, the convolution of `f` and `g` restricted to the positive half-line (Mathlib `MeasureTheory.posConvolution f g (mul ℝ ℝ) volume x`); defined where `t ↦ f(t) g(x - t)` is integrable on `[0, x]`" },
   { name := phrase!"norm induced by $v$ and $v$ at $v$", ty := ((P ⟶ .real)) ⟶ (P) ⟶ (P) ⟶ .real, value := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => lamT (P) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 1904) [P])) x0) x1) x2,
     doc := "of a real map `g` on a field and elements `c`, `x`: where `g` is a power-multiplicative ring seminorm (`g(y^n) = g(y)^n`) with `g(c) ≠ 0`, the limit of `g(x c^n) / g(c^n)`, a ring norm on the field (Mathlib `normFromConst`, the seminorm `seminormFromConst' c g`); `0` otherwise" },
   { name := phrase!"multiplicative regularization of $v$ at $v$", ty := ((P ⟶ .real)) ⟶ (P) ⟶ .real, value := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1905) [P])) x0) x1,
     doc := "of a real map `f` on a commutative ring and an element `x`: where `f` is nonnegative, even and subadditive, vanishes exactly at `0` and has `f(uw) ≤ c f(u) f(w)` for some constant `c`, the supremum of `f(xy)/f(y)` over the `y` with `f(y) ≠ 0`, a ring norm (Mathlib `normFromBounded`, the seminorm `seminormFromBounded' f`); `0` otherwise" },
   { name := phrase!"modular character at $v$", ty := (P) ⟶ .real, value := close <| lamT (P) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1906) [P])) x0,
     doc := "of an element `g` of a locally compact topological group: the positive number `Δ(g)` with `μ(E g⁻¹) = Δ(g) μ(E)` for a left Haar measure `μ` and every Borel set `E` (Mathlib `MeasureTheory.Measure.modularCharacter g`)" }]
+def notionsWZ31 : List Notion := [
+  { name := phrase!"orthogonal complement of $v$ with respect to $v$", ty := (SP) ⟶ ((P ⟶ P ⟶ Q)) ⟶ SP, doms := [none, dom2 ((P ⟶ P ⟶ Q)) fun _ x1 => app (lift (.constAt (C0 + 1907) [P, Q])) x1],
+    value := close <| lamT (SP) (fun _ => tt) fun x0 => lamT ((P ⟶ P ⟶ Q)) (fun x1 => app (lift (.constAt (C0 + 1907) [P, Q])) x1) fun x1 => app (app (lift (.constAt (C0 + 1920) [P, Q])) x0) x1,
+    doc := "of a subset `S` of a module `M` over a commutative ring `R` and a bilinear form `B` on `M` (a family `(B_x)_{x ∈ M}` of maps from `M` to `R`): the elements `y` with `B x y = 0` for all `x` in `S`, a submodule (Mathlib `LinearMap.BilinForm.orthogonal`, of the bundled form with these values and the submodule that `S` spans); defined where `B` is a bilinear form" },
+  { name := phrase!"alternatization of $v$", ty := (((P ⟶ Q) ⟶ .par 2)) ⟶ ((P ⟶ Q) ⟶ .par 2), doms := [dom1 (((P ⟶ Q) ⟶ .par 2)) fun x0 => app (lift (.constAt (C0 + 1921) [P, Q, .par 2, .par 3])) x0],
+    value := close <| lamT (((P ⟶ Q) ⟶ .par 2)) (fun x0 => app (lift (.constAt (C0 + 1921) [P, Q, .par 2, .par 3])) x0) fun x0 => app (lift (.constAt (C0 + 1923) [P, Q, .par 2, .par 3])) x0,
+    doc := "of a multilinear map `f` of the families `(x_i)_{i ∈ I}` of elements of a module `M` indexed by a finite set into a module `N`: the alternating map `x ↦ ∑_σ sign(σ) f(x ∘ σ)`, summed over the permutations `σ` of the indices (Mathlib `MultilinearMap.alternatization`, of the bundled map with these values); defined where `f` is multilinear" },
+  { name := phrase!"operator norm of $v$", ty := (((P ⟶ Q) ⟶ .par 2)) ⟶ .real, doms := [dom1 (((P ⟶ Q) ⟶ .par 2)) fun x0 => app (lift (.constAt (C0 + 1924) [P, Q, .par 2])) x0],
+    value := close <| lamT (((P ⟶ Q) ⟶ .par 2)) (fun x0 => app (lift (.constAt (C0 + 1924) [P, Q, .par 2])) x0) fun x0 => app (lift (.constAt (C0 + 1925) [P, Q, .par 2])) x0,
+    doc := "of a continuous multilinear map `f` of the families `(x_i)_{i ∈ I}` of elements of a real normed space `E` indexed by a finite set into a real normed space `F`: the least `C ≥ 0` with `‖f(x)‖ ≤ C ∏_i ‖x_i‖` for all `x` (Mathlib `ContinuousMultilinearMap.opNorm`, of the bundled map with these values); defined where `f` is continuous and multilinear" },
+  { name := phrase!"radical of $v$", ty := (PQ) ⟶ SP, doms := [dom1 (PQ) fun x0 => app (lift (.constAt (C0 + 1926) [P, Q])) x0],
+    value := close <| lamT (PQ) (fun x0 => app (lift (.constAt (C0 + 1926) [P, Q])) x0) fun x0 => app (lift (.constAt (C0 + 1930) [P, Q])) x0,
+    doc := "of a quadratic form `q` on a module `M` over a commutative ring `R`: the elements `x` with `q(x) = 0` and `q(x + y) = q(x) + q(y)` for all `y`, a submodule (Mathlib `QuadraticMap.radical`, of the bundled form with these values); defined where `q` is a quadratic form" },
+  { name := phrase!"associated bilinear form of $v$", ty := ((P ⟶ .real)) ⟶ (P ⟶ P ⟶ .real), doms := [dom1 ((P ⟶ .real)) fun x0 => app (lift (.constAt (C0 + 1931) [P])) x0],
+    value := close <| lamT ((P ⟶ .real)) (fun x0 => app (lift (.constAt (C0 + 1931) [P])) x0) fun x0 => app (lift (.constAt (C0 + 1932) [P])) x0,
+    doc := "of a real quadratic form `q` on a real vector space: the symmetric bilinear form `(x, y) ↦ (q(x + y) - q(x) - q(y)) / 2`, with `q(x)` its value at `(x, x)` (Mathlib `QuadraticMap.associated`, of the bundled form with these values); defined where `q` is a quadratic form" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -12414,7 +12522,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31
 -- «SegA: notations»
 def methods : List Method := [
   { ty := cls (K0 + 149), op := .add, const := C0 + 1238, doc := "`s+t` of two multisets: the multiplicities add (Mathlib `s + t`)" },

@@ -2691,6 +2691,18 @@ name = "GapDeviceWZ4"
 srcDir = "tests"
 globs = ["GapDeviceWZ4.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bilinear, multilinear and quadratic maps, batch WZ.
+name = "GapDeviceWZ5"
+srcDir = "tests"
+globs = ["GapDeviceWZ5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bilinear, multilinear and quadratic maps, batch WZ.
+name = "GapDeviceWZ6"
+srcDir = "tests"
+globs = ["GapDeviceWZ6.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
