@@ -267,7 +267,8 @@ Measured in December 2026 (`leanify audit`, one article, with `leanify.timing`):
   kernel holds while it checks one step, and it is freed after the step. It grows with the
   sentences of a step and with the vocabulary: `tests/Graphs` peaks at 3.7 GB with eight
   sentences in a step and at 2.5 GB with two, in nearly the same time, so `leanify audit`
-  sets `leanify.chunk 2`. An article of the field `types` peaks at 4.5 to 6 GB, and
+  sets `leanify.chunk 2` (and `Elab.async false`, so that the steps are checked one after
+  the other). An article of the field `types` peaked at 4.5 to 6 GB before round 5, and
   `tests/Default` (every field) at 5.4 GB; CI plans 7 GB for each audit.
 * A type that a sentence binds reads every entry written for every type at it
   (`Vocab.instancesFor`), and the kernel holds what it reduces until the step is checked:
@@ -296,7 +297,35 @@ Tried and not kept:
   with any of its words changes no reading and saves nothing.
 * The vocabulary as a literal that the kernel evaluates once: nothing for a small
   vocabulary, and the kernel runs out of memory on the whole one, which the steps
-  evaluate only in part.
+  evaluate only in part. (Measured again in December 2026 with the vocabulary of round 5,
+  and kept: see below.)
+
+Measured again in December 2026, after round 5 (`tests/GapOrder`, 70 sentences, 18 bound
+types; `set_option Elab.async false`, else `leanify.timing` measures only the elaboration
+and the kernel's work is done later):
+
+* 52 minutes and 31 GB. A step that binds a type takes 80 to 225 s (14 to 31 GB), one that
+  binds none 11 to 45 s. A single bound topological space costs the kernel 30 s
+  (`instancesAt`): it reads all 4567 entries written for every type, and about one in ten is
+  kept.
+* The vocabulary of the state grows from 248 entries to 14465, more than half of them about
+  two of the bound types (`pairsAt` reads the entries about pairs of types at the new type
+  and every type bound before it, also the types of earlier results). Every later step scans
+  these lists. The cost of an article of the field `types` grows with the square of its
+  bound types.
+* The kernel rebuilds the vocabulary in every step (`Fields.select`, the lists of its
+  constants: about 10 s in a step of the field `types`) and the tree of the classes that the
+  constants need (`needsTree`, another 10 s). The audit now checks the vocabulary once as a
+  literal (`Foo.vocabValue`, `Foo.vocabEq`: 30 s for the field `types`), and the steps start
+  from that literal: a step that binds no type takes about half the time.
+* Still to do: the tree `needsTree` as a part of the vocabulary that is checked once, and
+  the entries about pairs read only for types that a sentence can use together.
+
+CI plans the audits by their measured costs (`tests/audit-costs.txt`, the artifact
+`audit-costs-K` of each audit job), stops an audit that needs more than its share of the
+runner's memory with a message (`audit_one` of `scripts/ci.sh`), and leaves out of the sample
+of a pull request the audits that need more. The repository variable `AUDIT_RUNNER` names a
+larger runner for the audit job.
 
 Write documentation and messages in plain, short sentences. Commit locally; the
 maintainer pushes.

@@ -79,8 +79,17 @@ jobs:
   # the build job already checks every reading, proof and certificate, and the audit adds
   # that the kernel, not Lean's evaluator, ran the compiler, which a change seldom breaks.
   # Every article is audited on `main`, every night, and on demand (`workflow_dispatch`).
+  #
+  # Each audit may have its share of the runner's memory (`AUDIT_MEM_GB` of scripts/ci.sh); one
+  # that needs more is stopped with a message, and a pull request leaves out the audits that
+  # `tests/audit-costs.txt` says need more. The repository variable AUDIT_RUNNER names a larger
+  # runner for the audit (a self-hosted one, or a hosted one with more memory); without it the
+  # audit runs on `ubuntu-latest`. A run starts no audit after four hours (`AUDIT_MINUTES`), so
+  # that the job keeps what passed; the next run audits the rest. The time and memory of every
+  # audit are kept as the artifact `audit-costs-K`, for `tests/audit-costs.txt`.
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.AUDIT_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 345
     strategy:
       fail-fast: false
       matrix:
@@ -103,7 +112,16 @@ jobs:
       - name: The kernel evaluates the compiler on the articles (the audit, part ${{ matrix.part }} of 9)
         env:
           AUDIT_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
+          AUDIT_MINUTES: '240'
+          AUDIT_COSTS: audit-costs.txt
         run: SHARD=${{ matrix.part }}/9 AUDIT_CACHE=.audit-cache bash scripts/ci.sh audit
+      - name: The time and memory of the audits
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-costs-${{ matrix.part }}
+          path: audit-costs.txt
+          if-no-files-found: ignore
       - name: Keep the audits that passed
         if: always()
         uses: actions/cache/save@v4

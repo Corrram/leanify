@@ -886,6 +886,9 @@ set_option leanify.kernel true
 -- (two sentences in each step that the kernel checks: a fifth less memory than with the
 -- default of eight, in the same time)
 set_option leanify.chunk 2
+-- (each step is checked when it is added, one after the other: its memory is freed before the
+-- next, and `leanify.timing` measures the kernel's work and not only the elaboration)
+set_option Elab.async false
 
 #leanify_article {ns}.Audit {article.toString.quote} {rest}
 

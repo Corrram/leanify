@@ -1,0 +1,6 @@
+# The cost of the kernel's audit of the articles, as measured: ARTICLE SECONDS PEAK_MB.
+# `bash scripts/ci.sh audit` with AUDIT_COSTS=FILE writes such lines (CI keeps them as the
+# artifact `audit-costs-K` of each audit job); `scripts/ci.sh` orders and divides the audits by
+# them, and leaves out of the sample of a pull request the audits that need more memory than
+# the runner has for one. An article without a line is estimated (`costs` of scripts/ci.sh).
+tests/GapOrder/article.tex 3023 28365
