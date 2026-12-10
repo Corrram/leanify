@@ -615,6 +615,7 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Data.DFinsupp.NeLocus
 import Mathlib.Data.Finsupp.NeLocus
 import Mathlib.Data.Sym.Sym2.Order
 import Mathlib.CategoryTheory.Monad.Monadicity
@@ -6380,6 +6381,98 @@ abbrev MNincludeLeftOf {T R A B : Type} [CommRing R] [Ring A] [Algebra R A] [Rin
 /-- The algebra map `B → A ⊗ B`, `b ↦ 1 ⊗ b` (Mathlib `Algebra.TensorProduct.includeRight`). -/
 abbrev MNincludeRightOf {T R A B : Type} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R B] [AddCommGroup T] [Module R T] [MNTensorOf R A B T] (b : B) : T :=
   MNTensorOf.ofTP ((Algebra.TensorProduct.includeRight : B →ₐ[R] TensorProduct R A B) b)
+/-- A map `f : X → M` is finitely supported: it is the function of a finitely supported map `g : X →₀ M` (which is
+unique, `DFunLike.coe_injective`). -/
+abbrev MNIsFinsuppOf {X M : Type} [AddCommMonoid M] (f : X → M) : Prop := ∃ g : X →₀ M, ⇑g = f
+theorem MNIsFinsuppOf_iff {X M : Type} [AddCommMonoid M] (f : X → M) : MNIsFinsuppOf f ↔ Function.HasFiniteSupport f :=
+  ⟨fun ⟨g, h⟩ => h ▸ g.hasFiniteSupport,
+    fun h => ⟨Finsupp.ofSupportFinite f (by rwa [Function.HasFiniteSupport] at h), rfl⟩⟩
+open Classical in
+/-- The finitely supported map `X →₀ M` of a finitely supported map `f : X → M`; `0` where `f` is not finitely
+supported (every notion that uses it asks that `f` be). -/
+noncomputable abbrev MNfsOf {X M : Type} [AddCommMonoid M] (f : X → M) : X →₀ M :=
+  if h : ∃ g : X →₀ M, ⇑g = f then Classical.choose h else 0
+theorem MNfsOf_coe {X M : Type} [AddCommMonoid M] {f : X → M} (h : MNIsFinsuppOf f) : ⇑(MNfsOf f) = f := by
+  unfold MNfsOf; split_ifs with h'
+  exacts [Classical.choose_spec h', absurd h h']
+@[simp] theorem MNfsOf_fs {X M : Type} [AddCommMonoid M] (g : X →₀ M) : MNfsOf ⇑g = g := DFunLike.coe_injective (MNfsOf_coe ⟨g, rfl⟩)
+/-- The map `X → M` that is `b` at `a` and `0` elsewhere (Mathlib `Finsupp.single a b`). -/
+noncomputable abbrev MNsingleOf {X M : Type} [AddCommMonoid M] (a : X) (b : M) : X → M := ⇑(Finsupp.single a b)
+/-- The finite support of a finitely supported map: the points where it is not `0` (Mathlib `Finsupp.support`). -/
+noncomputable abbrev MNfsSupportOf {X M : Type} [AddCommMonoid M] (f : X → M) : Set X := ↑(MNfsOf f).support
+/-- The finitely supported map `f` with the value `b` at `a` (Mathlib `Finsupp.update f a b`). -/
+noncomputable abbrev MNfsUpdateOf {X M : Type} [AddCommMonoid M] (f : X → M) (a : X) (b : M) : X → M := ⇑((MNfsOf f).update a b)
+/-- The finitely supported map `f` with the value `0` at `a` (Mathlib `Finsupp.erase a f`). -/
+noncomputable abbrev MNfsEraseOf {X M : Type} [AddCommMonoid M] (f : X → M) (a : X) : X → M := ⇑(Finsupp.erase a (MNfsOf f))
+open Classical in
+/-- The finitely supported map `f` on a set `S` and `0` outside (Mathlib `Finsupp.filter (· ∈ S) f`). -/
+noncomputable abbrev MNfsFilterOf {X M : Type} [AddCommMonoid M] (f : X → M) (S : Set X) : X → M := ⇑(Finsupp.filter (· ∈ S) (MNfsOf f))
+open Classical in
+/-- The finite set of the points where two finitely supported maps differ (Mathlib `Finsupp.neLocus f g`). -/
+noncomputable abbrev MNfsNeLocusOf {X M : Type} [AddCommMonoid M] (f g : X → M) : Set X := ↑(Finsupp.neLocus (MNfsOf f) (MNfsOf g))
+/-- The sum of the values of a finitely supported map, over its support (Mathlib `Finsupp.sum f (fun _ m => m)`,
+also `Finsupp.degree f`). -/
+noncomputable abbrev MNfsSumOf {X M : Type} [AddCommMonoid M] (f : X → M) : M := (MNfsOf f).sum (fun _ m => m)
+theorem MNfsSumOf_degree {X M : Type} [AddCommMonoid M] (f : X → M) : MNfsSumOf f = Finsupp.degree (MNfsOf f) := rfl
+/-- The product of the values of a finitely supported map into a commutative ring at the points of its support
+(Mathlib `Finsupp.prod f (fun _ m => m)`). -/
+noncomputable abbrev MNfsProdOf {X M : Type} [CommRing M] (f : X → M) : M := (MNfsOf f).prod (fun _ m => m)
+open Classical in
+/-- The finitely supported map `y ↦ ∑_{v x = y} f x` of a finitely supported map `f : X → M` and a map `v : X → Y`
+(Mathlib `Finsupp.mapDomain v f`). -/
+noncomputable abbrev MNfsMapDomainOf {X M Y : Type} [AddCommMonoid M] (f : X → M) (v : X → Y) : Y → M :=
+  ⇑(Finsupp.mapDomain v (MNfsOf f))
+/-- The linear combination `∑ c x • v x` of a family `v : X → M` of vectors with finitely supported coefficients
+`c : X → R` (Mathlib `Finsupp.linearCombination R v c`). -/
+noncomputable abbrev MNlinCombOf {X M R : Type} [AddCommGroup M] [Ring R] [Module R M] (v : X → M) (c : X → R) : M :=
+  Finsupp.linearCombination R v (MNfsOf c)
+theorem MNfamSection_inj {ι E : Type} [TypeFamilyOf ι E] {x y : (i : ι) → famOf ι E i}
+    (h : famSectionOf x = famSectionOf y) : x = y := by
+  funext i; have := congrFun h i
+  exact eq_of_heq (Sigma.mk.inj_iff.mp ((famEquivOf ι E).symm.injective this)).2
+/-- A section `s : ι → E` of a family of additive commutative monoids is finitely supported: it is the section of an
+element of `Π₀ i, M i` (Mathlib `DFinsupp`), `0` at all but finitely many indices. -/
+abbrev MNIsDfOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (s : ι → E) : Prop := ∃ g : Π₀ i, famOf ι E i, famSectionOf ⇑g = s
+open Classical in
+/-- The element of `Π₀ i, M i` of a finitely supported section; `0` where the section is not finitely supported (every
+notion that uses it asks that it be). -/
+noncomputable abbrev MNdfOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (s : ι → E) : Π₀ i, famOf ι E i :=
+  if h : ∃ g : Π₀ i, famOf ι E i, famSectionOf ⇑g = s then Classical.choose h else 0
+theorem MNdfOf_sec {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] {s : ι → E} (h : MNIsDfOf s) : famSectionOf ⇑(MNdfOf s) = s := by
+  unfold MNdfOf; split_ifs with h'
+  exacts [Classical.choose_spec h', absurd h h']
+@[simp] theorem MNdfOf_df {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (g : Π₀ i, famOf ι E i) : MNdfOf (famSectionOf ⇑g) = g :=
+  DFunLike.coe_injective (MNfamSection_inj (MNdfOf_sec ⟨g, rfl⟩))
+open Classical in
+/-- The finitely supported section that is `a` at the index of `a` and `0` elsewhere (Mathlib `DFinsupp.single i a`). -/
+noncomputable abbrev MNdfSingleOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (a : E) : ι → E :=
+  famSectionOf ⇑(DFinsupp.single (famEquivOf ι E a).1 (famEquivOf ι E a).2)
+open Classical in
+/-- The image of an element `a` of the member `M_i` in the direct sum `⨁ i, M i`, as a section (Mathlib
+`DirectSum.of M i a`). -/
+noncomputable abbrev MNdsOfOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (a : E) : ι → E :=
+  famSectionOf ⇑((DirectSum.of (famOf ι E) (famEquivOf ι E a).1 (famEquivOf ι E a).2 : DirectSum ι (famOf ι E)) :
+    Π₀ i, famOf ι E i)
+open Classical in
+/-- The finite set of the indices where a finitely supported section is not `0` (Mathlib `DFinsupp.support`). -/
+noncomputable abbrev MNdfSupportOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (s : ι → E) : Set ι := ↑(MNdfOf s).support
+open Classical in
+/-- The finitely supported section `s` with `0` at the index `i` (Mathlib `DFinsupp.erase i s`). -/
+noncomputable abbrev MNdfEraseOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (s : ι → E) (i : ι) : ι → E := famSectionOf ⇑(DFinsupp.erase i (MNdfOf s))
+open Classical in
+/-- The finitely supported section `s` with the value `a` at the index of `a` (Mathlib `DFinsupp.update s i a`). -/
+noncomputable abbrev MNdfUpdateOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (s : ι → E) (a : E) : ι → E :=
+  famSectionOf ⇑((MNdfOf s).update (famEquivOf ι E a).1 (famEquivOf ι E a).2)
+open Classical in
+/-- The finitely supported section `s` on a set `S` of indices and `0` outside (Mathlib `DFinsupp.filter (· ∈ S) s`). -/
+noncomputable abbrev MNdfFilterOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (s : ι → E) (S : Set ι) : ι → E := famSectionOf ⇑(DFinsupp.filter (· ∈ S) (MNdfOf s))
+open Classical in
+/-- The finite set of the indices where two finitely supported sections differ (Mathlib `DFinsupp.neLocus s t`). -/
+noncomputable abbrev MNdfNeLocusOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] (s t : ι → E) : Set ι := ↑(DFinsupp.neLocus (MNdfOf s) (MNdfOf t))
+/-- The elements of a set `T` of elements of a family that lie over the indices of a set `S` (Mathlib `Set.sigma S t`,
+of the family `t i` of the elements of `T` over `i`). -/
+abbrev MNsigmaSetOf {E ι : Type} [TypeFamilyOf ι E] (T : Set E) (S : Set ι) : Set E :=
+  {x | famEquivOf ι E x ∈ Set.sigma S (fun i => {a | (famEquivOf ι E).symm ⟨i, a⟩ ∈ T})}
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

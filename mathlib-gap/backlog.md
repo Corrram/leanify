@@ -1723,3 +1723,28 @@ tensor module (`A ⊗[R] M` as an `A`-module, `AlgebraTensorModule`, `baseChange
 `tensorTensorTensorComm`: tuples of eight or more types); the dual module (`dualTensorHom`, `contractLeft`); normed
 tensor products (isometries, continuous maps); quotients, submodules and subalgebras tensored; families and products of
 factors (`piRight`, `prodLeft`); matrix and polynomial algebras as tensor products; bases of the tensor product.
+
+# Reader capability, batch MN (2026-12-10): finitely supported maps and direct sums
+
+Two devices of `scripts/mathlib_gap.py` (`finitely supported`: `Finsupp`, `DFinsupp`, `DirectSum`; `disjoint union`:
+`Sigma`, `PSigma`) open 441 rows (open 4663 → 5104, blocked 29008 → 28567). A finitely supported map `X →₀ M` is said by
+its function (`MNIsFinsuppOf f`: `∃ g : X →₀ M, ⇑g = f`), and an operation of `Finsupp` through the unique `g`
+(`MNfsOf`), with a domain that asks that the argument be finitely supported. An element of `Π₀ i, M i` or `⨁ i, M i` is a
+finitely supported section `I → M` of the family given as one type (`TypeFamilyOf`, batch L; `MNIsDfOf`, `MNdfOf`).
+Read now (tests/GapFinsuppMN1): `Finsupp.single`, `support` (`the finite support of`), `update`, `erase`, `filter`,
+`neLocus` (`the disagreement set of`), `sum` (and `Finsupp.degree`, the same), `prod` (`the product of the nonzero values
+of`), `mapDomain` (`the pushforward of $f$ along $v$`), `linearCombination`; `DFinsupp.single`, `DirectSum.of`,
+`DFinsupp.support`, `erase`, `update`, `filter`, `neLocus`; `Set.sigma` (`the portion of $T$ over $S$`).
+
+Skipped (55): the device itself (`ofSupportFinite`, `onFinset`, `equivFunOnFinite`, the coercions to functions, the
+equivalences of `Finsupp` and `DFinsupp`), evaluation (`lapply`, `DirectSum.component`), bundled forms of the rows read
+(`lsingle`, `DirectSum.lof`, `lmapDomain`, …), `Finsupp.mapRange` (the composition `g\circ f` with `g(0)=0`), and
+`Finset.sigma` (as a set, `Set.sigma`).
+
+Not read (368, by what they need): `X →₀ M` or `⨁ i, M i` as a type of the article (maps out of it, its bases, its
+submodules `Finsupp.supported`, decompositions `DirectSum.Decomposition`, tensor products with it, finite sets of
+finitely supported maps); a change of the domain by an embedding or a subtype (`embDomain`, `comapDomain`,
+`subtypeDomain`); maps on products or dependent pairs (`curry`, `split`, `sigmaCurry`); sums over a section with values
+in another type (`DFinsupp.sum`, `sumAddHom`); operations with a second family (`DFinsupp.mapRange`, `zipWith`);
+types `Σ i, A i` built by the reading and maps or equivalences between them (`Sigma.map`, `Equiv.sigma*`); lists and
+multisets of dependent pairs (`List.NodupKeys`, `keys`); families of categories; block-diagonal matrices of a family.

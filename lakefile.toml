@@ -2757,6 +2757,12 @@ name = "GapTensorMN1"
 srcDir = "tests"
 globs = ["GapTensorMN1.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finitely supported maps and direct sums, batch MN.
+name = "GapFinsuppMN1"
+srcDir = "tests"
+globs = ["GapFinsuppMN1.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

@@ -171,6 +171,14 @@ DEVICES = {
     # (a short complex `S : ShortComplex C` of a category with zero morphisms: said by its two morphisms `f`, `g`
     # with `g ∘ f = 0`, `$f$ is exact before $g$`; an arrow `Arrow C` by its morphism with its ends (`ArrowsOf C`,
     # `Σ X Y, X ⟶ Y`), an object of `Over X` (`Under X`) by its morphism into (out of) `X`)
+    # (a finitely supported map `f : α →₀ M` is said by its function `α → M` with a finite support, `∃ g : α →₀ M,
+    # ⇑g = f`, unique by `DFunLike.coe_injective`; of a family (`Π₀ i, A i`, `⨁ i, A i`) by its section `s : ι → E` into
+    # the family given as one type (`TypeFamilyOf ι E`, batch L), with `s i` in the member at `i` and finitely many `s i`
+    # not `0`; batch MN)
+    "finitely supported": "Finsupp DFinsupp DirectSum",
+    # (an element of `Σ i, A i` is an element of the family given as one type, `TypeFamilyOf ι E`: `Sigma.mk i a` is
+    # the element `a` of the member at `i`, `Sigma.fst` its index; batch MN)
+    "disjoint union": "Sigma PSigma",
     "short complex": "CategoryTheory.ShortComplex",
     "arrow": "CategoryTheory.Arrow CategoryTheory.Over CategoryTheory.Under",
     # (the shape of a complex: `ComplexShape.up ℤ`, which the noun `cochain complex` fixes)

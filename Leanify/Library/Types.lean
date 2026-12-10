@@ -7463,7 +7463,27 @@ def table23 : List (Ty × Codes × Codes × List Ty) := [
   (.par 2 ⟶ P, w!"\\operatorname{comul}", w!"Leanify.Types.MNcomulOf", [cls 11 Q, cls 24 (.par 2), clsOver 35 (Q) (.par 2), cls 24 (P), clsOver 35 (Q) (P), clsOver 235 Q (.par 2), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 2)) (P))]),  -- C0 + 2069
   (P ⟶ .par 2, w!"\\operatorname{mul}", w!"Leanify.Types.MNmulMapOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 2)) (P))]),  -- C0 + 2070
   (.par 2 ⟶ P, w!"\\operatorname{includeLeft}", w!"Leanify.Types.MNincludeLeftOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 10 (.par 3), clsOver 37 Q (.par 3), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))]),  -- C0 + 2071
-  (.par 3 ⟶ P, w!"\\operatorname{includeRight}", w!"Leanify.Types.MNincludeRightOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 10 (.par 3), clsOver 37 Q (.par 3), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))])]  -- C0 + 2072
+  (.par 3 ⟶ P, w!"\\operatorname{includeRight}", w!"Leanify.Types.MNincludeRightOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 10 (.par 3), clsOver 37 Q (.par 3), cls 24 (P), clsOver 35 (Q) (P), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))]),  -- C0 + 2072
+  ((P ⟶ Q) ⟶ .prop, w!"\\operatorname{IsFinsupp}", w!"Leanify.Types.MNIsFinsuppOf", [cls 169 Q]),  -- C0 + 2073
+  (P ⟶ Q ⟶ (P ⟶ Q), w!"\\operatorname{single}", w!"Leanify.Types.MNsingleOf", [cls 169 Q]),  -- C0 + 2074
+  ((P ⟶ Q) ⟶ (P ⟶ .prop), w!"\\operatorname{supp}", w!"Leanify.Types.MNfsSupportOf", [cls 169 Q]),  -- C0 + 2075
+  ((P ⟶ Q) ⟶ P ⟶ Q ⟶ (P ⟶ Q), w!"\\operatorname{update}", w!"Leanify.Types.MNfsUpdateOf", [cls 169 Q]),  -- C0 + 2076
+  ((P ⟶ Q) ⟶ P ⟶ (P ⟶ Q), w!"\\operatorname{erase}", w!"Leanify.Types.MNfsEraseOf", [cls 169 Q]),  -- C0 + 2077
+  ((P ⟶ Q) ⟶ (P ⟶ .prop) ⟶ (P ⟶ Q), w!"\\operatorname{filter}", w!"Leanify.Types.MNfsFilterOf", [cls 169 Q]),  -- C0 + 2078
+  ((P ⟶ Q) ⟶ (P ⟶ Q) ⟶ (P ⟶ .prop), w!"\\operatorname{neLocus}", w!"Leanify.Types.MNfsNeLocusOf", [cls 169 Q]),  -- C0 + 2079
+  ((P ⟶ Q) ⟶ Q, w!"\\operatorname{sum}", w!"Leanify.Types.MNfsSumOf", [cls 169 Q]),  -- C0 + 2080
+  ((P ⟶ Q) ⟶ Q, w!"\\operatorname{prod}", w!"Leanify.Types.MNfsProdOf", [cls 11 Q]),  -- C0 + 2081
+  ((P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ (.par 2 ⟶ Q), w!"\\operatorname{mapDomain}", w!"Leanify.Types.MNfsMapDomainOf", [cls 169 Q]),  -- C0 + 2082
+  ((P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ Q, w!"\\operatorname{linComb}", w!"Leanify.Types.MNlinCombOf", [cls 24 Q, cls 10 (.par 2), clsOver 35 (.par 2) Q]),  -- C0 + 2083
+  ((Q ⟶ P) ⟶ .prop, w!"\\operatorname{IsDFinsupp}", w!"Leanify.Types.MNIsDfOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2084
+  (P ⟶ (Q ⟶ P), w!"\\operatorname{single}", w!"Leanify.Types.MNdfSingleOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2085
+  (P ⟶ (Q ⟶ P), w!"\\operatorname{of}", w!"Leanify.Types.MNdsOfOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2086
+  ((Q ⟶ P) ⟶ (Q ⟶ .prop), w!"\\operatorname{supp}", w!"Leanify.Types.MNdfSupportOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2087
+  ((Q ⟶ P) ⟶ Q ⟶ (Q ⟶ P), w!"\\operatorname{erase}", w!"Leanify.Types.MNdfEraseOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2088
+  ((Q ⟶ P) ⟶ P ⟶ (Q ⟶ P), w!"\\operatorname{update}", w!"Leanify.Types.MNdfUpdateOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2089
+  ((Q ⟶ P) ⟶ (Q ⟶ .prop) ⟶ (Q ⟶ P), w!"\\operatorname{filter}", w!"Leanify.Types.MNdfFilterOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2090
+  ((Q ⟶ P) ⟶ (Q ⟶ P) ⟶ (Q ⟶ .prop), w!"\\operatorname{neLocus}", w!"Leanify.Types.MNdfNeLocusOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2091
+  ((P ⟶ .prop) ⟶ (Q ⟶ .prop) ⟶ (P ⟶ .prop), w!"\\operatorname{sigma}", w!"Leanify.Types.MNsigmaSetOf", [clsOver (K0 + 95) Q])]  -- C0 + 2092
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -9680,6 +9700,13 @@ def modsKN21 : List Modifier := [
   { phrase := phrase!"symmetric", prenominal := true, ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)),
     pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => app (lift (.constAt (C0 + 2057) [P, Q])) p,
     doc := "of a multivariate polynomial: unchanged by every permutation of its variables (Mathlib `MvPolynomial.IsSymmetric`)" }]
+def modsMN21 : List Modifier := [
+  { phrase := phrase!"finitely supported", prenominal := true, ty := (P ⟶ Q),
+    pred := close <| lamT (P ⟶ Q) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f,
+    doc := "of a map `f : X → M` into an additive commutative monoid: it is the function of a finitely supported map `X →₀ M`, `0` outside a finite set (Mathlib `Finsupp`, `∃ g : X →₀ M, ⇑g = f`)" },
+  { phrase := phrase!"finitely supported", prenominal := true, ty := (Q ⟶ P),
+    pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2084) [P, Q])) s,
+    doc := "of a map `s` from a set `I` into a family `(M_i)_{i∈I}` of additive commutative monoids: `s(i)` is in `M_i` for every `i` and is `0` for all but finitely many `i`; such maps are the elements of the direct sum of the family (Mathlib `DFinsupp`, `Π₀ i, M i`, and `DirectSum`, `⨁ i, M i`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10844,7 +10871,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -12050,6 +12077,43 @@ def notionsMN11 : List Notion := [
     doc := "of an element `a` of an algebra `A` over a commutative ring, with the tensor product `A ⊗ B` of `A` and another algebra: `a ⊗ 1` (Mathlib `Algebra.TensorProduct.includeLeft`)" },
   { name := phrase!"right inclusion of $v$", ty := .par 3 ⟶ P, value := .constAt (C0 + 2072) [P, Q, .par 2, .par 3],
     doc := "of an element `b` of an algebra `B` over a commutative ring, with the tensor product `A ⊗ B` of another algebra and `B`: `1 ⊗ b` (Mathlib `Algebra.TensorProduct.includeRight`)" }]
+def notionsMN21 : List Notion := [
+  { name := phrase!"single map at $v$ with value $v$", ty := P ⟶ Q ⟶ (P ⟶ Q), value := .constAt (C0 + 2074) [P, Q],
+    doc := "of an element `a` of a set `X` and an element `b` of an additive commutative monoid `M`: the map `X → M` that is `b` at `a` and `0` elsewhere (Mathlib `Finsupp.single a b`)" },
+  { name := phrase!"finite support of $v$", ty := (P ⟶ Q) ⟶ (P ⟶ .prop), value := .constAt (C0 + 2075) [P, Q], doms := [(dom1 (P ⟶ Q) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f)],
+    doc := "of a finitely supported map `f : X → M` into an additive commutative monoid: the finite set of the points where `f` is not `0` (Mathlib `Finsupp.support`)" },
+  { name := phrase!"update of $v$ at $v$ to $v$", ty := (P ⟶ Q) ⟶ P ⟶ Q ⟶ (P ⟶ Q), value := .constAt (C0 + 2076) [P, Q], doms := [(dom1 (P ⟶ Q) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f)],
+    doc := "of a finitely supported map `f : X → M` into an additive commutative monoid, a point `a` and a value `b`: the finitely supported map that is `b` at `a` and `f` elsewhere (Mathlib `Finsupp.update f a b`)" },
+  { name := phrase!"erasure of $v$ at $v$", ty := (P ⟶ Q) ⟶ P ⟶ (P ⟶ Q), value := .constAt (C0 + 2077) [P, Q], doms := [(dom1 (P ⟶ Q) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f)],
+    doc := "of a finitely supported map `f : X → M` into an additive commutative monoid and a point `a`: the finitely supported map that is `0` at `a` and `f` elsewhere (Mathlib `Finsupp.erase a f`)" },
+  { name := phrase!"filtering of $v$ to $v$", ty := (P ⟶ Q) ⟶ (P ⟶ .prop) ⟶ (P ⟶ Q), value := .constAt (C0 + 2078) [P, Q], doms := [(dom1 (P ⟶ Q) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f)],
+    doc := "of a finitely supported map `f : X → M` into an additive commutative monoid and a subset `S` of `X`: the finitely supported map that is `f` on `S` and `0` outside `S` (Mathlib `Finsupp.filter (· ∈ S) f`)" },
+  { name := phrase!"disagreement set of $v$ and $v$", ty := (P ⟶ Q) ⟶ (P ⟶ Q) ⟶ (P ⟶ .prop), value := .constAt (C0 + 2079) [P, Q], doms := [(dom1 (P ⟶ Q) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f), (dom1 (P ⟶ Q) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f)],
+    doc := "of two finitely supported maps `f, g : X → M` into an additive commutative monoid: the finite set of the points where `f` and `g` differ (Mathlib `Finsupp.neLocus f g`)" },
+  { name := phrase!"sum of the values of $v$", ty := (P ⟶ Q) ⟶ Q, value := .constAt (C0 + 2080) [P, Q], doms := [(dom1 (P ⟶ Q) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f)],
+    doc := "of a finitely supported map `f : X → M` into an additive commutative monoid: the sum of its finitely many values that are not `0` (Mathlib `Finsupp.sum f (fun _ m => m)`, `Finsupp.degree f`)" },
+  { name := phrase!"product of the nonzero values of $v$", ty := (P ⟶ Q) ⟶ Q, value := .constAt (C0 + 2081) [P, Q], doms := [(dom1 (P ⟶ Q) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f)],
+    doc := "of a finitely supported map `f : X → R` into a commutative ring: the product of its finitely many values that are not `0` (Mathlib `Finsupp.prod f (fun _ m => m)`)" },
+  { name := phrase!"pushforward of $v$ along $v$", ty := (P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ (.par 2 ⟶ Q), value := .constAt (C0 + 2082) [P, Q, .par 2], doms := [(dom1 (P ⟶ Q) fun f => app (lift (.constAt (C0 + 2073) [P, Q])) f)],
+    doc := "of a finitely supported map `f : X → M` into an additive commutative monoid and a map `v : X → Y`: the finitely supported map `Y → M` whose value at `y` is the sum of the values of `f` at the points `x` with `v x = y` (Mathlib `Finsupp.mapDomain v f`)" },
+  { name := phrase!"linear combination of $v$ with coefficients $v$", ty := (P ⟶ Q) ⟶ (P ⟶ .par 2) ⟶ Q, value := .constAt (C0 + 2083) [P, Q, .par 2], doms := [none, (dom1 (P ⟶ .par 2) fun f => app (lift (.constAt (C0 + 2073) [P, .par 2])) f)],
+    doc := "of a family `v : X → M` of vectors of a module over a ring `R` and a finitely supported family `c : X → R` of scalars: the vector `∑ c x • v x`, a finite sum (Mathlib `Finsupp.linearCombination R v c`)" },
+  { name := phrase!"single section at $v$", ty := P ⟶ (Q ⟶ P), value := .constAt (C0 + 2085) [P, Q],
+    doc := "of an element `a` of the member `M_i` of a family of additive commutative monoids: the finitely supported section that is `a` at `i` and `0` elsewhere (Mathlib `DFinsupp.single i a`)" },
+  { name := phrase!"direct sum inclusion of $v$", ty := P ⟶ (Q ⟶ P), value := .constAt (C0 + 2086) [P, Q],
+    doc := "of an element `a` of the member `M_i` of a family of additive commutative monoids: its image in the direct sum of the family, the finitely supported section that is `a` at `i` and `0` elsewhere (Mathlib `DirectSum.of M i a`)" },
+  { name := phrase!"finite support of $v$", ty := (Q ⟶ P) ⟶ (Q ⟶ .prop), value := .constAt (C0 + 2087) [P, Q], doms := [(dom1 (Q ⟶ P) fun s => app (lift (.constAt (C0 + 2084) [P, Q])) s)],
+    doc := "of a finitely supported section `s` of a family of additive commutative monoids: the finite set of the indices `i` where `s(i)` is not `0` (Mathlib `DFinsupp.support`)" },
+  { name := phrase!"erasure of $v$ at $v$", ty := (Q ⟶ P) ⟶ Q ⟶ (Q ⟶ P), value := .constAt (C0 + 2088) [P, Q], doms := [(dom1 (Q ⟶ P) fun s => app (lift (.constAt (C0 + 2084) [P, Q])) s)],
+    doc := "of a finitely supported section `s` of a family of additive commutative monoids and an index `i`: the finitely supported section that is `0` at `i` and `s` elsewhere (Mathlib `DFinsupp.erase i s`)" },
+  { name := phrase!"update of $v$ with $v$", ty := (Q ⟶ P) ⟶ P ⟶ (Q ⟶ P), value := .constAt (C0 + 2089) [P, Q], doms := [(dom1 (Q ⟶ P) fun s => app (lift (.constAt (C0 + 2084) [P, Q])) s)],
+    doc := "of a finitely supported section `s` of a family of additive commutative monoids and an element `a` of the member `M_i`: the finitely supported section that is `a` at `i` and `s` elsewhere (Mathlib `DFinsupp.update s i a`)" },
+  { name := phrase!"filtering of $v$ to $v$", ty := (Q ⟶ P) ⟶ (Q ⟶ .prop) ⟶ (Q ⟶ P), value := .constAt (C0 + 2090) [P, Q], doms := [(dom1 (Q ⟶ P) fun s => app (lift (.constAt (C0 + 2084) [P, Q])) s)],
+    doc := "of a finitely supported section `s` of a family of additive commutative monoids and a set `S` of indices: the finitely supported section that is `s` on `S` and `0` outside `S` (Mathlib `DFinsupp.filter (· ∈ S) s`)" },
+  { name := phrase!"disagreement set of $v$ and $v$", ty := (Q ⟶ P) ⟶ (Q ⟶ P) ⟶ (Q ⟶ .prop), value := .constAt (C0 + 2091) [P, Q], doms := [(dom1 (Q ⟶ P) fun s => app (lift (.constAt (C0 + 2084) [P, Q])) s), (dom1 (Q ⟶ P) fun s => app (lift (.constAt (C0 + 2084) [P, Q])) s)],
+    doc := "of two finitely supported sections `s, t` of a family of additive commutative monoids: the finite set of the indices where `s` and `t` differ (Mathlib `DFinsupp.neLocus s t`)" },
+  { name := phrase!"portion of $v$ over $v$", ty := (P ⟶ .prop) ⟶ (Q ⟶ .prop) ⟶ (P ⟶ .prop), value := .constAt (C0 + 2092) [P, Q],
+    doc := "of a set `T` of elements of a family of sets indexed by `I` (a fibred set over `I`) and a set `S` of indices: the elements of `T` that lie over indices in `S` (Mathlib `Set.sigma S t`, with `t i` the elements of `T` over `i`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13001,7 +13065,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21
 -- «SegA: notations»
 def methods : List Method := [
       { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },
