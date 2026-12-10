@@ -7928,7 +7928,51 @@ def table28 : List (Ty × Codes × Codes × List Ty) := [
   (cls (K0 + 181) ⟶ cls (K0 + 181) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{IsAddMonHom.Normal}", w!"Leanify.Types.VYIsAddMonHomNormalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 43) (P)]),  -- C0 + 2502
   ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ cls (K0 + 179) ⟶ .prop, w!"\\operatorname{IsStableUnderComonoid}", w!"Leanify.Types.VYIsStableUnderComonoidOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2503
   (cls (SegA4.K0 + 4) (P) ⟶ cls (K0 + 184) ⟶ cls (K0 + 184) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{leftAdjointMate}", w!"Leanify.Types.VYLeftAdjointMateOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2504
-  (cls (SegA4.K0 + 4) (P) ⟶ cls (K0 + 185) ⟶ cls (K0 + 185) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{rightAdjointMate}", w!"Leanify.Types.VYRightAdjointMateOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)])]  -- C0 + 2505
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (K0 + 185) ⟶ cls (K0 + 185) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{rightAdjointMate}", w!"Leanify.Types.VYRightAdjointMateOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2505
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ P, w!"\\operatorname{MvPolynomial.constantCoeff}", w!"Leanify.Types.MPMvConstantCoeffOf", [cls 11]),  -- C0 + 2506
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .real ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{MvPolynomial.expand}", w!"Leanify.Types.MPMvExpandOf", [cls 11]),  -- C0 + 2507
+  (.real ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{MvPolynomial.homogeneousComponent}", w!"Leanify.Types.MPMvHomComponentOf", [cls 11]),  -- C0 + 2508
+  (.real ⟶ SQ ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{MvPolynomial.esymm}", w!"Leanify.Types.MPMvEsymmOf", [cls 11, cls 21 Q]),  -- C0 + 2509
+  (.real ⟶ SQ ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{MvPolynomial.psum}", w!"Leanify.Types.MPMvPsumOf", [cls 11, cls 21 Q]),  -- C0 + 2510
+  (.real ⟶ SQ ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{MvPolynomial.hsymm}", w!"Leanify.Types.MPMvHsymmOf", [cls 11, cls 21 Q]),  -- C0 + 2511
+  (SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), w!"\\operatorname{MvPolynomial.symmetricSubalgebra}", w!"Leanify.Types.MPMvSymmetricSubalgebraOf", [cls 11]),  -- C0 + 2512
+  (SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), w!"\\operatorname{MvPolynomial.idealOfVars}", w!"Leanify.Types.MPMvIdealOfVarsOf", [cls 11]),  -- C0 + 2513
+  (.real ⟶ SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), w!"\\operatorname{MvPolynomial.homogeneousSubmodule}", w!"Leanify.Types.MPMvHomSubmoduleOf", [cls 11]),  -- C0 + 2514
+  (.real ⟶ SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), w!"\\operatorname{MvPolynomial.restrictTotalDegree}", w!"Leanify.Types.MPMvRestrictTotalDegreeOf", [cls 11]),  -- C0 + 2515
+  (.real ⟶ SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), w!"\\operatorname{MvPolynomial.restrictDegree}", w!"Leanify.Types.MPMvRestrictDegreeOf", [cls 11]),  -- C0 + 2516
+  ((cls (K0 + 149) (Q)) ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), w!"\\operatorname{MvPolynomial.degreesLE}", w!"Leanify.Types.MPMvDegreesLEOf", [cls 11]),  -- C0 + 2517
+  (((cls (K0 + 158) (Q)) ⟶ .prop) ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), w!"\\operatorname{MvPolynomial.restrictSupport}", w!"Leanify.Types.MPMvRestrictSupportOf", [cls 11]),  -- C0 + 2518
+  (((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop) ⟶ ((Q ⟶ P) ⟶ .prop), w!"\\operatorname{MvPolynomial.zeroLocus}", w!"Leanify.Types.MPMvZeroLocusOf", [cls 12]),  -- C0 + 2519
+  (((Q ⟶ P) ⟶ .prop) ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), w!"\\operatorname{MvPolynomial.vanishingIdeal}", w!"Leanify.Types.MPMvVanishingIdealOf", [cls 12]),  -- C0 + 2520
+  ((Q ⟶ P) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{MvPolynomial.indicator}", w!"Leanify.Types.MPMvIndicatorOf", [cls 12, cls 21, cls 21 Q]),  -- C0 + 2521
+  (POL ⟶ Q ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{Polynomial.toMvPolynomial}", w!"Leanify.Types.MPPolyToMvOf", [cls 11]),  -- C0 + 2522
+  (.real ⟶ SP ⟶ (POL ⟶ .prop), w!"\\operatorname{Polynomial.degreeLE}", w!"Leanify.Types.MPPolyDegreeLEOf", [cls 11]),  -- C0 + 2523
+  ((.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) ((.par 2))) (Q)), w!"\\operatorname{MvPolynomial.rename}", w!"Leanify.Types.MPMvRenameOf", [cls 11 Q]),  -- C0 + 2524
+  ((.tapp (.tapp (.tcon (K0 + 159)) ((.par 2))) (Q)) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)), w!"\\operatorname{MvPolynomial.killCompl}", w!"Leanify.Types.MPMvKillComplOf", [cls 11 Q]),  -- C0 + 2525
+  ((.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ (P ⟶ (.par 2)) ⟶ (.par 2), w!"\\operatorname{MvPolynomial.aeval}", w!"Leanify.Types.MPMvAevalOf", [cls 11 Q, cls 11 (.par 2), clsOver 37 Q (.par 2)]),  -- C0 + 2526
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) ((.par 2))), w!"\\operatorname{MvPolynomial.map}", w!"Leanify.Types.MPMvMapOf", [cls 11, cls 11 (.par 2)]),  -- C0 + 2527
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (P ⟶ (.par 2)) ⟶ (Q ⟶ (.par 2)) ⟶ (.par 2), w!"\\operatorname{MvPolynomial.eval₂}", w!"Leanify.Types.MPMvEval2Of", [cls 11, cls 11 (.par 2)]),  -- C0 + 2528
+  ((.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ .prop, w!"\\operatorname{MvPolynomial.IsWeightedHomogeneous}", w!"Leanify.Types.MPMvIsWeightedHomOf", [cls 11 Q, cls 169 (.par 2)]),  -- C0 + 2529
+  ((.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)), w!"\\operatorname{MvPolynomial.weightedHomogeneousComponent}", w!"Leanify.Types.MPMvWeightedHomCompOf", [cls 11 Q, cls 169 (.par 2)]),  -- C0 + 2530
+  ((.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (Q ⟶ .prop) ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ .prop), w!"\\operatorname{MvPolynomial.weightedHomogeneousSubmodule}", w!"Leanify.Types.MPMvWeightedHomSubOf", [cls 11 Q, cls 169 (.par 2)]),  -- C0 + 2531
+  (.real ⟶ P ⟶ PQ ⟶ .prop, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderIsOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2532
+  (P ⟶ PQ ⟶ .prop, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderTopOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2533
+  (PQ ⟶ P ⟶ .prop, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderFiniteOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2534
+  (PQ ⟶ P ⟶ .real, w!"\\operatorname{meromorphicOrderAt}", w!"Leanify.Types.MPMeroOrderOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 2535
+  ((C ⟶ P) ⟶ .prop, w!"\\operatorname{MeromorphicOn}", w!"Leanify.Types.MPMeroOnPlaneOf", [cls 26, clsOver 40 C]),  -- C0 + 2536
+  ((C ⟶ P) ⟶ (cls (K0 + 154) (P)) ⟶ .real ⟶ .real, w!"\\operatorname{ValueDistribution.proximity}", w!"Leanify.Types.MPProximityOf", [cls 26, clsOver 40 C]),  -- C0 + 2537
+  ((C ⟶ P) ⟶ (cls (K0 + 154) (P)) ⟶ .real ⟶ .real, w!"\\operatorname{ValueDistribution.logCounting}", w!"Leanify.Types.MPLogCountingOf", [cls 26, clsOver 40 C]),  -- C0 + 2538
+  ((C ⟶ P) ⟶ (cls (K0 + 154) (P)) ⟶ .real ⟶ .real, w!"\\operatorname{ValueDistribution.characteristic}", w!"Leanify.Types.MPCharacteristicOf", [cls 26, clsOver 40 C]),  -- C0 + 2539
+  ((P ⟶ (Q ⟶ (.par 2))) ⟶ (Q ⟶ P) ⟶ Q ⟶ (.par 2), w!"\\operatorname{MeasureTheory.stoppedValue}", w!"Leanify.Types.MPStoppedValueOf", []),  -- C0 + 2540
+  ((P ⟶ (Q ⟶ (.par 2))) ⟶ (Q ⟶ P) ⟶ P ⟶ Q ⟶ (.par 2), w!"\\operatorname{MeasureTheory.stoppedProcess}", w!"Leanify.Types.MPStoppedProcessOf", [cls 34]),  -- C0 + 2541
+  ((P ⟶ (Q ⟶ (.par 2))) ⟶ ((.par 2) ⟶ .prop) ⟶ P ⟶ Q ⟶ (cls (K0 + 154) (P)), w!"\\operatorname{MeasureTheory.hittingAfter}", w!"Leanify.Types.MPHittingAfterOf", [cls 200]),  -- C0 + 2542
+  ((P ⟶ (Q ⟶ (.par 2))) ⟶ (.par 2) ⟶ Q ⟶ (cls (K0 + 154) (P)), w!"\\operatorname{MeasureTheory.leastGE}", w!"Leanify.Types.MPLeastGEOf", [cls (SegA1.K0 + 10), cls 32 (.par 2)]),  -- C0 + 2543
+  (.real ⟶ .real ⟶ .prop, w!"\\operatorname{polarCoord.source}", w!"Leanify.Types.MPPolarSourceOf", []),  -- C0 + 2544
+  (.real ⟶ .real ⟶ .real, w!"\\operatorname{polarCoord}", w!"Leanify.Types.MPPolarRadiusOf", []),  -- C0 + 2545
+  (.real ⟶ .real ⟶ .real, w!"\\operatorname{polarCoord}", w!"Leanify.Types.MPPolarAngleOf", []),  -- C0 + 2546
+  (P ⟶ P, w!"\\operatorname{OpenPartialHomeomorph.univUnitBall}", w!"Leanify.Types.MPUnivUnitBallOf", [cls 26, clsR 27]),  -- C0 + 2547
+  (P ⟶ .real, w!"\\operatorname{IsDiscreteValuationRing.toWithBotNat}", w!"Leanify.Types.MPDvrOrderOf", [cls 11, cls 48, cls 105]),  -- C0 + 2548
+  ((cls (K0 + 153) (P)) ⟶ GR ⟶ (cls (K0 + 153) (P)) ⟶ .prop, w!"\\operatorname{SimpleGraph.lineGraph}", w!"Leanify.Types.MPLineGraphAdjOf", [])]  -- C0 + 2549
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -10715,6 +10759,23 @@ def modsRE1 : List Modifier := [
   { phrase := phrase!"continuous multilinear", prenominal := true, ty := ((P ⟶ Q) ⟶ .par 2),
     pred := close <| lamT (((P ⟶ Q) ⟶ .par 2)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1924) [P, Q, .par 2])) f,
     doc := "of a map `f` of the families of elements of a real normed space into a real normed space (`$f$ is continuous multilinear`): as the noun `continuous multilinear map`" }]
+def modsMP11 : List Modifier := [
+  { phrase := phrase!"weighted homogeneous of degree $v$ for the weights $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)),
+    pred := close <| lamT (.par 2) (fun _ => tt) fun m => lamT (P ⟶ (.par 2)) (fun _ => tt) fun w => lamT (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) (fun _ => tt) fun p => app (app2 (lift (.constAt (C0 + 2529) [P, Q, .par 2])) m w) p,
+    doc := "of a multivariate polynomial with variables in `X`, an element `m` and weights `w : X → M` in an additive commutative monoid: each of its monomials with a nonzero coefficient has weighted degree `Σ_i e_i w(i) = m` (Mathlib `MvPolynomial.IsWeightedHomogeneous w p m`)" }]
+def modsMP21 : List Modifier := [
+  { phrase := phrase!"of meromorphic order $v$ at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT P (fun _ => tt) fun z => lamT PQ (fun _ => tt) fun f => app (app2 (lift (.constAt (C0 + 2532) [P, Q])) n z) f,
+    doc := "of a map `f` from a nontrivially normed field to a normed space over it, an integer `n` and a point `z`: `f` is meromorphic at `z` and `f(x) = (x - z)^n g(x)` near `z` (`x ≠ z`) with `g` analytic at `z` and `g(z) ≠ 0` (Mathlib `meromorphicOrderAt f z = n`)" },
+  { phrase := phrase!"of infinite meromorphic order at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT P (fun _ => tt) fun z => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2533) [P, Q])) z f,
+    doc := "of a map `f` from a nontrivially normed field to a normed space over it and a point `z`: `f` is meromorphic at `z` and vanishes at every point near `z` other than `z` (Mathlib `meromorphicOrderAt f z = ⊤`)" },
+  { phrase := phrase!"meromorphic on the complex plane", prenominal := false, ty := (C ⟶ P),
+    pred := close <| lamT (C ⟶ P) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2536) [P])) f,
+    doc := "of a map of the complex numbers into a complex normed space: meromorphic at every point (Mathlib `MeromorphicOn f Set.univ`)" },
+  { phrase := phrase!"adjacent to $v$ in the line graph of $v$", prenominal := false, ty := (cls (K0 + 153) (P)),
+    pred := close <| lamT (cls (K0 + 153) (P)) (fun _ => tt) fun f => lamT GR (fun _ => tt) fun g => lamT (cls (K0 + 153) (P)) (fun _ => tt) fun e => app (app2 (lift (.constAt (C0 + 2549) [P])) f g) e,
+    doc := "of two unordered pairs `e`, `f` of vertices and a simple graph `G`: `e` and `f` are different edges of `G` with a common vertex, adjacent vertices of the line graph of `G`, whose vertices are the edges of `G` (Mathlib `SimpleGraph.lineGraph`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11879,7 +11940,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -13724,6 +13785,101 @@ def notionsVY21 : List Notion := [
     doc := "of a morphism `f : X ⟶ Y` of a monoidal category and chosen left duals of `X` and `Y`: the morphism `ᘁY ⟶ ᘁX` (Mathlib `CategoryTheory.leftAdjointMate`)" },
   { name := phrase!"right adjoint mate of $v$ for $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (K0 + 185) ⟶ cls (K0 + 185) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => lamT (cls (K0 + 185)) (fun _ => tt) fun s => lamT (cls (K0 + 185)) (fun _ => tt) fun t => app (app (app (lift (.constAt (C0 + 2505) [P])) f) s) t,
     doc := "of a morphism `f : X ⟶ Y` of a monoidal category and chosen right duals of `X` and `Y`: the morphism `Yᘁ ⟶ Xᘁ` (Mathlib `CategoryTheory.rightAdjointMate`)" }]
+def notionsMP11 : List Notion := [
+  { name := phrase!"constant coefficient of $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ P, value := .constAt (C0 + 2506) [P, Q],
+    doc := "of a multivariate polynomial: its coefficient at the multi-index `0`, the value of the polynomial when every variable is `0` (Mathlib `MvPolynomial.constantCoeff`)" },
+  { name := phrase!"expansion of $v$ with exponent $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .real ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => lamT .real (fun n => isNat n) fun n => app2 (lift (.constAt (C0 + 2507) [P, Q])) p n,
+    doms := [none, dom2 .real fun _ n => isNat n],
+    doc := "of a multivariate polynomial `p` and a natural number `n`: the polynomial obtained from `p` by replacing each variable `X_i` by `X_i^n` (Mathlib `MvPolynomial.expand n p`); defined where `n` is a natural number" },
+  { name := phrase!"homogeneous component of degree $v$ of $v$", ty := .real ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := close <| lamT .real (fun n => isNat n) fun n => lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => app2 (lift (.constAt (C0 + 2508) [P, Q])) n p,
+    doms := [dom1 .real fun n => isNat n, none],
+    doc := "of a natural number `n` and a multivariate polynomial: the sum of its terms whose monomials have total degree `n` (Mathlib `MvPolynomial.homogeneousComponent n p`); defined where `n` is a natural number" },
+  { name := phrase!"elementary symmetric polynomial of degree $v$ in the variables $v$ over $v$", ty := .real ⟶ SQ ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := close <| lamT .real (fun n => isNat n) fun n => lamT SQ (fun _ => tt) fun x => lamT SP (fun _ => tt) fun r => app (app2 (lift (.constAt (C0 + 2509) [P, Q])) n x) r,
+    doms := [dom1 .real fun n => isNat n, none, none],
+    doc := "of a natural number `n`, a finite type `X` of variables and a commutative ring `R`, named as the sets of their elements: the sum of the products of `n` distinct variables, `e_n = Σ_{|s| = n} Π_{i ∈ s} X_i` (Mathlib `MvPolynomial.esymm X R n`); defined where `n` is a natural number" },
+  { name := phrase!"power sum polynomial of degree $v$ in the variables $v$ over $v$", ty := .real ⟶ SQ ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := close <| lamT .real (fun n => isNat n) fun n => lamT SQ (fun _ => tt) fun x => lamT SP (fun _ => tt) fun r => app (app2 (lift (.constAt (C0 + 2510) [P, Q])) n x) r,
+    doms := [dom1 .real fun n => isNat n, none, none],
+    doc := "of a natural number `n`, a finite type `X` of variables and a commutative ring `R`, named as the sets of their elements: `p_n = Σ_i X_i^n` (Mathlib `MvPolynomial.psum X R n`); defined where `n` is a natural number" },
+  { name := phrase!"complete homogeneous symmetric polynomial of degree $v$ in the variables $v$ over $v$", ty := .real ⟶ SQ ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := close <| lamT .real (fun n => isNat n) fun n => lamT SQ (fun _ => tt) fun x => lamT SP (fun _ => tt) fun r => app (app2 (lift (.constAt (C0 + 2511) [P, Q])) n x) r,
+    doms := [dom1 .real fun n => isNat n, none, none],
+    doc := "of a natural number `n`, a finite type `X` of variables and a commutative ring `R`, named as the sets of their elements: the sum of all monomials of total degree `n` (Mathlib `MvPolynomial.hsymm X R n`); defined where `n` is a natural number" },
+  { name := phrase!"symmetric subalgebra in the variables $v$ over $v$", ty := SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), value := .constAt (C0 + 2512) [P, Q],
+    doc := "of a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the set of the symmetric multivariate polynomials over `R` with variables in `X`, a subalgebra (Mathlib `MvPolynomial.symmetricSubalgebra X R`)" },
+  { name := phrase!"ideal of the variables $v$ over $v$", ty := SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), value := .constAt (C0 + 2513) [P, Q],
+    doc := "of a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the ideal generated by the variables `X_i`, the polynomials with constant coefficient `0` (Mathlib `MvPolynomial.idealOfVars X R`)" },
+  { name := phrase!"space of homogeneous polynomials of degree $v$ in the variables $v$ over $v$", ty := .real ⟶ SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), value := close <| lamT .real (fun n => isNat n) fun n => lamT SQ (fun _ => tt) fun x => lamT SP (fun _ => tt) fun r => app (app2 (lift (.constAt (C0 + 2514) [P, Q])) n x) r,
+    doms := [dom1 .real fun n => isNat n, none, none],
+    doc := "of a natural number `n`, a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the set of the multivariate polynomials homogeneous of total degree `n`, a submodule (Mathlib `MvPolynomial.homogeneousSubmodule X R n`); defined where `n` is a natural number" },
+  { name := phrase!"space of polynomials of total degree at most $v$ in the variables $v$ over $v$", ty := .real ⟶ SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), value := close <| lamT .real (fun n => isNat n) fun n => lamT SQ (fun _ => tt) fun x => lamT SP (fun _ => tt) fun r => app (app2 (lift (.constAt (C0 + 2515) [P, Q])) n x) r,
+    doms := [dom1 .real fun n => isNat n, none, none],
+    doc := "of a natural number `n`, a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the set of the multivariate polynomials of total degree at most `n`, a submodule (Mathlib `MvPolynomial.restrictTotalDegree X R n`); defined where `n` is a natural number" },
+  { name := phrase!"space of polynomials of degree at most $v$ in each of the variables $v$ over $v$", ty := .real ⟶ SQ ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), value := close <| lamT .real (fun n => isNat n) fun n => lamT SQ (fun _ => tt) fun x => lamT SP (fun _ => tt) fun r => app (app2 (lift (.constAt (C0 + 2516) [P, Q])) n x) r,
+    doms := [dom1 .real fun n => isNat n, none, none],
+    doc := "of a natural number `n`, a type `X` of variables and a commutative ring `R`, named as the sets of their elements: the set of the multivariate polynomials in which each variable has degree at most `n`, a submodule (Mathlib `MvPolynomial.restrictDegree X R n`); defined where `n` is a natural number" },
+  { name := phrase!"space of polynomials with degree multiset at most $v$ over $v$", ty := (cls (K0 + 149) (Q)) ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), value := .constAt (C0 + 2517) [P, Q],
+    doc := "of a multiset `s` of variables and a commutative ring `R`, named as the set of its elements: the set of the multivariate polynomials whose degree multiset is at most `s`, each variable occurring with degree at most its multiplicity in `s` (Mathlib `MvPolynomial.degreesLE R X s`)" },
+  { name := phrase!"space of polynomials supported on the multi-indices in $v$ over $v$", ty := ((cls (K0 + 158) (Q)) ⟶ .prop) ⟶ SP ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), value := .constAt (C0 + 2518) [P, Q],
+    doc := "of a set `S` of multi-indices on the variables and a commutative ring `R`, named as the set of its elements: the set of the multivariate polynomials whose monomials with a nonzero coefficient have their multi-index in `S` (Mathlib `MvPolynomial.restrictSupport R S`)" },
+  { name := phrase!"zero locus of $v$", ty := ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop) ⟶ ((Q ⟶ P) ⟶ .prop), value := .constAt (C0 + 2519) [P, Q],
+    doc := "of a set of multivariate polynomials over a field `K` with variables in `X`: the set of the points `x : X → K` at which every polynomial of the ideal it generates (so every polynomial of the set) has the value `0` (Mathlib `MvPolynomial.zeroLocus K I`, over the field of the coefficients)" },
+  { name := phrase!"vanishing ideal of $v$", ty := ((Q ⟶ P) ⟶ .prop) ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop), value := .constAt (C0 + 2520) [P, Q],
+    doc := "of a set `V` of points `x : X → K` of a field `K`: the ideal of the multivariate polynomials over `K` with variables in `X` whose value at every point of `V` is `0` (Mathlib `MvPolynomial.vanishingIdeal K V`, over the field of the coefficients)" },
+  { name := phrase!"indicator polynomial of the point $v$", ty := (Q ⟶ P) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2521) [P, Q],
+    doc := "of a point `x : X → K` of a finite field `K`, `X` finite: the multivariate polynomial `Π_i (1 - (X_i - x_i)^{q-1})` whose value is `1` at `x` and `0` at every other point (Mathlib `MvPolynomial.indicator x`)" },
+  { name := phrase!"multivariate copy of $v$ in the variable $v$", ty := POL ⟶ Q ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2522) [P, Q],
+    doc := "of a polynomial `q` over a commutative ring and a variable `i`: the multivariate polynomial `q(X_i)` (Mathlib `Polynomial.toMvPolynomial i q`)" },
+  { name := phrase!"space of polynomials of degree at most $v$ over $v$", ty := .real ⟶ SP ⟶ (POL ⟶ .prop), value := close <| lamT .real (fun n => isNat n) fun n => lamT SP (fun _ => tt) fun r => app2 (lift (.constAt (C0 + 2523) [P])) n r,
+    doms := [dom1 .real fun n => isNat n, none],
+    doc := "of a natural number `n` and a commutative ring `R`, named as the set of its elements: the set of the polynomials over `R` of degree at most `n` (the zero polynomial included), a submodule (Mathlib `Polynomial.degreeLE R n`); defined where `n` is a natural number" },
+  { name := phrase!"renaming of $v$ along $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) ((.par 2))) (Q)), value := .constAt (C0 + 2524) [P, Q, .par 2],
+    doc := "of a multivariate polynomial with variables in `X` and a map `f : X → Y`: the polynomial with variables in `Y` obtained by replacing each variable `X_i` by `X_{f(i)}` (Mathlib `MvPolynomial.rename f p`)" },
+  { name := phrase!"inverse renaming of $v$ along $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) ((.par 2))) (Q)) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 159)) ((.par 2))) (Q)) (fun _ => tt) fun p => lamT (P ⟶ (.par 2)) (fun f => app (lift (.constAt 24 [P, .par 2])) f) fun f => app2 (lift (.constAt (C0 + 2525) [P, Q, .par 2])) p f,
+    doms := [none, dom2 (P ⟶ (.par 2)) fun _ f => app (lift (.constAt 24 [P, .par 2])) f],
+    doc := "of a multivariate polynomial with variables in `Y` and an injective map `f : X → Y`: the polynomial with variables in `X` obtained by replacing `X_{f(i)}` by `X_i` and every variable outside the image of `f` by `0`, a left inverse of the renaming along `f` (Mathlib `MvPolynomial.killCompl`); defined where `f` is injective" },
+  { name := phrase!"value of $v$ at $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ (P ⟶ (.par 2)) ⟶ (.par 2), value := .constAt (C0 + 2526) [P, Q, .par 2],
+    doc := "of a multivariate polynomial over `R` with variables in `X` and a point `x : X → S` of a commutative algebra `S` over `R`: the element of `S` it takes when each variable `X_i` is `x(i)` (Mathlib `MvPolynomial.aeval x p`)" },
+  { name := phrase!"coefficientwise image of $v$ under $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) ((.par 2))), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => lamT (P ⟶ (.par 2)) (fun f => app (lift (.constAt 39 [P, (.par 2)])) f) fun f => app2 (lift (.constAt (C0 + 2527) [P, Q, .par 2])) p f,
+    doms := [none, dom2 (P ⟶ (.par 2)) fun _ f => app (lift (.constAt 39 [P, (.par 2)])) f],
+    doc := "of a multivariate polynomial over a commutative ring `R` and a ring homomorphism `f : R → S`: the polynomial over `S` whose coefficients are the images under `f` of those of the given one (Mathlib `MvPolynomial.map f p`); defined where `f` is a ring homomorphism" },
+  { name := phrase!"value of $v$ under $v$ at $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (P ⟶ (.par 2)) ⟶ (Q ⟶ (.par 2)) ⟶ (.par 2), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => lamT (P ⟶ (.par 2)) (fun f => app (lift (.constAt 39 [P, (.par 2)])) f) fun f => lamT (Q ⟶ (.par 2)) (fun _ => tt) fun x => app (app2 (lift (.constAt (C0 + 2528) [P, Q, .par 2])) p f) x,
+    doms := [none, dom2 (P ⟶ (.par 2)) fun _ f => app (lift (.constAt 39 [P, (.par 2)])) f, none],
+    doc := "of a multivariate polynomial over a commutative ring `R` with variables in `X`, a ring homomorphism `f : R → S` and a point `x : X → S`: the element `Σ f(c_m) x^m` of `S`, the value at `x` of the polynomial with coefficients mapped by `f` (Mathlib `MvPolynomial.eval₂ f x p`); defined where `f` is a ring homomorphism" },
+  { name := phrase!"weighted homogeneous component of degree $v$ for the weights $v$ of $v$", ty := (.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)), value := .constAt (C0 + 2530) [P, Q, .par 2],
+    doc := "of an element `m`, weights `w : X → M` in an additive commutative monoid and a multivariate polynomial with variables in `X`: the sum of its terms whose monomials have weighted degree `m` (Mathlib `MvPolynomial.weightedHomogeneousComponent w m p`)" },
+  { name := phrase!"space of weighted homogeneous polynomials of degree $v$ for the weights $v$ over $v$", ty := (.par 2) ⟶ (P ⟶ (.par 2)) ⟶ (Q ⟶ .prop) ⟶ ((.tapp (.tapp (.tcon (K0 + 159)) (P)) (Q)) ⟶ .prop), value := .constAt (C0 + 2531) [P, Q, .par 2],
+    doc := "of an element `m`, weights `w : X → M` in an additive commutative monoid and a commutative ring `R`, named as the set of its elements: the set of the multivariate polynomials over `R` with variables in `X` weighted homogeneous of degree `m`, a submodule (Mathlib `MvPolynomial.weightedHomogeneousSubmodule R w m`)" }]
+def notionsMP21 : List Notion := [
+  { name := phrase!"meromorphic order of $v$ at $v$", ty := PQ ⟶ P ⟶ .real, value := close <| lamT PQ (fun _ => tt) fun f => lamT P (fun z => app2 (lift (.constAt (C0 + 2534) [P, Q])) f z) fun z => app2 (lift (.constAt (C0 + 2535) [P, Q])) f z,
+    doms := [none, dom2 P fun f z => app2 (lift (.constAt (C0 + 2534) [P, Q])) f z],
+    doc := "of a map `f` from a nontrivially normed field to a normed space over it and a point `z`: the integer `n` with `f(x) = (x - z)^n g(x)` near `z` (`x ≠ z`), `g` analytic at `z` and `g(z) ≠ 0` (Mathlib `meromorphicOrderAt f z`); defined where `f` is meromorphic at `z` and does not vanish near `z`" },
+  { name := phrase!"proximity function of $v$ for the value $v$ at $v$", ty := (C ⟶ P) ⟶ (cls (K0 + 154) (P)) ⟶ .real ⟶ .real, value := close <| lamT (C ⟶ P) (fun f => app (lift (.constAt (C0 + 2536) [P])) f) fun f => lamT (cls (K0 + 154) (P)) (fun _ => tt) fun a => lamT .real (fun _ => tt) fun r => app (app2 (lift (.constAt (C0 + 2537) [P])) f a) r,
+    doms := [dom1 (C ⟶ P) fun f => app (lift (.constAt (C0 + 2536) [P])) f, none, none],
+    doc := "of a map `f` of the complex numbers into a complex normed space, a value `a` in `E ∪ {∞}` and a radius `r`: the mean over the circle of radius `r` of `log⁺ ‖f - a‖⁻¹` (of `log⁺ ‖f‖` for `a = ∞`), Nevanlinna's `m(r, a)` (Mathlib `ValueDistribution.proximity f a r`); defined where `f` is meromorphic on the complex plane" },
+  { name := phrase!"logarithmic counting function of $v$ for the value $v$ at $v$", ty := (C ⟶ P) ⟶ (cls (K0 + 154) (P)) ⟶ .real ⟶ .real, value := close <| lamT (C ⟶ P) (fun f => app (lift (.constAt (C0 + 2536) [P])) f) fun f => lamT (cls (K0 + 154) (P)) (fun _ => tt) fun a => lamT .real (fun _ => tt) fun r => app (app2 (lift (.constAt (C0 + 2538) [P])) f a) r,
+    doms := [dom1 (C ⟶ P) fun f => app (lift (.constAt (C0 + 2536) [P])) f, none, none],
+    doc := "of a map `f` of the complex numbers into a complex normed space, a value `a` in `E ∪ {∞}` and a radius `r`: `Σ n(a) log(r/|z|)` over the `a`-points `z` (the poles for `a = ∞`) with `0 < |z| ≤ r`, with multiplicity, plus `n(0) log r`, Nevanlinna's `N(r, a)` (Mathlib `ValueDistribution.logCounting f a r`, over `ℂ`); defined where `f` is meromorphic on the complex plane" },
+  { name := phrase!"nevanlinna characteristic of $v$ for the value $v$ at $v$", ty := (C ⟶ P) ⟶ (cls (K0 + 154) (P)) ⟶ .real ⟶ .real, value := close <| lamT (C ⟶ P) (fun f => app (lift (.constAt (C0 + 2536) [P])) f) fun f => lamT (cls (K0 + 154) (P)) (fun _ => tt) fun a => lamT .real (fun _ => tt) fun r => app (app2 (lift (.constAt (C0 + 2539) [P])) f a) r,
+    doms := [dom1 (C ⟶ P) fun f => app (lift (.constAt (C0 + 2536) [P])) f, none, none],
+    doc := "of a map `f` of the complex numbers into a complex normed space, a value `a` in `E ∪ {∞}` and a radius `r`: the sum `m(r, a) + N(r, a)` of the proximity and the logarithmic counting function, Nevanlinna's `T(r, a)` (Mathlib `ValueDistribution.characteristic f a r`); defined where `f` is meromorphic on the complex plane" },
+  { name := phrase!"stopped value of $v$ under $v$ at $v$", ty := (P ⟶ (Q ⟶ (.par 2))) ⟶ (Q ⟶ P) ⟶ Q ⟶ (.par 2), value := .constAt (C0 + 2540) [P, Q, .par 2],
+    doc := "of a family `(f_i)` of maps from `X` to `Y` (a process), a map `τ : X → I` (a random time with finite values) and a point `x`: `f_{τ(x)}(x)` (Mathlib `MeasureTheory.stoppedValue`, at a stopping time that does not take the value `∞`)" },
+  { name := phrase!"stopped process of $v$ under $v$ at time $v$ at $v$", ty := (P ⟶ (Q ⟶ (.par 2))) ⟶ (Q ⟶ P) ⟶ P ⟶ Q ⟶ (.par 2), value := .constAt (C0 + 2541) [P, Q, .par 2],
+    doc := "of a family `(f_i)` of maps from `X` to `Y` indexed by a linear order (a process), a map `τ : X → I` (a random time with finite values), an index `j` and a point `x`: `f_{min(j, τ(x))}(x)`, the process stopped at `τ` (Mathlib `MeasureTheory.stoppedProcess`, at a stopping time that does not take the value `∞`)" },
+  { name := phrase!"first hitting time of $v$ in $v$ after $v$ at $v$", ty := (P ⟶ (Q ⟶ (.par 2))) ⟶ ((.par 2) ⟶ .prop) ⟶ P ⟶ Q ⟶ (cls (K0 + 154) (P)), value := .constAt (C0 + 2542) [P, Q, .par 2],
+    doc := "of a family `(f_i)` of maps from `X` to `Y` indexed by a conditionally complete linear order (a process), a subset `B` of `Y`, an index `n` and a point `x`: the least index `j ≥ n` with `f_j(x) ∈ B`, a top-extended element of `I`, and `∞` where there is none (Mathlib `MeasureTheory.hittingAfter`)" },
+  { name := phrase!"least time at which $v$ reaches $v$ at $v$", ty := (P ⟶ (Q ⟶ (.par 2))) ⟶ (.par 2) ⟶ Q ⟶ (cls (K0 + 154) (P)), value := .constAt (C0 + 2543) [P, Q, .par 2],
+    doc := "of a family `(f_i)` of maps from `X` to a preordered set `Y` indexed by a conditionally complete linear order with a least element (a process), a level `r` and a point `x`: the least index `j` with `f_j(x) ≥ r`, a top-extended element of `I`, and `∞` where there is none (Mathlib `MeasureTheory.leastGE`)" },
+  { name := phrase!"polar radius of the point with coordinates $v$ and $v$", ty := .real ⟶ .real ⟶ .real, value := close <| lamT .real (fun _ => tt) fun x => lamT .real (fun y => app2 (lift (.constAt (C0 + 2544) [])) x y) fun y => app2 (lift (.constAt (C0 + 2545) [])) x y,
+    doms := [none, dom2 .real fun x y => app2 (lift (.constAt (C0 + 2544) [])) x y],
+    doc := "of two real numbers `x` and `y`: the distance `√(x² + y²)` of the point `(x, y)` from the origin, the first polar coordinate (Mathlib `polarCoord`, the polar coordinates of the plane minus the closed negative half-line); defined where `x > 0` or `y ≠ 0`" },
+  { name := phrase!"polar angle of the point with coordinates $v$ and $v$", ty := .real ⟶ .real ⟶ .real, value := close <| lamT .real (fun _ => tt) fun x => lamT .real (fun y => app2 (lift (.constAt (C0 + 2544) [])) x y) fun y => app2 (lift (.constAt (C0 + 2546) [])) x y,
+    doms := [none, dom2 .real fun x y => app2 (lift (.constAt (C0 + 2544) [])) x y],
+    doc := "of two real numbers `x` and `y`: the angle in `(-π, π)` of the point `(x, y)`, the argument of `x + iy`, the second polar coordinate (Mathlib `polarCoord`, the polar coordinates of the plane minus the closed negative half-line); defined where `x > 0` or `y ≠ 0`" },
+  { name := phrase!"radial contraction of $v$", ty := P ⟶ P, value := .constAt (C0 + 2547) [P],
+    doc := "of a point `x` of a real normed space: the point `x / √(1 + ‖x‖²)` of the open unit ball, the value at `x` of a homeomorphism of the space onto its open unit ball (Mathlib `OpenPartialHomeomorph.univUnitBall`)" },
+  { name := phrase!"discrete valuation order of $v$", ty := P ⟶ .real, value := close <| lamT P (fun x => not (eq x (lift (.numAt 0 P)))) fun x => app (lift (.constAt (C0 + 2548) [P])) x,
+    doms := [dom1 P fun x => not (eq x (lift (.numAt 0 P)))],
+    doc := "of a nonzero element `x` of a discrete valuation ring: the natural number `n` with `x = u ϖ^n` for a unit `u` and a uniformizer `ϖ` (Mathlib `IsDiscreteValuationRing.toWithBotNat`, which is `⊥` at `0`); defined where `x ≠ 0`" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -14675,7 +14831,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },

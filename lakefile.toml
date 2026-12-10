@@ -2943,6 +2943,24 @@ name = "GapCatVY3"
 srcDir = "tests"
 globs = ["GapCatVY3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials in several variables and other sorts, batch MP.
+name = "GapMiscMP1"
+srcDir = "tests"
+globs = ["GapMiscMP1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials in several variables and other sorts, batch MP.
+name = "GapMiscMP2"
+srcDir = "tests"
+globs = ["GapMiscMP2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials in several variables and other sorts, batch MP.
+name = "GapMiscMP3"
+srcDir = "tests"
+globs = ["GapMiscMP3.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

@@ -332,7 +332,9 @@ def modelsFile : List String :=
    "classes of types that a sentence binds: that each is one, what it gives, and its numerals;",
    "for a subset with a structure: the theorem that says it in Mathlib's terms; for a type",
    "built from a type: the theorem that gives Mathlib's type with its map. -/",
-   "", "-- (most of these meanings are not computable: none is compiled)", "noncomputable section"] ++
+   "", "-- (most of these meanings are not computable: none is compiled)", "noncomputable section",
+   "-- (a class that takes another as a parameter, `[IsDomain α] [IsDiscreteValuationRing α]`, is no overlap)",
+   "set_option linter.overlappingInstances false"] ++
   checks.1 ++ ["", "end"]
 
 def main (args : List String) : IO UInt32 := do

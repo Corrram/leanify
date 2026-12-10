@@ -615,6 +615,24 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Analysis.Meromorphic.Order
+import Mathlib.Analysis.Complex.ValueDistribution.CharacteristicFunction
+import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
+import Mathlib.Analysis.Complex.ValueDistribution.Proximity.Basic
+import Mathlib.Probability.Process.Stopping
+import Mathlib.Analysis.SpecialFunctions.PolarCoord
+import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+import Mathlib.Combinatorics.SimpleGraph.LineGraph
+import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import Mathlib.RingTheory.MvPolynomial.Basic
+import Mathlib.RingTheory.MvPolynomial.Ideal
+import Mathlib.Algebra.MvPolynomial.Expand
+import Mathlib.Algebra.MvPolynomial.Rename
+import Mathlib.Algebra.MvPolynomial.Degrees
+import Mathlib.Algebra.MvPolynomial.Supported
+import Mathlib.FieldTheory.Finite.Polynomial
+import Mathlib.RingTheory.Nullstellensatz
+import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.CategoryTheory.Monoidal.Mon
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 import Mathlib.CategoryTheory.Monoidal.Bimon_
@@ -7491,6 +7509,66 @@ abbrev VYLeftAdjointMateOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryT
   @CategoryTheory.leftAdjointMate C _ _ X Y s t f
 abbrev VYRightAdjointMateOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (f : X ⟶ Y) (s : CategoryTheory.HasRightDual X) (t : CategoryTheory.HasRightDual Y) :=
   @CategoryTheory.rightAdjointMate C _ _ X Y s t f
+noncomputable abbrev MPMvConstantCoeffOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : α := MvPolynomial.constantCoeff p
+noncomputable abbrev MPMvExpandOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (n : ℝ) : MvPolynomial β α := MvPolynomial.expand ⌊n⌋₊ p
+noncomputable abbrev MPMvHomComponentOf {α β : Type} [CommRing α] (n : ℝ) (p : MvPolynomial β α) : MvPolynomial β α := MvPolynomial.homogeneousComponent ⌊n⌋₊ p
+noncomputable abbrev MPMvEsymmOf {α β : Type} [CommRing α] [Finite β] (n : ℝ) (_ : Set β) (_ : Set α) : MvPolynomial β α :=
+  by classical exact haveI := Fintype.ofFinite β; MvPolynomial.esymm β α ⌊n⌋₊
+noncomputable abbrev MPMvPsumOf {α β : Type} [CommRing α] [Finite β] (n : ℝ) (_ : Set β) (_ : Set α) : MvPolynomial β α :=
+  by classical exact haveI := Fintype.ofFinite β; MvPolynomial.psum β α ⌊n⌋₊
+noncomputable abbrev MPMvHsymmOf {α β : Type} [CommRing α] [Finite β] (n : ℝ) (_ : Set β) (_ : Set α) : MvPolynomial β α :=
+  by classical exact haveI := Fintype.ofFinite β; MvPolynomial.hsymm β α ⌊n⌋₊
+noncomputable abbrev MPMvSymmetricSubalgebraOf {α β : Type} [CommRing α] (_ : Set β) (_ : Set α) : Set (MvPolynomial β α) := (MvPolynomial.symmetricSubalgebra β α : Set (MvPolynomial β α))
+noncomputable abbrev MPMvIdealOfVarsOf {α β : Type} [CommRing α] (_ : Set β) (_ : Set α) : Set (MvPolynomial β α) := (MvPolynomial.idealOfVars β α : Set (MvPolynomial β α))
+noncomputable abbrev MPMvHomSubmoduleOf {α β : Type} [CommRing α] (n : ℝ) (_ : Set β) (_ : Set α) : Set (MvPolynomial β α) := (MvPolynomial.homogeneousSubmodule β α ⌊n⌋₊ : Set (MvPolynomial β α))
+noncomputable abbrev MPMvRestrictTotalDegreeOf {α β : Type} [CommRing α] (n : ℝ) (_ : Set β) (_ : Set α) : Set (MvPolynomial β α) := (MvPolynomial.restrictTotalDegree β α ⌊n⌋₊ : Set (MvPolynomial β α))
+noncomputable abbrev MPMvRestrictDegreeOf {α β : Type} [CommRing α] (n : ℝ) (_ : Set β) (_ : Set α) : Set (MvPolynomial β α) := (MvPolynomial.restrictDegree β α ⌊n⌋₊ : Set (MvPolynomial β α))
+noncomputable abbrev MPMvDegreesLEOf {α β : Type} [CommRing α] (s : Multiset β) (_ : Set α) : Set (MvPolynomial β α) := (MvPolynomial.degreesLE α β s : Set (MvPolynomial β α))
+noncomputable abbrev MPMvRestrictSupportOf {α β : Type} [CommRing α] (s : Set (KNMultiIndex β)) (_ : Set α) : Set (MvPolynomial β α) := (MvPolynomial.restrictSupport α s : Set (MvPolynomial β α))
+noncomputable abbrev MPMvZeroLocusOf {α β : Type} [Field α] (s : Set (MvPolynomial β α)) : Set (β → α) := MvPolynomial.zeroLocus α (Ideal.span s)
+noncomputable abbrev MPMvVanishingIdealOf {α β : Type} [Field α] (V : Set (β → α)) : Set (MvPolynomial β α) := (MvPolynomial.vanishingIdeal α V : Set (MvPolynomial β α))
+noncomputable abbrev MPMvIndicatorOf {α β : Type} [Field α] [Finite α] [Finite β] (x : β → α) : MvPolynomial β α :=
+  by classical exact haveI := Fintype.ofFinite α; haveI := Fintype.ofFinite β; MvPolynomial.indicator x
+noncomputable abbrev MPPolyToMvOf {α β : Type} [CommRing α] (q : Polynomial α) (i : β) : MvPolynomial β α := Polynomial.toMvPolynomial i q
+noncomputable abbrev MPPolyDegreeLEOf {α : Type} [CommRing α] (n : ℝ) (_ : Set α) : Set (Polynomial α) := (Polynomial.degreeLE α (⌊n⌋₊ : WithBot ℕ) : Set (Polynomial α))
+noncomputable abbrev MPMvRenameOf {α β γ : Type} [CommRing β] (p : MvPolynomial α β) (f : α → γ) : MvPolynomial γ β := MvPolynomial.rename f p
+noncomputable abbrev MPMvKillComplOf {α β γ : Type} [CommRing β] (p : MvPolynomial γ β) (f : α → γ) : MvPolynomial α β :=
+  by classical exact if h : Function.Injective f then MvPolynomial.killCompl h p else 0
+noncomputable abbrev MPMvAevalOf {α β γ : Type} [CommRing β] [CommRing γ] [Algebra β γ] (p : MvPolynomial α β) (x : α → γ) : γ := MvPolynomial.aeval x p
+noncomputable abbrev MPMvMapOf {α β γ : Type} [CommRing α] [CommRing γ] (p : MvPolynomial β α) (f : α → γ) : MvPolynomial β γ :=
+  XAt (F := α →+* γ) f (fun ψ => MvPolynomial.map ψ p) 0
+noncomputable abbrev MPMvEval2Of {α β γ : Type} [CommRing α] [CommRing γ] (p : MvPolynomial β α) (f : α → γ) (x : β → γ) : γ :=
+  XAt (F := α →+* γ) f (fun ψ => MvPolynomial.eval₂ ψ x p) 0
+abbrev MPMvIsWeightedHomOf {α β γ : Type} [CommRing β] [AddCommMonoid γ] (m : γ) (w : α → γ) (p : MvPolynomial α β) : Prop := MvPolynomial.IsWeightedHomogeneous w p m
+noncomputable abbrev MPMvWeightedHomCompOf {α β γ : Type} [CommRing β] [AddCommMonoid γ] (m : γ) (w : α → γ) (p : MvPolynomial α β) : MvPolynomial α β :=
+  MvPolynomial.weightedHomogeneousComponent w m p
+noncomputable abbrev MPMvWeightedHomSubOf {α β γ : Type} [CommRing β] [AddCommMonoid γ] (m : γ) (w : α → γ) (_ : Set β) : Set (MvPolynomial α β) :=
+  (MvPolynomial.weightedHomogeneousSubmodule β w m : Set (MvPolynomial α β))
+abbrev MPMeroOrderIsOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (n : ℝ) (z : K) (f : K → E) : Prop :=
+  MeromorphicAt f z ∧ ∃ k : ℤ, (k : ℝ) = n ∧ meromorphicOrderAt f z = (k : WithTop ℤ)
+abbrev MPMeroOrderTopOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (z : K) (f : K → E) : Prop := MeromorphicAt f z ∧ meromorphicOrderAt f z = ⊤
+abbrev MPMeroOrderFiniteOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (z : K) : Prop := MeromorphicAt f z ∧ meromorphicOrderAt f z ≠ ⊤
+noncomputable abbrev MPMeroOrderOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (z : K) : ℝ := (((meromorphicOrderAt f z).untopD 0 : ℤ) : ℝ)
+abbrev MPMeroOnPlaneOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) : Prop := MeromorphicOn f Set.univ
+noncomputable abbrev MPProximityOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) (a : WithTop E) (r : ℝ) : ℝ := ValueDistribution.proximity f a r
+noncomputable abbrev MPLogCountingOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) (a : WithTop E) (r : ℝ) : ℝ := ValueDistribution.logCounting f a r
+noncomputable abbrev MPCharacteristicOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℂ → E) (a : WithTop E) (r : ℝ) : ℝ := ValueDistribution.characteristic f a r
+noncomputable abbrev MPStoppedValueOf {ι Ω β : Type} (u : ι → Ω → β) (τ : Ω → ι) (ω : Ω) : β :=
+  haveI : Nonempty ι := ⟨τ ω⟩; MeasureTheory.stoppedValue u (fun ω => (τ ω : WithTop ι)) ω
+noncomputable abbrev MPStoppedProcessOf {ι Ω β : Type} [LinearOrder ι] (u : ι → Ω → β) (τ : Ω → ι) (i : ι) (ω : Ω) : β :=
+  haveI : Nonempty ι := ⟨i⟩; MeasureTheory.stoppedProcess u (fun ω => (τ ω : WithTop ι)) i ω
+noncomputable abbrev MPHittingAfterOf {ι Ω β : Type} [ConditionallyCompleteLinearOrder ι] (u : ι → Ω → β) (s : Set β) (n : ι) (ω : Ω) : WithTop ι :=
+  MeasureTheory.hittingAfter u s n ω
+noncomputable abbrev MPLeastGEOf {ι Ω β : Type} [ConditionallyCompleteLinearOrderBot ι] [Preorder β] (u : ι → Ω → β) (r : β) (ω : Ω) : WithTop ι :=
+  MeasureTheory.leastGE u r ω
+abbrev MPPolarSourceOf (x y : ℝ) : Prop := (x, y) ∈ polarCoord.source
+noncomputable abbrev MPPolarRadiusOf (x y : ℝ) : ℝ := (polarCoord (x, y)).1
+noncomputable abbrev MPPolarAngleOf (x y : ℝ) : ℝ := (polarCoord (x, y)).2
+noncomputable abbrev MPUnivUnitBallOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (x : E) : E := OpenPartialHomeomorph.univUnitBall x
+noncomputable abbrev MPDvrOrderOf {R : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (x : R) : ℝ :=
+  (((IsDiscreteValuationRing.toWithBotNat x).unbotD 0 : ℕ) : ℝ)
+abbrev MPLineGraphAdjOf {V : Type} (f : Sym2 V) (G : SimpleGraph V) (e : Sym2 V) : Prop :=
+  ∃ he : e ∈ G.edgeSet, ∃ hf : f ∈ G.edgeSet, G.lineGraph.Adj ⟨e, he⟩ ⟨f, hf⟩
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

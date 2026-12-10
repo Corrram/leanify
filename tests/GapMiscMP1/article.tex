@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) said with the sorts of batch KN (polynomials in several variables, `WithTop`, unordered pairs): the constant coefficient, expansion, homogeneous and weighted homogeneous components, symmetric polynomials, subspaces of polynomials, zero loci and vanishing ideals, renaming of variables, evaluation in an algebra, the coefficientwise image under a ring homomorphism; the order of a meromorphic function, the functions of Nevanlinna theory, stopped values and first hitting times, polar coordinates, the radial contraction onto the unit ball, the order in a discrete valuation ring, adjacency in a line graph.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Polynomials in several variables and other sorts, batch MP}
+
+\begin{lemma}\label{mvconstcoeff}
+Let $R$ be a commutative ring, let $X$ be a set, let $a\in R$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the constant polynomial of $a$ with variables in $X$, then the constant coefficient of $p$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{mvexpand}
+Let $R$ be a commutative ring, let $X$ be a set, let $a\in R$, let $n\in\mathbb{N}$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the constant polynomial of $a$ with variables in $X$, then the expansion of $p$ with exponent $n$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{mvhomcomp}
+Let $R$ be a commutative ring, let $X$ be a set, let $n\in\mathbb{N}$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Then the homogeneous component of degree $n$ of $p$ is homogeneous of total degree $n$.
+\end{lemma}
+
+\begin{lemma}\label{mvesymm}
+Let $R$ be a commutative ring, let $X$ be a finite set, let $n\in\mathbb{N}$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the elementary symmetric polynomial of degree $n$ in the variables $X$ over $R$, then $p$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{mvpsum}
+Let $R$ be a commutative ring, let $X$ be a finite set, let $n\in\mathbb{N}$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the power sum polynomial of degree $n$ in the variables $X$ over $R$, then $p$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{mvhsymm}
+Let $R$ be a commutative ring, let $X$ be a finite set, let $n\in\mathbb{N}$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the complete homogeneous symmetric polynomial of degree $n$ in the variables $X$ over $R$, then $p$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{mvsymsub}
+Let $R$ be a commutative ring, let $X$ be a set and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ is symmetric, then $p$ lies in the symmetric subalgebra in the variables $X$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{mvidealvars}
+Let $R$ be a commutative ring, let $X$ be a set, let $i\in X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the indeterminate of $i$ over $R$, then $p$ lies in the ideal of the variables $X$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{mvhomsub}
+Let $R$ be a commutative ring, let $X$ be a set, let $n\in\mathbb{N}$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ is homogeneous of total degree $n$, then $p$ lies in the space of homogeneous polynomials of degree $n$ in the variables $X$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{mvrestot}
+Let $R$ be a commutative ring, let $X$ be a set, let $n\in\mathbb{N}$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If the total degree of $p$ is at most $n$, then $p$ lies in the space of polynomials of total degree at most $n$ in the variables $X$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{mvresdeg}
+Let $R$ be a commutative ring, let $X$ be a set, let $n\in\mathbb{N}$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ lies in the space of polynomials of degree at most $n$ in each of the variables $X$ over $R$, then the degree of $p$ in the variable $i$ is at most $n$ for every $i\in X$.
+\end{lemma}
+
+\begin{lemma}\label{mvdegreesle}
+Let $R$ be a commutative ring, let $X$ be a set, let $s$ be a multiset of elements of $X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If the degree multiset of $p$ equals $s$, then $p$ lies in the space of polynomials with degree multiset at most $s$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{mvressupp}
+Let $R$ be a commutative ring, let $X$ be a set, let $p$ be a multivariate polynomial over $R$ with variables in $X$ and let $S$ be the monomial support of $p$. Then $p$ lies in the space of polynomials supported on the multi-indices in $S$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{mvzerolocus}
+Let $K$ be a field, let $X$ be a set, let $A$ be a set of multivariate polynomials over $K$ with variables in $X$, let $x\colon X\to K$ be a map and let $p\in A$. If $x$ lies in the zero locus of $A$, then the value of $p$ at $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{mvvanishing}
+Let $K$ be a field, let $X$ be a set, let $V$ be a set of maps from $X$ to $K$, let $x\in V$ and let $p$ be a multivariate polynomial over $K$ with variables in $X$. If $p$ lies in the vanishing ideal of $V$, then the value of $p$ at $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{mvindicator}
+Let $K$ be a finite field, let $X$ be a finite set, let $x\colon X\to K$ be a map and let $p$ be a multivariate polynomial over $K$ with variables in $X$. If $p$ equals the indicator polynomial of the point $x$, then the value of $p$ at $x$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{polytomv}
+Let $R$ be a commutative ring, let $X$ be a set, let $q$ be a polynomial over $R$, let $i\in X$, let $x\colon X\to R$ be a map and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the multivariate copy of $q$ in the variable $i$, then the value of $p$ at $x$ equals the value of $q$ at $x(i)$.
+\end{lemma}
+
+\begin{lemma}\label{polydegreele}
+Let $R$ be a commutative ring, let $n\in\mathbb{N}$ and let $q$ be a polynomial over $R$. If the degree of $q$ is at most $n$, then $q$ lies in the space of polynomials of degree at most $n$ over $R$.
+\end{lemma}
+
+\end{document}
