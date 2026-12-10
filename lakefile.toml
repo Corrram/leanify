@@ -2889,6 +2889,24 @@ name = "GapSortKS3"
 srcDir = "tests"
 globs = ["GapSortKS3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lebesgue spaces, extended numbers and dimensions, batch KT.
+name = "GapSortKT1"
+srcDir = "tests"
+globs = ["GapSortKT1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lebesgue spaces, extended numbers and dimensions, batch KT.
+name = "GapSortKT2"
+srcDir = "tests"
+globs = ["GapSortKT2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lebesgue spaces, extended numbers and dimensions, batch KT.
+name = "GapSortKT3"
+srcDir = "tests"
+globs = ["GapSortKT3.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

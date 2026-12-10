@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) that the base types `[0,\infty]` and `ℕ∞` and multivariate power series opened: maps in a Lebesgue space and Lebesgue norms, the sequence spaces, extended gauges, spectral radii, densities with values in `[0,\infty]`, Hölder norms, oscillations, separated sets, covering and packing numbers, Krull dimensions, lengths and support dimensions, extended orders of vanishing, generalized eigenspaces of an order in `ℕ∞`, maps of a differentiability class, substitution into a power series and weighted orders.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lebesgue spaces, extended numbers and dimensions, batch KT}
+
+\begin{lemma}\label{lpzero}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, let $E$ be a real normed space, let $p\in[0,\infty]$ and let $f\colon X\to E$ be a map. If $f(x)=0$ for every $x\in X$, then $f$ is in the lebesgue space of exponent $p$ with respect to $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{lpsimple}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, let $E$ be a real normed space, let $p\in[0,\infty]$ and let $f\colon X\to E$ be a map. If $f$ is of a simple class in the lebesgue space of exponent $p$ with respect to $\mu$, then $f$ is in the lebesgue space of exponent $p$ with respect to $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{lpnorm}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, let $E$ be a real normed space, let $p\in[0,\infty]$ and let $f\colon X\to E$ be a map. Suppose that $p\ne 0$ and $f$ is in the lebesgue space of exponent $p$ with respect to $\mu$. Then the lebesgue norm of exponent $p$ of $f$ with respect to $\mu$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{elpnorm}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, let $E$ be a real normed space, let $p\in[0,\infty]$ and let $f\colon X\to E$ be a map. If $p\ne 0$, then the extended lebesgue norm of exponent $p$ of $f$ with respect to $\mu$ is at most $\infty$.
+\end{lemma}
+
+\begin{lemma}\label{elpnormreal}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, let $E$ be a real normed space and let $f\colon X\to E$ be a map. If $f(x)=0$ for every $x\in X$, then the extended lebesgue norm of real exponent $2$ of $f$ with respect to $\mu$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{esssup}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, let $E$ be a real normed space and let $f\colon X\to E$ be a map. If $f(x)=0$ for every $x\in X$, then the essential supremum of the extended norm of $f$ with respect to $\mu$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{memlp}
+Let $X$ be a set, let $E$ be a real normed space, let $p\in[0,\infty]$ and let $f\colon X\to E$ be a map. If $f(x)=0$ for every $x\in X$, then $f$ is in the sequence space of exponent $p$.
+\end{lemma}
+
+\begin{lemma}\label{egauge}
+Let $E$ be a real normed space and let $s\subseteq E$. Then the extended gauge of $s$ at $0$ is at most $\infty$.
+\end{lemma}
+
+\begin{lemma}\label{spectral}
+Let $K$ be a normed field, let $A$ be a normed algebra over $K$ and let $a\in A$. Then the spectral radius of $a$ over $K$ is at most $\infty$.
+\end{lemma}
+
+\begin{lemma}\label{tonnreal}
+Let $a\in[0,\infty]$. If $a<\infty$, then the nonnegative real value of $a$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{ceil}
+Let $a\in[0,\infty]$. Then the extended floor of $a$ is at most the extended ceiling of $a$.
+\end{lemma}
+
+\begin{lemma}\label{separated}
+Let $X$ be a metric space, let $x\in X$ and let $e\in[0,\infty]$. Then $\{x\}$ is separated at scale $e$.
+\end{lemma}
+
+\begin{lemma}\label{levy}
+Let $X$ be a Borel metric space and let $\mu$ be a measure on $X$. Then the lévy-prokhorov distance between $\mu$ and $\mu$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{gauss}
+Let $m,v,x\in\mathbb{R}$. If $v>0$, then the extended gaussian density with mean $m$ and variance $v$ at $x$ is less than $\infty$.
+\end{lemma}
+
+\begin{lemma}\label{expo}
+Let $r,x\in\mathbb{R}$. If $r>0$ and $x<0$, then the extended exponential density with rate $r$ at $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{pareto}
+Let $t,r,x\in\mathbb{R}$. If $t>0$, $r>0$ and $x<t$, then the extended pareto density with scale $t$ and shape $r$ at $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{holder}
+Let $X$ and $Y$ be metric spaces, let $y\in Y$ and let $f\colon X\to Y$ be a map. If $f(x)=y$ for every $x\in X$, then the extended hölder norm of exponent $1$ of $f$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{conj}
+Let $p\in[0,\infty]$. If $p=2$, then the conjugate exponent of $p$ equals $2$.
+\end{lemma}
+
+\begin{lemma}\label{osc}
+Let $X$ be a topological space, let $Y$ be a metric space, let $y\in Y$ and let $f\colon X\to Y$ be a map. If $f(x)=y$ for every $x\in X$, then the oscillation of $f$ at $x$ equals $0$ for every $x\in X$.
+\end{lemma}
+
+\begin{lemma}\label{truncate}
+Let $t,x\in[0,\infty]$. If $t<\infty$, then the real truncation at $t$ of $x$ is at least $0$.
+\end{lemma}
+
+\end{document}

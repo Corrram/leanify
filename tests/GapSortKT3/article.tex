@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) that the base types `[0,\infty]` and `ℕ∞` and multivariate power series opened: maps in a Lebesgue space and Lebesgue norms, the sequence spaces, extended gauges, spectral radii, densities with values in `[0,\infty]`, Hölder norms, oscillations, separated sets, covering and packing numbers, Krull dimensions, lengths and support dimensions, extended orders of vanishing, generalized eigenspaces of an order in `ℕ∞`, maps of a differentiability class, substitution into a power series and weighted orders.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lebesgue spaces, extended numbers and dimensions, batch KT}
+
+\begin{lemma}\label{mlconv}
+Let $G$ be a Borel topological group, let $\mu$ be a measure on $G$ and let $f\colon G\to[0,\infty]$ and $g\colon G\to[0,\infty]$ be maps. Then the extended multiplicative convolution of $f$ and $g$ with respect to $\mu$ equals the extended multiplicative convolution of $f$ and $g$ with respect to $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{unif}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$, let $A\subseteq X$ and let $x\in X$. Suppose that the measure of $A$ under $\mu$ is greater than $0$ and that the measure of $A$ under $\mu$ is less than $\infty$. Then the extended uniform density of $A$ under $\mu$ at $x$ is at most the extended uniform density of $A$ under $\mu$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{cauchy}
+Let $m,g,x\in\mathbb{R}$. If $g>0$, then the extended cauchy density with location $m$ and scale $g$ at $x$ is at most the extended cauchy density with location $m$ and scale $g$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{gamma}
+Let $a,r,x\in\mathbb{R}$. If $a>0$ and $r>0$, then the extended gamma density with shape $a$ and rate $r$ at $x$ is at most the extended gamma density with shape $a$ and rate $r$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{beta}
+Let $a,c,x\in\mathbb{R}$. If $a>0$ and $c>0$, then the extended beta density with parameters $a$ and $c$ at $x$ is at most the extended beta density with parameters $a$ and $c$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{erank}
+Let $R$ be a ring, let $n\in\mathbb{N}$ and let $A$ be an $n\times n$ matrix over $R$. Then the extended rank of $A$ is at most the extended rank of $A$.
+\end{lemma}
+
+\begin{lemma}\label{extcover}
+Let $X$ be a metric space and let $A\subseteq X$. Then the external covering number of $A$ at scale $1$ is at most the covering number of $A$ at scale $1$.
+\end{lemma}
+
+\begin{lemma}\label{unifeig}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $c\in R$, let $k$ be an extended natural number and let $T\colon M\to M$ be a map. If $T$ is with uniform generalized eigenvalue $c$ of order $k$, then $T$ is with uniform generalized eigenvalue $c$ of order $k$.
+\end{lemma}
+
+\begin{lemma}\label{eigrange}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $c\in R$, let $k$ be an extended natural number and let $T\colon M\to M$ be a map. Then the generalized eigenrange of order $k$ of $T$ for $c$ equals the generalized eigenrange of order $k$ of $T$ for $c$.
+\end{lemma}
+
+\begin{lemma}\label{ringord}
+Let $R$ be a ring and let $x\in R$. Then the ring-theoretic order of vanishing of $x$ is at most the ring-theoretic order of vanishing of $x$.
+\end{lemma}
+
+\begin{lemma}\label{addminorder}
+Let $G$ be an additive monoid. Then the minimal additive order of $G$ is at most the minimal additive order of $G$.
+\end{lemma}
+
+\begin{lemma}\label{covexp}
+Let $X$ be a metric space, let $A\subseteq X$, let $d\in[0,\infty]$ and let $C\in\mathbb{R}$. If $A$ is of covering exponent $d$ with constant $C$, then $A$ is of covering exponent $d$ with constant $C$.
+\end{lemma}
+
+\end{document}

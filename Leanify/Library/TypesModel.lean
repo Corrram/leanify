@@ -615,6 +615,32 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.Analysis.Convex.EGauge
+import Mathlib.Analysis.Normed.Algebra.Spectrum
+import Mathlib.Algebra.Order.Floor.Extended
+import Mathlib.Analysis.LConvolution
+import Mathlib.Probability.Distributions.Gaussian.Real
+import Mathlib.Probability.Distributions.Cauchy
+import Mathlib.Probability.Distributions.Exponential
+import Mathlib.Probability.Distributions.Gamma
+import Mathlib.Analysis.MeanInequalitiesPow
+import Mathlib.Topology.MetricSpace.CoveringExponent
+import Mathlib.Topology.Instances.ENNReal.Lemmas
+import Mathlib.Analysis.Oscillation
+import Mathlib.RingTheory.Length
+import Mathlib.RingTheory.KrullDimension.Module
+import Mathlib.Topology.KrullDimension
+import Mathlib.RingTheory.OrderOfVanishing.Basic
+import Mathlib.Topology.MetricSpace.CoveringNumbers
+import Mathlib.Order.Height
+import Mathlib.GroupTheory.Order.Min
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Data.Set.Card
 import Mathlib.Combinatorics.SimpleGraph.Metric
 import Mathlib.Combinatorics.SimpleGraph.Girth
@@ -7043,7 +7069,7 @@ noncomputable abbrev KSENNAddOf (a b : ENNReal) : ENNReal := a + b
 noncomputable abbrev KSENNMulOf (a b : ENNReal) : ENNReal := a * b
 noncomputable abbrev KSENNLeOf (a b : ENNReal) : Prop := a ≤ b
 noncomputable abbrev KSENNLtOf (a b : ENNReal) : Prop := a < b
-noncomputable abbrev KSENNPowOf (a : ENNReal) (n : ℝ) : ENNReal := a ^ ⌊n⌋₊
+noncomputable abbrev KSENNPowOf (a : ENNReal) (n : ℝ) : ENNReal := ENNReal.rpow a n
 noncomputable abbrev KSENNTopOf : ENNReal := ⊤
 noncomputable abbrev KSENNToRealOf (a : ENNReal) : ℝ := a.toReal
 noncomputable abbrev KSENNHolderConjOf (q p : ENNReal) : Prop := p.HolderConjugate q
@@ -7086,6 +7112,74 @@ noncomputable abbrev KSGraphEccentOf {α : Type} (G : SimpleGraph α) (v : α) :
 noncomputable abbrev KSGraphRadiusOf {α : Type} (G : SimpleGraph α) : ℕ∞ := G.radius
 noncomputable abbrev KSGraphEGirthOf {α : Type} (G : SimpleGraph α) : ℕ∞ := G.egirth
 noncomputable abbrev KSGraphVertexCoverNumOf {α : Type} (G : SimpleGraph α) : ℕ∞ := G.vertexCoverNum
+abbrev KTNontrivialOf {α : Type} (_ : Set α) : Prop := Nontrivial α
+abbrev KTNonemptyOf {α : Type} (_ : Set α) : Prop := Nonempty α
+/-- `f` has a class in `L^p(μ)` (Mathlib `MeasureTheory.Lp E p μ`, as a set of classes of maps up to almost everywhere equality). -/
+abbrev KTMemLpSpaceOf {α β : Type} [MeasurableSpace α] [NormedAddCommGroup β] (p : ENNReal) (μ : MeasureTheory.Measure α) (f : α → β) : Prop :=
+  ∃ h : MeasureTheory.AEStronglyMeasurable f μ, MeasureTheory.AEEqFun.mk f h ∈ MeasureTheory.Lp β p μ
+abbrev KTMemLpSimpleOf {α β : Type} [MeasurableSpace α] [NormedAddCommGroup β] (p : ENNReal) (μ : MeasureTheory.Measure α) (f : α → β) : Prop :=
+  ∃ h : MeasureTheory.AEStronglyMeasurable f μ, ∃ hm : MeasureTheory.AEEqFun.mk f h ∈ MeasureTheory.Lp β p μ,
+    (⟨_, hm⟩ : MeasureTheory.Lp β p μ) ∈ MeasureTheory.Lp.simpleFunc β p μ
+abbrev KTLpNormDomOf {α β : Type} [MeasurableSpace α] [NormedAddCommGroup β] (p : ENNReal) (f : α → β) (μ : MeasureTheory.Measure α) : Prop := p ≠ 0 ∧ KTMemLpSpaceOf p μ f
+noncomputable abbrev KTLpNormOf {α β : Type} [MeasurableSpace α] [NormedAddCommGroup β] (p : ENNReal) (f : α → β) (μ : MeasureTheory.Measure α) : ℝ := MeasureTheory.lpNorm f p μ
+noncomputable abbrev KTELpNormOf {α β : Type} [MeasurableSpace α] [NormedAddCommGroup β] (p : ENNReal) (f : α → β) (μ : MeasureTheory.Measure α) : ENNReal := MeasureTheory.eLpNorm f p μ
+noncomputable abbrev KTELpNormRealOf {α β : Type} [MeasurableSpace α] [NormedAddCommGroup β] (q : ℝ) (f : α → β) (μ : MeasureTheory.Measure α) : ENNReal := MeasureTheory.eLpNorm' f q μ
+noncomputable abbrev KTELpNormEssSupOf {α β : Type} [MeasurableSpace α] [NormedAddCommGroup β] (f : α → β) (μ : MeasureTheory.Measure α) : ENNReal := MeasureTheory.eLpNormEssSup f μ
+abbrev KTMemlpOf {α β : Type} [NormedAddCommGroup β] (p : ENNReal) (f : α → β) : Prop := Memℓp f p
+noncomputable abbrev KTEGaugeOf {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) (x : α) : ENNReal := egauge ℝ s x
+noncomputable abbrev KTSpectralRadiusOf {α β : Type} [NormedField β] [NormedRing α] [NormedAlgebra β α] (a : α) (_ : Set β) : ENNReal := spectralRadius β a
+noncomputable abbrev KTENNToNNRealOf (a : ENNReal) : ℝ := (a.toNNReal : ℝ)
+noncomputable abbrev KTENatCeilOf (a : ENNReal) : ℕ∞ := ENat.ceil a
+noncomputable abbrev KTENatFloorOf (a : ENNReal) : ℕ∞ := ENat.floor a
+abbrev KTIsSeparatedOf {α : Type} [MetricSpace α] (ε : ENNReal) (s : Set α) : Prop := Metric.IsSeparated ε s
+noncomputable abbrev KTLevyProkhorovOf {α : Type} [MetricSpace α] [MeasurableSpace α] (μ ν : MeasureTheory.Measure α) : ENNReal := MeasureTheory.levyProkhorovEDist μ ν
+noncomputable abbrev KTLConvolutionOf {α : Type} [MeasurableSpace α] [AddCommGroup α] (f g : α → ENNReal) (μ : MeasureTheory.Measure α) : α → ENNReal := MeasureTheory.lconvolution f g μ
+noncomputable abbrev KTMLConvolutionOf {α : Type} [MeasurableSpace α] [Group α] (f g : α → ENNReal) (μ : MeasureTheory.Measure α) : α → ENNReal := MeasureTheory.mlconvolution f g μ
+noncomputable abbrev KTGaussianPDFOf (m v x : ℝ) : ENNReal := ProbabilityTheory.gaussianPDF m v.toNNReal x
+noncomputable abbrev KTCauchyPDFOf (m g x : ℝ) : ENNReal := ProbabilityTheory.cauchyPDF m g.toNNReal x
+noncomputable abbrev KTExponentialPDFOf (r x : ℝ) : ENNReal := ProbabilityTheory.exponentialPDF r x
+noncomputable abbrev KTGammaPDFOf (a r x : ℝ) : ENNReal := ProbabilityTheory.gammaPDF a r x
+noncomputable abbrev KTBetaPDFOf (a c x : ℝ) : ENNReal := ProbabilityTheory.betaPDF a c x
+noncomputable abbrev KTParetoPDFOf (t r x : ℝ) : ENNReal := ProbabilityTheory.paretoPDF t r x
+abbrev KTPosFiniteMeasureOf {α : Type} [MeasurableSpace α] (s : Set α) (μ : MeasureTheory.Measure α) : Prop := μ s ≠ 0 ∧ μ s ≠ ⊤
+noncomputable abbrev KTUniformPDFOf {α : Type} [MeasurableSpace α] (s : Set α) (μ : MeasureTheory.Measure α) (x : α) : ENNReal := MeasureTheory.pdf.uniformPDF s x μ
+noncomputable abbrev KTEHolderNormOf {α β : Type} [MetricSpace α] [MetricSpace β] (r : ℝ) (f : α → β) : ENNReal := eHolderNorm r.toNNReal f
+noncomputable abbrev KTMkMetricOf {α : Type} [MetricSpace α] [MeasurableSpace α] [BorelSpace α] (m : ENNReal → ENNReal) : MeasureTheory.Measure α := MeasureTheory.Measure.mkMetric m
+noncomputable abbrev KTLpAddConstOf (p : ENNReal) : ENNReal := ENNReal.LpAddConst p
+abbrev KTHasCoveringExponentOf {α : Type} [MetricSpace α] (d : ENNReal) (C : ℝ) (A : Set α) : Prop := Metric.HasCoveringExponent A d C
+noncomputable abbrev KTTruncateToRealOf (t x : ENNReal) : ℝ := ENNReal.truncateToReal t x
+noncomputable abbrev KTOscillationOf {α β : Type} [TopologicalSpace α] [MetricSpace β] (f : α → β) (x : α) : ENNReal := oscillation f x
+noncomputable abbrev KTOscillationWithinOf {α β : Type} [TopologicalSpace α] [MetricSpace β] (f : α → β) (D : Set α) (x : α) : ENNReal := oscillationWithin f D x
+noncomputable abbrev KTConjExponentOf (p : ENNReal) : ENNReal := p.conjExponent
+noncomputable abbrev KTRingKrullDimOf {α : Type} [CommRing α] (_ : Set α) : ℕ∞ := (ringKrullDim α).unbotD 0
+noncomputable abbrev KTOrderKrullDimOf {α : Type} [Preorder α] (_ : Set α) : ℕ∞ := (Order.krullDim α).unbotD 0
+noncomputable abbrev KTTopKrullDimOf {α : Type} [TopologicalSpace α] (_ : Set α) : ℕ∞ := (topologicalKrullDim α).unbotD 0
+noncomputable abbrev KTModuleLengthOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (_ : Set α) : ℕ∞ := Module.length β α
+noncomputable abbrev KTSupportDimOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (_ : Set α) : ℕ∞ := (Module.supportDim β α).unbotD 0
+abbrev KTAnalyticAtOf {α β : Type} [NontriviallyNormedField α] [NormedAddCommGroup β] [NormedSpace α β] (f : α → β) (z : α) : Prop := AnalyticAt α f z
+noncomputable abbrev KTAnalyticOrderAtOf {α β : Type} [NontriviallyNormedField α] [NormedAddCommGroup β] [NormedSpace α β] (f : α → β) (z : α) : ℕ∞ := analyticOrderAt f z
+noncomputable abbrev KTRingOrdOf {α : Type} [Ring α] (x : α) : ℕ∞ := Ring.ord α x
+noncomputable abbrev KTGenEigenspaceOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (k : ℕ∞) (f : M → M) (μ : R) : Set M :=
+  XAt (F := Module.End R M) f (fun ψ => (ψ.genEigenspace μ k : Set M)) ∅
+noncomputable abbrev KTGenEigenrangeOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (k : ℕ∞) (f : M → M) (μ : R) : Set M :=
+  XAt (F := Module.End R M) f (fun ψ => (ψ.genEigenrange μ k : Set M)) ∅
+abbrev KTHasUnifEigenvalueOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (k : ℕ∞) (μ : R) (f : M → M) : Prop :=
+  XAt (F := Module.End R M) f (fun ψ => ψ.HasUnifEigenvalue μ k) False
+noncomputable abbrev KTCoveringNumberOf {α : Type} [MetricSpace α] (A : Set α) (ε : ℝ) : ℕ∞ := Metric.coveringNumber ε.toNNReal A
+noncomputable abbrev KTExtCoveringNumberOf {α : Type} [MetricSpace α] (A : Set α) (ε : ℝ) : ℕ∞ := Metric.externalCoveringNumber ε.toNNReal A
+noncomputable abbrev KTPackingNumberOf {α : Type} [MetricSpace α] (A : Set α) (ε : ℝ) : ℕ∞ := Metric.packingNumber ε.toNNReal A
+noncomputable abbrev KTChainHeightOf {α : Type} (s : Set α) (r : α → α → Prop) : ℕ∞ := s.chainHeight r
+noncomputable abbrev KTMinOrderOf {α : Type} [Monoid α] (_ : Set α) : ℕ∞ := Monoid.minOrder α
+noncomputable abbrev KTAddMinOrderOf {α : Type} [AddMonoid α] (_ : Set α) : ℕ∞ := AddMonoid.minOrder α
+noncomputable abbrev KTGraphBallOf {α : Type} (r : ℕ∞) (v : α) (G : SimpleGraph α) : Set α := G.ball v r
+noncomputable abbrev KTMatrixERankOf {α β : Type} [Ring α] (A : Matrix β β α) : ℕ∞ := A.eRank
+abbrev KTContDiffAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (n : ℕ∞) (x : E) (f : E → F) : Prop := ContDiffAt K (n : WithTop ℕ∞) f x
+abbrev KTContDiffWithinAtOf (E F K : Type) [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] [NormedAddCommGroup F] [NormedSpace K F] (n : ℕ∞) (s : Set E) (x : E) (f : E → F) : Prop := ContDiffWithinAt K (n : WithTop ℕ∞) f s x
+noncomputable abbrev KTPSSubstOf {α β : Type} [CommRing α] (a : MvPowerSeries β α) (f : PowerSeries α) : MvPowerSeries β α := PowerSeries.subst a f
+noncomputable abbrev KTMvPSWeightedOrderOf {α β : Type} [Ring α] (f : MvPowerSeries β α) (w : β → ℝ) : ℕ∞ := MvPowerSeries.weightedOrder (fun i => ⌊w i⌋₊) f
+abbrev KTIsRingEndOf {α : Type} [CommRing α] (φ : α → α) : Prop := ∃ g : α →+* α, ⇑g = φ
+noncomputable abbrev KTMvPSMapOf {α β : Type} [CommRing α] (φ : α → α) (f : MvPowerSeries β α) : MvPowerSeries β α := by
+  classical exact if h : ∃ g : α →+* α, ⇑g = φ then MvPowerSeries.map (Classical.choose h) f else f
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
