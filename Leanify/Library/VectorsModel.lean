@@ -55,6 +55,17 @@ def le (x y : Vec) : Prop := ∀ i : ℕ, i < max x.1 y.1 → atAs x i ≤ atAs 
 /-- `x < y` in every coordinate. -/
 def lt (x y : Vec) : Prop := ∀ i : ℕ, i < max x.1 y.1 → atAs x i < atAs y i
 
+/-- The vectors as the disjoint union of the spaces `ℝⁿ`, each with the topology of its norm
+(the product topology of `Fin n → ℝ`): a set of vectors of one dimension is open, closed or
+compact as a set of `ℝⁿ`. -/
+instance : TopologicalSpace Vec := inferInstanceAs (TopologicalSpace (Σ n : ℕ, Fin n → ℝ))
+
+def SetOpen (s : Vec → Prop) : Prop := IsOpen {x | s x}
+def SetClosed (s : Vec → Prop) : Prop := IsClosed {x | s x}
+def SetCompact (s : Vec → Prop) : Prop := IsCompact {x | s x}
+def SetFinite (s : Vec → Prop) : Prop := Set.Finite {x | s x}
+def SetCountable (s : Vec → Prop) : Prop := Set.Countable {x | s x}
+
 end
 
 end Leanify.Vectors

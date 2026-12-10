@@ -275,6 +275,15 @@ srcDir = "tests"
 globs = ["Relations.+"]
 
 [[lean_lib]]
+# Notions that an article defines, used at concrete instances: the variables of the result
+# of a definition read from the object (`halving` of a map of R^9, `short` of a map of a
+# metric space Y), existence with `with` in a condition, a formula and a clause with its
+# binders, subsets of R^n (no proofs: the statements are compiled and stated).
+name = "NotionInstances"
+srcDir = "tests"
+globs = ["NotionInstances.+"]
+
+[[lean_lib]]
 # Notions of the running text and the adjectives of the unit-square field, with the
 # model that the vocabulary names (no proofs: the statements are compiled and stated).
 name = "Notions"

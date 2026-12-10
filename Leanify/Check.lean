@@ -234,6 +234,19 @@ def failedMessage (e : Err) : String :=
       let noun := String.intercalate " " (h.map Codes.toString)
       s!"unknown noun: {d}: the field {f} of the vocabulary has the noun \"{noun}\" (\\usepackage[vocab={f}]\{leanify})"
     | none => errMessage e
+  else if e.code == E.type && d.startsWith "\"" && (d.splitOn "\" with the complement $").length == 2 then
+    -- (a noun with a complement of another kind, `a subset of $\mathbb{R}$` where the noun
+    -- is one of the subsets of a type that a sentence binds: a field of the vocabulary that
+    -- has the noun for a set of numbers is named)
+    let noun := ((d.drop 1).takeWhile (· != '"')).toString
+    let ws := (noun.splitOn " ").map Codes.ofString
+    let numbers := (d.splitOn ": a set of numbers where").length == 2
+    let field := if !numbers then none else Fields.all.findSome? fun (f, V) =>
+      if V.nouns.any (fun n => (n.sing.filterMap fun i => match i with | .w w => some w | _ => none) == ws &&
+          (n.arg.map (·.2.1)) == some (.fn .real .prop)) then some f else none
+    match field with
+    | some f => s!"type mismatch: {d}; the field {f} of the vocabulary has \"{noun}\" of a set of numbers (\\usepackage[vocab={f}]\{leanify})"
+    | none => errMessage e
   else if e.code == E.ambiguous then
     s!"{d}; say which is meant in the text (By a … we mean …)"
   else if e.code == E.finding || e.code == E.nounWords then d

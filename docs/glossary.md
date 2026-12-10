@@ -1291,6 +1291,7 @@ except a notion whose meanings take arguments of different types, which the type
 | --- | --- | --- |
 | vector | $\mathrm{Vec}$ | a real vector of some dimension (Mathlib `Fin n → ℝ`) |
 | unit vector | $\mathrm{Vec}$ | of norm 1 |
+| subset | $\mathrm{Vec}$ → Prop | a set of vectors inside another: `a subset $E$ of $\mathbb{R}^n$` (a set of vectors `Σ n, Fin n → ℝ`, each of its dimension) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -1301,6 +1302,16 @@ except a notion whose meanings take arguments of different types, which the type
 | of dimension $x$ | $\mathrm{Vec}$ | in `ℝⁿ` |
 | orthogonal to $x$ | $\mathrm{Vec}$ | of the same dimension, with inner product 0 |
 | parallel to $x$ | $\mathrm{Vec}$ | of the same dimension, one a multiple of the other |
+| open | $\mathrm{Vec}$ → Prop | of a set of vectors: open in `ℝⁿ` for each `n` (Mathlib `IsOpen`) |
+| closed | $\mathrm{Vec}$ → Prop | of a set of vectors: closed in `ℝⁿ` for each `n` (Mathlib `IsClosed`) |
+| compact | $\mathrm{Vec}$ → Prop | of a set of vectors: compact, so of finitely many dimensions (Mathlib `IsCompact`) |
+| bounded | $\mathrm{Vec}$ → Prop | of a set of vectors: a bound on the norms of its vectors |
+| finite | $\mathrm{Vec}$ → Prop | of a set of vectors (Mathlib `Set.Finite`) |
+| infinite | $\mathrm{Vec}$ → Prop | of a set of vectors (Mathlib `Set.Infinite`) |
+| countable | $\mathrm{Vec}$ → Prop | of a set of vectors: finite or countably infinite (Mathlib `Set.Countable`) |
+| uncountable | $\mathrm{Vec}$ → Prop | of a set of vectors: not countable |
+| nonempty | $\mathrm{Vec}$ → Prop | of a set of vectors: with an element (Mathlib `Set.Nonempty`) |
+| empty | $\mathrm{Vec}$ → Prop | of a set of vectors: `∅` |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -9755,6 +9766,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | --- | --- | --- |
 | vector | $\mathrm{Vec}$ | a real vector of some dimension (Mathlib `Fin n → ℝ`) |
 | unit vector | $\mathrm{Vec}$ | of norm 1 |
+| subset | $\mathrm{Vec}$ → Prop | a set of vectors inside another: `a subset $E$ of $\mathbb{R}^n$` (a set of vectors `Σ n, Fin n → ℝ`, each of its dimension) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -9765,6 +9777,16 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | of dimension $x$ | $\mathrm{Vec}$ | in `ℝⁿ` |
 | orthogonal to $x$ | $\mathrm{Vec}$ | of the same dimension, with inner product 0 |
 | parallel to $x$ | $\mathrm{Vec}$ | of the same dimension, one a multiple of the other |
+| open | $\mathrm{Vec}$ → Prop | of a set of vectors: open in `ℝⁿ` for each `n` (Mathlib `IsOpen`) |
+| closed | $\mathrm{Vec}$ → Prop | of a set of vectors: closed in `ℝⁿ` for each `n` (Mathlib `IsClosed`) |
+| compact | $\mathrm{Vec}$ → Prop | of a set of vectors: compact, so of finitely many dimensions (Mathlib `IsCompact`) |
+| bounded | $\mathrm{Vec}$ → Prop | of a set of vectors: a bound on the norms of its vectors |
+| finite | $\mathrm{Vec}$ → Prop | of a set of vectors (Mathlib `Set.Finite`) |
+| infinite | $\mathrm{Vec}$ → Prop | of a set of vectors (Mathlib `Set.Infinite`) |
+| countable | $\mathrm{Vec}$ → Prop | of a set of vectors: finite or countably infinite (Mathlib `Set.Countable`) |
+| uncountable | $\mathrm{Vec}$ → Prop | of a set of vectors: not countable |
+| nonempty | $\mathrm{Vec}$ → Prop | of a set of vectors: with an element (Mathlib `Set.Nonempty`) |
+| empty | $\mathrm{Vec}$ → Prop | of a set of vectors: `∅` |
 | majorized by $x$ | $\mathrm{Vec}$ | `∑_{i≤k} x_{[i]} ≤ ∑_{i≤k} y_{[i]}` for every `k`, with equality for `k = n` |
 | weakly submajorized by $x$ | $\mathrm{Vec}$ | `∑_{i≤k} x_{[i]} ≤ ∑_{i≤k} y_{[i]}` for every `k` |
 | weakly supermajorized by $x$ | $\mathrm{Vec}$ | `∑_{i≤k} x_{(i)} ≥ ∑_{i≤k} y_{(i)}` for every `k`, the smallest coordinates |
@@ -10824,6 +10846,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | --- | --- | --- |
 | vector | $\mathrm{Vec}$ | a real vector of some dimension (Mathlib `Fin n → ℝ`) |
 | unit vector | $\mathrm{Vec}$ | of norm 1 |
+| subset | $\mathrm{Vec}$ → Prop | a set of vectors inside another: `a subset $E$ of $\mathbb{R}^n$` (a set of vectors `Σ n, Fin n → ℝ`, each of its dimension) |
 | matrix | $\mathrm{Mat}$ | a real `m × n` matrix, `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
 | real matrix | $\mathrm{Mat}$ | `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
 | square matrix | $\mathrm{Mat}$ | an `n × n` matrix, `n ≥ 1` |
@@ -10852,6 +10875,16 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | of dimension $x$ | $\mathrm{Vec}$ | in `ℝⁿ` |
 | orthogonal to $x$ | $\mathrm{Vec}$ | of the same dimension, with inner product 0 |
 | parallel to $x$ | $\mathrm{Vec}$ | of the same dimension, one a multiple of the other |
+| open | $\mathrm{Vec}$ → Prop | of a set of vectors: open in `ℝⁿ` for each `n` (Mathlib `IsOpen`) |
+| closed | $\mathrm{Vec}$ → Prop | of a set of vectors: closed in `ℝⁿ` for each `n` (Mathlib `IsClosed`) |
+| compact | $\mathrm{Vec}$ → Prop | of a set of vectors: compact, so of finitely many dimensions (Mathlib `IsCompact`) |
+| bounded | $\mathrm{Vec}$ → Prop | of a set of vectors: a bound on the norms of its vectors |
+| finite | $\mathrm{Vec}$ → Prop | of a set of vectors (Mathlib `Set.Finite`) |
+| infinite | $\mathrm{Vec}$ → Prop | of a set of vectors (Mathlib `Set.Infinite`) |
+| countable | $\mathrm{Vec}$ → Prop | of a set of vectors: finite or countably infinite (Mathlib `Set.Countable`) |
+| uncountable | $\mathrm{Vec}$ → Prop | of a set of vectors: not countable |
+| nonempty | $\mathrm{Vec}$ → Prop | of a set of vectors: with an element (Mathlib `Set.Nonempty`) |
+| empty | $\mathrm{Vec}$ → Prop | of a set of vectors: `∅` |
 | square | $\mathrm{Mat}$ | `n × n` |
 | real | $\mathrm{Mat}$ | a matrix of real numbers (every matrix is) |
 | symmetric | $\mathrm{Mat}$ | `Aᵀ = A` (Mathlib `Matrix.IsSymm`) |
@@ -11057,6 +11090,7 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | --- | --- | --- |
 | vector | $\mathrm{Vec}$ | a real vector of some dimension (Mathlib `Fin n → ℝ`) |
 | unit vector | $\mathrm{Vec}$ | of norm 1 |
+| subset | $\mathrm{Vec}$ → Prop | a set of vectors inside another: `a subset $E$ of $\mathbb{R}^n$` (a set of vectors `Σ n, Fin n → ℝ`, each of its dimension) |
 | matrix | $\mathrm{Mat}$ | a real `m × n` matrix, `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
 | real matrix | $\mathrm{Mat}$ | `m, n ≥ 1` (Mathlib `Matrix (Fin m) (Fin n) ℝ`) |
 | square matrix | $\mathrm{Mat}$ | an `n × n` matrix, `n ≥ 1` |
@@ -11073,6 +11107,16 @@ The other types with such classes, as the codomain of a map of a type that a sen
 | of dimension $x$ | $\mathrm{Vec}$ | in `ℝⁿ` |
 | orthogonal to $x$ | $\mathrm{Vec}$ | of the same dimension, with inner product 0 |
 | parallel to $x$ | $\mathrm{Vec}$ | of the same dimension, one a multiple of the other |
+| open | $\mathrm{Vec}$ → Prop | of a set of vectors: open in `ℝⁿ` for each `n` (Mathlib `IsOpen`) |
+| closed | $\mathrm{Vec}$ → Prop | of a set of vectors: closed in `ℝⁿ` for each `n` (Mathlib `IsClosed`) |
+| compact | $\mathrm{Vec}$ → Prop | of a set of vectors: compact, so of finitely many dimensions (Mathlib `IsCompact`) |
+| bounded | $\mathrm{Vec}$ → Prop | of a set of vectors: a bound on the norms of its vectors |
+| finite | $\mathrm{Vec}$ → Prop | of a set of vectors (Mathlib `Set.Finite`) |
+| infinite | $\mathrm{Vec}$ → Prop | of a set of vectors (Mathlib `Set.Infinite`) |
+| countable | $\mathrm{Vec}$ → Prop | of a set of vectors: finite or countably infinite (Mathlib `Set.Countable`) |
+| uncountable | $\mathrm{Vec}$ → Prop | of a set of vectors: not countable |
+| nonempty | $\mathrm{Vec}$ → Prop | of a set of vectors: with an element (Mathlib `Set.Nonempty`) |
+| empty | $\mathrm{Vec}$ → Prop | of a set of vectors: `∅` |
 | square | $\mathrm{Mat}$ | `n × n` |
 | real | $\mathrm{Mat}$ | a matrix of real numbers (every matrix is) |
 | symmetric | $\mathrm{Mat}$ | `Aᵀ = A` (Mathlib `Matrix.IsSymm`) |

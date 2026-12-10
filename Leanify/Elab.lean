@@ -351,6 +351,14 @@ structure St where
   /-- Definitions made under binders whose symbol does not show their variables
   (`z_-(x)` under `For $b\in B$`): the variables, supplied from the scope at each use. -/
   implicits : List (Nat × List Codes) := []
+  /-- The shape of the subject of a notion with such variables (`implicits`): its signature
+  as written (`f\colon\mathbb{R}^n\to\mathbb{R}^n`, an `MT.sig`), or the complement of its
+  noun (`X` of `a subset $A$ of $X$`). Where the word is said of an object with a shape of
+  the same form, the variables are read from it (`Doc.notionParams`). -/
+  notionShapes : List (Nat × MT) := []
+  /-- The signatures with which noun phrases bound maps (`a map $g\colon Y\to Y$`): the
+  environment, the map's name, the domain and the codomain as written (`Doc.objShape`). -/
+  objSigs : List (Nat × Codes × MT × MT) := []
   /-- The parameters of a definition made among the variables of a result or proof
   (implicit ones, then its arguments), with their domains: the hypotheses in force that
   speak about them become part of the domain of the last (`Compile.defsUnderHyps`). -/
@@ -5959,6 +5967,21 @@ where
   supTerm : Nat → Scope → PF → MT → MT → M (Tm × Ty)
     | 0, _, _, _, _ => fail E.unsupported
     | f + 1, sc, pf, b, e => do
+      -- `\mathbb{R}^n` as a set with the field `vectors` (`a subset $E$ of $\mathbb{R}^9$`):
+      -- the vectors of dimension `n` (`the set of vectors in $\mathbb{R}^n$`)
+      if let .id r := b then
+        let dimLike : Bool := match e with
+          | .id _ | .num _ | .add _ _ | .minus _ _ => true
+          | _ => false
+        if r == w!"\\mathbb{R}" && dimLike then
+          let rn := (← get).vocab.notions.find? fun n =>
+            (n.name.filterMap fun p => match p with | .w w => some w | _ => none) == [w!"set", w!"of", w!"vectors", w!"in"]
+          if let some n := rn then
+            if let .fn .real st := n.ty then
+              let st0 ← get
+              match ← tryCatch (some <$> term f sc none e) (fun _ => pure none) with
+              | some (et, .real) => return (.app n.value et, st)
+              | _ => set st0
       -- `C^{\mathrm{op}}`, `X^{\mathrm{op}}`, `f^{\mathrm{op}}`, `F^{\mathrm{op}}`: the opposite
       -- category, and its objects, morphisms and functors (`oppositeTerm`)
       if isOpSup e then

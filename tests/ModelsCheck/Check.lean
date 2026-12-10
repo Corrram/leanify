@@ -519,6 +519,11 @@ example : ((Leanify.Vectors.Vec) → ((Leanify.Vectors.Vec) → Prop)) := Leanif
 example : ((Leanify.Vectors.Vec) → ((Leanify.Vectors.Vec) → Prop)) := Leanify.Vectors.le
 example : ((Leanify.Vectors.Vec) → ((Leanify.Vectors.Vec) → Prop)) := Leanify.Vectors.lt
 example : ((Leanify.Vectors.Vec) → ((Leanify.Vectors.Vec) → Prop)) := Leanify.Vectors.Comparable
+example : (((Leanify.Vectors.Vec) → Prop) → Prop) := Leanify.Vectors.SetOpen
+example : (((Leanify.Vectors.Vec) → Prop) → Prop) := Leanify.Vectors.SetClosed
+example : (((Leanify.Vectors.Vec) → Prop) → Prop) := Leanify.Vectors.SetCompact
+example : (((Leanify.Vectors.Vec) → Prop) → Prop) := Leanify.Vectors.SetFinite
+example : (((Leanify.Vectors.Vec) → Prop) → Prop) := Leanify.Vectors.SetCountable
 
 /-! ## `geometry` -/
 

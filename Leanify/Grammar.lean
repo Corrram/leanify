@@ -4945,6 +4945,19 @@ def thereIsWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : List 
   let b := match bs with
     | [] => b0
     | bs => Bind.many (b0 :: bs)
+  -- `there is a real number $r$ with $0<r<1$ such that CLAUSE`, `there is $C>0$ with $C<1$
+  -- such that …`: a condition on the constants before `such that`
+  let (b, r1) : Bind × List Chunk := match kw [w!"with"] r1 with
+    | some _ => match withConds r1 with
+      | some (φ, r') =>
+        if (followingProperty r' <|> kw [w!"such", w!"that"] r').isSome then
+          let b' : Bind := match b with
+            | .many bs => Bind.many (bs ++ [Bind.ifCond φ])
+            | b => Bind.many [b, Bind.ifCond φ]
+          (b', r')
+        else (b, r1)
+      | none => (b, r1)
+    | none => (b, r1)
   -- `such that CLAUSE`, `with the following property. CLAUSE` (the next sentence)
   let r2 ← followingProperty r1 <|> kw [w!"such", w!"that"] r1
   let (c, r4) ← suchThatClauses sub r2
@@ -5801,6 +5814,21 @@ def forBinder (cs : List Chunk) : Option (Bind × List Chunk) := do
   let [x, y] := vs | none
   some (.many [.every vs d, .ifCond (.chain (.id x) [(.ne, .id y)])], r1)
 
+/-- The clauses of the condition of a notion: `CLAUSE and CLAUSE [and CLAUSE]`, as
+`andClauses`, where a clause after `and` may begin with its binders (`$\emptyset\in L$ and for
+all $\sigma\in L$ and all $\tau\in P$ with $\tau\subseteq\sigma$ we have $\tau\in L$`): the
+conjunction of the clauses, the binders over the clause after them alone. -/
+def andClausesQ (cs : List Chunk) : Option (Clause × List Chunk) := do
+  let (c, r) ← clause cs <|> everyIsClause cs
+  let rec more : Nat → List Chunk → List Clause → List Clause × List Chunk
+    | 0, r, acc => (acc.reverse, r)
+    | f + 1, r, acc =>
+      match (do let r1 ← kw [w!"and"] r; clause r1 <|> everyIsClause r1 <|> quantHyp r1) with
+      | some (c', r2) => more f r2 (c' :: acc)
+      | none => (acc.reverse, r)
+  let (rest, r') := more 4 r []
+  some (if rest.isEmpty then c else .both (c :: rest), r')
+
 /-- The condition of a notion: `[, for every $v\in A$,] [the map] M[,] is MONO`, or
 `$φ$ [for all $x\in A$]`. -/
 def notionCond (cs : List Chunk) : Option NotionCond :=
@@ -5823,6 +5851,10 @@ def notionCond (cs : List Chunk) : Option NotionCond :=
     if isEnd r2 then some (NotionCond.formula φ [b]) else none) <|>
   (do
     let (c, r1) ← andClauses cs <|> clause cs
+    if isEnd r1 then some (NotionCond.clause c) else none) <|>
+  (do
+    -- (`$φ$ and for all … we have $ψ$`: a clause after `and` with its binders first)
+    let (c, r1) ← andClausesQ cs
     if isEnd r1 then some (NotionCond.clause c) else none)
 
 /-- A verb that the article defines: `We say that [a NOUN] $x$ VERBs [a NOUN] $y$ if COND.`,

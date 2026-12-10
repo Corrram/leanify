@@ -3413,19 +3413,146 @@ def kindParts (p : Tm) : Option (List Ty × List Tm) :=
       body.conjuncts.filter fun c => match c with | .inst _ | .tt => false | _ => true)
   | _ => none
 
+/-- Match the formula `p` of the subject of a notion, in which the variables `vs` are
+unknowns, with the formula `t` of an object: the values of the unknowns that make the two the
+same formula (`n` is `9` where `\mathbb{R}^n\to\mathbb{R}^n` meets
+`\mathbb{R}^9\to\mathbb{R}^9`). The names of the maps of two signatures do not matter. -/
+def mtMatch (vs : List Codes) : Nat → MT → MT → List (Codes × MT) → Option (List (Codes × MT))
+  | 0, _, _, _ => none
+  | f + 1, p, t, acc =>
+    let many (ps ts : List MT) : Option (List (Codes × MT)) :=
+      if ps.length != ts.length then none
+      else (ps.zip ts).foldlM (fun a (pq : MT × MT) => mtMatch vs f pq.1 pq.2 a) acc
+    match p, t with
+    | .id n, _ =>
+      if vs.contains n then
+        match acc.lookup n with
+        | some u => (mtMatch [] f u t []).map fun _ => acc
+        | none => some (acc ++ [(n, t)])
+      else match t with
+        | .id m => if n == m then some acc else none
+        | _ => none
+    | .num a, .num b => if a == b then some acc else none
+    | .sub a b, .sub a' b' => many [a, b] [a', b']
+    | .sup a b, .sup a' b' => many [a, b] [a', b']
+    | .add a b, .add a' b' => many [a, b] [a', b']
+    | .minus a b, .minus a' b' => many [a, b] [a', b']
+    | .mul a b, .mul a' b' => many [a, b] [a', b']
+    | .div a b, .div a' b' => many [a, b] [a', b']
+    | .frac a b, .frac a' b' => many [a, b] [a', b']
+    | .interval a b, .interval a' b' => many [a, b] [a', b']
+    | .hat a, .hat a' => many [a] [a']
+    | .neg a, .neg a' => many [a] [a']
+    | .abs a, .abs a' => many [a] [a']
+    | .app g as, .app g' as' => many (g :: as) (g' :: as')
+    | .tuple xs, .tuple xs' => many xs xs'
+    | .ival a b l r, .ival a' b' l' r' => if l == l' && r == r' then many [a, b] [a', b'] else none
+    | .sig _ d c, .sig _ d' c' => many [d, c] [d', c']
+    | _, _ => none
+
+/-- A formula of a shape, for findings: its letters, numbers, powers and indices. -/
+def mtShort : Nat → MT → Codes
+  | 0, _ => w!"\\ldots"
+  | f + 1, m => match m with
+    | .id n => n
+    | .num k => (Nat.toDigits 10 k).map Char.toNat
+    | .sup b e => mtShort f b ++ w!"^{" ++ mtShort f e ++ w!"}"
+    | .sub b e => mtShort f b ++ w!"_{" ++ mtShort f e ++ w!"}"
+    | .sig _ d c => mtShort f d ++ w!"\\to " ++ mtShort f c
+    | _ => w!"\\ldots"
+
+/-- The shape of the object `k` of the scope, as `notionShapes` has the shapes of the subjects
+of notions: the signature with which the map `k` was bound in this result, or the complement
+of the noun it was bound with (`a subset $B$ of $Y$`). -/
+def objShape (k : Codes) : M (Option MT) := do
+  let st ← get
+  let here (e : Nat) : Bool := e == st.curEnv || st.curProved == some e
+  if let some (_, _, d, c) := st.objSigs.find? fun (e, g, _, _) => g == k && here e then
+    return some (.sig (.id k) d c)
+  if let some (_, _, d, c) := st.sigDoms.find? fun (e, g, _, _) => g == k && here e then
+    return some (.sig (.id k) d c)
+  match st.complements.find? fun ((e, n, _) : Nat × Codes × List MTok) => n == k && here e with
+  | some (_, _, ts) => pure (Math.parseFormula ts)
+  | none => pure none
+
+/-- The shape of the object of a noun phrase (`objShape`), from its words: its signature (`a
+map $g\colon\mathbb{R}^9\to\mathbb{R}^9$`), or the complement after its letter (`a subset $B$
+of $Y$`). -/
+def chunksShape (cs : List Chunk) : Option MT :=
+  (cs.findSome? fun c => match c with
+    | .m ts => match Math.parseSig ts with
+      | some (.sig n d c) => some (MT.sig n d c)
+      | _ => none
+    | _ => none) <|>
+  (match cs.dropWhile (fun c => match c with | .w _ => true | _ => false) with
+    | .m [.id _] :: .w p :: .m ts :: _ =>
+      if [w!"of", w!"in", w!"on", w!"over"].contains p then Math.parseFormula ts else none
+    | _ => none)
+
+/-- A notion of the article said of an object of another type than the subject of its
+definition. Where the notion has a shape (`notionShapes`), the finding says so, and of a map
+of `k` real variables (`g\colon\mathbb{R}^3\to\mathbb{R}^3`, `domainsOf`) what its type is; it
+stays a type mismatch, as the others are. -/
+def notionTypeMismatch {α : Type} (i : Nat) (name : List Codes) (ty : Ty) : M α := do
+  let some s := (← get).notionShapes.lookup i | fail E.type
+  let coords : Bool := match ty with
+    | .fn .real (.fn .real _) => true
+    | _ => false
+  fail E.type (quoted name ++ w!" is a notion of the objects of its definition ($" ++ mtShort 6 s ++
+    w!"$), and it is said here of " ++ (← Elab.kindName ty) ++ w!" of another type" ++
+    (if coords then w!" (a map of $\\mathbb{R}^k$ with $2\\le k\\le8$ is a function of $k$ real variables; for a map of vectors, write the dimension as a letter: Let $m=3$, then $g\\colon\\mathbb{R}^m\\to\\mathbb{R}^m$)" else []))
+
 /-- The variables of a result that a notion defined in it takes as parameters: the definition
-`i` at the variables of these names in force where the word is used (`Elab.implicitArgs`). A
-finding where one of them is not there: the notion says something of its object only with
-them. -/
-def notionParams (sc : Scope) (i : Nat) (name : List Codes) : M (List (Tm × Ty)) := do
-  let ns := ((← get).implicits.lookup i).getD []
+`i` at the values that the shape of the object gives them (`obj`, matched with the shape of
+the subject of the definition, `notionShapes`), and else at the variables of these names in
+force where the word is used. A finding where one of them is neither: the notion says
+something of its object only with them. -/
+def notionParams (sc : Scope) (i : Nat) (name : List Codes) (obj : Option MT := none) : M (List (Tm × Ty)) := do
+  let st ← get
+  let ns := (st.implicits.lookup i).getD []
   if ns.isEmpty then return []
-  tryCatch (Elab.implicitArgs sc i) fun e => do
-    if e.code != E.free then throw e
-    fail E.finding (quoted name ++ w!" is defined with $" ++ ((ns.intersperse w!"$, $").flatten) ++
-      w!"$ of the result of its definition, and is said of an object with the " ++
-      (if ns.length == 1 then w!"variable" else w!"variables") ++ w!" of that name in force: $" ++ e.detail ++
-      w!"$ is not bound here (Let $" ++ e.detail ++ w!"$ be …)")
+  -- (the types of the parameters: the first arguments of the definition)
+  let rec argTys : Nat → Ty → List Ty
+    | 0, _ => []
+    | k + 1, .fn a b => a :: argTys k b
+    | _ + 1, _ => []
+  let tys := argTys ns.length (((st.globs[i]?).map (·.ty)).getD .prop)
+  -- (the values that the shape of the object gives them: `n` is `9` for a map
+  -- `\mathbb{R}^9\to\mathbb{R}^9` where the notion is one of maps `\mathbb{R}^n\to\mathbb{R}^n`)
+  let shape := st.notionShapes.lookup i
+  let σ : List (Codes × MT) := match shape, obj with
+    | some p, some o => (mtMatch ns 64 p o []).getD []
+    | _, _ => []
+  let said := quoted name
+  -- (a shape of another form: no values of the variables make it the subject's)
+  if let (some p, some o, []) := (shape, obj, σ) then
+    if ns.any fun n => (lookupLocal sc n).isNone then
+      fail E.finding (said ++ w!" is defined for the objects $" ++ mtShort 6 p ++ w!"$ with $" ++ ((ns.intersperse w!"$, $").flatten) ++
+        w!"$ of the result of its definition, and it is said here of an object $" ++ mtShort 6 o ++
+        w!"$, which no value of " ++ (if ns.length == 1 then w!"it" else w!"them") ++ w!" makes of that form")
+  let objSays : Codes := match shape, obj with
+    | some _, some _ => w!", and the object it is said of does not give it"
+    | some _, none => w!", and the object it is said of is not bound with a signature or a complement that gives it"
+    | none, _ => []
+  (ns.zip tys).mapM fun (n, ty) => do
+    match σ.lookup n with
+    | some m =>
+      let kn ← Elab.kindName ty
+      let (t, ty') ← tryCatch (Elab.term 100000 sc none m) fun _ =>
+        fail E.finding (said ++ w!" is defined with $" ++ n ++ w!"$ of the result of its definition, and the object it is said of has $" ++
+          mtShort 6 m ++ w!"$ in its place, which is not read as " ++ kn)
+      if ty' != ty then
+        fail E.finding (said ++ w!" is defined with $" ++ n ++ w!"$ of the result of its definition, and the object it is said of has $" ++
+          mtShort 6 m ++ w!"$ in its place: " ++ (← Elab.kindName ty') ++ w!" where " ++ (← Elab.kindName ty) ++ w!" is expected")
+      pure (t, ty)
+    | none =>
+      match lookupLocal sc n with
+      | some (j, t) => pure (.loc j, t)
+      | none =>
+        fail E.finding (said ++ w!" is defined with $" ++ ((ns.intersperse w!"$, $").flatten) ++
+          w!"$ of the result of its definition, and is said of an object with the " ++
+          (if ns.length == 1 then w!"variable" else w!"variables") ++ w!" of that name in force: $" ++ n ++
+          w!"$ is not bound here (Let $" ++ n ++ w!"$ be …)" ++ objSays)
 
 /-- Whether the variable at the index `k` of its scope occurs in the term. -/
 def occursLoc (k : Nat) (t : Tm) : Bool := shift 1 k (Tm.subst .tt k t) != t
@@ -3852,7 +3979,10 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   let mut sigTy : Option Ty := none
   for c in np do
     if let .m ts := c then
-      if let some (.sig _ d c') := Math.parseSig ts then
+      if let some (.sig nm d c') := Math.parseSig ts then
+        -- (the signature of the map, for the notions said of it, `objShape`)
+        if let .id f := nm then
+          modify fun st => { st with objSigs := (st.curEnv, f, d, c') :: st.objSigs.filter (·.2.1 != f) }
         let st0 ← get
         let t : Option Ty ← tryCatch (do
             let ds ← domainsOf false d outer
@@ -4166,7 +4296,12 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       let some mt := Math.parseFormula ts | fail E.unsupported
       let sc : Scope := [([], n.ty)] ++ (if outer.isEmpty then [] else [([], n.ty)]) ++ outer
       let (a, aty') ← Elab.term 100000 sc none mt
-      let a ← if aty' == aty then pure a else if aty == .real then Elab.asReal (a, aty') else fail E.type
+      -- (a complement of another kind, `a subset of $\mathbb{R}$` where the noun is one of the
+      -- subsets of a type that a sentence binds: the finding names the noun and the kinds)
+      let a ← if aty' == aty then pure a else if aty == .real then Elab.asReal (a, aty') else
+        fail E.type ([34] ++ ((n.sing.filterMap fun i => match i with | .w w => some w | _ => none).intersperse [32]).flatten ++
+          w!"\" with the complement $" ++ Grammar.toksName ts ++ w!"$: " ++ (← Elab.kindName aty') ++ w!" where " ++
+          (← Elab.kindName aty) ++ w!" is expected")
       -- (the domain of the complement's signature, where the relation takes it)
       if n.argOnDomain then
         let stD ← get
@@ -4581,13 +4716,13 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     -- (with the variables of its result that the notion was defined with: those of the scope
     -- of the noun phrase, one binder further out than its own variable)
     let nm : List Codes := ((st.notions.find? (·.2 == i)).map (·.1)).getD []
-    let ps ← notionParams outer i nm
+    let ps ← notionParams outer i nm (chunksShape np)
     let (t, gty, _) ← Elab.globAtArgs i g.ty g.doms (ps.map (·.2) ++ [ty])
     let t := ps.foldl (fun acc (a : Tm × Ty) => Tm.app acc (shift 1 0 a.1)) t
     let gty := ps.foldl (fun (acc : Ty) _ => match acc with | .fn _ b => b | b => b) gty
     match gty with
     | .fn a .prop =>
-      if a != ty then fail E.type
+      if a != ty then notionTypeMismatch i nm ty
       -- the notion is a predicate on its domain (copulas), which the noun phrase
       -- states first
       else pure t
@@ -9007,6 +9142,9 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
       (params.foldr (fun b acc => .lam b.ty .tt acc) (.lam s.ty .tt ex))
     if !params.isEmpty then
       modify fun st => { st with implicits := st.implicits ++ [(i, params.map (·.name))] }
+      -- (the signature or the complement of the subject, from which a use finds them)
+      if let some sh := chunksShape subj then
+        modify fun st => { st with notionShapes := st.notionShapes ++ [(i, sh)] }
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
     -- (`is called a NAME`: a noun for such objects, which is read as the notion before the
     -- noun of the subject, `a NAME $B$ of $X$`)
@@ -9067,6 +9205,8 @@ def defNotion (subj : List Chunk) (name abbr : List Codes) (cond : NotionCond)
       (params.foldr (fun e acc => .lam e.ty .tt acc) (.lam b.ty (if ofType then holdsAt b.pred (.loc 0) else .tt) chain))
     if !params.isEmpty then
       modify fun st => { st with implicits := st.implicits ++ [(i, params.map (·.name))] }
+      if let some sh ← objShape b.name then
+        modify fun st => { st with notionShapes := st.notionShapes ++ [(i, sh)] }
     let names := [name] ++ (if abbr.isEmpty then [] else [abbr])
     modify fun st => { st with notions := st.notions ++ names.map (·, i) }
     -- (`We call $D$ a NAME if …`: a noun, `$D$ is a NAME`)
@@ -9458,8 +9598,15 @@ def notionApp (x : Tm × Ty) (name : List Codes) (sc : Scope := []) : M Tm := do
     | _ => fail E.finding (quoted name ++ w!" is a notion of types that the article defines: it is said of a type that a sentence binds ($R$ is " ++
         (name.intersperse [32]).flatten ++ w!", a " ++ (name.intersperse [32]).flatten ++ w!" ring $R$)")
   -- (with the variables of its result that the notion was defined with, those in force here)
-  let ps ← notionParams sc i nameSaid
-  let (t, _) ← applyAll (.glob i) g.ty g.doms (ps ++ [x])
+  -- (the shape of the object, where it is a variable: its signature or the complement of its noun)
+  let obj : Option MT ← match x.1 with
+    | .loc j => match sc[j]? with
+      | some (k, _) => objShape k
+      | none => pure none
+    | _ => pure none
+  let ps ← notionParams sc i nameSaid obj
+  let (t, _) ← tryCatch (applyAll (.glob i) g.ty g.doms (ps ++ [x])) fun e => do
+    if e.code == E.type then notionTypeMismatch i nameSaid x.2 else throw e
   pure (wrap t)
 
 /-- The words of a phrase of the vocabulary as they are compared with the words of a

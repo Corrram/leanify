@@ -10,9 +10,12 @@ same dimension), `cx` for a number `c`, `\lVert x\rVert` (also `\|x\|`) and
 coordinate (`x\ge 0`: a number is compared with every coordinate). A real number is the
 vector of dimension 1.
 
-* nouns: `vector`, `unit vector`;
+* nouns: `vector`, `unit vector`, `subset` (`a subset $E$ of $\mathbb{R}^n$`: a set of
+  vectors, `$\mathbb{R}^n$` being the set of the vectors of dimension `n`);
 * adjectives: `nonzero`, `unit`, `in $\mathbb{R}^n$`, `of dimension $n$`, `orthogonal to
-  $y$`, `parallel to $y$`;
+  $y$`, `parallel to $y$`; of a set of vectors, `open`, `closed`, `compact`, `bounded`,
+  `finite`, `infinite`, `countable`, `uncountable`, `nonempty`, `empty` (in `ℝⁿ` with the
+  topology of its norm);
 * notions: the dimension, the norm, the inner product, the `i`th coordinate, the distance
   and the angle between two vectors, the cross product (in dimension 3), the zero vector
   and the standard basis vectors, the sum of the coordinates, and `$\mathbb{R}^n$` as the
@@ -47,7 +50,12 @@ def table : List (Ty × Codes × Codes) := [
   (V ⟶ V ⟶ .prop, w!"#1\\parallel #2", w!"Leanify.Vectors.Parallel"),                -- 16
   (V ⟶ V ⟶ .prop, w!"#1\\le #2", w!"Leanify.Vectors.le"),                            -- 17
   (V ⟶ V ⟶ .prop, w!"#1<#2", w!"Leanify.Vectors.lt"),                                 -- 18
-  (V ⟶ V ⟶ .prop, w!"\\operatorname{Comparable}(#1,#2)", w!"Leanify.Vectors.Comparable")] -- 19
+  (V ⟶ V ⟶ .prop, w!"\\operatorname{Comparable}(#1,#2)", w!"Leanify.Vectors.Comparable"), -- 19
+  ((V ⟶ .prop) ⟶ .prop, w!"\\operatorname{Open}", w!"Leanify.Vectors.SetOpen"),           -- 20
+  ((V ⟶ .prop) ⟶ .prop, w!"\\operatorname{Closed}", w!"Leanify.Vectors.SetClosed"),       -- 21
+  ((V ⟶ .prop) ⟶ .prop, w!"\\operatorname{Compact}", w!"Leanify.Vectors.SetCompact"),     -- 22
+  ((V ⟶ .prop) ⟶ .prop, w!"\\operatorname{Finite}", w!"Leanify.Vectors.SetFinite"),       -- 23
+  ((V ⟶ .prop) ⟶ .prop, w!"\\operatorname{Countable}", w!"Leanify.Vectors.SetCountable")] -- 24
 
 def vPred (p : B → B) : Tm := close <| lamT V (fun _ => tt) p
 def dimOf (x : B) : B := app (const 0) x
@@ -55,6 +63,13 @@ def sameDim : Tm := .const 2
 def nonzero (x : B) : B := not (eq (app (const 8) x) (num 0))
 def inRn : Tm := close <| lamR fun n => lamT V (fun _ => tt) fun x => eq (dimOf x) n
 def natDom : Option Tm := some nonnegInt
+
+/-- Sets of vectors. -/
+abbrev S : Ty := V ⟶ .prop
+def sPred (p : B → B) : Tm := close <| lamT S (fun _ => tt) p
+def nonemptyS (s : B) : B := exT V fun x => app s x
+def modS (p : Phrase) (pred : Tm) (doc : String) : Modifier :=
+  { phrase := p, prenominal := true, ty := S, pred, doc }
 
 def mod (p : Phrase) (pre : Bool) (pred : Tm) (doc : String) : Modifier :=
   { phrase := p, prenominal := pre, ty := V, pred, doc }
@@ -73,7 +88,11 @@ def vocab : Vocab where
   modules := [w!"Leanify.Library.VectorsModel"]
   nouns := [
     nounV phrase!"vector" phrase!"vectors" (vPred fun _ => tt) "a real vector of some dimension (Mathlib `Fin n → ℝ`)",
-    nounV phrase!"unit vector" phrase!"unit vectors" (vPred fun x => eq (app (const 8) x) (num 1)) "of norm 1"]
+    nounV phrase!"unit vector" phrase!"unit vectors" (vPred fun x => eq (app (const 8) x) (num 1)) "of norm 1",
+    { sing := phrase!"subset", plural := phrase!"subsets", ty := S, pred := sPred fun _ => tt,
+      arg := some ([w!"of"], S, close <| lamT S (fun _ => tt) fun a => lamT S (fun _ => tt) fun b =>
+        allT V fun x => imp (app b x) (app a x)),
+      doc := "a set of vectors inside another: `a subset $E$ of $\\mathbb{R}^n$` (a set of vectors `Σ n, Fin n → ℝ`, each of its dimension)" }]
   mods := [
     mod phrase!"nonzero" true (vPred fun x => nonzero x) "not the zero vector",
     mod phrase!"unit" true (vPred fun x => eq (app (const 8) x) (num 1)) "of norm 1",
@@ -83,7 +102,18 @@ def vocab : Vocab where
     mod phrase!"orthogonal to $v$" false (close <| lamT V (fun _ => tt) fun y => lamT V (fun _ => tt) fun x =>
         and (app2 (const 2) x y) (eq (app2 (const 9) x y) (num 0))) "of the same dimension, with inner product 0",
     mod phrase!"parallel to $v$" false (close <| lamT V (fun _ => tt) fun y => lamT V (fun _ => tt) fun x =>
-        and (app2 (const 2) x y) (app2 (const 16) x y)) "of the same dimension, one a multiple of the other"]
+        and (app2 (const 2) x y) (app2 (const 16) x y)) "of the same dimension, one a multiple of the other",
+    modS phrase!"open" (.const 20) "of a set of vectors: open in `ℝⁿ` for each `n` (Mathlib `IsOpen`)",
+    modS phrase!"closed" (.const 21) "of a set of vectors: closed in `ℝⁿ` for each `n` (Mathlib `IsClosed`)",
+    modS phrase!"compact" (.const 22) "of a set of vectors: compact, so of finitely many dimensions (Mathlib `IsCompact`)",
+    modS phrase!"bounded" (sPred fun s => exR fun c => allT V fun x => imp (app s x) (le (app (const 8) x) c))
+      "of a set of vectors: a bound on the norms of its vectors",
+    modS phrase!"finite" (.const 23) "of a set of vectors (Mathlib `Set.Finite`)",
+    modS phrase!"infinite" (sPred fun s => not (app (const 23) s)) "of a set of vectors (Mathlib `Set.Infinite`)",
+    modS phrase!"countable" (.const 24) "of a set of vectors: finite or countably infinite (Mathlib `Set.Countable`)",
+    modS phrase!"uncountable" (sPred fun s => not (app (const 24) s)) "of a set of vectors: not countable",
+    modS phrase!"nonempty" (sPred fun s => nonemptyS s) "of a set of vectors: with an element (Mathlib `Set.Nonempty`)",
+    modS phrase!"empty" (sPred fun s => not (nonemptyS s)) "of a set of vectors: `∅`"]
   notions := [
     { name := phrase!"dimension of $v$", value := .const 0, ty := V ⟶ .real, doc := "`n`, for a vector in `ℝⁿ`" },
     { name := phrase!"norm of $v$", value := .const 8, ty := V ⟶ .real, doc := "the Euclidean norm (Mathlib `EuclideanSpace`)" },
