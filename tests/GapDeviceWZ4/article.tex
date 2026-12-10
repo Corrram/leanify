@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger said through the map device and as values and predicates (wave 1 of full Mathlib support, checkpoint 2, 2026-12-09): clearing denominators, finite and infinite places, eventually constant monotone sequences, generalized eigenvectors and the index of the maximal generalized eigenspace, ring homomorphisms bounded relative to two functions, the operator norm of a bounded group homomorphism, self-adjoint and skew-adjoint maps for a bilinear form, isometrically equivalent forms, the adjoint for a nondegenerate form, the least and greatest fixed points above and below a point, Bernstein approximations, the one-sided convolution integral, existence of discrete convolutions, norms induced by a seminorm, the modular character, the matrix of an endomorphism.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch WZ}
+
+\begin{lemma}\label{convolutionexistsat}
+Let $M$ be a monoid and let $R$ be a topological ring. Let $f\colon M\to R$ and $g\colon M\to R$ be maps and let $x\in M$. If $f$ is convolvable with $g$ at $x$, then $f$ is convolvable with $g$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{addconvolutionexistsat}
+Let $M$ be an additive monoid and let $R$ be a topological ring. Let $f\colon M\to R$ and $g\colon M\to R$ be maps and let $x\in M$. If $f$ is additively convolvable with $g$ at $x$, then $f$ is additively convolvable with $g$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{normfromconst}
+Let $K$ be a field, let $g\colon K\to\mathbb{R}$ be a map and let $c\in K$ and $x\in K$. Let $y$ be the norm induced by $g$ and $c$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{normfrombounded}
+Let $R$ be a commutative ring, let $f\colon R\to\mathbb{R}$ be a map and let $x\in R$. Let $y$ be the multiplicative regularization of $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{modularcharacter}
+Let $G$ be a locally compact topological group and let $g\in G$. Let $y$ be the modular character at $g$. Then $0<y$.
+\end{lemma}
+
+\end{document}

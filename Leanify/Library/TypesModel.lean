@@ -615,6 +615,16 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.Polynomial.DenomsClearable
+import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+import Mathlib.Order.OrderIsoNat
+import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
+import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.Analysis.SpecialFunctions.Bernstein
+import Mathlib.Analysis.Convolution
+import Mathlib.Analysis.Normed.Unbundled.SeminormFromConst
+import Mathlib.MeasureTheory.Group.ModularCharacter
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
@@ -6055,6 +6065,52 @@ noncomputable abbrev OZCokernelCompIsIsoOf {C : Type} [Leanify.Types.SmallCatego
 noncomputable abbrev OZCokernelEpiCompOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.cokernel (CategoryTheory.CategoryStruct.comp f g) ⟶ CategoryTheory.Limits.cokernel g := @dite _ (CategoryTheory.Epi f) (Classical.propDecidable _) (fun h => haveI := h; (CategoryTheory.Limits.cokernelEpiComp f g).hom) (fun _ => 0)
 noncomputable abbrev OZLimitProductOf {J : Type} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : Leanify.Types.UFunctorOf J C) : CategoryTheory.Limits.limit F ⟶ CategoryTheory.Limits.piObj (fun j => F.obj j) := CategoryTheory.Limits.limitSubobjectProduct F
 noncomputable abbrev OZCoproductColimitOf {J : Type} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : Leanify.Types.UFunctorOf J C) : CategoryTheory.Limits.sigmaObj (fun j => F.obj j) ⟶ CategoryTheory.Limits.colimit F := CategoryTheory.Limits.colimitQuotientCoproduct F
+abbrev WZDenomsClearableOf {R K : Type} [CommRing R] [CommRing K] (p : Polynomial R) (a : R) (b : R) (N : ℝ) (i : R → K) : Prop :=
+  ∃ ψ : R →+* K, ⇑ψ = i ∧ DenomsClearable a b ⌊N⌋₊ p ψ
+abbrev WZIsFinitePlaceOf {K : Type} [Field K] [NumberField K] (v : K → ℝ) : Prop :=
+  ∃ ψ : AbsoluteValue K ℝ, ⇑ψ = v ∧ NumberField.IsFinitePlace ψ
+abbrev WZIsInfinitePlaceOf {K : Type} [Field K] (v : K → ℝ) : Prop :=
+  ∃ ψ : AbsoluteValue K ℝ, ⇑ψ = v ∧ NumberField.IsInfinitePlace ψ
+noncomputable abbrev WZMonotonicSequenceLimitOf {α : Type} [Preorder α] (s : ℝ → α) : α :=
+  open Classical in if h : Monotone (fun n : ℕ => s n) ∧ ∃ m : ℕ, ∀ n : ℕ, m ≤ n → s m = s n then monotonicSequenceLimit ⟨fun n : ℕ => s n, h.1⟩ else s 0
+noncomputable abbrev WZMonotonicSequenceLimitIndexOf {α : Type} [Preorder α] (s : ℝ → α) : ℝ :=
+  open Classical in if h : Monotone (fun n : ℕ => s n) ∧ ∃ m : ℕ, ∀ n : ℕ, m ≤ n → s m = s n then (monotonicSequenceLimitIndex ⟨fun n : ℕ => s n, h.1⟩ : ℝ) else 0
+abbrev WZHasGenEigenvectorOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (x : M) (μ : R) (k : ℝ) (f : M → M) : Prop :=
+  ∃ ψ : Module.End R M, ⇑ψ = f ∧ ψ.HasGenEigenvector μ ⌊k⌋₊ x
+noncomputable abbrev WZMaxGenEigenspaceIndexOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) (μ : R) : ℝ :=
+  XAt (F := Module.End R M) f (fun ψ => (ψ.maxGenEigenspaceIndex μ : ℝ)) 0
+abbrev WZRingHomIsBoundedWrtOf {R S : Type} [Ring R] [Ring S] (nR : R → ℝ) (nS : S → ℝ) (f : R → S) : Prop :=
+  ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.IsBoundedWrt nR nS
+noncomputable abbrev WZNormedAddGroupHomOpNormOf {M N : Type} [SeminormedAddCommGroup M] [SeminormedAddCommGroup N] (f : M → N) : ℝ :=
+  XAt (F := NormedAddGroupHom M N) f (fun ψ => ψ.opNorm) 0
+abbrev WZIsSelfAdjointOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (B : M → M → R) (f : M → M) : Prop :=
+  ∃ β : M →ₗ[R] M →ₗ[R] R, (fun u w => β u w) = B ∧ β.IsSelfAdjoint f
+abbrev WZIsSkewAdjointOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (B : M → M → R) (f : M → M) : Prop :=
+  ∃ β : M →ₗ[R] M →ₗ[R] R, (fun u w => β u w) = B ∧ β.IsSkewAdjoint f
+abbrev WZIsPairSelfAdjointOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (B : M → M → R) (C : M → M → R) (f : M → M) : Prop :=
+  ∃ β γ : M →ₗ[R] M →ₗ[R] R, (fun u w => β u w) = B ∧ (fun u w => γ u w) = C ∧ β.IsPairSelfAdjoint γ f
+abbrev WZBilinFormEquivalentOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (C : M → M → R) (B : M → M → R) : Prop :=
+  ∃ β γ : LinearMap.BilinForm R M, (fun u w => β u w) = B ∧ (fun u w => γ u w) = C ∧ β.Equivalent γ
+noncomputable abbrev WZLeftAdjointOfNondegenerateOf {V K : Type} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] (f : V → V) (B : V → V → K) (x : V) : V :=
+  open Classical in if h : ∃ β : LinearMap.BilinForm K V, (fun u w => β u w) = B ∧ β.Nondegenerate then XAt (F := V →ₗ[K] V) f (fun φ => h.choose.leftAdjointOfNondegenerate h.choose_spec.2 φ x) 0 else 0
+noncomputable abbrev WZOrderHomNextFixedOf {α : Type} [CompleteLattice α] (f : α → α) (x : α) : α :=
+  open Classical in if h : Monotone f ∧ x ≤ f x then (↑(OrderHom.nextFixed ⟨f, h.1⟩ x h.2) : α) else x
+noncomputable abbrev WZOrderHomPrevFixedOf {α : Type} [CompleteLattice α] (f : α → α) (x : α) : α :=
+  open Classical in if h : Monotone f ∧ f x ≤ x then (↑(OrderHom.prevFixed ⟨f, h.1⟩ x h.2) : α) else x
+noncomputable abbrev WZBernsteinApproximationOf  (n : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+  open Classical in if h : ContinuousOn f (Set.Icc 0 1) ∧ x ∈ Set.Icc (0 : ℝ) 1 then bernsteinApproximation ⌊n⌋₊ ⟨Set.domRestrict (Set.Icc 0 1) f, h.1.domRestrict⟩ ⟨x, h.2⟩ else 0
+noncomputable abbrev WZPosConvolutionOf  (f : ℝ → ℝ) (g : ℝ → ℝ) (x : ℝ) : ℝ :=
+  open Classical in if IntervalIntegrable (fun t => f t * g (x - t)) MeasureTheory.volume 0 x then MeasureTheory.posConvolution f g (ContinuousLinearMap.mul ℝ ℝ) MeasureTheory.volume x else 0
+abbrev WZConvolutionExistsAtOf {M R : Type} [Monoid M] [Ring R] [TopologicalSpace R] (g : M → R) (x : M) (f : M → R) : Prop :=
+  DiscreteConvolution.ConvolutionExistsAt (LinearMap.mul ℕ R) f g x
+abbrev WZAddConvolutionExistsAtOf {M R : Type} [AddMonoid M] [Ring R] [TopologicalSpace R] (g : M → R) (x : M) (f : M → R) : Prop :=
+  DiscreteConvolution.AddConvolutionExistsAt (LinearMap.mul ℕ R) f g x
+noncomputable abbrev WZNormFromConstOf {K : Type} [Field K] (g : K → ℝ) (c : K) (x : K) : ℝ :=
+  XAt (F := RingSeminorm K) g (fun ψ => open Classical in if h : ψ c ≠ 0 ∧ IsPowMul ψ then normFromConst h.1 h.2 x else 0) 0
+noncomputable abbrev WZNormFromBoundedOf {R : Type} [CommRing R] (f : R → ℝ) (x : R) : ℝ :=
+  open Classical in if h : ∃ c : ℝ, f 0 = 0 ∧ 0 ≤ f ∧ (∀ u w, f (u * w) ≤ c * f u * f w) ∧ (∀ u w, f (u + w) ≤ f u + f w) ∧ (∀ u, f (-u) = f u) ∧ f ⁻¹' {0} = {0} then normFromBounded h.choose_spec.1 h.choose_spec.2.1 h.choose_spec.2.2.1 h.choose_spec.2.2.2.1 h.choose_spec.2.2.2.2.1 h.choose_spec.2.2.2.2.2 x else 0
+noncomputable abbrev WZModularCharacterOf {G : Type} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [LocallyCompactSpace G] (g : G) : ℝ :=
+  ((MeasureTheory.Measure.modularCharacter g : NNReal) : ℝ)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
