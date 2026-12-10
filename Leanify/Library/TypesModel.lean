@@ -615,6 +615,14 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
+import Mathlib.CategoryTheory.ObjectProperty.Orthogonal
+import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
+import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
+import Mathlib.CategoryTheory.Localization.Predicate
+import Mathlib.CategoryTheory.FiberedCategory.Fibered
+import Mathlib.CategoryTheory.Functor.Derived.PointwiseRightDerived
+import Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.LinearAlgebra.Alternating.Basic
@@ -6170,6 +6178,36 @@ noncomputable abbrev WZQuadraticAssociatedOf {V : Type} [AddCommGroup V] [Module
   open Classical in if h : ∃ φ : QuadraticForm ℝ V, ⇑φ = q then (letI : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero; fun x y => QuadraticMap.associated h.choose x y) else fun _ _ => 0
 abbrev WZPosConvolvableOf  (g : ℝ → ℝ) (x : ℝ) (f : ℝ → ℝ) : Prop :=
   0 ≤ x ∧ IntervalIntegrable (fun t => f t * g (x - t)) MeasureTheory.volume 0 x
+noncomputable abbrev VZAbelianImageProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Abelian.image f := CategoryTheory.Abelian.factorThruImage f
+noncomputable abbrev VZAbelianCoimageInclOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Abelian.coimage f ⟶ Y := CategoryTheory.Abelian.factorThruCoimage f
+noncomputable abbrev VZSubobjectTruthOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) : CategoryTheory.HasSubobjectClassifier.Ω₀ C ⟶ CategoryTheory.HasSubobjectClassifier.Ω C := CategoryTheory.HasSubobjectClassifier.truth C
+abbrev VZClosedUnderFiniteLimitsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteLimits (VZObjProp A)
+abbrev VZClosedUnderFiniteColimitsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteColimits (VZObjProp A)
+abbrev VZClosedUnderBinaryProductsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderBinaryProducts (VZObjProp A)
+abbrev VZClosedUnderBinaryCoproductsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderBinaryCoproducts (VZObjProp A)
+abbrev VZObjContainsUnitOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.ContainsUnit (VZObjProp A)
+abbrev VZTensorLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (A B Q : Set C) : Prop := CategoryTheory.ObjectProperty.TensorLE (VZObjProp A) (VZObjProp B) (VZObjProp Q)
+abbrev VZObjMonoidalClosedOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsMonoidalClosed (VZObjProp A)
+abbrev VZLeftOrthogonalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Set C := fun X => ((VZObjProp A).leftOrthogonal) X
+abbrev VZRightOrthogonalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Set C := fun X => ((VZObjProp A).rightOrthogonal) X
+abbrev VZInheritedFromSourceOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) (A : Set C) : Prop := CategoryTheory.ObjectProperty.InheritedFromSource (VZObjProp A) (UMorphismPropertyOf W)
+abbrev VZInheritedFromTargetOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) (A : Set C) : Prop := CategoryTheory.ObjectProperty.InheritedFromTarget (VZObjProp A) (UMorphismPropertyOf W)
+abbrev VZGeneratingMonosOf {C : Type} [Leanify.Types.SmallCategory C] (G : C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms G)
+abbrev VZStableUnderBraidingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (W : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.IsStableUnderBraiding (UMorphismPropertyOf W)
+abbrev VZStableUnderUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderUnitor
+abbrev VZStableUnderAssociatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderAssociator
+abbrev VZStableUnderInverseOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).StableUnderInverse
+abbrev VZHasFunctorialFactorizationOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.HasFunctorialFactorization (UMorphismPropertyOf W) (UMorphismPropertyOf V)
+abbrev VZMorphIsColocalOf {C : Type} [Leanify.Types.SmallCategory C] (Z : C) (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).isColocal Z
+abbrev VZEqualizedByLocalizationOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f g : X ⟶ Y) (W : Set (ArrowsOf C)) : Prop := CategoryTheory.AreEqualizedByLocalization (UMorphismPropertyOf W) f g
+abbrev VZPreservesPullbacksOfInclusionsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryCoproducts C] (F : UFunctorOf C D) : Prop := CategoryTheory.PreservesPullbacksOfInclusions F
+abbrev VZIsFiberedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsFibered
+abbrev VZPreservesEffEpiFamiliesOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.PreservesEffectiveEpiFamilies.{0} F
+abbrev VZReflectsEffEpiFamiliesOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.ReflectsEffectiveEpiFamilies.{0} F
+abbrev VZHasPointwiseRightDerivedFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseRightDerivedFunctor (UMorphismPropertyOf W)
+abbrev VZHasPointwiseLeftDerivedFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseLeftDerivedFunctor (UMorphismPropertyOf W)
+abbrev VZHasPointwiseRightDerivedFunctorAtOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : C) (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseRightDerivedFunctorAt (UMorphismPropertyOf W) X
+abbrev VZHasPointwiseLeftDerivedFunctorAtOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : C) (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseLeftDerivedFunctorAt (UMorphismPropertyOf W) X
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
