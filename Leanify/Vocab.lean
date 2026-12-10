@@ -397,32 +397,35 @@ def entriesAfter (G H : Generic) : Generic :=
 
 end Generic
 
-/-- The classes that the constants of a vocabulary need (`Vocab.constNeeds`), by the binary
-digits of the constant's number: the lookup that `Vocab.instancesFor` makes for every constant
-of every entry that it reads at a type. In the kernel's audit a lookup in `constNeeds`, a list
-of some thousands of pairs, costs as many steps as the pairs before it; here it costs as many
-as the number has binary digits. -/
-inductive NeedsTree where
+/-- Values by numbers (of constants), by the binary digits of the number. In the kernel's
+audit a lookup in a list of pairs costs as many steps as the pairs before it, and a list
+written as a function of each number (`(List.range n).map f`) as many as `f` costs for every
+number; here a lookup costs as many steps as the number has binary digits. Each step of the
+audit evaluates the vocabulary again, so the lists that it has for every constant are built
+from such a tree (`toList`). -/
+inductive NatTree (α : Type) where
   | leaf
-  | node (here : Option (List Ty)) (even odd : NeedsTree)
+  | node (here : Option α) (even odd : NatTree α)
 
-namespace NeedsTree
+namespace NatTree
 
-/-- The tree with the classes `v` for the constant `i`, unless it has some for `i` already (as
-`List.lookup` finds the first pair). `fuel`, at least the number of binary digits of `i` (the
+variable {α : Type}
+
+/-- The tree with the value `v` at `i`, unless it has one there already (as `List.lookup` and
+`List.find?` find the first pair). `fuel`, at least the number of binary digits of `i` (the
 callers give `i + 1`), bounds the recursion. -/
-def insert : Nat → NeedsTree → Nat → List Ty → NeedsTree
+def insert : Nat → NatTree α → Nat → α → NatTree α
   | 0, t, _, _ => t
   | fuel + 1, t, i, v =>
     let (h, e, o) := match t with
-      | .leaf => ((none : Option (List Ty)), NeedsTree.leaf, NeedsTree.leaf)
+      | .leaf => ((none : Option α), NatTree.leaf, NatTree.leaf)
       | .node h e o => (h, e, o)
     if Nat.beq i 0 then .node (match h with | some x => some x | none => some v) e o
     else if Nat.beq (i % 2) 0 then .node h (insert fuel e (i / 2) v) o
     else .node h e (insert fuel o (i / 2) v)
 
-/-- The classes of the constant `i` (`fuel` as in `insert`). -/
-def find? : Nat → NeedsTree → Nat → Option (List Ty)
+/-- The value at `i` (`fuel` as in `insert`). -/
+def find? : Nat → NatTree α → Nat → Option α
   | 0, _, _ => none
   | _ + 1, .leaf, _ => none
   | fuel + 1, .node h e o, i =>
@@ -430,10 +433,20 @@ def find? : Nat → NeedsTree → Nat → Option (List Ty)
     else if Nat.beq (i % 2) 0 then find? fuel e (i / 2) else find? fuel o (i / 2)
 
 /-- The tree of the pairs `l`: `(ofList l).find? (i + 1) i = l.lookup i`. -/
-def ofList (l : List (Nat × List Ty)) : NeedsTree :=
-  l.foldl (fun t (e : Nat × List Ty) => insert (e.1 + 1) t e.1 e.2) .leaf
+def ofList (l : List (Nat × α)) : NatTree α :=
+  l.foldl (fun t (e : Nat × α) => insert (e.1 + 1) t e.1 e.2) .leaf
 
-end NeedsTree
+/-- The values at `0`, …, `n - 1`, with `d` where the tree has none:
+`(ofList l).toList n d = (List.range n).map fun i => ((l.find? (·.1 == i)).map (·.2)).getD d`. -/
+def toList (t : NatTree α) (n : Nat) (d : α) : List α :=
+  (List.range n).map fun i => (t.find? (i + 1) i).getD d
+
+end NatTree
+
+/-- The classes that the constants of a vocabulary need (`Vocab.constNeeds`), by the binary
+digits of the constant's number: the lookup that `Vocab.instancesFor` makes for every constant
+of every entry that it reads at a type. -/
+abbrev NeedsTree := NatTree (List Ty)
 
 structure Vocab where
   /-- Names of the base types (for readings). -/
@@ -757,11 +770,11 @@ def needsOf (V : Vocab) (t : Tm) : List Ty :=
 
 /-- `constNeeds` as a tree (`NeedsTree`), for the functions that look up the constants of many
 entries. -/
-def needsTree (V : Vocab) : NeedsTree := NeedsTree.ofList V.constNeeds
+def needsTree (V : Vocab) : NeedsTree := NatTree.ofList V.constNeeds
 
 /-- `needsOf`, with the classes of the constants looked up in `nt`, the tree `V.needsTree`. -/
 def needsIn (V : Vocab) (nt : NeedsTree) (t : Tm) : List Ty :=
-  (t.constsAt.flatMap fun (i, tys) => ((nt.find? (i + 1) i).getD []).map (Ty.instPars tys)) ++
+  (t.constsAt.flatMap fun (i, tys) => ((NatTree.find? (i + 1) nt i).getD []).map (Ty.instPars tys)) ++
   t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
 
 /-- Whether the class is a property (`TyCon.prop`: `Finite`, `IsDomain`), which a binder
@@ -797,7 +810,7 @@ constructors need (`tyNeedsMissing`). They follow the other entries, as entries 
 def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
   -- (the classes of the constants, looked up in a tree: `needsTree`)
   let nt := V.needsTree
-  let cn (i : Nat) : List Ty := (nt.find? (i + 1) i).getD []
+  let cn (i : Nat) : List Ty := (NatTree.find? (i + 1) nt i).getD []
   let top := ts.length - 1
   -- (an entry of fewer parameters is read at each type alone, not once more with every other)
   let uses (tys : List Ty) (tms : List Tm) : Bool :=

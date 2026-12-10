@@ -271,8 +271,14 @@ Measured in December 2026 (`leanify audit`, one article, with `leanify.timing`):
   memory follows the kernel's time, about 150 MB a second. With some 3000 such entries
   (round 3 of the field `types`), looking up the classes that each constant needs in the
   list `constNeeds` cost 270 s and about 40 GB for one bound type; `NeedsTree` looks them up
-  by the binary digits of the constant, and one bound type costs about 30 s. `tests/GapScalars`
-  then peaks at 25 GB and `tests/GapCatU7` at 18.5 GB (they were stopped at 40 GB before).
+  by the binary digits of the constant, and one bound type costs about 30 s.
+* Each step evaluates the vocabulary again: the kernel keeps nothing from one step to the
+  next. A list with a value for every constant that is written as a function of each number
+  (`(List.range n).map fun i => if i == … else if l.contains i …`) costs that function for
+  every constant in every step: `constIncl` of the field `types` cost about 60 s a sentence.
+  Such a list is built from a `NatTree` of its rules (`NatTree.toList`); a sentence then costs
+  10 to 30 s. `tests/GapScalars` peaks at 18.7 GB and `tests/GapCatU7` at 12 GB (they were
+  stopped at 40 GB before both changes), most of it in the step that binds the types.
   Look for such linear lookups on the compile path first.
 * So an article of the field `types` stays small (see `mathlib-gap/README.md`), and the key
   of an audit (`audit_keys` of `scripts/ci.sh`) has the vocabulary as a value: a change of

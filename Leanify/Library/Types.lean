@@ -14977,29 +14977,39 @@ end Segments
 def classesAll : List TyCon := classes ++ SegA1.classes ++ SegB1.classes ++ SegC1.classes ++ SegD1.classes ++ SegA2.classes ++ SegB2.classes ++ SegC2.classes ++ SegD2.classes ++ SegE2.classes ++ SegA3.classes ++ SegB3.classes ++ SegC3.classes ++ SegD3.classes ++ SegE3.classes ++ SegF3.classes ++ SegA4.classes ++ SegA.classes
 def tableAll : List (Ty × Codes × Codes × List Ty) := table ++ SegA1.table ++ SegB1.table ++ SegC1.table ++ SegD1.table ++ SegA2.table ++ SegB2.table ++ SegC2.table ++ SegD2.table ++ SegE2.table ++ SegA3.table ++ SegB3.table ++ SegC3.table ++ SegD3.table ++ SegE3.table ++ SegF3.table ++ SegA4.table ++ SegA.table
 
+/-- The theorems of the model about the constants of built types (`Vocab.constBuilt`), the
+first of a constant deciding. -/
+def builtRules : List (Nat × Codes) := built ++ SegA.productStructures ++ SegA.builtThms
+
+/-- The roles of the constants (`Vocab.constIncl`), the first of a constant deciding. -/
+def inclRules : List (Nat × Codes) :=
+  -- (the roles of the constants of the types that the reading builds: the inclusion of a
+  -- domain; the projections, the pairing and the law of a product)
+  [(113, w!"inclusion"), (118, w!"first"), (119, w!"second"), (120, w!"pair"), (121, w!"product"),
+   (114, w!"domain"),
+  -- (the structure of a subset from its type, said of the inclusion; of a subset that
+  -- carries it; and of a product from its factors, said of the two projections)
+   (31, w!"induced"), (32, w!"induced"), (38, w!"induced carrier"), (39, w!"induced carrier"),
+   (82, w!"carrier"), (94, w!"carrier"), (122, w!"product structure")] ++
+  SegA.productStructures.map (fun e => (e.1, w!"product structure")) ++
+  -- (indexed sorts: the guard of a sort, and the constants whose Lean meanings take the
+  -- indices of their arguments as implicit arguments)
+  [(SegA4.C0 + 42, w!"identity")] ++ SegA4.guards.map (·, w!"guard") ++ SegA4.guards2.map (·, w!"guard2") ++
+  (SegA4.indexed ++ SegA.indexed).map (·, w!"indexed") ++
+  -- (the roles that the open segment names: the opposite of a category, its maps)
+  SegA.roles
+
 def vocabCore : Vocab where
   consts := tableAll.map (·.1)
   constNames := tableAll.map (·.2.1)
   constLean := tableAll.map (·.2.2.1)
-  constStruct := (List.range tableAll.length).map fun i => ((structures.find? (·.1 == i)).map (·.2)).getD []
-  constBuilt := (List.range tableAll.length).map fun i =>
-    (((built.find? (·.1 == i)).map (·.2)) <|> ((SegA.productStructures.find? (·.1 == i)).map (·.2)) <|>
-      ((SegA.builtThms.find? (·.1 == i)).map (·.2))).getD []
-  constQuot := (List.range tableAll.length).map fun i => ((quotientBy.find? (·.1 == i)).map (·.2)).getD []
-  -- (the roles of the constants of the types that the reading builds: the inclusion of a
-  -- domain; the projections, the pairing and the law of a product)
-  constIncl := (List.range tableAll.length).map fun i =>
-    if i == 113 then w!"inclusion" else if i == 118 then w!"first" else if i == 119 then w!"second"
-    else if i == 120 then w!"pair" else if i == 121 then w!"product" else if i == 114 then w!"domain"
-    -- (the structure of a subset from its type, said of the inclusion; of a subset that
-    -- carries it; and of a product from its factors, said of the two projections)
-    else if i == 31 || i == 32 then w!"induced" else if i == 38 || i == 39 then w!"induced carrier"
-    else if i == 82 || i == 94 then w!"carrier" else if i == 122 || SegA.productStructures.any (·.1 == i) then w!"product structure"
-    -- (indexed sorts: the guard of a sort, and the constants whose Lean meanings take the
-    -- indices of their arguments as implicit arguments)
-    else if i == SegA4.C0 + 42 then w!"identity" else if SegA4.guards.contains i then w!"guard" else if SegA4.guards2.contains i then w!"guard2" else if SegA4.indexed.contains i || SegA.indexed.contains i then w!"indexed"
-    -- (the roles that the open segment names: the opposite of a category, its maps)
-    else ((SegA.roles.find? (·.1 == i)).map (·.2)).getD []
+  -- (each list has a value for every constant: it is built from a tree of its rules, `NatTree`,
+  -- where the first rule of a constant decides; in the kernel's audit a rule looked up for
+  -- every constant costs about a minute in every step)
+  constStruct := (NatTree.ofList structures).toList tableAll.length []
+  constBuilt := (NatTree.ofList builtRules).toList tableAll.length []
+  constQuot := (NatTree.ofList quotientBy).toList tableAll.length []
+  constIncl := (NatTree.ofList inclRules).toList tableAll.length []
   constNeeds := (tableAll.zipIdx.filter fun (e, _) => !e.2.2.2.isEmpty).map fun (e, i) => (i, e.2.2.2)
   modules := [w!"Leanify.Library.TypesModel"]
   tycons := classesAll
