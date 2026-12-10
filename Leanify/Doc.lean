@@ -6612,6 +6612,65 @@ def newOpposite (tc : Ty) : M (Option BindInfo) := do
   let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [O])
   pure (some ⟨name, .kind n, some (.lam (.kind n) .tt (says.foldr Tm.and (.constAt cH [O, tc])))⟩)
 
+/-- The arguments of the formulas `\mathrm{Fun}(D,E)` in a formula (`\operatorname{Fun}(D,E)`), the
+innermost first. -/
+def functorCatNodes : Nat → MT → List (MT × MT)
+  | 0, _ => []
+  | f + 1, m =>
+    let inner := (mtChildren m).flatMap (functorCatNodes f)
+    match m with
+    | .app (.id n) [d, e] => if n == w!"Fun" then inner ++ [(d, e)] else inner
+    | _ => inner
+
+/-- A new type that is the category of the functors from the category `td` to the category `te`
+(`$\mathrm{Fun}(D,E)$`): its binder. The type has the classes that the class of such categories
+asks of it (a category) and that class at `td` and `te` (`Leanify.Types.VZFunctorCatOf D E`), and the
+binder says that it is that category (the constant of the role `functor category`,
+`Vocab.constIncl`), which the translator states as Mathlib's `D ⥤ E`
+(`Translate.builtFunctorCat`). The entries about it are read at it and at the two categories
+(`Elab.ensureFunctorCatEntries`). None in a vocabulary without these constants, or of types
+that are no categories. -/
+def newFunctorCat (td te : Ty) : M (Option BindInfo) := do
+  let (.tvar kd, .tvar ke) := (td, te) | return none
+  let some cH ← Elab.functorCatConst | return none
+  let some fc ← Elab.functorCatClass | return none
+  let V := (← get).vocab
+  let some tcon := V.tycons[fc]? | return none
+  -- (only of types with what the class asks of the two categories)
+  let hd ← Elab.classesOf kd
+  let he ← Elab.classesOf ke
+  unless tcon.argNeeds.all (fun c => V.givesClass hd (Ty.tapp (.tcon c) td) && V.givesClass he (Ty.tapp (.tcon c) te)) do
+    return none
+  let nm (k : Nat) : M Codes := do pure ((((← get).tyVars[k]?).map (·.1)).getD [63])
+  let name : Codes := w!"\\@F\\mathrm{Fun}(" ++ (← nm kd) ++ w!"," ++ (← nm ke) ++ w!")"
+  let cls : Ty := .tapp (.tapp (.tapp (.tcon fc) td) te) (.par 0)
+  let own : List Ty := tcon.needs.map fun c => Ty.tapp (.tcon c) (.par 0)
+  let n ← Elab.bindType name (own ++ [cls])
+  let O := Ty.tvar n
+  Elab.ensureFunctorCatEntries O td te
+  let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [O])
+  pure (some ⟨name, .kind n, some (.lam (.kind n) .tt (says.foldr Tm.and (.constAt cH [O, td, te])))⟩)
+
+/-- The binders of the categories of functors that the formulas `ms` write
+(`$\mathrm{Fun}(D,E)$`) and that the binders `known` do not have yet (`newFunctorCat`), each read
+in the scope of `known` and of those bound before it: `\mathrm{Fun}(C,\mathrm{Fun}(D,E))` after
+`\mathrm{Fun}(D,E)`. The two categories are letters that the scope binds as types, or formulas
+that name all of a type bound before (an opposite, another category of functors). -/
+def ensureFunctorCats (ms : List MT) (known : List BindInfo) : M (List BindInfo) := do
+  let nodes := ms.flatMap (functorCatNodes 32)
+  if nodes.isEmpty || (← Elab.functorCatClass).isNone then return []
+  let mut out : List BindInfo := []
+  for (a, b) in nodes do
+    let sc : Scope := ((known ++ out).map fun (b : BindInfo) => (b.name, b.ty)).reverse
+    let st0 ← get
+    let d ← Elab.wholeTypeOf (Elab.term 100000) sc none a
+    let e ← Elab.wholeTypeOf (Elab.term 100000) sc none b
+    set st0
+    if let (some d, some e) := (d, e) then
+      if (← Elab.functorCatIn sc d e).isNone then
+        if let some bi ← newFunctorCat d e then out := out ++ [bi]
+  pure out
+
 /-- The binders of the opposites of categories that the formulas `ms` write and that the binders
 `known` do not have yet (`newOpposite`), each read in the scope of `known` and of the opposites
 bound before it: the opposite of an opposite after it. -/
@@ -6704,6 +6763,15 @@ def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
       (Math.simplify (f.length + 1) f).bind fun ts =>
         (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
     let new ← ensureSigmas ms (← get).envBinders
+    if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
+  -- (and the categories of functors between categories of the result, `$\mathrm{Fun}(D,E)$`:
+  -- after the opposites, of which they may be made)
+  if (← Elab.functorCatClass).isSome && toks.any (fun (p : PTok) => p.tok == .cmd w!"mathrm" || p.tok == .cmd w!"operatorname") then
+    let fs := Notation.formulas (toks.length + 1) toks []
+    let ms : List MT := fs.filterMap fun (f : List PTok) =>
+      (Math.simplify (f.length + 1) f).bind fun ts =>
+        (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
+    let new ← ensureFunctorCats ms (← get).envBinders
     if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
   if !(toks.any fun (p : PTok) => p.tok == .cmd w!"times") then return
   let fs := Notation.formulas (toks.length + 1) toks []
@@ -6808,6 +6876,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
         out := out ++ (← ensureOpposites [d] (before ++ out))
         out := out ++ (← ensureTensors [d] (before ++ out))
         out := out ++ (← ensureSigmas [d] (before ++ out))
+        out := out ++ (← ensureFunctorCats [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
         out := out ++ (← everyAfter (before ++ out) vs d)
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
@@ -7067,6 +7136,8 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
     out := out ++ (← ensureOpposites maths (before ++ out))
     out := out ++ (← ensureTensors maths (before ++ out))
     out := out ++ (← ensureSigmas maths (before ++ out))
+    -- (and a category of functors, `let $F\colon C\to\mathrm{Fun}(D,E)$ be a functor`)
+    out := out ++ (← ensureFunctorCats maths (before ++ out))
     out := out ++ (← ensureProducts maths (before ++ out))
     match b with
     | .every vs d =>

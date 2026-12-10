@@ -635,6 +635,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     if let some e ← builtProduct C ls n b then return e
     if let some e ← builtOpposite C ls n b then return e
     if let some e ← builtTensor C ls n b then return e
+    if let some e ← builtFunctorCat C ls n b then return e
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
@@ -972,6 +973,44 @@ where
                 let some i ← synthInstance? (← inferType m) | return none
                 unless ← isDefEq m i do return none
           else keep := keep ++ [h]
+        | _ => keep := keep ++ [h]
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do
+        let some i ← synthInstance? (← inferType m) | return none
+        unless ← isDefEq m i do return none
+    some <$> hyps C' ls' keep body
+  /-- The type that `$\mathrm{Fun}(D,E)$` binds, stated as Mathlib's category of functors `D ⥤ E`
+  (`Leanify.Types.UFunctorOf D E`). The reading binds a type `O` with the class of a category of
+  the functors from `D` to `E` and the statement of the role `functor category` at `[O, D, E]`
+  that it is one (`Doc.newFunctorCat`), with a theorem of the model (`Vocab.constBuilt`,
+  `vzfuncat_built`) that says it of `D ⥤ E`. The statement is written for `D ⥤ E`: its classes
+  are Mathlib's instances, and the hypothesis, which is the theorem, is left out. -/
+  builtFunctorCat (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
+    let .imp cl body := b | return none
+    let ps := parts cl
+    let thmOf : Tm → Codes
+      | .constAt i [.tvar n', _, _] => if n' == n && C.vocab.constIncl.getD i [] == w!"functor category" then C.vocab.constBuilt.getD i [] else []
+      | _ => []
+    let some k := ps.findIdx? (fun h => !(thmOf h).isEmpty) | return none
+    let some (.constAt _ [_, td, te]) := ps[k]? | return none
+    -- (with the classes of the two categories, which follow them: `atTypes`)
+    let FT? ← try
+        pure (some (← atTypes m!"the category of functors" (mkConst `Leanify.Types.UFunctorOf) [← tyExpr C td, ← tyExpr C te]))
+      catch _ => pure none
+    let some FT := FT? | return none
+    let thm ← leanConst "the theorem of a built type" (thmOf (ps.getD k .tt))
+    let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+    let C' := { C with bound := (n, FT) :: C.bound }
+    let ls' := FT :: ls
+    let mut keep : List Tm := []
+    for (h, j) in ps.zipIdx do
+      if j == k then
+        -- (the hypothesis is what the theorem says of Mathlib's type)
+        unless ← isDefEq (← term { C' with names := [] } ls' h) stmt do return none
+      else
+        match h with
+        | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
+        | .tt => pure ()
         | _ => keep := keep ++ [h]
     for m in ms do
       unless ← m.mvarId!.isAssigned do

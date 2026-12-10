@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The category of the functors between two categories of the article, written $\mathrm{Fun}(D,E)$, as a type that the reading builds and the Lean statement writes as Mathlib's `D ⥤ E` (full Mathlib support, batch VZ, checkpoint 5): its morphisms are the natural transformations, an object `X` is applied as a functor (`X(c)`, `X(g)`) and a morphism `\alpha` by its components (`\alpha_c`, `\alpha(c)`), a functor `F\colon C\to\mathrm{Fun}(D,E)` is a functor of two variables (`F(c)(d)`), and categories of functors nest (`\mathrm{Fun}(C,\mathrm{Fun}(D,E))`) and take opposites (`\mathrm{Fun}(C^{\mathrm{op}},D)`, presheaves with values in a category of the article). Then the rows of the ledger that need it: tensoring on the left and on the right of a monoidal category as functors into its category of endofunctors, and the left and right adjoints of evaluation at an object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of functors, batch VZ (5)}
+
+\begin{lemma}\label{funcatmono}
+Let $C$ and $D$ be categories, let $X,Y\in\mathrm{Fun}(C,D)$ and let $f\colon X\to Y$ be an isomorphism. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{funcatcompiso}
+Let $C$ and $D$ be categories, let $X,Y\in\mathrm{Fun}(C,D)$, let $\alpha\colon X\to Y$ be a morphism and let $c\in C$. If $\alpha$ is an isomorphism, then $\alpha_c$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{funcatmapid}
+Let $C$ and $D$ be categories, let $X\in\mathrm{Fun}(C,D)$ and let $c\in C$. Then $X(\mathrm{id}_c)=\mathrm{id}_{X(c)}$.
+\end{lemma}
+
+\begin{lemma}\label{funcatnatural}
+Let $C$ and $D$ be categories, let $X,Y\in\mathrm{Fun}(C,D)$ and let $\alpha\colon X\to Y$ be a morphism. Let $c,e\in C$ and let $g\colon c\to e$ be a morphism. Then $\alpha_e\circ X(g)=Y(g)\circ\alpha_c$.
+\end{lemma}
+
+\begin{lemma}\label{funcatcompapp}
+Let $C$ and $D$ be categories, let $X,Y,Z\in\mathrm{Fun}(C,D)$, let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms and let $c\in C$. Then $(g\circ f)(c)=g(c)\circ f(c)$.
+\end{lemma}
+
+\begin{lemma}\label{funcatcurried}
+Let $C$, $D$ and $E$ be categories, let $F\colon C\to\mathrm{Fun}(D,E)$ be a functor, let $c\in C$ and let $d\in D$. Then $F(\mathrm{id}_c)(d)=\mathrm{id}_{F(c)(d)}$.
+\end{lemma}
+
+\begin{lemma}\label{funcatnested}
+Let $C$, $D$ and $E$ be categories, let $X\in\mathrm{Fun}(C,\mathrm{Fun}(D,E))$, let $c\in C$ and let $d\in D$. Then $X(c)(\mathrm{id}_d)=\mathrm{id}_{X(c)(d)}$.
+\end{lemma}
+
+\begin{lemma}\label{funcatpresheaf}
+Let $C$ and $D$ be categories, let $X\in\mathrm{Fun}(C^{\mathrm{op}},D)$ and let $c\in C$. Then $X(\mathrm{id}_{c^{\mathrm{op}}})=\mathrm{id}_{X(c^{\mathrm{op}})}$.
+\end{lemma}
+
+\begin{lemma}\label{tensoringleft}
+Let $C$ be a monoidal category, let $F\colon C\to\mathrm{Fun}(C,C)$ be a functor and let $X,Y\in C$. If $F$ is equal to the left tensoring functor of $C$, then $F(X)(Y)$ is equal to the tensor product of the objects $X$ and $Y$.
+\end{lemma}
+
+\begin{lemma}\label{tensoringright}
+Let $C$ be a monoidal category, let $F\colon C\to\mathrm{Fun}(C,C)$ be a functor and let $X,Y\in C$. If $F$ is equal to the right tensoring functor of $C$, then $F(X)(Y)$ is equal to the tensor product of the objects $Y$ and $X$.
+\end{lemma}
+
+\begin{lemma}\label{evalleftadjoint}
+Let $C$ be a category, let $D$ be a category with coproducts, let $G\colon D\to\mathrm{Fun}(C,D)$ be a functor and let $c\in C$. If $G$ is equal to the left adjoint of evaluation at $c$ on $\mathrm{Fun}(C,D)$, then $G$ is a left adjoint.
+\end{lemma}
+
+\begin{lemma}\label{evalrightadjoint}
+Let $C$ be a category, let $D$ be a category with products, let $G\colon D\to\mathrm{Fun}(C,D)$ be a functor and let $c\in C$. If $G$ is equal to the right adjoint of evaluation at $c$ on $\mathrm{Fun}(C,D)$, then $G$ is a right adjoint.
+\end{lemma}
+
+\end{document}

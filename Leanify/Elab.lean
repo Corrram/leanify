@@ -1346,6 +1346,59 @@ def sigmaIn (sc : Scope) (a i : Codes) : M (Option Nat) := do
     (st.envBinders.filterMap fun b => match b.ty with | .kind k => some k | _ => none)
   pure (ks.find? fun k => ((st.tyVars[k]?).map (·.1)) == some (sigmaName a i))
 
+/-- The constant of the role `functor category` in the vocabulary (`Vocab.constIncl`): the
+statement that a type is the category of the functors from one category to another
+(`$\mathrm{Fun}(D,E)$`, `Doc.newFunctorCat`). -/
+def functorCatConst : M (Option Nat) := do
+  pure ((← get).vocab.constIncl.findIdx? (· == w!"functor category"))
+
+/-- The class that says of a type that it is the category of the functors from one category to
+another (the one that the statement of the role `functor category` needs at `[par 1, par 2,
+par 0]`). -/
+def functorCatClass : M (Option Nat) := do
+  let some cH ← functorCatConst | return none
+  let V := (← get).vocab
+  pure (((V.constNeeds.lookup cH).getD []).findSome? fun c => match c.conApp with
+    | some (k, [.par 1, .par 2, .par 0]) => some k
+    | _ => none)
+
+/-- The type of the article that the scope has bound as the category of the functors from `d`
+to `e` (`Doc.newFunctorCat`), if any. -/
+def functorCatIn (sc : Scope) (d e : Ty) : M (Option Nat) := do
+  let some fc ← functorCatClass | return none
+  let ks : List Nat := (sc.filterMap fun ((_, t) : Local) => match t with | .kind k => some k | _ => none) ++
+    ((← get).envBinders.filterMap fun b => match b.ty with | .kind k => some k | _ => none)
+  for k in ks do
+    if (← classesOf k).any (fun cl => cl.conApp == some (fc, [d, e, .tvar k])) then return some k
+  return none
+
+/-- The entries of the vocabulary about the category `o` of the functors from `d` to `e`: those
+whose constants need the class of such a category (`functorCatClass`), read at `[o, d, e]`, and
+at `[o, d]` where `d` is `e` (a functor of a category into its own functors, `C ⥤ (C ⥤ C)`). Once
+for each such category (`genericAt` holds the triple). Only these entries, so that the
+vocabulary of an article without `\mathrm{Fun}` is as it was. -/
+def ensureFunctorCatEntries (o d e : Ty) : M Unit := do
+  let some fc ← functorCatClass | return
+  let st ← get
+  let mark : Ty := .fn o (.fn d (.fn e (.tcon fc)))
+  if st.genericAt.contains mark then return
+  let V := st.vocab
+  let isFc (c : Ty) : Bool := (c.conApp.map (·.1)) == some fc
+  let need (t : Tm) : Bool := (V.needsOf t).any isFc
+  let needC (i : Nat) : Bool := ((V.constNeeds.lookup i).getD []).any isFc
+  let G := V.generic
+  let P : Generic :=
+    { nouns := G.nouns.filter fun n => need n.pred || (n.arg.any fun a => need a.2.2)
+      mods := G.mods.filter fun m => need m.pred
+      adjectives := G.adjectives.filter fun a => need a.pred
+      notions := G.notions.filter fun n => need n.value
+      methods := G.methods.filter fun m => needC m.const }
+  let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
+  let cl := V.classesAt classes o ++ V.classesAt classes d ++ V.classesAt classes e
+  let D := (V.emptiedFor P).instancesFor [o, d, e] cl
+  let D := if d == e then D.instancesFor [o, d] cl else D
+  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
+
 /-- A variable of the scope that is an element of the domain of a set of sets (`$B\in
 \mathcal{A}$` after `$f\colon\mathcal{A}\to X$`), as the set that it is: the term and the type
 of the elements of that set. -/
@@ -1462,6 +1515,8 @@ def tyName (t : Ty) : M Codes := do
     | some (92 :: 64 :: 80 :: a) => pure (w!"$" ++ a ++ w!"$")
     -- (the tensor product of two modules, `Doc.newTensor`: its name has the three)
     | some (92 :: 64 :: 84 :: a) => pure (w!"$" ++ a ++ w!"$")
+    -- (a category of functors, `Doc.newFunctorCat`: its name is its formula)
+    | some (92 :: 64 :: 70 :: a) => pure (w!"$" ++ a ++ w!"$")
     | some nm => pure (w!"$" ++ nm ++ w!"$")
     | none => pure w!"this type"
   | _ => pure w!"this type"
@@ -1492,6 +1547,7 @@ def kindName (t : Ty) : M Codes := do
     | some (92 :: 64 :: 83 :: a) => pure (w!"an element of the subset $" ++ a ++ w!"$ as a domain")
     | some (92 :: 64 :: 80 :: a) => pure (w!"an element of $" ++ a ++ w!"$")
     | some (92 :: 64 :: 84 :: a) => pure (w!"an element of $" ++ a ++ w!"$")
+    | some (92 :: 64 :: 70 :: a) => pure (w!"an object of $" ++ a ++ w!"$")
     | some nm => pure (w!"an element of $" ++ nm ++ w!"$")
     | none => pure w!"an element of a type of the article"
   | .kind _ => pure w!"a type of the article"
@@ -1983,8 +2039,10 @@ def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
         let (t, t') ← callMethod ty .mul [head, a']
         pure (t, t', [])
       -- (an element of a sort with an application of its own that a formula gives, `F^{\mathrm{op}}(X)`
-      -- of a functor: the application of the argument's type, `methodsOf`)
-      else if rest.isEmpty && (match ty with | .tapp (.tapp (.tcon _) _) _ => true | _ => false) &&
+      -- of a functor: the application of the argument's type, `methodsOf`; and of a type of the
+      -- article with one and of its morphisms, `F(X)(Y)` of an object `F(X)` of a category of
+      -- functors, `F(f)(Y)` of a morphism)
+      else if rest.isEmpty && (match ty with | .tapp (.tapp (.tcon _) _) _ => true | .tvar _ => true | .tapp (.tcon _) (.tvar _) => true | _ => false) &&
           ((← methodsOf ty .call).any fun (_, cty) => match cty with | .fn _ (.fn a' _) => a' == aty | _ => false) then do
         let some (c, cty) := (← methodsOf ty .call).find? (fun (_, cty) => match cty with | .fn _ (.fn a' _) => a' == aty | _ => false)
           | fail E.type
@@ -3356,12 +3414,33 @@ def twoArgCons : Ty → List Nat
   | .tapp f a => twoArgCons f ++ twoArgCons a
   | _ => []
 
+/-- Whether the type `k` of the article is a category of functors (`Doc.newFunctorCat`). -/
+def isFunctorCat (k : Nat) : M Bool := do
+  let some fc ← functorCatClass | return false
+  pure ((← classesOf k).any fun cl => (cl.conApp.map (·.1)) == some fc)
+
+/-- Whether the article has bound a category of functors (`Doc.newFunctorCat`). -/
+def anyFunctorCat : M Bool := do
+  let some fc ← functorCatClass | return false
+  pure ((← get).tyVars.any fun (e : Codes × List Ty) => e.2.any fun cl => (cl.conApp.map (·.1)) == some fc)
+
+/-- Whether the objects of the sort `t` have components: a sort that names a constructor with a
+composition (`builtComposition`: functors and natural transformations between categories of the
+article), and a category of functors that the reading binds and its morphisms
+(`Doc.newFunctorCat`: `X_c` of an object, `\alpha_c` of a morphism). -/
+def hasComponents (t : Ty) : M Bool := do
+  if !(← (twoArgCons t).filterM fun k => do pure (← builtComposition k).isSome).isEmpty then return true
+  match t with
+  | .tapp (.tcon _) (.tvar k) => isFunctorCat k
+  | .tvar k => isFunctorCat k
+  | _ => pure false
+
 /-- The value at an argument of a composite that a formula gives, of a sort with components (one that
 names a constructor with a composition, `builtComposition`): `(\beta\circ\alpha)(X)` of two natural
 transformations, the method `.call` of the sort whose argument has the argument's type (Mathlib
 `(α ≫ β).app X`). `none` of any other sort. -/
 def componentAt (c : Tm) (cty : Ty) (a : Tm) (aty : Ty) : M (Option (Tm × Ty)) := do
-  if (← (twoArgCons cty).filterM fun k => do pure (← builtComposition k).isSome).isEmpty then return none
+  unless ← hasComponents cty do return none
   let calls ← methodsOf cty .call
   match calls.find? (fun (_, mty) => match mty with | .fn _ (.fn a' _) => a' == aty | _ => false) with
   | some (cm, mty) => pure (some (Tm.app (.app cm c) a, resultTy 2 mty))
@@ -3480,6 +3559,37 @@ def tensorTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF)
   if r.isNone then set st0
   pure r
 
+/-- A formula that names a type of the article as a whole: a letter that the scope binds as a
+type (`D`), or a formula that `T` reads as all of a type (`C^{\mathrm{op}}`,
+`\mathrm{Fun}(C,D)`). -/
+def wholeTypeOf (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option Ty) := do
+  if let .id n := m then
+    if let some (_, .kind k) := lookupLocal sc n then return some (.tvar k)
+  let st0 ← get
+  match ← tryCatch (some <$> T sc pf m) (fun _ => pure none) with
+  | some (.lam (.tvar k) .tt .tt, .fn (.tvar k') .prop) =>
+    if k == k' then return some (.tvar k)
+    set st0
+    return none
+  | _ =>
+    set st0
+    return none
+
+/-- `\mathrm{Fun}(D,E)` (`\operatorname{Fun}(D,E)`), read by `T`, where the scope has bound the
+category of the functors from `D` to `E` (`Doc.newFunctorCat`): all of it (a domain, `$X\in
+\mathrm{Fun}(D,E)$`, the target of a functor `$F\colon C\to\mathrm{Fun}(D,E)$`). `none` for
+any other formula, and where the article gives `\mathrm{Fun}` a meaning of its own. -/
+def functorCatTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  let .app (.id n) [a, b] := m | return none
+  unless n == w!"Fun" do return none
+  if (lookupLocal sc n).isSome || (← lookupGlob n).isSome then return none
+  if (← functorCatClass).isNone then return none
+  let some d ← wholeTypeOf T sc pf a | return none
+  let some e ← wholeTypeOf T sc pf b | return none
+  if let some o ← functorCatIn sc d e then
+    return some (.lam (.tvar o) .tt .tt, .fn (.tvar o) .prop)
+  return none
+
 -- (the compiler needs more than its default budget for a definition of this size)
 set_option maxHeartbeats 800000 in
 /-- Elaborate a formula. Fuel bounds the recursion (kernel-reducible). -/
@@ -3494,6 +3604,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     -- has bound it, `Doc.newSigma`: all of it)
     if let some (a, i) := sigmaParts m0 then
       if let some k ← sigmaIn sc a i then return (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
+    -- (the category of the functors between two categories of the article, `\mathrm{Fun}(D,E)`)
+    if let some r ← functorCatTerm (term f) sc pf m0 then return r
     -- `Q(\nu)` for the `Q` of `there is $Q=Q(\nu)$`
     let als : List (Codes × List Codes × MT) := (← get).aliases
     let m : MT := match m0 with
@@ -4304,7 +4416,7 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           -- (of two natural transformations, `(\beta\circ\alpha)(X)`: the component of the composite;
           -- only in an article with a sort of functors, `genericAt`)
           let stE ← get
-          if !(stE.genericAt.any fun t => !(twoArgCons t).isEmpty) then throw e
+          if !(stE.genericAt.any fun t => !(twoArgCons t).isEmpty) && !(← anyFunctorCat) then throw e
           set st0
           let alt ← tryCatch (do
               let [a] := args | pure none
@@ -6212,9 +6324,10 @@ where
             | none => pure ()
         -- `\alpha_X` of a natural transformation and an object, `F_X` of a functor: the application of
         -- a sort of the categories of the article (one that names a constructor with a composition,
-        -- `builtComposition`) to an argument of the type of one of its applications
+        -- `builtComposition`, or a category of functors and its morphisms, `hasComponents`) to an
+        -- argument of the type of one of its applications
         if let some (j, t) := lookupLocal sc key then
-          if !(← (twoArgCons t).filterM fun k => do pure (← builtComposition k).isSome).isEmpty then
+          if ← hasComponents t then
             let calls ← methodsOf t .call
             if !calls.isEmpty then
               let stI ← get

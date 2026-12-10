@@ -5352,7 +5352,8 @@ def classes : List TyCon := [
   { name := w!"multi-index", lean := w!"Leanify.Types.KNMultiIndex" },  -- K0 + 158
   { name := w!"multivariate polynomial", lean := w!"MvPolynomial", args := [.par 1], needs := [143], pairs := true },  -- K0 + 159
   { name := w!"tensor product of modules", lean := w!"Leanify.Types.MNTensorOf", args := [.par 1, .par 2, .par 3], needs := [24, 35], argNeeds := [11, 35] },  -- K0 + 160
-  { name := w!"disjoint union of a family of subsets", lean := w!"Leanify.Types.MNSigmaValOf", args := [.par 1, .par 2] }  -- K0 + 161
+  { name := w!"disjoint union of a family of subsets", lean := w!"Leanify.Types.MNSigmaValOf", args := [.par 1, .par 2] },  -- K0 + 161
+  { name := w!"functor category", lean := w!"Leanify.Types.VZFunctorCatOf", args := [.par 1, .par 2], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] }  -- K0 + 162
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7599,7 +7600,15 @@ def table25 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ SP ⟶ .prop, w!"\\operatorname{QBSaturationDomOf}", w!"Leanify.Types.QBSaturationDomOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2202
   (SP ⟶ SP ⟶ SP, w!"\\operatorname{saturation}", w!"Leanify.Types.QBSubalgebraSaturationOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2203
   (P ⟶ .par 2, w!"\\operatorname{val}", w!"Leanify.Types.MNsigmaValueOf", [(.tapp (.tapp (.tapp (.tcon (K0 + 161)) (Q)) (.par 2)) (P))]),  -- C0 + 2204
-  ((P ⟶ .par 2) ⟶ (Q ⟶ .par 2 ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsSigma}", w!"Leanify.Types.MNIsSigmaOf", [clsOver (K0 + 95) Q, (.tapp (.tapp (.tapp (.tcon (K0 + 161)) (Q)) (.par 2)) (P))])]  -- C0 + 2205
+  ((P ⟶ .par 2) ⟶ (Q ⟶ .par 2 ⟶ .prop) ⟶ .prop, w!"\\operatorname{IsSigma}", w!"Leanify.Types.MNIsSigmaOf", [clsOver (K0 + 95) Q, (.tapp (.tapp (.tapp (.tcon (K0 + 161)) (Q)) (.par 2)) (P))]),  -- C0 + 2205
+  (.prop, w!"\\operatorname{IsFunctorCategory}", w!"Leanify.Types.VZIsFunctorCatOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2206
+  (P ⟶ Q ⟶ (.par 2), w!"#1(#2)", w!"Leanify.Types.VZFunCatObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2207
+  (P ⟶ cls (SegA4.K0 + 4) (Q) ⟶ cls (SegA4.K0 + 4) ((.par 2)), w!"#1(#2)", w!"Leanify.Types.VZFunCatMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2208
+  (cls (SegA4.K0 + 4) (P) ⟶ Q ⟶ cls (SegA4.K0 + 4) ((.par 2)), w!"#1_{#2}", w!"Leanify.Types.VZFunCatAppOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2209
+  (SQ ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), w!"\\operatorname{tensoringLeft}", w!"Leanify.Types.VZTensoringLeftOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 7) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) (Q)) (P)]),  -- C0 + 2210
+  (SQ ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), w!"\\operatorname{tensoringRight}", w!"Leanify.Types.VZTensoringRightOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 7) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) (Q)) (P)]),  -- C0 + 2211
+  (Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) (P)), w!"\\operatorname{evaluationLeftAdjoint}", w!"Leanify.Types.VZEvalLeftAdjointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 45) ((.par 2))]),  -- C0 + 2212
+  (Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) (P)), w!"\\operatorname{evaluationRightAdjoint}", w!"Leanify.Types.VZEvalRightAdjointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 46) ((.par 2))])]  -- C0 + 2213
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -7868,7 +7877,9 @@ def indexed : List Nat := [
   C0 + 2130,
   C0 + 2131,
   C0 + 2132,
-  C0 + 2133
+  C0 + 2133,
+  C0 + 2208,
+  C0 + 2209
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -7898,7 +7909,8 @@ def roles : List (Nat × Codes) := [
   (C0 + 2097, w!"tensor algebra"),
   (C0 + 2098, w!"tensor base change"),
   (C0 + 2204, w!"sigma value"),
-  (C0 + 2205, w!"sigma")
+  (C0 + 2205, w!"sigma"),
+  (C0 + 2206, w!"functor category")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
@@ -7907,7 +7919,8 @@ def builtThms : List (Nat × Codes) := [
   (C0 + 2061, w!"Leanify.Types.MNtensor_built"),
   (C0 + 2097, w!"Leanify.Types.MNalgTensor_built"),
   (C0 + 2098, w!"Leanify.Types.MNbaseChange_built"),
-  (C0 + 2205, w!"Leanify.Types.MNsigma_built")
+  (C0 + 2205, w!"Leanify.Types.MNsigma_built"),
+  (C0 + 2206, w!"Leanify.Types.vzfuncat_built")
 ]
 def kindsQN11 : List Noun := [
   kindOf phrase!"Borel real normed space" phrase!"Borel real normed spaces" [cls 26, clsR 27, cls 85, cls 158] "a real normed space with the measurable structure of its Borel sets (Mathlib `NormedAddCommGroup E`, `NormedSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
@@ -12589,6 +12602,15 @@ def notionsMN51 : List Notion := [
     doc := "of an element `x` of a set `X` and an index `i` with `x ∈ A_i`, for the disjoint union `⊔ A_i` of a family of subsets of `X`: the element `(i, x)` of the disjoint union, defined where `x ∈ A_i` (Mathlib `Sigma.mk`, `Function.Embedding.sigmaMk`)" },
   { name := phrase!"copy of $v$", ty := .par 2 ⟶ P, value := close <| lamT (.par 2) (fun _ => tt) fun x => theT P fun z => eq (app (lift (.constAt (C0 + 2204) [P, Q, .par 2])) z) x,
     doc := "of an element `x` of a set `X` that lies in exactly one member of a family `(A_i)` of subsets of `X`, for the disjoint union `⊔ A_i`: the element `(i, x)` with the index `i` of that member, defined where there is exactly one (Mathlib `Set.unionEqSigmaOfDisjoint`, of a pairwise disjoint family)" }]
+def notionsVZ51 : List Notion := [
+  { name := phrase!"left tensoring functor of $v$", ty := SQ ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), value := close <| lamT (SQ) (fun _ => tt) fun c => app (lift (.constAt (C0 + 2210) [P, Q])) c,
+    doc := "of a monoidal category `C`: the functor `C ⥤ Fun(C, C)` that takes `X` to the functor `Y ↦ X ⊗ Y` (Mathlib `CategoryTheory.MonoidalCategory.tensoringLeft`)" },
+  { name := phrase!"right tensoring functor of $v$", ty := SQ ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), value := close <| lamT (SQ) (fun _ => tt) fun c => app (lift (.constAt (C0 + 2211) [P, Q])) c,
+    doc := "of a monoidal category `C`: the functor `C ⥤ Fun(C, C)` that takes `X` to the functor `Y ↦ Y ⊗ X` (Mathlib `CategoryTheory.MonoidalCategory.tensoringRight`)" },
+  { name := phrase!"left adjoint of evaluation at $v$ on $v$", ty := Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) (P)), value := close <| lamT (Q) (fun _ => tt) fun c => lamT (SP) (fun _ => tt) fun o => app (app (lift (.constAt (C0 + 2212) [P, Q, (.par 2)])) c) o,
+    doc := "of an object `c` of a category `C` and the category of the functors from `C` to a category `D` with coproducts: the functor `D ⥤ Fun(C, D)` left adjoint to the evaluation at `c`, `d ↦ (c' ↦ ∐_{c ⟶ c'} d)` (Mathlib `CategoryTheory.evaluationLeftAdjoint`)" },
+  { name := phrase!"right adjoint of evaluation at $v$ on $v$", ty := Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) (P)), value := close <| lamT (Q) (fun _ => tt) fun c => lamT (SP) (fun _ => tt) fun o => app (app (lift (.constAt (C0 + 2213) [P, Q, (.par 2)])) c) o,
+    doc := "of an object `c` of a category `C` and the category of the functors from `C` to a category `D` with products: the functor `D ⥤ Fun(C, D)` right adjoint to the evaluation at `c`, `d ↦ (c' ↦ ∏_{c' ⟶ c} d)` (Mathlib `CategoryTheory.evaluationRightAdjoint`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13540,9 +13562,12 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51
 -- «SegA: notations»
 def methods : List Method := [
+  { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },
+  { ty := P, op := .call, const := C0 + 2208, doc := "`X(g)` of an object of the category of the functors from `D` to `E` and a morphism of `D`: the morphism that the functor takes it to (Mathlib `X.map g`)" },
+  { ty := cls (SegA4.K0 + 4) (P), op := .call, const := C0 + 2209, doc := "`\\alpha_d`, `\\alpha(d)` of a morphism of the category of the functors from `D` to `E` (a natural transformation) and an object of `D`: its component at the object (Mathlib `α.app d`)" },
       { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },
       { ty := (cls (K0 + 158) (P)), op := .call, const := C0 + 2041, doc := "`m(x)` of a multi-index and a point: its exponent there, a natural number (Mathlib `m x`)" },
       { ty := (cls (K0 + 154) (P)), op := .le, const := C0 + 2010, doc := "`a\\le b` of two elements of a preordered type with a top adjoined (Mathlib `WithTop`, where `⊤` is above every element)" },

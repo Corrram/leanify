@@ -615,6 +615,7 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Adjunction.Evaluation
 import Mathlib.RingTheory.PowerSeries.Restricted
 import Mathlib.RingTheory.PowerSeries.GaussNorm
 import Mathlib.RingTheory.PowerSeries.Inverse
@@ -6775,6 +6776,38 @@ theorem MNsigma_built {ι X : Type} (A : ι → Set X) : MNIsSigmaOf (MNsigmaVal
     change j = i at h1
     change y = x at h2
     subst h1; subst h2; exact hy
+/-- (VZ, checkpoint 5) A category `O` whose objects are the functors from `D` to `E`, given by functors to and from
+Mathlib's `D ⥤ E`. The reading binds `\mathrm{Fun}(D,E)` as a type of the article with this class
+(`Doc.newFunctorCat`), and the translator states it as `D ⥤ E` itself (`vzfuncat_built`), where the functors are
+identities. -/
+class VZFunctorCatOf (D E : Type) [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] (O : Type) [Leanify.Types.SmallCategory O] where
+  toFun : CategoryTheory.Functor O (UFunctorOf D E)
+  ofFun : CategoryTheory.Functor (UFunctorOf D E) O
+/-- Mathlib's `D ⥤ E` is the category of the functors from `D` to `E`. -/
+@[reducible] instance VZFunctorCatOf.instFun (D E : Type) [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] : VZFunctorCatOf D E (UFunctorOf D E) :=
+  ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+/-- The type `O` is the category of the functors from `D` to `E`: its functors to and from `D ⥤ E` are inverse to
+each other. -/
+abbrev VZIsFunctorCatOf (O D E : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] [VZFunctorCatOf D E O] : Prop :=
+  CategoryTheory.Functor.comp (VZFunctorCatOf.ofFun (D := D) (E := E) (O := O)) VZFunctorCatOf.toFun = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (VZFunctorCatOf.toFun (D := D) (E := E) (O := O)) VZFunctorCatOf.ofFun = CategoryTheory.Functor.id _
+theorem vzfuncat_built {D E : Type} [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] : VZIsFunctorCatOf (UFunctorOf D E) D E := ⟨rfl, rfl⟩
+abbrev VZFunCatObjOf {O D E : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] [VZFunctorCatOf D E O] (X : O) (d : D) : E :=
+  ((VZFunctorCatOf.toFun (D := D) (E := E)).obj X).obj d
+abbrev VZFunCatMapOf {O D E : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] [VZFunctorCatOf D E O] {a b : D} (X : O) (g : a ⟶ b) :
+    VZFunCatObjOf (E := E) X a ⟶ VZFunCatObjOf (E := E) X b :=
+  ((VZFunctorCatOf.toFun (D := D) (E := E)).obj X).map g
+abbrev VZFunCatAppOf {O D E : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] [VZFunctorCatOf D E O] {X Y : O} (α : X ⟶ Y) (d : D) :
+    VZFunCatObjOf (E := E) X d ⟶ VZFunCatObjOf (E := E) Y d :=
+  ((VZFunctorCatOf.toFun (D := D) (E := E)).map α).app d
+abbrev VZTensoringLeftOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [VZFunctorCatOf C C O] (_ : Set C) : UFunctorOf C O :=
+  CategoryTheory.Functor.comp (CategoryTheory.MonoidalCategory.tensoringLeft C) VZFunctorCatOf.ofFun
+abbrev VZTensoringRightOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [VZFunctorCatOf C C O] (_ : Set C) : UFunctorOf C O :=
+  CategoryTheory.Functor.comp (CategoryTheory.MonoidalCategory.tensoringRight C) VZFunctorCatOf.ofFun
+noncomputable abbrev VZEvalLeftAdjointOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [HasCoproductsOf D] (c : C) (_ : Set O) : UFunctorOf D O :=
+  CategoryTheory.Functor.comp (CategoryTheory.evaluationLeftAdjoint D c) VZFunctorCatOf.ofFun
+noncomputable abbrev VZEvalRightAdjointOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [HasProductsOf D] (c : C) (_ : Set O) : UFunctorOf D O :=
+  CategoryTheory.Functor.comp (CategoryTheory.evaluationRightAdjoint D c) VZFunctorCatOf.ofFun
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
