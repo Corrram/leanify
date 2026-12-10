@@ -7559,8 +7559,45 @@ def table24 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ cls (K0 + 19), w!"\\operatorname{addHaarMeasure}", w!"Leanify.Types.QBAddHaarMeasureOf", [cls 168, cls 13, cls 88, cls 85, cls 158]),  -- C0 + 2164
   (SP ⟶ .prop, w!"\\operatorname{Nonempty}", w!"Leanify.Types.QBSetNonemptyOf", []),  -- C0 + 2165
   (SP ⟶ SP, w!"\\operatorname{powCardSubgroup}", w!"Leanify.Types.QBPowCardSubgroupOf", [cls 4, cls 21]),  -- C0 + 2166
-  (SP ⟶ SP, w!"\\operatorname{smulCardAddSubgroup}", w!"Leanify.Types.QBSMulCardAddSubgroupOf", [cls 168, cls 21])]  -- C0 + 2167
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24
+  (SP ⟶ SP, w!"\\operatorname{smulCardAddSubgroup}", w!"Leanify.Types.QBSMulCardAddSubgroupOf", [cls 168, cls 21]),  -- C0 + 2167
+  (SP, w!"\\operatorname{maxNilpotentIdeal}", w!"Leanify.Types.QBMaxNilpotentIdealOf", [cls 11 Q, cls 96, clsOver 97 Q]),  -- C0 + 2168
+  (cls (K0 + 150) ⟶ .real ⟶ .prop, w!"\\operatorname{IsRestricted}", w!"Leanify.Types.QBPowerSeriesIsRestrictedOf", [cls 91]),  -- C0 + 2169
+  (cls (K0 + 150) ⟶ ((P ⟶ .real)) ⟶ .real ⟶ .prop, w!"\\operatorname{HasGaussNorm}", w!"Leanify.Types.QBPowerSeriesHasGaussNormOf", [cls 10]),  -- C0 + 2170
+  (cls (K0 + 150) ⟶ (P ⟶ .real) ⟶ .real ⟶ .prop, w!"\\operatorname{QBGaussBoundedOf}", w!"Leanify.Types.QBGaussBoundedOf", [cls 10]),  -- C0 + 2171
+  (cls (K0 + 150) ⟶ ((P ⟶ .real)) ⟶ .real ⟶ .real, w!"\\operatorname{gaussNorm}", w!"Leanify.Types.QBPowerSeriesGaussNormOf", [cls 10]),  -- C0 + 2172
+  (P ⟶ .prop, w!"\\operatorname{QBIsUnitOf}", w!"Leanify.Types.QBIsUnitOf", [cls 3]),  -- C0 + 2173
+  (cls (K0 + 150) ⟶ P ⟶ cls (K0 + 150), w!"\\operatorname{invOfUnit}", w!"Leanify.Types.QBPowerSeriesInvOfUnitOf", [cls 10]),  -- C0 + 2174
+  (P ⟶ cls (K0 + 150), w!"\\operatorname{invUnitsSub}", w!"Leanify.Types.QBPowerSeriesInvUnitsSubOf", [cls 10]),  -- C0 + 2175
+  (SP ⟶ cls (K0 + 150), w!"\\operatorname{bernoulliPowerSeries}", w!"Leanify.Types.QBBernoulliPowerSeriesOf", [cls 12, cls 58]),  -- C0 + 2176
+  (SP ⟶ cls (K0 + 150), w!"\\operatorname{bernoulli'PowerSeries}", w!"Leanify.Types.QBBernoulliPrimePowerSeriesOf", [cls 12, cls 58]),  -- C0 + 2177
+  (((.real ⟶ SP)) ⟶ .prop, w!"\\operatorname{IsAscendingCentralSeries}", w!"Leanify.Types.QBAddAscendingCentralOf", [cls 168]),  -- C0 + 2178
+  (((.real ⟶ SP)) ⟶ .prop, w!"\\operatorname{IsDescendingCentralSeries}", w!"Leanify.Types.QBAddDescendingCentralOf", [cls 168]),  -- C0 + 2179
+  (SP ⟶ SQ, w!"\\operatorname{inertia}", w!"Leanify.Types.QBAddSubgroupInertiaOf", [cls 24, cls 4 Q, clsOver 178 Q]),  -- C0 + 2180
+  (SQ ⟶ ((SP ⟶ .prop)), w!"\\operatorname{primesOverFinset}", w!"Leanify.Types.QBPrimesOverFinsetOf", [cls 11 Q, cls 104, clsOver 37 Q]),  -- C0 + 2181
+  (cls (K0 + 150) ⟶ .prop, w!"\\operatorname{QBLogOfDomOf}", w!"Leanify.Types.QBLogOfDomOf", [cls 11]),  -- C0 + 2182
+  (cls (K0 + 150) ⟶ cls (K0 + 150), w!"\\operatorname{logOf}", w!"Leanify.Types.QBPowerSeriesLogOfOf", [cls 12, cls 58]),  -- C0 + 2183
+  (SP ⟶ ((SP ⟶ .prop)), w!"\\operatorname{absorbing}", w!"Leanify.Types.QBFilterAbsorbingOf", [cls 39 Q, cls 24, clsOver 35 Q]),  -- C0 + 2184
+  (((SP ⟶ .prop)) ⟶ .prop, w!"\\operatorname{IsApproximateUnit}", w!"Leanify.Types.QBFilterIsApproximateUnitOf", [cls 13, cls 3]),  -- C0 + 2185
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{QBMemPowersOf}", w!"Leanify.Types.QBMemPowersOf", [cls 3]),  -- C0 + 2186
+  (P ⟶ P ⟶ .real, w!"\\operatorname{log}", w!"Leanify.Types.QBSubmonoidLogOf", [cls 3]),  -- C0 + 2187
+  (C ⟶ .prop, w!"\\operatorname{QBOnUnitCircleOf}", w!"Leanify.Types.QBOnUnitCircleOf", []),  -- C0 + 2188
+  (C ⟶ C ⟶ .real, w!"\\operatorname{angleDiff}", w!"Leanify.Types.QBCircleAngleDiffOf", []),  -- C0 + 2189
+  (((C ⟶ P)) ⟶ .real ⟶ .prop, w!"\\operatorname{VerticalIntegrable}", w!"Leanify.Types.QBVerticalIntegrableOf", [cls 26]),  -- C0 + 2190
+  (SQ ⟶ SP, w!"\\operatorname{primaryComponent}", w!"Leanify.Types.QBIdealPrimaryComponentOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 2191
+  (((SP ⟶ .prop)), w!"\\operatorname{isotypicComponents}", w!"Leanify.Types.QBIsotypicComponentsOf", [cls 10 Q, cls 24, clsOver 35 Q]),  -- C0 + 2192
+  (SQ, w!"\\operatorname{nonZeroSMulDivisors}", w!"Leanify.Types.QBNonZeroSMulDivisorsOf", [cls 11 Q, cls 24, clsOver 35 Q])]  -- C0 + 2193
+def table25 : List (Ty × Codes × Codes × List Ty) := [
+  (SQ ⟶ SP, w!"\\operatorname{invSubmonoid}", w!"Leanify.Types.QBInvSubmonoidOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2194
+  (SQ ⟶ SP ⟶ SQ, w!"\\operatorname{localizationLocalizationSubmodule}", w!"Leanify.Types.QBLocLocSubmonoidOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2195
+  (SP ⟶ .prop, w!"\\operatorname{IsAugmentation}", w!"Leanify.Types.QBIsAugmentationOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2196
+  (((.real ⟶ P)) ⟶ SQ ⟶ .prop, w!"\\operatorname{submodule}", w!"Leanify.Types.QBAdicCauchyOf", [cls 11 Q, cls 24, clsOver 35 Q]),  -- C0 + 2197
+  (((P ⟶ P)) ⟶ .prop, w!"\\operatorname{IsExceptional}", w!"Leanify.Types.QBLinearEquivIsExceptionalOf", [cls 55 Q, cls 24, clsOver 35 Q]),  -- C0 + 2198
+  (SP ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{IsHeckeTriple}", w!"Leanify.Types.QBIsHeckeTripleOf", [cls 4]),  -- C0 + 2199
+  (P ⟶ SP, w!"\\operatorname{elemental}", w!"Leanify.Types.QBAlgebraElementalOf", [cls 11 Q, cls 10, clsOver 37 Q, cls 13, cls 87]),  -- C0 + 2200
+  (P ⟶ SP, w!"\\operatorname{elemental}", w!"Leanify.Types.QBNonUnitalElementalOf", [cls 11 Q, cls 10, clsOver 37 Q, cls 13, cls 87]),  -- C0 + 2201
+  (SP ⟶ SP ⟶ .prop, w!"\\operatorname{QBSaturationDomOf}", w!"Leanify.Types.QBSaturationDomOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 2202
+  (SP ⟶ SP ⟶ SP, w!"\\operatorname{saturation}", w!"Leanify.Types.QBSubalgebraSaturationOf", [cls 11 Q, cls 11, clsOver 37 Q])]  -- C0 + 2203
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -9881,6 +9918,37 @@ def modsQB11 : List Modifier := [
   { phrase := phrase!"pair-self-adjoint with respect to $v$ and $v$", prenominal := false, ty := MAT,
     pred := close <| lamT (MAT) (fun _ => tt) fun a0 => lamT (MAT) (fun _ => tt) fun a1 => lamT (MAT) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 2159) [P, Q])) s) a0) a1,
     doc := "of three square matrices `A`, `J` and `J₂` over a commutative ring: `Aᵀ J = J₂ A`, `(A, A)` is an adjoint pair for the bilinear forms of `J` and `J₂` (Mathlib `Matrix.IsAdjointPair J J₂ A A`, `pairSelfAdjointMatricesSubmodule J J₂`)" }]
+def modsQB21 : List Modifier := [
+  { phrase := phrase!"restricted at radius $v$", prenominal := false, ty := cls (K0 + 150),
+    pred := close <| lamT (.real) (fun _ => tt) fun a0 => lamT (cls (K0 + 150)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 2169) [P])) s) a0,
+    doc := "of a power series `f` over a normed ring and a real number `c`: `‖aₙ‖ |c|ⁿ → 0` (Mathlib `PowerSeries.IsRestricted c f`)" },
+  { phrase := phrase!"gauss-bounded for $v$ at $v$", prenominal := false, ty := cls (K0 + 150),
+    pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun a0 => lamT (.real) (fun _ => tt) fun a1 => lamT (cls (K0 + 150)) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 2170) [P])) s) a0) a1,
+    doc := "of a power series `f` over a ring, a map `v` from the ring to the real numbers and a real number `c`: the numbers `v(aₙ) cⁿ` are bounded above (Mathlib `PowerSeries.HasGaussNorm v c f`)" },
+  { phrase := phrase!"ascending central as a sequence of additive subgroups", prenominal := false, ty := (.real ⟶ SP),
+    pred := close <| lamT ((.real ⟶ SP)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2178) [P])) s,
+    doc := "of a sequence `(Hₙ)` of subsets of an additive group: additive subgroups with `H₀ = 0` and `x + g - x - g ∈ Hₙ` for `x ∈ Hₙ₊₁` and every `g` (Mathlib `AddSubgroup.IsAscendingCentralSeries`)" },
+  { phrase := phrase!"descending central as a sequence of additive subgroups", prenominal := false, ty := (.real ⟶ SP),
+    pred := close <| lamT ((.real ⟶ SP)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2179) [P])) s,
+    doc := "of a sequence `(Hₙ)` of subsets of an additive group: additive subgroups with `H₀` the whole group and `x + g - x - g ∈ Hₙ₊₁` for `x ∈ Hₙ` and every `g` (Mathlib `AddSubgroup.IsDescendingCentralSeries`)" },
+  { phrase := phrase!"approximating the identity", prenominal := false, ty := (SP ⟶ .prop),
+    pred := close <| lamT ((SP ⟶ .prop)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2185) [P])) s,
+    doc := "of a filter on a topological space with a multiplication: it is not the filter of all subsets, and `a m` tends to `m` along it for every `m` (Mathlib `Filter.IsApproximateUnit`)" },
+  { phrase := phrase!"vertically integrable at $v$", prenominal := false, ty := (C ⟶ P),
+    pred := close <| lamT (.real) (fun _ => tt) fun a0 => lamT ((C ⟶ P)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 2190) [P])) s) a0,
+    doc := "of a function from the complex numbers to a normed group and a real number `σ`: `t ↦ f(σ + i t)` is integrable on the real line (Mathlib `Complex.VerticalIntegrable f σ`)" },
+  { phrase := phrase!"augmenting over $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SQ) (fun _ => tt) fun _ => lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2196) [P, Q])) s,
+    doc := "of a subset `I` of an algebra `A` over a commutative ring `R`, said with `R`: an ideal of `A` that is a complement of the image of `R` as an `R`-submodule, `A = R ⊕ I` (Mathlib `Ideal.IsAugmentation R I`)" },
+  { phrase := phrase!"adically cauchy for $v$", prenominal := false, ty := (.real ⟶ P),
+    pred := close <| lamT (SQ) (fun _ => tt) fun a0 => lamT ((.real ⟶ P)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 2197) [P, Q])) s) a0,
+    doc := "of a sequence `(fₙ)` in a module over a commutative ring and an ideal `I`: `f_m - f_n ∈ I^m M` for `m ≤ n` (Mathlib `AdicCompletion.AdicCauchySequence.submodule I M`; of a set that is no ideal, of the ideal it generates)" },
+  { phrase := phrase!"exceptional as a linear automorphism over $v$", prenominal := false, ty := (P ⟶ P),
+    pred := close <| lamT (SQ) (fun _ => tt) fun _ => lamT ((P ⟶ P)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2198) [P, Q])) s,
+    doc := "of a map from a vector space over a division ring `K` to itself, said with `K`: a linear automorphism `e` such that `e - 1` has rank one and is not a transvection, i.e. a dilatation (Mathlib `LinearEquiv.IsExceptional`)" },
+  { phrase := phrase!"hecke-compatible with $v$ and $v$", prenominal := false, ty := SP,
+    pred := close <| lamT (SP) (fun _ => tt) fun a0 => lamT (SP) (fun _ => tt) fun a1 => lamT (SP) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 2199) [P])) s) a0) a1,
+    doc := "of three subsets `Δ`, `H₁`, `H₂` of a group: `Δ` is a submonoid, `H₁` and `H₂` subgroups contained in it, and the double cosets `H₁ g H₂` with `g ∈ Δ` are finite unions of left cosets of `H₂` (Mathlib `IsHeckeTriple Δ H₁ H₂`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11045,7 +11113,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -12460,6 +12528,54 @@ def notionsQB11 : List Notion := [
   { name := phrase!"order-multiple subgroup of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun x0 => app (lift (.constAt (C0 + 2165) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2167) [P])) x0,
     doms := [dom1 (SP) fun x => app (lift (.constAt (C0 + 2165) [P])) x],
     doc := "of a nonempty subset `S` of a finite additive group `G`: the set `|G| • S` of the sums of `|G|` elements of `S`, an additive subgroup (Mathlib `smulCardAddSubgroup S`; defined where `S` is nonempty)" }]
+def notionsQB21 : List Notion := [
+  { name := phrase!"maximal nilpotent ideal of $v$", ty := SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun _ => lift (.constAt (C0 + 2168) [P, Q]),
+    doc := "of a Lie algebra over a commutative ring: the sum of its nilpotent ideals, as a set (Mathlib `LieAlgebra.maxNilpotentIdeal`)" },
+  { name := phrase!"gauss norm of $v$ for $v$ at $v$", ty := cls (K0 + 150) ⟶ ((P ⟶ .real)) ⟶ .real ⟶ .real, value := close <| lamT (cls (K0 + 150)) (fun _ => tt) fun x0 => lamT ((P ⟶ .real)) (fun _ => tt) fun x1 => lamT (.real) (fun x2 => app (app (app (lift (.constAt (C0 + 2171) [P])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2172) [P])) x0) x1) x2,
+    doms := [none, none, dom3 (.real) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 2171) [P])) x0) x1) x2],
+    doc := "of a power series `f` over a ring, a map `v` from the ring to the real numbers and a real number `c`: the supremum of the numbers `v(aₙ) cⁿ` (Mathlib `PowerSeries.gaussNorm v c f`; defined where they are bounded above)" },
+  { name := phrase!"formal inverse of $v$ for the unit $v$", ty := cls (K0 + 150) ⟶ P ⟶ cls (K0 + 150), value := close <| lamT (cls (K0 + 150)) (fun _ => tt) fun x0 => lamT (P) (fun x1 => app (lift (.constAt (C0 + 2173) [P])) x1) fun x1 => app (app (lift (.constAt (C0 + 2174) [P])) x0) x1,
+    doms := [none, dom2 (P) fun _ x1 => app (lift (.constAt (C0 + 2173) [P])) x1],
+    doc := "of a power series `f` over a ring and a unit `u` of the ring: the power series `g` with `g₀ = u⁻¹` and `∑_{i+j=n} fᵢ gⱼ = 0` for `n > 0`, the inverse of `f` where `f₀ = u` (Mathlib `PowerSeries.invOfUnit f u`; defined where `u` is a unit)" },
+  { name := phrase!"formal inverse of the unit $v$ minus the variable", ty := P ⟶ cls (K0 + 150), value := close <| lamT (P) (fun x0 => app (lift (.constAt (C0 + 2173) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2175) [P])) x0,
+    doms := [dom1 (P) fun x0 => app (lift (.constAt (C0 + 2173) [P])) x0],
+    doc := "of a unit `u` of a ring: the power series `∑ u⁻⁽ⁿ⁺¹⁾ Xⁿ`, the inverse of `u - X` (Mathlib `PowerSeries.invUnitsSub u`; defined where `u` is a unit)" },
+  { name := phrase!"bernoulli power series over $v$", ty := SP ⟶ cls (K0 + 150), value := close <| lamT (SP) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2176) [P])) x0,
+    doc := "of a field of characteristic zero: the exponential generating function `∑ Bₙ Xⁿ / n!` of the Bernoulli numbers with `B₁ = -1/2`, the power series of `X / (eˣ - 1)` (Mathlib `bernoulliPowerSeries`)" },
+  { name := phrase!"positive bernoulli power series over $v$", ty := SP ⟶ cls (K0 + 150), value := close <| lamT (SP) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2177) [P])) x0,
+    doc := "of a field of characteristic zero: the exponential generating function `∑ B′ₙ Xⁿ / n!` of the Bernoulli numbers with `B′₁ = 1/2`, the power series of `X eˣ / (eˣ - 1)` (Mathlib `bernoulli'PowerSeries`)" },
+  { name := phrase!"inertia subgroup of $v$ in $v$", ty := SP ⟶ SQ ⟶ SQ, value := close <| lamT (SP) (fun _ => tt) fun x0 => lamT (SQ) (fun _ => tt) fun _ => app (lift (.constAt (C0 + 2180) [P, Q])) x0,
+    doc := "of an additive subgroup `N` of an additive group `M` on which a group `G` acts, said with `G`: the elements `g` of `G` with `g x - x ∈ N` for every `x` (Mathlib `AddSubgroup.inertia N G`; of a set that is no additive subgroup, of the additive subgroup it generates)" },
+  { name := phrase!"finite set of primes over $v$ in $v$", ty := SQ ⟶ SP ⟶ ((SP ⟶ .prop)), value := close <| lamT (SQ) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun _ => app (lift (.constAt (C0 + 2181) [P, Q])) x0,
+    doc := "of an ideal `p` of a commutative ring `R` and a Dedekind domain `B` that is an algebra over `R`: the prime factors of the ideal `p B` of `B`, as a set of subsets (Mathlib `IsDedekindDomain.primesOverFinset p B`; of a set that is no ideal, of the ideal it generates)" },
+  { name := phrase!"formal logarithm of $v$", ty := cls (K0 + 150) ⟶ cls (K0 + 150), value := close <| lamT (cls (K0 + 150)) (fun x0 => app (lift (.constAt (C0 + 2182) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2183) [P])) x0,
+    doms := [dom1 (cls (K0 + 150)) fun x0 => app (lift (.constAt (C0 + 2182) [P])) x0],
+    doc := "of a power series `f` over a field of characteristic zero whose constant coefficient is `1`: the power series `log(1 + X)` with `f - 1` put in for `X` (Mathlib `PowerSeries.logOf f`; defined where `f₀ = 1`; over a field these are the series for which the substitution is defined, `f₀ - 1` nilpotent)" },
+  { name := phrase!"absorbing filter of $v$ over $v$", ty := SP ⟶ SQ ⟶ ((SP ⟶ .prop)), value := close <| lamT (SP) (fun _ => tt) fun x0 => lamT (SQ) (fun _ => tt) fun _ => app (lift (.constAt (C0 + 2184) [P, Q])) x0,
+    doc := "of a subset `s` of a vector space over a normed field `K`, said with `K`: the filter of the subsets that absorb `s`, that contain `a s` for all scalars `a` of large norm (Mathlib `Filter.absorbing K s`)" },
+  { name := phrase!"least exponent of $v$ giving $v$", ty := P ⟶ P ⟶ .real, value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (P) (fun x1 => app (app (lift (.constAt (C0 + 2186) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2187) [P])) x0) x1,
+    doms := [none, dom2 (P) fun x0 x1 => app (app (lift (.constAt (C0 + 2186) [P])) x0) x1],
+    doc := "of two elements `n` and `x` of a monoid with `x` a power of `n`: the least natural number `k` with `nᵏ = x` (Mathlib `Submonoid.log ⟨x, h⟩`; defined where `x` is a power of `n`)" },
+  { name := phrase!"anticlockwise arc length from $v$ to $v$", ty := C ⟶ C ⟶ .real, value := close <| lamT (C) (fun x0 => app (lift (.constAt (C0 + 2188) [])) x0) fun x0 => lamT (C) (fun x1 => app (lift (.constAt (C0 + 2188) [])) x1) fun x1 => app (app (lift (.constAt (C0 + 2189) [])) x0) x1,
+    doms := [dom1 (C) fun x0 => app (lift (.constAt (C0 + 2188) [])) x0, dom2 (C) fun _ x1 => app (lift (.constAt (C0 + 2188) [])) x1],
+    doc := "of two complex numbers `z` and `w` of absolute value `1`: the length of the arc of the unit circle from `z` anticlockwise to `w`, a number in `[0, 2π)` (Mathlib `Circle.angleDiff`; defined where `|z| = |w| = 1`)" },
+  { name := phrase!"primary component of $v$ for the ideal $v$", ty := SP ⟶ SQ ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun _ => lamT (SQ) (fun _ => tt) fun x1 => app (lift (.constAt (C0 + 2191) [P, Q])) x1,
+    doc := "of a module `M` over a commutative ring and an ideal `I`: the elements of `M` killed by a power of `I` (Mathlib `Ideal.primaryComponent M I`; of a set that is no ideal, of the ideal it generates)" },
+  { name := phrase!"set of isotypic components of $v$", ty := SP ⟶ ((SP ⟶ .prop)), value := close <| lamT (SP) (fun _ => tt) fun _ => lift (.constAt (C0 + 2192) [P, Q]),
+    doc := "of a module over a ring: its isotypic components, the sums of all simple submodules isomorphic to a given one, as a set of subsets (Mathlib `isotypicComponents R M`)" },
+  { name := phrase!"regular scalars of $v$ on $v$", ty := SQ ⟶ SP ⟶ SQ, value := close <| lamT (SQ) (fun _ => tt) fun _ => lamT (SP) (fun _ => tt) fun _ => lift (.constAt (C0 + 2193) [P, Q]),
+    doc := "of a module `M` over a commutative ring `R`: the scalars `r` with `r m = 0` only for `m = 0`, a submonoid of `R` (Mathlib `nonZeroSMulDivisors R M`)" },
+  { name := phrase!"submonoid of inverses of $v$", ty := SQ ⟶ SP, value := close <| lamT (SQ) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2194) [P, Q])) x0,
+    doc := "of a submonoid `M` of a commutative ring `R`, in a commutative algebra `S` over `R`: the elements of `S` that are inverse to the image of an element of `M` (Mathlib `IsLocalization.invSubmonoid M S`; of a set that is no submonoid, of the submonoid it generates)" },
+  { name := phrase!"submonoid of $v$ with the preimage of $v$", ty := SQ ⟶ SP ⟶ SQ, value := close <| lamT (SQ) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2195) [P, Q])) x0) x1,
+    doc := "of a submonoid `M` of a commutative ring `R` and a submonoid `N` of a commutative algebra `S` over `R`: the submonoid of `R` generated by `M` and the preimage of `N`, at which the localization of `S` at `N` is a localization of `R` (Mathlib `IsLocalization.localizationLocalizationSubmodule M N`; of sets that are no submonoids, of the submonoids they generate)" },
+  { name := phrase!"closed subalgebra generated by $v$ over $v$", ty := P ⟶ SQ ⟶ SP, value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SQ) (fun _ => tt) fun _ => app (lift (.constAt (C0 + 2200) [P, Q])) x0,
+    doc := "of an element `a` of a topological algebra over a commutative ring `R`, said with `R`: the closure of the subalgebra generated by `a` (Mathlib `Algebra.elemental R a`)" },
+  { name := phrase!"closed nonunital subalgebra generated by $v$ over $v$", ty := P ⟶ SQ ⟶ SP, value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SQ) (fun _ => tt) fun _ => app (lift (.constAt (C0 + 2201) [P, Q])) x0,
+    doc := "of an element `a` of a topological algebra over a commutative ring `R`, said with `R`: the closure of the non-unital subalgebra generated by `a`, the closure of the polynomials in `a` without constant term (Mathlib `NonUnitalAlgebra.elemental R a`)" },
+  { name := phrase!"saturation of $v$ by $v$", ty := SP ⟶ SP ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun x0 => lamT (SP) (fun x1 => app (app (lift (.constAt (C0 + 2202) [P, Q])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2203) [P, Q])) x0) x1,
+    doms := [none, dom2 (SP) fun x0 x1 => app (app (lift (.constAt (C0 + 2202) [P, Q])) x0) x1],
+    doc := "of a subalgebra `B` of a commutative algebra over a commutative ring and a submonoid `M` contained in `B`: the elements `x` with `m x ∈ B` for some `m ∈ M`, a subalgebra (Mathlib `Subalgebra.saturation B M h`; defined where `B` is a subalgebra and `M` a submonoid contained in it)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13411,7 +13527,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21
 -- «SegA: notations»
 def methods : List Method := [
       { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },

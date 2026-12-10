@@ -615,6 +615,21 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.RingTheory.PowerSeries.Restricted
+import Mathlib.RingTheory.PowerSeries.GaussNorm
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.NumberTheory.Bernoulli
+import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import Mathlib.Topology.ApproximateUnit
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Algebra.Module.Torsion.PrimaryComponent
+import Mathlib.RingTheory.Localization.InvSubmonoid
+import Mathlib.RingTheory.Localization.LocalizationLocalization
+import Mathlib.RingTheory.Ideal.IsAugmentation
+import Mathlib.LinearAlgebra.Transvection.Generation
+import Mathlib.NumberTheory.HeckeRing.Defs
+import Mathlib.Topology.Algebra.Algebra
+import Mathlib.Topology.Algebra.NonUnitalAlgebra
 import Mathlib.RingTheory.Etale.Locus
 import Mathlib.RingTheory.Smooth.Locus
 import Mathlib.RingTheory.ZariskisMainTheorem
@@ -6695,6 +6710,42 @@ noncomputable abbrev QBAddHaarMeasureOf {α : Type} [AddGroup α] [TopologicalSp
 abbrev QBSetNonemptyOf {α : Type} (s : Set α) : Prop := s.Nonempty
 noncomputable abbrev QBPowCardSubgroupOf {α : Type} [Group α] [Finite α] (s : Set α) : Set α := @dite _ (s.Nonempty) (Classical.propDecidable _) (fun h => ((@powCardSubgroup α _ (Fintype.ofFinite α) s h : Subgroup α) : Set α)) (fun _ => ∅)
 noncomputable abbrev QBSMulCardAddSubgroupOf {α : Type} [AddGroup α] [Finite α] (s : Set α) : Set α := @dite _ (s.Nonempty) (Classical.propDecidable _) (fun h => ((@smulCardAddSubgroup α _ (Fintype.ofFinite α) s h : AddSubgroup α) : Set α)) (fun _ => ∅)
+noncomputable abbrev QBMaxNilpotentIdealOf {α β : Type} [CommRing β] [LieRing α] [LieAlgebra β α] : Set α := ((LieAlgebra.maxNilpotentIdeal β α : LieIdeal β α) : Set α)
+abbrev QBPowerSeriesIsRestrictedOf {α : Type} [NormedRing α] (f : PowerSeries α) (c : ℝ) : Prop := PowerSeries.IsRestricted c f
+abbrev QBPowerSeriesHasGaussNormOf {α : Type} [Ring α] (f : PowerSeries α) (v : α → ℝ) (c : ℝ) : Prop := PowerSeries.HasGaussNorm v c f
+abbrev QBGaussBoundedOf {α : Type} [Ring α] (f : PowerSeries α) (v : α → ℝ) (c : ℝ) : Prop := PowerSeries.HasGaussNorm v c f
+noncomputable abbrev QBPowerSeriesGaussNormOf {α : Type} [Ring α] (f : PowerSeries α) (v : α → ℝ) (c : ℝ) : ℝ := PowerSeries.gaussNorm v c f
+abbrev QBIsUnitOf {α : Type} [Monoid α] (a : α) : Prop := IsUnit a
+noncomputable abbrev QBPowerSeriesInvOfUnitOf {α : Type} [Ring α] (f : PowerSeries α) (a : α) : PowerSeries α := @dite _ (IsUnit a) (Classical.propDecidable _) (fun h => PowerSeries.invOfUnit f h.unit) (fun _ => 0)
+noncomputable abbrev QBPowerSeriesInvUnitsSubOf {α : Type} [Ring α] (a : α) : PowerSeries α := @dite _ (IsUnit a) (Classical.propDecidable _) (fun h => PowerSeries.invUnitsSub h.unit) (fun _ => 0)
+noncomputable abbrev QBBernoulliPowerSeriesOf {α : Type} [Field α] [CharZero α] (_ : Set α) : PowerSeries α := bernoulliPowerSeries α
+noncomputable abbrev QBBernoulliPrimePowerSeriesOf {α : Type} [Field α] [CharZero α] (_ : Set α) : PowerSeries α := bernoulli'PowerSeries α
+abbrev QBAddAscendingCentralOf {α : Type} [AddGroup α] (s : ℝ → Set α) : Prop := ∃ H : ℕ → AddSubgroup α, (∀ n : ℕ, (H n : Set α) = s n) ∧ AddSubgroup.IsAscendingCentralSeries H
+abbrev QBAddDescendingCentralOf {α : Type} [AddGroup α] (s : ℝ → Set α) : Prop := ∃ H : ℕ → AddSubgroup α, (∀ n : ℕ, (H n : Set α) = s n) ∧ AddSubgroup.IsDescendingCentralSeries H
+noncomputable abbrev QBAddSubgroupInertiaOf {α β : Type} [AddCommGroup α] [Group β] [MulAction β α] (s : Set α) : Set β := ((AddSubgroup.inertia (ZSubOf (S := AddSubgroup α) s (AddSubgroup.closure s)) β : Subgroup β) : Set β)
+noncomputable abbrev QBPrimesOverFinsetOf {α β : Type} [CommRing β] [CommRing α] [IsDedekindDomain α] [Algebra β α] (s : Set β) : Set (Set α) := fun t => ∃ P ∈ IsDedekindDomain.primesOverFinset (ZSubOf (S := Ideal β) s (Ideal.span s)) α, (P : Set α) = t
+abbrev QBLogOfDomOf {α : Type} [CommRing α] (f : PowerSeries α) : Prop := PowerSeries.constantCoeff f = 1
+noncomputable abbrev QBPowerSeriesLogOfOf {α : Type} [Field α] [CharZero α] (f : PowerSeries α) : PowerSeries α := @dite _ (PowerSeries.constantCoeff f = 1) (Classical.propDecidable _) (fun _ => PowerSeries.logOf f) (fun _ => 0)
+noncomputable abbrev QBFilterAbsorbingOf {α β : Type} [NormedField β] [AddCommGroup α] [Module β α] (s : Set α) : Set (Set α) := (Filter.absorbing β s).sets
+abbrev QBFilterIsApproximateUnitOf {α : Type} [TopologicalSpace α] [Monoid α] (𝒜 : Set (Set α)) : Prop := ∃ F : Filter α, F.sets = 𝒜 ∧ F.IsApproximateUnit
+abbrev QBMemPowersOf {α : Type} [Monoid α] (n x : α) : Prop := x ∈ Submonoid.powers n
+noncomputable abbrev QBSubmonoidLogOf {α : Type} [Monoid α] (n x : α) : ℝ := @dite _ (x ∈ Submonoid.powers n) (Classical.propDecidable _) (fun h => ((@Submonoid.log α _ (Classical.decEq α) n ⟨x, h⟩ : ℕ) : ℝ)) (fun _ => 0)
+abbrev QBOnUnitCircleOf (z : ℂ) : Prop := ‖z‖ = 1
+noncomputable abbrev QBCircleAngleDiffOf (z w : ℂ) : ℝ := @dite _ (‖z‖ = 1 ∧ ‖w‖ = 1) (Classical.propDecidable _) (fun h => Circle.angleDiff ⟨z, by simpa [Submonoid.unitSphere] using h.1⟩ ⟨w, by simpa [Submonoid.unitSphere] using h.2⟩) (fun _ => 0)
+abbrev QBVerticalIntegrableOf {E : Type} [NormedAddCommGroup E] (f : ℂ → E) (σ : ℝ) : Prop := Complex.VerticalIntegrable f σ
+noncomputable abbrev QBIdealPrimaryComponentOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (s : Set β) : Set α := ((Ideal.primaryComponent α (ZSubOf (S := Ideal β) s (Ideal.span s)) : Submodule β α) : Set α)
+noncomputable abbrev QBIsotypicComponentsOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] : Set (Set α) := fun t => ∃ N ∈ isotypicComponents β α, (N : Set α) = t
+noncomputable abbrev QBNonZeroSMulDivisorsOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] : Set β := ((nonZeroSMulDivisors β α : Submonoid β) : Set β)
+noncomputable abbrev QBInvSubmonoidOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set β) : Set α := ((IsLocalization.invSubmonoid (ZSubOf (S := Submonoid β) s (Submonoid.closure s)) α : Submonoid α) : Set α)
+noncomputable abbrev QBLocLocSubmonoidOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set β) (t : Set α) : Set β := ((IsLocalization.localizationLocalizationSubmodule (ZSubOf (S := Submonoid β) s (Submonoid.closure s)) (ZSubOf (S := Submonoid α) t (Submonoid.closure t)) : Submonoid β) : Set β)
+abbrev QBIsAugmentationOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s : Set α) : Prop := ∃ I : Ideal α, (I : Set α) = s ∧ Ideal.IsAugmentation β I
+abbrev QBAdicCauchyOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (f : ℝ → α) (s : Set β) : Prop := (fun n : ℕ => f n) ∈ AdicCompletion.AdicCauchySequence.submodule (ZSubOf (S := Ideal β) s (Ideal.span s)) α
+abbrev QBLinearEquivIsExceptionalOf {α β : Type} [DivisionRing β] [AddCommGroup α] [Module β α] (f : α → α) : Prop := ∃ e : α ≃ₗ[β] α, ⇑e = f ∧ e.IsExceptional
+abbrev QBIsHeckeTripleOf {α : Type} [Group α] (s h₁ h₂ : Set α) : Prop := ∃ (D : Submonoid α) (H₁ H₂ : Subgroup α), (D : Set α) = s ∧ (H₁ : Set α) = h₁ ∧ (H₂ : Set α) = h₂ ∧ IsHeckeTriple D H₁ H₂
+noncomputable abbrev QBAlgebraElementalOf {α β : Type} [CommRing β] [Ring α] [Algebra β α] [TopologicalSpace α] [IsTopologicalRing α] (a : α) : Set α := ((Algebra.elemental β a : Subalgebra β α) : Set α)
+noncomputable abbrev QBNonUnitalElementalOf {α β : Type} [CommRing β] [Ring α] [Algebra β α] [TopologicalSpace α] [IsTopologicalRing α] (a : α) : Set α := ((NonUnitalAlgebra.elemental β a : NonUnitalSubalgebra β α) : Set α)
+abbrev QBSaturationDomOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s m : Set α) : Prop := ∃ (K : Subalgebra β α) (N : Submonoid α), (K : Set α) = s ∧ (N : Set α) = m ∧ N ≤ K.toSubmonoid
+noncomputable abbrev QBSubalgebraSaturationOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] (s m : Set α) : Set α := @dite _ (∃ (K : Subalgebra β α) (N : Submonoid α), (K : Set α) = s ∧ (N : Set α) = m ∧ N ≤ K.toSubmonoid) (Classical.propDecidable _) (fun h => ((h.choose.saturation h.choose_spec.choose h.choose_spec.choose_spec.2.2 : Subalgebra β α) : Set α)) (fun _ => ∅)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
