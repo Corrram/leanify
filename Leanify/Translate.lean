@@ -96,6 +96,9 @@ structure Ctx where
   /-- The letters that the claims of the article have for their variables: no name of a
   variable without a letter (one that a formula binds), which would read as that letter. -/
   avoid : List Name := []
+  /-- The hypotheses in scope, as Lean variables: bound only where a value of the claim needs
+  a proof of its condition (`proofArg`). -/
+  hyps : List Expr := []
 
 /-- The names of bound variables, by depth. -/
 def varNames : Array String := #["x", "y", "z", "s", "t", "a", "b", "p", "q", "w", "k", "m"]
@@ -228,6 +231,46 @@ def applyArg (f x : Expr) : MetaM Expr := do
     unless ← isDefEq d (← inferType x) do
       throwError "{f} is said of {x}, which is {← inferType x} and not {d}"
   instantiateMVars (mkApp f x)
+
+/-- A proof of `d` from the hypotheses in scope: one of them, or a part of one that is a
+conjunction (`h.1`, `h.2.1`, …), whose type is `d`; a conjunction `d` by proofs of its parts;
+else, where `d` is a class, its instance
+(a hypothesis that is a class is one, since Lean binds it as a local instance). -/
+partial def proofIn (hs : List Expr) (d : Expr) : MetaM (Option Expr) := do
+  let rec go (h : Expr) (fuel : Nat) : MetaM (Option Expr) := do
+    let t ← whnfR (← inferType h)
+    if ← withNewMCtxDepth (isDefEq t d) then return some h
+    match fuel, t.getAppFn, t.getAppArgs with
+    | fuel + 1, .const ``And _, #[a, b] =>
+      if let some p ← go (mkApp3 (mkConst ``And.left) a b h) fuel then return some p
+      go (mkApp3 (mkConst ``And.right) a b h) fuel
+    | _, _, _ => return none
+  for h in hs do
+    if let some p ← go h 8 then return some p
+  if (← whnfR d).isAppOfArity ``And 2 then
+    let d ← whnfR d
+    if let some a ← proofIn hs d.appFn!.appArg! then
+      if let some b ← proofIn hs d.appArg! then
+        return some (mkApp4 (mkConst ``And.intro) d.appFn!.appArg! d.appArg! a b)
+  if (← isClass? d).isSome then
+    try return some (← synthInstance d) catch _ => pure ()
+  return none
+
+/-- A value whose Lean meaning takes a proof of its condition after its arguments (a
+morphism built from morphisms that make a square commute, `coequalizer.desc k w`): the
+condition is what the entry's domain asks of every use (a guard, stated in `meaningfulK`),
+and the proof is the hypothesis of the claim that says it (`Ctx.hyps`), or an instance.
+No core term is a proof, so no value that the translator writes otherwise has a type that
+takes one. -/
+partial def proofArg (hs : List Expr) (e : Expr) : MetaM Expr := do
+  let ty ← whnf (← instantiateMVars (← inferType e))
+  if let .forallE _ d _ _ := ty then
+    if ← isProp d then
+      let d ← instantiateMVars d
+      match ← proofIn hs d with
+      | some p => return ← proofArg hs (mkApp e p)
+      | none => throwError "the condition {d} of {e} is not a hypothesis of the claim"
+  pure e
 
 /-- The Lean type of a core type. -/
 partial def tyExpr (C : Ctx) : Ty → MetaM Expr
@@ -504,7 +547,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
           if (← whnf (← inferType e)).isAppOfArity ``Prod 2 then
             let v ← mkAppM ``Prod.mk #[f'.appArg!, x']
             if ← isDefEq v e then return v
-      tidy (← applyArg f' x')
+      tidy (← proofArg C.hyps (← applyArg f' x'))
   | .lam (.kind n) _ b => do
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkLambdaFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
@@ -583,7 +626,9 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   | .imp p q => do
     if (parts p).any (fun x => match x with | .inst _ => true | _ => false) then hyps C ls (needsFirst C (parts p).length (parts p)) q
     -- (a hypothesis binds no variable of the claim's own: its variables have no letters)
-    else mkArrow (← term { C with names := [] } ls p) (← term C ls q)
+    else do
+      let p' ← term { C with names := [] } ls p
+      underHyp C ls p' q
   | .all (.kind n) b => do
     if let some e ← builtType C ls n b then return e
     if let some e ← builtDomain C ls n b then return e
@@ -669,7 +714,22 @@ where
       let T ← tyExpr C c
       withLocalDecl (← mkFreshUserName `inst) .instImplicit T fun i => do
         mkForallFVars #[i] (← hyps C ls ps q)
-    | p :: ps, q => do mkArrow (← term { C with names := [] } ls p) (← hyps C ls ps q)
+    | p :: ps, q => do
+      let p' ← term { C with names := [] } ls p
+      let s ← saveState
+      try mkArrow p' (← hyps C ls ps q) catch _ =>
+        s.restore
+        withLocalDeclD (← mkFreshUserName `h) p' fun h => do
+          mkForallFVars #[h] (← hyps { C with hyps := h :: C.hyps } ls ps q)
+  /-- `p → q`, with `q` stated as it is; where that fails (a value of `q` needs a proof of
+  its condition), with the hypothesis `p` in scope for it (`proofArg`): the statement is the
+  same, `∀ h : p, q`, whose `h` is used only by such values. -/
+  underHyp (C : Ctx) (ls : List Expr) (p' : Expr) (q : Tm) : TermElabM Expr := do
+    let s ← saveState
+    try mkArrow p' (← term C ls q) catch _ =>
+      s.restore
+      withLocalDeclD (← mkFreshUserName `h) p' fun h => do
+        mkForallFVars #[h] (← term { C with hyps := h :: C.hyps } ls q)
   /-- `p₁ ∧ … ∧ pₙ`, a class among the `pᵢ` as `∃` a structure. -/
   conj (C : Ctx) (ls : List Expr) : List Tm → TermElabM Expr
     | [] => pure (Lean.mkConst ``True)

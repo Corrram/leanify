@@ -2775,6 +2775,18 @@ name = "GapTensorMN2"
 srcDir = "tests"
 globs = ["GapTensorMN2.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Morphisms built from a proof of a condition, batch OZ.
+name = "GapCatOZ8"
+srcDir = "tests"
+globs = ["GapCatOZ8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Morphisms built from a proof of a condition, batch OZ.
+name = "GapCatOZ9"
+srcDir = "tests"
+globs = ["GapCatOZ9.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
