@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The tensor product of two algebras over a commutative ring as an algebra, and the base change of a module along an algebra as a module over the algebra (batch MN, 2026-12-10): products of pure tensors, the unit, commutativity, scalars of the algebra on the tensor product, and the base change of a submodule.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products of algebras and base change, batch MN}
+
+\begin{lemma}\label{mnalgmul}
+Let $R$ be a commutative ring and let $A$ and $B$ be algebras over $R$. Let $a,c\in A$ and let $b,d\in B$. Then $(a\otimes b)(c\otimes d)=(ac)\otimes(bd)$.
+\end{lemma}
+
+\begin{lemma}\label{mnalgone}
+Let $R$ be a commutative ring and let $A$ and $B$ be algebras over $R$. Let $t\in A\otimes_R B$. Then $1t=t$.
+\end{lemma}
+
+\begin{lemma}\label{mnalgcomm}
+Let $R$ be a commutative ring and let $A$ and $B$ be commutative algebras over $R$. Let $s,t\in A\otimes_R B$. Then $st=ts$.
+\end{lemma}
+
+\begin{lemma}\label{mnbcsmul}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$ and let $M$ be a module over $R$. Let $a,c\in A$ and let $m\in M$. Then $a(c\otimes m)=(ac)\otimes m$.
+\end{lemma}
+
+\begin{lemma}\label{mnbcsmul2}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$ and let $M$ be a module over $R$. Let $a\in A$ and let $s,t\in A\otimes_R M$. Then $a(s+t)=as+at$.
+\end{lemma}
+
+\begin{lemma}\label{mnbcsub}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$ and let $M$ be a module over $R$. Let $t\in A\otimes_R M$, let $p$ be a submodule of $M$, let $m\in p$ and let $e\in A$ with $e=1$. Let $S$ be the base change of $p$. Then $e\otimes m\in S$.
+\end{lemma}
+
+\begin{lemma}\label{mnbcfield}
+Let $K$ be a field, let $L$ be an algebra over $K$, let $V$ be a vector space over $K$, let $x,y\in L$ and let $v\in V$. Then $x(y\otimes v)=(xy)\otimes v$.
+\end{lemma}
+
+\end{document}

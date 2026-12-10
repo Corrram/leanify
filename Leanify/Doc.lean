@@ -6425,7 +6425,12 @@ at the three (`Leanify.Types.MNTensorOf R M N T`: linear maps to and from Mathli
 and the binder says that it is the tensor product (the constant of the role `tensor`: the two
 maps are inverse to each other), which the translator states as Mathlib's `M ⊗[R] N` itself
 (`Translate.builtTensor`). The entries of the vocabulary about tensor products are read at it
-(`Elab.ensureTensorEntries`). None in a vocabulary without these constants. -/
+(`Elab.ensureTensorEntries`). Where the factors are algebras over the ring (`A ⊗_R B`), or the
+first is (`A ⊗_R M`), the type has the structures that the roles `tensor algebra` (a ring, an
+algebra over `R`) and `tensor base change` (a module over `A`) ask of it, and the binder says
+their statements too (the maps to and from `A ⊗[R] B` are multiplicative, `A`-linear), which the
+translator states as Mathlib's instances on `A ⊗[R] B`. None in a vocabulary without these
+constants. -/
 def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
   let some (cT, _) ← Elab.tensorConsts | return none
   let some tc ← Elab.tensorClass | return none
@@ -6439,8 +6444,24 @@ def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
     | _ => pure [63]
   let name : Codes := w!"\\@T" ++ (← nameOf tm) ++ w!"\\otimes_{" ++ (← nameOf tr) ++ w!"} " ++ (← nameOf tn)
   let ns := (V.constNeeds.lookup cT).getD []
-  let own : List Ty := (ns.filter fun c => c.hasParAt 0 && (c.conApp.map (·.1)) != some tc).map
-    (Ty.instPars [.par 0, tr, tm, tn])
+  let onT (c : Nat) : List Ty := (((V.constNeeds.lookup c).getD []).filter fun x =>
+    x.hasParAt 0 && (x.conApp.map (·.1)) != some tc).map (Ty.instPars [.par 0, tr, tm, tn])
+  -- (more structure where the factors have it: the statements of the roles `tensor algebra`
+  -- (`A ⊗ B` of two algebras is an algebra) and `tensor base change` (`A ⊗ M` of an algebra
+  -- `A` and a module is a module over `A`), each where the classes that it needs of the ring
+  -- and of the factors are those of the article)
+  let classes := (← get).tyVars.map (·.2)
+  let around := V.classesAt classes tr ++ V.classesAt classes tm ++ V.classesAt classes tn
+  let extra : List Nat := ([w!"tensor algebra", w!"tensor base change"].filterMap fun r =>
+    V.constIncl.findIdx? (· == r)).filter fun c =>
+      (((V.constNeeds.lookup c).getD []).filter fun x => !x.hasParAt 0).all fun x =>
+        V.givesClass around (x.instPars [.par 0, tr, tm, tn])
+  -- (the classes of the tensor product: those of the roles, without one that another gives,
+  -- so that the type has one addition: a ring, not a ring and an additive group)
+  let all := (ns.filter fun c => c.hasParAt 0 && (c.conApp.map (·.1)) != some tc).map
+    (Ty.instPars [.par 0, tr, tm, tn]) ++ extra.flatMap onT
+  let all := all.eraseDups
+  let own : List Ty := all.filter fun x => !V.givesClass (all.filter (· != x)) x
   let cls : Ty := .tapp (.tapp (.tapp (.tapp (.tcon tc) tr) tm) tn) (.par 0)
   let k ← Elab.bindType name (own ++ [cls])
   let T := Ty.tvar k
@@ -6452,7 +6473,8 @@ def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
         Elab.ensureMaps (.fn T s)
   Elab.ensureTensorEntries k
   let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [T])
-  pure (some ⟨name, .kind k, some (.lam (.kind k) .tt (says.foldr Tm.and (.constAt cT [T, tr, tm, tn])))⟩)
+  let stmt := extra.foldl (fun acc c => Tm.and acc (.constAt c [T, tr, tm, tn])) (.constAt cT [T, tr, tm, tn])
+  pure (some ⟨name, .kind k, some (.lam (.kind k) .tt (says.foldr Tm.and stmt))⟩)
 
 /-- The binders of the tensor products that the formulas `ms` write and that the binders `known`
 do not have yet (`newTensor`): `$M\otimes_R N$` of two modules over the ring `R` (the ring of

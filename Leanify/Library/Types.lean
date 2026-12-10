@@ -7483,8 +7483,16 @@ def table23 : List (Ty × Codes × Codes × List Ty) := [
   ((Q ⟶ P) ⟶ P ⟶ (Q ⟶ P), w!"\\operatorname{update}", w!"Leanify.Types.MNdfUpdateOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2089
   ((Q ⟶ P) ⟶ (Q ⟶ .prop) ⟶ (Q ⟶ P), w!"\\operatorname{filter}", w!"Leanify.Types.MNdfFilterOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2090
   ((Q ⟶ P) ⟶ (Q ⟶ P) ⟶ (Q ⟶ .prop), w!"\\operatorname{neLocus}", w!"Leanify.Types.MNdfNeLocusOf", [clsOver (K0 + 95) Q, clsOver (K0 + 96) Q]),  -- C0 + 2091
-  ((P ⟶ .prop) ⟶ (Q ⟶ .prop) ⟶ (P ⟶ .prop), w!"\\operatorname{sigma}", w!"Leanify.Types.MNsigmaSetOf", [clsOver (K0 + 95) Q])]  -- C0 + 2092
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23
+  ((P ⟶ .prop) ⟶ (Q ⟶ .prop) ⟶ (P ⟶ .prop), w!"\\operatorname{sigma}", w!"Leanify.Types.MNsigmaSetOf", [clsOver (K0 + 95) Q]),  -- C0 + 2092
+  ((Q ⟶ .par 2) ⟶ (P ⟶ Q) ⟶ .par 2, w!"\\operatorname{sum}", w!"Leanify.Types.MNdfSumOf", [clsOver (K0 + 95) P Q, clsOver (K0 + 96) P Q, cls 169 (.par 2)])]  -- C0 + 2093
+def table24 : List (Ty × Codes × Codes × List Ty) := [
+  ((Q ⟶ .par 2) ⟶ (P ⟶ Q) ⟶ .par 2, w!"\\operatorname{prod}", w!"Leanify.Types.MNdfProdOf", [clsOver (K0 + 95) P Q, clsOver (K0 + 96) P Q, cls 80 (.par 2)]),  -- C0 + 2094
+  ((P ⟶ .prop) ⟶ (P ⟶ Q) ⟶ .prop, w!"\\operatorname{supported}", w!"Leanify.Types.MNfsSupportedInOf", [cls 169 Q]),  -- C0 + 2095
+  (Q ⟶ P ⟶ (P ⟶ Q ⟶ .prop) ⟶ Q, w!"\\operatorname{decompose}", w!"Leanify.Types.MNdecompCompOf", [cls 24 Q]),  -- C0 + 2096
+  (.prop, w!"\\operatorname{IsAlgTensor}", w!"Leanify.Types.MNIsAlgTensorOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 10 (.par 3), clsOver 37 Q (.par 3), cls 10 P, clsOver 37 Q P, (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))]),  -- C0 + 2097
+  (.prop, w!"\\operatorname{IsBaseChange}", w!"Leanify.Types.MNIsBaseChangeOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 24 (.par 3), clsOver 35 Q (.par 3), cls 24 P, clsOver 35 Q P, clsOver 35 (.par 2) P, (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))]),  -- C0 + 2098
+  ((.par 3 ⟶ .prop) ⟶ (P ⟶ .prop), w!"\\operatorname{baseChange}", w!"Leanify.Types.MNsubBaseChangeOf", [cls 11 Q, cls 10 (.par 2), clsOver 37 Q (.par 2), cls 24 (.par 3), clsOver 35 Q (.par 3), cls 24 P, clsOver 35 Q P, (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))])]  -- C0 + 2099
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -7743,13 +7751,17 @@ def roles : List (Nat × Codes) := [
   (C0 + 1007, w!"guard2"),
   (C0 + 2061, w!"tensor"),
   (C0 + 2062, w!"tmul"),
-  (C0 + 2063, w!"tensor map")
+  (C0 + 2063, w!"tensor map"),
+  (C0 + 2097, w!"tensor algebra"),
+  (C0 + 2098, w!"tensor base change")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
 def builtThms : List (Nat × Codes) := [
   (C0 + 999, w!"Leanify.Types.uop_built"),
-  (C0 + 2061, w!"Leanify.Types.MNtensor_built")
+  (C0 + 2061, w!"Leanify.Types.MNtensor_built"),
+  (C0 + 2097, w!"Leanify.Types.MNalgTensor_built"),
+  (C0 + 2098, w!"Leanify.Types.MNbaseChange_built")
 ]
 def kindsQN11 : List Noun := [
   kindOf phrase!"Borel real normed space" phrase!"Borel real normed spaces" [cls 26, clsR 27, cls 85, cls 158] "a real normed space with the measurable structure of its Borel sets (Mathlib `NormedAddCommGroup E`, `NormedSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
@@ -9707,6 +9719,10 @@ def modsMN21 : List Modifier := [
   { phrase := phrase!"finitely supported", prenominal := true, ty := (Q ⟶ P),
     pred := close <| lamT (Q ⟶ P) (fun _ => tt) fun s => app (lift (.constAt (C0 + 2084) [P, Q])) s,
     doc := "of a map `s` from a set `I` into a family `(M_i)_{i∈I}` of additive commutative monoids: `s(i)` is in `M_i` for every `i` and is `0` for all but finitely many `i`; such maps are the elements of the direct sum of the family (Mathlib `DFinsupp`, `Π₀ i, M i`, and `DirectSum`, `⨁ i, M i`)" }]
+def modsMN31 : List Modifier := [
+  { phrase := phrase!"finitely supported in $v$", prenominal := false, ty := (P ⟶ Q),
+    pred := close <| lamT (P ⟶ .prop) (fun _ => tt) fun s => lamT (P ⟶ Q) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2095) [P, Q])) s f,
+    doc := "of a map `f : X → M` into an additive commutative monoid and a subset `S` of `X`: `f` is finitely supported and `0` outside `S` (Mathlib `Finsupp.supported M R S`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10871,7 +10887,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -12114,6 +12130,16 @@ def notionsMN21 : List Notion := [
     doc := "of two finitely supported sections `s, t` of a family of additive commutative monoids: the finite set of the indices where `s` and `t` differ (Mathlib `DFinsupp.neLocus s t`)" },
   { name := phrase!"portion of $v$ over $v$", ty := (P ⟶ .prop) ⟶ (Q ⟶ .prop) ⟶ (P ⟶ .prop), value := .constAt (C0 + 2092) [P, Q],
     doc := "of a set `T` of elements of a family of sets indexed by `I` (a fibred set over `I`) and a set `S` of indices: the elements of `T` that lie over indices in `S` (Mathlib `Set.sigma S t`, with `t i` the elements of `T` over `i`)" }]
+def notionsMN31 : List Notion := [
+  { name := phrase!"sum of $v$ over the nonzero values of $v$", ty := (Q ⟶ .par 2) ⟶ (P ⟶ Q) ⟶ .par 2, value := .constAt (C0 + 2093) [P, Q, .par 2], doms := [none, (dom1 (P ⟶ Q) fun s => app (lift (.constAt (C0 + 2084) [Q, P])) s)],
+    doc := "of a map `g` from a family `(M_i)` of additive commutative monoids into an additive commutative monoid and a finitely supported map `s` into the family: the finite sum of `g(s(i))` over the indices `i` with `s(i) ≠ 0` (Mathlib `DFinsupp.sum`)" },
+  { name := phrase!"product of $v$ over the nonzero values of $v$", ty := (Q ⟶ .par 2) ⟶ (P ⟶ Q) ⟶ .par 2, value := .constAt (C0 + 2094) [P, Q, .par 2], doms := [none, (dom1 (P ⟶ Q) fun s => app (lift (.constAt (C0 + 2084) [Q, P])) s)],
+    doc := "of a map `g` from a family `(M_i)` of additive commutative monoids into a commutative monoid and a finitely supported map `s` into the family: the finite product of `g(s(i))` over the indices `i` with `s(i) ≠ 0` (Mathlib `DFinsupp.prod`)" },
+  { name := phrase!"component of $v$ at $v$ for $v$", ty := Q ⟶ P ⟶ (P ⟶ Q ⟶ .prop) ⟶ Q, value := .constAt (C0 + 2096) [P, Q], doms := [none, none, (dom1 (P ⟶ Q ⟶ .prop) fun a => app (lift (.constAt (C0 + 44) [P, Q])) a)],
+    doc := "of an element `m` of an additive abelian group, an index `i` and a decomposing family `(A_i)` of subsets of the group (additive submonoids into whose direct sum the group decomposes): the component of `m` in `A_i`, the summand at `i` of the unique finite sum of elements of the members that is `m` (Mathlib `DirectSum.decompose`)" }]
+def notionsMN41 : List Notion := [
+  { name := phrase!"base change of $v$", ty := (.par 3 ⟶ .prop) ⟶ (P ⟶ .prop), value := .constAt (C0 + 2099) [P, Q, .par 2, .par 3], doms := [(dom1 (.par 3 ⟶ .prop) fun p => app (lift (.constAt 59 [.par 3, Q])) p)],
+    doc := "of a submodule `p` of a module `M` over a commutative ring `R`, with the tensor product `A ⊗ M` of an algebra `A` over `R` and `M`: the submodule over `A` of `A ⊗ M` spanned by the `1 ⊗ m` with `m ∈ p` (Mathlib `Submodule.baseChange A p`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13065,7 +13091,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41
 -- «SegA: notations»
 def methods : List Method := [
       { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },

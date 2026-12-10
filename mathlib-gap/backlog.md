@@ -1724,6 +1724,16 @@ tensor module (`A ⊗[R] M` as an `A`-module, `AlgebraTensorModule`, `baseChange
 tensor products (isometries, continuous maps); quotients, submodules and subalgebras tensored; families and products of
 factors (`piRight`, `prodLeft`); matrix and polynomial algebras as tensor products; bases of the tensor product.
 
+Checkpoint 3 (reader, tests/GapTensorMN2): a bound tensor product `$A\otimes_R B$` of two algebras over `R` is an algebra
+over `R`, and `$A\otimes_R M$` of an algebra and a module is also a module over `A` (base change). Two roles of the
+vocabulary, `tensor algebra` (`MNIsAlgTensorOf`: the map to `A ⊗[R] B` is multiplicative) and `tensor base change`
+(`MNIsBaseChangeOf`: it is `A`-linear), each with the classes it asks of the factors and gives the tensor type;
+`Doc.newTensor` adds them where the article's classes give what they ask, and `Translate.builtTensor` drops their
+statements by `MNalgTensor_built`, `MNbaseChange_built`, so the claim is stated at Mathlib's type with Mathlib's
+instances. Read now: `Submodule.baseChange` (`the base change of $p$`); the multiplication of `A ⊗ B` and the scalar
+multiplication by `A`. Readings that change: only those of a tensor product of algebras (in the test articles,
+`GapTensorMN1`).
+
 # Reader capability, batch MN (2026-12-10): finitely supported maps and direct sums
 
 Two devices of `scripts/mathlib_gap.py` (`finitely supported`: `Finsupp`, `DFinsupp`, `DirectSum`; `disjoint union`:

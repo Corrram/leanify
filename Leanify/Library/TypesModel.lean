@@ -6473,6 +6473,63 @@ noncomputable abbrev MNdfNeLocusOf {E ι : Type} [TypeFamilyOf ι E] [AddCommMon
 of the family `t i` of the elements of `T` over `i`). -/
 abbrev MNsigmaSetOf {E ι : Type} [TypeFamilyOf ι E] (T : Set E) (S : Set ι) : Set E :=
   {x | famEquivOf ι E x ∈ Set.sigma S (fun i => {a | (famEquivOf ι E).symm ⟨i, a⟩ ∈ T})}
+open Classical in
+/-- The sum `∑ g (s i)` over the indices `i` where a finitely supported section `s` is not `0`, of a map `g` from the
+family into an additive commutative monoid (Mathlib `DFinsupp.sum s (fun i a => g a)`). -/
+noncomputable abbrev MNdfSumOf {ι E N : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [AddCommMonoid N]
+    (g : E → N) (s : ι → E) : N := (MNdfOf s).sum (fun i a => g ((famEquivOf ι E).symm ⟨i, a⟩))
+open Classical in
+/-- The product `∏ g (s i)` over the indices `i` where a finitely supported section `s` is not `0`, of a map `g` from the
+family into a commutative monoid (Mathlib `DFinsupp.prod s (fun i a => g a)`). -/
+noncomputable abbrev MNdfProdOf {ι E N : Type} [TypeFamilyOf ι E] [AddCommMonoidFamilyOf ι E] [CommMonoid N]
+    (g : E → N) (s : ι → E) : N := (MNdfOf s).prod (fun i a => g ((famEquivOf ι E).symm ⟨i, a⟩))
+/-- A map `f : X → M` is finitely supported and `0` outside a set `S` (Mathlib `Finsupp.supported M R S`, whose
+elements do not depend on the ring `R`). -/
+abbrev MNfsSupportedInOf {X M : Type} [AddCommMonoid M] (S : Set X) (f : X → M) : Prop :=
+  ∃ g : X →₀ M, ⇑g = f ∧ g ∈ Finsupp.supported M ℕ S
+open Classical in
+/-- The component at `i` of an element `m` in a decomposition of an additive abelian group into the direct sum of a
+family of additive submonoids, given by their sets `A i` (Mathlib `DirectSum.decompose 𝒜 m i`); `0` where the family is
+not a decomposition (the notion asks that it be). -/
+noncomputable abbrev MNdecompCompOf {ι M : Type} [AddCommGroup M] (m : M) (i : ι) (A : ι → Set M) : M :=
+  if h : DecompositionFam A then
+    ((@DirectSum.decompose ι M (AddSubmonoid M) _ _ _ _ (Classical.choose h) (Classical.choose_spec h).2.some m) i : M)
+  else 0
+theorem MNdecomp_congr {ι M : Type} [AddCommGroup M] (q₁ q₂ : DecidableEq ι) {𝒜₁ 𝒜₂ : ι → AddSubmonoid M}
+    (e : 𝒜₁ = 𝒜₂) (d₁ : @DirectSum.Decomposition ι M (AddSubmonoid M) q₁ _ _ _ 𝒜₁)
+    (d₂ : @DirectSum.Decomposition ι M (AddSubmonoid M) q₂ _ _ _ 𝒜₂) (m : M) (i : ι) :
+    ((@DirectSum.decompose ι M (AddSubmonoid M) q₁ _ _ _ 𝒜₁ d₁ m) i : M) =
+      ((@DirectSum.decompose ι M (AddSubmonoid M) q₂ _ _ _ 𝒜₂ d₂ m) i : M) := by
+  subst e; cases Subsingleton.elim q₁ q₂; cases Subsingleton.elim d₁ d₂; rfl
+/-- The component is Mathlib's `DirectSum.decompose`, for any decomposition with these sets. -/
+theorem MNdecompCompOf_eq {ι M : Type} [AddCommGroup M] [DecidableEq ι] (𝒜 : ι → AddSubmonoid M)
+    [DirectSum.Decomposition 𝒜] (m : M) (i : ι) :
+    MNdecompCompOf m i (fun j => (𝒜 j : Set M)) = (DirectSum.decompose 𝒜 m i : M) := by
+  have h : DecompositionFam (fun j => (𝒜 j : Set M)) := by
+    classical exact ⟨𝒜, fun _ => rfl, ⟨by convert (inferInstance : DirectSum.Decomposition 𝒜)⟩⟩
+  unfold MNdecompCompOf; split_ifs
+  exact MNdecomp_congr _ _ (funext fun j => SetLike.coe_injective ((Classical.choose_spec h).1 j)) _ _ m i
+/-- The tensor product `T` of two algebras is their tensor product as an algebra: its map to `A ⊗[R] B` is
+multiplicative and sends `1` to `1` (Mathlib `Algebra.TensorProduct.instRing`, `(a ⊗ b) (c ⊗ d) = (a c) ⊗ (b d)`). -/
+abbrev MNIsAlgTensorOf {T R A B : Type} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R B] [Ring T]
+    [Algebra R T] [MNTensorOf R A B T] : Prop :=
+  (∀ x y : T, MNTensorOf.toTP (R := R) (M := A) (N := B) (x * y) =
+      MNTensorOf.toTP (R := R) (M := A) (N := B) x * MNTensorOf.toTP (R := R) (M := A) (N := B) y) ∧
+    MNTensorOf.toTP (R := R) (M := A) (N := B) (1 : T) = 1
+theorem MNalgTensor_built {R A B : Type} [CommRing R] [Ring A] [Algebra R A] [Ring B] [Algebra R B] :
+    MNIsAlgTensorOf (T := TensorProduct R A B) (R := R) (A := A) (B := B) := ⟨fun _ _ => rfl, rfl⟩
+/-- The tensor product `T` of an algebra `A` over `R` and a module `M` over `R` is the base change of `M` to `A`, a
+module over `A`: its map to `A ⊗[R] M` is `A`-linear (Mathlib `TensorProduct.leftModule`, `a (b ⊗ m) = (a b) ⊗ m`). -/
+abbrev MNIsBaseChangeOf {T R A M : Type} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module R M]
+    [AddCommGroup T] [Module R T] [Module A T] [MNTensorOf R A M T] : Prop :=
+  ∀ (a : A) (t : T), MNTensorOf.toTP (R := R) (M := A) (N := M) (a • t) = a • MNTensorOf.toTP (R := R) (M := A) (N := M) t
+theorem MNbaseChange_built {R A M : Type} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module R M] :
+    MNIsBaseChangeOf (T := TensorProduct R A M) (R := R) (A := A) (M := M) := fun _ _ => rfl
+/-- The base change `A ⊗ p` of a submodule `p` of `M`: the submodule over `A` of `A ⊗[R] M` spanned by the `1 ⊗ m`
+with `m ∈ p` (Mathlib `Submodule.baseChange A p`). -/
+noncomputable abbrev MNsubBaseChangeOf {T R A M : Type} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module R M]
+    [AddCommGroup T] [Module R T] [MNTensorOf R A M T] (p : Set M) : Set T :=
+  MNTensorOf.ofTP (R := R) (M := A) (N := M) '' (Submodule.baseChange A (Submodule.span R p) : Set (TensorProduct R A M))
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

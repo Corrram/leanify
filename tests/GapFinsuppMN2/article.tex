@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Sums and products over the nonzero values of a finitely supported map into a family, maps finitely supported in a set, and the components of an element in a decomposition into a direct sum (batch MN, 2026-12-10).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sums over direct sums and decompositions, batch MN}
+
+\begin{lemma}\label{mndfsum}
+Let $I$ be a set, let $(M_i)_{i\in I}$ be a family of additive commutative monoids, let $N$ be an additive commutative monoid, let $g\colon M\to N$ be a map and let $s\colon I\to M$ be a finitely supported map. Let $S$ be the finite support of $s$. If $S=\emptyset$, then the sum of $g$ over the nonzero values of $s$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{mndfprod}
+Let $I$ be a set, let $(M_i)_{i\in I}$ be a family of additive commutative monoids, let $N$ be a commutative monoid, let $g\colon M\to N$ be a map and let $s\colon I\to M$ be a finitely supported map. Let $S$ be the finite support of $s$. If $S=\emptyset$, then the product of $g$ over the nonzero values of $s$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{mnfssupported}
+Let $X$ be a set, let $M$ be an additive commutative monoid, let $S$ be a subset of $X$ and let $f\colon X\to M$ be a map. Let $x\in X$ with $x\notin S$. If $f$ is finitely supported in $S$, then $f(x)=0$.
+\end{lemma}
+
+\begin{lemma}\label{mnfssupported2}
+Let $X$ be a set, let $M$ be an additive commutative monoid, let $S$ be a subset of $X$ and let $f\colon X\to M$ be a map. If $f$ is finitely supported in $S$, then $f$ is finitely supported.
+\end{lemma}
+
+\begin{lemma}\label{mndecomp}
+Let $I$ be a set, let $M$ be an additive abelian group, let $(A_i)_{i\in I}$ be a decomposing family of subsets of $M$, let $i\in I$ and let $m\in A_i$. Then the component of $m$ at $i$ for $A$ equals $m$.
+\end{lemma}
+
+\end{document}
