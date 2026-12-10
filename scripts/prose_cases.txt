@@ -1,0 +1,62 @@
+For every real number $x$ we have $x^2\ge0$.
+Moreover, for every real number $x$ we have $x^2\ge0$.
+In particular, for every real number $x$ we have $x^2\ge0$.
+For every real $x\ge2$ we have $x^2\ge4$.
+For every integer $n\ge1$ and every real number $x\ge2$ we have $x^n\ge2$.
+For every $n\ge1$ we have $n^2\ge1$.
+There exists a constant $C>0$ such that $x^2\le C$ for all real numbers $x$ with $0\le x\le1$.
+There is a real number $C>0$ such that $x^2\le C$ for all real numbers $x$ with $0\le x\le1$.
+Let $p\ge1$ be a real number. There exists a constant $C>0$, depending only on $p$, such that $x^p\le C$ for all real numbers $x$ with $0\le x\le1$.
+Let $x$ be a real number. Then $x\ge0$ if and only if $\lvert x\rvert=x$.
+Let $x$ be a real number. Then $x^2\ge0$; in particular, $x^2+1>0$.
+Let $x$ be a real number. Then $x^2+1>0$ \cite[Thm.~2]{Foo}.
+Let $x$ be a real number. Then $x^2+1>0$ by Theorem~\ref{t}.
+Let $x$ be a real number. Then $x^2+1\ge 2x$, that is, $(x-1)^2\ge0$.
+Let $(a_n)$ be a sequence of real numbers with $a_n=1/n$ for all $n\ge1$. Then $a_n\to0$ as $n\to\infty$.
+Let $(a_n)$ be a sequence of real numbers with $a_n=1/n$ for all $n\ge1$. Then $a_n=O(1/n)$ as $n\to\infty$.
+Let $x$ be a real number and suppose that $x>1$. Then $x^2>1$.
+Let $x>1$ be a real number. Then $x^2>1$.
+If $x$ and $y$ are real numbers with $0<x<y$, then $x^2<y^2$.
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. If $f(0)<0$ and $f(1)>0$, then there is $c\in(0,1)$ with $f(c)=0$.
+Let $P$ be a polynomial with real coefficients of odd degree. Then $P$ has a real zero.
+Let $P$ be a polynomial of degree $n$ with real coefficients. Then $P$ has at most $n$ real zeros.
+Let $f\colon[0,1]\to\mathbb{R}$ be an integrable function. Then $\lvert\int_0^1 f(x)\,dx\rvert\le\int_0^1\lvert f(x)\rvert\,dx$.
+Let $x$ be a real number. Then $x^2\ge0$, with equality if and only if $x=0$.
+Let $x$ be a real number. The following are equivalent: (i) $x\ge0$; (ii) $\lvert x\rvert=x$.
+Let $x$ be a real number. Then $y\ge0$, where $y=x^2$.
+Let $x$ be a real number and let $y:=x^2+1$. Then $y>0$.
+Let $x$ be a real number and put $y:=x^2+1$. Then $y>0$.
+There is a real number $C>0$ such that $C\ge1$.
+There is a real number $C>0$ such that for all real numbers $x$ with $0\le x\le1$ we have $x^2\le C$.
+There is a real number $C>0$ such that $x^2\le C$ for all $x\in[0,1]$.
+There is a real number $C>0$ such that $x^2\le C$ for every real number $x$ with $0\le x\le1$.
+Let $p\ge1$ be a real number. There is a real number $C>0$, depending only on $p$, such that $x^p\le C$ for all $x\in[0,1]$.
+Let $p\ge1$ be a real number. There is a real number $C>0$ depending on $p$ such that $x^p\le C$ for all $x\in[0,1]$.
+Let $x$ be a real number. Then \[x^2+1>0.\]
+Let $x$ be a real number. Then \[x^2+1>0,\] and \[x^2+2>0.\]
+For a real number $x$, we have $x^2\ge0$.
+For a real number $x$ we have $x^2\ge0$.
+For $x\in\mathbb{R}$ and $y\in\mathbb{R}$ we have $x^2+y^2\ge2xy$.
+For all $x,y\in\mathbb{R}$, \[x^2+y^2\ge2xy.\]
+We have \[x^2+1>0,\qquad x\in\mathbb{R}.\]
+For every real number $x$, \[\lim_{n\to\infty}\frac{x}{n}=0.\]
+For every real number $x$, \[\frac{x}{n}\to0\qquad\text{as }n\to\infty.\]
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function such that $f(x)\ge0$ for all $x\in\mathbb{R}$. Then $f(0)\ge0$.
+Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$. Then there is $\delta>0$ such that $f(x)>0$ for all $x\in(-\delta,\delta)$.
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be differentiable. If $f'(x)=0$ for all $x\in\mathbb{R}$, then $f$ is constant.
+Let $(a_n)$ be a sequence of real numbers. If $a_n\to0$, then $a_n^2\to0$.
+Let $(a_n)$ be a sequence of positive real numbers with $a_n\to0$ as $n\to\infty$. Then $1/a_n\to\infty$.
+Let $(a_n)$ be a non-decreasing sequence of real numbers that is bounded above. Then $(a_n)$ converges.
+Let $(a_n)$ be a sequence of real numbers that is either non-decreasing or non-increasing. Then $(a_n)$ is monotone.
+Let $f$ be a real function with $f(x)=x^2$ for all real $x$. Then $f(2)=4$.
+Let $x$ be a real number. If $x$ is positive, then so is $x^2$.
+Let $n$ be an odd integer. Then $n^2$ is odd, and $n^3$ is odd as well.
+Let $n\ge1$ be an integer. Then $\sum_{k=1}^n k=n(n+1)/2$.
+For every integer $n\ge1$, the number $n^2+n$ is even.
+Let $x$ be a real number. Then $x^2\ge0$. Moreover, $x^2=0$ if and only if $x=0$.
+Let $x$ be a real number. Then $x^2\ge0$. In particular, $x^2+1>0$.
+Let $x,y$ be real numbers. Then $\lvert x+y\rvert\le\lvert x\rvert+\lvert y\rvert$.
+Let $x$ and $y$ be real numbers with $x<y$. Then there exists a rational number $q$ with $x<q<y$.
+The function $x\mapsto x^2$ is continuous on $\mathbb{R}$.
+The series $\sum_{n=1}^\infty 1/n^2$ converges.
+The sequence $(1/n)_{n\ge1}$ converges to $0$.

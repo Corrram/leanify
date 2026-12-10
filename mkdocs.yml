@@ -34,6 +34,7 @@ nav:
   - The Mathlib ledger: mathlib-gap.md
   - Types with structure in the core: structures-design.md
   - "Types built from types: a proposal": types-from-types.md
+  - "Plan: fewer sentences read as prose": prose-plan.md
 
 theme:
   name: material
