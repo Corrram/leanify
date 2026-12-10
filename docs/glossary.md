@@ -7839,7 +7839,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | multiset | `Multiset` |  |  |
 | power series | `PowerSeries` |  |  |
 | cochain complex | `Leanify.Types.UCochainComplexOf` |  |  |
-| commutative semigroup | `CommSemigroup` | `Semigroup`, `ChartedSpace` |  |
+| commutative semigroup | `CommSemigroup` | `Semigroup`, `CommMagma` |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 
