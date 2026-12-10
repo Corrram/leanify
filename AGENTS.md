@@ -266,6 +266,14 @@ Measured in December 2026 (`leanify audit`, one article, with `leanify.timing`):
   sentences in a step and at 2.5 GB with two, in nearly the same time, so `leanify audit`
   sets `leanify.chunk 2`. An article of the field `types` peaks at 4.5 to 6 GB, and
   `tests/Default` (every field) at 5.4 GB; CI plans 7 GB for each audit.
+* A type that a sentence binds reads every entry written for every type at it
+  (`Vocab.instancesFor`), and the kernel holds what it reduces until the step is checked:
+  memory follows the kernel's time, about 150 MB a second. With some 3000 such entries
+  (round 3 of the field `types`), looking up the classes that each constant needs in the
+  list `constNeeds` cost 270 s and about 40 GB for one bound type; `NeedsTree` looks them up
+  by the binary digits of the constant, and one bound type costs about 30 s. `tests/GapScalars`
+  then peaks at 25 GB and `tests/GapCatU7` at 18.5 GB (they were stopped at 40 GB before).
+  Look for such linear lookups on the compile path first.
 * So an article of the field `types` stays small (see `mathlib-gap/README.md`), and the key
   of an audit (`audit_keys` of `scripts/ci.sh`) has the vocabulary as a value: a change of
   one field audits the articles that read it again, and no others.

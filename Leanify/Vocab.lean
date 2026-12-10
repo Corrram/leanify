@@ -397,6 +397,44 @@ def entriesAfter (G H : Generic) : Generic :=
 
 end Generic
 
+/-- The classes that the constants of a vocabulary need (`Vocab.constNeeds`), by the binary
+digits of the constant's number: the lookup that `Vocab.instancesFor` makes for every constant
+of every entry that it reads at a type. In the kernel's audit a lookup in `constNeeds`, a list
+of some thousands of pairs, costs as many steps as the pairs before it; here it costs as many
+as the number has binary digits. -/
+inductive NeedsTree where
+  | leaf
+  | node (here : Option (List Ty)) (even odd : NeedsTree)
+
+namespace NeedsTree
+
+/-- The tree with the classes `v` for the constant `i`, unless it has some for `i` already (as
+`List.lookup` finds the first pair). `fuel`, at least the number of binary digits of `i` (the
+callers give `i + 1`), bounds the recursion. -/
+def insert : Nat → NeedsTree → Nat → List Ty → NeedsTree
+  | 0, t, _, _ => t
+  | fuel + 1, t, i, v =>
+    let (h, e, o) := match t with
+      | .leaf => ((none : Option (List Ty)), NeedsTree.leaf, NeedsTree.leaf)
+      | .node h e o => (h, e, o)
+    if Nat.beq i 0 then .node (match h with | some x => some x | none => some v) e o
+    else if Nat.beq (i % 2) 0 then .node h (insert fuel e (i / 2) v) o
+    else .node h e (insert fuel o (i / 2) v)
+
+/-- The classes of the constant `i` (`fuel` as in `insert`). -/
+def find? : Nat → NeedsTree → Nat → Option (List Ty)
+  | 0, _, _ => none
+  | _ + 1, .leaf, _ => none
+  | fuel + 1, .node h e o, i =>
+    if Nat.beq i 0 then h
+    else if Nat.beq (i % 2) 0 then find? fuel e (i / 2) else find? fuel o (i / 2)
+
+/-- The tree of the pairs `l`: `(ofList l).find? (i + 1) i = l.lookup i`. -/
+def ofList (l : List (Nat × List Ty)) : NeedsTree :=
+  l.foldl (fun t (e : Nat × List Ty) => insert (e.1 + 1) t e.1 e.2) .leaf
+
+end NeedsTree
+
 structure Vocab where
   /-- Names of the base types (for readings). -/
   types : List Codes := []
@@ -717,6 +755,15 @@ def needsOf (V : Vocab) (t : Tm) : List Ty :=
   -- (and those of the article's definitions that it takes at other types)
   t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
 
+/-- `constNeeds` as a tree (`NeedsTree`), for the functions that look up the constants of many
+entries. -/
+def needsTree (V : Vocab) : NeedsTree := NeedsTree.ofList V.constNeeds
+
+/-- `needsOf`, with the classes of the constants looked up in `nt`, the tree `V.needsTree`. -/
+def needsIn (V : Vocab) (nt : NeedsTree) (t : Tm) : List Ty :=
+  (t.constsAt.flatMap fun (i, tys) => ((nt.find? (i + 1) i).getD []).map (Ty.instPars tys)) ++
+  t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
+
 /-- Whether the class is a property (`TyCon.prop`: `Finite`, `IsDomain`), which a binder
 states of a type, and not a structure that the type is bound with. -/
 def isPropClass (V : Vocab) (c : Ty) : Bool :=
@@ -748,6 +795,9 @@ structures are `cls`: each entry with as many type parameters (the last of them 
 it) whose constants find the classes they need, and whose types find the classes that their
 constructors need (`tyNeedsMissing`). They follow the other entries, as entries of these types. -/
 def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
+  -- (the classes of the constants, looked up in a tree: `needsTree`)
+  let nt := V.needsTree
+  let cn (i : Nat) : List Ty := (nt.find? (i + 1) i).getD []
   let top := ts.length - 1
   -- (an entry of fewer parameters is read at each type alone, not once more with every other)
   let uses (tys : List Ty) (tms : List Tm) : Bool :=
@@ -761,16 +811,16 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
   let ok (tys : List Ty) (tms : List Tm) : Bool :=
     uses tys tms && !tys.any (fun t => (it t).hasPar) && !tms.any (fun t => (im t).anyTy Ty.hasPar) &&
       tys.all (fun t => (V.tyNeedsMissing ts fits (it t)).isEmpty) &&
-      tms.all fun t => (V.needsOf (im t)).all fits
+      tms.all fun t => (V.needsIn nt (im t)).all fits
   let needsConst (i : Nat) : Bool :=
-    ((V.constNeeds.lookup i).getD []).all fun c => fits (c.instPars ts)
+    (cn i).all fun c => fits (c.instPars ts)
   -- (a method is of the types of its constant and of the classes that the constant needs:
   -- the scalar multiple of a module is notation on the module, and its constant is of the
   -- module and the ring of the scalars; the dimension is of the module, over that ring)
   let okMethod (m : Method) : Bool :=
-    (uses ([m.ty, V.consts.getD m.const .prop] ++ (V.constNeeds.lookup m.const).getD []) (m.dom.map ([·]) |>.getD [])) &&
+    (uses ([m.ty, V.consts.getD m.const .prop] ++ cn m.const) (m.dom.map ([·]) |>.getD [])) &&
     !(it m.ty).hasPar && !(it (V.consts.getD m.const .prop)).hasPar &&
-    (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsOf (im t)).all fits) &&
+    (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsIn nt (im t)).all fits) &&
     needsConst m.const
   let G := V.generic
   let methods := G.methods.filter okMethod
@@ -902,7 +952,8 @@ them: those one of whose constants needs the class `pc` of the product at the ty
 `par 2` and `par 0` (the class of the projections, `Pairs (par 1) (par 2) (par 0)`). -/
 def productFourEntries (V : Vocab) (pc : Ty) (G : Generic) : Generic :=
   let F := fourEntries G
-  let about (t : Tm) : Bool := (V.needsOf t).contains pc
+  let nt := V.needsTree
+  let about (t : Tm) : Bool := (V.needsIn nt t).contains pc
   { nouns := F.nouns.filter fun n => about n.pred
     mods := F.mods.filter fun m => about m.pred
     adjectives := F.adjectives.filter fun a => about a.pred
@@ -922,7 +973,8 @@ def productFoursAt (V : Vocab) (classes : List (List Ty)) (pc : Ty) (qs : List (
 /-- The entries of `G` about tensor products: those one of whose constants needs the class `tc`
 of the tensor products (`Leanify.Types.MNTensorOf R M N T`), at any of its types. -/
 def tensorEntries (V : Vocab) (tc : Nat) (G : Generic) : Generic :=
-  let about (t : Tm) : Bool := (V.needsOf t).any fun c => (c.conApp.map (·.1)) == some tc
+  let nt := V.needsTree
+  let about (t : Tm) : Bool := (V.needsIn nt t).any fun c => (c.conApp.map (·.1)) == some tc
   { nouns := G.nouns.filter fun n => about n.pred || (n.arg.any fun a => about a.2.2) || (n.arg2.any fun a => about a.2.2)
     mods := G.mods.filter fun m => about m.pred
     adjectives := G.adjectives.filter fun a => about a.pred
