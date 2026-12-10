@@ -615,6 +615,7 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Data.Finsupp.NeLocus
 import Mathlib.Data.Sym.Sym2.Order
 import Mathlib.CategoryTheory.Monad.Monadicity
 import Mathlib.CategoryTheory.Monad.Comonadicity
@@ -6275,6 +6276,45 @@ abbrev KNWithBotDefaultOf {α : Type} (e : WithBot α) (d : α) : α := WithBot.
 abbrev KNWithBotMapOf {α β : Type} (e : WithBot α) (f : α → β) : WithBot β := WithBot.map f e
 noncomputable abbrev KNFinsetMaxOf {α : Type} [LinearOrder α] (s : Set α) : WithBot α := @dite _ s.Finite (Classical.propDecidable _) (fun h => h.toFinset.max) (fun _ => ⊥)
 abbrev KNListMaximumOf {α : Type} [LinearOrder α] (l : List α) : WithBot α := l.maximum
+noncomputable abbrev KNSumInlOf {α β : Type} (x : α) (_ : Set (α ⊕ β)) : α ⊕ β := Sum.inl x
+noncomputable abbrev KNSumInrOf {α β : Type} (y : β) (_ : Set (α ⊕ β)) : α ⊕ β := Sum.inr y
+noncomputable abbrev KNSumSetOf {α β : Type} (A : Set α) (B : Set β) : Set (α ⊕ β) := Sum.inl '' A ∪ Sum.inr '' B
+noncomputable abbrev KNSumLeftOf {α β : Type} (U : Set (α ⊕ β)) : Set α := Sum.inl ⁻¹' U
+noncomputable abbrev KNSumRightOf {α β : Type} (U : Set (α ⊕ β)) : Set β := Sum.inr ⁻¹' U
+noncomputable abbrev KNMultisetSumOf {α β : Type} (s : Multiset α) (t : Multiset β) : Multiset (α ⊕ β) := s.disjSum t
+noncomputable abbrev KNGraphSumOf {α β : Type} (G : SimpleGraph α) (H : SimpleGraph β) : SimpleGraph (α ⊕ β) := G ⊕g H
+noncomputable abbrev KNFinsuppValueOf {α β : Type} [Zero β] (f : α →₀ β) (x : α) : β := f x
+noncomputable abbrev KNFinsuppSupportOf {α β : Type} [Zero β] (f : α →₀ β) : Set α := ↑f.support
+noncomputable abbrev KNFinsuppSingleOf {α β : Type} [Zero β] (x : α) (m : β) : α →₀ β := Finsupp.single x m
+noncomputable abbrev KNFinsuppUpdateOf {α β : Type} [Zero β] (f : α →₀ β) (x : α) (m : β) : α →₀ β := by classical exact f.update x m
+noncomputable abbrev KNFinsuppEraseOf {α β : Type} [Zero β] (f : α →₀ β) (x : α) : α →₀ β := by classical exact Finsupp.erase x f
+noncomputable abbrev KNFinsuppFilterOf {α β : Type} [Zero β] (f : α →₀ β) (A : Set α) : α →₀ β := by classical exact Finsupp.filter (· ∈ A) f
+noncomputable abbrev KNFinsuppNeLocusOf {α β : Type} [Zero β] (f g : α →₀ β) : Set α := by classical exact ↑(f.neLocus g)
+noncomputable abbrev KNFinsuppRangeOf {α β : Type} [Zero β] (f : α →₀ β) : Set β := by classical exact ↑f.frange
+noncomputable abbrev KNFiniteSupportOf {α β : Type} [Zero β] (f : α → β) : Prop := (Function.support f).Finite
+noncomputable abbrev KNFinsuppOfOf {α β : Type} [Zero β] (f : α → β) : α →₀ β := @dite _ (Function.support f).Finite (Classical.propDecidable _) (fun h => Finsupp.ofSupportFinite f h) (fun _ => 0)
+/-- A multi-index on a type `σ`: a finitely supported map of `σ` into the natural numbers (Mathlib `σ →₀ ℕ`). -/
+abbrev KNMultiIndex (σ : Type) : Type := σ →₀ ℕ
+noncomputable abbrev KNMultiIndexValueOf {α : Type} (m : KNMultiIndex α) (x : α) : ℝ := (m x : ℝ)
+noncomputable abbrev KNMultiIndexDegreeOf {α : Type} (m : KNMultiIndex α) : ℝ := (m.degree : ℝ)
+noncomputable abbrev KNMultiIndexUnitOf {α : Type} (x : α) : KNMultiIndex α := Finsupp.single x 1
+noncomputable abbrev KNMultiIndexMultinomialOf {α : Type} (m : KNMultiIndex α) : ℝ := (m.multinomial : ℝ)
+noncomputable abbrev KNMvCoeffOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (m : KNMultiIndex β) : α := p.coeff m
+noncomputable abbrev KNMvVarsOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : Set β := by classical exact ↑p.vars
+noncomputable abbrev KNMvCoeffsOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : Set α := ↑p.coeffs
+noncomputable abbrev KNMvXOf {α β : Type} [CommRing α] (i : β) (_ : Set α) : MvPolynomial β α := MvPolynomial.X i
+noncomputable abbrev KNMvCOf {α β : Type} [CommRing α] (a : α) (_ : Set β) : MvPolynomial β α := MvPolynomial.C a
+noncomputable abbrev KNMvMonomialOf {α β : Type} [CommRing α] (m : KNMultiIndex β) (a : α) : MvPolynomial β α := MvPolynomial.monomial m a
+noncomputable abbrev KNMvEvalOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (x : β → α) : α := MvPolynomial.eval x p
+noncomputable abbrev KNMvTotalDegreeOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : ℝ := (p.totalDegree : ℝ)
+noncomputable abbrev KNMvDegreeOfOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (i : β) : ℝ := by classical exact (p.degreeOf i : ℝ)
+noncomputable abbrev KNMvDegreesOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : Multiset β := by classical exact p.degrees
+noncomputable abbrev KNMvSupportOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : Set (KNMultiIndex β) := ↑p.support
+noncomputable abbrev KNMvIsHomogeneousOf {α β : Type} [CommRing α] (n : ℝ) (p : MvPolynomial β α) : Prop := ∃ k : ℕ, (k : ℝ) = n ∧ p.IsHomogeneous k
+noncomputable abbrev KNMvIsSymmetricOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : Prop := p.IsSymmetric
+noncomputable abbrev KNMvPderivOf {α β : Type} [CommRing α] (i : β) (p : MvPolynomial β α) : MvPolynomial β α := MvPolynomial.pderiv i p
+noncomputable abbrev KNMvDivMonomialOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (m : KNMultiIndex β) : MvPolynomial β α := p.divMonomial m
+noncomputable abbrev KNMvModMonomialOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (m : KNMultiIndex β) : MvPolynomial β α := p.modMonomial m
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

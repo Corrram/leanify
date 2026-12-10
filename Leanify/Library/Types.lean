@@ -5346,7 +5346,11 @@ def classes : List TyCon := [
   { name := w!"commutative semigroup", lean := w!"CommSemigroup", gives := [79, SegB1.K0 + 0], carried := [.mul] },  -- K0 + 152
   { name := w!"unordered pair", lean := w!"Sym2" },  -- K0 + 153
   { name := w!"type with a top adjoined", lean := w!"WithTop" },  -- K0 + 154
-  { name := w!"type with a bottom adjoined", lean := w!"WithBot" }  -- K0 + 155
+  { name := w!"type with a bottom adjoined", lean := w!"WithBot" },  -- K0 + 155
+  { name := w!"disjoint union", lean := w!"Sum", args := [.par 1], pairs := true },  -- K0 + 156
+  { name := w!"finitely supported function", lean := w!"Finsupp", args := [.par 1], needs := [7], pairs := true },  -- K0 + 157
+  { name := w!"multi-index", lean := w!"Leanify.Types.KNMultiIndex" },  -- K0 + 158
+  { name := w!"multivariate polynomial", lean := w!"MvPolynomial", args := [.par 1], needs := [143], pairs := true }  -- K0 + 159
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7409,7 +7413,44 @@ def table23 : List (Ty × Codes × Codes × List Ty) := [
   ((cls (K0 + 155) (P)) ⟶ P ⟶ P, w!"\\operatorname{WithBot.unbotD}", w!"Leanify.Types.KNWithBotDefaultOf", []),  -- C0 + 2020
   ((cls (K0 + 155) (P)) ⟶ PQ ⟶ (cls (K0 + 155) (Q)), w!"\\operatorname{WithBot.map}", w!"Leanify.Types.KNWithBotMapOf", []),  -- C0 + 2021
   (SP ⟶ (cls (K0 + 155) (P)), w!"\\operatorname{Finset.max}", w!"Leanify.Types.KNFinsetMaxOf", [cls 34]),  -- C0 + 2022
-  ((cls (K0 + 148) (P)) ⟶ (cls (K0 + 155) (P)), w!"\\operatorname{List.maximum}", w!"Leanify.Types.KNListMaximumOf", [cls 34])]  -- C0 + 2023
+  ((cls (K0 + 148) (P)) ⟶ (cls (K0 + 155) (P)), w!"\\operatorname{List.maximum}", w!"Leanify.Types.KNListMaximumOf", [cls 34]),  -- C0 + 2023
+  (P ⟶ ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)), w!"\\operatorname{Sum.inl}", w!"Leanify.Types.KNSumInlOf", []),  -- C0 + 2024
+  (Q ⟶ ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)), w!"\\operatorname{Sum.inr}", w!"Leanify.Types.KNSumInrOf", []),  -- C0 + 2025
+  (SP ⟶ SQ ⟶ ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop), w!"\\operatorname{Sum}", w!"Leanify.Types.KNSumSetOf", []),  -- C0 + 2026
+  (((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop) ⟶ SP, w!"\\operatorname{Sum.toLeft}", w!"Leanify.Types.KNSumLeftOf", []),  -- C0 + 2027
+  (((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop) ⟶ SQ, w!"\\operatorname{Sum.toRight}", w!"Leanify.Types.KNSumRightOf", []),  -- C0 + 2028
+  ((cls (K0 + 149) (P)) ⟶ (cls (K0 + 149) (Q)) ⟶ (cls (K0 + 149) ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)))), w!"\\operatorname{Multiset.disjSum}", w!"Leanify.Types.KNMultisetSumOf", []),  -- C0 + 2029
+  (GR ⟶ (cls 181 Q) ⟶ (cls 181 (.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q))), w!"\\operatorname{SimpleGraph.sum}", w!"Leanify.Types.KNGraphSumOf", []),  -- C0 + 2030
+  ((.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ P ⟶ Q, w!"#1(#2)", w!"Leanify.Types.KNFinsuppValueOf", [cls 7 Q]),  -- C0 + 2031
+  ((.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ SP, w!"\\operatorname{supp}", w!"Leanify.Types.KNFinsuppSupportOf", [cls 7 Q]),  -- C0 + 2032
+  (P ⟶ Q ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), w!"\\operatorname{single}", w!"Leanify.Types.KNFinsuppSingleOf", [cls 7 Q]),  -- C0 + 2033
+  ((.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ P ⟶ Q ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), w!"\\operatorname{update}", w!"Leanify.Types.KNFinsuppUpdateOf", [cls 7 Q]),  -- C0 + 2034
+  ((.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), w!"\\operatorname{erase}", w!"Leanify.Types.KNFinsuppEraseOf", [cls 7 Q]),  -- C0 + 2035
+  ((.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), w!"\\operatorname{filter}", w!"Leanify.Types.KNFinsuppFilterOf", [cls 7 Q]),  -- C0 + 2036
+  ((.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ SP, w!"\\operatorname{neLocus}", w!"Leanify.Types.KNFinsuppNeLocusOf", [cls 7 Q]),  -- C0 + 2037
+  ((.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ SQ, w!"\\operatorname{frange}", w!"Leanify.Types.KNFinsuppRangeOf", [cls 7 Q]),  -- C0 + 2038
+  ((P ⟶ Q) ⟶ .prop, w!"\\operatorname{FiniteSupport}", w!"Leanify.Types.KNFiniteSupportOf", [cls 7 Q]),  -- C0 + 2039
+  ((P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), w!"\\operatorname{ofSupportFinite}", w!"Leanify.Types.KNFinsuppOfOf", [cls 7 Q]),  -- C0 + 2040
+  ((cls (K0 + 158) (P)) ⟶ P ⟶ .real, w!"#1(#2)", w!"Leanify.Types.KNMultiIndexValueOf", []),  -- C0 + 2041
+  ((cls (K0 + 158) (P)) ⟶ .real, w!"\\operatorname{deg}", w!"Leanify.Types.KNMultiIndexDegreeOf", []),  -- C0 + 2042
+  (P ⟶ (cls (K0 + 158) (P)), w!"\\operatorname{unit}", w!"Leanify.Types.KNMultiIndexUnitOf", []),  -- C0 + 2043
+  ((cls (K0 + 158) (P)) ⟶ .real, w!"\\operatorname{multinomial}", w!"Leanify.Types.KNMultiIndexMultinomialOf", []),  -- C0 + 2044
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ P, w!"\\operatorname{coeff}", w!"Leanify.Types.KNMvCoeffOf", [cls 11]),  -- C0 + 2045
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ SQ, w!"\\operatorname{vars}", w!"Leanify.Types.KNMvVarsOf", [cls 11]),  -- C0 + 2046
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ SP, w!"\\operatorname{coeffs}", w!"Leanify.Types.KNMvCoeffsOf", [cls 11]),  -- C0 + 2047
+  (Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{X}", w!"Leanify.Types.KNMvXOf", [cls 11]),  -- C0 + 2048
+  (P ⟶ SQ ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{C}", w!"Leanify.Types.KNMvCOf", [cls 11]),  -- C0 + 2049
+  ((cls (K0 + 158) (Q)) ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{monomial}", w!"Leanify.Types.KNMvMonomialOf", [cls 11]),  -- C0 + 2050
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (Q ⟶ P) ⟶ P, w!"\\operatorname{eval}", w!"Leanify.Types.KNMvEvalOf", [cls 11]),  -- C0 + 2051
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .real, w!"\\operatorname{totalDegree}", w!"Leanify.Types.KNMvTotalDegreeOf", [cls 11]),  -- C0 + 2052
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ Q ⟶ .real, w!"\\operatorname{degreeOf}", w!"Leanify.Types.KNMvDegreeOfOf", [cls 11]),  -- C0 + 2053
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 149) (Q)), w!"\\operatorname{degrees}", w!"Leanify.Types.KNMvDegreesOf", [cls 11]),  -- C0 + 2054
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ ((cls (K0 + 158) (Q)) ⟶ .prop), w!"\\operatorname{support}", w!"Leanify.Types.KNMvSupportOf", [cls 11]),  -- C0 + 2055
+  (.real ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{IsHomogeneous}", w!"Leanify.Types.KNMvIsHomogeneousOf", [cls 11]),  -- C0 + 2056
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{IsSymmetric}", w!"Leanify.Types.KNMvIsSymmetricOf", [cls 11]),  -- C0 + 2057
+  (Q ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{pderiv}", w!"Leanify.Types.KNMvPderivOf", [cls 11]),  -- C0 + 2058
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{divMonomial}", w!"Leanify.Types.KNMvDivMonomialOf", [cls 11]),  -- C0 + 2059
+  ((.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), w!"\\operatorname{modMonomial}", w!"Leanify.Types.KNMvModMonomialOf", [cls 11])]  -- C0 + 2060
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -8110,6 +8151,18 @@ def nounsKN11 : List Noun := [
   { sing := phrase!"bottom-extended element", plural := phrase!"bottom-extended elements", ty := (cls (K0 + 155) (P)), pred := close (lamT (cls (K0 + 155) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
     arg := some ([w!"of"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls (K0 + 155) (P)) (fun _ => tt) fun e => allT P fun x => imp (eq e (app (lift (.constAt (C0 + 2016) [P])) x)) (app a x)),
     doc := "an element of a type `X` or the new bottom element `⊥` adjoined to it: `Let $a$ be a bottom-extended element of $X$`, a value that may be infinite (Mathlib `WithBot X`, an order with a least element added)" }]
+def nounsKN21 : List Noun := [
+  { sing := phrase!"finitely supported family", plural := phrase!"finitely supported families", ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), pred := close (lamT (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) (fun _ => tt) fun f => allT P fun x => imp (app (app (lift (.constAt (C0 + 2032) [P, Q])) f) x) (app a x)),
+    arg2 := some ([w!"with", w!"values", w!"in"], SQ, close <| lamT SQ (fun _ => tt) fun m => lamT (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) (fun _ => tt) fun f => allT P fun x => app m (app2 (lift (.constAt (C0 + 2031) [P, Q])) f x)),
+    doc := "a function on a type `X` with values in a type `M` with a zero, nonzero at finitely many points: `Let $f$ be a finitely supported family on $X$ with values in $M$` (Mathlib `X →₀ M`, a finitely supported function; `function` and `map` are read as maps of the article); `f(x)` is its value at `x`; on a subset `A` of `X`, one whose support is in `A`, and with values in a subset `B` of `M`, one whose values are in `B`" },
+  { sing := phrase!"multi-index", plural := phrase!"multi-indices", ty := (cls (K0 + 158) (P)), pred := close (lamT (cls (K0 + 158) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls (K0 + 158) (P)) (fun _ => tt) fun m => allT P fun x => imp (not (eq (app2 (lift (.constAt (C0 + 2041) [P])) m x) (num 0))) (app a x)),
+    doc := "on a type `X`: a finitely supported map of `X` into the natural numbers, an exponent for each element: `Let $m$ be a multi-index on $X$` (Mathlib `X →₀ ℕ`); `m(x)` is its exponent at `x`; on a subset `A`, one that is `0` outside `A`" },
+  { sing := phrase!"multivariate polynomial", plural := phrase!"multivariate polynomials", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), pred := close (lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"over"], SP, close <| lamT SP (fun _ => tt) fun r => lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => allT P fun c => imp (app (app (lift (.constAt (C0 + 2047) [P, Q])) p) c) (app r c)),
+    arg2 := some ([w!"with", w!"variables", w!"in"], SQ, close <| lamT SQ (fun _ => tt) fun a => lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => allT Q fun i => imp (app (app (lift (.constAt (C0 + 2046) [P, Q])) p) i) (app a i)),
+    doc := "over a commutative ring `R`, in variables indexed by a type `X`: a finite sum of monomials, each a coefficient times a product of variables: `Let $p$ be a multivariate polynomial over $R$ with variables in $X$` (Mathlib `MvPolynomial X R`); over a subset `B` of `R`, one whose coefficients are in `B`, and with variables in a subset `A` of `X`, one whose variables are in `A`" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -8252,7 +8305,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -9600,6 +9653,16 @@ def modsKN11 : List Modifier := [
   { phrase := phrase!"linked to $v$ in $v$", prenominal := false, ty := P,
     pred := close <| lamT P (fun _ => tt) fun y => lamT ((cls (K0 + 153) (P)) ⟶ .prop) (fun _ => tt) fun s => lamT P (fun _ => tt) fun x => app (app2 (lift (.constAt (C0 + 1992) [P])) x y) s,
     doc := "of two elements and a set of unordered pairs: the unordered pair of the two lies in the set (Mathlib `Sym2.ToRel`)" }]
+def modsKN21 : List Modifier := [
+  { phrase := phrase!"supported on a finite set", prenominal := false, ty := (P ⟶ Q),
+    pred := close <| lamT (P ⟶ Q) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2039) [P, Q])) f,
+    doc := "of a map into a type with a zero: its value is `0` at all but finitely many points (Mathlib `(Function.support f).Finite`)" },
+  { phrase := phrase!"homogeneous of total degree $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)),
+    pred := close <| lamT .real (fun _ => tt) fun n => lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => app2 (lift (.constAt (C0 + 2056) [P, Q])) n p,
+    doc := "of a multivariate polynomial and a natural number `n`: each of its monomials with a nonzero coefficient has degree `n` (Mathlib `MvPolynomial.IsHomogeneous`)" },
+  { phrase := phrase!"symmetric", prenominal := true, ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)),
+    pred := close <| lamT (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) (fun _ => tt) fun p => app (lift (.constAt (C0 + 2057) [P, Q])) p,
+    doc := "of a multivariate polynomial: unchanged by every permutation of its variables (Mathlib `MvPolynomial.IsSymmetric`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10764,7 +10827,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -11879,6 +11942,74 @@ def notionsKN11 : List Notion := [
     doc := "of a finite subset of a totally ordered set: its maximum, an element of the set, and `⊥` for the empty set (Mathlib `Finset.max`, in `WithBot`); defined for a finite set" },
   { name := phrase!"bottom-extended maximum of the entries of $v$", ty := (cls (K0 + 148) (P)) ⟶ (cls (K0 + 155) (P)), value := .constAt (C0 + 2023) [P],
     doc := "of a list of elements of a totally ordered set: its maximum entry, and `⊥` for the empty list (Mathlib `List.maximum`)" }]
+def notionsKN21 : List Notion := [
+  { name := phrase!"left copy of $v$ in $v$", ty := P ⟶ ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)), value := .constAt (C0 + 2024) [P, Q],
+    doc := "of an element `x` of `X` and a set `U` of the disjoint union of `X` and `Y`, which names that union: `x` as an element of the union, on the left (Mathlib `Sum.inl x`)" },
+  { name := phrase!"right copy of $v$ in $v$", ty := Q ⟶ ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)), value := .constAt (C0 + 2025) [P, Q],
+    doc := "of an element `y` of `Y` and a set `U` of the disjoint union of `X` and `Y`, which names that union: `y` as an element of the union, on the right (Mathlib `Sum.inr y`)" },
+  { name := phrase!"disjoint union of $v$ and $v$", ty := SP ⟶ SQ ⟶ ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop), value := .constAt (C0 + 2026) [P, Q],
+    doc := "of a set `A` of `X` and a set `B` of `Y`: the set of the disjoint union `X ⊕ Y` of the copies of the elements of `A` on the left and of `B` on the right; of `X` and `Y`, named as the sets of all their elements, the whole union (Mathlib `Finset.disjSum`, as a set)" },
+  { name := phrase!"left part of $v$", ty := ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop) ⟶ SP, value := .constAt (C0 + 2027) [P, Q],
+    doc := "of a set `U` of the disjoint union of `X` and `Y`: the set of the elements of `X` whose copy on the left is in `U` (Mathlib `Finset.toLeft`, as a set)" },
+  { name := phrase!"right part of $v$", ty := ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)) ⟶ .prop) ⟶ SQ, value := .constAt (C0 + 2028) [P, Q],
+    doc := "of a set `U` of the disjoint union of `X` and `Y`: the set of the elements of `Y` whose copy on the right is in `U` (Mathlib `Finset.toRight`, as a set)" },
+  { name := phrase!"disjoint union of $v$ and $v$", ty := (cls (K0 + 149) (P)) ⟶ (cls (K0 + 149) (Q)) ⟶ (cls (K0 + 149) ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)))), value := .constAt (C0 + 2029) [P, Q],
+    doc := "of a multiset `s` of `X` and a multiset `t` of `Y`: the multiset of the disjoint union `X ⊕ Y` of the copies of the elements of `s` on the left and of `t` on the right, with their multiplicities (Mathlib `Multiset.disjSum`)" },
+  { name := phrase!"cardinality of $v$", ty := (cls (K0 + 149) ((.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q)))) ⟶ .real, value := .constAt (C0 + 1236) [(.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q))],
+    doc := "of a multiset of the disjoint union of two types: the number of its elements, counted with multiplicity (Mathlib `Multiset.card`)" },
+  { name := phrase!"disjoint union of $v$ with $v$", ty := GR ⟶ (cls 181 Q) ⟶ (cls 181 (.tapp (.tapp (.tcon (K0 + 156)) (P)) (Q))), value := .constAt (C0 + 2030) [P, Q],
+    doc := "of a simple graph `G` on `X` and a simple graph `H` on `Y`: the simple graph on the disjoint union `X ⊕ Y` whose edges are the copies of the edges of `G` on the left and of `H` on the right (Mathlib `SimpleGraph.sum`, `G ⊕g H`)" },
+  { name := phrase!"support of $v$", ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ SP, value := .constAt (C0 + 2032) [P, Q],
+    doc := "of a finitely supported function: the finite set of the points where its value is not `0` (Mathlib `Finsupp.support`, as a set)" },
+  { name := phrase!"single-point function at $v$ with value $v$", ty := P ⟶ Q ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), value := .constAt (C0 + 2033) [P, Q],
+    doc := "of a point `x` and a value `m`: the finitely supported function with value `m` at `x` and `0` elsewhere (Mathlib `Finsupp.single x m`)" },
+  { name := phrase!"update of $v$ at $v$ to $v$", ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ P ⟶ Q ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), value := .constAt (C0 + 2034) [P, Q],
+    doc := "of a finitely supported function `f`, a point `x` and a value `m`: the finitely supported function with value `m` at `x` and the values of `f` elsewhere (Mathlib `Finsupp.update`)" },
+  { name := phrase!"function obtained from $v$ by erasing $v$", ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), value := .constAt (C0 + 2035) [P, Q],
+    doc := "of a finitely supported function `f` and a point `x`: the finitely supported function with value `0` at `x` and the values of `f` elsewhere (Mathlib `Finsupp.erase x f`)" },
+  { name := phrase!"part of $v$ on $v$", ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), value := .constAt (C0 + 2036) [P, Q],
+    doc := "of a finitely supported function `f` and a set `A` of its domain: the finitely supported function with the values of `f` on `A` and `0` elsewhere (Mathlib `Finsupp.filter`)" },
+  { name := phrase!"disagreement set of $v$ and $v$", ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ SP, value := .constAt (C0 + 2037) [P, Q],
+    doc := "of two finitely supported functions: the finite set of the points where their values differ (Mathlib `Finsupp.neLocus`, as a set)" },
+  { name := phrase!"nonzero value set of $v$", ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)) ⟶ SQ, value := .constAt (C0 + 2038) [P, Q],
+    doc := "of a finitely supported function: the finite set of its values other than `0` (Mathlib `Finsupp.frange`, as a set)" },
+  { name := phrase!"finitely supported version of $v$", ty := (P ⟶ Q) ⟶ (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), value := .constAt (C0 + 2040) [P, Q],
+    doms := [some (close <| lamT (P ⟶ Q) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2039) [P, Q])) f)],
+    doc := "of a map with finitely many values other than `0`: the map as a finitely supported function (Mathlib `Finsupp.ofSupportFinite`); defined for a map supported on a finite set" },
+  { name := phrase!"degree of $v$", ty := (cls (K0 + 158) (P)) ⟶ .real, value := .constAt (C0 + 2042) [P],
+    doc := "of a multi-index: the sum of its exponents (Mathlib `Finsupp.degree`)" },
+  { name := phrase!"unit multi-index at $v$", ty := P ⟶ (cls (K0 + 158) (P)), value := .constAt (C0 + 2043) [P],
+    doc := "of a point `x`: the multi-index with exponent `1` at `x` and `0` elsewhere (Mathlib `Finsupp.single x 1`)" },
+  { name := phrase!"multinomial coefficient of $v$", ty := (cls (K0 + 158) (P)) ⟶ .real, value := .constAt (C0 + 2044) [P],
+    doc := "of a multi-index `m`: `(Σ m(x))! / Π m(x)!`, the number of ways to arrange its exponents (Mathlib `Finsupp.multinomial`)" },
+  { name := phrase!"coefficient of $v$ at $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ P, value := .constAt (C0 + 2045) [P, Q],
+    doc := "of a multivariate polynomial and a multi-index `m`: the coefficient of its monomial with exponents `m` (Mathlib `MvPolynomial.coeff`)" },
+  { name := phrase!"variable set of $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ SQ, value := .constAt (C0 + 2046) [P, Q],
+    doc := "of a multivariate polynomial: the finite set of the variables that occur in it with a nonzero coefficient (Mathlib `MvPolynomial.vars`, as a set)" },
+  { name := phrase!"coefficient set of $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ SP, value := .constAt (C0 + 2047) [P, Q],
+    doc := "of a multivariate polynomial: the finite set of its nonzero coefficients (Mathlib `MvPolynomial.coeffs`, as a set)" },
+  { name := phrase!"indeterminate of $v$ over $v$", ty := Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2048) [P, Q],
+    doc := "of an index `i` and a commutative ring `R`, named as the set of all its elements: the multivariate polynomial `X_i` over `R` (Mathlib `MvPolynomial.X i`)" },
+  { name := phrase!"constant polynomial of $v$ with variables in $v$", ty := P ⟶ SQ ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2049) [P, Q],
+    doc := "of an element `a` of a commutative ring and a type `X` of variables, named as the set of all its elements: the multivariate polynomial `a`, with no variable (Mathlib `MvPolynomial.C a`)" },
+  { name := phrase!"monomial with exponents $v$ and coefficient $v$", ty := (cls (K0 + 158) (Q)) ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2050) [P, Q],
+    doc := "of a multi-index `m` and an element `a` of a commutative ring: the multivariate polynomial `a ∏ X_i^{m(i)}` (Mathlib `MvPolynomial.monomial m a`)" },
+  { name := phrase!"value of $v$ at $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (Q ⟶ P) ⟶ P, value := .constAt (C0 + 2051) [P, Q],
+    doc := "of a multivariate polynomial over `R` and a point `x`, a map of its variables into `R`: the element of `R` it takes when each variable `X_i` is `x(i)` (Mathlib `MvPolynomial.eval x p`)" },
+  { name := phrase!"total degree of $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ .real, value := .constAt (C0 + 2052) [P, Q],
+    doc := "of a multivariate polynomial: the greatest degree of its monomials with a nonzero coefficient, `0` for the zero polynomial (Mathlib `MvPolynomial.totalDegree`)" },
+  { name := phrase!"degree of $v$ in the variable $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ Q ⟶ .real, value := .constAt (C0 + 2053) [P, Q],
+    doc := "of a multivariate polynomial and a variable `i`: the greatest exponent of `X_i` in its monomials with a nonzero coefficient (Mathlib `MvPolynomial.degreeOf`)" },
+  { name := phrase!"degree multiset of $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 149) (Q)), value := .constAt (C0 + 2054) [P, Q],
+    doc := "of a multivariate polynomial: the multiset of its variables, each as often as its degree in the polynomial (Mathlib `MvPolynomial.degrees`)" },
+  { name := phrase!"monomial support of $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ ((cls (K0 + 158) (Q)) ⟶ .prop), value := .constAt (C0 + 2055) [P, Q],
+    doc := "of a multivariate polynomial: the finite set of the multi-indices of its monomials with a nonzero coefficient (Mathlib `MvPolynomial.support`, as a set)" },
+  { name := phrase!"formal partial derivative in the variable $v$ of $v$", ty := Q ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2058) [P, Q],
+    doc := "of a variable `i` and a multivariate polynomial: its formal partial derivative with respect to `X_i` (Mathlib `MvPolynomial.pderiv i`)" },
+  { name := phrase!"quotient of $v$ by the monomial with exponents $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2059) [P, Q],
+    doc := "of a multivariate polynomial `p` and a multi-index `m`: the sum of the terms of `p` divisible by the monomial `X^m`, each divided by it (Mathlib `MvPolynomial.divMonomial`)" },
+  { name := phrase!"remainder of $v$ by the monomial with exponents $v$", ty := (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)) ⟶ (cls (K0 + 158) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 159)) (Q)) (P)), value := .constAt (C0 + 2060) [P, Q],
+    doc := "of a multivariate polynomial `p` and a multi-index `m`: the sum of the terms of `p` not divisible by the monomial `X^m` (Mathlib `MvPolynomial.modMonomial`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -12830,9 +12961,11 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21
 -- «SegA: notations»
 def methods : List Method := [
+      { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },
+      { ty := (cls (K0 + 158) (P)), op := .call, const := C0 + 2041, doc := "`m(x)` of a multi-index and a point: its exponent there, a natural number (Mathlib `m x`)" },
       { ty := (cls (K0 + 154) (P)), op := .le, const := C0 + 2010, doc := "`a\\le b` of two elements of a preordered type with a top adjoined (Mathlib `WithTop`, where `⊤` is above every element)" },
       { ty := (cls (K0 + 154) (P)), op := .lt, const := C0 + 2011, doc := "`a<b` (`a>b`) of two elements of a preordered type with a top adjoined" },
       { ty := (cls (K0 + 155) (P)), op := .le, const := C0 + 2018, doc := "`a\\le b` of two elements of a preordered type with a bottom adjoined (Mathlib `WithBot`, where `⊥` is below every element)" },

@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) said through sorts built from types of the article: the disjoint union of two types (Mathlib `Sum`) with the copies of the elements, the disjoint union of two sets and of two multisets, and the left and right parts of a set; finitely supported families (`Finsupp`) with their values, support, single-point families, updates, erasing a point, the part on a set, the disagreement set, the nonzero values and the family of a map supported on a finite set; multi-indices (`σ →₀ ℕ`) with their degree, the unit multi-index and the multinomial coefficient; and polynomials in several variables (`MvPolynomial`) with their coefficients, variables, constant polynomials, monomials, values, total degree, degree in a variable, monomial support, homogeneity, formal partial derivatives and division by a monomial.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sorts built from two types, batch KN}
+
+\begin{lemma}\label{suminl}
+Let $X$ and $Y$ be sets, let $A$ be a subset of $X$, let $B$ be a subset of $Y$, let $U$ be the disjoint union of $A$ and $B$ and let $x\in A$. Then the left copy of $x$ in $U$ lies in $U$.
+\end{lemma}
+
+\begin{lemma}\label{suminr}
+Let $X$ and $Y$ be sets, let $A$ be a subset of $X$, let $B$ be a subset of $Y$, let $U$ be the disjoint union of $A$ and $B$ and let $y\in B$. Then the right copy of $y$ in $U$ lies in $U$.
+\end{lemma}
+
+\begin{lemma}\label{sumleft}
+Let $X$ and $Y$ be sets, let $A$ be a subset of $X$, let $B$ be a subset of $Y$, let $U$ be the disjoint union of $A$ and $B$ and let $x\in X$. If $x$ lies in the left part of $U$, then $x\in A$.
+\end{lemma}
+
+\begin{lemma}\label{sumright}
+Let $X$ and $Y$ be sets, let $A$ be a subset of $X$, let $B$ be a subset of $Y$, let $U$ be the disjoint union of $A$ and $B$ and let $y\in Y$. If $y$ lies in the right part of $U$, then $y\in B$.
+\end{lemma}
+
+\begin{lemma}\label{multisetsum}
+Let $X$ and $Y$ be sets, let $s$ be a multiset of elements of $X$ and let $t$ be a multiset of elements of $Y$. Then the cardinality of the disjoint union of $s$ and $t$ equals the cardinality of $s$ plus the cardinality of $t$.
+\end{lemma}
+
+\begin{lemma}\label{finsuppsingle}
+Let $X$ be a set, let $M$ be an additive abelian group, let $x\in X$ and let $m\in M$. Let $f$ be a finitely supported family on $X$ with values in $M$. If $f$ equals the single-point function at $x$ with value $m$, then $f(x)=m$.
+\end{lemma}
+
+\begin{lemma}\label{finsuppsupport}
+Let $X$ be a set, let $M$ be an additive abelian group, let $f$ be a finitely supported family on $X$ with values in $M$ and let $x\in X$. If $f(x)\ne 0$, then $x$ lies in the support of $f$.
+\end{lemma}
+
+\begin{lemma}\label{finsuppupdate}
+Let $X$ be a set, let $M$ be an additive abelian group, let $f$ be a finitely supported family on $X$ with values in $M$, let $g$ be a finitely supported family on $X$ with values in $M$, let $x\in X$ and let $m\in M$. If $g$ equals the update of $f$ at $x$ to $m$, then $g(x)=m$.
+\end{lemma}
+
+\begin{lemma}\label{finsupperase}
+Let $X$ be a set, let $M$ be an additive abelian group, let $f$ be a finitely supported family on $X$ with values in $M$, let $g$ be a finitely supported family on $X$ with values in $M$ and let $x\in X$. If $g$ equals the function obtained from $f$ by erasing $x$, then $g(x)=0$.
+\end{lemma}
+
+\begin{lemma}\label{finsuppfilter}
+Let $X$ be a set, let $M$ be an additive abelian group, let $f$ be a finitely supported family on $X$ with values in $M$, let $g$ be a finitely supported family on $X$ with values in $M$, let $A$ be a subset of $X$ and let $x\in A$. If $g$ equals the part of $f$ on $A$, then $g(x)=f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{finsuppnelocus}
+Let $X$ be a set, let $M$ be an additive abelian group, let $f$ be a finitely supported family on $X$ with values in $M$, let $g$ be a finitely supported family on $X$ with values in $M$ and let $x\in X$. If $f(x)\ne g(x)$, then $x$ lies in the disagreement set of $f$ and $g$.
+\end{lemma}
+
+\begin{lemma}\label{finsuppfrange}
+Let $X$ be a set, let $M$ be an additive abelian group, let $f$ be a finitely supported family on $X$ with values in $M$ and let $x\in X$. If $f(x)\ne 0$, then $f(x)$ lies in the nonzero value set of $f$.
+\end{lemma}
+
+\begin{lemma}\label{finsuppof}
+Let $X$ be a set, let $M$ be an additive abelian group and let $h\colon X\to M$ be a map and let $f$ be a finitely supported family on $X$ with values in $M$. Suppose that $h$ is supported on a finite set. If $f$ equals the finitely supported version of $h$, then $f(x)=h(x)$ for every $x\in X$.
+\end{lemma}
+
+\begin{lemma}\label{multiindexunit}
+Let $X$ be a set, let $x\in X$ and let $m$ be a multi-index on $X$. If $m$ equals the unit multi-index at $x$, then the degree of $m$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{multiindexunitvalue}
+Let $X$ be a set, let $x\in X$ and let $m$ be a multi-index on $X$. If $m$ equals the unit multi-index at $x$, then $m(x)=1$.
+\end{lemma}
+
+\begin{lemma}\label{multinomialunit}
+Let $X$ be a set, let $x\in X$ and let $m$ be a multi-index on $X$. If $m$ equals the unit multi-index at $x$, then the multinomial coefficient of $m$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{mvx}
+Let $R$ be a commutative ring, let $X$ be a set, let $i\in X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the indeterminate of $i$ over $R$, then the value of $p$ at $x$ equals $x(i)$ for every map $x\colon X\to R$.
+\end{lemma}
+
+\begin{lemma}\label{mvc}
+Let $R$ be a commutative ring, let $X$ be a set, let $a\in R$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the constant polynomial of $a$ with variables in $X$, then the total degree of $p$ equals $0$.
+\end{lemma}
+
+\end{document}
