@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, batch VZ, checkpoint 4) said through the categories and morphisms of batch U: values defined only under a condition on their argument (the chosen retraction of a split monomorphism and the chosen section of a split epimorphism in a category with zero morphisms, the classifying morphism of a monomorphism), and the morphisms into and out of the chosen cycles, opcycles and homology of the short complex of two composable morphisms (homology projection and inclusion, the induced morphisms of the cycles and opcycles, lifts to the cycles and descents from the opcycles, the comparison of left and right homology, image-kernel and cokernel-coimage morphisms), each defined where the short complex has the homology it names.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory rows, batch VZ (4)}
+
+\begin{lemma}\label{retraction}
+Let $C$ be a category with zero morphisms, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a split monomorphism, then the chosen retraction of $f$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{section}
+Let $C$ be a category with zero morphisms, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a split epimorphism, then the chosen section of $f$ is a split monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{classifying}
+Let $C$ be a category with subobject classifier, let $U,X\in C$ and let $m\colon U\to X$ be an isomorphism. Then the classifying morphism of $m$ is equal to the classifying morphism of $\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{homologyprojection}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting homology before $g$, then the homology projection of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{homologyinclusion}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting homology before $g$, then the homology inclusion of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lefthomologyprojection}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting left homology before $g$, then the left homology projection of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{righthomologyinclusion}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting right homology before $g$, then the right homology inclusion of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{inducedcyclesmorphism}
+Let $C$ be an abelian category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting homology before $g$ and $f$ is exact before $g$, then the induced cycles morphism of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{inducedopcyclesmorphism}
+Let $C$ be an abelian category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting homology before $g$ and $f$ is exact before $g$, then the induced opcycles morphism of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cycleslift}
+Let $C$ be a category with zero morphisms, let $A,X,Y,Z\in C$, let $k\colon A\to Y$ be a monomorphism and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting left homology before $g$ and $k$ is trivially composing before $g$, then the cycles lift of $k$ for $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{opcyclesdescent}
+Let $C$ be a category with zero morphisms, let $A,X,Y,Z\in C$, let $k\colon Y\to A$ be an epimorphism and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting right homology before $g$ and $f$ is trivially composing before $k$, then the opcycles descent of $k$ for $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{leftrightcomparison}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting homology before $g$, then the left-right homology comparison of $f$ and $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{abelianimagetokernel}
+Let $C$ be an abelian category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is trivially composing before $g$, then the abelian image-kernel morphism of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cokerneltoabeliancoimage}
+Let $C$ be an abelian category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is trivially composing before $g$, then the cokernel-coimage morphism of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{imagetokernel}
+Let $C$ be a category with zero morphisms with kernels with images, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is trivially composing before $g$, then the image-kernel morphism of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\end{document}

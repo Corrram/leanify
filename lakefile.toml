@@ -2787,6 +2787,12 @@ name = "GapCatOZ9"
 srcDir = "tests"
 globs = ["GapCatOZ9.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ (4).
+name = "GapCatVZ9"
+srcDir = "tests"
+globs = ["GapCatVZ9.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

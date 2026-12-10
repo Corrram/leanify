@@ -615,6 +615,8 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.Homology.ShortComplex.Abelian
+import Mathlib.Algebra.Homology.ImageToKernel
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 import Mathlib.Data.DFinsupp.NeLocus
@@ -6550,6 +6552,96 @@ noncomputable abbrev OZWeakEqualizerLiftOf {C : Type} [Leanify.Types.SmallCatego
 noncomputable abbrev OZWeakPullbackLiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {W X Y Z : C} (h : W ⟶ X) (k : W ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) (w : (CategoryTheory.CategoryStruct.comp h f) = (CategoryTheory.CategoryStruct.comp k g)) : W ⟶ CategoryTheory.Limits.weakPullback f g := CategoryTheory.Limits.weakPullback.lift h k w
 noncomputable abbrev OZWeakLimitOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (w : CategoryTheory.Limits.HasWeakLimit F) : C := haveI := w; CategoryTheory.Limits.weakLimit F
 noncomputable abbrev OZWeakLimitPiOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (j : J) (w : CategoryTheory.Limits.HasWeakLimit F) : (haveI := w; CategoryTheory.Limits.weakLimit F) ⟶ F.obj j := haveI := w; CategoryTheory.Limits.weakLimit.π F j
+open CategoryTheory in
+noncomputable abbrev VZChosenRetractionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Y ⟶ X :=
+  @dite _ (CategoryTheory.IsSplitMono f) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.retraction f) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZChosenSectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Y ⟶ X :=
+  @dite _ (CategoryTheory.IsSplitEpi f) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.section_ f) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZClassifyingMorphismOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] {U X : C} (m : U ⟶ X) : X ⟶ CategoryTheory.HasSubobjectClassifier.Ω C :=
+  @dite _ (CategoryTheory.Mono m) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.HasSubobjectClassifier.χ m) (fun _ => CategoryTheory.HasSubobjectClassifier.χ (CategoryTheory.CategoryStruct.id X))
+/-- (batch VZ) The chosen cycles object of the short complex of `f` and `g` where it exists (Mathlib
+`(ShortComplex.mk f g w).cycles`), else `Y`: an object with a domain, said only through the morphisms of the entries that
+ask the condition. -/
+noncomputable def VZSCCyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+  @dite _ (VZSCHasLeftHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).cycles) (fun _ => Y)
+theorem VZSCCyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasLeftHomologyOf f g) :
+    (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).cycles) = VZSCCyclesObj f g := by
+  unfold VZSCCyclesObj; rw [dite_eq_left h]
+/-- (batch VZ) The chosen opcycles object of the short complex of `f` and `g` where it exists (Mathlib
+`(ShortComplex.mk f g w).opcycles`), else `Y`: an object with a domain, said only through the morphisms of the entries that
+ask the condition. -/
+noncomputable def VZSCOpcyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+  @dite _ (VZSCHasRightHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).opcycles) (fun _ => Y)
+theorem VZSCOpcyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasRightHomologyOf f g) :
+    (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).opcycles) = VZSCOpcyclesObj f g := by
+  unfold VZSCOpcyclesObj; rw [dite_eq_left h]
+/-- (batch VZ) The chosen homology object of the short complex of `f` and `g` where it exists (Mathlib
+`(ShortComplex.mk f g w).homology`), else `Y`: an object with a domain, said only through the morphisms of the entries that
+ask the condition. -/
+noncomputable def VZSCHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+  @dite _ (VZSCHasHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).homology) (fun _ => Y)
+theorem VZSCHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasHomologyOf f g) :
+    (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).homology) = VZSCHomologyObj f g := by
+  unfold VZSCHomologyObj; rw [dite_eq_left h]
+/-- (batch VZ) The chosen leftHomology object of the short complex of `f` and `g` where it exists (Mathlib
+`(ShortComplex.mk f g w).leftHomology`), else `Y`: an object with a domain, said only through the morphisms of the entries that
+ask the condition. -/
+noncomputable def VZSCLeftHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+  @dite _ (VZSCHasLeftHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).leftHomology) (fun _ => Y)
+theorem VZSCLeftHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasLeftHomologyOf f g) :
+    (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).leftHomology) = VZSCLeftHomologyObj f g := by
+  unfold VZSCLeftHomologyObj; rw [dite_eq_left h]
+/-- (batch VZ) The chosen rightHomology object of the short complex of `f` and `g` where it exists (Mathlib
+`(ShortComplex.mk f g w).rightHomology`), else `Y`: an object with a domain, said only through the morphisms of the entries that
+ask the condition. -/
+noncomputable def VZSCRightHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+  @dite _ (VZSCHasRightHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).rightHomology) (fun _ => Y)
+theorem VZSCRightHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasRightHomologyOf f g) :
+    (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).rightHomology) = VZSCRightHomologyObj f g := by
+  unfold VZSCRightHomologyObj; rw [dite_eq_left h]
+theorem VZSCHasHomologyLeft {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z}
+    (h : VZSCHasHomologyOf f g) : VZSCHasLeftHomologyOf f g := ⟨h.1, haveI := h.2; inferInstance⟩
+theorem VZSCHasHomologyRight {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z}
+    (h : VZSCHasHomologyOf f g) : VZSCHasRightHomologyOf f g := ⟨h.1, haveI := h.2; inferInstance⟩
+open CategoryTheory in
+noncomputable abbrev VZHomologyProjectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCCyclesObj f g ⟶ VZSCHomologyObj f g :=
+  @dite _ (VZSCHasHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; CategoryTheory.eqToHom (VZSCCyclesObj_eq (VZSCHasHomologyLeft h)).symm ≫ (CategoryTheory.ShortComplex.mk f g h.1).homologyπ ≫ CategoryTheory.eqToHom (VZSCHomologyObj_eq (h))) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZHomologyInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCHomologyObj f g ⟶ VZSCOpcyclesObj f g :=
+  @dite _ (VZSCHasHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; CategoryTheory.eqToHom (VZSCHomologyObj_eq (h)).symm ≫ (CategoryTheory.ShortComplex.mk f g h.1).homologyι ≫ CategoryTheory.eqToHom (VZSCOpcyclesObj_eq (VZSCHasHomologyRight h))) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZLeftHomologyProjectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCCyclesObj f g ⟶ VZSCLeftHomologyObj f g :=
+  @dite _ (VZSCHasLeftHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; CategoryTheory.eqToHom (VZSCCyclesObj_eq (h)).symm ≫ (CategoryTheory.ShortComplex.mk f g h.1).leftHomologyπ ≫ CategoryTheory.eqToHom (VZSCLeftHomologyObj_eq (h))) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZRightHomologyInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCRightHomologyObj f g ⟶ VZSCOpcyclesObj f g :=
+  @dite _ (VZSCHasRightHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; CategoryTheory.eqToHom (VZSCRightHomologyObj_eq (h)).symm ≫ (CategoryTheory.ShortComplex.mk f g h.1).rightHomologyι ≫ CategoryTheory.eqToHom (VZSCOpcyclesObj_eq (h))) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZInducedCyclesMorphismOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : X ⟶ VZSCCyclesObj f g :=
+  @dite _ (VZSCHasLeftHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).toCycles ≫ CategoryTheory.eqToHom (VZSCCyclesObj_eq (h))) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZInducedOpcyclesMorphismOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCOpcyclesObj f g ⟶ Z :=
+  @dite _ (VZSCHasRightHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; CategoryTheory.eqToHom (VZSCOpcyclesObj_eq (h)).symm ≫ (CategoryTheory.ShortComplex.mk f g h.1).fromOpcycles) (fun _ => 0)
+abbrev VZComposesToZeroOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop := CategoryTheory.CategoryStruct.comp f g = 0
+open CategoryTheory in
+noncomputable abbrev VZCyclesLiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {A X Y Z : C} (k : A ⟶ Y) (f : X ⟶ Y) (g : Y ⟶ Z) : A ⟶ VZSCCyclesObj f g :=
+  @dite _ (VZSCHasLeftHomologyOf f g ∧ CategoryTheory.CategoryStruct.comp k g = 0) (Classical.propDecidable _) (fun h => haveI := h.1.2; (CategoryTheory.ShortComplex.mk f g h.1.1).liftCycles k h.2 ≫ CategoryTheory.eqToHom (VZSCCyclesObj_eq (h.1))) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZOpcyclesDescentOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {A X Y Z : C} (k : Y ⟶ A) (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCOpcyclesObj f g ⟶ A :=
+  @dite _ (VZSCHasRightHomologyOf f g ∧ CategoryTheory.CategoryStruct.comp f k = 0) (Classical.propDecidable _) (fun h => haveI := h.1.2; CategoryTheory.eqToHom (VZSCOpcyclesObj_eq (h.1)).symm ≫ (CategoryTheory.ShortComplex.mk f g h.1.1).descOpcycles k h.2) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZLeftRightHomologyComparisonOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCLeftHomologyObj f g ⟶ VZSCRightHomologyObj f g :=
+  @dite _ (VZSCHasLeftHomologyOf f g ∧ VZSCHasRightHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.1.2; haveI := h.2.2; CategoryTheory.eqToHom (VZSCLeftHomologyObj_eq (h.1)).symm ≫ (CategoryTheory.ShortComplex.mk f g h.1.1).leftRightHomologyComparison ≫ CategoryTheory.eqToHom (VZSCRightHomologyObj_eq (h.2))) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZAbelianImageToKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Abelian.image f ⟶ CategoryTheory.Limits.kernel g :=
+  @dite _ (CategoryTheory.CategoryStruct.comp f g = 0) (Classical.propDecidable _) (fun h => (CategoryTheory.ShortComplex.mk f g h).abelianImageToKernel) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZCokernelToAbelianCoimageOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.cokernel f ⟶ CategoryTheory.Abelian.coimage g :=
+  @dite _ (CategoryTheory.CategoryStruct.comp f g = 0) (Classical.propDecidable _) (fun h => (CategoryTheory.ShortComplex.mk f g h).cokernelToAbelianCoimage) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev VZImageToKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.image f ⟶ CategoryTheory.Limits.kernel g :=
+  @dite _ (CategoryTheory.CategoryStruct.comp f g = 0) (Classical.propDecidable _) (fun h => imageToKernel' f g h) (fun _ => 0)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

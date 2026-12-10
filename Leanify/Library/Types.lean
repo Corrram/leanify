@@ -7509,7 +7509,23 @@ def table24 : List (Ty × Codes × Codes × List Ty) := [
   (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{WeakEqualizerLift}", w!"Leanify.Types.OZWeakEqualizerLiftOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 101) (P)]),  -- C0 + 2114
   (cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4) ⟶ cls (SegA4.K0 + 4), w!"\\operatorname{WeakPullbackLift}", w!"Leanify.Types.OZWeakPullbackLiftOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 105) (P)]),  -- C0 + 2115
   ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ Q, w!"\\operatorname{WeakLimit}", w!"Leanify.Types.OZWeakLimitOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2116
-  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WeakLimitPi}", w!"Leanify.Types.OZWeakLimitPiOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)])]  -- C0 + 2117
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WeakLimitPi}", w!"Leanify.Types.OZWeakLimitPiOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2117
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{ChosenRetraction}", w!"Leanify.Types.VZChosenRetractionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2118
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{ChosenSection}", w!"Leanify.Types.VZChosenSectionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2119
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{ClassifyingMorphism}", w!"Leanify.Types.VZClassifyingMorphismOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 62) (P)]),  -- C0 + 2120
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{HomologyProjection}", w!"Leanify.Types.VZHomologyProjectionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2121
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{HomologyInclusion}", w!"Leanify.Types.VZHomologyInclusionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2122
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{LeftHomologyProjection}", w!"Leanify.Types.VZLeftHomologyProjectionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2123
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{RightHomologyInclusion}", w!"Leanify.Types.VZRightHomologyInclusionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2124
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{InducedCyclesMorphism}", w!"Leanify.Types.VZInducedCyclesMorphismOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2125
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{InducedOpcyclesMorphism}", w!"Leanify.Types.VZInducedOpcyclesMorphismOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2126
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ .prop, w!"\\operatorname{ComposesToZero}", w!"Leanify.Types.VZComposesToZeroOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2127
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{CyclesLift}", w!"Leanify.Types.VZCyclesLiftOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2128
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{OpcyclesDescent}", w!"Leanify.Types.VZOpcyclesDescentOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2129
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{LeftRightHomologyComparison}", w!"Leanify.Types.VZLeftRightHomologyComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2130
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{AbelianImageToKernel}", w!"Leanify.Types.VZAbelianImageToKernelOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2131
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{CokernelToAbelianCoimage}", w!"Leanify.Types.VZCokernelToAbelianCoimageOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2132
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{ImageToKernel}", w!"Leanify.Types.VZImageToKernelOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 20) (P), cls (SegA4.K0 + 30) (P)])]  -- C0 + 2133
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -7762,6 +7778,23 @@ def indexed : List Nat := [
   C0 + 2115,
   C0 + 2116,
   C0 + 2117
+,
+  C0 + 2118,
+  C0 + 2119,
+  C0 + 2120,
+  C0 + 2121,
+  C0 + 2122,
+  C0 + 2123,
+  C0 + 2124,
+  C0 + 2125,
+  C0 + 2126,
+  C0 + 2127,
+  C0 + 2128,
+  C0 + 2129,
+  C0 + 2130,
+  C0 + 2131,
+  C0 + 2132,
+  C0 + 2133
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -9759,6 +9792,10 @@ def modsMN31 : List Modifier := [
   { phrase := phrase!"finitely supported in $v$", prenominal := false, ty := (P ⟶ Q),
     pred := close <| lamT (P ⟶ .prop) (fun _ => tt) fun s => lamT (P ⟶ Q) (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2095) [P, Q])) s f,
     doc := "of a map `f : X → M` into an additive commutative monoid and a subset `S` of `X`: `f` is finitely supported and `0` outside `S` (Mathlib `Finsupp.supported M R S`)" }]
+def modsVZ41 : List Modifier := [
+  { phrase := phrase!"trivially composing before $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (P),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 2127) [P])) f) g,
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms, said of `f`: the composite `g ∘ f` is the zero morphism" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10923,7 +10960,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -12241,6 +12278,52 @@ def notionsOZ41 : List Notion := [
   { name := phrase!"weak limit projection of $v$ at $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun x0 => lamT (P) (fun _ => app (lift (.constAt (C0 + 1348) [P, Q])) x0) fun x1 => app (app (lift (.constAt (C0 + 2117) [P, Q])) x0) x1,
     doms := [none, dom2 (P) fun a0 _ => app (lift (.constAt (C0 + 1348) [P, Q])) a0],
     doc := "of a functor `F` from a category `J` to a category `C` with a weak limit and an object `j` of `J`: the leg at `j` of its chosen weak limit cone, from the weak limit object to `F(j)` (Mathlib `CategoryTheory.Limits.weakLimit.π F j`); defined where `F` has a weak limit" }]
+def notionsVZ41 : List Notion := [
+  { name := phrase!"chosen retraction of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun x0 => app (lift (.constAt (C0 + 1438) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2118) [P])) x0,
+    doms := [dom1 (cls (SegA4.K0 + 4) (P)) fun x0 => app (lift (.constAt (C0 + 1438) [P])) x0],
+    doc := "of a split monomorphism `f : X ⟶ Y` of a category with zero morphisms: the retraction `Y ⟶ X` that Mathlib chooses, with `r ∘ f` the identity of `X` (Mathlib `CategoryTheory.retraction f`); defined where `f` is a split monomorphism" },
+  { name := phrase!"chosen section of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun x0 => app (lift (.constAt (C0 + 1437) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2119) [P])) x0,
+    doms := [dom1 (cls (SegA4.K0 + 4) (P)) fun x0 => app (lift (.constAt (C0 + 1437) [P])) x0],
+    doc := "of a split epimorphism `f : X ⟶ Y` of a category with zero morphisms: the section `Y ⟶ X` that Mathlib chooses, with `f ∘ s` the identity of `Y` (Mathlib `CategoryTheory.section_ f`); defined where `f` is a split epimorphism" },
+  { name := phrase!"classifying morphism of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun x0 => app (lift (.constAt (SegA4.C0 + 43) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2120) [P])) x0,
+    doms := [dom1 (cls (SegA4.K0 + 4) (P)) fun x0 => app (lift (.constAt (SegA4.C0 + 43) [P])) x0],
+    doc := "of a monomorphism `m : U ⟶ X` of a category with a subobject classifier: the morphism `X ⟶ Ω` whose pullback of the truth morphism is `m` (Mathlib `CategoryTheory.HasSubobjectClassifier.χ m`); defined where `m` is a monomorphism" },
+  { name := phrase!"homology projection of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 1559) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2121) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1559) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms whose short complex `X ⟶ Y ⟶ Z` has a homology: the projection of the chosen cycles onto the chosen homology (Mathlib `(ShortComplex.mk f g w).homologyπ`); defined where `g ∘ f = 0` and the short complex has a homology" },
+  { name := phrase!"homology inclusion of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 1559) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2122) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1559) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms whose short complex `X ⟶ Y ⟶ Z` has a homology: the inclusion of the chosen homology into the chosen opcycles (Mathlib `(ShortComplex.mk f g w).homologyι`); defined where `g ∘ f = 0` and the short complex has a homology" },
+  { name := phrase!"left homology projection of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 1560) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2123) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1560) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms whose short complex `X ⟶ Y ⟶ Z` has a left homology: the projection of the chosen cycles onto the chosen left homology (Mathlib `(ShortComplex.mk f g w).leftHomologyπ`); defined where `g ∘ f = 0` and the short complex has a left homology" },
+  { name := phrase!"right homology inclusion of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 1561) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2124) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1561) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms whose short complex `X ⟶ Y ⟶ Z` has a right homology: the inclusion of the chosen right homology into the chosen opcycles (Mathlib `(ShortComplex.mk f g w).rightHomologyι`); defined where `g ∘ f = 0` and the short complex has a right homology" },
+  { name := phrase!"induced cycles morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 1560) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2125) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1560) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms whose short complex `X ⟶ Y ⟶ Z` has a left homology: the morphism `X ⟶ cycles` through which `f` factors (Mathlib `(ShortComplex.mk f g w).toCycles`); defined where `g ∘ f = 0` and the short complex has a left homology" },
+  { name := phrase!"induced opcycles morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 1561) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2126) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 1561) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms whose short complex `X ⟶ Y ⟶ Z` has a right homology: the morphism `opcycles ⟶ Z` through which `g` factors (Mathlib `(ShortComplex.mk f g w).fromOpcycles`); defined where `g ∘ f = 0` and the short complex has a right homology" },
+  { name := phrase!"cycles lift of $v$ for $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => lamT (cls (SegA4.K0 + 4) (P)) (fun x2 => and (app (app (lift (.constAt (C0 + 1560) [P])) x1) x2) (app (app (lift (.constAt (C0 + 2127) [P])) x0) x2)) fun x2 => app (app (app (lift (.constAt (C0 + 2128) [P])) x0) x1) x2,
+    doms := [none, none, (match close (lamR fun x0 => lamR fun x1 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x2 => and (app (app (lift (.constAt (C0 + 1560) [P])) x1) x2) (app (app (lift (.constAt (C0 + 2127) [P])) x0) x2)) with | .lam _ _ (.lam _ _ (.lam _ _ inner)) => some inner | _ => none)],
+    doc := "of a morphism `k : A ⟶ Y` and two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms whose short complex has a left homology, where `g ∘ k = 0`: the morphism `A ⟶ cycles` through which `k` factors (Mathlib `(ShortComplex.mk f g w).liftCycles k hk`); defined where `g ∘ f = 0`, the short complex has a left homology and `g ∘ k = 0`" },
+  { name := phrase!"opcycles descent of $v$ for $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => lamT (cls (SegA4.K0 + 4) (P)) (fun x2 => and (app (app (lift (.constAt (C0 + 1561) [P])) x1) x2) (app (app (lift (.constAt (C0 + 2127) [P])) x1) x0)) fun x2 => app (app (app (lift (.constAt (C0 + 2129) [P])) x0) x1) x2,
+    doms := [none, none, (match close (lamR fun x0 => lamR fun x1 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x2 => and (app (app (lift (.constAt (C0 + 1561) [P])) x1) x2) (app (app (lift (.constAt (C0 + 2127) [P])) x1) x0)) with | .lam _ _ (.lam _ _ (.lam _ _ inner)) => some inner | _ => none)],
+    doc := "of a morphism `k : Y ⟶ A` and two composable morphisms `f : X ⟶ Y`, `g : Y ⟶ Z` of a category with zero morphisms whose short complex has a right homology, where `k ∘ f = 0`: the morphism `opcycles ⟶ A` through which `k` factors (Mathlib `(ShortComplex.mk f g w).descOpcycles k hk`); defined where `g ∘ f = 0`, the short complex has a right homology and `k ∘ f = 0`" },
+  { name := phrase!"left-right homology comparison of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => and (app (app (lift (.constAt (C0 + 1560) [P])) x0) x1) (app (app (lift (.constAt (C0 + 1561) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2130) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => and (app (app (lift (.constAt (C0 + 1560) [P])) x0) x1) (app (app (lift (.constAt (C0 + 1561) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms whose short complex `X ⟶ Y ⟶ Z` has a left and a right homology: the comparison morphism from the chosen left homology to the chosen right homology (Mathlib `(ShortComplex.mk f g w).leftRightHomologyComparison`); defined where `g ∘ f = 0` and the short complex has a left and a right homology" },
+  { name := phrase!"abelian image-kernel morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 2127) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2131) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2127) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of an abelian category with `g ∘ f = 0`: the morphism from the abelian image of `f` to the kernel of `g` (Mathlib `(ShortComplex.mk f g w).abelianImageToKernel`); defined where `g ∘ f = 0`" },
+  { name := phrase!"cokernel-coimage morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 2127) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2132) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2127) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of an abelian category with `g ∘ f = 0`: the morphism from the cokernel of `f` to the abelian coimage of `g` (Mathlib `(ShortComplex.mk f g w).cokernelToAbelianCoimage`); defined where `g ∘ f = 0`" },
+  { name := phrase!"image-kernel morphism of $v$ and $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (P)) (fun x1 => app (app (lift (.constAt (C0 + 2127) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2133) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2127) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of a category with zero morphisms, kernels and images, with `g ∘ f = 0`: the morphism from the image of `f` to the kernel of `g` (Mathlib `imageToKernel' f g w`); defined where `g ∘ f = 0`" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13192,7 +13275,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41
 -- «SegA: notations»
 def methods : List Method := [
       { ty := (.tapp (.tapp (.tcon (K0 + 157)) (P)) (Q)), op := .call, const := C0 + 2031, doc := "`f(x)` of a finitely supported function and a point of its domain: its value there (Mathlib `f x`)" },
