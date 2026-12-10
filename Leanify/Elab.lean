@@ -1470,6 +1470,83 @@ def ensureProdCatEntries (p a b : Ty) : M Unit := do
   let some pc ← prodCatClass | return
   ensureClassEntries pc p a b
 
+/-- The constant that says of a type that it is the slice category of a category over an object
+(the role `over`, `$C/X$`), or under it (`under`, `$X/C$`), with the class that it needs at
+`[par 1, par 0]` (`Leanify.Types.OYOverOf C O`). -/
+def sliceRole (under : Bool) : M (Option (Nat × Nat)) := do
+  let V := (← get).vocab
+  let some cH := V.constIncl.findIdx? (· == (if under then w!"under" else w!"over")) | return none
+  pure ((((V.constNeeds.lookup cH).getD []).findSome? fun c => match c.conApp with
+    | some (k, [.par 1, .par 0]) => some k
+    | _ => none).map (cH, ·))
+
+/-- The name of the type that `$C/X$` binds (`Doc.newSlice`), of the letters of the category and
+of the object: no letter of an article, since a command of LaTeX has no `@`. -/
+def sliceName (under : Bool) (c x : Codes) : Codes :=
+  (if under then w!"\\@W" ++ x ++ [47] ++ c else w!"\\@V" ++ c ++ [47] ++ x)
+
+/-- The category whose slice (or coslice) category the type number `k` is, if it is one. -/
+def sliceOf (k : Nat) : M (Option Ty) := do
+  let mut out : Option Ty := none
+  for under in [false, true] do
+    if let some (_, oc) ← sliceRole under then
+      if let some a := (← classesOf k).findSome? (fun cl => match cl.conApp with
+          | some (c, [a, .tvar k']) => if c == oc && k' == k then some a else none
+          | _ => none) then out := some a
+  pure out
+
+/-- The type of the scope that `$C/X$` (`under`: `$X/C$`) has bound (`Doc.newSlice`), for the
+category `c` with the letter `cn` and its object with the letter `xn`: the innermost binder of that
+name, bound after the binder of the object, so that a later binder of the letter is another
+object. -/
+def sliceIn (sc : Scope) (under : Bool) (c : Ty) (cn xn : Codes) : M (Option Nat) := do
+  let some (_, oc) ← sliceRole under | return none
+  -- (in the scope, or among the binders of the result: the binder is made where a formula of the
+  -- result first writes `$C/X$`, after the binders of `C` and `X`)
+  let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+  let some (_, .kind k) := (lookupLocal sc (sliceName under cn xn)) <|> (lookupLocal env (sliceName under cn xn)) | return none
+  if (← classesOf k).any (fun cl => cl.conApp == some (oc, [c, .tvar k])) then return some k
+  return none
+
+/-- The entries written for three types (two slice categories of one category, `[O, O', C]`) or for
+four (of two categories, `[O, O', C, D]`), read at the slice category `n` that a formula has bound and
+each slice category bound before it, in both orders, once (`Doc.newSlice`): the functors between two
+slice categories (`Over.map`, `Over.post`), also from a slice category to itself. Nothing in an
+article without slice categories. -/
+def ensureSliceTuples (n : Nat) : M Unit := do
+  let some c ← sliceOf n | return
+  for m in List.range (← get).tyVars.length do
+    let some c' ← sliceOf m | continue
+    let st ← get
+    let mark : Ty := .fn (.fn (.tvar m) (.tvar n)) .prop
+    if st.tyMaps.any fun e => e.2.1 == mark then continue
+    let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
+    let tss : List (List Ty) := if m == n then [[.tvar n, .tvar n, c], [.tvar n, .tvar n, c, c]]
+      else if c' == c then [[.tvar m, .tvar n, c], [.tvar n, .tvar m, c], [.tvar m, .tvar n, c, c],
+        [.tvar n, .tvar m, c, c]]
+      else [[.tvar m, .tvar n, c', c], [.tvar n, .tvar m, c, c']]
+    let V := tss.foldl (fun (V : Vocab) ts => V.instancesFor ts (ts.flatMap (V.classesAt classes))) st.vocab
+    set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, mark, Ty.prop)], vocab := V }
+    ensureMaps (.fn (.tvar m) (.tvar n))
+    ensureMaps (.fn (.tvar n) (.tvar m))
+
+/-- `$C/X$` (and `$X/C$`) of a category `C` of the scope and an object `X` of it, where the scope has
+bound its slice (coslice) category (`Doc.newSlice`): all of that category, as a domain (`$A\in
+C/X$`, `$F\colon C/X\to C$`) or an argument of an entry. `none` for any other formula. -/
+def sliceTerm (sc : Scope) (a b : MT) : M (Option (Tm × Ty)) := do
+  let (.id an, .id bn) := (a, b) | return none
+  let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+  match lookupLocal sc an <|> lookupLocal env an, lookupLocal sc bn <|> lookupLocal env bn with
+  | some (_, .kind k), some (_, .tvar k') =>
+    if k != k' then return none
+    let some o ← sliceIn sc false (.tvar k) an bn | return none
+    return some (.lam (.tvar o) .tt .tt, .fn (.tvar o) .prop)
+  | some (_, .tvar k'), some (_, .kind k) =>
+    if k != k' then return none
+    let some o ← sliceIn sc true (.tvar k) bn an | return none
+    return some (.lam (.tvar o) .tt .tt, .fn (.tvar o) .prop)
+  | _, _ => return none
+
 /-- A variable of the scope that is an element of the domain of a set of sets (`$B\in
 \mathcal{A}$` after `$f\colon\mathcal{A}\to X$`), as the set that it is: the term and the type
 of the elements of that set. -/
@@ -4246,6 +4323,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
       if (← ownTy a.2) || (← ownTy b.2) then arith .mul a b
       else pure (.mul (← asReal a) (← asReal b), .real)
     | .div x y | .frac x y => do
+      -- (`$C/X$` of a category and an object: its slice category, where the scope has bound it,
+      -- `sliceTerm`; `$X/C$`: the coslice category)
+      if let .div _ _ := m then
+        if let some r ← sliceTerm sc x y then return r
       match fracDeriv m with
       | some dm => term f sc pf dm
       | none => do

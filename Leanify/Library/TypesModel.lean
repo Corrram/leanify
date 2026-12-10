@@ -615,6 +615,9 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.Comma.Over.Pullback
+import Mathlib.CategoryTheory.Abelian.Pseudoelements
+import Mathlib.CategoryTheory.MorphismProperty.Comma
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
@@ -7180,6 +7183,92 @@ noncomputable abbrev KTMvPSWeightedOrderOf {α β : Type} [Ring α] (f : MvPower
 abbrev KTIsRingEndOf {α : Type} [CommRing α] (φ : α → α) : Prop := ∃ g : α →+* α, ⇑g = φ
 noncomputable abbrev KTMvPSMapOf {α β : Type} [CommRing α] (φ : α → α) (f : MvPowerSeries β α) : MvPowerSeries β α := by
   classical exact if h : ∃ g : α →+* α, ⇑g = φ then MvPowerSeries.map (Classical.choose h) f else f
+/-- A category `O` that is the slice category of a category `C` over an object `base`, given by
+functors to and from Mathlib's `Over base`. The reading binds `C/X` as a type of the article with this
+class (`Doc.newSlice`), and the translator states it as `Over X` itself (`oyover_built`), where the
+base is `X` and the functors are identities. -/
+class OYOverOf (C : Type) [Leanify.Types.SmallCategory C] (O : Type) [Leanify.Types.SmallCategory O] where
+  base : C
+  toOver : CategoryTheory.Functor O (CategoryTheory.Over base)
+  ofOver : CategoryTheory.Functor (CategoryTheory.Over base) O
+/-- The coslice category of `C` under an object `base` (Mathlib's `Under base`), as `OYOverOf`. -/
+class OYUnderOf (C : Type) [Leanify.Types.SmallCategory C] (O : Type) [Leanify.Types.SmallCategory O] where
+  base : C
+  toUnder : CategoryTheory.Functor O (CategoryTheory.Under base)
+  ofUnder : CategoryTheory.Functor (CategoryTheory.Under base) O
+/-- Mathlib's slice category of a small category is small. -/
+instance OYSmallOver {C : Type} [Leanify.Types.SmallCategory C] (X : C) : Leanify.Types.SmallCategory (CategoryTheory.Over X) where
+  toCategory := inferInstance
+instance OYSmallUnder {C : Type} [Leanify.Types.SmallCategory C] (X : C) : Leanify.Types.SmallCategory (CategoryTheory.Under X) where
+  toCategory := inferInstance
+/-- Mathlib's `Over X` is the slice category over `X`. -/
+@[reducible] instance OYOverOf.instOver {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYOverOf C (CategoryTheory.Over X) :=
+  ⟨X, CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+@[reducible] instance OYUnderOf.instUnder {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYUnderOf C (CategoryTheory.Under X) :=
+  ⟨X, CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+/-- The type `O` is the slice category of `C` over `X`: its base is `X`, and its functors to and from
+`Over X` are inverse to each other. -/
+abbrev OYIsOverOf (O C : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [OYOverOf C O] (X : C) : Prop :=
+  OYOverOf.base (C := C) (O := O) = X ∧ CategoryTheory.Functor.comp (OYOverOf.ofOver (C := C) (O := O)) OYOverOf.toOver = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (OYOverOf.toOver (C := C) (O := O)) OYOverOf.ofOver = CategoryTheory.Functor.id _
+abbrev OYIsUnderOf (O C : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [OYUnderOf C O] (X : C) : Prop :=
+  OYUnderOf.base (C := C) (O := O) = X ∧ CategoryTheory.Functor.comp (OYUnderOf.ofUnder (C := C) (O := O)) OYUnderOf.toUnder = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (OYUnderOf.toUnder (C := C) (O := O)) OYUnderOf.ofUnder = CategoryTheory.Functor.id _
+theorem oyover_built {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYIsOverOf (CategoryTheory.Over X) C X := ⟨rfl, rfl, rfl⟩
+theorem oyunder_built {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYIsUnderOf (CategoryTheory.Under X) C X := ⟨rfl, rfl, rfl⟩
+/-- The slice category over `X` as the one over `Y`, where `X = Y` (the identity functor where they are the same
+object): the functors between slice categories of the article move along the equation of their bases. -/
+def OYOverCast {C : Type} [CategoryTheory.Category C] {X Y : C} (h : X = Y) : CategoryTheory.Functor (CategoryTheory.Over X) (CategoryTheory.Over Y) := by
+  subst h; exact CategoryTheory.Functor.id _
+def OYUnderCast {C : Type} [CategoryTheory.Category C] {X Y : C} (h : X = Y) : CategoryTheory.Functor (CategoryTheory.Under X) (CategoryTheory.Under Y) := by
+  subst h; exact CategoryTheory.Functor.id _
+@[simp] theorem OYOverCast_rfl {C : Type} [CategoryTheory.Category C] (X : C) : OYOverCast (rfl : X = X) = CategoryTheory.Functor.id _ := rfl
+@[simp] theorem OYUnderCast_rfl {C : Type} [CategoryTheory.Category C] (X : C) : OYUnderCast (rfl : X = X) = CategoryTheory.Functor.id _ := rfl
+/-- What the classes are at Mathlib's slice categories: the base and the identity functors (for the proofs of
+claims, which the translator states for `Over X`). -/
+@[simp] theorem OYOverOf.base_over {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYOverOf.base (C := C) (O := CategoryTheory.Over X) = X := rfl
+@[simp] theorem OYOverOf.toOver_over {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYOverOf.toOver (C := C) (O := CategoryTheory.Over X) = CategoryTheory.Functor.id _ := rfl
+@[simp] theorem OYOverOf.ofOver_over {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYOverOf.ofOver (C := C) (O := CategoryTheory.Over X) = CategoryTheory.Functor.id _ := rfl
+@[simp] theorem OYUnderOf.base_under {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYUnderOf.base (C := C) (O := CategoryTheory.Under X) = X := rfl
+@[simp] theorem OYUnderOf.toUnder_under {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYUnderOf.toUnder (C := C) (O := CategoryTheory.Under X) = CategoryTheory.Functor.id _ := rfl
+@[simp] theorem OYUnderOf.ofUnder_under {C : Type} [Leanify.Types.SmallCategory C] (X : C) : OYUnderOf.ofUnder (C := C) (O := CategoryTheory.Under X) = CategoryTheory.Functor.id _ := rfl
+abbrev OYOverForgetOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O] (_ : Set O) : Leanify.Types.UFunctorOf O C := (CategoryTheory.Functor.comp (OYOverOf.toOver (C := C) (O := O)) (CategoryTheory.Over.forget _))
+abbrev OYUnderForgetOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYUnderOf C O] (_ : Set O) : Leanify.Types.UFunctorOf O C := (CategoryTheory.Functor.comp (OYUnderOf.toUnder (C := C) (O := O)) (CategoryTheory.Under.forget _))
+abbrev OYOverMapDomOf {O1 O2 C : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O1] [Leanify.Types.OYOverOf C O2] {X Y : C} (_f : X ⟶ Y) (_ : Set O1) (_ : Set O2) : Prop := (OYOverOf.base (C := C) (O := O1)) = X ∧ (OYOverOf.base (C := C) (O := O2)) = Y
+open Classical in
+noncomputable abbrev OYOverMapOf {O1 O2 C : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O1] [Leanify.Types.OYOverOf C O2] {X Y : C} (f : X ⟶ Y) (_ : Set O1) (_ : Set O2) : Leanify.Types.UFunctorOf O1 O2 :=
+  if h : (OYOverOf.base (C := C) (O := O1)) = X ∧ (OYOverOf.base (C := C) (O := O2)) = Y then (CategoryTheory.Functor.comp (OYOverOf.toOver (C := C) (O := O1)) (CategoryTheory.Functor.comp (OYOverCast h.1) (CategoryTheory.Functor.comp (CategoryTheory.Over.map f) (CategoryTheory.Functor.comp (OYOverCast h.2.symm) (OYOverOf.ofOver (C := C) (O := O2))))))
+  else (CategoryTheory.Functor.const O1).obj ((OYOverOf.ofOver (C := C) (O := O2)).obj (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.id (OYOverOf.base (C := C) (O := O2)))))
+abbrev OYUnderMapDomOf {O1 O2 C : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.OYUnderOf C O1] [Leanify.Types.OYUnderOf C O2] {X Y : C} (_f : X ⟶ Y) (_ : Set O1) (_ : Set O2) : Prop := (OYUnderOf.base (C := C) (O := O1)) = Y ∧ (OYUnderOf.base (C := C) (O := O2)) = X
+open Classical in
+noncomputable abbrev OYUnderMapOf {O1 O2 C : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.OYUnderOf C O1] [Leanify.Types.OYUnderOf C O2] {X Y : C} (f : X ⟶ Y) (_ : Set O1) (_ : Set O2) : Leanify.Types.UFunctorOf O1 O2 :=
+  if h : (OYUnderOf.base (C := C) (O := O1)) = Y ∧ (OYUnderOf.base (C := C) (O := O2)) = X then (CategoryTheory.Functor.comp (OYUnderOf.toUnder (C := C) (O := O1)) (CategoryTheory.Functor.comp (OYUnderCast h.1) (CategoryTheory.Functor.comp (CategoryTheory.Under.map f) (CategoryTheory.Functor.comp (OYUnderCast h.2.symm) (OYUnderOf.ofUnder (C := C) (O := O2))))))
+  else (CategoryTheory.Functor.const O1).obj ((OYUnderOf.ofUnder (C := C) (O := O2)).obj (CategoryTheory.Under.mk (CategoryTheory.CategoryStruct.id (OYUnderOf.base (C := C) (O := O2)))))
+abbrev OYOverPullbackDomOf {O1 O2 C : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O1] [Leanify.Types.OYOverOf C O2] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (_f : X ⟶ Y) (_ : Set O1) (_ : Set O2) : Prop := (OYOverOf.base (C := C) (O := O1)) = Y ∧ (OYOverOf.base (C := C) (O := O2)) = X
+open Classical in
+noncomputable abbrev OYOverPullbackOf {O1 O2 C : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O1] [Leanify.Types.OYOverOf C O2] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (f : X ⟶ Y) (_ : Set O1) (_ : Set O2) : Leanify.Types.UFunctorOf O1 O2 :=
+  if h : (OYOverOf.base (C := C) (O := O1)) = Y ∧ (OYOverOf.base (C := C) (O := O2)) = X then (CategoryTheory.Functor.comp (OYOverOf.toOver (C := C) (O := O1)) (CategoryTheory.Functor.comp (OYOverCast h.1) (CategoryTheory.Functor.comp (CategoryTheory.Over.pullback f) (CategoryTheory.Functor.comp (OYOverCast h.2.symm) (OYOverOf.ofOver (C := C) (O := O2))))))
+  else (CategoryTheory.Functor.const O1).obj ((OYOverOf.ofOver (C := C) (O := O2)).obj (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.id (OYOverOf.base (C := C) (O := O2)))))
+abbrev OYUnderPushoutDomOf {O1 O2 C : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.OYUnderOf C O1] [Leanify.Types.OYUnderOf C O2] [CategoryTheory.Limits.HasPushouts C] {X Y : C} (_f : X ⟶ Y) (_ : Set O1) (_ : Set O2) : Prop := (OYUnderOf.base (C := C) (O := O1)) = X ∧ (OYUnderOf.base (C := C) (O := O2)) = Y
+open Classical in
+noncomputable abbrev OYUnderPushoutOf {O1 O2 C : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.OYUnderOf C O1] [Leanify.Types.OYUnderOf C O2] [CategoryTheory.Limits.HasPushouts C] {X Y : C} (f : X ⟶ Y) (_ : Set O1) (_ : Set O2) : Leanify.Types.UFunctorOf O1 O2 :=
+  if h : (OYUnderOf.base (C := C) (O := O1)) = X ∧ (OYUnderOf.base (C := C) (O := O2)) = Y then (CategoryTheory.Functor.comp (OYUnderOf.toUnder (C := C) (O := O1)) (CategoryTheory.Functor.comp (OYUnderCast h.1) (CategoryTheory.Functor.comp (CategoryTheory.Under.pushout f) (CategoryTheory.Functor.comp (OYUnderCast h.2.symm) (OYUnderOf.ofUnder (C := C) (O := O2))))))
+  else (CategoryTheory.Functor.const O1).obj ((OYUnderOf.ofUnder (C := C) (O := O2)).obj (CategoryTheory.Under.mk (CategoryTheory.CategoryStruct.id (OYUnderOf.base (C := C) (O := O2)))))
+abbrev OYOverPostDomOf {O1 O2 C D : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.OYOverOf C O1] [Leanify.Types.OYOverOf D O2] (F : Leanify.Types.UFunctorOf C D) (_ : Set O1) (_ : Set O2) : Prop := F.obj (OYOverOf.base (C := C) (O := O1)) = (OYOverOf.base (C := D) (O := O2))
+open Classical in
+noncomputable abbrev OYOverPostOf {O1 O2 C D : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.OYOverOf C O1] [Leanify.Types.OYOverOf D O2] (F : Leanify.Types.UFunctorOf C D) (_ : Set O1) (_ : Set O2) : Leanify.Types.UFunctorOf O1 O2 :=
+  if h : F.obj (OYOverOf.base (C := C) (O := O1)) = (OYOverOf.base (C := D) (O := O2)) then (CategoryTheory.Functor.comp (OYOverOf.toOver (C := C) (O := O1)) (CategoryTheory.Functor.comp (CategoryTheory.Over.post F) (CategoryTheory.Functor.comp (OYOverCast h) (OYOverOf.ofOver (C := D) (O := O2)))))
+  else (CategoryTheory.Functor.const O1).obj ((OYOverOf.ofOver (C := D) (O := O2)).obj (CategoryTheory.Over.mk (CategoryTheory.CategoryStruct.id (OYOverOf.base (C := D) (O := O2)))))
+abbrev OYUnderPostDomOf {O1 O2 C D : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.OYUnderOf C O1] [Leanify.Types.OYUnderOf D O2] (F : Leanify.Types.UFunctorOf C D) (_ : Set O1) (_ : Set O2) : Prop := F.obj (OYUnderOf.base (C := C) (O := O1)) = (OYUnderOf.base (C := D) (O := O2))
+open Classical in
+noncomputable abbrev OYUnderPostOf {O1 O2 C D : Type} [Leanify.Types.SmallCategory O1] [Leanify.Types.SmallCategory O2] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.OYUnderOf C O1] [Leanify.Types.OYUnderOf D O2] (F : Leanify.Types.UFunctorOf C D) (_ : Set O1) (_ : Set O2) : Leanify.Types.UFunctorOf O1 O2 :=
+  if h : F.obj (OYUnderOf.base (C := C) (O := O1)) = (OYUnderOf.base (C := D) (O := O2)) then (CategoryTheory.Functor.comp (OYUnderOf.toUnder (C := C) (O := O1)) (CategoryTheory.Functor.comp (CategoryTheory.Under.post F) (CategoryTheory.Functor.comp (OYUnderCast h) (OYUnderOf.ofUnder (C := D) (O := O2)))))
+  else (CategoryTheory.Functor.const O1).obj ((OYUnderOf.ofUnder (C := D) (O := O2)).obj (CategoryTheory.Under.mk (CategoryTheory.CategoryStruct.id (OYUnderOf.base (C := D) (O := O2)))))
+noncomputable abbrev OYOverStarOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O] [CategoryTheory.Limits.HasBinaryProducts C] (_ : Set O) : Leanify.Types.UFunctorOf C O := (CategoryTheory.Functor.comp (CategoryTheory.Over.star (OYOverOf.base (C := C) (O := O))) (OYOverOf.ofOver (C := C) (O := O)))
+noncomputable abbrev OYUnderCostarOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYUnderOf C O] [CategoryTheory.Limits.HasBinaryCoproducts C] (_ : Set O) : Leanify.Types.UFunctorOf C O := (CategoryTheory.Functor.comp (CategoryTheory.Under.costar (OYUnderOf.base (C := C) (O := O))) (OYUnderOf.ofUnder (C := C) (O := O)))
+abbrev OYOverMorPropOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O] (_ : Set O) (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf O) := fun g => (Leanify.Types.UMorphismPropertyOf W).over ((OYOverOf.toOver (C := C) (O := O)).map g.2.2)
+abbrev OYUnderMorPropOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYUnderOf C O] (_ : Set O) (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf O) := fun g => (Leanify.Types.UMorphismPropertyOf W).under ((OYUnderOf.toUnder (C := C) (O := O)).map g.2.2)
+abbrev OYPseudoEqualOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O] [CategoryTheory.Abelian C] (A B : O) : Prop := CategoryTheory.Abelian.PseudoEqual (OYOverOf.base (C := C) (O := O)) ((OYOverOf.toOver (C := C) (O := O)).obj A) ((OYOverOf.toOver (C := C) (O := O)).obj B)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

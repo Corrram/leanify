@@ -636,6 +636,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     if let some e ← builtOpposite C ls n b then return e
     if let some e ← builtTensor C ls n b then return e
     if let some e ← builtFunctorCat C ls n b then return e
+    if let some e ← builtSlice C ls n b then return e
     withLocalDeclD (typeName C n) (mkSort (Level.succ Level.zero)) fun α => do
       mkForallFVars #[α] (← term { C with bound := (n, α) :: C.bound } (α :: ls) b)
   | .all ty b => do
@@ -1002,6 +1003,52 @@ where
     let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
     let C' := { C with bound := (n, FT) :: C.bound }
     let ls' := FT :: ls
+    let mut keep : List Tm := []
+    for (h, j) in ps.zipIdx do
+      if j == k then
+        -- (the hypothesis is what the theorem says of Mathlib's type)
+        unless ← isDefEq (← term { C' with names := [] } ls' h) stmt do return none
+      else
+        match h with
+        | .inst t => unless (← synthInstance? (← tyExpr C' t)).isSome do return none
+        | .tt => pure ()
+        | _ => keep := keep ++ [h]
+    for m in ms do
+      unless ← m.mvarId!.isAssigned do
+        let some i ← synthInstance? (← inferType m) | return none
+        unless ← isDefEq m i do return none
+    some <$> hyps C' ls' keep body
+  /-- The type that `$C/X$` binds, stated as Mathlib's slice category `Over X` (and `$X/C$` as
+  `Under X`). The reading binds a type `O` with the class of a slice category of `C` (a base and
+  functors to and from `Over base`) and the statement of the role `over` at `[O, C]` that it is the
+  one over `X` (`Doc.newSlice`), with a theorem of the model (`Vocab.constBuilt`, `oyover_built`)
+  that says it of `Over X`. The statement is written for `Over X`: its classes are Mathlib's
+  instances (where the base is `X` and the functors are identities), and the hypothesis, which is
+  the theorem, is left out. -/
+  builtSlice (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
+    let .imp cl body := b | return none
+    let ps := parts cl
+    let roleOf : Tm → Codes
+      | .app (.constAt i [.tvar n', _]) _ => if n' == n then C.vocab.constIncl.getD i [] else []
+      | _ => []
+    let isSlice (h : Tm) : Bool := roleOf h == w!"over" || roleOf h == w!"under"
+    let some k := ps.findIdx? isSlice | return none
+    let some (.app (.constAt i _) x) := ps[k]? | return none
+    let thmName := C.vocab.constBuilt.getD i []
+    if thmName.isEmpty then return none
+    let lean : Name := if roleOf (ps.getD k .tt) == w!"over" then `CategoryTheory.Over else `CategoryTheory.Under
+    -- (the base: a term of the scope outside the type)
+    let OT? ← withLocalDeclD `O (mkSort (Level.succ Level.zero)) fun q => do
+      try
+        let e ← instantiateMVars (← term { C with names := [] } (q :: ls) x)
+        if e.containsFVar q.fvarId! then return none
+        pure (some (← mkAppM lean #[e]))
+      catch _ => pure none
+    let some OT := OT? | return none
+    let thm ← leanConst "the theorem of a built type" thmName
+    let (ms, _, stmt) ← forallMetaTelescope (← inferType thm)
+    let C' := { C with bound := (n, OT) :: C.bound }
+    let ls' := OT :: ls
     let mut keep : List Tm := []
     for (h, j) in ps.zipIdx do
       if j == k then

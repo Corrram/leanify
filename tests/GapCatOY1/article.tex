@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OY, checkpoint 1): the slice category $C/X$ and the coslice category $X/C$ as categories that the reading builds (stated as Mathlib Over X and Under X), the forgetful, postcomposition, precomposition, pullback and pushout functors, the functor of a functor between slice categories, products and coproducts with the base, their isomorphisms, adjunctions and equivalences, classes of morphisms of a slice category, and pseudo-equality in an abelian category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Slice and coslice categories, batch OY}
+
+\begin{lemma}\label{oyoverforget}
+Let $C$ be a category and let $X\in C$. Then the forgetful functor of the slice category $C/X$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{oyunderforget}
+Let $C$ be a category and let $X\in C$. Then the forgetful functor of the coslice category $X/C$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{oyovermapid}
+Let $C$ be a category, let $X\in C$ and let $F\colon C/X\to C/X$ be a functor. If the identity functor of $C/X$ is naturally isomorphic to $F$, then the postcomposition functor of $\mathrm{id}_X$ from $C/X$ to $C/X$ is naturally isomorphic to $F$.
+\end{lemma}
+
+\begin{lemma}\label{oyundermapid}
+Let $C$ be a category, let $X\in C$ and let $F\colon X/C\to X/C$ be a functor. If the identity functor of $X/C$ is naturally isomorphic to $F$, then the precomposition functor of $\mathrm{id}_X$ from $X/C$ to $X/C$ is naturally isomorphic to $F$.
+\end{lemma}
+
+\begin{lemma}\label{oyovermapcomp}
+Let $C$ be a category, let $X,Y,Z\in C$, let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms and let $F\colon C/X\to C/Y$ and $G\colon C/Y\to C/Z$ be functors. If the postcomposition functor of $f$ from $C/X$ to $C/Y$ is naturally isomorphic to $F$ and the postcomposition functor of $g$ from $C/Y$ to $C/Z$ is naturally isomorphic to $G$, then the postcomposition functor of $g\circ f$ from $C/X$ to $C/Z$ is naturally isomorphic to $G\circ F$.
+\end{lemma}
+
+\begin{lemma}\label{oyovermapforget}
+Let $C$ be a category, let $X,Y\in C$, let $f\colon X\to Y$ be a morphism and let $F\colon C/X\to C/Y$ and $V\colon C/Y\to C$ be functors. If the postcomposition functor of $f$ from $C/X$ to $C/Y$ is naturally isomorphic to $F$ and the forgetful functor of the slice category $C/Y$ is naturally isomorphic to $V$, then the forgetful functor of the slice category $C/X$ is naturally isomorphic to $V\circ F$.
+\end{lemma}
+
+\begin{lemma}\label{oyundermapforget}
+Let $C$ be a category, let $X,Y\in C$, let $f\colon X\to Y$ be a morphism and let $F\colon Y/C\to X/C$ and $U\colon X/C\to C$ be functors. If the precomposition functor of $f$ from $Y/C$ to $X/C$ is naturally isomorphic to $F$ and the forgetful functor of the coslice category $X/C$ is naturally isomorphic to $U$, then the forgetful functor of the coslice category $Y/C$ is naturally isomorphic to $U\circ F$.
+\end{lemma}
+
+\begin{lemma}\label{oymappullbackadj}
+Let $C$ be a category with pullbacks, let $X,Y\in C$, let $f\colon X\to Y$ be a morphism and let $G\colon C/Y\to C/X$ be a functor. If the pullback functor of $f$ from $C/Y$ to $C/X$ is naturally isomorphic to $G$, then the postcomposition functor of $f$ from $C/X$ to $C/Y$ is left adjoint to $G$.
+\end{lemma}
+
+\begin{lemma}\label{oypullbackid}
+Let $C$ be a category with pullbacks, let $X\in C$ and let $F\colon C/X\to C/X$ be a functor. If the identity functor of $C/X$ is naturally isomorphic to $F$, then the pullback functor of $\mathrm{id}_X$ from $C/X$ to $C/X$ is naturally isomorphic to $F$.
+\end{lemma}
+
+\begin{lemma}\label{oymappushoutadj}
+Let $C$ be a category with pushouts, let $X,Y\in C$, let $f\colon X\to Y$ be a morphism and let $G\colon Y/C\to X/C$ be a functor. If the precomposition functor of $f$ from $Y/C$ to $X/C$ is naturally isomorphic to $G$, then the pushout functor of $f$ from $X/C$ to $Y/C$ is left adjoint to $G$.
+\end{lemma}
+
+\begin{lemma}\label{oypushoutid}
+Let $C$ be a category with pushouts, let $X\in C$ and let $F\colon X/C\to X/C$ be a functor. If the identity functor of $X/C$ is naturally isomorphic to $F$, then the pushout functor of $\mathrm{id}_X$ from $X/C$ to $X/C$ is naturally isomorphic to $F$.
+\end{lemma}
+
+\begin{lemma}\label{oyforgetadjstar}
+Let $C$ be a category with binary products, let $X\in C$ and let $S\colon C\to C/X$ be a functor. If the product functor of the slice category $C/X$ is naturally isomorphic to $S$, then the forgetful functor of the slice category $C/X$ is left adjoint to $S$.
+\end{lemma}
+
+\begin{lemma}\label{oycostaradjforget}
+Let $C$ be a category with binary coproducts, let $X\in C$ and let $U\colon X/C\to C$ be a functor. If the forgetful functor of the coslice category $X/C$ is naturally isomorphic to $U$, then the coproduct functor of the coslice category $X/C$ is left adjoint to $U$.
+\end{lemma}
+
+\begin{lemma}\label{oyoverpost}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $X\in C$ and let $Y\in D$. If $F(X)=Y$ and $F$ is faithful, then the slice functor of $F$ from $C/X$ to $D/Y$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{oyunderpost}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $X\in C$ and let $Y\in D$. If $F(X)=Y$ and $F$ is faithful, then the coslice functor of $F$ from $X/C$ to $Y/D$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{oymorover}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$ and let $X\in C$. If $W$ is multiplicative, then the class of morphisms of the slice category $C/X$ with underlying morphism in $W$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{oymorunder}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$ and let $X\in C$. If $W$ is multiplicative, then the class of morphisms of the coslice category $X/C$ with underlying morphism in $W$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{oypseudoeq}
+Let $C$ be an abelian category, let $X\in C$ and let $A\in C/X$. Then $A$ is pseudo-equal to $A$.
+\end{lemma}
+
+\begin{lemma}\label{oyundermapcomp}
+Let $C$ be a category, let $X,Y,Z\in C$, let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms and let $F\colon Y/C\to X/C$ and $G\colon Z/C\to Y/C$ be functors. If the precomposition functor of $f$ from $Y/C$ to $X/C$ is naturally isomorphic to $F$ and the precomposition functor of $g$ from $Z/C$ to $Y/C$ is naturally isomorphic to $G$, then the precomposition functor of $g\circ f$ from $Z/C$ to $X/C$ is naturally isomorphic to $F\circ G$.
+\end{lemma}
+
+\begin{lemma}\label{oypullbackcomp}
+Let $C$ be a category with pullbacks, let $X,Y,Z\in C$, let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms and let $F\colon C/Y\to C/X$ and $G\colon C/Z\to C/Y$ be functors. If the pullback functor of $f$ from $C/Y$ to $C/X$ is naturally isomorphic to $F$ and the pullback functor of $g$ from $C/Z$ to $C/Y$ is naturally isomorphic to $G$, then the pullback functor of $g\circ f$ from $C/Z$ to $C/X$ is naturally isomorphic to $F\circ G$.
+\end{lemma}
+
+\end{document}

@@ -5363,7 +5363,9 @@ def classes : List TyCon := [
   { name := w!"abelian group as an object of a category", lean := w!"Leanify.Types.LZAddCommGrpCatOf" },  -- K0 + 169
   { name := w!"simplicial set", lean := w!"Leanify.Types.LZSSetOf" },  -- K0 + 170
   { name := w!"Grothendieck topology", lean := w!"Leanify.Types.LZGrothendieckTopologyOf", needs := [SegA4.K0 + 3] },  -- K0 + 171
-  { name := w!"multivariate power series", lean := w!"MvPowerSeries", args := [.par 1], needs := [10], pairs := true }  -- K0 + 172
+  { name := w!"multivariate power series", lean := w!"MvPowerSeries", args := [.par 1], needs := [10], pairs := true },  -- K0 + 172
+  { name := w!"slice category", lean := w!"Leanify.Types.OYOverOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 173
+  { name := w!"coslice category", lean := w!"Leanify.Types.OYUnderOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] }  -- K0 + 174
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7818,7 +7820,28 @@ def table27 : List (Ty × Codes × Codes × List Ty) := [
   ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (cls (K0 + 150)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{PowerSeries.subst}", w!"Leanify.Types.KTPSSubstOf", [cls 11]),  -- C0 + 2408
   ((.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (Q ⟶ .real) ⟶ (.base 2), w!"\\operatorname{weightedOrder}", w!"Leanify.Types.KTMvPSWeightedOrderOf", [cls 10]),  -- C0 + 2409
   ((P ⟶ P) ⟶ .prop, w!"", w!"Leanify.Types.KTIsRingEndOf", [cls 11]),  -- C0 + 2410
-  ((P ⟶ P) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{MvPowerSeries.map}", w!"Leanify.Types.KTMvPSMapOf", [cls 11])]  -- C0 + 2411
+  ((P ⟶ P) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), w!"\\operatorname{MvPowerSeries.map}", w!"Leanify.Types.KTMvPSMapOf", [cls 11]),  -- C0 + 2411
+  (Q ⟶ .prop, w!"\\operatorname{Slice}", w!"Leanify.Types.OYIsOverOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 173)) (Q)) (P)]),  -- C0 + 2412
+  (Q ⟶ .prop, w!"\\operatorname{Coslice}", w!"Leanify.Types.OYIsUnderOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 174)) (Q)) (P)]),  -- C0 + 2413
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{OverForget}", w!"Leanify.Types.OYOverForgetOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 173)) (Q)) (P)]),  -- C0 + 2414
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{UnderForget}", w!"Leanify.Types.OYUnderForgetOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 174)) (Q)) (P)]),  -- C0 + 2415
+  (cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ .prop, w!"\\operatorname{OverMapDom}", w!"Leanify.Types.OYOverMapDomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (Q)]),  -- C0 + 2416
+  (cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{OverMap}", w!"Leanify.Types.OYOverMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (Q)]),  -- C0 + 2417
+  (cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ .prop, w!"\\operatorname{UnderMapDom}", w!"Leanify.Types.OYUnderMapDomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (Q)]),  -- C0 + 2418
+  (cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{UnderMap}", w!"Leanify.Types.OYUnderMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (Q)]),  -- C0 + 2419
+  (cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ .prop, w!"\\operatorname{OverPullbackDom}", w!"Leanify.Types.OYOverPullbackDomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (Q), cls (SegA4.K0 + 10) ((.par 2))]),  -- C0 + 2420
+  (cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{OverPullback}", w!"Leanify.Types.OYOverPullbackOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (Q), cls (SegA4.K0 + 10) ((.par 2))]),  -- C0 + 2421
+  (cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ .prop, w!"\\operatorname{UnderPushoutDom}", w!"Leanify.Types.OYUnderPushoutDomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (Q), cls (SegA4.K0 + 11) ((.par 2))]),  -- C0 + 2422
+  (cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{UnderPushout}", w!"Leanify.Types.OYUnderPushoutOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (Q), cls (SegA4.K0 + 11) ((.par 2))]),  -- C0 + 2423
+  ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 3))) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ .prop, w!"\\operatorname{OverPostDom}", w!"Leanify.Types.OYOverPostDomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 173)) ((.par 3))) (Q)]),  -- C0 + 2424
+  ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 3))) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{OverPost}", w!"Leanify.Types.OYOverPostOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tcon (K0 + 173)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 173)) ((.par 3))) (Q)]),  -- C0 + 2425
+  ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 3))) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ .prop, w!"\\operatorname{UnderPostDom}", w!"Leanify.Types.OYUnderPostDomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 174)) ((.par 3))) (Q)]),  -- C0 + 2426
+  ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 3))) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{UnderPost}", w!"Leanify.Types.OYUnderPostOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tcon (K0 + 174)) ((.par 2))) (P), .tapp (.tapp (.tcon (K0 + 174)) ((.par 3))) (Q)]),  -- C0 + 2427
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), w!"\\operatorname{OverStar}", w!"Leanify.Types.OYOverStarOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 173)) (Q)) (P), cls (SegA4.K0 + 26) (Q)]),  -- C0 + 2428
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), w!"\\operatorname{UnderCostar}", w!"Leanify.Types.OYUnderCostarOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 174)) (Q)) (P), cls (SegA4.K0 + 27) (Q)]),  -- C0 + 2429
+  (SP ⟶ (cls (SegA4.K0 + 4) (Q) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{OverMorProp}", w!"Leanify.Types.OYOverMorPropOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 173)) (Q)) (P)]),  -- C0 + 2430
+  (SP ⟶ (cls (SegA4.K0 + 4) (Q) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{UnderMorProp}", w!"Leanify.Types.OYUnderMorPropOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 174)) (Q)) (P)]),  -- C0 + 2431
+  (P ⟶ P ⟶ .prop, w!"\\operatorname{PseudoEqual}", w!"Leanify.Types.OYPseudoEqualOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), .tapp (.tapp (.tcon (K0 + 173)) (Q)) (P), cls (SegA4.K0 + 8) (Q)])]  -- C0 + 2432
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -8122,7 +8145,15 @@ def indexed : List Nat := [
   C0 + 2273,
   C0 + 2274,
   C0 + 2278,
-  C0 + 2279
+  C0 + 2279,
+  C0 + 2416,
+  C0 + 2417,
+  C0 + 2418,
+  C0 + 2419,
+  C0 + 2420,
+  C0 + 2421,
+  C0 + 2422,
+  C0 + 2423
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -8166,7 +8197,9 @@ def roles : List (Nat × Codes) := [
   (C0 + 2265, w!"built class"),
   (C0 + 2266, w!"built class"),
   (C0 + 2267, w!"built class"),
-  (C0 + 2268, w!"built class")
+  (C0 + 2268, w!"built class"),
+  (C0 + 2412, w!"over"),
+  (C0 + 2413, w!"under")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
@@ -8177,7 +8210,9 @@ def builtThms : List (Nat × Codes) := [
   (C0 + 2098, w!"Leanify.Types.MNbaseChange_built"),
   (C0 + 2205, w!"Leanify.Types.MNsigma_built"),
   (C0 + 2206, w!"Leanify.Types.vzfuncat_built"),
-  (C0 + 2214, w!"Leanify.Types.vzprodcat_built")
+  (C0 + 2214, w!"Leanify.Types.vzprodcat_built"),
+  (C0 + 2412, w!"Leanify.Types.oyover_built"),
+  (C0 + 2413, w!"Leanify.Types.oyunder_built")
 ]
 def kindsQN11 : List Noun := [
   kindOf phrase!"Borel real normed space" phrase!"Borel real normed spaces" [cls 26, clsR 27, cls 85, cls 158] "a real normed space with the measurable structure of its Borel sets (Mathlib `NormedAddCommGroup E`, `NormedSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
@@ -10457,6 +10492,10 @@ def modsKT11 : List Modifier := [
   { phrase := phrase!"of differentiability class $v$ within $v$ at $v$", prenominal := false, ty := PQ,
     pred := close <| lamT (.base 2) (fun _ => tt) fun n => lamT SP (fun _ => tt) fun s => lamT P (fun _ => tt) fun x => lamT PQ (fun _ => tt) fun f => app (app (app2 (lift (.constAt (C0 + 2407) [P, Q, .par 2])) n s) x) f,
     doc := "of a map between normed spaces over a nontrivially normed field, an extended natural number `n`, a set `s` and a point `x`: the map has `n` continuous derivatives within `s` on a neighbourhood of `x` in `s ∪ {x}` (Mathlib `ContDiffWithinAt 𝕜 n f s x`, `n` in `ℕ∞`)" }]
+def modsOY11 : List Modifier := [
+  { phrase := phrase!"pseudo-equal to $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun g => lamT P (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 2432) [P, Q])) f) g,
+    doc := "of two objects `A`, `B` of the slice category `C/X` of an abelian category: there are an object `T` and epimorphisms `p : T → A`, `q : T → B` with the same composite to `X` (Mathlib `Abelian.PseudoEqual`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11621,7 +11660,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -13345,6 +13384,37 @@ def notionsKT11 : List Notion := [
   { name := phrase!"coefficientwise image of $v$ under $v$", ty := (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) ⟶ (P ⟶ P) ⟶ (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 172)) (Q)) (P)) (fun _ => tt) fun f => lamT (P ⟶ P) (fun g => app (lift (.constAt (C0 + 2410) [P])) g) fun g => app2 (lift (.constAt (C0 + 2411) [P, Q])) g f,
     doms := [none, dom1 (P ⟶ P) fun g => app (lift (.constAt (C0 + 2410) [P])) g],
     doc := "of a multivariate power series `f` over a commutative ring `R` and a ring homomorphism `φ` of `R` to itself: the power series whose coefficients are the images under `φ` of those of `f` (Mathlib `MvPowerSeries.map φ f`); defined for a ring homomorphism" }]
+def notionsOY11 : List Notion := [
+  { name := phrase!"forgetful functor of the slice category $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := .constAt (C0 + 2414) [P, Q],
+    doc := "of the slice category `C/X`: the functor to `C` that takes an object to its source (Mathlib `Over.forget X`)" },
+  { name := phrase!"forgetful functor of the coslice category $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := .constAt (C0 + 2415) [P, Q],
+    doc := "of the coslice category `X/C`: the functor to `C` that takes an object to its target (Mathlib `Under.forget X`)" },
+  { name := phrase!"postcomposition functor of $v$ from $v$ to $v$", ty := cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := close <| lamT (cls (SegA4.K0 + 4) ((.par 2))) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun x1 => lamT ((Q ⟶ .prop)) (fun x2 => app (app (app (lift (.constAt (C0 + 2416) [P, Q, .par 2])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2417) [P, Q, .par 2])) x0) x1) x2,
+    doms := [none, none, dom3 ((Q ⟶ .prop)) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 2416) [P, Q, .par 2])) x0) x1) x2],
+    doc := "of a morphism `f : X → Y` of a category `C`, from `C/X` to `C/Y`: the functor that composes the morphism of an object with `f` (Mathlib `Over.map f`)" },
+  { name := phrase!"precomposition functor of $v$ from $v$ to $v$", ty := cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := close <| lamT (cls (SegA4.K0 + 4) ((.par 2))) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun x1 => lamT ((Q ⟶ .prop)) (fun x2 => app (app (app (lift (.constAt (C0 + 2418) [P, Q, .par 2])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2419) [P, Q, .par 2])) x0) x1) x2,
+    doms := [none, none, dom3 ((Q ⟶ .prop)) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 2418) [P, Q, .par 2])) x0) x1) x2],
+    doc := "of a morphism `f : X → Y` of a category `C`, from `Y/C` to `X/C`: the functor that composes the morphism of an object with `f` (Mathlib `Under.map f`)" },
+  { name := phrase!"pullback functor of $v$ from $v$ to $v$", ty := cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := close <| lamT (cls (SegA4.K0 + 4) ((.par 2))) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun x1 => lamT ((Q ⟶ .prop)) (fun x2 => app (app (app (lift (.constAt (C0 + 2420) [P, Q, .par 2])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2421) [P, Q, .par 2])) x0) x1) x2,
+    doms := [none, none, dom3 ((Q ⟶ .prop)) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 2420) [P, Q, .par 2])) x0) x1) x2],
+    doc := "of a morphism `f : X → Y` of a category `C` with pullbacks, from `C/Y` to `C/X`: the functor that takes an object to its pullback along `f` (Mathlib `Over.pullback f`)" },
+  { name := phrase!"pushout functor of $v$ from $v$ to $v$", ty := cls (SegA4.K0 + 4) ((.par 2)) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := close <| lamT (cls (SegA4.K0 + 4) ((.par 2))) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun x1 => lamT ((Q ⟶ .prop)) (fun x2 => app (app (app (lift (.constAt (C0 + 2422) [P, Q, .par 2])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2423) [P, Q, .par 2])) x0) x1) x2,
+    doms := [none, none, dom3 ((Q ⟶ .prop)) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 2422) [P, Q, .par 2])) x0) x1) x2],
+    doc := "of a morphism `f : X → Y` of a category `C` with pushouts, from `X/C` to `Y/C`: the functor that takes an object to its pushout along `f` (Mathlib `Under.pushout f`)" },
+  { name := phrase!"slice functor of $v$ from $v$ to $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 3))) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 3)))) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun x1 => lamT ((Q ⟶ .prop)) (fun x2 => app (app (app (lift (.constAt (C0 + 2424) [P, Q, .par 2, .par 3])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2425) [P, Q, .par 2, .par 3])) x0) x1) x2,
+    doms := [none, none, dom3 ((Q ⟶ .prop)) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 2424) [P, Q, .par 2, .par 3])) x0) x1) x2],
+    doc := "of a functor `F : C → D`, from `C/X` to `D/Y` where `F(X) = Y`: the functor that applies `F` to the objects and their morphisms (Mathlib `Over.post F`)" },
+  { name := phrase!"coslice functor of $v$ from $v$ to $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 3))) ⟶ SP ⟶ (Q ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 3)))) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun x1 => lamT ((Q ⟶ .prop)) (fun x2 => app (app (app (lift (.constAt (C0 + 2426) [P, Q, .par 2, .par 3])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2427) [P, Q, .par 2, .par 3])) x0) x1) x2,
+    doms := [none, none, dom3 ((Q ⟶ .prop)) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 2426) [P, Q, .par 2, .par 3])) x0) x1) x2],
+    doc := "of a functor `F : C → D`, from `X/C` to `Y/D` where `F(X) = Y`: the functor that applies `F` to the objects and their morphisms (Mathlib `Under.post F`)" },
+  { name := phrase!"product functor of the slice category $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), value := .constAt (C0 + 2428) [P, Q],
+    doc := "of the slice category `C/X` of a category with binary products: the functor from `C` that takes `Y` to the projection `X × Y → X` (Mathlib `Over.star X`)" },
+  { name := phrase!"coproduct functor of the coslice category $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), value := .constAt (C0 + 2429) [P, Q],
+    doc := "of the coslice category `X/C` of a category with binary coproducts: the functor from `C` that takes `Y` to the inclusion `X → X ⨿ Y` (Mathlib `Under.costar X`)" },
+  { name := phrase!"class of morphisms of the slice category $v$ with underlying morphism in $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (Q) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := .constAt (C0 + 2430) [P, Q],
+    doc := "of the slice category `C/X` and a class `W` of morphisms of `C`: the morphisms whose morphism of `C` is in `W` (Mathlib `MorphismProperty.over`)" },
+  { name := phrase!"class of morphisms of the coslice category $v$ with underlying morphism in $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (Q) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := .constAt (C0 + 2431) [P, Q],
+    doc := "of the coslice category `X/C` and a class `W` of morphisms of `C`: the morphisms whose morphism of `C` is in `W` (Mathlib `MorphismProperty.under`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -14296,7 +14366,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },

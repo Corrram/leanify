@@ -6734,6 +6734,65 @@ def ensureOpposites (ms : List MT) (known : List BindInfo) : M (List BindInfo) :
         if let some bi ← newOpposite tc then out := out ++ [bi]
   pure out
 
+/-- The two sides of the slashes in a formula (`C` and `X` of `C/X`), the innermost first. -/
+def sliceNodes : Nat → MT → List (MT × MT)
+  | 0, _ => []
+  | f + 1, m =>
+    let inner := (mtChildren m).flatMap (sliceNodes f)
+    match m with
+    | .div a b => inner ++ [(a, b)]
+    | _ => inner
+
+/-- A new type that is the slice category of the category `tc` (the letter `cn`) over its object
+with the letter `xn`, the term `x` of the scope (`$C/X$`; `under`: the coslice category `$X/C$`): its
+binder. The type has the classes that the class of slice categories asks of it (a category) and that
+class at `tc` (`Leanify.Types.OYOverOf C`, whose data are the base and functors to and from
+Mathlib's `Over base`), and the binder says that it is the slice category over `x` (the constant of
+the role `over`, `Vocab.constIncl`), which the translator states as Mathlib's `Over X`
+(`Translate.builtSlice`). None in a vocabulary without these constants, or of a type that is no
+category. The entries about a slice category and its category, and about two slice categories, are
+read at it (`Elab.ensureSliceTuples`). -/
+def newSlice (under : Bool) (tc : Ty) (cn xn : Codes) (x : Tm) : M (Option BindInfo) := do
+  let .tvar k := tc | return none
+  let some (cH, oc) ← Elab.sliceRole under | return none
+  let V := (← get).vocab
+  let some tcon := V.tycons[oc]? | return none
+  -- (only of a type with what the class asks of the category it is the slice category of)
+  let have_ ← Elab.classesOf k
+  unless tcon.argNeeds.all (fun c => V.givesClass have_ (Ty.tapp (.tcon c) tc)) do return none
+  let name := Elab.sliceName under cn xn
+  let cls : Ty := .tapp (.tapp (.tcon oc) tc) (.par 0)
+  let own : List Ty := tcon.needs.map fun c => Ty.tapp (.tcon c) (.par 0)
+  let n ← Elab.bindType name (own ++ [cls])
+  let O := Ty.tvar n
+  Elab.ensureMaps (.fn O tc)
+  Elab.ensureMaps (.fn tc O)
+  Elab.ensureSliceTuples n
+  let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [O])
+  -- (the predicate of a binder is applied under the binder, `wrap`: `x` is two binders further out)
+  pure (some ⟨name, .kind n, some (.lam (.kind n) .tt (says.foldr Tm.and (.app (.constAt cH [O, tc]) (shift 2 0 x))))⟩)
+
+/-- The binders of the slice and coslice categories that the formulas `ms` write (`$C/X$`, `$X/C$`,
+of a letter that the scope binds as a category and a letter that it binds as an object of it) and
+that the binders `known` do not have yet (`newSlice`). -/
+def ensureSlices (ms : List MT) (known : List BindInfo) : M (List BindInfo) := do
+  let nodes := ms.flatMap (sliceNodes 32)
+  if nodes.isEmpty then return []
+  if (← Elab.sliceRole false).isNone && (← Elab.sliceRole true).isNone then return []
+  let mut out : List BindInfo := []
+  for (a, b) in nodes do
+    let sc : Scope := ((known ++ out).map fun (b : BindInfo) => (b.name, b.ty)).reverse
+    let (.id an, .id bn) := (a, b) | continue
+    match Elab.lookupLocal sc an, Elab.lookupLocal sc bn with
+    | some (_, .kind k), some (j, .tvar k') =>
+      if k == k' && (← Elab.sliceIn sc false (.tvar k) an bn).isNone then
+        if let some bi ← newSlice false (.tvar k) an bn (.loc j) then out := out ++ [bi]
+    | some (j, .tvar k'), some (_, .kind k) =>
+      if k == k' && (← Elab.sliceIn sc true (.tvar k) bn an).isNone then
+        if let some bi ← newSlice true (.tvar k) bn an (.loc j) then out := out ++ [bi]
+    | _, _ => pure ()
+  pure out
+
 /-- Whether the formulas among the tokens write a product of three or more factors without
 parentheses (`$X\times Y\times Z$`): two `\times` at one depth of brackets with only
 letters, numerals, decorated letters and bracketed groups between them. -/
@@ -6801,6 +6860,14 @@ def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
       (Math.simplify (f.length + 1) f).bind fun ts =>
         (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
     let new ← ensureFunctorCats ms (← get).envBinders
+    if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
+  -- (and the slice and coslice categories of categories of the result, `$C/X$`, `$X/C$`)
+  if toks.any (fun (p : PTok) => p.math && p.tok == .msym 47) && ((← Elab.sliceRole false).isSome || (← Elab.sliceRole true).isSome) then
+    let fs := Notation.formulas (toks.length + 1) toks []
+    let ms : List MT := fs.filterMap fun (f : List PTok) =>
+      (Math.simplify (f.length + 1) f).bind fun ts =>
+        (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
+    let new ← ensureSlices ms (← get).envBinders
     if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
   if !(toks.any fun (p : PTok) => p.tok == .cmd w!"times") then return
   let fs := Notation.formulas (toks.length + 1) toks []
@@ -6906,6 +6973,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
         out := out ++ (← ensureTensors [d] (before ++ out))
         out := out ++ (← ensureSigmas [d] (before ++ out))
         out := out ++ (← ensureFunctorCats [d] (before ++ out))
+        out := out ++ (← ensureSlices [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
         out := out ++ (← everyAfter (before ++ out) vs d)
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
@@ -7167,6 +7235,7 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
     out := out ++ (← ensureSigmas maths (before ++ out))
     -- (and a category of functors, `let $F\colon C\to\mathrm{Fun}(D,E)$ be a functor`)
     out := out ++ (← ensureFunctorCats maths (before ++ out))
+    out := out ++ (← ensureSlices maths (before ++ out))
     out := out ++ (← ensureProducts maths (before ++ out))
     match b with
     | .every vs d =>

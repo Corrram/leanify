@@ -2907,6 +2907,18 @@ name = "GapSortKT3"
 srcDir = "tests"
 globs = ["GapSortKT3.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Slice and coslice categories, batch OY.
+name = "GapCatOY1"
+srcDir = "tests"
+globs = ["GapCatOY1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Slice and coslice categories, batch OY.
+name = "GapCatOY2"
+srcDir = "tests"
+globs = ["GapCatOY2.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
