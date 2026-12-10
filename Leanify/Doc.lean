@@ -5219,6 +5219,35 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
           (Elab.lookupLocal outer n).map (·.2)
         if let some (.tcon k) := ty? then Elab.ensureBuiltSort (.tcon k)
   let st0 ← get
+  -- `Let $p,q\colon R\to X$ be morphisms`: the grammar gives each letter its signature after
+  -- the words and `map`, as for `be continuous`; where the words end with a plural noun of the
+  -- vocabulary, that noun is the noun of each (`morphism $p\colon R\to X$`), not an adjective
+  let np : List Chunk := match np.findIdx? (fun c => match c with | .m _ => true | _ => false) with
+    | some k =>
+      let pre := np.take k
+      let ws := pre.dropLast
+      match pre.getLast? with
+      | some (.w m) =>
+        if m != w!"map" || ws.isEmpty || !(ws.all fun c => match c with | .w _ | .p 45 => true | _ => false) then np else
+        let isWords (p : Phrase) : Bool := !p.isEmpty && p.all fun i => match i with | .w _ => true | _ => false
+        -- (the nouns written for every type too: those of maps between two types are read
+        -- between these after the binder; only nouns whose plural ends with the last word)
+        let last : Option Codes := match ws.getLast? with | some (.w w) => some w | _ => none
+        let cands := (st0.vocab.nouns ++ st0.vocab.generic.nouns).filterMap fun n =>
+          if (match n.plural.getLast? with | some (.w w) => some w | _ => none) != last then none else
+          if n.plural == n.sing || !isWords n.plural || !isWords n.sing then none else
+          (List.range ws.length).findSome? fun i =>
+            match matchPhrase n.plural (ws.drop i) with
+            | some (none, []) => some (i, n)
+            | _ => none
+        let best := cands.foldl (fun (b : Option (Nat × Noun)) c => match b with
+          | some b => if c.1 < b.1 then some c else some b
+          | none => some c) none
+        match best with
+        | some (i, n) => ws.take i ++ n.sing.filterMap (fun it => match it with | .w w => some (Chunk.w w) | _ => none) ++ np.drop k
+        | none => np
+      | _ => np
+    | none => np
   -- a morphism with its source and target, `$f\colon X\to Y$` where `X` and `Y` are objects
   -- (letters that are no types of the article): the noun with the two as its complements,
   -- the guards of the indexed sort (`withsource $X$ withtarget $Y$`, words of the nouns of

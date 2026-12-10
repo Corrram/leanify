@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Sentences that the agents adding vocabulary found the reader could not read (batch RD):
+% several letters with one signature before a plural noun, an adjective with an object after
+% `with`, a list of hypotheses before `, then`, and a notion with `modulo` as an object.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Several letters with one signature}
+
+\begin{lemma}\label{pluralmorphisms}
+Let $C$ be a category, let $R,X\in C$ and let $p,q\colon R\to X$ be morphisms. Then $p=p$.
+\end{lemma}
+
+\begin{lemma}\label{pluralmonos}
+Let $C$ be a category, let $R,X\in C$ and let $p,q\colon R\to X$ be monomorphisms. Then $q=q$.
+\end{lemma}
+
+\begin{lemma}\label{pluralhoms}
+Let $G$ and $H$ be groups and let $\varphi,\psi\colon G\to H$ be homomorphisms. Then $\varphi(1)=\varphi(1)$.
+\end{lemma}
+
+\section{An adjective with an object after \emph{with}}
+
+\begin{definition}
+A real number $x$ is called \emph{aligned} with a real number $y$ if $x=y$.
+\end{definition}
+
+\begin{lemma}\label{alignedself}
+Let $x$ be a real number. Then $x$ is aligned with $x$.
+\end{lemma}
+
+\begin{definition}
+Let $G$ be a group. An element $g\in G$ is called \emph{cancelling} with an element $h\in G$ if $gh=1$.
+\end{definition}
+
+\begin{lemma}\label{cancellinginverse}
+Let $G$ be a group and let $g\in G$. Then $g$ is cancelling with $g^{-1}$.
+\end{lemma}
+
+\section{A list of hypotheses}
+
+\begin{lemma}\label{threecommute}
+Let $G$ be a group and let $x,y,z\in G$. If $x$ commutes with $y$, $y$ commutes with $z$ and $x$ commutes with $z$, then $x$ commutes with $yz$.
+\end{lemma}
+
+\begin{lemma}\label{threesets}
+Let $X$ be a topological space and let $A,B\subseteq X$. If $A$ is open, $B$ is open, and $A$ is closed, then $A$ is closed.
+\end{lemma}
+
+\section{Notions with \emph{modulo}}
+
+\begin{lemma}\label{charsubject}
+Let $n\ge1$ be an integer and let $j$ be an integer. Then the standard character modulo $n$ at $j$ equals the standard character modulo $n$ at $j$.
+\end{lemma}
+
+\begin{lemma}\label{charobject}
+Let $n\ge1$ be an integer, let $j$ be an integer and let $z$ be the standard character modulo $n$ at $j$. Then $z$ is equal to the standard character modulo $n$ at $j$.
+\end{lemma}
+
+\end{document}

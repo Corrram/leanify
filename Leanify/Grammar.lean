@@ -2094,15 +2094,20 @@ def notionSubj (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chun
     | _ + 1, .m _ :: .p 44 :: r => listOf 9 r
     | _ + 1, .m _ :: .w a :: .m _ :: _ => a == w!"and"
     | _, _ => false
-  let rec bodyOf : Nat → List Chunk → List Chunk
-    | 0, _ => []
-    | f + 1, .w w :: r => if verbs.contains w then [] else .w w :: bodyOf f r
-    | f + 1, .m t :: r => .m t :: bodyOf f r
-    | f + 1, .p 45 :: r@(.w v :: _) =>
-      if v == w!"th" || v == w!"st" || v == w!"nd" || v == w!"rd" then [] else .p 45 :: bodyOf f r
-    | f + 1, .p 44 :: r => if listOf 9 r then .p 44 :: bodyOf f r else []
-    | _, _ => []
-  let body := bodyOf (r.length + 1) r
+  -- (as an object, a second `and` before a formula and a verb begins the next clause: `$W$ is
+  -- equal to the tensor product of the objects $X$ and $Y$ and $V$ is equal to …`)
+  let rec bodyOf : Nat → Bool → List Chunk → List Chunk
+    | 0, _, _ => []
+    | f + 1, sa, .w w :: r =>
+      if verbs.contains w then [] else
+      if obj && sa && w == w!"and" && (match r with | .m _ :: .w v :: _ => verbs.contains v | _ => false) then [] else
+      .w w :: bodyOf f (sa || w == w!"and") r
+    | f + 1, sa, .m t :: r => .m t :: bodyOf f sa r
+    | f + 1, sa, .p 45 :: r@(.w v :: _) =>
+      if v == w!"th" || v == w!"st" || v == w!"nd" || v == w!"rd" then [] else .p 45 :: bodyOf f sa r
+    | f + 1, sa, .p 44 :: r => if listOf 9 r then .p 44 :: bodyOf f sa r else []
+    | _, _, _ => []
+  let body := bodyOf (r.length + 1) false r
   let rest := r.drop body.length
   -- (an object, `… divides the order of $G$`, ends the sentence or a clause)
   match rest with
@@ -2129,7 +2134,8 @@ def notionSubj (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chun
   if ordinalLead then return (.app (.id w!"@the") items, rest)
   -- (a preposition before the first argument: `the number $c$ is …` names its object)
   let before := items.takeWhile fun m => match m with | .text _ => true | _ => false
-  let preps : List Codes := [w!"of", w!"between", w!"from", w!"in", w!"on", w!"at", w!"over", w!"to", w!"with", w!"by"]
+  -- (`modulo` too: `the standard character modulo $n$ at $j$`)
+  let preps : List Codes := [w!"of", w!"between", w!"from", w!"in", w!"on", w!"at", w!"over", w!"to", w!"with", w!"by", w!"modulo"]
   if !(before.any fun m => match m with | .text w => preps.contains w | _ => false) then none
   match items.head? with
   | some (.text _) => pure ()
@@ -2554,7 +2560,7 @@ def notionList (cs : List Chunk) : Option (List (List Codes) × Bool × List Chu
   | none => if clauseEnd r1 then some ([n1], false, r1) else none
 
 /-- `[the WORDS] $X$`, possibly `$X\coloneqq e$`: a term named by a phrase. -/
-def namedTerm (cs : List Chunk) : Option (MT × List Chunk) := do
+def namedTerm (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chunk) := do
   let r ← match kw [w!"the"] cs with
     | some r' =>
       -- (`the $n$th coefficient of $f$`: an ordinal number first, a notion of the vocabulary)
@@ -2568,9 +2574,12 @@ def namedTerm (cs : List Chunk) : Option (MT × List Chunk) := do
       let preps := [w!"of", w!"at", w!"in", w!"on", w!"to", w!"for", w!"by", w!"with", w!"from",
         w!"over", w!"under", w!"between", w!"into", w!"through", w!"about", w!"near", w!"after",
         w!"before", w!"than", w!"as", w!"per", w!"via", w!"along", w!"across", w!"among", w!"within"]
+      -- (`modulo` before the object of a comparison, `$z$ equals the standard character modulo $n$
+      -- at $j$`: a notion; a subject with these words is read as before, as a value it names)
+      let preps := if obj then preps ++ [w!"modulo"] else preps
       -- (or a notion of the vocabulary with its arguments: `the distance between $P$ and $Q$`)
       if ws.any (fun c => match c with | .w w => preps.contains (lower w) | _ => false) then
-        return ← (notionSubj cs <|> notionSubj cs true)
+        return ← (if obj then notionSubj cs true <|> notionSubj cs else notionSubj cs <|> notionSubj cs true)
       else some (r'.drop ws.length)
     | none => some cs
   formula r
@@ -3270,7 +3279,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   match (do
       let (l, r) ← namedTerm cs
       let (rel, r1) ← compareRel r
-      let (rr, r2) ← namedTerm r1
+      let (rr, r2) ← namedTerm r1 true
       -- (`$f$ is smaller than $g$ in the hazard rate order`: a stochastic order of the
       -- vocabulary, an adjective below)
       let isOrder := (do
@@ -3863,13 +3872,17 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
             if !neg then
               return (.both [.isA f (np.take i) false, .isA f (np.drop (i + 1)) false], r3)
           -- `$Q_t$ is a copula with $D(Q_t)=0$ [and $R(Q_t)=\sqrt t$]`: what follows `with`
-          -- is said of the same object, as further clauses
+          -- is said of the same object, as further clauses (a statement after `with`; an
+          -- object, `is composing trivially with $g$`, is the argument of the phrase)
           let withAt := np.findIdx? fun c => match c with | .w v => v == w!"with" | _ => false
+          let states (m : MT) : Bool := match m with
+            | .chain _ (_ :: _) | .lor _ _ | .land _ _ | .lnot _ | .limp _ _ | .liff _ _ | .quant _ _ _ _ => true
+            | _ => false
           match withAt with
           | some i =>
             match np.drop (i + 1) with
             | [.m ts] =>
-              if neg || i == 0 || !(Math.parseFormula ts).isSome then
+              if neg || i == 0 || !((Math.parseFormula ts).any states) then
                 (if np.isEmpty then none else some (.isA f np neg, r3))
               else some (.isA f (np.take i) false, [.w w!"and", .m ts] ++ r3)
             | _ => if np.isEmpty then none else some (.isA f np neg, r3)
@@ -4558,6 +4571,29 @@ def andClauses (cs : List Chunk) : Option (Clause × List Chunk) := do
   let (rest, r') := more 4 r []
   some (if rest.isEmpty then c else .both (c :: rest), r')
 
+/-- `If $A$, $B$ and $C$, then …`: after the first hypothesis `c` and its comma, further
+hypotheses apart by commas, the last after `and` (or `, and`), then `, then`: all of them.
+Without `then` after them the commas are no list: `If $A$, $B$ and $C$.` is the claim `B and C`
+under `A`. -/
+def listedHyps (c : Clause) (r : List Chunk) : Option (Clause × List Chunk) := do
+  let one (r : List Chunk) : Option (Clause × List Chunk) := clause r <|> everyIsClause r
+  let rec go : Nat → List Chunk → List Clause → Option (List Clause × List Chunk)
+    | 0, _, _ => none
+    | f + 1, r, acc => do
+      match kw [w!"and"] r with
+      | some r0 => let (c', r1) ← one r0; some ((c' :: acc).reverse, r1)
+      | none =>
+        let (c', r1) ← one r
+        match kw [w!"and"] r1 with
+        | some r2 => let (d, r3) ← one r2; some ((d :: c' :: acc).reverse, r3)
+        | none => do
+          let r2 ← punct 44 r1
+          go f r2 (c' :: acc)
+  let (cs, r') ← go 6 r [c]
+  let r2 ← punct 44 r'
+  let _ ← kw [w!"then"] r2
+  some (.both cs, r')
+
 /-- `[,] for every B, CLAUSE` after `such that`: the clause under the binders. -/
 def underBinder (sub : List Chunk → Option (Clause × List Chunk)) (cs : List Chunk) :
     Option (Clause × List Chunk) := do
@@ -5061,7 +5097,12 @@ def cclause (cs : List Chunk) : Option (CClause × List Chunk) :=
           -- hypothesis)
           let comma (x : Clause × List Chunk) : Bool := match x.2 with | .p 44 :: _ => true | _ => false
           -- (each reading is made once: the kernel audit evaluates this without sharing)
-          let ac := andClauses r
+          -- (`if $A$, $B$ and $C$, then …`: a list of hypotheses before `, then`)
+          let ac := match andClauses r with
+            | some x => match x.2 with
+              | .p 44 :: r2 => if (kw [w!"then"] r2).isSome then some x else (listedHyps x.1 r2 <|> some x)
+              | _ => some x
+            | none => none
           let (h, rest) ← match ac with
             | some x => if comma x then some x else
               (match thereIs r with
