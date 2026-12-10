@@ -7174,7 +7174,37 @@ def table20 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ SP ⟶ SP ⟶ P, w!"\\operatorname{AddSubgroup.IsComplement.rightQuotientEquiv}", w!"Leanify.Types.TAddRightQuotientEquivOf", [cls 168])]  -- C0 + 1793
 def table21 : List (Ty × Codes × Codes × List Ty) := [
   (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q ⟶ .prop, w!"\\operatorname{IsVanKampenColimit}", w!"Leanify.Types.XIsVanKampenColimitPointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1794
-  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q ⟶ .prop, w!"\\operatorname{IsUniversalColimit}", w!"Leanify.Types.XIsUniversalColimitPointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)])  -- C0 + 1795
+  (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ Q ⟶ .prop, w!"\\operatorname{IsUniversalColimit}", w!"Leanify.Types.XIsUniversalColimitPointOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q)]),  -- C0 + 1795
+  (SP, w!"\\operatorname{frattini}", w!"Leanify.Types.QNFrattiniOf", [cls 4]),  -- C0 + 1796
+  (SP, w!"\\operatorname{square}", w!"Leanify.Types.QNSubmonoidSquareOf", [cls 80]),  -- C0 + 1797
+  (SP, w!"\\operatorname{square}", w!"Leanify.Types.QNSubgroupSquareOf", [cls 5]),  -- C0 + 1798
+  (SP, w!"\\operatorname{even}", w!"Leanify.Types.QNAddSubmonoidEvenOf", [cls 169]),  -- C0 + 1799
+  (SP, w!"\\operatorname{even}", w!"Leanify.Types.QNAddSubgroupEvenOf", [cls 24]),  -- C0 + 1800
+  (SP, w!"\\operatorname{even}", w!"Leanify.Types.QNAddSubsemigroupEvenOf", [cls 216]),  -- C0 + 1801
+  (SP, w!"\\operatorname{sumSq}", w!"Leanify.Types.QNSubsemiringSumSqOf", [cls 143]),  -- C0 + 1802
+  (SP, w!"\\operatorname{sumSq}", w!"Leanify.Types.QNAddSubmonoidSumSqOf", [cls 142]),  -- C0 + 1803
+  (SP, w!"\\operatorname{sumNonzeroSq}", w!"Leanify.Types.QNAddSubsemigroupSumNonzeroSqOf", [cls 142]),  -- C0 + 1804
+  (SP, w!"\\operatorname{completeIntegralClosure}", w!"Leanify.Types.QNCompleteIntegralClosureOf", [cls 11 Q, cls 11, clsOver 37 Q]),  -- C0 + 1805
+  (SP, w!"\\operatorname{algebraicClosure}", w!"Leanify.Types.QNSubalgebraAlgebraicClosureOf", [cls 11 Q, cls 48 Q, cls 11, clsOver 37 Q]),  -- C0 + 1806
+  (.real ⟶ SP, w!"\\operatorname{primaryComponent}", w!"Leanify.Types.QNCommMonoidPrimaryComponentOf", [cls 80]),  -- C0 + 1807
+  (.real ⟶ SP, w!"\\operatorname{primaryComponent}", w!"Leanify.Types.QNAddCommMonoidPrimaryComponentOf", [cls 169]),  -- C0 + 1808
+  (.real ⟶ SP, w!"\\operatorname{torsionBy}", w!"Leanify.Types.QNAddSubgroupTorsionByOf", [cls 24]),  -- C0 + 1809
+  (P ⟶ SP, w!"\\operatorname{corner}", w!"Leanify.Types.QNSubsemigroupCornerOf", [cls 79]),  -- C0 + 1810
+  (P ⟶ SQ, w!"\\operatorname{stabilizerSubmonoid}", w!"Leanify.Types.QNStabilizerSubmonoidOf", [cls 3 Q, clsOver 178 Q]),  -- C0 + 1811
+  (P ⟶ SQ, w!"\\operatorname{stabilizerAddSubmonoid}", w!"Leanify.Types.QNStabilizerAddSubmonoidOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 1812
+  (SP ⟶ SQ, w!"\\operatorname{fixingSubmonoid}", w!"Leanify.Types.QNFixingSubmonoidOf", [cls 3 Q, clsOver 178 Q]),  -- C0 + 1813
+  (SP ⟶ SQ, w!"\\operatorname{fixingAddSubmonoid}", w!"Leanify.Types.QNFixingAddSubmonoidOf", [cls 167 Q, clsOver (SegB1.K0 + 54) Q]),  -- C0 + 1814
+  (SP ⟶ SP, w!"\\operatorname{focalAddSubgroup}", w!"Leanify.Types.QNFocalAddSubgroupOf", [cls 168]),  -- C0 + 1815
+  (SP ⟶ .prop, w!"\\operatorname{Pure}", w!"Leanify.Types.QNIdealPureOf", [cls 11]),  -- C0 + 1816
+  (SP ⟶ .prop, w!"\\operatorname{PowSaturated}", w!"Leanify.Types.QNPowSaturatedOf", [cls 3]),  -- C0 + 1817
+  (SP ⟶ .prop, w!"\\operatorname{NSMulSaturated}", w!"Leanify.Types.QNNSMulSaturatedOf", [cls 167]),  -- C0 + 1818
+  (SP ⟶ .prop, w!"\\operatorname{HenselianRing}", w!"Leanify.Types.QNHenselianIdealOf", [cls 11]),  -- C0 + 1819
+  (SP ⟶ .prop, w!"\\operatorname{IsAlgebraic}", w!"Leanify.Types.QNSubalgebraIsAlgebraicOf", [cls 11 Q, cls 10, clsOver 37 Q]),  -- C0 + 1820
+  (cls (K0 + 150) ⟶ SP ⟶ .prop, w!"\\operatorname{IsWeierstrassDivisorAt}", w!"Leanify.Types.QNIsWeierstrassDivisorAtOf", [cls 11]),  -- C0 + 1821
+  (cls (K0 + 150) ⟶ SP ⟶ cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls 180 ⟶ .prop, w!"\\operatorname{IsWeierstrassDivisionAt}", w!"Leanify.Types.QNIsWeierstrassDivisionAtOf", [cls 11]),  -- C0 + 1822
+  (cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls 180 ⟶ .prop, w!"\\operatorname{IsWeierstrassDivision}", w!"Leanify.Types.QNIsWeierstrassDivisionOf", [cls 11, cls 49]),  -- C0 + 1823
+  (cls (K0 + 150) ⟶ SP ⟶ cls 180 ⟶ cls (K0 + 150) ⟶ .prop, w!"\\operatorname{IsWeierstrassFactorizationAt}", w!"Leanify.Types.QNIsWeierstrassFactorizationAtOf", [cls 11]),  -- C0 + 1824
+  (cls (K0 + 150) ⟶ cls 180 ⟶ cls (K0 + 150) ⟶ .prop, w!"\\operatorname{IsWeierstrassFactorization}", w!"Leanify.Types.QNIsWeierstrassFactorizationOf", [cls 11, cls 49])  -- C0 + 1825
 ]
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
@@ -9017,6 +9047,37 @@ def modsY4 : List Modifier := [
     pred := close <| lamT (cls (K0 + 19)) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1782) [P])) s,
     doc := "of a measure: every measurable set has measure `0` or `1` (Mathlib `MeasureTheory.IsZeroOneMeasure μ`)" }
 ]
+def modsQN21 : List Modifier := [
+  { phrase := phrase!"pure as an ideal", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1816)),
+    doc := "of a subset of a commutative ring: an ideal `I` for which `R/I` is a flat `R`-module (Mathlib `Ideal.Pure I`)" },
+  { phrase := phrase!"power-saturated as a submonoid", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1817)),
+    doc := "of a subset of a monoid: a submonoid that contains `g` whenever it contains a power `g^n` with `n ≥ 1` (Mathlib `Submonoid.PowSaturated`)" },
+  { phrase := phrase!"multiple-saturated as an additive submonoid", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1818)),
+    doc := "of a subset of an additive monoid: an additive submonoid that contains `g` whenever it contains a multiple `n g` with `n ≥ 1` (Mathlib `AddSubmonoid.NSMulSaturated`)" },
+  { phrase := phrase!"henselian as an ideal", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1819)),
+    doc := "of a subset of a commutative ring: an ideal `I` in the Jacobson radical for which every root modulo `I` of a monic polynomial, at which the derivative is a unit modulo `I`, lifts to a root (Mathlib `HenselianRing R I`)" },
+  { phrase := phrase!"algebraic as a subalgebra", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (kk1 (C0 + 1820)),
+    doc := "of a subset of an algebra over a commutative ring: a subalgebra whose elements are all algebraic over the ring (Mathlib `Subalgebra.IsAlgebraic`)" },
+  { phrase := phrase!"admissible for weierstrass division at $v$", prenominal := false, ty := cls (K0 + 150),
+    pred := close <| lamT (SP) (fun _ => tt) fun a0 => lamT (cls (K0 + 150)) (fun _ => tt) fun s => app (app (lift (.constAt (C0 + 1821) [P])) s) a0,
+    doc := "of a power series `g` over a commutative ring and an ideal `I`: the coefficient of `g` at the order of `g` modulo `I` is a unit, so that every power series can be divided by `g` with a polynomial remainder (Mathlib `PowerSeries.IsWeierstrassDivisorAt g I`; false where the subset is no ideal)" },
+  { phrase := phrase!"weierstrass-divided at $v$ by $v$ with quotient $v$ and remainder $v$", prenominal := false, ty := cls (K0 + 150),
+    pred := close <| lamT (SP) (fun _ => tt) fun a0 => lamT (cls (K0 + 150)) (fun _ => tt) fun a1 => lamT (cls (K0 + 150)) (fun _ => tt) fun a2 => lamT (cls 180) (fun _ => tt) fun a3 => lamT (cls (K0 + 150)) (fun _ => tt) fun s => app (app (app (app (app (lift (.constAt (C0 + 1822) [P])) s) a0) a1) a2) a3,
+    doc := "of power series `f`, `g`, `q`, a polynomial `r` over a commutative ring and an ideal `I`: `f = g q + r` and the degree of `r` is less than the order of `g` modulo `I` (Mathlib `PowerSeries.IsWeierstrassDivisionAt f g q r I`; false where the subset is no ideal)" },
+  { phrase := phrase!"weierstrass-divided by $v$ with quotient $v$ and remainder $v$", prenominal := false, ty := cls (K0 + 150),
+    pred := close <| lamT (cls (K0 + 150)) (fun _ => tt) fun a0 => lamT (cls (K0 + 150)) (fun _ => tt) fun a1 => lamT (cls 180) (fun _ => tt) fun a2 => lamT (cls (K0 + 150)) (fun _ => tt) fun s => app (app (app (app (lift (.constAt (C0 + 1823) [P])) s) a0) a1) a2,
+    doc := "of power series `f`, `g`, `q` and a polynomial `r` over a local commutative ring: `f = g q + r` and the degree of `r` is less than the order of `g` modulo the maximal ideal (Mathlib `PowerSeries.IsWeierstrassDivision f g q r`)" },
+  { phrase := phrase!"weierstrass-factored at $v$ into $v$ and $v$", prenominal := false, ty := cls (K0 + 150),
+    pred := close <| lamT (SP) (fun _ => tt) fun a0 => lamT (cls 180) (fun _ => tt) fun a1 => lamT (cls (K0 + 150)) (fun _ => tt) fun a2 => lamT (cls (K0 + 150)) (fun _ => tt) fun s => app (app (app (app (lift (.constAt (C0 + 1824) [P])) s) a0) a1) a2,
+    doc := "of a power series `g`, a polynomial `f` and a power series `h` over a commutative ring and an ideal `I`: `g = f h`, `f` is distinguished at `I` (monic, its other coefficients in `I`) and `h` is a unit (Mathlib `PowerSeries.IsWeierstrassFactorizationAt g f h I`; false where the subset is no ideal)" },
+  { phrase := phrase!"weierstrass-factored into $v$ and $v$", prenominal := false, ty := cls (K0 + 150),
+    pred := close <| lamT (cls 180) (fun _ => tt) fun a0 => lamT (cls (K0 + 150)) (fun _ => tt) fun a1 => lamT (cls (K0 + 150)) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 1825) [P])) s) a0) a1,
+    doc := "of a power series `g`, a polynomial `f` and a power series `h` over a local commutative ring: `g = f h`, `f` is distinguished at the maximal ideal and `h` is a unit (Mathlib `PowerSeries.IsWeierstrassFactorization g f h`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10181,7 +10242,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -11040,6 +11101,47 @@ def notionsT41 : List Notion := [
     doc := "of an element `x` of a group, a subset `S` and a subgroup `H` such that `H` is complementary to `S` (every element is `h s` in exactly one way, Mathlib `Subgroup.IsComplement H S`): the element of `S` in the right coset `H x` (Mathlib `Subgroup.IsComplement.rightQuotientEquiv`); `x` itself where `H` is not complementary to `S`" },
   { name := phrase!"additive right transversal representative of $v$ in $v$ modulo $v$", ty := P ⟶ SP ⟶ SP ⟶ P, value := .constAt (C0 + 1793) [P],
     doc := "of an element `x` of an additive group, a subset `S` and an additive subgroup `H` such that `H` is complementary to `S` (every element is `h + s` in exactly one way, Mathlib `AddSubgroup.IsComplement H S`): the element of `S` in the coset `H + x` (Mathlib `AddSubgroup.IsComplement.rightQuotientEquiv`); `x` itself where `H` is not complementary to `S`" }]
+def notionsQN21 : List Notion := [
+  { name := phrase!"frattini subgroup of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1796) [P]),
+    doc := "of a group: the intersection of its maximal subgroups, the elements that can be left out of every generating set, as a set (Mathlib `frattini G`)" },
+  { name := phrase!"submonoid of squares of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1797) [P]),
+    doc := "of a commutative monoid: the elements that are squares `a a`, as a set (Mathlib `Submonoid.square M`)" },
+  { name := phrase!"subgroup of squares of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1798) [P]),
+    doc := "of an abelian group: the elements that are squares `a a`, as a set (Mathlib `Subgroup.square G`)" },
+  { name := phrase!"additive submonoid of even elements of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1799) [P]),
+    doc := "of an additive commutative monoid: the elements of the form `a + a`, as a set (Mathlib `AddSubmonoid.even M`)" },
+  { name := phrase!"additive subgroup of even elements of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1800) [P]),
+    doc := "of an additive abelian group: the elements of the form `a + a`, as a set (Mathlib `AddSubgroup.even G`)" },
+  { name := phrase!"additive subsemigroup of even elements of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1801) [P]),
+    doc := "of an additive commutative semigroup: the elements of the form `a + a`, as a set (Mathlib `AddSubsemigroup.even S`)" },
+  { name := phrase!"subsemiring of sums of squares of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1802) [P]),
+    doc := "of a commutative semiring: the finite sums of squares `a a`, as a set (Mathlib `Subsemiring.sumSq R`)" },
+  { name := phrase!"additive submonoid of sums of squares of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1803) [P]),
+    doc := "of a semiring: the finite sums of squares `a a`, as a set (Mathlib `AddSubmonoid.sumSq R`, of an additive monoid with a multiplication)" },
+  { name := phrase!"additive subsemigroup of sums of nonzero squares of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1804) [P]),
+    doc := "of a semiring: the nonempty finite sums of squares `a a` of nonzero elements `a`, as a set (Mathlib `AddSubsemigroup.sumNonzeroSq R`, of an additive monoid with a multiplication)" },
+  { name := phrase!"complete integral closure of $v$ in $v$", ty := SQ ⟶ SP ⟶ SP, value := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1805) [P, Q]),
+    doc := "of a commutative ring `R` in a commutative algebra `A` over it: the elements `x` of `A` that are almost integral, all powers `x^n` lie in one finitely generated `R`-submodule, a subalgebra, as a set (Mathlib `completeIntegralClosure R A`)" },
+  { name := phrase!"subalgebra of the elements algebraic over $v$ in $v$", ty := SQ ⟶ SP ⟶ SP, value := close <| lamT SQ (fun _ => tt) fun _ => lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1806) [P, Q]),
+    doc := "of an integral domain `R` and a commutative algebra `A` over it: the elements of `A` that are algebraic over `R`, roots of nonzero polynomials over `R`, a subalgebra, as a set (Mathlib `Subalgebra.algebraicClosure R A`)" },
+  { name := phrase!"primary component of $v$ at $v$", ty := SP ⟶ .real ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lamT (.real) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1807) [P])) x0,
+    doc := "of a commutative monoid and a natural number `p`: the elements `g` with `g^(p^k) = 1` for some `k`, a submonoid, as a set; a number that is not a natural number counts as its integer part, and as `0` where it is negative (Mathlib `CommMonoid.primaryComponent M p`, also `CommGroup.primaryComponent`, the same set)" },
+  { name := phrase!"additive primary component of $v$ at $v$", ty := SP ⟶ .real ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lamT (.real) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1808) [P])) x0,
+    doc := "of an additive commutative monoid and a natural number `p`: the elements `g` with `p^k g = 0` for some `k`, an additive submonoid, as a set; a number that is not a natural number counts as its integer part, and as `0` where it is negative (Mathlib `AddCommMonoid.primaryComponent M p`, also `AddCommGroup.primaryComponent`, the same set)" },
+  { name := phrase!"subgroup of the elements of $v$ killed by $v$", ty := SP ⟶ .real ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lamT (.real) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 1809) [P])) x0,
+    doc := "of an additive abelian group and an integer `n`: the elements `a` with `n a = 0`, an additive subgroup, as a set; a number that is not an integer counts as its integer part `⌊n⌋` (Mathlib `AddSubgroup.torsionBy A n`)" },
+  { name := phrase!"corner subsemigroup of $v$", ty := P ⟶ SP, value := .constAt (C0 + 1810) [P],
+    doc := "of an element `e` of a semigroup: the elements of the form `e x e`, a subsemigroup, as a set (Mathlib `Subsemigroup.corner e`)" },
+  { name := phrase!"stabilizer submonoid of $v$", ty := P ⟶ SQ, value := .constAt (C0 + 1811) [P, Q],
+    doc := "of a point `x` of a set with an action of a monoid `M`: the elements `m` of `M` with `m • x = x`, a submonoid, as a set (Mathlib `MulAction.stabilizerSubmonoid M x`)" },
+  { name := phrase!"stabilizer submonoid of $v$", ty := P ⟶ SQ, value := .constAt (C0 + 1812) [P, Q],
+    doc := "of a point `x` of a set with an action of an additive monoid `M`: the elements `m` of `M` with `m +ᵥ x = x`, an additive submonoid, as a set (Mathlib `AddAction.stabilizerAddSubmonoid M x`)" },
+  { name := phrase!"fixing submonoid of $v$", ty := SP ⟶ SQ, value := .constAt (C0 + 1813) [P, Q],
+    doc := "of a subset `A` of a set with an action of a monoid `M`: the elements of `M` that fix every point of `A`, a submonoid, as a set (Mathlib `fixingSubmonoid M A`)" },
+  { name := phrase!"fixing submonoid of $v$", ty := SP ⟶ SQ, value := .constAt (C0 + 1814) [P, Q],
+    doc := "of a subset `A` of a set with an action of an additive monoid `M`: the elements of `M` that fix every point of `A`, an additive submonoid, as a set (Mathlib `fixingAddSubmonoid M A`)" },
+  { name := phrase!"focal subgroup of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 1815) [P],
+    doc := "of an additive subgroup `H` of an additive group: the additive subgroup generated by the differences `-h + k` of elements of `H` that are conjugate in the group, as a set (Mathlib `AddSubgroup.focalAddSubgroup H`; `AddSubgroup.focalAddSubgroupOf H` is it as a subgroup of `H`; of a subset that is no additive subgroup, of the one it generates)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -11991,7 +12093,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21
 -- «SegA: notations»
 def methods : List Method := [
   { ty := cls (K0 + 149), op := .add, const := C0 + 1238, doc := "`s+t` of two multisets: the multiplicities add (Mathlib `s + t`)" },

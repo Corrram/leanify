@@ -2643,6 +2643,18 @@ name = "GapDeviceX7"
 srcDir = "tests"
 globs = ["GapDeviceX7.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with substructures and power series, batch QN.
+name = "GapDeviceQN4"
+srcDir = "tests"
+globs = ["GapDeviceQN4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with substructures and power series, batch QN.
+name = "GapDeviceQN5"
+srcDir = "tests"
+globs = ["GapDeviceQN5.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

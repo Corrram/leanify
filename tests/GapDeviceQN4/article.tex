@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, 2026-12-09, batch QN checkpoint 2): substructures of the whole type (frattini subgroups, squares, even elements, sums of squares, complete integral closures, algebraic elements), of a number, a point or a subset (primary components, torsion by an integer, corners, stabilizer and fixing submonoids, additive focal subgroups), predicates of substructures, and Weierstrass division and factorization of power series.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said with substructures and power series, batch QN}
+
+\begin{lemma}\label{qnfrattini}
+Let $G$ be a group. Then $1$ lies in the frattini subgroup of $G$.
+\end{lemma}
+
+\begin{lemma}\label{qnsubmonoidsquare}
+Let $M$ be a commutative monoid and let $a\in M$. Then $a\cdot a$ lies in the submonoid of squares of $M$.
+\end{lemma}
+
+\begin{lemma}\label{qnsubgroupsquare}
+Let $G$ be an abelian group and let $a\in G$. Then $a\cdot a$ lies in the subgroup of squares of $G$.
+\end{lemma}
+
+\begin{lemma}\label{qnaddsubmonoideven}
+Let $M$ be an additive commutative monoid and let $a\in M$. Then $a+a$ lies in the additive submonoid of even elements of $M$.
+\end{lemma}
+
+\begin{lemma}\label{qnaddsubgroupeven}
+Let $G$ be an additive abelian group and let $a\in G$. Then $a+a$ lies in the additive subgroup of even elements of $G$.
+\end{lemma}
+
+\begin{lemma}\label{qnaddsubsemigroupeven}
+Let $S$ be an additive commutative semigroup and let $a\in S$. Then $a+a$ lies in the additive subsemigroup of even elements of $S$.
+\end{lemma}
+
+\begin{lemma}\label{qnsubsemiringsumsq}
+Let $R$ be a commutative semiring and let $a\in R$. Then $a\cdot a$ lies in the subsemiring of sums of squares of $R$.
+\end{lemma}
+
+\begin{lemma}\label{qnaddsubmonoidsumsq}
+Let $R$ be a semiring and let $a,b\in R$. Then $a\cdot a+b\cdot b$ lies in the additive submonoid of sums of squares of $R$.
+\end{lemma}
+
+\begin{lemma}\label{qnaddsubsemigroupsumnonzerosq}
+Let $R$ be a semiring and let $a\in R$ with $a\ne0$. Then $a\cdot a$ lies in the additive subsemigroup of sums of nonzero squares of $R$.
+\end{lemma}
+
+\begin{lemma}\label{qncompleteintegralclosure}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Then $1$ lies in the complete integral closure of $R$ in $A$.
+\end{lemma}
+
+\begin{lemma}\label{qnsubalgebraalgebraicclosure}
+Let $R$ be an integral domain and let $A$ be a commutative algebra over $R$. Then $1$ lies in the subalgebra of the elements algebraic over $R$ in $A$.
+\end{lemma}
+
+\begin{lemma}\label{qncommmonoidprimarycomponent}
+Let $M$ be a commutative monoid and let $p\ge0$ be an integer. Then $1$ lies in the primary component of $M$ at $p$.
+\end{lemma}
+
+\begin{lemma}\label{qnaddcommmonoidprimarycomponent}
+Let $M$ be an additive commutative monoid and let $p\ge0$ be an integer. Then $0$ lies in the additive primary component of $M$ at $p$.
+\end{lemma}
+
+\begin{lemma}\label{qnaddsubgrouptorsionby}
+Let $A$ be an additive abelian group and let $n$ be an integer. Then $0$ lies in the subgroup of the elements of $A$ killed by $n$.
+\end{lemma}
+
+\begin{lemma}\label{qnsubsemigroupcorner}
+Let $S$ be a semigroup and let $e,x\in S$. Then $e\cdot x\cdot e$ lies in the corner subsemigroup of $e$.
+\end{lemma}
+
+\begin{lemma}\label{qnstabilizersubmonoid}
+Let $G$ be a group, let $X$ be an action set over $G$ and let $x\in X$. Then $1$ lies in the stabilizer submonoid of $x$.
+\end{lemma}
+
+\begin{lemma}\label{qnstabilizeraddsubmonoid}
+Let $G$ be an additive group, let $X$ be an additive action set over $G$ and let $x\in X$. Then $0$ lies in the stabilizer submonoid of $x$.
+\end{lemma}
+
+\begin{lemma}\label{qnfixingsubmonoid}
+Let $G$ be a group, let $X$ be an action set over $G$ and let $A\subseteq X$. Then $1$ lies in the fixing submonoid of $A$.
+\end{lemma}
+
+\end{document}

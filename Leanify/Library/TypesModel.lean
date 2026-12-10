@@ -615,6 +615,12 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.GroupTheory.Frattini
+import Mathlib.Algebra.Group.Subgroup.Even
+import Mathlib.RingTheory.Algebraic.Integral
+import Mathlib.RingTheory.Ideal.Pure
+import Mathlib.GroupTheory.Subgroup.Saturated
+import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 import Mathlib.CategoryTheory.Whiskering
 import Mathlib.CategoryTheory.Functor.Category
@@ -5929,6 +5935,36 @@ abbrev XIsVanKampenColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [
   ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsVanKampenColimit c
 abbrev XIsUniversalColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
   ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsUniversalColimit c
+noncomputable abbrev QNFrattiniOf {α : Type} [Group α] : Set α := ((frattini α) : Set α)
+noncomputable abbrev QNSubmonoidSquareOf {α : Type} [CommMonoid α] : Set α := ((Submonoid.square α) : Set α)
+noncomputable abbrev QNSubgroupSquareOf {α : Type} [CommGroup α] : Set α := ((Subgroup.square α) : Set α)
+noncomputable abbrev QNAddSubmonoidEvenOf {α : Type} [AddCommMonoid α] : Set α := ((AddSubmonoid.even α) : Set α)
+noncomputable abbrev QNAddSubgroupEvenOf {α : Type} [AddCommGroup α] : Set α := ((AddSubgroup.even α) : Set α)
+noncomputable abbrev QNAddSubsemigroupEvenOf {α : Type} [AddCommSemigroup α] : Set α := ((AddSubsemigroup.even α) : Set α)
+noncomputable abbrev QNSubsemiringSumSqOf {α : Type} [CommSemiring α] : Set α := ((Subsemiring.sumSq α) : Set α)
+noncomputable abbrev QNAddSubmonoidSumSqOf {α : Type} [Semiring α] : Set α := ((AddSubmonoid.sumSq α) : Set α)
+noncomputable abbrev QNAddSubsemigroupSumNonzeroSqOf {α : Type} [Semiring α] : Set α := ((AddSubsemigroup.sumNonzeroSq α) : Set α)
+noncomputable abbrev QNCompleteIntegralClosureOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α] : Set α := ((completeIntegralClosure β α) : Set α)
+noncomputable abbrev QNSubalgebraAlgebraicClosureOf {α β : Type} [CommRing β] [IsDomain β] [CommRing α] [Algebra β α] : Set α := ((Subalgebra.algebraicClosure β α) : Set α)
+noncomputable abbrev QNCommMonoidPrimaryComponentOf {α : Type} [CommMonoid α] (p : ℝ) : Set α := ((CommMonoid.primaryComponent α ⌊p⌋₊) : Set α)
+noncomputable abbrev QNAddCommMonoidPrimaryComponentOf {α : Type} [AddCommMonoid α] (p : ℝ) : Set α := ((AddCommMonoid.primaryComponent α ⌊p⌋₊) : Set α)
+noncomputable abbrev QNAddSubgroupTorsionByOf {α : Type} [AddCommGroup α] (n : ℝ) : Set α := ((AddSubgroup.torsionBy α ⌊n⌋) : Set α)
+noncomputable abbrev QNSubsemigroupCornerOf {α : Type} [Semigroup α] (a : α) : Set α := ((Subsemigroup.corner a) : Set α)
+noncomputable abbrev QNStabilizerSubmonoidOf {α β : Type} [Monoid β] [MulAction β α] (a : α) : Set β := ((MulAction.stabilizerSubmonoid β a) : Set β)
+noncomputable abbrev QNStabilizerAddSubmonoidOf {α β : Type} [AddMonoid β] [AddAction β α] (a : α) : Set β := ((AddAction.stabilizerAddSubmonoid β a) : Set β)
+noncomputable abbrev QNFixingSubmonoidOf {α β : Type} [Monoid β] [MulAction β α] (a : Set α) : Set β := ((fixingSubmonoid β a) : Set β)
+noncomputable abbrev QNFixingAddSubmonoidOf {α β : Type} [AddMonoid β] [AddAction β α] (a : Set α) : Set β := ((fixingAddSubmonoid β a) : Set β)
+noncomputable abbrev QNFocalAddSubgroupOf {α : Type} [AddGroup α] (a : Set α) : Set α := ((AddSubgroup.focalAddSubgroup (ZSubOf (S := AddSubgroup α) a (AddSubgroup.closure a))) : Set α)
+abbrev QNIdealPureOf {α : Type} [CommRing α] (s : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = s ∧ K.Pure
+abbrev QNPowSaturatedOf {α : Type} [Monoid α] (s : Set α) : Prop := ∃ K : Submonoid α, (K : Set α) = s ∧ K.PowSaturated
+abbrev QNNSMulSaturatedOf {α : Type} [AddMonoid α] (s : Set α) : Prop := ∃ K : AddSubmonoid α, (K : Set α) = s ∧ K.NSMulSaturated
+abbrev QNHenselianIdealOf {α : Type} [CommRing α] (s : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = s ∧ HenselianRing α K
+abbrev QNSubalgebraIsAlgebraicOf {α β : Type} [CommRing β] [Ring α] [Algebra β α] (s : Set α) : Prop := ∃ K : Subalgebra β α, (K : Set α) = s ∧ K.IsAlgebraic
+abbrev QNIsWeierstrassDivisorAtOf {α : Type} [CommRing α] (g : PowerSeries α) (I : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = I ∧ g.IsWeierstrassDivisorAt K
+abbrev QNIsWeierstrassDivisionAtOf {α : Type} [CommRing α] (f : PowerSeries α) (I : Set α) (g q : PowerSeries α) (r : Polynomial α) : Prop := ∃ K : Ideal α, (K : Set α) = I ∧ f.IsWeierstrassDivisionAt g q r K
+abbrev QNIsWeierstrassDivisionOf {α : Type} [CommRing α] [IsLocalRing α] (f g q : PowerSeries α) (r : Polynomial α) : Prop := f.IsWeierstrassDivision g q r
+abbrev QNIsWeierstrassFactorizationAtOf {α : Type} [CommRing α] (g : PowerSeries α) (I : Set α) (f : Polynomial α) (h : PowerSeries α) : Prop := ∃ K : Ideal α, (K : Set α) = I ∧ g.IsWeierstrassFactorizationAt f h K
+abbrev QNIsWeierstrassFactorizationOf {α : Type} [CommRing α] [IsLocalRing α] (g : PowerSeries α) (f : Polynomial α) (h : PowerSeries α) : Prop := g.IsWeierstrassFactorization f h
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
