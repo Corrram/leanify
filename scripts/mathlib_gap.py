@@ -86,6 +86,9 @@ READABLE |= {"CochainComplex", "HomologicalComplex"}
 # elements of $X$` (`Multiset X`), `a formal power series over $R$` (`PowerSeries R`); a list
 # or a multiset of natural numbers is one of real numbers whose entries are natural numbers.
 READABLE |= {"List", "Multiset", "PowerSeries"}
+# (batch KN) `an unordered pair of elements of $X$` (`Sym2 X`), `a top-extended element of $X$`
+# (`WithTop X`), `a bottom-extended element of $X$` (`WithBot X`).
+READABLE |= {"Sym2", "WithTop", "WithBot"}
 
 # Types whose objects a sentence does not bind, but says through an object the core reads and
 # a property; the meaning chooses the bundled object (`if h : ∃ K : Subgroup G, ↑K = s then …

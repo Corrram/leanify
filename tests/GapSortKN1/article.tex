@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-09) said through sorts built from a type of the article: unordered pairs (Mathlib `Sym2`) with their elements, diagonal, image under a map, the pairs of a symmetric relation, the symmetric square of a set, list and multiset, the polar form of a map, and the edges of a simple graph (edge set, deleting edges, incidence set, the graph of a set of pairs, bridges); a type with a top or a bottom adjoined (`WithTop`, `WithBot`) with its order, the finite value of an element, the image under a map, and the least and greatest element of a finite set and of a list.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sorts built from types, batch KN}
+
+\begin{lemma}\label{sym2mk}
+Let $X$ be a set and let $x,y\in X$. Then the unordered pair of $x$ and $y$ equals the unordered pair of $y$ and $x$.
+\end{lemma}
+
+\begin{lemma}\label{sym2mem}
+Let $X$ be a set, let $x,y\in X$ and let $e$ be an unordered pair of elements of $X$. If $e$ equals the unordered pair of $x$ and $y$, then $x$ is an element of $e$.
+\end{lemma}
+
+\begin{lemma}\label{sym2isdiag}
+Let $X$ be a set and let $x\in X$. Then the unordered pair of $x$ and $x$ is degenerate.
+\end{lemma}
+
+\begin{lemma}\label{sym2diag}
+Let $X$ be a set and let $x\in X$. Then the diagonal pair of $x$ is degenerate.
+\end{lemma}
+
+\begin{lemma}\label{sym2diagset}
+Let $X$ be a set, let $x\in X$ and let $D$ be the diagonal pair set of $X$. Then the diagonal pair of $x$ lies in $D$.
+\end{lemma}
+
+\begin{lemma}\label{sym2map}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map, let $x,y\in X$ and let $e$ be an unordered pair of elements of $X$. If $e$ equals the unordered pair of $x$ and $y$, then the pair image of $e$ under $f$ equals the unordered pair of $f(x)$ and $f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{sym2fromrel}
+Let $X$ be a set, let $r$ be a relation on $X$ and let $x,y\in X$. If $r$ is symmetric and $r(x,y)$, then the unordered pair of $x$ and $y$ lies in the pair set of $r$.
+\end{lemma}
+
+\begin{lemma}\label{sym2torel}
+Let $X$ be a set, let $A$ be a set of unordered pairs of elements of $X$ and let $x,y\in X$. If $x$ is linked to $y$ in $A$, then $y$ is linked to $x$ in $A$.
+\end{lemma}
+
+\begin{lemma}\label{sym2tofinset}
+Let $X$ be a set, let $e$ be an unordered pair of elements of $X$ and let $x\in X$. If $x$ is an element of $e$, then $x$ lies in the member set of $e$.
+\end{lemma}
+
+\begin{lemma}\label{sym2sup}
+Let $L$ be a lattice, let $x,y\in L$ and let $e$ be an unordered pair of elements of $L$. If $e$ equals the unordered pair of $x$ and $y$, then the join of the members of $e$ equals the join of $x$ and $y$.
+\end{lemma}
+
+\begin{lemma}\label{sym2inf}
+Let $L$ be a lattice, let $x,y\in L$ and let $e$ be an unordered pair of elements of $L$. If $e$ equals the unordered pair of $x$ and $y$, then the meet of the members of $e$ equals the meet of $x$ and $y$.
+\end{lemma}
+
+\begin{lemma}\label{sym2mul}
+Let $L$ be a commutative monoid, let $x,y\in L$ and let $e$ be an unordered pair of elements of $L$. If $e$ equals the unordered pair of $x$ and $y$, then the product of the members of $e$ equals $xy$.
+\end{lemma}
+
+\begin{lemma}\label{sym2add}
+Let $L$ be an additive commutative monoid, let $x,y\in L$ and let $e$ be an unordered pair of elements of $L$. If $e$ equals the unordered pair of $x$ and $y$, then the sum of the members of $e$ equals $x+y$.
+\end{lemma}
+
+\begin{lemma}\label{sym2tomultiset}
+Let $X$ be a set and let $e$ be an unordered pair of elements of $X$. Then the cardinality of the member multiset of $e$ equals $2$.
+\end{lemma}
+
+\begin{lemma}\label{setsym2}
+Let $X$ be a set, let $A$ be a subset of $X$ and let $x,y\in A$. Then the unordered pair of $x$ and $y$ lies in the symmetric square of $A$.
+\end{lemma}
+
+\begin{lemma}\label{listsym2}
+Let $X$ be a set, let $l$ be a list of elements of $X$ and let $a$ be the length of $l$. Then the length of the pair list of $l$ equals $\binom{a+1}{2}$.
+\end{lemma}
+
+\begin{lemma}\label{multisetsym2}
+Let $X$ be a set, let $s$ be a multiset of elements of $X$ and let $a$ be the cardinality of $s$. Then the cardinality of the pair multiset of $s$ equals $\binom{a+1}{2}$.
+\end{lemma}
+
+\begin{lemma}\label{polarsym2}
+Let $V$ and $W$ be additive abelian groups, let $f\colon V\to W$ be a map and let $x,y\in V$. Then the polar form of $f$ at the unordered pair of $x$ and $y$ equals the polar form of $f$ at $x$ and $y$.
+\end{lemma}
+
+\end{document}

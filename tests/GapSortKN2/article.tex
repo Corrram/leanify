@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-09) said through sorts built from a type of the article: unordered pairs (Mathlib `Sym2`) with their elements, diagonal, image under a map, the pairs of a symmetric relation, the symmetric square of a set, list and multiset, the polar form of a map, and the edges of a simple graph (edge set, deleting edges, incidence set, the graph of a set of pairs, bridges); a type with a top or a bottom adjoined (`WithTop`, `WithBot`) with its order, the finite value of an element, the image under a map, and the least and greatest element of a finite set and of a list.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sorts built from types, batch KN}
+
+\begin{lemma}\label{edgeset}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $x,y\in V$. If the unordered pair of $x$ and $y$ lies in the edge set of $G$, then $x\ne y$.
+\end{lemma}
+
+\begin{lemma}\label{deleteedges}
+Let $V$ be a set, let $G$ be a simple graph on $V$, let $A$ be a set of unordered pairs of elements of $V$ and let $e$ be an unordered pair of elements of $V$. If $e$ lies in the edge set of the graph obtained from $G$ by deleting the edges in $A$, then $e$ lies in the edge set of $G$.
+\end{lemma}
+
+\begin{lemma}\label{incidenceset}
+Let $V$ be a set, let $G$ be a simple graph on $V$, let $v\in V$ and let $e$ be an unordered pair of elements of $V$. If $e$ lies in the incidence set of $v$ in $G$, then $e$ lies in the edge set of $G$.
+\end{lemma}
+
+\begin{lemma}\label{fromedgeset}
+Let $V$ be a set, let $A$ be a set of unordered pairs of elements of $V$ and let $e$ be an unordered pair of elements of $V$. If $e$ lies in the edge set of the simple graph with the edges in $A$, then $e$ lies in $A$.
+\end{lemma}
+
+\begin{lemma}\label{isbridge}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $e$ be an unordered pair of elements of $V$. If $e$ is a bridge of $G$, then $e$ is not degenerate.
+\end{lemma}
+
+\begin{lemma}\label{withtopsome}
+Let $X$ be a preordered set and let $x,y\in X$. If $x\le y$, then the top-extended copy of $x$ is at most the top-extended copy of $y$.
+\end{lemma}
+
+\begin{lemma}\label{withtoptop}
+Let $X$ be a preordered set and let $x\in X$. Then the top-extended copy of $x$ is less than the adjoined top of $X$.
+\end{lemma}
+
+\begin{lemma}\label{withbotsome}
+Let $X$ be a preordered set and let $x,y\in X$. If $x<y$, then the bottom-extended copy of $x$ is less than the bottom-extended copy of $y$.
+\end{lemma}
+
+\begin{lemma}\label{withbotbot}
+Let $X$ be a preordered set and let $a$ be a bottom-extended element of $X$. Then the adjoined bottom of $X$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{untopd}
+Let $X$ be a set, let $x,d\in X$ and let $a$ be a top-extended element of $X$. If $a$ equals the top-extended copy of $x$, then the finite part of $a$ with default $d$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{unbotd}
+Let $X$ be a set, let $d\in X$ and let $a$ be a bottom-extended element of $X$. If $a$ equals the adjoined bottom of $X$, then the finite part of $a$ with default $d$ equals $d$.
+\end{lemma}
+
+\begin{lemma}\label{withtopmap}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map, let $x\in X$ and let $a$ be a top-extended element of $X$. If $a$ equals the top-extended copy of $x$, then the top-extended image of $a$ under $f$ equals the top-extended copy of $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{withbotmap}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $a$ be a bottom-extended element of $X$. If $a$ equals the adjoined bottom of $X$, then the bottom-extended image of $a$ under $f$ equals the adjoined bottom of $Y$.
+\end{lemma}
+
+\begin{lemma}\label{finsetmax}
+Let $X$ be a totally ordered set, let $A$ be a finite subset of $X$ and let $x\in A$. Then the bottom-extended copy of $x$ is at most the bottom-extended maximum of $A$.
+\end{lemma}
+
+\begin{lemma}\label{finsetmin}
+Let $X$ be a totally ordered set, let $A$ be a finite subset of $X$ and let $x\in A$. Then the top-extended minimum of $A$ is at most the top-extended copy of $x$.
+\end{lemma}
+
+\begin{lemma}\label{listmaximum}
+Let $X$ be a totally ordered set, let $l$ be a list of elements of $X$ and let $x\in X$. If $x$ is an entry of $l$, then the bottom-extended copy of $x$ is at most the bottom-extended maximum of the entries of $l$.
+\end{lemma}
+
+\begin{lemma}\label{listminimum}
+Let $X$ be a totally ordered set, let $l$ be a list of elements of $X$ and let $x\in X$. If $x$ is an entry of $l$, then the top-extended minimum of the entries of $l$ is at most the top-extended copy of $x$.
+\end{lemma}
+
+\end{document}

@@ -2727,6 +2727,18 @@ name = "GapCatVZ8"
 srcDir = "tests"
 globs = ["GapCatVZ8.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch KN.
+name = "GapSortKN1"
+srcDir = "tests"
+globs = ["GapSortKN1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch KN.
+name = "GapSortKN2"
+srcDir = "tests"
+globs = ["GapSortKN2.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

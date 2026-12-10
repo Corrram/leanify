@@ -5343,7 +5343,10 @@ def classes : List TyCon := [
   { name := w!"multiset", lean := w!"Multiset" },  -- K0 + 149
   { name := w!"power series", lean := w!"PowerSeries", needs := [10] },  -- K0 + 150
   { name := w!"cochain complex", lean := w!"Leanify.Types.UCochainComplexOf", needs := [SegA4.K0 + 3, SegA4.K0 + 5] },  -- K0 + 151
-  { name := w!"commutative semigroup", lean := w!"CommSemigroup", gives := [79, SegB1.K0 + 0], carried := [.mul] }  -- K0 + 152
+  { name := w!"commutative semigroup", lean := w!"CommSemigroup", gives := [79, SegB1.K0 + 0], carried := [.mul] },  -- K0 + 152
+  { name := w!"unordered pair", lean := w!"Sym2" },  -- K0 + 153
+  { name := w!"type with a top adjoined", lean := w!"WithTop" },  -- K0 + 154
+  { name := w!"type with a bottom adjoined", lean := w!"WithBot" }  -- K0 + 155
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7366,8 +7369,48 @@ def table22 : List (Ty × Codes × Codes × List Ty) := [
   (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{ConcSurjective}", w!"Leanify.Types.VZConcSurjectiveOf", [cls (SegA4.K0 + 3) (P), cls (K0 + 24) (P)]),  -- C0 + 1981
   (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{ConcBijective}", w!"Leanify.Types.VZConcBijectiveOf", [cls (SegA4.K0 + 3) (P), cls (K0 + 24) (P)]),  -- C0 + 1982
   (SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), w!"\\operatorname{FinPresMorphisms}", w!"Leanify.Types.VZFinPresMorphismsOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1983
-  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableUnderInfiniteComposition}", w!"Leanify.Types.VZStableUnderInfiniteCompositionOf", [cls (SegA4.K0 + 3) (P)])]  -- C0 + 1984
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22
+  ((cls (SegA4.K0 + 4) (P) ⟶ .prop) ⟶ .prop, w!"\\operatorname{StableUnderInfiniteComposition}", w!"Leanify.Types.VZStableUnderInfiniteCompositionOf", [cls (SegA4.K0 + 3) (P)]),  -- C0 + 1984
+  ((cls (K0 + 153) (P)) ⟶ P ⟶ .prop, w!"\\operatorname{Sym2.Mem}", w!"Leanify.Types.KNSym2MemOf", []),  -- C0 + 1985
+  (P ⟶ P ⟶ (cls (K0 + 153) (P)), w!"\\operatorname{Sym2.mk}", w!"Leanify.Types.KNSym2MkOf", []),  -- C0 + 1986
+  ((cls (K0 + 153) (P)) ⟶ .prop, w!"\\operatorname{Sym2.IsDiag}", w!"Leanify.Types.KNSym2IsDiagOf", []),  -- C0 + 1987
+  (P ⟶ (cls (K0 + 153) (P)), w!"\\operatorname{Sym2.diag}", w!"Leanify.Types.KNSym2DiagOf", []),  -- C0 + 1988
+  (SP ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), w!"\\operatorname{Sym2.diagSet}", w!"Leanify.Types.KNSym2DiagSetOf", []),  -- C0 + 1989
+  ((cls (K0 + 153) (P)) ⟶ PQ ⟶ (cls (K0 + 153) (Q)), w!"\\operatorname{Sym2.map}", w!"Leanify.Types.KNSym2MapOf", []),  -- C0 + 1990
+  (RP ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), w!"\\operatorname{Sym2.fromRel}", w!"Leanify.Types.KNSym2FromRelOf", []),  -- C0 + 1991
+  (P ⟶ P ⟶ ((cls (K0 + 153) (P)) ⟶ .prop) ⟶ .prop, w!"\\operatorname{Sym2.ToRel}", w!"Leanify.Types.KNSym2ToRelOf", []),  -- C0 + 1992
+  ((cls (K0 + 153) (P)) ⟶ SP, w!"\\operatorname{Sym2.toFinset}", w!"Leanify.Types.KNSym2ToFinsetOf", [])]  -- C0 + 1993
+def table23 : List (Ty × Codes × Codes × List Ty) := [
+  ((cls (K0 + 153) (P)) ⟶ P, w!"\\operatorname{Sym2.sup}", w!"Leanify.Types.KNSym2SupOf", [cls 81]),  -- C0 + 1994
+  ((cls (K0 + 153) (P)) ⟶ P, w!"\\operatorname{Sym2.inf}", w!"Leanify.Types.KNSym2InfOf", [cls 81]),  -- C0 + 1995
+  ((cls (K0 + 153) (P)) ⟶ P, w!"\\operatorname{Sym2.mul}", w!"Leanify.Types.KNSym2MulOf", [cls 80]),  -- C0 + 1996
+  ((cls (K0 + 153) (P)) ⟶ P, w!"\\operatorname{Sym2.add}", w!"Leanify.Types.KNSym2AddOf", [cls 169]),  -- C0 + 1997
+  ((cls (K0 + 153) (P)) ⟶ (cls (K0 + 149) (P)), w!"\\operatorname{Sym2.toMultiset}", w!"Leanify.Types.KNSym2ToMultisetOf", []),  -- C0 + 1998
+  (SP ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), w!"\\operatorname{Set.sym2}", w!"Leanify.Types.KNSetSym2Of", []),  -- C0 + 1999
+  ((cls (K0 + 148) (P)) ⟶ (cls (K0 + 148) ((cls (K0 + 153) (P)))), w!"\\operatorname{List.sym2}", w!"Leanify.Types.KNListSym2Of", []),  -- C0 + 2000
+  ((cls (K0 + 149) (P)) ⟶ (cls (K0 + 149) ((cls (K0 + 153) (P)))), w!"\\operatorname{Multiset.sym2}", w!"Leanify.Types.KNMultisetSym2Of", []),  -- C0 + 2001
+  (PQ ⟶ (cls (K0 + 153) (P)) ⟶ Q, w!"\\operatorname{QuadraticMap.polarSym2}", w!"Leanify.Types.KNPolarSym2Of", [cls 24, cls 24 Q]),  -- C0 + 2002
+  (GR ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), w!"\\operatorname{SimpleGraph.edgeSet}", w!"Leanify.Types.KNEdgeSetOf", []),  -- C0 + 2003
+  (GR ⟶ ((cls (K0 + 153) (P)) ⟶ .prop) ⟶ GR, w!"\\operatorname{SimpleGraph.deleteEdges}", w!"Leanify.Types.KNDeleteEdgesOf", []),  -- C0 + 2004
+  (P ⟶ GR ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), w!"\\operatorname{SimpleGraph.incidenceSet}", w!"Leanify.Types.KNIncidenceSetOf", []),  -- C0 + 2005
+  (((cls (K0 + 153) (P)) ⟶ .prop) ⟶ GR, w!"\\operatorname{SimpleGraph.fromEdgeSet}", w!"Leanify.Types.KNFromEdgeSetOf", []),  -- C0 + 2006
+  ((cls (K0 + 153) (P)) ⟶ GR ⟶ .prop, w!"\\operatorname{SimpleGraph.IsBridge}", w!"Leanify.Types.KNIsBridgeOf", []),  -- C0 + 2007
+  (P ⟶ (cls (K0 + 154) (P)), w!"\\operatorname{WithTop.some}", w!"Leanify.Types.KNWithTopSomeOf", []),  -- C0 + 2008
+  (SP ⟶ (cls (K0 + 154) (P)), w!"\\operatorname{WithTop.top}", w!"Leanify.Types.KNWithTopTopOf", []),  -- C0 + 2009
+  ((cls (K0 + 154) (P)) ⟶ (cls (K0 + 154) (P)) ⟶ .prop, w!"#1\\le #2", w!"Leanify.Types.KNWithTopLeOf", [cls 32]),  -- C0 + 2010
+  ((cls (K0 + 154) (P)) ⟶ (cls (K0 + 154) (P)) ⟶ .prop, w!"#1<#2", w!"Leanify.Types.KNWithTopLtOf", [cls 32]),  -- C0 + 2011
+  ((cls (K0 + 154) (P)) ⟶ P ⟶ P, w!"\\operatorname{WithTop.untopD}", w!"Leanify.Types.KNWithTopDefaultOf", []),  -- C0 + 2012
+  ((cls (K0 + 154) (P)) ⟶ PQ ⟶ (cls (K0 + 154) (Q)), w!"\\operatorname{WithTop.map}", w!"Leanify.Types.KNWithTopMapOf", []),  -- C0 + 2013
+  (SP ⟶ (cls (K0 + 154) (P)), w!"\\operatorname{Finset.min}", w!"Leanify.Types.KNFinsetMinOf", [cls 34]),  -- C0 + 2014
+  ((cls (K0 + 148) (P)) ⟶ (cls (K0 + 154) (P)), w!"\\operatorname{List.minimum}", w!"Leanify.Types.KNListMinimumOf", [cls 34]),  -- C0 + 2015
+  (P ⟶ (cls (K0 + 155) (P)), w!"\\operatorname{WithBot.some}", w!"Leanify.Types.KNWithBotSomeOf", []),  -- C0 + 2016
+  (SP ⟶ (cls (K0 + 155) (P)), w!"\\operatorname{WithBot.bottom}", w!"Leanify.Types.KNWithBotBotOf", []),  -- C0 + 2017
+  ((cls (K0 + 155) (P)) ⟶ (cls (K0 + 155) (P)) ⟶ .prop, w!"#1\\le #2", w!"Leanify.Types.KNWithBotLeOf", [cls 32]),  -- C0 + 2018
+  ((cls (K0 + 155) (P)) ⟶ (cls (K0 + 155) (P)) ⟶ .prop, w!"#1<#2", w!"Leanify.Types.KNWithBotLtOf", [cls 32]),  -- C0 + 2019
+  ((cls (K0 + 155) (P)) ⟶ P ⟶ P, w!"\\operatorname{WithBot.unbotD}", w!"Leanify.Types.KNWithBotDefaultOf", []),  -- C0 + 2020
+  ((cls (K0 + 155) (P)) ⟶ PQ ⟶ (cls (K0 + 155) (Q)), w!"\\operatorname{WithBot.map}", w!"Leanify.Types.KNWithBotMapOf", []),  -- C0 + 2021
+  (SP ⟶ (cls (K0 + 155) (P)), w!"\\operatorname{Finset.max}", w!"Leanify.Types.KNFinsetMaxOf", [cls 34]),  -- C0 + 2022
+  ((cls (K0 + 148) (P)) ⟶ (cls (K0 + 155) (P)), w!"\\operatorname{List.maximum}", w!"Leanify.Types.KNListMaximumOf", [cls 34])]  -- C0 + 2023
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -7600,7 +7643,8 @@ def indexed : List Nat := [
   C0 + 1934,
   C0 + 1935,
   C0 + 1936,
-  C0 + 1955]
+  C0 + 1955
+]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
 -- `Elab.inducedOnProduct`), each with the theorem of the model that says it of Lean's product
@@ -8050,6 +8094,22 @@ def nounsWZ31 : List Noun := [
     doc := "of a map `q` from a module `M` over a commutative ring `R` to `R`: `q(a x) = a² q(x)` for all `a`, `x`, and `(x, y) ↦ q(x + y) - q(x) - q(y)` is bilinear (Mathlib `QuadraticForm R M`, the bundled form with these values)" },
   { sing := phrase!"real quadratic form", plural := phrase!"real quadratic forms", ty := (P ⟶ .real), pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 1931) [P])) f,
     doc := "of a real map `q` on a real vector space `V`: `q(a x) = a² q(x)` for all real `a` and all `x`, and `(x, y) ↦ q(x + y) - q(x) - q(y)` is bilinear (Mathlib `QuadraticForm ℝ V`, the bundled form with these values)" }]
+def nounsKN11 : List Noun := [
+  { sing := phrase!"unordered pair of elements", plural := phrase!"unordered pairs of elements", ty := (cls (K0 + 153) (P)), pred := close (lamT (cls (K0 + 153) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls (K0 + 153) (P)) (fun _ => tt) fun e => allT P fun x => imp (app2 (lift (.constAt (C0 + 1985) [P])) e x) (app a x)),
+    doc := "an unordered pair `s(x, y)` of elements of a type, possibly equal: `Let $e$ be an unordered pair of elements of $X$` (Mathlib `Sym2 X`, with `s(x, y) = s(y, x)`)" },
+  { sing := phrase!"element", plural := phrase!"elements", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of", w!"in"], (cls (K0 + 153) (P)), close <| lamT (cls (K0 + 153) (P)) (fun _ => tt) fun e => lamT P (fun _ => tt) fun x => app2 (lift (.constAt (C0 + 1985) [P])) e x),
+    doc := "of an unordered pair: one of its one or two elements, `$x$ is an element of $e$` (Mathlib `x ∈ e`, `Sym2.Mem`)" },
+  { sing := phrase!"bridge", plural := phrase!"bridges", ty := (cls (K0 + 153) (P)), pred := close (lamT (cls (K0 + 153) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], GR, close <| lamT GR (fun _ => tt) fun g => lamT (cls (K0 + 153) (P)) (fun _ => tt) fun e => app2 (lift (.constAt (C0 + 2007) [P])) e g),
+    doc := "of a simple graph: an unordered pair `s(u, v)` such that no walk joins `u` and `v` in the graph without it; an edge of the graph that is a bridge is one whose deletion disconnects its ends (Mathlib `SimpleGraph.IsBridge`, which holds also of two vertices in different components)" },
+  { sing := phrase!"top-extended element", plural := phrase!"top-extended elements", ty := (cls (K0 + 154) (P)), pred := close (lamT (cls (K0 + 154) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls (K0 + 154) (P)) (fun _ => tt) fun e => allT P fun x => imp (eq e (app (lift (.constAt (C0 + 2008) [P])) x)) (app a x)),
+    doc := "an element of a type `X` or the new top element `⊤` adjoined to it: `Let $a$ be a top-extended element of $X$`, a value that may be infinite (Mathlib `WithTop X`, an order with a greatest element added)" },
+  { sing := phrase!"bottom-extended element", plural := phrase!"bottom-extended elements", ty := (cls (K0 + 155) (P)), pred := close (lamT (cls (K0 + 155) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls (K0 + 155) (P)) (fun _ => tt) fun e => allT P fun x => imp (eq e (app (lift (.constAt (C0 + 2016) [P])) x)) (app a x)),
+    doc := "an element of a type `X` or the new bottom element `⊥` adjoined to it: `Let $a$ be a bottom-extended element of $X$`, a value that may be infinite (Mathlib `WithBot X`, an order with a least element added)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -8192,7 +8252,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -9533,6 +9593,13 @@ def modsVZ31 : List Modifier := [
   { phrase := phrase!"stable under infinite compositions", prenominal := false, ty := (cls (SegA4.K0 + 4) (P) ⟶ .prop),
     pred := close <| lamT ((cls (SegA4.K0 + 4) (P) ⟶ .prop)) (fun _ => tt) fun w => app (lift (.constAt (C0 + 1984) [P])) w,
     doc := "of a class of morphisms of a category: for every sequence `X₀ ⟶ X₁ ⟶ X₂ ⟶ …` of morphisms of the class, indexed by the natural numbers, the morphism from `X₀` to a colimit of the sequence is in it (Mathlib `CategoryTheory.MorphismProperty.IsStableUnderInfiniteComposition`)" }]
+def modsKN11 : List Modifier := [
+  { phrase := phrase!"degenerate", prenominal := true, ty := (cls (K0 + 153) (P)),
+    pred := close <| lamT (cls (K0 + 153) (P)) (fun _ => tt) fun e => app (lift (.constAt (C0 + 1987) [P])) e,
+    doc := "of an unordered pair: its two elements are equal, `s(x, x)` (Mathlib `Sym2.IsDiag`)" },
+  { phrase := phrase!"linked to $v$ in $v$", prenominal := false, ty := P,
+    pred := close <| lamT P (fun _ => tt) fun y => lamT ((cls (K0 + 153) (P)) ⟶ .prop) (fun _ => tt) fun s => lamT P (fun _ => tt) fun x => app (app2 (lift (.constAt (C0 + 1992) [P])) x y) s,
+    doc := "of two elements and a set of unordered pairs: the unordered pair of the two lies in the set (Mathlib `Sym2.ToRel`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10697,7 +10764,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -11742,6 +11809,76 @@ def notionsVZ31 : List Notion := [
     doc := "of a concrete category (named as the set of its objects): the morphisms whose underlying function is bijective (Mathlib `CategoryTheory.MorphismProperty.bijective C`)" },
   { name := phrase!"class of finitely presentable morphisms of $v$", ty := SP ⟶ (cls (SegA4.K0 + 4) (P) ⟶ .prop), value := close <| lamT (SP) (fun _ => tt) fun s => app (lift (.constAt (C0 + 1983) [P])) s,
     doc := "of a category (named as the set of its objects): the morphisms `f : X ⟶ Y` that are finitely presentable as objects of the category of objects under `X` (morphisms from them commute with filtered colimits indexed by a small category) (Mathlib `CategoryTheory.MorphismProperty.isFinitelyPresentable C`, at universe 0)" }]
+def notionsKN11 : List Notion := [
+  { name := phrase!"unordered pair of $v$ and $v$", ty := P ⟶ P ⟶ (cls (K0 + 153) (P)), value := .constAt (C0 + 1986) [P],
+    doc := "of two elements `x`, `y`: the unordered pair of the two, equal to that of `y` and `x` (Mathlib `s(x, y)`, `Sym2.mk`)" },
+  { name := phrase!"diagonal pair of $v$", ty := P ⟶ (cls (K0 + 153) (P)), value := .constAt (C0 + 1988) [P],
+    doc := "of an element `x`: the unordered pair `s(x, x)` (Mathlib `Sym2.diag`)" },
+  { name := phrase!"diagonal pair set of $v$", ty := SP ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), value := .constAt (C0 + 1989) [P],
+    doc := "of a type, named as the set of all its elements: the set of the degenerate unordered pairs `s(x, x)` (Mathlib `Sym2.diagSet`)" },
+  { name := phrase!"pair image of $v$ under $v$", ty := (cls (K0 + 153) (P)) ⟶ PQ ⟶ (cls (K0 + 153) (Q)), value := .constAt (C0 + 1990) [P, Q],
+    doc := "of an unordered pair `s(x, y)` and a map `f`: the unordered pair `s(f(x), f(y))` (Mathlib `Sym2.map`)" },
+  { name := phrase!"pair set of $v$", ty := RP ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), value := .constAt (C0 + 1991) [P],
+    doms := [some (close <| lamT RP (fun _ => tt) fun r => allT P fun x => allT P fun y => imp (app2 r x y) (app2 r y x))],
+    doc := "of a symmetric relation `r`: the set of the unordered pairs `s(x, y)` with `x r y` (Mathlib `Sym2.fromRel`); defined where the relation is symmetric" },
+  { name := phrase!"member set of $v$", ty := (cls (K0 + 153) (P)) ⟶ SP, value := .constAt (C0 + 1993) [P],
+    doc := "of an unordered pair: the finite set of its elements, one or two (Mathlib `Sym2.toFinset`, as a set)" },
+  { name := phrase!"join of the members of $v$", ty := (cls (K0 + 153) (P)) ⟶ P, value := .constAt (C0 + 1994) [P],
+    doc := "of an unordered pair in a lattice: `x ⊔ y` for `s(x, y)` (Mathlib `Sym2.sup`)" },
+  { name := phrase!"meet of the members of $v$", ty := (cls (K0 + 153) (P)) ⟶ P, value := .constAt (C0 + 1995) [P],
+    doc := "of an unordered pair in a lattice: `x ⊓ y` for `s(x, y)` (Mathlib `Sym2.inf`)" },
+  { name := phrase!"product of the members of $v$", ty := (cls (K0 + 153) (P)) ⟶ P, value := .constAt (C0 + 1996) [P],
+    doc := "of an unordered pair in a commutative monoid: `x y` for `s(x, y)` (Mathlib `Sym2.mul`)" },
+  { name := phrase!"sum of the members of $v$", ty := (cls (K0 + 153) (P)) ⟶ P, value := .constAt (C0 + 1997) [P],
+    doc := "of an unordered pair in an additive commutative monoid: `x + y` for `s(x, y)` (Mathlib `Sym2.add`)" },
+  { name := phrase!"member multiset of $v$", ty := (cls (K0 + 153) (P)) ⟶ (cls (K0 + 149) (P)), value := .constAt (C0 + 1998) [P],
+    doc := "of an unordered pair `s(x, y)`: the multiset of `x` and `y`, with `x` twice where they are equal (Mathlib `Sym2.toMultiset`)" },
+  { name := phrase!"symmetric square of $v$", ty := SP ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), value := .constAt (C0 + 1999) [P],
+    doc := "of a set `A`: the set of the unordered pairs both of whose elements lie in `A` (Mathlib `Set.sym2`; of a finite set, its `Finset.sym2`)" },
+  { name := phrase!"length of $v$", ty := (cls (K0 + 148) ((cls (K0 + 153) (P)))) ⟶ .real, value := .constAt (C0 + 1199) [(cls (K0 + 153) (P))],
+    doc := "of a list of unordered pairs: the number of its entries (Lean `List.length`)" },
+  { name := phrase!"cardinality of $v$", ty := (cls (K0 + 149) ((cls (K0 + 153) (P)))) ⟶ .real, value := .constAt (C0 + 1236) [(cls (K0 + 153) (P))],
+    doc := "of a multiset of unordered pairs: the number of its elements, counted with multiplicity (Mathlib `Multiset.card`)" },
+  { name := phrase!"pair list of $v$", ty := (cls (K0 + 148) (P)) ⟶ (cls (K0 + 148) ((cls (K0 + 153) (P)))), value := .constAt (C0 + 2000) [P],
+    doc := "of a list `l`: the list of the unordered pairs `s(l_i, l_j)` for `i ≤ j` (Mathlib `List.sym2`)" },
+  { name := phrase!"pair multiset of $v$", ty := (cls (K0 + 149) (P)) ⟶ (cls (K0 + 149) ((cls (K0 + 153) (P)))), value := .constAt (C0 + 2001) [P],
+    doc := "of a multiset: the multiset of the unordered pairs of its elements, as `List.sym2` of a list of them (Mathlib `Multiset.sym2`)" },
+  { name := phrase!"polar form of $v$ at $v$", ty := PQ ⟶ (cls (K0 + 153) (P)) ⟶ Q, value := .constAt (C0 + 2002) [P, Q],
+    doc := "of a map `f` between additive abelian groups and an unordered pair `s(x, y)`: `f(x + y) - f(x) - f(y)`, symmetric in `x` and `y` (Mathlib `QuadraticMap.polarSym2`)" },
+  { name := phrase!"edge set of $v$", ty := GR ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), value := .constAt (C0 + 2003) [P],
+    doc := "of a simple graph: the set of the unordered pairs of adjacent vertices (Mathlib `SimpleGraph.edgeSet`; of a finite graph, its `edgeFinset`)" },
+  { name := phrase!"graph obtained from $v$ by deleting the edges in $v$", ty := GR ⟶ ((cls (K0 + 153) (P)) ⟶ .prop) ⟶ GR, value := .constAt (C0 + 2004) [P],
+    doc := "of a simple graph and a set of unordered pairs: the simple graph with the edges of the graph that are not in the set (Mathlib `SimpleGraph.deleteEdges`)" },
+  { name := phrase!"incidence set of $v$ in $v$", ty := P ⟶ GR ⟶ ((cls (K0 + 153) (P)) ⟶ .prop), value := .constAt (C0 + 2005) [P],
+    doc := "of a vertex and a simple graph: the edges of the graph of which the vertex is an element (Mathlib `SimpleGraph.incidenceSet`; of a locally finite graph, its `incidenceFinset`)" },
+  { name := phrase!"simple graph with the edges in $v$", ty := ((cls (K0 + 153) (P)) ⟶ .prop) ⟶ GR, value := .constAt (C0 + 2006) [P],
+    doc := "of a set of unordered pairs: the simple graph whose edges are its pairs of two different elements (Mathlib `SimpleGraph.fromEdgeSet`)" },
+  { name := phrase!"top-extended copy of $v$", ty := P ⟶ (cls (K0 + 154) (P)), value := .constAt (C0 + 2008) [P],
+    doc := "of an element `x` of `X`: `x` as an element of `X` with a top adjoined (Mathlib `WithTop.some x`, `↑x`)" },
+  { name := phrase!"adjoined top of $v$", ty := SP ⟶ (cls (K0 + 154) (P)), value := .constAt (C0 + 2009) [P],
+    doc := "of a type `X`, named as the set of all its elements: the new top element `⊤` of `X` with a top adjoined (Mathlib `⊤ : WithTop X`)" },
+  { name := phrase!"finite part of $v$ with default $v$", ty := (cls (K0 + 154) (P)) ⟶ P ⟶ P, value := .constAt (C0 + 2012) [P],
+    doc := "of an element `a` of `X` with a top adjoined and an element `d` of `X`: `a` where it is an element of `X`, and `d` where it is `⊤` (Mathlib `WithTop.untopD d a`; with `d = 0`, `WithTop.untop₀`)" },
+  { name := phrase!"top-extended image of $v$ under $v$", ty := (cls (K0 + 154) (P)) ⟶ PQ ⟶ (cls (K0 + 154) (Q)), value := .constAt (C0 + 2013) [P, Q],
+    doc := "of an element of `X` with a top adjoined and a map `f` of `X` into `Y`: `f(x)` for an element `x` of `X`, and `⊤` for `⊤` (Mathlib `WithTop.map f`)" },
+  { name := phrase!"top-extended minimum of $v$", ty := SP ⟶ (cls (K0 + 154) (P)), value := .constAt (C0 + 2014) [P],
+    doms := [some (close <| lamT SP (fun _ => tt) fun s => k1 101 s)],
+    doc := "of a finite subset of a totally ordered set: its minimum, an element of the set, and `⊤` for the empty set (Mathlib `Finset.min`, in `WithTop`); defined for a finite set" },
+  { name := phrase!"top-extended minimum of the entries of $v$", ty := (cls (K0 + 148) (P)) ⟶ (cls (K0 + 154) (P)), value := .constAt (C0 + 2015) [P],
+    doc := "of a list of elements of a totally ordered set: its minimum entry, and `⊤` for the empty list (Mathlib `List.minimum`)" },
+  { name := phrase!"bottom-extended copy of $v$", ty := P ⟶ (cls (K0 + 155) (P)), value := .constAt (C0 + 2016) [P],
+    doc := "of an element `x` of `X`: `x` as an element of `X` with a bottom adjoined (Mathlib `WithBot.some x`, `↑x`)" },
+  { name := phrase!"adjoined bottom of $v$", ty := SP ⟶ (cls (K0 + 155) (P)), value := .constAt (C0 + 2017) [P],
+    doc := "of a type `X`, named as the set of all its elements: the new bottom element `⊥` of `X` with a bottom adjoined (Mathlib `⊥ : WithBot X`)" },
+  { name := phrase!"finite part of $v$ with default $v$", ty := (cls (K0 + 155) (P)) ⟶ P ⟶ P, value := .constAt (C0 + 2020) [P],
+    doc := "of an element `a` of `X` with a bottom adjoined and an element `d` of `X`: `a` where it is an element of `X`, and `d` where it is `⊥` (Mathlib `WithBot.unbotD d a`; with `d = 0`, `WithBot.unbot₀`)" },
+  { name := phrase!"bottom-extended image of $v$ under $v$", ty := (cls (K0 + 155) (P)) ⟶ PQ ⟶ (cls (K0 + 155) (Q)), value := .constAt (C0 + 2021) [P, Q],
+    doc := "of an element of `X` with a bottom adjoined and a map `f` of `X` into `Y`: `f(x)` for an element `x` of `X`, and `⊥` for `⊥` (Mathlib `WithBot.map f`)" },
+  { name := phrase!"bottom-extended maximum of $v$", ty := SP ⟶ (cls (K0 + 155) (P)), value := .constAt (C0 + 2022) [P],
+    doms := [some (close <| lamT SP (fun _ => tt) fun s => k1 101 s)],
+    doc := "of a finite subset of a totally ordered set: its maximum, an element of the set, and `⊥` for the empty set (Mathlib `Finset.max`, in `WithBot`); defined for a finite set" },
+  { name := phrase!"bottom-extended maximum of the entries of $v$", ty := (cls (K0 + 148) (P)) ⟶ (cls (K0 + 155) (P)), value := .constAt (C0 + 2023) [P],
+    doc := "of a list of elements of a totally ordered set: its maximum entry, and `⊥` for the empty list (Mathlib `List.maximum`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -12693,9 +12830,13 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11
 -- «SegA: notations»
 def methods : List Method := [
+      { ty := (cls (K0 + 154) (P)), op := .le, const := C0 + 2010, doc := "`a\\le b` of two elements of a preordered type with a top adjoined (Mathlib `WithTop`, where `⊤` is above every element)" },
+      { ty := (cls (K0 + 154) (P)), op := .lt, const := C0 + 2011, doc := "`a<b` (`a>b`) of two elements of a preordered type with a top adjoined" },
+      { ty := (cls (K0 + 155) (P)), op := .le, const := C0 + 2018, doc := "`a\\le b` of two elements of a preordered type with a bottom adjoined (Mathlib `WithBot`, where `⊥` is below every element)" },
+      { ty := (cls (K0 + 155) (P)), op := .lt, const := C0 + 2019, doc := "`a<b` (`a>b`) of two elements of a preordered type with a bottom adjoined" },
   { ty := cls (K0 + 149), op := .add, const := C0 + 1238, doc := "`s+t` of two multisets: the multiplicities add (Mathlib `s + t`)" },
   { ty := cls (K0 + 149), op := .sub, const := C0 + 1240, doc := "`s-t` of two multisets: the multiplicities subtract, down to `0` (Mathlib `s - t`)" },
   { ty := cls (K0 + 150), op := .add, const := C0 + 1276, doc := "`f+g` of two formal power series (Mathlib `f + g`)" },

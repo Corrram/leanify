@@ -615,6 +615,7 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Data.Sym.Sym2.Order
 import Mathlib.CategoryTheory.Monad.Monadicity
 import Mathlib.CategoryTheory.Monad.Comonadicity
 import Mathlib.CategoryTheory.Adjunction.AdjointFunctorTheorems
@@ -6235,6 +6236,45 @@ abbrev VZConcSurjectiveOf {C : Type} [Leanify.Types.SmallCategory C] [Leanify.Ty
 abbrev VZConcBijectiveOf {C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.bijective C)
 abbrev VZFinPresMorphismsOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.isFinitelyPresentable.{0} C)
 abbrev VZStableUnderInfiniteCompositionOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderInfiniteComposition
+abbrev KNSym2MemOf {α : Type} (e : Sym2 α) (x : α) : Prop := x ∈ e
+abbrev KNSym2MkOf {α : Type} (x y : α) : Sym2 α := s(x, y)
+abbrev KNSym2IsDiagOf {α : Type} (e : Sym2 α) : Prop := e.IsDiag
+abbrev KNSym2DiagOf {α : Type} (x : α) : Sym2 α := Sym2.diag x
+abbrev KNSym2DiagSetOf {α : Type} (_ : Set α) : Set (Sym2 α) := Sym2.diagSet
+abbrev KNSym2MapOf {α β : Type} (e : Sym2 α) (f : α → β) : Sym2 β := Sym2.map f e
+abbrev KNSym2FromRelOf {α : Type} (r : α → α → Prop) : Set (Sym2 α) := @dite _ (Std.Symm r) (Classical.propDecidable _) (fun h => Sym2.fromRel h) (fun _ => ∅)
+abbrev KNSym2ToRelOf {α : Type} (x y : α) (s : Set (Sym2 α)) : Prop := Sym2.ToRel s x y
+abbrev KNSym2ToFinsetOf {α : Type} (e : Sym2 α) : Set α := {x | x ∈ e}
+abbrev KNSym2SupOf {α : Type} [Lattice α] (e : Sym2 α) : α := Sym2.sup e
+abbrev KNSym2InfOf {α : Type} [Lattice α] (e : Sym2 α) : α := Sym2.inf e
+abbrev KNSym2MulOf {α : Type} [CommMonoid α] (e : Sym2 α) : α := Sym2.mul e
+abbrev KNSym2AddOf {α : Type} [AddCommMonoid α] (e : Sym2 α) : α := Sym2.add e
+abbrev KNSym2ToMultisetOf {α : Type} (e : Sym2 α) : Multiset α := e.toMultiset
+abbrev KNSetSym2Of {α : Type} (s : Set α) : Set (Sym2 α) := s.sym2
+abbrev KNListSym2Of {α : Type} (l : List α) : List (Sym2 α) := l.sym2
+abbrev KNMultisetSym2Of {α : Type} (m : Multiset α) : Multiset (Sym2 α) := m.sym2
+abbrev KNPolarSym2Of {α β : Type} [AddCommGroup α] [AddCommGroup β] (f : α → β) (e : Sym2 α) : β := QuadraticMap.polarSym2 f e
+abbrev KNEdgeSetOf {α : Type} (G : SimpleGraph α) : Set (Sym2 α) := G.edgeSet
+abbrev KNDeleteEdgesOf {α : Type} (G : SimpleGraph α) (s : Set (Sym2 α)) : SimpleGraph α := G.deleteEdges s
+abbrev KNIncidenceSetOf {α : Type} (v : α) (G : SimpleGraph α) : Set (Sym2 α) := G.incidenceSet v
+abbrev KNFromEdgeSetOf {α : Type} (s : Set (Sym2 α)) : SimpleGraph α := SimpleGraph.fromEdgeSet s
+abbrev KNIsBridgeOf {α : Type} (e : Sym2 α) (G : SimpleGraph α) : Prop := G.IsBridge e
+abbrev KNWithTopSomeOf {α : Type} (x : α) : WithTop α := (WithTop.some x)
+abbrev KNWithTopTopOf {α : Type} (_ : Set α) : WithTop α := ⊤
+abbrev KNWithTopLeOf {α : Type} [Preorder α] (a b : WithTop α) : Prop := a ≤ b
+abbrev KNWithTopLtOf {α : Type} [Preorder α] (a b : WithTop α) : Prop := a < b
+abbrev KNWithTopDefaultOf {α : Type} (e : WithTop α) (d : α) : α := WithTop.untopD d e
+abbrev KNWithTopMapOf {α β : Type} (e : WithTop α) (f : α → β) : WithTop β := WithTop.map f e
+noncomputable abbrev KNFinsetMinOf {α : Type} [LinearOrder α] (s : Set α) : WithTop α := @dite _ s.Finite (Classical.propDecidable _) (fun h => h.toFinset.min) (fun _ => ⊤)
+abbrev KNListMinimumOf {α : Type} [LinearOrder α] (l : List α) : WithTop α := l.minimum
+abbrev KNWithBotSomeOf {α : Type} (x : α) : WithBot α := (WithBot.some x)
+abbrev KNWithBotBotOf {α : Type} (_ : Set α) : WithBot α := ⊥
+abbrev KNWithBotLeOf {α : Type} [Preorder α] (a b : WithBot α) : Prop := a ≤ b
+abbrev KNWithBotLtOf {α : Type} [Preorder α] (a b : WithBot α) : Prop := a < b
+abbrev KNWithBotDefaultOf {α : Type} (e : WithBot α) (d : α) : α := WithBot.unbotD d e
+abbrev KNWithBotMapOf {α β : Type} (e : WithBot α) (f : α → β) : WithBot β := WithBot.map f e
+noncomputable abbrev KNFinsetMaxOf {α : Type} [LinearOrder α] (s : Set α) : WithBot α := @dite _ s.Finite (Classical.propDecidable _) (fun h => h.toFinset.max) (fun _ => ⊥)
+abbrev KNListMaximumOf {α : Type} [LinearOrder α] (l : List α) : WithBot α := l.maximum
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
