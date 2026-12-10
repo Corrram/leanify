@@ -2925,6 +2925,12 @@ name = "GapCatOX1"
 srcDir = "tests"
 globs = ["GapCatOX1.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Product categories and categories of functors, batch VY (1).
+name = "GapCatVY1"
+srcDir = "tests"
+globs = ["GapCatVY1.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

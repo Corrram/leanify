@@ -237,7 +237,7 @@ def modelsFile : List String :=
       let t := V.consts[i]!
       -- (a constant of an indexed sort, whose Lean meaning has the indices as arguments of
       -- its own: checked by the claims of its test article, not here)
-      if [w!"guard", w!"guard2", w!"indexed", w!"identity", w!"hom op", w!"hom unop", w!"hom first", w!"hom second", w!"hom pair"].contains (V.constIncl.getD i []) then
+      if [w!"guard", w!"guard2", w!"guard1", w!"indexed", w!"identity", w!"hom op", w!"hom unop", w!"hom first", w!"hom second", w!"hom pair", w!"nat prod"].contains (V.constIncl.getD i []) then
         (if named l then some s!"example := @{Codes.toString l}" else none)
       else if !(named l && ok t) then none
       -- (a constant written for every type: for all types, with the classes it needs)

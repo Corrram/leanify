@@ -7869,7 +7869,15 @@ def table27 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ cls (SegA4.K0 + 4) ((.par 2)) ⟶ (Q ⟶ .prop) ⟶ .prop, w!"\\operatorname{SubExistsDom}", w!"Leanify.Types.OXSubExistsDomOf", [cls 33 (P), cls 33 (Q), cls (SegA4.K0 + 3) ((.par 2)), clsOver (K0 + 176) ((.par 2)) (P), clsOver (K0 + 176) ((.par 2)) (Q), cls (SegA4.K0 + 30) ((.par 2))]),  -- C0 + 2455
   (P ⟶ cls (SegA4.K0 + 4) ((.par 2)) ⟶ (Q ⟶ .prop) ⟶ Q, w!"\\operatorname{SubExists}", w!"Leanify.Types.OXSubExistsOf", [cls 33 (P), cls 33 (Q), cls (SegA4.K0 + 3) ((.par 2)), clsOver (K0 + 176) ((.par 2)) (P), clsOver (K0 + 176) ((.par 2)) (Q), cls (SegA4.K0 + 30) ((.par 2))]),  -- C0 + 2456
   (P ⟶ cls (SegA4.K0 + 4) ((.par 2)) ⟶ (Q ⟶ .prop) ⟶ .prop, w!"\\operatorname{SubMapDom}", w!"Leanify.Types.OXSubMapDomOf", [cls 33 (P), cls 33 (Q), cls (SegA4.K0 + 3) ((.par 2)), clsOver (K0 + 176) ((.par 2)) (P), clsOver (K0 + 176) ((.par 2)) (Q)]),  -- C0 + 2457
-  (P ⟶ cls (SegA4.K0 + 4) ((.par 2)) ⟶ (Q ⟶ .prop) ⟶ Q, w!"\\operatorname{SubMap}", w!"Leanify.Types.OXSubMapOf", [cls 33 (P), cls 33 (Q), cls (SegA4.K0 + 3) ((.par 2)), clsOver (K0 + 176) ((.par 2)) (P), clsOver (K0 + 176) ((.par 2)) (Q)])]  -- C0 + 2458
+  (P ⟶ cls (SegA4.K0 + 4) ((.par 2)) ⟶ (Q ⟶ .prop) ⟶ Q, w!"\\operatorname{SubMap}", w!"Leanify.Types.OXSubMapOf", [cls 33 (P), cls 33 (Q), cls (SegA4.K0 + 3) ((.par 2)), clsOver (K0 + 176) ((.par 2)) (P), clsOver (K0 + 176) ((.par 2)) (Q)]),  -- C0 + 2458
+  ((.par 2) ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), w!"\\operatorname{sectL}", w!"Leanify.Types.VYSectLOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) ((.par 2))) (P)]),  -- C0 + 2459
+  (Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) (P)), w!"\\operatorname{sectR}", w!"Leanify.Types.VYSectROf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) ((.par 2))) (P)]),  -- C0 + 2460
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) ((.par 3))), w!"\\operatorname{swap}", w!"Leanify.Types.VYSwapOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) ((.par 2))) (P), .tapp (.tapp (.tapp (.tcon (K0 + 163)) ((.par 2))) (Q)) ((.par 3))]),  -- C0 + 2461
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) ((.par 3))), w!"\\operatorname{evaluationUncurried}", w!"Leanify.Types.VYEvalUncurriedOf", [.tapp (.tapp (.tapp (.tcon 133) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) ((.par 2))) (P), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 3))) ((.par 2))]),  -- C0 + 2462
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (Q)) ⟶ SP, w!"\\operatorname{preservesLimit}", w!"Leanify.Types.VYPreservesLimitClassOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2463
+  (SP ⟶ ((.par 3) ⟶ .prop) ⟶ SP, w!"\\operatorname{preservesLimitsOfShape}", w!"Leanify.Types.VYPreservesLimitsOfShapeClassOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2464
+  ((cls (SegA4.K0 + 4) ((.par 3)) ⟶ .prop) ⟶ (cls (SegA4.K0 + 4) (Q) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (P)) ⟶ .prop, w!"\\operatorname{IsInvertedBy₂}", w!"Leanify.Types.VYIsInvertedBy₂Of", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P)]),  -- C0 + 2465
+  (cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) ((.par 4)))) ⟶ cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) ((.par 5)))) ⟶ cls (SegA4.K0 + 4) ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))), w!"#1\\times #2", w!"Leanify.Types.VYNatProdOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), cls (SegA4.K0 + 3) ((.par 3)), cls (SegA4.K0 + 3) ((.par 4)), cls (SegA4.K0 + 3) ((.par 5)), .tapp (.tapp (.tapp (.tcon (K0 + 163)) ((.par 2))) ((.par 3))) (P), .tapp (.tapp (.tapp (.tcon (K0 + 163)) ((.par 4))) ((.par 5))) (Q)])]  -- C0 + 2466
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -8232,7 +8240,8 @@ def roles : List (Nat × Codes) := [
   (C0 + 2412, w!"over"),
   (C0 + 2413, w!"under"),
   (C0 + 2433, w!"built:Arr"),
-  (C0 + 2434, w!"built:Sub")
+  (C0 + 2434, w!"built:Sub"),
+  (C0 + 2466, w!"nat prod")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
@@ -10535,6 +10544,10 @@ def modsOX11 : List Modifier := [
   { phrase := phrase!"factors through $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (Q),
     pred := close <| lamT P (fun _ => tt) fun p => lamT (cls (SegA4.K0 + 4) (Q)) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 2448) [P, Q])) f) p,
     doc := "of a morphism `f : W → X` and a subobject `P` of `X`: `f` is the composite of a morphism into the underlying object of `P` and its inclusion (Mathlib `Subobject.Factors P f`)" }]
+def modsVY11 : List Modifier := [
+  { phrase := phrase!"inverting $v$ and $v$", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (P)),
+    pred := close <| lamT ((cls (SegA4.K0 + 4) ((.par 3)) ⟶ .prop)) (fun _ => tt) fun w => lamT ((cls (SegA4.K0 + 4) (Q) ⟶ .prop)) (fun _ => tt) fun v => lamT ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (P))) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2465) [P, Q, (.par 2), (.par 3)])) w) v) f,
+    doc := "of a functor of two variables `F : C₁ ⥤ Fun(C₂, E)` and classes of morphisms `W₁` of `C₁` and `W₂` of `C₂`: the functor of the pairs, `C₁ × C₂ ⥤ E`, takes each pair of a morphism of `W₁` and one of `W₂` to an isomorphism (Mathlib `CategoryTheory.MorphismProperty.IsInvertedBy₂`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -11699,7 +11712,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -13494,6 +13507,19 @@ def notionsOX11 : List Notion := [
   { name := phrase!"composite of the subobject $v$ with $v$ in $v$", ty := P ⟶ cls (SegA4.K0 + 4) ((.par 2)) ⟶ (Q ⟶ .prop) ⟶ Q, value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) ((.par 2))) (fun _ => tt) fun x1 => lamT ((Q ⟶ .prop)) (fun x2 => app (app (app (lift (.constAt (C0 + 2457) [P, Q, .par 2])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2458) [P, Q, .par 2])) x0) x1) x2,
     doms := [none, none, dom3 ((Q ⟶ .prop)) fun x0 x1 x2 => app (app (app (lift (.constAt (C0 + 2457) [P, Q, .par 2])) x0) x1) x2],
     doc := "of a subobject `P` of `X` and a monomorphism `f : X → Y` of a category, in the subobjects of `Y`: the subobject that the composite of its inclusion with `f` represents (Mathlib `(Subobject.map f).obj P`); defined where `f` is a monomorphism and the subobjects are those of its ends" }]
+def notionsVY11 : List Notion := [
+  { name := phrase!"left section functor at $v$ into $v$", ty := (.par 2) ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), value := close <| lamT ((.par 2)) (fun _ => tt) fun a => lamT (SP) (fun _ => tt) fun z => app (app (lift (.constAt (C0 + 2459) [P, Q, (.par 2)])) a) z,
+    doc := "of an object `Z` of a category `D`, into the product category `C × D`: the functor `C ⥤ C × D`, `X ↦ (X, Z)` (Mathlib `CategoryTheory.Prod.sectL`)" },
+  { name := phrase!"right section functor at $v$ into $v$", ty := Q ⟶ SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 2))) (P)), value := close <| lamT (Q) (fun _ => tt) fun a => lamT (SP) (fun _ => tt) fun z => app (app (lift (.constAt (C0 + 2460) [P, Q, (.par 2)])) a) z,
+    doc := "of an object `Z` of a category `C`, into the product category `C × D`: the functor `D ⥤ C × D`, `X ↦ (Z, X)` (Mathlib `CategoryTheory.Prod.sectR`)" },
+  { name := phrase!"swap functor of $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) ((.par 3))), value := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 2461) [P, Q, (.par 2), (.par 3)])) a,
+    doc := "of the product category `C × D` of two categories, into the product category `D × C`: the functor `C × D ⥤ D × C`, `(X, Y) ↦ (Y, X)` (Mathlib `CategoryTheory.Prod.swap`)" },
+  { name := phrase!"uncurried evaluation functor on $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) ((.par 3))), value := close <| lamT (SP) (fun _ => tt) fun a => app (lift (.constAt (C0 + 2462) [P, Q, (.par 2), (.par 3)])) a,
+    doc := "of the product category `C × Fun(C, D)` of a category `C` and the category of the functors from `C` to a category `D`: the functor `C × Fun(C, D) ⥤ D`, `(X, F) ↦ F(X)` (Mathlib `CategoryTheory.evaluationUncurried`)" },
+  { name := phrase!"class of functors in $v$ preserving the limit of $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (Q)) ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun a => lamT ((.tapp (.tapp (.tcon (K0 + 146)) ((.par 3))) (Q))) (fun _ => tt) fun z => app (app (lift (.constAt (C0 + 2463) [P, Q, (.par 2), (.par 3)])) a) z,
+    doc := "of the category `Fun(C, D)` of the functors between two categories and a diagram `K : J ⥤ C`: the functors that preserve the limit of `K` (Mathlib `CategoryTheory.ObjectProperty.preservesLimit`)" },
+  { name := phrase!"class of functors in $v$ preserving limits of shape $v$", ty := SP ⟶ ((.par 3) ⟶ .prop) ⟶ SP, value := close <| lamT (SP) (fun _ => tt) fun a => lamT (((.par 3) ⟶ .prop)) (fun _ => tt) fun z => app (app (lift (.constAt (C0 + 2464) [P, Q, (.par 2), (.par 3)])) a) z,
+    doc := "of the category `Fun(C, D)` of the functors between two categories and a category of indices `J`: the functors that preserve the limits of the diagrams of shape `J` (Mathlib `CategoryTheory.ObjectProperty.preservesLimitsOfShape`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -14445,7 +14471,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },

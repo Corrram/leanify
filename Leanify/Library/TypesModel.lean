@@ -615,6 +615,8 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits
+import Mathlib.CategoryTheory.Localization.Bifunctor
 import Mathlib.CategoryTheory.Subobject.Limits
 import Mathlib.CategoryTheory.Monoidal.Arrow
 import Mathlib.CategoryTheory.Subobject.Lattice
@@ -7359,6 +7361,24 @@ open Classical in
 noncomputable abbrev OXSubMapOf {S T C : Type} [PartialOrder S] [PartialOrder T] [Leanify.Types.SmallCategory C] [Leanify.Types.OXSubobjectOf C S] [Leanify.Types.OXSubobjectOf C T] {X Y : C} (x : S) (f : X ⟶ Y) (_ : Set T) : T :=
   if h : (Leanify.Types.OXSubobjectOf.base (C := C) (S := S)) = X ∧ (Leanify.Types.OXSubobjectOf.base (C := C) (S := T)) = Y ∧ CategoryTheory.Mono f then (Leanify.Types.OXSubobjectOf.iso (C := C) (S := T)).symm (Leanify.Types.OXSubCast h.2.1.symm ((haveI := h.2.2; (CategoryTheory.Subobject.map f)).obj (Leanify.Types.OXSubCast h.1 ((Leanify.Types.OXSubobjectOf.iso (C := C) (S := S)) x))))
   else (Leanify.Types.OXSubobjectOf.iso (C := C) (S := T)).symm ⊤
+abbrev VYSectLOf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] (Z : D) (_ : Set P) : UFunctorOf C P :=
+  CategoryTheory.Functor.comp (CategoryTheory.Prod.sectL C Z) (VZProdCatOf.ofProd (C := C) (D := D) (P := P))
+abbrev VYSectROf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] (Z : C) (_ : Set P) : UFunctorOf D P :=
+  CategoryTheory.Functor.comp (CategoryTheory.Prod.sectR Z D) (VZProdCatOf.ofProd (C := C) (D := D) (P := P))
+abbrev VYSwapOf {P C D S : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory S] [VZProdCatOf C D P] [VZProdCatOf D C S] (_ : Set P) : UFunctorOf P S :=
+  CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := D) (P := P)) (CategoryTheory.Functor.comp (CategoryTheory.Prod.swap C D) (VZProdCatOf.ofProd (C := D) (D := C) (P := S)))
+abbrev VYEvalUncurriedOf {P C O D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory D] [VZProdCatOf C O P] [VZFunctorCatOf C D O] (_ : Set P) : UFunctorOf P D :=
+  CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := O) (P := P)) (CategoryTheory.Functor.comp (CategoryTheory.Functor.prod (CategoryTheory.Functor.id C) (VZFunctorCatOf.toFun (D := C) (E := D) (O := O))) (CategoryTheory.evaluationUncurried C D))
+abbrev VYPreservesLimitClassOf {O C D J : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] [VZFunctorCatOf C D O] (_ : Set O) (K : UFunctorOf J C) : Set O :=
+  {X : O | CategoryTheory.ObjectProperty.preservesLimit K ((VZFunctorCatOf.toFun (D := C) (E := D) (O := O)).obj X)}
+abbrev VYPreservesLimitsOfShapeClassOf {O C D J : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] [VZFunctorCatOf C D O] (_ : Set O) (_ : Set J) : Set O :=
+  {X : O | CategoryTheory.ObjectProperty.preservesLimitsOfShape J ((VZFunctorCatOf.toFun (D := C) (E := D) (O := O)).obj X)}
+abbrev VYIsInvertedBy₂Of {O C D J : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] [VZFunctorCatOf C D O]
+    (W₁ : Set (ArrowsOf J)) (W₂ : Set (ArrowsOf C)) (F : UFunctorOf J O) : Prop :=
+  CategoryTheory.MorphismProperty.IsInvertedBy₂ (UMorphismPropertyOf W₁) (UMorphismPropertyOf W₂) (CategoryTheory.Functor.comp F (VZFunctorCatOf.toFun (D := C) (E := D) (O := O)))
+abbrev VYNatProdOf {P Q A B C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory Q] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf A B P] [VZProdCatOf C D Q]
+    {F G : UFunctorOf A C} {H K : UFunctorOf B D} (α : F ⟶ G) (β : H ⟶ K) : VZFunctorProdOf (P := P) (Q := Q) F H ⟶ VZFunctorProdOf (P := P) (Q := Q) G K :=
+  CategoryTheory.Functor.whiskerLeft VZProdCatOf.toProd (CategoryTheory.Functor.whiskerRight (CategoryTheory.NatTrans.prod α β) VZProdCatOf.ofProd)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

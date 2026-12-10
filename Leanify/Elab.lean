@@ -1151,8 +1151,16 @@ def ensureProductFours (p a b : Ty) : M Unit := do
   let ss := ((List.range st.tyVars.length).map Ty.tvar ++ V.tyClasses.map (·.1)).filter fun s =>
     s != p && s != a && s != b
   if ss.isEmpty then return
+  -- (and each product `s` of two types `c` and `d` that the article has bound before, read with
+  -- the new product as its fourth type, `[s, c, d, p]`: the swap functor of `C × D` into `D × C`
+  -- whichever of the two the article binds first)
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
-  set { st with vocab := V.productFoursAt classes pc (ss.map fun s => [p, a, b, s]) }
+  let rs : List (List Ty) := ss.filterMap fun s => match s with
+    | .tvar k => (classes.getD k []).findSome? fun cl => match cl.conApp with
+      | some (c', [c, d, _]) => if c' == tc && c != p && d != p then some [s, c, d, p] else none
+      | _ => none
+    | _ => none
+  set { st with vocab := V.productFoursAt classes pc (ss.map (fun s => [p, a, b, s]) ++ rs) }
 
 /-- The structures that the product of the types `ta` and `tb` has from them: each as its
 class at the new type (`par 0`), with the constant that says so of the projections, and
@@ -1419,6 +1427,32 @@ whose constants need the class of such a category (`functorCatClass`, `ensureCla
 def ensureFunctorCatEntries (o d e : Ty) : M Unit := do
   let some fc ← functorCatClass | return
   ensureClassEntries fc o d e
+  -- (and those of four types, at `[o, d, e, s]` for each other type `s` that the article has
+  -- bound: a functor of two variables from a third category, `C₁ ⥤ Fun(C₂, E)`; the functors of
+  -- `Fun(C, D)` that preserve the limits of a diagram `J ⥤ C`. Once for each quadruple, and only
+  -- the entries in which `par 3` occurs, so that a vocabulary without them is as it was)
+  let st ← get
+  let V := st.vocab
+  let isFc (c : Ty) : Bool := (c.conApp.map (·.1)) == some fc
+  let need (t : Tm) : Bool := (V.needsOf t).any isFc
+  let h : Ty → Bool := Ty.hasParAt 3
+  let G := V.generic
+  let P : Generic :=
+    { nouns := G.nouns.filter fun n => need n.pred && (h n.ty || n.pred.anyTy h)
+      mods := G.mods.filter fun m => need m.pred && (h m.ty || m.pred.anyTy h)
+      adjectives := G.adjectives.filter fun a => need a.pred && (h a.ty || a.pred.anyTy h)
+      notions := G.notions.filter fun n => need n.value && (h n.ty || n.value.anyTy h)
+      methods := [] }
+  if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then return
+  let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
+  let ss := ((List.range st.tyVars.length).map Ty.tvar).filter fun s =>
+    s != o && s != d && s != e && !st.genericAt.contains (.fn o (.fn d (.fn e (.fn s (.tcon fc)))))
+  if ss.isEmpty then return
+  let D := ss.foldl (fun (D : Vocab) s =>
+    D.instancesFor [o, d, e, s] (V.classesAt classes o ++ V.classesAt classes d ++ V.classesAt classes e ++
+      V.classesAt classes s)) (V.emptiedFor P)
+  set { st with genericAt := st.genericAt ++ ss.map (fun s => Ty.fn o (.fn d (.fn e (.fn s (.tcon fc))))),
+                vocab := V.withInstancesOf D }
 
 /-- The constant of the role `product category` in the vocabulary (`Vocab.constIncl`): the
 statement that a product of two categories (`$C\times D$`, `Doc.newProduct`) is their product
@@ -3831,6 +3865,9 @@ def prodCatTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
   unless (← get).tyVars.any (fun (e : Codes × List Ty) => e.2.any fun cl => (cl.conApp.map (·.1)) == some pc) do return none
   let some (cHF, cHS, cHP, cFP, cFQ) ← prodCatConsts | return none
   let V := (← get).vocab
+  -- (the product of two natural transformations, `\alpha\times\beta`: a role of its own, which a
+  -- vocabulary may not have)
+  let cNP : Option Nat := V.constIncl.findIdx? (· == w!"nat prod")
   -- (the constructors of the sorts of morphisms and of functors, from the types of the constants)
   let arrK : Option Nat := match V.consts.getD cHF .prop with
     | .fn (.tapp (.tcon k) _) _ => some k
@@ -3870,6 +3907,17 @@ def prodCatTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
       | .app (.id _) [x, y] =>
         let (xt, xty) ← T sc pf x
         let (yt, yty) ← T sc pf y
+        -- (of two natural transformations, morphisms of the sorts of functors from `a` to `c` and
+        -- from `b` to `d`: their product, between the products of their functors, `nat prod`)
+        if let (.tapp (.tcon n) (.tapp (.tapp (.tcon k) a) c), .tapp (.tcon n') (.tapp (.tapp (.tcon k') b) d), some cN) :=
+            (xty, yty, cNP) then
+          if n != arrK || n' != arrK || k != funK || k' != funK then pure none else
+          let some p ← prodCatIn sc a b | pure none
+          let some q ← prodCatIn sc c d | pure none
+          let r : Ty := .tapp (.tapp (.tcon k) (.tvar p)) (.tvar q)
+          ensureBuiltSort r
+          pure (some (Tm.app (.app (.constAt cN [.tvar p, .tvar q, a, b, c, d]) xt) yt, Ty.tapp (.tcon n) r))
+        else
         let (.tapp (.tapp (.tcon k) a) c, .tapp (.tapp (.tcon k') b) d) := (xty, yty) | pure none
         if k != funK || k' != funK then pure none else
         let some p ← prodCatIn sc a b | pure none

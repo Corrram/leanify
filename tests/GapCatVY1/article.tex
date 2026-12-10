@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Functors about the product of two categories and the category of functors (full Mathlib support, batch VY, checkpoint 1): the left and the right section functors at an object, the swap functor of a product, the uncurried evaluation functor, the product of two natural transformations (`lpha	imeseta`), the classes of functors that preserve a limit or the limits of a shape, and functors of two variables that invert two classes of morphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Product categories and categories of functors, batch VY (1)}
+
+\begin{lemma}\label{sectl}
+Let $C$ and $D$ be categories, let $Z\in D$, let $S\colon C\to C\times D$ be a functor and let $X\in C$. If $S$ is equal to the left section functor at $Z$ into $C\times D$, then $S(X)=(X,Z)$.
+\end{lemma}
+
+\begin{lemma}\label{sectr}
+Let $C$ and $D$ be categories, let $Z\in C$, let $S\colon D\to C\times D$ be a functor and let $Y\in D$. If $S$ is equal to the right section functor at $Z$ into $C\times D$, then $S(Y)=(Z,Y)$.
+\end{lemma}
+
+\begin{lemma}\label{swap}
+Let $C$ and $D$ be categories, let $S\colon C\times D\to D\times C$ be a functor and let $X\in C\times D$. If $S$ is equal to the swap functor of $C\times D$, then $S(X)=(X_2,X_1)$.
+\end{lemma}
+
+\begin{lemma}\label{swapback}
+Let $C$ and $D$ be categories, let $S\colon C\times D\to D\times C$ be a functor, let $T\colon D\times C\to C\times D$ be a functor and let $X\in C\times D$. Suppose that $S$ is equal to the swap functor of $C\times D$. If $T$ is equal to the swap functor of $D\times C$, then $T(S(X))=X$.
+\end{lemma}
+
+\begin{lemma}\label{evaluncurried}
+Let $C$ and $D$ be categories, let $E\colon C\times\mathrm{Fun}(C,D)\to D$ be a functor, let $c\in C$ and let $X\in\mathrm{Fun}(C,D)$. If $E$ is equal to the uncurried evaluation functor on $C\times\mathrm{Fun}(C,D)$, then $E((c,X))=X(c)$.
+\end{lemma}
+
+\begin{lemma}\label{natprod}
+Let $A$, $B$, $C$ and $D$ be categories, let $F,G\colon A\to C$ and $H,K\colon B\to D$ be functors, let $\alpha\colon F\to G$ and $\beta\colon H\to K$ be natural transformations, let $M\colon A\times B\to C\times D$ be a functor and let $X\in A\times B$. If $\alpha$ is an isomorphism and $\beta$ is an isomorphism, then $\alpha\times\beta$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{preslimclass}
+Let $J$, $C$ and $D$ be categories, let $K\colon J\to C$ be a functor and let $X\in\mathrm{Fun}(C,D)$. If $X$ belongs to the class of functors in $\mathrm{Fun}(C,D)$ preserving limits of shape $J$, then $X$ belongs to the class of functors in $\mathrm{Fun}(C,D)$ preserving the limit of $K$.
+\end{lemma}
+
+\begin{lemma}\label{invertedby2}
+Let $A$, $B$ and $E$ be categories, let $V$ be a class of morphisms of $A$, let $W$ be a class of morphisms of $B$ and let $F\colon A\to\mathrm{Fun}(B,E)$ be a functor. If $F$ is inverting $V$ and $W$, then $F$ is inverting $V$ and $W$.
+\end{lemma}
+
+\end{document}
