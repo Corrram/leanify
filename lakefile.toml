@@ -2655,6 +2655,12 @@ name = "GapDeviceQN5"
 srcDir = "tests"
 globs = ["GapDeviceQN5.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Commutative semigroups and Weierstrass division and preparation, batch QN.
+name = "GapDeviceQN6"
+srcDir = "tests"
+globs = ["GapDeviceQN6.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

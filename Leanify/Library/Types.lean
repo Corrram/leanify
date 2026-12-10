@@ -5342,7 +5342,8 @@ def classes : List TyCon := [
   { name := w!"list", lean := w!"List" },  -- K0 + 148
   { name := w!"multiset", lean := w!"Multiset" },  -- K0 + 149
   { name := w!"power series", lean := w!"PowerSeries", needs := [10] },  -- K0 + 150
-  { name := w!"cochain complex", lean := w!"Leanify.Types.UCochainComplexOf", needs := [SegA4.K0 + 3, SegA4.K0 + 5] }  -- K0 + 151
+  { name := w!"cochain complex", lean := w!"Leanify.Types.UCochainComplexOf", needs := [SegA4.K0 + 3, SegA4.K0 + 5] },  -- K0 + 151
+  { name := w!"commutative semigroup", lean := w!"CommSemigroup", gives := [79, K0 + 0], carried := [.mul] }  -- K0 + 152
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7204,7 +7205,18 @@ def table21 : List (Ty × Codes × Codes × List Ty) := [
   (cls (K0 + 150) ⟶ SP ⟶ cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls 180 ⟶ .prop, w!"\\operatorname{IsWeierstrassDivisionAt}", w!"Leanify.Types.QNIsWeierstrassDivisionAtOf", [cls 11]),  -- C0 + 1822
   (cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls 180 ⟶ .prop, w!"\\operatorname{IsWeierstrassDivision}", w!"Leanify.Types.QNIsWeierstrassDivisionOf", [cls 11, cls 49]),  -- C0 + 1823
   (cls (K0 + 150) ⟶ SP ⟶ cls 180 ⟶ cls (K0 + 150) ⟶ .prop, w!"\\operatorname{IsWeierstrassFactorizationAt}", w!"Leanify.Types.QNIsWeierstrassFactorizationAtOf", [cls 11]),  -- C0 + 1824
-  (cls (K0 + 150) ⟶ cls 180 ⟶ cls (K0 + 150) ⟶ .prop, w!"\\operatorname{IsWeierstrassFactorization}", w!"Leanify.Types.QNIsWeierstrassFactorizationOf", [cls 11, cls 49])  -- C0 + 1825
+  (cls (K0 + 150) ⟶ cls 180 ⟶ cls (K0 + 150) ⟶ .prop, w!"\\operatorname{IsWeierstrassFactorization}", w!"Leanify.Types.QNIsWeierstrassFactorizationOf", [cls 11, cls 49]),  -- C0 + 1825
+  (SP, w!"\\operatorname{square}", w!"Leanify.Types.QNSubsemigroupSquareOf", [cls (K0 + 152)]),  -- C0 + 1826
+  (SP ⟶ .prop, w!"\\operatorname{IsAdicComplete}", w!"Leanify.Types.QNAdicCompleteIdealOf", [cls 11]),  -- C0 + 1827
+  (SP ⟶ .prop, w!"\\operatorname{IsPrecomplete}", w!"Leanify.Types.QNAdicPrecompleteIdealOf", [cls 11]),  -- C0 + 1828
+  (cls (K0 + 150) ⟶ .prop, w!"\\operatorname{NonzeroModMax}", w!"Leanify.Types.QNNonzeroModMaxOf", [cls 11, cls 49]),  -- C0 + 1829
+  (cls (K0 + 150) ⟶ .prop, w!"\\operatorname{IsWeierstrassDivisor}", w!"Leanify.Types.QNIsWeierstrassDivisorOf", [cls 11, cls 49]),  -- C0 + 1830
+  (cls (K0 + 150) ⟶ .prop, w!"\\operatorname{WeierstrassDivDefined}", w!"Leanify.Types.QNWeierstrassDivDefinedOf", [cls 11, cls 49]),  -- C0 + 1831
+  (cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls (K0 + 150), w!"\\operatorname{weierstrassDiv}", w!"Leanify.Types.QNWeierstrassDivOf", [cls 11, cls 49]),  -- C0 + 1832
+  (cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls 180, w!"\\operatorname{weierstrassMod}", w!"Leanify.Types.QNWeierstrassModOf", [cls 11, cls 49]),  -- C0 + 1833
+  (cls (K0 + 150) ⟶ .prop, w!"\\operatorname{WeierstrassPrepDefined}", w!"Leanify.Types.QNWeierstrassPrepDefinedOf", [cls 11, cls 49]),  -- C0 + 1834
+  (cls (K0 + 150) ⟶ cls 180, w!"\\operatorname{weierstrassDistinguished}", w!"Leanify.Types.QNWeierstrassPolyOf", [cls 11, cls 49]),  -- C0 + 1835
+  (cls (K0 + 150) ⟶ cls (K0 + 150), w!"\\operatorname{weierstrassUnit}", w!"Leanify.Types.QNWeierstrassUnitOf", [cls 11, cls 49])  -- C0 + 1836
 ]
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
@@ -7428,6 +7440,8 @@ def kindsQN11 : List Noun := [
   kindOf phrase!"Borel real normed space" phrase!"Borel real normed spaces" [cls 26, clsR 27, cls 85, cls 158] "a real normed space with the measurable structure of its Borel sets (Mathlib `NormedAddCommGroup E`, `NormedSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
   kindOf phrase!"Borel real inner product space" phrase!"Borel real inner product spaces" [cls 26, clsR 28, cls 85, cls 158] "a real inner product space with the measurable structure of its Borel sets (Mathlib `InnerProductSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
   kindOf phrase!"Borel euclidean inner product space" phrase!"Borel euclidean inner product spaces" [cls 26, clsR 28, cls (K0 + 119), cls 85, cls 158] "a real inner product space of finite dimension with the measurable structure of its Borel sets (Mathlib `InnerProductSpace ℝ E`, `FiniteDimensional ℝ E`, `MeasurableSpace E`, `BorelSpace E`)"]
+def kindsQN31 : List Noun := [
+  kindOf phrase!"commutative semigroup" phrase!"commutative semigroups" [cls (K0 + 152)] "(Mathlib `CommSemigroup`)"]
 -- «SegA: nouns of types»
 def kinds : List Noun := [
   kind phrase!"Borel topological group" phrase!"Borel topological groups" [13, 4, 86, 85, 158] "a topological group with the measurable structure of its Borel sets (Mathlib `Group`, `TopologicalSpace`, `IsTopologicalGroup`, `MeasurableSpace`, `BorelSpace`)",
@@ -7545,7 +7559,7 @@ def kinds : List Noun := [
   kindOf phrase!"real convex metric space" phrase!"real convex metric spaces" [clsR (K0 + 8), cls 15, cls (K0 + 9)] "a real convex space with a distance that is convex: the distance of two convex combinations with the same weights is at most the combination of the distances (Mathlib `Convexity.IsConvexDist`)",
   kindOver phrase!"charted space" phrase!"charted spaces" [cls 13, clsOver (K0 + 0) Q] "over a topological space `H` of the article, the model space: a topological space with an atlas of charts into `H` (Mathlib `ChartedSpace H M`)",
   kind phrase!"quiver" phrase!"quivers" [K0 + 1] "a type of vertices with a type of arrows between every two (Mathlib `Quiver`)"
-] ++ kindsQN11
+] ++ kindsQN11 ++ kindsQN31
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
   kindRel phrase!"equivalent as a category to $v$" (C0 + 1012) "of two categories: there is an equivalence of categories between them, functors both ways whose composites are isomorphic to the identities (Mathlib `Nonempty (C ≌ D)`)",
@@ -9078,6 +9092,19 @@ def modsQN21 : List Modifier := [
   { phrase := phrase!"weierstrass-factored into $v$ and $v$", prenominal := false, ty := cls (K0 + 150),
     pred := close <| lamT (cls 180) (fun _ => tt) fun a0 => lamT (cls (K0 + 150)) (fun _ => tt) fun a1 => lamT (cls (K0 + 150)) (fun _ => tt) fun s => app (app (app (lift (.constAt (C0 + 1825) [P])) s) a0) a1,
     doc := "of a power series `g`, a polynomial `f` and a power series `h` over a local commutative ring: `g = f h`, `f` is distinguished at the maximal ideal and `h` is a unit (Mathlib `PowerSeries.IsWeierstrassFactorization g f h`)" }]
+def modsQN31 : List Modifier := [
+  { phrase := phrase!"adically complete as an ideal", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1827)),
+    doc := "of a subset of a commutative ring: an ideal `I` for which the ring is complete in the `I`-adic topology, Hausdorff and with a limit of every sequence that is Cauchy for the powers of `I` (Mathlib `IsAdicComplete I R`)" },
+  { phrase := phrase!"adically precomplete as an ideal", prenominal := false, ty := SP,
+    pred := close <| lamT SP (fun _ => tt) (k1 (C0 + 1828)),
+    doc := "of a subset of a commutative ring: an ideal `I` for which every sequence of the ring that is Cauchy for the powers of `I` has a limit in the `I`-adic topology (Mathlib `IsPrecomplete I R`)" },
+  { phrase := phrase!"nonzero modulo the maximal ideal", prenominal := false, ty := cls (K0 + 150),
+    pred := close <| lamT (cls (K0 + 150)) (fun _ => tt) (k1 (C0 + 1829)),
+    doc := "of a power series over a local commutative ring: its image in the power series over the residue field is not zero, some coefficient is a unit" },
+  { phrase := phrase!"weierstrass-admissible", prenominal := false, ty := cls (K0 + 150),
+    pred := close <| lamT (cls (K0 + 150)) (fun _ => tt) (k1 (C0 + 1830)),
+    doc := "of a power series `g` over a local commutative ring: the coefficient of `g` at the order of its image modulo the maximal ideal is a unit, so that every power series can be divided by `g` with a polynomial remainder (Mathlib `PowerSeries.IsWeierstrassDivisor g`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -10242,7 +10269,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -11142,6 +11169,21 @@ def notionsQN21 : List Notion := [
     doc := "of a subset `A` of a set with an action of an additive monoid `M`: the elements of `M` that fix every point of `A`, an additive submonoid, as a set (Mathlib `fixingAddSubmonoid M A`)" },
   { name := phrase!"focal subgroup of $v$", ty := SP ⟶ SP, value := .constAt (C0 + 1815) [P],
     doc := "of an additive subgroup `H` of an additive group: the additive subgroup generated by the differences `-h + k` of elements of `H` that are conjugate in the group, as a set (Mathlib `AddSubgroup.focalAddSubgroup H`; `AddSubgroup.focalAddSubgroupOf H` is it as a subgroup of `H`; of a subset that is no additive subgroup, of the one it generates)" }]
+def notionsQN31 : List Notion := [
+  { name := phrase!"subsemigroup of squares of $v$", ty := SP ⟶ SP, value := close <| lamT SP (fun _ => tt) fun _ => lift (.constAt (C0 + 1826) [P]),
+    doc := "of a commutative semigroup: the elements that are squares `a a`, as a set (Mathlib `Subsemigroup.square S`)" },
+  { name := phrase!"weierstrass quotient of $v$ by $v$", ty := cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls (K0 + 150), value := close <| lamT (cls (K0 + 150)) (fun _ => tt) fun f => lamT (cls (K0 + 150)) (fun g => app (lift (.constAt (C0 + 1831) [P])) g) fun g => app (app (lift (.constAt (C0 + 1832) [P])) f) g,
+    doms := [none, dom2 (cls (K0 + 150)) (fun _ g => app (lift (.constAt (C0 + 1831) [P])) g)],
+    doc := "of power series `f` and `g` over a local commutative ring that is precomplete for its maximal ideal, with `g` nonzero modulo the maximal ideal: the power series `q` with `f = g q + r` for a polynomial `r` of degree less than the order of `g` modulo the maximal ideal; defined where the ring is precomplete and `g` is nonzero modulo the maximal ideal (Mathlib `PowerSeries.weierstrassDiv f g`, `f /ʷ g`)" },
+  { name := phrase!"weierstrass remainder of $v$ by $v$", ty := cls (K0 + 150) ⟶ cls (K0 + 150) ⟶ cls 180, value := close <| lamT (cls (K0 + 150)) (fun _ => tt) fun f => lamT (cls (K0 + 150)) (fun g => app (lift (.constAt (C0 + 1831) [P])) g) fun g => app (app (lift (.constAt (C0 + 1833) [P])) f) g,
+    doms := [none, dom2 (cls (K0 + 150)) (fun _ g => app (lift (.constAt (C0 + 1831) [P])) g)],
+    doc := "of power series `f` and `g` over a local commutative ring that is precomplete for its maximal ideal, with `g` nonzero modulo the maximal ideal: the polynomial `r` of degree less than the order of `g` modulo the maximal ideal with `f = g q + r` for a power series `q`; defined where the ring is precomplete and `g` is nonzero modulo the maximal ideal (Mathlib `PowerSeries.weierstrassMod f g`, `f %ʷ g`)" },
+  { name := phrase!"weierstrass polynomial of $v$", ty := cls (K0 + 150) ⟶ cls 180, value := close <| lamT (cls (K0 + 150)) (fun g => app (lift (.constAt (C0 + 1834) [P])) g) fun g => app (lift (.constAt (C0 + 1835) [P])) g,
+    doms := [dom1 (cls (K0 + 150)) (fun g => app (lift (.constAt (C0 + 1834) [P])) g)],
+    doc := "of a power series `g` over a local commutative ring that is complete for its maximal ideal, with `g` nonzero modulo the maximal ideal: the distinguished polynomial `f` (monic, its other coefficients in the maximal ideal) with `g = f h` for a unit `h`, as chosen by Mathlib; defined where the ring is complete and `g` is nonzero modulo the maximal ideal (Mathlib `PowerSeries.weierstrassDistinguished g hg`)" },
+  { name := phrase!"weierstrass unit of $v$", ty := cls (K0 + 150) ⟶ cls (K0 + 150), value := close <| lamT (cls (K0 + 150)) (fun g => app (lift (.constAt (C0 + 1834) [P])) g) fun g => app (lift (.constAt (C0 + 1836) [P])) g,
+    doms := [dom1 (cls (K0 + 150)) (fun g => app (lift (.constAt (C0 + 1834) [P])) g)],
+    doc := "of a power series `g` over a local commutative ring that is complete for its maximal ideal, with `g` nonzero modulo the maximal ideal: the unit `h` with `g = f h` for the weierstrass polynomial `f` of `g`, as chosen by Mathlib; defined where the ring is complete and `g` is nonzero modulo the maximal ideal (Mathlib `PowerSeries.weierstrassUnit g hg`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -12093,7 +12135,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31
 -- «SegA: notations»
 def methods : List Method := [
   { ty := cls (K0 + 149), op := .add, const := C0 + 1238, doc := "`s+t` of two multisets: the multiplicities add (Mathlib `s + t`)" },

@@ -5965,6 +5965,33 @@ abbrev QNIsWeierstrassDivisionAtOf {α : Type} [CommRing α] (f : PowerSeries α
 abbrev QNIsWeierstrassDivisionOf {α : Type} [CommRing α] [IsLocalRing α] (f g q : PowerSeries α) (r : Polynomial α) : Prop := f.IsWeierstrassDivision g q r
 abbrev QNIsWeierstrassFactorizationAtOf {α : Type} [CommRing α] (g : PowerSeries α) (I : Set α) (f : Polynomial α) (h : PowerSeries α) : Prop := ∃ K : Ideal α, (K : Set α) = I ∧ g.IsWeierstrassFactorizationAt f h K
 abbrev QNIsWeierstrassFactorizationOf {α : Type} [CommRing α] [IsLocalRing α] (g : PowerSeries α) (f : Polynomial α) (h : PowerSeries α) : Prop := g.IsWeierstrassFactorization f h
+noncomputable abbrev QNSubsemigroupSquareOf {α : Type} [CommSemigroup α] : Set α := ((Subsemigroup.square α) : Set α)
+abbrev QNAdicCompleteIdealOf {α : Type} [CommRing α] (I : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = I ∧ IsAdicComplete K α
+abbrev QNAdicPrecompleteIdealOf {α : Type} [CommRing α] (I : Set α) : Prop := ∃ K : Ideal α, (K : Set α) = I ∧ IsPrecomplete K α
+abbrev QNNonzeroModMaxOf {α : Type} [CommRing α] [IsLocalRing α] (g : PowerSeries α) : Prop := g.map (IsLocalRing.residue α) ≠ 0
+abbrev QNIsWeierstrassDivisorOf {α : Type} [CommRing α] [IsLocalRing α] (g : PowerSeries α) : Prop := g.IsWeierstrassDivisor
+abbrev QNWeierstrassDivDefinedOf {α : Type} [CommRing α] [IsLocalRing α] (g : PowerSeries α) : Prop := IsPrecomplete (IsLocalRing.maximalIdeal α) α ∧ g.map (IsLocalRing.residue α) ≠ 0
+noncomputable def QNWeierstrassDivOf {α : Type} [CommRing α] [IsLocalRing α] (f g : PowerSeries α) : PowerSeries α :=
+  @dite _ (IsPrecomplete (IsLocalRing.maximalIdeal α) α) (Classical.dec _) (fun h => haveI := h; PowerSeries.weierstrassDiv f g) (fun _ => 0)
+noncomputable def QNWeierstrassModOf {α : Type} [CommRing α] [IsLocalRing α] (f g : PowerSeries α) : Polynomial α :=
+  @dite _ (IsPrecomplete (IsLocalRing.maximalIdeal α) α) (Classical.dec _) (fun h => haveI := h; PowerSeries.weierstrassMod f g) (fun _ => 0)
+theorem QNWeierstrassDivSelf {α : Type} [CommRing α] [IsLocalRing α] [IsAdicComplete (IsLocalRing.maximalIdeal α) α]
+    {g : PowerSeries α} (hg : g.map (IsLocalRing.residue α) ≠ 0) : QNWeierstrassDivOf g g = 1 := by
+  have H : g.IsWeierstrassDivision g 1 0 := ⟨by simp, by simp⟩
+  unfold QNWeierstrassDivOf; split_ifs with h
+  · exact (H.unique hg).1.symm
+  · exact (h inferInstance).elim
+theorem QNWeierstrassModSelf {α : Type} [CommRing α] [IsLocalRing α] [IsAdicComplete (IsLocalRing.maximalIdeal α) α]
+    {g : PowerSeries α} (hg : g.map (IsLocalRing.residue α) ≠ 0) : QNWeierstrassModOf g g = 0 := by
+  have H : g.IsWeierstrassDivision g 1 0 := ⟨by simp, by simp⟩
+  unfold QNWeierstrassModOf; split_ifs with h
+  · exact (H.unique hg).2.symm
+  · exact (h inferInstance).elim
+abbrev QNWeierstrassPrepDefinedOf {α : Type} [CommRing α] [IsLocalRing α] (g : PowerSeries α) : Prop := IsAdicComplete (IsLocalRing.maximalIdeal α) α ∧ g.map (IsLocalRing.residue α) ≠ 0
+noncomputable def QNWeierstrassPolyOf {α : Type} [CommRing α] [IsLocalRing α] (g : PowerSeries α) : Polynomial α :=
+  @dite _ (IsAdicComplete (IsLocalRing.maximalIdeal α) α ∧ g.map (IsLocalRing.residue α) ≠ 0) (Classical.dec _) (fun h => haveI := h.1; g.weierstrassDistinguished h.2) (fun _ => 0)
+noncomputable def QNWeierstrassUnitOf {α : Type} [CommRing α] [IsLocalRing α] (g : PowerSeries α) : PowerSeries α :=
+  @dite _ (IsAdicComplete (IsLocalRing.maximalIdeal α) α ∧ g.map (IsLocalRing.residue α) ≠ 0) (Classical.dec _) (fun h => haveI := h.1; g.weierstrassUnit h.2) (fun _ => 0)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
