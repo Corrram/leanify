@@ -60,3 +60,8 @@ Let $x$ and $y$ be real numbers with $x<y$. Then there exists a rational number 
 The function $x\mapsto x^2$ is continuous on $\mathbb{R}$.
 The series $\sum_{n=1}^\infty 1/n^2$ converges.
 The sequence $(1/n)_{n\ge1}$ converges to $0$.
+$\sin(x)=O(x)$ as $x\to0$.
+Let $(b_n)$ be a sequence of real numbers with $b_n=n(n-1)/2$ for all $n\ge1$. Then $b_n\sim n^2/2$.
+Let $p$ be a real number with $0<p<1$. Then \[(1-p)^n=o\Bigl(\frac{1}{n}\Bigr)\qquad\text{as }n\to\infty.\]
+Let $k\ge1$ be an integer. There is a real number $C>0$ that depends on $k$ such that $\binom{n}{k}\le Cn^k$ for all integers $n\ge k$.
+There is a real number $C>0$ such that $\binom{2n}{n}\le C4^n$ for every integer $n$ with $n\ge1$.
