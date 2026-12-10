@@ -7169,7 +7169,9 @@ def table20 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ .real) ⟶ .real ⟶ cls (K0 + 19) ⟶ .real, w!"\\operatorname{YCentralMomentOf}", w!"Leanify.Types.YCentralMomentOf", [cls 85]),  -- C0 + 1788
   (cls (K0 + 19) ⟶ .real ⟶ SP, w!"\\operatorname{YSpanningSetOf}", w!"Leanify.Types.YSpanningSetOf", [cls 85]),  -- C0 + 1789
   (cls (K0 + 19) ⟶ SP, w!"\\operatorname{YSigmaFiniteSetOf}", w!"Leanify.Types.YSigmaFiniteSetOf", [cls 85]),  -- C0 + 1790
-  (SP ⟶ cls (K0 + 19), w!"\\operatorname{YMeasureAddHaarOf}", w!"Leanify.Types.YMeasureAddHaarOf", [cls 168, cls 13, cls 88, cls 85, cls 158, cls 62])]  -- C0 + 1791
+  (SP ⟶ cls (K0 + 19), w!"\\operatorname{YMeasureAddHaarOf}", w!"Leanify.Types.YMeasureAddHaarOf", [cls 168, cls 13, cls 88, cls 85, cls 158, cls 62]),  -- C0 + 1791
+  (P ⟶ SP ⟶ SP ⟶ P, w!"\\operatorname{Subgroup.IsComplement.rightQuotientEquiv}", w!"Leanify.Types.TRightQuotientEquivOf", [cls 4]),  -- C0 + 1792
+  (P ⟶ SP ⟶ SP ⟶ P, w!"\\operatorname{AddSubgroup.IsComplement.rightQuotientEquiv}", w!"Leanify.Types.TAddRightQuotientEquivOf", [cls 168])]  -- C0 + 1793
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -11021,6 +11023,11 @@ def notionsY4 : List Notion := [
   { name := phrase!"chosen additive haar measure on $v$", ty := SP ⟶ cls (K0 + 19), value := .constAt (C0 + 1791) [P],
     doc := "of a locally compact additive topological group with its Borel sets: a chosen additive Haar measure (Mathlib `MeasureTheory.Measure.addHaar`)" }
 ]
+def notionsT41 : List Notion := [
+  { name := phrase!"right transversal representative of $v$ in $v$ modulo $v$", ty := P ⟶ SP ⟶ SP ⟶ P, value := .constAt (C0 + 1792) [P],
+    doc := "of an element `x` of a group, a subset `S` and a subgroup `H` such that `H` is complementary to `S` (every element is `h s` in exactly one way, Mathlib `Subgroup.IsComplement H S`): the element of `S` in the right coset `H x` (Mathlib `Subgroup.IsComplement.rightQuotientEquiv`); `x` itself where `H` is not complementary to `S`" },
+  { name := phrase!"additive right transversal representative of $v$ in $v$ modulo $v$", ty := P ⟶ SP ⟶ SP ⟶ P, value := .constAt (C0 + 1793) [P],
+    doc := "of an element `x` of an additive group, a subset `S` and an additive subgroup `H` such that `H` is complementary to `S` (every element is `h + s` in exactly one way, Mathlib `AddSubgroup.IsComplement H S`): the element of `S` in the coset `H + x` (Mathlib `AddSubgroup.IsComplement.rightQuotientEquiv`); `x` itself where `H` is not complementary to `S`" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -11972,7 +11979,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4
 -- «SegA: notations»
 def methods : List Method := [
   { ty := cls (K0 + 149), op := .add, const := C0 + 1238, doc := "`s+t` of two multisets: the multiplicities add (Mathlib `s + t`)" },

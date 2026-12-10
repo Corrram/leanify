@@ -1,0 +1,5 @@
+tests/GapNewDevT5/article.tex:15:162: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Subgroup}(y)\Rightarrow (\forall z\in X\to \mathrm{Prop},\ \forall s\in X,\ \forall t\in X,\ t=\operatorname{Subgroup.IsComplement.rightQuotientEquiv}(s)(z)(y)\Rightarrow \operatorname{Complement}(y)(z)\Rightarrow z(t)))
+tests/GapNewDevT5/article.tex:19:180: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Ideal}_{(s\in X\mapsto \top)}(y)\Rightarrow (\forall z\in X\to \mathrm{Prop},\ \forall s\in X,\ \forall t\in X,\ t=\operatorname{AddSubgroup.IsComplement.rightQuotientEquiv}(s)(z)(y)\Rightarrow \operatorname{Complement}(y)(z)\Rightarrow z(t)))
+tests/GapNewDevT5/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

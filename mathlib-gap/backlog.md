@@ -1673,3 +1673,25 @@ Skipped: the isomorphism device (`isoWhiskerLeft`, `isoWhiskerRight`, `Iso.app`,
 morphisms are said above or by batch U's components), constructors from components (`NatIso.ofComponents`), the
 natural transformations of the internal hom (`ihom.ev`, `ihom.coev`, `MonoidalClosed.pre`: no property of them to
 state), `NatTrans.id` (batch U's `\mathrm{id}_F`), `IsSkeletonOf` (said by `skeletal` and an equivalence).
+
+
+# Wave 3, batch T checkpoint 4 (2026-12-09): the remaining rows of the class device
+
+Read now (tests/GapNewDevT5): the right transversal of a subgroup (the left one is of checkpoint 1): `the right
+transversal representative of $x$ in $S$ modulo $H$` (`Subgroup.IsComplement.rightQuotientEquiv`) and `the additive
+right transversal representative of $x$ in $S$ modulo $I$` (`AddSubgroup.IsComplement.rightQuotientEquiv`).
+
+Skipped (118 rows): maps and isomorphisms of quotients, which the representatives already say (the identity on
+representatives, maps out of a quotient through a map constant on the classes, induced maps, maps to products of
+quotients, the correspondence of substructures, lifts into adic completions, sums over the classes, orbits of powers),
+the characters of `ZMod n` given by roots of unity, the cyclotomic character and the Galois groups of cyclotomic
+extensions as units modulo `n`, isomorphisms of `ZMod p` with rings of `p` elements, `EisensteinSeries.gammaSet`
+(congruences and a gcd), `AEEqFun.LiftRel` and `LiftPred` (almost everywhere on representatives), and Lean plumbing.
+
+Stuck (8 rows): the Fourier transform on `L²` (`Real.Lp.fourierTransform` and its relatives: the extension by
+continuity, no formula on representatives), `IsDedekindDomain.selmerGroup` (the valuations of a Dedekind domain), the
+transfer into the quotient by the focal subgroup (`Subgroup.transferFocal`, `AddSubgroup.transferFocal`).
+
+Not done (open): `ZMod.stdAddChar`, `ZMod.dft`, `ZMod.LFunction`, `ZMod.completedLFunction` (entries at integer
+representatives were drafted, their test claims not yet certified), `ArithmeticFunction.vonMangoldt.residueClass` (its
+module `Mathlib.NumberTheory.LSeries.PrimesInAP` has no build trace in the shared Mathlib package).

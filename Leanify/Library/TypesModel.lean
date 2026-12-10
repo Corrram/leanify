@@ -5909,6 +5909,22 @@ open Classical in
 noncomputable abbrev YSpanningSetOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) (n : ℝ) : Set α := if h : MeasureTheory.SigmaFinite μ then @MeasureTheory.spanningSets α _ μ h ⌊n⌋₊ else ∅
 noncomputable abbrev YSigmaFiniteSetOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Set α := μ.sigmaFiniteSet
 noncomputable abbrev YMeasureAddHaarOf {G : Type} [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] [LocallyCompactSpace G] (_ : Set G) : MeasureTheory.Measure G := MeasureTheory.Measure.addHaar
+open Classical in
+/-- The class device (batch T): the element of a right transversal `S` of a subgroup `H` in the right coset `H x`
+(Mathlib `Subgroup.IsComplement.rightQuotientEquiv h (mk x)`, of `Subgroup.IsComplement H S`); `x` itself where `H`
+is no subgroup or `S` no right transversal of it. -/
+noncomputable abbrev TRightQuotientEquivOf {α : Type} [Group α] (x : α) (S s : Set α) : α :=
+  if h : ∃ K : Subgroup α, (K : Set α) = s ∧ Subgroup.IsComplement (K : Set α) S then
+    ((h.choose_spec.2.rightQuotientEquiv (Quotient.mk'' x : Quotient (QuotientGroup.rightRel h.choose)) : S) : α)
+  else x
+open Classical in
+/-- The class device (batch T): the element of a right transversal `S` of an additive subgroup `H` in the coset
+`H + x` (Mathlib `AddSubgroup.IsComplement.rightQuotientEquiv h (mk x)`); `x` itself where `H` is no additive subgroup
+or `S` no right transversal of it. -/
+noncomputable abbrev TAddRightQuotientEquivOf {α : Type} [AddGroup α] (x : α) (S s : Set α) : α :=
+  if h : ∃ K : AddSubgroup α, (K : Set α) = s ∧ AddSubgroup.IsComplement (K : Set α) S then
+    ((h.choose_spec.2.rightQuotientEquiv (Quotient.mk'' x : Quotient (QuotientAddGroup.rightRel h.choose)) : S) : α)
+  else x
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
