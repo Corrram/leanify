@@ -5,6 +5,8 @@
 # scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
 # side); `audit-list` names them. `AUDIT_SAMPLE=N` audits the examples and every N-th test
 # article alone (CI on a pull request; on `main`, every night and on demand, all of them).
+# `BUILD_SAMPLE=N` builds every N-th article of the Mathlib ledger (`tests/Gap*`) and every
+# other article (CI on a pull request; on `main` and on demand, all of them).
 #
 # What is checked is read from the repository, so that a new test needs no change here and
 # none in `.github/workflows/lean.yml`, which only calls this script:
@@ -116,10 +118,18 @@ expectations() { ls examples/*/*check.txt tests/*/*check.txt 2>/dev/null; }
 article_of() { case "$(basename "$1")" in check.txt) echo "$(dirname "$1")/article.tex";; *) echo "${1%.check.txt}.tex";; esac; }
 args_of() { local a="${1%check.txt}check.args"; if [ -f "$a" ]; then cat "$a"; fi; }
 
+# The libraries that `build` builds: all of them, or with `BUILD_SAMPLE=N` every N-th of the
+# articles of the Mathlib ledger (`Gap*`, the most of them and the slowest) and all others.
+build_sample() {
+  local n=${BUILD_SAMPLE:-}
+  if [ -z "$n" ] || [ "$n" -le 1 ] 2>/dev/null; then cat; return; fi
+  awk -v n="$n" '/^Gap/ { i++; if (i % n == 1) print; next } { print }'
+}
+
 build() {
   group "Build the checker, the glossary and the certificates of the articles"
   # shellcheck disable=SC2046
-  lake build leanify glossary $(libraries)
+  lake build leanify glossary $(libraries | build_sample)
   endgroup
 }
 
