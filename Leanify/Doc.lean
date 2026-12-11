@@ -13746,6 +13746,170 @@ def maximizers (toks : List PTok) : Option (List (List PTok)) :=
     else none
   | _ => none
 
+/-! ### Definitions inside the statement of a result
+
+`Let $m$ denote $\frac{a+b}2$.`, `Let $x$ denote a real number.`, `Setting $y\coloneqq x^2$,
+we have …`, `…, which we call the \emph{lift} of $x$, …`: in the statement of a result (not
+of a definition), each as the sentence of a form that is read. -/
+
+/-- A sentence of the statement of a result that is not a definition. -/
+def inStatement (s : Sentence) : Bool := match s.ctx.kind with
+  | .result e => e.take 3 != w!"def"
+  | _ => false
+
+/-- The formula that the tokens start with (`$…$`), and the tokens after it. -/
+def mathAt : List PTok → Option (List PTok × List PTok)
+  | o :: rest =>
+    if o.tok != .mopen then none else
+    let body := rest.takeWhile (·.tok != .mclose)
+    if body.length == rest.length then none else some (body, rest.drop (body.length + 1))
+  | [] => none
+
+/-- The tokens after the words `ws` that they start with. -/
+def afterWords : List Codes → List PTok → Option (List PTok)
+  | [], ts => some ts
+  | w :: ws, t :: ts => if isW t w then afterWords ws ts else none
+  | _ :: _, [] => none
+
+/-- Words that a noun in apposition to a formula does not have (`letDenote`). -/
+def apposStops : List Codes :=
+  [w!"of", w!"in", w!"on", w!"for", w!"with", w!"to", w!"from", w!"over", w!"at", w!"by", w!"under",
+   w!"between", w!"least", w!"smallest", w!"largest", w!"greatest", w!"minimal", w!"maximal",
+   w!"first", w!"last", w!"unique", w!"only", w!"such", w!"that", w!"which", w!"some", w!"any"]
+
+/-- `let $X$ denote $e$` as `let $X\coloneqq e$`; `let $X$ denote a NP` as `let $X$ be a NP`;
+`let $X$ denote the WORDS $e$ [of …]` (up to four words: `the number`, `the arithmetic mean`)
+as `let $X\coloneqq e$`: the words name the value and are not read. -/
+def letDenote : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _, [] => []
+  | f + 1, t :: rest =>
+    let mo : PTok := ⟨.mopen, t.pos, true⟩
+    let mc : PTok := ⟨.mclose, t.pos, true⟩
+    let defeq : PTok := ⟨.cmd w!"coloneqq", t.pos, true⟩
+    let hit : Option (List PTok × List PTok) := do
+      if !isW t w!"let" then none
+      let (x, r1) ← mathAt rest
+      if x.any (fun p => p.tok == .cmd w!"coloneqq") then none
+      let d ← r1.head?
+      if !isW d w!"denote" then none
+      let r2 := r1.drop 1
+      let lhs := [t, mo] ++ x ++ [defeq]
+      match mathAt r2 with
+      | some (e, r3) => some (lhs ++ e ++ [mc], r3)
+      | none =>
+        let a ← r2.head?
+        if isWs a [w!"a", w!"an"] then some ([t, mo] ++ x ++ [mc, { d with tok := .word w!"be" }], r2)
+        else if isW a w!"the" then
+          let ws := (r2.drop 1).takeWhile fun p => match p.tok with | .word _ => !p.math | _ => false
+          -- (a noun in apposition: no preposition, and no word that selects among values,
+          -- `the set of subgroups of $G$`, `the least element $k$`)
+          if ws.isEmpty || ws.length > 4 || ws.any (fun p => isWs p apposStops) then none
+          let (e, r3) ← mathAt ((r2.drop 1).drop ws.length)
+          -- (`of $a$ and $b$`: what the words name it of; formulas and `and` only)
+          let r4 ← match r3 with
+            | o :: more =>
+              if isW o w!"of" then
+                let tail := more.takeWhile (fun p => !(isP p 44 || isP p 46 || isP p 59))
+                let ok := !tail.isEmpty && (segs tail).all fun (m, ts) => m || ts.all (isW · w!"and")
+                if ok then some (more.drop tail.length) else none
+              else some r3
+            | [] => some r3
+          some (lhs ++ e ++ [mc], r4)
+        else none
+    match hit with
+    | some (out, r) => out ++ letDenote f r
+    | none => t :: letDenote f rest
+
+/-- `Setting $y\coloneqq e$, we have …` (`Putting`, `Defining`): the definition, then the
+rest of the sentence. -/
+def settingSplit (toks : List PTok) : Option (List (List PTok)) := do
+  let t ← toks.head?
+  if !isWs t [w!"setting", w!"putting", w!"defining"] then none
+  let (x, r1) ← mathAt (toks.drop 1)
+  if !hasDef x then none
+  let c ← r1.head?
+  if !isP c 44 || (r1.drop 1).isEmpty then none
+  some [[W t.pos w!"Set", ⟨.mopen, t.pos, true⟩] ++ x ++ [⟨.mclose, t.pos, true⟩, period t.pos], r1.drop 1]
+
+/-- The words that begin a name that an object is given (`, which we call`, `, that we refer
+to as`). -/
+def namingWords : List (List Codes) :=
+  [[w!"which", w!"we", w!"call"], [w!"that", w!"we", w!"call"], [w!"which", w!"we", w!"will", w!"call"],
+   [w!"which", w!"we", w!"shall", w!"call"], [w!"which", w!"we", w!"refer", w!"to", w!"as"],
+   [w!"that", w!"we", w!"refer", w!"to", w!"as"], [w!"which", w!"we", w!"will", w!"refer", w!"to", w!"as"],
+   [w!"which", w!"we", w!"shall", w!"refer", w!"to", w!"as"], [w!"which", w!"is", w!"called"],
+   [w!"which", w!"will", w!"be", w!"called"], [w!"called"]]
+
+/-- Words that a name does not have: with them the clause says more than a name. -/
+def notInName : List Codes :=
+  [w!"if", w!"iff", w!"when", w!"whenever", w!"such", w!"provided", w!"where", w!"which", w!"that",
+   w!"whose", w!"satisfying", w!"then", w!"is", w!"are", w!"satisfies", w!"has", w!"have", w!"with"]
+
+/-- A name: a few words and formulas, with none of `notInName` and no display. -/
+def isName (name : List PTok) : Bool :=
+  !name.isEmpty && name.length ≤ 12 &&
+    name.any (fun p => match p.tok with | .word _ => !p.math | _ => false) &&
+    !name.any (fun p => isWs p notInName || (match p.tok with | .begin _ | .finish _ => true | _ => false))
+
+/-- `…, which we call the \emph{lift} of $x$, …`, `… (which we call the \emph{peak})`,
+`…, that we refer to as the \emph{bound}.`: the sentence without the clause. The name is not
+read: it names the object and says nothing about it. -/
+def dropNamed : Nat → List PTok → Option (List PTok)
+  | 0, _ => none
+  | _, [] => none
+  | f + 1, c :: rest =>
+    let hit : Option (List PTok) := do
+      if !(isP c 44 || isP c 40) then none
+      let r ← namingWords.findSome? (afterWords · rest)
+      let name := r.takeWhile fun p => !(isP p 44 || isP p 46 || isP p 59 || isP p 41 || isP p 58)
+      if !isName name then none
+      let after := r.drop name.length
+      match after with
+      | e :: more =>
+        if isP c 40 then (if isP e 41 then some more else none)
+        else if isP e 44 then some more
+        else if isP e 46 then some after
+        else none
+      | [] => if isP c 40 then none else some []
+    match hit with
+    | some r => some ((dropNamed f r).getD r)
+    | none => (dropNamed f rest).map (c :: ·)
+
+/-- `We call $y$ the \emph{lift} of $x$.`, `We refer to $y$ as the \emph{lift} of $x$.`: a
+name for an object, which says nothing about it (no sentence). -/
+def namingSentence (toks : List PTok) : Option (List (List PTok)) := do
+  let body := match toks.getLast? with
+    | some l => if isP l 46 then dropLast toks else toks
+    | none => toks
+  let viaCall : Option (List PTok) := do
+    let r ← afterWords [w!"we", w!"call"] body
+    let (_, r1) ← mathAt r
+    let a ← r1.head?
+    if isWs a [w!"the", w!"a", w!"an"] then some r1 else none
+  let viaRefer : Option (List PTok) := do
+    let r ← afterWords [w!"we", w!"refer", w!"to"] body <|> afterWords [w!"we", w!"will", w!"refer", w!"to"] body <|>
+      afterWords [w!"we", w!"shall", w!"refer", w!"to"] body
+    let (_, r1) ← mathAt r
+    afterWords [w!"as"] r1
+  let name ← viaCall <|> viaRefer
+  if isName name then some [] else none
+
+/-- `…; we refer to $y$ as the \emph{balance} of $x$.`: the sentence before the semicolon. -/
+def namedAfterSemicolon (toks : List PTok) : Option (List PTok) :=
+  let i := toks.findIdx (isP · 59)
+  match toks[i]?, namingSentence (toks.drop (i + 1)) with
+  | some c, some _ => some (toks.take i ++ [period c.pos])
+  | _, _ => none
+
+/-- The readings of a sentence of a statement with a definition or a name inside it. -/
+def statementDefs (toks : List PTok) : List (List (List PTok)) :=
+  let n := toks.length + 1
+  let toks0 := (namedAfterSemicolon toks).getD toks
+  let named := (dropNamed n toks0).getD toks0
+  let denoted := letDenote n named
+  (if denoted != toks then [[denoted]] else []) ++ ([settingSplit denoted, namingSentence toks].filterMap id)
+
 /-- The readings of an unread sentence to try, in order, each with the object it says a
 value is attained by (for `its` in the next sentence). -/
 def variants (known : List Codes) (ops : List (List Codes × Codes)) (pres : List (List PTok))
@@ -13753,6 +13917,8 @@ def variants (known : List Codes) (ops : List (List Codes × Codes)) (pres : Lis
   let mk (v : List (List PTok)) : List Sentence := v.map fun ts => { s with toks := ts }
   let vs := [(false, true), (true, true), (false, false), (true, false)].filterMap fun (st, nm) =>
     expand known pres st nm s.toks
+  -- (a definition or a name inside the statement of a result)
+  (if inStatement s then (statementDefs s.toks).map fun v => (mk v, []) else []) ++
   (match attained known ops it s.toks with
    | some (v, x) => [(mk v, x)]
    | none => []) ++
@@ -15138,6 +15304,63 @@ def info (toks : List PTok) : List Codes × List Codes :=
       | _ => []).eraseDups
     (b, m.filter fun n => !b.contains n)
 
+/-- The letters at the start of the formulas of `ts`. -/
+def headLetters (ts : List PTok) : List Codes :=
+  match Grammar.chunks (ts.length + 1) ts [] with
+  | some cs => cs.flatMap fun (c : Chunk) => match c with | .m ms => leadingLetters ms | _ => []
+  | none => []
+
+/-- `Here $S$ denotes the set of …`, `Here, $\varphi$ denotes Euler's totient function.`,
+`Here $m\coloneqq e$ and $g\coloneqq e'$.`: in the statement of a result, a definition written
+after the claim that uses it. The sentence as a definition (`Let $S$ denote …`, `Set …`),
+and the letters it defines. Not `Here $C$ denotes a constant …`: what follows `denotes` is
+`the`, a formula or a name with a capital letter. -/
+def hereDef (toks : List PTok) : Option (List PTok × List Codes) := do
+  let h ← toks.head?
+  if !Flex.isW h w!"here" then none
+  let rest := match toks.drop 1 with
+    | c :: r => if Flex.isP c 44 then r else c :: r
+    | [] => []
+  let pos := h.pos
+  let mo : PTok := ⟨.mopen, pos, true⟩
+  let mc : PTok := ⟨.mclose, pos, true⟩
+  -- (only formulas that define, joined by `and` and commas)
+  let defining : Option (List PTok × List Codes) :=
+    if (Flex.segs rest).all (fun (m, ts) =>
+        if m then Flex.hasDef ts else ts.all fun p => Flex.isW p w!"and" || Flex.isP p 44 || Flex.isP p 46)
+    then some (Flex.W pos w!"Set" :: rest, headLetters rest) else none
+  let (x, r1) ← Flex.mathAt rest
+  match r1 with
+  | d :: n :: more =>
+    if Flex.isWs d [w!"denotes", w!"denote"] then
+      let ok := Flex.isW n w!"the" || n.tok == .mopen ||
+        (match n.tok with | .word (c :: _) => !n.math && 65 ≤ c && c ≤ 90 | _ => false)
+      if !ok then none
+      some ([Flex.W pos w!"Let", mo] ++ x ++ [mc, { d with tok := .word w!"denote" }, n] ++ more,
+        headLetters ([mo] ++ x ++ [mc]))
+    else defining
+  | _ => defining
+
+/-- The sentences with each definition `Here …` of a statement (`hereDef`) as a definition,
+before the first sentence of the statement that uses a letter it defines; it stays in its
+place if that sentence binds a letter that the definition uses or defines. -/
+def hereFirst (ss : List Sentence) : List Sentence :=
+  if !ss.any (fun s => Flex.inStatement s && (hereDef s.toks).isSome) then ss else
+  ss.foldl (fun (acc : List Sentence) s =>
+    if !Flex.inStatement s then acc ++ [s] else
+    match hereDef s.toks with
+    | none => acc ++ [s]
+    | some (toks', defd) =>
+      let s' := { s with toks := toks' }
+      let uses := (info toks').2.filter fun n => !defd.contains n
+      let j := acc.findIdx fun t => t.ctx.env == s.ctx.env &&
+        (let (b, m) := info t.toks; (b ++ m).any defd.contains)
+      match acc[j]? with
+      | none => acc ++ [s']
+      | some t =>
+        if (info t.toks).1.any (fun n => uses.contains n || defd.contains n) then acc ++ [s']
+        else acc.take j ++ [s'] ++ acc.drop j) []
+
 /-- A sentence of the running text that binds letters for the results after it: whether it
 holds to the end of the article, and the sentence as a result states it (`Let …`). -/
 def standing (toks : List PTok) : Option (Bool × List PTok) :=
@@ -15174,8 +15397,10 @@ structure Entry where
   start : Nat
   stop : Nat
 
-/-- The sentences of an article with its standing context stated in the results. -/
-def expand (ss : List Sentence) : List Sentence :=
+/-- The sentences of an article with its standing context stated in the results (and the
+definitions `Here …` of a statement before the sentences that use them, `hereFirst`). -/
+def expand (ss0 : List Sentence) : List Sentence :=
+  let ss := hereFirst ss0
   let st : List Entry := ss.zipIdx.filterMap fun (s, i) =>
     if s.ctx.kind != .text then none else
     match standing s.toks with

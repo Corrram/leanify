@@ -570,6 +570,14 @@ srcDir = "tests"
 globs = ["RunningText.+"]
 
 [[lean_lib]]
+# Definitions inside the statement of a result (`Here $T$ denotes …`, `Let $m$ denote $e$`,
+# `Setting $y\coloneqq e$, we have …`, names given to objects), compiled by the kernel and
+# certified.
+name = "StatementDefs"
+srcDir = "tests"
+globs = ["StatementDefs.+"]
+
+[[lean_lib]]
 # Nouns of the article for tuples (`A dynamical system is a pair $(X,T)$ where …`): a
 # sentence that binds a tuple by the noun binds its components one by one, with the Lean
 # statements compared with the ones written by hand.

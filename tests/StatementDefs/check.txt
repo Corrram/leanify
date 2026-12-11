@@ -1,0 +1,38 @@
+tests/StatementDefs/article.tex:17:58: info: defines m (m)
+tests/StatementDefs/article.tex:17:58: info: m is well defined if: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow \neg (2=0))
+tests/StatementDefs/article.tex:17:58: info: defines g (g)
+tests/StatementDefs/article.tex:17:58: info: g is well defined if: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow 0\le x\,y\land \neg (2=0))
+tests/StatementDefs/article.tex:17:43: info: claim 0: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow g(x,y)\le m(x,y))
+tests/StatementDefs/article.tex:17:43: info: claim 0 is meaningful if: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow (0<y\land 0<x)\land 0<y\land 0<x)
+tests/StatementDefs/article.tex:23:1: info: defines m (m2)
+tests/StatementDefs/article.tex:23:1: info: m is well defined if: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow \neg (2=0))
+tests/StatementDefs/article.tex:23:49: info: claim 1: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow 0<m(x,y))
+tests/StatementDefs/article.tex:23:49: info: claim 1 is meaningful if: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow 0<y\land 0<x)
+tests/StatementDefs/article.tex:29:43: info: defines h (h)
+tests/StatementDefs/article.tex:29:43: info: h is well defined if: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow \neg (x+y=0))
+tests/StatementDefs/article.tex:29:110: info: claim 2: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow h(x,y)\le \frac{x+y}{2})
+tests/StatementDefs/article.tex:29:110: info: claim 2 is meaningful if: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow (0<y\land 0<x)\land \neg (2=0))
+tests/StatementDefs/article.tex:35:12: info: defines y (y)
+tests/StatementDefs/article.tex:35:12: info: y is well defined if: \forall x\in \mathbb{R},\ 0<x\Rightarrow \neg (x=0)
+tests/StatementDefs/article.tex:35:12: info: claim 3: \forall x\in \mathbb{R},\ 0<x\Rightarrow 2\le y(x)
+tests/StatementDefs/article.tex:41:27: info: claim 4: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ y=\lvert x\rvert\Rightarrow x\le y
+tests/StatementDefs/article.tex:41:27: info: claim 5: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ y=\lvert x\rvert\Rightarrow -x\le y
+tests/StatementDefs/article.tex:45:30: info: defines o (o)
+tests/StatementDefs/article.tex:45:30: info: o is well defined if: \forall x\in \mathbb{R},\ 0<x\land x<1\Rightarrow \neg (1-x=0)
+tests/StatementDefs/article.tex:45:18: info: claim 6: \forall x\in \mathbb{R},\ 0<x\land x<1\Rightarrow 0<o(x)
+tests/StatementDefs/article.tex:49:72: info: defines I (I)
+tests/StatementDefs/article.tex:49:45: info: claim 7: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x<y\Rightarrow I(x,y,\frac{x+y}{2})
+tests/StatementDefs/article.tex:49:45: info: claim 7 is meaningful if: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x<y\Rightarrow x<y\land \neg (2=0)
+tests/StatementDefs/article.tex:53:1: info: defines q (q)
+tests/StatementDefs/article.tex:53:43: info: claim 8: \forall x\in \mathbb{R},\ 0\le x\land x\le 1\Rightarrow x\,q(x)\le \frac{1}{4}
+tests/StatementDefs/article.tex:53:43: info: claim 8 is meaningful if: \forall x\in \mathbb{R},\ 0\le x\land x\le 1\Rightarrow (0\le x\land x\le 1)\land \neg (4=0)
+tests/StatementDefs/article.tex:59:31: info: claim 9: \forall x\in \mathbb{R},\ 0\le {x}^{2}
+tests/StatementDefs/article.tex:67:27: info: claim 10: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ y\in \mathbb{Z}\land x<y
+tests/StatementDefs/article.tex:71:1: info: defines y (y8)
+tests/StatementDefs/article.tex:71:1: info: y is well defined if: \forall x\in \mathbb{R},\ 0<x\Rightarrow \neg (x=0)
+tests/StatementDefs/article.tex:71:93: info: claim 11: \forall x\in \mathbb{R},\ 0<x\Rightarrow 2\le y(x)
+tests/StatementDefs/article.tex:75:1: info: defines y (y9)
+tests/StatementDefs/article.tex:75:77: info: claim 12: \forall x\in \mathbb{R},\ 0<x\Rightarrow 1<y(x)
+tests/StatementDefs/article.tex: 10 definitions, 13 claims
+  results: 29 compiled, 0 failed, 0 prose (of 29)
+  all: 29 compiled, 0 failed, 0 prose (of 29)

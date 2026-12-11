@@ -136,6 +136,16 @@ These are the cheapest and the most frequent:
 \emph{…}`. This builds on the work that makes an article's own definitions usable at a
 concrete instance (below). Start it after that work is merged.
 
+Done (test article `tests/StatementDefs`, rows in `docs/writing.md`): `Here $X$ denotes the …`
+and `Here $X\coloneqq e$` are read before the first sentence of the statement that uses `X`;
+`Let $X$ denote $e$`, `Let $X$ denote the WORDS $e$ [of …]` and `Let $X$ denote a NP`;
+`Setting $y\coloneqq e$, we have …`; and names given to objects (`, which we call the
+\emph{…},`, `, that we refer to as …`, `; we refer to $y$ as …`, `We call $y$ the …`), which
+are not read. `We set \[X:=…\]`, `Set $X:=…$` and `Define $X:=…$` were read before. The probe
+theorems: 43 of 62 read before, 58 of 77 after (the 15 added are of this wave; 13 of them were not read before). Not done:
+`Here $m=e$` (`=` may be a claim), `let $Z$ denote its center`, a name of a notion
+(`…, which we call \emph{good} if …`).
+
 ### Wave 5: citations inside statements (decide first)
 
 A citation in a statement can mean two things, and the maintainer decides which:
