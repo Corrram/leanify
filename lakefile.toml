@@ -60,6 +60,13 @@ srcDir = "tests"
 globs = ["Notation.+"]
 
 [[lean_lib]]
+# Text that is not a sentence (`\iffalse … \fi`, drawings and diagrams, the headings of
+# items), compiled by the kernel (a test of the lexer and the segmenter).
+name = "NotText"
+srcDir = "tests"
+globs = ["NotText.+"]
+
+[[lean_lib]]
 # The demonstration article with a false theorem, refuted in Lean (a test of the
 # `refuted` status and of claims that cite it).
 name = "Refuted"

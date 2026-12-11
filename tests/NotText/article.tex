@@ -1,0 +1,148 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,tikz-cd}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bpic}{\begin{tikzpicture}}
+\newcommand{\epic}{\end{tikzpicture}}
+% A macro that is not printed is not defined: `\R` stays the real numbers.
+\iffalse
+\renewcommand{\R}{\mathbb{Q}}
+\fi
+\begin{document}
+
+% Text that is not a sentence of the article: text that is not printed, the code of
+% drawings and diagrams, and the headings of items (docs/writing.md). None of it is
+% prose, and the sentences around it read as they read without it. The expected reading
+% is check.txt.
+
+\section{Text that is not printed}
+
+\iffalse
+This draft paragraph is not printed. It is not counted as prose.
+
+\begin{lemma}
+Every real number $x$ satisfies $x^2<0$.
+\end{lemma}
+\fi
+
+\begin{lemma}\label{square}
+For every $x\in\R$ we have $x^2\ge0$. \iffalse A remark that was cut. \fi
+\end{lemma}
+
+\begin{lemma}\label{amgm}
+For all real numbers $x$ and $y$ we have
+\iffalse $x^2+y^2\ge xy$ \else $x^2+y^2\ge2xy$\fi.
+\end{lemma}
+
+\section{Drawings and diagrams}
+
+% A diagram in a display between two sentences: the sentences read as they do without it.
+
+\begin{lemma}\label{tikzcd}
+Let $n$ be an integer with $n\ge1$.
+\[
+\begin{tikzcd}
+A \arrow[r, "f"] \arrow[d] & B \arrow[d, "g"] \\
+C \arrow[r] & D
+\end{tikzcd}
+\]
+Then $n^2\ge n$.
+\end{lemma}
+
+\begin{lemma}\label{plain}
+Let $n$ be an integer with $n\ge1$. Then $n^2\ge n$.
+\end{lemma}
+
+\begin{theorem}\label{cd}
+For every real number $x$ we have $|x|\ge0$.
+\[
+\begin{CD}
+X @>f>> Y\\
+@VVV @VVgV\\
+Z @>>h> W
+\end{CD}
+\]
+For every real number $x$ we have $x^2+1>0$.
+\end{theorem}
+
+\begin{lemma}\label{xy}
+Let $x$ be a real number with $x>0$.
+\[ \xymatrix@C=2pc{ U \ar[r]^{p} & V \ar[r] & 0 } \]
+Then $x^2>0$.
+\end{lemma}
+
+\begin{lemma}\label{tikz}
+Let $x$ and $y$ be real numbers with $x\le y$.
+\[ \tikz[baseline]{\draw (0,0) -- (1,0); \node at (0.5,0.2) {$x$};} \]
+Then $x+1\le y+1$.
+\end{lemma}
+
+\begin{lemma}\label{bpic}
+Let $k$ be an integer.
+\[
+\bpic
+\draw (0,0) circle (1);
+\node at (0,0) {$k$};
+\epic
+\]
+Then $k^2\ge0$.
+\end{lemma}
+
+A drawing in the running text, \tikz \draw (0,0) -- (1,1);, is not read either.
+
+\section{Headings of items}
+
+% The heading of an item in words alone is not a sentence: the sentences of the item
+% read as they do without it.
+
+\begin{lemma}\label{headings}
+Let $x$ and $y$ be real numbers.
+\begin{enumerate}
+\item[\emph{Monotonicity.}] If $0\le x\le y$, then $x^2\le y^2$.
+\item\label{it:positivity}\emph{Positivity.} We have $x^2+y^2\ge0$.
+\item \textbf{Symmetry.} We have $xy=yx$.
+\item[Scaling.] If $x=2y$, then $x^2=4y^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}\label{noheadings}
+Let $x$ and $y$ be real numbers.
+\begin{enumerate}
+\item If $0\le x\le y$, then $x^2\le y^2$.
+\item We have $x^2+y^2\ge0$.
+\item We have $xy=yx$.
+\item If $x=2y$, then $x^2=4y^2$.
+\end{enumerate}
+\end{lemma}
+
+% In a proof, such a heading organizes the proof, as the heading of a paragraph does.
+
+\begin{lemma}\label{positive}
+For every real number $x$ we have $x^2+1>0$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}
+\item[\emph{A bound.}] We have $x^2\ge0$.
+\item\label{it:claim}\emph{The claim.} Hence $x^2+1>0$.
+\end{itemize}
+\end{proof}
+
+\emph{Notation.} The heading of a paragraph of the running text is not a sentence either.
+
+% The heading of a case is read as a case, also in the optional argument of `\item`: a
+% hypothesis of the sentences of its item.
+
+\begin{lemma}\label{cases}
+For every real number $x$ we have $|x|\ge x$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}
+\item[\emph{Case $x\ge0$.}] Then $|x|=x$.
+\item \emph{Case $x<0$.} Then $|x|=-x$ and $-x>x$.
+\end{itemize}
+\end{proof}
+
+\end{document}
