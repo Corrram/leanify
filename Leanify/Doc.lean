@@ -13521,11 +13521,33 @@ def attained (fns : List Codes) (ops : List (List Codes × Codes)) (it : List PT
         if tailWs.isEmpty then (tail (rest.length + 2) (wordsOf w') rest' x).map fun (ss, y) => (first :: ss, y) else none
       | _ => (tail (rest.length + 2) tailWs rest x).map fun (ss, y) => (first :: ss, y)
 
+/-- Words after the definitions of a sentence with which it says more about them
+(`… $y\coloneqq x^2+1$ satisfies $y>1$`, `… is positive`); `is called`, `is denoted` name. -/
+def claimAfter : List PTok → Bool
+  | [] => false
+  | p :: rest =>
+    (isWs p [w!"satisfies", w!"satisfy", w!"holds", w!"hold", w!"has", w!"have", w!"if", w!"iff",
+        w!"whenever", w!"exceeds", w!"equals", w!"lies", w!"belongs", w!"converges", w!"tends"] ||
+      (isWs p [w!"is", w!"are"] && !(match rest.head? with
+        | some n => isWs n [w!"called", w!"denoted", w!"known", w!"referred", w!"said", w!"defined"]
+        | none => false))) || claimAfter rest
+
+/-- In a result or a proof, a sentence says more than its definitions if it has a formula
+that defines nothing (`Then $y>1$ for the number $y\coloneqq …$`) or words after its last
+definition that say something about it (`claimAfter`): it is then not read as its
+definitions alone, which would drop its claim. -/
+def saysMore (known : List Codes) (p : List PTok) : Bool :=
+  let isDef (m : Bool) (d : List PTok) : Bool := m && (hasDef d || freshEq known d)
+  let sp := segs p
+  sp.any (fun (m, d) => m && !isDef m d) ||
+    claimAfter ((sp.reverse.takeWhile fun (m, d) => !isDef m d).reverse.flatMap (·.2))
+
 /-- The sentences that an unread sentence is read through: without (`sticky = false`) or
 with the latest introductions of the letters of its definitions, and with (`named`) or
-without the names that the words around a definition give it. -/
-def expand (known : List Codes) (pres : List (List PTok)) (sticky named : Bool) (toks : List PTok) :
-    Option (List (List PTok)) :=
+without the names that the words around a definition give it. In a result or a proof
+(`strict`), not a sentence that says more than its definitions (`saysMore`). -/
+def expand (known : List Codes) (pres : List (List PTok)) (sticky named : Bool) (toks : List PTok)
+    (strict : Bool := false) : Option (List (List PTok)) :=
   let pos := (toks.head?.map (·.pos)).getD 0
   let body := match toks.getLast? with
     | some l => if isP l 46 then dropLast toks else toks
@@ -13632,6 +13654,36 @@ def expand (known : List Codes) (pres : List (List PTok)) (sticky named : Bool) 
     if startsDef p then
       let vars := match ((segs p).filter (·.1)).head? with | some (_, m) => headVars m | none => []
       some [withPre vars p]
+    else if strict && saysMore known p then
+      -- (`Then the number $y\coloneqq e$ is positive.`: the definitions, then the sentence
+      -- about their letters, `Set $y\coloneqq e$. Then the number $y$ is positive.`; each
+      -- defines one letter, and none stands after a word that would make the letter a
+      -- variable, `… for $x\coloneqq 2$`)
+      let sp := segs p
+      let inlineDef (d : List PTok) : Option (List PTok) :=
+        match d.head?, d.getLast? with
+        | some o, some c =>
+          if o.tok == .mopen && c.tok == .mclose && (d.filter isDefSign).length == 1 then
+            match (d.drop 1).takeWhile (!isDefSign ·) with
+            | [l] => (match l.tok with | .mvar _ | .cmd _ => some [o, l, c] | _ => none)
+            | _ => none
+          else none
+        | _, _ => none
+      let free (before : List (Bool × List PTok)) : Bool := match before.getLast? with
+        | some (false, ws) => (match ws.getLast? with
+          | some w => !isWs w [w!"for", w!"with", w!"at", w!"where", w!"when", w!"whenever", w!"if", w!"of",
+              w!"to", w!"in", w!"on", w!"by", w!"from", w!"and", w!"or", w!"all", w!"every", w!"each",
+              w!"some", w!"any", w!"as", w!"over", w!"under", w!"than"]
+          | none => true)
+        | some (true, _) => false
+        | none => true
+      let ok : Bool := (List.range sp.length).all fun i => match sp[i]? with
+        | some (m, d) => !(m && hasDef d) || ((inlineDef d).isSome && free (sp.take i))
+        | none => true
+      let defSegs := sp.filter fun (m, d) => m && hasDef d
+      if defSegs.isEmpty || !ok then none else
+      let rest := unsegs (sp.map fun (m, d) => if m && hasDef d then (m, (inlineDef d).getD d) else (m, d))
+      some ((defSegs.map fun (_, d) => withPre (headVars d) (W pos w!"set" :: d)) ++ [withPre [] rest])
     else
       let sp := segs p
       let ds := partDefs (sp.length + 1) [] sp
@@ -13976,7 +14028,7 @@ def variants (known : List Codes) (ops : List (List Codes × Codes)) (pres : Lis
     (it : List PTok) (s : Sentence) : List (List Sentence × List PTok) :=
   let mk (v : List (List PTok)) : List Sentence := v.map fun ts => { s with toks := ts }
   let vs := [(false, true), (true, true), (false, false), (true, false)].filterMap fun (st, nm) =>
-    expand known pres st nm s.toks
+    expand known pres st nm s.toks (s.ctx.kind != .text)
   -- (a definition or a name inside the statement of a result)
   (if inStatement s then (statementDefs s.toks).map fun v => (mk v, []) else []) ++
   (match attained known ops it s.toks with

@@ -1,13 +1,13 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.11.0 for the article with pin `fnv1a64:36eaa4c9dff68647`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.11.0 for the article with pin `fnv1a64:f14f95b2168709b7`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 13 read from the article: 0 derived in the text from the claims they cite, 13 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
-- **Definitions:** 10, of which 10 are shown to be well defined.
+- **Claims:** 18 read from the article: 3 derived in the text from the claims they cite, 15 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
+- **Definitions:** 14, of which 14 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 29 of 29 are read. Of the 29 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 37 of 37 are read. Of the 37 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
@@ -25,6 +25,9 @@ Written by Leanify 0.11.0 for the article with pin `fnv1a64:36eaa4c9dff68647`, e
 | theorem `bound` | 67 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | proposition `balance` | 71 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `lift` | 75 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `mean-claim` | 85 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `log-claim` | 89 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| theorem `shift-claim` | 93 | 2 of 2 | 1 | 1 derived in the text | 2 of 2 | 2 derived in the text |
 
 ## Claims in the running text
 

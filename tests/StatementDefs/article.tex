@@ -75,4 +75,25 @@ Let $x>0$ and let $y\coloneqq x+\frac{1}{x}$; we refer to $y$ as the \emph{balan
 Let $x>0$ and let $y\coloneqq x^2+1$, which we call the \emph{lift} of $x$. Then $y>1$.
 \end{lemma}
 
+\section{Definitions inside a claim}
+
+% `Then the number $y\coloneqq e$ is positive.`: the definition, then the claim about its
+% letter. A sentence that says more than its definitions is never read as the definitions
+% alone: `Then the number $y\coloneqq e$ satisfies $y>1$.` is a finding.
+
+\begin{lemma}\label{mean-claim}
+Let $a$ and $b$ be positive real numbers. Then the number $m\coloneqq\frac{a+b}{2}$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{log-claim}
+Let $x$ be a real number with $x>1$. Then the number $\ell\coloneqq\log x$ is positive.
+\end{lemma}
+
+\begin{theorem}\label{shift-claim}
+Let $x$ be a real number. Then the number $s\coloneqq x^2+1$ is positive.
+\end{theorem}
+\begin{proof}
+The number $t\coloneqq x^2$ is nonnegative. Hence $s>0$.
+\end{proof}
+
 \end{document}

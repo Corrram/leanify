@@ -209,4 +209,58 @@ theorem proof11 : obligation11 := by
 theorem proof12 : obligation12 := by
   leanify_step
 
+/-- Definition 10: `m` is well defined. -/
+theorem defined10 : wellDefined10 := by
+  unfold wellDefined10
+  definedness []
+
+/-- Definition 11: `\ell` is well defined. -/
+theorem defined11 : wellDefined11 := by
+  unfold wellDefined11
+  definedness []
+
+/-- Definition 12: `s` is well defined. -/
+theorem defined12 : wellDefined12 := by
+  unfold wellDefined12
+  definedness []
+
+/-- Definition 13: `t` is well defined. -/
+theorem defined13 : wellDefined13 := by
+  unfold wellDefined13
+  definedness []
+
+/-- Claim 13 (lemma at line 85):
+`\forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow 0<m(x,y))` -/
+theorem proof13 : obligation13 := by
+  leanify_step
+
+/-- Claim 14 (lemma at line 89):
+`\forall x\in \mathbb{R},\ 1<x\Rightarrow 0<\ell(x)` -/
+theorem proof14 : obligation14 := by
+  intro_premises
+  refine ⟨by unfold meaningful14; definedness [], fun x hx => ?_⟩
+  simp only [ell]
+  exact Real.log_pos hx
+
+/-- Claim 15 (theorem at line 93):
+`\forall x\in \mathbb{R},\ 0<s(x)` -/
+theorem proof15 : obligation15 := by
+  leanify_step
+
+/-- Claim 16 (proof of theorem shift-claim at line 96):
+`\forall x\in \mathbb{R},\ 0\le t(x)` -/
+theorem proof16 : obligation16 := by
+  leanify_step
+
+/-- Claim 17 (proof of theorem shift-claim at line 96):
+`\forall x\in \mathbb{R},\ 0<s(x)` -/
+theorem proof17 : obligation17 := by
+  leanify_step
+
+/-- The hypotheses of claim 14 can hold together:
+`\exists x\in \mathbb{R},\ 1<x` -/
+theorem satisfied14 : satisfiable14 := by
+  unfold satisfiable14
+  leanify_values 2
+
 end StatementDefs.Proofs

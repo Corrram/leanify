@@ -146,6 +146,23 @@ theorems: 43 of 62 read before, 58 of 77 after (the 15 added are of this wave; 1
 `Here $m=e$` (`=` may be a claim), `let $Z$ denote its center`, a name of a notion
 (`…, which we call \emph{good} if …`).
 
+### State after waves 1 to 4 (2026-12-11)
+
+Waves 1, 2, 3 and 4 are merged on `dependent-types`, each with its test article
+(`tests/NotText`, `tests/SentenceEnds`, `tests/LimitsConstants`, `tests/StatementShapes`,
+`tests/StatementDefs`). No reading of an earlier test article changed. In a result or a proof,
+a sentence with a definition inside a claim is no longer read as the definition alone, which
+dropped its claim without a warning: `Then the number $m\coloneqq e$ is positive.` is read as
+the definition and the claim, and `… satisfies $y>1$` is a finding.
+
+The probe theorems (`scripts/prose_cases.txt`, 102 now): 46 read before the waves, 97 after.
+These cases were written with the waves, so the number is fitted to them. The held-out
+articles of Wave 0 are not measured yet. Not read: the two citations of Wave 5, `has a real
+zero` and `has at most $n$ real zeros` of a polynomial, and `$(2^{-k})_{k\in\mathbb{N}}$`
+(a family with an index range whose terms are a formula, not a letter). Wave 3 left `a
+sequence of real numbers that is non-decreasing` read about every real number, not about the
+sequence: fixing it changes readings.
+
 ### Wave 5: citations inside statements (decide first)
 
 A citation in a statement can mean two things, and the maintainer decides which:

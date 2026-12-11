@@ -33,6 +33,20 @@ tests/StatementDefs/article.tex:71:1: info: y is well defined if: \forall x\in \
 tests/StatementDefs/article.tex:71:93: info: claim 11: \forall x\in \mathbb{R},\ 0<x\Rightarrow 2\le y(x)
 tests/StatementDefs/article.tex:75:1: info: defines y (y9)
 tests/StatementDefs/article.tex:75:77: info: claim 12: \forall x\in \mathbb{R},\ 0<x\Rightarrow 1<y(x)
-tests/StatementDefs/article.tex: 10 definitions, 13 claims
-  results: 29 compiled, 0 failed, 0 prose (of 29)
-  all: 29 compiled, 0 failed, 0 prose (of 29)
+tests/StatementDefs/article.tex:85:43: info: defines m (m10)
+tests/StatementDefs/article.tex:85:43: info: m is well defined if: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow \neg (2=0))
+tests/StatementDefs/article.tex:85:43: info: claim 13: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow 0<m(x,y))
+tests/StatementDefs/article.tex:85:43: info: claim 13 is meaningful if: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow 0<y\land 0<x)
+tests/StatementDefs/article.tex:89:38: info: defines \ell (ell)
+tests/StatementDefs/article.tex:89:38: info: \ell is well defined if: \forall x\in \mathbb{R},\ 1<x\Rightarrow 0<x
+tests/StatementDefs/article.tex:89:38: info: claim 14: \forall x\in \mathbb{R},\ 1<x\Rightarrow 0<\ell(x)
+tests/StatementDefs/article.tex:93:27: info: defines s (s)
+tests/StatementDefs/article.tex:93:27: info: claim 15: \forall x\in \mathbb{R},\ 0<s(x)
+tests/StatementDefs/article.tex:96:1: info: defines t (tDef)
+tests/StatementDefs/article.tex:96:1: info: claim 16: \forall x\in \mathbb{R},\ 0\le t(x)
+tests/StatementDefs/article.tex:96:45: info: claim 17: \forall x\in \mathbb{R},\ 0<s(x)
+tests/StatementDefs/article.tex: 14 definitions, 18 claims
+  results: 35 compiled, 0 failed, 0 prose (of 35)
+  proofs: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 37 compiled, 0 failed, 0 prose (of 37)
+  complete proofs: 1 of 1 (a result is derived from a proof that is read completely)

@@ -97,3 +97,6 @@ Let $x>0$ and let $y\coloneqq x^2+1$, which we call the \emph{lift} of $x$. Then
 Let $x>0$ and let $y\coloneqq x^2+1$; we refer to $y$ as the \emph{lift} of $x$. Then $y>1$.
 Let $a,b>0$. We set \[m:=\frac{a+b}{2}.\] Then $m>0$.
 Let $a,b>0$. Define $m:=\frac{a+b}{2}$. Then $m>0$.
+Let $a$ and $b$ be positive real numbers. Then the number $m\coloneqq\frac{a+b}{2}$ is positive.
+Let $x$ be a real number with $x>1$. Then the number $\ell\coloneqq\log x$ is positive.
+Let $x$ be a real number. Then the number $y\coloneqq x^2+1$ is positive.
