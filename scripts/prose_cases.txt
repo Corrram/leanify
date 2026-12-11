@@ -72,3 +72,13 @@ Let $(b_n)$ be a sequence of real numbers with $b_n=n(n-1)/2$ for all $n\ge1$. T
 Let $p$ be a real number with $0<p<1$. Then \[(1-p)^n=o\Bigl(\frac{1}{n}\Bigr)\qquad\text{as }n\to\infty.\]
 Let $k\ge1$ be an integer. There is a real number $C>0$ that depends on $k$ such that $\binom{n}{k}\le Cn^k$ for all integers $n\ge k$.
 There is a real number $C>0$ such that $\binom{2n}{n}\le C4^n$ for every integer $n$ with $n\ge1$.
+Let $n$ be an integer. The following are equivalent: (a) $n\ge1$; (b) $n>0$; (c) $n-1\ge0$.
+Let $x$ be a real number with $x>1$. Then the following hold: (i) $x^2>1$; (ii) $x^3>1$.
+Let $x$ be a real number. Then the following hold: (a) $x^2\ge0$, and (b) $x^2+1>0$.
+Suppose that $n$ is an integer with $n\ge2$. Then $n^2\ge4$.
+Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(x)\ge x^2$ for all $x\in\mathbb{R}$. Then $f(1)\ge1$.
+The sequence $(2^{-k})_{k\in\mathbb{N}}$ converges to $0$.
+The sequence $(1/n)_{n\ge1}$ is decreasing.
+Let $\{q_k\}_{k\in\mathbb{N}}$ be a sequence of real numbers with $q_k\to1$. Then $q_k^2\to1$.
+Let $(a_n)$ be a sequence of real numbers that is either bounded above or bounded below. Then $(a_n)$ is bounded above or $(a_n)$ is bounded below.
+Let $(a_n)$ be a sequence of positive real numbers with $1/a_n\to\infty$. Then $a_n\to0$.

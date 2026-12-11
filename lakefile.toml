@@ -3057,3 +3057,8 @@ srcDir = "tests"
 globs = ["GapReaderRE1.+"]
 
 # (end of the numbers)
+
+[[lean_lib]]
+name = "StatementShapes"
+srcDir = "tests"
+globs = ["StatementShapes.+"]

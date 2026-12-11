@@ -4166,8 +4166,11 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           fail E.finding (w!"a bar over a term is read as the conjugate of a complex number (the field complex) or as the closure of a subset of a topological space (the field types), and this term is neither")
     -- `a_n\to L` (the marker `@tendsto` of the grammar): for every `ε>0` the terms from some
     -- index on are within `ε` of `L` (as `converging to $L$`; no limit need exist beforehand)
-    if let .app (.id tn) [.limit v _ body, l] := m then
+    if let .app (.id tn) [.limit v c body, l] := m then
       if tn == w!"@tendsto" then
+        -- (`1/a_n\to\infty`, `a_n\to-\infty`: the terms tend to infinity, as
+        -- `\lim_{n\to\infty}1/a_n=\infty` is read)
+        if isInfty true l || isInfty false l then return ← term f sc pf (.chain (.limit v c body) [(.eq, l)])
         if (lookupLocal sc v).isSome then fail E.shadow v
         -- (`a_n\to a` with no number `a`: the letter of the sequence alone is a number that
         -- nothing defines, bound where the sentence binds such letters)
@@ -6954,7 +6957,28 @@ where
           | _ => do pure [← term f sc none i]
         let (h0, ty0, doms0) ← withImplicit sc h g
         applyAll h0 ty0 doms0 as
-      | _ => fail E.finding w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
+      | _ =>
+        -- `(1/n)_{n\ge1}`, `(2^{-k})_{k\in\mathbb{N}}`: a sequence written by its terms with the
+        -- range of its index, from a first natural number `c` on. Its term at the natural number
+        -- `j` is the formula at `n=j+c` (`1, 1/2, 1/3, …`), and `0` at the numbers that are no
+        -- natural numbers, as the article's sequences. Not with terms of a sequence of the
+        -- article in it (`(a_n^2)_{n\ge1}`), whose index is the index of `a`.
+        let range : Option (Codes × Nat) := match i with
+          | .chain (.id v) [(.ge, .num c)] => some (v, c)
+          | .chain (.id v) [(.gt, .num c)] => some (v, c + 1)
+          | .chain (.id v) [(.mem, .id n)] => if n == w!"\\mathbb{N}" || n == w!"\\mathbb{N}_0" then some (v, 0) else none
+          | _ => none
+        let some (v, c) := range
+          | fail E.finding w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
+        let st ← get
+        let isSeq (k : Codes) : Bool := (lookupLocal sc k).isSome &&
+          st.infSeqs.any fun (e, n) => n == k && (e == st.curEnv || st.curProved == some e)
+        if !Math.indexNames.contains v || seqTermIndex isSeq 40 b != some none then
+          fail E.finding w!"a subscript on a formula, such as $(B_k)_L$: name the quantity (Set $C_k\\coloneqq …$) and subscript the name"
+        if (lookupLocal sc v).isSome then fail E.shadow v
+        let bt ← asReal (← term f ((v, .real) :: sc) none b)
+        let at_ : Tm := if c == 0 then bt else .app (.lam .real .tt (shift 1 1 bt)) (.add (.loc 0) (.num c))
+        return (.lam .real .tt (.cases (.app (.prim .isNat) (.loc 0)) at_ (.num 0)), .fn .real .real)
   propOf : Nat → Scope → PF → MT → M Tm
     | 0, _, _, _ => fail E.unsupported
     | g + 1, sc, pf, x => do
