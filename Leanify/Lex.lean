@@ -112,10 +112,11 @@ def wDisplayEnvs : List Codes :=
   [w!"equation", w!"equation*", w!"align", w!"align*", w!"gather", w!"gather*", w!"multline",
    w!"multline*", w!"displaymath"]
 def wListEnvs : List Codes := [w!"enumerate", w!"itemize", w!"description"]
-/-- Environments of drawings and verbatim text, skipped to their end. -/
+/-- Environments of drawings, diagrams and verbatim text, skipped to their end (also inside a
+display: `\[\begin{tikzcd}…\end{tikzcd}\]`, `\begin{CD}…\end{CD}`). -/
 def wSkipEnvs : List Codes :=
   [w!"tikzpicture", w!"pgfpicture", w!"picture", w!"tikzcd", w!"verbatim", w!"lstlisting",
-   w!"minted", w!"comment"]
+   w!"minted", w!"comment", w!"CD", w!"xy", w!"pspicture", w!"circuitikz"]
 def wDropText : List Codes :=
   [w!"emph", w!"textit", w!"textbf", w!"textup", w!"noindent", w!"centering", w!"medskip",
    w!"smallskip", w!"bigskip", w!"par", w!"newline", w!"protect", w!"relax", w!"null",
@@ -126,7 +127,7 @@ def wDropText : List Codes :=
 /-- Layout commands that are dropped with their argument: `\color{magenta}`,
 `\marginpar{…}`; of `\textcolor{red}{text}`, the text stays. -/
 def wDropArg : List Codes := [w!"color", w!"textcolor", w!"marginpar", w!"marginnote", w!"pagecolor", w!"footnote",
-  w!"index"]
+  w!"index", w!"tikzset"]
 def wDropMath : List Codes :=
   [w!"bigl", w!"bigr", w!"Bigl", w!"Bigr", w!"biggl", w!"biggr", w!"big", w!"Big", w!"left",
    w!"right", w!"displaystyle", w!"textstyle", w!"limits", w!"nolimits", w!"notag", w!"nonumber",
@@ -368,8 +369,12 @@ def paraHeading (rest : Codes) : Bool :=
     | none => false
   | _ => false
 
-/-- Directly after `\item` (or `\item[…]`): the emitted tokens, latest first. -/
+/-- Directly after `\item` (or `\item[…]`), and after a `\label{…}` there: the emitted
+tokens, latest first. -/
 def afterItem (out : List PTok) : Bool :=
+  let out := match out with
+    | ⟨.ref .label _, _, _⟩ :: r => r
+    | r => r
   match out with
   | ⟨.cmd i, _, _⟩ :: _ => i == w!"item"
   | ⟨.punct 93, _, _⟩ :: rest =>
@@ -377,6 +382,32 @@ def afterItem (out : List PTok) : Bool :=
     | ⟨.cmd i, _, _⟩ :: _ => i == w!"item" && (rest.takeWhile (·.tok != .cmd w!"item")).length ≤ 8
     | _ => false
   | _ => false
+
+/-- The heading in the optional argument of `\item`, which ends with a period:
+`[\emph{Monotonicity.}]`, `[\textbf{Step 1.}]`, `[Title.]`, `[\emph{Case $x\ge0$.}]`. Its
+offset in the text, its text (without the font), the text after `]` and the number of code
+points through `]`. -/
+def itemTitle (rest : Codes) : Option (Nat × Codes × Codes × Nat) :=
+  let (r, sp) := spaces rest
+  match r with
+  | 91 :: r1 =>
+    let (inner, r2) := takeWhile (· != 93) r1
+    match r2 with
+    | 93 :: after =>
+      let (lead, sp2) := spaces inner
+      let fonts := [w!"\\emph{", w!"\\textit{", w!"\\textbf{"]
+      let (off, core) := match fonts.find? (·.isPrefixOf lead) with
+        | some fo =>
+          let body := lead.drop fo.length
+          let t := (body.reverse.dropWhile isSpace).reverse
+          if t.getLast? == some 125 then (sp2 + fo.length, t.dropLast) else (0, [92])
+        | none => (0, inner)
+      let t := (core.reverse.dropWhile isSpace).reverse
+      if t.getLast? == some 46 && t.any isLetter then
+        some (sp + 1 + off, core, after, sp + inner.length + 2)
+      else none
+    | _ => none
+  | _ => none
 
 /-- The value of a conditional of the article (`\newif\ifmarked`), kept with the macros
 under its name. -/
@@ -416,6 +447,53 @@ def condSplit (macros : Macros) : Codes → Nat → Bool → Codes → Codes →
     else
       let (th, el) := push [c] th el
       condSplit macros (d :: cs) depth inElse th el (k + 1) elOff
+
+/-- Does `pat` occur in the code points? -/
+def hasInfix (pat : Codes) : Codes → Bool
+  | [] => pat.isEmpty
+  | c :: cs => (c :: cs).take pat.length == pat || hasInfix pat cs
+
+/-- The drawing environment that a macro body opens and does not close
+(`\def\bpic{\begin{tikzpicture}}`). -/
+def opensSkip (body : Codes) : Option Codes :=
+  wSkipEnvs.find? fun e => hasInfix (w!"\\begin{" ++ e ++ [125]) body && !hasInfix (w!"\\end{" ++ e ++ [125]) body
+
+/-- The text after the end of the drawing environment `e`: after `\end{e}`, or after a
+macro whose body ends it (`\def\epic{\end{tikzpicture}}`); with the number of code
+points skipped. -/
+def skipToEnd (macros : Macros) (e : Codes) : Nat → Codes → Nat → Option (Codes × Nat)
+  | 0, _, _ => none
+  | _ + 1, [], _ => none
+  | g + 1, c :: cs, k =>
+    let close := w!"\\end{" ++ e ++ [125]
+    if c == 92 && (c :: cs).take close.length == close then some ((c :: cs).drop close.length, k + close.length)
+    else if c == 92 then
+      let m := takeWhile isLetter cs |>.1
+      if !m.isEmpty && (match macros.lookup m with | some b => hasInfix close b | none => false) then
+        some (cs.drop m.length, k + 1 + m.length)
+      else skipToEnd macros e g cs (k + 1)
+    else skipToEnd macros e g cs (k + 1)
+
+/-- The argument of a drawing command, skipped: of `\xymatrix`, its options (`@C=2pc`) and
+its braced group; of `\tikz`, its options and its braced group, or the path up to `;`.
+The text after it and the number of code points. -/
+def drawingArg (tikz : Bool) (rest : Codes) : Option (Codes × Nat) :=
+  let (r0, n0) := if tikz then optArg ((spaces rest).1) else (rest, 0)
+  let n0 := n0 + (if tikz then (spaces rest).2 else 0)
+  let pre := takeWhile (· != 123) r0 |>.1
+  let braced (r : Codes) (m : Nat) : Option (Codes × Nat) := match r with
+    | 123 :: r1 => (group 100000 0 r1 []).map fun (_, r2, k) => (r2, m + 1 + k)
+    | _ => none
+  if tikz then
+    match (spaces r0).1 with
+    | 123 :: _ => braced (spaces r0).1 (n0 + (spaces r0).2)
+    | _ =>
+      let path := takeWhile (· != 59) r0 |>.1
+      if path.length < r0.length && (path.filter (· == 36)).length % 2 == 0 then some (r0.drop (path.length + 1), n0 + path.length + 1)
+      else none
+  else if pre.length ≤ 60 && !pre.contains 36 && !pre.contains 10 && pre.all (· != 92) then
+    braced (r0.drop pre.length) pre.length
+  else none
 
 /-- Lexer state: the remaining input, its offset and the mode stack (`true` entries
 are math modes opened by `$`, `false` by other delimiters). -/
@@ -477,7 +555,12 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
             | 42 :: r => if name0 == w!"section" then (name0 ++ [42], r) else (name0, rest0)
             | _ => (name0, rest0)
           let n := name.length + 1
-          match macros.lookup name with
+          -- (`\iffalse … \fi` is text that is not printed, `\iftrue … \else … \fi` the text
+          -- before `\else`: conditionals whose value is fixed, as those of the article)
+          let known : Option Codes :=
+            if name == w!"iffalse" then some wIfFalse else if name == w!"iftrue" then some wIfTrue
+            else macros.lookup name
+          match known with
           | some body0 =>
             -- a conditional of the article (`\newif`): the branch that its value selects
             if body0 == wIfTrue || body0 == wIfFalse then
@@ -501,8 +584,15 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               lexAux macros f rest (pos + n + k) st'
                 ((ts.map fun t => if t.pos > last then { t with pos := last } else t).reverse ++ out)
             -- a body the lexer cannot read (layout code with `\makeatletter` internals) is an
-            -- unknown command
-            | none => lexAux macros f rest (pos + n + k) st (⟨.cmd name, pos, math⟩ :: out)
+            -- unknown command; one that opens a drawing (`\def\bpic{\begin{tikzpicture}}`) skips
+            -- the drawing, to its end or to a macro that ends it
+            | none =>
+              match opensSkip body with
+              | some e =>
+                match skipToEnd macros e (rest.length + 1) rest 0 with
+                | some (r', k') => lexAux macros f r' (pos + n + k + k') st out
+                | none => lexAux macros f rest (pos + n + k) st (⟨.cmd name, pos, math⟩ :: out)
+              | none => lexAux macros f rest (pos + n + k) st (⟨.cmd name, pos, math⟩ :: out)
           | none =>
           if name == w!"begin" || name == w!"end" then
             match rest with
@@ -582,6 +672,12 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               if name == w!"tag" then lexAux macros f r (pos + n + k) st out
               else emit (.cmd name) r (n + k) st
             | none, _ => none
+          -- a diagram of `xy` (`\xymatrix@C=2pc{A\ar[r]&B}`) and a drawing of TikZ (`\tikz[…]{…}`,
+          -- `\tikz \draw …;`) are not text: skipped
+          else if name == w!"xymatrix" || name == w!"tikz" then
+            match drawingArg (name == w!"tikz") rest with
+            | some (r', k') => lexAux macros f r' (pos + n + k') st out
+            | none => emit (.cmd name) rest n st
           else if wDropArg.contains name then
             -- colour and margin notes are layout: the command with its argument
             let (r1, n1) := optArg rest
@@ -594,7 +690,10 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
           else if !math && wDropText.contains name then
             -- `\item \emph{$A\ge z$ and $B\le1+z$.}`: the heading of a case, not a claim
             if afterItem out && (name == w!"emph" || name == w!"textit" || name == w!"textbf") then
-              emit (.cmd w!"@heading") rest n st
+              -- (after `\item\label{…}`: the heading first, so that the sentence begins with it)
+              match out with
+              | l@⟨.ref .label _, _, _⟩ :: r => lexAux macros f rest (pos + n) st (l :: ⟨.cmd w!"@heading", pos, math⟩ :: r)
+              | _ => emit (.cmd w!"@heading") rest n st
             -- `\emph{Signed coefficients.}` at the start of a paragraph of a proof: the
             -- heading of the paragraph, words that end with a period
             else if afterPar out && (name == w!"emph" || name == w!"textit" || name == w!"textbf") &&
@@ -678,6 +777,17 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
             else
             match mathAlias name with
             | some t => emit t rest n st
+            | none => emit (.cmd name) rest n st
+          -- `\item[\emph{Monotonicity.}]`, `\item[Step 1.]`: the heading of the item, as
+          -- `\item \emph{Monotonicity.}` is
+          else if name == w!"item" then
+            match itemTitle rest with
+            | some (off, title, after, k) =>
+              match lexAux macros f title (pos + n + off) [] [] with
+              | some (ts, []) =>
+                lexAux macros f after (pos + n + k) st
+                  (ts.reverse ++ ⟨.cmd w!"@heading", pos + n, false⟩ :: ⟨.cmd name, pos, false⟩ :: out)
+              | _ => emit (.cmd name) rest n st
             | none => emit (.cmd name) rest n st
           else emit (.cmd name) rest n st
     else if c == 123 then
@@ -810,11 +920,13 @@ def macrosAux : Nat → Codes → Macros → Option Macros
         match csName rest with
         | some (m, r') => if m.take 2 == w!"if" then macrosAux f r' (define m wIfFalse acc) else macrosAux f r' acc
         | none => macrosAux f rest acc
-      else if name == w!"ifdefined" || (match acc.lookup name with
+      else if name == w!"ifdefined" || name == w!"iffalse" || name == w!"iftrue" || (match acc.lookup name with
           | some b => b == wIfTrue || b == wIfFalse | none => false) then
         -- `\ifdefined\cleanversion\markedfalse\else\markedtrue\fi`: the branch taken
+        -- (`\iffalse … \fi`: macros that are not defined)
         let (val, r') : Bool × Codes :=
-          if name == w!"ifdefined" then
+          if name == w!"iffalse" || name == w!"iftrue" then (name == w!"iftrue", rest)
+          else if name == w!"ifdefined" then
             match csName rest with
             | some (t, r') => (acc.any (·.1 == t), r')
             | none => (false, rest)
@@ -934,12 +1046,32 @@ def openSkip (ls : List Codes) : Bool :=
   Lex.wSkipEnvs.any fun e =>
     (ms.filter (· == (false, e))).length < (ms.filter (· == (true, e))).length
 
+/-- The number of `\iffalse` that are open after a line, given those open before it: a
+conditional inside one opens one more, and `\fi` closes one. A comment (`%`) ends the line. -/
+def ifDepth : Nat → Codes → Nat → Nat
+  | 0, _, d => d
+  | _ + 1, [], d => d
+  | f + 1, c :: cs, d =>
+    if c == 37 then d
+    else if c == 92 then
+      let name := (Lex.takeWhile Lex.isLetter cs).1
+      let d := if name == w!"iffalse" then d + 1
+        else if d == 0 then d
+        else if name == w!"fi" then d - 1
+        else if Lex.isCond [] name then d + 1 else d
+      ifDepth f (if name.isEmpty then cs.drop 1 else cs.drop name.length) d
+    else ifDepth f cs d
+
+/-- Do the lines open an `\iffalse` that they do not close (a blank line inside it does
+not end the block)? -/
+def openIf (ls : List Codes) : Bool := ls.foldl (fun d l => ifDepth (l.length + 1) l d) 0 > 0
+
 /-- Group lines into paragraph blocks (start offset, lines); blank lines separate
-blocks, except inside a drawing or verbatim environment. -/
+blocks, except inside a drawing or verbatim environment and inside `\iffalse … \fi`. -/
 def blocksOf : List Codes → Nat → Option (Nat × List Codes) → List (Nat × List Codes) → List (Nat × List Codes)
   | [], _, cur, acc => (cur.toList ++ acc).reverse
   | l :: ls, pos, cur, acc =>
-    if blankLine l && !(cur.any fun (_, c) => openSkip c) then blocksOf ls (pos + l.length + 1) none (cur.toList ++ acc)
+    if blankLine l && !(cur.any fun (_, c) => openSkip c || openIf c) then blocksOf ls (pos + l.length + 1) none (cur.toList ++ acc)
     else match cur with
       | none => blocksOf ls (pos + l.length + 1) (some (pos, [l])) acc
       | some (p, c) => blocksOf ls (pos + l.length + 1) (some (p, c ++ [l])) acc

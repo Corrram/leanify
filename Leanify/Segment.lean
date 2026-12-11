@@ -180,6 +180,23 @@ def secProofLabel : Codes := w!"@section"
 
 def St.secProof (s : St) : Bool := s.ctx.kind == .proof && s.ctx.label == secProofLabel
 
+/-- The words of a heading that begin a case (`Case 2.`, `Base case.`, `Induction step.`):
+such a heading is read as a case. -/
+def wCaseWords : List Codes := [w!"case", w!"cases", w!"base", w!"induction", w!"inductive"]
+
+/-- A heading of words alone (`\item[\emph{Monotonicity.}]`, `\item\label{i}\emph{Step 1.}`,
+`\emph{Notation.}` at the start of a paragraph), and not that of a case: it is not a
+sentence of the text. In a proof it organizes the proof, as the heading of a paragraph does;
+elsewhere it is passed over. -/
+def wordHeading : List PTok → Bool
+  | ⟨.cmd h, _, _⟩ :: rest =>
+    (h == w!"@heading" || h == w!"@paraheading") && !rest.isEmpty &&
+        rest.all (fun p => match p.tok with | .word _ | .punct _ | .ref .label _ => true | _ => false) &&
+        !(match rest.findSome? (fun p => match p.tok with | .word w => some w | _ => none) with
+          | some w => wCaseWords.contains (w.map Lex.lower)
+          | none => true)
+  | _ => false
+
 def flush (s : St) : St :=
   match s.cur with
   | [] => s
@@ -187,7 +204,15 @@ def flush (s : St) : St :=
     let toks := c.reverse
     let start := (toks.headD default).pos
     let stop := (c.headD default).pos + 1
-    { s with out := ⟨{ s.ctx with items := s.items.filter (· != 0) }, toks, start, stop⟩ :: s.out, cur := [] }
+    let keep (toks : List PTok) : St :=
+      { s with out := ⟨{ s.ctx with items := s.items.filter (· != 0) }, toks, start, stop⟩ :: s.out, cur := [] }
+    match wordHeading toks, toks with
+    | true, t :: r =>
+      -- (the heading of a paragraph, without the label of its item)
+      if s.ctx.kind != .proof then { s with cur := [] }
+      else keep ({ t with tok := .cmd w!"@paraheading" } :: r.filter fun p => match p.tok with
+        | .ref .label _ => false | _ => true)
+    | _, _ => keep toks
 
 def labelOf : List PTok → Codes × List PTok
   | t :: ts =>
@@ -253,7 +278,11 @@ def go : Nat → List PTok → St → St
             | .finish _ | .rbrace | .csym 92 | .ref .label _ => false | _ => true)
           -- (also the period of `\text{otherwise.}` in the last row of a `cases`)
           let ends : Bool := match last with | some p => p.tok == .msym 46 || p.tok == .punct 46 | none => false
-          let s := { s with cur := closer :: (body.reverse ++ (t :: s.cur)) }
+          -- a display of a drawing or a diagram (`\[\begin{tikzcd}…\end{tikzcd}\]`), whose
+          -- code the lexer skips, has nothing but its punctuation: not a part of the sentence
+          let drawing : Bool := body.all fun p => match p.tok with
+            | .ref .label _ | .msym 46 | .msym 44 | .punct 46 | .punct 44 => true | _ => false
+          let s := if drawing then s else { s with cur := closer :: (body.reverse ++ (t :: s.cur)) }
           if ends && !s.tfae then go f rest (flush s) else go f rest s
         | none => go f ts { s with cur := t :: s.cur }
       else if Lex.wListEnvs.contains e && (tfaeIntro s.cur || listIntro s.cur) then

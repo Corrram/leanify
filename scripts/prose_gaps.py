@@ -7,9 +7,11 @@
     python scripts/prose_gaps.py probe scripts/prose_cases.txt [--vocab FIELDS]
 
 `collect` runs `leanify check MAIN --prose --claims --json` on every article of DIR and writes
-`DIR/ID.sentences.json`, one record per sentence (environment, outcome, text). `stats` tallies
-the outcomes of the sentences of results (theorem, lemma, proposition, corollary, definition,
-conjecture) and counts the constructions of the plan among those that are not read. `diff`
+`DIR/ID.sentences.json`, one record per sentence (environment, outcome, text, and for prose the
+reason the checker gives: where the reading stops). `stats` tallies the outcomes of the
+sentences of results (theorem, lemma, proposition, corollary, definition, conjecture), counts
+the constructions of the plan among those that are not read, and the words at which the
+reading of their prose sentences stops. `diff`
 compares two collections of the same articles (before and after a change of the checker).
 `probe` checks one theorem per line of a file and says which are read.
 
@@ -69,7 +71,7 @@ def collect(args):
             print(key, 'no JSON from the checker', file=sys.stderr)
             continue
         rows = [dict(env=s['environment'], outcome=s['outcome'], line=s['line'], text=s['text'],
-                     message=s.get('message', '')) for s in data['sentences']]
+                     message=s.get('message', ''), reason=s.get('reason', '')) for s in data['sentences']]
         json.dump(rows, open(os.path.join(args.dir, key + '.sentences.json'), 'w', encoding='utf-8'),
                   ensure_ascii=False)
         print(key, len(rows), 'sentences')
@@ -101,6 +103,19 @@ def stats(args):
     print(f'\nsentences of results not read: {len(S)}')
     for g, n in tot.most_common():
         print(f'{n:5}  {g}  ({len(papers[g])} articles)')
+    # where the reading of the prose sentences of results stops (the `reason` of the checker):
+    # the first word that no form reads after a beginning that is read, or the first word of
+    # a sentence whose beginning no form reads
+    stops = collections.Counter()
+    for k, r in S:
+        m = re.search(r'none reads it with "([^"\s]+)', r.get('reason', '')) or \
+            re.search(r'no form reads its beginning "([^"\s]+)', r.get('reason', ''))
+        if m and r['outcome'] == 'prose':
+            stops[('after a read beginning: ' if 'none reads' in m.group(0) else 'at the start: ') + m.group(1)] += 1
+    if stops:
+        print('\nprose sentences of results, by the word where the reading stops:')
+        for w, n in stops.most_common(25):
+            print(f'{n:5}  {w}')
 
 
 def diff(args):

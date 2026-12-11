@@ -686,6 +686,72 @@ def Doc.openContext (d : Doc) : List (Nat × List Nat) :=
     | [] => none
     | ts => some (k, ts)
 
+/-- The words that the article and the vocabulary have: those of the phrases of the
+vocabulary and of the names that the article defines. -/
+def knownWords (V : Vocab) (d : Doc) : Std.HashSet String :=
+  d.names.foldl (fun acc (n : List Codes × Nat) =>
+    n.1.foldl (fun acc w => acc.insert (Codes.toString w).toLower) acc) (vocabWords V)
+
+/-- The words of a sentence that have no reading: in no rule of the reader, in no phrase of
+the vocabulary and in no name that the article defines (`known`). -/
+def wordsWithoutReading (known : Std.HashSet String) (ts : List PTok) : List String :=
+  (ts.filterMap fun (t : PTok) => match t.tok with
+    | .word w =>
+      let x := (Codes.toString w).toLower
+      if x.length < 3 || !x.all Char.isAlpha then none else
+      if (wordForms x).any (fun y => grammarWords.contains y || known.contains y) then none else some x
+    | _ => none).eraseDups
+
+/-- Where the reading of a sentence that is not read stops. -/
+inductive Stop where
+  /-- A form reads the sentence, and what it says is not read. -/
+  | form
+  /-- A form reads its beginning, up to the words `before`, and none reads it with the
+  words `after` after them. -/
+  | upTo (before after : List String)
+  /-- No form reads its beginning, the words `first`. -/
+  | start (first : List String)
+  /-- It has no words. -/
+  | empty
+
+/-- Where the reading of the sentence with the tokens `ts` stops: its longest beginning that
+is a sentence of a form that is read, cut before a word of the text. -/
+def proseStop (ctx : Context) (ts : List PTok) : Stop :=
+  let showTok (p : PTok) : Option String := match p.tok with
+    | .word w => some (Codes.toString w)
+    | .mopen => some "$…$"
+    | .begin e => if Lex.wDisplayEnvs.contains e then some "\\[…\\]" else none
+    | _ => none
+  let shown (ps : List PTok) : List String := ps.filterMap fun p => if p.math && p.tok != .mopen then none else showTok p
+  -- (a cut before a word of the text, not inside a formula)
+  let cuts := (List.range ts.length).filter fun k => k > 0 && (match ts[k]? with
+    | some p => !p.math && (match p.tok with | .word _ => true | _ => false)
+    | none => false)
+  let reads (k : Nat) : Bool :=
+    let pre := ts.take k
+    let pre := (pre.reverse.dropWhile fun p => p.tok == .punct 44).reverse
+    (Grammar.parseSentence { ctx, toks := pre ++ [⟨.punct 46, 0, false⟩], start := 0, stop := 0 }).isSome
+  -- (a sentence whose form is read, and not what it says: no place to name)
+  if (Grammar.parseSentence { ctx, toks := ts, start := 0, stop := 0 }).isSome then .form else
+  match cuts.reverse.find? reads with
+  | some k => .upTo ((shown (ts.take k)).reverse.take 4 |>.reverse) ((shown (ts.drop k)).take 4)
+  | none =>
+    let first := (shown ts).take 5
+    if first.isEmpty then .empty else .start first
+
+/-- Why a sentence is prose, in plain words: where its reading stops, and its words that
+have no reading (`leanify check --prose --json`). -/
+def proseReason (known : Std.HashSet String) (ctx : Context) (ts : List PTok) : String :=
+  let q (ws : List String) : String := "\"" ++ " ".intercalate ws ++ "\""
+  let stop := match proseStop ctx ts with
+    | .form => "its form is read, and what it says is not"
+    | .upTo b a => s!"a form reads it up to {q b}, and none reads it with {q a} after that"
+    | .start f => s!"no form reads its beginning {q (f ++ ["…"])}"
+    | .empty => "it has no words that a form reads"
+  match wordsWithoutReading known ts with
+  | [] => stop
+  | ws => s!"{stop}; no reading for {fewOf 4 (ws.map fun w => s!"\"{w}\"")}"
+
 /-- Diagnostics for a compiled document. A result (theorem, lemma, …) whose
 sentences have no reading is reported once, at its first such sentence, with the
 notation in them that nothing defines. A sentence that failed is reported with
@@ -725,15 +791,9 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     if b - a > 90 then text ++ "…" else text
   -- the words of unread sentences that have no reading: in no rule of the reader, in no
   -- phrase of the vocabulary and in no name that the article defines
-  let known : Std.HashSet String := (d.names.foldl (fun acc (n : List Codes × Nat) =>
-    n.1.foldl (fun acc w => acc.insert (Codes.toString w).toLower) acc) (vocabWords V))
+  let known : Std.HashSet String := knownWords V d
   let unknownWords (ss : List Nat) : List String :=
-    (ss.flatMap fun s => ((toks[s]?.getD []).filterMap fun (t : PTok) => match t.tok with
-      | .word w =>
-        let x := (Codes.toString w).toLower
-        if x.length < 3 || !x.all Char.isAlpha then none else
-        if (wordForms x).any (fun y => grammarWords.contains y || known.contains y) then none else some x
-      | _ => none)).eraseDups
+    (ss.flatMap fun s => wordsWithoutReading known (toks[s]?.getD [])).eraseDups
   let unknownIn (ss : List Nat) : String :=
     match (ss.flatMap fun s => unknownNotation d (toks[s]?.getD [])).eraseDups with
     | [] => ""
@@ -865,34 +925,12 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
           let stopHint : String := match unread.head? with
             | none => ""
             | some t =>
-              let ts : List PTok := toks[t]?.getD []
-              let ctx := (S[t]!).1
-              let showTok (p : PTok) : Option String := match p.tok with
-                | .word w => some (Codes.toString w)
-                | .mopen => some "$…$"
-                | .begin e => if Lex.wDisplayEnvs.contains e then some "\\[…\\]" else none
-                | _ => none
-              let shown (ps : List PTok) : List String := ps.filterMap fun p => if p.math && p.tok != .mopen then none else showTok p
-              -- (a cut before a word of the text, not inside a formula)
-              let cuts := (List.range ts.length).filter fun k => k > 0 && (match ts[k]? with
-                | some p => !p.math && (match p.tok with | .word _ => true | _ => false)
-                | none => false)
-              let reads (k : Nat) : Bool :=
-                let pre := ts.take k
-                let pre := (pre.reverse.dropWhile fun p => p.tok == .punct 44).reverse
-                (Grammar.parseSentence { ctx, toks := pre ++ [⟨.punct 46, 0, false⟩], start := 0, stop := 0 }).isSome
-              -- (a sentence whose form is read, and not what it says: no place to name)
-              if (Grammar.parseSentence { ctx, toks := ts, start := 0, stop := 0 }).isSome then
-                "; docs/writing.md lists the forms it reads" else
-              match cuts.reverse.find? reads with
-              | some k =>
-                let before := (shown (ts.take k)).reverse.take 4 |>.reverse
-                let after := (shown (ts.drop k)).take 4
+              match proseStop (S[t]!).1 (toks[t]?.getD []) with
+              | .form | .empty => "; docs/writing.md lists the forms it reads"
+              | .upTo before after =>
                 s!"; a form reads it up to \"{" ".intercalate before}\", and none reads it with \"{" ".intercalate after}\" after that (docs/writing.md lists the forms that are read)"
-              | none =>
-                let first := (shown ts).take 5
-                if first.isEmpty then "; docs/writing.md lists the forms it reads"
-                else s!"; no form reads its beginning \"{" ".intercalate first} …\" (docs/writing.md lists the forms that are read)"
+              | .start first =>
+                s!"; no form reads its beginning \"{" ".intercalate first} …\" (docs/writing.md lists the forms that are read)"
           let hint := if hint.isEmpty then
               (if wordHint.isEmpty then stopHint
                else wordHint ++ " (docs/writing.md lists the forms that are read)") else hint
@@ -1036,9 +1074,10 @@ def nounCandidates (V : Vocab) (cov : Coverage) (k : Nat := 12) : List String :=
 
 open Lean (Json toJson) in
 /-- The check as JSON, for tools: the findings, every sentence with its place, its
-text and its outcome, the definitions, the claims with their readings, and the proofs. -/
+text and its outcome, the definitions, the claims with their readings, and the proofs. With
+`prose`, a sentence without a reading has its `reason` (`proseReason`). -/
 def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : List String)
-    (cov : Coverage) (taken : List String := []) : Json := Id.run do
+    (cov : Coverage) (taken : List String := []) (prose : Bool := false) : Json := Id.run do
   let lines := src.lines.toList
   let all := (joinLines lines).toArray
   let starts := lineStarts lines
@@ -1047,6 +1086,8 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
   let origin (l : Nat) : String × Nat := src.origin[l - 1]?.getD (path, l)
   let cs := V.constNames.map Codes.toString
   let gs := d.globNames
+  let toks := if prose then sentenceToks lines else #[]
+  let known : Std.HashSet String := if prose then knownWords V d else {}
   let mut sents : Array Json := #[]
   for s in [0:d.sentences.length] do
     let (ctx, a, b) := S[s]!
@@ -1059,7 +1100,8 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
       | some (.failed e) => [("outcome", toJson "failed"), ("message", toJson (failedMessage e))]
       | some (.compiled ds ks) =>
         [("outcome", toJson "compiled"), ("definitions", toJson ds), ("claims", toJson ks)]
-      | _ => [("outcome", toJson "prose")]
+      | _ => [("outcome", toJson "prose")] ++
+        (if prose then [("reason", toJson (proseReason known ctx (toks[s]?.getD [])))] else [])
     let base : List (String × Json) := [
       ("index", toJson s), ("file", toJson f1), ("line", toJson l1), ("column", toJson c1),
       ("endFile", toJson f2), ("endLine", toJson l2), ("endColumn", toJson c2),
@@ -1120,7 +1162,7 @@ def checkArticle (V : Vocab) (path : System.FilePath) (prose claims : Bool := fa
     let (out, cov) := diagnostics V path.toString lines d prose (claims || defined) origin defined
     if json then
       let name (d : Declared) : String := Codes.toString ((d.words.intersperse [32]).flatten) |>.replace " - " "-"
-      IO.println (checkJson V path.toString src d out cov (own.map name)).compress
+      IO.println (checkJson V path.toString src d out cov (own.map name) prose).compress
     else
       for l in out do IO.println l
       IO.println s!"{path}: {d.globs.length} definitions, {d.claims.length} claims\n{cov.render}"
