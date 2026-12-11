@@ -311,6 +311,13 @@ srcDir = "tests"
 globs = ["Steps.+"]
 
 [[lean_lib]]
+# The endings of sentences: a definition or a binder after `where`, and a consequence in the
+# same sentence (`; in particular,`, `, hence`, `, so that`), certified by the kernel.
+name = "SentenceEnds"
+srcDir = "tests"
+globs = ["SentenceEnds.+"]
+
+[[lean_lib]]
 # The fields hilbert and markov: operators on L^2, their powers and norms, and the Markov
 # operator of a copula, compiled by the kernel.
 name = "Operators"

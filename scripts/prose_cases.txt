@@ -60,3 +60,10 @@ Let $x$ and $y$ be real numbers with $x<y$. Then there exists a rational number 
 The function $x\mapsto x^2$ is continuous on $\mathbb{R}$.
 The series $\sum_{n=1}^\infty 1/n^2$ converges.
 The sequence $(1/n)_{n\ge1}$ converges to $0$.
+Let $x>0$ be a real number. Then $x^2>0$, hence $x^3>0$.
+Let $n$ be an integer. Then $3$ divides $n^3-n$, so that $3$ divides $n^3-n+3$.
+Let $k\ge1$ be an integer. Then $2^k\ge2$ and hence $2^k\ge1$.
+Let $n$ be an integer. Then $m$ is even, where $m=n^2+n$.
+Let $x$ be a real number. Then \[u+v>0,\] where $u=x^2$ and $v=1$.
+Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.
+Let $x$ be a real number. Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.
