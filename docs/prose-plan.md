@@ -186,6 +186,57 @@ waves shorten the rewrite of a statement, but an article as it is needs its nota
 nouns first. The next measure of the plan is the number of edits per result, not the share of
 sentences read as they are.
 
+### What stops an article as it is (2026-12-11)
+
+The 615 sentences of results of the other 10 articles that do not compile, sorted by what stops
+them first. A failed sentence is sorted by its finding. A prose sentence is checked again with
+each formula replaced by a simple one of the same role (a fresh letter for a term, `$b>0$` for
+a relation, `$b=1$` for an equation, `$b\coloneqq1$` for a definition): if that is read, the
+obstacle is the notation, else the wording, sorted by where the reading stops. Only 62 of the
+490 prose sentences are read with simple formulas: the wording comes first.
+
+| Sentences | Articles | First obstacle |
+| ---: | ---: | --- |
+| 180 | 8 | a word that no field has: 137 sentences a term of the subject that the article does not define (`étale`, `Gorenstein`, `Radon`, `dyadic`, `colorings`, `infected`), 63 a term the article defines itself (`overorder`, `antichain`, `mixing`, `identifiable`: in `\emph`, after `is called` or `we say`), 79 an English word of mathematical prose (`determine`, `prescribed`, `solve`, `explicitly`, `data`); a sentence can have several |
+| 113 | 9 | another wording, no common pattern |
+| 62 | 9 | notation: the wording is read, the formulas are not (19 use a macro of the article, 13 a display with several formulas, 10 `\ldots`) |
+| 59 | 6 | hypotheses named, not stated: `Under Assumptions 1--6`, `Throughout this paper we fix …`, `Assume ECRH`, `Let Assumptions 1--3 hold` |
+| 53 | 9 | a letter that the running text or an earlier result introduces, which is not read there (`g is not defined`) |
+| 32 | 7 | a display between words: `If DISPLAY, then …`, `For DISPLAY one has DISPLAY` |
+| 25 | 6 | notation that no field has (`\mathcal N`, `\bar h`, `\boxed`) |
+| 22 | 7 | a noun or adjective that no field has (`non-dyadic`, `Bernoulli probability measure`) |
+| 21 | 6 | a list header or a sentence about the result (`The following statements hold.`, `Thus:`) whose items are not read |
+| 19 | 6 | other findings (type mismatch, an ambiguous word) |
+| 12 | 3 | an item label or `\label` before the sentence (`(a)}`, `[(i)]`) |
+| 8 | 5 | `there is` / `there exist` in a form not read |
+| 6 | 3 | a macro of the article as a symbol (`\gap`, `\PW`) |
+| 3 | 2 | objects of another result (`let $C$ be as in Lemma~\ref{…}`) |
+
+The held-out half, sorted the same way only to compare, ranks them alike: words first (168 and
+15 sentences), then another wording (89), notation (36), letters of the running text (21), a
+display between words (20), list headers (19).
+
+What this means for the next waves, by gain for an article as it is:
+
+1. **The article's own terms.** 63 sentences in 7 articles use a word that the article defines
+   with `\emph` or `is called`, where the definition is not read. Such a word could be a notion
+   without meaning (as `notions` and `DefinedTerms` make one), so that the statements that use
+   it are read, and the report lists it as not defined. This is general and needs no field.
+2. **Hypotheses by name.** 59 sentences in 6 articles: `Under Assumptions 1--6`,
+   `Throughout this paper`. An assumption environment of the article read as a named
+   hypothesis, which a statement cites.
+3. **Letters of the running text.** 53 sentences in 9 articles (21 in the held-out half): the
+   symbol was introduced in a sentence of the running text that is not read. This needs the
+   running text read, not a construction of statements.
+4. **Terms of the subject** (137 sentences): fields of the vocabulary, one subject at a time.
+   The cheapest are those of several articles; most of these words occur in one article only.
+5. **Cheap fixes of form:** item labels before the sentence (12), a display between words (32),
+   list headers such as `The following statements hold.` (21).
+
+The scripts are not in the repository (a copy is kept outside it with the articles): they replace each formula of a prose sentence by role,
+check the result, and sort the outcome by the reason. `scripts/prose_gaps.py` could have them
+as a command (`obstacles`).
+
 ### Wave 5: citations inside statements (decide first)
 
 A citation in a statement can mean two things, and the maintainer decides which:
