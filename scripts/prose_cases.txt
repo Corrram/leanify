@@ -67,3 +67,8 @@ Let $n$ be an integer. Then $m$ is even, where $m=n^2+n$.
 Let $x$ be a real number. Then \[u+v>0,\] where $u=x^2$ and $v=1$.
 Then $m^2+n^2\ge2mn$, where $m$ and $n$ are integers.
 Let $x$ be a real number. Then $f(x)^2\ge0$, where $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function.
+$\sin(x)=O(x)$ as $x\to0$.
+Let $(b_n)$ be a sequence of real numbers with $b_n=n(n-1)/2$ for all $n\ge1$. Then $b_n\sim n^2/2$.
+Let $p$ be a real number with $0<p<1$. Then \[(1-p)^n=o\Bigl(\frac{1}{n}\Bigr)\qquad\text{as }n\to\infty.\]
+Let $k\ge1$ be an integer. There is a real number $C>0$ that depends on $k$ such that $\binom{n}{k}\le Cn^k$ for all integers $n\ge k$.
+There is a real number $C>0$ such that $\binom{2n}{n}\le C4^n$ for every integer $n$ with $n\ge1$.

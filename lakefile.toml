@@ -284,6 +284,15 @@ srcDir = "tests"
 globs = ["NotionInstances.+"]
 
 [[lean_lib]]
+# Endings of sentences: big O, o and asymptotic equivalence as a variable tends to a point
+# (also `\text{as }` in a display, and `a_n\sim b_n` alone), a constant `depending on $p$`
+# without `only`, and a quantifier with `with` inside `such that`; analysis, combinatorics
+# and probability (no proofs: the statements are compiled and stated).
+name = "LimitsConstants"
+srcDir = "tests"
+globs = ["LimitsConstants.+"]
+
+[[lean_lib]]
 # Notions of the running text and the adjectives of the unit-square field, with the
 # model that the vocabulary names (no proofs: the statements are compiled and stated).
 name = "Notions"

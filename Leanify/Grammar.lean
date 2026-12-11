@@ -97,19 +97,48 @@ def seqLimitMT (ts : List MTok) : Option MT := do
   let j ← ts.findIdx? (· == .cmd w!"to")
   let a ← Math.parseFormula (ts.take j)
   let l ← Math.parseFormula (ts.drop (j + 1))
-  let rec idx : Nat → MT → Option Codes
+  let v ← seqIndex 12 a
+  let c ← Math.parseFormula [.cmd w!"infty"]
+  some (.app (.id w!"@tendsto") [.limit v c a, l])
+where
+  /-- The letter that is the subscript of a term (`n` of `a_n`, `1/a_n`, `f(x_n)`). -/
+  seqIndex : Nat → MT → Option Codes
     | 0, _ => none
     | k + 1, m => match m with
       | .sub _ (.id n) => some n
-      | .sup b e => idx k b <|> idx k e
-      | .add x y | .minus x y | .mul x y | .div x y | .frac x y => idx k x <|> idx k y
-      | .neg x | .abs x => idx k x
+      | .sup b e => seqIndex k b <|> seqIndex k e
+      | .add x y | .minus x y | .mul x y | .div x y | .frac x y => seqIndex k x <|> seqIndex k y
+      | .neg x | .abs x => seqIndex k x
       -- (`f(x_n)\to f(a)`, `d(x_n,a)\to0`: the term under a function)
-      | .app h xs => idx k h <|> xs.findSome? (idx k)
+      | .app h xs => seqIndex k h <|> xs.findSome? (seqIndex k)
       | _ => none
-  let v ← idx 12 a
-  let c ← Math.parseFormula [.cmd w!"infty"]
-  some (.app (.id w!"@tendsto") [.limit v c a, l])
+
+/-- `A\to L`, `A\sim B`, `A=o(B)` and `A=O(B)` (the tokens `ts`) as `v\to c` (the tokens
+`ts2`): the limit of `A` is `L`, of `A/B` is `1`, of `A/B` is `0`; and `|A|\le C|B|` near `c`
+for some `C` (the marker `@bigO`). -/
+def asLimitMT (ts ts2 : List MTok) : Option MT := do
+  let i ← ts2.findIdx? (· == .cmd w!"to")
+  let v ← match ts2.take i with
+    | [.id v] => some v
+    | [.cmd c] => if Math.greekNames.contains c then some ([92] ++ c) else none
+    | _ => none
+  let c ← Math.parseFormula (ts2.drop (i + 1))
+  let lim (e : MT) (l : MT) : MT := .chain (.limit v c e) [(.eq, l)]
+  let m ← match ts.findIdx? (· == .cmd w!"to"), ts.findIdx? (· == .cmd w!"sim") with
+    | some j, _ => do
+      let a ← Math.parseFormula (ts.take j)
+      let l ← Math.parseFormula (ts.drop (j + 1))
+      some (lim a l)
+    | none, some j => do
+      let a ← Math.parseFormula (ts.take j)
+      let b ← Math.parseFormula (ts.drop (j + 1))
+      some (lim (.frac a b) (.num 1))
+    | none, none => do
+      match ← Math.parseFormula ts with
+      | .chain a [(.eq, .app (.id [111]) [b])] => some (lim (.frac a b) (.num 0))
+      | .chain a [(.eq, .app (.id [79]) [b])] => some (.app (.id w!"@bigO") [.limit v c a, b])
+      | _ => none
+  some m
 
 def formula (cs : List Chunk) : Option (MT × List Chunk) := do
   let (ts, rest) ← mathChunk cs
@@ -622,6 +651,8 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
           else plain
       | (w :: ws, r) =>
         if r.isEmpty then plain
+        -- `φ\qquad\text{as }n\to\infty`: as `$φ$ as $n\to\infty$`
+        else if w == w!"as" && ws.isEmpty then (asLimitMT head r).map (·, none)
         else if w == w!"if" || w == w!"whenever" || w == w!"when" then do
           if !ws.isEmpty then none else
           let body ← Math.parseDisplay head
@@ -2613,31 +2644,13 @@ def compareRel (cs : List Chunk) : Option (Rel × List Chunk) :=
     some (.eq, r))
 
 /-- `$A\to L$ as $v\to c$`, `$A\sim B$ as $v\to c$`, `$A=o(B)$ as $v\to c$`: the limit of `A`
-is `L`, of `A/B` is `1`, of `A/B` is `0` (a finite limit). -/
+is `L`, of `A/B` is `1`, of `A/B` is `0` (a finite limit). `$A=O(B)$ as $v\to c$`: `|A|\le
+C|B|` near `c` for some `C` (the marker `@bigO`). -/
 def asLimit (cs : List Chunk) : Option (Clause × List Chunk) := do
   let (ts, r) ← mathChunk cs
   let r1 ← kw [w!"as"] r
   let (ts2, r2) ← mathChunk r1
-  let i ← ts2.findIdx? (· == .cmd w!"to")
-  let v ← match ts2.take i with
-    | [.id v] => some v
-    | [.cmd c] => if Math.greekNames.contains c then some ([92] ++ c) else none
-    | _ => none
-  let c ← Math.parseFormula (ts2.drop (i + 1))
-  let lim (e : MT) (l : MT) : MT := .chain (.limit v c e) [(.eq, l)]
-  let m ← match ts.findIdx? (· == .cmd w!"to"), ts.findIdx? (· == .cmd w!"sim") with
-    | some j, _ => do
-      let a ← Math.parseFormula (ts.take j)
-      let l ← Math.parseFormula (ts.drop (j + 1))
-      some (lim a l)
-    | none, some j => do
-      let a ← Math.parseFormula (ts.take j)
-      let b ← Math.parseFormula (ts.drop (j + 1))
-      some (lim (.frac a b) (.num 1))
-    | none, none => do
-      match ← Math.parseFormula ts with
-      | .chain a [(.eq, .app (.id [111]) [b])] => some (lim (.frac a b) (.num 0))
-      | _ => none
+  let m ← asLimitMT ts ts2
   some (.fact m, r2)
 
 /-- `$a_n\to L$` without `as …`: the limit as the index of the term tends to `∞`. -/

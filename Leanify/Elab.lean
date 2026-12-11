@@ -4212,6 +4212,30 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         return (.all .real (.imp (.lt (.num 0) (.loc 0))
           (.ex .real (.all .real (.imp idx (definedAnd b close)))))
           , .prop)
+    -- `A=O(B)` as `v\to c` (the marker `@bigO` of the grammar): there are `C` and a punctured
+    -- neighbourhood of `c` (for `c=\infty`, a bound `N`; an index runs through the natural
+    -- numbers) at whose points `A` and `B` are defined and `|A|\le C|B|`
+    if let .app (.id tn) [.limit v c body, g] := m then
+      if tn == w!"@bigO" then
+        if (lookupLocal sc v).isSome then fail E.shadow v
+        if (lookupLocal sc [79]).isSome || (← lookupGlob [79]).isSome then fail E.unsupported
+        let up := isInfty true c
+        let down := isInfty false c
+        -- (`C` outside, then the nearness `d` (or the bound `N`), then `v`)
+        let sc3 : Scope := (v, .real) :: (w!"@d", .real) :: (w!"@C", .real) :: sc
+        let pf3 := pf.map fun (s, t) => (shift 3 0 s, t)
+        let a ← asReal (← term f sc3 pf3 body)
+        let b ← asReal (← term f sc3 pf3 g)
+        let near ← if up then
+            pure (if isIndex (← get) v then Tm.and (.app (.prim .isNat) (.loc 0)) (.le (.loc 1) (.loc 0))
+              else Tm.le (.loc 1) (.loc 0))
+          else if down then pure (Tm.le (.loc 0) (.loc 1))
+          else do
+            let a' ← asReal (← term f sc3 pf3 c)
+            pure (Tm.and (.lt (.num 0) (.abs (.sub (.loc 0) a'))) (.lt (.abs (.sub (.loc 0) a')) (.loc 1)))
+        let eventually := Tm.all .real (.imp near (definedAnd a (definedAnd b (.le (.abs a) (.mul (.loc 2) (.abs b))))))
+        let body := if up || down then eventually else Tm.and (.lt (.num 0) (.loc 0)) eventually
+        return (.ex .real (.ex .real body), .prop)
     -- `C(D)`, `C^1(D)` (where the article defines no `C`): the real functions continuous
     -- (continuously differentiable) on the set `D`
     -- (`C^1([0,1])` is read as a product: the same)
@@ -4295,6 +4319,16 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
             pure (Tm.lam et .tt ((eqs.drop 1).foldl (fun acc e => Tm.or acc e) (eqs.headD (.not .tt))))
         let r := Tm.app (.app rel xt) set
         return (if n.pred == .lam n.ty .tt .tt then r else .and (.app n.pred set) r, .prop)
+    -- `a_n\sim b_n`, where no relation `\sim` is in force and the index `n` is not bound:
+    -- `a_n\sim b_n` as `n\to\infty`, the limit of `a_n/b_n` is `1` (where this is not read,
+    -- `\sim` is read as before: a relation, or a distribution)
+    if let .chain x [(.sim, y)] := m then
+      if let some v := Grammar.seqLimitMT.seqIndex 12 x then
+        if (lookupLocal sc v).isNone && (lookupLocal sc w!"\\sim").isNone && (← lookupGlob w!"\\sim").isNone then
+          let st0 ← get
+          let r ← tryCatch (some <$> term f sc pf (.chain (.limit v (.id w!"\\infty") (.frac x y)) [(.eq, .num 1)]))
+            fun _ => do set st0; pure none
+          if let some r := r then return r
     -- the notation of the field `hilbert`
     if let some r ← opTerm (term f) f sc pf m then return r
     -- expectations, probabilities, variances of random variables

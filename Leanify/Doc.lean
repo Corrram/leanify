@@ -1043,7 +1043,9 @@ def standardForms : Nat → Bool → Bool → Option PTok → List PTok → List
           !(ts.any fun p => lw p == some w!"such") then
         word w!"such" :: word w!"that" :: standardForms f false cond (some t) ts
       else
-        let there' := there || ((v == w!"is" || v == w!"exists" || v == w!"exist") &&
+        -- (after `such that`, a `with` is no longer that of the objects that exist: `… such
+        -- that $φ$ for all real numbers $x$ with $ψ$`)
+        let there' := (there && v != w!"such") || ((v == w!"is" || v == w!"exists" || v == w!"exist") &&
           (match prev with | some p => lw p == some w!"there" | none => false))
         let cond' := (cond || v == w!"if") && v != w!"then"
         t :: standardForms f there' cond' (some t) ts
@@ -2114,10 +2116,13 @@ def statementWordings (ts0 : List PTok) : List PTok :=
         let (comma, rest1) : Bool × List PTok := match rest with
           | c :: r => if !c.math && c.tok == Tok.punct 44 then (true, r) else (false, rest)
           | [] => (false, rest)
+        -- (`depending on $p$`, `that depends on $p$`, without `only`: the same)
         let after : Option (List PTok) := match rest1 with
           | a :: b :: c :: d :: r =>
             if isW a [w!"depending"] && isW b [w!"only"] && isW c [w!"on"] then some (d :: r)
+            else if isW a [w!"depending"] && isW b [w!"on"] then some (c :: d :: r)
             else if isW a [w!"which", w!"that"] && isW b [w!"depends"] && isW c [w!"only"] && isW d [w!"on"] then some r
+            else if isW a [w!"which", w!"that"] && isW b [w!"depends"] && isW c [w!"on"] then some (d :: r)
             else none
           | _ => none
         let name := inner.takeWhile fun p => isName p && p.tok != Tok.msym 44
