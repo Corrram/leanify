@@ -6528,6 +6528,34 @@ def letMore : Nat → List Chunk → List Bind → List MT → Option (List Bind
           | _ => some (bs.reverse, ds.reverse, cs)
         | none => some (bs.reverse, ds.reverse, cs)
 
+/-- The labels of a list written in the running text, in their order: `(i)`, `(ii)`, … and
+`(a)`, `(b)`, … -/
+def inlineLabels : List (List Codes) :=
+  [[w!"i", w!"ii", w!"iii", w!"iv", w!"v", w!"vi", w!"vii", w!"viii", w!"ix", w!"x"],
+   [w!"a", w!"b", w!"c", w!"d", w!"e", w!"f", w!"g", w!"h"]]
+
+/-- A list written in the running text after a colon (`The following are equivalent: (i)
+$φ$; (ii) $ψ$.`, `Then the following hold: (a) …, (b) ….`): the sentence with the markers of
+a list in place of its labels, as `\begin{enumerate} \item … \end{enumerate}` writes it. The
+first label stands right after the colon, and the labels follow in their order, at least
+two; any other `(i)` is text. -/
+def inlineList (cs : List Chunk) : Option (List Chunk) := do
+  let k ← cs.findIdx? fun c => match c with | .p 58 => true | _ => false
+  let rest := cs.drop (k + 1)
+  let labels ← inlineLabels.find? fun ls => match rest with
+    | .p 40 :: .w l :: .p 41 :: _ => ls.head? == some l
+    | _ => false
+  let rec go : Nat → List Codes → Nat → List Chunk → List Chunk → Option (List Chunk)
+    | 0, _, _, _, _ => none
+    | _ + 1, _, n, [.p 46], acc => if n ≥ 2 then some (acc.reverse ++ [.x, .p 46]) else none
+    | _ + 1, _, _, [], _ => none
+    | f + 1, ls, n, c :: r, acc =>
+      match ls, c, r with
+      | l :: ls', .p 40, .w l' :: .p 41 :: r' => if l == l' then go f ls' (n + 1) r' (.x :: acc) else go f ls n r (c :: acc)
+      | _, _, _ => go f ls n r (c :: acc)
+  let items ← go (rest.length + 1) labels 0 rest []
+  some (cs.take (k + 1) ++ [.x] ++ items)
+
 /-- The chunks between the markers of a list (`\begin{enumerate}`, `\item`, `\end`). -/
 def listItems : List Chunk → List Chunk → List (List Chunk) → List (List Chunk)
   | [], cur, acc => (cur.reverse :: acc).reverse
@@ -7055,8 +7083,26 @@ def supposeSent (cs : List Chunk) : Option Sent := do
     let (hs, r1) ← hypClauses 4 r' []
     if isEnd r1 then return .suppose hs additive caseLike contra (some (.many [b])) else none
   let asBinder := asBinder <|> (plural <|> singular).map Bind.hyp
-  let (hs, r1) ← hypClauses 4 r []
-  if isEnd r1 then some (.suppose hs additive caseLike contra asBinder) else none
+  -- `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$.`:
+  -- as `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)=1$.`, where
+  -- nothing else reads it (of a variable that is bound already it is not read: `supposeIn`).
+  -- A map with its signature is a new variable, as in `sigForm`: its binder comes first.
+  let sigFirst : Bool := match r with
+    | .m ts :: _ => (Math.parseSig ts).isSome
+    | _ => false
+  let asLet (_ : Unit) : Option Sent := do
+    let .m ts :: .w i :: .w a :: r1 := r | none
+    if i != w!"is" || !(a == w!"a" || a == w!"an") then none
+    let (b, r2) ← letBinder (.m ts :: .w w!"be" :: .w a :: r1)
+    if !isEnd r2 then none
+    if sigFirst then return .suppose [] additive caseLike contra (some (.many [b]))
+    match b with
+    | .many [_] => none
+    | _ => some (.suppose [] additive caseLike contra (some b))
+  if sigFirst then if let some s := asLet () then return s
+  match hypClauses 4 r [] with
+  | some (hs, r1) => if isEnd r1 then some (.suppose hs additive caseLike contra asBinder) else asLet ()
+  | none => asLet ()
 
 /-- The words of a contradiction. -/
 def wContradiction : List (List Codes) :=
@@ -9096,7 +9142,12 @@ def sentence (cs : List Chunk) : Option Sent :=
   let cs := if cs.any (fun c => match c with | .w s => s == w!"not" | _ => false) then andNotSubj cs else cs
   match sentence1 cs with
   | some s => some s
-  | none => skipThatIs cs >>= sentence1
+  | none =>
+    match skipThatIs cs >>= sentence1 with
+    | some s => some s
+    -- (a list in the running text, `The following are equivalent: (i) $φ$; (ii) $ψ$.`: as
+    -- the same list in an `enumerate`)
+    | none => inlineList cs >>= sentence1
 
 /-- `[We] let $L$ denote|be the WORDS [of NP [and|of NP]]`, `[we] write $L$ for the WORDS …`,
 `[we] denote by $L$ the WORDS …`: a symbol for a quantity that the article does not

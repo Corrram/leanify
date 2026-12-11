@@ -1275,3 +1275,8 @@ globs = ["Defined.+"]
 name = "Structures"
 srcDir = "tests"
 globs = ["Structures.+"]
+
+[[lean_lib]]
+name = "StatementShapes"
+srcDir = "tests"
+globs = ["StatementShapes.+"]

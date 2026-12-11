@@ -2201,6 +2201,14 @@ def seqRanges : Nat → List PTok → List PTok
         | ⟨.msym 94, _, _⟩ :: r => skipGroup r
         | r => r
       t :: ⟨.mvar a, pa, ma⟩ :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.msym 41, pc, mc⟩ :: seqRanges f rest
+    -- (`\{q_k\}_{k\in\mathbb{N}}`: the same sequence in braces, `(q_k)`)
+    | .csym 123, ⟨.mvar a, pa, ma⟩ :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.csym 125, pc, mc⟩ :: ⟨.msym 95, _, _⟩ :: rest =>
+      if !(match i.tok with | .mvar _ => true | _ => false) then t :: seqRanges f ts else
+      let rest := skipGroup rest
+      let rest := match rest with
+        | ⟨.msym 94, _, _⟩ :: r => skipGroup r
+        | r => r
+      ⟨.msym 40, t.pos, t.math⟩ :: ⟨.mvar a, pa, ma⟩ :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.msym 41, pc, mc⟩ :: seqRanges f rest
     | _, _ => t :: seqRanges f ts
 
 /-- Replace the words of the article's conventions in the text of a sentence (not
@@ -4302,6 +4310,39 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
               (if Notation.hasSlots m.phrase then (Notation.matchPrefix m.phrase alt []).isSome
                else ((matchPhrase m.phrase alt).bind fun (v, _) => if v.isNone then some () else none).isSome)) then alt else cs
         | _ => cs
+      -- (`a sequence that is either non-decreasing or non-increasing`: one of the modifiers
+      -- before `or` and after it, each without `and` or a comma, which would leave open how
+      -- far `or` reaches)
+      let orParts : Option (List Chunk × List Chunk) := if !rel then none else do
+        let k ← cs.findIdx? fun c => match c with | .w o => o == w!"or" | _ => false
+        if k == 0 then none
+        some (cs.take k, cs.drop (k + 1))
+      let joins (ps : List Chunk) : Bool := ps.any fun c => match c with
+        | .w a => a == w!"and" || a == w!"or" | .p 44 => true | _ => false
+      let stO ← get
+      let alt ← match orParts with
+        | some (ca, cb) =>
+          if joins ca then pure none else
+          tryCatch (do
+            let (pa, ra) ← post f true ca []
+            let (pb, rb) ← post f true cb []
+            let cb := cb.take (cb.length - rb.length)
+            if !ra.isEmpty || pa.isEmpty || pb.isEmpty || joins cb then pure none else
+            -- (of a sequence: the property of its terms, at the natural numbers, as before the
+            -- noun)
+            let seqPred (c : List Chunk) : M (Option Tm) := do
+              if !((← get).pendingSeq && ty == .fn .real .real) then return none
+              let c := c.filter fun ch => match ch with | .p 45 => false | _ => true
+              let ws := c.filterMap fun ch => match ch with | .w w => some w | _ => none
+              if ws.length != c.length then return none
+              pure ((seqAdjective (.loc 0) ws).map (Tm.lam ty .tt ·))
+            let a := (← seqPred ca) <|> conjPreds ty pa
+            let b := (← seqPred cb) <|> conjPreds ty pb
+            pure (do let a ← a; let b ← b; some (a, b, rb))) fun _ => pure none
+        | none => pure none
+      if let some (pa, pb, rb) := alt then
+        post f rel rb (Tm.lam ty .tt (.or (.app (shift 1 0 pa) (.loc 0)) (.app (shift 1 0 pb) (.loc 0))) :: acc) else
+      set stO
       let cands := V.mods.filterMap (fun m => if (rel || !m.prenominal) && m.ty == ty then
           if Notation.hasSlots m.phrase then (Notation.matchPrefix m.phrase cs []).map fun (_, r) => (m, r) else
           (matchPhrase m.phrase cs).bind fun (v, r) => if v.isNone then some (m, r) else none
@@ -10784,7 +10825,11 @@ def supposeIn (c : SentCtx) (hyps : List Clause) (additive caseLike contra : Boo
     if contra then fail E.unsupported
     discard <| assumeIn c [b] []
     if hyps.isEmpty then return ([], [])
-  | some b => if !contra && !defined && newVars b then return ← assumeIn c [b] [] else pure ()
+  | some b =>
+    if !contra && !defined && newVars b then return ← assumeIn c [b] []
+    -- (`Suppose that $f$ is a NP with …` read only as `Let`: of a variable bound already, or
+    -- for contradiction, it is not read)
+    else if hyps.isEmpty then fail E.unsupported
   | none => pure ()
   let item := c.ctx.items.headD 0
   -- the assumptions of this proof (of this item), not the headings of its cases
