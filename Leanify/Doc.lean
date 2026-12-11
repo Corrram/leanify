@@ -8994,6 +8994,16 @@ def bindMaths (bs : List Bind) : List MT :=
 /-- Make the definitions of a clause: those after it (`where`) and those inside a
 comparison (`the geometric mean $G\coloneqq\sqrt{ab}$`), which become their symbols. -/
 def inlineClause (c : SentCtx) (bs : List BindInfo) (defs : List MT) (k : Clause) : M Clause := do
+  -- (a definition of the sentence names a new symbol: `…, where $x=1$` of a bound `x` would
+  -- leave the clause about the variable, and the definition unused)
+  let st ← get
+  for d in defs do
+    let key : Option Codes := match d with
+      | .chain (.app h _) _ | .chain h _ => Elab.symKey h
+      | _ => none
+    if let some key := key then
+      if (bs ++ st.envBinders ++ st.fixed.map (·.2)).any (·.name == key) then
+        fail E.finding (w!"$" ++ key ++ w!"$ is a variable here, and the definition in this sentence would name it again: define a new letter, or state the equation as a hypothesis (Suppose that …)")
   for d in defs do discard <| inlineDef c bs d
   let side (m : MT) : M MT := match m with
     | .chain lhs [(.defeq, _)] => do discard <| inlineDef c bs m; pure lhs
@@ -13988,6 +13998,21 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   if let some v := capturedVar then
     let name : Codes := match v with | .mvar ch => [ch] | .cmd nm => 92 :: nm | _ => []
     let msg : Codes := w!"a notation of the article binds $" ++ name ++ w!"$, and the formula it is written with here uses $" ++ name ++ w!"$ as well: the notation would capture it. Rename one of the two"
+    { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }
+  else
+  -- (a trailing `, where $f$ is a NP` of a result binds a new letter, `Grammar.whereBinder`:
+  -- not one that is bound here, which the binder would name again)
+  -- (and a trailing `, where $y=e$` defines a new letter, not a variable of the sentence)
+  let whereClash : List Codes :=
+    (match s.ctx.kind with
+     | .result _ =>
+       let ls := Grammar.whereLetters s.toks
+       if ls.isEmpty || (Grammar.parseSentence s).isSome then [] else ls.filter avoidVars.contains
+     | _ => []) ++
+    (Grammar.whereDefLetters s.toks).filter fun v =>
+      st0.envBinders.any (·.name == v) || st0.fixed.any (·.2.name == v)
+  if let some v := whereClash.head? then
+    let msg : Codes := w!"$" ++ v ++ w!"$ is a variable here, and the where-clause would introduce it again: a where-clause introduces a new letter. For a condition on $" ++ v ++ w!"$, write it as a hypothesis (Suppose that …)"
     { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }
   else
   -- (a sentence of several parts: the sentences it is made of, if it has no other reading,
