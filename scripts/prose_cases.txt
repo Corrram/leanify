@@ -82,3 +82,18 @@ The sequence $(1/n)_{n\ge1}$ is decreasing.
 Let $\{q_k\}_{k\in\mathbb{N}}$ be a sequence of real numbers with $q_k\to1$. Then $q_k^2\to1$.
 Let $(a_n)$ be a sequence of real numbers that is either bounded above or bounded below. Then $(a_n)$ is bounded above or $(a_n)$ is bounded below.
 Let $(a_n)$ be a sequence of positive real numbers with $1/a_n\to\infty$. Then $a_n\to0$.
+Let $x$ denote a real number. Then $x^2\ge0$.
+Let $a,b>0$ and let $m$ denote $\frac{a+b}{2}$. Then $m>0$.
+Let $a,b>0$ and let $m$ denote the number $\frac{a+b}{2}$. Then $m>0$.
+Let $a$ and $b$ be positive real numbers. Let $m$ denote the arithmetic mean $\frac{a+b}{2}$ of $a$ and $b$. Then $m>0$.
+Let $n\ge1$ be an integer. Then $n\in S$. Here $S$ denotes the set of positive divisors of $n$.
+Let $G$ be a group. Then $Z$ is a subgroup of $G$. Here $Z$ denotes the center of $G$.
+Let $G$ be a group. Then $Z$ is a subgroup of $G$. Here, $Z$ denotes the center of $G$.
+Let $a,b>0$. Then $m>0$. Here $m$ denotes $\frac{a+b}{2}$.
+Let $a,b>0$. Then $g\le m$. Here $m\coloneqq\frac{a+b}{2}$ and $g\coloneqq\sqrt{ab}$.
+Let $x>0$. Setting $y:=x^2$, we have $y>0$.
+Let $x>0$. Then there is a real number $c$, which we call the \emph{bound} of $x$, such that $x\le c$.
+Let $x>0$ and let $y\coloneqq x^2+1$, which we call the \emph{lift} of $x$. Then $y>1$.
+Let $x>0$ and let $y\coloneqq x^2+1$; we refer to $y$ as the \emph{lift} of $x$. Then $y>1$.
+Let $a,b>0$. We set \[m:=\frac{a+b}{2}.\] Then $m>0$.
+Let $a,b>0$. Define $m:=\frac{a+b}{2}$. Then $m>0$.

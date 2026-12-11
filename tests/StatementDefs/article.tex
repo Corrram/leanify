@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=core]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+
+% Definitions inside the statement of a result (docs/writing.md, "Definitions in the
+% running text"): each holds for the statement it stands in.
+
+\section{Means}
+
+% `Here …` after the claim that uses it: the definition comes first.
+
+\begin{theorem}\label{am-gm}
+Let $a$ and $b$ be positive real numbers. Then $g\le m$. Here $m\coloneqq\frac{a+b}{2}$ and $g\coloneqq\sqrt{ab}$.
+\end{theorem}
+
+% `Let $X$ denote $e$`: as `Let $X\coloneqq e$`.
+
+\begin{lemma}\label{mean-positive}
+Let $a,b>0$ and let $m$ denote $\frac{a+b}{2}$. Then $m>0$.
+\end{lemma}
+
+% `Let $X$ denote the WORDS $e$ of …`: the words name the value.
+
+\begin{proposition}\label{harmonic}
+Let $a$ and $b$ be positive real numbers. Let $h$ denote the harmonic mean $\frac{2ab}{a+b}$ of $a$ and $b$. Then $h\le\frac{a+b}{2}$.
+\end{proposition}
+
+% `Setting $y\coloneqq e$, we have …`.
+
+\begin{lemma}\label{setting}
+Let $x>0$. Setting $y\coloneqq x+\frac{1}{x}$, we have $y\ge2$.
+\end{lemma}
+
+\section{Probabilities and intervals}
+
+\begin{lemma}\label{absolute}
+Let $x$ be a real number. Then $x\le d$ and $-x\le d$. Here $d$ denotes the absolute value of $x$.
+\end{lemma}
+
+\begin{lemma}\label{odds}
+Let $p\in(0,1)$. Then $o>0$. Here $o$ denotes $\frac{p}{1-p}$.
+\end{lemma}
+
+\begin{lemma}\label{midpoint}
+Let $a$ and $b$ be real numbers with $a<b$. Then $\frac{a+b}{2}\in I$. Here, $I$ denotes the open interval $(a,b)$.
+\end{lemma}
+
+\begin{proposition}\label{variance}
+Let $p\in[0,1]$ and let $q$ denote $1-p$. Then $pq\le\frac{1}{4}$.
+\end{proposition}
+
+% `Let $X$ denote a NP`: as `Let $X$ be a NP`.
+
+\begin{lemma}\label{square}
+Let $x$ denote a real number. Then $x^2\ge0$.
+\end{lemma}
+
+\section{Names}
+
+% A name given to an object is not read: it names the object and says nothing about it.
+
+\begin{theorem}\label{bound}
+Let $x$ be a real number. Then there is an integer $c$, which we call a \emph{ceiling bound} of $x$, such that $x<c$.
+\end{theorem}
+
+\begin{proposition}\label{balance}
+Let $x>0$ and let $y\coloneqq x+\frac{1}{x}$; we refer to $y$ as the \emph{balance} of $x$. Then $y\ge2$.
+\end{proposition}
+
+\begin{lemma}\label{lift}
+Let $x>0$ and let $y\coloneqq x^2+1$, which we call the \emph{lift} of $x$. Then $y>1$.
+\end{lemma}
+
+\end{document}
