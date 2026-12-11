@@ -4719,6 +4719,16 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       if let some d := (← get).sigDom then
         if d != .lam .real .tt .tt then
           if let some body := fnAdjectiveOnNeg (.loc 0) words (shift 1 0 d) then return Tm.lam ty .tt body
+          -- (a word of the vocabulary about a function on the whole line, `twice differentiable`,
+          -- would say more than the text of a function on a smaller domain: refused)
+          -- (not of a sequence, whose words are about its terms: `Cauchy`)
+          let ofTerms : Bool := match d with
+            | .lam _ _ (.app (.prim .isNat) (.loc 0)) | .lam _ _ (.app (.prim .isInt) (.loc 0))
+            | .lam _ _ (.and (.app (.prim .isNat) (.loc 0)) _) | .lam _ _ (.and (.app (.prim .isInt) (.loc 0)) _) => true
+            | _ => false
+          if !ofTerms && ms.all (!·.onDomain) then
+            fail E.finding (w!"`" ++ (words.intersperse [32]).flatten ++
+              w!"` is said of a function on the whole line, and this function has a smaller domain: Leanify does not read it on the domain. Bind the function on $\\mathbb{R}$, or state the property on the domain in a formula")
     match ← theMeaning (fun (m : Modifier) => m.pred) (·.field) cs (ms.map (·, [])) with
     | some (m, _) => slotPred m cs
     | none => fail E.type
@@ -5705,6 +5715,15 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         | .p 45 => true
         | _ => false
       let rest := post.drop pre.length
+      -- (the words are a noun of the vocabulary themselves, `Let $x$ be real with $x\le D$.`: that
+      -- noun, `real $x$ with $x\le D$`, before the kinds of objects that its words would fit as an
+      -- adjective, `real function`)
+      let preWs := pre.filterMap fun c => match c with | .w w => some w | _ => none
+      if !preWs.isEmpty && preWs.length == pre.length &&
+          V.nouns.any (fun n => n.sing == preWs.map PItem.w && n.arg.isNone) then
+        match ← tryCatch (some <$> nounPhrase0 (pre ++ [.m v] ++ rest) outer) (fun _ => pure none) with
+        | some bi => return bi
+        | none => set st00
       let cands : List (List Codes × List Chunk) := present.flatMap fun b =>
         let noun : List Chunk := b.map Chunk.w
         let vm : Chunk := .m v
@@ -7457,11 +7476,12 @@ def tvarsIn (t : Tm) : List Nat :=
     | _ => []
   (go t).eraseDups
 
-def usedBinders (bs : List BindInfo) (used0 : List Codes) : List BindInfo :=
+def usedBinders (bs : List BindInfo) (used0 : List Codes) (opening : List BindInfo := []) : List BindInfo :=
   -- (a binder whose condition is about a used variable is used too: `Let $K$ be a field
-  -- with $\operatorname{char}(K)=p>0$` says what `p` is)
+  -- with $\operatorname{char}(K)=p>0$` says what `p` is; not the binder that a claim opened,
+  -- `For every $y\ge0$ with $h(y)=1$, …`, which a later sentence has only where it names `y`)
   let mentions (j i : Nat) : Bool := match bs[j]? with
-    | some b => b.pred.any fun p => Tm.subst (.num 0) (j - i) p != Tm.subst (.num 1) (j - i) p
+    | some b => !opening.contains b && b.pred.any fun p => Tm.subst (.num 0) (j - i) p != Tm.subst (.num 1) (j - i) p
     | none => false
   let step (u : List Codes) : List Codes :=
     u ++ ((bs.zipIdx.filter fun (b, j) => !u.contains b.name &&
@@ -7734,6 +7754,14 @@ def placeGenerics (gens : List (BindInfo × GenSpec)) (bs : List BindInfo) (fixe
     | some p => (order.take p).all fun (b, ex) =>
         ex || allows s b || (!s.strict && !s.uniform.contains b.name)
     | none => true
+  -- (a constant placed between two binders is one more variable in the scope of the later
+  -- one: its domain refers to the binders before it past the constant, `Let $x\le\Delta$`
+  -- after the constant of `\Delta`)
+  let fix (pre : List (BindInfo × Bool)) (b : BindInfo) : BindInfo :=
+    { b with pred := b.pred.map fun p => pre.reverse.zipIdx.foldl (fun p ((_, ex), j) => if ex then shift 1 j p else p) p }
+  let order := (List.range order.length).map fun i =>
+    let (b, ex) := order[i]!
+    if ex then (b, ex) else (fix (order.take i) b, ex)
   if ok then some order else none
 
 /-- The two sides `(smaller, larger)` of a single inequality. -/
@@ -11894,9 +11922,12 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
           let u1 := (usedBinders st0.envBinders u).map (·.name)
           let u2 := (u1 ++ (st0.envHyps.filter (touches u1)).flatMap about).eraseDups
           if u2.length == u.length then u2 else close f u2
+      -- (the conditions of the sentence's binders are part of the claim: `Suppose that
+      -- $h(0)=0$. Then for all $S\ge0$ and $I>0$ with $h(I)=0$, we have $S\ge0$.`)
+      let bindFree := ((bindMaths binds).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).filter envNames.contains
       cls.map fun cl =>
         let used := close (st0.envHyps.length + st0.envBinders.length + 1)
-          ((clauseFree st0 [] cl).filter envNames.contains).eraseDups
+          ((clauseFree st0 [] cl ++ bindFree).filter envNames.contains).eraseDups
         (st0.envHyps.filter (touches used)).foldr (fun h cl =>
           { cl with clause := Clause.ifClause h.clause cl.clause }) cl
     | _ => st0.envHyps.foldr (fun h acc => acc.map fun cl =>
@@ -11933,7 +11964,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       let free := (cls.flatMap (fun cl => clauseFree st (known ++ clBound) cl)).eraseDups
       -- a variable of the result shadows a definition of the same name
       let free := free.filter fun n => envNames.contains n || !isGlob n
-      usedBinders st.envBinders (free ++ domEnv ++ builtKept)
+      usedBinders st.envBinders (free ++ domEnv ++ builtKept) st.openBinders
     else []
   -- (the binders' domains are in the scope of the inherited binders)
   let bs ← bindersInfos binds inherited
@@ -11947,6 +11978,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     if domEnv.isEmpty then
       modify fun st => { st with envBinders := kept ++ dropShadowed st.envBinders (kept.map (·.name)) }
     else modify fun st => { st with envBinders := st.envBinders ++ kept }
+    modify fun st => { st with openBinders := kept ++ st.openBinders }
   let allBs := inherited ++ bs ++ onVar.toList
   let sc := scopeOf allBs
   let rec go : Nat → List CClause → Option MT → M (List Nat)

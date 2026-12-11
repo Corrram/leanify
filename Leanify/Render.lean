@@ -23,7 +23,7 @@ def varNames : List String := ["x", "y", "z", "s", "t", "a", "b", "p", "q", "w",
 
 def FnProp.word : FnProp → String
   | .convex => "convex" | .strictConvex => "strictly\\ convex" | .strictConcave => "strictly\\ concave"
-  | .strictAnti => "decreasing" | .monotone => "nondecreasing" | .antitone => "nonincreasing"
+  | .strictAnti => "strictly\\ decreasing" | .monotone => "nondecreasing" | .antitone => "nonincreasing"
   | .bounded => "bounded" | .nonneg => "nonnegative" | .pos => "positive"
   | .differentiable => "differentiable" | .contDiff => "C^1" | .injective => "injective"
   | .lowerSemicont => "lsc" | .upperSemicont => "usc" | .lipschitz => "Lipschitz"
@@ -39,7 +39,7 @@ def Prim.tex : Prim → String
   | .ae => "\\operatorname{a.e.}"
   | .compact2 => "\\operatorname{compact}" | .convex2 => "\\operatorname{convex}"
   | .symm2 => "\\operatorname{symmetric}" | .continuousOn => "\\operatorname{continuous}"
-  | .concaveOn => "\\operatorname{concave}" | .strictMonoOn => "\\operatorname{increasing}"
+  | .concaveOn => "\\operatorname{concave}" | .strictMonoOn => "\\operatorname{strictly\\ increasing}"
   | .fnProp k => "\\operatorname{" ++ k.word ++ "}"
   | .setProp k => "\\operatorname{" ++ k.word ++ "}"
   | .realFn k => match k with

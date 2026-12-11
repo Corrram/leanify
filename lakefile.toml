@@ -327,6 +327,12 @@ srcDir = "tests"
 globs = ["Steps.+"]
 
 [[lean_lib]]
+# Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.
+name = "Scopes"
+srcDir = "tests"
+globs = ["Scopes.+"]
+
+[[lean_lib]]
 # The endings of sentences: a definition or a binder after `where`, and a consequence in the
 # same sentence (`; in particular,`, `, hence`, `, so that`), certified by the kernel.
 name = "SentenceEnds"
