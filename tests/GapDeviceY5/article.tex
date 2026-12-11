@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations of wave 1 that need no device: objects and morphisms built from morphisms of a category (pullbacks, pushouts, kernels, cokernels, images, equalizers, products, coproducts, biproducts), relations and kinds of morphisms, whiskering and tensor products of morphisms; adjectives and relations of measures, measures built from measures, independence, laws and moments.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3)}
+
+\begin{lemma}\label{yequalizerι}
+Let $C$ be a category with equalizers, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. Then the equalizer inclusion of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycoequalizerπ}
+Let $C$ be a category with coequalizers, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. Then the coequalizer projection of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ydiagonal}
+Let $C$ be a category with pullbacks, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the pullback diagonal of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yprodlift}
+Let $C$ be a category with binary products, let $W,X,Y\in C$ and let $f\colon W\to X$ and $g\colon W\to Y$ be morphisms. If $f$ is a monomorphism, then the pairing of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycoproddesc}
+Let $C$ be a category with binary coproducts, let $W,X,Y\in C$ and let $f\colon X\to W$ and $g\colon Y\to W$ be morphisms. If $f$ is an epimorphism, then the copairing of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yprodmap}
+Let $C$ be a category with binary products, let $W,X,Y,Z\in C$ and let $f\colon W\to Y$ and $g\colon X\to Z$ be morphisms. If $f$ is a monomorphism and $g$ is a monomorphism, then the product morphism of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycoprodmap}
+Let $C$ be a category with binary coproducts, let $W,X,Y,Z\in C$ and let $f\colon W\to Y$ and $g\colon X\to Z$ be morphisms. If $f$ is an epimorphism and $g$ is an epimorphism, then the coproduct morphism of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ybiprodlift}
+Let $C$ be a preadditive category with binary biproducts, let $W,X,Y\in C$ and let $f\colon W\to X$ and $g\colon W\to Y$ be morphisms. If $f$ is a monomorphism, then the biproduct pairing of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ybiproddesc}
+Let $C$ be a preadditive category with binary biproducts, let $W,X,Y\in C$ and let $f\colon X\to W$ and $g\colon Y\to W$ be morphisms. If $f$ is an epimorphism, then the biproduct copairing of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ybiprodmap}
+Let $C$ be a preadditive category with binary biproducts, let $W,X,Y,Z\in C$ and let $f\colon W\to Y$ and $g\colon X\to Z$ be morphisms. If $f$ is a monomorphism and $g$ is a monomorphism, then the biproduct morphism of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ywhiskerleft}
+Let $C$ be a monoidal category, let $X,Y,Z\in C$ and let $f\colon Y\to Z$ be a morphism. If $f$ is an isomorphism, then the left whiskering of $f$ by $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ywhiskerright}
+Let $C$ be a monoidal category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the right whiskering of $f$ by $Z$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ytensorhom}
+Let $C$ be a monoidal category, let $W,X,Y,Z\in C$ and let $f\colon W\to X$ and $g\colon Y\to Z$ be morphisms. If $f$ is an isomorphism and $g$ is an isomorphism, then the tensor morphism of $f$ and $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycartesianlift}
+Let $C$ be a cartesian monoidal category, let $T,X,Y\in C$ and let $f\colon T\to X$ and $g\colon T\to Y$ be morphisms. If $f$ is a monomorphism, then the tensor pairing of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yprodfst}
+Let $C$ be a preadditive category with binary products and let $X,Y\in C$. Then the first product projection of $X$ and $Y$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yprodsnd}
+Let $C$ be a preadditive category with binary products and let $X,Y\in C$. Then the second product projection of $X$ and $Y$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycoprodinl}
+Let $C$ be a preadditive category with binary coproducts and let $X,Y\in C$. Then the first coproduct inclusion of $X$ and $Y$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycoprodinr}
+Let $C$ be a preadditive category with binary coproducts and let $X,Y\in C$. Then the second coproduct inclusion of $X$ and $Y$ is a monomorphism.
+\end{lemma}
+
+\end{document}

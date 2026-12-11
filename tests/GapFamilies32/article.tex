@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Uniformly summable families of maps, families of elements and subsets, sequences of sets, set-valued maps, chosen countable bases.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Families, sequences, set systems and filter bases}
+
+\begin{lemma}\label{fullshiftcylinder}
+Let $G$ be a set and let $A$ be a set. Let $x\colon G\to A$ and $y\colon G\to A$ be maps and let $U\subseteq G$. If $y$ is in the configuration cylinder of $x$ over $U$, then $y$ is in the configuration cylinder of $x$ over $U$.
+\end{lemma}
+
+\begin{lemma}\label{isinternal}
+Let $I$ be a set and let $M$ be an additive commutative monoid. Let $(A_i)_{i\in I}$ be a family of subsets of $M$. If $A$ is internally direct, then $A$ is internally direct.
+\end{lemma}
+
+\begin{lemma}\label{ishomogeneous}
+Let $I$ be a set and let $M$ be an additive commutative monoid. Let $(A_i)_{i\in I}$ be a family of subsets of $M$ and let $B\subseteq M$. If $A$ is homogeneously splitting $B$, then $A$ is homogeneously splitting $B$.
+\end{lemma}
+
+\begin{lemma}\label{accumulatefam}
+Let $I$ be a preordered set and let $X$ be a set. Let $(A_i)_{i\in I}$ be a family of subsets of $X$. Let $i\in I$ and let $B$ be the accumulation of $A$ up to $i$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{dissipatefam}
+Let $I$ be a preordered set and let $X$ be a set. Let $(A_i)_{i\in I}$ be a family of subsets of $X$. Let $i\in I$ and let $B$ be the dissipation of $A$ up to $i$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{isbasis}
+Let $I$ and $X$ be sets. Let $(A_i)_{i\in I}$ be a family of subsets of $X$ and let $J\subseteq I$. If $A$ is basis-forming on $J$, then $A$ is basis-forming on $J$.
+\end{lemma}
+
+\begin{lemma}\label{iscountablebasis}
+Let $I$ and $X$ be sets. Let $(A_i)_{i\in I}$ be a family of subsets of $X$ and let $J\subseteq I$. If $A$ is countably basis-forming on $J$, then $A$ is basis-forming on $J$.
+\end{lemma}
+
+\begin{lemma}\label{isantitonebasis}
+Let $I$ be a preordered set and let $X$ be a set. Let $(A_i)_{i\in I}$ be a family of subsets of $X$. If $A$ is antitonely basis-forming, then $A$ is antitonely basis-forming.
+\end{lemma}
+
+\begin{lemma}\label{isfiltration}
+Let $I$ be a preordered set and let $X$ be a set. Let $(A_i)_{i\in I}$ be a family of subsets of $X$ and let $(B_i)_{i\in I}$ be a family of subsets of $X$. If $A$ is filtration-forming over $B$, then $A$ is filtration-forming over $B$.
+\end{lemma}
+
+\begin{lemma}\label{isringfiltration}
+Let $I$ be an ordered additive monoid and let $R$ be a ring. Let $(A_i)_{i\in I}$ be a family of subsets of $R$ and let $(B_i)_{i\in I}$ be a family of subsets of $R$. If $A$ is ring-filtration-forming over $B$, then $A$ is ring-filtration-forming over $B$.
+\end{lemma}
+
+\begin{lemma}\label{hasopenlowersections}
+Let $X$ be a topological space and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. If $R$ is lower-section-open, then $R$ is lower-section-open.
+\end{lemma}
+
+\begin{lemma}\label{hasopenlowersectionson}
+Let $X$ be a topological space and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. Let $A\subseteq X$. If $R$ is lower-section-open on $A$, then $R$ is lower-section-open on $A$.
+\end{lemma}
+
+\begin{lemma}\label{hasopencgraph}
+Let $X$ be a topological space and let $Y$ be a topological space. Let $R$ be a relation from $X$ to $Y$. If $R$ is cograph-open, then $R$ is cograph-open.
+\end{lemma}
+
+\begin{lemma}\label{disjointed}
+Let $X$ be a set. Let $(A_n)_{n\ge 0}$ be a sequence of subsets of $X$. Let $n\ge0$ be an integer and let $B$ be the disjointed member of $A$ at $n$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{mempartition}
+Let $X$ be a set. Let $(A_n)_{n\ge 0}$ be a sequence of subsets of $X$. Let $n\ge0$ be an integer and let $\mathcal{B}$ be the membership partition of $A$ at stage $n$. Let $C\subseteq X$. If $C\in\mathcal{B}$, then $C\in\mathcal{B}$.
+\end{lemma}
+
+\begin{lemma}\label{mempartitionset}
+Let $X$ be a set. Let $(A_n)_{n\ge 0}$ be a sequence of subsets of $X$. Let $n\ge0$ be an integer and let $x\in X$. Let $B$ be the membership cell of $A$ at stage $n$ around $x$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{firstdiff}
+Let $X$ be a set and let $x\colon\mathbb{N}\to X$ and $y\colon\mathbb{N}\to X$ be maps. Let $k$ be the earliest-difference index of $x$ and $y$. Then $k=k$.
+\end{lemma}
+
+\begin{lemma}\label{pinatcylinder}
+Let $X$ be a set and let $x\colon\mathbb{N}\to X$ and $y\colon\mathbb{N}\to X$ be maps. Let $n\ge0$ be an integer. If $y$ is in the sequence cylinder of $x$ of length $n$, then $y$ is in the sequence cylinder of $x$ of length $n$.
+\end{lemma}
+
+\begin{lemma}\label{arithgeom}
+Let $R$ be a ring and let $a,b,u\in R$. Let $n\ge0$ be an integer and let $y$ be the arithmetic-geometric sequence of $a$ and $b$ from $u$ at $n$. Then $y=y$.
+\end{lemma}
+
+\end{document}

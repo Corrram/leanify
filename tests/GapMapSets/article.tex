@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Equicontinuous and point-separating sets of maps; block systems; systems of cliques; elliptic sequences indexed by the integers.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sets of maps, block systems, elliptic sequences}
+
+\begin{lemma}\label{blocksystem}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $\mathcal{A}$ be a set of subsets of $X$. If $\mathcal{A}$ is block-partitioning, then $\mathcal{A}$ is block-partitioning.
+\end{lemma}
+
+\begin{lemma}\label{countablyseparating}
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. Let $A\subseteq X$. If $A$ is countably separated under $\mathcal{A}$, then $A$ is countably separated under $\mathcal{A}$.
+\end{lemma}
+
+\begin{lemma}\label{scottcontinuouson}
+Let $X$ be a preordered set and let $Y$ be a preordered set. Let $f\colon X\to Y$ be a map and let $\mathcal{A}$ be a set of subsets of $X$. If $f$ is scott-continuous along $\mathcal{A}$, then $f$ is scott-continuous along $\mathcal{A}$.
+\end{lemma}
+
+\begin{lemma}\label{cliquesetof}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $n\ge0$ be an integer and let $\mathcal{B}$ be the system of cliques of size $n$ of $G$. Then $V=V$.
+\end{lemma}
+
+\begin{lemma}\label{indepsetsetof}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $n\ge0$ be an integer and let $\mathcal{B}$ be the system of anticliques of size $n$ of $G$. Then $V=V$.
+\end{lemma}
+
+\begin{lemma}\label{isellipticsequenceof}
+Let $R$ be a commutative ring and let $W\colon\mathbb{Z}\to R$ be a map. If $W$ is elliptic along the integers, then $W$ is elliptic along the integers.
+\end{lemma}
+
+\begin{lemma}\label{isellipticdvdsequenceof}
+Let $R$ be a commutative ring and let $W\colon\mathbb{Z}\to R$ be a map. If $W$ is elliptic-divisible along the integers, then $W$ is elliptic-divisible along the integers.
+\end{lemma}
+
+\begin{lemma}\label{normedsof}
+Let $R$ be a commutative ring and let $b,c,d\in R$. Let $n$ be an integer and let $y$ be the normalised elliptic divisibility sequence of $b$ by $c$ over $d$ at $n$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{prenormedsof}
+Let $R$ be a commutative ring and let $b,c,d\in R$. Let $n$ be an integer and let $y$ be the auxiliary elliptic divisibility sequence of $b$ by $c$ over $d$ at $n$. Then $y=y$.
+\end{lemma}
+
+\end{document}

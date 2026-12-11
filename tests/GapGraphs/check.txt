@@ -14,6 +14,8 @@ tests/GapGraphs/article.tex:64:126: info: claim 12: \forall X\in \mathrm{Type},\
 tests/GapGraphs/article.tex:68:78: info: claim 13: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SimpleGraph}(X),\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop},\ \operatorname{Bip}(y)(z)(s)\Rightarrow \operatorname{Bip}(y)(s)(z)
 tests/GapGraphs/article.tex:72:56: info: claim 14: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SimpleGraph}(X),\ \sqsubseteq(y)(y)
 tests/GapGraphs/article.tex:76:90: info: claim 15: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SimpleGraph}(X),\ \forall z\in \operatorname{SimpleGraph}(X),\ \operatorname{Free}(z)(y)\Rightarrow \neg \sqsubseteq(z)(y)
-tests/GapGraphs/article.tex: 0 definitions, 16 claims
-  results: 42 compiled, 0 failed, 0 prose (of 42)
-  all: 42 compiled, 0 failed, 0 prose (of 42)
+tests/GapGraphs/article.tex:80:88: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Fintype}(Y)\land \operatorname{DecidableEq}(Y)\Rightarrow (\forall z\in \operatorname{SimpleGraph}(Y),\ \operatorname{Symm}(A(z))))
+tests/GapGraphs/article.tex:84:88: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Fintype}(Y)\land \operatorname{DecidableEq}(Y)\Rightarrow (\forall z\in \operatorname{SimpleGraph}(Y),\ \operatorname{tr}(A(z))=0))
+tests/GapGraphs/article.tex: 0 definitions, 18 claims
+  results: 46 compiled, 0 failed, 0 prose (of 46)
+  all: 46 compiled, 0 failed, 0 prose (of 46)

@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Graded orders with their grade, linear categories, shifted categories, enriched categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Structures over a second type}
+
+\begin{lemma}\label{graded_order}
+Let $O$ be a preordered set and let $X$ be a graded order over $O$. Let $a\in X$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{graded_order_with_minimal_grades}
+Let $O$ be a preordered set and let $X$ be a min-graded order over $O$. Let $a\in X$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{graded_order_with_maximal_grades}
+Let $O$ be a preordered set and let $X$ be a max-graded order over $O$. Let $a\in X$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{graded_order_with_extreme_grades}
+Let $O$ be a preordered set and let $X$ be a bounded-graded order over $O$. Let $a\in X$. Then $a\le a$.
+\end{lemma}
+
+\begin{lemma}\label{grade_mono}
+Let $O$ be a preordered set and let $X$ be a graded order over $O$. Let $a,b\in X$ with $a<b$. Let $s$ be the grade of $a$ and let $t$ be the grade of $b$. Then $s<t$.
+\end{lemma}
+
+\begin{lemma}\label{linear_category}
+Let $R$ be a semiring and let $C$ be a linear category over $R$. Let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{category_with_shifts}
+Let $A$ be an additive monoid and let $C$ be a shifted category over $A$. Let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{enriched_category}
+Let $V$ be a monoidal category and let $C$ be an enriched category over $V$. Let $X\in C$. Then $X=X$.
+\end{lemma}
+
+\end{document}

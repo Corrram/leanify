@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations said through the devices of batch U: colimits said by their point (van Kampen and universal colimits).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory through the devices of batch U, batch X (4)}
+
+\begin{lemma}\label{vankampen}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $L\in C$. If $L$ is a van Kampen colimit of $F$, then $L$ is a universal colimit of $F$.
+\end{lemma}
+
+\begin{lemma}\label{universalcolimit}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $L\in C$. If $L$ is a universal colimit of $F$, then $L$ is a colimit of $F$.
+\end{lemma}
+
+\end{document}

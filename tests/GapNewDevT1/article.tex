@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give an element of a quotient, a type synonym, a basis or a partial bijection (wave 3 of full Mathlib support, 2026-12-09): an element of a quotient by a representative (the class as the set of its representatives), elements of a type synonym by their values, a basis as a family of vectors, a partial bijection by its map with its source and target.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a new device, batch T}
+
+\begin{lemma}\label{quotientgroupmk}
+Let $G$ be a group, let $H$ be a subgroup of $G$ and let $x,y\in G$. If $x^{-1}y\in H$, then $y$ lies in the left coset of $x$ modulo $H$.
+\end{lemma}
+
+\begin{lemma}\label{quotientaddgroupmk}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$ and let $x,y\in R$. If $-x+y\in I$, then $y$ lies in the additive coset of $x$ modulo $I$.
+\end{lemma}
+
+\begin{lemma}\label{idealquotientmk}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$ and let $x,y\in R$. If $x-y\in I$, then $y$ lies in the residue class of $x$ modulo $I$.
+\end{lemma}
+
+\begin{lemma}\label{submodulequotientmk}
+Let $R$ be a ring, let $M$ be a module over $R$, let $N$ be a submodule of $M$ and let $x,y\in M$. If $x-y\in N$, then $y$ lies in the class of $x$ modulo $N$.
+\end{lemma}
+
+\begin{lemma}\label{quotientmk}
+Let $X$ be a set, let $\sim$ be an equivalence relation on $X$ and let $x,y\in X$. If $x\sim y$, then $y$ lies in the equivalence class of $x$ under $\sim$.
+\end{lemma}
+
+\begin{lemma}\label{quotientout}
+Let $X$ be a set, let $\sim$ be an equivalence relation on $X$ and let $x\in X$. Let $y$ be the chosen representative of $x$ under $\sim$. Then $y\sim x$.
+\end{lemma}
+
+\begin{lemma}\label{zmodcast}
+Let $R$ be a ring and let $n$ be a positive integer. Let $a$ be the residue of $0$ modulo $n$ in $R$. Then $a=0$.
+\end{lemma}
+
+\begin{lemma}\label{zmodvalminabs}
+Let $n$ be a positive integer and let $a$ be the least absolute residue of $0$ modulo $n$. Then $a=0$.
+\end{lemma}
+
+\begin{lemma}\label{zmodchi4}
+Let $a$ be the nontrivial character modulo four at $1$. Then $a=1$.
+\end{lemma}
+
+\begin{lemma}\label{zmodchi8}
+Let $a$ be the quadratic character modulo eight at $1$. Then $a=1$.
+\end{lemma}
+
+\begin{lemma}\label{zmodchi8prime}
+Let $a$ be the twisted quadratic character modulo eight at $1$. Then $a=1$.
+\end{lemma}
+
+\begin{lemma}\label{aeeqfunmk}
+Let $X$ be a measurable space, let $Y$ be a topological space, let $\mu$ be a measure on $X$ and let $f,g\colon X\to Y$ be maps. If $f$ is ae-equivalent to $g$ under $\mu$, then $g$ is ae-equivalent to $f$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{aeeqfuncast}
+Let $X$ be a measurable space, let $Y$ be a topological space, let $\mu$ be a measure on $X$, let $f,g\colon X\to Y$ be maps and let $x\in X$. If $f$ is ae-equivalent to $g$ under $\mu$, then the ae-class representative of $f$ under $\mu$ at $x$ equals the ae-class representative of $g$ under $\mu$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{aeeqfunconst}
+Let $X$ be a measurable space, let $Y$ be a topological space, let $\mu$ be a measure on $X$, let $c\in Y$ and let $f\colon X\to Y$ be a map with $f(x)=c$ for all $x\in X$. Then $f$ is ae-constant with value $c$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{aeeqfunintegrable}
+Let $X$ be a measurable space, let $E$ be a normed space, let $\mu$ be a measure on $X$ and let $f,g\colon X\to E$ be maps. If $f$ is ae-equivalent to $g$ under $\mu$ and $f$ is ae-class integrable under $\mu$, then $g$ is ae-class integrable under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{idealquotientfactor}
+Let $R$ be a commutative ring, let $I$ and $J$ be ideals of $R$ and let $x\in R$. If $I\subseteq J$, then $x$ lies in the residue class of $x$ modulo $I$ reduced modulo $J$.
+\end{lemma}
+
+\begin{lemma}\label{submodulefactor}
+Let $R$ be a ring, let $M$ be a module over $R$, let $N$ and $L$ be submodules of $M$ and let $x\in M$. If $N\subseteq L$, then $x$ lies in the class of $x$ modulo $N$ reduced modulo $L$.
+\end{lemma}
+
+\begin{lemma}\label{idealquotientmap}
+Let $R$ and $S$ be commutative rings, let $f\colon R\to S$ be a ring homomorphism, let $I$ be an ideal of $R$, let $J$ be an ideal of $S$ and let $x\in R$. If $f(I)\subseteq J$, then $f(x)$ lies in the induced residue class of $x$ along $f$ modulo $I$ and $J$.
+\end{lemma}
+
+\end{document}

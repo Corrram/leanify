@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): measurable joins, meets and quotients, closed sets approximable from above, analytic and measurably separable sets, and the extended (semi)normed monoids.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Measurable structures, analytic sets and extended normed monoids}
+
+\begin{lemma}\label{measurable-sup}
+Let $X$ be a measurable lattice. Then $X$ has measurable constant joins.
+\end{lemma}
+
+\begin{lemma}\label{measurable-inf}
+Let $X$ be a measurable lattice. Then $X$ has measurable constant meets.
+\end{lemma}
+
+\begin{lemma}\label{measurable-div2}
+Let $G$ be a measurable group. Then $G$ has measurable division.
+\end{lemma}
+
+\begin{lemma}\label{measurable-div}
+Let $G$ be a measurable group. Then $G$ has measurable constant quotients.
+\end{lemma}
+
+\begin{lemma}\label{outer-approx-closed}
+Let $X$ be a metric space. Then $X$ has closed sets approximable from above.
+\end{lemma}
+
+\begin{lemma}\label{closed-analytic}
+Let $X$ be a Polish space and let $A\subseteq X$ be closed. Then $A$ is an analytic set.
+\end{lemma}
+
+\begin{lemma}\label{measurable-analytic}
+Let $X$ be a Polish Borel space and let $A\subseteq X$ be measurable. Then $A$ is an analytic set.
+\end{lemma}
+
+\begin{lemma}\label{analytic-image}
+Let $X$ and $Y$ be topological spaces, let $f\colon X\to Y$ be continuous and let $A\subseteq X$ be an analytic set. Then $f(A)$ is an analytic set.
+\end{lemma}
+
+\begin{lemma}\label{measurably-separable}
+Let $X$ be a measurable space, let $A\subseteq X$ be measurable and let $B\subseteq X$. If $A\cap B=\emptyset$, then $A$ is measurably separable from $B$.
+\end{lemma}
+
+\begin{lemma}\label{eseminormed-add-monoid}
+Let $X$ be an extended seminormed additive monoid and let $x\in X$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{enormed-add-monoid}
+Let $X$ be an extended normed additive monoid and let $x\in X$. Then $0+x=x$.
+\end{lemma}
+
+\begin{lemma}\label{eseminormed-add-comm-monoid}
+Let $X$ be an extended seminormed additive commutative monoid and let $x,y\in X$. Then $x+y=y+x$.
+\end{lemma}
+
+\begin{lemma}\label{enormed-add-comm-monoid}
+Let $X$ be an extended normed additive commutative monoid and let $x,y\in X$. Then $x+y=y+x$.
+\end{lemma}
+
+\begin{lemma}\label{eseminormed-monoid}
+Let $X$ be an extended seminormed monoid and let $x\in X$. Then $x\cdot 1=x$.
+\end{lemma}
+
+\begin{lemma}\label{enormed-monoid}
+Let $X$ be an extended normed monoid and let $x\in X$. Then $1\cdot x=x$.
+\end{lemma}
+
+\begin{lemma}\label{eseminormed-comm-monoid}
+Let $X$ be an extended seminormed commutative monoid and let $x,y\in X$. Then $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{enormed-comm-monoid}
+Let $X$ be an extended normed commutative monoid and let $x,y\in X$. Then $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{measurable-smul}
+Let $G$ be a measurable group, let $X$ be a measurable action set over $G$ and let $g\in G$. Let $f\colon X\to X$ be a map. If $f(x)=g\cdot x$ for every $x\in X$, then $f$ is measurable.
+\end{lemma}
+
+\begin{lemma}\label{measurable-smul2}
+Let $G$ be a measurable group, let $X$ be a jointly measurable action set over $G$ and let $g\in G$. Let $f\colon X\to X$ be a map. If $f(x)=g\cdot x$ for every $x\in X$, then $f$ is measurable.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Normed modules, CW complexes, localizations away from an element, valued rings, covering maps, cocycles, matrices of size two.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Single rows: topology, rings, number theory, orders}
+
+\begin{lemma}\label{hollowbox}
+Let $R$ be a locally finite ordered ring and let $n\ge0$ be an integer. Let $B$ be the hollow box of $R$ at radius $n$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{sigmafiniteset}
+Let $X$ be a measurable space and let $Y$ be a Hausdorff topological additive group. Let $\mu$ be a measure on $X$ and let $f\colon X\to Y$ be a map. Let $S$ be the sigma-finite carrier of $f$ under $\mu$. Then $S\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{measurablevadd}
+Let $G$ be a measurable additive group and let $X$ be a measurable additive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{measurablevadd2}
+Let $G$ be a measurable additive group and let $X$ be a jointly measurable additive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{measurablepow}
+Let $G$ be a measurable group with measurable powers and let $x\in G$. Then $x\cdot 1=x$.
+\end{lemma}
+
+\begin{lemma}\label{bernoullipoly}
+Let $K$ be a field of characteristic zero and let $n\ge0$ be an integer. Then the degree of the bernoulli polynomial of index $n$ over $K$ equals the degree of the bernoulli polynomial of index $n$ over $K$.
+\end{lemma}
+
+\begin{lemma}\label{valuativetopology}
+Let $R$ be a valuative-topology ring and let $x\in R$. Then $x$ is valuatively at most $x$.
+\end{lemma}
+
+\begin{lemma}\label{nalocalfield}
+Let $K$ be a nonarchimedean local field and let $x\in K$. Then $x$ is valuatively at most $x$.
+\end{lemma}
+
+\begin{lemma}\label{dedekindzeta}
+Let $K$ be a number field and let $s>1$ be a real number. Let $y$ be the dedekind zeta value of $K$ at $s$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{iscocycle1of}
+Let $G$ be a group and let $A$ be an acted additive abelian group over $G$. Let $f\colon G\to A$ be a map. If $f$ is a one-cocycle, then $f$ is a one-cocycle.
+\end{lemma}
+
+\begin{lemma}\label{iscoboundary1of}
+Let $G$ be a group and let $A$ be an acted additive abelian group over $G$. Let $f\colon G\to A$ be a map. If $f$ is a one-coboundary, then $f$ is a one-coboundary.
+\end{lemma}
+
+\begin{lemma}\label{ismulcocycle1of}
+Let $G$ be a group and let $A$ be an acted abelian group over $G$. Let $f\colon G\to A$ be a map. If $f$ is a multiplicative one-cocycle, then $f$ is a multiplicative one-cocycle.
+\end{lemma}
+
+\begin{lemma}\label{ismulcoboundary1of}
+Let $G$ be a group and let $A$ be an acted abelian group over $G$. Let $f\colon G\to A$ be a map. If $f$ is a multiplicative one-coboundary, then $f$ is a multiplicative one-coboundary.
+\end{lemma}
+
+\begin{lemma}\label{isboundary0}
+Let $G$ be a group and let $A$ be an acted additive abelian group over $G$. Let $a\in A$. If $a$ is a zero-boundary, then $a$ is a zero-boundary.
+\end{lemma}
+
+\begin{lemma}\label{localiso}
+Let $R$ be a commutative ring, let $A$ be a locally-isomorphic commutative algebra over $R$ and let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\end{document}

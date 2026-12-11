@@ -1,0 +1,77 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={realfunctions,series}]{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+
+% Shapes of statements (docs/writing.md): a list of statements written in the running text,
+% a hypothesis that binds its variable, a sequence written by its terms with the range of
+% its index, `either … or` in a relative clause, and a sequence that tends to infinity.
+% The expected reading is check.txt.
+
+\section{Lists in the running text}
+
+% A list after a colon, with the labels (i), (ii), … or (a), (b), …, is read as the same
+% list in an enumerate. Equivalent statements: each is equivalent to the next.
+
+\begin{lemma}\label{abs}
+Let $x$ be a real number. The following are equivalent: (i) $x\ge0$; (ii) $\lvert x\rvert=x$.
+\end{lemma}
+
+\begin{lemma}\label{integers}
+Let $n$ be an integer. The following are equivalent: (a) $n\ge1$; (b) $n>0$; (c) $n-1\ge0$.
+\end{lemma}
+
+% Statements that hold: each item is a claim.
+
+\begin{lemma}\label{powers}
+Let $x$ be a real number with $x>1$. Then the following hold: (i) $x^2>1$; (ii) $x^3>x$.
+\end{lemma}
+
+\begin{lemma}\label{gaps}
+Let $m$ and $n$ be integers with $m<n$. Then the following hold: (a) $m+1\le n$, and (b) $n-m\ge1$.
+\end{lemma}
+
+\section{A hypothesis that binds its variable}
+
+% `Suppose that $X$ is a NOUN …` of a letter that nothing binds is `Let $X$ be a NOUN …`.
+
+\begin{theorem}\label{suppose}
+Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a function with $f(x)\ge x^2$ for all $x\in\mathbb{R}$. Then $f(1)\ge1$.
+\end{theorem}
+
+\begin{theorem}\label{supposecont}
+Suppose that $g\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $g(0)=1$. Then $g(0)+g(0)=2$.
+\end{theorem}
+
+\section{Sequences written by their terms, with the range of the index}
+
+% `(1/n)_{n\ge1}` is the sequence 1, 1/2, 1/3, …: its term at the natural number j is the
+% formula at n=j+1.
+
+\begin{lemma}\label{harmonic}
+The sequence $(1/n)_{n\ge1}$ is bounded.
+\end{lemma}
+
+\begin{lemma}\label{halves}
+The sequence $(\frac{1}{2^k})_{k\ge0}$ is decreasing.
+\end{lemma}
+
+% A named sequence in braces, `\{q_k\}_{k\in\mathbb{N}}`, is the sequence `(q_k)`.
+
+\begin{lemma}\label{braces}
+Let $\{q_k\}_{k\in\mathbb{N}}$ be a sequence of real numbers with $q_k\ge1$ for all $k$. Then $q_k^2\ge q_k$ for all $k$.
+\end{lemma}
+
+\section{Either … or, and tending to infinity}
+
+\begin{lemma}\label{either}
+Let $(a_n)$ be a sequence of real numbers that is either non-decreasing or non-increasing. Then $(a_n)$ is monotone.
+\end{lemma}
+
+\begin{lemma}\label{infinity}
+Let $(a_n)$ be a sequence of real numbers with $a_n\ge n$ for all $n$. Then $a_n\to\infty$.
+\end{lemma}
+
+\end{document}

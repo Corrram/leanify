@@ -1,5 +1,5 @@
 name = "leanify"
-version = "0.10.0"
+version = "0.11.0"
 description = "Mathematical articles in LaTeX, compiled and checked by Lean"
 license = "Apache-2.0"
 defaultTargets = ["Leanify"]
@@ -58,6 +58,13 @@ globs = ["Demo.+"]
 name = "Notation"
 srcDir = "tests"
 globs = ["Notation.+"]
+
+[[lean_lib]]
+# Text that is not a sentence (`\iffalse … \fi`, drawings and diagrams, the headings of
+# items), compiled by the kernel (a test of the lexer and the segmenter).
+name = "NotText"
+srcDir = "tests"
+globs = ["NotText.+"]
 
 [[lean_lib]]
 # The demonstration article with a false theorem, refuted in Lean (a test of the
@@ -275,6 +282,24 @@ srcDir = "tests"
 globs = ["Relations.+"]
 
 [[lean_lib]]
+# Notions that an article defines, used at concrete instances: the variables of the result
+# of a definition read from the object (`halving` of a map of R^9, `short` of a map of a
+# metric space Y), existence with `with` in a condition, a formula and a clause with its
+# binders, subsets of R^n (no proofs: the statements are compiled and stated).
+name = "NotionInstances"
+srcDir = "tests"
+globs = ["NotionInstances.+"]
+
+[[lean_lib]]
+# Endings of sentences: big O, o and asymptotic equivalence as a variable tends to a point
+# (also `\text{as }` in a display, and `a_n\sim b_n` alone), a constant `depending on $p$`
+# without `only`, and a quantifier with `with` inside `such that`; analysis, combinatorics
+# and probability (no proofs: the statements are compiled and stated).
+name = "LimitsConstants"
+srcDir = "tests"
+globs = ["LimitsConstants.+"]
+
+[[lean_lib]]
 # Notions of the running text and the adjectives of the unit-square field, with the
 # model that the vocabulary names (no proofs: the statements are compiled and stated).
 name = "Notions"
@@ -300,6 +325,13 @@ globs = ["Assumed.+"]
 name = "Steps"
 srcDir = "tests"
 globs = ["Steps.+"]
+
+[[lean_lib]]
+# The endings of sentences: a definition or a binder after `where`, and a consequence in the
+# same sentence (`; in particular,`, `, hence`, `, so that`), certified by the kernel.
+name = "SentenceEnds"
+srcDir = "tests"
+globs = ["SentenceEnds.+"]
 
 [[lean_lib]]
 # The fields hilbert and markov: operators on L^2, their powers and norms, and the Markov
@@ -445,6 +477,35 @@ globs = ["GapGraphs.+"]
 
 [[lean_lib]]
 # Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# more classes of Mathlib as nouns of types, and the floor of an element of a floor ring.
+name = "GapStructures"
+srcDir = "tests"
+globs = ["GapStructures.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# relations of elements of an ordered set, of a monoid and of a space, and of maps.
+name = "GapRelations"
+srcDir = "tests"
+globs = ["GapRelations.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# the intervals and the rays of an ordered set of the article.
+name = "GapIntervals"
+srcDir = "tests"
+globs = ["GapIntervals.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# classes of Mathlib as nouns of types (structures with a zero, rings without a unit, bounded
+# orders, seminormed structures).
+name = "GapClasses"
+srcDir = "tests"
+globs = ["GapClasses.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
 # square matrices over a ring of the article. One of the articles that GapTypes was split into.
 name = "GapMatrices"
 srcDir = "tests"
@@ -530,6 +591,14 @@ globs = ["TypeIdeals.+"]
 name = "RunningText"
 srcDir = "tests"
 globs = ["RunningText.+"]
+
+[[lean_lib]]
+# Definitions inside the statement of a result (`Here $T$ denotes …`, `Let $m$ denote $e$`,
+# `Setting $y\coloneqq e$, we have …`, names given to objects), compiled by the kernel and
+# certified.
+name = "StatementDefs"
+srcDir = "tests"
+globs = ["StatementDefs.+"]
 
 [[lean_lib]]
 # Nouns of the article for tuples (`A dynamical system is a pair $(X,T)$ where …`): a
@@ -1275,3 +1344,1729 @@ globs = ["Defined.+"]
 name = "Structures"
 srcDir = "tests"
 globs = ["Structures.+"]
+
+# The test articles of entries added in parallel (mathlib-gap/README.md, Working in parallel):
+# each segment writes the libraries of its articles after its own line.
+# «SegA3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A:
+# classes of lattices and of complete partial orders, and elements of a lattice.
+name = "GapLattices"
+srcDir = "tests"
+globs = ["GapLattices.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A:
+# ordered sets with atoms, order ideals, cofinal subsets, chains.
+name = "GapOrders"
+srcDir = "tests"
+globs = ["GapOrders.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A,
+# round 2: circular orders, elements of Heyting algebras, subsets of and maps between ordered sets.
+name = "GapPosets"
+srcDir = "tests"
+globs = ["GapPosets.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment A,
+# round 2: sets with one element or a code, closures and kinds of relations, sets without progressions, maps.
+name = "GapSets"
+srcDir = "tests"
+globs = ["GapSets.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Maps on sets, relations and codes.
+name = "GapSets3"
+srcDir = "tests"
+globs = ["GapSets3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Chains, lattices and additive combinatorics.
+name = "GapOrder3"
+srcDir = "tests"
+globs = ["GapOrder3.+"]
+
+# (end of segment A)
+# «SegB3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
+# shelves and racks, torsors and action sets, modules and algebras over a ring, elements of monoids.
+name = "GapActions"
+srcDir = "tests"
+globs = ["GapActions.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
+# rings without a unit or associativity, idempotent semirings, star structures, the spectrum.
+name = "GapRings"
+srcDir = "tests"
+globs = ["GapRings.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B:
+# magmas, cancellative semigroups and monoids, monoids with zero, ordered monoids.
+name = "GapMonoids"
+srcDir = "tests"
+globs = ["GapMonoids.+"]
+
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B,
+# round 2: elements of monoids, maps, lattice-ordered groups, floors, the Kleene star.
+name = "GapElements"
+srcDir = "tests"
+globs = ["GapElements.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment B,
+# round 2: euclidean domains, normalization, cancellative and Dedekind-finite monoids, Lie ring
+# modules, additive actions.
+name = "GapDomains"
+srcDir = "tests"
+globs = ["GapDomains.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Ordered monoids, semirings and modules.
+name = "GapOrdered3"
+srcDir = "tests"
+globs = ["GapOrdered3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Magmas, monoids, quantales and actions.
+name = "GapMonoids3"
+srcDir = "tests"
+globs = ["GapMonoids3.+"]
+
+# (end of segment B)
+# «SegC3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
+# measurable spaces, normed structures and further properties of spaces.
+name = "GapMeasurable"
+srcDir = "tests"
+globs = ["GapMeasurable.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
+# subsets, points and maps of spaces.
+name = "GapAnalysis"
+srcDir = "tests"
+globs = ["GapAnalysis.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C:
+# classes of spaces as phrases of types.
+name = "GapSpaces"
+srcDir = "tests"
+globs = ["GapSpaces.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C,
+# round 2: further properties of topological and uniform spaces.
+name = "GapTopology"
+srcDir = "tests"
+globs = ["GapTopology.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C,
+# round 2: measurable, bornological and normed structures; actions on spaces.
+name = "GapNormed"
+srcDir = "tests"
+globs = ["GapNormed.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment C,
+# round 2: subsets and maps of spaces; sets of a real normed space.
+name = "GapConvex"
+srcDir = "tests"
+globs = ["GapConvex.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Topology, round 3: maps, subsets and properties of spaces.
+name = "GapTopology3"
+srcDir = "tests"
+globs = ["GapTopology3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Properties of spaces, round 3.
+name = "GapSpaces3"
+srcDir = "tests"
+globs = ["GapSpaces3.+"]
+
+# (end of segment C)
+# «SegD3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
+# adjectives and numbers of groups and monoids, blocks and fixed points of an action.
+name = "GapGroups"
+srcDir = "tests"
+globs = ["GapGroups.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
+# modules over a ring, rank conditions of rings, the permanent and operations on polynomials.
+name = "GapModules"
+srcDir = "tests"
+globs = ["GapModules.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/), segment D:
+# algebras and extensions over a ring or a field of the article.
+name = "GapExtensions"
+srcDir = "tests"
+globs = ["GapExtensions.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# rings, extensions, modules and number fields (segment D, round 2).
+name = "GapFields"
+srcDir = "tests"
+globs = ["GapFields.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# groups, blocks, complements and cosets (segment D, round 2).
+name = "GapSubgroups"
+srcDir = "tests"
+globs = ["GapSubgroups.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Valuative relations, binomial rings, resolvents and elements of algebras.
+name = "GapRingTheory3"
+srcDir = "tests"
+globs = ["GapRingTheory3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Modules, algebras, extensions and Lie algebras.
+name = "GapModules3"
+srcDir = "tests"
+globs = ["GapModules3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Shelves, divisible groups, cosets, linear sets and additive actions.
+name = "GapActions3"
+srcDir = "tests"
+globs = ["GapActions3.+"]
+
+# (end of segment D)
+# «SegE3: test articles» (after this line)
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# simple graphs: more notions (segment E, round 2).
+name = "GapGraphTheory"
+srcDir = "tests"
+globs = ["GapGraphTheory.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# square matrices: more notions (segment E, round 2).
+name = "GapMatrixAlgebra"
+srcDir = "tests"
+globs = ["GapMatrixAlgebra.+"]
+
+[[lean_lib]]
+# Entries of the field types added from the ledger of what Mathlib has (mathlib-gap/):
+# polynomials: more notions (segment E, round 2).
+name = "GapPolynomialRings"
+srcDir = "tests"
+globs = ["GapPolynomialRings.+"]
+
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Simple graphs: cliques, matchings, copies and extremal graphs.
+name = "GapGraphs3"
+srcDir = "tests"
+globs = ["GapGraphs3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Square matrices: block triangular, row operations, adjoint pairs and echelon forms.
+name = "GapMatrices3"
+srcDir = "tests"
+globs = ["GapMatrices3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials: cyclotomic products, Hilbert polynomials, Newton steps, trinomials.
+name = "GapPolynomials3"
+srcDir = "tests"
+globs = ["GapPolynomials3.+"]
+
+# (end of segment E)
+# «SegF3: test articles» (after this line)
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): C*-algebras, normed and locally convex spaces, and sets of a real normed space.
+name = "GapAnalysis3"
+srcDir = "tests"
+globs = ["GapAnalysis3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Spheres, betweenness, inversion and maps of real normed spaces.
+name = "GapGeometry3"
+srcDir = "tests"
+globs = ["GapGeometry3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Measurable structures, analytic sets and extended normed monoids.
+name = "GapMeasure3"
+srcDir = "tests"
+globs = ["GapMeasure3.+"]
+
+# (end of segment F)
+# «SegA: test articles» (after this line): the open segment
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Notions that need a property of the type.
+name = "GapProperties"
+srcDir = "tests"
+globs = ["GapProperties.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families and sets of subsets.
+name = "GapFamilies"
+srcDir = "tests"
+globs = ["GapFamilies.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Verbs of the vocabulary.
+name = "GapVerbs"
+srcDir = "tests"
+globs = ["GapVerbs.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Modules over two rings of scalars.
+name = "GapScalars"
+srcDir = "tests"
+globs = ["GapScalars.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Calculus of maps between normed spaces over a field.
+name = "GapCalculus"
+srcDir = "tests"
+globs = ["GapCalculus.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Indicators, meromorphic maps, families of vectors.
+name = "GapMaps4"
+srcDir = "tests"
+globs = ["GapMaps4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories.
+name = "GapCategories"
+srcDir = "tests"
+globs = ["GapCategories.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories with structure.
+name = "GapCategoryClasses"
+srcDir = "tests"
+globs = ["GapCategoryClasses.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Objects of a category.
+name = "GapCategoryObjects"
+srcDir = "tests"
+globs = ["GapCategoryObjects.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of categories and of objects.
+name = "GapCategoryClasses2"
+srcDir = "tests"
+globs = ["GapCategoryClasses2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of categories and of objects.
+name = "GapCategoryClasses3"
+srcDir = "tests"
+globs = ["GapCategoryClasses3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of categories and of objects.
+name = "GapCategoryClasses4"
+srcDir = "tests"
+globs = ["GapCategoryClasses4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of categories and of objects.
+name = "GapCategoryClasses5"
+srcDir = "tests"
+globs = ["GapCategoryClasses5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on a category, objects and families of objects.
+name = "GapCategoryObjects2"
+srcDir = "tests"
+globs = ["GapCategoryObjects2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on a category, objects and families of objects.
+name = "GapCategoryObjects3"
+srcDir = "tests"
+globs = ["GapCategoryObjects3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on a category, objects and families of objects.
+name = "GapCategoryObjects4"
+srcDir = "tests"
+globs = ["GapCategoryObjects4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Calculus over a normed field.
+name = "GapCalculus2"
+srcDir = "tests"
+globs = ["GapCalculus2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families of elements.
+name = "GapFamilies2"
+srcDir = "tests"
+globs = ["GapFamilies2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of subsets.
+name = "GapSetSystems"
+srcDir = "tests"
+globs = ["GapSetSystems.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite subsets.
+name = "GapFiniteSets"
+srcDir = "tests"
+globs = ["GapFiniteSets.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations on sets, maps of a set, set-valued maps.
+name = "GapRelMaps1"
+srcDir = "tests"
+globs = ["GapRelMaps1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations on sets, maps of a set, set-valued maps.
+name = "GapRelMaps2"
+srcDir = "tests"
+globs = ["GapRelMaps2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Line derivatives, cliques, unique products, Birkhoff sums.
+name = "GapMixed5"
+srcDir = "tests"
+globs = ["GapMixed5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures over a second type.
+name = "GapOverTypes"
+srcDir = "tests"
+globs = ["GapOverTypes.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Gradients on a real Hilbert space.
+name = "GapGradients"
+srcDir = "tests"
+globs = ["GapGradients.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Charted spaces, quivers, parameters that are numbers.
+name = "GapQuivers"
+srcDir = "tests"
+globs = ["GapQuivers.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Convex spaces, generated relations, differences and translates.
+name = "GapUntried"
+srcDir = "tests"
+globs = ["GapUntried.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Divisibility sequences, similar families, periodic points, fixed sets.
+name = "GapMixed6"
+srcDir = "tests"
+globs = ["GapMixed6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on objects, bicategories, graded families, sets of pairs.
+name = "GapStructured1"
+srcDir = "tests"
+globs = ["GapStructured1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures on objects, bicategories, graded families, sets of pairs.
+name = "GapStructured2"
+srcDir = "tests"
+globs = ["GapStructured2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations between two types, bijections of a type, families of maps.
+name = "GapRelFam1"
+srcDir = "tests"
+globs = ["GapRelFam1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Relations between two types, bijections of a type, families of maps.
+name = "GapRelFam2"
+srcDir = "tests"
+globs = ["GapRelFam2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Computability, maps of two arguments, exact pairs of maps.
+name = "GapComputable"
+srcDir = "tests"
+globs = ["GapComputable.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of finite sets and chosen elements.
+name = "GapSetFamilies"
+srcDir = "tests"
+globs = ["GapSetFamilies.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of maps, block systems, elliptic sequences.
+name = "GapMapSets"
+srcDir = "tests"
+globs = ["GapMapSets.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Fundamental domains, measures as objects, representatives.
+name = "GapMeasures2"
+srcDir = "tests"
+globs = ["GapMeasures2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite sets, objects from a proof, three types, calculus.
+name = "GapFiniteAlg1"
+srcDir = "tests"
+globs = ["GapFiniteAlg1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite sets, objects from a proof, three types, calculus.
+name = "GapFiniteAlg2"
+srcDir = "tests"
+globs = ["GapFiniteAlg2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finite sets, objects from a proof, three types, calculus.
+name = "GapFiniteAlg3"
+srcDir = "tests"
+globs = ["GapFiniteAlg3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Triangulated and concrete categories, further structures on objects.
+name = "GapCategoryClasses61"
+srcDir = "tests"
+globs = ["GapCategoryClasses61.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Triangulated and concrete categories, further structures on objects.
+name = "GapCategoryClasses62"
+srcDir = "tests"
+globs = ["GapCategoryClasses62.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families, sequences, set systems and filter bases.
+name = "GapFamilies31"
+srcDir = "tests"
+globs = ["GapFamilies31.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families, sequences, set systems and filter bases.
+name = "GapFamilies32"
+srcDir = "tests"
+globs = ["GapFamilies32.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families, sequences, set systems and filter bases.
+name = "GapFamilies33"
+srcDir = "tests"
+globs = ["GapFamilies33.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail1"
+srcDir = "tests"
+globs = ["GapTail1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail2"
+srcDir = "tests"
+globs = ["GapTail2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail3"
+srcDir = "tests"
+globs = ["GapTail3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: topology, rings, number theory, orders.
+name = "GapTail4"
+srcDir = "tests"
+globs = ["GapTail4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB1"
+srcDir = "tests"
+globs = ["GapTailB1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB2"
+srcDir = "tests"
+globs = ["GapTailB2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB3"
+srcDir = "tests"
+globs = ["GapTailB3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Single rows: algebra, analysis, combinatorics, computability.
+name = "GapTailB4"
+srcDir = "tests"
+globs = ["GapTailB4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of maps.
+name = "GapSetsOfMaps"
+srcDir = "tests"
+globs = ["GapSetsOfMaps.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): One type with two classes over two other types.
+name = "GapTwoOver"
+srcDir = "tests"
+globs = ["GapTwoOver.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Entries of two types said of an element, a subset or a point.
+name = "GapWithdrawn"
+srcDir = "tests"
+globs = ["GapWithdrawn.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows of round four: functional calculus, central actions, multiple transitivity, flows.
+name = "GapRoundFourA1"
+srcDir = "tests"
+globs = ["GapRoundFourA1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows of round four: functional calculus, central actions, multiple transitivity, flows.
+name = "GapRoundFourA2"
+srcDir = "tests"
+globs = ["GapRoundFourA2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows of round four: functional calculus, central actions, multiple transitivity, flows.
+name = "GapRoundFourA3"
+srcDir = "tests"
+globs = ["GapRoundFourA3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB1"
+srcDir = "tests"
+globs = ["GapRoundFourB1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB2"
+srcDir = "tests"
+globs = ["GapRoundFourB2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB3"
+srcDir = "tests"
+globs = ["GapRoundFourB3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB4"
+srcDir = "tests"
+globs = ["GapRoundFourB4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round four, batch K.
+name = "GapRoundFourB5"
+srcDir = "tests"
+globs = ["GapRoundFourB5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round five, batch N.
+name = "GapMoreBinders1"
+srcDir = "tests"
+globs = ["GapMoreBinders1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round five, batch N.
+name = "GapMoreBinders2"
+srcDir = "tests"
+globs = ["GapMoreBinders2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Tuples and matrices indexed by numbers or over fixed number types.
+name = "GapTuplesMatrices1"
+srcDir = "tests"
+globs = ["GapTuplesMatrices1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Tuples and matrices indexed by numbers or over fixed number types.
+name = "GapTuplesMatrices2"
+srcDir = "tests"
+globs = ["GapTuplesMatrices2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Tuples and matrices indexed by numbers or over fixed number types.
+name = "GapTuplesMatrices3"
+srcDir = "tests"
+globs = ["GapTuplesMatrices3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families of types.
+name = "GapDependentFamilies1"
+srcDir = "tests"
+globs = ["GapDependentFamilies1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Families of types.
+name = "GapDependentFamilies2"
+srcDir = "tests"
+globs = ["GapDependentFamilies2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes1"
+srcDir = "tests"
+globs = ["GapCoveredTypes1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes2"
+srcDir = "tests"
+globs = ["GapCoveredTypes2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes3"
+srcDir = "tests"
+globs = ["GapCoveredTypes3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes4"
+srcDir = "tests"
+globs = ["GapCoveredTypes4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes5"
+srcDir = "tests"
+globs = ["GapCoveredTypes5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes6"
+srcDir = "tests"
+globs = ["GapCoveredTypes6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredComplex1"
+srcDir = "tests"
+globs = ["GapCoveredComplex1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredNumbersArithmetic1"
+srcDir = "tests"
+globs = ["GapCoveredNumbersArithmetic1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypesComplex1"
+srcDir = "tests"
+globs = ["GapCoveredTypesComplex1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredSpecial1"
+srcDir = "tests"
+globs = ["GapCoveredSpecial1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredFunctionalequations1"
+srcDir = "tests"
+globs = ["GapCoveredFunctionalequations1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredNumbersArithmeticCongruences1"
+srcDir = "tests"
+globs = ["GapCoveredNumbersArithmeticCongruences1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredStructures1"
+srcDir = "tests"
+globs = ["GapCoveredStructures1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredLearning1"
+srcDir = "tests"
+globs = ["GapCoveredLearning1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredRealfunctions1"
+srcDir = "tests"
+globs = ["GapCoveredRealfunctions1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredConvexity1"
+srcDir = "tests"
+globs = ["GapCoveredConvexity1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredGraphs1"
+srcDir = "tests"
+globs = ["GapCoveredGraphs1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredCounting1"
+srcDir = "tests"
+globs = ["GapCoveredCounting1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredAnalyticnumbertheory1"
+srcDir = "tests"
+globs = ["GapCoveredAnalyticnumbertheory1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredMatrices1"
+srcDir = "tests"
+globs = ["GapCoveredMatrices1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredNumbersArithmeticSpecialnumbers1"
+srcDir = "tests"
+globs = ["GapCoveredNumbersArithmeticSpecialnumbers1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skipped rows that existing phrases say.
+name = "GapCoveredTypes7"
+srcDir = "tests"
+globs = ["GapCoveredTypes7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch P.
+name = "GapNumbersAnalysis1"
+srcDir = "tests"
+globs = ["GapNumbersAnalysis1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch P.
+name = "GapNumbersAnalysis2"
+srcDir = "tests"
+globs = ["GapNumbersAnalysis2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch P.
+name = "GapNumbersAnalysis3"
+srcDir = "tests"
+globs = ["GapNumbersAnalysis3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch R.
+name = "GapStructuralRest1"
+srcDir = "tests"
+globs = ["GapStructuralRest1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch R.
+name = "GapStructuralRest2"
+srcDir = "tests"
+globs = ["GapStructuralRest2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch Q.
+name = "GapTheories1"
+srcDir = "tests"
+globs = ["GapTheories1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Round six, batch Q.
+name = "GapTheories2"
+srcDir = "tests"
+globs = ["GapTheories2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch V.
+name = "GapReopenedA1"
+srcDir = "tests"
+globs = ["GapReopenedA1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch V.
+name = "GapReopenedA2"
+srcDir = "tests"
+globs = ["GapReopenedA2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch V.
+name = "GapReopenedA3"
+srcDir = "tests"
+globs = ["GapReopenedA3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch V.
+name = "GapReopenedA4"
+srcDir = "tests"
+globs = ["GapReopenedA4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch W.
+name = "GapReopenedB1"
+srcDir = "tests"
+globs = ["GapReopenedB1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch W.
+name = "GapReopenedB2"
+srcDir = "tests"
+globs = ["GapReopenedB2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch W.
+name = "GapReopenedB3"
+srcDir = "tests"
+globs = ["GapReopenedB3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Reopened by the skip audit, batch W.
+name = "GapReopenedB4"
+srcDir = "tests"
+globs = ["GapReopenedB4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ1"
+srcDir = "tests"
+globs = ["GapDeviceZ1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ2"
+srcDir = "tests"
+globs = ["GapDeviceZ2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ3"
+srcDir = "tests"
+globs = ["GapDeviceZ3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ4"
+srcDir = "tests"
+globs = ["GapDeviceZ4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ5"
+srcDir = "tests"
+globs = ["GapDeviceZ5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ6"
+srcDir = "tests"
+globs = ["GapDeviceZ6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ7"
+srcDir = "tests"
+globs = ["GapDeviceZ7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ8"
+srcDir = "tests"
+globs = ["GapDeviceZ8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ9"
+srcDir = "tests"
+globs = ["GapDeviceZ9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ10"
+srcDir = "tests"
+globs = ["GapDeviceZ10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ11"
+srcDir = "tests"
+globs = ["GapDeviceZ11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory as a reader capability (batch U).
+name = "GapCatU1"
+srcDir = "tests"
+globs = ["GapCatU1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory as a reader capability (batch U).
+name = "GapCatU2"
+srcDir = "tests"
+globs = ["GapCatU2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory as a reader capability (batch U).
+name = "GapCatU3"
+srcDir = "tests"
+globs = ["GapCatU3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bijections and embeddings said as maps (wave 1, batch Y).
+name = "GapDeviceY1"
+srcDir = "tests"
+globs = ["GapDeviceY1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bijections and embeddings said as maps (wave 1, batch Y).
+name = "GapDeviceY2"
+srcDir = "tests"
+globs = ["GapDeviceY2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bijections and embeddings said as maps (wave 1, batch Y, part 2).
+name = "GapDeviceY3"
+srcDir = "tests"
+globs = ["GapDeviceY3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ12"
+srcDir = "tests"
+globs = ["GapDeviceZ12.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ13"
+srcDir = "tests"
+globs = ["GapDeviceZ13.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ14"
+srcDir = "tests"
+globs = ["GapDeviceZ14.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Natural transformations as a reader capability (batch U).
+name = "GapCatU4"
+srcDir = "tests"
+globs = ["GapCatU4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X.
+name = "GapDeviceX1"
+srcDir = "tests"
+globs = ["GapDeviceX1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X.
+name = "GapDeviceX2"
+srcDir = "tests"
+globs = ["GapDeviceX2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X.
+name = "GapDeviceX3"
+srcDir = "tests"
+globs = ["GapDeviceX3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X.
+name = "GapDeviceX4"
+srcDir = "tests"
+globs = ["GapDeviceX4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X (2).
+name = "GapDeviceX5"
+srcDir = "tests"
+globs = ["GapDeviceX5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a new device, batch T.
+name = "GapNewDevT1"
+srcDir = "tests"
+globs = ["GapNewDevT1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a new device, batch T.
+name = "GapNewDevT2"
+srcDir = "tests"
+globs = ["GapNewDevT2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS1"
+srcDir = "tests"
+globs = ["GapSortS1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS2"
+srcDir = "tests"
+globs = ["GapSortS2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS3"
+srcDir = "tests"
+globs = ["GapSortS3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS4"
+srcDir = "tests"
+globs = ["GapSortS4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch S.
+name = "GapSortS5"
+srcDir = "tests"
+globs = ["GapSortS5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms and objects, limits and forks as a reader capability (batch U).
+name = "GapCatU5"
+srcDir = "tests"
+globs = ["GapCatU5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms and objects, limits and forks as a reader capability (batch U).
+name = "GapCatU6"
+srcDir = "tests"
+globs = ["GapCatU6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ15"
+srcDir = "tests"
+globs = ["GapDeviceZ15.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ16"
+srcDir = "tests"
+globs = ["GapDeviceZ16.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bundled maps said as maps, batch X (3).
+name = "GapDeviceX6"
+srcDir = "tests"
+globs = ["GapDeviceX6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY4"
+srcDir = "tests"
+globs = ["GapDeviceY4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY5"
+srcDir = "tests"
+globs = ["GapDeviceY5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY6"
+srcDir = "tests"
+globs = ["GapDeviceY6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY7"
+srcDir = "tests"
+globs = ["GapDeviceY7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY8"
+srcDir = "tests"
+globs = ["GapDeviceY8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY9"
+srcDir = "tests"
+globs = ["GapDeviceY9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3).
+name = "GapDeviceY10"
+srcDir = "tests"
+globs = ["GapDeviceY10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ17"
+srcDir = "tests"
+globs = ["GapDeviceZ17.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ18"
+srcDir = "tests"
+globs = ["GapDeviceZ18.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a new device, batch T.
+name = "GapNewDevT3"
+srcDir = "tests"
+globs = ["GapNewDevT3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Short complexes as a reader capability (batch U).
+name = "GapCatU7"
+srcDir = "tests"
+globs = ["GapCatU7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch WZ.
+name = "GapDeviceWZ1"
+srcDir = "tests"
+globs = ["GapDeviceWZ1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch WZ.
+name = "GapDeviceWZ2"
+srcDir = "tests"
+globs = ["GapDeviceWZ2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ.
+name = "GapCatVZ1"
+srcDir = "tests"
+globs = ["GapCatVZ1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ.
+name = "GapCatVZ2"
+srcDir = "tests"
+globs = ["GapCatVZ2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ.
+name = "GapCatVZ3"
+srcDir = "tests"
+globs = ["GapCatVZ3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ.
+name = "GapCatVZ4"
+srcDir = "tests"
+globs = ["GapCatVZ4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with measures, lists and multisets, batch QN.
+name = "GapDeviceQN1"
+srcDir = "tests"
+globs = ["GapDeviceQN1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with measures, lists and multisets, batch QN.
+name = "GapDeviceQN2"
+srcDir = "tests"
+globs = ["GapDeviceQN2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with measures, lists and multisets, batch QN.
+name = "GapDeviceQN3"
+srcDir = "tests"
+globs = ["GapDeviceQN3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a new device, batch T.
+name = "GapNewDevT4"
+srcDir = "tests"
+globs = ["GapNewDevT4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Cochain complexes as a reader capability (batch U).
+name = "GapCatU8"
+srcDir = "tests"
+globs = ["GapCatU8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms, weak limits and canonical isomorphisms, batch OZ.
+name = "GapCatOZ1"
+srcDir = "tests"
+globs = ["GapCatOZ1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms, weak limits and canonical isomorphisms, batch OZ.
+name = "GapCatOZ2"
+srcDir = "tests"
+globs = ["GapCatOZ2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms, weak limits and canonical isomorphisms, batch OZ.
+name = "GapCatOZ3"
+srcDir = "tests"
+globs = ["GapCatOZ3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms, weak limits and canonical isomorphisms, batch OZ.
+name = "GapCatOZ4"
+srcDir = "tests"
+globs = ["GapCatOZ4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Limits and colimits as objects (batch U).
+name = "GapCatU9"
+srcDir = "tests"
+globs = ["GapCatU9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch Z.
+name = "GapDeviceZ19"
+srcDir = "tests"
+globs = ["GapDeviceZ19.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Abelian images, weak limits, chosen morphisms, measures and independence (wave 1 direct rows, batch Y, part 4).
+name = "GapDeviceY11"
+srcDir = "tests"
+globs = ["GapDeviceY11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Abelian images, weak limits, chosen morphisms, measures and independence (wave 1 direct rows, batch Y, part 4).
+name = "GapDeviceY13"
+srcDir = "tests"
+globs = ["GapDeviceY13.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Abelian images, weak limits, chosen morphisms, measures and independence (wave 1 direct rows, batch Y, part 4).
+name = "GapDeviceY14"
+srcDir = "tests"
+globs = ["GapDeviceY14.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a new device, batch T.
+name = "GapNewDevT5"
+srcDir = "tests"
+globs = ["GapNewDevT5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory through the devices of batch U, batch X (4).
+name = "GapDeviceX7"
+srcDir = "tests"
+globs = ["GapDeviceX7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with substructures and power series, batch QN.
+name = "GapDeviceQN4"
+srcDir = "tests"
+globs = ["GapDeviceQN4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said with substructures and power series, batch QN.
+name = "GapDeviceQN5"
+srcDir = "tests"
+globs = ["GapDeviceQN5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Commutative semigroups and Weierstrass division and preparation, batch QN.
+name = "GapDeviceQN6"
+srcDir = "tests"
+globs = ["GapDeviceQN6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Comparison morphisms, pushout-products and image maps, batch OZ.
+name = "GapCatOZ5"
+srcDir = "tests"
+globs = ["GapCatOZ5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Comparison morphisms, pushout-products and image maps, batch OZ.
+name = "GapCatOZ6"
+srcDir = "tests"
+globs = ["GapCatOZ6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Morphisms under a condition, kernels of composites and limits in products, batch OZ.
+name = "GapCatOZ7"
+srcDir = "tests"
+globs = ["GapCatOZ7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch WZ.
+name = "GapDeviceWZ3"
+srcDir = "tests"
+globs = ["GapDeviceWZ3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch WZ.
+name = "GapDeviceWZ4"
+srcDir = "tests"
+globs = ["GapDeviceWZ4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bilinear, multilinear and quadratic maps, batch WZ.
+name = "GapDeviceWZ5"
+srcDir = "tests"
+globs = ["GapDeviceWZ5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bilinear, multilinear and quadratic maps, batch WZ.
+name = "GapDeviceWZ6"
+srcDir = "tests"
+globs = ["GapDeviceWZ6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ (2).
+name = "GapCatVZ5"
+srcDir = "tests"
+globs = ["GapCatVZ5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ (2).
+name = "GapCatVZ6"
+srcDir = "tests"
+globs = ["GapCatVZ6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ (3).
+name = "GapCatVZ7"
+srcDir = "tests"
+globs = ["GapCatVZ7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ (3).
+name = "GapCatVZ8"
+srcDir = "tests"
+globs = ["GapCatVZ8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch KN.
+name = "GapSortKN1"
+srcDir = "tests"
+globs = ["GapSortKN1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from types, batch KN.
+name = "GapSortKN2"
+srcDir = "tests"
+globs = ["GapSortKN2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from two types, batch KN.
+name = "GapSortKN3"
+srcDir = "tests"
+globs = ["GapSortKN3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sorts built from two types, batch KN.
+name = "GapSortKN4"
+srcDir = "tests"
+globs = ["GapSortKN4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Tensor products of modules, batch MN.
+name = "GapTensorMN1"
+srcDir = "tests"
+globs = ["GapTensorMN1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Finitely supported maps and direct sums, batch MN.
+name = "GapFinsuppMN1"
+srcDir = "tests"
+globs = ["GapFinsuppMN1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sums over direct sums and decompositions, batch MN.
+name = "GapFinsuppMN2"
+srcDir = "tests"
+globs = ["GapFinsuppMN2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Tensor products of algebras and base change, batch MN.
+name = "GapTensorMN2"
+srcDir = "tests"
+globs = ["GapTensorMN2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Morphisms built from a proof of a condition, batch OZ.
+name = "GapCatOZ8"
+srcDir = "tests"
+globs = ["GapCatOZ8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Morphisms built from a proof of a condition, batch OZ.
+name = "GapCatOZ9"
+srcDir = "tests"
+globs = ["GapCatOZ9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Category theory rows, batch VZ (4).
+name = "GapCatVZ9"
+srcDir = "tests"
+globs = ["GapCatVZ9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Dual spaces said by the map device, batch WZ.
+name = "GapDeviceWZ7"
+srcDir = "tests"
+globs = ["GapDeviceWZ7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Primes of algebras, submodules, matrices, filters and Haar measures, batch QB.
+name = "GapDeviceQB1"
+srcDir = "tests"
+globs = ["GapDeviceQB1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Primes of algebras, submodules, matrices, filters and Haar measures, batch QB.
+name = "GapDeviceQB2"
+srcDir = "tests"
+globs = ["GapDeviceQB2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lie algebras, power series, filters, localizations and central series, batch QB.
+name = "GapDeviceQB3"
+srcDir = "tests"
+globs = ["GapDeviceQB3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lie algebras, power series, filters, localizations and central series, batch QB.
+name = "GapDeviceQB4"
+srcDir = "tests"
+globs = ["GapDeviceQB4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lie algebras, power series, filters, localizations and central series, batch QB.
+name = "GapDeviceQB5"
+srcDir = "tests"
+globs = ["GapDeviceQB5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Disjoint unions of families of subsets, batch MN.
+name = "GapSigmaMN1"
+srcDir = "tests"
+globs = ["GapSigmaMN1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of functors, batch VZ (5).
+name = "GapCatVZ10"
+srcDir = "tests"
+globs = ["GapCatVZ10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Product categories, batch VZ (6).
+name = "GapCatVZ11"
+srcDir = "tests"
+globs = ["GapCatVZ11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Large categories as sorts of the vocabulary: schemes (agent LZ).
+name = "GapLargeLZ1"
+srcDir = "tests"
+globs = ["GapLargeLZ1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Large categories as sorts of the vocabulary: schemes (agent LZ).
+name = "GapLargeLZ2"
+srcDir = "tests"
+globs = ["GapLargeLZ2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Large categories as sorts of the vocabulary: rings, spaces, groups, simplicial sets (agent LZ).
+name = "GapLargeLZ3"
+srcDir = "tests"
+globs = ["GapLargeLZ3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Grothendieck topologies on a category (agent LZ).
+name = "GapLargeLZ4"
+srcDir = "tests"
+globs = ["GapLargeLZ4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Power series in several variables, batch KS.
+name = "GapSortKS1"
+srcDir = "tests"
+globs = ["GapSortKS1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Extended nonnegative real numbers, batch KS.
+name = "GapSortKS2"
+srcDir = "tests"
+globs = ["GapSortKS2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Extended natural numbers, batch KS.
+name = "GapSortKS3"
+srcDir = "tests"
+globs = ["GapSortKS3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lebesgue spaces, extended numbers and dimensions, batch KT.
+name = "GapSortKT1"
+srcDir = "tests"
+globs = ["GapSortKT1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lebesgue spaces, extended numbers and dimensions, batch KT.
+name = "GapSortKT2"
+srcDir = "tests"
+globs = ["GapSortKT2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lebesgue spaces, extended numbers and dimensions, batch KT.
+name = "GapSortKT3"
+srcDir = "tests"
+globs = ["GapSortKT3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Slice and coslice categories, batch OY.
+name = "GapCatOY1"
+srcDir = "tests"
+globs = ["GapCatOY1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Slice and coslice categories, batch OY.
+name = "GapCatOY2"
+srcDir = "tests"
+globs = ["GapCatOY2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Arrow categories and subobjects, batch OX.
+name = "GapCatOX1"
+srcDir = "tests"
+globs = ["GapCatOX1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Product categories and categories of functors, batch VY (1).
+name = "GapCatVY1"
+srcDir = "tests"
+globs = ["GapCatVY1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures chosen on objects, batch VY (2).
+name = "GapCatVY2"
+srcDir = "tests"
+globs = ["GapCatVY2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Structures chosen on objects, batch VY (2).
+name = "GapCatVY3"
+srcDir = "tests"
+globs = ["GapCatVY3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials in several variables and other sorts, batch MP.
+name = "GapMiscMP1"
+srcDir = "tests"
+globs = ["GapMiscMP1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials in several variables and other sorts, batch MP.
+name = "GapMiscMP2"
+srcDir = "tests"
+globs = ["GapMiscMP2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials in several variables and other sorts, batch MP.
+name = "GapMiscMP3"
+srcDir = "tests"
+globs = ["GapMiscMP3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): The extended real numbers, batch KT.
+name = "GapSortKT4"
+srcDir = "tests"
+globs = ["GapSortKT4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): The extended real numbers, batch KT.
+name = "GapSortKT5"
+srcDir = "tests"
+globs = ["GapSortKT5.+"]
+
+# (end of segment A)
+# «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Arithmetic functions and kinds of integers of Mathlib (round 3).
+name = "GapArithmetic3"
+srcDir = "tests"
+globs = ["GapArithmetic3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Special functions and functions of a complex number of Mathlib (round 3).
+name = "GapSpecial3"
+srcDir = "tests"
+globs = ["GapSpecial3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Counting numbers and integer functions of Mathlib (round 3).
+name = "GapNumbers3"
+srcDir = "tests"
+globs = ["GapNumbers3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): More functions of integers.
+name = "GapArithmetic4"
+srcDir = "tests"
+globs = ["GapArithmetic4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): More special and complex functions.
+name = "GapSpecial4"
+srcDir = "tests"
+globs = ["GapSpecial4.+"]
+
+[[lean_lib]]
+# The reader: sentences that the agents adding vocabulary found it could not read (batch RD).
+name = "GapReaderRD1"
+srcDir = "tests"
+globs = ["GapReaderRD1.+"]
+
+[[lean_lib]]
+# The reader: sentences that the agents adding vocabulary found it could not read (batch RD, 2).
+name = "GapReaderRD2"
+srcDir = "tests"
+globs = ["GapReaderRD2.+"]
+
+[[lean_lib]]
+# The reader: sentences that the agents adding vocabulary found it could not read, or read wrongly (batch RE, 1).
+name = "GapReaderRE1"
+srcDir = "tests"
+globs = ["GapReaderRE1.+"]
+
+# (end of the numbers)
+
+[[lean_lib]]
+name = "StatementShapes"
+srcDir = "tests"
+globs = ["StatementShapes.+"]

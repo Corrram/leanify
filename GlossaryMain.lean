@@ -235,7 +235,11 @@ def modelsFile : List String :=
         | .fn a b => ok a && ok b
         | _ => true
       let t := V.consts[i]!
-      if !(named l && ok t) then none
+      -- (a constant of an indexed sort, whose Lean meaning has the indices as arguments of
+      -- its own: checked by the claims of its test article, not here)
+      if [w!"guard", w!"guard2", w!"guard1", w!"indexed", w!"identity", w!"hom op", w!"hom unop", w!"hom first", w!"hom second", w!"hom pair", w!"nat prod"].contains (V.constIncl.getD i []) then
+        (if named l then some s!"example := @{Codes.toString l}" else none)
+      else if !(named l && ok t) then none
       -- (a constant written for every type: for all types, with the classes it needs)
       -- (also a relation of types, whose type is a statement: its types are in its classes)
       else if (((V.constNeeds.lookup i).getD []).map parCount).foldl max (parCount t) > 0 then
@@ -250,13 +254,40 @@ def modelsFile : List String :=
     -- (a class at the type `α`, with the types it takes before it: `NormedSpace ℝ α`)
     let at_ (x : TyCon) : String :=
       " ".intercalate ([Codes.toString x.lean] ++ x.args.map (leanTy V) ++ ["α"])
-    let cls := V.tycons.flatMap fun c =>
+    -- (a sort of the vocabulary without a type argument, `Scheme`: a class that a constant of the
+    -- role `built class` names alone, as `Elab.ensureBuiltSort` reads it; it is a type, in `Type 1`)
+    let bare : List Nat := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+      match V.consts.getD i .prop with
+      | .tapp _ (.tcon k) => some k
+      | _ => none
+    let cls := V.tycons.zipIdx.flatMap fun (c, k) =>
+      if bare.contains k then ["example : Type _ := " ++ Codes.toString c.lean] else
       let L := at_ c
       -- (a class over another type of the article, `Module β α`: that type and its classes)
       let other := if c.args.any Ty.hasPar then
           -- (every other type that the class takes: `Pairs β γ α` has two)
-          " ".intercalate ((List.range ((c.args.map parCount).foldl max 2 - 1)).map fun j =>
-            "{" ++ leanTy V (.par (j + 1)) ++ " : Type}") ++ " " ++ " ".intercalate (c.argNeeds.map fun g => "[" ++ ((V.tycons[g]?).map fun x => Codes.toString x.lean ++ " β").getD "" ++ "]") ++ " "
+          let n := (c.args.map parCount).foldl max 2 - 1
+          " ".intercalate ((List.range n).map fun j =>
+            "{" ++ leanTy V (.par (j + 1)) ++ " : Type}") ++ " " ++ " ".intercalate ((c.argNeeds.filter fun g => !(((V.tycons[g]?).map fun x => x.args.any Ty.hasPar).getD false)).map fun g => "[" ++ ((V.tycons[g]?).map fun x =>
+              -- (with the class's own arguments: a class over the real numbers, `NormedSpace ℝ β`)
+              " ".intercalate ([Codes.toString x.lean] ++ x.args.map (leanTy V) ++ ["β"])).getD "" ++ "]") ++ " " ++
+          -- (of a class that names two other types, `SlashAction γ β α`: what it asks of the other
+          -- types is said of the second as well, and a class over another type that it asks,
+          -- `TypeFamilyOf β γ`, is said of the second over the first)
+          (if n < 2 then "" else if n == 2 then
+            " ".intercalate (c.argNeeds.filterMap fun g => (V.tycons[g]?).map fun x =>
+              if x.args == [.par 1] then "[" ++ Codes.toString x.lean ++ " β γ]" else "[" ++ Codes.toString x.lean ++ " γ]") ++ " "
+          -- (of a class that names three or more, the ring and two modules of `MNTensorOf β γ α3 α`:
+          -- the first has the classes that it asks without another type, each other one the
+          -- classes over the first, with what they need, `[AddCommGroup γ] [Module β γ]`)
+          else
+            " ".intercalate ((List.range (n - 1)).flatMap fun j =>
+              let y := leanTy V (.par (j + 2))
+              c.argNeeds.filterMap fun g => (V.tycons[g]?).bind fun x =>
+                if x.args == [.par 1] then
+                  some (" ".intercalate ((x.needs.filterMap fun h => (V.tycons[h]?).map fun z =>
+                    "[" ++ Codes.toString z.lean ++ " " ++ y ++ "]") ++ ["[" ++ Codes.toString x.lean ++ " β " ++ y ++ "]"]))
+                else none) ++ " ")
         else ""
       -- (what it needs, with what that needs: `Module.Finite β α` needs `Module β α`, which
       -- needs `AddCommGroup α`)
@@ -272,7 +303,8 @@ def modelsFile : List String :=
         if x.args.any Ty.hasPar && !c.args.isEmpty && !(c.args.any Ty.hasPar) then at_ { x with args := c.args } else at_ x
       let needs := other ++ " ".intercalate (all.map fun g => "[" ++ ((V.tycons[g]?).map needAt).getD "" ++ "]")
       [if c.prop then "example {α : Type} " ++ needs ++ " : Prop := " ++ L
-       else "example {α : Type} " ++ needs ++ " : Type := " ++ L] ++
+       -- (a structure whose fields are types, a category with its morphisms, is in `Type 1`)
+       else "example {α : Type} " ++ needs ++ " : Type _ := " ++ L] ++
       -- (a property of a type is a class of Lean too: a statement binds it as an instance)
       (if c.prop then ["example {α : Type} " ++ needs ++ (if needs.isEmpty then "" else " ") ++ "[" ++ L ++ "] : True := trivial"] else []) ++
       -- (the binders of a structure of the class: what it needs, then itself)
@@ -300,7 +332,9 @@ def modelsFile : List String :=
    "classes of types that a sentence binds: that each is one, what it gives, and its numerals;",
    "for a subset with a structure: the theorem that says it in Mathlib's terms; for a type",
    "built from a type: the theorem that gives Mathlib's type with its map. -/",
-   "", "-- (most of these meanings are not computable: none is compiled)", "noncomputable section"] ++
+   "", "-- (most of these meanings are not computable: none is compiled)", "noncomputable section",
+   "-- (a class that takes another as a parameter, `[IsDomain α] [IsDiscreteValuationRing α]`, is no overlap)",
+   "set_option linter.overlappingInstances false"] ++
   checks.1 ++ ["", "end"]
 
 def main (args : List String) : IO UInt32 := do

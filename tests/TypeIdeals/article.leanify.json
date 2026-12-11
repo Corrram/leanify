@@ -667,7 +667,7 @@
    "claims": [26]}],
  "notDefined": [],
  "namespace": "TypeIdeals",
- "leanify": "0.10.0",
+ "leanify": "0.11.0",
  "justifications": "TypeIdeals.Proofs",
  "definitions": [],
  "claims":

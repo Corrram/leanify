@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations about bundled bijections and embeddings (linear, ring, algebra, additive and multiplicative isomorphisms, continuous linear equivalences, homeomorphisms, measurable equivalences, isometries, order isomorphisms and embeddings, injections), said through the device of the map that the bundled object is: its inverse, named automorphisms, the nouns of such maps.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bijections and embeddings said as maps (wave 1, batch Y)}
+
+\begin{lemma}\label{permextenddomain}
+Let $X$ and $Y$ be sets, let $\sigma\colon X\to X$ be a bijection, let $f\colon X\to Y$ be an injection and let $\tau$ be the permutation extending $\sigma$ along $f$. Let $x\in X$. Then $\tau(f(x))=f(\sigma(x))$.
+\end{lemma}
+
+\begin{lemma}\label{transvections}
+Let $K$ be a field, let $V$ be a vector space over $K$ and let $f\colon V\to V$ be a transvection. Then $f$ is a dilatransvection.
+\end{lemma}
+
+\begin{lemma}\label{dilatransvections}
+Let $K$ be a field, let $V$ be a vector space over $K$ and let $f\colon V\to V$ be a dilatransvection. Then $f$ is linear.
+\end{lemma}
+
+\begin{lemma}\label{equivcomputable}
+Let $X$ and $Y$ be primcodable sets and let $f\colon X\to Y$ be a bijection. If $f$ is computable in both directions, then $f$ is computable.
+\end{lemma}
+
+\begin{lemma}\label{matrixtolin}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $T$ be the linear map of $A$ and let $v\colon I\to R$ be a map. Then $T(v)=T(v)$.
+\end{lemma}
+
+\begin{lemma}\label{linearmapadjoint}
+Let $K$ be an rclike field, let $V$ and $W$ be finite-dimensional inner product spaces over $K$ and let $T\colon V\to W$ be a map. Let $S$ be the adjoint of $T$, let $x\in V$ and let $y\in W$. If $T$ is linear, then $\langle S(y),x\rangle=\langle y,T(x)\rangle$.
+\end{lemma}
+
+\begin{lemma}\label{linearmaptomatrix}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $T$ be the linear map of $A$. Then the matrix of $T$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{finitefieldfrobenius}
+Let $K$ be a finite field, let $L$ be a field extension of $K$ and let $\varphi$ be the frobenius automorphism of $L$ over $K$. Then $\varphi$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{taylorequiv}
+Let $R$ be a commutative ring, let $p$ be a polynomial over $R$ and let $r\in R$. Then the degree of the taylor shift of $p$ by $r$ equals the degree of $p$.
+\end{lemma}
+
+\end{document}

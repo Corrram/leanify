@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): segment D, round 3: unital shelves and abelian racks, divisible and rootable groups, coset equivalence in additive groups, the free rank of an additive abelian group, linear and proper (semi)linear sets, double cosets, and the fixed points, blocks and quasi-preprimitive actions of additive groups.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Shelves, divisible groups, cosets, linear sets and additive actions}
+
+\begin{lemma}\label{unital-shelf}
+Let $S$ be a unital shelf and let $x\in S$. Then the shelf action of $1$ on $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{abelian-rack}
+Let $R$ be an abelian rack and let $x,y,z,w\in R$. Let $u$ be the shelf action of $x$ on $y$, let $v$ be the shelf action of $z$ on $w$, let $s$ be the shelf action of $x$ on $z$ and let $t$ be the shelf action of $y$ on $w$. Then the shelf action of $u$ on $v$ equals the shelf action of $s$ on $t$.
+\end{lemma}
+
+\begin{lemma}\label{medial-rack}
+Let $R$ be a medial rack and let $x,y\in R$. Then the shelf action of $x$ on the inverse shelf action of $x$ on $y$ equals $y$.
+\end{lemma}
+
+\begin{lemma}\label{divisible}
+Let $G$ be a divisible additive group and let $g\in G$. Then $g+0=g$.
+\end{lemma}
+
+\begin{lemma}\label{rootable}
+Let $G$ be a rootable group and let $g\in G$. Then $g\cdot 1=g$.
+\end{lemma}
+
+\begin{lemma}\label{left-coset}
+Let $G$ be an additive group, let $S\subseteq G$ and let $a\in G$. Then $a$ is left coset equivalent to $a$ modulo $S$.
+\end{lemma}
+
+\begin{lemma}\label{right-coset}
+Let $G$ be an additive group, let $S\subseteq G$ and let $a,b\in G$. If $a$ is right coset equivalent to $b$ modulo $S$, then $b$ is right coset equivalent to $a$ modulo $S$.
+\end{lemma}
+
+\begin{lemma}\label{free-rank}
+Let $G$ be a finite additive abelian group. Then the free rank of $G$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{proper-linear}
+Let $M$ be an additive commutative monoid and let $A\subseteq M$ be a proper linear set. Then $A$ is a linear set.
+\end{lemma}
+
+\begin{lemma}\label{linear-semilinear}
+Let $M$ be an additive commutative monoid and let $A\subseteq M$ be a linear set. Then $A$ is semilinear.
+\end{lemma}
+
+\begin{lemma}\label{proper-semilinear}
+Let $M$ be an additive commutative monoid and let $A\subseteq M$ be a proper semilinear set. Then $A$ is semilinear.
+\end{lemma}
+
+\begin{lemma}\label{proper-linear-semilinear}
+Let $M$ be an additive commutative monoid and let $A\subseteq M$ be a proper linear set. Then $A$ is a proper semilinear set.
+\end{lemma}
+
+\begin{lemma}\label{fixed-points}
+Let $G$ be an additive monoid, let $X$ be an additive action set over $G$ and let $x\in X$. If $x$ lies in the set of fixed points of $X$, then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{double-coset}
+Let $G$ be a group, let $H,K\subseteq G$ and let $a\in G$. If $1\in H$ and $1\in K$, then $a$ lies in the double coset of $a$ by $H$ and $K$.
+\end{lemma}
+
+\begin{lemma}\label{add-fixed-block}
+Let $G$ be an additive group, let $X$ be an additive action set over $G$ and let $B\subseteq X$ be a fixed block. Then $B$ is an invariant block.
+\end{lemma}
+
+\begin{lemma}\label{add-quasi-preprimitive}
+Let $G$ be an additive group, let $X$ be a quasi-preprimitive additive action set over $G$ and let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{add-virtually-nilpotent}
+Let $G$ be a nilpotent additive group. Then $G$ is virtually nilpotent.
+\end{lemma}
+
+\end{document}

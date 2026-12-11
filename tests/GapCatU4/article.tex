@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about natural transformations between two functors of an article (`Let $\alpha\colon F\to G$ be a natural transformation.`, `a natural isomorphism`, the components `\alpha_X` and `\alpha(X)`, composites and identities of the category of functors, naturality) and the opposite of a functor (`F^{\mathrm{op}}`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Natural transformations as a reader capability (batch U)}
+
+\begin{lemma}\label{natcompapp}
+Let $C$ and $D$ be categories and let $F\colon C\to D$, $G\colon C\to D$ and $H\colon C\to D$ be functors. Let $\alpha\colon F\to G$ and $\beta\colon G\to H$ be natural transformations. Let $X\in C$. Then $(\beta\circ\alpha)(X)=\beta(X)\circ\alpha(X)$.
+\end{lemma}
+
+\begin{lemma}\label{natidapp}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $\eta\colon F\to F$ be a natural transformation. Let $X\in C$. If $\eta=\mathrm{id}_F$, then $\eta_X=\mathrm{id}_{F(X)}$.
+\end{lemma}
+
+\begin{lemma}\label{naturality}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon C\to D$ be functors and let $\alpha\colon F\to G$ be a natural transformation. Let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $\alpha_Y\circ F(f)=G(f)\circ\alpha_X$.
+\end{lemma}
+
+\begin{lemma}\label{natisoapp}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon C\to D$ be functors and let $\alpha\colon F\to G$ be a natural transformation. Let $X\in C$. If $\alpha$ is an isomorphism, then $\alpha_X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{natiso}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon C\to D$ be functors and let $\alpha\colon F\to G$ be a natural isomorphism. Let $X\in C$. Then $\alpha(X)$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{natisoiso}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon C\to D$ be functors and let $\alpha\colon F\to G$ be a natural transformation. If $\alpha$ is an isomorphism, then $F$ is naturally isomorphic to $G$.
+\end{lemma}
+
+\begin{lemma}\label{functoropfaithful}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. If $F$ is faithful, then $F^{\mathrm{op}}$ is faithful.
+\end{lemma}
+
+\end{document}

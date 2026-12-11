@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): segment D, round 3: torsion and Baer modules, standard open immersions, extensions of bounded exponent, differential algebras and Liouville extensions, weakly étale, quadratic, separably generated, transcendentally separable, totally split and epimorphic algebras, algebras with the constants of the base, Engelian Lie algebras and the derived length.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Modules, algebras, extensions and Lie algebras}
+
+\begin{lemma}\label{torsion}
+Let $R$ be a ring, let $M$ be a torsion module over $R$ and let $x\in M$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{baer}
+Let $R$ be a ring and let $M$ be a Baer module over $R$. Then $M$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{open-immersion}
+Let $R$ be a commutative ring, let $S$ be a standard open immersion of $R$ and let $a,b\in S$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{bounded-exponent}
+Let $K$ be a field and let $L$ be an extension of $K$ of bounded exponent. Then $L$ is purely inseparable.
+\end{lemma}
+
+\begin{lemma}\label{differential-algebra}
+Let $R$ be a differential ring, let $A$ be a differential algebra over $R$ and let $a\in A$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{liouville}
+Let $K$ be a differential field, let $L$ be a Liouville extension of $K$ and let $a\in L$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{weakly-etale}
+Let $R$ be a commutative ring and let $S$ be an étale commutative algebra over $R$. Then $S$ is weakly étale.
+\end{lemma}
+
+\begin{lemma}\label{quadratic}
+Let $K$ be a field and let $L$ be a quadratic extension of $K$. Then $L$ is normal.
+\end{lemma}
+
+\begin{lemma}\label{separably-generated}
+Let $K$ be a field and let $L$ be a separable extension of $K$. Then $L$ is separably generated.
+\end{lemma}
+
+\begin{lemma}\label{transcendentally-separable}
+Let $K$ be a field and let $L$ be a separable extension of $K$. Then $L$ is transcendentally separable.
+\end{lemma}
+
+\begin{lemma}\label{totally-split}
+Let $R$ be a commutative ring and let $S$ be a totally split commutative algebra over $R$. Then $S$ is étale.
+\end{lemma}
+
+\begin{lemma}\label{epimorphic}
+Let $R$ be a commutative ring, let $A$ be an epimorphic algebra over $R$ and let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{constants}
+Let $R$ be a differential ring, let $A$ be a differential algebra over $R$ with the constants of the base and let $a\in A$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{engelian}
+Let $R$ be a commutative ring and let $L$ be a noetherian Lie algebra over $R$. Then $L$ is Engelian.
+\end{lemma}
+
+\begin{lemma}\label{derived-length}
+Let $K$ be a field and let $L$ be a Lie algebra over $K$. Then the derived length of $L$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{isotypic-of-type}
+Let $R$ be a ring, let $M$ be a module over $R$ and let $S$ be a module over $R$. If $M$ is isotypic of type $S$, then $M$ is isotypic.
+\end{lemma}
+
+\begin{lemma}\label{pins-exponent}
+Let $K$ be a field and let $L$ be an extension of $K$ of bounded exponent. Then the purely inseparable exponent of $L$ over $K$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{elem-exponent}
+Let $K$ be a field, let $L$ be a purely inseparable extension of $K$ and let $a\in L$. Then the purely inseparable exponent of the element $a$ over $K$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{relative-dimension}
+Let $R$ be a commutative ring and let $S$ be a standard smooth commutative algebra over $R$. Then the relative dimension of $S$ over $R$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{same-ray}
+Let $V$ be a real vector space and let $x,y\in V$. If $x$ is on the same ray as $y$, then $y$ is on the same ray as $x$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about small categories of an article: functors between two categories (`Let $F\colon C\to D$ be a functor.`, `F(X)`, `F(f)`, `G\circ F`, the identity functor, full, faithful, essentially surjective, an equivalence of categories, adjoints, preserving and reflecting limits), canonical isomorphisms by their morphisms (associator, unitors, braidings), the opposite category `C^{\mathrm{op}}` stated as Mathlib's `Cᵒᵖ` (objects and morphisms with `^{\mathrm{op}}`, functors from `C^{\mathrm{op}}`), and relations of functors and of categories (`naturally isomorphic to`, `left adjoint to`, `right adjoint to`, `equivalent as a category to`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory as a reader capability (batch U)}
+
+\begin{lemma}\label{preserveslimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a right adjoint. Then $F$ is preserving limits.
+\end{lemma}
+
+\begin{lemma}\label{preservesfinitecolimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a left adjoint. Then $F$ is preserving finite colimits.
+\end{lemma}
+
+\begin{lemma}\label{preservesfinitelimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a right adjoint. Then $F$ is preserving finite limits.
+\end{lemma}
+
+\begin{lemma}\label{preservesfiniteproducts}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a right adjoint. Then $F$ is preserving finite products.
+\end{lemma}
+
+\begin{lemma}\label{preservesfinitecoproducts}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a left adjoint. Then $F$ is preserving finite coproducts.
+\end{lemma}
+
+\begin{lemma}\label{preservesfiltered}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a left adjoint. Then $F$ is preserving filtered colimits.
+\end{lemma}
+
+\begin{lemma}\label{reflectslimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a full faithful functor. Then $F$ is reflecting limits.
+\end{lemma}
+
+\begin{lemma}\label{reflectscolimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a full faithful functor. Then $F$ is reflecting colimits.
+\end{lemma}
+
+\begin{lemma}\label{reflectsfinitelimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a full faithful functor. Then $F$ is reflecting finite limits.
+\end{lemma}
+
+\begin{lemma}\label{associator}
+Let $C$ be a monoidal category and let $X,Y,Z\in C$. Then the monoidal associator of $X$, $Y$ and $Z$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{leftunitor}
+Let $C$ be a monoidal category and let $X\in C$. Then the left unitor of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{rightunitor}
+Let $C$ be a monoidal category and let $X\in C$. Then the right unitor of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{braiding}
+Let $C$ be a braided monoidal category and let $X,Y\in C$. Then the braiding of $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{prodbraiding}
+Let $C$ be a category with binary products and let $X,Y\in C$. Then the product braiding of $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{mapiso}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X,Y\in C$. Let $f\colon X\to Y$ be an isomorphism. Then $F(f)$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{opunop}
+Let $C$ be a category and let $X\in C$. Then $(X^{\mathrm{op}})^{\mathrm{op}}=X$.
+\end{lemma}
+
+\begin{lemma}\label{unopop}
+Let $C$ be a category and let $X\in C^{\mathrm{op}}$. Then $(X^{\mathrm{op}})^{\mathrm{op}}=X$.
+\end{lemma}
+
+\begin{lemma}\label{homopunop}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $(f^{\mathrm{op}})^{\mathrm{op}}=f$.
+\end{lemma}
+
+\begin{lemma}\label{opcomp}
+Let $C$ be a category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Then $(g\circ f)^{\mathrm{op}}=f^{\mathrm{op}}\circ g^{\mathrm{op}}$.
+\end{lemma}
+
+\begin{lemma}\label{opmono}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ be a monomorphism. Then $f^{\mathrm{op}}$ is an epimorphism.
+\end{lemma}
+
+\end{document}

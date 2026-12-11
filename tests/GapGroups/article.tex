@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment D: adjectives of groups and monoids (perfect, residually finite, virtually cyclic, finitely
+% generated), the nilpotency class and the exponent of a group, the additive order and the
+% multiplicity of an element, the sets of commutators and of nonunits, blocks and fixed points of an
+% action.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Groups and monoids}
+
+\begin{lemma}\label{perfect-group}
+Let $G$ be a perfect group and let $g\in G$. Then $g\cdot 1=g$.
+\end{lemma}
+
+\begin{lemma}\label{z-group}
+Let $G$ be a Z-group and let $g\in G$. Then $1\cdot g=g$.
+\end{lemma}
+
+\begin{lemma}\label{residually-finite}
+Let $G$ be a residually finite group and let $g\in G$. Then $g\cdot g^{-1}=1$.
+\end{lemma}
+
+\begin{lemma}\label{add-residually-finite}
+Let $G$ be a residually finite additive group and let $g\in G$. Then $g-g=0$.
+\end{lemma}
+
+\begin{lemma}\label{virtually-cyclic}
+Let $G$ be a cyclic group. Then $G$ is virtually cyclic.
+\end{lemma}
+
+\begin{lemma}\label{simple-add-group}
+Let $G$ be a simple additive group. Then $G$ is nontrivial.
+\end{lemma}
+
+\begin{lemma}\label{nilpotent-add-group}
+Let $G$ be a nilpotent additive group and let $g\in G$. Then $g+0=g$.
+\end{lemma}
+
+\begin{lemma}\label{fg-monoid}
+Let $M$ be a finitely generated monoid and let $a\in M$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{fg-add-monoid}
+Let $M$ be a finitely generated additive monoid and let $a\in M$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{nilpotency-class}
+Let $G$ be a group. Then the nilpotency class of $G$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{add-nilpotency-class}
+Let $G$ be an additive group. Then the nilpotency class of $G$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{exponent}
+Let $G$ be a group. Then the exponent of $G$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{add-exponent}
+Let $G$ be an additive group. Then the additive exponent of $G$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{add-order}
+Let $G$ be an additive group and let $g\in G$. Then the additive order of $g$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{fin-add-order}
+Let $G$ be an additive group and let $g\in G$. If $g=0$, then $g$ is of finite additive order.
+\end{lemma}
+
+\begin{lemma}\label{multiplicity}
+Let $M$ be a monoid and let $a,b\in M$. Then the multiplicity of $a$ in $b$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{finite-multiplicity}
+Let $M$ be a monoid and let $a,b\in M$. If $a$ is of finite multiplicity in $b$, then $a$ is not invertible.
+\end{lemma}
+
+\begin{lemma}\label{commutator-set}
+Let $G$ be a group. Then the identity of $G$ lies in the set of commutators of $G$.
+\end{lemma}
+
+\begin{lemma}\label{add-commutator-set}
+Let $G$ be an additive group and let $g\in G$. Then $g+(-g)-g+g$ lies in the set of additive commutators of $G$.
+\end{lemma}
+
+\begin{lemma}\label{nonunits}
+Let $M$ be a monoid and let $a\in M$. If $a$ lies in the set of non-units of $M$, then $a$ is not invertible.
+\end{lemma}
+
+\begin{lemma}\label{block}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $B\subseteq X$ be a block and let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{fixed-points}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $x\in X$ and let $g\in G$. If $x$ lies in the set of fixed points of $X$, then $g\cdot x=x$.
+\end{lemma}
+
+\begin{lemma}\label{preprimitive}
+Let $G$ be a group and let $X$ be a preprimitive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\end{document}

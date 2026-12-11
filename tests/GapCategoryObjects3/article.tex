@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Further structures of a category, chosen objects, relations of two objects, families of objects, and limits of a shape.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Structures on a category, objects and families of objects}
+
+\begin{lemma}\label{zigzagobj}
+Let $C$ be a category and let $X,Y\in C$. If $X$ is linked to $Y$ through a zigzag, then $X$ is linked to $Y$ through a zigzag.
+\end{lemma}
+
+\begin{lemma}\label{hasbinaryproductobj}
+Let $C$ be a category and let $X,Y\in C$. If $X$ is with a binary product with $Y$, then $X$ is with a binary product with $Y$.
+\end{lemma}
+
+\begin{lemma}\label{hasbinarycoproductobj}
+Let $C$ be a category and let $X,Y\in C$. If $X$ is with a binary coproduct with $Y$, then $X$ is with a binary coproduct with $Y$.
+\end{lemma}
+
+\begin{lemma}\label{hasbinarybiproductobj}
+Let $C$ be a category with zero morphisms and let $X,Y\in C$. If $X$ is with a binary biproduct with $Y$, then $X$ is with a binary biproduct with $Y$.
+\end{lemma}
+
+\begin{lemma}\label{binarycoproductdisjointobj}
+Let $C$ be a category and let $X,Y\in C$. If $X$ is with a disjoint coproduct with $Y$, then $X$ is with a disjoint coproduct with $Y$.
+\end{lemma}
+
+\begin{lemma}\label{projdimltobj}
+Let $C$ be an abelian category and let $X\in C$. Let $n\ge0$ be an integer. If $X$ is of projective dimension less than $n$, then $X$ is of projective dimension less than $n$.
+\end{lemma}
+
+\begin{lemma}\label{projdimleobj}
+Let $C$ be an abelian category and let $X\in C$. Let $n\ge0$ be an integer. If $X$ is of projective dimension at most $n$, then $X$ is of projective dimension at most $n$.
+\end{lemma}
+
+\begin{lemma}\label{injdimltobj}
+Let $C$ be an abelian category and let $X\in C$. Let $n\ge0$ be an integer. If $X$ is of injective dimension less than $n$, then $X$ is of injective dimension less than $n$.
+\end{lemma}
+
+\begin{lemma}\label{injdimleobj}
+Let $C$ be an abelian category and let $X\in C$. Let $n\ge0$ be an integer. If $X$ is of injective dimension at most $n$, then $X$ is of injective dimension at most $n$.
+\end{lemma}
+
+\begin{lemma}\label{separatorof}
+Let $C$ be a category with separator. Let $S$ be the chosen separator of $C$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{coseparatorof}
+Let $C$ be a category with coseparator. Let $S$ be the chosen coseparator of $C$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{detectorof}
+Let $C$ be a category with detector. Let $S$ be the chosen detector of $C$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{codetectorof}
+Let $C$ be a category with codetector. Let $S$ be the chosen codetector of $C$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{omegaof}
+Let $C$ be a category with subobject classifier. Let $S$ be the subobject classifier of $C$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{omega0of}
+Let $C$ be a category with subobject classifier. Let $S$ be the domain of the truth morphism of $C$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{filteredmaxof}
+Let $C$ be a filtered-or-empty category and let $X,Y\in C$. Let $S$ be the upper bound of the objects $X$ and $Y$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{cofilteredminof}
+Let $C$ be a cofiltered-or-empty category and let $X,Y\in C$. Let $S$ be the lower bound of the objects $X$ and $Y$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{filteredmax3of}
+Let $C$ be a filtered-or-empty category and let $X,Y,Z\in C$. Let $S$ be the triple upper bound of $X$ with $Y$ and $Z$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\end{document}

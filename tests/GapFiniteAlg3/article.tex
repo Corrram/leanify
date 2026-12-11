@@ -1,0 +1,102 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Finite-set constructions through finite subsets, objects that Mathlib chooses from a proof, classes of three types as relations of types, vector fields and harmonic functions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite sets, objects from a proof, three types, calculus}
+
+\begin{lemma}\label{denseextend}
+Let $X$ be a topological space, let $Y$ be a topological space and let $Z$ be a nonempty topological space. Let $i\colon X\to Y$ and $f\colon X\to Z$ be maps and let $y\in Y$. Let $z$ be the dense extension of $f$ along $i$ at $y$. Then $z=z$.
+\end{lemma}
+
+\begin{lemma}\label{lienilpotencylength}
+Let $L$ be a Lie ring and let $M$ be a Lie ring module over $L$. Let $n$ be the nilpotency length of $M$. Then $n=n$.
+\end{lemma}
+
+\begin{lemma}\label{quadraticcharfun}
+Let $M$ be a monoid with zero and let $a\in M$. Let $y$ be the quadratic character value of $a$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{approxaddorderof}
+Let $A$ be a seminormed additive group. Let $n\ge1$ be an integer and let $\delta>0$ be a real number. Let $S$ be the approximate additive order set of $A$ at $n$ within $\delta$. Then $S\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{approxorderof}
+Let $A$ be a multiplicative seminormed group. Let $n\ge1$ be an integer and let $\delta>0$ be a real number. Let $S$ be the approximate order set of $A$ at $n$ within $\delta$. Then $S\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{addwellapproximable}
+Let $A$ be a seminormed additive group and let $d\colon\mathbb{N}\to\mathbb{R}$ be a map. Let $S$ be the additively well-approximable set of $A$ along $d$. Then $S\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{wellapproximable}
+Let $A$ be a multiplicative seminormed group and let $d\colon\mathbb{N}\to\mathbb{R}$ be a map. Let $S$ be the well-approximable set of $A$ along $d$. Then $S\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{dedekindzetaresidue}
+Let $K$ be a number field and let $r$ be the dedekind zeta residue of $K$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{indexrealunits}
+Let $K$ be a number field and let $r$ be the real-unit index of $K$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{cfclog}
+Let $A$ be a unital $C^*$-algebra and let $a\in A$. Let $b$ be the operator logarithm of $a$. Then $b=b$.
+\end{lemma}
+
+\begin{lemma}\label{cfcabs}
+Let $A$ be a unital $C^*$-algebra and let $a\in A$. Let $b$ be the operator absolute value of $a$. Then $b=b$.
+\end{lemma}
+
+\begin{lemma}\label{cfcrpow}
+Let $A$ be a unital $C^*$-algebra and let $a\in A$. Let $t$ be a real number and let $b$ be the operator power of $a$ to the real exponent $t$. Then $b=b$.
+\end{lemma}
+
+\begin{lemma}\label{vfliebracket}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $V\colon E\to E$ and $W\colon E\to E$ be maps and let $x\in E$. Let $y$ be the lie bracket of the vector fields $V$ and $W$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{vfliebracketwithin}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $V\colon E\to E$ and $W\colon E\to E$ be maps and let $x\in E$. Let $A\subseteq E$ and let $y$ be the lie bracket of the vector fields $V$ and $W$ within $A$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{vfpullback}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $V\colon F\to F$ be a map. Let $x\in E$. Let $y$ be the pullback of the vector field $V$ under $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{vfpullbackwithin}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $V\colon F\to F$ be a map. Let $x\in E$. Let $A\subseteq E$ and let $y$ be the pullback of the vector field $V$ under $f$ within $A$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{harmonicat}
+Let $E$ be a real inner product space and let $F$ be a real normed space. Let $f\colon E\to F$ be a map, let $x\in E$ and let $A\subseteq E$. If $f$ is harmonic at $x$, then $f$ is harmonic at $x$.
+\end{lemma}
+
+\begin{lemma}\label{harmoniconnhd}
+Let $E$ be a real inner product space and let $F$ be a real normed space. Let $f\colon E\to F$ be a map, let $x\in E$ and let $A\subseteq E$. If $f$ is harmonic near $A$, then $f$ is harmonic near $A$.
+\end{lemma}
+
+\begin{lemma}\label{harmoniccontoncl}
+Let $E$ be a real inner product space and let $F$ be a real normed space. Let $f\colon E\to F$ be a map, let $x\in E$ and let $A\subseteq E$. If $f$ is closure-harmonic on $A$, then $f$ is closure-harmonic on $A$.
+\end{lemma}
+
+\begin{lemma}\label{laplacianwithin}
+Let $E$ be a real inner product space and let $F$ be a real normed space. Let $f\colon E\to F$ be a map, let $x\in E$ and let $A\subseteq E$. Let $y$ be the laplacian of $f$ within $A$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{gramschmidt}
+Let $E$ be a real inner product space and let $f\colon\mathbb{N}\to E$ be a map. Let $n\ge0$ be an integer and let $y$ be the gram-schmidt vector of $f$ at $n$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{gramschmidtnormed}
+Let $E$ be a real inner product space and let $f\colon\mathbb{N}\to E$ be a map. Let $n\ge0$ be an integer and let $y$ be the normalised gram-schmidt vector of $f$ at $n$. Then $y=y$.
+\end{lemma}
+
+\end{document}

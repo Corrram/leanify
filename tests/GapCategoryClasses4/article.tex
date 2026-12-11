@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Further properties of a category and of its objects: each is bound and translated to its class of Mathlib.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of categories and of objects}
+
+\begin{lemma}\label{islocallypresentable}
+Let $C$ be a locally presentable category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{isfinitelyaccessiblecategory}
+Let $C$ be a finitely accessible category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hascountablecolimits}
+Let $C$ be a category with countable colimits and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{haswidepushouts}
+Let $C$ be a category with wide pushouts and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{splitmonocategory}
+Let $C$ be a category with split monomorphisms and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{issiftedorempty}
+Let $C$ be a sifted-or-empty category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasweakkernels}
+Let $C$ be a category with zero morphisms with weak kernels and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{strongmonocategory}
+Let $C$ be a category with strong monomorphisms and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{artinian}
+Let $C$ be an artinian category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasweakequalizers}
+Let $C$ be a category with weak equalizers and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{noetherian}
+Let $C$ be a noetherian category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{haswideequalizers}
+Let $C$ be a category with wide equalizers and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{binarycoproductsdisjoint}
+Let $C$ be a category with disjoint binary coproducts and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasweakpullbacks}
+Let $C$ be a category with weak pullbacks and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{haswidecoequalizers}
+Let $C$ be a category with wide coequalizers and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{islocallyfinitelypresentable}
+Let $C$ be a locally finitely presentable category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasprojectiveresolutions}
+Let $C$ be a category with zero object with zero morphisms with projective resolutions and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasinjectiveresolutions}
+Let $C$ be a category with zero object with zero morphisms with injective resolutions and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{wellpowered}
+Let $C$ be a locally small well-powered category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{ismonoidalleftdistrib}
+Let $C$ be a monoidal category with binary coproducts with tensor product distributing over coproducts on the left and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{ismonoidalrightdistrib}
+Let $C$ be a monoidal category with binary coproducts with tensor product distributing over coproducts on the right and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{haspullbacksofinclusions}
+Let $C$ be a category with binary coproducts with pullbacks of coproduct inclusions and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasimagemaps}
+Let $C$ be a category with images with image maps and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{countableab4star}
+Let $C$ be a category with countable products with exact countable products and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\end{document}

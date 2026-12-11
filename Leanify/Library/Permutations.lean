@@ -14,7 +14,7 @@ natural number `k`).
 * adjectives: `even`, `odd`, `of $\{1,\dots,n\}$`, `of degree $n$`, `on $n$ letters`;
 * notions: the sign (also `\operatorname{sgn}\sigma`), the order, the number of fixed
   points, of cycles (fixed points included) and of inversions, the degree, the inverse, the
-  identity permutation of `{1, …, n}`, and the set of the permutations of `{1, …, n}`
+  identity permutation of `{1, …, n}`, the cyclic shift of `{1, …, n}` (`finRotate`), and the set of the permutations of `{1, …, n}`
   (`We write $S_n$ for the set of permutations of $\{1,\dots,n\}$.`).
 
 The constants are interpreted by `Leanify/Library/PermutationsModel.lean`. -/
@@ -44,6 +44,7 @@ def isTransposition : Nat := 14
 def isCycle : Nat := 15
 def isDerangement : Nat := 16
 def isInvolution : Nat := 17
+def cyclicShift : Nat := 18
 end Const
 open Const
 
@@ -63,19 +64,20 @@ def vocab : Vocab where
   types := [w!"\\mathrm{Perm}"]
   consts := [P ⟶ .real, P ⟶ .real ⟶ .prop, P ⟶ .real ⟶ .real, P ⟶ P ⟶ P, P ⟶ P ⟶ .prop, P ⟶ .real ⟶ P,
     P ⟶ P, .real ⟶ P, P ⟶ .prop, P ⟶ .real, P ⟶ .real, P ⟶ .real, P ⟶ .real, P ⟶ .real,
-    P ⟶ .prop, P ⟶ .prop, P ⟶ .prop, P ⟶ .prop]
+    P ⟶ .prop, P ⟶ .prop, P ⟶ .prop, P ⟶ .prop, .real ⟶ P]
   constNames := [w!"\\deg", w!"#2\\in\\{1,\\dots,\\deg #1\\}", w!"", w!"\\cdot", w!"\\deg #1=\\deg #2", w!"^",
     w!"#^{-1}", w!"\\operatorname{id}_{#}", w!"\\operatorname{IsId}", w!"\\operatorname{sgn}",
     w!"\\operatorname{ord}", w!"\\operatorname{fix}", w!"\\operatorname{cyc}", w!"\\operatorname{inv}",
     w!"\\operatorname{Transposition}", w!"\\operatorname{Cycle}", w!"\\operatorname{Derangement}",
-    w!"\\operatorname{Involution}"]
+    w!"\\operatorname{Involution}", w!"\\operatorname{rot}_{#}"]
   constLean := [w!"Leanify.Permutations.degree", w!"Leanify.Permutations.IsPoint", w!"Leanify.Permutations.apply",
     w!"Leanify.Permutations.mul", w!"Leanify.Permutations.SameDegree", w!"Leanify.Permutations.pow",
     w!"Leanify.Permutations.inverse", w!"Leanify.Permutations.identity", w!"Leanify.Permutations.IsIdentity",
     w!"Leanify.Permutations.sign", w!"Leanify.Permutations.order", w!"Leanify.Permutations.numFixed",
     w!"Leanify.Permutations.numCycles", w!"Leanify.Permutations.numInversions",
     w!"Leanify.Permutations.IsTransposition", w!"Leanify.Permutations.IsCycle",
-    w!"Leanify.Permutations.IsDerangement", w!"Leanify.Permutations.IsInvolution"]
+    w!"Leanify.Permutations.IsDerangement", w!"Leanify.Permutations.IsInvolution",
+    w!"Leanify.Permutations.cyclicShift"]
   typeLean := [(w!"Leanify.Permutations.Perm", w!"Leanify.Permutations.Perm.empty")]
   modules := [w!"Leanify.Library.PermutationsModel"]
   nouns := [
@@ -109,6 +111,10 @@ def vocab : Vocab where
       doms := [natDom], doc := "`id`, of degree `n`" },
     { name := phrase!"identity permutation of $\\{1,\\ldots,v\\}$", value := .const identity, ty := .real ⟶ P,
       doms := [natDom], doc := "`id`, of degree `n`" },
+    { name := phrase!"cyclic shift of $\\{1,\\dots,v\\}$", value := .const cyclicShift, ty := .real ⟶ P,
+      doms := [natDom], doc := "the cycle `(1 2 … n)`, `i ↦ i + 1` and `n ↦ 1` (Mathlib `finRotate n`)" },
+    { name := phrase!"cyclic shift of $\\{1,\\ldots,v\\}$", value := .const cyclicShift, ty := .real ⟶ P,
+      doms := [natDom], doc := "the cycle `(1 2 … n)` (Mathlib `finRotate n`)" },
     { name := phrase!"set of permutations of $\\{1,\\dots,v\\}$", value := ofDegree, ty := .real ⟶ P ⟶ .prop,
       doms := [natDom], doc := "the symmetric group `S_n`" },
     { name := phrase!"set of permutations of $\\{1,\\ldots,v\\}$", value := ofDegree, ty := .real ⟶ P ⟶ .prop,

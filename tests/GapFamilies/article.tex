@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Families indexed by a set, written (A_i)_{i in I}, their unions and intersections, unions of sets of subsets, and properties of families and of sets of subsets from Mathlib.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Families and sets of subsets}
+
+\begin{lemma}\label{member_union}
+Let $I$ and $X$ be sets and let $(A_i)_{i\in I}$ be a family of subsets of $X$. Let $j\in I$. Then $A_j\subseteq\bigcup_{i\in I}A_i$.
+\end{lemma}
+
+\begin{lemma}\label{inter_member}
+Let $I$ and $X$ be sets and let $(A_i)_{i\in I}$ be a family of subsets of $X$. Let $j\in I$. Then $\bigcap_{i\in I}A_i\subseteq A_j$.
+\end{lemma}
+
+\begin{lemma}\label{sunion}
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. Let $A\in\mathcal{A}$. Then $A\subseteq\bigcup\mathcal{A}$.
+\end{lemma}
+
+\begin{lemma}\label{sinter}
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. Let $A\in\mathcal{A}$. Then $\bigcap\mathcal{A}\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{open_union}
+Let $I$ be a set, let $X$ be a topological space and let $(U_i)_{i\in I}$ be a family of open subsets of $X$. Then $\bigcup_{i\in I}U_i$ is open.
+\end{lemma}
+
+\begin{lemma}\label{pairwise_disjoint}
+Let $I$ and $X$ be sets and let $(A_i)_{i\in I}$ be a family of subsets of $X$. If $A$ is pairwise disjoint, then $A_i\cap A_j=\emptyset$ for all $i,j\in I$ with $i\neq j$.
+\end{lemma}
+
+\begin{lemma}\label{locally_finite}
+Let $I$ be a set, let $X$ be a topological space and let $(A_i)_{i\in I}$ be a locally finite family of closed subsets of $X$. Then $\bigcup_{i\in I}A_i$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{directed}
+Let $I$ be a set, let $P$ be a preordered set and let $(x_i)_{i\in I}$ be a family of elements of $P$. Let $i,j\in I$. If $x$ is directed, then there is $k\in I$ with $x_i\le x_k$ and $x_j\le x_k$.
+\end{lemma}
+
+\begin{lemma}\label{pi_system}
+Let $X$ be a set and let $\mathcal{C}$ be a set of subsets of $X$. If $\mathcal{C}$ is a pi-system, then $A\cap B\in\mathcal{C}$ for all $A,B\in\mathcal{C}$ with $A\cap B\ne\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{topological_basis}
+Let $X$ be a topological space and let $\mathcal{B}$ be a set of subsets of $X$. If $\mathcal{B}$ is a topological basis, then every element of $\mathcal{B}$ is open.
+\end{lemma}
+
+\begin{lemma}\label{set_semiring}
+Let $X$ be a set and let $\mathcal{C}$ be a set of subsets of $X$. If $\mathcal{C}$ is a semiring of sets, then $\emptyset\in\mathcal{C}$.
+\end{lemma}
+
+\begin{lemma}\label{set_ring}
+Let $X$ be a set and let $\mathcal{C}$ be a set of subsets of $X$. If $\mathcal{C}$ is a ring of sets, then $A\cup B\in\mathcal{C}$ for all $A,B\in\mathcal{C}$.
+\end{lemma}
+
+\end{document}

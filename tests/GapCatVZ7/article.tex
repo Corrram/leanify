@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, batch VZ, checkpoint 3) said through the categories, functors and classes of batch U: the conditions of Beck's monadicity and comonadicity theorems (coequalizers of split pairs and of reflexive pairs, equalizers of cosplit and coreflexive pairs), the solution set condition, functors preserving connected objects and Kan extensions, the class of objects a functor sends to zero objects, the injective, surjective and bijective morphisms of a concrete category, the epimorphisms with injective kernels of an abelian category, finitely presentable morphisms, and classes of morphisms stable under infinite compositions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory rows, batch VZ (3)}
+
+\begin{lemma}\label{beck}
+Let $C$ and $D$ be categories and let $G\colon D\to C$ be a right adjoint. Suppose that $G$ is admitting coequalizers of its split pairs, preserving coequalizers of its split pairs and reflecting coequalizers of its split pairs. Then $G$ is monadic.
+\end{lemma}
+
+\begin{lemma}\label{cobeck}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a left adjoint. Suppose that $F$ is admitting equalizers of its cosplit pairs, preserving equalizers of its cosplit pairs and reflecting equalizers of its cosplit pairs. Then $F$ is comonadic.
+\end{lemma}
+
+\begin{lemma}\label{hascoeqsplit}
+Let $C$ be a category, let $D$ be a category with coequalizers and let $G\colon D\to C$ be a functor. Then $G$ is admitting coequalizers of its split pairs.
+\end{lemma}
+
+\begin{lemma}\label{haseqcosplit}
+Let $C$ be a category with equalizers, let $D$ be a category and let $F\colon C\to D$ be a functor. Then $F$ is admitting equalizers of its cosplit pairs.
+\end{lemma}
+
+\begin{lemma}\label{prescoeqsplit}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor preserving colimits. Then $F$ is preserving coequalizers of its split pairs.
+\end{lemma}
+
+\begin{lemma}\label{refcoeqsplit}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor reflecting colimits. Then $F$ is reflecting coequalizers of its split pairs.
+\end{lemma}
+
+\begin{lemma}\label{prescoeqrefl}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor preserving colimits. Then $F$ is preserving coequalizers of reflexive pairs.
+\end{lemma}
+
+\begin{lemma}\label{preseqcosplit}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor preserving limits. Then $F$ is preserving equalizers of its cosplit pairs.
+\end{lemma}
+
+\begin{lemma}\label{refeqcosplit}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor reflecting limits. Then $F$ is reflecting equalizers of its cosplit pairs.
+\end{lemma}
+
+\begin{lemma}\label{preseqcorefl}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor preserving limits. Then $F$ is preserving equalizers of coreflexive pairs.
+\end{lemma}
+
+\begin{lemma}\label{solutionset}
+Let $C$ and $D$ be categories and let $G\colon D\to C$ be a right adjoint. Then $G$ is satisfying the solution set condition.
+\end{lemma}
+
+\begin{lemma}\label{presconnectedcomp}
+Let $C$, $D$ and $E$ be categories and let $F\colon C\to D$ and $G\colon D\to E$ be functors preserving connected objects. Then $G\circ F$ is preserving connected objects.
+\end{lemma}
+
+\begin{lemma}\label{functorkernel}
+Let $C$ and $D$ be categories with zero morphisms with zero object and let $F\colon C\to D$ be a functor preserving zero morphisms. Then the class of objects sent to zero objects by $F$ is containing a zero object.
+\end{lemma}
+
+\begin{lemma}\label{kanleftcomp}
+Let $A$, $B$, $C$ and $D$ be categories and let $F\colon A\to B$, $L\colon A\to C$ and $G\colon B\to D$ be functors. If $F$ is with a left kan extension along $L$ and $G$ is preserving left kan extensions along $L$, then $G\circ F$ is with a left kan extension along $L$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OZ, checkpoint 4): morphisms that Mathlib builds from other morphisms and a proof of a condition on them (the factorization through an equalizer, a coequalizer, a pullback or pushout square, a kernel pair or a weak limit; the morphisms of kernels, cokernels, images, pullbacks and pushouts induced by a commuting diagram; the image comparisons under an isomorphism or a strong epi-mono factorisation; the weak limit of a functor that has one), and the product, coproduct and biproduct morphism of two isomorphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Morphisms built from a proof of a condition, batch OZ}
+
+\begin{lemma}\label{ozcoeqdesc}
+Let $C$ be a category with coequalizers, let $X,Y,W\in C$ and let $f,g\colon X\to Y$ and $k\colon Y\to W$ be morphisms. If $k\circ f=k\circ g$ and $k$ is an epimorphism, then the factorization of $k$ through the coequalizer of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozeqlift}
+Let $C$ be a category with equalizers, let $W,X,Y\in C$ and let $k\colon W\to X$ and $f,g\colon X\to Y$ be morphisms. If $f\circ k=g\circ k$ and $k$ is a monomorphism, then the factorization of $k$ through the equalizer of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozkernelmap}
+Let $C$ be a category with zero morphisms with kernels, let $X,Y,U,V\in C$ and let $f\colon X\to Y$, $g\colon U\to V$, $p\colon X\to U$ and $q\colon Y\to V$ be morphisms. If $q\circ f=g\circ p$ and $p$ is a monomorphism, then the kernel map of $f$ and $g$ induced by $p$ and $q$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozkernelmapiso}
+Let $C$ be a category with zero morphisms with kernels, let $X,Y,U,V\in C$ and let $f\colon X\to Y$, $g\colon U\to V$, $p\colon X\to U$ and $q\colon Y\to V$ be morphisms. If $q\circ f=g\circ p$ and $p$ and $q$ are isomorphisms, then the kernel map of $f$ and $g$ induced by $p$ and $q$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcokernelmap}
+Let $C$ be a category with zero morphisms with cokernels, let $X,Y,U,V\in C$ and let $f\colon X\to Y$, $g\colon U\to V$, $p\colon X\to U$ and $q\colon Y\to V$ be morphisms. If $q\circ f=g\circ p$ and $q$ is an epimorphism, then the cokernel map of $f$ and $g$ induced by $p$ and $q$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcokernelmapiso}
+Let $C$ be a category with zero morphisms with cokernels, let $X,Y,U,V\in C$ and let $f\colon X\to Y$, $g\colon U\to V$, $p\colon X\to U$ and $q\colon Y\to V$ be morphisms. If $q\circ f=g\circ p$ and $p$ and $q$ are isomorphisms, then the cokernel map of $f$ and $g$ induced by $p$ and $q$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpullbackmap}
+Let $C$ be a category with pullbacks, let $W,X,Y,Z,S,T\in C$ and let $a\colon W\to S$, $b\colon X\to S$, $c\colon Y\to T$, $d\colon Z\to T$, $u\colon W\to Y$, $v\colon X\to Z$ and $w\colon S\to T$ be morphisms. Suppose that $u$, $v$ and $w$ are isomorphisms. If $w\circ a=c\circ u$ and $w\circ b=d\circ v$, then the pullback morphism of $a$ and $b$ and of $c$ and $d$ induced by $u$, $v$ and $w$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpushoutmap}
+Let $C$ be a category with pushouts, let $W,X,Y,Z,S,T\in C$ and let $a\colon S\to W$, $b\colon S\to X$, $c\colon T\to Y$, $d\colon T\to Z$, $u\colon W\to Y$, $v\colon X\to Z$ and $w\colon S\to T$ be morphisms. Suppose that $u$, $v$ and $w$ are isomorphisms. If $u\circ a=c\circ w$ and $v\circ b=d\circ w$, then the pushout morphism of $a$ and $b$ and of $c$ and $d$ induced by $u$, $v$ and $w$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpullbackmapdesc}
+Let $C$ be a category with pullbacks, let $X,Y,S,T\in C$ and let $f\colon X\to S$, $g\colon Y\to S$ and $i\colon S\to T$ be morphisms. Then the pullback morphism of $f$ and $g$ along $i$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozpushoutmaplift}
+Let $C$ be a category with pushouts, let $X,Y,S,T\in C$ and let $f\colon T\to X$, $g\colon T\to Y$ and $i\colon S\to T$ be morphisms. Then the pushout morphism of $f$ and $g$ along $i$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozispullbacklift}
+Let $C$ be a category, let $P,X,Y,Z,W\in C$ and let $p\colon P\to X$, $q\colon P\to Y$, $f\colon X\to Z$, $g\colon Y\to Z$, $h\colon W\to X$ and $k\colon W\to Y$ be morphisms. Suppose that $p$ is pullback-forming beside $q$ over $f$ and $g$. If $f\circ h=g\circ k$ and $h$ is a monomorphism, then the factorization of $h$ and $k$ through the pullback square of $p$ and $q$ over $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozispushoutdesc}
+Let $C$ be a category, let $P,X,Y,Z,W\in C$ and let $i\colon X\to P$, $j\colon Y\to P$, $f\colon Z\to X$, $g\colon Z\to Y$, $h\colon X\to W$ and $k\colon Y\to W$ be morphisms. Suppose that $i$ is pushout-forming beside $j$ over $f$ and $g$. If $h\circ f=k\circ g$ and $h$ is an epimorphism, then the factorization of $h$ and $k$ through the pushout square of $i$ and $j$ over $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozkernelpairlift}
+Let $C$ be a category, let $R,X,Y,S\in C$ and let $p,q\colon S\to X$, $a,c\colon R\to X$ and $f\colon X\to Y$ be morphisms. Suppose that $a$ is kernel-pair-forming beside $c$ over $f$. If $f\circ p=f\circ q$ and $p$ is a monomorphism, then the factorization of $p$ and $q$ through the kernel pair $a$ and $c$ of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozimagemap}
+Let $C$ be a category with images with image maps, let $X,Y,P,Q\in C$ and let $f\colon X\to Y$, $g\colon P\to Q$, $u\colon X\to P$ and $v\colon Y\to Q$ be morphisms. If $g\circ u=v\circ f$ and $v$ is a monomorphism, then the image morphism of $f$ and $g$ induced by $u$ and $v$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozimagecompiso}
+Let $C$ be a category with equalizers with images, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $g$ is an isomorphism, then the image comparison of $f$ along $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozimagestrongepimono}
+Let $C$ be a category with strong epi-mono factorisations, let $X,I,Y\in C$ and let $e\colon X\to I$ and $m\colon I\to Y$ be morphisms. If $e$ is a strong epimorphism and $m$ is a monomorphism, then the image comparison of $e$ and $m$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozweakeqlift}
+Let $C$ be a category with weak equalizers, let $W,X,Y\in C$ and let $k\colon W\to X$ and $f,g\colon X\to Y$ be morphisms. If $f\circ k=g\circ k$ and $k$ is a monomorphism, then the factorization of $k$ through the weak equalizer of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozweakpullbacklift}
+Let $C$ be a category with weak pullbacks, let $W,X,Y,Z\in C$ and let $h\colon W\to X$, $k\colon W\to Y$, $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. If $f\circ h=g\circ k$ and $h$ is a monomorphism, then the factorization of $h$ and $k$ through the weak pullback of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozweaklimit}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $j\in J$. If $F$ has a weak limit, then the weak limit object of $F$ is equal to the weak limit object of $F$.
+\end{lemma}
+
+\begin{lemma}\label{ozweaklimitpi}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor and let $j\in J$. If $F$ has a weak limit, then the weak limit projection of $F$ at $j$ is equal to the weak limit projection of $F$ at $j$.
+\end{lemma}
+
+\end{document}

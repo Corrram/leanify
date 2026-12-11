@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Maps of three types, families and sets of real functions, numbers after a noun over another type, entries without a type (numbers, sequences, the complex plane), classes over another type.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Round four, batch K}
+
+\begin{lemma}\label{extend}
+Let $X$, $Y$ and $Z$ be sets. Let $f\colon X\to Y$ and $g\colon X\to Z$ be maps and let $e\colon Y\to Z$ be a map. Let $y\in Y$ and let $z$ be the extension of $g$ along $f$ by $e$ at $y$. Then $z=z$.
+\end{lemma}
+
+\begin{lemma}\label{factorsthrough}
+Let $X$, $Y$ and $Z$ be sets. Let $f\colon X\to Y$ and $g\colon X\to Z$ be maps. If $f$ is injective, then $g$ is factorable through $f$.
+\end{lemma}
+
+\begin{lemma}\label{relcomp}
+Let $X$, $Y$ and $Z$ be sets. Let $R$ be a relation from $X$ to $Y$ and let $S$ be a relation from $Y$ to $Z$. Let $T$ be the relational composite of $R$ and $S$. Let $x\in X$ and $z\in Z$. If $(x,z)\in T$, then $(x,z)\in T$.
+\end{lemma}
+
+\begin{lemma}\label{transfiniteiterate}
+Let $J$ be a well-ordered set and let $L$ be a complete lattice. Let $u\colon J\to L$ be a map and let $f\colon L\to L$ be a map. Let $j\in J$ and $x\in L$. Let $y$ be the transfinite iterate of $f$ at stage $j$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{weakantichain}
+Let $I$ be a set and let $X$ be a preordered set. Let $F$ be a set of maps from $I$ to $X$. If $F$ is a weak antichain, then $F$ is a weak antichain.
+\end{lemma}
+
+\begin{lemma}\label{ghdist}
+Let $X$ and $Y$ be nonempty compact metric spaces and let $f\colon X\to Y$ be a map. Let $d$ be the gromov-hausdorff distance between $X$ and $Y$. Then $0\le d$.
+\end{lemma}
+
+\begin{lemma}\label{uppercrossingtimeof}
+Let $I$ be a conditionally complete linear order with a least element and let $X$ be a set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $a$ and $b$ be real numbers, let $j\in I$ and let $x\in X$. Let $n\ge0$ be an integer and let $t$ be the upper crossing time of $f$ between $a$ and $b$ before $j$ of index $n$ at $x$. Then $t=t$.
+\end{lemma}
+
+\begin{lemma}\label{lowercrossingtimeof}
+Let $I$ be a conditionally complete linear order with a least element and let $X$ be a set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $a$ and $b$ be real numbers, let $j\in I$ and let $x\in X$. Let $n\ge0$ be an integer and let $t$ be the lower crossing time of $f$ between $a$ and $b$ before $j$ of index $n$ at $x$. Then $t=t$.
+\end{lemma}
+
+\begin{lemma}\label{upcrossingsbefore}
+Let $I$ be a conditionally complete linear order with a least element and let $X$ be a set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$. Let $a$ and $b$ be real numbers, let $j\in I$ and let $x\in X$. Let $n$ be the upcrossing count of $f$ between $a$ and $b$ before $j$ at $x$. Then $0\le n$.
+\end{lemma}
+
+\begin{lemma}\label{stoppedabove}
+Let $I$ be a conditionally complete linear order with a least element, let $X$ be a set and let $Y$ be a preordered set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. Let $r\in Y$, let $j\in I$ and let $x\in X$. Let $y$ be the stopped-above value of $f$ at level $r$ at time $j$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{dioph}
+Let $X$ be a set. Let $F$ be a set of maps from $X$ to $\mathbb{R}$. If $F$ is diophantine, then $F$ is diophantine.
+\end{lemma}
+
+\begin{lemma}\label{cyclotomic}
+Let $n\ge1$ be an integer. Let $A$ be a commutative ring and let $B$ be a commutative algebra over $A$ of cyclotomic level $n$. Then $B=B$.
+\end{lemma}
+
+\begin{lemma}\label{standardsmoothdim}
+Let $n\ge0$ be an integer. Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$ of standard smooth relative dimension $n$. Then $S=S$.
+\end{lemma}
+
+\begin{lemma}\label{addmultiplypretransitive}
+Let $n\ge0$ be an integer. Let $G$ be an additive group and let $X$ be an additive action set over $G$ of additive pretransitivity degree $n$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{charmatrix}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Then the characteristic matrix of $A$ equals the characteristic matrix of $A$.
+\end{lemma}
+
+\begin{lemma}\label{leadingentry}
+Let $R$ be a ring, let $I$ be a finite totally ordered index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $i,j\in I$. If $A$ is leading in row $i$ at column $j$, then $A$ is leading in row $i$ at column $j$.
+\end{lemma}
+
+\begin{lemma}\label{locinteger}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Then $1$ is localization-integral over $R$.
+\end{lemma}
+
+\begin{lemma}\label{minpolydiv}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $x\in S$. Then the degree of the minimal polynomial quotient of $x$ over $R$ equals the degree of the minimal polynomial quotient of $x$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{spectralnorm}
+Let $K$ be a normed field and let $L$ be a field extension of $K$. Let $y\in L$ and let $r$ be the spectral norm of $y$ over $K$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{spectralvalue}
+Let $R$ be a seminormed ring and let $p$ be a polynomial over $R$. Let $r$ be the spectral value of $p$. Then $r=r$.
+\end{lemma}
+
+\end{document}

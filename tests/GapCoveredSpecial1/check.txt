@@ -1,0 +1,5 @@
+tests/GapCoveredSpecial1/article.tex:15:30: info: claim 0: \forall x\in \mathbb{R},\ x=\frac{1+{5}^{\frac{1}{2}}}{2}\Rightarrow x=x
+tests/GapCoveredSpecial1/article.tex:15:30: info: claim 0 is meaningful if: \forall x\in \mathbb{R},\ \neg (2=0)\land \neg (2=0)
+tests/GapCoveredSpecial1/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

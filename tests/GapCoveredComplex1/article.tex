@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations that the ledger had skipped as said in other words: each claim uses the existing phrase.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skipped rows that existing phrases say}
+
+\begin{lemma}\label{circlemap}
+Let $c$ be a complex number and let $R$ and $\theta$ be real numbers. Then $c+R\exp(\mathrm{i}\theta)=c+R\exp(\mathrm{i}\theta)$.
+\end{lemma}
+
+\begin{lemma}\label{functionperiodicqparam}
+Let $z$ be a complex number and let $h$ be a positive real number. Then $\exp(2\pi\mathrm{i}z/h)=\exp(2\pi\mathrm{i}z/h)$.
+\end{lemma}
+
+\begin{lemma}\label{complexhadamardthreelinesverticalcloseds}
+Let $a$ and $b$ be real numbers and let $z$ be a complex number. If $z\in\{w\in\mathbb{C}:a\le\operatorname{Re}(w)\le b\}$, then $z\in\{w\in\mathbb{C}:a\le\operatorname{Re}(w)\le b\}$.
+\end{lemma}
+
+\begin{lemma}\label{complexhadamardthreelinesverticalstrip}
+Let $a$ and $b$ be real numbers and let $z$ be a complex number. If $z\in\{w\in\mathbb{C}:a<\operatorname{Re}(w)<b\}$, then $z\in\{w\in\mathbb{C}:a<\operatorname{Re}(w)<b\}$.
+\end{lemma}
+
+\begin{lemma}\label{complexstolzset}
+Let $M$ be a real number and let $z$ be a complex number. If $z\in\{w\in\mathbb{C}:|w|<1,\ |1-w|<M(1-|w|)\}$, then $z\in\{w\in\mathbb{C}:|w|<1,\ |1-w|<M(1-|w|)\}$.
+\end{lemma}
+
+\begin{lemma}\label{complexstolzcone}
+Let $s$ be a real number and let $z$ be a complex number. If $z\in\{w\in\mathbb{C}:|\operatorname{Im}(w)|<s(1-\operatorname{Re}(w))\}$, then $z\in\{w\in\mathbb{C}:|\operatorname{Im}(w)|<s(1-\operatorname{Re}(w))\}$.
+\end{lemma}
+
+\end{document}

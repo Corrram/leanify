@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations of wave 1 that need no device: objects and morphisms built from morphisms of a category (pullbacks, pushouts, kernels, cokernels, images, equalizers, products, coproducts, biproducts), relations and kinds of morphisms, whiskering and tensor products of morphisms; adjectives and relations of measures, measures built from measures, independence, laws and moments.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3)}
+
+\begin{lemma}\label{yllr}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$, let $\nu$ be a measure on $X$ and let $x\in X$. Let $r$ be the log-likelihood ratio of $\mu$ and $\nu$ at $x$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{yquasimp}
+Let $X$ and $Y$ be measurable spaces, let $\mu$ be a measure on $X$, let $\nu$ be a measure on $Y$ and let $f\colon X\to Y$ be a map. If $f$ is quasi-measure-preserving for $\mu$ and $\nu$, then $f$ is measurable.
+\end{lemma}
+
+\begin{lemma}\label{yhaslaw}
+Let $T$ and $X$ be measurable spaces, let $\mu$ be a measure on $T$, let $\nu$ be a measure on $X$ and let $f\colon T\to X$ be a map. If $f$ is distributed according to $\nu$ under $\mu$ and $\nu$ is s-finite, then the pushforward of $\mu$ under $f$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{yidentdistrib}
+Let $T$ and $X$ be measurable spaces, let $\mu$ be a measure on $T$ and let $f\colon T\to X$ be a measurable map. Then $f$ is identically distributed to $f$ under $\mu$ and $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yindepfun}
+Let $T$, $X$ and $Y$ be measurable spaces, let $\mu$ be a measure on $T$ and let $f\colon T\to X$ and $g\colon T\to Y$ be maps. If $f$ is independent of $g$ under $\mu$, then $g$ is independent of $f$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yindepsets}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $\mathcal{A}$ be a set of subsets of $X$ and let $\mathcal{B}$ be a set of subsets of $X$. If $\mathcal{A}$ is independent of $\mathcal{B}$ under $\mu$, then $\mathcal{B}$ is independent of $\mathcal{A}$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yiindepfun}
+Let $T$ and $X$ be measurable spaces, let $\mu$ be a measure on $T$, let $I$ be a set and let $(f_i)_{i\in I}$ be a family of maps from $T$ to $X$. If $f$ is mutually independent under $\mu$, then $f$ is mutually independent under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yaedisjoint}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $A,B\subseteq X$. If $A$ is ae-disjoint from $B$ under $\mu$, then $B$ is ae-disjoint from $A$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yergodic}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $f\colon X\to X$ be a map. If $f$ is ergodic for $\mu$, then $f$ is measurable.
+\end{lemma}
+
+\begin{lemma}\label{ylocallyintegrable}
+Let $X$ be a Borel space, let $E$ be a real normed space, let $\mu$ be a measure on $X$, let $f\colon X\to E$ be a map and let $A\subseteq X$. If $f$ is locally integrable under $\mu$, then $f$ is locally integrable on $A$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{ylocallyintegrableon}
+Let $X$ be a Borel space, let $E$ be a real normed space, let $\mu$ be a measure on $X$, let $f\colon X\to E$ be a map and let $A,B\subseteq X$. If $f$ is locally integrable on $A$ under $\mu$ and $B\subseteq A$, then $f$ is locally integrable on $B$ under $\mu$.
+\end{lemma}
+
+\end{document}

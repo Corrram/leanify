@@ -31,6 +31,10 @@ def centralBinom : Nat := 7
 def doubleFactorial : Nat := 8
 def descFactorial : Nat := 9
 def ascFactorial : Nat := 10
+def superFactorial : Nat := 11
+def largeSchroder : Nat := 12
+def smallSchroder : Nat := 13
+def uniformBell : Nat := 14
 end Const
 open Const
 
@@ -54,16 +58,20 @@ def ofNat2 (name : Phrase) (value : Tm) (doc : String) : Notion :=
 def vocab : Vocab where
   consts := [.real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real,
     .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real,
-    .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real]
+    .real ⟶ .real ⟶ .real, .real ⟶ .real ⟶ .real, .real ⟶ .real, .real ⟶ .real, .real ⟶ .real,
+    .real ⟶ .real ⟶ .real]
   constNames := [w!"\\operatorname{Fib}", w!"\\operatorname{Cat}", w!"\\operatorname{Bell}",
     w!"\\operatorname{D}", w!"\\operatorname{p}", w!"S(#1,#2)", w!"c(#1,#2)",
-    w!"\\binom{2#}{#}", w!"#!!", w!"#1^{\\underline{#2}}", w!"#1^{\\overline{#2}}"]
+    w!"\\binom{2#}{#}", w!"#!!", w!"#1^{\\underline{#2}}", w!"#1^{\\overline{#2}}",
+    w!"\\operatorname{sf}", w!"\\operatorname{Schr}", w!"\\operatorname{schr}", w!"\\operatorname{UBell}(#1,#2)"]
   constLean := [w!"Leanify.Combinatorics.fib", w!"Leanify.Combinatorics.catalan",
     w!"Leanify.Combinatorics.bell", w!"Leanify.Combinatorics.derangements",
     w!"Leanify.Combinatorics.partitions", w!"Leanify.Combinatorics.stirling2",
     w!"Leanify.Combinatorics.stirling1", w!"Leanify.Combinatorics.centralBinom",
     w!"Leanify.Combinatorics.doubleFactorial", w!"Leanify.Combinatorics.descFactorial",
-    w!"Leanify.Combinatorics.ascFactorial"]
+    w!"Leanify.Combinatorics.ascFactorial", w!"Leanify.Combinatorics.superFactorial",
+    w!"Leanify.Combinatorics.largeSchroder", w!"Leanify.Combinatorics.smallSchroder",
+    w!"Leanify.Combinatorics.uniformBell"]
   modules := [w!"Leanify.Library.CombinatoricsModel"]
   notions := [
     ofNat phrase!"$v$th Fibonacci number" (.const fib)
@@ -95,6 +103,14 @@ def vocab : Vocab where
     ofNat2 phrase!"falling factorial of $v$ with $v$ factors" (.const descFactorial)
       "`n (n-1) ⋯ (n-k+1)` (Mathlib `Nat.descFactorial`)",
     ofNat2 phrase!"rising factorial of $v$ with $v$ factors" (.const ascFactorial)
-      "`n (n+1) ⋯ (n+k-1)` (Mathlib `Nat.ascFactorial`)"]
+      "`n (n+1) ⋯ (n+k-1)` (Mathlib `Nat.ascFactorial`)",
+    ofNat phrase!"superfactorial of $v$" (.const superFactorial)
+      "`1! 2! ⋯ n!` (Mathlib `Nat.superFactorial`)",
+    ofNat phrase!"$v$th large Schröder number" (.const largeSchroder)
+      "`1, 2, 6, 22, 90, …`: the lattice paths from `(0,0)` to `(n,n)` with steps `(1,0)`, `(0,1)`, `(1,1)` not above the diagonal (Mathlib `Nat.largeSchroder`)",
+    ofNat phrase!"$v$th small Schröder number" (.const smallSchroder)
+      "`1, 1, 3, 11, 45, …`: half the large Schröder number for `n ≥ 2` (Mathlib `Nat.smallSchroder`)",
+    ofNat2 phrase!"number of partitions of a set into $v$ blocks of $v$ elements" (.const uniformBell)
+      "the ways of dividing a set of `m n` elements into `m` blocks of `n` elements (Mathlib `Nat.uniformBell m n`)"]
 
 end Leanify.Combinatorics

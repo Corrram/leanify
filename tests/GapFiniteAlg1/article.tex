@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Finite-set constructions through finite subsets, objects that Mathlib chooses from a proof, classes of three types as relations of types, vector fields and harmonic functions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite sets, objects from a proof, three types, calculus}
+
+\begin{lemma}\label{wfrelmin}
+Let $X$ be a nonempty set and let $r$ be a relation on $X$. Let $A\subseteq X$ and let $y$ be the relation-minimal element of $A$ under $r$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{wfrelsup}
+Let $X$ be a nonempty set and let $r$ be a relation on $X$. Let $A\subseteq X$ and let $y$ be the well-founded strict bound of $A$ under $r$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{wfltmin}
+Let $X$ be a nonempty well-ordered set and let $A\subseteq X$. Let $y$ be the well-ordered minimum of $A$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{wfgtmax}
+Let $X$ be a nonempty conversely well-founded partially ordered set and let $A\subseteq X$. Let $y$ be the well-founded maximum of $A$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{argmaxon}
+Let $X$ be a nonempty set and let $Y$ be a conversely well-founded partially ordered set. Let $f\colon X\to Y$ be a map and let $A\subseteq X$. Let $y$ be the argmax of $f$ on the nonempty set $A$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{enumeratecountable}
+Let $X$ be a set, let $A\subseteq X$ and let $a\in X$. Let $n\ge0$ be an integer and let $y$ be the enumeration of the countable set $A$ padded by $a$ at $n$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{uniquemember}
+Let $X$ be a finite nonempty set and let $A\subseteq X$. Let $y$ be the unique member of $A$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{finsetnontrivial}
+Let $X$ be a set and let $A\subseteq X$. If $A$ is finite-nontrivial, then $A$ is finite-nontrivial.
+\end{lemma}
+
+\begin{lemma}\label{expect}
+Let $X$ be a set and let $f\colon X\to\mathbb{R}$ be a map. Let $A\subseteq X$ be finite and let $m$ be the average of $f$ over the finite set $A$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{diffs}
+Let $X$ be a generalized boolean algebra, let $A\subseteq X$ be finite and let $B\subseteq X$ be finite. Let $D$ be the difference-set of the finite sets $A$ and $B$. Then $D\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{disjsups}
+Let $X$ be a generalized boolean algebra, let $A\subseteq X$ be finite and let $B\subseteq X$ be finite. Let $D$ be the disjoint-supremum set of the finite sets $A$ and $B$. Then $D\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{compls}
+Let $X$ be a boolean algebra and let $A\subseteq X$ be finite. Let $D$ be the complement-set of the finite set $A$. Then $D\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{truncatedsup}
+Let $X$ be a bounded lattice and let $a\in X$. Let $A\subseteq X$ be finite and let $y$ be the truncated supremum of $A$ at $a$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{truncatedinf}
+Let $X$ be a bounded lattice and let $a\in X$. Let $A\subseteq X$ be finite and let $y$ be the truncated infimum of $A$ at $a$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{uvcompression}
+Let $X$ be a generalized boolean algebra, let $u,v\in X$ and let $A\subseteq X$ be finite. Let $D$ be the uv-compression of $A$ along $u$ and $v$. Then $D\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{uvcompressed}
+Let $X$ be a generalized boolean algebra, let $u,v\in X$ and let $A\subseteq X$ be finite. If $A$ is uv-compressed along $u$ and $v$, then $A$ is uv-compressed along $u$ and $v$.
+\end{lemma}
+
+\begin{lemma}\label{downcompression}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $a\in X$ and let $\mathcal{B}$ be the down-compression of $\mathcal{A}$ along $a$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{falling}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $k\ge0$ be an integer and let $\mathcal{B}$ be the falling system of $\mathcal{A}$ at size $k$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{colexinitseg}
+Let $X$ be a finite linearly ordered set and let $\mathcal{A}$ be a set of subsets of $X$. Let $r\ge0$ be an integer. If $\mathcal{A}$ is colex-initial at size $r$, then $\mathcal{A}$ is colex-initial at size $r$.
+\end{lemma}
+
+\begin{lemma}\label{colexseg}
+Let $X$ be a finite linearly ordered set and let $A\subseteq X$. Let $\mathcal{B}$ be the colex segment ending at $A$. Then $A=A$.
+\end{lemma}
+
+\begin{lemma}\label{vcdimof}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $d$ be the vc-dimension of $\mathcal{A}$. Then $d=d$.
+\end{lemma}
+
+\begin{lemma}\label{azsupsumof}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $d$ be the ahlswede-zhang sup-sum of $\mathcal{A}$. Then $d=d$.
+\end{lemma}
+
+\begin{lemma}\label{azinfsumof}
+Let $X$ be a finite set and let $\mathcal{A}$ be a set of subsets of $X$. Let $d$ be the ahlswede-zhang inf-sum of $\mathcal{A}$. Then $d=d$.
+\end{lemma}
+
+\begin{lemma}\label{ssubsets}
+Let $X$ be a set and let $A\subseteq X$ be finite. Let $\mathcal{B}$ be the system of proper subsets of the finite set $A$. Then $A=A$.
+\end{lemma}
+
+\end{document}

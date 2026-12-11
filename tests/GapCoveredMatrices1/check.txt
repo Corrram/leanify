@@ -1,0 +1,6 @@
+tests/GapCoveredMatrices1/article.tex:15:35: info: claim 0: \forall x\in \mathbb{R},\ \forall y\in \mathrm{Mat},\ (1\le \operatorname{rows}(y)\land 1\le \operatorname{cols}(y))\land \operatorname{rows}(y)=x\land \operatorname{cols}(y)=x\Rightarrow \operatorname{Invertible}(y)\Rightarrow \operatorname{Invertible}(y)
+tests/GapCoveredMatrices1/article.tex:19:35: info: claim 1: \forall x\in \mathbb{R},\ \forall y\in \mathrm{Mat},\ (1\le \operatorname{rows}(y)\land 1\le \operatorname{cols}(y))\land \operatorname{rows}(y)=x\land \operatorname{cols}(y)=x\Rightarrow \operatorname{LowerTriangular}(y)\Rightarrow \operatorname{LowerTriangular}(y)
+tests/GapCoveredMatrices1/article.tex:23:35: info: claim 2: \forall x\in \mathbb{R},\ \forall y\in \mathrm{Mat},\ (1\le \operatorname{rows}(y)\land 1\le \operatorname{cols}(y))\land \operatorname{rows}(y)=x\land \operatorname{cols}(y)=x\Rightarrow \operatorname{UpperTriangular}(y)\Rightarrow \operatorname{UpperTriangular}(y)
+tests/GapCoveredMatrices1/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

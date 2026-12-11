@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Normed spaces over a nontrivially normed field and the differentiable and analytic maps between them, from Mathlib.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Calculus of maps between normed spaces over a field}
+
+\begin{lemma}\label{diff_within}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map, let $A\subseteq E$ and let $x\in E$. If $f$ is differentiable at $x$, then $f$ is differentiable at $x$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{analytic_diff}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $x\in E$. If $f$ is analytic at $x$, then $f$ is differentiable at $x$.
+\end{lemma}
+
+\begin{lemma}\label{diff_on}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a differentiable map and let $A\subseteq E$. Then $f$ is differentiable on $A$.
+\end{lemma}
+
+\begin{lemma}\label{analytic_within}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map, let $A\subseteq E$ and let $x\in E$. If $f$ is analytic at $x$, then $f$ is analytic at $x$ within $A$.
+\end{lemma}
+
+\end{document}

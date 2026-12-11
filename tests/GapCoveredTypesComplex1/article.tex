@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations that the ledger had skipped as said in other words: each claim uses the existing phrase.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skipped rows that existing phrases say}
+
+\begin{lemma}\label{complexreprodim}
+Let $X$ be a set. Let $z$ be a complex number. If $\operatorname{Re}(z)\in[0,1]$ and $\operatorname{Im}(z)\in[0,1]$, then $\operatorname{Re}(z)\in[0,1]$.
+\end{lemma}
+
+\begin{lemma}\label{riemannzetazeros}
+Let $X$ be a set. Let $\rho$ be a zero of the Riemann zeta function. Then $\rho\ne1$.
+\end{lemma}
+
+\begin{lemma}\label{complexrectangle}
+Let $X$ be a set. Let $z,w,x$ be complex numbers. If $\operatorname{Re}(x)\in[\min\{\operatorname{Re}(z),\operatorname{Re}(w)\},\max\{\operatorname{Re}(z),\operatorname{Re}(w)\}]$ and $\operatorname{Im}(x)\in[\min\{\operatorname{Im}(z),\operatorname{Im}(w)\},\max\{\operatorname{Im}(z),\operatorname{Im}(w)\}]$, then $\operatorname{Re}(x)\le\max\{\operatorname{Re}(z),\operatorname{Re}(w)\}$.
+\end{lemma}
+
+\begin{lemma}\label{fermatlasttheorem}
+Let $X$ be a set. Suppose that every integer $n\ge3$ is fermat-trivial. Then every integer $n\ge3$ is fermat-trivial.
+\end{lemma}
+
+\begin{lemma}\label{riemannhypothesis}
+Let $X$ be a set. Suppose that $\operatorname{Re}\rho=\frac12$ for every nontrivial zero $\rho$ of the Riemann zeta function. Then $\operatorname{Re}\rho=\frac12$ for every nontrivial zero $\rho$ of the Riemann zeta function.
+\end{lemma}
+
+\end{document}

@@ -3,7 +3,13 @@
 # part: `build`, `quick`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
 # rewrites the expected outputs (review the diff before committing it). `SHARD=K/N bash
 # scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
-# side); `audit-list` names them.
+# side); `audit-list` names them. `AUDIT_SAMPLE=N` audits the examples and every N-th test
+# article alone (CI on a pull request; on `main`, every night and on demand, all of them),
+# without the articles whose audit needs more memory than one audit may have (`AUDIT_MEM_GB`,
+# from `tests/audit-costs.txt`). `AUDIT_MINUTES=M` starts no audit after M minutes, and
+# `AUDIT_COSTS=FILE` writes the time and memory of each audit to FILE.
+# `BUILD_SAMPLE=N` builds every N-th article of the Mathlib ledger (`tests/Gap*`) and every
+# other article (CI on a pull request; on `main` and on demand, all of them).
 #
 # What is checked is read from the repository, so that a new test needs no change here and
 # none in `.github/workflows/lean.yml`, which only calls this script:
@@ -17,6 +23,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 LEANIFY=.lake/build/bin/leanify
+# (on Windows, Python starts the checker only by its absolute path with its extension)
+[ -f "$LEANIFY.exe" ] && LEANIFY=$(cygpath -m "$PWD/$LEANIFY.exe")
 PYTHON=${PYTHON:-python3}
 TMP=${RUNNER_TEMP:-$(mktemp -d)}
 
@@ -28,40 +36,161 @@ JOBS=${JOBS:-$(nproc 2>/dev/null || echo 2)}
 # `throttle` before each background job keeps at most JOBS of them running.
 throttle() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; done; }
 
-# One part of the articles for a job that runs beside others: `SHARD=2/9` is every ninth
-# article, from the second on (the audit of an article does not depend on the others).
+# What the audit of each article costs, as measured: `tests/audit-costs.txt`, one line
+# `ARTICLE SECONDS PEAK_MB` per article (`bash scripts/ci.sh audit` prints the cost of every
+# audit and, with AUDIT_COSTS=FILE, writes these lines; CI keeps them as an artifact of the
+# audit jobs). An article without a line is estimated: one of the field `types` (each type
+# that it binds is read at every entry written for every type) as the heaviest that are
+# measured, any other by its length.
+COSTS=tests/audit-costs.txt
+# `SECONDS PEAK_MB ARTICLE`, one line for each article of the input
+costs() {
+  local list; list=$(cat)
+  [ -n "$list" ] || return 0
+  # (one grep and one wc for all of them: the lists have hundreds of articles)
+  { grep -l 'Fields\.select \[.*"types"' $(for a in $list; do echo "$(dirname "$a")/Compiled.lean"; done) 2>/dev/null |
+      sed 's|Compiled\.lean$|article.tex|; s|^|heavy |'
+    # shellcheck disable=SC2086
+    wc -c $list | awk '$2 != "total" {print "size", $2, $1}'
+    for a in $list; do echo "article $a"; done
+  } | awk -v costs="$COSTS" '
+    BEGIN {
+      while ((getline l < costs) > 0) { split(l, f, " "); if (f[1] !~ /^#/ && f[3] != "") { t[f[1]] = f[2]; m[f[1]] = f[3]; if (f[2] + 0 > maxT) maxT = f[2] + 0; if (f[3] + 0 > maxM) maxM = f[3] + 0 } }
+      if (maxT == "") { maxT = 3600; maxM = 32768 }
+    }
+    $1 == "heavy" { isHeavy[$2] = 1; next }
+    $1 == "size" { size[$2] = $3; next }
+    { a = $2
+      if (a in t) print t[a], m[a], a
+      else if (a in isHeavy) print maxT, maxM, a
+      else print int(size[a] / 50) + 60, 4096, a }'
+}
+
+# One part of the articles for a job that runs beside others: `SHARD=2/9` is the second of
+# nine parts of about the same cost (the audit of an article does not depend on the others).
+# The input is from the costliest article to the cheapest, each goes to the part that costs
+# the least so far.
 shard() {
   if [ -z "${SHARD:-}" ]; then cat; return; fi
   local k=${SHARD%/*} n=${SHARD#*/}
   { [ "$k" -ge 1 ] && [ "$k" -le "$n" ]; } 2>/dev/null || fail "SHARD is K/N with 1 <= K <= N, not '$SHARD'"
-  awk -v k="$k" -v n="$n" '(NR - 1) % n == k - 1'
+  costs | awk -v k="$k" -v n="$n" '
+    { best = 1; for (i = 2; i <= n; i++) if (sum[i] < sum[best]) best = i
+      sum[best] += $1; if (best == k) print $3 }'
+}
+
+# A sample of the articles for a quick audit: with `AUDIT_SAMPLE=N`, the examples and every
+# N-th of the others (of the list from the costliest to the cheapest, so of every cost).
+# Left out are the articles whose audit needs more memory than one audit may have here
+# (`AUDIT_MEM_GB`, see `audit`): they are named, and the full audit runs them.
+sample() {
+  local n=${AUDIT_SAMPLE:-}
+  if [ -z "$n" ] || [ "$n" -le 1 ] 2>/dev/null; then cat; return; fi
+  costs | awk -v n="$n" -v limit="$(( ${AUDIT_MEM_GB:-$(audit_mem_gb)} * 1024 ))" '
+    $3 ~ /^examples\// { print $3; next }
+    { i++; if (i % n != 1) next
+      if ($2 > limit) { printf "left to the full audit: %s (about %d GB)\n", $3, ($2 + 1023) / 1024 > "/dev/stderr"; next }
+      print $3 }'
 }
 
 libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify") print $0; lib=0}' lakefile.toml; }
 articles() { for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "$(dirname "$f")/article.tex"; done; }
-# The articles from the longest to the shortest: every N-th of them (`shard`) is then a part
-# with long and short articles alike, so the parts of the audit take about the same time.
-articles_by_size() { for a in $(articles); do echo "$(wc -c < "$a") $a"; done | sort -k1,1nr -k2,2 | cut -d' ' -f2; }
+# The articles from the costliest audit to the cheapest (`costs`): the parts of the audit
+# (`shard`) then take about the same time, and the long audits start first.
+articles_by_cost() { articles | costs | sort -k1,1nr -k3,3 | cut -d' ' -f3; }
+
+# The memory of this machine in GB, and the memory that one audit may have: all of it, less
+# 1 GB, shared by the audits that run at a time (AUDIT_JOBS, else one for every 7 GB).
+mem_gb() { awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo 2>/dev/null || echo 8; }
+audit_jobs() {
+  local byMem=$(( $(mem_gb) / 7 )); [ "$byMem" -ge 1 ] || byMem=1
+  echo "${AUDIT_JOBS:-$(( JOBS < byMem ? JOBS : byMem ))}"
+}
+audit_mem_gb() { local g=$(( ($(mem_gb) - 1) / $(audit_jobs) )); [ "$g" -ge 1 ] || g=1; echo "$g"; }
+
+# The audit of one article, with its log in $2: its time and the peak memory of its processes
+# go to $2.cost. Where the processes can be watched (Linux), an audit that needs more than
+# AUDIT_MEM_GB is stopped with a message, so that the machine does not run out of memory
+# (a hosted runner that swaps loses its connection: the job fails with exit code 143 and no
+# message of its own).
+audit_one() {
+  local a=$1 log=$2 start=$SECONDS peak=0 rss pid limit=$(( ${AUDIT_MEM_GB:-8} * 1048576 ))
+  if [ "$(uname -s)" = Linux ] && command -v setsid > /dev/null; then
+    # (`-w`: waits for the audit, also where setsid has to start it as a new process)
+    setsid -w "$LEANIFY" audit "$a" > "$log" 2>&1 &
+    pid=$!
+    while kill -0 "$pid" 2> /dev/null; do
+      rss=$(ps -o rss= --sid "$pid" 2> /dev/null | awk '{s += $1} END {print s + 0}')
+      [ "$rss" -le "$peak" ] || peak=$rss
+      if [ "$rss" -gt "$limit" ]; then
+        kill -9 -- "-$pid" 2> /dev/null || true
+        echo "leanify audit: stopped after $((SECONDS - start)) s: it needs more than ${AUDIT_MEM_GB} GB of memory" >> "$log"
+        touch "$log.failed"
+        break
+      fi
+      sleep 2
+    done
+    wait "$pid" 2> /dev/null || touch "$log.failed"
+  else
+    "$LEANIFY" audit "$a" > "$log" 2>&1 || touch "$log.failed"
+  fi
+  echo "$a $((SECONDS - start)) $((peak / 1024))" > "$log.cost"
+}
 
 # The key of the audit of each article of the part: a hash of everything the audit reads,
-# which is the article, its `Compiled.lean`, the sources of Leanify that `Compiled.lean`
-# imports (the compiler and the vocabulary of the article, and what they import), the
-# checker's own source, and the pins of Lean and of the packages. One line per article:
-# `KEY ARTICLE`.
+# which is the article, its `Compiled.lean`, the sources of the compiler, the vocabulary of
+# the article (as a value: see below), the checker's own source, and the pins of Lean and of
+# the packages. One line per article: `KEY ARTICLE` (`scripts/ci.sh audit-keys` prints them).
 audit_keys() {
-  $PYTHON - "$@" <<'PY'
-import hashlib, os, re, sys
-def imports(path, seen):
+  $PYTHON - "$LEANIFY" "$@" <<'PY'
+import hashlib, os, re, subprocess, sys
+# The key of the audit of an article: what the audit reads. The kernel evaluates the compiler
+# (`Leanify/*.lean`) on the article with its vocabulary, and the library enters through that
+# vocabulary alone, a value. So for an article whose vocabulary is `Leanify.Fields.select
+# [...]` (or the core), the key has the sources of the compiler and a hash of that value
+# (`leanify vocab-hash`), not the sources of the library: a change of one field of the
+# library runs the audits of the articles that read it again, and no others. For any other
+# vocabulary, or without the checker, the key has every source that the compiled file
+# imports, as before.
+leanify, articles = sys.argv[1], sys.argv[2:]
+def imports(path, seen, library=True):
     for m in re.finditer(r'^import\s+(Leanify(?:\.\w+)*)', open(path, encoding='utf-8').read(), re.M):
         f = m.group(1).replace('.', '/') + '.lean'
+        if not library and f.startswith('Leanify/Library/'): continue
         if f not in seen and os.path.exists(f):
-            seen.add(f); imports(f, seen)
-for a in sys.argv[1:]:
+            seen.add(f); imports(f, seen, library)
+def fields(compiled):
+    """The fields of `Leanify.Fields.select [...]` if that is the article's vocabulary
+    ('core' for none), or None."""
+    text = open(compiled, encoding='utf-8').read()
+    cmd = re.search(r'^#leanify_article\s+\S+\s+"[^"]*"\s+"[^"]*"(?:\s+with\s+(\S+))?\s*$', text, re.M)
+    if not cmd: return None
+    if cmd.group(1) is None: return 'core'
+    name = cmd.group(1).split('.')[-1]
+    d = re.search(r'^def\s+\S*\b' + re.escape(name) + r'\s*:\s*Leanify\.Vocab\s*:=\s*Leanify\.Fields\.select\s*\[([^\]]*)\]\s*$'
+                  r'(?=\n\s*\n|\n[A-Za-z#/@]|\Z)', text, re.M)
+    if not d: return None
+    fs = [f.strip().strip('"') for f in d.group(1).split(',') if f.strip()]
+    return ','.join(fs) if fs and all(re.fullmatch(r'[a-z]+', f) for f in fs) else ('core' if not fs else None)
+lists = {a: fields(os.path.join(os.path.dirname(a), 'Compiled.lean')) for a in articles}
+hashes = {}
+wanted = sorted({l for l in lists.values() if l})
+if wanted and os.path.exists(leanify):
+    try:
+        out = subprocess.run([leanify, 'vocab-hash'] + wanted, capture_output=True, text=True, timeout=600)
+        if out.returncode == 0:
+            for line in out.stdout.splitlines():
+                h, l = line.split(' ', 1); hashes[l] = h
+    except Exception:
+        pass
+for a in articles:
     compiled = os.path.join(os.path.dirname(a), 'Compiled.lean')
-    seen = set(); imports(compiled, seen)
+    vocab = hashes.get(lists[a]) if lists[a] else None
+    seen = set(); imports(compiled, seen, library=vocab is None)
     h = hashlib.sha256()
     for f in ['lean-toolchain', 'lake-manifest.json', 'LeanifyCli.lean', a, compiled] + sorted(seen):
         h.update(f.encode() + b'\0' + open(f, 'rb').read() + b'\0')
+    if vocab is not None: h.update(b'vocabulary\0' + vocab.encode() + b'\0')
     print(h.hexdigest(), a)
 PY
 }
@@ -70,10 +199,18 @@ expectations() { ls examples/*/*check.txt tests/*/*check.txt 2>/dev/null; }
 article_of() { case "$(basename "$1")" in check.txt) echo "$(dirname "$1")/article.tex";; *) echo "${1%.check.txt}.tex";; esac; }
 args_of() { local a="${1%check.txt}check.args"; if [ -f "$a" ]; then cat "$a"; fi; }
 
+# The libraries that `build` builds: all of them, or with `BUILD_SAMPLE=N` every N-th of the
+# articles of the Mathlib ledger (`Gap*`, the most of them and the slowest) and all others.
+build_sample() {
+  local n=${BUILD_SAMPLE:-}
+  if [ -z "$n" ] || [ "$n" -le 1 ] 2>/dev/null; then cat; return; fi
+  awk -v n="$n" '/^Gap/ { i++; if (i % n == 1) print; next } { print }'
+}
+
 build() {
   group "Build the checker, the glossary and the certificates of the articles"
   # shellcheck disable=SC2046
-  lake build leanify glossary $(libraries)
+  lake build leanify glossary $(libraries | build_sample)
   endgroup
 }
 
@@ -134,6 +271,7 @@ checks() {
 
   group "An article in no Lean project gets one from the check, once, in the folder lean"
   local leanify="$PWD/$LEANIFY" lone
+  case $LEANIFY in /* | ?:*) leanify=$LEANIFY ;; esac
   lone="$(mktemp -d "$TMP/lone.XXXXXX")"
   mkdir "$lone/my-note" "$lone/plain"
   cp examples/Means/article.tex "$lone/my-note/note.tex"
@@ -288,36 +426,43 @@ audit() {
   group "The kernel evaluates the compiler on the articles (the audit)"
   local out="$TMP/audit" bad=0 a
   rm -rf "$out"; mkdir -p "$out"
-  # The kernel needs 4 to 6 GB for one article (most for the field `types`, and more as the
-  # vocabulary grows): no more audits at a time than the memory holds at 7 GB each (a hosted
-  # runner that swaps loses its connection, and the job fails with exit code 143 and no
-  # message of its own). AUDIT_JOBS sets the number.
-  local mem; mem=$(awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo 2>/dev/null || echo 8)
-  local byMem=$(( mem / 7 )); [ "$byMem" -ge 1 ] || byMem=1
-  local JOBS=${AUDIT_JOBS:-$(( JOBS < byMem ? JOBS : byMem ))}
-  echo "audits at a time: $JOBS (memory: ${mem} GB)"
+  # The kernel's memory grows with the work of one step (about 150 MB a second; most for the
+  # field `types`): no more audits at a time than the memory holds at 7 GB each, and each may
+  # have its share of the memory (AUDIT_JOBS and AUDIT_MEM_GB set them; see `audit_one`).
+  local jobs; jobs=$(audit_jobs)
+  local JOBS=$jobs
+  local AUDIT_MEM_GB=${AUDIT_MEM_GB:-$(audit_mem_gb)}
+  echo "audits at a time: $JOBS, each with up to $AUDIT_MEM_GB GB (memory: $(mem_gb) GB)"
   # An audit that passed is not run again while nothing that it reads has changed: with
   # AUDIT_CACHE set to a folder, a file named by the key of the audit (`audit_keys`) records
-  # that it passed. A failed audit records nothing.
-  local list key skipped=0
-  list=$(audit_keys $(articles_by_size | shard))
+  # that it passed. A failed audit records nothing. With AUDIT_MINUTES, no audit is started
+  # after so many minutes: the job ends in its time, keeps what passed, and the next run
+  # audits the rest.
+  local list key skipped=0 left=0 deadline=$(( SECONDS + ${AUDIT_MINUTES:-100000} * 60 ))
+  list=$(audit_keys $(articles_by_cost | sample | shard) | tr -d '\r')  # (Python on Windows ends lines with \r\n)
   while read -r key a; do
     [ -n "$a" ] || continue
     if [ -n "${AUDIT_CACHE:-}" ] && [ -e "$AUDIT_CACHE/$key" ]; then skipped=$((skipped + 1)); continue; fi
     throttle
-    { $LEANIFY audit "$a" > "$out/${a//\//_}" 2>&1 || touch "$out/${a//\//_}.failed"; } &
+    if [ "$SECONDS" -ge "$deadline" ]; then left=$((left + 1)); echo "not started, out of time: $a"; continue; fi
+    audit_one "$a" "$out/${a//\//_}" &
   done <<< "$list"
   wait || true
   [ -z "${AUDIT_CACHE:-}" ] || mkdir -p "$AUDIT_CACHE"
   while read -r key a; do
     [ -n "$a" ] || continue
-    if [ -e "$out/${a//\//_}.failed" ]; then cat "$out/${a//\//_}"; echo "FAILED: the audit of $a" >&2; bad=1
-    elif [ -e "$out/${a//\//_}" ]; then
-      tail -1 "$out/${a//\//_}"
+    local log="$out/${a//\//_}" cost=""
+    [ ! -e "$log.cost" ] || cost=$(awk '{ if ($3 > 0) printf "%d s, %.1f GB", $2, $3 / 1024; else printf "%d s", $2 }' "$log.cost")
+    if [ -e "$log.failed" ]; then tail -20 "$log"; echo "FAILED: the audit of $a ($cost)" >&2; bad=1
+    elif [ -e "$log" ]; then
+      echo "ok   $a ($cost)"
       [ -z "${AUDIT_CACHE:-}" ] || echo "$a" > "$AUDIT_CACHE/$key"
     fi
+    # (with the memory only where it was measured)
+    if [ -n "${AUDIT_COSTS:-}" ] && [ -e "$log.cost" ]; then awk '$3 > 0' "$log.cost" >> "$AUDIT_COSTS"; fi
   done <<< "$list"
   echo "audits skipped, passed before with the same sources: $skipped"
+  [ "$left" = 0 ] || echo "audits left for the next run (AUDIT_MINUTES=${AUDIT_MINUTES:-}): $left"
   [ $bad = 0 ] || fail "the kernel did not confirm the compilation of an article"
   endgroup
 }
@@ -350,7 +495,8 @@ case "${1:-all}" in
   checks) checks;;
   proofs) proofs;;
   audit) audit;;
-  audit-list) articles_by_size | shard;;
+  audit-list) articles_by_cost | sample | shard;;
+  audit-keys) audit_keys $(articles_by_cost | sample | shard);;
   reader) reader;;
   clean) clean;;
   quick) quick;;

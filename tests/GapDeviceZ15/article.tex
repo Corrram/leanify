@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (wave 2 of full Mathlib support, 2026-12-09) said through the categories and functors of batch U: properties of a functor between two categories (monoidal, braided, reflective, monadic, creating limits, dense, flat, preserving homology, ...), relations of a functor with a diagram, a category of indices or a functor of a third category (preserving or creating the limit of a diagram, limits of a shape, Kan extensions), with a type of the article (commuting with shifts, linear over a ring), and the shift functors of a shifted category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{monoidalfunctor}
+Let $C$ and $D$ be monoidal categories and let $F\colon C\to D$ be a monoidal functor. Then $F$ is lax monoidal.
+\end{lemma}
+
+\begin{lemma}\label{oplaxmonoidal}
+Let $C$ and $D$ be monoidal categories and let $F\colon C\to D$ be a monoidal functor. Then $F$ is oplax monoidal.
+\end{lemma}
+
+\begin{lemma}\label{braidedfunctor}
+Let $C$ and $D$ be braided monoidal categories and let $F\colon C\to D$ be a braided functor. Then $F$ is lax braided.
+\end{lemma}
+
+\begin{lemma}\label{laxbraided}
+Let $C$ and $D$ be braided monoidal categories and let $F\colon C\to D$ be a lax braided functor. Then $F$ is lax monoidal.
+\end{lemma}
+
+\begin{lemma}\label{reflective}
+Let $C$ and $D$ be categories and let $F\colon D\to C$ be a reflective functor. Then $F$ is a right adjoint.
+\end{lemma}
+
+\begin{lemma}\label{coreflective}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a coreflective functor. Then $F$ is a left adjoint.
+\end{lemma}
+
+\begin{lemma}\label{monadic}
+Let $C$ and $D$ be categories and let $F\colon D\to C$ be a monadic functor. Then $F$ is a right adjoint.
+\end{lemma}
+
+\begin{lemma}\label{comonadic}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a comonadic functor. Then $F$ is a left adjoint.
+\end{lemma}
+
+\begin{lemma}\label{createslimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor creating limits. Then $F$ is reflecting limits.
+\end{lemma}
+
+\begin{lemma}\label{createscolimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor creating colimits. Then $F$ is reflecting colimits.
+\end{lemma}
+
+\begin{lemma}\label{createsfinitelimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor creating limits. Then $F$ is creating finite limits.
+\end{lemma}
+
+\begin{lemma}\label{createsfinitecolimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor creating colimits. Then $F$ is creating finite colimits.
+\end{lemma}
+
+\begin{lemma}\label{createsfiniteproducts}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor creating limits. Then $F$ is creating finite products.
+\end{lemma}
+
+\begin{lemma}\label{reflectsfinitecolimits}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor reflecting colimits. Then $F$ is reflecting finite colimits.
+\end{lemma}
+
+\begin{lemma}\label{isdense}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a dense functor. Then $F$ is dense.
+\end{lemma}
+
+\begin{lemma}\label{reprflat}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. If $F$ is representably flat, then $F$ is representably flat.
+\end{lemma}
+
+\begin{lemma}\label{reprcoflat}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. If $F$ is representably coflat, then $F$ is representably coflat.
+\end{lemma}
+
+\begin{lemma}\label{preseffepi}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor preserving effective epimorphisms. Then $F$ is preserving effective epimorphisms.
+\end{lemma}
+
+\end{document}

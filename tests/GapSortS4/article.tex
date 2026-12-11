@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations about lists, multisets, lists and multisets of natural numbers and formal power series (wave 3 of full Mathlib support, 2026-12-09): classes of the field `types` used as type constructors, as `polynomial` is (`a list of elements of $X$`, `a multiset of elements of $X$`, `a formal power series over $R$`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sorts built from types, batch S}
+
+\begin{lemma}\label{nthroots}
+Let $R$ be an integral domain, let $n\ge1$ be an integer, let $a,x\in R$ and let $s$ be a multiset of elements of $R$. If $s$ equals the multiset of the $n$th roots of $a$, then $x$ is an element of $s$ if and only if $x^n=a$.
+\end{lemma}
+
+\begin{lemma}\label{msjoin}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Let $t$ be a multiset of elements of $X$. If $t$ equals the multiset join of the multiset of the submultisets of $s$, then $t=t$.
+\end{lemma}
+
+\begin{lemma}\label{mscountperms}
+Let $X$ be a set and let $s$ be a multiset of elements of $X$. Let $n$ be the ordering count of $s$. Then $n\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{ofdigits}
+Let $L$ be a list of natural numbers. Let $b\ge0$ and $d\ge0$ be integers, let $M$ be a list of natural numbers and let $n$ be the number with the digits $L$ in base $b$. If $M$ equals the list obtained from $L$ by prepending $d$, then the number with the digits $M$ in base $b$ equals $d+bn$.
+\end{lemma}
+
+\begin{lemma}\label{listico}
+Let $n\ge0$ and $m\ge0$ be integers. If $n\le m$, then the length of the list of the natural numbers at least $n$ and below $m$ equals $m-n$.
+\end{lemma}
+
+\begin{lemma}\label{bitindices}
+The length of the list of the binary digit positions of $0$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{zeckendorf}
+Let $n\ge0$ be an integer and let $L$ be a list of natural numbers. If $L$ equals the zeckendorf representation of $n$, then $L$ is zeckendorf.
+\end{lemma}
+
+\begin{lemma}\label{admissible}
+Let $L$ be a list of natural numbers. Let $m\ge0$ be an integer. If $L$ is admissible for $m$, then $L$ is admissible for $m$.
+\end{lemma}
+
+\begin{lemma}\label{msrange}
+Let $n\ge0$ be an integer. Then the cardinality of the multiset of the natural numbers below $n$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{msmultinomial}
+Let $s$ be a multiset of natural numbers and let $c$ be the multinomial coefficient of $s$. Then $c\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{msbell}
+Let $s$ be a multiset of natural numbers and let $c$ be the number of set partitions of the sizes $s$. Then $c\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{pscoeff}
+Let $R$ be a commutative ring, let $f$ and $g$ be formal power series over $R$ and let $n\ge0$ be an integer. Let $a$ be the $n$th coefficient of $f$ and let $b$ be the $n$th coefficient of $g$. Then the $n$th coefficient of $f+g$ equals $a+b$.
+\end{lemma}
+
+\begin{lemma}\label{psconst}
+Let $R$ be a commutative ring and let $f$ be a formal power series over $R$. Let $a$ be the constant coefficient of $f$. Then $a$ equals the $0$th coefficient of $f$.
+\end{lemma}
+
+\begin{lemma}\label{psx}
+Let $R$ be a commutative ring and let $k\ge0$ be an integer. If $k=1$, then the $k$th coefficient of the formal variable over $R$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{psc}
+Let $R$ be a commutative ring and let $a\in R$. Then the constant coefficient of the constant power series $a$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{pstopoly}
+Let $R$ be a commutative ring, let $p$ be a polynomial over $R$ and let $n\ge0$ be an integer. Then the $n$th coefficient of the power series of $p$ equals the $n$th coefficient of $p$.
+\end{lemma}
+
+\begin{lemma}\label{pstrunc}
+Let $R$ be a commutative ring and let $f$ be a formal power series over $R$. Let $n\ge0$ and $m\ge0$ be integers. If $m<n$, then the $m$th coefficient of the truncation of $f$ below degree $n$ equals the $m$th coefficient of $f$.
+\end{lemma}
+
+\begin{lemma}\label{psmk}
+Let $R$ be a commutative ring, let $(a_n)$ be a sequence in $R$ and let $n\ge0$ be an integer. Then the $n$th coefficient of the power series with coefficients $a$ equals $a_n$.
+\end{lemma}
+
+\begin{lemma}\label{psderiv}
+Let $R$ be a commutative ring and let $f$ be a formal power series over $R$. Let $k\ge0$ be an integer. If $k=1$, then the constant coefficient of the derivative of $f$ equals the $k$th coefficient of $f$.
+\end{lemma}
+
+\end{document}

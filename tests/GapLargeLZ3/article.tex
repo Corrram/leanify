@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about large concrete categories (Mathlib `CommRingCat`, `RingCat`, `TopCat`, `GrpCat`, `AddCommGrpCat`, `SSet`, each in `Type 1`), read as objects of sorts of the vocabulary with the category class at their universe; the spectrum of an object of the category of commutative rings, the ring of global sections of a scheme and the morphisms that they induce; morphisms of schemes over geometric points.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Large categories as sorts of the vocabulary: rings, spaces, groups, simplicial sets (agent LZ)}
+
+\begin{lemma}\label{gintred}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a geometrically integral morphism. Then $f$ is geometrically reduced.
+\end{lemma}
+
+\begin{lemma}\label{gintirr}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a geometrically integral morphism. Then $f$ is geometrically irreducible.
+\end{lemma}
+
+\begin{lemma}\label{gconsurj}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a geometrically connected morphism. Then $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{crisomono}
+Let $X$ and $Y$ be objects of the category of commutative rings and let $f\colon X\to Y$ be an isomorphism. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ringisoepi}
+Let $X$ and $Y$ be objects of the category of rings and let $f\colon X\to Y$ be an isomorphism. Then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{topisoepi}
+Let $X$ and $Y$ be objects of the category of topological spaces and let $f\colon X\to Y$ be an isomorphism. Then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{topisomono}
+Let $X$ and $Y$ be objects of the category of topological spaces and let $f\colon X\to Y$ be an isomorphism. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{grpisomono}
+Let $X$ and $Y$ be objects of the category of groups and let $f\colon X\to Y$ be an isomorphism. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{abisoepi}
+Let $X$ and $Y$ be objects of the category of abelian groups and let $f\colon X\to Y$ be an isomorphism. Then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ssetisomono}
+Let $X$ and $Y$ be simplicial sets and let $f\colon X\to Y$ be an isomorphism. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ssetisocomp}
+Let $X$, $Y$ and $Z$ be simplicial sets, let $f\colon X\to Y$ be an isomorphism and let $g\colon Y\to Z$ be an isomorphism. Then $g\circ f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{kanquasi}
+Let $X$ be a Kan complex. Then $X$ is a quasicategory.
+\end{lemma}
+
+\begin{lemma}\label{specobjaff}
+Let $R$ be an object of the category of commutative rings. Then the spectrum of $R$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{specmapaff}
+Let $R$ and $S$ be objects of the category of commutative rings and let $f\colon R\to S$ be a morphism. Then the morphism of spectra induced by $f$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{specmapiso}
+Let $R$ and $S$ be objects of the category of commutative rings and let $f\colon R\to S$ be an isomorphism. Then the morphism of spectra induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{specmapopen}
+Let $R$ and $S$ be objects of the category of commutative rings and let $f\colon R\to S$ be an isomorphism. Then the morphism of spectra induced by $f$ is an open immersion.
+\end{lemma}
+
+\begin{lemma}\label{apptopiso}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be an isomorphism. Then the morphism of global sections induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{isoiso}
+Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be an isomorphism. Then $X$ is isomorphic to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{gammaspecaff}
+We write $\Gamma(X)$ for the ring of global sections of a scheme $X$. Let $X$ be a scheme. Then the spectrum of $\Gamma(X)$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{isosymm}
+Let $X$ and $Y$ be schemes. If $X$ is isomorphic to $Y$, then $Y$ is isomorphic to $X$.
+\end{lemma}
+
+\end{document}

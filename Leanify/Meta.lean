@@ -23,7 +23,10 @@ The audit takes minutes and is meant for CI and for a final check, not for writi
 
 In the audit, the assembly (the compilation of the sentences) is certified in chunks of
 sentences: `Foo.run{i} : compileAll Foo.envs Foo.cstate{i} Foo.sents{i} = Foo.cstate{i+1}`.
-Each chunk is an independent kernel computation. -/
+Each chunk is an independent kernel computation. The chunks start from the vocabulary as a
+literal, `Foo.vocabValue`, which the kernel checks once against `Foo.vocab`
+(`Foo.vocabEq`): the kernel keeps nothing from one step to the next, and would otherwise
+evaluate the vocabulary again in every chunk. -/
 namespace Leanify
 open Lean Elab Term Meta Command
 
@@ -321,7 +324,14 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   kernelEq (ns ++ `envsEq) (← `(envTable $(id `sentences))) (← `($(id `envs)))
   let size := max 1 (leanify.chunk.get (← getOptions))
   let m := max 1 ((ss.length + size - 1) / size)
-  let vocabE := Lean.mkConst (ns ++ `vocab)
+  -- the vocabulary as a literal, which the kernel checks once (`Foo.vocabEq`): the steps
+  -- read it, and do not evaluate the vocabulary again (`Fields.select`, the lists of the
+  -- constants), since the kernel keeps nothing from one step to the next
+  defineExpr (ns ++ `vocabValue) (Lean.mkConst ``Vocab) (toExpr V)
+  timed "vocabulary" do
+    kernelRefl (ns ++ `vocabEq) (Lean.mkConst ``Vocab) (Lean.mkConst (ns ++ `vocab))
+      (Lean.mkConst (ns ++ `vocabValue))
+  let vocabE := Lean.mkConst (ns ++ `vocabValue)
   let cstateTy := Lean.mkConst ``CState
   let mut cs : CState := { st := { vocab := V } }
   defineExpr (ns ++ nm "cstate0") cstateTy (cstateExpr vocabE cs)
@@ -380,7 +390,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     kernelEq (ns ++ `finished) (← `(finish $(id `sentences) $(id (nm s!"cstate{m}")))) (← `($(id `doc)))
   let thm ← `(command| theorem $(mkIdent (ns ++ `assembled)) :
       assemble $(id `vocab) $(id `sentences) = $(id `doc) := by
-        unfold assemble; rw [$(id `envsEq):term]
+        unfold assemble; rw [$(id `envsEq):term, $(id `vocabEq):term]
         exact (congrArg (finish $(id `sentences)) $(id `ranAll)).trans $(id `finished))
   elabCommand thm
   let fin ← `(command| theorem $(mkIdent (ns ++ `compiled)) :

@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): segment D, round 3: valuative relations on a commutative ring and their properties, binomial coefficients in a binomial ring, the discriminant of a quadratic algebra, Lagrange basis divisors, roots of unity, the resolvent, the rank-nullity theorem, integrally closed rings, strongly transcendental, primitive and algebraically independent elements.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Valuative relations, binomial rings, resolvents and elements of algebras}
+
+\begin{lemma}\label{vle-refl}
+Let $R$ be a commutative ring with a valuative relation and let $x\in R$. Then $x$ is valuatively at most $x$.
+\end{lemma}
+
+\begin{lemma}\label{vlt-vle}
+Let $R$ be a commutative ring with a valuative relation and let $x,y\in R$. If $x$ is valuatively less than $y$, then $x$ is valuatively at most $y$.
+\end{lemma}
+
+\begin{lemma}\label{veq-symm}
+Let $R$ be a commutative ring with a valuative relation and let $x,y\in R$. If $x$ is valuatively equal to $y$, then $y$ is valuatively equal to $x$.
+\end{lemma}
+
+\begin{lemma}\label{nontrivial}
+Let $R$ be a commutative ring with a nontrivial valuative relation and let $x\in R$. Then $x$ is valuatively at most $x$.
+\end{lemma}
+
+\begin{lemma}\label{discrete}
+Let $R$ be a commutative ring with a discrete valuative relation and let $x\in R$. Then $x$ is valuatively at most $x$.
+\end{lemma}
+
+\begin{lemma}\label{rank-one}
+Let $R$ be a commutative ring with a valuative relation of rank at most one and let $x\in R$. Then $x$ is valuatively at most $x$.
+\end{lemma}
+
+\begin{lemma}\label{preorder}
+Let $R$ be a commutative ring with a valuative preorder and let $x,y\in R$. If $x\le y$, then $x$ is valuatively at most $y$.
+\end{lemma}
+
+\begin{lemma}\label{extension}
+Let $A$ be a commutative ring with a valuative relation, let $B$ be a valuative extension of $A$ and let $x\in B$. Then $x$ is valuatively at most $x$.
+\end{lemma}
+
+\begin{lemma}\label{choose}
+Let $R$ be a binomial ring and let $a\in R$. Then the binomial coefficient of $a$ and $0$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{multichoose}
+Let $R$ be a binomial ring and let $a\in R$. Then the multichoose of $a$ and $1$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{discr}
+Let $R$ be a commutative ring and let $a\in R$. Then the discriminant of the quadratic algebra with parameters $a$ and $0$ equals $4a$.
+\end{lemma}
+
+\begin{lemma}\label{basis-divisor}
+Let $K$ be a field and let $x,y\in K$. Then the degree of the Lagrange basis divisor of $x$ and $y$ is at most $1$.
+\end{lemma}
+
+\begin{lemma}\label{roots-of-unity}
+Let $K$ be a field with enough roots of unity of order $2$ and let $a\in K$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{resolvent}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $a\in A$ and let $r\in R$. If $r$ lies in the spectrum of $a$ over $R$, then the resolvent of $a$ at $r$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{rank-nullity}
+Let $R$ be a ring with the rank-nullity theorem. Then $R$ is nontrivial.
+\end{lemma}
+
+\begin{lemma}\label{int-closed-in}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ and let $x\in A$. If $R$ is integrally closed in $A$, then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{strongly-transcendental}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ and let $x\in A$. If $x$ is strongly transcendental over $R$, then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{primitive}
+Let $R$ be a commutative ring, let $A$ be a bialgebra over $R$ and let $a,b\in A$. If $a$ is primitive and $b$ is primitive, then $ab-ba$ is primitive.
+\end{lemma}
+
+\begin{lemma}\label{alg-indep}
+Let $K$ be a field, let $L$ be an extension of $K$, let $A\subseteq L$ be algebraically independent over $K$ and let $B\subseteq A$. Then $B$ is algebraically independent over $K$.
+\end{lemma}
+
+\begin{lemma}\label{skew-primitive}
+Let $R$ be a commutative ring, let $A$ be a bialgebra over $R$ and let $a\in A$. If $a$ is primitive, then $a$ is skew-primitive with respect to $1$ and $1$.
+\end{lemma}
+
+\end{document}

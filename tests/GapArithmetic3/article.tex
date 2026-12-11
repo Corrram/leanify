@@ -1,0 +1,136 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,arithmetic}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `arithmetic` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), round 3: the integer logarithms, the primes below a number, the
+% proper divisors, the largest prime factor, the least common multiple of the first integers,
+% integer roots, Bezout coefficients, the abundancy index, Carmichael numbers, semiprimes,
+% weird, pseudoperfect and almost prime numbers, pseudoprimes, fundamental discriminants,
+% hyperoperations, the Szudzik pairing, the Lucas-Lehmer sequence and the floor and ceiling
+% logarithms of a real number to a base.
+% Every statement is Mathlib's, and its proof is a lemma of Mathlib.
+
+\section{Functions of natural numbers}
+
+\begin{lemma}\label{log-hundred}
+The integer logarithm of $100$ to the base $10$ equals $2$.
+\end{lemma}
+
+\begin{lemma}\label{clog-hundred}
+The upper integer logarithm of $100$ to the base $10$ equals $2$.
+\end{lemma}
+
+\begin{lemma}\label{primes-below-two}
+For every nonnegative integer $n$ with $n\le 2$, the number of primes below $n$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{aliquot-prime}
+For every prime $p$, the sum of the proper divisors of $p$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{proper-divisors-prime}
+For every prime $p$, the number of proper divisors of $p$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{max-prime-fac-prime}
+For every prime $p$, the largest prime factor of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{max-prime-fac-le}
+For every integer $n$ with $n\ge 2$, the greatest prime factor of $n$ is at most $n$.
+\end{lemma}
+
+\begin{lemma}\label{lcm-upto-pos}
+For every nonnegative integer $n$, the least common multiple of the first $n$ positive integers is positive.
+\end{lemma}
+
+\begin{lemma}\label{nth-root-ten}
+The $2$th integer root of $10$ equals $3$.
+\end{lemma}
+
+\begin{lemma}\label{gcd-a-zero}
+For every nonnegative integer $b$, the first Bézout coefficient of $0$ and $b$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{gcd-b-zero}
+For every nonnegative integer $b$, the second Bézout coefficient of $0$ and $b$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{abundancy-one}
+The abundancy index of $1$ equals $1$.
+\end{lemma}
+
+\section{Kinds of integers}
+
+\begin{lemma}\label{carmichael-two}
+Let $n$ be a Carmichael number. Then $n>2$.
+\end{lemma}
+
+\begin{lemma}\label{carmichael-odd}
+Let $n$ be a Carmichael number. Then $n$ is odd.
+\end{lemma}
+
+\begin{lemma}\label{semiprime-product}
+Let $p$ and $q$ be primes. Then $pq$ is a semiprime.
+\end{lemma}
+
+\begin{lemma}\label{weird-pos}
+Let $n$ be a weird number. Then $n$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{pseudoperfect-pos}
+Let $n$ be a pseudoperfect number. Then $n$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{semiperfect-pos}
+Let $n$ be a semiperfect number. Then $n>0$.
+\end{lemma}
+
+\begin{lemma}\label{fermat-psp}
+Let $b$ be a positive integer and let $n$ be an integer. If $n$ is a Fermat pseudoprime to base $b$, then $n>1$.
+\end{lemma}
+
+\begin{lemma}\label{fermat-psp-probable}
+Let $n$ be a positive integer. If $n$ is a Fermat pseudoprime to base $2$, then $n$ is a probable prime to base $2$.
+\end{lemma}
+
+\begin{lemma}\label{almost-prime-one}
+Let $p$ be a prime. Then $p$ is $1$-almost prime.
+\end{lemma}
+
+\begin{lemma}\label{fundamental-discriminant}
+Let $D$ be a fundamental discriminant. Then $D\neq 0$.
+\end{lemma}
+
+\section{Hyperoperations, pairing and the Lucas-Lehmer sequence}
+
+\begin{lemma}\label{hyperoperation-two}
+For all nonnegative integers $m$ and $k$, the $2$th hyperoperation of $m$ and $k$ equals $mk$.
+\end{lemma}
+
+\begin{lemma}\label{pair-lt}
+For all nonnegative integers $a$ and $b$ with $a<b$, the Szudzik pairing of $a$ and $b$ equals $b^2+a$.
+\end{lemma}
+
+\begin{lemma}\label{lucas-lehmer-zero}
+The $0$th term of the Lucas-Lehmer sequence equals $4$.
+\end{lemma}
+
+\begin{lemma}\label{lucas-lehmer-one}
+The $1$th term of the Lucas-Lehmer sequence equals $14$.
+\end{lemma}
+
+\section{Logarithms of real numbers to a base}
+
+\begin{lemma}\label{int-log-nat}
+For every positive integer $n$, the floor logarithm of $n$ to the base $2$ equals the integer logarithm of $n$ to the base $2$.
+\end{lemma}
+
+\begin{lemma}\label{int-clog-nat}
+For every positive integer $n$, the ceiling logarithm of $n$ to the base $2$ equals the upper integer logarithm of $n$ to the base $2$.
+\end{lemma}
+
+\end{document}

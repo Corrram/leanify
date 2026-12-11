@@ -1,0 +1,138 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): properties of topological, ordered topological and bornological spaces as nouns and adjectives of types: Lindelöf, Tietze, monotone convergence, bounded neighbourhoods, continuous division, local contractibility, delta-generated, Scott and module topologies, projective compact spaces, H-spaces and small inductive dimension.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Properties of spaces}
+
+\begin{lemma}\label{closed-points-dense}
+Let $X$ be a Jacobson space. Then the set of closed points of $X$ is dense.
+\end{lemma}
+
+\begin{lemma}\label{small-dimension-empty}
+Let $X$ be a topological space of small inductive dimension less than $0$. Then $X$ is empty.
+\end{lemma}
+
+\begin{lemma}\label{small-dimension-le}
+Let $X$ be a topological space of small inductive dimension at most $0$ and let $A\subseteq X$ be open. Then $A$ is open.
+\end{lemma}
+
+\begin{lemma}\label{nonlindelof-not-lindelof}
+Let $X$ be a non-Lindelöf topological space. Then $X$ is not Lindelöf.
+\end{lemma}
+
+\begin{lemma}\label{nonlindelof-noncompact}
+Let $X$ be a non-Lindelöf topological space. Then $X$ is noncompact.
+\end{lemma}
+
+\begin{lemma}\label{tietze-nonempty}
+Let $X$ be a topological space with the Tietze extension property. Then $X$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{sup-convergence}
+Let $X$ be a linearly ordered topological space carrying the order topology. Then $X$ has monotone convergence to suprema.
+\end{lemma}
+
+\begin{lemma}\label{inf-convergence}
+Let $X$ be a linearly ordered topological space carrying the order topology. Then $X$ has monotone convergence to infima.
+\end{lemma}
+
+\begin{lemma}\label{bounded-above-nhds}
+Let $X$ be a linearly ordered topological space with closed upper rays. Then $X$ has neighbourhoods bounded above.
+\end{lemma}
+
+\begin{lemma}\label{bounded-below-nhds}
+Let $X$ be a linearly ordered topological space with closed lower rays. Then $X$ has neighbourhoods bounded below.
+\end{lemma}
+
+\begin{lemma}\label{continuous-division}
+Let $G$ be a topological group. Then $G$ has continuous division.
+\end{lemma}
+
+\begin{lemma}\label{locally-contractible}
+Let $X$ be a strongly locally contractible space. Then $X$ is locally contractible.
+\end{lemma}
+
+\begin{lemma}\label{delta-generated-path}
+Let $X$ be a delta-generated topological space. Then $X$ is locally path-connected.
+\end{lemma}
+
+\begin{lemma}\label{delta-generated-sequential}
+Let $X$ be a delta-generated topological space. Then $X$ is sequential.
+\end{lemma}
+
+\begin{lemma}\label{scott-topology}
+Let $X$ be an ordered topological space with the Scott topology and let $A\subseteq X$ be open. Then $A$ is an upper set.
+\end{lemma}
+
+\begin{lemma}\label{extended-distance}
+Let $X$ be a set with an extended distance and let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{module-topology}
+Let $R$ be a topological ring and let $M$ be a module over $R$ with the module topology. Then $M$ is a topological additive monoid.
+\end{lemma}
+
+\begin{lemma}\label{projective-extremally-disconnected}
+Let $X$ be a projective compact Hausdorff space. Then $X$ is extremally disconnected.
+\end{lemma}
+
+\begin{lemma}\label{h-space}
+Let $X$ be an H-space and let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{order-bornology}
+Let $X$ be an ordered bornological set with the order bornology and let $A\subseteq X$ be cobounded. Then $A$ is cobounded.
+\end{lemma}
+
+\begin{lemma}\label{upper-lower-closure}
+Let $X$ be an ordered topological space with open upper and lower closures and let $A\subseteq X$ be open. Then $A$ is open.
+\end{lemma}
+
+\begin{lemma}\label{affine-homeomorphic}
+Let $V$ be a topological additive group and let $P$ be a topological affine space over $V$. Then $P$ is homeomorphic to $V$.
+\end{lemma}
+
+\begin{lemma}\label{torsor-regular}
+Let $G$ be a topological group and let $P$ be a topological torsor over $G$. Then $P$ is regular.
+\end{lemma}
+
+\begin{lemma}\label{continuous-additive-action}
+Let $G$ be a topological additive group and let $X$ be an additive action set over $G$ with continuous additive action. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{uniform-translations}
+Let $G$ be a group and let $X$ be an action set over $G$ with uniformly continuous translations. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{uniform-additive-translations}
+Let $G$ be an additive group and let $X$ be an additive action set over $G$ with uniformly continuous additive translations. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{proper-translations}
+Let $G$ be a group and let $X$ be an action set over $G$ with proper translations. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{proper-additive-translations}
+Let $G$ be an additive group and let $X$ be an additive action set over $G$ with proper additive translations. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{scott-hausdorff}
+Let $X$ be an ordered topological space with the Scott-Hausdorff topology and let $A\subseteq X$ be open. Then $A$ is open.
+\end{lemma}
+
+\begin{lemma}\label{weak-extended-metric}
+Let $X$ be a weak extended metric space and let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{linear-topology}
+Let $R$ be a ring and let $M$ be a module over $R$ with a linear topology. Let $x\in M$. Then $x=x$.
+\end{lemma}
+
+\end{document}

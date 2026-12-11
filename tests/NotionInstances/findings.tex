@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Where the object of a notion does not give the variables of the result of its definition,
+% the sentence is refused, and the finding says why.
+
+\begin{definition}
+Let $n\ge1$ be an integer. A map $f\colon\mathbb{R}^n\to\mathbb{R}^n$ is called \emph{halving} if $\lVert f(x)-f(y)\rVert=\lVert x-y\rVert/2$ for all $x,y\in\mathbb{R}^n$.
+\end{definition}
+
+% A map of R^3 is a function of three real variables, not a map of vectors.
+\begin{lemma}
+Let $g\colon\mathbb{R}^3\to\mathbb{R}^3$ be a map. Then $g$ is halving.
+\end{lemma}
+
+% The signature of the object is not of the form of the subject of the definition.
+\begin{lemma}
+There is a map $g\colon\mathbb{R}^9\to\mathbb{R}^{10}$ such that $g$ is halving.
+\end{lemma}
+
+\begin{definition}
+Let $X$ be a metric space. A map $f\colon X\to X$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.
+\end{definition}
+
+% The real numbers are no metric space of the article (a set of points of the field
+% `structures`).
+\begin{lemma}
+There is a map $g\colon\mathbb{R}\to\mathbb{R}$ such that $g$ is short.
+\end{lemma}
+
+% An existence after its clause leaves its scope open.
+\begin{definition}
+Let $X$ be a metric space. A map $f\colon X\to X$ is called \emph{scaling} if $d(f(x),f(y))=r\,d(x,y)$ for all $x,y\in X$, for some real number $r$ with $0<r<1$.
+\end{definition}
+
+\end{document}

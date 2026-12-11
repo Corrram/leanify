@@ -1,0 +1,166 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib's classes of C*-algebras and of normed, lattice-ordered and locally convex spaces, and the convexity notions of subsets of a real normed space.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{C*-algebras, normed and locally convex spaces, and sets of a real normed space}
+
+\begin{lemma}\label{cstar-norm}
+Let $A$ be a unital $C^*$-algebra and let $a\in A$. Then $\|a^*a\|=\|a\|\|a\|$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-cstar-norm-mul}
+Let $A$ be a non-unital $C^*$-algebra and let $a,b\in A$. Then $\|ab\|\le\|a\|\|b\|$.
+\end{lemma}
+
+\begin{lemma}\label{comm-cstar}
+Let $A$ be a commutative $C^*$-algebra and let $a,b\in A$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-comm-cstar}
+Let $A$ be a non-unital commutative $C^*$-algebra and let $a,b\in A$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{von-neumann-star}
+Let $M$ be a von Neumann algebra and let $a\in M$. Then $\|a^*\|=\|a\|$.
+\end{lemma}
+
+\begin{lemma}\label{wstar-norm}
+Let $M$ be a $W^*$-algebra and let $a\in M$. Then $\|a^*a\|=\|a\|\|a\|$.
+\end{lemma}
+
+\begin{lemma}\label{solid-norm-inf}
+Let $X$ be a normed lattice-ordered group and let $x,y,z\in X$. If $z=x\wedge y$, then $\|z\|\le\|x\|+\|y\|$.
+\end{lemma}
+
+\begin{lemma}\label{bump-inner}
+Let $E$ be a real inner product space. Then $E$ has smooth bump functions.
+\end{lemma}
+
+\begin{lemma}\label{separating-dual}
+Let $E$ be a Hausdorff locally convex space. Then $E$ has separating dual.
+\end{lemma}
+
+\begin{lemma}\label{polynormable}
+Let $E$ be a locally convex space. Then $E$ is polynormable.
+\end{lemma}
+
+\begin{lemma}\label{montel-compact}
+Let $E$ be a Montel real normed space and let $A\subseteq E$ be closed and von Neumann bounded. Then $A$ is compact.
+\end{lemma}
+
+\begin{lemma}\label{quasi-complete}
+Let $E$ be a real Banach space. Then $E$ is quasi-complete.
+\end{lemma}
+
+\begin{lemma}\label{absconvex-balanced}
+Let $E$ be a real normed space and let $A\subseteq E$ be absolutely convex. Then $A$ is balanced.
+\end{lemma}
+
+\begin{lemma}\label{absconvex-convex}
+Let $E$ be a real normed space and let $A\subseteq E$ be absolutely convex. Then $A$ is convex.
+\end{lemma}
+
+\begin{lemma}\label{bounded-vonN}
+Let $E$ be a real normed space and let $A\subseteq E$ be bounded. Then $A$ is von Neumann bounded.
+\end{lemma}
+
+\begin{lemma}\label{vonN-subset}
+Let $E$ be a real normed space, let $A\subseteq E$ be von Neumann bounded and let $B\subseteq A$. Then $B$ is von Neumann bounded.
+\end{lemma}
+
+\begin{lemma}\label{ample-union}
+Let $E$ be a real normed space and let $A\subseteq E$ be ample. Let $B\subseteq E$ be ample. Then $A\cup B$ is ample.
+\end{lemma}
+
+\begin{lemma}\label{convex-join-convex}
+Let $E$ be a real normed space and let $A\subseteq E$ be convex. Let $B\subseteq E$ be convex. Then the convex join of $A$ and $B$ is convex.
+\end{lemma}
+
+\begin{lemma}\label{convex-join-comm}
+Let $E$ be a real normed space and let $A,B\subseteq E$. Then the convex join of $A$ and $B$ equals the convex join of $B$ and $A$.
+\end{lemma}
+
+\begin{lemma}\label{balanced-hull}
+Let $E$ be a real normed space and let $A\subseteq E$. Then the balanced hull of $A$ is balanced.
+\end{lemma}
+
+\begin{lemma}\label{balanced-core-subset}
+Let $E$ be a real normed space and let $A\subseteq E$. Then the balanced core of $A$ is a subset of $A$.
+\end{lemma}
+
+\begin{lemma}\label{balanced-core}
+Let $E$ be a real normed space and let $A\subseteq E$. Then the balanced core of $A$ is balanced.
+\end{lemma}
+
+\begin{lemma}\label{intrinsic-interior}
+Let $E$ be a real normed space and let $A\subseteq E$. Then the intrinsic interior of $A$ is a subset of $A$.
+\end{lemma}
+
+\begin{lemma}\label{intrinsic-closure}
+Let $E$ be a real normed space and let $A\subseteq E$ be closed. Then the intrinsic closure of $A$ is a subset of $A$.
+\end{lemma}
+
+\begin{lemma}\label{intrinsic-frontier}
+Let $E$ be a real normed space and let $A\subseteq E$ be closed. Then the intrinsic frontier of $A$ is a subset of $A$.
+\end{lemma}
+
+\begin{lemma}\label{exposed-subset}
+Let $E$ be a real normed space and let $A\subseteq E$. Then the set of exposed points of $A$ is a subset of $A$.
+\end{lemma}
+
+\begin{lemma}\label{exposed-extreme}
+Let $E$ be a real normed space, let $A\subseteq E$ and let $x$ be an exposed point of $A$. Then $x$ is an extreme point of $A$.
+\end{lemma}
+
+\begin{lemma}\label{extreme-refl}
+Let $E$ be a real normed space and let $A\subseteq E$. Then $A$ is an extreme subset of $A$.
+\end{lemma}
+
+\begin{lemma}\label{extreme-trans}
+Let $E$ be a real normed space, let $A\subseteq E$, let $B$ be an extreme subset of $A$ and let $C$ be an extreme subset of $B$. Then $C$ is an extreme subset of $A$.
+\end{lemma}
+
+\begin{lemma}\label{gauge-rescale-self}
+Let $E$ be a real normed space, let $A\subseteq E$ be absorbent and von Neumann bounded and let $x\in E$. Then the gauge rescaling of $x$ from $A$ to $A$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{normalize-normalize}
+Let $E$ be a real normed space, let $x\in E$ and let $y$ be the unit vector in the direction of $x$. Then the unit vector in the direction of $y$ equals $y$.
+\end{lemma}
+
+\begin{lemma}\label{normalize-zero}
+Let $E$ be a real normed space and let $x\in E$. If $x=0$, then the unit vector in the direction of $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{compact-operator}
+Let $E$ be a real normed space, let $Y$ be a compact space and let $f\colon E\to Y$ be a map. Then $f$ is a compact operator.
+\end{lemma}
+
+\begin{lemma}\label{exp-zero}
+Let $R$ be a normed ring and let $x\in R$. If $x=0$, then the exponential of $x$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{exp-commute}
+Let $A$ be a unital $C^*$-algebra, let $x,y\in A$ and let $z$ be the exponential of $x$. If $xy=yx$, then $zy=yz$.
+\end{lemma}
+
+\begin{lemma}\label{norm-smul-class}
+Let $E$ be a real normed space. Then $E$ has absolutely homogeneous norm.
+\end{lemma}
+
+\begin{lemma}\label{rclike-normed-field}
+Let $K$ be an RCLike field. Then $K$ is RCLike.
+\end{lemma}
+
+\begin{lemma}\label{rclike-I}
+Let $K$ be an RCLike field and let $i$ be the imaginary unit of $K$. If $i\neq 0$, then $ii+1=0$.
+\end{lemma}
+
+\end{document}

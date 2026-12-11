@@ -1,0 +1,6 @@
+tests/GapGradients/article.tex:15:92: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\land \operatorname{CompleteSpace}(X)\Rightarrow (\forall y\in X\to \mathbb{R},\ \forall z\in X,\ \forall s\in X,\ \operatorname{HasGradientAt}(y)(z)(s)\Rightarrow \nabla(y)(s)=z)
+tests/GapGradients/article.tex:19:115: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\land \operatorname{CompleteSpace}(X)\Rightarrow (\forall y\in X\to \mathbb{R},\ \forall z\in X,\ \forall s\in X,\ \forall t\in X\to \mathrm{Prop},\ \operatorname{HasGradientAt}(y)(z)(s)\Rightarrow \operatorname{HasGradientWithinAt}(y)(z)(t)(s))
+tests/GapGradients/article.tex:23:163: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\land \operatorname{CompleteSpace}(X)\Rightarrow (\forall y\in X\to \mathbb{R},\ \forall z\in X,\ \forall s\in X\to \mathrm{Prop},\ \forall t\in X,\ t=\nabla(y)(s)(z)\Rightarrow t=t)
+tests/GapGradients/article.tex: 0 definitions, 3 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

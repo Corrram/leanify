@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OZ, checkpoint 3): morphisms defined only under a condition on an argument (the kernel and cokernel comparisons of a functor that preserves zero morphisms, the kernel and cokernel of a composite with a monomorphism, an epimorphism or an isomorphism), the isomorphisms of a functor that preserves biproducts or is eventually constant, and a limit as a subobject of a product and a colimit as a quotient of a coproduct.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Morphisms under a condition, kernels of composites and limits in products, batch OZ}
+
+\begin{lemma}\label{ozkernelcomparison}
+Let $C$ and $D$ be categories with zero morphisms with kernels, let $G\colon C\to D$ be a functor, let $A,B\in C$ and let $f\colon A\to B$ be a morphism. If $G$ is preserving zero morphisms and $G$ is preserving limits, then the kernel comparison of $f$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcokernelcomparison}
+Let $C$ and $D$ be categories with zero morphisms with cokernels, let $G\colon C\to D$ be a functor, let $A,B\in C$ and let $f\colon A\to B$ be a morphism. If $G$ is preserving zero morphisms and $G$ is preserving colimits, then the cokernel comparison of $f$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozkernelcompmono}
+Let $C$ be a category with zero morphisms with kernels, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $g$ is a monomorphism, then the first composite-kernel morphism of $f$ and $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozkernelisisocomp}
+Let $C$ be a category with zero morphisms with kernels, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is an isomorphism, then the second composite-kernel morphism of $f$ and $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcokernelcompisiso}
+Let $C$ be a category with zero morphisms with cokernels, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $g$ is an isomorphism, then the first composite-cokernel morphism of $f$ and $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcokernelepicomp}
+Let $C$ be a category with zero morphisms with cokernels, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is an epimorphism, then the second composite-cokernel morphism of $f$ and $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozmapbiprod}
+Let $C$ and $D$ be preadditive categories with binary biproducts, let $G\colon C\to D$ be a functor and let $X,Y\in C$. If $G$ is preserving binary biproducts, then the binary biproduct comparison of $X$ and $Y$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozmapbiproduct}
+Let $J$ be a finite set, let $C$ and $D$ be preadditive categories with finite biproducts, let $X\colon J\to C$ be a map and let $G\colon C\to D$ be a functor. If $G$ is preserving finite biproducts, then the biproduct comparison of $X$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozevconstfrom}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor, let $i,j,k\in J$ and let $u\colon i\to j$ and $\varphi\colon j\to k$ be morphisms. If $F$ is eventually constant from $i$, then $F(\varphi)$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozevconstto}
+Let $J$ and $C$ be categories, let $F\colon J\to C$ be a functor, let $i,j,k\in J$ and let $\varphi\colon i\to j$ and $u\colon j\to k$ be morphisms. If $F$ is eventually constant to $k$, then $F(\varphi)$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozimagemonoiso}
+Let $C$ be a category with images, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a monomorphism, then the image corestriction of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozmapzero}
+Let $C$ and $D$ be categories with zero morphisms, let $G\colon C\to D$ be a functor and let $Z\in C$. If $G$ is preserving zero morphisms and $Z$ is a zero object, then $G(Z)$ is a zero object.
+\end{lemma}
+
+\begin{lemma}\label{ozlimitproduct}
+Let $J$ be a category, let $C$ be a category with limits and let $F\colon J\to C$ be a functor. Then the limit-product morphism of $F$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoproductcolimit}
+Let $J$ be a category, let $C$ be a category with colimits and let $F\colon J\to C$ be a functor. Then the coproduct-colimit morphism of $F$ is an epimorphism.
+\end{lemma}
+
+\end{document}

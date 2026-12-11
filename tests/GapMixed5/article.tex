@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Single rows of several kinds: the line derivative, decomposition monoids, cliques of a size, unique products, the exponents of a polynomial, Birkhoff sums.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Line derivatives, cliques, unique products, Birkhoff sums}
+
+\begin{lemma}\label{linederiv}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $x,v\in E$. Let $y$ be the line derivative of $f$ at $x$ along $v$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{decomposition}
+Let $M$ be a decomposition monoid and let $a\in M$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{isncliqueof}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A\subseteq V$ be finite and let $n\ge0$ be an integer. If $A$ is $n$-clique-forming in $G$, then $A$ is $n$-clique-forming in $G$.
+\end{lemma}
+
+\begin{lemma}\label{isnindepsetof}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A\subseteq V$ be finite and let $n\ge0$ be an integer. If $A$ is $n$-independent-set-forming in $G$, then $A$ is $n$-independent-set-forming in $G$.
+\end{lemma}
+
+\begin{lemma}\label{uniquemulof}
+Let $G$ be a monoid and let $a,b\in G$. Let $A\subseteq G$ be finite and let $B\subseteq G$ be finite. If $a$ is uniquely multiplied with $b$ in $A$ and $B$, then $a$ is uniquely multiplied with $b$ in $A$ and $B$.
+\end{lemma}
+
+\begin{lemma}\label{uniqueaddof}
+Let $G$ be an additive monoid and let $a,b\in G$. Let $A\subseteq G$ be finite and let $B\subseteq G$ be finite. If $a$ is uniquely added to $b$ in $A$ and $B$, then $a$ is uniquely added to $b$ in $A$ and $B$.
+\end{lemma}
+
+\begin{lemma}\label{polysupport}
+Let $R$ be a ring and let $f$ be a polynomial over $R$. Let $S$ be the exponent set of $f$. Then $S=S$.
+\end{lemma}
+
+\begin{lemma}\label{birkhoffsum}
+Let $X$ be a set and let $M$ be an additive commutative monoid. Let $f\colon X\to X$ and $g\colon X\to M$ be maps, let $n\ge0$ be an integer and let $x\in X$. Let $s$ be the birkhoff sum of $g$ along $f$ of length $n$ at $x$. Then $s=s$.
+\end{lemma}
+
+\end{document}

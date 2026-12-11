@@ -14,6 +14,7 @@ check the rest.</p>
 
 [Quick start](quickstart.md){ .md-button .md-button--primary }
 [See the live demo](demo.md){ .md-button }
+[For AI agents](agents.md){ .md-button }
 
 </div>
 
@@ -21,6 +22,20 @@ A formalization usually lives next to a paper: someone translates the theorems t
 hand, and a reader has to trust that the Lean statement is the theorem of the paper.
 Leanify removes the second text. The formal statement is computed from the sentence of
 the article, by a fixed grammar, so the paper you submit is the thing that is checked.
+
+## Point your agent at your article
+
+Give an AI agent one line, and it takes the article through the steps below, to a
+certificate in which every result is derived:
+
+```text
+Read https://corrram.github.io/leanify/agents/ and follow it to make article.tex fully verified with Leanify.
+```
+
+The [protocol for agents](agents.md) says what to run, when each step is done, and
+what an agent may not do: change the mathematics, repair a false theorem without you,
+or assume anything silently. You get the diff of every edit and the reading of every
+result.
 
 ## Three steps
 

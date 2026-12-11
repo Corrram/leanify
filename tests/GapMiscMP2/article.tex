@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) said with the sorts of batch KN (polynomials in several variables, `WithTop`, unordered pairs): the constant coefficient, expansion, homogeneous and weighted homogeneous components, symmetric polynomials, subspaces of polynomials, zero loci and vanishing ideals, renaming of variables, evaluation in an algebra, the coefficientwise image under a ring homomorphism; the order of a meromorphic function, the functions of Nevanlinna theory, stopped values and first hitting times, polar coordinates, the radial contraction onto the unit ball, the order in a discrete valuation ring, adjacency in a line graph.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Polynomials in several variables and other sorts, batch MP}
+
+\begin{lemma}\label{mvrename}
+Let $R$ be a commutative ring, let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map, let $i\in X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the indeterminate of $i$ over $R$, then the renaming of $p$ along $f$ equals the indeterminate of $f(i)$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{mvkillcompl}
+Let $R$ be a commutative ring, let $X$ and $Y$ be sets, let $f\colon X\to Y$ be an injective map, let $p$ be a multivariate polynomial over $R$ with variables in $X$ and let $q$ be a multivariate polynomial over $R$ with variables in $Y$. If $q$ equals the renaming of $p$ along $f$, then the inverse renaming of $q$ along $f$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{mvaeval}
+Let $R$ be a commutative ring, let $S$ be a commutative algebra over $R$, let $X$ be a set, let $x\colon X\to S$ be a map, let $i\in X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the indeterminate of $i$ over $R$, then the value of $p$ at $x$ equals $x(i)$.
+\end{lemma}
+
+\begin{lemma}\label{mvmap}
+Let $R$ and $S$ be commutative rings, let $f\colon R\to S$ be a ring homomorphism, let $X$ be a set, let $a\in R$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the constant polynomial of $a$ with variables in $X$, then the coefficientwise image of $p$ under $f$ equals the constant polynomial of $f(a)$ with variables in $X$.
+\end{lemma}
+
+\begin{lemma}\label{mveval2}
+Let $R$ and $S$ be commutative rings, let $f\colon R\to S$ be a ring homomorphism, let $X$ be a set, let $x\colon X\to S$ be a map, let $i\in X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the indeterminate of $i$ over $R$, then the value of $p$ under $f$ at $x$ equals $x(i)$.
+\end{lemma}
+
+\begin{lemma}\label{mvweighted}
+Let $R$ be a commutative ring, let $M$ be an additive commutative monoid, let $X$ be a set, let $w\colon X\to M$ be a map, let $m\in M$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Then the weighted homogeneous component of degree $m$ for the weights $w$ of $p$ is weighted homogeneous of degree $m$ for the weights $w$.
+\end{lemma}
+
+\begin{lemma}\label{mvweightedsub}
+Let $R$ be a commutative ring, let $M$ be an additive commutative monoid, let $X$ be a set, let $w\colon X\to M$ be a map, let $m\in M$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ is weighted homogeneous of degree $m$ for the weights $w$, then $p$ lies in the space of weighted homogeneous polynomials of degree $m$ for the weights $w$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{meroorder}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map, let $z\in K$ and let $n\in\mathbb{Z}$. If $f$ is of meromorphic order $n$ at $z$, then the meromorphic order of $f$ at $z$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{meroinf}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map, let $z\in K$. If $f$ is of infinite meromorphic order at $z$, then $f$ is meromorphic at $z$.
+\end{lemma}
+
+\begin{lemma}\label{stoppedvalue}
+Let $I$ be a conditionally complete linear order, let $X$ be a set and let $Y$ be a set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $\tau\colon X\to I$ be a map, let $x\in X$ and let $j\in I$. If $\tau(x)=j$, then the stopped value of $f$ under $\tau$ at $x$ equals $f_j(x)$.
+\end{lemma}
+
+\begin{lemma}\label{stoppedprocess}
+Let $I$ be a conditionally complete linear order, let $X$ be a set and let $Y$ be a set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $\tau\colon X\to I$ be a map, let $x\in X$ and let $j\in I$. If $j\le\tau(x)$, then the stopped process of $f$ under $\tau$ at time $j$ at $x$ equals $f_j(x)$.
+\end{lemma}
+
+\begin{lemma}\label{hittingafter}
+Let $I$ be a conditionally complete linear order, let $X$ be a set and let $Y$ be a set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. Let $B\subseteq Y$, let $n\in I$ and let $x\in X$. If $f_n(x)\in B$, then the first hitting time of $f$ in $B$ after $n$ at $x$ equals the top-extended copy of $n$.
+\end{lemma}
+
+\begin{lemma}\label{leastge}
+Let $I$ be a conditionally complete linear order with a least element, let $X$ be a set and let $Y$ be a preordered set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. Let $r\in Y$, let $j\in I$ and let $x\in X$. If $r\le f_j(x)$, then the least time at which $f$ reaches $r$ at $x$ is at most the top-extended copy of $j$.
+\end{lemma}
+
+\begin{lemma}\label{polarradius}
+Let $x,y\in\mathbb{R}$. If $x>0$, then the polar radius of the point with coordinates $x$ and $y$ is at least $x$.
+\end{lemma}
+
+\begin{lemma}\label{univunitball}
+Let $E$ be a real normed space, let $x\in E$ and let $y$ be the radial contraction of $x$. Then $\|y\|<1$.
+\end{lemma}
+
+\begin{lemma}\label{dvrorder}
+Let $R$ be a discrete valuation ring and let $x\in R$. If $x\neq 0$, then the discrete valuation order of $x$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{linegraph}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $e$ and $f$ be unordered pairs of elements of $V$. If $e$ is adjacent to $f$ in the line graph of $G$, then $e$ lies in the edge set of $G$.
+\end{lemma}
+
+\end{document}

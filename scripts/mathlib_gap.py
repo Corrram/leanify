@@ -66,6 +66,160 @@ READABLE = {
     "SimpleGraph", "EuclideanSpace", "unitInterval",
 }
 
+# Types that the core binds since the ledger was first made: measures (`a measure on $X$`) and
+# the morphisms between two objects of a category (`$f\colon X\to Y$`).
+READABLE |= {"MeasureTheory.Measure", "Quiver.Hom"}
+
+# Category theory (2026-12-09): the functors between two small categories of an article (`Let
+# $F\colon C\to D$ be a functor.`, the sort `C ⥤ D`, `F(X)`, `F(f)`, `G\circ F`) and the opposite of
+# a category (`C^{\mathrm{op}}`, a type of the article that the translator states as `Cᵒᵖ`); the natural
+# transformations between two functors are the morphisms of the category of functors.
+READABLE |= {"CategoryTheory.Functor", "Opposite", "CategoryTheory.NatTrans"}
+
+# Cochain complexes of a category with zero morphisms (2026-12-09): `Let $K$ be a cochain complex in $C$.`
+# (`CochainComplex C ℤ`, a `HomologicalComplex` of the shape `ComplexShape.up ℤ`), its object and differential in
+# degree `n` (`K.X n`, `K.d n (n+1)`; the index is a number of the article, an integer where a sentence says so).
+READABLE |= {"CochainComplex", "HomologicalComplex"}
+
+# Types built by an operator name (agent OX, 2026-12-10): `$\mathrm{Arr}(C)$` of a category (Mathlib's `Arrow C`)
+# and `$\mathrm{Sub}(X)$` of an object (`Subobject X`, ordered by inclusion), types of the article that the translator
+# states as Mathlib's (`Translate.builtNamed`, roles `built:Arr`, `built:Sub`).
+READABLE |= {"CategoryTheory.Arrow", "CategoryTheory.Subobject"}
+
+# Sorts built from types (wave 3, batch S): classes of the field `types` used as type
+# constructors, as `polynomial` is: `a list of elements of $X$` (`List X`), `a multiset of
+# elements of $X$` (`Multiset X`), `a formal power series over $R$` (`PowerSeries R`); a list
+# or a multiset of natural numbers is one of real numbers whose entries are natural numbers.
+READABLE |= {"List", "Multiset", "PowerSeries"}
+# (batch KN) `an unordered pair of elements of $X$` (`Sym2 X`), `a top-extended element of $X$`
+# (`WithTop X`), `a bottom-extended element of $X$` (`WithBot X`).
+READABLE |= {"Sym2", "WithTop", "WithBot"}
+# (batch KN, checkpoint 2) Sorts of two types, read at every two types of an article that fit
+# them: `the disjoint union of $A$ and $B$` (`Sum X Y`), `a finitely supported family on $X$
+# with values in $M$` (`Finsupp X M`), `a multivariate polynomial over $R$ with variables in
+# $X$` (`MvPolynomial X R`).
+READABLE |= {"Sum", "Finsupp", "MvPolynomial"}
+
+# Tensor products (batch MN): `$M\otimes_R N$` of two modules over a commutative ring of an article is a type of the
+# article (a module over `R` with the class `Leanify.Types.MNTensorOf R M N T`), which the translator states as Mathlib's
+# `M ⊗[R] N`; `$m\otimes n$` is the pure tensor `m ⊗ₜ[R] n`.
+READABLE |= {"TensorProduct"}
+# (batch KS) `a multivariate power series over $R$ with variables in $X$` (`MvPowerSeries X R`), a sort of
+# two types; the extended nonnegative real numbers `[0,\infty]` (`ENNReal`), a base type of the field `types`
+# with its notation (`\infty`, `+`, `\le`, a nonnegative real number as an element); the extended natural
+# numbers (`ENat`, `an extended natural number`), a base type the same way.
+READABLE |= {"MvPowerSeries", "ENNReal", "ENat"}
+# (batch KT) the extended real numbers `[-\infty,\infty]` (`EReal`, `an extended real number`), a base type of the
+# field `types` the same way (`+`, `-`, `\le`, `\exp`, a real number as an element).
+READABLE |= {"EReal"}
+
+# Large categories as sorts of the vocabulary (agent LZ, 2026-12-09): the schemes, a sort in `Type 1`
+# with the category class at its universe (`Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a
+# proper morphism.`, `Leanify.Types.LZSchemeOf`); their morphisms are `Quiver.Hom`.
+READABLE |= {"AlgebraicGeometry.Scheme"}
+# (the same for the categories of commutative rings, rings, topological spaces, groups, abelian groups and simplicial
+# sets: `Let $R$ be an object of the category of commutative rings.`, `Let $X$ be a simplicial set.`; agent LZ)
+READABLE |= {"CommRingCat", "RingCat", "TopCat", "GrpCat", "AddCommGrpCat", "SSet"}
+
+# Structures chosen on objects of a category (batch VY): `Let $\mu$ be a monoid structure on $X$.` binds `μ :
+# MonObj X` (a sort indexed by the object, the guard of role `guard1`); the same for additive monoid, comonoid,
+# group, additive group, bimonoid and Hopf monoid structures and chosen duals; `an exact pairing of $X$ with $Y$`
+# (`ExactPairing X Y`) and `a structure morphism of $X$ over $S$` (`OverClass X S`), indexed by two objects.
+READABLE |= {"CategoryTheory.MonObj", "CategoryTheory.AddMonObj", "CategoryTheory.ComonObj", "CategoryTheory.GrpObj",
+             "CategoryTheory.AddGrpObj", "CategoryTheory.BimonObj", "CategoryTheory.HopfObj", "CategoryTheory.HasLeftDual",
+             "CategoryTheory.HasRightDual", "CategoryTheory.ExactPairing", "CategoryTheory.OverClass"}
+
+# Types whose objects a sentence does not bind, but says through an object the core reads and
+# a property; the meaning chooses the bundled object (`if h : ∃ K : Subgroup G, ↑K = s then …
+# (Classical.choose h) else …`), and a result of such a type is said by its coercion. A row
+# that needs only these is `open`; `needs` says which device (`via:subset(Subgroup)`).
+DEVICES = {
+    "subset": """Subgroup AddSubgroup Submonoid AddSubmonoid Subring Subsemiring Subfield Submodule
+        Ideal Subalgebra IntermediateField Subsemigroup AddSubsemigroup NonUnitalSubring
+        NonUnitalSubalgebra NonUnitalSubsemiring StarSubalgebra LieSubalgebra LieSubmodule LieIdeal
+        Sublattice TopologicalSpace.Opens TopologicalSpace.Closeds TopologicalSpace.Compacts
+        TopologicalSpace.NonemptyCompacts TopologicalSpace.PositiveCompacts
+        TopologicalSpace.Clopens""",
+    "map": """MonoidHom AddMonoidHom RingHom LinearMap AlgHom ContinuousLinearMap ContinuousMap MulHom
+        AddHom NonUnitalRingHom OrderHom ZeroHom OneHom MonoidWithZeroHom StarAlgHom LieHom
+        BoundedContinuousFunction ContinuousMultilinearMap MultilinearMap
+        Module.End Module.Dual LinearMap.BilinForm LocallyConstant AffineMap ContinuousAffineMap
+        AlternatingMap ContinuousAlternatingMap ProbabilityTheory.Kernel SchwartzMap
+        ZeroAtInftyContinuousMap CompactlySupportedContinuousMap ContinuousMapZero
+        NormedAddGroupHom LinearIsometry AddChar MulChar AbsoluteValue RingNorm Valuation
+        NonUnitalAlgHom NonUnitalStarAlgHom Derivation""",
+    "bijection": """Equiv LinearEquiv AlgEquiv RingEquiv MulEquiv AddEquiv Homeomorph MeasurableEquiv
+        OrderIso ContinuousLinearEquiv IsometryEquiv
+        LinearIsometryEquiv AffineEquiv ContinuousAffineEquiv UniformEquiv StarAlgEquiv
+        NonUnitalAlgEquiv DilationEquiv LieEquiv RelIso OrderRingIso""",
+    "injection": "Function.Embedding OrderEmbedding RelEmbedding",
+    # (a positive number, a unit, an invertible matrix: an element of the readable type with
+    # the property; `Units` and the groups of matrices are determined by their value)
+    "member": """Subtype Set.Elem NNReal PNat Units AddUnits Matrix.GeneralLinearGroup
+        Matrix.SpecialLinearGroup Circle""",
+    "sets of subsets": "Filter",
+    # (an isomorphism `e : X ≅ Y` of a category: the morphism `f = e.hom` with `IsIso f`, `∃ e : X ≅ Y,
+    # e.hom = f ∧ P e`, unique by `Iso.ext`; a result of the type by its morphism `.hom`; an isomorphism of
+    # functors is one of the category of functors)
+    "isomorphism": "CategoryTheory.Iso",
+    # (an adjunction `F ⊣ G`, an equivalence `C ≌ D`: said of the functors, `Nonempty (F ⊣ G)`,
+    # `F.IsEquivalence` / `Nonempty (C ≌ D)`; a result by its functors)
+    "adjunction": "CategoryTheory.Adjunction CategoryTheory.Equivalence",
+    # (an element of a quotient is said by a representative: `q : R ⧸ I` is `x : R` with `q = mk x`, and ∀ and ∃
+    # over classes are ∀ and ∃ over representatives; a map on the quotient is a map on `R` constant on classes; a
+    # result in the quotient is said through `mk`, as the class of `x`, the set of its representatives
+    # `{y | mk y = mk x}` (`the residue class of $x$ modulo $I$`, `the left coset of $x$ modulo $H$`), or as an
+    # equation of classes (`$f$ is ae-equivalent to $g$ under $\mu$`); `ZMod n` is the integers modulo `n`, its
+    # results by their representative in `0, …, n-1` (`ZMod.val`); `AEEqFun` the maps up to a.e. equality)
+    "class": "HasQuotient.Quotient Quotient ZMod MeasureTheory.AEEqFun",
+    # (a basis is a family of vectors with a property: `B : Basis ι R M` is the family `v : ι → M` with
+    # `∃ B : Basis ι R M, ⇑B = v` (`an indexed basis`, `an orthonormal indexed basis`); a basis is determined by its
+    # vectors (`DFunLike.coe_injective`), so ∃ and ∀ agree, and a value at the basis is taken of the chosen one, with
+    # a default where the family is none (`the coordinate of $x$ at $i$ with respect to $v$`))
+    "family": "Module.Basis OrthonormalBasis",
+    # (a type synonym is the same type with other structure: an element of `αᵐᵒᵖ`, `αᵃᵒᵖ`, `Multiplicative α`,
+    # `Additive α`, `αᵒᵈ`, `Lex α`, `ULift α` is said by its value in `α` (`op x` by `x`); the maps between a type and its
+    # synonym are the identity, and what is carried along a synonym is the same map or set on values (Lean plumbing,
+    # skipped with that reason))
+    "synonym": "MulOpposite AddOpposite Multiplicative Additive OrderDual Lex ULift",
+    # (a partial bijection `e : PartialEquiv α β` (`PartialHomeomorph`, `OpenPartialHomeomorph`) is NOT determined by
+    # its map, its inverse outside the target is free: it is said by its map with its source and target and by its
+    # existence, `∃ e, ⇑e = f ∧ e.source = s ∧ e.target = t` (`$f$ is a partial bijection from $s$ onto $t$`, `a partial
+    # homeomorphism`), with its inverse map where a sentence names it (`$g$ is an inverse to $f$ as a partial bijection
+    # from $s$ onto $t$`, unique then); a value of the type, the chart at a point, by its map, domain and image)
+    "partial bijection": "PartialEquiv PartialHomeomorph OpenPartialHomeomorph",
+    # (a class of morphisms `W : MorphismProperty C`: the set of its morphisms with their ends, `Set (Σ X Y, X ⟶
+    # Y)`, through which Mathlib's is said (`UMorphismPropertyOf W`), `$f\in W$` of a morphism; a class of objects
+    # `P : ObjectProperty C`: a subset of the category, `fun X => X ∈ A`)
+    "class of morphisms": "CategoryTheory.MorphismProperty",
+    "class of objects": "CategoryTheory.ObjectProperty",
+    # (a limit of a functor said by its point, `∃ c : Cone F, c.pt = L ∧ Nonempty (IsLimit c)`, and a colimit;
+    # a fork by its morphism: `$e$ is an equalizer of $f$ and $g$`, a coequalizer, a kernel, a cokernel)
+    "limit": "CategoryTheory.Limits.Cone CategoryTheory.Limits.Cocone CategoryTheory.Limits.IsLimit CategoryTheory.Limits.IsColimit",
+    "fork": "CategoryTheory.Limits.Fork CategoryTheory.Limits.Cofork CategoryTheory.Limits.KernelFork CategoryTheory.Limits.CokernelCofork",
+    # (a short complex `S : ShortComplex C` of a category with zero morphisms: said by its two morphisms `f`, `g`
+    # with `g ∘ f = 0`, `$f$ is exact before $g$`; an arrow `Arrow C` by its morphism with its ends (`ArrowsOf C`,
+    # `Σ X Y, X ⟶ Y`), an object of `Over X` (`Under X`) by its morphism into (out of) `X`)
+    # (a finitely supported map `f : α →₀ M` is said by its function `α → M` with a finite support, `∃ g : α →₀ M,
+    # ⇑g = f`, unique by `DFunLike.coe_injective`; of a family (`Π₀ i, A i`, `⨁ i, A i`) by its section `s : ι → E` into
+    # the family given as one type (`TypeFamilyOf ι E`, batch L), with `s i` in the member at `i` and finitely many `s i`
+    # not `0`; batch MN)
+    "finitely supported": "Finsupp DFinsupp DirectSum",
+    # (an element of `Σ i, A i` is an element of the family given as one type, `TypeFamilyOf ι E`: `Sigma.mk i a` is
+    # the element `a` of the member at `i`, `Sigma.fst` its index; batch MN)
+    "disjoint union": "Sigma PSigma",
+    "short complex": "CategoryTheory.ShortComplex",
+    "arrow": "CategoryTheory.Arrow CategoryTheory.Over CategoryTheory.Under",
+    # (the shape of a complex: `ComplexShape.up ℤ`, which the noun `cochain complex` fixes)
+    "complex shape": "ComplexShape",
+    # (an object of a large concrete category by the type of the article that it bundles: `R : CommRingCat` is
+    # `CommRingCat.of R` of a commutative ring of the article (every object is one, `CommRingCat.of R.carrier`), a
+    # morphism by its ring homomorphism (`CommRingCat.ofHom`, the map device): `the spectrum of $R$` is
+    # `Spec (CommRingCat.of R)`; agent LZ)
+    "bundle": "CommRingCat",
+}
+DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
+
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run
 
 RECIPE = {
@@ -86,7 +240,7 @@ def run_lean():
     os.makedirs(RAW, exist_ok=True)
     subprocess.run(["lake", "build", "mathlibgap", "glossary"], cwd=ROOT, check=True)
     check = os.path.join(ROOT, "tests", "ModelsCheck", "Check.lean")
-    with open(check, "w", encoding="utf-8") as f:
+    with open(check, "w", encoding="utf-8", newline="\n") as f:
         subprocess.run(["lake", "exe", "glossary", "--models"], cwd=ROOT, check=True, stdout=f)
     # (`lake exe` gives the program the search path of the packages, on every platform)
     subprocess.run(["lake", "exe", "mathlibgap", "leanify", check,
@@ -253,10 +407,14 @@ def main():
             status = "blocked"
             needs = sorted(set(needs) | {name if r.get("projOf") != "structure" else name.rsplit(".", 1)[0]})
         else:
-            status = "blocked" if needs else "open"
+            real = [h for h in needs if h not in DEVICE_OF]
+            status = "blocked" if real else "open"
+            if not real and needs:
+                needs = [f"via:{DEVICE_OF[h]}({h})" for h in needs]
         for n in needs:
-            needs_all[n] += 1
-        if len(needs) == 1:
+            if not n.startswith("via:"):
+                needs_all[n] += 1
+        if len(needs) == 1 and not needs[0].startswith("via:"):
             needs_only[needs[0]] += 1
         prev = old.get(name)
         note = ""
@@ -387,7 +545,7 @@ def write_summary(counts, folders, needs_all, needs_only, cur_rows, ledger, n_ro
         L.append(f"| {x['rank']} | `{x['name']}` | {x['shape']} | {x['phrase']} | {x['uses']} | "
                  + " ".join(f"`{c}`" for c in x["classes_missing"].split()) + " |")
     L.append("")
-    with open(SUMMARY, "w", encoding="utf-8") as f:
+    with open(SUMMARY, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L))
 
 

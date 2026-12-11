@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{normalcore}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then $1$ lies in the normal core of $H$.
+\end{lemma}
+
+\begin{lemma}\label{addnormalcore}
+Let $G$ be an additive group and let $H$ be an additive subgroup of $G$. Then $0$ lies in the normal core of $H$.
+\end{lemma}
+
+\begin{lemma}\label{torsion}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Then $0$ lies in the torsion submodule of $M$.
+\end{lemma}
+
+\begin{lemma}\label{torsionby}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $a\in R$. Then $0$ lies in the torsion of $M$ by $a$.
+\end{lemma}
+
+\begin{lemma}\label{torsionbyset}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $S\subseteq R$. Then $0$ lies in the torsion of $M$ by $S$.
+\end{lemma}
+
+\begin{lemma}\label{torsionof}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $x\in M$. Then $0$ lies in the annihilator of $x$.
+\end{lemma}
+
+\begin{lemma}\label{idealisprimary}
+Let $R$ be a commutative ring and let $P$ be a prime ideal of $R$. Then $P$ is primary.
+\end{lemma}
+
+\begin{lemma}\label{submoduleisprimary}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $N$ be a submodule of $M$. If $N$ is primary as a submodule, then $N$ is primary as a submodule.
+\end{lemma}
+
+\begin{lemma}\label{submoduleisfullyinvariant}
+Let $R$ be a ring, let $M$ be a module over $R$ and let $N$ be a submodule of $M$. If $N$ is fully invariant, then $N$ is fully invariant.
+\end{lemma}
+
+\begin{lemma}\label{subgroupisfinitelynormallygenerated}
+Let $G$ be a group and let $H$ be a subgroup of $G$. If $H$ is finitely normally generated, then $H$ is finitely normally generated.
+\end{lemma}
+
+\begin{lemma}\label{addsubgroupisfinitelynormallygenerated}
+Let $G$ be an additive group and let $H$ be an additive subgroup of $G$. If $H$ is finitely normally generated, then $H$ is finitely normally generated.
+\end{lemma}
+
+\begin{lemma}\label{addcommensurable}
+Let $G$ be an additive group and let $H$ be an additive subgroup of $G$. Then $H$ is commensurable to $H$.
+\end{lemma}
+
+\begin{lemma}\label{cardquot}
+Let $R$ be a ring, let $M$ be a module over $R$ and let $N$ be a submodule of $M$. Then the number of cosets of $N$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{iseisensteinat}
+Let $R$ be a commutative ring, let $f$ be a polynomial over $R$ and let $P$ be an ideal of $R$. If $f$ is eisenstein at $P$, then $f$ is eisenstein at $P$.
+\end{lemma}
+
+\begin{lemma}\label{isweaklyeisensteinat}
+Let $R$ be a commutative ring, let $f$ be a polynomial over $R$ and let $P$ be an ideal of $R$. If $f$ is weakly eisenstein at $P$, then $f$ is weakly eisenstein at $P$.
+\end{lemma}
+
+\begin{lemma}\label{idealunder}
+Let $A$ be a commutative ring, let $B$ be a commutative algebra over $A$ and let $P$ be an ideal of $B$. Then $0$ lies in the contraction of $P$ to $A$.
+\end{lemma}
+
+\begin{lemma}\label{liesover}
+Let $A$ be a commutative ring, let $B$ be a commutative algebra over $A$, let $P$ be an ideal of $B$ and let $p$ be an ideal of $A$. If $P$ lies over $p$, then $P$ lies over $p$.
+\end{lemma}
+
+\begin{lemma}\label{algebramapsubmonoid}
+Let $R$ be a commutative ring, let $S$ be a commutative algebra over $R$ and let $M$ be a submonoid of $R$. Then $1$ lies in the image of $M$ in $S$.
+\end{lemma}
+
+\end{document}

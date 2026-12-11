@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, batch VZ, checkpoint 2) said through the categories, functors and classes of batch U: closure properties of classes of objects (finite limits and colimits, binary products and coproducts, tensor unit and tensor products, internal homs, orthogonality, inheritance along morphisms), classes of morphisms stable under braiding, unitors, associators and inverses, functorial factorizations, colocal objects, morphisms equalized by a localization, functors preserving pullbacks along coproduct inclusions and effective epimorphic families, fibered functors, pointwise derived functors, and morphisms of abelian categories and of a subobject classifier.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory rows, batch VZ (2)}
+
+\begin{lemma}\label{stableinverse}
+Let $C$ be a category. Then the class of isomorphisms of $C$ is stable under inverses.
+\end{lemma}
+
+\begin{lemma}\label{functorialfact}
+Let $C$ be a category and let $W$ and $V$ be classes of morphisms of $C$. If $W$ is factoring all morphisms functorially before $V$, then $W$ is factoring all morphisms before $V$.
+\end{lemma}
+
+\begin{lemma}\label{colocalanti}
+Let $C$ be a category, let $W$ and $V$ be classes of morphisms of $C$ and let $Z\in C$. If $W\subseteq V$ and $Z$ is colocal with respect to $V$, then $Z$ is colocal with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{localanti}
+Let $C$ be a category, let $W$ and $V$ be classes of morphisms of $C$ and let $Z\in C$. If $W\subseteq V$ and $Z$ is local with respect to $V$, then $Z$ is local with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{equalizedbyloc}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $f$ is equalized with $f$ by the localization at $W$.
+\end{lemma}
+
+\begin{lemma}\label{prespullbackincl}
+Let $C$ be a category with binary coproducts, let $D$ be a category and let $F\colon C\to D$ be a functor preserving limits. Then $F$ is preserving pullbacks along coproduct inclusions.
+\end{lemma}
+
+\begin{lemma}\label{fibered}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. If $F$ is fibered, then $F$ is fibered.
+\end{lemma}
+
+\begin{lemma}\label{preserveseffepifamilies}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor preserving effective epimorphic families. Then $F$ is preserving finite effective epimorphic families.
+\end{lemma}
+
+\begin{lemma}\label{reflectseffepifamilies}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor reflecting effective epimorphic families. Then $F$ is reflecting finite effective epimorphic families.
+\end{lemma}
+
+\begin{lemma}\label{equivpreseffepi}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be an equivalence of categories. Then $F$ is preserving effective epimorphic families.
+\end{lemma}
+
+\begin{lemma}\label{haspointwiserightderivedfunctor}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $W$ be a class of morphisms of $C$. If $F$ is with a pointwise right derived functor with respect to $W$, then $F$ is with a right derived functor with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{haspointwiseleftderivedfunctor}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $W$ be a class of morphisms of $C$. If $F$ is with a pointwise left derived functor with respect to $W$, then $F$ is with a left derived functor with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{haspointwiserightderivedfunctorat}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $W$ be a class of morphisms of $C$ and let $X\in C$. If $F$ is with a pointwise right derived functor with respect to $W$, then $F$ is with a pointwise right derived functor at $X$ with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{haspointwiseleftderivedfunctorat}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $W$ be a class of morphisms of $C$ and let $X\in C$. If $F$ is with a pointwise left derived functor with respect to $W$, then $F$ is with a pointwise left derived functor at $X$ with respect to $W$.
+\end{lemma}
+
+\end{document}

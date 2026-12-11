@@ -123,7 +123,10 @@ the object:
 and `Let $A$ and $B$ be $n\times n$ matrices.` are then read; the formulas of the
 modifier are terms in the scope of the sentence (`n` a variable of the result), not
 variables that the noun phrase binds. A phrase may have a hyphen (`prime-counting
-function`, `triangle-free`), and `$v$th` also matches `$n$-th`.
+function`, `triangle-free`), and `$v$th` also matches `$n$-th`. `non-` and the word after it
+are one word, in a phrase as in the sentence (`Lex.nonJoin`): `phrase!"non-zero-divisor"` is
+`nonzero-divisor` and matches `non-zero-divisor` and `nonzero-divisor`; `phrase!"non-unital ring"`
+is `nonunital ring` and matches `non-unital ring` and `nonunital ring`.
 
 The variables of a modifier have the types of the first arguments of its predicate: a
 number, or an object (`orthogonal to $v$` in `vectors` takes a vector, `isomorphic to $v$`

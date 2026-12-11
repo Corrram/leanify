@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations of wave 1 that need no device: objects and morphisms built from morphisms of a category (pullbacks, pushouts, kernels, cokernels, images, equalizers, products, coproducts, biproducts), relations and kinds of morphisms, whiskering and tensor products of morphisms; adjectives and relations of measures, measures built from measures, independence, laws and moments.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3)}
+
+\begin{lemma}\label{ysfinite}
+Let $X$ and $Y$ be measurable spaces, let $\mu$ be an s-finite measure on $X$ and let $f\colon X\to Y$ be a map. Then the pushforward of $\mu$ under $f$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{ylocallyfinite}
+Let $X$ be a Borel space and let $\mu$ be a locally finite measure on $X$. Then $\mu$ is finite on compact sets.
+\end{lemma}
+
+\begin{lemma}\label{yfiniteoncompacts}
+Let $X$ be a locally compact Borel space and let $\mu$ be a measure on $X$. If $\mu$ is finite on compact sets, then $\mu$ is locally finite.
+\end{lemma}
+
+\begin{lemma}\label{yaddhaar}
+Let $G$ be a Borel topological additive group and let $\mu$ be an additive haar measure on $G$. Then $\mu$ has positive mass on nonempty open sets.
+\end{lemma}
+
+\begin{lemma}\label{yhaar}
+Let $G$ be a Borel topological group and let $\mu$ be a haar measure on $G$. Then $\mu$ is finite on compact sets.
+\end{lemma}
+
+\begin{lemma}\label{yopenpos}
+Let $G$ be a Borel topological group and let $\mu$ be a haar measure on $G$. Then $\mu$ has positive mass on nonempty open sets.
+\end{lemma}
+
+\begin{lemma}\label{yaddleftinv}
+Let $G$ be a Borel topological additive group and let $\mu$ be an additive haar measure on $G$. Then $\mu$ is invariant under left addition.
+\end{lemma}
+
+\begin{lemma}\label{yaddrightinv}
+Let $G$ be a Borel topological additive group and let $\mu$ be a measure on $G$. If $\mu$ is invariant under left addition, then $\mu$ is invariant under right addition.
+\end{lemma}
+
+\begin{lemma}\label{ymulleftinv}
+Let $G$ be a Borel topological group and let $\mu$ be a haar measure on $G$. Then $\mu$ is invariant under left multiplication.
+\end{lemma}
+
+\begin{lemma}\label{ymulrightinv}
+Let $G$ be a Borel topological abelian group and let $\mu$ be a measure on $G$. If $\mu$ is invariant under left multiplication, then $\mu$ is invariant under right multiplication.
+\end{lemma}
+
+\begin{lemma}\label{yneginv}
+Let $G$ be a Borel topological additive group and let $\mu$ be a measure on $G$. If $\mu$ is invariant under negation, then $\mu$ is invariant under negation.
+\end{lemma}
+
+\begin{lemma}\label{yinvinv}
+Let $G$ be a Borel topological group and let $\mu$ be a measure on $G$. If $\mu$ is invariant under inversion, then $\mu$ is invariant under inversion.
+\end{lemma}
+
+\begin{lemma}\label{ynullsingleton}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $\nu$ be a measure on $X$. If $\mu$ has null singletons and $\nu$ is absolutely continuous with respect to $\mu$, then $\nu$ has null singletons.
+\end{lemma}
+
+\begin{lemma}\label{yabscont}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. Then $\mu$ is absolutely continuous with respect to $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{ylebesguedecomposition}
+Let $X$ be a measurable space, let $\mu$ be a sigma-finite measure on $X$ and let $\nu$ be a sigma-finite measure on $X$. Then $\mu$ has a lebesgue decomposition against $\nu$.
+\end{lemma}
+
+\begin{lemma}\label{yregular}
+Let $X$ be a Borel space and let $\mu$ be a regular measure on $X$. Then $\mu$ is finite on compact sets.
+\end{lemma}
+
+\begin{lemma}\label{youterregular}
+Let $X$ be a Borel space and let $\mu$ be a regular measure on $X$. Then $\mu$ is outer regular.
+\end{lemma}
+
+\begin{lemma}\label{yinnerregular}
+Let $X$ be a Borel space and let $\mu$ be an inner regular measure on $X$. Then $\mu$ is inner regular on sets of finite measure.
+\end{lemma}
+
+\end{document}

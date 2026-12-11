@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Entries of four types (two maps, two families, scalars as the fourth), relations of four morphisms, one class naming two other types, product types in entries, families of sets of subsets, sequences of real functions, functions at the rational numbers.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Round five, batch N}
+
+\begin{lemma}\label{iscoboundary2of}
+Let $G$ be a group and let $A$ be an acted additive abelian group over $G$. Let $f\colon G\times G\to A$ be a map. If $f$ is a two-coboundary, then $f$ is a two-coboundary.
+\end{lemma}
+
+\begin{lemma}\label{ismulcocycle2of}
+Let $G$ be a group and let $A$ be an acted abelian group over $G$. Let $f\colon G\times G\to A$ be a map. If $f$ is a multiplicative two-cocycle, then $f$ is a multiplicative two-cocycle.
+\end{lemma}
+
+\begin{lemma}\label{ismulcoboundary2of}
+Let $G$ be a group and let $A$ be an acted abelian group over $G$. Let $f\colon G\times G\to A$ be a map. If $f$ is a multiplicative two-coboundary, then $f$ is a multiplicative two-coboundary.
+\end{lemma}
+
+\begin{lemma}\label{prodextendright}
+Let $X$ and $Y$ be sets. Let $e\colon Y\to Y$ be a map, let $a\in X$ and let $p\in X\times Y$. Let $f$ be the right product extension of $e$ at $a$. Then $f(p)=f(p)$.
+\end{lemma}
+
+\begin{lemma}\label{multicoequalizerdiagram}
+Let $L$ be a complete lattice and let $I$ be a set. Let $u\colon I\to L$ and $v\colon I\times I\to L$ be maps. Let $x\in L$. If $x$ is multicoequalizing for $u$ along $v$, then $x$ is multicoequalizing for $u$ along $v$.
+\end{lemma}
+
+\begin{lemma}\label{piiunioninter}
+Let $X$ and $I$ be sets. Let $(C_i)_{i\in I}$ be a family of sets of subsets of $X$ and let $S\subseteq I$. Let $\mathcal{B}$ be the union-intersection system of $C$ on $S$. Let $A\subseteq X$. If $A\in\mathcal{B}$, then $A\in\mathcal{B}$.
+\end{lemma}
+
+\begin{lemma}\label{upcrossingstrat}
+Let $X$ be a set. Let $(f_n)_{n\ge0}$ be a sequence of maps from $X$ to $\mathbb{R}$. Let $a$ and $b$ be real numbers, let $N\ge0$ and $n\ge0$ be integers and let $x\in X$. Let $s$ be the upcrossing strategy of $f$ between $a$ and $b$ before $N$ at time $n$ at $x$. Then $0\le s$.
+\end{lemma}
+
+\begin{lemma}\label{ismeasurableratcdf}
+Let $X$ be a measurable space and let $f\colon X\times\mathbb{R}\to\mathbb{R}$ be a map. If $f$ is rational-cdf-measurable, then $f$ is rational-cdf-measurable.
+\end{lemma}
+
+\begin{lemma}\label{isratstieltjespoint}
+Let $X$ be a set and let $f\colon X\times\mathbb{R}\to\mathbb{R}$ be a map. Let $a\in X$. If $a$ is rational-stieltjes for $f$, then $a$ is rational-stieltjes for $f$.
+\end{lemma}
+
+\begin{lemma}\label{lineargrowthinfof}
+Let $u\colon\mathbb{N}\to\mathbb{R}$ be a map and let $r$ be the lower linear growth rate of $u$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{lineargrowthsupof}
+Let $u\colon\mathbb{N}\to\mathbb{R}$ be a map and let $r$ be the upper linear growth rate of $u$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{polysum}
+Let $R$ be a ring and let $S$ be an additive abelian group. Let $(f_n)_{n\ge0}$ be a sequence of maps from $R$ to $S$ and let $p$ be a polynomial over $R$. Let $y$ be the termwise total of $p$ against $f$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{picard}
+Let $E$ be a real normed space, let $f\colon\mathbb{R}\times E\to E$ be a map and let $\alpha\colon\mathbb{R}\to E$ be a map. Let $x\in E$ and let $s$ and $t$ be real numbers. Let $y$ be the picard iterate of $f$ along $\alpha$ from $s$ and $x$ at $t$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{absolutelycontinuousoninterval}
+Let $X$ be a pseudometric space and let $f\colon\mathbb{R}\to X$ be a map. Let $a$ and $c$ be real numbers. If $f$ is interval-absolutely-continuous between $a$ and $c$, then $f$ is interval-absolutely-continuous between $a$ and $c$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, 2026-12-09, batch QN checkpoint 2): substructures of the whole type (frattini subgroups, squares, even elements, sums of squares, complete integral closures, algebraic elements), of a number, a point or a subset (primary components, torsion by an integer, corners, stabilizer and fixing submonoids, additive focal subgroups), predicates of substructures, and Weierstrass division and factorization of power series.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said with substructures and power series, batch QN}
+
+\begin{lemma}\label{qnfixingaddsubmonoid}
+Let $G$ be an additive group, let $X$ be an additive action set over $G$ and let $A\subseteq X$. Then $0$ lies in the fixing submonoid of $A$.
+\end{lemma}
+
+\begin{lemma}\label{qnfocaladdsubgroup}
+Let $G$ be an additive group and let $H$ be an additive subgroup of $G$. Then $0$ lies in the focal subgroup of $H$.
+\end{lemma}
+
+\begin{lemma}\label{qnidealpure}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$ and let $x\in I$. If $I$ is pure as an ideal, then there is $y\in I$ with $x=xy$.
+\end{lemma}
+
+\begin{lemma}\label{qnpowsaturated}
+Let $M$ be a monoid, let $S$ be a submonoid of $M$ and let $g\in M$. If $S$ is power-saturated as a submonoid and $gg\in S$, then $g\in S$.
+\end{lemma}
+
+\begin{lemma}\label{qnnsmulsaturated}
+Let $M$ be an additive monoid, let $S$ be an additive submonoid of $M$ and let $g\in M$. If $S$ is multiple-saturated as an additive submonoid and $g+g\in S$, then $g\in S$.
+\end{lemma}
+
+\begin{lemma}\label{qnhenselianideal}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$ and let $x\in I$. If $I$ is henselian as an ideal, then $1+x$ is a unit.
+\end{lemma}
+
+\begin{lemma}\label{qnsubalgebraisalgebraic}
+Let $R$ be an integral domain, let $A$ be a commutative algebra over $R$, let $B$ be a subalgebra of $A$ and let $x\in B$. If $B$ is algebraic as a subalgebra, then $x$ lies in the subalgebra of the elements algebraic over $R$ in $A$.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassdivisorat}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$ and let $g$ be a formal power series over $R$. If $g$ is admissible for weierstrass division at $I$, then $g$ is admissible for weierstrass division at $I$.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassdivisionat}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$, let $f$, $g$ and $q$ be formal power series over $R$ and let $r$ be a polynomial over $R$. If $f$ is weierstrass-divided at $I$ by $g$ with quotient $q$ and remainder $r$, then $f$ is weierstrass-divided at $I$ by $g$ with quotient $q$ and remainder $r$.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassdivision}
+Let $R$ be a local commutative ring, let $f$, $g$ and $q$ be formal power series over $R$ and let $r$ be a polynomial over $R$. If $f$ is weierstrass-divided by $g$ with quotient $q$ and remainder $r$, then $f$ is weierstrass-divided by $g$ with quotient $q$ and remainder $r$.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassfactorizationat}
+Let $R$ be a commutative ring, let $I$ be an ideal of $R$, let $g$ and $h$ be formal power series over $R$ and let $f$ be a polynomial over $R$. If $g$ is weierstrass-factored at $I$ into $f$ and $h$, then $g$ is weierstrass-factored at $I$ into $f$ and $h$.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassfactorization}
+Let $R$ be a local commutative ring, let $g$ and $h$ be formal power series over $R$ and let $f$ be a polynomial over $R$. If $g$ is weierstrass-factored into $f$ and $h$, then $g$ is weierstrass-factored into $f$ and $h$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Normed modules, CW complexes, localizations away from an element, valued rings, covering maps, cocycles, matrices of size two.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Single rows: topology, rings, number theory, orders}
+
+\begin{lemma}\label{fixedpointfree}
+Let $G$ be a group and let $f\colon G\to G$ be a map. Let $g\in G$. If $f$ is fixed-point-free and $f(g)=g$, then $g=1$.
+\end{lemma}
+
+\begin{lemma}\label{commutatormap}
+Let $G$ be a group and let $f\colon G\to G$ be a map. Let $g\in G$ and let $y$ be the commutator map of $f$ at $g$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{grouprankof}
+Let $G$ be a group and let $r$ be the generator rank of $G$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{addgrouprankof}
+Let $G$ be an additive group and let $r$ be the additive generator rank of $G$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{isparabolicof}
+Let $K$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $K$ indexed by $I$. If $A$ is parabolic, then $A$ is parabolic.
+\end{lemma}
+
+\begin{lemma}\label{isellipticof}
+Let $K$ be an ordered field, let $I$ be a finite index set and let $A$ be a square matrix over $K$ indexed by $I$. If $A$ is elliptic, then $A$ is elliptic.
+\end{lemma}
+
+\begin{lemma}\label{ishyperbolicof}
+Let $K$ be an ordered field, let $I$ be a finite index set and let $A$ be a square matrix over $K$ indexed by $I$. If $A$ is hyperbolic, then $A$ is hyperbolic.
+\end{lemma}
+
+\begin{lemma}\label{paraboliceigenvalue}
+Let $K$ be a field, let $I$ be a finite index set and let $A$ be a square matrix over $K$ indexed by $I$. Let $y$ be the parabolic eigenvalue of $A$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{permmatrix}
+Let $R$ be a ring, let $I$ be a finite index set and let $f\colon I\to I$ be a bijective map. Then the trace of the permutation matrix of $f$ over $R$ equals the trace of the permutation matrix of $f$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{semiconj2}
+Let $X$ and $Y$ be sets, let $\star$ be a binary operation on $X$ and let $\diamond$ be a binary operation on $Y$. Let $f\colon X\to Y$ be a map and let $x,y\in X$. If $f$ is semiconjugating the operation $\star$ to the operation $\diamond$, then $f(x\star y)=f(x)\diamond f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{preimagerel}
+Let $X$ and $Y$ be sets, let $\prec$ be a relation on $Y$ and let $f\colon X\to Y$ be a map. Let $\sim$ be the preimage relation of $\prec$ under $f$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{saddlepoint}
+Let $X$ and $Y$ be sets and let $Z$ be a preordered set. Let $(f_x)_{x\in X}$ be a family of maps from $Y$ to $Z$. Let $A\subseteq X$, let $B\subseteq Y$, let $a\in X$ and let $b\in Y$. If $f$ is saddle-pointed at $a$ against $b$ over $A$ against $B$, then $f$ is saddle-pointed at $a$ against $b$ over $A$ against $B$.
+\end{lemma}
+
+\begin{lemma}\label{argmax}
+Let $X$ be a nonempty set, let $Y$ be a conversely well-founded partially ordered set and let $f\colon X\to Y$ be a map. Let $a$ be the argmax of $f$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{supfinitecompact}
+Let $L$ be a sup-finite-compact complete lattice. Then $L$ is sup-closed-compact.
+\end{lemma}
+
+\begin{lemma}\label{supclosedcompact}
+Let $L$ be a sup-closed-compact complete lattice and let $a\in L$. Then $a\le a$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations about lists, multisets, lists and multisets of natural numbers and formal power series (wave 3 of full Mathlib support, 2026-12-09): classes of the field `types` used as type constructors, as `polynomial` is (`a list of elements of $X$`, `a multiset of elements of $X$`, `a formal power series over $R$`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sorts built from types, batch S}
+
+\begin{lemma}\label{psmonomial}
+Let $R$ be a commutative ring, let $a\in R$ and let $n\ge0$ be an integer. Then the $n$th coefficient of the monomial power series of degree $n$ with coefficient $a$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{psexpand}
+Let $R$ be a commutative ring and let $f$ be a formal power series over $R$. Let $p\ge1$ be an integer. Then the constant coefficient of the expansion by $p$ of $f$ equals the constant coefficient of $f$.
+\end{lemma}
+
+\begin{lemma}\label{psrescale}
+Let $R$ be a commutative ring and let $f$ be a formal power series over $R$. Let $a\in R$, let $n\ge0$ be an integer and let $c$ be the $n$th coefficient of $f$. Then the $n$th coefficient of the rescaling by $a$ of $f$ equals $a^nc$.
+\end{lemma}
+
+\begin{lemma}\label{psexp}
+Let $K$ be a field of characteristic zero. Then the constant coefficient of the exponential power series over $K$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{pslog}
+Let $K$ be a field of characteristic zero. Then the constant coefficient of the logarithmic power series over $K$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{pssin}
+Let $K$ be a field of characteristic zero. Then the constant coefficient of the sine power series over $K$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{pscos}
+Let $K$ be a field of characteristic zero. Then the constant coefficient of the cosine power series over $K$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{psdivx}
+Let $R$ be a commutative ring and let $f$ be a formal power series over $R$. Let $g$ be a formal power series over $R$. If $g$ equals the quotient of $f$ by its largest power of the variable, then $g=g$.
+\end{lemma}
+
+\begin{lemma}\label{psinvonesub}
+Let $R$ be a commutative ring. Then the constant coefficient of the inverse of the $0$th power of one minus the variable over $R$ equals $1$.
+\end{lemma}
+
+\end{document}

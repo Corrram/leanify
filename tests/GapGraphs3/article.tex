@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): graph theory on a type of the article: clique-free and independent-set-free graphs on a set, graphs made of cycles, matching-free graphs and Tutte violators, alternating graphs, partitionable graphs, induced copies, killing copies, copy counts, replacing a vertex, extremal numbers, the Turán density, Turán-maximal and extremal graphs, graphs far from triangle-free, maximum cliques and independent sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simple graphs: cliques, matchings, copies and extremal graphs}
+
+\begin{lemma}\label{graph-clique-free-on}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A,B\subseteq V$ with $A\subseteq B$ and let $n\ge0$ be an integer. If $G$ is $n$-clique-free on $B$, then $G$ is $n$-clique-free on $A$.
+\end{lemma}
+
+\begin{lemma}\label{graph-indep-set-free-on}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A,B\subseteq V$ with $A\subseteq B$ and let $n\ge0$ be an integer. If $G$ is $n$-independent-set-free on $B$, then $G$ is $n$-independent-set-free on $A$.
+\end{lemma}
+
+\begin{lemma}\label{graph-indep-set-free}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A\subseteq V$ and let $n\ge0$ be an integer. If $G$ is $n$-independent-set-free, then $G$ is $n$-independent-set-free on $A$.
+\end{lemma}
+
+\begin{lemma}\label{graph-cycles-empty}
+Let $V$ be a set. Then the empty graph on $V$ is made of cycles.
+\end{lemma}
+
+\begin{lemma}\label{graph-tutte-violator}
+Let $V$ be a finite set, let $G$ be a simple graph on $V$ and let $A\subseteq V$. If $A$ is a Tutte violator of $G$, then $G$ is matching-free.
+\end{lemma}
+
+\begin{lemma}\label{graph-alternating-empty}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Then the empty graph on $V$ is alternating with respect to $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-partitionable}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $m,n\ge0$ be integers with $m\le n$. If $G$ is $m$-partitionable, then $G$ is $n$-partitionable.
+\end{lemma}
+
+\begin{lemma}\label{graph-ind-contained}
+Let $V$ be a set and let $G$ and $H$ be simple graphs on $V$. If $H$ is induced-embeddable in $G$, then $H$ is embeddable in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-ind-contained-refl}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Then $G$ is induced-embeddable in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-kill-copies}
+Let $V$ be a set and let $G$ and $H$ be simple graphs on $V$. Then the graph obtained from $G$ by killing the copies of $H$ is embeddable in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-copy-count-pos}
+Let $V$ be a finite index set and let $G$ and $H$ be simple graphs on $V$. If $H$ is embeddable in $G$, then the copy count of $H$ in $G$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{graph-copy-count-labelled}
+Let $V$ be a finite index set and let $G$ and $H$ be simple graphs on $V$. Then the copy count of $H$ in $G$ is at most the labelled copy count of $H$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-replace-vertex}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $s\in V$. Then the graph obtained from $G$ by replacing $s$ with a copy of $s$ equals $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-extremal-number}
+Let $V$ be a set, let $H$ and $K$ be simple graphs on $V$ and let $n\ge0$ be an integer. If $H$ is embeddable in $K$, then the extremal number of $H$ on $n$ vertices is at most the extremal number of $K$ on $n$ vertices.
+\end{lemma}
+
+\begin{lemma}\label{graph-turan-density}
+Let $V$ be a set and let $H$ be a simple graph on $V$. Then the Turán density of $H$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{graph-turan-maximal}
+Let $V$ be a finite index set and let $G$ be a simple graph on $V$. Let $r\ge0$ be an integer. If $G$ is $r$-Turán-maximal, then $G$ is $(r+1)$-clique-free on $V$.
+\end{lemma}
+
+\begin{lemma}\label{graph-far-from-triangle-free}
+Let $V$ be a finite index set and let $G$ be a simple graph on $V$. Let $\delta,\varepsilon$ be real numbers with $\delta\le\varepsilon$. If $G$ is $\varepsilon$-far from triangle-free, then $G$ is $\delta$-far from triangle-free.
+\end{lemma}
+
+\begin{lemma}\label{graph-maximum-clique}
+Let $V$ be a finite index set, let $G$ be a simple graph on $V$ and let $A\subseteq V$. If $A$ is a maximum clique in $G$, then $A$ is a clique in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-maximum-indep-set}
+Let $V$ be a finite index set, let $G$ be a simple graph on $V$ and let $A\subseteq V$. If $A$ is a maximum independent set in $G$, then $A$ is an independent set in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graph-extremal-free}
+Let $V$ be a finite index set and let $G$ and $H$ be simple graphs on $V$. If $G$ is extremal among $H$-free graphs, then $G$ is $H$-free.
+\end{lemma}
+
+\end{document}

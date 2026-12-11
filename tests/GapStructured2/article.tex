@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Objects with a structure in a monoidal category, bicategories, categories acted on, graded families of subobjects, products of a family of subsets, sets of pairs as relations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Structures on objects, bicategories, graded families, sets of pairs}
+
+\begin{lemma}\label{locally_discrete_bicategory}
+Let $B$ be a locally discrete bicategory and let $a\in B$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{left_action_category}
+Let $V$ be a monoidal category and let $D$ be a left-acted category over $V$. Let $X\in D$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{right_action_category}
+Let $V$ be a monoidal category and let $D$ be a right-acted category over $V$. Let $X\in D$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{enriched_ordinary_category}
+Let $V$ be a monoidal category and let $D$ be an enriched ordinary category over $V$. Let $X\in D$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{gradedmonoidfam}
+Let $I$ be an additive monoid and let $R$ be a ring. Let $(A_i)_{i\in I}$ be a family of subsets of $R$. If $A$ is multiplicatively graded, then $A$ is multiplicatively graded.
+\end{lemma}
+
+\begin{lemma}\label{gradedonefam}
+Let $I$ be an additive monoid and let $R$ be a ring. Let $(A_i)_{i\in I}$ be a family of subsets of $R$. If $A$ is unit-graded, then $A$ is unit-graded.
+\end{lemma}
+
+\begin{lemma}\label{gradedmulfam}
+Let $I$ be an additive monoid and let $R$ be a ring. Let $(A_i)_{i\in I}$ be a family of subsets of $R$. If $A$ is product-graded, then $A$ is product-graded.
+\end{lemma}
+
+\begin{lemma}\label{gradedringfam}
+Let $I$ be an additive monoid and let $R$ be a ring. Let $(A_i)_{i\in I}$ be a family of subsets of $R$. If $A$ is ring-grading, then $A$ is ring-grading.
+\end{lemma}
+
+\begin{lemma}\label{decompositionfam}
+Let $I$ be a set and let $R$ be an additive abelian group. Let $(A_i)_{i\in I}$ be a family of subsets of $R$. If $A$ is decomposing, then $A$ is decomposing.
+\end{lemma}
+
+\begin{lemma}\label{homogeneous}
+Let $I$ be a set and let $R$ be a ring. Let $(A_i)_{i\in I}$ be a family of subsets of $R$ and let $a\in R$. If $A$ is homogeneous at $a$, then $A$ is homogeneous at $a$.
+\end{lemma}
+
+\begin{lemma}\label{setpi}
+Let $I$ and $X$ be sets, let $(A_i)_{i\in I}$ be a family of subsets of $X$ and let $f\colon I\to X$ be a map. Let $J\subseteq I$ and let $j\in J$. If $f$ is selecting from $A$ on $J$, then $f(j)\in A_j$.
+\end{lemma}
+
+\begin{lemma}\label{stronglt}
+Let $I$ be a set and let $X$ be a partially ordered set. Let $f\colon I\to X$ and $g\colon I\to X$ be maps and let $i\in I$. If $f$ is pointwise strictly below $g$, then $f(i)<g(i)$.
+\end{lemma}
+
+\begin{lemma}\label{offdiag}
+Let $X$ be a set and let $A\subseteq X$. Let $\sim$ be the off-diagonal relation of $A$. Then $A=A$.
+\end{lemma}
+
+\begin{lemma}\label{entourageball}
+Let $X$ be a set and let $\sim$ be a relation on $X$. Let $x\in X$ and let $B$ be the relational ball of $x$ under $\sim$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{cornerfree}
+Let $G$ be an additive commutative monoid and let $\sim$ be a relation on $G$. If $\sim$ is corner-free, then $\sim$ is corner-free.
+\end{lemma}
+
+\begin{lemma}\label{mulantidiagrelof}
+Let $G$ be a monoid, let $A,B\subseteq G$ and let $a\in G$. Let $\sim$ be the multiplicative antidiagonal relation of $A$ and $B$ at $a$. Then $A=A$.
+\end{lemma}
+
+\begin{lemma}\label{addantidiagrelof}
+Let $G$ be an additive monoid, let $A,B\subseteq G$ and let $a\in G$. Let $\sim$ be the additive antidiagonal relation of $A$ and $B$ at $a$. Then $A=A$.
+\end{lemma}
+
+\end{document}

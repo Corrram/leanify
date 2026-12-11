@@ -1,0 +1,346 @@
+# Plan: fewer sentences of real articles read as prose
+
+Written 2026-12-10. This plan says why most sentences of real articles are not read, and how to
+read more of them with little work. It is meant to be continued from here: the measurements
+can be repeated with the commands below.
+
+## What was measured
+
+Leanify was run on ten random arXiv articles, as they were written. Five came from
+`scripts/arxiv_survey.py fetch` in an earlier trial:
+
+* 2611.28041
+* 2611.29234
+* 2611.32655
+* 2611.35865
+* 2611.40129
+
+Five were fetched on 2026-12-10:
+
+* 2304.04957
+* 2304.05347
+* 2304.05628
+* 2608.22000
+* 2608.22047
+
+Their results (theorem, lemma, proposition, corollary, definition, conjecture) have 1093
+sentences:
+
+| Outcome | Sentences |
+| --- | ---: |
+| read | 286 |
+| not read, with a reason (a warning) | 196 |
+| prose: no form even begins to read them | 611 |
+
+*Prose* here means that no construction of the grammar starts to match. The sentence is then
+not tried, and the warning names no word.
+
+The prose sentences fall into three groups:
+
+1. **Objects the vocabulary does not have**: bundle gerbes, Lagrangian submanifolds, fusion
+   categories, Dirac operators, persistence modules. This is about half. Four of the ten
+   articles are mostly about objects that Mathlib does not have either. This is the work of
+   the ledger and of preliminaries that define the objects. It is not a quick win.
+2. **A dozen general constructions** that occur in every field. These are the quick wins,
+   listed below.
+3. **Text that is not a sentence**: an `\iffalse … \fi` block, tikz and diagram code inside
+   a display, and item headings (`\label{…}\emph{Title.`). These are counted as prose.
+
+Short sentences of ordinary analysis read well. Of the 62 probe theorems in
+`scripts/prose_cases.txt`, 43 are read. Among those read are quantifiers, `if and only if`,
+`that is`, `:=`, `Moreover`, displays, `\(…\)`, the article's own `\newcommand`s, limits and
+sums.
+
+## The general constructions, by frequency
+
+The count is the number of sentences of results, of the ten articles, that are not read and
+have the construction. A sentence can have several, so a count is an upper bound of what one
+construction unblocks. The column *Wave* is the wave below that reads it.
+
+| Construction | Example | Sentences | Articles | Wave |
+| --- | --- | ---: | ---: | --- |
+| a definition inside a statement | `Let $X$ denote the …`, `Here $X$ denotes …`, `We set \[X:=…\]`, `that we refer to as the …` | 133 | 10 | 4 |
+| a citation inside a statement | `… \cite[Thm.~2]{Foo}.`, `by Proposition~\ref{…}` | 104 | 7 | 5 |
+| text that is not a sentence | `\fi`, tikz code, item headings | 62 | 1 | 1 |
+| a trailing where-clause | `Then $y\ge0$, where $y=x^2$.` | 55 | 7 | 2 |
+| asymptotics | `$a_n=O(1/n)$ as $n\to\infty$`, `\qquad\text{as }n\to\infty` | 26 | 7 | 2 |
+| dependence of a constant | `a real number $C>0$ depending on $p$` (`depending only on`, between commas, is read) | 18 | 6 | 2 |
+| a family with its index range | `$(1/n)_{n\ge1}$`, `$\{q_k\}_{k\in\mathbb{N}}$` | 18 | 5 | 3 |
+| lists of statements | `The following are equivalent: (i) … (ii) …`, `The following hold:` | 16 | 4 | 3 |
+| a consequence in the same sentence | `Then $x^2\ge0$; in particular, $x^2+1>0$.` (two sentences are read) | 15 | 3 | 2 |
+| a quantifier inside such that | `There is a real number $C>0$ such that for all real numbers $x$ with $0\le x\le1$ we have $x^2\le C$.` | 11 | 4 | 2 |
+| a hypothesis that binds its variable | `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$.` | 6 | 3 | 3 |
+| smaller ones | `a sequence … that is either non-decreasing or non-increasing`, `$1/a_n\to\infty$` | 3 | 1 | 3 |
+
+The warning for the such-that case blames the noun (`"real numbers" is read, but not the
+words after it ("such that")`). The real problem is the clause, so this looks like a bug.
+
+## Waves
+
+The waves run one after another. Waves 2 to 5 all change `Leanify/Grammar.lean`,
+`Leanify/Elab.lean` and `Leanify/Doc.lean`, so two of them at once would conflict. Wave 1
+changes only `Leanify/Segment.lean` and `Leanify/Lex.lean` and can run beside the others.
+
+Each wave is a change of the grammar with the usual requirements of `AGENTS.md`:
+
+* a test article with examples from at least two areas;
+* rows in `docs/writing.md`;
+* the `check.txt` files regenerated, and their diff reviewed;
+* `bash scripts/ci.sh` passes, with the kernel audit of the new article;
+* one `Leanify.version` bump per wave that changes readings.
+
+### Wave 0: the scoreboard (half a day)
+
+* Fetch 20 more articles from areas Mathlib covers well:
+  `python scripts/arxiv_survey.py fetch DIR --n 20 --categories math.CA,math.CO,math.NT,math.PR,math.FA,math.DS`.
+  Keep half of them aside. The waves are measured on that half, so that they are not
+  fitted to the ten articles above.
+* Make `leanify check --prose --json` give each prose sentence its reason: where reading
+  stops (`a form reads it up to …, and none reads it with … after that`). The checker
+  already computes this for a whole result.
+* Measure with `scripts/prose_gaps.py` (below). The sources stay outside the repository.
+
+### Wave 1: text that is not a sentence (no reading changes)
+
+Skip `\iffalse … \fi`, tikz and diagram code inside displays, and item headings. None of
+this is printed mathematics, so no reading changes. The prose counts become honest.
+
+### Wave 2: endings of sentences
+
+These are the cheapest and the most frequent:
+
+* **a trailing `where`.** `…, where $y=x^2$` and `…, where $N$ is the number of …`. The
+  definition holds for that sentence only.
+* **a consequence in the same sentence.** `; in particular, …`, `, so that …`, `, hence …`
+  are read as a second claim.
+* **asymptotics.** `as $n\to\infty$` after a formula with `\to`, `O`, `o` or `\sim`, also as
+  `\text{as }` inside a display. `O` and `o` mean `Asymptotics.IsBigO` and `IsLittleO`,
+  defined only where the quantities exist (rule 4).
+* **dependence of a constant.** `depending on $p$` without `only` and without commas. This is
+  rule 5: the dependence is part of the statement.
+* **a quantifier inside such that.** Fix the such-that case above.
+
+### Wave 3: shapes of statements
+
+* **lists of statements.** `The following are equivalent:` and `The following hold:`, with
+  `enumerate` or with inline `(i)`, `(ii)`. A list of equivalences reads as their chain, a
+  list of claims as their conjunction.
+* **a hypothesis that binds.** `Suppose that $f\colon X\to Y$ is a NOUN with …`.
+* **a family with its index range.** `$(a_n)_{n\ge1}$` and `$\{q_k\}_{k\in\mathbb{N}}$`.
+* **either … or.** In relative clauses.
+* **`\to\infty`.** A sequence that tends to infinity.
+
+### Wave 4: definitions inside statements
+
+`Let $X$ denote the …`, `Here $X$ denotes …`, `We set \[X:=…\]`, `that we refer to as the
+\emph{…}`. This builds on the work that makes an article's own definitions usable at a
+concrete instance (below). Start it after that work is merged.
+
+Done (test article `tests/StatementDefs`, rows in `docs/writing.md`): `Here $X$ denotes the …`
+and `Here $X\coloneqq e$` are read before the first sentence of the statement that uses `X`;
+`Let $X$ denote $e$`, `Let $X$ denote the WORDS $e$ [of …]` and `Let $X$ denote a NP`;
+`Setting $y\coloneqq e$, we have …`; and names given to objects (`, which we call the
+\emph{…},`, `, that we refer to as …`, `; we refer to $y$ as …`, `We call $y$ the …`), which
+are not read. `We set \[X:=…\]`, `Set $X:=…$` and `Define $X:=…$` were read before. The probe
+theorems: 43 of 62 read before, 58 of 77 after (the 15 added are of this wave; 13 of them were not read before). Not done:
+`Here $m=e$` (`=` may be a claim), `let $Z$ denote its center`, a name of a notion
+(`…, which we call \emph{good} if …`).
+
+### State after waves 1 to 4 (2026-12-11)
+
+Waves 1, 2, 3 and 4 are merged on `dependent-types`, each with its test article
+(`tests/NotText`, `tests/SentenceEnds`, `tests/LimitsConstants`, `tests/StatementShapes`,
+`tests/StatementDefs`). No reading of an earlier test article changed. In a result or a proof,
+a sentence with a definition inside a claim is no longer read as the definition alone, which
+dropped its claim without a warning: `Then the number $m\coloneqq e$ is positive.` is read as
+the definition and the claim, and `… satisfies $y>1$` is a finding.
+
+The probe theorems (`scripts/prose_cases.txt`, 102 now): 46 read before the waves, 97 after.
+These cases were written with the waves, so the number is fitted to them. Not read: the two citations of Wave 5, `has a real
+zero` and `has at most $n$ real zeros` of a polynomial, and `$(2^{-k})_{k\in\mathbb{N}}$`
+(a family with an index range whose terms are a formula, not a letter). Wave 3 left `a
+sequence of real numbers that is non-decreasing` read about every real number, not about the
+sequence: fixing it changes readings.
+
+On articles as they are written, the waves gain nothing yet. Wave 0 fetched 20 articles on
+2026-12-11 (math.CA, CO, NT, PR, FA, DS; `--seed 20261211`) and kept these 10 aside:
+
+* 2608.22423, 2608.22568, 2609.27433, 2609.27478, 2609.32538
+* 2610.39281, 2611.30318, 2611.31322, 2611.33960, 2611.35037
+
+| Sentences of results | Before the waves | After |
+| --- | ---: | ---: |
+| held out (10 articles), compiled | 7 of 397 | 7 of 397 |
+| the other 10, compiled | 7 of 622 | 7 of 622 |
+
+On the held-out half no sentence of a result changed its outcome except six of 2611.33960,
+which went from prose to failed (a warning that names the cause). The constructions of the
+waves are still counted in these sentences (78 with a definition inside, 60 with a citation, 39
+with a trailing `where`), but none of them is the only obstacle. The reading of most prose
+sentences stops at their first word (`Let` 55, `Then` 34, `The` 30, `If` 28): the sentence
+uses notation or nouns of the article's own running text that are not read
+(`Let $\mathbf p=(p_1,\ldots,p_m)$ be a probability vector …`, `the similarity dimension of the
+IFS`, `Let $\chi(\mathbf q)$ denote the Lyapunov exponent of $\mathbf q$, namely, DISPLAY`),
+and the failed ones name an undefined symbol (`M`, `\Sigma`, `g`) or an unknown noun. So the
+waves shorten the rewrite of a statement, but an article as it is needs its notation and its
+nouns first. The next measure of the plan is the number of edits per result, not the share of
+sentences read as they are.
+
+### What stops an article as it is (2026-12-11)
+
+The 615 sentences of results of the other 10 articles that do not compile, sorted by what stops
+them first. A failed sentence is sorted by its finding. A prose sentence is checked again with
+each formula replaced by a simple one of the same role (a fresh letter for a term, `$b>0$` for
+a relation, `$b=1$` for an equation, `$b\coloneqq1$` for a definition): if that is read, the
+obstacle is the notation, else the wording, sorted by where the reading stops. Only 62 of the
+490 prose sentences are read with simple formulas: the wording comes first.
+
+| Sentences | Articles | First obstacle |
+| ---: | ---: | --- |
+| 180 | 8 | a word that no field has: 137 sentences a term of the subject that the article does not define (`étale`, `Gorenstein`, `Radon`, `dyadic`, `colorings`, `infected`), 63 a term the article defines itself (`overorder`, `antichain`, `mixing`, `identifiable`: in `\emph`, after `is called` or `we say`), 79 an English word of mathematical prose (`determine`, `prescribed`, `solve`, `explicitly`, `data`); a sentence can have several |
+| 113 | 9 | another wording, no common pattern |
+| 62 | 9 | notation: the wording is read, the formulas are not (19 use a macro of the article, 13 a display with several formulas, 10 `\ldots`) |
+| 59 | 6 | hypotheses named, not stated: `Under Assumptions 1--6`, `Throughout this paper we fix …`, `Assume ECRH`, `Let Assumptions 1--3 hold` |
+| 53 | 9 | a letter that the running text or an earlier result introduces, which is not read there (`g is not defined`) |
+| 32 | 7 | a display between words: `If DISPLAY, then …`, `For DISPLAY one has DISPLAY` |
+| 25 | 6 | notation that no field has (`\mathcal N`, `\bar h`, `\boxed`) |
+| 22 | 7 | a noun or adjective that no field has (`non-dyadic`, `Bernoulli probability measure`) |
+| 21 | 6 | a list header or a sentence about the result (`The following statements hold.`, `Thus:`) whose items are not read |
+| 19 | 6 | other findings (type mismatch, an ambiguous word) |
+| 12 | 3 | an item label or `\label` before the sentence (`(a)}`, `[(i)]`) |
+| 8 | 5 | `there is` / `there exist` in a form not read |
+| 6 | 3 | a macro of the article as a symbol (`\gap`, `\PW`) |
+| 3 | 2 | objects of another result (`let $C$ be as in Lemma~\ref{…}`) |
+
+The held-out half, sorted the same way only to compare, ranks them alike: words first (168 and
+15 sentences), then another wording (89), notation (36), letters of the running text (21), a
+display between words (20), list headers (19).
+
+What this means for the next waves, by gain for an article as it is:
+
+1. **The article's own terms.** 63 sentences in 7 articles use a word that the article defines
+   with `\emph` or `is called`, where the definition is not read. Such a word could be a notion
+   without meaning (as `notions` and `DefinedTerms` make one), so that the statements that use
+   it are read, and the report lists it as not defined. This is general and needs no field.
+2. **Hypotheses by name.** 59 sentences in 6 articles: `Under Assumptions 1--6`,
+   `Throughout this paper`. An assumption environment of the article read as a named
+   hypothesis, which a statement cites.
+3. **Letters of the running text.** 53 sentences in 9 articles (21 in the held-out half): the
+   symbol was introduced in a sentence of the running text that is not read. This needs the
+   running text read, not a construction of statements.
+4. **Terms of the subject** (137 sentences): fields of the vocabulary, one subject at a time.
+   The cheapest are those of several articles; most of these words occur in one article only.
+5. **Cheap fixes of form:** item labels before the sentence (12), a display between words (32),
+   list headers such as `The following statements hold.` (21).
+
+The scripts are not in the repository (a copy is kept outside it with the articles): they replace each formula of a prose sentence by role,
+check the result, and sort the outcome by the reason. `scripts/prose_gaps.py` could have them
+as a command (`obstacles`).
+
+### What stops an article after rephrasing (2026-12-11)
+
+What matters most is what no edit fixes. So the result sentences of the 9 development
+articles were rewritten as a careful author would: the same hypotheses and conclusions, in
+the documented forms, with conventions, definitions, fields and `notions` as preliminaries.
+Each sentence that still did not compile, or compiled only through a notion without meaning,
+was sorted by what Leanify would have to gain. (Five agents did the rewriting, three
+attempts at most for a sentence. One of them replaced `\mathbb{Z}_q` by an opaque quantity
+and complex variables by real ones; its 16 sentences that compile through notions say less
+than the article.)
+
+| | Sentences | Share |
+| ---: | ---: | --- |
+| compiled, with their meaning | 38 | 7% |
+| compiled only through notions without meaning | 94 | 17% |
+| failed: vocabulary that no field has | 285 | 51% |
+| failed: a construction | 75 | 13% |
+| failed: notation | 66 | 12% |
+| failed: a defect of the checker | 6 | 1% |
+
+Of 564 result sentences, 7 (1 percent) compiled before, and 38 (7 percent) compile with their meaning
+after. Most of what is left is not wording:
+
+1. **Misreadings: first, although few.** Rewritten sentences that compile with a reading the
+   text does not have. Reproduced with the present checker (and with the one before wave 1):
+   * the binder and condition of `For every $y\ge0$ with $h(y)=1$, …` stay hypotheses of the
+     later sentences of the result (`Moreover, $h(2)>0$.` reads `∀y≥0, h(y)=1 ⇒ 0<h(2)`);
+     with `such that` too, not without a condition (three articles);
+   * a `Suppose that …` of the result is dropped before `Then for all $S\ge0$ and $I>0$ with
+     $h(I)=0$, we have $S\ge0$.` and before `For every continuous function $g$ with
+     $g(x)=f(x)$ for all $x$, …`;
+   * `$f(0)=2$ and $f(i)=1$ for every integer $i$ with $2\le i\le n$` after `if and only if`:
+     the `for every` covers both conjuncts, so the condition holds for an empty range;
+   * `$a>0$ if and only if $b>0$, $c>0$, and $d>0$` reads `(0<a ⇔ 0<b)`, `∀x, 0<x`, `∀x, 0<x`;
+   * with `$c$ denotes a positive constant that depends only on $\Delta$`, the statement
+     `Let $x$ be real with $x\le\Delta$. Then $cx\le1$.` reads as one about every function
+     bounded by `c`;
+   * `$f:[A,B]\to\mathbb{R}$ twice continuously differentiable` is read as `C²` on all of
+     `ℝ`.
+2. **Vocabulary: half of all sentences, and most of the opaque ones.** Almost every term is of
+   one article: p-adic orders and overorders, L-functions of elliptic curves, Glauber
+   dynamics, point processes, Paley–Wiener spaces. Fields that several articles need:
+   * calculus on `ℝⁿ`: maps of class `C^k`, partial derivatives, Jacobian blocks, coordinate
+     blocks `(x_i)_{i\in I}`, integrals over a vector variable (three articles);
+   * measures beyond probability on `[0,1]`: Radon measures, random measures, Haar measure,
+     maps into `[0,\infty]` and their measurability (three articles);
+   * autonomous ODE systems on `ℝⁿ`: solutions, invariance, equilibria, stability (one
+     article, 39 sentences).
+3. **Constructions.** 22 of the 75 are not claims: open questions, imperatives (`Determine
+   …`), commentary inside a statement. They should be reported as such, not as gaps. The
+   rest: hypotheses by reference (`Keep the notation of Proposition X`, `as in Lemma X`: 10
+   in four articles), formal power series and their coefficients (12, one article), a list
+   announced by a sentence (`There are three mutually exclusive cases:`, `The following
+   statements hold.`: 5).
+4. **Notation.** 46 of the 66 are the algebraic notation of one article (`\mathbb F_q`,
+   reductions `\bar x`, `\mathbb{Z}_q/q^r`, spans, `\mathbb P^1`), which is vocabulary as
+   well. The rest: sums over chains `n_1\ge\dots\ge n_r` of variable length, the extended
+   line `[-\infty,\infty]\setminus\{0\}`, coordinate blocks.
+5. **Defects met on the way** (each sent sentences to a detour, not to failure): a
+   standing `d` that occurs only inside a notation is not defined; `We write $a_n$ for …`
+   blocks later `a(n,m)`; `|\cC_n|` matches `|\cC_{n,K}|`; two `We write` with one head
+   depend on their order; a second `\label` blocks `Let`; `Let $c\neq0$ be an integer.` is
+   not read; `If $r>1$` after `Set $r\coloneqq…$` is refused; three conditions joined by
+   `and` after `such that` fail where two work; `Gorenstein ring` is reported as
+   `gorenstein group`.
+
+So the next waves, for what remains after rephrasing: the misreadings first (each is a
+wrong certificate waiting to happen), then the non-claims recognized as such, then the
+fields of calculus on `ℝⁿ` and of measures. The rewritten articles and one
+`<id>.residual.json` per article lie with the downloaded articles, outside the repository.
+
+### Wave 5: citations inside statements (decide first)
+
+A citation in a statement can mean two things, and the maintainer decides which:
+
+* `\cite` in a result: the result is quoted, an axiom that the certificate prints (rule 15);
+  or the `\cite` is attribution only, with no meaning.
+* `by Lemma~\ref{…}` inside a statement: the citation of its proof, as in a step.
+
+## Related work
+
+* **Definitions that are used at a concrete instance.** This is on the branch
+  `claude/hopeful-wescoff-ebdea9`, as of 2026-12-10. It covers four cases:
+  * a notion defined for a general $n$ or $X$, used at $\mathbb{R}^9$ or $\mathbb{R}$
+    (`$n$ is not bound here`);
+  * `there is $r$ with … such that … for all …` inside a definition;
+  * subsets of $\mathbb{R}^n$ under the field `vectors`;
+  * a definition that joins a formula and a `for all … we have …` clause (finding 61).
+
+  This is what a rewrite with a preliminaries section needs. Without it, the general
+  definitions are read, but a theorem about a concrete case cannot use them.
+* **Warnings.** They say "docs/writing.md lists the forms it reads" too often. Improving
+  them comes later; Wave 0 makes a start.
+
+## Commands
+
+```
+python scripts/arxiv_survey.py fetch DIR --n 20 --categories math.CA,math.CO
+python scripts/prose_gaps.py collect DIR                 # one JSON of sentences per article
+python scripts/prose_gaps.py stats DIR                   # outcomes and the table above
+python scripts/prose_gaps.py collect DIR2                # a copy of DIR, after a change of the checker
+python scripts/prose_gaps.py diff DIR DIR2 --show        # what moved: prose -> failed -> compiled
+python scripts/prose_gaps.py probe scripts/prose_cases.txt   # the 62 probe theorems
+```
+
+After a wave, add the probe sentences that it reads to `scripts/prose_cases.txt`, and record
+the counts of `stats` and `diff` for the held-out articles in this file.

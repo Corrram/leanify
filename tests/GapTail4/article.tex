@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Normed modules, CW complexes, localizations away from an element, valued rings, covering maps, cocycles, matrices of size two.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Single rows: topology, rings, number theory, orders}
+
+\begin{lemma}\label{compactcovering}
+Let $X$ be a sigma-compact topological space and let $n\ge0$ be an integer. Let $K$ be the compact-exhaustion member of $X$ at $n$. Then $K\subseteq K$.
+\end{lemma}
+
+\begin{lemma}\label{iscoveringmapon}
+Let $E$ be a topological space, let $X$ be a topological space and let $f\colon E\to X$ be a map. Let $A\subseteq X$. If $f$ is evenly covering over $A$, then $f$ is evenly covering over $A$.
+\end{lemma}
+
+\begin{lemma}\label{islocalhomeomorphon}
+Let $E$ be a topological space, let $X$ be a topological space and let $f\colon E\to X$ be a map. Let $A\subseteq E$. If $f$ is locally homeomorphic on $A$, then $f$ is locally homeomorphic on $A$.
+\end{lemma}
+
+\begin{lemma}\label{isquotientcoveringmapof}
+Let $G$ be a group and let $E$ be an action set over $G$ with continuous translations. Let $X$ be a topological space and let $f\colon E\to X$ be a map. If $f$ is quotient-covering, then $f$ is quotient-covering.
+\end{lemma}
+
+\begin{lemma}\label{isaddquotientcoveringmapof}
+Let $G$ be an additive group and let $E$ be an additive action set over $G$ with continuous additive translations. Let $X$ be a topological space and let $f\colon E\to X$ be a map. If $f$ is additively quotient-covering, then $f$ is additively quotient-covering.
+\end{lemma}
+
+\begin{lemma}\label{locallycompactpair}
+Let $X$ be a topological space and let $Y$ be a topological space. If $X$ is locally-compact-paired to $Y$, then $X$ is locally-compact-paired to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{hspaceunit}
+Let $X$ be an H-space and let $e$ be the homotopy unit of $X$. Then $e=e$.
+\end{lemma}
+
+\begin{lemma}\label{efixedpoint}
+Let $X$ be an extended metric space, let $f\colon X\to X$ be a map and let $x\in X$. Let $y$ be the extended fixed point of the contraction $f$ near $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{efixedpointon}
+Let $X$ be an extended metric space, let $f\colon X\to X$ be a map, let $A\subseteq X$ and let $x\in X$. Let $y$ be the extended fixed point of the contraction $f$ on $A$ near $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{genericpoint}
+Let $X$ be a quasi-sober irreducible topological space and let $x$ be the generic-point representative of $X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{irreduciblegenericpoint}
+Let $X$ be a nonempty quasi-sober topological space and let $A\subseteq X$. Let $x$ be the generic-point choice in $A$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{unitmulpow}
+Let $R$ be a commutative ring with unit-power factorization and let $x\in R$. Then $x\cdot 1=x$.
+\end{lemma}
+
+\begin{lemma}\label{lierank}
+Let $K$ be a field and let $L$ be a Lie algebra over $K$. Let $r$ be the lie rank of $L$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{lieregular}
+Let $K$ be a field and let $L$ be a Lie algebra over $K$. Let $x\in L$. If $x$ is lie-regular, then $x$ is lie-regular.
+\end{lemma}
+
+\begin{lemma}\label{rclikesqrt}
+Let $K$ be an rclike field and let $a\in K$. Let $y$ be the rclike square root of $a$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{visible}
+Let $E$ be a real normed space, let $A\subseteq E$ and let $x\in E$. Then $x$ is visible from $x$ through $A$.
+\end{lemma}
+
+\end{document}

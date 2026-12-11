@@ -397,6 +397,57 @@ def entriesAfter (G H : Generic) : Generic :=
 
 end Generic
 
+/-- Values by numbers (of constants), by the binary digits of the number. In the kernel's
+audit a lookup in a list of pairs costs as many steps as the pairs before it, and a list
+written as a function of each number (`(List.range n).map f`) as many as `f` costs for every
+number; here a lookup costs as many steps as the number has binary digits. Each step of the
+audit evaluates the vocabulary again, so the lists that it has for every constant are built
+from such a tree (`toList`). -/
+inductive NatTree (α : Type) where
+  | leaf
+  | node (here : Option α) (even odd : NatTree α)
+
+namespace NatTree
+
+variable {α : Type}
+
+/-- The tree with the value `v` at `i`, unless it has one there already (as `List.lookup` and
+`List.find?` find the first pair). `fuel`, at least the number of binary digits of `i` (the
+callers give `i + 1`), bounds the recursion. -/
+def insert : Nat → NatTree α → Nat → α → NatTree α
+  | 0, t, _, _ => t
+  | fuel + 1, t, i, v =>
+    let (h, e, o) := match t with
+      | .leaf => ((none : Option α), NatTree.leaf, NatTree.leaf)
+      | .node h e o => (h, e, o)
+    if Nat.beq i 0 then .node (match h with | some x => some x | none => some v) e o
+    else if Nat.beq (i % 2) 0 then .node h (insert fuel e (i / 2) v) o
+    else .node h e (insert fuel o (i / 2) v)
+
+/-- The value at `i` (`fuel` as in `insert`). -/
+def find? : Nat → NatTree α → Nat → Option α
+  | 0, _, _ => none
+  | _ + 1, .leaf, _ => none
+  | fuel + 1, .node h e o, i =>
+    if Nat.beq i 0 then h
+    else if Nat.beq (i % 2) 0 then find? fuel e (i / 2) else find? fuel o (i / 2)
+
+/-- The tree of the pairs `l`: `(ofList l).find? (i + 1) i = l.lookup i`. -/
+def ofList (l : List (Nat × α)) : NatTree α :=
+  l.foldl (fun t (e : Nat × α) => insert (e.1 + 1) t e.1 e.2) .leaf
+
+/-- The values at `0`, …, `n - 1`, with `d` where the tree has none:
+`(ofList l).toList n d = (List.range n).map fun i => ((l.find? (·.1 == i)).map (·.2)).getD d`. -/
+def toList (t : NatTree α) (n : Nat) (d : α) : List α :=
+  (List.range n).map fun i => (t.find? (i + 1) i).getD d
+
+end NatTree
+
+/-- The classes that the constants of a vocabulary need (`Vocab.constNeeds`), by the binary
+digits of the constant's number: the lookup that `Vocab.instancesFor` makes for every constant
+of every entry that it reads at a type. -/
+abbrev NeedsTree := NatTree (List Ty)
+
 structure Vocab where
   /-- Names of the base types (for readings). -/
   types : List Codes := []
@@ -444,6 +495,10 @@ structure Vocab where
   inclusion of a domain whose set a constant of the role `carrier` says to carry the
   structure (a homomorphism, of a subgroup), and of the two projections of a product;
   `product structure`, said of two projections, of those of a product (its topology).
+  `tensor`: the statement that a type is the tensor product of two modules over a commutative
+  ring (`$M\otimes_R N$`, at `[T, R, M, N]`), whose last class is the class of such types;
+  `tmul`: the pure tensor `m ⊗ n` of two elements; `tensor map`: the tensor product `f ⊗ g` of two
+  linear maps (at `[X, Y, R, M, N, M', N']`, `X` of `M` and `N`, `Y` of `M'` and `N'`).
   Empty for the other constants. -/
   constIncl : List Codes := []
   /-- The Lean meaning of each base type: the name of the type and of an element of it
@@ -713,29 +768,72 @@ def needsOf (V : Vocab) (t : Tm) : List Ty :=
   -- (and those of the article's definitions that it takes at other types)
   t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
 
+/-- `constNeeds` as a tree (`NeedsTree`), for the functions that look up the constants of many
+entries. -/
+def needsTree (V : Vocab) : NeedsTree := NatTree.ofList V.constNeeds
+
+/-- `needsOf`, with the classes of the constants looked up in `nt`, the tree `V.needsTree`. -/
+def needsIn (V : Vocab) (nt : NeedsTree) (t : Tm) : List Ty :=
+  (t.constsAt.flatMap fun (i, tys) => ((NatTree.find? (i + 1) nt i).getD []).map (Ty.instPars tys)) ++
+  t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
+
+/-- Whether the class is a property (`TyCon.prop`: `Finite`, `IsDomain`), which a binder
+states of a type, and not a structure that the type is bound with. -/
+def isPropClass (V : Vocab) (c : Ty) : Bool :=
+  (c.conApp.map (·.1)).any fun j => ((V.tycons[j]?).map (·.prop)).getD false
+
+/-- The properties that a term needs where it is stated (`needsOf`) and that the classes
+`have_` do not give: those that the sentence must state of its types. -/
+def propsMissing (V : Vocab) (have_ : List Ty) (t : Tm) : List Ty :=
+  (V.needsOf t).filter fun c => V.isPropClass c && !V.givesClass have_ c
+
+/-- The classes that the type constructors of one argument in the type need at their
+argument, where that argument is one of the types `ts`, and that `fits` does not find: the
+measures on `X` (`MeasureTheory.Measure X`) need a measurable space `X`, the Grothendieck
+topologies on `C` a category `C`. -/
+def tyNeedsMissing (V : Vocab) (ts : List Ty) (fits : Ty → Bool) : Ty → List Ty
+  | .tapp f a =>
+    (match f with
+     | .tcon c =>
+       if ts.contains a then
+         ((V.tycons[c]?).map fun tc =>
+           if tc.args.isEmpty then (tc.needs.map fun n => Ty.tapp (.tcon n) a).filter (!fits ·) else []).getD []
+       else []
+     | _ => []) ++ tyNeedsMissing V ts fits f ++ tyNeedsMissing V ts fits a
+  | .fn a b => tyNeedsMissing V ts fits a ++ tyNeedsMissing V ts fits b
+  | _ => []
+
 /-- The vocabulary with its entries written for the types `ts` read at these types, whose
 structures are `cls`: each entry with as many type parameters (the last of them occurs in
-it) whose constants find the classes they need. They follow the other entries, as entries
-of these types. -/
+it) whose constants find the classes they need, and whose types find the classes that their
+constructors need (`tyNeedsMissing`). They follow the other entries, as entries of these types. -/
 def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
+  -- (the classes of the constants, looked up in a tree: `needsTree`)
+  let nt := V.needsTree
+  let cn (i : Nat) : List Ty := (NatTree.find? (i + 1) nt i).getD []
   let top := ts.length - 1
   -- (an entry of fewer parameters is read at each type alone, not once more with every other)
   let uses (tys : List Ty) (tms : List Tm) : Bool :=
     tys.any (Ty.hasParAt top) || tms.any (Tm.anyTy (Ty.hasParAt top))
   let it : Ty → Ty := Ty.instPars ts
   let im : Tm → Tm := Tm.instPars ts
+  -- (a structure that a constant needs is one that the types were bound with; a property
+  -- that it needs is stated by a binder or a hypothesis of the sentence, and is asked where
+  -- the claim is made, `Elab.addClaim`)
+  let fits (c : Ty) : Bool := V.givesClass cls c || V.isPropClass c
   let ok (tys : List Ty) (tms : List Tm) : Bool :=
     uses tys tms && !tys.any (fun t => (it t).hasPar) && !tms.any (fun t => (im t).anyTy Ty.hasPar) &&
-      tms.all fun t => (V.needsOf (im t)).all (V.givesClass cls)
+      tys.all (fun t => (V.tyNeedsMissing ts fits (it t)).isEmpty) &&
+      tms.all fun t => (V.needsIn nt (im t)).all fits
   let needsConst (i : Nat) : Bool :=
-    ((V.constNeeds.lookup i).getD []).all fun c => V.givesClass cls (c.instPars ts)
+    (cn i).all fun c => fits (c.instPars ts)
   -- (a method is of the types of its constant and of the classes that the constant needs:
   -- the scalar multiple of a module is notation on the module, and its constant is of the
   -- module and the ring of the scalars; the dimension is of the module, over that ring)
   let okMethod (m : Method) : Bool :=
-    (uses ([m.ty, V.consts.getD m.const .prop] ++ (V.constNeeds.lookup m.const).getD []) (m.dom.map ([·]) |>.getD [])) &&
+    (uses ([m.ty, V.consts.getD m.const .prop] ++ cn m.const) (m.dom.map ([·]) |>.getD [])) &&
     !(it m.ty).hasPar && !(it (V.consts.getD m.const .prop)).hasPar &&
-    (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsOf (im t)).all (V.givesClass cls)) &&
+    (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsIn nt (im t)).all fits) &&
     needsConst m.const
   let G := V.generic
   let methods := G.methods.filter okMethod
@@ -774,20 +872,22 @@ def pairEntries (cs : List Nat) (G : Generic) : Generic :=
 type `n` that a sentence binds with each type bound before it (`classes`: of every type).
 A pair is read only where its second type has the classes that a constructor asks of its
 argument (`TyCon.argNeeds`: the index type of a matrix is a finite type), so that the
-vocabulary does not grow with every pair of types of an article. -/
+vocabulary does not grow with every pair of types of an article. Each constructor's entries
+are read at the pairs that fit it, not at the pairs that fit another (a disjoint union `X ⊕ Y`
+asks nothing of its types, a matrix a finite index type). -/
 def pairsAt (V : Vocab) (classes : List (List Ty)) (n : Nat) : Vocab :=
   let ps := V.tycons.zipIdx.filter (·.1.pairs)
-  let cs := ps.map (·.2)
-  if cs.isEmpty then V else
+  if ps.isEmpty then V else
   let G := V.generic
-  let P := pairEntries cs G
   let has (k c : Nat) : Bool := (classes.getD k []).any fun t => (t.conApp.map (·.1)) == some c
-  let fits (k : Nat) : Bool := ps.any fun (tc, _) => tc.argNeeds.all (has k)
   let W := (List.range n).foldl (fun (W : Vocab) m =>
-    let W := if fits n then
-      ({ W with generic := P }).instancesFor [.tvar m, .tvar n] (classes.getD m [] ++ classes.getD n []) else W
-    if fits m then
-      ({ W with generic := P }).instancesFor [.tvar n, .tvar m] (classes.getD n [] ++ classes.getD m []) else W) V
+    ps.foldl (fun (W : Vocab) (tc, c) =>
+      let P := pairEntries [c] G
+      let fits (k : Nat) : Bool := tc.argNeeds.all (has k)
+      let W := if fits n then
+        ({ W with generic := P }).instancesFor [.tvar m, .tvar n] (classes.getD m [] ++ classes.getD n []) else W
+      if fits m then
+        ({ W with generic := P }).instancesFor [.tvar n, .tvar m] (classes.getD n [] ++ classes.getD m []) else W) W) V
   { W with generic := G }
 
 /-- The entries written for one type, read at the type `ty` whose structures are `cls` (a
@@ -800,6 +900,111 @@ so far, in their order); of another type, its own (`tyClasses`). -/
 def classesAt (V : Vocab) (classes : List (List Ty)) : Ty → List Ty
   | .tvar m => classes.getD m []
   | u => ((V.tyClasses.find? fun e => e.1 == u).map (·.2)).getD []
+
+/-- `V` without its entries and with the generic entries `P`: the place where the instances
+of `P` are collected (`instancesFor` only appends, and looks at the classes and constants of
+the vocabulary, not at its entries), so that many instancings copy the entries of `V` once
+and not at every one (`withInstancesOf`). -/
+def emptiedFor (V : Vocab) (P : Generic) : Vocab :=
+  { V with adjectives := [], nouns := [], mods := [], notions := [], methods := [], methodTys := [],
+           symbols := [], generic := P }
+
+/-- `V` followed by the entries collected in `D` (`emptiedFor`). -/
+def withInstancesOf (V D : Vocab) : Vocab :=
+  { V with
+    adjectives := V.adjectives ++ D.adjectives
+    nouns := V.nouns ++ D.nouns
+    mods := V.mods ++ D.mods
+    notions := V.notions ++ D.notions
+    methods := V.methods ++ D.methods
+    methodTys := V.methodTys ++ D.methodTys
+    symbols := V.symbols ++ D.symbols }
+
+/-- The entries about types built from two types (`TyCon.pairs`: matrices) that name a map and
+are written for three types, read for a map from `a` to `b` with each of the types `ks` as the
+third: `[a, c, b]` (a map of the coefficients of a matrix indexed by `c` into another ring,
+`Matrix.map`) and `[c, b, a]` (a map of another index set into the one of a matrix over `c`,
+`Matrix.submatrix`). Only the entries about such types, as `pairsAt`, and each where its
+constants find their classes. -/
+def pairMapsAt (V : Vocab) (classes : List (List Ty)) (a b : Ty) (ks : List Nat) : Vocab :=
+  let cs := (V.tycons.zipIdx.filter (·.1.pairs)).map (·.2)
+  if cs.isEmpty then V else
+  let G := V.generic
+  let P := pairEntries cs G
+  let D := ks.foldl (fun (D : Vocab) k =>
+    let c : Ty := .tvar k
+    if c == a || c == b then D else
+    let cl := V.classesAt classes a ++ V.classesAt classes b ++ classes.getD k []
+    (D.instancesFor [a, c, b] cl).instancesFor [c, b, a] cl) (V.emptiedFor P)
+  V.withInstancesOf D
+
+/-- The entries of `G` written for four types (`par 3` occurs in them). -/
+def fourEntries (G : Generic) : Generic :=
+  let h : Ty → Bool := Ty.hasParAt 3
+  { nouns := G.nouns.filter fun n => h n.ty || n.pred.anyTy h
+    mods := G.mods.filter fun m => h m.ty || m.pred.anyTy h
+    adjectives := G.adjectives.filter fun a => h a.ty || a.pred.anyTy h
+    notions := G.notions.filter fun n => h n.ty || n.value.anyTy h }
+
+/-- The entries written for four types, read at each of the quadruples `qs` of types (two
+maps between four types, `$f\colon X\to Y$` and `$g\colon Z\to W$`, at `[X, Y, Z, W]`; two maps
+from one type into two modules over the same scalars, at `[I, M, N, R]`). Only the entries in
+which `par 3` occurs are looked at, each where its constants find their classes, so that a
+vocabulary without such entries is as it was. -/
+def foursAt (V : Vocab) (classes : List (List Ty)) (qs : List (List Ty)) : Vocab :=
+  if qs.isEmpty then V else
+  let G := V.generic
+  let P := fourEntries G
+  if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then V else
+  let D := qs.foldl (fun (D : Vocab) q =>
+    D.instancesFor q (q.flatMap (V.classesAt classes))) (V.emptiedFor P)
+  V.withInstancesOf D
+
+/-- The entries of `G` written for four types (`fourEntries`) about the product of two of
+them: those one of whose constants needs the class `pc` of the product at the types `par 1`,
+`par 2` and `par 0` (the class of the projections, `Pairs (par 1) (par 2) (par 0)`). -/
+def productFourEntries (V : Vocab) (pc : Ty) (G : Generic) : Generic :=
+  let F := fourEntries G
+  let nt := V.needsTree
+  let about (t : Tm) : Bool := (V.needsIn nt t).contains pc
+  { nouns := F.nouns.filter fun n => about n.pred
+    mods := F.mods.filter fun m => about m.pred
+    adjectives := F.adjectives.filter fun a => about a.pred
+    notions := F.notions.filter fun n => about n.value }
+
+/-- The entries of four types about a product (`productFourEntries`), read at each of the
+quadruples `qs` (`[p, a, b, s]`: the product `p` of `a` and `b`, and another type `s`), each
+where its constants find their classes. A vocabulary without such entries is as it was. -/
+def productFoursAt (V : Vocab) (classes : List (List Ty)) (pc : Ty) (qs : List (List Ty)) : Vocab :=
+  if qs.isEmpty then V else
+  let P := V.productFourEntries pc V.generic
+  if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then V else
+  let D := qs.foldl (fun (D : Vocab) q =>
+    D.instancesFor q (q.flatMap (V.classesAt classes))) (V.emptiedFor P)
+  V.withInstancesOf D
+
+/-- The entries of `G` about tensor products: those one of whose constants needs the class `tc`
+of the tensor products (`Leanify.Types.MNTensorOf R M N T`), at any of its types. -/
+def tensorEntries (V : Vocab) (tc : Nat) (G : Generic) : Generic :=
+  let nt := V.needsTree
+  let about (t : Tm) : Bool := (V.needsIn nt t).any fun c => (c.conApp.map (·.1)) == some tc
+  { nouns := G.nouns.filter fun n => about n.pred || (n.arg.any fun a => about a.2.2) || (n.arg2.any fun a => about a.2.2)
+    mods := G.mods.filter fun m => about m.pred
+    adjectives := G.adjectives.filter fun a => about a.pred
+    notions := G.notions.filter fun n => about n.value }
+
+/-- The entries about tensor products (`tensorEntries`), read at each of the tuples `qs` of types
+(`Elab.ensureTensorEntries`: a tensor product, its ring and its factors, and another tensor
+product with its factors), each where its constants find their classes. An entry is read at the
+tuples of as many types as it has parameters (`instancesFor`). A vocabulary without such entries
+is as it was. -/
+def tensorsAt (V : Vocab) (classes : List (List Ty)) (tc : Nat) (qs : List (List Ty)) : Vocab :=
+  if qs.isEmpty then V else
+  let P := V.tensorEntries tc V.generic
+  if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then V else
+  let D := qs.foldl (fun (D : Vocab) q =>
+    D.instancesFor q (q.flatMap (V.classesAt classes))) (V.emptiedFor P)
+  V.withInstancesOf D
 
 /-- The entries written for two types, read for the maps from `a` to `b`. -/
 def withMaps (V : Vocab) (classes : List (List Ty)) (a b : Ty) : Vocab :=
@@ -1157,6 +1362,10 @@ def phraseOf (s : String) : Except String Phrase := do
     | 0, _, _ => throw "phrase too long"
     | _ + 1, [], acc => pure acc.reverse
     | f + 1, t :: ts, acc =>
+      -- (`non-unital`: one word, `nonunital`, as the reader writes the sentence, `Lex.nonJoin`)
+      match Lex.nonJoin (t :: ts) with
+      | some (w, rest) => go f rest (.w w :: acc)
+      | none =>
       match t.tok with
       | .word w => go f ts (.w (w.map fun x => if 65 ≤ x && x ≤ 90 then x + 32 else x) :: acc)
       | .mopen =>

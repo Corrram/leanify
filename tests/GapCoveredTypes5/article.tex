@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations that the ledger had skipped as said in other words: each claim uses the existing phrase.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skipped rows that existing phrases say}
+
+\begin{lemma}\label{succordersucc}
+Let $X$ be a successor order and let $a\in X$. Then the successor of $a$ is at least $a$.
+\end{lemma}
+
+\begin{lemma}\label{addactionistrivialblock}
+Let $G$ be an additive group, let $X$ be an additive action set over $G$ and let $B\subseteq X$. If $B$ is a trivial block, then $B$ is a trivial block.
+\end{lemma}
+
+\begin{lemma}\label{gradeordergrade}
+Let $O$ be a preordered set and let $X$ be a graded order over $O$. Let $a\in X$ and let $s$ be the grade of $a$. Then $s=s$.
+\end{lemma}
+
+\begin{lemma}\label{latticebicartsq}
+Let $L$ be a lattice and let $a,b,c,d\in L$. If $b\vee c=d$ and $b\wedge c=a$, then $b\vee c=d$.
+\end{lemma}
+
+\begin{lemma}\label{predorderpred}
+Let $X$ be a predecessor order and let $a\in X$. Then the predecessor of $a$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{botset}
+Let $X$ be a linearly ordered set and let $a\in X$. If $a$ is a bottom element of $X$, then $a$ is a bottom element of $X$.
+\end{lemma}
+
+\begin{lemma}\label{funonfinitemap}
+Let $X$ and $Y$ be finite sets, let $f\colon X\to Y$ and $g\colon X\to\mathbb{R}$ be maps and let $y\in Y$. Then $\sum_{x\in X,\ f(x)=y}g(x)=\sum_{x\in X,\ f(x)=y}g(x)$.
+\end{lemma}
+
+\begin{lemma}\label{beattyseq}
+Let $r$ be a real number and let $k$ be an integer. Then $\lfloor kr\rfloor=\lfloor kr\rfloor$.
+\end{lemma}
+
+\begin{lemma}\label{semilatticesupsup}
+Let $L$ be a lattice and let $a,b\in L$. Then $a\vee b=b\vee a$.
+\end{lemma}
+
+\begin{lemma}\label{beattyseqx}
+Let $r$ be a real number and let $k$ be an integer. Then $\lceil kr\rceil-1=\lceil kr\rceil-1$.
+\end{lemma}
+
+\begin{lemma}\label{semilatticeinfinf}
+Let $L$ be a lattice and let $a,b\in L$. Then $a\wedge b=b\wedge a$.
+\end{lemma}
+
+\begin{lemma}\label{matrixisselfadjoint}
+Let $R$ be a commutative ring, let $I$ be a finite index set, let $A$ be a square matrix over $R$ indexed by $I$ and let $J$ be a square matrix over $R$ indexed by $I$. If $A$ is adjoint to $A$ with respect to $J$ and $J$, then $A$ is adjoint to $A$ with respect to $J$ and $J$.
+\end{lemma}
+
+\begin{lemma}\label{matrixcramermap}
+Let $R$ be a commutative ring, let $I$ be a finite index set and let $A$ be a square matrix over $R$ indexed by $I$. Let $j\in I$ and let $v\colon I\to R$ be a map. Then the determinant of the matrix obtained from $A$ by replacing column $j$ with $v$ equals the determinant of the matrix obtained from $A$ by replacing column $j$ with $v$.
+\end{lemma}
+
+\begin{lemma}\label{binomialringmultichoose}
+Let $R$ be a binomial ring, let $r\in R$ and let $n\ge0$ be an integer. Let $s$ be the multichoose of $r$ and $n$. Then $s=s$.
+\end{lemma}
+
+\begin{lemma}\label{locallyfiniteorderfinseticc}
+Let $X$ be a locally finite order and let $a,b\in X$. Then $[a,b]$ is finite.
+\end{lemma}
+
+\end{document}

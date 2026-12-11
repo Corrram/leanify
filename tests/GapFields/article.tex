@@ -1,0 +1,132 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment D, round 2: more classes of rings, algebras, extensions and modules, and numbers of a number field
+% (discriminant, unit rank, places, regulator, roots of unity, class number, house).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rings, extensions, modules and number fields}
+
+\begin{lemma}\label{binomial}
+Let $R$ be a binomial ring and let $a\in R$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{cm}
+Let $K$ be a CM field and let $a\in K$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{preval}
+Let $R$ be a prevaluation ring and let $a,b\in R$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{abelianext}
+Let $K$ be a field, let $L$ be an abelian extension of $K$ and let $a,b\in L$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{stdsmooth}
+Let $R$ be a commutative ring, let $A$ be a standard smooth commutative algebra over $R$ and let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{stdetale}
+Let $R$ be a commutative ring, let $A$ be a standard étale commutative algebra over $R$ and let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{goingup}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ with going up and let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{goingdown}
+Let $R$ be a commutative ring, let $A$ be a commutative algebra over $R$ with going down and let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{geomred}
+Let $K$ be a field, let $A$ be a geometrically reduced algebra over $K$ and let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{fintrdeg}
+Let $K$ be a field, let $L$ be an extension of $K$ of finite transcendence degree and let $a\in L$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{unraminf}
+Let $K$ be a number field, let $L$ be an extension of $K$ unramified at the infinite places and let $a\in L$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{finlength}
+Let $R$ be a ring, let $M$ be a module of finite length over $R$ and let $x\in M$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{isotypic}
+Let $R$ be a ring, let $M$ be an isotypic module over $R$ and let $x\in M$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{lasker}
+Let $R$ be a commutative ring, let $M$ be a Lasker module over $R$ and let $x\in M$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{principal}
+Let $R$ be a ring, let $M$ be a principal module over $R$ and let $x\in M$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{differential}
+Let $R$ be a differential ring and let $a\in R$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{krullfin}
+Let $R$ be a commutative ring of finite Krull dimension and let $a\in R$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{krullle}
+Let $R$ be a commutative ring of Krull dimension at most $1$ and let $a\in R$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{wfdvd}
+Let $R$ be a commutative ring with well-founded divisibility and let $a\in R$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{conjroot}
+Let $K$ be a field, let $L$ be an extension of $K$ and let $x\in L$. Then $x$ is conjugate to $x$ over $K$.
+\end{lemma}
+
+\begin{lemma}\label{almostint}
+Let $R$ be a commutative ring, let $K$ be a fraction field of $R$ and let $x\in K$. If $x$ is integral over $R$, then $x$ is almost integral over $R$.
+\end{lemma}
+
+\begin{lemma}\label{unitrank}
+Let $K$ be a number field. Then the unit rank of $K$ equals the number of real places of $K$ plus the number of complex places of $K$ minus $1$.
+\end{lemma}
+
+\begin{lemma}\label{regulator}
+Let $K$ be a number field. Then the regulator of $K$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{rootsunity}
+Let $K$ be a number field. Then the number of roots of unity of $K$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{classnumber}
+Let $K$ be a number field. Then the class number of $K$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{house}
+Let $K$ be a number field and let $a\in K$. Then the house of $a$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{discr}
+Let $K$ be a number field. Then the discriminant of $K$ is nonzero.
+\end{lemma}
+
+\begin{lemma}\label{nilindex}
+Let $R$ be a ring and let $a\in R$. Then the nilpotency index of $a$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{logderiv}
+Let $K$ be a differential field. Then the logarithmic derivative of $1$ equals $0$.
+\end{lemma}
+
+\end{document}

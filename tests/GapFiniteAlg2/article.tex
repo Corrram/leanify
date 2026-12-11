@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Finite-set constructions through finite subsets, objects that Mathlib chooses from a proof, classes of three types as relations of types, vector fields and harmonic functions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite sets, objects from a proof, three types, calculus}
+
+\begin{lemma}\label{interedges}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $A\subseteq V$ be finite and let $B\subseteq V$ be finite. Let $\sim$ be the interedge relation of $G$ between $A$ and $B$. Then $A=A$.
+\end{lemma}
+
+\begin{lemma}\label{isuniform}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $\varepsilon>0$ be a real number. Let $A\subseteq V$ be finite and let $B\subseteq V$ be finite. If $G$ is uniform at $\varepsilon$ between $A$ and $B$, then $G$ is uniform at $\varepsilon$ between $A$ and $B$.
+\end{lemma}
+
+\begin{lemma}\label{nonuniformwitness}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $\varepsilon>0$ be a real number. Let $A\subseteq V$ be finite and let $B\subseteq V$ be finite. Let $W$ be the irregularity witness of $G$ at $\varepsilon$ from $A$ to $B$. Then $W\subseteq W$.
+\end{lemma}
+
+\begin{lemma}\label{relinteredges}
+Let $X$ be a set and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. Let $A\subseteq X$ be finite and let $B\subseteq Y$ be finite. Let $S$ be the bipartite interedge relation of $R$ between $A$ and $B$. Then $A=A$.
+\end{lemma}
+
+\begin{lemma}\label{reledgedensity}
+Let $X$ be a set and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. Let $A\subseteq X$ be finite and let $B\subseteq Y$ be finite. Let $d$ be the bipartite edge density of $R$ between $A$ and $B$. Then $0\le d$.
+\end{lemma}
+
+\begin{lemma}\label{bipartitebelow}
+Let $X$ be a set and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. Let $A\subseteq X$ be finite and let $B\subseteq Y$ be finite. Let $b\in Y$ and let $D$ be the bipartite lower fibre of $R$ in $A$ at $b$. Then $D\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{bipartiteabove}
+Let $X$ be a set and let $Y$ be a set. Let $R$ be a relation from $X$ to $Y$. Let $A\subseteq X$ be finite and let $B\subseteq Y$ be finite. Let $a\in X$ and let $D$ be the bipartite upper fibre of $R$ in $B$ at $a$. Then $D\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{finsetdiag}
+Let $X$ be a set and let $A\subseteq X$ be finite. Let $\sim$ be the diagonal relation of the finite set $A$. Then $A=A$.
+\end{lemma}
+
+\begin{lemma}\label{centroid}
+Let $I$ be a set and let $E$ be a real normed space. Let $p\colon I\to E$ be a map and let $A\subseteq I$ be finite. Let $c$ be the centroid of $p$ over the finite set $A$. Then $c=c$.
+\end{lemma}
+
+\begin{lemma}\label{lagrangebasis}
+Let $I$ be a set and let $K$ be a field. Let $v\colon I\to K$ be a map, let $A\subseteq I$ be finite and let $i\in I$. If the lagrange basis polynomial of $v$ over the finite set $A$ at $i$ is monic, then $i=i$.
+\end{lemma}
+
+\begin{lemma}\label{nodalweight}
+Let $I$ be a set and let $K$ be a field. Let $v\colon I\to K$ be a map, let $A\subseteq I$ be finite and let $i\in I$. Let $w$ be the nodal weight of $v$ over the finite set $A$ at $i$. Then $w=w$.
+\end{lemma}
+
+\begin{lemma}\label{isdecompon}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $f\colon X\to X$ be a map, let $A\subseteq X$ and let $S\subseteq G$ be finite. If $f$ is piecewise-translating on $A$ through $S$, then $f$ is piecewise-translating on $A$ through $S$.
+\end{lemma}
+
+\begin{lemma}\label{nontorsionweight}
+Let $R$ be a ring and let $M$ be a module over $R$. Let $I$ be a set and let $w\colon I\to M$ be a map. If $w$ is torsion-free-weighted, then $w$ is torsion-free-weighted.
+\end{lemma}
+
+\begin{lemma}\label{antidiagrelof}
+Let $M$ be an additive monoid with finite antidiagonals and let $n\in M$. Let $\sim$ be the finite antidiagonal relation of $n$. Then $n=n$.
+\end{lemma}
+
+\begin{lemma}\label{mulantidiagfinrelof}
+Let $M$ be a monoid with finite multiplicative antidiagonals and let $n\in M$. Let $\sim$ be the finite multiplicative antidiagonal relation of $n$. Then $n=n$.
+\end{lemma}
+
+\begin{lemma}\label{slope}
+Let $K$ be a field and let $E$ be a vector space over $K$. Let $f\colon K\to E$ be a map and let $a,b\in K$. Let $y$ be the difference quotient of $f$ from $a$ to $b$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{collinear}
+Let $E$ be a real normed space and let $A\subseteq E$. If $A$ is collinear, then $A$ is collinear.
+\end{lemma}
+
+\begin{lemma}\label{coplanar}
+Let $E$ be a real normed space and let $A\subseteq E$. If $A$ is coplanar, then $A$ is coplanar.
+\end{lemma}
+
+\begin{lemma}\label{spanpoints}
+Let $E$ be a real normed space and let $A\subseteq E$. Let $D$ be the affine point span of $A$. Then $D\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{asymptoticcone}
+Let $E$ be a real normed space and let $A\subseteq E$. Let $D$ be the asymptotic cone of $A$. Then $D\subseteq D$.
+\end{lemma}
+
+\begin{lemma}\label{isintegralclosure}
+Let $R$ be a commutative ring and let $A$ be a commutative ring. Let $B$ be a commutative algebra over $A$ and over $R$. If $B$ is of integral closure $A$, then $B$ is of integral closure $A$.
+\end{lemma}
+
+\begin{lemma}\label{isnormalclosure}
+Let $F$ be a field, let $K$ be a field extension of $F$ and let $L$ be a field extension of $F$. If $L$ is normal-closing over $K$, then $L$ is normal-closing over $K$.
+\end{lemma}
+
+\begin{lemma}\label{vaddcommclass}
+Let $M$ and $N$ be additive monoids and let $X$ be an additive action set over $M$ and over $N$. If $X$ is of commuting translations over $M$, then $X$ is of commuting translations over $M$.
+\end{lemma}
+
+\begin{lemma}\label{vaddassocclass}
+Let $M$ be an additive monoid and let $N$ be a translation-acted additive monoid over $M$. Let $X$ be an additive action set over $N$ and over $M$. If $X$ is of associating translations through $N$, then $X$ is of associating translations through $N$.
+\end{lemma}
+
+\end{document}

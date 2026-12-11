@@ -42,5 +42,9 @@ theorem proof14 : obligation14 := ⟨True.intro, by
   unfold claim14; intro V G; exact SimpleGraph.IsContained.refl G⟩
 theorem proof15 : obligation15 := ⟨True.intro, by
   unfold claim15; intro V G H h; exact h⟩
+theorem proof16 : obligation16 := ⟨True.intro, by
+  unfold claim16; intro R _ I _ _ G; classical exact SimpleGraph.isSymm_adjMatrix G⟩
+theorem proof17 : obligation17 := ⟨True.intro, by
+  unfold claim17; intro R _ I _ _ G; classical exact SimpleGraph.trace_adjMatrix R G⟩
 
 end GapGraphs.Proofs

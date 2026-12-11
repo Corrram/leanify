@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OZ, checkpoint 1): classes of morphisms stable under base change, cobase change, limits and colimits, pullbacks and pushouts along and against a class, normal and strong monomorphisms and epimorphisms, split and weak equalizers, weak pullbacks and kernels, van Kampen and universal colimits, equifibered transformations, biproduct projections and inclusions, and the associators, unitors and braidings of products, coproducts, biproducts, pullbacks and pushouts.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of morphisms, weak limits and canonical isomorphisms, batch OZ}
+
+\begin{lemma}\label{ozpullbacks}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f\in W$, then $f$ lies in the class of pullbacks of $W$.
+\end{lemma}
+
+\begin{lemma}\label{ozcoproducts}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f\in W$, then $f$ lies in the class of coproducts of $W$.
+\end{lemma}
+
+\begin{lemma}\label{ozdiagonal}
+Let $C$ be a category with pullbacks and let $W$ be a class of morphisms of $C$ respecting isomorphisms. Then the pullback-diagonal class of $W$ is respecting isomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{ozregepiclass}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a regular epimorphism, then $f$ lies in the class of regular epimorphisms of $C$.
+\end{lemma}
+
+\begin{lemma}\label{ozregmonoclass}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a regular monomorphism, then $f$ lies in the class of regular monomorphisms of $C$.
+\end{lemma}
+
+\begin{lemma}\label{ozuniversally}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is universally in $W$, then $f\in W$.
+\end{lemma}
+
+\begin{lemma}\label{ozclosedlimshape}
+Let $C$ and $J$ be categories, let $F\colon J\to C$ be a functor and let $A$ be a subset of $C$. If $A$ is stable under taking limits of shape $J$ and $A$ is stable under taking colimits of shape $J$, then $A$ is stable under taking limits of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{oznormalepi}
+Let $C$ be a category with zero morphisms, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a normal epimorphism, then $f$ is a regular epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{oznormalmono}
+Let $C$ be a category with zero morphisms, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a normal monomorphism, then $f$ is a regular monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozstrongmono}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a strong monomorphism, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoreflexive}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If $f$ is coreflexively paired to $g$, then $g$ is coreflexively paired to $f$.
+\end{lemma}
+
+\begin{lemma}\label{ozhasweakpb}
+Let $C$ be a category with weak pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. Then $f$ has a weak pullback with $g$.
+\end{lemma}
+
+\begin{lemma}\label{ozhasweakeq}
+Let $C$ be a category with weak equalizers, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. Then $f$ has a weak equalizer with $g$.
+\end{lemma}
+
+\begin{lemma}\label{ozhasweakker}
+Let $C$ be a category with zero morphisms with weak kernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $f$ has a weak kernel.
+\end{lemma}
+
+\begin{lemma}\label{ozpushoutadmitting}
+Let $C$ be a category with pushouts, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $f$ is pushout-admitting.
+\end{lemma}
+
+\begin{lemma}\label{ozsplitequalizer}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If $f$ has a split equalizer with $g$, then $f$ has an equalizer with $g$.
+\end{lemma}
+
+\begin{lemma}\label{ozsplitcoequalizer}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If $f$ has a split coequalizer with $g$, then $f$ has a coequalizer with $g$.
+\end{lemma}
+
+\begin{lemma}\label{ozbicartesian}
+Let $C$ be a category, let $P,X,Y,Z\in C$ and let $h\colon P\to X$, $k\colon P\to Y$, $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. If $h$ is bicartesian-forming beside $k$ over $f$ and $g$, then $h$ is pullback-forming beside $k$ over $f$ and $g$.
+\end{lemma}
+
+\end{document}

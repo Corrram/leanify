@@ -97,19 +97,48 @@ def seqLimitMT (ts : List MTok) : Option MT := do
   let j ← ts.findIdx? (· == .cmd w!"to")
   let a ← Math.parseFormula (ts.take j)
   let l ← Math.parseFormula (ts.drop (j + 1))
-  let rec idx : Nat → MT → Option Codes
+  let v ← seqIndex 12 a
+  let c ← Math.parseFormula [.cmd w!"infty"]
+  some (.app (.id w!"@tendsto") [.limit v c a, l])
+where
+  /-- The letter that is the subscript of a term (`n` of `a_n`, `1/a_n`, `f(x_n)`). -/
+  seqIndex : Nat → MT → Option Codes
     | 0, _ => none
     | k + 1, m => match m with
       | .sub _ (.id n) => some n
-      | .sup b e => idx k b <|> idx k e
-      | .add x y | .minus x y | .mul x y | .div x y | .frac x y => idx k x <|> idx k y
-      | .neg x | .abs x => idx k x
+      | .sup b e => seqIndex k b <|> seqIndex k e
+      | .add x y | .minus x y | .mul x y | .div x y | .frac x y => seqIndex k x <|> seqIndex k y
+      | .neg x | .abs x => seqIndex k x
       -- (`f(x_n)\to f(a)`, `d(x_n,a)\to0`: the term under a function)
-      | .app h xs => idx k h <|> xs.findSome? (idx k)
+      | .app h xs => seqIndex k h <|> xs.findSome? (seqIndex k)
       | _ => none
-  let v ← idx 12 a
-  let c ← Math.parseFormula [.cmd w!"infty"]
-  some (.app (.id w!"@tendsto") [.limit v c a, l])
+
+/-- `A\to L`, `A\sim B`, `A=o(B)` and `A=O(B)` (the tokens `ts`) as `v\to c` (the tokens
+`ts2`): the limit of `A` is `L`, of `A/B` is `1`, of `A/B` is `0`; and `|A|\le C|B|` near `c`
+for some `C` (the marker `@bigO`). -/
+def asLimitMT (ts ts2 : List MTok) : Option MT := do
+  let i ← ts2.findIdx? (· == .cmd w!"to")
+  let v ← match ts2.take i with
+    | [.id v] => some v
+    | [.cmd c] => if Math.greekNames.contains c then some ([92] ++ c) else none
+    | _ => none
+  let c ← Math.parseFormula (ts2.drop (i + 1))
+  let lim (e : MT) (l : MT) : MT := .chain (.limit v c e) [(.eq, l)]
+  let m ← match ts.findIdx? (· == .cmd w!"to"), ts.findIdx? (· == .cmd w!"sim") with
+    | some j, _ => do
+      let a ← Math.parseFormula (ts.take j)
+      let l ← Math.parseFormula (ts.drop (j + 1))
+      some (lim a l)
+    | none, some j => do
+      let a ← Math.parseFormula (ts.take j)
+      let b ← Math.parseFormula (ts.drop (j + 1))
+      some (lim (.frac a b) (.num 1))
+    | none, none => do
+      match ← Math.parseFormula ts with
+      | .chain a [(.eq, .app (.id [111]) [b])] => some (lim (.frac a b) (.num 0))
+      | .chain a [(.eq, .app (.id [79]) [b])] => some (.app (.id w!"@bigO") [.limit v c a, b])
+      | _ => none
+  some m
 
 def formula (cs : List Chunk) : Option (MT × List Chunk) := do
   let (ts, rest) ← mathChunk cs
@@ -622,6 +651,8 @@ def displayParts (ts : List MTok) : Option (MT × Option (List Chunk)) :=
           else plain
       | (w :: ws, r) =>
         if r.isEmpty then plain
+        -- `φ\qquad\text{as }n\to\infty`: as `$φ$ as $n\to\infty$`
+        else if w == w!"as" && ws.isEmpty then (asLimitMT head r).map (·, none)
         else if w == w!"if" || w == w!"whenever" || w == w!"when" then do
           if !ws.isEmpty then none else
           let body ← Math.parseDisplay head
@@ -2094,9 +2125,16 @@ def notionSubj (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chun
     | _ + 1, .m _ :: .p 44 :: r => listOf 9 r
     | _ + 1, .m _ :: .w a :: .m _ :: _ => a == w!"and"
     | _, _ => false
+  -- (as an object, `and` before a formula and a verb begins the next clause: `$W$ is equal to
+  -- the tensor product of the objects $X$ and $Y$ and $V$ is equal to …`, `$r$ lies in the
+  -- spectrum of $a$ over $R$ and $s$ lies in …`; the arguments of a notion that `and` joins are
+  -- not followed by a verb)
   let rec bodyOf : Nat → List Chunk → List Chunk
     | 0, _ => []
-    | f + 1, .w w :: r => if verbs.contains w then [] else .w w :: bodyOf f r
+    | f + 1, .w w :: r =>
+      if verbs.contains w then [] else
+      if obj && w == w!"and" && (match r with | .m _ :: .w v :: _ => verbs.contains v | _ => false) then [] else
+      .w w :: bodyOf f r
     | f + 1, .m t :: r => .m t :: bodyOf f r
     | f + 1, .p 45 :: r@(.w v :: _) =>
       if v == w!"th" || v == w!"st" || v == w!"nd" || v == w!"rd" then [] else .p 45 :: bodyOf f r
@@ -2129,7 +2167,8 @@ def notionSubj (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chun
   if ordinalLead then return (.app (.id w!"@the") items, rest)
   -- (a preposition before the first argument: `the number $c$ is …` names its object)
   let before := items.takeWhile fun m => match m with | .text _ => true | _ => false
-  let preps : List Codes := [w!"of", w!"between", w!"from", w!"in", w!"on", w!"at", w!"over", w!"to", w!"with", w!"by"]
+  -- (`modulo` too: `the standard character modulo $n$ at $j$`)
+  let preps : List Codes := [w!"of", w!"between", w!"from", w!"in", w!"on", w!"at", w!"over", w!"to", w!"with", w!"by", w!"modulo"]
   if !(before.any fun m => match m with | .text w => preps.contains w | _ => false) then none
   match items.head? with
   | some (.text _) => pure ()
@@ -2554,7 +2593,7 @@ def notionList (cs : List Chunk) : Option (List (List Codes) × Bool × List Chu
   | none => if clauseEnd r1 then some ([n1], false, r1) else none
 
 /-- `[the WORDS] $X$`, possibly `$X\coloneqq e$`: a term named by a phrase. -/
-def namedTerm (cs : List Chunk) : Option (MT × List Chunk) := do
+def namedTerm (cs : List Chunk) (obj : Bool := false) : Option (MT × List Chunk) := do
   let r ← match kw [w!"the"] cs with
     | some r' =>
       -- (`the $n$th coefficient of $f$`: an ordinal number first, a notion of the vocabulary)
@@ -2568,9 +2607,12 @@ def namedTerm (cs : List Chunk) : Option (MT × List Chunk) := do
       let preps := [w!"of", w!"at", w!"in", w!"on", w!"to", w!"for", w!"by", w!"with", w!"from",
         w!"over", w!"under", w!"between", w!"into", w!"through", w!"about", w!"near", w!"after",
         w!"before", w!"than", w!"as", w!"per", w!"via", w!"along", w!"across", w!"among", w!"within"]
+      -- (`modulo` before the object of a comparison, `$z$ equals the standard character modulo $n$
+      -- at $j$`: a notion; a subject with these words is read as before, as a value it names)
+      let preps := if obj then preps ++ [w!"modulo"] else preps
       -- (or a notion of the vocabulary with its arguments: `the distance between $P$ and $Q$`)
       if ws.any (fun c => match c with | .w w => preps.contains (lower w) | _ => false) then
-        return ← (notionSubj cs <|> notionSubj cs true)
+        return ← (if obj then notionSubj cs true <|> notionSubj cs else notionSubj cs <|> notionSubj cs true)
       else some (r'.drop ws.length)
     | none => some cs
   formula r
@@ -2602,31 +2644,13 @@ def compareRel (cs : List Chunk) : Option (Rel × List Chunk) :=
     some (.eq, r))
 
 /-- `$A\to L$ as $v\to c$`, `$A\sim B$ as $v\to c$`, `$A=o(B)$ as $v\to c$`: the limit of `A`
-is `L`, of `A/B` is `1`, of `A/B` is `0` (a finite limit). -/
+is `L`, of `A/B` is `1`, of `A/B` is `0` (a finite limit). `$A=O(B)$ as $v\to c$`: `|A|\le
+C|B|` near `c` for some `C` (the marker `@bigO`). -/
 def asLimit (cs : List Chunk) : Option (Clause × List Chunk) := do
   let (ts, r) ← mathChunk cs
   let r1 ← kw [w!"as"] r
   let (ts2, r2) ← mathChunk r1
-  let i ← ts2.findIdx? (· == .cmd w!"to")
-  let v ← match ts2.take i with
-    | [.id v] => some v
-    | [.cmd c] => if Math.greekNames.contains c then some ([92] ++ c) else none
-    | _ => none
-  let c ← Math.parseFormula (ts2.drop (i + 1))
-  let lim (e : MT) (l : MT) : MT := .chain (.limit v c e) [(.eq, l)]
-  let m ← match ts.findIdx? (· == .cmd w!"to"), ts.findIdx? (· == .cmd w!"sim") with
-    | some j, _ => do
-      let a ← Math.parseFormula (ts.take j)
-      let l ← Math.parseFormula (ts.drop (j + 1))
-      some (lim a l)
-    | none, some j => do
-      let a ← Math.parseFormula (ts.take j)
-      let b ← Math.parseFormula (ts.drop (j + 1))
-      some (lim (.frac a b) (.num 1))
-    | none, none => do
-      match ← Math.parseFormula ts with
-      | .chain a [(.eq, .app (.id [111]) [b])] => some (lim (.frac a b) (.num 0))
-      | _ => none
+  let m ← asLimitMT ts ts2
   some (.fact m, r2)
 
 /-- `$a_n\to L$` without `as …`: the limit as the index of the term tends to `∞`. -/
@@ -2793,12 +2817,14 @@ def moreWords (r : List Chunk) : Bool :=
   | .w w :: .w w2 :: _ =>
     w == w!"and" || w == w!"at" || w == w!"below" || w == w!"above" || (w == w!"with" && w2 == w!"respect") ||
       -- (`Lipschitz in the second variable`)
-      (w == w!"in" && w2 == w!"the")
+      (w == w!"in" && w2 == w!"the") || !notionStops.contains w
   | .w w :: .m _ :: .p 45 :: .w _ :: _ => w == w!"and"
   -- (`open in $\tau$`, `continuous from $\tau$ to $\sigma$`: with a topology of the vocabulary)
   | .w w :: .m _ :: _ => w == w!"in" || w == w!"from"
   | .p 44 :: .w _ :: _ => true
-  | .w w :: _ => w == w!"below" || w == w!"above"
+  -- (`continuous multilinear`: a further word that ends no clause, an adjective of the
+  -- vocabulary that begins with a standard one)
+  | .w w :: _ => w == w!"below" || w == w!"above" || !notionStops.contains w
   | _ => false
 
 /-- `v` is the index of a subscript in the formula (`a_n` for `n`). -/
@@ -3270,7 +3296,7 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
   match (do
       let (l, r) ← namedTerm cs
       let (rel, r1) ← compareRel r
-      let (rr, r2) ← namedTerm r1
+      let (rr, r2) ← namedTerm r1 true
       -- (`$f$ is smaller than $g$ in the hazard rate order`: a stochastic order of the
       -- vocabulary, an adjective below)
       let isOrder := (do
@@ -3863,13 +3889,17 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
             if !neg then
               return (.both [.isA f (np.take i) false, .isA f (np.drop (i + 1)) false], r3)
           -- `$Q_t$ is a copula with $D(Q_t)=0$ [and $R(Q_t)=\sqrt t$]`: what follows `with`
-          -- is said of the same object, as further clauses
+          -- is said of the same object, as further clauses (a statement after `with`; an
+          -- object, `is composing trivially with $g$`, is the argument of the phrase)
           let withAt := np.findIdx? fun c => match c with | .w v => v == w!"with" | _ => false
+          let states (m : MT) : Bool := match m with
+            | .chain _ (_ :: _) | .lor _ _ | .land _ _ | .lnot _ | .limp _ _ | .liff _ _ | .quant _ _ _ _ => true
+            | _ => false
           match withAt with
           | some i =>
             match np.drop (i + 1) with
             | [.m ts] =>
-              if neg || i == 0 || !(Math.parseFormula ts).isSome then
+              if neg || i == 0 || !((Math.parseFormula ts).any states) then
                 (if np.isEmpty then none else some (.isA f np neg, r3))
               else some (.isA f (np.take i) false, [.w w!"and", .m ts] ++ r3)
             | _ => if np.isEmpty then none else some (.isA f np neg, r3)
@@ -4558,6 +4588,29 @@ def andClauses (cs : List Chunk) : Option (Clause × List Chunk) := do
   let (rest, r') := more 4 r []
   some (if rest.isEmpty then c else .both (c :: rest), r')
 
+/-- `If $A$, $B$ and $C$, then …`: after the first hypothesis `c` and its comma, further
+hypotheses apart by commas, the last after `and` (or `, and`), then `, then`: all of them.
+Without `then` after them the commas are no list: `If $A$, $B$ and $C$.` is the claim `B and C`
+under `A`. -/
+def listedHyps (c : Clause) (r : List Chunk) : Option (Clause × List Chunk) := do
+  let one (r : List Chunk) : Option (Clause × List Chunk) := clause r <|> everyIsClause r
+  let rec go : Nat → List Chunk → List Clause → Option (List Clause × List Chunk)
+    | 0, _, _ => none
+    | f + 1, r, acc => do
+      match kw [w!"and"] r with
+      | some r0 => let (c', r1) ← one r0; some ((c' :: acc).reverse, r1)
+      | none =>
+        let (c', r1) ← one r
+        match kw [w!"and"] r1 with
+        | some r2 => let (d, r3) ← one r2; some ((d :: c' :: acc).reverse, r3)
+        | none => do
+          let r2 ← punct 44 r1
+          go f r2 (c' :: acc)
+  let (cs, r') ← go 6 r [c]
+  let r2 ← punct 44 r'
+  let _ ← kw [w!"then"] r2
+  some (.both cs, r')
+
 /-- `[,] for every B, CLAUSE` after `such that`: the clause under the binders. -/
 def underBinder (sub : List Chunk → Option (Clause × List Chunk)) (cs : List Chunk) :
     Option (Clause × List Chunk) := do
@@ -4905,6 +4958,19 @@ def thereIsWith (sub : List Chunk → Option (Clause × List Chunk)) (cs : List 
   let b := match bs with
     | [] => b0
     | bs => Bind.many (b0 :: bs)
+  -- `there is a real number $r$ with $0<r<1$ such that CLAUSE`, `there is $C>0$ with $C<1$
+  -- such that …`: a condition on the constants before `such that`
+  let (b, r1) : Bind × List Chunk := match kw [w!"with"] r1 with
+    | some _ => match withConds r1 with
+      | some (φ, r') =>
+        if (followingProperty r' <|> kw [w!"such", w!"that"] r').isSome then
+          let b' : Bind := match b with
+            | .many bs => Bind.many (bs ++ [Bind.ifCond φ])
+            | b => Bind.many [b, Bind.ifCond φ]
+          (b', r')
+        else (b, r1)
+      | none => (b, r1)
+    | none => (b, r1)
   -- `such that CLAUSE`, `with the following property. CLAUSE` (the next sentence)
   let r2 ← followingProperty r1 <|> kw [w!"such", w!"that"] r1
   let (c, r4) ← suchThatClauses sub r2
@@ -5061,7 +5127,12 @@ def cclause (cs : List Chunk) : Option (CClause × List Chunk) :=
           -- hypothesis)
           let comma (x : Clause × List Chunk) : Bool := match x.2 with | .p 44 :: _ => true | _ => false
           -- (each reading is made once: the kernel audit evaluates this without sharing)
-          let ac := andClauses r
+          -- (`if $A$, $B$ and $C$, then …`: a list of hypotheses before `, then`)
+          let ac := match andClauses r with
+            | some x => match x.2 with
+              | .p 44 :: r2 => if (kw [w!"then"] r2).isSome then some x else (listedHyps x.1 r2 <|> some x)
+              | _ => some x
+            | none => none
           let (h, rest) ← match ac with
             | some x => if comma x then some x else
               (match thereIs r with
@@ -5106,21 +5177,29 @@ def cclause (cs : List Chunk) : Option (CClause × List Chunk) :=
       some (⟨cites, c, bs, ds, fds⟩, r4)
     | none => some (⟨cites, c, bs, [], fds⟩, r2)
 where
-  /-- Definitions `$X\coloneqq e$` separated by `,` and `and`. -/
+  /-- A definition after `where`: `$X\coloneqq e$`, or `$X=e$` and `$F(x)=e$` with a symbol
+  on the left, as after `for` (the symbol is new: `inlineClause` refuses a bound one). -/
+  whereDef (m : MT) : Option MT :=
+    match m with
+    | .chain _ ((.defeq, _) :: _) => some m
+    | .chain lhs [(.eq, rhs)] =>
+      match lhs with
+      | .app (.id _) _ | .id _ | .sub (.id _) _ => some (.chain lhs [(.defeq, rhs)])
+      | _ => none
+    | _ => none
+  /-- Definitions `$X\coloneqq e$` (or `$X=e$`) separated by `,` and `and`. -/
   whereDefs : Nat → List Chunk → List MT → Option (List MT × List Chunk)
     | 0, _, _ => none
     | f + 1, cs, acc => do
       let (m, r) ← formula cs
-      match m with
-      | .chain _ ((.defeq, _) :: _) =>
-        let acc := m :: acc
-        match (punct 44 r >>= fun r' => (kw [w!"and"] r').getD r' |> some) <|> kw [w!"and"] r with
-        | some r' =>
-          match formula r' with
-          | some (.chain _ ((.defeq, _) :: _), _) => whereDefs f r' acc
-          | _ => some (acc.reverse, r)
+      let m ← whereDef m
+      let acc := m :: acc
+      match (punct 44 r >>= fun r' => (kw [w!"and"] r').getD r' |> some) <|> kw [w!"and"] r with
+      | some r' =>
+        match formula r' >>= fun (m', _) => whereDef m' with
+        | some _ => whereDefs f r' acc
         | none => some (acc.reverse, r)
-      | _ => none
+      | none => some (acc.reverse, r)
 
 /-- `in $L^2([0,1]^m)$`, `in $L^2$`: the space in which a formula of the field `hilbert` is
 meant, which its operands say already. The chunks after it. -/
@@ -5756,6 +5835,21 @@ def forBinder (cs : List Chunk) : Option (Bind × List Chunk) := do
   let [x, y] := vs | none
   some (.many [.every vs d, .ifCond (.chain (.id x) [(.ne, .id y)])], r1)
 
+/-- The clauses of the condition of a notion: `CLAUSE and CLAUSE [and CLAUSE]`, as
+`andClauses`, where a clause after `and` may begin with its binders (`$\emptyset\in L$ and for
+all $\sigma\in L$ and all $\tau\in P$ with $\tau\subseteq\sigma$ we have $\tau\in L$`): the
+conjunction of the clauses, the binders over the clause after them alone. -/
+def andClausesQ (cs : List Chunk) : Option (Clause × List Chunk) := do
+  let (c, r) ← clause cs <|> everyIsClause cs
+  let rec more : Nat → List Chunk → List Clause → List Clause × List Chunk
+    | 0, r, acc => (acc.reverse, r)
+    | f + 1, r, acc =>
+      match (do let r1 ← kw [w!"and"] r; clause r1 <|> everyIsClause r1 <|> quantHyp r1) with
+      | some (c', r2) => more f r2 (c' :: acc)
+      | none => (acc.reverse, r)
+  let (rest, r') := more 4 r []
+  some (if rest.isEmpty then c else .both (c :: rest), r')
+
 /-- The condition of a notion: `[, for every $v\in A$,] [the map] M[,] is MONO`, or
 `$φ$ [for all $x\in A$]`. -/
 def notionCond (cs : List Chunk) : Option NotionCond :=
@@ -5778,6 +5872,10 @@ def notionCond (cs : List Chunk) : Option NotionCond :=
     if isEnd r2 then some (NotionCond.formula φ [b]) else none) <|>
   (do
     let (c, r1) ← andClauses cs <|> clause cs
+    if isEnd r1 then some (NotionCond.clause c) else none) <|>
+  (do
+    -- (`$φ$ and for all … we have $ψ$`: a clause after `and` with its binders first)
+    let (c, r1) ← andClausesQ cs
     if isEnd r1 then some (NotionCond.clause c) else none)
 
 /-- A verb that the article defines: `We say that [a NOUN] $x$ VERBs [a NOUN] $y$ if COND.`,
@@ -6368,6 +6466,27 @@ def letBinderCore (cs : List Chunk) : Option (Bind × List Chunk) :=
         let after := two ++ after1
         some (ws.take i ++ [.m v] ++ ws.drop i ++ [.m t] ++ after, more.drop after1.length)
       | _, _ => none
+    -- (`a module over $R$ and a Lie ring module over $L$`: a second noun over another letter,
+    -- to the end of the binder, is part of the phrase; the reader of nouns of types takes it
+    -- as a second structure of the type)
+    let argPhrase : Option (List Chunk × List Chunk) := argPhrase.map fun (np, rest') =>
+      match lastPrep, rest' with
+      | some (.w p, _), .w a :: .w d :: r =>
+        if p != w!"over" || a != w!"and" || !(d == w!"a" || d == w!"an") then (np, rest') else
+        let ws2 := r.takeWhile fun (c : Chunk) => match c with
+          | .w w => ![w!"over", w!"let", w!"and", w!"with", w!"such", w!"that", w!"which", w!"of", w!"be"].contains w
+          | .p 45 => true
+          | _ => false
+        match r.drop ws2.length with
+        | .w o :: .m [.id k] :: r3 =>
+          let ends : Bool := match r3 with
+            | [] | .p _ :: _ => true
+            | .w x :: .w l :: _ => x == w!"and" && l == w!"let"
+            | _ => false
+          if o == w!"over" && !ws2.isEmpty && ends then
+            (np ++ [.w a, .w d] ++ ws2 ++ [.w o, .m [.id k]], r3) else (np, rest')
+        | _ => (np, rest')
+      | _, _ => (np, rest')
     match argPhrase with
     | some (np, rest') =>
       -- (conditions after it, `with $φ$`, as for any noun)
@@ -6527,6 +6646,34 @@ def letMore : Nat → List Chunk → List Bind → List MT → Option (List Bind
           | .chain _ ((.defeq, _) :: _) => letMore f r' bs (m :: ds)
           | _ => some (bs.reverse, ds.reverse, cs)
         | none => some (bs.reverse, ds.reverse, cs)
+
+/-- The labels of a list written in the running text, in their order: `(i)`, `(ii)`, … and
+`(a)`, `(b)`, … -/
+def inlineLabels : List (List Codes) :=
+  [[w!"i", w!"ii", w!"iii", w!"iv", w!"v", w!"vi", w!"vii", w!"viii", w!"ix", w!"x"],
+   [w!"a", w!"b", w!"c", w!"d", w!"e", w!"f", w!"g", w!"h"]]
+
+/-- A list written in the running text after a colon (`The following are equivalent: (i)
+$φ$; (ii) $ψ$.`, `Then the following hold: (a) …, (b) ….`): the sentence with the markers of
+a list in place of its labels, as `\begin{enumerate} \item … \end{enumerate}` writes it. The
+first label stands right after the colon, and the labels follow in their order, at least
+two; any other `(i)` is text. -/
+def inlineList (cs : List Chunk) : Option (List Chunk) := do
+  let k ← cs.findIdx? fun c => match c with | .p 58 => true | _ => false
+  let rest := cs.drop (k + 1)
+  let labels ← inlineLabels.find? fun ls => match rest with
+    | .p 40 :: .w l :: .p 41 :: _ => ls.head? == some l
+    | _ => false
+  let rec go : Nat → List Codes → Nat → List Chunk → List Chunk → Option (List Chunk)
+    | 0, _, _, _, _ => none
+    | _ + 1, _, n, [.p 46], acc => if n ≥ 2 then some (acc.reverse ++ [.x, .p 46]) else none
+    | _ + 1, _, _, [], _ => none
+    | f + 1, ls, n, c :: r, acc =>
+      match ls, c, r with
+      | l :: ls', .p 40, .w l' :: .p 41 :: r' => if l == l' then go f ls' (n + 1) r' (.x :: acc) else go f ls n r (c :: acc)
+      | _, _, _ => go f ls n r (c :: acc)
+  let items ← go (rest.length + 1) labels 0 rest []
+  some (cs.take (k + 1) ++ [.x] ++ items)
 
 /-- The chunks between the markers of a list (`\begin{enumerate}`, `\item`, `\end`). -/
 def listItems : List Chunk → List Chunk → List (List Chunk) → List (List Chunk)
@@ -7055,8 +7202,26 @@ def supposeSent (cs : List Chunk) : Option Sent := do
     let (hs, r1) ← hypClauses 4 r' []
     if isEnd r1 then return .suppose hs additive caseLike contra (some (.many [b])) else none
   let asBinder := asBinder <|> (plural <|> singular).map Bind.hyp
-  let (hs, r1) ← hypClauses 4 r []
-  if isEnd r1 then some (.suppose hs additive caseLike contra asBinder) else none
+  -- `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$.`:
+  -- as `Let $f\colon\mathbb{R}\to\mathbb{R}$ be a continuous function with $f(0)=1$.`, where
+  -- nothing else reads it (of a variable that is bound already it is not read: `supposeIn`).
+  -- A map with its signature is a new variable, as in `sigForm`: its binder comes first.
+  let sigFirst : Bool := match r with
+    | .m ts :: _ => (Math.parseSig ts).isSome
+    | _ => false
+  let asLet (_ : Unit) : Option Sent := do
+    let .m ts :: .w i :: .w a :: r1 := r | none
+    if i != w!"is" || !(a == w!"a" || a == w!"an") then none
+    let (b, r2) ← letBinder (.m ts :: .w w!"be" :: .w a :: r1)
+    if !isEnd r2 then none
+    if sigFirst then return .suppose [] additive caseLike contra (some (.many [b]))
+    match b with
+    | .many [_] => none
+    | _ => some (.suppose [] additive caseLike contra (some b))
+  if sigFirst then if let some s := asLet () then return s
+  match hypClauses 4 r [] with
+  | some (hs, r1) => if isEnd r1 then some (.suppose hs additive caseLike contra asBinder) else asLet ()
+  | none => asLet ()
 
 /-- The words of a contradiction. -/
 def wContradiction : List (List Codes) :=
@@ -9096,7 +9261,12 @@ def sentence (cs : List Chunk) : Option Sent :=
   let cs := if cs.any (fun c => match c with | .w s => s == w!"not" | _ => false) then andNotSubj cs else cs
   match sentence1 cs with
   | some s => some s
-  | none => skipThatIs cs >>= sentence1
+  | none =>
+    match skipThatIs cs >>= sentence1 with
+    | some s => some s
+    -- (a list in the running text, `The following are equivalent: (i) $φ$; (ii) $ψ$.`: as
+    -- the same list in an `enumerate`)
+    | none => inlineList cs >>= sentence1
 
 /-- `[We] let $L$ denote|be the WORDS [of NP [and|of NP]]`, `[we] write $L$ for the WORDS …`,
 `[we] denote by $L$ the WORDS …`: a symbol for a quantity that the article does not
@@ -10937,6 +11107,135 @@ def considerAsSet (ts : List PTok) : Option (List PTok) := do
   let pos := (ts.head?.map (·.pos)).getD 0
   some ([⟨.word w!"for", pos, false⟩] ++ np ++ [c, ⟨.word w!"set", c.pos, false⟩] ++ after.drop (j + 1))
 
+/-- The words that join a consequence to a claim in one sentence (`; in particular,`,
+`, so that`, `, hence`, `and hence`), and the marker that begins the consequence as a
+sentence of its own. (`so that` is read as `such that` before: after a comma and a claim,
+`such that` is `so that`, `partsOfAt`.) -/
+def consequenceWords : List (List Codes × List Codes) :=
+  [([w!"in", w!"particular"], [w!"in", w!"particular"]), ([w!"hence"], [w!"hence"]), ([w!"thus"], [w!"thus"]),
+   ([w!"consequently"], [w!"consequently"]), ([w!"therefore"], [w!"therefore"]), ([w!"so", w!"that"], [w!"hence"]),
+   ([w!"such", w!"that"], [w!"hence"]), ([w!"so"], [w!"hence"])]
+
+/-- `CLAIM; in particular, CLAIM'` (`, so that`, `, hence`, `; consequently,`, `, and thus`,
+`and hence`, also after a display that ends with `,` or `;`): the claim, and then the
+consequence as the next sentence, `In particular, CLAIM'.`. A binder that opens the sentence
+(`For $x\in A$,`) opens the consequence too. The first such place splits. The flag: the words
+were `such that`. -/
+def consequenceSplit (ts : List PTok) : Option (List PTok × List PTok × Bool) := do
+  let displayPunct (prev : Option PTok) (a : PTok) : Bool :=
+    (match a.tok with | .finish e => Lex.wDisplayEnvs.contains e | _ => false) &&
+      prev.any fun b => b.tok == .punct 44 || b.tok == .msym 44 || b.tok == .punct 59 || b.tok == .msym 59
+  -- (the words after position `i`: up to five, to match the connectives)
+  let wordsAt (i : Nat) : List Codes := ((ts.drop i).take 5).map fun t => (textWord t).getD []
+  let connective (i : Nat) : Option (Nat × List Codes × Bool) :=
+    let ws := wordsAt i
+    let (skip, ws) := if ws.head? == some w!"and" then (1, ws.drop 1) else (0, ws)
+    consequenceWords.findSome? fun (m, out) =>
+      if ws.take m.length == m && !(m == [w!"so"] && ws[1]? == some w!"on") then
+        some (skip + m.length, out, m == [w!"such", w!"that"])
+      else none
+  -- the place: a `;` or `,` of the text (or the end of a display after one), or `and`
+  -- without a comma, then a connective
+  let hit ← ((windows none ts).zipIdx.findSome? fun ((prev, a, _, _), k) =>
+    if isTextComma a || (!a.math && a.tok == .punct 59) || displayPunct prev a then
+      (connective (k + 1)).map fun (n, out, such) => (k, k + 1 + n, out, displayPunct prev a, prev, such)
+    else if textWord a == some w!"and" && k > 0 && !(prev.any isTextComma) then
+      (connective k).bind fun (n, out, such) => if n < 2 then none else some (k, k + n, out, false, none, such)
+    else none)
+  let (k, after, out, display, prev, such) := hit
+  let a ← ts[k]?
+  let pos := a.pos
+  -- the claim, with its period (in its display, if the display ended with the comma)
+  let first : List PTok :=
+    if display then
+      match prev with
+      | some b => ts.take (k - 1) ++ [{ b with tok := .msym 46 }, a]
+      | none => ts.take k ++ [⟨.punct 46, pos, false⟩]
+    else ts.take k ++ [⟨.punct 46, pos, false⟩]
+  let rest := ts.drop after
+  let rest := match rest with
+    | c :: r => if isTextComma c then r else rest
+    | [] => []
+  if rest.length < 2 || first.length < 3 then none
+  let (binder, _) := leadingBinder ts
+  let marker : List PTok := out.map (fun w => ⟨.word w, pos, false⟩) ++ [⟨.punct 44, pos, false⟩]
+  some (first, marker ++ binder ++ rest, such)
+
+/-- `CLAIM, where $f$ is a NP.`, `…, where $f$ and $g$ are NPS.` at the end of a sentence of a
+result: the binder `Let $f$ be a NP.`, then the rest of the sentence. The letters of the
+formulas before `is` are new (`Doc` refuses a letter that is bound). -/
+def whereBinder (ts : List PTok) : Option (List PTok × List PTok) := do
+  let displayComma (prev : Option PTok) (a : PTok) : Bool :=
+    (match a.tok with | .finish e => Lex.wDisplayEnvs.contains e | _ => false) &&
+      prev.any fun b => b.tok == .punct 44 || b.tok == .msym 44
+  let hits := ((windows none ts).zipIdx.filter fun ((prev, a, b, c), _) =>
+      match b, c with
+      | some b, some c => (isTextComma a || displayComma prev a) && textWord b == some w!"where" && c.tok == .mopen
+      | _, _ => false)
+  let ((prev, a, _, _), k) ← hits.getLast?
+  let tail := ts.drop (k + 2)
+  -- the formulas, joined by `and` and commas, then `is a|an` or `are`
+  let subj := tail.takeWhile fun t => t.math || isTextComma t || textWord t == some w!"and"
+  let rest := tail.drop subj.length
+  let verb ← rest.head? >>= textWord
+  let np := rest.drop 1
+  let det := (np.head? >>= textWord).getD []
+  if subj.isEmpty || subj.getLast?.any (fun t => !t.math) then none
+  if !((verb == w!"is" && (det == w!"a" || det == w!"an")) || (verb == w!"are" && (np.head? >>= textWord).isSome)) then none
+  let last ← np.getLast?
+  if last.tok != .punct 46 || last.math || np.length < 2 then none
+  let letP : List PTok := [⟨.word w!"let", a.pos, false⟩] ++ subj ++ [⟨.word w!"be", a.pos, false⟩] ++ np
+  -- (the rest ends with a period: in its display, if a display ended with the comma)
+  let main := match prev with
+    | some b => if displayComma prev a then ts.take (k - 1) ++ [{ b with tok := .msym 46 }, a]
+      else ts.take k ++ [⟨.punct 46, a.pos, false⟩]
+    | none => ts.take k ++ [⟨.punct 46, a.pos, false⟩]
+  some (letP, main)
+
+/-- The letters that a trailing `, where $f$ is a NP` binds (`whereBinder`): the letters of
+its formulas before `\colon`, `:` or `\in` (none of a `Let` sentence, which reads its
+where-clause itself). -/
+def whereLetters (ts : List PTok) : List Codes :=
+  if (ts.head? >>= textWord) == some w!"let" then [] else
+  match whereBinder ts with
+  | none => []
+  | some (letP, _) =>
+    let body := (letP.drop 1).takeWhile fun t => textWord t != some w!"be"
+    let (_, out) := body.foldl (fun (on, acc) t =>
+      match t.tok with
+      | .mopen => (true, acc)
+      | .mclose => (true, acc)
+      | .cmd n => if n == w!"colon" || n == w!"in" then (false, acc) else (on, acc)
+      | .msym 58 => (false, acc)
+      | .msym 44 => (true, acc)
+      | .mvar c => (on, if on then acc ++ [[c]] else acc)
+      | _ => (on, acc)) (true, ([] : List Codes))
+    out
+
+/-- The letters that the definitions of a trailing `, where $y=e$ [and $z\coloneqq e'$]`
+define: the letter before `=` or `\coloneqq` (or before the parenthesis of `$f(x)=e$`). -/
+def whereDefLetters (ts : List PTok) : List Codes :=
+  let hits := (windows none ts).zipIdx.filter fun ((_, a, b, c), _) =>
+    match b, c with
+    | some b, some c => isTextComma a && textWord b == some w!"where" && c.tok == .mopen
+    | _, _ => false
+  match hits.getLast? with
+  | none => []
+  | some (_, k) =>
+    let rec go : Nat → List PTok → List Codes
+      | 0, _ => []
+      | f + 1, t :: v :: n :: rest =>
+        match t.tok, v.tok with
+        | .mopen, .mvar c =>
+          let defines := n.tok == .msym 61 || n.tok == .cmd w!"coloneqq" || n.tok == .msym 40
+          -- (after the formula, `,` and `and` before the next one)
+          let after := (rest.dropWhile (·.tok != .mclose)).drop 1
+          let next := after.dropWhile fun w => textWord w == some w!"and" || isTextComma w
+          (if defines then [[c]] else []) ++ (if next.length < after.length then go f next else [])
+        | _, _ => []
+      | _, _ => []
+    go 8 (ts.drop (k + 2))
+
 /-- The sentences that a sentence of several parts is made of, if each of them is read
 (see above). -/
 def partsOfAt : Nat → Sentence → Option (List Sentence)
@@ -10948,6 +11247,18 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
     match fuel with
     | 0 => none
     | f + 1 => (partsOfAt f { s with toks := ts }).map (·.map (·.toks))
+  -- `CLAIM; in particular, CLAIM'.`: the claim, then the consequence (`consequenceSplit`)
+  let consequence : Option (List (List PTok)) := do
+    let (p1, p2, such) ← consequenceSplit s.toks
+    -- (`, such that` only after a claim: `Let $n$ be an integer, such that …` binds)
+    if such then
+      match parseSentence { s with toks := p1 } with
+      | some (.claims ..) => pure ()
+      | _ => none
+    let a1 ← accept p1
+    let a2 ← accept p2
+    some (a1 ++ a2)
+  if let some ps := consequence then return ps.map fun ts => { s with toks := ts }
   -- `Let $(a_n)$ be a sequence such that $\sum a_n$ converges.`: the binder, then the
   -- hypothesis `Suppose that $\sum a_n$ converges.` (a condition that is a clause)
   let suchThat : Option (List (List PTok)) := do
@@ -11242,6 +11553,18 @@ def partsOfAt : Nat → Sentence → Option (List Sentence)
     let a2 ← accept p2
     some (a1 ++ a2)
   if let some ps := letVerb then return ps.map fun ts => { s with toks := ts }
+  -- `CLAIM, where $f$ is a NP.` in a result (not a definition): `Let $f$ be a NP.`, then the
+  -- claim (`whereBinder`; a `Let` sentence has its own reading of a where-clause)
+  let inResult := match s.ctx.kind with | .result e => e.take 3 != w!"def" | _ => false
+  let whereLet : Option (List (List PTok)) := do
+    if !inResult || (s.toks.head? >>= textWord) == some w!"let" then none
+    let (p1, p2) ← whereBinder s.toks
+    match parseSentence { s with toks := p1 } with
+    | some (.assume _) | some (.assumeAll _ _) => pure ()
+    | _ => none
+    let a2 ← accept p2
+    some (p1 :: a2)
+  if let some ps := whereLet then return ps.map fun ts => { s with toks := ts }
   let (ts, pre) := match whereNotation s.toks with
     | some (rest, nt) => (rest, [nt])
     | none => (s.toks, [])

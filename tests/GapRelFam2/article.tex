@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Relations from one type to another, permutations as bijective maps, equicontinuous families of maps and their uniform sums and products.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Relations between two types, bijections of a type, families of maps}
+
+\begin{lemma}\label{permsupport}
+Let $X$ be a finite set and let $f\colon X\to X$ be a bijective map. Let $S$ be the moved set of $f$. Then $S\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{equicontfamof}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a uniform space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. If $f$ is equicontinuous, then $f$ is equicontinuous.
+\end{lemma}
+
+\begin{lemma}\label{equicontatfamof}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a uniform space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. Let $a\in X$. If $f$ is equicontinuous at $a$, then $f$ is equicontinuous at $a$.
+\end{lemma}
+
+\begin{lemma}\label{equicontonfamof}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a uniform space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. Let $A\subseteq X$. If $f$ is equicontinuous on $A$, then $f$ is equicontinuous on $A$.
+\end{lemma}
+
+\begin{lemma}\label{equicontwithinatfamof}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a uniform space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. Let $A\subseteq X$ and let $a\in X$. If $f$ is equicontinuous at $a$ within $A$, then $f$ is equicontinuous at $a$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{unifequicontfamof}
+Let $I$ be a set and let $X$ and $Y$ be uniform spaces. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. If $f$ is uniformly equicontinuous, then $f$ is uniformly equicontinuous.
+\end{lemma}
+
+\begin{lemma}\label{unifequicontonfamof}
+Let $I$ be a set and let $X$ and $Y$ be uniform spaces. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$. Let $A\subseteq X$. If $f$ is uniformly equicontinuous on $A$, then $f$ is uniformly equicontinuous on $A$.
+\end{lemma}
+
+\begin{lemma}\label{addunif_on}
+Let $I$ be a set, let $X$ be a set and let $Y$ be a real normed space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $g\colon X\to Y$ be a map and let $A\subseteq X$. If $f$ is with uniform sum $g$ on $A$, then $f$ is with uniform sum $g$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{addunif_all}
+Let $I$ be a set, let $X$ be a set and let $Y$ be a real normed space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$ and let $g\colon X\to Y$ be a map. If $f$ is with uniform sum $g$, then $f$ is with uniform sum $g$.
+\end{lemma}
+
+\begin{lemma}\label{addunif_able}
+Let $I$ be a set, let $X$ be a set and let $Y$ be a real normed space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$ and let $A\subseteq X$. If $f$ is uniformly summable on $A$, then $f$ is uniformly summable on $A$.
+\end{lemma}
+
+\begin{lemma}\label{addloc_on}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a real normed space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $g\colon X\to Y$ be a map and let $A\subseteq X$. If $f$ is with locally uniform sum $g$ on $A$, then $f$ is with locally uniform sum $g$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{addloc_all}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a real normed space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$ and let $g\colon X\to Y$ be a map. If $f$ is with locally uniform sum $g$, then $f$ is with locally uniform sum $g$.
+\end{lemma}
+
+\begin{lemma}\label{addloc_able}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a real normed space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$ and let $A\subseteq X$. If $f$ is locally uniformly summable on $A$, then $f$ is locally uniformly summable on $A$.
+\end{lemma}
+
+\begin{lemma}\label{mulunif_on}
+Let $I$ be a set, let $X$ be a set and let $Y$ be a normed field. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $g\colon X\to Y$ be a map and let $A\subseteq X$. If $f$ is with uniform product $g$ on $A$, then $f$ is with uniform product $g$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{mulunif_all}
+Let $I$ be a set, let $X$ be a set and let $Y$ be a normed field. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$ and let $g\colon X\to Y$ be a map. If $f$ is with uniform product $g$, then $f$ is with uniform product $g$.
+\end{lemma}
+
+\begin{lemma}\label{mulunif_able}
+Let $I$ be a set, let $X$ be a set and let $Y$ be a normed field. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$ and let $A\subseteq X$. If $f$ is uniformly multipliable on $A$, then $f$ is uniformly multipliable on $A$.
+\end{lemma}
+
+\begin{lemma}\label{mulloc_on}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a normed field. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $g\colon X\to Y$ be a map and let $A\subseteq X$. If $f$ is with locally uniform product $g$ on $A$, then $f$ is with locally uniform product $g$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{mulloc_all}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a normed field. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$ and let $g\colon X\to Y$ be a map. If $f$ is with locally uniform product $g$, then $f$ is with locally uniform product $g$.
+\end{lemma}
+
+\begin{lemma}\label{mulloc_able}
+Let $I$ be a set, let $X$ be a topological space and let $Y$ be a normed field. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$ and let $A\subseteq X$. If $f$ is locally uniformly multipliable on $A$, then $f$ is locally uniformly multipliable on $A$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OZ, checkpoint 4): morphisms that Mathlib builds from other morphisms and a proof of a condition on them (the factorization through an equalizer, a coequalizer, a pullback or pushout square, a kernel pair or a weak limit; the morphisms of kernels, cokernels, images, pullbacks and pushouts induced by a commuting diagram; the image comparisons under an isomorphism or a strong epi-mono factorisation; the weak limit of a functor that has one), and the product, coproduct and biproduct morphism of two isomorphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Morphisms built from a proof of a condition, batch OZ}
+
+\begin{lemma}\label{ozprodmapiso}
+Let $C$ be a category with binary products, let $X,Y,U,V\in C$ and let $p\colon X\to U$ and $q\colon Y\to V$ be morphisms. If $p$ and $q$ are isomorphisms, then the product morphism of $p$ and $q$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozcoprodmapiso}
+Let $C$ be a category with binary coproducts, let $X,Y,U,V\in C$ and let $p\colon X\to U$ and $q\colon Y\to V$ be morphisms. If $p$ and $q$ are isomorphisms, then the coproduct morphism of $p$ and $q$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ozbiprodmapiso}
+Let $C$ be a category with zero morphisms with binary biproducts, let $X,Y,U,V\in C$ and let $p\colon X\to U$ and $q\colon Y\to V$ be morphisms. If $p$ and $q$ are isomorphisms, then the biproduct morphism of $p$ and $q$ is an isomorphism.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger said through the map device (wave 1 of full Mathlib support, checkpoint 3, 2026-12-10): bilinear forms and pairings as families of maps (symmetric, reflexive, alternating, nondegenerate, left- and right-separating, positive semidefinite and coercive forms, orthogonal elements, families and maps, adjoint pairs, the orthogonal complement), multilinear and alternating maps of families (the alternatization, the operator norm of a continuous multilinear map), quadratic forms (anisotropic, positive definite, orthogonal elements, equivalent forms, the radical, the associated bilinear form), and the domain of the one-sided convolution integral.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bilinear, multilinear and quadratic maps, batch WZ}
+
+\begin{lemma}\label{quadraticposdef}
+Let $V$ be a real vector space and let $q\colon V\to\mathbb{R}$ be a map. Let $x\in V$. If $q$ is positive definite and $x\neq0$, then $q(x)>0$.
+\end{lemma}
+
+\begin{lemma}\label{quadraticisortho}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $q\colon M\to R$ be a map. Let $x\in M$ and $y\in M$. If $x$ is orthogonal to $y$ with respect to $q$, then $q(x+y)=q(x)+q(y)$.
+\end{lemma}
+
+\begin{lemma}\label{quadraticradical}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $q\colon M\to R$ be a quadratic form. Let $T$ be the radical of $q$. Then $0\in T$.
+\end{lemma}
+
+\begin{lemma}\label{quadraticassociated}
+Let $V$ be a real vector space and let $q\colon V\to\mathbb{R}$ be a real quadratic form. Let $B$ be the associated bilinear form of $q$. Then $B(x,x)=q(x)$ for all $x\in V$.
+\end{lemma}
+
+\begin{lemma}\label{posconvolvable}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be maps and let $x\in\mathbb{R}$. If $f$ is half-line convolvable with $g$ at $x$, then $x\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{posconvolution2}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be maps and let $x\in\mathbb{R}$. If $f$ is half-line convolvable with $g$ at $x$, then the one-sided convolution integral of $f$ and $g$ at $x$ equals the one-sided convolution integral of $f$ and $g$ at $x$.
+\end{lemma}
+
+\end{document}

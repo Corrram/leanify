@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Sentences that the agents adding vocabulary found the reader could not read, or read wrongly
+% (batch RE): an equation or a composite of morphisms whose ends do not fit, a natural
+% transformation named only under a subscript (also in a hypothesis), an adjective of the
+% vocabulary that begins with a standard one, a notion after `is the', a word with `non-', and a notion as the object of a comparison or of
+% `lies in' before `and' and the next clause.
+% (A test article of the field `types' stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Equations and composites of morphisms}
+
+\begin{lemma}\label{endsfit}
+Let $C$ be a category, let $X,Y,Z\in C$ and let $f\colon X\to Y$, $g\colon Y\to Z$ and $h\colon X\to Z$ be morphisms. If $h=g\circ f$, then $g\circ f=h$.
+\end{lemma}
+
+\begin{lemma}\label{endsidentity}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $f\circ\mathrm{id}_X=f$.
+\end{lemma}
+
+The next two sentences are not read: the two sides of the equation are morphisms with different
+targets, and the composite is not defined.
+
+\begin{lemma}\label{endsdiffer}
+Let $C$ be a category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon X\to Z$ be morphisms. If $f=g$, then $g=g$.
+\end{lemma}
+
+\begin{lemma}\label{endscomposite}
+Let $C$ be a category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon X\to Z$ be morphisms. Then $g\circ f=g\circ f$.
+\end{lemma}
+
+\section{A natural transformation named under a subscript}
+
+\begin{lemma}\label{componentiso}
+Let $C$ and $D$ be categories, let $F,G\colon C\to D$ be functors, let $\alpha\colon F\to G$ be a natural transformation and let $X\in C$. If $\alpha_X$ is an isomorphism, then $\alpha_X$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{componentsuppose}
+Let $C$ and $D$ be categories, let $F,G\colon C\to D$ be functors, let $\alpha\colon F\to G$ be a natural transformation and let $X\in C$. Suppose that $\alpha_X$ is an epimorphism. Then $\alpha_X\circ\mathrm{id}_{F(X)}=\alpha_X$.
+\end{lemma}
+
+\section{Adjectives that begin with a standard one}
+
+\begin{lemma}\label{multilinear}
+Let $E$ and $F$ be real normed spaces and let $I$ be a finite index set. Let $f$ be a functional of maps from $I$ to $E$ with values in $F$. If $f$ is continuous multilinear, then $f$ is a continuous multilinear map.
+\end{lemma}
+
+\section{A notion after \emph{is the}}
+
+\begin{lemma}\label{isidentity}
+Let $C$ be a category and let $F\colon C\to C$ be a functor. If $F$ is the identity functor of $C$, then $F$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{iscenter}
+Let $G$ be a group, let $H$ be a subgroup of $G$ and let $g\in G$. If $H$ is the center of $G$ and $g\in H$, then $g$ lies in the center of $G$.
+\end{lemma}
+
+\section{Words with \emph{non-}, and a commutative topological ring}
+
+\begin{lemma}\label{nontrivial}
+Let $G$ be a non-trivial group. Then there exist $g,h\in G$ such that $g\neq h$.
+\end{lemma}
+
+\begin{lemma}\label{topring}
+Let $R$ be a commutative topological ring and let $a,b\in R$. Then $ab=ba$.
+\end{lemma}
+
+\section{A notion as an object before \emph{and} and the next clause}
+
+\begin{lemma}\label{spectra}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $a,b\in A$ and let $r,s\in R$. If $r$ lies in the spectrum of $a$ over $R$ and $s$ lies in the spectrum of $b$ over $R$, then $r$ lies in the spectrum of $a$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{centers}
+Let $G$ be a group and let $g,h\in G$. If $g$ lies in the center of $G$ and $h$ lies in the center of $G$, then $h$ lies in the center of $G$.
+\end{lemma}
+
+\begin{lemma}\label{orders}
+Let $G$ be a group, let $g,h\in G$ and let $m$ and $n$ be integers. If $m$ equals the order of $g$ and $n$ equals the order of $h$, then $m$ equals the order of $g$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations about bundled bijections and embeddings (linear, ring, algebra, additive and multiplicative isomorphisms, continuous linear equivalences, homeomorphisms, measurable equivalences, isometries, order isomorphisms and embeddings, injections), said through the device of the map that the bundled object is: its inverse, named automorphisms, the nouns of such maps.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bijections and embeddings said as maps (wave 1, batch Y)}
+
+\begin{lemma}\label{orderisoofsurjective}
+Let $X$ be a totally ordered set, let $Y$ be a partially ordered set and let $f\colon X\to Y$ be a strictly monotone map. If $f$ is surjective, then $f$ is an order isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{orderembofstrictmono}
+Let $X$ be a totally ordered set, let $Y$ be a partially ordered set and let $f\colon X\to Y$ be a strictly monotone map. Then $f$ is an order embedding.
+\end{lemma}
+
+\begin{lemma}\label{measurableequivemb}
+Let $X$ and $Y$ be measurable spaces and let $f\colon X\to Y$ be a measurable equivalence. Then $f$ is a measurable embedding.
+\end{lemma}
+
+\begin{lemma}\label{mulequivofgroupiso}
+Let $G$ and $H$ be groups and let $f\colon G\to H$ be a group isomorphism. Then $f$ is a multiplicative isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{addequivinj}
+Let $A$ and $B$ be additive abelian groups and let $f\colon A\to B$ be an additive isomorphism. Then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{linearequivlinear}
+Let $K$ be a field, let $V$ and $W$ be vector spaces over $K$ and let $f\colon V\to W$ be a linear isomorphism. Then $f$ is linear.
+\end{lemma}
+
+\begin{lemma}\label{clinearequivcont}
+Let $K$ be a normed field, let $V$ and $W$ be normed spaces over $K$ and let $f\colon V\to W$ be a continuous linear equivalence. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{linearequivsymm}
+Let $K$ be a field, let $V$ and $W$ be vector spaces over $K$ and let $f\colon V\to W$ be a linear isomorphism. Let $g$ be the inverse linear isomorphism of $f$ and let $w\in W$. Then $f(g(w))=w$.
+\end{lemma}
+
+\begin{lemma}\label{clinearequivsymm}
+Let $K$ be a normed field, let $V$ and $W$ be normed spaces over $K$ and let $f\colon V\to W$ be a continuous linear equivalence. Let $g$ be the inverse continuous linear equivalence of $f$. Then $g$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{algequivsymm}
+Let $K$ be a field, let $A$ and $B$ be algebras over $K$ and let $f\colon A\to B$ be an algebra isomorphism. Let $g$ be the inverse algebra isomorphism of $f$ and let $x\in A$. Then $g(f(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{ringequivsymm}
+Let $R$ and $S$ be rings and let $f\colon R\to S$ be a ring isomorphism. Let $g$ be the inverse ring isomorphism of $f$ and let $x\in R$. Then $g(f(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{addequivsymm}
+Let $A$ and $B$ be additive abelian groups and let $f\colon A\to B$ be an additive isomorphism. Let $g$ be the inverse additive isomorphism of $f$ and let $b\in B$. Then $f(g(b))=b$.
+\end{lemma}
+
+\begin{lemma}\label{mulequivsymm}
+Let $G$ and $H$ be groups and let $f\colon G\to H$ be a multiplicative isomorphism. Let $g$ be the inverse group isomorphism of $f$ and let $x\in G$. Then $g(f(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{homeomorphsymm}
+Let $X$ be a nonempty topological space, let $Y$ be a topological space and let $f\colon X\to Y$ be a homeomorphism. Let $g$ be the inverse homeomorphism of $f$. Then $g$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{measurableequivsymm}
+Let $X$ be a nonempty measurable space, let $Y$ be a measurable space and let $f\colon X\to Y$ be a measurable equivalence. Let $g$ be the inverse measurable equivalence of $f$. Then $g$ is measurable.
+\end{lemma}
+
+\begin{lemma}\label{isometryequivsymm}
+Let $X$ be a nonempty metric space, let $Y$ be a metric space and let $f\colon X\to Y$ be a bijective isometry. Let $g$ be the inverse isometry of $f$. Then $g$ is an isometry.
+\end{lemma}
+
+\begin{lemma}\label{frobeniusequiv}
+Let $p\ge 0$ be an integer and let $R$ be a commutative ring of exponential characteristic $p$ with bijective power map of exponent $p$. Let $\varphi$ be the frobenius automorphism of $R$ for $p$. Then $\varphi$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{iteratefrobeniusequiv}
+Let $p\ge 0$ and $n\ge 0$ be integers and let $R$ be a commutative ring of exponential characteristic $p$ with bijective power map of exponent $p$. Let $\psi$ be the iterated frobenius automorphism of $R$ for $p$ and $n$. Then $\psi$ is bijective.
+\end{lemma}
+
+\end{document}

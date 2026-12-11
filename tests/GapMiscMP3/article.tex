@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) said with the sorts of batch KN (polynomials in several variables, `WithTop`, unordered pairs): the constant coefficient, expansion, homogeneous and weighted homogeneous components, symmetric polynomials, subspaces of polynomials, zero loci and vanishing ideals, renaming of variables, evaluation in an algebra, the coefficientwise image under a ring homomorphism; the order of a meromorphic function, the functions of Nevanlinna theory, stopped values and first hitting times, polar coordinates, the radial contraction onto the unit ball, the order in a discrete valuation ring, adjacency in a line graph.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Polynomials in several variables and other sorts, batch MP}
+
+\begin{lemma}\label{nevanlinna}
+Let $E$ be a complex normed space, let $f\colon\mathbb{C}\to E$ be a map, let $a$ be a top-extended element of $E$ and let $r\in\mathbb{R}$. If $f$ is meromorphic on the complex plane, then the nevanlinna characteristic of $f$ for the value $a$ at $r$ equals the proximity function of $f$ for the value $a$ at $r$ plus the logarithmic counting function of $f$ for the value $a$ at $r$.
+\end{lemma}
+
+\end{document}

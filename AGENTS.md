@@ -222,8 +222,12 @@ These hold for every change. A feature that cannot meet them is not added.
 
 A change is finished when `bash scripts/ci.sh` passes. It is what CI runs
 (`.github/workflows/lean.yml` only calls it: the build with the checks in one job, and
-beside it the audit in six jobs, each a part of the articles, `SHARD=K/6 bash
-scripts/ci.sh audit`), and it reads what to check from the repository:
+beside it the audit in nine jobs, each a part of the articles, `SHARD=K/9 bash
+scripts/ci.sh audit`; a pull request audits a sample, `AUDIT_SAMPLE=10`, and `main`, every
+night and a run on demand audit every article. The build is kept between runs, so Lake
+rebuilds only what a change touches; a pull request builds every tenth article of the
+ledger, `tests/Gap*` (`BUILD_SAMPLE=10`), and every other article, and `main` builds them
+all), and it reads what to check from the repository:
 
 * every `[[lean_lib]]` of `lakefile.toml` builds (the checker, and the certificates
   of the test articles);
@@ -250,6 +254,78 @@ And when:
   workflow refuses a tag with another name;
 * the Lean statements of the articles that do not use what changed are the same as
   before (rule 12).
+
+### What the audit costs
+
+Measured in December 2026 (`leanify audit`, one article, with `leanify.timing`):
+
+* The kernel runs the compiler about a thousand times slower than Lean's evaluator: one
+  to two seconds for a sentence of a plain article (`tests/Graphs`: 76 sentences, 95 s),
+  three to five for one of the field `types`. Almost all of it is the steps
+  `sentences chunk i`; lexing and the rest take seconds.
+* Memory: 1.6 GB are the imported libraries (shared between audits). The rest is what the
+  kernel holds while it checks one step, and it is freed after the step. It grows with the
+  sentences of a step and with the vocabulary: `tests/Graphs` peaks at 3.7 GB with eight
+  sentences in a step and at 2.5 GB with two, in nearly the same time, so `leanify audit`
+  sets `leanify.chunk 2` (and `Elab.async false`, so that the steps are checked one after
+  the other). An article of the field `types` peaked at 4.5 to 6 GB before round 5, and
+  `tests/Default` (every field) at 5.4 GB; CI plans 7 GB for each audit.
+* A type that a sentence binds reads every entry written for every type at it
+  (`Vocab.instancesFor`), and the kernel holds what it reduces until the step is checked:
+  memory follows the kernel's time, about 150 MB a second. With some 3000 such entries
+  (round 3 of the field `types`), looking up the classes that each constant needs in the
+  list `constNeeds` cost 270 s and about 40 GB for one bound type; `NeedsTree` looks them up
+  by the binary digits of the constant, and one bound type costs about 30 s.
+* Each step evaluates the vocabulary again: the kernel keeps nothing from one step to the
+  next. A list with a value for every constant that is written as a function of each number
+  (`(List.range n).map fun i => if i == … else if l.contains i …`) costs that function for
+  every constant in every step: `constIncl` of the field `types` cost about 60 s a sentence.
+  Such a list is built from a `NatTree` of its rules (`NatTree.toList`); a sentence then costs
+  10 to 30 s. `tests/GapScalars` peaks at 18.7 GB and `tests/GapCatU7` at 12 GB (they were
+  stopped at 40 GB before both changes), most of it in the step that binds the types.
+  Look for such linear lookups on the compile path first.
+* So an article of the field `types` stays small (see `mathlib-gap/README.md`), and the key
+  of an audit (`audit_keys` of `scripts/ci.sh`) has the vocabulary as a value: a change of
+  one field audits the articles that read it again, and no others.
+
+Tried and not kept:
+
+* Leaving out, of the entries written for every bound type, those with a word that the
+  article does not have: 30% less time and 20% less memory for an article of the field
+  `types`, but one reading of 1464 changed (a word that begins an entry is told from a
+  word that begins none, also where the rest of the entry is not there). Keeping an entry
+  with any of its words changes no reading and saves nothing.
+* The vocabulary as a literal that the kernel evaluates once: nothing for a small
+  vocabulary, and the kernel runs out of memory on the whole one, which the steps
+  evaluate only in part. (Measured again in December 2026 with the vocabulary of round 5,
+  and kept: see below.)
+
+Measured again in December 2026, after round 5 (`tests/GapOrder`, 70 sentences, 18 bound
+types; `set_option Elab.async false`, else `leanify.timing` measures only the elaboration
+and the kernel's work is done later):
+
+* 52 minutes and 31 GB. A step that binds a type takes 80 to 225 s (14 to 31 GB), one that
+  binds none 11 to 45 s. A single bound topological space costs the kernel 30 s
+  (`instancesAt`): it reads all 4567 entries written for every type, and about one in ten is
+  kept.
+* The vocabulary of the state grows from 248 entries to 14465, more than half of them about
+  two of the bound types (`pairsAt` reads the entries about pairs of types at the new type
+  and every type bound before it, also the types of earlier results). Every later step scans
+  these lists. The cost of an article of the field `types` grows with the square of its
+  bound types.
+* The kernel rebuilds the vocabulary in every step (`Fields.select`, the lists of its
+  constants: about 10 s in a step of the field `types`) and the tree of the classes that the
+  constants need (`needsTree`, another 10 s). The audit now checks the vocabulary once as a
+  literal (`Foo.vocabValue`, `Foo.vocabEq`: 30 s for the field `types`), and the steps start
+  from that literal: a step that binds no type takes about half the time.
+* Still to do: the tree `needsTree` as a part of the vocabulary that is checked once, and
+  the entries about pairs read only for types that a sentence can use together.
+
+CI plans the audits by their measured costs (`tests/audit-costs.txt`, the artifact
+`audit-costs-K` of each audit job), stops an audit that needs more than its share of the
+runner's memory with a message (`audit_one` of `scripts/ci.sh`), and leaves out of the sample
+of a pull request the audits that need more. The repository variable `AUDIT_RUNNER` names a
+larger runner for the audit job.
 
 Write documentation and messages in plain, short sentences. Commit locally; the
 maintainer pushes.

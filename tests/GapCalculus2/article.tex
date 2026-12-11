@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Meromorphic normal forms, slopes, continuously polynomial maps, line derivatives and symmetric second derivatives.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Calculus over a normed field}
+
+\begin{lemma}\label{nf_meromorphic}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map and let $x\in K$. If $f$ is in meromorphic normal form at $x$, then $f$ is meromorphic at $x$.
+\end{lemma}
+
+\begin{lemma}\label{nf_on}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map and let $A\subseteq K$. If $f$ is in meromorphic normal form on $A$, then $f$ is in meromorphic normal form on $A$.
+\end{lemma}
+
+\begin{lemma}\label{trailingcoeffatof}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map and let $x\in K$. Let $y$ be the trailing coefficient of $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{dslopeof}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map and let $a,b\in K$. Let $y$ be the slope of $f$ from $a$ at $b$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{analyticordernatatof}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map and let $x\in K$. Let $y$ be the order of vanishing of $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{tomeromorphicnfatof}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map and let $x,z\in K$. Let $y$ be the value at $z$ of the meromorphic normal form of $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{tomeromorphicnfonof}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map, let $A\subseteq K$ and let $z\in K$. Let $y$ be the value at $z$ of the meromorphic normal form of $f$ on $A$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{cpolyatof}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $x\in E$. If $f$ is continuously polynomial at $x$, then $f$ is analytic at $x$.
+\end{lemma}
+
+\begin{lemma}\label{cpolyonof}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $A\subseteq E$. If $f$ is continuously polynomial on $A$, then $f$ is continuously polynomial on $A$.
+\end{lemma}
+
+\begin{lemma}\label{symmsndatof}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $x\in E$. If $f$ is with symmetric second derivative at $x$, then $f$ is with symmetric second derivative at $x$.
+\end{lemma}
+
+\begin{lemma}\label{symmsndwithinatof}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map, let $A\subseteq E$ and let $x\in E$. If $f$ is with symmetric second derivative at $x$ within $A$, then $f$ is with symmetric second derivative at $x$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{linediffatof}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map and let $x,v\in E$. If $f$ is line-differentiable at $x$ along $v$, then $f$ is line-differentiable at $x$ along $v$.
+\end{lemma}
+
+\begin{lemma}\label{linediffwithinatof}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map, let $A\subseteq E$ and let $x,v\in E$. If $f$ is line-differentiable at $x$ along $v$ within $A$, then $f$ is line-differentiable at $x$ along $v$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{haslinederivatof}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map, let $d\in F$ and let $x,v\in E$. If $f$ is with line derivative $d$ at $x$ along $v$, then $f$ is line-differentiable at $x$ along $v$.
+\end{lemma}
+
+\begin{lemma}\label{haslinederivwithinatof}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map, let $A\subseteq E$, let $d\in F$ and let $x,v\in E$. If $f$ is with line derivative $d$ at $x$ along $v$ within $A$, then $f$ is with line derivative $d$ at $x$ along $v$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{linederivwithin}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$ and let $F$ be a normed space over $K$. Let $f\colon E\to F$ be a map, let $A\subseteq E$ and let $x,v\in E$. Let $y$ be the line derivative of $f$ within $A$ at $x$ along $v$. Then $y=y$.
+\end{lemma}
+
+\end{document}

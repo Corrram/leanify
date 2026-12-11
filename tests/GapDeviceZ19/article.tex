@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (wave 2 of full Mathlib support, 2026-12-09) retried with the natural transformations and the limits of batch U: the precomposition and postcomposition of a natural transformation with a functor, the unitors of a functor, the chosen limit and colimit objects of a functor and the morphisms between them, and properties of a functor (preserving cofiltered limits, pullbacks of coproduct inclusions).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{whiskerleft_alt}
+Let $C$, $D$ and $E$ be categories, let $F\colon C\to D$, $G\colon D\to E$, $H\colon D\to E$ and $K\colon C\to E$ be functors and let $\alpha\colon G\to H$ be a natural transformation. If $\alpha$ is an isomorphism, then the precomposition of $\alpha$ with $F$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{whiskerright_alt}
+Let $C$, $D$ and $E$ be categories, let $F\colon C\to D$, $G\colon C\to D$, $H\colon D\to E$ and $K\colon C\to E$ be functors and let $\alpha\colon F\to G$ be a natural transformation. If $\alpha$ is an isomorphism, then the postcomposition of $\alpha$ with $H$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{rightunitor}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. Then the right unitor of the functor $F$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{leftunitor}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. Then the left unitor of the functor $F$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{limitobj}
+Let $J$ be a category, let $C$ be a category with limits and let $F\colon J\to C$ be a functor. Then the chosen limit object of $F$ is a limit of $F$.
+\end{lemma}
+
+\begin{lemma}\label{colimitobj}
+Let $J$ be a category, let $C$ be a category with colimits and let $F\colon J\to C$ be a functor. Then the chosen colimit object of $F$ is a colimit of $F$.
+\end{lemma}
+
+\begin{lemma}\label{limmap}
+Let $J$ be a category, let $C$ be a category with limits, let $F\colon J\to C$ and $G\colon J\to C$ be functors and let $\alpha\colon F\to G$ be a natural transformation. If $\alpha$ is an isomorphism, then the chosen limit morphism of $\alpha$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{colimmap}
+Let $J$ be a category, let $C$ be a category with colimits, let $F\colon J\to C$ and $G\colon J\to C$ be functors and let $\alpha\colon F\to G$ be a natural transformation. If $\alpha$ is an isomorphism, then the chosen colimit morphism of $\alpha$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{limitpre}
+Let $K$ and $J$ be categories, let $C$ be a category with limits and let $E\colon K\to J$ and $F\colon J\to C$ be functors. If $E$ is initial, then the limit precomposition morphism of $F$ along $E$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{colimitpre}
+Let $K$ and $J$ be categories, let $C$ be a category with colimits and let $E\colon K\to J$ and $F\colon J\to C$ be functors. If $E$ is final, then the colimit precomposition morphism of $F$ along $E$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{limitpost}
+Let $J$ be a category, let $C$ and $D$ be categories with limits and let $F\colon J\to C$ and $G\colon C\to D$ be functors. If $G$ is preserving limits, then the limit comparison morphism of $F$ under $G$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{prescofiltered}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor preserving limits. Then $F$ is preserving cofiltered limits.
+\end{lemma}
+
+\begin{lemma}\label{prespbinclusions}
+Let $C$ be a category with binary coproducts, let $D$ be a category and let $F\colon C\to D$ be a functor preserving limits. Then $F$ is preserving pullbacks of coproduct inclusions.
+\end{lemma}
+
+\end{document}

@@ -2,6 +2,7 @@ import Leanify.Denote
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Logic.Equiv.Fin.Rotate
 
 /-! # The meaning of the field `permutations`
 
@@ -43,6 +44,9 @@ def inverse (σ : Perm) : Perm := ⟨σ.1, σ.2⁻¹⟩
 def identity (n : ℝ) : Perm := ⟨⌊n⌋₊, 1⟩
 
 def IsIdentity (σ : Perm) : Prop := σ.2 = 1
+
+/-- The cyclic shift `i ↦ i + 1` of `{1, …, n}`, `n ↦ 1` (Mathlib `finRotate n`). -/
+def cyclicShift (n : ℝ) : Perm := ⟨⌊n⌋₊, finRotate ⌊n⌋₊⟩
 
 /-- The sign, `1` or `-1`. -/
 def sign (σ : Perm) : ℝ := ((Equiv.Perm.sign σ.2 : ℤ) : ℝ)

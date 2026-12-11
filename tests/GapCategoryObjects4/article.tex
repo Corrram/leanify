@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Further structures of a category, chosen objects, relations of two objects, families of objects, and limits of a shape.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Structures on a category, objects and families of objects}
+
+\begin{lemma}\label{injectiveunderof}
+Let $C$ be a category with enough injectives and let $X\in C$. Let $S$ be the chosen injective object under $X$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{projectiveoverof}
+Let $C$ be a category with enough projectives and let $X\in C$. Let $S$ be the chosen projective object over $X$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{sigmaobjof}
+Let $C$ be a category with coproducts and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. Let $S$ be the coproduct of the members of $X$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{piobjof}
+Let $C$ be a category with products and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. Let $S$ be the product of the members of $X$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{biproductobjof}
+Let $C$ be a category with zero morphisms with finite biproducts and let $I$ be a finite set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. Let $S$ be the biproduct of the members of $X$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{hascoproductfam}
+Let $C$ be a category and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. If $X$ is with a coproduct, then $X$ is with a coproduct.
+\end{lemma}
+
+\begin{lemma}\label{hasproductfam}
+Let $C$ be a category and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. If $X$ is with a product, then $X$ is with a product.
+\end{lemma}
+
+\begin{lemma}\label{hasbiproductfam}
+Let $C$ be a category with zero morphisms and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. If $X$ is with a biproduct, then $X$ is with a biproduct.
+\end{lemma}
+
+\begin{lemma}\label{coproductdisjointfam}
+Let $C$ be a category and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. If $X$ is with a disjoint coproduct, then $X$ is with a disjoint coproduct.
+\end{lemma}
+
+\begin{lemma}\label{homorthogonalfam}
+Let $C$ be a category and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. If $X$ is hom-orthogonal, then $X$ is hom-orthogonal.
+\end{lemma}
+
+\begin{lemma}\label{haslimitsofshaperel}
+Let $C$ and $J$ be categories. If $C$ is with limits of shape $J$, then $C$ is with limits of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{hascolimitsofshaperel}
+Let $C$ and $J$ be categories. If $C$ is with colimits of shape $J$, then $C$ is with colimits of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{hasweaklimitsofshaperel}
+Let $C$ and $J$ be categories. If $C$ is with weak limits of shape $J$, then $C$ is with weak limits of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{hasproductsofshaperel}
+Let $C$ be a category and let $J$ be a set. If $C$ is with products of shape $J$, then $C$ is with products of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{hascoproductsofshaperel}
+Let $C$ be a category and let $J$ be a set. If $C$ is with coproducts of shape $J$, then $C$ is with coproducts of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{hasbiproductsofshaperel}
+Let $C$ be a category with zero morphisms and let $J$ be a set. If $C$ is with biproducts of shape $J$, then $C$ is with biproducts of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{coproductsofshapedisjointrel}
+Let $C$ be a category and let $J$ be a set. If $C$ is with disjoint coproducts of shape $J$, then $C$ is with disjoint coproducts of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{hasiterationofshaperel}
+Let $C$ be a category and let $J$ be a linearly ordered set. If $C$ is with iterations of shape $J$, then $C$ is with iterations of shape $J$.
+\end{lemma}
+
+\end{document}

@@ -20,12 +20,13 @@ open Lean Elab Term Meta Command
 
 /-- The Lean type of a term type: `ℝ`, `Prop`, function types, and the base types of the
 model `M`, as the model names them (the type of the points of a set, `↥unitInterval`,
-stays that type: it is not unfolded into a subtype). -/
+stays that type: it is not unfolded into a subtype; nor are Mathlib's extended numbers
+`ℝ≥0∞`, `ℕ∞` and `EReal`, which are definitions, `WithTop ℝ≥0`, `WithTop ℕ` and `WithBot (WithTop ℝ)`). -/
 partial def tyExpr (M : Expr) : Ty → MetaM Expr
   | .real => pure (Lean.mkConst ``Real)
   | .prop => pure (mkSort Level.zero)
   | .fn a b => do mkArrow (← tyExpr M a) (← tyExpr M b)
-  | .base k => withCanUnfoldPred (fun _ ci => pure (ci.name != ``Set.Elem)) do
+  | .base k => withCanUnfoldPred (fun _ ci => pure (ci.name != ``Set.Elem && ci.name != `ENNReal && ci.name != `ENat && ci.name != `EReal)) do
       let e ← whnf (mkApp (mkApp (Lean.mkConst ``Model.base) M) (mkNatLit k))
       -- (the type of a notion that the article does not define: `Foo.Notion.Graph.1`)
       match e with

@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations with an argument or a result of a bundled type said of the objects of the article: standard smooth ring homomorphisms, norm-nonincreasing maps, absolute values and valuations as maps into ordered values, semisimple endomorphisms of modules and their generalized eigenspaces, the quadratic character of a finite field, the valuation of a valued ring, and the least and greatest fixed points of a monotone map as an infimum and a supremum.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bundled maps said as maps, batch X (2)}
+
+\begin{lemma}\label{lfp}
+Let $L$ be a complete lattice, let $f\colon L\to L$ be a monotone map and let $a$ be the infimum of $\{x\in L: f(x)\le x\}$. Then $f(a)=a$.
+\end{lemma}
+
+\begin{lemma}\label{gfp}
+Let $L$ be a complete lattice, let $f\colon L\to L$ be a monotone map and let $a$ be the supremum of $\{x\in L: x\le f(x)\}$. Then $f(a)=a$.
+\end{lemma}
+
+\begin{lemma}\label{standardsmooth}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. Let $n\ge0$ be an integer. If $f$ is standard smooth of relative dimension $n$, then $f$ is standard smooth.
+\end{lemma}
+
+\begin{lemma}\label{normnoninc}
+Let $E$ and $F$ be normed spaces and let $f\colon E\to F$ be a map. If $f$ is norm-nonincreasing, then $\|f(x)\|\le\|x\|$ for every $x\in E$.
+\end{lemma}
+
+\begin{lemma}\label{absvalueequiv}
+Let $R$ be a semiring and let $v,w\colon R\to\mathbb{R}$ be maps. If $v$ is equivalent as an absolute value to $w$, then $w$ is equivalent as an absolute value to $v$.
+\end{lemma}
+
+\begin{lemma}\label{absvaluenontrivial}
+Let $R$ be a semiring and let $v\colon R\to\mathbb{R}$ be a map. If $v$ is nontrivial as an absolute value, then there is $x\in R$ with $x\ne0$ and $v(x)\ne1$.
+\end{lemma}
+
+\begin{lemma}\label{endsemisimple}
+Let $K$ be a field, let $V$ be a vector space over $K$ and let $T\colon V\to V$ be a linear map. If $T$ is semisimple, then $T$ is semisimple.
+\end{lemma}
+
+\begin{lemma}\label{endfinsemisimple}
+Let $K$ be a field, let $V$ be a vector space over $K$ and let $T\colon V\to V$ be a linear map. If $T$ is finitely semisimple, then $T$ is finitely semisimple.
+\end{lemma}
+
+\begin{lemma}\label{maxgeneigenspace}
+Let $K$ be a field, let $V$ be a vector space over $K$, let $T\colon V\to V$ be a linear map, let $c\in K$ and let $v\in V$. Let $E$ be the generalized eigenspace of $T$ for $c$. If $T(v)=cv$, then $v\in E$.
+\end{lemma}
+
+\begin{lemma}\label{quadraticchar}
+Let $F$ be a finite field, let $a\in F$ and let $c$ be the quadratic character of $a$. If $a=0$, then $c=0$.
+\end{lemma}
+
+\begin{lemma}\label{valnontrivial}
+Let $R$ be a commutative ring, let $G$ be a linearly ordered commutative monoid with zero and let $v\colon R\to G$ be a valuation. If $v$ is nontrivial as a valuation, then there is $x\in R$ with $v(x)\ne0$ and $v(x)\ne1$.
+\end{lemma}
+
+\begin{lemma}\label{valequiv}
+Let $R$ be a commutative ring, let $G$ be a linearly ordered commutative monoid with zero and let $v\colon R\to G$ be a valuation and let $w\colon R\to G$ be a valuation. If $v$ is equivalent as a valuation to $w$, then $w$ is equivalent as a valuation to $v$.
+\end{lemma}
+
+\begin{lemma}\label{valrankone}
+Let $R$ be a commutative ring, let $G$ be a linearly ordered commutative group with zero and let $v\colon R\to G$ be a valuation. If $v$ is of rank one, then $v$ is nontrivial as a valuation.
+\end{lemma}
+
+\begin{lemma}\label{valdiscrete}
+Let $R$ be a commutative ring, let $G$ be a linearly ordered commutative group with zero and let $v\colon R\to G$ be a valuation. If $v$ is discrete of rank one, then $v$ is discrete of rank one.
+\end{lemma}
+
+\begin{lemma}\label{valuedv}
+Let $G$ be a linearly ordered commutative group with zero, let $R$ be a valued ring over $G$ and let $x\in R$. Let $a$ be the valuation of $x$. If $x=0$, then $a=0$.
+\end{lemma}
+
+\end{document}

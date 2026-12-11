@@ -97,3 +97,60 @@ as a predicate (`$f$ is injective on $A$`, `surjective from $A$ onto $B$`): writ
 with `prenominal := false` and the sets as lambda binders (see `injective on $v$` in `Types.lean`).
 There are no verbs: `$f$ maps $A$ into $B$`, `$a$ commutes with $b$` are not read, and a
 participle with two objects (`mapping $A$ into $B$`) is not either; mark such rows `stuck`.
+
+## Working in parallel
+
+Several workers (people or agents) can add rows at the same time. Each has
+
+- a **segment** of the vocabulary: `SegA` … `SegE` in `Leanify/Library/Types.lean`, with the same
+  lists as the vocabulary (`classes`, `table`, `kinds`, `kindMods`, `nouns`, `mods`, `notions`,
+  `methods`), its lines under `«SegX: imports»` and `«SegX: meanings»` in
+  `Leanify/Library/TypesModel.lean`, and its lines under `«SegX: test articles»` in `lakefile.toml`;
+- a **slice** of the ledger (by the `module` column), so that no two workers try the same row;
+- a **working copy** of its own (a git worktree on a branch of its own, with a build directory of
+  its own), so that no two builds write the same files.
+
+A worker writes only its segment, its marked lines and its own test articles (`tests/<Name>/`).
+It does not write the lists above the segments, the core (`Leanify/*.lean`), `docs/`, the ledger
+or another segment: two workers that change the same lines cannot be put together without
+reading both. What it needs there (a class above that should give its new class, a form the
+reader lacks) goes into its report.
+
+- **Numbers.** In a segment, `K0 + i` is its `i`-th class and `C0 + j` its `j`-th constant, from
+  `0`: `cls (K0 + 2)`, `gives := [K0 + 1, 33]`, `kind … [10, K0 + 3]`, `k1 (C0 + 5)`,
+  `.constAt (C0 + 5) [P]`. The numbers of the lists above are written as they are (`cls 13`). A
+  number of a segment written as a numeral is wrong as soon as the segment before it grows.
+- **No class twice.** Before adding a class, `grep 'lean := w!"Name"' Leanify/Library/Types.lean`:
+  a second class with the same Lean name is not found where the first is given.
+- **One heavy command at a time.** The machine that the workers share has few cores and little
+  memory: `lake build …`, `mathlib_item.py gate …` and `ci.sh …` run under
+  `flock /tmp/leanify-build.lock`. `mathlib_item.py try` needs no lock.
+- **The gate, in the working copy**, before the commit, for each new article:
+  `flock /tmp/leanify-build.lock python3 scripts/mathlib_item.py gate tests/<Name>/article.tex --accept`.
+  It rewrites `docs/glossary.md` and `tests/ModelsCheck/Check.lean`; these two are **not
+  committed** (`git checkout -- docs/glossary.md tests/ModelsCheck/Check.lean` before `git add`):
+  whoever puts the segments together writes them again for the whole vocabulary.
+  With two new articles in one round, the last stage of the first gate fails as long as the
+  second article has no `check.txt`: run the gate of each, and trust the last one.
+- **The report**, `PAR_REPORT.md` at the root of the working copy (not committed): the rows done
+  (`name<TAB>note`, one a line), the rows tried and not added (`name<TAB>stuck|skip<TAB>why`), a
+  row for the table of `docs/writing.md` (the phrases, and what they mean), and what is needed
+  outside the segment.
+
+What a worker needed outside its segment is collected in [backlog.md](backlog.md).
+
+Putting the segments together: the commits of the branches are picked onto the main branch in the
+order of the segments (they touch different lines), the pins of the new articles are written
+again (the numbers of a later segment move by the entries of the earlier ones: `leanify prepare`),
+the gate runs for every new article, and the rows of the reports are marked in the ledger.
+
+
+After a round the segments are **closed**: each keeps its entries under a name of its own
+(`SegA1` … `SegD1` for the first round) with its first numbers as numerals, so that the numbers
+of its entries are fixed and an entry above may name them, and empty segments `SegA` … `SegE`
+are opened after them for the next round. A worker of a later round reads the closed segments
+as it reads the lists above (it does not write them), and looks there too before it adds a
+class or a phrase: an adjective that two structures have, of which one gives the other, must
+be listed with the more special structure first (`finitely presented` of an algebra before
+that of a module), and two segments cannot order their entries between them: such a phrase is
+reported, not added twice.

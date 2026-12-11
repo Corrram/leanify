@@ -106,7 +106,6 @@ def vocab : Vocab where
       doc := "a set of outcomes, whose probability is `P(A)`" }]
   mods := [
     mod phrase!"nonnegative" true (rvPred fun x => eq (probSet fun w => le (num 0) (ev x w)) (num 1)) "`X ≥ 0` almost surely",
-    mod phrase!"non-negative" true (rvPred fun x => eq (probSet fun w => le (num 0) (ev x w)) (num 1)) "`X ≥ 0` almost surely",
     mod phrase!"positive" true (rvPred fun x => eq (probSet fun w => lt (num 0) (ev x w)) (num 1)) "`X > 0` almost surely",
     mod phrase!"with values in $v$" false (close <| lamT (.real ⟶ .prop) (fun _ => tt) fun S => lamT R (fun _ => tt) fun x =>
         eq (probSet fun w => app S (ev x w)) (num 1)) "`X ∈ S` almost surely",

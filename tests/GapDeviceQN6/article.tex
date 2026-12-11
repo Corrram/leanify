@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, 2026-12-10, batch QN checkpoint 3): the class of commutative semigroups and the subsemigroup of squares, and the Weierstrass division and preparation of power series over a local ring complete for its maximal ideal, with the domains of the quotient, the remainder, the weierstrass polynomial and the weierstrass unit.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Commutative semigroups and Weierstrass division and preparation, batch QN}
+
+\begin{lemma}\label{qnsubsemigroupsquare}
+Let $S$ be a commutative semigroup and let $a\in S$. Then $a\cdot a$ lies in the subsemigroup of squares of $S$.
+\end{lemma}
+
+\begin{lemma}\label{qncommsemigroup}
+Let $S$ be a commutative semigroup and let $a,b\in S$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassdivisor}
+Let $R$ be a local commutative ring and let $g$ be a formal power series over $R$. If $g$ is nonzero modulo the maximal ideal, then $g$ is weierstrass-admissible.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassdiv}
+Let $R$ be a local commutative ring, let $g$ be a formal power series over $R$ and let $\mathfrak{m}$ be the unique maximal ideal of $R$. Suppose that $\mathfrak{m}$ is adically complete as an ideal and $g$ is nonzero modulo the maximal ideal. Then the weierstrass quotient of $g$ by $g$ is nonzero modulo the maximal ideal.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassmod}
+Let $R$ be a local commutative ring, let $g$ be a formal power series over $R$ and let $\mathfrak{m}$ be the unique maximal ideal of $R$. Suppose that $\mathfrak{m}$ is adically complete as an ideal and $g$ is nonzero modulo the maximal ideal. Then the weierstrass remainder of $g$ by $g$ is weakly eisenstein at $\mathfrak{m}$.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassprep}
+Let $R$ be a local commutative ring, let $g$ be a formal power series over $R$ and let $\mathfrak{m}$ be the unique maximal ideal of $R$. Suppose that $\mathfrak{m}$ is adically complete as an ideal and $g$ is nonzero modulo the maximal ideal. Then the weierstrass polynomial of $g$ is distinguished at $\mathfrak{m}$.
+\end{lemma}
+
+\begin{lemma}\label{qnweierstrassunit}
+Let $R$ be a local commutative ring, let $g$ be a formal power series over $R$ and let $\mathfrak{m}$ be the unique maximal ideal of $R$. Suppose that $\mathfrak{m}$ is adically complete as an ideal and $g$ is nonzero modulo the maximal ideal. Then the weierstrass unit of $g$ is nonzero modulo the maximal ideal.
+\end{lemma}
+
+\end{document}

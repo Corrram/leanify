@@ -1,0 +1,103 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv,
+% round 3, segment A): constant, finite-to-one and Northcott maps, inverses of maps on sets, extrema on a set, the kernel image of a set, the join of a relation, the coequalizer relation of two maps, codes of encodable and denumerable sets, transpositions and piecewise maps.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Maps on sets, relations and codes}
+
+\begin{lemma}\label{const-eq}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a constant map and let $x,y\in X$. Then $f(x)=f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{const-unique}
+Let $X$ be a one-element set, let $Y$ be a set and let $f\colon X\to Y$ be a map. Then $f$ is constant.
+\end{lemma}
+
+\begin{lemma}\label{injective-finite-to-one}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be an injective map. Then $f$ is finite-to-one.
+\end{lemma}
+
+\begin{lemma}\label{finite-finite-to-one}
+Let $X$ be a finite set, let $Y$ be a set and let $f\colon X\to Y$ be a map. Then $f$ is finite-to-one.
+\end{lemma}
+
+\begin{lemma}\label{northcott-finite}
+Let $X$ be a set, let $Y$ be a partially ordered set, let $f\colon X\to Y$ be a northcott map and let $b\in Y$. Then $\{x\in X : f(x)\le b\}$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{left-inv-on-inj-on}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ and $g\colon Y\to X$ be maps and let $A\subseteq X$. If $g$ is left inverse to $f$ on $A$, then $f$ is injective on $A$.
+\end{lemma}
+
+\begin{lemma}\label{right-inv-on}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ and $g\colon Y\to X$ be maps and let $B\subseteq Y$. If $g$ is right inverse to $f$ on $B$, then $f$ is left inverse to $g$ on $B$.
+\end{lemma}
+
+\begin{lemma}\label{right-inv-on-mono}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ and $g\colon Y\to X$ be maps and let $B,C\subseteq Y$. If $g$ is right inverse to $f$ on $B$ and $C\subseteq B$, then $g$ is right inverse to $f$ on $C$.
+\end{lemma}
+
+\begin{lemma}\label{inv-on-symm}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ and $g\colon Y\to X$ be maps, let $A\subseteq X$ and let $B\subseteq Y$. If $g$ is inverse to $f$ from $A$ to $B$, then $f$ is inverse to $g$ from $B$ to $A$.
+\end{lemma}
+
+\begin{lemma}\label{inv-on-left}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ and $g\colon Y\to X$ be maps, let $A\subseteq X$ and let $B\subseteq Y$. If $g$ is inverse to $f$ from $A$ to $B$, then $g$ is left inverse to $f$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{kern-image}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map, let $A\subseteq X$ and let $B$ be the kernel image of $A$ under $f$. Then $f^{-1}(B)\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{extremum-min}
+Let $X$ be a set, let $Y$ be a preordered set, let $f\colon X\to Y$ be a map, let $A\subseteq X$ and let $a\in X$. If $f(a)\le f(x)$ for every $x\in A$, then $f$ has an extremum on $A$ at $a$.
+\end{lemma}
+
+\begin{lemma}\label{extremum-max}
+Let $X$ be a set, let $Y$ be a preordered set, let $f\colon X\to Y$ be a map, let $A\subseteq X$ and let $a\in X$. If $f(x)\le f(a)$ for every $x\in A$, then $f$ has an extremum on $A$ at $a$.
+\end{lemma}
+
+\begin{lemma}\label{join-symm}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $S$ be the join of $R$. Then $S$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{join-refl}
+Let $X$ be a set and let $R$ be a relation on $X$. If $R$ is reflexive, then the join of $R$ is reflexive.
+\end{lemma}
+
+\begin{lemma}\label{coequalizer-rel}
+Let $X$ and $Y$ be sets, let $f,g\colon X\to Y$ be maps, let $\sim$ be the coequalizer relation of $f$ and $g$ and let $x\in X$. Then $f(x)\sim g(x)$.
+\end{lemma}
+
+\begin{lemma}\label{code-injective}
+Let $X$ be an encodable set and let $x,y\in X$. If the code of $x$ equals the code of $y$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{code-decoding}
+Let $X$ be a denumerable set and let $n$ be a nonnegative integer. Then the code of the decoding of $n$ in $X$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{swap-left}
+Let $X$ be a set, let $a,b\in X$ and let $s$ be the transposition of $a$ and $b$. Then $s(a)=b$.
+\end{lemma}
+
+\begin{lemma}\label{swap-right}
+Let $X$ be a set, let $a,b\in X$ and let $s$ be the transposition of $a$ and $b$. Then $s(b)=a$.
+\end{lemma}
+
+\begin{lemma}\label{piecewise-mem}
+Let $X$ and $Y$ be sets, let $f,g\colon X\to Y$ be maps, let $A\subseteq X$, let $h$ be the function equal to $f$ on $A$ and to $g$ elsewhere and let $x\in A$. Then $h(x)=f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{piecewise-not-mem}
+Let $X$ and $Y$ be sets, let $f,g\colon X\to Y$ be maps, let $A\subseteq X$, let $h$ be the function equal to $f$ on $A$ and to $g$ elsewhere and let $x\in X$. If $x\notin A$, then $h(x)=g(x)$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Fundamental interiors and frontiers, Besicovitch coverings, almost everywhere measurable representatives, measures bound on a measurable space.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Fundamental domains, measures as objects, representatives}
+
+\begin{lemma}\label{fundamentalinteriorof}
+Let $G$ be a group, let $X$ be an action set over $G$ and let $A\subseteq X$. Let $B$ be the fundamental interior of $A$. Then $B\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{fundamentalfrontierof}
+Let $G$ be a group, let $X$ be an action set over $G$ and let $A\subseteq X$. Let $B$ be the fundamental frontier of $A$. Then $B\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{addfundamentalinteriorof}
+Let $G$ be an additive group, let $X$ be an additive action set over $G$ and let $A\subseteq X$. Let $B$ be the additive fundamental interior of $A$. Then $B\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{addfundamentalfrontierof}
+Let $G$ be an additive group, let $X$ be an additive action set over $G$ and let $A\subseteq X$. Let $B$ be the additive fundamental frontier of $A$. Then $B\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{besicovitch}
+Let $X$ be a metric space with besicovitch coverings. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{unitpartitionindexof}
+Let $I$ be a set and let $x\colon I\to\mathbb{R}$ be a map. Let $i\in I$ and let $n\ge 1$ be an integer. Let $y$ be the unit-partition index of scale $n$ of $x$ at $i$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{unitpartitiontagof}
+Let $I$ be a set and let $x\colon I\to\mathbb{R}$ be a map. Let $i\in I$ and let $n\ge 1$ be an integer. Let $y$ be the unit-partition tag of scale $n$ of $x$ at $i$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{notconvergentseq}
+Let $I$ be a preordered set, let $X$ be a set and let $Y$ be an extended pseudometric space. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$ and let $g\colon X\to Y$ be a map. Let $n\ge 0$ be an integer and let $j\in I$. Let $B$ be the egorov set of $f$ to $g$ at precision $n$ from $j$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{aemeasurablemkof}
+Let $X$ be a measure space and let $Y$ be a measurable space. Let $f\colon X\to Y$ be a map and let $x\in X$. Let $y$ be the ae-measurable representative of $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{aestronglymeasurablemkof}
+Let $X$ be a measure space and let $Y$ be a topological space. Let $f\colon X\to Y$ be a map and let $x\in X$. Let $y$ be the ae-strongly-measurable representative of $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{aefinstronglymeasurablemkof}
+Let $X$ be a measure space and let $Y$ be a topological additive group. Let $f\colon X\to Y$ be a map and let $x\in X$. Let $y$ be the ae-finitely-strongly-measurable representative of $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{singularnullset}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $\nu$ be a measure on $X$. Let $A$ be the singular null set of $\mu$ against $\nu$. Then $A\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{aemeasurablemkunderof}
+Let $X$ be a measurable space and let $Y$ be a measurable space. Let $\mu$ be a measure on $X$, let $f\colon X\to Y$ be a map and let $x\in X$. Let $y$ be the ae-measurable representative of $f$ under $\mu$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{aestronglymeasurablemkunderof}
+Let $X$ be a measurable space and let $Y$ be a topological space. Let $\mu$ be a measure on $X$, let $f\colon X\to Y$ be a map and let $x\in X$. Let $y$ be the ae-strongly-measurable representative of $f$ under $\mu$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{aefinstronglymeasurablemkunderof}
+Let $X$ be a measurable space and let $Y$ be a topological additive group. Let $\mu$ be a measure on $X$, let $f\colon X\to Y$ be a map and let $x\in X$. Let $y$ be the ae-finitely-strongly-measurable representative of $f$ under $\mu$ at $x$. Then $y=y$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{addsubgroupcenter}
+Let $G$ be an additive group. Then $0$ lies in the additive centre of $G$.
+\end{lemma}
+
+\begin{lemma}\label{nilradical}
+Let $R$ be a commutative ring. Then $0$ lies in the nilradical of $R$.
+\end{lemma}
+
+\begin{lemma}\label{ringjacobson}
+Let $R$ be a ring. Then $0$ lies in the jacobson radical of the ring $R$.
+\end{lemma}
+
+\begin{lemma}\label{skewadjoint}
+Let $R$ be a star ring. Then $0$ lies in the skewadjoint part of $R$.
+\end{lemma}
+
+\begin{lemma}\label{uppercentral}
+Let $G$ be a group and let $n\ge0$ be an integer. Then $1$ lies in the $n$th term of the upper central series of $G$.
+\end{lemma}
+
+\begin{lemma}\label{addnormalizer}
+Let $G$ be an additive group and let $A\subseteq G$. Then $0$ lies in the normalizer of $A$.
+\end{lemma}
+
+\begin{lemma}\label{addcentralizer}
+Let $G$ be an additive group and let $A\subseteq G$. Then $0$ lies in the centralizer of $A$.
+\end{lemma}
+
+\begin{lemma}\label{fixingsubgroup}
+Let $G$ be a group, let $X$ be an action set over $G$ and let $A\subseteq X$. Then $1$ lies in the fixing subgroup of $A$.
+\end{lemma}
+
+\begin{lemma}\label{fixingaddsubgroup}
+Let $G$ be an additive group, let $X$ be an additive action set over $G$ and let $A\subseteq X$. Then $0$ lies in the fixing subgroup of $A$.
+\end{lemma}
+
+\begin{lemma}\label{addstabilizer}
+Let $G$ be an additive group, let $X$ be an additive action set over $G$ and let $x\in X$. Then $0$ lies in the stabilizer of $x$.
+\end{lemma}
+
+\begin{lemma}\label{addsubgroupfiniteindex}
+Let $G$ be a finite additive group and let $H$ be an additive subgroup of $G$. Then $H$ is of finite index.
+\end{lemma}
+
+\begin{lemma}\label{subgroupcharacteristic}
+Let $G$ be a group, let $H$ be a subgroup of $G$. If $H$ is characteristic, then $H$ is characteristic.
+\end{lemma}
+
+\begin{lemma}\label{addsubgroupcharacteristic}
+Let $G$ be an additive group, let $H$ be an additive subgroup of $G$. If $H$ is characteristic, then $H$ is characteristic.
+\end{lemma}
+
+\begin{lemma}\label{commensurable}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then $H$ is commensurable to $H$.
+\end{lemma}
+
+\begin{lemma}\label{finiterelindex}
+Let $G$ be a finite group and let $H$ and $K$ be subgroups of $G$. Then $H$ is of finite index in $K$.
+\end{lemma}
+
+\begin{lemma}\label{idealisradical}
+Let $R$ be a commutative ring and let $P$ be a prime ideal of $R$. Then $P$ is radical.
+\end{lemma}
+
+\begin{lemma}\label{submodulecofg}
+Let $R$ be a ring, let $M$ be a module over $R$ and let $N$ be a submodule of $M$. If $N$ is of finitely generated quotient, then $N$ is of finitely generated quotient.
+\end{lemma}
+
+\begin{lemma}\label{smodeq}
+Let $R$ be a ring, let $M$ be a module over $R$, let $N$ be a submodule of $M$ and let $x\in M$. Then $x$ is congruent to $x$ modulo $N$.
+\end{lemma}
+
+\end{document}

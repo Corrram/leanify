@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Numbers, sequences of numbers, complex analysis and number-theoretic structures: sets and sequences of natural numbers as real ones, the bounding sieve as an object, bivariate polynomials, functions of the maps from a type into the numbers, an argmin estimator of a family of measures, Mellin transforms, primitives and torus integrals.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Round six, batch P}
+
+\begin{lemma}\label{pnatcountof}
+Let $A\subseteq\mathbb{N}$ and let $n\ge0$ be an integer. Let $y$ be the counting function of $A$ at $n$. Then $0\le y$.
+\end{lemma}
+
+\begin{lemma}\label{pnatfindgreatestof}
+Let $A\subseteq\mathbb{N}$ and let $n\ge0$ be an integer. Let $y$ be the last member of $A$ up to $n$. Then $0\le y$.
+\end{lemma}
+
+\begin{lemma}\label{pschnirelmanndensityof}
+Let $A\subseteq\mathbb{N}$ and let $d$ be the schnirelmann density of $A$. Then $0\le d$.
+\end{lemma}
+
+\begin{lemma}\label{pnatprimrecof}
+Let $(a_n)_{n\in\mathbb{N}}$ be a sequence of real numbers. If $a$ is primitive recursive, then $a$ is primitive recursive.
+\end{lemma}
+
+\begin{lemma}\label{psuccdiffboundedof}
+Let $(a_n)_{n\in\mathbb{N}}$ be a sequence of real numbers. Let $c\ge0$ be an integer. If $a$ is successive-difference-bounded by $c$, then $a$ is successive-difference-bounded by $c$.
+\end{lemma}
+
+\begin{lemma}\label{psubadditivelimof}
+Let $(a_n)_{n\in\mathbb{N}}$ be a sequence of real numbers. Let $l$ be the subadditive limit of $a$. Then $l=l$.
+\end{lemma}
+
+\begin{lemma}\label{pgronwallboundof}
+Let $d$, $k$ and $e$ be real numbers. Let $y$ be the gronwall bound of $d$ with rate $k$ and defect $e$ at $0$. Then $y=d$.
+\end{lemma}
+
+\begin{lemma}\label{pchudnovskynumof}
+Let $n\ge0$ be an integer and let $y$ be the chudnovsky numerator of index $n$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{pchudnovskydenomof}
+Let $n\ge0$ be an integer and let $y$ be the chudnovsky denominator of index $n$. Then $0\le y$.
+\end{lemma}
+
+\begin{lemma}\label{pchudnovskytermof}
+Let $n\ge0$ be an integer and let $y$ be the chudnovsky term of index $n$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{pchudnovskysumof}
+Let $y$ be the chudnovsky sum. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{psiftedsumof}
+Let $s$ be a bounding sieve. Let $y$ be the sifted sum of $s$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{pmultsumof}
+Let $s$ be a bounding sieve. Let $d\ge1$ be an integer and let $y$ be the multiple sum of $s$ at $d$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{psieveremof}
+Let $s$ be a bounding sieve. Let $d\ge1$ be an integer and let $y$ be the sieve remainder of $s$ at $d$. Then $y=y$.
+\end{lemma}
+
+\end{document}

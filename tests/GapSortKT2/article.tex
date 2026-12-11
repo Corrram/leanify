@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) that the base types `[0,\infty]` and `ℕ∞` and multivariate power series opened: maps in a Lebesgue space and Lebesgue norms, the sequence spaces, extended gauges, spectral radii, densities with values in `[0,\infty]`, Hölder norms, oscillations, separated sets, covering and packing numbers, Krull dimensions, lengths and support dimensions, extended orders of vanishing, generalized eigenspaces of an order in `ℕ∞`, maps of a differentiability class, substitution into a power series and weighted orders.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lebesgue spaces, extended numbers and dimensions, batch KT}
+
+\begin{lemma}\label{lpaddconst}
+Let $p\in[0,\infty]$. Then the quasi-triangle constant of exponent $p$ is less than $\infty$.
+\end{lemma}
+
+\begin{lemma}\label{krull}
+Let $K$ be a field. Then the krull dimension of $K$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{krullorder}
+Let $X$ be a partially ordered set and let $x\in X$. If $y=x$ for every $y\in X$, then the krull dimension of the order $X$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{length}
+Let $R$ be a ring and let $M$ be a module over $R$. If $x=0$ for every $x\in M$, then the length of the module $M$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{covering}
+Let $X$ be a metric space and let $A\subseteq X$. Then the covering number of $A$ at scale $1$ is at most the extended cardinality of $A$.
+\end{lemma}
+
+\begin{lemma}\label{packing}
+Let $X$ be a metric space and let $A\subseteq X$. Then the packing number of $A$ at scale $1$ is at most the extended cardinality of $A$.
+\end{lemma}
+
+\begin{lemma}\label{chain}
+Let $X$ be a set and let $r$ be a relation on $X$. Then the chain height of $\emptyset$ under $r$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{minorder}
+Let $G$ be a group. Then the minimal order of $G$ is at least $1$.
+\end{lemma}
+
+\begin{lemma}\label{graphball}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $v\in V$. Then $v$ lies in the graph ball of radius $1$ around $v$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{contdiff}
+Let $K$ be a nontrivially normed field, let $E$ and $F$ be normed spaces over $K$, let $n$ be an extended natural number, let $x\in E$ and let $f\colon E\to F$ be a map. If $n\ge 1$ and $f$ is of differentiability class $n$ at $x$, then $f$ is differentiable at $x$.
+\end{lemma}
+
+\begin{lemma}\label{contdiffwithin}
+Let $K$ be a nontrivially normed field, let $E$ and $F$ be normed spaces over $K$, let $n$ be an extended natural number, let $s\subseteq E$, let $x\in E$ and let $f\colon E\to F$ be a map. If $f$ is of differentiability class $n$ at $x$, then $f$ is of differentiability class $n$ within $s$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{eigen}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $c\in R$, let $k$ be an extended natural number and let $T\colon M\to M$ be a map. Then the generalized eigenspace of order $k$ of $T$ for $c$ equals the generalized eigenspace of order $k$ of $T$ for $c$.
+\end{lemma}
+
+\begin{lemma}\label{weighted}
+Let $R$ be a commutative ring, let $X$ be a set, let $w\colon X\to\mathbb{R}$ be a map and let $f$ be a multivariate power series over $R$ with variables in $X$. Suppose that $w(i)\in\mathbb{N}$ for every $i\in X$. Then the weighted order of $f$ for the weights $w$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{anorder}
+Let $K$ be a nontrivially normed field, let $E$ be a normed space over $K$, let $f\colon K\to E$ be a map and let $z\in K$. If $f(x)=0$ for every $x\in K$, then the extended order of vanishing of $f$ at $z$ is infinite.
+\end{lemma}
+
+\begin{lemma}\label{subst}
+Let $R$ be a commutative ring, let $X$ be a set, let $a$ be a multivariate power series over $R$ with variables in $X$, let $g$ be a multivariate power series over $R$ with variables in $X$ and let $f$ be a formal power series over $R$. Suppose that $a$ is admissible for substitution. If $g$ equals the substitution of $a$ into the power series $f$, then $g$ equals the substitution of $a$ into the power series $f$.
+\end{lemma}
+
+\begin{lemma}\label{mvmap}
+Let $R$ be a commutative ring, let $X$ be a set, let $f$ be a multivariate power series over $R$ with variables in $X$ and let $\varphi\colon R\to R$ be a ring homomorphism. Then the coefficientwise image of $f$ under $\varphi$ equals the coefficientwise image of $f$ under $\varphi$.
+\end{lemma}
+
+\begin{lemma}\label{krullspace}
+Let $X$ be a nonempty topological space. Then the krull dimension of the space $X$ is at most the krull dimension of the space $X$.
+\end{lemma}
+
+\begin{lemma}\label{supportdim}
+Let $R$ be a commutative ring and let $M$ be a nontrivial module over $R$. Then the support dimension of the module $M$ is at most the support dimension of the module $M$.
+\end{lemma}
+
+\begin{lemma}\label{mkmetric}
+Let $X$ be a Borel metric space, let $m\colon[0,\infty]\to[0,\infty]$ be a map and let $A\subseteq X$. Let $\nu$ be a measure on $X$. If $\nu$ equals the metric measure with gauge $m$, then the measure of $A$ under $\nu$ is at most the measure of $A$ under $\nu$.
+\end{lemma}
+
+\begin{lemma}\label{lconv}
+Let $G$ be a Borel topological additive group, let $\mu$ be a measure on $G$ and let $f\colon G\to[0,\infty]$ and $g\colon G\to[0,\infty]$ be maps. Then the extended convolution of $f$ and $g$ with respect to $\mu$ equals the extended convolution of $f$ and $g$ with respect to $\mu$.
+\end{lemma}
+
+\end{document}

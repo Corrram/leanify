@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) said through sorts built from types of the article: the disjoint union of two types (Mathlib `Sum`) with the copies of the elements, the disjoint union of two sets and of two multisets, and the left and right parts of a set; finitely supported families (`Finsupp`) with their values, support, single-point families, updates, erasing a point, the part on a set, the disagreement set, the nonzero values and the family of a map supported on a finite set; multi-indices (`σ →₀ ℕ`) with their degree, the unit multi-index and the multinomial coefficient; and polynomials in several variables (`MvPolynomial`) with their coefficients, variables, constant polynomials, monomials, values, total degree, degree in a variable, monomial support, homogeneity, formal partial derivatives and division by a monomial.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sorts built from two types, batch KN}
+
+\begin{lemma}\label{mvcoeffc}
+Let $R$ be a commutative ring, let $X$ be a set, let $a\in R$, let $m$ be a multi-index on $X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the monomial with exponents $m$ and coefficient $a$, then the coefficient of $p$ at $m$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{mvvars}
+Let $R$ be a commutative ring, let $X$ be a set and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Then the variable set of $p$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{mvcoeffs}
+Let $R$ be a commutative ring, let $X$ be a set, let $p$ be a multivariate polynomial over $R$ with variables in $X$ and let $m$ be a multi-index on $X$. If the coefficient of $p$ at $m$ is nonzero, then the coefficient of $p$ at $m$ lies in the coefficient set of $p$.
+\end{lemma}
+
+\begin{lemma}\label{mvsupport}
+Let $R$ be a commutative ring, let $X$ be a set, let $p$ be a multivariate polynomial over $R$ with variables in $X$ and let $m$ be a multi-index on $X$. If the coefficient of $p$ at $m$ is nonzero, then $m$ lies in the monomial support of $p$.
+\end{lemma}
+
+\begin{lemma}\label{mvhom}
+Let $R$ be a commutative ring, let $X$ be a set, let $i\in X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the indeterminate of $i$ over $R$, then $p$ is homogeneous of total degree $1$.
+\end{lemma}
+
+\begin{lemma}\label{mvdegreeof}
+Let $R$ be a commutative ring, let $X$ be a set, let $p$ be a multivariate polynomial over $R$ with variables in $X$ and let $i\in X$. Then the degree of $p$ in the variable $i$ is at most the total degree of $p$.
+\end{lemma}
+
+\begin{lemma}\label{mvmodmonomial}
+Let $R$ be a commutative ring, let $X$ be a set, let $p$ be a multivariate polynomial over $R$ with variables in $X$, let $q$ be a multivariate polynomial over $R$ with variables in $X$ and let $m$ be a multi-index on $X$. If $q$ equals the remainder of $p$ by the monomial with exponents $m$, then the coefficient of $q$ at $m$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{mvpderiv}
+Let $R$ be a commutative ring, let $X$ be a set, let $a\in R$, let $i\in X$, let $m$ be a multi-index on $X$, let $p$ be a multivariate polynomial over $R$ with variables in $X$ and let $q$ be a multivariate polynomial over $R$ with variables in $X$. Suppose that $p$ equals the constant polynomial of $a$ with variables in $X$. If $q$ equals the formal partial derivative in the variable $i$ of $p$, then the coefficient of $q$ at $m$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{mvsymmetric}
+Let $R$ be a commutative ring, let $X$ be a set, let $a\in R$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the constant polynomial of $a$ with variables in $X$, then $p$ is symmetric.
+\end{lemma}
+
+\begin{lemma}\label{mvdegrees}
+Let $R$ be a commutative ring, let $X$ be a set, let $a\in R$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the constant polynomial of $a$ with variables in $X$, then the cardinality of the degree multiset of $p$ equals $0$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations of wave 1 that need no device: objects and morphisms built from morphisms of a category (pullbacks, pushouts, kernels, cokernels, images, equalizers, products, coproducts, biproducts), relations and kinds of morphisms, whiskering and tensor products of morphisms; adjectives and relations of measures, measures built from measures, independence, laws and moments.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Limits, monoidal morphisms, measures and probability (wave 1 direct rows, batch Y, part 3)}
+
+\begin{lemma}\label{ypullback}
+Let $C$ be a category with pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. Let $P$ be the pullback of $f$ and $g$. If $g$ is an isomorphism, then $P$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{ypushout}
+Let $C$ be a category with pushouts, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon X\to Z$ be morphisms. Let $P$ be the pushout of $f$ and $g$. If $g$ is an isomorphism, then $P$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{ykernel}
+Let $C$ be a preadditive category with kernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $K$ be the kernel of $f$. If $f$ is a monomorphism, then $K$ is a zero object.
+\end{lemma}
+
+\begin{lemma}\label{ycokernel}
+Let $C$ be a preadditive category with cokernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $Q$ be the cokernel of $f$. If $f$ is an epimorphism, then $Q$ is a zero object.
+\end{lemma}
+
+\begin{lemma}\label{yimage}
+Let $C$ be a category with images, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $I$ be the image of $f$. If $f$ is a monomorphism, then $I$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{yequalizer}
+Let $C$ be a category with equalizers, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $E$ be the equalizer object of $f$ and $f$. Then $E$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{ycoequalizer}
+Let $C$ be a category with coequalizers, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $Q$ be the coequalizer object of $f$ and $f$. Then $Q$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{yabelianimage}
+Let $C$ be a abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $I$ be the abelian image of $f$ and let $J$ be the abelian coimage of $f$. Then $I$ is isomorphic as an object to $J$.
+\end{lemma}
+
+\begin{lemma}\label{yabeliancoimage}
+Let $C$ be a abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $I$ be the abelian coimage of $f$ and let $J$ be the abelian image of $f$. Then $I$ is isomorphic as an object to $J$.
+\end{lemma}
+
+\begin{lemma}\label{ydiagonalobj}
+Let $C$ be a category with pullbacks, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Let $D$ be the self-pullback of $f$. If $f$ is a monomorphism, then $D$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{ypullbackfst}
+Let $C$ be a category with pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. If $g$ is a monomorphism, then the first pullback projection of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ypullbacksnd}
+Let $C$ be a category with pullbacks, let $X,Y,Z\in C$ and let $f\colon X\to Z$ and $g\colon Y\to Z$ be morphisms. If $f$ is a monomorphism, then the second pullback projection of $f$ and $g$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ypushoutinl}
+Let $C$ be a category with pushouts, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon X\to Z$ be morphisms. If $g$ is an epimorphism, then the first pushout inclusion of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ypushoutinr}
+Let $C$ be a category with pushouts, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon X\to Z$ be morphisms. If $f$ is an epimorphism, then the second pushout inclusion of $f$ and $g$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{ykernelι}
+Let $C$ be a preadditive category with kernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the kernel inclusion of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{ycokernelπ}
+Let $C$ be a preadditive category with cokernels, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the cokernel projection of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{yimageι}
+Let $C$ be a category with images, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the image inclusion of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{yfactorthruimage}
+Let $C$ be a category with images, let $X,Y\in C$, let $f\colon X\to Y$ be a morphism and suppose that $C$ has equalizers. Then the image corestriction of $f$ is an epimorphism.
+\end{lemma}
+
+\end{document}

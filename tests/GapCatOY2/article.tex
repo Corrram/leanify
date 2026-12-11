@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent OY, checkpoint 1): the slice category $C/X$ and the coslice category $X/C$ as categories that the reading builds (stated as Mathlib Over X and Under X), the forgetful, postcomposition, precomposition, pullback and pushout functors, the functor of a functor between slice categories, products and coproducts with the base, their isomorphisms, adjunctions and equivalences, classes of morphisms of a slice category, and pseudo-equality in an abelian category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Slice and coslice categories, batch OY}
+
+\begin{lemma}\label{oypushoutcomp}
+Let $C$ be a category with pushouts, let $X,Y,Z\in C$, let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms and let $F\colon X/C\to Y/C$ and $G\colon Y/C\to Z/C$ be functors. If the pushout functor of $f$ from $X/C$ to $Y/C$ is naturally isomorphic to $F$ and the pushout functor of $g$ from $Y/C$ to $Z/C$ is naturally isomorphic to $G$, then the pushout functor of $g\circ f$ from $X/C$ to $Z/C$ is naturally isomorphic to $G\circ F$.
+\end{lemma}
+
+\begin{lemma}\label{oyovermapiso}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the postcomposition functor of $f$ from $C/X$ to $C/Y$ is an equivalence of categories.
+\end{lemma}
+
+\begin{lemma}\label{oyundermapiso}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then the precomposition functor of $f$ from $Y/C$ to $X/C$ is an equivalence of categories.
+\end{lemma}
+
+\begin{lemma}\label{oyoverpostequiv}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $X\in C$ and let $Y\in D$. If $F(X)=Y$ and $F$ is an equivalence of categories, then the slice functor of $F$ from $C/X$ to $D/Y$ is an equivalence of categories.
+\end{lemma}
+
+\begin{lemma}\label{oyunderpostequiv}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $X\in C$ and let $Y\in D$. If $F(X)=Y$ and $F$ is an equivalence of categories, then the coslice functor of $F$ from $X/C$ to $Y/D$ is an equivalence of categories.
+\end{lemma}
+
+\begin{lemma}\label{oyoverpostcomp}
+Let $C$, $D$ and $E$ be categories, let $F\colon C\to D$ and $G\colon D\to E$ be functors, let $X\in C$, $Y\in D$ and $Z\in E$ and let $P\colon C/X\to D/Y$ and $Q\colon D/Y\to E/Z$ be functors. Suppose that $F(X)=Y$ and $G(Y)=Z$. If the slice functor of $F$ from $C/X$ to $D/Y$ is naturally isomorphic to $P$ and the slice functor of $G$ from $D/Y$ to $E/Z$ is naturally isomorphic to $Q$, then the slice functor of $G\circ F$ from $C/X$ to $E/Z$ is naturally isomorphic to $Q\circ P$.
+\end{lemma}
+
+\begin{lemma}\label{oystarpullback}
+Let $C$ be a category with pullbacks with binary products, let $X,Y\in C$, let $f\colon X\to Y$ be a morphism and let $S\colon C\to C/Y$, $P\colon C/Y\to C/X$ and $T\colon C\to C/X$ be functors. Suppose that the product functor of the slice category $C/Y$ is naturally isomorphic to $S$. If the pullback functor of $f$ from $C/Y$ to $C/X$ is naturally isomorphic to $P$ and the product functor of the slice category $C/X$ is naturally isomorphic to $T$, then $P\circ S$ is naturally isomorphic to $T$.
+\end{lemma}
+
+\end{document}

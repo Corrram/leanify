@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Primcodable types and primitive recursive and computable maps, maps of two arguments as families of maps, two maps one after the other, truncations, covering indices.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Computability, maps of two arguments, exact pairs of maps}
+
+\begin{lemma}\label{primcodable}
+Let $X$ be a primcodable set and let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{primrec_computable}
+Let $X$ and $Y$ be primcodable sets and let $f\colon X\to Y$ be a map. If $f$ is primitive recursive, then $f$ is computable.
+\end{lemma}
+
+\begin{lemma}\label{primrecpred}
+Let $X$ be a primcodable set and let $A\subseteq X$. If $A$ is primitive recursively decidable, then $A$ is primitive recursively decidable.
+\end{lemma}
+
+\begin{lemma}\label{computablepred}
+Let $X$ be a primcodable set and let $A\subseteq X$. If $A$ is computably decidable, then $A$ is computably decidable.
+\end{lemma}
+
+\begin{lemma}\label{primrec2famof}
+Let $X$, $Y$ and $Z$ be primcodable sets. Let $(f_x)_{x\in X}$ be a family of maps from $Y$ to $Z$. If $f$ is jointly primitive recursive, then $f$ is jointly primitive recursive.
+\end{lemma}
+
+\begin{lemma}\label{computable2famof}
+Let $X$, $Y$ and $Z$ be primcodable sets. Let $(f_x)_{x\in X}$ be a family of maps from $Y$ to $Z$. If $f$ is jointly computable, then $f$ is jointly computable.
+\end{lemma}
+
+\begin{lemma}\label{primrecrel}
+Let $X$ and $Y$ be primcodable sets. Let $R$ be a relation from $X$ to $Y$. If $R$ is primitive recursively decidable as a relation, then $R$ is primitive recursively decidable as a relation.
+\end{lemma}
+
+\begin{lemma}\label{injective2}
+Let $X$, $Y$ and $Z$ be sets. Let $(f_x)_{x\in X}$ be a family of maps from $Y$ to $Z$. Let $a,b\in X$ and let $y\in Y$. If $f$ is jointly injective and $f_a(y)=f_b(y)$, then $a=b$.
+\end{lemma}
+
+\begin{lemma}\label{image2}
+Let $X$, $Y$ and $Z$ be sets. Let $(f_x)_{x\in X}$ be a family of maps from $Y$ to $Z$. Let $A\subseteq X$ and let $B\subseteq Y$. Let $C$ be the joint image of $A$ and $B$ under $f$. Then $C\subseteq C$.
+\end{lemma}
+
+\begin{lemma}\label{unifcont2}
+Let $X$, $Y$ and $Z$ be uniform spaces. Let $(f_x)_{x\in X}$ be a family of maps from $Y$ to $Z$. If $f$ is jointly uniformly continuous, then $f$ is jointly uniformly continuous.
+\end{lemma}
+
+\begin{lemma}\label{exactpairof}
+Let $X$ and $Y$ be sets and let $Z$ be an additive group. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be maps. If $f$ is exact before $g$, then $f$ is exact before $g$.
+\end{lemma}
+
+\begin{lemma}\label{mulexactpairof}
+Let $X$ and $Y$ be sets and let $Z$ be a group. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be maps. If $f$ is multiplicatively exact before $g$, then $f$ is multiplicatively exact before $g$.
+\end{lemma}
+
+\begin{lemma}\label{truncation}
+Let $X$ be a set and let $f\colon X\to\mathbb{R}$ be a map. Let $A\in\mathbb{R}$ and let $x\in X$. Let $y$ be the truncation of $f$ at level $A$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{haarindexof}
+Let $G$ be a group and let $K,V\subseteq G$. Let $n$ be the covering index of $K$ by translates of $V$. Then $0\le n$.
+\end{lemma}
+
+\begin{lemma}\label{haaraddindexof}
+Let $G$ be an additive group and let $K,V\subseteq G$. Let $n$ be the additive covering index of $K$ by translates of $V$. Then $0\le n$.
+\end{lemma}
+
+\end{document}

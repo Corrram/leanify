@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger skipped before and reopened by the audit of 2026-12-08: Lindelöf, sigma-compact, simply connected and totally separated subsets, the upper and the lower set topology, the column of a matrix, the graph of a map on a set, the region between two functions, Fibonacci numbers and Bézout coefficients at the integers, heights on product formula fields and number fields, eigenvalues of Hermitian matrices and symmetric maps, the conformal factor, the LDL decomposition; and the defects of the audit: the diagonal matrix of a family, analytic on a set, the supremum and the infimum of a subset of a complete lattice.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Reopened by the skip audit, batch W}
+
+\begin{lemma}\label{mulheight}
+Let $K$ be a product formula field, let $I$ be a finite index set and let $x\colon I\to K$ be a map. Let $h$ be the multiplicative height of $x$. Then $1\le h$.
+\end{lemma}
+
+\begin{lemma}\label{logheight}
+Let $K$ be a product formula field, let $I$ be a finite index set and let $x\colon I\to K$ be a map. Let $h$ be the logarithmic height of $x$. Then $0\le h$.
+\end{lemma}
+
+\begin{lemma}\label{totalweight}
+Let $K$ be a product formula field and let $w$ be the total weight of $K$. Then $0\le w$.
+\end{lemma}
+
+\begin{lemma}\label{nfmulheight1}
+Let $K$ be a number field and let $x\in K$. Let $h$ be the relative multiplicative height of $x$. Then $1\le h$.
+\end{lemma}
+
+\begin{lemma}\label{nflogheight}
+Let $K$ be a number field, let $I$ be a finite index set and let $x\colon I\to K$ be a map. Let $h$ be the relative logarithmic height of $x$. Then $0\le h$.
+\end{lemma}
+
+\begin{lemma}\label{absmulheight}
+Let $K$ be a number field and let $x\in K$. Let $h$ be the absolute multiplicative height of $x$ and let $l$ be the absolute logarithmic height of $x$. Then $l=l$.
+\end{lemma}
+
+\begin{lemma}\label{hermeigenvalue}
+Let $K$ be an rclike field, let $I$ be a finite index set and let $A$ be a square matrix over $K$ indexed by $I$. Let $k\ge1$ be an integer and let $\lambda$ be the $k$th largest eigenvalue of $A$. If $A$ is not Hermitian, then $\lambda=0$.
+\end{lemma}
+
+\begin{lemma}\label{hermeigenvalues}
+Let $K$ be an rclike field, let $I$ be a finite index set and let $A$ be a square matrix over $K$ indexed by $I$. Let $i\in I$ and let $\lambda$ be the eigenvalue of $A$ at $i$. If $A$ is not Hermitian, then $\lambda=0$.
+\end{lemma}
+
+\begin{lemma}\label{symmetric}
+Let $E$ be a real inner product space and let $T\colon E\to E$ be a map. If $T$ is symmetric, then $T$ is linear.
+\end{lemma}
+
+\begin{lemma}\label{symmeigenvalue}
+Let $E$ be a real inner product space and let $T\colon E\to E$ be a map. Let $k\ge1$ be an integer and let $\lambda$ be the $k$th largest eigenvalue of $T$. If $T$ is not symmetric, then $\lambda=0$.
+\end{lemma}
+
+\begin{lemma}\label{conformalfactor}
+Let $E$ and $F$ be real inner product spaces and let $f\colon E\to F$ be a map. Let $x\in E$ and let $c$ be the conformal factor of $f$ at $x$. If $f$ is conformal at $x$, then $0<c$.
+\end{lemma}
+
+\begin{lemma}\label{ldldiag}
+Let $K$ be an rclike field, let $I$ be a finite totally ordered index set and let $A$ be a square matrix over $K$ indexed by $I$. Then the diagonal LDL factor of $A$ is diagonal.
+\end{lemma}
+
+\begin{lemma}\label{ldllower}
+Let $K$ be an rclike field, let $I$ be a finite totally ordered index set and let $A$ be a square matrix over $K$ indexed by $I$. Then the lower LDL factor of $A$ equals the lower LDL factor of $A$.
+\end{lemma}
+
+\begin{lemma}\label{isvanishingon}
+Let $X$ be a topological space and let $F$ be a real test function space over $X$. Let $T\colon F\to\mathbb{R}$ be a map and let $U,V\subseteq X$. If $T$ is vanishing on $U$ and $V\subseteq U$, then $T$ is vanishing on $V$.
+\end{lemma}
+
+\end{document}

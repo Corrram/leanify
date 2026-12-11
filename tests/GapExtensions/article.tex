@@ -1,0 +1,137 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment D: algebras and extensions over a ring or a field of the
+% article (integral, separable, Galois, normal, of finite type, étale, smooth, unramified),
+% fraction fields, algebraic and separable closures, Hopf algebras.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Algebras and extensions over a ring or a field}
+
+\begin{lemma}\label{galois-normal}
+Let $K$ be a field and let $L$ be a Galois extension of $K$. Then $L$ is normal.
+\end{lemma}
+
+\begin{lemma}\label{galois-separable}
+Let $K$ be a field and let $L$ be a Galois extension of $K$. Then $L$ is separable.
+\end{lemma}
+
+\begin{lemma}\label{normal-separable-galois}
+Let $K$ be a field and let $L$ be an extension of $K$. If $L$ is normal and $L$ is separable, then $L$ is Galois.
+\end{lemma}
+
+\begin{lemma}\label{finite-galois}
+Let $K$ be a field and let $L$ be a finite Galois extension of $K$. Then $L$ is normal.
+\end{lemma}
+
+\begin{lemma}\label{integral-element}
+Let $R$ be a commutative ring and let $A$ be an integral algebra over $R$. Let $x\in A$. Then $x$ is integral over $R$.
+\end{lemma}
+
+\begin{lemma}\label{separable-element}
+Let $K$ be a field and let $L$ be a separable extension of $K$. Let $x\in L$. Then $x$ is separable over $K$.
+\end{lemma}
+
+\begin{lemma}\label{finite-integral}
+Let $K$ be a field and let $L$ be a finite extension of $K$. Then $L$ is integral.
+\end{lemma}
+
+\begin{lemma}\label{finite-dimensional-integral}
+Let $R$ be a commutative ring and let $A$ be a finite-dimensional algebra over $R$. Then $A$ is integral.
+\end{lemma}
+
+\begin{lemma}\label{purely-inseparable-integral}
+Let $K$ be a field and let $L$ be a purely inseparable extension of $K$. Then $L$ is integral.
+\end{lemma}
+
+\begin{lemma}\label{fp-finite-type}
+Let $R$ be a commutative ring and let $A$ be a finitely presented commutative algebra over $R$. Then $A$ is of finite type.
+\end{lemma}
+
+\begin{lemma}\label{fg-finite-type}
+Let $R$ be a commutative ring and let $A$ be a finitely generated algebra over $R$. Then $A$ is of finite type.
+\end{lemma}
+
+\begin{lemma}\label{finite-type-ess}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$ of finite type. Then $A$ is essentially of finite type.
+\end{lemma}
+
+\begin{lemma}\label{etale-formally-etale}
+Let $R$ be a commutative ring and let $A$ be an étale commutative algebra over $R$. Then $A$ is formally étale.
+\end{lemma}
+
+\begin{lemma}\label{smooth-formally-smooth}
+Let $R$ be a commutative ring and let $A$ be a smooth commutative algebra over $R$. Then $A$ is formally smooth.
+\end{lemma}
+
+\begin{lemma}\label{unramified-formally-unramified}
+Let $R$ be a commutative ring and let $A$ be an unramified commutative algebra over $R$. Then $A$ is formally unramified.
+\end{lemma}
+
+\begin{lemma}\label{unramified-finite-type}
+Let $R$ be a commutative ring and let $A$ be an unramified commutative algebra over $R$. Then $A$ is of finite type.
+\end{lemma}
+
+\begin{lemma}\label{formally-etale-smooth}
+Let $R$ be a commutative ring and let $A$ be a formally etale commutative algebra over $R$. Then $A$ is formally smooth.
+\end{lemma}
+
+\begin{lemma}\label{formally-etale-unramified}
+Let $R$ be a commutative ring and let $A$ be a formally étale commutative algebra over $R$. Then $A$ is formally unramified.
+\end{lemma}
+
+\begin{lemma}\label{etale-smooth}
+Let $R$ be a commutative ring and let $A$ be an etale commutative algebra over $R$. Then $A$ is smooth.
+\end{lemma}
+
+\begin{lemma}\label{quasi-finite}
+Let $R$ be a commutative ring and let $A$ be a quasi-finite commutative algebra over $R$. Let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{transcendental}
+Let $R$ be a commutative ring and let $A$ be a transcendental algebra over $R$. Let $a\in A$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{fraction-field}
+Let $R$ be an integral domain and let $K$ be a fraction field of $R$. Let $x\in K$. Then $x\cdot 1=x$.
+\end{lemma}
+
+\begin{lemma}\label{field-of-fractions}
+Let $R$ be an integral domain and let $K$ be a field of fractions of $R$. Let $x,y\in K$. Then $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{algebraic-closure}
+Let $K$ be a field and let $L$ be an algebraic closure of $K$. Then $L$ is algebraically closed.
+\end{lemma}
+
+\begin{lemma}\label{separable-closure}
+Let $K$ be a field and let $L$ be a separable closure of $K$. Then $L$ is separably closed.
+\end{lemma}
+
+\begin{lemma}\label{sep-degree}
+Let $K$ be a field and let $L$ be an extension of $K$. Then the separable degree of $L$ over $K$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{insep-degree}
+Let $K$ be a field and let $L$ be a field extension of $K$. Then the inseparable degree of $L$ over $K$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{hopf-algebra}
+Let $R$ be a commutative ring and let $A$ be a Hopf algebra over $R$. Let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{cocommutative}
+Let $R$ be a commutative ring and let $C$ be a cocommutative coalgebra over $R$. Let $x\in C$. Then $x+0=x$.
+\end{lemma}
+
+\begin{lemma}\label{group-like}
+Let $R$ be a commutative ring and let $C$ be a coalgebra over $R$. Let $a\in C$. If $a$ is group-like, then $a+0=a$.
+\end{lemma}
+
+\end{document}

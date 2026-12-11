@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={numbers,arithmetic,combinatorics}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the fields `combinatorics` and `arithmetic` added from the ledger of what Mathlib
+% has (mathlib-gap/ledger.tsv), round 3: the superfactorial, the large and small Schroeder
+% numbers, the partitions of a set into blocks of equal size, the bit length and the Szudzik
+% unpairing, the p-adic valuations of integers and rational numbers, the p-adic norm and the
+% integer square root.
+% Every statement is Mathlib's, and its proof is a lemma of Mathlib.
+
+\section{Counting numbers}
+
+\begin{lemma}\label{superfactorial-two}
+The superfactorial of $2$ equals $2$.
+\end{lemma}
+
+We write $f_n$ for the superfactorial of $n$.
+
+\begin{lemma}\label{superfactorial-succ}
+For every nonnegative integer $n$, $f_{n+1}=(n+1)!f_n$.
+\end{lemma}
+
+\begin{lemma}\label{large-schroder-two}
+The $2$th large Schröder number equals $6$.
+\end{lemma}
+
+\begin{lemma}\label{large-schroder-even}
+For every positive integer $n$, the $n$th large Schröder number is even.
+\end{lemma}
+
+We write $r_n$ for the $n$th large Schröder number. We write $t_n$ for the $n$th small Schröder number.
+
+\begin{lemma}\label{small-schroder}
+For every positive integer $n$, $2t_{n+1}=r_n$.
+\end{lemma}
+
+\begin{lemma}\label{uniform-bell-one}
+For every nonnegative integer $m$, the number of partitions of a set into $m$ blocks of $1$ elements equals $1$.
+\end{lemma}
+
+\section{Bits and pairing}
+
+\begin{lemma}\label{bit-length-eight}
+The bit length of $8$ equals $4$.
+\end{lemma}
+
+We write $P(a,b)$ for the Szudzik pairing of $a$ and $b$. We write $u(n)$ for the first component of the Szudzik unpairing of $n$. We write $v(n)$ for the second component of the Szudzik unpairing of $n$.
+
+\begin{lemma}\label{unpair-fst}
+For all nonnegative integers $a$ and $b$, $u(P(a,b))=a$.
+\end{lemma}
+
+\begin{lemma}\label{unpair-snd}
+For all nonnegative integers $a$ and $b$, $v(P(a,b))=b$.
+\end{lemma}
+
+\section{Valuations and square roots}
+
+We write $w_p(n)$ for the $p$-adic valuation of the integer $n$. We write $h_p(x)$ for the $p$-adic valuation of the rational number $x$. We write $N_p(x)$ for the $p$-adic norm of $x$.
+
+\begin{lemma}\label{padic-val-int}
+For every prime $p$, $w_p(-p)=1$.
+\end{lemma}
+
+\begin{lemma}\label{padic-val-rat}
+For every prime $p$, $h_p(1/p)=-1$.
+\end{lemma}
+
+\begin{lemma}\label{padic-norm}
+For every prime $p$, $N_p(p)=1/p$.
+\end{lemma}
+
+\begin{lemma}\label{int-sqrt}
+For every integer $n$, the integer square root of $n^2$ equals $|n|$.
+\end{lemma}
+
+\end{document}

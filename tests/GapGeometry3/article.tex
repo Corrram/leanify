@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): cospherical and concyclic sets, points between points, the affine segment and the inversion in a sphere, tangent cones, conformal maps, maps of temperate growth and d-smooth maps of diffeological spaces.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Spheres, betweenness, inversion and maps of real normed spaces}
+
+\begin{lemma}\label{cospherical-subset}
+Let $X$ be a metric space, let $A\subseteq X$ be cospherical and let $B\subseteq A$. Then $B$ is cospherical.
+\end{lemma}
+
+\begin{lemma}\label{cospherical-singleton}
+Let $X$ be a metric space and let $x\in X$. Then $\{x\}$ is cospherical.
+\end{lemma}
+
+\begin{lemma}\label{concyclic-cospherical}
+Let $E$ be a real normed space and let $A\subseteq E$ be concyclic. Then $A$ is cospherical.
+\end{lemma}
+
+\begin{lemma}\label{concyclic-subset}
+Let $E$ be a real normed space, let $A\subseteq E$ be concyclic and let $B\subseteq A$. Then $B$ is concyclic.
+\end{lemma}
+
+\begin{lemma}\label{concyclic-singleton}
+Let $E$ be a real normed space and let $x\in E$. Then $\{x\}$ is concyclic.
+\end{lemma}
+
+\begin{lemma}\label{sbtw-wbtw}
+Let $E$ be a real normed space and let $x,y,z\in E$. If $y$ is strictly between $x$ and $z$, then $y$ is weakly between $x$ and $z$.
+\end{lemma}
+
+\begin{lemma}\label{wbtw-symm}
+Let $E$ be a real normed space and let $x,y,z\in E$. If $y$ is weakly between $x$ and $z$, then $y$ is weakly between $z$ and $x$.
+\end{lemma}
+
+\begin{lemma}\label{sbtw-symm}
+Let $E$ be a real normed space and let $x,y,z\in E$. If $y$ is strictly between $x$ and $z$, then $y$ is strictly between $z$ and $x$.
+\end{lemma}
+
+\begin{lemma}\label{wbtw-self-left}
+Let $E$ be a real normed space and let $x,y\in E$. Then $x$ is weakly between $x$ and $y$.
+\end{lemma}
+
+\begin{lemma}\label{sbtw-ne-left}
+Let $E$ be a real normed space and let $x,y,z\in E$. If $y$ is strictly between $x$ and $z$, then $y\neq x$.
+\end{lemma}
+
+\begin{lemma}\label{affine-segment-comm}
+Let $E$ be a real normed space and let $x,y\in E$. Then the affine segment between $x$ and $y$ equals the affine segment between $y$ and $x$.
+\end{lemma}
+
+\begin{lemma}\label{inversion-self}
+Let $E$ be a real inner product space, let $c\in E$ and let $r$ be a real number. Then the inversion of $c$ in the sphere with center $c$ and radius $r$ equals $c$.
+\end{lemma}
+
+\begin{lemma}\label{inversion-zero-radius}
+Let $E$ be a real inner product space and let $c,x\in E$. Then the inversion of $x$ in the sphere with center $c$ and radius $0$ equals $c$.
+\end{lemma}
+
+\begin{lemma}\label{tangent-cone-univ}
+Let $E$ be a real normed space and let $x\in E$. Then the tangent cone of $E$ at $x$ equals $E$.
+\end{lemma}
+
+\begin{lemma}\label{pos-tangent-cone-univ}
+Let $E$ be a real normed space and let $x\in E$. Then the positive tangent cone of $E$ at $x$ equals $E$.
+\end{lemma}
+
+\begin{lemma}\label{conformal-at}
+Let $E$ and $F$ be real normed spaces, let $f\colon E\to F$ be conformal and let $x\in E$. Then $f$ is conformal at $x$.
+\end{lemma}
+
+\begin{lemma}\label{conformal-id}
+Let $E$ be a real normed space and let $f\colon E\to E$ be a map. If $f(x)=x$ for every $x\in E$, then $f$ is conformal.
+\end{lemma}
+
+\begin{lemma}\label{temperate-growth-continuous}
+Let $E$ and $F$ be real normed spaces and let $f\colon E\to F$ be a map. If $f$ is of temperate growth, then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{dsmooth-const}
+Let $X$ be a diffeological space, let $Y$ be a diffeological space, let $y\in Y$ and let $f\colon X\to Y$ be a map. If $f(x)=y$ for every $x\in X$, then $f$ is d-smooth.
+\end{lemma}
+
+\begin{lemma}\label{dsmooth-id}
+Let $X$ be a diffeological space and let $f\colon X\to X$ be a map. If $f(x)=x$ for every $x\in X$, then $f$ is d-smooth.
+\end{lemma}
+
+\end{document}

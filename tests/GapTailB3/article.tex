@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Regular scalars, torsion, projections, incidence configurations, unique differentiability, integral curves, Freiman homomorphisms, reducibility.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Single rows: algebra, analysis, combinatorics, computability}
+
+\begin{lemma}\label{uniquediffon}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $A\subseteq E$. If $A$ is open, then $A$ is of unique differentiability.
+\end{lemma}
+
+\begin{lemma}\label{uniquediffwithinat}
+Let $K$ be a nontrivially normed field and let $E$ be a normed space over $K$. Let $A\subseteq E$ and let $x\in A$. If $A$ is of unique differentiability, then $A$ is of unique differentiability at $x$.
+\end{lemma}
+
+\begin{lemma}\label{taylorcoeffwithin}
+Let $E$ be a real normed space and let $f\colon\mathbb{R}\to E$ be a map. Let $A\subseteq\mathbb{R}$, let $t\in\mathbb{R}$ and let $n\ge0$ be an integer. Let $y$ be the taylor coefficient of $f$ of order $n$ within $A$ at $t$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{isintegralcurve}
+Let $E$ be a real normed space, let $\gamma\colon\mathbb{R}\to E$ be a map and let $v\colon E\to E$ be a map. If $\gamma$ is flowing along $v$, then $\gamma$ is flowing along $v$.
+\end{lemma}
+
+\begin{lemma}\label{isintegralcurveon}
+Let $E$ be a real normed space, let $\gamma\colon\mathbb{R}\to E$ be a map and let $v\colon E\to E$ be a map. Let $A\subseteq\mathbb{R}$. If $\gamma$ is flowing along $v$, then $\gamma$ is flowing along $v$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{isintegralcurveat}
+Let $E$ be a real normed space, let $\gamma\colon\mathbb{R}\to E$ be a map and let $v\colon E\to E$ be a map. Let $t\in\mathbb{R}$. If $\gamma$ is flowing along $v$, then $\gamma$ is flowing along $v$ near $t$.
+\end{lemma}
+
+\begin{lemma}\label{fouriercoeffon}
+Let $E$ be a complex normed space and let $f\colon\mathbb{R}\to E$ be a map. Let $a,b\in\mathbb{R}$ and let $n$ be an integer. Let $y$ be the fourier coefficient of $f$ of index $n$ between $a$ and $b$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{uniformconvexonof}
+Let $E$ be a real normed space and let $f\colon E\to\mathbb{R}$ be a map. Let $A\subseteq E$ and let $\varphi\colon\mathbb{R}\to\mathbb{R}$ be a map. If $f$ is uniformly convex on $A$ with modulus function $\varphi$, then $f$ is uniformly convex on $A$ with modulus function $\varphi$.
+\end{lemma}
+
+\begin{lemma}\label{uniformconcaveonof}
+Let $E$ be a real normed space and let $f\colon E\to\mathbb{R}$ be a map. Let $A\subseteq E$ and let $\varphi\colon\mathbb{R}\to\mathbb{R}$ be a map. If $f$ is uniformly concave on $A$ with modulus function $\varphi$, then $f$ is uniformly concave on $A$ with modulus function $\varphi$.
+\end{lemma}
+
+\begin{lemma}\label{approxaddsubgroup}
+Let $G$ be an additive group, let $K$ be a real number and let $A$ be an additively $K$-approximate subset of $G$. Then $0\in A$.
+\end{lemma}
+
+\begin{lemma}\label{addspanof}
+Let $G$ be a finite additive abelian group and let $A\subseteq G$. Let $B$ be the signed-sum span of $A$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{mulspanof}
+Let $G$ be a finite abelian group and let $A\subseteq G$. Let $B$ be the signed-product span of $A$. Then $B\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{addfreiman}
+Let $M$ and $N$ be additive commutative monoids and let $f\colon M\to N$ be a map. Let $A\subseteq M$, let $B\subseteq N$ and let $n\ge0$ be an integer. If $f$ is additively freiman-bijective of order $n$ on $A$ onto $B$, then $f$ is additively freiman of order $n$ on $A$ into $B$.
+\end{lemma}
+
+\begin{lemma}\label{mulfreiman}
+Let $M$ and $N$ be commutative monoids and let $f\colon M\to N$ be a map. Let $A\subseteq M$, let $B\subseteq N$ and let $n\ge0$ be an integer. If $f$ is freiman-bijective of order $n$ on $A$ onto $B$, then $f$ is freiman of order $n$ on $A$ into $B$.
+\end{lemma}
+
+\begin{lemma}\label{addfreimaniso}
+Let $M$ and $N$ be additive commutative monoids and let $f\colon M\to N$ be a map. Let $A\subseteq M$, let $B\subseteq N$ and let $n\ge0$ be an integer. If $f$ is additively freiman-bijective of order $n$ on $A$ onto $B$, then $f$ is additively freiman-bijective of order $n$ on $A$ onto $B$.
+\end{lemma}
+
+\begin{lemma}\label{mulfreimaniso}
+Let $M$ and $N$ be commutative monoids and let $f\colon M\to N$ be a map. Let $A\subseteq M$, let $B\subseteq N$ and let $n\ge0$ be an integer. If $f$ is freiman-bijective of order $n$ on $A$ onto $B$, then $f$ is freiman-bijective of order $n$ on $A$ onto $B$.
+\end{lemma}
+
+\begin{lemma}\label{exchangeproperty}
+Let $X$ be a set and let $\mathcal{A}$ be a set of subsets of $X$. If $\mathcal{A}$ is base-exchanging, then $\mathcal{A}$ is base-exchanging.
+\end{lemma}
+
+\end{document}

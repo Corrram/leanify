@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Sets with a relation, semiconjugation, commuting maps, hemicontinuous set-valued maps, translations of actions, two maps from one type.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Relations on sets, maps of a set, set-valued maps}
+
+\begin{lemma}\label{lowerhemiatof}
+Let $X$ and $Y$ be topological spaces and let $(F_x)_{x\in X}$ be a family of subsets of $Y$. Let $a\in X$. If $F$ is lower hemicontinuous at $a$, then $F$ is lower hemicontinuous at $a$.
+\end{lemma}
+
+\begin{lemma}\label{lowerhemionof}
+Let $X$ and $Y$ be topological spaces and let $(F_x)_{x\in X}$ be a family of subsets of $Y$. Let $A\subseteq X$. If $F$ is lower hemicontinuous on $A$, then $F$ is lower hemicontinuous on $A$.
+\end{lemma}
+
+\begin{lemma}\label{lowerhemiwithinatof}
+Let $X$ and $Y$ be topological spaces and let $(F_x)_{x\in X}$ be a family of subsets of $Y$. Let $A\subseteq X$ and let $a\in X$. If $F$ is lower hemicontinuous at $a$ within $A$, then $F$ is lower hemicontinuous at $a$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{mabs_le}
+Let $G$ be a group with a lattice order and let $a\in G$. Let $m$ be the multiplicative absolute value of $a$. Then $a\le m$.
+\end{lemma}
+
+\begin{lemma}\label{logderiv}
+Let $K$ be a nontrivially normed field, let $f\colon K\to K$ be a map and let $x\in K$. Let $y$ be the logarithmic derivative of $f$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{continuousconstvadd}
+Let $G$ be an additive monoid and let $X$ be an additive action set over $G$ with continuous additive translations. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{measurableconstvadd}
+Let $G$ be an additive monoid and let $X$ be a measurable-space additive action set over $G$ with measurable additive translations. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{measurableconstsmul}
+Let $G$ be a group and let $X$ be a measurable-space action set over $G$ with measurable translations. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{monovaryof}
+Let $I$ be a set and let $X$ and $Y$ be preordered sets. Let $f\colon I\to X$ and $g\colon I\to Y$ be maps. If $f$ is monovarying along $g$, then $f$ is monovarying along $g$.
+\end{lemma}
+
+\begin{lemma}\label{antivaryof}
+Let $I$ be a set and let $X$ and $Y$ be preordered sets. Let $f\colon I\to X$ and $g\colon I\to Y$ be maps. If $f$ is antivarying along $g$, then $f$ is antivarying along $g$.
+\end{lemma}
+
+\begin{lemma}\label{monovaryonof}
+Let $I$ be a set and let $X$ and $Y$ be preordered sets. Let $f\colon I\to X$ and $g\colon I\to Y$ be maps and let $A\subseteq I$. If $f$ is monovarying along $g$ on $A$, then $f$ is monovarying along $g$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{antivaryonof}
+Let $I$ be a set and let $X$ and $Y$ be preordered sets. Let $f\colon I\to X$ and $g\colon I\to Y$ be maps and let $A\subseteq I$. If $f$ is antivarying along $g$ on $A$, then $f$ is antivarying along $g$ on $A$.
+\end{lemma}
+
+\begin{lemma}\label{factorsthrough}
+Let $I$ be a set and let $X$ and $Y$ be preordered sets. Let $f\colon I\to X$ and $g\colon I\to Y$ be maps and let $A\subseteq I$. If $f$ is monovarying along $g$, then $f$ is monovarying along $g$ on $A$.
+\end{lemma}
+
+\end{document}

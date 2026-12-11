@@ -1,0 +1,108 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment C, round 2: subsets, points and maps of topological spaces (separation of sets, sequential closure, components, semicontinuity at a point), and sets of a real normed space (star-convex, strictly convex, balanced and absorbent sets, the gauge).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib; a claim
+% that says only that a closure is closed binds the type with the class of the row.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subsets and maps of spaces; sets of a real normed space}
+
+\begin{lemma}\label{quasi-separated}
+Let $X$ be a topological space and let $A\subseteq X$ be a quasi-separated subset. Let $B\subseteq A$. Then $B$ is a quasi-separated subset.
+\end{lemma}
+
+\begin{lemma}\label{preperfect}
+Let $X$ be a topological space and let $A\subseteq X$ be preperfect. Then the closure of $A$ is preperfect.
+\end{lemma}
+
+\begin{lemma}\label{separated-nhds}
+Let $X$ be a topological space and let $A,B\subseteq X$. If $A$ is separated from $B$ by neighbourhoods, then $B$ is separated from $A$ by neighbourhoods.
+\end{lemma}
+
+\begin{lemma}\label{seq-closed}
+Let $X$ be a topological space and let $A\subseteq X$ be closed. Then $A$ is sequentially closed.
+\end{lemma}
+
+\begin{lemma}\label{seq-closure}
+Let $X$ be a topological space, let $A\subseteq X$ and let $S$ be the sequential closure of $A$. Then $A\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{metric-separated}
+Let $X$ be a pseudometric space and let $A,B\subseteq X$. If $A$ is metrically separated from $B$, then $B$ is metrically separated from $A$.
+\end{lemma}
+
+\begin{lemma}\label{coborder}
+Let $X$ be a topological space, let $A\subseteq X$ and let $C$ be the coborder of $A$. Then $A\subseteq C$.
+\end{lemma}
+
+\begin{lemma}\label{irreducible-component}
+Let $X$ be a topological space, let $x\in X$ and let $C$ be the irreducible component of $x$. Then $x\in C$.
+\end{lemma}
+
+\begin{lemma}\label{joined-in}
+Let $X$ be a topological space, let $A\subseteq X$ and let $x,y\in X$. If $x$ is joined to $y$ by a path in $A$, then $y$ is joined to $x$ by a path in $A$.
+\end{lemma}
+
+\begin{lemma}\label{path-component-in}
+Let $X$ be a topological space, let $A\subseteq X$, let $x\in A$ and let $C$ be the path component of $x$ in $A$. Then $x\in C$.
+\end{lemma}
+
+\begin{lemma}\label{topologically-nilpotent}
+Let $R$ be a topological ring and let $a\in R$ with $a=0$. Then $a$ is topologically nilpotent.
+\end{lemma}
+
+\begin{lemma}\label{strict-map}
+Let $X$ and $Y$ be topological spaces and let $f\colon X\to Y$ be a continuous open map. Then $f$ is a strict map.
+\end{lemma}
+
+\begin{lemma}\label{separated-map}
+Let $X$ be a topological space, let $Y$ be a set and let $f\colon X\to Y$ be an injective map. Then $f$ is separated.
+\end{lemma}
+
+\begin{lemma}\label{locally-injective}
+Let $X$ be a topological space, let $Y$ be a set and let $f\colon X\to Y$ be an injective map. Then $f$ is locally injective.
+\end{lemma}
+
+\begin{lemma}\label{lsc-at}
+Let $X$ be a topological space, let $Y$ be a partially ordered set and let $f\colon X\to Y$ be a lower semicontinuous map. Let $x\in X$. Then $f$ is lower semicontinuous at $x$.
+\end{lemma}
+
+\begin{lemma}\label{usc-at}
+Let $X$ be a topological space, let $Y$ be a partially ordered set and let $f\colon X\to Y$ be an upper semicontinuous map. Let $x\in X$. Then $f$ is upper semicontinuous at $x$.
+\end{lemma}
+
+\begin{lemma}\label{generic-points}
+Let $X$ be a topological space, let $G$ be the set of generic points of $X$ and let $x\in G$. Then $x\in G$.
+\end{lemma}
+
+\begin{lemma}\label{baire-measurable}
+Let $X$ be a topological space and let $A\subseteq X$ be open. Then $A$ is Baire measurable.
+\end{lemma}
+
+\begin{lemma}\label{star-convex}
+Let $E$ be a normed space, let $A\subseteq E$ be convex and let $x\in A$. Then $A$ is star-convex at $x$.
+\end{lemma}
+
+\begin{lemma}\label{strictly-convex-set}
+Let $E$ be a normed space and let $A\subseteq E$ be a strictly convex set. Then $A$ is convex.
+\end{lemma}
+
+\begin{lemma}\label{balanced}
+Let $E$ be a normed space, let $A\subseteq E$ be balanced and let $B\subseteq E$ be balanced. Then $A\cap B$ is balanced.
+\end{lemma}
+
+\begin{lemma}\label{absorbent}
+Let $E$ be a normed space, let $A\subseteq E$ be absorbent and let $B\subseteq E$ with $A\subseteq B$. Then $B$ is absorbent.
+\end{lemma}
+
+\begin{lemma}\label{gauge}
+Let $E$ be a normed space, let $A\subseteq E$ and let $x\in E$. Then $0$ is at most the gauge of $A$ at $x$.
+\end{lemma}
+
+\end{document}

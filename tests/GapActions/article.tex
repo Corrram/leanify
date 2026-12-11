@@ -1,0 +1,125 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): shelves, racks and quandles, torsors and action sets, modules, algebras
+% and Lie algebras over a ring of the article, and elements of monoids (regular, central,
+% additive units) (segment B).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Actions, shelves and elements of monoids}
+
+\begin{lemma}\label{shelf}
+Let $S$ be a shelf and let $x,y,z\in S$. Let $u$ be the shelf action of $y$ on $z$, let $v$ be the shelf action of $x$ on $y$ and let $w$ be the shelf action of $x$ on $z$. Then the shelf action of $x$ on $u$ equals the shelf action of $v$ on $w$.
+\end{lemma}
+
+\begin{lemma}\label{rack}
+Let $R$ be a rack and let $x,y\in R$. Then the shelf action of $x$ on the inverse shelf action of $x$ on $y$ equals $y$.
+\end{lemma}
+
+\begin{lemma}\label{quandle}
+Let $Q$ be a quandle and let $x\in Q$. Then the shelf action of $x$ on $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{involutory-rack}
+Let $R$ be an involutory rack and let $x,y\in R$. Then the shelf action of $x$ on the shelf action of $x$ on $y$ equals $y$.
+\end{lemma}
+
+\begin{lemma}\label{torsor}
+Let $G$ be a group and let $P$ be a torsor over $G$. Then $P$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{add-action}
+Let $G$ be an additive monoid and let $X$ be an additive action set over $G$. Let $x\in X$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{lie-ring-module}
+Let $L$ be a Lie ring and let $M$ be a Lie ring module over $L$. Let $m\in M$. Then $m+0=m$.
+\end{lemma}
+
+\begin{lemma}\label{injective-module}
+Let $R$ be a ring and let $M$ be an injective module over $R$. Let $m\in M$. Then $m+0=m$.
+\end{lemma}
+
+\begin{lemma}\label{fp-module}
+Let $R$ be a ring and let $M$ be a finitely presented module over $R$. Let $m\in M$. Then $0+m=m$.
+\end{lemma}
+
+\begin{lemma}\label{stably-free-module}
+Let $R$ be a ring and let $M$ be a stably free module over $R$. Let $m\in M$. Then $m-m=0$.
+\end{lemma}
+
+\begin{lemma}\label{central-algebra}
+Let $K$ be a field and let $A$ be a central algebra over $K$. Let $a\in A$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{azumaya-algebra}
+Let $R$ be a commutative ring and let $A$ be an Azumaya algebra over $R$. Let $a\in A$. Then $1\cdot a=a$.
+\end{lemma}
+
+\begin{lemma}\label{simple-lie}
+Let $K$ be a field and let $L$ be a simple Lie algebra over $K$. Let $x\in L$. Then $[x,x]=0$.
+\end{lemma}
+
+\begin{lemma}\label{killing-lie}
+Let $K$ be a field and let $L$ be a Killing Lie algebra over $K$. Let $x\in L$. Then $[x,x]=0$.
+\end{lemma}
+
+\begin{lemma}\label{central-radical}
+Let $K$ be a field and let $L$ be a Lie algebra over $K$ with central radical. Let $x\in L$. Then $[x,x]=0$.
+\end{lemma}
+
+\begin{lemma}\label{trivial-radical}
+Let $K$ be a field and let $L$ be a Lie algebra over $K$ with trivial radical. Let $x,y\in L$. Then $[x,y]=-[y,x]$.
+\end{lemma}
+
+\begin{lemma}\label{faithful-action}
+Let $G$ be a group and let $X$ be a faithful action set over $G$. Let $g\in G$ and let $x\in X$. Then $g^{-1}\cdot(g\cdot x)=x$.
+\end{lemma}
+
+\begin{lemma}\label{transitive-action}
+Let $G$ be a group and let $X$ be a transitive action set over $G$. Let $x,y\in X$. Then there is $g\in G$ with $g\cdot x=y$.
+\end{lemma}
+
+\begin{lemma}\label{add-unit}
+Let $M$ be an additive monoid and let $a\in M$. If $a=0$, then $a$ is an additive unit.
+\end{lemma}
+
+\begin{lemma}\label{regular}
+Let $M$ be a monoid and let $a\in M$. If $a$ is left regular and right regular, then $a$ is regular.
+\end{lemma}
+
+\begin{lemma}\label{add-regular}
+Let $M$ be an additive monoid and let $a\in M$. If $a$ is additively left regular and additively right regular, then $a$ is additively regular.
+\end{lemma}
+
+\begin{lemma}\label{central}
+Let $M$ be a monoid and let $a,b\in M$. If $a$ is central, then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{add-central}
+Let $M$ be an additive monoid and let $a,b\in M$. If $a$ is additively central, then $a+b=b+a$.
+\end{lemma}
+
+\begin{lemma}\label{primal}
+Let $M$ be a monoid and let $a\in M$. If $a$ is invertible, then $a$ is primal.
+\end{lemma}
+
+\begin{lemma}\label{centralizer}
+Let $M$ be a monoid and let $A\subseteq M$ and $B\subseteq M$ with $A\subseteq B$. Let $c\in M$. If $c$ lies in the centralizer of $B$, then $c$ lies in the centralizer of $A$.
+\end{lemma}
+
+\begin{lemma}\label{add-center}
+Let $M$ be an additive monoid and let $A\subseteq M$. Let $c\in M$. If $c$ lies in the additive center of $M$, then $c$ lies in the additive centralizer of $A$.
+\end{lemma}
+
+\begin{lemma}\label{normalizer-condition}
+Let $G$ be a group satisfying the normalizer condition and let $a\in G$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\end{document}

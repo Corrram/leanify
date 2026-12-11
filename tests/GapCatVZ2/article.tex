@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, batch VZ, checkpoint 1) said through the categories, functors and classes of batch U: short complexes said by their two morphisms (homology, cycles, opcycles up to isomorphism), classes of morphisms and of objects of model categories, Serre classes and closure properties of classes of objects, relations of classes of morphisms (factorization systems, descent, cancellation), local objects and morphisms, shifts, and morphisms of abelian categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory rows, batch VZ}
+
+\begin{lemma}\label{injobj}
+Let $C$ be a category and let $X\in C$. If $X$ is an injective object, then $X$ lies in the class of injective objects of $C$.
+\end{lemma}
+
+\begin{lemma}\label{projobj}
+Let $C$ be a category and let $X\in C$. If $X$ is a projective object, then $X$ lies in the class of projective objects of $C$.
+\end{lemma}
+
+\begin{lemma}\label{morphmonoidal}
+Let $C$ be a monoidal category and let $W$ be a class of morphisms of $C$. If $W$ is monoidal as a class of morphisms, then $W$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{morphmonoidalstable}
+Let $C$ be a monoidal category and let $W$ be a monoidally stable class of morphisms of $C$. Then $W$ is monoidally stable.
+\end{lemma}
+
+\begin{lemma}\label{ofpostcomp}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$ with the two-out-of-three property. Then $W$ is with the of-postcomp property with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{ofprecomp}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$ with the two-out-of-three property. Then $W$ is with the of-precomp property with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{wfsfact}
+Let $C$ be a category and let $W$ and $V$ be classes of morphisms of $C$. If $W$ is forming a weak factorization system before $V$, then $W$ is factoring all morphisms before $V$.
+\end{lemma}
+
+\begin{lemma}\label{descends}
+Let $C$ be a category and let $W$ and $V$ be classes of morphisms of $C$. If $W$ is descending along $V$, then $W$ is descending along $V$.
+\end{lemma}
+
+\begin{lemma}\label{codescends}
+Let $C$ be a category and let $W$ and $V$ be classes of morphisms of $C$. If $W$ is codescending along $V$, then $W$ is codescending along $V$.
+\end{lemma}
+
+\begin{lemma}\label{respectsleft}
+Let $C$ be a category and let $W$ and $V$ be classes of morphisms of $C$. If $W$ is respecting $V$, then $W$ is stable under precomposition by $V$.
+\end{lemma}
+
+\begin{lemma}\label{respectsright}
+Let $C$ be a category and let $W$ and $V$ be classes of morphisms of $C$. If $W$ is respecting $V$, then $W$ is stable under postcomposition by $V$.
+\end{lemma}
+
+\begin{lemma}\label{morphretracts}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$ and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. If $f\in W$, then $f$ lies in the retract closure of $W$.
+\end{lemma}
+
+\begin{lemma}\label{morphmap}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $W$ be a class of morphisms of $C$ and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. If $f\in W$, then $F(f)$ lies in the image class of $W$ under $F$.
+\end{lemma}
+
+\begin{lemma}\label{objmap}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $A$ be a subset of $C$ and let $X\in A$. Then $F(X)$ lies in the image class of $A$ under $F$.
+\end{lemma}
+
+\begin{lemma}\label{relrep}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $X,Y\in D$ and let $f\colon X\to Y$ be an isomorphism. Then $f$ is relatively representable along $F$.
+\end{lemma}
+
+\begin{lemma}\label{serreisoclosed}
+Let $C$ be an abelian category and let $A$ be a serre class of $C$. Then $A$ is isomorphism-closed.
+\end{lemma}
+
+\begin{lemma}\label{serreclosedundersubobjects}
+Let $C$ be an abelian category and let $A$ be a serre class of $C$. Then $A$ is stable under subobjects.
+\end{lemma}
+
+\begin{lemma}\label{serreclosedunderquotients}
+Let $C$ be an abelian category and let $A$ be a serre class of $C$. Then $A$ is stable under quotients.
+\end{lemma}
+
+\end{document}

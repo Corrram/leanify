@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, 2026-12-10, batch QB checkpoint 2): the maximal nilpotent ideal of a Lie algebra; restricted power series, Gauss norms, formal inverses, logarithms and the Bernoulli power series; absorbing filters and approximate identities; the logarithm of a power in a monoid and the arc length on the circle; vertical integrability; primary components, scalars without zero divisors on a module, submonoids of inverses in localizations, augmentation ideals, adic Cauchy sequences, exceptional linear automorphisms, Hecke triples, elemental subalgebras, saturations, isotypic components, central series of additive groups, inertia subgroups and the primes over an ideal in a Dedekind domain.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lie algebras, power series, filters, localizations and central series, batch QB}
+
+\begin{lemma}\label{qbmaxnilpotentideal}
+Let $K$ be a field and let $L$ be a Lie algebra over $K$. Then $0$ lies in the maximal nilpotent ideal of $L$.
+\end{lemma}
+
+\begin{lemma}\label{qbisrestricted}
+Let $R$ be a normed ring, let $f$ be a formal power series over $R$ and let $c$ be a real number. If $f$ is restricted at radius $c$, then $f$ is restricted at radius $c$.
+\end{lemma}
+
+\begin{lemma}\label{qbhasgaussnorm}
+Let $R$ be a ring, let $f$ be a formal power series over $R$, let $v\colon R\to\mathbb{R}$ be a map and let $c$ be a real number. If $f$ is gauss-bounded for $v$ at $c$, then $f$ is gauss-bounded for $v$ at $c$.
+\end{lemma}
+
+\begin{lemma}\label{qbgaussnorm}
+Let $R$ be a ring, let $f$ be a formal power series over $R$, let $v\colon R\to\mathbb{R}$ be a map and let $c$ be a real number. If $f$ is gauss-bounded for $v$ at $c$, then the gauss norm of $f$ for $v$ at $c$ equals the gauss norm of $f$ for $v$ at $c$.
+\end{lemma}
+
+\begin{lemma}\label{qbinvofunit}
+Let $R$ be a ring, let $f$ be a formal power series over $R$ and let $a\in R$. If $a$ is a unit, then the formal inverse of $f$ for the unit $a$ equals the formal inverse of $f$ for the unit $a$.
+\end{lemma}
+
+\begin{lemma}\label{qbinvunitssub}
+Let $R$ be a ring and let $a\in R$. If $a$ is a unit, then the formal inverse of the unit $a$ minus the variable equals the formal inverse of the unit $a$ minus the variable.
+\end{lemma}
+
+\begin{lemma}\label{qbbernoulliseries}
+Let $K$ be a field of characteristic zero. Then the constant coefficient of the bernoulli power series over $K$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{qbbernoulliprimeseries}
+Let $K$ be a field of characteristic zero. Then the constant coefficient of the positive bernoulli power series over $K$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{qbaddascending}
+Let $G$ be an additive group and let $(H_n)_{n\ge0}$ be a sequence of subsets of $G$. If $H$ is ascending central as a sequence of additive subgroups, then $H$ is ascending central as a sequence of additive subgroups.
+\end{lemma}
+
+\begin{lemma}\label{qbadddescending}
+Let $G$ be an additive group and let $(H_n)_{n\ge0}$ be a sequence of subsets of $G$. If $H$ is descending central as a sequence of additive subgroups, then $H$ is descending central as a sequence of additive subgroups.
+\end{lemma}
+
+\begin{lemma}\label{qbinertia}
+Let $G$ be a group, let $M$ be an acted additive abelian group over $G$ and let $N$ be an additive subgroup of $M$. Then $1$ lies in the inertia subgroup of $N$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{qbprimesover}
+Let $R$ be a commutative ring, let $B$ be a dedekind domain and an algebra over $R$, let $p$ be an ideal of $R$ and let $P\subseteq B$. If $P$ lies in the finite set of primes over $p$ in $B$, then $P$ lies in the finite set of primes over $p$ in $B$.
+\end{lemma}
+
+\begin{lemma}\label{qblogof}
+Let $K$ be a field of characteristic zero and let $f$ be a formal power series over $K$. If the constant coefficient of $f$ equals $1$, then the formal logarithm of $f$ equals the formal logarithm of $f$.
+\end{lemma}
+
+\begin{lemma}\label{qbfilterabsorbing}
+Let $K$ be a normed field, let $V$ be a vector space over $K$ and let $A\subseteq V$. Then $V$ lies in the absorbing filter of $A$ over $K$.
+\end{lemma}
+
+\begin{lemma}\label{qbapproximateunit}
+Let $R$ be a topological ring and let $\mathcal{F}$ be a filter on $R$. If $\mathcal{F}$ is approximating the identity, then $\mathcal{F}$ is approximating the identity.
+\end{lemma}
+
+\begin{lemma}\label{qbsubmonoidlog}
+Let $M$ be a monoid and let $n\in M$. Then the least exponent of $n$ giving $n$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{qbprimarycomponent}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $I$ be an ideal of $R$. Then $0$ lies in the primary component of $M$ for the ideal $I$.
+\end{lemma}
+
+\begin{lemma}\label{qbisotypic}
+Let $R$ be a ring, let $M$ be a module over $R$ and let $N\subseteq M$. If $N$ lies in the set of isotypic components of $M$, then $N$ lies in the set of isotypic components of $M$.
+\end{lemma}
+
+\end{document}

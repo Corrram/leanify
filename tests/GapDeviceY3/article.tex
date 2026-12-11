@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations about more kinds of bundled bijections (relation isomorphisms, star algebra, uniform, Lie algebra, ordered ring, affine and continuous affine isomorphisms, dilation equivalences) and the reflection in a subspace, said through the device of the map that the bundled object is.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bijections and embeddings said as maps (wave 1, batch Y, part 2)}
+
+\begin{lemma}\label{relisosymm}
+Let $X$ be a nonempty set, let $Y$ be a set, let $R$ be a relation on $X$, let $S$ be a relation on $Y$ and let $f\colon X\to Y$ be a map. Let $g$ be the inverse relation isomorphism of $f$ for $R$ and $S$ and let $y\in Y$. If $f$ is carrying $R$ to $S$, then $f(g(y))=y$.
+\end{lemma}
+
+\begin{lemma}\label{staralgequivsymm}
+Let $K$ be a commutative ring, let $A$ be a star ring and an algebra over $K$ and let $B$ be a star ring and an algebra over $K$. Let $f\colon A\to B$ be a star algebra isomorphism, let $g$ be the inverse star algebra isomorphism of $f$ and let $x\in A$. Then $g(f(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{uniformequivsymm}
+Let $X$ be a nonempty uniform space, let $Y$ be a uniform space and let $f\colon X\to Y$ be a uniform isomorphism. Let $g$ be the inverse uniform isomorphism of $f$ and let $y\in Y$. Then $f(g(y))=y$.
+\end{lemma}
+
+\begin{lemma}\label{lieequivsymm}
+Let $K$ be a field, let $L$ and $M$ be lie algebras over $K$ and let $f\colon L\to M$ be a lie algebra isomorphism. Let $g$ be the inverse lie algebra isomorphism of $f$ and let $x\in L$. Then $g(f(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{dilationequivsymm}
+Let $X$ be a nonempty metric space, let $Y$ be a metric space and let $f\colon X\to Y$ be a dilation equivalence. Let $g$ be the inverse dilation equivalence of $f$ and let $y\in Y$. Then $f(g(y))=y$.
+\end{lemma}
+
+\begin{lemma}\label{orderringisosymm}
+Let $X$ and $Y$ be ordered fields and let $f\colon X\to Y$ be an ordered ring isomorphism. Let $g$ be the inverse ordered ring isomorphism of $f$ and let $x\in X$. Then $g(f(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{affineequivsymm}
+Let $K$ be a field, let $V$ and $W$ be vector spaces over $K$ and let $f\colon V\to W$ be an affine isomorphism. Let $g$ be the inverse affine isomorphism of $f$ and let $w\in W$. Then $f(g(w))=w$.
+\end{lemma}
+
+\begin{lemma}\label{caffineequivsymm}
+Let $K$ be a normed field, let $V$ and $W$ be normed spaces over $K$ and let $f\colon V\to W$ be a continuous affine isomorphism. Let $g$ be the inverse continuous affine isomorphism of $f$. Then $g$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{submodulereflection}
+Let $K$ be an rclike field, let $V$ be a finite-dimensional inner product space over $K$ and let $U$ be a subspace of $V$. Let $s$ be the reflection in $U$ and let $x\in U$. Then $s(x)=x$.
+\end{lemma}
+
+\end{document}

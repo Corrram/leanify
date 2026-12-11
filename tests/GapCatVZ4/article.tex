@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, batch VZ, checkpoint 1) said through the categories, functors and classes of batch U: short complexes said by their two morphisms (homology, cycles, opcycles up to isomorphism), classes of morphisms and of objects of model categories, Serre classes and closure properties of classes of objects, relations of classes of morphisms (factorization systems, descent, cancellation), local objects and morphisms, shifts, and morphisms of abelian categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory rows, batch VZ}
+
+\begin{lemma}\label{deterministic}
+Let $C$ be a copy-discard monoidal category and let $X\in C$. Then $\mathrm{id}_X$ is deterministic.
+\end{lemma}
+
+\begin{lemma}\label{jointlymono}
+Let $C$ be a category, let $R,X,Y\in C$ and let $f\colon R\to X$ and $g\colon R\to Y$ be morphisms. If $f$ is a monomorphism, then $f$ is jointly monic beside $g$.
+\end{lemma}
+
+\begin{lemma}\label{coimageimagecomparison}
+Let $C$ be an abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the coimage-image comparison of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{abelianimageiota}
+Let $C$ be an abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the abelian image inclusion of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{abeliancoimagepi}
+Let $C$ be an abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the abelian coimage projection of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{hasrightderivedfunctor}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $W$ be a class of morphisms of $C$. If $F$ is with a right derived functor with respect to $W$, then $F$ is with a right derived functor with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{hasleftderivedfunctor}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $W$ be a class of morphisms of $C$. If $F$ is with a left derived functor with respect to $W$, then $F$ is with a left derived functor with respect to $W$.
+\end{lemma}
+
+\begin{lemma}\label{identities}
+Let $C$ be a category and let $X\in C$. Then $\mathrm{id}_X$ lies in the class of identities of $C$.
+\end{lemma}
+
+\begin{lemma}\label{extremalepi}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a strong epimorphism, then $f$ is an extremal epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{closedunderfiniteproducts}
+Let $C$ be a category and let $A$ be a subset of $C$ stable under finite products. Then $A$ is stable under finite products.
+\end{lemma}
+
+\begin{lemma}\label{closedunderfinitecoproducts}
+Let $C$ be a category and let $A$ be a subset of $C$ stable under finite coproducts. Then $A$ is stable under finite coproducts.
+\end{lemma}
+
+\begin{lemma}\label{stableshift}
+Let $M$ be an additive group, let $C$ be a shifted category over $M$ and let $A$ be a subset of $C$. Let $a\in M$. If $A$ is stable under the shifts by $M$, then $A$ is stable under the shift by $a$.
+\end{lemma}
+
+\begin{lemma}\label{compatshift}
+Let $M$ be an additive group, let $C$ be a shifted category over $M$ and let $W$ be a class of morphisms of $C$. If $W$ is compatible with the shifts by $M$, then $W$ is compatible with the shifts by $M$.
+\end{lemma}
+
+\begin{lemma}\label{trw}
+Let $C$ be a pretriangulated preadditive category with zero object, let $A$ be a subset of $C$ containing a zero object, let $X,Y\in C$ and let $f\colon X\to Y$ be an isomorphism. Then $f$ is with a cone in $A$.
+\end{lemma}
+
+\end{document}

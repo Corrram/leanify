@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) said through the extended natural numbers (Mathlib `ENat`, `ℕ∞`), a base type of the field `types` with sums, products, order and natural numbers as elements: finite and infinite elements, the natural value of a finite element, the extended cardinality of a set, the extended multiplicity of a divisor, the order of a power series, the extended trailing degree of a polynomial, the height and coheight of an element of an order, and extended distances, diameters, eccentricities, radii, girths and vertex cover numbers of simple graphs.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Extended natural numbers, batch KS}
+
+\begin{lemma}\label{encardfin}
+Let $X$ be a set, let $A$ be a subset of $X$ and let $n$ be an extended natural number. If $A$ is finite and $n$ equals the extended cardinality of $A$, then $n$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{encardsub}
+Let $X$ be a set and let $A$ and $B$ be subsets of $X$. If $A\subseteq B$, then the extended cardinality of $A$ is at most the extended cardinality of $B$.
+\end{lemma}
+
+\begin{lemma}\label{encardsingle}
+Let $X$ be a set and let $x\in X$. Then the extended cardinality of $\{x\}$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{enatnat}
+Let $n$ be an extended natural number. If $n=3$, then the natural value of $n$ equals $3$.
+\end{lemma}
+
+\begin{lemma}\label{enatle}
+Let $m$ and $n$ be extended natural numbers. If $n$ is infinite, then $m\le n$.
+\end{lemma}
+
+\begin{lemma}\label{emult}
+Let $M$ be a commutative monoid and let $a\in M$. Then the extended multiplicity of $1$ in $a$ is infinite.
+\end{lemma}
+
+\begin{lemma}\label{psorder}
+Let $R$ be a commutative ring and let $f$ be a formal power series over $R$. If the constant coefficient of $f$ is nonzero, then the order of the power series $f$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{height}
+Let $X$ be a partially ordered set and let $x\in X$. If $x\le y$ for every $y\in X$, then the height of $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{coheight}
+Let $X$ be a partially ordered set and let $x\in X$. If $y\le x$ for every $y\in X$, then the coheight of $x$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{graphedist}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $v\in V$. Then the extended distance in $G$ between $v$ and $v$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{graphradius}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $v\in V$. Then the radius of the graph $G$ is at most the eccentricity of $v$ in $G$.
+\end{lemma}
+
+\begin{lemma}\label{graphegirth}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Then the extended girth of $G$ is at least $3$.
+\end{lemma}
+
+\begin{lemma}\label{trailing}
+Let $R$ be a commutative ring and let $p$ and $q$ be polynomials over $R$. Then the extended trailing degree of $p$ is at most the extended trailing degree of $pq$.
+\end{lemma}
+
+\end{document}

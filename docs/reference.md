@@ -531,7 +531,7 @@ python .lake/packages/leanify/scripts/leanify_status.py ARTICLE.tex [--all] [--l
 Where the article stands, in the words of its author, not of Lean:
 
 ```
-article.tex: read by Leanify 0.10.0
+article.tex: read by Leanify 0.11.0
 
 What Leanify reads
   50 sentences: 10 read as mathematics, 0 with a finding, 40 running text

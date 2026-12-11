@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rectangular matrices as families of maps indexed by two types, matrices indexed by a finite totally ordered set in place of Fin n (Vandermonde, Sylvester), matrices over the integers and the rationals as real matrices, tuples as maps of a finite index set, digit sequences, complex polynomials.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tuples and matrices indexed by numbers or over fixed number types}
+
+\begin{lemma}\label{mahlermeasure}
+Let $p$ be a complex-coefficient polynomial and let $m$ be the mahler measure of $p$. Then $0\le m$.
+\end{lemma}
+
+\begin{lemma}\label{logmahlermeasure}
+Let $p$ be a complex-coefficient polynomial and let $m$ be the logarithmic mahler measure of $p$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{derivrootweight}
+Let $p$ be a complex-coefficient polynomial and let $z,w\in\mathbb{C}$. Let $t$ be the gauss-lucas weight of $p$ at $z$ for the root $w$. Then $0\le t$.
+\end{lemma}
+
+\begin{lemma}\label{torusmap}
+Let $I$ be a finite index set. Let $c\colon I\to\mathbb{C}$ be a map and let $r\colon I\to\mathbb{R}$ and $t\colon I\to\mathbb{R}$ be maps. Let $i\in I$ and let $z$ be the torus point about $c$ of radii $r$ at angles $t$ at index $i$. Then $z=z$.
+\end{lemma}
+
+\end{document}

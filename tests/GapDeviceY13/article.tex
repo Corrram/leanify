@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations of wave 1 that need no device, the next ones by uses: maps of the abelian image and coimage, weak pullbacks, equalizers and kernels, codiagonals, chosen morphisms of a category; ergodic notions, independence of sets, essential infimum, inverted and negated measures, everywhere-positive sets, the Levy-Prokhorov distance.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Abelian images, weak limits, chosen morphisms, measures and independence (wave 1 direct rows, batch Y, part 4)}
+
+\begin{lemma}\label{yfinstronglymeasurable}
+Let $X$ be a measurable space, let $E$ be a real normed space, let $\mu$ be a measure on $X$ and let $f\colon X\to E$ be a map. If $f$ is finitely strongly measurable under $\mu$, then $f$ is strongly measurable.
+\end{lemma}
+
+\begin{lemma}\label{ynullmeasurable}
+Let $X$ and $Y$ be measurable spaces, let $\mu$ be a measure on $X$ and let $f\colon X\to Y$ be a map. If $f$ is measurable, then $f$ is null-measurable under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{ypreergodic}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $f\colon X\to X$ be a map. If $f$ is ergodic for $\mu$, then $f$ is pre-ergodic for $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yquasiergodic}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $f\colon X\to X$ be a map. If $f$ is ergodic for $\mu$, then $f$ is quasi-ergodic for $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yindepset}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$ and let $A,B\subseteq X$. If $A$ is independent of $B$ under $\mu$, then $A$ is independent of $B$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yiindepset}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$, let $I$ be a set and let $(A_i)_{i\in I}$ be a family of subsets of $X$. If $A$ is mutually independent under $\mu$, then $A$ is mutually independent under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yiseverywherepos}
+Let $X$ be a Borel space, let $\mu$ be a measure on $X$ and let $A\subseteq X$. If $A$ is everywhere positive under $\mu$, then $A$ is everywhere positive under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{yishahndecomposition}
+Let $X$ be a measurable space, let $\mu$ be a measure on $X$, let $\nu$ be a measure on $X$ and let $A\subseteq X$. If $A$ is hahn-decomposing $\mu$ against $\nu$, then $A$ is hahn-decomposing $\mu$ against $\nu$.
+\end{lemma}
+
+\begin{lemma}\label{ymeasurecomplete}
+Let $X$ be a measurable space and let $\mu$ be a complete measure on $X$. Then $\mu$ is complete.
+\end{lemma}
+
+\begin{lemma}\label{yzeroone}
+Let $X$ be a measurable space and let $\mu$ be a dichotomous measure on $X$. Then $\mu$ is dichotomous.
+\end{lemma}
+
+\begin{lemma}\label{yessinf}
+Let $X$ be a measurable space, let $L$ be a conditionally complete lattice, let $\mu$ be a measure on $X$ and let $f\colon X\to L$ be a map. Let $m$ be the essential infimum of $f$ under $\mu$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{ymeasureinv}
+Let $G$ be a measurable group and let $\mu$ be a measure on $G$. If the inversion image of $\mu$ is s-finite, then the inversion image of $\mu$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{ymeasureneg}
+Let $G$ be a measurable additive group and let $\mu$ be a measure on $G$. If the negation image of $\mu$ is s-finite, then the negation image of $\mu$ is s-finite.
+\end{lemma}
+
+\begin{lemma}\label{yeverywherepossubset}
+Let $X$ be a Borel space, let $\mu$ be a measure on $X$ and let $A\subseteq X$. Let $B$ be the everywhere-positive part of $A$ under $\mu$. Then $B\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{ylevyprokhorov}
+Let $X$ be a Borel metric space, let $\mu$ be a measure on $X$ and let $\nu$ be a measure on $X$. Let $c$ be the levy-prokhorov distance of $\mu$ and $\nu$ and let $d$ be the levy-prokhorov distance of $\nu$ and $\mu$. Then $c=d$.
+\end{lemma}
+
+\begin{lemma}\label{ycentralmoment}
+Let $T$ be a measurable space, let $\mu$ be a measure on $T$, let $f\colon T\to\mathbb{R}$ be a map and let $p\ge 0$ be an integer. Let $m$ be the central moment of $f$ of order $p$ under $\mu$. Then $m=m$.
+\end{lemma}
+
+\begin{lemma}\label{yspanningset}
+Let $X$ be a measurable space, let $\mu$ be a sigma-finite measure on $X$ and let $n\ge 0$ be an integer. Let $A$ be the spanning set of $\mu$ at $n$. Then $A\subseteq A$.
+\end{lemma}
+
+\begin{lemma}\label{ysigmafiniteset}
+Let $X$ be a measurable space and let $\mu$ be a measure on $X$. Let $A$ be the sigma-finite set of $\mu$. Then $A\subseteq A$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,98 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Further properties of a category and of its objects: each is bound and translated to its class of Mathlib.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of categories and of objects}
+
+\begin{lemma}\label{ismonoidaldistrib}
+Let $C$ be a monoidal category with binary coproducts with tensor product distributing over coproducts and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasstrongepiimages}
+Let $C$ be a category with images with strong epi images and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{countableab4}
+Let $C$ be a category with countable coproducts with exact countable coproducts and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{ab5}
+Let $C$ be a category with filtered colimits with exact filtered colimits and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{ab4}
+Let $C$ be a category with coproducts with exact coproducts and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{ab4star}
+Let $C$ be a category with products with exact products and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{iscartesiandistributive}
+Let $C$ be a cartesian category with binary coproducts with distributive cartesian product and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{ab5star}
+Let $C$ be a category with cofiltered limits with exact cofiltered limits and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{pregaloisisconnected_obj}
+Let $C$ be a category and let $X\in C$. If $X$ is a connected object, then $X$ is a connected object.
+\end{lemma}
+
+\begin{lemma}\label{issubterminal_obj}
+Let $C$ be a category and let $X\in C$. If $X$ is a subterminal object, then $X$ is a subterminal object.
+\end{lemma}
+
+\begin{lemma}\label{isfinitelypresentable_obj}
+Let $C$ be a category and let $X\in C$. If $X$ is a finitely presentable object, then $X$ is a finitely presentable object.
+\end{lemma}
+
+\begin{lemma}\label{isartinianobject_obj}
+Let $C$ be a category and let $X\in C$. If $X$ is an artinian object, then $X$ is an artinian object.
+\end{lemma}
+
+\begin{lemma}\label{isdetector_obj}
+Let $C$ be a category and let $X\in C$. If $X$ is a detector, then $X$ is a detector.
+\end{lemma}
+
+\begin{lemma}\label{iscodetector_obj}
+Let $C$ be a category and let $X\in C$. If $X$ is a codetector, then $X$ is a codetector.
+\end{lemma}
+
+\begin{lemma}\label{isnoetherianobject_obj}
+Let $C$ be a category and let $X\in C$. If $X$ is a noetherian object, then $X$ is a noetherian object.
+\end{lemma}
+
+\begin{lemma}\label{internallyprojective_obj}
+Let $C$ be a monoidal closed category and let $X\in C$. If $X$ is an internally projective object, then $X$ is an internally projective object.
+\end{lemma}
+
+\begin{lemma}\label{ispresentable_obj}
+Let $C$ be a category and let $X\in C$. If $X$ is a presentable object, then $X$ is a presentable object.
+\end{lemma}
+
+\begin{lemma}\label{pregaloisisgalois_obj}
+Let $C$ be a galois category and let $X\in C$. If $X$ is a galois object, then $X$ is a galois object.
+\end{lemma}
+
+\begin{lemma}\label{hasinjectiveresolution_obj}
+Let $C$ be a category with zero object with zero morphisms and let $X\in C$. If $X$ is an object with injective resolution, then $X$ is an object with injective resolution.
+\end{lemma}
+
+\begin{lemma}\label{hasprojectiveresolution_obj}
+Let $C$ be a category with zero object with zero morphisms and let $X\in C$. If $X$ is an object with projective resolution, then $X$ is an object with projective resolution.
+\end{lemma}
+
+\begin{lemma}\label{indecomposable_obj}
+Let $C$ be a category with zero morphisms with binary biproducts and let $X\in C$. If $X$ is an indecomposable object, then $X$ is an indecomposable object.
+\end{lemma}
+
+\end{document}

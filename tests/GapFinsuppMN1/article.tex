@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Finitely supported maps and finitely supported sections of families (batch MN, 2026-12-10): a finitely supported map, the single map at a point, its finite support, update, erasure, filtering, the set where two maps differ, the sum and the product of its values, its pushforward along a map, linear combinations; a finitely supported map into a family of additive commutative monoids (an element of the direct sum), the single section, the inclusion into the direct sum, and the portion of a set of a family over a set of indices.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finitely supported maps and direct sums, batch MN}
+
+\begin{lemma}\label{mnfssupp}
+Let $X$ be a set, let $M$ be an additive commutative monoid and let $f\colon X\to M$ be a finitely supported map. Let $x\in X$ and let $S$ be the finite support of $f$. If $x\in S$, then $f(x)\neq 0$.
+\end{lemma}
+
+\begin{lemma}\label{mnfsupdate}
+Let $X$ be a set, let $M$ be an additive commutative monoid and let $f\colon X\to M$ be a finitely supported map. Let $a\in X$, let $c\in M$ and let $g\colon X\to M$ be a map. If $g$ equals the update of $f$ at $a$ to $c$, then $g(a)=c$.
+\end{lemma}
+
+\begin{lemma}\label{mnfserase}
+Let $X$ be a set, let $M$ be an additive commutative monoid and let $f\colon X\to M$ be a finitely supported map. Let $a\in X$ and let $g\colon X\to M$ be a map. If $g$ equals the erasure of $f$ at $a$, then $g(a)=0$.
+\end{lemma}
+
+\begin{lemma}\label{mnfsfilter}
+Let $X$ be a set, let $M$ be an additive commutative monoid and let $f\colon X\to M$ be a finitely supported map. Let $S$ be a subset of $X$, let $x\in S$ and let $g\colon X\to M$ be a map. If $g$ equals the filtering of $f$ to $S$, then $g(x)=f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{mnfsnelocus}
+Let $X$ be a set, let $M$ be an additive commutative monoid and let $f\colon X\to M$ be a finitely supported map. Let $S$ be the disagreement set of $f$ and $f$. Then $S=\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{mnfssingle}
+Let $X$ be a set, let $M$ be an additive commutative monoid, let $a\in X$, let $c\in M$ and let $g\colon X\to M$ be a map. If $g$ equals the single map at $a$ with value $c$, then $g$ is finitely supported.
+\end{lemma}
+
+\begin{lemma}\label{mnfssum}
+Let $X$ be a set, let $M$ be an additive commutative monoid, let $a\in X$, let $c\in M$ and let $g\colon X\to M$ be a finitely supported map. If $g$ equals the single map at $a$ with value $c$, then the sum of the values of $g$ equals $c$.
+\end{lemma}
+
+\begin{lemma}\label{mnfsprod}
+Let $X$ be a set, let $R$ be a commutative ring, let $a\in X$, let $c\in R$ with $c\neq 0$ and let $g\colon X\to R$ be a finitely supported map. If $g$ equals the single map at $a$ with value $c$, then the product of the nonzero values of $g$ equals $c$.
+\end{lemma}
+
+\begin{lemma}\label{mnfsmapdomain}
+Let $X$ be a set, let $M$ be an additive commutative monoid and let $f\colon X\to M$ be a finitely supported map. Let $Y$ be a set, let $v\colon X\to Y$ be an injective map, let $h\colon Y\to M$ be a map and let $x\in X$. If $h$ equals the pushforward of $f$ along $v$, then $h(v(x))=f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{mnlincomb}
+Let $R$ be a ring, let $V$ be a module over $R$, let $X$ be a set, let $v\colon X\to V$ be a map, let $a\in X$, let $u\in R$ and let $c\colon X\to R$ be a finitely supported map. If $c$ equals the single map at $a$ with value $u$, then the linear combination of $v$ with coefficients $c$ equals $uv(a)$.
+\end{lemma}
+
+\begin{lemma}\label{mndfsingle}
+Let $I$ be a set and let $(M_i)_{i\in I}$ be a family of additive commutative monoids. Let $i\in I$, let $a\in M_i$ and let $s$ be the single section at $a$. Then $s(i)=a$.
+\end{lemma}
+
+\begin{lemma}\label{mndfsinglefs}
+Let $I$ be a set and let $(M_i)_{i\in I}$ be a family of additive commutative monoids. Let $i\in I$, let $a\in M_i$ and let $s$ be the single section at $a$. Then $s$ is finitely supported.
+\end{lemma}
+
+\begin{lemma}\label{mndsof}
+Let $I$ be a set and let $(M_i)_{i\in I}$ be a family of additive commutative monoids. Let $i\in I$ and let $a\in M_i$. Then the direct sum inclusion of $a$ equals the single section at $a$.
+\end{lemma}
+
+\begin{lemma}\label{mndferase}
+Let $I$ be a set and let $(M_i)_{i\in I}$ be a family of additive commutative monoids. Let $s\colon I\to M$ be a finitely supported map and let $i\in I$. Let $t$ be the erasure of $s$ at $i$ and let $S$ be the finite support of $t$. Then $i\notin S$.
+\end{lemma}
+
+\begin{lemma}\label{mndfnelocus}
+Let $I$ be a set and let $(M_i)_{i\in I}$ be a family of additive commutative monoids. Let $s\colon I\to M$ be a finitely supported map and let $S$ be the disagreement set of $s$ and $s$. Then $S=\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{mndfupdate}
+Let $I$ be a set and let $(M_i)_{i\in I}$ be a family of additive commutative monoids. Let $s\colon I\to M$ be a finitely supported map, let $i\in I$ and let $a\in M_i$. Let $t$ be the update of $s$ with $a$. Then $t(i)=a$.
+\end{lemma}
+
+\begin{lemma}\label{mndffilter}
+Let $I$ be a set and let $(M_i)_{i\in I}$ be a family of additive commutative monoids. Let $s\colon I\to M$ be a finitely supported map, let $S$ be a subset of $I$ and let $i\in S$. Let $t$ be the filtering of $s$ to $S$. Then $t(i)=s(i)$.
+\end{lemma}
+
+\begin{lemma}\label{mnsigma}
+Let $I$ be a set, let $(M_i)_{i\in I}$ be a family of sets, let $T$ be a subset of $M$, let $S$ be a subset of $I$, let $U$ be the portion of $T$ over $S$ and let $x\in U$. Let $j$ be the fibre index of $x$. Then $j\in S$.
+\end{lemma}
+
+\begin{lemma}\label{mnsigma2}
+Let $I$ be a set, let $(M_i)_{i\in I}$ be a family of sets, let $T$ be a subset of $M$, let $S$ be a subset of $I$, let $U$ be the portion of $T$ over $S$ and let $x\in U$. Then $x\in T$.
+\end{lemma}
+
+\end{document}

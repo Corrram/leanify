@@ -1,0 +1,101 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{leanify}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\begin{document}
+
+A test of three endings of sentences: asymptotics after a formula, also inside a
+display; a constant with what it depends on, without the word only; and a quantifier
+inside such that. The examples come from analysis, combinatorics and probability.
+
+\section{Big O as the variable tends to a point}
+
+Big O as the variable tends to a point says that there is a constant and a punctured
+neighbourhood of the point, or a bound from which on, where both sides are defined and the
+first is at most the constant times the second, in absolute value.
+
+\begin{lemma}\label{seq-bigO}
+Let $(a_n)$ be a sequence of real numbers with $a_n=\frac{1}{n}+\frac{1}{n^2}$ for all $n\ge1$. Then $a_n=O(1/n)$ as $n\to\infty$.
+\end{lemma}
+
+\begin{proposition}\label{sin-bigO}
+$\sin(x)=O(x)$ as $x\to0$.
+\end{proposition}
+
+\begin{proposition}\label{poly-bigO}
+$x^3+x=O(x^3)$ as $x\to\infty$.
+\end{proposition}
+
+\begin{proposition}\label{exp-bigO}
+$\exp(x)=O(1)$ as $x\to-\infty$.
+\end{proposition}
+
+In combinatorics: the central binomial coefficients.
+
+\begin{proposition}\label{binom-bigO}
+$\binom{2n}{n}=O(4^n)$ as $n\to\infty$.
+\end{proposition}
+
+In probability: the variance of the mean of Bernoulli trials.
+
+\begin{lemma}\label{variance-bigO}
+Let $p$ be a real number with $0<p<1$. Then $\frac{p(1-p)}{n}=O(\frac{1}{n})$ as $n\to\infty$.
+\end{lemma}
+
+\section{Asymptotics inside a display}
+
+\begin{lemma}\label{display-limit}
+For every real number $c$, \[\frac{c}{n}\to0\qquad\text{as }n\to\infty.\]
+\end{lemma}
+
+\begin{proposition}\label{display-bigO}
+We have \[\frac{x^2}{1+x^2}=O(x^2)\qquad\text{as }x\to0.\]
+\end{proposition}
+
+In probability: the chance that the first success of Bernoulli trials comes late.
+
+\begin{lemma}\label{display-littleo}
+Let $p$ be a real number with $0<p<1$. Then \[(1-p)^n=o\Bigl(\frac{1}{n}\Bigr)\qquad\text{as }n\to\infty.\]
+\end{lemma}
+
+\section{Asymptotic equivalence of sequences}
+
+Without the words after it, an asymptotic equivalence of two sequences is meant as the
+index tends to infinity.
+
+\begin{lemma}\label{pairs}
+Let $(b_n)$ be a sequence of real numbers with $b_n=\frac{n(n-1)}{2}$ for all $n\ge1$. Then $b_n\sim\frac{n^2}{2}$.
+\end{lemma}
+
+\begin{lemma}\label{shifted}
+Let $(u_n)$ be a sequence of real numbers with $u_n=n+\sqrt{n}$ for all $n\ge1$. Then $u_n\sim n$ as $n\to\infty$.
+\end{lemma}
+
+\section{What a constant depends on}
+
+A constant depending on a variable is read as one depending only on it.
+
+\begin{lemma}\label{depending}
+Let $p\ge1$ be a real number. There is a real number $C>0$ depending on $p$ such that $x^p\le C$ for all $x\in[0,1]$.
+\end{lemma}
+
+\begin{lemma}\label{depends}
+Let $k\ge1$ be an integer. There is a real number $C>0$ that depends on $k$ such that $\binom{n}{k}\le Cn^k$ for all integers $n\ge k$.
+\end{lemma}
+
+\section{A quantifier inside such that}
+
+\begin{lemma}\label{inside}
+There is a real number $C>0$ such that for all real numbers $x$ with $0\le x\le1$ we have $x^2\le C$.
+\end{lemma}
+
+\begin{lemma}\label{after}
+There exists a constant $C>0$ such that $x^2\le C$ for all real numbers $x$ with $0\le x\le1$.
+\end{lemma}
+
+\begin{lemma}\label{after-integers}
+There is a real number $C>0$ such that $\binom{2n}{n}\le C4^n$ for every integer $n$ with $n\ge1$.
+\end{lemma}
+
+\end{document}

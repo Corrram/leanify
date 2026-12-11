@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give a substructure, an element of a subset or a filter (wave 1 of full Mathlib support, 2026-12-09): substructures as subsets with a property (subgroups, ideals, submodules, subalgebras, intermediate fields, ...), maps and relations on a subset as maps and relations on the type, and filters as sets of subsets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch Z}
+
+\begin{lemma}\label{sigmoid}
+Let $x$ be a real number and let $y$ be the sigmoid of $x$. Then $0\le y$.
+\end{lemma}
+
+\begin{lemma}\label{ramificationidxin}
+Let $A$ be a commutative ring, let $B$ be a commutative algebra over $A$ and let $p$ be a prime ideal of $A$. Then the ramification index of $p$ in $B$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{inertiadegin}
+Let $A$ be a commutative ring, let $B$ be a commutative algebra over $A$ and let $p$ be a prime ideal of $A$. Then the inertia degree of $p$ in $B$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{focal}
+Let $G$ be a group and let $H$ be a subgroup of $G$. Then $1$ lies in the focal subgroup of $H$.
+\end{lemma}
+
+\begin{lemma}\label{mulsaturated}
+Let $M$ be a monoid and let $S$ be a submonoid of $M$. If $S$ is multiplicatively saturated, then $S$ is multiplicatively saturated.
+\end{lemma}
+
+\begin{lemma}\label{addsaturated}
+Let $M$ be an additive monoid and let $S$ be an additive submonoid of $M$. If $S$ is additively saturated, then $S$ is additively saturated.
+\end{lemma}
+
+\end{document}

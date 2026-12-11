@@ -1,0 +1,17 @@
+# Leanify
+
+> Leanify compiles the definitions, theorems and proofs of a LaTeX article, written in
+> ordinary mathematical English, into Lean statements over Mathlib, and has Lean's kernel
+> check them. Findings are LaTeX warnings at their lines.
+
+To make an article fully verified, follow the protocol for agents:
+https://corrram.github.io/leanify/agents/
+
+## Docs
+
+- [For AI agents](https://corrram.github.io/leanify/agents/): the steps, their checks, and the rules
+- [Quick start](https://corrram.github.io/leanify/quickstart/): the three steps for an author
+- [Writing for Leanify](https://corrram.github.io/leanify/writing/): every form the grammar reads
+- [Commands and files](https://corrram.github.io/leanify/reference/): the command line, tactics, reports
+- [Libraries](https://corrram.github.io/leanify/libraries/): the fields of the vocabulary
+- [Source](https://github.com/Corrram/leanify)

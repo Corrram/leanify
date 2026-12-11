@@ -137,23 +137,35 @@ def kindOf (env : Environment) (classes : NameSet) (ci : ConstantInfo) : String 
 /-- The modules on the search path whose proofs (`.olean.private`) are not there, with the
 parts that are: Lean reads all three parts of a module unless it is told which there are.
 (The public parts of Mathlib suffice for the inventory.) -/
+def leanPathDirs : IO (List System.FilePath) := do
+  let env := ((← IO.getEnv "LEAN_PATH").getD "").splitOn (System.SearchPath.separator.toString)
+    |>.filter (!·.isEmpty) |>.map System.FilePath.mk
+  if !env.isEmpty then return env
+  -- (Lake no longer sets `LEAN_PATH` for `lake exe` on every platform: the build folders of the
+  -- workspace and of its packages, as `lake env` would name them)
+  let mut dirs : List System.FilePath := [".lake/build/lib/lean"]
+  if ← System.FilePath.isDir ".lake/packages" then
+    for e in ← System.FilePath.readDir ".lake/packages" do
+      dirs := dirs ++ [e.path / ".lake" / "build" / "lib" / "lean"]
+  dirs.filterM fun d => d.isDir
+
 def publicOnly : IO (NameMap ImportArtifacts) := do
   let mut arts : NameMap ImportArtifacts := {}
-  for dir in (← IO.getEnv "LEAN_PATH").getD "" |>.splitOn ":" do
-    if dir.isEmpty || !(← System.FilePath.isDir dir) then continue
+  for dir in ← leanPathDirs do
+    let dir := dir.toString
     for f in ← System.FilePath.walkDir dir do
       if f.extension != some "olean" then continue
       let priv : System.FilePath := f.toString ++ ".private"
       if ← priv.pathExists then continue
       let server : System.FilePath := f.toString ++ ".server"
       let rel := (f.toString.drop (dir.length + 1)).toString
-      let mod := ((rel.dropEnd 6).toString.replace "/" ".").toName
+      let mod := (((rel.dropEnd 6).toString.replace "\\" "/").replace "/" ".").toName
       let parts := if ← server.pathExists then #[f, server] else #[f]
       arts := arts.insert mod (.ofArrays #[parts])
   return arts
 
 unsafe def importEnv (mods : Array Name) (level : OLeanLevel) : IO Environment := do
-  initSearchPath (← findSysroot)
+  initSearchPath (← findSysroot) (← leanPathDirs)
   let arts ← if level < .private then publicOnly else pure {}
   -- no extension states (that would run the modules' initializers): constants, docstrings and
   -- deprecations are read from the imported entries
@@ -237,7 +249,7 @@ unsafe def leanifyMode (check out : System.FilePath) : IO UInt32 := do
   let mods := files.filterMap fun f =>
     if f.extension == some "olean" then
       let rel := (f.toString.drop (root.toString.length + 1)).toString
-      some (((rel.dropEnd 6).toString.replace "/" ".").toName)
+      some ((((rel.dropEnd 6).toString.replace "\\" "/").replace "/" ".").toName)
     else none
   let env ← importEnv mods .private
   let src ← IO.FS.readFile check

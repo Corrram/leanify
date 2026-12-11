@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, 2026-12-10, batch QB checkpoint 2): the maximal nilpotent ideal of a Lie algebra; restricted power series, Gauss norms, formal inverses, logarithms and the Bernoulli power series; absorbing filters and approximate identities; the logarithm of a power in a monoid and the arc length on the circle; vertical integrability; primary components, scalars without zero divisors on a module, submonoids of inverses in localizations, augmentation ideals, adic Cauchy sequences, exceptional linear automorphisms, Hecke triples, elemental subalgebras, saturations, isotypic components, central series of additive groups, inertia subgroups and the primes over an ideal in a Dedekind domain.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lie algebras, power series, filters, localizations and central series, batch QB}
+
+\begin{lemma}\label{qbangle}
+Let $z,w\in\mathbb{C}$ with $|z|=1$ and $|w|=1$. Then the anticlockwise arc length from $z$ to $w$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{qbverticalintegrable}
+Let $E$ be a real normed space, let $f\colon\mathbb{C}\to E$ be a map and let $s$ be a real number. If $f$ is vertically integrable at $s$, then $f$ is vertically integrable at $s$.
+\end{lemma}
+
+\end{document}

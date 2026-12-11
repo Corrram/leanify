@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) that the base type `[-\infty,\infty]` (Mathlib `EReal`) opens: its arithmetic, `\exp` and `\log` between `[-\infty,\infty]` and `[0,\infty]`, the abscissa of absolute convergence of an L-series, exponential and linear growth rates, topological entropy.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The extended real numbers, batch KT}
+
+\begin{lemma}\label{ereal_le}
+Let $x,y\in[-\infty,\infty]$. If $x\le y$ and $y\le x$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{ereal_neg}
+Let $x,y\in[-\infty,\infty]$. Then $-(-x)=x$.
+\end{lemma}
+
+\begin{lemma}\label{ereal_add}
+Let $x,y\in[-\infty,\infty]$. If $x$ is finite and $y$ is finite, then $x+y=y+x$.
+\end{lemma}
+
+\begin{lemma}\label{ereal_sub}
+Let $x,y\in[-\infty,\infty]$. If $x$ is finite, then $x-x=0$.
+\end{lemma}
+
+\begin{lemma}\label{ereal_mul}
+Let $x,y\in[-\infty,\infty]$. Then $1\cdot x=x$.
+\end{lemma}
+
+\begin{lemma}\label{ereal_inf}
+Let $x$ be an extended real number. If $x$ is positively infinite, then $x$ is not finite.
+\end{lemma}
+
+\begin{lemma}\label{ereal_ofreal}
+Let $t\in\mathbb{R}$ and let $x\in[-\infty,\infty]$. If $x=t$, then $x$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{exp_mono}
+Let $x,y\in[-\infty,\infty]$. If $x\le y$, then $\exp x\le\exp y$.
+\end{lemma}
+
+\begin{lemma}\label{log_exp}
+Let $a\in[0,\infty]$. Then $\exp(\log a)=a$.
+\end{lemma}
+
+\begin{lemma}\label{toereal}
+Let $a\in[0,\infty]$. Then the extended real value of $a$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{toenn}
+Let $x\in[-\infty,\infty]$. If $x\ge 0$, then the extended real value of the nonnegative extended value of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{eabs}
+Let $x\in[-\infty,\infty]$. Then the extended absolute value of $-x$ equals the extended absolute value of $x$.
+\end{lemma}
+
+\begin{lemma}\label{expgrowth}
+Let $u\colon\mathbb{N}\to[0,\infty]$. Then the lower exponential growth of $u$ is at most the upper exponential growth of $u$.
+\end{lemma}
+
+\begin{lemma}\label{lingrowth}
+Let $u\colon\mathbb{N}\to[-\infty,\infty]$. Then the lower linear growth rate of $u$ is at most the upper linear growth rate of $u$.
+\end{lemma}
+
+\begin{lemma}\label{entropy}
+Let $X$ be a uniform space, let $T\colon X\to X$ be a map and let $F\subseteq X$. Then the lower topological entropy of $T$ on $F$ is at most the upper topological entropy of $T$ on $F$.
+\end{lemma}
+
+\begin{lemma}\label{lgreal}
+Let $u\colon\mathbb{N}\to\mathbb{R}$. If $u(n)=0$ for every $n\in\mathbb{N}$, then the upper linear growth rate of $u$ equals $0$.
+\end{lemma}
+
+\end{document}

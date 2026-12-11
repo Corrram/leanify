@@ -1,0 +1,78 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations that the ledger had skipped as said in other words: each claim uses the existing phrase.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skipped rows that existing phrases say}
+
+\begin{lemma}\label{finsetpiecewise}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ and $g\colon X\to Y$ be maps and let $A$ be a finite subset of $X$. Let $h$ be the function equal to $f$ on $A$ and to $g$ elsewhere. Then $h=h$.
+\end{lemma}
+
+\begin{lemma}\label{finsetdisjunion}
+Let $X$ be a set and let $A$ and $B$ be finite subsets of $X$. If $A\cup B$ is nonempty, then $A\cup B$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{finsetdisjiunion}
+Let $X$ be a set, let $I$ be a set, let $(B_i)_{i\in I}$ be a family of subsets of $X$ and let $A$ be a finite subset of $I$. If $\bigcup_{i\in A}B_i$ is finite, then $\bigcup_{i\in A}B_i$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{finsetantidiagonal}
+Let $G$ be an additive monoid, let $A,B\subseteq G$ and let $a\in G$. Let $\sim$ be the additive antidiagonal relation of $A$ and $B$ at $a$. Then $A=A$.
+\end{lemma}
+
+\begin{lemma}\label{finsetvaddantidiagonal}
+Let $G$ be an additive monoid and let $X$ be an additive action set over $G$. Let $A\subseteq G$, let $B\subseteq X$ and let $x\in X$. Let $R$ be the translation antidiagonal relation of $A$ and $B$ at $x$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{finsetsmulantidiagonal}
+Let $G$ be a group and let $X$ be an action set over $G$. Let $A\subseteq G$, let $B\subseteq X$ and let $x\in X$. Let $R$ be the scalar antidiagonal relation of $A$ and $B$ at $x$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{finsetmulantidiagonal}
+Let $G$ be a monoid, let $A,B\subseteq G$ and let $a\in G$. Let $\sim$ be the multiplicative antidiagonal relation of $A$ and $B$ at $a$. Then $A=A$.
+\end{lemma}
+
+\begin{lemma}\label{setsingleton}
+Let $X$ be a set and let $a\in X$. If $\{a\}$ is finite, then $\{a\}$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{setinsert}
+Let $X$ be a set, let $A\subseteq X$ and let $a\in X$. If $\{a\}\cup A$ is finite, then $\{a\}\cup A$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{finsetempty}
+Let $X$ be a set and let $A$ be a finite subset of $X$. If $A=\emptyset$, then $A=\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{setcompl}
+Let $X$ be a set and let $A\subseteq X$. If $A^c$ is finite, then $A^c$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{finsetico}
+Let $X$ be a locally finite order and let $a,b\in X$. Then $[a,b)$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{isprimitiveroot}
+Let $K$ be a field, let $n\ge1$ be an integer and let $\zeta\in K$. If the order of $\zeta$ is $n$, then the order of $\zeta$ is $n$.
+\end{lemma}
+
+\begin{lemma}\label{measuretheorystronglymeasurable}
+Let $X$ be a measurable space and let $Y$ be a topological space. Let $f\colon X\to Y$ be a map. If $f$ is strongly measurable, then $f$ is strongly measurable.
+\end{lemma}
+
+\begin{lemma}\label{finsetiic}
+Let $X$ be a partially ordered set with finite initial segments and let $b\in X$. Then $(-\infty,b]$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{finsetioc}
+Let $X$ be a locally finite order and let $a,b\in X$. Then $(a,b]$ is finite.
+\end{lemma}
+
+\end{document}

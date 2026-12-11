@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The structural leftovers: products of finite index sets as finite index sets, matrices indexed by them (Kronecker products, vectorization, diagonal blocks), the complete equipartite graph, oriented modules, pushout squares of commutative rings, relations of normed spaces and algebras, quadratic maps, cardinal-generated filters, sets of choosing maps of a family (cylinders, dependence on coordinates), the pairing of choosing maps, maps continuous along a family of spaces, spaces of bundled maps.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Round six, batch R}
+
+\begin{lemma}\label{squarecylinders}
+Let $I$ be a set and let $M$ be a fibred set over $I$. Let $s\colon I\to M$ be a choosing map, let $S$ be a set of maps from $I$ to $M$ and let $(C_i)_{i\in I}$ be a family of sets of subsets of $M$. If $S$ is square-cylindrical along $C$, then $S$ is square-cylindrical along $C$.
+\end{lemma}
+
+\begin{lemma}\label{dependson}
+Let $I$ be a set and let $M$ be a fibred set over $I$. Let $s\colon I\to M$ be a choosing map, let $S$ be a set of maps from $I$ to $M$ and let $J,L\subseteq I$. If $S$ is determined by the coordinates in $J$ and $J\subseteq L$, then $S$ is determined by the coordinates in $L$.
+\end{lemma}
+
+\begin{lemma}\label{functionprod}
+Let $I$ be a set and let $M$ and $N$ be fibred sets over $I$. Let $f\colon I\to M$ and $g\colon I\to N$ be choosing maps. Let $p\in M\times N$ and let $h$ be the pairing of $f$ and $g$. Let $i\in I$. Then $h(i)_1=f(i)$.
+\end{lemma}
+
+\begin{lemma}\label{continuousgeneratedby}
+Let $I$ be a set and let $(X_i)_{i\in I}$ be a family of topological spaces. Let $Y$ and $Z$ be topological spaces and let $f\colon Y\to Z$ be a map. If $f$ is continuous, then $f$ is member-continuous along $X$.
+\end{lemma}
+
+\begin{lemma}\label{continuouseval}
+Let $X$ and $Y$ be topological spaces and let $F$ be a topological bundled map space over $X$ and over $Y$. If $F$ is evaluation-continuous, then $F$ is pointwise evaluation-continuous.
+\end{lemma}
+
+\begin{lemma}\label{completelypositive}
+Let $A$ and $B$ be ordered nonunital $C^*$-algebras and let $F$ be a bundled map space over $A$ and over $B$. If $F$ is completely positive, then $F$ is completely positive.
+\end{lemma}
+
+\begin{lemma}\label{bundleextend}
+Let $B$ and $F$ be topological spaces and let $E$ be an additive fibre bundle over $B$ of $F$. Let $v\in E$, let $b$ be the fibre index of $v$ and let $s$ be the bundle extension of $v$. Then $s(b)=v$.
+\end{lemma}
+
+\begin{lemma}\label{gsmulsmul}
+Let $I$ be an additive monoid, let $A$ be a fibred set over $I$ and let $M$ be a graded-scaled fibred set over $I$ of $A$. Let $a\in A$ and $m\in M$. Let $n$ be the graded scalar multiple of $m$ by $a$. Let $i$ be the fibre index of $a$, let $j$ be the fibre index of $m$ and let $k$ be the fibre index of $n$. Then $k=i+j$.
+\end{lemma}
+
+\end{document}

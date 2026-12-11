@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Morphisms of a category as a sort indexed by their source and target: the Lean statements bind them at X ⟶ Y.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories}
+
+\begin{lemma}\label{assoc}
+Let $C$ be a category and let $W,X,Y,Z\in C$. Let $f\colon W\to X$, $g\colon X\to Y$ and $h\colon Y\to Z$ be morphisms. Then $h\circ(g\circ f)=(h\circ g)\circ f$.
+\end{lemma}
+
+\begin{lemma}\label{comp_id}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. Then $f\circ\mathrm{id}_X=f$.
+\end{lemma}
+
+\begin{lemma}\label{id_comp}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. Then $\mathrm{id}_Y\circ f=f$.
+\end{lemma}
+
+\begin{lemma}\label{mono_comp}
+Let $C$ be a category and let $X,Y,Z\in C$. Let $f\colon X\to Y$ be a morphism and let $g\colon Y\to Z$ be a morphism. If $f$ is a monomorphism and $g$ is a monomorphism, then $g\circ f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{epi_comp}
+Let $C$ be a category and let $X,Y,Z\in C$. Let $f\colon X\to Y$ be an epimorphism and let $g\colon Y\to Z$ be an epimorphism. Then $g\circ f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{iso_mono}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ be an isomorphism. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{iso_epi}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ be an isomorphism. Then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{id_iso}
+Let $C$ be a category and let $X\in C$. Then $\mathrm{id}_X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{iso_inverse}
+Let $C$ be a category and let $X,Y\in C$. Let $f\colon X\to Y$ be an isomorphism. Then there is a morphism $g\colon Y\to X$ with $g\circ f=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{mono_cancel}
+Let $C$ be a category and let $X,Y,Z\in C$. Let $f\colon Y\to Z$ be a monomorphism. Let $g\colon X\to Y$ and $h\colon X\to Y$ be morphisms. If $f\circ g=f\circ h$, then $g=h$.
+\end{lemma}
+
+\end{document}

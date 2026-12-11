@@ -1,0 +1,90 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Pretriangulated and triangulated categories, concrete categories, commutative monoid objects, actions and duals, limits of a shape.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Triangulated and concrete categories, further structures on objects}
+
+\begin{lemma}\label{pretriangulated}
+Let $C$ be a pretriangulated preadditive category with zero object and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{triangulated}
+Let $C$ be a triangulated preadditive category with zero object and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{concrete}
+Let $C$ be a concrete category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{surjinjfactorizationcat}
+Let $C$ be a concrete category with surjective-injective factorisations and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{functorialsurjinjfactorizationcat}
+Let $C$ be a concrete category with functorial surjective-injective factorisations and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{hasforget2}
+Let $C$ be a concrete category and let $D$ be a concrete category. If $C$ is with a forgetful functor to $D$, then $C$ is with a forgetful functor to $D$.
+\end{lemma}
+
+\begin{lemma}\label{reflquiver}
+Let $Q$ be a quiver with chosen loops and let $a\in Q$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{iscommmonobjon}
+Let $C$ be a braided monoidal category and let $X\in C$. If $X$ is a commutative monoid object, then $X$ is a monoid object.
+\end{lemma}
+
+\begin{lemma}\label{iscommaddmonobjon}
+Let $C$ be a braided monoidal category and let $X\in C$. If $X$ is an additive commutative monoid object, then $X$ is an additive monoid object.
+\end{lemma}
+
+\begin{lemma}\label{iscommcomonobjon}
+Let $C$ be a braided monoidal category and let $X\in C$. If $X$ is a commutative comonoid object, then $X$ is a comonoid object.
+\end{lemma}
+
+\begin{lemma}\label{leftactionobj}
+Let $V$ be a monoidal category and let $D$ be a left-acted category over $V$. Let $c\in V$ and let $d\in D$. Let $y$ be the left action of $c$ on $d$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{rightactionobj}
+Let $V$ be a monoidal category and let $D$ be a right-acted category over $V$. Let $c\in V$ and let $d\in D$. Let $y$ be the right action of $c$ on $d$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{modobjon}
+Let $V$ be a monoidal category and let $D$ be a left-acted category over $V$. Let $M\in V$ and let $X\in D$. If $X$ is module-structured over $M$, then $M$ is a monoid object.
+\end{lemma}
+
+\begin{lemma}\label{addmodobjon}
+Let $V$ be a monoidal category and let $D$ be a left-acted category over $V$. Let $M\in V$ and let $X\in D$. If $X$ is additively module-structured over $M$, then $M$ is an additive monoid object.
+\end{lemma}
+
+\begin{lemma}\label{enrichedhom}
+Let $V$ be a monoidal category and let $C$ be an enriched category over $V$. Let $X,Y\in C$. Let $H$ be the hom-object of $X$ into $Y$. Then $H=H$.
+\end{lemma}
+
+\begin{lemma}\label{rightdualof}
+Let $C$ be a right rigid monoidal category and let $X\in C$. Let $Y$ be the right dual of $X$. Then $X$ is dually paired to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{leftdualof}
+Let $C$ be a left rigid monoidal category and let $X\in C$. Let $Y$ be the left dual of $X$. Then $Y$ is dually paired to $X$.
+\end{lemma}
+
+\begin{lemma}\label{hasexactcolimitsofshaperel}
+Let $C$ and $J$ be categories. If $C$ is with exact colimits of shape $J$, then $C$ is with colimits of shape $J$.
+\end{lemma}
+
+\begin{lemma}\label{hasexactlimitsofshaperel}
+Let $C$ and $J$ be categories. If $C$ is with exact limits of shape $J$, then $C$ is with limits of shape $J$.
+\end{lemma}
+
+\end{document}

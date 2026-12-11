@@ -1,0 +1,117 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv), segment C: further classes as phrases of types: properties of
+% topological spaces, measurable spaces (discrete, countably separated, separating points) and
+% normed structures (multiplicative normed groups, seminormed and non-unital normed rings).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Measurable spaces, normed structures and further properties of spaces}
+
+\begin{lemma}\label{preirreducible-space}
+Let $X$ be an indiscrete topological space. Then $X$ is preirreducible.
+\end{lemma}
+
+\begin{lemma}\label{completely-normal}
+Let $X$ be a completely normal topological space. Then $X$ is normal.
+\end{lemma}
+
+\begin{lemma}\label{completely-metrizable}
+Let $X$ be a completely metrizable topological space. Then $X$ is metrizable.
+\end{lemma}
+
+\begin{lemma}\label{completely-pseudometrizable}
+Let $X$ be a completely pseudometrizable topological space. Then $X$ is pseudometrizable.
+\end{lemma}
+
+\begin{lemma}\label{completely-metrizable-pseudo}
+Let $X$ be a completely metrizable topological space. Then $X$ is completely pseudometrizable.
+\end{lemma}
+
+\begin{lemma}\label{topological-division-ring}
+Let $K$ be a topological division ring. Then $K$ has inversion continuous away from zero.
+\end{lemma}
+
+\begin{lemma}\label{nonarchimedean-ring}
+Let $R$ be a nonarchimedean ring. Then $R$ is a topological ring.
+\end{lemma}
+
+\begin{lemma}\label{nonarchimedean-add-group}
+Let $G$ be a nonarchimedean additive group. Then $G$ has continuous negation.
+\end{lemma}
+
+\begin{lemma}\label{lower-topology}
+Let $X$ be an ordered topological space with the lower topology. Then $X$ has closed upper rays.
+\end{lemma}
+
+\begin{lemma}\label{upper-topology}
+Let $X$ be an ordered topological space with the upper topology. Then $X$ has closed lower rays.
+\end{lemma}
+
+\begin{lemma}\label{discrete-measurable}
+Let $X$ be a discrete measurable space and let $A\subseteq X$. Then $A$ is measurable.
+\end{lemma}
+
+\begin{lemma}\label{countably-separated}
+Let $X$ be a countably generated measurable space with measurable singletons. Then $X$ is countably separated.
+\end{lemma}
+
+\begin{lemma}\label{separates-points}
+Let $X$ be a measurable space with measurable singletons. Then $X$ has measurable sets separating points.
+\end{lemma}
+
+\begin{lemma}\label{measurable-sub}
+Let $G$ be a measurable additive group. Then $G$ has measurable subtraction.
+\end{lemma}
+
+\begin{lemma}\label{seminormed-mul-group}
+Let $G$ be a multiplicative seminormed group and let $a\in G$. Then $\|a^{-1}\|=\|a\|$.
+\end{lemma}
+
+\begin{lemma}\label{seminormed-mul-comm-group}
+Let $G$ be a multiplicative seminormed abelian group and let $a,b\in G$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{normed-add-group}
+Let $E$ be a normed additive group and let $x\in E$. Then $\|-x\|=\|x\|$.
+\end{lemma}
+
+\begin{lemma}\label{normed-mul-comm-group}
+Let $G$ be a multiplicative normed abelian group and let $a\in G$. Then $\|a^{-1}\|=\|a\|$.
+\end{lemma}
+
+\begin{lemma}\label{seminormed-comm-ring}
+Let $R$ be a seminormed commutative ring and let $x,y\in R$. Then $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-seminormed-ring}
+Let $R$ be a non-unital seminormed ring and let $x,y\in R$. Then $\|xy\|\le\|x\|\|y\|$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-normed-comm-ring}
+Let $R$ be a non-unital normed commutative ring and let $x,y\in R$. Then $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-seminormed-comm-ring}
+Let $R$ be a non-unital seminormed commutative ring and let $x,y\in R$. Then $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{densely-normed-field}
+Let $K$ be a densely normed field and let $x,y\in K$. Then $xy=yx$.
+\end{lemma}
+
+\begin{lemma}\label{norm-one}
+Let $K$ be a normed division ring. Then $K$ has unital norm.
+\end{lemma}
+
+\begin{lemma}\label{norm-mul}
+Let $K$ be a normed division ring. Then $K$ has multiplicative norm.
+\end{lemma}
+
+\end{document}

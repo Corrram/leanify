@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Numbers, sequences of numbers, complex analysis and number-theoretic structures: sets and sequences of natural numbers as real ones, the bounding sieve as an object, bivariate polynomials, functions of the maps from a type into the numbers, an argmin estimator of a family of measures, Mellin transforms, primitives and torus integrals.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Round six, batch P}
+
+\begin{lemma}\label{pmainsumof}
+Let $s$ be a bounding sieve. Let $f\colon\mathbb{N}\to\mathbb{R}$ be a map. Let $y$ be the main sum of $s$ against $f$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{pisuppermoebiusof}
+Let $s$ be a bounding sieve. Let $f\colon\mathbb{N}\to\mathbb{R}$ be a map. Let $a$ be the sifted sum of $s$, let $m$ be the total mass of $s$, let $c$ be the main sum of $s$ against $f$ and let $e$ be the error sum of $s$ against $f$. If $f$ is upper-moebius, then $a\le mc+e$.
+\end{lemma}
+
+\begin{lemma}\label{plambdasquaredof}
+Let $f\colon\mathbb{N}\to\mathbb{R}$ be a map. Let $d\ge1$ be an integer and let $y$ be the lambda-squared weight of $f$ at $d$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{pshortestprefixdiffof}
+Let $X$ be a set. Let $F$ be a set of sequences in $X$ and let $(x_n)_{n\in\mathbb{N}}$ be a sequence in $X$. Let $k$ be the shortest separating prefix length of $x$ against $F$. Then $0\le k$.
+\end{lemma}
+
+\begin{lemma}\label{plongestprefixof}
+Let $X$ be a set. Let $F$ be a set of sequences in $X$ and let $(x_n)_{n\in\mathbb{N}}$ be a sequence in $X$. Let $k$ be the longest shared prefix length of $x$ against $F$. Then $0\le k$.
+\end{lemma}
+
+\begin{lemma}\label{eulerchar}
+Let $X$ be a finite bounded partially ordered set. Let $n$ be the order euler characteristic of $X$. Then $n=n$.
+\end{lemma}
+
+\begin{lemma}\label{quasilinearon}
+Let $E$ be a real vector space and let $X$ be a preordered set. Let $f\colon E\to X$ be a map and let $A\subseteq E$. If $f$ is quasilinear on $A$, then $f$ is quasilinear on $A$.
+\end{lemma}
+
+\begin{lemma}\label{evaleval}
+Let $R$ be a ring and let $p$ be a bivariate polynomial over $R$. Let $x,y\in R$ and let $z$ be the bivariate value of $p$ at $x$ and $y$. Then $z=z$.
+\end{lemma}
+
+\begin{lemma}\label{bivariatecc}
+Let $R$ be a ring and let $p$ be a bivariate polynomial over $R$. Let $x,y,r\in R$. If $p$ equals the bivariate constant of $r$, then the bivariate value of $p$ at $x$ and $y$ equals $r$.
+\end{lemma}
+
+\begin{lemma}\label{diophfn}
+Let $X$ be a set. Let $G$ be a functional of maps from $X$ to $\mathbb{R}$ with values in $\mathbb{R}$. If $G$ is diophantine, then $G$ is diophantine.
+\end{lemma}
+
+\begin{lemma}\label{ispoly}
+Let $X$ be a set. Let $G$ be a functional of maps from $X$ to $\mathbb{R}$ with values in $\mathbb{R}$. If $G$ is integer-polynomic, then $G$ is integer-polynomic.
+\end{lemma}
+
+\begin{lemma}\label{argminestimator}
+Let $T$ be a nonempty standard Borel space, let $X$ be a measurable space and let $Y$ be a nonempty measurable space. Let $h\colon T\to X$ and $g\colon X\to Y$ be maps. Let $(l_t)_{t\in T}$ be a family of maps from $Y$ to $\mathbb{R}$. Let $(\kappa_t)_{t\in T}$ be a family of measures on $X$ and let $\pi$ be a measure on $T$. Let $x\in X$ and let $y$ be the argmin estimator of $l$ along $\kappa$ against $\pi$ at $x$. Then $y=y$.
+\end{lemma}
+
+\end{document}

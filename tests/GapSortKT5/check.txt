@@ -1,0 +1,4 @@
+tests/GapSortKT5/article.tex:15:39: info: claim 0: \forall x\in \mathbb{R}\to \mathbb{C},\ \le(\operatorname{abscissaOfAbsConv}(x))(\operatorname{abscissaOfAbsConv}(x))
+tests/GapSortKT5/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

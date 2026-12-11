@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger whose Mathlib declarations take or give an element of a quotient, a type synonym, a basis or a partial bijection (wave 3 of full Mathlib support, 2026-12-09): an element of a quotient by a representative (the class as the set of its representatives), elements of a type synonym by their values, a basis as a family of vectors, a partial bijection by its map with its source and target.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a new device, batch T}
+
+\begin{lemma}\label{basisfam}
+Let $K$ be a field, let $V$ be a vector space over $K$, let $I$ be a set and let $(v_i)_{i\in I}$ be a family of elements of $V$. If $v$ is an indexed basis, then $v$ is linearly independent.
+\end{lemma}
+
+\begin{lemma}\label{basisrepr}
+Let $K$ be a field, let $V$ be a vector space over $K$, let $I$ be a set, let $(v_i)_{i\in I}$ be a family of elements of $V$ and let $i\in I$. Let $c$ be the coordinate of $v_i$ at $i$ with respect to $v$. If $v$ is an indexed basis, then $c=1$.
+\end{lemma}
+
+\begin{lemma}\label{basissumcoords}
+Let $K$ be a field, let $V$ be a vector space over $K$, let $I$ be a set, let $(v_i)_{i\in I}$ be a family of elements of $V$ and let $i\in I$. Let $c$ be the coordinate sum of $v_i$ with respect to $v$. If $v$ is an indexed basis, then $c=1$.
+\end{lemma}
+
+\begin{lemma}\label{basisdet}
+Let $K$ be a field, let $V$ be a vector space over $K$, let $I$ be a finite index set and let $(v_i)_{i\in I}$ be a family of elements of $V$. Let $d$ be the basis determinant of $v$ with respect to $v$. If $v$ is an indexed basis, then $d=1$.
+\end{lemma}
+
+\begin{lemma}\label{orthonormalbasisfam}
+Let $E$ be an inner product space, let $I$ be a finite index set, let $(v_i)_{i\in I}$ be a family of elements of $E$ and let $i\in I$. If $v$ is an orthonormal indexed basis, then $\|v_i\|=1$.
+\end{lemma}
+
+\begin{lemma}\label{zspanfundamentaldomain}
+Let $E$ be a normed space, let $I$ be a set and let $(v_i)_{i\in I}$ be a family of elements of $E$. If $v$ is a real indexed basis, then $0$ lies in the fundamental domain of $v$.
+\end{lemma}
+
+\begin{lemma}\label{zspanfract}
+Let $E$ be a normed space, let $I$ be a finite index set, let $(v_i)_{i\in I}$ be a family of elements of $E$ and let $x\in E$. If $v$ is a real indexed basis, then the lattice remainder of $x$ with respect to $v$ lies in the fundamental domain of $v$.
+\end{lemma}
+
+\begin{lemma}\label{zspanfloor}
+Let $E$ be a normed space, let $I$ be a finite index set, let $(v_i)_{i\in I}$ be a family of elements of $E$ and let $x\in E$. Let $a$ be the lattice floor of $x$ with respect to $v$ and let $b$ be the lattice remainder of $x$ with respect to $v$. If $v$ is a real indexed basis, then $a+b=x$.
+\end{lemma}
+
+\begin{lemma}\label{basisparallelepiped}
+Let $E$ be a normed space, let $I$ be a finite index set and let $(v_i)_{i\in I}$ be a family of elements of $E$. If $v$ is a real indexed basis, then $0$ lies in the basis parallelepiped of $v$.
+\end{lemma}
+
+\end{document}

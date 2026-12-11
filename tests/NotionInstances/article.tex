@@ -1,0 +1,108 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+% Notions that an article defines in its preliminaries, used at concrete instances: the
+% variables of the result of a definition (`n`, `X`) are read from the object that the word
+% is said of (its signature, or the complement of its noun), not from the letter in force.
+% Then a ratio that a definition asks to exist, the conjunction of a formula and a clause
+% with its binders in the condition of a notion, and subsets of `\mathbb{R}^n` with the
+% field `vectors`.
+
+\section{Maps of vectors}
+
+\begin{definition}
+Let $n\ge1$ be an integer. A map $f\colon\mathbb{R}^n\to\mathbb{R}^n$ is called \emph{halving} if $\lVert f(x)-f(y)\rVert=\lVert x-y\rVert/2$ for all $x,y\in\mathbb{R}^n$.
+\end{definition}
+
+\begin{lemma}\label{nine}
+There is a map $f\colon\mathbb{R}^9\to\mathbb{R}^9$ such that $f$ is halving.
+\end{lemma}
+
+\begin{lemma}\label{letter}
+Let $m\ge1$ be an integer and let $g\colon\mathbb{R}^m\to\mathbb{R}^m$ be a halving map. Then $\lVert g(x)-g(y)\rVert\le\lVert x-y\rVert$ for all $x,y\in\mathbb{R}^m$.
+\end{lemma}
+
+\begin{lemma}\label{three}
+Let $m=3$ and let $g\colon\mathbb{R}^m\to\mathbb{R}^m$ be a map. If $g$ is halving, then $\lVert g(x)-g(y)\rVert\le\lVert x-y\rVert$ for all $x,y\in\mathbb{R}^m$.
+\end{lemma}
+
+\section{Maps of metric spaces and of groups}
+
+\begin{definition}
+Let $X$ be a metric space. A map $f\colon X\to X$ is called \emph{short} if $d(f(x),f(y))\le d(x,y)$ for all $x,y\in X$.
+\end{definition}
+
+\begin{definition}
+Let $X$ be a metric space. A map $f\colon X\to X$ is called \emph{scaling} if there is a real number $r$ with $0<r<1$ such that $d(f(x),f(y))=r\,d(x,y)$ for all $x,y\in X$.
+\end{definition}
+
+\begin{definition}
+Let $X$ be a metric space. A map $f\colon X\to X$ is called \emph{similar} if there is a real number $r$ with $r>0$ such that for all $x,y\in X$ we have $d(f(x),f(y))=r\,d(x,y)$.
+\end{definition}
+
+\begin{lemma}\label{scaling}
+Let $Y$ be a metric space and let $g\colon Y\to Y$ be a scaling map. Then $g$ is short and $g$ is similar.
+\end{lemma}
+
+\begin{lemma}\label{exists}
+Let $Y$ be a metric space. There is a map $g\colon Y\to Y$ such that $g$ is short.
+\end{lemma}
+
+\begin{definition}
+Let $G$ be a group. A map $f\colon G\to G$ is called a \emph{flip} if $f(f(g))=g$ for all $g\in G$.
+\end{definition}
+
+\begin{lemma}\label{flip}
+Let $H$ be a group and let $\varphi\colon H\to H$ be a flip. Then $\varphi(\varphi(h))=h$ for all $h\in H$.
+\end{lemma}
+
+\begin{definition}
+Let $X$ be a topological space. A subset $A$ of $X$ is called \emph{clopen} if $A$ is open and $A$ is closed.
+\end{definition}
+
+\begin{lemma}\label{clopen}
+Let $Y$ be a topological space and let $B$ be a subset of $Y$. If $B$ is clopen, then $B$ is open.
+\end{lemma}
+
+\section{Existence in a condition}
+
+\begin{definition}
+A real number $x$ is called \emph{tiny} if there is a real number $r$ with $0<r<1$ such that $x<r$.
+\end{definition}
+
+\begin{definition}
+An integer $n$ is called \emph{shifted} if there is an integer $k$ with $k\ge0$ such that $n=k^2+1$.
+\end{definition}
+
+\begin{lemma}\label{tiny}
+$0$ is tiny, and $5$ is shifted.
+\end{lemma}
+
+\section{A formula and a clause with its binders}
+
+\begin{definition}
+Let $E$ be a finite set and let $P$ be the set of all subsets of $E$. A set $L$ of subsets of $E$ is called \emph{good} if $\emptyset\in L$ and for all $\sigma\in L$ and all $\tau\in P$ with $\tau\subseteq\sigma$ we have $\tau\in L$.
+\end{definition}
+
+\begin{definition}
+A real number $x$ is called \emph{low} if $x>0$ and for all real numbers $y$ with $y>0$ we have $x\le y+1$.
+\end{definition}
+
+\begin{lemma}\label{low}
+$1$ is low.
+\end{lemma}
+
+\section{Subsets of a space of vectors}
+
+\begin{lemma}\label{subset}
+There is a subset $E$ of $\mathbb{R}^9$ such that $E$ is countable, $E$ is compact and $E$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{finite}
+Let $E$ be a subset of $\mathbb{R}^2$. If $E$ is finite, then $E$ is compact and $E$ is bounded.
+\end{lemma}
+
+\end{document}

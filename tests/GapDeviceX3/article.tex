@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations with an argument or a result of a bundled map type (`M →* N`, `M →+ N`, `R →+* S`, `A →ₐ[R] B`, `M →ₗ[R] N`, `E →L[K] F`, `C(X, Y)`, `ℕ →o ℕ`), said of the maps of the article: a predicate holds of the bundled map with these values, a value is taken at it (with a default stated where there is none), a bundled result is its map.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bundled maps said as maps, batch X}
+
+\begin{lemma}\label{isintegralelem}
+Let $R$ be a commutative ring, let $A$ be a ring, let $f\colon R\to A$ be a ring homomorphism and let $r\in R$. Then $f$ is integral at $f(r)$.
+\end{lemma}
+
+\begin{lemma}\label{stdopenimmersion}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is a standard open immersion, then $f$ is a standard open immersion.
+\end{lemma}
+
+\begin{lemma}\label{scalarmatrix}
+Let $R$ be a ring, let $I$ be a finite index set and let $a\in R$. Then the scalar matrix of $a$ indexed by $I$ is diagonal.
+\end{lemma}
+
+\begin{lemma}\label{ringhomisometric}
+Let $R$ and $S$ be normed rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is norm-preserving, then $\|f(x)\|=\|x\|$ for every $x\in R$.
+\end{lemma}
+
+\begin{lemma}\label{ispositive}
+Let $E$ be an inner product space and let $T\colon E\to E$ be a map. If $T$ is positive, then $\langle T(x),x\rangle\ge0$ for every $x\in E$.
+\end{lemma}
+
+\begin{lemma}\label{symmprojection}
+Let $E$ be an inner product space and let $T\colon E\to E$ be a symmetric projection. Then $T(T(x))=T(x)$ for every $x\in E$.
+\end{lemma}
+
+\begin{lemma}\label{monomial}
+Let $R$ be a ring, let $a\in R$ and let $n\ge0$ be an integer. If $a=1$, then the monomial of degree $n$ and coefficient $a$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{expand}
+Let $R$ be a commutative ring, let $p$ be a polynomial over $R$ and let $n\ge1$ be an integer. If $p$ is monic, then the expansion of $p$ by $n$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{taylor}
+Let $R$ be a ring, let $p$ be a polynomial over $R$ and let $r\in R$. If $p$ is monic, then the Taylor expansion of $p$ at $r$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{hassederiv}
+Let $R$ be a ring and let $p$ be a polynomial over $R$. If $p$ is monic, then the $0$th Hasse derivative of $p$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{polymap}
+Let $R$ and $S$ be commutative rings, let $f\colon R\to S$ be a ring homomorphism and let $p$ be a polynomial over $R$. If $p$ is monic, then the image of $p$ under $f$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{liehom}
+Let $R$ be a commutative ring, let $L$ and $M$ be Lie algebras over $R$ and let $f\colon L\to M$ be a Lie algebra homomorphism. Then $f([x,y])=[f(x),f(y)]$ for all $x,y\in L$.
+\end{lemma}
+
+\begin{lemma}\label{faithfullyflat}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is faithfully flat, then $f$ is flat.
+\end{lemma}
+
+\begin{lemma}\label{faithfullyflatinj}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is faithfully flat, then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{formallyunramified}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is surjective, then $f$ is formally unramified.
+\end{lemma}
+
+\begin{lemma}\label{quasifinite}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. If $f$ is finite, then $f$ is quasi-finite.
+\end{lemma}
+
+\begin{lemma}\label{hasleftinverse}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $T\colon E\to F$ be a map. If $T$ is invertible, then $T$ is continuously left-invertible.
+\end{lemma}
+
+\begin{lemma}\label{hasrightinverse}
+Let $K$ be a nontrivially normed field and let $E$ and $F$ be normed spaces over $K$. Let $T\colon E\to F$ be a map. If $T$ is continuously right-invertible, then $T$ is surjective.
+\end{lemma}
+
+\end{document}

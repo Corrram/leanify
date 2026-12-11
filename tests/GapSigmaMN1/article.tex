@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The disjoint union of a family of subsets of a set as a type that the reading builds (batch MN, 2026-12-10): the index and the element of an element, the element at an index with a value, the element of a point in one member only, and the fibres of a map.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Disjoint unions of families of subsets, batch MN}
+
+\begin{lemma}\label{mnsigval}
+Let $I$ and $X$ be sets, let $(A_i)_{i\in I}$ be a family of subsets of $X$ and let $z\in\bigsqcup_{i\in I}A_i$. Let $j$ be the fibre index of $z$. Then the underlying element of $z$ is an element of $A_j$.
+\end{lemma}
+
+\begin{lemma}\label{mnsigext}
+Let $I$ and $X$ be sets, let $(A_i)_{i\in I}$ be a family of subsets of $X$ and let $y,z\in\bigsqcup_{i\in I}A_i$. Let $a$ be the underlying element of $y$, let $b$ be the underlying element of $z$, let $j$ be the fibre index of $y$ and let $k$ be the fibre index of $z$. If $a=b$ and $j=k$, then $y=z$.
+\end{lemma}
+
+\begin{lemma}\label{mnsigmk}
+Let $I$ and $X$ be sets, let $(A_i)_{i\in I}$ be a family of subsets of $X$, let $i\in I$, let $x\in A_i$ and let $z\in\bigsqcup_{i\in I}A_i$. If $z$ equals the copy of $x$ at $i$, then the underlying element of $z$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{mnsigmk2}
+Let $I$ and $X$ be sets, let $(A_i)_{i\in I}$ be a family of subsets of $X$, let $i\in I$, let $x\in A_i$ and let $z\in\bigsqcup_{i\in I}A_i$. If $z$ equals the copy of $x$ at $i$, then the fibre index of $z$ equals $i$.
+\end{lemma}
+
+\begin{lemma}\label{mnsigcopy}
+Let $I$ and $X$ be sets, let $(A_i)_{i\in I}$ be a family of subsets of $X$, let $i\in I$, let $x\in A_i$ and let $z\in\bigsqcup_{i\in I}A_i$. Suppose that $x\notin A_j$ for every $j\in I$ with $j\neq i$. If $z$ equals the copy of $x$, then the fibre index of $z$ equals $i$.
+\end{lemma}
+
+\begin{lemma}\label{mnsigfib}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map, let $(A_y)_{y\in Y}$ be a family of subsets of $X$ and let $z\in\bigsqcup_{y\in Y}A_y$. Let $x$ be the underlying element of $z$ and let $y$ be the fibre index of $z$. If $A_w=f^{-1}(\{w\})$ for every $w\in Y$, then $f(x)=y$.
+\end{lemma}
+
+\end{document}

@@ -535,7 +535,7 @@ def startsFactor : MTok → Bool
   | .cmd n => n == w!"frac" || n == w!"int" || n == w!"min" || n == w!"max" || n == w!"sup" ||
       n == w!"limsup" || n == w!"liminf" || n == w!"lVert" ||
       n == w!"inf" || n == w!"sum" || n == w!"prod" || n == w!"lim" || n == w!"binom" ||
-      n == w!"bigcap" || n == w!"bigcup" ||
+      n == w!"bigcap" || n == w!"bigcup" || n == w!"bigsqcup" ||
       n == w!"tbinom" || n == w!"dbinom" || n == w!"widehat"
       || n == w!"hat" || (!(relOf (.cmd n)).isSome && n != w!"not" && (negRel n).isNone && n != w!"mapsto" && n != w!"to" &&
         n != w!"cdot" && n != w!"qquad" && n != w!"quad" && n != w!"times" && n != w!"top" && n != w!"perp" &&
@@ -805,7 +805,16 @@ def run : Nat → Mode → List MTok → R
       let r2 ← expect (.sym 44) r1
       let (b, r3) ← run f (.additive false) r2
       match r3 with
-      | .sym 93 :: r4 => some (.interval a b, r4)
+      | .sym 93 :: r4 =>
+        -- (`[0,\infty]`: the extended nonnegative real numbers, the identifier of a symbol that a
+        -- vocabulary may name; an interval with a closed infinite end is no set of numbers;
+        -- `[-\infty,\infty]`: the extended real numbers, the same way)
+        match a, b with
+        | .num 0, .id n => if n == w!"\\infty" then some (.id w!"[0,\\infty]", r4) else some (.interval a b, r4)
+        | .neg (.id m), .id n =>
+          if m == w!"\\infty" && n == w!"\\infty" then some (.id w!"[-\\infty,\\infty]", r4)
+          else some (.interval a b, r4)
+        | _, _ => some (.interval a b, r4)
       | .sym 41 :: r4 => some (.ival a b false true, r4)
       | _ => none
     -- `|x|`; inside bars, a bar where an operand begins opens another (`||x|-|y||`)
@@ -1034,7 +1043,26 @@ def run : Nat → Mode → List MTok → R
             let (hi, r3) ← run f .group r2
             let (body, r4) ← run f (.product false) r3
             some (.app (.id op) [.id v, lo, hi, body], r4)
+          -- `\bigcup_{i\in I} A_i`: over the elements of a set (or of a type) of indices
+          | .chain (.id v) [(.mem, dom)], _ => do
+            let (body, r2) ← run f (.product false) r1
+            some (.app (.id op) [.id v, .text w!"in", dom, body], r2)
           | _, _ => none
+        -- `\bigcup\mathcal{A}`: the union (intersection) of a set of sets
+        | r => do
+          let (arg, r2) ← run f (.product false) r
+          some (.app (.id op) [.id w!"@S", .text w!"in", arg, .id w!"@S"], r2)
+      else if n == w!"bigsqcup" then
+        -- `\bigsqcup_{i\in I} A_i`: the disjoint union of a family over the elements of a type
+        -- of indices (`Doc.newSigma`)
+        match rest with
+        | .sym 95 :: r => do
+          let (b, r1) ← run f .group r
+          match b with
+          | .chain (.id v) [(.mem, dom)] => do
+            let (body, r2) ← run f (.product false) r1
+            some (.app (.id w!"@bigsqcup") [.id v, .text w!"in", dom, body], r2)
+          | _ => none
         | _ => none
       else if n == w!"sup" || n == w!"inf" then
         let isSup := n == w!"sup"
@@ -1388,6 +1416,17 @@ where
       | .cmd [116, 105, 109, 101, 115] :: rest => do
         let (y, rest') ← run g (.factor bar) rest
         mulRest g bar (.app (.id w!"\\times") [x, y]) rest'
+      -- `M\otimes_R N`, `m\otimes n`: a tensor product of two modules over the ring in the
+      -- subscript (the third argument, where it is written), or a pure tensor
+      | .cmd [111, 116, 105, 109, 101, 115] :: rest =>
+        match rest with
+        | .sym 95 :: r0 => do
+          let (s, r1) ← run g (.atom false) r0
+          let (y, rest') ← run g (.factor bar) r1
+          mulRest g bar (.app (.id w!"\\otimes") [x, y, s]) rest'
+        | _ => do
+          let (y, rest') ← run g (.factor bar) rest
+          mulRest g bar (.app (.id w!"\\otimes") [x, y]) rest'
       -- `A\cap B`
       | .cmd [99, 97, 112] :: rest => do
         let (y, rest') ← run g (.factor bar) rest

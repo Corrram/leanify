@@ -1,0 +1,10 @@
+tests/GapCoveredComplex1/article.tex:15:71: info: claim 0: \forall x\in \mathbb{C},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{R},\ x+y\,\exp(\mathrm{i}\,z)=x+y\,\exp(\mathrm{i}\,z)
+tests/GapCoveredComplex1/article.tex:19:68: info: claim 1: \forall x\in \mathbb{C},\ \forall y\in \mathbb{R},\ 0<y\Rightarrow \exp(\frac{2\,\pi\,\mathrm{i}\,x}{y})=\exp(\frac{2\,\pi\,\mathrm{i}\,x}{y})
+tests/GapCoveredComplex1/article.tex:19:68: info: claim 1 is meaningful if: \forall x\in \mathbb{C},\ \forall y\in \mathbb{R},\ 0<y\Rightarrow (\neg (y=0)\land \neg (y=0))\land \neg (y=0)\land \neg (y=0)
+tests/GapCoveredComplex1/article.tex:23:66: info: claim 2: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{C},\ \top\land x\le \operatorname{Re}(z)\land \operatorname{Re}(z)\le y\Rightarrow \top\land x\le \operatorname{Re}(z)\land \operatorname{Re}(z)\le y
+tests/GapCoveredComplex1/article.tex:27:66: info: claim 3: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ \forall z\in \mathbb{C},\ \top\land x<\operatorname{Re}(z)\land \operatorname{Re}(z)<y\Rightarrow \top\land x<\operatorname{Re}(z)\land \operatorname{Re}(z)<y
+tests/GapCoveredComplex1/article.tex:31:59: info: claim 4: \forall x\in \mathbb{R},\ \forall y\in \mathbb{C},\ \top\land \lvert y\rvert<1\land \lvert 1-y\rvert<x\,(1-\lvert y\rvert)\Rightarrow \top\land \lvert y\rvert<1\land \lvert 1-y\rvert<x\,(1-\lvert y\rvert)
+tests/GapCoveredComplex1/article.tex:35:59: info: claim 5: \forall x\in \mathbb{R},\ \forall y\in \mathbb{C},\ \top\land \lvert \operatorname{Im}(y)\rvert<x\,(1-\operatorname{Re}(y))\Rightarrow \top\land \lvert \operatorname{Im}(y)\rvert<x\,(1-\operatorname{Re}(y))
+tests/GapCoveredComplex1/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

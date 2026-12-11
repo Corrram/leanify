@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about short complexes of a category with zero morphisms said by their two morphisms (`$f$ is exact before $g$`, `$f$ is short exact before $g$`: `(ShortComplex.mk f g w).Exact`, `ShortExact`), with their opposites.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Short complexes as a reader capability (batch U)}
+
+\begin{lemma}\label{shortexactexact}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is short exact before $g$, then $f$ is exact before $g$.
+\end{lemma}
+
+\begin{lemma}\label{shortexactmono}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is short exact before $g$, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{shortexactepi}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is short exact before $g$, then $g$ is an epimorphism.
+\end{lemma}
+
+\end{document}

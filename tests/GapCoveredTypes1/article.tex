@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Mathlib declarations that the ledger had skipped as said in other words: each claim uses the existing phrase.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skipped rows that existing phrases say}
+
+\begin{lemma}\label{hvaddhvadd}
+Let $V$ be a vector space, let $A$ be an affine space over $V$, let $p\in A$ and let $v,w\in V$. Then the translate by $v+w$ of $p$ equals the translate by $v$ of the translate by $w$ of $p$.
+\end{lemma}
+
+\begin{lemma}\label{addleftmono}
+Let $M$ be an ordered additive monoid and let $a,b,c\in M$. If $b\le c$, then $a+b\le a+c$.
+\end{lemma}
+
+\begin{lemma}\label{mulsemiringaction}
+Let $G$ be a group and let $R$ be a commutative action ring over $G$. Let $r\in R$. Then $r+0=r$.
+\end{lemma}
+
+\begin{lemma}\label{vsubvsub}
+Let $V$ be a vector space, let $A$ be an affine space over $V$, let $p,q\in A$ and let $v$ be the vector difference of $p$ and $q$. Then the translate by $v$ of $q$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{addrightmono}
+Let $M$ be an ordered additive monoid and let $a,b,c\in M$. If $b\le c$, then $b+a\le c+a$.
+\end{lemma}
+
+\begin{lemma}\label{existsaddofle}
+Let $M$ be a canonically ordered additive monoid and let $a,b\in M$. If $a\le b$, then there is $c\in M$ with $b=a+c$.
+\end{lemma}
+
+\begin{lemma}\label{addleftstrictmono}
+Let $M$ be an ordered cancellative additive monoid and let $a,b,c\in M$. If $b<c$, then $a+b<a+c$.
+\end{lemma}
+
+\begin{lemma}\label{addrightstrictmono}
+Let $M$ be an ordered cancellative additive monoid and let $a,b,c\in M$. If $b<c$, then $b+a<c+a$.
+\end{lemma}
+
+\begin{lemma}\label{mulleftstrictmono}
+Let $M$ be an ordered cancellative commutative monoid and let $a,b,c\in M$. If $b<c$, then $ab<ac$.
+\end{lemma}
+
+\begin{lemma}\label{addleftreflectle}
+Let $M$ be an ordered cancellative additive monoid and let $a,b,c\in M$. If $a+b\le a+c$, then $b\le c$.
+\end{lemma}
+
+\begin{lemma}\label{mulrightstrictmono}
+Let $M$ be an ordered cancellative commutative monoid and let $a,b,c\in M$. If $b<c$, then $ba<ca$.
+\end{lemma}
+
+\begin{lemma}\label{isstrictlypositive}
+Let $R$ be a star ordered ring and let $a\in R$. If $0\le a$ and $a$ is invertible, then $a$ is invertible.
+\end{lemma}
+
+\begin{lemma}\label{addrightreflectle}
+Let $M$ be an ordered cancellative additive monoid and let $a,b,c\in M$. If $b+a\le c+a$, then $b\le c$.
+\end{lemma}
+
+\begin{lemma}\label{setcenter}
+Let $M$ be a monoid and let $a,b\in M$. If $a$ is central, then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{existsmulofle}
+Let $M$ be a canonically ordered commutative monoid and let $a,b\in M$. If $a\le b$, then there is $c\in M$ with $b=ac$.
+\end{lemma}
+
+\end{document}

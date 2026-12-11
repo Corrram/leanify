@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Numbers, sequences of numbers, complex analysis and number-theoretic structures: sets and sequences of natural numbers as real ones, the bounding sieve as an object, bivariate polynomials, functions of the maps from a type into the numbers, an argmin estimator of a family of measures, Mellin transforms, primitives and torus integrals.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Round six, batch P}
+
+\begin{lemma}\label{plfunctiontrivcharof}
+Let $n\ge1$ be an integer and let $s\in\mathbb{C}$. Let $w$ be the trivial-character l-function of level $n$ at $s$. Then $w=w$.
+\end{lemma}
+
+\begin{lemma}\label{plfunctiontrivcharoneof}
+Let $n\ge1$ be an integer and let $s\in\mathbb{C}$. Let $w$ be the pole-free trivial l-function of level $n$ at $s$. Then $w=w$.
+\end{lemma}
+
+\begin{lemma}\label{mellinconvergent}
+Let $E$ be a complex normed space and let $f\colon\mathbb{R}\to E$ be a map. Let $s\in\mathbb{C}$. If $f$ is mellin-convergent at $s$, then $f$ is mellin-convergent at $s$.
+\end{lemma}
+
+\begin{lemma}\label{hasmellin}
+Let $E$ be a complex normed space and let $f\colon\mathbb{R}\to E$ be a map. Let $s\in\mathbb{C}$. Let $m\in E$. If $f$ is mellin-transformed to $m$ at $s$, then $f$ is mellin-convergent at $s$.
+\end{lemma}
+
+\begin{lemma}\label{mellininv}
+Let $E$ be a complex normed space and let $f\colon\mathbb{C}\to E$ be a map. Let $a$ and $x$ be real numbers and let $y$ be the inverse mellin transform of $f$ along the abscissa $a$ at $x$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{isconservativeon}
+Let $E$ be a complex normed space and let $f\colon\mathbb{C}\to E$ be a map. Let $U\subseteq\mathbb{C}$. If $f$ is conservative on $U$, then $f$ is conservative on $U$.
+\end{lemma}
+
+\begin{lemma}\label{isexacton}
+Let $E$ be a complex normed space and let $f\colon\mathbb{C}\to E$ be a map. Let $U\subseteq\mathbb{C}$. If $f$ is exact on $U$, then $f$ is exact on $U$.
+\end{lemma}
+
+\begin{lemma}\label{torusintegral}
+Let $I$ be a finite index set and let $E$ be a complex normed space. Let $G$ be a functional of maps from $I$ to $\mathbb{C}$ with values in $E$. Let $c\colon I\to\mathbb{C}$ be a map and let $r\colon I\to\mathbb{R}$ be a map. Let $y$ be the torus integral of $G$ about $c$ of radii $r$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{torusintegrable}
+Let $I$ be a finite index set and let $E$ be a complex normed space. Let $G$ be a functional of maps from $I$ to $\mathbb{C}$ with values in $E$. Let $c\colon I\to\mathbb{C}$ be a map and let $r\colon I\to\mathbb{R}$ be a map. If $G$ is torus-integrable about $c$ of radii $r$, then $G$ is torus-integrable about $c$ of radii $r$.
+\end{lemma}
+
+\end{document}

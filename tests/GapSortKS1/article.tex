@@ -1,0 +1,74 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) said through power series in several variables (Mathlib `MvPowerSeries`), a sort built from two types of the article: coefficients, the constant coefficient, the variables, constant and monomial power series, polynomials as power series, power series in one variable in a variable, substitution, truncations, homogeneous and weighted homogeneous components, rescaling, expansion, inverses over a field, formal partial derivatives, the Gauss norm and restricted power series.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Power series in several variables, batch KS}
+
+\begin{lemma}\label{mpsx}
+Let $R$ be a commutative ring, let $X$ be a set, let $i\in X$, let $m$ be a multi-index on $X$ and let $f$ be a multivariate power series over $R$ with variables in $X$. Suppose that $f$ equals the power series indeterminate of $i$ over $R$. If $m$ equals the unit multi-index at $i$, then the coefficient of $f$ at $m$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{mpsc}
+Let $R$ be a commutative ring, let $X$ be a set, let $a\in R$ and let $f$ be a multivariate power series over $R$ with variables in $X$. If $f$ equals the constant power series of $a$ with variables in $X$, then the constant coefficient of $f$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{mpsmonomial}
+Let $R$ be a commutative ring, let $X$ be a set, let $a\in R$, let $m$ be a multi-index on $X$ and let $f$ be a multivariate power series over $R$ with variables in $X$. If $f$ equals the monomial power series with exponents $m$ and coefficient $a$, then the coefficient of $f$ at $m$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{mpspoly}
+Let $R$ be a commutative ring, let $X$ be a set, let $p$ be a multivariate polynomial over $R$ with variables in $X$, let $m$ be a multi-index on $X$ and let $f$ be a multivariate power series over $R$ with variables in $X$. If $f$ equals the power series of $p$, then the coefficient of $f$ at $m$ equals the coefficient of $p$ at $m$.
+\end{lemma}
+
+\begin{lemma}\label{mpssubst}
+Let $R$ be a commutative ring, let $X$ be a set and let $f$ be a multivariate power series over $R$ with variables in $X$. If the constant coefficient of $f$ equals $0$, then $f$ is admissible for substitution.
+\end{lemma}
+
+\begin{lemma}\label{mpstrunc}
+Let $R$ be a commutative ring, let $X$ be a set, let $m$ be a multi-index on $X$, let $f$ be a multivariate power series over $R$ with variables in $X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the truncation of $f$ up to the multi-index $m$, then the coefficient of $p$ at $m$ equals the coefficient of $f$ at $m$.
+\end{lemma}
+
+\begin{lemma}\label{mpstrunclt}
+Let $R$ be a commutative ring, let $X$ be a set, let $m$ be a multi-index on $X$, let $f$ be a multivariate power series over $R$ with variables in $X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the truncation of $f$ below the multi-index $m$, then the coefficient of $p$ at $m$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{mpstrunctotal}
+Let $R$ be a commutative ring, let $X$ be a finite set, let $m$ be a multi-index on $X$, let $f$ be a multivariate power series over $R$ with variables in $X$ and let $p$ be a multivariate polynomial over $R$ with variables in $X$. If $p$ equals the truncation of $f$ below total degree $0$, then the coefficient of $p$ at $m$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{mpshomcomp}
+Let $R$ be a commutative ring, let $X$ be a set, let $f$ be a multivariate power series over $R$ with variables in $X$ and let $g$ be a multivariate power series over $R$ with variables in $X$. If $g$ equals the homogeneous component of degree $2$ of $f$, then $g$ is homogeneous of total degree $2$.
+\end{lemma}
+
+\begin{lemma}\label{mpsrescale}
+Let $R$ be a commutative ring, let $X$ be a set, let $f$ be a multivariate power series over $R$ with variables in $X$, let $g$ be a multivariate power series over $R$ with variables in $X$ and let $a\colon X\to R$ be a map. If $g$ equals the rescaling by $a$ of $f$, then the constant coefficient of $g$ equals the constant coefficient of $f$.
+\end{lemma}
+
+\begin{lemma}\label{pstomv}
+Let $R$ be a commutative ring, let $X$ be a set, let $i\in X$, let $h$ be a formal power series over $R$ and let $f$ be a multivariate power series over $R$ with variables in $X$. Suppose that $h$ equals the formal variable over $R$. If $f$ equals the multivariate copy of $h$ in the variable $i$, then $f$ equals the power series indeterminate of $i$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{mpsexpand}
+Let $R$ be a commutative ring, let $X$ be a set, let $f$ be a multivariate power series over $R$ with variables in $X$ and let $g$ be a multivariate power series over $R$ with variables in $X$. If $g$ equals the expansion of $f$ by $2$, then the constant coefficient of $g$ equals the constant coefficient of $f$.
+\end{lemma}
+
+\begin{lemma}\label{mpshom}
+Let $R$ be a commutative ring, let $X$ be a set, let $i\in X$ and let $f$ be a multivariate power series over $R$ with variables in $X$. If $f$ equals the power series indeterminate of $i$ over $R$, then $f$ is homogeneous of total degree $1$.
+\end{lemma}
+
+\begin{lemma}\label{mpsinv}
+Let $K$ be a field, let $X$ be a set, let $f$ be a multivariate power series over $K$ with variables in $X$ and let $g$ be a multivariate power series over $K$ with variables in $X$. Suppose that the constant coefficient of $f$ is nonzero. If $g$ equals the inverse power series of $f$, then the constant coefficient of $g$ is nonzero.
+\end{lemma}
+
+\begin{lemma}\label{mpspderiv}
+Let $R$ be a commutative ring, let $X$ be a set, let $i\in X$, let $a\in R$, let $f$ be a multivariate power series over $R$ with variables in $X$ and let $g$ be a multivariate power series over $R$ with variables in $X$. Suppose that $f$ equals the constant power series of $a$ with variables in $X$. If $g$ equals the formal partial derivative in the variable $i$ of $f$, then the constant coefficient of $g$ equals $0$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): polynomials over a ring: the product over the primitive roots of unity, Hilbert and pre-Hilbert polynomials, the Newton step, separable contractions, trinomials.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Polynomials: cyclotomic products, Hilbert polynomials, Newton steps, trinomials}
+
+\begin{lemma}\label{poly-cyclotomic-prime-monic}
+Let $K$ be a field and let $n\ge0$ be an integer. Then the polynomial of the primitive $n$th roots of unity in $K$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{poly-hilbert-add}
+Let $K$ be a field, let $f,g$ be polynomials over $K$ and let $d\ge0$ be an integer. Then the Hilbert polynomial of $f+g$ with exponent $d$ equals the Hilbert polynomial of $f$ with exponent $d$ plus the Hilbert polynomial of $g$ with exponent $d$.
+\end{lemma}
+
+\begin{lemma}\label{poly-newton-root}
+Let $R$ be a commutative ring, let $f$ be a polynomial over $R$ and let $x$ be a root of $f$. Then the Newton step of $f$ at $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{poly-separable-contraction}
+Let $K$ be a field, let $f$ be a polynomial over $K$ and let $q\ge1$ be an integer. If $f$ is separable, then $f$ is a polynomial over $K$ with a separable contraction for exponent $q$.
+\end{lemma}
+
+\begin{lemma}\label{poly-trinomial-coeff}
+Let $R$ be a commutative ring, let $u,v,w\in R$ and let $k,m,n\ge0$ be integers with $k<m$ and $m<n$. Then the $n$th coefficient of the trinomial with coefficients $u$, $v$ and $w$ at degrees $k$, $m$ and $n$ equals $w$.
+\end{lemma}
+
+\begin{lemma}\label{poly-pre-hilbert-degree}
+Let $K$ be a field of characteristic zero and let $d,k\ge0$ be integers. Then the degree of the pre-Hilbert polynomial of degree $d$ and shift $k$ over $K$ equals $d$.
+\end{lemma}
+
+\begin{lemma}\label{poly-smeval-add}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $f,g$ be polynomials over $R$ and let $x\in A$. Then the scalar evaluation of $f+g$ at $x$ equals the scalar evaluation of $f$ at $x$ plus the scalar evaluation of $g$ at $x$.
+\end{lemma}
+
+\end{document}

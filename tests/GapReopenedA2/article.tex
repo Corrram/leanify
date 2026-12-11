@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger skipped before and reopened by the audit of 2026-12-08: actions by automorphisms, left- and right-ordered groups, truncated subtraction, torsors, additive actions, boolean and power-associative rings, resultants, primitive roots of unity, normed groups, the Akra-Bazzi growth condition, products of commuting elements, prime factors, Klein four-groups, function fields, Heyting-regular elements, semisimple Lie algebras, primary modules, finitely presented additive groups, multiples and integer powers, the parts of an element of an l-group; the cyclic shift of the field permutations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Reopened by the skip audit, batch V}
+
+\begin{lemma}\label{resultant}
+Let $R$ be a commutative ring, let $f$ be a polynomial over $R$ and let $g$ be a polynomial over $R$. Let $r$ be the resultant of $f$ and $g$. Then $r=r$.
+\end{lemma}
+
+\begin{lemma}\label{primitiveroots}
+Let $K$ be a field and let $n\ge1$ be an integer. Let $\zeta\in K$. If $\zeta$ lies in the set of primitive $n$th roots of unity in $K$, then $\zeta^n=1$.
+\end{lemma}
+
+\begin{lemma}\label{isprimitiveroot}
+Let $K$ be a field and let $n\ge1$ be an integer. Let $\zeta\in K$. If $\zeta$ is a primitive $n$th root of unity, then $\zeta^n=1$.
+\end{lemma}
+
+\begin{lemma}\label{normedgroup}
+Let $G$ be a multiplicative normed group and let $a\in G$. Then $d(a,a)=0$.
+\end{lemma}
+
+\begin{lemma}\label{growspolynomially}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a map. If $f$ is of akra-bazzi growth, then $f$ is of akra-bazzi growth.
+\end{lemma}
+
+\begin{lemma}\label{noncommprod}
+Let $M$ be a monoid and let $I$ be a set. Let $(g_i)_{i\in I}$ be a family of elements of $M$ and let $A\subseteq I$. Let $p$ be the pairwise-commuting product of $g$ over $A$. Then $p=p$.
+\end{lemma}
+
+\begin{lemma}\label{noncommsum}
+Let $M$ be an additive monoid and let $I$ be a set. Let $(g_i)_{i\in I}$ be a family of elements of $M$ and let $A\subseteq I$. Let $s$ be the pairwise-commuting sum of $g$ over $A$. Then $s=s$.
+\end{lemma}
+
+\begin{lemma}\label{primefactors}
+Let $R$ be a normalized unique factorization domain and let $a,p\in R$. If $p$ lies in the set of prime factors of $a$, then $p\mid a$.
+\end{lemma}
+
+\begin{lemma}\label{kleinfour}
+Let $G$ be a klein four-group and let $a\in G$. Then $aa=1$.
+\end{lemma}
+
+\begin{lemma}\label{functionfield}
+Let $F$ be a field and let $K$ be a function field over $F$. Let $a\in K$. Then $a+0=a$.
+\end{lemma}
+
+\begin{lemma}\label{heytingregular}
+Let $H$ be a heyting algebra and let $a\in H$. Let $b$ be the pseudocomplement of $a$ and let $c$ be the pseudocomplement of $b$. If $a$ is heyting-regular, then $c=a$.
+\end{lemma}
+
+\begin{lemma}\label{semisimplelie}
+Let $K$ be a field and let $L$ be a semisimple lie algebra over $K$. Let $x\in L$. Then $[x,x]=0$.
+\end{lemma}
+
+\begin{lemma}\label{istorsionpowers}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $p\in R$. If $p$ is power-annihilating on $M$, then $p$ is power-annihilating on $M$.
+\end{lemma}
+
+\begin{lemma}\label{addfinitelypresented}
+Let $G$ be a finitely presented additive group and let $a\in G$. Then $a+0=a$.
+\end{lemma}
+
+\end{document}

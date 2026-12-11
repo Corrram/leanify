@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger said through the map device and as values and predicates (wave 1 of full Mathlib support, checkpoint 2, 2026-12-09): clearing denominators, finite and infinite places, eventually constant monotone sequences, generalized eigenvectors and the index of the maximal generalized eigenspace, ring homomorphisms bounded relative to two functions, the operator norm of a bounded group homomorphism, self-adjoint and skew-adjoint maps for a bilinear form, isometrically equivalent forms, the adjoint for a nondegenerate form, the least and greatest fixed points above and below a point, Bernstein approximations, the one-sided convolution integral, existence of discrete convolutions, norms induced by a seminorm, the modular character, the matrix of an endomorphism.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch WZ}
+
+\begin{lemma}\label{denomsclearable}
+Let $R$ and $K$ be commutative rings, let $i\colon R\to K$ be a map, let $p$ be a polynomial over $R$, let $a\in R$, let $b\in R$ and let $N\ge0$ be an integer. If $i$ is denominator-clearing for $p$ at $a$ over $b$ in degree $N$, then $i$ is a ring homomorphism.
+\end{lemma}
+
+\begin{lemma}\label{isfiniteplace}
+Let $K$ be a number field and let $v\colon K\to\mathbb{R}$ be a finite place. Then $v(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{isinfiniteplace}
+Let $K$ be a field and let $v\colon K\to\mathbb{R}$ be an infinite place. Then $v(1)=1$.
+\end{lemma}
+
+\begin{lemma}\label{monotonicsequencelimit}
+Let $P$ be a preordered set and let $s$ be a sequence in $P$. If $s_n=s_0$ for all $n\in\mathbb{N}$, then the eventual value of $s$ equals $s_0$.
+\end{lemma}
+
+\begin{lemma}\label{monotonicsequencelimitindex}
+Let $P$ be a preordered set and let $s$ be a sequence in $P$. If $s$ is eventually constant, then the stabilization index of $s$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{hasgeneigenvector}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $f\colon M\to M$ be a map, let $c\in R$, let $x\in M$ and let $k\ge0$ be an integer. If $f$ is with generalized eigenvector $x$ for $c$ of order $k$, then $f$ is with generalized eigenvalue $c$ of order $k$.
+\end{lemma}
+
+\begin{lemma}\label{hasgeneigenvectorne}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $f\colon M\to M$ be a map, let $c\in R$, let $x\in M$ and let $k\ge0$ be an integer. If $f$ is with generalized eigenvector $x$ for $c$ of order $k$, then $x\ne0$.
+\end{lemma}
+
+\begin{lemma}\label{maxgeneigenspaceindex}
+Let $R$ be a commutative ring, let $M$ be a module over $R$, let $f\colon M\to M$ be a map and let $c\in R$. If $f$ is linear, then the maximal generalized eigenspace index of $f$ for $c$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{isboundedwrt}
+Let $R$ and $S$ be rings, let $f\colon R\to S$ be a map, let $p\colon R\to\mathbb{R}$ be a map and let $q\colon S\to\mathbb{R}$ be a map. If $f$ is relatively bounded for $p$ and $q$, then $f$ is a ring homomorphism.
+\end{lemma}
+
+\begin{lemma}\label{opnorm}
+Let $M$ and $N$ be seminormed groups and let $f\colon M\to N$ be a normed group homomorphism. Then the operator norm of $f$ is at least $0$.
+\end{lemma}
+
+\begin{lemma}\label{isselfadjoint}
+Let $S$ be a commutative ring, let $N$ be a module over $S$, let $(B_x)_{x\in N}$ be a family of maps from $N$ to $S$ and let $g\colon N\to N$ be a map. If $g$ is self-adjoint for the form $B$, then $g$ is self-adjoint for the forms $B$ and $B$.
+\end{lemma}
+
+\begin{lemma}\label{isskewadjoint}
+Let $S$ be a commutative ring, let $N$ be a module over $S$, let $(B_x)_{x\in N}$ be a family of maps from $N$ to $S$ and let $g\colon N\to N$ be a map. If $g$ is skew-adjoint for the form $B$, then $g$ is skew-adjoint for the form $B$.
+\end{lemma}
+
+\begin{lemma}\label{bilinformequivalent}
+Let $S$ be a commutative ring, let $N$ be a module over $S$, let $(B_x)_{x\in N}$ be a family of maps from $N$ to $S$ and let $(C_x)_{x\in N}$ be a family of maps from $N$ to $S$. If $B$ is isometrically equivalent to $C$, then $C$ is isometrically equivalent to $B$.
+\end{lemma}
+
+\begin{lemma}\label{leftadjoint}
+Let $K$ be a field, let $V$ be a finite-dimensional vector space over $K$, let $(B_x)_{x\in V}$ be a family of maps from $V$ to $K$, let $f\colon V\to V$ be a map and let $x\in V$. If $B$ is nondegenerate and $f$ is linear, then the form adjoint of $f$ for $B$ at $x$ equals the form adjoint of $f$ for $B$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{nextfixed}
+Let $L$ be a complete lattice, let $f\colon L\to L$ be a map and let $x\in L$. If $f$ is monotone and $x\le f(x)$, then the least fixed point of $f$ above $x$ equals the least fixed point of $f$ above $x$.
+\end{lemma}
+
+\begin{lemma}\label{prevfixed}
+Let $L$ be a complete lattice, let $f\colon L\to L$ be a map and let $x\in L$. If $f$ is monotone and $f(x)\le x$, then the greatest fixed point of $f$ below $x$ equals the greatest fixed point of $f$ below $x$.
+\end{lemma}
+
+\begin{lemma}\label{bernsteinapprox}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a map, let $n\ge0$ be an integer and let $x\in[0,1]$. If $f$ is continuous on $[0,1]$, then the bernstein approximation of order $n$ of $f$ at $x$ equals the bernstein approximation of order $n$ of $f$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{posconvolution}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ and $g\colon\mathbb{R}\to\mathbb{R}$ be maps and let $x\in\mathbb{R}$. If $f$ is half-line convolvable with $g$ at $x$, then the one-sided convolution integral of $f$ and $g$ at $x$ equals the one-sided convolution integral of $f$ and $g$ at $x$.
+\end{lemma}
+
+\end{document}

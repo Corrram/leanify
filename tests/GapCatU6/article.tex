@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about classes of morphisms of a category (`Let $W$ be a class of morphisms of $C$.`, `$f\in W$`, multiplicative, stable under composition or base change, the classes of monomorphisms, epimorphisms and isomorphisms, lifting classes, inverted by and localizing at), classes of objects (isomorphism-closed subsets, isomorphism closures, the essential image of a functor, separating classes), limits and colimits of a functor said by their points (`$L$ is a limit of $F$`) and forks said by their morphisms (equalizers, coequalizers, kernels, cokernels).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of morphisms and objects, limits and forks as a reader capability (batch U)}
+
+\begin{lemma}\label{coeqepi}
+Let $C$ be a category, let $X,Y,Q\in C$ and let $f\colon X\to Y$, $g\colon X\to Y$ and $c\colon Y\to Q$ be morphisms. If $c$ is a coequalizer of $f$ and $g$, then $c$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{kermono}
+Let $C$ be a category with zero morphisms, let $K,X,Y\in C$ and let $k\colon K\to X$ and $f\colon X\to Y$ be morphisms. If $k$ is a kernel morphism of $f$, then $k$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cokerepi}
+Let $C$ be a category with zero morphisms, let $X,Y,Q\in C$ and let $f\colon X\to Y$ and $c\colon Y\to Q$ be morphisms. If $c$ is a cokernel morphism of $f$, then $c$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{localization}
+Let $C$ and $D$ be categories, let $L\colon C\to D$ be a functor and let $W$ be a class of morphisms of $C$. If $L$ is localizing at $W$, then $W$ is inverted by $L$.
+\end{lemma}
+
+\begin{lemma}\label{objisoclosure}
+Let $C$ be a category, let $A$ be a subset of $C$ and let $X\in A$. Then $X$ lies in the isomorphism closure of $A$.
+\end{lemma}
+
+\begin{lemma}\label{morphisoclosure}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$ and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. If $f\in W$, then $f$ lies in the isomorphism closure of $W$.
+\end{lemma}
+
+\begin{lemma}\label{rlpmult}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$. Then the right lifting class of $W$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{llpmult}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$. Then the left lifting class of $W$ is multiplicative.
+\end{lemma}
+
+\begin{lemma}\label{preimageclass}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $W$ be a class of morphisms of $D$ and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. If $F(f)\in W$, then $f$ lies in the preimage class of $W$ under $F$.
+\end{lemma}
+
+\end{document}

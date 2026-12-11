@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Structures that an article chooses on an object of a category and names (full Mathlib support, batch VY, checkpoint 2): monoid, comonoid, group, bimonoid and Hopf monoid structures (`Let $\mu$ be a monoid structure on $X$`), their structure morphisms, the morphisms compatible with structures on their ends, normal morphisms, exact pairings and adjoint mates of chosen duals, structure morphisms over an object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Structures chosen on objects, batch VY (2)}
+
+\begin{lemma}\label{monmul}
+Let $C$ be a monoidal category, let $X\in C$ and let $\mu$ be a monoid structure on $X$. Then the multiplication morphism of $\mu$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{monone}
+Let $C$ be a cartesian monoidal category, let $X\in C$ and let $\mu$ be a monoid structure on $X$. Then the unit morphism of $\mu$ is a split monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{monhomid}
+Let $C$ be a monoidal category, let $X\in C$ and let $\mu$ be a monoid structure on $X$. Then $\mathrm{id}_X$ is compatible with the monoid structures $\mu$ and $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{monhomcomp}
+Let $C$ be a monoidal category, let $X\in C$, let $Y,Z\in C$, let $\mu$ be a monoid structure on $X$, let $\nu$ be a monoid structure on $Y$, let $\rho$ be a monoid structure on $Z$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is compatible with the monoid structures $\mu$ and $\nu$ and $g$ is compatible with the monoid structures $\nu$ and $\rho$, then $g\circ f$ is compatible with the monoid structures $\mu$ and $\rho$.
+\end{lemma}
+
+\begin{lemma}\label{addmon}
+Let $C$ be a monoidal category, let $X\in C$ and let $\mu$ be an additive monoid structure on $X$. Then the addition morphism of $\mu$ is a split epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{addmonid}
+Let $C$ be a monoidal category, let $X\in C$ and let $\mu$ be an additive monoid structure on $X$. Then $\mathrm{id}_X$ is compatible with the additive monoid structures $\mu$ and $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{addmonzero}
+Let $C$ be a cartesian monoidal category, let $X\in C$ and let $\mu$ be an additive monoid structure on $X$. Then the zero element morphism of $\mu$ is a split monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{comoncomul}
+Let $C$ be a monoidal category, let $X\in C$ and let $\kappa$ be a comonoid structure on $X$. Then the comultiplication morphism of $\kappa$ is a split monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{comonid}
+Let $C$ be a monoidal category, let $X\in C$ and let $\kappa$ be a comonoid structure on $X$. Then $\mathrm{id}_X$ is compatible with the comonoid structures $\kappa$ and $\kappa$.
+\end{lemma}
+
+\begin{lemma}\label{comoncounit}
+Let $C$ be a cartesian monoidal category, let $X\in C$ and let $\kappa$ and $\lambda$ be comonoid structures on $X$. Then the counit morphism of $\kappa$ is equal to the counit morphism of $\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{stablecomonoid}
+Let $C$ be a monoidal category, let $X\in C$, let $W$ be a class of morphisms of $C$ and let $\kappa$ be a comonoid structure on $X$. If $W$ is stable under the comonoid structure $\kappa$, then the counit morphism of $\kappa$ lies in $W$.
+\end{lemma}
+
+\begin{lemma}\label{grpinv}
+Let $C$ be a cartesian monoidal category, let $X\in C$ and let $\gamma$ be a group structure on $X$. Then the inversion morphism of $\gamma$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{addgrpneg}
+Let $C$ be a cartesian monoidal category, let $X\in C$ and let $\gamma$ be an additive group structure on $X$. Then the negation morphism of $\gamma$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{grpcomm}
+Let $C$ be a cartesian monoidal category, let $X\in C$ and let $\gamma$ be a group structure on $X$. Then the commutator morphism of $\gamma$ is equal to the commutator morphism of $\gamma$.
+\end{lemma}
+
+\end{document}

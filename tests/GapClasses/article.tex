@@ -1,0 +1,123 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries of the field `types` added from the ledger of what Mathlib has
+% (mathlib-gap/ledger.tsv): structures with a zero, rings without a unit or without associativity, bounded orders, and seminormed structures: classes of Mathlib as nouns of types.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of Mathlib as nouns of types}
+
+\begin{lemma}\label{monoid-with-zero}
+Let $M$ be a monoid with zero and let $a\in M$. Then $a\cdot 0=0$.
+\end{lemma}
+
+\begin{lemma}\label{group-with-zero}
+Let $G$ be a group with zero and let $a\in G$ with $a\ne 0$. Then $a\cdot a^{-1}=1$.
+\end{lemma}
+
+\begin{lemma}\label{comm-monoid-with-zero}
+Let $M$ be a commutative monoid with zero and let $a,b\in M$. Then $ab=ba$.
+\end{lemma}
+
+\begin{lemma}\label{comm-group-with-zero}
+Let $G$ be a commutative group with zero and let $a\in G$ with $a\ne 0$. Then $a^{-1}\cdot a=1$.
+\end{lemma}
+
+\begin{lemma}\label{every-monoid-with-zero}
+For every monoid with zero $M$ and every $a\in M$, $0\cdot a=0$.
+\end{lemma}
+
+\begin{lemma}\label{nunna-semiring}
+Let $R$ be a non-unital non-associative semiring and let $a,b,c\in R$. Then $a(b+c)=ab+ac$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-semiring}
+Let $R$ be a non-unital semiring and let $a,b,c\in R$. Then $(ab)c=a(bc)$.
+\end{lemma}
+
+\begin{lemma}\label{nonassoc-semiring}
+Let $R$ be a non-associative semiring and let $a\in R$. Then $1\cdot a=a$.
+\end{lemma}
+
+\begin{lemma}\label{nunna-ring}
+Let $R$ be a non-unital non-associative ring and let $a,b,c\in R$. Then $a(b-c)=ab-ac$.
+\end{lemma}
+
+\begin{lemma}\label{nonunital-ring}
+Let $R$ be a nonunital ring and let $a,b,c\in R$. Then $(ab)c=a(bc)$.
+\end{lemma}
+
+\begin{lemma}\label{nonassoc-ring}
+Let $R$ be a non-associative ring and let $a\in R$. Then $a\cdot 1=a$.
+\end{lemma}
+
+\begin{lemma}\label{order-bot}
+Let $X$ be a partially ordered set bounded below and let $a\in X$. Then the least element of $X$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{order-top}
+Let $X$ be a partially ordered set bounded above and let $a\in X$. Then $a$ is at most the greatest element of $X$.
+\end{lemma}
+
+\begin{lemma}\label{bounded-order}
+Let $X$ be a bounded partially ordered set. Then the least element of $X$ is at most the greatest element of $X$.
+\end{lemma}
+
+\begin{lemma}\label{bounded-lattice}
+Let $X$ be a bounded lattice and let $a\in X$. Then the least element of $X$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{cond-complete}
+Let $X$ be a conditionally complete linear order and let $a,b\in X$. Then $a\le b$ or $b\le a$.
+\end{lemma}
+
+\begin{lemma}\label{locally-finite}
+Let $X$ be a locally finite order and let $a,b\in X$. Then the closed interval from $a$ to $b$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{order-topology}
+Let $X$ be an ordered topological space carrying the order topology and let $a\in X$. Then the set $\{x\in X:x<a\}$ is open.
+\end{lemma}
+
+\begin{lemma}\label{order-topology-above}
+Let $X$ be an ordered topological space carrying the order topology and let $a\in X$. Then the set $\{x\in X:a<x\}$ is open.
+\end{lemma}
+
+\begin{lemma}\label{pseudo-emetric}
+Let $X$ be an extended pseudometric space and let $A\subseteq X$. Then the closure of $A$ is closed.
+\end{lemma}
+
+\begin{lemma}\label{pseudometric}
+Let $X$ be a pseudometric space and let $x\in X$. Then $d(x,x)=0$.
+\end{lemma}
+
+\begin{lemma}\label{pseudometric-symm}
+Let $X$ be a pseudometric space and let $x,y\in X$. Then $d(x,y)=d(y,x)$.
+\end{lemma}
+
+\begin{lemma}\label{seminormed-group}
+Let $E$ be a seminormed group and let $x,y\in E$. Then $\|x+y\|\le\|x\|+\|y\|$.
+\end{lemma}
+
+\begin{lemma}\label{seminormed-neg}
+Let $E$ be a seminormed group and let $x\in E$. Then $\|-x\|=\|x\|$.
+\end{lemma}
+
+\begin{lemma}\label{seminormed-ring}
+Let $R$ be a seminormed ring and let $x,y\in R$. Then $\|xy\|\le\|x\|\|y\|$.
+\end{lemma}
+
+\begin{lemma}\label{unital-magma}
+Let $M$ be a unital magma and let $a\in M$. Then $1\cdot a=a$.
+\end{lemma}
+
+\begin{lemma}\label{add-unital-magma}
+Let $M$ be an additive unital magma and let $a\in M$. Then $a+0=a$.
+\end{lemma}
+
+\end{document}

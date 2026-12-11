@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Further structures of a category, chosen objects, relations of two objects, families of objects, and limits of a shape.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Structures on a category, objects and families of objects}
+
+\begin{lemma}\label{groupoid_iso}
+Let $G$ be a groupoid and let $X,Y\in G$. Let $f\colon X\to Y$ be a morphism. Then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{semicartesianmonoidalcategory}
+Let $C$ be a semicartesian category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{rightrigidcategory}
+Let $C$ be a right rigid monoidal category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{leftrigidcategory}
+Let $C$ be a left rigid monoidal category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{rigidcategory}
+Let $C$ be a rigid monoidal category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{copydiscardcategory}
+Let $C$ be a copy-discard monoidal category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{markovcategory}
+Let $C$ be a markov monoidal category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{positivecategory}
+Let $C$ be a positive markov monoidal category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{categorywithfibrations}
+Let $C$ be a category with fibrations and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{categorywithcofibrations}
+Let $C$ be a category with cofibrations and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{categorywithweakequivalences}
+Let $C$ be a category with weak equivalences and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{modelcategory}
+Let $C$ be a model category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{fincategory}
+Let $C$ be a category with finitely many objects and morphisms and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{nonpreadditiveabelian}
+Let $C$ be a nonpreadditive abelian category and let $X\in C$. Then $\mathrm{id}_X\circ\mathrm{id}_X=\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{isfibrantobj}
+Let $C$ be a category with fibrations with terminal object and let $X\in C$. If $X$ is a fibrant object, then $X$ is a fibrant object.
+\end{lemma}
+
+\begin{lemma}\label{iscofibrantobj}
+Let $C$ be a category with cofibrations with initial object and let $X\in C$. If $X$ is a cofibrant object, then $X$ is a cofibrant object.
+\end{lemma}
+
+\begin{lemma}\label{isisomorphicobj}
+Let $C$ be a category and let $X,Y\in C$. If $X$ is isomorphic as an object to $Y$, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{zagobj}
+Let $C$ be a category and let $X,Y\in C$. If $X$ is linked to $Y$ through a morphism, then $X$ is linked to $Y$ through a morphism.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, batch VZ, checkpoint 1) said through the categories, functors and classes of batch U: short complexes said by their two morphisms (homology, cycles, opcycles up to isomorphism), classes of morphisms and of objects of model categories, Serre classes and closure properties of classes of objects, relations of classes of morphisms (factorization systems, descent, cancellation), local objects and morphisms, shifts, and morphisms of abelian categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory rows, batch VZ}
+
+\begin{lemma}\label{schashomology}
+Let $C$ be an abelian category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is exact before $g$, then $f$ is admitting homology before $g$.
+\end{lemma}
+
+\begin{lemma}\label{schasleft}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting homology before $g$, then $f$ is admitting left homology before $g$.
+\end{lemma}
+
+\begin{lemma}\label{schasright}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is admitting homology before $g$, then $f$ is admitting right homology before $g$.
+\end{lemma}
+
+\begin{lemma}\label{schomologyzero}
+Let $C$ be an abelian category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Let $H\in C$. If $f$ is exact before $g$ and $H$ is a homology object of $f$ and $g$, then $H$ is a zero object.
+\end{lemma}
+
+\begin{lemma}\label{sccycles}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Let $K\in C$. If $K$ is a cycles object of $f$ and $g$, then $f$ is admitting left homology before $g$.
+\end{lemma}
+
+\begin{lemma}\label{scopcycles}
+Let $C$ be a category with zero morphisms, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Let $Q\in C$. If $Q$ is an opcycles object of $f$ and $g$, then $f$ is admitting right homology before $g$.
+\end{lemma}
+
+\begin{lemma}\label{scleft}
+Let $C$ be an abelian category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Let $H\in C$. If $H$ is a homology object of $f$ and $g$, then $H$ is a left homology object of $f$ and $g$.
+\end{lemma}
+
+\begin{lemma}\label{scright}
+Let $C$ be an abelian category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Let $H\in C$. If $H$ is a homology object of $f$ and $g$, then $H$ is a right homology object of $f$ and $g$.
+\end{lemma}
+
+\begin{lemma}\label{presleft}
+Let $C$ and $D$ be categories with zero morphisms, let $X,Y,Z\in C$, let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms and let $F\colon C\to D$ be a functor. If $F$ is preserving the left homology of $f$ and $g$, then $F$ is preserving zero morphisms.
+\end{lemma}
+
+\begin{lemma}\label{presright}
+Let $C$ and $D$ be categories with zero morphisms, let $X,Y,Z\in C$, let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms and let $F\colon C\to D$ be a functor. If $F$ is preserving the right homology of $f$ and $g$, then $F$ is preserving zero morphisms.
+\end{lemma}
+
+\begin{lemma}\label{weqclass}
+Let $C$ be a model category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a weak equivalence, then $f$ lies in the class of weak equivalences of $C$.
+\end{lemma}
+
+\begin{lemma}\label{fibclass}
+Let $C$ be a model category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a fibration, then $f$ lies in the class of fibrations of $C$.
+\end{lemma}
+
+\begin{lemma}\label{cofibclass}
+Let $C$ be a model category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a cofibration, then $f$ lies in the class of cofibrations of $C$.
+\end{lemma}
+
+\begin{lemma}\label{trivfibclass}
+Let $C$ be a model category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a fibration and $f$ is a weak equivalence, then $f$ lies in the class of trivial fibrations of $C$.
+\end{lemma}
+
+\begin{lemma}\label{trivcofibclass}
+Let $C$ be a model category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ is a cofibration and $f$ is a weak equivalence, then $f$ lies in the class of trivial cofibrations of $C$.
+\end{lemma}
+
+\begin{lemma}\label{cofibobj}
+Let $C$ be a model category with initial object and let $X\in C$. If $X$ is a cofibrant object, then $X$ lies in the class of cofibrant objects of $C$.
+\end{lemma}
+
+\begin{lemma}\label{fibobj}
+Let $C$ be a model category with terminal object and let $X\in C$. If $X$ is a fibrant object, then $X$ lies in the class of fibrant objects of $C$.
+\end{lemma}
+
+\begin{lemma}\label{bifibobj}
+Let $C$ be a model category with initial object with terminal object and let $X\in C$. If $X$ is a cofibrant object and $X$ is a fibrant object, then $X$ lies in the class of bifibrant objects of $C$.
+\end{lemma}
+
+\end{document}

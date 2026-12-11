@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Regular scalars, torsion, projections, incidence configurations, unique differentiability, integral curves, Freiman homomorphisms, reducibility.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Single rows: algebra, analysis, combinatorics, computability}
+
+\begin{lemma}\label{invof}
+Let $M$ be a monoid and let $a\in M$. Let $b$ be the two-sided inverse of $a$. Then $b=b$.
+\end{lemma}
+
+\begin{lemma}\label{hasmemornegmemof}
+Let $G$ be an additive group and let $A\subseteq G$. If $A$ is negation-total as an additive submonoid, then $A$ is negation-total as an additive submonoid.
+\end{lemma}
+
+\begin{lemma}\label{hasmemorinvmemof}
+Let $G$ be a group and let $A\subseteq G$. If $A$ is inversion-total as a submonoid, then $A$ is inversion-total as a submonoid.
+\end{lemma}
+
+\begin{lemma}\label{islocalhom}
+Let $M$ and $N$ be monoids and let $f\colon M\to N$ be a map. If $f$ is unit-reflecting, then $f$ is unit-reflecting.
+\end{lemma}
+
+\begin{lemma}\label{causeqcomplete}
+Let $R$ be a ring, let $K$ be an ordered field and let $f\colon R\to K$ be a map. If $f$ is cauchy-complete, then $f$ is cauchy-complete.
+\end{lemma}
+
+\begin{lemma}\label{rootofsplits}
+Let $R$ be a commutative ring and let $f$ be a polynomial over $R$. Let $a$ be the chosen root of $f$. Then $a=a$.
+\end{lemma}
+
+\begin{lemma}\label{balance}
+Let $I$ be a finite set and let $K$ be a field of characteristic zero. Let $f\colon I\to K$ be a map and let $i\in I$. Let $y$ be the balancing of $f$ at $i$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{partialprodof}
+Let $M$ be a monoid and let $a\colon\mathbb{N}\to M$ be a map. Let $n\ge0$ be an integer and let $y$ be the ordered product of the first $n$ terms of $a$. Then $y=y$.
+\end{lemma}
+
+\begin{lemma}\label{partialsumof}
+Let $M$ be an additive monoid and let $a\colon\mathbb{N}\to M$ be a map. Let $n\ge0$ be an integer and let $y$ be the ordered sum of the first $n$ terms of $a$. Then $y=y$.
+\end{lemma}
+
+\end{document}

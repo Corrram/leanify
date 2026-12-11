@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, batch VZ, checkpoint 2) said through the categories, functors and classes of batch U: closure properties of classes of objects (finite limits and colimits, binary products and coproducts, tensor unit and tensor products, internal homs, orthogonality, inheritance along morphisms), classes of morphisms stable under braiding, unitors, associators and inverses, functorial factorizations, colocal objects, morphisms equalized by a localization, functors preserving pullbacks along coproduct inclusions and effective epimorphic families, fibered functors, pointwise derived functors, and morphisms of abelian categories and of a subobject classifier.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Category theory rows, batch VZ (2)}
+
+\begin{lemma}\label{abelianimageproj}
+Let $C$ be an abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the abelian image projection of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{abeliancoimageincl}
+Let $C$ be an abelian category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the abelian coimage inclusion of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{subobjecttruth}
+Let $C$ be a category with subobject classifier. Then the truth morphism of $C$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{closedunderfinitelimits}
+Let $C$ be a category and let $A$ be a subset of $C$ stable under finite limits. Then $A$ is stable under finite products.
+\end{lemma}
+
+\begin{lemma}\label{closedunderfinitecolimits}
+Let $C$ be a category and let $A$ be a subset of $C$ stable under finite colimits. Then $A$ is stable under finite coproducts.
+\end{lemma}
+
+\begin{lemma}\label{closedunderbinaryproducts}
+Let $C$ be a category and let $A$ be a subset of $C$ stable under finite products. Then $A$ is stable under binary products.
+\end{lemma}
+
+\begin{lemma}\label{closedunderbinarycoproducts}
+Let $C$ be a category and let $A$ be a subset of $C$ stable under finite coproducts. Then $A$ is stable under binary coproducts.
+\end{lemma}
+
+\begin{lemma}\label{objcontainsunit}
+Let $C$ be a monoidal category and let $A$ be a subset of $C$ monoidal as a class of objects. Then $A$ is containing the tensor unit.
+\end{lemma}
+
+\begin{lemma}\label{tensorle}
+Let $C$ be a monoidal category and let $A$ be a subset of $C$ monoidal as a class of objects. Then $A$ is containing the tensor products of $A$ and $A$.
+\end{lemma}
+
+\begin{lemma}\label{objmonoidalclosed}
+Let $C$ be a monoidal closed monoidal category. Then $C$ is stable under internal homs.
+\end{lemma}
+
+\begin{lemma}\label{leftorthogonal}
+Let $C$ be a category with zero morphisms with zero object and let $A$ be a subset of $C$. Then the class of objects with only zero morphisms into $A$ is containing a zero object.
+\end{lemma}
+
+\begin{lemma}\label{rightorthogonal}
+Let $C$ be a category with zero morphisms with zero object and let $A$ be a subset of $C$. Then the class of objects with only zero morphisms from $A$ is containing a zero object.
+\end{lemma}
+
+\begin{lemma}\label{inheritedfromsource}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$, let $A$ be a subset of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Suppose that $A$ is inherited by targets along $W$. If $f\in W$ and $X\in A$, then $Y\in A$.
+\end{lemma}
+
+\begin{lemma}\label{inheritedfromtarget}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$, let $A$ be a subset of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Suppose that $A$ is inherited by sources along $W$. If $f\in W$ and $Y\in A$, then $X\in A$.
+\end{lemma}
+
+\begin{lemma}\label{generatingmonos}
+Let $C$ be a category, let $G,X,Y\in C$ and let $f\colon X\to Y$ be a morphism. If $f$ lies in the class of subobject inclusions into $G$, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{stablebraiding}
+Let $C$ be a braided monoidal category and let $W$ be a class of morphisms of $C$ stable under braiding. Then $W$ is monoidally stable.
+\end{lemma}
+
+\begin{lemma}\label{stableunitor}
+Let $C$ be a monoidal category and let $W$ be a monoidally stable class of morphisms of $C$. Then $W$ is containing the unitors.
+\end{lemma}
+
+\begin{lemma}\label{stableassociator}
+Let $C$ be a monoidal category and let $W$ be a monoidally stable class of morphisms of $C$. Then $W$ is containing the associators.
+\end{lemma}
+
+\end{document}
