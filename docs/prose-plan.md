@@ -156,12 +156,35 @@ dropped its claim without a warning: `Then the number $m\coloneqq e$ is positive
 the definition and the claim, and `… satisfies $y>1$` is a finding.
 
 The probe theorems (`scripts/prose_cases.txt`, 102 now): 46 read before the waves, 97 after.
-These cases were written with the waves, so the number is fitted to them. The held-out
-articles of Wave 0 are not measured yet. Not read: the two citations of Wave 5, `has a real
+These cases were written with the waves, so the number is fitted to them. Not read: the two citations of Wave 5, `has a real
 zero` and `has at most $n$ real zeros` of a polynomial, and `$(2^{-k})_{k\in\mathbb{N}}$`
 (a family with an index range whose terms are a formula, not a letter). Wave 3 left `a
 sequence of real numbers that is non-decreasing` read about every real number, not about the
 sequence: fixing it changes readings.
+
+On articles as they are written, the waves gain nothing yet. Wave 0 fetched 20 articles on
+2026-12-11 (math.CA, CO, NT, PR, FA, DS; `--seed 20261211`) and kept these 10 aside:
+
+* 2608.22423, 2608.22568, 2609.27433, 2609.27478, 2609.32538
+* 2610.39281, 2611.30318, 2611.31322, 2611.33960, 2611.35037
+
+| Sentences of results | Before the waves | After |
+| --- | ---: | ---: |
+| held out (10 articles), compiled | 7 of 397 | 7 of 397 |
+| the other 10, compiled | 7 of 622 | 7 of 622 |
+
+On the held-out half no sentence of a result changed its outcome except six of 2611.33960,
+which went from prose to failed (a warning that names the cause). The constructions of the
+waves are still counted in these sentences (78 with a definition inside, 60 with a citation, 39
+with a trailing `where`), but none of them is the only obstacle. The reading of most prose
+sentences stops at their first word (`Let` 55, `Then` 34, `The` 30, `If` 28): the sentence
+uses notation or nouns of the article's own running text that are not read
+(`Let $\mathbf p=(p_1,\ldots,p_m)$ be a probability vector …`, `the similarity dimension of the
+IFS`, `Let $\chi(\mathbf q)$ denote the Lyapunov exponent of $\mathbf q$, namely, DISPLAY`),
+and the failed ones name an undefined symbol (`M`, `\Sigma`, `g`) or an unknown noun. So the
+waves shorten the rewrite of a statement, but an article as it is needs its notation and its
+nouns first. The next measure of the plan is the number of edits per result, not the share of
+sentences read as they are.
 
 ### Wave 5: citations inside statements (decide first)
 
