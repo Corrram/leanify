@@ -237,6 +237,77 @@ The scripts are not in the repository (a copy is kept outside it with the articl
 check the result, and sort the outcome by the reason. `scripts/prose_gaps.py` could have them
 as a command (`obstacles`).
 
+### What stops an article after rephrasing (2026-12-11)
+
+What matters most is what no edit fixes. So the result sentences of the 9 development
+articles were rewritten as a careful author would: the same hypotheses and conclusions, in
+the documented forms, with conventions, definitions, fields and `notions` as preliminaries.
+Each sentence that still did not compile, or compiled only through a notion without meaning,
+was sorted by what Leanify would have to gain. (Five agents did the rewriting, three
+attempts at most for a sentence. One of them replaced `\mathbb{Z}_q` by an opaque quantity
+and complex variables by real ones; its 16 sentences that compile through notions say less
+than the article.)
+
+| | Sentences | Share |
+| ---: | ---: | --- |
+| compiled, with their meaning | 38 | 7% |
+| compiled only through notions without meaning | 94 | 17% |
+| failed: vocabulary that no field has | 285 | 51% |
+| failed: a construction | 75 | 13% |
+| failed: notation | 66 | 12% |
+| failed: a defect of the checker | 6 | 1% |
+
+Of 564 result sentences, 7 (1 percent) compiled before, and 38 (7 percent) compile with their meaning
+after. Most of what is left is not wording:
+
+1. **Misreadings: first, although few.** Rewritten sentences that compile with a reading the
+   text does not have. Reproduced with the present checker (and with the one before wave 1):
+   * the binder and condition of `For every $y\ge0$ with $h(y)=1$, …` stay hypotheses of the
+     later sentences of the result (`Moreover, $h(2)>0$.` reads `∀y≥0, h(y)=1 ⇒ 0<h(2)`);
+     with `such that` too, not without a condition (three articles);
+   * a `Suppose that …` of the result is dropped before `Then for all $S\ge0$ and $I>0$ with
+     $h(I)=0$, we have $S\ge0$.` and before `For every continuous function $g$ with
+     $g(x)=f(x)$ for all $x$, …`;
+   * `$f(0)=2$ and $f(i)=1$ for every integer $i$ with $2\le i\le n$` after `if and only if`:
+     the `for every` covers both conjuncts, so the condition holds for an empty range;
+   * `$a>0$ if and only if $b>0$, $c>0$, and $d>0$` reads `(0<a ⇔ 0<b)`, `∀x, 0<x`, `∀x, 0<x`;
+   * with `$c$ denotes a positive constant that depends only on $\Delta$`, the statement
+     `Let $x$ be real with $x\le\Delta$. Then $cx\le1$.` reads as one about every function
+     bounded by `c`;
+   * `$f:[A,B]\to\mathbb{R}$ twice continuously differentiable` is read as `C²` on all of
+     `ℝ`.
+2. **Vocabulary: half of all sentences, and most of the opaque ones.** Almost every term is of
+   one article: p-adic orders and overorders, L-functions of elliptic curves, Glauber
+   dynamics, point processes, Paley–Wiener spaces. Fields that several articles need:
+   * calculus on `ℝⁿ`: maps of class `C^k`, partial derivatives, Jacobian blocks, coordinate
+     blocks `(x_i)_{i\in I}`, integrals over a vector variable (three articles);
+   * measures beyond probability on `[0,1]`: Radon measures, random measures, Haar measure,
+     maps into `[0,\infty]` and their measurability (three articles);
+   * autonomous ODE systems on `ℝⁿ`: solutions, invariance, equilibria, stability (one
+     article, 39 sentences).
+3. **Constructions.** 22 of the 75 are not claims: open questions, imperatives (`Determine
+   …`), commentary inside a statement. They should be reported as such, not as gaps. The
+   rest: hypotheses by reference (`Keep the notation of Proposition X`, `as in Lemma X`: 10
+   in four articles), formal power series and their coefficients (12, one article), a list
+   announced by a sentence (`There are three mutually exclusive cases:`, `The following
+   statements hold.`: 5).
+4. **Notation.** 46 of the 66 are the algebraic notation of one article (`\mathbb F_q`,
+   reductions `\bar x`, `\mathbb{Z}_q/q^r`, spans, `\mathbb P^1`), which is vocabulary as
+   well. The rest: sums over chains `n_1\ge\dots\ge n_r` of variable length, the extended
+   line `[-\infty,\infty]\setminus\{0\}`, coordinate blocks.
+5. **Defects met on the way** (each sent sentences to a detour, not to failure): a
+   standing `d` that occurs only inside a notation is not defined; `We write $a_n$ for …`
+   blocks later `a(n,m)`; `|\cC_n|` matches `|\cC_{n,K}|`; two `We write` with one head
+   depend on their order; a second `\label` blocks `Let`; `Let $c\neq0$ be an integer.` is
+   not read; `If $r>1$` after `Set $r\coloneqq…$` is refused; three conditions joined by
+   `and` after `such that` fail where two work; `Gorenstein ring` is reported as
+   `gorenstein group`.
+
+So the next waves, for what remains after rephrasing: the misreadings first (each is a
+wrong certificate waiting to happen), then the non-claims recognized as such, then the
+fields of calculus on `ℝⁿ` and of measures. The rewritten articles and one
+`<id>.residual.json` per article lie with the downloaded articles, outside the repository.
+
 ### Wave 5: citations inside statements (decide first)
 
 A citation in a statement can mean two things, and the maintainer decides which:
