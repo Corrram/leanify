@@ -8141,7 +8141,31 @@ def table30 : List (Ty × Codes × Codes × List Ty) := [
   (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{πTruncGE}", w!"Leanify.Types.HDTruncGEProjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2710
   (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{ιTruncLE}", w!"Leanify.Types.HDTruncLEIncOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2711
   (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{truncGEMap}", w!"Leanify.Types.HDTruncGEMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2712
-  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{truncLEMap}", w!"Leanify.Types.HDTruncLEMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)])]  -- C0 + 2713
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{truncLEMap}", w!"Leanify.Types.HDTruncLEMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2713
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{PiLift}", w!"Leanify.Types.FMPiLiftOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 46) (Q)]),  -- C0 + 2714
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{SigmaDesc}", w!"Leanify.Types.FMSigmaDescOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 45) (Q)]),  -- C0 + 2715
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{BiproductLift}", w!"Leanify.Types.FMBiproductLiftOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls 21]),  -- C0 + 2716
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{BiproductDesc}", w!"Leanify.Types.FMBiproductDescOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls 21]),  -- C0 + 2717
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{PiMap}", w!"Leanify.Types.FMPiMapOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 46) (Q)]),  -- C0 + 2718
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{SigmaMap}", w!"Leanify.Types.FMSigmaMapOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 45) (Q)]),  -- C0 + 2719
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{BiproductMap}", w!"Leanify.Types.FMBiproductMapOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls 21]),  -- C0 + 2720
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{HasWidePullback}", w!"Leanify.Types.FMHasWidePullbackOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2721
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{HasWidePushout}", w!"Leanify.Types.FMHasWidePushoutOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2722
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WidePullback}", w!"Leanify.Types.FMWidePullbackOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 80) (Q)]),  -- C0 + 2723
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WidePushout}", w!"Leanify.Types.FMWidePushoutOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 95) (Q)]),  -- C0 + 2724
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePullbackPi}", w!"Leanify.Types.FMWidePullbackPiOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 80) (Q)]),  -- C0 + 2725
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePushoutIota}", w!"Leanify.Types.FMWidePushoutIotaOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 95) (Q)]),  -- C0 + 2726
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePullbackBase}", w!"Leanify.Types.FMWidePullbackBaseOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 80) (Q)]),  -- C0 + 2727
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePushoutHead}", w!"Leanify.Types.FMWidePushoutHeadOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 95) (Q)]),  -- C0 + 2728
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q) ⟶ (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePullbackLift}", w!"Leanify.Types.FMWidePullbackLiftOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 80) (Q)]),  -- C0 + 2729
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q) ⟶ (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePushoutDesc}", w!"Leanify.Types.FMWidePushoutDescOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 95) (Q)]),  -- C0 + 2730
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{EffectiveEpiFamily}", w!"Leanify.Types.FMEffectiveEpiFamilyOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2731
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{HasWideEqualizer}", w!"Leanify.Types.FMHasWideEqualizerOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2732
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{HasWideCoequalizer}", w!"Leanify.Types.FMHasWideCoequalizerOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2733
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WideEqualizer}", w!"Leanify.Types.FMWideEqualizerOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 103) (Q)]),  -- C0 + 2734
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WideCoequalizer}", w!"Leanify.Types.FMWideCoequalizerOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 106) (Q)]),  -- C0 + 2735
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WideEqualizerIota}", w!"Leanify.Types.FMWideEqualizerIotaOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 103) (Q)]),  -- C0 + 2736
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WideCoequalizerPi}", w!"Leanify.Types.FMWideCoequalizerPiOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 106) (Q)])]  -- C0 + 2737
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28 ++ table29 ++ table30
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -8569,7 +8593,31 @@ def indexed : List Nat := [
   C0 + 2710,
   C0 + 2711,
   C0 + 2712,
-  C0 + 2713
+  C0 + 2713,
+  C0 + 2714,
+  C0 + 2715,
+  C0 + 2716,
+  C0 + 2717,
+  C0 + 2718,
+  C0 + 2719,
+  C0 + 2720,
+  C0 + 2721,
+  C0 + 2722,
+  C0 + 2723,
+  C0 + 2724,
+  C0 + 2725,
+  C0 + 2726,
+  C0 + 2727,
+  C0 + 2728,
+  C0 + 2729,
+  C0 + 2730,
+  C0 + 2731,
+  C0 + 2732,
+  C0 + 2733,
+  C0 + 2734,
+  C0 + 2735,
+  C0 + 2736,
+  C0 + 2737
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -11145,6 +11193,22 @@ def modsHD31 : List Modifier := [
   { phrase := phrase!"admitting a homotopy fiber", prenominal := false, ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)),
     pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2705) [P])) x0,
     doc := "of a morphism `f : F ⟶ G` of chain complexes of a preadditive category: the biproducts `G^i ⊞ F^j` that its homotopy fiber is made of exist (Mathlib `HomologicalComplex.HasHomotopyFiber f`)" }]
+def modsFM11 : List Modifier := [
+  { phrase := phrase!"with a wide pullback", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2721) [P, Q])) f,
+    doc := "of a family of morphisms `f i : Y i → B` of a category with the same target: they have a wide pullback, a limit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWidePullback B Y f`)" },
+  { phrase := phrase!"with a wide pushout", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2722) [P, Q])) f,
+    doc := "of a family of morphisms `f i : B → Y i` of a category with the same source: they have a wide pushout, a colimit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWidePushout B Y f`)" },
+  { phrase := phrase!"effective epimorphic", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2731) [P, Q])) f,
+    doc := "of a family of morphisms `f i : Y i → B` of a category with the same target: every family of morphisms out of the `Y i` that agrees on pullbacks (on pairs of morphisms that the `f i` equalize) factors uniquely through `B` (Mathlib `CategoryTheory.EffectiveEpiFamily Y f`)" },
+  { phrase := phrase!"with a wide equalizer", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2732) [P, Q])) f,
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category: they have a wide equalizer, a limit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWideEqualizer f`)" },
+  { phrase := phrase!"with a wide coequalizer", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2733) [P, Q])) f,
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category: they have a wide coequalizer, a colimit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWideCoequalizer f`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -12309,7 +12373,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21 ++ modsKT21 ++ modsOP11 ++ modsHC11 ++ modsHD21 ++ modsHD31
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21 ++ modsKT21 ++ modsOP11 ++ modsHC11 ++ modsHD21 ++ modsHD31 ++ modsFM11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -14522,6 +14586,47 @@ def notionsHD31 : List Notion := [
   { name := phrase!"truncation map of $v$ in degrees at most $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2713) [P])) x0) x1,
     doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
     doc := "of a morphism `f : K ⟶ L` of cochain complexes of an abelian category and an integer `n`: the morphism of truncations that `f` induces (Mathlib `CochainComplex.truncLEMap f n`)" }]
+def notionsFM11 : List Notion := [
+  { name := phrase!"pairing of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2714) [P, Q],
+    doc := "of a family of morphisms `f i : X → Y i` of a category with products: the morphism from `X` into the product of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Pi.lift f`)" },
+  { name := phrase!"copairing of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2715) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → X` of a category with coproducts: the morphism from the coproduct of the `Y i` to `X` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Sigma.desc f`)" },
+  { name := phrase!"biproduct pairing of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2716) [P, Q],
+    doc := "of a family of morphisms `f i : X → Y i` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism from `X` into the biproduct of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.lift f`)" },
+  { name := phrase!"biproduct copairing of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2717) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → X` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism from the biproduct of the `Y i` to `X` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.desc f`)" },
+  { name := phrase!"product morphism of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2718) [P, Q],
+    doc := "of a family of morphisms `f i : X i → Y i` of a category with products: the morphism between the products of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Pi.map f`)" },
+  { name := phrase!"coproduct morphism of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2719) [P, Q],
+    doc := "of a family of morphisms `f i : X i → Y i` of a category with coproducts: the morphism between the coproducts of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Sigma.map f`)" },
+  { name := phrase!"biproduct morphism of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2720) [P, Q],
+    doc := "of a family of morphisms `f i : X i → Y i` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism between the biproducts of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.map f`)" },
+  { name := phrase!"wide pullback of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, value := .constAt (C0 + 2723) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target: the limit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.widePullback B Y f`)" },
+  { name := phrase!"wide pushout of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, value := .constAt (C0 + 2724) [P, Q],
+    doc := "of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source: the colimit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.widePushout B Y f`)" },
+  { name := phrase!"wide pullback projection of $v$ at $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2725) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target, and an index `j`: the projection of the wide pullback of the `f i` onto `Y j` (Mathlib `CategoryTheory.Limits.WidePullback.π f j`)" },
+  { name := phrase!"wide pushout inclusion of $v$ at $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2726) [P, Q],
+    doc := "of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source, and an index `j`: the inclusion of `Y j` into the wide pushout of the `f i` (Mathlib `CategoryTheory.Limits.WidePushout.ι f j`)" },
+  { name := phrase!"wide pullback base projection of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2727) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target: the morphism from the wide pullback of the `f i` to `B`, the composite of each projection with its `f i` (Mathlib `CategoryTheory.Limits.WidePullback.base f`)" },
+  { name := phrase!"wide pushout base inclusion of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2728) [P, Q],
+    doc := "of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source: the morphism from `B` to the wide pushout of the `f i`, the composite of each `f i` with its inclusion (Mathlib `CategoryTheory.Limits.WidePushout.head f`)" },
+  { name := phrase!"wide pullback lift of $v$ and $v$ along $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q) ⟶ (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (Q)) (fun _ => tt) fun x1 => lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun x2 => allT P fun j => eq (app (app (lift (.constAt (SegA4.C0 + 41) [Q])) (app x2 j)) (app x0 j)) x1) fun x2 => app (app (app (lift (.constAt (C0 + 2729) [P, Q])) x0) x1) x2,
+    doms := [none, none, dom3 ((P ⟶ cls (SegA4.K0 + 4) (Q))) fun a0 a1 self => allT P fun j => eq (app (app (lift (.constAt (SegA4.C0 + 41) [Q])) (app self j)) (app a0 j)) a1],
+    doc := "of a family of morphisms `g i : W → Y i`, a morphism `h : W → B` and a family of morphisms `f i : Y i → B` of a category with wide pullbacks: the morphism from `W` into the wide pullback of the `f i` whose projections are the `g i` and whose base projection is `h` (Mathlib `CategoryTheory.Limits.WidePullback.lift h g w`); defined where `f i ∘ g i = h` for every index `i`" },
+  { name := phrase!"wide pushout descent of $v$ and $v$ along $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q) ⟶ (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (Q)) (fun _ => tt) fun x1 => lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun x2 => allT P fun j => eq (app (app (lift (.constAt (SegA4.C0 + 41) [Q])) (app x0 j)) (app x2 j)) x1) fun x2 => app (app (app (lift (.constAt (C0 + 2730) [P, Q])) x0) x1) x2,
+    doms := [none, none, dom3 ((P ⟶ cls (SegA4.K0 + 4) (Q))) fun a0 a1 self => allT P fun j => eq (app (app (lift (.constAt (SegA4.C0 + 41) [Q])) (app a0 j)) (app self j)) a1],
+    doc := "of a family of morphisms `g i : Y i → W`, a morphism `h : B → W` and a family of morphisms `f i : B → Y i` of a category with wide pushouts: the morphism from the wide pushout of the `f i` to `W` whose composites with the inclusions are the `g i` and with the base inclusion is `h` (Mathlib `CategoryTheory.Limits.WidePushout.desc h g w`); defined where `g i ∘ f i = h` for every index `i`" },
+  { name := phrase!"wide equalizer of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, value := .constAt (C0 + 2734) [P, Q],
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the limit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.wideEqualizer f`)" },
+  { name := phrase!"wide coequalizer of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, value := .constAt (C0 + 2735) [P, Q],
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the colimit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.wideCoequalizer f`)" },
+  { name := phrase!"wide equalizer inclusion of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2736) [P, Q],
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the morphism from their wide equalizer to `X` (Mathlib `CategoryTheory.Limits.wideEqualizer.ι f`)" },
+  { name := phrase!"wide coequalizer projection of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2737) [P, Q],
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the morphism from `Y` to their wide coequalizer (Mathlib `CategoryTheory.Limits.wideCoequalizer.π f`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -15473,7 +15578,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11 ++ notionsHC11 ++ notionsHD21 ++ notionsHD31
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11 ++ notionsHC11 ++ notionsHD21 ++ notionsHD31 ++ notionsFM11
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },

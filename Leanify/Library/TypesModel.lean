@@ -7997,6 +7997,38 @@ noncomputable abbrev HDTruncGEProjOf {C : Type} [Leanify.Types.SmallCategory C] 
 noncomputable abbrev HDTruncLEIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : K.truncLE ⌊n⌋ ⟶ K := K.ιTruncLE ⌊n⌋
 noncomputable abbrev HDTruncGEMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.truncGE ⌊n⌋ ⟶ L.truncGE ⌊n⌋ := CochainComplex.truncGEMap f ⌊n⌋
 noncomputable abbrev HDTruncLEMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.truncLE ⌊n⌋ ⟶ L.truncLE ⌊n⌋ := CochainComplex.truncLEMap f ⌊n⌋
+/-! Agent FM, batch bFM1: families of morphisms `f : (j : J) → X j ⟶ Y j` (a family bound by
+`Let $(f_i\colon X_i\to Y_i)_{i\in I}$ be a family of morphisms`), their products, coproducts and
+biproducts, wide pullbacks, pushouts, equalizers and coequalizers. Each constant takes the family
+as Lean's dependent function; its ends are found by unification (role `indexed`). -/
+noncomputable abbrev FMPiLiftOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasProductsOf C] {X : C} {Y : J → C} (f : (j : J) → X ⟶ Y j) : X ⟶ CategoryTheory.Limits.piObj Y := CategoryTheory.Limits.Pi.lift f
+noncomputable abbrev FMSigmaDescOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasCoproductsOf C] {X : C} {Y : J → C} (f : (j : J) → Y j ⟶ X) : CategoryTheory.Limits.sigmaObj Y ⟶ X := CategoryTheory.Limits.Sigma.desc f
+noncomputable abbrev FMPiMapOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasProductsOf C] {X Y : J → C} (f : (j : J) → X j ⟶ Y j) : CategoryTheory.Limits.piObj X ⟶ CategoryTheory.Limits.piObj Y := CategoryTheory.Limits.Pi.map f
+noncomputable abbrev FMSigmaMapOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasCoproductsOf C] {X Y : J → C} (f : (j : J) → X j ⟶ Y j) : CategoryTheory.Limits.sigmaObj X ⟶ CategoryTheory.Limits.sigmaObj Y := CategoryTheory.Limits.Sigma.map f
+noncomputable abbrev FMBiproductLiftOf {J C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite J] {X : C} {Y : J → C} (f : (j : J) → X ⟶ Y j) : X ⟶ CategoryTheory.Limits.biproduct Y := CategoryTheory.Limits.biproduct.lift f
+noncomputable abbrev FMBiproductDescOf {J C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite J] {X : C} {Y : J → C} (f : (j : J) → Y j ⟶ X) : CategoryTheory.Limits.biproduct Y ⟶ X := CategoryTheory.Limits.biproduct.desc f
+noncomputable abbrev FMBiproductMapOf {J C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite J] {X Y : J → C} (f : (j : J) → X j ⟶ Y j) : CategoryTheory.Limits.biproduct X ⟶ CategoryTheory.Limits.biproduct Y := CategoryTheory.Limits.biproduct.map f
+abbrev FMHasWidePullbackOf {J C : Type} [Leanify.Types.SmallCategory C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) : Prop := CategoryTheory.Limits.HasWidePullback B Y f
+abbrev FMHasWidePushoutOf {J C : Type} [Leanify.Types.SmallCategory C] {B : C} {Y : J → C} (f : (j : J) → B ⟶ Y j) : Prop := CategoryTheory.Limits.HasWidePushout B Y f
+noncomputable abbrev FMWidePullbackOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePullbacksOf C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) : C := CategoryTheory.Limits.widePullback B Y f
+noncomputable abbrev FMWidePushoutOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePushoutsOf C] {B : C} {Y : J → C} (f : (j : J) → B ⟶ Y j) : C := CategoryTheory.Limits.widePushout B Y f
+noncomputable abbrev FMWidePullbackPiOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePullbacksOf C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) (j : J) : CategoryTheory.Limits.widePullback B Y f ⟶ Y j := CategoryTheory.Limits.WidePullback.π f j
+noncomputable abbrev FMWidePushoutIotaOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePushoutsOf C] {B : C} {Y : J → C} (f : (j : J) → B ⟶ Y j) (j : J) : Y j ⟶ CategoryTheory.Limits.widePushout B Y f := CategoryTheory.Limits.WidePushout.ι f j
+noncomputable abbrev FMWidePullbackBaseOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePullbacksOf C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) : CategoryTheory.Limits.widePullback B Y f ⟶ B := CategoryTheory.Limits.WidePullback.base f
+noncomputable abbrev FMWidePushoutHeadOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePushoutsOf C] {B : C} {Y : J → C} (f : (j : J) → B ⟶ Y j) : B ⟶ CategoryTheory.Limits.widePushout B Y f := CategoryTheory.Limits.WidePushout.head f
+/-- The condition of the factorization through a wide pullback: the family `g` and the morphism `h`
+form a cone over the family `f`. -/
+abbrev FMWidePullbackLiftDomOf {J C : Type} [Leanify.Types.SmallCategory C] {B W : C} {Y : J → C} (g : (j : J) → W ⟶ Y j) (h : W ⟶ B) (f : (j : J) → Y j ⟶ B) : Prop := ∀ j, CategoryTheory.CategoryStruct.comp (g j) (f j) = h
+noncomputable abbrev FMWidePullbackLiftOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePullbacksOf C] {B W : C} {Y : J → C} (g : (j : J) → W ⟶ Y j) (h : W ⟶ B) (f : (j : J) → Y j ⟶ B) (w : ∀ j, CategoryTheory.CategoryStruct.comp (g j) (f j) = h) : W ⟶ CategoryTheory.Limits.widePullback B Y f := CategoryTheory.Limits.WidePullback.lift h g w
+abbrev FMWidePushoutDescDomOf {J C : Type} [Leanify.Types.SmallCategory C] {B W : C} {Y : J → C} (g : (j : J) → Y j ⟶ W) (h : B ⟶ W) (f : (j : J) → B ⟶ Y j) : Prop := ∀ j, CategoryTheory.CategoryStruct.comp (f j) (g j) = h
+noncomputable abbrev FMWidePushoutDescOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePushoutsOf C] {B W : C} {Y : J → C} (g : (j : J) → Y j ⟶ W) (h : B ⟶ W) (f : (j : J) → B ⟶ Y j) (w : ∀ j, CategoryTheory.CategoryStruct.comp (f j) (g j) = h) : CategoryTheory.Limits.widePushout B Y f ⟶ W := CategoryTheory.Limits.WidePushout.desc h g w
+abbrev FMHasWideEqualizerOf {J C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : J → (X ⟶ Y)) : Prop := CategoryTheory.Limits.HasWideEqualizer f
+abbrev FMHasWideCoequalizerOf {J C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : J → (X ⟶ Y)) : Prop := CategoryTheory.Limits.HasWideCoequalizer f
+noncomputable abbrev FMWideEqualizerOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWideEqualizersOf C] {X Y : C} (f : J → (X ⟶ Y)) : C := CategoryTheory.Limits.wideEqualizer f
+noncomputable abbrev FMWideCoequalizerOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWideCoequalizersOf C] {X Y : C} (f : J → (X ⟶ Y)) : C := CategoryTheory.Limits.wideCoequalizer f
+noncomputable abbrev FMWideEqualizerIotaOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWideEqualizersOf C] {X Y : C} (f : J → (X ⟶ Y)) : CategoryTheory.Limits.wideEqualizer f ⟶ X := CategoryTheory.Limits.wideEqualizer.ι f
+noncomputable abbrev FMWideCoequalizerPiOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWideCoequalizersOf C] {X Y : C} (f : J → (X ⟶ Y)) : Y ⟶ CategoryTheory.Limits.wideCoequalizer f := CategoryTheory.Limits.wideCoequalizer.π f
+abbrev FMEffectiveEpiFamilyOf {J C : Type} [Leanify.Types.SmallCategory C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) : Prop := CategoryTheory.EffectiveEpiFamily Y f
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

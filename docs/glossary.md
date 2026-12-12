@@ -4159,6 +4159,30 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | indexed | `Leanify.Types.HDTruncLEIncOf` |  |
 | indexed | `Leanify.Types.HDTruncGEMapOf` |  |
 | indexed | `Leanify.Types.HDTruncLEMapOf` |  |
+| indexed | `Leanify.Types.FMPiLiftOf` |  |
+| indexed | `Leanify.Types.FMSigmaDescOf` |  |
+| indexed | `Leanify.Types.FMBiproductLiftOf` |  |
+| indexed | `Leanify.Types.FMBiproductDescOf` |  |
+| indexed | `Leanify.Types.FMPiMapOf` |  |
+| indexed | `Leanify.Types.FMSigmaMapOf` |  |
+| indexed | `Leanify.Types.FMBiproductMapOf` |  |
+| indexed | `Leanify.Types.FMHasWidePullbackOf` |  |
+| indexed | `Leanify.Types.FMHasWidePushoutOf` |  |
+| indexed | `Leanify.Types.FMWidePullbackOf` |  |
+| indexed | `Leanify.Types.FMWidePushoutOf` |  |
+| indexed | `Leanify.Types.FMWidePullbackPiOf` |  |
+| indexed | `Leanify.Types.FMWidePushoutIotaOf` |  |
+| indexed | `Leanify.Types.FMWidePullbackBaseOf` |  |
+| indexed | `Leanify.Types.FMWidePushoutHeadOf` |  |
+| indexed | `Leanify.Types.FMWidePullbackLiftOf` |  |
+| indexed | `Leanify.Types.FMWidePushoutDescOf` |  |
+| indexed | `Leanify.Types.FMEffectiveEpiFamilyOf` |  |
+| indexed | `Leanify.Types.FMHasWideEqualizerOf` |  |
+| indexed | `Leanify.Types.FMHasWideCoequalizerOf` |  |
+| indexed | `Leanify.Types.FMWideEqualizerOf` |  |
+| indexed | `Leanify.Types.FMWideCoequalizerOf` |  |
+| indexed | `Leanify.Types.FMWideEqualizerIotaOf` |  |
+| indexed | `Leanify.Types.FMWideCoequalizerPiOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -5962,6 +5986,11 @@ maps `α → β`, between two such types (or from one into the numbers):
 | admitting a cylinder | Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⟶ K ⊞ K` has a homotopy cofiber, the cylinder of `K` (Mathlib `K.HasCylinder`; every complex of a category with binary biproducts has it) |
 | admitting a path object | Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⊞ K ⟶ K` has a homotopy fiber, the path object of `K` (Mathlib `K.HasPathObject`; every complex of a category with binary biproducts has it) |
 | admitting a homotopy fiber | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a morphism `f : F ⟶ G` of chain complexes of a preadditive category: the biproducts `G^i ⊞ F^j` that its homotopy fiber is made of exist (Mathlib `HomologicalComplex.HasHomotopyFiber f`) |
+| with a wide pullback | α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → B` of a category with the same target: they have a wide pullback, a limit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWidePullback B Y f`) |
+| with a wide pushout | α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : B → Y i` of a category with the same source: they have a wide pushout, a colimit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWidePushout B Y f`) |
+| effective epimorphic | α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → B` of a category with the same target: every family of morphisms out of the `Y i` that agrees on pullbacks (on pairs of morphisms that the `f i` equalize) factors uniquely through `B` (Mathlib `CategoryTheory.EffectiveEpiFamily Y f`) |
+| with a wide equalizer | α → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category: they have a wide equalizer, a limit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWideEqualizer f`) |
+| with a wide coequalizer | α → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category: they have a wide coequalizer, a colimit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWideCoequalizer f`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -7771,6 +7800,25 @@ maps `α → β`, between two such types (or from one into the numbers):
 | truncation inclusion of $a$ in degrees at most $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of an abelian category and an integer `n`: the morphism `τ≤n K ⟶ K` (Mathlib `K.ιTruncLE n`) |
 | truncation map of $a$ in degrees at least $b$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a morphism `f : K ⟶ L` of cochain complexes of an abelian category and an integer `n`: the morphism of truncations that `f` induces (Mathlib `CochainComplex.truncGEMap f n`) |
 | truncation map of $a$ in degrees at most $b$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a morphism `f : K ⟶ L` of cochain complexes of an abelian category and an integer `n`: the morphism of truncations that `f` induces (Mathlib `CochainComplex.truncLEMap f n`) |
+| pairing of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X → Y i` of a category with products: the morphism from `X` into the product of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Pi.lift f`) |
+| copairing of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → X` of a category with coproducts: the morphism from the coproduct of the `Y i` to `X` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Sigma.desc f`) |
+| biproduct pairing of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X → Y i` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism from `X` into the biproduct of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.lift f`) |
+| biproduct copairing of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → X` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism from the biproduct of the `Y i` to `X` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.desc f`) |
+| product morphism of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X i → Y i` of a category with products: the morphism between the products of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Pi.map f`) |
+| coproduct morphism of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X i → Y i` of a category with coproducts: the morphism between the coproducts of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Sigma.map f`) |
+| biproduct morphism of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X i → Y i` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism between the biproducts of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.map f`) |
+| wide pullback of $a$ | (α → Leanify.Types.ArrowsOf β) → β | of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target: the limit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.widePullback B Y f`) |
+| wide pushout of $a$ | (α → Leanify.Types.ArrowsOf β) → β | of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source: the colimit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.widePushout B Y f`) |
+| wide pullback projection of $a$ at $b$ | (α → Leanify.Types.ArrowsOf β) → α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target, and an index `j`: the projection of the wide pullback of the `f i` onto `Y j` (Mathlib `CategoryTheory.Limits.WidePullback.π f j`) |
+| wide pushout inclusion of $a$ at $b$ | (α → Leanify.Types.ArrowsOf β) → α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source, and an index `j`: the inclusion of `Y j` into the wide pushout of the `f i` (Mathlib `CategoryTheory.Limits.WidePushout.ι f j`) |
+| wide pullback base projection of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target: the morphism from the wide pullback of the `f i` to `B`, the composite of each projection with its `f i` (Mathlib `CategoryTheory.Limits.WidePullback.base f`) |
+| wide pushout base inclusion of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source: the morphism from `B` to the wide pushout of the `f i`, the composite of each `f i` with its inclusion (Mathlib `CategoryTheory.Limits.WidePushout.head f`) |
+| wide pullback lift of $a$ and $b$ along $c$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β → (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `g i : W → Y i`, a morphism `h : W → B` and a family of morphisms `f i : Y i → B` of a category with wide pullbacks: the morphism from `W` into the wide pullback of the `f i` whose projections are the `g i` and whose base projection is `h` (Mathlib `CategoryTheory.Limits.WidePullback.lift h g w`); defined where `f i ∘ g i = h` for every index `i` |
+| wide pushout descent of $a$ and $b$ along $c$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β → (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `g i : Y i → W`, a morphism `h : B → W` and a family of morphisms `f i : B → Y i` of a category with wide pushouts: the morphism from the wide pushout of the `f i` to `W` whose composites with the inclusions are the `g i` and with the base inclusion is `h` (Mathlib `CategoryTheory.Limits.WidePushout.desc h g w`); defined where `g i ∘ f i = h` for every index `i` |
+| wide equalizer of $a$ | (α → Leanify.Types.ArrowsOf β) → β | of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the limit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.wideEqualizer f`) |
+| wide coequalizer of $a$ | (α → Leanify.Types.ArrowsOf β) → β | of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the colimit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.wideCoequalizer f`) |
+| wide equalizer inclusion of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the morphism from their wide equalizer to `X` (Mathlib `CategoryTheory.Limits.wideEqualizer.ι f`) |
+| wide coequalizer projection of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the morphism from `Y` to their wide coequalizer (Mathlib `CategoryTheory.Limits.wideCoequalizer.π f`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |

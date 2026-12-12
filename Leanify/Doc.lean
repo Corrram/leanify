@@ -728,6 +728,49 @@ def familyVars (ts : List PTok) : List PTok :=
         else none
       | _, _ => none
     | _ => none
+  -- (a family of morphisms with their ends, `$(f_i\colon X\to Y_i)_{i\in I}$`: the family, its
+  -- index, its source and its target, in which a letter with the index as its subscript is the
+  -- family at the index, `Y_i` is `Y(i)`)
+  let rec upTo (stop : Tok) : Nat → Nat → List Tok → Option (List Tok × List Tok)
+    | 0, _, _ => none
+    | _ + 1, _, [] => none
+    | f + 1, d, t :: r =>
+      if d == 0 && t == stop then some ([], r)
+      else
+        let d' := if t == .msym 40 || t == .lbrace then d + 1 else if t == .msym 41 || t == .rbrace then d - 1 else d
+        (upTo stop f d' r).map fun (a, b) => (t :: a, b)
+  let rec atIndex (i : Tok) : Nat → List Tok → List Tok
+    | 0, ts => ts
+    | _ + 1, [] => []
+    | f + 1, .mvar y :: .msym 95 :: .lbrace :: j :: .rbrace :: r =>
+      if j == i then [.mvar y, .msym 40, i, .msym 41] ++ atIndex i f r
+      else .mvar y :: atIndex i f (.msym 95 :: .lbrace :: j :: .rbrace :: r)
+    | f + 1, .mvar y :: .msym 95 :: j :: r =>
+      if j == i then [.mvar y, .msym 40, i, .msym 41] ++ atIndex i f r
+      else .mvar y :: atIndex i f (.msym 95 :: j :: r)
+    | f + 1, t :: r => t :: atIndex i f r
+  let famSig : List PTok → Option (PTok × Tok × Tok × Tok × List Tok × List Tok × List PTok) := fun us =>
+    match (us.map (·.tok) : List Tok) with
+    | .mopen :: .msym 40 :: a :: .msym 95 :: rest =>
+      let (i, r, n0) : Option Tok × List Tok × Nat := match rest with
+        | .mvar c :: r => (some (Tok.mvar c), r, 5)
+        | .lbrace :: .mvar c :: .rbrace :: r => (some (Tok.mvar c), r, 7)
+        | _ => (none, [], 0)
+      match i, r with
+      | some i, c :: r =>
+        if c != .cmd w!"colon" && c != .msym 58 then none else
+        match upTo (.cmd w!"to") (r.length + 1) 0 r with
+        | none => none
+        | some (src, r) =>
+          match upTo (.msym 41) (r.length + 1) 0 r with
+          | some (tgt, .msym 95 :: .lbrace :: j :: .cmd w :: ix :: .rbrace :: .mclose :: _) =>
+            if j == i && w == w!"in" && !src.isEmpty && !tgt.isEmpty then
+              let n := n0 + 1 + src.length + 1 + tgt.length + 1 + 7
+              (us.head?).map fun t0 => (t0, a, i, ix, atIndex i (src.length + 1) src, atIndex i (tgt.length + 1) tgt, us.drop n)
+            else none
+          | _ => none
+      | _, _ => none
+    | _ => none
   let word (t : PTok) : Option Codes := if t.math then none else match t.tok with | .word w => some (Grammar.lower w) | _ => none
   let isEnd : List PTok → Bool := fun us => match us with
     | t :: u :: _ => (!t.math && (t.tok == .punct 46 || t.tok == .punct 59)) ||
@@ -745,6 +788,20 @@ def familyVars (ts : List PTok) : List PTok :=
     | 0, _, us => us
     | _ + 1, _, [] => []
     | f + 1, afterLet, t :: rest =>
+      -- (`… from $X$ to $Y(i)$ indexed by $i\in I$`, which `nounPhrase` reads as a family of
+      -- morphisms)
+      if let some (t0, a, i, ix, src, tgt, after) := famSig (t :: rest) then
+        let p := t0.pos
+        let mt (k : Tok) : PTok := ⟨k, p, true⟩
+        let wd (w : Codes) : PTok := ⟨.word w, p, false⟩
+        if afterLet then
+          let (cl, tail) := clause (after.length + 1) after
+          [mt .mopen, mt a, mt .mclose] ++ cl ++ [wd w!"from", mt .mopen] ++ src.map mt ++
+            [mt .mclose, wd w!"to", mt .mopen] ++ tgt.map mt ++
+            [mt .mclose, wd w!"indexed", wd w!"by", mt .mopen, mt i, mt (.cmd w!"in"), mt ix, mt .mclose] ++
+            go f false tail
+        else [mt .mopen, mt a, mt .mclose] ++ go f false after
+      else
       match famSeg (t :: rest) with
       | some (t0, a, ix, after) =>
         let p := t0.pos
@@ -5496,7 +5553,12 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         let isSortObj (n : Codes) : Bool :=
           ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && guarded b.ty) ||
           (match Elab.lookupLocal outer n with | some (_, t) => guarded t | _ => false)
-        if colon && arrow && ((isObj x && isObj y) || (isSortObj x && isSortObj y)) then some (k, ft, xt, yt) else none
+        -- (not of a family of morphisms, `… indexed by $i\in I$`, which the family reads below)
+        let family := (List.range np.length).any fun j =>
+          match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk), (np[j + 2]? : Option Chunk) with
+          | some (.w a), some (.w b), some (.m [.id _, .cmd c, _]) => a == w!"indexed" && b == w!"by" && c == w!"in"
+          | _, _, _ => false
+        if colon && arrow && !family && ((isObj x && isObj y) || (isSortObj x && isSortObj y)) then some (k, ft, xt, yt) else none
       | _, _, _ => none
     | _ => none
   if let some (k, ft, xt, yt) := sigAt then
@@ -5619,6 +5681,79 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     match (np[k]? : Option Chunk), (np[k + 1]? : Option Chunk), (np[k + 2]? : Option Chunk) with
     | some (.w a), some (.w b), some (.m ixs) => if a == w!"indexed" && b == w!"by" then (tyNameOf ixs).map fun ix => (k, ix) else none
     | _, _, _ => none
+  -- a family of morphisms with their ends (`Let $(f_i\colon X\to Y_i)_{i\in I}$ be a family of
+  -- morphisms`, which `Notation.familyVars` writes `Let $f$ be a family of morphisms from $X$ to
+  -- $Y(i)$ indexed by $i\in I$`, as one may also write it): a map of the indices into the
+  -- morphisms whose value at each index `i` is a morphism from the source to the target, both
+  -- read with `i` bound to that index. Only of a noun whose complements are the guards of an
+  -- indexed sort (`morphism`); other words are read as before.
+  -- (the grammar writes `$f$ … from $X$ to $Y(i)$` as the signature `$f\colon X\to Y(i)$`)
+  let sigFam : Option (Nat × Codes × Codes × List MTok × List MTok × List Chunk) := if !isSetOf then none else do
+    let k ← (List.range np.length).find? fun k =>
+      match (np[k]? : Option Chunk), (np[k + 1]? : Option Chunk), (np[k + 2]? : Option Chunk) with
+      | some (.w a), some (.w b), some (.m [.id _, .cmd c, _]) => a == w!"indexed" && b == w!"by" && c == w!"in"
+      | _, _, _ => false
+    let (i, ixt) ← match (np[k + 2]? : Option Chunk) with
+      | some (.m [.id i, _, ixt]) => some (i, ixt)
+      | _ => none
+    let ix ← tyNameOf [ixt]
+    let isTo (t : MTok) : Bool := t == .cmd w!"to" || t == .cmd w!"rightarrow"
+    -- (the ends: `from $X$ to $Y(i)$` before `indexed by`, or a signature)
+    let fromTo : Option (List MTok × List MTok) :=
+      match (np[k - 4]? : Option Chunk), (np[k - 3]? : Option Chunk), (np[k - 2]? : Option Chunk), (np[k - 1]? : Option Chunk) with
+      | some (.w fr), some (.m xs), some (.w to), some (.m ys) =>
+        if k ≥ 4 && fr == w!"from" && to == w!"to" then some (xs, ys) else none
+      | _, _, _, _ => none
+    match fromTo with
+    | some (xs, ys) => some (k - 4, i, ix, xs, ys, np.take (k - 4) ++ np.drop (k + 3))
+    | none =>
+      let sg ← (List.range np.length).find? fun j => match (np[j]? : Option Chunk) with
+        | some (.m (_ :: c :: rest)) => (c == .sym 58 || c == .cmd w!"colon") && rest.any isTo
+        | _ => false
+      let (ft, xs, ys) ← match (np[sg]? : Option Chunk) with
+        | some (.m (ft :: _ :: rest)) =>
+          let xs := rest.takeWhile (fun t => !isTo t)
+          let ys := rest.drop (xs.length + 1)
+          if xs.isEmpty || ys.isEmpty then none else some (ft, xs, ys)
+        | _ => none
+      let npS := np.set sg (Chunk.m [ft])
+      some (k, i, ix, xs, ys, npS.take k ++ npS.drop (k + 3))
+  if let some (_, i, ix, xs, ys, np2) := sigFam then
+    let j := (List.range np2.length).find? fun j => match (np2[j]? : Option Chunk), (np2[j + 1]? : Option Chunk) with
+      | some (Chunk.w a), some (Chunk.w b) => a == w!"set" && b == w!"of"
+      | _, _ => false
+    let pre := match j with
+      | some j => (np2.take j).filter (fun (c : Chunk) => match c with | .w w => w != w!"a" && w != w!"an" | _ => true)
+      | none => []
+    let np1? := setOfElems st0.vocab (match j with | some j => np2.drop j | none => np2)
+    let guarded : Bool := match np1? with
+      | some np1 => st0.vocab.nouns.any fun nn => (nn.arg.map (·.1)) == some [w!"withsource"] &&
+          some (nn.sing.filterMap fun it => match it with | .w w => some w | _ => none) ==
+            (np1.take nn.sing.length).mapM (fun (c : Chunk) => match c with | .w w => some w | _ => none)
+      | none => false
+    if let some np1 := np1? then
+      if pre.isEmpty && guarded then
+        let inScope : Option Nat := (st0.envBinders ++ st0.fixed.map (·.2)).findSome? fun b =>
+          match b.ty with | .kind n => if b.name == ix then some n else none | _ => none
+        let lastNamed : Option Nat := (st0.tyVars.zipIdx.filter fun e => e.1.1 == ix).getLast?.map (·.2)
+        let some n := inScope <|> lastNamed | fail E.finding (w!"the indices of a family are the elements of a set that the article binds (Let $I$ be a set): " ++ ix)
+        let ity : Ty := .tvar n
+        let b ← nounPhrase1 (np1 ++ [Chunk.w w!"withsource", .m xs, .w w!"withtarget", .m ys]) ((i, ity) :: outer)
+        let bad := w!"a family of morphisms is written $(f_i\\colon X\\to Y_i)_{i\\in I}$, with objects as its source and target"
+        let .tapp _ cat := b.ty | fail E.finding bad
+        let some p := b.pred | fail E.finding bad
+        -- (the words of the vocabulary about families of the category's objects and morphisms are
+        -- read of the indices and the category from here on)
+        Elab.ensureMaps (.fn ity cat)
+        let fty : Ty := .fn ity b.ty
+        -- (`p` is read in the scope of the morphism's own variable, then the index, then the
+        -- variables outside; the condition on each member is read in the scope of the index, the
+        -- family, the family's own variable, then the same variables outside. The morphism's own
+        -- variable is not in its ends.)
+        if shift 1 0 (Tm.subst (.num 0) 0 p) != p then fail E.finding bad
+        let p' : Tm := Tm.subst (.loc 1) 0 (shift 2 2 p)
+        let each : Tm := .all ity (Notation.headBeta 4 (.app p' (.app (.loc 1) (.loc 0))))
+        return ⟨b.name, fty, some (.lam fty .tt each)⟩
   if let some (k, ix) := idxAt then
     -- (the type of that name that the sentence has in scope: an earlier result may have bound
     -- the same letter with other structures)
@@ -6533,6 +6668,8 @@ def nounBindersImplicitCore (np : List Chunk) (outer : Scope) : M (List BindInfo
           if [w!"with", w!"that", w!"and", w!"where", w!"satisfying"].contains w && !slotAfter then none else
           -- (nor the binder of a condition, `with $f'(x)>0$ for all $x\in I$`)
           if [w!"all", w!"every", w!"each", w!"any"].contains w then none else
+          -- (nor the indices of a family, `indexed by $i\in I$`, which the family binds)
+          if w == w!"by" && (match np[i - 2]? with | some (.w x) => x == w!"indexed" | _ => false) then none else
           match Math.parseFormula ts with
           | some m@(.chain (.id v) [(_, _)]) =>
             -- (nor a condition on the object's own variable)
