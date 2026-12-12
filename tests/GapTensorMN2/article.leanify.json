@@ -276,7 +276,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapTensorMN2",
- "leanify": "0.11.2",
+ "leanify": "0.11.3",
  "justifications": "GapTensorMN2.Proofs",
  "definitions": [],
  "claims":

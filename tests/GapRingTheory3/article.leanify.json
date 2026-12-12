@@ -523,7 +523,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapRingTheory3",
- "leanify": "0.11.2",
+ "leanify": "0.11.3",
  "justifications": "GapRingTheory3.Proofs",
  "definitions": [],
  "claims":

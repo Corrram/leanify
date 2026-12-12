@@ -1316,7 +1316,7 @@
    "claims": [51]}],
  "notDefined": [],
  "namespace": "TypeMaps",
- "leanify": "0.11.2",
+ "leanify": "0.11.3",
  "justifications": "TypeMaps.Proofs",
  "definitions":
  [{"wellDefined": "True",

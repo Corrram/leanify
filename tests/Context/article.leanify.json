@@ -365,7 +365,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "Context",
- "leanify": "0.11.2",
+ "leanify": "0.11.3",
  "justifications": "Context.Proofs",
  "definitions": [],
  "claims":
