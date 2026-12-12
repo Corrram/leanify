@@ -484,7 +484,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapTheories2",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapTheories2.Proofs",
  "definitions": [],
  "claims":

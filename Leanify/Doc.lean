@@ -1095,20 +1095,31 @@ def standardForms : Nat → Bool → Bool → Option PTok → List PTok → List
             w!"meets", w!"covers", w!"generates", w!"fixes", w!"stabilizes", w!"normalizes", w!"centralizes", w!"induces",
             w!"extends", w!"restricts", w!"lifts", w!"maps", w!"sends", w!"takes", w!"precedes", w!"follows", w!"separates",
             w!"represents", w!"solves", w!"annihilates", w!"preserves", w!"respects", w!"determines", w!"defines"].contains pw then none
-        let a :: c1 :: andW :: o2 :: more := ts | none
+        let isRel (p : PTok) (inOk : Bool) : Bool := match p.tok with
+          | .cmd c => [w!"ne", w!"neq", w!"ge", w!"geq", w!"le", w!"leq"].contains c ||
+              (inOk && [w!"in", w!"notin"].contains c)
+          | .msym c => c == 60 || c == 62
+          | _ => false
+        let a :: _ := ts | none
         let .mvar _ := a.tok | none
+        let body1 := ts.takeWhile (·.tok != .mclose)
+        let c1 :: andW :: o2 :: more := ts.drop body1.length | none
         if c1.tok != .mclose || lw andW != some w!"and" || o2.tok != .mopen then none
+        -- (`integers $m\ge0$ and $n\ge0$`: both names are of the noun, each with its condition,
+        -- `integers $m$ and $n$ with $m\ge0$ and $n\ge0$`; not a membership after a condition,
+        -- `integers $n\ge1$ and $x\in\mathbb{R}$`, whose set says what `x` is)
+        let cond1 : Bool := match body1 with
+          | [_] => false
+          | _ :: rel :: _ :: _ => isRel rel false
+          | _ => true
+        if body1.length == 2 || (body1.length > 1 && !cond1) then none
         let body2 := more.takeWhile (·.tok != .mclose)
         let v :: rel :: _ := body2 | none
         let .mvar _ := v.tok | none
-        let isRel := match rel.tok with
-          | .cmd c => [w!"ne", w!"neq", w!"ge", w!"geq", w!"le", w!"leq", w!"in", w!"notin"].contains c
-          | .msym c => c == 60 || c == 62
-          | _ => false
-        if !isRel then none
+        if !isRel rel !cond1 then none
         let close2 :: after := more.drop body2.length | none
         let w (x : Codes) : PTok := ⟨.word x, o2.pos, false⟩
-        let condToks := [o2] ++ body2 ++ [close2]
+        let condToks := (if cond1 then [t] ++ body1 ++ [c1, w w!"and"] else []) ++ [o2] ++ body2 ++ [close2]
         let tail := match after with
           | n :: rest => if lw n == some w!"with" then condToks ++ [w w!"and"] ++ rest else condToks ++ after
           | [] => condToks
@@ -11954,9 +11965,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
   let isGlob (n : Codes) : Bool := st.globs.zipIdx.any fun (g, i) => g.key == n && !g.family && Elab.visibleIn st i
   let domEnv := if inScope then ((bindMaths binds).flatMap fun m => seqFree st bNames m (freeIds 64 bNames m)).filter
       fun n => envNames.contains n else []
-  -- (binders whose domains use variables of the result come after all of them)
-  let inherited := if !domEnv.isEmpty then st.envBinders
-    else if inScope && !st.envBinders.isEmpty then
+  let usedEnv : List BindInfo := if inScope && !st.envBinders.isEmpty then
       let known := bNames ++ onVar.toList.map (·.name)
       let clBound := cls.flatMap fun cl => (cl.binds.flatMap fun b => match b with
         | .every vs _ => vs | _ => []) ++ (match cl.clause with
@@ -11966,12 +11975,37 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       let free := free.filter fun n => envNames.contains n || !isGlob n
       usedBinders st.envBinders (free ++ domEnv ++ builtKept) st.openBinders
     else []
+  -- (binders whose domains use variables of the result come after all of them, but not after
+  -- a binder that an earlier claim opened and that this sentence does not name: `Then for
+  -- every $y$ with $y^2<a$, we have $a>0$. Moreover, for every $z$ with $z>a$, we have $z>0$.`
+  -- is not about `y`. The conditions of the binders after it are lowered past it)
+  let inherited := if !domEnv.isEmpty then
+      let es := st.envBinders
+      let drop : List Nat := (es.zipIdx.filter fun (b, _) => st.openBinders.contains b && !usedEnv.contains b).map (·.2)
+      let mentions (j r : Nat) : Bool := match es[j]? with
+        | some b => b.pred.any fun p => Tm.subst (.num 0) (j - r) p != Tm.subst (.num 1) (j - r) p
+        | none => false
+      -- (only where no binder that stays is about it)
+      if drop.isEmpty || drop.any (fun r => (List.range es.length).any fun j => r < j && !drop.contains j && mentions j r) then es
+      else es.zipIdx.filterMap fun (b, j) =>
+        if drop.contains j then none else
+        some { b with pred := b.pred.map fun p =>
+          (drop.filter (· < j)).foldl (fun p r => Tm.subst (.num 0) (j - r) p) p }
+    else usedEnv
   -- (the binders' domains are in the scope of the inherited binders)
+  let stB ← get
   let bs ← bindersInfos binds inherited
+  -- (the binders that later sentences inherit are in the scope of every binder of the result)
+  let bsEnv ← if domEnv.isEmpty || inherited.length == st.envBinders.length then pure bs else do
+    let stC ← get
+    set stB
+    let r ← bindersInfos binds st.envBinders
+    set stC
+    pure r
   checkThreshold known bs
   -- (not the object of `every NP`, which only its sentence names: the variable that the grammar
   -- gives it, the last binder)
-  let kept := (bs.reverse.dropWhile fun b => b.name == w!"ve" || b.name == w!"\\everyobj").reverse
+  let kept := (bsEnv.reverse.dropWhile fun b => b.name == w!"ve" || b.name == w!"\\everyobj").reverse
   if inResult && !kept.isEmpty then
     -- (a binder is in the scope of those before it in the list: new binders that use
     -- variables of the result come after them)

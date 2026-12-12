@@ -679,7 +679,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "TypeNotations",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "TypeNotations.Proofs",
  "definitions":
  [{"wellDefined": "True",

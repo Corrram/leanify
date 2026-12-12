@@ -237,7 +237,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapVerbs",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapVerbs.Proofs",
  "definitions": [],
  "claims":

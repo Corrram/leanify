@@ -930,7 +930,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "GapExtensions",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapExtensions.Proofs",
  "definitions": [],
  "claims":

@@ -406,7 +406,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapMatrices3",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapMatrices3.Proofs",
  "definitions": [],
  "claims":

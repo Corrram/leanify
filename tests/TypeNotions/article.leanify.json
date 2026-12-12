@@ -1376,7 +1376,7 @@
    "claims": [33]}],
  "notDefined": [],
  "namespace": "TypeNotions",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "TypeNotions.Proofs",
  "definitions":
  [{"wellDefined": "True",

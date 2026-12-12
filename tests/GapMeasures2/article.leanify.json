@@ -705,7 +705,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapMeasures2",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapMeasures2.Proofs",
  "definitions": [],
  "claims":

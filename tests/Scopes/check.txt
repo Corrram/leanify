@@ -16,7 +16,15 @@ tests/Scopes/article.tex:60:95: info: claim 14: \forall x\in \mathbb{R},\ \foral
 tests/Scopes/article.tex:64:1: warning: `twice differentiable` is said of a function on the whole line, and this function has a smaller domain: Leanify does not read it on the domain. Bind the function on $\mathbb{R}$, or state the property on the domain in a formula: sentence not checked
 tests/Scopes/article.tex:64:88: warning: f is not defined: sentence not checked
 tests/Scopes/article.tex:68:63: info: claim 15: \forall x\in \mathbb{R}\to \mathbb{R},\ x\in \mathcal{D}^{2}\Rightarrow x(0)=x(0)
-tests/Scopes/article.tex: 0 definitions, 16 claims
+tests/Scopes/article.tex:74:119: info: claim 16: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall y\in \mathbb{R},\ 0\le x(y)\land x(y)\le 1)\Rightarrow 0\le x(5)
+tests/Scopes/article.tex:78:110: info: claim 17: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall y\in \mathbb{R},\ 0\le y\land y\le 1\Rightarrow 0\le x(y)\land x(y)\le 1)\Rightarrow x(0)\le 1
+tests/Scopes/article.tex:82:117: info: claim 18: \forall x\in \mathbb{R}\to \mathbb{R},\ x(0)=1\Rightarrow (\forall y\in \mathbb{R},\ x(y)\le 1)\Rightarrow x(5)\le 1
+tests/Scopes/article.tex:86:1: info: claim 19: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0\le y\Rightarrow 0\le x+y)
+tests/Scopes/article.tex:90:1: info: claim 20: \forall x\in \mathbb{R},\ 0<x\Rightarrow (\forall y\in \mathbb{R},\ 0<y\Rightarrow 0<x\,y)
+tests/Scopes/article.tex:94:1: info: claim 21: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 1\le x\Rightarrow (\forall y\in \mathbb{R},\ 0\le {y}^{2\,x})
+tests/Scopes/article.tex:98:27: info: claim 22: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ {y}^{2}<x\Rightarrow 0<x
+tests/Scopes/article.tex:98:87: info: claim 23: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ x<y\Rightarrow 0<y-x
+tests/Scopes/article.tex: 0 definitions, 24 claims
   text: 1 compiled, 0 failed, 0 prose (of 1)
-  results: 32 compiled, 2 failed, 0 prose (of 34)
-  all: 33 compiled, 2 failed, 0 prose (of 35)
+  results: 47 compiled, 2 failed, 0 prose (of 49)
+  all: 48 compiled, 2 failed, 0 prose (of 50)

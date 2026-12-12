@@ -458,7 +458,7 @@
    "claims": [12, 13]}],
  "notDefined": [],
  "namespace": "NotionInstances",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "[anonymous]",
  "definitions":
  [{"wellDefined":

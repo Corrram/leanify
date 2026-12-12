@@ -809,7 +809,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSetFamilies",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapSetFamilies.Proofs",
  "definitions": [],
  "claims":

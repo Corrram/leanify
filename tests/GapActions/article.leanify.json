@@ -914,7 +914,7 @@
    "claims": [26]}],
  "notDefined": [],
  "namespace": "GapActions",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapActions.Proofs",
  "definitions": [],
  "claims":

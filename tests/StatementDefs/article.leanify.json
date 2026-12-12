@@ -484,7 +484,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "StatementDefs",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "StatementDefs.Proofs",
  "definitions":
  [{"wellDefined": "∀ (x : ℝ), 0 < x → ∀ (x : ℝ), 0 < x → ¬2 = 0",

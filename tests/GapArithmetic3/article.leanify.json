@@ -525,7 +525,7 @@
    "claims": [27]}],
  "notDefined": [],
  "namespace": "GapArithmetic3",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapArithmetic3.Proofs",
  "definitions": [],
  "claims":

@@ -536,7 +536,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCatOZ3",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapCatOZ3.Proofs",
  "definitions": [],
  "claims":

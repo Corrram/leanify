@@ -471,7 +471,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapTailB4",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapTailB4.Proofs",
  "definitions": [],
  "claims":

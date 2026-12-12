@@ -640,7 +640,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCategoryObjects3",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapCategoryObjects3.Proofs",
  "definitions": [],
  "claims":

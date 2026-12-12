@@ -406,7 +406,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapNumbersAnalysis3",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapNumbersAnalysis3.Proofs",
  "definitions": [],
  "claims":

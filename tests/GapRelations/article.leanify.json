@@ -562,7 +562,7 @@
    "claims": [20]}],
  "notDefined": [],
  "namespace": "GapRelations",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "GapRelations.Proofs",
  "definitions": [],
  "claims":

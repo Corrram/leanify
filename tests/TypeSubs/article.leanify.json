@@ -523,7 +523,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "TypeSubs",
- "leanify": "0.11.0",
+ "leanify": "0.11.1",
  "justifications": "TypeSubs.Proofs",
  "definitions": [],
  "claims":

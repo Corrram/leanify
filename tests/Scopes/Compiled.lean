@@ -16,4 +16,4 @@ set_option maxHeartbeats 0
 def Scopes.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["realfunctions", "calculus"]
 
-#leanify_article Scopes "article.tex" "fnv1a64:41e48b2f866c5eb1" with Scopes.vocabulary
+#leanify_article Scopes "article.tex" "fnv1a64:561d7367b1ef9ec5" with Scopes.vocabulary
