@@ -5379,7 +5379,8 @@ def classes : List TyCon := [
   { name := w!"right dual structure", lean := w!"Leanify.Types.VYRightDualStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 185
   { name := w!"exact pairing", lean := w!"Leanify.Types.VYExactPairingsOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 186
   { name := w!"structure morphism", lean := w!"Leanify.Types.VYStructureMorphismsOf", needs := [SegA4.K0 + 3] },  -- K0 + 187
-  { name := w!"compatible scalars", lean := w!"IsScalarTower", args := [.par 2, .par 1], needs := [35], argNeeds := [37], prop := true }  -- K0 + 188
+  { name := w!"compatible scalars", lean := w!"IsScalarTower", args := [.par 2, .par 1], needs := [35], argNeeds := [37], prop := true },  -- K0 + 188
+  { name := w!"type with a point adjoined", lean := w!"Option" }  -- K0 + 189
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -8003,8 +8004,27 @@ def table28 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ Q, w!"\\operatorname{assoc}", w!"Leanify.Types.TNassocOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (.par 7), clsOver 35 (.par 2) (.par 7), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (.par 6)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 6)) (.par 5)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 4)) (.par 5)) (.par 7)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 7)) (Q))]),  -- C0 + 2576
   (Q ⟶ P, w!"\\operatorname{assocInv}", w!"Leanify.Types.TNassocInvOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (.par 7), clsOver 35 (.par 2) (.par 7), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (.par 6)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 6)) (.par 5)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 4)) (.par 5)) (.par 7)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 7)) (Q))]),  -- C0 + 2577
   (P ⟶ Q, w!"\\operatorname{leftComm}", w!"Leanify.Types.TNleftCommOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (.par 7), clsOver 35 (.par 2) (.par 7), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 4)) (.par 5)) (.par 6)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 6)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 5)) (.par 7)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 4)) (.par 7)) (Q))]),  -- C0 + 2578
-  (P ⟶ Q, w!"\\operatorname{rightComm}", w!"Leanify.Types.TNrightCommOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (.par 7), clsOver 35 (.par 2) (.par 7), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (.par 6)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 6)) (.par 5)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 5)) (.par 7)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 7)) (.par 4)) (Q))])]  -- C0 + 2579
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28
+  (P ⟶ Q, w!"\\operatorname{rightComm}", w!"Leanify.Types.TNrightCommOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (.par 7), clsOver 35 (.par 2) (.par 7), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (.par 6)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 6)) (.par 5)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 5)) (.par 7)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 7)) (.par 4)) (Q))]),  -- C0 + 2579
+  (.real ⟶ SP ⟶ .prop, w!"\\operatorname{decodeDefined}", w!"Leanify.Types.OPDecodeDefinedOf", [cls (SegA2.K0 + 1)]),  -- C0 + 2580
+  (.real ⟶ SP ⟶ P, w!"\\operatorname{decode}", w!"Leanify.Types.OPDecodeOf", [cls (SegA2.K0 + 1), cls 20]),  -- C0 + 2581
+  (.real ⟶ SP ⟶ .prop, w!"\\operatorname{decode₂Defined}", w!"Leanify.Types.OPDecode2DefinedOf", [cls (SegA2.K0 + 1)]),  -- C0 + 2582
+  (.real ⟶ SP ⟶ P, w!"\\operatorname{decode₂}", w!"Leanify.Types.OPDecode2Of", [cls (SegA2.K0 + 1), cls 20]),  -- C0 + 2583
+  ((cls (K0 + 148) (P)) ⟶ .prop, w!"\\operatorname{ListNonempty}", w!"Leanify.Types.OPListNonemptyOf", []),  -- C0 + 2584
+  ((cls (K0 + 148) (P)) ⟶ PQ ⟶ P, w!"\\operatorname{List.argmax}", w!"Leanify.Types.OPListMaxEntryOf", [cls 20, cls 32 Q]),  -- C0 + 2585
+  ((cls (K0 + 148) (P)) ⟶ PQ ⟶ P, w!"\\operatorname{List.argmin}", w!"Leanify.Types.OPListMinEntryOf", [cls 20, cls 32 Q]),  -- C0 + 2586
+  (.real ⟶ .prop, w!"\\operatorname{minSqFacDefined}", w!"Leanify.Types.OPMinSqFacDefinedOf", []),  -- C0 + 2587
+  (.real ⟶ .real, w!"\\operatorname{minSqFac}", w!"Leanify.Types.OPMinSqFacOf", []),  -- C0 + 2588
+  (PQ ⟶ Q ⟶ .prop, w!"\\operatorname{partialInvDefined}", w!"Leanify.Types.OPPartialInvDefinedOf", []),  -- C0 + 2589
+  (PQ ⟶ Q ⟶ P, w!"\\operatorname{partialInv}", w!"Leanify.Types.OPPartialInvOf", [cls 20]),  -- C0 + 2590
+  ((cls (K0 + 149) (P)) ⟶ SP ⟶ .prop, w!"\\operatorname{findDefined}", w!"Leanify.Types.OPFindDefinedOf", []),  -- C0 + 2591
+  ((cls (K0 + 149) (P)) ⟶ SP ⟶ P, w!"\\operatorname{Multiset.find?}", w!"Leanify.Types.OPFindOf", [cls 20]),  -- C0 + 2592
+  (PQ ⟶ SQ ⟶ (Q ⟶ P) ⟶ .prop, w!"\\operatorname{IsPartialInv}", w!"Leanify.Types.OPIsPartialInvOf", [])]  -- C0 + 2593
+def table29 : List (Ty × Codes × Codes × List Ty) := [
+  ((cls (K0 + 149) (P)) ⟶ PQ ⟶ SP ⟶ (cls (K0 + 149) (Q)), w!"\\operatorname{Multiset.filterMap}", w!"Leanify.Types.OPFilterMapOf", []),  -- C0 + 2594
+  (P ⟶ (cls (K0 + 189) (P)), w!"\\operatorname{Option.some}", w!"Leanify.Types.OPOptionSomeOf", []),  -- C0 + 2595
+  (SP ⟶ (cls (K0 + 189) (P)), w!"\\operatorname{Option.none}", w!"Leanify.Types.OPOptionNoneOf", []),  -- C0 + 2596
+  ((cls (K0 + 189) (P)) ⟶ PQ ⟶ (cls (K0 + 189) (Q)), w!"\\operatorname{Option.map}", w!"Leanify.Types.OPOptionMapOf", [])]  -- C0 + 2597
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28 ++ table29
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -8998,6 +9018,10 @@ def nounsVY21 : List Noun := [
 def nounsKT21 : List Noun := [
   { sing := phrase!"extended real number", plural := phrase!"extended real numbers", ty := (.base 3), pred := close (lamT (.base 3) (fun _ => tt) fun _ => tt),
     doc := "a real number, `∞` or `-∞` (Mathlib `EReal`); also `Let $x\\in[-\\infty,\\infty]$`; `positively infinite`, `negatively infinite` and `finite` say which" }]
+def nounsOP11 : List Noun := [
+  { sing := phrase!"optional element", plural := phrase!"optional elements", ty := (cls (K0 + 189) (P)), pred := close (lamT (cls (K0 + 189) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls (K0 + 189) (P)) (fun _ => tt) fun e => allT P fun x => imp (eq e (app (lift (.constAt (C0 + 2595) [P])) x)) (app a x)),
+    doc := "an element of a type `X` or one new point adjoined to it: `Let $a$ be an optional element of $X$` (Mathlib `Option X`, without an order; with the new point above or below every element it is a top-extended or bottom-extended element)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -9140,7 +9164,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31 ++ nounsVY21 ++ nounsKT21
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31 ++ nounsVY21 ++ nounsKT21 ++ nounsOP11
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -10841,6 +10865,10 @@ def modsKT21 : List Modifier := [
   { phrase := phrase!"finite", prenominal := false, ty := (.base 3),
     pred := close <| lamT (.base 3) (fun _ => tt) fun x => and (ne x (lift (.constAt (C0 + 2560) []))) (ne x (lift (.constAt (C0 + 2561) []))),
     doc := "of an extended real number: it is a real number, neither `∞` nor `-∞` (Mathlib `x ≠ ⊤ ∧ x ≠ ⊥` in `EReal`)" }]
+def modsOP11 : List Modifier := [
+  { phrase := phrase!"partial inverse of $v$ with domain $v$", prenominal := false, ty := (Q ⟶ P),
+    pred := close <| lamT PQ (fun _ => tt) fun f => lamT SQ (fun _ => tt) fun s => lamT (Q ⟶ P) (fun _ => tt) fun g => app2 (app (lift (.constAt (C0 + 2593) [P, Q])) f) s g,
+    doc := "of a map `g` of `Y` into `X`, a map `f` of `X` into `Y` and a set `D` of `Y`: `g` on `D` is a partial inverse of `f`, `y ∈ D` and `g(y) = x` exactly when `f(x) = y` (Mathlib `Function.IsPartialInv f g'`, with `g' y` the value `g(y)` for `y ∈ D` and none outside; the values of `g` outside `D` do not count)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -12005,7 +12033,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21 ++ modsKT21
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21 ++ modsKT21 ++ modsOP11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -13976,6 +14004,36 @@ def notionsTN21 : List Notion := [
     doc := "of an element of the tensor product `M ⊗ (N ⊗ P)` of three modules over a commutative ring: its image in `N ⊗ (M ⊗ P)` under the linear isomorphism with `m ⊗ (n ⊗ p) ↦ n ⊗ (m ⊗ p)` (Mathlib `TensorProduct.leftComm`)" },
   { name := phrase!"right factor exchange of $v$", ty := P ⟶ Q, value := .constAt (C0 + 2579) [P, Q, .par 2, .par 3, .par 4, .par 5, .par 6, .par 7],
     doc := "of an element of the tensor product `(M ⊗ N) ⊗ P` of three modules over a commutative ring: its image in `(M ⊗ P) ⊗ N` under the linear isomorphism with `(m ⊗ n) ⊗ p ↦ (m ⊗ p) ⊗ n` (Mathlib `TensorProduct.rightComm`)" }]
+def notionsOP11 : List Notion := [
+  { name := phrase!"partial decoding of $v$ in $v$", ty := .real ⟶ SP ⟶ P, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun s => app2 (lift (.constAt (C0 + 2580) [P])) n s) fun s => app2 (lift (.constAt (C0 + 2581) [P])) n s,
+    doms := [none, dom2 SP (fun n s => app2 (lift (.constAt (C0 + 2580) [P])) n s)],
+    doc := "of a natural number `n` and a nonempty encodable set: the element that the decoding of the set gives at `n`; defined where the decoding gives one, which it does at the code of every element, with that element (Mathlib `Encodable.decode n`, `Option.get`)" },
+  { name := phrase!"preimage of $v$ under the encoding of $v$", ty := .real ⟶ SP ⟶ P, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun s => app2 (lift (.constAt (C0 + 2582) [P])) n s) fun s => app2 (lift (.constAt (C0 + 2583) [P])) n s,
+    doms := [none, dom2 SP (fun n s => app2 (lift (.constAt (C0 + 2582) [P])) n s)],
+    doc := "of a natural number `n` and a nonempty encodable set: the element whose code is `n`; defined where `n` is the code of an element (Mathlib `Encodable.decode₂ α n`, `Option.get`)" },
+  { name := phrase!"first entry of $v$ maximizing $v$", ty := (cls (K0 + 148) (P)) ⟶ PQ ⟶ P, value := close <| lamT (cls (K0 + 148) (P)) (fun l => app (lift (.constAt (C0 + 2584) [P])) l) fun l => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2585) [P, Q])) l f,
+    doms := [dom1 (cls (K0 + 148) (P)) (fun l => app (lift (.constAt (C0 + 2584) [P])) l), none],
+    doc := "of a nonempty list of elements of a nonempty set and a map `f` of the set into a preordered set: the first entry `a` of the list with no entry `b` with `f(a) < f(b)`, an entry at which `f` is largest when the order is total; defined for a nonempty list (Mathlib `List.argmax f l`, `Option.get`)" },
+  { name := phrase!"first entry of $v$ minimizing $v$", ty := (cls (K0 + 148) (P)) ⟶ PQ ⟶ P, value := close <| lamT (cls (K0 + 148) (P)) (fun l => app (lift (.constAt (C0 + 2584) [P])) l) fun l => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2586) [P, Q])) l f,
+    doms := [dom1 (cls (K0 + 148) (P)) (fun l => app (lift (.constAt (C0 + 2584) [P])) l), none],
+    doc := "of a nonempty list of elements of a nonempty set and a map `f` of the set into a preordered set: the first entry `a` of the list with no entry `b` with `f(b) < f(a)`, an entry at which `f` is least when the order is total; defined for a nonempty list (Mathlib `List.argmin f l`, `Option.get`)" },
+  { name := phrase!"minimal square factor of $v$", ty := .real ⟶ .real, value := close <| lamT .real (fun n => app (lift (.constAt (C0 + 2587) [])) n) fun n => app (lift (.constAt (C0 + 2588) [])) n,
+    doms := [dom1 .real (fun n => app (lift (.constAt (C0 + 2587) [])) n)],
+    doc := "of a natural number that is not squarefree: the least prime `p` with `p^2` dividing it; defined where the number is not squarefree (Mathlib `Nat.minSqFac n`, `none` for a squarefree number)" },
+  { name := phrase!"partial inverse of $v$ at $v$", ty := PQ ⟶ Q ⟶ P, value := close <| lamT PQ (fun _ => tt) fun f => lamT Q (fun y => app2 (lift (.constAt (C0 + 2589) [P, Q])) f y) fun y => app2 (lift (.constAt (C0 + 2590) [P, Q])) f y,
+    doms := [none, dom2 Q (fun f y => app2 (lift (.constAt (C0 + 2589) [P, Q])) f y)],
+    doc := "of an injective map `f` of a nonempty set and an element `y` of its range: the element `x` with `f(x) = y`; defined for an injective map at the elements of its range (Mathlib `Function.partialInv f y`, `Option.get`)" },
+  { name := phrase!"unique element of $v$ in $v$", ty := (cls (K0 + 149) (P)) ⟶ SP ⟶ P, value := close <| lamT (cls (K0 + 149) (P)) (fun _ => tt) fun s => lamT SP (fun a => app2 (lift (.constAt (C0 + 2591) [P])) s a) fun a => app2 (lift (.constAt (C0 + 2592) [P])) s a,
+    doms := [none, dom2 SP (fun s a => app2 (lift (.constAt (C0 + 2591) [P])) s a)],
+    doc := "of a multiset and a set that have exactly one element in common: that element; defined where there is exactly one (Mathlib `Multiset.find? (· ∈ A) s`, `Option.get`)" },
+  { name := phrase!"partial image of $v$ under $v$ with domain $v$", ty := (cls (K0 + 149) (P)) ⟶ PQ ⟶ SP ⟶ (cls (K0 + 149) (Q)), value := .constAt (C0 + 2594) [P, Q],
+    doc := "of a multiset, a map `g` and a set `D`: the values `g(a)` at the elements `a` of the multiset that lie in `D`, with multiplicities (Mathlib `Multiset.filterMap g' s`, with `g' a` the value `g(a)` for `a ∈ D` and none outside; the values of `g` outside `D` do not count)" },
+  { name := phrase!"copy of $v$ with a point adjoined", ty := P ⟶ (cls (K0 + 189) (P)), value := .constAt (C0 + 2595) [P],
+    doc := "of an element `x` of `X`: `x` as an optional element of `X` (Mathlib `some x`; as a map, the embedding `Function.Embedding.some`)" },
+  { name := phrase!"adjoined point of $v$", ty := SP ⟶ (cls (K0 + 189) (P)), value := .constAt (C0 + 2596) [P],
+    doc := "of a type `X`, named as the set of all its elements: the new point of `X` with a point adjoined (Mathlib `none : Option X`)" },
+  { name := phrase!"optional image of $v$ under $v$", ty := (cls (K0 + 189) (P)) ⟶ PQ ⟶ (cls (K0 + 189) (Q)), value := .constAt (C0 + 2597) [P, Q],
+    doc := "of an optional element of `X` and a map `f` of `X` into `Y`: `f(x)` for the copy of an element `x`, and the adjoined point for the adjoined point (Mathlib `Option.map f`; of a bijection, `Equiv.optionCongr`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -14927,7 +14985,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11
 -- «SegA: notations»
 def methods : List Method := [
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },

@@ -99,6 +99,10 @@ READABLE |= {"Sym2", "WithTop", "WithBot"}
 # with values in $M$` (`Finsupp X M`), `a multivariate polynomial over $R$ with variables in
 # $X$` (`MvPolynomial X R`).
 READABLE |= {"Sum", "Finsupp", "MvPolynomial"}
+# (batch OP) `an optional element of $X$` (`Option X`, a type with a point adjoined); an `Option`-valued
+# function is read as a partial function (a notion defined where its value is `some`), and an `Option`-valued
+# argument as a map with a domain set.
+READABLE |= {"Option"}
 
 # Tensor products (batch MN): `$M\otimes_R N$` of two modules over a commutative ring of an article is a type of the
 # article (a module over `R` with the class `Leanify.Types.MNTensorOf R M N T`), which the translator states as Mathlib's

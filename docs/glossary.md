@@ -2404,6 +2404,7 @@ except a notion whose meanings take arguments of different types, which the type
 | lower exponential growth of $a$ | (ℝ → $[0,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` in `[0,∞]`: the lower limit of `log(u n)/n`, an extended real number (Mathlib `ExpGrowth.expGrowthInf`) |
 | upper linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the upper limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthSup` in `EReal`) |
 | lower linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the lower limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthInf` in `EReal`) |
+| minimal square factor of $a$ | ℝ → ℝ | of a natural number that is not squarefree: the least prime `p` with `p^2` dividing it; defined where the number is not squarefree (Mathlib `Nat.minSqFac n`, `none` for a squarefree number) |
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
@@ -4487,6 +4488,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | exact pairing | Leanify.Types.VYExactPairingsOf α | of two objects `X` and `Y` of a monoidal category, as data: a coevaluation `𝟙_ C ⟶ X ⊗ Y` and an evaluation `Y ⊗ X ⟶ 𝟙_ C` with the two triangle identities, `Y` right dual to `X`: `Let $e$ be an exact pairing of $X$ with $Y$.` (Mathlib `e : CategoryTheory.ExactPairing X Y`) |
 | structure morphism | Leanify.Types.VYStructureMorphismsOf α | of an object `X` over an object `S` of a category, as data: a morphism `X ⟶ S` that makes `X` an object over `S`: `Let $\sigma$ be a structure morphism of $X$ over $S$.` (Mathlib `σ : CategoryTheory.OverClass X S`) |
 | extended real number | $[-\infty,\infty]$ | a real number, `∞` or `-∞` (Mathlib `EReal`); also `Let $x\in[-\infty,\infty]$`; `positively infinite`, `negatively infinite` and `finite` say which |
+| optional element | Option α | an element of a type `X` or one new point adjoined to it: `Let $a$ be an optional element of $X$` (Mathlib `Option X`, without an order; with the new point above or below every element it is a top-extended or bottom-extended element) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -5856,6 +5858,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | positively infinite | $[-\infty,\infty]$ | of an extended real number: it is `∞` (Mathlib `x = ⊤` in `EReal`) |
 | negatively infinite | $[-\infty,\infty]$ | of an extended real number: it is `-∞` (Mathlib `x = ⊥` in `EReal`) |
 | finite | $[-\infty,\infty]$ | of an extended real number: it is a real number, neither `∞` nor `-∞` (Mathlib `x ≠ ⊤ ∧ x ≠ ⊥` in `EReal`) |
+| partial inverse of $x$ with domain $a$ | β → α | of a map `g` of `Y` into `X`, a map `f` of `X` into `Y` and a set `D` of `Y`: `g` on `D` is a partial inverse of `f`, `y ∈ D` and `g(y) = x` exactly when `f(x) = y` (Mathlib `Function.IsPartialInv f g'`, with `g' y` the value `g(y)` for `y ∈ D` and none outside; the values of `g` outside `D` do not count) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -7578,6 +7581,17 @@ maps `α → β`, between two such types (or from one into the numbers):
 | reassociation of $a$ | β → α | of an element of the tensor product `M ⊗ (N ⊗ P)` of three modules over a commutative ring: its image in `(M ⊗ N) ⊗ P` under the linear isomorphism with `m ⊗ (n ⊗ p) ↦ (m ⊗ n) ⊗ p` (Mathlib `(TensorProduct.assoc R M N P).symm`) |
 | left factor exchange of $a$ | α → β | of an element of the tensor product `M ⊗ (N ⊗ P)` of three modules over a commutative ring: its image in `N ⊗ (M ⊗ P)` under the linear isomorphism with `m ⊗ (n ⊗ p) ↦ n ⊗ (m ⊗ p)` (Mathlib `TensorProduct.leftComm`) |
 | right factor exchange of $a$ | α → β | of an element of the tensor product `(M ⊗ N) ⊗ P` of three modules over a commutative ring: its image in `(M ⊗ P) ⊗ N` under the linear isomorphism with `(m ⊗ n) ⊗ p ↦ (m ⊗ p) ⊗ n` (Mathlib `TensorProduct.rightComm`) |
+| partial decoding of $a$ in $b$ | ℝ → (α → Prop) → α | of a natural number `n` and a nonempty encodable set: the element that the decoding of the set gives at `n`; defined where the decoding gives one, which it does at the code of every element, with that element (Mathlib `Encodable.decode n`, `Option.get`) |
+| preimage of $a$ under the encoding of $b$ | ℝ → (α → Prop) → α | of a natural number `n` and a nonempty encodable set: the element whose code is `n`; defined where `n` is the code of an element (Mathlib `Encodable.decode₂ α n`, `Option.get`) |
+| first entry of $a$ maximizing $b$ | List α → (α → β) → α | of a nonempty list of elements of a nonempty set and a map `f` of the set into a preordered set: the first entry `a` of the list with no entry `b` with `f(a) < f(b)`, an entry at which `f` is largest when the order is total; defined for a nonempty list (Mathlib `List.argmax f l`, `Option.get`) |
+| first entry of $a$ minimizing $b$ | List α → (α → β) → α | of a nonempty list of elements of a nonempty set and a map `f` of the set into a preordered set: the first entry `a` of the list with no entry `b` with `f(b) < f(a)`, an entry at which `f` is least when the order is total; defined for a nonempty list (Mathlib `List.argmin f l`, `Option.get`) |
+| minimal square factor of $a$ | ℝ → ℝ | of a natural number that is not squarefree: the least prime `p` with `p^2` dividing it; defined where the number is not squarefree (Mathlib `Nat.minSqFac n`, `none` for a squarefree number) |
+| partial inverse of $a$ at $b$ | (α → β) → β → α | of an injective map `f` of a nonempty set and an element `y` of its range: the element `x` with `f(x) = y`; defined for an injective map at the elements of its range (Mathlib `Function.partialInv f y`, `Option.get`) |
+| unique element of $a$ in $b$ | Multiset α → (α → Prop) → α | of a multiset and a set that have exactly one element in common: that element; defined where there is exactly one (Mathlib `Multiset.find? (· ∈ A) s`, `Option.get`) |
+| partial image of $a$ under $b$ with domain $c$ | Multiset α → (α → β) → (α → Prop) → Multiset β | of a multiset, a map `g` and a set `D`: the values `g(a)` at the elements `a` of the multiset that lie in `D`, with multiplicities (Mathlib `Multiset.filterMap g' s`, with `g' a` the value `g(a)` for `a ∈ D` and none outside; the values of `g` outside `D` do not count) |
+| copy of $a$ with a point adjoined | α → Option α | of an element `x` of `X`: `x` as an optional element of `X` (Mathlib `some x`; as a map, the embedding `Function.Embedding.some`) |
+| adjoined point of $a$ | (α → Prop) → Option α | of a type `X`, named as the set of all its elements: the new point of `X` with a point adjoined (Mathlib `none : Option X`) |
+| optional image of $a$ under $b$ | Option α → (α → β) → Option β | of an optional element of `X` and a map `f` of `X` into `Y`: `f(x)` for the copy of an element `x`, and the adjoined point for the adjoined point (Mathlib `Option.map f`; of a bijection, `Equiv.optionCongr`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -8690,6 +8704,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | exact pairing | `Leanify.Types.VYExactPairingsOf` |  |  |
 | structure morphism | `Leanify.Types.VYStructureMorphismsOf` |  |  |
 | compatible scalars | `IsScalarTower` |  |  |
+| type with a point adjoined | `Option` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

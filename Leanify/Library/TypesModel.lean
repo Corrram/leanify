@@ -7630,6 +7630,25 @@ noncomputable abbrev TNleftCommOf {X Y R M N P A B : Type} [CommRing R] [AddComm
 noncomputable abbrev TNrightCommOf {X Y R M N P A B : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [MNTensorOf R M N A] [MNTensorOf R A P X] [MNTensorOf R M P B] [MNTensorOf R B N Y] (x : X) : Y :=
   MNTensorOf.ofTP (R := R) (M := B) (N := N) (TensorProduct.map (MNTensorOf.ofTP (R := R) (M := M) (N := P) (T := B)) LinearMap.id
     (TensorProduct.rightComm R M N P (TensorProduct.map (MNTensorOf.toTP (R := R) (M := M) (N := N) (T := A)) LinearMap.id (MNTensorOf.toTP (R := R) (M := A) (N := P) x))))
+noncomputable abbrev OPDecodeDefinedOf {α : Type} [Encodable α] (n : ℝ) (_ : Set α) : Prop := (∃ k : ℕ, (k : ℝ) = n) ∧ (Encodable.decode (α := α) ⌊n⌋₊).isSome
+noncomputable abbrev OPDecodeOf {α : Type} [Encodable α] [Nonempty α] (n : ℝ) (_ : Set α) : α := (Encodable.decode (α := α) ⌊n⌋₊).getD (Classical.arbitrary α)
+noncomputable abbrev OPDecode2DefinedOf {α : Type} [Encodable α] (n : ℝ) (_ : Set α) : Prop := ∃ x : α, ((Encodable.encode x : ℕ) : ℝ) = n
+noncomputable abbrev OPDecode2Of {α : Type} [Encodable α] [Nonempty α] (n : ℝ) (_ : Set α) : α := (Encodable.decode₂ α ⌊n⌋₊).getD (Classical.arbitrary α)
+noncomputable abbrev OPListNonemptyOf {α : Type} (l : List α) : Prop := l ≠ []
+noncomputable abbrev OPListMaxEntryOf {α β : Type} [Nonempty α] [Preorder β] (l : List α) (f : α → β) : α := by classical exact (List.argmax f l).getD (Classical.arbitrary α)
+noncomputable abbrev OPListMinEntryOf {α β : Type} [Nonempty α] [Preorder β] (l : List α) (f : α → β) : α := by classical exact (List.argmin f l).getD (Classical.arbitrary α)
+noncomputable abbrev OPMinSqFacDefinedOf (n : ℝ) : Prop := (∃ k : ℕ, (k : ℝ) = n) ∧ (Nat.minSqFac ⌊n⌋₊).isSome
+noncomputable abbrev OPMinSqFacOf (n : ℝ) : ℝ := ((Nat.minSqFac ⌊n⌋₊).getD 0 : ℕ)
+noncomputable abbrev OPPartialInvDefinedOf {α β : Type} (f : α → β) (y : β) : Prop := Function.Injective f ∧ y ∈ Set.range f
+noncomputable abbrev OPPartialInvOf {α β : Type} [Nonempty α] (f : α → β) (y : β) : α := (Function.partialInv f y).getD (Classical.arbitrary α)
+noncomputable abbrev OPFindDefinedOf {α : Type} (s : Multiset α) (A : Set α) : Prop := ∃! x, x ∈ s ∧ x ∈ A
+noncomputable abbrev OPFindOf {α : Type} [Nonempty α] (s : Multiset α) (A : Set α) : α := by classical exact if h : ∃! x, x ∈ s ∧ x ∈ A then (s.find? (· ∈ A) (show {x | x ∈ s ∧ x ∈ A}.Subsingleton from fun a ha b hb => h.unique ha hb)).getD (Classical.arbitrary α) else Classical.arbitrary α
+noncomputable abbrev OPPartialOf {α β : Type} (D : Set α) (g : α → β) : α → Option β := fun y => by classical exact if y ∈ D then some (g y) else none
+noncomputable abbrev OPIsPartialInvOf {α β : Type} (f : α → β) (D : Set β) (g : β → α) : Prop := Function.IsPartialInv f (OPPartialOf D g)
+noncomputable abbrev OPFilterMapOf {α β : Type} (s : Multiset α) (g : α → β) (D : Set α) : Multiset β := s.filterMap (OPPartialOf D g)
+noncomputable abbrev OPOptionSomeOf {α : Type} (x : α) : Option α := some x
+noncomputable abbrev OPOptionNoneOf {α : Type} (_ : Set α) : Option α := none
+noncomputable abbrev OPOptionMapOf {α β : Type} (a : Option α) (f : α → β) : Option β := a.map f
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

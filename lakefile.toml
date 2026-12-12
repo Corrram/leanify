@@ -3478,6 +3478,12 @@ name = "GapTensorTN2"
 srcDir = "tests"
 globs = ["GapTensorTN2.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Option: partial functions and optional elements, batch OP.
+name = "GapOptOP1"
+srcDir = "tests"
+globs = ["GapOptOP1.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 
