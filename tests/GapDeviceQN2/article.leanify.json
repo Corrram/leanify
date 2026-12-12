@@ -536,7 +536,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceQN2",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceQN2.Proofs",
  "definitions": [],
  "claims":
@@ -548,7 +548,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{QNInnerRegularWRTOf}(y)(s)(z)\\Rightarrow \\operatorname{QNInnerRegularWRTOf}(y)(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QNInnerRegularWRTOf}(y)(s)(z),\\ \\operatorname{QNInnerRegularWRTOf}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -570,7 +570,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{QNMeasureSupportOf}(y)(t))\\Rightarrow \\operatorname{Closed}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{QNMeasureSupportOf}(y)(s)),\\ \\operatorname{Closed}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -592,7 +592,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to X,\\ \\operatorname{QNConservativeOf}(z)(y)\\Rightarrow \\operatorname{QNConservativeOf}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to X\\text{ with }\\operatorname{QNConservativeOf}(z)(y),\\ \\operatorname{QNConservativeOf}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -614,7 +614,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{QNMeasureDenseOf}(z)(y)\\Rightarrow \\operatorname{QNMeasureDenseOf}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{QNMeasureDenseOf}(z)(y),\\ \\operatorname{QNMeasureDenseOf}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -636,7 +636,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{QNIsSeparableOf}(y)\\Rightarrow \\operatorname{QNIsSeparableOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{QNIsSeparableOf}(y),\\ \\operatorname{QNIsSeparableOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -658,7 +658,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YSFiniteOf}(\\operatorname{QNToFiniteOf}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YSFiniteOf}(\\operatorname{QNToFiniteOf}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -680,7 +680,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\operatorname{YSFiniteOf}(\\operatorname{QNSFiniteSeqOf}(z)(x))))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\operatorname{YSFiniteOf}(\\operatorname{QNSFiniteSeqOf}(z)(x))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -702,7 +702,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{QNSigmaFiniteSetWRTOf}(y)(z)(a))\\Rightarrow (\\forall t\\in X,\\ s(t)\\Rightarrow s(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{QNSigmaFiniteSetWRTOf}(y)(z)(t)),\\ \\forall t\\in X\\text{ with }s(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -725,7 +725,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow \\operatorname{YIsHaarMeasureOf}(\\operatorname{QNHaarOf}((y\\in X\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow \\operatorname{YIsHaarMeasureOf}(\\operatorname{QNHaarOf}(y\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -747,7 +747,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in \\operatorname{Multiset}(X),\\ \\operatorname{length}(\\operatorname{QNMultisetSortOf}(y))=\\operatorname{card}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in \\operatorname{Multiset}(X),\\ \\operatorname{length}(\\operatorname{QNMultisetSortOf}(y))=\\operatorname{card}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -790,7 +790,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{List}(X),\\ \\forall s\\in \\operatorname{List}(X),\\ \\operatorname{length}(z)<\\operatorname{length}(s)\\Rightarrow \\operatorname{QNShortlexOf}(z)(s)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{List}(X),\\ \\forall s\\in \\operatorname{List}(X)\\text{ with }\\operatorname{length}(z)<\\operatorname{length}(s),\\ \\operatorname{QNShortlexOf}(z)(s)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -812,7 +812,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{Multiset}(X),\\ \\operatorname{QNMultisetPairwiseOf}(z)(y)\\Rightarrow \\operatorname{QNMultisetPairwiseOf}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{Multiset}(X)\\text{ with }\\operatorname{QNMultisetPairwiseOf}(z)(y),\\ \\operatorname{QNMultisetPairwiseOf}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -834,7 +834,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X)\\to \\mathrm{Prop},\\ \\operatorname{QNIsPrefixFreeOf}(y)\\Rightarrow \\operatorname{QNIsPrefixFreeOf}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{QNIsPrefixFreeOf}(y),\\ \\operatorname{QNIsPrefixFreeOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -856,7 +856,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X)\\to \\mathrm{Prop},\\ \\operatorname{QNIsUniquelyDecodableOf}(y)\\Rightarrow \\operatorname{QNIsUniquelyDecodableOf}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X)\\to \\mathrm{Prop}\\text{ with }\\operatorname{QNIsUniquelyDecodableOf}(y),\\ \\operatorname{QNIsUniquelyDecodableOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -878,7 +878,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow \\operatorname{length}(\\operatorname{QNPiNatResOf}(z)(y))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{length}(\\operatorname{QNPiNatResOf}(z)(y))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -900,7 +900,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in \\operatorname{Multiset}(X),\\ \\operatorname{QNIsDershowitzMannaLTOf}(y)(z)\\Rightarrow \\operatorname{QNIsDershowitzMannaLTOf}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in \\operatorname{Multiset}(X)\\text{ with }\\operatorname{QNIsDershowitzMannaLTOf}(y)(z),\\ \\operatorname{QNIsDershowitzMannaLTOf}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -922,7 +922,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{List}(\\mathbb{R}),\\ (\\forall z\\in \\mathbb{R},\\ \\operatorname{mem}(x)(z)\\Rightarrow z\\in \\mathbb{N})\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\operatorname{QNListMultinomialOf}(x)\\Rightarrow 1\\le y)",
+   "\\forall x\\in \\operatorname{List}(\\mathbb{R})\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }\\operatorname{mem}(x)(y),\\ y\\in \\mathbb{N}),\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{QNListMultinomialOf}(x),\\ 1\\le y",
    "rank": 0,
    "premises": [],
    "note": "",

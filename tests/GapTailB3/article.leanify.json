@@ -653,7 +653,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapTailB3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapTailB3.Proofs",
  "definitions": [],
  "claims":
@@ -665,7 +665,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Open}(z)\\Rightarrow \\operatorname{UniqueDiffOn}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(z),\\ \\operatorname{UniqueDiffOn}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -687,7 +687,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y,\\ z(s)\\Rightarrow \\operatorname{UniqueDiffOn}(z)\\Rightarrow \\operatorname{UniqueDiffWithinAt}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\text{ with }z(s),\\ \\operatorname{UniqueDiffOn}(z)\\Rightarrow \\operatorname{UniqueDiffWithinAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -710,7 +710,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall S\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(S)\\land \\operatorname{NormedSpace}(\\mathbb{R})(S)\\Rightarrow (\\forall t\\in \\mathbb{R}\\to S,\\ \\forall a\\in S,\\ a=\\operatorname{taylorCoeffWithin}(t)(z)(x)(y)\\Rightarrow a=a))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(S)\\land \\operatorname{NormedSpace}(\\mathbb{R})(S)\\Rightarrow \\forall t\\in \\mathbb{R}\\to S,\\ \\forall a\\in S\\text{ with }a=\\operatorname{taylorCoeffWithin}(t)(z)(x)(y),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -732,7 +732,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in X\\to X,\\ \\operatorname{IsIntegralCurve}(y)(z)\\Rightarrow \\operatorname{IsIntegralCurve}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in X\\to X\\text{ with }\\operatorname{IsIntegralCurve}(y)(z),\\ \\operatorname{IsIntegralCurve}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -754,7 +754,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in \\mathbb{R}\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\operatorname{IsIntegralCurve}(z)(s)\\Rightarrow \\operatorname{IsIntegralCurveOn}(z)(s)(x))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\to Y,\\ \\forall s\\in Y\\to Y\\text{ with }\\operatorname{IsIntegralCurve}(z)(s),\\ \\operatorname{IsIntegralCurveOn}(z)(s)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -776,7 +776,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in \\mathbb{R}\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\operatorname{IsIntegralCurve}(z)(s)\\Rightarrow \\operatorname{IsIntegralCurveAt}(z)(s)(x))",
+   "\\forall x\\in \\mathbb{R},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\to Y,\\ \\forall s\\in Y\\to Y\\text{ with }\\operatorname{IsIntegralCurve}(z)(s),\\ \\operatorname{IsIntegralCurveAt}(z)(s)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -799,7 +799,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\Rightarrow (\\forall S\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(S)\\land \\operatorname{NormedSpace}(\\mathbb{C})(S)\\Rightarrow (\\forall t\\in \\mathbb{R}\\to S,\\ \\forall a\\in S,\\ a=\\operatorname{fourierCoeffOn}(t)(z)(x)(y)\\Rightarrow a=a))",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{Z},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(S)\\land \\operatorname{NormedSpace}(\\mathbb{C})(S)\\Rightarrow \\forall t\\in \\mathbb{R}\\to S,\\ \\forall a\\in S\\text{ with }a=\\operatorname{fourierCoeffOn}(t)(z)(x)(y),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -821,7 +821,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\to \\mathbb{R},\\ \\operatorname{UniformConvexOn}(y)(z)(s)\\Rightarrow \\operatorname{UniformConvexOn}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }\\operatorname{UniformConvexOn}(y)(z)(s),\\ \\operatorname{UniformConvexOn}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -843,7 +843,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\to \\mathbb{R},\\ \\operatorname{UniformConcaveOn}(y)(z)(s)\\Rightarrow \\operatorname{UniformConcaveOn}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }\\operatorname{UniformConcaveOn}(y)(z)(s),\\ \\operatorname{UniformConcaveOn}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -865,7 +865,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{ApproxAddSubgroup}(y)(z)\\Rightarrow z(0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in \\mathbb{R},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{ApproxAddSubgroup}(y)(z),\\ z(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -883,19 +883,19 @@
    "status": "companion",
    "sentence": 32,
    "satisfiable":
-   "∃ G inst, ∃ (inst_1 : Finite G), ∃ y z, (∀ (s : G), s ∈ z ↔ s ∈ (Leanify.Types.finsetOf y).addSpan) ∧ ∃ s, s ∈ z",
+   "∃ G inst, ∃ (inst_1 : Finite G), ∃ y z, (∀ (s : G), s ∈ z ↔ s ∈ (finsetOf y).addSpan) ∧ ∃ s, s ∈ z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{addSpan}(y)(t))\\Rightarrow (\\forall s\\in X,\\ z(s)\\Rightarrow z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{addSpan}(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapTailB3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : AddCommGroup G] [inst_1 : Finite G] (A B : Set G),\n  (∀ (q : G), q ∈ B ↔ q ∈ (Leanify.Types.finsetOf A).addSpan) → ∀ q ∈ B, q ∈ B",
+   "∀ (G : Type) [inst : AddCommGroup G] [inst_1 : Finite G] (A B : Set G),\n  (∀ (q : G), q ∈ B ↔ q ∈ (finsetOf A).addSpan) → ∀ q ∈ B, q ∈ B",
    "justification": "GapTailB3.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,
@@ -906,19 +906,19 @@
    "status": "companion",
    "sentence": 35,
    "satisfiable":
-   "∃ G inst, ∃ (inst_1 : Finite G), ∃ y z, (∀ (s : G), s ∈ z ↔ s ∈ (Leanify.Types.finsetOf y).mulSpan) ∧ ∃ s, s ∈ z",
+   "∃ G inst, ∃ (inst_1 : Finite G), ∃ y z, (∀ (s : G), s ∈ z ↔ s ∈ (finsetOf y).mulSpan) ∧ ∃ s, s ∈ z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{mulSpan}(y)(t))\\Rightarrow (\\forall s\\in X,\\ z(s)\\Rightarrow z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{mulSpan}(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapTailB3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : CommGroup G] [inst_1 : Finite G] (A B : Set G),\n  (∀ (q : G), q ∈ B ↔ q ∈ (Leanify.Types.finsetOf A).mulSpan) → ∀ q ∈ B, q ∈ B",
+   "∀ (G : Type) [inst : CommGroup G] [inst_1 : Finite G] (A B : Set G),\n  (∀ (q : G), q ∈ B ↔ q ∈ (finsetOf A).mulSpan) → ∀ q ∈ B, q ∈ B",
    "justification": "GapTailB3.Proofs.proof11",
    "index": 11,
    "hypothesesOf": 11,
@@ -933,7 +933,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in \\mathbb{R},\\ a\\in \\mathbb{Z}\\land 0\\le a\\Rightarrow \\operatorname{IsAddFreimanIso}(z)(a)(s)(t)\\Rightarrow \\operatorname{IsAddFreimanHom}(z)(a)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\operatorname{IsAddFreimanIso}(z)(a)(s)(t)\\Rightarrow \\operatorname{IsAddFreimanHom}(z)(a)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -955,7 +955,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in \\mathbb{R},\\ a\\in \\mathbb{Z}\\land 0\\le a\\Rightarrow \\operatorname{IsMulFreimanIso}(z)(a)(s)(t)\\Rightarrow \\operatorname{IsMulFreimanHom}(z)(a)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\operatorname{IsMulFreimanIso}(z)(a)(s)(t)\\Rightarrow \\operatorname{IsMulFreimanHom}(z)(a)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -977,7 +977,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in \\mathbb{R},\\ a\\in \\mathbb{Z}\\land 0\\le a\\Rightarrow \\operatorname{IsAddFreimanIso}(z)(a)(s)(t)\\Rightarrow \\operatorname{IsAddFreimanIso}(z)(a)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\operatorname{IsAddFreimanIso}(z)(a)(s)(t)\\Rightarrow \\operatorname{IsAddFreimanIso}(z)(a)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -999,7 +999,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in \\mathbb{R},\\ a\\in \\mathbb{Z}\\land 0\\le a\\Rightarrow \\operatorname{IsMulFreimanIso}(z)(a)(s)(t)\\Rightarrow \\operatorname{IsMulFreimanIso}(z)(a)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\operatorname{IsMulFreimanIso}(z)(a)(s)(t)\\Rightarrow \\operatorname{IsMulFreimanIso}(z)(a)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1021,7 +1021,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{ExchangeProperty}(y)\\Rightarrow \\operatorname{ExchangeProperty}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{ExchangeProperty}(y),\\ \\operatorname{ExchangeProperty}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

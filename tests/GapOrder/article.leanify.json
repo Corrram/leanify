@@ -946,7 +946,7 @@
    "claims": [32]}],
  "notDefined": [],
  "namespace": "GapOrder",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapOrder.Proofs",
  "definitions": [],
  "claims":
@@ -958,7 +958,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Inducing}(z)\\Rightarrow \\operatorname{Continuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Inducing}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -980,7 +980,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{MeasurableEmbedding}(z)\\Rightarrow \\operatorname{Measurable}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MeasurableEmbedding}(z),\\ \\operatorname{Measurable}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1002,7 +1002,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ \\operatorname{supp}(y)(z)\\Rightarrow \\neg (y(z)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\text{ with }\\operatorname{supp}(y)(z),\\ \\neg (y(z)=0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1023,7 +1023,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{UpperSet}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow (\\forall s\\in X,\\ z\\le s\\Rightarrow y(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{UpperSet}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\forall s\\in X\\text{ with }z\\le s,\\ y(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1045,7 +1045,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{LowerSet}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow (\\forall s\\in X,\\ s\\le z\\Rightarrow y(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{LowerSet}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\forall s\\in X\\text{ with }s\\le z,\\ y(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1067,7 +1067,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Directed}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow (\\exists t\\in X,\\ y(t)\\land z\\le t\\land s\\le t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Directed}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\forall s\\in X\\text{ with }y(s),\\ \\exists t\\in X,\\ y(t)\\land z\\le t\\land s\\le t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1089,7 +1089,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ s(t)\\Rightarrow (\\forall a\\in X,\\ s(a)\\land z(t)=z(a)\\Rightarrow \\operatorname{InjOn}(z)(s)\\Rightarrow t=a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }s(t),\\ \\forall a\\in X\\text{ with }s(a)\\land z(t)=z(a),\\ \\operatorname{InjOn}(z)(s)\\Rightarrow t=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1111,7 +1111,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ t(a)\\Rightarrow \\operatorname{SurjOn}(z)(s)(t)\\Rightarrow (\\exists b\\in X,\\ s(b)\\land z(b)=a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y\\text{ with }t(a),\\ \\operatorname{SurjOn}(z)(s)(t)\\Rightarrow (\\exists b\\in X,\\ s(b)\\land z(b)=a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1133,7 +1133,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{BijOn}(z)(s)(t)\\Rightarrow \\operatorname{InjOn}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{BijOn}(z)(s)(t),\\ \\operatorname{InjOn}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1154,7 +1154,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{NoZeroDivisors}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=0\\Rightarrow y=0\\lor z=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{NoZeroDivisors}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\,z=0,\\ y=0\\lor z=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1175,7 +1175,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{NoMaxOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\exists z\\in X,\\ y<z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{NoMaxOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\exists z\\in X,\\ y<z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1196,7 +1196,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{NoMinOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\exists z\\in X,\\ z<y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{NoMinOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\exists z\\in X,\\ z<y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1217,7 +1217,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderClosedTopology}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Closed}((z\\in X\\mapsto z\\le y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderClosedTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Closed}((z\\mapsto z\\le y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1239,7 +1239,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LE}(X)\\land \\operatorname{IsDirectedOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\exists s\\in X,\\ y\\le s\\land z\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LE}(X)\\land \\operatorname{IsDirectedOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\exists s\\in X,\\ y\\le s\\land z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1260,7 +1260,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{StronglyMeasurable}(z)\\Rightarrow \\operatorname{StronglyMeasurable}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{StronglyMeasurable}(z),\\ \\operatorname{StronglyMeasurable}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1282,7 +1282,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{SuccOrder}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le \\operatorname{succ}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{SuccOrder}(X)\\Rightarrow \\forall y\\in X,\\ y\\le \\operatorname{succ}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1303,7 +1303,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{SuccOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\Rightarrow \\operatorname{succ}(y)\\le \\operatorname{succ}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{SuccOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z,\\ \\operatorname{succ}(y)\\le \\operatorname{succ}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1325,7 +1325,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{PredOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{pred}(y)\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{PredOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{pred}(y)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1346,7 +1346,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{AddThreeAPFree}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow (\\forall t\\in X,\\ y(t)\\land z+t=s+s\\Rightarrow z=s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{AddThreeAPFree}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in X\\text{ with }y(t)\\land z+t=s+s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1368,14 +1368,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(s\\in X\\mapsto \\top)}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow \\sqrt{y}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\sqrt{y}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrder.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (R : Type) [inst : CommRing R] (I : Ideal R), ∀ x ∈ I, x ∈ Leanify.Types.radicalOf ↑I",
+   "lean": "∀ (R : Type) [inst : CommRing R] (I : Ideal R), ∀ x ∈ I, x ∈ radicalOf ↑I",
    "justification": "GapOrder.Proofs.proof19",
    "index": 19,
    "hypothesesOf": 19,
@@ -1390,14 +1389,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(s\\in X\\mapsto \\top)}(y)\\Rightarrow \\operatorname{Ideal}_{(z\\in X\\mapsto \\top)}(\\sqrt{y}))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\operatorname{Ideal}_{z\\mapsto \\top}(\\sqrt{y})",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrder.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (R : Type) [inst : CommRing R] (I : Ideal R), Leanify.Types.IsIdealOf Set.univ (Leanify.Types.radicalOf ↑I)",
+   "lean": "∀ (R : Type) [inst : CommRing R] (I : Ideal R), IsIdealOf Set.univ (radicalOf ↑I)",
    "justification": "GapOrder.Proofs.proof20",
    "index": 20,
    "hypothesesOf": 20,
@@ -1412,14 +1410,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(s\\in X\\mapsto \\top)}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow \\operatorname{Jac}(y)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{Jac}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrder.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (R : Type) [inst : CommRing R] (I : Ideal R), ∀ x ∈ I, x ∈ Leanify.Types.jacobsonOf ↑I",
+   "lean": "∀ (R : Type) [inst : CommRing R] (I : Ideal R), ∀ x ∈ I, x ∈ jacobsonOf ↑I",
    "justification": "GapOrder.Proofs.proof21",
    "index": 21,
    "hypothesesOf": 19,
@@ -1434,14 +1431,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(s\\in X\\mapsto \\top)}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(t\\in X\\mapsto \\top)}(z)\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow y + z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in X\\text{ with }y(s),\\ y + z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrder.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (R : Type) [inst : CommRing R] (I J : Ideal R), ∀ x ∈ I, x ∈ Leanify.Types.idealSumOf ↑I ↑J",
+   "lean": "∀ (R : Type) [inst : CommRing R] (I J : Ideal R), ∀ x ∈ I, x ∈ idealSumOf ↑I ↑J",
    "justification": "GapOrder.Proofs.proof22",
    "index": 22,
    "hypothesesOf": 22,
@@ -1456,14 +1452,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(s\\in X\\mapsto \\top)}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(t\\in X\\mapsto \\top)}(z)\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow (\\forall t\\in X,\\ z(t)\\Rightarrow y \\cdot z(s\\,t)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in X\\text{ with }z(t),\\ y \\cdot z(s\\,t)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrder.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (I J : Ideal R), ∀ x ∈ I, ∀ y ∈ J, x * y ∈ Leanify.Types.idealProdOf ↑I ↑J",
+   "∀ (R : Type) [inst : CommRing R] (I J : Ideal R), ∀ x ∈ I, ∀ y ∈ J, x * y ∈ idealProdOf ↑I ↑J",
    "justification": "GapOrder.Proofs.proof23",
    "index": 23,
    "hypothesesOf": 23,
@@ -1473,19 +1469,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 53,
-   "satisfiable": "∃ E inst inst_1 y z, ∃ s ∈ y, z ∈ Leanify.Types.orthComplementOf y",
+   "satisfiable": "∃ E inst inst_1 y z, ∃ s ∈ y, z ∈ orthComplementOf y",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y(s)\\Rightarrow y^{\\perp}(z)\\Rightarrow \\langle s,z\\rangle=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y(s),\\ y^{\\perp}(z)\\Rightarrow \\langle s,z\\rangle=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrder.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (S : Set E) (x y : E),\n  y ∈ S → x ∈ Leanify.Types.orthComplementOf S → inner ℝ y x = 0",
+   "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (S : Set E) (x y : E),\n  y ∈ S → x ∈ orthComplementOf S → Inner.inner ℝ y x = 0",
    "justification": "GapOrder.Proofs.proof24",
    "index": 24,
    "hypothesesOf": 24,
@@ -1500,7 +1496,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ y+0=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1521,7 +1517,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall y\\in X,\\ y+-y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X,\\ y+-y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1542,7 +1538,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1563,7 +1559,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\Rightarrow [y, z](y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z,\\ [y, z](y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1584,7 +1580,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ (y, z)(s)\\Rightarrow y<s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }(y, z)(s),\\ y<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1605,7 +1601,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Subsingleton}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow z=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subsingleton}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\forall s\\in X\\text{ with }y(s),\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1626,7 +1622,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\sim(y)(z)\\Rightarrow \\sim(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\sim(y)(z),\\ \\sim(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1647,13 +1643,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ y(s)\\land \\neg z(s)\\Rightarrow y \\triangle z(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\text{ with }y(s)\\land \\neg z(s),\\ y \\triangle z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrder.Proofs",
    "meaningful": "True",
-   "lean": "∀ (X : Type) (A B : Set X) (x : X), x ∈ A ∧ x ∉ B → x ∈ Leanify.Types.symmDiffOf A B",
+   "lean": "∀ (X : Type) (A B : Set X) (x : X), x ∈ A ∧ x ∉ B → x ∈ symmDiffOf A B",
    "justification": "GapOrder.Proofs.proof32",
    "index": 32,
    "hypothesesOf": 32,

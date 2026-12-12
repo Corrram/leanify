@@ -840,7 +840,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapTopology",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapTopology.Proofs",
  "definitions": [],
  "claims":
@@ -852,7 +852,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{NoncompactSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{NoncompactSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1022,7 +1022,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{JacobsonSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{JacobsonSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1086,7 +1086,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PerfectSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PerfectSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1238,7 +1238,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\land \\operatorname{IsUltraUniformity}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\land \\operatorname{IsUltraUniformity}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1412,7 +1412,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Monoid}(X)\\land \\operatorname{ContinuousMul}(X)\\land \\operatorname{IsOpenUnits}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Monoid}(X)\\land \\operatorname{ContinuousMul}(X)\\land \\operatorname{IsOpenUnits}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1434,7 +1434,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Star}(X)\\land \\operatorname{ContinuousStar}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Star}(X)\\land \\operatorname{ContinuousStar}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1456,7 +1456,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{PriestleySpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{PriestleySpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1478,7 +1478,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{Topology.IsLawson}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{Topology.IsLawson}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

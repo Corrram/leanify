@@ -146,7 +146,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapTuplesMatrices3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapTuplesMatrices3.Proofs",
  "definitions": [],
  "claims":
@@ -158,7 +158,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{Polynomial}(\\mathbb{C}),\\ \\forall y\\in \\mathbb{R},\\ y=\\operatorname{M}(x)\\Rightarrow 0\\le y",
+   "\\forall x\\in \\operatorname{Polynomial}(\\mathbb{C}),\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{M}(x),\\ 0\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -179,7 +179,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{Polynomial}(\\mathbb{C}),\\ \\forall y\\in \\mathbb{R},\\ y=\\operatorname{m}(x)\\Rightarrow y=y",
+   "\\forall x\\in \\operatorname{Polynomial}(\\mathbb{C}),\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{m}(x),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -200,7 +200,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{Polynomial}(\\mathbb{C}),\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C},\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{derivRootWeight}(x)(y)(z)\\Rightarrow 0\\le s",
+   "\\forall x\\in \\operatorname{Polynomial}(\\mathbb{C}),\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C},\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{derivRootWeight}(x)(y)(z),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -222,7 +222,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{C},\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X\\to \\mathbb{R},\\ \\forall t\\in X,\\ \\forall a\\in \\mathbb{C},\\ a=\\operatorname{torusMap}(y)(z)(s)(t)\\Rightarrow a=a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{C},\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X\\to \\mathbb{R},\\ \\forall t\\in X,\\ \\forall a\\in \\mathbb{C}\\text{ with }a=\\operatorname{torusMap}(y)(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",

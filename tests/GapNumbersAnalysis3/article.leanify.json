@@ -406,7 +406,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapNumbersAnalysis3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapNumbersAnalysis3.Proofs",
  "definitions": [],
  "claims":
@@ -419,7 +419,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C},\\ z=L(x)(y)\\Rightarrow z=z)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C}\\text{ with }z=L(x)(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -442,7 +442,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C},\\ z=L_1(x)(y)\\Rightarrow z=z)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C}\\text{ with }z=L_1(x)(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -464,7 +464,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow (\\forall z\\in \\mathbb{R}\\to Y,\\ \\operatorname{MellinConvergent}(z)(x)\\Rightarrow \\operatorname{MellinConvergent}(z)(x))",
+   "\\forall x\\in \\mathbb{C},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\to Y\\text{ with }\\operatorname{MellinConvergent}(z)(x),\\ \\operatorname{MellinConvergent}(z)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -486,7 +486,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow (\\forall z\\in \\mathbb{R}\\to Y,\\ \\forall s\\in Y,\\ \\operatorname{HasMellin}(z)(x)(s)\\Rightarrow \\operatorname{MellinConvergent}(z)(x))",
+   "\\forall x\\in \\mathbb{C},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\to Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{HasMellin}(z)(x)(s),\\ \\operatorname{MellinConvergent}(z)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -508,7 +508,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{C})(X)\\Rightarrow (\\forall y\\in \\mathbb{C}\\to X,\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in X,\\ t=\\operatorname{mellinInv}(y)(z)(s)\\Rightarrow t=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in \\mathbb{C}\\to X,\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in X\\text{ with }t=\\operatorname{mellinInv}(y)(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -530,7 +530,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C}\\to \\mathrm{Prop},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow (\\forall z\\in \\mathbb{C}\\to Y,\\ \\operatorname{IsConservativeOn}(z)(x)\\Rightarrow \\operatorname{IsConservativeOn}(z)(x))",
+   "\\forall x\\in \\mathbb{C}\\to \\mathrm{Prop},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow \\forall z\\in \\mathbb{C}\\to Y\\text{ with }\\operatorname{IsConservativeOn}(z)(x),\\ \\operatorname{IsConservativeOn}(z)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -552,7 +552,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C}\\to \\mathrm{Prop},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow (\\forall z\\in \\mathbb{C}\\to Y,\\ \\operatorname{IsExactOn}(z)(x)\\Rightarrow \\operatorname{IsExactOn}(z)(x))",
+   "\\forall x\\in \\mathbb{C}\\to \\mathrm{Prop},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow \\forall z\\in \\mathbb{C}\\to Y\\text{ with }\\operatorname{IsExactOn}(z)(x),\\ \\operatorname{IsExactOn}(z)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -575,7 +575,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow (\\forall z\\in (X\\to \\mathbb{C})\\to Y,\\ \\forall s\\in X\\to \\mathbb{C},\\ \\forall t\\in X\\to \\mathbb{R},\\ \\forall a\\in Y,\\ a=\\oiint(z)(s)(t)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow \\forall z\\in (X\\to \\mathbb{C})\\to Y,\\ \\forall s\\in X\\to \\mathbb{C},\\ \\forall t\\in X\\to \\mathbb{R},\\ \\forall a\\in Y\\text{ with }a=\\oiint(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -598,7 +598,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow (\\forall z\\in (X\\to \\mathbb{C})\\to Y,\\ \\forall s\\in X\\to \\mathbb{C},\\ \\forall t\\in X\\to \\mathbb{R},\\ \\operatorname{TorusIntegrable}(z)(s)(t)\\Rightarrow \\operatorname{TorusIntegrable}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{C})(Y)\\Rightarrow \\forall z\\in (X\\to \\mathbb{C})\\to Y,\\ \\forall s\\in X\\to \\mathbb{C},\\ \\forall t\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{TorusIntegrable}(z)(s)(t),\\ \\operatorname{TorusIntegrable}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

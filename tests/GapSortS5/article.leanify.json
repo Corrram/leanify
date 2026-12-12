@@ -276,7 +276,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapSortS5",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapSortS5.Proofs",
  "definitions": [],
  "claims":
@@ -288,7 +288,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow \\operatorname{PowerSeries.coeff}(z)(\\operatorname{PowerSeries.monomial}(z)(y))=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{PowerSeries.coeff}(z)(\\operatorname{PowerSeries.monomial}(z)(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -310,7 +310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in \\operatorname{PowerSeries}(Y),\\ \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.expand}(x)(z))=\\operatorname{PowerSeries.constantCoeff}(z)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerSeries}(Y),\\ \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.expand}(x)(z))=\\operatorname{PowerSeries.constantCoeff}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -332,7 +332,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land 0\\le s\\Rightarrow (\\forall t\\in X,\\ t=\\operatorname{PowerSeries.coeff}(s)(y)\\Rightarrow \\operatorname{PowerSeries.coeff}(s)(\\operatorname{PowerSeries.rescale}(z)(y))={z}^{s}\\,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 0\\le s,\\ \\forall t\\in X\\text{ with }t=\\operatorname{PowerSeries.coeff}(s)(y),\\ \\operatorname{PowerSeries.coeff}(s)(\\operatorname{PowerSeries.rescale}(z)(y))={z}^{s}\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -355,7 +355,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.exp}((y\\in X\\mapsto \\top)))=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.exp}(y\\mapsto \\top))=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -377,7 +377,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.log}((y\\in X\\mapsto \\top)))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.log}(y\\mapsto \\top))=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -399,7 +399,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.sin}((y\\in X\\mapsto \\top)))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.sin}(y\\mapsto \\top))=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -421,7 +421,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.cos}((y\\in X\\mapsto \\top)))=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.cos}(y\\mapsto \\top))=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -443,7 +443,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in \\operatorname{PowerSeries}(X),\\ z=\\operatorname{PowerSeries.divXPowOrder}(y)\\Rightarrow z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in \\operatorname{PowerSeries}(X)\\text{ with }z=\\operatorname{PowerSeries.divXPowOrder}(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -464,7 +464,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.invOneSubPow}((y\\in X\\mapsto \\top))(0))=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.invOneSubPow}((y\\mapsto \\top))(0))=1",
    "rank": 0,
    "premises": [],
    "note": "",

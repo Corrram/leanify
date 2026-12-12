@@ -406,7 +406,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapRoundFourB4",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapRoundFourB4.Proofs",
  "definitions": [],
  "claims":
@@ -418,7 +418,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{DiffeologicalSpace}(X)\\land \\operatorname{Diffeology.IsContDiffCompatible}(X)\\Rightarrow (\\forall y\\in X,\\ y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{DiffeologicalSpace}(X)\\land \\operatorname{Diffeology.IsContDiffCompatible}(X)\\Rightarrow \\forall y\\in X,\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -440,7 +440,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{DiffeologicalSpace}(X)\\land \\operatorname{Diffeology.IsDTopologyCompatible}(X)\\Rightarrow (\\forall y\\in X,\\ y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{DiffeologicalSpace}(X)\\land \\operatorname{Diffeology.IsDTopologyCompatible}(X)\\Rightarrow \\forall y\\in X,\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -463,7 +463,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=E_{x}(z)\\Rightarrow s=s)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=E_{x}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -486,7 +486,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=A_{x}(z)\\Rightarrow s=s)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=A_{x}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -509,7 +509,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=B_{x}(z)\\Rightarrow s=s)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=B_{x}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -532,7 +532,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=C_{x}(z)\\Rightarrow s=s)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=C_{x}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -555,7 +555,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=D_{x}(z)\\Rightarrow s=s)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=D_{x}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -578,7 +578,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z=F_4(x)(y)\\Rightarrow z=z))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=F_4(x)(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -601,7 +601,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z=G_2(x)(y)\\Rightarrow z=z))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=G_2(x)(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -623,14 +623,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow (\\forall s\\in \\operatorname{SqMatrix}(Z)(X),\\ \\forall t\\in X\\to Y,\\ \\operatorname{map}(s)(t)=\\operatorname{map}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\operatorname{map}=\\operatorname{map}",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRoundFourB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [Ring R] (S : Type) [Ring S] (I : Type) [Fintype I] [DecidableEq I] (A : Leanify.Types.SqMatrix I R)\n  (f : R → S), Matrix.map A f = Matrix.map A f",
+   "∀ (R : Type) [Ring R] (S : Type) [Ring S] (I : Type) [Fintype I] [DecidableEq I] (A : SqMatrix I R) (f : R → S),\n  Matrix.map A f = Matrix.map A f",
    "justification": "GapRoundFourB4.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 9,
@@ -645,14 +645,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow (\\forall s\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall t\\in Z\\to Y,\\ \\operatorname{submatrix}(s)(t)=\\operatorname{submatrix}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\operatorname{submatrix}=\\operatorname{submatrix}",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRoundFourB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [Ring R] (I : Type) [Fintype I] [DecidableEq I] (J : Type) [Fintype J] [DecidableEq J]\n  (A : Leanify.Types.SqMatrix I R) (e : J → I), Matrix.submatrix A e e = Matrix.submatrix A e e",
+   "∀ (R : Type) [Ring R] (I : Type) [Fintype I] [DecidableEq I] (J : Type) [Fintype J] [DecidableEq J] (A : SqMatrix I R)\n  (e : J → I), Matrix.submatrix A e e = Matrix.submatrix A e e",
    "justification": "GapRoundFourB4.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,

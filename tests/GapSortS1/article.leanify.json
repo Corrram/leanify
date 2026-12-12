@@ -627,7 +627,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortS1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapSortS1.Proofs",
  "definitions": [],
  "claims":
@@ -639,7 +639,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{length}(y)\\Rightarrow \\operatorname{length}(\\operatorname{cons}(y)(z))=s+1",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{length}(y),\\ \\operatorname{length}(\\operatorname{cons}(y)(z))=s+1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -681,7 +681,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{List.toFinset}(y)(t))\\Rightarrow (\\forall s\\in X,\\ \\operatorname{mem}(y)(s)\\Leftrightarrow z(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{List.toFinset}(y)(s)),\\ \\forall s\\in X,\\ \\operatorname{mem}(y)(s)\\Leftrightarrow z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -724,7 +724,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in \\operatorname{List}(X),\\ z=\\operatorname{List.dedup}(y)\\Rightarrow \\operatorname{Nodup}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in \\operatorname{List}(X)\\text{ with }z=\\operatorname{List.dedup}(y),\\ \\operatorname{Nodup}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -745,7 +745,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\to X,\\ (\\forall t\\in X,\\ z(t)=\\operatorname{List.formPerm}(y)(t))\\Rightarrow (\\forall s\\in X,\\ \\neg \\operatorname{mem}(y)(s)\\Rightarrow z(s)=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\text{ with }z=\\operatorname{List.formPerm}(y),\\ \\forall s\\in X\\text{ with }\\neg \\operatorname{mem}(y)(s),\\ z(s)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -767,7 +767,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in \\operatorname{List}(X),\\ \\operatorname{List.IsRotated}(y)(z)\\Rightarrow \\operatorname{length}(z)=\\operatorname{length}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in \\operatorname{List}(X)\\text{ with }\\operatorname{List.IsRotated}(y)(z),\\ \\operatorname{length}(z)=\\operatorname{length}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -788,7 +788,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X,\\ \\operatorname{List.Duplicate}(y)(z)\\Rightarrow \\operatorname{mem}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{List.Duplicate}(y)(z),\\ \\operatorname{mem}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -809,7 +809,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\operatorname{List.Palindrome}(y)\\Rightarrow \\operatorname{reverse}(y)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X)\\text{ with }\\operatorname{List.Palindrome}(y),\\ \\operatorname{reverse}(y)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -825,20 +825,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 25,
-   "satisfiable":
-   "∃ X inst y, y.Finite ∧ ∃ z s, z = (Leanify.Types.finsetOf y).sort fun x1 x2 => x1 ≤ x2",
+   "satisfiable": "∃ X inst y, y.Finite ∧ ∃ z s, z = (finsetOf y).sort fun x1 x2 => x1 ≤ x2",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow (\\forall z\\in \\operatorname{List}(X),\\ \\forall s\\in X,\\ z=\\operatorname{Finset.sort}(y)\\Rightarrow (\\operatorname{mem}(z)(s)\\Leftrightarrow y(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in \\operatorname{List}(X),\\ \\forall s\\in X,\\ z=\\operatorname{Finset.sort}(y)\\Rightarrow (\\operatorname{mem}(z)(s)\\Leftrightarrow y(s))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortS1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : LinearOrder X] (A : Set X),\n  A.Finite → ∀ (l : List X) (x : X), (l = (Leanify.Types.finsetOf A).sort fun x1 x2 => x1 ≤ x2) → (x ∈ l ↔ x ∈ A)",
+   "∀ (X : Type) [inst : LinearOrder X] (A : Set X),\n  A.Finite → ∀ (l : List X) (x : X), (l = (finsetOf A).sort fun x1 x2 => x1 ≤ x2) → (x ∈ l ↔ x ∈ A)",
    "justification": "GapSortS1.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 9,
@@ -853,7 +852,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{Ideal.ofList}(y)(t))\\Rightarrow (\\forall s\\in X,\\ \\operatorname{mem}(y)(s)\\Rightarrow z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{Ideal.ofList}(y)(s)),\\ \\forall s\\in X\\text{ with }\\operatorname{mem}(y)(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -875,7 +874,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow (\\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X,\\ \\operatorname{List.headI}(\\operatorname{cons}(y)(z))=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X,\\ \\operatorname{List.headI}(\\operatorname{cons}(y)(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -891,19 +890,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 32,
-   "satisfiable": "∃ X y, y.Finite ∧ ∃ z s, z = (Leanify.Types.finsetOf y).toList",
+   "satisfiable": "∃ X y, y.Finite ∧ ∃ z s, z = (finsetOf y).toList",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow (\\forall z\\in \\operatorname{List}(X),\\ \\forall s\\in X,\\ z=\\operatorname{Finset.toList}(y)\\Rightarrow (\\operatorname{mem}(z)(s)\\Leftrightarrow y(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in \\operatorname{List}(X),\\ \\forall s\\in X,\\ z=\\operatorname{Finset.toList}(y)\\Rightarrow (\\operatorname{mem}(z)(s)\\Leftrightarrow y(s))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortS1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) (A : Set X), A.Finite → ∀ (l : List X) (x : X), l = (Leanify.Types.finsetOf A).toList → (x ∈ l ↔ x ∈ A)",
+   "∀ (X : Type) (A : Set X), A.Finite → ∀ (l : List X) (x : X), l = (finsetOf A).toList → (x ∈ l ↔ x ∈ A)",
    "justification": "GapSortS1.Proofs.proof12",
    "index": 12,
    "hypothesesOf": 12,
@@ -918,7 +917,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X,\\ \\operatorname{mem}(y)(z)\\Rightarrow \\operatorname{mem}(y)(\\operatorname{List.next}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{mem}(y)(z),\\ \\operatorname{mem}(y)(\\operatorname{List.next}(z)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -939,7 +938,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X,\\ \\operatorname{mem}(y)(z)\\Rightarrow \\operatorname{mem}(y)(\\operatorname{List.prev}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{mem}(y)(z),\\ \\operatorname{mem}(y)(\\operatorname{List.prev}(z)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -960,7 +959,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in \\operatorname{List}(X),\\ \\forall s\\in X,\\ z=\\operatorname{cons}(y)(s)\\Rightarrow \\operatorname{length}(\\operatorname{List.cyclicPermutations}(z))=\\operatorname{length}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in \\operatorname{List}(X),\\ \\forall s\\in X\\text{ with }z=\\operatorname{cons}(y)(s),\\ \\operatorname{length}(\\operatorname{List.cyclicPermutations}(z))=\\operatorname{length}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -982,14 +981,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\operatorname{Bijective}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)=z\\Rightarrow 0\\le \\operatorname{length}(\\operatorname{Equiv.Perm.toList}(y)(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Bijective}(y),\\ \\forall z\\in X\\text{ with }y(z)=z,\\ 0\\le \\operatorname{length}(\\operatorname{Equiv.Perm.toList}(y)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortS1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : Finite X] (σ : X → X),\n  Function.Bijective σ → ∀ (x : X), σ x = x → 0 ≤ ↑((Leanify.Types.permOf σ).toList x).length",
+   "∀ (X : Type) [inst : Finite X] (σ : X → X),\n  Function.Bijective σ → ∀ (x : X), σ x = x → 0 ≤ ↑((permOf σ).toList x).length",
    "justification": "GapSortS1.Proofs.proof16",
    "index": 16,
    "hypothesesOf": 16,

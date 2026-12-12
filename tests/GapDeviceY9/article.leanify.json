@@ -549,7 +549,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceY9",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceY9.Proofs",
  "definitions": [],
  "claims":
@@ -561,7 +561,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YWeaklyRegularOf}(y)\\Rightarrow \\operatorname{YOuterRegularOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YWeaklyRegularOf}(y),\\ \\operatorname{YOuterRegularOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -583,7 +583,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsZeroOrProbabilityMeasureOf}(y)\\Rightarrow \\operatorname{YSFiniteOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(y),\\ \\operatorname{YSFiniteOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -606,7 +606,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsUnifLocDoublingMeasureOf}(y)\\Rightarrow \\operatorname{YAbsContOf}(y)(y)\\Rightarrow \\operatorname{YIsUnifLocDoublingMeasureOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsUnifLocDoublingMeasureOf}(y),\\ \\operatorname{YAbsContOf}(y)(y)\\Rightarrow \\operatorname{YIsUnifLocDoublingMeasureOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -628,7 +628,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in X\\to Y,\\ \\operatorname{YHasLawOf}(t)(s)(z)\\Rightarrow \\operatorname{YAbsContOf}(\\operatorname{YMeasureMapOf}(z)(t))(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{YHasLawOf}(t)(s)(z),\\ \\operatorname{YAbsContOf}(\\operatorname{YMeasureMapOf}(z)(t))(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -650,7 +650,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in X\\to Y,\\ \\operatorname{YSFiniteOf}(\\operatorname{YMeasureComapOf}(z)(s))\\Rightarrow \\operatorname{YSFiniteOf}(\\operatorname{YMeasureComapOf}(z)(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{YSFiniteOf}(\\operatorname{YMeasureComapOf}(z)(s)),\\ \\operatorname{YSFiniteOf}(\\operatorname{YMeasureComapOf}(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -672,7 +672,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{YMeasureRealOf}(z)(y)\\Rightarrow 0\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{YMeasureRealOf}(z)(y),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -694,7 +694,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\operatorname{YAbsContOf}(\\operatorname{YTiltedOf}(y)(z))(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\operatorname{YAbsContOf}(\\operatorname{YTiltedOf}(y)(z))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -716,7 +716,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{Countable}(X)\\land \\operatorname{MeasurableSingletonClass}(X)\\Rightarrow \\operatorname{YSigmaFiniteOf}(\\operatorname{YCountOf}((y\\in X\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{Countable}(X)\\land \\operatorname{MeasurableSingletonClass}(X)\\Rightarrow \\operatorname{YSigmaFiniteOf}(\\operatorname{YCountOf}(y\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -738,7 +738,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YAbsContOf}(\\operatorname{YSingularPartOf}(y)(z))(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YAbsContOf}(\\operatorname{YSingularPartOf}(y)(z))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -760,7 +760,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{YAbsContOf}(\\operatorname{YCondOf}(y)(z))(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{YAbsContOf}(\\operatorname{YCondOf}(y)(z))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -783,7 +783,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{YToMeasurableOf}(z)(y)(a))\\Rightarrow (\\forall t\\in X,\\ z(t)\\Rightarrow s(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{YToMeasurableOf}(z)(y)(t)),\\ \\forall t\\in X\\text{ with }z(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -806,7 +806,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableAdd₂}(X)\\land \\operatorname{MeasurableNeg}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YSFiniteOf}(\\operatorname{YConvOf}(y)(z))\\Rightarrow \\operatorname{YSFiniteOf}(\\operatorname{YConvOf}(y)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableAdd₂}(X)\\land \\operatorname{MeasurableNeg}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YSFiniteOf}(\\operatorname{YConvOf}(y)(z)),\\ \\operatorname{YSFiniteOf}(\\operatorname{YConvOf}(y)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -829,7 +829,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableMul₂}(X)\\land \\operatorname{MeasurableInv}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YSFiniteOf}(\\operatorname{YMconvOf}(y)(z))\\Rightarrow \\operatorname{YSFiniteOf}(\\operatorname{YMconvOf}(y)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableMul₂}(X)\\land \\operatorname{MeasurableInv}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YSFiniteOf}(\\operatorname{YMconvOf}(y)(z)),\\ \\operatorname{YSFiniteOf}(\\operatorname{YMconvOf}(y)(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -852,7 +852,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ \\operatorname{YSFiniteOf}(\\operatorname{YHausdorffMeasureOf}(y)((z\\in X\\mapsto \\top)))\\Rightarrow \\operatorname{YSFiniteOf}(\\operatorname{YHausdorffMeasureOf}(y)((z\\in X\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }\\operatorname{YSFiniteOf}(\\operatorname{YHausdorffMeasureOf}(y)(z\\mapsto \\top)),\\ \\operatorname{YSFiniteOf}(\\operatorname{YHausdorffMeasureOf}(y)(z\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -874,7 +874,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to Y,\\ \\forall t\\in Y,\\ t=\\operatorname{YAverageOf}(s)(z)\\Rightarrow t=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{YAverageOf}(s)(z),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -897,7 +897,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X\\to \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ t=\\operatorname{YCovarianceOf}(z)(s)(y)\\Rightarrow (\\forall a\\in \\mathbb{R},\\ a=\\operatorname{YCovarianceOf}(s)(z)(y)\\Rightarrow t=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X\\to \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{YCovarianceOf}(z)(s)(y),\\ \\forall a\\in \\mathbb{R}\\text{ with }a=\\operatorname{YCovarianceOf}(s)(z)(y),\\ t=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -919,7 +919,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ t=\\operatorname{YMgfOf}(z)(y)(s)\\Rightarrow 0\\le t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{YMgfOf}(z)(y)(s),\\ 0\\le t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -941,7 +941,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ t=\\operatorname{YCgfOf}(z)(y)(s)\\Rightarrow t=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{YCgfOf}(z)(y)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",

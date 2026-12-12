@@ -1134,7 +1134,7 @@
    "claims": [38]}],
  "notDefined": [],
  "namespace": "TypeDefs",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "TypeDefs.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -1163,7 +1163,7 @@
    "sentence": 19,
    "name": "B",
    "module": "TypeDefs.Proofs",
-   "lean": "fun {X} [MetricSpace X] x y z => dist x z < y",
+   "lean": "fun {X} [MetricSpace X] x y z => Dist.dist x z < y",
    "key": "B",
    "justification": "TypeDefs.Proofs.defined2",
    "index": 2},
@@ -1224,7 +1224,7 @@
    "name": "short",
    "module": "TypeDefs.Proofs",
    "lean":
-   "fun {X} [MetricSpace X] {Y} [MetricSpace Y] x => ∀ (y z : X), dist (x y) (x z) ≤ dist y z",
+   "fun {X} [MetricSpace X] {Y} [MetricSpace Y] x => ∀ (y z : X), Dist.dist (x y) (x z) ≤ Dist.dist y z",
    "key": "",
    "justification": "TypeDefs.Proofs.defined8",
    "index": 8},
@@ -1278,7 +1278,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{central}(y)\\Rightarrow \\operatorname{central}(y^{-1}))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{central}(y),\\ \\operatorname{central}(y^{-1})",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1299,7 +1299,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{central}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{central}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1315,20 +1315,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 9,
-   "satisfiable":
-   "∃ G inst H inst_1 z, (Leanify.Types.IsGroupHom z ∧ Function.Surjective z) ∧ ∃ s, central s",
+   "satisfiable": "∃ G inst H inst_1 z, (IsGroupHom z ∧ Function.Surjective z) ∧ ∃ s, central s",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{GroupHom}(z)\\land \\operatorname{Surjective}(z)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{central}(s)\\Rightarrow \\operatorname{central}(z(s)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{GroupHom}(z)\\land \\operatorname{Surjective}(z),\\ \\forall s\\in X\\text{ with }\\operatorname{central}(s),\\ \\operatorname{central}(z(s))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TypeDefs.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : Group G] (H : Type) [inst_1 : Group H] (φ : G → H),\n  Leanify.Types.IsGroupHom φ ∧ Function.Surjective φ → ∀ (g : G), central g → central (φ g)",
+   "∀ (G : Type) [inst : Group G] (H : Type) [inst_1 : Group H] (φ : G → H),\n  IsGroupHom φ ∧ Function.Surjective φ → ∀ (g : G), central g → central (φ g)",
    "justification": "TypeDefs.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -1343,7 +1342,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg \\operatorname{central}(y)\\Rightarrow \\neg (y=1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg \\operatorname{central}(y),\\ \\neg (y=1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1364,7 +1363,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ c(y,y)=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ c(y,y)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1385,7 +1384,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ c(y,z)=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ c(y,z)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1406,7 +1405,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ 0<z\\Rightarrow B(y,z,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }0<z,\\ B(y,z,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1427,7 +1426,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{trivial}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{trivial}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1448,7 +1447,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{trivial}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{central}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{trivial}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{central}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1511,7 +1510,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{boolean}(X)\\Rightarrow (\\forall y\\in X,\\ {y}^{3}=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{boolean}(X)\\Rightarrow \\forall y\\in X,\\ {y}^{3}=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1574,7 +1573,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{domain}(X)\\Rightarrow (\\forall y\\in X,\\ {y}^{2}=0\\Rightarrow y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{domain}(X)\\Rightarrow \\forall y\\in X\\text{ with }{y}^{2}=0,\\ y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1637,7 +1636,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{T2Space}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Compact}(y)\\Rightarrow \\operatorname{Closed}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{T2Space}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(y),\\ \\operatorname{Closed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1659,7 +1658,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{clopen}(y)\\Rightarrow \\operatorname{clopen}((z\\in X\\mapsto \\neg y(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{clopen}(y),\\ \\operatorname{clopen}(z\\mapsto \\neg y(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1680,7 +1679,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{short}(z)\\Rightarrow \\operatorname{Continuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{short}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1702,7 +1701,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Isometry}(z)\\Rightarrow \\operatorname{short}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Isometry}(z),\\ \\operatorname{short}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1724,7 +1723,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y=z\\Rightarrow {y}^{2}={z}^{2})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y=z,\\ {y}^{2}={z}^{2}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1745,7 +1744,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow y\\,y^{-1}=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ y\\,y^{-1}=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1766,7 +1765,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{stable}(y,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{stable}(y,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1787,7 +1786,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{stable}(1,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{stable}(1,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1808,7 +1807,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{stable}(z,y)\\Rightarrow \\operatorname{stable}(z,y^{-1}))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{stable}(z,y),\\ \\operatorname{stable}(z,y^{-1})",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1829,7 +1828,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{stable}(y,1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{stable}(y,1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1850,7 +1849,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{stable}(y,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{stable}(y,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1871,7 +1870,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{trivial}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{trivial}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1892,7 +1891,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ {y}^{2}=1)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ {y}^{2}=1)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1913,7 +1912,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",

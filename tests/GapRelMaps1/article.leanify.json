@@ -497,7 +497,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapRelMaps1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapRelMaps1.Proofs",
  "definitions": [],
  "claims":
@@ -509,7 +509,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Pairwise}(z)(y)\\Rightarrow \\operatorname{Pairwise}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Pairwise}(z)(y),\\ \\operatorname{Pairwise}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -530,7 +530,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Bounded}(z)(y)\\Rightarrow \\operatorname{Bounded}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Bounded}(z)(y),\\ \\operatorname{Bounded}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -551,7 +551,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Unbounded}(z)(y)\\Rightarrow \\operatorname{Unbounded}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Unbounded}(z)(y),\\ \\operatorname{Unbounded}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -572,7 +572,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{WellFoundedOn}(z)(y)\\Rightarrow \\operatorname{WellFoundedOn}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{WellFoundedOn}(z)(y),\\ \\operatorname{WellFoundedOn}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -593,7 +593,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{PartiallyWellOrderedOn}(z)(y)\\Rightarrow \\operatorname{PartiallyWellOrderedOn}(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PartiallyWellOrderedOn}(z)(y),\\ \\operatorname{PartiallyWellOrderedOn}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -615,7 +615,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{SemiconjBy}(y)(z)(s)\\Rightarrow \\operatorname{SemiconjBy}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{SemiconjBy}(y)(z)(s),\\ \\operatorname{SemiconjBy}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -636,7 +636,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{AddSemiconjBy}(y)(z)(s)\\Rightarrow \\operatorname{AddSemiconjBy}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{AddSemiconjBy}(y)(z)(s),\\ \\operatorname{AddSemiconjBy}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -658,7 +658,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{SemiconjBy}(y)(z)(s)\\Rightarrow y\\,z=s\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{SemiconjBy}(y)(z)(s),\\ y\\,z=s\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -701,7 +701,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{UpperHemicontinuous}(z)\\Rightarrow \\operatorname{UpperHemicontinuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{UpperHemicontinuous}(z),\\ \\operatorname{UpperHemicontinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -723,7 +723,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\operatorname{UpperHemicontinuousAt}(z)(s)\\Rightarrow \\operatorname{UpperHemicontinuousAt}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\text{ with }\\operatorname{UpperHemicontinuousAt}(z)(s),\\ \\operatorname{UpperHemicontinuousAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -745,7 +745,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{UpperHemicontinuousOn}(z)(s)\\Rightarrow \\operatorname{UpperHemicontinuousOn}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{UpperHemicontinuousOn}(z)(s),\\ \\operatorname{UpperHemicontinuousOn}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -767,7 +767,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{UpperHemicontinuousWithinAt}(z)(s)(t)\\Rightarrow \\operatorname{UpperHemicontinuousWithinAt}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{UpperHemicontinuousWithinAt}(z)(s)(t),\\ \\operatorname{UpperHemicontinuousWithinAt}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -789,7 +789,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{LowerHemicontinuous}(z)\\Rightarrow \\operatorname{LowerHemicontinuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{LowerHemicontinuous}(z),\\ \\operatorname{LowerHemicontinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

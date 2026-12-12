@@ -1077,7 +1077,7 @@
    "claims": [33]}],
  "notDefined": [],
  "namespace": "GapOrdered3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapOrdered3.Proofs",
  "definitions": [],
  "claims":
@@ -1090,7 +1090,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{PosMulMono}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0\\le y\\land z\\le s\\Rightarrow y\\,z\\le y\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{PosMulMono}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0\\le y\\land z\\le s,\\ y\\,z\\le y\\,s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1113,7 +1113,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{MulPosMono}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0\\le y\\land z\\le s\\Rightarrow z\\,y\\le s\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{MulPosMono}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0\\le y\\land z\\le s,\\ z\\,y\\le s\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1136,7 +1136,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{PosMulStrictMono}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0<y\\land z<s\\Rightarrow y\\,z<y\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{PosMulStrictMono}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0<y\\land z<s,\\ y\\,z<y\\,s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1159,7 +1159,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{MulPosStrictMono}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0<y\\land z<s\\Rightarrow z\\,y<s\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{MulPosStrictMono}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0<y\\land z<s,\\ z\\,y<s\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1182,7 +1182,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{PosMulReflectLT}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0\\le y\\land y\\,z<y\\,s\\Rightarrow z<s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{PosMulReflectLT}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0\\le y\\land y\\,z<y\\,s,\\ z<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1205,7 +1205,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{MulPosReflectLT}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0\\le y\\land z\\,y<s\\,y\\Rightarrow z<s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{MulPosReflectLT}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0\\le y\\land z\\,y<s\\,y,\\ z<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1228,7 +1228,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{PosMulReflectLE}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0<y\\land y\\,z\\le y\\,s\\Rightarrow z\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{PosMulReflectLE}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0<y\\land y\\,z\\le y\\,s,\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1251,7 +1251,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{MulPosReflectLE}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0<y\\land z\\,y\\le s\\,y\\Rightarrow z\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{MulPosReflectLE}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0<y\\land z\\,y\\le s\\,y,\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1274,7 +1274,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulLeftReflectLE}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z\\le y\\,s\\Rightarrow z\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulLeftReflectLE}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z\\le y\\,s,\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1297,7 +1297,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulLeftReflectLT}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z<y\\,s\\Rightarrow z<s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulLeftReflectLT}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z<y\\,s,\\ z<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1320,7 +1320,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulRightReflectLE}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z\\,y\\le s\\,y\\Rightarrow z\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulRightReflectLE}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\,y\\le s\\,y,\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1343,7 +1343,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulRightReflectLT}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z\\,y<s\\,y\\Rightarrow z<s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulRightReflectLT}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\,y<s\\,y,\\ z<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1366,7 +1366,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{AddLeftReflectLT}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z<y+s\\Rightarrow z<s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{AddLeftReflectLT}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y+z<y+s,\\ z<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1389,7 +1389,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{AddRightReflectLT}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z+y<s+y\\Rightarrow z<s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{AddRightReflectLT}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z+y<s+y,\\ z<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1411,7 +1411,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{MulLECancellable}(y)\\Rightarrow \\operatorname{LeftRegular}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{MulLECancellable}(y),\\ \\operatorname{LeftRegular}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1433,7 +1433,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{AddLECancellable}(y)\\Rightarrow \\operatorname{AddLeftRegular}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{AddLECancellable}(y),\\ \\operatorname{AddLeftRegular}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1456,7 +1456,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsStrictOrderedModule}(X)(Y)\\land \\operatorname{PosSMulMono}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ 0\\le z\\land s\\le t\\Rightarrow z\\,s\\le z\\,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsStrictOrderedModule}(X)(Y)\\land \\operatorname{PosSMulMono}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }0\\le z\\land s\\le t,\\ z\\,s\\le z\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1479,7 +1479,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{PosSMulStrictMono}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ 0<z\\land s<t\\Rightarrow z\\,s<z\\,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{PosSMulStrictMono}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }0<z\\land s<t,\\ z\\,s<z\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1502,7 +1502,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{PosSMulReflectLT}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ 0\\le z\\land z\\,s<z\\,t\\Rightarrow s<t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{PosSMulReflectLT}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }0\\le z\\land z\\,s<z\\,t,\\ s<t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1525,7 +1525,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{PosSMulReflectLE}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ 0<z\\land z\\,s\\le z\\,t\\Rightarrow s\\le t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{PosSMulReflectLE}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }0<z\\land z\\,s\\le z\\,t,\\ s\\le t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1548,7 +1548,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsStrictOrderedModule}(X)(Y)\\land \\operatorname{SMulPosMono}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ 0\\le t\\land z\\le s\\Rightarrow z\\,t\\le s\\,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsStrictOrderedModule}(X)(Y)\\land \\operatorname{SMulPosMono}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }0\\le t\\land z\\le s,\\ z\\,t\\le s\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1571,7 +1571,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{SMulPosStrictMono}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ 0<t\\land z<s\\Rightarrow z\\,t<s\\,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{SMulPosStrictMono}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }0<t\\land z<s,\\ z\\,t<s\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1594,7 +1594,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{SMulPosReflectLT}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ 0\\le t\\land z\\,t<s\\,t\\Rightarrow z<s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{SMulPosReflectLT}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }0\\le t\\land z\\,t<s\\,t,\\ z<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1617,7 +1617,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{SMulPosReflectLE}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ 0<t\\land z\\,t\\le s\\,t\\Rightarrow z\\le s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{SMulPosReflectLE}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }0<t\\land z\\,t\\le s\\,t,\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1640,7 +1640,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ 0\\le z\\land 0\\le s\\Rightarrow 0\\le z\\,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }0\\le z\\land 0\\le s,\\ 0\\le z\\,s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1663,7 +1663,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsStrictOrderedModule}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ 0<z\\land 0<s\\Rightarrow 0<z\\,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsStrictOrderedModule}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }0<z\\land 0<s,\\ 0<z\\,s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1685,7 +1685,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{SuccAddOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{succ}(y)=y+1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{SuccAddOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{succ}(y)=y+1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1708,7 +1708,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\land \\operatorname{PredSubOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{pred}(y)=y-1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\land \\operatorname{PredSubOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{pred}(y)=y-1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1731,7 +1731,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Archimedean}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0<s\\Rightarrow y\\le \\operatorname{toIcoMod}(z)(s)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Archimedean}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0<s,\\ y\\le \\operatorname{toIcoMod}(z)(s)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1753,7 +1753,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Archimedean}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ 0<s\\Rightarrow \\operatorname{toIocMod}(z)(s)(y)\\le y+s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Archimedean}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }0<s,\\ \\operatorname{toIocMod}(z)(s)(y)\\le y+s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1775,7 +1775,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Archimedean}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ 0<z\\Rightarrow \\operatorname{toIcoDiv}(y)(z)(y)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Archimedean}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }0<z,\\ \\operatorname{toIcoDiv}(y)(z)(y)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1797,7 +1797,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Archimedean}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ 0<z\\Rightarrow \\operatorname{toIocDiv}(y+z)(z)(y)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{Archimedean}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }0<z,\\ \\operatorname{toIocDiv}(y+z)(z)(y)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1820,7 +1820,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{FloorDiv}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ 0<z\\land z\\,t\\le s\\Rightarrow t\\le \\operatorname{floorDiv}(s)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{FloorDiv}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }0<z\\land z\\,t\\le s,\\ t\\le \\operatorname{floorDiv}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1843,7 +1843,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{CeilDiv}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ 0<z\\land s\\le z\\,t\\Rightarrow \\operatorname{ceilDiv}(s)(z)\\le t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedAddMonoid}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsOrderedModule}(X)(Y)\\land \\operatorname{CeilDiv}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }0<z\\land s\\le z\\,t,\\ \\operatorname{ceilDiv}(s)(z)\\le t",
    "rank": 0,
    "premises": [],
    "note": "",

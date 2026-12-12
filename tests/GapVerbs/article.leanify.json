@@ -237,7 +237,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapVerbs",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapVerbs.Proofs",
  "definitions": [],
  "claims":
@@ -249,7 +249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Commute}(y)(y^{-1}))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Commute}(y)(y^{-1})",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -270,7 +270,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Commute}(y)(z)\\Rightarrow \\operatorname{Commute}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{Commute}(y)(z),\\ \\operatorname{Commute}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -291,7 +291,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\mid y\\,z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\mid y\\,z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -312,7 +312,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\mid z\\Rightarrow y\\mid {z}^{2})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\mid z,\\ y\\mid {z}^{2}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -333,7 +333,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ y\\mid 0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ y\\mid 0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -375,7 +375,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{MapsTo}(s)(t)(z)\\Rightarrow (\\forall a\\in X,\\ s(a)\\Rightarrow t(z(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{MapsTo}(s)(t)(z),\\ \\forall a\\in X\\text{ with }s(a),\\ t(z(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -397,7 +397,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{EqOn}(z)(s)(t)\\Rightarrow (\\forall a\\in X,\\ t(a)\\Rightarrow z(a)=s(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{EqOn}(z)(s)(t),\\ \\forall a\\in X\\text{ with }t(a),\\ z(a)=s(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -418,7 +418,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasureTheory.MeasureSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Measurable}(y)\\Rightarrow \\operatorname{Measurable}((z\\in X\\mapsto \\neg y(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasureTheory.MeasureSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(y),\\ \\operatorname{Measurable}((z\\mapsto \\neg y(z)))",
    "rank": 0,
    "premises": [],
    "note": "",

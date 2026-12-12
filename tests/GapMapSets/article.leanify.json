@@ -328,7 +328,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapMapSets",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapMapSets.Proofs",
  "definitions": [],
  "claims":
@@ -340,7 +340,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow (\\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{IsBlockSystem}(z)\\Rightarrow \\operatorname{IsBlockSystem}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsBlockSystem}(z),\\ \\operatorname{IsBlockSystem}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -362,7 +362,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{HasCountableSeparatingOn}(y)(z)\\Rightarrow \\operatorname{HasCountableSeparatingOn}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{HasCountableSeparatingOn}(y)(z),\\ \\operatorname{HasCountableSeparatingOn}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -384,7 +384,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{ScottContinuousOn}(s)(z)\\Rightarrow \\operatorname{ScottContinuousOn}(s)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{ScottContinuousOn}(s)(z),\\ \\operatorname{ScottContinuousOn}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -407,7 +407,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall a\\in X\\to \\mathrm{Prop},\\ s(a)\\Leftrightarrow \\operatorname{cliqueSet}(z)(y)(a))\\Rightarrow (\\forall t\\in X,\\ \\top\\Leftrightarrow \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\to \\mathrm{Prop},\\ s(t)\\Leftrightarrow \\operatorname{cliqueSet}(z)(y)(t)),\\ \\forall t\\in X,\\ \\top\\Leftrightarrow \\top",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -430,7 +430,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall a\\in X\\to \\mathrm{Prop},\\ s(a)\\Leftrightarrow \\operatorname{indepSetSet}(z)(y)(a))\\Rightarrow (\\forall t\\in X,\\ \\top\\Leftrightarrow \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\to \\mathrm{Prop},\\ s(t)\\Leftrightarrow \\operatorname{indepSetSet}(z)(y)(t)),\\ \\forall t\\in X,\\ \\top\\Leftrightarrow \\top",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -452,7 +452,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to X,\\ \\operatorname{IsEllipticSequence}(y)\\Rightarrow \\operatorname{IsEllipticSequence}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\text{ with }\\operatorname{IsEllipticSequence}(y),\\ \\operatorname{IsEllipticSequence}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -474,7 +474,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to X,\\ \\operatorname{IsEllipticDvdSequence}(y)\\Rightarrow \\operatorname{IsEllipticDvdSequence}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\text{ with }\\operatorname{IsEllipticDvdSequence}(y),\\ \\operatorname{IsEllipticDvdSequence}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -496,7 +496,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\Rightarrow (\\forall a\\in X,\\ a=\\operatorname{normEDS}(y)(z)(s)(t)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{Z},\\ \\forall a\\in X\\text{ with }a=\\operatorname{normEDS}(y)(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -518,7 +518,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\Rightarrow (\\forall a\\in X,\\ a=\\operatorname{preNormEDS}(y)(z)(s)(t)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{Z},\\ \\forall a\\in X\\text{ with }a=\\operatorname{preNormEDS}(y)(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",

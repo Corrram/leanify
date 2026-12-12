@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapDeviceZ13",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceZ13.Proofs",
  "definitions": [],
  "claims":
@@ -171,7 +171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ y=\\operatorname{unitInterval.sigmoid}(x)\\Rightarrow 0\\le y",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{unitInterval.sigmoid}(x),\\ 0\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -192,14 +192,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{PrimeIdeal}_{(t\\in X\\mapsto \\top)}(z)\\Rightarrow 0\\le \\operatorname{Ideal.ramificationIdxIn}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ 0\\le \\operatorname{Ideal.ramificationIdxIn}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceZ13.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : Type) [inst : CommRing A] (B : Type) [inst_1 : CommRing B] [inst_2 : Algebra A B] (p : Ideal A) [p.IsPrime],\n  0 ≤ ↑((Leanify.Types.ZSubOf (↑p) (Ideal.span ↑p)).ramificationIdxIn B)",
+   "∀ (A : Type) [inst : CommRing A] (B : Type) [inst_1 : CommRing B] [inst_2 : Algebra A B] (p : Ideal A) [p.IsPrime],\n  0 ≤ ↑((ZSubOf (↑p) (Ideal.span ↑p)).ramificationIdxIn B)",
    "justification": "GapDeviceZ13.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -214,14 +214,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{PrimeIdeal}_{(t\\in X\\mapsto \\top)}(z)\\Rightarrow 0\\le \\operatorname{Ideal.inertiaDegIn}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{s\\mapsto \\top}(z),\\ 0\\le \\operatorname{Ideal.inertiaDegIn}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceZ13.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : Type) [inst : CommRing A] (B : Type) [inst_1 : CommRing B] [inst_2 : Algebra A B] (p : Ideal A) [p.IsPrime],\n  0 ≤ ↑((Leanify.Types.ZSubOf (↑p) (Ideal.span ↑p)).inertiaDegIn B)",
+   "∀ (A : Type) [inst : CommRing A] (B : Type) [inst_1 : CommRing B] [inst_2 : Algebra A B] (p : Ideal A) [p.IsPrime],\n  0 ≤ ↑((ZSubOf (↑p) (Ideal.span ↑p)).inertiaDegIn B)",
    "justification": "GapDeviceZ13.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 1,
@@ -236,14 +236,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Subgroup}(y)\\Rightarrow \\operatorname{SubgroupFocalSubgroup}(y)(1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\operatorname{SubgroupFocalSubgroup}(y)(1)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceZ13.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : Group G] (H : Subgroup G), 1 ∈ (Leanify.Types.ZSubOf (↑H) (Subgroup.closure ↑H)).focalSubgroup",
+   "∀ (G : Type) [inst : Group G] (H : Subgroup G), 1 ∈ (ZSubOf (↑H) (Subgroup.closure ↑H)).focalSubgroup",
    "justification": "GapDeviceZ13.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -258,7 +258,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsSubmonoid}(y)\\Rightarrow \\operatorname{SubmonoidMulSaturated}(y)\\Rightarrow \\operatorname{SubmonoidMulSaturated}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(y),\\ \\operatorname{SubmonoidMulSaturated}(y)\\Rightarrow \\operatorname{SubmonoidMulSaturated}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -280,7 +280,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsAddSubmonoid}(y)\\Rightarrow \\operatorname{AddSubmonoidAddSaturated}(y)\\Rightarrow \\operatorname{AddSubmonoidAddSaturated}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsAddSubmonoid}(y),\\ \\operatorname{AddSubmonoidAddSaturated}(y)\\Rightarrow \\operatorname{AddSubmonoidAddSaturated}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

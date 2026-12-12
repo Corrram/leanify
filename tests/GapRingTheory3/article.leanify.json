@@ -523,7 +523,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapRingTheory3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapRingTheory3.Proofs",
  "definitions": [],
  "claims":
@@ -535,7 +535,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le_v y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\Rightarrow \\forall y\\in X,\\ y\\le_v y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -556,7 +556,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y<_v z\\Rightarrow y\\le_v z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y<_v z,\\ y\\le_v z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -577,7 +577,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y=_v z\\Rightarrow z=_v y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y=_v z,\\ z=_v y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -598,7 +598,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\land \\operatorname{ValuativeRel.IsNontrivial}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le_v y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\land \\operatorname{ValuativeRel.IsNontrivial}(X)\\Rightarrow \\forall y\\in X,\\ y\\le_v y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -620,7 +620,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\land \\operatorname{ValuativeRel.IsDiscrete}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le_v y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\land \\operatorname{ValuativeRel.IsDiscrete}(X)\\Rightarrow \\forall y\\in X,\\ y\\le_v y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -642,7 +642,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\land \\operatorname{ValuativeRel.IsRankLeOne}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le_v y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\land \\operatorname{ValuativeRel.IsRankLeOne}(X)\\Rightarrow \\forall y\\in X,\\ y\\le_v y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -664,7 +664,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\land \\operatorname{Preorder}(X)\\land \\operatorname{ValuativePreorder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\Rightarrow y\\le_v z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\land \\operatorname{Preorder}(X)\\land \\operatorname{ValuativePreorder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z,\\ y\\le_v z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -686,7 +686,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{ValuativeRel}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{ValuativeExtension}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z\\le_v z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{ValuativeRel}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{ValuativeRel}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{ValuativeExtension}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z\\le_v z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -708,7 +708,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{BinomialRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{choose}(y)(0)=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{BinomialRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{choose}(y)(0)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -730,7 +730,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{BinomialRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{multichoose}(y)(1)=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{BinomialRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{multichoose}(y)(1)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -752,7 +752,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{discr}(y)(0)=4\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{discr}(y)(0)=4\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -773,7 +773,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\deg(\\operatorname{basisDivisor}(y)(z))\\le 1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\deg(\\operatorname{basisDivisor}(y)(z))\\le 1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -794,7 +794,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{EnoughRootsOfUnity}(2)\\Rightarrow (\\forall y\\in X,\\ y+0=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{EnoughRootsOfUnity}(2)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -815,7 +815,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in X,\\ \\sigma(z)(s)\\Rightarrow \\operatorname{resolvent}(z)(s)=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }\\sigma(z)(s),\\ \\operatorname{resolvent}(z)(s)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -832,7 +832,7 @@
   {"step": "",
    "status": "companion",
    "sentence": 29,
-   "satisfiable": "∃ R inst, Leanify.Types.HasRankNullityType R",
+   "satisfiable": "∃ R inst, HasRankNullityType R",
    "role": "statement",
    "rests": [],
    "refuted": false,
@@ -843,7 +843,7 @@
    "note": "",
    "module": "GapRingTheory3.Proofs",
    "meaningful": "True",
-   "lean": "∀ (R : Type) [inst : Ring R] [Leanify.Types.HasRankNullityType R], Nontrivial R",
+   "lean": "∀ (R : Type) [inst : Ring R] [HasRankNullityType R], Nontrivial R",
    "justification": "GapRingTheory3.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 14,
@@ -853,19 +853,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 31,
-   "satisfiable": "∃ R inst A inst_1 inst_2 z, Leanify.Types.IsIntegrallyClosedInOf R A",
+   "satisfiable": "∃ R inst A inst_1 inst_2 z, IsIntegrallyClosedInOf R A",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{IntegrallyClosedIn}(X,Y)\\Rightarrow z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IntegrallyClosedIn}(X,Y)\\Rightarrow z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRingTheory3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (x : A),\n  Leanify.Types.IsIntegrallyClosedInOf R A → x + 0 = x",
+   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (x : A),\n  IsIntegrallyClosedInOf R A → x + 0 = x",
    "justification": "GapRingTheory3.Proofs.proof15",
    "index": 15,
    "hypothesesOf": 15,
@@ -880,7 +880,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{StronglyTranscendental}(z)\\Rightarrow z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{StronglyTranscendental}(z),\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -903,7 +903,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ \\operatorname{Primitive}(z)\\land \\operatorname{Primitive}(s)\\Rightarrow \\operatorname{Primitive}(z\\,s-s\\,z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{Primitive}(z)\\land \\operatorname{Primitive}(s),\\ \\operatorname{Primitive}(z\\,s-s\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -925,7 +925,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{AlgebraicIndependent}(z)\\Rightarrow (\\forall s\\in Y\\to \\mathrm{Prop},\\ (\\forall a\\in Y,\\ s(a)\\Rightarrow z(a))\\Rightarrow \\operatorname{AlgebraicIndependent}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{AlgebraicIndependent}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y\\text{ with }s(t),\\ z(t)),\\ \\operatorname{AlgebraicIndependent}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -947,7 +947,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{Primitive}(z)\\Rightarrow \\operatorname{SkewPrimitive}(1)(1)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{Primitive}(z),\\ \\operatorname{SkewPrimitive}(1)(1)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

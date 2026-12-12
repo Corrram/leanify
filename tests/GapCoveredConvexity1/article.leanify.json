@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredConvexity1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredConvexity1.Proofs",
  "definitions": [],
  "claims":
@@ -42,7 +42,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ 0\\le t\\land t\\le 1\\Rightarrow \\min\\{x(z),x(s)\\}\\le x(t\\,z+(1-t)\\,s))\\Rightarrow (\\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ 0\\le t\\land t\\le 1\\Rightarrow \\min\\{x(z),x(s)\\}\\le x(t\\,z+(1-t)\\,s))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }0\\le s\\land s\\le 1,\\ \\min\\{x(y),x(z)\\}\\le x(s\\,y+(1-s)\\,z)),\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R}\\text{ with }0\\le t\\land t\\le 1,\\ \\min\\{x(z),x(s)\\}\\le x(t\\,z+(1-t)\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",

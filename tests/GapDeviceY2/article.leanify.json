@@ -289,7 +289,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapDeviceY2",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceY2.Proofs",
  "definitions": [],
  "claims":
@@ -297,19 +297,19 @@
    "status": "companion",
    "sentence": 2,
    "satisfiable":
-   "∃ X Y z,\n  Function.Bijective z ∧\n    ∃ s,\n      Function.Injective s ∧\n        ∃ t,\n          ∀ (a : Y),\n            t a =\n              (if h : Function.Injective s then ⇑((Leanify.Types.permOf z).extendDomain (Equiv.ofInjective s h))\n                else id)\n                a",
+   "∃ X Y z,\n  Function.Bijective z ∧\n    ∃ s,\n      Function.Injective s ∧\n        ∃ t,\n          ∀ (a : Y),\n            t a = (if h : Function.Injective s then ⇑((permOf z).extendDomain (Equiv.ofInjective s h)) else id) a",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to X,\\ \\operatorname{Bijective}(z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\operatorname{Injective}(s)\\Rightarrow (\\forall t\\in Y\\to Y,\\ (\\forall b\\in Y,\\ t(b)=\\operatorname{Equiv.Perm.extendDomain}(z)(s)(b))\\Rightarrow (\\forall a\\in X,\\ t(s(a))=s(z(a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to X\\text{ with }\\operatorname{Bijective}(z),\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{Injective}(s),\\ \\forall t\\text{ with }t=\\operatorname{Equiv.Perm.extendDomain}(z)(s),\\ \\forall a\\in X,\\ t(s(a))=s(z(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceY2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X Y : Type) (σ : X → X),\n  Function.Bijective σ →\n    ∀ (f : X → Y),\n      Function.Injective f →\n        ∀ (τ : Y → Y),\n          (∀ (q : Y),\n              τ q =\n                (if h : Function.Injective f then ⇑((Leanify.Types.permOf σ).extendDomain (Equiv.ofInjective f h))\n                  else id)\n                  q) →\n            ∀ (x : X), τ (f x) = f (σ x)",
+   "∀ (X Y : Type) (σ : X → X),\n  Function.Bijective σ →\n    ∀ (f : X → Y),\n      Function.Injective f →\n        ∀ (τ : Y → Y),\n          (∀ (q : Y),\n              τ q = (if h : Function.Injective f then ⇑((permOf σ).extendDomain (Equiv.ofInjective f h)) else id) q) →\n            ∀ (x : X), τ (f x) = f (σ x)",
    "justification": "GapDeviceY2.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -324,7 +324,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\operatorname{LinearEquiv.transvections}(z)\\Rightarrow \\operatorname{LinearEquiv.dilatransvections}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{LinearEquiv.transvections}(z),\\ \\operatorname{LinearEquiv.dilatransvections}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -346,7 +346,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\operatorname{LinearEquiv.dilatransvections}(z)\\Rightarrow \\operatorname{Linear}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{LinearEquiv.dilatransvections}(z),\\ \\operatorname{Linear}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -368,7 +368,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Bijective}(z)\\Rightarrow \\operatorname{Equiv.Computable}(z)\\Rightarrow \\operatorname{Computable}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Bijective}(z),\\ \\operatorname{Equiv.Computable}(z)\\Rightarrow \\operatorname{Computable}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -391,14 +391,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in (Y\\to X)\\to Y\\to X,\\ (\\forall a\\in Y\\to X,\\ \\forall b\\in Y,\\ s(a,b)=\\operatorname{Matrix.toLin'}(z)(a)(b))\\Rightarrow (\\forall t\\in Y\\to X,\\ s(t)=s(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\text{ with }s=\\operatorname{Matrix.toLin'}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceY2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (I : Type) [inst_1 : Fintype I] [inst_2 : DecidableEq I]\n  (A : Leanify.Types.SqMatrix I R) (T : (I → R) → I → R),\n  (∀ (b : I → R) (q : I), T b q = (Matrix.toLin' A) b q) → ∀ (v : I → R), T v = T v",
+   "∀ (R : Type) [inst : CommRing R] (I : Type) [inst_1 : Fintype I] [inst_2 : DecidableEq I] (A : SqMatrix I R)\n  (T : (I → R) → I → R), (∀ (b : I → R) (q : I), T b q = (Matrix.toLin' A) b q) → ∀ (v : I → R), T v = T v",
    "justification": "GapDeviceY2.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 4,
@@ -414,14 +414,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{InnerProductSpace}(X)(Z)\\land \\operatorname{Module.Finite}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Y,\\ (\\forall b\\in Z,\\ t(b)=\\operatorname{LinearMap.adjoint}(s)(b))\\Rightarrow (\\forall a\\in Y,\\ \\forall b\\in Z,\\ \\operatorname{Linear}(s)\\Rightarrow \\langle t(b),a\\rangle=\\langle b,s(a)\\rangle))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{InnerProductSpace}(X)(Z)\\land \\operatorname{Module.Finite}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\text{ with }t=\\operatorname{LinearMap.adjoint}(s),\\ \\forall a\\in Y,\\ \\forall b\\in Z,\\ \\operatorname{Linear}(s)\\Rightarrow \\langle t(b),a\\rangle=\\langle b,s(a)\\rangle",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceY2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : RCLike K] (V : Type) [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace K V]\n  [inst_3 : Module.Finite K V] (W : Type) [inst_4 : NormedAddCommGroup W] [inst_5 : InnerProductSpace K W]\n  [inst_6 : Module.Finite K W] (T : V → W) (S : W → V),\n  (∀ (q : W), S q = (if h : ∃ φ, ⇑φ = T then ⇑(LinearMap.adjoint (Classical.choose h)) else 0) q) →\n    ∀ (x : V) (y : W), IsLinearMap K T → inner K (S y) x = inner K y (T x)",
+   "∀ (K : Type) [inst : RCLike K] (V : Type) [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace K V]\n  [inst_3 : Module.Finite K V] (W : Type) [inst_4 : NormedAddCommGroup W] [inst_5 : InnerProductSpace K W]\n  [inst_6 : Module.Finite K W] (T : V → W) (S : W → V),\n  (∀ (q : W), S q = (if h : ∃ φ, ⇑φ = T then ⇑(LinearMap.adjoint (Classical.choose h)) else 0) q) →\n    ∀ (x : V) (y : W), IsLinearMap K T → Inner.inner K (S y) x = Inner.inner K y (T x)",
    "justification": "GapDeviceY2.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 5,
@@ -436,14 +436,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in (Y\\to X)\\to Y\\to X,\\ (\\forall a\\in Y\\to X,\\ \\forall b\\in Y,\\ s(a,b)=\\operatorname{Matrix.toLin'}(z)(a)(b))\\Rightarrow \\operatorname{LinearMap.toMatrix'}(s)=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\text{ with }s=\\operatorname{Matrix.toLin'}(z),\\ \\operatorname{LinearMap.toMatrix'}(s)=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceY2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (I : Type) [inst_1 : Fintype I] [inst_2 : DecidableEq I]\n  (A : Leanify.Types.SqMatrix I R) (T : (I → R) → I → R),\n  (∀ (b : I → R) (q : I), T b q = (Matrix.toLin' A) b q) →\n    (if h : ∃ φ, ⇑φ = T then LinearMap.toMatrix' (Classical.choose h) else 0) = A",
+   "∀ (R : Type) [inst : CommRing R] (I : Type) [inst_1 : Fintype I] [inst_2 : DecidableEq I] (A : SqMatrix I R)\n  (T : (I → R) → I → R),\n  (∀ (b : I → R) (q : I), T b q = (Matrix.toLin' A) b q) →\n    (if h : ∃ φ, ⇑φ = T then LinearMap.toMatrix' (Classical.choose h) else 0) = A",
    "justification": "GapDeviceY2.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 4,
@@ -459,7 +459,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ (\\forall t\\in Y,\\ z(t)=\\operatorname{FiniteField.frobeniusAlgEquivOfAlgebraic}(t))\\Rightarrow \\operatorname{Bijective}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\text{ with }z=\\operatorname{FiniteField.frobeniusAlgEquivOfAlgebraic},\\ \\operatorname{Bijective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -481,7 +481,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in X,\\ \\deg(\\operatorname{Polynomial.taylorEquiv}(y)(z))=\\deg(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in X,\\ \\deg(\\operatorname{Polynomial.taylorEquiv}(y)(z))=\\deg(y)",
    "rank": 0,
    "premises": [],
    "note": "",
